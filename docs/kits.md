@@ -42,7 +42,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
-| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 1: outpost-m6-m66 | 81,381 triangles, 67 draws outside; 13,838 in the room of hands; the five sheets of its family and none of its own |
+| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 82,616 triangles, 67 draws outside; 13,686 in the room of hands; the five sheets of its family and none of its own |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | 63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
@@ -52,7 +52,6 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
 | **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
 | **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 |  |
-| **Teel-Fen** | A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water | in work, `build/teel-fen` | 1: outpost-m13-m65 |  |
 
 ## Furnishing and dressing
 
@@ -92,7 +91,6 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Thorn, inside | none | none | none | none | nothing |
 | Ysan | dds, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (1); timber (3); gear (1); joinery (2); openings (1) |
 | Highwater | none | none | none | none | nothing |
-| Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
@@ -114,5 +112,4 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Tracks, boardwalks and root roads**: the maker of each road shows in how it is made.
 * **Ysan**: the giant, his head and his hand.
 * **Highwater**: the leaves in the air and the flower.
-* **Teel-Fen**: the figures, the egg and the beast.
 * **Posed bodies**: each pose, made for its one story.

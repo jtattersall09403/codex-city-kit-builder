@@ -23,9 +23,9 @@ def wide(s):
 
 
 C = Chamber(LINE, wide, 17, short=.7)
-C.shade = lambda s: .50+.28*np.exp(-((np.asarray(s, float)-SHAFT)/3.0)**2)
+C.shade = lambda s: .52+.16*np.exp(-((np.asarray(s, float)-SHAFT)/4.0)**2)+.22*np.exp(-(np.asarray(s, float)/4.5)**2)
 END, LEN = C.end, C.len
-CUTS = [0., 7.4, 14.0, 20.6, END]
+CUTS = C.cuts = [0., 7.4, 14.0, 20.6, END]
 mid, along, half, skin, inward, shade = C.mid, C.along, C.half, C.skin, C.inward, C.shade
 
 
@@ -39,9 +39,9 @@ def length(i):
     C.floor(M, s0, s1)
     C.ribs(M, s0, min(s1, END-1.2), seed=60+i)
     if i == 3:
-        for k in range(7):          # amber in the wood at the far end
+        for k in range(5):          # amber in the wood at the far end
             S = np.linspace(END-4.0-.4*(k*3 % 7), END-.9, 5)
-            C.vein(M, S, .35+k*.40+.18*np.sin(S*1.9+k), .024+.002*(k*5 % 7), n=8, mat=AMBER, col=1., tip=.6)
+            C.vein(M, S, .40+k*.58+.18*np.sin(S*1.9+k), .024+.002*(k*5 % 7), n=17, mat=AMBER, col=1., tip=.3)
     C.solids(M, s0, min(s1, END-.3))
     if i == 0:
         C.opening(M)
@@ -96,22 +96,24 @@ def sockets(M):
     c, s = math.cos(a-math.pi/2), math.sin(a-math.pi/2)
     R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
     M.tris(STRAND, T @ R.T+(*p, 0), UV, dark, N @ R.T)
+    X = np.array([(q*2.4, -.46, z) for z in (-.1, 3.0) for q in (1, -1)]) @ R.T+(*p, 0)          # behind it, so that no light comes through a split
+    M.grid(STRAND, X.reshape(2, 2, 3), np.array([[(0, 0), (3, 0)], [(0, 2), (3, 2)]], float), .16)
     M.hull(np.array([(x, y, z) for x in (-2.0, 2.0) for y in (-.45, 0) for z in (0, 2.2)]) @ R.T+(*p, 0))
 
 
 # --- the hands. size, what it costs, how it is made; worst first
-KINDS = [dict(n=0, thumbs=0, fused=.55, size=.31, sides=3, segs=1, wide=1.15), dict(n=0, thumbs=1, fused=.50, size=.30, sides=3, segs=1, point=True), dict(n=0, thumbs=0, fused=.95, size=.29, sides=3, segs=2, wide=.85),
+KINDS = [dict(n=2, thumbs=1, size=.29, sides=3, segs=2, fan=.16, wide=1.05, fat=.125, uneven=.08, lengths=(.72, .60), point=True), dict(n=0, thumbs=1, fused=.50, size=.30, sides=3, segs=1, point=True), dict(n=0, thumbs=0, fused=.95, size=.29, sides=3, segs=2, wide=.85),
          dict(n=3, thumbs=0, size=.30, sides=3, segs=2, fan=.35, uneven=.15, point=True), dict(n=3, thumbs=1, size=.28, sides=3, segs=2, fan=.42, uneven=.1, point=True),
          dict(n=9, thumbs=0, size=.29, sides=3, segs=2, fan=1.0, uneven=.12, point=True), dict(n=6, thumbs=1, size=.25, sides=3, segs=2, fan=.5, uneven=.18, point=True),
          dict(n=4, thumbs=1, size=.235, sides=3, segs=2, fan=.32, uneven=.05, point=True), dict(n=4, thumbs=1, size=.172, sides=4, segs=3, fan=.22, point=True)]
-WHERE = [(0, 9.5), (0, 12), (2, 14.5), (6, 18), (7.5, 20), (10.5, 21), (13, 24), (16.5, END-1.6), (21.8, END-1.6)]
+WHERE = [(0, 9.5), (0, 12), (2, 14.5), (1, 18), (5.5, 20), (10.5, 21), (13, 24), (16.5, END-1.6), (21.8, END-1.6)]
 FINDS = [("a", 3.4, 1), ("b", 6.6, 2.55), ("c", 9.6, .62), ("d", 12.4, 2.6), ("e", 16.4, .60), ("f", 18.7, 2.62), ("g", 21.6, .55), ("h", 23.6, 2.55)]          # id, where along, where round
 
 
 def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     """A hand of kind k out of the wall at (s, f)."""
     g = np.random.default_rng(seed)
-    p, n = skin(s, f), inward(s, f)
+    p, n = C.face(s, f), inward(s, f)
     t = np.append(along(s), 0)
     up = unit(np.cross(n, t))
     up = up if up[2] > 0 or abs(up[2]) < .1 else -up
@@ -119,16 +121,13 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     q = {**KINDS[k], **over}
     size = q.pop("size")*(1 if k == 8 else g.uniform(.86, 1.18))
     palm = unit(np.cos(roll)*up+np.sin(roll)*t)
-    w = reach if reach is not None else g.uniform(.07, .30)
+    w = reach if reach is not None else g.uniform(.14, .32)
     if 1.0 < f < math.pi-1.0:            # overhead it stays short, out of the way of a person's head
-        w = .05
+        w = .11
     r = .150*size if k == 8 else .115*size
     side = 1 if g.random() < .5 else -1
-    c = min(1., float(shade(s))+g.uniform(.26, .42))
-    way = 1 if lean[0] >= 0 else -1
-    L = g.uniform(.26, .42)
-    lie = lambda k, up: (lambda q, e: skin(q, e)+inward(q, e)*r*up)(float(np.clip(s-way*L*k, .05, END-.1)), float(np.clip(f-lean[1]*.12*k, .06, math.pi-.06)))
-    root = ((lie(1, -.05), lie(.42, .30), lie(0, .75)), float(shade(s))*1.05)          # a root along the grain of the wall, which lifts off and is an arm
+    c = g.uniform(.86, 1.)
+    root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s))*1.02)
     a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
 
@@ -147,7 +146,7 @@ def placed():
     # the scarred one, open, at the height of a person's own hands, beside the wall at the end
     out.append((8, END-3.1, .56, .10, 7, math.pi, (.25, 1.5), "scar.hand"))
     P.append((*skin(END-3.1, .56, .12), .34))
-    want = [32, 27, 23, 24, 23, 6, 13, 27, 10]
+    want = [20, 18, 9, 23, 23, 4, 10, 17, 8]
     wall = np.array([*p, .7])
     way = mid(np.linspace(.8, END-2, 90))
     # they come out of the wall in groups, and each group reaches one way: thirty groups, now on one side, now on the other, a few overhead
@@ -169,7 +168,7 @@ def placed():
             if np.linalg.norm((q-wall)[:2]) < 1.05 and q[2] < 1.7:          # nothing crowds the wall at the end
                 continue
             curl = g.uniform(.9, 1.) if g.random() < .16 else g.uniform(.02, .42)
-            row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-2.2, 2.2), (c[3]+g.uniform(-.28, .28), c[4]+g.uniform(-.25, .25)))
+            row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-2.2, 2.2), (.75*c[3]+g.uniform(-.24, .24), .75*c[4]+g.uniform(-.2, .2)))
             M = mesh.Mesh()
             one(M, *row)
             t = np.concatenate([v[0].reshape(-1, 3) for v in M.parts[SKIN]])
@@ -193,7 +192,7 @@ def unseen(P):
     ok[list(faces.seen(T, T, line, reach=14., least=0., each=70))] = True
     ok |= (np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) < .0016) & np.concatenate([np.full(len(q[0]), k == STRAND) for m in P.values() for k, rows in m.parts.items() for q in rows])          # slivers of root are too thin to be judged by three points
     ok |= np.linalg.norm(T.mean(1)-(*p, .45), axis=1) < .62          # the two sockets, to their ends
-    ok |= np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .03*(1+9e9*(((T.mean(1)[:, :2]-corner()[0]) @ V(math.cos(corner()[1]), math.sin(corner()[1]))) < -.3))          # walls and floor stay whole, but for what lies behind the last wall
+    ok |= np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .03*(1+9e9*(((T.mean(1)[:, :2]-corner()[0]) @ V(math.cos(corner()[1]), math.sin(corner()[1]))) < -.9))          # walls and floor stay whole, but for what lies behind the last wall
     n = 0
     for m in P.values():
         for rows in m.parts.values():
@@ -238,8 +237,9 @@ def record(spots):
               **{"for": "a scar goes across the palm of this one" if n == "scar.hand" else "the place in a shut hand, left empty: a small thing that sank in the marsh"}, **({} if n == "scar.hand" else dict(ours="held"))) for n, q, d, b, z in spots]
     S.append(dict(id="body.wall", need="teel-fen", kind="body", space="RoomOfHands", at=R(*p, 0), turn=round(math.pi/2-a, 4), bearing=round(math.degrees(math.pi/2-a) % 360, 1), ours="held",
                   sockets=[R(p[0]-q*.20*math.sin(a), p[1]+q*.20*math.cos(a), .45) for q in (-1, 1)], clear=1.6, **{"for": "the point on the floor midway between the two sockets, and the way that somebody sitting there would look"}))
-    lights = [dict(id="shaft", kind="daylight", at=R(*(m+along(SHAFT)*0), 2.45), radius=5.5, colour=[.80, .90, .82], strength=1.4, shadow=True, beam=R(*m, 0.), why="the one light from above: a beam of the game's own stands here"),
-              dict(id="amber", kind="glow", at=R(*mid(END-2.6), 1.7), radius=4.2, colour=[1., .56, .18], strength=.55, why="the amber in the root at the far end")]
+    lights = [dict(id="shaft", kind="daylight", at=R(*(m+along(SHAFT)*0), 2.45), radius=8., colour=[.80, .90, .82], strength=2.6, shadow=True, beam=R(*m, 0.), why="the one light from above: a beam of the game's own stands here"),
+              dict(id="gap", kind="glow", at=R(*mid(.75), 1.75), radius=7.5, colour=[.78, .88, .84], strength=3., why="daylight that comes in with you through the gap"),
+              dict(id="amber", kind="glow", at=R(*mid(END-2.6), 1.7), radius=4.2, colour=[1., .56, .18], strength=.8, why="the amber in the root at the far end")]
     lo = np.min([skin(s, f) for s in np.linspace(0, END, 60) for f in (0, 1.57, 3.14)], 0)
     hi = np.max([skin(s, f) for s in np.linspace(0, END, 60) for f in (0, 1.57, 3.14)], 0)
     line = [R(*mid(s), 0) for s in np.linspace(1.0, END-3.2, 12)]
@@ -248,7 +248,7 @@ def record(spots):
                 refs=[dict(id=f"teel-fen/hands/{i}", key=f"ARGTeelHands{i}", pos=[0., 0., 0.], turn=0., scale=1) for i in (1, 2, 3, 4)],
                 bounds=dict(lo=R(*lo), hi=R(*hi)), headroom=2.4, zones=[dict(zone="A", lo=R(lo[0], lo[1], 0), hi=R(*hi), floor=round(float(np.trapezoid(2*half(LEN)[0], LEN)), 1), headroom=2.4)],
                 checks=dict(half_way=R(*m, 0), end=R(*end, 0), wall=R(*(p+1.1*V(math.cos(a), math.sin(a))), 0)), routes=dict(way=line),
-                views=dict(way_in=[R(*mid(1.2), 1.62), R(*mid(7), 1.3), 24], half_way=[R(*mid(10.4), 1.62), R(*mid(16), 1.3), 24], end=[R(*mid(END-6.2), 1.62), R(*mid(END-1.4), .9), 26], back=[R(*mid(END-3), 1.62), R(*mid(END-9), 1.3), 24], mittens=[R(*(mid(3.6)+[.9, 0]), 1.62), R(*skin(5.0, 2.7)), 30], many=[R(*(mid(12.2)-[.8, 0]), 1.62), R(*skin(13.8, .45)), 30], good=[R(*(mid(21.6)-[.5, 0]), 1.62), R(*skin(23.0, .45)), 30], scar=[R(*(skin(END-3.1, .56, 1.05)[:2]), 1.62), R(*(skin(END-3.1, .56, .15)+(0, 0, .12))), 40], shut=[R(*skin(16.4, .75, 1.3)[:2], 1.62), R(*skin(16.4, .60, .2)), 38]),
+                views=dict(way_in=[R(*mid(1.2), 1.62), R(*mid(7), 1.3), 24], half_way=[R(*mid(10.4), 1.62), R(*mid(16), 1.3), 24], end=[R(*mid(END-6.2), 1.62), R(*mid(END-1.4), .9), 26], back=[R(*mid(END-3), 1.62), R(*mid(END-9), 1.3), 24], mittens=[R(*(mid(3.6)+[.9, 0]), 1.62), R(*skin(5.0, 2.7)), 30], many=[R(*mid(6.2), 1.62), R(*skin(8.9, .55)), 30], good=[R(*(mid(21.6)-[.5, 0]), 1.62), R(*skin(23.0, .45)), 30], scar=[R(*(skin(END-3.1, .56, 1.05)[:2]), 1.62), R(*(skin(END-3.1, .56, .15)+(0, 0, .12))), 40], shut=[R(*skin(16.4, .75, 1.3)[:2], 1.62), R(*skin(16.4, .60, .2)), 38]),
                 lights=lights, fires=[], plants=[], uses=[], serves=[], walls=[], people=[],
                 reserves=[dict(role="held body", id="body.wall", position=[*R(*p, 0), round(a+math.pi/2, 4)], extent=[.9, .9, 1.1], built=False)],
                 built=dict(by="the tree", **{"for": "nobody: it is where the tree practises hands"}))

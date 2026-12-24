@@ -256,14 +256,14 @@
   ],
   "many": [
    [
-    0.461,
-    11.674,
+    1.44,
+    5.861,
     1.62
    ],
    [
-    1.562,
-    14.178,
-    1.328
+    3.483,
+    8.508,
+    1.548
    ],
    30
   ],
@@ -316,13 +316,13 @@
     13.499,
     2.45
    ],
-   "radius": 5.5,
+   "radius": 8.0,
    "colour": [
     0.8,
     0.9,
     0.82
    ],
-   "strength": 1.4,
+   "strength": 2.6,
    "shadow": true,
    "beam": [
     -0.278,
@@ -330,6 +330,23 @@
     0.0
    ],
    "why": "the one light from above: a beam of the game's own stands here"
+  },
+  {
+   "id": "gap",
+   "kind": "glow",
+   "at": [
+    -0.013,
+    0.75,
+    1.75
+   ],
+   "radius": 7.5,
+   "colour": [
+    0.78,
+    0.88,
+    0.84
+   ],
+   "strength": 3.0,
+   "why": "daylight that comes in with you through the gap"
   },
   {
    "id": "amber",
@@ -345,7 +362,7 @@
     0.56,
     0.18
    ],
-   "strength": 0.55,
+   "strength": 0.8,
    "why": "the amber in the root at the far end"
   }
  ],

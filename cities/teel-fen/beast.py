@@ -38,6 +38,12 @@ def barrel(Q, off=0.):
     def g(Q):
         y = Q[:, 1]
         cx, cz, a, b = section(y)
+        if off <= 0:          # its ribs press out through the back, and the skin has sunk between them
+            t = np.arctan2(Q[:, 2]-cz, Q[:, 0]-cx)
+            w = np.clip(np.cos((t-.35)/1.45*math.pi/2), 0, 1)*(abs(t-.35) < 1.45)*np.clip((9.2-abs(y))/1.2, 0, 1)
+            rib = .5+.5*np.cos((y+.30*np.sin(t*2.2)+.12*np.sin(y*1.7))*2*math.pi/1.62)
+            out = w*(.42*rib**1.6-.24)
+            a, b = a+out, b+out
         a, b = np.maximum(a-off, .05), np.maximum(b-off, .05)
         side = (np.sqrt(((Q[:, 0]-cx)/a)**2+((Q[:, 2]-cz)/b)**2)-1)*np.minimum(a, b)
         return side
@@ -76,7 +82,7 @@ def ring(B, y, th, off):
     return np.stack([cx+(a+off)*np.cos(th), np.broadcast_to(y, np.shape(th)), cz+(b+off)*np.sin(th)], -1)
 
 
-def near(step=.105, faces=5200, dress=True):
+def near(step=.105, faces=5450, dress=True):
     M = mesh.Mesh()
     B, legs = body()
     axis = Body(2).limb([(0, -11, 2), (0, 11, 2)], [2.4, 2.4], n=2)
@@ -87,12 +93,15 @@ def near(step=.105, faces=5200, dress=True):
         return M, B
     g = np.random.default_rng(3)
     # the long roots of its back
-    for i in range(13):
-        a = -.75+i*.265+g.uniform(-.08, .08)
-        y = np.linspace(-10.3+g.uniform(0, 2.4), 10.2-g.uniform(0, 2.6), 17)
-        w = a+.20*np.sin(y*.42+i*1.7)
-        P = np.array([ring(B, q, t, .03) for q, t in zip(y, w)])
-        B.lay(M, P, g.uniform(.13, .23), .4, STRAND, g.uniform(.82, 1.05), 4, .02)
+    for i in range(5):
+        a = -.5+i*.62+g.uniform(-.08, .08)
+        y = np.linspace(-10.2+g.uniform(0, 2.4), 10.-g.uniform(0, 2.6), 15)
+        B.wrap(M, np.array([ring(B, q, t, .03) for q, t in zip(y, a+.24*np.sin(y*.42+i*1.7))]), g.uniform(.12, .19), .4, STRAND, g.uniform(.82, 1.05), ease=3)
+    for i in range(11):          # its ribs, seen from outside: a root over the crest of each
+        y = (i-5)*1.62
+        t = np.linspace(-.72+.2*math.sin(i*1.9), 1.62+.18*math.sin(i*2.7), 9)
+        B.wrap(M, np.array([ring(B, y-.30*math.sin(q*2.2), q, .05) for q in t]), g.uniform(.15, .23), .3, STRAND, g.uniform(.9, 1.12), ease=1, foot=.4)
+    spine(M, B)
     # ribs, inside
     for i, y in enumerate(np.linspace(-8.2, 8.2, 11)):
         t = np.linspace(-.85, (2.25 if abs(y+.4) > 7.4 else 1.62)+.12*math.sin(i*2.1), 9)
@@ -117,6 +126,21 @@ def near(step=.105, faces=5200, dress=True):
         tube(M, P, [.20, .17, .13, .09, .05], 5, STRAND, g.uniform(.82, 1.))
     collide(M, legs)
     return M, B
+
+
+SPINE = [(-9.2, .7, .2), (-8.2, 1.15, -.1), (-7.0, .55, .3), (-6.1, 1.5, .1), (-4.7, .9, -.25), (-3.6, 1.25, .25), (-2.2, .5, 0), (-1.2, 1.45, -.2), (.2, .95, .2),
+         (1.5, 1.35, .05), (2.6, .6, -.3), (3.7, 1.55, .2), (5.0, 1.0, -.1), (6.2, 1.2, .3), (7.4, .65, -.2), (8.5, .95, .1)]          # where along, how long, how far to one side
+
+
+def spine(M, B, sides=5):
+    """Broken roots along the ridge of its back, no two alike: some are snapped short, some bend over."""
+    for i, (y, L, q) in enumerate(SPINE):
+        t = 1.12+q
+        p, o = ring(B, y, np.array([t]), -.18)[0], V(math.cos(t), 0, math.sin(t))
+        lean = V(-.25*math.sin(i*2.1), .55*math.sin(i*1.3+.5), 0)
+        c = p+o*(.24+L*.55)+lean*L*.35
+        e = p+o*(.24+L)+lean*L*(1.0+.4*(i % 3))-(0, 0, .25*L*(i % 3 == 1))
+        tube(M, [p, p+o*.34, c, e], [.40, .24, .17, (.05, .11, .08)[i % 3]], sides, STRAND, .95, round_=(1.2, .2, .5)[i % 3])
 
 
 def ends(M, legs):
@@ -162,5 +186,6 @@ def collide(M, legs):
 
 
 def far():
-    M, _ = near(.24, 1150, False)
+    M, B = near(.22, 1250, False)
+    spine(M, B, 3)
     return M

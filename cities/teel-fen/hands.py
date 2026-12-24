@@ -6,7 +6,8 @@ import math
 
 import numpy as np
 
-from stock import SKIN, V, tube, unit
+from stock import SKIN, V, mesh, tube, unit
+from grown import sheet  # noqa: E402  (stock says where it is)
 
 LENGTH = (.86, 1., .95, .78)          # of four fingers from the thumb's side
 
@@ -19,7 +20,22 @@ def finger(M, q, r, sides, mat, col, up, claw, point):
         tube(M, q, r, sides, mat, col, up=up, round_=claw)
 
 
-def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1., back=None, point=False):
+def foot(M, ring, r, mat, col, g, at, n, knee, wall, shade):
+    """From the first ring of an arm down to the wall: every other corner runs out over it as a root, and the edge lies in the wood."""
+    k = len(ring)-1
+    u = ring[:-1]-ring[:-1].mean(0)
+    u = unit(u-(u @ n)[:, None]*n)
+    far = np.array([g.uniform(4.2, 7.5) if i % 2 == 0 else 1.7 for i in range(k)])*r
+    low = wall(u*far[:, None])-n*.007
+    near = wall(u*np.where(np.arange(k) % 2 == 0, 2.1, 1.35)[:, None]*r)+n*np.where(np.arange(k) % 2 == 0, .75, .35)[:, None]*r
+    X = np.stack([np.vstack([q, q[:1]]) for q in (low, near, ring[:-1])])
+    N = unit(np.stack([np.vstack([u, u[:1]])*h+n*(1-h) for h in (.25, .5, .9)]))
+    s = np.arange(k+1)*2.2*r
+    UV = np.stack([np.stack([0*s+v*.16+at[0], s+at[2]], -1) for v in range(3)])/mesh.TILE[mat]
+    sheet(M, mat, X, UV, N, np.array([shade, shade*.95, (shade+col)/2])[:, None]*np.ones((1, 3)))
+
+
+def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.028, sides=4, segs=3, mat=SKIN, col=1., seed=0, claw=1.6, lengths=None, fused=None, uneven=0., thick=.36, wide=1., back=None, point=False, fat=.054):
     """Adds a hand whose wrist is at w. Returns the middle of the palm, or of the fist, and the way it opens."""
     g = np.random.default_rng(seed)
     w, d, p = V(*w), unit(V(*d)), V(*p)
@@ -28,13 +44,13 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
     palm = .50*size
     W = .225*size*wide*(1+.10*max(0, n-4))
     around = 6 if sides > 3 else 5 if fused is None else 4
-    if back:            # it comes out of a wall: `back` is three points where its root lies on the wall and lifts off, and the wall's colour there; that is part of the same tube
-        P, R = [V(*q) for q in back[0]]+[w+d*palm*.95], [wrist*.40, wrist*.95, wrist*1.15, W]
+    ramp = lambda n: np.r_[(back["shade"]+col)/2, [col]*(n-1)][:, None]*np.ones((1, 3)) if back else col          # the arm comes out of the wall's own colour
+    if back:            # it comes out of a wall, and a root spreads over the wall round its foot: `back` says where and how
+        P, R = [V(*back["knee"]), w+d*palm*.95], [wrist*.98, W]
     else:
         P, R = [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W]
-    dark = lambda n: np.interp(np.arange(n), [0, 1, 2, 3], [back[1], back[1]*.95, (back[1]+col)/2, col])[:, None]*np.ones((1, 3)) if back else col          # the colour of the wall at its root
     k = lengths or [LENGTH[min(3, round(i*3/max(n-1, 1)))] for i in range(n)]
-    r = min(.054*size, .92*W/max(n, 1)) if n else 0
+    r = min(fat*size, .92*W/max(n, 1)) if n else 0
     pads = []
     if fused is not None:               # a mitten or a paddle: one mass for all the fingers, and one tube with the palm
         a = curl*1.9
@@ -43,10 +59,12 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
             t = a*(j+.6)/segs
             q.append(q[-1]+(d*math.cos(t)+p*math.sin(t))*fused*size/segs)
         k = segs+1
-        tube(M, P[:-1]+q, np.r_[R[:-1], np.interp(np.arange(k), [0, max(1, k-2), k-1], [W, W*1.06, W*.66])], around, mat, dark(len(P)-1+len(q)), up=out, flat=max(thick, .46) if back else thick, round_=.35)
+        X = tube(M, P[:-1]+q, np.r_[R[:-1], np.interp(np.arange(k), [0, max(1, k-2), k-1], [W, W*1.06, W*(.52 if back else .66)])], around, mat, ramp(len(P)-1+len(q)), up=out, flat=max(thick, .46) if back else thick, round_=.9 if back else .35)
         n = 0
     else:
-        tube(M, P, R, around, mat, dark(len(P)) if back else col, up=out, flat=max(thick, .46) if back else thick, tip=n > 0, round_=.25)
+        X = tube(M, P, R, around, mat, ramp(len(P)), up=out, flat=max(thick, .46) if back else thick, tip=n > 0, round_=.25)
+    if back:
+        foot(M, X[0], wrist, mat, col, g, **back)
     for i in range(n):
         x = 0 if n == 1 else 1-2*i/(n-1)
         a = x*fan

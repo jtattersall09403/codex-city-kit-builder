@@ -284,6 +284,25 @@ class Body:
         sheet(M, mat, X, UV, NN, col)
         return P
 
+    def wrap(self, M, P, r, tip=.35, mat=STRAND, col=1., ease=2, foot=.75, out=.25):
+        """A root that crosses the face along P and bridges whatever dips under it, where `lay` would end. Its two edges go well below the face."""
+        P = self.seat(P)
+        N = self.grad(P)
+        for _ in range(ease):          # stiff: it does not follow every fold
+            P[1:-1], N[1:-1] = (P[:-2]+2*P[1:-1]+P[2:])/4, (N[:-2]+2*N[1:-1]+N[2:])/4
+        N = unit(N)
+        P = P+N*np.maximum(-self(P), 0)[:, None]          # and never dives under it
+        T = unit(np.gradient(P, axis=0))
+        S = unit(np.cross(N, T))
+        t = np.linspace(0, 1, len(P))
+        R = r*np.interp(t, [0, .15, .6, 1], [foot, 1, .85, tip])*(1+.12*np.sin(t*9+r*400))
+        a = np.array([-1.75, -.62, .62, 1.75])
+        X = P[:, None]+(S[:, None]*np.sin(a)[None, :, None]*1.15+N[:, None]*(np.cos(a)+out-.3*(abs(a) > 1))[None, :, None])*R[:, None, None]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        o = self.rng.random(2)*3
+        sheet(M, mat, X, np.stack(np.broadcast_arrays((s+o[0])[:, None], a[None]*R[:, None]+o[1]), -1)/mesh.TILE[mat], unit(S[:, None]*np.sin(a)[None, :, None]+N[:, None]*np.cos(a)[None, :, None]*1.1), col)
+        return P
+
 
 def sheet(M, mat, X, UV, N, col=1.):
     """A grid of corners as faces that look the way their normals do."""

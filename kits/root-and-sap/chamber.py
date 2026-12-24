@@ -21,6 +21,7 @@ class Chamber:
         self.path = spline(line, 240)
         self.len = np.r_[0, np.cumsum(np.linalg.norm(np.diff(self.path, axis=0), axis=1))]
         self.end = float(self.len[-1])-short
+        self.cuts = [0., self.end]          # where it is cut into lengths: set this before the first wall
         self._half, self.w = half, np.random.default_rng(seed).uniform(0, 6.28, 3)
         self.shade = lambda s: .75+0*np.asarray(s, float)
 
@@ -56,6 +57,22 @@ class Chamber:
         c = np.stack([m[..., 0], m[..., 1], np.full(np.shape(m[..., 0]), 1.2)], -1)-self.skin(s, f)
         return np.where((n*c).sum(-1, keepdims=True) < 0, -n, n)
 
+    def face(self, s, f, around=12, e=1e-4):
+        """The same point on the wall as it is drawn: on its flat triangles, which stand off the smooth `skin` by some centimetres. Whatever grows out of the wall starts here."""
+        s, f = np.broadcast_arrays(np.asarray(s, float), np.asarray(f, float))
+        F = np.linspace(-.03, math.pi+.03, around)
+        S = np.unique(np.concatenate([self.rows(a, b) for a, b in zip(self.cuts, self.cuts[1:])]).round(9))
+        i, j = np.clip(np.searchsorted(S, s, "right")-1, 0, len(S)-2), np.clip(np.searchsorted(F, f, "right")-1, 0, around-2)
+        u, v = ((s-S[i])/(S[i+1]-S[i]))[..., None], ((f-F[j])/(F[j+1]-F[j]))[..., None]
+        a, b, c, d = self.skin(S[i], F[j]), self.skin(S[i], F[j+1]), self.skin(S[i+1], F[j+1]), self.skin(S[i+1], F[j])
+        return np.where(v >= u, a+v*(b-a)+u*(c-b), a+u*(d-a)+v*(c-d))
+
+    def beside(self, s, f, D):
+        """The points of the drawn wall that lie D (vectors along the wall, in metres) from the point (s, f)."""
+        D, e = np.atleast_2d(D), .02
+        a, b = (self.skin(s+e, f)-self.skin(s-e, f))/(2*e), (self.skin(s, f+e)-self.skin(s, f-e))/(2*e)
+        return self.face(np.clip(s+D @ a/(a @ a), .03, self.end-.03), np.clip(f+D @ b/(b @ b), 0, math.pi))
+
     def rows(self, s0, s1, step=.55):
         return np.linspace(s0, s1, round((s1-s0)/step)+1)
 
@@ -64,7 +81,7 @@ class Chamber:
         S, F = self.rows(s0, s1), np.linspace(-.03, math.pi+.03, around)
         s, f = np.meshgrid(S, F, indexing="ij")
         P, N = self.skin(s, f), self.inward(np.clip(s, .05, self.end-.06), f)
-        UV = np.stack([s, (f-math.pi/2)*2.1], -1)/mesh.TILE[STRAND]
+        UV = np.stack([s*1.9, (f-math.pi/2)*2.1*2.6+.35*np.sin(s*.8)], -1)/mesh.TILE[STRAND]          # strands as thick as an arm, not as thick as a person
         a = np.searchsorted(S, hole[0])-1 if hole else -1
         b = np.searchsorted(F, hole[1])-1 if hole else 0
         for i in range(len(S)-1):
@@ -82,13 +99,14 @@ class Chamber:
 
     def vein(self, M, S, F, r, tip=.4, mat=STRAND, col=.9, n=None):
         """A root laid along the wall through the points (S, F), its lower half sunk in it."""
-        n = n or max(4, round(np.linalg.norm(np.diff(self.skin(S, F), axis=0), axis=1).sum()/.42))
+        n = n or max(4, round(np.linalg.norm(np.diff(self.skin(S, F), axis=0), axis=1).sum()/.30))
         q = spline(np.stack([S, F], 1), n)
-        P, N = self.skin(q[:, 0], q[:, 1]), self.inward(q[:, 0], q[:, 1])
+        P, N = self.face(q[:, 0], np.clip(q[:, 1], 0, math.pi)), self.inward(q[:, 0], q[:, 1])
         T = unit(np.gradient(P, axis=0))
         B = unit(np.cross(N, T))
         t = np.linspace(0, 1, n)
-        R = r*np.interp(t, [0, .15, .7, 1], [.8, 1, .85, tip])*(1+.15*np.sin(t*11+r*90))
+        R = r*np.interp(t, [0, .15, .7, 1], [.35, 1, .85, tip])*(1+.15*np.sin(t*11+r*90))
+        P = P-N*(r*np.interp(t, [0, .1, .9, 1], [.9, 0, 0, .9]))[:, None]          # both its ends go back into the wall
         A = np.linspace(-1.15, 1.15, 3)
         X = P[:, None]+(B[:, None]*np.sin(A)[None, :, None]*1.2+N[:, None]*(np.cos(A)*1.5-.64)[None, :, None])*R[:, None, None]
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
@@ -102,11 +120,11 @@ class Chamber:
             c += g.uniform(-.3, .3)
             a, b = [(.02, 2.7), (3.12, .5), (.02, 3.1), (3.1, 1.1)][g.integers(4)]
             k = np.linspace(0, 1, 5)
-            self.vein(M, c+g.uniform(-.5, .5)*k+.24*np.sin(np.arange(5)*2.1+c), a+(b-a)*k, g.uniform(.06, .11), tip=.12, n=10, col=float(self.shade(c))*1.2)
+            self.vein(M, c+g.uniform(-.5, .5)*k+.24*np.sin(np.arange(5)*2.1+c), a+(b-a)*k, g.uniform(.06, .11), tip=.12, n=15, col=float(self.shade(c))*1.2)
         for k in range(long):
             a = g.uniform(.3, 2.8)
             S = np.linspace(s0+.1, s1-.1, 6)
-            self.vein(M, S, np.clip(a+.38*np.sin(S*1.5+k*2), .12, 3.02), g.uniform(.04, .08), tip=.1, n=14, col=float(self.shade(S.mean()))*1.1)
+            self.vein(M, S, np.clip(a+.38*np.sin(S*1.5+k*2), .12, 3.02), g.uniform(.04, .08), tip=.1, n=18, col=float(self.shade(S.mean()))*1.1)
 
     def solids(self, M, s0, s1, step=1.5):
         """What one walks into: the wall as upright solids, the floor as flat ones."""

@@ -13,7 +13,7 @@ a = [q for q in sys.argv[1:] if q != "--"]
 big = "--big" in a
 out, *want = [q for q in a if q != "--big"]
 D = pickle.loads((HERE/"draft"/"maps"/"room.pkl").read_bytes())
-S = Inside(D["skins"], D["maps"], ambient=.5, tone=(.86, .93, 1.), lit="RooAmber", glow=2.6)
+S = Inside(D["skins"], D["maps"], ambient=1., tone=(.86, .93, 1.), lit="RooAmber", glow=2.6)
 for k, m in D["pieces"].items():
     S.piece(k, {q: [np.frombuffer(v[0], "f4").reshape(v[1]) for v in vs] for q, vs in m.items()})
     S.place(k, (0, 0, 0), 0, 1)
@@ -25,11 +25,11 @@ for q in D["lights"]:
         o = S.b.data.objects.new("beam", L)
         o.location = (x, y, z+.1)
         S.s.collection.objects.link(o)
-        S.lamp((x, y, 1.1), (.80, .92, .84), 60, .5, False)
+        S.lamp((x, y, 1.1), (.80, .92, .84), 190, .5, False)
     else:
-        S.lamp((x, y, z), (1., .56, .18), 42, .5, False)
+        S.lamp((x, y, z), tuple(q["colour"]), 110*q["strength"], .5, False)
 for x, y, _ in D["line"]:          # the even low light a room of the game has everywhere
-    S.lamp((x, y, 1.7), (.80, .84, .80), 34, .8, False)
+    S.lamp((x, y, 1.7), (.80, .84, .80), 90, .8, False)
 for n, (eye, aim, lens) in D["views"].items():
     if not want or n in want:
         S.shoot(Path(out)/f"r_{n}.jpg", eye, aim, lens, size=(1280, 803) if big else (760, 477), spp=24 if big else 10)

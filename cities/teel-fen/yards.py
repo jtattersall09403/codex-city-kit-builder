@@ -74,7 +74,7 @@ def lip():
               it("water", "wide jar", "store", "creek water, left to clear", PAA, at="wood", side="front", gap=.15),
               it("basket", "lidded basket", "store", "dried fish", PAA, at="wood", side="back", gap=.12),
               it("hides", "hide frame", "store", "a hide on the stretch, out of the rain and in the smoke", PAA, at="stool", side="back", gap=1.0),
-              it("sack", "tied sack", "store", "salt", PAA, at="basket", side="back", gap=.1)]
+              it("sack", "tied sack", "store", "salt", PAA, at="basket", side="left", gap=.1)]
     b = [round(float(v), 3) for v in (hx, hy, .035)]
     return S.record(PAA, "the pot and the tanning rack under the egg's lip", things, (.6, -3.6), (1.2, -5.0), "works", (0, 0), free="round the fire",
                     people=[dict(who=PAA, at="stool", side="front", does="cooks")], fires=[dict(id="pot", kind="cook", at=b, width=.9, light=True, light_at=[b[0], b[1], .8], fixture="ARGTeelHearth")], where="the tree")

@@ -794,10 +794,11 @@
     "cities/teel-fen"
    ],
    "places": [
+    "outpost-m13-m65",
     "outpost-m6-m66"
    ],
    "session": "cloud session, pull request 13",
-   "cost": "81,381 triangles, 67 draws outside; 13,838 in the room of hands; the five sheets of its family and none of its own",
+   "cost": "82,616 triangles, 67 draws outside; 13,686 in the room of hands; the five sheets of its family and none of its own",
    "own": [
     "the line of root people",
     "the last figure, with and without her face",
@@ -805,7 +806,10 @@
     "the egg",
     "the room of hands"
    ],
-   "owed": []
+   "owed": [],
+   "models": [
+    "teelfen:"
+   ]
   },
   {
    "kind": "city",
@@ -1260,42 +1264,6 @@
    "held": [
     "every Hist tree: a stand-in here, the held tree in the mod",
     "every loose thing a player can take"
-   ]
-  },
-  {
-   "id": "teel-fen",
-   "name": "Teel-Fen",
-   "kind": "city",
-   "state": "in work",
-   "look": "A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water",
-   "family": [
-    "root-and-sap"
-   ],
-   "branch": "build/teel-fen",
-   "folders": [
-    "cities/teel-fen"
-   ],
-   "places": [
-    "outpost-m13-m65"
-   ],
-   "models": [
-    "teelfen:"
-   ],
-   "own": [
-    "the figures, the egg and the beast"
-   ],
-   "by": "Teel-Fen cloud session, pull request 13",
-   "repo": "kits",
-   "updated": "2026-12-24",
-   "held": [
-    "every Hist tree: a stand-in here, the held tree in the mod",
-    "every loose thing a player can take"
-   ],
-   "borrows": [
-    {
-     "file": "cities/gideon/interior/furnish.py",
-     "why": "the one furnishing check; it still sits in the city folder it began in"
-    }
    ]
   },
   {
