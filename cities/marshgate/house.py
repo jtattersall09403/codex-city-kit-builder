@@ -225,7 +225,7 @@ def roof(M, R):
         for t in (.4, .72):
             pole(M, at(-.96, t, -.20, side), at(.96, t, -.20, side), .035, R, col=.5, sides=5, bow=.0)
     for s in (-1, 1):                                       # the gables lean out: a reed screen under each horn
-        P = np.array([[np.array([s*(4.15+.75*(1-h)), yc+k*(hy-.25)*(1-h)**.93, EAVE-.30+(ridge(4.6)-EAVE-.1)*h]) for k in np.linspace(-1, 1, 7)] for h in np.linspace(0, .97, 5)])
+        P = np.array([[np.array([s*(4.15+.75*(1-h)), yc+k*(hy-.10)*(1-h)**.84, EAVE-.30+(ridge(4.6)-EAVE-.1)*h]) for k in np.linspace(-1, 1, 7)] for h in np.linspace(0, .97, 5)])
         a2, b2 = fibre.rows()["cane"] if "cane" in fibre.rows() else (a, b)
         for o, sg in ((.02, 1), (-.02, -1)):
             Q = P+[s*o, 0, 0]

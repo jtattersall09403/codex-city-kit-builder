@@ -1,6 +1,6 @@
 {
 "ARGCbAdit": {
-"triangles": 6734,
+"triangles": 6725,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbOld",
@@ -57,7 +57,7 @@
 "radius": 85.9
 },
 "ARGCbHeadframe": {
-"triangles": 9980,
+"triangles": 9972,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -123,7 +123,7 @@
 "radius": 97.8
 },
 "ARGCbHollow": {
-"triangles": 13819,
+"triangles": 13711,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFloor",
@@ -140,7 +140,7 @@
 "big": true
 },
 "ARGCbHut": {
-"triangles": 6297,
+"triangles": 6280,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbPane",
@@ -156,7 +156,7 @@
 "big": true
 },
 "ARGCbHutDoor": {
-"triangles": 695,
+"triangles": 696,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbTar"
@@ -452,7 +452,7 @@
 "big": true
 },
 "ARGCbPanHouse": {
-"triangles": 15223,
+"triangles": 15212,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -469,7 +469,7 @@
 "big": true
 },
 "ARGCbPanHouseDoor": {
-"triangles": 769,
+"triangles": 771,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbTar"
@@ -531,7 +531,7 @@
 "big": true
 },
 "ARGCbPanWall2": {
-"triangles": 6973,
+"triangles": 6974,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -547,7 +547,7 @@
 "big": true
 },
 "ARGCbPanWall3": {
-"triangles": 6110,
+"triangles": 6112,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -579,7 +579,7 @@
 "big": true
 },
 "ARGCbPanWall5": {
-"triangles": 7662,
+"triangles": 7658,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -596,7 +596,7 @@
 "big": true
 },
 "ARGCbPanWall6": {
-"triangles": 6064,
+"triangles": 6063,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -612,7 +612,7 @@
 "big": true
 },
 "ARGCbPanWall7": {
-"triangles": 7306,
+"triangles": 7304,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -628,7 +628,7 @@
 "big": true
 },
 "ARGCbShed": {
-"triangles": 9661,
+"triangles": 9673,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -688,7 +688,7 @@
 "big": true
 },
 "ARGCbWell": {
-"triangles": 1697,
+"triangles": 1701,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbOld",

@@ -30,6 +30,14 @@ def ell(x, y, a):
     return q+.10*np.sin(3*np.arctan2(y-POOL[1], x-POOL[0])+1)
 
 
+def whole(T, n, least=150):
+    """Which faces belong to the rock itself: a crumb that the cuts have left in the air is not made."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, of = connected_components(coo_matrix((np.ones(2*len(T)), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), shape=(n, n)))
+    return np.bincount(of[T[:, 0]])[of[T[:, 0]]] >= least
+
+
 def _block(at, lo, hi, solid, cuts, tris, inner, name):
     """A rock in the open with hollows in it. cuts: (wall, floor, rough); inner(m): which faces are salt."""
     U = salt.Hollow(lo, hi, .16)
@@ -41,6 +49,7 @@ def _block(at, lo, hi, solid, cuts, tris, inner, name):
     V, T, deep, N = U.skin(tris, rim=False)
     g = low(at, V)
     T = T[(V[T][..., 2]-g[T]).max(1) > -.12]                # what lies wholly under the ground is not made
+    T = T[whole(T, len(V))]
     m = V[T].mean(1)
     M = mesh.Mesh()
     s = inner(m)

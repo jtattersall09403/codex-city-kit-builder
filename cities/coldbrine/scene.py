@@ -64,7 +64,7 @@ def make(want=None):
     if want is None or "rocks" in want:
         import rocks
         for z, ring in rocks.waters():
-            B.poly("brine", [(*p, z) for p in ring])
+            B.poly("pool", [(*p, z) for p in ring])
     far = mesh.Mesh()                                       # the country past the edge of the heights: bare, so that no picture ends in the air
     T = [(-600, -600), (700, -600), (700, land.YS[0]+2), (-600, land.YS[0]+2)], [(land.XS[-1]+15, -150), (700, -150), (700, 600), (land.XS[-1]+15, 600)], [(-600, -150), (land.XS[0]+2, -150), (land.XS[0]+2, 600), (-600, 600)]
     for t in T[:1]+T[2:]:

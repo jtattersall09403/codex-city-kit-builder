@@ -74,7 +74,7 @@ def crown(M, seed, swell=0., cut=None, end=False, notch=False, tail=1., nx=22, n
             q[hit, 1] = GAP_Z-.05
             q[wall, 0] = np.minimum(q[wall, 0], NOTCH[1])
         P[i] = np.column_stack((np.full(nt+1, x)+(0 if cut is not None and x > cut-.3 or d < .02 else .22*np.sin(z*1.7+i*2.3+u)), q))
-        tone = np.clip(.50+.55*k, .32, 1.)*np.interp(q[:, 1], [3.6, 4.6, 5.6, 7.5, 12], [.45, .50, .62, .90, 1.1])
+        tone = np.clip(.50+.55*k, .32, 1.)*np.interp(q[:, 1], [3.6, 4.6, 5.6, 7.5, 12], [.80, .72, .66, .90, 1.1])
         C[i] = np.clip(tone, .2, 1.)
     P[:, -1], C[:, -1] = P[:, 0], C[:, 0]
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
@@ -149,7 +149,7 @@ def leaves(M, P, seed, n=430, skirt=26, vault=16, keep=lambda p: True):
         p = P[i, j]+[0, 0, .2]
         L = g.uniform(.9, 1.7)
         an = g.uniform(0, 3.14)
-        card(M, p, np.array([math.cos(an), math.sin(an), 0]), np.array([0, 0, -1.]), L*.5, L, np.array([0, 0, -1.]), ("beard", "trails", "beard", "curtain")[g.integers(4)], g.uniform(.35, .6), g.random() < .5)
+        card(M, p, np.array([math.cos(an), math.sin(an), 0]), np.array([0, 0, -1.]), L*.5, L, np.array([0, 0, -1.]), ("beard", "trails", "beard", "curtain")[g.integers(4)], g.uniform(.7, 1.05), g.random() < .5)
 
 
 def card(M, top, side, down, w, h, N, cell, col, mirror=False, bow=0.):
@@ -172,12 +172,12 @@ def card(M, top, side, down, w, h, N, cell, col, mirror=False, bow=0.):
         M.quad(LEAF, *q, uv, col, [nn]*4)
 
 
-def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, n=4):
+def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, n=3, bow=None):
     """A prop root: out of the trunk at a, up over its knee and down to b, thinning a little, and thick again where it goes in. Its foot is buried."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     d = b-a
     k = knee
-    w = np.array([-d[1], d[0], 0])*R.uniform(-.10, .10)
+    w = np.array([-d[1], d[0], 0])*R.uniform(-.10, .10) if bow is None else np.array([bow, 0, 0])
     pts = [a, a+[d[0]*.22, d[1]*.22, k], a+[d[0]*.55, d[1]*.55, k*.72]+w, a+np.array([d[0]*.84, d[1]*.84, 0])+[0, 0, d[2]*.45+k*.2]+w*.6, b+[0, 0, .25], b-[0, 0, .35]]
     P = curve(pts, n)
     t = np.linspace(0, 1, len(P))
@@ -222,7 +222,34 @@ def shackle(M, p, out, R, chain=5, deep=.0, seed=0):
         craft.rope(M, cuff, .013, RUST, "bar", sides=5)
 
 
-def trunks(M, seed, side, xs, top=7.4, sides=7):
+def mussels(M, P, rr, R):
+    """Shells in a crowd on a root, from the water to the old high line: blue-black, their sharp ends in the bark."""
+    I = np.flatnonzero((P[:, 2] > -.05) & (P[:, 2] < 1.15))
+    if len(I) < 2 or R.random() < .2:
+        return
+    face = -np.sign(P[I[0], 1])
+    for _ in range(R.randint(9, 17)):
+        z = min(R.uniform(.02, .75), R.uniform(.02, 1.1))
+        i = I[np.argmin(np.abs(P[I, 2]-z))]
+        j = min(i+1, len(P)-1) if P[min(i+1, len(P)-1), 2] < P[i, 2] else i-1
+        k = np.clip((z-P[i, 2])/(P[j, 2]-P[i, 2]-1e-9), -.3, 1)
+        a = R.gauss(0, .75)
+        n = np.array([math.sin(a), face*math.cos(a), R.uniform(.0, .35)])
+        n = unit(n)
+        c = P[i]+(P[j]-P[i])*k+n*rr[i]*.93
+        up = unit(np.array([R.gauss(0, .6), R.gauss(0, .3), 1.])*R.choice((1, -1, 1)))
+        up = unit(up-n*(up@n))
+        s = np.cross(up, n)
+        L = R.uniform(.045, .085)
+        ring = [c-up*L, c+s*L*.50+up*L*.25, c+up*L, c-s*L*.50+up*L*.25]
+        top = c+n*L*.62+up*L*.2
+        col = np.array([.20, .24, .36])*R.uniform(.7, 1.7)
+        for p, q in zip(ring, ring[1:]+ring[:1]):
+            t = (p, q, top) if np.cross(q-p, top-p)@(p+q+top-3*c+n*.02) > 0 else (q, p, top)
+            M.tris(BARK, np.array([t]), np.array([[(.1, .1), (.16, .1), (.13, .16)]]), col)
+
+
+def trunks(M, seed, side, xs, top=7.4, sides=6):
     """Trunks on one hand of the channel. Each is two or three strands wound about each other; they lean, so that they cross their neighbours'."""
     R = rand(f"trunk{seed}{side}")
     feet = []
@@ -233,18 +260,18 @@ def trunks(M, seed, side, xs, top=7.4, sides=7):
         k = R.choice((2, 3, 3))
         ph = R.uniform(0, 6)
         for q in range(k):
-            t = np.linspace(0, 1, 7)
+            t = np.array([0, .05, .16, .32, .52, .76, 1])   # their lower end draws in to a knot among the legs
             a = ph+q*math.tau/k+t*R.uniform(1.8, 3.2)
-            rad = np.interp(t, [0, .25, .7, 1], [.26, .15, .20, .55])
+            rad = np.interp(t, [0, .12, .25, .7, 1], [.06, .20, .15, .20, .55])
             P = np.stack([x+lean*t+np.cos(a)*rad, u+side*.5*t*t+np.sin(a)*rad, z-.30+(top-z+.3)*t], -1)
-            r = np.interp(t, [0, .2, 1], [.30, .215, .15])*R.uniform(.85, 1.2)
-            tube(M, BARK, P, r, sides, np.interp(P[:, 2], [3, 5.2, 7], [.80, .55, .30]), u=R.random(), lumps=.10)
+            r = np.interp(t, [0, .05, .16, .3, 1], [.06, .24, .28, .215, .15])*R.uniform(.85, 1.2)
+            tube(M, BARK, P, r, sides, np.interp(P[:, 2], [3, 5.2, 7], [.95, .85, .62]), u=R.random(), lumps=.10)
         hull(M, np.array([x, u, z-.3]), np.array([x+lean*.7, u+side*.25, 6.]), .36)
         feet.append((x, u, z))
     return feet
 
 
-def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=4, outer=(3, 4), n=4):
+def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=3):
     """Every root of one section. way: (x, side): a gap in the roots wide enough to walk in by."""
     R = rand(f"roots{seed}")
     F = {s: trunks(M, seed, s, [x+R.uniform(-.35, .35) for x in xs]) for s in (1, -1)}
@@ -260,27 +287,35 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=4, outer=(3, 4), n=4):
                     bx = way[0]+math.copysign(R.uniform(1.15, 1.5), bx-way[0])
                 z0 = z+R.uniform(-.25, .35)
                 leg(M, (x+sp*.18, u+s*.15, z0), (bx, by, FOOT), R.uniform(.35, .85), R.uniform(.135, .215), R, n=n)
+            if clear(x, s):                                  # the first root of all, straight under the trunk: it carries it
+                b = R.uniform(-.35, .35)
+                P = np.array([(x, u, z+.35), (x+b*.2, u+s*.02, z-.35), (x+b*.7, u-s*.06, 1.5), (x+b, u-s*.03, .5), (x+b*1.1, u, -.5)])
+                tube(M, BARK, P, np.array([.20, .25, .17, .17, .24])*R.uniform(.85, 1.1), 6, [.8, .85, .9, .6, .45], u=R.random(), lumps=.12)
             for q in range(2):                               # down into the water
                 bx = x+(q-.5)*R.uniform(1.0, 2.2)
                 if not clear(bx, s):
                     bx = way[0]+math.copysign(R.uniform(1.15, 1.4), bx-way[0])
-                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.15, .45), R.uniform(.11, .17), R, 6, n=n)
+                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.30, .75), R.uniform(.12, .19), R, 6, n=4, bow=R.uniform(-.55, .55))
+                mussels(M, P, rr, R)
                 if q == 0 and R.random() < .72:
                     i = int(np.argmin(np.abs(P[:, 2]-R.uniform(.85, 1.35))))
                     shackle(M, P[i]-np.array([0, s*rr[i]*.86, 0]), (0, -s, 0), R, chain=R.choice((0, 0, 3, 5, 6)), deep=R.choice((0, .06, .1)))
     for q in range(cross):                                   # the ribs: right across, high over the water, into the other hand's trunks
         s = 1 if q % 2 else -1
-        x = (q+.5)*SL/cross+R.uniform(-.4, .4)
-        x2 = x+R.uniform(-1.3, 1.3)
+        x, u1, z1 = F[s][(q*2+q//3) % 3]                     # out of one trunk and into another: no end is ever free
+        x2, u2, z2 = F[-s][(q*2+q//3+R.choice((0, 0, 1, -1))) % 3]
         h = R.uniform(3.2, 3.75)
-        P = curve([(x, s*3.3, 2.7), (x+.2*(x2-x), s*2.0, h-.15), (x+.5*(x2-x), 0, h+.12), (x+.8*(x2-x), -s*1.9, h-.35), (x2, -s*3.2, R.uniform(2.3, 2.8))], 5)
+        P = curve([(x, u1, z1+.05), (x+.2*(x2-x), s*2.0, h-.15), (x+.5*(x2-x), 0, h+.12), (x+.8*(x2-x), -s*1.9, h-.35), (x2, u2, z2+.05)], 4)
         t = np.linspace(0, 1, len(P))
-        tube(M, BARK, P, R.uniform(.12, .19)*np.interp(t, [0, .5, 1], [1.2, .85, 1.1]), 7, .62, u=R.random(), lumps=.12)
+        tube(M, BARK, P, R.uniform(.17, .25)*np.interp(t, [0, .5, 1], [1.25, .82, 1.15]), 7, 1., u=R.random(), lumps=.12)
+        if q == 1:                                           # a ring on its chain, at head height over a boat, and the bark grown over its staple
+            i = int(np.argmin(np.abs(P[:, 1]-R.choice((-1, 1))*R.uniform(1.0, 1.5))))
+            shackle(M, P[i]-[0, 0, .12], (math.copysign(1, R.random()-.5), 0, 0), R, chain=R.choice((7, 9, 10)))
         if R.random() < .8:                                  # a thin one that parted from it
-            i = R.randint(6, 12)
+            i = R.randint(5, 10)
             e = np.array([P[i, 0]+R.uniform(-1.1, 1.1), R.choice((-1, 1))*1.75, -1.1])
             q2 = curve([P[i], (P[i]+e)/2+[0, .35*np.sign(e[1]), .9], e+[0, 0, 1.2], e], 4)
-            tube(M, BARK, q2, np.linspace(.075, .05, len(q2)), 5, .55, u=R.random())
+            tube(M, BARK, q2, np.linspace(.085, .055, len(q2)), 5, .85, u=R.random())
     for q in range(9):                                       # new roots that hang and have not yet reached the water
         x, y = R.uniform(.3, SL-.3), R.uniform(-1.5, 1.5)
         L = R.uniform(.5, 1.6)

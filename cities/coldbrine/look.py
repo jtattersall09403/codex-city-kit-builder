@@ -17,7 +17,7 @@ VIEWS = views.VIEWS
 def skins():
     from stock import LOOKS
     S = {k: (1, (.4, .35, .25), v["gloss"], v["spec"]) for k, v in LOOKS.items()}
-    S.update(land=(1, (.115, .105, .045), 12, .1), water=(1, (.010, .014, .010), 400, .5), brine=(1, (.6, .6, .6), 400, .5), smoke=(1, (.5, .5, .5), 2, 0.))
+    S.update(pool=(1, (.6, .6, .6), 400, .5), land=(1, (.115, .105, .045), 12, .1), water=(1, (.010, .014, .010), 400, .5), brine=(1, (.6, .6, .6), 400, .5), smoke=(1, (.5, .5, .5), 2, 0.))
     return S
 
 
@@ -31,10 +31,10 @@ def lit(Base):
             new = k not in self.mats
             m = super().material(k)
             n, l = m.node_tree.nodes, m.node_tree.links
-            if new and k == "brine":                        # a finger of clear water: what lies under it, and the sky in it
+            if new and k in ("brine", "pool"):                        # a finger of clear water: what lies under it, and the sky in it
                 g, t, x, f = n.new("ShaderNodeBsdfGlossy"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeFresnel")
                 g.inputs["Roughness"].default_value = .02
-                t.inputs[0].default_value = (.92, .92, .92, 1)
+                t.inputs[0].default_value = (.92, .92, .92, 1) if k == "brine" else (.42, .66, .62, 1)
                 f.inputs[0].default_value = 1.28
                 l.new(f.outputs[0], x.inputs[0])
                 l.new(t.outputs[0], x.inputs[1])
@@ -78,7 +78,7 @@ def stage(night=False, sun=(42, 262)):
     from lite.show import Stage
     Lit = lit(Stage)
     Lit.night = night
-    S = Lit(skins(), cutout=("MgLeaf",), maps=HERE/"draft"/"maps", sun=(3, 205) if night else sun, sky=.035 if night else 1., both=("water", "land", "brine"))
+    S = Lit(skins(), cutout=("MgLeaf",), maps=HERE/"draft"/"maps", sun=(3, 205) if night else sun, sky=.035 if night else 1., both=("water", "land", "brine", "pool"))
     if night:
         S.b.data.lights["sun"].energy, S.b.data.lights["sun"].color = .25, (.5, .65, 1.)
     return S
@@ -104,11 +104,12 @@ def main(out, want):
     import scene
     Path(out).mkdir(parents=True, exist_ok=True)
     only = os.environ.get("ONLY")
-    for night, morning in ((False, False), (False, True), (True, False)):        # a view that looks at the side away from the evening sun is taken in the morning
-        W = [w for w in want if w.endswith("!") == night and (not night and w in views.MORNING) == morning]
+    for night, sun in ((False, (42, 262)), (False, (38, 120)), (False, views.LOW), (True, None)):        # a view that looks at the side away from the evening sun is taken in the morning
+        when = lambda w: (38, 120) if w in views.MORNING else views.LOW if w in views.LATE else (42, 262)
+        W = [w for w in want if w.endswith("!") == night and (night or when(w) == sun)]
         if not W:
             continue
-        S = stage(night, (38, 120) if morning else (42, 262))
+        S = stage(night, sun)
         D = scene.make(only.split(",") if only else None)
         for k, m in D["pieces"].items():
             S.piece(k, m)
