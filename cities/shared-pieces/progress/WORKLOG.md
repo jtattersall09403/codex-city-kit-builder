@@ -33,5 +33,5 @@ Brief: `docs/briefs/shared-pieces.md`. Branch `build/shared-pieces`. The code is
 - **Left to each place:** the counter under a canopy, a boat's mast and cargo, the stone foot of a lamp post, every colour.
 - **A round lashing for round posts, `works.bind`.** The square sleeve of `craft.turns` stands off a pole and shows a gap at its corners.
 - **`ironwork.ring` was inside out** and is turned round at its source: the game would have drawn only the far inner side of each drop ring. A place gets the cure when it next exports; its shape and sheet are the same.
-- **A canopy, a boat, a big pile and a jetty are over 1,500 triangles** (at most 2,900). They are whole built things of several metres, under the 6,000 limit of `docs/cost.md`, on one to three sheets.
+- **A canopy, a boat, a big pile and a jetty are over 1,500 triangles** (at most 3,140). They are whole built things of several metres, under the 6,000 limit of `docs/cost.md`, on one to three sheets.
 - **Pictures were made with Python 3.13 and Blender 5.1**, which is what this machine could install; the repository names 3.12 and 4.3. The code uses nothing that is new in them.

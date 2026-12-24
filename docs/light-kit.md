@@ -80,7 +80,7 @@ Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Dis
 | Your people's store jar ([picture](images/shared/jar.jpg)) | `wares.jar(goods, ware, h, r, lid=wood)` | which of your two wares, its height, a lid or none | 320 to 750 |
 | Full sacks stacked ([picture](images/shared/pile.jpg)) | `wares.pile(goods, tie, rows, wide)` | courses, and sacks across the foot | 820 to 1,910 |
 | Open boat with oars ([picture](images/shared/boat.jpg)) | `works.boat(l, b, d, wood, skin, fibre)` | `smooth` or `lapped` planks; the water is at z = 0; mast and cargo are your own | 1,690 to 1,890 |
-| Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 300 a metre |
+| Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 340 a metre |
 | Ladder ([picture](images/shared/ladder.jpg)) | `works.ladder(h, wood, fibre)` | the height of the floor it serves; `pole` or `bamboo` | 290 to 1,340 |
 | Stair between two rooms ([picture](images/shared/stairs.jpg)) | `st = rooms.stairs(lower, upper)`, then `works.stairs(st, wood)` | the two rooms. `lite/rooms.py` finds a place with headroom over every tread, or returns None and there is no stair | 560 to 990 |
 | One post, a boarded floor, a lashing on round wood | `works.pole`, `works.planks`, `works.bind` | what the rest is made of | 60 to 130 a post |

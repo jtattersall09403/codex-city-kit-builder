@@ -24,7 +24,7 @@ def made(n, i):
 def test_each_piece_is_whole_and_inside_its_cost(n, i):
     m, fires = made(n, i); parts = m.merged(); T = np.concatenate([q[0] for q in parts.values()])
     assert all(np.isfinite(q[k]).all() for q in parts.values() for k in range(4))
-    assert len(parts) <= 4 and 100 <= m.count <= 3000          # docs/cost.md: a piece is 300 to 1,500, a whole canopy or jetty more, none over 6,000
+    assert len(parts) <= 4 and 100 <= m.count <= 3600          # docs/cost.md: a piece is 300 to 1,500, a whole canopy or jetty more, none over 6,000
     if n in ('basket', 'jar', 'sack', 'crate', 'barrel', 'screen', 'ladder', 'cloth', 'mat', 'stairs', 'lantern'): assert m.count <= 1500
     lo, hi = m.bounds()
     if n in ('basket', 'jar', 'sack', 'crate', 'barrel', 'pile'): assert abs(lo[2]) < .02          # it stands on the floor

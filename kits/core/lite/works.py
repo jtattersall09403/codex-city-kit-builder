@@ -160,13 +160,13 @@ def boat(l, b, d, wood, skin='smooth', fibre=None, seats=3, oars=True, seed=0):
     if skin not in ('smooth', 'lapped'): raise ValueError(f'no skin {skin!r}')
     m, g, lap = Mesh(), np.random.default_rng(seed+3), skin == 'lapped'; N = 13; S = np.sin(np.linspace(-1, 1, N)*1.25)/math.sin(1.25); K = 4
     wide = (lambda s: b/2*(1-abs(s)**2.4)**.75) if lap else (lambda s: b/2*(1-abs(s)**2.6)**.7); top = (lambda s: d*(.60+.52*s*s)) if lap else (lambda s: d*(.55+.45*s*s*(1.1 if s > 0 else .9))); low = (lambda s: -.12+.42*d*abs(s)**3.2) if lap else (lambda s: -.38*d*(1-abs(s)**3)); flat = .16 if lap else .06
-    def at(s, t, q, off=0.): w = wide(s); return _arr([s*(l/2-.16*(1-t)*abs(s)), q*(w*(flat+(1-flat)*t**(.62 if lap else .55))+off*min(1, w/.20)), low(s)+(top(s)-low(s))*t**(1.35 if lap else 1.6)])
+    def at(s, t, q, off=0.): w = wide(s); return _arr([s*(l/2-.16*(1-t)*abs(s)), q*max(w*(flat+(1-flat)*t**(.62 if lap else .55))+off*(1 if off < 0 else min(1, w/.20)), .004 if w > .02 else 0), low(s)+(top(s)-low(s))*t**(1.35 if lap else 1.6)])
     for q in (-1, 1):
         for k in range(K):
             t0, t1 = k/K, (k+1)/K; row = BOARDS[(k*2+(k > 1)) % 4]; u0, c0 = g.random(), g.uniform(.84, 1.05)*(.70+.11*k); va, vb = .06, .94; o0, o1 = (.030, .008) if lap else (.0, .0); A = np.array([at(s, t0, q, o0) for s in S]); B = np.array([at(s, t1, q, o1) for s in S]); U = u0+S*l/2/wood.metres; uv = np.stack([np.column_stack((U, np.full(N, wood.v(row, vb)))), np.column_stack((U, np.full(N, wood.v(row, va))))])
             m.grid(wood.mat, np.stack([A, B]), uv, _arr([c0*.86, c0])[:, None]*np.ones(N), True, flip=q > 0)
             if lap and k: C = np.array([at(s, t0, q, .006) for s in S]); m.grid(wood.mat, np.stack([C, A]), uv, .34, False, flip=q > 0)          # the lap's own under edge, in shade
-            I0, I1 = (np.array([at(s, t, q, -.022) for s in S]) for t in (t0, t1)); m.grid(wood.mat, np.stack([I0, I1]), uv, _arr([c0*.55, c0*.74])[:, None]*np.ones(N), True, flip=q < 0)
+            I0, I1 = (np.array([at(np.clip(s, -.965, .965), t, q, -.022) for s in S]) for t in (t0, t1)); m.grid(wood.mat, np.stack([I0, I1]), uv, _arr([c0*.55, c0*.74])[:, None]*np.ones(N), True, flip=q < 0)
             if not lap and k: _seam(m, wood, [at(s, t0, q, .002) for s in S], q, U)
         rail = [at(s, 1., q, -.008)+Z*.016 for s in S]; craft.bent(m, rail, .080, .050, wood, 'edge', up=(0, 1, 0), arris=.010, col=1.04, seed=seed)
         for s in S[2:-2]: R = [at(s, t, q, -.040) for t in (.22, .55, .97)]; [craft.member(m, p, e, .042, .036, wood, 'beam1', arris=0, col=.86, ends=(False, False), seed=seed) for p, e in zip(R, R[1:])]
@@ -199,6 +199,11 @@ def jetty(line, w, wood, fibre, z=1.1, water=0., foot=-3., every=3.1, tall=1.0, 
         if i in (0, n): side.append((p-V[min(i, n-1)]*w/2, p+V[min(i, n-1)]*w/2)); continue
         c = craft.unit(V[i-1]+V[i]); q = c*w/2/max(c @ V[i], .35); side.append((p-q, p+q))
     pile = lambda p, h, big=1., lean=(0, 0): (pole(m, (*(p+lean), foot), (*p, h), .150*big, wood, tide=water, seed=int(r.integers(9999)), col=.95, sides=8, caps=(False, True)), m.solid((*p, (foot+h)/2), (.28, .28, h-foot)))
+    def tie(p, u=None):          # turns round the pile, and two that cross over the beam laid against it
+        bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
+        if u is None: return
+        v, c = _arr((-u[1], u[0], 0)), _arr((*p, z-.30)); f = _arr((*u, 0))
+        for e in (-1, 1): craft.rope(m, [c+v*k*e+f*o+Z*h for k, o, h in ((-.16, .03, -.13), (-.07, .262, -.045), (.07, .262, .045), (.16, .03, .13))], .017, fibre, sides=4, tail=False)
     for i in range(n):
         a, b, u, v = P[i], P[i+1], U[i], V[i]; g = Polygon([side[i][0], side[i+1][0], side[i+1][1], side[i][1]]); planks(m, g, v, z, wood, .29, .065, .96, (.0, .09), seed=seed+11*i); mid = lambda s, t, h: _arr((*(a+u*s+v*t), h)); yaw = math.atan2(u[1], u[0]); m.solid(((*(sum(side[i])+sum(side[i+1]))/4, z-.15)), (L[i], w, .3), yaw)
         for t in (-w*.36, 0, w*.36): s0, s1 = ((np.interp(t, [-w/2, w/2], [(side[j][0]-a) @ u, (side[j][1]-a) @ u])) for j in (i, i+1)); pole(m, mid(s0+.02, t, z-.150), mid(s1-.02, t, z-.150), .080, wood, col=.72, sides=6, taper=.95, seed=seed+i)
@@ -206,12 +211,12 @@ def jetty(line, w, wood, fibre, z=1.1, water=0., foot=-3., every=3.1, tall=1.0, 
         for j, s in enumerate(S):
             last = i == n-1 and j == len(S)-1
             for q in (-1, 1):
-                p = a+u*s+v*q*(w/2+.15); up = (j+(q > 0)) % 2 or last and end; pile(p, z+(tall*r.uniform(.92, 1.06) if up else .07), 1., v*q*.05); bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
+                p = a+u*s+v*q*(w/2+.15); up = (j+(q > 0)) % 2 or last and end; pile(p, z+(tall*r.uniform(.92, 1.06) if up else .07), 1., v*q*.05); tie(p, u)
             pole(m, mid(s+.17, -w/2-.40, z-.302), mid(s+.17, w/2+.40, z-.302), .078, wood, col=.78, sides=6, seed=seed+j)
             if z-water > .75: pole(m, mid(s-.16, -w/2-.10, water+.02), mid(s-.16, w/2+.10, z-.40), .055, wood, col=.70, sides=6, seed=seed+j+5, tide=water)
     for i in range(1, n):
         c = craft.unit(side[i][1]-side[i][0])
-        for q, p in zip((-1, 1), side[i]): p = p+c*q*.17; pile(p, z+(tall if q*(U[i-1][0]*U[i][1]-U[i-1][1]*U[i][0]) < 0 else .07)); bind(m, (*p, z-.30), Z, .148, 3, fibre, .022, 8)
+        for q, p in zip((-1, 1), side[i]): p = p+c*q*.17; pile(p, z+(tall if q*(U[i-1][0]*U[i][1]-U[i-1][1]*U[i][0]) < 0 else .07)); tie(p)
         a, b = side[i]; pole(m, (*(a-c*.40), z-.302), (*(b+c*.40), z-.302), .078, wood, col=.78, sides=6, seed=seed+i)
     return m
 

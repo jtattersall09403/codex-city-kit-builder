@@ -131,11 +131,12 @@ VIEW = dict(cloth=(3.4, (0, -9., 1.8)), mat=(2.5, (0, -7.5, 1.8)), canopy=(4.3, 
 
 
 def frame(eye, seen, size, edge=.93):
-    """The aim and the lens that just hold every point of `seen` in the picture."""
+    """The aim, the lens and the picture's size that just hold every point of `seen`: no wider sky or floor than they need."""
     E, P = np.array(eye, float), np.array(seen); aim = (P.min(0)+P.max(0))/2
     for _ in range(12):
         f = craft.unit(aim-E); x = craft.unit(np.cross(f, (0, 0, 1))); y = np.cross(x, f); D = P-E; d = D @ f; u, v = D @ x/d, D @ y/d; aim = aim+d.mean()*(x*(u.min()+u.max())/2+y*(v.min()+v.max())/2)
-    return tuple(aim), float(18*edge/max((u.max()-u.min())/2, (v.max()-v.min())/2*size[0]/size[1]))
+    wide, high = np.ptp(u), np.ptp(v); size = (size[0], int(np.clip(size[0]*(high/wide)*1.12, .42*size[0], size[1])))
+    return tuple(aim), float(18*edge/max(wide/2, high/2*size[0]/size[1])), size
 
 
 def look(out, names, size=(1600, 890), spp=20):
@@ -156,13 +157,13 @@ def look(out, names, size=(1600, 890), spp=20):
             made = f(**({'floor': True} if name == 'stairs' else {})); folk = S if any(k.startswith(B) for k in (made[0] if isinstance(made, tuple) else made).parts) else T; x = (i-1)*gap; y, z, a = 0., 0., 0.
             if name == 'boat': a = -.9
             if name == 'stairs': a = math.pi*(i != 1)
-            if name == 'jetty': x, y, a = (-6.6, -1.4, 4.6)[i], 3., -1.05
+            if name == 'jetty': x, y, a = (-6.8, -1.8, 5.6)[i], 3., -1.05
             if name == 'lantern': z = (2.05, 0, 2.5)[i]; y = (0, -.9, -.5)[i]
             if name == 'pile': a = .15
             if isinstance(made, tuple): made, ff = made; fires += wares.burn(ff, f'{name}-{i}', (x, y, z), a)
             m = mesh.Mesh().add(made); m.add(host(name, i, folk), (0, 0, -z)); S_.piece(f'{name}{i}', m.merged()); S_.place(f'{name}{i}', (x, y, z), a); (p, q), (c, n) = made.bounds() if name == 'cloth' else m.bounds(), (math.cos(a), math.sin(a)); seen += [(x+c*u-n*v, y+n*u+c*v, max(z+w, 0)) for u in (p[0], q[0]) for v in (p[1], q[1]) for w in (p[2], q[2])]
         if fires: from lite import fire; bad = fire.faults(fires); assert not bad, bad; fire.draw(S_.b, fires, lit=True)
-        S_.shoot(out/f'{name}.jpg', eye, *frame(eye, seen, size), size, spp)
+        S_.shoot(out/f'{name}.jpg', eye, *frame(eye, seen, size), spp)
 
 
 if __name__ == '__main__':
