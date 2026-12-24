@@ -210,5 +210,68 @@
   "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).",
   "An owner's signature things get a place of their own in a room's plan, or are put in by `interior/hand.py`, where only what fills a wall gives way.",
   "Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns."
+ ],
+ "rules": [
+  "Main furniture (floor covered, walls used) is ours; small stores, hangings and goods are added by the lead's code afterwards.",
+  "Reach the middle figure of the kind with another working part of the same life, never by repeating a thing and never by blocking a way; at the middle a room is done and is not filled further.",
+  "No loose thing is modelled. Every table and shelf keeps a goods row, and no line of what lies there is said twice.",
+  "Shells, doors and signs stay as they are. No new people, quests, signs, banners or companions.",
+  "Nothing Nordic. No plants modelled in pots, no modelled flames, no Hist.",
+  "A front room never gives its owner away: TwoLanterns, HideStore, Cardruhn (and no bone, body or coffin in Cardruhn).",
+  "MothCaptain keeps clear floor for two; Canal25Return1 stays empty and for sale.",
+  "A made piece has real joinery, is inspected up close and stays within its limits; held pieces first where one of the right hand exists.",
+  "One reader sitting a batch, told only the kind of room and its row of figures. Cure what is broken, basic, stops a player, breaks a ruling or does not read as what it is; the rest goes under 'Left at 90'.",
+  "One check that the cures took, then the room is done. Marks are the readers', not the builder's.",
+  "One clean picture of every room goes over, recorded with tools/handover.py; a picture shown to anyone else draws made pieces only (ONLY_MADE=1).",
+  "Send what is ready: intake is room by room. Nobody waits for a verdict.",
+  "The limits of docs/cost.md hold for the furnished room.",
+  "Fetch before every push, never force, one line on the pull request at each push; the work log is current in the same commit as the work."
+ ],
+ "owed": [
+  [
+   "Every room at the middle of its kind: floor covered",
+   null,
+   "measured by interior/full.py"
+  ],
+  [
+   "Every room at the middle of its kind: walls used",
+   null,
+   "measured by interior/full.py"
+  ],
+  [
+   "One clean picture of every room, recorded with tools/handover.py",
+   0,
+   "none recorded yet"
+  ],
+  [
+   "Every picture read cold, its findings cured and recorded",
+   0,
+   "16 rooms read before this rule, none by it"
+  ],
+  [
+   "Reed, mat, thatch and glass sheets on the shared recipes",
+   65,
+   "to move to the shared recipes"
+  ],
+  [
+   "Cost: the shell and the furnished room each held to its own limit",
+   70,
+   "one test holds the furnished palace to the limit of a bare shell"
+  ],
+  [
+   "Goods on every new table and shelf, no line twice",
+   0,
+   "follows the furniture"
+  ],
+  [
+   "Export, records, counts and tests after the furniture",
+   0,
+   "follows the furniture"
+  ],
+  [
+   "Hand-over written",
+   0,
+   "last"
+  ]
  ]
 }

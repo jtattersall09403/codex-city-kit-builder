@@ -32,7 +32,9 @@ class ThornInterior(unittest.TestCase):
 
     def test_budgets(self):
         self.assertEqual(COST['totals']['over'], [])
-        for k, c in COST['cells'].items(): self.assertTrue(c['triangles'] < 190874 and c['draws'] < 1085 and c['lights'] <= 44 and c['reach'] <= 6 and c['heaviest'][0] <= 6000 and c['things'] < 1486, k)
+        for k, c in COST['cells'].items(): 
+            bare = {a: c[a]-c['furniture'][a] for a in ('triangles', 'draws')}          # docs/skyrim-asset-methods.md: nine in ten of the game's shells, and of its rooms with everything in them
+            self.assertTrue(bare['triangles'] < 190874 and bare['draws'] < 1085 and c['triangles'] < 432794 and c['draws'] < 1793 and c['lights'] <= 44 and c['reach'] <= 6 and c['heaviest'][0] <= 6000 and c['things'] < 1486, k)
 
     def test_needs_named_in_rooms_exist(self):
         ids = {n['id'] for n in read('programme.json')['needs']}

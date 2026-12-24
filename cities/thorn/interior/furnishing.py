@@ -585,7 +585,7 @@ def job(a):
     k, fresh = a; t = time.time(); plan0 = WORK/k/'room.plan.json'; rec = json.loads((plan0 if plan0.exists() else ROOMS/f'{k}.json').read_text()); sh = WORK/k/'shell.npy'; path = ROOMS/f'furnish/{k}.json'; done = WORK/k/'furnish.key'; fit = WORK/k/'room.fit.json'; h = key(k)
     if not fresh and path.exists() and fit.exists() and done.exists() and done.read_text().split('\n')[0] == h:          # the export has just written the room as planned: give it back as furnished
         fit.write_text(json.dumps({**json.loads(fit.read_text()), 'gives': rec['gives']}, separators=(',', ':'))+'\n'); (ROOMS/f'{k}.json').write_text(fit.read_text()); (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
-    if not fresh and path.exists() and fit.exists() and stands(rec, old := json.loads(fit.read_text())):          # only words changed: the room is asked again, not fitted again
+    if not fresh and path.exists() and fit.exists() and [old := json.loads(fit.read_text())] and (not done.exists() or stands(rec, old)):          # only words changed, or a fresh checkout with no stamps yet: the room is asked again, not fitted again
         was = (ROOMS/f'{k}.json').read_text(); (ROOMS/f'{k}.json').write_text(json.dumps(worded(old, rec), separators=(',', ':'))+'\n')
         if not keep(k)[1]: (WORK/k/'room.json').write_text(json.dumps(json.loads(fit.read_text()), indent=1)); return k, *json.loads(done.read_text().split('\n')[1]), 0.
         (ROOMS/f'{k}.json').write_text(was)
