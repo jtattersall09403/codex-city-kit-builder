@@ -67,6 +67,8 @@ A reader who was told nothing looked at 24 pictures and was hard on them: 14 bro
 
 | What | Why |
 |---|---|
+| The lantern in the egg and the hearth under its lip stand 5 metres apart, and the cost check wants 8.4 | that measure is of street lamps; these are one light inside a shell and one outside it, and the brief asks for both |
+| The beast counts as a landmark in the cost check | it is entered, and the brief gives it 9,000 triangles |
 | All 34 figures are models of their own, 12 kinds with two or three shapes of each | a changed arm on one model shows as a copy at ten metres; a shape costs one small file and no more triangles on the screen |
 | From the tree the line runs from kind 12 back to kind 1, one step at a time | the brief's own order: each a little worse than the one before it |
 | One of the figures with backward knees stands apart by the road | the [brief](../../../docs/briefs/teel-fen.md) calls for a middling one there, whose knees go wrong |
