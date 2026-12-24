@@ -143,7 +143,7 @@ def in_flower():
     S.spot("sill", "floor", 0., -1.45, 0., (2.0, 1.02, .1))
     S.spot("lamp", "over", 0., .25, 0., (.6, .6, 1.), z=2.45)
     things = [pallet("bed-1", ZEE, "she sleeps nearest the way in, and wakes first", "mat-1"), pallet("bed-2", NUR, "in the middle, by right of age", "mat-2"), pallet("bed-3", DEE, "the coolest side", "mat-3"),
-              pallet("cutter-bed", CUTTER, "his mat, on the leaf, three nights now", "cutter-mat"), it("cutter-sack", "tied sack", "store", "all he brought down with him", CUTTER, fills="cutter-bundle"), box("chest", "saxhleel log chest", "household", 0, "nets' cord, dry clothes, and a bowl nobody uses", ALL, fills="back"),
+              box("chest", "saxhleel log chest", "household", 0, "nets' cord, dry clothes, and a bowl nobody uses", ALL, fills="back"),
               goods("supper", "heart", "kitchen", "three bowls and a dish of smoked fish on the flower's own heart, which is their table", ALL, "some"),
               it("water", "wide jar", "store", "rain, off the leaves", ALL, fills="jars"), it("bag", "lidded basket", "store", "hooks, floats and line", NUR, fills="bags"),
               it("oil", "murk jar", "store", "oil for the lamp, and for a dry skin", ALL, fills="oils"), it("hooks", "wide basket", "store", "what is still to be mended", DEE, fills="hooks"), it("rug", "rush rug", "dressing", "for wet feet: they do not all come up dry", ALL, fills="sill")]

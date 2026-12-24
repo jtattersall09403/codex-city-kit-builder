@@ -176,8 +176,8 @@ def post():
     not opened. The shoot is bound to its front (the game's own, never made)."""
     M, R = mesh.Mesh(), rand("highwater shrine")
     SC = .15                                    # a row of scales
-    Zs = np.r_[-.4, 0., [k*SC+.02+q for k in range(4) for q in (0., .012, .045, .085, .120, .145)], .62, .645, .67, .70, np.linspace(.73, 1.05, 7), 1.075, 1.10, 1.13, 1.16, 1.19, np.linspace(1.22, 1.74, 9)]
-    n = 40
+    Zs = np.r_[-.4, 0., [k*SC+.02+q for k in range(4) for q in (0., .012, .045, .085, .120, .145)], .62, .645, .67, .70, np.linspace(.73, 1.05, 7), 1.075, 1.10, 1.13, 1.16, 1.19, np.linspace(1.22, 1.74, 8)]
+    n = 34
     A = np.linspace(0, math.tau, n+1)
 
     def cut(a, z):
