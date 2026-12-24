@@ -112,10 +112,12 @@ def seizing(f,x,y,z,seat,r,n):
     """
     if not 0<seat<r or n<1:raise ValueError('invalid seizing')
     sides=max(14,ceil(pi/np.arccos(1-min(.5,.00155/(r+.011)))))
+    light=getattr(f,'profile','source')=='game'
+    if light:sides=10 if r<.16 else 12
     profile=[(z,seat)]
     for i in range(n):
         v=z+.043*i
-        profile.extend(((v+.003,r),(v+.015,r+.011),(v+.034,r+.009)))
+        profile.extend(((v+.003,r),(v+.024,r+.012)) if light else ((v+.003,r),(v+.015,r+.011),(v+.034,r+.009)))
     top=z+.043*n+.003
     profile.extend(((top-.003,r),(top,seat)))
     angles=np.arange(sides)*tau/sides

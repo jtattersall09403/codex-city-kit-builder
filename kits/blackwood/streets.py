@@ -112,6 +112,10 @@ def fluted_order(f,h,m='ivory',flutes=12):
  levels+=[(length-.096,1),(length-.061,.55),(length-.045,0),(length,0)]
  prev=None
  profile=[(0,0),(.109,.015),(.205,.47),(.35,.86),(.503,1),(.677,.823),(.79,.461),(.89,.007)]
+ if f.profile=='game':
+  # The channel is 16 mm deep: its two arrises and its bed catch the light, the curve between is the normal map's.
+  profile=[(0,0),(.27,.68),(.62,.95)]
+  levels=[(0,0),(.045,0),(.096,1),(length*.5,1),(length-.096,1),(length-.045,0),(length,0)]
  for d,weight in levels:
   t=d/length
   r=.256-.055*t+.0093*sin(t*pi)

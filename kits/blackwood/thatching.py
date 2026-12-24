@@ -13,6 +13,7 @@ def _unit(v):
 def _reed(f,m,path,r,n=5,*,loop=False,guide=(0,0,1)):
     """Stroke a bent stalk or a continuous waling, with grain along its axis."""
     path=np.asarray(path)
+    if f.profile=='game' and np.max(r)<.03:n=min(n,4)
     radii=[r]*len(path) if np.isscalar(r) else r
     rings=[]
     for j,p in enumerate(path):
@@ -469,7 +470,7 @@ def lean(f,width,front,lift):
 def post_binding(f,x,y,z,r,n,*,buried=None):
     """Continuous wound joint, omitting the buried caps of adjacent turns."""
     if f.lod:return
-    count=30
+    count=30 if f.profile!='game' else 12
     last=None
     for k in range(n*3+1):
         radius=r+(-.013 if k%3==0 else .011)

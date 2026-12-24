@@ -72,7 +72,7 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  p=np.array(points)
  t=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
  c=CubicSpline(t,p,bc_type='natural')
- s=np.linspace(0,t[-1],1+ceil(t[-1]/.036))
+ s=np.linspace(0,t[-1],1+ceil(t[-1]/(.036 if f.profile!='game' else .085)))
  x,y,r=c(s).T
  dx,dy,_=c(s,1).T
  norm=np.hypot(dx,dy)
@@ -84,6 +84,7 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  phase=1.7*p[-1,0]+.89*p[-1,1]
  widths=((-1,0),(-.81,.49),(-.38,.94),(-.16,.87),(.02,.46),(.22,.93),(.49,.82),(.86,.36),(1,0))
  if not reed:widths=((-1,0),(-.68,.72),(-.27,1),(.41,.79),(.79,.48),(1,0))
+ if f.profile=='game':widths=((-1,0),(-.5,.9),(.02,.46),(.3,.93),(1,0)) if reed else ((-1,0),(-.45,.95),(.6,.66),(1,0))
  for a,weight in widths:
   u=x-a*dy*r/norm
   v=y+a*dx*r/norm

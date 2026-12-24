@@ -94,7 +94,8 @@ def garland(f,width=2.6,height=2):
 
 from carving import banner as flag,relief,spout,repairs,tablet
 def tower(f,roof=True,*,design=None):
- B=f.box
+ # Nobody stands within 10 m of the shaft's courses and corbels above the door: a 2 cm edge there is under a pixel or two.
+ B=f.box;f.plain_above=4.2
  for z,h,w,m in [(-1.55,5.2,5.64,'splash'),(1.12,.24,5.63,'freestone'),(1.36,.25,5.44,'freestone'),(5.97,9.04,5.03,'oldstone'),(8.96,.15,5.25,'freestone'),(10.18,.37,5.69,'freestone'),(10.46,.21,5.94,'ivory'),(10.92,.75,5.64,'oldstone'),(11.37,.16,5.81,'freestone')]:
   B(m,0,0,z,w,w,h,.025,h>.7)
  for j in range(4):
