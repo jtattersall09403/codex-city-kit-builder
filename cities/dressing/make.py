@@ -351,6 +351,9 @@ class K:
         U = np.stack((u0+(G[..., 0]-c[0])/S.metres, S.v(row, .5+(G[..., 1]-c[1])/D/1.4*min(1, D/S.tall(row)))), -1); self.m.grid(S.mat, G, U, self.tone(col), True)
 
     # ---- soft and thrown things that never leave their place ----
+    @property
+    def no(self): return 'arg imp dun poo'.split().index(self.make)
+
     def pot(self, at, prof, col=1., sides=10, lip=True, row='clay', band=None, inside=True):
         """A thrown pot: prof (radius, height) up the outside. band: (lowest, highest, tint) of a slip band painted round it."""
         P = [(z, r, 1.) for r, z in prof]
@@ -389,11 +392,14 @@ class K:
         """A folded cloth: soft folds one on the other, each with a round front and rounded, uneven ends. Gives the height of its top."""
         S = self.S; layers = max(layers, 1); t = h/layers; w = x1-x0; u0 = chance(self.n, 3); c0 = self.tone(col, .10)
         for i in range(layers):
-            r = lambda j: chance(self.n, i, j)-.5; X0, X1, Y0, Y1 = x0+.006+r(1)*.014, x1-.006+r(2)*.014, y0+.004+r(3)*.012, y1; z0 = z+i*t; end = min(.018, w*.12); q = [X0, X0+end*.8, (X0+X1)/2, X1-end*.8, X1]; thin = [.30, .96, 1., .96, .30]
+            r = lambda j: chance(self.n, i, j)-.5; X0, X1, Y0, Y1 = x0+.006+r(1)*.014, x1-.006+r(2)*.014, y0+.004+r(3)*.012, y1; z0 = z+i*t; end = min(.030, w*.16); q = [X0, X0+end, (X0+X1)/2, X1-end, X1]; thin = [.86, .97, 1., .97, .86]
             A = np.linspace(-math.pi/2, math.pi/2, 5); path = [(Y1, -.5)]+[(Y0+t/2-math.cos(g)*t/2, math.sin(g)*.5) for g in A]+[(Y1, .5)]
-            G = np.array([[(X, y+(.006*math.sin(11*X+2.1*i)+(1-m)*.014 if 0 < j < len(path)-1 else 0), z0+t*(.5-.10*(1-m)+o*m)-.05*t*math.sin(8*X+i)*(o > 0)) for X, m in zip(q, thin)] for j, (y, o) in enumerate(path)])
+            G = np.array([[(X, y+(.006*math.sin(11*X+2.1*i)+(1-m)*.014 if 0 < j < len(path)-1 else 0), z0+t*(.5-.30*(1-m)+o*m)-.10*t*math.sin(9*X+2.7*i+u0*9)*(o > 0)) for X, m in zip(q, thin)] for j, (y, o) in enumerate(path)])
             run = np.r_[0, np.cumsum([math.hypot(g[0]-p[0], (g[1]-p[1])*t) for p, g in zip(path, path[1:])])]; v = S.v('cloth', np.abs((run/S.tall('cloth')+1) % 2-1)); U = np.stack(np.broadcast_arrays((u0+.13*i+np.array(q)/S.metres)[None], v[:, None]), -1)
-            tint = (np.array([.42, .46, .84, 1., .96, .62, .96])[:, None]*np.array([.62, .92, 1., .92, .62])[None])[..., None]*np.asarray(c0)*(.93+.10*chance(self.n, i, 7)); self.m.grid(S.mat, G, U, tint, True)
+            tint = (np.array([.42, .46, .84, 1., .96, .62, .96])[:, None]*np.array([.84, .96, 1., .96, .84])[None])[..., None]*np.asarray(c0)*(.93+.10*chance(self.n, i, 7)); self.m.grid(S.mat, G, U, tint, True)
+            for e, X, col_ in ((0, X0, 0), (1, X1, -1)):                                      # its cut end: two or three thicknesses of cloth, a dark line where they part, the outer one turned round the front
+                lo, hi = G[1, col_, 2], G[-2, col_, 2]; ys = (Y0+t*.42, (Y0+Y1)/2, Y1); os_ = (0, .27, .33, .40, .63, .70, 1.); P = np.array([[(X+(.0015 if g in (2, 5) else -.002)*(1 if e else -1)*-1, y+(.004*(g % 3) if j == 0 else 0), lo+(hi-lo)*o_) for j, y in enumerate(ys)] for g, o_ in enumerate(os_)]); V = np.array([[(u0+y/S.metres, S.v('cloth', .15+.5*o_)) for y in ys] for o_ in os_])
+                self.m.grid(S.mat, P if e else P[:, ::-1], V if e else V[:, ::-1], np.array([.62, .92, .30, .95, .92, .32, 1.])[:, None, None]*np.ones((7, 3, 1))*np.asarray(c0), False)
         return z+h
 
     def bolt(self, a, b, r, col, sides=9, core=True):

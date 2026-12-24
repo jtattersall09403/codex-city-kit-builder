@@ -22,7 +22,7 @@ ROOMS = {
     ('@counter', 'f', -.35, -.10, 0., dict(on=[('jar', -.80, .05, 0), ('bowl', -.55, -.05, 0), ('cloth', -.20, .02, .1, 6), ('mortar', .20, .08, 0), ('basket', .50, .0, 0, 5), ('jug', .80, .06, .4)])), ('hanging rail over a counter', 'f', -.35, -.10, 0., dict(z=2.12)), ('open sack stand', 'w', .62), ('rope coils on a rail', 'w', .62, dict(z=1.12)), ('spools of twine on a rail', 'w', -.42, dict(z=1.25)), ('small crate', 'f', -2.36, -.42, .1), ('small lidded basket', 'f', -2.36, -.42, .4, dict(z=.302)),
     ('narrow wall shelf', 'w', -1.35, dict(z=1.3, fill=.9, goods='stores')), ('stack of jars', 'w', -1.38), ('narrow wall candle holder', 'n', 1.62, dict(z=1.62)), ('small wide basket', 'f', 1.05, -.38, 0.), ('net and snare rail', 'e', .75), ('stack of crates', 'e', .75, dict(fill=.0))]),
  'bookshop': dict(make='imp', size=(5.0, 4.2, 3.0), what='a bookshop where maps are drawn', people=[dict(who='the bookseller', does='writes', at=[.35, -.75, 0.])], arrival=[-1.9, -1.8, 0., 0.], eye=(-1.9, -2.70, 1.66), aim=(.38, 1.0, 1.18), lens=26, put=[
-    ('wide tall book shelves', 'n', -1.86), ('repeating middle of tall book shelves', 'n', -.96), ('repeating middle of tall book shelves', 'n', -.36), ('end of book shelves', 'n', -.06), ('book ladder', 'n', -.66, dict(y=-.30)), ('scroll rack', 'n', .50), ('@hanging', 'n', .50, dict(z=1.62)), ('narrow wall candle holder', 'n', 1.06, dict(z=1.55)), ('narrow low book shelves', 'n', 1.50), ('@hanging', 'n', 1.86, dict(z=1.62, n=2)), ('tall jar on a foot', 'n', 2.12), ('wide low book shelves', 'e', 1.02), ('small wall map', 'e', 1.02, dict(z=1.35)),
+    ('wide tall book shelves', 'n', -1.86), ('repeating middle of tall book shelves', 'n', -.96), ('repeating middle of tall book shelves', 'n', -.36), ('end of book shelves', 'n', -.06), ('book ladder', 'n', -.66, dict(y=-.30)), ('scroll rack', 'n', .50), ('@hanging', 'n', .50, dict(z=1.62, n=1)), ('narrow wall candle holder', 'n', 1.19, dict(z=1.50)), ('narrow low book shelves', 'n', 1.50), ('@hanging', 'n', 1.86, dict(z=1.62, n=2)), ('tall jar on a foot', 'n', 2.12), ('wide low book shelves', 'e', 1.02), ('small wall map', 'e', 1.02, dict(z=1.35)),
     ('map case', 'e', -.42, dict(fill=0.)), ('chart board', 'e', -.42, dict(z=.885)), ('narrow wall candle holder', 'e', .28, dict(z=1.62)), ('@mat', 'f', .15, -.10, 0.), ('@table', 'f', .15, .02, 0., dict(on=[('papers', -.38, .02, .1), ('ink', -.12, .20, 0), ('lying', -.42, .24, .2), ('candle', .56, .22, 0), ('scroll', -.10, -.22, 1.3)])), ('reading slope', 'f', .32, .22, 0., dict(z=.765)), ('@stool', 'f', .35, -.68, 0.), ('small wide basket', 'f', -.85, -.35, 0.)]),
  'boatshop': dict(make='poo', size=(5.4, 4.4, 2.9), what='a boat builder\'s and joiner\'s workshop', people=[dict(who='the boat builder', does='works', at=[-1.4, .75, 0.])], arrival=[2.0, -1.9, 0., 0.], eye=(2.1, -2.8, 1.62), aim=(-.40, .95, 1.10), lens=26, window=.62, sill=1.62, put=[
     ('narrow workbench', 'n', -1.55), ('joiner\'s tool board', 'n', -1.55), ('narrow shop shelves', 'n', -.42, dict(goods='pitch')), ('net and snare rail', 'n', .60, dict(z=.72)), ('heap of offcuts', 'f', .60, 1.84, 0.), ('rope coils on a rail', 'n', 1.85), ('stack of small casks', 'n', 1.85), ('boat\'s rib on trestles', 'f', .30, .10, .18), ('sawdust on the floor', 'f', -.95, .52, .3), ('sawdust on the floor', 'f', .35, -.10, 1.3), ('heap of shavings', 'f', -2.25, 1.0, .5), ('@straw', 'f', -.6, -.9, 0.),
@@ -34,7 +34,7 @@ ROOMS = {
     ('corner settle', 'f', -2.11, 2.15, 0.), ('@table', 'f', -1.28, 1.08, .0, dict(on=[('jug', -.05, .10, 0), ('bowl', -.38, -.05, 0), ('bowl', .28, -.12, 0), ('loaf', .02, -.16, .3), ('candle', .45, .15, 0), ('cup', -.18, -.14, 0), ('cup', .12, .02, 1.)])), ('small wall map', 'n', -1.95, dict(z=1.35)), ('narrow wall candle holder', 'n', -1.22, dict(z=1.55)), ('low crockery shelf', 'n', -.60, dict(fill=1.)), ('cup rack', 'n', -.60, dict(z=1.40)), ('wide barrel stand', 'n', .62), ('plate rail', 'n', .62, dict(z=1.50)), ('narrow low cupboard', 'n', 1.78, dict(fill=.9)), ('narrow wall shelf', 'n', 1.78, dict(z=1.40, fill=1., goods='stores')),
     ('@hearth', 'w', -.55), ('short cloak pegs', 'w', .55, dict(hung=1)), ('@stool', 'f', -.42, .92, 0.), ('@stool', 'f', -1.35, .35, .8), ('stack of small casks', 'e', .75), ('lamp stand', 'e', 1.72), ('tall jar on a foot', 'f', -.02, 2.06, 0.), ('small crate', 'f', 2.15, -.35, .2), ('@mat', 'f', .55, -.10, .06), ('@table', 'f', .55, -.10, .06, dict(on=[('jug', .10, .12, 0), ('bowl', -.35, .02, 0), ('bowl', .38, -.08, 0), ('loaf', -.05, -.10, -.3), ('candle', -.52, .20, 0), ('cup', -.20, .14, 0), ('cup', .25, .10, 2.), ('basket', .50, .18, 0)])), ('@stool', 'f', .15, .52, .4), ('@stool', 'f', .95, .50, .2), ('@stool', 'f', .75, -.72, .1), ('small firewood stack', 'w', -1.50), ('@straw', 'f', -1.0, -.6, 0.)]),
  'shrine': dict(make='dun', size=(4.4, 4.0, 3.1), what='a small shrine', people=[dict(who='the keeper of the shrine', does='tends', at=[.9, .2, 0.])], arrival=[0., -1.8, 0., 0.], eye=(-1.5, -2.80, 1.62), aim=(.20, 1.0, 1.22), lens=26, put=[
-    ('offering stand', 'n', 0., dict(on=[('candle', -.32, -.16, 0), ('candle', .32, -.16, 0, 2)])), ('@urn', 'n', 0., dict(on_piece='offering stand')), ('@hanging', 'n', -.60, dict(z=1.62, y=-.06)), ('@hanging', 'n', .60, dict(z=1.62, y=-.06)), ('lamp stand', 'n', -.86), ('lamp stand', 'n', .86), ('narrow rail for tokens and cords', 'n', -1.62, dict(z=1.42)), ('narrow night table', 'n', -1.62, dict(fill=.9, goods='offerings')), ('narrow chest of drawers', 'n', 1.62, dict(fill=.9, goods='offerings')), ('wide rail for tokens and cords', 'e', .66, dict(z=1.35)), ('short street bench', 'e', .70),
+    ('offering stand', 'n', 0., dict(on=[('candle', -.32, -.16, 0), ('candle', .32, -.16, 0, 2)])), ('@urn', 'n', 0., dict(on_piece='offering stand')), ('@hanging', 'n', -.62, dict(z=1.62, y=-.10, n=0)), ('@hanging', 'n', .62, dict(z=1.62, y=-.10, n=2)), ('lamp stand', 'n', -.86), ('lamp stand', 'n', .86), ('narrow rail for tokens and cords', 'n', -1.62, dict(z=1.42)), ('narrow night table', 'n', -1.62, dict(fill=.9, goods='offerings')), ('narrow chest of drawers', 'n', 1.62, dict(fill=.9, goods='offerings')), ('wide rail for tokens and cords', 'e', .66, dict(z=1.35)), ('short street bench', 'e', .70),
     ('scroll rack', 'e', -.45), ('narrow wall candle holder', 'e', -.12, dict(z=1.62)), ('@mat', 'f', 0., .55, T), ('@cushion', 'f', -.02, .82, 0.), ('@cushion', 'f', .02, .18, .05), ('small wide basket', 'f', -.55, 1.30, 0.), ('small lidded basket', 'f', .55, 1.32, 0.), ('narrow low book shelves', 'w', 1.05), ('narrow wall candle holder', 'w', .10, dict(z=1.62))]),
  'home': dict(make='poo', size=(4.4, 4.0, 2.7), what='a poor family\'s one room', people=[dict(who='the parent', does='mends', at=[.55, -.35, 0.])], arrival=[-1.6, -1.7, 0., 0.], eye=(-1.65, -2.70, 1.60), aim=(.32, 1.0, 1.05), lens=26, window=.70, sill=1.40, put=[
     ('low crockery shelf', 'n', -1.60, dict(fill=1.)), ('narrow wall shelf', 'n', -1.60, dict(z=1.45, fill=1., goods='kitchen')), ('@hearth', 'n', -.55), ('broom, bucket and basket on a board', 'n', .16, dict(y=-.02)), ('@bed', 'n', 1.68), ('narrow night table', 'n', .90, dict(fill=.9)), ('cradle', 'f', .72, .95, .25), ('@mat', 'f', .30, .20, .05),
@@ -58,7 +58,7 @@ def walling(make, L, H, street, seed, gaps=(), deep=0.):
             z = .95
             kind = (q+2*seed) % 3
             while z < H-.01:
-                h = min(.38, H-z); (wide if kind == 2 else B)(a, b, z, z+h, ('mat', 'cane', 'reed')[kind], (c*(.62, 1., .95)[kind])*(.80+.14*ch(q, z))); z += h
+                h = min(.38, H-z); (wide if kind == 2 else B)(a, b, z, z+h, ('reed', 'cane', 'reed')[kind], (c*(.74, 1., .95)[kind])*(.80+.14*ch(q, z))); z += h
             if kind == 1:
                 for z in (1.42, 1.46, 1.94, 1.98): k.round([(a, -.004, z), (b, -.004, z)], .010, 'braid', 4, k.dye[0 if int(z*50) % 4 else 2], (False, False))
             if kind == 0 and all(not (g0 < b and g1 > a) for g0, g1 in gaps): [k.round([(u, -.006, 1.0), (v, -.010, H-.22)], .011, 'reed', 5, .85, (False, False)) for u, v in ((a+.06, b-.06), (b-.06, a+.06), ((a+b)/2, b-.06), ((a+b)/2, a+.06))]
@@ -67,7 +67,7 @@ def walling(make, L, H, street, seed, gaps=(), deep=0.):
         for x in X[1:-1]:
             if not free(x): continue
             k.round([(x, .020, 0), (x+.012, .012, H*.5), (x, .020, H)], [.056, .050, .046], 'beam1', 8, .95, (False, False)); [k.tie((x, .012, z), Z, .062, .062, 3, .006) for z in (.95, H-.20, .10)]
-    elif k.poo:                                              # boards of no one width, gaps stopped with reed, a patch of hide and of crate boards
+    elif k.poo:                                              # boards of no one width
         x = 0.; q = 0
         while x < L-.01:
             w = min(.12+.12*ch(q), L-x); c = np.array(((.92, .84, .74), (.74, .72, .68), (.86, .72, .56), (.66, .60, .52))[int(4*ch(q, 2))])*(.75+.25*ch(q, 3)); wide(x+.003, x+w-.003, 0, .30, 'board0', c*.62, -.004*ch(q, 4)); wide(x+.003, x+w-.003, .30, H, ('board0', 'board1')[q % 2], c, -.004*ch(q, 4)); x += w; q += 1
@@ -75,9 +75,6 @@ def walling(make, L, H, street, seed, gaps=(), deep=0.):
         for z in (.42, 1.48, H-.22): k.rail((0, .000, z), (L, .000, z), .030, .085, .8)
         for x in X[1:-1]:
             if free(x): k.round([(x, .022, 0), (x+.03, .008, H*.55), (x-.01, .022, H)], [.060, .050, .048], 'beam1', 7, .85, (False, False)); [k.tie((x+.015, .010, z), Z, .064, .064, 3, .008) for z in (.42, 1.48)]
-        for q in range(n):
-            a = X[q]+.30+.3*ch(q, 7); z = 1.55+.4*ch(q, 8)
-            if free(a+.2, .4) and ch(q, 9) > .3: [k.board(a, a+.42, -.016, -.004, z+.115*g, z+.115*g+.105, f'board{g%2}', (1.1, .95, .72)) for g in range(3)] if q % 2 else [k.board(a, a+.30, -.014, -.004, z+.15*g, z+.15*g+.14, 'bark', np.array((1.6, 1.25, .95))*(.8+.2*g)) for g in range(2)]
     else:                                                    # an oak or a dark red frame; plaster worn at its foot, boards below or a painted band
         zs = np.array([0, .12, .35, .7, 1.05, 1.5, 2.0, 2.5, H]); xs = np.linspace(0, L, max(4, round(L/.42))+1); base = np.array((1., .95, .86) if k.imp else (.86, .60, .46)); P = np.array([[(x, 0, z) for x in xs] for z in zs]); m.grid('plain', P, P[..., [0, 2]]/2.3+.13*seed, np.array([[base*dirt(z)*(.88+.14*ch(u, v))*(.86 if z > H-.2 else 1) for u, x in enumerate(xs)] for v, z in enumerate(zs)]), False)
         if k.imp:
@@ -91,7 +88,7 @@ def walling(make, L, H, street, seed, gaps=(), deep=0.):
         else:
             for z, h, c in ((.05, .10, .8), (1.02, .06, 1.), (H-.62, .05, 1.)): [k.rail((a, .004, z), (b, .004, z), .05, h, c, (False, False)) for a, b in ([(0, L)] if not gaps else [(0, gaps[0][0]), (gaps[0][1], L)])]
             for x in np.arange(.09, L-.05, .18):               # the painted band under the high rail: lozenges of ochre and dark red
-                if free(x, .05): m.quad(k.S.mat, *[(x+a, -.003, H-.50+b) for a, b in ((0, -.085), (.075, 0), (0, .085), (-.075, 0))], [(.1, k.S.v('cloth', .5))]*4, k.dye[1]*np.array(1.) if 0 else np.array(k.dye[int(x/.18) % 2])*1.2)
+                if free(x, .05) and all(abs(x-q) > .17 for q in X[1:-1]) and .1 < x < L-.1: g_ = .86+.2*ch(x, 1); m.quad(k.S.mat, *[(x+a*g_+.006*(ch(x, a, b)-.5), -.003, H-.50+b*g_+.008*(ch(x, b, a)-.5)) for a, b in ((0, -.085), (.075, 0), (0, .085), (-.075, 0))], [(x+a, k.S.v('cloth', .5+4*b)) for a, b in ((0, -.085), (.075, 0), (0, .085), (-.075, 0))], np.array(k.dye[int(x/.18) % 2])*(.55+.35*ch(x, 3)))
             for x in X[1:-1]:
                 if free(x): k.round([(x, .000, 0), (x, .020, .35), (x, .026, H*.6), (x, .000, H-.30), (x, -.05, H)], [.075, .055, .050, .056, .09], 'paint', 8, .9, (False, False), cap='paint'); [k.cuff(x, .02, z, .125) for z in (.36, 1.05)]
         k.rail((0, .0, H-.07), (L, .0, H-.07), .10, .14, .85, (False, False))
@@ -155,8 +152,8 @@ def shell(r):
     else:
         q = walling(r['make'], W, H, False, 1, [(win-.55+x, win+.55+x)] if win is not None else ())
         if win is not None: w_ = K(r['make']); props.window(w_, r.get('shut', 0)); q.m.add(w_.m, (win+x, 0, r.get('sill', 1.45)))
-        k.m.add(q.m, (-x, y, 0)); k.m.add(walling(r['make'], D+far, H, False, 2).m, (-x, -y-far, 0), T); k.m.add(walling(r['make'], D+far, H, False, 3).m, (x, y, 0), -T); z = H-.02
-        for j, a in enumerate(np.arange(-y-far, y, .24)): k.sheet((x, a, z), (-x, a, z), (-x, a+.236, z), (x, a+.236, z), 'cane' if k.arg else ('board0', 'board1')[j % 2], .5+.2*props.chance(j, 6))
+        k.m.add(q.m, (-x, y, 0)); k.m.add(walling(r['make'], D+far, H, False, 2).m, (-x, -y-far, 0), T); k.m.add(walling(r['make'], D+far, H, False, 3).m, (x, y, 0), -T); z = H-.02; k.m.quad('boards', (x, -y-far, z+.02), (-x, -y-far, z+.02), (-x, y+.05, z+.02), (x, y+.05, z+.02), None, .10)      # the dark of the loft over the ceiling's boards
+        for j, a in enumerate(np.arange(-y-far, y, .24)): k.sheet((x, a, z), (-x, a, z), (-x, a+.238, z), (x, a+.238, z), 'cane' if k.arg else ('board0', 'board1')[j % 2], .5+.2*props.chance(j, 6))
         for q in np.linspace(-x+.4, x-.4, 5): k.rail((q, -y-far, H-.08), (q, y, H-.08), .12, .15)
     return k.m
 
@@ -180,7 +177,7 @@ def lay(slot):
             if more.get('fill'): held += [(w_, r['make'], n, at((X, Y, Z_), 0.), a+t) for w_, n, X, Y, Z_, t in props.fill([dict(z=size[2]+.001, box=[-size[0]/2+.05, -size[1]/2+.05, size[0]/2-.05, size[1]/2-.05], goods=['household'], head=None)], i, more['fill'], more.get('goods'))]
             continue
         s_ = register.load()[row[0]]; z = more.get('z', s_['hang'] or 0.); b = register.build(row[0], r['make'], False); kit.append((row[0], (x, y, z), a))
-        if more.get('on'): h_ = max(t['z'] for t in b.tops); held += [(o[0], r['make'], o[4] if len(o) > 4 else i+n, at((o[1], o[2], h_), z), a+o[3]) for n, o in enumerate(more['on'])]
+        if more.get('on'): h_ = max(t['z'] for t in b.tops); held += [(w, r['make'], n, at((X, Y, Z_), z), a+t) for w, n, X, Y, Z_, t in props.fill([t for t in register.heads(b.tops) if t['z'] < h_-.02], i, .9, more.get('goods', 'offerings'))]; held += [(o[0], r['make'], o[4] if len(o) > 4 else i+n, at((o[1], o[2], h_), z), a+o[3]) for n, o in enumerate(more['on'])]
         else: held += [(w, r['make'], n, at((X, Y, Z_), z), a+t) for w, n, X, Y, Z_, t in props.fill(register.heads(b.tops), i, more.get('fill', .82), more.get('goods'))]
         for g_, q in enumerate(getattr(b, 'spots', None) or []):
             if q['word'] == 'cup or mug': held.append(('cup', r['make'], len(held), at(q['at'], z), a))

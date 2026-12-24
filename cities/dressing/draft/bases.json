@@ -1251,11 +1251,11 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
+   -8,
    -6,
-   1,
-   7,
+   0,
    6,
+   7,
    34
   ]
  },
@@ -1263,10 +1263,10 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
    -6,
-   0,
-   6,
+   -6,
+   1,
+   7,
    6,
    34
   ]
@@ -1275,11 +1275,11 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -6,
+   -5,
+   -5,
    0,
-   6,
-   6,
+   4,
+   4,
    34
   ]
  },
@@ -1287,11 +1287,11 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbStem.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -6,
-   1,
-   7,
-   6,
+   -5,
+   -5,
+   0,
+   5,
+   5,
    34
   ]
  },
@@ -1299,11 +1299,11 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -9,
-   -9,
-   0,
-   11,
-   11,
+   -10,
+   -7,
+   3,
+   13,
+   6,
    28
   ]
  },
@@ -1312,9 +1312,9 @@
   "sig": "STAT",
   "obnd": [
    -8,
-   -10,
-   3,
-   12,
+   -8,
+   2,
+   8,
    9,
    28
   ]
@@ -1323,11 +1323,11 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -8,
    -10,
-   3,
-   12,
+   -5,
+   5,
    9,
+   8,
    28
   ]
  },
@@ -1335,11 +1335,11 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbLeaf.nif",
   "sig": "STAT",
   "obnd": [
-   -9,
-   -9,
-   0,
-   11,
-   11,
+   -5,
+   -6,
+   3,
+   7,
+   8,
    28
   ]
  },
@@ -1348,10 +1348,10 @@
   "sig": "STAT",
   "obnd": [
    -7,
-   -7,
+   -8,
    0,
-   6,
-   5,
+   4,
+   8,
    34
   ]
  },
@@ -1360,10 +1360,10 @@
   "sig": "STAT",
   "obnd": [
    -7,
-   -8,
+   -7,
    0,
-   4,
-   8,
+   6,
+   5,
    34
   ]
  },
@@ -1371,10 +1371,10 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
    -8,
-   0,
-   4,
+   -6,
+   -1,
+   8,
    8,
    34
   ]
@@ -1383,11 +1383,11 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbSeed.nif",
   "sig": "STAT",
   "obnd": [
-   -7,
-   -7,
+   -6,
+   -6,
    0,
    6,
-   5,
+   6,
    34
   ]
  },
@@ -1395,8 +1395,8 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
-   -36,
+   -22,
+   -34,
    0,
    22,
    0,
@@ -1407,8 +1407,8 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -26,
-   -37,
+   -23,
+   -30,
    0,
    21,
    0,
@@ -1419,8 +1419,8 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -25,
-   -35,
+   -21,
+   -27,
    0,
    21,
    0,
@@ -1431,8 +1431,8 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbFrameNarrow.nif",
   "sig": "STAT",
   "obnd": [
-   -26,
-   -37,
+   -23,
+   -30,
    0,
    21,
    0,
@@ -1491,8 +1491,8 @@
   "model": "Argonia\\Dressing\\ARGDreArgHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
-   -36,
+   -43,
+   -34,
    0,
    43,
    0,
@@ -1503,10 +1503,10 @@
   "model": "Argonia\\Dressing\\ARGDreImpHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
-   -37,
+   -44,
+   -31,
    0,
-   46,
+   44,
    0,
    135
   ]
@@ -1515,10 +1515,10 @@
   "model": "Argonia\\Dressing\\ARGDreDunHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -46,
-   -35,
+   -42,
+   -28,
    0,
-   45,
+   42,
    0,
    135
   ]
@@ -1527,10 +1527,10 @@
   "model": "Argonia\\Dressing\\ARGDrePooHerbFrameWide.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
-   -37,
+   -44,
+   -31,
    0,
-   46,
+   44,
    0,
    135
   ]
@@ -2488,7 +2488,7 @@
   "sig": "STAT",
   "obnd": [
    -31,
-   -3,
+   -4,
    1,
    31,
    0,
@@ -3124,7 +3124,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -11,
+   -10,
    0,
    36,
    0,
@@ -3136,7 +3136,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -11,
+   -10,
    0,
    35,
    0,
@@ -3160,7 +3160,7 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -11,
+   -10,
    0,
    36,
    0,
@@ -3603,10 +3603,10 @@
   "model": "Argonia\\Dressing\\ARGDreArgSawdust.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
-   -35,
+   -26,
+   -34,
    0,
-   23,
+   24,
    1,
    5
   ]
@@ -3615,11 +3615,11 @@
   "model": "Argonia\\Dressing\\ARGDreImpSawdust.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
-   -36,
+   -25,
+   -35,
    0,
-   24,
-   -2,
+   25,
+   1,
    5
   ]
  },
@@ -3627,11 +3627,11 @@
   "model": "Argonia\\Dressing\\ARGDreDunSawdust.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
-   -36,
+   -24,
+   -34,
    0,
-   24,
-   -2,
+   26,
+   1,
    5
   ]
  },
@@ -3639,48 +3639,48 @@
   "model": "Argonia\\Dressing\\ARGDrePooSawdust.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
-   -35,
+   -24,
+   -32,
    0,
-   23,
-   1,
-   5
+   25,
+   -1,
+   4
   ]
  },
  "ARGDreArgShavings": {
   "model": "Argonia\\Dressing\\ARGDreArgShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
-   -32,
+   -23,
+   -34,
    0,
-   22,
-   2,
-   11
+   25,
+   1,
+   10
   ]
  },
  "ARGDreImpShavings": {
   "model": "Argonia\\Dressing\\ARGDreImpShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -19,
-   -33,
+   -25,
+   -34,
    0,
-   22,
-   2,
-   11
+   27,
+   4,
+   10
   ]
  },
  "ARGDreDunShavings": {
   "model": "Argonia\\Dressing\\ARGDreDunShavings.nif",
   "sig": "STAT",
   "obnd": [
-   -19,
-   -33,
+   -25,
+   -35,
    0,
-   22,
+   28,
    2,
-   11
+   10
   ]
  },
  "ARGDrePooShavings": {
@@ -3688,11 +3688,11 @@
   "sig": "STAT",
   "obnd": [
    -24,
-   -32,
+   -35,
    0,
-   22,
-   2,
-   11
+   26,
+   4,
+   10
   ]
  },
  "ARGDreArgOffcuts": {
@@ -3796,7 +3796,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -42,
+   -43,
    0,
    54,
    -2,
@@ -3808,7 +3808,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -42,
+   -43,
    0,
    54,
    -2,
@@ -3820,7 +3820,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -42,
+   -43,
    0,
    54,
    -2,
@@ -3832,7 +3832,7 @@
   "sig": "STAT",
   "obnd": [
    -54,
-   -42,
+   -43,
    0,
    54,
    -2,
@@ -3940,7 +3940,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -34,
+   -33,
    0,
    19,
    0,
@@ -3952,7 +3952,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -34,
+   -33,
    0,
    19,
    0,
@@ -3964,7 +3964,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -34,
+   -33,
    0,
    19,
    0,
@@ -3976,7 +3976,7 @@
   "sig": "STAT",
   "obnd": [
    -18,
-   -34,
+   -33,
    0,
    19,
    0,

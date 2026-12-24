@@ -66,9 +66,20 @@ def papers(k, i):
 
 def bowl(k, i): r = .065+.03*chance(i); k.turned((0, 0, 0), Z, [(0, r*.45), (.008, r*.5), (r*.45, r*.92), (r*.62, r), (r*.58, r*.93, .85), (r*.2, r*.5, .6), (r*.14, .003, .5)], 'clay' if i % 3 else 'beam1', 12, CLAY[i % 4], (True, False), grain=False if i % 3 else None)
 def jug(k, i): k.pot((0, 0, 0), [(.045, 0), (.070, .05), (.074, .10), (.045, .16), (.040, .19), (.050, .205)], CLAY[i % 4], 10); k.round([(.044, 0, .185), (.088, 0, .165), (.092, 0, .11), (.066, 0, .07)], .008, 'clay', 6, CLAY[i % 4], (False, False))
-def jar(k, i): q = .85+.35*chance(i); k.pot((0, 0, 0), [(a*q, b*q) for a, b in ((.050, 0), (.078, .04), (.086, .10), (.066, .17), (.050, .19), (.060, .21))], CLAY[(i+1) % 4], 10, band=(.09*q, .125*q, CLAY[(i+3) % 4])); k.turned((0, 0, .20*q), Z, [(0, .052*q), (.016, .056*q), (.030, .03*q), (.040, .010)], 'cloth' if i % 2 else 'beam0', 10, k.dye[i % 5] if i % 2 else 1., (False, True), grain=False if i % 2 else None)
+def jar(k, i): q = .85+.35*chance(i); k.pot((0, 0, 0), [(a*q, b*q) for a, b in (((.050, 0), (.078, .04), (.086, .10), (.066, .17), (.050, .19), (.060, .21)), ((.062, 0), (.070, .03), (.070, .13), (.060, .165), (.054, .18), (.060, .21)), ((.044, 0), (.086, .03), (.098, .07), (.088, .12), (.060, .18), (.060, .21)))[i % 3]], CLAY[(i+1) % 4], 10, band=(.09*q, .125*q, CLAY[(i+3) % 4])); k.turned((0, 0, .20*q), Z, [(0, .052*q), (.016, .056*q), (.030, .03*q), (.040, .010)], 'cloth' if i % 2 else 'beam0', 10, k.dye[i % 5] if i % 2 else 1., (False, True), grain=False if i % 2 else None)
 def bottle(k, i): q = .9+.3*chance(i); k.turned((0, 0, 0), Z, [(0, .030), (.004, .036), (.12*q, .036), (.155*q, .015), (.205*q, .013), (.210*q, .017), (.222*q, .016)], 'shell', 10, GLASS[i % 4], (False, True), grain=False); k.turned((0, 0, .218*q), Z, [(0, .011), (.022, .012)], 'bark', 6, (.8, .62, .42), grain=False)
-def basket(k, i): k.basket((0, 0, 0), .075, .10, .10, 1., 12, .85, 'cane'); [k.turned((math.cos(a)*r, math.sin(a)*r*.8, .085), Z, [(0, .004), (.012, .030), (.036, .032), (.054, .010)], 'clay', 7, c, (False, True), grain=False) for a, r, c in ((0, .045, (.9, .5, .3)), (2.1, .045, (.86, .62, .28)), (4.2, .045, (.7, .72, .34)), (1., .0, (.92, .46, .3)))]
+def basket(k, i):
+    """A basket, and one of five things in it."""
+    k.basket((0, 0, 0), .075, .10, .10, 1., 12, .85, 'cane'); n = i % 5; o = [np.array((.066*math.sqrt((q+.5)/14)*math.cos(q*2.4), .056*math.sqrt((q+.5)/14)*math.sin(q*2.4), 0)) for q in range(14)]
+    if n == 0: [k.turned((math.cos(a)*r, math.sin(a)*r*.8, .085), Z, [(0, .004), (.012, .030), (.036, .032), (.054, .010)], 'clay', 7, c, (False, True), grain=False) for a, r, c in ((0, .045, (.9, .5, .3)), (2.1, .045, (.86, .62, .28)), (4.2, .045, (.7, .72, .34)), (1., .0, (.92, .46, .3)))]
+    elif n == 1: [k.round([p*.7+Z*.05, p+Z*(.10+.03*chance(q, 1)), p*1.5+Z*(.12+.07*chance(q, 2))], [.013, .010, .003], 'reed', 5, np.array((.80, .60, .42))*(.7+.5*chance(q, 3)), (False, False)) for q, p in enumerate(o[:11])]
+    elif n == 2:
+        from pieces.houses import leaf
+        [leaf(k, p+Z*.085, p*9+Z*.5, (-p[1]*20, p[0]*20, .1), .07+.03*chance(q, 1), .026, np.array((.50, .58, .30))*(.7+.6*chance(q, 2)), .8, .7, 2) for q, p in enumerate(o)]
+    elif n == 3: [k.turned(p+Z*(.080+.012*chance(q, 1)), (chance(q, 2)-.5, chance(q, 3)-.5, 1), [(0, .003), (.007, .013), (.018, .013), (.026, .003)], 'bone', 6, np.array((.62, .44, .28))*(.7+.6*chance(q, 4)), (False, False), grain=False) for q, p in enumerate(o)]
+    else: [k.round([p-(.03, 0, -.085), p+(.03, .01*chance(q, 1), .095+.02*chance(q, 2))], .007, 'bark', 5, np.array((.95, .72, .52))*(.7+.6*chance(q, 3)), (True, True)) for q, p in enumerate(o[:11])]
+def pouch(k, i): q = .85+.3*chance(i, 2); k.turned((0, 0, 0), (.06*(chance(i)-.5), .04, 1), [(0, .052*q), (.015, .068*q), (.055*q, .070*q), (.092*q, .042*q), (.104*q, .018*q), (.122*q, .034*q), (.120*q, .004, .5)], 'cloth', 10, k.dye[i % 5] if i % 3 == 0 else (.80, .72, .56), (True, False), grain=False); k.wind((0, 0, .103*q), .019*q, 2, .0030, 1., seg=8, tail=False)
+def powder(k, i): bowl(k, i); r = .065+.03*chance(i); k.turned((0, 0, r*.40), Z, [(0, r*.86, .8), (r*.18, r*.45), (r*.27, .004)], 'bone', 12, ((.86, .56, .20), (.62, .30, .20), (.52, .58, .32), (.74, .66, .48), (.40, .30, .26))[i % 5], (False, False), grain=False)
 def loaf(k, i):
     """A baked loaf: brown on top, floury and paler low down, three cuts that opened."""
     L, W, H = .115+.02*chance(i), .062, .070; S = k.S; A = np.linspace(0, math.tau, 17); X = np.linspace(-1, 1, 11); G, T = [], []
@@ -77,7 +88,7 @@ def loaf(k, i):
     k.m.grid(S.mat, np.array(G), np.array([[(.1+x*L/2, S.v('bone', abs((a/math.pi) % 2-1))) for a in A] for x in X]), np.array(T), True, flip=True)
 
 
-def box(k, i): k.board(-.09, .09, -.06, .06, 0, .085, 'board0'); k.board(-.094, .094, -.064, .064, .085, .098, 'board1'); k.board(-.012, .012, -.068, -.062, .06, .094, 'strap')
+def box(k, i): w, h, r = .066+.030*chance(i, 1), .055+.040*chance(i, 2), ('board0', 'board1', 'paint')[i % 3] if k.imp or k.dun else f'board{i%2}'; k.board(-w, w, -.06, .06, 0, h, r); k.board(-w-.004, w+.004, -.064, .064, h, h+.012, r, .85); k.board(-.012, .012, -.068, -.062, h-.025, h+.008, 'strap') if i % 2 else k.wind((0, 0, h*.5), .001, 1, .001, 1.) if 0 else k.tie((0, 0, h/2+.006), (1, 0, 0), .126, h+.014, 2, .0032)
 def cloth(k, i): k.folds(-.13, .13, -.10, .10, 0, .10, k.dye[i % 5], 3)
 def plate(k, i): k.turned((0, -.016, .10), (0, -1, .16), [(0, .05), (.004, .085), (.012, .098), (.014, .094, .9), (.008, .07, .8), (.006, .003, .8)], 'clay', 14, CLAY[i % 4], (True, False), grain=False)
 def cup(k, i): k.pot((0, -.040, -.085), [(.026, 0), (.034, .03), (.036, .078)], CLAY[i % 4], 9); k.round([(0, -.010, -.022), (0, .004, -.018), (0, .006, -.055), (0, -.008, -.065)], .005, 'clay', 5, CLAY[i % 4], (False, False))
@@ -155,9 +166,17 @@ def oars(k, i):
 
 def hanging(k, i, W=1.0, H=.80):
     """A woven hanging on a pole, for a bare upper wall."""
-    k.round([(-W/2-.05, -.030, H), (W/2+.05, -.030, H)], .014, 'beam0', 7); S = k.S; X, Y = np.linspace(-W/2, W/2, 13), np.linspace(0, H, 12); D_ = [np.array(q) for q in k.dye]; bandc = lambda j, u: D_[0] if j in (0, 1, 10, 11) else D_[1] if j in (2, 9) else (D_[2] if (abs(u-6)+abs(j-5.5)) % 4 < 2 else D_[3])
-    P = np.array([[(x*(1-.03*math.sin(math.pi*y/H)), -.032-.010*(1+math.sin(9*x+2))*(1-y/H), y) for x in X] for y in Y]); T = np.array([[bandc(j, u) for u in range(12)] for j in range(11)])
-    for j in range(11): k.m.grid(S.mat, P[j:j+2], np.array([[(x/2, S.v('cloth', abs((y/S.tall('cloth')+1) % 2-1))) for x in X] for y in Y[j:j+2]]), np.repeat(np.array([[T[j, min(u, 11)]*(.88+.2*chance(j, u)) for u in range(13)]]), 2, 0), True)
+    k.round([(-W/2-.05, -.030, H), (W/2+.05, -.030, H)], .014, 'beam0', 7); S = k.S; nx, ny = 30, 24; D_ = [np.array(q) for q in k.dye]; D_ = D_[i % 3:]+D_[:i % 3]
+    def cell(u, j):                                       # woven thread by thread in steps, so every colour ends at a thread and nothing runs into the next
+        a, b = abs(u-14.5), abs(j-11.5)
+        if u in (0, nx-1) or j in (0, 1, ny-2, ny-1): return D_[0]*.8
+        if j in (2, ny-3): return D_[1] if u % 2 else D_[0]
+        if i % 3 == 0: q = (a % 10+b) % 10; return D_[2] if q < 3 else D_[1]*.9 if q < 5 else D_[3]*.72
+        if i % 3 == 1: q = (j-3) % 6; return D_[1] if q == 0 else D_[3]*.72 if q < 3 else (D_[2] if (u+j) % 6 < 3 else D_[3]*.72)
+        q = (j+abs(u % 10-5)) % 8; return D_[2] if q < 2 else D_[1] if q == 4 else D_[0]*1.1
+    P = lambda u, j: (lambda x, y: (x*(1-.03*math.sin(math.pi*y/H)), -.032-.010*(1+math.sin(9*x+2+i))*(1-y/H), y))(-W/2+W*u/nx, H*j/ny)
+    for j in range(ny):
+        for u in range(nx): v0, v1 = (S.v('cloth', abs((H*(j+g)/ny/S.tall('cloth')+1) % 2-1)) for g in (0, 1)); x0 = W*u/nx/2; x1 = x0+W/nx/2; k.m.quad(S.mat, P(u, j), P(u+1, j), P(u+1, j+1), P(u, j+1), [(x0, v0), (x1, v0), (x1, v1), (x0, v1)], cell(u, j)*(.86+.20*chance(j, u))*(.92+.12*math.sin(9*(-W/2+W*u/nx)+2+i)))
     [k.round([(x, -.036, .0), (x+.004, -.034, -.055)], .004, 'rope', 4, k.dye[0]) for x in np.linspace(-W/2+.01, W/2-.01, 22)]
 
 
@@ -165,12 +184,19 @@ def hearth(k, i):
     """A clay hearth on the floor: a raised kerb, a hood, embers, a pot on a hook."""
     S = k.S; c = k.pick((.80, .72, .60), (.78, .74, .68), (.66, .50, .46), (.62, .60, .56)); A = np.linspace(math.pi, math.tau, 13); prof = [(0, .56), (.10, .56), (.16, .53), (.17, .44), (.10, .41), (.05, .40)]
     k.m.grid(S.mat, np.array([[(math.cos(a)*r, -.04+math.sin(a)*r*.86, z) for a in A] for z, r in prof]), np.array([[(a*.25, S.v('clay', abs((g*.3+1) % 2-1))) for a in A] for g in range(6)]), np.array([[np.array(c)*(1., .95, 1.05, .8, .45, .3)[g]*(.9+.2*chance(g, u)) for u in range(13)] for g in range(6)]), True); k.m.poly(S.mat, [(math.cos(a)*.42, -.04+math.sin(a)*.35, .06) for a in A], None, (.16, .12, .10))
-    HD = [(1.25, .50, .46), (1.34, .50, .46), (1.44, .43, .41), (1.54, .36, .35), (1.65, .29, .29), (1.76, .24, .26), *[(1.76+.11*q, .24-.005*q, .26-.004*q) for q in range(1, 10)]]; k.m.grid(S.mat, np.array([[(math.cos(a)*r, math.sin(a)*d, z) for a in A] for z, r, d in HD]), np.array([[(a*.22, S.v('clay', g % 2)) for a in A] for g, (z, *_) in enumerate(HD)]), np.array([[np.array(c)*(.45 if g == 0 else .62+.38*min(1, (z-1.25)/.6))*(.86+.24*chance(g, u, 2)) for u in range(13)] for g, (z, *_) in enumerate(HD)]), True)
-    k.board(-.47, .47, -.050, -.002, 0, 1.30, 'clay', (.26, .21, .18))
-    for j in range(7): a = j*.9; p = np.array((.02+.14*math.cos(j*2.4), -.20+.07*math.sin(j*2.4), .085+.018*(j % 3))); d = np.array((math.cos(a), math.sin(a)*.5, .10*(j % 2)))*.15; k.round([p-d, p+d], [.024, .020], 'beam1', 7, .35, cap='end')
-    for j in range(16): a = j*2.4; r = .16*math.sqrt(chance(j, 3)); k.m.box('flame' if j % 2 else S.mat, (r*math.cos(a), -.20+r*.6*math.sin(a), .064), (.026, .022, .016), a, 1. if j % 2 else .2)
-    for j in range(4): x = -.09+.06*j; h = .10+.07*chance(j, 6); B = np.linspace(0, math.tau, 9); k.m.grid('flame', np.array([[(x+math.cos(b)*r+.014*math.sin(q*3+j), -.20+math.sin(b)*r*.7, .085+q*h) for b in B] for q, r in ((0, .020), (.18, .028), (.40, .022), (.70, .010), (1., .001))]), np.zeros((5, 9, 2)), np.array([[(1., t, t*.5)]*9 for t in (1., .95, .70, .45, .30)]), True)
-    k.rope([(0, -.22, 1.40), (0, -.22, .66)], .006, .5, 4, False); k.round([(-.13, -.22, .50), (-.10, -.22, .61), (0, -.22, .66), (.10, -.22, .61), (.13, -.22, .50)], .006, 'strap', 6, 1., (False, False), cap='strap'); k.pot((0, -.22, .30), [(.05, 0), (.12, .05), (.145, .12), (.125, .19), (.135, .205)], (.32, .28, .26), 14)
+    HD = [(1.25, .50, .46), (1.34, .50, .46), (1.44, .43, .41), (1.54, .36, .35), (1.65, .29, .29), (1.76, .24, .26), *[(1.76+.11*q, .24-.005*q, .26-.004*q) for q in range(1, 10)]]; k.m.grid(S.mat, np.array([[(math.cos(a)*r, math.sin(a)*d, z) for a in A] for z, r, d in HD]), np.array([[(a*.22, S.v('clay', g % 2)) for a in A] for g, (z, *_) in enumerate(HD)]), np.array([[np.array(c)*(.30 if g == 0 else min(1, .42+.58*(z-1.25)/.75+.16*abs(u-6)/6))*(.80+.30*chance(g, u, 2)) for u in range(13)] for g, (z, *_) in enumerate(HD)]), True)
+    k.board(-.47, .47, -.040, -.002, 0, 1.30, 'clay', (.10, .08, .07))                    # clay bricks laid in broken courses, blackened where the smoke goes up
+    for g in range(13):
+        x = -.47
+        for q in range(6):
+            w = (.17 if q or g % 2 == 0 else .085)*(.94+.12*chance(g, q)); b = min(.47, x+w)
+            if b-x > .03: m_, z = (x+b)/2, .05+.1*g; soot = min(.80, .10+1.45*max(0, abs(m_)-.06-.10*z)**.9+.12*chance(g, q, 2)); k.board(x+.004, b-.004, -.052-.006*chance(g, q, 3), -.038, g*.1+.004, g*.1+.096, 'clay', np.array(c)*(.92, .80, .74)*soot, arris=.004)
+            x = b
+    k.m.poly(S.mat, [(math.cos(a)*.30, -.24+math.sin(a)*.17, .105) for a in np.linspace(0, math.tau, 15)[:-1]], [(.3, S.v('bone', .5))]*14, (.44, .42, .40))                    # ash, logs burnt through at the middle, and embers between
+    for a, p, L_, r in ((.25, (-.04, -.22, .150), .27, .040), (-.40, (.05, -.24, .165), .26, .036), (1.25, (.0, -.27, .215), .17, .032)):
+        d = np.array((math.cos(a), math.sin(a)*.7, .05)); p = np.array(p); [k.round([p+d*L_*u, p+d*L_*v], [r*q0, r*q1], 'beam1', 8, t, (False, u_), cap='end') for u, v, q0, q1, t, u_ in ((.35, 1., .92, 1., .75, True), (-.35, -1., .92, 1., .75, True), (-.36, .36, .82, .82, .14, False))]
+    for j in range(80): a = j*2.4; r = .20*math.sqrt(chance(j, 3)); h_ = chance(j, 5); g = .008+.012*chance(j, 6); k.m.box('flame' if h_ < .55 else S.mat, (r*1.15*math.cos(a), -.25+r*.62*math.sin(a), .112+.036*max(0, 1-r/.16)), (g*1.6, g*1.3, g*1.1), a, (1., .42+.3*h_, .10) if h_ < .55 else .14 if h_ < .8 else (.42, .40, .38))
+    k.rope([(0, -.22, 1.40), (0, -.22, .66)], .006, .5, 4, False); k.round([(-.13, -.22, .56), (-.10, -.22, .64), (0, -.22, .68), (.10, -.22, .64), (.13, -.22, .56)], .006, 'strap', 6, 1., (False, False), cap='strap'); k.pot((0, -.22, .36), [(.05, 0), (.12, .05), (.145, .12), (.125, .19), (.135, .205)], (.32, .28, .26), 14)
 
 
 def urn(k, i): k.turned((0, 0, 0), Z, [(0, .075), (.018, .082), (.028, .045), (.050, .040), (.10, .095), (.19, .125), (.27, .105), (.325, .055), (.345, .062)], 'strap', 16, 1., (True, False), grain=False); k.turned((0, 0, .340), Z, [(0, .066), (.012, .070), (.045, .040), (.060, .014), (.075, .020), (.090, .010)], 'strap', 14, .9, (False, True), grain=False); [k.round([(s*.115, 0, .17), (s*.165, 0, .22), (s*.155, 0, .29), (s*.085, 0, .305)], .010, 'strap', 6, 1., (False, False), cap='strap') for s in (-1, 1)]; k.wind((0, 0, .335), .058, 2, .006, k.dye[0], seg=10)
@@ -210,11 +236,11 @@ def bed(k, i):
     k.round([(x, -.62, full(max(-W/2+.06, min(W/2-.06, x)), -.62)+.020) for x in np.linspace(-W/2+.04, W/2-.04, 9)], .030, 'cloth', 8, k.dye[1], squash=.7, cap='cloth'); k.pad(0, -.27, H+.05, .62, .36, .13, (.88, .80, .66), k.dye[1])
 
 
-SMALL = dict(papers=('book',), kitchen=('bowl', 'jug', 'jar', 'bowl', 'loaf'), household=('jug', 'bowl', 'cloth', 'box', 'basket', 'candle'), stores=('jar', 'bottle', 'basket', 'box', 'jar'), tools=('box', 'bowl'), offerings=('bowl', 'basket', 'candle', 'bowl', 'jug'))
+SMALL = dict(papers=('book',), kitchen=('bowl', 'jug', 'jar', 'bowl', 'loaf'), household=('jug', 'bowl', 'cloth', 'pouch', 'box', 'basket', 'candle'), stores=('jar', 'powder', 'bottle', 'basket', 'pouch', 'jar', 'powder', 'box'), tools=('box', 'bowl'), offerings=('bowl', 'basket', 'candle', 'bowl', 'jug'))
 SMALL['pitch'] = ('jug', 'box', 'bowl', 'basket', 'box')
-SMALL['for sale'] = ('jar', 'bottle', 'cloth', 'basket', 'jug', 'box')
-TALL = dict(mortar=.16, cutherbs=.05, openbook=.05, ink=.22, papers=.02, book=.26, lying=.16, bowl=.07, jug=.22, jar=.28, bottle=.29, basket=.15, loaf=.10, box=.11, cloth=.11, candle=.12, scroll=.04, plate=.20)
-WIDE = dict(mortar=.16, cutherbs=.32, openbook=.33, ink=.12, papers=.20, book=.045, lying=.27, bowl=.19, jug=.20, jar=.22, bottle=.09, basket=.22, loaf=.22, box=.20, cloth=.31, candle=.12, scroll=.30, plate=.20)
+SMALL['for sale'] = ('jar', 'bottle', 'pouch', 'cloth', 'basket', 'powder', 'jug', 'box')
+TALL = dict(pouch=.14, powder=.08, mortar=.16, cutherbs=.05, openbook=.05, ink=.22, papers=.02, book=.26, lying=.16, bowl=.07, jug=.22, jar=.28, bottle=.29, basket=.15, loaf=.10, box=.11, cloth=.11, candle=.12, scroll=.04, plate=.20)
+WIDE = dict(pouch=.16, powder=.19, mortar=.16, cutherbs=.32, openbook=.33, ink=.12, papers=.20, book=.045, lying=.27, bowl=.19, jug=.20, jar=.22, bottle=.09, basket=.22, loaf=.22, box=.20, cloth=.31, candle=.12, scroll=.30, plate=.20)
 
 
 def made(word, make, i=0):

@@ -92,7 +92,7 @@ def _(k):
     chart(k, lambda x, z, d=0.: (x, y-1.7*d-wave(x, z), zc+z), n, a, b, 5+q_, isles)
     if k.poo:                                             # sewn over a stick with cord, each stitch round the pole
         k.round([(-.44, -.020, .636), (.02, -.022, .642), (.44, -.020, .634)], .013, 'beam1', 7); [k.wind((x, -.021, .639), .0135, 1.5, .0036, 1., (1, 0, 0), seg=8, tail=False) for x in (-.36, -.18, .0, .18, .36)]
-        k.rope([(-.40, -.021, .650), (-.2, -.012, .672), (.0, -.008, .690), (.2, -.012, .672), (.40, -.021, .650)], .0045); k.pin((0, -.004, .688), n, .009, 'strap'); k.round([(-.39, -.030, .034), (.38, -.032, .030)], .008, 'beam1', 5)
+        k.rope([(-.40, -.021, .650), (-.2, -.012, .672), (.0, -.008, .690), (.2, -.012, .672), (.40, -.021, .650)], .0045); k.pin((0, -.004, .688), n, .009, 'strap'); k.round([(-.41, -.030, .040), (.40, -.032, .038)], .010, 'beam1', 6); [k.wind((x, -.031, .039), .0105, 1.5, .0036, 1., (1, 0, 0), seg=8, tail=False) for x in (-.34, -.12, .10, .32)]
     else:
         for z in (.022, H+.04):
             if k.imp: k.turned((-.445, -.020, z), (1, 0, 0), [(0, .006), (.008, .015), (.020, .010), (.026, .0125), (.864, .0125), (.870, .010), (.882, .015), (.890, .006)], 'beam0', 8)
@@ -122,9 +122,9 @@ def _(k):
 @shape('tall jar on a foot', 'TallJar', 'store', (.34, .32, .62), tried='the held tall jar is 0.52 across and 1.04 high: it fills a small room\'s corner', rooms='a kitchen, a landing, a shop\'s floor, a shrine\'s door', wall=False, stand=False)
 def _(k):
     c = (0, -.16, 0); z = .13; tint = k.pick((1., .92, .84), (.95, .90, .80), (.78, .52, .46), (.82, .78, .72)); band = k.pick((.25, .33, (.40, .30, .24)), (.27, .30, (.62, .70, .60)), (.24, .34, (.34, .16, .15)), None)
-    wall = [(.060, 0), (.085, .03), (.108, .075), (.122, .12), (.133, .17), (.137, .22), (.128, .31), (.110, .355), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.090, .482), (.088, .490)]; S = k.S; m = 18; A = np.linspace(0, math.tau, m+1); at = np.array((c[0], c[1], z-.03)); R = lambda h: float(np.interp(h, [q[1] for q in wall], [q[0] for q in wall]))
+    wall = [(.060, 0), (.085, .03), (.108, .075), (.122, .12), (.133, .17), (.137, .22), (.128, .31), (.110, .355), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.090, .482), (.088, .490)]; S = k.S; wall = sorted(wall+[(.1325, .275), (.1255, .3135), (.1245, .3170), (.1215, .328)], key=lambda q: q[1]); m = 24; A = np.linspace(0, math.tau, m+1); at = np.array((c[0], c[1], z-.03)); R = lambda h: float(np.interp(h, [q[1] for q in wall], [q[0] for q in wall]))
     k.pot(at, wall, tint, m)
-    g = k.m.parts[S.mat][-1]; hz = g[0][..., 2]-at[2]; w = np.arctan2(g[0][..., 1]-at[1], g[0][..., 0]-at[0]); t = np.where(hz < .10, .60+.40*np.clip(hz/.10, 0, 1), 1.)*(1-.10*(np.sin(hz*110) > .3))*(1-.34*np.clip(1-((w+1.1)/.55)**2-((hz-.16)/.12)**2, 0, 1)); k.m.parts[S.mat][-1] = (g[0], g[1], g[2]*t[..., None], g[3])      # finger rings, a sooty foot, the scorch of the kiln on one side
+    g = k.m.parts[S.mat][-1]; hz = g[0][..., 2]-at[2]; w = np.arctan2(g[0][..., 1]-at[1], g[0][..., 0]-at[0]); t = np.where(hz < .10, .60+.40*np.clip(hz/.10, 0, 1), 1.)*(1-.10*(np.sin(hz*110) > .3))*(1-.34*np.clip(1-((w+1.1)/.55)**2-((hz-.16)/.12)**2, 0, 1)); k.m.parts[S.mat][-1] = (g[0], g[1], g[2]*(t*(1-.30*np.clip(1-np.abs(np.sin(w*2.5+k.no))*7-np.clip((.30+.06*k.no-hz)/.16, 0, 9), 0, 1)))[..., None]*(1+(np.where(hz > .315+.022*np.sin(2*w+k.no)+.010*np.sin(5*w), 1., 0.))[..., None]*(np.array(((.50, .44, .40), (1.28, 1.30, 1.26), (.46, .42, .44), (.60, .62, .64))[k.no])-1)), g[3])      # finger rings, a sooty foot, the scorch of the kiln on one side, what ran down it, and its shoulder dipped in slip to an uneven line
     if band:                                              # slip put on with a brush as the jar turned: two lines that waver and a row of strokes between
         P = lambda a, h: at+(math.cos(a)*(R(h)+.0012), math.sin(a)*(R(h)+.0012), h)
         for h, w_, v in ((band[0]-.012, .012, 1), (band[1]+.012, .0075, 4)):
@@ -140,7 +140,7 @@ def _(k):
             if k.imp: k.bar(p(.110, 0), p(.110, .15), .034, .034, None, up=(math.cos(a), math.sin(a), 0), ends=(False, True)); k.bar(p(.110, .055), p(.0, .055), .026, .034, ends=(False, False))
             else: k.round([p(.135, .004), p(.108, .05), p(.098, .10), p(.116, .16)], [.011, .009, .009, .007], 'strap', 6, cap='strap')
         if k.dun: k.ring((0, -.16, .098), .096, .009, 'strap', 14); k.ring((0, -.16, .05), .108, .006, 'strap', 14)
-        for s in (-1, 1): Q = [(.121, .236), (.133, .252), (.146, .280), (.154, .312), (.154, .344), (.146, .372), (.130, .392), (.108, .403), (.084, .407), (.058, .404)]; k.round([(s*a, -.16, z+b) for a, b in Q], [.020, .0155, .0120, .0108, .0104, .0104, .0108, .0118, .0145, .019], 'clay', 8, tint, (False, False), squash=1.25)      # pulled handles, thumbed on at both ends
+        for s in (-1, 1): Q = [(.121, .236), (.133, .252), (.146, .280), (.154, .312), (.154, .344), (.146, .372), (.130, .392), (.108, .403), (.090, .409), (.070, .408), (.052, .404)]; k.round([(s*a, -.16, z+b) for a, b in Q], [.020, .0155, .0120, .0108, .0104, .0104, .0108, .0118, .0135, .017, .022], 'clay', 8, tint, (False, False), squash=1.25); k.turned((s*.112, -.16, z+.225), (s*.8, 0, .5), [(0, .031, .8), (.010, .027), (.017, .017)], 'clay', 9, tint, (False, True), grain=False); k.turned((s*.054, -.16, z+.404), (s, 0, .1), [(0, .026, .8), (.010, .023), (.016, .014)], 'clay', 9, tint, (False, True), grain=False)      # pulled handles, thumbed on at both ends
 
 
 @shape('small crate', 'Crate', 'store', (.40, .30, .30), tried='the held crate is 0.65 x 0.45', rooms='a shop, a cellar, a workshop, a quay', wall=False, stand=False)

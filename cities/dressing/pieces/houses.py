@@ -14,15 +14,15 @@ LEAF = [(.46, .50, .30), (.56, .54, .32), (.62, .54, .34), (.50, .42, .30), (.40
 # ---- dried stock ----
 def leaf(k, p, d, side, L, w, col, curl=.3, twist=.5, n=4):
     """One dried leaf from p along d: a raised midrib, a crumpled edge, its tip curled and twisted. Both faces drawn."""
-    p, d, side = np.asarray(p, float), craft.unit(d), craft.unit(side); up = np.cross(side, d); S = k.S; W = [.25, .85, 1., .70, .06][:n+1] if n == 4 else np.interp(np.linspace(0, 1, n+1), [0, .3, .6, 1], [.3, 1., .85, .06]); G = []; q = k.n
+    p, d, side = np.asarray(p, float), craft.unit(d), craft.unit(side); up = np.cross(side, d); S = k.S; W = [.25, .85, 1., .70, .06][:n+1] if n == 4 else np.interp(np.linspace(0, 1, n+1), [0, .25, .55, .8, 1], [.3, .95, 1., .62, .05]); G = []; q = k.n
     for i in range(n+1):
-        t = i/n; c = p+d*L*(t-.22*curl*t*t)+up*L*curl*t*t*.8; a = twist*t*1.6; x = side*math.cos(a)+up*math.sin(a); y = up*math.cos(a)-side*math.sin(a); G.append([c-x*w/2*W[i]*(.8+.4*chance(q, i))+y*w*.22*W[i], c, c+x*w/2*W[i]*(.8+.4*chance(q, i, 2))+y*w*.26*W[i]])
+        t = i/n; c = p+d*L*(t-.22*curl*t*t)+up*L*curl*t*t*.8; a = twist*t*1.6; x = side*math.cos(a)+up*math.sin(a); y = up*math.cos(a)-side*math.sin(a); G.append([c-x*w/2*W[i]*(.62+.62*chance(q, i))+y*w*(.10+.42*chance(q, i, 5))*W[i], c-y*w*.10*W[i], c+x*w/2*W[i]*(.62+.62*chance(q, i, 2))+y*w*(.10+.46*chance(q, i, 6))*W[i]])
     U = np.array([[(.17*q+i*L/n/S.metres, S.v('bark', v)) for v in (.08, .5, .92)] for i in range(n+1)]); c = k.tone(np.clip(col, 0, 1), .25); T = np.array([[(.92, .68, 1.06)[g]*(1-.25*(i == n)) for g in range(3)] for i in range(n+1)])[..., None]*c; k.m.grid(S.mat, np.array(G), U, T, True); k.back(.82, .0024)
 
 
 def bunch(k, p, L, kind, seed, full=1., few=False):
     """A tied bunch hung heads down from p, its loop. kind: stem (long, thin, small flowers), leaf (broad), seed (poppy heads). few: a lighter one, for a frame that carries many."""
-    p = np.asarray(p, float); neck = p-Z*.050; k.rope([p+Z*.004, p+(.010, 0, -.014), neck+Z*.012, neck, p+(-.010, .002, -.020), p+Z*.004], .0030, .85, 3, False); k.tie(neck-Z*.010, Z, .026*full, .026*full, 2 if few else 4, .0036); dye = np.array(LEAF[seed % 5])*1.45
+    p = np.asarray(p, float); neck = p-Z*.050; k.rope([p+Z*.004, p+(.002, .011, -.006), p+(.003, .010, -.020), neck+Z*.010, p+(-.003, -.010, -.020), p+(-.002, -.011, -.006), p+Z*.004], .0030, .85, 3, False); k.tie(neck-Z*.010, Z, .026*full, .026*full, 2 if few else 4, .0036); dye = np.array(LEAF[seed % 5])*1.45
     for i in range(4 if few else 8):                     # the cut ends of the stems, each its own length
         a = i*2.4+seed; o = np.array((math.cos(a), math.sin(a), 0)); k.round([neck-Z*.012+o*.007, neck+Z*(.022+.030*chance(i, seed, 8))+o*(.010+.012*chance(i, 9))], [.0036, .0034], 'bark', 4, (.80, .74, .50), (False, True))
     n = dict(stem=(18, 6), leaf=(17, 8), seed=(9, 4))[kind][few]
@@ -31,10 +31,12 @@ def bunch(k, p, L, kind, seed, full=1., few=False):
         path = [neck-Z*.018+o*.006, neck-Z*l*.40+o*wide*.62+t*.010*(chance(i, 6)-.5), neck-Z*l*.75+o*wide*1.05+t*.02*(chance(i, 7)-.5), neck-Z*l+o*wide*(1.1+.5*chance(i, 3))]
         if kind == 'leaf':                               # each on its own stalk, starting high or low, crumpled as it dried
             g = .12+.42*(i % 4)/3; b = path[0]*(1-g)+path[2]*g+o*.012; k.round([path[0], b], [.0028, .0022], 'bark', 3, (.78, .66, .42), (False, False)) if g > .2 else None
-            leaf(k, b, craft.unit(path[3]-path[0])+o*(.18+.45*chance(i, 15)), t+o*.5*(chance(i, 8)-.5), L*(.40+.20*chance(i, 16)), (.040+.024*chance(i, 9))*full, col*(.75+.5*chance(i, 17)), .7*(chance(i, 10)-.35), 2.4*(chance(i, 11)-.5), 3 if few else 4); continue
+            leaf(k, b, craft.unit(path[3]-path[0])+o*(.12+.30*chance(i, 15)), t+o*.5*(chance(i, 8)-.5), L*(.32+.20*chance(i, 16, seed)), (.034+.030*chance(i, 9, seed))*full, col*(.70+.6*chance(i, 17)), 1.1*(chance(i, 10, seed)-.35), 2.8*(chance(i, 11, seed)-.5), 3 if few else 5); continue
         r = .0026 if kind == 'stem' else .0030; k.round(path[:3] if kind == 'stem' else path, [r*1.2, r, r*.8, r*.7][:3 if kind == 'stem' else 4], 'bark', 3, col*.9 if kind == 'stem' else (.80, .74, .50), (False, False))
         if kind == 'stem':                               # a spike of dry flowers, a few narrow leaves left on the stem
-            q = path[2]; e = craft.unit(path[3]-q); bloom = np.array(((.62, .50, .66), (.74, .60, .36), (.66, .42, .36))[seed % 3]); k.turned(q, e, [(0, .002), (.010, .0075), (l*.12, .0065), (l*.25, .002)], 'reed', 4, bloom*(.8+.3*chance(i, 12)), (False, False), grain=True)
+            q = path[2]; e = craft.unit(path[3]-q); bloom = np.array(((.62, .50, .66), (.74, .60, .36), (.66, .42, .36))[seed % 3]); k.turned(q, e, [(0, .0016), (l*.10, .0040 if not few else .0062), (l*.25, .001)], 'reed', 3 if not few else 4, bloom*(.62+.3*chance(i, 12)), (False, False), grain=True)
+            for g in range(3 if few else 7):             # husks that stand off the spike, some already fallen
+                if chance(i, g, 14) > .16: b_ = g*2.4+i; v_ = craft.unit(np.cross(e, t)); w_ = t*math.cos(b_)+v_*math.sin(b_); at_ = q+e*l*(.010+.225*g/(3 if few else 7)); gg = .75+.5*chance(i, g, 15)-.05*g; k.turned(at_+w_*.002, craft.unit(e*.75+w_*.8), [(0, .0010), (.0065*gg, .0044*gg), (.017*gg, .0006)], 'reed', 3, bloom*(.70+.75*chance(i, g, 16)), (False, False), grain=True)
             if i % (3 if few else 2) == 0: leaf(k, path[1], craft.unit(o*.7-Z+t*.5), t, .055, .016, col, .5, .8, 2)
             if i % 3 == 0 and not few: leaf(k, path[1]*.45+path[2]*.55, craft.unit(o-Z*.8-t*.4), t, .045, .014, col, .6, -.7, 2)
         else:                                            # a head: a collar, a ribbed pod, a flat crown
@@ -43,8 +45,8 @@ def bunch(k, p, L, kind, seed, full=1., few=False):
 
 
 for w_, key_, kind_, L_, sd_ in (('long-stemmed herb bunch', 'HerbStem', 'stem', .42, 1), ('broad-leaved herb bunch', 'HerbLeaf', 'leaf', .34, 4), ('seed-head bunch', 'HerbSeed', 'seed', .38, 3)):
-    def h_(k, kind=kind_, L=L_, sd=sd_): bunch(k, (0, 0, L+.052+(.036 if kind == 'seed' else 0)), L, kind, sd+ord(k.make[0]) % 5, 1.15)
-    shape(w_, key_, 'hung', (.30, .30, L_+.09+(.036 if kind_ == 'seed' else 0)), tried='held garlic, elves ear and frost mirriam hang as things to take, and no dried stock does that is out of reach', rooms='a herbalist, a kitchen, a healer: over 1.95 m, on a hook of a ceiling rail or a drying frame', wall=False, hang=1.98, stand=False, note='zero is under its own loop: hang it on a hook')(h_)
+    def h_(k, kind=kind_, L=L_, sd=sd_): bunch(k, (0, 0, L+.052+(.036 if kind == 'seed' else 0)), L, kind, sd+k.no*2, (1.15, 1.02, .92, .84)[k.no] if kind != 'seed' else 1.15)
+    shape(w_, key_, 'hung', (.34, .34, L_+.09+(.036 if kind_ == 'seed' else 0)), tried='held garlic, elves ear and frost mirriam hang as things to take, and no dried stock does that is out of reach', rooms='a herbalist, a kitchen, a healer: over 1.95 m, on a hook of a ceiling rail or a drying frame', wall=False, hang=1.98, stand=False, note='zero is under its own loop: hang it on a hook')(h_)
 
 
 for n_, W_ in (('narrow', .60), ('wide', 1.20)):
@@ -247,12 +249,12 @@ for n_, W_ in (('narrow', .60), ('wide', 1.20)):
 # ---- home ----
 @shape('broom, bucket and basket on a board', 'CornerSet', 'hung', (.72, .28, 1.42), tried='the held broom and bucket each stand loose and roll about; here they are the household\'s fixed corner', rooms='a kitchen, a hall, a stair foot, a stable', hang=.10, stand=False)
 def _(k):
-    P = pegrail(k, .70, 1.34, pegs=3, L=.12, inset=.12); x, y, z = P[0]
-    k.round([(x, y-.004, .36), (x+.004, y-.004, .9), (x, y-.002, z-.03)], [.0125, .0115, .0105], 'beam0', 7); k.rope([(x, y-.006, z-.045), (x-.013, y+.004, z-.005), (x, y+.006, z+.010), (x+.013, y+.004, z-.005), (x, y-.006, z-.045)], .0028, .9, 3, False)
-    k.turned((x, y-.004, .03), Z, [(.0, .060, .3), (.17, .045, .4), (.33, .022, .7), (.37, .018)], k.pick('reed', 'reed', 'reed', 'bark'), 8, 1., (True, True), .55, grain=True); [k.tie((x, y-.004, h), Z, w, w*.60, 3, .0045) for h, w in ((.250, .088), (.355, .050))]
-    for i in range(30):                                  # a besom: every twig from the binding to its own ragged end
-        a = i*2.4; q = math.sqrt((i+.5)/30); o = np.array((math.cos(a)*q, math.sin(a)*q*.52, 0)); b = np.array((x, y-.004, 0)); lo = .002+.035*chance(i, 2)*(1 if i % 5 else 2.2); u = 1+.25*(chance(i, 3)-.5)
-        if q > .45: k.round([b+o*.026+Z*.375, b+o*.052+Z*.235, b+o*.088*u+Z*.10, b+o*.112*u+Z*lo], [.0060, .0062, .0052, .0026], 'reed' if i % 3 else 'bark', 4, np.array((.95, .85, .62))*(.72+.34*chance(i, 4)), (False, False))
+    P = pegrail(k, .70, 1.34, pegs=3, L=.12, inset=.12); P = P[::-1] if k.no > 1 else P; x, y, z = P[0]
+    k.round([(x, y-.004, .36), (x+.004, y-.004, .9), (x, y-.002, z-.03)], [.0125, .0115, .0105], 'beam0', 7); k.rope([(x, y-.018, z-.062), (x-.020, y-.012, z-.030), (x-.012, y, z+.004), (x, y+.002, z+.010), (x+.012, y, z+.004), (x+.020, y-.012, z-.030), (x, y-.018, z-.062)], .0036, .95, 4, False); k.wind((x, y-.003, z-.060), .0120, 2, .0034, .95, seg=8, tail=False)
+    k.turned((x, y-.004, .03), Z, [(.07, .040, .25), (.17, .036, .3), (.33, .022, .7), (.37, .018)], k.pick('reed', 'reed', 'reed', 'bark'), 8, 1., (True, True), .55, grain=True); [k.tie((x, y-.004, h), Z, w, w*.60, 3, .0045) for h, w in ((.250, .088), (.355, .050))]
+    for i in range(84):                                  # a besom: every twig from the binding to its own ragged end
+        a = i*2.4; q = math.sqrt((i+.5)/84); o = np.array((math.cos(a)*q, math.sin(a)*q*.52, 0)); b = np.array((x, y-.004, 0)); lo = .002+.035*chance(i, 2)*(1 if i % 5 else 2.2); u = 1+.25*(chance(i, 3)-.5)
+        if q > .30: bend = np.array((.010*(chance(i, 7)-.5), .008*(chance(i, 8)-.5), 0)); k.round([b+o*.027+Z*.375, b+o*.052+Z*.235, b+o*.080*u+bend+Z*lo], [.0042, .0040, .0018], 'reed' if i % 3 else 'bark', 3, np.array((.95, .85, .62))*(.72+.34*chance(i, 4)), (False, False))
     x, y, z = P[1]; c = np.array((x+.01, y-.035, z-.52)); st = dict(row='board0', grain=True); k.turned(c, Z, [(0, .088), (.09, .099), (.20, .112)], 'board0', 11, 1., (True, False), grain=True); k.turned(c, Z, [(.20, .112, .9), (.20, .101, .9), (.05, .088, .42), (.05, .002, .36)], 'board1', 11, 1., (False, False), grain=True)
     for q, r in ((.035, .0925), (.160, .108)): k.turned(c+Z*q, Z, [(0, r), (0, r+.004), (.018, r+.006), (.018, r+.002)], 'bark' if k.arg else 'rope' if k.poo else 'strap', 11, 1., (False, False), grain=False)
     B = [c+(s*.109, 0, .185) for s in (-1, 1)]; (k.rope if not (k.imp or k.dun) else lambda p, r: k.round(p, r*.7, 'strap', 6, cap='strap'))([B[0], c+(-.085, .012, .33), c+(-.022, .030, .485), (x, y+.008, z+.004), c+(.018, .030, .485), c+(.085, .012, .33), B[1]], .0065)
@@ -276,11 +278,12 @@ def washing(k, what, a, b, y, dip, d, col, seed):
         for back in (0, 1):
             f = 1 if back else -1; G = np.array([[(a+w*(.5+(t-.5)*(1.+.14*v-.10*math.sin(math.pi*v))+.008*math.sin(5*v+seed)), y+f*(.007+(.016*v+.010*math.sin(math.pi*min(1, v*2)))*(1+.55*ply(t, v))), dip(a+w*t)+.010*(1-abs(2*t-1))-(.075 if not back else .018)*neck(t)*(1-v)**3-d*v*(1+.025*ply(t, v))) for t in T] for v in V]); U = np.stack(np.broadcast_arrays((.2+T*w/S.metres)[None], S.v('cloth', np.abs((np.array(V)*d/S.tall('cloth')+1) % 2-1))[:, None]), -1)
             tint = np.array([[(.86+.10*ply(t, v))*(1 if v < .95 else .66 if v < .99 else 1.)*(.62 if v == 0 and .30 < t < .70 else 1.) for t in T] for v in V])[..., None]*col*(.86 if back else 1.); k.m.grid(S.mat, G, U, tint, True, flip=not back); k.back(.45, .002)
-        for e, g in ((-1, a), (1, b)):
-            top = np.array((g-e*.012, y, dip(g)-.002)); G = []; c = 9; A = np.linspace(0, math.tau, c)      # a sleeve is a flat tube, creased at the elbow, its mouth open
-            for v, (dx, dz, half, thick) in ((0, (0, -.070, .072, .012)), (.35, (.046, -.120, .058, .017)), (.7, (.066, -.215, .050, .014)), (.95, (.060, -.292, .055, .019)), (1., (.060, -.305, .056, .020))): G.append([top+(e*dx+math.cos(t)*half*(.55+.45*(v > .2))*1., math.sin(t)*thick*(1+.4*math.sin(3*t+seed+4*v)), dz+math.cos(t)*half*e*(-.75 if v < .3 else -.28)) for t in A])
-            U = np.array([[(t/math.tau*.12, S.v('cloth', v_)) for t in A] for v_ in (.1, .35, .6, .85, .9)]); k.m.grid(S.mat, np.array(G), U, np.array([.80, .95, .88, .62, 1.])[:, None, None]*np.ones((5, c, 1))*col*.95, True, flip=e > 0)
-            k.back(.4, .002)
+            rim = {-1: G[:4, 0], 1: G[:4, -1]}                  # the armhole: the side of the body from the shoulder down
+            for e, A in rim.items():
+                hole = A if back else A; F = np.linspace(0, 1, 5); drop = d*.30; cuff = [A[0]+np.array((e*w*(.34+.05*chance(seed, e)), 0, -drop*.62)), A[0]+np.array((e*w*.17, 0, -drop*1.28))]; Q_ = []
+                for v in range(4):
+                    s_ = v/3; end = cuff[0]*(1-s_)+cuff[1]*s_; Q_.append([hole[v]*(1-t)+end*t+np.array((0, f*(.004+.016*math.sin(math.pi*s_))*min(1, t*3+.0)*(1+.5*math.sin(7*t+3*s_+seed)) if v not in (0, 3) else 0, -.018*math.sin(math.pi*t)*(1-s_)+.004*math.sin(9*t+seed)*t)) for t in F])
+                Q_ = np.array(Q_); U = np.array([[(.4+t*.10, S.v('cloth', .1+.75*v/3)) for t in F] for v in range(4)]); T_ = np.array([[(.70 if t == 0 else .70 if t == 1 else .86+.12*math.sin(11*t+2*v+seed)) for t in F] for v in range(4)])[..., None]*col*(.80 if back else 1.); k.m.grid(S.mat, Q_, U, T_, True, flip=(not back) if e > 0 else back); k.back(.45, .002)
     else: k.hang(P, Q, d, 'cloth', col, dict(sheet=5, towel=4, scarf=3)[what], dict(sheet=.020, towel=.013, scarf=.012)[what], seed=seed, rows=4, over=.007, narrow=dict(sheet=.90, towel=.92, scarf=.80)[what], sag=dict(sheet=.030, towel=.014, scarf=.005)[what])
     if what in ('towel', 'scarf'):                       # a woven stripe across its foot
         pass

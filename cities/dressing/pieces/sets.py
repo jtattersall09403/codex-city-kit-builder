@@ -63,7 +63,11 @@ def _(k):
         k.deck(-W/2+.02, W/2-.02, -D+.012, -.004, z, .020, keep=False, ends=(False, False), bear=False)
         X = -W/2+.040+(W-.08)*np.array([(0, .36, .66, 1.), (0, .30, .68, 1.)][(j+ord(k.make[0])) % 2])
         for i in range(3):
-            h = z+.001; top = 2+(i*2+j+ord(k.make[0])) % 3
+            h = z+.001; top = 2+(i*2+j+k.no) % 3
+            if (i+2*j+k.no) % 5 == 1 or (i, j) == (k.no % 3, 1):          # one place holds rolls and not a pile: two below, one in the dip between, each with its loose edge
+                wide = X[i+1]-X[i]; r = min(.052, wide*.21); m_ = (X[i]+X[i+1])/2
+                for q, (a, b) in enumerate(((-1, 0), (1, 0), (0, 1))): x = m_+a*r*1.03; zz = z+.002+r+b*r*1.74; k.bolt((x+.004*q, -D+.022+.010*q, zz), (x, -.024, zz), r*(1-.05*q), k.dye[(i*2+q+j) % 5], 12, core=False); k.ribbon([np.array((x+.004*q+math.cos(b_)*r*g_, -D+.0205+.010*q, zz+math.sin(b_)*r*g_)) for g_, b_ in ((.90-.10*u, .9*u+q+j) for u in range(9))], [.0050]*8+[.002], (0, -1, 0), 'cloth', np.array(k.dye[(i*2+q+j) % 5])*.42)
+                continue
             for q in range(top): t = .034+.020*((i+q+j) % 2); h = k.folds(X[i]+.008, X[i+1]-.008, -D+.030+.012*((i+q) % 2), -.018, h, t, k.dye[(i*2+q+j*3) % 5], 2); n += 1
 
 
@@ -117,6 +121,12 @@ def chart(k, F, n, a, b, seed, lands, lines=True):
     for q in range(8):
         t = q*math.pi/4+.1; r = .030 if q % 2 == 0 else .018; d, e = np.array((math.cos(t), math.sin(t))), np.array((-math.sin(t), math.cos(t))); o = np.array(rose)
         k.patch([F(*v, .0030) for v in (o, o+d*r*.3+e*r*.16, o+d*r)], n, 'cloth', ink); k.patch([F(*v, .0030) for v in (o, o+d*r, o+d*r*.3-e*r*.16)], n, 'cloth', (.60, .22, .14) if q % 2 == 0 else paper*.8)
+    for i, (x, y, p, q) in enumerate(lands):               # strokes of the pen out from the shore, as a map maker shades water
+        L = coast(seed+3*i, x, y, p, q, 26 if p > .08 else 16); c = L.mean(0)
+        for g, v in enumerate(L): o = (v-c)/max(np.linalg.norm(v-c), 1e-6); v = v+o*.003; w_ = v+np.array((.011+.007*(g % 2), 0))*(1 if o[0] > 0 else -1); line([v, w_], [.0016, .0008], paper*.45, .0014) if abs(w_[0]) < a*.93 and abs(v[1]) < b*.9 else None
+    for g in range(26):                                    # a ruled border in light and dark lengths
+        t0, t1 = -a*.95+2*a*.95*g/26, -a*.95+2*a*.95*(g+1)/26
+        if g % 2 == 0: [line([(t0, s_*b*.965), (t1, s_*b*.965)], .0060, ink*1.6, .0012) for s_ in (-1, 1)]
     m = .95; line([(-a*m, -b*m), (a*m, -b*m), (a*m, b*m), (-a*m, b*m), (-a*m, -b*m)], .0022, paper*.42)
 
 
@@ -201,10 +211,10 @@ TOOLS = dict(
     needle=[[(0, -.150), (.012, -.125), (.020, -.080), (.020, .085), (.014, .110), (.006, .085), (0, .076), (-.006, .085), (-.014, .110), (-.020, .085), (-.020, -.080), (-.012, -.125)], [(-.011, -.085), (-.004, -.095), (-.003, -.040), (.003, -.040), (.004, -.095), (.011, -.085), (.011, -.020), (-.011, -.020)]],
     gauge=[[(-.055, -.026), (.055, -.026), (.060, .0), (.055, .026), (-.055, .026), (-.060, 0)], oval(.040, 0, .008, .008, 6)], stick=[[(-.004, -.125), (.004, -.125), (.009, -.095), (.006, -.05), (.008, .06), (.014, .105), (.006, .125), (-.006, .125), (-.010, .105), (-.007, .06), (-.005, -.05), (-.008, -.095)], []])
 BOARDS = {"joiner's": [('saw', -.16, .49), ('plane', .24, .47), ('mallet', -.29, .21), ('chisel', -.13, .19), ('chisel', -.05, .20), ('chisel', .03, .18), ('adze', .20, .22)],
-          "mason's": [('pick', -.18, .30), ('hammer', .10, .390), ('chisel', .02, .165), ('chisel', .10, .155), ('trowel', .29, .20), ('trowel', .30, .43)],
-          "cobbler's": [('last', -.30, .36), ('last', -.17, .35), ('hammer', -.02, .30), ('shears', .14, .29), ('awl', -.31, .125), ('awl', -.24, .135), ('awl', -.17, .125), ('knife', .27, .40), ('knife', .32, .18)],
+          "mason's": [('pick', -.18, .30), ('hammer', .10, .400), ('chisel', -.045, .165), ('chisel', .025, .160), ('trowel', .19, .205), ('trowel', .315, .36)],
+          "cobbler's": [('last', -.30, .40), ('last', -.17, .39), ('hammer', -.02, .30), ('shears', .14, .29), ('awl', -.31, .125), ('awl', -.24, .135), ('awl', -.17, .120), ('knife', .27, .40), ('knife', .32, .18)],
           "smith's": [('tongs', -.32, .29), ('tongs', -.21, .29), ('hammer', -.07, .30), ('hammer', .13, .33), ('chisel', .28, .42), ('chisel', .34, .40), ('chisel', .29, .17)],
-          "potter's": [('paddle', -.28, .30), ('paddle', -.13, .29), ('rib', .03, .44), ('rib', .02, .31), ('wire', .22, .47), ('stick', .15, .24), ('stick', .21, .25), ('stick', .26, .23), ('knife', .33, .26), ('rib', .03, .17)],
+          "potter's": [('paddle', -.28, .30), ('paddle', -.13, .29), ('rib', .03, .44), ('rib', .02, .31), ('wire', .237, .485), ('stick', .15, .24), ('stick', .21, .25), ('stick', .26, .23), ('knife', .33, .26), ('rib', .03, .17)],
           "netmaker's": [('needle', -.32, .31), ('needle', -.25, .30), ('needle', -.18, .31), ('gauge', -.04, .44), ('gauge', -.03, .34), ('knife', .09, .32), ('awl', .18, .37), ('shears', .29, .33), ('gauge', -.04, .23)]}
 
 
@@ -216,10 +226,10 @@ for who_, tools_ in BOARDS.items():
             x = mirror*x+.008*(chance(k.n, t_, 1)-.5); S_ = [soft(np.array(r)*(mirror, 1), 1) for r in TOOLS[w] if r]; hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r); lo = min(p[1] for r in TOOLS[w] for p in r); z = min(max(z, .050-lo), H-.046-hang)
             for i, r in enumerate(S_):
                 small = np.ptp(r, axis=0).max() < .02 or (w == 'needle' and i)
-                if not small: k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), ghost, dark)      # where the tool has kept the light and the hand from the wood
-                m = len(r); s0 = int(m*chance(i, t_, 2)); L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(r, -1, 0)-r, axis=1))][-1]; strokes = [(0, m//2), (m//2, m)] if L > .30 else [(0, m)]      # painted by hand in one or two strokes: thicker where the brush is full, thin and broken where it runs out
+                if not small and (k.imp or k.dun): k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), ghost, dark)      # where the tool has kept the light and the hand from the wood
+                m = len(r); s0 = int(m*chance(i, t_, 2)); L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(r, -1, 0)-r, axis=1))][-1]; strokes = [(0, m)]      # painted by hand in one stroke round the tool: thicker where the brush is full, thin where it runs out
                 for a_, b_n in strokes:
-                    q = [r[(s0+g) % m] for g in range(a_, b_n+1)]; q[-1] = q[-2]+(q[-1]-q[-2])*(.45 if L > .30 else .8); ln = [np.array((x+a+.0016*(chance(g, t_, 3)-.5), y-.0020-.0004*i, z+b+.0016*(chance(g, t_, 4)-.5))) for g, (a, b) in enumerate(q)]; k.ribbon(ln, [(.0066 if not small else .004)*(1-.62*g/(len(ln)-1))*(.85+.3*chance(g, t_, 6)) for g in range(len(ln))], (0, -1, 0), 'cloth', f*(.80+.25*chance(t_, i, 5)))
+                    q = [r[(s0+g) % m] for g in range(a_, b_n+1)]; ln = [np.array((x+a+.0016*(chance(g, t_, 3)-.5), y-.0020-.0004*i, z+b+.0016*(chance(g, t_, 4)-.5))) for g, (a, b) in enumerate(q)]; k.ribbon(ln, [(.0066 if not small else .004)*(1-.45*g/(len(ln)-1))*(.88+.24*chance(g, t_, 6)) for g in range(len(ln))], (0, -1, 0), 'cloth', f*(.80+.25*chance(t_, i, 5)))
             pegs = [(x, z+hang-.012)] if wide < .055 or w in ('trowel',) else [(x-wide*.55, z+hang*.35), (x+wide*.55, z+hang*.35)] if w in ('saw', 'plane', 'wire', 'rib', 'gauge') else [(x-.024, z+hang*.52), (x+.024, z+hang*.52)]
             for a, b in pegs: k.hook((a, y, b), (0, -1, 0), .040, .0050)
             k.spot({'rib': 'scraper', 'last': 'wooden last', 'needle': 'netting needle', 'stick': 'modelling stick'}.get(w, w), (x, y-.02, z))

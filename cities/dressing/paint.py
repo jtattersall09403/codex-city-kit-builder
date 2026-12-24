@@ -69,10 +69,11 @@ def own(look, seed):
     """Clay, bone, shell and cloth, each over a whole sheet; compose() cuts a row out of each."""
     y = (np.arange(N, dtype='f4')[:, None]+.5)/N*METRES; x = (np.arange(N, dtype='f4')[None]+.5)/N*METRES
     big, mid, fine = f(seed+3, 2, 14, 1.4), f(seed+4, 12, 120, 1.), f(seed+5, 90, 500, .3)
+    turn, wash = f(seed+11, 3, 200, 1., .02), f(seed+12, 2, 16, 1.5, .30)  # streaks the wet hand drew as the pot turned; the slip's own cloudiness
     ring = f(seed+6, 30, 500, .8, .012)                                 # the potter's fingers: lines that run round the pot
-    c = lin(look['clay'])*(1+.05*ring+.09*big+.03*mid+.03*fine)[..., None]
-    c = mix(c, lin((70, 50, 40)), .45*ease(big+.5*mid, .9, 2.2)); c = mix(c, lin((196, 168, 138)), .22*ease(mid-.4*big, 1.5, 3.))
-    clay = field.develop(c, .0005*ring+.0002*mid+.00015*fine, np.clip(.12+.03*big, .04, .3), METRES, 'plaster', .15)
+    c = lin(look['clay'])*(1+.030*ring+.06*turn+.08*wash+.02*fine)[..., None]
+    c = mix(c, lin((70, 50, 40)), .35*ease(wash+.4*turn, 1.1, 2.6)); c = mix(c, lin((196, 168, 138)), .20*ease(turn-.4*wash, 1.6, 3.2))
+    clay = field.develop(c, .00022*ring+.00022*turn+.00010*fine, np.clip(.12+.03*big, .04, .3), METRES, 'plaster', .15)
     grain = f(seed+7, 4, 500, .6, .03)
     c = lin((206, 190, 154))*(1+.09*grain+.08*big)[..., None]; c = mix(c, lin((120, 88, 52)), .55*ease(grain+.5*big, 1., 2.4))
     bone = field.develop(c, .0003*grain, np.clip(.30+.05*mid, .1, .5), METRES, 'plaster', .5)
