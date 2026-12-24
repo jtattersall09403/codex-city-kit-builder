@@ -1,3 +1,5 @@
+> Overtaken on 24 December 2026: the place is made from a source ship instead. Nothing uses this kit; it stays here as a record.
+
 # The wreck of the Pale Harvest
 
 A round-bellied rice freighter, 28 m by 9 m, sunk on a slope and laid over 8 degrees to port. One set of hull lines
