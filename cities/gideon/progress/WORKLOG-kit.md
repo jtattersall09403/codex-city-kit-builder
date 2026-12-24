@@ -24,7 +24,7 @@ Found and cured since the second walk:
 - The bath gallery's end wall stood 25 cm over the pavement. A wall bay in a passage now has a foot (`kits/core/returns.py`). All 800 ground-floor bays were measured: no other one hangs.
 - The side faces of the roads looked inward, so the game drew nothing there (found by the lead). They look out now (`kits/core/lanes.py`), and seven open spots have an underside (`road-edges.json`). All 261 m of road edge a person can see faces outward.
 
-Tried and dropped: leaving out the triangles of the largest roofs that nobody can see from outside. It is 7 to 14 per cent of a piece, at about 25 seconds a piece to find them.
+Tried and dropped: leaving out the triangles of the largest roofs that nobody can see from outside. It is 7 to 14 per cent of a piece, at about 25 seconds a piece to find them. Three coats for stone and brick bays, as the plaster has: beside the city as it is, from four streets and the courthouse yard, the difference could hardly be seen, and it renamed 160 more walls.
 
 **A claim of mine that was wrong:** commit 93f486e says 963 m of edge stones were laid. It laid 9.5 m. About 961 m are laid since 24 December, 28 pieces, and 15 m more where kerbs stop short.
 
