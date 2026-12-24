@@ -19,7 +19,7 @@ FOLDER = "Argonia\\Highwater"
 
 
 def main():
-    if check.main()+below_check.main()+len(backs.main()) and "--anyway" not in sys.argv:
+    if check.main()+below_check.main()+backs.main() and "--anyway" not in sys.argv:
         raise SystemExit("not written")
     P = models.pieces()
     d = HERE/"draft"
