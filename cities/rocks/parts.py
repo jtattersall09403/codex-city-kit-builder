@@ -49,18 +49,19 @@ def fringe(K, m, g, share, col=None, deep=1.):
     """Grass that hangs from under the turf's edge: tongues of it, long in the middle and nothing at their ends, one behind another, none beside a gap of its own width."""
     if m.sod is None: return m
     col = np.array(K.bank.turf) * (.92, .95, .85) if col is None else np.array(col); P = m.sod; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; x = g.uniform(0, .3); at = lambda q: np.stack([np.interp(q, L, P[:, k]) for k in range(3)], -1)
+    share = 1 - (1 - share) * .4
     while x < L[-1] - .35:
         w = g.uniform(.45, 1.35); w = min(w, L[-1] - x - .02)
         if g.random() < share:
-            n = 5; q = np.linspace(x, x + w, n); a = at(q); e = a[-1] - a[0]; o = np.array((e[1], -e[0], 0.)); o /= max(np.linalg.norm(o), 1e-9); l = g.uniform(.20, .46) * deep * np.clip(np.sin(pi * np.linspace(.04, .96, n)) ** .7 * g.uniform(.65, 1.15, n), .12, 1); lean = g.normal(0, .10); s = g.uniform(0, 4); c = col * g.uniform(.72, 1.05); far_ = g.uniform(.00, .05)
-            if np.abs(np.diff(a[:, 2])).max() < .3: _tongue(m, a - o * .02 + (0, 0, .05), o, e / max(np.linalg.norm(e), 1e-9), l, far_, lean, s, w, c)
+            n = 5; q = np.linspace(x, x + w, n); a = at(q); e = a[-1] - a[0]; o = np.array((e[1], -e[0], 0.)); o /= max(np.linalg.norm(o), 1e-9); l = g.uniform(.24, .50) * deep * np.clip(np.sin(pi * np.linspace(.04, .96, n)) ** .7 * g.uniform(.65, 1.15, n), .12, 1); lean = g.normal(0, .10); s = g.uniform(0, 4); c = col * g.uniform(.72, 1.05); far_ = g.uniform(.00, .05)
+            if np.abs(np.diff(a[:, 2])).max() < .3: _tongue(m, a - o * .025 + (0, 0, .015), o, e / max(np.linalg.norm(e), 1e-9), l, far_, lean, s, w, c)
         x += w * g.uniform(.45, .95)
     return m
 
 
 def _tongue(m, a, o, e, l, out, lean, slide, w, c):
     from sheets.cliff import COVER, ROWS
-    p, q = ROWS['fringe']; rows = [a, a + o * (.055 + out) - np.outer(l * .45, (0, 0, 1)) + np.outer(l * .45 * lean, e), a + o * (.03 + out) - np.outer(l, (0, 0, 1)) + np.outer(l * lean * 1.6, e)]; V = [1 - (p + (q - p) * k) for k in (.02, .45, .985)]; u = (slide + np.linspace(0, w, len(a))) / COVER; N = np.broadcast_to((*(o[:2] * .6), .8), (4, 3))
+    p, q = ROWS['fringe']; rows = [a, a + o * (.045 + out) - np.outer(l * .45, (0, 0, 1)) + np.outer(l * .45 * lean, e), a + o * (.03 + out) - np.outer(l, (0, 0, 1)) + np.outer(l * lean * 1.6, e)]; V = [1 - (p + (q - p) * k) for k in (.15, .5, .985)]; u = (slide + np.linspace(0, w, len(a))) / COVER; N = np.broadcast_to((*(o[:2] * .6), .8), (4, 3))
     for k in range(2):
         for i in range(len(a) - 1): m.quad('cover', rows[k][i], rows[k][i + 1], rows[k + 1][i + 1], rows[k + 1][i], [(u[i], V[k]), (u[i + 1], V[k]), (u[i + 1], V[k + 1]), (u[i], V[k + 1])], c * (.8, 1.)[k], N)
 
@@ -99,7 +100,7 @@ def strew(K, seed, w=3.2, d=1.8, count=22):
     """What lies on the ground near any broken face: small stones, a few the size of a head, most of a fist, each sunk in where it stopped."""
     g = np.random.default_rng(seed); m = Mesh()
     for i in range(count):
-        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((10 + 40 * s)), beds=False, joints=0, worn=.12 if not K.earth else .3, sides=6, flat=g.uniform(.5, .8), long=g.uniform(1., 1.6), tint=K.tint, tile=K.tile, sink=.35, grid=32); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.10 * s), g.uniform(0, 6), hull=False)
+        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((10 + 40 * s)), beds=False, joints=0, worn=.12 if not K.earth else .3, sides=6, flat=g.uniform(.5, .8), long=g.uniform(1., 1.6), tint=K.tint, tile=K.tile, sink=.6, grid=32); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
     m.far = None; m.seat = .12; m.high = .2; m.ends = []; return m
 
 
@@ -109,10 +110,20 @@ def slab(K, seed, w, d, h, tris, tip=(0, 0), top=.03, tint=None, cover=False, C=
     m = stand(C, seed, (w / 2, d / 2), h, sides=7, taper=.06, crown=.02, square=.7, tris=tris, tint=tint or K.tint, cover=cover, seat=.9); return m
 
 
+def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
+    """What stands at water is dark and wet to a hand above it, with a green line where the level falls and comes back; its edge is uneven."""
+    for k, rows in m.parts.items():
+        for i, (P, UV, K, N) in enumerate(rows):
+            n = _noise(P, 61, .7, 2); q = 1 - ease((P[..., 2] - level - .14 - .09 * n) / .16); w = np.array(wood) if k == 'cover' else np.array((bare, bare, bare * .96))
+            if k == 'cover' and P[..., 2].min() > level + .5: continue
+            rows[i] = (P, UV, K * (1 + (w - 1) * q[..., None]), N)
+    return m
+
+
 def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
     B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * 13 + 60, 130, 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, solid=.5, most=20)
-    B = replace(B, lean=B.lean, foot=(B.foot[0] * min(1, high / 1.5), B.foot[1] * min(1., high / 1.5)), top=min(B.top, .12 * high)); m = run(B, seed, length, high, turn=turn, radius=3., **{**a, **more})
-    if K.roots: rooted(K, m, g, bare=bare)
+    B = replace(B, lean=B.lean, foot=(B.foot[0] * min(1, high / 1.5), B.foot[1] * min(1., high / 1.5)), top=min(B.top * 1.3, .16 * high)); m = run(B, seed, length, high, turn=turn, radius=3., **{**a, **more})
+    if K.roots and high > .6: rooted(K, m, g, bare=bare)
     if K.fringe and K.turfed: fringe(K, m, g, K.fringe, deep=min(1., .45 + .4 * high))
     if K.grow: K.grow(K, 'bank', m, g)
     return m
@@ -125,15 +136,15 @@ def rooted(K, m, g, thick=1., bare=None):
     def lie(x, z, off):                             # a point on the face, `off` metres out of it
         j = int(np.clip(x / step, 1, cols - 2)); k = int(np.abs(low[:, j] - z).argmin()); k = min(max(k, 1), m.lip - 1); n = np.cross(P[k, j + 1] - P[k, j - 1], P[k + 1, j] - P[k - 1, j]); n = n / max(np.linalg.norm(n), 1e-9); e = P[k, j + 1] - P[k, j - 1]; n = n if n @ np.array((e[1], -e[0], 0)) > 0 else -n; return P[k, j] + n * off
     def one(x, z, l, R, drift, sides, n):
-        t = np.linspace(0, 1, n); xs = x + np.cumsum(np.r_[0, g.normal(drift, .10, n - 1)]) * l / 2; zs = z - l * t ** 1.1; off = R * np.array([-.9, *g.uniform(.25, .75, n - 2), -1.6]); pts = np.array([lie(min(max(a, .05), L - .05), b, c) for a, b, c in zip(xs, zs, off)])
-        q = np.linspace(0, 1, 2 * n - 1); pts = CubicSpline(t, pts)(q); tube(m, pts, R * (1 - .72 * q ** 1.2), sides, np.linspace(.62, .40, len(q)) * g.uniform(.8, 1.15), slide=g.uniform(0, 4)); return pts
-    for i in range(int(L * many * thick * .8)):
+        t = np.linspace(0, 1, n); xs = x + np.cumsum(np.r_[0, g.normal(drift, .24, n - 1)]) * l / 2; zs = z - l * t ** 1.1; off = np.array([-.05 - R, *(R * g.uniform(.1, .6, n - 2)), -.07 - R]); pts = np.array([lie(min(max(a, .05), L - .05), b, c) for a, b, c in zip(xs, zs, off)])
+        q = np.linspace(0, 1, 2 * n - 1); pts = CubicSpline(t, pts)(q); tube(m, pts, R * (1 - .80 * q ** 1.1), sides, np.linspace(.62, .40, len(q)) * g.uniform(.8, 1.15), slide=g.uniform(0, 4)); return xs, zs
+    for i in range(int(L * many * thick * 1.15)):
         x = g.uniform(.2, L - .2)
         if bare and bare[0] - .1 < x < bare[1] + .1: continue
         top = low[-1, int(np.clip(x / step, 0, cols - 1))]
         if top < .3: continue
-        big = g.random() < .22; l = min(top - .05, long * g.uniform(.4, 1.) ** 1.2); R = r * g.uniform(.45, .8) * (1.7 if big else .9); d = g.normal(0, .35); pts = one(x, top - .10, l, R, d, 6 if big else 5, 5 if big else 4)
-        if big: one(x + d * l * .2, top - .10 - l * .3, l * .55, R * .55, -d - .3 * np.sign(d), 4, 4)
+        big = g.random() < .45; l = min(top - .05, long * g.uniform(.4, 1.) ** 1.2); R = r * g.uniform(.4, .7) * (1.4 if big else .75); d = g.normal(0, .35); pts = one(x, top - .10, l, R, d, 6 if big else 5, 7 if big else 5)
+        if big: one(pts[0][2], pts[1][2], l * .55, R * .6, -d - .5 * np.sign(d), 4, 5)      # it forks where it is thick, and both go on down
     return m
 
 
@@ -210,6 +221,9 @@ def tread(K, m, g, a, b, deep, z, thick, how, tint):
         nx, ny = 6, 4; X, Y = np.meshgrid(np.linspace(-.02, 1.02, nx), np.linspace(0, 1, ny)); P = np.array(a)[None, None] + f * (L * X)[..., None] + n * (r * 1.2 + (deep + .10 - r * 1.2) * Y)[..., None]; Z = z - .045 + .025 * _noise(np.concatenate((P, 0 * X[..., None]), -1), 5, .6, 2) - .02 * np.exp(-((X - .5) / .28) ** 2) - .10 * (Y == 0); P = np.concatenate((P, Z[..., None]), -1).reshape(-1, 3); F = cliff.grid(ny, nx); N, u = cliff.normals(P, F, .2)
         if u[:, 2].sum() < 0: F = F[:, ::-1]; N, u = cliff.normals(P, F, .2)
         p = P[F]; ground(K, m, p, N, .80 + .12 * np.exp(-(((p[..., :2] - a) @ f / L - .5) / .3) ** 2))
+        X, Y = np.meshgrid(np.linspace(-.02, 1.02, 7), np.linspace(0, 1, 3)); P = np.array(a)[None, None] + f * (L * X)[..., None] + n * (r * np.array((-.42, .05, .62))[np.round(Y * 2).astype(int)] + .035 * _noise(np.stack((X * L, Y, 0 * X + z), -1), 9, .5, 2))[..., None]; Z = z - thick - .03 + (thick - r * .9) * Y ** 1.3; P = np.concatenate((P, Z[..., None]), -1).reshape(-1, 3); F = cliff.grid(3, 7); N, u = cliff.normals(P, F, .2)      # earth packed in under the log, so that no step is open below
+        if (u[:, :2] @ n).sum() > 0: F = F[:, ::-1]; N, u = cliff.normals(P, F, .2)
+        ground(K, m, P[F], N, np.full((len(F), 3), .62))
     else:
         nx = 3; x = np.linspace(-.02, 1.02, nx); w = g.uniform(-.045, .045, nx); h = g.uniform(-.02, .02, nx); F = [a + f * L * t - n * k for t, k in zip(x, w)]; bv = .035; top = [np.array((*(q + n * bv), z + e)) for q, e in zip(F, h)]; nose = [np.array((*q, z + e - bv)) for q, e in zip(F, h)]; low = [np.array((*(q + n * .03), z - thick)) for q in F]; back = [np.array((*(q + n * deep), z + .01)) for q in F]; mat = K.cliff.mat; c = g.uniform(.80, 1.02); at = g.random(2)
         def q4(p0, p1, p2, p3, col):
@@ -261,7 +275,7 @@ def bank_way(K, seed, high, how, wide=1.5, length=5.):
     if how == 'ramp':
         reach = 3.3 * high; length = reach + 3.; x0 = 1.5; wide = 1.7; floor = lambda s: np.clip((s - x0) / reach, 0, 1) * high
         def slot(s, z, d): q = ease((z - floor(s) + .06) / .14) * ease((s - x0 + 1.2) / .6) * ease((x0 + reach + .9 - s) / .5); return d * (1 - q) + q * (np.minimum(d, .1) * .3 - wide) + .38 * (1 - q) * ease((s - x0) / .8) * ease((x0 + reach + .7 - s) / .6) * ease(1 - np.abs(floor(s) - .1 - z) / .9)
-        m = bank(K, seed, length, high, joined=True, shape=slot, tris=int(420 + 130 * high), back=3., most=30, bare=(x0 + .5, x0 + reach + .6)); m.deep = 1.9; x = np.linspace(-1.1, reach + .35, 14); t = np.array((.35, .06, .10, .8, wide + .2)); X, Y = np.meshgrid(x, t); Y[1:3] += .10 * _noise(np.stack((X[1:3], Y[1:3], 0 * X[1:3]), -1), seed + 4, 1.1, 2) + np.array((0, .12))[:, None]; Z = np.clip(X / reach, 0, 1) * high + np.array((-.55, -.08, .02, .0, .10))[:, None] - .22 * ease((X - reach + .1) / .4) - .10 * ease((-X - .3) / .7) + .04 * _noise(np.stack((X, Y, 0 * X), -1), seed, .9, 2); P = np.stack((X + x0, Y, Z), -1).reshape(-1, 3); F = cliff.grid(5, 14); F = F[:, ::-1] if np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])[:, 2].sum() < 0 else F; p = P[F]; N, _ = cliff.normals(P, F); ground(K, m, p, N, .86 + .10 * _noise(p, seed + 2, 1.2, 2))
+        m = bank(K, seed, length, high, joined=True, shape=slot, tris=int(420 + 130 * high), back=3., most=30, bare=(x0 + .5, x0 + reach + .6)); m.deep = 1.9; x = np.linspace(-1.1, reach + 1.7, 17); t = np.array((.35, .06, .10, .8, wide + .2)); X, Y = np.meshgrid(x, t); T_ = np.clip(Y / wide, 0, 1); Y[1:3] += .10 * _noise(np.stack((X[1:3], Y[1:3], 0 * X[1:3]), -1), seed + 4, 1.1, 2) + np.array((0, .12))[:, None]; Y = Y + 1.1 * ease((X - reach + .1) / 1.8) ** 1.5; Z = np.clip(X / reach, 0, 1) * high + .08 * ease((X - reach + .5) / .6) - .10 * np.exp(-((T_ - .5) / .28) ** 2) * ease((X + .3) / .6) + np.array((-.55, -.08, .02, .0, .10))[:, None] - .30 * ease((X - reach - 1.1) / .6) - .10 * ease((-X - .3) / .7) + .04 * _noise(np.stack((X, Y, 0 * X), -1), seed, .9, 2); P = np.stack((X + x0, Y, Z), -1).reshape(-1, 3); F = cliff.grid(5, 17); F = F[:, ::-1] if np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])[:, 2].sum() < 0 else F; p = P[F]; N, _ = cliff.normals(P, F); ground(K, m, p, N, .86 + .10 * _noise(p, seed + 2, 1.2, 2))
         m.hull(np.array([(x0 + u, y, v) for y in (-.3, wide) for u, v in ((-1.1, 0), (0, 0), (reach, high), (reach + .8, high), (reach + .8, high - .6), (0, -.6), (-1.1, -.6))]))
         for f in np.arange(.14, .95, .24):          # poles let into the ground across the way, so that feet do not wear it to a gully
             q = x0 + f * reach; a, b = g.normal(0, .05, 2); tube(m, [(q + a, .02, f * high - .035), (q + (a + b) / 2, wide / 2, f * high + .012), (q + b, wide + .0, f * high + .03)], .055 * g.uniform(.9, 1.1), 8, wood(g, .85), slide=f * 3, cap=True)
@@ -351,7 +365,7 @@ def arch(K, seed, span=7., high=6., thick=1.5, foot=1.9, tris=1450, cell=1.5, C=
 def family(K, only=None):
     """{name: function} of the kit. Called one by one, so that one piece is made without the rest."""
     C, B, t = K.cliff, K.bank, K.tint; s = C.seed * 100; out = {}; grown = lambda name, m, seed: (K.grow(K, name, m, np.random.default_rng(seed)) if K.grow else None, m)[1]; kw = dict(tint=t, tile=K.tile, cover=K.turfed, limit=K.limit)
-    def add(name, f): out[name] = f
+    def add(name, f): out[name] = (lambda f=f, z=.18 * (name == 'Landing'): wetted(f(), z)) if name.startswith(('Bank', 'Wattle', 'Logs', 'Laid', 'Landing', 'StepsBank', 'RampBank', 'Stranded')) else f
     if 'cliff' in K.has:
         for i, (tag, h) in enumerate((('', 5.), ('High', 10.))):
             for j, L in enumerate((6, 10, 16)): add(f'Run{L:02}{tag}', lambda L=L, h=h, q=s + 10 * i + j: grown('run', run(C, q, L, h, shape=K.shape and K.shape(q, L, h), **kw), q))

@@ -84,11 +84,13 @@ def slick(K, seed, w=7., d=5., high=.32):
 def stranded(K, seed, wide=2.6, high=1.5):
     """What is left of a mangrove when the tree has gone: its stilts, still holding their lump of mud."""
     from lite.mesh import Mesh
+    from scipy.interpolate import CubicSpline
     g = np.random.default_rng(seed); m = Mesh(); top = np.array((g.normal(0, .1), g.normal(0, .1), high * .62))
     for i in range(11):
-        a = i * 2.4 + g.uniform(-.3, .3); r = wide / 2 * g.uniform(.5, 1.1); e = np.array((cos(a) * r, sin(a) * r, -.45)); h = g.uniform(.0, .35); t = np.linspace(0, 1, 6)[:, None]; bow = np.array((cos(a) * r * .55, sin(a) * r * .55, .42 * high * g.uniform(.6, 1.1))); p = (1 - t) ** 2 * (top + (0, 0, h)) + 2 * t * (1 - t) * (bow + (0, 0, .5 * high)) + t ** 2 * e; p[1:-1] += g.normal(0, .035, (4, 3)); cliff.tube(m, p, np.linspace(.085, .035, 6) * g.uniform(.7, 1.25), 6, np.linspace(.85, .38, 6), slide=g.uniform(0, 4))
-        if g.random() < .6: k = p[3]; b = a + g.uniform(-.9, .9); q = np.array([k, k + (cos(b) * .22, sin(b) * .22, .02), k + (cos(b) * .40, sin(b) * .40, -k[2] - .4)]); cliff.tube(m, q, (.035, .03, .022), 5, np.linspace(.75, .4, 3), slide=g.uniform(0, 4))
-    lean = np.array((g.normal(0, .25), g.normal(0, .25), 1.)); cliff.tube(m, [top - (0, 0, .12), top + lean * .4, top + lean * (high * .55)], (.17, .15, .11), 8, .8, slide=1., cap=True)
+        a = i * 2.4 + g.uniform(-.3, .3); r = wide / 2 * g.uniform(.5, 1.1); e = np.array((cos(a) * r, sin(a) * r, -.9)); h = g.uniform(.0, .35); t = np.linspace(0, 1, 6)[:, None]; bow = np.array((cos(a) * r * .55, sin(a) * r * .55, .42 * high * g.uniform(.6, 1.1))); p = (1 - t) ** 2 * (top + (0, 0, h)) + 2 * t * (1 - t) * (bow + (0, 0, .5 * high)) + t ** 2 * e; p[1:-1] += g.normal(0, .035, (4, 3)); s = np.linspace(0, 1, 10); p = CubicSpline(t[:, 0], p)(s); k_ = g.uniform(.7, 1.25); cliff.tube(m, p, (.038 + .050 * (1 - s) ** 1.6 + .05 * np.exp(-s / .09)) * k_, 6, np.linspace(.85, .38, 10), slide=g.uniform(0, 4))
+        if g.random() < .6: k = p[5]; b = a + g.uniform(-.9, .9); w = np.linspace(0, 1, 6)[:, None]; q = k + np.array((cos(b), sin(b), 0)) * w * .55 + np.array((0, 0, 1.)) * (.05 * np.sin(pi * w) - (k[2] + .9) * w ** 2); cliff.tube(m, q, np.linspace(.040, .022, 6) * k_, 5, np.linspace(.70, .36, 6), slide=g.uniform(0, 4))
+    lean = np.array((g.normal(0, .25), g.normal(0, .25), 1.)); cliff.tube(m, [top - (0, 0, .12), top + lean * .4, top + lean * (high * .5)], (.17, .15, .13), 8, .8, slide=1., cap=True)
+    for i in range(6): a = i * 1.047 + g.uniform(-.2, .2); o = top + lean * (high * .5) + np.array((cos(a) * .085, sin(a) * .085, -.10)); cliff.tube(m, [o, o + lean * g.uniform(.10, .30) + (cos(a) * .012, sin(a) * .012, .06)], (.052, .012), 5, .95, slide=g.uniform(0, 4))      # it broke, and stands in splinters
     q = boulder(K.bank, seed + 1, 1.5, tris=120, worn=.3, sides=10, square=0, flat=.45, tint=mud_tint, joints=0, beds=False); m.add(q, (0, 0, -.22), 1., 1.)
     m.hull([(x, y, z) for x in (-.3, .3) for y in (-.3, .3) for z in (0, high)]); m.far = None; m.seat = .4; m.high = high; m.ends = []; return m
 
@@ -98,7 +100,7 @@ def drift(K, seed, length=5.):
     from lite.mesh import Mesh
     g = np.random.default_rng(seed); m = Mesh()
     for i in range(30):
-        x = g.uniform(0, length); y = .22 * np.sin(x * 1.3) + g.normal(0, .13); a = g.normal(0, .42) + (pi if g.random() < .5 else 0); l = g.uniform(.25, 1.1) * (1.9 if i < 3 else 1); r = l * g.uniform(.012, .022) * (1.5 if i < 3 else 1); z = r + g.uniform(0, .07); d = np.array((cos(a), sin(a), g.normal(0, .05))) * l; o = np.array((x, y, z)); cliff.tube(m, [o - d / 2, o + (0, g.normal(0, .04), g.uniform(0, .03)), o + d / 2], (r, r * .9, r * .55), 5 if i < 3 else 4, g.uniform(.55, 1.05), slide=g.uniform(0, 4))
+        x = g.uniform(0, length); y = .22 * np.sin(x * 1.3) + g.normal(0, .13); a = g.normal(0, .42) + (pi if g.random() < .5 else 0); l = g.uniform(.25, 1.1) * (1.9 if i < 3 else 1); r = l * g.uniform(.012, .022) * (1.5 if i < 3 else 1); z = r + g.uniform(0, .07); d = np.array((cos(a), sin(a), g.normal(0, .05))) * l; o = np.array((x, y, z)); cliff.tube(m, [o - d / 2, o + (0, g.normal(0, .04), g.uniform(0, .03)), o + d / 2], (r, r * .9, r * .55), 5 if i < 3 else 4, np.array((.62, .50, .40)) * g.uniform(.45, 1.) * g.choice((.7, 1., 1.25)), slide=g.uniform(0, 4))
     m.far = None; m.seat = .05; m.high = .2; m.ends = []; return m
 
 

@@ -36,10 +36,12 @@ class Land:
 
     def chain(self, names, x=0., y=0., z=0., yaw=0.):
         """names: piece keys, or numbers (degrees turned at that joint), or (metres,) left open. Gives [(key, x, y, z, yaw)]."""
-        self.need(*[k for k in names if isinstance(k, str)]); out, S = [], []
+        self.need(*[k for k in names if isinstance(k, str)]); out, S = [], []; dies = lambda k: k.startswith('Bank') and k[4].isdigit(); was = None
         for k in names:
             if isinstance(k, tuple): x, y = x + k[0] * cos(yaw), y + k[0] * sin(yaw); continue
             if not isinstance(k, str): yaw += radians(k); continue
+            if was and (dies(k) or dies(was)): x, y = x - DIES * cos(yaw), y - DIES * sin(yaw)      # the end of a bank that dies away goes into its neighbour, or a cleft of turf stands open between them
+            was = k
             b = self.P[k].ends[1]; c, s = cos(yaw), sin(yaw); out.append((k, x, y, z, yaw)); S.append(self.line(k, x, y, z, yaw)); x, y = x + b[0] * c - b[1] * s, y + b[0] * s + b[1] * c; yaw += b[2]
         self.levels.append(np.concatenate(S)); self.refs += [(k, (a, b, h), t, 1.) for k, a, b, h, t in out]; return out
 
@@ -66,9 +68,9 @@ class Land:
         X, Y = np.asarray(X, float), np.asarray(Y, float); q = np.stack((X, Y), -1); D = np.full(X.shape, -1e9); best = np.full(X.shape, 1e9); n = _noise(np.stack((X, Y, 0 * X), -1), 31, 9., 3); up = []
         for i, L in enumerate(self.levels):
             r, j = cKDTree(L[:, :2]).query(q); d = -(X - L[j, 0]) * np.sin(L[j, 2]) + (Y - L[j, 1]) * np.cos(L[j, 2]); past = np.abs((X - L[j, 0]) * np.cos(L[j, 2]) + (Y - L[j, 1]) * np.sin(L[j, 2])) * ((j == 0) | (j == len(L) - 1)); d = d + n * 2.2 * soft((past - 1) / 8.)
-            full = maximum_filter1d(L[:, 3], 41, mode='nearest'); wide = 1. + 3. * np.clip(full - L[:, 3], 0, 9)[j] + 3. * np.clip(full[j], 0, 9) * soft(past / 5.) * (full[j] > -90); D = np.where(r < best, d, D); best = np.minimum(best, r); up.append((full[j], (d - L[j, 4]) / wide * (1 + .25 * n * (wide > 2))))
+            full = maximum_filter1d(L[:, 3], 41, mode='nearest'); wide = 1. + 3. * np.clip(full - L[:, 3], 0, 9)[j] + 3. * np.clip(full[j], 0, 9) * soft(past / 5.) * (full[j] > -90); D = np.where(r < best, d, D); best = np.minimum(best, r); up.append((full[j], (d - L[j, 4]) / wide * (1 + .25 * n * (wide > 2)), .14 * soft((d - L[j, 4] - .45 - .2 * n) / .55)))
         f = self.base(X, Y, D)
-        for h, k in up: f = np.maximum(f, f + (h - .06 - f) * soft(k)) if h.max() > -90 else f
+        for h, k, over in up: f = np.maximum(f, f + (h - .06 + over - f) * soft(k)) if h.max() > -90 else f
         return f + 0 * X, D
 
     def at(self, x, y): return float(self.height(np.array([[x]]), np.array([[y]]))[0][0, 0])
@@ -90,7 +92,9 @@ class Land:
             self.need(r[0]); L = self.P[r[0]].length
             for a in np.arange(gap * .4, L, gap):
                 if self.g.random() < share:
-                    u, o = a + self.g.uniform(-.8, .8), self.g.uniform(*out); q = [self.at(*self.spot(r, u + i, o + j)) for i, j in ((0, 0), (1.2, 0), (-1.2, 0), (0, .8), (0, -.8))]; self.foot('Strew', r, u, o, r[4] * 0 + self.g.normal(0, .3), sink=.02 + q[0] - min(min(q), q[0]))
+                    u, o = a + self.g.uniform(-.8, .8), self.g.uniform(*out); q = [self.at(*self.spot(r, u + i, o + j)) for i, j in ((0, 0), (1.2, 0), (-1.2, 0), (0, .8), (0, -.8))]
+                    if max(q) - min(q) > .34: continue      # on a slope it would stand out of the ground
+                    self.foot('Strew', r, u, o, r[4] * 0 + self.g.normal(0, .3), sink=.02 + q[0] - min(min(q), q[0]))
         return self
 
     def strewn(self, r, n=14):
@@ -140,7 +144,7 @@ EARTH = {
 }
 # what no other country has, and where it stands: stretch -> (piece, which of the chain, metres along, metres out, turn, sunk)
 OWN = {
-    'banks-mud': dict(bank04=[('Slick', 1, 6, 5.5, .2, .30), ('SlickSmall', -2, 3, 4.5, 1., .24), ('Drift', 1, 1, .9, .1, .02), ('StrandedLow', -2, 6, 3., 0, .1)], bank08=[('Stranded', 1, 5, 3.4, 1., .1), ('SlickSmall', -2, 4, 4., .4, .25), ('Drift', -2, 1, .8, 0, .02)], bank15=[('StrandedLow', 1, 2.2, 2.6, 0, .1), ('Stranded', -2, 5, 3.2, 2., .1), ('Slick', 5, 5, 6., 0, .32)]),
+    'banks-mud': dict(bank04=[('Slick', 1, 6, 5.5, .2, .30), ('Drift', 2, 1.4, 1.1, .1, .02), ('StrandedLow', 3, 5., 2., 0, .1), ('StrandedLow', 0, 6.5, 2.6, 1., .14), ('SlickSmall', -2, 3, 4.5, 1., .24), ('Drift', 1, 1, .9, .1, .02), ('StrandedLow', -2, 6, 3., 0, .1)], bank08=[('Stranded', 1, 5, 3.4, 1., .1), ('SlickSmall', -2, 4, 4., .4, .25), ('Drift', -2, 1, .8, 0, .02)], bank15=[('StrandedLow', 1, 2.2, 2.6, 0, .1), ('Stranded', -2, 5, 3.2, 2., .1), ('Slick', 5, 5, 6., 0, .32)]),
     'rocks-black-coast': dict(edge=[('Pillars', 1, 1, 9, .4, .2), ('SeaLedge', 4, 11, 4.5, .1, .25), ('Shingle', 7, 0, .4, 0, .0), ('Arch', 3, 1.5, 4., -1.2, .3)], foot=[('Shingle', 7, 4, .4, 0, 0.), ('Pillars', 0, 1, 8, 0, .1)]),
     'banks-river': dict(bank15=[('PointBar', 5, 4, 4.6, .15, .16), ('PointBarSmall', -2, 4, 3.6, -.2, .14), ('Sod', 1, 3., 1.5, .1, .05), ('Sod', -2, 3, 1.4, .3, .05)], bank08=[('Sod', 1, 6.5, 1.3, -.2, .1), ('Ford', 1, 5, 2., -1.25, .32), ('PointBarSmall', -2, 5, 3.6, .1, .14)]),
     'rocks-red-clay': dict(edge=[('Slump', 4, 6.5, .6, 0, .1), ('Pinnacles', 1, 2, 7, .3, .2)], foot=[('Mound', 0, 1.5, 9, 0, .1), ('Slump', 7, 9, .5, 0, .1), ('ClayArch', 0, 5, 5, .3, .3), ('Pinnacles', 4, 2, 9, 0, .2)]),
@@ -169,11 +173,12 @@ def earth(country, bare=None, water=None):
         P = np.stack((X, Y, 0 * X), -1); n = _noise(P, 21, 7, 4); m = _noise(P, 22, 26, 3); b = soft((d + (e['bare'] if bare is None else bare) * (1 + .5 * n)) / 2.) * (d < 1.4) * soft((1.7 - Z + .5 * n) / 1.)
         if water is not None: b = np.maximum(b, soft((water + e.get('wet', .5) + .15 * n - Z) / .2))
         b = torn(P, b); c = blend(b, np.array(e['soil']) * (1 + .18 * n)[..., None], np.array(e['turf']) * (1 + .22 * n + .22 * m)[..., None])
-        if water is not None: c = c * (1 - .45 * soft((water + .25 - Z) / .3))[..., None]
+        if water is not None: c = c * ((1 - .25 * soft((water + .30 - Z) / .3)) * (1 - .45 * soft((water + .085 + .04 * _noise(P, 28, .9, 2) - Z) / .05)))[..., None]
         return np.clip(c, .02, 2.2), b
     return f
 
 
+DIES = 1.15        # metres that `Bank4x..` and `Bank8x..` go into what stands beside them
 AFLOAT = dict(Slick=.10, SlickSmall=.07, PointBar=.12, PointBarSmall=.08, Ford=.12, Landing=.18, SeaLedge=.45)       # what is set by the water's level: how deep its ground line lies under it
 
 
@@ -221,8 +226,8 @@ def foot(c):
 
 def bank(c, tag):
     """Water, and a bank of one height along it: it begins, runs on, turns, is held up and climbed, and dies away."""
-    K = kit.countries.KINDS[c]; N = kit.names(c); has = lambda *q: [k + tag for k in q if k + tag in N]; first = [f'Bank8x{tag}', (-.6,)]; last = [(-.4,), 7, f'Bank4x{tag}']
-    L = Land(c, seed=int(tag), base=lambda X, Y, d: -.55 * soft((-d - .2) / 4.) - .02 * np.clip(-d - 4, 0, 60) + .1 * _noise(np.stack((X, Y, 0 * X), -1), 5, 7, 3) * soft(-d / 3) + .1); L.water = .02
+    K = kit.countries.KINDS[c]; N = kit.names(c); has = lambda *q: [k + tag for k in q if k + tag in N]; first = [f'Bank8x{tag}']; last = [7, f'Bank4x{tag}']
+    L = Land(c, seed=int(tag), base=lambda X, Y, d: -.55 * soft((-d - .2) / 4.) - .02 * np.clip(-d - 4, 0, 60) + .1 * _noise(np.stack((X, Y, 0 * X), -1), 5, 7, 3) * soft(-d / 3) + .07 * _noise(np.stack((X, Y, 0 * X), -1), 15, 1.7, 3) * soft((-d - .2) / 1.) + .1); L.water = .02
     A = L.chain([*first, f'BankOn{tag}', *has('StepsBank'), *has('Wattle'), f'BankIn{tag}', *has('Logs'), -8, f'BankOn{tag}', f'BankOut{tag}', *has('RampBank'), *has('Laid'), f'BankOn{tag}', *last]); n = [k[0] for k in A]
     for k, i, a, o in (('Boulder12A', 1, 3, 2.5), ('Boulder05A', 1, 5, 1.8), ('Boulder05B', len(A) - 2, 3, 1.6), ('Boulder25A', len(A) - 1, 1, 2.6)):
         if k in N: L.foot(k, A[i], a, o, sink=.12)
@@ -276,7 +281,7 @@ def study(c):
         for k, x, y in rows: L.put(k, x, y, L.at(x, y) - .12, L.g.uniform(0, 6.28))
     if c == 'rocks-mesa':
         A = L.chain(['Run16', 'StairCliff', 'Hollow', 'Run06', -10, 'Run16'], x=-32.); B = L.chain(['Run10High', 8, 'Run16High', 'OutHigh', 'InHigh', -4, 'Run16High', 'EndRHigh'], x=-34., y=8.5, z=4.9)
-        C = L.on(B, [[('Cap10', 0)], [('Cap10', 0), ('Cap06', 10)], [('CapOut', 0)], [('CapIn', 0)], [('Cap10', 0), ('Cap06', 10)], None], 9.8, keep=False); L.need('Cap06', 'CapEndR'); z = C[-1]; r = L.P['Cap06'].ends[1][0]; L.put('CapEndR', z[1] + r * cos(z[4]), z[2] + r * sin(z[4]), z[3], z[4]); L.put('Landmark', 15., .5, -.1, .5); L.foot('Talus', A[1], -5, .2, 0); L.foot('Scree06', A[3], -1, .2, 0); L.foot('Fallen', A[2], -1.5, .4, 0); rocks(('Boulder12A', -9, -4), ('Boulder25A', -13, -5), ('Boulder05A', -7, -5.5), ('Boulder05B', 2, -6), ('Boulder12B', 4, -4), ('Boulder25B', 15, -8), ('Boulder05A', -11, -7))
+        C = L.on(B, [[('Cap10', 0)], [('Cap10', 0), ('Cap06', 10)], [('CapOut', 0)], [('CapIn', 0)], [('Cap10', 0), ('Cap06', 10)], None], 9.8, keep=False); L.need('Cap06', 'CapEndR'); z = C[-1]; r = L.P['Cap06'].ends[1][0] - 1.9; L.put('CapEndR', z[1] + r * cos(z[4]), z[2] + r * sin(z[4]), z[3] - .12, z[4]); L.put('Landmark', 15., .5, -.1, .5); L.foot('Talus', A[1], -5, .2, 0); L.foot('Scree06', A[3], -1, .2, 0); L.foot('Fallen', A[2], -1.5, .4, 0); rocks(('Boulder12A', -9, -4), ('Boulder25A', -13, -5), ('Boulder05A', -7, -5.5), ('Boulder05B', 2, -6), ('Boulder12B', 4, -4), ('Boulder25B', 15, -8), ('Boulder05A', -11, -7))
         L.shot(name, (-2., -30.), (-1., 0.), 1.7, 6.2, 26, np.array((-1.5, -5.)))
     elif c == 'banks-mud':
         A = L.chain(['Bank4x15', 'BankOn15', 'Wattle15', 'StepsBank15', 'Wattle15', 'Bank8x15'], x=-12., y=7.5, yaw=radians(-24)); B = L.chain(['Bank8x15', 6, 'BankOn15', -8, 'Bank8x08'], x=-6., y=-7., yaw=radians(84)); afloat(L, 'Landing', A[3], .4, 3.9, 0); afloat(L, 'Slick', B[1], 4, 3.5, .3); afloat(L, 'SlickSmall', A[1], 2, 3.4, .2); L.foot('Stranded', B[1], 2, 3.3, 1.); L.foot('StrandedLow', A[1], 3, 2.4, 2.); L.foot('Drift', A[5], 1, 1.6, 0, .02); L.foot('Drift', B[2], 1, 2., .2, .02)
