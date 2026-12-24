@@ -8,7 +8,7 @@
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.109, 0.032, 0.0, 1.069], "form": "ware:SplitLogs"},
   {"id": "shelf-a", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-1-wall", "along": 0.1}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [0.365, 4.704, 0.0, 1.069], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
-  {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.5}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [3.317, 2.907, 0.0, 4.8173], "form": "thorn:FurnitureDresDresser"},
+  {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.714}, "why": "the wares a buyer sees first", "serves": ["homes"], "form": "thorn:FurnitureDresDresser", "pose": [3.414, 1.99, 0.0, 4.8173]},
   {"id": "goods-d", "role": "goods", "put": {"on": "shelf-b"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "shelf-c", "piece": "dres dresser", "role": "store", "put": {"fills": "dresser-3"}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-0.505, 3.292, 0.0, 1.069], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-e", "role": "goods", "put": {"on": "shelf-c"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},

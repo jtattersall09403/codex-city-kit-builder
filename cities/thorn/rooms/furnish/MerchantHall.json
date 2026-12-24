@@ -27,8 +27,6 @@
   {"id": "seat-ag", "piece": "hall chair", "role": "seat", "put": {"at": "table-h", "side": "front", "slide": 0.8}, "why": "one each", "user": "the brokers", "must": true, "pose": [3.145, -1.549, 3.1, 3.1416], "form": "thorn:FurnitureHallChair"},
   {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the brokers", "amount": "some", "why": "samples are shown", "serves": ["buyers"]},
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [3.538, 5.349, 0.0, 0.0291], "form": "ware:SplitLogs"},
-  {"id": "shelf-a", "piece": "dres lattice shelf", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.5}, "why": "the wares a buyer sees first", "serves": ["buyers"], "pose": [0.041, 5.292, 0.0, 0.0291], "form": "thorn:FurnitureDresLatticeShelf"},
-  {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the brokers", "amount": "full", "why": "in daily use", "serves": ["buyers"]},
   {"id": "seat-b", "piece": "hall chair", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "the brokers", "pose": [-0.444, 1.725, 0.0, 0.0], "form": "thorn:FurnitureHallChair"},
   {"id": "goods-c", "role": "goods", "put": {"on": "table-a"}, "goods": "for sale", "owner": "the brokers", "amount": "some", "why": "samples of cloth, rice and dye", "serves": ["buyers"]},
   {"id": "seat-f", "piece": "hall chair", "role": "seat", "put": {"at": "table-b", "side": "back"}, "why": "one each", "user": "the brokers", "pose": [-0.444, -0.85, 0.0, 0.0], "form": "thorn:FurnitureHallChair"},

@@ -85,9 +85,9 @@ def rect(q, grow=0.): w, d, _ = q['extent']; x, y, _, a = q['position']; return 
 
 
 class Fill:
-    def __init__(self, k):
+    def __init__(self, k, anew=True):
         self.k = k; self.path = F.ROOMS/f'furnish/{k}.json'; self.rec, self.f = json.loads((F.ROOMS/f'{k}.json').read_text()), json.loads(self.path.read_text()); self.S = F.C.read_solids(F.ROOMS/f'solids/{k}.json'); self.P = F.C.table()['pieces']
-        F.Floors.keep.clear(); F.Room.keep.clear(); self.world = F.World(np.load(F.WORK/k/'shell.npy'), self.S); self.f['things'] = [r for r in self.f['things'] if not r['id'].startswith('part-') and not str((r.get('put') or {}).get('on', '')).startswith('part-') and not str((r.get('put') or {}).get('at', '')).startswith('part-')]
+        F.Floors.keep.clear(); F.Room.keep.clear(); self.world = F.World(np.load(F.WORK/k/'shell.npy'), self.S); self.f['things'] = [r for r in self.f['things'] if not anew or not r['id'].startswith('part-') and not str((r.get('put') or {}).get('on', '')).startswith('part-') and not str((r.get('put') or {}).get('at', '')).startswith('part-')]
         self.wide = 0; self.astray(); self.base = self.faults(self.f['things']); self.floors = F.C.Floors.last; self.lay(self.f['things']); self.W = full.walls(self.rec, self.world); self.plan = F.Plan(self.rec); self.hand = own.hand(self.rec); self.seed = sum(ord(c)*(i+1) for i, c in enumerate(k)); self.n = 0
         self.keepfree = [(rect(q, .12), q['position'][2]) for q in self.rec['reserves'] if not q.get('built') and any(w in q['role'] for w in FREE)]; self.fronts = [(rect(q, .85 if 'counter' in q['role'] or 'altar' in q['role'] else .6), q['position'][2]) for q in self.rec['reserves'] if q.get('built') and ('counter' in q['role'] or 'hearth' in q['role'] or 'altar' in q['role'] or 'shrine' in q['role'] or 'oven' in q['role'])]
         self.zones = {r['id'].split('.', 1)[1]: r for r in self.rec['rooms']}; self.roles = {z: {q['role'] for q in self.rec['reserves'] if q['room'] == r['id']} for z, r in self.zones.items()}; self.mine = []; self.went = []; self.failed = set(); self.said = {r.get('why', '').split(' Here:')[0].rstrip('.') for r in self.f['things']}
@@ -295,6 +295,22 @@ class Fill:
             self.f['things'] = less(self.f['things'], {hit}); self.lay(self.f['things'])
 
 
+def clear(k):
+    """What stands before a window goes to another place along the same room's walls, or out; then what hangs behind a tall thing is hung elsewhere."""
+    if k in STILL: return k, [], [], [], [], []
+    G = Fill(k, False); moved = []; out = []
+    for i in [i for i, t in G.fit.L.items() if G.fit.bars(t) and not t.t.row.get('must') and t.t.piece['size'][0] > .6 and not i.startswith('flank')]:
+        row = next(q for q in G.f['things'] if q['id'] == i); r = next(r for r in G.rec['rooms'] if abs(r['floor']-G.fit.L[i].lo) < .7 and Polygon(r['outline']).buffer(.2).contains(G.fit.L[i].plan.centroid)); on = [q for q in G.f['things'] if (q.get('put') or {}).get('on') == i]
+        if any('piece' in q for q in on): continue
+        G.drop([i]); keep = {a: b for a, b in row.items() if a != 'pose'}
+        for put in G.walls_of(r, G.P[row['piece']]):
+            keep['put'] = put
+            if G.one(keep, r) == []: row.clear(); row.update(keep, pose=[round(float(v), 4) for v in G.fit.room.things[i].pose]); moved.append(i); break
+        else: G.f['things'] = [q for q in G.f['things'] if q['id'] != i and q not in on]; out.append(i)
+    if moved or out: G.path.write_text(F.text(G.f))
+    return k, moved, out, *F.rehang(k)[1:]
+
+
 def put(k):
     import told
     if k in STILL: return k, None, None, 0, [], [], 0.
@@ -306,5 +322,9 @@ if __name__ == '__main__':
     from multiprocessing import Pool
     ks = sys.argv[1:] or sorted(p.stem for p in full.ROOMS.glob('*.json'))
     with Pool(4) as p:
+        if '--clear' in ks:
+            for r in p.imap_unordered(clear, [k for k in ks if k != '--clear'] or sorted(q.stem for q in full.ROOMS.glob('*.json')), chunksize=1):
+                if any(r[1:]): print(*r, flush=True)
+            sys.exit()
         for k, a, b, n, went, faults, s in p.imap_unordered(put, ks, chunksize=1):
             if a: m = full.MIDDLE[full.kind(k)]; print(f"{k:18s} {full.kind(k):18s} floor {a[0]:4.0%} -> {b[0]:4.0%} of {m[0]:.0%}  walls {a[1]:4.0%} -> {b[1]:4.0%} of {m[2]:.0%}  {n} in, {len(went)} gave way, {s:.0f} s", *[f'\n   {i}: {w}' for i, w in faults], flush=True)

@@ -10,7 +10,7 @@ order of preference, and `settle` takes the first that fits the drawn room and l
 import told
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
-import hashlib, inspect, json, sys, time
+import hashlib, inspect, json, math, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; ROOMS = HERE.parent/'rooms'; WORK = ROOT/'work/Thorn/Interiors'
@@ -261,6 +261,16 @@ class Fit:
         r, up = (.12, .04) if t.t.piece.get('tops') else (.25, .04)
         return any(min(t.hi, z1)-max(t.lo, z0) > up and t.plan.intersection(LineString([(x0, y0), (x1, y1)]).buffer(r, cap_style='flat')).area > .0015 for x0, y0, x1, y1, z0, z1 in self.panes())
 
+    def hides(self, t, h):
+        """Whether a standing thing hides a hung one from the room: a quarter of its height behind it, and a third of its width."""
+        if t.t.piece['kind'] in ('hung', 'rug', 'over') or h.t.piece['kind'] != 'hung' or t.t.on is not None or t.hi-t.lo < 1.25 or not t.lo-.2 < h.lo < t.lo+2.6: return False
+        return t.hi-h.lo > .25*(h.hi-h.lo) and t.plan.buffer(.35).intersection(h.plan).area > .35*h.plan.area
+
+    def bars(self, t):
+        """Whether a tall standing thing stands before more than a fifth of a window."""
+        if t.t.piece['kind'] in ('hung', 'rug', 'over') or t.t.on is not None or t.hi-t.lo < 1.4 or t.t.piece['kind'] in ('bed', 'seat') or 'drying' in t.t.row['piece']: return False
+        return any(t.hi > z0+.3 and t.lo < z1 and LineString([(x0, y0), (x1, y1)]).buffer(.75, cap_style='flat').intersection(t.plan).area > .2*math.dist((x0, y0), (x1, y1))*.25 for x0, y0, x1, y1, z0, z1 in self.panes())
+
     def bodies(self, t, on):
         k = t.t.piece; o = t.t; works = 'use' in k and o.id not in self.sat
         if not works and 'enter' not in k: return None
@@ -316,6 +326,9 @@ class Fit:
             for l in self.rec['lights']:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
         if kind == 'hung' and self.glass(t): return 'hangs across a window'
+        if self.bars(t): return 'stands before a window'
+        for j, o in self.L.items():
+            if j != t.t.id and (self.hides(t, o) or self.hides(o, t)): return f'one of it and {j} hides the other'
         if kind == 'hung' and backed(self.w, t.t) > .12: return 'hangs over an opening'
         if t.t.piece.get('lid'):
             p = t.plan.buffer(-.05); a, b = t.hi, t.hi+t.t.piece['lid']; xy = C.cells(p)
@@ -623,7 +636,7 @@ def rehang(k):
         if 'piece' not in r and 'run' not in r and 'hung' not in (r.get('put') or {}) and not r['id'].startswith('wall'): continue
         try: t = C.Laid(F.room.put(r))
         except U.Unput: gone.append(r['id']); continue
-        if not hung(r) or not F.glass(t) and not any(o.t.piece['kind'] == 'hung' and t.crosses(o) > C.SKIN for o in F.L.values()): F.L[r['id']] = t; F.body[r['id']] = F.bodies(t, t.t.on); continue
+        if not hung(r) or not F.glass(t) and not any(F.hides(o, t) for o in F.L.values()) and not any(o.t.piece['kind'] == 'hung' and t.crosses(o) > C.SKIN for o in F.L.values()): F.L[r['id']] = t; F.body[r['id']] = F.bodies(t, t.t.on); continue
         del F.room.things[r['id']]; h = P[r['piece']]['size'][2]; at = W.get(r['put'].get('hung')) or next((q['room'] for q in rec['reserves'] if (r['put'].get('hung') or '').startswith(q['id'])), None); z0 = r['put'].get('height', 1.6)
         alts = [{'hung': w, 'along': a, 'height': round(z, 2)} for z in (z0, 2.1-h/2, 1.9-h/2, 2.35-h/2) for a in (.5, .3, .7, .15, .85, 0., 1.) for w in W if W[w] == at and w.startswith('wall-')]
         for w in alts:

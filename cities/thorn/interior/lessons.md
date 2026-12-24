@@ -31,3 +31,12 @@
 | 2026-12-24 | Table tops, parapets, beam bands and two whole attic floors faced away from the player: the game would have shown holes | The previews drew both sides of every face, and the leak check passes through a back to whatever lies behind it | The last step of making a piece or a room looks at it from where people stand and turns, or lays twice, what is met from behind | `backs.py` `dress`, `right` | 1 s a room | several hundred m2, then slivers |
 | 2026-12-24 | No room held a pair of facing benches though the code asked for them | The piece was asked for by a name the choice does not know, and a refusal is silent | Named as the choice names it; refusals read before a rule is trusted | `dress.py` | None | 0, then 5 pairs |
 | 2026-12-24 | Four places in the palace went dark | Freeing a shut way took hanging lamps too | What hangs is never taken to free a way | `furnishing.py` `finish` | None | 4, then 0 |
+
+**A sparse room lacks standing furniture, and small things do not hide it.** 131 of 186 storeys had less floor covered than the barest tenth of
+Skyrim's rooms of their kind, though each had its shelves, hangings and goods. `fuller.py` asks what goes on in each part of the house and adds the
+next working part of it. Where the list ran out, homes stopped at four fifths of the middle: slighter things for the places between a door and a window
+(a bench, a coffer, a loom, a narrow bookcase) took them on.
+
+**A camera that knows only the shell stands behind the furniture.** The eye is now chosen by rays in the furnished room (`pictures.py`, `views`).
+
+**A script named like a shared package hides it.** `sheets.py` in this folder and `kits/core/sheets` cannot both be imported; it is `pictures.py` now.

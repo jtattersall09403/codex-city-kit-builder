@@ -12,7 +12,7 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the lodgers", "amount": "full", "why": "in daily use"},
   {"id": "store-b", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "along": 0.5}, "why": "pickled greens", "pose": [0.932, -5.866, 0.0, 3.6052], "form": "ware:StoreJar"},
   {"id": "store-c", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "along": 1}, "why": "dried fish", "pose": [0.451, -6.047, 0.0, 3.6052], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.7}, "why": "the best one, used at feasts", "pose": [-2.456, 4.917, 1.277, 1.5765], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.3, "height": 1.7}, "why": "the best one, used at feasts", "pose": [-2.414, -2.607, 1.277, 1.5764], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.05}, "why": "oil and pickled greens", "pose": [-2.097, -5.813, 0.0, 1.5764], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-2.1, -5.245, 0.0, 1.5764], "form": "ware:StoreJar"},
   {"id": "dry-a", "piece": "drying elves ear", "role": "dressing", "put": {"over": "table-1", "where": [0.8, 0.5]}, "why": "dries in the warmth", "pose": [-1.684, -2.516, 1.961, 0.0], "form": "Skyrim.esm:034D2D"},
@@ -23,7 +23,7 @@
   {"id": "seat-e", "piece": "dres stool", "role": "seat", "put": {"at": "table-b", "side": "right", "slide": -0.8}, "why": "one each", "user": "the lodgers", "pose": [0.394, -3.386, 3.3, 0.0057], "form": "thorn:FurnitureDresStool"},
   {"id": "goods-f", "role": "goods", "put": {"on": "table-b"}, "goods": "kitchen", "owner": "the lodgers", "amount": "few", "why": "fish, saltrice and a jug. Here: a prayer on a scrap of paper and a cane left behind"},
   {"id": "carpet-b", "piece": "thorn great rug", "role": "dressing", "put": {"middle": "table-2", "faces": "e"}, "why": "under the table, to keep the cold of the stone off", "pose": [0.232, -2.439, 3.3, 1.5708], "form": "thorn:FurnitureThornGreatRug"},
-  {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.3}, "why": "bowls and dry food by the fire", "serves": [], "pose": [-2.143, -2.918, 3.3, 1.5765], "form": "thorn:FurnitureDresDresser"},
+  {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.16}, "why": "bowls and dry food by the fire", "serves": [], "form": "thorn:FurnitureDresDresser", "pose": [-1.304, 4.994, 3.3, 5.0303]},
   {"id": "goods-g", "role": "goods", "put": {"on": "shelf-b"}, "goods": "kitchen", "owner": "the lodgers", "amount": "some", "why": "in daily use. Here: a rent list, a child's toy, forgotten and a cabbage"},
   {"id": "board-a", "piece": "dres small table", "role": "table", "put": {"against": "kitchen-bench-1-wall", "along": "middle"}, "why": "fish is cleaned here", "user": "the lodgers", "pose": [1.421, -5.293, 3.3, 3.6052], "form": "thorn:FurnitureDresSmallTable"},
   {"id": "goods-h", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "the lodgers", "amount": "some", "why": "what is being cut up. Here: a note left for the next guest, a razor knife and soap and a fish on a leaf"},
@@ -56,6 +56,7 @@
   {"id": "goods-part-ah", "role": "goods", "put": {"on": "part-ah"}, "goods": "tools", "owner": "the lodgers", "amount": "few", "why": "tiles in straw. Here: twine and a knife"},
   {"id": "part-ai", "piece": "thorn screen", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.076}, "why": "keeps the draught off the table", "pose": [-1.524, 5.931, 0.0, 5.0303], "form": "thorn:FurnitureThornScreen"},
   {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "dresser-2-wall", "along": 0.015}, "why": "the day's receipts", "pose": [-0.275, -6.429, 3.3, 3.6052], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "dresser-1-wall", "along": 1.0}, "why": "the day's receipts", "pose": [-2.213, -2.751, 0.0, 1.5765], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "dresser-1-wall", "along": 1.0}, "why": "the day's receipts", "pose": [-2.213, -2.751, 0.0, 1.5765], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "sign-by-w-2", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.1-2", "along": 0.3, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.295, -2.987, 4.492, 1.5765], "form": "thorn:FurnitureReedStar"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-a", "at": "zone:0.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

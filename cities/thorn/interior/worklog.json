@@ -28,8 +28,8 @@
    "this commit"
   ],
   "part:reed, mat, thatch, glass sheets": [
-   65,
-   "to move to the shared recipes",
+   92,
+   "Glass is on the shared recipe; the woven sheets are photographs that repeat both ways, which the shared atlas does not",
    "44fe9192"
   ],
   "part:repository tests": [
@@ -209,7 +209,13 @@
   "Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.",
   "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).",
   "An owner's signature things get a place of their own in a room's plan, or are put in by `interior/hand.py`, where only what fills a wall gives way.",
-  "Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns."
+  "Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns.",
+  "The woven and reed walls keep their photographed sheets: a wall 6 m long needs a sheet that repeats both ways, and the shared fibre sheet is an atlas of rows. The window and lamp glass is on the shared recipe.",
+  "The palace is held to two limits: its bare shell to the limit of a shell, and the furnished whole to Skyrim's nine in ten (tests/test_thorn_interior.py).",
+  "interior/full.py measures how full a room is, one row an interior; the second counter (fullness.py, one row a storey) went, so that there is one.",
+  "A window and lamp of the game's or a mod's own make are left out of the pictures, for a stand-in is not what a player sees: such a room is a little darker and barer on its sheet than in the game.",
+  "Canal23 stays under the barest tenth of a home: its five rooms are of 22 to 28 m2, the stair takes the floor of one and every long wall has a window or a door in it.",
+  "Goods on the shelves and tables are not drawn on the sheets: our rows say what lies there (rooms/loose), and the lead's code lays the held pieces."
  ],
  "rules": [
   "Main furniture (floor covered, walls used) is ours; small stores, hangings and goods are added by the lead's code afterwards.",
@@ -252,8 +258,8 @@
   ],
   [
    "Reed, mat, thatch and glass sheets on the shared recipes",
-   65,
-   "to move to the shared recipes"
+   95,
+   "glass moved to the shared recipe; the two woven sheets kept, with the reason under 'decided'"
   ],
   [
    "Cost: the shell and the furnished room each held to its own limit",
@@ -262,8 +268,8 @@
   ],
   [
    "Goods on every new table and shelf, no line twice",
-   0,
-   "follows the furniture"
+   95,
+   "954 rows told, none twice; 8,954 held things laid; what found no room on a top is left to the lead's code"
   ],
   [
    "Export, records, counts and tests after the furniture",

@@ -22,6 +22,10 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `python checks.py` | holds each room to `docs/rooms-for-furnishing.md` | 30 s |
 | `python walk.py` | walks every room in its own collision, from each door to every point | 15 s |
 | `python build.py Canal02 --view all` | pictures of a room; `--furnished` adds its furniture and loose things | 10 to 20 s |
+| `python full.py` | how much of each floor and wall stands under furniture, beside the middle room of its kind (`full.json`) | 1 min |
+| `python fuller.py` | brings a room to that middle: one more working part of its own life at a time, and nothing that shuts a way. Run it again and it first takes out what it put in | 12 min |
+| `python furnishing.py --keep` | stamps the rooms as they stand. **Run it after any change to the table or the furnishing code and before `export.py`**, or the export fits the changed rooms afresh | 1 min |
+| `python pictures.py` | one sheet an interior, each room once, for its reader (`../progress/rooms`); `--record` writes their rows for `tools/handover.py` | 90 min |
 | `python plans.py` | measured plans of every storey | 20 s |
 
 ## Where to change what
@@ -36,9 +40,10 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `people.py` | who lives in it and whose each bed is, from `../programme.json` |
 | `furnishing.py` | how a room's needs become furniture, and the search for places the furnishing check accepts |
 | `trades.py`, `households.py`, `groups.py` | what each trade needs at its bench; what is different about each household; whole groups for the larger rooms |
-| `furniture.py` | Thorn's own furniture: 67 pieces, modelled, measured into `kits/core/furnish/made/thorn.json` and exported as `Furniture...` models |
+| `furniture.py` | Thorn's own furniture: 97 pieces, modelled, measured into `kits/core/furnish/made/thorn.json` and exported as `Furniture...` models |
 | `own.py` | whose hand made a room's furniture (a Dres joiner, a marsh family, the watch, the city's halls) and which made piece answers a word of the table |
 | `dress.py` | what fills a room once its needs stand: stores, hangings, things along the walls |
+| `full.py`, `fuller.py` | how full a room is, and what brings it to the middle of its kind (`LIFE`: the parts of each life, its commonest first) |
 | `goods.py`, `loose.json` | where each loose thing would lie, for our pictures; the game's own are laid from the `goods` rows |
 | `dressed.py` | our pictures of a furnished room. Our own pieces are as exported. Held pieces and loose things are stand-ins at their measured size |
 | `worklog.py`, `worklog.json` | the work log, `../progress/WORKLOG.md` |

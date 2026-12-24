@@ -1,5 +1,5 @@
 """One clean picture of every interior for its reader: each room once, from where most of it is in view, on one sheet (progress/rooms/<cell>.jpg).
-Held pieces are left out, for a stand-in is not what the game will show.   python sheets.py [cells]      python sheets.py --record: the rows for tools/handover.py"""
+Held pieces are left out, for a stand-in is not what the game will show.   python pictures.py [cells]      python pictures.py --record: the rows for tools/handover.py"""
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
 os.environ['ONLY_MADE'] = '1'
@@ -14,7 +14,7 @@ def views(c):
     from shapely.geometry import Point
     own = np.concatenate([np.asarray(m[0], 'f4').reshape(-1, 3, 3) for m in dressed.mesh(c.id).merged().values()]); shell = np.load(HERE.parents[2]/f'work/Thorn/Interiors/{c.id}/shell.npy').reshape(-1, 3, 3).astype('f4'); T = np.concatenate([own, shell]); scene = rs.EmbreeScene(); TriangleMesh(scene, T)
     o = np.array(c.origin[:2]); out = {}; U, V = np.meshgrid(np.linspace(-.95, .95, 21), np.linspace(-.60, .30, 10)); V = V.ravel(); U = U.ravel()
-    for r in c.rooms:
+    for r in sorted(c.rooms, key=lambda r: -r.floor.area):          # the largest room first: it gets the large picture
         z = r.z-c.origin[2]; g = r.floor.buffer(-.45); g = r.floor.buffer(-.2) if g.is_empty else g; x0, y0, x1, y1 = g.bounds; step = max(.45, (g.area/60)**.5); P = [(x, y) for x in np.arange(x0, x1+.01, step) for y in np.arange(y0, y1+.01, step) if g.contains(Point(x, y))] or [g.representative_point().coords[0]]; best = None
         for p in P:
             e = np.array([*(np.array(p)-o), z+1.62])
@@ -30,7 +30,9 @@ def views(c):
 
 def join(files, out):
     from PIL import Image
-    a = [Image.open(f) for f in files]; w, h = CELL; n = len(a)
+    def lit(q):          # a dark room is brought up to where its things can be told apart; the game has its own light
+        m = sum(i*n for i, n in enumerate(q.convert('L').histogram()))/q.width/q.height/255; g = min(2.2, max(1., .30/max(m, .02))); return q.point(lambda v: int(255*(1-(1-v/255)**g))) if g > 1.02 else q
+    a = [lit(Image.open(f)) for f in files]; w, h = CELL; n = len(a)
     if n == 1: a[0].save(out, quality=82); return
     cols = 2 if n < 9 else 3; wide = n % cols; S = Image.new('RGB', (cols*w+(cols-1)*GAP, 0)); rows = []; top = 0          # the first pictures fill their row, so no cell is black
     head, rest = a[:wide], a[wide:]
@@ -46,7 +48,7 @@ def join(files, out):
 def one(k):
     import build
     t = time.time(); c = build.make(build.layout.cells()[k]); V = views(c); n = len(V)
-    with tempfile.TemporaryDirectory() as d: made = build.picture(c, d, False, V, (1100, 619) if n == 1 or n == 3 else CELL, 8, furnished=True); OUT.mkdir(parents=True, exist_ok=True); join(made, OUT/f'{k}.jpg')
+    with tempfile.TemporaryDirectory() as d: made = build.picture(c, d, False, V, (1100, 619) if n == 1 or n == 3 else CELL, 5, furnished=True); OUT.mkdir(parents=True, exist_ok=True); join(made, OUT/f'{k}.jpg')
     print(k, n, 'rooms', round(time.time()-t), 's', flush=True)
 
 
