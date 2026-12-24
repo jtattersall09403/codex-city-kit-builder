@@ -32,6 +32,7 @@ class Rows(unittest.TestCase):
     def test_kind_and_size(self):
         bad = lambda **k: plants.faults([FERN | k])[0]
         self.assertIn('not one of', bad(kind='rose')); self.assertIn('suits', bad(tall=1.8)); self.assertIn('how tall', bad(tall=None)); self.assertIn('narrower', bad(wide=.6)); self.assertIn('in a pot', bad(kind='tree', tall=5.))
+        self.assertIn('`why`', bad(fixture='joint')); self.assertEqual(plants.faults([FERN | dict(fixture='joint', why='the old court, left to grow')]), [])
 
     def test_an_export_is_read_whole(self):
         with TemporaryDirectory() as d:

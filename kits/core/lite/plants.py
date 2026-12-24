@@ -11,6 +11,9 @@ A row of draft/plants.json (outside: world units) or of `plants` in a room's rec
   wide     metres across that it may fill, where a wall, a walk or a door is near. It is never laid wider
   turn     which way it faces, in radians, where that matters
   fixture  the pot, trough or bed that holds it, by its key in bases.json, or `built in`; a plant in open ground has none
+           `joint` for a joint of the paving that is planted on purpose, with `why`
+
+A plant's foot is never on paving or a floor. The intake reads what is under each foot from the real triangles and refuses one that is.
 
 draw(bpy, plants) puts a stand-in in a picture, never exported: it shows where and how big, not how it will look."""
 import json
@@ -65,6 +68,7 @@ def faults(plants, models=(), unit=1.):
             fit = [n for n, q in KINDS.items() if q['least'] <= p['tall'] <= q['most'] and (q['pot'] or not p.get('fixture'))]
             out.append(f"{i}: {p['tall']} m tall; a {p['kind']} is {k['least']} to {k['most']}"+(f" (this height suits {', '.join(fit)})" if fit else ''))
         elif p.get('wide') and p['wide'] < k['spread']*p['tall']*.6: out.append(f"{i}: a {p['kind']} {p['tall']} m tall spreads about {k['spread']*p['tall']:.1f} m and has {p['wide']}: lower it, or choose a narrower kind")
+        if p.get('fixture') == 'joint' and not p.get('why'): out.append(f'{i}: planted in a joint of the paving, and does not say `why`')
         if p.get('fixture') and not k['pot']: out.append(f"{i}: a {p['kind']} does not stand in a pot")
     for key, at, reach in models:
         if pot(key) and not any(math.dist(p['at'][:2], at[:2]) <= reach+.1*unit and abs(p['at'][2]-at[2]) < 2.5*unit for p in plants if p.get('at')): out.append(f'{key} at {[round(float(v), 1) for v in at]}: a pot with no plant in it (name it empty if it is)')
