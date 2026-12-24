@@ -18,13 +18,17 @@ def _(k):
     else: k.tie((-.22, -.20, z-.012), (0, 1, 0), .032, .032, 3, .005)
 
 
-def run(k, W, H, D, Z, left=True, right=True, shared=False, back='mat', goods=('papers',), fits='', crest=True, w=.045):
+def run(k, W, H, D, Z, left=True, right=True, shared=False, back='mat', goods=('papers',), fits='', crest=True, w=.045, lip=0.):
     """A run of shelves. left, right: which sides it closes itself. shared: its left posts stand on the joint with its neighbour."""
+    if k.poo and left and right and not shared: W -= .014                        # its shelf ends run a little past the posts
     x0, x1 = -W/2, W/2; X = ([x0+(0 if shared else w/2)] if left else [])+([x1-w/2] if right else [])
     a, b = (x0 if shared or not left else x0+w*.9), (x1-w*.9 if right else x1); yb, yf = -w/2-.004, -D+w/2+.012
     for i, z in enumerate(Z):
         k.deck(a, b, -D+.012, -.016, z, .024, goods, fits, ends=(not shared and False, False), bear=i % 2 == 0)
-        if k.imp and W > .9: k.board(-.3-.0, .3, -D+.016, -D+.036, z-.044, z-.024, ends=(True, True)) if 0 else None
+        if lip and i < len(Z)-1 or lip and i == len(Z)-1:
+            y = -D+.020
+            if k.arg: k.round([(a, y, z+lip), (b, y, z+lip)], .0075, 'beam0', 5, caps=(False, False)); [k.round([(a+(b-a)*t, y, z-.01), (a+(b-a)*t, y, z+lip)], .006, 'beam1', 5, caps=(False, False)) for t in np.linspace(0, 1, 2+round(W/.4))[1:-1]]
+            else: k.board(a, b, y-.007, y+.005, z-.004, z+lip, 'paint' if k.dun else None, ends=(False, False))
     for x in X:
         for y, f in ((yb, None), (yf, (0, -1) if x not in (x0,) else (0, -1))): k.upright(x, y, 0, H, w, f)
         side(k, x, yb, yf, Z[0], H, w)
@@ -77,6 +81,18 @@ def side(k, x, yb, yf, z0, z1, w):
         k.round([(x+.018, yf+.005, z0+.1), (x+.018, yb, z1-.2)], .011, 'beam1', 5) if n > 3 else None; return
     k.slab(x-t/2, x+t/2, yf+w*.3, yb-w*.3, z0-.03, z1-.03, f, 'bark', .95, 'tbns', along='z')
     for z in (z0-.03, z1-.03): k.rail((x, yf, z), (x, yb, z), .026, ends=(False, False))
+
+
+SHOP = [.14, .60, 1.04, 1.44]
+for n_, W_, a_ in (('narrow', .60, {}), ('wide', 1.20, {}), ('repeating middle of', .60, dict(right=False, shared=True))):
+    def g_(k, W_=W_, a_=a_):
+        run(k, W_, 1.84, .38, SHOP, goods=('for sale', 'stores', 'household'), fits='jars to 0.38 high, folded cloth, coils of rope, a basket 0.30 across', lip=.030, **a_)
+        if k.arg or k.poo: k.rope([(-W_/2+.05, -.352, 1.80), (0, -.356, 1.76), (W_/2-.05, -.352, 1.80)], .0045)
+    shape(f'{n_} shop shelves', f'Shop{n_.split()[0].title()}', 'shelf', (W_+(.03 if a_ else 0), .40, 1.88), tried='held shelves are driftwood 1.8 wide or Nordic; none can stand in a run behind a counter', rooms='any shop, a storekeeper, an inn\'s cellar')(g_)
+
+
+@shape('end of shop shelves', 'ShopEnd', 'shelf', (.10, .40, 1.88), tried='a run of shelves needs its last posts', rooms='closes a run of shop shelves at its right', stand=False)
+def _(k): end(k, 1.84, SHOP, .38)
 
 
 BOOKS = 'books stand to 0.32 high and 0.24 deep, or lie flat'

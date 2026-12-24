@@ -8,7 +8,7 @@ def case(k, W, D, H, w=.045, floor=.10, sides=True, back=True, top=True, over=.0
     x, yf, yb = W/2-w/2-over, -D+w/2+over, -w/2-.004
     for s in (-1, 1):
         k.upright(s*x, yb, 0, H-t, w, None, head=False); k.upright(s*x, yf, 0, H-t, w, (0, -1), head=False)
-        if sides: cheek(k, s*x, yb, yf, floor, H-t-.01, w)
+        if sides: cheek(k, s*x, yb, yf, floor, H-t-.01, w, not lining)
         for z in (floor+.016, H-t-.020): k.joint((s*x, yf, z), (0, -1, 0), (0, 0, 1), w)
         if not sides: k.rail((s*x, yf, floor+.016), (s*x, yb, floor+.016), .028, ends=(False, False)); k.rail((s*x, yf, H-t-.020), (s*x, yb, H-t-.020), .028, ends=(False, False))
     for z in (floor+.016, H-t-.020)+tuple(mid): k.rail((-x, yf, z), (x, yf, z), .030, ends=(False, False))
@@ -19,7 +19,7 @@ def case(k, W, D, H, w=.045, floor=.10, sides=True, back=True, top=True, over=.0
     return -x+w/2, x-w/2, yf-w/2, floor
 
 
-def cheek(k, x, yb, yf, z0, z1, w):
+def cheek(k, x, yb, yf, z0, z1, w, inner=False):
     s = 1 if x > 0 else -1; f = k.pick('cane', 'board0', 'paint', 'board1')
     if k.poo:
         n = max(2, round((z1-z0)/.15)); q = np.linspace(z0, z1, n+1)
@@ -28,6 +28,7 @@ def cheek(k, x, yb, yf, z0, z1, w):
     a, b = (yf+w*.3, yb-w*.3); y = x+s*.006; P = [(y, a, z0), (y, b, z0), (y, b, z1), (y, a, z1)]
     if s < 0: P = [P[1], P[0], P[3], P[2]]
     k.sheet(*(P[1:]+P[:1] if not k.arg else P), f, .97)
+    if inner: Q = [(x-s*.006, *p[1:]) for p in (P[1], P[0], P[3], P[2])]; k.sheet(*(Q[1:]+Q[:1]), f if not k.dun else 'board0', .85)
     for z in (z0+.012, z1-.012): k.rail((x, yf, z), (x, yb, z), .028, ends=(False, False))
 
 

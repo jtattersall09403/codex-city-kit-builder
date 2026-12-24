@@ -62,7 +62,7 @@ def row(out, words, makes, px=640, spp=12, yaw=25, near=1., people=False, lens=5
     s.piece('room', W.merged()); s.place('room'); s.piece('figure', person().merged()); pics = []; i = 0
     for w in words:
         for k in makes:
-            q = put(s, w, k, (i*9., 0, 0)); lo, hi = q.m.bounds(); t = register.load()[w]; z = t['hang'] or 0; c = (lo+hi)/2+(i*9., 0, z); r = np.linalg.norm(hi-lo)/2; x = i*9.
+            g = register.build(w, k, False).m.bounds()[1][1]; q = put(s, w, k, (i*9., min(0, -g-.12) if g > .012 else 0, 0)); lo, hi = q.m.bounds(); t = register.load()[w]; z = t['hang'] or 0; off = min(0, -hi[1]-.12) if hi[1] > .012 else 0; c = (lo+hi)/2+(i*9., off, z); r = np.linalg.norm(hi-lo)/2; x = i*9.
             if people:
                 e = max(.5, hi[0]+.42); s.place('figure', (x+e, -.45, 0), -.5); lo2, hi2 = np.minimum(lo+(0, 0, z), (-.2, 0, 0)), np.maximum(hi+(0, 0, z), (e+.3, 0, 1.86)); c = (lo2+hi2)/2+(x, 0, 0); r = np.linalg.norm((hi2-lo2)*(1, .3, 1))/2
             s.lamp((x-1.3, -2.1, 2.4), (1., .87, .70), 70, .25); s.lamp((x+1.8, -1.8, 1.9), (.80, .88, 1.), 26, .5)

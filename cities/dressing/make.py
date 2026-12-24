@@ -34,7 +34,7 @@ def chance(*p): return math.sin(sum(v*w for v, w in zip(p, (127.1, 311.7, 74.7, 
 
 class K:
     def __init__(self, make):
-        self.make, self.m = make, Mesh(); self.S = craft.Stock(paint.MAKES[make], ROWS, paint.METRES); self.tops = []; self.n = 0
+        self.make, self.m, self.spots = make, Mesh(), []; self.S = craft.Stock(paint.MAKES[make], ROWS, paint.METRES); self.tops = []; self.n = 0
         self.arg, self.imp, self.dun, self.poo = (make == k for k in ('arg', 'imp', 'dun', 'poo'))
         self.dye = DYES[make]
 
@@ -80,6 +80,7 @@ class K:
     def turned(self, at, axis, prof, row='beam0', sides=8, col=1., cap=(True, True), squash=1., grain=None, capcol=.9):
         """Turned, thrown or coiled work about an axis. prof: (along, radius) or (along, radius, tint). Wood keeps its grain along the axis;
         clay, cane, rope and metal run round it. The picture goes there and back, so no seam shows."""
+        sides += sides % 2 if sides > 7 else 0                                      # an odd ring would smear where its picture turns back
         S = self.S; at = np.asarray(at, float); f, x, y = craft.frame(at, at+np.asarray(axis, float)); A = np.linspace(0, math.tau, sides+1)
         P = np.array([p[:2] for p in prof], float); tint = np.array([np.broadcast_to(np.asarray(p[2] if len(p) > 2 else 1., float), 3) for p in prof])*self.tone(col)
         G = np.array([[at+f*z+(x*math.cos(a)+y*math.sin(a)*squash)*r for a in A] for z, r in P]); run = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; big = P[:, 1].max()
@@ -154,7 +155,7 @@ class K:
                 self.cuff(x, y, z0+t, w)
             else: self.bar((x, y, z0), (x, y, z1), w, w, None, col, (0, 1, 0), .005, (z0 > .02, head))
         else:
-            q = lambda i: (chance(k, i, x)-.5)*w*.5
+            q = lambda i: (chance(k, i, x)-.5)*w*.2
             zs = np.linspace(z0, z1, 4); P = [(x+q(i)*(0 < i < 3), y+q(i+9)*(0 < i < 3)*.6, z) for i, z in enumerate(zs)]
             self.round(P, [w*(.44+.14*chance(k, i, 2)) for i in range(4)], 'beam1' if k % 2 else 'beam0', 6, col, (z0 > .02, head))
 
@@ -235,6 +236,7 @@ class K:
         """A peg to hang things from, its root at p; gives the place where a loop lies."""
         p, n = np.asarray(p, float), craft.unit(n); q = p+n*L*.72+Z*L*.14
         if self.arg: self.round([p-n*.006, p+n*L*.5+Z*L*.03, p+n*L*.85+Z*L*.22, p+n*L+Z*L*.55], [r*1.15, r, r*.85, r*.35], 'bone', 6, 1., (False, False))
+        elif self.imp and L < .06: self.turned(p-n*.002, n+Z*.16, [(0, r*1.3), (L*.7, r*.9), (L*.8, r*1.4), (L, r)], 'beam0', 5, 1., (False, True))
         elif self.imp: self.turned(p-n*.002, n+Z*.16, [(0, r*1.5), (.008, r*1.35), (.013, r*.85), (L*.72, r*.7), (L*.80, r*1.25), (L*.95, r*1.3), (L, r*.7)], 'beam0', 7, 1., (False, True))
         elif self.dun:
             self.turned(p-n*.001, n, [(0, r*2.), (.004, r*1.8), (.0055, r*.6)], 'strap', 7, 1., (False, False), grain=False); self.round([p, p+n*L*.55-Z*L*.10, p+n*L*.92+Z*L*.02, p+n*L*.98+Z*L*.32], [r*.6, r*.6, r*.55, r*.4], 'strap', 5, 1., (False, True), cap='strap')
@@ -285,9 +287,9 @@ class K:
         T = [craft.unit(craft.unit(d[max(i-1, 0)])+craft.unit(d[min(i, len(d)-1)])) for i in range(len(P))]; X = [np.cross(n, t) for t in T]; f = min(1., w.max()/S.tall(row)); v0 = (1-f)*chance(self.n, 8)
         G = np.array([[p-x*q/2, p+x*q/2] for p, x, q in zip(P, X, w)]); U = np.array([[(u0+l/S.metres, S.v(row, v0)), (u0+l/S.metres, S.v(row, v0+f))] for l in L]); self.m.grid(S.mat, G, U, self.tone(col), True, flip=True)
 
-    def patch(self, ring, n, row='cloth', col=1., turn=0):
+    def patch(self, ring, n, row='cloth', col=1.):
         """A flat shape cut from a sheet, facing n: its picture goes there and back across the row in strips no wider than the row."""
-        P = np.asarray(ring, float); n = craft.unit(n); a = int(np.argmax(np.abs(n))); i, j = [q for q in range(3) if q != a][::-1 if turn else 1]; S = self.S; t = S.tall(row); u0 = chance(self.n, 5); lo = P[:, j].min(); k = max(1., np.ptp(P[:, j])/t)
+        P = np.asarray(ring, float); n = craft.unit(n); a = int(np.argmax(np.abs(n))); i, j = sorted((q for q in range(3) if q != a), key=lambda q: -np.ptp(P[:, q])); S = self.S; t = S.tall(row); u0 = chance(self.n, 5); lo = P[:, j].min(); k = max(1., np.ptp(P[:, j])/t)
         if np.cross(P-P.mean(0), np.roll(P, -1, 0)-P.mean(0)).sum(0) @ n < 0: P = P[::-1]
         self.m.poly(S.mat, P, np.column_stack((u0+P[:, i]/S.metres/(1 if k < 1.6 else k**.5), S.v(row, (P[:, j]-lo)/t/k))), self.tone(col))
 
@@ -301,12 +303,36 @@ class K:
                 G.append(a+(b-a)*s[:, None]+out*(y+f)[:, None]*1.-Z*(drop*v*(1+.03*np.sin(2.1*T+seed)*v))[:, None])
             G = np.array(G); w = drop*V/tall; U = np.stack(np.broadcast_arrays((u0+T*W/S.metres)[None], S.v(row, np.abs((w+1) % 2-1))[:, None]), -1)
             f = np.array([[.90+.16*math.sin(math.pi*n*t+seed+1.3*math.sin(3*t*seed)) for t in T]]*(rows+1)); f[-1] *= hem; tint = f[..., None]*np.broadcast_to(col, 3)
-            self.m.grid(S.mat, G, U, tint, True, flip=False); self.m.grid(S.mat, G-out*.0025, U, tint*.8, True, flip=True)
+            self.m.grid(S.mat, G, U, tint, True, flip=True); self.m.grid(S.mat, G-out*.0025, U, tint*.8, True)
         r = over or 0.
         if over:
             A = np.linspace(0, math.pi, 5); C = np.array([[p+out*(math.cos(q)*r)+Z*(math.sin(q)*r) for p in (a+(b-a)*T[:, None])] for q in A]); self.m.grid(S.mat, C, np.stack(np.broadcast_arrays((u0+T*W/S.metres)[None], S.v(row, np.linspace(.0, .3, 5))[:, None]), -1), col*1.05, True, flip=True)
             grid(drop*(.55+.2*chance(self.n)), -r, -1, -.6)
         grid(drop, r, 1, 1.)
+
+    def spot(self, word, at, lies='hangs'):
+        """A place for one held thing: the word a goods row uses, and how it is put there."""
+        self.spots.append(dict(word=word, at=[round(float(v), 3) for v in at], lies=lies))
+
+    def net(self, a, b, drop, cols=8, rows=6, r=.0022, col=1., out=(0, -1, 0), gather=.75, sag=.05, seed=1):
+        """A net hung along a to b: cords that cross and part again, drawn in towards its foot."""
+        a, b = np.asarray(a, float), np.asarray(b, float); out = craft.unit(out)
+        P = lambda t, v: a+(b-a)*(.5+(t-.5)*(1-(1-gather)*v))+out*(.012+.022*math.sin(9*t+4*v+seed)*v+.02*v)-Z*(drop*v*(1+.10*math.sin(5*t+seed)*v)+sag*4*t*(1-t)*(1-v))
+        foot = [P(i/cols, 1.) for i in range(cols+1)]
+        for i in range(cols+1):
+            for s in (-1, 1):
+                L = []
+                for j in range(rows+1):
+                    t = (i+(s*.5 if j % 2 else 0))/cols
+                    if -.01 <= t <= 1.01: L.append(P(t, j/rows))
+                if len(L) > 2: self.rope(L, r, col, 3, False)
+        return foot
+
+    def loose(self, c, W, D, H, row='cloth', col=1., n=14, seed=1, rough=.18):
+        """A low heap on the floor or in a sack: thin at its edge, uneven on top."""
+        c = np.asarray(c, float); A = np.linspace(0, math.tau, n+1); S = self.S; q = lambda i, j: 1+rough*(2*chance(i % n, j, seed)-1); R = [(1., 0.), (.74, .34), (.42, .78), (0., 1.)]; u0 = chance(self.n, 5)
+        G = np.array([[c+(math.cos(a)*W/2*r*q(i, 1), math.sin(a)*D/2*r*q(i, 1), H*h*(q(i, j) if 0 < j < 3 else 1)) for i, a in enumerate(A)] for j, (r, h) in enumerate(R)])
+        U = np.stack((u0+(G[..., 0]-c[0])/S.metres, S.v(row, .5+(G[..., 1]-c[1])/D/1.4*min(1, D/S.tall(row)))), -1); self.m.grid(S.mat, G, U, self.tone(col), True)
 
     # ---- soft and thrown things that never leave their place ----
     def pot(self, at, prof, col=1., sides=10, lip=True, row='clay', band=None, inside=True):
@@ -352,7 +378,7 @@ class K:
             G = np.array([[(X, y, zz+(.0025*math.sin(9*X+i*2) if 0 < j < len(path)-1 else 0)) for X in (X0, (X0+X1)/2, X1)] for j, (y, zz) in enumerate(path)])
             run = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip(path, path[1:])])]; v = S.v('cloth', np.abs((run/S.tall('cloth')+1) % 2-1)); U = np.stack(np.broadcast_arrays((u0+np.array([X0, (X0+X1)/2, X1])/S.metres)[None], v[:, None]), -1)
             tint = np.repeat((np.r_[.62, .66, .92, 1, .95, .72, .98])[:, None, None], 3, 1)*c
-            self.m.grid(S.mat, G, U, tint, True, flip=True)
+            self.m.grid(S.mat, G, U, tint, True)
             for X, s in ((X0, -1), (X1, 1)):
                 ring = np.array([(X, y, zz) for y, zz in path[1:]]); ring = ring if (np.cross(ring[1]-ring[0], ring[2]-ring[1])[0]*s > 0) else ring[::-1]
                 self.m.poly(S.mat, ring, [(u0+p[1]/S.metres, S.v('cloth', .1+.8*(p[2]-z0)/t)) for p in ring], c*.78)

@@ -1,6 +1,6 @@
 # Work log of the dressing kit
 
-**40 of 332 pieces stand at 90 or better** (21 shapes drawn of 83, each in four makes).
+**40 of 332 pieces stand at 90 or better** (83 shapes drawn of 83, each in four makes).
 
 ## The rules that bind this kit
 
