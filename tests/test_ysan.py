@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parents[1]/"cities"/"ysan"
 sys.path[:0] = [str(HERE), str(HERE.parents[1]/"kits"/"core")]
 import form  # noqa: E402
 import giant  # noqa: E402
+import head  # noqa: E402
 import plan  # noqa: E402
 
 D = HERE/"draft"
@@ -55,6 +56,11 @@ class Ysan(unittest.TestCase):
         """Two of them once stood on air, where the front of the neck is lower."""
         self.assertLess(min(giant.bed(x, y) for x in (.5, 1.6, 2.9) for y in (.5, .8)), giant.NECK-.3)
         self.assertGreater(giant.bed(2.5, -4.9), giant.NECK-.3)
+
+    def test_jaw_hinge_is_solid(self):
+        """Day once showed behind the home's table, through a gap at the corner of the mouth."""
+        P = np.array([(s*2.3, y, z) for s in (-1, 1) for y in (-.1, .3, .7) for z in (1.4, 2., 2.6)])
+        self.assertLess(head.whole(P).max(), 0)
 
     def test_stretched_sheet_is_refused(self):
         T = np.array([[(0, 0, 0), (1, 0, 0), (0, 1, 0)]], float)

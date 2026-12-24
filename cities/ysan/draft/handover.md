@@ -22,14 +22,14 @@ Python 3.12 with numpy, scipy, scikit-image, fast-simplification, embreex, mapbo
 |---|---|
 | Placed pieces (`refs.jsonl`) | 33 |
 | Models | 29, of which 2 are door leaves |
-| Far models (`lod/lod.json`) | 17, with 6,432 triangles in all |
+| Far models (`lod/lod.json`) | 17, with 6,430 triangles in all |
 | Own sheets | 4: YsaStone, YsaSea, YsaScale (2048), YsaFibre (1024); 27 MB with their normals |
 | Doors (`interactions.json`) | 2 |
 | Fires (`fires.json`) | 7 |
 | Outdoor spaces | 9, with 89 things of the held kind |
 | Spots (`spots.json`) | every id of the brief, and the working places |
 
-Cost outside: 117,976 triangles and 93 draws, against 120,000 and 250.
+Cost outside: 118,491 triangles and 93 draws, against 120,000 and 250.
 
 ## Know this
 
