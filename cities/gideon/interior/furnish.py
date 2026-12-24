@@ -1220,7 +1220,7 @@ def settle(name):
 
 def building(name):
     """(its solids, its drawn triangles). In two houses the pillar upstairs is to stand 0.35 m further east, which gives the bed its wall; until
-    their new shells come they are furnished as if it stood there already. Once it does nothing is found to move and this does nothing."""
+    the packed shell shows it so, the drawn room is moved here to match solids.json. Once it does nothing is found to move and this does nothing."""
     d = HERE / 'rooms' / name
     solids, drawn = fc.read_solids(d / 'solids.json'), np.load(d / 'shell.npy')
     if name in PILLAR:
@@ -1229,7 +1229,7 @@ def building(name):
         if i.any() and q[i][:, :, 0].min() < -2.2:
             drawn = q.copy()
             drawn[i, :, 0] += .35
-            solids = [(np.array(c, float) + ((.35, 0, 0) if -2.4 < c[0] < -1.9 and .2 < c[1] < .85 and 3.5 < c[2] < 6.8 and max(h[:2]) < .7 else (0, 0, 0)), h, R) for c, h, R in solids]
+            solids = [(np.array(c, float) + ((.35, 0, 0) if -2.4 < c[0] < -1.9 and .2 < c[1] < .85 and 3.5 < c[2] < 6 and max(h[:2]) < .7 else (0, 0, 0)), h, R) for c, h, R in solids]
     return solids, drawn
 
 

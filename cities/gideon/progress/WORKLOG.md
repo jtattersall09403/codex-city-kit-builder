@@ -1,6 +1,6 @@
 # Gideon interiors: where each room stands
 
-58 of 61 rooms handed over, 58 without a fault. Furthest behind: Home24, Home29, Custody.
+60 of 61 rooms handed over, 60 without a fault. Furthest behind: Custody, Archive, BathInn.
 
 Written by `furnish.py --worklog` from the rooms themselves. No piece is made: every piece is held, or a goods row. A mark here is only ever one from the lead's sitting, where a reader with no brief sees our rooms beside Skyrim's own; at the bar means level with Skyrim's in that sitting. The builder's own mark does not count and is not given.
 
@@ -12,64 +12,64 @@ Written by `furnish.py --worklog` from the rooms themselves. No piece is made: e
 
 | Room | State | Reader's mark | Still missing | Commit |
 |---|---|---|---|---|
-| Home24 | faults | - | 2 faults: bedroll-narrow-bed, the building is in it, 0.3 to 0.6 m over its foot; bed-side-small-rug, 6% of it is under the building | 178dfcc |
-| Home29 | faults | - | 2 faults: bedroll-narrow-bed, the building is in it, 0.3 to 0.6 m over its foot; bed-side-small-rug, 6% of it is under the building | 178dfcc |
-| Custody | faults | - | 1 faults: right-prison-bed, no bed fills it | 178dfcc |
-| Archive | handed over | - | the lead's sitting | 178dfcc |
-| BathInn | handed over | - | the lead's sitting | 178dfcc |
-| CoastHold | handed over | - | the lead's sitting | 178dfcc |
-| CouncilSeat | handed over | - | the lead's sitting | 66ebeee |
-| Dibellaseum | handed over | - | the lead's sitting | 178dfcc |
-| HearingHall | handed over | - | the lead's sitting | 178dfcc |
-| Home14 | handed over | - | the lead's sitting | abe357d |
-| Home15 | handed over | - | the lead's sitting | abe357d |
-| Home16 | handed over | - | the lead's sitting | 178dfcc |
-| Home17 | handed over | - | the lead's sitting | 178dfcc |
-| Home18 | handed over | - | the lead's sitting | abe357d |
-| Home19 | handed over | - | the lead's sitting | 178dfcc |
-| Home20 | handed over | - | the lead's sitting | 178dfcc |
-| Home21 | handed over | - | the lead's sitting | 178dfcc |
-| Home22 | handed over | - | the lead's sitting | 178dfcc |
-| Home23 | handed over | - | the lead's sitting | 178dfcc |
-| Home25 | handed over | - | the lead's sitting | 178dfcc |
-| Home26 | handed over | - | the lead's sitting | 178dfcc |
-| Home27 | handed over | - | the lead's sitting | 178dfcc |
-| Home28 | handed over | - | the lead's sitting | 178dfcc |
-| Home30 | handed over | - | the lead's sitting | 178dfcc |
-| Home31 | handed over | - | the lead's sitting | 178dfcc |
-| Home32 | handed over | - | the lead's sitting | abe357d |
-| Home33 | handed over | - | the lead's sitting | 178dfcc |
-| Home34 | handed over | - | the lead's sitting | 178dfcc |
-| Home35 | handed over | - | the lead's sitting | abe357d |
-| Home36 | handed over | - | the lead's sitting | 178dfcc |
-| Home37 | handed over | - | the lead's sitting | 178dfcc |
-| Home38 | handed over | - | the lead's sitting | 178dfcc |
-| Home39 | handed over | - | the lead's sitting | 66ebeee |
-| Home40 | handed over | - | the lead's sitting | 178dfcc |
-| Home41 | handed over | - | the lead's sitting | 178dfcc |
-| HomeCastleBankFactors | handed over | - | the lead's sitting | 178dfcc |
-| HomeCastleBankTallyHouse | handed over | - | the lead's sitting | 178dfcc |
-| HomeCastleGateTollHouse | handed over | - | the lead's sitting | 66ebeee |
-| HomeCompany | handed over | - | the lead's sitting | 178dfcc |
-| HomeDyer | handed over | - | the lead's sitting | 178dfcc |
-| HomeHerbalist | handed over | - | the lead's sitting | 178dfcc |
-| HomeUpperGateEelSeller | handed over | - | the lead's sitting | abe357d |
-| HomeUpperGateHerbDryer | handed over | - | the lead's sitting | 178dfcc |
-| HomeWeaver | handed over | - | the lead's sitting | 178dfcc |
-| Lodge1 | handed over | - | the lead's sitting | abe357d |
-| Lodge2 | handed over | - | the lead's sitting | 4ef20f9 |
-| Lodge3 | handed over | - | the lead's sitting | d26feb4 |
-| Lodge4 | handed over | - | the lead's sitting | 4ef20f9 |
-| Lodge5 | handed over | - | the lead's sitting | 4ef20f9 |
-| Lodge6 | handed over | - | the lead's sitting | abe357d |
-| Lodge7 | handed over | - | the lead's sitting | d26feb4 |
-| Lodge8 | handed over | - | the lead's sitting | abe357d |
-| Lodge9 | handed over | - | the lead's sitting | d26feb4 |
-| PlaitCabin | handed over | - | the lead's sitting | 4ef20f9 |
-| Retreat | handed over | - | the lead's sitting | abe357d |
-| RiverCabin | handed over | - | the lead's sitting | 4ef20f9 |
-| RuctionHall | handed over | - | the lead's sitting | 178dfcc |
-| SaltHold | handed over | - | the lead's sitting | 178dfcc |
-| Shopfloor | handed over | - | the lead's sitting | 178dfcc |
-| SmithyShop | handed over | - | the lead's sitting | d26feb4 |
-| Vesting | handed over | - | the lead's sitting | 178dfcc |
+| Custody | faults | - | 1 faults: right-prison-bed, no bed fills it | 0c06383 |
+| Archive | handed over | - | the lead's sitting | 0c06383 |
+| BathInn | handed over | - | the lead's sitting | 0c06383 |
+| CoastHold | handed over | - | the lead's sitting | 0c06383 |
+| CouncilSeat | handed over | - | the lead's sitting | 0c06383 |
+| Dibellaseum | handed over | - | the lead's sitting | 0c06383 |
+| HearingHall | handed over | - | the lead's sitting | 0c06383 |
+| Home14 | handed over | - | the lead's sitting | 0c06383 |
+| Home15 | handed over | - | the lead's sitting | 0c06383 |
+| Home16 | handed over | - | the lead's sitting | 0c06383 |
+| Home17 | handed over | - | the lead's sitting | 0c06383 |
+| Home18 | handed over | - | the lead's sitting | 0c06383 |
+| Home19 | handed over | - | the lead's sitting | 0c06383 |
+| Home20 | handed over | - | the lead's sitting | 0c06383 |
+| Home21 | handed over | - | the lead's sitting | 0c06383 |
+| Home22 | handed over | - | the lead's sitting | 0c06383 |
+| Home23 | handed over | - | the lead's sitting | 0c06383 |
+| Home24 | handed over | - | the lead's sitting | 0c06383 |
+| Home25 | handed over | - | the lead's sitting | 0c06383 |
+| Home26 | handed over | - | the lead's sitting | 0c06383 |
+| Home27 | handed over | - | the lead's sitting | 0c06383 |
+| Home28 | handed over | - | the lead's sitting | 0c06383 |
+| Home29 | handed over | - | the lead's sitting | 0c06383 |
+| Home30 | handed over | - | the lead's sitting | 0c06383 |
+| Home31 | handed over | - | the lead's sitting | 0c06383 |
+| Home32 | handed over | - | the lead's sitting | 0c06383 |
+| Home33 | handed over | - | the lead's sitting | 0c06383 |
+| Home34 | handed over | - | the lead's sitting | 0c06383 |
+| Home35 | handed over | - | the lead's sitting | 0c06383 |
+| Home36 | handed over | - | the lead's sitting | 0c06383 |
+| Home37 | handed over | - | the lead's sitting | 0c06383 |
+| Home38 | handed over | - | the lead's sitting | 0c06383 |
+| Home39 | handed over | - | the lead's sitting | 0c06383 |
+| Home40 | handed over | - | the lead's sitting | 0c06383 |
+| Home41 | handed over | - | the lead's sitting | 0c06383 |
+| HomeCastleBankFactors | handed over | - | the lead's sitting | 0c06383 |
+| HomeCastleBankTallyHouse | handed over | - | the lead's sitting | 0c06383 |
+| HomeCastleGateTollHouse | handed over | - | the lead's sitting | 0c06383 |
+| HomeCompany | handed over | - | the lead's sitting | 0c06383 |
+| HomeDyer | handed over | - | the lead's sitting | 0c06383 |
+| HomeHerbalist | handed over | - | the lead's sitting | 0c06383 |
+| HomeUpperGateEelSeller | handed over | - | the lead's sitting | 0c06383 |
+| HomeUpperGateHerbDryer | handed over | - | the lead's sitting | 0c06383 |
+| HomeWeaver | handed over | - | the lead's sitting | 0c06383 |
+| Lodge1 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge2 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge3 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge4 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge5 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge6 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge7 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge8 | handed over | - | the lead's sitting | 0c06383 |
+| Lodge9 | handed over | - | the lead's sitting | 0c06383 |
+| PlaitCabin | handed over | - | the lead's sitting | 0c06383 |
+| Retreat | handed over | - | the lead's sitting | 0c06383 |
+| RiverCabin | handed over | - | the lead's sitting | 0c06383 |
+| RuctionHall | handed over | - | the lead's sitting | 0c06383 |
+| SaltHold | handed over | - | the lead's sitting | 0c06383 |
+| Shopfloor | handed over | - | the lead's sitting | 0c06383 |
+| SmithyShop | handed over | - | the lead's sitting | 0c06383 |
+| Vesting | handed over | - | the lead's sitting | 0c06383 |
