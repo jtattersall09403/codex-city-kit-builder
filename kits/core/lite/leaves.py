@@ -22,5 +22,5 @@ def hidden(pieces, refs, leaf, step=1.3, round_=9., least=5):
         f, u = np.array([math.sin(r[2]), -math.cos(r[2]), 0.]), np.array([math.cos(r[2]), math.sin(r[2]), 0.]); s = np.ones(3)*r[3]
         O = np.array([at[i]+f*step+u*w*s[0]+[0, 0, h*s[2]] for w in (-.3, 0, .3) for h in (.35, .6, .85)]); hit = faces._scene(T).run(O.astype('f4'), np.tile(-f, (9, 1)).astype('f4'))
         met = Counter((near[who[h][0]][0], who[h][1]) if h >= 0 else ('nothing', '') for h in hit)
-        if met[(r[0], next((k for q, k in met if q == r[0]), ''))] < least: out.append((r[4], r[0], met.most_common(2)))
+        if sum(n for (q, _), n in met.items() if q == r[0]) < least: out.append((r[4], r[0], met.most_common(2)))
     return out

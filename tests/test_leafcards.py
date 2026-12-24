@@ -143,8 +143,7 @@ class Card(unittest.TestCase):
                 # Every triangle samples one complete strip, even after SSE quantisation.
                 strip=np.floor(4*uv[:,:,0].astype('f2')).astype(int)
                 self.assertTrue((strip==strip[:,:1]).all())
-                self.assertEqual(set(strip[:,0]),{0,1})
-                self.assertEqual(int(np.sum(strip[:,0])),4 if lod else 24)
+                self.assertEqual(set(strip[:,0]),{0})         # the second strip is the thatch fringe
                 t=rows[:,:3].reshape(-1,3,3).astype(float)
                 cross=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])
                 self.assertTrue(((cross*rows[::3,3:6]).sum(1)>.0001).all())

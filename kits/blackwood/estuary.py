@@ -17,7 +17,7 @@ def plank(f,y,width,depth,z,m='drift',*,lap=False):
   d=depth*.5-.005
   p=[(-d,-half+f.r.uniform(-.019,.019)),(d,-half+f.r.uniform(-.019,.019)),(d,half+f.r.uniform(-.019,.019)),(-d,half+f.r.uniform(-.019,.019))]
   shift=(f.r.random(),f.r.random())
-  f.loft(m,[[(x,y,-.119) for x,y in p],[(x,y,-.009) for x,y in p],[(x*.933,y*.991,0) for x,y in p]],shift)
+  f.loft(m,[[(x,y,-.119) for x,y in p],*([[(x,y,0) for x,y in p]] if f.lean else [[(x,y,-.009) for x,y in p],[(x*.933,y*.991,0) for x,y in p]])],shift)
  if lap:
   # Slip the loose tongue of the lower board under the next board. Keep
   # the upper arris open for drainage and stay clear of the exposed end cuts.
@@ -34,7 +34,7 @@ def pier(f,rails=True):
    z=f.r.uniform(-.009,.006)
    plank(f,(y+v)/2,f.r.uniform(3.114,3.236),v-y,z,'oak' if i==3 else 'drift')
    for x in (-1.222,1.222):
-    f.turn('iron',x,(y+v)/2,[(z-.014,.019),(z+.007,.016)],5)
+    f.turn('iron',x,(y+v)/2,[(z-.014,.021),(z+.007,.016)],4 if f.lean else 5)
  for s in (-1,1):
   x=s*1.465
   f.box('drift',s*1.226,0,-.238,.247,4,.294,.011)
