@@ -1,0 +1,23 @@
+#!/bin/sh
+# Export only what differs between this checkout and a built city, into a folder of its own.
+#   tools/change.sh work/Gideon work/change/<name> [PIECE,PIECE*...]
+# The built city's stage is copied, this checkout's code laid over it, and tools/changed.py run there.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd); built=$(cd "$1" && pwd); to=$2; shift 2
+mkdir -p "$to/atlas" "$to/Data" "$to/Review"; to=$(cd "$to" && pwd)
+cp -r "$built/src" "$built/survey" "$built/plans" "$built/sources.json" "$to/"; ln -sfn "$built/materials" "$to/materials"
+python3 - "$root" "$to" "${CITY_SITE:-$root/cities/gideon}" <<'P'
+import json,shutil,sys
+from pathlib import Path
+root,to,site=map(Path,sys.argv[1:])
+for name,source in json.loads((to/'sources.json').read_text()).items():
+    if (root/source).is_file():shutil.copyfile(root/source,to/'src'/name)
+# A source file written since that build.
+for folder in {(root/source).parent for source in json.loads((to/'sources.json').read_text()).values() if source.endswith('.py') and not source.startswith('tools/')}|{site}:
+    for f in folder.glob('*.py'):
+        if not (to/'src'/f.name).exists():shutil.copyfile(f,to/'src'/f.name)
+for f in site.glob('*.json'):shutil.copyfile(f,to/('survey' if f.name in ('plan.json','views.json') else 'plans')/f.name)
+shutil.copytree(root/'kits/core/lite',to/'src/lite',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+P
+cd "$to"
+OPENBLAS_NUM_THREADS=1 CITY_SITE=${CITY_SITE:-$root/cities/gideon} PYTHONPATH="$built/../project" python "$root/tools/changed.py" "$built" "$@"
