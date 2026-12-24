@@ -15,7 +15,7 @@
   {"id": "on-tack", "role": "goods", "put": {"on": "tack"}, "goods": "tools", "owner": "the caravan owners", "amount": "few", "why": "the strap being mended"},
   {"id": "coil-8", "piece": "rope coil", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 1}, "why": "load rope", "pose": [0.756, 0.711, 0.0, 3.1416], "form": "ware:RopeCoil"},
   {"id": "harness-3", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "the old set, for parts", "pose": [7.079, 2.435, 0.965, 4.7124], "form": "ware:CloakRail"},
-  {"id": "tools", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "awls and wax", "pose": [4.443, 4.304, 1.397, 0.0], "form": "ware:WallShelf"},
+  {"id": "tools", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.38}, "why": "awls and wax", "pose": [4.443, 4.324, 1.226, 0.0], "form": "ware:WallShelf"},
   {"id": "tools-goods", "role": "goods", "put": {"on": "tools"}, "goods": "tools", "owner": "the caravan owners", "amount": "full", "why": "knives, wax and cord"},
   {"id": "sacks", "piece": "lidded basket", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.88}, "why": "nose bags", "pose": [1.319, 0.357, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.75}, "why": "lamp oil for the road", "pose": [2.014, 0.378, 0.0, 3.1416], "form": "ware:OilJar"},

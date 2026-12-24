@@ -19,7 +19,7 @@
   {"id": "meal", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food", "to": "left"}, "why": "roots", "pose": [6.296, 6.041, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "oil", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "table", "to": "right"}, "why": "lamp oil", "pose": [5.406, 0.982, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "dippers", "piece": "flat basket", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.5, "height": 1.75}, "why": "covers the tank in the dry months", "pose": [9.057, 3.2, 1.365, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:A", "along": 1, "height": 1.55}, "why": "dippers and cups", "pose": [8.283, 6.223, 1.397, 0.0], "form": "ware:WallShelf"},
+  {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:A", "along": 1, "height": 1.3}, "why": "dippers and cups", "pose": [8.313, 6.218, 1.147, 0.0], "form": "ware:WallShelf"},
   {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "household", "owner": "the watch", "amount": "full", "why": "dippers, cups and a horn"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.5, "height": 1.8}, "why": "the last watch made it", "pose": [0.11, 2.567, 1.464, 1.5336], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "straps", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.75, "height": 1.55}, "why": "carrying straps", "pose": [5.766, 6.239, 0.965, 0.0], "form": "ware:CloakRail"},

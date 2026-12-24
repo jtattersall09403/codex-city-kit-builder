@@ -123,7 +123,7 @@
 {"id":"candle-4","kind":"candle","at":[5.943,7.174,2.05],
 "light":true,"light_at":[5.943,6.914,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":27128,"draws":156,"solids":70,"placed":65,"models":47,"sheets":8,"textureMB":41.3,"lights":10},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":27153,"draws":156,"solids":70,"placed":65,"models":47,"sheets":8,"textureMB":41.3,"lights":10},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/a4a352f411593f22","mesh":"ARGTsoInWallTemplex3p7110","type":"STAT","slot":null,"position":[640.003,512.001,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/TreeMindersHall"},

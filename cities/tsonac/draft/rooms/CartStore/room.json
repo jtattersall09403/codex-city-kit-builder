@@ -54,7 +54,7 @@
 {"id":"candle-2","kind":"candle","at":[5.029,0.14,2.05],
 "light":true,"light_at":[5.029,0.4,2.05],
 "fixture":"ARGTsoInBowl1726"}],
-"mostLightsAtOneSpot":5,"cost":{"triangles":15486,"draws":105,"solids":40,"placed":38,"models":27,"sheets":10,"textureMB":45.3,"lights":5},"gates":[],
+"mostLightsAtOneSpot":5,"cost":{"triangles":15492,"draws":105,"solids":40,"placed":38,"models":27,"sheets":10,"textureMB":45.3,"lights":5},"gates":[],
 "faults":[],
 "refs":[{"id":"tsonac/b2b82796265ee646","mesh":"ARGTsoInWallTackx3p2120","type":"STAT","slot":null,"position":[512.001,319.998,0.0],
 "yaw":-4.71239,"scale":1,"section":"Tsonac/CartStore"},
