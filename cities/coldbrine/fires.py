@@ -1,6 +1,7 @@
 """Smoke and flame in look.py's pictures, from the rows of draft/fires.json. The game brings its own; nothing here is exported."""
 import json
 import math
+import os
 
 import numpy as np
 
@@ -53,7 +54,8 @@ def puff(S, at, seed, tall=9., thick=2.2):
 def show(S, night):
     from look import point
     R = rows()
-    for i, f in enumerate(f for f in R if f["kind"] == "smoke"):
+    S.s.cycles.volume_step_rate, S.s.cycles.volume_max_steps = 5., 24
+    for i, f in enumerate(f for f in R if f["kind"] == "smoke" and os.environ.get("SMOKE", "1") != "0"):
         if "pipe" not in f["id"]:
             puff(S, f["at"], i+1)
     fire.draw(S.b, [f for f in R if f["kind"] not in ("smoke", "lantern", "shut") and (night or f["kind"] != "brazier")], bright=1.6 if night else 1.1)
