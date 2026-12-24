@@ -1054,6 +1054,7 @@ def write():
 
 def show(out, names=None, cols=4, cell=(2.1, 2.0), px=520, lens=55):
     """Pieces on one floor by one lamp and a window: each alone, larger than it will ever be seen."""
+    J.twice = lambda m, mat: None                      # this preview draws both sides of a face; two on one spot leave marks that the model has not
     from lite.inside import Inside
     from PIL import Image
     J.draw()
