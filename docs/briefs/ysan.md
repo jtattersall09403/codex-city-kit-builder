@@ -73,6 +73,8 @@ A cook fire with a bar for one hanging pot and room for four to sit stands in th
 
 ## What to reuse, and what is truly new
 
+Rocks and cliffs: look in "Rocks and cliffs" of [every kit](../kits.md) first. Where a kit there looks right for this country, use it. Where none does, you may make one: sculpt it with `kits/core/lite/rock.py`, by Skyrim's methods, and give it its own row (kind `rocks`, with a picture, the pieces, the measured cost and how to take it) in the same push.
+
 Read `docs/kits.md` first: levels a, b and c are shared by every kit; levels d and e are not. Ysan is of the xanmeer stone family (its people are the Stone-Sleepers of Tsonac), so its stone, cut and carving are cousins of Tsonac's, older and sea-worn. It must not look like Tsonac: no terraces, no stepped pyramid above ground, no painted bands.
 
 **Start from what stands.** Branch `build/ysan` already has these, each 84 to 4,004 triangles:
