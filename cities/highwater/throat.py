@@ -87,11 +87,11 @@ def outside(stake=0.):
     up = np.interp(k2, [0, 1., 2.9], [0., .35, 1.75])
     C2 = way2+Z*(FLAT*r2+up)[:, None]
     O, S2 = rings(C2, r2, 16, .055, flat=0, off=.20, seed=4, squash=1.)
-    low = way2[:, 2]+up-1.3
+    low = way2[:, 2]+up-1.9
     O[..., 2] = np.maximum(O[..., 2], low[:, None])
     A = np.linspace(0, math.tau, 17)-math.pi/2
     under = np.sin(A) < -.55                # its foot goes on down into the ground
-    O[:, under, 2] = np.minimum(O[:, under, 2], (way2[:, 2]-.75)[:, None])
+    O[:, under, 2] = np.minimum(O[:, under, 2], (way2[:, 2]-1.5)[:, None])
     moss = lambda P: 1-np.clip((P[..., 2]-P[..., 2].max(1, keepdims=True)+.9)/.9, 0, 1)[..., None]*np.array([.30, .10, .48])
     lay(M, O, np.clip(moss(O)*.98, 0, 1), False)
     # the lip: rolled stone between the two
@@ -193,6 +193,6 @@ def far():
     r2 = MOUTH*np.interp(k2, [0, .12, 1., 2.9], [1.06, .98, .92, .22])
     up = np.interp(k2, [0, 1., 2.9], [0., .35, 1.75])
     O, _ = rings(way2+Z*(FLAT*r2+up)[:, None], r2, 8, .055, flat=0, off=.20, seed=4, squash=1.)
-    O[..., 2] = np.maximum(O[..., 2], (way2[:, 2]+up-1.3)[:, None])
+    O[..., 2] = np.maximum(O[..., 2], (way2[:, 2]+up-1.9)[:, None])
     lay(M, O, 1., False)
     return M

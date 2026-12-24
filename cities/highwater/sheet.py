@@ -135,9 +135,8 @@ def petal(seed=71):
     C, h, G = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N, 3), "f4")
     fine = noise(seed, 8, 260, .8, stretch=9.)
     crease = noise(seed+1, 6, 110, 1., stretch=5.)
-    cross = noise(seed+2, 10, 200, .8, stretch=.3)
     big = noise(seed+3, 2, 12, 1.4)
-    for k, (x0, x1, base, foot, tip, ribs) in enumerate(((0., .4, A(.640, .530, .430), A(.520, .335, .275), A(.420, .290, .200), 15), (.4, .8, A(.560, .440, .345), A(.320, .225, .130), A(.330, .215, .135), 13), (.8, 1., A(.235, .205, .095), A(.170, .150, .060), A(.210, .120, .070), 9))):
+    for k, (x0, x1, base, foot, tip, ribs) in enumerate(((0., .4, A(.700, .600, .490), A(.520, .335, .275), A(.420, .290, .200), 9), (.4, .8, A(.620, .505, .400), A(.320, .225, .130), A(.330, .215, .135), 13), (.8, 1., A(.235, .205, .095), A(.170, .150, .060), A(.210, .120, .070), 9))):
         on = (x >= x0) & (x < x1)
         u = (x-x0)/(x1-x0)*2-1
         spread = u*(1+.55*np.clip(t-.35, 0, 1))+.006*crease         # the ribs run together towards the tip
@@ -147,17 +146,17 @@ def petal(seed=71):
         c = mix(np.broadcast_to(base, (N, N, 3)), foot, ease(.34-t+.05*big, 0, .34))
         c = mix(c, tip, .85*ease(t+.05*big+.04*crease, .74, 1.02))
         c = c*(1+.05*fine+.09*crease)[..., None]
-        c = mix(c, c*A(.70, .55, .48), .62*np.maximum(rib, mid))
+        c = mix(c, c*A(.70, .55, .48), .42*np.maximum(rib, mid))
         stain = ease(noise(seed+7, 3, 40, 1.2), 1.0, 2.1)
         c = mix(c, A(.260, .160, .085), .6*stain)
         edge = ease(np.abs(u)+.03*crease, .86, 1.)
         c = mix(c, A(.250, .145, .080), .7*edge)
-        hh = .010*rib+.012*mid+.0007*fine+.006*crease+.0012*cross
+        hh = .007*rib+.012*mid+.0005*fine+.006*crease
         light = (.55+.45*ease(t, 0, .5))*(1-.55*np.maximum(rib, mid))*(1-.5*stain)*(1-.35*edge)*(1+.10*crease)
         lamp = {0: A(.80, .42, .40), 1: A(.72, .30, .32), 2: A(.08, .05, .02)}[k]
         C[on], h[on], G[on] = c[on], hh[on], (light[..., None]*lamp)[on]
     s = np.full((N, N), .10, "f4")
-    C, h, s = develop(C.clip(0, 1), h.astype("f4"), s, 4., "wood", .25)
+    C, h, s = develop(C.clip(0, 1), h.astype("f4"), s, 4., "plaster", .5)
     return C, h, s, 4., None, G.clip(0, 1)
 
 

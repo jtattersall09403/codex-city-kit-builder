@@ -287,5 +287,113 @@
    2.467
   ],
   "for": "beside the mouth of the hole: Zee-nassa lets the basket down from here at dusk"
+ },
+ {
+  "id": "basket",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "thing",
+  "at": [
+   -1988.0,
+   -252.0,
+   115.5
+  ],
+  "turn": 0.0,
+  "metres": [
+   -28.4,
+   -3.6,
+   1.65
+  ],
+  "for": "the daughter's basket on its line, over the beach: the held hung basket, its rim a metre and a half over the stone"
+ },
+ {
+  "id": "strongbox",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "container",
+  "at": [
+   434.0,
+   -112.0,
+   -283.4
+  ],
+  "turn": 0.7,
+  "metres": [
+   6.2,
+   -1.6,
+   -4.048
+  ],
+  "for": "on the lake's bottom, 4 m down, behind the anchor"
+ },
+ {
+  "id": "fish.a",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "beast",
+  "at": [
+   175.0,
+   -420.0,
+   -154.0
+  ],
+  "turn": 1.2,
+  "metres": [
+   2.5,
+   -6.0,
+   -2.2
+  ],
+  "for": "a small fish of prey, over the cradle"
+ },
+ {
+  "id": "fish.b",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "beast",
+  "at": [
+   665.0,
+   70.0,
+   -168.0
+  ],
+  "turn": -2.0,
+  "metres": [
+   9.5,
+   1.0,
+   -2.4
+  ],
+  "for": "a small fish of prey, by the strongbox"
+ },
+ {
+  "id": "porch.sinks-slowly",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "work",
+  "at": [
+   -283.5,
+   140.0,
+   30.8
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -4.05,
+   2.0,
+   0.44
+  ],
+  "for": "Sinks-Slowly at her rail, looking to the beach"
+ },
+ {
+  "id": "bed.sinks-slowly",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "bed",
+  "at": [
+   89.6,
+   151.2,
+   30.8
+  ],
+  "turn": 0.0,
+  "metres": [
+   1.28,
+   2.16,
+   0.44
+  ],
+  "for": "her bed"
  }
 ]

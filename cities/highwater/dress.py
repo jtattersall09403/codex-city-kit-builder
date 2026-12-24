@@ -12,7 +12,7 @@ CLAY = np.array([1., .66, .46])
 POT = .36                    # the pot's foot over the leaf; its ears are .74 higher
 BAR = 1.74                   # the smoke rack's bars
 FIRES = dict(Fireside=[dict(kind="cook", at=(0., 0., .17), width=.70, light=True, fixture="ARGHigFireside")],
-             SmokeRack=[dict(kind="coals", at=(0., 0., .13), width=.5, light=False, why="a smoulder under wet leaves, and the cook fire is three metres away", fixture="ARGHigSmokeRack"),
+             SmokeRack=[dict(kind="coals", at=(0., 0., .13), width=.55, light=False, why="a smoulder under wet leaves, and the cook fire is three metres away", fixture="ARGHigSmokeRack"),
                         dict(kind="smoke", at=(0., 0., .60), width=.4, light=False, why="smoke", fixture="ARGHigSmokeRack")])
 
 

@@ -54,7 +54,7 @@ def petal(M, a, spine, half, R, cell="outside", thick=.05, cup=.5, wave=.07, row
             for j in range(cols):
                 k = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]
                 if np.cross(Q[k[1]]-Q[k[0]], Q[k[2]]-Q[k[0]]) @ NN[k[0]] < 0:
-                    k = k[::-1]
+                    k = [k[0], k[3], k[2], k[1]]         # the same corner to corner on both sides, or a thin twisted petal crosses itself
                 M.quad(PETAL, *[Q[q] for q in k], [U[q] for q in k], np.array([[shade[q]]*3 for q in k]), [NN[q] for q in k])
     ring = [(i, 0) for i in range(rows)]+[(rows, j) for j in range(cols)]+[(i, cols) for i in range(rows, -1, -1)]
     x0 = CELL[cell][0]+.004
@@ -136,7 +136,7 @@ def thread(M, P, rad, R, sides=4):
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+R.random()
     v = HORNS.v("vein", 1-np.abs(np.linspace(-1, 1, sides+1)))
     M.grid(HORN, np.array(Q), np.stack(np.broadcast_arrays(L[:, None], v[None]), -1), .95, True)
-    M.poly(HORN, np.array(Q[-1][:-1]), [(.1, v[1])]*sides, .9)
+    M.poly(HORN, np.array(Q[-1][:-1]), [(.1, HORNS.v("rib", .5))]*sides, .9)
 
 
 def solids(M, g, step, n):

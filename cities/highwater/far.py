@@ -30,10 +30,11 @@ def two(M, mat, Q, UV, up, other=None):
         for j in range(len(Q[0])-1):
             k = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]
             f = np.cross(Q[k[2]]-Q[k[0]], Q[k[3]]-Q[k[1]])
+            r = [k[0], k[3], k[2], k[1]]
             if f @ up(Q[k[0]]) < 0:
-                k = k[::-1]
+                k, r = r, k
             M.quad(mat, *[Q[q] for q in k], [UV[q] for q in k], 1.)
-            M.quad(other or mat, *[Q[q] for q in k[::-1]], [UV[q] for q in k[::-1]], 1.)
+            M.quad(other or mat, *[Q[q] for q in r], [UV[q] for q in r], 1.)
 
 
 def one_leaf(n):

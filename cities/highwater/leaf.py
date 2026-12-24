@@ -334,7 +334,7 @@ def tilt(towards, degrees):
     return np.eye(3)+math.sin(b)*K+(1-math.cos(b))*K @ K
 
 
-def tube(M, path, rad, sides=12, col=None, seed=0, close=False):
+def tube(M, path, rad, sides=12, col=None, seed=0, close=False, lid=None):
     """Horn along a path; the skin's row goes twice round."""
     P = np.asarray(path, float)
     T = unit(np.gradient(P, axis=0))
@@ -345,6 +345,9 @@ def tube(M, path, rad, sides=12, col=None, seed=0, close=False):
         X.append((x, np.cross(t, x)))
     A = np.linspace(0, math.tau, sides+1)
     Q = np.array([[p+(u*math.cos(a)+w*math.sin(a))*r for a in A] for p, (u, w), r in zip(P, X, rad)])
+    if lid is not None:       # its end is cut level with what it carries: (point, normal)
+        over = np.clip((Q-lid[0]) @ lid[1], 0, None)
+        Q = Q-over[..., None]*lid[1]
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3.+seed*.31
     dr = np.gradient(rad)/np.maximum(np.linalg.norm(np.gradient(P, axis=0), axis=1), 1e-6)
     N = np.array([[unit(u*math.cos(a)+w*math.sin(a)-t*d) for a in A] for (u, w), t, d in zip(X, T, dr)])
@@ -367,7 +370,7 @@ def curve(points, n):
     return CubicSpline(t, P, bc_type="natural")(q)
 
 
-def stalk(name, points, r=.40, n=15, crown=True, foot=True, wet=0., solids=True, kink=None):
+def stalk(name, points, r=.40, n=15, crown=True, foot=True, wet=0., solids=True, kink=None, lid=None):
     """points: from the mud to the under side of the leaf. The last is where the ribs begin. wet: the height the pool has stained."""
     M, R = mesh.Mesh(), rand("highwater stalk "+name)
     P = curve(points, n)
@@ -385,7 +388,7 @@ def stalk(name, points, r=.40, n=15, crown=True, foot=True, wet=0., solids=True,
     c = np.array([1., .97, .92])*np.linspace(.92, 1., n)[:, None]*(1+.07*np.cos(np.arange(n)*math.pi))[:, None]
     k = np.clip((wet+.5-P[:, 2])/.8, 0, 1)[:, None]
     c = np.clip(c*(1-k*np.array([.45, .38, .48])), 0, 1)
-    tube(M, P, q, col=c, seed=R.random()*9)
+    tube(M, P, q, col=c, seed=R.random()*9, lid=None if lid is None else (P[-1], np.asarray(lid, float)))
     if solids:
         A = np.arange(8)*math.pi/4
         k = [0, *range(3, n-1, 3), n-1]

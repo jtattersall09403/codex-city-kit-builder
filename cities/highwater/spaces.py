@@ -6,6 +6,7 @@ draft/spaces.json; the poses come from kits/core/furnish/check.py.
 """
 import contextlib
 import hashlib
+import importlib
 import io
 import json
 import math
@@ -22,9 +23,10 @@ import leaves
 import models
 import plan
 import throat
+
 from plan import ANCHOR, FLOWER, HERE, U
 from stock import spin
-from furnish import check  # noqa: E402
+check = importlib.import_module("furnish.check")      # the shared one: by name, since another city has a file called furnish
 
 D = HERE/"draft"
 I3 = np.eye(3)
@@ -356,6 +358,10 @@ def cavern():
     e, s = w0[-1]+out[:3], w0[4]+out[:3]
     rows = [dict(id="highwater/hole", slot="highwater/hole", building="the hole", kind="entry", key="ARGHigHoleDark", pos=plan.world(*o[:2], o[3]), turn=0., middle=plan.world(e[0], e[1], e[2]+1.1), arrival=plan.world(*s), facing=round(-(a+math.pi), 4), what="the way down: a dark passage, no leaf", partner=door),
             dict(id=door, slot=door, building="the cavern", kind="entry", key="ARGHigCaveDark", room="rooms/Cavern", pos=[0., 0., 0.], turn=0., middle=[round(v*U, 1) for v in (*top[:2], top[2]+1.1)], arrival=[round(float(v)*U, 1) for v in arr], facing=round(-room["arrival"][3], 4), what="the way up: a dark passage, no leaf", partner="highwater/hole")]
+    f = D/"spots.json"       # the spots below, beside the ones above: in the room's own units
+    rows_ = [r for r in json.loads(f.read_text()) if "room" not in r]
+    rows_ += [dict(id=q["id"], need="outpost-m11-m63", room="rooms/Cavern", kind=q["kind"], at=[round(v*U, 1) for v in q["at"]], turn=q["turn"], metres=q["at"], **{"for": q["for"]}) for q in spots]
+    f.write_text(json.dumps(rows_, indent=1)+"\n")
     (D/"interactions.json").write_text(json.dumps(rows, indent=1)+"\n")
 
 
@@ -363,6 +369,7 @@ def main(want=()):
     F, held = outdoors([w for w in want if w != "Cavern"] if want else ())
     if not want or "Cavern" in want:
         cavern()
+    (D/"plants.json").write_text("[]\n")        # reed and grass from the ground are the game's side's: docs/plant-kit.md
     (D/"fires.json").write_text(json.dumps(F, indent=1)+"\n")
     out = []
     for h in held:

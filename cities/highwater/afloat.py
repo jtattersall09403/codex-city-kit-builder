@@ -84,7 +84,7 @@ def roof(M, R):
                 P[i, j] = x, y, top(x, y)-(.05*(1+math.sin(7*a)) if f == 1 else 0)-(0 if up else .045)
         mat = LEAF
         tint = np.array([1.05, .74, .46])*.72 if up else np.array([.85, .50, .36])*.62
-        M.grid(mat, P, P[..., :2]/TILE[mat], np.ones((len(F), len(A), 3))*tint*np.linspace(1.05, .85, len(F))[:, None, None], True, flip=not up)
+        M.grid(mat, P, P[..., :2]/TILE[mat], np.ones((len(F), len(A), 3))*tint*np.linspace(1.05, .85, len(F))[:, None, None], True, flip=bool(up))
         if up:
             e = P[-1]
     M.grid(HORN, np.array([e, e-(0, 0, .05)]), np.stack(np.broadcast_arrays(np.linspace(0, 6, len(A))[None], np.array([.21, .23])[:, None]), -1), .6, True, flip=True)

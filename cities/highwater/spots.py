@@ -58,6 +58,4 @@ def rows():
     import throat
     k = np.add(plan.HOLE[:2], throat.STAKE)+(.15, -.75)
     put("basket.line", "work", (*k, g(*k)), plan.HOLE[:2], "beside the mouth of the hole: Zee-nassa lets the basket down from here at dusk")
-    import cave_spots
-    out.extend(cave_spots.outside())
     return out
