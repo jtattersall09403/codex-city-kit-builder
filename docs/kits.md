@@ -62,7 +62,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Town ware](images/kits/ware.jpg)<br>**Town ware** | Plain oak, clay and wicker furniture and kitchen goods for the houses of the Gideon frontier | in work | 1: gideon | 36 pieces of 36 to 2,500 triangles |
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
-| **The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | planned, `build/dressing` | 0 |  |
+| ![The pieces rooms and streets still lack](cities/dressing/progress/pictures/first.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | in work, `build/dressing` | 0 | 100 to 2,200 triangles a piece, one sheet each, four sheets of 1024 in all |
 
 ## Roads and bridges
 
@@ -85,11 +85,11 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
+| Tsonac, outside | none | none | none | none | nothing |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
+| Thorn, outside | none | none | none | none | nothing |
 | Thorn, inside | dds, inside, mesh, nif, show | none | masonry, metal, plaster, stone, wood | faces, fire, parts | cloth (2); fibre (3); glass (2); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | dds, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (1); timber (3); gear (1); joinery (2); openings (1) |
+| Ysan | none | none | none | none | nothing |
 | Highwater | collide, dds, inside, mesh, nif, show | none | fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |

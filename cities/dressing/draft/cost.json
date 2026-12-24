@@ -1,0 +1,482 @@
+{
+"ARGDreArgBookLowEnd": {
+"triangles": 296,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.7,
+-10.1,
+30.3
+],
+"radius": 32.0
+},
+"ARGDreArgBookLowMiddle": {
+"triangles": 791,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-1.0,
+-10.2,
+30.8
+],
+"radius": 39.2
+},
+"ARGDreArgBookLowNarrow": {
+"triangles": 988,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.2,
+30.8
+],
+"radius": 38.8
+},
+"ARGDreArgBookLowWide": {
+"triangles": 1418,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.1,
+30.8
+],
+"radius": 53.4
+},
+"ARGDreArgBookTallEnd": {
+"triangles": 468,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.7,
+-10.0,
+69.5
+],
+"radius": 70.3
+},
+"ARGDreArgBookTallMiddle": {
+"triangles": 1205,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+-1.0,
+-10.2,
+69.6
+],
+"radius": 73.7
+},
+"ARGDreArgBookTallNarrow": {
+"triangles": 1574,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.2,
+69.6
+],
+"radius": 73.5
+},
+"ARGDreArgBookTallWide": {
+"triangles": 2196,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-10.2,
+69.6
+],
+"radius": 82.1
+},
+"ARGDreArgRopeRail": {
+"triangles": 1784,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.2,
+-4.8,
+30.2
+],
+"radius": 36.7
+},
+"ARGDreArgWallShelf": {
+"triangles": 560,
+"sheets": [
+"ArgDreMarsh"
+],
+"middle": [
+0.0,
+-8.4,
+10.1
+],
+"radius": 27.0
+},
+"ARGDreDunBookLowEnd": {
+"triangles": 232,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.3,
+-10.8,
+30.8
+],
+"radius": 32.6
+},
+"ARGDreDunBookLowMiddle": {
+"triangles": 383,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.9,
+-10.8,
+30.8
+],
+"radius": 39.2
+},
+"ARGDreDunBookLowNarrow": {
+"triangles": 602,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.0,
+-10.8,
+30.8
+],
+"radius": 38.9
+},
+"ARGDreDunBookLowWide": {
+"triangles": 674,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.8,
+30.8
+],
+"radius": 53.4
+},
+"ARGDreDunBookTallEnd": {
+"triangles": 286,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.3,
+-10.8,
+70.0
+],
+"radius": 70.8
+},
+"ARGDreDunBookTallMiddle": {
+"triangles": 533,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.9,
+-10.8,
+70.0
+],
+"radius": 74.1
+},
+"ARGDreDunBookTallNarrow": {
+"triangles": 806,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+-0.0,
+-10.8,
+70.0
+],
+"radius": 73.9
+},
+"ARGDreDunBookTallWide": {
+"triangles": 878,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-10.8,
+70.0
+],
+"radius": 82.5
+},
+"ARGDreDunRopeRail": {
+"triangles": 1776,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.3,
+-4.2,
+30.0
+],
+"radius": 36.7
+},
+"ARGDreDunWallShelf": {
+"triangles": 348,
+"sheets": [
+"ArgDreRed"
+],
+"middle": [
+0.0,
+-8.5,
+9.9
+],
+"radius": 27.2
+},
+"ARGDreImpBookLowEnd": {
+"triangles": 138,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.4,
+-10.3,
+30.7
+],
+"radius": 32.4
+},
+"ARGDreImpBookLowMiddle": {
+"triangles": 232,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.8,
+-10.3,
+30.7
+],
+"radius": 39.0
+},
+"ARGDreImpBookLowNarrow": {
+"triangles": 342,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.3,
+30.7
+],
+"radius": 38.5
+},
+"ARGDreImpBookLowWide": {
+"triangles": 388,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.3,
+30.7
+],
+"radius": 53.0
+},
+"ARGDreImpBookTallEnd": {
+"triangles": 183,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.4,
+-10.3,
+69.9
+],
+"radius": 70.7
+},
+"ARGDreImpBookTallMiddle": {
+"triangles": 325,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+-0.8,
+-10.3,
+69.9
+],
+"radius": 73.9
+},
+"ARGDreImpBookTallNarrow": {
+"triangles": 480,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.3,
+69.9
+],
+"radius": 73.7
+},
+"ARGDreImpBookTallWide": {
+"triangles": 526,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-10.3,
+69.9
+],
+"radius": 82.2
+},
+"ARGDreImpRopeRail": {
+"triangles": 1916,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.5,
+-4.2,
+30.0
+],
+"radius": 36.8
+},
+"ARGDreImpWallShelf": {
+"triangles": 180,
+"sheets": [
+"ArgDreOak"
+],
+"middle": [
+0.0,
+-8.0,
+10.4
+],
+"radius": 27.2
+},
+"ARGDrePooBookLowEnd": {
+"triangles": 203,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.0,
+-10.1,
+30.1
+],
+"radius": 31.8
+},
+"ARGDrePooBookLowMiddle": {
+"triangles": 422,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-1.1,
+-10.1,
+30.7
+],
+"radius": 39.1
+},
+"ARGDrePooBookLowNarrow": {
+"triangles": 597,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.0,
+-10.1,
+30.7
+],
+"radius": 38.7
+},
+"ARGDrePooBookLowWide": {
+"triangles": 580,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.2,
+-10.0,
+30.7
+],
+"radius": 53.4
+},
+"ARGDrePooBookTallEnd": {
+"triangles": 314,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.2,
+-10.0,
+69.3
+],
+"radius": 70.0
+},
+"ARGDrePooBookTallMiddle": {
+"triangles": 625,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-1.1,
+-10.1,
+69.3
+],
+"radius": 73.4
+},
+"ARGDrePooBookTallNarrow": {
+"triangles": 894,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.1,
+-9.9,
+69.3
+],
+"radius": 73.3
+},
+"ARGDrePooBookTallWide": {
+"triangles": 928,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.2,
+-9.9,
+69.3
+],
+"radius": 82.0
+},
+"ARGDrePooRopeRail": {
+"triangles": 1594,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+0.3,
+-4.2,
+29.8
+],
+"radius": 36.5
+},
+"ARGDrePooWallShelf": {
+"triangles": 320,
+"sheets": [
+"ArgDreDrift"
+],
+"middle": [
+-0.1,
+-8.0,
+10.0
+],
+"radius": 26.8
+}
+}
