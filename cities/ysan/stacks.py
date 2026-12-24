@@ -1,7 +1,7 @@
-"""The stone waiting for a ship: square piles, each of one size of block, every pile its own height.
+"""The stone waiting for its place in the giant: square piles, each of one size of block, every pile its own height.
 
 A pile is a shell of blocks round a dark core. Two courses, then hewn bearers right through it, so a sling can be passed
-under the next lift: their ends stand out of every face and mark the piles from far off. The top course is never full.
+under the next lift: their ends stand out of every face and mark the piles from far off. The top course is never full. The five sizes are the sizes in the giant's courses.
 Tried first for the blocks: Skyrim's stone blocks and Tsonac's yard stones, all single loose ones with no pile among them.
 """
 import math
@@ -12,12 +12,11 @@ from stock import CARVE, RUBBLE, SLAB, TRIM, WOOD, beam, block, craft, mesh, ran
 
 # name: blocks a side, one block's length, its height, courses, how much of the last course is gone, a stair or not
 PILES = dict(
-    Great=dict(n=4, a=1.72, h=1.22, courses=8, gone=.45),      # 10.6 m
-    Tall=dict(n=5, a=1.38, h=.98, courses=12, gone=.35),       # 12.9 m
-    Middle=dict(n=5, a=1.38, h=.98, courses=7, gone=.55),      # 7.4 m
-    Small=dict(n=6, a=1.14, h=.74, courses=11, gone=.5),       # 8.8 m
-    Low=dict(n=5, a=1.38, h=.98, courses=5, gone=.6),          # 5.3 m
-    Tally=dict(n=6, a=1.14, h=.74, courses=8, gone=0, stair=True))
+    Great=dict(n=4, a=1.72, h=1.22, courses=6, gone=.45),
+    Middle=dict(n=5, a=1.38, h=.98, courses=6, gone=.55),
+    Small=dict(n=6, a=1.14, h=.74, courses=9, gone=.5),
+    Low=dict(n=5, a=1.38, h=.98, courses=3, gone=.6),
+    Stair=dict(n=6, a=1.14, h=.74, courses=7, gone=0, stair=True))
 GAP, BEARER, DEEP = .035, .11, .35
 MARKS = [(.525, .80, .19, .17), (.735, .80, .19, .17), (.565, .32, .16, .20)]       # rings, a fret and a sun: cells of the carving sheet, from its top
 
@@ -58,7 +57,7 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 c = tone(R)*(.80 if k == 0 else 1.)
                 block(M, lo, hi, R, c, show=show)
                 top[i, j] = z+h
-                if not last and R.random() < (.07 if k in (1, 2) else .02):       # the tally: a mark in paint on a block's face
+                if not last and R.random() < (.07 if k in (1, 2) else .02):       # a mark in paint on a block's face, for where it goes
                     side = R.choice([s for s in show if s in "nsew"] or ["-"])
                     if side != "-":
                         mark(M, lo, hi, side, R)
@@ -98,7 +97,7 @@ def mark(M, lo, hi, side, R):
 
 
 def flight(M, w, top, R):
-    """The tallyman's stair: long half blocks up two sides, a landing at the corner, onto the top of the pile."""
+    """The masons' stair: long half blocks up two sides, a landing at the corner, onto the top of the pile."""
     wide, rise, run = 1.25, .32, .56
     half = top/2
     n = round(half/rise)

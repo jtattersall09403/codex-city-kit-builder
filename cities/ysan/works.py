@@ -5,11 +5,12 @@ import math
 
 import numpy as np
 
-from stock import FIBRE, PAVE, ROPE, RUBBLE, SLAB, STONE, WET, WOOD, beam, block, craft, mesh, rand, spin, tone
+from stock import SEA, FIBRE, PAVE, ROPE, RUBBLE, SLAB, STONE, WET, WOOD, beam, block, craft, mesh, rand, spin, tone
 
 DECK, HALF, BATTER, BED = 1.25, 2.5, .10, -5.4       # over the water; half its width; the sides' lean; the foot of the stone
 HOLLOW = (6.6, 8.3, .12, 1.02, 1.25)                  # the hollow in the root's south side: x0, x1, floor, head, depth
-FIRES = dict(Kiln=[dict(kind="coals", at=(0, -3.05, .62), width=.95, light=True, light_at=(0, -3.75, 1.15), fixture="kiln"),
+FIRES = dict(HeadHall=[dict(kind="lantern", at=(0, -2.2, 1.0+3.47-.59), light=True, fixture="lantern")],
+             Kiln=[dict(kind="coals", at=(0, -3.05, .62), width=.95, light=True, light_at=(0, -3.75, 1.15), fixture="kiln"),
                    dict(kind="smoke", at=(0, 0, 6.1), light=False, why="smoke from the kiln's head", fixture="built in")],
              JettyEnd=[dict(kind="lantern", at=(7.57, -2.05, 1.25+2.57-.59), light=True, fixture="lantern")],
              Hearth=[dict(kind="cook", at=(0, 0, .07), width=.95, light=True, light_at=(0, 0, .9), fixture="ARGYsaHearth")],
@@ -145,7 +146,7 @@ def steps():
     M.hull([(x, y, z) for x, z in ((1.42, DECK-.02), (xe, DECK-n*rise), (xe, BED), (1.42, BED)) for y in (y0, -HALF)])
     wet(M)
     bollard(M, R, .35, 1.95)
-    bollard(M, R, 8.9, -1.95)
+    bollard(M, R, 8.9, 1.95)       # and one on the north
     return M
 
 
@@ -158,13 +159,13 @@ def hoist():
     deck(M, 0, 10)
     body(M, 0, 10)
     wet(M)
-    head = np.array([5., 3.75, DECK+7.6])
+    head = np.array([5., 3.75, DECK+10.6])       # the tallest timber at Ysan
     for s in (-1, 1):
         foot = np.array([5.+s*1.9, 1.35, DECK])
         block(M, (foot[0]-.36, .99, DECK-.04), (foot[0]+.36, 1.71, DECK+.16), R, tone(R, .74))
         end = head+(head-foot)*.055+np.array([-s*.12, 0, 0])
-        craft.member(M, foot+(0, 0, .12), end, .30, .30, WOOD, "b1", col=.88, seed=s+3, taper=.72)
-        M.hull([foot+(dx, dy, .1) for dx in (-.15, .15) for dy in (-.15, .15)]+[head+(dx, dy, 0) for dx in (-.12, .12) for dy in (-.12, .12)])
+        craft.member(M, foot+(0, 0, .12), end, .36, .36, WOOD, "b1", col=.88, seed=s+3, taper=.72)
+        M.hull([foot+(dx, dy, .1) for dx in (-.18, .18) for dy in (-.18, .18)]+[head+(dx, dy, 0) for dx in (-.12, .12) for dy in (-.12, .12)])
     craft.lashing(M, head-(0, .06, .1), head-(5, 1.35, DECK), .58, .34, 7, .030, ROPE)
     beam(M, (5-1.28, 2.10, DECK+2.55), (5+1.28, 2.10, DECK+2.55), .14, .16, R)
     anchor = np.array([5., -1.9, DECK+.18])       # the back stay, made fast to a ring stone on the far side
@@ -188,23 +189,142 @@ def hoist():
     for dz in (0, .045, .09):       # the fall's tail, coiled on the deck
         a = np.linspace(0, math.tau, 13)
         craft.rope(M, [np.array([2.6+(.34-dz)*math.cos(t), .9+(.34-dz)*math.sin(t), DECK+.03+dz]) for t in a], .024, ROPE, sides=4, tail=False)
-    bollard(M, R, .8, 1.95)
-    bollard(M, R, 9.1, 1.95)
+    bollard(M, R, .8, -1.95)       # a berth on the south side
+    bollard(M, R, 9.1, -1.95)
+    return M
+
+
+ARCH = dict(x=3.6, w=1.9, floor=-1.05, spring=.05, crown=.78, deep=1.75, door=(1.2, 1.72))       # the last arch, in the north side of the outer end
+
+
+def arch(M, R):
+    """The old temple's arch, part of the causeway before anybody mended it: darker than all round it, water to the waist inside, a slab at its back."""
+    x, w, f, sp, cr, deep = (ARCH[k] for k in ("x", "w", "floor", "spring", "crown", "deep"))
+    y0, y1 = HALF+BATTER*(DECK-.42-f)+.10, HALF-deep
+    old = lambda: np.array([.86, .84, .78])*R.uniform(.62, .82)
+    n = 9
+    P = lambda t, r: np.array([x-(w/2+r)*math.cos(t), 0, sp+(cr-sp+r)*math.sin(t)])
+    yo = HALF+.16
+    T = np.linspace(0, math.pi, n+1)
+    for i in range(n):       # the ring, stone by stone
+        a, b = T[i]+.012, T[i+1]-.012
+        q = [P(a, 0), P(b, 0), P(b, .36), P(a, .36)]
+        c = old()
+        out = np.array([0, yo+R.uniform(-.02, .03), 0])
+        F = [v+out for v in q]
+        mid = sum(F)/4
+        F2 = [mid+(v-mid)*.95 for v in F]
+        M.quad(SEA, *F2[::-1], [((v[0]+i*.37)/4, v[2]/4) for v in F2[::-1]], c)
+        for j in range(4):
+            k = (j+1) % 4
+            r = [F2[j], F2[k], F[k]-(0, .05, 0), F[j]-(0, .05, 0)]
+            g = r if np.cross(r[1]-r[0], r[2]-r[0]) @ (sum(r)/4-mid+(0, .02, 0)) > 0 else r[::-1]
+            M.quad(SEA, *g, None, c*.8)
+        a, b = T[i], T[i+1]       # the top outside of the ring, back to the wall, and the vault behind it
+        A, B = P(a, .36), P(b, .36)
+        M.quad(SEA, B+(0, yo-.05, 0), A+(0, yo-.05, 0), A+(0, HALF-.3, 0), B+(0, HALF-.3, 0), None, c*.9)
+        A, B = P(a, 0), P(b, 0)
+        M.quad(SEA, A+(0, yo-.04, 0), B+(0, yo-.04, 0), B+(0, y1, 0), A+(0, y1, 0), None, [.5, .5, .24, .24])
+    for s in (-1, 1):
+        xx = x+s*w/2
+        z = f
+        while z < sp-.05:       # its jambs, under the water
+            h = min(R.uniform(.34, .5), sp-z)
+            lo, hi = sorted((xx, xx+s*.40))
+            block(M, (lo, y0-.62, z), (hi, y0+R.uniform(-.03, .02), z+h), R, old(), show="new", mat=SEA)
+            z += h
+        q = [(xx, y0-.4, f), (xx, y1, f), (xx, y1, sp), (xx, y0-.4, sp)]
+        M.quad(SEA, *(q[::-1] if s > 0 else q)[::-1], None, .42)
+    # the wall over the ring, up to the deck, in the same old stone
+    zt = DECK-.42
+    for s in (-1, 1):
+        L = [(x+s*(w/2+.36), HALF, sp)]+[tuple(P(t, .30)+(0, HALF, 0)) for t in (T[:5] if s < 0 else T[::-1][:5])]+[(x, HALF, zt), (x+s*(w/2+.36), HALF, zt)]
+        M.poly(SEA, L if s < 0 else L[::-1], None, .55)
+    z = x-w/2-.36
+    while z < x+w/2+.35:
+        L = min(R.uniform(.8, 1.2), x+w/2+.36-z)
+        L = L if x+w/2+.36-z-L > .4 else x+w/2+.36-z
+        block(M, (z+.01, HALF-.62, zt), (z+L-.01, HALF+.10, DECK+R.uniform(-.02, .015)), R, old()*1.1, show="nsewt", mat=SEA)
+        z += L
+    M.quad(SEA, (x+w/2, y0, f), (x-w/2, y0, f), (x-w/2, y1, f), (x+w/2, y1, f), None, .5)       # its floor
+    d, h = ARCH["door"]       # the frame at the back: two jambs, a lintel with a worn face, a sill
+    M.quad(SEA, (x+w/2, y1, f), (x-w/2, y1, f), (x-w/2, y1, cr), (x+w/2, y1, cr), None, .28)
+    for s in (-1, 1):
+        lo, hi = sorted((x+s*d/2, x+s*w/2))
+        block(M, (lo, y1-.05, f), (hi, y1+.20, f+h), R, old()*.72, show="new", mat=SEA)
+    block(M, (x-w/2, y1-.05, f+h), (x+w/2, y1+.24, cr+.05), R, old()*.72, show="nb", mat=SEA)
+
+
+def slab():
+    """The door in the last arch: one dark slab with a lizard's face worn nearly away. Its hinge edge is at x = 0, its face towards +y, its foot at z = 0."""
+    M, R = mesh.Mesh(), rand("ysan slab")
+    d, h = ARCH["door"]
+    c = np.array([.80, .78, .72])
+    block(M, (0, -.14, 0), (d, 0, h), R, c, show="nsewtb", mat=SEA, wear=.03)
+    face(M, (d/2, .004, h*.60), .46, c)
+    for z in (.32, 1.44):       # stone knuckles on the hinge side
+        M.lathe(SEA, (.035, .015, z-.11), [(.045, 0), (.055, .03), (.055, .19), (.045, .22)], n=7, col=.7, wraps=1, vscale=1.)
+    M.solid((d/2, -.07, h/2), (d, .14, h))
+    return M
+
+
+def face(M, at, r, c):
+    """A worn lizard's face in low relief on a wall that looks +y: brow, two ringed eyes, a long snout with its nostrils."""
+    x, y, z = at
+    def lump(cx, cz, w, h, out, col=1.):
+        F = [(cx-w/2, cz-h/2), (cx+w/2, cz-h/2), (cx+w/2, cz+h/2), (cx-w/2, cz+h/2)]
+        k = min(w, h)*.32
+        I = [(a+(k if a < cx else -k), b+(k if b < cz else -k)) for a, b in F]
+        q = lambda p, o: (x+p[0]*r, y+o, z+p[1]*r)
+        M.quad(SEA, *[q(p, out) for p in I[::-1]], None, c*col)
+        for i in range(4):
+            j = (i+1) % 4
+            M.quad(SEA, q(F[j], 0), q(F[i], 0), q(I[i], out), q(I[j], out), None, c*col*.8)
+    lump(0, .52, 1.5, .34, .035)
+    lump(0, -.12, .56, 1.15, .06)
+    lump(0, -.66, .74, .34, .075)
+    for s in (-1, 1):
+        lump(s*.52, .16, .44, .44, .05)
+        lump(s*.52, .16, .20, .20, .062, .45)
+        lump(s*.16, -.66, .12, .12, .082, .4)
+        lump(s*.66, -.36, .30, .5, .025, .9)
+
+
+def lid():
+    """The lid of the shaft in the giant's seat: a square slab with four worn hand holds, middle at 0, its top at z = .16."""
+    M, R = mesh.Mesh(), rand("ysan lid")
+    c = np.array([.82, .80, .74])
+    block(M, (-.63, -.63, -.02), (.63, .63, .16), R, c, show="nsewt", mat=SEA, wear=.03)
+    for i in range(4):
+        a = i*math.pi/2
+        t, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        p = lambda u, v, o: (*(n*v+t*u), .164+o)
+        M.quad(SEA, p(-.2, .36, 0), p(.2, .36, 0), p(.16, .47, .035), p(-.16, .47, .035), None, c*.9)
+        M.quad(SEA, p(.2, .36, -.0), p(-.2, .36, -.0), p(-.18, .30, 0), p(.18, .30, 0), None, c*.35)
+    M.solid((0, 0, .07), (1.26, 1.26, .18))
     return M
 
 
 def end():
     """x 0 to 8. The outer end: a bench stone, the rail of knotted cords for sailors lost at sea."""
     M, R = mesh.Mesh(), rand("ysan end")
-    for s in (-1, 1):
-        side(M, R, 0, 8, s)
-        coping(M, R, 0, 8-.7, s)
+    a, b = ARCH["x"]-ARCH["w"]/2-.36, ARCH["x"]+ARCH["w"]/2+.36
+    side(M, R, 0, 8, -1)
+    side(M, R, 0, 8, 1, [(a, b, ARCH["floor"], DECK-.42)])
+    coping(M, R, 0, 8-.7, -1)
+    coping(M, R, 0, 8-.7, 1, [(a, b)])
     deck(M, 0, 7.4)
+    arch(M, R)
     for i in range(4):
         y0 = -HALF-.07+i*(2*HALF+.14)/4
         block(M, (7.3, y0+.012, DECK-.42), (8.07, y0+(2*HALF+.14)/4-.012, DECK+.01), R, tone(R, .80), show="nsewt")
     close(M, 8, 1)
-    body(M, 0, 8)
+    y1, y2 = HALF-ARCH["deep"], HALF
+    body(M, 0, 8, -HALF, y1)
+    body(M, 0, a+.36, y1, y2)
+    body(M, b-.36, 8, y1, y2)
+    M.solid(((a+b)/2, (y1+y2)/2+.1, (ARCH["floor"]+BED)/2), (b-a, y2-y1+.2, ARCH["floor"]-BED))
+    M.solid(((a+b)/2, (y1+y2)/2, (DECK+ARCH["crown"])/2+.06), (b-a, y2-y1, DECK-ARCH["crown"]-.12))
     wet(M)
     # the rail stands along the south edge
     x0, x1, y = 2.6, 6.0, -2.12
@@ -226,10 +346,10 @@ def end():
         x += R.uniform(.17, .30)
         if any(abs(x-p) < .13 for p in (x0, (x0+x1)/2, x1)):
             x += .2
-    block(M, (3.4, 1.55, DECK-.02), (5.2, 2.15, DECK+.44), R, tone(R, .82))       # the bench
-    M.solid((4.3, 1.85, DECK+.21), (1.8, .6, .46))
-    bollard(M, R, 1.0, 1.95)
-    bollard(M, R, 6.3, 1.95)
+    block(M, (.95, 1.55, DECK-.02), (2.75, 2.15, DECK+.44), R, tone(R, .82))       # the bench
+    M.solid((1.85, 1.85, DECK+.21), (1.8, .6, .46))
+    bollard(M, R, .35, 1.95)
+    bollard(M, R, 5.2, 1.95)
     # the light at the end, for a boat coming in after dark
     x, y = 6.95, -2.05
     beam(M, (x, y, DECK-.05), (x, y, DECK+2.75), .16, .16, R)
@@ -435,4 +555,4 @@ def odd(name, rows):
 def pieces():
     return dict(Hearth=hearth(), Banker=banker(), OddA=odd("odd a", [(0, 0, -.12, 1.36, .96, .96, .1), (1.42, .25, -.2, 1.36, .96, .96, -.35), (.55, .1, .84, 1.12, .72, .72, .3)]),
                 OddB=odd("odd b", [(0, 0, -.1, 1.12, .72, .72, 0), (.2, 1.05, -.22, 1.12, .74, .72, .5)]),
-                JettyRoot=root(), JettySteps=steps(), JettyHoist=hoist(), JettyEnd=end(), Kiln=kiln(), Shed=shed(), Platform=platform(), Lime=sacks())
+                JettyRoot=root(), JettySteps=steps(), JettyHoist=hoist(), JettyEnd=end(), Kiln=kiln(), Shed=shed(), Platform=platform(), Lime=sacks(), ArchDoor=slab(), SeatLid=lid())

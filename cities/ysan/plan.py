@@ -2,14 +2,18 @@
 
     python cities/ysan/plan.py        # draft/refs.jsonl, fires.json and the rest; reads draft/heights.json
 
-The town of stone fills the root of the spit: four lanes between ten piles, no two neighbours of a height, the highest
-over the middle. People live in the gaps. The spit is left open for the kiln, the shed and the walk to the jetty, which
-runs dead straight out to the east for 38 m.
+Two masses with a wide gap between them: the giant on the root of the spit, its head on the spit's end. The kiln, the shed and the
+cook fire stand in the gap. The stone waits in low piles along the two shores, in lanes. The jetty runs dead straight out to the
+east for 38 m, and nothing stands on that side of it.
 """
 import hashlib
 import json
 import math
 from pathlib import Path
+
+import giant
+from giant import PALM
+from works import ARCH, HALF
 
 HERE = Path(__file__).resolve().parent
 ANCHOR = (224378.9, 134717.4)
@@ -17,39 +21,52 @@ U = 70.
 H = math.pi/2
 JY = 4.3                       # the jetty's middle line
 JX = -4.5                      # its shore end
+GIANT = (-57., 12.5, math.radians(-172), 1.72)       # it looks south over the water: its side is what the road and the jetty see
+HEAD = (-10.5, 11.3, math.radians(-98), .35)         # its chin on the shore beside the jetty's root, its eye on the sea
+
+
+def at(frame, x, y, z=0.):
+    """From the giant's or the head's own metres to the place's."""
+    c, s = math.cos(frame[2]), math.sin(frame[2])
+    return frame[0]+c*x-s*y, frame[1]+s*x+c*y, frame[3]+z
+
+
+_lid, _bench, _next = at(GIANT, *giant.LID), at(GIANT, 12.6, 5.4), at(GIANT, 14.4, -.6)
 # piece, x, y, turn (from above, against the clock), z (None: the lowest ground under it), what it is
 SITE = [
-    ("PileSmall", -62.5, 20.5, 0, None, "north row, west pile"),
-    ("PileGreat", -52.0, 21.5, H, None, "north row, middle pile, the trader's back wall"),
-    ("PileMiddle", -63.0, 9.5, H, None, "the pile at the road's north side"),
-    ("PileTall", -40.5, 14.0, 0, None, "the highest pile, over the way to the jetty"),
-    ("PileLow", -65.0, -17.5, 0, None, "the pile at the road's south side"),
-    ("PileMiddle", -50.0, -17.5, 2*H, None, "south row, middle pile"),
-    ("PileTally", -40.0, -14.5, H, None, "the tally pile with its stair"),
-    ("PileGreat", -61.0, -28.5, 0, None, "far south row, west pile"),
-    ("PileSmall", -46.0, -31.0, 2*H, None, "far south row, east pile"),
-    ("Timbers", -62.4, 1.2, 0, None, "hewn timber for Thorn"),
-    ("Lintel", -33.2, .4, .12, None, "the finished lintel on its sledge"),
-    ("Hearth", -46.2, 6.2, 0, None, "the landing's cook fire"),
-    ("Banker", -53.6, 2.4, .25, None, "the mason's bench"),
-    ("OddA", -48.6, -.2, .3, None, "blocks set down at the street's side"),
-    ("OddA", -43.6, -22.6, 1.9, None, "blocks set down behind the tally pile"),
-    ("OddB", -34.9, 8.6, .5, None, "blocks set down by the highest pile"),
-    ("OddB", -57.0, 15.6, 1.2, None, "blocks set down in the north lane"),
-    ("OddB", -66.0, -5.9, .2, None, "blocks set down where the road comes in"),
-    ("OddB", -7.6, 1.0, .1, None, "blocks set down at the jetty's root"),
-    ("Kiln", -29.5, 13.6, 0, None, "the lime kiln"),
-    ("Lime", -26.0, 9.6, .4, None, "baskets of lime by the draw mouth"),
-    ("Shed", -21.0, 13.0, 0, None, "the loading shed"),
-    ("Platform", -51.8, 11.2, 0, None, "the trader's platform"),
-    ("Platform", -57.6, -17.3, 2*H, None, "the broker's platform"),
-    ("Platform", -53.7, -29.0, 2*H, None, "the burners' platform"),
-    ("Platform", -11.6, 9.3, 0, None, "the divers' platform"),
+    *[(k, *GIANT[:2], GIANT[2], GIANT[3], w) for k, w in (("GiantTrunk", "the giant, its trunk, neck and stump"), ("GiantLegs", "the giant, its legs, its lap and the stairs"), ("GiantArm", "the giant, its arm and hand"), ("GiantTail", "the giant, its tail"))],
+    ("SeatLid", _lid[0], _lid[1], GIANT[2], _lid[2], "the lid of the shaft at the giant's seat"),
+    *[(k, *HEAD[:2], HEAD[2], HEAD[3], w) for k, w in (("Head", "the giant's head"), ("HeadHall", "the hall in the giant's head"), ("Tongue", "the giant's tongue, the way up into its mouth"))],
+    ("Scaffold", *at(GIANT, 0, 0)[:2], GIANT[2], GIANT[3], "the scaffold and the ramp at the unfinished arm"),
+    ("PileGreat", -58.5, 31.0, H, None, "north shore, west pile"),
+    ("PileLow", -40.4, 21.6, 0, None, "north shore, east pile"),
+    ("PileStair", -45.5, -23.0, H, None, "south shore, the pile with the stair"),
+    ("PileMiddle", -57.0, -25.5, 2*H, None, "south shore, middle pile"),
+    ("PileSmall", -46.6, -36.2, 0, None, "south shore, the pile at the point"),
+    ("PileLow", -66.5, -35.0, 0, None, "south shore, west pile"),
+    ("Timbers", -76.5, 3.0, 1.2, None, "hewn timber for the scaffold"),
+    ("Lintel", -33.5, -1.2, .4, None, "a finished lintel on its sledge"),
+    ("Hearth", -28.0, 3.2, 0, None, "the landing's cook fire"),
+    ("Banker", _bench[0], _bench[1], .25, None, "the mason's bench"),
+    ("OddA", _next[0], _next[1], 1.2, None, "the next stones for the arm"),
+    ("OddA", -39.5, -13.6, 1.9, None, "blocks set down by the water"),
+    ("OddB", -46.0, 17.4, .5, None, "blocks set down behind the hand"),
+    ("OddB", -64.5, -15.6, .2, None, "blocks set down where the road comes in"),
+    ("OddB", -22.0, .2, .1, None, "blocks set down on the way to the jetty"),
+    ("Kiln", -24.4, 15.0, 0, None, "the lime kiln"),
+    ("Lime", -20.6, 11.9, .4, None, "baskets of lime by the draw mouth"),
+    ("Shed", -32.6, 17.6, 0, None, "the loading shed"),
+    ("Platform", -66.6, -25.0, 2*H, None, "the buyer's platform"),
+    ("Platform", -48.8, 27.4, 0, None, "the lime-burner's platform"),
     ("JettyRoot", JX, JY, 0, 0., "jetty, its shore end"),
     ("JettySteps", JX+10, JY, 0, 0., "jetty, the water steps"),
     ("JettyHoist", JX+20, JY, 0, 0., "jetty, the shear legs"),
     ("JettyEnd", JX+30, JY, 0, 0., "jetty, its outer end"),
+    ("ArchDoor", JX+30+ARCH["x"]-ARCH["door"][0]/2, JY+HALF-ARCH["deep"]+.13, 0, ARCH["floor"], "the slab in the last arch"),
 ]
+# where each held tent stands: x, y, the turn of its open front (which looks along -y at 0), the floor under it, its scale
+TENTS = dict(Trader=(*at(GIANT, PALM[0]+.2, PALM[1]-.1)[:2], GIANT[2]+math.pi, GIANT[3]+.70, 1.25), Mason=(*at(GIANT, .45, 4.4)[:2], GIANT[2]+math.pi, GIANT[3]+giant.LAP, 1.1),
+             Buyer=(-66.6, -25.0, math.pi, None, 1.25), Burner=(-48.8, 27.4, 0., None, 1.25))
 FOOT = dict(Pile=3.45, Timbers=(3.3, 1.8), Lintel=(1.7, .7), Kiln=2.4, Lime=.6, Hearth=(1.1, .6), Banker=.7, OddA=.9, OddB=.7, Shed=(2.7, 1.9), Platform=(3.2, 3.2))
 SECTION = "Ysan"
 
@@ -81,12 +98,19 @@ def seated():
     return out
 
 
+def tents():
+    """Each tent's x, y, turn, floor and scale; one on a platform takes its platform's height."""
+    on = {(round(x, 1), round(y, 1)): z+.42 for k, x, y, _a, z, *_ in seated() if k == "Platform"}
+    return {n: (x, y, a, on[round(x, 1), round(y, 1)] if z is None else z, s) for n, (x, y, a, z, s) in TENTS.items()}
+
+
 def world(x, y, z):
     return [round(ANCHOR[0]+U*x, 1), round(ANCHOR[1]+U*y, 1), round(U*z, 1)]
 
 
 def main():
     from works import FIRES
+    from doors import DOORS
     d = HERE/"draft"
     rows, fires = [], []
     for key, x, y, a, z, what, _ in seated():
@@ -103,7 +127,8 @@ def main():
         raise SystemExit("two pieces share one description")
     (d/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
     (d/"fires.json").write_text(json.dumps(fires, indent=1)+"\n")
-    for name in ("reservations", "interactions", "lights", "plants", "occlusion"):
+    (d/"interactions.json").write_text(json.dumps(DOORS(world), indent=1)+"\n")
+    for name in ("reservations", "lights", "plants", "occlusion"):
         (d/f"{name}.json").write_text("[]\n")
     print(len(rows), "pieces,", len(fires), "fires")
 

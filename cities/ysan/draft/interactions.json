@@ -1,1 +1,54 @@
-[]
+[
+ {
+  "id": "ysan/last-arch",
+  "slot": "DrownedHall",
+  "building": "ysan/jetty",
+  "kind": "entry",
+  "key": "ARGYsaArchDoor",
+  "pos": [
+   226373.9,
+   135080.0,
+   -73.5
+  ],
+  "turn": 0.0,
+  "middle": [
+   226415.9,
+   135080.0,
+   -73.5
+  ],
+  "arrival": [
+   226415.9,
+   135164.0,
+   -73.5
+  ],
+  "facing": 1.5708,
+  "what": "the slab in the last arch, waist deep",
+  "partner": "ysan/hall/slab"
+ },
+ {
+  "id": "ysan/seat-lid",
+  "slot": "DrownedHall",
+  "building": "ysan/giant",
+  "kind": "trap",
+  "key": "ARGYsaSeatLid",
+  "pos": [
+   220610.1,
+   136231.4,
+   144.2
+  ],
+  "turn": 3.001966,
+  "middle": [
+   220610.1,
+   136231.4,
+   144.2
+  ],
+  "arrival": [
+   220591.6,
+   136363.1,
+   120.4
+  ],
+  "opens": "from below only",
+  "what": "the lid of the shaft at the giant's seat",
+  "partner": "ysan/hall/shaft"
+ }
+]
