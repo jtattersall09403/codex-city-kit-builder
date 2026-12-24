@@ -123,7 +123,7 @@ One reader with no brief looked at fifteen street pictures of the city. It reads
 
 The lead measured 1.78 million triangles there after the cut, on `916f0bd`; the limit is 1.6. In my export the whole city went from 4.01 to 3.61 million. Only the lead's own count can say what that is after the cut.
 
-- **Wall turrets:** 7,959 to 6,581 each. Tiles, ridges and corner stones fourteen metres up are cut simpler.
+- **Wall turrets:** 7,959 to 6,717 each. Tiles and ridges fourteen metres up are cut simpler.
 - **Reed huts:** 10,144 to about 8,400. The cords on the roof have three sides.
 - **Reed cabin:** 24,016 to about 9,700. Each bunch of reeds is one five-sided sheaf with a pointed end.
 - **Overgrown footway:** 20,485 to about 12,500. The moss between the stones has fewer strips.
@@ -137,3 +137,11 @@ The lead measured 1.78 million triangles there after the cut, on `916f0bd`; the 
 - The iron scroll of the wall lamp showed corners with fewer sides. It has its sides back.
 
 **Checks:** the walked checks find nothing over 4,346 things. The full tests: 1,465 pass, and the four that fail are the four that fail on `main`. No door leaf, casement, hatch or gate model changed.
+
+**The one sitting:** a reader compared eleven views before and after, without being told which was which. Cured, because they were plainly worse: the corner stones of the wall towers had lost their steps, and the collars of the spout pipes had gone soft.
+
+**Left at 90**
+- The loose straw ends of the reed cabin's eave are a little blunter.
+- The end tile of a ridge shows its corners from very close.
+- The brick laid bare on the wall towers has blocky edges.
+- A straight dark line crosses the reed cabin's roof where its two layers meet.

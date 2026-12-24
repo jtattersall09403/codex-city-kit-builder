@@ -65,7 +65,7 @@ def stack(f,x,y,z,sections=5):
         stations=[(0,.1),(.563,.104),(.569,.13),(.642,.13),(.65,.121)]      # a straight barrel in a plain collar
         if i+1<sections:stations.extend([(.666,.12),(.672,.114),(.675,.1)])
         else:stations.append((.68,.12))
-        if getattr(f,'lean',False):stations=[(0,.1),(.565,.103),(.6,.131)]+([(.655,.128)] if i+1<sections else [(.68,.12)])
+        if getattr(f,'lean',False):stations=[(0,.1),(.563,.103),(.569,.131),(.68,.12) if i+1==sections else (.65,.128)]
         elif f.lod:stations=[stations[0],(.565,.13),(.645,.13)]+([(.68,.12)] if i+1==sections else [])
         path.extend((z+i*.68+h,r) for h,r in stations)
     vessel(f,x,y,path,.076)
