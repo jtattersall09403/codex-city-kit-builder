@@ -6,7 +6,7 @@ You are Claude Opus 5.6 at medium effort, in a cloud session on the public repos
 
 We are making a game world on Skyrim Special Edition: the whole of Black Marsh, the marsh country of the Argonians. Its cities are built from kits and their rooms are filled by code, which puts each piece where its row says, by relation to a wall, a window or another piece. In 88 finished rooms the same gaps came back: a piece was missing, or the one we had was too wide for the wall it was meant for. Too many of those rooms read as sparse. You make the pieces that close those gaps, for every place at once.
 
-The player's eye is the judge. A shop has to look as if it has more to sell than it can show. A workshop has to look as if somebody put a tool down a minute ago. A home has to say who lives there.
+The player's eye is the judge. A shop has to look as if it has more to sell than it can show. A workshop has to look as if somebody put a tool down a minute ago. A home has to say who lives there. How full Skyrim's rooms are, by kind, is in `docs/rooms-for-furnishing.md`.
 
 ## The one line that must not be crossed
 
@@ -77,7 +77,7 @@ A chest or box that opens is the game's own container and is not made here: make
 
 The pieces written to `cities/dressing/draft` in the files `docs/light-kit.md` lists, their names beginning `ARGDre`; `pieces.json`, a row for each: its word, make, size, which side is its front, where a person stands to use it, its flat tops and bays with the room over each, what may go in them by `goods` kind, and which rooms want it; and the kit's row in `kits/register.json` (kind `furnishing`, id `dressing`), pushed with the first good piece. Our side measures them into the table that every builder uses, so hand over in batches of ten and do not wait for the whole.
 
-One clean picture of every piece beside a person, and of six rooms and two street corners filled with them, each read by a reader who is told nothing, and what it finds basic or broken is cured: `python tools/handover.py check dressing` passes. A hand-over without them is sent back.
+One clean picture of every piece beside a person, and of six rooms and two street corners filled with them, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured: `python tools/handover.py check dressing` passes. You wait for nobody's verdict: hand over and take your next item.
 
 Rocks and cliffs are another session's work (`docs/briefs/rocks.md`): make none here.
 
