@@ -306,7 +306,7 @@ def tree_minders_hall():
         t('order-table', 'work table', 'table', {'against': 'n', 'in': 'zone:A', 'along': .36}, 'members of the order write here', user=order, serves=need, must=True), seat('order-1', 'order-table', 'front', order), seat('order-2', 'order-table', 'right', order),
         t('order-chest', CHEST, 'container', {'against': 'n', 'in': 'zone:A', 'along': .62}, 'the order\'s own books and dues', owner=order, contents='stock', lock=3, must=True), t('scrolls', 'scroll chest', 'store', {'against': 'n', 'in': 'zone:A', 'along': .22}, 'teachings, lent to nobody'),
         t('clothes', 'lidded basket', 'store', {'against': 's', 'in': 'zone:B', 'along': .3}, 'their clothes', user=me), hung('robes', 'cloak pegs', 's', 'B', .35, 1.55, 'robes of the order'), 
-        hung('banner', 'woven panel', 'n', 'A', .98, 1.5, 'the banner of the Sisei-Xul'), hung('feathers', 'feather hanging', 'w', 'A', .5, 1.75, 'an offering from the first pupil'),
+        hung('banner', 'woven panel', 'n', 'A', .98, 1.5, 'the banner of the Sisei-Xul'), hung('feathers', 'feather hanging', 'n', 'B', .62, 1.7, 'an offering from the first pupil'),
         t('offerings', 'wide basket', 'store', {'at': 'counter-1', 'side': 'right'}, 'what people bring for the tree'),
         goods('spells', 'spell-shelf', 'for sale', me, 'full', 'scrolls, dust and two staves'), goods('counter', 'counter-1', 'for sale', me, 'some', 'a scroll unrolled for a buyer'), goods('writing', 'order-table', 'papers', order, 'full', 'a teaching being copied'),
         goods('dues', 'order-chest', 'papers', order, 'few', 'the roll of members')],

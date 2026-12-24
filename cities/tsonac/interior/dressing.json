@@ -460,7 +460,7 @@
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"against": "e", "in": "zone:A", "along": 0.88}, "why": "the night watcher", "user": "hide workers"}
  ]},
 "TreeMindersHall": {"fits": [
-  {"fit": ["gourds", [1.1, 7, 4], 0.77, 3.463, -0.0, 1.5708], "why": "sap given back to the tree on its days"}
+  {"fit": ["knots", [1.7, 15, 2.05, 1.2], 0.768, 4.663, 0.0, 1.5708], "why": "the years of the tree, a cord for each season, read aloud to pupils"}
  ], "things": [
   {"id": "sap", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "spell-shelf", "to": "right"}, "why": "sap given out on feast days"},
   {"id": "sap-2", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "sap", "to": "right"}, "why": "water the tree was washed with"},
@@ -468,9 +468,9 @@
   {"id": "roots", "piece": "crate", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "till", "to": "left"}, "why": "roots waiting to be ground"},
   {"id": "wait", "piece": "back bench", "role": "seat", "put": {"against": "n", "in": "zone:A", "along": 0}, "why": "whoever waits for a turn at the screen", "user": "visitors"},
   {"id": "mat-minder", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed"},
-  {"id": "pupil-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:B", "along": 0.88, "height": 1.55}, "why": "the pupil's few things"},
+  {"id": "pupil-shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "n", "in": "zone:B", "along": 0.12, "height": 1.55}, "why": "the pupil's few things"},
   {"id": "pupil-shelf-goods", "role": "goods", "put": {"on": "pupil-shelf"}, "goods": "household", "owner": "the pupil", "amount": "some", "why": "a comb, a flute and a borrowed scroll"},
-  {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "n", "in": "zone:B", "along": 0.12, "height": 1.8}, "why": "over the beds"},
+  {"id": "star", "piece": "woven star", "role": "dressing", "put": {"hung": "e", "in": "zone:B", "along": 0.5, "height": 1.8}, "why": "over the beds"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.75}, "why": "offerings are carried on it"},
   {"id": "bark", "piece": "drying elves ear", "role": "dressing", "put": {"over": "counter-1", "where": [0.5, 0.5]}, "why": "bark and leaf drying over the work"},
   {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "order-table", "where": [0.3, 0.3]}, "why": "answers when the door opens"},

@@ -62,11 +62,10 @@ WISHES = dict(
         w('mat-elder', RUG, 'berth-1', 'by the bed'), w('herbs', EAR, 'table seat-1 zone:A', 'for the pot'), w('robe', PEG, 'C B', 'the elder\'s good cloak'),
         w('oil', WJ, 'B C', 'lamp oil, for writing after dark', 'papers', 'scrolls', 'chest'), laid('waiting', 'ledge-2', 'household', 'the household', 'some', 'cups and a game for whoever waits')],
     TreeMindersHall=[
-        fit('gourds', (1.1, 7, 4), 'A', 'sap given back to the tree on its days', high=1),
         fit('knots', (1.7, 15, 2.05, 1.2), 'A', 'the years of the tree, a cord for each season, read aloud to pupils', high=1),
         w('sap', J, 'A', 'sap given out on feast days', 'spell-shelf', 'till'), w('sap-2', WJ, 'A', 'water the tree was washed with', 'sap'), w('dust', LB, 'A', 'dust and dried bark, sold by the pinch', 'spell-shelf'),
         w('roots', CR, 'A', 'roots waiting to be ground', 'order-chest', 'till'), w('wait', 'back bench', 'A', 'whoever waits for a turn at the screen', user='visitors'),
-        w('mat-minder', RUG, 'berth-1', 'by the bed'), w('mat-pupil', RUG, 'berth-2', 'by the bed'), w('robes-2', PEG, 'A', 'visitors\' cloaks'), w('pupil-shelf', SH, 'B', 'the pupil\'s few things', goods=g('household', 'the pupil', 'some', 'a comb, a flute and a borrowed scroll')),
+        w('mat-minder', RUG, 'berth-1', 'by the bed'), w('mat-pupil', RUG, 'berth-2', 'by the bed'), w('pupil-shelf', SH, 'B', 'the pupil\'s few things', goods=g('household', 'the pupil', 'some', 'a comb, a flute and a borrowed scroll')),
         w('cloth', CLOTH, 'A', 'a tree in every colour the dyers had'), w('star', STAR, 'B', 'over the beds'), w('tray', TRAY, 'A', 'offerings are carried on it'),
         w('bark', EAR, 'counter-1 order-table order-chest', 'bark and leaf drying over the work'), w('chimes', CHIME, 'counter-1 till order-table', 'answers when the door opens'), w('food', 'store barrel', 'A B', 'meal for two', owner='Akeeta-Sul', contents='food', lock=0),
         w('own', 'household chest', 'B', 'what a minder may still own', owner='Akeeta-Sul', contents='household', lock=1)],
@@ -246,7 +245,7 @@ HANG = dict(
 FLOOR = {'*': (('stores', 'jars, sacks and baskets'), ('household', 'baskets and folded things'), ('stores', 'sacks and jars')), 'MasonWest': (('tools', 'blocks marked for the next job, and wedges'), ('stores', 'lime, sand and pegs'), ('household', 'baskets')),
          'Xanmeer': (('household', 'gifts of the quarters, on the floor before the wall'), ('stores', 'oil and lamp wick'), ('household', 'baskets of offerings')), 'SmokeHouse': (('stores', 'salt, bark and brine'), ('fuel', 'green wood')), 'QuarryHouse': (('tools', 'picks and wedges'), ('stores', 'sacks and jars')),
          'CartStore': (('tools', 'wheel parts and chain'), ('stores', 'feed')), 'HuntersHouse': (('stores', 'salt and tallow'), ('fuel', 'wood')), 'CookRow': (('kitchen', 'roots, pans and jars'), ('fuel', 'wood'))}
-BARE = {'CarversYard': (('A', 'w', 'its stone shelf and lamp are built into it'),), 'Xanmeer': (('A', 'n', 'windows under the painted band; the stretch between two quarters\' mats is left so that neither claims it'), ('A', 's', 'windows under the painted band; the petitioners wait here and the wall is kept clear for them'), ('F', 's', 'the oldest masonry in the city, and nobody would drive a peg into it'), ('F', 'e', 'the oldest masonry in the city'), ('I', '', 'nobody has touched it, and it should look so'), ('M', '', 'the masons\' cut: raw rock and dust'), ('B', '', 'the sunken floor has steps, not walls'))}
+BARE = {'TreeMindersHall': (('C', 'w', 'the screen of the Hist is this wall, and nothing hangs across the tree'), ('A', 'w', 'the screen of the Hist is this wall')), 'CarversYard': (('A', 'w', 'its stone shelf and lamp are built into it'),), 'Xanmeer': (('A', 'n', 'windows under the painted band; the stretch between two quarters\' mats is left so that neither claims it'), ('A', 's', 'windows under the painted band; the petitioners wait here and the wall is kept clear for them'), ('F', 's', 'the oldest masonry in the city, and nobody would drive a peg into it'), ('F', 'e', 'the oldest masonry in the city'), ('I', '', 'nobody has touched it, and it should look so'), ('M', '', 'the masons\' cut: raw rock and dust'), ('B', '', 'the sunken floor has steps, not walls'))}
 
 
 # ---- the finder
