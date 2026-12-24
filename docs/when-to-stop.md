@@ -18,7 +18,7 @@ over, never polished towards perfect.
    Cure each in the kit or the tool, once, for every place that has it.
 3. **Write the rest down.** Taste, small variety, slivers, one more prop, a mark a little under Skyrim's: a line each
    in your work log under "left at 90". It is not cured now. What reads as basic is never on that list: it is cured, form
-   and material, until nothing is broken and two pictures in three read as good.
+   and material, until no picture is broken, every plainly wrong thing is cured, and what is left is meant so or taste.
 4. **One check** that the cures of point 2 took: your reader sees the new pictures, and only those. Hand over and start
    the next item the same minute.
 5. "Good" does not mean perfect. It means that a player would not take it for unfinished work.
