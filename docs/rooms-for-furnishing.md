@@ -38,6 +38,32 @@ allowed. A run shorter than 0.6 takes only a tool or a sack.
 - Give every way that people walk a clear width of 1.2, stairs and their foot included.
 - Leave each floor level to 0.02 under anything that stands on it.
 
+## How full a room is
+
+Measured on Skyrim's own rooms, by kind, from the cells of Skyrim.esm. Each figure is the middle room of its kind; the
+barest tenth is in brackets. Aim at the middle. A room under the barest tenth on floor or walls goes back to its builder.
+
+| Kind of room | Furniture and containers to 10 m2 of floor | Floor covered | Walls used | Hung things to 10 m of wall | Small things to 10 m2 | Tops with something on them |
+| --- | --- | --- | --- | --- | --- | --- |
+| general store | 2.27 | 20% (16%) | 62% (46%) | 1.14 | 5.41 | 37% |
+| apothecary | 2.58 | 23% (18%) | 60% (45%) | 1.31 | 7.86 | 45% |
+| books and learning | 1.18 | 12% (3%) | 43% (16%) | 1.77 | 3.15 | 20% |
+| smith | 2.36 | 21% (18%) | 64% (44%) | 1.05 | 4.69 | 39% |
+| inn | 2.26 | 25% (14%) | 61% (38%) | 1.22 | 4.07 | 33% |
+| home | 2.81 | 28% (19%) | 73% (55%) | 2.42 | 6.35 | 38% |
+| rich house | 2.04 | 21% (12%) | 54% (44%) | 0.7 | 4.54 | 35% |
+| temple | 1.36 | 16% (9%) | 55% (35%) | 1.22 | 2.14 | 26% |
+| guard room | 2.76 | 23% (17%) | 65% (53%) | 0.81 | 3.2 | 29% |
+| hall | 2.08 | 19% (9%) | 57% (29%) | 0.68 | 2.98 | 29% |
+| store or works | 2.27 | 24% (17%) | 59% (33%) | 1.15 | 2.62 | 27% |
+| bunkhouse | 1.99 | 24% (21%) | 66% (49%) | 0.57 | 3.69 | 35% |
+
+- **The builder answers for floor covered and walls used.** That is main furniture, and it is what our rooms lack: 53 of
+  Gideon's 61 stood under the middle on floor covered. Code adds the small stores, the hangings and the goods afterwards.
+- Reach it with another working part of the same life (a second bench with its work, a store in the corner, a seat by
+  the light), never by repeating one thing and never by blocking a way.
+- The reader of the finished room is given the row of its kind.
+
 ## What belongs to the building, what to the furnishing
 
 Build into the shell: walls, floors, stairs and rails, windows, doors, hearths, ovens and their hoods, chimney
@@ -46,11 +72,8 @@ lights.
 
 Leave to the furnishing: beds, tables, chairs and stools, chests, cupboards, dressers, shelves on brackets, racks,
 barrels, baskets, tools, rugs, hangings, ware, food, clothes, and lights that stand or hang. A room is delivered
-empty of these. Mark where they are used instead. No dyed cloth, mat or wall hanging is part of the shell: what the people
-here can afford decides those.
-
-Whoever builds the room also chooses and relates its main furniture, in `furnish.json`:
-[Furnish a room while you build it](furnish-while-building.md).
+empty of these. Mark where they are used instead. No dyed cloth, mat, rug or hanging is part of the shell: whose colours a
+room wears is settled by who lives there now.
 
 A fixed counter or shelf needs a real flat top of 0.25 or deeper. Goods are laid on its triangles.
 
@@ -99,14 +122,15 @@ that reads `built`, are being written now. Write both fields from the start, bec
 
 ## Lights
 
-Write each fire, lamp and candle fixture as a row of `fires` ([fire](fire-kit.md)), its light with it, and mark its spot by the reserve role `light`. At most six lights reach any one
+Write each fire, lamp and candle fixture as a row of `fires` (`docs/fire-kit.md` in the kit repository), its light
+with it, and mark its spot by the reserve role `light`. At most six lights reach any one
 spot, and at most four of them cast shadows. Leave two of the six for the furnishing: a lantern over the work and a
 candle at the bed. Every part a person uses after dark has a fixed light or a hearth.
 
 ## Plants
 
-Build a pot or a trough with bare earth in it and write its plant as a row of `plants` ([plants](plant-kit.md)).
-The game's own plant goes there at the intake.
+Build a pot or a trough with bare earth in it and write its plant as a row of `plants` (`docs/plant-kit.md` in the kit
+repository). The held plant goes there at the intake.
 
 ## What cost most in the baker's house
 

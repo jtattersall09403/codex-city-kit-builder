@@ -75,7 +75,7 @@ There is a small shrine at the foot of leaf 2: a cut shoot of a Hist bound to a 
 
 ## What a hand-over carries
 
-One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader who is told nothing, and what it finds basic or broken is cured. `python tools/handover.py check highwater` passes. A hand-over without them is sent back.
+One clean picture of every district, outwork, outlying building and room, without stand-in trees, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured. `python tools/handover.py check highwater` passes. You wait for nobody's verdict: hand over and take your next item.
 
 ## What to reuse, and what is truly new
 
