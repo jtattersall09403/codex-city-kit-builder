@@ -287,7 +287,7 @@
 "radius": 82.7
 },
 "ARGYsaHandShop": {
-"triangles": 5945,
+"triangles": 5804,
 "sheets": [
 "TsoIn_timber",
 "YsaCloth",
@@ -302,31 +302,35 @@
 "radius": 563.4
 },
 "ARGYsaHaulGiant": {
-"triangles": 4224,
+"triangles": 5870,
 "sheets": [
-"TsoIn_timber"
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaStone"
 ],
 "middle": [
--914.7,
--1534.7,
--19.8
+-922.6,
+-1529.7,
+-20.9
 ],
-"radius": 1861.2
+"radius": 1900.3
 },
 "ARGYsaHaulShore": {
-"triangles": 3532,
+"triangles": 5281,
 "sheets": [
-"TsoIn_timber"
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaStone"
 ],
 "middle": [
--2041.9,
-289.9,
-44.8
+-2042.7,
+285.0,
+43.1
 ],
-"radius": 2077.4
+"radius": 2092.5
 },
 "ARGYsaHead": {
-"triangles": 22662,
+"triangles": 23576,
 "sheets": [
 "YsaBand",
 "YsaScale",
@@ -334,11 +338,11 @@
 "YsaStone"
 ],
 "middle": [
--1.0,
-13.1,
-310.4
+-0.6,
+-10.7,
+302.3
 ],
-"radius": 728.2,
+"radius": 744.1,
 "big": true
 },
 "ARGYsaHeadBoards": {
@@ -356,7 +360,7 @@
 "radius": 276.7
 },
 "ARGYsaHeadHall": {
-"triangles": 3350,
+"triangles": 3318,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre",
@@ -364,24 +368,24 @@
 "glow"
 ],
 "middle": [
-5.8,
--126.8,
+-2.2,
+-137.6,
 250.5
 ],
-"radius": 394.5
+"radius": 384.4
 },
 "ARGYsaHeadLife": {
-"triangles": 1564,
+"triangles": 1916,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre"
 ],
 "middle": [
 17.5,
-282.7,
-174.3
+278.3,
+166.0
 ],
-"radius": 286.9
+"radius": 292.9
 },
 "ARGYsaHeadSteps": {
 "triangles": 412,

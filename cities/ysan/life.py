@@ -8,6 +8,7 @@ import numpy as np
 import form
 import giant
 import head
+from lite import cover
 from stock import CLOTH, FIBRE, ROPE, STONE, WOOD, beam, block, craft, mesh, rand, spin, tone
 
 MAT = (ROPE.v("mat", .02), ROPE.v("mat", .98))
@@ -26,30 +27,47 @@ def on(f, o, d, far=3.):
     return np.asarray(o, float)+d*T[In.argmax()]
 
 
-def cloth(M, R, A, B, C, D, drop, rows, nu=9, nv=7, torn=.10):
+def cloth(M, R, A, B, C, D, drop, rows, nu=17, torn=.10, hem=0.):
     """A cloth between four ties (A-B one edge, D-C the other), slack in the middle, sewn of strips that run from A to B, each out of another old cloth (rows of the sheet, 0 to 3).
-    The last strip keeps its cut edge. One sheet of triangles, seen and lit from both sides."""
+    Folds run from tie to tie where the weight pulls it, and gather at the ties. The last strip keeps its cut edge; hem: how far a loose edge hangs from it. One sheet of triangles, seen and lit from both sides."""
     A, B, C, D = (np.asarray(p, float) for p in (A, B, C, D))
+    n = 4
+    nv = n*len(rows)+1
     U, V = np.linspace(0, 1, nu), np.linspace(0, 1, nv)
     u, v = np.meshgrid(U, V)
     P = ((1-u)*(1-v))[..., None]*A+(u*(1-v))[..., None]*B+(u*v)[..., None]*C+((1-u)*v)[..., None]*D
-    P[..., 2] -= drop*(4*u*(1-u)*.55+4*v*(1-v)*.45)+.05*np.sin(u*17+v*5)*np.sin(v*math.pi)
+    belly = 16*u*(1-u)*v*(1-v)
+    P[..., 2] -= drop*(4*u*(1-u)*.45+4*v*(1-v)*.30+belly**1.4*.75)
+    edge = np.minimum(np.minimum(u, 1-u), np.minimum(v, 1-v))
+    fold = np.sin(v*nv*1.75+2.1*np.sin(u*3.4))*(.045+.05*(4*u*(1-u)))+.035*np.sin(u*nu*1.35+v*4)*(1-4*np.abs(v-.5)**2)
+    P[..., 2] += fold*np.clip(edge*9+.35, 0, 1)
     mid = P.mean((0, 1))
     pull = (4*u*(1-u))**.8*((v == 0) | (v == 1))+(4*v*(1-v))**.8*((u == 0) | (u == 1))       # each edge is drawn in between its ties
-    P += (mid-P)*(1, 1, 0)*(.10*pull)[..., None]
-    for i in range(1, nu-1):
-        P[-1, i, 2] -= R.uniform(0, torn)
+    P += (mid-P)*(1, 1, 0)*(.13*pull)[..., None]
+    if not hem:
+        for i in range(1, nu-1):
+            P[-1, i, 2] -= R.uniform(0, torn)
     N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
     N *= np.sign(N[..., 2:].sum())/np.linalg.norm(N, axis=2, keepdims=True)
-    W, n = np.linalg.norm(B-A), (nv-1)//len(rows)
+    W = np.linalg.norm(B-A)
+    dent = P[..., 2]-(np.roll(P[..., 2], 1, 0)+np.roll(P[..., 2], -1, 0))/2       # the hollows of the folds hold the dust
+    dent[[0, -1]] = 0
     for k, c in enumerate(rows):       # each strip laps the next by a seam
         j = np.arange(k*n, k*n+n+1)
         last = k == len(rows)-1
-        t = np.linspace(.03, .995 if last else .80, n+1)
+        t = np.linspace(.03, .995 if last and not hem else .80, n+1)
         uv = np.stack(np.broadcast_arrays(U[None]*W/4+R.random(), 1-(c+t[:, None])/4), -1)
-        shade_ = np.interp(np.arange(n+1), [0, .5, n], [.72, 1., 1. if last else .80])[:, None, None]*R.uniform(.88, 1.)*np.ones((n+1, nu, 3))
+        shade_ = np.interp(np.arange(n+1), [0, .5, n], [.72, 1., 1. if last else .80])[:, None, None]*R.uniform(.88, 1.)*np.clip(1+dent[j]*5, .62, 1.12)[..., None]*np.ones(3)
         flip = np.cross(P[j[0], 1]-P[j[0], 0], P[j[1], 0]-P[j[0], 0]) @ N[j[0], 0] < 0
-        M.grid(CLOTH, P[j], uv, shade_, flip=bool(flip))
+        M.grid(CLOTH, P[j], uv, np.minimum(shade_, 1), flip=bool(flip))
+    if hem:       # the loose edge, longer here and shorter there, in soft folds
+        way = form.unit((C-D)*(1, 1, 0))
+        out = np.array([way[1], -way[0], 0])*np.sign(np.array([way[1], -way[0], 0]) @ ((C+D)-(A+B)))
+        H = hem*(.75+.35*np.sin(U*7.3+R.random()*6)+.15*np.sin(U*19))
+        G = np.array([P[-1]+out*(.07*np.sin(U*nu*1.9)*q)[:, None]-np.array([0, 0, 1.])*(H*q)[:, None] for q in (0., .5, 1.)])
+        uv = np.stack(np.broadcast_arrays(U[None]*W/4+R.random(), 1-(rows[-1]+np.array([.55, .78, .995])[:, None])/4), -1)
+        flip = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ out < 0
+        M.grid(CLOTH, G, uv, (.80+.20*np.sin(U*nu*1.9))[None, :, None]*np.array([.75, .95, 1.])[:, None, None]*np.ones((3, nu, 3)), flip=bool(flip))
     return P
 
 
@@ -126,9 +144,9 @@ def handshop():
     thumb = on(f, (x-.9, y+3.2, 3.55), (0, 1, 0), 4.5)
     # over the bed and the wares; and a second one, of other cloth, over whoever stands at the counter
     big = [fing[0]+(.55, .1, -.10), fing[1]+(.60, .15, -.08), tops[0]+(-.18, .0, -.10), tops[1]+(-.18, .0, -.10)]
-    cloth(M, R, *big, .42, (0, 1, 3))
+    cloth(M, R, *big, .55, (0, 1, 3), hem=.42)
     two = [fing[2]+(.60, -.15, -.05), thumb+(-.05, -.55, -.05), tops[0]+(-.1, .12, .0), fing[1]+(.9, .3, -.02)]
-    cloth(M, R, *two, .30, (2, 0), nu=7, nv=5)
+    cloth(M, R, *two, .42, (2, 0), nu=11, hem=.26)
     for a, b in ((fing[0], big[0]), (fing[1], big[1]), (tops[0], big[2]), (tops[1], big[3]), (fing[2], two[0]), (thumb, two[1]), (tops[0], two[2]), (fing[1], two[3])):
         tie(M, a, b)
     for i, z in ((0, 3.75), (2, 3.95), (3, 4.10)):       # the ropes go right round each finger
@@ -165,8 +183,8 @@ def handshop():
     for k in (-1, 1):
         beam(M, (X+k*.12, y-.75, F+.29), (X+k*.12+.02, y+2.62, F+.29), .22, .06, R, col=.95)
     M.solid((X, y+.95, F+.15), (.5, 3.3, .34))
-    T, N = small(200)
-    for i, (v, s) in enumerate(((-.55, .20), (-.22, .17), (.12, .24), (.52, .18), (.86, .20), (1.22, .27), (1.62, .18), (1.98, .23), (2.38, .30))):
+    T, N = small(170)
+    for i, (v, s) in enumerate(((-.55, .20), (.12, .24), (.52, .18), (.86, .20), (1.22, .27), (1.98, .23), (2.38, .30))):
         idol(M, np.array([X+R.uniform(-.06, .05), y+v, F+.32]), spin(-math.pi/2+R.uniform(-.25, .25)), s, T, N, STONE, tone(R, .8, 1.))
     for a, b, n in ((big[1]+(.05, 0, -.05), big[0]+(.05, 0, -.05), 20), (two[0], two[3], 12)):
         beads(M, R, a+(0, 0, -.05), b+(0, 0, -.05), n, .35)
@@ -185,29 +203,17 @@ def headlife():
     ends = [on(lambda P: -head.room(P), (0, y0, z0), (s, 0, 0), 4.) for s in (-1, 1)]
     a, b = (e+(s*.12, 0, 0) for e, s in zip(ends, (-1, 1)))
     craft.turned(M, a, b-a, [(0, .045), (float(np.linalg.norm(b-a)), .040)], WOOD, "b3", sides=6, col=.8)
-    n, x0 = 11, ends[0][0]+.06
-    U = np.linspace(0, 1, n)
-    X = x0+1.15*U
-    Y = y0+.10*np.sin(U*n*1.9)
-    for lo, hi, j in ((0., 1., 0),):
-        H = np.linspace(z0-.06, F+.34, 6)
-        G = np.array([[np.array([x*(1-.0)+(.10*(1-(h-F)/2.4))*math.sin(i*1.3), y+.04*math.sin(h*3+i), h+.05*math.sin(i*2.1)*(k == 5)]) for i, (x, y) in enumerate(zip(X, Y))] for k, h in enumerate(H)])
-        uv = np.stack(np.broadcast_arrays(np.linspace(0, 1.05, 6)[:, None], (MAT[0]+(MAT[1]-MAT[0])*(np.arange(n) % 3/2.))[None]), -1)
-        off = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0))
-        off *= .022/np.linalg.norm(off, axis=2, keepdims=True)       # the back lies behind the face along the cloth's own slope, or the two would cross at the folds
-        for i in range(n-1):       # the weave starts again at every fold
-            v0, v1 = MAT[0]+(MAT[1]-MAT[0])*(i % 2)*.5, MAT[0]+(MAT[1]-MAT[0])*((i % 2)*.5+.5)
-            t = np.stack([np.repeat(uv[:, :1, 0], 2, 1), np.broadcast_to([v0, v1], (6, 2))], -1)
-            c = np.array([1.2, 1.02, .70])*(.80+.25*(i % 2))*np.linspace(1., .72, 6)[:, None, None]*np.ones((6, 2, 3))
-            g = G[:, i:i+2]
-            q = off[:, i:i+2]
-            q = q*np.sign((np.cross(g[0, 1]-g[0, 0], g[1, 0]-g[0, 0])*q[0, 0]).sum())
-            M.grid(FIBRE, g+q, t, np.minimum(c, 1))
-            M.grid(FIBRE, g-q, t, np.minimum(c*.75, 1), flip=True)
-    for x in X[::2]:
+    x0, folds = ends[0][0]+.05, 7       # the library's mat, a width to each fold, gathered to one side
+    X = x0+np.r_[0, np.cumsum([.15, .13, .19, .14, .20, .16, .17])]
+    Y = y0+np.array([.02, .17, -.13, .15, -.16, .12, -.10, .06])
+    for i in range(folds):
+        cover.mat(M, (X[i], Y[i]), (X[i+1], Y[i+1]), F+.10+.05*math.sin(i*2.1), z0-F-.17, ROPE, col=np.array([1.15, 1., .72])*(.70+.24*(i % 2)), lean=0., seed=i, sag=.035*(-1)**i)
+    for x, y in list(zip(X, Y))[::2]:
         craft.turns(M, (x, y0, z0), (1, 0, 0), .10, .12, 1, .012, ROPE)
-    q = G[3].mean(0)
-    craft.turns(M, q, (0, 0, 1), 1.0, .30, 2, .014, ROPE)       # tied back with a cord
+        craft.rope(M, [np.array([x, y0, z0-.05]), np.array([x, (y+y0)/2, z0-.12])], .010, ROPE, sides=3, tail=False)
+    for k in (0, .05):       # tied back with a cord that goes round the folds and to a peg in the wall
+        ring = [np.array([(X[0]+X[-1])/2+(X[-1]-X[0]+.07)/2*np.sign(math.cos(a))*abs(math.cos(a))**.4, y0+.02+.235*np.sign(math.sin(a))*abs(math.sin(a))**.4, F+1.15+k-.08*math.cos(a)]) for a in np.linspace(0, math.tau, 13)]
+        craft.rope(M, ring, .016, ROPE, sides=4, tail=False)
     # diving cords and floats, hung to dry on the teeth
     up = sorted([(r, t, w) for r, t, w in head.fangs() if r[0] > 0 and r[2] > 2. and r[1] < 7.6], key=lambda q: q[0][1])
     A = [np.array(r)*.62+np.array(t)*.38 for r, t, _ in up]

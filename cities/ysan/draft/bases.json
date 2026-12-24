@@ -51,24 +51,24 @@
   "model": "Argonia\\Tsonac\\ARGYsaHead.nif",
   "sig": "STAT",
   "obnd": [
-   -294,
-   -570,
-   -14,
+   -293,
+   -618,
+   -15,
    292,
    597,
-   635
+   619
   ]
  },
  "ARGYsaHeadHall": {
   "model": "Argonia\\Tsonac\\ARGYsaHeadHall.nif",
   "sig": "STAT",
   "obnd": [
-   -238,
-   -369,
+   -239,
+   -370,
    56,
-   250,
-   115,
-   445
+   235,
+   95,
+   446
   ]
  },
  "ARGYsaHearth": {
@@ -351,23 +351,23 @@
   "model": "Argonia\\Tsonac\\ARGYsaHaulShore.nif",
   "sig": "STAT",
   "obnd": [
-   -4088,
-   -67,
-   -7,
-   5,
-   646,
-   97
+   -4096,
+   -118,
+   -10,
+   10,
+   688,
+   96
   ]
  },
  "ARGYsaHaulGiant": {
   "model": "Argonia\\Tsonac\\ARGYsaHaulGiant.nif",
   "sig": "STAT",
   "obnd": [
-   -1836,
-   -3152,
-   -56,
-   6,
-   83,
+   -1863,
+   -3182,
+   -58,
+   17,
+   122,
    16
   ]
  },
@@ -448,8 +448,8 @@
   "sig": "STAT",
   "obnd": [
    -132,
-   52,
-   90,
+   43,
+   73,
    167,
    514,
    259

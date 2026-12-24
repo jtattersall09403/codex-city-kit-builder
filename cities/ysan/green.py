@@ -17,7 +17,6 @@ BEDS = [((-104, 40), 7, 7, ("palm", "leafy", "leafy", "shrub"), "behind the road
         ((-72, 44), 5, 5, ("leafy", "leafy", "shrub"), "the north shore, above the tide"), ((-56, 37), 4, 4, ("leafy", "shrub"), "behind the great pile"), ((-104, -16), 7, 6, ("leafy", "palm", "shrub"), "the hollow south of the road"),
         ((-96, -34), 7, 6, ("leafy", "leafy", "shrub"), "the south shore, above the tide"), ((-103, -30), 5, 2, ("tallpalm",), "two palms by the south shore"), ((-79, -33), 4, 4, ("leafy", "shrub"), "in the lee of the tail"),
         ((-45, -39), 6, 6, ("leafy", "leafy", "shrub"), "the point before the giant's feet"), ((-66, -5), 6, 4, ("leafy", "leafy"), "at the giant's back, where rain runs off it"), ((-44, 14), 3, 2, ("leafy",), "between the piles and the shed"),
-        ((-37, 24), 4, 4, ("leafy", "shrub"), "behind the shed"), ((-17, 23), 4, 4, ("leafy", "leafy", "shrub"), "behind the head, out of the wind"), ((-14, 5), 4, 3, ("leafy",), "beside the jetty's shore end"),
         ((-38, -18), 4, 3, ("leafy",), "on the shore, by the blocks set down there"), ((-88, 8), 4, 3, ("leafy", "shrub"), "inside the bend of the haulway"), ((-58, 11), 4, 3, ("leafy",), "beside the haulway")]
 TALL = dict(leafy=(.66, 1.05), shrub=(.7, 1.3), palm=(1.3, 2.4), tallpalm=(8, 12))
 

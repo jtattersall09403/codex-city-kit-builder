@@ -4,7 +4,7 @@ import numpy as np
 from form import ball, both, box, less, limb, soft
 
 FLOOR = 1.0
-SPINES = ((0, -5.1, 8.2, 1.6), (1.7, -5.9, 7.7, 1.8), (3.0, -6.1, 6.2, 1.9), (3.4, -6.1, 4.3, 1.5))
+SPINES = ((0, -5.1, 8.2, 2.3), (1.7, -5.9, 7.7, 2.5), (3.0, -6.1, 6.2, 2.7), (3.4, -6.1, 4.3, 2.1))
 EYE = np.array([3.05, .9, 5.9])
 
 
@@ -20,10 +20,11 @@ def solid(P):
     brow = limb(Q, (2.3, -2.6, 7.6), (2.7, 2.7, 6.75), (1.9, 1.35), (1.5, .95), .35)
     ridge = limb(P, (0, 1.6, 6.8), (0, 7.4, 5.7), (1.1, 1.2), (.8, .8), .25)
     d = soft(.25, d, brow, ridge)
+    d = soft(.45, d, limb(P, (0, -5.6, 3.95), (0, -8.7, 3.35), (5.9, 6.3), (4.7, 4.9), 1.9))       # what is left of the neck, broken through
     d = less(d, ball(Q, EYE+(.75, .1, 0), (2.7, 2.9, 2.7)), .15)                          # the eye's bed
     d = less(d, ball(Q, (1.35, 8.3, 5.5), (.95, 1.3, .8)), .1)                           # nostrils
     for i, (x, y, z, h) in enumerate(SPINES):       # spines broken short
-        d = np.minimum(d, limb(Q, (x, y+.9, z-.5), (x*1.12, y-h, z+.5), (1.25, 1.5), (.75, .85), .16))
+        d = np.minimum(d, limb(Q, (x, y+.9, z-.5), (x*1.12, y-h, z+.5), (1.35, 1.6), (.34, .42), .13))
     return d
 
 
@@ -52,7 +53,7 @@ def climb(P):
 def bony(P):
     """How near the broken spines are."""
     Q = np.abs(P*[1, 0, 0])+P*[0, 1, 1]
-    return np.min([limb(Q, (x, y+.9, z-.5), (x*1.12, y-h, z+.5), (1.25, 1.5), (.75, .85), .16) for x, y, z, h in SPINES], 0)
+    return np.min([limb(Q, (x, y+.9, z-.5), (x*1.12, y-h, z+.5), (1.35, 1.6), (.34, .42), .13) for x, y, z, h in SPINES], 0)
 
 
 def fangs():

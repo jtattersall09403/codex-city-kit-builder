@@ -161,7 +161,7 @@ def head_paint(k, site, c, n, ch):
     col = tone(ch, new, c[2]*1.6)
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
     side = 1 if c[0] >= 0 else -1
-    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
+    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and c[1] > -7.9 and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
         def uv(P, N):
             u = P[:, 0] if abs(n[1]) > .6 else P[:, 1] if abs(n[2]) < .6 else P[:, 0]
             v = P[:, 1] if abs(n[2]) >= .6 else P[:, 2]+P[:, 1]*(.25 if abs(n[1]) <= .6 else 0)
@@ -437,9 +437,9 @@ def head_piece(faces=1900):
         if S.to is I:       # dry, handled stone, a shade paler; the new blocks as browned by lamp smoke as the old
             q["mat"], q["col"], q["uv"], q["out"] = SEA, np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else 1.15 if q["mat"] == STONE else 1.25)*(1. if c[2] < 4.3 else 1.3), 1), None, ch.uniform(-.03, .04)
         return q
-    form.built(S, head.whole, (-6, -9.2, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
-               drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6))
-    B = form.skin(lambda P: head.whole(P)+.24, (-6, -9.2, -1), (6, 10.2, 9.6), .2, 700)
+    form.built(S, head.whole, (-6, -9.9, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
+               drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6) or (c[1] < -7.4 and head.bony(c[None])[0] > .15 and ch.random() < (.62 if n[1] < -.6 else .34)))
+    B = form.skin(lambda P: head.whole(P)+.24, (-6, -9.9, -1), (6, 10.2, 9.6), .2, 700)
     M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
     B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)

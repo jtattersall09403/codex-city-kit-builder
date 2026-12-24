@@ -47,6 +47,18 @@ def haulway(name, G):
     o = np.array([*X[0], lie[0]])
     P = np.column_stack([X, lie])-o
     N = np.column_stack([side, np.zeros(len(side))])
+    j = np.arange(0, len(P)+2, 3).clip(0, len(P)-1)       # its bed: struck stone and lime trodden in under the logs, spilling out unevenly
+    W = np.array([[-1.55, -1.02, -.30, .34, 1.05, 1.58]]).repeat(len(j), 0)*np.array([[R.uniform(.82, 1.22) if e in (0, 5) else R.uniform(.92, 1.08) for e in range(6)] for _ in j])
+    Z = np.array([[-.10, .005+R.uniform(-.02, .03), .03+R.uniform(-.02, .02), .03+R.uniform(-.02, .02), .005+R.uniform(-.02, .03), -.10] for _ in j])
+    B = P[j][:, None]+N[j][:, None]*W[..., None]
+    B[..., 2] = np.array([[plan.ground(G, *(o+b)[:2]) for b in r_] for r_ in B])-o[2]
+    B[..., 2] = np.where(np.abs(Z) < .09, np.maximum(B[..., 2]+.02, Z+P[j][:, 2:]), B[..., 2]-.05)
+    wear = np.array([.62, .92, .74, .76, .94, .60])*np.array([[R.uniform(.88, 1.06)] for _ in j])
+    M.grid(RUBBLE, B, np.stack(np.broadcast_arrays(S[j][:, None]/4, W/4), -1), wear[..., None]*np.array([1.12, 1.06, .95]), flip=True)
+    for _ in range(int(S[-1]*1.1)):       # and what has rolled off it
+        i, s_ = R.randrange(len(P)), R.choice((-1, 1))
+        q = P[i]+N[i]*s_*R.uniform(1.15, 1.9)
+        shard(M, R, q[0], q[1], R.choice((.05, .07, .09, .13)), plan.ground(G, *(o+q)[:2])-o[2])
     k = 1
     while k < len(P)-1:       # the logs under it, sunk to half
         w = [R.uniform(.78, 1.42), R.uniform(.78, 1.42)]
