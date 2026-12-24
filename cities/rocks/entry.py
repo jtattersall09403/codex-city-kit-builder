@@ -52,7 +52,7 @@ def main(which):
 ![The same from 200 metres](../pictures/{c}-far.jpg)
 
 1. Take the rows of `cities/rocks/draft/bases.json` that begin `{w}`. A piece's zero lies on the ground line before it; `seat` is how many metres deeper it may be sunk, `ends` where the next piece begins (x, y, turn), `grows` where a plant may stand.
-2. Set runs end to end, turned up to 20 degrees at a joint; `Bank4x..` and `Bank8x..` die away at both ends, so set them 1.2 m into what stands beside them; `Out` and `In` take 60 degrees and up to 20 more at each end. Bring your ground up behind the top edge, and down to the ground line before the foot.
+2. Set runs end to end, turned up to 20 degrees at a joint; `Bank4x..` and `Bank8x..` die away at both ends, so set them 1.2 m into what stands beside them and a hand behind its line (1.8 m, and 0.45 m behind, where the bank is 3 m high); `Out` and `In` take 60 degrees and up to 20 more at each end. Bring your ground up behind the top edge, and down to the ground line before the foot.
 3. Finish it: an `End` where a cliff stops, scree or blocks on the longest joints, boulders sunk by a tenth of their height, never two alike side by side. The loose grass in the pictures is the game's own, drawn in: no piece has it, so let grass grow on the ground you bring up behind.
 4. {how}
 

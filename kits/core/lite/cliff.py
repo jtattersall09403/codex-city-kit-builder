@@ -164,7 +164,7 @@ def sod(V, n, top, out, cell, seed, w, sink=None):
     """The turf on a top, as a sheet of its own: it lies 5 cm over the rock, thick as a spade is long, and bends down over the lip to an uneven
     edge, so that no rock comes up through it and its edge follows no triangle. V [rows, cols, 3] is the whole face with its top; n the row of the lip a column, top the first row past it;
     out the way out a column; w 0 at an end, where every piece has one depth. Gives (points, how much of each is bare earth, metres across)."""
-    c = np.arange(V.shape[1]); line = np.stack((c * cell, 0 * c, 0 * c), -1); deep = .15 + w * np.clip(.13 * _noise(line, seed + 40, 1.1, 3), -.07, .17); rows = []; lip = V[n, c]; peak = (V[..., :2] * out[None, :, :2]).sum(-1)
+    c = np.arange(V.shape[1]); line = np.stack((c * cell, 0 * c, 0 * c), -1); deep = .15 + w * np.clip(.13 * _noise(line, seed + 40, 1.1, 3) + .16 * np.clip(_noise(line, seed + 44, 2.6, 2), 0, 1) ** 1.5, -.09, .30); rows = []; lip = V[n, c]; peak = (V[..., :2] * out[None, :, :2]).sum(-1)
     for q, o, up in ((.96, -.26, .03), (1., -.03, 0.), (.78, .035, 0.), (.40, .075, .01), (.05, .045, .035)):
         i = np.clip(n - deep * q / cell, 0, None); a = np.floor(i).astype(int); f = (i - a)[:, None]; p = V[a, c] * (1 - f) + V[np.minimum(a + 1, n), c] * f; stood = np.max([peak[np.minimum(a + k, n), c] for k in range(max(2, int(.3 / cell) + 1))], 0) if q < 1 else (p[:, :2] * out[:, :2]).sum(1)      # the first row goes back into the bank, so that the turf rests on it and no slit is open under its edge
         p = p + out * (stood - (p[:, :2] * out[:, :2]).sum(1) + o - .02 * (q == 1))[:, None]; p[:, 2] = lip[:, 2] - deep * q + up; rows.append(p)
@@ -304,7 +304,7 @@ def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.
     b = layers(C)[0]
     for f, t in ((fall[0], s), (fall[1], length - s)):
         if f:                                       # it goes down in the steps its beds make, and is under the ground at its end
-            want = -.35 + (top + .35) * ease(t / f + .10 * _noise(line, seed + 9, 2., 2) * (t > .3)); step = b[np.clip(np.searchsorted(b, want, 'right') - 1, 0, len(b) - 1)]; q = np.clip((top - want) * 2, 0, 1) * (.85 if not C.flute else .1)
+            low = .02 if under else -.35; want = low + (top - low) * ease(t / f + .10 * _noise(line, seed + 9, 2., 2) * (t > .3)); step = b[np.clip(np.searchsorted(b, want, 'right') - 1, 0, len(b) - 1)]; q = np.clip((top - want) * 2, 0, 1) * (.85 if not C.flute else .1)
             top = gaussian_filter(want * (1 - q) + np.maximum(step, want - .8) * q, 2); top = np.minimum(top, high + C.top)
     nz, nt = max(5, round((high + seat) / h) + 1), max(3, round(back / (h * 1.6)))
     v = np.linspace(0, 1, nz)[:, None]; sinks = bool(fall[0] or fall[1]); Z = np.minimum(-seat + v * (top.max() + seat), top) if sinks else -seat + v * (top + seat); S = np.broadcast_to(s, Z.shape); Q = np.stack((S, 0 * S, Z), -1)
@@ -327,7 +327,7 @@ def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.
         q = np.linspace(1, 0, max(3, round(under / h / 2)) + 1)[:-1, None]; U = np.stack(np.broadcast_arrays(s, D[0] - under * q, Z[0] - .10 * np.sin(pi * q) + .05 * _noise(np.stack(np.broadcast_arrays(s, q * under, 0 * s), -1), seed + 15, .9, 2) * np.sin(pi * q)), -1); V = np.concatenate((U, V)); I = {k: np.concatenate((np.zeros(U.shape[:2]) + (1. if k in ('own', 'light') else high if k == 'edge' else 0), a)) for k, a in I.items()}
     face_ = V; F = grid(*V.shape[:2]); area = length * (high + back * .6); I['w'] = np.broadcast_to(w, V.shape[:2]); green = None
     if cover:
-        n0 = len(V) - nz - nt + 1; first = np.maximum((Z >= top - 1e-6).argmax(0), 2) if sinks else np.full(len(s), nz - 1); going = sum((1 - ease(t / (f * .75)) for f, t in ((fall[0], s), (fall[1], length - s)) if f), np.zeros(len(s)))
+        n0 = len(V) - nz - nt + 1; first = np.maximum((Z >= top - 1e-6).argmax(0), 2) if sinks else np.full(len(s), nz - 1); going = sum((1 - ease(t / (f * .75)) for f, t in ((fall[0], s), (fall[1], length - s)) if f), np.zeros(len(s))) * (.25 if under else 1.)       # a cap thins out to nothing on the level it lies on, with its turf still over it
         out_ = np.broadcast_to((0, 1., 0), (len(s), 3)); body = V[n0:].copy(); cell = float((top.max() + seat) / (nz - 1)); green = (*sod(np.concatenate((body[:nz], body[nz:])), np.minimum(first, nz - 1), nz, out_, cell, seed, w, going), I['light'][n0 + nz:])
         F = F if sinks else grid(n0 + nz + 2, V.shape[1]); drop = np.r_[0, np.minimum(.05 + .05 * np.arange(nt - 1), .09 if sinks else 9)][:, None] + .05; V = V.copy(); face_ = V.copy(); V[n0 + nz - 1:, :, 2] -= np.where(going > .3, 0, drop) if sinks else drop                 # under the turf the rock only turns in and down
     lip = nz - 1 + (len(V) - nz - nt + 1); m = _finish(C, V, face_, F, I, green, tris or int(np.clip(area * C.area, 160, limit)), tint or _plain, cover, length, turn, radius, high, seat, solid, tile, seed, most); m.lip = lip; return m

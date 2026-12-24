@@ -106,8 +106,8 @@ def strew(K, seed, w=3.2, d=1.8, count=22):
 
 def slab(K, seed, w, d, h, tris, tip=(0, 0), top=.03, tint=None, cover=False, C=None):
     """Rock flat enough to stand on: a low `stand` with a level top."""
-    C = C or K.cliff; C = replace(C, rough=(top, C.rough[1]), foot=(.12, .4), notch=(), hard=(), seam=(C.seam[0], C.seam[1] * .6), chip=C.chip * .6, sway=.1)
-    m = stand(C, seed, (w / 2, d / 2), h, sides=7, taper=.06, crown=.02, square=.7, tris=tris, tint=tint or K.tint, cover=cover, seat=.9); return m
+    C = C or K.cliff; C = replace(C, rough=(top, C.rough[1]), foot=(.18, .3), notch=(), hard=(), beds=(max(.16, C.beds[0] * .5), max(.4, h * .55)), joints=(.8, 2.2), setback=max(C.setback, .34), proud=max(C.proud, .16), chip=max(C.chip, .22), sway=.1)      # its edge steps in and out from block to block
+    m = stand(C, seed, (w / 2, d / 2), h, sides=6, taper=.16, crown=.10, square=.9, tris=tris, tint=tint or K.tint, cover=cover, seat=.9); return m
 
 
 def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
@@ -246,7 +246,7 @@ def tread(K, m, g, a, b, deep, z, thick, how, tint):
     else:
         nx = 3; x = np.linspace(-.02, 1.02, nx); w = g.uniform(-.045, .045, nx); h = g.uniform(-.02, .02, nx); F = [a + f * L * t - n * k for t, k in zip(x, w)]; bv = .035; top = [np.array((*(q + n * bv), z + e)) for q, e in zip(F, h)]; nose = [np.array((*q, z + e - bv)) for q, e in zip(F, h)]; low = [np.array((*(q + n * .03), z - thick)) for q in F]; back = [np.array((*(q + n * deep), z + .01)) for q in F]; mat = K.cliff.mat; c = g.uniform(.80, 1.02); at = g.random(2)
         def q4(p0, p1, p2, p3, col):
-            P = np.array((p0, p1, p2, p3)); N = np.cross(P[1] - P[0], P[2] - P[0]); N /= np.linalg.norm(N); fx, nx_ = P[:, :2] @ f, P[:, :2] @ n; u = np.stack((nx_, P[:, 2]) if abs(N[:2] @ f) > .7 else (fx, nx_ if abs(N[2]) > .7 else P[:, 2]), 1) / (cliff.TILE[0] * .7) + at; rgb = np.clip(tint(np.array([[(p[0], -p[1], p[2]) for p in P]]), np.broadcast_to(N, (1, 4, 3)), {k: np.zeros((1, 4)) + v for k, v in dict(curve=0, open=0, tone=0, top=0, own=1, over=0, edge=9, light=1).items()})[0] * col, 0, 1)
+            P = np.array((p0, p1, p2, p3)); N = np.cross(P[1] - P[0], P[2] - P[0]); N /= np.linalg.norm(N); fx, nx_ = P[:, :2] @ f, P[:, :2] @ n; u = np.stack((nx_, P[:, 2]) if abs(N[:2] @ f) > .7 else (fx, nx_ if abs(N[2]) > .7 else P[:, 2]), 1) / (cliff.TILE[0] * .7) + at; rgb = np.clip(tint(np.array([[(p[0], -p[1], p[2]) for p in P]]), np.broadcast_to(N, (1, 4, 3)), {k: np.zeros((1, 4)) + v for k, v in dict(curve=0, open=0, tone=0, top=0, own=1, over=.22, edge=9, light=1).items()})[0] * col, 0, 1)
             if K.cliff.row: cliff.dress(m, K.cliff, P[[[0, 1, 2], [0, 2, 3]]], u[[[0, 1, 2], [0, 2, 3]]] * .64, rgb[[[0, 1, 2], [0, 2, 3]]], np.broadcast_to(N, (2, 3, 3)))
             else: m.quad(mat, *P, u, rgb)
         for i in range(nx - 1): q4(nose[i], nose[i + 1], top[i + 1], top[i], c * 1.05); q4(low[i], low[i + 1], nose[i + 1], nose[i], c * .72); q4(top[i], top[i + 1], back[i + 1], back[i], c)
@@ -274,7 +274,7 @@ def ground(K, m, p, N, c):
     """Trodden ground on a piece: the bank's own earth where it is earth, else its rubble."""
     up = np.abs(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])); up = (up[:, 2] < .7 * np.linalg.norm(up, axis=1))[:, None]; flat = np.stack((np.where(up, p[..., 0] + p[..., 1], p[..., 0]), np.where(up, p[..., 2], p[..., 1])), -1)      # an upright face takes the sheet from its front
     if K.earth: m._put(K.bank.mat, p, flat / 5. + (0, .1), np.clip(c[..., None] * np.array(K.earth), 0, 1), N)
-    else: lay(m, K.rubble, p, flat[..., 0], flat[..., 1] + 5, np.clip(c[..., None] * np.array(K.grit), 0, 1), N)
+    else: lay(m, K.rubble, p, flat[..., 0], flat[..., 1] + 5, np.clip(c[..., None] * np.array(K.grit) * (.62, .55, .46), 0, 1), N)
 
 
 def cleft(hulls, a, b):

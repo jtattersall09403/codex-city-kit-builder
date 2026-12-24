@@ -33,9 +33,9 @@ def mesa_cap(P, N, i):
     c = mesa_tint(P, N, i); wet = ease(.5 + .9 * _noise(P * (1, 1, .2), 34, 1.1, 3)) * (N[..., 2] < .6); return c * np.array((.56, .50, .43)) * (1 - .38 * wet)[..., None]
 
 
-MESA = Kind('rocks-mesa', 'Mesa', stack=True, crag=dict(setback=1.1, block=.34, joints=(.9, 2.4), proud=.3, crack=(.08, .4)), out=1.0, thick=1.9, cap_tint=mesa_cap, grit=(1.45, 1.36, 1.18), tint=mesa_tint,
+MESA = Kind('rocks-mesa', 'Mesa', stack=True, crag=dict(setback=.8, block=.30, joints=(.9, 2.4), beds=(.35, 1.2), stagger=.45, proud=.34, crack=(.08, .4), seam=(.07, .13), chip=.26), out=1.0, thick=1.9, cap_tint=mesa_cap, grit=(1.05, .98, .84), tint=mesa_tint,
             cliff=Country('mesa', seed=3, beds=(.45, 3.), proud=.2, joints=(1., 3.8), setback=.45, block=.13, stagger=.2, crack=(.07, .3), seam=(.06, .1), wear=.05, lean=.045, foot=(.45, .9), turf=(1.15, 1.02, .72)),
-            bank=Country('mesa', seed=4, beds=(.3, 1.), proud=.17, joints=(.7, 2.4), setback=.42, block=.17, stagger=.5, crack=(.06, .22), seam=(.05, .10), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
+            bank=Country('mesa', seed=4, beds=(.3, 1.), proud=.17, joints=(1.1, 3.), setback=.26, block=.11, stagger=.35, crack=(.06, .22), seam=(.05, .10), wear=.09, rough=(.06, .8), chip=.16, sway=.2, lean=.28, foot=(.5, .5), turf=(1.15, 1.02, .72)),
             cap=Country('mesa', seed=5, beds=(.35, .8), proud=.10, joints=(1.2, 3.), setback=.22, block=.08, stagger=.3, crack=(.07, .3), seam=(.05, .08), wear=.05, lean=.0, foot=(0, 1), chip=.16, sway=.25, slant=.2, top=.08, turf=(1.15, 1.02, .72)),
             talus=dict(worn=.06, sides=6))
 MESA_FACE = Face(scans=(('marble_cliff_03', 1.), ('marble_cliff_01', .45)), ramp=((.30, .24, .17), (.66, .60, .48), (.82, .78, .67)), beds=6, bed=.5, metres=8., runs=.25, run=(.24, .19, .13), dust=.35, contrast=.52, hide=((.85, .32, .13), (.172, .90, .075)), seed=4, depth=.35)
