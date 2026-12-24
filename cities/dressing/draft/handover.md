@@ -17,7 +17,7 @@
 ## How to make and check it
 
 ```
-NIFLY=<the built nifly> python cities/dressing/build.py    # 332 models, 426,732 triangles
+NIFLY=<the built nifly> python cities/dressing/build.py    # 332 models, 460,684 triangles
 python cities/dressing/count.py                            # 332 models, and no line with a fault after its counts
 python kits/core/lite/cost.py dressing                     # nothing placed, inside the limits
 python tools/register.py check                             # no fault that names dressing
@@ -27,7 +27,7 @@ python tools/handover.py check dressing                    # 92 pictures, every 
 ## Cost
 
 - Four sheet pairs of 1024 in all, one for each make. Every piece wears one sheet, so fixed pieces of one make that stand close together join into a single draw.
-- 70 to 3,410 triangles a piece, most of them 600 to 2,000. Over 2,500 are the wide barrel stand (2,889 to 3,410), the wide herb drying frame (to 3,230), the net rail, the wide shelf runs in the Argonian make, the clothes line, the shavings and the offering stand. Draws bind the frame rate and not triangles (`docs/cost.md`), so they keep their round staves and their herbs.
+- 70 to 3,668 triangles a piece, most of them 600 to 2,000. Over 2,500 are the short reed fence (to 3,668), the heap of shavings (to 3,660), the wide herb drying frame (to 3,548), the wide barrel stand (to 3,410), the shelf of folded cloth (to 3,232), the stack of small casks (to 3,180), and by a little the stack of crates, the net rail, the rope and net on a post, the carved block, the narrow herb frame, the boat's rib, and the widest shelf runs in the Argonian make. Draws bind the frame rate and not triangles (`docs/cost.md`), so they keep their round staves and their herbs.
 - Nothing here moves. Candles carry a `fires` row for the flame and no more.
 
 ## Things to know when furnishing
@@ -37,4 +37,16 @@ python tools/handover.py check dressing                    # 92 pictures, every 
 - A tool board shows where each tool hangs; its `spots` give the place and the tool, for the held one.
 - The herb bunches hang from the hook rails or by themselves from any hook over 1.95 m.
 
-LEFT
+## Left at 90
+
+Small faults the readers named in pieces they found good. None stops a piece being used.
+
+- The four makes of a shape often share one layout: tool boards, the broom set, the net and rope on a post, the stack of crates. In one room only one make stands, so it shows only where two of the same piece do.
+- The outlines on the tool boards bend in short straight lengths, and the board is only outlines until the held tools are laid on its `spots`.
+- The coasts on the maps are drawn in short straight lengths. The maps carry no names, as the brief asks for no lettering.
+- The ends of rolled cloth are a little many-sided, and hung cloth on the lines falls nearly flat.
+- The taps of the poor make's barrel stand are plain plugs, and its cask ends have a coarse grain.
+- The Argonian and poor tall jars are plain beside the painted ones; the poor one has no band.
+- The weed on the pier post is a few flat strips.
+- The walls, floors, hearths and held things of the trial rooms are stand-ins and will not be in the game.
+

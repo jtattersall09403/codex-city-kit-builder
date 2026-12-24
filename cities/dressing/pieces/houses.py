@@ -22,16 +22,16 @@ def leaf(k, p, d, side, L, w, col, curl=.3, twist=.5, n=4):
 
 def bunch(k, p, L, kind, seed, full=1., few=False):
     """A tied bunch hung heads down from p, its loop. kind: stem (long, thin, small flowers), leaf (broad), seed (poppy heads). few: a lighter one, for a frame that carries many."""
-    p = np.asarray(p, float); neck = p-Z*.050; k.rope([p+Z*.004, p+(.002, .011, -.006), p+(.003, .010, -.020), neck+Z*.010, p+(-.003, -.010, -.020), p+(-.002, -.011, -.006), p+Z*.004], .0030, .85, 3, False); k.tie(neck-Z*.010, Z, .026*full, .026*full, 2 if few else 4, .0036); dye = np.array(LEAF[seed % 5])*1.45
+    p = np.asarray(p, float); neck = p-Z*.050; k.rope([p+Z*.004, p+(.002, .011, -.006), p+(.003, .010, -.020), neck+Z*.010, p+(-.003, -.010, -.020), p+(-.002, -.011, -.006), p+Z*.004], .0040, 1., 4, False); k.tie(neck-Z*.010, Z, .026*full, .026*full, 2 if few else 4, .0036); dye = np.array(LEAF[seed % 5])*1.45
     for i in range(4 if few else 8):                     # the cut ends of the stems, each its own length
-        a = i*2.4+seed; o = np.array((math.cos(a), math.sin(a), 0)); k.round([neck-Z*.012+o*.007, neck+Z*(.022+.030*chance(i, seed, 8))+o*(.010+.012*chance(i, 9))], [.0036, .0034], 'bark', 4, (.80, .74, .50), (False, True))
-    n = dict(stem=(18, 6), leaf=(17, 8), seed=(9, 4))[kind][few]
+        a = i*2.4+seed; o = np.array((math.cos(a), math.sin(a), 0)); k.round([neck-Z*.012+o*.007, neck+Z*(.006+.014*chance(i, seed, 8))+o*(.014+.012*chance(i, 9))], [.0036, .0034], 'bark', 4, (.80, .74, .50), (False, True))
+    n = dict(stem=(18, 6), leaf=(25, 8), seed=(9, 4))[kind][few]
     for i in range(n):
         a = i*2.4+seed; s = (.30+.70*chance(i, seed))*full; l = L*(.62+.38*chance(i, seed, 2)); o = np.array((math.cos(a), math.sin(a), 0)); t = np.array((-math.sin(a), math.cos(a), 0)); col = dye*(.80+.35*chance(i, seed, 4))*np.array((1., .97+.08*chance(i, 5), .9)); wide = dict(stem=.060, leaf=.050, seed=.062)[kind]*s
         path = [neck-Z*.018+o*.006, neck-Z*l*.40+o*wide*.62+t*.010*(chance(i, 6)-.5), neck-Z*l*.75+o*wide*1.05+t*.02*(chance(i, 7)-.5), neck-Z*l+o*wide*(1.1+.5*chance(i, 3))]
         if kind == 'leaf':                               # each on its own stalk, starting high or low, crumpled as it dried
-            g = .12+.42*(i % 4)/3; b = path[0]*(1-g)+path[2]*g+o*.012; k.round([path[0], b], [.0028, .0022], 'bark', 3, (.78, .66, .42), (False, False)) if g > .2 else None
-            leaf(k, b, craft.unit(path[3]-path[0])+o*(.12+.30*chance(i, 15)), t+o*.5*(chance(i, 8)-.5), L*(.32+.20*chance(i, 16, seed)), (.034+.030*chance(i, 9, seed))*full, col*(.70+.6*chance(i, 17)), 1.1*(chance(i, 10, seed)-.35), 2.8*(chance(i, 11, seed)-.5), 3 if few else 5); continue
+            g = .06+.44*(i % 5)/4; b = path[0]*(1-g)+path[2]*g+o*.012; k.round([path[0], b], [.0028, .0022], 'bark', 3, (.78, .66, .42), (False, False))
+            leaf(k, b, craft.unit(path[3]-path[0])+o*(.12+.30*chance(i, 15)), t+o*.5*(chance(i, 8)-.5), L*(.32+.20*chance(i, 16, seed)), (.026+.026*chance(i, 9, seed))*full, col*(.70+.6*chance(i, 17)), 1.9*(chance(i, 10, seed)-.30), 3.0*(chance(i, 11, seed)-.5), 3 if few else 6); continue
         r = .0026 if kind == 'stem' else .0030; k.round(path[:3] if kind == 'stem' else path, [r*1.2, r, r*.8, r*.7][:3 if kind == 'stem' else 4], 'bark', 3, col*.9 if kind == 'stem' else (.80, .74, .50), (False, False))
         if kind == 'stem':                               # a spike of dry flowers, a few narrow leaves left on the stem
             q = path[2]; e = craft.unit(path[3]-q); bloom = np.array(((.62, .50, .66), (.74, .60, .36), (.66, .42, .36))[seed % 3]); k.turned(q, e, [(0, .0016), (l*.10, .0040 if not few else .0062), (l*.25, .001)], 'reed', 3 if not few else 4, bloom*(.62+.3*chance(i, 12)), (False, False), grain=True)
@@ -45,7 +45,7 @@ def bunch(k, p, L, kind, seed, full=1., few=False):
 
 
 for w_, key_, kind_, L_, sd_ in (('long-stemmed herb bunch', 'HerbStem', 'stem', .42, 1), ('broad-leaved herb bunch', 'HerbLeaf', 'leaf', .34, 4), ('seed-head bunch', 'HerbSeed', 'seed', .38, 3)):
-    def h_(k, kind=kind_, L=L_, sd=sd_): bunch(k, (0, 0, L+.052+(.036 if kind == 'seed' else 0)), L, kind, sd+k.no*2, (1.15, 1.02, .92, .84)[k.no] if kind != 'seed' else 1.15)
+    def h_(k, kind=kind_, L=L_, sd=sd_): bunch(k, (0, 0, L+.052+(.036 if kind == 'seed' else 0)), L, kind, sd+k.no*2, (1.08, 1.0, .92, .84)[k.no] if kind != 'seed' else 1.15)
     shape(w_, key_, 'hung', (.34, .34, L_+.09+(.036 if kind_ == 'seed' else 0)), tried='held garlic, elves ear and frost mirriam hang as things to take, and no dried stock does that is out of reach', rooms='a herbalist, a kitchen, a healer: over 1.95 m, on a hook of a ceiling rail or a drying frame', wall=False, hang=1.98, stand=False, note='zero is under its own loop: hang it on a hook')(h_)
 
 

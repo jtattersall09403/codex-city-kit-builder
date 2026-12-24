@@ -28,131 +28,131 @@ Written before any modelling and read again before every hand-over.
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow wall candle holder | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| small lidded basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| small wide basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| small wall map | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| short cloak pegs | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow night table | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| tall jar on a foot | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| small crate | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| small firewood stack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow chest of drawers | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow wall shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow low cupboard | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow wall candle holder | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| small lidded basket | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| small wide basket | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| small wall map | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| short cloak pegs | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow night table | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| tall jar on a foot | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| small crate | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| small firewood stack | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow chest of drawers | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow wall shelf | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow low cupboard | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## B. Fixed sets
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| rope coils on a rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| spools of twine on a rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| shelf of folded cloth | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| rack of cloth bolts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| chart board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| spice stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| net and snare rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| joiner's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| mason's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| cobbler's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| smith's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| potter's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| netmaker's tool board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| rope coils on a rail | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| spools of twine on a rail | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| shelf of folded cloth | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| rack of cloth bolts | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| chart board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| spice stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| net and snare rail | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| joiner's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| mason's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| cobbler's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| smith's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| potter's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| netmaker's tool board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Shop
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| repeating middle of shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| end of shop shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| hanging rail over a counter | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| open sack stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow shop shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide shop shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| repeating middle of shop shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| end of shop shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| hanging rail over a counter | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| open sack stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Bookshop and scholar
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| repeating middle of tall book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| end of book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| repeating middle of low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| end of low book shelves | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| scroll rack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| map case | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| reading slope | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| book ladder | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow tall book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide tall book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| repeating middle of tall book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| end of book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow low book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide low book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| repeating middle of low book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| end of low book shelves | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| scroll rack | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| map case | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| reading slope | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| book ladder | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Herbalist
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow herb drying frame | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide herb drying frame | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow ceiling rail of hooks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide ceiling rail of hooks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| long-stemmed herb bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| broad-leaved herb bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| seed-head bunch | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow herb drying frame | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide herb drying frame | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow ceiling rail of hooks | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide ceiling rail of hooks | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| long-stemmed herb bunch | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| broad-leaved herb bunch | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| seed-head bunch | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Workshop
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow workbench | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| boat's rib on trestles | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| chair with no seat | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| unfinished basket | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| half-carved block | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| heap of offcuts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| heap of shavings | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| sawdust on the floor | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow workbench | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| boat's rib on trestles | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| chair with no seat | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| unfinished basket | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| half-carved block | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| heap of offcuts | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| heap of shavings | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| sawdust on the floor | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Tavern
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| narrow barrel stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide barrel stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| cup rack | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| plate rail | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| corner settle | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| serving hatch shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| narrow barrel stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide barrel stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| cup rack | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| plate rail | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| corner settle | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| serving hatch shelf | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Temple and shrine
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| offering stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| lamp stand | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| narrow rail for tokens and cords | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| wide rail for tokens and cords | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| offering stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| lamp stand | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| narrow rail for tokens and cords | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| wide rail for tokens and cords | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## C. Home
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| broom, bucket and basket on a board | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| clothes line with washing | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| low crockery shelf | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| cradle | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| mending seat | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| broom, bucket and basket on a board | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| clothes line with washing | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| low crockery shelf | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| cradle | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| mending seat | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
 
 ## D. Streets
 
 | Piece | Argonian | Marsh Imperial | Dunmer | Poor and patched | Missing | After commit |
 |---|---|---|---|---|---|---|
-| stack of small casks | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| stack of jars | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| stack of crates | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| short street bench | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| drying line between posts | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| rope and net on a post | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| short reed fence | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| end of reed fence | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| handcart on its legs | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
-| back shelves of a stall | 90 | 90 | 90 | 90 | the cold reading | 668c6a7a |
+| stack of small casks | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| stack of jars | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| stack of crates | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| short street bench | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| drying line between posts | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| rope and net on a post | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| short reed fence | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| end of reed fence | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| handcart on its legs | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |
+| back shelves of a stall | 90 | 90 | 90 | 90 | small faults only: see left at 90 in draft/handover.md | 49e3542d |

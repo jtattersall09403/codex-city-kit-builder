@@ -30,8 +30,13 @@ for j, w in enumerate(words):
         if how:
             k_ = K('poo'); m = Mesh(); h0, h1, top = X+dx+lo[0], X+dx+hi[0], zt+hi[2]
             if how == 'beam': m.box('boards', ((h0+h1)/2, y, top), (h1-h0+.16, .13, .12))
-            if how == 'posts': [(k_.round([(X+dx+s_*.835, y-.08, zt-.30), (X+dx+s_*.835, y-.08, zt+.92)], [.034, .029], 'beam1', 9), k_.rail((X+dx+s_*.835, y-.08, zt+.62), (X+dx+s_*.835, y, zt+.62), .030)) for s_ in (-1, 1)]
-            if how == 'peg': k_.round([(X+dx-step/2-.01, y, top-.017), (X+dx+step/2+.01, y, top-.017)], .0085, 'beam1', 8)
+            if how == 'posts':                             # one post at each side of both lines, a peg through every eye
+                for s_ in (-1, 1):
+                    x_ = X+dx+s_*.790; k_.round([(x_, y-.080+.055, zt+.775), (x_, y-.125, zt+.785)], [.011, .009], 'beam0', 7)
+                    if dz == 0: z_ = zt+.92+(up if two else 0); k_.round([(x_, y-.012, 0), (x_+.006, y-.012, z_*.5), (x_, y-.012, z_)], [.036, .033, .030], 'beam1', 9); k_.turned((x_, y-.012, z_), (0, 0, 1), [(0, .030), (.012, .037), (.030, .030), (.040, .004)], 'beam1', 9, 1., (False, False))
+            if how == 'peg':                               # a rod on wooden brackets from the wall
+                e_ = step/2+.03; k_.round([(X+dx-e_, y, top-.017), (X+dx+e_, y, top-.017)], .0085, 'beam1', 8)
+                for s_ in [-1]*int(dx == 0)+[1]: x_ = X+dx+s_*e_; k_.rail((x_, y-.03, top-.034), (x_, .02 if hi[1] < .02 else .02, top-.034), .026, .028); k_.rail((x_, .0, top-.13), (x_, .0, top+.03), .032, .016); k_.turned((x_, y-.03, top-.034), (0, -1, 0), [(0, .016), (.010, .019), (.018, .004)], 'beam1', 7, 1., (False, False))
             m = k_.m if how != 'beam' else m
             s.piece(f'hold{j}{k}', m.merged()); s.place(f'hold{j}{k}')
     if table:                                       # a plain table under what lies on one: not part of the kit

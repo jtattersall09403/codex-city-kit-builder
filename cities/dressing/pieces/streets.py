@@ -80,6 +80,7 @@ def _(k):
         for q in (-1, 1): k.round([(x, y+q*.012, .30), (x, y+q*.175, .018)], .016, 'beam0', 6) if k.arg or k.poo else k.bar((x, y+q*.012, .30), (x, y+q*.170, .030), .030, .036)
         k.rail((x, y-.185, .018), (x, y+.185, .018), .045, .036); k.solid(x-.03, x+.03, y-.03, y+.03, 0, H)
         if k.arg or k.poo: k.tie((x, y, .30), Z, .074, .074, 4, .007)
+        else: k.joint((x, y-.03, .32), (0, -1, 0), Z, .05)
     for (z, d, items) in ((1.70, y-.0, ((-.66, -.26, .74, 0), (-.14, .16, .46, 3), (.28, .66, .62, 1))),):
         dip = lambda x: z-.07*(1-(x/X)**2); k.rope([(x, d, dip(x)) for x in np.linspace(-X, X, 11)], .0065, 1., 5)
         for s in (-1, 1): k.tie((s*X, d, z), Z, .072, .072, 3, .0065)
@@ -109,16 +110,25 @@ def fence(k, W, last=False):
     if last: k.upright(0, y, 0, H+.05, .062); k.tie((0, y, .92), Z, .078, .078, 4, .007) if k.arg or k.poo else k.turned((0, y, H+.048), Z, [(0, .034), (.014, .045), (.030, .030), (.036, .004)], 'strap' if k.dun else 'beam0', 8, cap=(False, False), grain=None if k.imp else False); return
     k.upright(-W/2+.0, y, 0, H+.05, .062); k.tie((-W/2, y, .92), Z, .078, .078, 4, .007) if k.arg or k.poo else k.turned((-W/2, y, H+.048), Z, [(0, .034), (.014, .045), (.030, .030), (.036, .004)], 'strap' if k.dun else 'beam0', 8, cap=(False, False), grain=None if k.imp else False)
     for z in (.24, .92): k.rail((-W/2, y+.022, z), (W/2, y+.022, z), .034, ends=(False, False))
-    q_ = k.no; n = 19; x0, x1 = -W/2+.040, W/2-.030; X = np.linspace(x0, x1, n+1); broken = 4+(q_*5) % 11; missing = (broken+5, broken+9) if k.poo else ()
-    for i in range(n):                                    # reeds set side by side: no two of a thickness, joints at their own heights, some leaning, one broken over, dark where they stand in the damp
-        c = (X[i]+X[i+1])/2+.012*(chance(i, 7, q_)-.5); r = (x1-x0)/n/2*(.84+.40*chance(i, 8, q_)); h = H-.16+.17*chance(i, 5, q_)-.16*(chance(i, 11, q_) > .86); lean = .040*(chance(i, 9, q_)-.5); node = .36+.34*chance(i, 3, q_); t = .86+.30*chance(i, 2, q_)
+    q_ = k.no; n = 26; x0, x1 = -W/2+.038, W/2-.022; X = np.linspace(x0, x1, n+1); C = [(X[i]+X[i+1])/2+.010*(chance(i, 7, q_)-.5) for i in range(n)]; broken = (6, 17, 12, 21)[q_]; missing = (4, 14) if k.poo else (9,) if k.imp else ()
+    for i, c in enumerate(C):                             # reeds set side by side: no two of a thickness, joints at their own heights, hollow where they were cut, one broken, a gap where one fell out
+        r = (x1-x0)/n/2*(.86+.42*chance(i, 8, q_)); h = H-.17+.19*chance(i, 5, q_)-.17*(chance(i, 11, q_) > .86); lean = .045*(chance(i, 9, q_)-.5); node = .34+.38*chance(i, 3, q_); t = .84+.32*chance(i, 2, q_); up = .004+.045*chance(i, 4, q_)**2
         if i in missing: continue
-        if i == broken: h = .74
-        k.turned((c, y-.010, .010+.03*chance(i, 4)), (lean, 0, 1), [(0, r*.92, .30), (.16, r, .84), (node-.012, r*.96, .96), (node, r*1.20, .70), (node+.012, r*.93, 1.06), (h, r*(.80+.12*chance(i, 6)), .92)], 'reed', 5, (t, t, t*.94), (False, True), 1., grain=True, capcol=.28)
-        if i == broken: p = np.array((c+lean*h, y-.012, h)); s_ = 1 if q_ % 2 else -1; k.round([p-Z*.02, p+(s_*.012, -.030, .016), p+(s_*.060, -.050, -.06), p+(s_*.105, -.052, -.24)], [r*.8, r*.7, r*.85, r*.7], 'reed', 5, .95); [k.round([p-Z*.01+(.4*r*g, 0, 0), p+(.5*r*g, -.004, .035+.02*g)], [.003, .001], 'reed', 3, 1.1, (False, False)) for g in (-1, 1)]
-    for g, z in enumerate((.24, .92)):                    # a split cane laid over them at each rail, and cord wound round cane, reeds and rail
-        k.round([(-W/2+.01, y-.046, z), (-W*.18, y-.049, z+.006), (W*.2, y-.048, z-.004), (W/2-.005, y-.046, z+.002)], [.013, .012, .012, .011], 'cane', 5, .95, (False, False))
-        for i in (2, 6, 10, 14, 17): x = X[i]+.008*(chance(i, g, q_)-.5); k.tie((x, y-.008, z), (1, .12*(chance(i, g)-.5), .16*(chance(i, g, 2)-.5)), .062, .105, 3, .0046); k.round([(x+.004, y-.060, z-.012), (x+.012, y-.063, z-.050-.02*chance(i, g, 4))], [.0042, .0036], 'rope', 4, .95) if i % 4 == 2 else None
+        if i == broken: h = (.70, .50, .80, .36)[q_]
+        cut = [(h, r*.90, 1.05), (h+.001, r*.62, .55), (h-.030, r*.5, .10)] if i != broken else [(h, r*.8)]
+        k.turned((c, y-.010, up), (lean, 0, 1), [(0, r*.95, .30), (.13, r, .84), (node-.012, r*.94, .98), (node, r*1.18, .70), *cut], 'reed', 5, (t, t, t*.94), (False, True), 1., grain=True, capcol=.10)
+        if i == broken:                                   # it hangs by a strip of its own skin, or has gone and left a splintered stump
+            p = np.array((c+lean*h, y-.012, h)); s_ = 1 if q_ % 2 else -1; [k.round([p-Z*.015+(.6*r*g, 0, 0), p+(.7*r*g, -.004, .025+.030*chance(g+3, q_))], [.0036, .0008], 'reed', 3, 1.1, (False, False)) for g in (-1, 0, 1)]
+            if q_ != 3: l = (.27, .20, .33)[q_]; k.round([p-Z*.02, p+(s_*.010, -.030, .012), p+(s_*(.05+.02*q_), -.046, -.3*l), p+(s_*(.10+.03*q_), -.048, -l)], [r*.7, r*.8, r*.9, r*.85], 'reed', 6, .98, capcol=.15)
+        if i % 4 == q_ % 4: a = 1 if chance(i, 12, q_) > .5 else -1; k.round([(c+a*.012, y-.030, 0), (c+a*.022, y-.040, .05+.09*chance(i, 13, q_))], [r*.7, r*.6], 'reed', 5, .55, (False, True), capcol=.15)       # rotted stubs at its foot
+    for g, z in enumerate((.24, .92)):                    # a split cane laid over them at each rail; cord goes over the cane, down between the reeds and round the rail behind, crossed at every third or fourth reed
+        ly = y-.044; k.round([(-W/2+.01, ly, z), (-W*.18, ly-.003, z+.006), (W*.2, ly-.002, z-.004), (W/2-.005, ly, z+.002)], [.012, .011, .011, .010], 'cane', 6, .95, (False, False))
+        for i in range(1+(g+q_) % 2, n-1, 5):
+            if i in missing: continue
+            x = C[i]
+            for e in (-1, 1): k.round([(x-e*.020, y+.006, z-.030), (x-e*.014, ly-.004, z-.017), (x, ly-.0155-.002*e, z), (x+e*.014, ly-.004, z+.017), (x+e*.020, y+.006, z+.030)], .0044, 'rope', 4, 1., (False, False))
+            k.wind((x, y+.022, z), .022, 1, .0044, .9, (1, 0, 0), seg=6, tail=False)
+            if chance(i, g, q_) > .5: k.round([(x+.002, ly-.017, z), (x+.010, ly-.018, z-.020), (x+.012, ly-.010, z-.050-.03*chance(i, g, 4))], [.0042, .0040, .0034], 'rope', 4, .95)
         k.wind((-W/2, y, z+.004), .034, 2, .0062, 1., seg=8)
     k.solid(-W/2, W/2, y-.05, y+.05, 0, H)
 

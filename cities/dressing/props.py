@@ -9,6 +9,9 @@ COVER = [(.30, .12, .09), (.14, .20, .16), (.36, .25, .13), (.17, .16, .23), (.2
 CLAY = [(1., .86, .74), (.86, .66, .52), (.96, .94, .88), (.62, .50, .44)]
 
 
+Y_ = np.array((0., 1., 0.))
+
+
 def thick(i): return .026+.026*chance(i, 2)
 
 
@@ -181,25 +184,51 @@ def hanging(k, i, W=1.0, H=.80):
 
 
 def hearth(k, i):
-    """A clay hearth on the floor: a raised kerb, a hood, embers, a pot on a hook."""
-    S = k.S; c = k.pick((.80, .72, .60), (.78, .74, .68), (.66, .50, .46), (.62, .60, .56)); A = np.linspace(math.pi, math.tau, 13); prof = [(0, .56), (.10, .56), (.16, .53), (.17, .44), (.10, .41), (.05, .40)]
-    k.m.grid(S.mat, np.array([[(math.cos(a)*r, -.04+math.sin(a)*r*.86, z) for a in A] for z, r in prof]), np.array([[(a*.25, S.v('clay', abs((g*.3+1) % 2-1))) for a in A] for g in range(6)]), np.array([[np.array(c)*(1., .95, 1.05, .8, .45, .3)[g]*(.9+.2*chance(g, u)) for u in range(13)] for g in range(6)]), True); k.m.poly(S.mat, [(math.cos(a)*.42, -.04+math.sin(a)*.35, .06) for a in A], None, (.16, .12, .10))
-    HD = [(1.25, .50, .46), (1.34, .50, .46), (1.44, .43, .41), (1.54, .36, .35), (1.65, .29, .29), (1.76, .24, .26), *[(1.76+.11*q, .24-.005*q, .26-.004*q) for q in range(1, 10)]]; k.m.grid(S.mat, np.array([[(math.cos(a)*r, math.sin(a)*d, z) for a in A] for z, r, d in HD]), np.array([[(a*.22, S.v('clay', g % 2)) for a in A] for g, (z, *_) in enumerate(HD)]), np.array([[np.array(c)*(.30 if g == 0 else min(1, .42+.58*(z-1.25)/.75+.16*abs(u-6)/6))*(.80+.30*chance(g, u, 2)) for u in range(13)] for g, (z, *_) in enumerate(HD)]), True)
-    k.board(-.47, .47, -.040, -.002, 0, 1.30, 'clay', (.10, .08, .07))                    # clay bricks laid in broken courses, blackened where the smoke goes up
-    for g in range(13):
-        x = -.47
-        for q in range(6):
-            w = (.17 if q or g % 2 == 0 else .085)*(.94+.12*chance(g, q)); b = min(.47, x+w)
-            if b-x > .03: m_, z = (x+b)/2, .05+.1*g; soot = min(.80, .10+1.45*max(0, abs(m_)-.06-.10*z)**.9+.12*chance(g, q, 2)); k.board(x+.004, b-.004, -.052-.006*chance(g, q, 3), -.038, g*.1+.004, g*.1+.096, 'clay', np.array(c)*(.92, .80, .74)*soot, arris=.004)
+    """A brick hearth against the wall: a back and two cheeks in broken courses, a beam across them, a plastered hood, a kerb of stones, burnt logs over embers, a pot on an iron hook."""
+    S = k.S; c = np.array(k.pick((.78, .82, .80), (.80, .84, .84), (.62, .60, .62), (.62, .74, .80))); A = np.linspace(math.pi, math.tau, 17)
+    def brick(x0, x1, y0, y1, z0, dark, *q): g = .006*chance(*q, 3); k.board(x0+.004, x1-.004, y0-g, y1, z0+.004, z0+.082+.004*chance(*q, 5), 'clay', c*(.80+.32*chance(*q))*(1, .97-.12*chance(*q, 7), .95-.16*chance(*q, 7))*dark, arris=.006)
+    k.board(-.48, .48, -.030, -.002, 0, 1.28, 'clay', (.12, .10, .09)); [k.board(s*.43-.055, s*.43+.055, -.335, -.03, 0, 1.24, 'clay', (.16, .14, .13)) for s in (-1, 1)]
+    for g in range(14):
+        z = .09*g; x = -.38-(.10 if g % 2 else 0)
+        for q in range(6):                                 # the back, black where the smoke goes up
+            b = x+.19*(.94+.12*chance(g, q)); a_, b_ = max(x, -.38), min(b, .38)
+            if b_-a_ > .03: m_ = (a_+b_)/2; brick(a_, b_, -.046, -.028, z, min(.85, .13+1.35*max(0, abs(m_)-.08-.06*z)+.10*chance(g, q, 2)), g, q)
             x = b
-    k.m.poly(S.mat, [(math.cos(a)*.30, -.24+math.sin(a)*.17, .105) for a in np.linspace(0, math.tau, 15)[:-1]], [(.3, S.v('bone', .5))]*14, (.44, .42, .40))                    # ash, logs burnt through at the middle, and embers between
-    for a, p, L_, r in ((.25, (-.04, -.22, .150), .27, .040), (-.40, (.05, -.24, .165), .26, .036), (1.25, (.0, -.27, .215), .17, .032)):
-        d = np.array((math.cos(a), math.sin(a)*.7, .05)); p = np.array(p); [k.round([p+d*L_*u, p+d*L_*v], [r*q0, r*q1], 'beam1', 8, t, (False, u_), cap='end') for u, v, q0, q1, t, u_ in ((.35, 1., .92, 1., .75, True), (-.35, -1., .92, 1., .75, True), (-.36, .36, .82, .82, .14, False))]
-    for j in range(80): a = j*2.4; r = .20*math.sqrt(chance(j, 3)); h_ = chance(j, 5); g = .008+.012*chance(j, 6); k.m.box('flame' if h_ < .55 else S.mat, (r*1.15*math.cos(a), -.25+r*.62*math.sin(a), .112+.036*max(0, 1-r/.16)), (g*1.6, g*1.3, g*1.1), a, (1., .42+.3*h_, .10) if h_ < .55 else .14 if h_ < .8 else (.42, .40, .38))
-    k.rope([(0, -.22, 1.40), (0, -.22, .66)], .006, .5, 4, False); k.round([(-.13, -.22, .56), (-.10, -.22, .64), (0, -.22, .68), (.10, -.22, .64), (.13, -.22, .56)], .006, 'strap', 6, 1., (False, False), cap='strap'); k.pot((0, -.22, .36), [(.05, 0), (.12, .05), (.145, .12), (.125, .19), (.135, .205)], (.32, .28, .26), 14)
+        for s in (-1, 1):                                  # a cheek: a header at its end, stretchers down its sides
+            brick(s*.43-.064, s*.43+.064, -.345-.008*chance(g, s+2), -.24 if g % 2 else -.17, z, (.72+.28*chance(g, s+5))*(1-.35*max(0, z-.7)), g, s+11)
+            for y0, y1 in (((-.235, -.02),) if g % 2 else ((-.165, -.02),)): brick(s*.43-.064, s*.43+.064, y0, y1, z, .85, g, s+17)
+    k.rail((-.56, -.300, 1.285), (.56, -.300, 1.285), .10, .085, .75, ends=(True, True)); [k.board(s*.43-.075, s*.43+.075, -.36, -.0, 1.225, 1.245, 'beam0', .8) for s in (-1, 1)]
+    HD = [(1.325, .515, .345), (1.345, .520, .350), (1.375, .505, .340), (1.40, .485, .325), (1.50, .43, .30), (1.62, .35, .265), (1.76, .28, .235), (1.90, .245, .222), *[(1.90+.15*q, .235-.004*q, .216-.003*q) for q in range(1, 7)]]
+    G = np.array([[(math.cos(a)*r*(1+.018*math.sin(7*a+5*z)), math.sin(a)*d*(1+.022*math.sin(5*a+9*z)), z+.008*math.sin(4*a+z*7)) for a in A] for z, r, d in HD]); k.m.grid('plain', G, np.array([[(a*.36, z/2.) for a in A] for z, *_ in HD]), np.array([[np.array((.92, .84, .74))*(.40 if g == 0 else min(1., .52+.5*(z-1.325)/.5+.22*abs(u-8)/8))*(.88+.16*chance(g, u, 2)) for u in range(17)] for g, (z, *_) in enumerate(HD)]), True)
+    for q in range(9):                                     # kerb stones, no two alike
+        a = math.pi+(q+.5)*math.pi/9; t = np.array((.62, .58, .52))*(.72+.45*chance(q, 4)); p = np.array((math.cos(a)*.50, -.30+math.sin(a)*.24, .055+.012*chance(q, 6))); k.m.box('plain', p, (.160+.02*chance(q, 5), .105, .115+.024*chance(q, 6)), math.atan2(-math.cos(a)*.24, -math.sin(a)*.50)*-1 if 0 else math.atan2(math.cos(a)*.24, -math.sin(a)*.50), t)
+    k.m.poly(S.mat, [(math.cos(a)*.42, -.28+math.sin(a)*.21, .092) for a in np.linspace(0, math.tau, 19)[:-1]], [(.3, S.v('bone', .5))]*18, (.40, .37, .34))
+    dust_ = [(math.cos(j*2.4)*.40*math.sqrt(chance(j, 1)), -.28+math.sin(j*2.4)*.19*math.sqrt(chance(j, 1)), .096) for j in range(60)]; [k.m.box(S.mat, p, (.03*chance(j, 2)+.01, .022, .008), j, np.array((.52, .50, .47))*(.5+.8*chance(j, 3))) for j, p in enumerate(dust_)]
+    for a, p, L_, r in ((.25, (-.04, -.21, .150), .27, .042), (-.40, (.06, -.24, .165), .25, .038), (1.15, (.0, -.23, .215), .18, .034)):
+        d = np.array((math.cos(a), math.sin(a)*.6, .05)); p = np.array(p); [k.round([p+d*L_*u, p+d*L_*v], [r*q0, r*q1], 'beam1', 8, t, (False, u_), cap='end') for u, v, q0, q1, t, u_ in ((.35, 1., .92, 1., .75, True), (-.35, -1., .92, 1., .75, True), (-.36, .36, .82, .82, .12, False))]
+    for j in range(150): a = j*2.4; r = .20*math.sqrt(chance(j, 3)); h_ = chance(j, 5); g = .006+.010*chance(j, 6); k.m.box('flame' if h_ < .5 else S.mat, (r*1.15*math.cos(a), -.26+r*.62*math.sin(a), .102+.040*max(0, 1-r/.16)+.05*(j % 7 == 0)*(r < .1)), (g*1.6, g*1.3, g*1.2), a+j, np.array((.80, .20+.16*h_, .02))*(1.0+1.8*chance(j, 8)) if h_ < .5 else .10)
+    k.round([(0, -.24, 1.27), (0, -.24, .82)], .0055, 'strap', 6, .8, (False, False), cap='strap'); k.round([(0, -.24, .83), (.014, -.24, .80), (.012, -.24, .775), (0, -.24, .765), (-.014, -.24, .78), (-.012, -.24, .80)], .0055, 'strap', 6, .8, (False, True), cap='strap')
+    k.round([(-.138, -.24, .545), (-.120, -.24, .66), (-.060, -.24, .745), (0, -.24, .770), (.060, -.24, .745), (.120, -.24, .66), (.138, -.24, .545)], .006, 'strap', 6, 1., (True, True), cap='strap'); k.turned((0, -.24, .35), Z, [(0, .05), (.03, .10), (.08, .138), (.13, .145), (.18, .130), (.195, .138), (.210, .138), (.205, .122, .5), (.12, .11, .2), (.10, .003, .1)], 'strap', 16, .55, (True, False), grain=False)
 
 
-def urn(k, i): k.turned((0, 0, 0), Z, [(0, .075), (.018, .082), (.028, .045), (.050, .040), (.10, .095), (.19, .125), (.27, .105), (.325, .055), (.345, .062)], 'strap', 16, 1., (True, False), grain=False); k.turned((0, 0, .340), Z, [(0, .066), (.012, .070), (.045, .040), (.060, .014), (.075, .020), (.090, .010)], 'strap', 14, .9, (False, True), grain=False); [k.round([(s*.115, 0, .17), (s*.165, 0, .22), (s*.155, 0, .29), (s*.085, 0, .305)], .010, 'strap', 6, 1., (False, False), cap='strap') for s in (-1, 1)]; k.wind((0, 0, .335), .058, 2, .006, k.dye[0], seg=10)
+def mask(k, i):
+    """An ancestor's face in bronze and dark wood, for the wall over an altar: long, closed-eyed, with a ring of rays."""
+    S = k.S; c = np.array((0, -.03, .30)); A = np.linspace(0, math.tau, 25); R = [(1., 0.), (.96, .020), (.82, .042), (.60, .058), (.35, .066), (.0, .070)]
+    k.turned(c+(0, .028, 0), (0, -1, 0), [(0, .235), (.012, .245), (.020, .235), (.022, .15)], 'paint', 24, .8, (False, False), grain=False)
+    for q in range(16): a = q*math.tau/16; d = np.array((math.cos(a), 0, math.sin(a))); k.round([c+d*.215, c+d*(.315 if q % 2 else .275)-Y_*.006], [.013, .002], 'strap', 5, 1., (False, False), cap='strap')
+    k.m.grid(S.mat, np.array([[c+(math.cos(a)*.115*r*(1-.18*max(0, -math.sin(a))*r), -y-.004, math.sin(a)*.180*r) for a in A] for r, y in R]), np.array([[(.2+a*.1, S.v('strap', .2+.6*r)) for a in A] for r, y in R]), np.array([[(.62, .85, 1., 1.05, 1.1, 1.1)[g]*(.9+.15*chance(g, u)) for u in range(25)] for g in range(6)])[..., None]*np.ones(3), True, flip=False)
+    k.round([c+(0, -.066, .055), c+(0, -.088, .0), c+(0, -.092, -.035), c+(0, -.070, -.048)], [.008, .012, .017, .008], 'strap', 6, 1.1, (False, False), cap='strap')
+    for s in (-1, 1): k.round([c+(s*.020, -.068, .052), c+(s*.050, -.064, .066), c+(s*.082, -.050, .046)], [.006, .009, .004], 'strap', 5, 1.1, (False, False), cap='strap'); k.round([c+(s*.024, -.066, .020), c+(s*.048, -.064, .008), c+(s*.074, -.052, .020)], [.004, .0055, .003], 'strap', 5, .16, (False, False), cap='strap')
+    k.round([c+(-.034, -.058, -.092), c+(0, -.064, -.086), c+(.034, -.058, -.092)], [.003, .0065, .003], 'strap', 5, .16, (False, False), cap='strap')
+
+
+def arms(k, i, d=.35):
+    """Two arms from the wall, each through one eye of a clothes line that hangs clear of it."""
+    for s in (-1, 1): k.round([(s*.790, 0, .772), (s*.790, -d-.125, .790)], [.013, .010], 'beam0', 7); k.rail((s*.790, -.012, .60), (s*.790, -.012, .92), .05, .03); k.round([(s*.790, -.02, .62), (s*.790, -d*.55, .775)], .011, 'beam0', 6)
+
+
+def nailed(k, i): k.rope([(-.004, -.03, 0), (.010, -.036, -.10), (.004, -.03, -.22)], .004, 1., 5, False); [k.turned((.02*math.cos(j*2.4), -.03+.02*math.sin(j*2.4), -.10-.028*j), (0, 0, -1), [(0, .004), (.010, .020), (.028, .026), (.042, .014), (.046, .003)], 'clay', 8, np.array((.92, .72, .46))*(.8+.3*chance(j, i)), (False, False), grain=False) for j in range(6)]      # a string of onions
+def urn(k, i): k.turned((0, 0, 0), Z, [(0, .075), (.018, .082), (.028, .045), (.050, .040), (.10, .095), (.19, .125), (.27, .105), (.325, .055), (.345, .062)], 'strap', 16, 1., (True, False), grain=False); k.turned((0, 0, .340), Z, [(0, .066), (.012, .070), (.045, .040), (.060, .014), (.075, .020), (.090, .010)], 'strap', 14, .9, (False, True), grain=False); [k.round([(s*.110, 0, .165), (s*.142, 0, .172), (s*.166, 0, .200), (s*.172, 0, .235), (s*.162, 0, .268), (s*.138, 0, .288), (s*.105, 0, .290), (s*.078, 0, .282)], .009, 'strap', 6, 1., (False, False), cap='strap') for s in (-1, 1)]; k.wind((0, 0, .335), .058, 2, .006, k.dye[0], seg=10)
 def cushion(k, i): k.pad(0, 0, 0, .50, .44, .11, k.dye[i % 5], k.dye[(i+1) % 5])
 
 
@@ -236,7 +265,7 @@ def bed(k, i):
     k.round([(x, -.62, full(max(-W/2+.06, min(W/2-.06, x)), -.62)+.020) for x in np.linspace(-W/2+.04, W/2-.04, 9)], .030, 'cloth', 8, k.dye[1], squash=.7, cap='cloth'); k.pad(0, -.27, H+.05, .62, .36, .13, (.88, .80, .66), k.dye[1])
 
 
-SMALL = dict(papers=('book',), kitchen=('bowl', 'jug', 'jar', 'bowl', 'loaf'), household=('jug', 'bowl', 'cloth', 'pouch', 'box', 'basket', 'candle'), stores=('jar', 'powder', 'bottle', 'basket', 'pouch', 'jar', 'powder', 'box'), tools=('box', 'bowl'), offerings=('bowl', 'basket', 'candle', 'bowl', 'jug'))
+SMALL = dict(papers=('book',), kitchen=('bowl', 'jug', 'powder', 'loaf', 'basket', 'jar', 'pouch', 'bowl'), household=('jug', 'bowl', 'cloth', 'pouch', 'box', 'basket', 'candle'), stores=('jar', 'powder', 'bottle', 'basket', 'pouch', 'jar', 'powder', 'box'), tools=('box', 'bowl'), offerings=('bowl', 'basket', 'candle', 'bowl', 'jug'))
 SMALL['pitch'] = ('jug', 'box', 'bowl', 'basket', 'box')
 SMALL['for sale'] = ('jar', 'bottle', 'pouch', 'cloth', 'basket', 'powder', 'jug', 'box')
 TALL = dict(pouch=.14, powder=.08, mortar=.16, cutherbs=.05, openbook=.05, ink=.22, papers=.02, book=.26, lying=.16, bowl=.07, jug=.22, jar=.28, bottle=.29, basket=.15, loaf=.10, box=.11, cloth=.11, candle=.12, scroll=.04, plate=.20)
