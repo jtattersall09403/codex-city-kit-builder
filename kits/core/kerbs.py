@@ -36,11 +36,13 @@ def _sweep(f,m,rings,shift,chart):
     # One developed chart carries the grain across top, batter and exposed lip.
     # Both ends return below the bedding plane, keeping the shoulders of each
     # V-joint visible in grazing light without a separate spacer mesh.
+    lean=getattr(f,'lean',False)
     for a,b in zip(rings,rings[1:]):
         for i in range(len(chart)-1):
             p=(a[i],b[i],b[i+1],a[i+1])
             u,v=chart[i:i+2]
             f.face(m,p,shift,uv=((p[0][0],u),(p[1][0],u),(p[2][0],v),(p[3][0],v)))
+        if lean:continue         # the bed is under the paving
         # Return the solid below the bearing plane. Fan both ends from the
         # low heel to keep the hollow gutter cap from folding over itself.
         f.face(m,[a[-1],b[-1],b[0],a[0]],shift,uv=[v[:2] for v in (a[-1],b[-1],b[0],a[0])])
@@ -58,6 +60,12 @@ def cope(f,cuts,rng,mat,detail):
     scar=rng.uniform(.21,.79)
     loss=rng.uniform(.006,.031) if rng.random()<.79 else .003
     grain=(rng.random(),rng.random())
+    if getattr(f,'lean',False):
+        # The kerb is a real edge: its back, crown, worn arris and face, one length a stone, with its own height and colour.
+        w=.021+.5*loss;rings=[]
+        for t in (0,1):
+            z=top+fall*(t-.5);rings.append([(at(cuts,y,t),y,h) for y,h in ((back,-.02),(back,z-.021),(back+.03,z),(front-w,z+lean),(front,z+lean-w),(front+.014,-.02))])
+        return _sweep(f,mat,rings,grain,[0,.062,.098,.315,.357,.47])
     if f.lod:
         # Keep seam, heading, stagger and the actual shoulder in the far mesh.
         rings=[]
@@ -116,6 +124,12 @@ def runnel(f,cuts,rng,detail):
     trough=rng.uniform(.194,.234)
     rings=[]
     bevel=min(.16,rng.uniform(.021,.046)/length)
+    if getattr(f,'lean',False):
+        # The gutter is a hollow of three faces, one length a stone. Its joints are the change of colour and tilt.
+        cuts=[(*c[:2],-.001) for c in cuts]          # no gap, or the dark of the bed shows as a comb
+        for t in (0.,1.):
+            z=rise+tilt*(t-.5);rings.append([(at(cuts,y,t),y,h) for y,h in ((lo,z+.004),(trough,.010),(.342,z+fall),(.385,-.012))])
+        return _sweep(f,'basalt',rings,(rng.random(),rng.random()),[0,.207,.33,.376])
     stations=(0.,bevel,1-bevel*rng.uniform(.73,1.43),1.) if detail else (0.,.5,1.)
     for t in stations:
         end=t==0. or t==1.
@@ -166,7 +180,7 @@ class Return:
     def __init__(self,f,a,b,length,rise):
         self.host=f
         self.lod=f.lod
-        self.profile=getattr(f,'profile','source')
+        self.profile=getattr(f,'profile','source');self.lean=getattr(f,'lean',False)
         self.half=length*.5
         self.st=rise/length
         self.ct=max(0.,1-self.st**2)**.5
@@ -212,6 +226,7 @@ def bedding(f,p,q,length,start,end):
         heel,width=-.016,.016
     base=[(-half,heel),(half,heel),(half,width),(-half,width)]
     surface=-random.Random(seed+'/bed').uniform(.011,.017)
+    if f.lean:return f.face('basalt',[(*pt,surface) for pt in base])
     f.loft('basalt',[[(*pt,z) for pt in base] for z in (-.047,surface)],wrap=False)
 
 def fit(f,p,q,length,detail,start=0.,end=0.):

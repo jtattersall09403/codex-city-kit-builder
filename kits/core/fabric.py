@@ -20,12 +20,36 @@ def frame(a):
  return np.array(((cos(a),-sin(a),0),(sin(a),cos(a),0),(0.,0.,1.)))
 def around(x,y,a):
  return x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)
+LEAN_EDGE=.03          # a smaller knocked edge belongs to the normal map
+def lean_sides(r):
+ """Cuts round a turned thing at Skyrim's cost. A thin one has its light rolled round it (polish.rolled_normals)."""
+ return 5 if r<.012 else 6 if r<.06 else 8 if r<.25 else max(9,min(20,ceil(pi/math.acos(1-min(.3,.004/r)))))
+def lean_profile(profile,slack):
+ """The stations of a turned outline that stand out more than the slack from the line between their neighbours."""
+ p=[tuple(q) for q in profile];keep=[0,len(p)-1]
+ def split(a,b):
+  (z,r),(Z,R)=p[a],p[b];l=max(hypot(Z-z,R-r),1e-9);off=[abs((q[0]-z)*(R-r)-(q[1]-r)*(Z-z))/l for q in p[a+1:b]]
+  if off and max(off)>slack:c=a+1+off.index(max(off));keep.append(c);split(a,c);split(c,b)
+ split(0,len(p)-1);return [p[i] for i in sorted(keep)]
+def lean_path(path,slack):
+ """The stations of a run that bend it by more than the slack."""
+ p=np.asarray(path,float);keep=[0,len(p)-1]
+ def split(a,b):
+  if b-a<2:return
+  d=p[b]-p[a];q=p[a+1:b]-p[a];t=np.clip(q@d/max(d@d,1e-12),0,1);off=np.linalg.norm(q-t[:,None]*d,axis=1);c=int(off.argmax())
+  if off[c]>slack:keep.append(a+1+c);split(a,a+1+c);split(a+1+c,b)
+ split(0,len(p)-1);return p[sorted(set(keep))]
 class Fabric:
+ # Which pieces are cut as Skyrim cuts its own: LEAN(key) says yes. A city asks for it on its game export (docs/cost.md); a door never.
+ EASED=staticmethod(lambda key:False)
+ LEAN=staticmethod(lambda key:False)
  def __init__(self,key,lod=0,*,profile=None):
   self.profile=os.getenv('KIT_PROFILE','source') if profile is None else profile
   if self.profile not in ('game','source'):raise ValueError('Unknown fabrication profile')
   # Height over the piece's own zero above which a stone's knocked edge is left to the normal map. None: never.
   self.plain_above=None
+  self.eased=self.EASED(key)         # where the worn edges of the blocks are what draws the courses
+  self.lean=not lod and self.profile=='game' and bool(self.LEAN(key))
   self.raw={};self.key=key; self.lod=lod;self.faces=defaultdict(list);self.r=random.Random(key)
   self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[]
  @contextmanager
@@ -71,7 +95,15 @@ class Fabric:
    raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
-  high=not self.lod and self.plain_above is not None and self.profile=='game' and m not in WOOD and self.org[2]+(self.R@[x,y,z])[2]>self.plain_above
+  step=b>0 and m not in WOOD and h<.32 and max(w,d)>1.5 and .2<min(w,d)<.75
+  if self.lean and (step or b>0 and self.eased and m not in WOOD):b=max(b,LEAN_EDGE);as_course=as_course and self.eased
+  if self.lean and b<LEAN_EDGE:
+   if m in WOOD:
+    from worked import distant
+    shift=((x*.317+y*.284+z*.13+self.org@[.41,.27,.63])%1,(x*.738+y*.97+z*.543+self.org@[.23,.57,.19])%1)
+    return distant(self,m,x,y,z,w,d,h,shift,crosscut=exposed=='crosscut')
+   as_course=False
+  high=self.lean and b<LEAN_EDGE or not self.lod and self.plain_above is not None and self.profile=='game' and m not in WOOD and self.org[2]+(self.R@[x,y,z])[2]>self.plain_above
   if high:as_course=False
   if self.lod or high:b=0
   else:
@@ -144,7 +176,17 @@ class Fabric:
   for l,h in zip(rings,rings[1:]):
    for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
  def turn(self,m,x,y,profile,n=12,a=0,*,game_error=None):
-  if self.lod:n=max(5,n//2)
+  if self.lean:
+   R=max(r for _,r in profile);high=self.plain_above is not None and self.org[2]+profile[0][0]>self.plain_above
+   if R<=.024 and profile[-1][0]-profile[0][0]<.07:
+    # A nail head: five sides and a flat top. Its foot is in the wood.
+    ring=lambda q,z:[(x+q*cos(i*tau/5+a),y+q*sin(i*tau/5+a),z) for i in range(5)];top=ring(max(profile[-1][1],.6*R),profile[-1][0])
+    self.loft(m,[ring(R,profile[0][0]),top],cap=False,wrap=False);return self.face(m,top)
+   profile=lean_profile(profile,max(.002,R*(.15 if high else .06)));n=7 if high else min(lean_sides(R),max(n,9))
+   if n<9:
+    from polish import rolled_normals
+    rings=[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile];rolled_normals(self,m,rings);return self.loft(m,rings)
+  elif self.lod:n=max(5,n//2)
   else:
    from polish import circle, turned
    if self.profile=='game' and m in ('patina','freestone','ivory','basalt','ashlar','oldstone','worn','wet','splash','damp'):
@@ -210,6 +252,20 @@ class Fabric:
   self.loft(m,[[(x,y+d/2,z) for x,z in outline],[(x,y-d/2,z) for x,z in outline]])
  def arch(self,m,x,y,z,r,t,d,n=13,rise=None,key=True):
   rise=rise or r
+  if self.lean:
+   # One ring of stones, each its own colour: front, back, soffit and top. The joints between them are drawn by that change.
+   n=(5 if r<.3 else 7) if self.plain_above is not None and self.org[2]+z>self.plain_above else max(7,min(n,11));h=d/2
+   for i in range(n):
+    a,b=i*pi/n,(i+1)*pi/n;v=t*(1.28 if i==n//2 and key else 1);k=0*self.r.random() if d>.1 else 0;s=(self.r.random(),self.r.random())
+    p=lambda q,u,y_:(x+(r+q)*cos(u),y_,z+(rise+q)*sin(u));f_,g=y-h-k,y+h+k;run=r*(b-a)
+    self.face(m,[p(0,b,f_),p(0,a,f_),p(v,a,f_),p(v,b,f_)],s);self.face(m,[p(0,a,g),p(0,b,g),p(v,b,g),p(v,a,g)],s)
+    self.face(m,[p(0,a,f_),p(0,b,f_),p(0,b,g),p(0,a,g)],s,[(0,0),(run,0),(run,d),(0,d)]);self.face(m,[p(v,b,f_),p(v,a,f_),p(v,a,g),p(v,b,g)],s,[(run,0),(0,0),(0,d),(run,d)])
+    if i and r>.5 and m not in WOOD and m not in ('iron','bronze'):
+     # The mortar joint, drawn on the front in the stained stone.
+     w=.0065/(r+t);q=y-h-.0075;self.face('splash',[(x+(r+e)*cos(a+o),q,z+(rise+e)*sin(a+o)) for e,o in ((.004,w),(.004,-w),(t-.004,-w),(t-.004,w))],s)
+    if i in(0,n-1) or v>t:
+     for u,e in ((a,-1),(b,1)):self.face(m,[p(0,u,f_),p(v,u,f_),p(v,u,g),p(0,u,g)][::e],s)
+   return
   if self.lod:n=7
   elif (getattr(self,'profile','source')=='game' and m in ('iron','bronze')
         and not key and d<=.1):
