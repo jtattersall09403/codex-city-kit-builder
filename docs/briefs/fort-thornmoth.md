@@ -91,7 +91,7 @@ The rooms are Imperial shells that Argonian soldiers live in: mats beside old bu
 
 ## What a hand-over carries
 
-One clean picture of every side of the fort, each gate, the court, the wall walk, the quay, the boat shed and all five rooms, without stand-in trees, each read by a reader who is told nothing, and what it finds basic or broken is cured. `python tools/handover.py check fort-thornmoth` passes. A hand-over without them is sent back.
+One clean picture of every side of the fort, each gate, the court, the wall walk, the quay, the boat shed and all five rooms, without stand-in trees, each read by a reader subagent of your own that is told nothing (`docs/handover.md`), and what it finds basic or broken is cured. `python tools/handover.py check fort-thornmoth` passes. You wait for nobody's verdict: hand over and take your next item.
 
 ## Start
 
