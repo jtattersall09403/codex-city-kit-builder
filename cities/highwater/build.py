@@ -1,8 +1,9 @@
-"""python cities/highwater/build.py     Every model as a game file, its bases and its own sheets; check.py must pass first. NIFLY names nifly's folder."""
+"""python cities/highwater/build.py     Every model as a game file, its bases and its own sheets; check.py, below_check.py and backs.py must pass first. NIFLY names nifly's folder."""
 import json
 import math
 import sys
 
+import backs
 import below_check
 import check
 import far
@@ -18,7 +19,7 @@ FOLDER = "Argonia\\Highwater"
 
 
 def main():
-    if check.main()+below_check.main() and "--anyway" not in sys.argv:
+    if check.main()+below_check.main()+len(backs.main()) and "--anyway" not in sys.argv:
         raise SystemExit("not written")
     P = models.pieces()
     d = HERE/"draft"

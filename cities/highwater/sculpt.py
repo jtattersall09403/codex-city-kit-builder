@@ -130,7 +130,6 @@ def shards(M, spots, R, col=.8, mat=ROCK):
         T = P[H.simplices]
         n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
         T[(n*H.equations[:, :3]).sum(1) < 0] = T[(n*H.equations[:, :3]).sum(1) < 0][:, ::-1]
-        T = T[H.equations[:, 2] > -.75]                   # what lies on the ground is not seen
         Q = np.stack([T[..., 0]*c_-T[..., 1]*s_+x, T[..., 0]*s_+T[..., 1]*c_+y, T[..., 2]+z+s*.16], -1)
         k = np.abs(np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])).argmax(1)
         ij = np.array([(1, 2), (0, 2), (0, 1)])[k]

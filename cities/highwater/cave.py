@@ -265,7 +265,7 @@ def icicles():
         P[:, -1] = P[:, 0]
         u = R.random()
         UV = np.stack(np.broadcast_arrays(u+np.linspace(0, .22 if r < .2 else .45, sides+1)[None], u+up*t[:, None]*L/2.5), -1)
-        M.grid(FLOW, P, UV, np.array([.45, .66, .82, .92, 1., 1.05])[:, None, None]*np.ones((6, sides+1, 3))*R.uniform(.8, 1.), True, flip=up < 0)
+        M.grid(FLOW, P, UV, np.array([.45, .66, .82, .92, 1., 1.05])[:, None, None]*np.ones((6, sides+1, 3))*R.uniform(.8, 1.), True, flip=up > 0)
     for x, y, k in seeds:
         for i in range(R.randrange(3, 6)):
             u, v = x+R.gauss(0, .55), y+R.gauss(0, .55)

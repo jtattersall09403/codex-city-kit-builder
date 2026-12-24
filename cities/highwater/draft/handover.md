@@ -10,7 +10,7 @@ Python with numpy, scipy, shapely, Pillow, mapbox_earcut, embreex, scikit-image 
 |---|---|---|
 | `python cities/highwater/plan.py` | placements, spots, rain ponds, the ground, reservations | 2 s |
 | `python cities/highwater/spaces.py` | seven outdoor spaces, the cavern with its house, fires, held pieces, the pair of doors; checks the furniture | 15 s |
-| `python cities/highwater/build.py` | runs `check.py` and `below_check.py`, then writes models, far models, bases and sheets to `draft/Data` (git ignores it) | 60 s |
+| `python cities/highwater/build.py` | runs `check.py`, `below_check.py` and `backs.py`, then writes models, far models, bases and sheets to `draft/Data` (git ignores it) | 60 s |
 | `python cities/highwater/seen.py`, then `python tools/handover.py check highwater` | enters every gallery picture in `draft/seen.json`, then says what stands in no picture, is unread or is not cured | 5 s |
 | `python cities/highwater/backs.py` | every face whose back a walker can see | 5 s |
 | `python cities/highwater/look.py OUT`, `below.py OUT` | the pictures | 40 s each |
@@ -35,7 +35,7 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 249,230 in 118 draws, 67 once joined | 250,000 |
+| Outside | 249,555 in 118 draws, 67 once joined | 250,000 |
 | Its heaviest view | 227,473 in 63 draws once joined | |
 | The flower | 26,758 | 40,000, `big` |
 | A leaf | 15,130 to 15,858 | 40,000, `big` |

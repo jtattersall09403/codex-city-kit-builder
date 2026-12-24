@@ -38,7 +38,7 @@ def look(refs, eyes, name, skip=("HigMoss",), ground=None):
         if seen[of[i]] > 2:
             continue
         print("  ", of[i], T[i].mean(0).round(2), round(float(area[i]), 3), "from", np.round(eyes[bad[i]], 1))
-    return len(bad)
+    return [f"{name} {k[0]} {k[1]}: {v:.1f} m2 turned about" for k, v in C.items() if v > 4]        # slivers at a seam are none; a piece inside out is
 
 
 def main():
@@ -50,8 +50,10 @@ def main():
                 E.append((*p, max(plan.ground(*p), -.8)+1.65))
     n = look([(k, x, y, a, z) for k, x, y, a, z, _ in plan.site()], E, "outside:", ground=plan.land())
     E = [v[0] for k, v in below.VIEWS.items() if k not in ("plan", "roof")]
-    return n+look([(k, at[0], at[1], a, at[2]) for k, at, a in cave.placed()], E, "below:")
+    n += look([(k, at[0], at[1], a, at[2]) for k, at, a in cave.placed()], E, "below:")
+    print("FAULTS: "+"; ".join(n) if n else "no faults")
+    return n
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(bool(main()))
