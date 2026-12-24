@@ -167,3 +167,7 @@ The count at `e1af918` was 1,649,750 in the view, against 1,600,000. Cut from th
 - **Two faults found and cured:** the spout pipes were inside out, and a thin line ran out past the turret roofs.
 
 **Checks:** the walked checks find nothing over 4,346 things. The full tests: 1,465 pass, and the four that fail are the four that fail on `main`. No door leaf, casement, hatch or gate model changed.
+
+**Nine pictures with the lighter models**, asked for by the lead: the harbour front, the arena, the bathhouse, South Watch and Castle Giovesse from its road (`final-*.jpg`).
+
+**Left at 90:** from the air right beside a turret, the tiles of its roof look flat. Nobody can stand there: the wall walk is below the roof.
