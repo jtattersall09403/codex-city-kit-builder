@@ -1,6 +1,7 @@
 """python cities/dressing/build.py [--all]     Every piece as a game file, with its bases, its sheets and pieces.json. NIFLY names nifly's folder.
 
-A piece is written when its shape stands at 90 in progress/state.json; --all writes the rest too."""
+A piece is written when its shape stands at 90 in progress/state.json; --all writes the rest too, and so does a
+checkout without that work file, where the kit is finished."""
 import json
 import math
 import sys
@@ -31,7 +32,7 @@ def one(q):
 
 
 def main():
-    state = json.loads((HERE/'progress/state.json').read_text()); every = '--all' in sys.argv
+    f = HERE/'progress/state.json'; every = '--all' in sys.argv or not f.exists(); state = {} if every else json.loads(f.read_text())
     todo = [(w, k) for w in register.load() for k in WORDS if every or state.get(w, {}).get(k, [0])[0] >= 90]
     with Pool(4) as p: R = p.map(one, todo, 6)
     cost = nif.write([r[1] for r in R], FOLDER, LOOKS); d = HERE/'draft'; B = {}
