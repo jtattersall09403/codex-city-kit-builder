@@ -54,11 +54,23 @@ A reader who was told nothing looked at 24 pictures and was hard on them: 14 bro
 After that the lead asked for two things more, and both are done: along the first half of the room the hands stand up from the wall, open, with long spread fingers
 and their palms towards the way in, and there are fewer paws and paddles; and the kneeling figure's hair falls to her nape, over thinner roots that leave her legs clear.
 
+## The third sitting: form and material, after the budget was raised
+
+Every model was made again, since the first pictures were basic all through. The lead's new room was 250,000 triangles outside and 12 sheets.
+
+| Where | What was done |
+|---|---|
+| All bodies | two sizes of root are woven round every limb and sink into it, with loose ends; the feet are forked roots, the horns are round and the plumes stand in three rows |
+| The posts at the far end | fingers with knuckles, tapered |
+| The last figure | 49 strands of hair in three layers, finer skin, hands of seven-sided fingers; the grain runs down the face without a join |
+| The egg | three layers of strands that wrap, cross and split; a torn lip of three folds; two root props under it; a bound doorway; forked roots at the foot; a woven wall inside |
+| The beast | layered roots and doubled ribs on the back, a healed edge to the open belly, a woven tail that frays, spines that are broken bundles, and ribs and long roots inside |
+| The slump | an arch of woven roots with forks, a clodded bank with root ends and hanging strands |
+| The room of hands | every hand is grown as one mass with knuckles, webs, a hollow palm and claws, and its arm comes out of roots in the wall; roots run over the walls; the amber is drops with a body, in sockets of root |
+
 ## Left at 90
 
 - The reader took these for faults, and the [brief](../../../docs/briefs/teel-fen.md) asks for them: a face with no features, heads that stand on legs, a beast with no head, bodies that repeat from one to the next with small changes.
-- The amber at the end of the room is a flat strip in the wall. It is narrower now, and still flat.
-
 - A few slivers a millimetre or two wide can be seen from behind: 26 of 83,246 faces outside, 19 of 13,907 in the room of hands.
 - The bank behind the arch of the slump has straight edges close to, and a hair of sky shows between its strands. The marsh's own plants stand there in the game.
 - Looking along the room, some arms are seen end on against the dark and can pass for broken roots at first.
@@ -69,6 +81,9 @@ and their palms towards the way in, and there are fewer paws and paddles; and th
 
 | What | Why |
 |---|---|
+| The pictures are read once more after everything was made again, and not before | the old pictures showed models that no longer exist |
+| The room of hands is eight models and no longer four | none is over 40,000 triangles, and the game leaves out the lengths that are far off |
+| The last figure, the way down and the lengths of the room count as landmarks in the cost check, as the egg and the beast do | each is one thing of its kind, seen from a step away |
 | The lantern in the egg and the hearth under its lip stand 5 metres apart, and the cost check wants 8.4 | that measure is of street lamps; these are one light inside a shell and one outside it, and the brief asks for both |
 | The beast counts as a landmark in the cost check | it is entered, and the brief gives it 9,000 triangles |
 | All 34 figures are models of their own, 12 kinds with two or three shapes of each | a changed arm on one model shows as a copy at ten metres; a shape costs one small file and no more triangles on the screen |

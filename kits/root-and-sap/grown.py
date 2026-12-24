@@ -212,6 +212,8 @@ class Body:
             if not m.any():
                 continue
             _, s, th, r = q.near(T[m].reshape(-1, 3))
+            X = T[m].reshape(-1, 3)          # a mass goes on past the end of its line, and the grain with it
+            s = s+np.where(s <= 1e-9, np.minimum((X-q.P[0]) @ q.T[0], 0), 0)+np.where(s >= q.s[-1]-1e-9, np.maximum((X-q.P[-1]) @ q.T[-1], 0), 0)
             th, r = th.reshape(-1, 3), r.reshape(-1, 3)
             _, _, tc, rc = q.near(c[m])
             th = tc[:, None]+(th-tc[:, None]+math.pi) % (2*math.pi)-math.pi
@@ -222,21 +224,14 @@ class Body:
         A = np.linalg.norm(n, axis=1)/2
         w = UV[:, 1:]-UV[:, :1]
         a = abs(w[:, 0, 0]*w[:, 1, 1]-w[:, 0, 1]*w[:, 1, 0])/2*tile*tile
-        bad = a < .3*A
+        bad = a < .2*A
         if bad.any():
             t = T[bad]
-            nn = unit(n[bad])
-            x = np.cross(nn, np.where(abs(nn[:, 2:]) < .8, [[0, 0, 1.]], [[1., 0, 0]]))
-            for i, q in enumerate(L):          # across the limb's own round, so that neighbours agree
+            for i, q in enumerate(L):          # one flat sheet across the end of each limb, so that neighbours agree
                 m = who[bad] == i
-                if m.any():
-                    a, b, r = q.near(c[bad][m])[1:]
-                    j = np.clip(np.searchsorted(q.s, a)-1, 0, len(q.P)-2)
-                    w = c[bad][m]-(q.P[j]+(a-q.s[j])[:, None]*q.T[j])
-                    x[m] = np.cross(nn[m], unit(w))
-            x = unit(x)
-            y = np.cross(nn, x)
-            UV[bad] = np.stack([(t*y[:, None]).sum(-1), (t*x[:, None]).sum(-1)], -1)/tile
+                k = len(q.P)//2
+                UV_ = np.stack([t[m] @ q.B[k], t[m] @ q.A[k]], -1)/tile
+                UV[np.flatnonzero(bad)[m]] = UV_
         return UV
 
     def skin(self, M, step, faces, mat=STRAND, col=1., limbs=None, **k):
@@ -311,7 +306,7 @@ class Body:
         T = unit(np.gradient(P, axis=0))
         S = unit(np.cross(N, T))
         t = np.linspace(0, 1, n)
-        R = r*np.interp(t, [0, .12, .6, 1], [r0 if r0 is not None else .75, 1, .85, tip])*(1+.12*np.sin(t*9+r*400))
+        R = r*np.interp(t, [0, .12, .6, 1], [r0 if r0 is not None else .22, 1, .85, tip])*(1+.12*np.sin(t*9+r*400))
         A = np.linspace(-1.45, 1.45, sides)
         X = P[:, None]+(S[:, None]*np.sin(A)[None, :, None]*1.1+N[:, None]*(np.cos(A)-.62+lift)[None, :, None])*R[:, None, None]
         X[:, [0, -1]] -= N[:, None]*(.25*R+min(.012, .6*r))[:, None, None]          # the drawn face is flatter than the true one: the edges go well under it

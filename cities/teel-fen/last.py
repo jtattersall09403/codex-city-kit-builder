@@ -6,7 +6,7 @@ import numpy as np
 
 from hands import hand
 from people import Figure, X
-from stock import SKIN, STRAND, V, mesh, tube, unit
+from stock import SKIN, STRAND, Body, V, mesh, tube, unit
 from grown import spline  # noqa: E402,I001
 
 
@@ -67,7 +67,7 @@ def woman(face):
     # the body and the head are meshed apart, the head finer
     cut = .955
     B.skin(M, .012, 3400, SKIN, 1., lo=lo, hi=hi, agg=5, keep=lambda c: (c[:, 2] > -.105) & (c[:, 2] <= cut))
-    B.skin(M, .0055, 2900 if face else 1500, SKIN, 1., lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
+    B.skin(M, .0055, 2900 if face else 1500, SKIN, 1., limbs=[Body(1).limb([P(0, -.02, .16), P(0, .06, -.22)], [.10, .10], n=2), F.trunk], lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
     hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=7, segs=4, seed=3)
     hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=7, segs=4, seed=4)
     F.rootlets(7, .40, .62)          # thin, so that her legs are told from them

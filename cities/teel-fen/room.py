@@ -267,7 +267,29 @@ def pieces():
             spots.append((name, a, d, b, size))
     sockets(out["Hands4"])
     shut(out)
-    out["Hands4"].spots = spots
+    out = halves(out)
+    out["Hands8"].spots = spots
+    return out
+
+
+def halves(P):
+    """Each length in two, by where along the room a face lies, so that no model is over 40,000 triangles and the game leaves out what is far off."""
+    line = mid(np.linspace(0, END, 400))
+    far = lambda X: np.linalg.norm(X[:, None, :2]-line[None], axis=2).argmin(1)/399*END
+    out = {}
+    for i, m in enumerate(P.values()):
+        cut = (CUTS[i]+CUTS[i+1])/2
+        a, b = mesh.Mesh(), mesh.Mesh()
+        for mat, rows in m.parts.items():
+            for q in rows:
+                k = far(np.asarray(q[0]).mean(1)) < cut
+                for h, on in ((a, k), (b, ~k)):
+                    if on.any():
+                        h.parts.setdefault(mat, []).append(tuple(np.asarray(v)[on] for v in q))
+        for h in m.hulls:
+            (a if far(np.asarray(h).mean(0)[None])[0] < cut else b).hulls.append(h)
+        (a if CUTS[i] == 0 else b).boxes.extend(m.boxes)
+        out[f"Hands{2*i+1}"], out[f"Hands{2*i+2}"] = a, b
     return out
 
 
@@ -290,7 +312,7 @@ def record(spots):
     line = [R(*mid(s), 0) for s in np.linspace(1.0, END-3.2, 12)]
     room = dict(shell="RoomOfHands", title="The room of hands", operator="nobody", arrival=[*R(*mid(1.3), 0), 0.],
                 doors=[dict(id="teel-fen/hands/gap", slot="RoomOfHands", kind="entry", key="ARGTeelGap", position=door, turn=round(math.pi, 4), arrival=[*R(*mid(1.3), 0), 0.], leaf=False, partner="teel-fen/slump", what="the dark between two roots, from inside")],
-                refs=[dict(id=f"teel-fen/hands/{i}", key=f"ARGTeelHands{i}", pos=[0., 0., 0.], turn=0., scale=1) for i in (1, 2, 3, 4)],
+                refs=[dict(id=f"teel-fen/hands/{i}", key=f"ARGTeelHands{i}", pos=[0., 0., 0.], turn=0., scale=1) for i in range(1, 9)],
                 bounds=dict(lo=R(*lo), hi=R(*hi)), headroom=2.4, zones=[dict(zone="A", lo=R(lo[0], lo[1], 0), hi=R(*hi), floor=round(float(np.trapezoid(2*half(LEN)[0], LEN)), 1), headroom=2.4)],
                 checks=dict(half_way=R(*m, 0), end=R(*end, 0), wall=R(*(p+1.1*V(math.cos(a), math.sin(a))), 0)), routes=dict(way=line),
                 views=dict(way_in=[R(*mid(1.2), 1.62), R(*mid(7), 1.3), 24], half_way=[R(*mid(10.4), 1.62), R(*mid(16), 1.3), 24], end=[R(*mid(END-6.2), 1.62), R(*mid(END-1.4), .9), 26], back=[R(*mid(END-3), 1.62), R(*mid(END-9), 1.3), 24], mittens=[R(*(mid(3.6)+[.9, 0]), 1.62), R(*skin(5.0, 2.7)), 30], many=[R(*mid(6.2), 1.62), R(*skin(8.9, .55)), 30], good=[R(*(mid(21.6)-[.5, 0]), 1.62), R(*skin(23.0, .45)), 30], scar=[R(*(skin(END-3.1, .56, 1.05)[:2]), 1.62), R(*(skin(END-3.1, .56, .15)+(0, 0, .12))), 40], shut=[R(*skin(16.4, .75, 1.3)[:2], 1.62), R(*skin(16.4, .60, .2)), 38]),
@@ -302,7 +324,7 @@ def record(spots):
 
 def write():
     P = pieces()
-    room, S = record(P["Hands4"].spots)
+    room, S = record(P["Hands8"].spots)
     d = HERE/"draft"/"rooms"/"RoomOfHands"
     d.mkdir(parents=True, exist_ok=True)
     (d/"room.json").write_text(json.dumps(room, indent=1)+"\n")

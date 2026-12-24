@@ -498,8 +498,8 @@
    -164,
    -11,
    -19,
-   234,
-   511,
+   155,
+   317,
    205
   ]
  },
@@ -507,33 +507,81 @@
   "model": "Argonia\\TeelFen\\ARGTeelHands2.nif",
   "sig": "STAT",
   "obnd": [
-   -87,
-   461,
+   -104,
+   199,
    -17,
-   286,
-   1013,
-   204
+   234,
+   511,
+   202
   ]
  },
  "ARGTeelHands3": {
   "model": "Argonia\\TeelFen\\ARGTeelHands3.nif",
   "sig": "STAT",
   "obnd": [
-   -325,
-   819,
+   -31,
+   461,
    -17,
-   107,
-   1351,
-   383
+   286,
+   772,
+   204
   ]
  },
  "ARGTeelHands4": {
   "model": "Argonia\\TeelFen\\ARGTeelHands4.nif",
   "sig": "STAT",
   "obnd": [
+   -87,
+   673,
+   -16,
+   275,
+   1013,
+   193
+  ]
+ },
+ "ARGTeelHands5": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -227,
+   819,
+   -16,
+   107,
+   1140,
+   383
+  ]
+ },
+ "ARGTeelHands6": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -325,
+   1043,
+   -17,
+   -30,
+   1351,
+   199
+  ]
+ },
+ "ARGTeelHands7": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands7.nif",
+  "sig": "STAT",
+  "obnd": [
    -326,
    1269,
    -17,
+   66,
+   1688,
+   200
+  ]
+ },
+ "ARGTeelHands8": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -204,
+   1475,
+   -16,
    259,
    1899,
    227

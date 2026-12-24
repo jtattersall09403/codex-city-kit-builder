@@ -92,7 +92,7 @@ class Figure:
         lo = np.min([(L.P-L.R[:, None]).min(0) for L in B.limbs]+[a for a, _ in B.balls], 0)-.10          # a head can reach further back than any limb
         hi = np.max([(L.P+L.R[:, None]).max(0) for L in B.limbs]+[b for _, b in B.balls], 0)+.10
         lo[2] = -.17
-        B.skin(M, step, round(faces*1.12), self.mat, col, lo=lo, hi=hi, keep=lambda c: c[:, 2] > -.155)
+        B.skin(M, step, round(faces*1.08), self.mat, col, lo=lo, hi=hi, keep=lambda c: c[:, 2] > -.155)
         for f in self.late:
             f(M)
         self.rootlets(roots, flare)
@@ -172,7 +172,7 @@ def post(v):
             d = V(math.cos(t), math.sin(t), 0)
             l = F.g.uniform(.20, .42)
             q = F.g.uniform(.1, 1.5)
-            tube(F.M, [top+d*.075-(0, 0, .02), top+d*.135+(0, 0, .055), top+d*(.135+l*.35*q)+(0, 0, .055+l*.5), top+d*(.135+l*.10*q)+(0, 0, .055+l)], [.027, .023, .021, .014], 4, F.mat, .95, round_=1.3)
+            tube(F.M, spline([top+d*.075-(0, 0, .06), top+d*.135+(0, 0, .055), top+d*(.135+l*.35*q)+(0, 0, .055+l*.5), top+d*(.135+l*.10*q)+(0, 0, .055+l)], 9), [.024, .034, .025, .021, .028, .020, .018, .024, .009], 5, F.mat, F.g.uniform(.82, 1.08), round_=1.3)          # knuckles, though it had only been told of them
     return F.make(520, .03, roots=8, strands=6, flare=.7, thick=.036, more=more, seat=.5)
 
 
@@ -196,7 +196,7 @@ def twin(v):
             for i in range(k):
                 a = 2*math.pi*i/k+.4
                 q = V(math.cos(a), math.sin(a), 0)
-                tube(F.M, [t+q*.05, t+q*.085+d*.09, t+q*.075+d*F.g.uniform(.18, .27)], [.030, .025, .015], 4, F.mat, .95, round_=1.3)
+                tube(F.M, spline([t+q*.05-d*.04, t+q*.085+d*.09, t+q*.075+d*F.g.uniform(.18, .27)], 8), [.024, .034, .026, .029, .022, .012], 6, F.mat, .95, round_=1.3)
     return F.make(640, .03, roots=8, strands=6, flare=.65, thick=.034, more=more, seat=.5)
 
 

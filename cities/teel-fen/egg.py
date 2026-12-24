@@ -327,7 +327,7 @@ def gap():
     M = mesh.Mesh()
     w, h = GATE
     a = np.linspace(0, math.pi, 9)
-    M.poly(STRAND, [(-w/2-.18, 0, -.05), (w/2+.18, 0, -.05), *[((w/2+.18)*math.cos(q), 0, h-w/2+(w/2+.28)*math.sin(q)) for q in a]], col=.02)
+    M.poly(STRAND, [(-w/2-.18, 0, -.05), (w/2+.18, 0, -.05), *[((w/2+.18)*math.cos(q), 0, h-w/2+(w/2+.28)*math.sin(q)) for q in a]], col=0.)
     M.solid((0, .05, h/2), (w, .06, h))
     return M
 

@@ -19,7 +19,7 @@ SHEETS = {STRAND: 2048, SKIN: 1024, MUD: 1024, MOSS: 1024, AMBER: 512}
 
 def main(want):
     P = {k: m for k, m in {**models.finished(), **room_scene.shaded(room.pieces())}.items() if not want or k in want}
-    n = nif.write([dict(path=OUT/"Data"/"meshes"/"Argonia"/"TeelFen"/f"ARGTeel{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k == "Beast") for k, m in P.items()], r"Argonia\RootAndSap", LOOKS)
+    n = nif.write([dict(path=OUT/"Data"/"meshes"/"Argonia"/"TeelFen"/f"ARGTeel{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in ("Beast", "House", "Last", "LastFaced", "Mouth") or k.startswith("Hands")) for k, m in P.items()], r"Argonia\RootAndSap", LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
     f = OUT/"bases.json"
     B = json.loads(f.read_text()) if want and f.exists() else {}
