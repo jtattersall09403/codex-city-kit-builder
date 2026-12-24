@@ -143,7 +143,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
     bloom(p, B); street_green(p, B); stalls(p, B); uses.place(p, height)
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
-    for a, b in (((-24.6, -30., 32.), (-15.4, -58., 17.4)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
+    for a, b in (((-24.6, -30., 32.), (-20.6, -42.4, 25.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
