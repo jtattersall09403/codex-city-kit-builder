@@ -20,6 +20,7 @@
   {"id": "torn", "piece": "wide basket", "role": "store", "put": {"in": "dye side", "against": "w", "along": 1}, "why": "torn cloth as it was brought in", "pose": [-2.722, -0.662, 0.0, 2.1095], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"in": "zone:A", "height": 1.5, "hung": "n", "along": 0.36}, "why": "her pattern for a neat edge", "pose": [-0.341, 2.932, 1.163, 0.0], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "trays", "piece": "flat basket", "role": "dressing", "put": {"hung": "w", "in": "thread side", "along": "middle", "height": 1.3}, "why": "thread is coiled on it", "pose": [-2.619, 1.489, 0.915, 1.0627], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "cord", "piece": "hanging basket", "role": "dressing", "put": {"over": "thread side", "where": [0.2, 0.5], "foot": 1.96}, "why": "cord, off the damp boards", "pose": [-2.112, 0.948, 1.96, 0.0], "form": "ware:HungBasket"}
+  {"id": "cord", "piece": "hanging basket", "role": "dressing", "put": {"over": "thread side", "where": [0.2, 0.5], "foot": 1.96}, "why": "cord, off the damp boards", "pose": [-2.112, 0.948, 1.96, 0.0], "form": "ware:HungBasket"},
+  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 0.95}, "pose": [-0.016, 2.98, 0.384, 0.0], "form": "made:gideon:GidFurnRushWallMat"}
  ],
  "left_free": []}

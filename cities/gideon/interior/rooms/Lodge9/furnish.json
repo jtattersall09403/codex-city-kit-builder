@@ -21,6 +21,7 @@
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"in": "zone:A", "height": 1.6, "hung": "n", "along": 0.36}, "why": "her own, begun and not finished", "pose": [-0.388, 2.896, 1.264, 0.0], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "hat", "piece": "flat basket", "role": "dressing", "put": {"hung": "w", "in": "water side", "along": 0.0, "height": 1.5}, "why": "her hat", "pose": [-3.01, -0.103, 1.115, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "tray-2", "piece": "flat basket", "role": "dressing", "put": {"in": "sealed years", "height": 1.3, "hung": "e", "along": 0.95}, "why": "cloths are dried on it", "pose": [2.451, 1.784, 0.915, 5.2355], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "bed head", "where": [0.6, 0.6], "foot": 1.96}, "why": "a west wind holds the tide back an hour", "pose": [1.766, 1.087, 1.96, 0.0], "form": "King of the Murkmire.esp:198D13"}
+  {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "bed head", "where": [0.6, 0.6], "foot": 1.96}, "why": "a west wind holds the tide back an hour", "pose": [1.766, 1.087, 1.96, 0.0], "form": "King of the Murkmire.esp:198D13"},
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "boats in the harbour tonight", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 1.05}, "pose": [0.019, 2.979, 0.625, 0.0], "form": "made:gideon:GidFurnTallyBoard"}
  ],
  "left_free": [{"id": "pacing", "at": "sleeping side", "why": "she goes from the ledger to the shelf and back in the dark, so nothing stands between"}]}

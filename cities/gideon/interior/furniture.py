@@ -86,7 +86,7 @@ def _(m):
     x, y = carcass(m, 1.92, .74, .95, TAR)
     panelled(m, -x + .03, x - .03, .07, .89, y + .026, 4, TAR, n=1)
     boards(m, -x + .03, x - .03, y - .008, y + .003, .05, .90, 7, TAR, along='z')
-    ends(m, x, y, .07, .89, TAR)
+    ends(m, x, y, .045, .89, TAR)
     wd(m, -.95, .95, y + .02, y + .045, 0, .07, TAR, .85)
     boards(m, -x + .03, x - .03, -y + .02, y - .002, .375, .40, 2, TAR)
     boards(m, -x + .03, x - .03, -y + .02, y - .002, .05, .072, 2, TAR)
@@ -295,6 +295,45 @@ def _(m):
     craft.pin(m, (0, .034, 1.128), (0, .004, 1.128), .008, IRON, 'worn', 6, (False, True))
 
 
+def floor_cloth(m, w, d, cell, seed=0):
+    """A woven rug: two lengths sewn at the middle, each with its border and its fringe at the free end. It lies nearly flat."""
+    x = np.linspace(-w / 2, w / 2, 7)
+    for s in (-1, 1):
+        t = np.linspace(0, 1, 9)
+        wave = lambda a, b: .008 + .0035 * math.sin(a * 7 + seed) * math.sin(b * 5 + seed * 1.7) * (b > .02)
+        wool(m, [[(-s * a + .006 * math.sin(b * 9 + seed), s * b * d / 2, wave(a, b)) for a in x] for b in t], cell, both=False)
+        m.parts['cloth'][-1] = up(m.parts['cloth'][-1])
+
+
+def up(row):
+    """The row with every triangle's front to the ceiling."""
+    P, U, C, N = row
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] < 0
+    P, U, C, N = (np.where(n[:, None, None], a[:, ::-1], a) for a in (P, U, C, N))
+    return P, U, C, N * np.where(N[..., 2:] < 0, -1, 1)
+
+
+NORUG = 'small rug, woven rug (the same two in every house of the town)'
+
+
+@piece('red floor rug', 'small rug', 'rug', 'beside a bed or before a hearth, in a house with some money', NORUG)
+def _(m): floor_cloth(m, .92, 1.90, 'red', 1)
+
+
+@piece('ochre floor rug', 'small rug', 'rug', 'marsh dye on town wool, before a bed', NORUG)
+def _(m): floor_cloth(m, .88, 1.80, 'ochre', 4)
+
+
+@piece('rush floor mat', 'small rug', 'rug', 'poor or working rooms: three strips of plaited rush sewn side by side', NORUG)
+def _(m):
+    for k in range(3):
+        y = -.90 + .60 * k
+        weave(m, [[(a + .006 * (k % 2), y + b, .010 + .003 * math.sin(a * 9 + b * 7 + k)) for a in np.linspace(-.44, .44, 7)] for b in np.linspace(0, .60, 5)], both=False)
+        m.parts['fibre'][-1] = up(m.parts['fibre'][-1])
+    for y in (-.90, -.30, .30, .90):
+        craft.rope(m, [(a, y, .012) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
+
+
 # ---------------------------------------------------------------- offices, books, worship
 @piece('pigeonhole case', 'mid shelf', 'shelf', 'rolls, bonds, bills of lading: a hole to a ship or a family', 'bookcase, mid shelf (rolls roll out of them)', tops=((1.62, .88, .15, .03, None),))
 def _(m):
@@ -410,7 +449,7 @@ def _(m):
     flat(m, [(-.35, 1.272), (.35, 1.272), (.24, 1.33), (0, 1.36), (-.24, 1.33)], .16, .19)
 
 
-@piece('panelled screen', 'cloth rack', 'dressing', 'a bed in a room others walk through, a bath, a vestry', 'cloth rack, tapestry (one can be seen through, one needs a wall)')
+@piece('panelled screen', 'cloth rack', 'store', 'a bed in a room others walk through, a bath, a vestry', 'cloth rack, tapestry (one can be seen through, one needs a wall)')
 def _(m):
     P = [(-.80, .10), (-.27, -.10), (.27, .10), (.80, -.10)]
     for i, (a, b) in enumerate(zip(P, P[1:])):
@@ -455,7 +494,7 @@ def _(m):
         J.turned(m, (q, -.263, .892), (0, -1, 0), [(0, .012), (.006, .011), (.011, .001)], BRONZE, 'worn', 7, cap=False)
 
 
-@piece('court rail', 'long bench', 'dressing', 'where the public must stop: a court, a bank', 'long bench, counter (it must be seen through)')
+@piece('court rail', 'long bench', 'store', 'where the public must stop: a court, a bank', 'long bench, counter (it must be seen through)')
 def _(m):
     x = .96
     for i in (-1, 1):
@@ -550,7 +589,9 @@ def cask(m, c, L, r, S=OAK, n=14, col=1., chalk=False):
         q = np.interp(u, t, R) + .003
         a, b = u - .022, u + .022
         qa, qb = np.interp(a, t, R) + .004, np.interp(b, t, R) + .004
-        J.turned(m, (c[0] - L / 2, c[1], c[2]), (1, 0, 0), [(a * L, qa - .006), (a * L, qa), (b * L, qb), (b * L, qb - .006)], IRON, 'strap', n, cap=False)
+        # on the staves' own corners, so that no stave stands out through it
+        G = np.array([[(c[0] - L / 2 + L * w, c[1] + q * math.cos(k), c[2] + q * math.sin(k)) for k in A] for w, q in ((a, qa - .006), (a, qa), (b, qb), (b, qb - .006))])
+        m.grid('metal', G, [[(r * k / IRON.metres, IRON.v('strap', v)) for k in A] for v in (0., .1, .9, 1.)], 1., smooth=False)
     J.turned(m, (c[0], c[1], c[2] + r - .012), (0, 0, 1), [(0, .030), (.028, .026), (.030, .001)], TAR, 'end', 7, cap=False)
 
 
@@ -728,61 +769,6 @@ def _(m):
                 craft.rope(m, [(X, q, z - .045), (X, q, z + .004)], .0022, ROPE, sides=3, tail=False)
 
 
-@piece('shaving horse', 'grindstone', 'station', 'a bowyer or a paddle maker: he sits astride and his foot holds the stave', 'chopping block, work table (a stave wants a clamp)')
-def _(m):
-    bar(m, (0, -.72, .47), (0, .72, .52), .26, .06, OAK, arris=.012)
-    for y, s in ((-.55, -1), (.55, 1)):
-        for i in (-1, 1):
-            bar(m, (i * .24, y + s * .12, 0), (i * .085, y, .475 + .017 * s), .046, .046, up=(0, 1, 0), arris=.008)
-            peg(m, (i * .085, y, .52 + .020 * s), (0, 0, 1), r=.02)
-    bar(m, (0, -.70, .56), (0, .05, .80), .15, .035)                                       # the sloping table the stave lies on
-    wd(m, -.06, .06, .0, .05, .53, .78)
-    for i in (-1, 1):
-        bar(m, (i * .10, -.02, .14), (i * .10, -.21, .93), .028, .050, up=(1, 0, 0))
-    J.turned(m, (-.13, -.105, .492), (1, 0, 0), [(0, .014), (.26, .014)], IRON, 'worn', 6)
-    bar(m, (-.17, -.195, .87), (.17, -.195, .87), .075, .085, arris=.012)
-    J.turned(m, (-.24, -.025, .17), (1, 0, 0), [(0, .001), (.004, .019), (.476, .019), (.48, .001)], OAK, 'beam0', 7, cap=False)
-    r = np.random.default_rng(3)
-    for k in range(46):                                                                     # shavings, curled where they fell
-        a, d = r.uniform(0, math.tau), .10 + .30 * r.random() ** .7
-        c = np.array([d * math.cos(a) * .8, -.38 + d * math.sin(a), .003])
-        t, s, L = r.uniform(0, math.tau), .010 + .008 * r.random(), .03 + .03 * r.random()
-        u, w = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0]) * s
-        P = [c, c + u * L * .5 + [0, 0, .004], c + u * L * .8 + [0, 0, .016]]
-        for p, q in zip(P, P[1:]):
-            for Q in ([p - w, q - w, q + w, p + w], [p + w, q + w, q - w, p - w]):
-                m.quad('oak', *Q, [(.2, OAK.v('board1', .3)), (.22, OAK.v('board1', .3)), (.22, OAK.v('board1', .35)), (.2, OAK.v('board1', .35))], 1.15)
-
-
-@piece('rope wheel', 'spinning wheel', 'station', 'a roper: three strands are twisted by one turn of the wheel', 'spinning wheel (it spins thread), rope coil (only what comes of it)')
-def _(m):
-    q = legs(m, .30, .13, .52, .06, splay=.06)
-    boards(m, -.42, .42, -.19, .19, .52, .56, 2)
-    for i in (-1, 1):
-        wd(m, .06 - .028, .06 + .028, i * .12 - .02, i * .12 + .02, .56, 1.02)
-    c, R = np.array([.06, 0, .98]), .34
-    A = np.linspace(0, math.tau, 17)
-    for k in range(16):
-        a, b = A[k], A[k + 1]
-        p, w = (c + R * np.array([math.cos(t), 0, math.sin(t)]) for t in (a, b))
-        craft.member(m, p + (p - w) * .07, w + (w - p) * .07, .045, .05, OAK, 'beam0', arris=.004, up=((p + w) / 2 - c) / R, seed=k % 4, ends=(False, False))
-    for k in range(4):
-        a = k * math.pi / 4 + .2
-        d = np.array([math.cos(a), 0, math.sin(a)]) * (R - .02)
-        craft.member(m, c - d + [0, (k % 2) * .004, 0], c + d + [0, (k % 2) * .004, 0], .030, .026, OAK, 'beam1', up=(0, 1, 0), seed=k)
-    J.turned(m, c - [0, .24, 0], (0, 1, 0), [(0, .014), (.17, .014), (.171, .05), (.31, .05), (.312, .014), (.42, .014)], IRON, 'worn', 8)
-    bar(m, c - [0, .235, 0], c + [.0, -.235, -.16], .03, .014, OAK, up=(0, 1, 0))
-    J.turned(m, c + [0, -.225, -.15], (0, -1, 0), [(0, .010), (.02, .017), (.08, .017), (.10, .010)], OAK, 'beam0', 7)
-    wd(m, -.375, -.335, -.17, .17, .56, .90)
-    for k, y in enumerate((-.11, 0, .11)):                                                  # three hooks, each with its strand, drawn into one rope
-        z = .80 - .05 * (k == 1)
-        J.turned(m, (-.42, y, z), (1, 0, 0), [(0, .007), (.10, .007), (.101, .026), (.125, .026), (.126, .007), (.15, .007)], IRON, 'worn', 6)
-        craft.rope(m, [(-.42, y, z), (-.47, y * .85, z - .03), (-.56, y * .3, .62), (-.60, .0, .50)], .009, ROPE, sides=5, tail=False)
-        a = np.array([.06 + R * math.cos(2.1), y * .2, .98 + R * math.sin(2.1) + .03])
-        craft.rope(m, [(-.285, y, z + .027), a], .004, ROPE, sides=3, tail=False)
-    craft.rope(m, [(-.60, 0, .51), (-.62, .01, .30), (-.60, .02, .10), (-.50, -.02, .022), (-.36, -.10, .021), (-.22, -.02, .021), (-.30, .10, .021), (-.44, .06, .024), (-.46, -.04, .034), (-.34, -.06, .042)], .019, ROPE)
-
-
 @piece('linen press', 'cloth rack', 'station', 'a weaver, a dyer, a binder: a day under the screw and it lies flat', 'cloth rack, crate (weight without a screw)', tops=())
 def _(m):
     x = .36
@@ -835,7 +821,7 @@ def _(m):
     for i, z in ((-1, .80), (1, .74)):
         x = i * .385
         for a in (0, math.tau / 3, 2 * math.tau / 3):
-            craft.chain(m, [(x, y, 1.45), (x + .150 * math.cos(a + .5), y + .150 * math.sin(a + .5), z + .035)], IRON, 'bar', .085, .0055)
+            bar(m, (x, y, 1.45), (x + .150 * math.cos(a + .5), y + .150 * math.sin(a + .5), z + .035), .007, .007, IRON)
         m.lathe('metal', (x, y, z), [(.001, 0), (.09, .004), (.150, .022), (.165, .040), (.158, .040), (.142, .028), (.08, .012), (.001, .010)], 14, 1., vscale=4., wraps=1)
         P, U, C, N = m.parts['metal'][-1]
         a, b = BRONZE.rows['plate']
@@ -843,29 +829,6 @@ def _(m):
     for k, (r, h) in enumerate(((.05, .07), (.038, .055), (.028, .04))):                    # the town's stamped weights, chained to the post
         m2 = [(0, r), (h, r), (h + .006, r * .85), (h + .008, r * .3), (h + .03, r * .3), (h + .032, .001)]
         J.turned(m, (.385 + (-.07, .03, .08)[k], y + (.02, -.06, .05)[k], .757 + .01 * (k > 0)), (0, 0, 1), m2, BRONZE, 'worn', 8, cap=False)
-
-
-@piece('cobbler\'s bench', 'long bench', 'station', 'a cobbler: he sits at one end, what he needs lies in the wells at the other', 'long bench, work table (no wells, and too high for a boot between the knees)', tops=((.50, .24, .15, 0, None),), wells=True)
-def _(m):
-    bar(m, (-.68, 0, .455), (.68, 0, .455), .40, .045, OAK, arris=.012)
-    for i in (-1, 1):
-        for j in (-1, 1):
-            bar(m, (i * .60, j * .21, 0), (i * .50, j * .13, .44), .050, .050, up=(0, 1, 0), arris=.008)
-            peg(m, (i * .50, j * .13, .4775), (0, 0, 1), r=.018)
-    for a, b, c, d in ((.10, .68, -.20, -.185), (.10, .68, .185, .20), (.10, .115, -.185, .185), (.665, .68, -.185, .185)):
-        wd(m, a, b, c, d, .477, .545)
-    wd(m, .38, .392, -.185, .185, .477, .535)
-    wd(m, .392, .665, -.006, .006, .477, .53)
-    for y in (-.19, .19):
-        flat(m, [(.66, .477), (.68, .477), (.68, .74), (.64, .74), (.62, .60), (.60, .545), (.66, .545)], y - .010, y + .010)
-    boards(m, .655, .672, -.18, .18, .55, .74, 1, along='y')
-    wd(m, .56, .665, -.18, .18, .66, .675)
-    G = [[(-.42 + .19 * u, .16 * v, .478 + .030 * (1 - u ** 4) * (1 - v ** 4) - .012 * math.exp(-((u / .5) ** 2 + (v / .5) ** 2))) for u in np.linspace(-1, 1, 8)] for v in np.linspace(-1, 1, 7)]
-    U = [[(.15 + .02 * u, OAK.v('end', .5 + .3 * v)) for u in np.linspace(-1, 1, 8)] for v in np.linspace(-1, 1, 7)]
-    m.grid('oak', G, U, np.array([.62, .42, .32]))
-    for q in np.linspace(-.58, -.26, 6):
-        for y in (-.155, .155):
-            J.turned(m, (q, y, .479), (0, 0, 1), [(0, .008), (.005, .006), (.007, .001)], BRONZE, 'worn', 5, cap=False)
 
 
 # ---------------------------------------------------------------- seats
@@ -958,6 +921,38 @@ def model(name):
     return 'GidFurn' + ''.join(w.capitalize() for w in name.replace("'", '').split())
 
 
+def shorter(name, of, x, y=1., suits=None):
+    """The same joinery made for less room: its posts and boards keep their heights, its length and depth do not."""
+    p = PIECES[of]
+
+    def make(m):
+        q = Mesh()
+        p['make'](q)
+        for mat, rows in q.parts.items():
+            for P, U, C, N in rows:
+                n = N / [x, y, 1.]
+                m._put(mat, P * [x, y, 1.], U, C, n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-9))
+    more = dict(p['more'])
+    if 'sit' in more:
+        more['sit'] = ((0., more['sit'][0][1] * y),) if x < .8 else more['sit']
+        more['width'] = more['width'] * x
+    PIECES[name] = {**p, 'make': make, 'suits': suits or p['suits'], 'tops': tuple((h, a * x, b * y, c * y, e) for h, a, b, c, e in p['tops']), 'more': more}
+
+
+shorter('short cargo rack', 'cargo rack', .60, .80, 'a narrow hold')
+shorter('small casks', 'lashed casks', .74, .74, 'a narrow hold: two half casks')
+shorter('small cutting slab', 'cutting slab', .66, .84, 'a shed or a stair foot, where fish is cut')
+shorter('small candle frame', 'candle frame', .66, .90, 'a chandler with one room')
+shorter('small cooling rack', 'cooling rack', .66, .86, 'a kitchen or a smokehouse with little wall')
+shorter('short counter', 'panelled counter', .64, .86, 'a shop of one room: the seller behind it, the buyer before it')
+shorter('small linen press', 'linen press', .76, .84, 'a weaver or a dyer with one room')
+
+
+ONLY_CUT_DOWN = {'panelled counter', 'candle frame', 'cutting slab', 'cargo rack', 'linen press'}      # no room holds these at full length, only the shorter ones made from them
+for _name in ONLY_CUT_DOWN:
+    del PIECES[_name]
+
+
 def build(name):
     m = Mesh()
     PIECES[name]['make'](m)
@@ -1006,7 +1001,7 @@ def entry(name):
     B = [b for b in BANDS if b == 0 or b < h - .02] + [round(h, 3)]
     out['layers'] = []
     for a, b in zip(B, B[1:]):
-        g = unary_union([MultiPoint(p).convex_hull.buffer(.006, quad_segs=1) for p in cut(T, a, b)]).buffer(.02, quad_segs=1).buffer(-.02, quad_segs=1).simplify(.012)
+        g = unary_union([MultiPoint(p).convex_hull.buffer(.006, quad_segs=1) for p in cut(T, a, b)], grid_size=1e-5).buffer(.02, quad_segs=1).buffer(-.02, quad_segs=1).simplify(.012)
         o = [np.round(np.array(p.exterior.coords)[:-1], 3).tolist() for p in get_parts(g) if p.area > .0004]
         if o:
             out['layers'].append(dict(z=[float(a), float(b)], outlines=o))

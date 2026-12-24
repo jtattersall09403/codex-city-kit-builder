@@ -58,6 +58,7 @@ def room(fn):
     ROOMS[fn.__name__] = fn
     return fn
 
+OURS = HERE / 'ours.json'                                                          # the made pieces (furniture.py) of each room: what each stands in for, what was added, what gave way
 
 class Fit:
     """One room as it is furnished: its parts, its things, and who owns what stands in it."""
@@ -226,10 +227,12 @@ class Fit:
             for rows in walls.values():
                 for n, r in enumerate(rows):
                     r['put']['along'] = round((n + .5) / len(rows), 2) if key == 'hung' or len(rows) == 1 else round(n / (len(rows) - 1), 2)
-        for r in self.things:
-            if r['id'] in found:
-                r.update(found[r['id']] or dict(put=None))
-        self.things += [dict(r) for r in found.get('+', []) if r['id'] not in {q['id'] for q in self.things}]
+        ours = json.loads(OURS.read_text()).get(self.name, {}) if OURS.exists() else {}
+        for step in (found, ours):                     # where it fits; then which of them is a piece of our own making, and what gave way to one
+            for r in self.things:
+                if r['id'] in step:
+                    r.update(step[r['id']] or dict(put=None))
+            self.things += [dict(r) for r in step.get('+', []) if r['id'] not in {q['id'] for q in self.things}]
         gone = {r['id'] for r in self.things if r['put'] is None}
         self.things = [r for r in self.things if r['id'] not in gone and not {r['put'].get(k) for k in ('on', 'at')} & gone]
 
