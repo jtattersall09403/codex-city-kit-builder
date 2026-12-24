@@ -77,6 +77,6 @@
 "yaw":-1.5708,"scale":1,"section":"Tsonac/CarversYard"},
 {"id":"tsonac/af036a58e8a77237","mesh":"ARGTsoInBowl1726","type":"STAT","slot":null,"position":[172.802,9.8,136.5],
 "yaw":-3.14159,"scale":1,"section":"Tsonac/CarversYard"},
-{"id":"tsonac/4e3622302fe2552b","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/CarversYard.1","position":[288.19,63.98,0.0],
-"yaw":1.57059,"scale":1,"section":"Tsonac/CarversYard"}],
+{"id":"tsonac/4e3622302fe2552b","mesh":"ARGTsoLeaf","type":"DOOR","slot":"Tsonac/CarversYard.1","position":[288.199,21.98,0.0],
+"yaw":4.71219,"scale":1,"section":"Tsonac/CarversYard"}],
 "serves":["general-trade","stone-landing"]}

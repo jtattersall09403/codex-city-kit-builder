@@ -35,7 +35,7 @@
   {"id": "roots-w", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "table-w", "where": [0.3, 0.3]}, "why": "strung roots", "pose": [1.608, 3.265, 2.2, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "star-w", "piece": "woven star", "role": "dressing", "put": {"hung": "s", "in": "zone:C", "along": 0.5, "height": 1.8}, "why": "over the beds", "pose": [3.121, 0.08, 1.464, 3.1416], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "basket-w", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.12}, "why": "clothes that need mending", "pose": [0.99, 6.997, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "cloth-w", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:C", "along": 0.88, "height": 1.5}, "why": "the one good thing from the mother's house", "pose": [5.024, 2.435, 0.537, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "cloth-w", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:C", "along": 0.88, "height": 1.5}, "why": "the one good thing from the mother's house", "pose": [5.595, 2.435, 0.537, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
   {"id": "mat-w", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "a mat after all, a worn one", "pose": [1.419, 1.574, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "wood-e", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:B", "along": 0.5}, "why": "cut small and stacked straight", "pose": [10.132, 3.243, 0.0, 3.1416], "form": "ware:SplitLogs"},
   {"id": "meal-e2", "piece": "lidded basket", "role": "store", "put": {"against": "s", "in": "zone:B", "along": 0.37}, "why": "white meal, for guests", "pose": [11.007, 3.253, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
@@ -47,7 +47,7 @@
   {"id": "fish-e", "piece": "hanging basket", "role": "dressing", "put": {"over": "food-e", "where": [0.5, 0.85]}, "why": "smoked fish", "pose": [13.265, 3.706, 2.324, 0.0], "form": "ware:HungBasket"},
   {"id": "mat-e3", "piece": "rush rug", "role": "dressing", "put": {"at": "chest-e", "side": "front", "gap": 0.02}, "why": "the good mat", "pose": [12.429, 5.686, 0.0, 4.7124], "form": "ware:RushRug"},
   {"id": "basket-e", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:D", "along": 0.88}, "why": "linen", "pose": [12.673, 2.234, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "cloth-e2", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:D", "along": 0.12, "height": 1.5}, "why": "the second good cloth", "pose": [7.886, 2.437, 0.537, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
+  {"id": "cloth-e2", "piece": "woven panel", "role": "dressing", "put": {"hung": "n", "in": "zone:D", "along": 0.12, "height": 1.5}, "why": "the second good cloth", "pose": [7.265, 2.437, 0.537, 0.0], "form": "King of the Murkmire.esp:0C1E6C"},
   {"id": "bench-e", "piece": "back bench", "role": "seat", "put": {"against": "n", "in": "zone:B", "along": 1}, "why": "buyers are asked to sit", "user": "buyers", "pose": [11.988, 6.913, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC9"},
   {"id": "jar-e2", "piece": "wide jar", "role": "store", "put": {"against": "n", "in": "zone:D", "beside": "basket-e", "to": "right"}, "why": "washing water", "pose": [13.209, 2.231, 0.0, 0.0], "form": "ware:StoreJar"}
  ],

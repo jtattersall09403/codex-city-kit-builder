@@ -26,7 +26,7 @@
   {"id": "traps", "piece": "crate", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.75}, "why": "snares and stakes", "pose": [7.9, 1.481, 0.0, 4.7124], "form": "ware:OpenCrate"},
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.5, 0.5]}, "why": "smoked meat", "pose": [5.708, 0.558, 2.704, 0.0], "form": "ware:HungBasket"},
   {"id": "roots", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "jar", "where": [0.5, 0.15]}, "why": "strung roots", "pose": [7.839, 0.342, 2.601, 0.0], "form": "Skyrim.esm:034D2C"},
-  {"id": "trophy-2", "piece": "feather hanging", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.65}, "why": "the second best bird", "pose": [7.255, 5.19, 1.216, 0.0], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "trophy-2", "piece": "feather hanging", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.65}, "why": "the second best bird"},
   {"id": "shelf", "piece": "wall shelf", "role": "store", "put": {"hung": "w", "in": "zone:A", "along": 0.5, "height": 1.55}, "why": "crocks", "pose": [0.267, 2.743, 1.397, 1.5708], "form": "ware:WallShelf"},
   {"id": "shelf-goods", "role": "goods", "put": {"on": "shelf"}, "goods": "kitchen", "owner": "the hunters", "amount": "full", "why": "crocks and a salt box"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 1, "height": 1.75}, "why": "the bread tray", "pose": [0.13, 5.078, 1.365, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
