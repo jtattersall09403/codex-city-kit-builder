@@ -14,6 +14,12 @@ def _reed(f,m,path,r,n=5,*,loop=False,guide=(0,0,1)):
     """Stroke a bent stalk or a continuous waling, with grain along its axis."""
     path=np.asarray(path)
     if f.profile=='game' and np.max(r)<.03:n=min(n,4)
+    if f.lean:
+        n=min(n,4 if np.max(r)<.05 else 5)
+        if loop and len(path)>24:path=path[::ceil(len(path)/36)]
+        elif not loop and np.isscalar(r) and len(path)>2:
+            from fabric import lean_path
+            path=lean_path(path,max(.012,.6*r))
     radii=[r]*len(path) if np.isscalar(r) else r
     rings=[]
     for j,p in enumerate(path):
@@ -104,6 +110,47 @@ def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False,retu
                 f.face(mat,[B,D,C,A],shift)
 
 
+# The thatched picture (kits/materials/baked.py): twelve sheaves across and five courses up.
+SHEAVES,COURSES,GAUGE=12,5,(.30,.72)
+SHEET=COURSES*GAUGE[1]
+
+
+def patch(f):
+    """The patch of real sheaves the picture is taken from, on a flat bed. It repeats."""
+    w,g=GAUGE;rng=Random('thatch/patch');pt=lambda u,v,z:(u,SHEET-v,z)
+    f.face('rush',[(-1,-1,-.02),(SHEAVES*w+1,-1,-.02),(SHEAVES*w+1,SHEET+1,-.02),(-1,SHEET+1,-.02)])
+    for j in range(COURSES):
+        for i in range(SHEAVES):
+            _bundle(f,pt,(i+.5+.362*j)*w%(SHEAVES*w),w,(j+1)*g,j*g-.07,rng.uniform(.03,.13),.16,1,rng)
+
+
+def painted(f):
+    import baked
+    return f.lean and baked.has('thatch')
+
+
+def _loose():
+    from leafsheet import enabled
+    return enabled()
+
+
+def _course(f,pt,rows,cells,*,skin=None,under=False,flip=False):
+    """One course of the roof: the picture from the ragged lower lip up to under the next course, and the lip's own cut face.
+    rows is [(u, lip v, head v)] along the course; cells counts sheaves along u from the first station."""
+    skin=skin or f.face;g=GAUGE[1];shift=(sum(map(ord,f.key))*.137%1,0.)
+    for (a,p,r,za,ca),(b,q,s,zb,cb) in zip(rows,rows[1:]):
+        c=lambda n:n/SHEAVES*SHEET;d=lambda v,top:(v-top)/COURSES/g*SHEET
+        k=[pt(a,p,za),pt(b,q,zb),pt(b,s,.03),pt(a,r,.03)];uv=[(c(ca),-d(p,r)),(c(cb),-d(q,s)),(c(cb),0),(c(ca),0)]
+        o=slice(None,None,-1) if flip else slice(None)
+        skin('thatch',k[o],shift,uv[o]);low=-.05 if under else .0
+        skin('rush',[k[1],k[0],pt(a,p-.07,low),pt(b,q-.07,low)][o])
+        if _loose():
+            # Reeds that worked loose hang over the lip and break its line.
+            w=(.25,.5) if int(ca*7)%2 else (.5,.25);v,h=(.17,-.13) if under else (.20,.075)
+            f.face('leafcards',[pt(a,p+v,h),pt(b,q+v,h),pt(b,q-.05,zb+.007),pt(a,p-.05,za+.007)][o],uv=[(w[0],0),(w[1],0),(w[1],.499),(w[0],.499)][o])
+        if under:skin('rush',[pt(b,q-.07,low),pt(a,p-.07,low),pt(a,p-.3,-.159),pt(b,q-.3,-.159)][o])         # and its underside, back to the bed
+
+
 # The continuous mat, the applied patterned band and the tied ribs share a datum.
 _TIERS=(4.918,4.199,3.414,2.665,1.989,1.398,.913,.584)
 
@@ -125,6 +172,7 @@ def _pt(a,r,h=0):
 
 
 def _loop(f,a0,r,z,thick,m='cord',*,wave=0,n=48):
+    if f.lean:wave,n=0,36         # the lay of the cord is in its picture
     if f.profile=='game' and n>60:n=n*2//3      # 144 to 96, 84 to 56: whole waves of four points still
     _reed(f,m,[_pt(a0+tau*j/n,r+wave*sin(j*pi*.5),
                     z+wave*cos(j*pi*.5)) for j in range(n)],thick,5,loop=True)
@@ -133,7 +181,7 @@ def _loop(f,a0,r,z,thick,m='cord',*,wave=0,n=48):
 def _round_bed(f):
     # No giant turned block. The underside wraps beneath the eave and comes
     # back up to a recessed smoke baffle. Every lower arris has full cover.
-    count=24 if f.lod else 72
+    count=24 if f.lod or painted(f) else 72
     for j in range(count):
         a,b=tau*j/count,tau*(j+1)/count
         def ring(t):
@@ -145,7 +193,7 @@ def _round_bed(f):
             return [_pt(t,4.851,-.058),_pt(t,4.896,.075),
                     *[_pt(t,r,-.014) for r in _TIERS[1:]],_pt(t,.432,.005)]
         p,q=ring(a),ring(b)
-        for i in range(len(p)-1):
+        for i in ((0,) if painted(f) else range(len(p)-1)):         # the mat above is under the painted courses
             f.face('rush',[p[i],q[i],q[i+1],p[i+1]])
         # Follow the bell on the underside too. A straight soffit chord
         # would pass through the cove and obscure the middle bindings.
@@ -156,12 +204,12 @@ def _round_bed(f):
         for u,v,r,w in [(a,b,4.85,0),(b,a,.432,-1)]:
             p0,p1=(p[w],q[w]) if not w else (q[w],p[w])
             f.face('rush',[_pt(u,r,-.159),_pt(v,r,-.159),p1,p0])
-        f.face('shadow',[p[-1],q[-1],(0,0,6.671)])
+        f.face('shadow',[q[-1],p[-1],(0,0,6.671)])
 
 
 def _crown(f,rng):
     # A ring of split rush stakes opens round a dark, recessed smoke throat.
-    n=14 if f.lod else 32
+    n=14 if f.lod else 18 if f.lean else 32
     for j in range(n):
         a=j*tau/n
         b=a+rng.uniform(-.042,.042)
@@ -169,7 +217,7 @@ def _crown(f,rng):
         radius=.627+rng.uniform(-.092,.061)+.049*sin(7*a)
         _reed(f,'rush' if j%3 else 'straw',[_pt(a,.525,-.088),_polar(a,.428,7.145),
               _polar(b,radius,tip)],(.062,.044,.031),3 if f.lod else 9,guide=(1,0,0))
-    for j in range(1 if f.lod else 5):
+    for j in range(1 if f.lod else 3 if f.lean else 5):
         z=7.118 if f.lod else 6.994+.072*j
         r=.517+.017*abs(2-j)
         _reed(f,'cord' if j!=1 else 'drift',[_polar(t,r+.009*sin(10*t+j),
@@ -184,6 +232,10 @@ def round_thatch(f,home=True):
     _crown(f,rng)
     if f.lod:return
     for j,(r,s) in enumerate(zip(_TIERS,_TIERS[1:])):
+        if painted(f):
+            # Each course steps over the next in the outline; the sheaves on it are the picture's.
+            n=round(tau*r/(.34 if not j else .62));total=round(tau*r/GAUGE[0]);cut=[rng.uniform(.0,.1) if j else rng.uniform(.016,.179)+.066*cos(5*tau*i/n)-.081*cos(12*tau*i/n) for i in range(n)];lift=[(.178 if j<4 else .143)*rng.uniform(.9,1.1) for _ in cut]
+            _course(f,_pt,[(tau*i/n,r+.03+cut[i%n],s-.06,lift[i%n],total*i/n) for i in range(n+1)],total,under=not j);continue
         count=round(tau*r/.302)
         for k in range(count):
             a=tau*(k+.362*j)/count
@@ -198,11 +250,11 @@ def round_thatch(f,home=True):
     for r,z in [(4.46,.165),(1.776,.18),(1.123,.145)]:
         n=144 if r>2 else 84
         _loop(f,0,r,z,.057,'drift',n=n)
-        for j in (-1,1):
+        for j in ((1,) if f.lean else (-1,1)):
             _loop(f,0,r+j*.05,z+.032,.036,wave=.018*j,n=n)
         for j in range(12):
             a=tau*j/12
-            for s in (-1,1):
+            for s in ((1,) if f.lean else (-1,1)):
                 path=[_pt(a+t*.118/r,r+s*t*.114,z+.106*(1-t*t)) for t in (-1,-.62,0,.62,1)]
                 _reed(f,'cord',path,.028,5)
 
@@ -254,11 +306,21 @@ def hem(f):
     from fibre_stock import strand,master
     full=master(f)
     rng=Random('rotated/fringe/'+f.key)
-    for j in range(48 if f.lod else 191):
-        a=tau*j/(48 if f.lod else 191)
+    slim=painted(f);turns=48 if f.lod else 96 if slim else 191
+    if slim:
+        # The ragged lip itself, a picture of cut reeds with see-through gaps, in two rows: the back one hangs lower in the shade.
+        from leafsheet import enabled
+        n=48 if enabled() else 0
+        def lip(a,d,z):return _polar(a,5.054-.089*cos(12*a)+.082*sin(7*a)+d,3.114+.111*cos(12*a)+z)
+        for row,(top,d,drop,off) in enumerate(((-.03,-.10,.50,.37),(.045,.03,.42,0.))):
+            for j in range(n):
+                a,b=((j+off+k)*tau/n for k in (0,1));u=(.25,.5) if (j+row)%2 else (.5,.25)
+                f.face('leafcards',[lip(a,d+.05,top-drop),lip(b,d+.05,top-drop),lip(b,d,top),lip(a,d,top)],uv=[(u[0],0),(u[1],0),(u[1],.499),(u[0],.499)])
+    for j in range(turns):
+        a=tau*j/turns
         r=5.054-.089*cos(12*a)+.082*sin(7*a)
         height=3.114+.111*cos(12*a)
-        n=1 if f.lod else 4
+        n=1 if f.lod else 2 if slim else 4
         for i in range(n):
             b=a+(i-n*.5)*.0068
             s=r+rng.uniform(-.026,.088)
@@ -281,9 +343,9 @@ def hem(f):
                 # Keep the original cluster centres and random sequence.
                 # Pair short adjacent cuts, then spend the saved stations
                 # on visible changes in direction of the trailing growth.
-                if (i+j)%2==0:
+                if slim or (i+j)%2==0:
                     if not full:del path[1]
-                    strand(f,path,max(.006,w*5)*1.86,mat=m,
+                    strand(f,path,max(.006,w*5)*(2.6 if slim else 1.86),mat=m,
                            sides=3,ends=.398)
                 continue
             # The distant silhouette is visible underneath and across
@@ -297,7 +359,7 @@ def hem(f):
 
         # Salt and trailing moss break up the waterline, especially by the ribs.
         if f.lod or rng.random()>.157+.105*sin(8*a):continue
-        for i in range(rng.randint(2,6)):
+        for i in range(rng.randint(1,4) if slim else rng.randint(2,6)):
             b=a+rng.uniform(-.032,.032)
             r0=r+rng.uniform(-.081,.028)
             w=rng.uniform(.00094,.0022)
@@ -330,6 +392,13 @@ def hem(f):
                         if np.linalg.norm(pt-a0-(b0-a0)*t0)<.0063:continue
                     keep.append(pt)
                 path=keep
+            if slim:
+                # A hanging strip, seen from both sides, narrowing to its tip.
+                from fabric import lean_path
+                path=lean_path(path,.03);t=np.array([cos(b),sin(b),0.]);m=len(path)-1
+                for h,(p,q) in enumerate(zip(path,path[1:])):
+                    u,v=(.03+3*w)*(1-.8*h/m),(.03+3*w)*(1-.8*(h+1)/m);f.sheet('moss',[p-t*u,p+t*u,q+t*v,q-t*v],(rng.random(),rng.random()))
+                continue
             strand(f,path,.006+w*3,mat='moss',sides=4 if full else 3,ends=.26)
             for frond in branches:
                 strand(f,frond,.0057,mat='moss',sides=3,ends=.23)
@@ -346,6 +415,9 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
     for j in range(rows):
         edge=j==0
         v=foot-step*j
+        if painted(f):
+            n=max(2,round(width/(.36 if edge else .7)));top=head if j==rows-1 else v-step-.06;flip=np.cross(np.subtract(pt(.1,v,0),pt(0,v,0)),np.subtract(pt(0,v-.1,0),pt(0,v,0)))[2]<0
+            _course(f,pt,[((i/n-.5)*width,v+.03+rng.uniform(.0,.09)+(.039*cos(3.19*(i/n-.5)*width+j)),top,(.173 if edge else .148)*rng.uniform(.9,1.1),count*.85*i/n) for i in range(n+1)],count,skin=skin,under=edge,flip=flip);continue
         if f.lod and outshut:
             # Distant sheaves break across the pole bays. Keep a deeper cut
             # at the eave where the near roof folds round the rain stop.
@@ -409,9 +481,10 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
                                   pt(b,v+s*.061,.002),pt(a,v+s*.061,.002)])
     if f.lod:return
     # Cut reed ends wrap over the rain stop at the foot of each bay.
-    for i in range(ceil(width/.031)):
-        x=(i+rng.uniform(.143,.885))*width/ceil(width/.031)-width/2
-        w=rng.uniform(.008,.029)
+    ends=ceil(width/(.09 if painted(f) else .031))
+    for i in range(ends):
+        x=(i+rng.uniform(.143,.885))*width/ends-width/2
+        w=rng.uniform(.008,.029)*(1.6 if painted(f) else 1)
         v=foot+rng.uniform(.068,.201)
         h=rng.uniform(-.247,-.092)
         a=rng.uniform(.042,.164)
@@ -420,6 +493,8 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
         tip=pt(x+rng.uniform(-w,w),v+.049,h)
         m='straw' if rng.random()<.134 else 'rush'
         phase=(rng.random(),rng.random())
+        if painted(f):
+            f.sheet(m,[base[1],fold[0],tip,fold[2]],phase);continue
         # Retain all three folds and the closed point. A single root
         # under the bunch replaces the two broad shoulder quads.
         for j in range(2):
@@ -440,7 +515,9 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
     n=round(width/.119)
     for t in (.244,.731):
         v=foot-(foot-head)*t
-        for side in (-1,1):
+        if f.lean:
+            _reed(f,'drift',[pt((i/3-.5)*(width+.012),v,.185) for i in range(4)],.037,5)
+        for side in (() if f.lean else (-1,1)):
             path=[pt((i/n-.5)*(width+.012),v+side*.028+.014*cos(i*1.9)*side,
                      .179+.016*sin(i*1.9)*side) for i in range(n+1)]
             _reed(f,'cord' if side<0 else 'drift',path,.029,4 if compact else 5)
@@ -471,11 +548,11 @@ def lean(f,width,front,lift):
 def post_binding(f,x,y,z,r,n,*,buried=None):
     """Continuous wound joint, omitting the buried caps of adjacent turns."""
     if f.lod:return
-    count=30 if f.profile!='game' else 10
+    count=30 if f.profile!='game' else 9 if f.lean else 10
     last=None
     # For the game a turn is a crest and a hollow; its shoulder is the normal map's.
-    for k in (range(n*3+1) if f.profile!='game' else [v for v in range(n*3+1) if v%3!=1]):
-        radius=r+(-.013 if k%3==0 else .011)
+    for k in ((0,n*3) if f.lean else range(n*3+1) if f.profile!='game' else [v for v in range(n*3+1) if v%3!=1]):
+        radius=r+(.008 if f.lean else -.013 if k%3==0 else .011)
         ring=[]
         for j in range(count):
             a=tau*j/count

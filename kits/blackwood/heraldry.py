@@ -311,7 +311,7 @@ def panel(f,profile,field,trim,roundel=False):
  profile=np.array(profile)
  points=[]
  for p,q in zip(profile,np.roll(profile,-1,axis=0)):
-  n=max(1,ceil(np.linalg.norm(q-p)/(.037 if not f.lod else .17)))
+  n=max(1,ceil(np.linalg.norm(q-p)/(.17 if f.lod or f.lean and not roundel else .09 if f.lean else .037)))
   points.extend(p+(q-p)*u/n for u in range(n))
  P=np.array(points)
  def line(size,y):
@@ -321,12 +321,12 @@ def panel(f,profile,field,trim,roundel=False):
   with f.at(a=a):
    f.socket('face',0,-.063,0)
    section=[(1.009,-.039),(1.024,-.062),(1.012,-.078),(.985,-.081),(.971,-.078),(.962,-.061)]
-   if f.lod:section=[(1.01,-.038),(1.01,-.075),(.957,-.067)]
+   if f.lod or f.lean:section=[(1.01,-.038),(1.01,-.075),(.957,-.067)]
    f.loft(trim,[line(*x) for x in section],cap=False)
-   if roundel and not f.lod:
+   if roundel and not f.lod and not f.lean:
     f.loft(trim,[line(*x) for x in [(.939,-.059),(.933,-.071),(.921,-.069),(.916,-.059)]],cap=False)
    M=P*.974
-   if not f.lod:
+   if not f.lod and not f.lean:
     x,y=np.mgrid[-.47:.47:.036,-.44:.435:.031]
     x[:,::2]+=.018
     pts=np.stack([x,y],2).reshape(-1,2)

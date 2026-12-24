@@ -3,7 +3,7 @@ import json,math,sys,time
 from pathlib import Path
 import bpy as b,numpy as np
 from mathutils import Vector
-stage,built,out,spp,width,grey=sys.argv[sys.argv.index('--')+1:];stage,built,out=map(Path,(stage,built,out));sys.path.insert(0,str(built/'src'))
+stage,built,out,spp,width,grey=sys.argv[sys.argv.index('--')+1:];stage,built,out=map(Path,(stage,built,out));sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'kits/materials'),str(built/'src')]
 import finish
 b.ops.wm.read_factory_settings(use_empty=True);s=b.context.scene;s.render.engine='CYCLES';c=s.cycles;c.samples=int(spp);c.use_denoising=True;c.max_bounces=4;c.use_adaptive_sampling=True;c.adaptive_threshold=.03
 s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.35;s.render.use_simplify=True;c.texture_limit_render='2048';s.render.use_persistent_data=True

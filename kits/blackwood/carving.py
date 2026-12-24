@@ -4,7 +4,7 @@ def banner(f):
  for s in [-1,1]:
   f.beam('iron',(s*.79,0,.08),(s*.79,.49,.08),.09)
   f.beam('bronze',(s*1.02,0,.08),(s*1.126,0,.08),.123,rounds=7)
- nx,ny=(40,27) if not f.lod else (12,6)
+ nx,ny=(12,6) if f.lod else (14,8) if f.lean else (40,27)
  rag=[f.r.uniform(0,.24) for i in range(nx+1)]
  def pt(i,j,sgn):
   u=i/nx;v=j/ny
@@ -39,9 +39,11 @@ def relief(f,rise):
    a=pi*i/6
    f.beam('freestone',(x+.205*cos(a),-1.336-.205*sin(a),rise-.437),(x+.32*cos(a),-1.336-.32*sin(a),rise-.151),.064,rounds=6)
  for i in range(23):
+  if f.lean and i%2:continue
   with f.at(0,0,rise,axes=np.array([[cos((i+.5)*pi/23),0,-sin((i+.5)*pi/23)],[0,1,0],[sin((i+.5)*pi/23),0,cos((i+.5)*pi/23)]])):
    for side in (-1,1):
     line=[(2.50+.114*sin(t*pi/4),-1.391,.163*t/4*side) for t in range(-4,5,2)]
+    if f.lean:line=line[::2]
     for a,b in zip(line,line[1:]):f.beam('freestone',a,b,.034)
    f.beam('ivory',(2.502,-1.385,0),(2.502,-1.448,0),.095,rounds=6)
  f.slab('patina',[(-.234,rise+2.103),(.234,rise+2.103),(.328,rise+2.953),(-.328,rise+2.953)],-1.321,.439)
@@ -72,7 +74,7 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  p=np.array(points)
  t=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
  c=CubicSpline(t,p,bc_type='natural')
- s=np.linspace(0,t[-1],1+ceil(t[-1]/(.036 if f.profile!='game' else .085)))
+ s=np.linspace(0,t[-1],1+ceil(t[-1]/(.036 if f.profile!='game' else .2 if f.lean else .085)))
  x,y,r=c(s).T
  dx,dy,_=c(s,1).T
  norm=np.hypot(dx,dy)
@@ -84,7 +86,8 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
  phase=1.7*p[-1,0]+.89*p[-1,1]
  widths=((-1,0),(-.81,.49),(-.38,.94),(-.16,.87),(.02,.46),(.22,.93),(.49,.82),(.86,.36),(1,0))
  if not reed:widths=((-1,0),(-.68,.72),(-.27,1),(.41,.79),(.79,.48),(1,0))
- if f.profile=='game':widths=((-1,0),(-.5,.9),(.02,.46),(.3,.93),(1,0)) if reed else ((-1,0),(-.45,.95),(.6,.66),(1,0))
+ if f.lean:widths=((-1,0),(-.3,.92),(.45,.8),(1,0))
+ elif f.profile=='game':widths=((-1,0),(-.5,.9),(.02,.46),(.3,.93),(1,0)) if reed else ((-1,0),(-.45,.95),(.6,.66),(1,0))
  for a,weight in widths:
   u=x-a*dy*r/norm
   v=y+a*dx*r/norm

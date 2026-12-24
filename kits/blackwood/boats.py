@@ -69,6 +69,10 @@ def _wave(f,points,side,*,start=True,stop=True):
   t=j/12
   p,_=_panel(points,side,t,(.162+.092*sin(t*tau))/.349)
   section=((-12,-14.5),(15,-14.5),(19,-10.5),(19,10.5),(15,14.5),(-12,14.5))
+  if f.lean:
+   # A flat bar: every other station still turns the wave without a corner.
+   if j%2:continue
+   section=((-12,-14.5),(17,-13.5),(17,13.5),(-12,14.5))
   rings.append([(p[0],p[1]+side*w*.001,p[2]+h*.001) for w,h in section[::side]])
  # Consecutive bays use the same end ring. Cap only the exposed
  # ends by the stem posts and the edges of the boarding break.
@@ -226,7 +230,7 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
     p,q,r,t=pt(a,s,low),pt(a,s,z,lap),pt(b,s,z,lap),pt(b,s,low)
     uv=[(v[2]/1.93,(v[0]+abs(v[1])*.166)/1.93) for v in [p,q,r,t][::s]]
     f.face('drift' if j%4 else 'oak',[p,q,r,t][::s],uv=uv)
-    if not f.lod and j>3:
+    if not f.lod and j>(7 if f.lean else 3):         # at game cost only the two rows in the bulwark stand up; the rest lie under the turn of the hull
      # Two upper rows through the bulwark, the rest through the flat
      # of their own strake. Avoid the open lip between courses.
      if j>=8 and not opening:

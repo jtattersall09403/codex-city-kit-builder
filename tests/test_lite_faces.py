@@ -42,6 +42,10 @@ class Unmet(unittest.TestCase):
         T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
         self.assertFalse(faces.backs(T, eyes, least=1e-4))
 
+    def test_a_closed_post_shows_no_back(self):
+        T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
+        self.assertFalse(faces.backs(T, eyes, least=1e-4))
+
     def test_the_previews_draw_one_side(self):
         for f in ('kits/core/lite/show.py', 'kits/materials/finish.py'): self.assertIn("'Backfacing'", (Path(__file__).resolve().parents[1]/f).read_text())
 
