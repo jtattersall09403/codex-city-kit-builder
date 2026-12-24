@@ -33,6 +33,18 @@ For any view a walker can stand in. It is set from the figures above for 30 fram
 | Lamps outdoors that cast shadows | none | none |
 | Textures | 330, 2048 at most | 90 |
 
+Counted on 24 December with everything in them, dressing and plants included, as our side builds them:
+
+| Place | Draws | Triangles | Materials | Lamps |
+|---|---|---|---|---|
+| Skyrim's five walled cities | 2,099 to 2,890 | 0.54 to 0.92 M | 280 to 364 textures | 20 to 34 |
+| Tsonac | 1,693 (kit 160) | 1.41 M | 214 | 29 |
+| Thorn with the first fort | 745 (kit 351) | 0.84 M | 42 | 22 |
+| Gideon, before its last cut | 1,869 (kit 857) | 2.19 M | 167 | 65 |
+| Ysan | 505 (kit 86) | 0.28 M | 94 | 11 |
+
+`python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
+
 **A small place has room to spare, and spends it on its looks.** A hamlet, a landing or a camp stands alone in its view: up to 250,000 triangles outside and 12 sheets of its own cost it less than a quarter of a millisecond. Its few great things (a giant, a flower, a house, a cave's walls) carry `big` and may take up to 40,000 each, as Skyrim's own largest buildings do. A smaller figure in an older brief gives way to this. A thing that reads as basic is never left so to save triangles.
 
 ## What you do while modelling
@@ -78,7 +90,7 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 ## What our side does, so you do not
 
-- Joins every fixed piece in 40 m of ground into one model. Keep your pieces small and separate, with stable ids.
+- Joins every fixed piece in 40 m of ground into one model, and the fixed dressing of each 20 m of ground into another. Keep your pieces small and separate, with stable ids. Doors, fires, plants that sway, things a player takes and lamps are never joined: each is a draw or more of its own, so a door leaf is one sheet, or two with its iron.
 - Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. This rescues a heavy model at some risk; a right-sized model passes through unchanged.
 - Halves textures over 2048, chooses which lamps carry a light, sets their strength by the hour, and places occlusion planes and the far landscape.
 - Makes the walking mesh from your collision.
