@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: **21**. Under 90: **8**. Not yet marked by a reader: **160**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
+At 90 or over: **21**. Under 90: **8**. Not yet marked by a reader: **173**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
 
 ## The rules that bind this work
 
@@ -12,11 +12,13 @@ At 90 or over: **21**. Under 90: **8**. Not yet marked by a reader: **160**. Fur
 - A front room never gives its owner away: TwoLanterns, HideStore, Cardruhn (and no bone, body or coffin in Cardruhn).
 - MothCaptain keeps clear floor for two; Canal25Return1 stays empty and for sale.
 - A made piece has real joinery, is inspected up close and stays within its limits; held pieces first where one of the right hand exists.
-- One reader sitting a batch, told only the kind of room and its row of figures. Cure what is broken, basic, stops a player, breaks a ruling or does not read as what it is; the rest goes under 'Left at 90'.
-- One check that the cures took, then the room is done. Marks are the readers', not the builder's.
+- Our own readers read, by the message tools/handover.py prints and nothing else. Broken and basic are both faults and are cured in form and material, worst first; basic is never left at 90. Enough is: nothing broken, two pictures in three good.
+- Only the new pictures are read again. Marks are the readers', not the builder's. Small faults alone go under 'left at 90'.
 - One clean picture of every room goes over, recorded with tools/handover.py; a picture shown to anyone else draws made pieces only (ONLY_MADE=1).
 - Send what is ready: intake is room by room. Nobody waits for a verdict.
-- The limits of docs/cost.md hold for the furnished room.
+- The four rooms of Fort Thornmoth (Moth...) belong to the fort's session: not touched, not exported, not handed over from here.
+- Rooms under the barest tenth of their kind come first, the bookshop first of all; hand over in batches of about fifteen with the commit named on the pull request.
+- A room keeps inside Skyrim's nine in ten; nothing is left basic to save triangles (docs/cost.md).
 - Fetch before every push, never force, one line on the pull request at each push; the work log is current in the same commit as the work.
 
 ## Owed
@@ -73,12 +75,15 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | dres bookcase | made piece | not marked | no reader has marked it | this commit |
 | dres carved chest | made piece | not marked | no reader has marked it | this commit |
 | dres chair | made piece | not marked | no reader has marked it | this commit |
+| dres day bed | made piece | not marked | no reader has marked it | this commit |
 | dres desk | made piece | not marked | no reader has marked it | this commit |
 | dres drawer shelf | made piece | not marked | no reader has marked it | this commit |
 | dres dresser | made piece | not marked | no reader has marked it | this commit |
 | dres lattice shelf | made piece | not marked | no reader has marked it | this commit |
+| dres long table | made piece | not marked | no reader has marked it | this commit |
 | dres low bed | made piece | not marked | no reader has marked it | this commit |
 | dres narrow bookcase | made piece | not marked | no reader has marked it | this commit |
+| dres pantry | made piece | not marked | no reader has marked it | this commit |
 | dres pegs | made piece | not marked | no reader has marked it | this commit |
 | dres roll rack | made piece | not marked | no reader has marked it | this commit |
 | dres round table | made piece | not marked | no reader has marked it | this commit |
@@ -93,6 +98,7 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | hall chair | made piece | not marked | no reader has marked it | this commit |
 | hall chest | made piece | not marked | no reader has marked it | this commit |
 | hall hanging | made piece | not marked | no reader has marked it | this commit |
+| hall long table | made piece | not marked | no reader has marked it | this commit |
 | hall round table | made piece | not marked | no reader has marked it | this commit |
 | hall rug | made piece | not marked | no reader has marked it | this commit |
 | hall settle | made piece | not marked | no reader has marked it | this commit |
@@ -100,7 +106,9 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | hall work table | made piece | not marked | no reader has marked it | this commit |
 | loom | made piece | not marked | no reader has marked it | this commit |
 | reed bed | made piece | not marked | no reader has marked it | this commit |
+| reed cupboard | made piece | not marked | no reader has marked it | this commit |
 | reed long shelf | made piece | not marked | no reader has marked it | this commit |
+| reed long table | made piece | not marked | no reader has marked it | this commit |
 | reed painted chest | made piece | not marked | no reader has marked it | this commit |
 | reed pegs | made piece | not marked | no reader has marked it | this commit |
 | reed round table | made piece | not marked | no reader has marked it | this commit |
@@ -117,8 +125,10 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | thorn arms rack | made piece | not marked | no reader has marked it | this commit |
 | thorn bales | made piece | not marked | no reader has marked it | this commit |
 | thorn candle bank | made piece | not marked | no reader has marked it | this commit |
+| thorn cask cradle | made piece | not marked | no reader has marked it | this commit |
 | thorn climbing gear | made piece | not marked | no reader has marked it | this commit |
 | thorn coffer | made piece | not marked | no reader has marked it | this commit |
+| thorn cook table | made piece | not marked | no reader has marked it | this commit |
 | thorn craft board | made piece | not marked | no reader has marked it | this commit |
 | thorn drying rack | made piece | not marked | no reader has marked it | this commit |
 | thorn great pot | made piece | not marked | no reader has marked it | this commit |
@@ -138,14 +148,19 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | thorn screen | made piece | not marked | no reader has marked it | this commit |
 | thorn sickle rack | made piece | not marked | no reader has marked it | this commit |
 | thorn small hanging | made piece | not marked | no reader has marked it | this commit |
+| thorn store rack | made piece | not marked | no reader has marked it | this commit |
 | thorn timber rack | made piece | not marked | no reader has marked it | this commit |
+| thorn vat | made piece | not marked | no reader has marked it | this commit |
 | thorn wardrobe | made piece | not marked | no reader has marked it | this commit |
 | thorn washstand | made piece | not marked | no reader has marked it | this commit |
+| thorn work bench | made piece | not marked | no reader has marked it | this commit |
 | watch bench | made piece | not marked | no reader has marked it | this commit |
 | watch bunk | made piece | not marked | no reader has marked it | this commit |
 | watch locker | made piece | not marked | no reader has marked it | this commit |
+| watch long table | made piece | not marked | no reader has marked it | this commit |
 | watch open shelf | made piece | not marked | no reader has marked it | this commit |
 | watch pegs | made piece | not marked | no reader has marked it | this commit |
+| watch press | made piece | not marked | no reader has marked it | this commit |
 | watch settle | made piece | not marked | no reader has marked it | this commit |
 | watch shelf | made piece | not marked | no reader has marked it | this commit |
 | watch small table | made piece | not marked | no reader has marked it | this commit |

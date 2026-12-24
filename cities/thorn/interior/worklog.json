@@ -220,11 +220,13 @@
   "A front room never gives its owner away: TwoLanterns, HideStore, Cardruhn (and no bone, body or coffin in Cardruhn).",
   "MothCaptain keeps clear floor for two; Canal25Return1 stays empty and for sale.",
   "A made piece has real joinery, is inspected up close and stays within its limits; held pieces first where one of the right hand exists.",
-  "One reader sitting a batch, told only the kind of room and its row of figures. Cure what is broken, basic, stops a player, breaks a ruling or does not read as what it is; the rest goes under 'Left at 90'.",
-  "One check that the cures took, then the room is done. Marks are the readers', not the builder's.",
+  "Our own readers read, by the message tools/handover.py prints and nothing else. Broken and basic are both faults and are cured in form and material, worst first; basic is never left at 90. Enough is: nothing broken, two pictures in three good.",
+  "Only the new pictures are read again. Marks are the readers', not the builder's. Small faults alone go under 'left at 90'.",
   "One clean picture of every room goes over, recorded with tools/handover.py; a picture shown to anyone else draws made pieces only (ONLY_MADE=1).",
   "Send what is ready: intake is room by room. Nobody waits for a verdict.",
-  "The limits of docs/cost.md hold for the furnished room.",
+  "The four rooms of Fort Thornmoth (Moth...) belong to the fort's session: not touched, not exported, not handed over from here.",
+  "Rooms under the barest tenth of their kind come first, the bookshop first of all; hand over in batches of about fifteen with the commit named on the pull request.",
+  "A room keeps inside Skyrim's nine in ten; nothing is left basic to save triangles (docs/cost.md).",
   "Fetch before every push, never force, one line on the pull request at each push; the work log is current in the same commit as the work."
  ],
  "owed": [
