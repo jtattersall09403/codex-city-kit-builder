@@ -82,6 +82,18 @@ def material(name, group):
     return mat
 
 
+def stand_apart():
+    """A sheet doubled back to back: a ray that passes the one would miss the other, lying in the same place, so each of the two stands a millimetre proud. Nothing else moves, or a line of sky would show at every edge."""
+    keys = [k for k in data.files if k != 'trees' and k.split(':')[1] not in ('leaf', 'blade', 'land', 'bark')]; A = [data[k] for k in keys]
+    P = np.concatenate([a[..., :3] for a in A]).astype(float); n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    up = np.take_along_axis(n, np.abs(n).argmax(1)[:, None], 1)[:, 0] > 0; _, k = np.unique(np.round(P.mean(1) * 500).astype(int), axis=0, return_inverse=True); k = k.ravel()
+    P += .001 * (n * ((np.bincount(k, up) > 0) & (np.bincount(k, ~up) > 0))[k][:, None])[:, None]; at = 0; out = {}
+    for q, a in zip(keys, A):
+        a = a.copy(); a[..., :3] = P[at:at + len(a)]; at += len(a); out[q] = a
+    return out
+
+
+apart = stand_apart()
 trees = {}
 mats = {}
 for key in data.files:
@@ -92,8 +104,7 @@ for key in data.files:
     if clay and group == 'nature' and name in ('leaf', 'blade'):
         continue
     n = len(a)
-    if name not in ('leaf', 'blade', 'land', 'bark'):          # a sheet doubled back to back: a ray that passes the one would miss the other, lying in the same place, so each stands a millimetre proud
-        a = a.copy(); nn = np.cross(a[:, 1, :3] - a[:, 0, :3], a[:, 2, :3] - a[:, 0, :3]); a[..., :3] += .001 * (nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12))[:, None]
+    a = apart.get(key, a)
     f = a.reshape(-1, 11)
     me = bpy.data.meshes.new(key)
     me.vertices.add(3 * n); me.loops.add(3 * n); me.polygons.add(n)
