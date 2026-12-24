@@ -5,7 +5,8 @@
 
 It runs in a checkout of its own of that very commit, so nothing of yours is touched, and a file you forgot to commit is missed
 here and not by everybody else. The place is the dressing kit, because it writes its models through the same writer as every
-city. A push that changes words and pictures alone is let through. nifly has to be built, since a test that is skipped proves nothing.
+city; its
+sheets are left out, since painting takes ten minutes and the tests paint small ones. A push that changes words and pictures alone is let through. nifly has to be built, since a test that is skipped proves nothing.
 """
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -38,7 +39,7 @@ def main(sha='HEAD', old=''):
         if got.returncode: print(got.stderr); return 1
         try:
             env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')} | dict(NIFLY=str(ny.resolve()))
-            for what, cmd in (('one place build', [PLACE]), ('the tests', ['-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests'])):
+            for what, cmd in (('one place build', [PLACE, '--no-sheets']), ('the tests', ['-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests'])):
                 t = time.time(); r = subprocess.run([sys.executable, *cmd], cwd=tree, env=env, capture_output=True, text=True); out = (r.stdout+r.stderr).strip()
                 print(f'main: {what}: {"passed" if not r.returncode else "FAILED"}, {time.time()-t:.0f} s', flush=True)
                 if r.returncode: print(out[-3500:]+'\nmain: not pushed. Cure it, commit, push again.'); return 1
