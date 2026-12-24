@@ -8,7 +8,7 @@
    -35,
    746,
    444,
-   1671
+   1643
   ]
  },
  "ARGYsaGiantLegs": {
@@ -27,11 +27,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaGiantArm.nif",
   "sig": "STAT",
   "obnd": [
-   -1804,
+   -1803,
    -418,
    -70,
    -266,
-   1093,
+   1092,
    1366
   ]
  },
@@ -65,7 +65,7 @@
   "obnd": [
    -238,
    -368,
-   66,
+   56,
    250,
    115,
    445
@@ -243,11 +243,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileGreat.nif",
   "sig": "STAT",
   "obnd": [
-   -258,
-   -256,
+   -261,
+   -253,
    -25,
-   256,
-   258,
+   255,
+   260,
    504
   ]
  },
@@ -255,11 +255,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileMiddle.nif",
   "sig": "STAT",
   "obnd": [
-   -262,
+   -258,
    -259,
    -25,
-   260,
-   260,
+   261,
+   259,
    403
   ]
  },
@@ -267,23 +267,23 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileSmall.nif",
   "sig": "STAT",
   "obnd": [
+   -259,
    -258,
-   -255,
    -25,
-   258,
-   258,
-   457
+   257,
+   259,
+   458
   ]
  },
  "ARGYsaPileLow": {
   "model": "Argonia\\Tsonac\\ARGYsaPileLow.nif",
   "sig": "STAT",
   "obnd": [
-   -242,
-   -258,
+   -243,
+   -260,
    -25,
-   243,
-   260,
+   242,
+   258,
    189
   ]
  },
@@ -291,11 +291,11 @@
   "model": "Argonia\\Tsonac\\ARGYsaPileStair.nif",
   "sig": "STAT",
   "obnd": [
-   -256,
+   -259,
    -327,
    -25,
    327,
-   259,
+   258,
    354
   ]
  },

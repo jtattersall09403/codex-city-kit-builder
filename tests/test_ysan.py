@@ -13,6 +13,7 @@ import form  # noqa: E402
 import giant  # noqa: E402
 import head  # noqa: E402
 import plan  # noqa: E402
+import stone  # noqa: E402
 
 D = HERE/"draft"
 read = lambda f: json.loads((D/f).read_text())
@@ -74,3 +75,18 @@ class Ysan(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_no_day_through_the_walls_of_the_divers_room():
+    """A crossing of joints once let the sky show as a white fleck beside the floor."""
+    from embreex import rtcore_scene
+    from embreex.mesh_construction import TriangleMesh
+    out = stone.head_piece()
+    T = np.concatenate([np.asarray(p[0], float).reshape(-1, 3, 3) for m in out.values() for p in m.merged().values()])
+    world = rtcore_scene.EmbreeScene()
+    TriangleMesh(world, T.astype('f4'))
+    R = np.random.default_rng(2)
+    for eye in ((-.5, -3.6, 1.9), (1.4, -2.6, 2.6), (.4, -4.4, 1.6), (-1.2, -2.2, 2.0)):
+        to = np.stack([R.choice([-2.6, 2.6], 60000), R.uniform(-5., -1.9, 60000), R.uniform(1.2, 3.3, 60000)], 1)
+        hit = world.run(np.repeat([eye], len(to), 0).astype('f4'), (to-eye).astype('f4')) >= 0
+        assert hit.all(), (eye, to[~hit][:3])

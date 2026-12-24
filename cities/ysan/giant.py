@@ -315,13 +315,14 @@ def toothing(M, R, block, tone):
             c = b+s*(i-1)*1.34+q*(j-1)*1.30+f*(L/2-.55)
             block(M, (-.655, -.635, -(L+.9)/2), (.655, .635, (L+.9)/2), R, tone(R, .8, 1.), turn=(np.stack([s, q, f], 1), c), show="nsewt" if f @ np.array([0, 0, 1]) > 9 else "nsewtb")
     x, y, _z, w, e = HOLE
-    for cx, cy, h, sx, sy in ((2.5, -4.9, .95, 1.1, 1.2), (1.2, -4.95, .95, 1.35, 1.1), (2.55, -3.6, .95, 1.05, 1.3), (-1.5, -4.9, .95, 1.3, 1.1), (2.5, -4.6, 1.8, 1.1, 1.3), (1.0, .2, .95, 1.4, .9), (2.5, .1, .95, 1.1, 1.1)):
+    H = .74       # the next course is begun at the back corner: long stones laid end to end, and one on them that ties the joint below
+    for cx, cy, up, sx, sy in ((-.95, -4.92, 0, 1.78, 1.15), (.87, -4.92, 0, 1.82, 1.15), (2.36, -4.72, 0, 1.14, 1.20), (2.60, -3.20, 0, 1.15, 1.80), (1.75, -4.92, 1, 1.80, 1.12), (2.64, .20, 0, 1.12, 1.20)):
         F = [bed(cx+i*sx*.4, cy+j*sy*.4) for i in (-1, 0, 1) for j in (-1, 0, 1)]
-        if max(F)-min(F) > .3 and h < 1:       # nothing level to stand on: no stone there
+        if max(F)-min(F) > .3 and not up:       # nothing level to stand on: no stone there
             continue
-        z = min(F) if h < 1 else NECK+.95
-        block(M, (cx-sx/2, cy-sy/2, z-.03), (cx+sx/2, cy+sy/2, z+.92), R, tone(R, .82, 1.))
-        M.solid((cx, cy, z+.45), (sx, sy, .92))
+        z = NECK+H if up else min(F)
+        block(M, (cx-sx/2+.01, cy-sy/2, z-.03), (cx+sx/2-.01, cy+sy/2, (z if up else NECK)+H-.01), R, tone(R, .78, 1.), wear=.05)
+        M.solid((cx, cy, z+H/2), (sx, sy, H))
     for i in range(3):       # down into the neck, and its hidden shelf under the rim
         block(M, (-1.95, -3.1, _z-.1), (-1.95+.42*(3-i), -1.8, _z+.31*(i+1)), R, tone(R, .7, .9), show="nset")
         M.solid((-1.95+.21*(3-i), -2.45, _z+.155*(i+1)), (.42*(3-i), 1.3, .31*(i+1)))

@@ -112,7 +112,12 @@ def giant_paint(k, site, c, n, ch):
             zone = "fore"
     elif q == "stump" and (n[0] > .3 or n[2] > .5 or n[1] < -.4):
         zone = "stump"
-    if q == "tail" and (n[2] > -.1):
+    if q == "hand" and c[2] > 1.0 and (n[:2] @ (np.array(giant.PALM[:2])-c[:2]) < 0 or n[2] > .6):       # hide on the backs of the fingers, bare stone on the palm's side
+        def uv(P, N):
+            u = P[:, 1] if abs(n[0]) > abs(n[1]) else P[:, 0]
+            return np.stack([u, P[:, 2]+(P[:, 1]*.6 if n[2] > .6 else 0)], 1)/3.4
+        look.update(mat=SCALE, uv=uv)
+    elif q == "tail" and (n[2] > -.1):
         look.update(mat=SCALE, uv=tail_uv)
     elif zone:
         look.update(mat=SCALE, uv=hide(zone))
@@ -197,7 +202,7 @@ def head_solids(M, I):
 
 
 def head_piece(faces=1900):
-    M, I = mesh.Mesh(), mesh.Mesh()
+    M, I, F = mesh.Mesh(), mesh.Mesh(), head.FLOOR
     note = {}
 
     class Split:       # the hall inside is a model of its own
@@ -209,8 +214,8 @@ def head_piece(faces=1900):
     def paint(k, site, c, n, ch):
         S.to = I if min(head.hall(c[None])[0], head.climb(c[None])[0]) < .25 else M
         q = head_paint(k, site, c, n, ch)
-        if S.to is I:       # dry, handled stone, a shade paler
-            q["mat"], q["col"], q["uv"] = SEA if q["mat"] == SCALE else q["mat"], np.minimum(q["col"]*(1.25 if q["mat"] != SCALE else 1.7), 1), None
+        if S.to is I:       # dry, handled stone, a shade paler; the new blocks as browned by lamp smoke as the old
+            q["mat"], q["col"], q["uv"] = SEA if q["mat"] == SCALE else q["mat"], np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else .52 if q["mat"] == STONE else 1.25), 1), None
         return q
     form.built(S, head.whole, (-6, -9.2, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
                drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6))
@@ -244,6 +249,9 @@ def head_piece(faces=1900):
         up = np.cross(top[1]-top[0], top[2]-top[0]) @ f < 0
         M.tris(STONE, top if up else top[::-1], np.zeros((9, 2))+.3, col*.5)
         M.tris(STONE, [C[0], C[1], C[2], C[0], C[2], C[3], C[0], C[3], C[4]] if f[2] > 0 else [C[2], C[1], C[0], C[3], C[2], C[0], C[4], C[3], C[0]], np.zeros((9, 2))+.3, col)
+    for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
+        q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
+        I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)
     lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47))
     head_solids(M, I)
     # the eye: rings round a slit

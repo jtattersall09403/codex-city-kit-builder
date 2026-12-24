@@ -369,7 +369,7 @@ def kiln():
     """The lime kiln, a white bottle 6 m high. The draw mouth looks south (-y); the bed in it holds the coals."""
     M, R = mesh.Mesh(), rand("ysan kiln")
     prof = [(2.75, -.5), (2.72, .35), (2.62, 1.2), (2.42, 2.4), (2.08, 3.6), (1.66, 4.7), (1.42, 5.4), (1.46, 5.8), (1.30, 5.86), (1.12, 5.75), (1.0, 4.9)]
-    M.lathe(STONE, (0, 0, 0), prof, n=20, col=[.62, .80, .98, 1, 1, .96, .86, .74, .50, .25, .08], vscale=4., wraps=4)
+    M.lathe(RUBBLE, (0, 0, 0), prof, n=20, col=[np.array(c)*(1., .98, .92) for c in (.70, .88, 1., 1., 1., 1., .92, .80, .50, .25, .08)], vscale=4., wraps=4)       # rough stones under a coat of lime, worn thin
     M.solid((0, 0, 2.2), (3.9, 3.9, 5.4))
     M.solid((0, 0, 2.2), (3.9, 3.9, 5.4), math.pi/4)
     M.solid((0, 0, 5.1), (2.4, 2.4, 1.4))

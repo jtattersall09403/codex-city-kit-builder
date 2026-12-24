@@ -53,7 +53,7 @@ def pile(name, n, a, h, courses, gone, stair=False):
                     show = "nsewt" if last else "t"
                 else:
                     show = ("w" if i == 0 else "")+("e" if i == n-1 else "")+("s" if j == 0 else "")+("n" if j == n-1 else "")+("t" if under else "")
-                c = tone(R)*(.80 if k == 0 else 1.)
+                c = tone(R)*(.80 if k == 0 else 1.)*R.choice([(1., 1., 1.), (.74, .72, .68), (.90, .84, .72), (.84, .87, .86), (1., .96, .88)])       # each block out of its own bed of the quarry
                 block(M, lo, hi, R, c, show=show)
                 top[i, j] = z+h
         z += h

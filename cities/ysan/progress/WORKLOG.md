@@ -44,3 +44,5 @@ Cured, each with what stops a repeat:
 Looked at again and not faults: the bollard and the cord rack stand four metres apart, one on each side of the jetty; the neck has no hole (rays cast through it all meet stone); the empty eye is meant.
 
 Left at 90: the list in `draft/handover.md`.
+
+After a reader who was told nothing looked at the sixteen pictures of the hand-over: the neck's next course is laid in long stones instead of cubes, the hand has the giant's scales, the kiln is laid in rough stone, the blocks of the piles differ in colour, the new stones inside the head are browned by smoke, and three pinholes in the walls of that room are backed (a test now looks for them). The rest is written beside each picture in `draft/seen.json`.

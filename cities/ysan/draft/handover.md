@@ -29,7 +29,7 @@ Python 3.12 with numpy, scipy, scikit-image, fast-simplification, embreex, mapbo
 | Outdoor spaces | 9, with 89 things of the held kind |
 | Spots (`spots.json`) | every id of the brief, and the working places |
 
-Cost outside: 118,491 triangles and 93 draws, against 120,000 and 250.
+Cost outside: 118,495 triangles and 93 draws, against 120,000 and 250.
 
 ## Know this
 
@@ -55,6 +55,6 @@ One reader without a brief looked at 22 pictures. What was plainly broken is cur
 - From far off the head reads as a lump of rock until a walker comes nearer.
 - The torso is lumpy from straight behind and straight in front. Its feet, hand and spines say what it is.
 - The kiln's draw mouth faces south, so from the west it is a white bottle with a stone porch. Its smoke is not in the pictures.
-- The loose blocks on the open neck are plain cubes.
+- One scale pattern does for the whole giant; the old and new stones among it break it up.
 - Seen at full zoom, a hair of light shows along the edge of one leg, between two slabs.
 - The jaw, seen from the water, lies on props over a hollow in the sand.

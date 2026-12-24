@@ -25,5 +25,5 @@
 ## The head
 
 - Its shell comes from this branch or `build/ysan`: both have the same one.
-- The steps to the empty eye (`ARGYsaHeadSteps`) and the board floor stand outdoors, at the head's own place and turn: two rows in `outdoors.jsonl`. With them the outside is 119,819 triangles, against 120,000.
+- The steps to the empty eye (`ARGYsaHeadSteps`) and the board floor stand outdoors, at the head's own place and turn: two rows in `outdoors.jsonl`. With them the outside is 119,823 triangles, against 120,000.
 - From the top step the way goes out through the eye. The drop outside is about 4.7 metres, into water less than half a metre deep, so it is a way out and not a way in.
