@@ -46,6 +46,7 @@ def save(draft, rows):
 
 def big(draft):
     """{id: (name, section, x, y, z, half its length)} of the pieces long enough to be a building, a wall or a landmark."""
+    if not (draft / 'bases.json').is_file() and not any((draft / r).exists() for r in ('refs.jsonl', 'refs')): return {}        # rooms alone: a branch that builds the insides only
     bases = json.loads((draft / 'bases.json').read_text(encoding='utf-8')); out = {}
     for f in [draft / 'refs.jsonl', *sorted((draft / 'refs').glob('*.jsonl'))]:
         for line in f.read_text(encoding='utf-8').splitlines() if f.is_file() else ():
