@@ -1,7 +1,7 @@
 # Thorn, outside: work log
 
 <!-- count -->
-**At 90 or over: 61. Under 90: 42. Not looked at since the last change: 0.** Furthest behind: Cloth rack (86), Display steps (86), FortYard (86).
+**At 90 or over: 68. Under 90: 35. Not looked at since the last change: 0.** Furthest behind: FortYard (86), PuntLane (86), Rolled nets (86).
 <!-- /count -->
 
 The per cent is my own estimate against the 90 level, not a mark. A row under 90 with nothing named is a plain place that needs nothing more to be passed. Every row was looked at close, at full size, in the pictures of the final build (r41). By [the rule for finishing](../../../docs/when-to-stop.md) one reader with no brief then looked at all 61 spaces once: the one plain fault it found (lines of flags tied to nothing) is cured, and all ten lines are now measured to end in a wall, and the rest is under "Left at 90" below. The lead's reading beside the game's own streets has not come yet.

@@ -3,7 +3,7 @@ import json, math, sys, time
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape
-import settle, props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
+import fort, settle, props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString, Point
@@ -52,7 +52,7 @@ def land():
     # Open water in front of the hall's quay, and the fort's level yard.
     basin = sh.Polygon([(4, -97), (4, -124), (-2, -131), (10, -136), (34, -124), (40, -97)]); d = sh.distance(basin, sh.points(X, Y)); z = np.where(d < 9, np.minimum(z, -1.9+(d/9)**1.5*3.4), z)
     w_, h_ = 12.6, 5.2; d = np.hypot(np.maximum(np.abs(X-uses.SHIP['at'][0])-w_, 0), np.maximum(np.abs(Y-uses.SHIP['at'][1])-h_, 0)); z = np.where(d < 4, np.minimum(z, -2.6+(d/4)**1.5*3.2), z)          # the ship's berth, dredged so she floats
-    f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z)
+    f = sh.distance(sh.box(-266, -56, -224, -14), sh.points(X, Y)); z = np.where(f < 14, z+(harbour.FORT_Z-.05-z)*np.clip(1-f/14, 0, 1)**1.3, z); z = fort.ground(X, Y, z)
     inside = sh.contains_xy(main.buffer(-2.7), X, Y); o = np.linspace(-1.3, 1.3, 7); z = np.where(inside, np.min([G(X+i, Y+j) for i in o for j in o], 0)-.3, z)          # the lowest paving near each post of the grid, so no slope of land comes up through a stair foot
     edge = sh.contains_xy(main.buffer(-1.2), X, Y) & ~inside; z = np.where(edge, np.minimum(z, np.min([G(np.clip(X+i, *main.bounds[::2]), np.clip(Y+j, *main.bounds[1::2])) for i in o for j in o], 0)-.3), z)          # and none under the curtain's inner foot
     for b in plan.buildings().values():          # and none through a house whose back stands in the hill
@@ -114,13 +114,13 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
     o, h = streets.build(); hang += h; rills(o); own = {k: 'streets' for k in o}
-    for f in (harbour.bridge, harbour.quayside, harbour.fort): q, h = f(); o |= q; hang += h
+    for f in (harbour.bridge, harbour.quayside, fort.build): q, h = f(); o |= q; hang += h
     for k, f in (('StoneQuay', harbour.lowquay), ('StiltDeck', harbour.stilts), ('GrainYard', harbour.yard)): o[k], h = f(); hang += h
     q, h = harbour.roads(height); o |= q; hang += h
     if green:
         w, rr = paddies.build(rice()); o |= w; own.update({k: 'fields' for k in w}); [p.put(*r, owner='fields') for r in rr]
         p.put('Hist', (-181, -92, float(height(-181, -92))), 0., 1., 'Hist')
-        busy = sh.union_all([q.buffer(1.) for q, _, _ in rice()]+[paddies.roads()]+[field()[3].buffer(11.), harbour.island()[0].buffer(2), sh.box(-275, -65, -215, -5), sh.Polygon(harbour.QUAY).buffer(3), sh.Point(-181, -92).buffer(11), LineString([(-225, -22), (-176, -22)]).buffer(3.6), sh.Point(-87, -162.5).buffer(6), sh.Point(-219, -36).buffer(5), sh.Point(-171, -78).buffer(8), LineString(district()['composition']['fort']['tollRoad']).buffer(4), sh.box(-14, -98, 40, -60), LineString([(-162, -60), (-196, -58)]).buffer(9), LineString([(-74.4, -155), (-77, -184)]).buffer(10)])
+        busy = sh.union_all([q.buffer(1.) for q, _, _ in rice()]+[paddies.roads()]+[field()[3].buffer(11.), harbour.island()[0].buffer(2), sh.box(-292, -92, -176, 24), sh.Polygon(harbour.QUAY).buffer(3), sh.Point(-181, -92).buffer(11), LineString([(-225, -22), (-176, -22)]).buffer(3.6), sh.Point(-87, -162.5).buffer(6), sh.Point(-219, -36).buffer(5), sh.Point(-171, -78).buffer(8), LineString(district()['composition']['fort']['tollRoad']).buffer(4), sh.box(-14, -98, 40, -60), LineString([(-162, -60), (-196, -58)]).buffer(9), LineString([(-74.4, -155), (-77, -184)]).buffer(10)])
         for r in nature.wild(height, busy): p.put(*r, owner='wild')
     for k, m in o.items(): p.world(k, m, own.get(k, 'ground'))
     o, r = walls.build()

@@ -197,41 +197,6 @@ def banners():
     return out
 
 
-def fort():
-    """Four square towers, battlemented rubble wall, east and west gates and the jetty postern."""
-    m = Mesh(); z = FORT_Z; hang = []; X0, Y0, X1, Y1 = -265., -55., -225., -15.; H = 6.2; T = 1.8; R = Mesh()
-    foot = z-3.5; tint = lambda P: np.interp(P[:, 2], [foot, z, z+2, z+H], [.5, .66, .95, 1.])
-    gate = {1: ('E', .5, 3.4, 4.2), 3: ('W', .5, 3.4, 4.2)}; C = np.array([(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)])
-    for i in range(4):
-        a, b = C[i], C[(i+1) % 4]; L = 40.; u = (b-a)/L; n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); outs = [(20., 3.4, 4.3)] if i in gate else []
-        if i == 1: outs.append((33., 1.7, 2.7))
-        F = Face([*a, foot], [*b, foot], [*(a-n*.35), z+H], [*(b-n*.35), z+H]); I = Face([*(b-n*T), z-.4], [*(a-n*T), z-.4], [*(b-n*T), z+H-1.1], [*(a-n*T), z+H-1.1]); ho, hi = [], []
-        for s, w, h in outs:
-            o = outline('round', s, z-foot, w, h, 5); ho.append(o); p = outline('round', L-s, .4, w, h, 5); hi.append(p); A, B = F.at(o[:, 0], o[:, 1]), I.at(2*(L-s)-p[:, 0], p[:, 1])
-            for q in range(1, len(o)): r = (q+1) % len(o); m.quad('rubble', A[r], A[q], B[q], B[r], None, .6)
-            m.quad('setts', [*(a+u*(s-w/2)), z+.03], [*(a+u*(s+w/2)), z+.03], [*(a+u*(s+w/2)-n*T), z+.03], [*(a+u*(s-w/2)-n*T), z+.03]); band(m, F, o, .45, .12, 'rubble', (0, .15))
-        panel(m, F, 'rubble', ho, tint=tint); panel(m, I, 'rubble', hi, tint=lambda P: np.full(len(P), .9)); w = z+H-1.1
-        m.quad('flags', [*(a-n*.9), w], [*(b-n*.9), w], [*(b-n*T), w], [*(a-n*T), w], None, .9); m.quad('rubble', [*(b-n*.9), w], [*(a-n*.9), w], [*(a-n*.9), z+H], [*(b-n*.9), z+H], None, .8); m.quad('rubble', [*(a-n*.35), z+H], [*(b-n*.35), z+H], [*(b-n*.9), z+H], [*(a-n*.9), z+H])
-        for s in np.arange(4.5, 36.5, 1.9): m.box('rubble', [*(a+u*s-n*.62), z+H], (1.05, .56, .85), y, 1., .98, 'b')
-        cuts = [0]+[v for s, wd, h in sorted(outs) for v in (s-wd/2, s+wd/2)]+[L]
-        for p, q in zip(cuts[::2], cuts[1::2]): m.solid([*(a+u*(p+q)/2-n*T/2), z+H/2-1], (q-p, T, H+1), y)
-        for s, wd, h in outs: m.solid([*(a+u*s-n*T/2), z+(h+H)/2], (wd, T, H-h), y)
-        if i in gate:
-            for g in (-1, 1):
-                q = a+u*(20+g*3.7)+n*.3; m.box('rubble', [*q, foot], (1.7, 1.6, H+3.5+.9), y, .9, .9, 'b'); m.solid([*q, z+2], (1.6, 1.5, 9), y); hang.append(dict(piece='FireBowl', at=np.array([*(a+u*(20+g*3.0)+n*2.2), z]), yaw=0.))
-            hang.append(dict(piece='GateLeaves', at=np.array([*(a+u*20-n*1.2), z+.02]), yaw=y, door=f'Fort{gate[i][0]}'))
-    m2 = Mesh()
-    for i, (x, y) in enumerate(C+np.array([(1.6, 1.6), (-1.6, 1.6), (-1.6, -1.6), (1.6, -1.6)])):
-        q = np.array([(x-3.3, y-3.3), (x+3.3, y-3.3), (x+3.3, y+3.3), (x-3.3, y+3.3)]); t = inset(q, .45); top = z+10.6
-        for k in range(4):
-            F = Face([*q[k], foot], [*q[(k+1) % 4], foot], [*t[k], top], [*t[(k+1) % 4], top]); hs = []
-            for hgt in (z-foot+4.2, z-foot+7.9): o = outline('round', 3.3, hgt, .75, 1.35, 2); hs.append(o); opening(m2, F, o, .3, 'rubble', rect=lambda uv: cell(OPEN['win_grille'], uv))
-            panel(m2, F, 'rubble', hs, tint=tint); m2.quad('ashlar', F.at(0, F.H-2.9, .08), F.at(F.L, F.H-2.9, .08), F.at(F.L, F.H-2.6, .08), F.at(0, F.H-2.6, .08))
-        roof(m2, t, top, lambda d: d*.62, 'tile', .75, (), (0., 9.), 0.); m2.solid((x, y, z+3.5), (6.3, 6.3, 14))
-    yardm = Mesh(); pave(yardm, box(X0+T, Y0+T, X1-T, Y1-T), z+.02, 'setts')
-    return dict(FortWall=m, FortTowers=m2, FortYard=yardm), hang
-
-
 def roads(height):
     """The toll road from fort to west gate and the jetty walk, draped on the ground."""
     out = {}; d = district()['composition']['fort']['tollRoad']; hang = []

@@ -112,6 +112,22 @@ def rubble(o):
     c, h, sh_, m = masonry.stone(masonry.Stone(base=(134, 128, 118), pale=(170, 162, 148), joint=(84, 73, 58), others=(((132, 120, 102), .30), ((112, 111, 108), .16)), grain='quarry_wall', high=(.20, .40), long=(.28, .78), gap=.011, deep=.015, proud=.012, tilt=.008, rough=.0045, corner=.034, crooked=.011, split=.05, chips=.6, vary=.75, moss=.10, stain=.5, belly=.008, seed=13)); keep(o, 'rubble', c, h, sh_, m, (.185, .163, .137), .8, 'stone')
 
 
+def bond(o):
+    """Fort Thornmoth's wall: squared stone of three beds in uneven courses, tied every two metres by three rows of thin red tile, the
+    joints packed with lime that rain has washed out in places. No other wall of the city has the red courses."""
+    c, h, s, m = masonry.stone(masonry.Stone(base=(158, 144, 118), pale=(202, 188, 158), joint=(96, 84, 66), others=(((138, 118, 92), .22), ((132, 129, 119), .16), ((172, 146, 108), .10)), grain='rock_05', high=(.22, .46), long=(.30, .95), gap=.013, deep=.018, proud=.013, tilt=.006, rough=.0040, corner=.026, crooked=.008, split=.14, chips=.8, vary=.85, pits=.6, tool='margin', tooled=.25, moss=.06, stain=.75, runs=.45, belly=.009, seed=29))
+    c2, h2, s2, _ = masonry.stone(masonry.Stone(base=(150, 84, 58), pale=(188, 124, 90), joint=(104, 92, 74), others=(((122, 60, 44), .30), ((164, 112, 76), .18), ((112, 90, 74), .12)), grain='rock_05', high=(.074, .096), long=(.24, .44), gap=.010, deep=.010, proud=.007, tilt=.003, rough=.0020, corner=.010, crooked=.004, split=0., chips=.9, vary=.9, pits=.5, stain=.7, runs=.3, belly=.002, seed=37))
+    n = c.shape[0]; lum = c2.mean(-1); c2 = lum[..., None]*.94+(c2-lum[..., None])*.62; y = (np.arange(n)+.5)*m/n; row = lum.mean(1); joint = [k for k in range(2, n-2) if row[k] == row[max(0, k-14):k+15].min()]; c = c.copy(); h = h.copy(); s = np.broadcast_to(s, h.shape).copy()          # its own bed joints: a band starts and ends on one
+    for top in (.62, 2.62):
+        a = min(joint, key=lambda k: abs(k*m/n-top)); b = min((k for k in joint if k > a), key=lambda k: abs((k-a)*m/n-.255)); d = np.minimum(np.arange(n)-a, b-np.arange(n))[:, None]+1.6*field.noise(3101+a, 6, 60); w = field.ease(d, -1., 3.); c = field.mix(c, c2, w); h = h*(1-w)+(h2-.004)*w; s = s*(1-w)+np.broadcast_to(s2, h.shape)*w; e = np.exp(-(d/3.5)**2); c = c*(1-.55*e)[..., None]; h = h-.007*e
+    keep(o, 'bond', c, h, s, m, (.262, .216, .158), 1.0, 'stone')
+
+
+def rock(o):
+    """The bluff under the fort: dark river stone in thin beds, the shared rock sheet in Thorn's own colour."""
+    c, h, s, m = stone.rock(131); keep(o, 'rock', c, h, s, m, (.150, .138, .112), .9, 'stone')
+
+
 def flags(o):
     c, h, rub, edge, *_ = _blocks(1401, (.345, .333, .322), (250, 440), (300, 700), 'rock_08', joint=5, lift=.007, proud=.0025, tilt=.0022, rough=.0011, warp=4.5, corner=26); worn = field.ease(field.noise(1433, 2, 12), -.6, 1.1)*field.ease(edge, 6, 60)
     keep(o, 'flags', c*(1+.12*worn)[..., None], h, .22+.38*worn, 4., (.240, .195, .148), .85, 'stone', .45)
@@ -437,8 +453,8 @@ def metal(o):
 
 
 
-ALL = dict(timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
-BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf', 'thatch'}      # 2048: walls, floors, roofs, trim and the two atlases
+ALL = dict(bond=bond, rock=rock, timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
+BIG = {'bond', 'rock', 'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf', 'thatch'}      # 2048: walls, floors, roofs, trim and the two atlases
 def one(a):
     global N, yy, xx
     N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]

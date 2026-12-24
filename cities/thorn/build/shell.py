@@ -152,7 +152,7 @@ def tinter(l, r):
 
 def shell(l, coarse=False):
     m = Mesh(); hang = []; r = rnd(l['id'], 'shell'); P = np.array(l['poly']); n = len(P); st = l['style']; flat = l['roof'] == 'flat'
-    wall, foot = WALL[st], FOOT[st]; z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
+    wall, foot = ('bond', 'bond') if l['id'].startswith('Moth') else (WALL[st], FOOT[st]); z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
     lean = LEAN if st in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if st == 'imperial' else 0.)
     side = [beside(l, e) for e in l['edges']]; street = [s is None for s in side]
     tint, colour = tinter(l, r)

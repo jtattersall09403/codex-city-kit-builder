@@ -6,7 +6,7 @@ import json, math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Point, Polygon, shape
-import harbour, plan, props, skins, wares
+import fort, harbour, plan, props, skins, wares
 from ground import SITE, G, district
 import nature
 from lite import craft
@@ -128,21 +128,12 @@ def tollbar():
     m = Mesh(); [(m.box('rubble', (g*2.6, 0, -.4), (.7, .7, 1.75), 0, .9, .9, 'b'), m.box('ashlar', (g*2.6, 0, 1.33), (.8, .8, .16), 0, .8), m.solid((g*2.6, 0, .6), (.7, .7, 1.9))) for g in (-1, 1)]; m.beam('wood', (-2.95, -.42, .75), (-1.35, -.42, 5.6), .15, .17, .95, ends=True); m.box('ashlar', (-3.15, -.42, .2), (.5, .4, .5), 0, .9, .8); return m
 
 
-def fortjetty(height):
-    """Steps from the fort's north door down the bank to the watch boat."""
-    m = Mesh(); y = -22.; xs = np.arange(-223.2, -192.5, .75); z = np.array([float(height(x, y)) for x in xs])+.05; z[-3:] = np.maximum(z[-3:], .75); z = np.minimum.accumulate(z)
-    for x, a, b in zip(xs, z, np.r_[z[1:], z[-1]]): m.box('ashlar', (x, y, a-.9), (.78, 2.1, .9), 0, 1., np.clip(.75+.03*a, .7, 1.), 'bw')
-    m.hull([(xs[0]-.4, y+g*1.05, q) for g in (-1, 1) for q in (z[0]-.6, z[0])]+[(xs[12]+.3, y+g*1.05, q) for g in (-1, 1) for q in (z[12]-.8, z[12]-.05)]); k = len(xs)//4
-    for i in range(12, len(xs)-1, 5): j = min(i+5, len(xs)-1); m.hull([(xs[i], y+g*1.05, q) for g in (-1, 1) for q in (z[i]-.8, z[i])]+[(xs[j]+.35, y+g*1.05, q) for g in (-1, 1) for q in (z[j]-.8, z[j])])
-    harbour.jetty(m, (xs[-1]+.2, y), 0., 15., 2.2, z=float(z[-1])); return m, float(z[-1])
-
-
 def place(p, height):
     x, y, _ = SHIP['at']; own = 'SaltriceQueen'
     for k, f in dict(SaltriceQueen=ship, Gangplank=gangplank, FerryBench=ferry, FieldShelter=shelter, LampIron=iron, NamePlate=plate, TollBar=tollbar, HouseStandard=standard).items(): p.piece(k, f())
     p.put('SaltriceQueen', SHIP['at'], 0., 1., own); p.put('Gangplank', (x+sum(SHIP['gap'])/2, -48.55, DECK), 0., 1., own); p.put('DoorPlank', (x+SHIP['castle']-.22, y, SHIP['deck']), math.pi/2, (1.1, 1, 2.1), own+'|'+own+'.door')
     p.put('FerryBench', (59.05, -88.7, DECK), -math.pi/2, 1., 'Arrival'); p.put('LampPost', (58.7, -91.8, DECK), math.pi/2, 1., 'Arrival')
-    m, z = fortjetty(height); JET[:] = [z]; p.world('FortJetty', m, 'FortThornmoth'); p.put('Skiff', (-181.5, -19.6, -.02), .06, 1.15, 'FortThornmoth'); p.put('LampPost', (-193.6, -24.2, float(height(-193.6, -24.2))), 0., 1., 'FortThornmoth')
+    JET[:] = [fort.place(p, height)]
     B = plan.buildings(); f = [r for r in p.refs if r[0].startswith('WallLamp') and r[4].startswith('TwoLanterns.')]; [p.refs.remove(r) for r in f]; d = next(r for r in p.refs if r[4] == 'TwoLanterns.1|TwoLanterns.1.door'); u, n = np.array([math.cos(d[2]), math.sin(d[2]), 0]), np.array([math.sin(d[2]), -math.cos(d[2]), 0]); o = np.array(d[1])+n*.32
     for g in (-1, 1): p.put('LampIron', o+u*g*1.12+[0, 0, 2.25], d[2], 1., 'TwoLanterns.1')
     p.put('NamePlate', o+u*2.05*PLATE+[0, 0, 1.5], d[2], 1., 'TwoLanterns.1')
@@ -231,7 +222,7 @@ def spots(p, height, world, turn):
 def grounds(world, height):
     """Outdoor places beyond the city's own streets, in the form of draft/spaces.json."""
     rows = []; z = harbour.FORT_Z
-    for k, use, why, holder, g, h, ways in (('QuestBerth', 'quay', 'the Saltrice Queen, her gangplank and the jetty beside her', 'the ship', sh.box(59.6, -48, 73, -44), DECK, [((60, -46), 'ShipQuay')]), ('SaltriceQueenDeck', 'deck', 'standing room on the ship', 'the ship', Polygon(deckline(.4, SHIP['castle']+.2)+np.array(SHIP['at'][:2])), SHIP['deck'], [((71.9, -48.9), 'QuestBerth')]), ('PublicBerth', 'quay', 'boats for hire', 'the boatman', sh.box(59.6, -96, 73, -92), DECK, [((60, -94), 'Arrival')]), ('FortYard', 'yard', 'drill, the quartermaster and the prisoners', 'Fort Thornmoth', sh.box(-263, -53, -227, -17), z, [((-226, -35), 'FortToll'), ((-264, -35), 'the world road'), ((-226, -22), 'FortJetty')]), ('FortToll', 'gate', 'the toll on the road', 'Fort Thornmoth', Polygon([(-224, -41), (-224, -29), (-216, -29), (-209, -40), (-213, -45)]), z, [((-224, -35), 'FortYard'), ((-211, -43), 'TollRoad')]), ('FortJetty', 'quay', "the watch boat, reached from the north door", 'Fort Thornmoth', sh.box(-193, -23.1, -178, -20.9), JET[0], [((-193, -22), 'FortYard')]), ('field-hist', 'shrine', 'worship at the Hist', 'the Argonians of Thorn', Point(-181, -92).buffer(18, 6).difference(Point(-181, -92).buffer(11, 6)).intersection(sh.box(-181, -92, -160, -70)), None, [((-170, -76), 'TollRoad')]), ('FieldShelter', 'yard', 'the labour the law sets', 'the Vicecanons', Point(-86, -163.4).buffer(4.4, 4), None, [((-83.5, -165.2), 'SouthRoad')])):
+    for k, use, why, holder, g, h, ways in (('QuestBerth', 'quay', 'the Saltrice Queen, her gangplank and the jetty beside her', 'the ship', sh.box(59.6, -48, 73, -44), DECK, [((60, -46), 'ShipQuay')]), ('SaltriceQueenDeck', 'deck', 'standing room on the ship', 'the ship', Polygon(deckline(.4, SHIP['castle']+.2)+np.array(SHIP['at'][:2])), SHIP['deck'], [((71.9, -48.9), 'QuestBerth')]), ('PublicBerth', 'quay', 'boats for hire', 'the boatman', sh.box(59.6, -96, 73, -92), DECK, [((60, -94), 'Arrival')]), ('FortYard', 'yard', 'drill, the quartermaster and the prisoners', 'Fort Thornmoth', sh.box(-263, -53, -227, -17), z, [((-226, -35), 'FortToll'), ((-264, -35), 'the world road'), ((-226, -22), 'FortJetty')]), ('FortToll', 'gate', 'the toll on the road', 'Fort Thornmoth', Polygon([(-224, -41), (-224, -29), (-216, -29), (-209, -40), (-213, -45)]), z, [((-224, -35), 'FortYard'), ((-211, -43), 'TollRoad')]), ('FortJetty', 'quay', "the watch boat, reached from the north door", 'Fort Thornmoth', sh.union_all([fort.QUAYS.buffer(-.3), sh.box(-194, -23.1, -178, -20.9)]), JET[0], [((-208.4, -14.2), 'FortYard')]), ('field-hist', 'shrine', 'worship at the Hist', 'the Argonians of Thorn', Point(-181, -92).buffer(18, 6).difference(Point(-181, -92).buffer(11, 6)).intersection(sh.box(-181, -92, -160, -70)), None, [((-170, -76), 'TollRoad')]), ('FieldShelter', 'yard', 'the labour the law sets', 'the Vicecanons', Point(-86, -163.4).buffer(4.4, 4), None, [((-83.5, -165.2), 'SouthRoad')])):
         c = np.array(g.representative_point().coords[0]); lv = lambda q: float(height(*q)) if h is None else h; w = [dict(at=world([*q, lv(q)]), **{'from': o}, main=i == 0) for i, (q, o) in enumerate(ways)]
         rows.append(dict(id=k, name=k, use=use, **{'for': why}, holder=holder, outline=[world(q) for q in np.array(sh.orient_polygons(g).exterior.coords)[:-1]], ground=round(lv(c)*70, 1), ways_in=w, ways=[dict(line=[v['at'], world([*c, lv(c)])], wide=2., **{'for': 'people'}) for v in w], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=[*w[0]['at'][:2], round(w[0]['at'][2]+119, 1)], target=world([*c, lv(c)+1.5]))], outside=True, serves=serves(dict(SaltriceQueenDeck='saltrice-queen', FortToll='fort-toll', FortJetty='fort-jetty', FortYard='fort-services', FieldShelter='owing-work').get(k, k))))
     return rows
