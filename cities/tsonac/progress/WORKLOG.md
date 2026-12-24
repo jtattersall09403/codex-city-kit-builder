@@ -8,6 +8,8 @@ Marks for whole rooms come from three readings on 24 December, each by a differe
 
 Marks for single made pieces are my own.
 
+**Handed over on 24 December at 9bd71935, by `docs/when-to-stop.md`.** After those marks were given, the lowest 11 rooms had one pass and one last reading, which gave no marks: 9 of the 14 pictures had nothing broken, and the faults in the rest are cured. The marks below are left as the readers gave them. What was seen and not cured is under "Left at 90".
+
 | Item | Per cent | What is missing to reach 90 | Commit |
 | --- | --- | --- | --- |
 | Room shells, all 27 | 65 | stone made calmer and corners darker, and the third reader still says: one grey stone on walls, piers and counters; blank piers; identical windows | d7bae9b |
@@ -64,6 +66,10 @@ Marks for single made pieces are my own.
 - **Two tables of gives became one.** The branch `takeover/tsonac-interior` had its own (`uses.py`). Its locked chests, beds, counters and the proof that each give is really there are kept; the rows of `GIVES.md` stay where the two differed, since the records already follow them.
 - **The way to its faces is mine, its shared check is kept.** Both had closed the same faces.
 - **First views of the 11 rooms marked lowest.** One pass, one cure each where a room did not say what it is: paddles and floats on the raft store's stair wall, bellows in the smith's house, herbs and roots on the bare drying poles of the inn and Cook Row. No post, pier or stair moved, so no room changed shape.
+- **The High Watch has two beds.** Two more were asked for and taken out the same hour: the count was redone and the watch is not short.
+- **Pictures in the gallery carry no names.** The names that were drawn on int-42 and int-43 are gone.
+- **One reader's sitting on 14 first views; five faults named, one cure each.** Cured: a shelf over the foot of the masons' stair, and with it cloaks over the stair in the smith's house and the inn, which the new check found; the raft store's gourds had no cord to be seen; the carvers' cut boards read as stone coming through them, and a carved panel stands there now; small black squares in every raised painted band. Not a fault: the grey patch beside the caravan's mat is the mat's shadow.
+- **No hired companion, and two skill books.** The quarry crew's lodge gives its locked chest of shared pay. The books are in the Listening Room (Alteration) and the resin stores (Alchemy); the other five are gone from `GIVES.md`.
 - **The preview lied.** It drew both sides of every face, so the new second sides showed as black triangles that the game would not draw. Cured in `kits/core/roomcell/look.py`.
 - **No spear rack in the Low Watch.** The held rack fits nowhere there without shutting a way.
 - **Twelve kinds of small thing are no longer promised by a goods row**, since no loose piece of them exists: chalk, dice, combs, cloths and the like. The rows now name things that are held.
@@ -74,7 +80,7 @@ By `docs/when-to-stop.md`. Seen, and not cured now:
 
 - the last rims met from behind and edge on, under 0.25 m2 in any room (the hides of the smokehouse most); the High Watch has no drum beside its practice post.
 - the hunters' first view has a post in it; the tree-minder's has a carved pier. Both hold a beam and stay.
-- the Caravan House is dim and its goods stand behind whoever comes in; the Carvers' shop has one carving on show, not two.
+- the Caravan House is dim and its goods stand behind whoever comes in.
 - the Smokehouse is all one orange; the stone of walls and counters is still close to one grey in the stone rooms.
 - the cart's wheel rim is plain: no joints, no iron edge.
 - the cart (4,270 triangles), the pole bed (2,810) and the standard (2,481) are inside the limit of a piece and are left.
