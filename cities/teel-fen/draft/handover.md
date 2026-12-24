@@ -38,7 +38,7 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 | The last figure, and with her face | 3,627 and 4,332 | 4,500 | 2 |
 | The beast, and its far model | 8,433 and 1,130 | 9,000 | 1 |
 | The egg with its inside, and its far model | 3,854 and 421 | 5,000 | 3 |
-| The room of hands, 194 hands | 13,979 | 14,000 | 13 |
+| The room of hands, 194 hands | 13,838 | 14,000 | 13 |
 
 ## What is still to be put in from the game's own pieces
 

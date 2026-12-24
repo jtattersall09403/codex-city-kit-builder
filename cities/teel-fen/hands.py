@@ -28,11 +28,11 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
     palm = .50*size
     W = .225*size*wide*(1+.10*max(0, n-4))
     around = 6 if sides > 3 else 5 if fused is None else 4
-    if back:            # it comes out of a wall: the arm behind it is `back` metres long and part of the same tube
-        P, R = [w-d*back, w+d*palm*.10, w+d*palm*.95], [wrist*2.1, W*.62, W]          # it swells where it leaves the wall, as a root does
+    if back:            # it comes out of a wall: `back` is three points where its root lies on the wall and lifts off, and the wall's colour there; that is part of the same tube
+        P, R = [V(*q) for q in back[0]]+[w+d*palm*.95], [wrist*.40, wrist*.95, wrist*1.15, W]
     else:
         P, R = [w-d*.03, w+d*palm*.30-p*.004, w+d*palm*.98], [wrist, W*.86, W]
-    dark = lambda n: np.interp(np.arange(n), [0, 1, 2], [.34, .92, 1.])[:, None]*np.ones((1, 3))*col if back else col          # and lies in shade there
+    dark = lambda n: np.interp(np.arange(n), [0, 1, 2, 3], [back[1], back[1]*.95, (back[1]+col)/2, col])[:, None]*np.ones((1, 3)) if back else col          # the colour of the wall at its root
     k = lengths or [LENGTH[min(3, round(i*3/max(n-1, 1)))] for i in range(n)]
     r = min(.054*size, .92*W/max(n, 1)) if n else 0
     pads = []
@@ -46,7 +46,7 @@ def hand(M, w, d, p, side=1, n=4, thumbs=1, size=.19, curl=.25, fan=.30, wrist=.
         tube(M, P[:-1]+q, np.r_[R[:-1], np.interp(np.arange(k), [0, max(1, k-2), k-1], [W, W*1.06, W*.66])], around, mat, dark(len(P)-1+len(q)), up=out, flat=max(thick, .46) if back else thick, round_=.35)
         n = 0
     else:
-        tube(M, P, R, around, mat, dark(3), up=out, flat=max(thick, .46) if back else thick, tip=n > 0, round_=.25)
+        tube(M, P, R, around, mat, dark(len(P)) if back else col, up=out, flat=max(thick, .46) if back else thick, tip=n > 0, round_=.25)
     for i in range(n):
         x = 0 if n == 1 else 1-2*i/(n-1)
         a = x*fan

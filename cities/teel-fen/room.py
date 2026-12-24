@@ -125,7 +125,11 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     r = .150*size if k == 8 else .115*size
     side = 1 if g.random() < .5 else -1
     c = min(1., float(shade(s))+g.uniform(.26, .42))
-    a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=w+.07, **q)
+    way = 1 if lean[0] >= 0 else -1
+    L = g.uniform(.26, .42)
+    lie = lambda k, up: (lambda q, e: skin(q, e)+inward(q, e)*r*up)(float(np.clip(s-way*L*k, .05, END-.1)), float(np.clip(f-lean[1]*.12*k, .06, math.pi-.06)))
+    root = ((lie(1, -.05), lie(.42, .30), lie(0, .75)), float(shade(s))*1.05)          # a root along the grain of the wall, which lifts off and is an arm
+    a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
 
 

@@ -22,15 +22,16 @@ the room as horror, and the way down as an invitation. Nothing seemed to stop a 
 |---|---|
 | A square hole in a head of the fifth kind | the block of space it was cut from was too short; cured for every figure, and a test looks for it |
 | White slivers on the end wall of the room | more places to look from when thin faces are closed |
-| Hands that seem to hang in the air | all 194 do reach the wall, by measurement; now each arm swells and darkens where it leaves it |
+| Hands that seem to hang in the air | all 194 do reach the wall, by measurement; now each arm starts as a thin root that lies along the grain of the wall and thickens |
 | Flat strips of orange | the amber sheet is laid smaller and has dark strands in it |
 | A plate under the kneeling woman | the mud she is grown into is hardly wider than she is |
 | A beam in the sky beside the beast | an elbow of the line near the eye: the picture is taken from further on |
 
 ## Left at 90
 
-- A few slivers a millimetre or two wide can be seen from behind: 22 of 81,360 faces outside, 19 of 13,979 in the room of hands.
+- A few slivers a millimetre or two wide can be seen from behind: 22 of 81,360 faces outside, 12 of 13,838 in the room of hands.
 - The bank behind the arch of the slump has straight edges close to, and a hair of sky shows between its strands. The marsh's own plants stand there in the game.
+- Looking along the room, some arms are seen end on against the dark and can pass for broken roots at first.
 - The hearth is a low ring of mud and reads as a slab until its fire is lit.
 - The furniture has been checked by its real sizes, but the ready-made pieces from the game and its mods are not here to be looked at.
 

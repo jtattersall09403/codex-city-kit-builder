@@ -153,6 +153,8 @@ def where(tree, module, near):
         for h in hits:
             if test(h):
                 return h
+    if (ROOT/'kits/core'/module/'__init__.py').exists():          # a shared package, not some city's file with the same name
+        return None
     return hits[0] if len(hits) == 1 else None
 
 
