@@ -5,12 +5,15 @@
     python tools/handover.py reader <city>                    # the whole message for your own reader subagent
     python tools/handover.py rows <city> FILE                  # its rows, one JSON object a line, as it wrote them
     python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
-    python tools/handover.py cured <city> <picture's file name> "what was done" [--picture NEW]
+    python tools/handover.py cured <city> <picture's file name> "what was done" --picture NEW
+    python tools/handover.py meant <city> <picture's file name> "the cord holds the basket, the game's own"
     python tools/handover.py check <city or draft folder>
 
 The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stand in the picture: every one at least 4 m
 long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
-which picture nobody has read, and which one was found basic or broken and is not cured. Eye and look are in the placings'
+which picture nobody has read, which one was found basic or broken and is not cured, and whether most now read as good:
+basic is a fault to cure, never a state to leave. `cured --picture NEW` has the new picture read again; `meant` answers a
+finding about a stand-in or a thing meant so, and leaves the reading as it is. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
 The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
 not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
@@ -22,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+GOOD = 2 / 3
+KNOWN = ('docs/images/kits/thorn.jpg', 'docs/images/kits/tsonac.jpg')          # finished work, set unnamed among the rest: they prove the reader's eye
 UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
 
@@ -71,12 +76,24 @@ def faults(draft):
     out += [f'room in no picture: {r}' for r in sorted(rooms)]
     for r in rows:
         if not r.get('read'): out.append(f"{r['picture']}: no stranger has read it")
-        elif r['read'] != 'good' and not r.get('cured'): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
+        elif r['read'] != 'good' and not r.get('meant') and not (r['read'] == 'basic' and r.get('was')): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
+    n = sum(r.get('read') == 'good' or bool(r.get('meant')) for r in rows)
+    if rows and all(r.get('read') for r in rows) and n < GOOD * len(rows):
+        out.append(f'{n} of {len(rows)} pictures read as good, and {math.ceil(GOOD * len(rows))} are needed. Basic is a fault to cure: worst first, its form and its material (docs/handover.md, step 5)')
     return out if rows else ['no pictures: seen.json is not there'] + out
 
 
 KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] for l in (ROOT / 'docs/rooms-for-furnishing.md').read_text(encoding='utf-8')
         .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
+
+
+def costs(city, draft):
+    """What the last export breaks of docs/cost.md's budget: a place over it is not handed over."""
+    if not any((Path(draft)/r).exists() for r in ('refs.jsonl', 'refs')): return []        # rooms alone: they have checks of their own
+    if not (Path(draft)/'cost.json').exists(): return [f'no {city} cost.json: export with the shared nif.write of main, which writes it']
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'kits/core'))
+    from lite import cost
+    return ['cost: '+b for b in cost.faults(city, draft)]
 
 
 def message(draft):
@@ -92,10 +109,11 @@ Open every picture at full size. Cut it in tiles (three by three, or closer wher
 3. Basic materials: one flat colour, noise in place of stone, wood or cloth; grain that runs the wrong way; no wet, worn or dirty places.
 4. Empty: bare floor and bare walls where someone lives or works. {'Skyrim measures, the middle room of each kind (barest tenth in brackets):' + table if kinds else ''}
 5. Not itself: after one look, say what the place is and what is done there. If you cannot tell, that is a finding.
-What is one thing seen twice is one finding. Do not judge taste, and do not praise.
+For everything you call basic, say what makes it so: which surface, edge or join, and what a finished one would have there. "Looks plain" is no finding. Judge form and material, not the plain light and the bare land round a place, which are the preview's own. "good" means it could stand in a finished game as it is, small faults and all; "basic" that a player would take it for unfinished work.
+One thing seen twice is one finding. Do not judge taste, and do not praise.
 
 The pictures:
-""" + '\n'.join(f"- {r['picture']}: {r.get('kind') or ('a room' if r.get('room') else 'outdoors')}" for r in rows) + """
+""" + '\n'.join(f"- {r['picture']}: {r.get('kind') or ('a room' if r.get('room') else 'outdoors')}" for r in [*rows, *(dict(picture=k) for k in KNOWN)]) + """
 
 Answer with one JSON object on a line for each picture, and nothing else:
 {"picture": "<file name>", "read": "good" | "basic" | "broken", "says": "<what the place is, in a few words>. <each finding: which thing, where in the picture, what is missing or wrong>"}"""
@@ -111,18 +129,22 @@ def main(argv):
     p = sub.add_parser('cured'); p.add_argument('city'); p.add_argument('name'); p.add_argument('how'); p.add_argument('--picture')
     p = sub.add_parser('reader'); p.add_argument('city')
     p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
+    p = sub.add_parser('meant'); p.add_argument('city'); p.add_argument('name'); p.add_argument('why')
     p = sub.add_parser('check'); p.add_argument('city')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft)+costs(a.city, draft); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':
         by, got = {Path(r['picture']).name: r for r in rows}, [json.loads(l) for l in a.file.read_text(encoding='utf-8').splitlines() if l.strip().startswith('{')]
+        names, strict = {Path(k).name for k in KNOWN}, 0
         for g in got:
+            if Path(g['picture']).name in names: strict += g['read'] != 'good'; continue
             r = by.get(Path(g['picture']).name)
             if r is None or g['read'] not in ('good', 'basic', 'broken') or (g['read'] != 'good' and not g.get('says')): ap.error(f'not a row: {g}')
-            r.update(read=g['read'], says=g.get('says', '')); r.pop('cured', None)
+            r.update(read=g['read'], says=g.get('says', '')); r.pop('meant', None)
+        if strict == len(names): print('This reader calls two finished cities basic too. Take its findings; start one other reader for the marks.')
         save(draft, rows); print(f"{len(got)} rows; to cure: {sum(g['read'] != 'good' for g in got)}"); return 0
     if a.do == 'add':
         row = dict(picture=a.picture, what=a.what, **(dict(kind=a.kind) if a.kind else {}))
@@ -137,8 +159,11 @@ def main(argv):
         if not hit: ap.error(f'no picture {a.name}')
         if a.do == 'read':
             if a.verdict != 'good' and not a.says: ap.error('say which thing, where, and what is missing')
-            hit[0].update(read=a.verdict, says=a.says); hit[0].pop('cured', None)
-        else: hit[0].update(cured=a.how, **(dict(picture=a.picture) if a.picture else {}))
+            hit[0].update(read=a.verdict, says=a.says); hit[0].pop('meant', None)
+        elif a.do == 'meant': hit[0].update(meant=a.why)
+        else:
+            r = hit[0]; r['was'] = r.get('was', []) + [dict(picture=r['picture'], read=r.get('read'), says=r.get('says', ''), cured=a.how)]
+            r.update(picture=a.picture or r['picture']); r.pop('read', None); r.pop('says', None)
     save(draft, rows); return 0
 
 

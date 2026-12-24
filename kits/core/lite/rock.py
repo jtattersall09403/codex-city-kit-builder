@@ -7,7 +7,8 @@ corners where a noisy ball has none. Beds (parallel ledges), joints (straight sp
 a quarryman) are taken from the solid itself, then a thinner takes away every triangle that does not show. A second or less each, no bake.
 
 Character is what tells one country's rock from another's: `worn` rounds the edges (.05 fresh, .35 river worn), `beds` = (spacing, depth,
-tilt), `joints` = [(direction, offset, width, depth)], `rough` = lumps in metres, `moss` = how much of the top is green, `sides` = planes a block.
+tilt), `joints` = [(direction, offset, width, depth)], `rough` = lumps in metres, `moss` = how much of the top is green, `sides` = planes a block; `planes` = a function of the dice
+that gives a block's own planes (directions, distances from its middle) where a stone breaks square.
 The mesh is open underneath, `m.depth` metres below its zero, where the ground hides it. `m.hulls` holds one convex solid a block to collide
 with, `m.far` the far model. Its picture is `rock` of kits/core/sheets/stone.py. Look in docs/kits.md, Rocks and cliffs, before you carve new ones.
 Needs scikit-image and fast-simplification. First made for Tsonac (its ten shapes: cities/tsonac/exterior/ts_rocks.py).
@@ -37,7 +38,7 @@ def _dirs(g, n):
     return d / np.linalg.norm(d, axis=1, keepdims=True)
 
 
-def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=(), rough=.06, moss=.6, depth=.5, grid=72, name='rock', mat='rock'):
+def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=(), rough=.06, moss=.6, depth=.5, grid=72, name='rock', mat='rock', planes=None):
     import fast_simplification as fs
     from skimage.measure import marching_cubes
     from scipy.ndimage import gaussian_filter, label, map_coordinates
@@ -47,7 +48,7 @@ def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=
     size = float(R.mean()); Q = P + .10 * size * np.stack([_noise(P, seed * 7 + i, size * 1.7, 2) for i in range(3)], -1)
     F = None; hulls = []
     for i, (c, r) in enumerate(zip(C, R)):
-        D = _dirs(g, sides); off = g.uniform(.80, 1.06, sides); k = 1 / max(worn, .02) * 3
+        D, off = planes(g) if planes else (_dirs(g, sides), g.uniform(.80, 1.06, sides)); k = 1 / max(worn, .02) * 3
         q = (Q - c) / r; v = (q @ D.T - off) * k; top = v.max(-1)
         f = (top + np.log(np.exp(v - top[..., None]).sum(-1))) / k * r.min()
         F = f if F is None else np.minimum(F, f) - .05 * size * np.exp(-np.abs(F - f) / (.10 * size))     # blocks meet in a soft crease
