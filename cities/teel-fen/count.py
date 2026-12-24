@@ -2,7 +2,7 @@
 import models
 import plan
 
-LIMIT = dict(Last=17000, LastFaced=17000, Beast=40000, House=40000, Mouth=20000)
+LIMIT = dict(Last=20000, LastFaced=20000, Beast=40000, House=40000, Mouth=20000)
 
 if __name__ == "__main__":
     P = models.pieces()

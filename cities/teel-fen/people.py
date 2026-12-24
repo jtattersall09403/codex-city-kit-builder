@@ -89,7 +89,7 @@ class Figure:
         P = np.concatenate([np.concatenate([L.P-L.R[:, None], L.P+L.R[:, None]]) for L in B.limbs]+[np.array([a, b]) for a, b in B.balls])
         lo, hi = P.min(0)-.08, P.max(0)+.08
         lo[2] = -.13
-        T, N = B.solid(step if 0 < step < .012 else .0125, faces if 0 < step < .012 else round(faces*1.85), lo=lo, hi=hi, agg=4, keep=lambda c: c[:, 2] > -.115)
+        T, N = B.solid(step if 0 < step < .012 else .0125, faces if 0 < step < .012 else round(faces*1.72), lo=lo, hi=hi, agg=4, keep=lambda c: c[:, 2] > -.115)
 
         def shade(B, T, N, **k):          # an edge may jump a valley: a face knows its own middle too
             a = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3), **k).reshape(-1, 3)
@@ -123,8 +123,9 @@ class Figure:
             p, d = L.P[j]+(L.P[j+1]-L.P[j])*(t*(len(L.P)-1)-j), L.T[j]
             u = unit(Z-d*(Z@d)) if abs(d[2]) < .95 else -Y
             r = float(np.interp(t*(len(L.P)-1), np.arange(len(L.P)), L.R))+.012
-            h = .085*(1-.6*t)*self.size
-            tube(self.M, [p+u*(r-.02)-d*.01, p+u*(r+h*.5)+d*h*.3, p+u*(r+h)+d*h*1.0], [h*.55, h*.42, h*.06], 4, STRAND, .98, up=np.cross(d, u), flat=1.6)
+            h = .085*(1-.6*t)*self.size*self.g.uniform(.72, 1.25)          # a low keel that rises out of the back of the tail and sweeps to a point behind
+            u = unit(u+np.cross(d, u)*self.g.uniform(-.22, .22))
+            tube(self.M, [p+u*(r-.03)-d*h*1.3, p+u*(r-.004)-d*h*.4, p+u*(r+h*.38)+d*h*.35, p+u*(r+h*.62)+d*h*1.25], [h*.30, h*.52, h*.36, h*.05], 5, self.mat, self.g.uniform(.8, 1.05), up=u, flat=.62)
 
     def collide(self, most=7):
         """Its thickest limbs as plain solids, down to the mud."""

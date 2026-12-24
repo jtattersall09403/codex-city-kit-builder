@@ -112,6 +112,10 @@ def house():
     for h, q, r in ((4.90, .50, .085), (5.02, .45, .075), (5.13, .47, .065)):          # they close in a collar round the smoke hole
         t = np.linspace(0, 2*math.pi, 17)
         B.sinew(np.stack([q*np.cos(t), q*np.sin(t), h+.04*np.sin(t*2+h*9)], -1), [r, r*1.2, r], .04)
+    for i in range(17):          # and past the collar their ends stand up torn, long and short, round the hole
+        t, l = 2*math.pi*(i+g.uniform(-.35, .35))/17, g.uniform(.12, .62)
+        c, s_, o = math.cos(t), math.sin(t), g.uniform(.02, .34)
+        B.sinew([(.80*c, .80*s_, 4.66), (.57*c, .57*s_, 5.0), (.55*c-.05*s_, .55*s_+.05*c, 5.12+l*.4), ((.56+o)*c-.12*s_, (.56+o)*s_+.12*c, 5.10+l)], np.array([.10, .085, .07, .028])*g.uniform(.75, 1.2), .03)
     B.cut(lambda Q: egg(Q, WALL), .03)
     B.add(lip, .42)
     B.add(lambda Q: lip(Q, .55, .24), .10)          # the folds under it have slid less far, so its edge is three deep
@@ -131,7 +135,7 @@ def house():
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0], Q[:, 1])-HOLE, 3.5-Q[:, 2]), .08)
     B.cut(lambda Q: egg(Q, WALL), .03)          # neither lip comes through to the inside
     up = [Body(1).limb([(0, 0, -.6), (0, 0, 5.4)], [2.5, 2.5], n=2)]
-    T, N = B.solid(.042, 15000, lo=(-4.6, -3.4, -.35), hi=(3.3, 3.3, 5.35), agg=4, keep=lambda c: c[:, 2] > -.28)
+    T, N = B.solid(.042, 14600, lo=(-4.6, -3.4, -.35), hi=(3.3, 3.3, 5.95), agg=4, keep=lambda c: c[:, 2] > -.28)
     inner = egg(T.mean(1), WALL) < .10
     c = T.mean(1)
     near = np.stack([q.near(c)[0] for q in B.roots])
@@ -231,6 +235,15 @@ def hearth():
     P = np.stack([r[:, None]*w*np.cos(A), r[:, None]*w*np.sin(A), np.broadcast_to(z[:, None], (5, n+1))], -1)
     C = np.repeat(np.array([.8, .75, .55, .28, .2])[:, None], n+1, 1)
     M.grid(MUD, P, P[..., :2]/2.4+np.stack([0*P[..., 2], P[..., 2]], -1), C)
+    g = np.random.default_rng(4)
+    for i in range(13):          # clods set round it, baked by the fire, and three burnt ends of root in the ash
+        a, r = 2*math.pi*(i+g.uniform(-.25, .25))/13, g.uniform(.075, .125)
+        c = V(.62*math.cos(a), .62*math.sin(a), .04)
+        e = V(-math.sin(a), math.cos(a), 0)*r*1.1
+        tube(M, [c-e*1.2, c-e*.8, c+(0, 0, r*.25), c+e*.8, c+e*1.2], [r*.35, r*.85, r, r*.8, r*.3], 6, MUD, g.uniform(.55, .95), turn=i, tip=False)
+    for a in (.4, 2.3, 4.6):
+        d = V(math.cos(a), math.sin(a), 0)
+        tube(M, [d*.52+(0, 0, .17), d*.30+(0, 0, .11), d*.03+(0, 0, .06)], [.045, .050, .030], 6, STRAND, .22)
     M.solid((0, 0, 0), (1.1, 1.1, .2))
     return M
 
@@ -259,9 +272,10 @@ def mouth():
     M, B = mesh.Mesh(), Body(61)
     a = B.limb([(-1.75, -1.5, -.5), (-1.35, -.45, .25), (-1.08, .0, 1.2), (-.72, .10, 2.25), (.15, .15, 2.95), (1.4, .35, 3.0), (2.8, .5, 2.45), (4.1, .3, 1.75)], [.30, .36, .34, .33, .36, .34, .27, .15], .12, n=15)
     b = B.limb([(1.95, -1.1, -.5), (1.42, -.25, .3), (1.12, .05, 1.3), (.86, .22, 2.2), (.10, .45, 2.75), (-1.1, .8, 2.75), (-2.6, .8, 2.35), (-3.6, .4, 1.8)], [.26, .34, .32, .30, .32, .30, .24, .13], .12, n=15)
+    c = B.limb([(.9, .60, 2.62), (1.7, .72, 2.56), (2.6, .80, 2.28), (3.4, .72, 1.88), (4.2, .5, 1.35)], [.22, .27, .27, .23, .12], .10, n=10)          # a third lies under the first, on the torn edge of the bank
     g = np.random.default_rng(5)
     B.fine = 1.2
-    for L in (a, b):          # each is a bundle of roots that turn about one another
+    for L in (a, b, c):          # each is a bundle of roots that turn about one another
         for i in range(8):
             t, r = 2*math.pi*(i+g.uniform(-.2, .2))/8, g.uniform(.07, .13)
             u = np.linspace(.0, g.uniform(.8, 1.), 16)
@@ -309,19 +323,11 @@ def mouth():
     P[..., 2] += d*.9*top
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, n//2], axis=0), axis=1))]
     UV = np.stack([P[..., 0], np.broadcast_to(s[:, None], (25, n))], -1)/2.4
-    C = np.interp(np.linspace(0, 6, 25), np.arange(7), [.45, .62, .75, .9, 1., 1., 1.])[:, None]*(1+2.2*np.clip(d, -.12, .12))
+    C = np.interp(np.linspace(0, 6, 25), np.arange(7), [.45, .62, .62, .34, .42, .9, 1.])[:, None]*(1+2.2*np.clip(d, -.12, .12))
     lo, hi = np.argmin(abs(x+.86)), np.argmin(abs(x-.86))
     for q in (slice(0, lo+1), slice(hi, n)):
         M.grid(MUD, P[:13, q], UV[:13, q], C[:13, q])
     M.grid(MUD, P[12:], UV[12:], C[12:])
-    for i in range(100):       # fine roots hang from the torn edge
-        q = g.uniform(-3.3, 3.3)
-        if abs(q) < 1.0:
-            continue
-        j = np.interp(q, x, np.arange(n))
-        e = np.array([np.interp(j, np.arange(n), P[12, :, k]) for k in range(3)])
-        l, r, w = g.uniform(.15, .75), g.uniform(.005, .014), g.uniform(-.10, .10)
-        tube(M, spline([e+(0, .10, .05), e+(0, -.05, 0), e+(w*.4, -.07, -l*.5), e+(w, -.04, -l)], 5), [r, r, r*.8, r*.3], 3, STRAND, g.uniform(.55, 1.05))
     for i in range(64):          # torn root ends all over the broken face, thick and thin
         c, k = int(g.integers(0, n)), int(g.integers(2, 12))
         p = P[k, c]

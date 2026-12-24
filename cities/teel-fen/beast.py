@@ -213,7 +213,7 @@ def scute(M, B, p, n, d, long, wide, high, g, col=1., worn=0., res=(5, 6)):
     X = B.seat(X.reshape(-1, 3), 0., most=.6, turns=4).reshape(X.shape) if B else X
     keel = np.maximum(1-abs(W), 0)**2.1          # flat at the sides, sharp along the middle
     ramp = np.interp(U, [-1, -.62, -.25, .5, 1], [.95, 1.22, .82, .34, .06])
-    h = high*keel*ramp*(1-worn*.5)+.05*high**.5*(1-.6*abs(W)**4)
+    h = high*keel*ramp*(1-worn*.5)+.05*high**.5*(1-abs(W)**3)*np.interp(U, [-1, -.6, .4, 1], [.5, 1, .8, 0])
     h = h+g.normal(0, .045*high, h.shape)
     X = X+n*h[..., None]
     X[(abs(U) == 1) | (abs(W) == 1)] -= n*(.12+.10*high)          # the edge goes down into the hide
@@ -221,12 +221,12 @@ def scute(M, B, p, n, d, long, wide, high, g, col=1., worn=0., res=(5, 6)):
     N = unit(np.cross(a, b))
     N *= np.sign((N @ n).sum()) or 1
     N = unit(N+n*.25)
-    shade = np.interp(h/high, [0, .25, .9], [.42, .78, 1.12])
-    shade[(abs(U) == 1) | (abs(W) == 1)] = .26
+    shade = np.interp(h/high, [0, .25, .9], [.62, .85, 1.10])
+    shade[(abs(U) == 1) | (abs(W) == 1)] = .50
     o = g.random(2)*3
-    sheet(M, SKIN if worn < .5 else STRAND, X, np.stack([(U*long/2)/1.6*1.4+o[0], (W*wide/2)/1.6*1.4+o[1]], -1), N, 1.)
+    sheet(M, STRAND, X, np.stack([(U*long/2)/mesh.TILE[STRAND]*.9+o[0], (W*wide/2)/mesh.TILE[STRAND]*.9+o[1]], -1), N, 1.)          # of the same wood as the hide, its grain along the keel
     # the shade goes on corner by corner
-    q = M.parts[SKIN if worn < .5 else STRAND][-1]
+    q = M.parts[STRAND][-1]
     from scipy.spatial import cKDTree
     k = cKDTree(X.reshape(-1, 3)).query(q[0].reshape(-1, 3))[1]
     q[2][:] = (shade.reshape(-1)[k][:, None]*col*np.ones(3)).reshape(q[2].shape)
@@ -244,7 +244,9 @@ def plates(M, S, g, coarse=False):
             q = min(1, .55+.45*min((9.9-y)/3, 1))*np.interp(y, [-10, -6], [.80, 1])
             th = t+.05*math.sin(i*2.3+k)+g.uniform(-.035, .035)
             p = ring(np.array(y), np.array(th))
-            if belly(p[None])[0] < .45 or min(q.near(p[None])[0][0] for q in S.legs) < .25:          # none over the opening, and none where a leg goes into the back
+            if belly(p[None])[0] < .45 or min(q.near(p[None])[0][0] for q in S.legs) < .6:          # none over the opening, and none where a leg goes into the back
+                continue
+            if -6.6 < y < -3.4 and p[2] > 4.2:          # nor in the raised leg's own shadow on the ridge, where one reads as a black patch
                 continue
             f = lambda e: ring(np.array(y), np.array(th+e))
             n = unit(np.cross(f(.02)-f(-.02), V(0, 1, 0)))
@@ -253,7 +255,7 @@ def plates(M, S, g, coarse=False):
             if lost:
                 continue
             e = g.uniform(.80, 1.20)          # no two alike: one is broad and low, the next has worn to a stub, and each has settled its own way
-            scute(M, S, p, n, unit(V(0, 1, 0)+np.cross(n, V(0, 1, 0))*g.uniform(-.22, .22)), l*q*1.06*e, w*q*g.uniform(.86, 1.14)*e, h*q*g.uniform(.62, 1.25), g, g.uniform(.74, 1.12), worn=float(g.random() < .16)*g.uniform(.6, 1.2), res=res)
+            scute(M, S, p, n, unit(V(0, 1, 0)+np.cross(n, V(0, 1, 0))*g.uniform(-.22, .22)), l*q*1.34*e, w*q*g.uniform(.86, 1.14)*e, h*q*g.uniform(.62, 1.25), g, g.uniform(.74, 1.12), worn=float(g.random() < .16)*g.uniform(.6, 1.2), res=res)
     T = S.tail
     for i in range(17):          # the crest of the tail
         s = T.s[-1]*(.10+.84*(i/16)**.92)
@@ -305,6 +307,9 @@ def near(step=.085, faces=20500, dress=True):
         tube(M, spline([e-f*.12, e+f*.12-p*.02, e+f*.34+p*.10], 5), [.095, .085, .012], 6, SKIN, .62)
     within(M, B, g)
     floor(M, np.random.default_rng(17))
+    for q in (-1, 1):          # the marsh has drifted up along the tail, so that no dark line is left under it
+        P = np.array([(x+q*r*.80, y, -.10) for (x, y, _), r in zip(TAIL[:7], TAIL_R)])
+        tube(M, spline(P, 14), np.array([.10, .34, .36, .32, .28, .22, .10]), 7, MUD, .85, up=(0, 0, 1), flat=1.5)
     splinters(M, B, g)
     growth(M, S, g)
     collide(M, B)
@@ -336,9 +341,10 @@ FREE = ((.45, 7.1, 1., 1.7), (.45, -5.4, .9, 1.4))          # where the crate an
 
 def floor(M, g):
     """What has come down inside: lengths of rib and slabs of the inner skin, half sunk in black leaf mud."""
-    y, x = np.linspace(-9.2, 9.9, 24), np.linspace(-1, 1, 9)
+    y, x = np.linspace(-9.2, 9.9, 24), np.r_[-1.5, np.linspace(-1, 1, 9)]
     Y, U = np.meshgrid(y, x, indexing="ij")
     cx, cz, a, b = section(Y)
+    U = np.where(abs(Y+.4) < 5.6, U, np.maximum(U, -1))          # through the opening it runs out under the grass
     w = (a-WALL)*np.sqrt(np.clip(1-((cz-.06)/(b-WALL))**2, .02, 1))+.12
     X = cx+U*w-.35*np.clip(-U, 0, 1)*(abs(Y+.4) < 6)
     Z = .05+.03*np.sin(Y*2.1+U*3)+.03*np.sin(Y*4.7-U*5)+.16*np.clip(abs(U)-.62, 0, 1)*(U > 0)-.22*np.clip(-U-.75, 0, 1)/.25-.30*(abs(Y-.35) > 9.4)

@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from stock import AMBER, HERE, SKIN, STRAND, Body, V, close, mesh, tube, unit
+from stock import AMBER, HERE, MUD, SKIN, STRAND, Body, V, close, mesh, tube, unit
 from chamber import Chamber  # noqa: I001
 from grown import sheet
 from grown import spline  # noqa: E402
@@ -115,7 +115,9 @@ def sap(M):
         P[:, 2] = [height(B, q[:2]) for q in P]
         if abs(np.diff(P[:, 2])).max() > .09:
             continue
-        B.lay(D, P, g.uniform(.022, .034), .08, AMBER, np.array([1., .66, .26]), 6, .55, .08)
+        P[:, 2] += .004
+        P[[0, -1], 2] -= .10          # both ends run down into the wood
+        tube(D, P, g.uniform(.028, .042)*np.interp(np.linspace(0, 1, 16), [0, .15, .8, 1], [.6, 1, .9, .5]), 7, AMBER, np.array([1., .66, .26]), tip=False)
     for mat, rows in D.parts.items():
         for t, uv, c, n in rows:
             X, W, _, _ = bend(np.asarray(t), np.asarray(n))
@@ -154,7 +156,9 @@ def walls():
         far = np.linalg.norm(c[:, None, :2]-hands[None], axis=2).min(1)
         o = o*np.interp(far, [.12, .30, .62], [.50, .55, 1.])[:, None]          # it lies in shadow behind a hand
         tint = (.80+.40*np.array([r.u0/3 for r in L]))[who][:, None]
-        M.tris(STRAND, X[k], B.bark(t, STRAND, L), (o*np.where(bare, .62, 1)[:, None]*tint).reshape(-1, 1)*wet, W[k])
+        for on, mat in ((~bare, STRAND), (bare, MUD)):          # between the roots one sees the earth that they grow in
+            if on.any():
+                M.tris(mat, X[k][on], B.bark(t[on], STRAND, L) if mat == STRAND else t[on][..., :2]/1.6, (o*np.where(bare, .85, 1)[:, None]*np.where(bare[:, None], 1., tint)).reshape(-1, 3)[on].reshape(-1, 1)*(wet if mat == STRAND else np.array([.80, .70, .60])), W[k][on])
     sap(M)
     return M
 
@@ -200,7 +204,8 @@ def shelf(M):
     o = B.hollow(T.reshape(-1, 3), N.reshape(-1, 3)).reshape(-1, 3, 1)
     M.tris(STRAND, T, B.bark(T, STRAND), o*np.where(N[..., 2:] > .9, 1.25, .8)*np.ones(3), N)
     g = np.random.default_rng(3)
-    curls(M, g, 16, at(.05, .17, z), .40)
+    for a in (-.38, -.12, .16, .40):          # in small heaps, none of them past its edge
+        curls(M, g, 4, at(a, .16, z), .09)
     curls(M, g, 26, at(0, .45, .01), .75, 1.15)
 
 
@@ -219,11 +224,13 @@ def shaft(M, R):
         q = np.stack([np.interp(k % m, np.arange(m+1), R[:, j]) for j in range(3)], -1)
         o = unit((q-c)*(1, 1, 0))
         tube(M, spline(q+o*g.uniform(-.02, .10)+(0, 0, g.uniform(-.07, .02))+.03*np.sin(k*2+i)[:, None]*o, 20), [.02, .055, .065, .05, .012], 6, STRAND, g.uniform(.6, .95))
-    for i in range(26):          # fine roots that hang into the light
+    for i in range(15):          # roots that hang into the light, bent and forked, thick where they leave the wood
         k = g.integers(m)
         p = R[k]*.72+R[k+1]*.10+c*.18+(0, 0, .22)
-        d, r, u = g.uniform(.25, .85), g.uniform(.006, .020), g.uniform(-.10, .10, 2)
-        tube(M, spline([p, p+(u[0]*.3, u[1]*.3, -d*.4), p+(u[0], u[1]*.6, -d*.75), p+(u[0]*.8, u[1], -d)], 6), [r, r, r*.7, r*.2], 4, STRAND, g.uniform(.6, 1.))
+        d, r, u = g.uniform(.30, .95), g.uniform(.013, .034), g.uniform(-.20, .20, 2)
+        tube(M, spline([p, p+(u[0]*.3, u[1]*.3, -d*.4), p+(u[0], u[1]*.6, -d*.75), p+(u[0]*.5, u[1]*1.4, -d)], 9), [r*1.5, r, r*.8, r*.55, r*.12], 6, STRAND, g.uniform(.6, 1.))
+        q = p+(u[0]*.7, u[1]*.4, -d*.5)
+        tube(M, spline([q, q+(-u[0]*.5, u[1]*.4, -d*.14), q+(-u[0]*.8, u[1]*.2, -d*.34)], 6), [r*.7, r*.45, r*.08], 5, STRAND, g.uniform(.6, 1.))
 
 
 # --- the wall at the end
@@ -317,7 +324,11 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, grown=False, scar=False,
     root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s)))
     if grown:
         q = {a: b for a, b in q.items() if a not in ("sides", "segs", "point")}
-        m = palm(p, n, p+d*w, d, hold, q.pop("side", side), size, r, curl, count=q.pop("n"), seed=seed, tone=c*1.45, shade=float(shade(s)), scar=scar, **q)
+        if scar:          # a whole forearm comes up out of the wall below it
+            p, base = p-d*0, bent(np.array([[s-.05, (f-.16-math.pi/2)*GIRTH, .03]]))[0]
+        else:
+            base = p
+        m = palm(base, n, p+d*w, d, hold, q.pop("side", side), size, r, curl, count=q.pop("n"), seed=seed, tone=c*1.45, shade=float(shade(s)), scar=scar, **q)
         return m
     a, b = hand(M, p+d*w, d, hold, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
@@ -381,7 +392,7 @@ def shut(P):
 def grow(row):
     k, s, f, curl, seed, roll, lean, name = row
     more = dict(faces=3400, scar=True, lengths=(1.0, 1.16, 1.08, .88)) if name == "scar.hand" else dict(faces=(620, 480, 420, 620, 620, 1150, 900, 820, 980)[k])
-    return one(None, k, s, f, curl, seed, roll, lean, .12 if name else None, grown=True, **more)
+    return one(None, k, s, f, curl, seed, roll, lean, .15 if name == "scar.hand" else .12 if name else None, grown=True, **more)
 
 
 def pieces():

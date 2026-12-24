@@ -293,7 +293,7 @@ class Body:
         e, f = e.ravel()[o], (np.arange(3*len(T)) % len(T))[o]
         same = np.flatnonzero(e[1:] == e[:-1])
         A = np.concatenate([np.stack([f[same], f[same+1]], 1), np.stack([f[same+1], f[same]], 1)])
-        for _ in range(3):
+        for _ in range(8):
             n = who[A[:, 1]]
             k, c = np.unique(np.stack([A[:, 0], n], 1), axis=0, return_counts=True)
             k = k[c >= 2]
