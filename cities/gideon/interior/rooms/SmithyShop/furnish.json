@@ -18,6 +18,8 @@
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 1.35}, "pose": [2.696, 2.672, 1.236, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "tongs and a hammer", "owner": "Gaxeel Ironhand"},
   {"id": "own-panelled-settle", "piece": "panelled settle", "role": "seat", "why": "for whoever waits on an edge", "user": "whoever waits", "put": {"in": "zone:A", "against": "n", "along": 0.12}, "pose": [-3.079, 2.457, 0.016, 0.0], "form": "made:gideon:GidFurnPanelledSettle"},
-  {"id": "own-hanging-lantern", "piece": "hanging lantern", "role": "dressing", "why": "over the bench, on dark days", "put": {"over": "forge side", "where": [0.5, 0.5]}, "pose": [-1.98, -0.74, 4.284, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"id": "own-hanging-lantern", "piece": "hanging lantern", "role": "dressing", "why": "over the bench, on dark days", "put": {"over": "forge side", "where": [0.5, 0.5]}, "pose": [-1.98, -0.74, 4.284, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"id": "more-long-shelf", "piece": "long shelf", "role": "store", "why": "bar above, plate below", "put": {"middle": ["bar iron", "forge side"], "faces": "e", "by": [0.9, -0.9]}, "pose": [-0.3, -0.25, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F2"},
+  {"id": "more-long-shelf-holds", "role": "goods", "put": {"on": "more-long-shelf"}, "goods": "tools", "amount": "some", "why": "ingots, rivets, hinges", "owner": "Gaxeel Ironhand"}
  ],
  "left_free": [{"id": "sales-rail-weapon-rack-full", "at": "sales-rail-weapon-rack", "why": "its weapons are fixed to it"}]}

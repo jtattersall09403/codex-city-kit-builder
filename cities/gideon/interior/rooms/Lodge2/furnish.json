@@ -25,6 +25,7 @@
   {"id": "roots", "piece": "hanging basket", "role": "dressing", "put": {"over": "bed head", "where": [0.1, 0.6], "foot": 1.96}, "why": "roots, off the floor", "pose": [-2.27, 1.128, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "roots-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "bone store", "where": [0.6, 0.6], "foot": 1.96}, "why": "the drying bone hangs where the smoke would, if he had a fire", "pose": [1.438, 1.533, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "more-saxhleel-small-table", "piece": "saxhleel small table", "role": "table", "why": "one of each, for show", "put": {"middle": "orders", "faces": "e", "by": [-0.9, 0]}, "pose": [0.616, -0.875, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F7"},
-  {"id": "more-saxhleel-small-table-holds", "role": "goods", "put": {"on": "more-saxhleel-small-table"}, "goods": "for sale", "amount": "some", "why": "twine, cord, pegs", "owner": "Hixal"}
+  {"id": "more-saxhleel-small-table-holds", "role": "goods", "put": {"on": "more-saxhleel-small-table"}, "goods": "for sale", "amount": "some", "why": "twine, cord, pegs", "owner": "Hixal"},
+  {"id": "more-woven-urn", "piece": "woven urn", "role": "store", "why": "bone goes in white and comes out whiter", "put": {"middle": ["soaking side", "block"], "faces": "s", "by": [-0.9, 0.9]}, "pose": [-1.414, 1.608, 0.0, 0.0], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"}
  ],
  "left_free": []}

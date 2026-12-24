@@ -19,6 +19,8 @@
   {"id": "fibre-2", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "fibre store", "beside": "fibre-1", "to": "right", "gap": 0.05}, "why": "fibre, combed", "pose": [1.963, 1.862, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "star", "piece": "woven star", "role": "dressing", "put": {"in": "zone:A", "height": 1.6, "hung": "e", "along": 0.36}, "why": "plaited from his own fibre", "pose": [2.999, 0.321, 1.264, 4.7124], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "tray-1", "piece": "flat basket", "role": "dressing", "put": {"in": "zone:A", "height": 1.3, "hung": "w", "along": 0.43}, "why": "wet fibre is spread on it", "pose": [-3.02, -0.253, 0.915, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "fibre store", "where": [0.7, 0.5], "foot": 1.96}, "why": "food, away from the wet", "pose": [1.436, 1.529, 1.96, 0.0], "form": "ware:HungBasket"}
+  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "fibre store", "where": [0.7, 0.5], "foot": 1.96}, "why": "food, away from the wet", "pose": [1.436, 1.529, 1.96, 0.0], "form": "ware:HungBasket"},
+  {"id": "more-woven-urn", "piece": "woven urn", "role": "store", "why": "reed, standing", "put": {"middle": ["raw reed", "hank wall"], "faces": "n", "by": [0, -0.9]}, "pose": [-0.758, 0.412, 0.0, 3.1416], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"},
+  {"id": "more-saxhleel-chair", "piece": "saxhleel chair", "role": "seat", "why": "with its back to the reed", "put": {"in": "zone:A", "against": "e", "along": 0.46}, "pose": [2.726, 0.14, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259E4"}
  ],
  "left_free": []}

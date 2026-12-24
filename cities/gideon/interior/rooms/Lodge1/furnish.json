@@ -22,6 +22,7 @@
   {"id": "floats", "piece": "hanging basket", "role": "dressing", "put": {"over": "bed foot", "where": [0.8, 0.6], "foot": 1.96}, "why": "floats and rope ends the boy has collected", "pose": [2.153, -0.567, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "more-wide-basket", "piece": "wide basket", "role": "store", "why": "roots for the pot", "put": {"in": "eating side", "against": "s", "along": 0}, "pose": [2.028, -1.914, 0.0, 3.6669], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "more-stool", "piece": "stool", "role": "seat", "why": "for whoever is asking the way", "put": {"middle": "route table", "faces": "n", "by": [0.45, -0.45]}, "pose": [-1.15, -1.41, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "more-saxhleel-chair", "piece": "saxhleel chair", "role": "seat", "why": "she takes her boots off here", "put": {"in": "zone:A", "against": "w", "along": 0.54}, "pose": [-2.722, 0.252, 0.0, 4.7124], "form": "King of the Murkmire.esp:0259E4"}
+  {"id": "more-saxhleel-chair", "piece": "saxhleel chair", "role": "seat", "why": "she takes her boots off here", "put": {"in": "zone:A", "against": "w", "along": 0.54}, "pose": [-2.722, 0.252, 0.0, 4.7124], "form": "King of the Murkmire.esp:0259E4"},
+  {"id": "more-saxhleel-log-chest", "piece": "saxhleel log chest", "role": "container", "why": "what she is paid in", "owner": "Jeela-Ruus", "lock": 0, "contents": "household", "put": {"middle": ["own things", "route table"], "faces": "e", "by": [0.9, 0.9]}, "pose": [-0.338, -0.338, 0.0, 1.5708], "form": "King of the Murkmire.esp:030A3B"}
  ],
  "left_free": [{"id": "crossing", "at": "sleeping side", "why": "the middle of the floor is where she walks a stranger through the route"}]}

@@ -33,6 +33,8 @@
   {"id": "wall-small-hanging-1", "piece": "ochre wall cloth", "role": "dressing", "why": "dyed two streets away", "put": {"hung": "n", "in": "zone:B", "along": 0.5, "height": 1.05}, "pose": [-0.028, 2.923, 3.942, 0.0], "form": "made:gideon:GidFurnOchreWallCloth"},
   {"id": "own-small-candle-frame", "piece": "small candle frame", "role": "station", "why": "rods hung between dips, the last batch above", "user": "Dips-the-Wick", "put": {"in": "zone:B", "against": "s", "along": 0.25}, "pose": [1.292, -2.679, 3.4, 3.1416], "form": "made:gideon:GidFurnSmallCandleFrame"},
   {"id": "own-short-counter", "piece": "short counter", "role": "table", "why": "what is ready today, and the price before you ask", "user": "Dips-the-Wick", "put": {"middle": "eating table", "faces": "n", "by": [-0.4, -0.8]}, "pose": [0.2, -1.0, 0.0, 3.1416], "form": "made:gideon:GidFurnShortCounter"},
-  {"id": "own-short-counter-holds", "role": "goods", "put": {"on": "own-short-counter"}, "goods": "for sale", "amount": "few", "why": "candles in bundles and a lamp", "owner": "Dips-the-Wick"}
+  {"id": "own-short-counter-holds", "role": "goods", "put": {"on": "own-short-counter"}, "goods": "for sale", "amount": "few", "why": "candles in bundles and a lamp", "owner": "Dips-the-Wick"},
+  {"id": "more-household-chest", "piece": "household chest", "role": "container", "why": "moulds he was given and does not use", "owner": "Dips-the-Wick", "lock": 0, "contents": "household", "put": {"middle": ["empty loft", "bed side"], "faces": "n", "by": [0.9, 0]}, "pose": [1.5, -0.7, 3.4, 3.1416], "form": "ware:OakChestStore"},
+  {"id": "more-chest-of-drawers", "piece": "chest of drawers", "role": "container", "why": "one drawer is clothes", "owner": "Dips-the-Wick", "lock": 0, "contents": "household", "put": {"middle": ["own things", "offerings to sell"], "faces": "e", "by": [0, 0]}, "pose": [-0.4, -1.25, 3.4, 1.5708], "form": "Skyrim.esm:0C4D4E"}
  ],
  "left_free": []}
