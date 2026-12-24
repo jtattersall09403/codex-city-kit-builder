@@ -1,5 +1,6 @@
 """A hand-over lacks nothing a stranger should have seen: each big piece and room in a picture, each picture read, each fault cured."""
 import json
+import pytest
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
@@ -26,6 +27,9 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
     run('cured', 'c.jpg', 'set down', '--picture', 'g/c2.jpg'); run('read', 'c2.jpg', 'basic', 'bare walls')
     assert H.faults(tmp_path) == []                                     # one in three reads as good: no gate
     run('read', 'c2.jpg', 'broken', 'a hole'); run('meant', 'c2.jpg', 'brief, 4: a hole'); assert len(H.faults(tmp_path)) == 1     # broken is cured, never answered
+    with pytest.raises(SystemExit): run('left', 'c2.jpg', 'it is small')                                  # only the lead's ruling, with its date
+    with pytest.raises(SystemExit): run('left', 'c2.jpg', 'lead, 2026-12-24: a small hole at the back')   # and never for a hole
+    run('left', 'c2.jpg', 'lead, 2026-12-24: slivers behind the beams, seen from one spot'); assert H.faults(tmp_path) == []
     run('read', 'c2.jpg', 'good'); (tmp_path / 'refs.jsonl').open('a').write('\n' + json.dumps(dict(id='gate', key='Hall', section='gate', pos=[-90000, 0, 0])))
     assert run('check') and not run('check', '--rooms')                 # the outside is another branch's to hand over
 
