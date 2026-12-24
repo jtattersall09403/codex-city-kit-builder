@@ -2,19 +2,19 @@
  "note": "Models of the export for docs/cost.md, by district. A model stands in the first district that uses it; also: the others. Triangles near.",
  "totals": {
   "walls, gates, bridges, roads": {
-   "models": 318,
+   "models": 346,
    "before": 24421976,
-   "after": 4481370
+   "after": 4409444
   },
   "upper town": {
    "models": 65,
    "before": 10899301,
-   "after": 1978560
+   "after": 1989270
   },
   "lower town, east": {
-   "models": 65,
+   "models": 68,
    "before": 9073551,
-   "after": 1793739
+   "after": 1800037
   },
   "lower town, west": {
    "models": 74,
@@ -29,7 +29,7 @@
   "castle and watch": {
    "models": 44,
    "before": 1517169,
-   "after": 444462
+   "after": 447305
   }
  },
  "districts": {
@@ -89,19 +89,144 @@
     "after": 6258,
     "placed": 1
    },
+   "FootEdgeE0N1": {
+    "before": null,
+    "after": 730,
+    "placed": 1
+   },
+   "FootEdgeE0S1": {
+    "before": null,
+    "after": 240,
+    "placed": 1
+   },
+   "FootEdgeE0S2": {
+    "before": null,
+    "after": 530,
+    "placed": 1
+   },
+   "FootEdgeE0S3": {
+    "before": null,
+    "after": 180,
+    "placed": 1
+   },
+   "FootEdgeE1N0": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeE1N1": {
+    "before": null,
+    "after": 790,
+    "placed": 1
+   },
+   "FootEdgeE1N2": {
+    "before": null,
+    "after": 0,
+    "placed": 1
+   },
+   "FootEdgeE1S1": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeE1S2": {
+    "before": null,
+    "after": 520,
+    "placed": 1
+   },
+   "FootEdgeE2N0": {
+    "before": null,
+    "after": 550,
+    "placed": 1
+   },
+   "FootEdgeE2N1": {
+    "before": null,
+    "after": 160,
+    "placed": 1
+   },
+   "FootEdgeE2S1": {
+    "before": null,
+    "after": 520,
+    "placed": 1
+   },
+   "FootEdgeE2S2": {
+    "before": null,
+    "after": 280,
+    "placed": 1
+   },
+   "FootEdgeW1N1": {
+    "before": null,
+    "after": 680,
+    "placed": 1
+   },
+   "FootEdgeW1S1": {
+    "before": null,
+    "after": 220,
+    "placed": 1
+   },
    "FootEdgeW1S2": {
     "before": null,
-    "after": 30,
+    "after": 640,
     "placed": 1
    },
    "FootEdgeW1S3": {
     "before": null,
-    "after": 20,
+    "after": 480,
+    "placed": 1
+   },
+   "FootEdgeW2N0": {
+    "before": null,
+    "after": 480,
     "placed": 1
    },
    "FootEdgeW2N1": {
     "before": null,
-    "after": 50,
+    "after": 640,
+    "placed": 1
+   },
+   "FootEdgeW2S1": {
+    "before": null,
+    "after": 500,
+    "placed": 1
+   },
+   "FootEdgeW2S2": {
+    "before": null,
+    "after": 230,
+    "placed": 1
+   },
+   "FootEdgeW3N0": {
+    "before": null,
+    "after": 550,
+    "placed": 1
+   },
+   "FootEdgeW3N1": {
+    "before": null,
+    "after": 210,
+    "placed": 1
+   },
+   "FootEdgeW3S1": {
+    "before": null,
+    "after": 460,
+    "placed": 1
+   },
+   "FootEdgeW3S2": {
+    "before": null,
+    "after": 220,
+    "placed": 1
+   },
+   "FootEdgeW4N0": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeW4S1": {
+    "before": null,
+    "after": 80,
+    "placed": 1
+   },
+   "FootEdgeW4S2": {
+    "before": null,
+    "after": 60,
     "placed": 1
    },
    "Fulcrum0": {
@@ -121,7 +246,7 @@
    },
    "Ivy": {
     "before": 10708,
-    "after": 3750,
+    "after": 1678,
     "placed": 106,
     "also": [
      "upper town",
@@ -160,6 +285,42 @@
     "before": 12469,
     "after": 6603,
     "placed": 2
+   },
+   "IvyRunA": {
+    "before": null,
+    "after": 1502,
+    "placed": 36,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "IvyRunB": {
+    "before": null,
+    "after": 1562,
+    "placed": 34,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "IvyRunC": {
+    "before": null,
+    "after": 842,
+    "placed": 36,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
    },
    "LaneE0N1": {
     "before": 35643,
@@ -773,7 +934,7 @@
    },
    "RiseLedge": {
     "before": null,
-    "after": 140,
+    "after": 144,
     "placed": 1
    },
    "RiseWalk": {
@@ -1845,7 +2006,7 @@
    },
    "Order": {
     "before": 14078,
-    "after": 1792,
+    "after": 2069,
     "placed": 9,
     "also": [
      "lower town, west"
@@ -2019,12 +2180,12 @@
    },
    "Terrace": {
     "before": 3461,
-    "after": 1073,
+    "after": 1219,
     "placed": 12
    },
    "TerraceB": {
     "before": null,
-    "after": 1072,
+    "after": 1213,
     "placed": 18
    },
    "TerraceBlind": {
@@ -2034,12 +2195,12 @@
    },
    "TerraceC": {
     "before": null,
-    "after": 1093,
+    "after": 1226,
     "placed": 15
    },
    "TerraceD": {
     "before": null,
-    "after": 1234,
+    "after": 1372,
     "placed": 14
    },
    "TerraceWalk": {
@@ -2368,7 +2529,7 @@
    },
    "SpoutRun": {
     "before": 12692,
-    "after": 2845,
+    "after": 2665,
     "placed": 41,
     "also": [
      "lower town, west"
@@ -2417,6 +2578,30 @@
     "before": 3868,
     "after": 3780,
     "placed": 10,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetPotRound": {
+    "before": null,
+    "after": 330,
+    "placed": 13,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetPotTall": {
+    "before": null,
+    "after": 362,
+    "placed": 17,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetTub": {
+    "before": null,
+    "after": 294,
+    "placed": 11,
     "also": [
      "lower town, west"
     ]
@@ -3458,22 +3643,22 @@
    },
    "YardCoveredCargo": {
     "before": null,
-    "after": 4388,
+    "after": 5160,
     "placed": 1
    },
    "YardMatShelter": {
     "before": null,
-    "after": 5287,
+    "after": 6036,
     "placed": 1
    },
    "YardStoneSledge": {
     "before": null,
-    "after": 2393,
+    "after": 3523,
     "placed": 1
    },
    "YardStoneStack": {
     "before": null,
-    "after": 1024,
+    "after": 1216,
     "placed": 1
    }
   }

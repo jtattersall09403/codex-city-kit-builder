@@ -331,7 +331,8 @@ def build(lib,put):
   lib['RiseLedge']=lambda f,line=rising():rise_ledge(f,line);put('RiseLedge',0,0,0,0,'Road walls')
   edging.install(lib,put,[r for r in scene if r[0][:5] in ('LaneE','LaneW','YardE','YardW')],ends=[roads[k][0][:2] for k in ('Bath approach','Forge approach','Common entry')])
  if scene is not None:
-  import ivygrowth
+  import ivygrowth,potware
+  potware.install(lib,put)
   ivygrowth.install(lib,put,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
