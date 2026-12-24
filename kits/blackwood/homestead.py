@@ -411,6 +411,43 @@ def paving(f,W,D,m,*,stable_mid=False):
     if f.lod:tile_face(tile,x,y,p-.007,p-.007,z+.022)
     else:settled_flags.fitted(f,tile,(i,j),x,y,z,p-.007,p-.007,.044,.007)
 
+def hood(f,run,cross):
+ """The hood that carries the smoke from the mantel to the shaft: brick, inside the outline of its four rings.
+
+ A lip stands on the mantel, the courses over the fire are black with soot, and a moulded band turns each bend.
+ """
+ rings=np.array([(0,.727,.287,.404,1.796),(cross*.23,.51,.273,.474,2.341),(cross*.523,.308,.258,run*.47,2.701),(cross,.261,.245,run,3.275)])
+ def ring(z,inset=0.):
+  """Four corners at a height, that much inside the outline at the front and at both sides. The back is in the wall."""
+  t,w,d,c=(float(np.interp(z,rings[:,4],rings[:,i])) for i in range(4));w-=inset
+  return np.array([(-t-w,c-d,z),(-t+w,c-d,z),(-t+w,c+d-inset,z),(-t-w,c+d-inset,z)])
+ if f.lod:return f.loft('brick',[ring(z) for z in rings[:,4]])
+ r=random.Random(f.key+' hood');S=(2,3,1)          # from outside, a side's left corner: the front, the left side, the right side
+ def brick(m,side,a,b,z0,z1,out,back):
+  """One brick on one side of the hood, from a to b along it, its face following the slope."""
+  def at(e,z,inset):R=ring(z,inset);i=S[side];return R[i]+(R[(i+1)%4]-R[i])*e
+  A,B,C,D=at(a,z0,out),at(b,z0,out),at(b,z1,out),at(a,z1,out);i,j,k,l=at(a,z0,back),at(b,z0,back),at(b,z1,back),at(a,z1,back);s=(r.random(),r.random())
+  for q in ((A,B,C,D),(i,A,D,l),(B,j,k,C),(i,j,B,A),(D,C,k,l)):f.face(m,q,s)
+ wide=lambda side,z:float(np.linalg.norm(np.subtract(*(ring(z)[(S[side]+i)%4] for i in (0,1)))))
+ def band(z,h,lean=.026):f.loft('patina',[ring(z,lean),ring(z+.3*h,0),ring(z+.72*h,0),ring(z+h,lean)],cap=False,wrap=False)
+ LIP,PITCH,JOINT=1.89,.0775,.008;BRICK=.022;BED=BRICK+.009;DEEP=.07;SOOTY,PLAIN=4,2
+ BEND=LIP+PITCH*(SOOTY+PLAIN)
+ f.loft('patina',[ring(z,BED) for z in (LIP-.03,2.341,BEND+.03)],cap=False,wrap=False)          # the mortar the bricks lie in
+ band(1.822,LIP-1.822,.034);band(BEND-.012,.088,.03);band(2.701-.036,.076,.03);band(3.19,.082,.03)
+ for k in range(SOOTY+PLAIN):
+  # Seven stretchers across the front, in bond, and three back along each side: black over the fire, then the brick's own red.
+  z=LIP+k*PITCH;top=z+PITCH-JOINT;bed=BRICK+r.uniform(-.002,.002);stock='smoked' if k<SOOTY else None
+  for side,m in ((0,7),(1,3),(2,3)):
+   cut=[0,*[(i+.5*(k%2))/m+r.uniform(-.008,.008) for i in range(1-k%2,m)],1]
+   for a,b in zip(cut,cut[1:]):
+    e=JOINT/2/wide(side,z);m_=stock or ('smoked' if k==SOOTY and r.random()<.45 else 'fired');brick(m_,side,a+(e if a else 0),b-(e if b<1 else 0),z,top,bed+(r.uniform(0,.005) if 0<a and b<1 else 0),DEEP)
+ # From the first bend to the shaft the flue is laid in the shaft's own bond.
+ f.loft('brick',[ring(z,BRICK) for z in (BEND+.03,2.341,2.701,3.275)],cap=False,wrap=False)
+ # Where it leans out over the room it hangs from the joists: a strap round it, and a flat bar up from each side.
+ z=2.94;f.loft('iron',[ring(z-.03,.02),ring(z-.03,.006),ring(z+.03,.006),ring(z+.03,.02)],cap=False,wrap=False)
+ for i in (0,1,2,3):
+  x,y,_=ring(z)[i]*.88+ring(z).mean(0)*.12;f.beam('iron',(x+(.05 if i in (1,2) else -.05),y,z-.02),(x+(.05 if i in (1,2) else -.05),y,3.36),.034,.011)
+
 def hearth(f,run,cross,levels,bread):
  # Wall-frame +Y faces into the room. Cross is measured towards local -X.
  B=f.box
@@ -429,11 +466,13 @@ def hearth(f,run,cross,levels,bread):
   B('patina',s*.61,.414,1.41,.221,.381,.531,.008)
   B('iron',s*.61,.711,1.748,.062,.044,.176,.005)
  # Carry smoke in a corbelled chase to the actual surveyed chimney.
- f.loft('ochre',[[(-cross*t+a*w,v*depth+centre,z) for a,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                  for t,w,depth,centre,z in [(0,.727,.287,.404,1.796),(.23,.51,.273,.474,2.341),(.523,.308,.258,run*.47,2.701),(1,.261,.245,run,3.275)]])
+ hood(f,run,cross)
  B('brick',-cross,run,(levels*H+3.214)/2,.488,.491,levels*H-3.214,.01,True)
  for i in range(1,levels):
   B('patina',-cross,run,H*i+.141,.577,.572,.288,.012)
+  if f.lod:continue
+  # Upstairs the shaft stands in a moulded foot on the boards, and goes out through a collar under the joists.
+  for z,w,h in ((.306,.541,.043),(.337,.513,.021),(H-.379,.513,.023),(H-.345,.545,.045),(H-.308,.574,.03)):B('patina',-cross,run,H*i+z,w,w,h,.008)
  if bread:
   for s in (-1,1):B('iron',s*.437,.646,1.067,.073,.073,.235,.008)
   f.socket('oven',0,.985,.025)
