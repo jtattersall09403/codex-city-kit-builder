@@ -23,8 +23,8 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 | Thing | Count |
 |---|---|
 | Placements outside | 39, each model once |
-| Models | 51, and 17 far models |
-| Own sheets | 11, at 2048: two of the leaf's top, its rim, its under side, horn, the petal's inside and outside, moss, rock, flowstone, shingle |
+| Models | 51, and 20 far models |
+| Own sheets | 12, at 2048: two of the leaf's top, its rim inside and outside, its under side, horn, the petal's inside and outside, moss, rock, flowstone, shingle |
 | Shared sheets | `TsoIn_timber` (Tsonac's), `YsaFibre` (Ysan's) |
 | Doors | one pair, `highwater/hole` and `highwater/cavern/throat`: a dark passage, no leaf |
 | Rooms | 1: `rooms/Cavern`, with the house in it |
@@ -35,14 +35,14 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 246,169 in 115 draws, 67 once joined | 250,000 |
-| Its heaviest view | 223,598 in 60 draws once joined | |
+| Outside | 248,823 in 115 draws, 67 once joined | 250,000 |
+| Its heaviest view | 228,520 in 63 draws once joined | |
 | The flower | 26,850 | 40,000, `big` |
 | A leaf | 17,100 to 18,100 | 40,000, `big` |
 | The floating house | 15,618 | 40,000, `big` |
 | The cavern with the house | 112,279 in 23 draws | 125,000, its own bound |
 | The cavern's walls | 38,790 | 40,000, `big` |
-| The far models, all of them | 4,376 | a seventh of the near ones |
+| The far models, all of them | 4,520 | a seventh of the near ones |
 | Lights reaching one spot | 3 at most | 6 |
 
 ## What the intake has to do

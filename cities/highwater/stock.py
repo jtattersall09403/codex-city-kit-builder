@@ -1,6 +1,6 @@
 """Highwater's materials. Metres everywhere.
 
-Sheets of its own: HigLeaf and HigLeafB (the leaf from above, eight panes that differ), HigRim (its edge turned up, three rows), HigUnder (the leaf from below, with a low red glow: the sun through it), HigHorn (stalk, ribs,
+Sheets of its own: HigLeaf and HigLeafB (the leaf from above, eight panes that differ), HigRim (its edge turned up, three rows), HigSkirt (that edge from outside, red to green), HigUnder (the leaf from below, with a low red glow: the sun through it), HigHorn (stalk, ribs,
 lips: rows), HigPetal (the dried flower), HigMoss (cut out), HigRock (bedded limestone with the rings of the old level), HigFlow (stone laid down by drops), HigShingle (a lake's floor). Shared with Ysan and Tsonac: YsaFibre, TsoIn_timber.
 """
 import math
@@ -15,11 +15,11 @@ sys.path.insert(0, str(HERE.parents[1]/"kits"/"core"))
 from lite import craft, mesh  # noqa: E402
 from sheets import fibre  # noqa: E402
 
-LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, PETAL2, MOSS, ROCK, FLOW, BEACH, TIMBER, FIBRE = ("HigLeaf", "HigLeafB", "HigRim", "HigUnder", "HigHorn", "HigPetal", "HigPetalB", "HigMoss", "HigRock", "HigFlow", "HigShingle", "TsoIn_timber", "YsaFibre")
-OWN = (LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, PETAL2, MOSS, ROCK, FLOW, BEACH)
-mesh.TILE.update({LEAF: 4., LEAF2: 4., RIMS: 4., UNDER: 4., HORN: 3., PETAL: 1., PETAL2: 1., MOSS: 1., ROCK: 4., FLOW: 2.5, BEACH: 3., TIMBER: 2., FIBRE: 2.})
+LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, PETAL2, MOSS, ROCK, FLOW, BEACH, SKIRT, TIMBER, FIBRE = ("HigLeaf", "HigLeafB", "HigRim", "HigUnder", "HigHorn", "HigPetal", "HigPetalB", "HigMoss", "HigRock", "HigFlow", "HigShingle", "HigSkirt", "TsoIn_timber", "YsaFibre")
+OWN = (LEAF, LEAF2, RIMS, UNDER, HORN, PETAL, PETAL2, MOSS, ROCK, FLOW, BEACH, SKIRT)
+mesh.TILE.update({LEAF: 4., LEAF2: 4., RIMS: 4., SKIRT: 4., UNDER: 4., HORN: 3., PETAL: 1., PETAL2: 1., MOSS: 1., ROCK: 4., FLOW: 2.5, BEACH: 3., TIMBER: 2., FIBRE: 2.})
 _h = "Highwater\\"
-LOOKS = {**{k: dict(sheet=_h+k, gloss=28, spec=.25, solid="wood") for k in (LEAF, LEAF2, RIMS)}, UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=1.3, solid="wood"),
+LOOKS = {**{k: dict(sheet=_h+k, gloss=28, spec=.25, solid="wood") for k in (LEAF, LEAF2, RIMS, SKIRT)}, UNDER: dict(sheet=_h+UNDER, gloss=35, spec=.35, glow=1.3, solid="wood"),
          HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), **{k: dict(sheet=_h+k, gloss=14, spec=.15, glow=.8, solid="cloth") for k in (PETAL, PETAL2)},
          MOSS: dict(sheet=_h+MOSS, gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), ROCK: dict(sheet=_h+ROCK, gloss=50, spec=.55), FLOW: dict(sheet=_h+FLOW, gloss=90, spec=.7), BEACH: dict(sheet=_h+BEACH, gloss=45, spec=.45),
          TIMBER: dict(sheet="Tsonac\\"+TIMBER, gloss=30, spec=.3, solid="wood"), FIBRE: dict(sheet="Tsonac\\"+FIBRE, gloss=16, spec=.2, solid="wood")}

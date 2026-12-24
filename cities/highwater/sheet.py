@@ -1,7 +1,7 @@
 """Highwater's own six sheets. Every painter gives colour (linear), height in metres, shine, metres a repeat, alpha or None, glow or None.
 
 HigLeaf   the leaf from above: four panes across, a rib on each quarter, side veins that climb outward (v). 4 m up; tiles both ways.
-HigLeafB  four panes more. HigRim: the edge turned up, three rows of 4 m.
+HigLeafB  four panes more. HigRim: the edge turned up, three rows of 4 m; HigSkirt: its outer face, the same.
 HigUnder  the leaf from below: dark red skin, raised veins; its glow is the sun through the skin. 4 m, tiles both ways.
 HigHorn   rows 3 m long (stock.ROWS): the stalk's banded skin, a rib's side, the lip of a rim, a pale vein.
 HigPetal  a petal from inside, whole. HigPetalB: from outside, and a green one (flower.CELL). The glow is the lamp through it.
@@ -101,9 +101,9 @@ def top(seed=11):
     return C, h, s, 4., None, None
 
 
-def edge_up(seed=131):
+def edge_up(seed=131, back=False):
     """The leaf's edge turned up, from inside: three rows, each 4 m of it from the floor to the lip, all alike in their first and last hand so that any may follow any.
-    Veins come up out of the floor at uneven distances, lean, part and run together under a dried, brown, broken margin."""
+    Veins come up out of the floor at uneven distances, lean, part and run together under a dried, brown, broken margin. back: its outer face, as red as the under side where it leaves it, and through ochre to green by the lip, with thorns on its veins."""
     n = N//3
     C, h, s = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
     x = np.broadcast_to((np.arange(N)/N)[None], (n, N)).astype("f4")
@@ -138,7 +138,22 @@ def edge_up(seed=131):
         c = mix(c, c*A(.66, .72, .62), .5*(1-puff))
         c = mix(c, A(.225, .222, .095), .82*V)
         c = mix(c, c*1.22, .35*fine)
-        red = ease(t+.10*mid+.07*big, .56, .95)
+        if back:
+            hue = ease(t+.13*mid+.10*big, .22, .86)
+            c = mix(mix(A(.150, .022, .016), A(.250, .058, .026), ease(big+.7*mid, -1.4, 1.6)), mix(A(.215, .120, .038), A(.165, .175, .052), ease(t+.12*wob, .55, .92)), hue)
+            c = mix(c, c*A(.60, .62, .62), .55*(1-puff))
+            c = mix(c, mix(A(.235, .105, .055), A(.290, .255, .115), hue), .85*V)
+            c = mix(c, c*1.35, .45*fine)
+            for _ in range(150):                                   # thorns, each with the shade it throws
+                p, q = int(g.uniform(.09, .91)*N), int(g.uniform(.12, .86)*n)
+                d, e = np.ogrid[-9:10, -9:10]
+                b = np.exp(-(d*d+e*e)/14.)
+                k = (slice(q-9, q+10), slice(p-9, p+10))
+                c[k] = mix(c[k], A(.330, .270, .150), .9*b)
+                w = (slice(q-3, q+16), slice(p-6, p+13))
+                if c[w].shape[:2] == b.shape:
+                    c[w] = c[w]*(1-.34*b*(b < .8))[..., None]
+        red = ease(t+.10*mid+.07*big, .56, .95)*(0. if back else 1.)
         c = mix(c, A(.225, .125, .052), .72*red)                         # it reddens and dries towards the lip
         brown = ease(t+.055*mid+.05*wob+.02*tiny, .87, .97)
         c = mix(c, A(.110, .062, .032), .9*brown)
@@ -385,4 +400,4 @@ def shingle(seed=151):
     return C, h, s, m, None, None
 
 
-OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigPetalB=petal_back, HigMoss=moss, HigRock=rock, HigFlow=flow, HigShingle=shingle)
+OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigSkirt=lambda: edge_up(577, True), HigUnder=under, HigHorn=horn, HigPetal=petal, HigPetalB=petal_back, HigMoss=moss, HigRock=rock, HigFlow=flow, HigShingle=shingle)

@@ -33,7 +33,7 @@ At 90 or over: 8 of 8, by the builder's own mark against `docs/when-to-stop.md`.
 - **The floating house has a dead leaf for a roof.** Its builder had leaves to hand and no straw. It is told from every reed house by that.
 - **The old anchor, the cradle and the net floats lie on the lake's floor.** Tried first for the cradle: the held baskets. None can be read as a cradle under four metres of water.
 - **Rain ponds are rows of water, not models.** A modelled pond would be a flat colour.
-- **Two sheets are shared.** Timber is Tsonac's and fibre is Ysan's. Eleven are Highwater's own, inside the twelve of the second budget.
+- **Two sheets are shared.** Timber is Tsonac's and fibre is Ysan's. Twelve are Highwater's own, as many as the second budget allows.
 - **The moss has a painter of its own.** Tried first: the shared leaf painter's beard, whose blades read as grass.
 - **The flower glows low by day.** The game adds a glow at every hour. It is set so that by day it reads as sun through a petal, and the lamp does the rest at night.
 - **The smoke rack gives smoke and no light.** The cook fire is three metres away, and two fires' lights would run into one.
@@ -79,12 +79,14 @@ The lead made the studies (`cities/highwater/studies/`) and they are kept: five 
 | Study | What was built from it | What still falls short |
 |---|---|---|
 | Where the lake went | an opening in the roof round each stalk with day in it; ledges, flowstone, pillars, hanging stone; level rings of the old water; shingle and silt on the floor; weed that glows and shows the bottom | its pillars are bolder than ours, and the drips are the game's |
-| Under the leaves | ribs that fork three times and are pale enough to read; a web of veins with light through the panes; mussels and dry weed on every stalk, ending at one exact level | in the open place the sun comes past the leaves, so the hall is less dark |
+| Under the leaves | ribs that fork three times and are pale enough to read; a web of veins with light through the panes; mussels and dry weed on every stalk, ending at one exact level | the leaves of this place stand further apart, so it is less of a dark hall |
 | The flower | petals with a middle vein, side veins and cross threads; tears sewn with cord; two petals tied together over the way in | the study's petals close further over the room; ours stay open so that the way in is wide |
 | The line of leaves | the leaves, planks, ladder of treads and moss were already so | the wood, the reeds and the mud are the game's |
 
 More choices, with reasons:
 
+- **The rim's outer face has a sheet of its own.** It wore the leaf's under side, which made every leaf a dark red disc from the road. It now goes from red through ochre to green at the lip, with thorns, as the study of the outline has it.
+- **Stalks stand on roots.** Eight to ten buttresses leave each stalk up to a metre high and go into the mud three metres out. Where the foot is in the pool they start higher, so that they show over the water.
 - **Four more sheets: the rock again, flowstone, shingle and the petal's outside.** One stone sheet bent round floor, wall and drip was what the lead and the reader both called basic.
 - **The old level is 2.55 metres on every stalk.** The lake stood there for a year on its way down. Shells end at one line, so the eye puts water back a second time.
 - **`big` is carried by the leaves, the flower, the house, the hole, the boat's bed and the cavern's four large models.** `docs/cost.md` allows it for a place's few great things. The leaves are the ground of this place.

@@ -14,7 +14,7 @@ import numpy as np
 from shapely.geometry import MultiPoint, Polygon
 from shapely.ops import unary_union
 
-from stock import HORN, HORNS, LEAF, LEAF2, RIMS, UNDER, mesh, rand, unit
+from stock import HORN, HORNS, LEAF, LEAF2, RIMS, SKIRT, UNDER, mesh, rand, unit
 from lite import collide
 from lite.mesh import TILE
 
@@ -492,11 +492,20 @@ class Leaf:
         uv = np.stack(np.broadcast_arrays((L/3)[None], np.array([a, b, e])[:, None]), -1)
         q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
         self.faces(M, HORN, lip, self.sides(lip), q, np.full((3, n+1, 3), .92)*close(flick[0][None])[0][None], np.ones((2, n), bool), False)
-        run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=2), 0)])/TILE[UNDER]
-        uv = np.stack([np.broadcast_to(L/TILE[UNDER]*1.07, run.shape), -run+self.r*.3], -1)
-        q = np.stack([uv[:-1, :-1], uv[1:, :-1], uv[1:, 1:], uv[:-1, 1:]], 2)
-        c = close(np.interp(np.linspace(0, 1, len(O)), [0, .2, .7, 1.], [.86, .74, .58, .46])[:, None, None]*flick*np.ones((len(O), n, 3)))
-        self.faces(M, UNDER, O, self.sides(O), q, np.clip(c, 0, 1), np.ones((len(O)-1, n), bool), False)
+        # outside: a sheet of its own as well, its rows drawn in another order
+        run = np.concatenate([np.zeros((1, n+1)), np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=2), 0)])
+        c = close(np.interp(np.linspace(0, 1, len(O)), [0, .2, .7, 1.], [1., .97, .84, .66])[:, None, None]*flick*np.ones((len(O), n, 3)))
+        NO = self.sides(O)
+        for r in range(3):
+            for fl in (False, True):
+                k = ((row+1+cell//5) % 3 == r) & (flip != fl)
+                if not k.any():
+                    continue
+                a, b = band[:-1]-cell, band[1:]-cell
+                a, b = (1-a, 1-b) if fl else (a, b)
+                v = (3-r)/3-.004-run/np.maximum(run[-1:], 1.27)*.325
+                uv = np.stack([np.stack([np.broadcast_to(e, (len(O)-1, n)), v[p:len(O)-1+p, q:n+q]], -1) for e, p, q in ((a, 0, 0), (a, 1, 0), (b, 1, 1), (b, 0, 1))], 2)
+                self.faces(M, SKIRT, O, NO, uv, np.clip(c, 0, 1), np.broadcast_to(k, (len(O)-1, n)), False)
 
     @staticmethod
     def sides(Q):
@@ -611,6 +620,7 @@ def curve(points, n):
 
 def stem(M, P, rad, R, sides=16, col=None, lid=None, flutes=7, foot=0., crown=0.):
     """A stalk's skin: seven soft flutes that wind round it as it grew, bands swollen by uneven amounts, a foot and a head that part into lobes. foot, crown: how far those lobes stand out."""
+    sides += sides % 2                                               # the skin's picture is folded once round it: an odd number would leave one side without a picture of its own
     P = np.asarray(P, float)
     T = unit(np.gradient(P, axis=0))
     x = unit(np.cross(T[0], (0, 1., 0)))
@@ -642,7 +652,7 @@ STOOD = 2.55                      # the last level the lake kept for long: shell
 
 def shells(M, P, q, R):
     """Mussels in clumps, thick under the old level and none over it, and weed that dried as it hung."""
-    from stock import BEACH, MOSS
+    from stock import MOSS
     z0 = max(float(P[0, 2])+.75, -.2)
     D = unit(np.gradient(P, axis=0))
     spots = []
@@ -651,10 +661,10 @@ def shells(M, P, q, R):
         t = unit(np.array([np.interp(z, P[:, 2], D[:, k]) for k in range(3)]))
         o = np.array([math.cos(a), math.sin(a), 0])
         return unit(o-t*(t @ o))
-    for i in range(9):
-        spots.append((i*2.4+R.uniform(-.5, .5), STOOD-abs(R.gauss(0, .55))-.10))
+    for i in range(8):
+        spots.append((i*2.7+R.uniform(-.5, .5), STOOD-abs(R.gauss(0, .55))-.10))
     for a0, z1 in spots:
-        for _ in range(R.randrange(6, 13)):
+        for _ in range(R.randrange(5, 11)):
             z, a = min(z1+R.gauss(0, .15), STOOD-.05), a0+R.gauss(0, .30)
             if z < z0:
                 continue
@@ -668,26 +678,25 @@ def shells(M, P, q, R):
             u, w = np.array([0, 0, 1.])*math.cos(t)+s*math.sin(t), s*math.cos(t)-np.array([0, 0, 1.])*math.sin(t)
             u = unit(u-o*(u @ o))
             b = c+o*(r*1.055)
-            E = [b+u*L, b+w*L*.52+u*L*.1, b-u*L*.8, b-w*L*.52+u*L*.1]
-            top = [b+o*L*.62+u*L*.35, b+o*L*.46-u*L*.40]
-            g = R.uniform(.45, .95)*np.array([.86, .94, 1.10])
-            tr = [(E[0], E[1], top[0]), (E[1], top[1], top[0]), (E[1], E[2], top[1]), (E[2], E[3], top[1]), (E[3], top[0], top[1]), (E[3], E[0], top[0])]
-            for x in tr:
-                x = np.array(x)
-                if np.cross(x[1]-x[0], x[2]-x[0]) @ (x.mean(0)-b+u*1e-6) < 0:
-                    x = x[::-1]
-                M.tris(BEACH, x, (x @ np.stack([w, u], 1))*2+.31, np.clip(g*(1.5 if x is tr[0] else 1.), 0, 1))
+            g = np.array([.62, .76, .96])*R.uniform(.8, 1.3)
+            # a mussel: a beak, a round back that is highest a third of the way along, a broad thin end; pale rings where it grew
+            sec = [(1., .10, .05), (.52, .40, .52), (-.12, .54, .44), (-.80, .24, .06)]
+            Q = np.array([[b+u*L*a_+w*L*w_*side+o*L*(h_*(1.25 if side == 0 else 0.)-.05) for side in (-1, 0, 1)] for a_, w_, h_ in sec])
+            if np.cross(Q[2, 1]-Q[1, 1], Q[1, 2]-Q[1, 1]) @ o > 0:
+                Q = Q[:, ::-1]
+            v = HORNS.v("lip", [.2, .5, .8])
+            M.grid(HORN, Q, np.stack(np.broadcast_arrays(np.linspace(0, .11, 4)[:, None]+z, v[None]), -1), np.clip(g*np.array([.75, 1.05, .9, 1.7])[:, None, None]*np.ones((4, 3, 1)), 0, 1), True)
     for _ in range(6):                                               # dry weed
         a, z, L, wide = R.uniform(0, 6.28), STOOD-R.uniform(.0, .10), R.uniform(.6, 1.5), R.uniform(.35, .65)
         rows = []
         for k in np.linspace(0, 1, 4):
             h = max(z-k*L, z0)
             c = np.array([np.interp(h, P[:, 2], P[:, j]) for j in range(3)])
-            r = float(np.interp(h, P[:, 2], q))*1.07+.02+.05*k
+            r = float(np.interp(h, P[:, 2], q))*1.07+.015+.015*k
             rows.append([c+r*out(h, a+b*wide/r/2) for b in (-1, 0, 1)])
         cell = R.randrange(8)
         u0, v0 = cell % 4/4+.004, 1-(cell//4)/2-.004
-        M.grid(MOSS, np.array(rows), np.stack(np.broadcast_arrays(u0+.242*np.array([0, .5, 1.])[None], v0-.488*np.linspace(0, 1, 4)[:, None]), -1), np.array([.86, .74, .48])*R.uniform(.7, 1.), True)
+        M.grid(MOSS, np.array(rows), np.stack(np.broadcast_arrays(u0+.242*np.array([0, .5, 1.])[None], v0-.488*np.linspace(0, 1, 4)[:, None]), -1), np.array([.66, .56, .36])*R.uniform(.7, 1.), True)
 
 
 def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
@@ -719,12 +728,12 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
         a = a0+math.tau*(i+R.uniform(-.28, .28))/m
         e = np.array([math.cos(a), math.sin(a), 0])
         s_ = np.array([-e[1], e[0], 0])*R.uniform(-.5, .5)
-        long = r*R.uniform(3.0, 6.6)
+        long = r*R.uniform(5.2, 9.5)
         b = P[0]*(1, 1, 0)
-        high = R.uniform(.9, 1.5)*r                                 # it leaves the stalk's own side, wherever that leans
+        high = R.uniform(1.7, 3.0)*r+max(-g, 0)                                 # it leaves the stalk's own side, wherever that leans
         o = np.array([np.interp(g+high, P[:n//3, 2], P[:n//3, k]) for k in range(3)])
-        way = curve([o+e*r*.55, (o+e*r*1.25+s_*.10)*(1, 1, 0)+(0, 0, g+high*.62), b+e*r*2.3+s_*.30+(0, 0, g+r*.34), b+e*long*.62+s_*.7+(0, 0, g+r*.10), b+e*long+s_*1.5+(0, 0, g-.30)], 9)
-        w = r*R.uniform(.30, .44)*np.linspace(1., .22, 9)*np.array([.9+.2*R.random() for _ in range(9)])
+        way = curve([o+e*r*.55, (o*.7+b*.3+e*r*1.35+s_*.10)*(1, 1, 0)+(0, 0, g+high*.60), b+e*r*2.5+s_*.30+(0, 0, g+high*.24), b+e*long*.60+s_*.9+(0, 0, g+r*.14), b+e*long+s_*2.1+(0, 0, g-.30)], 9)
+        w = r*R.uniform(.36, .56)*np.linspace(1., .20, 9)*np.array([.9+.2*R.random() for _ in range(9)])
         stem(M, way, w, R, 7, np.clip(np.array([.72, .66, .58])*np.linspace(1., .62, 9)[:, None], 0, 1), flutes=3)
     shells(M, P, q, R)
     A = np.arange(8)*math.pi/4
