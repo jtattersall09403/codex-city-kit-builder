@@ -70,7 +70,7 @@ None of the pictures left for studies was used: the four answered every question
 
 ## The readings for the second hand-over
 
-Two readers who were told nothing looked at the 24 pictures, one after each round of cures. The words of the second one are in [seen.json](../draft/seen.json) as written.
+Two readers who were told nothing looked at the 24 pictures. After the last cures the second one looked again at the 19 pictures that had changed, and still marked six broken and the rest basic. Those words are in [seen.json](../draft/seen.json) as written.
 
 | What they found | What was done |
 |---|---|
@@ -89,6 +89,13 @@ Two readers who were told nothing looked at the 24 pictures, one after each roun
 
 ## Left at 90
 
+- Six pictures are still marked broken, so `handover.py check` does not pass:
+  - `t03`, `t04`: the smooth face, which the brief asks for, and flat faces in the shoulders seen from one metre.
+  - `t10`: a black patch by the raised leg. The builder looked at the new picture close up and finds none there. The mark stands as written.
+  - `t11`: a thin black slit in the inner wall of the crocodile, high on the right, and a narrow gap beside a rib. Both are there, and are not cured.
+  - `t19`: roots of the wall that end in flat points between the others.
+  - `t21`: a short end of a vein of sap on the left wall that stops in view. It is there, and is not cured.
+- The build does not write the same bytes twice for every model; the export branch is the one to use.
 - The hat, the scarf, the bowls and the shells of the studies are ready-made pieces and have spots; the pictures do not show them.
 - No green shoots at the collars of the guards: the family has no leaf sheet, and moss stands in the hollows.
 - The [brief](../../../docs/briefs/teel-fen.md) asks for a face with no features, heads that stand on legs, and a crocodile with no head.
