@@ -27,10 +27,11 @@ def rise_ledge(f,line):
  import roadway
  p=np.asarray(line,float);s=np.linspace(0,roadway.chain(p)[-1],400);q,n=roadway.along(p,s);half=width('North Rise')/2+roadway.SHOULDER
  e=min((q[:,:2]+o*half*n for o in (1,-1)),key=lambda v:v[:,0].mean());z=q[:,2]+.092+.016*roadway.SHOULDER
- k=(e[:,1]>FOOT-1)&(e[:,1]<8)&(e[:,0]>FACE)&(e[:,0]<40);o=np.argsort(e[k,1]);y=np.linspace(FOOT,7.05,9)
+ k=(e[:,1]>FOOT-1)&(e[:,1]<8)&(e[:,0]>FACE)&(e[:,0]<40);o=np.argsort(e[k,1]);y=np.r_[FOOT,-4.5,-4,-3.5,np.linspace(-3,7.05,7)]
  x,z=(np.interp(y,e[k,1][o],v[k][o]) for v in (e[:,0]+.07,z-.006))   # tucked under the footway's edge
- end=x[0];x[0]+=.3;z[0]-=.004             # under the corner where the street's own wall turns in
- for i in range(8):
+ z[:4]=np.array([7.013,7.103,7.203,7.425])-.006;x[1:3]+=.02      # the street eases onto the level here: heights measured on its paving
+ end=x[0];x[0]+=.3             # under the corner where the street's own wall turns in
+ for i in range(len(y)-1):
   a,b=(x[i],y[i],z[i]),(x[i+1],y[i+1],z[i+1]);c,d=(FACE,y[i+1],z[i+1]),(FACE,y[i],z[i])
   f.face('wash',[a,b,c,d]);m=np.mean([a,b,c,d],axis=0);w=(x[i]+x[i+1])/2-FACE;run=np.subtract(b,a);t=atan2(run[2],run[1])
   with f.at(*m,axes=np.array([[1,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])):f.hit(0,0,-.15,w+.06,np.hypot(run[1],run[2])+.04,.3)
@@ -330,6 +331,8 @@ def build(lib,put):
   lib['RiseLedge']=lambda f,line=rising():rise_ledge(f,line);put('RiseLedge',0,0,0,0,'Road walls')
   edging.install(lib,put,[r for r in scene if r[0][:5] in ('LaneE','LaneW','YardE','YardW')],ends=[roads[k][0][:2] for k in ('Bath approach','Forge approach','Common entry')])
  if scene is not None:
+  import ivygrowth
+  ivygrowth.install(lib,put,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
  # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms never pass here with it.

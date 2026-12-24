@@ -4,7 +4,7 @@ outdoors.py measures them for the furnish check and says where each one stands."
 from fabric import *
 from fibre_stock import skin,strand
 
-def _mat(f,P,nu,nv,edge=.018,seed=1.):
+def _mat(f,P,nu,nv,edge=.018,seed=1.,mat='wicker',bind=True):
  """One woven mat over P(u, v), u and v from 0 to 1, about 14 mm thick, its long edges uneven where the weave has let go."""
  g=[[np.array(P(i/nu,j/nv),float) for j in range(nv+1)] for i in range(nu+1)];run=lambda q:np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]
  along=run([r[nv//2] for r in g]);rows=[]
@@ -16,7 +16,11 @@ def _mat(f,P,nu,nv,edge=.018,seed=1.):
    if j in(0,nv):p+=unit(b)*edge*sin(5.9*i+seed*3+j)
    row.append((p+n*.007,p-n*.007,(across[j],along[i])))
   rows.append(row)
- skin(f,rows,lambda i,j:'rush')
+ skin(f,rows,lambda i,j:mat)
+ if bind and not f.lod:
+  # The rim is turned over a cane and whipped with cord: it gives the mat its thickness from the side.
+  G=[[(np.array(a)+b)/2 for a,b,_ in w] for w in rows]
+  for rim in ([w[0] for w in G],[w[-1] for w in G],G[0],G[-1]):strand(f,np.array(rim),.017,sides=5)
 
 def _pole(f,a,b,d,mat='drift'):
  """A barked pole: two lengths that do not quite line up, thinner at the top."""
@@ -45,20 +49,24 @@ def _cord(f,path,r=.011,step=.15):
   for a,b,c,d in zip(q,q[1:],q[2:],q[3:]):
    for t in np.linspace(0,1,max(1,ceil(np.linalg.norm(c-b)/step)),endpoint=False):out.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
   p=np.array(out+[p[-1]])
- strand(f,p,r,sides=4)
+ strand(f,p,r,sides=6 if r>=.014 else 4)
 
 def _block(f,x,y,z,w,d,h,a=0,mat=None,hit=False):
- """A dressed stone out of a wall: arrises knocked, old mortar on its bed. A corner is lost here and there."""
- q=f.r;c=min(.022,h*.12);mat=mat or ('freestone' if q.random()<.65 else 'patina')
- with f.at(x,y,z,a):
-  k=[(q.uniform(.4,1.9)*c,q.uniform(.4,1.9)*c) for _ in range(4)];n=q.randrange(4);k[n]=(c*3.2,c*2.4)
-  def ring(s,z):
-   out=[]
-   for (sx,sy),(p,r) in zip(((-1,-1),(1,-1),(1,1),(-1,1)),k):
-    X,Y=sx*(w/2-s),sy*(d/2-s);A,B=(X-sx*p,Y),(X,Y-sy*r);out+=([B,A] if sx*sy>0 else [A,B])
-   return [(X,Y,z) for X,Y in out]
-  R=ring(0,0);f.loft(mat,[ring(c*.8,0),ring(0,c*.8),ring(0,h-c),ring(c,h)],(q.random(),q.random()),wrap=False)
-  if q.random()<.6:f.box('plaster',q.uniform(-.1,.1)*w,q.uniform(-.1,.1)*d,h+.003,w*.62,d*.55,.012,0)
+ """A stone out of a fallen wall: one face still true, the others split. No two edges are parallel, and one corner is gone."""
+ q=f.r;mat=mat or q.choice(('freestone','patina','patina','worn'));lost=q.randrange(4);skew=lambda s:q.uniform(-s,s)
+ with f.at(x,y,z,a+skew(.05)):
+  base=[]
+  for k,(sx,sy) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
+   X,Y=sx*w/2+skew(.03*w),sy*d/2+skew(.03*d);c=.3*min(w,d) if k==lost else .035+q.random()*.03
+   A,B=(X-sx*c,Y),(X,Y-sy*c*q.uniform(.6,1.2));base+=[B,A] if sx*sy>0 else [A,B]
+   m=(X+(-sx)*w*.5,Y) if k%2==0 else (X,Y-sy*d*.5)   # the middle of the next side stands proud or is split back
+   base.append((m[0]*(1+(skew(.05) if k%2 else 0)),m[1]*(1+(skew(.05) if k%2==0 else 0))))
+  n=len(base);tilt=(skew(.05),skew(.05));top=lambda X,Y:h+tilt[0]*X+tilt[1]*Y
+  jag=[skew(.012) for _ in base];mid=[1+skew(.025) for _ in base];e=.012
+  rings=[[(X*.975,Y*.975,0) for X,Y in base],[(X*m,Y*m,h*.45+3*g) for (X,Y),m,g in zip(base,mid,jag)],[(X,Y,top(X,Y)-e-abs(g)) for (X,Y),g in zip(base,jag)],[(X*.955,Y*.955,top(X,Y)+g*.25) for (X,Y),g in zip(base,jag)]]
+  u=(q.random(),q.random());f.loft(mat,rings,u,cap=False,wrap=False);f.face(mat,rings[0][::-1],u)
+  c=(skew(.1)*w,skew(.1)*d);c=(*c,top(*c)-.006)
+  for k in range(n):f.face(mat,[rings[3][k-1],rings[3][k],c],u)
   if hit:f.hit(0,0,h/2,w,d,h)
 
 def shelter(f):
@@ -83,7 +91,7 @@ def shelter(f):
    x=x0+(x1-x0)*u;y=y0+(y1-y0)*v;z=slope(y)+.155+lift-.17*sag(x)-.018*sin(pi*v)*(1+sin(4*x+s))
    if y<F-.24:z-=(F-.24-y)*.9
    return x,y,z
-  _mat(f,P,13,5,seed=s)
+  _mat(f,P,13,5,seed=s,mat='rush',bind=False)
  lap(.28,1.42,0,-1.7,1.66,1);lap(-.52,.46,.02,-1.66,1.71,2.3);lap(-1.5,-.34,.04,-1.72,.84,3.1)
  # The last mat, over the seat side of the way in, is rolled up and tied.
  f.loft('rush',[[(x,F-.13+.105*k*cos(t),H+.0+.1*k*sin(t)) for t in np.arange(9)*tau/9] for x,k in((.82,.9),(.86,1),(1.25,1.06),(1.7,1),(1.74,.9))])
@@ -91,10 +99,12 @@ def shelter(f):
   c=[(x+.012*sin(t*3),F-.13+.121*cos(t),H+.121*sin(t)) for t in np.linspace(-pi/2,3*pi/2,9)];_cord(f,c);_cord(f,[(x,F-.13,H-.12),(x+.03,F-.15,H-.24),(x+.01,F-.16,H-.37)],.008)
  # The back is closed by a hanging mat that stones hold down. Its foot is left out for the wind.
  def back(u,v):
-  x=-1.56+3.1*u;return x,B+.1+.05*sin(5*x)*v+.12*v*v,L-.02-(L-.05)*v
- _mat(f,back,11,4,seed=4.);f.hit(0,B+.13,L/2,3.1,.1,L)
+  # It falls to the ground and turns in along it, and the stones stand on the turned part.
+  x=-1.56+3.1*u;t=v*(L+.3);b=B+.1+.035*sin(5*x)*min(1,v*1.3)
+  return (x,b,L-.02-t) if t<L-.08 else (x,b-(t-L+.08)*.95,.06-.04*min(1,(t-L+.08)/.12))
+ _mat(f,back,11,9,seed=4.);f.hit(0,B+.13,L/2,3.1,.1,L)
  for x in(-1.42,-.8,-.1,.55,1.3):_cord(f,[(x,B+.105,L-.07),(x,B-.02,L+.07),(x+.02,B-.075,L-.02),(x,B+.0,L-.09)],.008)
- for i,x in enumerate((-1.3,-.74,-.3,.42,.86,1.36)):_block(f,x,B+.31+.03*sin(i*3),-.03,.24+.05*sin(i*5),.2,.15+.03*cos(i*4),i*1.3,'oldstone')
+ for i,x in enumerate((-1.3,-.74,-.3,.42,.86,1.36)):_block(f,x,B-.09+.03*sin(i*3),.02,.27+.05*sin(i*5),.21,.15+.03*cos(i*4),i*1.3)
  for u,v in((-.9,.1),(.35,.5),(1.2,-.1)):
   y=v;_cord(f,[(u,y-.16,slope(y-.16)+.18),(u+.01,y,slope(y)+.185),(u,y+.16,slope(y+.16)+.18)],.009)
 
@@ -120,8 +130,12 @@ def sledge(f):
  for x,y,a in((.27,.24,.4),(.22,.36,-.2)):
   with f.at(x,y,z+.262,a):
    f.beam('iron',(-.13,0,0),(.13,0,0),.02);[f.beam('iron',(s*.13,0,.004),(s*.13,.06,.004),.02) for s in(-1,1)]
+ # Two ropes over the load, each from runner to runner, hauled tight round the arrises of the upper stones.
+ for y in(-.3,.36):
+  _cord(f,[(-.54,y,.2),(-.575,y,.36),(-.55,y+.01,.6),(-.47,y+.02,.76),(-.43,y+.02,.89),(-.2,y+.02,.93),(.2,y+.02,.92),(.44,y+.01,.87),(.49,y,.74),(.52,y,.6),(.56,y,.36),(.54,y,.2)],.017)
+  for t in(-1,1):_lash(f,t*.43,y,.17,.115,turns=2,axis=1)
  for s in(-1,1):
-  _cord(f,[(s*.35,-1.0,.33),(s*.31,-1.07,.24),(s*.24,-1.17,.1),(s*.15,-1.3,.022),(s*.03,-1.44,.017)],.015);_cord(f,[(s*.43+.105*cos(t),-1.0+.03*sin(t*2),.33+.055*sin(t)) for t in np.linspace(0,tau,9)],.013)
+  _cord(f,[(s*.35,-1.0,.33),(s*.31,-1.07,.24),(s*.24,-1.17,.1),(s*.15,-1.3,.022),(s*.03,-1.44,.02)],.019);_cord(f,[(s*.43+.105*cos(t),-1.0+.03*sin(t*2),.33+.055*sin(t)) for t in np.linspace(0,tau,9)],.013)
  _cord(f,[(.0,-1.43,.02),(-.06,-1.6,.017),(.12,-1.72,.017),(.34,-1.66,.017),(.38,-1.48,.02),(.2,-1.42,.032),(.05,-1.5,.03)],.016)
 
 def stack(f):
@@ -135,43 +149,41 @@ def stack(f):
  _block(f,.83,-.42,-.03,.36,.3,.24,.7);f.hit(.83,-.42,.1,.4,.34,.24)
 
 def cargo(f):
- """Two crates and a cask lying between them on bearers, under rush mats roped down to pegs."""
- for x in(-.72,.74):
+ """Two crates and a cask lying between them on bearers, under woven mats roped down to pegs."""
+ for x in(-.86,-.52,.78):
   f.box('drift',x,.0,.07,.17,1.5,.15,.014)
   for s in(-1,1):_round(f,'oak',x+.02*s,s*.67,[(.1,.024),(.34,.021),(.365,.026),(.38,.018)],8)
  lo=.145;stuff=[(-1.1,-.3,.47,.74),(.5,1.08,.4,.46)]
  for x0,x1,w,h in stuff:
-  m=(x0+x1)/2;f.box('shadow',m,0,lo+h/2-.02,x1-x0-.05,2*w-.05,h-.06)
+  m=(x0+x1)/2;f.box('shadow',m,0,lo+h/2-.02,x1-x0-.05,2*w-.05,h-.06);f.box('drift',m,0,lo+h-.02,x1-x0-.01,2*w-.01,.024,0)
   for s in(-1,1):
-   for k in range(3):f.box('drift',m,s*(w-.012),lo+h*(k+.5)/4,x1-x0,.026,h/4-.008,0)
-   for x in(x0+.05,x1-.05):f.box('oak',x,s*(w+.012),lo+h*.42,.075,.022,h*.84,0)
+   for k in range(4):f.box('drift',m,s*(w-.012),lo+h*(k+.5)/4,x1-x0,.026,h/4-.008,0)
+   for x in(x0+.05,x1-.05):f.box('oak',x,s*(w+.012),lo+h*.49,.075,.022,h*.96,0)
   for s,x in((-1,x0),(1,x1)):
-   for k in range(3):f.box('drift',x-s*.012,0,lo+h*(k+.5)/4,.026,2*w-.05,h/4-.008,0)
+   for k in range(4):f.box('drift',x-s*.012,0,lo+h*(k+.5)/4,.026,2*w-.05,h/4-.008,0)
  r=.27
  with f.at(.1,0,lo+r,axes=np.array([[1.,0,0],[0,0,1],[0,-1,0]])):
   _round(f,'oak',0,0,[(-.46,.205),(-.3,.245),(0,r),(.3,.245),(.46,.205)],14)
   for z,q in((-.41,.222),(-.24,.259),(.24,.259),(.41,.222)):_round(f,'iron',0,0,[(z-.02,q),(z+.02,q)],14)
- X=1.12
- K=[(-1.14,.755),(-.31,.76),(-.25,.68),(-.12,.545),(.1,.575),(.3,.52),(.44,.485),(.52,.49),(1.14,.475)];WY=[(-1.14,.5),(-.3,.5),(-.1,.47),(.3,.46),(.5,.43),(1.14,.43)]
- high=lambda x:lo+.02+float(np.interp(x,*zip(*K)));wide=lambda x:float(np.interp(x,*zip(*WY)))
- def cloth(u,v,o=0.):
-  """The mat's point u along and v across, laid over the pile: flat on the tops, bent at an edge, hanging past it in folds."""
-  x=float(np.clip(u,-X,X));Y=wide(x);y=float(np.clip(v,-Y,Y));a,b=max(abs(u)-X,0),max(abs(v)-Y,0);drop=hypot(a,b)
-  k=min(1,drop/.34);fold=.5+.5*(sin(8.3*u+1.7*sin(2.6*u)) if b>=a else sin(9*v+1.3))
-  hollow=.045*max(0,sin(pi*(y/Y+1)/2))*max(0,sin(pi*(x+.3)/.8)) if -.3<x<.5 else .012*(1+sin(7*u))*sin(pi*(y/Y+1)/2)
-  z=max(high(x)-hollow-drop*.97+.05*k*fold*(b>=a),.17+.05*fold)
-  n=np.array([np.sign(u)*a,np.sign(v)*b,0.])/(drop+1e-9);out=.02+k*(.015+.105*fold)
-  return np.array([x,y,z])+n*(out+o if drop else 0)+np.array([0,0,o if drop<.05 else o*.3])
- _mat(f,lambda u,v:cloth(-1.55+1.83*u,-1.06+2.02*v),17,12,.03,1.);_mat(f,lambda u,v:cloth(.0+1.5*u,-.88+1.86*v,.016),15,13,.03,2.2)
- def tie(a,b,n=16):
-  a,b=map(np.array,(a,b));return [cloth(*(a+(b-a)*t),.03) for t in np.linspace(0,1,n)]
- for x,u in((-.72,-.66),(-.72,-.3),(.74,.72),(.74,.3)):
-  c=tie((u,-.74),(u+.05,.74),11);_cord(f,[(x-.02,-.67,.3),*c,(x+.02,.67,.3)],.012)
- _cord(f,tie((-1.4,.06),(1.35,-.05),16),.012)
- for x in(-.72,.74):
-  for s in(-1,1):
-   _lash(f,x+.02*s,s*.67,.29,.034)
- _cord(f,[(.76,-.69,.27),(.8,-.75,.1),(.86,-.84,.014),(1.02,-.93,.012),(1.2,-.86,.012),(1.22,-.7,.012),(1.08,-.62,.013),(.98,-.72,.03),(1.1,-.83,.03),(1.3,-.8,.013),(1.42,-.66,.012)],.012)
+ # A mat is stiff: it lies flat on a crate, bends over the two long edges and stands out a little at its foot.
+ def over(x0,x1,w,top,hang,seed,skew=0.):
+  half=w+hang
+  def P(u,v):
+   x=x0+(x1-x0)*u;t=(2*v-1)*half+skew*(u-.5);a=abs(t);s=1 if t>0 else -1;bow=.012*sin(3.1*x+seed)
+   if a<w-.05:return x,t,top+.018+bow*(1-(t/w)**2)
+   k=min(1,(a-w+.05)/.12);e=max(0,a-w-.07)      # round the edge, then down
+   y=w-.05+.085*sin(k*pi/2);z=top+.018-.085*(1-cos(k*pi/2))
+   return x,s*(y+e*.13+.02*sin(7*x+seed)*e/max(hang,.1)),z-e*.985
+  return P
+ tall=over(-1.21,-.22,.47,lo+.74,.36,1.,.1);low=over(.44,1.17,.4,lo+.46,.2,2.4,-.08)
+ _mat(f,tall,6,18,.02,1.);_mat(f,low,5,16,.02,2.2)
+ def girth(x,w,top):
+  o=w+.045;return [(x-.02,-.67,.3),(x-.01,-o-.05,top*.55),(x,-o,top-.05),(x,-o+.06,top+.04),(x+.01,0,top+.05),(x+.02,o-.06,top+.04),(x+.02,o,top-.05),(x+.02,o+.05,top*.55),(x+.02,.67,.3)]
+ _cord(f,girth(-.86,.47,lo+.74),.016);_cord(f,girth(-.52,.47,lo+.74),.016);_cord(f,girth(.78,.4,lo+.46),.016)
+ _cord(f,[(-1.27,.02,lo+.5),(-1.24,.02,lo+.77),(-1.1,.02,lo+.8),(-.7,.0,lo+.805),(-.3,.02,lo+.8),(-.19,.03,lo+.74),(-.05,.03,lo+.58),(.14,.02,lo+.56),(.36,.02,lo+.55),(.5,.02,lo+.53),(1.1,.0,lo+.52),(1.22,.0,lo+.48),(1.2,.0,lo+.2)],.014)
+ for x in(-.86,-.52,.78):
+  for s in(-1,1):_lash(f,x+.02*s,s*.67,.29,.036)
+ _cord(f,[(.8,-.69,.27),(.84,-.75,.1),(.9,-.84,.02),(1.06,-.93,.018),(1.24,-.86,.018),(1.26,-.7,.018),(1.12,-.62,.02),(1.02,-.72,.045),(1.14,-.83,.045),(1.34,-.8,.02),(1.46,-.66,.018)],.016)
  f.hit(-.68,0,.46,.96,1.08,.9);f.hit(.45,0,.35,1.3,1.0,.68)
 
 PIECES={'mat shelter':('YardMatShelter',shelter,'over'),'stone sledge':('YardStoneSledge',sledge,'store'),'stone stack':('YardStoneStack',stack,'store'),'covered cargo':('YardCoveredCargo',cargo,'store')}
