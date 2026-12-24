@@ -151,7 +151,7 @@ def steps():
 
 
 def hoist():
-    """x 0 to 10. The loading reach: two shear legs lean out over the north side with a block in the sling."""
+    """x 0 to 10. The loading reach: two shear legs near its outer end, clear of the view of the giant and its head from the jetty's end, lean out over the north side with a block in the sling."""
     M, R = mesh.Mesh(), rand("ysan hoist")
     for s in (-1, 1):
         side(M, R, 0, 10, s)
@@ -159,36 +159,37 @@ def hoist():
     deck(M, 0, 10)
     body(M, 0, 10)
     wet(M)
-    head = np.array([5., 3.75, DECK+10.6])       # the tallest timber at Ysan
+    c = 7.9
+    head = np.array([c, 3.75, DECK+10.6])       # the tallest timber at Ysan
     for s in (-1, 1):
-        foot = np.array([5.+s*1.9, 1.35, DECK])
+        foot = np.array([c+s*1.6, 1.35, DECK])
         block(M, (foot[0]-.36, .99, DECK-.04), (foot[0]+.36, 1.71, DECK+.16), R, tone(R, .74))
         end = head+(head-foot)*.055+np.array([-s*.12, 0, 0])
         craft.member(M, foot+(0, 0, .12), end, .36, .36, WOOD, "b1", col=.88, seed=s+3, taper=.72)
         M.hull([foot+(dx, dy, .1) for dx in (-.18, .18) for dy in (-.18, .18)]+[head+(dx, dy, 0) for dx in (-.12, .12) for dy in (-.12, .12)])
-    craft.lashing(M, head-(0, .06, .1), head-(5, 1.35, DECK), .58, .34, 7, .030, ROPE)
-    beam(M, (5-1.28, 2.10, DECK+2.55), (5+1.28, 2.10, DECK+2.55), .14, .16, R)
-    anchor = np.array([5., -1.9, DECK+.18])       # the back stay, made fast to a ring stone on the far side
-    block(M, (4.45, -2.35, DECK-.02), (5.55, -1.45, DECK+.42), R, tone(R, .74))
-    M.solid((5, -1.9, DECK+.2), (1.1, .9, .44))
+    craft.lashing(M, head-(0, .06, .1), head-(c, 1.35, DECK), .58, .34, 7, .030, ROPE)
+    beam(M, (c-1.08, 2.10, DECK+2.55), (c+1.08, 2.10, DECK+2.55), .14, .16, R)
+    anchor = np.array([c, -1.9, DECK+.18])       # the back stay, made fast to a ring stone on the far side
+    block(M, (c-.55, -2.35, DECK-.02), (c+.55, -1.45, DECK+.42), R, tone(R, .74))
+    M.solid((c, -1.9, DECK+.2), (1.1, .9, .44))
     craft.rope(M, craft.sag(head+(0, -.1, .1), anchor+(0, 0, .3), .12, 14), .028, ROPE, sides=5)
     craft.turns(M, anchor+(0, 0, .02), (1, 0, 0), .92, .46, 5, .026, ROPE)
     # block and fall, and the stone that is going aboard
     z = DECK+2.05
     beam(M, head+(0, .02, -.30), head+(0, .02, -.72), .20, .13, R)
     for dx in (-.05, .05):
-        craft.rope(M, [head+(dx, .02, -.7), np.array([5+dx, 3.77, z+1.35])], .020, ROPE, sides=5, tail=False)
-    beam(M, (5, 3.77, z+1.38), (5, 3.77, z+1.02), .18, .12, R)
-    block(M, (4.36, 3.34, z-.62), (5.64, 4.20, z), R, tone(R, .82), show="nsewtb")
+        craft.rope(M, [head+(dx, .02, -.7), np.array([c+dx, 3.77, z+1.35])], .020, ROPE, sides=5, tail=False)
+    beam(M, (c, 3.77, z+1.38), (c, 3.77, z+1.02), .18, .12, R)
+    block(M, (c-.64, 3.34, z-.62), (c+.64, 4.20, z), R, tone(R, .82), show="nsewtb")
     for dx in (-.38, .38):
         for dy in (-.45, .45):
-            craft.rope(M, [np.array([5, 3.77, z+1.05]), np.array([5+dx, 3.77+dy, z+.01])], .020, ROPE, sides=5, tail=False)
-        craft.turns(M, (5+dx, 3.77, z-.31), (1, 0, 0), .90, .66, 2, .022, ROPE)
-    M.solid((5, 3.77, z-.31), (1.28, .86, .62))
-    craft.rope(M, [head+(-.12, -.1, -.5), np.array([3.35, 1.75, DECK+1.1]), np.array([3.2, 1.55, DECK+.95])], .022, ROPE, sides=5)
+            craft.rope(M, [np.array([c, 3.77, z+1.05]), np.array([c+dx, 3.77+dy, z+.01])], .020, ROPE, sides=5, tail=False)
+        craft.turns(M, (c+dx, 3.77, z-.31), (1, 0, 0), .90, .66, 2, .022, ROPE)
+    M.solid((c, 3.77, z-.31), (1.28, .86, .62))
+    craft.rope(M, [head+(-.12, -.1, -.5), np.array([c-1.65, 1.75, DECK+1.1]), np.array([c-1.8, 1.55, DECK+.95])], .022, ROPE, sides=5)
     for dz in (0, .045, .09):       # the fall's tail, coiled on the deck
         a = np.linspace(0, math.tau, 13)
-        craft.rope(M, [np.array([2.6+(.34-dz)*math.cos(t), .9+(.34-dz)*math.sin(t), DECK+.03+dz]) for t in a], .024, ROPE, sides=4, tail=False)
+        craft.rope(M, [np.array([c-2.4+(.34-dz)*math.cos(t), .9+(.34-dz)*math.sin(t), DECK+.03+dz]) for t in a], .024, ROPE, sides=4, tail=False)
     bollard(M, R, .8, -1.95)       # a berth on the south side
     bollard(M, R, 9.1, -1.95)
     return M

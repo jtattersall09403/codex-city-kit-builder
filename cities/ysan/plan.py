@@ -23,7 +23,7 @@ U = 70.
 H = math.pi/2
 JY = 4.3                       # the jetty's middle line
 JX = -4.5                      # its shore end
-GIANT = (-62., -15., math.radians(-172), 1.80)       # it looks south over the water, south of the head, so that from the road, the jetty and the island there is sky between the two
+GIANT = (-60., -21., math.radians(-95), 1.80)       # it faces east over the water: from the road its whole back, both shoulders and the arm it leans on; from the jetty its belly, knees and hand; from both, sky between it and its head
 HEAD = (-10.5, 11.3, math.radians(-98), .35)         # its chin on the shore beside the jetty's root, its eye on the sea
 
 
@@ -51,9 +51,9 @@ SITE = [
     ("Timbers", -82.0, 3.0, 1.2, None, "hewn timber for the scaffold"),
     ("Lintel", -37.5, 6.4, .4, None, "a finished lintel on its sledge"),
     ("Hearth", -28.0, 3.2, 0, None, "the landing's cook fire"),
-    ("Banker", _bench[0], _bench[1], -1.2, None, "the mason's bench"),
-    ("OddA", _next[0], _next[1], 1.2, None, "the next stones for the arm"),
-    ("OddA", -39.5, -13.6, 1.9, None, "blocks set down by the water"),
+    ("Banker", _bench[0], _bench[1], GIANT[2]+1.80, None, "the mason's bench"),
+    ("OddA", _next[0], _next[1], GIANT[2]+4.20, None, "the next stones for the arm"),
+    ("OddA", -37.8, -16.0, 1.9, None, "blocks set down by the water"),
     ("OddB", -53.4, 15.6, .5, None, "blocks set down before the piles"),
     ("OddB", -86.5, 15.4, .2, None, "blocks set down where the road comes in"),
     ("OddB", -22.0, .2, .1, None, "blocks set down on the way to the jetty"),
