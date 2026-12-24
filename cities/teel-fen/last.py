@@ -52,8 +52,9 @@ def woman(face):
     for i in range(15):
         q = (i-7)/7
         c = P(q*.055, -.040-.025*abs(q), .072-.05*q*q)
-        L = .20-.05*abs(q)+g.uniform(-.02, .03)
-        tube(M, [c-u*.008, c-f*.055+u*.018+r*q*.02, c-f*(.075+L*.25)-V(0, 0, L*.40)+r*q*.035, c-f*(.07+L*.20)-V(0, 0, L*.95)+r*q*.045], [.011, .012, .009, .003], 3, STRAND, g.uniform(.86, 1.08))
+        L = .31-.07*abs(q)+g.uniform(-.045, .04)
+        w = r*g.uniform(-.014, .014)          # none hangs quite as its neighbour does
+        tube(M, [c-u*.010, c-f*.050+u*.006+r*q*.012, c-f*.092-V(0, 0, L*.30)+r*q*.022+w, c-f*(.080+.012*(i % 2))-V(0, 0, L*.66)+r*q*.030-w, c-f*(.050+.02*(i % 3))-V(0, 0, L)+r*q*.040+w], [.012, .015, .014, .011, .003], 3, STRAND, g.uniform(.80, 1.1), turn=i*1.3)
 
     lo, hi = (-.42, -.95, -.12), (1.04, .62, 1.24)
     B.ball((.0, -.03, -.085), (.54, .74, .20), .07)          # hardly more than she covers, so no plate shows round her
@@ -63,7 +64,7 @@ def woman(face):
     B.skin(M, .0062, 1250 if face else 620, SKIN, 1., lo=(-.14, -.17, cut-.02), hi=(.16, .25, 1.24), agg=4, keep=lambda c: c[:, 2] > cut-.012)
     hand(M, a.P[-1], V(.12, 1, .02), V(.15, -.05, 1), -1, size=.172, curl=.20, fan=.24, wrist=.024, sides=5, segs=3, seed=3)
     hand(M, b.P[-1], V(-.62, .72, -.12), V(.05, .12, 1), 1, size=.172, curl=.30, fan=.16, wrist=.024, sides=5, segs=3, seed=4)
-    F.rootlets(9, .42)
+    F.rootlets(7, .40, .62)          # thin, so that her legs are told from them
     for i, run in enumerate(F.runs[:4]+[[F.trunk], [a], [b], [F.trunk]]):
         B.strand(M, run, turn=.8+1.7*i, twist=(1.1, -1.2, -.8, .9, 1.6, 2., -2., -1.4)[i], r=(.015, .017, .015, .017, .015, .011, .011, .014)[i], n=8, col=.94, tip=.25)
     if face:

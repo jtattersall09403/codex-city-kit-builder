@@ -33,12 +33,12 @@ Everything here is on the branch `build/teel-fen`, pull request 13. Build from t
 
 | What | Triangles | Limit | Draws |
 |---|---|---|---|
-| All of it, outside | 83,235 | 110,000 | 67 of 220 |
+| All of it, outside | 83,267 | 110,000 | 67 of 220 |
 | A figure, the heaviest | 2,200 | 2,200 | 1 or 2 |
-| The last figure, and with her face | 3,628 and 4,332 | 4,500 | 2 |
+| The last figure, and with her face | 3,653 and 4,347 | 4,500 | 2 |
 | The beast, and its far model | 8,939 and 1,569 | 9,000 | 1 |
 | The egg with its inside, and its far model | 4,832 and 481 | 5,000 | 3 |
-| The room of hands, 141 hands | 13,768 | 14,000 | 13 |
+| The room of hands, 138 hands | 13,907 | 14,000 | 13 |
 
 ## What is still to be put in from the game's own pieces
 

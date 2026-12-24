@@ -1,6 +1,6 @@
 {
 "ARGTeelBeast": {
-"triangles": 8936,
+"triangles": 8949,
 "sheets": [
 "RooStrand"
 ],
@@ -37,7 +37,7 @@
 "radius": 112.3
 },
 "ARGTeelFigure01c": {
-"triangles": 1444,
+"triangles": 1445,
 "sheets": [
 "RooStrand"
 ],
@@ -49,7 +49,7 @@
 "radius": 109.9
 },
 "ARGTeelFigure02a": {
-"triangles": 1574,
+"triangles": 1573,
 "sheets": [
 "RooStrand"
 ],
@@ -61,7 +61,7 @@
 "radius": 101.4
 },
 "ARGTeelFigure02b": {
-"triangles": 1478,
+"triangles": 1479,
 "sheets": [
 "RooStrand"
 ],
@@ -73,7 +73,7 @@
 "radius": 98.3
 },
 "ARGTeelFigure03a": {
-"triangles": 2020,
+"triangles": 2019,
 "sheets": [
 "RooStrand"
 ],
@@ -85,7 +85,7 @@
 "radius": 114.6
 },
 "ARGTeelFigure03b": {
-"triangles": 1956,
+"triangles": 1955,
 "sheets": [
 "RooStrand"
 ],
@@ -97,7 +97,7 @@
 "radius": 101.0
 },
 "ARGTeelFigure03c": {
-"triangles": 2170,
+"triangles": 2168,
 "sheets": [
 "RooStrand"
 ],
@@ -160,7 +160,7 @@
 "radius": 107.3
 },
 "ARGTeelFigure05b": {
-"triangles": 1855,
+"triangles": 1854,
 "sheets": [
 "RooStrand"
 ],
@@ -249,7 +249,7 @@
 "radius": 102.4
 },
 "ARGTeelFigure07c": {
-"triangles": 1982,
+"triangles": 1984,
 "sheets": [
 "RooSkin",
 "RooStrand"
@@ -340,7 +340,7 @@
 "radius": 129.1
 },
 "ARGTeelFigure10b": {
-"triangles": 2198,
+"triangles": 2200,
 "sheets": [
 "RooSkin",
 "RooStrand"
@@ -366,7 +366,7 @@
 "radius": 89.6
 },
 "ARGTeelFigure11b": {
-"triangles": 1964,
+"triangles": 1965,
 "sheets": [
 "RooSkin",
 "RooStrand"
@@ -443,7 +443,7 @@
 "radius": 112.3
 },
 "ARGTeelHands1": {
-"triangles": 3108,
+"triangles": 3634,
 "sheets": [
 "RooMud",
 "RooSkin",
@@ -457,7 +457,7 @@
 "radius": 342.3
 },
 "ARGTeelHands2": {
-"triangles": 2869,
+"triangles": 2765,
 "sheets": [
 "RooMud",
 "RooSkin",
@@ -465,13 +465,13 @@
 ],
 "middle": [
 95.8,
-739.0,
+739.6,
 92.6
 ],
-"radius": 344.8
+"radius": 344.2
 },
 "ARGTeelHands3": {
-"triangles": 3952,
+"triangles": 3568,
 "sheets": [
 "RooMud",
 "RooSkin",
@@ -485,7 +485,7 @@
 "radius": 385.6
 },
 "ARGTeelHands4": {
-"triangles": 3839,
+"triangles": 3940,
 "sheets": [
 "RooAmber",
 "RooMud",
@@ -512,7 +512,7 @@
 "radius": 74.0
 },
 "ARGTeelHouse": {
-"triangles": 4832,
+"triangles": 4829,
 "sheets": [
 "RooMud",
 "RooSkin",
@@ -526,33 +526,33 @@
 "radius": 395.2
 },
 "ARGTeelLast": {
-"triangles": 3627,
+"triangles": 3653,
 "sheets": [
 "RooSkin",
 "RooStrand"
 ],
 "middle": [
-14.4,
-1.8,
-37.2
+15.3,
+-2.8,
+37.4
 ],
-"radius": 89.5
+"radius": 86.0
 },
 "ARGTeelLastFaced": {
-"triangles": 4321,
+"triangles": 4347,
 "sheets": [
 "RooSkin",
 "RooStrand"
 ],
 "middle": [
-14.4,
-1.8,
-37.2
+15.3,
+-2.8,
+37.4
 ],
-"radius": 89.5
+"radius": 86.0
 },
 "ARGTeelMouth": {
-"triangles": 2620,
+"triangles": 2616,
 "sheets": [
 "RooMoss",
 "RooMud",
@@ -566,7 +566,7 @@
 "radius": 443.2
 },
 "ARGTeelRest": {
-"triangles": 162,
+"triangles": 161,
 "sheets": [
 "RooStrand"
 ],

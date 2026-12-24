@@ -23,7 +23,7 @@ def wide(s):
 
 
 C = Chamber(LINE, wide, 17, short=.7)
-C.shade = lambda s: .52+.16*np.exp(-((np.asarray(s, float)-SHAFT)/4.0)**2)+.22*np.exp(-(np.asarray(s, float)/4.5)**2)
+C.shade = lambda s: .43+.15*np.exp(-((np.asarray(s, float)-SHAFT)/4.0)**2)+.22*np.exp(-(np.asarray(s, float)/4.5)**2)
 END, LEN = C.end, C.len
 CUTS = C.cuts = [0., 7.4, 14.0, 20.6, END]
 mid, along, half, skin, inward, shade = C.mid, C.along, C.half, C.skin, C.inward, C.shade
@@ -102,11 +102,11 @@ def sockets(M):
 
 
 # --- the hands. size, what it costs, how it is made; worst first
-KINDS = [dict(n=2, thumbs=1, size=.29, sides=3, segs=2, fan=.16, wide=1.05, fat=.125, uneven=.08, lengths=(.72, .60), point=True), dict(n=0, thumbs=1, fused=.50, size=.30, sides=3, segs=1, point=True), dict(n=0, thumbs=0, fused=.95, size=.29, sides=3, segs=2, wide=.85),
-         dict(n=3, thumbs=0, size=.30, sides=3, segs=2, fan=.35, uneven=.15, point=True), dict(n=3, thumbs=1, size=.28, sides=3, segs=2, fan=.42, uneven=.1, point=True),
+KINDS = [dict(n=2, thumbs=1, size=.29, sides=3, segs=2, fan=.30, wide=1.05, fat=.125, uneven=.08, lengths=(1.05, .90), point=True), dict(n=0, thumbs=1, fused=.42, size=.31, sides=3, segs=1, wide=1.3, point=True), dict(n=0, thumbs=0, fused=.95, size=.29, sides=3, segs=2, wide=.85),
+         dict(n=3, thumbs=0, size=.30, sides=3, segs=2, fan=.52, uneven=.15, point=True, lengths=(1.2, 1.4, 1.15), fat=.066), dict(n=3, thumbs=1, size=.33, sides=3, segs=2, fan=.62, uneven=.1, point=True, lengths=(1.25, 1.45, 1.2), fat=.066, wide=1.1),
          dict(n=9, thumbs=0, size=.29, sides=3, segs=2, fan=1.0, uneven=.12, point=True), dict(n=6, thumbs=1, size=.25, sides=3, segs=2, fan=.5, uneven=.18, point=True),
          dict(n=4, thumbs=1, size=.235, sides=3, segs=2, fan=.32, uneven=.05, point=True), dict(n=4, thumbs=1, size=.172, sides=4, segs=3, fan=.22, point=True)]
-WHERE = [(0, 9.5), (0, 12), (2, 14.5), (1, 18), (5.5, 20), (10.5, 21), (13, 24), (16.5, END-1.6), (21.8, END-1.6)]
+WHERE = [(0, 9.5), (0, 12), (7, 14.5), (1, 18), (1, 20), (10.5, 21), (13, 24), (16.5, END-1.6), (21.8, END-1.6)]
 FINDS = [("a", 3.4, 1), ("b", 6.6, 2.55), ("c", 9.6, .62), ("d", 12.4, 2.6), ("e", 16.4, .60), ("f", 18.7, 2.62), ("g", 21.6, .55), ("h", 23.6, 2.55)]          # id, where along, where round
 
 
@@ -124,9 +124,9 @@ def one(M, k, s, f, curl, seed, roll, lean, reach=None, **over):
     w = reach if reach is not None else g.uniform(.14, .32)
     if 1.0 < f < math.pi-1.0:            # overhead it stays short, out of the way of a person's head
         w = .11
-    r = .150*size if k == 8 else .115*size
+    r = .150*size if k == 8 else .092*size
     side = 1 if g.random() < .5 else -1
-    c = g.uniform(.86, 1.)
+    c = g.uniform(.92, 1.)
     root = dict(at=p, n=n, knee=p+unit(n+.6*d)*min(.10, w*.75), wall=lambda D: C.beside(s, f, D), shade=float(shade(s)))
     a, b = hand(M, p+d*w, d, palm, q.pop("side", side), size=size, curl=curl, wrist=r, seed=seed, col=c, back=root, **q)
     return a, b, d, size
@@ -146,7 +146,7 @@ def placed():
     # the scarred one, open, at the height of a person's own hands, beside the wall at the end
     out.append((8, END-3.1, .56, .10, 7, math.pi, (.25, 1.5), "scar.hand"))
     P.append((*skin(END-3.1, .56, .12), .34))
-    want = [20, 18, 9, 23, 23, 4, 10, 17, 8]
+    want = [15, 8, 3, 21, 43, 4, 10, 17, 8]
     wall = np.array([*p, .7])
     way = mid(np.linspace(.8, END-2, 90))
     # they come out of the wall in groups, and each group reaches one way: thirty groups, now on one side, now on the other, a few overhead
@@ -169,6 +169,8 @@ def placed():
                 continue
             curl = g.uniform(.9, 1.) if g.random() < .16 else g.uniform(.02, .42)
             row = (k, s, f, curl, int(g.integers(1e6)), g.uniform(-2.2, 2.2), (.5*c[3]+g.uniform(-.2, .2), .5*c[4]+g.uniform(-.16, .16)))
+            if s < 15:          # by the way in they stand up from the wall, open, with their palms towards whoever comes, so that nobody takes them for twigs
+                row = (k, s, f, curl if curl > .5 and s > 8 else g.uniform(.02, .20), row[4], -math.pi/2+g.uniform(-.40, .40), (g.uniform(-.25, .10), g.uniform(.75, 1.35)))
             M = mesh.Mesh()
             one(M, *row)
             t = np.concatenate([v[0].reshape(-1, 3) for v in M.parts[SKIN]])

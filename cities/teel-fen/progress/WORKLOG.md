@@ -51,13 +51,15 @@ A reader who was told nothing looked at 24 pictures and was hard on them: 14 bro
 | Sky over the arch of the slump | its strands lie deeper in the wood |
 | A loose strand by the beast's middle leg, ribs that ended above the ground | the strand begins on the leg; the ribs go down to the mud |
 
+After that the lead asked for two things more, and both are done: along the first half of the room the hands stand up from the wall, open, with long spread fingers
+and their palms towards the way in, and there are fewer paws and paddles; and the kneeling figure's hair falls to her nape, over thinner roots that leave her legs clear.
+
 ## Left at 90
 
 - The reader took these for faults, and the [brief](../../../docs/briefs/teel-fen.md) asks for them: a face with no features, heads that stand on legs, a beast with no head, bodies that repeat from one to the next with small changes.
-- The hair of the kneeling figure is flat strips when seen close, and her legs are hard to tell from the roots she kneels in.
 - The amber at the end of the room is a flat strip in the wall. It is narrower now, and still flat.
 
-- A few slivers a millimetre or two wide can be seen from behind: 16 of 83,214 faces outside, 13 of 13,768 in the room of hands.
+- A few slivers a millimetre or two wide can be seen from behind: 26 of 83,246 faces outside, 19 of 13,907 in the room of hands.
 - The bank behind the arch of the slump has straight edges close to, and a hair of sky shows between its strands. The marsh's own plants stand there in the game.
 - Looking along the room, some arms are seen end on against the dark and can pass for broken roots at first.
 - The hearth is a low ring of mud and reads as a slab until its fire is lit.
@@ -88,7 +90,7 @@ A reader who was told nothing looked at 24 pictures and was hard on them: 14 bro
 | The way into the egg begins outside its shell in the furnishing check | there is no leaf to swing inside |
 | The hands stand in thirty groups that each reach one way, with bare wall between | hands spread evenly looked like a pattern, and no two groups are alike |
 | The room of hands is one surface in four lengths and holds no furniture | nobody lives there, and the game can leave out the lengths that are not in view |
-| The room has 141 hands and no longer 194 | each now has a root round its foot, and the limit for the room is the same |
+| The room has 138 hands and no longer 194 | each now has a root round its foot, and the limit for the room is the same |
 | Faces of the hands that nobody can see from the way through are left out | the faces saved are enough for a dozen more hands |
 | Sleeping mats, not beds with frames, in the egg | the three who live there are poor |
 | The mat at the tree lies more than 6 metres from its middle | by the brief, nothing of ours goes into that ring |

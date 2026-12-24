@@ -29,7 +29,7 @@ for q in D["lights"]:
     else:
         S.lamp((x, y, z), tuple(q["colour"]), 110*q["strength"], .5, False)
 for x, y, _ in D["line"]:          # the even low light a room of the game has everywhere
-    S.lamp((x, y, 1.7), (.80, .84, .80), 90, .8, False)
+    S.lamp((x, y, 1.7), (.80, .84, .80), 115, .8, False)
 for n, (eye, aim, lens) in D["views"].items():
     if not want or n in want:
         S.shoot(Path(out)/f"r_{n}.jpg", eye, aim, lens, size=(1280, 803) if big else (760, 477), spp=24 if big else 10)

@@ -112,7 +112,7 @@ class Figure:
             for a, b in ((i[0], i[1]), (i[1], i[-1])):       # two lengths, so that a bent one stays bent
                 self.M.hull(np.concatenate([q.P[j]+q.R[j]*(q.A[j]*np.cos(A)[:, None]+q.flat*q.B[j]*np.sin(A)[:, None]) for j in (a, (a+b)//2, b)]))
 
-    def rootlets(self, n, flare):
+    def rootlets(self, n, flare, thick=1.):
         """Roots that leave the feet, run out over the mud and go down into it."""
         if not self.feet:
             return
@@ -123,8 +123,8 @@ class Figure:
             d = V(math.cos(a), math.sin(a), 0)
             L = flare*g.uniform(.55, 1.25)
             s = V(-d[1], d[0], 0)*g.uniform(-.25, .25)
-            r = g.uniform(.022, .040)
-            h = g.uniform(.10, .26)
+            r = g.uniform(.022, .040)*thick
+            h = g.uniform(.10, .26)*thick
             P = [c+(0, 0, h), c+d*.075+(0, 0, h*.45), c+d*L*.45+s*L*.5+(0, 0, .018), c+d*L*.8+s*L+(0, 0, -.012), c+d*L*1.1+s*L*1.3+(0, 0, -.16)]
             tube(self.M, P, [r*.8, r*1.15, r, r*.75, r*.5], 4, STRAND, g.uniform(.8, 1.), tip=False, turn=math.pi/4)
 
