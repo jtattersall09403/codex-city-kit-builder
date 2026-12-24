@@ -17,8 +17,27 @@ def floor(m):
     def tint(V):
         x, y = V[..., 0], V[..., 1]; dx = np.maximum(np.maximum(DRILL[0]-x, x-DRILL[2]), 0); dy = np.maximum(np.maximum(DRILL[1]-y, y-DRILL[3]), 0); k = np.clip(1-np.hypot(dx, dy)/2., 0, 1)
         for a, b, p, q in worn: k = np.maximum(k, .7*np.clip(1.3-np.hypot((x-a)/p, (y-b)/q), 0, 1))
-        wall = np.clip(np.minimum.reduce([x-X0-T, X1-T-x, y-Y0-T, Y1-T-y])/2.4, 0, 1); c = (.60+.32*wall)*(1+.05*noise(V)); return c[..., None]*(np.array([1.0, .95, .70])*(1-k[..., None])+np.array([1.42, 1.20, .88])*k[..., None])
+        wall = np.clip(np.minimum.reduce([x-X0-T, X1-T-x, y-Y0-T, Y1-T-y])/2.4, 0, 1); c = (.60+.32*wall)*(1+.05*noise(V)); return c[..., None]*(np.array([1.10, .95, .66])*(1-k[..., None])+np.array([1.42, 1.20, .88])*k[..., None])
     pave(m, box(X0+T-.05, Y0+T-.05, X1-T+.05, Y1-T+.05), Z+.02, 'court', tint, 2.1)
+
+
+def ways(m):
+    """Long flags for the wheels from gate to gate, a kerb of old coping round the drill square, and holes filled with what the river gives."""
+    r = np.random.default_rng(15)
+    for y in (-35.74, -34.26):
+        x = X0+T+.02
+        while x < X1-T-.3: l = min(r.uniform(.8, 1.7), X1-T-x); m.box('ashlar', (x+l/2, y+r.uniform(-.03, .03), Z-.05), (l-.025, r.uniform(.54, .66), .085+r.uniform(0, .018)), r.uniform(-.012, .012), np.array([1.04, .96, .78])*r.uniform(.72, 1.), .98, 'b'); x += l
+    x0, y0, x1, y1 = DRILL
+    for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)); u = (b-a)/L; s = .3
+        while s < L-.3:
+            l = min(r.uniform(.6, 1.25), L-.3-s); c = a+u*(s+l/2); s += l
+            if abs(c[1]+35) < 1.35 or r.random() < .09: continue
+            m.box('ashlar', (*c, Z-.05), (l-.03, .34, .105+r.uniform(0, .03)), math.atan2(u[1], u[0])+r.uniform(-.03, .03), np.array([1., .94, .8])*r.uniform(.72, 1.02), .95, 'b')
+    for x, y, R in ((-256.6, -39.8, 1.5), (-235.4, -31.2, 1.2), (-252.2, -27.2, 1.35), (-232.6, -38.6, 1.1), (-247.2, -43.4, 1.25), (-259.8, -32.0, 1.)):
+        A = np.linspace(0, math.tau, 11)[:-1]; q = np.array([(x+R*r.uniform(.72, 1.15)*math.cos(t), y+.72*R*r.uniform(.72, 1.15)*math.sin(t)) for t in A]); m.poly('rubble', np.column_stack((q, np.full(10, Z+.034))), q/1.9, np.array([1.02, .90, .70])*r.uniform(.86, 1.))
+        for a, b in zip(q, np.roll(q, -1, 0)):
+            if r.random() < .55: c = (a+b)/2; m.box('ashlar', (*c, Z-.05), (np.hypot(*(b-a))*.9, .2, .10), math.atan2(*(b-a)[::-1]), np.array([1., .93, .78])*r.uniform(.7, 1.), .95, 'b')
 
 
 def drain(m):
@@ -61,4 +80,4 @@ def drill(m):
 
 
 def build():
-    y = Mesh(); floor(y); w = Mesh(); drain(w); shrine(w); smith(w); trough(w); drill(w); return dict(Court=y, CourtWorks=w)
+    y = Mesh(); floor(y); w = Mesh(); ways(w); drain(w); shrine(w); smith(w); trough(w); drill(w); return dict(Court=y, CourtWorks=w)

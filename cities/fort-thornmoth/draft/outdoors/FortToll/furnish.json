@@ -1,0 +1,77 @@
+{
+ "room": "FortToll",
+ "about": "Every cart to Thorn stops here. The tally of cords faces the guard, not the traveller; a table stands where baskets are opened. One cart is let by at night and nobody opens it.",
+ "table": "4458346f72b7",
+ "things": [
+  {
+   "id": "small-table-1",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "small-table-1-spot"
+   },
+   "user": "the toll guard",
+   "why": "baskets are opened on it",
+   "pose": [
+    2.94,
+    2.15,
+    -0.02,
+    3.8832
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "small-table-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "small-table-1"
+   },
+   "goods": "papers",
+   "owner": "the toll guard",
+   "amount": "some",
+   "why": "knots waiting to be tied, coin counted"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "stool-1-spot"
+   },
+   "user": "the toll guard",
+   "why": "he sits to count, never to search",
+   "pose": [
+    4.04,
+    2.75,
+    -0.02,
+    3.8416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "deep-basket-1",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "deep-basket-1-spot"
+   },
+   "user": "the toll guard",
+   "why": "what was taken today",
+   "pose": [
+    2.64,
+    3.95,
+    -0.02,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "a cart and its team pass through"
+  }
+ ],
+ "narrow": []
+}

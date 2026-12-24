@@ -25,7 +25,7 @@ def ring(m, F, s, k, r, w, out, n, mats, rnd, sof=.5):
 def body(m, side, H, r, tint, older=False):
     """A deep passage between leaning piers. Returns its faces, outer and inner."""
     a, u, n, y = SIDES[side]; c = a+u*20; P = lambda x, d, z: np.array([*(c+u*x+n*d), z]); w = WIDE; h = H-FOOT; e = .05*h; f = Face(P(-w, OUT+e, FOOT), P(w, OUT+e, FOOT), P(-w, OUT, H), P(w, OUT, H)); g = Face(P(w, IN_, FOOT), P(-w, IN_, FOOT), P(w, IN_, H), P(-w, IN_, H)); o = outline('round', w, Z-FOOT, 2*RAD, SPRING+RAD, 6); A, B = f.at(o[:, 0], o[:, 1]), g.at(2*w-o[:, 0], o[:, 1])
-    pt = [patch(f, 1.25, 8.1, 1.7, 1.7, r), patch(f, 7.2, 5.9, 1.3, 2.4, r)] if older else [patch(f, 7.5, 8.1, 1.4, .9, r)]; skin(m, f, [o]+pt, tint, step=3.); [fill(m, f, q, tint) for q in pt]; skin(m, g, [o], tint, step=3.)
+    pt = [patch(f, 1.25, 8.1, 1.7, 1.7, r), patch(f, 7.2, 5.9, 1.3, 2.4, r)] if older else [patch(f, 7.5, 8.1, 1.4, .9, r)]; skin(m, f, [o]+pt, tint, step=3.); [fill(m, f, q, tint, 'rubble' if older else 'ashlar') for q in pt]; skin(m, g, [o], tint, step=3.)
     for q in range(1, len(o)):          # the passage: tile courses in its vault, worn by hubs at its foot
         k = (q+1) % len(o); up = q > 1 and q < len(o)-1; S = np.linspace(0, 1, 4)
         for s0, s1 in zip(S, S[1:]): m.quad('bond', A[q]+(B[q]-A[q])*s0, A[k]+(B[k]-A[k])*s0, A[k]+(B[k]-A[k])*s1, A[q]+(B[q]-A[q])*s1, None, (.66, .5, .66)[int(s0*3+.1)]*(1. if up else 1.15))
@@ -52,7 +52,8 @@ def body(m, side, H, r, tint, older=False):
     for i in np.linspace(-1.35, 1.35, 6): zt = Z+SPRING+math.sqrt(max(0, RAD**2-i*i)); m.beam('metal', P(i, .55, zt-.62), P(i, .55, zt+.05), .07, .07, .5, (.55, .60))          # the grille, drawn up into its slot
     for x in (-1, 1): m.solid(P(x*(w+RAD)/2, (OUT+IN_)/2, (FOOT+H)/2), (w-RAD, OUT-IN_, H-FOOT), y)
     m.solid(P(0, (OUT+IN_)/2, (Z+SPRING+RAD+H)/2), (2*RAD, OUT-IN_, H-Z-SPRING-RAD), y); yaw = math.atan2(-n[1], -n[0])
-    for s in (-1, 1): leaf(m, P(s*(RAD-.06), -.55, Z+.04), yaw, 1.62, 4.02, 2.45, side=s if side in (1, 3) else -s, seed=side*3+s+1)          # both leaves stand open against the passage
+    LEAVES[side] = Mesh()
+    for s in (-1, 1): leaf(LEAVES[side], P(s*(RAD-.06), -.55, Z+.04), yaw, 1.62, 4.02, 2.45, side=s if side in (1, 3) else -s, seed=side*3+s+1)          # both leaves stand open against the passage
     return f, g, P, o
 
 
@@ -80,7 +81,7 @@ def east():
     return m
 
 
-DOOR = []
+DOOR = []; LEAVES = {}          # the captain's own door; each gate's two leaves, a piece of their own with the gate's slot
 
 
 def tilt(m, F, s, y, w=.98, h=1.3, out=.55):

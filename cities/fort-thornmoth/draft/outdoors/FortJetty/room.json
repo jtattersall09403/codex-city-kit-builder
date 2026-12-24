@@ -1,0 +1,176 @@
+{
+ "shell": "FortJetty",
+ "title": "the watch boat, stores up to the fort",
+ "outdoors": true,
+ "world": [
+  199313.5,
+  169285.9,
+  102.9
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "Fort Thornmoth",
+ "arrival": [
+  -6.973,
+  -1.148,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "river stair",
+   "kind": "way in",
+   "position": [
+    -7.96,
+    -1.31,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -6.973,
+    -1.148,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "the watch boat",
+   "kind": "way in",
+   "position": [
+    18.04,
+    -0.91,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    17.041,
+    -0.86,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "watchman": [
+   17.64,
+   -0.91,
+   0.03
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "fish-basket-1-spot",
+   "position": [
+    3.04,
+    -9.61,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "net-basket-1-spot",
+   "position": [
+    -7.36,
+    -8.21,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.61,
+    0.612,
+    0.51
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "stool-1-spot",
+   "position": [
+    1.44,
+    -3.61,
+    0.0,
+    5.1416
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.49
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    3.04,
+    10.09,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    1.03
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "craterope-1",
+   "position": [
+    -7.26,
+    -7.31,
+    0.6,
+    3.2416
+   ],
+   "extent": [
+    0.3,
+    0.2,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -8.36,
+    -11.11,
+    0.0
+   ],
+   "hi": [
+    19.64,
+    11.69,
+    4.0
+   ],
+   "floor": 319.2,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the boat hand",
+   "position": [
+    17.64,
+    -0.91,
+    0.0,
+    4.7124
+   ],
+   "does": "minds the watch boat"
+  }
+ ]
+}

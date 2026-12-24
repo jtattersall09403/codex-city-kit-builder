@@ -1,0 +1,65 @@
+{
+ "anchor": [
+  213176.3,
+  170762.2
+ ],
+ "units_per_metre": 70.0,
+ "bases": 69,
+ "placements": 203,
+ "triangles": 87595,
+ "plants": 801,
+ "doors": 11,
+ "lamps": 12,
+ "lights": 8,
+ "spaces": 5,
+ "spots": 18,
+ "occluders": 19,
+ "far_models": 39,
+ "far_share": 0.162,
+ "outdoors": {
+  "pieces": 21,
+  "wares": 35,
+  "goods": 3,
+  "spaces": 5,
+  "people": 10
+ },
+ "land": {
+  "box": [
+   [
+    192736.3,
+    164322.2
+   ],
+   [
+    200856.3,
+    172442.2
+   ]
+  ],
+  "changed": 1442,
+  "steepest_step": 496.0,
+  "limit": 1016.0,
+  "over": "cities/thorn/draft/land.npz inside this box",
+  "cut_from": {
+   "source": "skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+   "sample_sha256": "c13bd32cc199817405a0228bd2cfe2719bac09684aff52b0b0ed3ba55703a89b"
+  }
+ },
+ "collision": {
+  "boxes": 265,
+  "hulls": 123
+ },
+ "sheets": [
+  "ashlar",
+  "bond",
+  "court",
+  "leaf",
+  "metal",
+  "openings",
+  "reed",
+  "rock",
+  "rubble",
+  "spar",
+  "tile",
+  "wares",
+  "wood"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "room": "FortWalk",
+ "about": "A level walk on the south wall. Somebody has a stool where the parapet is low.",
+ "table": "4458346f72b7",
+ "things": [
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "stool-1-spot"
+   },
+   "user": "the watch",
+   "why": "a stool where the parapet is low",
+   "pose": [
+    0.55,
+    0.4,
+    -0.02,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the watch",
+   "why": "arrows and dry cord",
+   "owner": "the watch",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    8.261,
+    0.09,
+    -0.02,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crateshut-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crateshut-1"
+   },
+   "goods": "kitchen",
+   "owner": "the watch",
+   "amount": "few",
+   "why": "bread and a cup, for the long turn"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the watch goes by"
+  }
+ ],
+ "narrow": []
+}

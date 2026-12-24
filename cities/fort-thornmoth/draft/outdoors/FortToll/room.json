@@ -1,0 +1,169 @@
+{
+ "shell": "FortToll",
+ "title": "carts stop, baskets are opened, the toll is knotted",
+ "outdoors": true,
+ "world": [
+  197948.5,
+  168189.7,
+  718.2
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "Fort Thornmoth",
+ "arrival": [
+  2.9,
+  -3.482,
+  -0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the city road",
+   "kind": "way in",
+   "position": [
+    3.54,
+    -4.25,
+    -0.0,
+    0.0
+   ],
+   "arrival": [
+    2.9,
+    -3.482,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "east gate",
+   "kind": "way in",
+   "position": [
+    -6.06,
+    1.75,
+    -0.0,
+    0.0
+   ],
+   "arrival": [
+    -5.099,
+    1.473,
+    -0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "guard": [
+   0.34,
+   4.15,
+   0.03
+  ],
+  "cart": [
+   2.14,
+   -2.85,
+   0.03
+  ],
+  "gate": [
+   -5.26,
+   -2.15,
+   0.03
+  ],
+  "night-cart": [
+   -1.86,
+   -0.65,
+   0.03
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "small-table-1-spot",
+   "position": [
+    2.94,
+    2.15,
+    -0.0,
+    0.7416
+   ],
+   "extent": [
+    0.987,
+    0.927,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "stool-1-spot",
+   "position": [
+    4.04,
+    2.75,
+    -0.0,
+    3.8416
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.49
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "deep-basket-1-spot",
+   "position": [
+    2.64,
+    3.95,
+    -0.0,
+    3.1416
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.59
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.46,
+    -8.25,
+    0.0
+   ],
+   "hi": [
+    8.54,
+    7.75,
+    4.0
+   ],
+   "floor": 169.5,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the toll guard",
+   "position": [
+    0.34,
+    4.15,
+    -0.0,
+    3.9416
+   ],
+   "does": "stops carts; by night another has his place"
+  },
+  {
+   "who": "the second guard",
+   "position": [
+    -5.26,
+    -2.15,
+    -0.0,
+    4.7124
+   ],
+   "does": "keeps the gate"
+  }
+ ]
+}

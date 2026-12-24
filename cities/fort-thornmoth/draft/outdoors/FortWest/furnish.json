@@ -1,0 +1,52 @@
+{
+ "room": "FortWest",
+ "about": "The old gate looks at the trees and the trees look back. The night guard sits here, on the far side of the fort from the toll.",
+ "table": "4458346f72b7",
+ "things": [
+  {
+   "id": "bench-1",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-1-spot"
+   },
+   "user": "the night guard",
+   "why": "the night guard sits facing the trees",
+   "pose": [
+    2.23,
+    6.4,
+    0.52,
+    3.6832
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the night guard",
+   "why": "his supper is kept in it",
+   "owner": "the night guard",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    2.23,
+    -5.9,
+    0.52,
+    4.7124
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the way out to the jungle"
+  }
+ ],
+ "narrow": []
+}

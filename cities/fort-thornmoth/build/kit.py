@@ -40,4 +40,5 @@ class Place:
     def put(self, name, at=(0, 0, 0), yaw=0., scale=1., owner=''): self.refs.append((name, tuple(map(float, at)), float(yaw), scale, owner))
     def world(self, name, m, owner=''):
         """A one-off mass drawn in place: its file is local to the middle of its foot."""
+        if not any(m.parts.values()): return          # a far cut with nothing left of it
         lo, hi = m.bounds(); c = np.array([(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, lo[2]]).round(2); self.piece(name, mesh.Mesh().add(m, -c)); self.put(name, c, 0., 1., owner)

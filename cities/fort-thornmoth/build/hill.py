@@ -22,7 +22,7 @@ def raw():
 @lru_cache(1)
 def land():
     e, n, t = thorn(); z = raw()[2]; X, Y = np.meshgrid(e, n); near = (X > BOX[0]-20) & (X < BOX[2]+20) & (Y > BOX[1]-20) & (Y < BOX[3]+20); r, c = np.where(near); s = np.s_[r.min():r.max()+1, c.min():c.max()+1]; X, Y, q = X[s], Y[s], z[s].copy()
-    f = sh.distance(sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.points(X, Y)); q = np.where(f < 14, q+(Z-.05-q)*np.clip(1-f/14, 0, 1)**1.3, q); q = bluff.ground(X, Y, q)
+    f = sh.distance(sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.points(X, Y)); k = np.clip((20-f)/9., 0, 1); q = q+(Z-.05-q)*k*k*(3-2*k); q = bluff.ground(X, Y, q)
     inside = np.minimum.reduce([X-BOX[0], BOX[2]-X, Y-BOX[1], BOX[3]-Y]); w = np.clip(inside/5., 0, 1); out = t.copy(); out[s] = t[s]*(1-w)+q*w; return e, n, out
 
 
@@ -31,8 +31,20 @@ def height(x, y):
 
 
 def tint(X, Y, z):
+    """The preview's ground: grass, with earth where feet, hooves and rain keep it open."""
     from scipy.ndimage import gaussian_filter
-    r = np.random.default_rng(8); f = lambda s: (lambda n: n/n.std())(gaussian_filter(r.normal(size=z.shape), s)); a, b = f(3), f(12); wet = np.interp(z, [-.5, .2, 1.4, 6, 14], [1., .85, .35, .1, 0.]); k = np.clip(.80+.07*a+.09*b-.20*wet, .4, 1.1); return k[..., None]*(np.array([1., 1., 1.])+np.clip(b, -1.5, 1.5)[..., None]*[.10, .0, -.05]-wet[..., None]*[.14, .0, .02])
+    r = np.random.default_rng(8); f = lambda s: (lambda n: n/n.std())(gaussian_filter(r.normal(size=z.shape), s)); a, b = f(3), f(12); wet = np.interp(z, [-.5, .2, 1.4, 6, 14], [1., .85, .35, .1, 0.]); k = np.clip(.80+.07*a+.09*b-.20*wet, .4, 1.1); g = k[..., None]*(np.array([1., 1., 1.])+np.clip(b, -1.5, 1.5)[..., None]*[.10, .0, -.05]-wet[..., None]*[.14, .0, .02]); w = bare(X, Y)
+    w = np.clip(w*(1+.35*a)+.10*np.clip(a, 0, 2), 0, 1)[..., None]; return g*(1-w)+k[..., None]*np.array([1.05, .80, .70])*w
+
+
+PATHS = [[(-216.5, -31.), (-214.8, -26.5), (-217., -22.6)], [(-222., -40.), (-222.4, -48.), (-222., -57.)], [(-267.5, -31.), (-270., -22.), (-269., -10.), (-262., -9.)], [(-224.5, -57.5), (-245., -58.6), (-268., -57.5)]]          # where the watch walks outside its walls
+
+
+def bare(X, Y):
+    """0 grass to 1 trodden earth."""
+    P = sh.points(X, Y); d = lambda l: sh.distance(sh.LineString(l), P); c = lambda e, a, b: np.clip((b-e)/(b-a), 0, 1); w = np.maximum(c(d(bluff.ROAD), 2.0, 3.8), c(d(bluff.TOLL), 2.0, 3.8)); w = np.maximum(w, c(sh.distance(sh.box(-224.5, -41, -215, -29), P), .3, 2.5)); w = np.maximum(w, c(sh.distance(sh.box(-271.5, -40, -265, -29), P), 0, 2.4))
+    for l in PATHS: w = np.maximum(w, .85*c(d(l), .4, 1.5))
+    return np.maximum(w, .75*c(sh.distance(sh.box(X0-.4, Y0-.4, X1+.4, Y1+.4), P), 0, 1.8))
 
 
 def landmesh():

@@ -1,0 +1,125 @@
+{
+ "about": "The rows of draft/outdoors say where each stands; this says what each space is for and who keeps it.",
+ "spaces": [
+  {
+   "space": "FortYard",
+   "holder": "Fort Thornmoth",
+   "why": "A Legion yard under other keepers: a drill square worn in the setts, the quartermaster's crates by the arms store, mats airing, and a heap of tile and river stone for a wall that is never quite mended.",
+   "left_free": "the drill square and the way from gate to gate",
+   "built": [
+    "Airing",
+    "Barrel",
+    "Basket",
+    "Coil",
+    "CrateRope",
+    "CrateShut",
+    "Faggot",
+    "HandCart",
+    "Jar",
+    "Mending",
+    "Pail",
+    "Rolls",
+    "Sacks",
+    "Timber"
+   ],
+   "held": [
+    "armour bench",
+    "grindstone",
+    "straw post",
+    "weapon rack",
+    "shield stand",
+    "back bench",
+    "store barrel",
+    "tall jar",
+    "chopping block",
+    "fish frame"
+   ],
+   "people": [
+    "the captain",
+    "a soldier",
+    "a second soldier",
+    "the quartermaster",
+    "the gaoler"
+   ]
+  },
+  {
+   "space": "FortToll",
+   "holder": "Fort Thornmoth",
+   "why": "Every cart to Thorn stops here. The tally of cords faces the guard, not the traveller; a table stands where baskets are opened. One cart is let by at night and nobody opens it.",
+   "left_free": "a cart and its team pass through",
+   "built": [
+    "Barrel",
+    "Basket",
+    "CrateShut",
+    "NightCart",
+    "Sacks"
+   ],
+   "held": [
+    "small table",
+    "stool",
+    "deep basket"
+   ],
+   "people": [
+    "the toll guard",
+    "the second guard"
+   ]
+  },
+  {
+   "space": "FortJetty",
+   "holder": "Fort Thornmoth",
+   "why": "The watch keeps one boat afloat and one on its cradle. Rope, nets and oil are where hands find them in the dark.",
+   "left_free": "the watch runs to its boat",
+   "built": [
+    "Barrel",
+    "Coil",
+    "CrateRope",
+    "Netting",
+    "Pail"
+   ],
+   "held": [
+    "fish basket",
+    "net basket",
+    "stool",
+    "store barrel"
+   ],
+   "people": [
+    "the boat hand"
+   ]
+  },
+  {
+   "space": "FortWest",
+   "holder": "Fort Thornmoth",
+   "why": "The old gate looks at the trees and the trees look back. The night guard sits here, on the far side of the fort from the toll.",
+   "left_free": "the way out to the jungle",
+   "built": [
+    "Barrel",
+    "Faggot"
+   ],
+   "held": [
+    "bench",
+    "store barrel"
+   ],
+   "people": [
+    "the night guard"
+   ]
+  },
+  {
+   "space": "FortWalk",
+   "holder": "Fort Thornmoth",
+   "why": "A level walk on the south wall. Somebody has a stool where the parapet is low.",
+   "left_free": "the watch goes by",
+   "built": [
+    "Barrel",
+    "Coil",
+    "CrateShut"
+   ],
+   "held": [
+    "stool",
+    "store barrel"
+   ],
+   "people": [
+    "a soldier on watch"
+   ]
+  }
+ ]
+}
