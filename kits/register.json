@@ -784,7 +784,7 @@
     "gideon"
    ],
    "picture": "images/kits/gideon.jpg",
-   "cost": "63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way",
+   "cost": "in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks",
    "own": [
     "its cranes and boats",
     "the carved lotus arch and water spouts of the castle gate",
@@ -880,7 +880,7 @@
    ],
    "picture": "images/kits/tsonac.jpg",
    "session": "cloud session, pull request 3",
-   "cost": "279,948 triangles, 581 draws, 25 texture files of 58.8 MB, all in one square of 25 cells",
+   "cost": "in the game, with its rooms' dressing outdoors: 585,860 triangles, 137 shapes in the heaviest 25 cells, limit 700,000",
    "own": [
     "the wave and glyph carving",
     "the twelve carved months",
@@ -1214,7 +1214,8 @@
     "the bent horn stalk",
     "the dried flower with its room",
     "the rolled young leaf",
-    "the snail-wound throat"
+    "the snail-wound throat",
+    "bedded cave walls and a rim of carved blocks round a way in"
    ],
    "by": "Highwater outside session",
    "repo": "kits",
@@ -1227,7 +1228,7 @@
    ],
    "city": "highwater",
    "session": "cloud session, a pull request of its own",
-   "cost": "71,114 triangles, 75 draws and 6 sheets of its own outside; 11,592 triangles in the cavern and 5,110 in its house",
+   "cost": "85,815 triangles, 77 draws and 6 sheets of its own outside; flower 5,356; 11,794 triangles in the cavern and 5,710 in its house",
    "owed": []
   },
   {
