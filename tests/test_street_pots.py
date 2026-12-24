@@ -2,14 +2,16 @@
 from pathlib import Path
 import json,math,unittest
 SITE=Path(__file__).resolve().parents[1]/'cities/gideon'
-SOIL=dict(StreetPotRound=.40,StreetPotTall=.55,StreetTub=.34)
+SOIL=dict(StreetPotRound=.40,StreetPotTall=.55,StreetTub=.34,StreetTrough=.37)
 
 
 class Pots(unittest.TestCase):
     def test_pairs(self):
         rows=json.loads((SITE/'street-pots.json').read_text());plants=json.loads((SITE/'draft/plants.json').read_text())
-        self.assertEqual(len(rows),len(plants))
-        for (k,x,y,z,_),p in zip(rows,plants):
+        # One plant to a pot; two to a trough, each .31 m from its middle along its length.
+        spots=[(k,x+u*math.cos(a),y+u*math.sin(a),z) for k,x,y,z,a in rows for u in ((-.31,.31) if k=='StreetTrough' else (0.,))]
+        self.assertEqual(len(spots),len(plants))
+        for (k,x,y,z),p in zip(spots,plants):
             self.assertEqual(p['fixture'],'ARGGid'+k)
             for a,b in zip(p['at'],(x*70-242503.7,y*70-450.6,(z+SOIL[k])*70)):self.assertAlmostEqual(a,b,delta=.7)
         for i,a in enumerate(rows):

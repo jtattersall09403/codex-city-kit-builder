@@ -296,7 +296,8 @@ def build(lib,put):
  # Carry the Toll Lane pavement to the gate tower and west return of the
  # factor's house. The yard beyond falls back to the surveyed lower setts.
  toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
- lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
+ edges=json.loads(Path('plans/road-edges.json').read_text())
+ lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound,open_under=edges['open'],walled=edges['walled'])
  # The cheek wall first, then each outbound shoulder that stands above its sampled bank.
  works['retain']()
  # The terrace wall stops at its last pier, two paces short of where the climb meets the level street. The street's

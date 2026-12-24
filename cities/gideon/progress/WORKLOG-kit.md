@@ -10,7 +10,7 @@ A first reader here, on 24 December, marked ten pictures: the three yard pieces 
 | Ivy in identical clumps that hang from nothing | it grows from a stem; three more forms, no two neighbours alike |
 | Black corner beside North Rise, dark cube on the pier | cured |
 | Lumpy drainpipe with tufts | a plain clay pipe |
-| Bare streets | 41 pots and tubs by the doors, a row for each plant in `draft/plants.json`; people and goods are the game's |
+| Bare streets | 41 pots and tubs by the doors and 15 stone troughs under blank walls, 71 plants, a row for each in `draft/plants.json`; people and goods are the game's |
 | The arena's wall repeats one bay | walled-up windows, rainspouts and tie bars on 16 of its bays |
 | Nothing in use on the lodge's deck | eel traps, cut reed or rope on two corners of each |
 | Streaks on the retaining walls | four kinds of bay already; not changed again |
@@ -18,6 +18,11 @@ A first reader here, on 24 December, marked ten pictures: the three yard pieces 
 | Marks repeat in the plaster | three coats for the six plastered bays, never the same on two that touch (`coats.py`, 288 walls renamed with the lead's leave). Door bays keep one coat; brick and stone bays still repeat |
 
 From the second walk: F018, F019, F024, F025 closed by the lead. F027 cured: edge stones begin where a kerb stops, so the bathhouse kerb no longer ends in a dark piece. F028 cured: the arch was the cloister's, in bare ivory; every ivory face outdoors is now the city's freestone. F029: the lead looks for the spot. F030 left as it is: a pier of corner stones stands between the tower's courses and the wall's, as where one is built against the other.
+
+Found and cured since the second walk:
+
+- The bath gallery's end wall stood 25 cm over the pavement. A wall bay in a passage now has a foot (`kits/core/returns.py`). All 800 ground-floor bays were measured: no other one hangs.
+- The side faces of the roads looked inward, so the game drew nothing there (found by the lead). They look out now (`kits/core/lanes.py`), and seven open spots have an underside (`road-edges.json`). All 261 m of road edge a person can see faces outward.
 
 Tried and dropped: leaving out the triangles of the largest roofs that nobody can see from outside. It is 7 to 14 per cent of a piece, at about 25 seconds a piece to find them.
 
@@ -31,7 +36,7 @@ Per cent below is my own mark, not a reader's.
 | 8 Watch: ground floor and terrace | 85 | not yet looked at with the real models of the held pieces | this one |
 | 8 Castle: common, yam beds, stair foot | 85 | held pieces only; the same look is owed | this one |
 | 8 Castle: the ward | 85 | the same look is owed | this one |
-| Cost, by docs/cost.md | 85 | all placements together 63.9 to 11.9 million triangles; 122 of 623 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
+| Cost, by docs/cost.md | 85 | all placements together 63.9 to 11.9 million triangles; 122 of 697 models still over 6,000 (286 before), the hip roofs furthest, at 23,000 to 102,000: real clay tiles, left because flatter ones showed from the street | this one |
 | 7 Second look at everything | 80 | the open rows above, and a reading beside Skyrim's own places | this one |
 | 5 Glass and candles of the great halls' lamps | 90 | the glass is a material of its own; the rooms' session writes the `kind` in its rows (pull request 8, 00:38) | 17c7f97 |
 | Furniture: beds, seats and work places outdoors | 90 | no beds outdoors; every seat and work place is reached and used in the check | this one |
