@@ -62,70 +62,6 @@
   ]
  },
  {
-  "role": "banner",
-  "owner": "Archwardens",
-  "of": "Banner of the Archwardens",
-  "at": [
-   197508.2,
-   168053.2,
-   1133.3
-  ],
-  "turn": 4.71239,
-  "size": [
-   1.0,
-   3.0
-  ],
-  "why": "the garrison's own banner at the gate of its fort"
- },
- {
-  "role": "banner",
-  "owner": "Archwardens",
-  "of": "Banner of the Archwardens",
-  "at": [
-   197508.2,
-   168571.2,
-   1133.3
-  ],
-  "turn": 4.71239,
-  "size": [
-   1.0,
-   3.0
-  ],
-  "why": "the garrison's own banner at the gate of its fort"
- },
- {
-  "role": "banner",
-  "owner": "Archwardens",
-  "of": "Banner of the Archwardens",
-  "at": [
-   194544.4,
-   168571.2,
-   1133.3
-  ],
-  "turn": 1.5708,
-  "size": [
-   1.0,
-   3.0
-  ],
-  "why": "the garrison's own banner at the gate of its fort"
- },
- {
-  "role": "banner",
-  "owner": "Archwardens",
-  "of": "Banner of the Archwardens",
-  "at": [
-   194544.4,
-   168053.2,
-   1133.3
-  ],
-  "turn": 1.5708,
-  "size": [
-   1.0,
-   3.0
-  ],
-  "why": "the garrison's own banner at the gate of its fort"
- },
- {
   "role": "sign",
   "trade": "smith",
   "door": "WestForge.0.door",
@@ -210,8 +146,8 @@
   "trade": "hunter",
   "door": "HideStore.0.door",
   "at": [
-   215941.3,
-   165977.56,
+   215829.3,
+   165984.56,
    449.4
   ],
   "turn": 0.0,
@@ -223,27 +159,11 @@
  },
  {
   "role": "banner",
-  "owner": "Archwardens",
-  "door": "MothCaptain.0.door",
-  "at": [
-   196295.8,
-   169107.12,
-   945.7
-  ],
-  "turn": 0.0,
-  "size": [
-   0.8,
-   1.5
-  ],
-  "why": "flat on the wall by the door it speaks for"
- },
- {
-  "role": "banner",
   "owner": "House Cardruhn",
   "door": "Cardruhn.0.door",
   "at": [
-   209591.13,
-   163585.79,
+   209399.05,
+   163701.04,
    394.1
   ],
   "turn": 0.54042,

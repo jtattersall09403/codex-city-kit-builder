@@ -2,7 +2,7 @@
 import math
 import numpy as np
 from shapely.geometry import Polygon, Point
-import skins, rig, plan, walls, wares
+import skins, rig, rigging, plan, walls, wares
 from skins import OPEN, TRIM, RELIEF, CLOTH, cell
 from lite.mesh import Mesh, Face, inset
 
@@ -135,7 +135,7 @@ def boat(L, B, D, rig):
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]
     if rig:
         m.poly('wood', [(L/2*.95, 0, D*.42)]+[(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(-L/2*.95, 0, D*.42)]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
-        import rigging; a, b, c = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]), np.array([-4.7, 0, 3.]); m.beam('wood', a-(b-a)*.04, b+(b-a)*.04, .13, .13, .9, ends=True); rigging.lateen(m, a-[0, 0, .10], b-[0, 0, .10], c)
+        a, b, c = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]), np.array([-4.7, 0, 3.]); m.beam('wood', a-(b-a)*.04, b+(b-a)*.04, .13, .13, .9, ends=True); rigging.lateen(m, a-[0, 0, .10], b-[0, 0, .10], c)
         for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
         for z in (6.75, 6.95, 7.15): m.lathe('bark', (.6, 0, z), [(.155, 0), (.18, .05), (.155, .1)], 7, .75)
         rigging.rope(m, c, (-5.9, .9, D+.1), .022, .15); z = D*.42          # the sheet; then a reed tilt aft, a thwart, and what she carries

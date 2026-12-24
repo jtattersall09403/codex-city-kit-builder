@@ -63,3 +63,9 @@ def build(rows):
                         p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], cell(G, sq), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
         if r.random() < .55: w = q.buffer(1.5).exterior; p = w.interpolate(r.uniform(0, w.length)); trees.append((['PalmTall', 'PalmMid', 'PalmMid', 'TreeWide', 'Shrub'][int(r.integers(5))], (p.x, p.y, z+.2), float(r.uniform(0, 6)), float(r.uniform(.8, 1.15))))
     return {f'Paddy_{a+20}_{b+20}': m for (a, b), m in M.items()}, trees
+
+
+def beside(z, inside, step=.3):
+    """Ground posts just inside a wall stand no more than `step` over the lowest post next to them outside: one triangle spans the wall, and a high post behind it draws a spike up its face."""
+    from scipy.ndimage import minimum_filter
+    low = minimum_filter(np.where(inside, 999., z), 3, mode='nearest'); return np.where(inside & (low < 900), np.minimum(z, low+step), z)

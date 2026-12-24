@@ -189,10 +189,10 @@
    "user": "the stall's own seller",
    "why": "somewhere to sit and wait",
    "pose": [
-    -1.022,
-    8.929,
+    14.739,
+    -6.964,
     0.0,
-    1.8454
+    3.5682
    ],
    "form": "King of the Murkmire.esp:08EACA"
   },
@@ -206,10 +206,10 @@
    "user": "the stall's own seller",
    "why": "somewhere to sit and wait",
    "pose": [
-    14.739,
-    -6.964,
+    -1.051,
+    9.024,
     0.0,
-    3.5682
+    1.8454
    ],
    "form": "King of the Murkmire.esp:08EACA"
   },
@@ -259,10 +259,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    -2.903,
-    -10.058,
-    0.0,
-    3.0172
+    -12.727,
+    7.619,
+    0.12,
+    0.2746
    ],
    "form": "ware:OakBarrelStore"
   },

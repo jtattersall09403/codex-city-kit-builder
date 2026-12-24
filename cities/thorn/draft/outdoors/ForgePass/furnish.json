@@ -1,6 +1,6 @@
 {
- "room": "FortToll",
- "about": "goods held at the toll",
+ "room": "ForgePass",
+ "about": "fuel put down where the forge takes it in",
  "table": "4458346f72b7",
  "things": [
   {
@@ -10,7 +10,7 @@
     "on": "crates-1"
    },
    "goods": "stores",
-   "owner": "Fort Thornmoth",
+   "owner": "the smith",
    "amount": "some",
    "why": "left on the crate while the rest is carried"
   }
@@ -19,7 +19,7 @@
   {
    "id": "open",
    "at": "zone:A",
-   "why": "where a cart stops"
+   "why": "narrow: deliveries pass here"
   }
  ],
  "narrow": []

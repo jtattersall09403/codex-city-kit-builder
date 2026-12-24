@@ -1,72 +1,72 @@
 {
- "shell": "FortToll",
- "title": "FortToll",
+ "shell": "ForgePass",
+ "title": "ForgePass",
  "outdoors": true,
  "world": [
-  197948.5,
-  168189.7,
-  720.3
+  203936.3,
+  164427.2,
+  221.2
  ],
  "turn": 0,
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
- "operator": "Fort Thornmoth",
+ "operator": "the smith",
  "arrival": [
-  -5.495,
-  1.489,
-  0.0,
+  -3.371,
+  4.652,
+  -0.16,
   0.0
  ],
  "doors": [
   {
-   "slot": "FortYard",
+   "slot": "NineCourt",
    "kind": "way in",
    "position": [
-    -6.46,
-    1.75,
-    0.0,
+    -3.958,
+    5.462,
+    -0.16,
     0.0
    ],
    "arrival": [
-    -5.495,
-    1.489,
-    0.0,
+    -3.371,
+    4.652,
+    -0.16,
     0.0
    ]
   },
   {
-   "slot": "TollRoad",
+   "slot": "SmithYard",
    "kind": "way in",
    "position": [
-    6.54,
-    -6.25,
-    0.0,
+    -1.584,
+    -3.497,
+    -0.435,
     0.0
    ],
    "arrival": [
-    5.817,
-    -5.559,
-    0.0,
+    -1.171,
+    -2.586,
+    -0.435,
+    0.0
+   ]
+  },
+  {
+   "slot": "BarrackWalk",
+   "kind": "way in",
+   "position": [
+    -17.47,
+    6.782,
+    0.072,
+    0.0
+   ],
+   "arrival": [
+    -16.538,
+    6.42,
+    0.072,
     0.0
    ]
   }
  ],
- "checks": {
-  "guard": [
-   0.34,
-   4.15,
-   -0.25
-  ],
-  "cart": [
-   2.14,
-   -2.85,
-   -0.45
-  ],
-  "gate": [
-   -5.26,
-   -2.15,
-   -0.05
-  ]
- },
+ "checks": {},
  "views": {},
  "lights": [],
  "reserves": [
@@ -74,10 +74,10 @@
    "role": "top",
    "id": "crates-1",
    "position": [
-    -0.936,
-    -4.681,
-    0.326,
-    1.2876
+    0.924,
+    1.919,
+    0.246,
+    2.8818
    ],
    "extent": [
     0.7,
@@ -91,16 +91,16 @@
   {
    "zone": "A",
    "lo": [
-    -6.46,
-    -8.25,
+    -3.82,
+    -3.5,
     0.0
    ],
    "hi": [
-    8.54,
-    7.75,
+    3.82,
+    3.5,
     4.0
    ],
-   "floor": 169.5,
+   "floor": 30.8,
    "headroom": 4.0
   }
  ],

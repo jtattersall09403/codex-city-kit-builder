@@ -66,8 +66,8 @@ def land():
         q = np.where(out, z, 99.); n = np.full_like(z, 99.); n[1:] = np.minimum(n[1:], q[:-1]); n[:-1] = np.minimum(n[:-1], q[1:]); n[:, 1:] = np.minimum(n[:, 1:], q[:, :-1]); n[:, :-1] = np.minimum(n[:, :-1], q[:, 1:]); q = np.where(move, np.minimum(z, n+step), z)
         if (q == z).all(): break
         z = q
-    from scipy.ndimage import minimum_filter          # the hill behind the curtain never leans out through its face: a post of the grid next to one outside stands no higher than the ground out there
-    here = sh.contains_xy(main, X, Y); low = minimum_filter(np.where(here, 999., z), 3, mode='nearest'); z = np.where(here & (low < 900), np.minimum(z, low+.3), z)
+    # The hill behind the curtain never leans out through its face: a post of the grid next to one outside stands no higher than the ground out there
+    z = paddies.beside(z, sh.contains_xy(main, X, Y))
     global _rice; _rice, z = paddies.cells(X, Y, z)
     for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
         q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)

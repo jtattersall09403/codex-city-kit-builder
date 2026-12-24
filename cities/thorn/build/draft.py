@@ -183,7 +183,7 @@ def run(models=False):
     n = dict(anchor=ANCHOR.tolist(), units_per_metre=U, bases=len(bases), placements=len(refs), plants=len(p.plants), climbers=len(p.climbers), doors=len(doors), lamps=len(lamps), lights=lit, spaces=len(sp), spots=len(sp_), pitches=sum(len(s['pitches']) for s in sp), occluders=len(occ), far_models=len(lod), far_share=round(b/a, 3), ground_strokes=len(paint()), land=g, collision=dict(boxes=sum(len(p.pieces[k[len(PRE):]].boxes) for k in bases if k != PRE+'Hist'), hulls=sum(len(p.pieces[k[len(PRE):]].hulls) for k in bases if k != PRE+'Hist')))
     save('counts.json', n); print(json.dumps(n)); print(round(time.time()-t, 1), 's')
     if models:
-        import files; files.write(p, lod, bases)
+        import files, shutil; files.write(p, lod, bases); shutil.copy(files.WORK/'cost.json', OUT/'cost.json')
     return p, lod
 
 

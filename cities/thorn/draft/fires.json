@@ -1415,108 +1415,6 @@
   "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
  },
  {
-  "id": "thorn-8a4526ae2713f3",
-  "kind": "lantern",
-  "at": [
-   195164.89,
-   169113.74,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothBarracks.0",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-5cd805a5980504",
-  "kind": "lantern",
-  "at": [
-   195698.95,
-   169113.74,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothBarracks.1",
-  "light": true
- },
- {
-  "id": "thorn-86bc0b7904db44",
-  "kind": "lantern",
-  "at": [
-   196470.2,
-   169113.74,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothCaptain.0",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-068e14a3d8f352",
-  "kind": "lantern",
-  "at": [
-   196899.26,
-   169113.74,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothCaptain.1",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-4a000be077fdc7",
-  "kind": "lantern",
-  "at": [
-   196301.34,
-   167510.67,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothArms.0",
-  "light": true
- },
- {
-  "id": "thorn-e04b5fffa45c5a",
-  "kind": "lantern",
-  "at": [
-   196730.4,
-   167510.67,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothArms.1",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-cfc81c53a63cbf",
-  "kind": "lantern",
-  "at": [
-   194995.65,
-   167510.67,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothBond.0",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-63129abfcb7258",
-  "kind": "lantern",
-  "at": [
-   195529.71,
-   167510.67,
-   875.7
-  ],
-  "fixture": "built in",
-  "belongs": "MothBond.1",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
   "id": "thorn-57443451b4bae9",
   "kind": "lantern",
   "at": [
@@ -1987,60 +1885,6 @@
   "light": true
  },
  {
-  "id": "thorn-5dc81946ac7105",
-  "kind": "brazier",
-  "at": [
-   197580.3,
-   168102.2,
-   809.2
-  ],
-  "width": 0.85,
-  "fixture": "ARGThoFireBowl",
-  "belongs": "street",
-  "light": true
- },
- {
-  "id": "thorn-c1a8af81490511",
-  "kind": "brazier",
-  "at": [
-   197580.3,
-   168522.2,
-   809.2
-  ],
-  "width": 0.85,
-  "fixture": "ARGThoFireBowl",
-  "belongs": "street",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-d5642a21439855",
-  "kind": "brazier",
-  "at": [
-   194472.3,
-   168522.2,
-   809.2
-  ],
-  "width": 0.85,
-  "fixture": "ARGThoFireBowl",
-  "belongs": "street",
-  "light": false,
-  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-8a83d722e4212f",
-  "kind": "brazier",
-  "at": [
-   194472.3,
-   168102.2,
-   809.2
-  ],
-  "width": 0.85,
-  "fixture": "ARGThoFireBowl",
-  "belongs": "street",
-  "light": true
- },
- {
   "id": "thorn-66b9f73333935e",
   "kind": "lantern",
   "at": [
@@ -2090,18 +1934,6 @@
   "belongs": "Arrival",
   "light": false,
   "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
- },
- {
-  "id": "thorn-3b93afd008bf14",
-  "kind": "lantern",
-  "at": [
-   199624.3,
-   169068.2,
-   228.32
-  ],
-  "fixture": "ARGThoLampPost",
-  "belongs": "FortThornmoth",
-  "light": true
  },
  {
   "id": "thorn-abbf5eeaf25adc",

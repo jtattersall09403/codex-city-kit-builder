@@ -31,6 +31,11 @@ class Unmet(unittest.TestCase):
             T = np.concatenate([q[0] for q in p['Fort'].parts['ashlar']]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
             side = T.mean(1)[:, 2] > .1; self.assertTrue(((N*(T.mean(1)-[0, 0, 5])).sum(1) > 0)[side].all())          # its underside no walker sees
 
+    def test_a_wall_met_only_from_behind_is_doubled_never_turned(self):
+        """Thorn's palace tower stood torn: its front showed only from far off, its back through a passage, and the mending turned it over."""
+        x = np.array([[0, -5, 0], [0, 5, 0], [0, 5, 9], [0, -5, 9]], float); T = np.array([x[[0, 1, 2]], x[[0, 2, 3]]]); p = {'Wall': Piece(T)}; faces.mend(p, [('Wall', np.zeros(3), 0., 1., None)], np.array([[-8., 0, 2], [-8., 1, 2], [-6., -1, 2]])); W = np.concatenate([q[0] for q in p['Wall'].parts['ashlar']]); N = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0])[:, 0]
+        self.assertEqual(((N > 0).sum(), (N < 0).sum()), (2, 2))
+
     def test_an_eye_set_inside_the_masonry_takes_no_outside_away(self):
         p = {'Fort': Piece(box())}; faces.repair(p, [('Fort', np.zeros(3), 0., 1.)], np.array([[500., 0, 2]]*3+[[0., 0, 5]]), rays=200, rounds=1)
         T = np.concatenate([q[0] for q in p['Fort'].parts['ashlar']]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])

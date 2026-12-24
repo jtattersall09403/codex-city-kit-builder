@@ -36,7 +36,7 @@ def lateen(m, a, b, c, belly=.95, wide=.46):
 
 def craft_ring(m, c, d, r, w, n=6, k='rope', col=1.):
     """A lashing round a spar at c, along d."""
-    d = np.asarray(d, float); d = d/np.linalg.norm(d); s = np.cross(d, [0, 1., 0]); s /= np.linalg.norm(s); t = np.cross(s, d); A = np.linspace(0, math.tau, n+1); G = np.array([[c+d*x+(r+e)*(math.cos(a)*s+math.sin(a)*t) for a in A] for x, e in ((-w, -.012), (0, .014), (w, -.012))]); m.grid('wares', G, wares.band(k, A[None]*r, np.array([.1, .5, .9])[:, None]), .95*col, True, False)
+    d = np.asarray(d, float); d = d/np.linalg.norm(d); s = np.cross(d, [0, 1., 0]); s /= np.linalg.norm(s); t = np.cross(s, d); A = np.linspace(0, math.tau, n+1); G = np.array([[c+d*x+(r+e)*(math.cos(a)*s+math.sin(a)*t) for a in A] for x, e in ((-w, -.45*r), (-w*.8, .004), (w*.8, .004), (w, -.45*r))]); m.grid('wares', G, wares.band(k, A[None]*r, np.array([.1, .2, .8, .9])[:, None]), .95*col, True, True)
 
 
 def furled(m, A, B, r=.20, bays=7, seed=0):

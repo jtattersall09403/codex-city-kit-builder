@@ -256,10 +256,10 @@
    "role": "stand",
    "id": "bench-1-spot",
    "position": [
-    -3.298,
-    2.72,
+    -7.031,
+    -3.379,
     -0.0,
-    3.117
+    0.0
    ],
    "extent": [
     2.32,
@@ -272,10 +272,10 @@
    "role": "stand",
    "id": "bench-2-spot",
    "position": [
-    -7.048,
-    -3.38,
+    -0.794,
+    2.919,
     -0.0,
-    0.0
+    3.4073
    ],
    "extent": [
     2.32,
@@ -285,13 +285,29 @@
    "built": false
   },
   {
+   "role": "stand",
+   "id": "small-table-1-spot",
+   "position": [
+    -3.442,
+    2.64,
+    -0.0,
+    3.117
+   ],
+   "extent": [
+    0.97,
+    1.07,
+    1.1
+   ],
+   "built": false
+  },
+  {
    "role": "top",
    "id": "rugs-1",
    "position": [
-    -16.785,
-    0.899,
-    0.02,
-    4.6538
+    -17.171,
+    -0.141,
+    0.019,
+    4.7163
    ],
    "extent": [
     1.5,
@@ -304,10 +320,10 @@
    "role": "top",
    "id": "rugs-2",
    "position": [
-    2.736,
-    -2.559,
+    -2.129,
+    -2.457,
     0.02,
-    0.7936
+    5.5443
    ],
    "extent": [
     1.5,
@@ -355,6 +371,12 @@
    "at": "stall-3-goods",
    "side": "back",
    "does": "sells"
+  },
+  {
+   "who": "the Vicecanons",
+   "at": "small-table-1-stool",
+   "side": "front",
+   "does": "writes"
   }
  ]
 }

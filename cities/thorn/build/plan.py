@@ -272,7 +272,7 @@ def world(e, t):
 def publish(path=SITE/'buildings.json'):
     import uses
     rows = []
-    for b in buildings().values():
+    for b in city().values():
         lots = []
         for l in b['lots']:
             ds = []

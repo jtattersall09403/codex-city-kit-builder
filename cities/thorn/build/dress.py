@@ -206,6 +206,12 @@ def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
     return best
 
 
+def parted(items, most=5600):
+    """Goods that stand together, cut into halves by where they stand until no part is over the limit for one model."""
+    if sum(q[0].count for q in items) <= most or len(items) < 2: return [items]
+    at = np.array([q[1][:2] for q in items], float); items = [items[i] for i in np.argsort(at[:, int(np.ptp(at, 0).argmax())], kind='stable')]; run = np.cumsum([q[0].count for q in items]); k = int(np.clip(np.searchsorted(run, run[-1]/2)+1, 1, len(items)-1)); return parted(items[:k], most)+parted(items[k:], most)
+
+
 def place(p, height, only=None):
     p.lamps = [(r[0], r[1], r[4], r[3]) for r in p.refs if 'Lamp' in r[0] or r[0] == 'FireBowl']; t0 = time.time(); g = Ground(p, height); d = district(); world = lambda q: list(map(float, q)); area = {}; out = []; count = Counter(); short = Counter(); lvl = lambda x, y: float(plan.street_level(x, y))
     for q in uses.grounds(world, height): area[q['id']] = (Polygon([v[:2] for v in q['outline']]).buffer(0), q['ground']/70)
@@ -223,7 +229,7 @@ def place(p, height, only=None):
     import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.city()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
     g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.city()) for w in s.get('ways', [])]); sh.prepare(g.swing)
     meshes = {}; hung_ = 0; pegs = []; trod = Counter()
-    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
+    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, []).append((m, at, yaw))
     for k, row in BOOK['spaces'].items():
         if k not in area or (only and k not in only): continue
         r = rnd('dress', k); poly, flat = area[k]; poly = poly if poly.geom_type == 'Polygon' else max(sh.get_parts(poly), key=lambda q: q.area); stalls = [x for x in p.refs if x[0].startswith('Stall') and poly.buffer(1.).contains(Point(x[1][:2]))]; trades = row.get('stalls') or ['general']
@@ -261,11 +267,14 @@ def place(p, height, only=None):
     print('on treads', dict(trod))
     for x in [x for x in p.refs if x[0] == 'PlantPot']: p.refs.remove(x); lay('', Mesh().add(p.pieces['PlantPot'], (0, 0, 0), 0., x[3]), x[1], x[2])          # the pots lie in the patch of goods round them
     print('hung on walls', hung_)
-    for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
+    size = {c: sum(q[0].count for q in v) for c, v in meshes.items()}
+    for c in sorted(meshes, key=size.get):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
         near = [q for q in meshes if q != c and max(abs(q[0]-c[0]), abs(q[1]-c[1])) == 1]
-        if meshes[c].count < 1600 and near: meshes[min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), meshes[q].count))].add(meshes.pop(c))
-    for c, m in meshes.items(): p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
-    p.dressing = out; print('dressed', len(out), 'sets', sum(m.count for m in meshes.values()), 'triangles in', len(meshes), 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
+        if size[c] < 1600 and near: n = min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), size[q])); meshes[n] += meshes.pop(c); size[n] += size[c]
+    made = 0
+    for c, v in meshes.items():
+        for i, part in enumerate(parted(v)): m = Mesh(); [m.add(*q) for q in part]; made += 1; p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm')+(chr(96+i) if i else ''), m, 'dressing')
+    p.dressing = out; print('dressed', len(out), 'sets', sum(q[0].count for v in meshes.values() for q in v), 'triangles in', made, 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
 
 
 if __name__ == '__main__':
