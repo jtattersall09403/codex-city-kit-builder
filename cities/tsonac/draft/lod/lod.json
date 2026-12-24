@@ -2,7 +2,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoTreeMindersHall.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoTreeMindersHall_lod_0.nif",
-"triangles": 1282
+"triangles": 1366
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoListeningRoom.nif",
@@ -17,12 +17,12 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoCarversHomes.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoCarversHomes_lod_0.nif",
-"triangles": 1158
+"triangles": 1200
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoMarketHomes.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoMarketHomes_lod_0.nif",
-"triangles": 1228
+"triangles": 1286
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoElderWest.nif",
@@ -32,7 +32,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoElderEast.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoElderEast_lod_0.nif",
-"triangles": 968
+"triangles": 876
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoHighWatch.nif",
@@ -52,7 +52,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoQuarryHouse.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoQuarryHouse_lod_0.nif",
-"triangles": 937
+"triangles": 979
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoMasonEast.nif",
@@ -77,22 +77,22 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoHuntersHouse.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoHuntersHouse_lod_0.nif",
-"triangles": 1101
+"triangles": 1059
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoCartStore.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoCartStore_lod_0.nif",
-"triangles": 610
+"triangles": 602
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoSmokeHouse.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoSmokeHouse_lod_0.nif",
-"triangles": 704
+"triangles": 738
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoWheelwright.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoWheelwright_lod_0.nif",
-"triangles": 660
+"triangles": 702
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoRaftStore.nif",
@@ -132,7 +132,7 @@
 {
 "model": "Argonia\\Tsonac\\ARGTsoApothecaryStores.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoApothecaryStores_lod_0.nif",
-"triangles": 828
+"triangles": 878
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoSapSeller.nif",
@@ -330,6 +330,11 @@
 "triangles": 663
 },
 {
+"model": "Argonia\\Tsonac\\ARGTsoGround23.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround23_lod_0.nif",
+"triangles": 24
+},
+{
 "model": "Argonia\\Tsonac\\ARGTsoGround24.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround24_lod_0.nif",
 "triangles": 344
@@ -340,14 +345,14 @@
 "triangles": 244
 },
 {
-"model": "Argonia\\Tsonac\\ARGTsoGround34.nif",
-"lod": "Argonia\\Tsonac\\ARGTsoGround34_lod_0.nif",
-"triangles": 26
-},
-{
 "model": "Argonia\\Tsonac\\ARGTsoGround33.nif",
 "lod": "Argonia\\Tsonac\\ARGTsoGround33_lod_0.nif",
 "triangles": 87
+},
+{
+"model": "Argonia\\Tsonac\\ARGTsoGround34.nif",
+"lod": "Argonia\\Tsonac\\ARGTsoGround34_lod_0.nif",
+"triangles": 26
 },
 {
 "model": "Argonia\\Tsonac\\ARGTsoGround43.nif",

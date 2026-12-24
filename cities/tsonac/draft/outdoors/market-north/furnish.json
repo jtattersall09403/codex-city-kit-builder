@@ -1,5 +1,5 @@
 {
- "from": "a3df561e0955d06d45b70015e5c0a091",
+ "from": "80f1e3d12fea61b996f91c9de95abeeb",
  "space": "market-north",
  "faults": 0,
  "in_refs": [
@@ -190,9 +190,9 @@
    "owner": "the fruit seller",
    "why": "the soft fruit",
    "pose": [
-    -4.513,
-    2.546,
-    1.536,
+    -4.5,
+    2.591,
+    1.511,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -211,9 +211,9 @@
    "owner": "the fruit seller",
    "why": "sold by the bunch",
    "pose": [
-    -3.456,
-    2.485,
-    1.264,
+    -3.443,
+    2.49,
+    1.228,
     0.0
    ],
    "form": "Skyrim.esm:034D2D"

@@ -626,7 +626,7 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
         tint, bow = m.r.uniform(.8, 1.15), m.r.uniform(.06, .12) * min(1, cw / .7)
         rows = [(0, 0, 0), (1, 0, 1)] if m.lod else [(-.05, .17, .0), (.0, 0, .12), (.45, -.03, .50), (1., .05, 1.)]
         for (za, ya, va), (zb, yb, vb) in zip(rows, rows[1:]):
-            va, vb = va * reach * (.82 if c % 4 == 1 else 1), vb * reach * (.82 if c % 4 == 1 else 1)       # a bush grows at the foot of that strip
+            va, vb = va * reach * (1, .82, .90, .90)[c % 4], vb * reach * (1, .82, .90, .90)[c % 4]       # other growth is drawn at the foot of those strips
             za, zb = za if za > 0 else za / max(cl, .3) * .5, zb if zb > 0 else zb / max(cl, .3) * .5
             g = np.array([(1, 1, 1.)] * 4) * tint
             um = (u0 + u1) / 2
@@ -646,22 +646,40 @@ def vines(m, E, x, z, w, L, k=0, y=-.40):
                 m.poly('vine', [B_ - d * cw / 2, B_ + d * cw / 2, A_ + d * cw / 2, A_ - d * cw / 2], [(u0, v1 * zb), (u1, v1 * zb), (u1, v1 * za), (u0, v1 * za)], nq, np.array([(sh,) * 3] * 4))
 
 
+def litter(m, E, x0, x1, z, y=.12, often=.5):
+    """Fallen leaves lying along the foot of a wall."""
+    if m.lod:
+        return
+    from random import Random
+    r = Random(int(abs(E.a[0] * 1000 + E.a[1] * 77 + x0 * 13)))          # its own dice, so nothing else moves for a few leaves
+    n = int((x1 - x0) / 1.9)
+    for i in range(n):
+        if r.random() > often:
+            continue
+        w, d = r.uniform(1.1, 1.8), r.uniform(.45, .75)
+        x = min(max(x0 + (x1 - x0) * (i + r.uniform(.3, .7)) / n, x0 + w / 2), x1 - w / 2); c = r.choice((2, 3))
+        u0, u1 = c / 4 + .004, c / 4 + .246
+        if r.random() < .5:
+            u0, u1 = u1, u0
+        m.poly('vine', [E.at(x - w / 2, y, z + .022), E.at(x + w / 2, y, z + .022), E.at(x + w / 2, y + d, z + .012), E.at(x - w / 2, y + d, z + .012)], [(u0, .910), (u1, .910), (u1, .996), (u0, .996)], (0, 0, 1.), r.uniform(.75, 1.15))
+
+
 def awning(m, E, x0, x1, z, out=1.6, drop=.55, green=False, posts=True):
     """A striped sheet from a wall to a front rail. It hangs slack between its ties, and its front falls over the rail in worn scallops."""
     from worn import sheet, tube
     L, r = x1 - x0, m.r
     bays = max(1, round(L / 1.25))
-    nu, nv = (bays, 2) if m.lod else (bays * 6, 5)
+    nu, nv = (bays, 2) if m.lod else (bays * 7, 6)
     v0 = 1 / 3 if green else 0.
     seams = [r.uniform(.75, 1.2) for _ in range(bays)]
-    fall = [r.uniform(-.02, .02) for _ in range(nu + 1)]
+    fall = [r.uniform(-.02, .02) for _ in range(bays * 6 + 1)]; fall += [.6 * v for v in fall[:nu]]
     G, V_ = [], []
     for j in range(nv + 1):
         t = j / nv
         row = []
         for i in range(nu + 1):
             u = i / nu * bays; b = min(int(u), bays - 1); q = u - b
-            slack = 0 if m.lod else (.15 * sin(pi * t) + .028 * t) * seams[b] * sin(pi * q) ** 1.3 + .02 * sin(pi * t) * sin(3 * u + 5 * t)
+            slack = 0 if m.lod else (.21 * sin(pi * t ** .8) + .04 * t) * seams[b] * sin(pi * q) ** 1.2 + .03 * sin(pi * t) * sin(3 * u + 5 * t) + .022 * abs(sin(pi * q * 3 + 2.5 * t)) * (1 - sin(pi * q)) 
             pull = 0 if m.lod or j < nv else .035 * sin(pi * q)
             row.append(E.at(x0 + L * i / nu, -out * t + pull, z - drop * t - slack - (.05 * sin(pi * t) if not m.lod else 0)))
         G.append(row); V_.append(.44 * t)

@@ -22,6 +22,8 @@ from sleeper_maps import TRIM, CARVE
 import ts_plan as T
 from ts_plan import U, S, RISE, Raster
 R_ = T.RASTER
+from scipy.ndimage import distance_transform_edt as edt_     # noqa: E402
+GRIME = edt_((R_.kind == R_.STREET) | (R_.kind == R_.STAIR)) * T.STEP * T.U
 
 
 def under_():
@@ -733,6 +735,8 @@ def borders(city, m, r, z, bed=False):
         E = edge(r, s)
         for x0, x1, k, h, who in feet(E, z):
             if x1 - x0 < .1 or (k == R_.HOUSE and (h > z - .2)):
+                if x1 - x0 > 1.9 and not bed:
+                    K.litter(m, E, x0, x1, z)
                 continue
             if k == 0 and any(hypot(*(E.at((x0 + x1) / 2)[:2] - np.array(g['at']) * U)) < 5.5 for g in T.GATES.values()) and abs(E.d[0]) > .9:
                 continue
@@ -786,11 +790,15 @@ def streets(city):
 
             def tone(x, y, z, a=own % 7):
                 v = 1. + .15 * sin(x * .37 + a) * sin(y * .29 + a * 2) + .09 * sin(x * .83 + y * .61 + a)
-                return (v, v, v * .99)
+                i, j = (y / U - T.Y0) / T.STEP - .5, (x / U - T.X0) / T.STEP - .5
+                far = GRIME[min(max(round(i), 0), GRIME.shape[0] - 1), min(max(round(j), 0), GRIME.shape[1] - 1)]      # metres from the nearest wall or bed
+                d, w = min(1., far / 1.3), min(1., max(0., (far - 1.2) / 1.8))
+                v *= (.66 + .34 * d) * (1 + .10 * w)                      # soil and moss gather where nobody treads; the middle is walked pale
+                return (v * (.97 + .05 * d), v, v * (.86 + .13 * d))
             g = box(*r)
             if name == 'Quay':
                 g = g.difference(Point(*T.RING[:2]).buffer(T.RING[2] - .3, quad_segs=6))
-            m.floor('flags', g, q[4], 4., grid=0 if city.lod else 3 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
+            m.floor('flags', g, q[4], 4., grid=0 if city.lod else .8 * U, rgb=tone, rot=(own % 12) * pi / 6 + .2)      # each street is laid its own way
             for t in constrained_delaunay_triangles(g).geoms:
                 m.slabs.append(np.column_stack((np.array(orient(t).exterior.coords)[:3, :2], np.full(3, q[4])))[None])
             borders(city, m, r, q[4])

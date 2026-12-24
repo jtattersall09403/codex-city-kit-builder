@@ -598,6 +598,16 @@ def vine(out, n=2048):
         if y + 1.6 * q * np.sin(a) < N * .836 or not w + 4 * s + 1.6 * q < x < 2 * w - 4 * s - 1.6 * q:
             continue
         leaf(x, y, q, a, green(z, r), z)
+    # and at the foot of the other two, what falls: loose leaves lying flat, thick along the wall and thin away from it
+    for c in (2, 3):
+        for z in np.sort(r.random(150)):
+            f, d = r.uniform(-1, 1), r.random() ** 1.9
+            q, a = s * r.uniform(6, 13), r.uniform(0, 2 * np.pi)
+            x, y = w * (c + .5 + .44 * f), N * (.911 + .078 * d)
+            if abs(f) > 1 - .5 * d * r.random() or not N * .908 + q * 1.6 < y < N - 1.6 * q or not c * w + 1.8 * q < x < (c + 1) * w - 1.8 * q:
+                continue
+            g = np.array(((92, 72, 40), (74, 56, 34), (104, 88, 42), (62, 70, 34))[r.integers(4)]) * r.uniform(.7, 1.15)
+            leaf(x, y, q, a, tuple(int(v) for v in g), z)
     col, mask, hgt = [i.resize((n, n), Image.LANCZOS) for i in (col, mask, hgt)]
     A = np.asarray(mask)
     rgb = np.asarray(col, 'f4')

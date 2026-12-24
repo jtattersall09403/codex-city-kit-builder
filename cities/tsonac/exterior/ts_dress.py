@@ -48,7 +48,8 @@ class City:
         self.spaces = {q['id']: q for q in (spaces or json.loads((DRAFT / 'spaces.json').read_text()))['spaces']}
         self.points = points or json.loads((DRAFT / 'points.json').read_text())
         ms = [m for k, m in c.mesh.items() if k[:4] != 'Leaf']
-        self.tri = np.concatenate([a[..., :3] for m in ms for a in m.arrays().values()])
+        flat = lambda k, a: a[np.ptp(a[..., 2], axis=1) > .02] if k == 'vine' else a          # leaves fallen on the paving are walked and stood on
+        self.tri = np.concatenate([flat(k, a)[..., :3] for m in ms for k, a in m.arrays().items()])
         self.lo, self.hi = self.tri.min(1), self.tri.max(1)
         self.boxes = [b for m in ms for b in m.boxes]
         self.at = np.array([b[0] for b in self.boxes]); self.reach = np.array([np.linalg.norm(b[1]) / 2 for b in self.boxes])

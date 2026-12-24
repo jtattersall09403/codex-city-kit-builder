@@ -1,5 +1,5 @@
 {
- "from": "a3df561e0955d06da5bddb30f9d6bc4b",
+ "from": "80f1e3d12fea61b9e269bc0937bd2dd2",
  "space": "market",
  "faults": 0,
  "in_refs": [
@@ -529,9 +529,9 @@
    "owner": "the cloth seller",
    "why": "a pattern to show what can be ordered",
    "pose": [
-    9.401,
-    -5.346,
-    1.611,
+    9.406,
+    -5.352,
+    1.565,
     0.0
    ],
    "form": "King of the Murkmire.esp:0C1E68"
@@ -550,9 +550,9 @@
    "owner": "the cook",
    "why": "the cook's herbs",
    "pose": [
-    9.23,
-    3.265,
-    1.507,
+    9.255,
+    3.223,
+    1.477,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
@@ -592,9 +592,9 @@
    "owner": "the basket weaver",
    "why": "sold with its rope",
    "pose": [
-    -6.831,
-    -8.246,
-    1.635,
+    -6.845,
+    -8.248,
+    1.61,
     0.0
    ],
    "form": "ware:HungBasket"
@@ -613,9 +613,9 @@
    "owner": "the basket weaver",
    "why": "sold with its rope",
    "pose": [
-    -5.828,
-    -8.286,
-    1.571,
+    -5.832,
+    -8.335,
+    1.544,
     0.0
    ],
    "form": "ware:HungBasket"
