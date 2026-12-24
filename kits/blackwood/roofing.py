@@ -156,7 +156,7 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
     v=span(bore)
     # Use the established rolled starter at an exposed ridge end.
     pan=not closed and tail_radius is None and divisions is None
-    if game and pan and SLENDER and not f.lod:
+    if game and pan and (SLENDER or getattr(f,'lean',False)) and not f.lod:
         # Above the first course the 16 mm of clay at a mouth is less than a pixel from any place a person can
         # stand. The barrel keeps its crown and its step over the course below. Its mouth is closed by one dark face.
         # Five faces round the crown: at 36 degrees apart they still shade as one curve; four do not.
@@ -295,7 +295,8 @@ def tile_sheet(f,corners,at,foot=None):
 def eave_cover(f,x,a,b,base,r,mat):
     """A cover of the first course: a thick mouth, the bore dark. Its head sinks under the sheet."""
     high=f.org[2]>9 or f.plain_above is not None
-    n=4 if high else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
+    # The roofs of houses are never under five metres up.
+    n=4 if high or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 6;rng=f.r;phase=(rng.random(),rng.random());thick=.017;lean=rng.uniform(-.006,.006);t=[pi*j/n for j in range(n+1)]
     arc=lambda r,y,z:[(x+r*cos(q),y+lean*cos(q),z+r*sin(q)) for q in t]
     out,bore,head=arc(r,a,base),arc(r-thick,a+.002,base),arc(r*.86,b,base-.034);u=[r*q for q in t]
     for j in range(n):
@@ -393,7 +394,7 @@ def _crest(f,length,distant='clay'):
         if lean:
             # A run of ridge tiles, each stepping over the next: five faces round, a real lip, no bore but at the two ends.
             a=length*i/n-.033+f.r.uniform(-.006,.006);b=(i+1)*length/n+.02;r=f.r.uniform(.181,.188);m='smoked' if f.r.random()<.21 else 'fired';s=(f.r.random(),f.r.random());run=pi*r/5
-            k=3 if f.org[2]>9 else 5;run=pi*r/k
+            k=3 if f.org[2]>9 or f.key.startswith(('Pan','Belvedere','Hip','Pitch','Gable')) else 5;run=pi*r/k
             row=lambda r,y,z=0:[(-r,y,-.173+z)]+[(r*cos(pi-j*pi/k),y,-.049+z+r*sin(j*pi/k)) for j in range(k+1)]+[(r,y,-.173+z)]
             p,q,e=row(r,a),row(r-.029,b),row(r-.03,a);u=[-k/2*run-.124]+[(j-k/2)*run for j in range(k+1)]+[k/2*run+.124]
             from polish import rolled_normals

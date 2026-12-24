@@ -88,15 +88,12 @@ def lantern(f,wall,eye):
         fold(f,'iron',[(.143,.177),(.207,.218),(.291,.068),(.344,.051)])
         fold(f,'bronze',[(-.302,.022),(-.29,.031),(-.27,.026),(-.26,.049),(-.25,.042),(-.24,.071),(-.211,.059)],6)
     elif f.lean:
-        # The hood, the cup, the drip and the pan below: every shape that shows against the light, none of the pins and seams.
+        # The hood, the cup, the drip and the pan below: every shape that shows against the light, none of the pins, seams and small stays.
         fold(f,'iron',[(-.219,.138),(-.202,.158),(-.182,.165),(-.147,.149)])
         fold(f,'iron',[(.143,.176),(.206,.218),(.248,.123),(.3,.06),(.343,.045)])
         fold(f,'bronze',[(-.302,.019),(-.29,.032),(-.263,.03),(-.256,.049),(-.24,.073),(-.215,.072)],8)
         fold(f,'bronze',[(.329,.05),(.336,.076),(.345,.043)],8)
         f.loft('bronze',[[(x*r,y*r,z) for x,y in ((cos(tau*j/6),sin(tau*j/6)) for j in range(6))] for z,r in ((.139,.163),(.184,.216))],cap=False)
-        for i in range(6):
-            with f.at(a=(i+.5)*tau/6):
-                for side in (-1,1):bar(f,'iron',(.118,0,-.154),(.121,side*.067,-.096),.01,n=4)
     else:
         fold(f,'iron',[(-.219,.138),(-.214,.154),(-.202,.154),(-.19,.165),(-.179,.165),(-.173,.153),(-.147,.149)])
         fold(f,'bronze',[(-.176,.156),(-.165,.156)])

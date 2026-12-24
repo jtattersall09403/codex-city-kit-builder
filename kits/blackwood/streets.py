@@ -34,18 +34,21 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
  w,h,b=(1.5,2.29,0) if door else (1.16,1.44,1.01)
  if kind=='solid':B(m,0,.19,1.7,3.2,.38,3.4,hit=True,exposed=m=='ashlar')
  else:
+  if door and f.around:f.lean=True
   for s in [-1,1]:B(m,s*(3.2+w)/4,.19,1.7,(3.2-w)/2,.38,3.4,hit=True,exposed=m=='ashlar')
   if b:B(m,0,.19,b/2,w,.38,b,hit=True,exposed=m=='ashlar')
   top=b+h
+  if door and f.around:f.lean=True
   B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True,exposed=m=='ashlar')
   f.bedding(m,.174,w,top,b,flush_ends=timber)
   if door:
+   if f.around:f.lean=False          # the door's own frame, as designed
    f.socket('load',0,.103,0)
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)
    f.arch(wood,0,-.064,top,w/2,.176,.22,11,.486)
    joinery.capital(f,wood,fanlight=fanlight)
    f.slab('quarry',archline(0,top,w/2,.48,'quarry') if not f.lod else [(w/2*cos(t*pi/12),top+.48*sin(t*pi/12)) for t in range(13)],-.022,.076)
-
+   if f.around:f.lean=True
   else:
    f.socket('light',0,0,b)
    joinery.casing(f,w,b,h,timber,m=='brick',compact=compact)
@@ -86,6 +89,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
+ if f.around:f.lean=False
 def order(f,h=3.4,m='ivory',drums=0):
  B=f.box
  B('freestone',0,0,.132,.74,.74,.264,.018,True)
@@ -214,7 +218,8 @@ def rail(f):
  # Keep the coping weather joint closed across local end wear.
  B('ivory',0,0,.966,3.203,.382,.162,.016)
  for i in range(8):
-  f.turn('freestone',(i-3.5)*.399,0,[(.181,.115),(.30,.102),(.487,.068),(.715,.121),(.892,.098)] if f.lean else [(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],7 if f.lean else 8)
+  if f.lean:post(f,'freestone',(i-3.5)*.399,0,[(.181,.117),(.487,.068),(.715,.121),(.892,.098)],6);continue
+  f.turn('freestone',(i-3.5)*.399,0, [(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
  f.hit(0,0,.51,3.2,.34,1.02)
 def flue(f):
  for z,h,w,m in [(1.56,3.12,.737,'brick'),(2.815,.116,.877,'freestone'),(3.06,.18,.974,'freestone'),(3.206,.127,.73,'basalt')]:

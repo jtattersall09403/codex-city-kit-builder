@@ -43,6 +43,7 @@ class Fabric:
  # Which pieces are cut as Skyrim cuts its own: LEAN(key) says yes. A city asks for it on its game export (docs/cost.md); a door never.
  EASED=staticmethod(lambda key:False)
  LEAN=staticmethod(lambda key:False)
+ AROUND=staticmethod(lambda key:False)          # a doorway whose wall is cut lean while the door's own frame stays as designed
  def __init__(self,key,lod=0,*,profile=None):
   self.profile=os.getenv('KIT_PROFILE','source') if profile is None else profile
   if self.profile not in ('game','source'):raise ValueError('Unknown fabrication profile')
@@ -50,8 +51,9 @@ class Fabric:
   self.plain_above=None
   self.eased=self.EASED(key)         # where the worn edges of the blocks are what draws the courses
   self.lean=not lod and self.profile=='game' and bool(self.LEAN(key))
+  self.around=not lod and self.profile=='game' and bool(self.AROUND(key))
   self.raw={};self.key=key; self.lod=lod;self.faces=defaultdict(list);self.r=random.Random(key)
-  self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[]
+  self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[];self.stock=[]
  @contextmanager
  def at(self,x=0,y=0,z=0,a=0,axes=None):
   old=self.org,self.R
@@ -89,22 +91,27 @@ class Fabric:
   # Project both sides in the front fan frame. Only the normal flips.
   if not hasattr(self,'_sheet_backs'):self._sheet_backs=set()
   self._sheet_backs.add(id(self.faces[m][-1][0]))
- def _long(self,m,x,y,z,w,d,h):
+ def _long(self,m,x,y,z,w,d,h,b=0):
   turn=d>w;L,B,H=max(w,d)/2,min(w,d)/2,h/2;shift=(self.r.random(),self.r.random()) if m!='patina' else ((x*.381+y*.77+z*.137)%1,(y*.403+z*.891+x*.62)%1)
   at=lambda t,u,v:(x-u,y+t,z+v) if turn else (x+t,y+u,z+v);s=0.
   ring=[(-B,-H),(-B,H),(B,H),(B,-H)]                    # front, top, back, bed
+  if b:
+   # The long edges are what catches the light on a sill or a step: they are cut, the two ends are sawn square.
+   ring=[(-B,b-H),(-B,H-b),(b-B,H),(B-b,H),(B,H-b),(B,b-H),(B-b,-H),(b-B,-H)]
   for (u,v),(i,k) in zip(ring,ring[1:]+ring[:1]):
-   e=s+abs(i-u)+abs(k-v);self.face(m,[at(-L,u,v),at(L,u,v),at(L,i,k),at(-L,i,k)],shift,[(s,-L),(s,L),(e,L),(e,-L)]);s=e
+   e=s+math.hypot(i-u,k-v);self.face(m,[at(-L,u,v),at(L,u,v),at(L,i,k),at(-L,i,k)],shift,[(s,-L),(s,L),(e,L),(e,-L)]);s=e
   for t in (-L,L):
-   q=[(-B,-H),(B,-H),(B,H),(-B,H)][::1 if t>0 else -1];self.face(m,[at(t,u,v) for u,v in q],shift,[(v,u) for u,v in q])
+   q=(ring[::-1] if b else [(-B,-H),(B,-H),(B,H),(-B,H)])[::1 if t>0 else -1];self.face(m,[at(t,u,v) for u,v in q],shift,[(v,u) for u,v in q])
  def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None,as_course=True):
   if exposed=='crosscut' and m not in WOOD:raise ValueError('A timber crosscut needs solid wood')
   if exposed=='both' and m not in ('ashlar','splash'):
    raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
+  if self.lean and min(w,d,h)>.1 and m not in ('shadow','quarry','amber','moss','leaf'):self.stock.append((self.org+self.R@[x,y,z],self.R,np.array((w,d,h))/2-.012-b/2))
   step=b>0 and m not in WOOD and .1<h<.32 and max(w,d)>1.5 and .2<min(w,d)<.75
   if self.lean and (step or b>0 and self.eased and m not in WOOD):b=max(b,LEAN_EDGE);as_course=as_course and self.eased
+  if self.lean and b>=LEAN_EDGE and not self.eased and exposed!='both' and max(w,d)>=h and m in ('freestone','ivory','patina','basalt'):return self._long(m,x,y,z,w,d,h,min(b,.42*min(w,d,h)))
   if self.lean and b<LEAN_EDGE:
    if m in WOOD:
     from worked import distant
@@ -294,6 +301,18 @@ class Fabric:
    else:
     from polish import voussoir
     voussoir(self,m,x,y,z,r,v,depth,a,b,rise)
+ def unseen(self,out):
+  """Drop each triangle that lies wholly inside one of the piece's own solid blocks: the back of a sill, the root of a corbel."""
+  c,R,half=map(np.array,zip(*self.stock));kept={}
+  for m,v in out.items():
+   p=v.reshape(-1,3,8)[:,:,:3].astype(float);low,high=p.min(1),p.max(1);gone=np.zeros(len(p),bool)
+   for o,r,h in zip(c,R,half):
+    if (h<=0).any():continue
+    reach=abs(r)@h;near=np.flatnonzero(~gone&(low>o-reach).all(1)&(high<o+reach).all(1))
+    if len(near):gone[near]=(abs((p[near]-o)@r)<h).all((1,2))
+   v=v.reshape(-1,3,8)[~gone].reshape(-1,8)
+   if len(v):kept[m]=v
+  return kept
  def pack(self,meta,*,detail="site",seal=False):
   out=self.raw.copy()
   tiles=defaultdict(list)
@@ -341,6 +360,7 @@ class Fabric:
   if not self.lod and self.key not in ('Land','Water','Datum') and detail!='master' and os.getenv('KEEP_BURIED','0')!='1':
    from solids import exterior
    out=exterior(out,audit=self.reduction)
+   if self.stock:out=self.unseen(out)
   if not self.lod and hasattr(self,"losses"):
    from weathering import apply
    out=apply(out,*self.losses)

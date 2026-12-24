@@ -93,7 +93,17 @@ def garland(f,width=2.6,height=2):
   if cards:hanging(f,path,0.014,i,broad=False)
   else:vine(f,path,0.014)
 
+from functools import partial
 from carving import banner as flag,relief,spout,repairs,tablet
+def bracket(f,m,x,y,z,w,d,h):
+ """A corbel high on a wall, seen from below: its face, its two cheeks and its bed."""
+ a,b=x-w/2,x+w/2;p,q=y-d/2,y+d/2;l,t=z-h/2,z+h/2;s=(f.r.random(),f.r.random())
+ for r in ([(a,p,l),(b,p,l),(b,p,t),(a,p,t)],[(a,q,l),(a,p,l),(a,p,t),(a,q,t)],[(b,p,l),(b,q,l),(b,q,t),(b,p,t)],[(a,q,l),(b,q,l),(b,p,l),(a,p,l)]):f.face(m,r,s)
+def post(f,m,x,y,profile,n):
+ """A turned post between two blocks: its sides only, the ends are inside the stone."""
+ from polish import rolled_normals
+ rings=[[(x+r*cos((i+.5)*tau/n),y+r*sin((i+.5)*tau/n),z) for i in range(n)] for z,r in profile]
+ rolled_normals(f,m,rings);f.loft(m,rings,(f.r.random(),f.r.random()),cap=False)
 def overhead(f,x,y,z,r,t,d,n,rise,back=False):
  """An arch ten metres up, seen from below: its face and the underside of its ring, and its back where the sky shows through."""
  a=[pi*j/n for j in range(n+1)];row=lambda r,h,y:[(x-r*cos(q),y,z+h*sin(q)) for q in a];i,o=row(r,rise,0),row(r+t,rise+t,0);p,q=y-d/2,y+d/2;s=(f.r.random(),f.r.random())
@@ -124,8 +134,9 @@ def tower(f,roof=True,*,design=None):
       B('patina',(idx-2)*.944,-2.53,1.665+.381*row,.938,.132+f.r.uniform(.0,.052),.375,.013)
    for k in range(7):
     x=(k-3)*.75
-    B('freestone',x,-2.57,9.73,.39,.47,.69,.022)
-    B('freestone',x,-2.65,9.921,.505,.52,.252,.02)
+    cut=partial(bracket,f) if f.lean else B
+    cut('freestone',x,-2.57,9.73,.39,.47,.69,**({} if f.lean else dict(b=.022)))
+    cut('freestone',x,-2.65,9.921,.505,.52,.252,**({} if f.lean else dict(b=.02)))
     if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,4,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
    for k in range(12):
     B('freestone',2.274,-2.301,1.84+k*.63,.62+.16*(k%2),.61,.619,.024)
@@ -139,7 +150,8 @@ def tower(f,roof=True,*,design=None):
     for x in (-2.46,-1.23,0,1.23):
      if x==-2.46:B('oldstone',x,-2.46,12.54,.493,.493,2.274,.014)
      else:
-      f.turn('patina',x,-2.46,[(11.41,.242),(11.6,.23),(11.74,.142),(13.17,.134),(13.46,.234)] if f.lean else [(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],8 if f.lean else 12)
+      if f.lean:post(f,'patina',x,-2.46,[(11.45,.24),(11.74,.142),(13.17,.134),(13.46,.234)],6)
+      else:f.turn('patina',x,-2.46, [(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],12)
       B('freestone',x,-2.46,13.476,.505,.532,.177,.014)
      if f.lean:overhead(f,x+.615,-2.46,13.558,.41,.18,.427,6,.464,back=True)
      else:f.arch('patina',x+.615,-2.46,13.558,.41,.18,.427,9,rise=.464)

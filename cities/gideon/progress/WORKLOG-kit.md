@@ -118,3 +118,15 @@ One reader with no brief looked at fifteen street pictures of the city. It reads
 - Thatch seen from less than two metres shows long straight straws.
 
 **Checks:** both walked checks find nothing over 4,346 things; all 62 street doors can be seen from the step (looked at before these last three cures). The full tests: 1,463 pass, and the four that fail are the four that fail on `main`.
+
+## 24 December, afternoon: the heaviest view, from the south field
+
+The view from (37.5, -117) looking north, counted in my own export before the lead's cut: 2.89 million triangles, now 2.57 million.
+
+- **Doorways:** the wall around a door is cut as the wall beside it is. The door, its frame, its place and its turn are as they were (`Fabric.AROUND`).
+- **Backs inside the stone:** a triangle that lies wholly inside one of a piece's own solid blocks is dropped (`Fabric.unseen`). Nobody can see it.
+- **Sills, steps and corbels:** the long edges are cut, because they catch the light. The ends are square.
+- **Drains and covers:** a third to a half of what they were. The castings have fewer sides and the pins are four faces to a point.
+- **Eaves and ridges of houses:** cut like the roofs ten metres up. They are never under five metres.
+- **Also cut:** the lamps' small stays, the pins on the shutters, the balusters' hidden ends, the gallery's pierced boards, ivy stems, the moss between the paving stones.
+- **Undone, because it looked worse:** the iron scroll of the wall lamp showed corners with fewer sides.

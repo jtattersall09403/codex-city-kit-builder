@@ -149,7 +149,7 @@ def seam(f,x,y,z,along,spread,rng,*,seat=0):
  # Rooted islands, not a flat strip. Each tuft has a buried edge, frayed
  # shoulders and an uneven ridge over a real mortar joint.
  if f.lod:return
- n=max(3,round(along/.048))
+ n=max(3,round(along/(.095 if f.lean else .048)))
  prev=None
  for i in range(n+1):
   q=i/n

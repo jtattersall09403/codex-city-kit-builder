@@ -21,8 +21,8 @@ def vessel(f,x,y,profile,bore,*,m='fired'):
     if getattr(f,'lean',False):
         # The outside, the rim, and a dark throat a hand deep. Nobody sees further down a pipe.
         from fabric import lean_profile
-        u,v,w=f.org+f.R@[x,y,lo];p=11.2*u+3.45*v+6.32*w;ring=lambda r,z:[(x+r*cos(pi/2+j*tau/9),y+r*sin(pi/2+j*tau/9),z) for j in range(9)]
-        out=[ring(r,z) for z,r in lean_profile(profile,.007)];down=max(lo+.01,hi-.12)
+        u,v,w=f.org+f.R@[x,y,lo];p=11.2*u+3.45*v+6.32*w;ring=lambda r,z:[(x+r*cos(pi/2+j*tau/8),y+r*sin(pi/2+j*tau/8),z) for j in range(8)]
+        out=[ring(r,z) for z,r in lean_profile(profile,.012)];down=max(lo+.01,hi-.12)
         f.loft(m,out+[ring(bore,hi)],(.53+.41*cos(p),.51+.36*sin(p)),cap=False)
         f.loft('smoked',[ring(bore,hi),ring(bore,down)],cap=False,wrap=False);f.face('smoked',ring(bore,down));return
     shape=list(profile)

@@ -346,6 +346,7 @@ def build(lib,put):
   from fabric import Fabric
   # Every piece at Skyrim's cost but the doors, which stay as they were taken in.
   Fabric.LEAN=staticmethod(lambda k:not any(w in k for w in ('Leaf','entry','Portal','Gate','Hatch','Casement','Cheek')))
+  Fabric.AROUND=staticmethod(lambda key:key.endswith('entry'))
   Fabric.EASED=staticmethod(lambda key:key.startswith(('Ogive','Barred','Keep','Ruin','Delta','Ducal','UrnPier')))         # the castle's ruins: worn blocks
   if scene is not None:
    import coats;coats.install(lib,scene)
