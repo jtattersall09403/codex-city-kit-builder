@@ -66,15 +66,25 @@ class Boxes:
             return out
         r = np.einsum('nij,nj->ni', np.abs(self.R), self.h) + 1e-6
         lo, hi = o.min(0) + np.minimum(d * most, 0), o.max(0) + np.maximum(d * most, 0)      # only what the whole sheaf of rays could meet
+        flat = [a for a in range(3) if abs(d[a]) < 1e-9]      # the ways the rays do not go: a box is met only by those that start over its own strip
+        order = np.argsort(o[:, flat[0]], kind='stable') if flat else None
+        ends = o[order, flat[0]] if flat else None
         for n in np.flatnonzero(((self.c - r <= hi) & (self.c + r >= lo)).all(1)):
             c, h, R = self.c[n], self.h[n], self.R[n]
-            p, v = (o - c) @ R, d @ R
+            k = slice(None)
+            if flat:
+                k = order[np.searchsorted(ends, c[flat[0]] - r[n, flat[0]]):np.searchsorted(ends, c[flat[0]] + r[n, flat[0]], 'right')]
+                for a in flat[1:]:
+                    k = k[np.abs(o[k, a] - c[a]) <= r[n, a]]
+                if not len(k):
+                    continue
+            p, v = (o[k] - c) @ R, d @ R
             with np.errstate(divide='ignore', invalid='ignore'):
                 a, b = (-h - p) / v, (h - p) / v
             still = np.abs(v) < 1e-9
             lo, hi = np.where(still, np.where(np.abs(p) <= h, -np.inf, np.inf), np.minimum(a, b)).max(1), np.where(still, np.where(np.abs(p) <= h, np.inf, -np.inf), np.maximum(a, b)).min(1)
             hit = (hi >= lo) & (hi > 1e-6)
-            out = np.where(hit, np.minimum(out, np.maximum(lo, 0)), out)
+            out[k] = np.where(hit, np.minimum(out[k], np.maximum(lo, 0)), out[k])
         return out
 
     def inside(self, p, skin=0.):
@@ -82,12 +92,15 @@ class Boxes:
         p = np.asarray(p, float).reshape(-1, 3)
         out = np.zeros(len(p), bool)
         lo, hi = (p.min(0), p.max(0)) if len(p) else (np.zeros(3), np.zeros(3))
+        order = np.argsort(p[:, 0], kind='stable')
+        ends = p[order, 0]
         for c, h, R in zip(self.c, self.h, self.R):
-            r = np.abs(R) @ h
+            r = np.abs(R) @ h + 1e-6
             if ((c - r > hi) | (c + r < lo)).any():
                 continue
-            i = np.flatnonzero(~out & (np.abs(p - c) <= r + 1e-9).all(1)) if len(p) > 64 else slice(None)      # of a whole floor of points, only those by this box
-            out[i] |= (np.abs((p[i] - c) @ R) <= h - skin).all(1)
+            k = order[np.searchsorted(ends, c[0] - r[0]):np.searchsorted(ends, c[0] + r[0], 'right')]      # only the points in its own strip
+            k = k[np.abs(p[k, 1] - c[1]) <= r[1]]
+            out[k] |= (np.abs((p[k] - c) @ R) <= h - skin).all(1)
         return out
 
 

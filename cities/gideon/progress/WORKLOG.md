@@ -16,7 +16,7 @@ Written by `furnish.py --worklog` from the rooms themselves. No piece is made: e
 | BathInn | handed over | - | the lead's sitting | 0c06383 |
 | CoastHold | handed over | - | the lead's sitting | 0c06383 |
 | CouncilSeat | handed over | - | the lead's sitting | 0c06383 |
-| Custody | handed over | - | the lead's sitting | 0c06383 |
+| Custody | handed over | - | the lead's sitting | 6c99290 |
 | Dibellaseum | handed over | - | the lead's sitting | 0c06383 |
 | HearingHall | handed over | - | the lead's sitting | 0c06383 |
 | Home14 | handed over | - | the lead's sitting | 0c06383 |
