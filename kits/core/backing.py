@@ -68,6 +68,8 @@ def tilefield(f,W,end,H,pitch):
  # Preserve the host cut sequence. The chipped arris and kiln phase
  # are local to this roll and cannot shift subsequent roofs or bracing.
  n=round((W-.16)/.248)
+ from roofing import sheeted,sheet_field
+ if sheeted(f):return sheet_field(f,W,end,H,pitch,n)
  for j in range(n):
   x=.08+(j+.5)*(W-.16)/n
   foot=f.r.uniform(.437,.488)

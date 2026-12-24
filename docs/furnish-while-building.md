@@ -15,7 +15,7 @@ Before you build a room, write what it gives the player: a thing got, a service 
 
 ## What to do
 
-1. Read who lives and works in the room, and the needs it serves. Decide what a visitor should notice first, and what each person does there from morning to night.
+1. Read who lives and works in the room, whose room it is, and the needs it serves. `PROGRAMME.md`'s table of rooms gives the owner in its "Whose" column, with "front" or "inner" where the owner has something to hide, and the owner's look below the table. Decide what a visitor should notice first, and what each person does there from morning to night. A stranger should be able to tell the owner from the door.
 2. Write `solids.json` once, from the solids your own room check already has:
    `furnish.check.write_room(folder, room)` for a `roomcell` room. It also writes `shell.npy`, the room's drawn triangles, which git ignores: with it the check meets jambs, skirtings and carving as the game does. Another kit writes the same two: `write_solids(path, rows of (middle, size, turn matrix))` and an array of N x 3 x 3 corners in metres. Do it again whenever the room changes.
 3. Write `furnish.json`. Move a wall, a window or a reserve where the furniture asks for it: the room is still yours to change.
@@ -49,6 +49,8 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 | `must` | `true` where the room fails without it. A piece without it is left out, and said, when the real shape does not fit |
 | `why` | One line. It is what whoever reviews the room reads |
 | `made` | In place of `piece`, for something the table does not have: one line on what it is, its size, and what was tried first. It is not checked or placed until it is made and in the table, so do not hang a room on it without asking |
+
+**Whose room it is.** Beside `room` and `kind` the file says `"whose": "<the owner's id>"` and, where the programme gives one, `"side": "front"` or `"side": "inner"`. Pick the two or three signature things of the owner's look that this room's use calls for and give them the best places: the wall seen from the door, the desk, the head of the hall. Furniture among them is a row with a `piece`. A small thing (an urn, a book, a soul gem, a grave-stake) is a `goods` row on the table, shelf or floor spot you leave for it, with the thing's words from the look in `why`; it comes from the game and is never modelled. A `front` room is honest furniture with room for two or three small wrong things, and shows nothing the look lists as "inner rooms only". An `inner` room shows the owner's work plainly. Two rooms of one owner share one signature thing and differ in the rest. A room with no owner in the table is its household's. Add no sign and no banner: those are hung by us.
 
 A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
 

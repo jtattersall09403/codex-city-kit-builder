@@ -47,7 +47,7 @@ def shaft(f,rows,m='oak',shift=None):
    for z,d,c in rows[1:-1]:
     t=(z-a[0])/(b[0]-a[0])
     errors.append(max(abs(d-a[1]-t*(b[1]-a[1])),abs(c-a[2]-t*(b[2]-a[2]))))
-   if max(errors)<(.0015 if a[0]>=1.11 else .006):return [a,b]
+   if max(errors)<(.012 if f.lean else .0015 if a[0]>=1.11 else .006):return [a,b]
    i=1+errors.index(max(errors))
    return reduce(rows[:i+1])[:-1]+reduce(rows[i:])
   rows=reduce(rows)
@@ -58,7 +58,7 @@ def shaft(f,rows,m='oak',shift=None):
   if lean:
    # Carry the weathered lip along the long faces of the crown.
    tol=.051 if r[0][2]>=1.239 or r[0][2] in (1.136,1.155,1.161) else .184 if r[0][2]>1.13 else .27
-  n=1 if f.lod else max(1,ceil(math.dist(a,b)/tol))
+  n=1 if f.lod or f.lean else max(1,ceil(math.dist(a,b)/tol))
   return [tool(p) for p in sample(a,b,n)]
  for a,b in zip(rings,rings[1:]):
   for i in range(8):
@@ -82,7 +82,7 @@ def newel(f,x,y,crown=True):
    shaft(f,[(1.11,.104,.009),(1.12,.122,.009),(1.126,.124,.009),(1.132,.121,.009),(1.136,.14,.009),(1.155,.141,.009),(1.161,.137,.008),(1.166,.096,.007)],'cedar')
    shaft(f,[(1.165,.105,.005),(1.176,.105,.005),(1.181,.095,.007),(1.189,.086,.008),(1.196,.082,.009),(1.207,.081,.01),(1.218,.085,.009),(1.226,.093,.008),(1.232,.101,.007),(1.24,.101,.006),(1.245,.098,.008),(1.256,.084,.008),(1.272,.061,.006),(1.288,.039,.006),(1.304,.013,.004),(1.307,.007,.002)])
   for j in range(4):
-   if j in [0,2] and not crown:continue
+   if j in [0,2] and not crown or f.lean:continue
    with f.at(a=j*pi/2):
     for z in [.376,.852]:
      if getattr(f,'profile','source')=='game':
@@ -112,7 +112,7 @@ def stock(f,m,L,section):
  def trace(i):
   y,z=section[i]
   step=.038 if z>1.072 else .122 if z>1.052 or z>.99 and abs(y)>.079 or z==.308 else .38
-  nx=2 if getattr(f,"profile","source")=="game" else max(3,math.ceil(L/step))
+  nx=1 if f.lean else 2 if getattr(f,"profile","source")=="game" else max(3,math.ceil(L/step))
   return [path(j/nx)[i] for j in range(nx+1)]
  # Develop the moulding by distance around its section. Every long
  # edge shares one grain coordinate except the return below the rail.
@@ -132,9 +132,10 @@ def rail(f,w):
   f.box('oak',0,0,1.034,L,.154,.109)
   return
  section=[(.055,.956),(.065,.963),(.067,.972),(.062,.98),(.052,.984),(.052,.995),(.066,.999),(.076,1.009),(.081,1.022),(.081,1.036),(.077,1.049),(.068,1.06),(.052,1.068),(.029,1.073)]
- if getattr(f,'profile','source')=='game':section=[section[i] for i in (0,2,5,7,9,12,13)]
+ if getattr(f,'profile','source')=='game':section=[section[i] for i in ((0,2,4,9,13) if f.lean else (0,2,5,7,9,12,13))]
  stock(f,'oak',L,section+[(-y,z) for y,z in section[::-1]])
- stock(f,'oak',L,[(-.05,.189),(.05,.189),(.064,.201),(.064,.289),(.056,.303),(.043,.308),(-.043,.308),(-.056,.303),(-.064,.289),(-.064,.201)])
+ if f.lean:f.box('oak',0,0,.249,L,.128,.118)
+ else:stock(f,'oak',L,[(-.05,.189),(.05,.189),(.064,.201),(.064,.289),(.056,.303),(.043,.308),(-.043,.308),(-.056,.303),(-.064,.289),(-.064,.201)])
  for y in [-.042,.042]:
   f.beam('cedar',(-L*.5,y,.32),(L*.5,y,.32),.034,rounds=6)
   f.beam('oak',(-L*.5,y,.946),(L*.5,y,.946),.03,rounds=6)
@@ -154,18 +155,18 @@ def tracery(f,w):
   delta=((a-pi/2+pi/3)%(tau/3))-pi/3
   r=.072*cos(delta)+sqrt(max(.0001,.078**2-(.072*sin(delta))**2))
   return c*(r*1.43+b),s*(r*1.81+b)
- outlines=[[(x,y,z) for x,z in [pt(a,b) for a in angles]] for b,y in [(None,-.038),(.01,-.038),(0,-.028),(0,.028),(.01,.038),(None,.038)]]
+ outlines=[[(x,y,z) for x,z in [pt(a,b) for a in angles]] for b,y in ([(None,-.038),(0,-.038),(0,.038),(None,.038)] if f.lean else [(None,-.038),(.01,-.038),(0,-.028),(0,.028),(.01,.038),(None,.038)])]
  shift=(f.r.random(),f.r.random())
  for j,(r,t) in enumerate(zip(outlines,outlines[1:])):
   for i in range(len(r)):
    pts=[r[i-1],r[i],t[i],t[i-1]]
-   if j in (0,4):f.face('oak',pts,shift,[(x,z) for x,y,z in pts])
-   else:f.face('cedar' if j in (1,3) else 'oak',pts,shift)
+   if j in ((0,2) if f.lean else (0,4)):f.face('oak',pts,shift,[(x,z) for x,y,z in pts])
+   else:f.face('cedar' if j in (1,3) and not f.lean else 'oak',pts,shift)
 def knee(f,x):
  # Seat the plank under the front joist and let the deep heel into the
  # upright. One ring at each station, no inner end faces at the bends.
  game=getattr(f,'profile','source')=='game'
- n=6 if f.lod else 12 if game else 19
+ n=6 if f.lod or f.lean else 12 if game else 19
  # Use the same two draws as the old distant diagonal stock.
  phase=(f.r.random(),f.r.random()) if f.lod else (.374,.067)
  top=-.179
@@ -179,7 +180,7 @@ def knee(f,x):
   # independently capped cylinders leaves bright notches at every joint.
   dy=1.659*cos(t);dz=-.755*sin(t);length=hypot(dy,dz)
   for side in (-1,1):
-   segments=5 if game else 9
+   segments=4 if f.lean else 5 if game else 9
    ring=[]
    for k in range(segments):
     u=tau*k/segments

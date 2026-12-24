@@ -358,6 +358,389 @@ Where: GuildGranary.
 
 - grain in rooms that were plainly once something finer
 
+## What each room gives the player
+
+Every door earns its opening. The room is furnished for the use in this table, with the thing it gives in its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed. A room with an owner is furnished to look as if that owner furnished it, by the looks below the table.
+
+| Room | What it is | Whose | What it gives the player |
+|---|---|---|---|
+| `Canal01` | shop |  | bows, arrows and staves from the river camps' timber; the yard's strongbox |
+| `Canal01Return1` | watch |  | a teacher, Block, Journeyman: Dezhal, who trained at Fort Thornmoth; a free bed: a bunk for whoever trains here |
+| `Canal02` | shop |  | buys and sells books, scrolls and old papers; a skill book, Speech: in the back room, not for sale |
+| `Canal02Return1` | shop |  | picks, rope, torches, lockpicks and salves for going underground; a teacher, Lockpicking, Journeyman: Mehz-Ra, while her arm mends |
+| `Canal03` | shop |  | an oven that bakes for anybody who brings flour; saltrice flour, flatbread and cakes |
+| `Canal03Return1` | shop |  | buys hides, meat and animal parts from hunters; sells salt, leather and smoked fish |
+| `Canal04` | store |  | to pick or buy: seed rice in jars; a box of old field deeds, an Apprentice lock |
+| `Canal04_1` | home |  | a skill book, Two-Handed: about the day the Dres fell; the family chest, an Expert lock |
+| `Canal04Return1` | workshop |  | the box of things found in pockets: coins, a ring, a key nobody has asked for |
+| `Canal04Return1_1` | shop |  | clothes, boots and hoods that nobody came back for, cheap |
+| `Canal04Return1_2` | hideout |  | his savings and three old bronze pieces, a Novice lock; his own map of the way down at Kharraluhl |
+| `Canal04Return1_3` | hideout |  | a purse he does not dare to spend, an Apprentice lock |
+| `Canal05` | home |  | a skill book, Lockpicking: with her notes in the margins; finds she has not sold, an Apprentice lock |
+| `Canal05Return1` | home |  | sixteen years of lost property from the tavern, a Novice lock |
+| `Canal06` | home |  | the grain money, an Adept lock; a skill book, Alteration: taken from the old guild hall |
+| `Canal07` | home |  | the fort road's bribes, in a box with an Adept lock |
+| `Canal08` | shop |  | iron and steel bars, tools, arrows, lamps and linen |
+| `Canal08Return1` | shop |  | fine straw cloth, robes and dyed clothes |
+| `Canal09` | home |  | a true set of the city weights: laid beside the ones at the balance they show which was filed; two bribes he never spent, an Adept lock |
+| `Canal10` | shop |  | fresh herbs, seed and garden plants only: no potions; to pick or buy: the drying room's bunches |
+| `Canal11` | inn |  | a rented room: she takes the money for the room upstairs; a skill book, Conjuration: among the ancestor things |
+| `Canal11_1` | inn |  | a rented room: two beds, a hearth and a chest of the player's own for as long as it is paid |
+| `Canal12` | home |  | the best private chest in the city, an Expert lock |
+| `Canal12_1` | home |  | a skill book, Speech: a book of field law; her chest, an Expert lock |
+| `Canal13` | shop |  | pearls, shell, brass and mended jewellery from the wrecks |
+| `Canal13_1` | hideout | The smuggling rings of Thorn and Gideon South Watch (inner) | moon sugar, skooma and the ring's money, an Expert lock; a skill book, Sneak: beside the scales |
+| `Canal14` | office | The saltrice gangs | saltrice and river crab for what a person can pay; a pot to cook at: the common pot; to pick or buy: Stands-To-Noon buys saltrice the player has cut |
+| `Canal15` | home |  | a skill book, Archery: on taking fish with a bow; the fish money, a Novice lock |
+| `Canal16` | home |  | the dead man's knife, for his daughter in Tsonac; a free bed: a mat for anybody who has worked a day |
+| `Canal16Stilt` | workshop |  | smoked eel, fresh eel and broth; a pot to cook at: the smoking fire |
+| `Canal17` | home |  | the pay he is about to send up the river, a Novice lock; a skill book, Block: propping a shutter |
+| `Canal17Stilt` | workshop |  | mats and bedrolls; a free bed: she lets a tired stranger try a mat |
+| `Canal18` | home |  | Mudreen's spare key to the Ulvarys counting-house |
+| `Canal18Stilt` | home |  | a skill book, One-Handed: about Heita-Meen; a Dres overseer's ring he has never explained, a Novice lock |
+| `Canal19` | shop |  | pots, glazed ware, dyes and clay; buys pottery at three times the river price |
+| `Canal19_1` | store |  | the red dye recipe and her purse, in a chest with an Adept lock |
+| `Canal20` | workshop |  | a tanning rack to use, by the door, for anybody with a hide; leather, strips and hide armour |
+| `Canal21` | home |  | her family's grave goods, an Adept lock; a skill book, Restoration: a Temple prayer book |
+| `Canal22` | hall |  | a teacher, Speech, Expert: Quen-Sulei, between hearings |
+| `Canal22_1` | store |  | the Threeth and Vaxeel papers, and what each family left with them, behind an Adept lock |
+| `Canal23` | home |  | brass and silver off the wreck, an Apprentice lock; a spell book, Waterbreathing, traded by a ship's mage for a brass lamp |
+| `Canal23Stilt` | home |  | other people's purses, an Adept lock; a skill book, Pickpocket: under the bed |
+| `Canal24` | home |  | the mate of the Pale Harvest's last letter home, among the Othril papers; his fare box, an Apprentice lock |
+| `Canal24Return1` | workshop |  | baskets, sacks and straw goods; buys reed and straw |
+| `Canal25` | shop |  | buys and sells old bronze, amulets and masks; the good pieces upstairs, behind an Adept lock |
+| `Canal25Return1` | player home |  | a house to buy: bed, hearth, chests nobody else opens, a work room with space for a bench; an alchemy bench to use, in the work room |
+| `Canal25Return2` | watch | The Vicecanons | a teacher, Sneak, Journeyman: Nuleesh, by day; torches and lanterns from the lamp store |
+| `Canal25Return2_1` | hideout |  | soul gems and a purse set aside for a welkynd stone; a skill book, Enchanting: with the buyer's notes in it |
+| `Canal26` | workshop |  | cloth off the loom, hoods and wraps |
+| `Canal26_1` | workshop |  | a skill book, Light Armor: patterns for a quilted coat |
+| `Canal27` | temple |  | a teacher, Restoration, Expert: Mirise Oren, once a battle healer; healing potions and bandages at cost |
+| `Canal27_1` | temple |  | a free bed: for a player who is ill or hurt; the medicine chest, a Novice lock |
+| `Canal28` | workshop |  | tools, nails, pitch and planks; a teacher, Smithing, Journeyman: Weema-Sul, on seams, rivets and leather |
+| `Cardruhn` | home | House Cardruhn (front) | a skill book, Conjuration: under the ancestor shelf; the family chest, an Expert lock |
+| `Cardruhn_1` | shop | House Cardruhn (front) | Morrowind goods and saltrice, when the market stall is shut |
+| `ConclaveOne` | shop | The Conclave of the One | Illusion and Alteration tomes to Adept, soul gems, scrolls; an enchanting table to use, on the open side of the counter |
+| `DockTavern` | inn |  | drink and food; a rented room: a room for the night; a pot to cook at: the back hearth; a teacher, Pickpocket, Journeyman: Never-Short, at the corner table by night |
+| `GuildGranary` | store |  | saltrice by the sack, bought and sold; a spell book, Alteration, Apprentice: in the guild's last locked chest, behind the bins |
+| `HideStore` | shop | The smuggling rings of Thorn and Gideon South Watch (front) | the fence buys stolen goods, once the player has done the ring a favour; moon sugar in a crate of hides |
+| `MerchantHall` | hall |  | the brokers buy what the country sends in, whole loads at a time; the money room upstairs, behind an Adept lock |
+| `MothArms` | shop | The Archwardens | arms and armour the fort does not need; a grindstone to use, upstairs |
+| `MothBarracks` | watch | The Archwardens | a free bed: one guest's bed, for a traveller who has paid the toll |
+| `MothBond` | watch | The Archwardens | the confiscation store: moon sugar, skooma and what was taken with them; a skill book, Lockpicking: taken from a prisoner |
+| `MothCaptain` | watch | The Archwardens | the pay chest, an Expert lock; a teacher, Block, Journeyman: Captain Tullus Xoth-Mar |
+| `Nine` | temple | The temples of the Nine | a blessing: five small shrines, each with its own blessing |
+| `Nine_1` | temple | The temples of the Nine | the chapel's collection box and an old amulet in the locked chest |
+| `NineReturn1` | inn |  | the lodging table: bread, broth and small beer; a pot to cook at: the lodgers' hearth |
+| `NineReturn1_1` | inn |  | a rented room: the cheapest rented bed in the city; lodgers' chests, Novice and Apprentice locks |
+| `OldKeep` | watch | The Vicecanons | a teacher, One-Handed, Expert: Captain Hresh-Vaan, once her watch trusts the player; the chest of seized weapons |
+| `OldKeepReturn1` | watch | The Vicecanons | a grindstone to use, in the arms room; an armour bench to use, in the arms room |
+| `OldKeepReturn1_1` | watch | The Vicecanons | a skill book, Block: beside the duty list; the card table's stake and the corporals' chests |
+| `ResinShop` | shop |  | saltrice, sap resin and marsh ingredients; an alchemy bench to use, in the shop, on the visitor's side |
+| `ResinShopReturn1` | store |  | a skill book, Alchemy: left open on the sorting table; to take: resin and dried roots on the racks, for whoever gets in |
+| `Riana` | office |  | a skill book, Alteration: on the shelf the keeper lends from |
+| `Riana_1` | office |  | the keeper's locked chest: the books too valuable to lend, a spell tome among them |
+| `SaintRoris` | temple | The priests of Saint Roris | a blessing: cures disease and gives Resist Disease for eight hours |
+| `SaintRorisReturn1` | temple | The priests of Saint Roris | a free bed: a pilgrim's bed, for anybody who has knelt at the shrine; a skill book, Restoration: on the vestry shelf |
+| `SaltriceQueen` | ship | House Cardruhn | the strongbox in the hold, a Master lock; the fight in the hold |
+| `StoneMarket` | hall |  | Weighs-Twice buys ore, ingots and gems at the city's weight |
+| `TearFactors` | inn |  | Tear wine and a good dinner |
+| `TearFactors_1` | inn |  | a rented room: the best rented bed in the city; two traders' chests, Adept locks |
+| `ThornPalace` | hall | The Vicecanons | the steward Arvyn Telothri sells the key to the house on the west gallery (Canal25Return1); the good silver in the dining room, for a thief |
+| `TollClerk` | hall |  | paper, ink, blank contracts and copied books |
+| `TollClerkReturn1` | store |  | a skill book, Pickpocket: impounded from a cutpurse and filed under P; forty years of tolls, and the interest Publius Voren took, in a locked chest |
+| `TwoLanterns` | hideout | The Chainbreakers (front) | a free bed: for a friend of the Chainbreakers; rope, cord and wax |
+| `TwoLanternsReturn1` | home | The Chainbreakers (inner) | a free bed: behind the wall, once the player is trusted; a skill book, Sneak: read to the people who wait here |
+| `Ulvarys` | store | House Ulvarys | the strongbox of 400 gold behind an Expert lock, two watchmen by night |
+| `Vicecanons` | hall | The Vicecanons | the locked chest of stolen goods: what the watch took from the player is here |
+| `Vicecanons_1` | hall | The Vicecanons | a skill book, Speech: a book of pleadings on the clerk's desk |
+| `Votives` | shop |  | lamp oil, torches, candles, incense and offerings |
+| `WestForge` | shop |  | iron, steel and Dunmer chitin; a forge to use, with its anvil; a grindstone to use, by the light; an armour bench to use, by the wall |
+
+### The Archwardens
+
+`archwardens`
+
+**Shows.** An Imperial fort lived in by Argonian soldiers: a toll table, racks of arms in order, mats beside old Imperial bunks.
+
+**Hides.** What is let through the gate for money, and in some forts who is in the cellar.
+
+**Colours and materials.** Grey stone, marsh green, bone-white, iron.
+
+**Light.** Braziers and torches, few and well placed; the toll table is lit all night. **Sound.** Boots, a chain hoist, a card game.
+
+**Mark.** The arch and toll chain on green, at the gate, the keep door and the captain's wall.
+
+**The private or secret room.** The bond store and the cells are shut to travellers.
+
+**For the player.** A bed for whoever pays the toll, a smith, a trainer, the pay chest, seized goods.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| weapon racks, full and in order | any room | `WeaponRackMid`, `01weaponrack2`, `WeaponRackPlaque` |
+| the toll table: ledger, coin and strongbox | any room | `TGDummyLedger`, `CoinPurseMedium`, `DLC2TreasStrongBox`, `SafewithLock` |
+| seized goods in the bond store | any room | `01skooma`, `patMoonSugarBarrel01`, `patMoonSugarBarrel02` |
+| Argonian baskets and mats in a stone barrack | any room | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `ALPAClutterRugs` |
+| a practice target | any room | `ArcheryTarget`, `ArcheryTargetTripod` |
+| their banner | any room | `ArgoniaBannerArchwardens` |
+
+Sources: story/lore/extrapolation/argonia-4e201-state.md sections 1 and 2.5; story/design/quests/lines/consistency.md section 1; newworld/sources/research/cultures.json (crimson-red).
+
+### The Chainbreakers
+
+`chainbreakers`
+
+**Shows.** A plain house with two lanterns by the door, more beds than family and a pot that is always too big. The Well-Room shows its work openly.
+
+**Hides.** The people sleeping behind the wall, the rolls taken, the boats.
+
+**Colours and materials.** Undyed ochre and brown cloth, rope, old Ayleid white stone in the Well-Room.
+
+**Light.** Two lanterns side by side wherever they live, Skyrim's iron lantern. The room behind the wall has one shaded candle. **Sound.** Low voices, a kettle, someone listening at the door.
+
+**Mark.** Two lanterns outside. The banner (a broken chain scratched into ochre cloth) hangs only inside a hidden room.
+
+**The private or secret room.** The front is a lampwick maker's, a chandler's, a farm. The hidden room is mats edge to edge, packed bundles, cut shackles and a way out.
+
+**For the player.** A bed for a friend, a chest that fills as rank rises, rope, lockpicks, a password that works in the next town.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| the two lanterns, always a pair | front and inner | `CandleLanternwithCandle01` |
+| cut shackles, saved | front and inner | `ImperialWallShackle01`, `dunRiftenJailLooseBrickActivator` |
+| stolen work rolls, some half burnt | front and inner | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `RuinedBook`, `RuinedBook02`, `PaperRoll` |
+| spare beds and bundles | front and inner | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `SOMRHammock`, `SOMRHammockLeft`, `SOMRHammockLegs`, `SOMRHammockRight` |
+| lockpicks and a practice lock | front and inner | `Lockpick`, `SkillLockpicking3` |
+| their banner | inner rooms only | `ArgoniaBannerChainbreakers` |
+
+Sources: story/design/quests/lines/chainbreakers-newworld.md sections 1, 2 and 7; story/lore/topics/loading-facts.md:724.
+
+### The Conclave of the One
+
+`conclave-of-the-one`
+
+**Shows.** A shrunken foreign chapel that sells spells to pay for its roof.
+
+**Hides.** How few still come to pray.
+
+**Colours and materials.** Faded blue, chalk, brass.
+
+**Light.** Candles in clusters, more than the congregation needs. **Sound.** One voice where there was a choir.
+
+**Mark.** None made.
+
+**The private or secret room.** No secret room is recorded.
+
+**For the player.** Spell tomes, soul gems, scrolls, an enchanter to use.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| candles in clusters | any room | `GlazedCandles01`, `GlazedCandlesStatic`, `GlazedCandlesStatic02`, `CandlePlateSilver`, `CandleBowlSilver01` |
+| an arcane enchanter | any room | `CraftingEnchantingWorkbench`, `CraftingEnchantingWorkbenchTabletop` |
+| scroll racks and tomes | any room | `01scrolls`, `PIANOScrollPile`, `ALPAClutterScrolls01`, `ALPAClutterScrolls02`, `ALPAClutterScrolls03`, `ALPAClutterScrolls04`, `ALPAClutterScrolls05`, `ALPAClutterScrolls06`, `ALPAClutterScrolls07`, `ALPAClutterScrolls08` |
+| soul gems for sale | any room | `MorrClutterSoulgemBowl`, `MorrClutterSoulgemBasket01`, `SoulGemHolder` |
+
+Sources: story/lore/topics/guilds-and-orders.md, The Conclaves and the cult of Seth; story/lore/thorn.md:16.
+
+### House Cardruhn
+
+`house-cardruhn`
+
+**Shows.** In Thorn, a respectable Dunmer trading family: good chests, plain food, an ancestor shelf, bills of lading squared on a desk. At Ovezza and Kaochalit nothing is pretended: this is where the dead are brought in, raised, bound, counted and sold.
+
+**Hides.** That its goods are corpses. The front shows two or three small wrong things and never a bone, a body, a black gem in plain sight or a stake.
+
+**Colours and materials.** Front: lime plaster, dark timber, muted purple and ash-white cloth. Halls: black Velothi stone, ash-grey, bone, tarnished silver, the purple banner and the violet of soul gems. No red gore: bodies are stock here, handled cleanly.
+
+**Light.** Front: daylight, one lantern at the desk, one candle always lit at the ancestor shelf. Halls: Dunmer lanterns only where somebody works, ash pits glowing low, candles at the binding table and the shrine, soul gems giving their own faint light, the rows of the dead left at the edge of the dark. **Sound.** Front: the canal and the street. Halls: dripping water, a low hum by the gems, the small shifting sounds of the bound dead, and no talk.
+
+**Mark.** The banner (a hand with a ring in a spiked shield, ash-white on purple) hangs on the market stall and, once, at the head of each hall. The spider in a circle is the inner mark: on Ovezza's cellar door, the key's bow and the silver token. It is never shown in Thorn.
+
+**The private or secret room.** The front could be any careful merchant's house until a player reads the bills, the bookshelf and the shrine together. Behind the spider door every thing in the room has to do with the dead.
+
+**For the player.** Thorn: Morrowind goods at the desk, a Conjuration book, the family chest. Ovezza: spells and soul gems from Dalvela, an arcane enchanter, robes, a bed for a member, tomes on the shelf and urns to rob. Kaochalit: Morvayn's table and papers, the enchanter, his chest, and at the end the hall itself as a home.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| a Conjuration book lying where a prayer book should | front | `SkillConjuration1`, `SkillConjuration2`, `SkillConjuration3`, `SkillConjuration4`, `SkillConjuration5`, `Book2ReligiousAncestorsandtheDunmer` |
+| a small shrine of Mephala set among the ancestors' things | front | `MephalaShrineSmall`, `DLC2ShrineMephala02` |
+| soul gems offered as Morrowind curios, in a bowl by the ledger | front | `MorrClutterSoulgemBowl`, `MorrClutterSoulgemBasket01`, `MorrClutterSoulgemPile01` |
+| Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty | front and inner | `DLC2DarkElfUrn`, `DLC2DarkElfUrnLidless`, `DLC2DarkElfUrn01AshSalts`, `DLC2DarkElfUrn01Loot`, `AshlanderUrn01`, `AshlanderUrn02` |
+| black soul gems, empty and filled, on stands at the binding table | inner rooms only | `SoulGemBlack`, `SoulGemBlackFilled`, `SoulGemHolder`, `SoulGemHolderWithStand`, `MorrClutterSoulgemPile02`, `MorrClutterSoulgemPile03`, `MorrClutterSoulgemChest` |
+| pulled grave-stakes, stacked like timber and tagged, one lying by each body | inner rooms only | `CIPHTBMRuinsXanGraveStake1`, `CIPHTBMRuinsXanGraveStake2`, `CIPHTBMRuinsXanGraveStake3`, `CIPHTBMRuinsXanGraveStake4`, `CIPHTBMRuinsXanGraveStake5` |
+| coffins used as shipping crates, open and waiting | inner rooms only | `CommonCoffin01`, `CommonCoffinOpen01`, `CommonCoffinOpen02`, `SOMRCoffin01`, `SOMRCoffin02`, `SOMRCoffin03` |
+| a working table of blades, picks and linen for making a body fit to stand | inner rooms only | `RuinsScalpel`, `RuinsScrewTool`, `RuinsEmbalmingPick`, `RuinsScissor`, `RuinsLinenPile01` |
+| Argonian skulls and bones, sorted, never scattered | inner rooms only | `BoneArgSkull`, `BoneArgSkullFull`, `BoneArgSkullFullStatic`, `BoneArgSkullStatic`, `BoneArgTail`, `BoneArgTailStatic`, `CIPHTBMRuinsXanBonePile1`, `CIPHTBMRuinsXanBonePile2`, `CIPHTBMRuinsXanBonePile3` |
+| ash pits with the old dead of the house in them | inner rooms only | `RedoranAshPit01`, `RedoranAshPit02`, `RedoranAshPit03`, `RedoranAshPit01Light`, `RedoranAshPit02Light` |
+| Mephala's altar, webs left on it on purpose | inner rooms only | `DLC2ShrineMephala` |
+| the purple banner | front and inner | `ArgoniaBannerHouseCardruhn` |
+| an arcane enchanter that is used every night | inner rooms only | `CraftingEnchantingWorkbench` |
+
+Sources: story/design/quests/lines/house-cardruhn.md sections 1, 2, 5 (quests 8 and 13), 8; newworld/story/data/db/place_note.jsonl (ovezza, kaochalit); story/lore/topics/sithis-nisswo-shadowscales.md, Other Argonian religion; docs/decisions/0006 point 7 and docs/design/ecology.md, The walking dead.
+
+### House Ulvarys
+
+`house-ulvarys`
+
+**Shows.** A Dunmer counting-house that is proud of being lawful: rolls in racks, a clerk's desk, silver on the scales, a strongbox nobody tries to hide.
+
+**Hides.** What the rolls are. Each is a person, with days added in a second ink.
+
+**Colours and materials.** Lime plaster, dark polished timber, saltrice gold, brown ledger leather, a little silver.
+
+**Light.** A good lantern over the desk, the rest of the room in shade; two watchmen's lights by night. **Sound.** A pen, a lock, someone waiting outside.
+
+**Mark.** No banner is made for it (it cannot be joined). Its mark is its own paper.
+
+**The private or secret room.** No secret room: what is wrong is on the open shelf for anyone who reads it. The strongroom behind is iron, with shackles on a nail that nobody has a use for any longer.
+
+**For the player.** The strongbox, the great roll to steal, a debt to read about and act on.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| racks and piles of work rolls | any room | `ALPAClutterScrolls01`, `ALPAClutterScrolls02`, `ALPAClutterScrolls03`, `ALPAClutterScrolls04`, `ALPAClutterScrolls05`, `ALPAClutterScrolls06`, `ALPAClutterScrolls07`, `ALPAClutterScrolls08`, `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `01scrolls`, `PIANOScrollPile` |
+| the business ledger, open | any room | `TGDummyLedger`, `TGRFOBusinessLedger` |
+| the strongbox | any room | `DLC2TreasStrongBox`, `DLC2RRF05Strongbox`, `SafewithLock` |
+| Dunmer hangings and rugs of the good kind | any room | `Tapestry01`, `Tapestry02`, `Tapestry03`, `TapestryRug01`, `TapestryRug02` |
+| Dunmer urns and a family shrine, dusted | any room | `DLC2DarkElfUrn`, `DunmerShrineVeloth`, `DLC2ShrineBoethiah02` |
+| old shackles | any room | `ImperialWallShackle01` |
+
+Sources: story/design/quests/lines/owing-house.md; story/lore/topics/labour-and-bondage.md; newworld/sources/programmes/thorn.json (Ulvarys).
+
+### The temples of the Nine
+
+`nine-divines`
+
+**Shows.** Cyrodilic temple rooms: altar, benches, flowers for Dibella in Gideon, five small shrines in Thorn.
+
+**Hides.** Nothing but an empty collection box.
+
+**Colours and materials.** Cream, rose, gilt.
+
+**Light.** Many candles and one tall window. **Sound.** Bells are not used; a lute in Dibella's house.
+
+**Mark.** The divine's own statue or shrine.
+
+**The private or secret room.** None.
+
+**For the player.** Blessings, Restoration and Illusion spells, music, teaching.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| the divine's shrine or statue | any room | `StatueDibella`, `StatueDibellaFlower`, `StatueDibellaGold`, `BYOHHouseInteriorPart206ShrineDibella`, `ShrineOfZenithar`, `BYOHHouseInteriorPart191ShrineArkay`, `BYOHHouseInteriorPart193ShrineMara`, `BYOHHouseInteriorPart195ShrineZenithar` |
+| banks of candles | any room | `GlazedCandles01`, `GlazedCandlesStatic`, `ImpCandelabraCandle01`, `ImpCandelabraCandle02`, `SilverCandleStick01` |
+| a lute in Dibella's house | any room | `Lute` |
+
+Sources: newworld/sources/programmes/gideon.json (Dibellaseum); newworld/sources/programmes/thorn.json (Nine); story/lore/topics/foreign-powers.md, The Empire.
+
+### The priests of Saint Roris
+
+`saint-roris`
+
+**Shows.** A Dunmer saint's shrine in a mainly Argonian town: careful, scrubbed and open to all.
+
+**Hides.** That Roris died at the hands of an Argonian revolt, and what people here think of that.
+
+**Colours and materials.** Ash-white, saffron, dark timber.
+
+**Light.** Hanging censers, lanterns, a bank of candles before the saint. **Sound.** Chanting in Dunmeris.
+
+**Mark.** None made; the saint himself is the sign.
+
+**The private or secret room.** The vestry has the old Dres gifts, put away.
+
+**For the player.** A blessing, a pilgrim's bed, a Restoration book.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| a Dunmer saint's shrine | any room | `DunmerShrineVeloth`, `DunmerShrineNerevar`, `DunmerShrineAralor01`, `DunmerShrineDelyn`, `DunmerShrineFelms01`, `DunmerShrineJiub` |
+| censers | any room | `DDRCenserHanging`, `DDRCenserFloor` |
+| ash urns of the faithful | any room | `DLC2DarkElfUrn`, `AshlanderUrn01` |
+| Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLantern03`, `DLC2DarkElfLanternGlow01` |
+| Dunmer temple hangings | any room | `Tapestry04`, `Tapestry05`, `Tapestry06`, `DLC2BannerTemple01` |
+
+Sources: story/lore/topics/history-timeline.md:66; story/lore/loading-facts.json:5868; newworld/sources/programmes/thorn.json (SaintRoris).
+
+### The saltrice gangs
+
+`saltrice-gangs`
+
+**Shows.** Field labourers' common hall: one great pot, a board of day work, sickles by the door.
+
+**Hides.** Who has run from an Owing and is asleep in the loft.
+
+**Colours and materials.** Rice gold, mud, washed-out blue.
+
+**Light.** The cooking fire and the open door. **Sound.** A work song, bowls.
+
+**Mark.** None.
+
+**The private or secret room.** No hidden room, only a loft nobody mentions.
+
+**For the player.** Cheap food, the common pot, rice to sell to the foreman.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| saltrice, sheaved, cooked and baked | any room | `ArgoniaPackHarvCITSSaltrice`, `ArgoniaPackHarvCITSSaltriceINGR`, `ArgoniaPackHarvCITSSaltriceLeaf`, `SaltriceNoodles`, `SaltriceFlatbread`, `SOMRSaltricePorridge` |
+| baskets, stacked | any room | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `CIPHTBMNativeBasket` |
+| a drum and a bone flute | any room | `InstrumentDrumSTATIC`, `00GV_Drum`, `SaxhleelBoneFlute` |
+
+Sources: newworld/sources/programmes/thorn.json (Canal14); story/lore/topics/labour-and-bondage.md.
+
+### The smuggling rings of Thorn and Gideon South Watch
+
+`smugglers`
+
+**Shows.** A hide store: skins, salt, a smell that ends most searches.
+
+**Hides.** Moon sugar in the hides, a counting room over the shop, the nights the fort gate is left open.
+
+**Colours and materials.** Raw hide, salt white, sugar crystal.
+
+**Light.** Shuttered. One lamp on the scales. **Sound.** Scraping, a barge knocking.
+
+**Mark.** None.
+
+**The private or secret room.** The counting room is as neat as the shop is foul.
+
+**For the player.** A fence, moon sugar and skooma, the tally that says which night.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| hides over everything | front | `CrocodilePelt`, `SwampStalkerHide`, `mihailcrocodileleatherSALT`, `SwampLeviathanHide` |
+| moon sugar and skooma | inner rooms only | `01skooma`, `patMoonSugarBarrel01`, `patMoonSugarBarrel02`, `DwaSpMoonSugar`, `patSkoomaChest` |
+| the ring's tally and money | inner rooms only | `TGDummyLedger`, `CoinPurseLarge`, `patStrongBox`, `SafewithLock` |
+
+Sources: newworld/sources/research/places/northeast.json:274; newworld/sources/programmes/thorn.json (HideStore, Canal13_1).
+
+### The Vicecanons
+
+`vicecanons`
+
+**Shows.** A magistrate's room in a Dunmer-built house: evidence on a table, benches facing one seat, tea.
+
+**Hides.** The gifts that arrived this month.
+
+**Colours and materials.** Lime white, dark timber, one good rug.
+
+**Light.** Lanterns over the hearing table. **Sound.** People waiting their turn.
+
+**Mark.** None made; the room is known by its board and its bench.
+
+**The private or secret room.** The locked chest of stolen goods and the log the captives were written in.
+
+**For the player.** Pay a bounty, hand in evidence, a Speech book, the stolen-goods chest.
+
+| Signature thing | Where it is seen | Held pieces |
+|---|---|---|
+| evidence set out and labelled | any room | `Lockpick`, `CoinPurseSmall`, `01skooma` |
+| case papers | any room | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `PaperRoll`, `PIANOScrollPile` |
+| the clerk's desk and lectern | any room | `DLC2CommonDesk01`, `NobleLectern01`, `NobleDesk01` |
+| Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLanternGlow01`, `DLC2DarkElfLanternGlow04` |
+| a Dunmer rug or hanging | any room | `TapestryRug01`, `TapestryRug02`, `Tapestry01` |
+| the watch's racked arms | any room | `WeaponRackMid`, `01weaponrack2`, `WeaponRackPlaque` |
+
+Sources: story/lore/thorn.md:6-8; story/lore/extrapolation/argonia-4e201-state.md sections 1, 2.2 and 4; newworld/sources/programmes/thorn.json (rule).
+
 ## The people who need a bed and a place to work
 
 | Who | What they do | People | Sleeps in | Works at | Their day | Firm | State |

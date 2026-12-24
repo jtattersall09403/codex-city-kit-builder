@@ -24,6 +24,14 @@ def lining(f,width,slope,top,rise,thickness,station,*,bay=3.2):
     # Divide long faces at the supporting ties. Single unbroken boards
     # are appropriate on a square turret or the short return of a hip.
     count=round((width-1.16)/bay)
+    if getattr(f,'lean',False):
+        # One face a board, the gap between two drawn by the change of grain.
+        z=-thickness-.02
+        for i in range(n):
+            lo,hi=edge(i),edge(i+1);uv=[(-half(lo,z),lo),(half(lo,z),lo),(half(hi,z),hi),(-half(hi,z),hi)][::-1]
+            f.face('cedar',[(x,y,z) for x,y in uv],((i*.413+station*.831)%1,(i*.719+station*.313)%1),[(y,x) for x,y in uv])
+        for y,back in ((edge(0),1),(edge(n),-1)):f.face('cedar',[(-half(y,z),y,z),(half(y,z),y,z),(half(y,z),y,-thickness+.012),(-half(y,z),y,-thickness+.012)][::back])
+        return
     for i in range(n):
         lo,hi=edge(i)+.0028,edge(i+1)-.0028
         phase=i*3.143+station*1.13

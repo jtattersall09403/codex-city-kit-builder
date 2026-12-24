@@ -84,6 +84,10 @@ def _stone(f,rng,mat,width,depth,lift,project=None,*,thin=False):
     settle=rng.uniform(-.0037,.0023)
     phase=rng.uniform(0,2*pi)
     shift=rng.random(),rng.random()
+    if getattr(f,'lean',False):
+        # A flat stone. The joint is a real one: the stones stop short of each other over the darker bed.
+        g=.007;z=lambda x,y:(lift(x,y)+settle+tilt[0]*x/a+tilt[1]*y/b)*(.54 if thin else 1);uv=[(-a+g,-b+g),(a-g,-b+g),(a-g,b-g),(-a+g,b-g)]
+        return f.face(mat,[(*project(x,y),z(x,y)) if project else (x,y,z(x,y)) for x,y in uv],shift,uv=uv)
     wear=rng.uniform(.001,.006)
     def point(x,y,z):
         if thin:z*=.54
@@ -240,6 +244,8 @@ def tessera(f,material,x,y,length,width,height,bed,cut,*,a=0.):
     if min(length,width)<.04 or min(height,bed)<.008:
         raise ValueError('invalid inset tile dimensions')
     A,B=length/2,width/2
+    if getattr(f,'lean',False):
+        with f.at(x,y,0,a):return f.face(material,[(-A,-B,height),(A,-B,height),(A,B,height),(-A,B,height)],((x*1.72+y*.39)%1,(y*1.51+x*.37)%1))
     edge=.0042+.0005*(cut%3)
     lost=(cut%4)
     corners=[(-1,-1),(1,-1),(1,1),(-1,1)]

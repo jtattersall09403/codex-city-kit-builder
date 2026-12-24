@@ -41,17 +41,18 @@ def cast(f,m,x,y,profile,n=12,*,wall=None,lands=()):
  if (len(profile)<2 or not np.isfinite(profile).all() or min(r for _,r in profile)<=0
      or any(not 0<i<len(profile)-1 for i in lands)):
   raise ValueError('invalid casting profile')
- game=getattr(f,'profile','source')=='game'
+ game=getattr(f,'profile','source')=='game';lean=getattr(f,'lean',False)
  if wall is not None:
   if not np.isfinite(wall) or wall<=0 or any(b[0]<=a[0] for a,b in zip(profile,profile[1:])) or min(r for _,r in profile)<=wall:
    raise ValueError('invalid hollow band')
  elif f.lod or (not game and not lands):
   return f.turn(m,x,y,profile,n)
  peak=max(r for _,r in profile)
- if f.lod:n=max(6,n//2)
+ if lean:n=9
+ elif f.lod:n=max(6,n//2)
  elif game:n=count(peak)
  else:n=circle(peak,n,m)
- shape=profile if f.lod else section(profile) if game else cut_profile(profile,m)
+ shape=profile if f.lod or lean else section(profile) if game else cut_profile(profile,m)
  if wall is not None:
   shape=list(shape)+[(h,r-wall) for h,r in reversed(profile)]
  X,Y,Z=f.org+f.R@[x,y,profile[0][0]]

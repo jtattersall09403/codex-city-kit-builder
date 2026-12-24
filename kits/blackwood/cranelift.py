@@ -16,10 +16,10 @@ def shaft(f,m,x,u,y,z,r):
  axle(f,m,y,z,[(min(x,u),r),(max(x,u),r)])
 
 def wheel_band(f,x,y,z,inset,r,d):
- n=12 if f.lod else 32 if compact(f) else circle(r,24,'iron')
+ n=12 if f.lod else 20 if getattr(f,'lean',False) else 32 if compact(f) else circle(r,24,'iron')
  e=min(.006,(r-inset)*.15)
  rows=[]
- for b,h in [(-d,r-e),(-d+e,r),(d-e,r),(d,r-e),(d,inset),(-d,inset),(-d,r-e)]:
+ for b,h in [(-d,r),(d,r),(d,inset),(-d,inset),(-d,r)] if getattr(f,'lean',False) else [(-d,r-e),(-d+e,r),(d-e,r),(d,r-e),(d,inset),(-d,inset),(-d,r-e)]:
   rows.append([(x+b,y+h*cos(t),z+h*sin(t)) for t in np.arange(n)*tau/n])
  f.loft('iron',rows,cap=False)
 
@@ -81,7 +81,7 @@ def plinth(f):
       lip=h*(sin(pi*t)**.52)*r.uniform(.46,1.19)
       points.append([(a,y+.011,z-.008),(a,y-.004,z-.003),
                      (a,y-.006,z+.005+lip*.62),(a,y+.006,z+.011+lip)])
-     if compact(f):points=[points[i] for i in (0,3,8,12,15)]
+     if compact(f):points=[points[i] for i in ((0,8,15) if getattr(f,'lean',False) else (0,3,8,12,15))]
      f.loft('splash',[p[::-1] for p in points])
      if z<.12:
       for q in range(8):
@@ -91,7 +91,7 @@ def plinth(f):
        if compact(f):
         # Preserve the two material-offset draws of each source tuft.
         r.random();r.random()
-        if q%3:continue
+        if q%(7 if getattr(f,'lean',False) else 3):continue
         f.slab('moss',[(a-width*.5,v-height*.5),(a+width*.5,v-height*.3),
                       (a+width*.26,v+height*.5),(a-width*.34,v+height*.23)],y-.005,.009)
        else:b('moss',a,y-.005,v,width,.009,height,.003)
