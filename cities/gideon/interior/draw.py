@@ -17,8 +17,8 @@ OUT = ROOT / 'cities/gideon/progress/rooms'
 VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Sentence', Lodge4='Return',
             SmithyShop=((1.5, -1.8, 1.65), (-3.0, -.1, 1.15)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Home15='Entry', Home30='Entry', Vesting='Press', Retreat='Cell', Shopfloor='Sales', 
             HomeCastleGateTollHouse='Loft', **{k: 'Lights' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
-            **{k: 'Loft' for k in ('Home24', 'Home33')}, **{k: 'Entry' for k in ('Home16', 'Home23', 'Home29', 'Home31', 'Home37')},
-            **{k: 'Work' for k in ('Home36', 'Home38', 'Home41', 'HomeDyer', 'HomeWeaver')})      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
+            **{k: 'Loft' for k in ('Home24', 'Home33')}, **{k: 'Entry' for k in ('Home16', 'Home23', 'Home29', 'Home31', 'Home37', 'HomeWeaver')},
+            **{k: 'Work' for k in ('Home36', 'Home38', 'Home41', 'HomeDyer')})      # where the room is known by one thing in it, or the fullest view is of the underside of a stair; a view of the room, or an eye and what it looks at
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
@@ -137,9 +137,19 @@ def grained(t, metres):
 def exact(name):
     """The room as its kit builds it: (triangles, material, names, how each lies on its sheet), or None where no kit registers it.
     The packed room is rounded to a centimetre, which drops the face of a thin band, and it holds no lay of the sheets."""
+    ours, path = {k: sys.modules.pop(k) for k in ('joinery',) if k in sys.modules}, sys.path[:]       # the kit has a joinery of its own
+    sys.path[:0] = [str(ROOT / 'kits' / k) for k in ('core', 'materials', 'blackwood')]
+    try:
+        return built(name)
+    finally:
+        sys.path[:] = path
+        sys.modules.pop('joinery', None)
+        sys.modules.update(ours)
+
+
+def built(name):
     import importlib
     import re
-    sys.path[:0] = [str(ROOT / 'kits' / k) for k in ('materials', 'blackwood') if str(ROOT / 'kits' / k) not in sys.path]
     from fabric import Fabric
     from base_stock import lib as stock
     lib, rec, parts = dict(stock), json.loads((HERE / 'rooms' / name / 'room.json').read_text()), []
