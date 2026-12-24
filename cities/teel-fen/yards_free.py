@@ -4,7 +4,7 @@ import math
 import plan
 
 
-def tufts(g, n=5200):
+def tufts(g, n=11000):
     seat = [(x, y, 6. if k == "Beast" else 3.6 if k == "House" else .55) for k, x, y, *_ in plan.seated()]
     out = []
     while len(out) < n:
@@ -18,5 +18,5 @@ def tufts(g, n=5200):
             continue
         if plan.walked(x, y):
             continue
-        out.append((x, y, g.uniform(.35, .8) if y > -36 or x > -95 else g.uniform(1.0, 1.5)))
+        out.append((x, y, g.uniform(.25, .75) if y > -36 or x > -95 else g.uniform(1.0, 1.5)))
     return out

@@ -1,0 +1,9 @@
+{"room": "BodyNorth", "kind": "store", "about": "the north end of the hollow body, by the hole where a neck would be", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "crate"}, "user": "the sap-takers", "why": "turned over for a table", "pose": [-123.34, -8.75, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "jar-1", "piece": "murk jar", "role": "store", "put": {"fills": "jars"}, "user": "the sap-takers", "why": "one of five, stopped with clay", "pose": [-123.2, -9.8, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "jar-2", "piece": "murk jar", "role": "store", "put": {"at": "jar-1", "side": "right", "gap": 0.08}, "user": "the sap-takers", "why": "one of five", "pose": [-123.2, -10.196, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "jar-3", "piece": "murk jar", "role": "store", "put": {"at": "jar-1", "side": "front", "gap": 0.08}, "user": "the sap-takers", "why": "one of five", "pose": [-123.592, -9.8, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "jar-4", "piece": "murk jar", "role": "store", "put": {"at": "jar-2", "side": "right", "gap": 0.1}, "user": "the sap-takers", "why": "one of five", "pose": [-123.2, -10.612, 0.0, 4.7124], "form": "King of the Murkmire.esp:0A3261"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way from the round hole down the body"}]}

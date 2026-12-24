@@ -13,6 +13,7 @@ def woman(face):
     F = Figure(400, 1.)
     F.mat = SKIN
     B, M = F.B, F.M
+    B.fine = 1.7           # her bark is the closest of all
     # she sits on her heels: shins along the ground behind the knees
     hip = V(0, -.16, .36)
     F.torso(hip, V(.0, -.135, .535), V(.006, -.105, .735), V(.004, -.085, .905), .94, .74)
@@ -25,8 +26,12 @@ def woman(face):
         F.runs += [[S], [L, F.trunk]]
     F.feet = [(V(-.13, .25, 0), X), (V(.13, .25, 0), X), (V(0, -.20, 0), X)]
     # one hand is held out, as if somebody were to put something in it; the other lies in her lap
-    a = F.arm(-1, (-.235, -.02, .60), (-.155, .235, .575), (-.152, -.095, .845), .84, .04)
-    b = F.arm(1, (.225, -.045, .575), (.085, .165, .415), (.152, -.095, .845), .84, .04)
+    a = F.arm(-1, (-.235, -.02, .60), (-.155, .235, .575), (-.152, -.095, .845), .93, .05)
+    b = F.arm(1, (.225, -.045, .575), (.085, .165, .415), (.152, -.095, .845), .93, .05)
+    for q in (-1, 1):       # the slope from the neck to the shoulder, and the flesh before the arm
+        B.limb([(q*.02, -.090, .950), (q*.085, -.097, .893), (q*.150, -.097, .846)], [.044, .050, .058], .06, n=6)
+        B.limb([(q*.055, -.085, .770), (q*.148, -.092, .826)], [.085, .056], .05)
+        del B.limbs[-2:]       # shape only: the bark there is the trunk's
     F.tail((.03, -.36, .22), (.18, -.62, .09), (.46, -.76, .055), (.74, -.62, .04), (.90, -.36, -.02), r=.080, root=(0, -.25, .30))
     neck, at, look = V(.004, -.085, .905), V(.010, -.020, 1.085), V(-.10, 1, -.30)
     P = F.head(at, look, .97, eyes=False, neck=neck, horns=0, jaw=.90) if not face else F.head(at, look, .97, neck=neck, horns=0, jaw=.90)
@@ -42,7 +47,7 @@ def woman(face):
     # two low horns that sweep back, and between them a mane of fine roots, as a woman's plumes
     for q in (-1, 1):
         c = P(q*.055, -.035, .052)
-        tube(M, [c, c+(u*.30+r*q*.45-f*.6)*.075, c+(u*.30+r*q*.62-f*1.25)*.135, c+(u*.62+r*q*.45-f*1.55)*.180], [.017, .013, .009, .004], 5, STRAND, .95)
+        tube(M, [c, c+(u*.34+r*q*.40-f*.6)*.050, c+(u*.26+r*q*.52-f*1.25)*.080, c+(u*.40+r*q*.42-f*1.70)*.105], [.016, .013, .009, .004], 5, STRAND, .95)
     g = np.random.default_rng(12)
     for i in range(15):
         q = (i-7)/7

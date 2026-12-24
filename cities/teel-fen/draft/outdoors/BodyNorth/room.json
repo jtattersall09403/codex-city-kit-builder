@@ -1,0 +1,111 @@
+{
+ "shell": "BodyNorth",
+ "title": "Inside the body, by the round hole",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  140.0
+ ],
+ "turn": 0,
+ "operator": "the sap-takers",
+ "arrival": [
+  -124.0,
+  -6.9,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the round hole",
+   "kind": "way in",
+   "position": [
+    -124.0,
+    -6.9,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -124.0,
+    -6.9,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "lamp",
+   "kind": "lantern",
+   "at": [
+    -123.9,
+    -10.2,
+    2.35
+   ],
+   "width": 0.12,
+   "light": true,
+   "fixture": "lantern"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "crate",
+   "position": [
+    -123.34,
+    -8.75,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    0.4
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jars",
+   "position": [
+    -123.2,
+    -9.8,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.35,
+    0.35,
+    0.4
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -126.0,
+    -12.399999999999999,
+    0.0
+   ],
+   "hi": [
+    -122.0,
+    -6.599999999999998,
+    3.0
+   ],
+   "floor": 23.2,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Argonian"
+ }
+}

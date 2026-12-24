@@ -1,0 +1,6 @@
+{"room": "Creek", "kind": "ring", "about": "the head of the creek, where the cook leaves the spears", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "catch", "piece": "net basket", "role": "store", "put": {"at": "rest", "side": "left", "gap": 0.35}, "user": "Paa-shei", "why": "for eels, still wet", "pose": [68.091, 4.944, 0.0, 3.4916], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "line", "piece": "rope coil", "role": "store", "put": {"at": "catch", "side": "front", "gap": 0.15}, "user": "Paa-shei", "why": "to come back along when the fog is down", "pose": [67.86, 5.576, 0.0, 3.4916], "form": "ware:RopeCoil"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the bank"}]}

@@ -17,7 +17,7 @@ def make(k):
     import last
     import people
     return dict(people=people.pieces, last=last.pieces, beast=lambda: dict(Beast=beast.near()[0]),
-                egg=lambda: dict(House=egg.house(), Hearth=egg.hearth(), Mouth=egg.mouth(), Gap=egg.gap()))[k]()
+                egg=lambda: dict(House=egg.house(), Hearth=egg.hearth(), Mouth=egg.mouth(), Gap=egg.gap(), Rest=egg.rest()))[k]()
 
 
 def remembered(k, files, f):
@@ -72,3 +72,10 @@ def finished():
         shade.place(dict(LastFaced=faced), [("LastFaced", *r[1:])], extra=[land], low=.42, reach=1.6, store=MAPS/"shade2.pkl")
         P["LastFaced"] = faced
     return P
+
+
+def far():
+    """The far model of each piece over 512 units (7.3 metres), and of the egg: meshed again from the same masses, coarse."""
+    import beast
+    import egg
+    return remembered("far", ("stock", "beast", "egg"), lambda: dict(Beast=beast.far(), House=egg.house_far(), Mouth=egg.mouth_far()))

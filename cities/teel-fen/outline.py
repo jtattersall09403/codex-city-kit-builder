@@ -52,7 +52,7 @@ def shot(T, eye, aim, wide):
     return I.resize((W, H), Image.LANCZOS)
 
 
-VIEWS = {"From the road, north-west of the tree": ((18, 54, 4.6), (34, 0), 84), "The near half, from the south": ((14, -46, 4.6), (18, 0), 84), "The far half, from the south": ((-88, -64, 4.6), (-84, 0), 80), "From the south-west, over the other water": ((-150, -58, 3.6), (-112, -10), 64)}
+VIEWS = {"From the road, north-west of the tree": ((18, 54, 4.6), (34, 0), 84), "The near half, from the south": ((14, -46, 4.6), (18, 0), 84), "The far half, from the south": ((-74, -64, 4.6), (-70, 0), 80), "From the south-west, over the other water": ((-150, -58, 3.6), (-112, -10), 64)}
 
 
 def main():

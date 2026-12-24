@@ -1,0 +1,12 @@
+{"room": "Egg", "kind": "home", "about": "the inside of the egg: three beds round the wall and a fire of nobody's own outside", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed-heem", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-w"}, "user": "Heem-Jasa", "must": true, "why": "by the doorway, so that she sees the tree when she wakes", "pose": [53.193, 21.654, 0.0, 2.8973], "form": "ware:ReedPallet"},
+  {"id": "bed-paa", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-e"}, "user": "Paa-shei", "must": true, "why": "nearest to the pot outside", "pose": [56.055, 20.94, 0.0, 6.0389], "form": "ware:ReedPallet"},
+  {"id": "bed-hul", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-n"}, "user": "Hulzeeth", "must": true, "why": "furthest from the light: this one sleeps by day", "pose": [54.957, 22.631, 0.0, 1.3264], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "small chest", "role": "container", "put": {"fills": "by-door-w"}, "owner": "Heem-Jasa", "contents": "household", "lock": 0, "why": "what the three of them have, and nobody has ever tried the lid", "pose": [53.175, 20.113, 0.0, 1.3265], "form": "ware:OakChestSmallStore"},
+  {"id": "table", "piece": "saxhleel small table", "role": "table", "put": {"fills": "by-door-e"}, "user": "Paa-shei", "why": "low, so that one can eat sitting on a bed", "pose": [55.353, 19.59, 0.0, 4.4681], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "clothes", "piece": "deep basket", "role": "store", "put": {"fills": "nook-w"}, "user": "Hulzeeth", "why": "a cloak for the fog, shared", "pose": [53.614, 22.868, 0.0, 0.5411], "form": "ware:DeepBasket"},
+  {"id": "roots", "piece": "lidded basket", "role": "store", "put": {"fills": "nook-e"}, "user": "Paa-shei", "why": "roots for the pot, out of the damp", "pose": [56.253, 22.21, 0.0, 5.2534], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "Paa-shei", "amount": "few", "why": "a wooden bowl, a cup and a candle"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the middle, where all three stand up in the morning"}]}

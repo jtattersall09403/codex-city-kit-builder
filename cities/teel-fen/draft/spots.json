@@ -1,0 +1,747 @@
+[
+ {
+  "id": "arrive.road",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -78130.0,
+   142046.0,
+   184.8
+  ],
+  "turn": 2.6422,
+  "metres": [
+   41.0,
+   14.0,
+   2.64
+  ],
+  "for": "on the road's side: the tree, the egg and the near figures together"
+ },
+ {
+  "id": "tree.hist",
+  "need": "teel-fen",
+  "kind": "tree",
+  "at": [
+   -77521.0,
+   141374.0,
+   159.6
+  ],
+  "turn": 1.2,
+  "metres": [
+   49.7,
+   4.4,
+   2.28
+  ],
+  "for": "the game's own young Hist stands here, sick, healed or dead, with its sap pool, eggs and nests; turn 1.2 radians as our records give it",
+  "ours": "held"
+ },
+ {
+  "id": "thing.mn03.sealed-scar",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -77398.5,
+   141356.5,
+   257.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   51.45,
+   4.15,
+   3.68
+  ],
+  "for": "low on the tree's east side over the pool, 1.4 metres up: the cut closed over with grey paste"
+ },
+ {
+  "id": "stand.sealed-scar",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -77073.0,
+   141332.0,
+   122.5
+  ],
+  "turn": -1.5708,
+  "metres": [
+   56.1,
+   3.8,
+   1.75
+  ],
+  "for": "clear ground for one to stand and look at the cut over the pool"
+ },
+ {
+  "id": "npc.mn.heem-jasa",
+  "need": "teel-fen",
+  "kind": "kneel",
+  "at": [
+   -78025.0,
+   141500.0,
+   175.1
+  ],
+  "turn": 1.8158,
+  "metres": [
+   42.5,
+   6.2,
+   2.502
+  ],
+  "for": "her kneel on the tree's west side, on a mat; she trades and teaches here from morning to dusk"
+ },
+ {
+  "id": "bed.heem-jasa",
+  "need": "teel-fen",
+  "kind": "bed",
+  "at": [
+   -77276.5,
+   142581.8,
+   151.9
+  ],
+  "turn": -2.8973,
+  "metres": [
+   53.193,
+   21.654,
+   2.17
+  ],
+  "for": "heem-jasa's bed in the egg"
+ },
+ {
+  "id": "bed.hulzeeth",
+  "need": "teel-fen",
+  "kind": "bed",
+  "at": [
+   -77153.0,
+   142650.2,
+   151.9
+  ],
+  "turn": -1.3264,
+  "metres": [
+   54.957,
+   22.631,
+   2.17
+  ],
+  "for": "hulzeeth's bed in the egg"
+ },
+ {
+  "id": "bed.paa-shei",
+  "need": "teel-fen",
+  "kind": "bed",
+  "at": [
+   -77076.1,
+   142531.8,
+   151.9
+  ],
+  "turn": 0.2443,
+  "metres": [
+   56.055,
+   20.94,
+   2.17
+  ],
+  "for": "paa-shei's bed in the egg"
+ },
+ {
+  "id": "work.paa-shei",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -77521.8,
+   142508.3,
+   153.7
+  ],
+  "turn": 1.4443,
+  "metres": [
+   49.688,
+   20.604,
+   2.196
+  ],
+  "for": "Paa-shei at the pot under the egg's lip"
+ },
+ {
+  "id": "work.spears",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -76316.4,
+   141314.8,
+   33.0
+  ],
+  "turn": -0.35,
+  "metres": [
+   66.909,
+   3.555,
+   0.472
+  ],
+  "for": "Paa-shei at the spear rest at the creek's head"
+ },
+ {
+  "id": "thing.spears",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -76338.0,
+   141374.0,
+   114.6
+  ],
+  "turn": -0.35,
+  "metres": [
+   66.6,
+   4.4,
+   1.637
+  ],
+  "for": "three held fish spears lean on the forked rest",
+  "ours": "held"
+ },
+ {
+  "id": "figure.last",
+  "need": "teel-fen",
+  "kind": "switch",
+  "at": [
+   -77496.5,
+   140915.5,
+   143.4
+  ],
+  "turn": -0.1396,
+  "metres": [
+   50.05,
+   -2.15,
+   2.049
+  ],
+  "for": "the last figure, her face still smooth: on until the tree is healed",
+  "key": "ARGTeelLast",
+  "on": true
+ },
+ {
+  "id": "figure.last.faced",
+  "need": "teel-fen",
+  "kind": "switch",
+  "at": [
+   -77496.5,
+   140915.5,
+   143.4
+  ],
+  "turn": -0.1396,
+  "metres": [
+   50.05,
+   -2.15,
+   2.049
+  ],
+  "for": "the same figure with her face, in the same place and pose: off until the tree is healed",
+  "key": "ARGTeelLastFaced",
+  "on": false
+ },
+ {
+  "id": "vision",
+  "need": "teel-fen",
+  "kind": "view",
+  "at": [
+   -75820.0,
+   140086.0,
+   114.8
+  ],
+  "turn": -1.5829,
+  "metres": [
+   74.0,
+   -14.0,
+   1.64
+  ],
+  "for": "the tree, the wooden people and the beast's back in one look",
+  "bearing": 269.3,
+  "eye": 1.62
+ },
+ {
+  "id": "npc.mn03.sap-taker-1",
+  "need": "teel-fen",
+  "kind": "sit",
+  "at": [
+   -89911.0,
+   139540.0,
+   138.6
+  ],
+  "turn": 3.1416,
+  "metres": [
+   -127.3,
+   -21.8,
+   1.98
+  ],
+  "for": "one sits among the legs at the south end, back to the north end",
+  "seat": 0.445
+ },
+ {
+  "id": "npc.mn03.sap-taker-2",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -90044.0,
+   139596.0,
+   138.6
+  ],
+  "turn": -2.3562,
+  "metres": [
+   -129.2,
+   -21.0,
+   1.98
+  ],
+  "for": "one stands facing south-west, back to the north end"
+ },
+ {
+  "id": "npc.mn03.sap-taker-3",
+  "need": "teel-fen",
+  "kind": "sleep",
+  "at": [
+   -89890.0,
+   139736.0,
+   138.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -127.0,
+   -19.0,
+   1.98
+  ],
+  "for": "one is asleep on a mat, head to the hollow"
+ },
+ {
+  "id": "thing.mn.unbound-note",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -89639.4,
+   140460.5,
+   163.1
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -123.42,
+   -8.65,
+   2.33
+  ],
+  "for": "on the crate at the north end inside the body",
+  "ours": "held"
+ },
+ {
+  "id": "thing.mn.sap-jar",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -89672.3,
+   140432.5,
+   140.0
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -123.89,
+   -9.05,
+   2.0
+  ],
+  "for": "beside the crate, with four more clay jars",
+  "ours": "held"
+ },
+ {
+  "id": "way.neck",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -89673.0,
+   140716.0,
+   138.6
+  ],
+  "turn": 3.1416,
+  "metres": [
+   -123.9,
+   -5.0,
+   1.98
+  ],
+  "for": "the quiet way in: the round hole at the north end, a person's step from the ground, beside the crate",
+  "wide": 2.2,
+  "high": 2.2
+ },
+ {
+  "id": "way.legs",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -89862.0,
+   139596.0,
+   138.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -126.6,
+   -21.0,
+   1.98
+  ],
+  "for": "the open way in, between the first leg and the middle one",
+  "wide": 5.4,
+  "high": 2.4
+ },
+ {
+  "id": "way.legs.north",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -89862.0,
+   140114.0,
+   138.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -126.6,
+   -13.6,
+   1.98
+  ],
+  "for": "the open way in, between the middle leg and the last",
+  "wide": 5.4,
+  "high": 2.4
+ },
+ {
+  "id": "bow.sedge",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -91360.0,
+   138056.0,
+   173.6
+  ],
+  "turn": 0.7071,
+  "metres": [
+   -148.0,
+   -43.0,
+   2.48
+  ],
+  "for": "the archer's way: the rising ground south of the beast, from which all three are seen",
+  "wants": "tall sedge, 1.2 to 1.5 metres, 7 by 4 metres round this point: our side's plants"
+ },
+ {
+  "id": "way.south-east",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -77010.0,
+   140926.0,
+   122.5
+  ],
+  "turn": 2.4573,
+  "metres": [
+   57.0,
+   -2.0,
+   1.75
+  ],
+  "for": "clear ground from the tree south-east round the creek's head",
+  "line": [
+   [
+    -77010.0,
+    140926.0,
+    122.5
+   ],
+   [
+    -76520.0,
+    140436.0,
+    128.1
+   ],
+   [
+    -75680.0,
+    139946.0,
+    116.9
+   ],
+   [
+    -75120.0,
+    139106.0,
+    143.5
+   ],
+   [
+    -74840.0,
+    138126.0,
+    60.9
+   ]
+  ],
+  "wide": 3.0
+ },
+ {
+  "id": "walk.line",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -77906.0,
+   140702.0,
+   160.6
+  ],
+  "turn": -1.5708,
+  "metres": [
+   44.2,
+   -5.2,
+   2.294
+  ],
+  "for": "Hulzeeth's walk along the south side of the line to the last post, clear of every arm",
+  "line": [
+   [
+    -77906.0,
+    140702.0,
+    160.6
+   ],
+   [
+    -78242.0,
+    140730.0,
+    177.1
+   ],
+   [
+    -78578.0,
+    140754.5,
+    190.5
+   ],
+   [
+    -78893.0,
+    140613.1,
+    197.1
+   ],
+   [
+    -79229.0,
+    140691.5,
+    202.2
+   ],
+   [
+    -79565.0,
+    140782.5,
+    215.5
+   ],
+   [
+    -79845.0,
+    140639.0,
+    221.9
+   ],
+   [
+    -80181.0,
+    140723.0,
+    231.7
+   ],
+   [
+    -80517.0,
+    140681.0,
+    238.8
+   ],
+   [
+    -80853.0,
+    140814.0,
+    240.0
+   ],
+   [
+    -81119.0,
+    140649.5,
+    240.2
+   ],
+   [
+    -81455.0,
+    140663.5,
+    247.8
+   ],
+   [
+    -81791.0,
+    140602.6,
+    256.4
+   ],
+   [
+    -82127.0,
+    140574.6,
+    270.2
+   ],
+   [
+    -82463.0,
+    140690.1,
+    270.8
+   ],
+   [
+    -82771.0,
+    140555.0,
+    270.6
+   ],
+   [
+    -83107.0,
+    140553.6,
+    271.0
+   ],
+   [
+    -83436.0,
+    140523.5,
+    273.7
+   ],
+   [
+    -83765.0,
+    140466.1,
+    280.0
+   ],
+   [
+    -84083.5,
+    140551.5,
+    288.3
+   ],
+   [
+    -84416.0,
+    140532.6,
+    287.7
+   ],
+   [
+    -84752.0,
+    140466.1,
+    284.0
+   ],
+   [
+    -85088.0,
+    140504.6,
+    267.8
+   ],
+   [
+    -85256.0,
+    140492.0,
+    264.1
+   ]
+  ],
+  "wide": 1.5,
+  "high": 2.1
+ },
+ {
+  "id": "walk.line.end",
+  "need": "teel-fen",
+  "kind": "stand",
+  "at": [
+   -85256.0,
+   140492.0,
+   264.1
+  ],
+  "turn": -1.6998,
+  "metres": [
+   -60.8,
+   -8.2,
+   3.773
+  ],
+  "for": "the last post: the walk ends here and turns back"
+ },
+ {
+  "id": "walk.minder",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -77948.0,
+   141626.0,
+   182.3
+  ],
+  "turn": 0.8223,
+  "metres": [
+   43.6,
+   8.0,
+   2.604
+  ],
+  "for": "from the kneel to the bed in the egg",
+  "line": [
+   [
+    -78025.0,
+    141584.0,
+    179.8
+   ],
+   [
+    -77920.0,
+    141871.0,
+    178.2
+   ],
+   [
+    -77249.1,
+    142264.7,
+    145.1
+   ],
+   [
+    -77215.3,
+    142400.6,
+    149.8
+   ]
+  ],
+  "wide": 1.5
+ },
+ {
+  "id": "way.slump",
+  "need": "teel-fen",
+  "kind": "way",
+  "at": [
+   -81392.0,
+   141318.0,
+   256.2
+  ],
+  "turn": 0.0,
+  "metres": [
+   -5.6,
+   3.6,
+   3.66
+  ],
+  "for": "the slope down to the dark between two roots",
+  "wide": 1.5
+ },
+ {
+  "id": "loved.hat",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -78225.9,
+   140962.8,
+   293.3
+  ],
+  "turn": 1.189,
+  "metres": [
+   39.631,
+   -1.475,
+   4.19
+  ],
+  "for": "a straw hat on the head of one who is nearly right",
+  "ours": "held",
+  "on": "Figure12b"
+ },
+ {
+  "id": "loved.scarf",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -78802.4,
+   140733.6,
+   270.6
+  ],
+  "turn": 1.423,
+  "metres": [
+   31.394,
+   -4.749,
+   3.865
+  ],
+  "for": "a scarf round the neck of the child",
+  "ours": "held",
+  "on": "Figure11a"
+ },
+ {
+  "id": "loved.bowl",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -79260.0,
+   140817.5,
+   207.6
+  ],
+  "turn": 0.0,
+  "metres": [
+   24.858,
+   -3.551,
+   2.965
+  ],
+  "for": "a wooden bowl at the feet of the one whose face is on the chest",
+  "ours": "held",
+  "on": "Figure09c"
+ },
+ {
+  "id": "loved.lantern",
+  "need": "teel-fen",
+  "kind": "thing",
+  "at": [
+   -85221.0,
+   140443.0,
+   265.7
+  ],
+  "turn": 0.0,
+  "metres": [
+   -60.3,
+   -8.9,
+   3.796
+  ],
+  "for": "Hulzeeth's second lantern, left at the last post and unlit by day",
+  "ours": "held"
+ }
+]

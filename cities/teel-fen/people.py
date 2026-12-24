@@ -100,7 +100,17 @@ class Figure:
             B.strand(M, run, turn=g.uniform(0, 6.28), twist=g.uniform(-3, 3)*(1.2-.6*self.learnt), r=thick*g.uniform(.75, 1.2), n=max(6, round(sum(q.s[-1] for q in run)/.17)), col=col*g.uniform(.86, 1.06), tip=.3)
         if more:
             more(self)
+        self.collide()
         return M
+
+    def collide(self, most=7):
+        """Its thickest limbs as plain solids, down to the mud."""
+        A = np.linspace(0, 2*math.pi, 7)[:-1]
+        L = sorted([q for q in self.B.limbs if q.s[-1] > .28], key=lambda q: -q.s[-1]*q.R.mean())[:most]
+        for q in L:
+            i = np.unique(np.linspace(0, len(q.P)-1, 4).astype(int))
+            for a, b in ((i[0], i[1]), (i[1], i[-1])):       # two lengths, so that a bent one stays bent
+                self.M.hull(np.concatenate([q.P[j]+q.R[j]*(q.A[j]*np.cos(A)[:, None]+q.flat*q.B[j]*np.sin(A)[:, None]) for j in (a, (a+b)//2, b)]))
 
     def rootlets(self, n, flare):
         """Roots that leave the feet, run out over the mud and go down into it."""
@@ -208,7 +218,7 @@ def handpost(v):
     def more(F):
         for A, d, i in arms:
             hand(F.M, A.P[-1], A.P[-1]-A.P[-2], V(0, 0, 1)*(1 if i % 2 else -1)+d*.2, 1 if i % 3 else -1, n=(3, 5, 4, 6)[i % 4], thumbs=i % 2, size=F.g.uniform(.17, .25), curl=F.g.uniform(0, .3), fan=.5, segs=2, sides=3, mat=F.mat, uneven=.25, seed=i)
-    return F.make(720, .03, roots=8, strands=4, flare=.75, thick=.034, more=more, seat=.5)
+    return F.make(660, .03, roots=8, strands=4, flare=.75, thick=.034, more=more, seat=.5)
 
 
 def headless(v):
@@ -262,7 +272,7 @@ def fivehands(v):
     def more(F):
         for i, a in enumerate(A):
             F.hand(a, (0, .8, .5) if i % 2 else (.3, .9, .1), -1, n=4, thumbs=1, size=.215, segs=2, curl=.12+.06*i, fan=.38, uneven=.08)
-    return F.make(1150, .024, strands=4, more=more, roots=8)
+    return F.make(1060, .024, strands=4, more=more, roots=8)
 
 
 def backwards(v):
@@ -304,7 +314,7 @@ def shared(v):
     def more(F):
         for a, y, q in A:
             F.hand(a, (0, y*.3, 1), q*y, curl=.18, size=.19, segs=2, sides=3)
-    return F.make(1450, .023, strands=4, more=more, thick=.024, roots=8, flare=.5)
+    return F.make(1290, .023, strands=4, more=more, thick=.024, roots=8, flare=.5)
 
 
 def chestface(v):

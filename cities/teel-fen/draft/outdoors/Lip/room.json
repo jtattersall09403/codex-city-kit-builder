@@ -1,0 +1,107 @@
+{
+ "shell": "Lip",
+ "title": "Under the lip",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  151.6
+ ],
+ "turn": 0,
+ "operator": "Paa-shei",
+ "arrival": [
+  47.333,
+  19.7,
+  0.0,
+  -1.4443
+ ],
+ "doors": [
+  {
+   "slot": "the tree",
+   "kind": "way in",
+   "position": [
+    47.333,
+    19.7,
+    0.0,
+    -1.4443
+   ],
+   "arrival": [
+    47.333,
+    19.7,
+    0.0,
+    -1.4443
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "pot",
+   "kind": "cook",
+   "at": [
+    50.829,
+    20.749,
+    0.035
+   ],
+   "width": 0.9,
+   "light": true,
+   "light_at": [
+    50.829,
+    20.749,
+    0.8
+   ],
+   "fixture": "ARGTeelHearth"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "light",
+   "id": "fire",
+   "position": [
+    50.829,
+    20.749,
+    0.0,
+    1.6972
+   ],
+   "extent": [
+    1.45,
+    1.45,
+    0.14
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    46.721719342217234,
+    16.6417872284628,
+    0.0
+   ],
+   "hi": [
+    53.735991883104084,
+    23.656059769349646,
+    2.4
+   ],
+   "floor": 27.0,
+   "headroom": 2.4
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Paa-shei",
+   "at": "stool",
+   "side": "front",
+   "does": "cooks"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

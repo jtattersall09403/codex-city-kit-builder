@@ -114,6 +114,7 @@ class Limb:
 class Body:
     def __init__(self, seed=1):
         self.ops, self.limbs, self.rng = [], [], np.random.default_rng(seed)
+        self.fine = 1.       # over 1: the bark drawn closer than the sheet's own size
 
     # --- masses
     def limb(self, P, R, k=.05, up=None, flat=1., n=0):
@@ -198,7 +199,7 @@ class Body:
 
     def bark(self, T, mat, limbs=None):
         """The sheet laid along each limb: u runs with the grain, v round it."""
-        tile = mesh.TILE[mat]
+        tile = mesh.TILE[mat]/self.fine
         c = T.mean(1)
         L = limbs or self.limbs
         D = np.stack([q.near(c)[0] for q in L])

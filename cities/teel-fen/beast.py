@@ -52,16 +52,21 @@ def belly(Q):
     """What is open to the west, between the legs: from a step over the mud to well over a head."""
     y, z = Q[:, 1], Q[:, 2]
     top = 2.75+.25*np.sin(y*.55+.6)
-    d = np.stack([abs(y+.4)-6.9, z-top, Q[:, 0]+1.0], 1)+.7
+    d = np.stack([abs(y+.4)-6.9, z-top, Q[:, 0]+np.where(z < 1.6, .45, 1.0)], 1)+.7
     return np.linalg.norm(np.maximum(d, 0), axis=1)+np.minimum(d.max(1), 0)-.7
 
 
 def body():
     B = Body(11)
     B.add(barrel, 0)
-    legs = [B.limb(P, R, .55, n=10) for P, R, _ in LEGS]
     B.cut(lambda Q: barrel(Q, WALL), .10)
     B.cut(belly, .22)
+    legs = []
+    for P, R, _ in LEGS:       # joined to the shell from outside: nothing of a leg shows within
+        L = Body(1).limb(P, R, 0, n=10)
+        B.add(lambda Q, L=L: np.maximum(L.near(Q)[0], -barrel(Q, WALL-.02)), .55)
+        B.limbs.append(L)
+        legs.append(L)
     B.cut(lambda Q: np.maximum(np.hypot(Q[:, 0]-CX[-1], Q[:, 2]-NECK[1])-NECK[2], 8.8-Q[:, 1]), .15)
     return B, legs
 
@@ -87,10 +92,10 @@ def near(step=.105, faces=5200, dress=True):
         y = np.linspace(-10.3+g.uniform(0, 2.4), 10.2-g.uniform(0, 2.6), 17)
         w = a+.20*np.sin(y*.42+i*1.7)
         P = np.array([ring(B, q, t, .03) for q, t in zip(y, w)])
-        B.lay(M, P, g.uniform(.10, .19), .4, STRAND, g.uniform(.82, 1.05), 4, .30)
+        B.lay(M, P, g.uniform(.13, .23), .4, STRAND, g.uniform(.82, 1.05), 4, .02)
     # ribs, inside
     for i, y in enumerate(np.linspace(-8.2, 8.2, 11)):
-        t = np.linspace(-.85, 2.25+.25*math.sin(i*2.1), 10)
+        t = np.linspace(-.85, (2.25 if abs(y+.4) > 7.4 else 1.62)+.12*math.sin(i*2.1), 9)
         P = np.array([ring(B, y+.25*math.sin(q*2+i), q, -WALL-.02) for q in t])
         B.lay(M, P, g.uniform(.09, .15), .6, STRAND, g.uniform(.75, .95), 4, .35)
     for L in legs:

@@ -1,0 +1,6 @@
+{"room": "BodySouth", "kind": "ring", "about": "the south end of the hollow body, in among the legs", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "seat"}, "user": "the sap-takers", "why": "brought here by one who does not like the mud", "pose": [-127.3, -21.8, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "mat-1", "side": "right", "gap": 0.35}, "user": "the sap-takers", "why": "meal and dried fish for a week", "pose": [-123.55, -20.688, 0.0, 1.5708], "form": "ware:TiedSack"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "room to stand and be seen"}]}

@@ -11,17 +11,33 @@ from stock import LOOKS, MOSS, mesh
 MAPS = models.MAPS
 
 
+def green(X, Y, Z):
+    """The colour of the open marsh in the pictures: short growth over mud, bare where people walk and by the water."""
+    n = np.sin(X*.21+2*np.sin(Y*.13))+np.sin(Y*.27+1.3*np.sin(X*.17))+.6*np.sin(X*.83+np.sin(Y*.6)*2)*np.sin(Y*.71)
+    k = np.clip(.62+.25*n, 0, 1)*np.clip((Z-.15)/.5, 0, 1)
+    way = np.array([plan.walked(x, y) for x, y in zip(X.ravel(), Y.ravel())]).reshape(X.shape)
+    k = np.where(way, k*.15, k)[..., None]
+    return np.array([1.05, 1., .95])*(1-k)+np.array([.62, 1.05, .42])*k-np.where(Z < .25, .35, 0)[..., None]
+
+
 def land():
     x0, y0, s, Z = plan.grid()
     X, Y = np.meshgrid(x0+np.arange(Z.shape[1])*s, y0+np.arange(Z.shape[0])*s)
     M = mesh.Mesh()
-    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([X/3.1, Y/3.1], -1), np.where(Z < .25, .55, 1.))
+    M.grid("ground", np.stack([X, Y, Z], -1), np.stack([X/3.1, Y/3.1], -1), green(X, Y, Z))
     W = mesh.Mesh()
     W.quad("water", (-900, -900, 0), (900, -900, 0), (900, 900, 0), (-900, 900, 0))
     far = mesh.Mesh()       # the marsh going on beyond the survey, for the pictures
-    e = [(-900, -900, 900, -90), (-900, 90, 900, 900), (-900, -90, -175, 90), (125, -90, 900, 90)]
-    for a, b, c, d in e:
-        far.quad("ground", (a, b, 1.6), (c, b, 1.6), (c, d, 1.6), (a, d, 1.6))
+    e = lambda lo, hi: np.r_[lo-800, lo-300, lo-90, lo-25, np.linspace(lo, hi, 40), hi+25, hi+90, hi+300, hi+800]
+    ex, ey = e(x0, X[0, -1]), e(y0, Y[-1, 0])
+    A, B = np.meshgrid(ex, ey)
+    cx, cy = A.clip(x0, X[0, -1]), B.clip(y0, Y[-1, 0])
+    out = np.hypot(A-cx, B-cy)
+    E = plan.ground(cx, cy)
+    E = E+(1.1-E)*np.clip(out/60, 0, 1)
+    Q = np.stack([A, B, E], -1)
+    for u, v in ((slice(0, 5), slice(None)), (slice(43, None), slice(None)), (slice(4, 44), slice(0, 5)), (slice(4, 44), slice(43, None))):
+        far.grid("ground", Q[u, v], Q[u, v, :2]/3.1, green(A, B, E)[u, v])
     return dict(Ground=M.merged(), Water=W.merged(), Beyond=far.merged())
 
 
@@ -61,7 +77,7 @@ def main():
     P.update(land())
     P.update(tufts())
     skins = {k: (1, (.5, .45, .38), LOOKS.get(k, {}).get("gloss", 30), LOOKS.get(k, {}).get("spec", .3)) for k in used}
-    skins.update(ground=(1, (.20, .175, .13), 30, .3), water=(1, (.03, .045, .035), 400, .6), sedge=(1, (1., 1., 1.), 8, .1))
+    skins.update(ground=(1, (.20, .175, .13), 6, .04), water=(1, (.03, .045, .035), 400, .6), sedge=(1, (1., 1., 1.), 8, .1))
     R = [(k, x, y, a, z, 1.) for k, x, y, a, z, _ in plan.seated()]
     x, y, a = plan.GATE
     z = [r for r in plan.seated() if r[0] == "Mouth"][0][4]

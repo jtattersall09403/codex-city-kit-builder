@@ -1,0 +1,11 @@
+{"room": "Kneel", "kind": "works", "about": "the minder's kneel on the west side of the tree, and the low bench beside it", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"fills": "mat"}, "user": "Heem-Jasa", "why": "worn through in two places, a knee apart", "pose": [42.5, 6.2, 0.0, 4.5124], "form": "ware:RushRug"},
+  {"id": "bench", "piece": "saxhleel low sideboard", "role": "table", "put": {"fills": "bench"}, "user": "Heem-Jasa", "why": "low enough to reach from the mat", "pose": [42.828, 7.817, 0.0, 6.0832], "form": "King of the Murkmire.esp:0259EE"},
+  {"id": "bench-top", "role": "goods", "put": {"on": "bench"}, "goods": "for sale", "owner": "Heem-Jasa", "amount": "some", "why": "mushrooms, herbs, a jar and a mortar"},
+  {"id": "fungus", "piece": "murk jar", "role": "store", "put": {"at": "bench", "side": "left", "gap": 0.1}, "user": "Heem-Jasa", "why": "swamp fungus in brine", "pose": [41.583, 8.069, 0.0, 6.0832], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "paste", "piece": "murk jar", "role": "store", "put": {"at": "bench", "side": "right", "gap": 0.1}, "user": "Heem-Jasa", "why": "a remedy that has to stand for a month", "pose": [44.076, 7.564, 0.0, 6.0832], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "moss", "piece": "deep basket", "role": "store", "put": {"at": "paste", "side": "right", "gap": 0.1}, "user": "Heem-Jasa", "why": "moss picked off the oldest ones", "pose": [44.568, 7.464, 0.0, 6.0832], "form": "ware:DeepBasket"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "mat", "side": "right", "gap": 0.5, "faces": "it"}, "user": "Heem-Jasa", "why": "for whoever has come to buy, or to be taught", "pose": [42.148, 4.465, 0.0, 6.0832], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "before the mat, towards the tree"}]}

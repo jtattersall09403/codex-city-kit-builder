@@ -1,0 +1,29 @@
+[
+ {
+  "id": "teel-fen/slump",
+  "slot": "RoomOfHands",
+  "building": "teel-fen/slump",
+  "kind": "entry",
+  "key": "ARGTeelGap",
+  "pos": [
+   -81392.0,
+   141871.0,
+   112.7
+  ],
+  "turn": 0.0,
+  "middle": [
+   -81392.0,
+   141871.0,
+   112.7
+  ],
+  "arrival": [
+   -81392.0,
+   141759.0,
+   123.9
+  ],
+  "facing": -1.5708,
+  "leaf": false,
+  "what": "the dark between two roots at the foot of the slump",
+  "partner": "teel-fen/hands/gap"
+ }
+]

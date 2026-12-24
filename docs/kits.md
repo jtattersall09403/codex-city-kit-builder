@@ -25,7 +25,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Xanmeer stone](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone** | Stepped pyramids and terraces of pale weathered stone with carved bands, moss and creepers | in work, `build/tsonac-exterior` | 19 | stepped pyramids that the Argonians built themselves |
 | ![Kothringi stone](images/kits/kothringi-stone.jpg)<br>**Kothringi stone** | Round fieldstone towers, rings and ship halls hung with chimes | planned | 19 | a ruined town that is an instrument |
 | ![Lilmothiit den](images/kits/lilmothiit-den.jpg)<br>**Lilmothiit den** | Low turf domes, spirals and leaf roofs over dug warrens | planned | 10 | rooms for a people smaller than the player |
-| ![Root and Sap (the Root-Roads)](images/kits/root-and-sap.jpg)<br>**Root and Sap (the Root-Roads)** | Living and dead root tunnels, root arches and knots, amber sap | planned | 13 | a dungeon that is alive |
+| ![Root and Sap (the Root-Roads)](images/kits/root-and-sap.jpg)<br>**Root and Sap (the Root-Roads)** | Living and dead root tunnels, root arches and knots, amber sap | in work, `build/teel-fen` | 14 | a dungeon that is alive |
 | ![Drowned Xanmeer](images/kits/drowned-xanmeer.jpg)<br>**Drowned Xanmeer** | Xanmeer halls under water, with stairs going down into the dark and rooms of trapped air | planned | 8 | a dungeon that is mostly swum |
 | ![Kothringi Deep](images/kits/kothringi-deep.jpg)<br>**Kothringi Deep** | Fieldstone galleries wrapped round older white Ayleid halls, cairn vaults glittering with beads | planned | 8 | the building of two peoples in one wall |
 | ![Imperial Workings](images/kits/imperial-workings.jpg)<br>**Imperial Workings** | Timbered mine drifts, brick vaults and cells with roots and water breaking in | planned | 20 | Imperial work losing to the marsh as you watch |
@@ -42,6 +42,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
+| **Teel-Fen** | An egg of root beside a small tree, and from it a ragged line of crooked root people that goes off to a hollow beast with five legs and no head | in work, `build/teel-fen` | 1: outpost-m6-m66 | being built |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | 63.4 million triangles, 13,526 draws, 86 textures of 576 MB before the cost cut, which is under way |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
@@ -69,17 +70,20 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
-| Imperial frontier (the Gideon kit) | none | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Root and Sap (the Root-Roads) | mesh | none | field | none | nothing |
+| Teel-Fen | mesh, shade, show | none | none | weather | joinery (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, masonry, metal, trim, wood | craft, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (1); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
-| Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | fire, weather | stone (1); tiles (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, field, masonry, metal, roof, stone, wood | craft, faces, fire, hoist, parts | cloth (1); fibre (1); leaves (1); metal (2); noise (1); relief (1); stone (1); timber (2); gear (1); joinery (2) |
-| Thorn, inside | dds, inside, mesh, nif | none | masonry, metal, stone, wood | parts | fibre (1); glass (1); noise (1); openings (1) |
+| Tsonac, outside | none | none | none | none | nothing |
+| Tsonac, inside | none | none | none | none | nothing |
+| Thorn, outside | none | none | none | none | nothing |
+| Thorn, inside | none | none | none | none | nothing |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
 ## What is each kit's own, and never used elsewhere
 
+* **Teel-Fen**: the line of root people; the last figure, with and without her face; the beast with five legs; the egg; the room of hands.
 * **Gideon**: its cranes and boats; the carved lotus arch and water spouts of the castle gate; the arena; the East Bridge; its 21 sign emblems and banners.
 * **Giovesse**: the breached keep and its undercroft.
 * **Gideon South Watch**: the lean of the tower and its bell.

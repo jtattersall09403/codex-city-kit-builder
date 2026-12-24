@@ -15,9 +15,9 @@ from lite.show import Stage  # noqa: E402
 def views(at):
     """name: eye, aim, lens. at(k): where a piece stands."""
     V = dict(road=((26, 22, 4.4), (47, 6, 3.2), 24), line=((46, -6.5, 4.2), (10, -2.5, 3.6), 26), last=((47.6, .2, 3.5), (50.05, -2.1, 2.75), 40), face=((49.3, -.95, 3.15), (50.03, -2.1, 3.12), 60), back=((52.2, -4.6, 3.6), (50.1, -2.0, 2.8), 38),
-             house=((50.5, 11.5, 3.9), (54.4, 21, 4.0), 24), lip=((45.6, 17.5, 3.8), (52, 21.0, 3.6), 24), slump=((-21.4, .2, 5.4), (-21.4, 11, 2.6), 24), mouth=((-21.0, 6.0, 3.8), (-21.4, 11, 2.9), 24),
-             beast=((-146, -34, 3.4), (-125, -16, 3.6), 24), belly=((-136, -20, 3.7), (-124, -15, 3.6), 22), neck=((-122.5, 6, 3.6), (-124, -10, 3.4), 26), inside=((-124.2, -7.6, 3.6), (-124.5, -24, 3.0), 18), hill=((-88, -4, 5.1), (-124, -16, 4.0), 26),
-             far=((52, 9.5, 4.2), (-60, -6, 3.6), 20), rump=((-112, -36, 4.6), (-124, -18, 3.6), 24), wait=((29.5, 20.8, 4.4), (37.6, 14.6, 3.7), 40), air=((30, -46, 34), (22, 2, 2), 26), end=((-84, -14, 5.2), (-70, -8, 4.6), 24))
+             house=((50.5, 11.5, 3.9), (54.4, 21, 4.0), 24), lip=((45.6, 17.5, 3.8), (52, 21.0, 3.6), 24), slump=((-5.6, .2, 5.4), (-5.6, 11, 2.6), 24), mouth=((-5.2, 6.0, 3.8), (-5.6, 11, 2.9), 24),
+             beast=((-146, -34, 3.4), (-125, -16, 3.6), 24), belly=((-136, -20, 3.7), (-124, -15, 3.6), 22), neck=((-122.5, 6, 3.6), (-124, -10, 3.4), 26), inside=((-124.2, -7.6, 3.6), (-124.5, -24, 3.0), 18), hill=((-60, -6, 5.4), (-124, -16, 4.0), 30),
+             far=((52, 9.5, 4.2), (-60, -6, 3.6), 20), rump=((-112, -36, 4.6), (-124, -18, 3.6), 24), wait=((29.5, 20.8, 4.4), (37.6, 14.6, 3.7), 40), air=((30, -46, 34), (22, 2, 2), 26), end=((-67, -13, 5.2), (-50, -7, 4.6), 24))
     for i in range(1, 34):       # one figure close, from in front and to the side
         k = next((r for r in at if r[5] == f"figure {i+1} of the line, counted from the tree"), None)
         if k:
@@ -45,10 +45,16 @@ def main():
         if v == "Normal":
             t.image.colorspace_settings.name = "Non-Color"
             q = n.new("ShaderNodeNormalMap")
+            q.inputs[0].default_value = .5
             l.new(t.outputs[0], q.inputs[1])
             l.new(q.outputs[0], p.inputs[v])
         else:
-            l.new(t.outputs[0], p.inputs[v])
+            c, x = n.new("ShaderNodeVertexColor"), n.new("ShaderNodeMix")
+            x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+            x.inputs[0].default_value = 1
+            l.new(t.outputs[0], x.inputs[6])
+            l.new(c.outputs[0], x.inputs[7])
+            l.new(x.outputs[2], p.inputs[v])
     for k, m in D["pieces"].items():
         S.piece(k, {q: [np.frombuffer(a[0], "f4").reshape(a[1]) for a in v] for q, v in m.items()})
     for k, x, y, a, z, s in D["refs"]:

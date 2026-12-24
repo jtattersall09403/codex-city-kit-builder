@@ -14,7 +14,7 @@ from lite import mesh  # noqa: E402
 
 MUD, MOSS, AMBER = "RooMud", "RooMoss", "RooAmber"
 mesh.TILE.update({MUD: 2.4, MOSS: 1., AMBER: 1.2})
-LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), MUD: dict(gloss=60, spec=.6, solid="dirt"),
+LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), MUD: dict(gloss=46, spec=.38, solid="dirt"),
          MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), AMBER: dict(gloss=50, spec=.5, glow=1.0, solid="wood")}
 V = lambda *a: np.array(a, float)
 

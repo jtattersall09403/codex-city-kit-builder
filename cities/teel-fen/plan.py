@@ -28,9 +28,10 @@ HOUSE = (54.6, 21.2, math.radians(-14))        # its doorway looks to the tree
 BEAST = (-124.0, -16.4, 0.)
 BEAST_Z = 1.98
 ROAD_ONE = (37.6, 14.6, math.radians(-128))       # the one who stands apart, beside the road, its back to whoever comes
-GATE = (-21.4, 11.2, 0.)             # the foot of the slump: the way in goes north
+GATE = (-5.6, 11.2, 0.)             # the foot of the slump, behind the twentieth figure from the tree: the way in goes north
+REST = (66.6, 4.4, .35)            # the cook's spears, at the head of the creek
 DEEP, LONG = egg.SLUMP["deep"], egg.SLUMP["long"]
-KNEEL = (43.1, 5.9, -H-.2)              # Heem-Jasa's place, west of the tree's roots
+KNEEL = (42.5, 6.2, -H-.2)              # Heem-Jasa's place, west of the tree's roots
 
 
 def fade(d, a, b):
@@ -67,7 +68,7 @@ def patched(X, Y, Z):
     along = np.clip((v+LONG)/(LONG-.8), 0, 1)
     low = top-DEEP*along
     wide = np.where(v > -2.2, 1.55+.75*np.clip(-v, 0, 2.2), 3.2-1.5*np.clip((-2.2-v)/(LONG-2.2), 0, 1))
-    k = fade(abs(u)-wide, .0, 1.5)*np.where(v < .35, 1., 0.)*np.where(v < -LONG, 0., 1.)
+    k = fade(abs(u)-wide, .0, 1.5)*fade(v, 1.9, 3.7)*np.where(v < -LONG, 0., 1.)          # it stays low behind the opening, under the crust that the mouth's model carries
     Z = Z*(1-k)+np.minimum(Z, low)*k
     return Z
 
@@ -107,11 +108,9 @@ def line():
         px, py = x, y+wob
         if k.startswith("Figure02"):       # the fork of the two shows from the walk
             turn += H+.3
-        if k == "Figure06c":       # the last of the many-handed stands before the slump
-            px, py = GATE[0]+2.1, GATE[1]-LONG-2.3
         out.append((k, round(px, 2), round(py, 2), round(turn, 3)))
-        x -= 2.75+(6.15-2.75)*(i/(n-1))**.85
-        y += (-.02 if i < 16 else -.36)
+        x -= 1.95+(5.1-1.95)*(i/(n-1))**1.27
+        y += (-.02 if i < 16 else -.30)
     return out
 
 
@@ -123,6 +122,7 @@ def seated():
             ("Hearth", *turned(HOUSE, *egg.HEARTH), HOUSE[2], None, "the cook's fire under the egg's lip"),
             ("Beast", *BEAST, BEAST_Z, "the first attempt, a horse with five legs and no head"),
             ("Mouth", *GATE, None, "the foot of the slump, two roots with the dark between them"),
+            ("Rest", *REST, None, "the forked rest at the creek's head where the cook's spears lean"),
             ("Figure07c", *ROAD_ONE, None, "the figure beside the road, whose knees go the wrong way")]
     for i, (k, x, y, a) in enumerate(line()):
         rows.append((k, x, y, a, None, f"figure {i+2} of the line, counted from the tree"))
@@ -141,7 +141,9 @@ def seated():
 
 def walked(x, y):
     """Is this point on the wardens' trodden way: from the tree and the egg along the south side of the line?"""
-    if -97 < x < 44 and abs(y-(path(x))) < 1.0:
+    if -64 < x < 44 and abs(y-(path(x))) < 1.0:
+        return True
+    if abs(x-GATE[0]) < 2.6 and -9 < y-GATE[1] < 3:
         return True
     return 40 < x < 60 and -4 < y < 20 and math.hypot(x-49.7, y-4.4) < 9.5
 
