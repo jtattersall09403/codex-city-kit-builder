@@ -45,7 +45,8 @@ _JAR = [(.52, 0), (.62, .02), (.84, .16), (.98, .38), (1., .56), (.90, .74), (.6
 _POT = [(.66, 0), (.76, .02), (.94, .20), (1., .46), (.94, .70), (.74, .86), (.66, .89), (.66, .93), (.72, .95), (.70, .97), (.30, .98), (.12, 1.), (0, 1.)]
 _TUB = [(.70, 0), (.80, .03), (.94, .35), (1., .70), (1., .80), (1.04, .82), (1.04, .88), (.99, .90), (.80, .96), (.40, 1.), (0, 1.)]
 _OPEN = [(.66, 0), (.76, .04), (.92, .45), (1., .92), (1.03, .95), (1.02, 1.), (.94, 1.), (.88, .7), (.78, .3), (0, .25)]
-ROUND = {'tall jar': _JAR, 'wide jar': _POT, 'murk jar': _JAR, 'lidded basket': _TUB, 'deep basket': _TUB, 'wide basket': _OPEN, 'net basket': _OPEN, 'fish basket': _OPEN, 'cooking pot': _OPEN}
+_SACK = [(.60, 0), (.86, .03), (1., .16), (1.02, .34), (.95, .56), (.78, .74), (.44, .84), (.24, .87), (.22, .90), (.40, .96), (.46, 1.), (.30, .97), (0, .93)]
+ROUND = {'sack': _SACK, 'tied sack': _SACK, 'tall jar': _JAR, 'wide jar': _POT, 'murk jar': _JAR, 'lidded basket': _TUB, 'deep basket': _TUB, 'wide basket': _OPEN, 'net basket': _OPEN, 'fish basket': _OPEN, 'cooking pot': _OPEN}
 
 
 def _shaped(p, t, mat, tint):
@@ -278,6 +279,22 @@ def furniture(room, record):
                     p.box('timber', *back[:2], h - .16, *back[2:], h - .04, .01, 'Y')
                     side = f[1] == 'x'
                     n = 3
+                    if 'bow' in t.row.get('why', ''):   # bows on their strings, and a quiver of arrows
+                        g = ((back[0] + back[2]) if side else (back[1] + back[3])) / 2 + .05 * (1 if f[0] == '+' else -1)
+                        at = (lambda e, z: (g, e, z)) if side else (lambda e, z: (e, g, z))
+                        a0, a1 = (y0, y1) if side else (x0, x1)
+                        for e, L in ((.18, 1.12), (.52, 1.0)):
+                            c, z1 = a0 + (a1 - a0) * e, h - .04
+                            q = [at(c + .17 * (1 - (2 * k / 10 - 1) ** 2) + .03 * abs(2 * k / 10 - 1) ** 6, z1 - L * k / 10) for k in range(11)]
+                            for k in range(10):
+                                p.tube('timber', q[k], q[k + 1], .017 - .0018 * abs(k - 4.5), .017 - .0018 * abs(k - 3.5), n=7, tint=(.70, .50, .34))
+                            p.tube('bits', q[0], q[-1], .004, n=4, caps=False, uvw=lambda u, v: (.75 + .02 * v, .1 + .3 * u))
+                        c = a0 + (a1 - a0) * .86
+                        p.tube('plaster', at(c, h - .78), at(c + .05, h - .22), .045, .060, n=10, tint=(.42, .28, .18))
+                        for k in range(6):
+                            p.tube('timber', at(c + .02 + .012 * k, h - .3), at(c + .012 * k + .035, h - .04 - .02 * (k % 3)), .006, n=4, tint=(.8, .7, .5))
+                            p.tube('plaster', at(c + .012 * k + .028, h - .12 - .02 * (k % 3)), at(c + .012 * k + .035, h - .04 - .02 * (k % 3)), .014, .010, n=4, tint=(.30, .52, .44))
+                        n = 0
                     for i in range(n):                  # cloaks, gathered at the peg
                         c = (y0 if side else x0) + ((y1 - y0) if side else (x1 - x0)) * (i + .5) / n
                         hw, tone, foot = p.rng.uniform(.07, .16), p.rng.choice(((.42, .34, .24), (.34, .40, .30), (.55, .30, .22), (.52, .46, .36), (.26, .30, .34), (.60, .48, .26))), p.rng.uniform(0, .42) * min(1, h - .3)

@@ -169,7 +169,7 @@ def smoke_house():
         t('scraps', 'wide basket', 'store', {'at': 'scraping', 'side': 'left'}, 'scraps, for the dogs'),
         on('fuel', 'firewood', 'w', 'A', .1, 'green wood, for smoke more than heat'),
         t('rest', 'bench', 'seat', {'against': 's', 'in': 'zone:A', 'along': .1}, 'smoke has to be watched all night', user='hide workers', must=True),
-        hung('knives', 'wall shelf', 'w', 'A', .5, 1.55, 'scrapers and hooks', 'store', user='hide workers'), hung('aprons', 'cloak pegs', 'n', 'A', .12, 1.55, 'greasy aprons'),
+        hung('knives', 'wall shelf', 'w', 'A', .5, 1.30, 'scrapers and hooks', 'store', user='hide workers'), hung('aprons', 'cloak pegs', 'n', 'A', .12, 1.55, 'greasy aprons'),
         goods('scrapers', 'knives', 'tools', me, 'full', 'knives, a tusk scraper and cord'), goods('hide', 'scraping', 'tools', me, 'some', 'a half scraped hide and its tools'),
         goods('counter', 'counter-1', 'for sale', me, 'full', 'smoked fish in leaf, meat and a pelt'),
         dict(id='pelts', role='goods', put={'hung': 's', 'in': 'zone:A', 'along': .52, 'height': 1.5}, wide=1.3, goods='for sale', owner=me, amount='full', why='cured pelts, behind the seller')],
@@ -294,7 +294,7 @@ def hunters_house():
         t('jar', 'tall jar', 'store', {'corner': 'se', 'in': 'zone:A', 'back': 'e'}, 'water'), on('kit', CHEST, 'e', 'B', .97, 'snares, spare strings and coin', 'container', owner=me, contents='household', lock=1, must=True),
         hung('trophy', 'feather hanging', 's', 'A', .9, 1.6, 'the wading bird that nearly got away'), hung('bows', 'cloak pegs', 's', 'A', .62, 1.5, 'bows and quivers'), hung('nets', 'woven panel', 'n', 'B', .35, 1.84, 'a net, mended and kept'),
         t('mat', RUG, 'dressing', {'at': 'third-bed', 'side': 'front', 'gap': .02}, 'shared by all three'),
-        hung('book-shelf', 'wall shelf', 's', 'A', .42, 1.55, 'by the bows, over the table where they are strung', 'store', user=me), goods('archery', 'book-shelf', 'household', me, 'few', 'a book on archery, a feather in it to mark the place'),
+        hung('book-shelf', 'wall shelf', 's', 'A', .42, 1.30, 'by the bows, over the table where they are strung', 'store', user=me), goods('archery', 'book-shelf', 'household', me, 'few', 'a book on archery, a feather in it to mark the place'),
         goods('knives', 'flesh', 'tools', me, 'full', 'knives, pegs and a fresh skin'), goods('fletching', 'table', 'tools', me, 'some', 'feathers, cord and half made arrows'), goods('snares', 'ledge-1', 'tools', me, 'some', 'cord and pegs, half tied'),
         on('gut-shelf', 'open shelf', 'e', 'A', .92, 'gut, glue and feathers, sorted for the fletching', user=me), goods('gut', 'gut-shelf', 'tools', me, 'full', 'feathers, cord and a knife')],
         left_free=[free('drain-side', 'fleshing-stand', 'a carcass is laid out by the drain')])

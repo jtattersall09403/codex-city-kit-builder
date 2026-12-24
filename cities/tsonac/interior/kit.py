@@ -457,8 +457,8 @@ def floor(m, nx, ny, px=0, py=0, wet=0):
             n = r.choice((5, 6, 7))
             ring = [(x + q * k * cos(a0 + 6.283 * i / n), y + q * k * .78 * sin(a0 + 6.283 * i / n)) for i, k in enumerate(r.uniform(.78, 1.12) for _ in range(n))]
             k = r.uniform(.62, .84)
-            p.face('slab', [(*v, .009) for v in ring], tint=(k, .90 * k, .76 * k))
-            for i in range(n):                         # the earth banked up round it
+            for i in range(n):                         # cut from its middle, as its outline may be dented; the earth is banked up round it
+                p.face('slab', [(x, y, .009), (*ring[i], .009), (*ring[(i + 1) % n], .009)], tint=(k, .90 * k, .76 * k))
                 (ax, ay), (bx, by) = ring[i], ring[(i + 1) % n]
                 out = lambda u, v: (x + (u - x) * 1.22, y + (v - y) * 1.22, .001)
                 p.face('plaster', [out(ax, ay), out(bx, by), (bx, by, .009), (ax, ay, .009)], tint=[tint, tint, tuple(.62 * v for v in tint), tuple(.62 * v for v in tint)])

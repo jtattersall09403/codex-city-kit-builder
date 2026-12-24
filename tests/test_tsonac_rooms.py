@@ -63,7 +63,9 @@ def bites(name):
         lo, hi = at - h, at + h + (0, 0, z)
         for key, V in made:
             o = np.minimum(hi, V.max(0)) - np.maximum(lo, V.min(0))
-            if (o > (.012 if key.split('-')[0] in ('Templates', 'Knots', 'Hangboards', 'Cords') else .04)).all() and ((V > lo + .02) & (V < hi - .02)).all(1).sum() > 10:
+            lamp = key.startswith('Sconce')             # a small plain bracket: it has no point inside the board it goes through
+            thin = key.split('-')[0] in ('Templates', 'Knots', 'Hangboards', 'Cords')
+            if (o > (.012 if thin else .04)).all() and (lamp or ((V > lo + .02) & (V < hi - .02)).all(1).sum() > 10):
                 out.append(f'{t.id} goes into {key}: {np.round(o, 2).tolist()}')
     return name, out
 

@@ -370,7 +370,7 @@ CCCCCCCCCDDDD
     r.stack(u, 4, 0)
     eye(r, 'door', 12.3, 1.1, 1, 4.2)
     eye(r, 'bench', 3.3, 5.3, .8, .6)
-    eye(r, 'work', 5.9, 3.7, .7, 2.5, tz=.95)
+    eye(r, 'work', 9.6, 5.1, 1.2, 2.2, tz=.8)
     return r
 
 
@@ -540,6 +540,7 @@ AAAAAAAAA
     r.bare(0, 5, 'w', 1, 'trophies')
     eye(r, 'door', 3.7, .9, 4.6, 8)
     eye(r, 'beds', 1.4, 5.2, 7.6, 8)
+    eye(r, 'bows', 2.6, 5.0, 6.2, .3)
     return r
 
 
@@ -558,7 +559,7 @@ def SmokeHouse():
         for y in (2.6, 6.2):
             r.free('stub', (3.9,), x, y)
     for x in (3.2, 4.5, 5.8):
-        r.free('hangpole', (3.7,), x, 4.4, 90, z=2.94 if x == 4.5 else 2.86)
+        r.free('hangpole', (3.7,), x, 4.4, 90, z=2.875 if x == 4.5 else 2.86)
         r.free('hangpole', (3.7,), x, 4.4, 90, z=4.24)
         if x != 4.5:                                       # the middle pole, over the fires, is for fish
             r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
