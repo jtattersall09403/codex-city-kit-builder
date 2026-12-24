@@ -46,7 +46,6 @@ class Face:
     hide: tuple = ()                                # (x, y, radius) as shares of the sheet: marks to lose
 
 
-<<<<<<< HEAD
 def keen(L):
     """How much fine light and dark lies round each place, 1 where it is what the sheet mostly has."""
     q = blur(np.abs(L - blur(L, 5)), 45); return q / np.median(q)
@@ -64,11 +63,6 @@ def mended(L, H):
         if k.mean() < .002: break
         best = max(at, key=lambda o: float((k[::8, ::8] * np.roll(q, o, (0, 1))[::8, ::8]).sum())); L, H = (mix(v, np.roll(v, best, (0, 1)), k) for v in (L, H))
     return L, H
-=======
-def dull(L):
-    """0..1: how far each place falls short of the fine light and dark the rest of the sheet has."""
-    q = blur(np.abs(L - blur(L, 5)), 45); q = q / np.median(q); return 1 - ease(q, .45, .72)
->>>>>>> origin/main
 
 
 def face(F, finish=True):
@@ -79,12 +73,7 @@ def face(F, finish=True):
         a, b = (np.tile(np.asarray(Image.fromarray(v[::-1, ::-1].copy()).resize((N // 2,) * 2, Image.BOX)), (2, 2)) for v in (L, H)); L, H = L * np.clip(a, .2, 3) ** F.fine, H + .5 * F.fine * b; L = L / L.mean()
     for x, yy, r in F.hide:                         # a mark that would show at every repeat goes under another scan
         a, b = scan((F.scans + F.scans)[1][0]); Y, X = np.mgrid[0:N, 0:N].astype('f4') / N; k = 1 - ease(np.hypot(X - x, Y - yy) + .02 * noise(s + 40, 3, 30), r * .8, r * 1.1); L, H = mix(L, a, k), mix(H, b, k)
-<<<<<<< HEAD
     L, H = mended(L, H)
-=======
-    for dx, dy in ((.41, .27), (.63, .55)):         # where the scan itself is blank or out of focus, the same stone from elsewhere on it lies over the place
-        k = dull(L); L, H = (mix(v, np.roll(v, (int(dy * N), int(dx * N)), (0, 1)), k) for v in (L, H))
->>>>>>> origin/main
     h = F.deep * .32 * H; y = np.mgrid[0:N, 0:N][0].astype('f4') / N; tone = np.zeros((N, N), 'f4')
     lines = np.zeros((N, N), 'f4'); which = np.zeros((N, N), int)
     if F.beds:                                      # each bed a little proud, its joint a wandering dark line that comes and goes
