@@ -82,9 +82,12 @@ def check(pieces, refs, eyes, skip=(), rays=700, show=14):
 
 
 def backs(T, eyes, **k):
-    """Every one-sided triangle whose back somebody can see: {index of triangle: index of eye}. In the game such a face is not there, and what is behind it, the sky most of all, shows through.
-    T: all triangles that stand in the way (n, 3, 3)."""
-    return seen(T, np.asarray(T)[:, ::-1], eyes, **k)
+    """THE check. Every one-sided triangle whose back somebody can see: {index of triangle: index of eye}. In the game such a face is not there, and what is behind it, the sky most of all, shows through.
+    T: all triangles that stand in the way (n, 3, 3). It looks from the eye at a point of the face and asks what is met first, so a face under an overlay of 2 mm or more
+    is hidden, as it is for the player. A sheet laid twice, once for each side, is right however each side is cut into triangles: every face stands 1 mm out
+    on its own front here, so of the two the one that faces the eye is met first."""
+    T = np.asarray(T, float); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T+(N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]*.001)[:, None]
+    return seen(T, T[:, ::-1], eyes, **k)
 
 
 def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
@@ -102,6 +105,6 @@ def seen(T, F, eyes, reach=45., least=.004, each=10, seed=3):
             for c in (near, pick):
                 dd, ii = np.take_along_axis(d, c, 1), np.take_along_axis(i, c, 1); r, q = np.nonzero(np.isfinite(dd)); p, e = P[part][r], E[ii[r, q]]; v = e-p; far = np.linalg.norm(v, axis=1); v /= far[:, None]; t = go[part][r]
                 ok = (v*N[t]).sum(1) > .03; p, v, far, t, e = p[ok], v[ok], far[ok], t[ok], ii[r, q][ok]
-                h = np.asarray(S.run((p+v*.004+N[t]*.002).astype('f4'), v.astype('f4'), dists=(far-.01).astype('f4'), query='DISTANCE')); q = h >= far-.02
+                h = np.asarray(S.run((p+v*far[:, None]).astype('f4'), (-v).astype('f4'), query='DISTANCE')); q = h >= far-.0015          # from the eye: nothing is met before the face itself
                 for a, b in zip(t[q], e[q]): out.setdefault(int(a), int(b))
     return out
