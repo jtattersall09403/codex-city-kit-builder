@@ -127,7 +127,7 @@ def boat(l, b, d, wood, skin='smooth', fibre=None, seats=3, oars=True, seed=0):
             t0, t1 = k/K, (k+1)/K; row = BOARDS[(k*2+(k > 1)) % 4]; u0, c0 = g.random(), g.uniform(.84, 1.05)*(.70+.11*k); va, vb = .06, .94; o0, o1 = (.030, .008) if lap else (.0, .0); A = np.array([at(s, t0, q, o0) for s in S]); B = np.array([at(s, t1, q, o1) for s in S]); U = u0+S*l/2/wood.metres; uv = np.stack([np.column_stack((U, np.full(N, wood.v(row, vb)))), np.column_stack((U, np.full(N, wood.v(row, va))))])
             m.grid(wood.mat, np.stack([A, B]), uv, _arr([c0*.86, c0])[:, None]*np.ones(N), True, flip=q > 0)
             if lap and k: C = np.array([at(s, t0, q, .006) for s in S]); m.grid(wood.mat, np.stack([C, A]), uv, .34, False, flip=q > 0)          # the lap's own under edge, in shade
-            I0, I1 = (np.array([at(np.clip(s, -.965, .965), t, q, -.022) for s in S]) for t in (t0, t1)); m.grid(wood.mat, np.stack([I0, I1]), uv, _arr([c0*.55, c0*.74])[:, None]*np.ones(N), True, flip=q < 0)
+            I0, I1 = (np.array([at(s, t, q, -.022) if abs(s) < 1 else at(s, t, q)*.96+at(S[1 if s < 0 else -2], t, q, -.022)*.04 for s in S]) for t in (t0, t1)); m.grid(wood.mat, np.stack([I0, I1]), uv, _arr([c0*.55, c0*.74])[:, None]*np.ones(N), True, flip=q < 0)
             if not lap and k: _seam(m, wood, [at(s, t0, q, .002) for s in S], q, U)
         rail = [at(s, 1., q, -.008)+Z*.016 for s in S]; craft.bent(m, rail, .080, .050, wood, 'edge', up=(0, 1, 0), arris=.010, col=1.04, seed=seed)
         for s in S[2:-2]: R = [at(s, t, q, -.040) for t in (.22, .55, .97)]; [craft.member(m, p, e, .042, .036, wood, 'beam1', arris=0, col=.86, ends=(False, False), seed=seed) for p, e in zip(R, R[1:])]
