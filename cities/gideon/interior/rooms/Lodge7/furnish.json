@@ -22,6 +22,8 @@
   {"id": "herb-3", "piece": "drying elves ear", "role": "dressing", "put": {"over": "weighing bench", "where": [0.1, 0.6]}, "why": "dry enough to weigh", "pose": [-0.612, 2.117, 3.164, 0.0], "form": "Skyrim.esm:034D2D"},
   {"id": "herb-4", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "dry store", "where": [0.6, 0.7], "foot": 1.96}, "why": "turned every day", "pose": [1.1, 2.026, 1.96, 0.0], "form": "Skyrim.esm:034D2C"},
   {"id": "herb-5", "piece": "drying elves ear", "role": "dressing", "put": {"over": "brewing side", "where": [0.2, 0.2], "foot": 1.96}, "why": "over the warmth", "pose": [-1.452, -2.09, 1.96, 0.0], "form": "Skyrim.esm:034D2D"},
-  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "bed head", "where": [0.2, 0.7], "foot": 1.96}, "why": "her own food", "pose": [-2.153, 1.333, 1.96, 0.0], "form": "ware:HungBasket"}
+  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "bed head", "where": [0.2, 0.7], "foot": 1.96}, "why": "her own food", "pose": [-2.153, 1.333, 1.96, 0.0], "form": "ware:HungBasket"},
+  {"id": "more-woven-urn", "piece": "woven urn", "role": "store", "why": "roots", "put": {"in": "zone:A", "against": "n", "along": 0.54}, "pose": [0.118, 2.631, 0.0, 0.0], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"},
+  {"id": "more-saxhleel-chair", "piece": "saxhleel chair", "role": "seat", "why": "she stands more than she sits", "put": {"middle": "eating side", "faces": "n", "by": [0.45, 0.45]}, "pose": [1.325, -1.066, 0.0, 0.0], "form": "King of the Murkmire.esp:0259E4"}
  ],
  "left_free": []}

@@ -19,6 +19,7 @@
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"in": "zone:A", "height": 1.75, "hung": "e", "along": 0.5}, "why": "bread comes home on it", "pose": [2.961, 0.017, 1.365, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "shavings", "piece": "wide basket", "role": "store", "put": {"against": "e", "in": "bed foot", "along": 0.1}, "why": "shavings for the cookhouse", "pose": [2.625, -0.791, 0.0, 4.1737], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "oil-tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "rolled drawings", "along": "middle", "height": 1.3}, "why": "oiled rag is dried on it", "pose": [1.509, 2.615, 0.915, 5.7599], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "food side", "where": [0.2, 0.6], "foot": 1.96}, "why": "roots", "pose": [-2.034, 1.09, 1.96, 0.0], "form": "ware:HungBasket"}
+  {"id": "net", "piece": "hanging basket", "role": "dressing", "put": {"over": "food side", "where": [0.2, 0.6], "foot": 1.96}, "why": "roots", "pose": [-2.034, 1.09, 1.96, 0.0], "form": "ware:HungBasket"},
+  {"id": "more-woven-urn", "piece": "woven urn", "role": "store", "why": "water", "put": {"in": "food side", "against": "e", "along": 0.5}, "pose": [-0.481, 0.875, 0.0, 4.7124], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"}
  ],
  "left_free": [{"id": "swing", "at": "shaving horse", "why": "a paddle two metres long is swung round here"}]}

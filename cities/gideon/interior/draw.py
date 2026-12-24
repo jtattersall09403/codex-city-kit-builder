@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
 OUT = ROOT / 'cities/gideon/progress/rooms'
+VIEW = dict(RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Search')      # where a wide hall is known by one thing in it
 CLAY = (.62, .60, .56)
 STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
@@ -80,6 +81,10 @@ def prism(o, a, b):
     """One measured outline stood up between two heights, as triangles."""
     r = np.array(o, float)
     r = r[:-1] if len(r) and (r[0] == r[-1]).all() else r
+    if b - a < .004:                                              # a top measured again as a sheet of no height
+        return []
+    if (r[:, 0] * np.roll(r[:, 1], -1) - r[:, 1] * np.roll(r[:, 0], -1)).sum() < 0:
+        r = r[::-1]
     c, out = r.mean(0), []
     for q, w in zip(r, np.roll(r, -1, 0)):
         out += [((*q, a), (*w, a), (*w, b)), ((*q, a), (*w, b), (*q, b)), ((*q, b), (*w, b), (*c, b)), ((*w, a), (*q, a), (*c, a))]
@@ -98,7 +103,9 @@ def standpoint(e, t, shapes, made):
     who, own = np.array(who), len(t)
     scene = rtcs.EmbreeScene()
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate((t, np.array(B, float).reshape(-1, 3, 3))), 'f4'))
-    stands = [(q[0], q[1], .10 + .06 * (q[0][2] < 2.5)) for q in e.record['views'].values()]
+    if e.folder_name in VIEW:
+        return e.record['views'][VIEW[e.folder_name]][:2]
+    stands = [(q[0], q[1], .22 + .06 * (q[0][2] < 2.5)) for q in e.record['views'].values()]
     for z in e.record['zones']:
         lo, hi = np.array(z['lo']), np.array(z['hi'])
         for x, a in ((lo[0] + .5, hi[0]), (hi[0] - .5, lo[0]), ((lo[0] + hi[0]) / 2, (lo[0] + hi[0]) / 2)):
@@ -140,6 +147,7 @@ def draw(name):
         (J.SHEETS / 'lime_d.png').replace(J.SHEETS / 'lime.png')
     folder = HERE / 'rooms' / name
     e = eyes.Eye(folder)
+    e.folder_name = name
     t, m, names = eyes.opened(folder)
     tint = np.array([{**eyes.FLAT, **MORE}.get(n, (.55, .52, .47)) for n in names])
     mean = {k: (np.asarray(Image.open(J.SHEETS / f'{k}.png').convert('RGB').resize((64, 64)), float) / 255).mean((0, 1)) for k in ('oak', 'slab', 'lime', 'fibre')}

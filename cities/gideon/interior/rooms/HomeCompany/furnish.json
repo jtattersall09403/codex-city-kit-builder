@@ -57,6 +57,9 @@
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:B", "hung": "n", "along": 0.38, "height": 1.2}, "pose": [-1.017, 2.847, 4.281, 0.0], "form": "made:gideon:GidFurnLetterRack"},
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Opilia Cassena"},
   {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "who is out and who is back", "put": {"in": "zone:A", "hung": "s", "along": 0, "height": 1.05}, "pose": [4.094, -2.888, 0.625, 3.1416], "form": "made:gideon:GidFurnTallyBoard"},
-  {"id": "own-sample-case", "piece": "sample case", "role": "store", "why": "a box from each hold; put your hand in", "put": {"middle": "cargo samples", "faces": "s", "by": [0.2, 0.2]}, "user": "Opilia Cassena", "pose": [3.2, 2.596, 0.0, 0.0], "form": "made:gideon:GidFurnSampleCase"}
+  {"id": "own-sample-case", "piece": "sample case", "role": "store", "why": "a box from each hold; put your hand in", "put": {"middle": "cargo samples", "faces": "s", "by": [0.2, 0.2]}, "user": "Opilia Cassena", "pose": [3.2, 2.596, 0.0, 0.0], "form": "made:gideon:GidFurnSampleCase"},
+  {"id": "more-desk", "piece": "desk", "role": "table", "why": "letters go out with two copies", "put": {"in": "zone:B", "corner": "sw"}, "pose": [1.588, -2.519, 3.4, 3.1416], "form": "Skyrim.esm:0D70EC"},
+  {"id": "more-desk-holds", "role": "goods", "put": {"on": "more-desk"}, "goods": "papers", "amount": "some", "why": "letters, wax, ink", "owner": "Opilia Cassena"},
+  {"id": "more-desk-seat", "piece": "turned stool", "role": "seat", "put": {"at": "more-desk", "side": "left"}, "user": "whoever sits there", "why": "drawn up to it", "pose": [2.505, -2.519, 3.4, 1.5708], "form": "made:gideon:GidFurnTurnedStool"}
  ],
  "left_free": []}

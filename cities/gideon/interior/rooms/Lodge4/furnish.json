@@ -23,6 +23,7 @@
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "s", "in": "sea bag", "along": 0.7, "height": 1.55}, "why": "fish are dried on it", "pose": [1.27, -2.748, 1.165, 3.6415], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "chimes", "piece": "wind chimes", "role": "dressing", "put": {"over": "water side", "where": [0.5, 0.6], "foot": 1.96}, "why": "he hears the wind turn without getting up", "pose": [1.532, 1.031, 1.96, 0.0], "form": "King of the Murkmire.esp:198D13"},
   {"id": "food-net", "piece": "hanging basket", "role": "dressing", "put": {"over": "stores", "where": [0.2, 0.7], "foot": 1.96}, "why": "roots", "pose": [-2.387, 0.481, 1.96, 0.0], "form": "ware:HungBasket"},
-  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "ferries over, ferries back", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 1.05}, "pose": [-0.017, 2.988, 0.625, 0.0], "form": "made:gideon:GidFurnTallyBoard"}
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "ferries over, ferries back", "put": {"in": "zone:A", "hung": "n", "along": 0.5, "height": 1.05}, "pose": [-0.017, 2.988, 0.625, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
+  {"id": "more-saxhleel-chair", "piece": "saxhleel chair", "role": "seat", "why": "he works out the bar here", "put": {"middle": "channel desk", "faces": "n", "by": [0, -0.9]}, "pose": [1.8, -2.0, 0.0, 0.0], "form": "King of the Murkmire.esp:0259E4"}
  ],
  "left_free": [{"id": "turning", "at": "sleeping side", "why": "the paddles are lifted down here, and each is two metres long"}]}

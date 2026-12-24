@@ -64,6 +64,16 @@
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Earanwe"},
   {"id": "own-lectern", "piece": "lectern", "role": "table", "why": "the book she teaches from", "user": "Earanwe", "put": {"in": "zone:A", "against": "s", "along": 0.75}, "pose": [-2.451, -2.493, 0.0, 3.205], "form": "made:gideon:GidFurnLectern"},
   {"id": "own-lectern-holds", "role": "goods", "put": {"on": "own-lectern"}, "goods": "papers", "amount": "few", "why": "a quill", "owner": "Earanwe"},
-  {"id": "own-panelled-screen", "piece": "panelled screen", "role": "dressing", "why": "pupils are not to see her bed", "put": {"in": "zone:B", "against": "w", "along": 0.88}, "pose": [-4.485, 1.652, 3.4, 1.5708], "form": "made:gideon:GidFurnPanelledScreen"}
+  {"id": "own-panelled-screen", "piece": "panelled screen", "role": "dressing", "why": "pupils are not to see her bed", "put": {"in": "zone:B", "against": "w", "along": 0.88}, "pose": [-4.485, 1.652, 3.4, 1.5708], "form": "made:gideon:GidFurnPanelledScreen"},
+  {"id": "more-bench", "piece": "bench", "role": "seat", "why": "where the others wait and duck", "put": {"in": "practice floor", "against": "n", "along": 0.5}, "pose": [11.788, 0.155, 3.4, 5.7702], "form": "King of the Murkmire.esp:08EACA"},
+  {"id": "more-work-table", "piece": "work table", "role": "table", "why": "what they are to lift, push and not break", "put": {"middle": ["practice floor", "warded chest"], "faces": "s", "by": [0.9, 0]}, "pose": [7.85, -2.0, 3.4, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "more-work-table-holds", "role": "goods", "put": {"on": "more-work-table"}, "goods": "household", "amount": "some", "why": "pots, a bowl, a skull", "owner": "Earanwe"},
+  {"id": "more-long-bench", "piece": "long bench", "role": "seat", "why": "a second row, further back", "put": {"middle": ["practice floor", "warded chest"], "faces": "e", "by": [0.9, 0.9]}, "pose": [7.85, -1.1, 3.4, 1.5708], "form": "Skyrim.esm:02E6CF"},
+  {"id": "more-store-barrel", "piece": "store barrel", "role": "container", "why": "water", "owner": "Earanwe", "lock": 0, "contents": "food", "put": {"in": "practice floor", "against": "s", "along": 0.5}, "pose": [10.002, -4.096, 3.4, 2.8463], "form": "ware:OakBarrelStore"},
+  {"id": "more-work-table-2", "piece": "work table", "role": "table", "why": "his bench; she has not had it moved", "put": {"middle": ["rope left behind", "lesson table"], "faces": "s", "by": [0.9, -0.9]}, "pose": [-1.3, 0.0, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "more-work-table-2-holds", "role": "goods", "put": {"on": "more-work-table-2"}, "goods": "tools", "amount": "some", "why": "rope, cord, a mallet", "owner": "Earanwe"},
+  {"id": "more-round-table", "piece": "round table", "role": "table", "why": "for the pupil who is behind", "put": {"middle": "pupils' seats", "faces": "n", "by": [-0.9, 0.9]}, "pose": [1.9, -1.3, 0.0, 3.1416], "form": "Skyrim.esm:02EC1F"},
+  {"id": "more-round-table-holds", "role": "goods", "put": {"on": "more-round-table"}, "goods": "papers", "amount": "some", "why": "a primer, paper", "owner": "Earanwe"},
+  {"id": "more-round-table-seat", "piece": "rush chair", "role": "seat", "put": {"at": "more-round-table", "side": "back"}, "user": "Earanwe", "why": "drawn up to it", "pose": [1.9, -2.146, 0.0, 0.0], "form": "made:gideon:GidFurnRushChair"}
  ],
  "left_free": []}
