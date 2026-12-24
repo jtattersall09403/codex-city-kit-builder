@@ -1,7 +1,7 @@
 # Thorn, outside: work log
 
 <!-- count -->
-**At 90 or over: 9. Under 90: 89. Not looked at since the last change: 4.** Furthest behind: Wall tops (75), Baskets (80), BlueArcade (80).
+**At 90 or over: 8. Under 90: 90. Not looked at since the last change: 4.** Furthest behind: Bridge (80), Cloth rack (80), Display steps (80).
 <!-- /count -->
 
 The per cent is my own estimate against the 90 level, and does not count as a mark. Readers with no brief gave twelve street pictures these: GrainYard 80, Coldbrine 82, StepsEast 77, ForgePass 77, Market 74, LowerPass 74, RopeLane 71, TollArch 70, CourtEast 70, TempleWalk 68, HideYard 66, CrownLane 55; mean 72 (r34 to r36). That was before the climbers, the wall hangings and the loosened goods of r37 and r38. The lead has since found that a bare mark means nothing between readers: a space is at the bar when it marks level with the game's own in one sitting, run on the lead's side. No space here has had that reading.
@@ -17,7 +17,7 @@ The per cent is my own estimate against the 90 level, and does not count as a ma
 | StoneQuay walking | 92 | measured: the great wall and the market hall stand in the rest of it | r32 |
 | Outdoor furnishing check | 95 | no fault left; seats and stores now kept clear of door leaves and of each way in from the next street | r38 |
 | Closed is closed (`build/holes.py`) | 88 | new test: 683,100 rays from head height; grass strips by the warehouse and a slot by the market hall found and closed; insides of a few baskets left | r34 |
-| Wall tops | 75 | knife-straight | r24 |
+| Wall tops | 86 | parapets of the flat roofs and the great wall drawn a few centimetres out of true; tiled roofs and towers still straight | r39 |
 
 ## Kit parts
 
@@ -51,7 +51,7 @@ One study for the lot (a trader's pitch; not in the repository). All but the sto
 | Crates | 82 | no nails or battens | r30 |
 | Casks | 88 | | r30 |
 | Big jars | 86 | six colours, four builds, some fallen; glaze a little even | r38 |
-| Baskets | 80 | rim thin | r30 |
+| Baskets | 85 | rolled rim; handles thin | r39 |
 | Rolled nets | 82 | | r30 |
 | Rope coil | 82 | | r30 |
 | Rug | 86 | pattern plain at 1 m | r32 |
@@ -91,23 +91,23 @@ One study for the lot (a trader's pitch; not in the repository). All but the sto
 | StepsWest | 86 | right wall plain | r31 |
 | CourtWest | 88 |  | r31 |
 | Votive | 87 | dark in the preview | r38 |
-| StepsEast | 90 |  | r34 |
+| StepsEast | 89 |  | r39 |
 | CourtEast | 84 | one wall bare | r31 |
 | TempleWalk | 90 |  | r34 |
-| BlueArcade | 80 | triangles at the stair edge | r31 |
+| BlueArcade | 88 |  | r39 |
 | RecordLane | 89 |  | r34 |
 | SaltCourt | 84 | dark | r31 |
 | RushWalk | 86 |  | r31 |
 | MillAlley | 86 |  | r31 |
 | DockLane | 88 |  | r31 |
 | DryingLane | 88 | no cloth out drying | r31 |
-| Arrival | 88 | small plants flat | r31 |
+| Arrival | 88 |  | r39 |
 | ShipQuay | 88 |  | r31 |
 | HideYard | 84 | dark | r31 |
 | WestPost | 86 |  | r34 |
-| UpperPass | 85 | flags overhead, steps bare | r34 |
+| UpperPass | 88 |  | r39 |
 | PalaceReturn | 88 |  | r34 |
-| CrownLane | 84 | a few grey shards at the wall foot, cured, to be looked at | r34 |
+| CrownLane | 82 | two small dark notches in the treads by a wall; big plain wall | r39 |
 | EastWalk | 89 |  | r34 |
 | LowerRim | 88 |  | r34 |
 | PuntLane | 82 | dark | r31 |

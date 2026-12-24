@@ -36,7 +36,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - Thorn's own rubble sheet, still to be replaced by the shared recipe.
 - The rice in the flooded beds is ours, on the leaf sheet, until someone says otherwise.
 - What is under 90, item by item: [progress/WORKLOG.md](progress/WORKLOG.md).
-- The heaviest 25 cells hold about 778,000 triangles against an aim of 700,000 and a limit of 1,000,000; draws (about 1,920) and placed things (about 560) are inside their aims. The game's own plants come on top of that.
+- The heaviest 25 cells hold about 796,000 triangles against an aim of 700,000 and a limit of 1,000,000; draws (about 1,920) and placed things (about 560) are inside their aims. The game's own plants come on top of that.
 
 ## Not possible here
 

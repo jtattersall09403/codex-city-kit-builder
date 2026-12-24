@@ -121,7 +121,14 @@
     "fills": "fish-frame-1-spot"
    },
    "user": "the ship masters",
-   "why": "the catch drying"
+   "why": "the catch drying",
+   "pose": [
+    -2.259,
+    23.727,
+    0.0,
+    5.3871
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
   },
   {
    "id": "store-barrel-1",
@@ -134,7 +141,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the ship masters",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    -1.669,
+    -27.657,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
   },
   {
    "id": "cargo-1-goods",
@@ -264,5 +278,6 @@
    "at": "zone:A",
    "why": "the Queen's gangplank"
   }
- ]
+ ],
+ "narrow": []
 }

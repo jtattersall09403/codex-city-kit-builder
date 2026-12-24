@@ -112,7 +112,7 @@
    "user": "the Vicecanons",
    "why": "somewhere to sit and wait",
    "pose": [
-    -3.401,
+    -3.381,
     2.722,
     -0.0,
     6.2586
@@ -129,58 +129,12 @@
    "user": "the Vicecanons",
    "why": "somewhere to sit and wait",
    "pose": [
-    -14.334,
-    0.413,
+    -7.134,
+    -3.38,
     -0.0,
-    1.542
+    3.1416
    ],
    "form": "King of the Murkmire.esp:08EACA"
-  },
-  {
-   "id": "small-table-1",
-   "piece": "small table",
-   "role": "table",
-   "put": {
-    "fills": "small-table-1-spot"
-   },
-   "user": "the Vicecanons",
-   "why": "where the reckoning is done",
-   "pose": [
-    -7.811,
-    -3.296,
-    -0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
-  },
-  {
-   "id": "small-table-1-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "small-table-1",
-    "side": "front"
-   },
-   "user": "the Vicecanons",
-   "why": "whoever works at the table",
-   "pose": [
-    -7.811,
-    -2.614,
-    -0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "small-table-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "small-table-1"
-   },
-   "goods": "papers",
-   "owner": "the Vicecanons",
-   "amount": "some",
-   "why": "the day's counting"
   },
   {
    "id": "rugs-1-goods",

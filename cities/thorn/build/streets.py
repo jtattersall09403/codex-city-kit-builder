@@ -98,7 +98,7 @@ def cliffs(u, over=1.5):
     return unary_union([p for p in P if p.area > .3 and len(inside(p)) and np.ptp(inside(p)) > 1.1]) & u
 
 
-def bank(m, g, cell=.5):
+def bank(m, g, cell=.5, stairs=None):
     """A battered retaining wall over a fall of the hill: coursed stone drawn level, with a coped parapet where people stand above it."""
     k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds
     for x in np.arange(math.floor(a/cell)*cell, c, cell):
@@ -106,7 +106,7 @@ def bank(m, g, cell=.5):
             for p in parts(g & box(x, y, x+cell, y+cell)):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
-                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
+                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
                 m.tris('ashlar', P[t], (np.column_stack((q @ [-math.sin(w), math.cos(w)], z))/k)[t], np.full((len(P), 3), .92)[t])
     for p in parts(g):
         q = np.array(sh.orient_polygons(p.simplify(.3)).exterior.coords)[:, :2]
@@ -202,16 +202,18 @@ def build():
     from ground import field
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
     left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
+    flights = []
     for mat, gs in groups.items():
         u = unary_union(gs).difference(pool if mat == 'flags' else unary_union(groups.get('flags', [])).buffer(.001)).difference(fall)          # one paving at a time: two at one height would fight for the eye
         for (i, j), g in split_cells(u):
             m = Mesh(); s = steep(g); s = unary_union([p for p in parts(s.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & g; s = unary_union([s, *[p for p in parts(g.difference(s)) if p.area < 3 and p.buffer(.1).intersects(s)]]) & g          # no sliver of sloping paving left between a stair and a wall
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
-            if s.area > 1: steps(m, s, mat); ramp(m, s)
+            if s.area > 1: steps(m, s, mat); ramp(m, s); flights.append(s)
             if m.count: out[f'Pave{mat.title()}_{i+9}_{j+9}'] = m
+    flights = unary_union(flights); sh.prepare(flights)          # beside a stair the masonry keeps under the treads, or crumbs of it stand between them
     for (i, j), g in split_cells(held):
         k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
-        if k: bank(out[k], g); collide.slab(out[k], g, G, .5, 1.5, .95)
+        if k: bank(out[k], g, stairs=flights); collide.slab(out[k], g, G, .5, 1.5, .95)
     for a, b, n, za, zb, low in brinks():
         c = (a+b)/2; i, j = (int(math.floor(v/29.257)) for v in c); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if not k: continue

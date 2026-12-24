@@ -3,7 +3,7 @@ import json, math, sys, time
 import numpy as np
 import shapely as sh
 from shapely.geometry import shape
-import props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
+import settle, props, skins, plan, shell, streets, walls, landmarks, harbour, nature, props, paddies, uses, lime
 from functools import lru_cache
 from scipy.ndimage import map_coordinates
 from shapely.geometry import Polygon, LineString, Point
@@ -104,7 +104,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p = Place(); t = time.time(); hang = []; B = plan.buildings()
     for b in B.values():
         for l in b['lots']:
-            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse);  solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
+            if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
     marks, mon = landmarks.build()
     lots = {l['id']: (l, b['kind']) for b in B.values() for l in b['lots']}
     for k, (m, h) in marks.items():
@@ -122,7 +122,9 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         for r in nature.wild(height, busy): p.put(*r, owner='wild')
     for k, m in o.items(): p.world(k, m, own.get(k, 'ground'))
     o, r = walls.build()
-    for k, m in o.items(): p.world(k, m, 'curtain') if k.startswith('Curtain') else p.piece(k, m)
+    for k, m in o.items():
+        if k.startswith('Curtain') and not (coarse or FAR): z = m.bounds()[1][2]; settle.tops(m, z-1.1, z)
+        p.world(k, m, 'curtain') if k.startswith('Curtain') else p.piece(k, m)
     for a in r: p.put(*a, owner='curtain')
     for lib in (props.kit(), nature.kit()):
         for k, m in lib.items(): p.piece(k, m)

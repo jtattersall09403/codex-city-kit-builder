@@ -110,7 +110,14 @@
     "fills": "bench-1-spot"
    },
    "user": "the grain porters",
-   "why": "somewhere to sit and wait"
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -9.386,
+    2.931,
+    0.0,
+    1.5688
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
   },
   {
    "id": "small-table-1",
@@ -120,7 +127,14 @@
     "fills": "small-table-1-spot"
    },
    "user": "the grain porters",
-   "why": "where the reckoning is done"
+   "why": "where the reckoning is done",
+   "pose": [
+    -9.296,
+    -0.102,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
   },
   {
    "id": "small-table-1-stool",
@@ -131,7 +145,14 @@
     "side": "front"
    },
    "user": "the grain porters",
-   "why": "whoever works at the table"
+   "why": "whoever works at the table",
+   "pose": [
+    -8.614,
+    -0.102,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "small-table-1-goods",
@@ -151,5 +172,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }
