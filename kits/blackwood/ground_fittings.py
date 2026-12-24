@@ -106,7 +106,7 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
             point(bank(.18),.014+.32*sink),
             point(bank(.56),.007+.001*sin(9*t+phase)),
             point(toe,-.0065),point(toe,-.069)],
-            ('basalt','worn',face,face,'basalt','damp','basalt','basalt','earth')))
+            ('basalt','worn',face,face,'basalt','wet','basalt','basalt','earth')))
         if compact:
             # Select stations after creating the full outline. Retain the
             # same crossfall, silt fans and broken joints as the master.
@@ -115,7 +115,7 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
             points,_=bands[-1]
             if round_plan:points[7]=point(bank(.46),.0056+.0006*sin(9*t+phase))
             bands[-1]=([points[j] for j in (0,2,4,5,7,8,9)],
-                       ('worn',face,'basalt','damp','basalt','earth'))
+                       ('worn',face,'basalt','wet','basalt','earth'))
     if keep:bands=[bands[i] for i in sorted(keep)]
     for j,(p,finishes) in enumerate(bands):
         q=bands[j-1][0]

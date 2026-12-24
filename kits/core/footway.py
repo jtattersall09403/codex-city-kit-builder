@@ -87,6 +87,14 @@ def flag(f,m,w,d,*,track=0.,depth=.058,field=False):
  # Carry one UV projection through the dish. Avoid a visible radial grain fan.
  lip=[p[-1] for p in courses]
  inner=[point(.54*x,.54*y,-.003*track+r.uniform(-.00075,.00075)) for x,y,z in lip]
+ if f.profile=='game':
+  # The wear of a lip is millimetres and the normal map's. The outline keeps its corners and its one lost chip.
+  first=[i for i,(_,_,corner,_) in enumerate(edge) if corner>=1];most=max(range(len(edge)),key=lambda i:edge[i][3])
+  keep=sorted({*first,*[(i+1)%len(edge) for i in first],*[(i-1)%len(edge) for i in first],*([most] if edge[most][3]>.004 else [])})
+  rim=[courses[i] for i in keep]
+  for j,p in enumerate(rim):f.face(m,[rim[j-1][0],p[0],p[3],rim[j-1][3]],shift)
+  top=[p[3] for p in rim];f.face(m,top,shift,uv=[v[:2] for v in top])
+  return
  if field and f.profile=='game':
   # Preserve the corners and spalls at the source stations. Sample longer
   # runs at a coarser pitch. All rings share the same selection, made only

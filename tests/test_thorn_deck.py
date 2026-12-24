@@ -51,7 +51,7 @@ class Crossing(unittest.TestCase):
     def test_old_bed_is_still_available(self):
         near,far=bed(0,False),bed(1,False)
         self.assertEqual(len(near.hulls),11)
-        self.assertIn('damp',far.faces)
+        self.assertIn('wet',far.faces)
         self.assertEqual(bars(far),10)
         self.assertCountEqual(tops(near),tops(bed(0)))
 
