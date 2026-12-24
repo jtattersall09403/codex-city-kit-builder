@@ -61,8 +61,11 @@ def apron(k, a, b, y0, y1, z, h, n=1):
 
 def shells(k, x, y, z, n=3, step=.042):
     """A string of shell and bone beads."""
-    k.rope([(x, y, z), (x+.002, y-.002, z-step*n)], .0022, .85, 3, False)
-    for i in range(n): k.turned((x, y-.001, z-step*(i+1)-.010), (0, 0, 1), [(0, .003), (.010, .012 if i % 2 else .016), (.026, .004)], 'shell' if i % 2 == 0 else 'bone', 5, cap=(False, False), grain=False)
+    k.rope([(x, y, z), (x+.003, y-.003, z-step*n*.5), (x+.001, y-.002, z-step*n-.012)], .0036, (.62, .46, .32), 4, False)
+    for i in range(n):
+        q = (x+.002, y-.004, z-step*(i+1)-.012)
+        if i % 2: k.turned(q, (0, 0, 1), [(0, .004), (.006, .011), (.020, .011), (.026, .004)], 'bone', 5, (1., .90, .72), cap=(False, False), grain=False)
+        else: k.turned(q, (.25*(-1)**(i//2), -.1, 1), [(-.004, .002), (.010, .014), (.021, .0165), (.031, .004)], 'shell', 6, ((1., .90, .82), (.92, .80, .74))[i//2 % 2], cap=(False, False), squash=.72, grain=False)
 
 
 def planks(k, a, b, z0, z1):

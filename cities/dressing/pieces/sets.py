@@ -1,5 +1,7 @@
 """Fixed sets: what a trade hangs on its wall and nobody carries off."""
+import math
 import numpy as np
+from make import chance
 from register import shape
 
 
@@ -59,10 +61,10 @@ def _(k):
     n = 0
     for j, z in enumerate(Z):
         k.deck(-W/2+.02, W/2-.02, -D+.012, -.004, z, .020, keep=False, ends=(False, False), bear=False)
-        X = np.linspace(-W/2+.045, W/2-.045, 4)
+        X = -W/2+.040+(W-.08)*np.array([(0, .36, .66, 1.), (0, .30, .68, 1.)][(j+ord(k.make[0])) % 2])
         for i in range(3):
-            h = z+.001; top = 2+((i*2+j) % 3 > 0)
-            for q in range(top): t = .038+.018*((i+q+j) % 2); h = k.folds(X[i]+.008, X[i+1]-.008, -D+.030+.012*((i+q) % 2), -.018, h, t, k.dye[(i*2+q+j*3) % 5], 2); n += 1
+            h = z+.001; top = 2+(i*2+j+ord(k.make[0])) % 3
+            for q in range(top): t = .034+.020*((i+q+j) % 2); h = k.folds(X[i]+.008, X[i+1]-.008, -D+.030+.012*((i+q) % 2), -.018, h, t, k.dye[(i*2+q+j*3) % 5], 2); n += 1
 
 
 @shape('rack of cloth bolts', 'BoltRack', 'store', (.92, .46, 1.50), tried='the held cloth rack is 0.88 wide and shows two hides', rooms='a seller of cloth, a weaver, a dyer', stand=[0., -.95])
@@ -84,26 +86,58 @@ def _(k):
         if i in (1, 3): d = .20 if i == 1 else .17; k.hang((-L+dx+.004, y-r+.002, z), (L+dx-.004, y-r+.002, z), d, 'cloth', np.array(col)*1.03, 3, .007, seed=i+2, rows=3)
 
 
+PAPER = dict(arg=(.84, .76, .58), imp=(.90, .84, .68), dun=(.84, .72, .54), poo=(.74, .64, .48))
+
+
+def chart(k, F, n, a, b, seed, lands, lines=True):
+    """A drawn chart, 2a by 2b, on a hide or sheet: F(x, y, lift) puts a point of it. Creases, stains and a dark edge in the sheet; washed land with an inked coast, a second line in the water, hills, rivers, soundings, a wind rose. No writing."""
+    from pieces.narrow import coast
+    paper = np.array(PAPER[k.make]); ink = np.array((.20, .13, .10)); S = k.S; n = np.asarray(n, float); X = np.linspace(-a, a, 13); Y = np.linspace(-b, b, 9); u0 = chance(seed, 3)
+    rag = lambda i, j: (.010*(chance(i, j, seed)-.5) if i in (0, 12) else 0, .010*(chance(j, i, seed+1)-.5) if j in (0, 8) else 0); blot = [(a*(2*chance(q, seed, 5)-1), b*(2*chance(q, seed, 6)-1), .05+.07*chance(q, seed, 7)) for q in range(4)]
+    G = np.array([[F(x+rag(i, j)[0], y+rag(i, j)[1]) for i, x in enumerate(X)] for j, y in enumerate(Y)]); U = np.array([[(u0+x/S.metres, S.v('cloth', abs(((y+b)/S.tall('cloth')+1) % 2-1))) for x in X] for y in Y])
+    def shade(i, j, x, y):
+        edge = max(abs(x)/a, abs(y)/b); c = 1.-.30*max(0, edge-.72)/.28; c *= 1-.14*sum(math.exp(-((x-p)**2+(y-q)**2)/r/r) for p, q, r in blot); c *= .90 if i in (4, 8) else 1.; c *= .92 if j == 4 else 1.; return c*(.96+.08*chance(i, j, seed+9))      # creases where it was folded, stains, a dark edge
+    k.m.grid(S.mat, G, U, np.array([[shade(i, j, x, y)*paper for i, x in enumerate(X)] for j, y in enumerate(Y)]), True)
+    line = lambda P, w, c=ink, d=.0022: k.ribbon([F(x, y, d) for x, y in P], w, n, 'cloth', c); wash = paper*np.array(k.pick((.74, .70, .52), (.78, .82, .66), (.72, .50, .42), (.72, .70, .62)))
+    rose = (a*.70, -b*.62) if seed % 2 else (-a*.72, b*.62)
+    if lines:
+        for q in range(8):                                # wind lines ruled from the rose, thin and pale
+            t = q*math.pi/4+.1; d = np.array((math.cos(t), math.sin(t))); e = min(((a*.95-abs(rose[0])*(1 if rose[0]*d[0] > 0 else -1))/max(abs(d[0]), 1e-6)), ((b*.93-abs(rose[1])*(1 if rose[1]*d[1] > 0 else -1))/max(abs(d[1]), 1e-6))); line([rose+d*g for g in np.linspace(.02, e, 3)], .0013, paper*.62, .0010)
+    for i, (x, y, p, q) in enumerate(lands):
+        L = coast(seed+3*i, x, y, p, q, 26 if p > .08 else 16); L = np.array([q for g in range(len(L)) for q in (L[g]*.75+L[(g+1) % len(L)]*.25, L[g]*.25+L[(g+1) % len(L)]*.75)]) if p > .16 else L; c = L.mean(0); L = np.clip(L, (-a*.95, -b*.95), (a*.95, b*.95)); ring = lambda s: [tuple(c+(v-c)*s) for v in [*L, L[0]]]
+        k.patch([F(*v, .0016) for v in L], n, 'cloth', wash*(1+.08*(i % 2))); line(ring(1.), [.0036+.0026*chance(g, seed, i) for g in range(len(L)+1)], ink); line(ring(1.10), .0015, paper*.55, .0012)
+        if p > .06: k.patch([F(*(c+(v-c)*.52+(p*.12, q*.08)), .0024) for v in L[::2]], n, 'cloth', wash*.82)
+        for g in range(5 if p > .1 else 2 if p > .06 else 0):             # hills: a tick and its shaded side
+            h = c+np.array(((chance(g, i, seed)-.4)*p*.8, (chance(g, i, seed+2)-.5)*q*.7)); line([h+(-.010, -.004), h+(0, .009), h+(.011, -.005)], .0024, ink, .0034)
+        if p > .08: line([c+(p*.1, q*.15), c+(-p*.15, -q*.12), c+(-p*.05, -q*.42), c+(-p*.22, -q*.80)], [.0018, .0026, .0034, .0046], paper*.55*np.array((.62, .82, .92)), .0030)
+        t = c+np.array((p*.22, q*.05)); k.patch([F(t[0]+.0055*math.cos(g), t[1]+.0055*math.sin(g), .0040) for g in np.arange(6)*math.tau/6], n, 'cloth', (.56, .15, .10))
+    for q in range(16):                                    # soundings
+        x, y = a*.86*(2*chance(q, seed, 11)-1), b*.82*(2*chance(q, seed, 12)-1)
+        if all(((x-u)/p)**2+((y-v)/r)**2 > 1.9 for u, v, p, r in lands): line([(x-.0035, y), (x+.0035, y)], .0024, paper*.45)
+    for q in range(8):
+        t = q*math.pi/4+.1; r = .030 if q % 2 == 0 else .018; d, e = np.array((math.cos(t), math.sin(t))), np.array((-math.sin(t), math.cos(t))); o = np.array(rose)
+        k.patch([F(*v, .0030) for v in (o, o+d*r*.3+e*r*.16, o+d*r)], n, 'cloth', ink); k.patch([F(*v, .0030) for v in (o, o+d*r, o+d*r*.3-e*r*.16)], n, 'cloth', (.60, .22, .14) if q % 2 == 0 else paper*.8)
+    m = .95; line([(-a*m, -b*m), (a*m, -b*m), (a*m, b*m), (-a*m, b*m), (-a*m, -b*m)], .0022, paper*.42)
+
+
 @shape('chart board', 'ChartBoard', 'top', (.82, .56, .12), tried='no chart lies open in any held piece but a Nordic war table', rooms='on a table: a captain, a boat builder, a scholar, a scout', wall=False, stand=False, note='stands on a table; its foot is the table\'s top')
 def _(k):
-    from pieces.narrow import coast
     W, D, t = .80, .56, .022; k.solid(-W/2, W/2, -D, 0, 0, t+.02); k.deck(-W/2+.012, W/2-.012, -D+.012, -.012, t, t-.002, keep=False, front=False, bear=False)
     for a, b in (((-W/2, -.012), (W/2, -.012)), ((-W/2+.012, -D+.024), (-W/2+.012, -.024)), ((W/2-.012, -D+.024), (W/2-.012, -.024)), ((-W/2, -D+.012), (W/2, -D+.012))): k.rail((*a, .020), (*b, .020), .024, .038)
     for x in (-W/2+.012, W/2-.012):
         for y in (-.012, -D+.012): k.joint((x, y, .022), (0, 0, 1), (0, 1, 0), .030) if k.arg or k.poo else k.pin((x, y, .039), (0, 0, 1), .005)
     k.rail((-W/2+.02, -D+.095, .020), (W/2-.02, -D+.095, .020), .016, .030, ends=(False, False))
-    F = lambda P, d=0.: [(x, y, t+.003+d) for x, y in P]; n = (0, 0, 1); sea, soil, ink = ((.86, .80, .62), (.60, .52, .34), (.26, .19, .14)) if not k.dun else ((.82, .70, .50), (.44, .20, .15), (.24, .12, .10))
-    G = []; X = np.linspace(-.335, .335, 9)
-    for q in (0, 1): G.append([(x, (-.445, -.045)[q]+.006*np.sin(7*x+q), t+.003+.010*max(0, abs(x)-.27)/.065*(1.4 if x > 0 else .6)) for x in X])
-    v = lambda q: k.S.v('cloth', q); k.m.grid(k.S.mat, np.array(G), np.array([[(x/2, v(q)) for x in X] for q in (.02, .98)]), k.tone(sea), True)
-    for s, c, a, b in ((2, (-.08, -.23), .17, .13), (5, (.19, -.13), .06, .045), (8, (.17, -.34), .09, .05)): L = coast(s, *c, a, b, 24); m = L.mean(0); k.patch(F(m+(L-m)*1.05, .0012), n, 'cloth', ink); k.patch(F(L, .0024), n, 'cloth', soil)
-    k.ribbon(F([(-.03, -.12), (-.07, -.19), (-.05, -.25), (-.10, -.32)], .0036), .006, n, 'cloth', (.40, .50, .50)); k.ribbon(F([(.06, -.40), (.10, -.26), (.04, -.20), (.12, -.10), (.19, -.13)], .004), .0028, n, 'cloth', (.62, .20, .14))
+    n = (0, 0, 1); q = ord(k.make[0]); curlz = lambda x, y: t+.003+.012*max(0, abs(x)-.26)/.075*(1.4 if x > 0 else .6)
+    chart(k, lambda x, y, d=0.: (x, y-.245, curlz(x, y)+d), (0, 0, 1), .335, .200, q, [(-.10, .02, .165, .12), (.17, .10, .065, .05), (.17, -.10, .095, .055), (-.25, -.12, .045, .030)][:4 if q % 2 else 3])
     for i, (x, y) in enumerate(((-.29, -.40), (.29, -.39), (.28, -.075), (-.28, -.08))):
         z = t+.005
         if k.arg: k.turned((x, y, z), n, [(0, .020), (.010, .027), (.024, .020), (.032, .006)], 'shell' if i % 2 else 'bone', 8, cap=(False, True), grain=False)
         elif k.imp or k.dun: k.turned((x, y, z), n, [(0, .024), (.004, .025), (.020, .018), (.024, .008), (.032, .010), (.038, .004)], 'strap', 9, cap=(False, True), grain=False)
-        else: k.turned((x, y, z), n, [(0, .020), (.012, .028), (.026, .018), (.030, .005)], 'clay', 7, (.60, .62, .64), (False, True), grain=False)
-    k.bolt((-.31, -D+.052, t+.027), (.27, -D+.052, t+.027), .026, sea, 9, False); k.tie((-.12, -D+.052, t+.027), (1, 0, 0), .044, .044, 2, .003, col=k.dye[0]); k.tie((.11, -D+.052, t+.027), (1, 0, 0), .044, .044, 2, .003, col=k.dye[0])
+        else: k.turned((x, y, z), n, [(0, .020), (.012, .028), (.026, .018), (.030, .005)], 'clay', 8, (.60, .62, .64), (False, True), grain=False)
+    # the rest of the hide, rolled at the front: an edge that curls, two thongs
+    paper = PAPER[k.make]; c = np.array((0, -D+.052, t+.004)); A = np.linspace(0, 1.7*np.pi*2, 17); X = np.linspace(-.325, .325, 3); r = lambda a: .027-.0042*a/np.pi/2; Q = [(np.pi/2-.2+a, r(a)) for a in A]
+    G = np.array([[(x, c[1]+np.cos(a)*q_*(1+.05*np.sin(9*x)), c[2]+.026+np.sin(a)*q_) for x in X] for a, q_ in Q]); run = np.cumsum([0]+[.02]*16)/k.S.tall('cloth'); k.m.grid(k.S.mat, G, np.stack(np.broadcast_arrays((X/2)[None], k.S.v('cloth', np.abs((run+1) % 2-1))[:, None]), -1), k.tone(np.array(paper)*.93), True, flip=True); k.back(.7, .0015)
+    for x in (-.13, .12): k.tie((x, c[1], c[2]+.026), (1, 0, 0), .054, .054, 2, .0032, col=k.dye[0])
 
 
 @shape('spice stand', 'SpiceStand', 'shelf', (.80, .46, 1.0), tried='the apothecary\'s cabinet of Gideon is 1.26 wide and 0.72 deep', rooms='a shop, a kitchen, a herbalist, a market stall')
@@ -129,48 +163,69 @@ def _(k):
     P = pegrail(k, 1.0, .885, pegs=5, L=.095); q = lambda i, dz=0., dy=.010: (P[i][0], P[i][1]+dy, P[i][2]+dz)
     foot = k.net(q(0, -.004), q(1, -.004), .62, 7, 9, .0024, (.92, .88, .76), gather=.62, sag=.05); k.rope(foot, .004, 1., 4)
     for f in foot[::2]: k.turned(f, (0, 0, 1), [(-.018, .008), (-.008, .019), (.008, .019), (.018, .008)], k.pick('beam0', 'beam0', 'beam0', 'beam1'), 7)
-    for i in (2, 3):                                     # snares: a running loop, a toggle, a peg to drive in
-        for j in range(3): R = .055+.014*j; c = np.array(q(i, -R-.09-.05*j, .008-.012*j)); A = np.linspace(.15, 2*np.pi-.15, 15); k.rope([q(i, 0, .008-.012*j)]+[c+(R*np.sin(a), .004*np.sin(2*a), R*np.cos(a)) for a in A]+[c+(0, 0, R+.02)], .0028, k.dye[4] if j % 2 else 1., 3, False); k.round([c+(-.022, -.004, R+.02), c+(.022, -.004, R+.024)], .0055, k.pick('bone', 'beam0', 'beam0', 'beam1'), 5)
+    for i in (2, 3):                                     # snares: a cord, a toggle knotted on it, a running loop drawn through its own eye
+        for j in range(3-(i == 3)):
+            R = (.052, .068, .060, .078, .050)[j+(i-2)*3]; y = .008-.013*j; top = np.array(q(i, 0, y)); eye = top+(.010*(j-1), -.004, -.085-.055*j-.03*(i == 3)); lean = .35*(chance(i, j)-.5); c = eye+(R*np.sin(lean), 0, -R*np.cos(lean)); A = np.linspace(0, 2*np.pi, 17)-lean; col = k.dye[4] if (i+j) % 2 else (1., .95, .85)
+            k.rope([top, (top+eye)/2+(.004*(j-1), 0, 0), eye], .0034, col, 3, False); k.rope([c+(R*np.sin(a), .006*np.sin(2*a+j), R*np.cos(a)*1.08) for a in A], .0032, col, 3, False); k.tie(eye, (0, 0, 1), .010, .010, 2, .0036, col=col)
+            tg = eye+(0, -.002, .034); k.round([tg+(-.024, 0, .004), tg+(.024, 0, -.003)], [.0045, .0060], k.pick('bone', 'beam0', 'beam0', 'beam1'), 6)
     k.coil((q(4)[0], q(4)[1], q(4)[2]-.003), (0, -1, 0), .085, .006, 1., 3, seg=13)
     for i in range(3): x = P[4][0]+.028*(i-1); k.round([(x, P[4][1]+.018, P[4][2]-.02), (x+.01*(i-1), P[4][1]+.016, P[4][2]-.32-.03*i)], [.008, .006], 'beam0', 5)
 
 
-# Worn outlines: where a tool hangs, the board has kept its own colour. (handle, head) rings in metres about the tool's middle.
-def hafted(L, head): return [[(-.013, -L/2), (.013, -L/2), (.011, L/2-.02), (-.011, L/2-.02)], head]
+def soft(ring, n=1, q=.22):
+    """An outline with its corners rounded, as a brush goes round a thing laid on a board."""
+    P = np.asarray(ring, float)
+    for _ in range(n): N = np.roll(P, -1, 0); P = np.stack((P+(N-P)*q, N-(N-P)*q), 1).reshape(-1, 2)
+    return P
+
+
+def oval(x, y, a, b, n=10, turn=0.): return [(x+a*np.cos(t)*np.cos(turn)-b*np.sin(t)*np.sin(turn), y+a*np.cos(t)*np.sin(turn)+b*np.sin(t)*np.cos(turn)) for t in np.linspace(0, 2*np.pi, n, endpoint=False)]
+
+
+# Where a tool hangs, the board has a painted outline of it. Rings in metres about the tool's middle: its haft, its head.
+def hafted(L, head): return [[(-.011, -L/2), (.011, -L/2), (.015, -L/2+.03), (.011, -L*.1), (.012, L/2-.02), (-.012, L/2-.02), (-.010, -L*.1), (-.015, -L/2+.03)], head]
 
 
 TOOLS = dict(
-    saw=[[(-.19, -.05), (.13, -.085), (.13, .02), (-.19, -.005)], [(.12, -.09), (.20, -.07), (.215, .01), (.19, .045), (.12, .03)]],
-    mallet=hafted(.30, [(-.065, .09), (.065, .09), (.058, .165), (-.058, .165)]), hammer=hafted(.30, [(-.075, .115), (.055, .108), (.085, .125), (.055, .148), (-.075, .150)]),
-    axe=hafted(.38, [(-.02, .10), (.085, .07), (.10, .125), (.085, .185), (-.02, .165)]), adze=hafted(.36, [(-.03, .135), (.09, .09), (.115, .098), (.04, .175), (-.03, .172)]),
-    chisel=[[(-.011, -.11), (.011, -.11), (.009, .02), (-.009, .02)], [(-.014, .02), (.014, .02), (.012, .11), (-.012, .11)]], knife=[[(-.010, -.10), (.004, -.12), (.013, -.09), (.012, .02), (-.010, .02)], [(-.012, .02), (.012, .02), (.012, .10), (-.012, .10)]],
-    plane=[[(-.12, -.03), (.12, -.03), (.12, .025), (-.12, .025)], [(.02, .025), (.07, .025), (.05, .07), (.03, .07)]], pick=hafted(.40, [(-.16, .10), (-.05, .15), (.05, .15), (.16, .10), (.05, .19), (-.05, .19)]),
-    trowel=[[(0, -.14), (.045, -.02), (-.045, -.02)], [(-.010, -.02), (.010, -.02), (.014, .10), (-.014, .10)]], tongs=[[(-.03, -.20), (-.015, -.20), (.012, .05), (-.012, .05)], [(.03, -.20), (.015, -.20), (-.012, .05), (.025, .16), (.012, .17), (-.004, .10), (-.012, .17), (-.025, .16)]],
-    shears=[[(-.05, -.13), (-.03, -.13), (.012, .02), (-.010, .02)], [(.05, -.13), (.03, -.13), (-.010, .02), (-.012, .14), (.012, .14), (.012, .02)]], awl=[[(-.004, -.08), (.004, -.08), (.004, .0), (-.004, .0)], [(-.013, .0), (.013, .0), (.010, .055), (-.010, .055)]],
-    last=[[(-.035, -.13), (.025, -.13), (.040, -.02), (.028, .06), (-.028, .06), (-.030, -.02)], [(-.020, .06), (.020, .06), (.018, .12), (-.018, .12)]], paddle=[[(-.05, -.16), (.05, -.16), (.055, 0), (.02, .03), (-.02, .03), (-.055, 0)], [(-.013, .02), (.013, .02), (.013, .14), (-.013, .14)]],
-    rib=[[(-.05, -.02), (0, -.045), (.05, -.02), (.05, .015), (0, .03), (-.05, .015)], []], wire=[[(-.13, -.006), (.13, -.006), (.13, .006), (-.13, .006)], []], needle=[[(0, -.14), (.018, -.09), (.018, .10), (-.018, .10), (-.018, -.09)], []], gauge=[[(-.05, -.03), (.05, -.03), (.05, .03), (-.05, .03)], []], stick=[[(-.007, -.13), (.007, -.13), (.009, .12), (-.009, .12)], []])
-BOARDS = {"joiner's": [('saw', -.16, .50), ('plane', .24, .48), ('mallet', -.29, .20), ('chisel', -.13, .20), ('chisel', -.05, .20), ('chisel', .03, .20), ('adze', .20, .19)],
-          "mason's": [('pick', -.19, .30), ('hammer', .08, .405), ('chisel', .01, .15), ('chisel', .09, .13), ('trowel', .28, .18), ('trowel', .28, .44)],
-          "cobbler's": [('last', -.29, .33), ('last', -.18, .33), ('hammer', -.02, .30), ('shears', .13, .30), ('awl', -.30, .11), ('awl', -.24, .11), ('awl', -.18, .11), ('knife', .26, .36), ('knife', .31, .16)],
-          "smith's": [('tongs', -.32, .28), ('tongs', -.23, .28), ('hammer', -.07, .30), ('hammer', .13, .30), ('chisel', .27, .37), ('chisel', .32, .37), ('chisel', .28, .13)],
-          "potter's": [('paddle', -.26, .30), ('paddle', -.12, .30), ('rib', .03, .41), ('rib', .03, .31), ('wire', .22, .43), ('stick', .13, .22), ('stick', .18, .22), ('stick', .23, .22), ('knife', .31, .24), ('rib', .02, .19)],
-          "netmaker's": [('needle', -.30, .31), ('needle', -.23, .31), ('needle', -.16, .31), ('gauge', -.02, .42), ('gauge', -.02, .32), ('knife', .11, .33), ('awl', .19, .37), ('shears', .29, .32), ('gauge', -.03, .21)]}
+    saw=[[(-.20, -.035), (-.05, -.062), (.13, -.085), (.13, .022), (-.05, .008), (-.20, -.004)], [(.12, -.092), (.16, -.095), (.20, -.075), (.19, -.045), (.215, .0), (.20, .046), (.15, .044), (.12, .03)]],
+    mallet=hafted(.30, [(-.066, .09), (0, .083), (.066, .09), (.056, .168), (0, .174), (-.056, .168)]), hammer=hafted(.30, [(-.080, .118), (-.02, .108), (.045, .108), (.068, .118), (.095, .112), (.090, .130), (.060, .148), (0, .152), (-.080, .146)]),
+    axe=hafted(.38, [(-.022, .11), (.02, .108), (.085, .062), (.108, .12), (.090, .19), (.02, .160), (-.022, .160)]), adze=hafted(.36, [(-.034, .142), (.03, .132), (.085, .088), (.125, .076), (.105, .118), (.05, .172), (-.034, .174)]),
+    chisel=[[(-.013, -.11), (.013, -.11), (.011, -.05), (.006, .02), (-.006, .02), (-.011, -.05)], [(-.010, .02), (.010, .02), (.016, .06), (.014, .11), (-.014, .11), (-.016, .06)]], knife=[[(-.012, .02), (-.013, -.05), (-.002, -.125), (.011, -.09), (.014, -.03), (.010, .02)], [(-.009, .02), (.010, .02), (.015, .06), (.012, .105), (-.012, .105), (-.012, .05)]],
+    plane=[[(-.125, -.032), (.125, -.032), (.128, .012), (.06, .026), (-.02, .022), (-.105, .030), (-.130, .010)], [(.035, .024), (.070, .024), (.082, .055), (.060, .078), (.040, .062)]], pick=hafted(.40, [(-.175, .085), (-.10, .135), (0, .150), (.10, .135), (.175, .085), (.12, .165), (0, .192), (-.12, .165)]),
+    trowel=[[(0, -.150), (.026, -.105), (.052, -.040), (.040, -.016), (0, -.008), (-.040, -.016), (-.052, -.040), (-.026, -.105)], [(-.005, -.008), (.005, -.008), (.006, .020), (.015, .045), (.013, .108), (-.013, .108), (-.015, .045), (-.006, .020)]],
+    tongs=[[(-.040, -.200), (-.026, -.200), (-.012, -.06), (.016, .055), (.004, .065), (-.022, -.05)], [(.040, -.200), (.026, -.200), (.012, -.06), (-.012, .050), (-.036, .100), (-.024, .160), (-.004, .172), (-.012, .110), (.010, .078), (.022, .115), (.010, .172), (.032, .150), (.036, .095), (.014, .05), (.022, -.05)]],
+    shears=[oval(-.033, -.105, .026, .036), oval(.033, -.105, .026, .036), [(-.030, -.072), (-.016, -.076), (.004, -.01), (.022, .080), (.012, .140), (-.008, .02)], [(.030, -.072), (.016, -.076), (-.004, -.01), (-.022, .080), (-.012, .140), (.008, .02)]],
+    awl=[[(-.004, -.02), (-.0035, -.09), (0, -.115), (.0035, -.09), (.004, -.02)], [(-.006, -.02), (.006, -.02), (.018, .015), (.016, .048), (0, .060), (-.016, .048), (-.018, .015)]],
+    last=[[(-.026, -.130), (.012, -.135), (.040, -.085), (.036, -.030), (.022, .010), (.030, .055), (.018, .090), (-.018, .090), (-.030, .055), (-.020, .005), (-.036, -.060)], []], paddle=[[(-.040, -.165), (.040, -.165), (.058, -.10), (.054, -.02), (.018, .030), (-.018, .030), (-.054, -.02), (-.058, -.10)], [(-.011, .028), (.011, .028), (.016, .085), (.013, .142), (-.013, .142), (-.016, .085)]],
+    rib=[[(-.060, .012), (-.050, -.028), (-.015, -.050), (.030, -.046), (.060, -.015), (.050, .010), (.015, -.004), (-.020, .002), (-.045, .024)], []], wire=[[(-.13, -.004), (.13, -.004), (.13, .004), (-.13, .004)], oval(-.137, 0, .010, .022, 8), oval(.137, 0, .010, .022, 8)],
+    needle=[[(0, -.150), (.012, -.125), (.020, -.080), (.020, .085), (.014, .110), (.006, .085), (0, .076), (-.006, .085), (-.014, .110), (-.020, .085), (-.020, -.080), (-.012, -.125)], [(-.011, -.085), (-.004, -.095), (-.003, -.040), (.003, -.040), (.004, -.095), (.011, -.085), (.011, -.020), (-.011, -.020)]],
+    gauge=[[(-.055, -.026), (.055, -.026), (.060, .0), (.055, .026), (-.055, .026), (-.060, 0)], oval(.040, 0, .008, .008, 6)], stick=[[(-.004, -.125), (.004, -.125), (.009, -.095), (.006, -.05), (.008, .06), (.014, .105), (.006, .125), (-.006, .125), (-.010, .105), (-.007, .06), (-.005, -.05), (-.008, -.095)], []])
+BOARDS = {"joiner's": [('saw', -.16, .49), ('plane', .24, .47), ('mallet', -.29, .21), ('chisel', -.13, .19), ('chisel', -.05, .20), ('chisel', .03, .18), ('adze', .20, .22)],
+          "mason's": [('pick', -.18, .30), ('hammer', .10, .390), ('chisel', .02, .165), ('chisel', .10, .155), ('trowel', .29, .20), ('trowel', .30, .43)],
+          "cobbler's": [('last', -.30, .36), ('last', -.17, .35), ('hammer', -.02, .30), ('shears', .14, .29), ('awl', -.31, .125), ('awl', -.24, .135), ('awl', -.17, .125), ('knife', .27, .40), ('knife', .32, .18)],
+          "smith's": [('tongs', -.32, .29), ('tongs', -.21, .29), ('hammer', -.07, .30), ('hammer', .13, .33), ('chisel', .28, .42), ('chisel', .34, .40), ('chisel', .29, .17)],
+          "potter's": [('paddle', -.28, .30), ('paddle', -.13, .29), ('rib', .03, .44), ('rib', .02, .31), ('wire', .22, .47), ('stick', .15, .24), ('stick', .21, .25), ('stick', .26, .23), ('knife', .33, .26), ('rib', .03, .17)],
+          "netmaker's": [('needle', -.32, .31), ('needle', -.25, .30), ('needle', -.18, .31), ('gauge', -.04, .44), ('gauge', -.03, .34), ('knife', .09, .32), ('awl', .18, .37), ('shears', .29, .33), ('gauge', -.04, .23)]}
 
 
 for who_, tools_ in BOARDS.items():
     def b_(k, tools=tools_):
-        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); y = -.0255+(.012 if k.arg else .0); f = k.pick((.74, .62, .42), (.78, .70, .52), (.62, .38, .20), (.70, .68, .60))      # each tool's place is painted on the board
-        y = {'arg': -.0085, 'imp': -.0145, 'dun': -.0145, 'poo': -.0275}[k.make]
-        for w, x, z in tools:
-            hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r)
-            for i, r in enumerate(TOOLS[w]):
-                if r:                                    # the ghost of the tool in the wood, and the thin line painted round it
-                    k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), k.pick('board1', 'board1', 'board1', 'board0'), k.pick(.50, .82, .95, .55))
-                    line = [np.array((x+a, y-.0020-.0004*i, z+b)) for a, b in r]; mid = (line[0]+line[1])/2; k.ribbon([mid, *line[1:], line[0], mid], .0052, (0, -1, 0), 'cloth', np.array(f))
-            pegs = [(x, z+hang-.012)] if wide < .05 or w in ('trowel',) else [(x-wide*.55, z+hang*.35), (x+wide*.55, z+hang*.35)] if w in ('saw', 'plane', 'wire', 'rib', 'gauge') else [(x-.024, z+hang*.52), (x+.024, z+hang*.52)]
-            for a, b in pegs: k.hook((a, y, b), (0, -1, 0), .040, .0045)
+        W, H = .84, .60; k.panel(-W/2, W/2, 0, H, -.024 if not k.arg else -.018, .014, w=.034, bat=.045, row=k.pick('board0', 'paint', 'paint', None), col=k.pick((.86, .80, .74), 1., 1., 1.)); f = np.array(k.pick((.74, .62, .42), (.80, .73, .56), (.66, .42, .23), (.72, .70, .62)))      # each tool's place is painted on the board
+        y = {'arg': -.0085, 'imp': -.0145, 'dun': -.0145, 'poo': -.0275}[k.make]; mirror = -1 if k.dun or k.poo else 1; ghost = k.pick('board1', 'paint', 'paint', 'board0'); dark = k.pick(.50, .80, .62, .55)
+        for t_, (w, x, z) in enumerate(tools):
+            x = mirror*x+.008*(chance(k.n, t_, 1)-.5); S_ = [soft(np.array(r)*(mirror, 1), 1) for r in TOOLS[w] if r]; hang = max(p[1] for r in TOOLS[w] for p in r); wide = max(abs(p[0]) for r in TOOLS[w] for p in r); lo = min(p[1] for r in TOOLS[w] for p in r); z = min(max(z, .050-lo), H-.046-hang)
+            for i, r in enumerate(S_):
+                small = np.ptp(r, axis=0).max() < .02 or (w == 'needle' and i)
+                if not small: k.patch([(x+a, y-.0006*(i+1), z+b) for a, b in r], (0, -1, 0), ghost, dark)      # where the tool has kept the light and the hand from the wood
+                m = len(r); s0 = int(m*chance(i, t_, 2)); L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(r, -1, 0)-r, axis=1))][-1]; strokes = [(0, m//2), (m//2, m)] if L > .30 else [(0, m)]      # painted by hand in one or two strokes: thicker where the brush is full, thin and broken where it runs out
+                for a_, b_n in strokes:
+                    q = [r[(s0+g) % m] for g in range(a_, b_n+1)]; q[-1] = q[-2]+(q[-1]-q[-2])*(.45 if L > .30 else .8); ln = [np.array((x+a+.0016*(chance(g, t_, 3)-.5), y-.0020-.0004*i, z+b+.0016*(chance(g, t_, 4)-.5))) for g, (a, b) in enumerate(q)]; k.ribbon(ln, [(.0066 if not small else .004)*(1-.62*g/(len(ln)-1))*(.85+.3*chance(g, t_, 6)) for g in range(len(ln))], (0, -1, 0), 'cloth', f*(.80+.25*chance(t_, i, 5)))
+            pegs = [(x, z+hang-.012)] if wide < .055 or w in ('trowel',) else [(x-wide*.55, z+hang*.35), (x+wide*.55, z+hang*.35)] if w in ('saw', 'plane', 'wire', 'rib', 'gauge') else [(x-.024, z+hang*.52), (x+.024, z+hang*.52)]
+            for a, b in pegs: k.hook((a, y, b), (0, -1, 0), .040, .0050)
             k.spot({'rib': 'scraper', 'last': 'wooden last', 'needle': 'netting needle', 'stick': 'modelling stick'}.get(w, w), (x, y-.02, z))
-        if k.arg: k.rope([(-W/2+.05, -.02, H+.0), (0, -.006, H+.06), (W/2-.05, -.02, H+.0)], .006); k.pin((0, -.004, H+.058), (0, -1, 0), .010)
+        if k.arg:                                        # it hangs by a cord that is wound and knotted on its top pole
+            for s in (-1, 1): k.wind((s*(W/2-.07), -.0065, H-.017), .0125, 2, .0055, 1., (1, 0, 0), seg=8, tail=s > 0)
+            k.rope([(-W/2+.07, -.010, H-.004), (-.20, -.008, H+.028), (0, -.006, H+.060), (.20, -.008, H+.028), (W/2-.07, -.010, H-.004)], .0055); k.pin((0, -.004, H+.056), (0, -1, 0), .011)
         elif k.poo: k.board(-W/2-.0, W/2+.0, -.045, 0, H, H+.018)
         elif k.imp or k.dun: k.board(-W/2-.006, W/2+.006, -.052, 0, H-.002, H+.016, 'paint' if k.dun else None)
     shape(f'{who_} tool board', f'Tools{who_[:-2].title()}', 'hung', (.86, .08, .67), tried='held tool racks are Nordic or weapon racks; the tools themselves are held and go on its hooks', rooms=f'a {who_[:-2]}', hang=1.05, stand=[0., -.65])(b_)

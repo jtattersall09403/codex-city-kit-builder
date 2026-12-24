@@ -4,7 +4,7 @@ import numpy as np
 from lite import craft
 from make import chance, Z
 from register import shape
-from pieces.houses import cask
+from pieces.houses import cask, washing
 from pieces.narrow import crate
 from pieces.shelves import run, shells
 
@@ -12,8 +12,8 @@ from pieces.shelves import run, shells
 @shape('stack of small casks', 'CaskStack', 'store', (1.12, .40, .74), tried='held barrels stand singly, 0.6 and more across: no small stack is held', rooms='beside a door, an inn\'s yard, a quay, a cellar', stand=False)
 def _(k):
     r, L = .178, .36; y = -.195
-    for x in (-.375, .0, .375): cask(k, (x, y, r+.018), L, r, 12, False)
-    for x in (-.188, .188): cask(k, (x, y, r+.018+.326), L, r, 12, False)
+    for x in (-.375, .0, .375): cask(k, (x, y, r+.018), L, r, 12, False, turn=x*7)
+    for x in (-.188, .188): cask(k, (x, y, r+.018+.326), L, r, 12, False, turn=x*7)
     for y_ in (-.31, -.08):                                             # they lie on two bearers and are wedged at both ends
         k.bar((-.545, y_, .012), (.545, y_, .012), .050, .024)
         for s in (-1, 1): k.bar((s*.480, y_, .034), (s*.545, y_, .072), .045, .040, None, .9)
@@ -38,8 +38,12 @@ def _(k):
 @shape('stack of crates', 'CrateStack', 'store', (.96, .40, .84), tried='held crates are Nordic, 0.9 to 1.2 across', rooms='beside a shop\'s or a store\'s door, a quay, an arcade', stand=False)
 def _(k):
     crate(k, -.225, -.195, 0, .50, .38, .40); crate(k, .260, -.190, 0, .42, .36, .30); crate(k, -.200, -.185, .402, .44, .34, .30); k.solid(-.47, .03, -.39, -.01, 0, .70); k.solid(.05, .47, -.37, -.01, 0, .30)
-    k.basket((.26, -.19, .302), .110, .150, .17, .95, 12, 1., 'cane'); k.loose((.26, -.19, .42), .25, .25, .060, 'cloth', k.dye[1], 12, 3, .06)
-    k.rope([(-.05, -.355, .69), (-.05, -.362, .42), (-.055, -.392, .39), (-.06, -.394, .06)], .006); k.rope([(-.36, -.35, .69), (-.36, -.362, .42), (-.355, -.392, .39), (-.35, -.394, .06)], .006)
+    k.basket((.26, -.19, .302), .110, .150, .17, .95, 12, 1., 'cane')      # kindling stood in a basket
+    for i in range(13): a = i*2.4; q = .085*math.sqrt((i+.5)/13); o = np.array((math.cos(a), math.sin(a), 0)); b = np.array((.26, -.19, .32))+o*q; k.round([b, b+o*(.02+.05*q/.085)+Z*(.17+.12*chance(i, 3))], [.013, .010+.004*chance(i, 4)], ('beam1', 'beam0')[i % 2], 5, .85+.3*chance(i, 5), (False, True))
+    # two cords made fast: up the front of both cases, over the lid and down behind, each tied off in front with its ends hanging
+    for x, dx in ((-.055, -.006), (-.350, .008)):
+        F = [(x+dx, -.392, .010), (x+dx*.5, -.394, .20), (x, -.392, .392), (x, -.362, .420), (x, -.362, .690), (x, -.350, .7075), (x-dx, -.185, .7085), (x-dx, -.020, .7075), (x-dx, -.008, .690), (x-dx, -.008, .02)]; k.rope(F, .0072, 1., 5, False)
+        p = np.array((x, -.366, .560)); k.tie(p, Z, .020, .020, 3, .0062); [k.rope([p+(s*.006, -.008, 0), p+(s*.022, -.014, -.030), p+(s*(.018+.01*s), -.012, -.085-.02*s)], .0062, 1., 4) for s in (-1, 1)]
 
 
 @shape('short street bench', 'StreetBench', 'seat', (1.00, .40, .50), tried='held benches are 1.6 m and more; Gideon\'s is stone', rooms='beside a house door, under an awning, a quay, a yard', front='-y', stand=False, sit=dict(z=.45, at=[[-.25, -.22], [.25, -.22]], faces='-y'))
@@ -76,28 +80,28 @@ def _(k):
         for q in (-1, 1): k.round([(x, y+q*.012, .30), (x, y+q*.175, .018)], .016, 'beam0', 6) if k.arg or k.poo else k.bar((x, y+q*.012, .30), (x, y+q*.170, .030), .030, .036)
         k.rail((x, y-.185, .018), (x, y+.185, .018), .045, .036); k.solid(x-.03, x+.03, y-.03, y+.03, 0, H)
         if k.arg or k.poo: k.tie((x, y, .30), Z, .074, .074, 4, .007)
-    for (z, d, items) in ((1.70, y-.0, ((-.62, -.22, .74, 0), (-.10, .20, .40, 3), (.33, .66, .62, 1))),):
+    for (z, d, items) in ((1.70, y-.0, ((-.66, -.26, .74, 0), (-.14, .16, .46, 3), (.28, .66, .62, 1))),):
         dip = lambda x: z-.07*(1-(x/X)**2); k.rope([(x, d, dip(x)) for x in np.linspace(-X, X, 11)], .0065, 1., 5)
         for s in (-1, 1): k.tie((s*X, d, z), Z, .072, .072, 3, .0065)
         for i, (a, b, h, c) in enumerate(items):
-            k.hang((a, d, dip(a)+.002), (b, d, dip(b)+.002), h, 'cloth', k.dye[c], 3, .026, seed=i+2, rows=4, over=.008)
-            for q in (a+.04, b-.04): k.board(q-.007, q+.007, d-.020, d+.014, dip(q)-.050, dip(q)+.022) if not k.arg else k.round([(q, d-.016, dip(q)-.05), (q, d-.012, dip(q)+.020)], .006, 'bone', 5)
-        k.ribbon([(-.60, d-.034, dip(-.6)-.60), (-.42, d-.040, dip(-.4)-.60), (-.24, d-.034, dip(-.2)-.60)], .0, (0, -1, 0), 'cloth', k.dye[1]) if 0 else None
+            washing(k, ('sheet', 'towel', 'tunic')[(i*(1 if ord(k.make[0]) % 2 else 2)+ord(k.make[0]) % 3) % 3], a, b, d, dip, h, k.dye[(c+ord(k.make[0])) % 5], i+2)
 
 
 @shape('rope and net on a post', 'PierPost', 'store', (.56, .40, 1.18), tried='the held mooring post is bare; a held net lies in the water', rooms='a pier, a quay, a boat yard, a fisher\'s door', stand=False)
 def _(k):
     y = -.165; H = 1.14; X = -.02
-    if k.imp or k.dun: k.bar((X, y, 0), (X, y, H-.06), .150, .150, None, 1., (0, 1, 0), .016, (False, False)); k.turned((X, y, H-.062), Z, [(0, .080), (.004, .098), (.030, .098), (.062, .050), (.066, .004)], 'strap' if k.dun else 'beam0', 8, cap=(False, False), grain=None if k.imp else False)
-    else: k.round([(X, y, 0), (X+.012, y+.006, .5), (X-.006, y, H)], [.092, .083, .074], 'beam1', 10, 1., (False, True))
+    wet = [(0, .098, (.30, .34, .26)), (.05, .093, (.34, .38, .29)), (.17, .090, (.50, .52, .42)), (.24, .089, (.86, .86, .80))]      # its foot stands wet: dark, and green at the line
+    if k.imp or k.dun: k.turned((X, y, 0), Z, [*wet, (.60, .086), (H-.062, .084)], 'beam0', 12, 1., (False, False)); k.turned((X, y, H-.062), Z, [(0, .080), (.004, .098), (.030, .098), (.062, .050), (.066, .004)], 'strap' if k.dun else 'beam0', 12, cap=(False, False), grain=None if k.imp else False)
+    else: k.turned((X, y, 0), (.004, .003, 1), [*wet, (.55, .083), (H, .074)], 'beam1', 10, 1., (False, True))
+    for i in range(9): a = i*2.4; r = .094; o = np.array((math.cos(a), math.sin(a), 0)); b = np.array((X, y, .08+.12*chance(i, 3)))+o*r; k.ribbon([b, b+o*.010-Z*.045, b+o*.006-Z*.085], [.016, .014, .004], o, 'bark', (.42, .56, .30))      # weed
     k.solid(X-.09, X+.09, y-.09, y+.09, 0, H)
-    [k.round([(X, y, .83), (X+s*.12, y-.012, .885), (X+s*.215, y-.030, .975)], [.026, .023, .017], 'beam0' if s > 0 else 'beam1', 7) for s in (-1, 1)]; k.tie((X, y, .74), Z, .19, .19, 3, .013)
-    F = k.net((X-.185, y-.050, .945), (X+.185, y-.050, .945), .64, 9, 8, .0028, k.pick(.95, .9, (.8, .62, .5), 1.), gather=.62, sag=.085); k.rope([(p[0], p[1]-.002, p[2]+.004) for p in F], .0050, .9, 4)
+    [k.round([(X, y, .83), (X+s*.12, y-.012, .885), (X+s*.215, y-.095, .975)], [.026, .023, .017], 'beam0' if s > 0 else 'beam1', 7) for s in (-1, 1)]; k.wind((X, y, .735), .084, 3, .0125, 1.); k.wind((X, y, .835), .086, 2, .0080, .9, tail=False)      # a turned hitch, and the lashing that holds the two arms
+    F = k.net((X-.200, y-.104, .955), (X+.200, y-.104, .955), .64, 8, 7, .0032, k.pick(.95, .9, (.8, .62, .5), 1.), gather=.62, sag=.085); k.rope([(p[0], p[1]-.002, p[2]+.004) for p in F], .0050, .9, 4)
     for p in F[1::2]: k.turned((p[0], p[1]-.006, p[2]-.030), Z, [(0, .004), (.010, .017), (.026, .015), (.036, .004)], 'clay' if not k.dun else 'strap', 7, .9, (False, False), grain=False)
-    for i, x in enumerate((-.13, .02, .15)): k.turned((X+x, y-.072-.004*i, .79-.05*(i % 2)), (1, 0, .15), [(-.030, .006), (-.020, .024), (.020, .024), (.030, .006)], 'bark', 7, (.90, .74, .50), (False, False), grain=False)
+    for i, x in enumerate((-.13, .02, .15)): k.turned((X+x, y-.126-.004*i, .79-.05*(i % 2)), (1, 0, .15), [(-.030, .006), (-.020, .024), (.020, .024), (.030, .006)], 'bark', 7, (.90, .74, .50), (False, False), grain=False)
     # a coil on the ground at its foot, its end made fast to the post
     for i in range(3): k.ring((X+.16, -.205, .015+.027*i), .118-.004*i, .0145, 'rope', 13, 1., .95)
-    k.rope([(X+.16+.115, -.21, .068), (X+.19, -.31, .085), (X+.05, -.300, .30), (X+.075, y-.105, .60), (X+.06, y-.100, .74)], .013, 1., 6)
+    k.rope([(X+.16+.115, -.21, .068), (X+.19, -.31, .085), (X+.05, -.300, .30), (X+.070, y-.112, .58), (X+.035, y-.106, .69), (X-.03, y-.100, .775), (X-.055, y-.074, .765)], .0125, 1., 6)
 
 
 def fence(k, W, last=False):
@@ -105,18 +109,22 @@ def fence(k, W, last=False):
     if last: k.upright(0, y, 0, H+.05, .062); k.tie((0, y, .92), Z, .078, .078, 4, .007) if k.arg or k.poo else k.turned((0, y, H+.048), Z, [(0, .034), (.014, .045), (.030, .030), (.036, .004)], 'strap' if k.dun else 'beam0', 8, cap=(False, False), grain=None if k.imp else False); return
     k.upright(-W/2+.0, y, 0, H+.05, .062); k.tie((-W/2, y, .92), Z, .078, .078, 4, .007) if k.arg or k.poo else k.turned((-W/2, y, H+.048), Z, [(0, .034), (.014, .045), (.030, .030), (.036, .004)], 'strap' if k.dun else 'beam0', 8, cap=(False, False), grain=None if k.imp else False)
     for z in (.24, .92): k.rail((-W/2, y+.022, z), (W/2, y+.022, z), .034, ends=(False, False))
-    x0, x1 = -W/2+.034, W/2-.034; n = 14; X = np.linspace(x0, x1, n+1); S = k.S
+    x0, x1 = -W/2+.034, W/2-.034; n = 14; X = np.linspace(x0, x1, n+1)
     hs = [H-.10+.10*chance(i, 5) for i in range(n)]
-    for i in range(n):                                    # bundles of reed set side by side: round in front, ragged at the head
-        a, b = X[i]-.004, X[i+1]+.004; c = (a+b)/2; r = (b-a)/2; h = hs[i]
+    for i in range(n):                                    # bundles of reed set side by side: no two of a thickness, some leaning, one broken over, dark where they stand in the damp
+        a, b = X[i]-.004, X[i+1]+.004; c = (a+b)/2+.010*(chance(i, 7)-.5); r = (b-a)/2*(.98+.26*chance(i, 8)); h = hs[i]-.10*(i % 5 == 3); lean = .035*(chance(i, 9)-.5)
         if k.poo and i in (4, 9): continue
-        k.turned((c, y-.012, .035), Z, [(0, r*.92, .62), (.10, r, .85), (h*.55, r*.96, 1.), (h-.12, r*.90, 1.), (h, r*.62, .92)], 'reed', 6, (.92+.16*chance(i, 2),)*3, (False, True), .62, grain=True, capcol=.8)
-    for z in (.24, .60, .92):                             # laced to its rails
-        k.rope([(x, y-.012-r_, z+.006*math.sin(i*2)) for i, (x, r_) in enumerate(zip(np.linspace(x0, x1, 9), [.040, .046]*5))], .0065, 1., 5)
+        if i == 6: h = .80
+        k.turned((c, y-.012, .012+.03*chance(i, 4)), (lean, 0, 1), [(0, r*.92, .30), (.09, r, .52), (.20, r, .88), (h*.6, r*.96, 1.), (h-.10, r*.88, .98), (h, r*(.45+.35*chance(i, 6)), .86)], 'reed', 6, (.80+.34*chance(i, 2),)*3, (False, True), .62, grain=True, capcol=.6)
+        if i == 6: p = np.array((c+lean*h, y-.012, .80)); k.round([p, p+(.02, -.035, .030), p+(.055, -.060, -.05), p+(.075, -.062, -.17)], [r*.6, r*.55, r*.5, r*.3], 'reed', 5, .9)
+    for z in (.24, .92):                                  # laced to its rails: over the reeds, down between two, round behind the rail
+        P = []
+        for i in range(0, n, 2): x = X[i]; P += [(x+.004, y-.052, z-.022), (x+.045, y-.056, z+.018), (x+.085, y-.030, z+.034), (x+.100, y+.046, z+.012), (x+.120, y+.040, z-.026)]
+        P = [(-W/2+.030, y-.036, z+.004)]+P+[(x1, y-.046, z)]; k.rope(P, .0062, 1., 4, False); k.wind((-W/2, y, z+.004), .034, 2, .0062, 1., seg=8)
     k.solid(-W/2, W/2, y-.05, y+.05, 0, H)
 
 
-@shape('short reed fence', 'ReedFence', 'fixed', (1.06, .13, 1.22), tried='held fences are 3 m and more, of Nordic boards or stone', rooms='along a house wall to screen a bin, a privy or a garden bed; a yard; a jetty', wall=False, stand=False, note='it repeats at 1.00 along x and has one post, at its left: close a run with the end of reed fence at its right')
+@shape('short reed fence', 'ReedFence', 'fixed', (1.06, .16, 1.22), tried='held fences are 3 m and more, of Nordic boards or stone', rooms='along a house wall to screen a bin, a privy or a garden bed; a yard; a jetty', wall=False, stand=False, note='it repeats at 1.00 along x and has one post, at its left: close a run with the end of reed fence at its right')
 def _(k): fence(k, 1.0)
 
 

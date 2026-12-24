@@ -73,10 +73,10 @@ def coast(seed, cx, cz, a, b, n=34):
     return np.array([(cx+a*q*math.cos(t), cz+b*q*math.sin(t)) for q, t in zip(r, A)])
 
 
-@shape('small wall map', 'WallMap', 'hung', (.90, .06, .68), tried='the held wall map is 1.95 x 1.43 and covers a whole wall of a small room', rooms='a boat builder, a captain, a scholar, a scout, a boatman\'s home', hang=1.15, stand=[0., -1.0])
+@shape('small wall map', 'WallMap', 'hung', (.90, .06, .71), tried='the held wall map is 1.95 x 1.43 and covers a whole wall of a small room', rooms='a boat builder, a captain, a scholar, a scout, a boatman\'s home', hang=1.15, stand=[0., -1.0])
 def _(k):
     W, H, y = .84, .60, -.022; F = lambda P, d=0.: [(x, y-d, z) for x, z in P]; n = (0, -1, 0)
-    land = [coast(2, -.13, .33, .215, .165), coast(5, .25, .42, .10, .085, 20), coast(8, .20, .17, .125, .075, 20), coast(3, -.30, .10, .055, .035, 12)]
+    q_ = {'imp': 0, 'dun': 3, 'poo': 8}.get(k.make, 2); land = [coast(2, -.13, .33, .215, .165), coast(5, .25, .42, .10, .085, 20), coast(8, .20, .17, .125, .075, 20), coast(3, -.30, .10, .055, .035, 12)]
     rivers = [[(-.02, .46), (-.06, .39), (-.03, .33), (-.10, .27), (-.09, .18)], [(-.30, .36), (-.22, .34), (-.16, .29), (-.10, .27)], [(.25, .48), (.27, .42), (.24, .36)], [(.12, .16), (.20, .19), (.29, .16)]]
     if k.arg:                                           # a chart of the water: canes bent to the channels, shells for the villages
         k.slab(-W/2+.01, W/2-.01, -.014, -.004, .03, H+.03, 'reed', 'braid', (.95, .92, .85), 'n'); y = -.024
@@ -87,22 +87,16 @@ def _(k):
         for R in rivers: k.round(F(R, .008), .006, 'rope', 4, (.36, .62, .60), (False, False))
         for i, (a, b) in enumerate(((-.02, .47), (-.10, .27), (-.30, .37), (.25, .49), (.29, .16), (-.09, .175), (.12, .155))): k.turned((a, y-.004, b), n, [(0, .018), (.007, .016), (.014, .004)], 'shell' if i % 2 else 'bone', 6, cap=(False, True), grain=False)
         return
-    sea, soil = dict(imp=((.80, .80, .66), (.60, .60, .38)), dun=((.80, .66, .46), (.36, .17, .13)), poo=((.70, .58, .42), (.56, .44, .30)))[k.make]; ink = (.24, .18, .14)
-    if k.poo:
-        ring = [(-.42, .03), (-.20, .05), (.02, .02), (.25, .045), (.41, .02), (.425, .25), (.40, .45), (.43, .60), (.20, .62), (-.05, .60), (-.24, .63), (-.41, .61), (-.40, .40), (-.43, .20)]; k.patch(F(ring), n, 'cloth', sea)
-        for x, z in ((-.39, .58), (.40, .575), (.39, .05), (0, .585)): k.pin((x, y, z), n, .007, 'strap')
-        k.round([(-.43, -.012, .625), (.02, -.014, .632), (.44, -.012, .622)], .012, 'beam1', 6)
+    from pieces.sets import chart
+    a, b, zc = (W/2-.012, H/2-.004, H/2+.03) if not k.poo else (W/2-.018, H/2-.018, H/2+.036); wave = (lambda x, z: .0011*math.sin(7*x+3*z)+(.24*max(0, x-.33)*max(0, -.12-z)*4 if k.poo else 0)) ; isles = {'imp': [(-.17, .03, .19, .14), (.20, .13, .10, .08), (.17, -.13, .13, .07), (-.30, -.20, .05, .035)], 'dun': [(.10, .04, .22, .15), (-.24, .14, .09, .07), (-.22, -.13, .12, .08)], 'poo': [(-.04, -.06, .24, .13), (.27, .15, .08, .07), (-.27, .17, .09, .05), (.30, -.17, .05, .04)]}[k.make]
+    chart(k, lambda x, z, d=0.: (x, y-1.7*d-wave(x, z), zc+z), n, a, b, 5+q_, isles)
+    if k.poo:                                             # sewn over a stick with cord, each stitch round the pole
+        k.round([(-.44, -.020, .636), (.02, -.022, .642), (.44, -.020, .634)], .013, 'beam1', 7); [k.wind((x, -.021, .639), .0135, 1.5, .0036, 1., (1, 0, 0), seg=8, tail=False) for x in (-.36, -.18, .0, .18, .36)]
+        k.rope([(-.40, -.021, .650), (-.2, -.012, .672), (.0, -.008, .690), (.2, -.012, .672), (.40, -.021, .650)], .0045); k.pin((0, -.004, .688), n, .009, 'strap'); k.round([(-.39, -.030, .034), (.38, -.032, .030)], .008, 'beam1', 5)
     else:
-        k.patch(F([(-W/2, .03), (W/2, .03), (W/2, H+.03), (-W/2, H+.03)]), n, 'cloth', sea)
-        for s in (.012, .024): r = [(-W/2+s, .03+s), (W/2-s, .03+s), (W/2-s, H+.03-s), (-W/2+s, H+.03-s)]; k.ribbon(F(r+r[:1], .001), .0035 if s > .02 else .006, n, 'cloth', ink if k.imp else (.40, .14, .10))
         for z in (.022, H+.04):
             if k.imp: k.turned((-.445, -.020, z), (1, 0, 0), [(0, .006), (.008, .015), (.020, .010), (.026, .0125), (.864, .0125), (.870, .010), (.882, .015), (.890, .006)], 'beam0', 8)
             else: k.board(-.445, .445, -.034, -.004, z-.016, z+.016, 'paint'); [k.pin((x, -.034, z), n, .009, 'strap', sides=6) for x in (-.42, .42)]
-    for i, L in enumerate(land):
-        c = L.mean(0); k.patch(F(c+(L-c)*1.05, .0015), n, 'cloth', ink); k.patch(F(L, .003), n, 'cloth', np.array(soil)*(1+.12*(i % 2)))
-        if i < 3: k.patch(F(c+(L-c)*.46+(.015, .01), .0042), n, 'cloth', np.array(soil)*.74)
-    for R in rivers: k.ribbon(F(R, .0055), np.linspace(.005, .010, len(R)), n, 'cloth', (.42, .52, .52) if not k.poo else ink)
-    for i, (a, b) in enumerate(((-.02, .47), (-.10, .27), (.25, .49), (.29, .16))): k.turned((a, y-.004, b), n, [(0, .008), (.0015, .008)], 'cloth', 6, (.62, .18, .12), (False, True), grain=False, capcol=1.)
     if not k.poo: k.rope([(-.30, -.018, H+.045), (0, -.012, H+.076), (.30, -.018, H+.045)], .0045); k.pin((0, -.004, H+.074), n, .009, 'strap')
 
 
@@ -125,21 +119,28 @@ def _(k):
     else: k.rope([(-x, y0, low+.06), (0, y0-.004, H*.5), (x, y0, H-.10)], .005); k.board(-x, x, y0-.022, y0-.006, H-.11, H-.026, 'board1')
 
 
-@shape('tall jar on a foot', 'TallJar', 'store', (.32, .32, .62), tried='the held tall jar is 0.52 across and 1.04 high: it fills a small room\'s corner', rooms='a kitchen, a landing, a shop\'s floor, a shrine\'s door', wall=False, stand=False)
+@shape('tall jar on a foot', 'TallJar', 'store', (.34, .32, .62), tried='the held tall jar is 0.52 across and 1.04 high: it fills a small room\'s corner', rooms='a kitchen, a landing, a shop\'s floor, a shrine\'s door', wall=False, stand=False)
 def _(k):
     c = (0, -.16, 0); z = .13; tint = k.pick((1., .92, .84), (.95, .90, .80), (.78, .52, .46), (.82, .78, .72)); band = k.pick((.25, .33, (.40, .30, .24)), (.27, .30, (.62, .70, .60)), (.24, .34, (.34, .16, .15)), None)
-    k.pot((c[0], c[1], z-.03), [(.060, 0), (.085, .03), (.122, .12), (.137, .22), (.128, .31), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.088, .488)], tint, 18, band=band)
+    wall = [(.060, 0), (.085, .03), (.108, .075), (.122, .12), (.133, .17), (.137, .22), (.128, .31), (.110, .355), (.088, .39), (.064, .425), (.062, .45), (.084, .475), (.090, .482), (.088, .490)]; S = k.S; m = 18; A = np.linspace(0, math.tau, m+1); at = np.array((c[0], c[1], z-.03)); R = lambda h: float(np.interp(h, [q[1] for q in wall], [q[0] for q in wall]))
+    k.pot(at, wall, tint, m)
+    g = k.m.parts[S.mat][-1]; hz = g[0][..., 2]-at[2]; w = np.arctan2(g[0][..., 1]-at[1], g[0][..., 0]-at[0]); t = np.where(hz < .10, .60+.40*np.clip(hz/.10, 0, 1), 1.)*(1-.10*(np.sin(hz*110) > .3))*(1-.34*np.clip(1-((w+1.1)/.55)**2-((hz-.16)/.12)**2, 0, 1)); k.m.parts[S.mat][-1] = (g[0], g[1], g[2]*t[..., None], g[3])      # finger rings, a sooty foot, the scorch of the kiln on one side
+    if band:                                              # slip put on with a brush as the jar turned: two lines that waver and a row of strokes between
+        P = lambda a, h: at+(math.cos(a)*(R(h)+.0012), math.sin(a)*(R(h)+.0012), h)
+        for h, w_, v in ((band[0]-.012, .012, 1), (band[1]+.012, .0075, 4)):
+            G = np.array([[P(a, h+s*w_*(.62+.38*math.sin(2*a+v))/2+.0035*math.sin(3*a+v)) for a in A] for s in (-1, 1)]); k.m.grid(S.mat, G, np.array([[(.1+a*.13/2, S.v('clay', q)) for a in A] for q in (.3, .5)]), k.tone(np.array(band[2])), True)
+        for i in range(13): a = i*math.tau/13+.04*chance(i, 3); o = np.array((math.cos(a), math.sin(a), 0)); k.ribbon([P(a-.13, band[0]+.008), P(a-.02, (band[0]+band[1])/2+.008*(chance(i, 4)-.5)), P(a+.12, band[1]-.004+.006*chance(i, 5))], [.0055, .0085, .0025], o, 'clay', band[2])
     if k.arg:
         for i in range(3): a = i*math.tau/3+.5; k.round([(math.cos(a)*.135, -.16+math.sin(a)*.135, 0), (math.cos(a+.25)*.105, -.16+math.sin(a+.25)*.105, .11), (math.cos(a+.45)*.112, -.16+math.sin(a+.45)*.112, .20)], [.014, .013, .010], 'beam1', 6)
-        k.ring((0, -.16, .105), .100, .014, 'braid', 14); k.ring((0, -.16, z+.36), .083, .008, 'rope', 12); shells(k, .03, -.16-.092, z+.355, 3, .034)
-    elif k.poo: k.ring((0, -.16, .035), .105, .034, 'rope', 14); k.ring((0, -.16, .088), .095, .026, 'rope', 14); k.ring((0, -.16, z+.365), .080, .007, 'rope', 12)
+        k.ring((0, -.16, .105), .100, .014, 'braid', 14); k.wind((0, -.16, z+.408), .0625, 2, .0062, 1., tail=False); shells(k, .02, -.16-.074, z+.408, 3, .034)
+    elif k.poo: k.wind((0, -.16, .050), .080, 3, .0175, 1., seg=14); k.wind((0, -.16, z+.408), .0625, 3, .0062, 1.)
     else:
         for i in range(4):
             a = i*math.tau/4+math.pi/4; p = lambda r, q: (math.cos(a)*r, -.16+math.sin(a)*r, q)
             if k.imp: k.bar(p(.110, 0), p(.110, .15), .034, .034, None, up=(math.cos(a), math.sin(a), 0), ends=(False, True)); k.bar(p(.110, .055), p(.0, .055), .026, .034, ends=(False, False))
             else: k.round([p(.135, .004), p(.108, .05), p(.098, .10), p(.116, .16)], [.011, .009, .009, .007], 'strap', 6, cap='strap')
         if k.dun: k.ring((0, -.16, .098), .096, .009, 'strap', 14); k.ring((0, -.16, .05), .108, .006, 'strap', 14)
-        for s in (-1, 1): k.round([(s*.120, -.16, z+.255), (s*.138, -.16, z+.285), (s*.151, -.16, z+.325), (s*.150, -.16, z+.365), (s*.134, -.16, z+.396), (s*.104, -.16, z+.412), (s*.060, -.16, z+.408)], [.015, .012, .0105, .010, .0105, .011, .013], 'clay', 6, tint, (False, False))
+        for s in (-1, 1): Q = [(.121, .236), (.133, .252), (.146, .280), (.154, .312), (.154, .344), (.146, .372), (.130, .392), (.108, .403), (.084, .407), (.058, .404)]; k.round([(s*a, -.16, z+b) for a, b in Q], [.020, .0155, .0120, .0108, .0104, .0104, .0108, .0118, .0145, .019], 'clay', 8, tint, (False, False), squash=1.25)      # pulled handles, thumbed on at both ends
 
 
 @shape('small crate', 'Crate', 'store', (.40, .30, .30), tried='the held crate is 0.65 x 0.45', rooms='a shop, a cellar, a workshop, a quay', wall=False, stand=False)
@@ -183,17 +184,23 @@ def _(k):
         if k.arg or k.poo: [k.tie((s*x, y, .05), (0, 0, 1), .034, .034, 3, .0045) for y in (-D+.05,)]
         elif k.dun: k.pin((s*x, -D+.034, .39), (0, -1, 0), .010, 'strap', sides=6)
     for y in (-D+.07, -.07): k.rail((-x, y, .035), (x, y, .035), .026, ends=(False, False))
-    z = .055; i = 0; row = 0
+    z = .058; i = ord(k.make[0]) % 7; row = 0; S = k.S; dye = np.array((1., 1., 1.) if not k.dun else (.80, 1.15, 1.10))      # kindling is not the red wood the rack is made of
     while z < .36:
         r = .040; n = 5 if row % 2 == 0 else 4
         for j in range(n):
-            q = r*(.90+.24*chance(i, 5, row)); a = (j-(n-1)/2)*.087+(chance(i, 2)-.5)*.010; s = (chance(i, 8)-.5)*.03; c = z+q*.9; yaw = (chance(i, 6)-.5)*.03; kind = (0, 1, 2, 1, 0, 2, 0)[(i*3+row) % 7]; turn = chance(i, 11)*math.tau if kind == 0 else (.0, math.pi, .5)[i % 3]+(chance(i, 12)-.5)*.5
-            arc = {0: math.tau, 1: math.pi*1.12, 2: math.pi*.62}[kind]; m = {0: 8, 1: 6, 2: 4}[kind]; T = np.linspace(0, arc, m+1)[:m if kind == 0 else m+1]; ring = np.array([(math.cos(t), math.sin(t)) for t in T])*(1+.10*(np.array([chance(i, 20+g) for g in range(len(T))])-.5))[:, None]      # a round, a half or a quarter of a log
-            if kind == 2: ring = np.vstack((ring, (-.25, -.35)))*1.18
-            ring = ring-(ring.max(0)+ring.min(0))/2; ring = ring@np.array([(math.cos(turn), math.sin(turn)), (-math.sin(turn), math.cos(turn))]); m = len(ring); f0, b0 = [np.array([(a+e+u*q, y_, c+w*q) for u, w in ring]) for e, y_ in ((-yaw, -D+.015+s*.6), (yaw, -.015+s*.3))]; dye = np.array((1., 1., 1.) if not k.dun else (.62, .72, .74)); S = k.S; u0 = chance(i, 31)
-            for g in range(m):
-                h = (g+1) % m; split = kind and g >= m-(2 if kind == 2 else 1); row_ = 'board0' if split else 'beam1'; w = np.linalg.norm(ring[h]-ring[g])*q/S.tall(row_); v = min(1., g*.13) if not split else .2; t = dye*(1.12 if split else .92); k.m.quad(S.mat, f0[h], f0[g], b0[g], b0[h], [(u0, S.v(row_, min(1., v+w))), (u0, S.v(row_, v)), (u0+.32/S.metres, S.v(row_, v)), (u0+.32/S.metres, S.v(row_, min(1., v+w)))], k.tone(t))
-            k.cap(f0, np.array((0, -1., 0)), 'end', k.tone(dye*1.05)); i += 1
+            q = r*(.88+.26*chance(i, 5, row)); a = (j-(n-1)/2)*.087+(chance(i, 2)-.5)*.010; s = (chance(i, 8)-.5)*.05; c = z+q*.9; yaw = (chance(i, 6)-.5)*.03; kind = (0, 1, 2, 1, 0, 2, 0)[(i*3+row) % 7]; turn = chance(i, 11)*math.tau if kind == 0 else (.0, math.pi, .5)[i % 3]+(chance(i, 12)-.5)*.5
+            arc = {0: math.tau, 1: math.pi, 2: math.pi*.55}[kind]; m = {0: 12, 1: 7, 2: 4}[kind]; T = np.linspace(0, arc, m+1); size = {0: 1., 1: 1.12, 2: 1.55}[kind]; bark = np.array([(math.cos(t), math.sin(t)) for t in T])*size*(1+.09*np.array([math.sin(2*t+i)+.5*math.sin(5*t+2*i) for t in T]))[:, None]      # a round, a half or a quarter of a log
+            if kind == 0: bark[-1] = bark[0]
+            heart = np.zeros(2); mid = (np.vstack((bark, heart)).max(0)+np.vstack((bark, heart)).min(0))/2; rot = np.array([(math.cos(turn), math.sin(turn)), (-math.sin(turn), math.cos(turn))]); bark = (bark-mid) @ rot; heart = (heart-mid) @ rot
+            at = lambda uv, e, y_: np.array([(a+e+u*q, y_, c+w*q) for u, w in np.atleast_2d(uv)]); yf, yb = -D+.015+s*.6, -.015+s*.3; F, B = at(bark, -yaw, yf), at(bark, yaw, yb); u0 = chance(i, 31); wood = k.tone(dye, .16); v = np.linspace(.04, .96, len(bark)) if kind else 1-np.abs(np.linspace(-1, 1, len(bark)))
+            k.m.grid(S.mat, np.array([F, B]), np.array([[(u0+g*.32/S.metres, S.v('beam1', w)) for w in v] for g in (0, 1)]), wood*(.66, .60, .56), True, flip=True)      # its bark
+            if kind:                                      # the split faces, pale and straight in the grain
+                hf, hb = at(heart, -yaw, yf)[0], at(heart, yaw, yb)[0]
+                for p, p_, h, h_ in ((F[-1], B[-1], hf, hb), (hf, hb, F[0], B[0])): k.m.quad(S.mat, p_, h_, h, p, [(u0+.16, S.v('board0', .2)), (u0+.16, S.v('board0', .4)), (u0, S.v('board0', .4)), (u0, S.v('board0', .2))], wood*(1.1, 1.02, .92))
+            fr = np.array((0, -1., 0)); o = at(heart, -yaw, yf)[0]; uc = (math.floor(chance(i, 9)*16)+.5)/16; tall = S.tall('end')/2*.94; ring = lambda g: o+(F-o)*g      # its cut end: bark, pale sapwood, darker heart, a ring or two, a check
+            uv = lambda P: np.column_stack((uc+(P-o)[:, 0]/(size*q*1.15)*tall/S.metres, S.v('end', .5)+(P-o)[:, 2]/(size*q*1.15)*tall/S.metres)); K_ = [(1., .30), (.90, .34), (.875, 1.22), (.46, .84), (.0, .66)]
+            G = np.array([ring(g) for g, _ in K_]); k.m.grid(S.mat, G, np.array([uv(g) for g in G]), np.array([[(t*(1-.05*(h % 2)),)*3 for h in range(len(F))] for _, t in K_])*wood*(1.12, 1.0, .84), False)
+            t = T[len(T)//3]; w = F[len(T)//3]-o; k.m.quad(S.mat, *(o+fr*.0008+p for p in (np.zeros(3), w*.86+np.cross(w, fr)*.035, w*.88, w*.86-np.cross(w, fr)*.035)), [(uc, S.v('end', .5))]*4, .10) if i % 2 else None; i += 1
         z += .070; row += 1
 
 

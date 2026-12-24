@@ -114,31 +114,43 @@ def curl(k, c, r, w, yaw, turns_=1.3, col=1., lift=0.):
 PALE = dict(arg=(1., .92, .76), imp=(1., .90, .76), dun=(1., .84, .78), poo=(1., .94, .82))
 
 
-def heap(k, c, W, D, H, seed, col):
-    """A poured heap: knolls and hollows, a darker foot, no straight edge."""
-    c = np.asarray(c, float); n = 18; A = np.linspace(0, math.tau, n+1); S = k.S; rim = lambda i: .84+.16*math.sin(3*A[i % n]+seed)*.6+.14*(chance(i % n, seed)-.5)
-    R = [(1., 0.), (.86, .22), (.62, .62), (.32, .92), (0., 1.)]; G = np.array([[c+(math.cos(a)*W/2*r*rim(i), math.sin(a)*D/2*r*rim(i), H*h*(1+(.55*(chance(i % n, j, seed)-.5) if 0 < j < 4 else 0))) for i, a in enumerate(A)] for j, (r, h) in enumerate(R)])
-    U = np.stack((.3+(G[..., 0]-c[0])/S.metres, S.v('cloth', np.abs(((G[..., 1]-c[1])/S.tall('cloth')+.5) % 2-1))), -1); t = np.array([[(.78, .92, 1., 1.04, 1.04)[j]*(.88+.24*chance(i % n, j, seed, 2)) for i in range(n+1)] for j in range(5)])
+def heap(k, c, W, D, H, seed, col, n=22):
+    """A poured heap: knolls and hollows, no two stretches of its edge alike, thinning out to nothing on the floor."""
+    c = np.asarray(c, float); A = np.linspace(0, math.tau, n+1); S = k.S; rim = lambda i: .80+.13*math.sin(3*A[i % n]+seed)+.10*math.sin(5*A[i % n]+2*seed)+.22*(chance(i % n, seed)-.5)
+    R = [(1., 0.), (.88, .10), (.70, .42), (.45, .80), (.20, .97), (0., 1.)]; G = np.array([[c+(math.cos(a)*W/2*r*(1+(rim(i)-1)*min(1, r*1.3)), math.sin(a)*D/2*r*(1+(rim(i)-1)*min(1, r*1.3)), H*h*(1+(.50*(chance(i % n, j, seed)-.5)+.16*math.sin(2*a+j+seed) if 0 < j < 5 else 0))) for i, a in enumerate(A)] for j, (r, h) in enumerate(R)])
+    U = np.stack((.3+(G[..., 0]-c[0]+.4*G[..., 1])/S.metres, S.v('bone', np.abs(((G[..., 1]-c[1]-.3*G[..., 0])/S.tall('bone')+.5) % 2-1))), -1); t = np.array([[(.62, .86, 1., 1.05, 1.08, 1.08)[j]*(.74+.46*chance(i % n, j, seed, 2)) for i in range(n+1)] for j in range(6)])      # grain by grain it is never one colour
     k.m.grid(S.mat, G, U, t[..., None]*col, True)
 
 
-def dust(k, c, W, D, H, seed, col=None):
-    """Sawdust: a low uneven heap, and the crumbs of it lying thinner and thinner round its edge."""
-    col = np.array(col or dict(arg=(.60, .44, .27), imp=(.62, .43, .27), dun=(.54, .35, .24), poo=(.55, .47, .36))[k.make]); heap(k, c, W, D, H, seed, col)
-    for i in range(26):
-        a = i*2.4; q = .44+.22*chance(i, seed, 3); g = .006+.012*chance(i, seed, 4); p = np.array(c, float)+(math.cos(a)*W*q, math.sin(a)*D*q, .0015); e = np.array([p+(math.cos(a+t)*g*u, math.sin(a+t)*g*u, .003*(j == 1)) for j, (t, u) in enumerate(((0, 1.6), (1.7, .9), (3.3, 1.3), (4.7, .8)))]); k.patch(e, Z, 'cloth', col*(.85+.3*chance(i, 6)))
+def dust(k, c, W, D, H, seed, col=None, crumbs=46):
+    """Sawdust: two or three pourings that ran together, and its crumbs lying thinner and thinner round the edge."""
+    col = np.array(col or dict(arg=(.80, .60, .36), imp=(.82, .58, .34), dun=(.72, .42, .28), poo=(.74, .62, .44))[k.make]); c = np.asarray(c, float); heap(k, c, W*.86, D*.88, H, seed, col); heap(k, c+(W*.24, -D*.14, 0), W*.44, D*.46, H*.55, seed+2, col*.94, 14) if W > .3 else None; heap(k, c+(-W*.27, D*.12, 0), W*.36, D*.40, H*.42, seed+4, col*1.04, 14) if W > .3 else None
+    for i in range(crumbs):
+        a = i*2.4+seed; q = .40+.34*chance(i, seed, 3)**1.6; g = .0035+.0075*chance(i, seed, 4)**2; p = c+(math.cos(a)*W*q, math.sin(a)*D*q, .0012); b = chance(i, 9)*6; k.m.tris(k.S.mat, [p+(math.cos(b)*g, math.sin(b)*g, 0), p+(math.cos(b+2.2)*g, math.sin(b+2.2)*g, g*.5), p+(math.cos(b+4.1)*g, math.sin(b+4.1)*g, 0)], [(.3, k.S.v('bone', .4)), (.31, k.S.v('bone', .4)), (.3, k.S.v('bone', .5))], col*(.6+.6*chance(i, 6)))
+
+
+def shaving(k, p, d, L, w, r, col, seed):
+    """One long thin shaving off a plane: it springs from p along d in loose turns that tighten toward its end, thin enough to be pale at the edge. Both faces drawn."""
+    p, d = np.asarray(p, float), craft.unit(d); s = craft.unit(np.cross(d, Z)+.0001); up = np.cross(s, d); turns_ = L/(math.tau*r*.8); m = max(6, min(14, round(turns_*6))); S = k.S; k.n += 1; P = []
+    for i in range(m+1):
+        t = i/m; a = t*turns_*math.tau; q = r*(1.15-.55*t); P.append(p+d*(t*L*.22+math.sin(a)*q)+up*(r-math.cos(a)*q)+s*(t*w*2.2*(1 if seed % 2 else -1)))
+    u0 = chance(k.n, 4); G = np.array([[q-s*w/2*(1-.5*(i == m)), q+s*w/2*(1-.5*(i == m))] for i, q in enumerate(P)]); G[..., 2] = np.maximum(G[..., 2], .002); U = np.array([[(u0+i*L/m/S.metres, S.v('bone', .1)), (u0+i*L/m/S.metres, S.v('bone', .6))] for i in range(m+1)]); T = np.array([[(1.06, .92)[g]*(.86+.14*math.sin(i*1.7+seed)) for g in (0, 1)] for i in range(m+1)])[..., None]*np.asarray(col); k.m.grid(S.mat, G, U, T, True); k.back(.80, .0006)
+
+
+CURL = dict(arg=(1., .82, .54), imp=(1., .80, .52), dun=(.94, .62, .42), poo=(.94, .84, .64))      # new wood is far paler than the sheet's old boards, so shavings and dust are cut from the palest row
 
 
 @shape('sawdust on the floor', 'Sawdust', 'heap', (.72, .50, .06), tried='no dust or chip is held', rooms='under any bench or trestle where wood is cut', wall=False, stand=False)
 def _(k):
-    dust(k, (-.04, -.22, 0), .50, .36, .046, 3); dust(k, (.19, -.15, 0), .20, .15, .014, 5)
-    for i in range(9): a, r = i*2.4, .10+.15*chance(i, 3); curl(k, (math.cos(a)*r*1.25-.02, -.22+math.sin(a)*r*.85, .016*(1-r*2.5)), .011+.006*chance(i, 5), .014, a, .6+.5*chance(i, 7), PALE[k.make])
+    q = ord(k.make[0]) % 5; dust(k, (-.04, -.24, 0), .50, .36, .044, 3+q); dust(k, (.24, -.12, 0), .13, .10, .012, 5+q, crumbs=14)
+    for i in range(9): a, r = i*2.4+q, .24*math.sqrt(chance(i, 3, q)); shaving(k, (math.cos(a)*r*1.1-.02, -.24+math.sin(a)*r*.75, max(.002, .040*(1-(r/.20)**2))), (math.cos(a*3), math.sin(a*3), .05), .09+.08*chance(i, 5), .012+.007*chance(i, 6), .009+.005*chance(i, 7), CURL[k.make], i)
 
 
-@shape('heap of shavings', 'Shavings', 'heap', (.62, .46, .17), tried='no dust or chip is held', rooms='beside a joiner\'s bench, a cooper, a boat builder', wall=False, stand=False)
+@shape('heap of shavings', 'Shavings', 'heap', (.66, .49, .17), tried='no dust or chip is held', rooms='beside a joiner\'s bench, a cooper, a boat builder', wall=False, stand=False)
 def _(k):
-    dust(k, (0, -.22, 0), .48, .36, .085, 7)
-    for i in range(30): a, r = i*2.4, .25*math.sqrt(chance(i, 3)); curl(k, (math.cos(a)*r*1.05, -.22+math.sin(a)*r*.80, .088*(1-(r/.26)**1.6)), .016+.014*chance(i, 5), .020+.014*chance(i, 6), a+chance(i, 8)*2, .7+.7*chance(i, 7), np.array(PALE[k.make])*(.85+.15*chance(i, 9)))
+    q = ord(k.make[0]) % 5; dust(k, (0, -.23, 0), .46, .34, .070, 7+q, crumbs=24)
+    for i in range(46):                                  # thickest in the middle, one lying on another, a few that rolled away
+        a = i*2.4+q; r = .27*((i+.5)/46)**.62; h = .078*max(0, 1-(r/.25)**1.8)+.020*(i % 3)*max(0, 1-r/.22); shaving(k, (math.cos(a)*r*1.0, -.23+math.sin(a)*r*.74, h+.002), (math.cos(a*2.7+q), math.sin(a*2.7+q), .30*(chance(i, 2)-.3)*(r < .2)), .11+.13*chance(i, 5), .016+.012*chance(i, 6), .011+.009*chance(i, 7), np.array(CURL[k.make])*(.80+.26*chance(i, 8)), i)
 
 
 @shape('heap of offcuts', 'Offcuts', 'heap', (.62, .42, .26), tried='held wood is whole logs', rooms='under a bench, beside a hearth, a joiner, a boat builder', wall=False, stand=False)
@@ -146,7 +158,7 @@ def _(k):
     for i in range(17):
         a = chance(i, 2)*math.pi; L = .13+.17*chance(i, 4); r = (1-i/20)*.17; c = np.array((math.cos(i*2.4)*r*1.0, -.21+math.sin(i*2.4)*r*.50, .013+.0105*i)); d = np.array((math.cos(a), math.sin(a)*.6, (chance(i, 6)-.5)*.38))*L/2; w, h = .035+.045*chance(i, 7), .012+.020*chance(i, 8)
         k.bar(c-d*(1, 1, .5), c+d*(1, 1, .5), w, h, ('paint' if i % 6 == 4 and not k.arg else None), np.array(PALE[k.make])*(1. if i % 3 else .85), up=(.2*(chance(i, 9)-.5), .3*(chance(i, 5)-.5), 1), arris=.002)
-    for i in range(5): k.round([(-.24+.11*i, -.36+.03*(i % 2), .010), (-.18+.11*i, -.31-.05*(i % 2), .012)], .008, 'beam1', 5)
+    for i in range(5): a = i*2.1; c = np.array((.24*math.cos(i*2.4+1), -.21+.15*math.sin(i*2.4+1), .010)); k.round([c, c+(.05*math.cos(a), .05*math.sin(a), .002)], [.008, .006], 'beam1', 5)
     k.solid(-.24, .24, -.36, -.06, 0, .15)
 
 
@@ -166,13 +178,20 @@ def _(k):
 @shape('boat\'s rib on trestles', 'BoatRib', 'store', (1.56, .62, 1.12), tried='no half-made work is held', rooms='a boat builder, a quay shed, a joiner\'s yard', wall=False, stand=[0., -1.15])
 def _(k):
     for s in (-1, 1): trestle(k, s*.44, -.31, .56, .66)
-    T = np.linspace(-1, 1, 13); P = [(t*.74, -.36, .700+.34*abs(t)**2.3) for t in T]; craft.bent(k.m, P, .070, .085, k.S, 'beam0', (0, 1, 0), .006, 1., k.tone(PALE[k.make]), 5)      # shaped
-    Q = [(t*.66-.03, -.17, .690+.24*abs(t)**2.) for t in np.linspace(-1, 1, 9)]; k.round(Q, [.030, .036, .042, .046, .048, .046, .042, .038, .034], 'beam1', 7)                 # the next one, still in its bark
-    for t in (-.5, .5): k.board(t*.74-.05, t*.74+.05, -.395, -.12, .755+.07, .775+.07) if 0 else None
-    for x in (-.44, .44): (k.tie((x, -.36, .725), (1, 0, 0), .080, .100, 3, .007) if k.arg or k.poo else k.board(x-.06, x+.06, -.440, -.405, .662, .760))
-    for i, x in enumerate((-.20, -.05, .10)): k.ribbon([(x, -.3955, .672), (x+.004, -.3955, .735)], .004, (0, -1, 0), 'cloth', (.20, .16, .14))
-    dust(k, (.05, -.33, 0), .70, .44, .022, 4)
-    for i in range(12): a, r = i*2.4, .10+.24*chance(i, 3); curl(k, (math.cos(a)*r*1.2, -.32+math.sin(a)*r*.8, .008), .014+.012*chance(i, 5), .024, a, .6+.7*chance(i, 7), PALE[k.make])
+    f1, f2 = (lambda t: .700+.34*abs(t)**2.3), (lambda t: .690+.24*abs(t)**2.); new = np.array(PALE[k.make]); S = k.S
+    T = np.linspace(-1, 1, 17); G = []                    # the shaped one: hewn, so its faces are never quite flat, thicker at its throat
+    for i, t in enumerate(T):
+        d = craft.unit((.74, 0, .34*2.3*abs(t)**1.3*(1 if t > 0 else -1))); u = np.array((-d[2], 0, d[0])); w, h = .036-.006*abs(t)+.003*(chance(i, 1)-.5), .050-.012*abs(t)+.004*(chance(i, 2)-.5); e = .008; c = np.array((t*.74, -.36, f1(t))); G.append([c+np.array((0, a, 0))+u*b for a, b in ((-w, -h+e), (-w, h-e), (-w+e, h), (w-e, h), (w, h-e), (w, -h+e), (w-e, -h), (-w+e, -h), (-w, -h+e))])
+    G = np.array(G); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]/S.metres; va = np.array([.05, .60, .66, .95, 1., .5, .45, .1, .05]); C = np.array([[(.80+.26*chance(i, g % 8, 4))*(1.12 if g % 8 in (1, 2, 0, 7) else 1.) for g in range(9)] for i in range(17)])[..., None]*new; k.m.grid(S.mat, G, np.stack(np.broadcast_arrays(run[:, None], S.v('beam0', va)[None]), -1), C, False, flip=True)
+    for i, n_ in ((0, (-1, 0, 0)), (-1, (1, 0, 0))): k.cap(G[i][:-1], np.array(n_, float), 'end', new)
+    Q = [(t*.66-.03, -.17, f2(t)) for t in np.linspace(-1, 1, 9)]; k.round(Q, [.030, .036, .042, .046, .048, .046, .042, .038, .034], 'beam1', 8)                 # the next one, still in its bark
+    for s in (-1, 1):                                    # both lie in a notched cradle on each trestle, wedged, and the shaped one is tied down
+        x = s*.44; t1, t2 = .44/.74, (.44+.03*s)/.66; lo1, lo2 = f1(t1)-.052, f2(t2)-.044; slope = .34*2.3*t1**1.3/.74*s; ring = [(-.445, .640), (-.095, .640), (-.095, lo2+.045), (-.122, lo2+.050), (-.140, lo2+.012), (-.170, lo2), (-.200, lo2+.012), (-.222, lo2+.040), (-.300, lo1+.040), (-.318, lo1+.010), (-.402, lo1+.010), (-.420, lo1+.050), (-.445, lo1+.045)]
+        k.plate(ring, x-.030, x+.030, 'board1'); k.wind((x, -.36, f1(t1)), .053, 2, .0068, 1., (1, 0, slope), seg=9, tail=False) if k.arg or k.poo else [k.bar((x-.05, y, lo1+.060), (x+.05, y, lo1+.060+.05*s*.8), .014, .030, None, new) for y in (-.312, -.408)]
+    for x in (-.56, -.27, -.09, .09, .27, .56): c = np.array((x, -.3965+.006*abs(x), f1(x/.74))); k.turned(c, (0, -1, 0), [(0, .0085), (.0010, .0085)], 'beam0', 7, .10, (False, True), grain=False, capcol=1.)      # holes bored for the planks' pegs
+    k.ribbon([(t*.74, -.3975+.005*abs(t), f1(t)+.016) for t in np.linspace(-.30, .30, 7)], .0024, (0, -1, 0), 'cloth', (.16, .13, .12)); [k.ribbon([(x, -.3975, f1(x/.74)-.03), (x+.004, -.3975, f1(x/.74)+.03)], .003, (0, -1, 0), 'cloth', (.16, .13, .12)) for x in (-.18, .18)]      # a line struck in charcoal
+    dust(k, (.05, -.33, 0), .66, .40, .022, 4, crumbs=30)
+    for i in range(12): a, r = i*2.4, .10+.20*chance(i, 3); shaving(k, (math.cos(a)*r*1.2, -.32+math.sin(a)*r*.8, .010), (math.cos(3*a), math.sin(3*a), 0), .10+.10*chance(i, 5), .020, .012, CURL[k.make], i)
 
 
 @shape('chair with no seat', 'ChairUnfinished', 'store', (.50, .52, .96), tried='no half-made work is held', rooms='a joiner, a weaver of seats, a home that mends its own', wall=False, stand=False, note='nobody sits on it: it has no seat yet')
@@ -199,21 +218,39 @@ def _(k):
     for i in range(5): k.round([c+(-.16+.07*i, -.19+.02*(i % 2), .006), c+(-.02+.05*i, -.12-.03*(i % 3), .008)], .0042, 'bark', 4, (1., .95, .82))
 
 
-@shape('half-carved block', 'CarvedBlock', 'store', (.56, .50, .84), tried='no half-made work is held', rooms='a carver, a shrine\'s workshop, a home', wall=False, stand=[0., -1.0])
+@shape('half-carved block', 'CarvedBlock', 'store', (.56, .50, .87), tried='no half-made work is held', rooms='a carver, a shrine\'s workshop, a home', wall=False, stand=[0., -1.0])
 def _(k):
-    c = np.array((0, -.24, 0)); k.turned(c, Z, [(0, .215), (.05, .195), (.30, .185), (.500, .180)], 'beam1', 12, 1., (False, True)); k.solid(-.18, .18, -.42, -.06, 0, .5); S = k.S; L = .50; H, D = .27, .17; z0 = .50; col = np.array(PALE[k.make]); N = 16
-    # A fish coming out of a squared block: its left end is still the block, its right end is done.
-    X = [0, .10, .20, .26, .31, .36, .40, .43, .455, .478, .50]; G = []
-    for i, x in enumerate(X):
-        t = np.clip((x-.16)/.20, 0, 1); t = t*t*(3-2*t); h = np.interp(x, [0, .2, .30, .40, .45, .48, .50], [H, H, H*.90, H*.66, H*.46, H*.30, H*.10]); d = np.interp(x, [0, .2, .30, .40, .46, .50], [D, D, D*.95, D*.74, D*.46, D*.10]); p = 9*(1-t)+2.1*t; ring = []
-        for j in range(N+1): a = j*math.tau/N+math.pi/N; q = (abs(math.cos(a))**p+abs(math.sin(a))**p)**(-1/p); ring.append((x-L/2, c[1]+math.cos(a)*q*d/2, z0+H/2-.0+math.sin(a)*q*h/2))
-        G.append(ring)
-    G = np.array(G); U = np.stack((G[..., 0]/S.metres+.3, S.v('board0', .1+.8*np.broadcast_to(np.abs(2*(np.linspace(0, 4, N+1) % 1.)-1), G.shape[:2]))), -1); k.m.grid(S.mat, G, U, np.broadcast_to(col, G.shape)*k.tone(1.), True); k.cap(G[0][:-1], np.array((-1., 0, 0)), 'end', col*.95)
+    c = np.array((0, -.24, 0)); S = k.S; new = np.array(PALE[k.make])*1.25; m = 14; k.solid(-.18, .18, -.42, -.06, 0, .5)
+    # the stump it stands on: bark in slabs with cracks between, roots at its foot, a chopped top
+    P = [(0, .225, .55), (.05, .200, .8), (.28, .188, 1.), (.485, .184, 1.), (.500, .172, .9)]; k.staves(c, Z, [(z, r, t) for z, r, t in P], 9, 'beam1', (.86, .82, .78), .07)
+    g = k.m.parts[S.mat][-1]; a = np.arctan2(g[0][..., 1]-c[1], g[0][..., 0]); q = 1+.05*np.sin(3*a+1)+.035*np.sin(7*a); V = g[0].copy(); V[..., 0] *= q; V[..., 1] = c[1]+(V[..., 1]-c[1])*q; k.m.parts[S.mat][-1] = (V, g[1], g[2], g[3])
+    top = np.array([c+(math.cos(t)*.172*(1+.05*math.sin(3*t+1)+.035*math.sin(7*t)), math.sin(t)*.172*(1+.05*math.sin(3*t+1)+.035*math.sin(7*t)), .4995) for t in np.linspace(0, math.tau, 19)[:-1]]); k.cap(top, Z, 'end', new*.9)
+    for x, y, t, L in ((-.10, -.36, .3, .07), (-.05, -.38, -.4, .06), (.09, -.355, 1.2, .08), (.11, -.18, .5, .06)): d = np.array((math.cos(t), math.sin(t), 0)); p = np.array((x, y, .5008)); k.ribbon([p-d*L/2, p, p+d*L/2], [.001, .006, .001], Z, 'beam1', .18)      # axe cuts
+    # A great carp coming out of a squared block: its tail is still in the wood, its head and shoulders are cut. Rough where the adze left it, smooth where the knife has been.
+    L, H, D, z0, N = .50, .27, .17, .512, 16; X = [0, .09, .17, .205, .24, .27, .30, .335, .37, .40, .425, .447, .465, .478]
+    def ring(i, x, rough):
+        t = np.clip((x-.17)/.15, 0, 1); t = t*t*(3-2*t); h = np.interp(x, [0, .17, .27, .33, .40, .45, .478], [H, H, H*1.0, H*.98, H*.84, H*.60, H*.40]); d = np.interp(x, [0, .17, .27, .33, .40, .45, .478], [D, D, D*1.0, D*1.02, D*.90, D*.72, D*.54]); p = 10*(1-t)+2.1*t; out = []
+        for j in range(N+1): a = j*math.tau/N+math.pi/N; q = (abs(math.cos(a))**p+abs(math.sin(a))**p)**(-1/p)*(1-rough*.10*chance(i, j % N, 5)); out.append((x-L/2+rough*.012*(chance(i, j % N, 6)-.5), c[1]+math.cos(a)*q*d/2, z0+H/2+.010*max(0, x-.30)/.18+math.sin(a)*q*h/2))
+        return out
+    G = np.array([ring(i, x, 0. if x <= .09 else 1. if x < .25 else .45 if x < .28 else 0.) for i, x in enumerate(X)]); vv = .1+.8*np.abs(2*(np.linspace(0, 4, N+1) % 1.)-1); U = np.stack((G[..., 0]/S.metres+.3, S.v('board0', np.broadcast_to(vv, G.shape[:2]))), -1)
+    old, cut = new*.62, new; C = np.array([[(old if x < .10 else cut*(.76+.30*chance(i, j % N, 8)) if x < .28 else cut*(1.02+.05*chance(i, j % N, 9)))*(.62 if x > .28 and j/N > .5 and 0 else 1.) for j in range(N+1)] for i, x in enumerate(X)])
+    k.m.grid(S.mat, G[:7], U[:7], C[:7], False, flip=False); k.m.grid(S.mat, G[6:], U[6:], C[6:], True); k.cap(G[0][:-1], np.array((-1., 0, 0)), 'end', old)
+    side = lambda x, z: c[1]-np.interp(x, [.27, .33, .40, .45, .478], [D*1.0, D*1.02, D*.90, D*.72, D*.54])/2*math.sqrt(max(.05, 1-((z-zc(x))/(np.interp(x, [.27, .33, .40, .45, .478], [H*1.0, H*.98, H*.84, H*.60, H*.40])/2))**2)); zc = lambda x: z0+H/2+.010*max(0, x-.30)/.18
+    mouth = np.array((.478-L/2, c[1], zc(.478)))         # an open mouth with thick lips
+    k.turned(mouth-(.006, 0, .008), (1, 0, .10), [(0, .050), (.012, .058), (.026, .056), (.032, .046), (.018, .036, .3), (.002, .003, .08)], 'beam0', 14, cut*1.02, (False, False), squash=.80, grain=False)
     for s in (-1, 1):
-        k.turned((.165, c[1]+s*.052, z0+H*.60), (0, s, 0), [(0, .017), (.007, .015), (.010, .006)], 'end' if 0 else 'beam0', 7, col*.62, (False, True))                              # an eye, a gill, the first rows of scales
-        k.ribbon([(.115+.014*math.cos(a), c[1]+s*(.066+.004*math.cos(a)), z0+H*.48+.075*math.sin(a)) for a in np.linspace(-1.2, 1.2, 6)], .008, (0, s, 0), 'beam1', .5)
-        for i in range(3):
-            for j in range(4): x, z = .058-.036*i, z0+H*(.24+.17*j)+.022*(i % 2); y = c[1]+s*D*(.485 if i else .468); k.ribbon([(x+.018*math.cos(a), y+s*.0015, z+.022*math.sin(a)) for a in np.linspace(1.9, 4.4, 4)], .005, (0, s, 0), 'beam1', .45)
-    k.ribbon([(-.13, c[1]-D/2-.0012, z0+.05), (-.17, c[1]-D/2-.0012, z0+.13), (-.13, c[1]-D/2-.0012, z0+.22), (-.06, c[1]-D/2-.0012, z0+.235)], .0035, (0, -1, 0), 'cloth', (.22, .16, .14)); k.solid(-.25, .25, c[1]-D/2, c[1]+D/2, z0, z0+H)
-    for i in range(9): a = i*2.4; r = .19+.045*chance(i, 3); curl(k, c+(math.cos(a)*r, math.sin(a)*r*.95, .002), .010+.008*chance(i, 4), .018, a, .8, col)
-    for i in range(4): curl(k, c+(.10+.02*i, -.12+.035*i, z0+.002), .010, .014, i*1.3, .8, col)
+        y = lambda x, z, o=.0: c[1]+s*((c[1]-side(x, z))+o); at = lambda x, z, o=.0: (x-L/2, y(x, z, o), z)
+        k.turned(at(.398, zc(.40)+.040, -.006), (.15, s, .1), [(0, .034), (.007, .034), (.008, .025, .25), (.012, .024), (.021, .017), (.025, .003)], 'beam0', 10, cut, (False, False), grain=False)       # a round eye in its rim
+        gill = [at(.348+.026*math.cos(a), zc(.34)+.108*math.sin(a), .003) for a in np.linspace(-1.25, 1.25, 8)]; k.round(gill, [.003, .008, .010, .011, .011, .010, .008, .003], 'beam0', 6, cut*1.05, (False, False)); k.ribbon([(p[0]-.012, p[1]+s*.0006, p[2]) for p in gill], [.004, .010, .012, .012, .012, .012, .010, .004], (0, s, 0), 'beam1', .20)      # the gill's edge stands out over a dark cut
+        for r_ in range(4):                              # rows of scales, each a lifted shell of wood, fading out where the carver stopped
+            for j in range(5-(r_ == 3)):
+                x, z = .312-.030*r_, zc(.3)+.034*(j-2+.5*(r_ % 2)); R = .019; A = np.linspace(-1.35, 1.35, 5); base = at(x, z, .0005); rim = [at(x-.004+R*.0-R*math.cos(a), z+R*math.sin(a), .0065) for a in A]; k.m.grid(S.mat, np.array([[base]*5, rim]), np.array([[(.3, S.v('beam0', .3))]*5, [(.31, S.v('beam0', .3+.1*g)) for g in range(5)]]), np.array([[cut*.50]*5, [cut*(1.10-.10*r_)]*5]), False, flip=s > 0)
+                k.m.grid(S.mat, np.array([rim, [at(x-.004-R*1.08*math.cos(a), z+R*1.08*math.sin(a), .0002) for a in A]]), np.array([[(.3, S.v('beam1', .3))]*5]*2), .28, False, flip=s > 0)
+    ray = lambda x, z, r, a, n: [(x-L/2+r*(1 if q % 2 == 0 else .80)*math.cos(t), z+r*(1 if q % 2 == 0 else .80)*math.sin(t)) for q, t in enumerate(np.linspace(*a, n))]
+    k.face([(.150-L/2, z0+H-.02), *[(x-L/2, z0+H+h) for x, h in ((.150, .012), (.172, .050), (.186, .036), (.208, .066), (.224, .046), (.248, .072), (.264, .046), (.290, .064), (.304, .036), (.330, .040), (.345, .010))], (.355-L/2, z0+H-.03)], c[1]-.010, c[1]+.010, 'board0', cut)      # a sail of spines along its back, roughed out
+    for s in (-1, 1): y = c[1]+s*(D/2+.012); k.face([(.318-L/2, z0+.085), *ray(.318, z0+.080, .105, (math.pi*1.02, math.pi*1.42), 9)], *sorted((y-.006, y+.006)), 'board0', cut*1.05)      # the fin behind its gill
+    k.ribbon([(-.235, c[1]-D/2-.0012, z0+.14), (-.20, c[1]-D/2-.0012, z0+.045), (-.13, c[1]-D/2-.0012, z0+.075), (-.09, c[1]-D/2-.0012, z0+.03)], .0035, (0, -1, 0), 'cloth', (.16, .12, .10)); k.ribbon([(-.235, c[1]-D/2-.0012, z0+.15), (-.20, c[1]-D/2-.0012, z0+.235), (-.13, c[1]-D/2-.0012, z0+.205), (-.09, c[1]-D/2-.0012, z0+.24)], .0035, (0, -1, 0), 'cloth', (.16, .12, .10))      # the tail, drawn and not yet cut
+    k.bar((-.17, c[1]-.10, .5055), (-.17, c[1]+.10, .5055), .040, .014, None, new*.8); k.plate([(c[1]-.05, .500), (c[1]+.05, .500), (c[1]+.04, .575), (c[1]+.015, .560), (c[1]-.015, .560), (c[1]-.04, .575)], .100, .135, 'board1')      # it lies on a batten and in a notched block
+    k.solid(-.25, .25, c[1]-D/2, c[1]+D/2, z0, z0+H)
+    for i in range(12): a = i*2.4; r = .215+.05*chance(i, 3); shaving(k, c+(math.cos(a)*r, math.sin(a)*r*.9, .002), (math.cos(a*3), math.sin(a*3), 0), .05+.05*chance(i, 4), .016, .008, CURL[k.make], i)
+    for i in range(5): shaving(k, c+(-.06+.03*i, -.13+.012*(i % 2), .502), (math.cos(i*1.9), math.sin(i*1.9), 0), .05, .013, .007, CURL[k.make], i)
