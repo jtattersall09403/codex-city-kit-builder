@@ -218,14 +218,16 @@ def rock(seed=91):
     d2, h2 = grain("rock_08")
     k = ease(noise(seed, 2, 10), -.4, .8)
     det, hd = det*(1-k)+d2*k, hd*(1-k)+h2*k
-    a, _, _ = net(seed+3, 11, .02)                    # scoops the current has cut, their crests sharp
-    b, _, _ = net(seed+4, 26, .012)
+    a, _, _ = net(seed+3, 9, .004)                    # wide shallow scoops the current has cut
+    b, _, _ = net(seed+4, 22, .003)
     scoop = 1-(1-ease(a, 0, 1.))**2
     small = 1-(1-ease(b, 0, 1.))**2
+    from scipy.ndimage import gaussian_filter
+    scoop, small = (gaussian_filter(q, n, mode="wrap") for q, n in ((scoop, 14), (small, 7)))
     big = noise(seed+5, 2, 9, 1.5)
-    h = -.040*scoop-.011*small*(.3+.7*scoop)+.0022*hd+.018*big
+    h = -.020*scoop-.004*small+.0030*hd+.022*big
     C = mix(A(.150, .140, .118), A(.235, .222, .185), ease(big+.7*noise(seed+6, 3, 40), -1.4, 1.5))*np.clip(det, .55, 1.5)[..., None]
-    C = mix(C, A(.285, .268, .220), .40*(1-ease(a, .0, .22)))
+    C = mix(C, A(.285, .268, .220), .16*(1-ease(scoop, .35, .75)))
     C = mix(C, A(.085, .095, .056), .55*ease(noise(seed+8, 2, 22, 1.2), .3, 1.9))
     C = mix(C, A(.200, .130, .078), .35*ease(noise(seed+9, 2, 14, 1.3), .8, 2.))
     s = np.clip(.40+.18*ease(big, -1, 1.2), 0, 1)

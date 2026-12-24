@@ -22,6 +22,29 @@ def heights():
 
 _G = heights()
 _Z = np.array(_G["z"], float)
+HOLE = (14., 12.6, 2.45, 0., -1.)        # the mouth's middle, x, y, its floor; the side of it where the basket's line is
+RILL = [(15.6, 6.6, 2.32), (14.5, 9.6, 2.36), (14., 12.4, 2.40)]      # the bed that the water cut as it ran out, down to which the ground is worn
+
+
+def cut(Z):
+    """The ground worn down under the throat and along the bed that leads to it; nowhere else. Its edges are wide enough for the game's own ground, 1.83 m from corner to corner."""
+    import throat
+    X, Y = np.meshgrid(_G["x0"]+np.arange(Z.shape[1])*_G["step"], _G["y0"]+np.arange(Z.shape[0])*_G["step"])
+    way, k = throat.spiral(14, 0., 1.12)
+    way = np.concatenate([[(*p[:2], p[2]) for p in RILL], way[1:]+np.array([HOLE[0], HOLE[1], HOLE[2]-.12])])
+    wide = np.r_[1.0, 1.5, 2.2, np.full(len(way)-3, 2.75)]
+    best = Z.copy()
+    for a, b, u, v in zip(way, way[1:], wide, wide[1:]):
+        d = b-a
+        t = np.clip(((X-a[0])*d[0]+(Y-a[1])*d[1])/max(d[0]**2+d[1]**2, 1e-9), 0, 1)
+        far = np.hypot(X-a[0]-d[0]*t, Y-a[1]-d[1]*t)-(u+(v-u)*t)
+        k = np.clip(far/1.7, 0, 1)
+        k = k*k*(3-2*k)
+        best = np.minimum(best, np.where(k < 1, (a[2]+d[2]*t)*(1-k)+Z*k, Z))
+    return best
+
+
+_Z = cut(_Z)
 
 
 def ground(x, y):
@@ -63,13 +86,17 @@ def site():
     out = [(k, *origin(k)[:2], 0., origin(k)[2], w) for k, w in out]
     x, y, z = FLOWER
     out.append(("Flower", x, y, 0., z, "the dried flower, the wardens' home"))
+    for k, w in (("Hole", "the hole that the lake went down, a stone shell"), ("HoleDark", "the dark in the throat: the way down")):
+        out.append((k, *HOLE[:2], 0., HOLE[2], w))
+    x, y, z, a = BOAT
+    out.append(("BoatBed", x, y, a, z, "the boat's bed of reeds, its tilt and its rope"))
     return out
 
 
 ORDER = ("", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth")
 WHAT = {1: "the first leaf, the wardens'", 2: "the second leaf, the way up", 3: "the third leaf, with the boat", 4: "the fourth leaf, at the bank", 5: "the fifth leaf", 6: "the sixth leaf", 7: "the seventh leaf", 8: "the eighth leaf", 9: "the ninth leaf, the broken one"}
 FLOWER = (-50.2, -17.8, 6.4)
-BOAT = (-18.6, -16.2, 6.55, math.radians(12))      # its middle, its keel on the leaf, its bow
+BOAT = (-19.7, -15.8, 6.4, math.radians(12))      # its middle, the leaf under it, where its bow points
 
 
 def ponds():
@@ -90,9 +117,6 @@ def lamps():
     return [(x, y, z+2.9, 160., (1., .62, .42))]
 
 
-HOLE = (14., 12.6, 0., 0., -1.)          # the mouth's middle, x, y; its height is the ground's; the side of it where the basket's line is
-
-
 def main():
     import hashlib
     import spots
@@ -107,7 +131,9 @@ def main():
     (d/"spots.json").write_text(json.dumps(S, indent=1)+"\n")
     W = [dict(id=f"highwater/pond-{i+1}", what="rain on a leaf", at=world(x, y, z), radius=round(r*U, 1), squash=round(1/1.15, 3)) for i, (x, y, z, r) in enumerate(ponds())]
     (d/"water.json").write_text(json.dumps(W, indent=1)+"\n")
-    print(len(rows), "pieces,", len(S), "spots,", len(W), "ponds")
+    x, y = _G["x0"]+np.arange(_Z.shape[1])*_G["step"], _G["y0"]+np.arange(_Z.shape[0])*_G["step"]
+    np.savez_compressed(d/"LAND.npz", x=ANCHOR[0]+U*x, y=ANCHOR[1]+U*y, z=U*_Z)
+    print(int((np.abs(_Z-heights()["z"]) > .005).sum()), "corners of the ground worn down at the hole;", len(rows), "pieces,", len(S), "spots,", len(W), "ponds")
 
 
 PLACE = "outpost-m11-m63"

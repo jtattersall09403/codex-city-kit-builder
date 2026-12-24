@@ -55,8 +55,9 @@ def rows():
     put("shrine", "thing", (*f, g(*f)), (-33, 6), "the cut shoot of a Hist bound to a post: held, not made")
     import home
     out.extend(home.spots(face))
-    k = plan.HOLE
-    put("basket.line", "work", (k[0]+k[4]*1.9, k[1]-1.9, g(k[0]+k[4]*1.9, k[1]-1.9)), (k[0], k[1]), "the mouth of the hole: Zee-nassa lets the basket down from here at dusk")
+    import throat
+    k = np.add(plan.HOLE[:2], throat.STAKE)+(.15, -.75)
+    put("basket.line", "work", (*k, g(*k)), plan.HOLE[:2], "beside the mouth of the hole: Zee-nassa lets the basket down from here at dusk")
     import cave_spots
     out.extend(cave_spots.outside())
     return out

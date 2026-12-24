@@ -3,13 +3,15 @@ import hashlib
 import pickle
 import sys
 
+import cave
 import flower
+import home
 import leaves
 import plan
 from stock import HERE, mesh
 
-FILES = dict(leaves=("leaf", "leaves", "moss", "planks", "stock", "plan"), flower=("leaf", "flower", "stock"))
-MAKE = dict(leaves=lambda: leaves.pieces(plan.ground), flower=lambda: dict(Flower=flower.shell()))
+FILES = dict(leaves=("leaf", "leaves", "moss", "planks", "stock", "plan", "throat"), flower=("leaf", "flower", "stock"), home=("home", "stock"), cave=("cave", "throat", "afloat", "plan", "leaf", "stock"))
+MAKE = dict(leaves=lambda: leaves.pieces(plan.ground), flower=lambda: dict(Flower=flower.shell()), home=home.pieces, cave=cave.pieces)
 
 
 def pieces(want=None):

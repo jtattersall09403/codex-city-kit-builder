@@ -225,15 +225,15 @@
   "need": "outpost-m11-m63",
   "kind": "bed",
   "at": [
-   -113409.6,
-   165035.3,
-   494.9
+   -113539.9,
+   165044.8,
+   477.4
   ],
   "turn": 1.7802,
   "metres": [
-   -20.137,
-   -16.424,
-   7.07
+   -21.999,
+   -16.289,
+   6.82
   ],
   "for": "the player's bunk under the tilt, head to the stern"
  },
@@ -242,50 +242,50 @@
   "need": "outpost-m11-m63",
   "kind": "container",
   "at": [
-   -113264.3,
-   165059.0,
-   493.5
+   -113361.6,
+   165114.9,
+   477.4
   ],
-  "turn": 1.7802,
+  "turn": -2.9322,
   "metres": [
-   -18.062,
-   -16.086,
-   7.05
+   -19.451,
+   -15.287,
+   6.82
   ],
-  "for": "the player's chest, amidships, before the mast"
+  "for": "the player's chest, before the mast"
  },
  {
   "id": "home.lantern",
   "need": "outpost-m11-m63",
   "kind": "light",
   "at": [
-   -113349.4,
-   165065.3,
-   571.9
+   -113450.9,
+   165063.7,
+   624.4
   ],
   "turn": 0.2094,
   "metres": [
-   -19.277,
-   -15.996,
-   8.17
+   -20.727,
+   -16.018,
+   8.92
   ],
-  "for": "a lantern hung from the tilt's front hoop"
+  "for": "a lantern hung from the front end of the tilt's ridge"
  },
  {
   "id": "basket.line",
   "need": "outpost-m11-m63",
   "kind": "work",
   "at": [
-   -111153.0,
-   166934.0,
-   190.4
+   -111226.5,
+   166892.0,
+   172.6
   ],
-  "turn": -0.7854,
+  "turn": -0.8678,
   "metres": [
-   12.1,
-   10.7,
-   2.72
+   11.05,
+   10.1,
+   2.465
   ],
-  "for": "the mouth of the hole: Zee-nassa lets the basket down from here at dusk"
+  "for": "beside the mouth of the hole: Zee-nassa lets the basket down from here at dusk"
  }
 ]

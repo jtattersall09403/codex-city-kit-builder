@@ -30,13 +30,15 @@ def place(far=False):
 
 
 def boat():
-    """A held boat with a mast, as a plain mass: for the outline only."""
-    x, y, z = plan.BOAT[:3]
-    a = plan.BOAT[3]
-    h = [(-3.6, 0, .9), (-2.4, -1.0, .75), (0, -1.25, .7), (2.4, -1.0, .8), (3.7, 0, 1.1), (2.4, 1.0, .8), (0, 1.25, .7), (-2.4, 1.0, .75)]
-    k = [(p[0]*.8, p[1]*.4, 0) for p in h]
+    """The held boat at its own bounds, as a plain mass: for the outline only."""
+    import home
+    x, y, z, a = plan.BOAT
+    L, B = home.LONG, home.BEAM
+    h = [(-L, 0, 1.55), (-.7*L, -.8*B, 1.2), (0, -B, 1.1), (.7*L, -.75*B, 1.25), (L, 0, 1.75), (.7*L, .75*B, 1.25), (0, B, 1.1), (-.7*L, .8*B, 1.2)]
+    k = [(p[0]*.8, p[1]*.35, 0) for p in h]
     T = [[h[i], h[(i+1) % 8], k[i]] for i in range(8)]+[[h[(i+1) % 8], k[(i+1) % 8], k[i]] for i in range(8)]
-    T += [[(.3, -.07, 0), (.3, .07, 0), (.3, 0, 5.4)], [(.23, 0, 0), (.37, 0, 0), (.3, 0, 5.4)], [(-3.4, -.9, .8), (-1.2, -.9, .8), (-2.3, 0, 2.2)], [(-3.4, .9, .8), (-1.2, .9, .8), (-2.3, 0, 2.2)]]
+    m = (home.KEEL+7.46)*home.SIZE
+    T += [[(.3, -.09, 0), (.3, .09, 0), (.3, 0, m)], [(.21, 0, 0), (.39, 0, 0), (.3, 0, m)]]
     return turned(np.array(T, float), x, y, a, z)
 
 
