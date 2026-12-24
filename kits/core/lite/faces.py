@@ -81,12 +81,21 @@ def check(pieces, refs, eyes, skip=(), rays=700, show=14):
     print(len(eyes), 'eyes,', int(ok.sum()), 'hits,', round(100*back.sum()/ok.sum(), 3), 'percent on backs'); [print(' ', v, *k) for k, v in C.most_common(show)]; return float(back.sum()/ok.sum())
 
 
+def twinned(T):
+    """Which triangles have their other side: the same three corners, to a tenth of a millimetre, facing the other way."""
+    q = np.round(T*1e4).astype(np.int64); o = np.lexsort((q[..., 2], q[..., 1], q[..., 0]), axis=1); c = np.take_along_axis(q, o[..., None], 1).reshape(len(q), 9)
+    odd = np.array([(b-a) % 3 != 1 for a, b in o[:, :2]])                          # which way round the sorted corners run
+    _, i = np.unique(c, axis=0, return_inverse=True); i = i.ravel(); n = np.zeros((i.max()+1, 2), bool); n[i, odd.astype(int)] = True
+    return n[i, 1-odd.astype(int)]
+
+
 def backs(T, eyes, **k):
     """THE check. Every one-sided triangle whose back somebody can see: {index of triangle: index of eye}. In the game such a face is not there, and what is behind it, the sky most of all, shows through.
     T: all triangles that stand in the way (n, 3, 3). It looks from the eye at a point of the face and asks what is met first, so a face under an overlay of 2 mm or more
     is hidden, as it is for the player. What it finds is asked again with every face 1 mm out on its own front: of a sheet laid twice, once for each side,
-    the side that faces the eye is then met first, however each side is cut into triangles."""
-    T = np.asarray(T, float); found = np.array(sorted(seen(T, T[:, ::-1], eyes, **k)), int)
+    the side that faces the eye is then met first, however each side is cut into triangles. A triangle whose own other side is laid on it corner for corner
+    is closed and never found: along its edge a low ray would pass between the two."""
+    T = np.asarray(T, float); found = seen(T, T[:, ::-1], eyes, **k); two = twinned(T); found = np.array(sorted(t for t in found if not two[t]), int)
     if not len(found): return {}
     N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); T = T+(N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]*.001)[:, None]
     return {int(found[t]): e for t, e in seen(T, T[found][:, ::-1], eyes, **k).items()}

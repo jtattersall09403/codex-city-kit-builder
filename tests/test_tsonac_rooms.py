@@ -1,0 +1,91 @@
+import json, sys, unittest
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'kits/core'), str(ROOT / 'cities/tsonac')]
+RECORD = json.loads((ROOT / 'cities/tsonac/rooms/fitted-to.json').read_text())
+DRAFT = ROOT / 'cities/tsonac/draft/rooms'
+
+
+def judge(name):
+    from interior.rooms import ROOMS
+    from roomcell.facing import behind
+    from roomcell.prove import lights, prove, standards
+    r = ROOMS[name]()
+    return name, prove(r) + standards(r)[0], lights(r)[1], sorted(d['id'] for d in r.doors), max(sum(map(len, p.tri.values())) for p in r.pieces.values()), {' '.join(k): round(v['area'], 3) for k, v in behind(r).items()}
+
+
+class Rooms(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from interior.rooms import ROOMS
+        b = RECORD['buildings']
+        cls.buildings = b if isinstance(b, dict) else {x['id']: x for x in b}
+        with ProcessPoolExecutor(4) as ex:
+            cls.got = list(ex.map(judge, ROOMS))
+
+    def test_a_room_behind_every_door(self):
+        want = {k: sorted(d['id'] for d in v['doors']) for k, v in self.buildings.items() if v['doors'] and v.get('player_can_enter', True)}
+        self.assertEqual(want, {n: d for n, _, _, d, *_ in self.got})
+
+    def test_walked_lit_and_fit_to_furnish(self):
+        self.assertEqual({}, {n: f for n, f, *_ in self.got if f})
+        self.assertLessEqual(max(m for _, _, m, *_ in self.got), 5)
+
+    def test_no_piece_over_the_budget(self):
+        self.assertLessEqual(max(t for *_, t, _ in self.got), 6000)
+
+    def test_every_face_is_turned_to_the_player(self):
+        """In the game a face met from behind is a hole. A sheet's other side is drawn by interior/backs.py, a real hole is mended in its maker."""
+        self.assertEqual({}, {n: b for n, *_, b in self.got if sum(b.values()) > .25})      # rims met edge on, from a few of thousands of eyes, are left
+
+    def test_the_record_is_this_build(self):
+        c = json.loads((DRAFT / 'counts.json').read_text())
+        self.assertEqual({n for n, *_ in self.got}, set(c['perRoom']))
+        for n, q in c['perRoom'].items():
+            self.assertLessEqual(q['triangles'], 190000, n)
+            self.assertLessEqual(q['draws'], 1085, n)
+            self.assertEqual([], json.loads((DRAFT / n / 'room.json').read_text())['faults'], n)
+
+    def test_a_leaf_covers_its_opening(self):
+        """The leaf is modelled from its hinge: hung there, its middle is the middle of the opening, and a pair meets in the middle."""
+        from math import cos, sin
+        for n in {n for n, *_ in self.got}:
+            rec = json.loads((DRAFT / n / 'room.json').read_text())
+            for d in rec['doors']:
+                hung = [q for q in rec['refs'] if q['type'] == 'DOOR' and q['slot'] == d['slot']]
+                self.assertEqual(len(hung), d['leaves'], n)
+                wide = 1.20 if d['leaves'] == 1 else next(q['clear_width'] for q in self.buildings[n]['doors'] if q['id'] == d['slot']) / 2
+                for i, q in enumerate(hung):
+                    x, y = q['position'][0] / 70 + cos(-q['yaw']) * wide / 2, q['position'][1] / 70 + sin(-q['yaw']) * wide / 2
+                    off = ((x - d['position'][0]) ** 2 + (y - d['position'][1]) ** 2) ** .5
+                    self.assertAlmostEqual(off, 0 if d['leaves'] == 1 else wide / 2, delta=.01, msg=n)
+                    if i == 0:                             # its outer face looks away from the room
+                        a = -q['yaw']
+                        self.assertGreater(sin(a) * (d['position'][0] - d['arrival'][0]) - cos(a) * (d['position'][1] - d['arrival'][1]), .9, n)
+
+    def test_every_building_gives_the_player_something(self):
+        from interior.gives import DAY, ALL, HOMES, ROWS
+        self.assertEqual({n for n, *_ in self.got}, set(ROWS))
+        self.assertFalse([n for n, r in ROWS.items() if not r['gives']])
+        self.assertLessEqual(len(HOMES) / len(ROWS), .22)
+        self.assertGreaterEqual(sum(r['open'] in (DAY, ALL) for r in ROWS.values()) / len(ROWS), .6)
+        for n in ROWS:
+            self.assertEqual(ROWS[n], json.loads((DRAFT / n / 'room.json').read_text())['gives'])
+
+    def test_furnished(self):
+        """What the rooms' own code furnishes stands without a fault, and the files in draft are the ones it gives now."""
+        from interior import export, furnish, needs
+        from interior.rooms import ROOMS
+        for n in furnish.ROOMS:
+            r = ROOMS[n]()
+            rec = export.record(n, r, [], {})
+            needs.mark(n, rec)
+            f, faults, _, _ = furnish.furnish(n, r, rec)
+            self.assertEqual(faults, [], n)
+            self.assertEqual(json.loads((export.DRAFT / n / 'furnish.json').read_text())['things'], json.loads(json.dumps(f['things'])), n)
+
+
+if __name__ == '__main__':
+    unittest.main()

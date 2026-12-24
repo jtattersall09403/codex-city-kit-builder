@@ -28,7 +28,7 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
 
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
-    (tmp_path / 'bases.json').write_text('{}'); (tmp_path / 'rooms/Inn').mkdir(parents=True); (tmp_path / 'rooms/Inn/room.json').write_text('{}')
+    (tmp_path / 'rooms/Inn').mkdir(parents=True); (tmp_path / 'rooms/Inn/room.json').write_text('{}')
     run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
     run('add', '--picture', 'g/inn.jpg', '--room', 'Inn', '--kind', 'inn', '--what', 'hard to light'); capsys.readouterr()
     run('reader'); said = capsys.readouterr().out

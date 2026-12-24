@@ -35,6 +35,18 @@ def tried(*more, drop=(), room=ROOM, **change):
 
 
 class Furnish(unittest.TestCase):
+    def test_a_measured_building_gives_the_same_faults(self):
+        """A search gives every try the same `Drawn`: what it remembers of the building must never change an answer, nor carry one try into the next."""
+        from furnish.check import Drawn
+        rows = lambda along: [dict(r, put=dict(r['put'], along=along)) if r['id'] == 'panel' else dict(r) for r in copy.deepcopy(THINGS)]
+        world = None
+        for along in (.5, .1, .9, .5):
+            fresh = check(ROOM, dict(things=rows(along)), SOLIDS)[0]
+            world = world or Drawn(np.zeros((0, 3, 3)), SOLIDS)
+            self.assertEqual(check(ROOM, dict(things=rows(along)), SOLIDS, drawn=world)[0], check(ROOM, dict(things=rows(along)), SOLIDS, drawn=Drawn(np.zeros((0, 3, 3)), SOLIDS))[0])
+            short = check(ROOM, dict(things=rows(along)), SOLIDS, drawn=world, full=False)[0]
+            self.assertTrue({i for i, _ in short} <= {i for i, _ in fresh} | {i for i, _ in check(ROOM, dict(things=rows(along)), SOLIDS, drawn=world)[0]})
+
     def test_many_rays_and_points_read_as_each_alone(self):
         a = .4
         turned_box = ((1.2, 1., .5), (1., .4, 1.), np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.]]))

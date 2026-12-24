@@ -207,14 +207,19 @@ def draw(bpy, fires, unit=1., scene=None, seed=3, bright=1.25, lit=False):
                     for g in range(N):
                         q = [(i, g), (i+1, g), (i+1, g+1), (i, g+1)]; F.append(tuple(x*N+y % N for x, y in q)); UV.extend((.5+.5*R[x]*math.cos(y*math.tau/N), .5+.5*R[x]*math.sin(y*math.tau/N)) for x, y in q); W.append(0)
                 mesh('preview-coals', V, F, UV, [coals()], W)
-            if k == 'hearth' and not f.get('own_logs'):
+            if k == 'hearth' and not f.get('own_logs'):                                                                 # split logs leaning together, each bent and knotted, burnt black towards the top
                 V, F, UV, W = [], [], [], []
-                for i in range(4):
-                    a = turn+i*math.pi/2+.3; o, t = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]); p, q = at+o*w*.36+[0, 0, .05*s], at+o*w*.03+[0, 0, .36*s]; z = np.cross(t, q-p); z /= np.linalg.norm(z); b = len(V); e = .055*s
-                    for c in (p, q): V.extend(tuple(c+e*(math.cos(g)*t+math.sin(g)*z)) for g in np.arange(7)*math.tau/7)
-                    for g in range(7): F.append((b+g, b+(g+1) % 7, b+7+(g+1) % 7, b+7+g)); UV.extend([(0, 0)]*4); W.append(0)
-                    F.append(tuple(range(b+7, b+14))); UV.extend([(0, 0)]*7); W.append(0)
-                mesh('preview-logs', V, F, UV, [solid('preview-log', (.045, .028, .02))], W)
+                for i in range(5):
+                    a = turn+i*math.tau/5+r.uniform(-.25, .25); o, t = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+                    p, q = at+o*w*r.uniform(.34, .44)+[0, 0, .05*s], at+o*w*.03+t*w*r.uniform(-.07, .07)+[0, 0, r.uniform(.24, .38)*s]
+                    z = np.cross(q-p, t); z /= np.linalg.norm(z); e = r.uniform(.030, .050)*s; b = len(V); g0 = r.uniform(.72, 1.1, 9); n = 6
+                    for h in range(n):
+                        c = p+(q-p)*h/(n-1)+(t*r.uniform(-.4, .4)+z*r.uniform(-.3, .3))*e*(0 < h < n-1); k_ = e*r.uniform(.84, 1.14)*(1-.05*h)
+                        V.extend(tuple(c+k_*g0[g]*(math.cos(g*math.tau/9)*t+math.sin(g*math.tau/9)*z)) for g in range(9))
+                    for h in range(n-1):
+                        for g in range(9): F.append((b+9*h+g, b+9*h+(g+1) % 9, b+9*(h+1)+(g+1) % 9, b+9*(h+1)+g)); UV.extend([(0, 0)]*4); W.append(int(h > 1))
+                    F.append(tuple(range(b+9*(n-1), b+9*n))); UV.extend([(0, 0)]*9); W.append(1); F.append(tuple(range(b+8, b-1, -1))); UV.extend([(0, 0)]*9); W.append(2)
+                mesh('preview-logs', V, F, UV, [solid('preview-log', (.050, .030, .020)), solid('preview-log-burnt', (.008, .007, .007)), solid('preview-log-end', (.16, .10, .055))], W)
     for q in lights(fires, unit) if lit else ():
         L = bpy.data.lights.new('preview-firelight', 'POINT'); L.energy = 9*q['radius'] if q['kind'] not in ('candle', 'lantern') else 22; L.color = q['colour']; L.shadow_soft_size = .12; o = bpy.data.objects.new('preview-firelight', L); o.location = q['at']; S.collection.objects.link(o); made.append(o)
     return made
