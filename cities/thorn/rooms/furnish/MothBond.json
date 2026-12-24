@@ -1,4 +1,4 @@
-{"room": "MothBond", "kind": "store", "about": "The lock-up. Two cells, a gaoler who cooks for them, and a store of what was taken.", "table": "4458346f72b7", "narrow": [],
+{"room": "MothBond", "kind": "store", "whose": "archwardens", "about": "The lock-up. Two cells, a gaoler who cooks for them, and a store of what was taken.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "the gaoler", "serves": ["fort-cells"], "must": true, "pose": [1.631, -2.466, 0.0, 1.5708], "form": "thorn:FurnitureWatchBunk"},
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "wall-0.1-4", "along": 0.5}, "why": "evidence; the gaoler has the key", "owner": "the gaoler", "contents": "evidence", "lock": 3, "serves": ["fort-cells"], "must": true, "pose": [-0.857, -0.353, 3.3, 4.7124], "form": "thorn:FurnitureDresStrappedChest"},

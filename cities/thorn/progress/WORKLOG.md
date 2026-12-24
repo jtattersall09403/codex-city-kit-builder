@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: **10**. Under 90: **8**. Not yet marked by a reader: **152**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
+At 90 or over: **11**. Under 90: **8**. Not yet marked by a reader: **169**. Furthest behind: Cardruhn (46); DockTavern (54); Nine (55).
 
 The mark of a room or a made piece is a reader's, who has no brief and is shown one picture; the builder's own marks do not count. Parts that are checks are scored by the check. Lowest first. `interior/worklog.py` writes this from `interior/worklog.json`.
 
@@ -14,18 +14,20 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | SaintRoris | room | 63 | overlit, no focal object in this view | this commit |
 | reed, mat, thatch, glass sheets | part | 65 | to move to the shared recipes | 44fe9192 |
 | ThornPalace | room | 66 | one table and chairs many times over (facing benches added since); zigzag everywhere | this commit |
+| every owner's look in the owner's rooms | part | 90 | 25 rooms carry `whose`; the owners' things are listed in the pull request; small wrong things in the front rooms are goods rows | this commit |
 | beds | part | 92 | none; a bed or a bunk place for each of the 98 people where their day says they sleep | this commit |
 | doors and ways | part | 92 | none; walked in the rooms' collision | f03a15cc |
 | fires and lamps | part | 92 | none | f03a15cc |
 | cost, by docs/cost.md | part | 93 | none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220 | this commit |
 | every bed, seat and work place reached on foot | part | 95 | 1,227 checked, 0 out of reach; 4 things moved to free 40 | this commit |
-| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; three needed things found no place in the last three rooms refitted | this commit |
-| furniture as game models | part | 95 | none; 67 pieces, both sides of every panel drawn, measured by backs.py | this commit |
+| furnishing check, all 91 | part | 95 | 0 faults in 91 rooms; no hung thing over another (205 pairs were) | this commit |
+| furniture as game models | part | 95 | none; 84 pieces, both sides of every panel drawn, measured by backs.py | this commit |
 | goods rows that name what lies there | part | 95 | none; 788 rows of 881 name their household's own things, no two the same | this commit |
 | repository tests | part | 95 | 381 files, 1,502 tests, none failing | this commit |
 | what every interior gives the player | part | 95 | none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md) | 23c02b77 |
 | dres bed | made piece | not marked | no reader has marked it | this commit |
 | dres bench | made piece | not marked | no reader has marked it | this commit |
+| dres bookcase | made piece | not marked | no reader has marked it | this commit |
 | dres carved chest | made piece | not marked | no reader has marked it | this commit |
 | dres chair | made piece | not marked | no reader has marked it | this commit |
 | dres desk | made piece | not marked | no reader has marked it | this commit |
@@ -33,7 +35,9 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | dres dresser | made piece | not marked | no reader has marked it | this commit |
 | dres lattice shelf | made piece | not marked | no reader has marked it | this commit |
 | dres low bed | made piece | not marked | no reader has marked it | this commit |
+| dres narrow bookcase | made piece | not marked | no reader has marked it | this commit |
 | dres pegs | made piece | not marked | no reader has marked it | this commit |
+| dres roll rack | made piece | not marked | no reader has marked it | this commit |
 | dres round table | made piece | not marked | no reader has marked it | this commit |
 | dres settle | made piece | not marked | no reader has marked it | this commit |
 | dres sideboard | made piece | not marked | no reader has marked it | this commit |
@@ -69,15 +73,29 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | reed woven panel | made piece | not marked | no reader has marked it | this commit |
 | thorn arms rack | made piece | not marked | no reader has marked it | this commit |
 | thorn bales | made piece | not marked | no reader has marked it | this commit |
+| thorn candle bank | made piece | not marked | no reader has marked it | this commit |
+| thorn climbing gear | made piece | not marked | no reader has marked it | this commit |
 | thorn coffer | made piece | not marked | no reader has marked it | this commit |
+| thorn craft board | made piece | not marked | no reader has marked it | this commit |
 | thorn drying rack | made piece | not marked | no reader has marked it | this commit |
+| thorn great pot | made piece | not marked | no reader has marked it | this commit |
 | thorn great rug | made piece | not marked | no reader has marked it | this commit |
 | thorn hanging | made piece | not marked | no reader has marked it | this commit |
+| thorn leather frame | made piece | not marked | no reader has marked it | this commit |
+| thorn leather pile | made piece | not marked | no reader has marked it | this commit |
+| thorn long crate | made piece | not marked | no reader has marked it | this commit |
+| thorn map table | made piece | not marked | no reader has marked it | this commit |
+| thorn measuring bench | made piece | not marked | no reader has marked it | this commit |
+| thorn practice post | made piece | not marked | no reader has marked it | this commit |
+| thorn practice wall | made piece | not marked | no reader has marked it | this commit |
 | thorn rice bin | made piece | not marked | no reader has marked it | this commit |
+| thorn rubbings | made piece | not marked | no reader has marked it | this commit |
 | thorn rug | made piece | not marked | no reader has marked it | this commit |
 | thorn sack pile | made piece | not marked | no reader has marked it | this commit |
 | thorn screen | made piece | not marked | no reader has marked it | this commit |
+| thorn sickle rack | made piece | not marked | no reader has marked it | this commit |
 | thorn small hanging | made piece | not marked | no reader has marked it | this commit |
+| thorn timber rack | made piece | not marked | no reader has marked it | this commit |
 | thorn wardrobe | made piece | not marked | no reader has marked it | this commit |
 | thorn washstand | made piece | not marked | no reader has marked it | this commit |
 | watch bench | made piece | not marked | no reader has marked it | this commit |
@@ -92,10 +110,10 @@ The mark of a room or a made piece is a reader's, who has no brief and is shown 
 | watch wall shelf | made piece | not marked | no reader has marked it | this commit |
 | watch work table | made piece | not marked | no reader has marked it | this commit |
 | plaster | part | not marked | quiet limewash; no reader marks a sheet by itself | this commit |
-| Canal01 | room | not marked | no reader has marked it | this commit |
-| Canal01Return1 | room | not marked | no reader has marked it | this commit |
-| Canal02 | room | not marked | no reader has marked it | this commit |
-| Canal02Return1 | room | not marked | no reader has marked it | this commit |
+| Canal01 | room | not marked | timber rack, measuring bench and wall of tools; its back wall is still plain above the bench | this commit |
+| Canal01Return1 | room | not marked | practice posts and a wall of wooden weapons; one long wall stays bare so that nobody trips at practice | this commit |
+| Canal02 | room | not marked | full bookcases on two walls of the shop and more upstairs | this commit |
+| Canal02Return1 | room | not marked | map table, ruin rubbings, climbing gear; the drawing on the cloth is simple | this commit |
 | Canal03 | room | not marked | no reader has marked it | this commit |
 | Canal03Return1 | room | not marked | no reader has marked it | this commit |
 | Canal04 | room | not marked | no reader has marked it | this commit |
@@ -192,14 +210,20 @@ Seen, written down, and not cured now.
 - Bed pillows a little sharp at their edges
 - The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)
 - 27 to 48 models a room, where Skyrim rooms run to about 80
+- Canal01Return1: one plain wall of 8 m beside the practice floor
+- Ulvarys: the upper room is dark between its lamps
+- TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it
+- 78 hangings came down where two shared one place; every wall still has something at eye height
 
 ## Decided here
 
 - House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).
 - House Threeth: Galyn and Shaleen on the street floor, Cuts-Her-Own-Row and Paalu above, as the cast has them.
-- Canal18: a spare key in place of a hireling, since there are no companions.
+- Canal18: a spare key in place of a hireling.
 - Canal25Return1 stays empty and for sale.
 - The five homes short of a bed got one each; bunks count as two places.
 - A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.
 - Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.
 - No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).
+- An owner's signature things get a place of their own in a room's plan, or are put in by `interior/hand.py`, where only what fills a wall gives way.
+- Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns.

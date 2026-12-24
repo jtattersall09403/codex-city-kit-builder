@@ -1,14 +1,16 @@
 """A furnished room for our own pictures: build.py CELL --view all --furnished.
 
 Thorn's own furniture is drawn as it is exported (furniture.py). A piece the game or a mod holds has no file here, so a stand-in is drawn at its measured
-size: say so wherever such a picture is shown. Never exported.
+size, which is for our own eyes. A picture anybody else sees is drawn with ONLY_MADE=1 in front of the command: what we made and nothing else. Never exported.
 """
 import json
+import os
 from pathlib import Path
 import numpy as np
 from shapely.geometry import Polygon
 from furnish.put import Thing, table
 from lite.mesh import Mesh
+MADE = bool(os.environ.get('ONLY_MADE'))
 MAT = dict(bed='weave', rug='reeds', container='boards', store='weave', small='bronze', station='bronze', hung='weave', over='reeds')
 OWN = {'crate': 'boards', 'firewood': 'beam', 'tall jar': 'lime', 'wide jar': 'lime', 'wall shelf': 'beam', 'cloak pegs': 'beam', 'washstand': 'beam', 'scroll chest': 'boards', 'hanging lantern': 'bronze', 'wind chimes': 'bronze', 'store barrel': 'beam'}
 TINT = {'drying elves ear': (.5, .62, .32), 'drying frost mirriam': (.55, .66, .4), 'sleeping pallet': (1.05, .95, .8), 'tall jar': (.95, .5, .32), 'wide jar': (1., .7, .5)}
@@ -58,6 +60,7 @@ def mesh(k):
     for r in f['things']:
         if 'pose' not in r or 'piece' not in r: continue
         n = r['piece']
+        if MADE and W.STAND_INS.get(n, n) not in W.PIECES: continue
         if n not in bank: bank[n] = W.build(W.STAND_INS.get(n, n)) if W.STAND_INS.get(n, n) in W.PIECES else stand_in(n, P[n])
         if bank[n] is not None:
             x, y, z, a = r['pose']; q = Mesh()
@@ -72,7 +75,7 @@ def mesh(k):
                     g = np.array(g.exterior.coords)[:-1]; g = g if Polygon(g).exterior.is_ccw else g[::-1]; hi = max(hi, lo+.012)
                     top = np.c_[g, np.full(len(g), hi)]; m.poly(mat, top, col=col); m.poly(mat, np.c_[g, np.full(len(g), lo)][::-1], col=col*.7)
                     for a, b in zip(g, np.roll(g, -1, 0)): m.quad(mat, [*a, lo], [*b, lo], [*b, hi], [*a, hi], col=col)
-    return build.merge_sheets(loose(m, k))
+    return build.merge_sheets(m if MADE else loose(m, k))
 
 
 # How the loose things are drawn: (word in its name, form, sheet, colour). Forms of turned things are (share of width, share of height).

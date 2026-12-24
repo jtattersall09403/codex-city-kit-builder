@@ -1,4 +1,4 @@
-{"room": "Vicecanons", "kind": "office", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "4458346f72b7", "narrow": [],
+{"room": "Vicecanons", "kind": "office", "whose": "vicecanons", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"fills": "chest-1"}, "why": "stolen goods; the Vicecanons' clerk has the key", "owner": "the Vicecanons' clerk", "contents": "stolen goods", "lock": 3, "serves": ["stolen-goods"], "must": true, "pose": [-5.248, 1.307, 0.0, 1.2848], "form": "thorn:FurnitureDresStrappedChest"},
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": 0.9}, "why": "papers and accounts, with the light on them", "user": "the clerk of the log", "serves": ["stolen-goods"], "must": true, "pose": [2.533, -1.529, 0.0, 3.1425], "form": "thorn:FurnitureReedSmallTable"},

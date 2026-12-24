@@ -93,7 +93,7 @@ def herbs(p, why, on=None):
 def press(p, why, on=None): p.add('press', 'wardrobe' if p.hand != 'reed' else 'scroll chest', 'store', p.cards(at=(.1, .9, .5, .3, .7)), why)
 def wash(p, why, on=None): p.add('wash', 'washstand', 'store', p.cards(at=(.05, .95, .3, .7)), why)
 def smoke(p, why, on=None):
-    if p.hand in ('reed', 'mixed'): p.add('fish', 'drying rack', 'store', [{'at': q['id'], 'side': s, 'gap': g, 'faces': 'same'} for q in p.here if q['role'] in ('hearth', 'open hearth') for g in (.3, .6) for s in ('left', 'right')]+p.cards(at=(.2, .8, .5)), why)
+    if p.hand in ('reed', 'mixed') and p.rec['shell'] not in ('Canal01', 'Canal02Return1'): p.add('fish', 'drying rack', 'store', [{'at': q['id'], 'side': s, 'gap': g, 'faces': 'same'} for q in p.here if q['role'] in ('hearth', 'open hearth') for g in (.3, .6) for s in ('left', 'right')]+p.cards(at=(.2, .8, .5)), why)
     else: store(p, 'food for the week')
 
 

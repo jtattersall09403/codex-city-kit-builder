@@ -14,12 +14,12 @@
  "items": {
   "part:furnishing check, all 91": [
    95,
-   "0 faults in 91 rooms; three needed things found no place in the last three rooms refitted",
+   "0 faults in 91 rooms; no hung thing over another (205 pairs were)",
    "this commit"
   ],
   "part:furniture as game models": [
    95,
-   "none; 67 pieces, both sides of every panel drawn, measured by backs.py",
+   "none; 84 pieces, both sides of every panel drawn, measured by backs.py",
    "this commit"
   ],
   "part:plaster": [
@@ -126,6 +126,31 @@
    95,
    "none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md)",
    "23c02b77"
+  ],
+  "part:every owner's look in the owner's rooms": [
+   90,
+   "25 rooms carry `whose`; the owners' things are listed in the pull request; small wrong things in the front rooms are goods rows",
+   "this commit"
+  ],
+  "room:Canal01": [
+   null,
+   "timber rack, measuring bench and wall of tools; its back wall is still plain above the bench",
+   "this commit"
+  ],
+  "room:Canal01Return1": [
+   null,
+   "practice posts and a wall of wooden weapons; one long wall stays bare so that nobody trips at practice",
+   "this commit"
+  ],
+  "room:Canal02": [
+   null,
+   "full bookcases on two walls of the shop and more upstairs",
+   "this commit"
+  ],
+  "room:Canal02Return1": [
+   null,
+   "map table, ruin rubbings, climbing gear; the drawing on the cloth is simple",
+   "this commit"
   ]
  },
  "left": [
@@ -139,7 +164,11 @@
   "TwoLanterns: dark away from its lamps",
   "Bed pillows a little sharp at their edges",
   "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)",
-  "27 to 48 models a room, where Skyrim rooms run to about 80"
+  "27 to 48 models a room, where Skyrim rooms run to about 80",
+  "Canal01Return1: one plain wall of 8 m beside the practice floor",
+  "Ulvarys: the upper room is dark between its lamps",
+  "TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it",
+  "78 hangings came down where two shared one place; every wall still has something at eye height"
  ],
  "decided": [
   "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",
@@ -149,6 +178,8 @@
   "The five homes short of a bed got one each; bunks count as two places.",
   "A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.",
   "Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.",
-  "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91)."
+  "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).",
+  "An owner's signature things get a place of their own in a room's plan, or are put in by `interior/hand.py`, where only what fills a wall gives way.",
+  "Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns."
  ]
 }

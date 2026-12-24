@@ -1,4 +1,4 @@
-{"room": "MothArms", "kind": "store", "about": "The fort quartermaster sells what the fort does not need. Everything has a number and a place.", "table": "4458346f72b7", "narrow": [],
+{"room": "MothArms", "kind": "store", "whose": "archwardens", "about": "The fort quartermaster sells what the fort does not need. Everything has a number and a place.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the captain, the Dunmer quartermaster and the garrison", "serves": ["fort-services"], "must": true, "pose": [1.632, -2.367, 3.3, 1.5708], "form": "thorn:FurnitureWatchBunk"},
   {"id": "chest-a", "piece": "watch locker", "role": "container", "put": {"fills": "chest-1"}, "why": "the trade's stock, out of a buyer's reach", "owner": "the quartermaster", "contents": "stock", "lock": 0, "serves": ["fort-services"], "must": true, "pose": [-5.354, -0.001, 0.0, 1.5708], "form": "thorn:FurnitureWatchLocker"},
@@ -14,7 +14,7 @@
   {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.08}, "why": "straps", "pose": [-1.167, -2.604, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "ledge-a", "piece": "watch wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.4}, "why": "put down here and never moved", "pose": [-5.49, 0.0, 1.241, 1.5708], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the quartermaster", "amount": "some", "why": "small things in daily use. Here: a drill book, a permit for each spear and a saucer of buttons' shell", "serves": ["fort-services"]},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [-5.564, 0.0, 1.277, 1.5708], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [-3.07, -2.864, 1.277, 3.1416], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.95}, "why": "kept cool against the stone", "pose": [-5.265, 2.394, 0.0, 1.5708], "form": "ware:OilJar"},
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [5.291, 1.117, 0.0, 4.7124], "form": "ware:SplitLogs"},
   {"id": "stand-b", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.5}, "why": "the watch's spears and bows, each in its notch", "pose": [5.31, 0.0, 0.0, 4.7124], "form": "thorn:FurnitureThornArmsRack"},
@@ -36,7 +36,6 @@
   {"id": "kit-a", "piece": "watch locker", "role": "container", "put": {"against": "wall-1.1-2", "along": 0.2}, "why": "spare bedding", "owner": "the quartermaster", "contents": "clothes", "lock": 1, "pose": [0.83, -1.365, 3.3, 1.5708], "form": "thorn:FurnitureWatchLocker"},
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.1-1", "along": 0.7}, "why": "their good clothes", "pose": [3.794, 2.441, 3.3, 0.0305], "form": "thorn:FurnitureThornWardrobe"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [2.042, 0.0, 2.241, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "watch pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.0", "along": 0.5, "height": 1.55}, "id": "sign-c", "pose": [-3.07, -2.867, 1.091, 3.1416], "form": "thorn:FurnitureWatchPegs"},
   {"piece": "watch pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:1.1", "along": 0.5, "height": 1.55}, "id": "sign-d", "pose": [5.468, 0.0, 4.391, 4.7124], "form": "thorn:FurnitureWatchPegs"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

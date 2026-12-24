@@ -765,6 +765,7 @@ def _(m):
 
 
 # ---------------------------------------------------------------- what says a room's use at a glance (studies/furnished-timber, -practice, -bookshop, -planning)
+IRON = (.45, .50, .56)
 USE = 'nothing held says this use; what is held is one loose thing at a time'
 def rope(m, c, R, H, seed=1):
     """A rope hung in a coil over a peg: long loops, bound at the neck."""
@@ -807,13 +808,13 @@ def _(m):
     plate(m, [(0, 0), (.30, 0), (.30, .035), (.035, .035), (.035, .20), (0, .20)], (.62, -.20, h+.006), (1, 0, 0), (0, 1, 0), .012, 'boards', .8)          # a square
 
 
-@piece('thorn saw board', 'saw board', 'hung', 'any', USE)
+@piece('thorn craft board', 'saw board', 'hung', 'any', USE)
 def _(m):
     wood(m, -.85, .85, .03, .06, .98, 1.08, mat='boards', col=.8); [round_(m, (x, .04, 1.03), (x, -.05, 1.05), .012, 5) for x in (-.62, -.10, .30, .74)]
     z0, z1 = .50, .94          # the frame saw
     for x in (-.70, .0): wood(m, x-.022, x+.022, -.012, .022, z0-.03, z1+.05, mat='boards', col=1.05)
     wood(m, -.68, -.02, -.006, .016, (z0+z1)/2-.018, (z0+z1)/2+.018, mat='boards', col=.95); round_(m, (-.70, .005, z1+.02), (0, .005, z1+.02), .008, 5, 'joiner', rows='jlash', ends=False); wood(m, -.41, -.29, -.004, .012, (z0+z1)/2+.01, z1+.04, mat='boards', col=.8)
-    T = [(x, 0 if i % 2 else .014) for i, x in enumerate(np.linspace(0, .70, 29))]; plate(m, T+[(.70, .055), (0, .055)], (-.70, .004, z0-.025), (1, 0, 0), (0, 0, 1), .004, 'bronze', 1.)
+    T = [(x, 0 if i % 2 else .014) for i, x in enumerate(np.linspace(0, .70, 29))]; plate(m, T+[(.70, .055), (0, .055)], (-.70, .004, z0-.025), (1, 0, 0), (0, 0, 1), .004, 'bronze', (.55, .62, .70))
     for k, (z, L) in enumerate(((.86, .92), (.66, .84), (.46, .96))):          # staves half made into bows
         X = np.linspace(-1, 1, 9); P = np.column_stack((.50+X*L*.36, np.full(9, -.01), z+.055*(1-X**2)-.03*np.abs(X)**5)); [round_(m, a, b, .013-.005*abs(u), 5, 'boards', 1.2, r1=.013-.005*abs(v), ends=False) for a, b, u, v in zip(P, P[1:], X, X[1:])]; lash(m, P[4], (1, 0, 0), .014, .09)
         round_(m, (.50, .04, z+.06), (.50, -.03, z+.035), .010, 5)
@@ -858,9 +859,8 @@ def book(m, x, y, z, t, d, h, k, lean=0., flat=False):
     for f in (.2, .8): q.quad('joiner', (-t*.29, -.003, h*f-.008), (t*.29, -.003, h*f-.008), (t*.29, -.003, h*f+.008), (-t*.29, -.003, h*f+.008), [(.1, .72), (.13, .72), (.13, .73), (.1, .73)], 1.3)
     c, s = (0., 1.) if flat else (math.cos(lean), math.sin(lean)); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
     for mat, V in q.parts.items(): m.parts.setdefault(mat, []).extend((P@R.T+[x, y, z], U, C, N@R.T) for P, U, C, N in V)
-@piece('dres bookcase', 'bookcase', 'shelf', 'any', 'held bookcases are Nordic', tops=[(1.045, .20, .13, .0)])
-def _(m):
-    w, d, h = 1.30, .40, 2.12; G = np.random.default_rng(11); Z = (.16, .54, .91, 1.045+.21, 1.62)
+def bookcase(m, w, seed):
+    d, h = .40, 2.12; G = np.random.default_rng(seed)
     for s in (-1, 1): wood(m, s*(w/2-.02)-.02, s*(w/2-.02)+.02, -d/2+.02, d/2, .04, h-.10); wood(m, s*(w/2-.045)-.045, s*(w/2-.045)+.045, -d/2, -d/2+.022, .14, h-.12, 'jplain')
     wood(m, -w/2-.03, w/2+.03, -d/2-.03, d/2, 0, .13, 'jstep'); wood(m, -w/2+.03, w/2-.03, d/2-.02, d/2, .13, h-.10, col=.62, skip='we')
     for a, b, e, st in ((h-.13, h-.03, .015, 'jfret'), (h-.03, h+.005, .045, None), (h+.005, h+.035, .075, None)): wood(m, -w/2-e, w/2+e, -d/2-e, d/2, a, b, st)
@@ -877,6 +877,7 @@ def _(m):
             elif r < .17: x += G.uniform(.05, .11)
             else:
                 t = G.uniform(.032, .062); lean = -.20 if r > .93 and x < w/2-.24 else 0.; h_ = G.uniform(.19, .27); x += .055 if lean else 0; book(m, x+t/2, -d/2+.05+G.uniform(0, .02), z, t, .21, min(h_, top), k, lean); x += t+.002
+for name, w, seed in (('dres bookcase', 1.22, 11), ('dres narrow bookcase', .92, 23)): piece(name, 'bookcase', 'shelf', 'any', 'held bookcases are Nordic')(lambda m, w=w, seed=seed: bookcase(m, w, seed))
 
 
 @piece('thorn map table', 'map table', 'table', 'any', USE)
@@ -902,7 +903,7 @@ def _(m):
         P = np.array([[(x+u*W/2+G.uniform(-.004, .004), y0(t, u), c-t*L) for u in (-1, 0, 1)] for t in T[::-1]]); lay(m, P, 'linen', W, L, np.array((1.05, .95, .76))*G.uniform(.9, 1.04)); lay(m, P+[0, .004, 0], 'linen', W, L, (.6, .54, .44), flip=True)
         for s in (-1, 1): round_(m, (x+s*W*.36, .028, h-.075), (x+s*W*.36, .002, h-.06), .008, 5, 'bronze')
         def ink(a, b, c_, d, k=1.):          # one stroke of the charcoal: a block of the carving that took it
-            y = lambda q: y0(q, 0)-(.004 if k > 3 else .007); m.quad('cloth', (x+a*W, y(d), c-d*L), (x+c_*W, y(d), c-d*L), (x+c_*W, y(b), c-b*L), (x+a*W, y(b), c-b*L), U4, np.array((.17, .15, .14))*k)
+            f = lambda a, q: (x+a*W, y0(q, 2*a)-(.006 if k > 3 else .013), c-q*L); m.quad('cloth', f(a, d), f(c_, d), f(c_, b), f(a, b), U4, np.array((.17, .15, .14))*k)
         full = ink
         for a_, b_ in ((.05, .36), (.36, .66), (.66, .93)): full(-.42, a_, .42, b_, 4.2+G.uniform(-.3, .3))          # the charcoal took the flat of the stone too
         for col, t in ((-1, .07), (1, .07)):
@@ -925,9 +926,9 @@ def _(m):
     for x in X: round_(m, (x, .03, h-.05), (x, -.07, h-.03), .013, 6, 'bronze')
     rope(m, (-.78, -.02, h-.035), .105, .60, 1); rope(m, (.72, -.02, h-.035), .12, .72, 4)
     for x, z, a in ((-.44, h-.05, 1.),):          # a grapnel: ring, shank, four hooks
-        round_(m, (x, -.035, z), (x, -.035, z-.36), .012, 6, 'bronze'); A = np.linspace(0, 2.5, 6)
-        for q in np.arange(4)*math.pi/2+.5: d = np.array([math.cos(q), math.sin(q)*.55, 0]); P = [np.array([x, -.035, z-.36])+d*.075*(1-math.cos(t))-np.array([0, 0, .055*math.sin(t)]) for t in A]; [round_(m, p, r, .010-.0012*i, 5, 'bronze', r1=.0088-.0012*i, ends=False) for i, (p, r) in enumerate(zip(P, P[1:]))]
-    x = -.10; round_(m, (x, -.03, h-.02), (x+.02, -.03, h-.62), .016, 6, 'boards', 1.1); plate(m, [(-.20, -.055), (-.10, -.012), (0, .0), (.12, -.014), (.13, .010), (0, .040), (-.10, .022)], (x, -.03, h-.09), (1, 0, 0), (0, 0, 1), .024, 'bronze', 1.)          # a short pick
+        round_(m, (x, -.035, z), (x, -.035, z-.36), .012, 6, 'bronze', IRON); A = np.linspace(0, 2.5, 6)
+        for q in np.arange(4)*math.pi/2+.5: d = np.array([math.cos(q), math.sin(q)*.55, 0]); P = [np.array([x, -.035, z-.36])+d*.075*(1-math.cos(t))-np.array([0, 0, .055*math.sin(t)]) for t in A]; [round_(m, p, r, (.010-.0012*i), 5, 'bronze', IRON, r1=.0088-.0012*i, ends=False) for i, (p, r) in enumerate(zip(P, P[1:]))]
+    x = -.10; round_(m, (x, -.03, h-.02), (x+.02, -.03, h-.62), .016, 6, 'boards', 1.1); plate(m, [(-.20, -.055), (-.10, -.012), (0, .0), (.12, -.014), (.13, .010), (0, .040), (-.10, .022)], (x, -.03, h-.09), (1, 0, 0), (0, 0, 1), .024, 'bronze', IRON)          # a short pick
     for s in (-.12, .12): round_(m, (.30+s*.4, -.03, h-.035), (.30+s, -.025, h-.16), .009, 5, 'joiner', rows='jlash', ends=False); round_(m, (.30+s, -.025, h-.16), (.30+s, -.02, h-1.36), .009, 5, 'joiner', rows='jlash', ends=False)          # a ladder of rope
     for i in range(6): z = h-.22-.215*i; round_(m, (.30-.155, -.03, z), (.30+.155, -.03, z), .014, 6, 'boards', 1.15)
 
@@ -959,43 +960,47 @@ def _(m):
     for i in range(5):
         for j in range(8):
             a, b, z, H = X[i]+.016, X[i+1]-.016, Z[j], Z[j+1]-Z[j]-.03; x = a; n = 0
-            if G.random() < .08: continue
+            if G.random() < .06: continue
+            def roll(x, y, z, r, tint):
+                T = np.linspace(0, math.tau, 7)[:-1]+.3; round_(m, (x, y, z), (x, d/2-.03, z), r, 6, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
+                for q, e, k in ((r, 0, .72), (r*.34, .002, .10)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
+            full = G.random() < .45
             while x < b-.05:
-                r = G.uniform(.026, .040); r = min(r, (b-x)/2); y = -d/2+G.uniform(.0, .07); tint = np.array((1.0, .90, .70))*G.uniform(.62, 1.05); round_(m, (x+r, y, z+r), (x+r, d/2-.03, z+r), r, 7, 'cloth', tint, ends=False); P = [(x+r+math.cos(t)*r, y, z+r+math.sin(t)*r) for t in np.linspace(0, math.tau, 8)[:-1]]
-                u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in np.linspace(0, math.tau, 8)[:-1]]; m.poly('cloth', np.array(P), U, tint*.72); round_(m, (x+r, y-.002, z+r), (x+r, y+.004, z+r), r*.35, 5, 'beam', .25)
-                if G.random() < .3: round_(m, (x+r, y+.03, z+r), (x+r, y+.042, z+r), r*1.05, 7, 'cloth', (.55, .16, .12), ends=False)
-                x += 2*r+.002; n += 1
-            if n > 1 and H > .17 and G.random() < .7: r = .032; x = (a+b)/2+G.uniform(-.03, .03); y = -d/2+.03; tint = np.array((1., .88, .68))*G.uniform(.7, 1.); round_(m, (x, y, z+.095), (x, d/2-.03, z+.095), r, 7, 'cloth', tint, ends=False); m.poly('cloth', np.array([(x+math.cos(t)*r, y, z+.095+math.sin(t)*r) for t in np.linspace(0, math.tau, 8)[:-1]]), U, tint*.7)
+                r = min(G.uniform(.028, .040), (b-x)/2); tint = np.array((1.0, .90, .70) if G.random() < .8 else (.62, .30, .22))*G.uniform(.62, 1.05); roll(x+r, -d/2+G.uniform(0, .07), z+r, r, tint); x += 2*r+.002; n += 1
+            if n > 1: [roll((a+b)/2+q+G.uniform(-.01, .01), -d/2+G.uniform(.01, .06), z+.098, .032, np.array((1., .88, .68))*G.uniform(.7, 1.)) for q in ((-.035, .035) if full else (0.,))]
 
 
 def hide(L, W, seed, n=22):
     """The outline of a skin laid open: neck, four short legs, the root of a tail; about (0, 0), its length along y."""
-    G = np.random.default_rng(seed); K = [(0, .50), (.13, .48), (.17, .36), (.46, .44), (.50, .33), (.34, .22), (.31, 0), (.34, -.20), (.50, -.34), (.44, -.45), (.16, -.38), (.06, -.44), (.0, -.56)]; K = K+[(-x, y) for x, y in K[-2:0:-1]]; return np.array([(x*W*G.uniform(.95, 1.05), y*L*G.uniform(.97, 1.03)) for x, y in K])
+    G = np.random.default_rng(seed); K = [(0, .50), (.12, .49), (.17, .38), (.44, .43), (.50, .35), (.35, .23), (.32, 0), (.35, -.20), (.50, -.34), (.45, -.44), (.17, -.40), (.05, -.45), (.0, -.56)]; K = np.array([(x*W*G.uniform(.95, 1.05), y*L*G.uniform(.97, 1.03)) for x, y in K+[(-x, y) for x, y in K[-2:0:-1]]])
+    P = []
+    for a, b, c, d in zip(np.roll(K, 1, 0), K, np.roll(K, -1, 0), np.roll(K, -2, 0)): P += [b, (9*(b+c)-(a+d))/16]
+    return np.array(P)
 def skin(m, seed, L, W, f, tint, flip=False):
     """A hide as one skin: rings from its middle to its edge, each point where f puts it, the rim darker than the back."""
-    O = hide(L, W, seed); T = (0., .45, .8, 1.); u0, v0, u1, v1 = CLOTH['ochre']; tint = np.asarray(tint, float); V = [[f(*(o*t), t) for o in O] for t in T]; n = len(O); uv = lambda o, t: (u0+.03+(u1-u0-.06)*(o[0]*t/W+.5), v0+.05+.55*(o[1]*t/L+.5))
-    for a, b in zip(range(3), range(1, 4)):
+    O = hide(L, W, seed); T = (0., .5, .85, 1.); tint = np.asarray(tint, float); V = [[f(*(o*t), t) for o in O] for t in T]; n = len(O); uv = lambda o, t: (.31+o[0]*t*.9, .27+o[1]*t*.9)
+    for a in range(3):
         for i in range(n):
-            j = (i+1) % n; c = tint*(1., .92, .72)[a]; Q = [V[a][i], V[b][i], V[b][j], V[a][j]]; U = [uv(O[i], T[a]), uv(O[i], T[b]), uv(O[j], T[b]), uv(O[j], T[a])]
+            j = (i+1) % n; k = tint*(1., .90, .66)[a]; Q = [V[a][i], V[a+1][i], V[a+1][j], V[a][j]]; U = [uv(O[i], T[a]), uv(O[i], T[a+1]), uv(O[j], T[a+1]), uv(O[j], T[a])]
+            if a == 0: Q, U = Q[1:], U[1:]; Q[2] = V[0][0]
             if flip: Q, U = Q[::-1], U[::-1]
-            if a == 0: Q, U = ([Q[k] for k in ((1, 2, 3) if not flip else (0, 1, 2))], [U[k] for k in ((1, 2, 3) if not flip else (0, 1, 2))]); m.tris('cloth', Q, U, c)
-            else: m.quad('cloth', *Q, U, c)
-@piece('thorn hide pile', 'hide pile', 'store', 'any', WHOSE)
+            (m.tris if a == 0 else m.quad)('lime', *((Q, U) if a == 0 else (*Q, U)), k)
+@piece('thorn leather pile', 'hide pile', 'store', 'any', WHOSE)
 def _(m):
     G = np.random.default_rng(4); w, d = 1.3, .95; T = [(.52, .40, .27), (.36, .33, .22), (.62, .52, .38), (.30, .24, .18), (.46, .42, .28), (.58, .44, .30), (.34, .30, .24)]
     for x in (-.45, .45): wood(m, x-.05, x+.05, -d/2+.05, d/2-.05, 0, .07, mat='boards', col=.75)
     boards(m, -w/2, w/2, -d/2, d/2, .07, .095, 4, seed=2, mat='boards', col=.85, ends=False); z = .095
     for k in range(7):          # folded in three, each edge its own
         t = G.uniform(.055, .085); a, b = w/2-G.uniform(.03, .12), d/2-G.uniform(.03, .10); o = G.uniform(-.03, .03, 2); A = np.linspace(0, math.tau, 17); r = 1+.045*np.sin(3*A+k)+.03*np.sin(5*A+2*k); S = [np.sign(np.cos(A))*np.abs(np.cos(A))**.45*a*r, np.sign(np.sin(A))*np.abs(np.sin(A))**.45*b*r]
-        R = np.array([np.column_stack((o[0]+S[0]*q, o[1]+S[1]*q, np.full(17, z+t*v)+(.012*np.sin(4*A+k) if 0 < v < 1 else 0))) for q, v in ((.96, 0), (1., .3), (1., .72), (.94, 1.), (0, 1.02))]); lay(m, R, 'ochre', 1.4, .22, T[k]); z += t
+        R = np.array([np.column_stack((o[0]+S[0]*q, o[1]+S[1]*q, np.full(17, z+t*v)+(.012*np.sin(4*A+k) if 0 < v < 1 else 0))) for q, v in ((.96, 0), (1., .3), (1., .72), (.94, 1.), (0, 1.02))]); m.grid('lime', R, np.stack([np.broadcast_to(A*.35, R.shape[:2]), np.linspace(0, .5, len(R))[:, None]+np.zeros(R.shape[:2])], -1), T[k]); z += t
     skin(m, 5, 1.55, 1.25, lambda x, y, t: (x+.05, y*.0+np.clip(y, -d/2-.02, d/2+.02), z+.012+.01*math.sin(9*x+5*y)-max(0, abs(y)-d/2)*.85), (.60, .48, .33), flip=False)
-@piece('thorn hide frame', 'hide frame', 'hung', 'any', WHOSE)
+@piece('thorn leather frame', 'hide frame', 'hung', 'any', WHOSE)
 def _(m):
     w, h = 1.24, 1.62
     for s in (-1, 1): round_(m, (s*w/2, .045, .0), (s*(w/2-.02), .045, h), .028, 7)
     for z in (.10, h-.10): round_(m, (-w/2-.08, .02, z), (w/2+.08, .02, z), .026, 7); [lash(m, (s*w/2, .033, z), (0, 0, 1), .036, .07) for s in (-1, 1)]
     c = h/2; skin(m, 3, 1.28, 1.02, lambda x, y, t: (x, -.004-.030*(1-t*t), c+y), (.66, .54, .38), flip=True); O = hide(1.28, 1.02, 3)
-    for o in O[::2]:          # laced to the poles all round
+    for o in O[::4]:          # laced to the poles all round
         x, z = o[0], c+o[1]; e = (math.copysign(w/2, x), z) if abs(x)/w > abs(o[1])/h*.72 else (x*1.1, .10 if o[1] < 0 else h-.10); round_(m, (x*.97, -.002, c+o[1]*.97), (e[0], .0, e[1]), .0045, 3, 'joiner', rows='jlash', ends=False)
 
 
@@ -1018,7 +1023,7 @@ def _(m):
         for k in range(10): a, b, c, d = O[k], O[k+1], I[k+1], I[k]; Q = [(p[0], -.045, p[1]) for p in (a, b, c, d)]; U = [(.2+k*.03, .2), (.23+k*.03, .2), (.23+k*.03, .24), (.2+k*.03, .24)]; m.quad('bronze', *Q, U, 1.1); m.quad('bronze', *Q[::-1], U[::-1], 1.0)
 
 
-@piece('thorn candle bank', 'candle bank', 'light', 'any', 'held stands carry one candle or three')
+@piece('thorn candle bank', 'candle bank', 'store', 'any', 'held stands carry one candle or three')
 def _(m):
     """Steps of dark wood with a candle for everybody who came: the wax has run and set where it fell."""
     G = np.random.default_rng(13); w = 1.10

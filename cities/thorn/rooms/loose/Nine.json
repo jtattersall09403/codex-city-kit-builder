@@ -32,8 +32,10 @@
   {"id": "loose-30", "edid": "Gold001", "record": "MISC", "on": "shrine-5", "goods": "goods-f", "pose": [2.055, -1.182, 0.9, 2.3462], "owner": "the chapel"},
   {"id": "loose-31", "edid": "GlazedCup01", "record": "MISC", "on": "shrine-5", "goods": "goods-f", "pose": [2.318, -1.62, 0.9, 2.1107], "owner": "the chapel"},
   {"id": "loose-32", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [3.741, -4.608, 0.0, 2.1742], "owner": "the chapel"},
-  {"id": "loose-33", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-0.919, -9.616, 0.0, 6.1888], "owner": "the chapel"},
-  {"id": "loose-34", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [-1.24, -8.219, 0.0, 4.9744], "owner": "the chapel"},
-  {"id": "loose-35", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [-2.815, 6.334, 0.0, 2.1252], "owner": "the chapel"},
-  {"id": "loose-36", "edid": "Basket01", "record": "MISC", "on": "floor", "pose": [-4.47, 7.959, 0.0, 4.9055], "owner": "the chapel"}
+  {"id": "loose-33", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-2.637, 6.436, 0.0, 2.1817], "owner": "the chapel"},
+  {"id": "loose-34", "edid": "Basket05", "record": "MISC", "on": "floor", "pose": [-1.251, -8.221, 0.0, 4.961], "owner": "the chapel"},
+  {"id": "loose-35", "edid": "MeadBarrel01", "record": "MISC", "on": "floor", "pose": [-4.252, 8.005, 0.0, 5.0044], "owner": "the chapel"},
+  {"id": "loose-36", "edid": "CastIronPotMedium01", "record": "MISC", "on": "floor", "pose": [-4.475, 8.608, 0.0, 5.7244], "owner": "the chapel"},
+  {"id": "loose-37", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-3.575, 3.405, 0.0, 4.8081], "owner": "the chapel"},
+  {"id": "loose-38", "edid": "Bucket01", "record": "MISC", "on": "floor", "pose": [-3.35, 2.827, 0.0, 0.5649], "owner": "the chapel"}
  ]}

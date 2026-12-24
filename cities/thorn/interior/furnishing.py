@@ -136,6 +136,7 @@ def stack(p, q):
 
 
 def dresser(p, q):
+
     n = (q.get('note') or '').lower(); u = 'papers' if any(w in n for w in ('record', 'log', 'claim', 'book', 'map', 'bounty')) or q.get('use') == 'write' or any(z['role'] == 'desk' for z in p.here) and not any(z['role'] in ('hearth', 'counter') for z in p.here) else 'for sale' if any(z['role'] in ('counter', 'counter') for z in p.here) else 'offerings' if 'vestment' in n else 'kitchen' if any(z['role'] == 'hearth' for z in p.here) else 'household'
     i = p.add('shelf', [{'papers': 'scroll shelf'}.get(u) or ('drawer shelf' if u == 'for sale' and p.hand != 'reed' and any(w in p.rec['built']['for'].lower() for w in ('resin', 'apothec', 'alchem', 'herb', 'spice', 'dye')) else 'open shelf'), 'open shelf', 'long shelf'], 'store', p.spot(q), q.get('note') or {'papers': 'the books and papers in use', 'for sale': 'the wares a buyer sees first', 'kitchen': 'bowls and dry food by the fire', 'household': 'what the house uses every day'}.get(u, 'the good things'), serves=p.serves)
     p.goods(i, u, p.folk, p.h.amount(u), q.get('note') or 'in daily use')
@@ -218,9 +219,12 @@ def game(what, piece=None, by='the smith', role='station'):
 
 def broker(p, q): long(p, q, 4, q.get('note') or 'samples are poured out and priced here', goods=('for sale', 'some', 'samples of cloth, rice and dye'))
 def mess(p, q): long(p, q, 4 if q['extent'][0] < 2.8 else 8 if q['extent'][0] > 3.4 else 6, q.get('note') or 'everyone on this turn eats together')
-def maps(p, q): long(p, q, 2, q.get('note') or '', goods=('papers', 'full', 'field maps and claims'))
+def maps(p, q):
+    if p.rec['shell'] == 'Canal02Return1': p.add('maps', 'thorn map table', 'table', [{'middle': q['id'], 'faces': f} for f in p.h.long(q)], q['note'], must=True, user=p.folk, serves=p.serves); p.leave(q['id'], 'the plan covers the whole table, and the crews stand round it'); return
+    long(p, q, 2, q.get('note') or '', goods=('papers', 'full', 'field maps and claims'))
 
 
+def measure(p, q): i = p.add('bench', 'thorn measuring bench', 'table', p.spot(q), q['note'], must=True, user=p.folk, serves=p.serves); p.goods(i, 'tools', p.folk, 'few', 'a saw, a mallet and a list of lengths')
 def quiet(p, q): i = p.add('table', 'small table', 'table', p.spot(q, False)+p.cards(), q['note'], must=True, user='the purse-cutter', serves=p.serves); seats(p, i, 2, ['the purse-cutter', 'a learner'])
 
 
@@ -235,7 +239,8 @@ ROLE = {'berth': bed, 'chest': chest, 'stores': stores, 'dresser': dresser, 'tab
         'receiving counter': counter, "factor's bench": counter, 'arms rack': rack, 'household niche': offer, 'ancestor niche': offer, 'shrine': offer, 'altar': offer, 'bare wall': bare, 'stack': stack, 'sack stack': stack, 'hide stack': stack, 'play floor': rugged, 'work floor': clear, 'drill floor': clear, 'robing floor': clear,
         'open floor for receptions': clear, 'open floor between claimants': clear, 'open hold floor': clear, 'guard post': clear, 'lookout': clear, 'hiding spot': clear, 'quiet way out': clear, 'public balance': clear, 'pew': pew, 'grain bin': bins, "brokers' table": broker, 'private table': broker, 'mess table': mess, "guards' table": mess, 'refectory table': mess,
         'dining table': mess, 'map table': maps, 'quiet corner': quiet, 'pitch': pitch, 'strongbox': chest, 'anvil': game('an anvil', 'anvil'), 'grindstone': game('a grindstone', 'grindstone'), 'armour workbench': game('an armour workbench', 'armour bench'), 'enchanting table': game('an enchanting table'), 'loom': T.loom,
-        'tanning rack': game('a tanning rack'), **{k: game(k, k, role='store') for k in ('straw post', 'cloth rack', 'rope coil')}}
+        'tanning rack': game('a tanning rack'), 'straw post': game('straw post', 'thorn practice post', role='store'), **{k: game(k, 'thorn '+k, role='store') for k in ('timber rack', 'candle bank', 'great pot')}, 'roll rack': game('roll rack', 'dres roll rack', role='store'),
+        **{k: (lambda p, q, H=H: p.add('rail', 'thorn '+q['role'], 'dressing', [{'hung': q['id']+'-wall', 'along': 'middle', 'height': h} for h in H], q['note'], must=True)) for k, H in (('practice wall', (1.2, 1.12, 1.3)), ('sickle rack', (1.6, 1.5, 1.7)))}, 'bookcase': game('bookcase', 'dres bookcase', role='store'), 'measuring bench': measure, **{k: game(k, k, role='store') for k in ('cloth rack', 'rope coil')}}
 
 
 # ------------------------------------------------------------------------------------------- the places taken
@@ -464,7 +469,7 @@ def settle(rec, plan, solids, tris):
                     if t: first[i] = n; rows.append(r); break
                 else: first[i] = len(e['alts']); out[i] = why.get(i) or out.get(i, 'shut a way')
             have = {r['id'] for r in rows}; parts = set(F.room.parts); keep = lambda r: r['role'] != 'goods' or r['put']['on'] in have or r['put']['on'] in parts and r['put']['on'] not in first
-            rows = [r for r in rows if keep(r)]; f = dict(room=base['shell'], kind=kind(base), about=plan.h.about, table=C.table()['digest'], things=rows, left_free=[q for q in plan.free if q['at'] in parts])
+            rows = [r for r in rows if keep(r)]; f = dict(room=base['shell'], kind=kind(base), **H.whose(base['shell']), about=plan.h.about, table=C.table()['digest'], things=rows, left_free=[q for q in plan.free if q['at'] in parts])
             rec = adopt(base, plan, F.room.things)
             beds = {e['row']['id']: e['spot'] for e in plan.rows if e['row']['role'] == 'bed'}
             for r in rows:
@@ -586,13 +591,62 @@ def job(a):
     path.write_text(page); (WORK/k/'furnish.json').write_text(page); (WORK/k/'Review').mkdir(parents=True, exist_ok=True); C.plan(room, rec, WORK/k/"Review/plan.png", 110)
     lost = [i for i in out if next(e for e in p.rows if e['row']['id'] == i)['row'].get('must')]
     (WORK/k/'moved.json').write_text(json.dumps(p.moved))          # what was moved because it shut somebody out, and from what
-    res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res)); return k, *res, time.time()-t
+    res = [len(room.things), [list(x) for x in faults], out, lost]; done.write_text(h+'\n'+json.dumps(res))
+    import hand
+    if k in hand.HAND: hand.put(k)          # what one person put in by hand goes in again
+    return k, *res, time.time()-t
+
+
+def sat(rows):
+    """What is used from the seats drawn up to it: nobody has to stand there as well."""
+    return {r['put']['at'] for r in rows if r.get('role') == 'seat' and 'at' in (r.get('put') or {})}
+
+
+def keep_rows(k, f, rec, solids):
+    """The faults of a room with these rows, nothing written."""
+    from furnish.reach import Used
+    sh = WORK/k/'shell.npy'; faults, room = C.check(rec, f, solids, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, solids).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); return [*faults, *bad]
+
+
+def rehang(k):
+    """Only what hangs over another hung thing is moved, to the first free stretch of the same room's walls; what has none comes down. All else stays."""
+    path = ROOMS/f'furnish/{k}.json'; rec, f = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()); P = C.table()['pieces']; sh = WORK/k/'shell.npy'; S_ = C.read_solids(ROOMS/f'solids/{k}.json'); Floors.keep.clear(); Room.keep.clear()
+    F = Fit(rec, World(np.load(sh), S_) if sh.exists() else U.Boxes(S_), P); F.sat = sat(f['things']); hung = lambda r: r.get('piece') and P[r['piece']]['kind'] == 'hung'; rows = {r['id']: r for r in f['things']}; rank = lambda r: (r['id'].startswith('sign'), not r.get('must'), r['role'] == 'dressing'); W = {w['use']: w['room'] for w in rec['walls']}; gone = []; moved = []
+    for r in sorted(rows.values(), key=lambda r: (bool(hung(r)), rank(r) if hung(r) else 0)):
+        if 'piece' not in r and 'run' not in r and 'hung' not in (r.get('put') or {}) and not r['id'].startswith('wall'): continue
+        try: t = C.Laid(F.room.put(r))
+        except U.Unput: gone.append(r['id']); continue
+        if not hung(r) or not any(o.t.piece['kind'] == 'hung' and t.crosses(o) > C.SKIN for o in F.L.values()): F.L[r['id']] = t; F.body[r['id']] = F.bodies(t, t.t.on); continue
+        del F.room.things[r['id']]; h = P[r['piece']]['size'][2]; at = W.get(r['put'].get('hung')) or next((q['room'] for q in rec['reserves'] if (r['put'].get('hung') or '').startswith(q['id'])), None); z0 = r['put'].get('height', 1.6)
+        alts = [{'hung': w, 'along': a, 'height': round(z, 2)} for z in (z0, 2.1-h/2, 1.9-h/2, 2.35-h/2) for a in (.5, .3, .7, .15, .85, 0., 1.) for w in W if W[w] == at and w.startswith('wall-')]
+        for w in alts:
+            if F.tries(dict(r, put=w))[0]: r['put'] = w; moved.append(r['id']); break
+        else: gone.append(r['id'])
+    if not gone and not moved and not keep(k)[1]: return k, [], [], []
+    while True:
+        more = [i for i, r in rows.items() if i not in gone and any((r.get('put') or {}).get(a) in gone for a in ('on', 'in', 'at', 'beside'))]
+        if not more: break
+        gone += more
+    f['things'] = [r for r in f['things'] if r['id'] not in gone]
+    for r in f['things']:
+        if r['id'] in moved: r['pose'] = F.room.things[r['id']].pose
+    path.write_text(text(f)); faults = keep(k)[1]
+    for i, w in [x for x in faults if 'is blank for' in x[1]]:          # what came down left this wall bare: one small thing for its middle
+        zone = i.split(':')[1]; side = w.split('its ')[1][0]
+        for j, (piece, l, h) in enumerate((q, l, h) for q in ('reed flat basket', 'thorn small hanging', 'reed star') for h in (1.6, 1.8, 1.4) for u in W if W[u].endswith('.'+zone) and u.startswith('wall-') for l in [(u, a) for a in (.5, .3, .7, .15, .85)]):
+            row = dict(id='sign-by-'+side, piece=piece, role='dressing', put={'hung': l[0], 'along': l[1], 'height': h}, why='hung where the wall was bare')
+            if not F.tries(row)[0]: continue
+            row.update(pose=F.room.things[row['id']].pose, form=P[piece]['form']); f['things'].append(row); path.write_text(text(f)); left = keep(k)[1]
+            if len(left) < len(faults): faults = left; moved.append(row['id']); break
+            f['things'].pop(); del F.L[row['id']]; del F.room.things[row['id']]
+    if not faults and not path.read_text() == text(f): path.write_text(text(f)); keep(k)
+    return k, moved, gone, faults
 
 
 def keep(k):
     """The room as it stands, asked again: where nothing is wrong with it, it is stamped as fitted by the code and table of now, and no room is fitted afresh."""
     from furnish.reach import Used
-    path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']
+    path = ROOMS/f'furnish/{k}.json'; rec, f, S_ = json.loads((ROOMS/f'{k}.json').read_text()), json.loads(path.read_text()), C.read_solids(ROOMS/f'solids/{k}.json'); sh = WORK/k/'shell.npy'; f['table'] = C.table()['digest']; f = {**dict(list(f.items())[:2]), **H.whose(k), **f}
     Floors.keep.clear(); Room.keep.clear(); faults, room = C.check(rec, f, S_, drawn=np.load(sh) if sh.exists() else None); bad, by = Used(rec, S_).culprit([room.things[r['id']] for r in f['things'] if r['id'] in room.things]); faults = [list(x) for x in faults]+[[i, f'nobody can walk to it: {by} is in the way'] for i in bad]
     if not faults:
         path.write_text(text(f)); (WORK/k/'furnish.json').write_text(path.read_text())
@@ -601,6 +655,11 @@ def keep(k):
 
 
 def main(want):
+    if '--rehang' in want:
+        with Pool(4) as p: R = p.map(rehang, [w for w in want if w != '--rehang'] or sorted(p.stem for p in ROOMS.glob('*.json')), chunksize=1)
+        for k, moved, gone, faults in R:
+            if moved or gone: print(k, 'moved', *moved, '| down', *gone, *[f'\n   {i}: {w}' for i, w in faults])
+        print(sum(len(r[1]) for r in R), 'moved', sum(len(r[2]) for r in R), 'down', sum(len(r[3]) for r in R), 'faults'); return sum(len(r[3]) for r in R)
     if '--keep' in want:
         with Pool(4) as p: R = p.map(keep, [w for w in want if w != '--keep'] or sorted(p.stem for p in ROOMS.glob('*.json')), chunksize=1)
         for k, faults in R:

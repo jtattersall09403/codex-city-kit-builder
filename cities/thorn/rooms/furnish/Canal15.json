@@ -32,7 +32,6 @@
   {"role": "goods", "goods": "kitchen", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:1.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [1.477, -0.859, 1.35, 1.7162]},
   {"role": "goods", "goods": "kitchen", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.4, "put": {"against": "s", "in": "zone:0.0", "along": 0.1}, "id": "along-c", "pose": [-1.906, -4.491, 0.03, 3.1416]},
   {"role": "goods", "goods": "stores", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.4, "put": {"against": "s", "in": "zone:0.0", "along": 0.8}, "id": "along-d", "pose": [-6.075, -4.612, 0.03, 3.1416]},
-  {"role": "goods", "goods": "tools", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.9}, "wide": 1.2, "id": "wall-b", "pose": [0.699, -0.956, 1.58, 4.8578]},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "e", "in": "zone:0.0", "along": 1.0, "height": 1.6}, "id": "sign-b", "pose": [0.87, -1.214, 1.245, 4.8578], "form": "King of the Murkmire.esp:0157E5"}
+  {"role": "goods", "goods": "tools", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.9}, "wide": 1.2, "id": "wall-b", "pose": [0.699, -0.956, 1.58, 4.8578]}
  ],
  "left_free": []}

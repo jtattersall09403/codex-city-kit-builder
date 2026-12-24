@@ -1,4 +1,4 @@
-{"room": "Nine.1", "kind": "temple", "about": "The last priest of the Nine in Thorn, who cooks for two out of habit.", "table": "4458346f72b7", "narrow": [],
+{"room": "Nine.1", "kind": "temple", "whose": "nine-divines", "about": "The last priest of the Nine in Thorn, who cooks for two out of habit.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "the priest", "serves": ["nine"], "must": true, "pose": [4.175, -0.899, 0.0, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the priest of the Nine", "contents": "household", "lock": 0, "must": true, "pose": [0.743, -1.054, 0.0, 2.1107], "form": "thorn:FurnitureDresCarvedChest"},
@@ -21,12 +21,11 @@
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the priest of the Nine", "amount": "some", "why": "small things in daily use. Here: a letter from the Imperial City, a coin for Julianos and a wooden toy", "serves": ["nine"]},
   {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.92}, "why": "clothes for the other season", "pose": [4.313, -5.419, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "kept-c", "piece": "wide basket", "role": "store", "put": {"at": "kept-b", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [4.313, -5.915, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [4.573, 0.277, 1.277, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.3, "height": 1.7}, "why": "brought from the last house", "pose": [4.573, 2.981, 1.277, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:1.0", "light-5"], "faces": "s"}, "why": "warm underfoot", "pose": [2.237, 0.889, 0.0, 0.0], "form": "thorn:FurnitureReedRug"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.35}, "why": "water for the night", "pose": [4.274, 2.342, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [4.274, 2.91, 0.0, 4.7124], "form": "ware:StoreJar"},
   {"id": "jar-c", "piece": "tall jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [4.274, 1.76, 0.0, 4.7124], "form": "ware:OilJar"},
-  {"id": "kit-a", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-1.0-5", "along": 0.2}, "why": "spare bedding", "owner": "the priest of the Nine", "contents": "clothes", "lock": 1, "pose": [-2.107, 7.094, 0.0, 0.0], "form": "thorn:FurnitureDresCarvedChest"},
-  {"piece": "dres pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:1.0", "along": 0.25, "height": 1.55}, "id": "sign-b", "pose": [4.576, 3.423, 1.046, 4.7124], "form": "thorn:FurnitureDresPegs"}
+  {"id": "kit-a", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-1.0-5", "along": 0.2}, "why": "spare bedding", "owner": "the priest of the Nine", "contents": "clothes", "lock": 1, "pose": [-2.107, 7.094, 0.0, 0.0], "form": "thorn:FurnitureDresCarvedChest"}
  ],
  "left_free": []}

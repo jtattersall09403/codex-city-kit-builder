@@ -1,4 +1,4 @@
-{"room": "OldKeepReturn1.1", "kind": "guard", "about": "The corporals' floor of the barracks, with a table for cards.", "table": "4458346f72b7", "narrow": [],
+{"room": "OldKeepReturn1.1", "kind": "guard", "whose": "vicecanons", "about": "The corporals' floor of the barracks, with a table for cards.", "table": "4458346f72b7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-1.372, 0.838, 3.3, 3.2905], "form": "thorn:FurnitureWatchBunk"},
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-3.922, 1.02, 3.3, 4.8613], "form": "thorn:FurnitureWatchBunk"},
@@ -59,7 +59,7 @@
   {"id": "goods-i", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "the watch", "amount": "some", "why": "small things in daily use. Here: an axe being ground, a tankard with a name cut in it and a flower in a bottle", "serves": ["watch-house"]},
   {"id": "pegs-b", "piece": "watch pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "a lodger's things", "pose": [-0.434, 0.031, 7.691, 1.7197], "form": "thorn:FurnitureWatchPegs"},
   {"id": "kept-e", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-shelf-2-wall", "along": 0.9}, "why": "the duty list", "pose": [3.009, -2.566, 6.6, 3.1416], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "sign-e", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-shelf-2-wall", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [3.384, -2.766, 7.347, 3.1416], "form": "thorn:FurnitureThornHanging"},
+  {"id": "sign-e", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-2.2-1", "along": 0.5, "height": 1.5}, "why": "brought from the last house", "pose": [2.513, 2.485, 7.347, 0.1489], "form": "thorn:FurnitureThornHanging"},
   {"id": "mat-f", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:2.2", "light-9"], "faces": "n"}, "why": "warm underfoot", "pose": [4.77, -1.268, 6.6, 3.1416], "form": "thorn:FurnitureReedRug"},
   {"id": "jar-j", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-2-wall", "along": 0.05}, "why": "water for the night", "pose": [3.878, -2.467, 6.6, 3.1416], "form": "ware:OilJar"},
   {"id": "jar-k", "piece": "wide jar", "role": "store", "put": {"at": "jar-j", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [4.446, -2.467, 6.6, 3.1416], "form": "ware:StoreJar"},
@@ -78,7 +78,6 @@
   {"piece": "reed rug", "role": "dressing", "why": "worn where the chairs are drawn back", "put": {"middle": ["zone:2.1", "zone:2.1", "zone:2.1"], "faces": "s"}, "id": "rug-a", "pose": [3.115, 0.066, 3.3, 0.0], "form": "thorn:FurnitureReedRug"},
   {"piece": "thorn small hanging", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "s", "in": "zone:2.0", "along": 0.5, "height": 1.6}, "id": "sign-g", "pose": [2.532, -2.842, 1.177, 3.1416], "form": "thorn:FurnitureThornSmallHanging"},
   {"piece": "thorn hanging", "role": "dressing", "why": "keeps the damp of the wall off", "put": {"hung": "s", "in": "zone:2.0", "along": 0.25, "height": 1.5}, "id": "sign-h", "pose": [4.561, -2.844, 0.747, 3.1416], "form": "thorn:FurnitureThornHanging"},
-  {"piece": "thorn small hanging", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "s", "in": "zone:2.0", "along": 0.25, "height": 1.6}, "id": "sign-i", "pose": [4.651, -2.849, 1.177, 3.1416], "form": "thorn:FurnitureThornSmallHanging"},
   {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "s", "in": "zone:2.0", "along": 0.75, "height": 1.6}, "id": "sign-j", "pose": [0.496, -2.978, 1.166, 3.1416], "form": "King of the Murkmire.esp:0C1E5C"}
  ],
  "left_free": []}

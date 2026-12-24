@@ -92,6 +92,8 @@ class Laid:
 
     def crosses(self, o):
         """How deep in plan the two go into each other at one height."""
+        if self.t.piece['kind'] == o.t.piece['kind'] == 'hung':
+            return self.covers(o)
         if self.lo > o.hi or o.lo > self.hi or not self.plan.intersects(o.plan):
             return 0.
         deep = 0.
@@ -102,6 +104,17 @@ class Laid:
                     if not g.is_empty and g.area > 1e-4:
                         deep = max(deep, 2 * g.area / max(g.length, 1e-6))
         return deep
+
+    def covers(self, o):
+        """How far one hung thing hangs over another on the same wall. Cloth and trays are a finger deep, so their plans hardly meet."""
+        a, b = self.t.pose[3], o.t.pose[3]
+        if cos(a - b) < .99 or min(self.hi, o.hi) - max(self.lo, o.lo) < .03:
+            return 0.
+        u, v = np.array([cos(a), sin(a)]), np.array([-sin(a), cos(a)])
+        p, q = (np.concatenate([np.array(g.exterior.coords) for g in getattr(t.plan, 'geoms', [t.plan])]) for t in (self, o))
+        if max((p @ v).min(), (q @ v).min()) - min((p @ v).max(), (q @ v).max()) > .25:
+            return 0.
+        return max(min((p @ u).max(), (q @ u).max()) - max((p @ u).min(), (q @ u).min()), 0.)
 
 
 def storeys(room):

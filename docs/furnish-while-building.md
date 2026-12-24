@@ -54,6 +54,10 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 
 A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
 
+**Give an owner's things their places first.** The two or three things that say whose a room is, or what it is for, get a reserve in the room's plan. Asked for after the baskets and jars are down, they find every good wall taken. In a room that is already settled, `cities/thorn/interior/hand.py` shows the narrow way: the thing is tried at each wall, and only the fillers that stand there give way.
+
+**Hung things are measured against each other.** Two cloths on one wall are a finger deep, so their plans hardly meet. `furnish/check.py` now measures how far one covers the other along the wall.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
