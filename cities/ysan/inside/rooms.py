@@ -187,7 +187,7 @@ def headhall():
     things = [bed("bed-1", DIVER, "berth-1", "she sleeps along the jaw, her head to the back"), bed("bed-2", BOAT, "berth-2", "he sleeps across the back, out of the draught"),
               dict(id="chest", piece="household chest", role="container", put=dict(fills="back"), owner=DIVER, contents="household", lock=1, must=True, why="dry clothes for two and what she will not sell; the key is on her belt"),
               it("board-1", "small table", "table", "what came up this week is sorted here, by the light from the mouth", fills="board"),
-              dict(id="finds", role="goods", put=dict(on="board-1"), goods="household", owner=DIVER, amount="full", why="a silver cup, a plate, a knife and a coin purse, all from the bight"),
+              dict(id="finds", role="goods", put=dict(on="board-1"), goods="household", owner=DIVER, amount="full", why="a cup, a plate, a knife and a lump of amber, all from the bight"),
               it("seat-1", "stool", "seat", "hers, with her back to the light", at="board-1", side="front", gap=.04, slide=0), it("seat-2", "stool", "seat", "his", at="board-1", side="right", gap=.04),
               it("nets", "net basket", "store", "the bag she brings things up in, still wet", fills="foot"),
               it("jar", "tall jar", "store", "fresh water", fills="jars"), it("oil", "murk jar", "store", "oil for the skin, against the cold of the water", fills="oils"),

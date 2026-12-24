@@ -1,16 +1,16 @@
 # Ysan's insides: work log
 
-At 90 or over: 0 of 7 (every item waits on the one reader sitting). The count is against the 90 per cent bar of `docs/when-to-stop.md`.
+At 90 or over: 6 of 7. The count is against the 90 per cent bar of `docs/when-to-stop.md`.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
-| 1. Flooded stair and passage | 85 | the reader | this one |
-| 2. Sleepers' hall: figures, empty block, three lintels (6,970 triangles) | 85 | the reader | this one |
-| 3. Side cell with the reward's chest | 85 | the reader | this one |
-| 4. Dry upper chamber and the shaft's foot | 85 | the reader | this one |
-| 5. The two doors' inside halves | 85 | the reader | this one |
-| 6. The room in the giant's head | 80 | the reader; the way up to the empty eye waits on the head's shell | this one |
-| 7. Records, export, one reader sitting, handover | 60 | reader, handover | this one |
+| 1. Flooded stair and passage | 90 | | this one |
+| 2. Sleepers' hall: figures, empty block, three lintels (6,970 triangles) | 90 | | this one |
+| 3. Side cell with the reward's chest | 90 | | this one |
+| 4. Dry upper chamber and the shaft's foot | 90 | | this one |
+| 5. The two doors' inside halves | 90 | | this one |
+| 6. The room in the giant's head | 80 | the shell's open joints, loose teeth and smeared stones, and the way up to the empty eye: all in the outside's files, asked for on pull request 10 | this one |
+| 7. Records, export, one reader sitting, handover | 90 | | this one |
 
 ## Choices, with reasons
 
@@ -21,3 +21,18 @@ At 90 or over: 0 of 7 (every item waits on the one reader sitting). The count is
 - The head's shell belongs to the outside's files. The steps to the empty eye (`headroom.py`) are used only when that shell has room for them.
 - The divers laid boards of broken boats over the head's stone floor (`headroom.py`). The laid stones rise and dip by 5 cm, and furniture needs a level floor.
 - The pottery and the chest in the drowned hall stand only on the two dry floors. Nothing loose is left in the water.
+
+## The one reader sitting
+
+A reader with no brief took the hall for a sunken temple with a dry chamber for offerings, and the head for a one-room home. Nothing was shown to stop a player.
+
+- **Cured**: the stone sheet was smeared down the sloping edges of laid stones, worst in the shaft's stair. `lay.py` now runs the sheet on down the edge, in every room.
+- **Passed to the outside**: the head's shell, as in item 6.
+
+## Left at 90
+
+- The figures' arms meet the chest in hard corners, and the lower jaw is a plain bar, seen from arm's length.
+- Three figures stand twelve times, which the brief asks for.
+- The doorways off the hall are black without a torch.
+- Wide dark joints between the floor stones of the upper chamber and at the side cell's threshold.
+- The opening over the empty block is burnt out to white in our pictures.

@@ -93,7 +93,9 @@ def lay(M, O, U, V, wide, high, R, holes=(), long=1.25, course=.55, mat=DEEP, to
                 uv = lambda q: mesh.planar(q, mat, N)+off
                 cf, cb = np.clip(col*shade(F), 0, 1), np.clip(col*shade(B)*dark, 0, 1)
                 M.quad(mat, *F, uv(F), cf)
-                uf, ub = uv(F), uv(B)
+                fall = np.array([sink if not any(q) else 0. for q in seam])+push       # the sheet runs on down the edge, not straight through it
+                out = np.sign(S-S.mean(0))*np.maximum(fall, 0)[:, None]
+                uf, ub = uv(F), uv(B+out[:, :1]*U+out[:, 1:]*V)
                 for j in (1, 3) if sides else range(4):       # sides: a course on its own needs a rim only between its stones
                     z = (j+1) % 4
                     M.quad(mat, B[j], B[z], F[z], F[j], [ub[j], ub[z], uf[z], uf[j]], np.array([cb[j], cb[z], cf[z], cf[j]]))
