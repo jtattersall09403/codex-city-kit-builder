@@ -17,7 +17,7 @@ class Stage:
         import bpy
         self.b = bpy; bpy.ops.wm.read_factory_settings(use_empty=True); self.skins = skins; self.cutout = set(cutout); self.hard = set(hard)          # hard: cut-outs of something solid (broken plaster, a crack), lit as the wall is
         self.maps = Path(maps) if maps else None; self.grey = grey
-        s = bpy.context.scene; self.s = s; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 12; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
+        s = bpy.context.scene; self.s = s; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 48; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
         s.view_settings.view_transform = 'AgX'
         try: s.view_settings.look = 'AgX - Medium High Contrast'
         except Exception: pass

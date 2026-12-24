@@ -66,6 +66,13 @@ class Climbers(unittest.TestCase):
     def test_a_door_stays_clear(self):
         P = self.leaf(self.a).mean(1); s0, h0, s1, h1 = self.hole; self.assertLess(((P[:, 0] > s0+.3) & (P[:, 0] < s1-.3) & (P[:, 2] < h1-.35)).sum(), 6)
 
+    def test_a_wall_is_read_as_built(self):
+        w = Mesh(); lean = lambda x, z, d=0.: (x, .09*z-d, z); w.quad('plaster', lean(0, 0), lean(8, 0), lean(8, 4), lean(0, 4)); w.quad('door', lean(3.2, 0, .02), lean(4.2, 0, .02), lean(4.2, 2.1, .02), lean(3.2, 2.1, .02)); w.quad('plaster', lean(0, 3.8, .12), lean(8, 3.8, .12), lean(8, 4, .12), lean(0, 4, .12))
+        P = {k: v[0].reshape(-1, 3, 3) for k, v in w.merged().items()}; T = np.concatenate(list(P.values())); door = np.concatenate([np.full(len(v), k == 'door') for k, v in P.items()])
+        for foot, high in (((3., -.1, 0.), 4.), ((3., .3, 4.), -4.)):
+            f, holes, over = climber.wall(T, foot, (0, -1, 0), 4., high, door); self.assertAlmostEqual(f.at(2, 3)[1], .27, delta=.02); self.assertLess(abs(f.at(0, 0)[0]-1.), .01); self.assertAlmostEqual(over, .12, delta=.03)
+            self.assertEqual(len(holes), 1); self.assertLess(np.abs(np.array(holes[0])-(2.2, 0, 3.2, 2.1)).max(), .25)
+
     def test_the_same_seed_is_the_same_plant(self):
         m = Mesh(); climber.climb(m, self.f, 2.4, LOOK, high=4.3, wide=3.2, holes=[self.hole], seed=4); self.assertTrue(np.array_equal(self.leaf(m), self.leaf(self.a)))
 

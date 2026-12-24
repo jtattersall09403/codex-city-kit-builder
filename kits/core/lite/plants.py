@@ -31,7 +31,7 @@ KINDS = {
     'flowering': dict(least=.65, most=3.4, spread=1.42, pot=True, say='a bush in flower; under 1.6 m a red bromeliad'),
     'palm': dict(least=1., most=2.6, spread=.9, pot=True, say='a young palm or a tall clump of palm leaves'),
     'banana': dict(least=4.2, most=10., spread=.5, pot=False, say='a banana'),
-    'slim': dict(least=3.6, most=11., spread=.42, pot=False, say='a narrow young tree, for where a cypress would stand'),
+    'slim': dict(least=3.6, most=11., spread=.47, pot=False, say='the narrowest garden tree, for where a cypress would stand'),
     'tree': dict(least=3.6, most=13., spread=.65, pot=False, say='a round-headed garden tree with a real trunk'),
     'tallpalm': dict(least=6., most=19., spread=.75, pot=False, say='a full palm'),
 }

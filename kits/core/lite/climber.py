@@ -5,6 +5,7 @@
     climber.climb(m, face, 1.2, look, high=3.4, wide=2.6, holes=[(s0, h0, s1, h1)], seed=4)     # rooted at 1.2 m along the face
     climber.spill(m, face, .5, 3.1, look, drop=1.8, back=.35, seed=5)                           # over the top of the face, from .5 to 3.1 m
 
+    face, holes, over = climber.wall(triangles, foot, out, 3., 4.)                               # both read from the wall as built
 `face` is lite/mesh.Face: metres along, up and out from a wall. Both add to the wall's own model, so a street gains no placed
 thing, and one draw for every plant on it. Rows for what grows from earth: lite/plants.py.
 
@@ -15,6 +16,8 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+
+from .mesh import Face
 
 UP = np.array([0, 0, 1.])
 
@@ -29,7 +32,7 @@ class Look:
     deep: float = 1.                                # how far it stands off the wall: 1 is Skyrim's
     full: float = 1.                                # how thick with leaf
     size: float = 1.                                # a patch's size, with the leaf's (Leaf.size)
-    shade: float = .55                              # vertex colour of the leaf nearest the wall
+    shade: float = .66                              # vertex colour of the leaf nearest the wall
 
 
 def _cell(look, name, part=None):
@@ -73,7 +76,41 @@ def _trail(m, look, P, w, side, col, part, flip=False):
 
 def _clear(holes, s, h, w, t):
     """Whether a patch of w by t about (s, h) keeps off the doors and windows."""
-    return not any(a-w*.38 < s < c+w*.38 and b-t*.38 < h < d+t*.30 for a, b, c, d in holes)
+    return not any(a-w*.46 < s < c+w*.46 and b-t*.38 < h < d+t*.30 for a, b, c, d in holes)
+
+
+def wall(T, foot, out, wide, high, opening=None, step=.22):
+    """The wall as it was built, for a plant to be shaped to: (face, holes, over). T: its triangles (n, 3, 3), with whatever stands
+    on it. foot: a point near the wall's foot, or near its top with `high` below 0. out: the way it looks. The face is `wide` across, about
+    that point, and follows the wall's lean. holes: what a plant goes round, which is every opening (opening: which of T are doors
+    and windows), recess and thing that stands out, as boxes in the face. over: how far the coping stands out at its top."""
+    T = np.asarray(T, float); foot = np.asarray(foot, float); out = np.array([out[0], out[1], 0.])/math.hypot(out[0], out[1]); along = np.array([-out[1], out[0], 0.])
+    if high < 0: foot = foot+[0, 0, high]; high = -high
+    S = np.arange(-wide/2+step/2, wide/2, step); Z = np.arange(.12, high, step); near = (np.abs((T.mean(1)-foot)@along) < wide/2+12) & (np.ptp(T[..., 2], 1)+high > 0) & (T[..., 2].max(1) > foot[2]) & (T[..., 2].min(1) < foot[2]+high); T = T[near]; dark = np.zeros(len(T), bool) if opening is None else np.asarray(opening)[near]
+    A, E, F = T[:, 0], T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; h = np.cross(-out, F); det = (E*h).sum(1); ok = np.abs(det) > 1e-9; D = np.full((len(Z), len(S)), np.nan); O = np.zeros(D.shape, bool)
+    for j, z in enumerate(Z):
+        for i, s in enumerate(S):
+            o = foot+along*s+out*1.5+[0, 0, z]; v = o-A
+            with np.errstate(all='ignore'):
+                u = (v*h).sum(1)/det; q = np.cross(v, E); w = (q@-out)/det; t = (F*q).sum(1)/det
+                hit = ok & (u >= 0) & (w >= 0) & (u+w <= 1) & (t > 0) & (t < 3.5)
+            if hit.any(): k = np.flatnonzero(hit)[np.argmin(t[hit])]; D[j, i] = 1.5-t[k]; O[j, i] = dark[k]
+    good = np.isfinite(D) & ~O; zz = np.broadcast_to(Z[:, None], D.shape)
+    if good.sum() < 6: raise ValueError(f'no wall to climb at {foot.round(2)}')
+    lean, d0 = 0., np.median(D[good])
+    for _ in range(6): e = D-(d0+lean*zz); keep = good & (np.abs(e) < .14); lean, d0 = np.polyfit(zz[keep], D[keep], 1) if keep.sum() > 5 and np.ptp(zz[keep]) > .6 else (0., np.median(D[good]))
+    e = D-(d0+lean*zz); top = Z > high-.45; over = float(np.clip(np.nan_to_num(np.nanmax(np.where(top[:, None] & (e < .5), e, np.nan))) if np.isfinite(e[top]).any() else 0, 0, .5)); bad = ~np.isfinite(D) | O | (np.abs(e) > .20); bad[top] &= ~(e[top] < .5); seen = np.zeros(D.shape, bool); holes = []
+    for j, i in zip(*np.nonzero(bad)):                      # each patch of cells that is no wall becomes one box
+        if seen[j, i]: continue
+        todo, got = [(j, i)], []; seen[j, i] = True
+        while todo:
+            a, b = todo.pop(); got.append((a, b))
+            for c, d in ((a+1, b), (a-1, b), (a, b+1), (a, b-1)):
+                if 0 <= c < len(Z) and 0 <= d < len(S) and bad[c, d] and not seen[c, d]: seen[c, d] = True; todo.append((c, d))
+        if len(got) < 4: continue               # a chip or a peg: leaf grows over it
+        J, I = zip(*got); holes.append((S[min(I)]+wide/2-step/2, Z[min(J)]-step/2, S[max(I)]+wide/2+step/2, Z[max(J)]+step/2))
+    p = lambda s, z: foot+along*s+out*(d0+lean*z)+[0, 0, z]
+    return Face(p(-wide/2, 0), p(wide/2, 0), p(-wide/2, high), p(wide/2, high)), holes, over
 
 
 def climb(m, face, root, look, high=3., wide=2.4, holes=(), seed=1, foot=.0):
@@ -82,31 +119,39 @@ def climb(m, face, root, look, high=3., wide=2.4, holes=(), seed=1, foot=.0):
     ends = np.linspace(-.5, .5, max(3, round(wide/.55)))*wide*.92
     for i, e in enumerate(ends):
         top = high*(1-.42*(abs(e)/max(wide, .1)*2)**2)*r.uniform(.84, 1.); t = np.linspace(0, 1, 9); s = root+e*np.clip((t-.12)/.88, 0, 1)**1.3+.10*np.sin(t*7+i)*t; h = foot+(top-foot)*t
-        for k in range(len(t)):               # a shoot goes round a door or window, never over it
+        way = [(s[0], h[0])]                  # a shoot goes up beside a door or window and turns over its head, never across it
+        for k in range(1, len(t)):
+            q, z = s[k], h[k]
             for A, B, C_, D in holes:
-                if A-.14 < s[k] < C_+.14 and B-.1 < h[k] < D+.14: s[k] = A-.16 if s[k] < (A+C_)/2 and A > .2 else C_+.16
-        jump = np.flatnonzero(np.abs(np.diff(s)) > .42)
-        if len(jump): t, s, h = t[:jump[0]+1], s[:jump[0]+1], h[:jump[0]+1]          # one that would have to leap an opening stops beside it
-        if len(t) < 3: continue
-        s = np.interp(np.linspace(0, 1, 9), np.linspace(0, 1, len(s)), s); h = np.interp(np.linspace(0, 1, 9), np.linspace(0, 1, len(h)), h); t = np.linspace(0, 1, 9)
-        shoots.append((s, h)); _stem(m, look, g(s, h, .035+.02*np.sin(t*5+i)), .034 if i == len(ends)//2 else .022, .006)
-    drift = [(root+r.uniform(-.5, .5)*wide, high*r.uniform(.45, .98), r.uniform(.35, .7)) for _ in range(3+int(wide*1.2))]; bloom = lambda s, h: max(math.exp(-((s-x)**2+(h-y)**2)/q**2) for x, y, q in drift)
+                if min(q, way[-1][0]) < C_+.14 and max(q, way[-1][0]) > A-.14 and B-.1 < z and way[-1][1] < D+.14:
+                    side = A-.16 if way[-1][0] <= (A+C_)/2 and A > .2 else C_+.16
+                    if z < D+.2: q = side
+                    elif abs(q-side) > .1: way += [(side, max(way[-1][1]+.01, D+.18))]
+            way.append((float(q), max(z, way[-1][1]+.01)))
+        way = np.array(way); u = np.r_[0, np.cumsum(np.hypot(*np.diff(way, axis=0).T))]; t = np.linspace(0, 1, 11); s, h = (np.interp(t*u[-1], u, way[:, c]) for c in (0, 1))
+        shoots.append((s, h))
+    drift = [(root+r.uniform(-.5, .5)*wide, high*r.uniform(.45, 1.), r.uniform(.4, .8)) for _ in range(3+int(wide*1.4))]; bloom = lambda s, h: max(math.exp(-((s-x)**2+(h-y)**2)/q**2) for x, y, q in drift)
     seat = []; k = look.size
+    leafed = []
     for s, h in shoots:
-        for t in np.linspace(.24, 1., max(3, int(h[-1]/.30/k))): seat.append((np.interp(t, np.linspace(0, 1, 9), s)+r.normal(0, .09), np.interp(t, np.linspace(0, 1, 9), h)+r.normal(0, .07), t))
-    for i, (s, h, t) in enumerate(seat):
+        leafed.append([])
+        for t in np.linspace(.24, 1., max(3, int(h[-1]/.30/k))): seat.append((np.interp(t, np.linspace(0, 1, 11), s)+r.normal(0, .09), np.interp(t, np.linspace(0, 1, 11), h)+r.normal(0, .07), t, len(leafed)-1))
+    for s, h, t, own in seat:
         w, tall = r.uniform(.46, .66)*k, r.uniform(.72, 1.0)*k; h = min(h-tall*.18, high-tall*.25)
         if not _clear(holes, s, h, w, tall) or not .1 < s < face.L-.1 or r.random() > .30+1.3*t: continue          # bare stems at the foot
+        leafed[own].append(t)
         for lay in range(3):              # against the wall, over it, and the few that stand clear of both
             if r.random() > (1., .72, .30)[lay]*look.full: continue
             d = (.045, .115, .20)[lay]*look.deep*r.uniform(.8, 1.25); tip = math.radians((8, 20, 46)[lay]*r.uniform(.6, 1.5)); q = (1., .82, .62)[lay]
-            A, U_, N = _lean(a, UP, n, tip, r.normal(0, .28), r.normal(0, (.10, .22, .50)[lay])); c = g(s+r.normal(0, .10)*lay, h+r.normal(0, .08)*lay+.02, d+tall*q*.5*math.sin(tip)*.6)
+            A, U_, N = _lean(a, UP, n, tip, r.normal(0, .28), r.normal(0, (.12, .42, .85)[lay])); c = g(s+r.normal(0, .10)*lay, h+r.normal(0, .08)*lay+.02, d+tall*q*.5*math.sin(tip)*.6)
             _patch(m, look, _cell(look, ('mat', 'mat2')[int(r.integers(2))] if 'mat2' in look.cells else 'mat'), c, A, U_, N, w*q, tall*q, .09*w+.04*lay, look.shade+(1-look.shade)*(.10, .60, 1.)[lay]*r.uniform(.8, 1.1), r.random() < .5, wall=wall)
         if look.flower and r.random() < look.flower*2.2*bloom(s, h):
             for _ in range(1+int(look.flower*2)): _posy(m, look, g(s+r.normal(0, .19), h+r.normal(.05, .22), look.deep*r.uniform(.15, .31)), a, n, r.uniform(.22, .34), r)
-    for s, h in shoots[::1]:              # free shoots at its head and sides
-        for t in (1., .8, .6):
-            if r.random() < (.8 if t == 1. else .35): _hang(m, look, g, np.interp(t, np.linspace(0, 1, 9), s)+r.normal(0, .15), np.interp(t, np.linspace(0, 1, 9), h)+.02, r.uniform(.45, 1.1), a, r, .18*look.deep, holes)
+    for i, (s, h) in enumerate(shoots):
+        if len(leafed[i]) < 4: continue          # a shoot that found no room for leaf is not there at all
+        t = np.linspace(0, min(1, max(leafed[i])-.03), 11); x, y = (np.interp(t, np.linspace(0, 1, 11), q) for q in (s, h)); _stem(m, look, g(x, y, .035+.02*np.sin(t*5+i)), .034 if i == len(shoots)//2 else .022, .006)
+        for t in (1., .8, .6):              # and lets go here and there at its head and sides
+            if r.random() < (.8 if t == 1. else .35): _hang(m, look, g, np.interp(t, np.linspace(0, 1, 11), s)+r.normal(0, .15), np.interp(t, np.linspace(0, 1, 11), h)+.02, r.uniform(.45, 1.1), a, r, .18*look.deep, holes)
     return m
 
 
@@ -114,7 +159,7 @@ def _posy(m, look, c, a, n, w, r):
     """A head of flower: three small dished patches turned about one middle, so it is round from the street and from along the wall."""
     turn = r.uniform(-.5, .5)
     for q in range(3):
-        A, U_, N = _lean(a, UP, n, math.radians((-34, 4, 40)[q]+r.normal(0, 7)), r.normal(0, .6), turn+(-.75, .1, .8)[q]+r.normal(0, .15)); _patch(m, look, _cell(look, 'posy', int(r.integers(2))), c+N*w*.10, A, U_, N, w*r.uniform(.8, 1.05), w*r.uniform(.8, 1.05), w*.13, r.uniform(.80, 1.08), r.random() < .5)
+        A, U_, N = _lean(a, UP, n, math.radians((-34, 4, 40)[q]+r.normal(0, 7)), r.normal(0, .6), turn+(-1., .1, 1.05)[q]+r.normal(0, .15)); _patch(m, look, _cell(look, 'posy', int(r.integers(2))), c+N*w*.10, A, U_, N, w*r.uniform(.8, 1.05), w*r.uniform(.8, 1.05), w*.13, r.uniform(.80, 1.08), r.random() < .5)
 
 
 def _hang(m, look, g, s, h, L, a, r, d, holes=(), n=4):
