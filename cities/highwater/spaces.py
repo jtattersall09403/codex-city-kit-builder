@@ -31,7 +31,7 @@ check = importlib.import_module("furnish.check")      # the shared one: by name,
 D = HERE/"draft"
 I3 = np.eye(3)
 H = math.pi/2
-ZEE, NUR, DEE, SINKS, ALL, PLAYER = "Zee-nassa", "Nur-daro", "Dee-kai", "Sinks-Slowly", "the wardens", "the player"
+ZEE, NUR, DEE, SINKS, CUTTER, ALL, PLAYER = "Zee-nassa", "Nur-daro", "Dee-kai", "Sinks-Slowly", "Wades-in-Late", "the wardens", "the player"
 
 
 def boxed(m, at=(0, 0, 0), a=0.):
@@ -143,7 +143,7 @@ def in_flower():
     S.spot("sill", "floor", 0., -1.45, 0., (2.0, 1.02, .1))
     S.spot("lamp", "over", 0., .25, 0., (.6, .6, 1.), z=2.45)
     things = [pallet("bed-1", ZEE, "she sleeps nearest the way in, and wakes first", "mat-1"), pallet("bed-2", NUR, "in the middle, by right of age", "mat-2"), pallet("bed-3", DEE, "the coolest side", "mat-3"),
-              box("chest", "saxhleel log chest", "household", 0, "nets' cord, dry clothes, and a bowl nobody uses", ALL, fills="back"),
+              pallet("cutter-bed", CUTTER, "his mat, on the leaf, three nights now", "cutter-mat"), it("cutter-sack", "tied sack", "store", "all he brought down with him", CUTTER, fills="cutter-bundle"), box("chest", "saxhleel log chest", "household", 0, "nets' cord, dry clothes, and a bowl nobody uses", ALL, fills="back"),
               goods("supper", "heart", "kitchen", "three bowls and a dish of smoked fish on the flower's own heart, which is their table", ALL, "some"),
               it("water", "wide jar", "store", "rain, off the leaves", ALL, fills="jars"), it("bag", "lidded basket", "store", "hooks, floats and line", NUR, fills="bags"),
               it("oil", "murk jar", "store", "oil for the lamp, and for a dry skin", ALL, fills="oils"), it("hooks", "wide basket", "store", "what is still to be mended", DEE, fills="hooks"), it("rug", "rush rug", "dressing", "for wet feet: they do not all come up dry", ALL, fills="sill")]
@@ -225,7 +225,7 @@ def net_leaf():
     S = Space(x, y, a, z, (2.9, 2.0), 3.)
     S.spot("net", "station", 0, 0, 0., (4.2, 1.2, 2.1), built=True)
     things = [it("basket", "net basket", "store", "floats and sinkers, taken off to dry", NUR, at="net", side="front", gap=.25), it("stool", "stool", "seat", "he mends it here, over the frogs", NUR, at="basket", side="right", gap=.45, faces="same"), it("cord", "rope coil", "store", "cord for the mending", NUR, at="basket", side="left", gap=.12), it("bag", "lidded basket", "store", "needles of bone, and his dinner", NUR, at="cord", side="left", gap=.1),
-              it("wet", "wide jar", "store", "it stands full: rain", NUR, at="net", side="right", gap=.3), it("sack", "tied sack", "store", "net bark, for the dye", NUR, at="wet", side="front", gap=.1)]
+              it("wet", "wide jar", "store", "it stands full: rain", NUR, at="net", side="right", gap=.3), it("sack", "tied sack", "store", "net bark, for the dye", NUR, at="wet", side="front", gap=.1), it("floats", "deep basket", "store", "corks and gourds that still want a cord", NUR, at="wet", side="back", gap=.12)]
     n = dict(id="net", base="ccBGSSSE001-Fish.esm:000D6A", kind="static", at=[x, y, round(z+1.985-1.76, 3)], turn=round(a, 4), scale=1., why="the net, slung on the bar to dry")
     return S.record("The net's leaf", NUR, "a net drying over a leaf, beside the frogs' pond", things, (0, -3.0), (0, -4.0), held=[n], people=[dict(who=NUR, at="stool", side="front", does="mends the net, some mornings")])
 
@@ -309,20 +309,22 @@ def cavern():
     bz = lambda x, y: round(float(cave.bed(x, y)), 3)
     R = [res("berth", "berth", h(2.28, -1.44), 0., (2.05, .92, 1.)), res("stove", "hearth", h(2.93, .55), H, (1.3, .8, 1.)), res("board", "table", h(1.02, 1.44), math.pi, (.95, .9, .9)), res("chest", "chest", h(-.75, -1.12), -H, (1.22, .64, .8)),
          res("under-shelf", "store", h(-.40, 1.60), math.pi, (.55, .52, .8)), res("mending", "seat", h(.33, -1.58), 0., (1.52, .60, 1.)), res("stores", "store", h(2.12, 1.62), math.pi, (.96, .56, 1.65)), res("wood", "store", h(3.05, 1.56), H, (.66, .40, .5)), res("shelf", "top", h(-.27, 1.82, 1.875), math.pi, (1.35, .24, .5), True), res("aisle", "floor", h(1.0, -.25), 0., (2.0, 1.02, .1)),
-         res("rail", "station", h(-3.75, -1.7), -H, (2.2, .3, 1.), True), res("porch-n", "store", h(-1.72, 2.36), H, (.8, .9, 1.1)), res("porch-s", "store", h(-1.55, -2.4), H, (.5, .5, .7)), res("porch-c", "store", h(-2.5, -2.42), 0., (.5, .5, .3))]
+         res("rail", "station", h(-3.75, -1.7), -H, (2.2, .3, 1.), True), res("porch-n", "store", h(-1.72, 2.36), H, (.8, .9, 1.1)), res("porch-s", "store", h(-1.55, -2.4), H, (.5, .5, .7)), res("porch-c", "store", h(-2.5, -2.42), 0., (.5, .5, .3)),
+         res("cutter-mat", "berth", (4.55, 11.55, .05), .9, (2.05, .92, 1.)), res("cutter-bundle", "store", (3.35, 10.75, .05), .9, (.6, .55, .7))]
+    ok = lambda q: [round(float(v), 3) for v in q]
     spots = [dict(id="basket", kind="thing", at=[*cave.BASKET[:2], round(cave.BASKET[2]-.70, 3)], turn=0., **{"for": "the daughter's basket on its line, over the beach: the held hung basket, its rim a metre and a half over the stone"}),
              dict(id="strongbox", kind="container", at=[6.2, -1.6, bz(6.2, -1.6)], turn=.7, **{"for": "on the lake's bottom, 4 m down, behind the anchor"}),
              dict(id="fish.a", kind="beast", at=[2.5, -6.0, -2.2], turn=1.2, **{"for": "a small fish of prey, over the cradle"}), dict(id="fish.b", kind="beast", at=[9.5, 1.0, -2.4], turn=-2.0, **{"for": "a small fish of prey, by the strongbox"}),
              dict(id="porch.sinks-slowly", kind="work", at=[round(v, 3) for v in h(-3.05, -1.6)], turn=round(H, 4), **{"for": "Sinks-Slowly at her rail, looking to the beach"}), dict(id="bed.sinks-slowly", kind="bed", at=[round(v, 3) for v in h(2.28, -1.44)], turn=0., **{"for": "her bed"})]
-    m_, a_ = cave.by_stalk(cave.HANK[0], .06, cave.HANK[1]), math.radians(cave.HANK[0])
-    spots += [dict(id="moss.below", kind="thing", at=[round(v, 3) for v in m_], turn=round(a_-H, 4), **{"for": "the hank of living moss: the held grey moss, hung by its top from the stalk behind the house, in the bare place of the collar. Offered to main quest 2 in place of the one on leaf 9"}),
-              dict(id="moss.below.stand", kind="stand", at=[3.1, 12.75, .05], turn=round(math.atan2(m_[1]-12.75, m_[0]-3.1)-H, 4), **{"for": "where one stands to pick it: on a leaf that bears, the stalk between him and the house"}),
-              dict(id="moss.below.water", kind="stand", at=[7.4, 14.6, 0.], turn=round(2.6-H, 4), **{"for": "the hidden way round: out in the black water north-east, the house's back wall and its stalk before him"})]
+    c_, b_, ft = cave.by_stalk(*cave.CUTTER, .05), cave.by_stalk(*cave.BASKET2, .05), throat.FOOT
+    spots += [dict(id="npc.mn02.moss-cutter", kind="person", at=ok((*c_[:2], .05)), turn=round(math.radians(cave.CUTTER[0])-H, 4), **{"for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"}),
+              dict(id="thing.mn02.moss-basket", kind="container", at=ok((*b_[:2], .05)), turn=round(math.radians(cave.BASKET2[0])-H, 4), **{"for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"}),
+              dict(id="marker.mn02.cave-beach", kind="area", at=ok(ft), turn=0., wide=[1.6, 5.0, 3.0], **{"for": "main quest 2: across the whole way at the throat's foot, x by y by up"})]
     held = [dict(id="basket", base="ware:HungBasket", at=[*cave.BASKET[:2], round(cave.BASKET[2]-.722+.02, 3)], turn=0., scale=1., why="hung on the line that comes down out of the dark"),
             dict(id="window-lantern", base="King of the Murkmire.esp:0CC2AD", at=[round(v, 3) for v in h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.03)], turn=1.2, scale=1., why="the lamp in the window, hung inside from the wall's top pole"),
             dict(id="anchor", base="ArgoniaOwn.esp:00C000", at=[7.6, -2.2, round(bz(7.6, -2.2)+.40, 3)], turn=2.2, lean=1.35, scale=.7, why="an anchor on its side in the silt; bounds 2.4 by 1.8 by 2.7 m at full size: seat it on the bottom"),
+            dict(id="moss-basket", base="ware:DeepBasket", at=ok((*b_[:2], .05)), turn=round(math.radians(cave.BASKET2[0])-H, 4), scale=1., why="the moss-cutter's basket, open, the cut moss in it"),
             dict(id="strongbox", base="Skyrim.esm:09424C", at=[6.2, -1.6, bz(6.2, -1.6)], turn=.7, scale=1., why="the find below")]
-    ok = lambda q: [round(float(v), 3) for v in q]
     fires_ = [dict(id="window", kind="lantern", at=ok(h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.30)), light=True, shadow=True, fixture="held: the hanging lantern"),
               dict(id="stove", kind="shut", at=ok(h(2.93, .55, .35)), width=.4, light=True, light_at=ok(h(2.30, .55, .7)), fixture="held: the wood burner")]
     glow = [dict(kind="glow", id=q["id"], at=ok(q["at"]), radius=q["radius"], strength=q["strength"], colour=list(q["colour"]), shadow=False, fixture=q["fixture"]) for q in below.LIGHTS if q["id"].startswith(("stalk", "weed")) or q["id"] == "day"]
@@ -332,7 +334,7 @@ def cavern():
     spots += [dict(id=q["id"], kind="effect", at=ok((*q["at"][:2], q["at"][2]-1.1)), turn=0., wide=1.6, down=0., **{"for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"}) for q in below.LIGHTS if q["id"].startswith("weed")]
     dq = [*ok(top), round(face, 4)]
     room = dict(
-        shell="Cavern", slot="highwater/cavern", title="Under Highwater", turn=0, about="Where the lake went. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
+        shell="Cavern", slot="highwater/cavern", title="Under Highwater", turn=0, about="The water under the hollow. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
         turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", water=0., water_says="one level water at z 0, dark and quite calm, clear enough to see the bottom near the beach and round the weed, 4 m deep; the beach stands .5 over it",
         ambient={k: list(v) for k, v in below.AMBIENT.items()}, fog=dict(says="a thin pale steam, more of it far off: the back wall is a shade paler than the near rock", near=8., far=70., most=.45, colour=[.35, .45, .47]), built={"for": "nobody", "by": "water", "holder": SINKS, "sleeps": 1},
         gives=dict(who=SINKS, before="the hole in the bank", use="home on the water", open="always", lock="none", gives=[dict(kind="knowledge", what="Sinks-Slowly at her rail", new=False, at=["rail"]), dict(kind="treasure", what="the strongbox on the bottom", new=False, at=["strongbox"])], why="docs/briefs/highwater.md, where the lake went", made=""),
@@ -342,12 +344,12 @@ def cavern():
         zones=[dict(zone="B", lo=[-31.5, -6., 0.], hi=[-26.5, 5., 4.], floor=40., headroom=4.), dict(zone="H", lo=ok(h(afloat.X0, -afloat.Y)), hi=ok(h(afloat.X1, afloat.Y, 2.3)), floor=17.5, headroom=2.3),
                dict(zone="P", lo=ok(h(-3.85, -2.75)), hi=ok(h(-1.25, 2.85, 2.4)), floor=14., headroom=2.4)],
         checks={"beach": [-28.5, 1., .5], "porch": ok(h(-2.6, 1.4)), "room": ok(h(1.0, .3))},
-        routes=dict(leaves=[[-27.5, 2., .4], *[[q[0], q[1], .05] for q in cave.PADS if q[3] == "bears"], ok(h(-3.4, 1.4)), ok(h(-1.9, .5)), ok(h(.2, .4))], swim=[[-24.5, 0., 0.], [-6.2, 3.2, 0.]]),
+        routes=dict(leaves=[[-27.5, 2., .4], *[[q[0], q[1], .05] for q in cave.PADS[:7]], ok(h(-3.4, 1.4)), ok(h(-1.9, .5)), ok(h(.2, .4))], swim=[[-24.5, 0., 0.], [-6.2, 3.2, 0.]], broad=[ok(h(-3.4, 1.4)), ok(h(-2.95, 2.6)), *[[q[0], q[1], .05] for q in cave.PADS if q in cave.PADS[-2:]], ok((*b_[:2], .05))]),
         views={k: [list(v[0]), list(v[1]), v[2]] for k, v in below.VIEWS.items() if k != "plan"}, uses=[dict(use="sleep", at=ok(h(2.2, -.8)), size=[2., 1.]), dict(use="cook", at=ok(h(2.1, .55)), size=[1., 1.]), dict(use="fish", at=ok(h(-3.05, -1.6)), size=[1., 2.])],
-        serves=[], reserves=R, spots=spots, held=held, walls=[], windows=[], plants=[], fires=fires_, lights=glow, mostLightsAtOneSpot=3, people=[dict(who=SINKS, spot="porch.sinks-slowly", does="fishes at her rail")], faults=[])
+        serves=[], reserves=R, spots=spots, held=held, walls=[], windows=[], plants=[], fires=fires_, lights=glow, mostLightsAtOneSpot=3, people=[dict(who=SINKS, spot="porch.sinks-slowly", does="fishes at her rail"), dict(who=CUTTER, spot="npc.mn02.moss-cutter", does="sits and looks out over the water")], faults=[])
     room["refs"] = [ref(k, at, a, door if k == "CaveDark" else None, "DOOR" if k == "CaveDark" else "STAT") for k, at, a in refs]
     room["cost"] = dict(triangles=sum(P[k].count for k, *_ in refs), draws=sum(len(P[k].merged()) for k, *_ in refs), placed=len(refs), models=len({k for k, *_ in refs}), solids=len(S))
-    things = [pallet("bed", SINKS, "her feet to the stove", "berth"), it("stove", "wood burner", "station", "it dries the bed as much as it cooks", SINKS, fills="stove"), box("chest", "saxhleel log chest", "household", 0, "folded shirts, all of them mended by somebody else", SINKS, fills="chest"),
+    things = [pallet("bed", SINKS, "her feet to the stove", "berth"), it("stove", "wood burner", "station", "it dries the bed as much as it cooks", SINKS, fills="stove"), pallet("cutter-bed", CUTTER, "his mat, on the leaf, three nights now", "cutter-mat"), it("cutter-sack", "tied sack", "store", "all he brought down with him", CUTTER, fills="cutter-bundle"), box("chest", "saxhleel log chest", "household", 0, "folded shirts, all of them mended by somebody else", SINKS, fills="chest"),
               it("table", "small table", "table", "one bowl's worth of table", SINKS, fills="board"), goods("table-top", "table", "kitchen", "a bowl, a cup and half a loaf from above", SINKS, "some"), it("stool", "stool", "seat", "hers", SINKS, at="table", side="front", gap=.06),
               it("jar", "wide jar", "store", "lamp oil, let down in the basket", SINKS, fills="under-shelf"), it("wood", "short firewood", "store", "drift, dried by the stove", SINKS, fills="wood"), goods("shelf-top", "shelf", "household", "a cup, a doll, a shell and a wooden toy", SINKS, "some"),
               it("rug", "rush rug", "dressing", "the third one: the damp takes them", SINKS, fills="aisle"), it("catch", "fish basket", "store", "small pale fish", SINKS, fills="porch-n"), it("coil", "rope coil", "store", "the spare mooring line", SINKS, fills="porch-c"),

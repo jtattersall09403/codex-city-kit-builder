@@ -3,7 +3,7 @@
  "slot": "highwater/cavern",
  "title": "Under Highwater",
  "turn": 0,
- "about": "Where the lake went. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
+ "about": "The water under the hollow. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "water": 0.0,
  "water_says": "one level water at z 0, dark and quite calm, clear enough to see the bottom near the beach and round the weed, 4 m deep; the beach stands .5 over it",
@@ -227,21 +227,6 @@
     0.05
    ],
    [
-    3.2,
-    7.9,
-    0.05
-   ],
-   [
-    4.6,
-    10.5,
-    0.05
-   ],
-   [
-    3.2,
-    13.3,
-    0.05
-   ],
-   [
     -4.4,
     5.0,
     0.44
@@ -267,6 +252,33 @@
     -6.2,
     3.2,
     0.0
+   ]
+  ],
+  "broad": [
+   [
+    -4.4,
+    5.0,
+    0.44
+   ],
+   [
+    -3.95,
+    6.2,
+    0.44
+   ],
+   [
+    -3.3,
+    8.6,
+    0.05
+   ],
+   [
+    2.2,
+    12.9,
+    0.05
+   ],
+   [
+    1.225,
+    10.452,
+    0.05
    ]
   ]
  },
@@ -390,27 +402,27 @@
   ],
   "moss": [
    [
-    5.2,
-    15.6,
+    -1.0,
+    9.6,
     1.75
    ],
    [
-    1.6,
-    10.2,
-    1.45
+    2.4,
+    12.2,
+    1.9
    ],
-   22
+   20
   ],
   "behind": [
    [
-    9.5,
-    14.5,
-    1.0
+    8.6,
+    17.0,
+    1.9
    ],
    [
-    0.0,
-    7.0,
-    1.6
+    0.6,
+    9.5,
+    1.2
    ],
    24
   ],
@@ -691,6 +703,38 @@
     0.3
    ],
    "built": false
+  },
+  {
+   "id": "cutter-mat",
+   "role": "berth",
+   "position": [
+    4.55,
+    11.55,
+    0.05,
+    0.9
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "cutter-bundle",
+   "role": "store",
+   "position": [
+    3.35,
+    10.75,
+    0.05,
+    0.9
+   ],
+   "extent": [
+    0.6,
+    0.55,
+    0.7
+   ],
+   "built": false
   }
  ],
  "spots": [
@@ -761,37 +805,42 @@
    "for": "her bed"
   },
   {
-   "id": "moss.below",
-   "kind": "thing",
+   "id": "npc.mn02.moss-cutter",
+   "kind": "person",
    "at": [
-    1.725,
-    12.197,
-    1.72
-   ],
-   "turn": -0.4887,
-   "for": "the hank of living moss: the held grey moss, hung by its top from the stalk behind the house, in the bare place of the collar. Offered to main quest 2 in place of the one on leaf 9"
-  },
-  {
-   "id": "moss.below.stand",
-   "kind": "stand",
-   "at": [
-    3.1,
-    12.75,
+    3.475,
+    13.133,
     0.05
    ],
-   "turn": -4.3296,
-   "for": "where one stands to pick it: on a leaf that bears, the stalk between him and the house"
+   "turn": -0.6981,
+   "for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"
   },
   {
-   "id": "moss.below.water",
-   "kind": "stand",
+   "id": "thing.mn02.moss-basket",
+   "kind": "container",
    "at": [
-    7.4,
-    14.6,
-    0.0
+    1.225,
+    10.452,
+    0.05
    ],
-   "turn": 1.0292,
-   "for": "the hidden way round: out in the black water north-east, the house's back wall and its stalk before him"
+   "turn": 2.4435,
+   "for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
+  },
+  {
+   "id": "marker.mn02.cave-beach",
+   "kind": "area",
+   "at": [
+    -31.0,
+    0.0,
+    0.55
+   ],
+   "turn": 0.0,
+   "wide": [
+    1.6,
+    5.0,
+    3.0
+   ],
+   "for": "main quest 2: across the whole way at the throat's foot, x by y by up"
   },
   {
    "id": "day.4",
@@ -823,8 +872,8 @@
    "id": "day.2",
    "kind": "effect",
    "at": [
-    1.847,
-    11.719,
+    2.097,
+    13.3,
     11.6
    ],
    "turn": 0.0,
@@ -1065,6 +1114,18 @@
    "lean": 1.35,
    "scale": 0.7,
    "why": "an anchor on its side in the silt; bounds 2.4 by 1.8 by 2.7 m at full size: seat it on the bottom"
+  },
+  {
+   "id": "moss-basket",
+   "base": "ware:DeepBasket",
+   "at": [
+    1.225,
+    10.452,
+    0.05
+   ],
+   "turn": 2.4435,
+   "scale": 1.0,
+   "why": "the moss-cutter's basket, open, the cut moss in it"
   },
   {
    "id": "strongbox",
@@ -1316,8 +1377,8 @@
    "kind": "glow",
    "id": "stalk-2",
    "at": [
-    1.3,
-    11.17,
+    1.49,
+    12.76,
     9.6
    ],
    "radius": 11.0,
@@ -1463,6 +1524,11 @@
    "who": "Sinks-Slowly",
    "spot": "porch.sinks-slowly",
    "does": "fishes at her rail"
+  },
+  {
+   "who": "Wades-in-Late",
+   "spot": "npc.mn02.moss-cutter",
+   "does": "sits and looks out over the water"
   }
  ],
  "faults": [],
@@ -1608,6 +1674,20 @@
    "section": "highwater/Cavern"
   },
   {
+   "id": "highwater/825aa3e6a226d020",
+   "mesh": "ARGHigCaveBoards",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
    "id": "highwater/c56a454a37adb135",
    "mesh": "ARGHigFloatHouse",
    "type": "STAT",
@@ -1651,10 +1731,10 @@
   }
  ],
  "cost": {
-  "triangles": 128799,
-  "draws": 24,
-  "placed": 13,
-  "models": 13,
-  "solids": 3859
+  "triangles": 128885,
+  "draws": 27,
+  "placed": 14,
+  "models": 14,
+  "solids": 3887
  }
 }

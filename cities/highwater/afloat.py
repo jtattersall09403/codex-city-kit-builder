@@ -1,4 +1,4 @@
-"""The house that went down with the lake: one room of reed and round poles on a raft of logs, under one great dead leaf laid over its ridge.
+"""The house afloat under the hollow: one room of reed and round poles on a raft of logs, under one great dead leaf laid over its ridge.
 
 Its own metres: x east, y north, 0 at the water. The porch looks west, to the beach. RAFT is its place in the cavern.
 """

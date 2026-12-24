@@ -107,6 +107,9 @@ More choices, with reasons:
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 
 - **Asked:** the moss should take a real exploration to find, with a fighting, a speech and a sneaking way; to be settled with the lead (asked on the pull request, comment 8046127304).
-- **Chosen here, until the lead answers:** the living moss hangs on the stalk behind the floating house (`moss.below`), three more leaves that bear lead round to it (`moss.below.stand`), and the water north-east is the hidden way (`moss.below.water`). Reason: it is the deepest point of the place, the moss is said to keep the lake's warmth, and the lake is there. The curtain on leaf 9 stays for the outline and has gone dry.
-- **Kept:** every `thing.mn02.*` and `npc.mn02.*` spot, unchanged, until the lead names the new ones. No beast is put in the cavern: the brief keeps what attacks 100 m from where people live.
+- **Answered by the lead (comment 8046329400):** the place is taken; the one who has the moss is a moss-cutter on the leaf behind the house, his basket behind the stalk; Sinks-Slowly stays friendly.
+- **Built to it:** one flat leaf 8 m across that has grown about the stalk; boards over every joint from the beach to the porch and on to it; young tufts over head height on every stalk, cut stubs under them on this one; the day's shaft beside this stalk moved to its far side, so that the basket stands dim. The curtain on leaf 9 is dead, its gap closed.
+- **Measured:** the whole way is dry (lowest step 0.05 m over the water); he sits 3.5 m from the basket; from a seated eye none of it is seen, from a standing eye 13 of 15 points are hidden.
+- **Spots:** `npc.mn02.moss-cutter`, `thing.mn02.moss-basket`, `marker.mn02.cave-beach`, `marker.mn02.curtain` added; `thing.mn02.sithis-beard` gone; the beasts and `bow.leaf8` unchanged.
+- **The hollow floods every season and the flood is down now** (lead's correction to the brief): no text of the kit says any more that a lake left in one night.
 - **The cavern's own bound** goes from 125,000 to 135,000 triangles: draws bind, not triangles (lead, 8044332437).

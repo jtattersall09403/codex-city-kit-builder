@@ -174,7 +174,7 @@ def pieces():
     out = {}
     for k, m in models.pieces().items():
         lo, hi = m.bounds()
-        if max(hi-lo) < OVER or k.startswith(BELOW):
+        if (max(hi-lo) < OVER and not k.startswith("Stalk")) or k.startswith(BELOW):
             continue
         if k.startswith("Leaf"):
             out[k] = leaf.carry(one_leaf(int(k[4:])), I3, -np.array(plan.origin(k)))

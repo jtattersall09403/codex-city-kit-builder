@@ -6,7 +6,7 @@ import numpy as np
 from stock import MOSS, mesh, rand, unit
 
 U = np.array([0, 0, 1.])
-DRY = (1.06, .90, .68)                # dead since the lake went: straw in it. The living moss hangs below (cave.beard)
+DRY = (1.06, .90, .68)                # dead since this stalk broke: straw in it, nothing to pick. The living moss is below (cave.beard)
 
 
 def card(M, path, across, wide, cell, out, tone, tint=(1., 1., 1.)):
@@ -25,8 +25,8 @@ def card(M, path, across, wide, cell, out, tone, tint=(1., 1., 1.)):
         M.quad(MOSS, *q, [(u0, a), (u0+.242, a), (u0+.242, b), (u0, b)], np.clip(c, 0, 1), [n[0], n[0], n[1], n[1]])
 
 
-def curtain(L, on, turn, low, half=62., leave=(-9., 3.4)):
-    """L: the leaf; on: its own metres to the place's; low: which side is low. leave: degrees from there, half a width: the bare place where the picked hank hangs."""
+def curtain(L, on, turn, low, half=62., leave=(-9., 0.)):
+    """L: the leaf; on: its own metres to the place's; low: which side is low. leave: degrees from there, half a width: a bare place, if there is one."""
     M, R = mesh.Mesh(), rand("highwater moss")
     # three falls of it, and over them, where it has rooted, short thick tufts: the mat it all grows from
     for ring, (inn, puff, n) in enumerate(((.10, .03, 46), (.26, .10, 40), (.42, .19, 34), (.30, .15, 58), (.52, .27, 50))):

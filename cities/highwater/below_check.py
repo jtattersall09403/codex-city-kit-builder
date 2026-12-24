@@ -26,8 +26,8 @@ def main():
     W = W[W[:, 2] > -.35]
     x, y, z = afloat.RAFT
     faults = []
-    goals = [("the throat's foot", throat.FOOT), ("the beach", (-27.6, -2., 0))]+[(f"young leaf {i+1}", q[:2]) for i, q in enumerate(cave.PADS) if q[3] == "bears"]
-    goals += [("the porch", (x-2.6, y+1.6)), ("the rail", (x-3.4, y-1.4)), ("the house's room", (x+1., y)), ("the bed's side", (x+2., y+.3))]
+    goals = [("the throat's foot", throat.FOOT), ("the beach", (-27.6, -2., 0))]+[(f"young leaf {i+1}", q[:2]) for i, q in enumerate(cave.PADS) if q[3] in ("bears", "broad")]
+    goals += [("the moss-cutter", cave.by_stalk(*cave.CUTTER, .05)[:2]), ("his basket", cave.by_stalk(*cave.BASKET2, .05)[:2]), ("the porch", (x-2.6, y+1.6)), ("the rail", (x-3.4, y-1.4)), ("the house's room", (x+1., y)), ("the bed's side", (x+2., y+.3))]
     for n, g in goals:
         d = np.hypot(W[:, 0]-g[0], W[:, 1]-g[1])
         k = int(d.argmin())

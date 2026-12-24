@@ -2,6 +2,8 @@
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth"}, "user": "Sinks-Slowly", "must": true, "why": "her feet to the stove", "pose": [1.28, 2.16, 0.44, 4.7124], "form": "ware:ReedPallet"},
   {"id": "stove", "piece": "wood burner", "role": "station", "put": {"fills": "stove"}, "user": "Sinks-Slowly", "why": "it dries the bed as much as it cooks", "pose": [1.93, 4.15, 0.44, 4.7124], "form": "King of the Murkmire.esp:1AD5CF"},
+  {"id": "cutter-bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "cutter-mat"}, "user": "Wades-in-Late", "must": true, "why": "his mat, on the leaf, three nights now", "pose": [4.55, 11.55, 0.05, 5.6124], "form": "ware:ReedPallet"},
+  {"id": "cutter-sack", "piece": "tied sack", "role": "store", "put": {"fills": "cutter-bundle"}, "user": "Wades-in-Late", "why": "all he brought down with him", "pose": [3.35, 10.75, 0.05, 4.0416], "form": "ware:TiedSack"},
   {"id": "chest", "piece": "saxhleel log chest", "role": "container", "put": {"fills": "chest"}, "owner": "Sinks-Slowly", "contents": "household", "lock": 0, "why": "folded shirts, all of them mended by somebody else", "pose": [-1.75, 2.48, 0.44, 1.5708], "form": "King of the Murkmire.esp:030A3B"},
   {"id": "table", "piece": "small table", "role": "table", "put": {"fills": "board"}, "user": "Sinks-Slowly", "why": "one bowl's worth of table", "pose": [0.02, 5.04, 0.44, 0.0], "form": "King of the Murkmire.esp:08EAC6"},
   {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "Sinks-Slowly", "amount": "some", "why": "a bowl, a cup and half a loaf from above"},

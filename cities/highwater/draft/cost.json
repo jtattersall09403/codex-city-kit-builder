@@ -39,6 +39,19 @@
 ],
 "radius": 298.4
 },
+"ARGHigCaveBoards": {
+"triangles": 1024,
+"sheets": [
+"Tsonac\\TsoIn_timber",
+"Tsonac\\YsaFibre"
+],
+"middle": [
+-878.5,
+459.7,
+22.0
+],
+"radius": 916.2
+},
 "ARGHigCaveDark": {
 "triangles": 2,
 "sheets": [
@@ -76,19 +89,20 @@
 "radius": 336.0
 },
 "ARGHigCaveMoss": {
-"triangles": 438,
+"triangles": 962,
 "sheets": [
+"Highwater\\HigHorn",
 "Highwater\\HigMoss"
 ],
 "middle": [
-96.1,
-824.6,
-115.0
+207.7,
+-27.8,
+180.1
 ],
-"radius": 127.6
+"radius": 2114.5
 },
 "ARGHigCavePads": {
-"triangles": 36460,
+"triangles": 35382,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -96,14 +110,14 @@
 ],
 "middle": [
 -92.0,
-209.5,
--0.6
+284.3,
+-5.3
 ],
-"radius": 1941.1,
+"radius": 1974.2,
 "big": true
 },
 "ARGHigCaveStalks": {
-"triangles": 11576,
+"triangles": 11192,
 "sheets": [
 "Highwater\\HigHorn"
 ],
@@ -444,16 +458,16 @@
 "big": true
 },
 "ARGHigMoss9": {
-"triangles": 1290,
+"triangles": 1368,
 "sheets": [
 "Highwater\\HigMoss"
 ],
 "middle": [
-258.0,
-124.3,
--340.5
+257.4,
+128.3,
+-337.5
 ],
-"radius": 557.5
+"radius": 558.8
 },
 "ARGHigNetStand": {
 "triangles": 1316,

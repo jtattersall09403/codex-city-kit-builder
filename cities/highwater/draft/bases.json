@@ -243,12 +243,12 @@
   "model": "Argonia\\Highwater\\ARGHigMoss9.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
-   -318,
-   -463,
-   576,
-   566,
-   -218
+   -62,
+   -313,
+   -466,
+   577,
+   569,
+   -209
   ]
  },
  "ARGHigPlanks12": {
@@ -559,8 +559,8 @@
    -624,
    -99,
    1659,
-   1043,
-   97
+   1192,
+   88
   ]
  },
  "ARGHigCaveLine": {
@@ -579,12 +579,24 @@
   "model": "Argonia\\Highwater\\ARGHigCaveMoss.nif",
   "sig": "STAT",
   "obnd": [
-   37,
-   772,
-   14,
-   155,
-   878,
-   216
+   -1624,
+   -1082,
+   81,
+   2039,
+   1026,
+   279
+  ]
+ },
+ "ARGHigCaveBoards": {
+  "model": "Argonia\\Highwater\\ARGHigCaveBoards.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1740,
+   147,
+   9,
+   -17,
+   773,
+   35
   ]
  },
  "ARGHigCradle": {

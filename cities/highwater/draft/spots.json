@@ -34,21 +34,21 @@
   "for": "from (-60, 40) to (-42, 15) nothing of the kit's stands: the road"
  },
  {
-  "id": "thing.mn02.sithis-beard",
+  "id": "marker.mn02.curtain",
   "need": "outpost-m11-m63",
-  "kind": "thing",
+  "kind": "stand",
   "at": [
-   -105333.3,
-   166334.4,
-   117.4
+   -105409.4,
+   166302.6,
+   146.1
   ],
-  "turn": -1.1694,
+  "turn": -1.0052,
   "metres": [
-   95.239,
-   2.134,
-   1.677
+   94.151,
+   1.68,
+   2.086
   ],
-  "for": "the one hank that is picked: the held grey moss, hung by its top from the low rim in the gap of the curtain"
+  "for": "main quest 2: where one stands on the broken leaf and looks at the dead curtain along its low rim"
  },
  {
   "id": "npc.mn02.crocodile-1",
@@ -65,7 +65,7 @@
    1.879,
    -0.642
   ],
-  "for": "main quest 2: in the shallows by the low rim, its back to the rim"
+  "for": "the pool's own beast: in the shallows by the low rim, its back to the rim"
  },
  {
   "id": "npc.mn02.crocodile-2",
@@ -82,7 +82,7 @@
    6.203,
    -0.399
   ],
-  "for": "main quest 2: further out, looking east"
+  "for": "the pool's own beast: further out, looking east"
  },
  {
   "id": "npc.mn02.mudcrab-1",
@@ -99,7 +99,7 @@
    9.6,
    0.63
   ],
-  "for": "main quest 2: on the grass of the north-east bank"
+  "for": "the pool's own beast: on the grass of the north-east bank"
  },
  {
   "id": "npc.mn02.mudcrab-2",
@@ -116,7 +116,7 @@
    6.2,
    0.808
   ],
-  "for": "main quest 2: on the grass of the north-east bank"
+  "for": "the pool's own beast: on the grass of the north-east bank"
  },
  {
   "id": "bow.leaf8",
@@ -397,58 +397,58 @@
   "for": "her bed"
  },
  {
-  "id": "moss.below",
+  "id": "npc.mn02.moss-cutter",
   "need": "outpost-m11-m63",
   "room": "rooms/Cavern",
-  "kind": "thing",
+  "kind": "person",
   "at": [
-   120.8,
-   853.8,
-   120.4
-  ],
-  "turn": -0.4887,
-  "metres": [
-   1.725,
-   12.197,
-   1.72
-  ],
-  "for": "the hank of living moss: the held grey moss, hung by its top from the stalk behind the house, in the bare place of the collar. Offered to main quest 2 in place of the one on leaf 9"
- },
- {
-  "id": "moss.below.stand",
-  "need": "outpost-m11-m63",
-  "room": "rooms/Cavern",
-  "kind": "stand",
-  "at": [
-   217.0,
-   892.5,
+   243.2,
+   919.3,
    3.5
   ],
-  "turn": -4.3296,
+  "turn": -0.6981,
   "metres": [
-   3.1,
-   12.75,
+   3.475,
+   13.133,
    0.05
   ],
-  "for": "where one stands to pick it: on a leaf that bears, the stalk between him and the house"
+  "for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"
  },
  {
-  "id": "moss.below.water",
+  "id": "thing.mn02.moss-basket",
   "need": "outpost-m11-m63",
   "room": "rooms/Cavern",
-  "kind": "stand",
+  "kind": "container",
   "at": [
-   518.0,
-   1022.0,
-   0.0
+   85.8,
+   731.6,
+   3.5
   ],
-  "turn": 1.0292,
+  "turn": 2.4435,
   "metres": [
-   7.4,
-   14.6,
-   0.0
+   1.225,
+   10.452,
+   0.05
   ],
-  "for": "the hidden way round: out in the black water north-east, the house's back wall and its stalk before him"
+  "for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
+ },
+ {
+  "id": "marker.mn02.cave-beach",
+  "need": "outpost-m11-m63",
+  "room": "rooms/Cavern",
+  "kind": "area",
+  "at": [
+   -2170.0,
+   0.0,
+   38.5
+  ],
+  "turn": 0.0,
+  "metres": [
+   -31.0,
+   0.0,
+   0.55
+  ],
+  "for": "main quest 2: across the whole way at the throat's foot, x by y by up"
  },
  {
   "id": "day.4",
@@ -492,14 +492,14 @@
   "room": "rooms/Cavern",
   "kind": "effect",
   "at": [
-   129.3,
-   820.3,
+   146.8,
+   931.0,
    812.0
   ],
   "turn": 0.0,
   "metres": [
-   1.847,
-   11.719,
+   2.097,
+   13.3,
    11.6
   ],
   "for": "a pale shaft of daylight beside the stalk of leaf 2, from the opening in the roof to the water, and slow drips in it"
