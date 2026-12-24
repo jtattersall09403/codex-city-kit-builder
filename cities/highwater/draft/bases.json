@@ -99,7 +99,7 @@
   "model": "Argonia\\Highwater\\ARGHigLeaf9.nif",
   "sig": "STAT",
   "obnd": [
-   -552,
+   -553,
    -561,
    -338,
    570,
@@ -231,11 +231,11 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks12.nif",
   "sig": "STAT",
   "obnd": [
-   48,
+   53,
    -167,
    -63,
    278,
-   38,
+   42,
    82
   ]
  },
@@ -246,8 +246,8 @@
    -276,
    -187,
    -62,
-   -52,
-   26,
+   -49,
+   21,
    82
   ]
  },
@@ -258,8 +258,8 @@
    -148,
    -195,
    -18,
-   128,
-   147,
+   136,
+   131,
    73
   ]
  },
@@ -282,8 +282,8 @@
    -183,
    -124,
    -19,
-   133,
-   100,
+   146,
+   97,
    73
   ]
  },
@@ -303,7 +303,7 @@
   "model": "Argonia\\Highwater\\ARGHigPlanks89.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
+   -52,
    -92,
    -44,
    149,
@@ -315,12 +315,12 @@
   "model": "Argonia\\Highwater\\ARGHigFlower.nif",
   "sig": "STAT",
   "obnd": [
-   -417,
-   -407,
+   -414,
+   -412,
    -6,
-   422,
-   435,
-   508
+   402,
+   446,
+   506
   ]
  },
  "ARGHigBoatBed": {
@@ -426,20 +426,20 @@
    -451,
    -140,
    -158,
-   136,
+   189,
    374,
-   221
+   257
   ]
  },
  "ARGHigHoleDark": {
   "model": "Argonia\\Highwater\\ARGHigHoleDark.nif",
   "sig": "DOOR",
   "obnd": [
-   -302,
-   143,
+   -301,
+   148,
    -53,
-   -237,
-   324,
+   -239,
+   319,
    114
   ]
  },
@@ -447,60 +447,60 @@
   "model": "Argonia\\Highwater\\ARGHigCaveThroat.nif",
   "sig": "STAT",
   "obnd": [
-   -3117,
-   -351,
-   -47,
-   -2142,
-   709,
-   712
+   -3105,
+   -331,
+   -62,
+   -2065,
+   713,
+   721
   ]
  },
  "ARGHigCaveDark": {
   "model": "Argonia\\Highwater\\ARGHigCaveDark.nif",
   "sig": "DOOR",
   "obnd": [
-   -2709,
-   432,
+   -2710,
+   415,
    542,
-   -2695,
-   612,
-   712
+   -2694,
+   629,
+   721
   ]
  },
  "ARGHigCavern": {
   "model": "Argonia\\Highwater\\ARGHigCavern.nif",
   "sig": "STAT",
   "obnd": [
-   -2435,
-   -1811,
+   -2415,
+   -1764,
    -304,
-   2751,
+   2710,
    1764,
-   927
+   1000
   ]
  },
  "ARGHigCaveStalks": {
   "model": "Argonia\\Highwater\\ARGHigCaveStalks.nif",
   "sig": "STAT",
   "obnd": [
-   -1724,
-   -1065,
-   -368,
+   -1719,
+   -1066,
+   -364,
    2021,
    1145,
-   999
+   998
   ]
  },
  "ARGHigCavePads": {
   "model": "Argonia\\Highwater\\ARGHigCavePads.nif",
   "sig": "STAT",
   "obnd": [
-   -1841,
+   -1840,
    -616,
    -4,
    1636,
-   818,
-   36
+   817,
+   31
   ]
  },
  "ARGHigCaveLine": {
@@ -534,8 +534,8 @@
    -93,
    -81,
    0,
-   148,
-   108,
+   106,
+   83,
    12
   ]
  },

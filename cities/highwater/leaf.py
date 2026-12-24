@@ -111,6 +111,35 @@ class Leaf:
             out.add((i, k))
         return out
 
+    def along(self, s, f, step=1):
+        """Where a point lies on the sheet of the leaf: across in panes, a rib on each quarter, and outward in metres. Past the forks there are twice as many."""
+        return np.stack([(s*(26 if step == 2 else 52)+.5)/4, self.radius(self.angle(s, f))*f/TILE[LEAF]+self.r], -1)
+
+    def crowns(self, M):
+        """The great ribs from above: low rounded backs that leave the stalk's seat, fork as the ones below do, and run to the rim."""
+        R = self.R
+
+        def back(s, f, w, h):
+            P = np.concatenate([self.xy(s, f), np.zeros((len(s), 1))], -1)
+            P[:, 2] = self.deck(P)-.018
+            t = unit(np.gradient(P, axis=0))
+            side = unit(np.cross(t, (0, 0, 1.)))
+            n = np.cross(side, t)
+            L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/3+R.random()
+            a, b, top = P-side*w[:, None], P+side*w[:, None], P+n*(h+.018)[:, None]
+            v0, vm, v1 = HORNS.v("vein", [.04, .5, .96])
+            c = R.uniform(.74, .92)*np.array([.66, .90, .42])
+            for A, B, va, vb, na, nb in ((a, top, v0, vm, unit(n-side*.9), n), (top, b, vm, v1, n, unit(n+side*.9))):
+                for i in range(len(P)-1):
+                    M.quad(HORN, A[i], B[i], B[i+1], A[i+1], [(L[i], va), (L[i], vb), (L[i+1], vb), (L[i+1], va)], c, [na[i], nb[i], nb[i+1], na[i+1]])
+        for p in range(MAIN):
+            c, (f1, f2) = 8*p+4, self.split[p]
+            f = np.array([.03, .12, .26, .42, .64, .82, .965])
+            back(np.full(7, c)/FINE, f, np.interp(f, [0, .3, 1.], [.13, .10, .035])*R.uniform(.9, 1.15), np.interp(f, [0, .3, 1.], [.085, .070, .022]))
+            for a in (-2, 2):
+                f = np.array([f1, f1+.10, .74, .955])
+                back(np.array([c, c+a*.75, c+a, c+a])/FINE, f, np.interp(f, [.3, 1.], [.075, .028]), np.interp(f, [.3, 1.], [.055, .018])*np.array([.6, 1, 1, 1]))
+
     def mesh(self):
         M, R = mesh.Mesh(), self.R
         F = np.array(RINGS)
@@ -126,6 +155,13 @@ class Leaf:
                 x, y, r = self.pond
                 k = np.clip((r*1.15-np.hypot(P[..., 0]-x, P[..., 1]-y))/(.5*r), 0, 1)[..., None]
                 c = c*(1-k*np.array([.50, .38, .52]))
+            # what the sheet leaves to the model: whole stretches going to straw, dead ends brown from the rim in, the pale seat over the stalk
+            q = .5+.5*np.sin(P[..., 0]*.83+self.notch)*np.cos(P[..., 1]*.71-self.r)+.22*np.sin(P[..., 0]*2.3+P[..., 1]*1.9+self.notch)
+            c = c*(1+np.array([.42, .12, -.18])*np.clip((q-.62)/.4, 0, 1)[..., None])
+            k = np.clip((q+1.25*np.clip(f-.66, 0, 1)-1.02)/.13, 0, 1)[..., None]
+            c = c*(1-k)+c*np.array([1.05, .52, .40])*k
+            k = np.clip((.17-f)/.12, 0, 1)[..., None]
+            c = c*(1-k)+np.array([1., .92, .72])*.92*k
             return np.clip(c, 0, 1)
         # above: 52 columns near the stalk, 104 towards the rim
         for lo, hi, step in ((0, 5, 2), (5, 8, 1)):
@@ -138,7 +174,7 @@ class Leaf:
             if step == 1:
                 P[0, 1::2] = (P[0, 0:-1:2]+P[0, 2::2])/2
             top = {(i-lo, 2*k+1+e) for i, k in gone for e in (0, 1)} if step == 1 else set()
-            self.skin(M, LEAF, P, xy/TILE[LEAF]+self.r, tone(P, f, rib), top, False)
+            self.skin(M, LEAF, P, self.along(s, f, step), tone(P, f, rib), top, False)
         # below: a column at each of the 52 ribs
         j = np.r_[0, np.arange(1, FINE, 2), FINE]
         f, s = np.meshgrid(F, j/FINE, indexing="ij")
@@ -164,12 +200,14 @@ class Leaf:
             m = O[0].mean(0)
             w = np.array([R.uniform(.40, .86)*(.80 if j % 2 == 0 else 1.) for j in range(8)])[:, None]
             q = m+(O[0]-m)*w
+            W = self.along(*np.array(c).T)
+            m0 = W.mean(0)
             shade = tone(O[0], np.array([b for _, b in c]), np.array([1, 0, 1, 1, 1, 0, 1, 1], bool))
             for a in range(8):
                 b = (a+1) % 8
                 for mat, o, z in ((LEAF, O[0], 0.), (UNDER, O[1], -THIN)):
                     g_ = [p+(0, 0, z) for p in (o[a], o[b], q[b], q[a])]
-                    u_ = [p[:2]/TILE[mat]+(self.r if mat == LEAF else self.r*.7) for p in g_]
+                    u_ = [p[:2]/TILE[mat]+self.r*.7 for p in g_] if mat == UNDER else [W[a], W[b], m0+(W[b]-m0)*w[b], m0+(W[a]-m0)*w[a]]
                     t = [shade[a], shade[b], shade[b]*.8, shade[a]*.8] if mat == LEAF else [np.ones(3)*.9]*4
                     if (np.cross(g_[1]-g_[0], g_[2]-g_[0])[2] > 0) != (mat == LEAF):
                         g_, u_, t = [[k[0], k[3], k[2], k[1]] for k in (g_, u_, t)]
@@ -181,6 +219,7 @@ class Leaf:
                 d = np.array([0, 0, THIN+.02])
                 v = HORNS.v("lip", [.1, .8])
                 M.quad(HORN, a, b, b-d, a-d, [(0, v[0]), (.3, v[0]), (.3, v[1]), (0, v[1])], .8)
+        self.crowns(M)
         self.ribs(M)
         self.rim(M)
         self.solids(M)
@@ -272,12 +311,15 @@ class Leaf:
         L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0)-P, axis=1))]
         i = np.r_[np.arange(n), 0]
 
+        U = np.r_[(np.arange(FINE+1)/2+.5)/4, (FINE/2+.5)/4+(L[FINE+1:]-L[FINE])/4.1]       # the panes go on up the rim
+
         def strip(mat, A, B, va, vb, k, ca, cb, NA, NB):
             for a in range(n):
                 b = i[a+1]
                 q = [A[a], A[b], B[b], B[a]]
                 N = [NA[a], NA[b], NB[b], NB[a]]
-                uv = [(L[a]/k, va[a]), (L[a+1]/k, va[b]), (L[a+1]/k, vb[b]), (L[a]/k, vb[a])]
+                x0, x1 = (U[a], U[a+1]) if mat == LEAF else (L[a]/k, L[a+1]/k)
+                uv = [(x0, va[a]), (x1, va[b]), (x1, vb[b]), (x0, vb[a])]
                 C = np.array([ca[a], ca[b], cb[b], cb[a]])
                 if np.cross(q[1]-q[0], q[2]-q[0]) @ np.sum(N, 0) < 0:
                     q, N, uv, C = q[::-1], N[::-1], uv[::-1], C[::-1]
@@ -288,8 +330,9 @@ class Leaf:
         dry = np.array([1.0, .92, .74])
         ci = [np.clip(self.tint*.88*rib, 0, 1), np.clip(self.tint*.92*rib, 0, 1), np.clip(self.tint*dry*1.05*rib, 0, 1)]
         v = lambda z: z/TILE[LEAF]
-        strip(LEAF, inner[0], inner[1], v(0*h), v(inner[1][:, 2]-z0+.2), TILE[LEAF], ci[0], ci[1], unit(Z-O*.3), unit(Z*.5-O))
-        strip(LEAF, inner[1], inner[2], v(inner[1][:, 2]-z0+.2), v(h+.2), TILE[LEAF], ci[1], ci[2], unit(Z*.5-O), -O)
+        o = np.linalg.norm(P, axis=1)/TILE[LEAF]+self.r       # outward from the stalk, as on the floor
+        strip(LEAF, inner[0], inner[1], o+v(0*h), o+v(inner[1][:, 2]-z0+.2), TILE[LEAF], ci[0], ci[1], unit(Z-O*.3), unit(Z*.5-O))
+        strip(LEAF, inner[1], inner[2], o+v(inner[1][:, 2]-z0+.2), o+v(h+.2), TILE[LEAF], ci[1], ci[2], unit(Z*.5-O), -O)
         a, b = HORNS.v("lip", [.1, .6])
         one = np.ones((n, 3))
         strip(HORN, inner[2], outer[0], 0*h+a, 0*h+b, 3., one*.95, one*.9, unit(Z-O*.4), unit(Z+O*.4))
@@ -297,28 +340,22 @@ class Leaf:
         strip(UNDER, outer[1], outer[2], v(outer[1][:, 2]-z0), v(0*h-.15), TILE[UNDER], one*rib*.52, one*.5, unit(O-Z*.2), unit(O*.6-Z))
 
     def steps(self, M, down, half, lo, hi, gap=.62):
-        """Ribs that stand up out of the leaf across a way that climbs it, a hand's depth apart from a foot's length: down is where the way goes down, degrees."""
+        """Treads across a way that climbs the leaf: split logs, the flat side level and up, each let into the skin and held by two pegs. down is where the way goes down, degrees."""
+        from lite import craft
+        from stock import ROPE, WOOD, pole
         a = math.radians(down)
-        d, e = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        d, e = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
         R = self.R
         for i, t in enumerate(np.arange(lo, hi, gap)):
-            w = half*R.uniform(.82, 1.08)
-            k = np.linspace(-1, 1, 7)
-            off = R.uniform(-.12, .12)
-            P = np.array([d*(t+.10*q*q+R.uniform(-.02, .02))+e*(q*w+off) for q in k])
-            z = self.deck(P)
-            tall = .05*(1-np.abs(k)**5)+.004
-            L = np.linspace(0, 2*w/3, 7)+R.random()
-            rows = [(P-d*.10, z-.02), (P-d*.045, z+tall), (P+d*.05, z+tall), (P+d*.12, z-.02)]
-            for r, ((A, za), (B, zb)) in enumerate(zip(rows, rows[1:])):
-                va, vb = HORNS.v("vein", [r/3, (r+1)/3])
-                n = [(-d[0]*.8, -d[1]*.8, .6), (0, 0, 1.), (d[0]*.8, d[1]*.8, .6)][r]
-                for j in range(6):
-                    q = [(*A[j], za[j]), (*A[j+1], za[j+1]), (*B[j+1], zb[j+1]), (*B[j], zb[j])]
-                    uv = [(L[j], va), (L[j+1], va), (L[j+1], vb), (L[j], vb)]
-                    if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])) @ n < 0:
-                        q, uv = q[::-1], uv[::-1]
-                    M.quad(HORN, *q, uv, .92, [unit(n)]*4)
+            w = half*R.uniform(.88, 1.06)
+            off, turn = R.uniform(-.10, .10), R.uniform(-.035, .035)
+            P = [d*(t+turn*k)+e*(k*w+off) for k in (-1, 1)]
+            P = [p+(0, 0, float(self.deck(p))-.008) for p in P]
+            craft.member(M, P[0], P[1], .25*R.uniform(.9, 1.1), .10, WOOD, f"b{R.randrange(7)}", arris=.018, up=tuple(self.level), col=R.uniform(.74, .98), seed=i+int(t*10), taper=R.uniform(.9, 1.1))
+            for k in (-1, 1):       # pegs on the lower side
+                p = d*(t+.155+turn*k*.8)+e*(k*(w-.20)+off)
+                p = p+(0, 0, float(self.deck(p)))
+                pole(M, p-self.level*.12, p+self.level*.17, .030, R, 5, .8, .9)
 
     def solids(self, M):
         """The deck in convex blocks, the pond's floor lower; the rim as a railing of leaned blocks, open where it is torn away."""

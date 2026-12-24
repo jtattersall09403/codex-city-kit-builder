@@ -23,6 +23,36 @@ def tray(M, r, h, bed, R):
     M.solid((0, 0, h/2), (r*1.8, r*1.8, h))
 
 
+def hearth(M, r, z, R, stones=8, sticks=6):
+    """What makes a tray a fireplace: a ring of blackened stones, ash heaped in the middle, sticks laid in with their burnt ends together."""
+    for i in range(stones):
+        a = math.tau*(i+R.uniform(-.2, .2))/stones
+        d = R.uniform(.15, .21)
+        cobble(M, (r*math.cos(a), r*math.sin(a), z-.02), (d, d*R.uniform(.8, 1.1), d*R.uniform(.62, .85)), R, R.uniform(.45, .8))
+    n = 10
+    A = np.linspace(0, math.tau, n+1)
+    P = np.array([[(q*r*.80*math.cos(a)*(1+.10*math.sin(3*a)), q*r*.80*math.sin(a), z+h) for a in A] for q, h in ((1., .005), (.55, .035), (0., .055))])
+    M.grid(ROCK, P, P[..., :2]*1.7, np.array([.55, .95, .35])[:, None, None]*np.array([1.15, 1.12, 1.1])*np.ones((3, n+1, 3)), True)
+    for i in range(sticks):
+        a = math.tau*(i+R.uniform(-.25, .25))/sticks+.3
+        d = np.array([math.cos(a), math.sin(a), 0])
+        q = R.uniform(.030, .042)
+        b, m, e = d*r*.10+(0, 0, z+.10+.02*(i % 3)), d*r*.52+(0, 0, z+.085), d*r*R.uniform(1.12, 1.35)+(0, 0, z+.12)
+        pole(M, e, m, q, R, 5, .62, 1.)
+        pole(M, m, b, q, R, 5, .10, .55)
+
+
+def cobble(M, at, size, R, col):
+    """A small river stone, six sides."""
+    n = 6
+    A = np.linspace(0, math.tau, n+1)+R.uniform(0, 1)
+    k = [R.uniform(.86, 1.1) for _ in range(n)]
+    k.append(k[0])
+    P = np.array([[(at[0]+size[0]*.5*q*w*math.cos(a), at[1]+size[1]*.5*q*w*math.sin(a), at[2]+size[2]*h) for a, w in zip(A, k)] for q, h in ((.85, 0), (1., .45), (.70, .92), (0, 1.))])
+    o = R.random()
+    M.grid(ROCK, P, np.stack([P[..., 0]/2+o, (P[..., 1]+P[..., 2])/2], -1), np.array([.6, .95, 1.1, 1.])[:, None, None]*col*np.ones((4, n+1, 3)), True)
+
+
 def stone(M, at, size, R, col=.85, flat=False):
     """A water-worn stone, resting."""
     n, m = 10, 5
@@ -38,31 +68,42 @@ def stone(M, at, size, R, col=.85, flat=False):
 def fireside():
     M, R = mesh.Mesh(), rand("highwater fireside")
     tray(M, .62, .15, .50, R)
-    stone(M, (0, 0, .05), (.72, .66, .10), R, .40, True)
+    stone(M, (0, 0, .05), (.86, .80, .10), R, .40, True)
+    hearth(M, .37, .14, R)
     top = np.array([0, 0, 1.92])
     for i in range(3):
         a = math.radians(100+120*i)
         d = np.array([math.cos(a), math.sin(a), 0])
         pole(M, d*.92, top-d*.10+(0, 0, .12), .034, R, 6)
         M.solid(d*.80+(0, 0, .3), (.12, .12, .6))
-    craft.lashing(M, top, (0, 0, 1.), .100, .100, 4, .012, ROPE)
+    craft.lashing(M, top, (0, 0, 1.), .125, .125, 5, .017, ROPE)
     craft.rope(M, [top+(0, 0, -.02), (0, 0, POT+.93)], .011, ROPE, sides=4)
     for s in (-1, 1):
         craft.rope(M, [(0, 0, POT+.94), (s*.223, 0, POT+.735)], .009, ROPE, sides=4)
     return M
 
 
+def bind(M, at, w, R, r=.017):
+    """Two poles and a bar tied where they cross: turns along the bar on both sides of the crossing, turns round the crossing itself, a loose end."""
+    at = np.asarray(at, float)
+    for s in (-1, 1):
+        craft.lashing(M, at+(s*.060, 0, 0), (1., 0, 0), w*.62, w*.74, 2, r, ROPE)
+    craft.lashing(M, at-(0, 0, .02), (0, .25, 1.), w*.66, w*.78, 3, r, ROPE)
+    craft.rope(M, [at+(.03, w*.45, -.02), at+(.05, w*.62, -.10), at+(.045, w*.58, -.24)], r*.62, ROPE, sides=4)
+
+
 def rack():
     """The eel smoke rack: four poles leaned in pairs, three bars, a mat over the top to hold the smoke."""
     M, R = mesh.Mesh(), rand("highwater smoke rack")
     tray(M, .48, .13, .38, R)
+    hearth(M, .30, .07, R, 7, 5)
     for x in (-1.02, 1.02):
         for s in (-1, 1):
             pole(M, (x+R.uniform(-.04, .04), s*.62, 0), (x, -s*.13, 2.30), .036, R, 6)
             M.solid((x, s*.50, .5), (.12, .26, 1.))
-        craft.turns(M, (x, 0, 1.90), (1., 0, 0), .085, .10, 3, .011, ROPE)
+        bind(M, (x, 0, 1.92), .14, R)
         for y, z in ((-.22, BAR), (.22, BAR)):
-            craft.turns(M, (x*.985, y*.75, z), (1., 0, 0), .055, .06, 2, .009, ROPE)
+            craft.turns(M, (x*.985, y*.75, z), (1., 0, 0), .075, .085, 3, .014, ROPE)
     pole(M, (-1.24, 0, 1.94), (1.24, 0, 1.94), .034, R, 6)
     for y in (-.165, .165):
         pole(M, (-1.16, y, BAR), (1.16, y, BAR), .022, R, 5)
@@ -95,7 +136,10 @@ def stand():
         for s in (-1, 1):
             pole(M, (x, s*.55, 0), (x, -s*.10, 2.26), .040, R, 6)
             M.solid((x, s*.42, .5), (.13, .3, 1.))
-        craft.turns(M, (x, 0, 1.93), (1., 0, 0), .10, .11, 3, .012, ROPE)
+        bind(M, (x, 0, 1.975), .16, R)
+        pole(M, (x-.02, -.46, .62), (x+.02, .46, .66), .026, R, 5)       # a tie low down between the two legs
+        for s in (-1, 1):
+            craft.turns(M, (x, s*.375, .64), (0, 1., 0), .09, .10, 3, .014, ROPE)
     pole(M, (-2.2, 0, 2.02), (2.2, 0, 2.02), .038, R, 6)
     return M
 

@@ -43,61 +43,68 @@ def bed(x, y):
     return z+.03*np.sin(x*2.1)*np.sin(y*1.7)
 
 
-WIDE = 10.5       # metres of wall to one sheet
+WIDE = 6.5        # metres of wall to one sheet
+INWARD = True
+# slabs that lie along the beach's edge and at the foot of its walls: x, y, foot, half sizes, turn
+SHORE = [(-24.6, -5.6, -.25, (1.5, .8, .55), .5), (-24.4, 6.9, -.35, (1.2, .9, .6), 2.3), (-30.2, 6.4, .1, (1.4, 1.0, .9), 1.2)]
 
 
 def hollow():
     M = mesh.Mesh()
     g = np.random.default_rng(17)
-    n = 60
+    from scipy.ndimage import gaussian_filter, gaussian_filter1d
+    n = 64
     A = np.linspace(-math.pi, math.pi, n+1)
     R = edge(A)
-    prof = [(1.0, None), (1.035, -.9), (1.05, -.05), (1.0, .75), (.985, 2.4), (.97, 4.6), (.92, 6.8), (.83, 8.8), (.69, 10.3), (.50, 11.3), (.28, 11.9), (.10, 12.05), (0., 12.1)]
-    from scipy.ndimage import gaussian_filter
-    N1 = gaussian_filter(g.normal(0, 1, (len(prof), n)), (1.1, 1.0), mode=("nearest", "wrap"))
-    N1 = np.concatenate([N1, N1[:, :1]], 1)
-    flute = np.array([g.uniform(-1, 1) for _ in range(n)])
-    flute = np.r_[flute, flute[0]]
-    P = np.zeros((len(prof), n+1, 3))
-    for i, (f, z) in enumerate(prof):
-        q = R*f*(1+.055*N1[i]/N1.std()*.5*(f > .05))+.42*flute*np.clip(f, 0, 1)*np.clip(1-i/11, 0, 1)
+    roll = lambda v: np.concatenate([v, v[..., :1]], -1)
+    # the walls: beds one on another. Each bed stands out by its own amount and that changes by blocks along the wall; between two beds is a ledge
+    rise = [(-.95, .0), (-.12, -.55), (.22, -.30), (1.15, .0), (2.5, .55), (3.5, .15), (5.0, .85), (6.6, .40), (8.3, 1.2)]
+    prof = lambda z: np.interp(z, [-5, 0, 2.4, 4.6, 6.8, 8.8, 10.3], [1.0, 1.0, .985, .97, .92, .83, .69])
+    P, dark = [], []
+
+    def ring(z, back, tone, wob=.0):
+        q = R*prof(z)-back
         x, y = q*np.cos(A), q*np.sin(A)
-        P[i, :, 0], P[i, :, 1] = x, y
-        P[i, :, 2] = bed(x*.985, y*.985)-.5 if z is None else z+(.55*N1[i]/N1.std()*(i > 5) if i < len(prof)-1 else 0)
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 0], axis=0), axis=1))]
-    U = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[4], axis=0), axis=1))]
-    U *= round(U[-1]/WIDE)*WIDE/U[-1]
-    UV = np.stack(np.broadcast_arrays(U[None], run[:, None]), -1)/WIDE        # the walls are seen across the lake: at four metres the sheet came round again and again and read as fur
-    cut = 7                      # above this row the sheet is laid on from below, or it would be pinched where the roof closes
-    c = np.interp(P[..., 2], [-4, -.3, .1, .9, 3, 9, 12], [.42, .50, .55, 1., .86, .66, .5])
-    big = gaussian_filter(g.normal(0, 1, (len(prof), n)), (.8, 1.5), mode=("nearest", "wrap"))
-    big = np.concatenate([big, big[:, :1]], 1)
-    c = np.clip(c*(1+.24*np.clip(big/big.std(), -1.6, 1.6)), .2, 1.)       # stains and paler faces metres across
-    hole = (np.abs(A[:-1]+math.pi/n) > math.pi-.115)       # the wall is open where the throat comes in
-    G = mesh.Mesh()
-    G.grid(ROCK, P, UV, c, True, flip=False)
-    for r in G.parts[ROCK]:
-        high = np.asarray(r[0])[:, :, 2].min(1) > prof[cut][1]-1.2
-        r[1][high] = np.asarray(r[0])[high][:, :, :2]/WIDE
-    T, uv, C, N = [np.concatenate([r[k] for r in G.parts[ROCK]]) for k in range(4)]
-    mid = T.mean(1)
-    if (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]) @ np.array([0, 0, 1.]))[mid[:, 2] > 10.5].mean() > 0:
-        T, uv, C, N = T[:, ::-1], uv[:, ::-1], C[:, ::-1], -N[:, ::-1]
-    a = np.abs(np.arctan2(mid[:, 1], mid[:, 0]))
-    keep = ~((a > math.pi-.112) & (mid[:, 2] < 5.0) & (mid[:, 2] > -2))
-    M.tris(ROCK, T[keep], uv[keep], C[keep], N[keep])
-    # the floor
-    X = np.r_[np.arange(-37.5, -14, 1.5), np.arange(-14, 38, 2.6)]
+        P.append(np.stack([x, y, (z+wob) if np.ndim(z+wob) else np.full(n+1, float(z))], -1))
+        dark.append(np.broadcast_to(tone, (n+1,)))
+    slow = roll(gaussian_filter1d(g.normal(0, 1, n), 3., mode="wrap"))*2.2
+    foot = R*1.0
+    P.append(np.stack([foot*np.cos(A), foot*np.sin(A), bed(foot*np.cos(A)*.985, foot*np.sin(A)*.985)-.5], -1))
+    dark.append(np.full(n+1, .40))
+    for k, ((z0, out), (z1, _)) in enumerate(zip(rise, rise[1:]+[(9.5, 0)])):
+        size = []                               # blocks of two to six columns
+        while sum(size) < n:
+            size.append(int(g.integers(2, 7)))
+        block = np.repeat(np.arange(len(size)), size)[:n]
+        own = g.normal(0, .34, len(size))[block]
+        gone = (g.random(len(size)) < .16)[block]*.55
+        stand = roll(own-gone)+.55*slow+out*.55+.10*roll(g.normal(0, 1, n))
+        if z0 < .3:
+            stand = stand*.35+out
+        sag = roll(gaussian_filter1d(g.normal(0, 1, n), 2., mode="wrap"))*(.28 if z0 > .3 else .05)
+        tone = (.78+.22*roll(g.uniform(-1, 1, len(size))[block]))*np.interp(z0, [-1, 0, .5, 1.5, 9], [.36, .40, .62, 1., .80])
+        ring(z0+.05, stand, tone*.72, sag)                 # its lower edge, in the shade of the join
+        ring(z0+(z1-z0)*.90, stand-.07+.10*roll(g.normal(0, 1, n)), np.clip(tone*1.12, 0, 1.), sag*.8)
+    for f, z in ((.52, 10.9), (.34, 11.6), (.16, 12.0), (0., 12.1)):       # the roof: broken plates
+        w = roll(gaussian_filter1d(g.normal(0, 1, n), 1.2, mode="wrap"))
+        q = R*f*(1+.05*w)
+        P.append(np.stack([q*np.cos(A), q*np.sin(A), z+(.75*roll(np.repeat(g.normal(0, 1, n//4), 4)) if f else 0)*np.ones(n+1)], -1))
+        dark.append(np.clip(.55+.10*w, .3, .8))
+    P, c = np.array(P), np.array(dark)
+    P[:, -1] = P[:, 0]
+    a = lambda m: np.abs(np.arctan2(m[:, 1], m[:, 0]))
+    throat.stoneface(M, P, np.clip(c, 0, 1)[..., None]*np.array([.97, 1., 1.02]), INWARD, WIDE, keep=lambda m: ~((a(m) > math.pi-.112) & (m[:, 2] < 5.0) & (m[:, 2] > -2)))
+    # the floor: fine where it is walked, broad under the black water; at the lake's edge the beach breaks off in low steps
+    X = np.r_[np.arange(-37.5, -14, 1.5), np.arange(-14, 39, 5.2)]
     Y = np.arange(-25.2, 25.3, 2.4)
     X, Y = np.meshgrid(X, Y)
     Zf = bed(X, Y)
-    c = np.interp(Zf, [-4, -.6, .0, .35, .6], [.40, .46, .55, .95, 1.])
-    F = mesh.Mesh()
-    F.grid(ROCK, np.stack([X, Y, Zf], -1), np.stack([X, Y], -1)/4., c, True)
-    T, uv, C, N = [np.concatenate([r[k] for r in F.parts[ROCK]]) for k in range(4)]
-    m = T.mean(1)
-    keep = np.hypot(m[:, 0], m[:, 1]) < edge(np.arctan2(m[:, 1], m[:, 0]))+1.8
-    M.tris(ROCK, T[keep], uv[keep], C[keep], N[keep])
+    c = np.interp(Zf, [-4, -.6, .0, .12, .35, .6], [.40, .42, .45, .62, .92, 1.])*(1+.10*g.uniform(-1, 1, Zf.shape))
+    throat.stoneface(M, np.stack([X, Y, Zf], -1), np.clip(c, 0, 1)[..., None]*np.ones(3), False, 4., .9, keep=lambda m: np.hypot(m[:, 0], m[:, 1]) < edge(np.arctan2(m[:, 1], m[:, 0]))+1.8)
+    from lite import rock
+    for i, (x, y, z, r, t) in enumerate(SHORE):
+        S = rock.carve(40+i, [((0, 0, r[2]*.15), r), ((r[0]*.9, r[1]*.45, 0.), (r[0]*.7, r[1]*.7, r[2]*.7))], tris=150, worn=.30, sides=12, beds=(.26, .09, (.03, .05)), rough=.04, moss=0., depth=.5, grid=44, name="shore", mat=ROCK)
+        M.add(S, (x, y, z), t, tint=.72)
     # solids: the beach follows its shape, the lake's floor is broad, the walls are leaned blocks
     for x0, x1 in ((-36, -28.5), (-28.5, -25.5), (-25.5, -22.5), (-22.5, -19), (-19, -15)):
         for y0 in range(-20, 20, 5):
@@ -123,33 +130,33 @@ def stalks():
         a, b = R.uniform(0, 6.28), R.uniform(0, 6.28)
         top = ROOF+.8 if math.hypot(x/HALF[0], y/HALF[1]) < .55 else 9.8
         P = [(x+1.5*math.cos(a), y+1.5*math.sin(a), top+1.2), (x+.9*math.cos(b), y+.9*math.sin(b), top*.62), (x, y, 0.), (x-1.1*math.cos(b), y-1.1*math.sin(b), BED*.55), (x-1.4*math.cos(a), y-1.4*math.sin(a), float(bed(x, y))-.4)]
-        c = leaf.curve(P, 15)
-        q = r*(1+.05*np.cos(np.arange(15)*math.pi))*np.interp(np.arange(15), [0, 2, 12, 14], [1.35, 1., 1.05, 1.7])
+        c = leaf.curve(P, 15)[[0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14]]
+        q = r*(1+.05*np.cos(np.arange(12)*math.pi))*np.interp(np.arange(12), [0, 1, 10, 11], [1.35, 1., 1.15, 1.7])
         col = np.interp(c[:, 2], [-4, -.2, .3, 2., 12.], [.36, .42, .62, .92, .70])[:, None]*np.array([1., .97, .90])
         leaf.tube(M, c, q, 8, col, R.random()*9)
         if abs(x) < 34:
             A = np.arange(6)*math.pi/3
-            for i, j in ((4, 9), (9, 14)):
+            for i, j in ((3, 7), (7, 11)):
                 M.hull([c[k]+np.array([math.cos(t), math.sin(t), 0])*q[k] for k in (i, j) for t in A])
     return M
 
 
 def pad(M, x, y, d, how, R):
     """A young leaf on the water. A curled one shows its red under side."""
-    r, n = d/2, 16
+    r, n = d/2, 15 if how == "bears" else 10
     a0 = R.uniform(0, 6.28)
     c = np.array([x, y, 0.])
     if how == "rolled":       # two scrolls side by side, a bud's spear
         f = np.array([math.cos(a0), math.sin(a0), 0])
         s = np.array([-f[1], f[0], 0])
         for e in (-1, 1):
-            t = np.linspace(0, 1.55*math.tau, 13)
-            q = .30*d*np.linspace(1, .35, 13)*.42
+            t = np.linspace(0, 1.4*math.tau, 11)
+            q = .30*d*np.linspace(1, .35, 11)*.42
             rows = []
-            for k, w in ((-1., .35), (-.5, .85), (0., 1.), (.5, .8), (1., .25)):
+            for k, w in ((-1., .35), (-.35, .95), (.4, .85), (1., .25)):
                 rows.append([c+f*k*d*.72+s*e*(.02+q0*w*1.05-math.cos(v)*q0*w)+np.array([0, 0, .03+q0*w*.9*(1-.0)+math.sin(v-1.2)*q0*w*.9]) for v, q0 in zip(t, q)])
             P = np.array(rows)
-            UV = np.stack(np.broadcast_arrays(np.linspace(0, d*.35, 5)[:, None], np.linspace(0, .5, 13)[None]), -1)
+            UV = np.stack(np.broadcast_arrays(np.linspace(0, d*.35, 4)[:, None], np.linspace(0, .5, 11)[None]), -1)
             for fl in (False, True):
                 M.grid(UNDER, P, UV, .85 if fl else .7, True, flip=fl)
         return
@@ -160,7 +167,7 @@ def pad(M, x, y, d, how, R):
     z = [.035, .05, .06]
     P = np.array([[c+(f*r*q*math.cos(a), f*r*q*math.sin(a), h+(.012*math.sin(4*a+x) if f > .4 else 0)) for a, q in zip(A, w)] for f, h in zip(F, z)])
     tint = np.array([.92, 1., .85])*R.uniform(.75, 1.) if how != "half" else np.array([.95, .72, .60])
-    M.grid(LEAF, P, P[..., :2]/TILE[LEAF], np.clip(np.array([.95, .92, 1.1])[:, None, None]*tint*np.ones((3, n+1, 1)), 0, 1), True, flip=True)
+    M.grid(LEAF, P, np.stack(np.broadcast_arrays(np.linspace(0, max(1, round(d*1.5))*4/4., n+1)[None], np.array(F)[:, None]*r/2.2), -1), np.clip(np.array([.95, .92, 1.1])[:, None, None]*tint*np.ones((3, n+1, 1)), 0, 1), True, flip=True)
     e = P[-1]
     o = unit((e-c)*(1, 1, 0))
     curl = np.zeros(n+1) if how != "half" else np.clip(1-np.abs(np.linspace(-1, 1, n+1)-.1)/.35, 0, 1)*r*.75
@@ -223,10 +230,10 @@ def cradle():
 def floats():
     """Clay net floats that sank with their net, on a cord. Dressing, not a thing to take."""
     M, R = mesh.Mesh(), rand("highwater floats")
-    pts = [np.array([math.cos(i*.7)*(.5+.17*i), math.sin(i*.9)*(.6+.10*i), .07]) for i in range(12)]
+    pts = [np.array([math.cos(i*.7)*(.5+.17*i), math.sin(i*.9)*(.6+.10*i), .07]) for i in range(9)]
     for p in pts:
         r = R.uniform(.060, .082)
-        M.lathe(ROCK, p-(0, 0, .07), [(.012, 0), (r, r*.7), (r*.85, r*1.6), (.02, r*2)], 7, np.array([.95, .9, 1., .8])*.9)
+        M.lathe(ROCK, p-(0, 0, .07), [(.012, 0), (r, r*.7), (r*.85, r*1.6), (.02, r*2)], 5, np.array([.95, .9, 1., .8])*.9)
     craft.rope(M, craft.smooth_path([p+(0, 0, .0) for p in pts], .5), .010, ROPE, sides=4)
     for k in M.parts[ROCK]:
         k[2][:] = np.clip(k[2]*np.array([1., .62, .42]), 0, 1)

@@ -84,7 +84,7 @@ def roof(M, R):
                 P[i, j] = x, y, top(x, y)-(.05*(1+math.sin(7*a)) if f == 1 else 0)-(0 if up else .045)
         mat = LEAF
         tint = np.array([1.05, .74, .46])*.72 if up else np.array([.85, .50, .36])*.62
-        M.grid(mat, P, P[..., :2]/TILE[mat], np.ones((len(F), len(A), 3))*tint*np.linspace(1.05, .85, len(F))[:, None, None], True, flip=bool(up))
+        M.grid(mat, P, np.stack(np.broadcast_arrays(np.linspace(0, 4., len(A))[None], F[:, None]*3.4/TILE[mat]), -1), np.ones((len(F), len(A), 3))*tint*np.linspace(1.05, .85, len(F))[:, None, None], True, flip=bool(up))
         if up:
             e = P[-1]
     M.grid(HORN, np.array([e, e-(0, 0, .05)]), np.stack(np.broadcast_arrays(np.linspace(0, 6, len(A))[None], np.array([.21, .23])[:, None]), -1), .6, True, flip=True)
@@ -168,6 +168,27 @@ def house():
         for s in (-1, 1):
             pole(M, (X0-.1, s*(Y+.11), DECK+z), (X1+.1, s*(Y+.11), DECK+z), .022, R, 5)
         pole(M, (X1+.11, -Y-.05, DECK+z), (X1+.11, Y+.05, DECK+z), .022, R, 5)
+    # the frame as it is seen from inside: posts between the corners, a rail at the height of a hip, braces to the plate, two ties under the roof
+    xs, xe, ys = X0+.03, X1-.03, Y-.03
+    bar = lambda a, b, r, col=None: pole(M, a, b, r, R, 6, col, .92, False)
+    for x_ in (.35, 1.85):
+        for s in (-1, 1):
+            if s > 0 and WIN2[0]-.1 < x_ < WIN2[1]+.1:
+                continue
+            bar((x_, s*ys, DECK-.02), (x_, s*ys, DECK+EAVE), .048)
+    for y_ in (-.65, .65):
+        bar((xe, y_, DECK-.02), (xe, y_, DECK+EAVE), .048)
+    bar((xs, -ys, DECK+.94), (xe, -ys, DECK+.94), .034)
+    bar((xs, ys, DECK+.94), (xe, ys, DECK+.94), .034)
+    bar((xe, -ys, DECK+.94), (xe, ys, DECK+.94), .034)
+    for s in (-1, 1):
+        bar((xe, s*(ys-.02), DECK+1.66), (xe, s*(ys-.62), DECK+EAVE-.02), .036)
+        bar((xe-.02, s*ys, DECK+1.66), (xe-.62, s*ys, DECK+EAVE-.02), .036)
+        bar((xs, s*ys, DECK+EAVE-.01), (xe, s*ys, DECK+EAVE-.01), .050)
+    for x_ in (.35, 1.85):
+        bar((x_, -Y-.02, DECK+EAVE+.05), (x_, Y+.02, DECK+EAVE+.05), .052)
+        for s in (-1, 1):
+            craft.turns(M, (x_, s*(ys-.02), DECK+EAVE+.03), (0, 1., 0), .125, .16, 3, .013, ROPE)
     # the shelf on the north wall, two boards on pegs: built in, its goods held
     for z in (1.86,):
         beam(M, (X0+.1, Y-.13, DECK+z), (.45, Y-.13, DECK+z), .24, .03, R)

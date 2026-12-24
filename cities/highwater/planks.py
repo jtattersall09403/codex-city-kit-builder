@@ -37,21 +37,30 @@ def crossing(k, wide, ropes):
     M, R = mesh.Mesh(), rand("highwater planks "+k)
     p, q = ends(k)
     d = q-p
-    n = 3
+    n = 5
     f = unit(d)
     s = unit(np.cross(f, Z))
     up = np.cross(s, f)
     w = wide/n
+    cut = np.array([R.uniform(.7, 1.3) for _ in range(n)])       # split boards, no two of one width
+    cut = np.r_[0, np.cumsum(cut)]/cut.sum()*wide-wide/2
     for i in range(n):
-        o = s*((i-(n-1)/2)*w+R.uniform(-.015, .015))
-        a, b = p+o-f*R.uniform(.05, .45), q+o+f*R.uniform(.05, .45)
-        beam(M, a+up*.055, b+up*(.055+R.uniform(-.01, .01)), w-.03, .075, R, arris=.012, up=tuple(up), taper=R.uniform(.88, 1.05))
+        o = s*(cut[i]+cut[i+1])/2
+        a, b = p+o-f*R.uniform(.05, .40), q+o+f*R.uniform(.05, .40)
+        beam(M, a+up*(.055+R.uniform(-.008, .008)), b+up*(.055+R.uniform(-.01, .01)), cut[i+1]-cut[i]-.022, .07, R, arris=.012, up=tuple(up), taper=R.uniform(.90, 1.02), col=R.uniform(.62, .98))
+    long = np.linalg.norm(d)
+    for t in np.linspace(.14, .86, max(2, round(long/1.1))):       # cleats across the top: a foothold when it is wet, tied down at both ends
+        c = p+d*t+up*(.055+.035+.018)
+        x = R.uniform(-.03, .03)
+        pole(M, c-s*(wide/2+.05)+f*x, c+s*(wide/2+.05)-f*x, .030, R, 5)
+        for k in (-1, 1):
+            craft.turns(M, c+s*k*(wide/2-.09)-up*.035, s, .085, .17, 2, .014, ROPE, up=tuple(up))
     for t in (.10, .90) if np.linalg.norm(d) < 4.5 else (.07, .5, .93):       # a pole under them, tied to each
         c = p+d*t-up*.035
         pole(M, c-s*(wide/2+.16), c+s*(wide/2+.14), .055, R)
         for i in (0, n-1):
-            o = c+s*((i-(n-1)/2)*w)
-            craft.turns(M, o+up*.055, f, w+.02, .23, 3, .014, ROPE, up=tuple(up))
+            o = c+s*(cut[i]+cut[i+1])/2
+            craft.turns(M, o+up*.055, f, cut[i+1]-cut[i]+.02, .23, 3, .014, ROPE, up=tuple(up))
     M.hull([x+s*y*wide/2+up*z for x in (p-f*.1, q+f*.1) for y in (-1, 1) for z in (-.12, .09)])
     # the hand rope, from a knot on one rim to a knot on the next
     for e in ((1,) if ropes == 1 else (1, -1)):

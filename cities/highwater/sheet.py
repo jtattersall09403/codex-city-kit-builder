@@ -1,11 +1,11 @@
 """Highwater's own six sheets. Every painter gives colour (linear), height in metres, shine, metres a repeat, alpha or None, glow or None.
 
-HigLeaf   the leaf from above: waxy green cells between fine veins, dry blotches, eaten freckles. 4 m, tiles both ways.
+HigLeaf   the leaf from above: four panes across, a rib on each quarter, side veins that climb outward (v). 4 m up; tiles both ways.
 HigUnder  the leaf from below: dark red skin, raised veins; its glow is the sun through the skin. 4 m, tiles both ways.
 HigHorn   rows 3 m long (stock.ROWS): the stalk's banded skin, a rib's side, the lip of a rim, a pale vein.
 HigPetal  three long cells (flower.CELL): a petal from inside, from outside, and a green one. The glow is the lamp through it.
 HigMoss   eight hanging locks of grey moss, cut out.
-HigRock   stone that water has worn smooth, scooped and dark. 4 m, tiles both ways.
+HigRock   bedded stone that water has been at, the beds level (along u). 4 m, tiles both ways.
 """
 import sys
 from pathlib import Path
@@ -41,25 +41,51 @@ def veins(seed):
     return a, b, c, va, vb, vc, np.random.default_rng(seed+3).uniform(-1, 1, na)[ia]
 
 
+PANES, LONG = 4, 4.                # HigLeaf across: four panes of the leaf, each between two ribs; up: 4 m outward from the stalk
+
+
 def top(seed=11):
-    a, b, c, va, vb, vc, own = veins(seed)
+    """The leaf from above, laid along its own growth: u counts panes, a rib on every whole quarter, v runs outward. Veins leave each rib and
+    bend to the rim; between them the skin is quilted. Its broad changes, dead ends and dry edge are in the model's own colour."""
+    y, x = np.mgrid[0:N, 0:N].astype("f4")/N
+    out = (1-y)*LONG
+    g = np.random.default_rng(seed)
+    wx, wy = noise(seed+1, 3, 24, 1.2), noise(seed+2, 3, 24, 1.2)
+    p = ((x+.004*wx)*PANES) % 1.                                   # 0 and 1 on a rib, .5 mid pane
+    pane = np.floor((x+.004*wx)*PANES).astype(int) % PANES
+    side = (p > .5).astype(int)
+    d = np.minimum(p, 1-p)                                          # 0 rib .. .5 middle
+    rib = np.exp(-(d/.026)**2)
+    va, seg = np.zeros((N, N), "f4"), np.full((N, N), 9., "f4")
+    for a in range(PANES):
+        for b in (0, 1):
+            on = (pane == a) & (side == b)
+            m = 9                                                   # side veins to 4 m
+            at = (np.arange(m)+g.uniform(-.24, .24, m))*LONG/m
+            t = (out-.52*(d*2)**.80-.030*wy)[on]                      # a vein climbs outward as it leaves the rib
+            q = np.abs((t[:, None]-at+LONG/2) % LONG-LONG/2)
+            seg[on] = q.min(-1)
+    wide = .017*(1-1.2*d)+.003
+    va = np.exp(-(seg/wide)**2)*(1-ease(d, .42, .50)*.6)
+    fine, _, _ = net(seed+5, 26, .006)
+    tiny, _, _ = net(seed+9, 74, .003)
+    vb, vc = 1-ease(fine, 0., .15), 1-ease(tiny, 0., .3)
     big, mid = noise(seed+20, 2, 9, 1.4), noise(seed+21, 6, 60, 1.1)
-    h = .012*ease(a, 0, .7)+.0045*ease(b, 0, .7)+.0011*ease(c, 0, .8)+.004*big
-    C = mix(A(.082, .142, .036), A(.150, .205, .050), ease(big+.4*own, -1.4, 1.5))
-    C = mix(C, A(.225, .200, .070), .60*ease(noise(seed+22, 2, 16, 1.3)+.3*own, .5, 2.1))          # going to straw
-    C = mix(C, A(.250, .285, .120), .62*va)
-    C = mix(C, A(.210, .245, .095), .45*vb)
-    C = mix(C, C*1.30, .5*vc)
-    dead = ease(noise(seed+30, 4, 90, 1.1)+.35*noise(seed+31, 40, 300, .6), 1.45, 1.95)            # dry blotches with a dark edge
+    quilt = ease(np.minimum(seg/.13, d/.16), 0, 1.)                  # each field swells between its veins
+    h = .016*quilt+.0022*ease(fine, 0, .8)+.0006*ease(tiny, 0, .8)+.002*va-.012*rib+.003*big
+    C = mix(A(.074, .125, .034), A(.128, .182, .048), ease(big+.5*mid, -1.6, 1.6))
+    C = mix(C, C*A(.70, .74, .66), .55*(1-quilt))
+    C = mix(C, A(.225, .245, .105), .85*va)
+    C = mix(C, A(.275, .270, .125), .80*rib)
+    C = mix(C, C*1.22, .30*vb+.20*vc)
+    dead = ease(noise(seed+30, 3, 50, 1.2)+.35*noise(seed+31, 40, 300, .6), 1.75, 2.15)*(1-.8*va)
     edge = ease(dead, .02, .5)*(1-ease(dead, .5, 1.))
-    C = mix(C, A(.190, .120, .052), .85*dead)
-    C = mix(C, A(.060, .036, .018), .7*edge)
-    spot = ease(noise(seed+40, 60, 260, .5), 2.3, 2.9)                                             # freckles
-    C = mix(C, A(.075, .045, .020), .8*spot)
-    C = C*(1+.10*mid)[..., None]
-    h = h-.0015*dead-.0008*spot
-    s = np.clip(.34+.12*ease(mid, -1, 1.5)-.24*dead-.1*vc, .02, 1)
-    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "wood", .45)
+    C = mix(C, A(.180, .120, .056), .85*dead)
+    C = mix(C, A(.060, .038, .020), .7*edge)
+    spot = ease(noise(seed+40, 60, 260, .5), 2.5, 3.0)
+    C = mix(C, A(.075, .048, .022), .7*spot)
+    s = np.clip(.40+.10*ease(mid, -1, 1.5)-.26*dead-.10*va, .02, 1)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "wood", .40)
     return C, h, s, 4., None, None
 
 
@@ -130,29 +156,39 @@ def horn(seed=51):
 
 
 def petal(seed=71):
+    """Old paper: a strong middle vein, veins that fork from the foot and run together at the tip, fine cross threads, folds, a brown torn edge."""
     y, x = np.mgrid[0:N, 0:N].astype("f4")/N
     t = 1-y                          # 0 at a petal's foot
     C, h, G = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N, 3), "f4")
-    fine = noise(seed, 8, 260, .8, stretch=9.)
-    crease = noise(seed+1, 6, 110, 1., stretch=5.)
+    fine = .5*noise(seed, 8, 300, .7)
+    crease = noise(seed+1, 4, 60, 1.1)
     big = noise(seed+3, 2, 12, 1.4)
-    for k, (x0, x1, base, foot, tip, ribs) in enumerate(((0., .4, A(.700, .600, .490), A(.520, .335, .275), A(.420, .290, .200), 9), (.4, .8, A(.620, .505, .400), A(.320, .225, .130), A(.330, .215, .135), 13), (.8, 1., A(.235, .205, .095), A(.170, .150, .060), A(.210, .120, .070), 9))):
+    paper, _, _ = net(seed+11, 34, .010)
+    thread = 1-ease(paper, 0, .22)
+    for k, (x0, x1, base, foot, tip, n) in enumerate(((0., .4, A(.690, .585, .480), A(.520, .330, .270), A(.420, .290, .200), 5), (.4, .8, A(.610, .490, .390), A(.300, .235, .125), A(.330, .215, .135), 5), (.8, 1., A(.235, .205, .095), A(.170, .150, .060), A(.210, .120, .070), 4))):
         on = (x >= x0) & (x < x1)
         u = (x-x0)/(x1-x0)*2-1
-        spread = u*(1+.55*np.clip(t-.35, 0, 1))+.006*crease         # the ribs run together towards the tip
-        w = .5+.5*np.cos(np.pi*spread*ribs)
-        rib = ease(w, .62, 1.)
-        mid = np.exp(-(u/.045)**2)
+        form = np.interp(t, (0, .15, .36, .55, .74, .90, 1.), (.62, .80, 1., 1., .95, .80, .55)).astype("f4")
+        a = np.abs(u/form)+.010*crease                              # 0 the middle, 1 the edge: the veins bow out and close again
+        vein = np.zeros((N, N), "f4")
+        for i in range(1, n+1):
+            at = i/(n+.6)
+            vein = np.maximum(vein, np.exp(-((a-at)/(.011*(1.15-.6*t)))**2))
+            fork = at-.5/(n+.6)*ease(t, .22+.05*(i % 3), .62)          # and a branch that leaves it on its way up
+            vein = np.maximum(vein, .75*np.exp(-((a-fork)/.008)**2)*ease(t, .24, .34))
+        mid = np.exp(-(a/(.040*(1.1-.7*t)))**2)
         c = mix(np.broadcast_to(base, (N, N, 3)), foot, ease(.34-t+.05*big, 0, .34))
         c = mix(c, tip, .85*ease(t+.05*big+.04*crease, .74, 1.02))
-        c = c*(1+.05*fine+.09*crease)[..., None]
-        c = mix(c, c*A(.70, .55, .48), .42*np.maximum(rib, mid))
-        stain = ease(noise(seed+7, 3, 40, 1.2), 1.0, 2.1)
-        c = mix(c, A(.260, .160, .085), .6*stain)
-        edge = ease(np.abs(u)+.03*crease, .86, 1.)
-        c = mix(c, A(.250, .145, .080), .7*edge)
-        hh = .007*rib+.012*mid+.0005*fine+.006*crease
-        light = (.55+.45*ease(t, 0, .5))*(1-.55*np.maximum(rib, mid))*(1-.5*stain)*(1-.35*edge)*(1+.10*crease)
+        c = c*(1+.06*fine+.10*crease)[..., None]
+        c = mix(c, c*A(.80, .70, .62), .30*thread)
+        c = mix(c, c*A(.62, .44, .38), .75*vein)
+        c = mix(c, c*A(.55, .38, .32), .80*mid)
+        stain = ease(noise(seed+7, 3, 40, 1.2), 1.2, 2.2)
+        c = mix(c, A(.260, .160, .085), .55*stain)
+        edge = ease(np.abs(u)+.05*crease+.02*fine, .84, 1.)
+        c = mix(c, A(.230, .130, .070), .8*edge)
+        hh = .010*vein+.020*mid+.0016*thread+.0006*fine+.008*crease
+        light = (.55+.45*ease(t, 0, .5))*(1-.45*vein)*(1-.75*mid)*(1-.12*thread)*(1-.5*stain)*(1-.35*edge)*(1+.10*crease)
         lamp = {0: A(.80, .42, .40), 1: A(.72, .30, .32), 2: A(.08, .05, .02)}[k]
         C[on], h[on], G[on] = c[on], hh[on], (light[..., None]*lamp)[on]
     s = np.full((N, N), .10, "f4")
@@ -213,24 +249,43 @@ def moss(seed=9):
 
 
 def rock(seed=91):
-    det, hd = grain("rock_05")
-    d2, h2 = grain("rock_08")
+    """Bedded stone that water has been at: uneven beds one over another, worn back at their joins, split across here and there."""
+    det, hd = grain("quarry_wall")
+    d2, h2 = grain("dark_rock")
     k = ease(noise(seed, 2, 10), -.4, .8)
     det, hd = det*(1-k)+d2*k, hd*(1-k)+h2*k
-    a, _, _ = net(seed+3, 9, .004)                    # wide shallow scoops the current has cut
-    b, _, _ = net(seed+4, 22, .003)
-    scoop = 1-(1-ease(a, 0, 1.))**2
-    small = 1-(1-ease(b, 0, 1.))**2
-    from scipy.ndimage import gaussian_filter
-    scoop, small = (gaussian_filter(q, n, mode="wrap") for q, n in ((scoop, 46), (small, 30)))
-    big = noise(seed+5, 2, 9, 1.5)
-    h = -.012*scoop-.002*small+.0022*hd+.022*big
-    C = mix(A(.172, .161, .135), A(.216, .204, .170), ease(big+.7*noise(seed+6, 3, 40), -1.4, 1.5))*np.clip(1+.60*(gaussian_filter(det, 1., mode="wrap")-1), .65, 1.35)[..., None]
-    C = mix(C, A(.285, .268, .220), .10*(1-ease(scoop, .35, .75)))
-    C = mix(C, A(.085, .095, .056), .55*ease(noise(seed+8, 2, 22, 1.2), .3, 1.9))
-    C = mix(C, A(.200, .130, .078), .35*ease(noise(seed+9, 2, 14, 1.3), .8, 2.))
-    s = np.clip(.40+.18*ease(big, -1, 1.2), 0, 1)
-    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .35)
+    g = np.random.default_rng(seed)
+    y, x = np.mgrid[0:N, 0:N].astype("f4")/N
+    lie = y+.016*noise(seed+1, 2, 6, 1.5)+.0045*noise(seed+2, 6, 40, 1.)
+    cut = np.sort(g.uniform(0, 1, 11))                      # the joins between beds, 15 to 70 cm apart
+    cut = np.r_[cut[0], cut[1:][np.diff(cut) > .035]]
+    t = (lie % 1.)[..., None]-cut
+    t = np.where(t < 0, t+1, t)
+    bed = t.argmin(-1)
+    up = t.min(-1)                                          # from the join above, downward
+    size = np.diff(np.r_[cut, cut[0]+1])[bed]
+    down = size-up
+    own = g.uniform(-1, 1, len(cut))[bed]
+    soft = ease(noise(seed+5, 3, 14, 1.2), -1.1, .9)        # a join dies away and comes again
+    lip = (1-ease(up, 0, .018))*soft                        # the dark undercut below a join
+    crown = np.exp(-((down-.007)/.007)**2)*soft             # and the worn pale edge above the next
+    run = np.zeros((N, N), "f4")
+    jag = noise(seed+60, 3, 22, 1.5)[:, 0]
+    for n in range(17):                                     # breaks across single beds
+        b = g.integers(len(cut))
+        at = g.random()+.011*np.roll(jag, g.integers(N))[:, None]+(up-.05)*g.uniform(-.35, .35)
+        d = np.abs((x-at+.5) % 1-.5)
+        run = np.maximum(run, np.exp(-(d/g.uniform(.0018, .0045))**1.5)*(bed == b))
+    big = noise(seed+7, 2, 9, 1.5)
+    h = .030*own*ease(up, 0, .03)*ease(down, 0, .03)-.030*lip+.007*crown-.022*run+.0085*hd+.014*big
+    C = mix(A(.112, .108, .094), A(.232, .218, .180), ease(big+.9*own+.4*noise(seed+6, 3, 40), -1.6, 1.7))
+    C = C*np.clip(1+.85*(det-1), .5, 1.6)[..., None]
+    C = mix(C, A(.315, .298, .245), .42*crown)
+    C = mix(C, A(.030, .030, .027), .80*np.maximum(lip**1.3, run))
+    C = mix(C, A(.085, .098, .056), .50*ease(noise(seed+8, 2, 22, 1.2)-.5*own, .3, 1.9))
+    C = mix(C, A(.215, .130, .070), .45*ease(noise(seed+9, 3, 24, 1.2)+.8*lip, 1.0, 2.2))      # rust that weeps out of the joins
+    s = np.clip(.44+.18*ease(big, -1, 1.2)-.3*lip-.2*run, .04, 1)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .55)
     return C, h, s, 4., None, None
 
 

@@ -96,6 +96,7 @@ def pieces(ground):
     for n in AT:
         L = make(n)
         M = L.mesh()
+        L.level = lean(n).T @ np.array([0, 0, 1.])
         if n == 2:
             L.steps(M, 90, 1.5, -7.2, 7.9)
         if n == 9:
