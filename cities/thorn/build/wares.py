@@ -154,7 +154,8 @@ def hung(i, w=.62, h=1.05, seed=0):
     for g, L in ((-1, h), (1, h*r.uniform(.45, .8))):
         n = 5 if L > 1.1 else 4 if L > .75 else 3; T = np.r_[np.linspace(0, 1-.07/L, n-1), 1]          # the last row is its fringe
         G = np.array([[(-w/2+w*s*(1-.05*t), g*(.028+.05*t*(1+math.sin(6*s+seed))), -L*t-.02*math.sin(5*s+1)*t) for s in S] for t in T]); U = band('bolts', u+.02+.46*S[None], np.where(np.arange(n) % 2, .02, .98)[:, None]); c = (1.02-.26*np.abs(np.sin(6*S+seed)))[None]*np.linspace(1, .92, n)[:, None]; F = band('rope', np.array([[0], [.07]]), .1+.8*S[None])
-        for d, k in ((0, 1.), (.012, .6)): Q = G-[0, g*d, 0]; m.grid('wares', Q[:-1], U[:-1], c[:-1]*k, True, (g < 0) == (d == 0)); m.grid('wares', Q[-2:], F, c[-2:]*k*1.05, True, (g < 0) == (d == 0))
+        a = len(m.parts.get('wares', [])); m.grid('wares', G[:-1], U[:-1], c[:-1], True, g < 0); m.grid('wares', G[-2:], F, c[-2:]*1.05, True, g < 0)
+        m.parts['wares'] += [(P[:, ::-1]-[0, g*.008, 0], V[:, ::-1], np.broadcast_to(C, P.shape)[:, ::-1]*.6, -N[:, ::-1]) for P, V, C, N in m.parts['wares'][a:]]          # its wrong side is the same triangles turned over: split the other way, the two would cross
     return m
 
 

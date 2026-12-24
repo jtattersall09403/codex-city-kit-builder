@@ -29,5 +29,12 @@ class Outward(unittest.TestCase):
         for m in (W.hung(1), W.rack('cloth'), W.bale(), W.cart(), W.crate(), W.barrel(), W.coil(), W.sack(), W.steps([]), W.timber(), W.jar()): self.assertLess(self.backs(m, False), .7)
         for m in (W.ropes(), W.strands(), W.drying(), W.trays(), W.carpet()): self.assertLess(self.backs(m, True), .7)
 
+    def test_a_cloths_lining_never_comes_through_it(self):
+        for s in range(9):
+            for h in (.6, .9, 1.25):
+                T = np.concatenate([r[0] for r in self.W.hung(1, .6, h, s).parts['wares']]); S = self.faces._scene(T); x, z = [q.ravel() for q in np.meshgrid(np.linspace(-.27, .27, 60), np.linspace(-.42*h, -.05, 40))]
+                for g in (-1, 1):
+                    k = S.run(np.stack([x, 0*x+g*3, z], 1).astype('f4'), np.tile([0, -float(g), 0], (len(x), 1)).astype('f4')); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.assertFalse(((k >= 0) & (N[k, 1]*g < 0)).any())
+
 
 if __name__ == '__main__': unittest.main()
