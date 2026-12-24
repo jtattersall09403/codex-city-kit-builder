@@ -69,4 +69,4 @@ def ring(m, at, normal, R, bar, stock, row='bar', down=(0, 0, -1), sides=16, col
         t = z * math.tau / 5
         P.append([c + (d * math.cos(q) + x * math.sin(q)) * (R + bar * math.cos(t)) + n * bar * math.sin(t) for q in A])
         U.append([(q * R / stock.metres, float(stock.v(row, z / 5))) for q in A])
-    m.grid(stock.mat, P, U, col, True)
+    m.grid(stock.mat, P, U, col, True, flip=True)

@@ -1365,6 +1365,33 @@
    "by": "Dressing cloud session (docs/briefs/dressing.md)",
    "repo": "kits",
    "updated": "2026-12-24"
+  },
+  {
+   "id": "shared-pieces",
+   "name": "The pieces every place needs",
+   "kind": "furnishing",
+   "repo": "kits",
+   "state": "in work",
+   "look": "Awning, canopy, screen, lantern, full baskets, jars, sacks, crates and barrels, boat, jetty, ladder and stair: one call each, in the caller's own sheets, colours and measures",
+   "branch": "build/shared-pieces",
+   "folders": [
+    "kits/core/lite/wares.py",
+    "kits/core/lite/works.py",
+    "kits/core/sheets/goods.py"
+   ],
+   "places": [],
+   "models": [],
+   "picture": "images/shared/ladder.jpg",
+   "take": "Any place from Coldbrine and Marshgate on: call it with your own stocks (docs/light-kit.md, section 5; tools/shared_proof.py has 45 calls). Finished places keep what they have. Teel-Fen, Tsonac, Thorn, the fort, Highwater, Ysan and Gideon are not changed.",
+   "cost": "measured: baskets, jars, sacks, crates and barrels 165 to 750 triangles; cloth and mats 240 to 450; lanterns 420 to 1,070; screens 810 to 1,500; ladders and stairs 290 to 1,340; piles 820 to 1,910; canopies 1,270 to 2,660; boats 1,690 to 1,890; jetties 2,080 to 2,860 for 7 to 9 m; one to three sheets each, all the caller's own",
+   "own": [
+    "nothing: it is everybody's; the counter, the rig, the lamp foot and the colours are each place's own"
+   ],
+   "held": [
+    "the shut crate and barrel, the tied sack, the empty basket and the plain pot of kits/core/furnish/table.json"
+   ],
+   "by": "Shared pieces cloud session (docs/briefs/shared-pieces.md)",
+   "updated": "2026-12-24"
   }
  ]
 }
