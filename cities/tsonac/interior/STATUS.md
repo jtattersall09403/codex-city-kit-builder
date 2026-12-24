@@ -30,7 +30,6 @@ Nothing has been loaded in the game.
 - What was seen and left, one line each: "Left at 90" in `progress/WORKLOG.md`.
 - Fourteen lamps burn without lighting anything, because five lights already reach those spots. Each says so in its row (`light: false`, `why`).
 - The Raft Store's east window is 2.2 m wide outside and 1.5 m inside, because the loft and its stair meet that wall.
-- Answers needed on #4: whether the small carved and corded tree may stay; whether the masons' slab is exported as a door that locks.
 - Proof of the furnished rooms on the game's real shapes, which skyrim-argonia runs. Its intake lays the loose items: always held ones, from the `goods` rows.
 
 ## What is ours and not the shared recipe's, and why

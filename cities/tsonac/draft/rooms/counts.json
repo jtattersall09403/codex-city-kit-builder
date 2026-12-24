@@ -1,6 +1,6 @@
 {
  "rooms": 27,
- "models": 951,
+ "models": 952,
  "sheets": {
   "ashlar": 8.0,
   "basalt": 2.0,
@@ -335,11 +335,11 @@
    "faults": 0
   },
   "Xanmeer": {
-   "triangles": 98107,
-   "draws": 511,
-   "solids": 340,
-   "placed": 275,
-   "models": 145,
+   "triangles": 98205,
+   "draws": 512,
+   "solids": 342,
+   "placed": 276,
+   "models": 146,
    "sheets": 15,
    "textureMB": 62.0,
    "lights": 29,
@@ -511,14 +511,14 @@
    "solids": 1
   },
   "ARGTsoInBeamStone16Eye0": {
-   "triangles": 775,
-   "corners": 1455,
+   "triangles": 776,
+   "corners": 1458,
    "shapes": 2,
    "solids": 1
   },
   "ARGTsoInBeamStone24Eye0": {
-   "triangles": 1195,
-   "corners": 2239,
+   "triangles": 1196,
+   "corners": 2242,
    "shapes": 2,
    "solids": 1
   },
@@ -2616,7 +2616,13 @@
    "shapes": 3,
    "solids": 1
   },
-  "ARGTsoInGateLeaf150250": {
+  "ARGTsoInGateFrame150250": {
+   "triangles": 90,
+   "corners": 168,
+   "shapes": 1,
+   "solids": 2
+  },
+  "ARGTsoInGateLeaf154250": {
    "triangles": 272,
    "corners": 450,
    "shapes": 2,
@@ -4885,14 +4891,14 @@
    "solids": 1
   },
   "ARGTsoInStandard2": {
-   "triangles": 2591,
-   "corners": 3378,
+   "triangles": 2592,
+   "corners": 3379,
    "shapes": 5,
    "solids": 1
   },
   "ARGTsoInStandard3": {
-   "triangles": 2514,
-   "corners": 3435,
+   "triangles": 2515,
+   "corners": 3438,
    "shapes": 5,
    "solids": 1
   },
@@ -4927,8 +4933,8 @@
    "solids": 5
   },
   "ARGTsoInSteps92220Slab05Soot123": {
-   "triangles": 270,
-   "corners": 279,
+   "triangles": 271,
+   "corners": 280,
    "shapes": 1,
    "solids": 5
   },

@@ -140,7 +140,7 @@ def start(r, **k):
 
 @room
 def TreeMindersHall():
-    """The tree-minder's teaching hall and spell shop. A screen of the Hist in dark cord, lit from behind, ends the room; the
+    """The tree-minder's teaching hall and spell shop. A screen with a tree worked in dark cord, lit from behind, ends the room; the
     teaching floor lies one step down before it, and Akeeta-Sul and the pupil sleep behind the timber wall."""
     r = new('TreeMindersHall', '''
 AAAAAAAAAA
@@ -999,7 +999,7 @@ AAAAAAAAAAAAAAAAAAAAAAAA
     r.stack(low, -4, 1, z=-DOWN)
     # The masons' cut once the elders have it closed: fitted stone in the broken wall, the sawn block and the spoil gone.
     r.other = dict(id='masons-cut', now='open', gone=('Block', 'Heap'), put=[r.make('cutfill', (4,), 13 - 4, 6 + 1, -DOWN)])
-    r.gates = [dict(id='masons-gate', model=r.gate, note='A slab that swings on a pin at its south edge. It stands open here; closed it fills the opening.')]
+    r.gates = [dict(id='masons-gate', model=r.gate, note='A slab that swings on a pin at its south edge, hung in its own frame. The door row has it shut, and it locks. The pictures show it open.')]
     eye(r, 'door', 22.4, 8, 6, 8)
     eye(r, 'pier', 18.6, 7.2, 17.4, 3.9, tz=1.5)
     eye(r, 'well', 9.6, 12.9, 2, 14.6, tz=.3)
@@ -1048,7 +1048,9 @@ FFFFFFFFFFFMMMMMMMM.
     r.free('oldbowl', (), 11.95, 13.9)
     r.free('oldbowl', (), 12.1, 6.9)
     r.free('oldplinth', (.95, .8), 5.6, 7.7)
-    leaf = r.free('gateleaf', (1.5, 2.5), 11.3, 9.05, -4)
+    face, jamb = 11 + .32 / U, 10 - .75 / U                 # the slab hangs on the cut's side of the arch, its pin at the south jamb
+    r.free('gateframe', (1.5, 2.5), face, jamb, 90)
+    leaf = r.free('gateleaf', (1.54, 2.5), face + .235 / U, jamb - .02 / U, -6)
     r.gate = up.gate = leaf.key
     # The cut: three Velothi seats on the north wall, the sawn block on its chocks, the spoil under the breach.
     for i in (13.8, 16.0):

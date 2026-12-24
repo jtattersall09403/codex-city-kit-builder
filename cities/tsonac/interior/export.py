@@ -7,7 +7,7 @@ from above, and a turned thing looks along its own +y.
 """
 import hashlib, json, os, shutil, sys, time
 from collections import Counter
-from math import atan2, cos, pi, sin
+from math import atan2, cos, pi, radians, sin
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -198,6 +198,7 @@ def main(out=WORK / 'draft'):
         size[f.split('.')[0].removeprefix('TsoIn_').removesuffix('_n').removesuffix('_g')] += b
     print('sheets', len(tex), round(sum(size.values()) / 2 ** 20, 1), 'MB', round(time.time() - t0, 1), 's', flush=True)
     bases = {k: dict(edid=k, sig='FURN' if k in made else 'STAT', model=f'{FOLDER}\\{k}.nif', obnd=bounds(p)) for k, p in sorted(pieces.items())}
+    gate = []
     counts = dict(rooms=len(laid), models=len(pieces), sheets={m: round(b / 2 ** 20, 2) for m, b in sorted(size.items())}, perRoom={},
                   pieces={k: got[k] for k in sorted(got)})
     shutil.rmtree(DRAFT, ignore_errors=True)
@@ -218,6 +219,11 @@ def main(out=WORK / 'draft'):
             for side in (-1, 1)[:d['leaves']]:             # modelled from its hinge, so it is hung at the jamb, its outer face outward as in the street
                 at = x + side * half * cos(a), y + side * half * sin(a), z
                 rows.append(dict(mesh=d['base'], type='DOOR', slot=d['slot'], position=[round(v * G, 3) for v in at], yaw=round(-(a if side < 0 else a + pi) % (2 * pi), 5), scale=1, section=f'Tsonac/{n}'))
+        for q in rec['gates']:                             # a slab inside the room is a door that locks: shut in its frame, `open` the way it stands swung back
+            for row in rows:
+                if row['mesh'] == where[n, q['model']]:
+                    row.update(type='DOOR', slot=f"Tsonac/{n}.{q['id']}", yaw=round(row['yaw'] - (pi / 2 + radians(6)), 5), open=row['yaw'])
+                    gate.append(dict(slot=row['slot'], sig='DOOR', base=row['mesh'], building=n, role='inner', kind='swing', partner=None, locks=True, starts='shut', hinge='the pin', room=f'rooms/{n}', position=row['position'], yaw=row['yaw'], open=row['open']))
         rec['refs'] = [dict(id=f"tsonac/{hashlib.sha1(f'{n}/{i}/{q['mesh']}'.encode()).hexdigest()[:16]}", **q) for i, q in enumerate(rows)]
         if hasattr(r, 'other'):                            # what goes and what comes when the room changes state
             o = r.other
@@ -239,6 +245,7 @@ def main(out=WORK / 'draft'):
             f.write_text(body)
         if rec['faults']:
             print('  ', n, rec['faults'])
+    (DRAFT / 'interactions.json').write_text(json.dumps(gate, indent=1) + '\n')
     (DRAFT / 'bases.json').write_text(json.dumps(bases, separators=(',', ':')).replace('},"', '},\n"') + '\n')
     (DRAFT / 'counts.json').write_text(json.dumps(counts, indent=1) + '\n')
     v = counts['perRoom'].values()

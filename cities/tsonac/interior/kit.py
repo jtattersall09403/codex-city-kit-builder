@@ -922,7 +922,7 @@ def sconce():
 
 
 def treescreen(w=2.4, h=1.95):
-    """The tree-minders' screen: the Hist worked in dark cord on fine reed cloth, a lit pane's depth behind it."""
+    """The tree-minders' screen: a tree worked in dark cord on fine reed cloth by people's hands, a lit pane's depth behind it."""
     p = Piece(f'TreeScreen-{int(w * 100)}')
     p.face('tree', [(-w / 2, 0, .42), (w / 2, 0, .42), (w / 2, 0, .42 + h), (-w / 2, 0, .42 + h)], uv=[(0, 0), (1, 0), (1, 1), (0, 1)], two=True)
     for x in (-w / 2, w / 2):
@@ -1187,6 +1187,17 @@ def gateleaf(w=1.5, h=2.5, t=.22):
             p.relief('relief', 'panel-maze', .16, w - .16, .06, h - .06, u0=px - .12 / e, v0=py + ph + z0 / e, lift=.035, s=e, wrap=0, tall=1024, tint=(.40, .41, .40))
     p.tube('basalt', (0, t / 2, 0), (0, t / 2, h + .05), .055, n=6)
     p.solid(0, 0, 0, w, t, h)
+    return p
+
+
+def gateframe(w=1.5, h=2.5):
+    """What the sealed slab hangs in, on the face of a wall that looks to -y: a socket stone over it, a sill with the pin's hole, and the stop it closes on."""
+    p = Piece(f'GateFrame-{int(w * 100)}-{int(h * 100)}')
+    p.box('basalt', -.30, -.34, h + .03, w + .24, .02, h + .30, .03, tint=(1.15, 1.1, 1.05))
+    p.box('basalt', -.24, -.32, 0, w + .18, .02, .035, .012, 'z', tint=(1.1, 1.05, 1.0))
+    p.box('basalt', w + .03, -.27, .03, w + .17, .02, h + .04, .02, 'zZ', tint=(1.15, 1.1, 1.05))
+    p.solid(-.30, -.34, h + .03, w + .24, 0, h + .30)
+    p.solid(w + .03, -.27, 0, w + .17, 0, h)
     return p
 
 
@@ -1510,6 +1521,6 @@ def lantern(drop=.9):
 
 
 MAKERS = {'_style': style, '_low': lambda st, d: f"{st.partition(':')[0]}:{max(style(st)['h'], 3.58) + d:.2f}", '_bed': dict(pole=.17, plank=.16, mat=.06), 'oldpier': aged(pier), 'oldbeam': aged(beam), 'oldplinth': aged(plinth), 'oldbench': aged(bench), 'oldbowl': aged(firebowl), 'firebowl': firebowl,
-          **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
+          **{f.__name__: f for f in (pointvault, pointend, crag, crown, breach, cutfill, coldstone, gateleaf, gateframe)}, **{f.__name__: f for f in (wall, door, light, niche, opening, partition, post, floor, riser, steps, deck, beam, corbel, vault, gable, well,
                                   pier, stub, bench, bunk, tier, counter, oven, firepit, basin, screen, table, plinth, rack, rail, hangpole, drain,
                                   ladder, bowl, lantern, parapet, fascia, course, stairwall, hatch, gate, treescreen, sconce, rubbleheap, block, arch)}, **fittings.MAKERS}

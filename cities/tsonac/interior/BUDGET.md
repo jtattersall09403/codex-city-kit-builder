@@ -4,7 +4,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 
 **The budgets.** A home may use 15,000 to 40,000 triangles and the Xanmeer 190,000. Nine rooms in ten stay under 1,085 draws. A piece uses 6,000 triangles at most. At most 6 lights may reach a spot; here it is never more than 5.
 
-**Middle room:** 16,916 triangles and 134 draws. **Pieces:** 951 models, middle 249 triangles, most 4,280.
+**Middle room:** 16,916 triangles and 134 draws. **Pieces:** 952 models, middle 248 triangles, most 4,280.
 
 | Room | Triangles | Draws | Placed | Models | Sheets | Texture MB | Lights |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Written by `budget.py` from the counts the export measured. A room is counted em
 | SmokeHouse | 34,910 | 139 | 69 | 38 | 12 | 56.0 | 8 |
 | TreeMindersHall | 27,261 | 154 | 65 | 47 | 8 | 41.3 | 10 |
 | Wheelwright | 6,184 | 62 | 25 | 25 | 7 | 30.7 | 5 |
-| Xanmeer | 98,107 | 511 | 275 | 145 | 15 | 62.0 | 29 |
+| Xanmeer | 98,205 | 512 | 276 | 146 | 15 | 62.0 | 29 |
 
 ## Sheets
 
