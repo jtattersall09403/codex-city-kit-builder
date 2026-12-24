@@ -529,6 +529,197 @@ def _(m):
         post(m, q, 0, .165, .825, BALUSTER, TAR, 8)
 
 
+# ---------------------------------------------------------------- whose room it is: the council, the temple, the Company, the Ring
+def paint(m, ring, y, cell='linen', col=1.):
+    """One colour of a painted sheet, facing -y: ring of (x, z), counter-clockwise from the front, a hair before what it lies on."""
+    ring = np.asarray(ring, float)
+    if (ring[:, 0] * np.roll(ring[:, 1], -1) - np.roll(ring[:, 0], -1) * ring[:, 1]).sum() < 0:
+        ring = ring[::-1]
+    v = 1 - J.cloth.cells(J.CLOTH)[cell][1] - .068                                           # the part of the cloth that has no band
+    lo, d = ring.min(0), max(float(np.ptp(ring, axis=0).max()), 1e-6)
+    m.poly('cloth', np.column_stack((ring[:, 0], np.full(len(ring), y), ring[:, 1])), np.column_stack((ring[:, 0] / J.cloth.METRES, v + (ring[:, 1] - lo[1]) / d * .055)), col)
+
+
+def roll(m, a, b, r, col=.86, tied=True):
+    """A rolled paper from a to b, open at its ends, a tape round its middle."""
+    a, b = np.array(a, float), np.array(b, float)
+    t = (b - a) / np.linalg.norm(b - a)
+    u = np.cross(t, (0, 0, 1.))
+    u /= np.linalg.norm(u)
+    w = np.cross(u, t)
+    A = np.linspace(0, math.tau, 9)[:-1]
+    ring = lambda p, q: [p + q * (math.cos(k) * u + math.sin(k) * w) for k in A]
+    P, Q = ring(a, r), ring(b, r)
+    for i in range(8):
+        j = (i + 1) % 8
+        m.quad('cloth', P[j], P[i], Q[i], Q[j], [(.31, .06), (.31, .10), (.60, .10), (.60, .06)], col)
+    for R, c, s in ((P, a, -1), (Q, b, 1)):
+        I = [p * .5 + c * .5 - s * t * .012 for p in R]                                      # wound: the end goes in towards its middle
+        for i in range(8):
+            j = (i + 1) % 8
+            q = (R[i], R[j], I[j], I[i])
+            m.quad('cloth', *(q if s > 0 else q[::-1]), [(.31, .06), (.31, .10), (.33, .10), (.33, .06)], col * .72)
+        m.poly('cloth', I if s > 0 else I[::-1], [(.3 + .01 * math.cos(k), .08 + .01 * math.sin(k)) for k in A], col * .4)
+    if tied:
+        c = (a + b) / 2
+        for i, (p, q) in enumerate(zip(ring(c - t * .008, r + .0015), ring(c + t * .008, r + .0015))):
+            n = (i + 1) % 8
+            p1, q1 = ring(c - t * .008, r + .0015)[n], ring(c + t * .008, r + .0015)[n]
+            m.quad('cloth', p1, p, q, q1, [(.31, .81), (.31, .83), (.33, .83), (.33, .81)], .9)
+
+
+@piece('roll rack', 'wall shelf', 'hung', 'the council and its court: what was decided, rolled, tied and kept in sight', 'letter rack, pigeonhole case (letters, not records; the case stands on the floor)')
+def _(m):
+    zs = (.10, .36, .62)
+    for i in (-1, 0, 1):
+        wd(m, i * .52 - .022, i * .52 + .022, .088, .112, 0, .92, TAR)
+        for z in zs:                                                                         # an arm with a lifted end, so that nothing rolls off
+            side(m, [(.09, z - .06), (.09, z), (-.10, z), (-.115, z + .055), (-.135, z + .055), (-.125, z - .025), (.02, z - .035)], i * .52 - .013, i * .52 + .013, TAR)
+    for z in (.02, .85):
+        wd(m, -.60, .60, .078, .100, z, z + .045, TAR)
+    r = np.random.default_rng(21)
+    for t, z in enumerate(zs):
+        n = (4, 3, 4)[t]
+        for k in range(n):
+            q, L, x = .045 - k * .047 if k < 3 else .022, r.uniform(.40, .59), r.uniform(-.09, .09)
+            h = z + .023 if k < 3 else z + .064
+            L = min(L, .60 - abs(x))
+            roll(m, (x - L, q, h), (x + L, q, h), .0225, .62 + .32 * r.random())
+
+
+@piece('sea chart', 'wall map', 'hung', 'a house that lives by ships: its own water, drawn large', 'wall map (all of Tamriel and no harbour in it), painting (a ship and no course)')
+def _(m):
+    X, Z = .98, 1.36
+    paint(m, [(-X + .05, .05), (X - .05, .05), (X - .05, Z - .05), (-X + .05, Z - .05)], .018, 'linen', 1.12)
+    flat(m, [(-X + .03, .03), (X - .03, .03), (X - .03, Z - .03), (-X + .03, Z - .03)], .022, .036, OAK, .7)
+    for z in (0, Z - .06):
+        wd(m, -X, X, -.012, .036, z, z + .06, OAK, arris=.012)
+    for i in (-1, 1):
+        wd(m, i * (X - .03) - .03, i * (X - .03) + .03, -.010, .036, .055, Z - .055, OAK, arris=.012)
+        for z in (.03, Z - .03):
+            strap(m, (i * (X - .10), -.0125, z), (i * X, -.0125, z), .062, .004, BRONZE, (0, -1, 0))
+    # the bay: land west, north and east of it, the river mouths let into the north shore, islands in the south
+    E = lambda x, z: (x * (X - .06), .06 + z * (Z - .12))
+    west = [(-1, .30), (-.80, .34), (-.72, .46), (-.60, .50), (-.58, .60), (-.46, .64), (-.40, .74), (-.31, .77), (-.29, 1), (-1, 1)]
+    mid = [(-.25, 1), (-.27, .76), (-.12, .73), (-.02, .79), (.10, .75), (.14, .83), (.12, 1)]
+    east = [(.17, 1), (.19, .82), (.30, .74), (.33, .62), (.46, .58), (.44, .46), (.60, .40), (.62, .26), (.76, .20), (.80, .06), (1, 0), (1, 1)]
+    isles = [[(-.36, .30), (-.24, .26), (-.16, .32), (-.22, .40), (-.33, .39)], [(.06, .44), (.14, .42), (.17, .50), (.09, .52)], [(.22, .16), (.33, .13), (.37, .21), (.27, .24)], [(-.62, .12), (-.52, .10), (-.50, .17), (-.60, .19)]]
+    for ring in (west, mid, east, *isles):
+        P = np.array([E(*p) for p in ring])
+        c = P.mean(0)
+        paint(m, P, .0168, 'ochre', .74)
+        for a, b in zip(ring, ring[1:] + ring[:1]):                                          # the shore, inked
+            if max(abs(a[0]), abs(b[0])) < .999 or a[0] != b[0]:
+                if a[1] == b[1] == 1:
+                    continue
+                p, q = np.array(E(*a)), np.array(E(*b))
+                n = np.array([-(q - p)[1], (q - p)[0]]) / np.linalg.norm(q - p) * .0045
+                paint(m, [p - n, q - n, q + n, p + n], .0158, 'blue', .55)
+    o = np.array(E(-.02, .20))
+    for k in range(16):                                                                      # courses run from the rose over the open water
+        t = k * math.tau / 16 + .1
+        d = np.array([math.cos(t), math.sin(t)])
+        L = min((X - .07 - abs(o[0])) / max(abs(d[0]), .01), ((Z - .07 - o[1]) if d[1] > 0 else (o[1] - .07)) / max(abs(d[1]), .01), .62)
+        n = np.array([-d[1], d[0]]) * .0016
+        paint(m, [o - n, o + d * L - n, o + d * L + n, o + n], .0172, 'red', .8)
+    for k in range(8):
+        t = k * math.tau / 8
+        d, L = np.array([math.cos(t), math.sin(t)]), .125 if k % 2 == 0 else .075
+        n = np.array([-d[1], d[0]])
+        paint(m, [o, o + d * L * .28 - n * L * .2, o + d * L], .0150, 'blue', .8)
+        paint(m, [o, o + d * L, o + d * L * .28 + n * L * .2], .0150, 'red', 1.05)
+
+
+@piece('sample case', 'small low shelf', 'shelf', 'a merchant house: a box from each hold, open for a buyer\'s hand', 'low shelf, crate (nothing on them shows what the house sells)')
+def _(m):
+    x, S = .62, TAR
+    for i in (-1, 1):
+        side(m, [(-.29, 0), (-.24, 0), (-.24, .74), (.24, .92), (.24, 0), (.29, 0), (.29, 1.05), (-.29, .83)], i * (x + .015) - .018, i * (x + .015) + .018, S)
+        wd(m, i * (x + .015) - .014, i * (x + .015) + .014, -.25, .25, .10, .16, S)
+    boards(m, -x, x, -.24, .25, .15, .172, 3, S)
+    wd(m, -x, x, -.285, -.262, .70, .82, S)
+    wd(m, -x, x, .262, .285, .12, 1.05, S, .9, beam=False)
+    k = (.22 / .58)
+    Y = lambda t: -.265 + .53 * t
+    top = lambda y: .815 + (y + .265) * k
+    m.quad(S.mat, (-x, -.262, .735), (x, -.262, .735), (x, .262, .735 + .524 * k), (-x, .262, .735 + .524 * k), [(0, .1), (1, .1), (1, .2), (0, .2)], .5)
+    for t in (0, .5, 1):
+        side_y = Y(t)
+        wd(m, -x, x, side_y - .008, side_y + .008, top(side_y) - .085, top(side_y) + .006, S, 1.05, beam=False)
+    for q in np.linspace(-x, x, 6)[1:-1]:
+        side(m, [(-.262, top(-.262) - .085), (.262, top(.262) - .085), (.262, top(.262) + .002), (-.262, top(-.262) + .002)], q - .006, q + .006, S)
+    w = 2 * x / 5
+    goods = [('cloth', .80, 1.0), ('cloth', .485, .62), ('fibre', .3, .8), ('cloth', .0, .75), ('slab', .3, 1.25), ('cloth', .485, 1.), ('oak', .3, .7), ('cloth', .80, .62), ('fibre', .5, .5), ('cloth', .0, .35)]
+    r = np.random.default_rng(12)
+    for n, (mat, v, c) in enumerate(goods):                                                   # grain, salt, dyestuff, resin, cut cloth: heaped to the rim
+        a, b = -x + (n % 5) * w + .010, -x + (n % 5 + 1) * w - .010
+        y0, y1 = (Y(0) + .012, Y(.5) - .012) if n < 5 else (Y(.5) + .012, Y(1) - .012)
+        g = np.empty((5, 5, 3))
+        for i, s in enumerate(np.linspace(0, 1, 5)):
+            for j, u in enumerate(np.linspace(0, 1, 5)):
+                y = y0 + (y1 - y0) * s
+                rise = .045 * math.sin(math.pi * s) * math.sin(math.pi * u) + (r.uniform(-.004, .006) if 0 < i < 4 and 0 < j < 4 else 0)
+                g[i, j] = (a + (b - a) * u, y, top(y) - .035 + rise)
+        U = np.stack(np.broadcast_arrays(np.linspace(.3, .42, 5)[None], (1 - v - np.linspace(.02, .07, 5))[:, None] if mat == 'cloth' else np.linspace(v, v + .08, 5)[:, None]), -1)
+        m.grid(mat, g, U, c)
+    boards(m, -x - .02, x + .02, .20, .30, 1.045, 1.067, 1, S)
+    for q in np.linspace(-x + w / 2, x - w / 2, 5):                                           # a bronze plate to each
+        strap(m, (q - .035, -.2855, .775), (q + .035, -.2855, .775), .03, .003, BRONZE, (0, -1, 0))
+
+
+@piece('votive stand', 'candle stand', 'store', 'a temple: a light for everyone who asked for something', 'candle stand, table candle (one person\'s light)')
+def _(m):
+    W = ((-.17, .52, 9), (0, .72, 8), (.17, .92, 9))
+    for i in (-1, 1):
+        bar(m, (i * .50, -.24, .0), (i * .50, .22, .90), .030, .014, IRON, up=(1, 0, 0))
+        bar(m, (i * .50, .23, .0), (i * .50, .23, .93), .026, .026, IRON)
+        bar(m, (i * .50, -.24, .03), (i * .50, .23, .03), .026, .014, IRON, up=(1, 0, 0))
+        for y, z, _n in W[:2]:
+            bar(m, (i * .50, y - .05, z - .012), (i * .50, .23, z - .012), .014, .022, IRON, up=(0, 0, 1))
+    bar(m, (-.50, .23, .20), (.50, .23, .20), .022, .014, IRON)
+    r = np.random.default_rng(31)
+    for y, z, n in W:
+        strap(m, (-.53, y, z - .006), (.53, y, z - .006), .124, .012, BRONZE)
+        for j in (-1, 1):
+            bar(m, (-.535, y + j * .062, z + .002), (.535, y + j * .062, z + .002), .008, .028, BRONZE, 1.1)
+        for k, q in enumerate(np.linspace(-.46, .46, n)):
+            if r.random() < .12:                                                              # a stub, burnt to its cup
+                L = .018
+            else:
+                L = .06 + .15 * r.random()
+            f, X = .016 + .006 * r.random(), q + r.uniform(-.012, .012)
+            m.lathe('cloth', (X, y, z), [(f * 1.7, 0), (f * 1.25, .008), (f, .018), (f * .97, L), (f * .55, L - .003)], 6, .96, vscale=9., wraps=.02)
+            pale(m)
+            craft.pin(m, (X, y, z + L - .006), (X + .002, y, z + L + .012), .0018, IRON, 'worn', 3, (False, True))
+
+
+@piece('grille counter', 'counter', 'table', 'whoever pays out money to people he does not trust', 'counter, panelled screen (one hides nothing, one sells nothing)',
+       tops=((.95, .78, .15, -.17, None),), bands=(0, .05, .3, .9, 1.0, 1.35, 1.9), across=True)
+def _(m):
+    x, y = carcass(m, 1.72, .70, .95, TAR)
+    panelled(m, -x + .03, x - .03, .07, .89, y + .026, 3, TAR, n=1)
+    boards(m, -x + .03, x - .03, y - .008, y + .003, .05, .90, 6, TAR, along='z')
+    ends(m, x, y, .045, .89, TAR)
+    boards(m, -x + .03, x - .03, -y + .02, y - .002, .42, .445, 2, TAR)
+    Yg = .10
+    for q in (-.83, .83):
+        wd(m, q - .028, q + .028, Yg - .028, Yg + .028, .95, 1.98, TAR)
+    for q in (-.24, .24):
+        wd(m, q - .020, q + .020, Yg - .022, Yg + .022, .95, 1.94, TAR)
+    wd(m, -.88, .88, Yg - .045, Yg + .045, 1.94, 2.0, TAR, arris=.012)
+    wd(m, -.80, .80, Yg - .020, Yg + .020, 1.30, 1.345, TAR)
+    for a, b in ((-.81, -.26), (.26, .81)):
+        wd(m, a, b, Yg - .018, Yg + .018, .955, .985, TAR)
+        for q in np.linspace(a, b, 6)[1:-1]:
+            bar(m, (q, Yg, .98), (q, Yg, 1.305), .014, .014, IRON)
+    for q in np.linspace(-.81, .81, 15)[1:-1]:                                                # flat iron, riveted where it crosses; the middle stands open below
+        if min(abs(q - .24), abs(q + .24)) > .03:
+            bar(m, (q, Yg - .004, 1.34), (q, Yg - .004, 1.945), .020, .005, IRON, up=(0, 1, 0))
+    for z in (1.50, 1.65, 1.80):
+        bar(m, (-.81, Yg + .003, z), (.81, Yg + .003, z), .020, .005, IRON, up=(0, 1, 0))
+    strap(m, (-.20, .30, .9505), (.20, .30, .9505), .10, .004, BRONZE)                        # worn bright where the coin slides
+
+
 # ---------------------------------------------------------------- the boats and the harbour
 @piece('chart table', 'desk', 'table', 'a master or a pilot; the rim holds things in a swell', 'desk (things slide off it at sea)', tops=((.835, .56, .32, 0, None),))
 def _(m):
@@ -1031,6 +1222,8 @@ def entry(name):
     out['tops'] = [dict(z=z, outline=[[-x, c - y], [x, c - y], [x, c + y], [-x, c + y]], head=head) for z, x, y, c, head in q['tops']]
     if q['kind'] in ('table', 'shelf', 'station'):
         out['use'] = [dict(side='-y', stand=[0., round(float(lo[1]) - STAND, 3)])]
+        if q['more'].get('across'):                        # he who is served stands on the other side
+            out['use'].append(dict(side='+y', stand=[0., round(float(hi[1]) + STAND, 3)]))
     if q['kind'] == 'table' and 'bears' in held[q['like']]:
         out['bears'] = held[q['like']]['bears']
     if q['kind'] == 'seat':

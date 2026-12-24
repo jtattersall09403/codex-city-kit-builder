@@ -280,8 +280,12 @@ class Fit:
         # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
         if self.things:
-            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, use=USES[self.name]['use'], open=USES[self.name]['open'], gives=USES[self.name]['gives'], things=self.things,
+            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, **OWNER.get(self.name, {}), kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, use=USES[self.name]['use'], open=USES[self.name]['open'], gives=USES[self.name]['gives'], things=self.things,
                                                               left_free=[*self.free, *(dict(id=f"{r['id']}-full", at=r['id'], why='its weapons are fixed to it') for r in self.things if r.get('piece') == 'weapon rack'), *OPEN.get(self.name, [])])))
+
+
+# whose room it is, and which side of the owner's business it shows, as the programme's table says
+OWNER = {r['room']: {k: r[k] for k in ('whose', 'side') if r.get(k)} for r in json.loads((HERE.parent / 'programme.json').read_text())['rooms'] if r.get('whose')}
 
 
 # What every building is for: who has it, its use before and now, when its door is open ('-': locked, or a boat's own), what a player can do or take there, the
