@@ -1,0 +1,460 @@
+{
+ "spaces": [
+  {
+   "id": "Trader",
+   "name": "The stone-seller's deck",
+   "use": "yard",
+   "for": "the stone-seller's tent and shop: her goods stand on the open deck, she sleeps behind them with the mason",
+   "holder": "the stone-seller",
+   "ground": 205.0,
+   "outline": [
+    [
+     220521.9,
+     135270.4
+    ],
+    [
+     220983.9,
+     135270.4
+    ],
+    [
+     220983.9,
+     135732.4
+    ],
+    [
+     220521.9,
+     135732.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220752.9,
+      135298.4,
+      205.0
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220752.9,
+       135298.4,
+       205.0
+      ],
+      [
+       220752.9,
+       135571.4,
+       205.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220752.9,
+      135179.4,
+      291.0
+     ],
+     "target": [
+      220752.9,
+      135571.4,
+      265.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Buyer",
+   "name": "The Thorn buyer's lodging",
+   "use": "yard",
+   "for": "the lodging of the buyer who takes Ysan's stone for the broker in Thorn",
+   "holder": "the Thorn buyer",
+   "ground": 186.9,
+   "outline": [
+    [
+     220115.9,
+     133275.4
+    ],
+    [
+     220577.9,
+     133275.4
+    ],
+    [
+     220577.9,
+     133737.4
+    ],
+    [
+     220115.9,
+     133737.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220346.9,
+      133709.4,
+      186.9
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220346.9,
+       133709.4,
+       186.9
+      ],
+      [
+       220346.9,
+       133436.4,
+       186.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220346.9,
+      133828.4,
+      275.0
+     ],
+     "target": [
+      220346.9,
+      133436.4,
+      246.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Burners",
+   "name": "The lime-burner's tent",
+   "use": "yard",
+   "for": "the lime-burner's tent, with a second bed kept made up for a carver or anyone who needs it",
+   "holder": "the lime-burner",
+   "ground": 178.4,
+   "outline": [
+    [
+     220388.9,
+     132456.4
+    ],
+    [
+     220850.9,
+     132456.4
+    ],
+    [
+     220850.9,
+     132918.4
+    ],
+    [
+     220388.9,
+     132918.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220619.9,
+      132890.4,
+      178.4
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220619.9,
+       132890.4,
+       178.4
+      ],
+      [
+       220619.9,
+       132617.4,
+       178.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220619.9,
+      133009.4,
+      273.4
+     ],
+     "target": [
+      220619.9,
+      132617.4,
+      238.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Divers",
+   "name": "The divers' tent",
+   "use": "yard",
+   "for": "the divers' tent, nearest the water: a diver and a boatman, and what the bight has given up",
+   "holder": "the diver",
+   "ground": 131.6,
+   "outline": [
+    [
+     223335.9,
+     135137.4
+    ],
+    [
+     223797.9,
+     135137.4
+    ],
+    [
+     223797.9,
+     135599.4
+    ],
+    [
+     223335.9,
+     135599.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      223566.9,
+      135165.4,
+      131.6
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       223566.9,
+       135165.4,
+       131.6
+      ],
+      [
+       223566.9,
+       135438.4,
+       131.6
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      223566.9,
+      135046.4,
+      226.2
+     ],
+     "target": [
+      223566.9,
+      135438.4,
+      191.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Fire",
+   "name": "The cook fire",
+   "use": "yard",
+   "for": "the cook fire of the landing, between the trader's tent and the highest pile",
+   "holder": "everyone at Ysan",
+   "ground": 183.0,
+   "outline": [
+    [
+     220906.9,
+     134871.4
+    ],
+    [
+     221368.9,
+     134871.4
+    ],
+    [
+     221368.9,
+     135445.4
+    ],
+    [
+     220906.9,
+     135445.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      221158.9,
+      134899.4,
+      183.0
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       221158.9,
+       134899.4,
+       183.0
+      ],
+      [
+       221144.9,
+       135151.4,
+       183.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      221144.9,
+      134759.4,
+      289.8
+     ],
+     "target": [
+      221144.9,
+      135151.4,
+      243.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Shed",
+   "name": "The loading shed",
+   "use": "yard",
+   "for": "the loading shed: goods wait in it for a boat, and its keeper sleeps in it",
+   "holder": "the shed's keeper",
+   "ground": 122.4,
+   "outline": [
+    [
+     222705.9,
+     135480.4
+    ],
+    [
+     223111.9,
+     135480.4
+    ],
+    [
+     223111.9,
+     135774.4
+    ],
+    [
+     222705.9,
+     135774.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      222845.9,
+      135487.4,
+      122.4
+     ],
+     "from": "the street",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       222845.9,
+       135487.4,
+       122.4
+      ],
+      [
+       222908.9,
+       135627.4,
+       122.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      222845.9,
+      135333.4,
+      248.0
+     ],
+     "target": [
+      222908.9,
+      135627.4,
+      182.4
+     ]
+    }
+   ]
+  }
+ ]
+}

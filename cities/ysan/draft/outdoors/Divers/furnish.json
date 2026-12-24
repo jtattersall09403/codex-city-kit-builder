@@ -1,0 +1,17 @@
+{"room": "Divers", "kind": "home", "about": "the divers' tent, nearest the water: a diver and a boatman, and what the bight has given up", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-e"}, "user": "the diver", "must": true, "why": "the side that hears the water", "pose": [-10.22, 10.62, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-w"}, "user": "the boatman", "must": true, "why": "he sleeps through anything", "pose": [-12.98, 10.62, 0.0, 3.1416], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "back"}, "owner": "the diver", "contents": "household", "lock": 0, "why": "dry clothes for two", "pose": [-11.6, 11.55, 0.0, 0.0], "form": "ware:OakChestStore"},
+  {"id": "bench", "piece": "bench", "role": "seat", "put": {"fills": "wares"}, "user": "the boatman", "why": "nets are mended here in the light", "pose": [-9.65, 6.75, 0.0, 0.0], "form": "King of the Murkmire.esp:08EACA"},
+  {"id": "nets", "piece": "net basket", "role": "store", "put": {"fills": "store"}, "user": "the diver", "why": "the bag she brings things up in", "pose": [-13.95, 6.8, 0.0, 3.1416], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "nets", "side": "left", "gap": 0.15}, "user": "the diver", "why": "the line tied to a diver's waist", "pose": [-13.266, 6.8, 0.0, 3.1416], "form": "ware:RopeCoil"},
+  {"id": "fish", "piece": "fish basket", "role": "store", "put": {"at": "nets", "side": "right", "gap": 0.15}, "user": "the boatman", "why": "this morning's catch", "pose": [-14.822, 6.8, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "lamp", "piece": "saxhleel lantern", "role": "light", "put": {"over": "aisle", "foot": 1.95}, "user": "the boatman", "why": "left lit when a boat is out", "pose": [-11.867, 10.05, 1.95, 0.0], "form": "ArgonianLakeHouse.esl:000016"},
+  {"id": "table", "piece": "saxhleel small table", "role": "table", "put": {"fills": "foot"}, "user": "the diver", "why": "for what she will not sell", "pose": [-10.15, 8.92, 0.0, 4.7124], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"at": "chest", "side": "left", "gap": 0.1}, "user": "the diver", "why": "oil, against the cold of the water", "pose": [-12.448, 11.55, 0.0, 0.0], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"at": "rope", "side": "left", "gap": 0.1}, "user": "the boatman", "why": "net floats and line", "pose": [-12.689, 6.8, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the diver", "why": "always damp", "pose": [-11.6, 10.05, 0.0, 4.7124], "form": "ware:RushRug"},
+  {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "household", "owner": "the diver", "amount": "few", "why": "a silver cup, a plate and a shell from the wreck"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

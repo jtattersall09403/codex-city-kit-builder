@@ -1,0 +1,177 @@
+{
+ "shell": "Divers",
+ "title": "The divers' tent",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  131.6
+ ],
+ "turn": 0,
+ "operator": "the diver",
+ "arrival": [
+  -11.6,
+  6.4,
+  0.0,
+  0
+ ],
+ "doors": [
+  {
+   "slot": "the street",
+   "kind": "way in",
+   "position": [
+    -11.6,
+    6.4,
+    0.0,
+    0
+   ],
+   "arrival": [
+    -11.6,
+    6.4,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth-w",
+   "position": [
+    -12.98,
+    10.62,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "berth-e",
+   "position": [
+    -10.22,
+    10.62,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "back",
+   "position": [
+    -11.6,
+    11.55,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.2,
+    0.65,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "wares",
+   "position": [
+    -9.65,
+    6.75,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.3,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store",
+   "position": [
+    -13.95,
+    6.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    1.7
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "aisle",
+   "position": [
+    -11.6,
+    10.05,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "foot",
+   "position": [
+    -10.15,
+    8.92,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -14.899999999999999,
+    6.000000000000001,
+    0.0
+   ],
+   "hi": [
+    -8.3,
+    12.600000000000001,
+    3.6
+   ],
+   "floor": 43.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Argonian"
+ }
+}

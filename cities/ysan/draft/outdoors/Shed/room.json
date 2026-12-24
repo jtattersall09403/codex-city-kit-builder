@@ -1,0 +1,129 @@
+{
+ "shell": "Shed",
+ "title": "The loading shed",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  122.4
+ ],
+ "turn": 0,
+ "operator": "the shed's keeper",
+ "arrival": [
+  -21.9,
+  11.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the street",
+   "kind": "way in",
+   "position": [
+    -21.9,
+    11.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -21.9,
+    11.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "mat",
+   "position": [
+    -22.35,
+    14.05,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "middle",
+   "position": [
+    -21.0,
+    13.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.0,
+    1.2,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "bench",
+   "position": [
+    -19.25,
+    14.2,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.5,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "load",
+   "position": [
+    -19.05,
+    12.6,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.4,
+    0.7,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -23.9,
+    10.9,
+    0.0
+   ],
+   "hi": [
+    -18.1,
+    15.1,
+    2.3
+   ],
+   "floor": 24.0,
+   "headroom": 2.3
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Argonian"
+ }
+}

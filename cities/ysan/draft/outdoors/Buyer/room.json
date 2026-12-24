@@ -1,0 +1,177 @@
+{
+ "shell": "Buyer",
+ "title": "The Thorn buyer's lodging",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  186.9
+ ],
+ "turn": 0,
+ "operator": "the Thorn buyer",
+ "arrival": [
+  -57.6,
+  -14.4,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "the street",
+   "kind": "way in",
+   "position": [
+    -57.6,
+    -14.4,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    -57.6,
+    -14.4,
+    0.0,
+    3.1416
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth-w",
+   "position": [
+    -56.22,
+    -18.62,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "back",
+   "position": [
+    -57.6,
+    -19.55,
+    0.0,
+    6.2832
+   ],
+   "extent": [
+    1.2,
+    0.65,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "wares",
+   "position": [
+    -59.55,
+    -14.75,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.3,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store",
+   "position": [
+    -55.25,
+    -14.8,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    1.7
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "aisle",
+   "position": [
+    -57.6,
+    -18.05,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "foot",
+   "position": [
+    -56.15,
+    -16.92,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk",
+   "position": [
+    -59.0,
+    -18.55,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -60.9,
+    -20.6,
+    0.0
+   ],
+   "hi": [
+    -54.300000000000004,
+    -14.000000000000002,
+    3.6
+   ],
+   "floor": 43.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Argonian"
+ }
+}

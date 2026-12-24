@@ -1,0 +1,19 @@
+{"room": "Buyer", "kind": "home", "about": "the lodging of the buyer who takes Ysan's stone for the broker in Thorn", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-w"}, "user": "the Thorn buyer", "must": true, "why": "a hired mattress, and not a good one", "pose": [-56.22, -18.62, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "small chest", "role": "container", "put": {"fills": "back"}, "owner": "the Thorn buyer", "contents": "stock", "lock": 2, "why": "the broker's money for the next load, and the key never leaves the buyer", "pose": [-57.6, -19.55, 0.0, 3.1416], "form": "ware:OakChestSmallStore"},
+  {"id": "desk", "piece": "small table", "role": "table", "put": {"fills": "desk"}, "user": "the Thorn buyer", "why": "where the loads are written down", "pose": [-59.0, -18.55, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "seat", "piece": "stool", "role": "seat", "put": {"at": "desk", "side": "front", "gap": 0.05}, "user": "the Thorn buyer", "why": "the writing is done sitting", "pose": [-58.248, -18.55, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "desk-top", "role": "goods", "put": {"on": "desk"}, "goods": "papers", "owner": "the Thorn buyer", "amount": "some", "why": "a ledger, a quill, an inkwell and a letter from Thorn"},
+  {"id": "lamp", "piece": "hanging lantern", "role": "light", "put": {"over": "aisle", "foot": 1.95}, "user": "the Thorn buyer", "why": "the ledger is done at night", "pose": [-57.851, -18.05, 1.95, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"id": "salt", "piece": "tied sack", "role": "store", "put": {"fills": "store"}, "user": "the Thorn buyer", "why": "salt from Thorn, to trade against stone", "pose": [-55.25, -14.8, 0.0, 0.0], "form": "ware:TiedSack"},
+  {"id": "salt-2", "piece": "tied sack", "role": "store", "put": {"at": "salt", "side": "right", "gap": 0.08}, "user": "the Thorn buyer", "why": "more of it", "pose": [-54.646, -14.8, 0.0, 0.0], "form": "ware:TiedSack"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "salt", "side": "left", "gap": 0.15}, "user": "the Thorn buyer", "why": "Thorn rope, which Ysan is always short of", "pose": [-55.909, -14.8, 0.0, 0.0], "form": "ware:RopeCoil"},
+  {"id": "wine", "piece": "saxhleel small table", "role": "table", "put": {"fills": "foot"}, "user": "the Thorn buyer", "why": "a table for the bottle", "pose": [-56.15, -16.92, 0.0, 4.7124], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "cloth", "piece": "dunmer long box", "role": "store", "put": {"fills": "wares"}, "user": "the Thorn buyer", "why": "cloth from Thorn, folded in its box", "pose": [-59.55, -14.75, 0.0, 0.0], "form": "Journey to Baan Malur.esp:318164"},
+  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"at": "chest", "side": "left", "gap": 0.1}, "user": "the Thorn buyer", "why": "lamp oil", "pose": [-56.971, -19.55, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "bag", "piece": "deep basket", "role": "store", "put": {"at": "chest", "side": "right", "gap": 0.1}, "user": "the Thorn buyer", "why": "the buyer's own clothes, half unpacked", "pose": [-58.315, -19.55, 0.0, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "wine-top", "role": "goods", "put": {"on": "wine"}, "goods": "kitchen", "owner": "the Thorn buyer", "amount": "few", "why": "a bottle of wine and a cup"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the Thorn buyer", "why": "brought from a room in Thorn", "pose": [-57.6, -18.05, 0.0, 1.5708], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

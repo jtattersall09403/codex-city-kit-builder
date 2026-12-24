@@ -1,0 +1,13 @@
+{"room": "Shed", "kind": "store", "about": "the loading shed: goods wait in it for a boat, and its keeper sleeps in it", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "mat", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "mat"}, "user": "the shed's keeper", "must": true, "why": "the keeper's mat, in sight of the road and the jetty", "pose": [-22.35, 14.05, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "household chest", "role": "container", "put": {"at": "mat", "side": "left", "gap": 0.12, "faces": "same"}, "owner": "the shed's keeper", "contents": "household", "lock": 1, "why": "what the keeper is paid to look after for other people", "pose": [-24.092, 14.05, 0.0, 0.0], "form": "ware:OakChestStore"},
+  {"id": "bench", "piece": "work table", "role": "table", "put": {"fills": "bench"}, "user": "the shed's keeper", "why": "loads are roped and tied here", "pose": [-19.25, 14.2, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "bench-top", "role": "goods", "put": {"on": "bench"}, "goods": "tools", "owner": "the shed's keeper", "amount": "some", "why": "rope, a hammer, a chisel and a lantern"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "bench", "side": "front", "gap": 0.1, "slide": 0}, "user": "the shed's keeper", "why": "the keeper sits here most of the day", "pose": [-19.25, 13.398, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "crate-1", "piece": "crate", "role": "store", "put": {"fills": "load"}, "user": "the shed's keeper", "why": "iron tools, off the last boat", "pose": [-19.05, 12.6, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "crate-2", "piece": "crate", "role": "store", "put": {"at": "crate-1", "side": "right", "gap": 0.1}, "user": "the shed's keeper", "why": "cloth, off the same boat", "pose": [-19.05, 11.831, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"at": "crate-2", "side": "right", "gap": 0.12}, "user": "the shed's keeper", "why": "food for the boats' crews", "owner": "the shed's keeper", "contents": "food", "lock": 0, "pose": [-19.05, 11.019, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "bench", "side": "right", "gap": 0.15}, "user": "the shed's keeper", "why": "slings for the shear legs", "pose": [-18.135, 14.2, 0.0, 0.0], "form": "ware:RopeCoil"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

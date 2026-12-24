@@ -1,0 +1,81 @@
+[
+ {
+  "kind": "cook",
+  "at": [
+   221144.9,
+   135151.4,
+   185.1
+  ],
+  "width": 0.95,
+  "light": true,
+  "light_at": [
+   221144.9,
+   135151.4,
+   243.2
+  ],
+  "fixture": "ARGYsaHearth",
+  "id": "ysan/ed6a3f9e7a83f101/fire0"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   222313.9,
+   135455.9,
+   182.2
+  ],
+  "width": 0.95,
+  "light": true,
+  "light_at": [
+   222313.9,
+   135406.9,
+   219.3
+  ],
+  "fixture": "kiln",
+  "id": "ysan/7450636dcb785b6d/fire0"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   222313.9,
+   135669.4,
+   565.8
+  ],
+  "light": false,
+  "why": "smoke from the kiln's head",
+  "fixture": "built in",
+  "id": "ysan/7450636dcb785b6d/fire1"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   222737.4,
+   135497.2,
+   251.9
+  ],
+  "light": true,
+  "fixture": "lantern",
+  "id": "ysan/2da7dd30fea463c7/fire0"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   223080.4,
+   135497.2,
+   251.9
+  ],
+  "light": true,
+  "fixture": "lantern",
+  "id": "ysan/2da7dd30fea463c7/fire1"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   226693.8,
+   134874.9,
+   226.1
+  ],
+  "light": true,
+  "fixture": "lantern",
+  "id": "ysan/5f5357c3449849ee/fire0"
+ }
+]

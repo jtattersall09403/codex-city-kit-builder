@@ -1,0 +1,36 @@
+[
+ {
+  "id": "ysan.jetty-end",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   226646.9,
+   135018.4,
+   87.5
+  ],
+  "turn": -1.5707963267948966,
+  "metres": [
+   32.4,
+   4.3,
+   1.25
+  ],
+  "for": "the outer end of the jetty"
+ },
+ {
+  "id": "ysan.cords",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   226464.9,
+   134941.4,
+   87.5
+  ],
+  "turn": 1.5707963267948966,
+  "metres": [
+   29.8,
+   3.2,
+   1.25
+  ],
+  "for": "the diver, by the rail of knotted cords"
+ }
+]

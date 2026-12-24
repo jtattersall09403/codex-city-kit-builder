@@ -1,0 +1,86 @@
+"""Ysan's materials and its one block: a squared stone fresh from the quarry, drawn only where somebody can see it.
+
+Sheets: Tsonac's own dressed slab, rubble, paving, timber and carving (the stone comes from Tsonac), and two sheets
+of Ysan's: YsaStone, its pale limestone (sheet.py), and YsaFibre, reed thatch, matting and rope (kits/core/sheets/fibre.py).
+"""
+import math
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]/"kits"/"core"))
+from lite import craft, mesh  # noqa: E402
+from sheets import fibre  # noqa: E402
+
+STONE, SLAB, RUBBLE, PAVE, TIMBER, CARVE, TRIM, FIBRE = ("YsaStone", "TsoIn_slab", "TsoIn_rubble", "TsoIn_paving", "TsoIn_timber", "carve", "trim", "YsaFibre")
+mesh.TILE.update({STONE: 4., SLAB: 4., RUBBLE: 4., PAVE: 4., TIMBER: 2., CARVE: 1., TRIM: 1., FIBRE: 2.})
+LOOKS = {STONE: dict(gloss=24, spec=.22), SLAB: dict(gloss=34, spec=.35), RUBBLE: dict(gloss=30, spec=.3), PAVE: dict(gloss=45, spec=.5),
+         TIMBER: dict(gloss=30, spec=.3, solid="wood"), CARVE: dict(gloss=38, spec=.4), TRIM: dict(gloss=38, spec=.5), FIBRE: dict(gloss=16, spec=.2, solid="wood")}
+WOOD = craft.Stock(TIMBER, {**{f"b{i}": (i/8+.004, (i+1)/8-.004) for i in range(7)}, "end": (.879, .996)}, 2.)
+_f = fibre.rows()
+ROPE = craft.Stock(FIBRE, _f, 2.)
+PALE = np.array([1., .985, .95])
+WET = np.array([.50, .52, .42])
+
+
+def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE):
+    """A squared stone between two corners, its shown arrises worn off. show: the sides a walker can see (n s e w t b)."""
+    lo, hi = np.array(lo, float), np.array(hi, float)
+    c, h = (lo+hi)/2, (hi-lo)/2
+    side = {(0, 1): "e", (0, 0): "w", (1, 1): "n", (1, 0): "s", (2, 1): "t", (2, 0): "b"}
+    k = [min(wear*R.uniform(.6, 1.9), .25*min(h)) for _ in range(8)]
+    P = {}
+    for i in range(8):
+        s = np.array([1 if i >> a & 1 else -1 for a in range(3)])
+        for a in range(3):
+            p = h-k[i]
+            p[a] = h[a]
+            P[i, a] = c+s*p
+    mid = c
+    if turn is not None:
+        P = {q: turn[0] @ (p-c)+turn[1] for q, p in P.items()}
+        mid = turn[1]
+    off = np.array([R.random(), R.random()])       # no two stones out of the same bit of the sheet
+
+    def put(ids, tone):
+        Q = np.array([P[x] for x in ids])
+        if mesh.normal(Q) @ (Q.mean(0)-mid) < 0:
+            Q = Q[::-1]
+        uv = mesh.planar(Q, mat)+off
+        f = [(0, i, i+1) for i in range(1, len(Q)-1)]
+        T, UV = Q[f], uv[f]
+        M.tris(mat, T, UV, np.clip(np.asarray(col)*tone, 0, 1))
+    for a in range(3):
+        b, d = (a+1) % 3, (a+2) % 3
+        for s in (0, 1):
+            if side[a, s] in show:
+                put([(s << a | u << b | v << d, a) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))], 1.)
+        for u in (0, 1):
+            for v in (0, 1):
+                if side[b, u] in show or side[d, v] in show:
+                    i, j = u << b | v << d, 1 << a | u << b | v << d
+                    put([(i, b), (j, b), (j, d), (i, d)], 1.05)
+    for i in range(8):
+        if sum(side[a, i >> a & 1] in show for a in range(3)) >= 2:
+            put([(i, 0), (i, 1), (i, 2)], 1.05)
+
+
+def tone(R, lo=.70, hi=.95):
+    g = R.uniform(lo, hi)
+    return np.clip(PALE*g*np.array([1., R.uniform(.965, 1.), R.uniform(.90, 1.)]), 0, 1)
+
+
+def beam(M, a, b, w, h, R, col=None, arris=None):
+    craft.member(M, a, b, w, h, WOOD, f"b{R.randrange(7)}", arris=arris, col=R.uniform(.75, 1.) if col is None else col, seed=R.randrange(999))
+
+
+def spin(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+
+
+def rand(name):
+    return random.Random(name)
