@@ -11,7 +11,6 @@
   {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the lime-burner", "amount": "few", "why": "bread, a bowl and a jug of water for his throat"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wares"}, "user": "the lime-burner", "why": "split for the kiln", "pose": [-55.65, -26.45, 0.0, 0.0], "form": "ware:SplitLogs"},
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "store"}, "user": "the lime-burner", "why": "water, for burns", "pose": [-51.35, -26.5, 0.0, 0.0], "form": "ware:StoreJar"},
-  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"at": "jar", "side": "left", "gap": 0.12}, "user": "the lime-burner", "why": "charcoal", "pose": [-51.944, -26.5, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "lamp", "piece": "hanging lantern", "role": "light", "put": {"over": "aisle", "foot": 1.95}, "user": "the lime-burner", "why": "he comes in after midnight", "pose": [-53.951, -29.75, 1.95, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"at": "jar", "side": "left", "gap": 0.12}, "user": "the lime-burner", "why": "charcoal", "pose": [-51.944, -26.5, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

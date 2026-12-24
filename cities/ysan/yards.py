@@ -53,13 +53,10 @@ TENTS = {
                        pallet("bed-2", MASON, "his is the one with stone dust in it", "berth-e"),
                        box("chest", "household chest", "household", 1, "their clothes and the price of the last load, locked, the key on her", TRADER, fills="back"),
                        it("counter", "work table", "table", "she sells across it to whoever comes up the street", TRADER, fills="wares"),
-                       goods("counter-top", "counter", "for sale", "knives, a hammer, a chisel and rope from the last boat", TRADER, "full"),
+                       goods("counter-top", "counter", "for sale", "knives, a hammer and a chisel from the last boat", TRADER, "full"),
                        it("shelf", "open shelf", "store", "hides from Tsonac's hunters, and what the river brings down", TRADER, fills="store"),
                        goods("shelf-top", "shelf", "for sale", "hides, herbs and jars", TRADER, "full"),
                        it("sap", "tall jar", "store", "Hist sap from upriver, sealed", TRADER, at="shelf", side="left", gap=.12),
-                       it("lamp", "hanging lantern", "light", "she trades until dark", TRADER, over="aisle", foot=1.95),
-                       it("resin", "resin strings", "dressing", "resin drying, for a tree-minder's charms", TRADER, over="aisle", where=[.5, .92], foot=1.95),
-                       it("herbs", "drying elves ear", "dressing", "for the pot and for sale", TRADER, over="aisle", where=[.5, .06], foot=1.95),
                        it("sack", "tied sack", "store", "meal for the week", TRADER, at="shelf", side="right", gap=.1),
                        it("basket-2", "lidded basket", "store", "feathers, sorted", TRADER, at="sap", side="left", gap=.1),
                        it("basket", "deep basket", "store", "roots and bark from the jungle", TRADER, at="counter", side="right", gap=.1),
@@ -73,7 +70,6 @@ TENTS = {
                       it("desk", "small table", "table", "where the loads are written down", BUYER, fills="desk"),
                       it("seat", "stool", "seat", "the writing is done sitting", BUYER, at="desk", side="front", gap=.05),
                       goods("desk-top", "desk", "papers", "a ledger, a quill, an inkwell and a letter from Thorn", BUYER, "some"),
-                      it("lamp", "hanging lantern", "light", "the ledger is done at night", BUYER, over="aisle", foot=1.95),
                       it("salt", "tied sack", "store", "salt from Thorn, to trade against stone", BUYER, fills="store"),
                       it("salt-2", "tied sack", "store", "more of it", BUYER, at="salt", side="right", gap=.08),
                       it("rope", "rope coil", "store", "Thorn rope, which Ysan is always short of", BUYER, at="salt", side="left", gap=.15),
@@ -99,7 +95,6 @@ TENTS = {
                         it("wood", "firewood", "store", "split for the kiln", BURNER, fills="wares"),
                         it("jar", "wide jar", "store", "water, for burns", BURNER, fills="store"),
                         it("basket", "wide basket", "store", "charcoal", BURNER, at="jar", side="left", gap=.12),
-                        it("lamp", "hanging lantern", "light", "he comes in after midnight", BURNER, over="aisle", foot=1.95),
                     ]),
     "Divers": dict(on="the divers' platform", of=DIVER, about="the divers' tent, nearest the water: a diver and a boatman, and what the bight has given up",
                    berths=("w", "e"),
@@ -111,7 +106,6 @@ TENTS = {
                        it("nets", "net basket", "store", "the bag she brings things up in", DIVER, fills="store"),
                        it("rope", "rope coil", "store", "the line tied to a diver's waist", DIVER, at="nets", side="left", gap=.15),
                        it("fish", "fish basket", "store", "this morning's catch", BOATMAN, at="nets", side="right", gap=.15),
-                       it("lamp", "saxhleel lantern", "light", "left lit when a boat is out", BOATMAN, over="aisle", foot=1.95),
                        it("table", "saxhleel small table", "table", "for what she will not sell", DIVER, fills="foot"),
                        it("jar", "murk jar", "store", "oil, against the cold of the water", DIVER, at="chest", side="left", gap=.1),
                        it("basket", "lidded basket", "store", "net floats and line", BOATMAN, at="rope", side="left", gap=.1),
@@ -204,7 +198,7 @@ def shed():
     things = [pallet("mat", KEEPER, "the keeper's mat, in sight of the road and the jetty", "mat"),
               box("chest", "household chest", "household", 1, "what the keeper is paid to look after for other people", KEEPER, at="mat", side="left", gap=.12, faces="same"),
               it("bench", "work table", "table", "loads are roped and tied here", KEEPER, fills="bench"),
-              goods("bench-top", "bench", "tools", "rope, a hammer, a chisel and a lantern", KEEPER, "some"),
+              goods("bench-top", "bench", "tools", "a hammer, a chisel and a lantern", KEEPER, "some"),
               it("stool", "stool", "seat", "the keeper sits here most of the day", KEEPER, at="bench", side="front", gap=.1, slide=0),
               it("crate-1", "crate", "store", "iron tools, off the last boat", KEEPER, fills="load"),
               it("crate-2", "crate", "store", "cloth, off the same boat", KEEPER, at="crate-1", side="right", gap=.1),
@@ -242,6 +236,14 @@ def main(want):
         (f/"furnish.json").write_text(json.dumps(dict(room=n, kind=q["kind"], about=q["about"], things=q["things"], left_free=[dict(id="open", at="zone:A", why="the way through")]), indent=1)+"\n")
         print("==", n)
         check.main([str(f), "--plan", str(D/"maps"/f"{n}.png")])
+    z = np.array(G["z"], float)
+    gx, gy = G["x0"]+G["step"]*np.arange(z.shape[1]), G["y0"]+G["step"]*np.arange(z.shape[0])
+    for n, wide in (("Fire", 6.7), ("Shed", 6.85)):       # the ground made level under them
+        px, py = made[n]["look"]
+        k = np.clip((wide-np.hypot(gx[None]-px, gy[:, None]-py))/(.4*wide), 0, 1)
+        k = .5-.5*np.cos(math.pi*k)
+        z = z*(1-k)+(made[n]["z0"]-.02)*k
+    np.savez_compressed(D/"LAND.npz", x=ANCHOR[0]+U*gx, y=ANCHOR[1]+U*gy, z=U*z)
     spots = [("jetty-end", "stand", 32.4, 4.3, 1.25, -math.pi/2, "the outer end of the jetty"), ("cords", "stand", 29.8, 3.2, 1.25, math.pi/2, "the diver, by the rail of knotted cords")]
     (D/"spots.json").write_text(json.dumps([dict(id="ysan."+i, need="ysan", kind=k, at=at((x, y), z), turn=a, metres=[x, y, z], **{"for": f}) for i, k, x, y, z, a, f in spots], indent=1)+"\n")
     (D/"spaces.json").write_text(json.dumps(dict(spaces=spaces), indent=1)+"\n")
