@@ -1,0 +1,38 @@
+"""Fort Thornmoth's own ground rules: where the code is, its sheets, its measures. Metres are Thorn's own (east, north, up from the water).
+
+Thorn's modules are imported as they are; whatever had to change for the fort is copied into this folder."""
+import math, sys
+from pathlib import Path
+import numpy as np
+SITE = Path(__file__).resolve().parents[1]; ROOT = SITE.parents[1]; THORN = ROOT/'cities/thorn'; WORK = ROOT/'work/Thornmoth'
+for p in (ROOT/'kits/core', THORN, THORN/'build', SITE/'build'):
+    if str(p) in sys.path: sys.path.remove(str(p))
+    sys.path.insert(0, str(p))
+import skins                                                              # Thorn's sheets and atlas cells
+from lite import mesh
+
+OWN = dict(bond=skins.SKINS['bond'], rock=skins.SKINS['rock'],
+           daub=(3., (.36, .29, .20), 14, .12),                           # mud brick, its mud coat worn off it in places: the Argonians' own mending
+           court=(4., (.30, .27, .23), 40, .4))                           # the yard: Legion setts, holes filled with river cobble and mud brick
+SHARED = ('ashlar', 'rubble', 'tile', 'wood', 'timber', 'metal', 'thatch', 'weave', 'wares', 'leaf', 'openings')
+SKINS = {**{k: skins.SKINS[k] for k in SHARED}, **OWN, **{k: skins.SKINS[k] for k in ('land', 'water', 'mud')}}
+mesh.TILE.update({k: v[0] for k, v in SKINS.items()})
+CUTOUT = {'leaf'}
+NOTSHEETS = {'land', 'water', 'mud'}                                      # the world's own ground, only in our pictures
+
+BOX = (-292., -92., -176., 24.)                                           # ours, ground included
+Z = 10.29; X0, Y0, X1, Y1 = -265., -55., -225., -15.                      # the yard and the wall's outer foot
+FOOT, T, LEAN = Z-3.5, 1.8, .055
+C = np.array([(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]); QUAY = 1.45
+SIDES = []                                                                # south, east, north, west: (corner, along, out, yaw)
+for i in range(4): a, b = C[i], C[(i+1) % 4]; u = (b-a)/40.; SIDES.append((a, u, np.array([u[1], -u[0]]), math.atan2(u[1], u[0])))
+
+
+class Place:
+    """{piece: Mesh} and placements (piece, position, yaw, scale, owner)."""
+    def __init__(self): self.pieces = {}; self.refs = []; self.lamps = []; self.plants = []; self.people = []
+    def piece(self, name, m): self.pieces[name] = m
+    def put(self, name, at=(0, 0, 0), yaw=0., scale=1., owner=''): self.refs.append((name, tuple(map(float, at)), float(yaw), float(scale), owner))
+    def world(self, name, m, owner=''):
+        """A one-off mass drawn in place: its file is local to the middle of its foot."""
+        lo, hi = m.bounds(); c = np.array([(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, lo[2]]).round(2); self.piece(name, mesh.Mesh().add(m, -c)); self.put(name, c, 0., 1., owner)
