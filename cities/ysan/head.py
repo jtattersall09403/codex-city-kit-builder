@@ -15,7 +15,8 @@ def solid(P):
     nose = limb(P, (0, 6.9, 5.35), (0, 8.4, 5.1), (3.7, 1.5), (3.2, 1.2), .45)
     jaw = limb(P, (0, -6.0, .75), (0, 7.7, .55), (6.6, 2.4), (3.5, 1.5), .5)
     cheek = limb(Q, (2.9, -4.6, 2.6), (3.0, -.6, 2.9), (2.6, 4.6), (1.6, 3.4), .7)       # the jaw's hinge
-    d = soft(.5, soft(.8, skull, snout, cheek), nose, jaw)
+    hinge = box(Q, (2.35, .1, 1.9), (1.15, 1.75, 2.9), .2)       # the corner of the mouth is solid stone, or day shows behind the home's table
+    d = soft(.5, soft(.8, skull, snout, cheek), nose, jaw, hinge)
     brow = limb(Q, (2.3, -2.6, 7.6), (2.7, 2.7, 6.75), (1.9, 1.35), (1.5, .95), .35)
     ridge = limb(P, (0, 1.6, 6.8), (0, 7.4, 5.7), (1.1, 1.2), (.8, .8), .25)
     d = soft(.25, d, brow, ridge)

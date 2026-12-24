@@ -36,6 +36,7 @@ Cured, each with what stops a repeat:
 
 - Daylight beside the jaw's pillars and along the lip: a dark skin of its own close behind each thin part (`stone.py`).
 - Teeth hanging clear of the lip: a tooth's root is set by the roof of the mouth all round it, and its top is closed (`head.fangs`).
+- Day behind the table inside, at the corner of the jaw: the hinge is one solid corner now (`head.solid`, tested).
 - Mouth steps hanging over the sand: they run down below the sea bed (`rig.tongue`).
 - Stones with a sheet drawn out into stripes: the last sheet tried lies square to the face, which cannot be drawn out (`form.built`, `form.even`, tested).
 - Sky behind the edges of slabs on arm, leg and hand: each flattened slab's rim is brought back to the form, and the dark skin lies closer (`form.built`).
