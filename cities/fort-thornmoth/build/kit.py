@@ -11,11 +11,13 @@ for p in (ROOT/'kits/core', THORN, THORN/'build', SITE/'build'):
 import skins                                                              # Thorn's sheets and atlas cells
 from lite import mesh
 
-OWN = dict(bond=skins.SKINS['bond'], rock=skins.SKINS['rock'],
-           daub=(3., (.36, .29, .20), 14, .12),                           # mud brick, its mud coat worn off it in places: the Argonians' own mending
-           court=(4., (.30, .27, .23), 40, .4))                           # the yard: Legion setts, holes filled with river cobble and mud brick
-SHARED = ('ashlar', 'rubble', 'tile', 'wood', 'timber', 'metal', 'thatch', 'weave', 'wares', 'leaf', 'openings')
-SKINS = {**{k: skins.SKINS[k] for k in SHARED}, **OWN, **{k: skins.SKINS[k] for k in ('land', 'water', 'mud')}}
+OWN = dict(bond=skins.SKINS['bond'],
+           court=(4., (.30, .27, .23), 40, .4),                           # the yard: Legion setts, holes filled with river cobble and mud brick
+           reed=(2., (.26, .21, .12), 14, .1),                            # all the keepers tie and weave, by sheets/fibre.py: rows thatch, reed, mat, mud (its 'cane'), rope, braid, bark
+           spar=(2., (.15, .11, .07), 22, .2))                            # their timber, by sheets/wood.py: boards, beams, cut ends
+ROCK = dict(rock=skins.SKINS['rock'])                                     # the bluff's stone: registered with the rocks, for every kit of this river
+SHARED = ('ashlar', 'rubble', 'tile', 'wood', 'metal', 'wares', 'leaf', 'openings')
+SKINS = {**{k: skins.SKINS[k] for k in SHARED}, **ROCK, **OWN, **{k: skins.SKINS[k] for k in ('land', 'water', 'mud')}}
 mesh.TILE.update({k: v[0] for k, v in SKINS.items()})
 CUTOUT = {'leaf'}
 NOTSHEETS = {'land', 'water', 'mud'}                                      # the world's own ground, only in our pictures

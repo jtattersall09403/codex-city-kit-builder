@@ -18,7 +18,7 @@ def _line(line, step):
     Q = np.column_stack([PchipInterpolator(s, P[:, k])(S) for k in (0, 1)]) if len(P) > 2 else np.column_stack([np.interp(S, s, P[:, k]) for k in (0, 1)]); t = np.gradient(Q, axis=0); t /= np.hypot(*t.T)[:, None]; return s, S, Q, np.column_stack((t[:, 1], -t[:, 0]))
 
 
-def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05):
+def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05, lean=OUT):
     import fast_simplification as fs
     r = np.random.default_rng(seed); s, S, Q, N = _line(line, step); B = np.interp(S, s, brow); F = np.interp(S, s, foot); L = S[-1]; end = np.clip(np.minimum(S/3. if ends[0] else 9., (L-S)/3. if ends[1] else 9.), 0, 1)**.7
     top = float(B.max()); low = float(F.min())-1.1; R = np.arange(0, 1.0001, step/max(top-low, 1.5)); H, X = np.meshgrid(R, S, indexing='ij'); z0 = F-1.1; Zz = z0+(B-z0)*H          # rows follow brow and foot
@@ -28,7 +28,7 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
         g = np.random.default_rng(seed*100+int(b)); c = np.cumsum(g.uniform(1.1, 3.8, int(L/1.1)+6))-3; j = np.searchsorted(c, X); a = g.uniform(0, 1, len(c)+2)**1.3*deep+g.uniform(-.25, .25)*deep; near = np.minimum(X-c[np.clip(j-1, 0, len(c)-1)], c[np.clip(j, 0, len(c)-1)]-X); q = k == b
         turn = g.uniform(-.16, .16, len(c)+2)[j]*(X-c[np.clip(j, 0, len(c)-1)]+1.2); out[q] = (a[j]+turn-.30*np.exp(-(near/.20)**2))[q]
     out -= .28*np.exp(-(np.minimum(t, 1-t)*(edges[k]-edges[k-1])/.13)**2)*np.clip(.6+_noise(np.stack([X, Zz, X*0], -1), seed+9, 4., 2), .1, 1.2)          # the soft bed joints weather back
-    P3 = np.stack([X, Zz, X*0], -1); out += .55*_noise(P3, seed+11, 6., 3)+.10*_noise(P3, seed+12, .9, 2); lean = OUT*(1-H)**1.15; d = (lean+.35+np.clip(out, -.25, 2.))*(.25+.75*end); d = np.where(H > .985, -.7, d); hgt = Zz-(1-end)*(Zz-z0)*.45*H
+    P3 = np.stack([X, Zz, X*0], -1); out += .55*_noise(P3, seed+11, 6., 3)+.10*_noise(P3, seed+12, .9, 2); stand = lean*(1-H)**1.15; d = (stand+.35+np.clip(out, -.25, 2.))*(.25+.75*end); d = np.where(H > .985, -.7, d); hgt = Zz-(1-end)*(Zz-z0)*.45*H
     V = np.stack([Q[None, :, 0]+N[None, :, 0]*d, Q[None, :, 1]+N[None, :, 1]*d, hgt-np.where(H > .985, .12, 0)], -1); a, b = H.shape; i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
     v0 = V.reshape(-1, 3); n = np.cross(v0[T_[:, 1]]-v0[T_[:, 0]], v0[T_[:, 2]]-v0[T_[:, 0]]); want = np.repeat(np.repeat(N[None, :-1], a-1, 0).reshape(-1, 2), 2, 0)
     if (n[:, :2]*want).sum() < 0: T_ = T_[:, ::-1]
@@ -37,7 +37,7 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
         for x in np.arange(0, L-.1, 4.):
             J = [int(np.argmin(np.abs(S-y))) for y in (x, min(x+4., L))]; pts = []
             for j in J:
-                e = float(end[j]); pts += [(*(Q[j]+N[j]*w), z) for w, z in ((-.6, F[j]-1), ((OUT+.6)*(.25+.75*e), F[j]-1), ((OUT+.45)*(.25+.75*e), F[j]+.2), (.75*e, B[j]-.25-(1-e)*(B[j]-F[j])*.45), (-.6, B[j]-.15-(1-e)*(B[j]-F[j])*.45))]
+                e = float(end[j]); pts += [(*(Q[j]+N[j]*w), z) for w, z in ((-.6, F[j]-1), ((lean+.6)*(.25+.75*e), F[j]-1), ((lean+.45)*(.25+.75*e), F[j]+.2), (.75*e, B[j]-.25-(1-e)*(B[j]-F[j])*.45), (-.6, B[j]-.15-(1-e)*(B[j]-F[j])*.45))]
             m.hull(pts)
 
 

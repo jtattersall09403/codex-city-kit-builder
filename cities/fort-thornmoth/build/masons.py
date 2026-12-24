@@ -10,10 +10,10 @@ from skins import OPEN, cell
 from lite import craft, collide
 from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, roof, ridges, ringstrip
-from sheets import wood as _w, metal as _m
+from sheets import metal as _m
+from carpentry import SPAR, TIMBER, REED, ROPE, beam, trunk, bind, boards, canes, matting, thatched, roll, mudded
 
-TIMBER = craft.Stock('timber', _w.rows(), 2.); IRON = craft.Stock('metal', _m.rows(1), .5, 'iron', whole=_m.EDGED); BRONZE = craft.Stock('metal', _m.rows(0), .5, 'bronze', whole=_m.EDGED)
-ROPE = craft.Stock('wares', {k: (1-b-.0, 1-a) for k, (a, b) in skins.WARES.items()}, 4., 'fibre')
+IRON = craft.Stock('metal', _m.rows(1), .5, 'iron', whole=_m.EDGED); BRONZE = craft.Stock('metal', _m.rows(0), .5, 'bronze', whole=_m.EDGED)
 
 
 def noise(P, k=0): P = np.asarray(P, float); return .5*np.sin(P[..., 0]*.71+P[..., 1]*.53+k*2.1)*np.sin(P[..., 2]*.9+P[..., 0]*.31-P[..., 1]*.44+k)+.5*np.sin(P[..., 0]*2.3-P[..., 1]*1.9+P[..., 2]*1.7+k*5)
@@ -75,7 +75,7 @@ def stretch(m, a, u, n, s0, s1, H, holes, r, ends=(1, 1), low=0., patches=()):
     g = Face([*(B-n*T), Z-.4], [*(A-n*T), Z-.4], [*(B-n*T), w], [*(A-n*T), w]); back = [np.column_stack((L-q[::-1, 0], q[::-1, 1]+FOOT-Z+.4)) for q in hs]; back = [np.roll(q, -(int(np.argmin(q[:, 1]+q[:, 0]*1e-3))), 0) for q in back]; panel(m, g, 'bond', back, tint=lambda P: np.full((len(P), 3), .86))
     P = lambda s, d, z: [*(a+u*s-n*d), z]
     for p, q in zip(cuts(L, 4)+s0, (cuts(L, 4)+s0)[1:]):
-        m.quad('flags', P(p, .92, w), P(q, .92, w), P(q, T, w), P(p, T, w), None, .82); m.quad('bond', P(q, .92, w), P(p, .92, w), P(p, .92, Z+H), P(q, .92, Z+H), None, .75); m.quad('ashlar', P(p, o, Z+H), P(q, o, Z+H), P(q, .92, Z+H), P(p, .92, Z+H), None, .85)
+        m.quad('ashlar', P(p, .92, w), P(q, .92, w), P(q, T, w), P(p, T, w), None, .82); m.quad('bond', P(q, .92, w), P(p, .92, w), P(p, .92, Z+H), P(q, .92, Z+H), None, .75); m.quad('ashlar', P(p, o, Z+H), P(q, o, Z+H), P(q, .92, Z+H), P(p, .92, Z+H), None, .85)
     e = [f.at(x, h-.98+k*.17, d) for x in (0, L) for k, d in ((0, .0), (0, .11), (1, .11), (1, .0))]; m.quad('ashlar', e[1], e[5], e[6], e[2], None, .9); m.quad('ashlar', e[0], e[4], e[5], e[1], None, .5); m.quad('ashlar', e[2], e[6], e[7], e[3], None, .9)
     for x, on, sg in ((s0, ends[0], -1), (s1, ends[1], 1)):          # where it stands higher than its neighbour
         if on: q = [P(x, o*.6, Z+low-.6), P(x, T, Z+low-.6), P(x, T, w), P(x, .92, w), P(x, .92, Z+H), P(x, o, Z+H)]; m.poly('bond', q if sg > 0 else q[::-1], None, .85)
@@ -134,6 +134,7 @@ def shaft(m, c, h, top, taper, r, slits=(), foot=FOOT, mat='bond', lit=()):
 
 
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
+    if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
     sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.0 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='wood' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
         for a, b in ridges(q, (), over, sec, z):
@@ -167,26 +168,22 @@ def steps(m, c, yaw, w, z1, z0, run, r):
 
 
 def gallery(m, a, u, n, s0, s1, H):
-    """The keepers' fighting gallery: timber brackets, reed screens, a reed roof, hung over the river door."""
-    P = lambda s, d, z: np.array([*(a+u*s+n*d), z]); w = Z+H-.35; o = LEAN*(H+3.5); d = 1.25; S = np.linspace(s0, s1, 6)
-    for s in S:
-        m.beam('timber', P(s, -.9, w), P(s, d+.18, w), .20, .22, .85, ends=True); m.beam('timber', P(s, -o+.10, w-1.7), P(s, d-.1, w-.1), .16, .18, .8); m.beam('timber', P(s, d, w), P(s, d, w+2.1), .16, .16, .9); m.beam('timber', P(s, -.75, w+.3), P(s, -.75, w+3.1), .16, .16, .8)
-    for t in np.linspace(-.35, d, 5)[:-1]: m.quad('wood', P(s0-.2, t+.36, w+.12), P(s1+.2, t+.36, w+.12), P(s1+.2, t, w+.12), P(s0-.2, t, w+.12), [(0, t), ((s1-s0)/2, t), ((s1-s0)/2, t+.18), (0, t+.18)], .8); m.quad('wood', P(s0-.2, t, w+.06), P(s1+.2, t, w+.06), P(s1+.2, t+.36, w+.06), P(s0-.2, t+.36, w+.06), None, .4)
-    r = np.random.default_rng(3)
-    for i, (p, q) in enumerate(zip(S, S[1:])):
-        h = 1.15 if i % 2 else 1.75; v = [P(p+.05, d+.09, w+.05), P(q-.05, d+.09, w+.05), P(q-.05, d+.09+.05, w+h), P(p+.05, d+.14, w+h+.04)]; m.quad('weave', *v, [(0, 0), (.7, 0), (.7, h/2), (0, h/2)], r.uniform(.8, 1.05)); m.quad('weave', *v[::-1], None, .5); m.beam('timber', P(p, d+.1, w+h), P(q, d+.1, w+h), .09, .10, .85)
-    for s, g in ((s0, -1), (s1, 1)): v = [P(s+g*.09, d, w+.05), P(s+g*.09, -.3, w+.05), P(s+g*.09, -.3, w+1.3), P(s+g*.09, d, w+1.3)]; m.quad('weave', *(v if g > 0 else v[::-1]), None, .9); m.quad('weave', *(v[::-1] if g > 0 else v), None, .5)
-    q = np.array([P(s0-.1, d+.05, 0)[:2], P(s1+.1, d+.05, 0)[:2], P(s1+.1, -.95, 0)[:2], P(s0-.1, -.95, 0)[:2]]); cap(m, q, w+2.15, .55, .85, 'thatch'); m.solid([*(a+u*(s0+s1)/2+n*.45), w-.05], (s1-s0, 1.9, .3), math.atan2(u[1], u[0]))
+    """The keepers' fighting gallery over the river door: river poles on struts, a split-board floor, upright reed bound with withies, a deep reed roof."""
+    P = lambda s, d, z: np.array([*(a+u*s+n*d), z]); w = Z+H-.35; o = LEAN*(H+3.5); d = 1.25; S = np.linspace(s0, s1, 5)
+    for i, s in enumerate(S):
+        trunk(m, P(s, -.9, w-.02), P(s, d+.32, w), .105, .095, .85); trunk(m, P(s, -o+.06, w-1.75), P(s, d+.02, w-.08), .085, .075, .8, cap=False); trunk(m, P(s, d, w-.05), P(s, d, w+2.25), .08, .07, .9, bend=.02); trunk(m, P(s, -.75, w+.2), P(s, -.75, w+3.0), .08, .07, .8, cap=False); bind(m, P(s, d, w), (0, 0, 1), .24, 4, .02)
+    boards(m, P(s0-.15, -.4, 0), u, n, s1-s0+.3, d+.45, w+.15, .27, seed=8); [trunk(m, P(s0-.3, x, z), P(s1+.3, x, z), .065, .055, .85) for x, z in ((d+.03, w+2.2), (-.75, w+2.95), (d+.08, w+1.02))]
+    for i, (p, q) in enumerate(zip(S, S[1:])): canes(m, P(p+.05, d+.10, 0)[:2], P(q-.05, d+.10, 0)[:2], w-.18, (1.35, 1.95, 1.2, 1.7)[i], (1.35, 1.85, 1.3, 1.55)[i], seed=i, ragged=.07, ties=(.18, .82))
+    canes(m, P(s0-.08, -.35, 0)[:2], P(s0-.08, d, 0)[:2], w, 1.45, seed=7, ties=(.5,)); canes(m, P(s1+.08, d, 0)[:2], P(s1+.08, -.35, 0)[:2], w, 1.45, seed=8, ties=(.5,))
+    q = np.array([P(s0-.1, d+.05, 0)[:2], P(s1+.1, d+.05, 0)[:2], P(s1+.1, -.95, 0)[:2], P(s0-.1, -.95, 0)[:2]]); thatched(m, q, w+2.05, lambda x: 1.75*math.sin(min(x/1.65, 1)*1.45)**.95, .55, (), .62, .62, .13, seed=4); m.solid([*(a+u*(s0+s1)/2+n*.45), w], (s1-s0, 1.9, .3), math.atan2(u[1], u[0]))
 
 
-def leanto(m, a, u, n, s0, s1, d, z, hi, lo, floor=None, mat='tile'):
-    """A tiled roof on posts against a wall; n points away from the wall."""
-    P = lambda s, e, h: np.array([*(a+u*s+n*e), z+h]); L = s1-s0; k = TILE[mat]; r_ = math.hypot(d+.4, hi-lo)
-    q = [P(s0-.3, d+.4, lo-.1), P(s1+.3, d+.4, lo-.1), P(s1+.3, 0, hi), P(s0-.3, 0, hi)]; m.quad(mat, *q, [(0, 0), ((L+.6)/k, 0), ((L+.6)/k, r_/k), (0, r_/k)], [.72, .72, 1., 1.]); under = [v-[0, 0, .14] for v in q]; m.quad('wood', *under[::-1], None, .45); m.quad('wood', under[0], under[1], q[1], q[0], None, .8)
-    for i, j in ((1, 2), (3, 0)): m.quad('wood', under[i], under[j], q[j], q[i], None, .8)
-    N = max(2, round(L/2.6)+1)
+def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
+    """A roof on river poles against a wall; n points away from the wall."""
+    P = lambda s, e, h: np.array([*(a+u*s+n*e), z+h]); L = s1-s0; N = max(2, round(L/2.6)+1); y = math.atan2(u[1], u[0])
+    if mat == 'tile':
+        k = TILE[mat]; r_ = math.hypot(d+.4, hi-lo); q = [P(s0-.3, d+.4, lo-.1), P(s1+.3, d+.4, lo-.1), P(s1+.3, 0, hi), P(s0-.3, 0, hi)]; q = q if np.cross(q[1]-q[0], q[3]-q[0])[2] > 0 else [q[1], q[0], q[3], q[2]]; m.quad(mat, *q, [(0, 0), ((L+.6)/k, 0), ((L+.6)/k, r_/k), (0, r_/k)], [.72, .72, 1., 1.]); under = [v-[0, 0, .14] for v in q]; m.quad('wood', *under[::-1], None, .45)
+        for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('wood', under[i], under[j], q[j], q[i], None, .8)
     for s in np.linspace(s0+.1, s1-.1, N):
-        m.box('wood', P(s, d, -.1), (.22, .22, lo+.02), math.atan2(u[1], u[0]), .95, 1., 'tb'); m.box('ashlar', P(s, d, -.1), (.42, .42, .34), math.atan2(u[1], u[0]), .85, .85, 'b'); m.beam('wood', P(s, 0, lo+.2), P(s, d, lo-.02), .13, .16, .7); m.beam('wood', P(s, d, lo-.7), P(s+(.55 if s < s1-.5 else -.55), d, lo-.12), .10, .11, .8); m.solid(P(s, d, lo/2), (.25, .25, lo), 0.)
-    m.beam('wood', P(s0-.1, d, lo-.1), P(s1+.1, d, lo-.1), .2, .22, .85)
-
-
+        m.box('ashlar', P(s, d, -.1), (.42, .42, .34), y, .85, .85, 'b'); trunk(m, P(s, d, .2), P(s, d, lo-.02), .10, .09, .9, bend=.02); beam(m, P(s, 0, hi-.32), P(s, d+.3, lo-.18), .11, .14, .75); bind(m, P(s, d, lo-.22), (0, 0, 1), .22, 4, .018); m.solid(P(s, d, lo/2), (.25, .25, lo), 0.)
+    trunk(m, P(s0-.35, d, lo-.1), P(s1+.35, d, lo-.1), .09, .08, .85)

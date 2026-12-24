@@ -5,7 +5,7 @@ import numpy as np
 import shapely as sh
 from scipy.ndimage import map_coordinates
 from kit import *
-import moth
+import bluff
 
 
 @lru_cache(1)
@@ -22,7 +22,7 @@ def raw():
 @lru_cache(1)
 def land():
     e, n, t = thorn(); z = raw()[2]; X, Y = np.meshgrid(e, n); near = (X > BOX[0]-20) & (X < BOX[2]+20) & (Y > BOX[1]-20) & (Y < BOX[3]+20); r, c = np.where(near); s = np.s_[r.min():r.max()+1, c.min():c.max()+1]; X, Y, q = X[s], Y[s], z[s].copy()
-    f = sh.distance(sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.points(X, Y)); q = np.where(f < 14, q+(Z-.05-q)*np.clip(1-f/14, 0, 1)**1.3, q); q = moth.ground(X, Y, q)
+    f = sh.distance(sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.points(X, Y)); q = np.where(f < 14, q+(Z-.05-q)*np.clip(1-f/14, 0, 1)**1.3, q); q = bluff.ground(X, Y, q)
     inside = np.minimum.reduce([X-BOX[0], BOX[2]-X, Y-BOX[1], BOX[3]-Y]); w = np.clip(inside/5., 0, 1); out = t.copy(); out[s] = t[s]*(1-w)+q*w; return e, n, out
 
 

@@ -56,5 +56,9 @@ Last checked: not yet.
 
 | Choice | Why |
 | --- | --- |
+| Reed, mats, cord and mud brick are one sheet of the fort's own (`reed`), and timber another (`spar`), both by the shared recipes `sheets/fibre.py` and `sheets/wood.py` | The owner, on seeing the first quay: the timber and thatch needed the shared approaches. They were Thorn's older sheets, and poles had the grain running round them |
+| `build/carpentry.py`: split boards pegged side by side, poles with their grain along them and rings at the cut, a reed roof laid in courses with a ragged lip, upright reed bound with withies | The ways are Highwater's planks, Gideon's thatchers and `lite/craft.py`; the sections and the hooped roof are the fort's |
+| Own sheets: `bond, court, reed, spar`. `rock` is offered to every kit of this river | Four is the limit |
+| The bluff is cut from the hill as continuous bedded cliffs, with the land behind lowered to them | Rocks set on a lawn read as rocks on a lawn, and cost 36,000 triangles |
 
 ## Left at 90
