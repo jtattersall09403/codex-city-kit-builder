@@ -33,7 +33,15 @@ def ends(k):
     return p, q
 
 
+def above(n, P):
+    """How far a point stands over leaf n's skin."""
+    L = leaves.make(n)
+    q = leaves.lean(n).T @ (np.asarray(P)-np.array([*leaves.AT[n], leaves.MID.get(n, leaves.DECK)]))
+    return float(q[2]-L.deck(q[:2]))
+
+
 def crossing(k, wide, ropes):
+    k0 = k
     M, R = mesh.Mesh(), rand("highwater planks "+k)
     p, q = ends(k)
     d = q-p
@@ -46,7 +54,7 @@ def crossing(k, wide, ropes):
     cut = np.r_[0, np.cumsum(cut)]/cut.sum()*wide-wide/2
     for i in range(n):
         o = s*(cut[i]+cut[i+1])/2
-        a, b = p+o-f*R.uniform(.05, .40), q+o+f*R.uniform(.05, .40)
+        a, b = p+o-f*R.uniform(.34, .52), q+o+f*R.uniform(.34, .52)          # every board past the log that carries it
         beam(M, a+up*(.055+R.uniform(-.008, .008)), b+up*(.055+R.uniform(-.01, .01)), cut[i+1]-cut[i]-.022, .07, R, arris=.012, up=tuple(up), taper=R.uniform(.90, 1.02), col=R.uniform(.62, .98))
     long = np.linalg.norm(d)
     for t in np.linspace(.14, .86, max(2, round(long/1.1))):       # cleats across the top: a foothold when it is wet, tied down at both ends
@@ -60,17 +68,30 @@ def crossing(k, wide, ropes):
         pole(M, c-s*(wide/2+.16), c+s*(wide/2+.14), .055, R)
         for i in (0, n-1):
             o = c+s*(cut[i]+cut[i+1])/2
-            craft.turns(M, o+up*.055, f, cut[i+1]-cut[i]+.02, .23, 3, .014, ROPE, up=tuple(up))
-    for e, v in ((p, -f), (q, f)):       # a log on the leaf under the boards' ends
-        c = e+v*.24+up*(.055-.035-.05)
-        pole(M, c-s*(wide/2+.10), c+s*(wide/2+.07), .052, R, 6)
+            craft.turns(M, o+up*.055, f, cut[i+1]-cut[i]+.02, .23, 2, .015, ROPE, up=tuple(up))
+    for e, v, n_ in ((p, -f, int(k0[0])), (q, f, int(k0[1]))):       # a log on the leaf carries the boards' ends: they are tied down to it, and pegs through the leaf hold it
+        top = e+v*.22+up*(.055-.036)
+        ends_ = [top+s*x for x in (-(wide/2+.12), wide/2+.10)]
+        gap = np.mean([above(n_, x) for x in ends_])
+        r_ = float(np.clip(gap/2, .045, .085))
+        rows = max(1, math.ceil((gap-2*r_)/(2*r_)-.25)+1)            # where the leaf falls away, logs on logs
+        for i in range(rows):
+            h = up*(r_+(i*2*r_ if rows > 1 else 0))
+            pole(M, ends_[0]-h+v*.012*i, ends_[1]-h-v*.02*i, r_*1.02, R, 7)
+        for i in (0, 2, 4):
+            o = top+s*(cut[i]+cut[i+1])/2-up*r_
+            craft.turns(M, o+up*(.036+r_), f, cut[i+1]-cut[i]+.02, .115+2*r_, 2, .015, ROPE, up=tuple(up))
+        for x in ends_:
+            c = x+v*(r_+.045)+(top-x)*.12
+            pole(M, c-up*(gap+.30), c+up*.10, .030, R, 6)
+            craft.lashing(M, c-up*.02, up, .062, .062, 2, .014, ROPE)
     M.hull([x+s*y*wide/2+up*z for x in (p-f*.1, q+f*.1) for y in (-1, 1) for z in (-.12, .09)])
     # the hand rope, from a knot on one rim to a knot on the next
     for e in ((1,) if ropes == 1 else (1, -1)):
         a, b = p-f*.35+s*e*(wide/2+.42), q+f*.35+s*e*(wide/2+.42)
         for x in (a, b):
             pole(M, x-Z*.25, x+Z*1.02, .05, R, 6)
-            craft.lashing(M, x+Z*.93, Z, .080, .080, 4, .017, ROPE)
+            craft.lashing(M, x+Z*.93, Z, .080, .080, 3, .019, ROPE)
         L = craft.sag(a+Z*.93, b+Z*.93, .06*np.linalg.norm(b-a)/2, 10)
         craft.rope(M, L, .020, ROPE, sides=5)
     return M

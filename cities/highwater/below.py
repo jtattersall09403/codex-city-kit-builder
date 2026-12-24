@@ -12,17 +12,14 @@ import afloat  # noqa: E402
 import cave  # noqa: E402
 
 R = afloat.RAFT
-VIEWS = dict(foot=((-31.5, 0., 2.2), (-3., 3., 1.4), 24), far=((30, -9., 1.), (-3, 3.5, 3.), 22), house=((-9.6, .2, 1.5), (-1.6, 3.6, 1.7), 24), porch=((-4.7, 5.6, 2.05), (-1.2, 2.6, 1.5), 20),
+VIEWS = dict(foot=((-31.5, 0., 2.2), (-3., 3., 1.4), 24), far=((25.5, -4.6, 1.), (-3, 3.5, 3.), 22), house=((-9.6, .2, 1.5), (-1.6, 3.6, 1.7), 24), porch=((-4.7, 5.6, 2.05), (-1.2, 2.6, 1.5), 20),
              room=((-1.9, 4.3, 2.0), (2.3, 2.6, 1.3), 15), room2=((2.1, 2.2, 2.05), (-2.6, 4.4, 1.3), 15), leaves=((-26.5, 1.8, 1.9), (-12., 5.4, .1), 24), beach=((-19., -1., 1.4), (-31, 0., 1.8), 20),
              throat=((-31., -.1, 2.2), (-38, .4, 2.0), 16), roof=((-20, -8., .8), (2., 4., 9.5), 16), plan=((-2, 0, 70), (-2, 0.01, 0), 26))
 # x, y, z, power, colour, radius of the lamp: written to the room as its lights
 LIGHTS = [dict(id="window", at=(R[0]+afloat.LAMP[0], R[1]+afloat.LAMP[1], afloat.LAMP[2]), watts=95., colour=(1., .60, .28), radius=11., strength=1.5, shadow=True, fixture="the lantern in the window"),
           dict(id="stove", at=(R[0]+2.7, R[1]-1.05, 1.05), watts=22., colour=(1., .45, .20), radius=4., strength=1.0, shadow=False, fixture="the stove's fire"),
-          dict(id="leaves-w", at=(-17.5, 3.4, -.55), watts=60., colour=(.95, .22, .12), radius=9., strength=.8, shadow=False, fixture="the young leaves, faintly lit from beneath"),
-          dict(id="leaves-e", at=(11.5, 1.5, -.55), watts=60., colour=(.95, .22, .12), radius=10., strength=.8, shadow=False, fixture="the young leaves, faintly lit from beneath"),
-          dict(id="leaves-s", at=(-8.5, -5.5, -.55), watts=40., colour=(.95, .22, .12), radius=8., strength=.7, shadow=False, fixture="the young leaves, faintly lit from beneath"),
-          dict(id="stalk-n", at=(-22.6, 8.4, 9.0), watts=260., colour=(.66, .84, .86), radius=13., strength=.8, shadow=True, fixture="a thread of day beside the stalk of the fourth leaf"),
-          dict(id="stalk-e", at=(16.2, 11.0, 8.8), watts=300., colour=(.66, .84, .86), radius=14., strength=.8, shadow=True, fixture="a thread of day beside the stalk of the first leaf"),
+          *[dict(id=f"weed-{i+1}", at=(x, y, round(float(cave.bed(x, y))+1.1, 2)), watts=15.*(n/8), colour=(.16, .85, .80), radius=5.5, strength=.9, shadow=False, fixture="weed that lights itself, on the bottom") for i, (x, y, n) in enumerate(cave.WEED)],
+          *[dict(id=f"stalk-{n}", at=tuple(round(float(v), 2) for v in (*cave.day(n, 9.6), 9.6)), watts=420., colour=(.78, .92, .90), radius=13., strength=1.3, shadow=True, fixture=f"the day that comes in round the stalk of leaf {n}") for n in cave.STALKS],
           dict(id="day", at=(-38., 4.6, 6.6), watts=130., colour=(.72, .86, .80), radius=9., strength=1.0, shadow=False, fixture="what is left of the day, down the throat")]
 
 
@@ -39,6 +36,32 @@ def ambient(S, k):
         o.rotation_euler = turn
         o.visible_glossy = False
         S.s.collection.objects.link(o)
+
+
+def water(S):
+    """The game's own water, for the pictures: clear and quite calm, a mirror at a low angle; deep it goes to a green dark."""
+    b = S.b
+    m = b.data.materials.new("water")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    n.clear()
+    t, g, f, x, o = [n.new("ShaderNode"+k) for k in ("BsdfTransparent", "BsdfGlossy", "Fresnel", "MixShader", "OutputMaterial")]
+    t.inputs[0].default_value = (.11, .24, .23, 1)
+    g.inputs["Roughness"].default_value = .03
+    f.inputs["IOR"].default_value = 1.33
+    bump, nz = n.new("ShaderNodeBump"), n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.1
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = .10, .05
+    l.new(nz.outputs[0], bump.inputs["Height"])
+    l.new(bump.outputs[0], g.inputs["Normal"])
+    for a, c in ((f.outputs[0], x.inputs[0]), (t.outputs[0], x.inputs[1]), (g.outputs[0], x.inputs[2]), (x.outputs[0], o.inputs[0])):
+        l.new(a, c)
+    q = b.data.meshes.new("water")
+    q.from_pydata([(-40, -30, 0), (40, -30, 0), (40, 30, 0), (-40, 30, 0)], [], [(0, 1, 2, 3)])
+    q.materials.append(m)
+    ob = b.data.objects.new("water", q)
+    ob.visible_shadow = False
+    S.s.collection.objects.link(ob)
 
 
 def main(out, want):
@@ -60,16 +83,19 @@ def main(out, want):
     for k, at, a in cave.placed():
         S.piece(k, P[k].merged())
         S.place(k, at, a, 1.)
-    W = mesh.Mesh()
     if want != ["plan"]:
-        W.quad("black", (-40, -30, 0), (40, -30, 0), (40, 30, 0), (-40, 30, 0))
-        S.piece("W", W.merged())
-        S.place("W", (0, 0, 0), 0, 1.)
+        water(S)
     for q in LIGHTS:
         S.lamp(q["at"], q["colour"], q["watts"], .1, q["shadow"])
     for o in S.b.data.objects:       # the water shows the lit window, never a bare point of light
         if o.type == "LIGHT":
             o.visible_glossy = False
+    haze = float(os.environ.get("HAZE", ".0035"))        # the steam of a warm wet place, as the game fogs its caves
+    if haze:
+        w = S.s.world.node_tree
+        v = w.nodes.new("ShaderNodeVolumeScatter")
+        v.inputs["Density"].default_value, v.inputs["Anisotropy"].default_value = haze, .3
+        w.links.new(v.outputs[0], next(n for n in w.nodes if n.type == "OUTPUT_WORLD").inputs["Volume"])
     size = tuple(int(v) for v in os.environ.get("SIZE", "1200x750").split("x"))
     for w in want:
         eye, aim, lens = VIEWS[w]

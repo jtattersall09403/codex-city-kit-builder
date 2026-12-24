@@ -8,6 +8,7 @@ HigPetal  a petal from inside, whole. HigPetalB: from outside, and a green one (
 HigMoss   eight hanging locks of grey moss, cut out.
 HigRock   bedded stone that water has been at, the beds level (along u). 4 m, tiles both ways.
 """
+import math
 import sys
 from pathlib import Path
 
@@ -154,7 +155,7 @@ def edge_up(seed=131):
 def under(seed=31):
     a, b, c, va, vb, vc, own = veins(seed)
     big, mid = noise(seed+20, 2, 10, 1.4), noise(seed+21, 8, 70, 1.)
-    h = .016*va+.007*vb+.0016*vc+.003*big-.002*ease(c, 0, .8)
+    h = .020*va+.011*vb+.0036*vc+.003*big-.002*ease(c, 0, .8)
     C = mix(A(.150, .022, .026), A(.255, .046, .036), ease(big+.5*own, -1.4, 1.4))
     C = mix(C, A(.330, .120, .075), .60*va)
     C = mix(C, A(.290, .085, .058), .45*vb)
@@ -167,8 +168,8 @@ def under(seed=31):
     s = np.clip(.22+.10*va+.08*mid, .02, 1)
     C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "wood", .45)
     # what comes through: bright in the panes, nothing where a vein lies
-    light = (.42+.58*ease(big+.5*own+.5*noise(seed+40, 2, 7), -1.2, 1.5))*(1-.80*va)*(1-.5*vb)*(1-.25*vc)*(1-.8*rot)
-    G = light[..., None]*mix(A(.60, .085, .050), A(.82, .22, .070), ease(light, .55, 1.))
+    light = (.30+.70*ease(big+.5*own+.8*noise(seed+40, 2, 7), -1.2, 1.5))*(1-.88*va)*(1-.72*vb)*(1-.50*vc)*(1-.8*rot)
+    G = light[..., None]*mix(A(.62, .070, .045), A(.90, .255, .068), ease(light, .40, .95))
     return C, h, s, 4., None, G.astype("f4")
 
 
@@ -202,7 +203,7 @@ def horn(seed=51):
     hh = .0030*f1+.0012*f3+.004*f2+.010*np.clip(ring, 0, 1)
     C[q], h[q], s[q] = c[:n], hh[:n], np.clip(.40+.10*f1-.2*ring, .05, 1)[:n]
     # a rib's side: pale at the skin, red towards its sole, fibres along it
-    for k, base, sole, dark in (("rib", A(.330, .185, .110), A(.225, .070, .052), .10), ("lip", A(.300, .235, .110), A(.200, .095, .055), .12), ("vein", A(.330, .310, .150), A(.250, .235, .105), .08)):
+    for k, base, sole, dark in (("rib", A(.470, .310, .180), A(.390, .200, .120), .12), ("lip", A(.300, .235, .110), A(.200, .095, .055), .12), ("vein", A(.330, .310, .150), A(.250, .235, .105), .08)):
         q, n = row(k)
         f = noise(seed+len(k)+20, 3, 420, .8, stretch=.10, shape=(n, N))
         w = noise(seed+len(k)+30, 2, 24, 1.2, shape=(n, N))
@@ -217,7 +218,7 @@ def horn(seed=51):
     return C, h, s, 3., None, None
 
 
-def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420, .290, .200), 9),), lamps=((.80, .42, .40),)):
+def petal(seed=71, cells=((0., 1., (.720, .625, .520), (.520, .330, .270), (.420, .290, .200), 5),), lamps=((.88, .50, .44),)):
     """Old paper: a strong middle vein, veins that fork from the foot and run together at the tip with cross threads between, long folds, bruises, a brown edge that has
     split. cells: from, to, its paper, its foot, its tip, how many veins to a side."""
     y, x = np.mgrid[0:N, 0:N].astype("f4")/N
@@ -227,8 +228,8 @@ def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420
     crease = noise(seed+1, 4, 60, 1.1)
     big = noise(seed+3, 2, 12, 1.4)
     long = noise(seed+4, 4, 90, .9, stretch=6.)                      # folds and fibres that run from foot to tip
-    paper, _, _ = net(seed+11, 40, .003)
-    thread = 1-ease(paper, 0, .20)
+    paper, _, _ = net(seed+11, 26, .004)
+    thread = 1-ease(paper, 0, .14)
     for k, (x0, x1, base, foot, tip, n) in enumerate(cells):
         g = np.random.default_rng(seed+k)
         on = (x >= x0) & (x < x1)
@@ -244,22 +245,28 @@ def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420
                 w = at+.010*np.sin(t*g.uniform(5, 11)+g.uniform(0, 6))
                 part = g.uniform(.12, .55)
                 lines = [(w, 1.)]
-                for _ in range(g.integers(1, 3)):                    # branches that leave it on its way up
-                    lines.append((w+g.choice((-1, 1))*.55/(n+.6)*ease(t, part, part+g.uniform(.25, .45)), .7))
-                    part = g.uniform(.3, .75)
+                for _ in range(g.integers(3, 6)):                    # branches that leave it on its way up
+                    lines.append((w+g.choice((-1, 1))*g.uniform(.45, 1.1)/(n+.6)*ease(t, part, part+g.uniform(.14, .34)), g.uniform(.35, .62)))
+                    part = g.uniform(.08, .82)
                 for l, p in lines:
                     d = np.abs(s_*q-l)
-                    v = np.exp(-(d/(.050*wide*p*(1.15-.6*t)))**2)*p
+                    v = np.exp(-(d/(.038*wide*p*(1.15-.6*t)))**2)*p
                     vein = np.maximum(vein, v)
                     dip = np.minimum(dip, d*n)
+        for i in range(9):                                           # side veins that leave the middle one and curve up to the lips
+            t0, s_, p = .05+.085*i+g.uniform(-.03, .03), (-1, 1)[i % 2], g.uniform(.5, .8)
+            at = t0+.30*a**1.5+.10*a+.008*np.sin(a*17+i)
+            d = np.where(s_*q > 0, np.abs(t-at), 9.)
+            v = np.exp(-(d/(.0050*(1.5-.8*np.minimum(a, 1))))**2)*p
+            vein, dip = np.maximum(vein, v), np.minimum(dip, d*9)
         mid = np.exp(-(a/(.030*(1.1-.7*t)))**2)
         puff = ease(dip, 0, .45)
         c = mix(np.broadcast_to(A(*base), (N, N, 3)), A(*foot), ease(.34-t+.05*big, 0, .34))
         c = mix(c, A(*tip), .85*ease(t+.05*big+.04*crease, .74, 1.02))
         c = c*(1+.04*fine+.035*crease+.045*long)[..., None]
         c = mix(c, c*A(.84, .74, .68), .8*(1-puff))
-        c = mix(c, c*A(.80, .70, .62), .22*thread)
-        c = mix(c, c*A(.58, .40, .34), .55*vein)
+        c = mix(c, c*A(.72, .58, .50), .40*thread)
+        c = mix(c, c*A(.46, .30, .24), .62*vein)
         c = mix(c, c*A(.55, .38, .32), .80*mid)
         bruise = ease(noise(seed+7+k, 2, 60, 1.35, stretch=2.2), .9, 2.6)
         ring = ease(bruise, 0., .4)*(1-ease(bruise, .4, 1.))
@@ -267,8 +274,8 @@ def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420
         c = mix(c, A(.200, .110, .070), .22*ring)
         edge = ease(np.abs(u)+.05*crease+.02*fine, .86, 1.)
         c = mix(c, A(.230, .130, .070), .85*edge)
-        hh = .009*vein+.020*mid+.012*puff+.0010*thread+.0004*fine+.003*crease+.003*long
-        light = (.55+.45*ease(t, 0, .5))*(1-.45*vein)*(1-.75*mid)*(1-.10*thread)*(1-.5*bruise)*(1-.35*edge)*(.86+.14*puff)*(1+.03*long)
+        hh = .009*vein+.020*mid+.012*puff+.0040*thread+.0004*fine+.003*crease+.003*long
+        light = (.55+.45*ease(t, 0, .5))*(1-.68*vein)*(1-.80*mid)*(1-.28*thread)*(1-.5*bruise)*(1-.35*edge)*(.86+.14*puff)*(1+.03*long)
         C[on], h[on], G[on] = c[on], hh[on], (light[..., None]*A(*lamps[k]))[on]
     s = np.full((N, N), .10, "f4")
     C, h, s = develop(C.clip(0, 1), h.astype("f4"), s, 4., "plaster", .55)
@@ -276,7 +283,7 @@ def petal(seed=71, cells=((0., 1., (.690, .585, .480), (.520, .330, .270), (.420
 
 
 def petal_back():
-    return petal(171, ((0., .74, (.610, .490, .390), (.300, .235, .125), (.330, .215, .135), 8), (.74, 1., (.235, .205, .095), (.170, .150, .060), (.210, .120, .070), 5)), ((.72, .30, .32), (.08, .05, .02)))
+    return petal(171, ((0., .74, (.610, .490, .390), (.300, .235, .125), (.330, .215, .135), 5), (.74, 1., (.235, .205, .095), (.170, .150, .060), (.210, .120, .070), 5)), ((.80, .38, .37), (.08, .05, .02)))
 
 
 def moss(seed=9):
@@ -331,41 +338,51 @@ def moss(seed=9):
     return c.astype("f4"), h.astype("f4"), np.full((N, N), .06, "f4"), 2., ndi.gaussian_filter(al, .5), None
 
 
-def rock(seed=91):
-    """The face of one bed of stone that water has been at. Beds, ledges and breaks are the model's; the sheet has what is smaller than a hand: grain, flat broken faces
-    with worn edges, pits, iron stain."""
-    det, hd = grain("quarry_wall")
-    d2, h2 = grain("dark_rock")
-    k = ease(noise(seed, 2, 10), -.4, .8)
-    det, hd = det*(1-k)+d2*k, hd*(1-k)+h2*k
-    g = np.random.default_rng(seed)
-    y, x = np.mgrid[0:N, 0:N].astype("f4")/N
-    big, mid, small = noise(seed+7, 2, 9, 1.5), noise(seed+6, 5, 40, 1.2), noise(seed+4, 24, 160, .9)
-
-    def chips(q, n, lean, wide):
-        """A face broken into flat pieces, each leaning its own way; and how near its edge a point lies."""
-        a, own, m = net(q, n, .006)
-        r = np.random.default_rng(q)
-        P = np.random.default_rng(q).random((m, 2))
-        dx, dy = (x-P[own, 0]+.5) % 1-.5, (y-P[own, 1]+.5) % 1-.5
-        t = r.normal(0, lean, (m, 2))
-        return blur(((dx*t[own, 0]+dy*t[own, 1])*4+r.normal(0, lean*.10, m)[own]).astype("f4"), wide), a
-    f1, a1 = chips(seed+12, 5, .10, 9.)
-    f2, a2 = chips(seed+13, 17, .11, 5.)
-    f1, f2 = f1*(.45+.55*ease(noise(seed+31, 2, 10, 1.3), -.6, .9)), f2*ease(noise(seed+32, 2, 14, 1.2), -.1, 1.2)          # broken here, worn smooth there
-    pit = ease(noise(seed+17, 50, 300, .6), 1.9, 2.8)
-    h = f1+.55*f2+.012*big+.003*mid-.004*pit+.0060*hd
-    worn = cavity(h.astype("f4"), 10)
-    C = mix(A(.150, .143, .124), A(.212, .200, .168), ease(big+.7*mid, -1.6, 1.7))
-    C = C*np.clip(1+.60*(det-1), .6, 1.5)[..., None]
-    C = mix(C, A(.285, .270, .224), .20*ease(worn, .45, 1.))
-    C = mix(C, A(.075, .072, .062), .26*ease(-worn, .35, .95))
-    C = mix(C, A(.070, .067, .058), .45*pit)
-    C = mix(C, A(.088, .098, .060), .38*ease(noise(seed+8, 2, 22, 1.2), .5, 2.))
-    C = mix(C, A(.205, .130, .074), .34*ease(noise(seed+9, 3, 24, 1.2), 1.0, 2.2))
-    s = np.clip(.42+.18*ease(big, -1, 1.2)-.2*pit, .04, 1)
-    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 4., "stone", .42)
-    return C, h, s, 4., None, None
+def rock(seed=5):
+    """Bedded limestone that a lake has stood against: a scanned cliff by the shared painter, its own cracks kept; over it the pale rings where the water stood, exactly
+    level, so that they run on from face to face, and damp in the hollows."""
+    from sheets.cliff import Face, face
+    C, h, s, m = face(Face(ramp=((.068, .066, .056), (.172, .165, .140), (.275, .264, .225)), contrast=.46, beds=5, bed=.40, runs=.40, run=(.060, .064, .050), lichen=(((.085, .098, .050), .20, 5),), metres=4., seed=seed, shine=.40, deep=.045), finish=False)
+    y = np.mgrid[0:N, 0:N][0].astype("f4")/N
+    yy = (y+.0016*noise(seed+90, 2, 12, 1.4)) % 1
+    ring = sum(k*np.exp(-((yy-a)/w)**2) for a, w, k in ((.310, .0040, .8), (.326, .0022, .6), (.337, .0016, .5), (.352, .0060, .9), (.640, .0030, .55), (.655, .0050, .7), (.905, .0036, .5)))
+    ring = ring*ease(noise(seed+91, 2, 20, 1.1), -1.2, .5)
+    C = mix(C, A(.36, .345, .285), np.clip(.60*ring, 0, 1))
+    h = h+.004*ring
+    C = mix(C, A(.150, .098, .058), .30*ease(noise(seed+92, 3, 24, 1.2), 1.0, 2.2))
+    s = np.clip(s+.14*ease(noise(seed+93, 2, 8, 1.5), -.5, 1.4), .04, 1)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), m, "stone", .8)
+    return C, h, s, m, None, None
 
 
-OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigPetalB=petal_back, HigMoss=moss, HigRock=rock)
+def flow(seed=131):
+    """Stone that water has laid down drop by drop: smooth round folds that hang side by side and run into one another, wet, with a grain of fine crystal. Its folds go down the sheet."""
+    det, hd = grain("rock_06")
+    n1, n2, n3 = noise(seed, 3, 9, .8, stretch=9.), noise(seed+1, 8, 22, .9, stretch=8.), noise(seed+3, 24, 90, 1.0, stretch=6.)
+    part = ease(noise(seed+2, 2, 9, 1.4, stretch=2.6), -.7, .9)
+    fold = np.clip(.5+.20*n1+.13*n2*(.35+.65*part)+.05*n3, 0, 1)
+    tier = noise(seed+4, 3, 16, 1.5, stretch=.45)
+    big = noise(seed+6, 2, 8, 1.4)
+    h = .075*fold+.003*tier+.0040*hd
+    C = mix(A(.200, .182, .140), A(.325, .300, .238), ease(fold+.14*big, .10, .90))
+    C = C*np.clip(1+.42*(det-1), .6, 1.4)[..., None]*(1+.07*tier)[..., None]
+    C = mix(C, A(.250, .158, .082), .40*ease(noise(seed+7, 2, 22, 1.3, stretch=3.), .3, 2.)*ease(fold, .1, .6))
+    C = mix(C, A(.072, .068, .052), .50*ease(-fold, -.24, -.02))
+    C = mix(C, A(.080, .096, .050), .42*ease(noise(seed+8, 3, 26, 1.2, stretch=2.), .7, 2.1))
+    s = np.clip(.60+.10*big-.25*(1-fold), .1, 1)
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), s.astype("f4"), 2.5, "stone", .55)
+    return C, h, s, 2.5, None, None
+
+
+def shingle(seed=151):
+    """What a lake leaves on its floor: small round stones, silt in drifts over them."""
+    from sheets.cliff import Face, face
+    C, h, s, m = face(Face(scans=(("river_small_rocks", 1.), ("ganges_river_pebbles", .45)), ramp=((.034, .033, .027), (.135, .128, .104), (.250, .238, .198)), contrast=.7, beds=0, bed=0., runs=0., metres=3., seed=seed, shine=.42, deep=.05), finish=False)
+    silt = ease(noise(seed+3, 2, 14, 1.5)-.35*h/max(float(h.std()), 1e-4), .1, 1.1)
+    C = mix(C, A(.092, .084, .062)*(1+.10*noise(seed+4, 10, 200, .9))[..., None], .82*silt)
+    h = h*(1-.75*silt)+.012*silt
+    C, h, s = develop(C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(s-.1*silt, .05, 1).astype("f4"), m, "stone", .75)
+    return C, h, s, m, None, None
+
+
+OWN = dict(HigLeaf=top, HigLeafB=lambda: top(211), HigRim=edge_up, HigUnder=under, HigHorn=horn, HigPetal=petal, HigPetalB=petal_back, HigMoss=moss, HigRock=rock, HigFlow=flow, HigShingle=shingle)

@@ -368,12 +368,12 @@ class Leaf:
                 if up > .12:
                     P = np.concatenate([P[:-1], [e-o*.10, e+o*.035+(0, 0, .10), e+o*.075+(0, 0, up*.55), e+o*.10+(0, 0, up)]])
                     w, d, swell = np.r_[w[:-1], w[-1], .040, .030, .010], np.r_[d[:-1], .105, .085, .055, .012], None
-            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5, cap=True)
+            self.ridge(M, P, w*(1 if swell is None else swell), d, True, R.uniform(.80, 1.)*np.array([1., .97, .95]), fine=5 if rank < 2 else 3, cap=True)
         for f0, step, first in ((.27, 8, 4), (.50, 8, 2), (.68, 4, 2), (.85, 4, 1)):       # the ties across: none straight, none at one distance from the stalk
             S = np.arange(first, FINE-first+1, step)
             at = f0+np.array([R.uniform(-.035, .035) for _ in S])
             for i in range(len(S)-1):
-                g = np.linspace(0, 1, 4)
+                g = np.linspace(0, 1, 3)
                 f = at[i]+(at[i+1]+R.uniform(-.02, .02)-at[i])*g+R.uniform(-.018, .030)*np.sin(g*math.pi)
                 P = path((S[i]+(S[i+1]-S[i])*g)/FINE, f)
                 sag = 1-.30*np.sin(g*math.pi)
@@ -637,6 +637,59 @@ def stem(M, P, rad, R, sides=16, col=None, lid=None, flutes=7, foot=0., crown=0.
     return Q
 
 
+STOOD = 2.55                      # the last level the lake kept for long: shells and dry weed end at it on every stalk, exactly
+
+
+def shells(M, P, q, R):
+    """Mussels in clumps, thick under the old level and none over it, and weed that dried as it hung."""
+    from stock import BEACH, MOSS
+    z0 = max(float(P[0, 2])+.75, -.2)
+    D = unit(np.gradient(P, axis=0))
+    spots = []
+
+    def out(z, a):                                                   # square to the stalk, which leans
+        t = unit(np.array([np.interp(z, P[:, 2], D[:, k]) for k in range(3)]))
+        o = np.array([math.cos(a), math.sin(a), 0])
+        return unit(o-t*(t @ o))
+    for i in range(9):
+        spots.append((i*2.4+R.uniform(-.5, .5), STOOD-abs(R.gauss(0, .55))-.10))
+    for a0, z1 in spots:
+        for _ in range(R.randrange(6, 13)):
+            z, a = min(z1+R.gauss(0, .15), STOOD-.05), a0+R.gauss(0, .30)
+            if z < z0:
+                continue
+            c = np.array([np.interp(z, P[:, 2], P[:, k]) for k in range(3)])
+            r = float(np.interp(z, P[:, 2], q))
+            o = out(z, a)
+            if c[2]+o[2]*r > STOOD:
+                continue
+            s = unit(np.cross((0, 0, 1.), o))
+            L, t = R.uniform(.065, .125), R.uniform(-1.1, 1.1)
+            u, w = np.array([0, 0, 1.])*math.cos(t)+s*math.sin(t), s*math.cos(t)-np.array([0, 0, 1.])*math.sin(t)
+            u = unit(u-o*(u @ o))
+            b = c+o*(r*1.055)
+            E = [b+u*L, b+w*L*.52+u*L*.1, b-u*L*.8, b-w*L*.52+u*L*.1]
+            top = [b+o*L*.62+u*L*.35, b+o*L*.46-u*L*.40]
+            g = R.uniform(.45, .95)*np.array([.86, .94, 1.10])
+            tr = [(E[0], E[1], top[0]), (E[1], top[1], top[0]), (E[1], E[2], top[1]), (E[2], E[3], top[1]), (E[3], top[0], top[1]), (E[3], E[0], top[0])]
+            for x in tr:
+                x = np.array(x)
+                if np.cross(x[1]-x[0], x[2]-x[0]) @ (x.mean(0)-b+u*1e-6) < 0:
+                    x = x[::-1]
+                M.tris(BEACH, x, (x @ np.stack([w, u], 1))*2+.31, np.clip(g*(1.5 if x is tr[0] else 1.), 0, 1))
+    for _ in range(6):                                               # dry weed
+        a, z, L, wide = R.uniform(0, 6.28), STOOD-R.uniform(.0, .10), R.uniform(.6, 1.5), R.uniform(.35, .65)
+        rows = []
+        for k in np.linspace(0, 1, 4):
+            h = max(z-k*L, z0)
+            c = np.array([np.interp(h, P[:, 2], P[:, j]) for j in range(3)])
+            r = float(np.interp(h, P[:, 2], q))*1.07+.02+.05*k
+            rows.append([c+r*out(h, a+b*wide/r/2) for b in (-1, 0, 1)])
+        cell = R.randrange(8)
+        u0, v0 = cell % 4/4+.004, 1-(cell//4)/2-.004
+        M.grid(MOSS, np.array(rows), np.stack(np.broadcast_arrays(u0+.242*np.array([0, .5, 1.])[None], v0-.488*np.linspace(0, 1, 4)[:, None]), -1), np.array([.86, .74, .48])*R.uniform(.7, 1.), True)
+
+
 def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
     """points: from the mud to the under side of the leaf. The last is where the ribs begin. wet: the height the pool has stained. Its roots spread from its foot and go down into the mud."""
     M, R = mesh.Mesh(), rand("highwater stalk "+name)
@@ -657,6 +710,8 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
     c = np.array([1., .97, .92])*np.linspace(.92, 1., n)[:, None]*(1+.08*band)[:, None]
     k = np.clip((wet+.5-P[:, 2])/.8, 0, 1)[:, None]
     c = np.clip(c*(1-k*np.array([.45, .38, .48])), 0, 1)
+    ring = np.exp(-((P[:, 2]-STOOD)/.10)**2)[:, None]+.6*np.exp(-((P[:, 2]-STOOD+.55)/.08)**2)[:, None]
+    c = np.clip(c*np.where(P[:, 2:] < STOOD, .70, 1.)*(1+.55*ring), 0, 1)          # where the lake stood for a year on its way down: paler lines, darker under them
     stem(M, P, q, R, 18, c, None if lid is None else (P[-1], np.asarray(lid, float)), foot=.34, crown=.30)
     g = P[0, 2]+.45 if ground is None else ground                   # the mud's own height at its foot
     a0, m = R.uniform(0, 6.28), R.randrange(5, 8)
@@ -671,6 +726,7 @@ def stalk(name, points, r=.40, n=36, wet=0., kink=None, lid=None, ground=None):
         way = curve([o+e*r*.55, (o+e*r*1.25+s_*.10)*(1, 1, 0)+(0, 0, g+high*.62), b+e*r*2.3+s_*.30+(0, 0, g+r*.34), b+e*long*.62+s_*.7+(0, 0, g+r*.10), b+e*long+s_*1.5+(0, 0, g-.30)], 9)
         w = r*R.uniform(.30, .44)*np.linspace(1., .22, 9)*np.array([.9+.2*R.random() for _ in range(9)])
         stem(M, way, w, R, 7, np.clip(np.array([.72, .66, .58])*np.linspace(1., .62, 9)[:, None], 0, 1), flutes=3)
+    shells(M, P, q, R)
     A = np.arange(8)*math.pi/4
     k = [0, *range(4, n-2, 4), n-1]
     for a, b in zip(k, k[1:]):

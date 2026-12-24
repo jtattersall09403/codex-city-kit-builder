@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 import leaf
-from stock import FIBRE, HORN, ROCK, ROPE, mesh, pole, rand, unit
+from stock import BEACH, FIBRE, HORN, ROCK, ROPE, mesh, pole, rand, unit
 from lite import craft
 from lite.mesh import TILE
 
@@ -53,6 +53,30 @@ def floors(M, path, half, thick=.35):
             M.hull([P[j]+S[j]*s*(half[j]*k)+Z*q for j in (i, i+1) for k, q in ((1.0, -.2), (1.4, -.2), (1.12, 1.3), (1.5, 1.3), (.78, 2.2), (1.3, 2.2))])
 
 
+def dark(wide):
+    """A way that goes on into the dark: black, about the middle of its opening, its foot at 0, looking out along +y."""
+    D = mesh.Mesh()
+    D.quad(ROCK, (wide, 0, -.35), (-wide, 0, -.35), (-wide, 0, wide*1.6), (wide, 0, wide*1.6), [(0, 0), (.1, 0), (.1, .1), (0, .1)], .004)
+    D.solid((0, -.15, 1.1), (2.6, .25, 2.6))
+    return D
+
+
+def way_down():
+    """The hole's dark: where it stands, its turn, and where one stands before it. The shell's own metres."""
+    P, _ = spiral(120)
+    f = unit((P[-1]-P[-3])*(1, 1, 0))
+    k = int(np.abs(np.linalg.norm(P-P[-1], axis=1)-1.5).argmin())
+    return P[-1]-f*.02, math.atan2(-f[1], -f[0])-math.pi/2, P[k]
+
+
+def way_up():
+    """The cavern's dark at the throat's top, the same three."""
+    P = winding(160)
+    f = unit((P[3]-P[0])*(1, 1, 0))
+    k = int(np.abs(np.linalg.norm(P[:90]-P[0], axis=1)-1.6).argmin())
+    return P[0]+f*.02, math.atan2(f[1], f[0])-math.pi/2, P[k]
+
+
 # ---------------------------------------------------------------- outside
 TURN, SPAN, DROP = math.radians(118), 6.2, .75
 MOUTH = 1.62                   # the mouth's radius: 3.2 m wide
@@ -73,7 +97,7 @@ def spiral(n, start=0., stop=1.):
 STAKE = (-3.1, -1.75)            # where the basket's line is tied, from the mouth's middle
 
 
-HOLE = 7900                     # triangles
+HOLE = 7600                     # triangles
 
 
 def outside(stake=0.):
@@ -126,15 +150,7 @@ def outside(stake=0.):
         if abs(a) > 1.5:
             spots.append((a, b, stake*np.clip(-a/3, 0, 1)-.03, .10+abs(R.gauss(0, .14))))
     sculpt.shards(M, spots, R, .9)
-    # the dark at the end is a piece of its own: the way down
-    D = mesh.Mesh()
-    s_ = np.array([-e[1], e[0], 0])
-    c = end+Z*1.1-e*.02
-    q = [c+s_*1.7*a+Z*1.7*b for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    if np.cross(q[1]-q[0], q[2]-q[0]) @ e > 0:
-        q = q[::-1]
-    D.quad(ROCK, *q, [(0, 0), (.1, 0), (.1, .1), (0, .1)], .004)
-    D.solid(end+Z*1.1+e*.15, (.25, 2.6, 2.6), math.atan2(e[1], e[0]))
+    D = dark(1.7)       # the way down: a piece of its own
     # what the solids are measured from
     way, k = spiral(10)
     r = MOUTH*np.interp(k, [0, .12, 1.], [1., .90, .80])
@@ -187,12 +203,16 @@ AT, WIDE = (0, .82, .95, 1.), (1.40, 1.60, 1.75, 1.95)       # along the way dow
 
 def inside(rock, split):
     """The part of the cavern's one hollow that is the throat, its solids and the dark at its top."""
+    import cave
     import sculpt
     M = mesh.Mesh()
     way = winding(36)
     r = np.interp(np.linspace(0, 1, len(way)), AT, WIDE)
-    V, T, col = rock
-    sculpt.lay(M, V, T[V[T].mean(1)[:, 0] < split], col, 3.4)
+    V, T, col, drip = rock
+    on = V[T].mean(1)[:, 0] < split
+    low = cave.lying(V, T)
+    sculpt.lay(M, V, T[on & ~low], col, 4.)
+    sculpt.lay(M, V, T[on & low], col, 3., mat=BEACH)
     g, R = np.random.default_rng(12), rand("highwater throat")
     S = np.cross(unit(np.gradient(way, axis=0)*(1, 1, 0)), Z)
     spots = []
@@ -202,15 +222,7 @@ def inside(rock, split):
         spots.append((*p, .07+abs(g.normal(0, .11))))
     sculpt.shards(M, spots, R, .72)
     floors(M, way, r*.86)
-    D = mesh.Mesh()       # the way back up: dark
-    f = unit((way[1]-way[0])*(1, 1, 0))
-    s = np.array([-f[1], f[0], 0])
-    c = way[0]+f*.02+Z*1.1
-    q = [c+s*2.9*a+Z*2.6*b for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    if np.cross(q[1]-q[0], q[2]-q[0]) @ f < 0:
-        q = q[::-1]
-    D.quad(ROCK, *q, [(0, 0), (.1, 0), (.1, .1), (0, .1)], .004)
-    D.solid(c-f*.15, (.25, 2.6, 2.6), math.atan2(f[1], f[0]))
+    D = dark(2.75)      # the way back up
     return M, D, way
 
 

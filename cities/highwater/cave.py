@@ -9,7 +9,7 @@ import numpy as np
 
 import leaf
 import throat
-from stock import HORN, LEAF, ROCK, ROPE, UNDER, mesh, rand, unit
+from stock import BEACH, FLOW, HORN, LEAF, ROCK, ROPE, UNDER, mesh, rand, unit
 from lite import collide, craft
 from lite.mesh import TILE
 
@@ -47,9 +47,36 @@ def bed(x, y):
 SHORE = [(-24.4, -6.3, -.45, (1.7, 1.0, .75), .5), (-23.9, 7.6, -.5, (1.4, 1.1, .8), 2.3), (-30.6, 6.9, .0, (1.5, 1.1, 1.05), 1.2), (-29.6, -7.0, .05, (1.2, .95, .8), .2), (-27.0, -8.9, -.2, (1.8, 1.2, 1.3), 2.6),
          (-26.4, 9.9, -.3, (1.5, 1.4, 1.1), .9), (-13.5, 17.6, -1.4, (2.3, 1.6, 1.9), .3), (-15.8, -16.4, -1.5, (2.0, 1.5, 1.9), 2.0), (3.5, 19.6, -1.5, (2.4, 1.5, 2.0), 2.9), (13.5, -17.2, -1.5, (2.2, 1.8, 2.1), 1.1), (29.4, 9.4, -1.4, (1.7, 2.2, 1.8), .4),
          (30.3, -8.2, -1.5, (1.6, 2.0, 2.1), 2.2)]
-WALLS, WAY = 27500, 8500                  # triangles: the cavern, the throat
+WALLS, WAY = 32500, 8500                  # triangles: the cavern, the throat
 SPLIT = throat.FOOT[0]-.9                 # where the one model ends and the other begins, in the mouth between them
 _rock = None
+
+
+# stone that drops have laid down against the walls: angle, how high it starts, how broad; and pillars that have met the roof
+DRAPES = [(2.62, 6.4, 1.5), (2.42, 4.6, 1.1), (-2.60, 5.6, 1.4), (2.02, 7.6, 1.7), (-2.05, 7.0, 1.5), (1.45, 6.4, 1.6), (-1.40, 5.2, 1.7), (.95, 7.4, 1.5), (-.90, 6.6, 1.5), (.45, 5.8, 1.7), (-.40, 7.2, 1.7), (.02, 6.6, 1.6), (3.02, 7.8, .8)]
+PILLARS = [(-17.2, 16.0, .62), (-18.3, 16.9, .42), (9.2, 17.2, .72), (24.2, -12.4, .66), (-13.4, -16.6, .60), (-12.3, -17.2, .38), (28.4, 8.6, .6)]
+
+
+def axis(n):
+    """The middle of a stalk from the roof to the lake's bottom, and its own chances after that."""
+    x, y, _ = STALKS[n]
+    R = rand(f"highwater stalk below {n}")
+    a, b = R.uniform(0, 6.28), R.uniform(0, 6.28)
+    top = ROOF+3.6
+    P = [(x+1.5*math.cos(a), y+1.5*math.sin(a), top+1.2), (x+.9*math.cos(b), y+.9*math.sin(b), top*.62), (x, y, 0.), (x-1.1*math.cos(b), y-1.1*math.sin(b), BED*.55), (x-1.4*math.cos(a), y-1.4*math.sin(a), float(bed(x, y))-.4)]
+    return leaf.curve(P, 23), R
+
+
+def day(n, z=13.4):
+    """Where the day stands beside a stalk, up in the opening round it: on the side that looks to the middle of the lake."""
+    c = axis(n)[0]
+    p = c[np.abs(c[:, 2]-z).argmin(), :2]
+    return p-unit(np.array([*p, 0.]))[:2]*.80
+
+
+def shaft(z):
+    """How wide the rock stands open round a stalk: a bell at the roof, narrower as it goes up to the day."""
+    return np.interp(z, [7.2, 8.6, 10., 12., 14., 15.6], [2.75, 2.25, 1.85, 1.5, 1.35, 1.25])
 
 
 def carved():
@@ -58,7 +85,7 @@ def carved():
     if _rock is not None:
         return _rock
     import sculpt
-    P, ax = sculpt.grid((-46.6, -26., -5.2), (38.4, 26., 13.6), .2)
+    P, ax = sculpt.grid((-46.6, -26., -5.2), (38.4, 26., 16.0), .2)
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
     a = np.arctan2(y, x)
     R = edge(a).astype("f4")
@@ -68,10 +95,41 @@ def carved():
     far = np.hypot(x, y)-R*np.interp(q, zs, f).astype("f4")*(1+.05*big)
     slope = R*np.interp(q, (zs[1:]+zs[:-1])/2, np.diff(f)/np.diff(zs)).astype("f4")
     far = far/np.sqrt(1+slope**2)
-    own, join, under = sculpt.beds(P, 21, thick=(.45, 1.5), block=(1.8, 5.2), rounded=.22)
+    own, join, under = sculpt.beds(P, 21, thick=(.45, 1.7), block=(3.2, 9.5), rounded=.22, whole=.62)
     ease = lambda v: np.clip(v, 0, 1)**2*(3-2*np.clip(v, 0, 1))
     high = np.interp(z, [.0, 2.5, 7.], [.75, 1.15, 1.7]).astype("f4")
     F = far-high*own-.42*join*np.clip(.3+own, 0, 1)-.16*sculpt.noise(P, 9, 1.6, 3)+.35
+    # what the drops have laid down, over the beds: smooth, fluted, in tiers
+    laid = np.full(x.shape, -9., "f4")
+    for i, (w, top, r0) in enumerate(DRAPES):
+        q0 = float(edge(w))*.985
+        cx, cy = q0*math.cos(w), q0*math.sin(w)
+        b = np.s_[tuple(slice(max(0, int((c-3.6-l[0])/.2)), int((c+3.6-l[0])/.2)) for c, l in zip((cx, cy), ax[:2]))]
+        X, Y, H = x[b], y[b], z[b]
+        s = np.clip((top-H)/(top+1.5), 0, 1)
+        tier = 1-((H*(.42+.08*(i % 3))+.16*np.sin(X*1.7+Y*1.3)+i*.37) % 1)          # each tier swells as it comes down and is cut under
+        t = np.arctan2(Y-cy, X-cx)
+        n = 4+i % 3
+        rr = r0*(.28+.56*s**.7+.26*tier*(.35+s))*(1+.10*np.abs(np.sin(n*t+i+.12*np.sin(H*.7))))
+        laid[b] = np.maximum(laid[b], (rr-np.sqrt((X-cx)**2+(Y-cy)**2+np.maximum(H-top, 0)**2*2.2)).astype("f4"))
+    for i, (cx, cy, r0) in enumerate(PILLARS):
+        b = np.s_[tuple(slice(max(0, int((c-3.-l[0])/.2)), int((c+3.-l[0])/.2)) for c, l in zip((cx, cy), ax[:2]))]
+        X, Y, H = x[b]-cx-.12*np.sin(z[b]*.9+i), y[b]-cy-.12*np.cos(z[b]*.7), z[b]
+        k = np.abs(H-4.6)/5.4
+        rr = r0*(.62+1.0*np.clip(k, 0, 1.2)**2.2+.16*np.abs(np.sin(H*1.9+i))**.6)*(1+.10*np.abs(np.sin(3*np.arctan2(Y, X)+i)))
+        laid[b] = np.maximum(laid[b], (rr-np.hypot(X, Y)).astype("f4"))
+    m = np.clip(.5+.5*(laid-F)/.25, 0, 1)
+    F = F*(1-m)+laid*m+.25*m*(1-m)
+    # the day comes in round every stalk
+    for n in STALKS:
+        c = axis(n)[0]
+        o = np.argsort(c[:, 2])
+        hi = z > 7.0
+        zz = z[hi]
+        u = x[hi]-np.interp(zz, c[o, 2], c[o, 0]).astype("f4"), y[hi]-np.interp(zz, c[o, 2], c[o, 1]).astype("f4")
+        t = np.arctan2(u[1], u[0])
+        rr = shaft(zz)*(1+.10*np.sin(2*t+n)+.07*np.sin(5*t+2*n))
+        F[hi] = np.minimum(F[hi], np.maximum(np.hypot(*u)-rr-.42*own[hi]-.12*join[hi]+.2, zz-15.4).astype("f4"))
     land = bed(x, y).astype("f4")
     crag = np.interp(np.hypot(x, y)/R, [.80, .97], [0., 1.]).astype("f4")
     step = (.10*own+.05*join)*(1-.5*ease((land-.2)/.3))                 # the floor's own low steps; the beach is shingle over them
@@ -99,26 +157,43 @@ def carved():
     c = way[1]
     keep = lambda m: ~(((m-c) @ e < 0) & (np.linalg.norm(m-c-(0, 0, 1.2), axis=1) < 3.2) & (m[:, 2] > c[2]-1.2))
     V, T, deep, N = sculpt.skin(F, ax, WALLS+WAY, keep)
-    tone = np.interp(deep, [0, .10, .30, .55, .85], [1.12, 1., .72, .42, .18])*np.interp(N[:, 2], [-1, -.3, .3, .9], [.66, .82, 1., 1.16])
+    tone = np.interp(deep, [0, .10, .30, .55, .85], [1.14, 1., .74, .46, .20])*np.interp(N[:, 2], [-1, -.3, .3, .9], [.66, .82, 1., 1.16])
     tone = tone*(1+.10*sculpt.noise(V[None], 31, 2.4, 2)[0])
     zz = V[:, 2]
     inner = V[:, 0] < SPLIT
-    k = np.interp(zz, [-4.5, -.5, .02, .22, .50, .95, 1.5, 9., 12.], [.30, .30, .26, .34, .66, 1.08, 1., .92, .72])        # black where it is under water, dark and wet over it, then the pale line of the old level
+    k = np.interp(zz, [-4.5, -.5, .02, .22, .50, .95, 1.5, 2.6, 3.0, 3.5, 9., 12., 15.], [.80, .72, .30, .36, .66, 1.18, .92, .90, 1.12, .92, .90, .78, 1.])        # dark and wet over the water, then the pale lines of the old levels
     k = np.where((V[:, 0] < -24.5) & (np.abs(V[:, 1]) < 9) & (zz > .3), np.maximum(k, .92), k)
     foot = np.interp(cKDTree(way[:, :2]).query(V[:, :2])[0], [0, 1.], [.80, 1.])
     col = (tone*np.where(inner, .92*foot, k))[:, None]*np.array([.98, 1., 1.0])
     ochre = np.clip(sculpt.noise(V[None], 33, 5., 2)[0]*1.6-.35, 0, 1)[:, None]*np.clip(N[:, 2:]*-1+.9, 0, 1)
     col = col*(1-ochre*np.array([.0, .16, .34]))
-    _rock = V, T, col
+    from scipy.ndimage import map_coordinates
+    dripped = map_coordinates(laid, ((V[T].mean(1)-[a[0] for a in ax])/.2).T, order=1, mode="nearest") > -.10
+    for n in STALKS:                                                # green where the day falls in
+        c = axis(n)[0]
+        d = np.linalg.norm(V[:, None, :2]-c[None, ::3, :2], axis=2).min(1)
+        g = np.interp(d, [2.4, 4.4], [1, 0])*np.interp(V[:, 2], [7.5, 9.5], [0, 1])
+        col = col*(1+g[:, None]*np.array([.10, .22, -.16]))
+    _rock = V, T, col, dripped
     return _rock
+
+
+def lying(V, T):
+    """Which faces are floor: what has settled out of the water lies on them."""
+    n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+    m = V[T].mean(1)
+    return (n[:, 2] > .80*np.linalg.norm(n, axis=1)) & ((m[:, 2] < 1.05) | (m[:, 0] < SPLIT-.5))
 
 
 def hollow():
     import sculpt
     M = mesh.Mesh()
-    V, T, col = carved()
+    V, T, col, drip = carved()
     on = V[T].mean(1)[:, 0] >= SPLIT
-    sculpt.lay(M, V, T[on], col, 4.)
+    low = lying(V, T)
+    sculpt.lay(M, V, T[on & ~drip & ~low], col, 4.)
+    sculpt.lay(M, V, T[on & ~drip & low], col, 3., mat=BEACH)
+    sculpt.lay(M, V, T[on & drip], np.clip(col*1.12, 0, 1), 2.5, mat=FLOW)
     return solid(M)
 
 
@@ -146,7 +221,7 @@ def stones():
             u, v = x+r[0]*d*math.cos(a), y+r[1]*d*math.sin(a)
             if abs(v) > 2.6:
                 spots.append((u, v, float(bed(u, v)), R.uniform(.18, .62)))
-    V, T, _ = carved()                       # each lies on the rock as it was cut
+    V, T, *_ = carved()                      # each lies on the rock as it was cut
     from scipy.spatial import cKDTree
     V = V[(V[:, 2] < 1.9) & (V[:, 0] < -12)]
     near = cKDTree(V[:, :2])
@@ -154,6 +229,81 @@ def stones():
     sculpt.shards(M, spots, R, .82)
     for x, y, z, r, t in SHORE[:6]:
         M.solid((x, y, z+r[2]*.2), (r[0]*1.5, r[1]*1.5, r[2]*1.6), t)
+    return M
+
+
+def icicles():
+    """What hangs from the roof, in families, each a long drop of stone; and what has grown up to meet it on the beach."""
+    M, R = mesh.Mesh(), rand("highwater dripstone")
+    V, T, *_ = carved()
+    from scipy.spatial import cKDTree
+    n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+    m = V[T].mean(1)
+    n = n/np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+    roof = m[(n[:, 2] < -.45) & (m[:, 2] > 5.2) & (m[:, 2] < 13.) & (m[:, 0] > SPLIT+2)]
+    near = cKDTree(roof[:, :2])
+    seeds = []
+    for k in STALKS:                         # about the mouths the day comes in by, where the water comes in too
+        c = axis(k)[0]
+        p = c[np.abs(c[:, 2]-10.).argmin()]
+        for _ in range(2):
+            a = R.uniform(0, 6.28)
+            seeds.append((p[0]+3.1*math.cos(a), p[1]+3.1*math.sin(a), 1.))
+    for w, top, r0 in DRAPES:
+        seeds.append((float(edge(w))*.84*math.cos(w), float(edge(w))*.84*math.sin(w), .8))
+    for _ in range(9):
+        a, f = R.uniform(0, 6.28), R.uniform(.2, .8)
+        seeds.append((float(edge(a))*f*math.cos(a), float(edge(a))*f*math.sin(a), 1.1))
+
+    def drop(p, L, r, up=1, sides=6):
+        t = np.array([0, .10, .28, .55, .82, 1.])
+        q = np.array([1.7, 1.0, .74, .50, .27, .05])*r*(1+np.array([R.uniform(-.14, .14) for _ in t]))
+        A = np.linspace(0, math.tau, sides+1)
+        bend = np.array([R.uniform(-.05, .05), R.uniform(-.05, .05), 0])*L
+        P = np.array([[p+bend*k*k+np.array([math.cos(a)*w*(1+.16*(i % 2)), math.sin(a)*w*(1+.16*(i % 2)), -up*k*L]) for i, a in enumerate(A)] for k, w in zip(t, q)])
+        P[:, -1] = P[:, 0]
+        u = R.random()
+        UV = np.stack(np.broadcast_arrays(u+np.linspace(0, .22 if r < .2 else .45, sides+1)[None], u+up*t[:, None]*L/2.5), -1)
+        M.grid(FLOW, P, UV, np.array([.45, .66, .82, .92, 1., 1.05])[:, None, None]*np.ones((6, sides+1, 3))*R.uniform(.8, 1.), True, flip=up < 0)
+    for x, y, k in seeds:
+        for i in range(R.randrange(3, 6)):
+            u, v = x+R.gauss(0, .55), y+R.gauss(0, .55)
+            d, j = near.query((u, v), k=3)
+            if d[0] > 1. or min(math.hypot(u-c[0], v-c[1]) for c in (axis(n)[0][6] for n in STALKS)) < .9:
+                continue
+            z = float(roof[j, 2].max())
+            L = k*min(3.4, R.uniform(.5, 1.5)*(1.7 if i == 0 else .8))
+            drop(np.array([u, v, z+.25]), L+.25, .055+.075*L)
+    for x, y, h in ((-27.9, 6.1, 1.5), (-27.2, 6.6, .8), (-28.6, 6.7, .55), (-26.7, -7.0, 1.2), (-27.4, -7.5, .6), (-29.7, 4.9, .7)):
+        drop(np.array([x, y, float(bed(x, y))-.15]), h, .10+.13*h, -1, 9)
+    return M
+
+
+# weed that lights itself, on the bottom: x, y, how many stems. The light is the game's; its spots go with the room
+WEED = [(-23.2, -3.4, 9), (-13.6, 1.4, 8), (-3.4, -4.6, 8), (5.4, -3.6, 10), (8.8, .6, 7), (14.6, 5.2, 7), (-12.2, -8.4, 6), (-18.6, 7.6, 7), (20.4, -1.2, 6)]
+
+
+def weed():
+    """Ribbon weed in clumps, each blade drawn up through the water and turned on itself."""
+    M, R = mesh.Mesh(), rand("highwater weed")
+    for x, y, n in WEED:
+        for _ in range(n):
+            a, d = R.uniform(0, 6.28), abs(R.gauss(0, .55))
+            u, v = x+d*math.cos(a), y+d*math.sin(a)
+            z = float(bed(u, v))-.05
+            L = min(R.uniform(.7, 2.1), -.35-z)
+            if L < .3:
+                continue
+            w, t0, tw = R.uniform(.05, .10), R.uniform(0, 6.28), R.uniform(-2.2, 2.2)
+            s = np.linspace(0, 1, 7)
+            c = np.stack([u+.16*L*np.sin(s*4+t0)*s, v+.16*L*np.cos(s*3.4+t0)*s, z+s*L], -1)
+            k = np.sin(np.clip(s*.92+.08, 0, 1)*math.pi)**.55*w
+            o = np.stack([np.cos(t0+tw*s), np.sin(t0+tw*s), 0*s], -1)
+            P = np.stack([c-o*k[:, None], c+o*k[:, None]], 1)
+            UV = np.stack(np.broadcast_arrays(np.array([.02, .10])[None]+R.random(), (s*L/1.3)[:, None]), -1)
+            C = np.interp(s, [0, .4, 1], [.30, .75, 1.])[:, None, None]*np.array([.42, 1., .92])
+            for f in (False, True):
+                M.grid(LEAF, P, UV, np.broadcast_to(C, (7, 2, 3)), True, flip=f)
     return M
 
 
@@ -179,18 +329,14 @@ def solid(M):
 def stalks():
     M = mesh.Mesh()
     for n, (x, y, r) in STALKS.items():
-        R = rand(f"highwater stalk below {n}")
-        a, b = R.uniform(0, 6.28), R.uniform(0, 6.28)
-        top = ROOF+.8 if math.hypot(x/HALF[0], y/HALF[1]) < .55 else 9.8
-        P = [(x+1.5*math.cos(a), y+1.5*math.sin(a), top+1.2), (x+.9*math.cos(b), y+.9*math.sin(b), top*.62), (x, y, 0.), (x-1.1*math.cos(b), y-1.1*math.sin(b), BED*.55), (x-1.4*math.cos(a), y-1.4*math.sin(a), float(bed(x, y))-.4)]
-        c = leaf.curve(P, 19)
+        c, R = axis(n)
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
-        q = r*(1+np.array([.055*R.uniform(-1, 1)*(1 if i % 2 else -1) for i in range(19)]))*(1+.55*np.exp(-d/.7)+1.0*np.exp(-(d[-1]-d)/.6))
-        col = np.interp(c[:, 2], [-4, -.2, .02, .35, .6, 2., 12.], [.34, .40, .44, .60, 1., .95, .66])[:, None]*np.array([1., .97, .90])
+        q = r*(1+np.array([.055*R.uniform(-1, 1)*(1 if i % 2 else -1) for i in range(23)]))*(1+.55*np.exp(-d/.7)+1.0*np.exp(-(d[-1]-d)/.6))
+        col = np.interp(c[:, 2], [-4, -.2, .02, .35, .6, 2., 9., 12.], [.75, .70, .44, .60, 1., .95, .95, 1.05])[:, None]*np.array([1., .97, .90])
         leaf.stem(M, c, q, R, 14, col, foot=.3, crown=.2)
         if abs(x) < 34:
             A = np.arange(6)*math.pi/3
-            for i, j in ((4, 10), (10, 18)):
+            for i, j in ((9, 14), (14, 22)):
                 M.hull([c[k]+np.array([math.cos(t), math.sin(t), 0])*q[k] for k in (i, j) for t in A])
     return M
 
@@ -348,11 +494,11 @@ def pieces():
     T, D, _ = throat.inside(carved(), SPLIT)
     import plan
     H, HD = throat.outside(plan.ground(plan.HOLE[0]+throat.STAKE[0]+.4, plan.HOLE[1]+throat.STAKE[1]+.35)-plan.HOLE[2])
-    return dict(Hole=H, HoleDark=HD, CaveThroat=T, CaveDark=D, Cavern=hollow(), CaveStones=stones(), CaveStalks=stalks(), CavePads=pads(), CaveLine=line(), Cradle=cradle(), Floats=floats(), **afloat.pieces())
+    return dict(Hole=H, HoleDark=HD, CaveThroat=T, CaveDark=D, Cavern=hollow(), CaveStones=stones(), CaveDrops=icicles(), CaveWeed=weed(), CaveStalks=stalks(), CavePads=pads(), CaveLine=line(), Cradle=cradle(), Floats=floats(), **afloat.pieces())
 
 
 def placed():
     """The cavern's own pieces where they stand: name, place, turn."""
     import afloat
-    return [("CaveThroat", (0., 0., 0.), 0.), ("CaveDark", (0., 0., 0.), 0.), ("Cavern", (0., 0., 0.), 0.), ("CaveStones", (0., 0., 0.), 0.), ("CaveStalks", (0., 0., 0.), 0.), ("CavePads", (0., 0., 0.), 0.), ("CaveLine", (0., 0., 0.), 0.),
+    return [("CaveThroat", (0., 0., 0.), 0.), ("CaveDark", *throat.way_up()[:2]), ("Cavern", (0., 0., 0.), 0.), ("CaveStones", (0., 0., 0.), 0.), ("CaveDrops", (0., 0., 0.), 0.), ("CaveWeed", (0., 0., 0.), 0.), ("CaveStalks", (0., 0., 0.), 0.), ("CavePads", (0., 0., 0.), 0.), ("CaveLine", (0., 0., 0.), 0.),
             ("FloatHouse", afloat.RAFT, 0.), ("Cradle", (4.6, -4.4, float(bed(4.6, -4.4))-.10), 2.1), ("Floats", (-2.2, -3.2, float(bed(-2.2, -3.2))), .4)]

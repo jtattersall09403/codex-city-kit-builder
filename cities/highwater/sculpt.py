@@ -21,7 +21,7 @@ def noise(P, seed, wave, octaves=3, gain=.5):
     return _noise(P, seed, wave, octaves, gain).astype("f4")
 
 
-def beds(P, seed, thick=(.35, 1.1), block=(1.2, 3.4), turn=.5, dip=(.03, -.02), sag=.25, lost=.12, rounded=.16):
+def beds(P, seed, thick=(.35, 1.1), block=(1.2, 3.4), turn=.5, dip=(.03, -.02), sag=.25, lost=.12, rounded=.16, whole=0.):
     """(own, join): own 0..1, how far each block is worn back (1 and over where it has fallen out); join 0..1, the open line round it."""
     g = np.random.default_rng(seed)
     n = 80
@@ -45,6 +45,7 @@ def beds(P, seed, thick=(.35, 1.1), block=(1.2, 3.4), turn=.5, dip=(.03, -.02), 
         key = key*1009+i.astype(np.int64)+500
     H = lambda m: ((np.sin((key % 1000003).astype("f8")*12.9898+m*78.233)*43758.5453) % 1).astype("f4")
     own = H(1)**1.3
+    own = own*(1-whole)+whole*(g.random(n)**1.2)[b].astype("f4")      # whole: how much a bed stands out or back as one, a ledge
     own = np.where(H(2) < lost, 1.55, own)
     join = np.clip(1-near/rounded, 0, 1)**2
     return own, join*np.clip(.35+1.2*noise(P, seed+3, 3.1, 2), .1, 1), under

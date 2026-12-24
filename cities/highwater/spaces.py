@@ -303,9 +303,7 @@ def cavern():
     S = [q for k, at, a in refs for q in boxed(P[k], at, a)]
     dz = afloat.DECK
     way = throat.winding(36)
-    f = way[1]-way[0]
-    top, face = way[0], math.atan2(f[1], f[0])-H
-    arr = way[4]
+    top, face, arr = throat.way_up()                  # the dark, the way it looks, where one comes out
     res = lambda i, role, p, a, e, built=False: dict(id=i, role=role, position=[round(v, 3) for v in p]+[round(a, 4)], extent=list(e), built=built)
     h = lambda x, y, z=0.: (X+x, Y+y, dz+z)
     bz = lambda x, y: round(float(cave.bed(x, y)), 3)
@@ -324,14 +322,14 @@ def cavern():
     fires_ = [dict(id="window", kind="lantern", at=ok(h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.30)), light=True, shadow=True, fixture="held: the hanging lantern"),
               dict(id="stove", kind="shut", at=ok(h(2.93, .55, .35)), width=.4, light=True, light_at=ok(h(2.30, .55, .7)), fixture="held: the wood burner")]
     glow = [dict(kind="glow", id=q["id"], at=list(q["at"]), radius=q["radius"], strength=q["strength"], colour=list(q["colour"]), shadow=False, fixture=q["fixture"]) for q in below.LIGHTS if q["id"].startswith("leaves") or q["id"] == "day"]
-    dq = [*ok(top), round(face+math.pi, 4)]
+    dq = [*ok(top), round(face, 4)]
     room = dict(
         shell="Cavern", slot="highwater/cavern", title="Under Highwater", turn=0, about="Where the lake went. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
         turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", water=0., water_says="one level water at z 0, black and quite calm, 4 m deep; the beach stands .5 over it",
         ambient={k: list(v) for k, v in below.AMBIENT.items()}, built={"for": "nobody", "by": "water", "holder": SINKS, "sleeps": 1},
         gives=dict(who=SINKS, before="the hole in the bank", use="home on the water", open="always", lock="none", gives=[dict(kind="knowledge", what="Sinks-Slowly at her rail", new=False, at=["rail"]), dict(kind="treasure", what="the strongbox on the bottom", new=False, at=["strongbox"])], why="docs/briefs/highwater.md, where the lake went", made=""),
-        lives=[dict(who=SINKS, use="berth", at="berth")], operator=SINKS, arrival=[*ok(arr), round(math.atan2(*(way[5]-way[4])[1::-1])-H, 4)],
-        doors=[dict(slot=door, base="ARGHigCaveDark", kind="entry", leaves=0, partner="highwater/hole", position=dq, arrival=[*ok(arr), round(math.atan2(*(way[5]-way[4])[1::-1])-H, 4)], clear=[2.2, 2.3], says="out to Highwater")],
+        lives=[dict(who=SINKS, use="berth", at="berth")], operator=SINKS, arrival=[*ok(arr), round(face, 4)],
+        doors=[dict(slot=door, base="ARGHigCaveDark", kind="entry", leaves=0, partner="highwater/hole", position=dq, arrival=[*ok(arr), round(face, 4)], clear=[2.2, 2.3], says="out to Highwater")],
         bounds=dict(lo=[-45., -26., -4.5], hi=[39.5, 25.5, 13.5]),
         zones=[dict(zone="B", lo=[-31.5, -6., 0.], hi=[-26.5, 5., 4.], floor=40., headroom=4.), dict(zone="H", lo=ok(h(afloat.X0, -afloat.Y)), hi=ok(h(afloat.X1, afloat.Y, 2.3)), floor=17.5, headroom=2.3),
                dict(zone="P", lo=ok(h(-3.85, -2.75)), hi=ok(h(-1.25, 2.85, 2.4)), floor=14., headroom=2.4)],
@@ -355,12 +353,12 @@ def cavern():
                    left_free=[dict(id="beach", at="zone:B", why="bare stone: the first sight of the house is kept clean"), dict(id="porch", at="zone:P", why="the way in, and her rail"), *[dict(id="wall-"+q, at="zone:H", wall=q, why="the door and the window: nothing hangs there") for q in "w"], dict(id="wall-n", at="zone:H", wall="n", why="the shelf of the house itself and its window are there, and the stores beside them")])
     write(D/"rooms"/"Cavern", room, furnish, S, "Cavern")
     out, o = plan.HOLE, SITE["HoleDark"]
-    w0, _ = throat.spiral(10)
-    f = w0[-1]-w0[-2]
-    a = math.atan2(f[1], f[0])-H
-    e, s = w0[-1]+out[:3], w0[4]+out[:3]
-    rows = [dict(id="highwater/hole", slot="highwater/hole", building="the hole", kind="entry", key="ARGHigHoleDark", pos=plan.world(*o[:2], o[3]), turn=0., middle=plan.world(e[0], e[1], e[2]+1.1), arrival=plan.world(*s), facing=round(-(a+math.pi), 4), what="the way down: a dark passage, no leaf", partner=door),
-            dict(id=door, slot=door, building="the cavern", kind="entry", key="ARGHigCaveDark", room="rooms/Cavern", pos=[0., 0., 0.], turn=0., middle=[round(v*U, 1) for v in (*top[:2], top[2]+1.1)], arrival=[round(float(v)*U, 1) for v in arr], facing=round(-room["arrival"][3], 4), what="the way up: a dark passage, no leaf", partner="highwater/hole")]
+    _, a, stand = throat.way_down()
+    s = stand+out[:3]
+    e = [o[0], o[1], o[3]]
+    up = [round(v*U, 1) for v in top]
+    rows = [dict(id="highwater/hole", slot="highwater/hole", building="the hole", kind="entry", key="ARGHigHoleDark", pos=plan.world(*e), turn=round(-a, 4), middle=plan.world(e[0], e[1], e[2]+1.1), arrival=plan.world(*s), facing=round(-a, 4), what="the way down: a dark passage, no leaf", partner=door),
+            dict(id=door, slot=door, building="the cavern", kind="entry", key="ARGHigCaveDark", room="rooms/Cavern", pos=up, turn=round(-face, 4), middle=[*up[:2], round(up[2]+1.1*U, 1)], arrival=[round(float(v)*U, 1) for v in arr], facing=round(-face, 4), what="the way up: a dark passage, no leaf", partner="highwater/hole")]
     f = D/"spots.json"       # the spots below, beside the ones above: in the room's own units
     rows_ = [r for r in json.loads(f.read_text()) if "room" not in r]
     rows_ += [dict(id=q["id"], need="outpost-m11-m63", room="rooms/Cavern", kind=q["kind"], at=[round(v*U, 1) for v in q["at"]], turn=q["turn"], metres=q["at"], **{"for": q["for"]}) for q in spots]

@@ -7,7 +7,8 @@ import math
 import numpy as np
 
 import leaf
-from stock import HORN, HORNS, PETAL, PETAL2, mesh, rand, unit
+from lite import craft
+from stock import HORN, HORNS, PETAL, PETAL2, ROPE, mesh, rand, unit
 
 DOOR = 40.                       # degrees against the clock from east
 GAP = 1.5                        # metres clear between the two petals at the floor
@@ -172,8 +173,42 @@ def shell():
             sac = leaf.curve([p0+side*s*.012, p0+e*.05+side*s*.036+f*long*.25, p0+e*.04+side*s*.046+f*long*.65-Z*.02, p0+side*s*.020+f*long-Z*.07], 8)
             thread(M, sac, [.016, .036, .044, .046, .044, .038, .026, .008], R, 6, 1., [np.array([1.0, .74, .36])*k for k in np.linspace(.62, 1.02, 8)])
     solids(M, g, step, n)
+    # where a petal has torn somebody has sewn it: a slack seam from the lip inward, stitches across it, a longer end left hanging
+    for i, t0, t1, v0, v1, n_ in ((0, .58, .36, .78, .12, 9), (0, .30, .22, -.72, -.20, 6), (6, .42, .60, -.80, -.10, 9), (6, .24, .30, .70, .25, 6), (1, .50, .42, .8, .3, 7), (3, .46, .56, -.75, -.1, 8), (4, .34, .44, .72, .2, 7), (5, .62, .48, .7, .1, 7)):
+        sew(M, P[i], t0, t1, v0, v1, n_, R)
+    # and two are tied to each other over the way in
+    a, b = (max((P[i][9, j] for j in (0, -1)), key=lambda p: p[:2] @ np.array([math.cos(math.radians(DOOR)), math.sin(math.radians(DOOR))])) for i in (0, -1))
+    craft.rope(M, craft.sag(a, b, .10, 6), .016, ROPE, sides=4)
+    for p in (a, b):
+        craft.lashing(M, p, unit(b-a), .06, .10, 3, .014, ROPE)
     M.pegs = pegs
     return M
+
+
+def sew(M, G, t0, t1, v0, v1, n, R):
+    """A mended tear: G a petal's middle surface (rows, across); from (t0, v0) to (t1, v1), shares of its length and half width."""
+    H, W = G.shape[0]-1, G.shape[1]-1
+
+    def at(t, v):
+        a, b = np.clip(t*H, 0, H-1e-6), np.clip((v+1)/2*W, 0, W-1e-6)
+        i, j = int(a), int(b)
+        a, b = a-i, b-j
+        return (G[i, j]*(1-a)+G[i+1, j]*a)*(1-b)+(G[i, j+1]*(1-a)+G[i+1, j+1]*a)*b
+    k = np.linspace(0, 1, n)
+    wob = np.array([R.uniform(-.014, .014) for _ in k])
+    C = np.array([at(t0+(t1-t0)*q+w, v0+(v1-v0)*q) for q, w in zip(k, wob)])
+    D = unit(np.gradient(C, axis=0))
+    up = np.array([at(t0+(t1-t0)*q+.04, v0+(v1-v0)*q) for q in k])-C
+    N = unit(np.cross(D, up))
+    o = np.sign((N*(C*(1, 1, 0))).sum(1))[:, None]
+    N = N*np.where(o == 0, 1, o)
+    S = unit(np.cross(N, D))
+    for face in (1, -1):
+        off = .075
+        craft.rope(M, C+N*face*off, .010, ROPE, sides=3)
+        for c, d, nn, s in zip(C, D, N, S):
+            w, sl = R.uniform(.075, .125), R.uniform(-.05, .05)
+            craft.rope(M, [c-s*w-d*sl+nn*face*(off-.045), c+nn*face*(off+.016), c+s*w+d*sl+nn*face*(off-.045)], .011, ROPE, sides=3)
 
 
 def thread(M, P, rad, R, sides=4, flat=1., col=.95):

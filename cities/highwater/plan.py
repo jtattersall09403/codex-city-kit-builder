@@ -95,8 +95,10 @@ def site():
     out = [(k, *origin(k)[:2], 0., origin(k)[2], w) for k, w in out]
     x, y, z = FLOWER
     out.append(("Flower", x, y, 0., z, "the dried flower, the wardens' home"))
-    for k, w in (("Hole", "the hole that the lake went down, a stone shell"), ("HoleDark", "the dark in the throat: the way down")):
-        out.append((k, *HOLE[:2], 0., HOLE[2], w))
+    import throat
+    out.append(("Hole", *HOLE[:2], 0., HOLE[2], "the hole that the lake went down, a stone shell"))
+    at, turn, _ = throat.way_down()
+    out.append(("HoleDark", *(float(v) for v in HOLE[:2]+at[:2]), turn, float(HOLE[2]+at[2]), "the dark in the throat: the way down"))
     x, y, z, a = BOAT
     out.append(("BoatBed", x, y, a, z, "the boat's bed of reeds, its tilt and its rope"))
     out += [(k, *at, w) for k, *at, w in DRESS()]
