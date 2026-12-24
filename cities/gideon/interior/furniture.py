@@ -217,16 +217,23 @@ def _(m):
     for z in (.03, .74):
         wd(m, -.265, .265, -.006, .028, z, z + .046)
     r = np.random.default_rng(4)
-    v = OAK.v('board0', .4)
-    for k in range(7):                                                                    # chalk: a word, a stroke or two for the price
-        z, x = .665 - k * .083, -.23
-        for n in range(int(r.integers(5, 9))):
-            q = .012 + .014 * r.random()
-            dz = .018 * r.random()
-            m.quad('cloth', (x, .0088, z - .014), (x + q, .0088, z - .014 + dz), (x + q, .0088, z - .008 + dz), (x, .0088, z - .007), [(.3, .1)] * 4, 1.)
-            x += q + .006
-        for n in range(int(r.integers(1, 4))):
-            m.quad('cloth', (.15 + n * .022, .0088, z - .016), (.157 + n * .022, .0088, z - .016), (.162 + n * .022, .0088, z + .012), (.155 + n * .022, .0088, z + .012), [(.3, .1)] * 4, 1.)
+    signs = [((0, 0, 0, 1), (0, 1, .8, .5), (.8, .5, 0, .45)), ((0, 0, .4, 1), (.4, 1, .8, 0), (.2, .4, .6, .4)), ((0, 0, 0, 1), (0, 0, .7, 0)), ((0, 0, 0, 1), (0, 1, .7, 0), (.7, 0, .7, 1)),
+             ((.35, 0, .35, 1), (0, 1, .75, 1)), ((0, 1, .35, 0), (.35, 0, .7, 1)), ((0, 0, 0, 1), (0, 1, .6, 1), (0, .5, .5, .5), (0, 0, .6, 0))]
+
+    def chalk(x, z, a, b, thick=.0045):
+        a, b = np.array(a), np.array(b)
+        n = np.array([-(b - a)[1], (b - a)[0]]) / np.linalg.norm(b - a) * thick / 2
+        q = [(x + h[0], .0088, z + h[1]) for h in (a - n, b - n, b + n, a + n)]
+        m.quad('cloth', *q, [(.3, .1)] * 4, .92)
+    chalk(-.23, .672, (0, 0), (.46, .004), .004)
+    for k, word in enumerate((6, 4, 7, 5, 6)):                                            # a word, and its price in strokes
+        z, x, h = .575 - k * .108, -.235, .046
+        for n in range(word):
+            for a in signs[int(r.integers(0, len(signs)))]:
+                chalk(x, z + .003 * r.random(), (a[0] * .030, a[1] * h), (a[2] * .030, a[3] * h))
+            x += .040
+        for n in range(int(r.integers(2, 5))):
+            chalk(.13 + n * .024, z, (0, 0), (.007, h * 1.05), .0055)
     craft.rope(m, [(-.2, .012, .78), (-.1, .02, .90), (0, .026, .96), (.1, .02, .90), (.2, .012, .78)], .006, ROPE, sides=5)
     craft.pin(m, (0, .03, .955), (0, .0, .955), .008, IRON, 'worn', 6, (False, True))
 
@@ -238,29 +245,33 @@ def _(m):
         wd(m, -.38, .38, -.004, .036, z, z + .05, TAR)
         for q in (-.24, .0, .24):
             craft.pin(m, (q, .03, z + .025), (q, -.004, z + .025), .006, IRON, 'worn', 5, (False, True))
-    r = np.random.default_rng(8)
-    for k in range(7):
-        z = .15 + k * .095
-        wd(m, -.33, .33, .006, .013, z - .030, z - .026, TAR, .6, 0)
-        for n, q in enumerate(np.linspace(-.29, .29, 10)):
-            if r.random() < .74 - .06 * k:
-                bar(m, (q, .014, z), (q + .002, -.030, z + .006), .011, .011, OAK, 1.1, arris=.002)
+    for k, count in enumerate((3, 6, 2, 8, 5, 7)):                                         # a row to a kind of load, moved along as it comes in
+        z = .16 + k * .112
+        wd(m, -.33, .33, .004, .013, z - .040, z - .034, TAR, .5, 0)
+        wd(m, -.335, -.265, .002, .013, z - .022, z + .030, OAK, .95 - .06 * (k % 3), .002)
+        for n, q in enumerate(np.linspace(-.215, .30, 10)):
+            if n < count:
+                bar(m, (q, .014, z), (q + .002, -.028, z + .008), .020, .020, OAK, 1.1, arris=.003)
             else:
-                peg(m, (q, .0095, z), (0, -1, 0), TAR, .006)
+                peg(m, (q, .0095, z), (0, -1, 0), TAR, .008)
 
 
 def hanging(m, w, L, cell, rod=.05, tails=0, seed=1, at=0.):
     """A cloth on a turned rod between two hooks: it hangs from loops, sags between them and swings forward at its foot."""
     r = np.random.default_rng(seed)
     z = L + .06
-    x, s = np.linspace(-w / 2, w / 2, 19), np.linspace(0, 1, 9) ** .8
+    x, s = np.linspace(-w / 2, w / 2, 33), np.linspace(0, 1, 10) ** .8
     ph, f = r.uniform(0, 6), math.tau * (3.2 / w) * .62
     P = np.empty((len(s), len(x), 3))
     for i, t in enumerate(s):
-        fold = (.006 + .013 * t) * np.sin(f * x + ph + .5 * math.sin(2 * t)) + .006 * t * np.sin(2.3 * f * x + 2 * ph)
-        P[i] = np.column_stack((x * (1 - .015 * math.sin(math.pi * t)), .012 - .008 * t + fold, np.full(len(x), z - .020 - (L - .020) * t) + (.010 * np.sin(f * x + ph) if i else -.007 * np.abs(np.sin(np.linspace(0, 5 * math.pi, len(x)))))))
+        fold = -(.012 + .040 * t) * (.5 + .5 * np.sin(1.45 * f * x + ph + .5 * math.sin(2 * t))) ** 1.6 - .012 * t * (.5 + .5 * np.sin(3.1 * f * x + 2 * ph))
+        P[i] = np.column_stack((x * (1 - .015 * math.sin(math.pi * t)), .034 - .006 * t + fold, np.full(len(x), z - .020 - (L - .020) * t) + (.010 * np.sin(f * x + ph) if i else -.020 * np.abs(np.sin(np.linspace(0, 5 * math.pi, len(x)))))))
     P[..., 1] = np.minimum(P[..., 1], .038)
     wool(m, P, cell, at=at)
+    T, U, C, N = m.parts['cloth'][-1]                      # the hollows of the folds are darker than what stands out
+    C = np.array(C, float)
+    C *= np.clip(1.06 - (T[..., 1] + .03) / .065 * .55, .45, 1.06)[..., None]
+    m.parts['cloth'][-1] = (T, U, C, N)
     J.turned(m, (-w / 2 - .07, .018, z), (1, 0, 0), [(0, .001), (.004, .015), (.02, .020), (.035, .012), (w + .105, .012), (w + .12, .020), (w + .136, .015), (w + .14, .001)], OAK, 'beam0', 7, cap=False)
     for q in np.linspace(-w / 2 + .03, w / 2 - .03, 6):
         craft.turns(m, (q, .018, z), (1, 0, 0), .034, .034, 2, .008, ROPE)

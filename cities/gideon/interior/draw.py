@@ -16,14 +16,42 @@ sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py her
 OUT = ROOT / 'cities/gideon/progress/rooms'
 VIEW = dict(RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Search')      # where a wide hall is known by one thing in it
 CLAY = (.62, .60, .56)
-STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
+STONE = {'brick', 'fired', 'ashlar', 'quarry', 'freestone', 'oldstone', 'flags', 'basalt', 'ivory', 'earth', 'moss', 'patina', 'damp', 'wet', 'splash', 'worn', 'lozenge', 'glaze', 'shadow'}
 LIME = {'plaster', 'ochre', 'madder', 'wash'}
-METAL = {'iron', 'bronze', 'patina'}
-MORE = dict(patina=(.27, .20, .12), worn=(.52, .50, .46), wet=(.38, .36, .33), damp=(.42, .40, .35), splash=(.45, .43, .38), shadow=(.12, .11, .10), lozenge=(.45, .20, .16), brocade=(.45, .16, .12), wash=(.78, .72, .60))
+METAL = {'iron', 'bronze'}
+WOOD = {'oak', 'kit_oak', 'kit_cedar'}
+PLAIN = {'amber', 'glaze'}      # glass is lit, not painted
+MORE = dict(patina=(.52, .48, .41), worn=(.52, .50, .46), wet=(.38, .36, .33), damp=(.42, .40, .35), splash=(.45, .43, .38), shadow=(.12, .11, .10), lozenge=(.45, .20, .16), brocade=(.45, .16, .12), wash=(.78, .72, .60))
 
 
 def kind(name):
     return 'amber' if name == 'amber' else 'slab' if name in STONE else 'lime' if name in LIME else 'iron' if name in METAL else 'fibre' if name in ('rush', 'straw', 'wicker', 'cord') else 'cloth' if name == 'brocade' else 'oak'
+
+
+def painted(sheets):
+    """The city's own surfaces, painted by kits/materials as the builder paints them (once, some minutes; kept in work/). {name: metres a sheet covers}."""
+    import os
+    import shutil
+    import subprocess
+    at = ROOT / 'work/kit-sheets'
+    done = at / 'done.txt'
+    if not done.exists():
+        for d in ('materials', 'atlas'):
+            (at / d).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / 'kits/materials/scales.json', at / 'materials/index.json')
+        env = dict(os.environ, SIZE='2048', PYTHONPATH=os.pathsep.join(str(ROOT / 'kits' / k) for k in ('core', 'materials', 'blackwood')))
+        for k in ('surfaces', 'ancient', 'fibre', 'cobbles', 'exposure', 'glazier', 'heartwood', 'kiln', 'native_large', 'plasterwork', 'signpaint', 'finish'):
+            subprocess.run([sys.executable, str(ROOT / f'kits/materials/{k}.py')], cwd=at, env=env, check=k in ('surfaces', 'ancient'))
+        done.write_text('painted')
+    size, out = json.loads((at / 'materials/index.json').read_text()), {}
+    for k, v in size.items():
+        f = at / f'materials/{k}.png'
+        if f.exists():
+            out[k] = v[0]
+            for a in ('', '_n'):
+                if not (sheets / f'kit_{k}{a}.png').exists():
+                    shutil.copyfile(at / f'materials/{k}{a}.png', sheets / f'kit_{k}{a}.png')
+    return out
 
 
 def boxed(t, metres):
@@ -72,7 +100,9 @@ def grouped(t, colours, kinds, metres):
     out = {}
     for k in dict.fromkeys(kinds.tolist()):
         i = kinds == k
-        uv, n = (grained if k == 'oak' else boxed)(t[i], metres.get(k, 1.))
+        uv, n = (grained if k in WOOD else boxed)(t[i], metres.get(k, 1.))
+        if k in WOOD and k != 'oak':                             # the city's timber is painted with its grain up the sheet
+            uv = uv[..., ::-1]
         out[k] = [t[i], uv, np.repeat(colours[i][:, None], 3, 1), n]
     return out
 
@@ -150,13 +180,18 @@ def draw(name):
     e.folder_name = name
     t, m, names = eyes.opened(folder)
     tint = np.array([{**eyes.FLAT, **MORE}.get(n, (.55, .52, .47)) for n in names])
+    own = painted(J.SHEETS)
     mean = {k: (np.asarray(Image.open(J.SHEETS / f'{k}.png').convert('RGB').resize((64, 64)), float) / 255).mean((0, 1)) for k in ('oak', 'slab', 'lime', 'fibre')}
     K = np.array([kind(n) for n in names])
     look = np.array([(c / mean[k]) ** 2.2 if k in mean else c ** 2.2 for c, k in zip(tint, K)])
+    real = np.array([n in own and n not in PLAIN for n in names])                       # a material with no sheet of its own is another's, tinted
+    look[real] = 1.
+    K = np.array([f'kit_{n}' if r else k for n, r, k in zip(names, real, K)])
     skins = dict(J.SKINS, lime=(4., None, 12, .1), iron=(1., (1., 1., 1.), 60, .6), amber=(1., (1., 1., 1.), 30, .3), clay=(1., (1., 1., 1.), 6, .05))
+    skins.update({f'kit_{n}': (own[n], None, 60 if n in STONE else 120 if n in METAL else 20, .5 if n in METAL else .15) for n, r in zip(names, real) if r})
     s = Inside(skins, J.SHEETS, (), ambient=.38, lit='none')
     s.hard, s.both = {'cloth'}, s.both | J.TWO | {'clay'}
-    s.piece('shell', grouped(np.asarray(t, float), look[m], K[m], dict(J.METRES, lime=4.)))
+    s.piece('shell', grouped(np.asarray(t, float), look[m], K[m], dict(J.METRES, lime=4., **{f'kit_{n}': own[n] for n in own})))
     s.place('shell')
     glow = s.mats.get('amber')
     if glow:
