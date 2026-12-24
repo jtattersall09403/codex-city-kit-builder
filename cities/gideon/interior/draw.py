@@ -26,7 +26,7 @@ def kind(name):
 
 
 def boxed(t, metres):
-    """Each triangle's place on a sheet: laid on flat from the side it faces most, the grain along its longer way."""
+    """Each triangle's place on a sheet: laid on flat from the side it faces most."""
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
     a = np.abs(n).argmax(1)
@@ -37,11 +37,41 @@ def boxed(t, metres):
     return uv, np.repeat(n[:, None], 3, 1)
 
 
+def grained(t, metres):
+    """Timber: the grain along the length of each board, each board from its own part of the sheet. A board is the triangles that share corners."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    _, v = np.unique(np.round(t.reshape(-1, 3) * 1000).astype(np.int64) @ np.array([1, 1 << 20, 1 << 40]), return_inverse=True)
+    v, k = v.ravel(), np.repeat(np.arange(len(t)), 3)
+    who = connected_components(coo_matrix((np.ones(len(v)), (k, len(t) + v)), shape=(len(t) + v.max() + 1,) * 2), directed=False)[1][:len(t)]
+    who = np.unique(who, return_inverse=True)[1].ravel()
+    c = np.bincount(who)
+    p = t.reshape(-1, 3)
+    w = np.repeat(who, 3)
+    mid = np.stack([np.bincount(w, p[:, i]) for i in range(3)], 1) / (3 * c[:, None])
+    r = p - mid[w]
+    M = np.stack([np.bincount(w, r[:, i] * r[:, j]) for i in range(3) for j in range(3)], 1).reshape(-1, 3, 3)
+    size, axes = np.linalg.eigh(M)
+    long = axes[:, :, 2][who]
+    joined = ((size[:, 2] < 4 * size[:, 1]) & (c > 60))[who] & (np.abs(n[:, 2]) < .95)       # many boards in one: they lie level
+    long[joined] = np.cross(n[joined], (0, 0, 1.))
+    u = long - (long * n).sum(1)[:, None] * n
+    end = np.linalg.norm(u, axis=1) < .3                          # the end of a board
+    u[end] = np.cross(n[end], np.roll(np.eye(3)[np.abs(n[end]).argmax(1)], 1, 1))
+    u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
+    x = np.cross(n, u)
+    r = r.reshape(-1, 3, 3)
+    o = np.random.default_rng(4).integers(0, 16, (len(c), 2))[who] / 16
+    return np.stack(((r * u[:, None]).sum(2), (r * x[:, None]).sum(2)), 2) / metres + o[:, None], np.repeat(n[:, None], 3, 1)
+
+
 def grouped(t, colours, kinds, metres):
     out = {}
     for k in dict.fromkeys(kinds.tolist()):
         i = kinds == k
-        uv, n = boxed(t[i], metres.get(k, 1.))
+        uv, n = (grained if k == 'oak' else boxed)(t[i], metres.get(k, 1.))
         out[k] = [t[i], uv, np.repeat(colours[i][:, None], 3, 1), n]
     return out
 
@@ -68,12 +98,12 @@ def standpoint(e, t, shapes, made):
     who, own = np.array(who), len(t)
     scene = rtcs.EmbreeScene()
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate((t, np.array(B, float).reshape(-1, 3, 3))), 'f4'))
-    stands = [(q[0], q[1], .10) for q in e.record['views'].values()]
+    stands = [(q[0], q[1], .10 + .06 * (q[0][2] < 2.5)) for q in e.record['views'].values()]
     for z in e.record['zones']:
         lo, hi = np.array(z['lo']), np.array(z['hi'])
         for x, a in ((lo[0] + .5, hi[0]), (hi[0] - .5, lo[0]), ((lo[0] + hi[0]) / 2, (lo[0] + hi[0]) / 2)):
             for y, b in ((lo[1] + .5, hi[1]), (hi[1] - .5, lo[1])):
-                stands.append(([x, y, lo[2] + 1.65], [*((lo + hi) / 2)[:2] * .8 + np.array([a, b]) * .2, lo[2] + .9], 0))
+                stands.append(([x, y, lo[2] + 1.65], [*((lo + hi) / 2)[:2] * .8 + np.array([a, b]) * .2, lo[2] + .9], .12 if z is e.record['zones'][0] else 0))      # a room is known by the floor its door is on
     x, y = (q.reshape(-1, 1) for q in np.meshgrid(np.linspace(-1, 1, 160), np.linspace(1, -1, 90)))
     best = None
     for eye, at, more in stands:
@@ -89,7 +119,7 @@ def standpoint(e, t, shapes, made):
         w, n = np.unique(who[i[seen] - own], return_counts=True) if seen.any() else ((), ())
         ours = sum(min(k / len(i), .04) for q, k in zip(w, n) if q in made)
         theirs = [k / len(i) for q, k in zip(w, n) if q not in made]
-        score = more + 3 * ours + sum(min(k, .008) for k in theirs) - .8 * max(0, sum(theirs) - .10) - 2 * max(0, (far < 1.).mean() - .03) - (i < 0).mean() + .02 * min(np.median(far), 5)
+        score = more + 3 * ours + sum(min(k, .008) for k in theirs) - .8 * max(0, sum(theirs) - .10) - 2 * max(0, (far < 1.5).mean() - .03) - (i < 0).mean() + .02 * min(np.median(far), 5)
         if best is None or score > best[0]:
             best = score, eye, at
     return best[1:]
