@@ -1,4 +1,4 @@
-{"room": "Home36", "kind": "home", "about": "The Speaker of the council in a small house. The rooms are narrow and everything in them is fine: spice boxes from her family, a reading chair by the upper window, and one empty place at the table.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home36", "kind": "home", "about": "The Speaker of the council in a small house. The rooms are narrow and everything in them is fine: spice boxes from her family, a reading chair by the upper window, and one empty place at the table.", "gives": "a locked cabinet: the Speaker's family things", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "why": "broth, sent in", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "sitting-side-armchair", "piece": "fine chair", "role": "seat", "put": {"in": "sitting side", "against": "n", "along": 0.5}, "user": "Aurelia Hul-Keeth", "serves": ["room-home36"], "must": true, "why": "closest to the warmth", "pose": [-3.5, 1.089, 0.0, 3.1416], "form": "Skyrim.esm:021375"},

@@ -1,4 +1,4 @@
-{"room": "Home33", "kind": "home", "about": "The judge at home. The case that has sat on her bench a season is on her table too, in piles; the best chair faces the fire with its back to them.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home33", "kind": "home", "about": "The judge at home. The case that has sat on her bench a season is on her table too, in piles; the best chair faces the fire with its back to them.", "gives": "a locked drawer: the judge's private letters", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fireside-chair-armchair", "piece": "armchair", "role": "seat", "put": {"in": "zone:A", "against": "w", "along": 0.21}, "user": "Hortensia Vel", "serves": ["room-home33"], "must": true, "why": "its back to the papers", "pose": [-4.136, -1.516, 0.0, 4.7124], "form": "Skyrim.esm:06B691"},
   {"id": "fireside-chair-woven-rug", "piece": "small rug", "role": "dressing", "put": {"against": "s", "in": "fireside chair", "along": 0.5}, "why": "dark blue, worn to a path", "pose": [-3.379, -1.684, 0.0, 3.1416], "form": "Skyrim.esm:0BF9D1"},

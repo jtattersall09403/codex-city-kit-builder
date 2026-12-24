@@ -1,4 +1,4 @@
-{"room": "Retreat", "kind": "home", "about": "A cell with a narrow bed, a bench, eleven books and a chest. The one thing in it that is not needed is a flower in a cup, and it is today's.", "narrow": [], "table": "4458346f72b7",
+{"room": "Retreat", "kind": "home", "about": "A cell with a narrow bed, a bench, eleven books and a chest. The one thing in it that is not needed is a flower in a cup, and it is today's.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "single-bed-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"fills": "single-bed"}, "user": "Calvia Ennodius", "serves": ["room-retreat"], "must": true, "why": "narrow, one blanket", "pose": [-1.458, 0.481, 0.0, 4.7124], "form": "ware:NarrowBed"},
   {"id": "bed-side-small-rug", "piece": "small rug", "role": "dressing", "put": {"middle": "bed side"}, "why": "a square of felt", "pose": [-1.4, 0.1, 0.0, 0.0], "form": "Skyrim.esm:0BF9D1"},

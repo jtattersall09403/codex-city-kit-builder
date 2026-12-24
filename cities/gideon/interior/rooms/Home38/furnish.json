@@ -1,4 +1,4 @@
-{"room": "Home38", "kind": "home", "about": "An eel dealer who hates the landing toll and keeps every receipt. Live eels in the trough, salt fish in barrels, the receipts on a spike over his dinner.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home38", "kind": "home", "about": "An eel dealer who hates the landing toll and keeps every receipt. Live eels in the trough, salt fish in barrels, the receipts on a spike over his dinner.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Tavius Sharp-Tooth", "serves": ["room-home38"], "must": true, "why": "eel, again", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "driftwood off his own bank", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},

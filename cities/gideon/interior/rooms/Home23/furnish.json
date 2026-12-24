@@ -1,4 +1,4 @@
-{"room": "Home23", "kind": "home", "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home23", "kind": "home", "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "why": "cold; he eats on the road", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "a week's dust on it", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},

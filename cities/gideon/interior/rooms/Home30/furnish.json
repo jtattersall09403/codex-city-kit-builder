@@ -1,4 +1,4 @@
-{"room": "Home30", "kind": "home", "about": "A smith who mends no lamps, in a lamp repairer's house. Old lamps still hang there and he uses them all. His own work is one banded shield on the wall and tools too good to leave at the forge.", "narrow": ["bed side"], "table": "4458346f72b7",
+{"room": "Home30", "kind": "home", "about": "A smith who mends no lamps, in a lamp repairer's house. Old lamps still hang there and he uses them all. His own work is one banded shield on the wall and tools too good to leave at the forge.", "gives": "", "narrow": ["bed side"], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Gaxeel Ironhand", "serves": ["room-home30"], "must": true, "why": "stew he can leave all day", "pose": [-2.46, -1.25, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-firewood", "piece": "firewood", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.71}, "why": "he brings it back from the forge", "pose": [-1.324, -2.762, 0.019, 3.1416], "form": "ware:SplitLogs"},

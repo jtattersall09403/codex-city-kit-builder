@@ -265,8 +265,28 @@ class Fit:
         # as pack.py writes it, so that only `uses` and `fires` change
         (d / 'room.json').write_text(json.dumps(rec, separators=(',', ':')).replace('},{', '},\n{').replace(',"', ',\n"', 1) + '\n')
         if self.things:
-            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, things=self.things,
+            (d / 'furnish.json').write_text(json.dumps(dict(room=self.name, kind=KINDS.get(self.name, 'hold' if self.name.endswith(('Hold', 'Cabin')) else 'home'), about=self.about, gives=GIVES.get(self.name, ''), things=self.things,
                                                               left_free=[*self.free, *(dict(id=f"{r['id']}-full", at=r['id'], why='its weapons are fixed to it') for r in self.things if r.get('piece') == 'weapon rack'), *OPEN.get(self.name, [])])))
+
+
+# What a player can do in each room: a service, a thing a quest does there, or a chest its rows say is locked. Taken from the programme and the rows, nothing
+# hoped for: '' where the room gives nothing. Work its people do elsewhere (a stall, a gate) does not count here.
+GIVES = dict(
+    Archive='', HearingHall='a quest: a letter is handed to the judge at her seat',
+    BathInn='an inn: food and drink, a rented bed, a cooking pot, a singer\'s spot; her locked takings',
+    CouncilSeat='a trainer: Cassius Nerva teaches Speech; the council hears petitions; the Speaker\'s locked letters',
+    Custody='the jail: a sentence is served here; locked chests of stolen goods and of a prisoner\'s own things',
+    Dibellaseum='a blessing at the altar; spells for sale and a trainer: Calvia Ennodius', Retreat='', Vesting='a quest: two people in hiding stand and talk to the player',
+    HomeCompany='a quest: the player signs on with the Company, and in one ending has the Master\'s bed; spells for sale: Earanwe; the locked strongroom',
+    HomeHerbalist='a merchant: Meeh-Sei\'s potions and herbs; an alchemy bench', Shopfloor='a merchant: Titus Faenius\'s general goods; his locked takings',
+    SmithyShop='a merchant: Gaxeel Ironhand\'s arms and iron; a forge, a grindstone and an armour bench',
+    RuctionHall='a quest: the fights in the Ring; a merchant: Drusus Faleria buys and sells what others will not; his locked goods',
+    Home28='a locked chest: her share of the takings', Home25='the bank\'s locked strongbox', Home39='', Lodge5='',
+    Home16='a locked case: the relic he shows last; a locked chest of maps and money', Home18='a locked chest: the bribes he turned down, noted', Home20='a locked cupboard: the deed to the Hist garden',
+    Home22='a locked chest: her takings', Home33='a locked drawer: the judge\'s private letters', Home35='a locked chest: his pay', Home36='a locked cabinet: the Speaker\'s family things',
+    Home40='two locked chests: the fixer\'s linen and what he is owed',
+    HomeCastleBankFactors='a locked chest: customs seals and what was taken', HomeCastleBankTallyHouse='a locked chest: bank tallies', HomeCastleGateTollHouse='a locked chest: the toll money',
+    HomeWeaver='a locked chest: her fine linen', RiverCabin='the captain\'s locked strongbox', Home17='a locked chest of seed, its key on the nail above')
 
 
 # ---------------------------------------------------------------- the reed lodges
@@ -3282,8 +3302,9 @@ def worklog():
             '| For every room | How it stands |', '|---|---|',
             f'| Beds and seats that can be reached and got into | {len(beds)} beds stand and every one has its clear side; the check asks it of each bed, seat, chest and work place. Ten beds were moved for it: those of the ten narrow houses |',
             '| Bedding | every bed used is a held piece that brings its own; nothing is laid on it |',
+            f"| What it gives the player | {sum(bool(GIVES.get(r[1])) for r in out)} of {len(out)} rooms give something; the rest are empty in `gives` of furnish.json. A lock is what our row says: it is set when the room is taken in |",
             '| Cost, by docs/cost.md | nothing here is made, so no model is over its figure. One light to a fixture; no spot is reached by more than six |', '',
-            "| Room | State | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|', *(f"| {n} | {t} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
+            "| Room | State | Gives the player | Reader's mark | Still missing | Commit |", '|---|---|---|---|---|---|', *(f"| {n} | {t} | {GIVES.get(n) or '-'} | {f'{marks[n][0]}' if n in marks else '-'} | {w} | {c} |" for a, n, w, c, t in out)]
     (ROOT / 'cities/gideon/progress/WORKLOG.md').write_text('\n'.join(text) + '\n')
     print(text[2])
 

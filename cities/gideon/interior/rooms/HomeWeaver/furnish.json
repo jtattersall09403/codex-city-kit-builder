@@ -1,4 +1,4 @@
-{"room": "HomeWeaver", "kind": "home", "about": "A linen weaver. The loom has the light end of the room and the cloth on it is half done; flax comes in by the door, and what is finished lies folded upstairs away from the smoke.", "narrow": [], "table": "4458346f72b7",
+{"room": "HomeWeaver", "kind": "home", "about": "A linen weaver. The loom has the light end of the room and the cloth on it is half done; flax comes in by the door, and what is finished lies folded upstairs away from the smoke.", "gives": "a locked chest: her fine linen", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Gemma Ruso", "serves": ["room-homeweaver"], "must": true, "why": "lentils", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "kept well away", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},

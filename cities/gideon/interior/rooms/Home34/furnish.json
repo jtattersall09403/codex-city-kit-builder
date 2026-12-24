@@ -1,4 +1,4 @@
-{"room": "Home34", "kind": "home", "about": "A basket weaver. Withies soak in the trough, a half made basket stands at her stool, and the finished ones hang from the beams in order of size.", "narrow": ["dyed reed"], "table": "4458346f72b7",
+{"room": "Home34", "kind": "home", "about": "A basket weaver. Withies soak in the trough, a half made basket stands at her stool, and the finished ones hang from the beams in order of size.", "gives": "", "narrow": ["dyed reed"], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Neeta Kur", "serves": ["room-home34"], "must": true, "why": "fish and rice, kept at the back", "pose": [-4.06, -0.16, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.21}, "why": "offcuts burn fast", "pose": [-4.392, -1.579, 0.0, 1.5708], "form": "ware:SplitLogsShort"},

@@ -1,4 +1,4 @@
-{"room": "Home22", "kind": "home", "about": "One room, shared with her pots. Red clay from the Onkobra delta stands in straw down the whole north wall; the book stitcher's frame by the fire holds her shawls now.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home22", "kind": "home", "about": "One room, shared with her pots. Red clay from the Onkobra delta stands in straw down the whole north wall; the book stitcher's frame by the fire holds her shawls now.", "gives": "a locked chest: her takings", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Ri'shana", "serves": ["room-home22"], "must": true, "why": "sugar and milk, watched", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "driftwood", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},

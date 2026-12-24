@@ -1,4 +1,4 @@
-{"room": "Home27", "kind": "home", "about": "The Company's mage, in a rope splicer's house she thinks beneath her. Books and a warded chest upstairs, a long practice floor beyond with scorched targets, and below it a proper table for paying pupils.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home27", "kind": "home", "about": "The Company's mage, in a rope splicer's house she thinks beneath her. Books and a warded chest upstairs, a long practice floor beyond with scorched targets, and below it a proper table for paying pupils.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "why": "she forgets it and buys supper", "pose": [-4.06, -0.16, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "sitting-side-armchair", "piece": "armchair", "role": "seat", "put": {"in": "zone:A", "against": "w", "along": 0.64}, "user": "Earanwe", "serves": ["room-home27"], "must": true, "why": "facing the door, a book open on the arm", "pose": [-4.136, 1.154, 0.0, 4.7124], "form": "Skyrim.esm:06B691"},

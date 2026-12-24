@@ -1,4 +1,4 @@
-{"room": "HomeDyer", "kind": "home", "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", "narrow": [], "table": "4458346f72b7",
+{"room": "HomeDyer", "kind": "home", "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Dyes-Her-Hands", "serves": ["room-homedyer"], "must": true, "why": "food, and marked so", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "a good deal goes under the vat", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},

@@ -1,4 +1,4 @@
-{"room": "Home40", "kind": "home", "about": "A fixer in the pilgrims' old wash room. Shelves of other people's things with no labels, a bed he can see the door from, and a chair for the visitor that is lower than his own.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home40", "kind": "home", "about": "A fixer in the pilgrims' old wash room. Shelves of other people's things with no labels, a bed he can see the door from, and a chair for the visitor that is lower than his own.", "gives": "two locked chests: the fixer's linen and what he is owed", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "why": "he has it brought in", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "sitting-side-armchair", "piece": "fine chair", "role": "seat", "put": {"in": "sitting side", "against": "s", "along": 0.5}, "user": "Drusus Faleria", "serves": ["room-home40"], "must": true, "why": "his; it sees the door and the bed", "pose": [-3.5, -0.99, 0.0, 0.0], "form": "Skyrim.esm:021375"},

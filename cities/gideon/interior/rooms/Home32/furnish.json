@@ -1,4 +1,4 @@
-{"room": "Home32", "kind": "home", "about": "The watch captain lodges here alone in rooms made for six. It is as tidy as a barracks: a map of the bay with pins on the wall, one chair set for whoever has come to report, his armour on its stand upstairs.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home32", "kind": "home", "about": "The watch captain lodges here alone in rooms made for six. It is as tidy as a barracks: a map of the bay with pins on the wall, one chair set for whoever has come to report, his armour on its stand upstairs.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "sitting-side-chair", "piece": "chair", "role": "seat", "put": {"in": "zone:A", "against": "w", "along": 0.21}, "user": "Captain Severus Arrius", "why": "straight backed", "pose": [-4.303, -1.57, 0.0, 4.7124], "form": "Skyrim.esm:02EC1C"},
   {"id": "kitchen-bench-dresser", "piece": "night table", "role": "container", "put": {"in": "kitchen bench", "against": "s", "along": 0}, "owner": "Captain Severus Arrius", "lock": 0, "contents": "kitchen", "why": "one of each thing, washed", "pose": [-2.538, -2.114, 0.0, 3.1416], "form": "Skyrim.esm:0C2A06"},

@@ -1,4 +1,4 @@
-{"room": "Home21", "kind": "home", "about": "A baker. Flour, trough, oven peel and cooling racks take the ground floor in the order he uses them, so he can work it half asleep; he sleeps directly over the oven.", "narrow": [], "table": "4458346f72b7",
+{"room": "Home21", "kind": "home", "about": "A baker. Flour, trough, oven peel and cooling racks take the ground floor in the order he uses them, so he can work it half asleep; he sleeps directly over the oven.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"middle": "fire", "faces": "e"}, "user": "Pullus Deeh", "serves": ["room-home21"], "must": true, "why": "his own supper, set at the edge", "pose": [-4.06, -0.16, 0.15, 1.5708], "form": "Skyrim.esm:1010B3"},
   {"id": "oven-side-firewood", "piece": "firewood", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.64}, "why": "oak, for the bread", "pose": [-4.362, 1.214, 0.0, 1.5708], "form": "ware:SplitLogs"},

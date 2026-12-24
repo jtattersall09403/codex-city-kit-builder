@@ -1,4 +1,4 @@
-{"room": "HomeCastleBankTallyHouse", "kind": "home", "about": "Two clerks who work for the same bank and share a house to save rent. One is neat and one is not, and a visitor can tell whose side is whose from the ink.", "narrow": [], "table": "4458346f72b7",
+{"room": "HomeCastleBankTallyHouse", "kind": "home", "about": "Two clerks who work for the same bank and share a house to save rent. One is neat and one is not, and a visitor can tell whose side is whose from the ink.", "gives": "a locked chest: bank tallies", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "firewood-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"in": "zone:A", "against": "n", "along": 0.71}, "user": "Wets-the-Ink", "serves": ["room-homecastlebanktallyhouse"], "must": true, "why": "never made; Yusra will not have the ink upstairs", "pose": [-1.275, 2.787, 0.012, 1.5708], "form": "ware:NarrowBed"},
   {"id": "store-boards-goods", "role": "goods", "put": {"on": "store boards"}, "goods": "household", "owner": "Wets-the-Ink", "amount": "full", "why": "two of everything, each marked"},

@@ -1,4 +1,4 @@
-{"room": "Lodge5", "kind": "home", "about": "The one fire of the water district. Everybody eats here, so nothing belongs to one person: one pot, six places round it, bowls for all on one shelf, and fish, roots and herbs hung wherever there is a pole.", "narrow": [], "table": "4458346f72b7",
+{"room": "Lodge5", "kind": "home", "about": "The one fire of the water district. Everybody eats here, so nothing belongs to one person: one pot, six places round it, bowls for all on one shelf, and fish, roots and herbs hung wherever there is a pole.", "gives": "", "narrow": [], "table": "4458346f72b7",
  "things": [
   {"id": "pot", "piece": "cooking pot", "role": "station", "put": {"on": "fire"}, "user": "everyone", "serves": ["room-lodge5"], "must": true, "why": "it is never off the fire", "pose": [0.0, 0.0, 0.53, 0.0], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "place-1", "piece": "stool", "role": "seat", "put": {"fills": "north-seat"}, "user": "a neighbour", "must": true, "why": "round the fire, near enough to reach the pot", "pose": [1.239, 0.612, 0.02, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
