@@ -20,7 +20,7 @@ At 90 or over: 8 of 8. The count is against the 90 per cent bar of `docs/when-to
 - **Leaf 4 is at (10, 19) and its north side has been trodden down.** At the proposal's place its rim ends where the ground is 5.1 metres high, 1.3 below the deck. The torn north side now sinks 0.75 metre onto the grass at 5.5.
 - **Leaf 9 slopes to the north-east, not due east.** From leaf 8's eastern rim an archer then sees past its southern side to both crocodiles; sloping east, the leaf itself hides them. Its low rim is at (94.6, 3.2), 1.6 metres over the pool, and the leaf is 15.8 metres across.
 - **The hole is at (14, 12.6), under leaf 4's southern rim.** At (14, 26) the ground is 5.3 metres high and the leaf 6.4: a person could not stand. At the foot of the bank there are 3 metres of headroom.
-- **One model a leaf, nine in all.** Each has its own tears, pond, notch and tint; a repeated leaf is known at once from the road. A leaf is 4,600 triangles.
+- **One model a leaf, nine in all.** Each has its own tears, pond, notch and tint; a repeated leaf is known at once from the road. A leaf is about 5,500 triangles.
 - **The ribs are a tree: 13, then 26, then 52.** It is how a real giant lily is built, and it gives the red panes of light their shape.
 - **Outline seen from inside the ground file.** The barge lies outside it and a hill 6.4 metres high stands between, so from the barge the flower alone is seen over the hill. The first picture is taken from this side of the hill.
 - **The boat's bed.** The held boat `ArgoniaOwn.esp:00C014` lies at 0.85 of its size, so that it fits the leaf with a way round it. It rests on reed bundles, since a hull on a flat leaf would roll. The tilt stands on its own four poles on the leaf and not on the boat, whose rails are not known here to the centimetre.
@@ -40,6 +40,12 @@ At 90 or over: 8 of 8. The count is against the 90 per cent bar of `docs/when-to
 - **Leaf 1's notch looks south, away from the flower's doorway.** Its first place cut through the flower's room, its second stood beside the doorway.
 - **`plants.json` is empty.** `docs/plant-kit.md` leaves reed and grass on open ground to the game side.
 - **The furnishing check's kinds.** The outdoor spaces are read as `works` and the boat's leaf and the cavern as `ring`: they are open floors where a few people live, and a home's fullness would crowd them.
+
+- **The great ribs stand up from the leaf's top.** Thirteen leave the pale seat over the stalk, fork, and run to the rim. The sheet is laid along the leaf's own growth, so its side veins start at a rib wherever one looks.
+- **The cavern's rock is beds, not noise.** Each bed stands out by its own amount and that changes from block to block; between two beds is a ledge. The picture is laid flat on each face with its beds level. In the throat it runs along the passage, so that nothing winds.
+- **Both mouths of the throat have a rim of carved blocks.** They come from the shared sculptor (`kits/core/lite/rock.py`). Tried first: a rolled lip, which read as a trumpet.
+- **The cavern pays for its rock with its small things.** The leaves nobody walks on have fewer sides, and the stalks fewer rings. It stands at 11,794 triangles of 12,000.
+- **The black strip beside the planks to the broken leaf is open air.** A line drawn through it from the eye meets no model: it is the shaded water under the gap between two leaves. Nothing there is hollow, and it stays.
 
 ## Found and cured by the check for faces seen from behind
 

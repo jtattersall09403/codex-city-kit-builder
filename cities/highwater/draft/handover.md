@@ -4,13 +4,14 @@ Everything in this folder stands in the frame of the brief: kit metres become wo
 
 ## To make it again
 
-Python with numpy, scipy, shapely, Pillow, mapbox_earcut and embreex; `NIFLY` names nifly's folder. `bpy` is needed for the pictures only.
+Python with numpy, scipy, shapely, Pillow, mapbox_earcut, embreex, scikit-image and fast-simplification; `NIFLY` names nifly's folder. `bpy` is needed for the pictures only.
 
 | Command | What it does | Time |
 |---|---|---|
 | `python cities/highwater/plan.py` | placements, spots, rain ponds, the ground, reservations | 2 s |
 | `python cities/highwater/spaces.py` | seven outdoor spaces, the cavern with its house, fires, held pieces, the pair of doors; checks the furniture | 15 s |
 | `python cities/highwater/build.py` | runs `check.py` and `below_check.py`, then writes models, far models, bases and sheets to `draft/Data` (git ignores it) | 60 s |
+| `python cities/highwater/seen.py`, then `python tools/handover.py check highwater` | enters every gallery picture in `draft/seen.json`, then says what stands in no picture, is unread or is not cured | 5 s |
 | `python cities/highwater/backs.py` | every face whose back a walker can see | 5 s |
 | `python cities/highwater/look.py OUT`, `below.py OUT` | the pictures | 40 s each |
 | `python tools/register.py check highwater --here` | the register | 5 s |
@@ -34,11 +35,11 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside | 71,114 in 75 draws | 90,000 in 200 |
-| The flower | 4,329 | 6,000 |
-| The floating house | 5,110 | 6,000 |
-| The cavern without the house | 11,592 | 12,000 |
-| The far models, all of them | 4,308 | a seventh of the near ones |
+| Outside | 85,815 in 77 draws | 90,000 in 200 |
+| The flower | 5,356 | 6,000 |
+| The floating house | 5,710 | 6,000 |
+| The cavern without the house | 11,794 | 12,000 |
+| The far models, all of them | 4,316 | a seventh of the near ones |
 | Lights reaching one spot | 3 at most | 6 |
 
 ## What the intake has to do
