@@ -97,7 +97,9 @@ def gather(core,shoulder,cut,grade,gap=1.25):
   if abs(np.diff(h)).max()<.15:out.append(pg)
  return out
 
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73,bends=()):
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73,bends=(),open_under=(),walled=()):
+ # open_under: (x, y, reach) where the road has air below it and gets an underside. walled: (x, y) on an
+ # edge that stands inside a wall and is not drawn.
  extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
@@ -182,6 +184,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     if abs(np.cross(p[1]-p[0],p[2]-p[0])[2])<2e-5:continue
     if np.cross(p[1]-p[0],p[2]-p[0])[2]<0:p=p[::-1]
     record('wash' if band else 'setts',p)
+    if any(math.dist(p[:,:2].mean(axis=0),v[:2])<v[2] for v in open_under):record('basalt',p[::-1]-[0,0,.377])
     # The kerb's own box carries the ordinary footway. An apron or a filled corner reaches past it.
     if band and far>1.2:wide[key(p.mean(axis=0))].append(p)
    for boundary in [pg.exterior,*pg.interiors]:
@@ -203,7 +206,9 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
        p=p-.006*u-[0,0,.021];q=q+.006*u-[0,0,.021]
        record('basalt',np.array([p-v,q-v,q+v,p+v]))
       continue
-     record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
+     if walled and min(math.dist(v,a+(b-a)*np.clip((v-a)@(b-a)/((b-a)@(b-a)+1e-12),0,1)) for v in np.asarray(walled,float))<.02:continue
+     # The outline runs with the road on its left, so the side that is seen looks to the right of p to q.
+     record('basalt',np.array([q,p,p-[0,0,.377],q-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
       last=pts[(j-1)%(len(pts)-1)];nxt=pts[(j+2)%(len(pts)-1)]
       if breaks:

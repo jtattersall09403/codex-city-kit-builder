@@ -56,12 +56,19 @@ def survey(lib,rows,*,least=.045,most=.65,ends=()):
    if h<z+.6 and (best is None or h>best[0]):best=(h,ground[i][1])
   return best
  edges={}
+ # A panel comes as two halves, cut either way. Its top corner at each end is the higher point the halves have there.
+ ends_=lambda t:sorted({tuple(np.round(p[:2],2)+0.) for p in t})
+ half=lambda t,n:(*ends_(t),*(np.round(n[:2],1)+0.));panel=defaultdict(list)
+ for t,n in skirt:panel[half(t,n)].extend(t)
  for t,n in skirt:
   # Half of a skirt panel: one upright side of its full height, and the panel's top or its foot. Falling streets have leaning tops.
   up=[k for k in range(3) if np.hypot(*(t[k]-t[(k+1)%3])[:2])<.004 and abs(abs(t[k,2]-t[(k+1)%3,2])-.377)<.03]
   if not up:continue
   a,b,v=t[up[0]],t[(up[0]+1)%3],t[(up[0]+2)%3];head,foot=(a,b) if a[2]>b[2] else (b,a)
-  if abs(v[2]-head[2])>=abs(v[2]-foot[2]) or np.hypot(*(v-head)[:2])<.02:continue
+  there=[w for w in panel[half(t,n)] if np.hypot(*(w-v)[:2])<.012];low,high_=min(w[2] for w in there),max(w[2] for w in there)
+  if high_-low>.3:v=np.array([v[0],v[1],high_])
+  elif abs(v[2]-head[2])>=abs(v[2]-foot[2]):continue
+  if np.hypot(*(v-head)[:2])<.02:continue
   p,q=head,v;key=tuple(sorted((tuple(np.round(p,2)),tuple(np.round(q,2)))))
   if key in edges:continue
   m=(p+q)/2;sides=[level(*(m[:2]+n[:2]*o),m[2]) for o in (.07,-.07)]
