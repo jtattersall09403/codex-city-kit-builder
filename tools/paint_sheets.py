@@ -11,7 +11,7 @@ def rooftile(root):
     import baked, json, roofing
     from fabric import Fabric
     f = Fabric('RoofPatch'); f.profile = 'source'; roofing.tile_patch(f); meta = json.loads((root/'index.json').read_bytes()); parts = plain(f, meta)
-    baked.save(root, 'rooftile', baked.look(parts, roofing.LANES*roofing.GAUGE[0], roofing.SHEET, root), roofing.SHEET)
+    baked.save(root, 'rooftile', baked.look(parts, roofing.LANES*roofing.GAUGE[0], roofing.SHEET, root, under=roofing.ripple), roofing.SHEET)
 
 
 def thatch(root):
@@ -25,7 +25,7 @@ def courtstone(root):
     import baked, json, reedcourt as R
     from fabric import Fabric
     f = Fabric('CourtPatch'); f.profile = 'source'; R.court_patch(f); meta = json.loads((root/'index.json').read_bytes())
-    baked.save(root, 'courtstone', baked.look(plain(f, meta), R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12), R.SHEET)
+    baked.save(root, 'courtstone', baked.look(plain(f, meta), R.CELLS*R.GO, R.ROWS*R.PITCH, root, floor='earth', lean=.0, reach=.12, shade=(.62, 1.03)), R.SHEET)
 
 
 def plain(f, meta):
@@ -48,11 +48,11 @@ def fringe(root):
     from scipy.ndimage import distance_transform_edt
     im = {s: np.asarray(Image.open(root/f'leafcards{s}.png')).astype('f4') for s in ('', '_n', '_r', '_a')}; n = im[''].shape[0]; w, h = n//4, n//2
     rush = np.asarray(Image.open(root/'rush.png').convert('RGB')).astype('f4'); g = np.random.default_rng(11); C, N, A = np.zeros((h, w, 3), 'f4'), np.zeros((h, w, 3), 'f4')+(127.5, 127.5, 255), np.zeros((h, w), 'f4')
-    count = 420; tuft = [g.uniform(.45, 1) for _ in range(15)]
+    count = 120; tuft = [g.uniform(.2, 1) for _ in range(23)]
     for i in range(count):                                       # the back first, dark; the front last, pale
-        k = i/count; x0 = g.uniform(0, w); long = h*np.clip((.42+.5*tuft[int(x0/w*15)])*g.uniform(.55, 1.06), .2, .985); y = np.arange(int(long)); t = y/long; half = g.uniform(1.6, 3.6)*n/2048*(1-.75*t**2.5)+.35; lean, curl = g.normal(0, .045)*long, g.normal(0, .02)*long
+        k = i/count; x0 = g.uniform(0, w); long = h*np.clip((.42+.5*tuft[int(x0/w*23)])*g.uniform(.4, 1.12), .14, .985); y = np.arange(int(long)); t = y/long; half = g.uniform(2.2, 4.8)*n/2048*(1-.45*t**3)+.35; lean, curl = g.normal(0, .035)*long, g.normal(0, .012)*long
         mid = x0+lean*t+curl*np.sin(t*3); r = max(3, int(half.max()+2)); d = np.arange(-r, r+1); X = np.floor(mid)[:, None]+d; e = (X+.5-mid[:, None])/half[:, None]; on = abs(e) < 1; yy = np.repeat(y[:, None], len(d), 1)[on]; xx = X[on].astype(int) % w; e = e[on]; tt = t[yy]
-        c = rush[(yy*2+int(g.integers(2048))) % rush.shape[0], int(g.integers(rush.shape[1]))]*(.42+.95*k)*g.uniform(.82, 1.2)*(1-.30*tt)[:, None]*(.45+.55*np.clip(yy/(h*.10), 0, 1))[:, None]*(1-.35*e*e)[:, None]
+        c = rush[(yy*2+int(g.integers(2048))) % rush.shape[0], int(g.integers(rush.shape[1]))]*(.34+1.12*k)*g.uniform(.82, 1.2)*(1-.30*tt)[:, None]*(.45+.55*np.clip(yy/(h*.10), 0, 1))[:, None]*(1-.35*e*e)[:, None]
         if g.random() < .07: c = c*(.62, .92, .5)
         C[yy, xx] = c; A[yy, xx] = 255; m = np.stack([e*.75, np.zeros_like(e), np.sqrt(1-(e*.75)**2)], 1); N[yy, xx] = 127.5*(m+1)
     near = distance_transform_edt(A == 0, return_distances=False, return_indices=True); s = (slice(n-h, n), slice(w, 2*w)); im[''][s] = C[tuple(near)].clip(0, 255); im['_n'][s] = N[tuple(near)]; im['_a'][s] = A; im['_r'][s] = 205

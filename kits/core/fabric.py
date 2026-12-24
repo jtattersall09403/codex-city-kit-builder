@@ -89,19 +89,29 @@ class Fabric:
   # Project both sides in the front fan frame. Only the normal flips.
   if not hasattr(self,'_sheet_backs'):self._sheet_backs=set()
   self._sheet_backs.add(id(self.faces[m][-1][0]))
+ def _long(self,m,x,y,z,w,d,h):
+  turn=d>w;L,B,H=max(w,d)/2,min(w,d)/2,h/2;shift=(self.r.random(),self.r.random()) if m!='patina' else ((x*.381+y*.77+z*.137)%1,(y*.403+z*.891+x*.62)%1)
+  at=lambda t,u,v:(x-u,y+t,z+v) if turn else (x+t,y+u,z+v);s=0.
+  ring=[(-B,-H),(-B,H),(B,H),(B,-H)]                    # front, top, back, bed
+  for (u,v),(i,k) in zip(ring,ring[1:]+ring[:1]):
+   e=s+abs(i-u)+abs(k-v);self.face(m,[at(-L,u,v),at(L,u,v),at(L,i,k),at(-L,i,k)],shift,[(s,-L),(s,L),(e,L),(e,-L)]);s=e
+  for t in (-L,L):
+   q=[(-B,-H),(B,-H),(B,H),(-B,H)][::1 if t>0 else -1];self.face(m,[at(t,u,v) for u,v in q],shift,[(v,u) for u,v in q])
  def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None,as_course=True):
   if exposed=='crosscut' and m not in WOOD:raise ValueError('A timber crosscut needs solid wood')
   if exposed=='both' and m not in ('ashlar','splash'):
    raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
-  step=b>0 and m not in WOOD and h<.32 and max(w,d)>1.5 and .2<min(w,d)<.75
+  step=b>0 and m not in WOOD and .1<h<.32 and max(w,d)>1.5 and .2<min(w,d)<.75
   if self.lean and (step or b>0 and self.eased and m not in WOOD):b=max(b,LEAN_EDGE);as_course=as_course and self.eased
   if self.lean and b<LEAN_EDGE:
    if m in WOOD:
     from worked import distant
     shift=((x*.317+y*.284+z*.13+self.org@[.41,.27,.63])%1,(x*.738+y*.97+z*.543+self.org@[.23,.57,.19])%1)
     return distant(self,m,x,y,z,w,d,h,shift,crosscut=exposed=='crosscut')
+   # A long stone's picture runs along it, as its full modelling has it: across, a stair's repeated treads make one striped sheet.
+   if as_course and not exposed and m in ('freestone','ivory','patina','basalt') and max(w,d)>=h:return self._long(m,x,y,z,w,d,h)
    as_course=False
   high=self.lean and b<LEAN_EDGE or not self.lod and self.plain_above is not None and self.profile=='game' and m not in WOOD and self.org[2]+(self.R@[x,y,z])[2]>self.plain_above
   if high:as_course=False
@@ -262,7 +272,8 @@ class Fabric:
     self.face(m,[p(0,a,f_),p(0,b,f_),p(0,b,g),p(0,a,g)],s,[(0,0),(run,0),(run,d),(0,d)]);self.face(m,[p(v,b,f_),p(v,a,f_),p(v,a,g),p(v,b,g)],s,[(run,0),(0,0),(0,d),(run,d)])
     if i and r>.5 and m not in WOOD and m not in ('iron','bronze'):
      # The mortar joint, drawn on the front in the stained stone.
-     w=.0065/(r+t);q=y-h-.0075;self.face('splash',[(x+(r+e)*cos(a+o),q,z+(rise+e)*sin(a+o)) for e,o in ((.004,w),(.004,-w),(t-.004,-w),(t-.004,w))],s)
+     w=.0065/(r+t);line=lambda q,e_:self.face('splash',[(x+(r+e)*cos(a+o),q,z+(rise+e)*sin(a+o)) for e,o in ((.004,w),(.004,-w),(t-.004,-w),(t-.004,w))][::e_],s);line(y-h-.0075,1)
+     if r>1.2:line(y+h+.0075,-1)          # a gate is seen from both its sides
     if i in(0,n-1) or v>t:
      for u,e in ((a,-1),(b,1)):self.face(m,[p(0,u,f_),p(v,u,f_),p(v,u,g),p(0,u,g)][::e],s)
    return

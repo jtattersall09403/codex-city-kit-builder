@@ -64,7 +64,7 @@ def flag(f,m,w,d,*,track=0.,depth=.058,field=False):
  a,b=w*.5,d*.5
  if f.lean:
   # A flat stone with its own colour and tilt. The joint is the gap to the next, over the bed.
-  t=r.uniform(-.0025,.0025);uv=[(-a,-b),(a,-b),(a,b),(-a,b)];return f.face(m,[(x,y,t*x/a) for x,y in uv],shift,uv=uv)
+  t=r.uniform(-.0025,.0025);g=.010;uv=[(-a+g,-b+g),(a-g,-b+g),(a-g,b-g),(-a+g,b-g)];return f.face(m,[(x,y,t*x/a) for x,y in uv],shift,uv=uv)
  # The same worn arris is shared by the lip and the falling bevel.
  corners=[(-a,-b),(a,-b),(a,b),(-a,b)]
  edge=[]

@@ -34,9 +34,10 @@ def _at(P, uv):
     return (P[j % h, i % w]*(1-a)+P[j % h, (i+1) % w]*a)*(1-b)+(P[(j+1) % h, i % w]*(1-a)+P[(j+1) % h, (i+1) % w]*a)*b
 
 
-def look(parts, across, up, root, *, size=SIZE, lean=.3, floor='smoked', shade=(.04, 1.08), reach=.22, fine=2):
+def look(parts, across, up, root, *, size=SIZE, lean=.3, floor='smoked', shade=(.04, 1.08), reach=.22, fine=2, under=None):
     """parts: {material: (n, 8) rows of a patch that repeats every `across` by `up` metres, z out of the sheet}. `lean` tips the eye down
-    the slope, as somebody in the street sees a roof: the mouths of the tiles are in the picture. Returns colour, normal, roughness."""
+    the slope, as somebody in the street sees a roof: the mouths of the tiles are in the picture. `under` is the shape of the face
+    the picture will lie on, u metres across to (x, z) of its normal: its slope is taken out of the picture's. Returns colour, normal, roughness."""
     from embreex.rtcore_scene import EmbreeScene
     from embreex.mesh_construction import TriangleMesh
     mats = sorted(parts); R = [np.asarray(parts[m], float).reshape(-1, 3, 8) for m in mats]; M = np.concatenate([np.full(len(r), i) for i, r in enumerate(R)]); R = np.concatenate(R)
@@ -56,6 +57,7 @@ def look(parts, across, up, root, *, size=SIZE, lean=.3, floor='smoked', shade=(
         # the fine grain of the material, in the frame of its own picture
         e1, e2 = R[q, 1]-R[q, 0], R[q, 2]-R[q, 0]; det = e1[:, 6]*e2[:, 7]-e2[:, 6]*e1[:, 7]; det = np.where(abs(det) < 1e-12, 1e-12, det)[:, None]; U = (e1[:, :3]*e2[:, 7:8]-e2[:, :3]*e1[:, 7:8])/det; U -= w*(U*w).sum(1)[:, None]; U /= np.linalg.norm(U, axis=1)[:, None]+1e-9; V = np.cross(w, U)*np.sign(det)
         t = px[:, 3:6]/127.5-1; w2 = U*t[:, :1]+V*t[:, 1:2]+w*t[:, 2:]
+        if under is not None: nx, nz = under(u); w2 = np.stack([w2[:, 0]*nz-w2[:, 2]*nx, w2[:, 1], w2[:, 0]*nx+w2[:, 2]*nz], 1)
         # shade: how much of the sky over the sheet reaches here
         p = o+d*h['tfar'][:, None]+w*.002; s = np.arange(0, len(p), 1) if fine == 1 else np.flatnonzero((x.ravel() % fine == 0) & (y.ravel() % fine == 0)); D = np.tile(dome, (len(s), 1)); f = np.repeat(w[s], 24, 0); D = D-2*np.minimum((D*f).sum(1), 0)[:, None]*f
         free = np.asarray(S.run(np.repeat(p[s], 24, 0).astype('f4'), D.astype('f4'), query='DISTANCE', dists=np.full(len(D), reach, 'f4'))).reshape(-1, 24); light = np.minimum(free/reach, 1).mean(1).reshape(64, size)

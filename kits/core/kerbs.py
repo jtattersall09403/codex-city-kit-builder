@@ -32,7 +32,7 @@ def at(cuts,y,t):
     lo=a+p*y+g
     return lo+(b+q*y-h-lo)*t
 
-def _sweep(f,m,rings,shift,chart):
+def _sweep(f,m,rings,shift,chart,ends=True):
     # One developed chart carries the grain across top, batter and exposed lip.
     # Both ends return below the bedding plane, keeping the shoulders of each
     # V-joint visible in grazing light without a separate spacer mesh.
@@ -46,6 +46,7 @@ def _sweep(f,m,rings,shift,chart):
         # Return the solid below the bearing plane. Fan both ends from the
         # low heel to keep the hollow gutter cap from folding over itself.
         f.face(m,[a[-1],b[-1],b[0],a[0]],shift,uv=[v[:2] for v in (a[-1],b[-1],b[0],a[0])])
+    if not ends:return
     for ring in (rings[0],[rings[-1][0],*rings[-1][:0:-1]]):
         f.face(m,ring,shift,uv=[p[1:] for p in ring])
 
@@ -128,8 +129,9 @@ def runnel(f,cuts,rng,detail):
         # The gutter is a hollow of three faces, one length a stone. Its joints are the change of colour and tilt.
         cuts=[(*c[:2],-.001) for c in cuts]          # no gap, or the dark of the bed shows as a comb
         for t in (0.,1.):
-            z=rise+tilt*(t-.5);rings.append([(at(cuts,y,t),y,h) for y,h in ((lo,z+.004),(trough,.010),(.342,z+fall),(.385,-.012))])
-        return _sweep(f,'basalt',rings,(rng.random(),rng.random()),[0,.207,.33,.376])
+            # Every stone meets the next at one height, or a slit of dark shows at each joint of a sloping street.
+            rings.append([(at(cuts,y,t),y,h) for y,h in ((lo,.026),(.214,.010),(.342,.0215),(.385,-.012))])
+        return _sweep(f,'basalt',rings,(rng.random(),rng.random()),[0,.207,.33,.376],ends=False)         # an end across the hollow would stand up in it as a dark slit
     stations=(0.,bevel,1-bevel*rng.uniform(.73,1.43),1.) if detail else (0.,.5,1.)
     for t in stations:
         end=t==0. or t==1.
