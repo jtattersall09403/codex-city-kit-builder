@@ -147,6 +147,11 @@ def rail(m, a, b, n, za, zb, h=.85, t=.3):
     m.hull([P(q, d, z+e) for q, z in ((a, za), (b, zb)) for d in (0, t) for e in (-.3, h+.3)])
 
 
+def newel(m, q, n, z, h=1.02, w=.44):
+    """A squat stone post with a cap, where a parapet turns a corner or comes to its end."""
+    c = q+n*.15; yaw = math.atan2(n[1], n[0]); m.box('ashlar', [*c, z-.3], (w, w, h+.3), yaw, .95, 1., 'bt'); m.box('ashlar', [*c, z+h], (w+.12, w+.12, .11), yaw, 1.05, 1., 'b' if False else '')
+
+
 def brinks():
     """(face quads, parapet lines) where a lane runs above the roof beside it: the lane's edge is walled down behind that roof and railed with stone."""
     import plan, shell
@@ -231,6 +236,7 @@ def build():
         u = unary_union(gs).difference(pool if mat == 'flags' else unary_union(groups.get('flags', [])).buffer(.001)).difference(fall.difference(thin))          # one paving at a time: two at one height would fight for the eye
         u = closed(u, unary_union([pool, *[q for k_, v_ in groups.items() if k_ != mat for q in v_]]))
         S_ = steep(u); S_ = unary_union([p for p in parts(S_.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & u; S_ = unary_union([S_, *[p for p in parts(u.difference(S_)) if p.area < 3 and p.buffer(.1).intersects(S_)]]) & u          # no sliver of sloping paving left between a stair and a wall; found for the city whole, so a stair does not break off where two squares meet
+        rest = u.difference(S_); S_ = unary_union([S_, *[p for p in parts(rest.difference(rest.buffer(-.26).buffer(.30, join_style=2))) if p.area > .05 and p.buffer(.05).intersection(S_).area > .2*p.area]]) & u          # nor a gutter a foot wide beside the wall, open at its ends
         for (i, j), g in split_cells(u):
             m = Mesh(); s = S_ & g
             floor(m, g.difference(s.buffer(-.1)), mat, G); collide.slab(m, g.difference(s), G, .5, 3., .95)
@@ -241,10 +247,13 @@ def build():
     for (i, j), g in split_cells(held, 29.5):          # on the masonry's own half-metre grid, or a strip a finger wide falls out between two squares
         k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if k: bank(out[k], g, stairs=flights); collide.slab(out[k], g, G, .5, 1.5, .95)
+    ends = {}
     for a, b, n, za, zb, low in brinks():
         c = (a+b)/2; i, j = (int(math.floor(v/29.257)) for v in c); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if not k: continue
         m = out[k]; o = n*.02; m.quad('ashlar', [*(b+o), low], [*(a+o), low], [*(a+o), za+.02], [*(b+o), zb+.02], None, [.6, .6, .95, .95]); rail(m, a, b, n, za, zb)
+        if abs(za-zb) <= 1.6: [ends.setdefault(tuple(np.round(q, 1)), []).append((m, q, n, z)) for q, z in ((a, za), (b, zb))]
+    [newel(*g[0][:2], sum(x[2] for x in g)/len(g), max(x[3] for x in g)) for g in ends.values() if len(g) == 1 or g[0][2]@g[1][2] < .97]          # where a parapet turns or stops
     m, h = ascent(); out['ClaimsStair'] = m
     for k in [k for k, m in out.items() if k.startswith('Pave') and m.count > 5600]: out[k], out[k+'b'] = halved(out[k])
     return out, h

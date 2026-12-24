@@ -208,6 +208,10 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             L = np.hypot(*(b-a)); v_ = (b-a)/L; w_ = np.array([v_[1], -v_[0]]); l_ = np.hypot(*(p[j]-p[i]))
             for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
                 q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
+            if mat == 'thatch':          # the straw hangs over its cut edge in uneven tufts: no roof of reed ends on a ruled line
+                g_ = np.random.default_rng(int(abs(a[0]*13+a[1]*7)*10) % 9973); x_ = np.r_[0, np.cumsum(g_.uniform(.10, .26, int(L/.18)))]; x_ = x_[x_ < L-.05]; x_ = np.r_[x_, L]; Q_ = a+v_*x_[:, None]; Z_ = up(Q_, np.zeros(len(Q_)))
+                for q0, q1, z0_, z1_, x0_, x1_ in zip(Q_, Q_[1:], Z_, Z_[1:], x_, x_[1:]):
+                    f_ = g_.uniform(.15, .85); e_ = q0+(q1-q0)*f_+w_*g_.uniform(.03, .10); h_ = g_.uniform(.10, .26); m.tris(mat, np.array([[[*(q0-w_*.03), z0_+.02], [*e_, (z0_+z1_)/2-h_], [*(q1-w_*.03), z1_+.02]]]), np.array([[[x0_/k, 0], [(x0_+(x1_-x0_)*f_)/k, -h_/k], [x1_/k, 0]]]), np.full((1, 3, 3), .92*g_.uniform(.8, 1.08))*np.array([1., .7, 1.])[None, :, None])
             ts = [0, 1]          # the slope's edge runs straight from corner to corner, so the boards under it do too
             for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
                 qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)

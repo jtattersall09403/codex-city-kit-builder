@@ -62,6 +62,10 @@ def build(rows):
                     w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.8))
                     for i in range(n):
                         p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], cell(G, sq), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
+        w = q.exterior; g = np.random.default_rng(int(abs(c.x*7+c.y*3)))          # grass and weed grown out over the water's edge, in clumps: a field's shore is never a ruled line
+        for s in np.cumsum(g.choice([.45, .7, 1.1, 2.4], int(w.length/1.1))):
+            if s >= w.length: break
+            a_, b_ = np.array(w.interpolate(s).coords[0]), np.array(w.interpolate(s+.1).coords[0]); f = (b_-a_)/max(np.hypot(*(b_-a_)), 1e-6); o_ = np.array([f[1], -f[0]]); a_ = a_-o_*g.uniform(-.05, .3); f = f*math.cos(.6)+o_*g.uniform(-.6, .6); L_, hh = g.uniform(.5, .95), g.uniform(.28, .6); m.quad('leaf', [*(a_-f*L_/2), z-.05], [*(a_+f*L_/2), z-.05], [*(a_+f*L_/2-o_*.12), z+hh], [*(a_-f*L_/2-o_*.12), z+hh], cell(G, sq), np.array([.5, .5, .95, .95])[:, None]*np.array([.85, 1.0, .6])*g.uniform(.8, 1.1), np.broadcast_to([0, 0, 1.], (4, 3)))
         if r.random() < .55: w = q.buffer(1.5).exterior; p = w.interpolate(r.uniform(0, w.length)); trees.append((['PalmTall', 'PalmMid', 'PalmMid', 'TreeWide', 'Shrub'][int(r.integers(5))], (p.x, p.y, z+.2), float(r.uniform(0, 6)), float(r.uniform(.8, 1.15))))
     return {f'Paddy_{a+20}_{b+20}': m for (a, b), m in M.items()}, trees
 

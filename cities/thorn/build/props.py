@@ -61,7 +61,7 @@ def lamps(K):
     m = Mesh(); plate(m, -.1, .14, .46); m.beam('gilt', (0, 0, .02), (0, -.46, .02), .035, .05, .7, ends=True); arm(m, [(0, 0, -.3), (0, -.13, -.26), (0, -.24, -.14), (0, -.3, .0)], .026); m.beam('gilt', (0, -.4, 0), (0, -.4, -.1), .025, .025, .6)
     m.box('openings', (0, -.4, -.48), (.24, .24, .32), 0, 1., 1., 'bt', lit('win_grille')); m.box('gilt', (0, -.4, -.53), (.29, .29, .05), 0, .4); m.lathe('gilt', (0, -.4, -.16), [(.22, -.012), (.235, .012), (.11, .07), (.03, .15)], 4, np.array([.35, .8, .95, 1.]), phase=math.pi/4, smooth=False); m.box('gilt', (0, -.4, -.565), (.2, .2, .035), 0, .7); m.lathe('gilt', (0, -.4, -.64), [(.0, 0), (.035, .035), (.02, .08)], 6, .9); [m.beam('gilt', (x, -.4+y, -.49), (x, -.4+y, -.16), .022, .022, .85) for x in (-.12, .12) for y in (-.12, .12)]; K['WallLampBox'] = m
     m = Mesh(); plate(m, .1, .13, .34); arm(m, [(0, 0, .02), (0, -.12, .14), (0, -.3, .19), (0, -.42, .16), (0, -.44, .08)], .032); m.lathe('gilt', (0, -.42, .04), [(.0, 0), (.035, .03), (.0, .07)], 6, .9); [m.beam('gilt', (0, -.42, .1), (.17*math.cos(a), -.42+.17*math.sin(a), -.38), .012, .012, .8) for a in (.5, 2.6, 4.7)]
-    m.lathe('gilt', (0, -.42, -.56), [(.0, -.05), (.06, 0), (.165, .08), (.215, .19), (.18, .195)], 9, np.array([.7, .6, .72, 1.12, .5])); m.poly('openings', [(.18*math.cos(a), -.42+.18*math.sin(a), -.39) for a in np.arange(9)*math.tau/9], cell(OPEN['win_amber'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(9)*math.tau/9])); m.lathe('openings', (0, -.42, -.4), [(.15, 0), (.13, .10), (.01, .2)], 7, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, cell(OPEN['win_amber'], np.stack([.584+.03*np.cos(U[..., 0]*math.tau), .482+.03*(P[..., 2]+.4)/.2], -1)), C*1.1, N)); K['WallLampBowl'] = m
+    m.lathe('gilt', (0, -.42, -.56), [(.0, -.05), (.06, 0), (.165, .08), (.215, .19), (.18, .195)], 12, np.array([.7, .6, .72, 1.12, .5])); m.poly('openings', [(.18*math.cos(a), -.42+.18*math.sin(a), -.39) for a in np.arange(9)*math.tau/9], cell(OPEN['win_amber'], [(.5+.4*math.cos(a), .5+.4*math.sin(a)) for a in np.arange(9)*math.tau/9])); m.lathe('openings', (0, -.42, -.385), [(.17, 0), (.10, .022), (.01, .03)], 9, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); m.parts['openings'].append((P, cell(OPEN['win_amber'], np.stack([.584+.03*np.cos(U[..., 0]*math.tau), .482+.03*(P[..., 2]+.4)/.2], -1)), C*1.1, N)); K['WallLampBowl'] = m
     m = Mesh(); q = [np.array([0, 0, -.2]), np.array([0, -.2, .06]), np.array([0, -.42, .08]), np.array([0, -.5, -.04])]; plate(m, -.2, .1, .2); arm(m, [*q, np.array([0, -.5, -.1])], .02)
     m.lathe('openings', (0, -.5, -.52), [(.05, 0), (.17, .11), (.17, .25), (.04, .44)], 8, 1., wraps=1); P, U, C, N = m.parts['openings'].pop(); V = np.stack([.1+.8*np.abs(((U[..., 0]*4) % 2)-1), np.clip((P[..., 2]+.52)/.44, .04, .96)], -1); m.parts['openings'].append((P, cell(OPEN['win_lattice'], V), C, N)); K['WallLampReed'] = m
 
@@ -102,7 +102,7 @@ def kit():
         for x in (-2.2*k, 2.2*k): m.box('wood', (x, 0, z), (.18, .18, 1.05), 0, .8, 1., 'b')
     K['Pavilion'] = m
     K['Crane'] = rig.crane()
-    m = Mesh(); m.lathe('bark', (0, 0, 0), [(.2, 0), (.17, 6.4), (.05, 6.5)], 6, np.array([.5, 1., 1.])); m.lathe('weave', (0, 0, 5.7), [(.21, 0), (.24, .1), (.21, .25)], 6); m.solid((0, 0, 3.2), (.36, .36, 6.4)); K['MooringPost'] = m
+    m = Mesh(); m.lathe('bark', (0, 0, 0), [(.2, 0), (.17, 6.4), (.05, 6.5)], 6, np.array([.5, 1., 1.])); m.lathe('bark', (0, 0, 5.7), [(.19, 0), (.235, .05), (.20, .10), (.235, .15), (.19, .21)], 8, np.array([1.5, 1.3, .9])[None]*np.array([.6, 1., .6, 1., .6])[:, None]); m.solid((0, 0, 3.2), (.36, .36, 6.4)); K['MooringPost'] = m
     m = Mesh(); m.box('ashlar', (0, 0, -.2), (.42, .42, 1.25), 0, .85, .75, 'b'); K['RoadPost'] = m
     m = walls.pylon(4.6, 3.4, 10.2, .60, .4, arch=(1.7, 4.6), through=False, wings=True, cap=.8); m.solid((0, 0, 4), (4.2, 3.1, 8)); K['StairPylon'] = m
     K['Skiff'] = boat(5.2, 1.35, .55, 0); s = boat(13.5, 4.0, 1.9, 1); K['Ship'] = s
@@ -130,6 +130,7 @@ def boat(L, B, D, rig):
         for i in range(n-1):          # board between the two skins under the rail, or the sea shows there from a quay
             c = [G[i, 2], G[i+1, 2], I[i+1, 2], I[i, 2]]; m.quad('wood', *(c if q < 0 else c[::-1]), None, .8)
         for a, b in zip(S, S[1:]): m.beam('trim' if rig else 'wood', g(a, q)+[0, 0, .03], g(b, q)+[0, 0, .03], .1+.06*rig, .12+.08*rig, .9, (.38, .42) if rig else None)
+    m.beam('wood', (L/2*.93, 0, -.35*D), (L/2+.05, 0, sheer(1)+.28*D), .16+.06*rig, .20+.10*rig, .75, ends=True); m.beam('wood', (-L/2*.95, 0, -.3*D), (-L/2-.03, 0, sheer(-1)+.10*D), .14+.06*rig, .16+.08*rig, .75, ends=True)          # stem and stern post, the planks' ends let into them
     if not rig:          # bottom boards clear of the waterline, or the sea lies inside her
         for x0, x1 in zip(S[1:-1], S[2:-1]): m.quad('wood', (x0*L/2, -w(x0)*.82, .10), (x1*L/2, -w(x1)*.82, .10), (x1*L/2, w(x1)*.82, .10), (x0*L/2, w(x0)*.82, .10), None, .62)
     if not rig: [m.box('wood', (x, 0, .22), (.24, w(x*2/L)*1.8, .05), 0, .9) for x in (-1.1, .2, 1.3)]

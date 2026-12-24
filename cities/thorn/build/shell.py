@@ -156,9 +156,9 @@ def shell(l, coarse=False):
     lean = LEAN if st in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if st == 'imperial' else 0.)
     side = [beside(l, e) for e in l['edges']]; street = [s is None for s in side]
     tint, colour = tinter(l, r)
-    top_in = [lean*H if s else 0. for s in street]; T = inset(P, top_in)
+    top_in = [lean*H if s else 0. for s in street]; T = tuck(P, top_in)
     if coarse:
-        T = inset(P, top_in)
+        T = tuck(P, top_in)
         for i in range(n):
             j = (i+1) % n; m.quad(wall, [*P[i], base], [*P[j], base], [*T[j], top], [*T[i], top], None, colour)
         cover(m, l, T, top, r, colour, street, True); return m, hang
@@ -243,7 +243,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
             # Surround: a stone mould on lime walls, a wooden frame on timbered ones.
             if lime and pointed: band(m, f, o, .11, .06, 'ashlar', (0, .05))
-            elif st in ('tile', 'timber'): band(m, f, o, .09, .05, 'wood', (.3, .35))
+            elif st in ('tile', 'timber', 'reed'): band(m, f, o, .09, .05, 'wood', (.3, .35))
             elif st == 'imperial': band(m, f, o, .2, .05, 'ashlar', (0, .1))
             rain.append((s-w/2-.15, s+w/2+.15, y+y0-.12, min(1.7, y+y0-.2))); sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
@@ -289,6 +289,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
     if st == 'reed':
         for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, d['height']+.15 if d and abs(s-d['t']*L) < d['width']/2+.25 else 0, f.H, .17)          # a post over a door stops at its head
         rail(m, f, 0, L, f.H-.1, .16)
+        if not d: rail(m, f, 0, L, .52, .13)
 
 
 def reach_up(f, s):
@@ -388,7 +389,7 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     """Roof of a lot."""
     kind = l['roof']; n = len(T); st = l['style']
     if kind == 'flat':
-        deck = top-.95; I = inset(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
+        deck = top-.95; I = tuck(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
         for i in range(n):
             j = (i+1) % n; m.quad('plaster', [*I[j], deck], [*I[i], deck], [*I[i], top], [*I[j], top], None, colour*.8)
             m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], strip_uv(T, i, 'blue' if r2 else 'wine'), 1.)
@@ -397,8 +398,8 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
             a, b = TRIM['wine'][:2]; ringstrip(m, T, top-.42, top-.04, .07, 'trim', (a, b), street)
             if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)
             for i in range(n):          # corner posts
-                if street[i] or street[i-1]:
-                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, '', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
+                if (street[i] or street[i-1]) and turns(T, i):
+                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('ashlar', [*q, top-.74], (.40, .40, .25), yaw, .85, 1.8, 't'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, '', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
             Pg = Polygon(I); c = Pg.representative_point(); hang.append(dict(piece='RoofTerrace', at=np.array([c.x, c.y, deck]), yaw=0, poly=I, area=Pg.area, seed=l['id']))
         return
     Q = hull(T); e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); gables = ()
@@ -415,12 +416,26 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     for t in eaves(Q, T): m.tris('wood', np.column_stack((t[::-1], np.full(3, top-.02)))[None], (t[::-1]/2.)[None], np.full((1, 3, 3), .5))
     if kind in ('gable', 'hip'):
         for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
-            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
+            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9, ends=True)
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
     if kind == 'barrel':          # a glazed ridge between two spires
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
+
+
+def tuck(P, d):
+    """`inset`, but a side shorter than the inset takes up closes to a point: left to itself it comes out the other way round, and its parapet hangs outside the house."""
+    P = np.asarray(P, float); I = inset(P, d); n = len(P)
+    for i in range(n):
+        j = (i+1) % n
+        if (I[j]-I[i]) @ (P[j]-P[i]) < 0: u = (P[j]-P[i])/np.hypot(*(P[j]-P[i]))*.002; c = (I[i]+I[j])/2; I[i], I[j] = c-u, c+u          # never quite nothing: a moulding is run along each side
+    return I
+
+
+def turns(T, i, least=1.3):
+    """Whether two walls of some length meet at corner i at an angle: a corner stands a post, a rounded front of short faces does not."""
+    a, b = T[i]-T[i-1], T[(i+1) % len(T)]-T[i]; A, B = np.hypot(*a), np.hypot(*b); return min(A, B) > least and (a[0]*b[1]-a[1]*b[0])/(A*B) > .5
 
 
 def eaves(Q, T):

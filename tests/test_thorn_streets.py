@@ -51,7 +51,7 @@ class Boats(unittest.TestCase):
 
 class Edges(unittest.TestCase):
     def setUp(self):
-        self.old, names = list(sys.path), ('paddies', 'walls', 'plan', 'ground', 'skins', 'lime', 'harbour', 'streets', 'props', 'wares', 'rig', 'rigging', 'uses'); self.had = {k: sys.modules.pop(k, None) for k in names}
+        self.old, names = list(sys.path), ('paddies', 'walls', 'plan', 'ground', 'skins', 'lime', 'harbour', 'streets', 'props', 'wares', 'rig', 'rigging', 'uses', 'shell', 'scene', 'fort', 'settle', 'landmarks', 'nature'); self.had = {k: sys.modules.pop(k, None) for k in names}
         sys.path[:0] = [str(ROOT/'cities/thorn/build'), str(ROOT/'kits/core')]
 
     def tearDown(self):
@@ -77,6 +77,20 @@ class Edges(unittest.TestCase):
         from lite import faces
         m = walls.pylon(13.2, 7.4, 17.5, .62, 1.6, arch=(4.6, 7.4), through=True, cap=1.25); T = np.concatenate([r[0] for k, rows in m.parts.items() if k != 'worn' for r in rows]); S = faces._scene(T); a = np.linspace(0, 6.28, 90); d = np.stack([np.cos(a), .3*np.sin(a), .5*np.sin(a)+.2], 1); d = d[abs(d[:, 0]) > .5]
         hit = S.run(np.tile([0, 0, 2.5], (len(d), 1)).astype('f4'), d.astype('f4')); self.assertTrue((hit >= 0).all()); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.assertTrue(((N[hit]*d).sum(1) < 0).all())
+
+    def test_a_parapet_over_a_very_short_side_stays_inside_the_house(self):
+        """The granary's corner: a side of two centimetres came out the other way round, and a yard of parapet hung over the street."""
+        import numpy as np, shell
+        P = np.array([[-44.08, -106.42], [-36.99, -102.92], [-36.48, -102.0], [-39.0, -102.0], [-39.0, -93.93], [-39.02, -93.92]]); I = shell.tuck(P, .34)
+        for i in range(len(P)): self.assertGreaterEqual((I[(i+1) % 6]-I[i]) @ (P[(i+1) % 6]-P[i]), -1e-9, i)
+
+    def test_no_stall_stands_in_a_lamp_or_a_wall(self):
+        """A buyer's stall in the Market stood with a lamp post through its table."""
+        import plan, scene as m
+        from lite.mesh import Mesh
+        class P: pass
+        p = P(); at = (-49., -52.); z = float(plan.street_level(*at)); wall = Mesh(); wall.box('plaster', (0, 0, 0), (6, .3, 3), 0); stall = Mesh(); stall.box('wood', (0, 0, 0), (3.6, 2.9, 2.2), 0)
+        p.pieces = dict(Stall=stall, Wall=wall); p.refs = [('Stall', (*at, z), 0., 1.), ('Wall', (at[0], at[1]+1.45, z), 0., 1.)]; m.RILL.clear(); m.free(p); self.assertLess(p.refs[0][1][1], at[1]-.1); self.assertLess(abs(p.refs[0][1][1]-at[1]), 1.3)
 
     def test_thorn_leaves_the_fort_to_its_own_session(self):
         import plan

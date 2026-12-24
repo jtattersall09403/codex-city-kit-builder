@@ -137,7 +137,9 @@ def climb(m, face, root, look, high=3., wide=2.4, holes=(), seed=1, foot=.0):
     for s, h in shoots:
         leafed.append([])
         for t in np.linspace(.24, 1., max(3, int(h[-1]/.30/k))): seat.append((np.interp(t, np.linspace(0, 1, 11), s)+r.normal(0, .09), np.interp(t, np.linspace(0, 1, 11), h)+r.normal(0, .07), t, len(leafed)-1))
-    for s, h, t, own in seat:
+    near_ = np.array([[q[0], q[1]] for q in seat]); near_ = np.sort(np.hypot(*(near_[:, None]-near_[None]).transpose(2, 0, 1)), 1)[:, min(3, len(seat)-1)] if len(seat) else []
+    for (s, h, t, own), alone in zip(seat, near_):
+        if alone > .62*k: continue          # a tuft with nothing round it reads as a cushion pinned to the wall
         w, tall = r.uniform(.46, .66)*k, r.uniform(.72, 1.0)*k; h = min(h-tall*.18, high-tall*.25)
         if not _clear(holes, s, h, w, tall) or not .1 < s < face.L-.1 or r.random() > .30+1.3*t: continue          # bare stems at the foot
         leafed[own].append(t)

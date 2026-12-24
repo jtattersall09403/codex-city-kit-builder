@@ -44,7 +44,9 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
     I = inset(T, .4)
     for i in range(n):
         j = (i+1) % n; m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], shell.strip_uv(T, i, 'blue')); m.quad('plaster', [*I[j], z1], [*I[i], z1], [*I[i], top], [*I[j], top], None, .8)
-        q = inset(T, .3)[i]; yaw = math.atan2(*(T[j]-T[i])[::-1]); m.box('plaster', [*q, top-.4], (.9, .9, 1.0), yaw, .97, .88, 'b'); m.box('trim', [*q, top+.6], (.92, .92, .2), yaw, 1., .9, 'b', [(0, .02), (.2, .02), (.2, .11), (0, .11)])
+        q = inset(T, .3)[i]; yaw = math.atan2(*(T[j]-T[i])[::-1]); 
+        if not shell.turns(T, i): continue
+        m.box('plaster', [*q, top-.4], (.9, .9, 1.0), yaw, .97, .88, 'b'); m.box('ashlar', [*q, top-.68], (.5, .5, .29), yaw, .85, 1.8, 't'); m.box('trim', [*q, top+.6], (.92, .92, .2), yaw, 1., .9, 'b', [(0, .02), (.2, .02), (.2, .11), (0, .11)])
     m.poly(deck, np.column_stack((I, np.full(n, z1))), None, .95)
     return T, top
 
@@ -58,7 +60,7 @@ def palace(l):
     P0 = ring(tidy(Polygon(base), .6)); k = max(range(len(P0)), key=lambda i: np.hypot(*(P0[(i+1) % len(P0)]-P0[i]))*(P0[i][1] < -51 and P0[(i+1) % len(P0)][1] < -51)); a, b = P0[k], P0[(k+1) % len(P0)]
     grand(m, P0, 19.2, 24.6, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74))
     grand(m, ring(P[1]), 24.6, 29.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 29.4, 33.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
-    south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2)
+    south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2, sole=False); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2, sole=False)
     m.add(south, (-68.6, -47.4, 24.4)); m.add(up, (-61.0, -41.8, 32.8))
     # Garden pavilion with a swept wine roof on the second terrace, pots along the parapets.
     for x, y, z in ((-57.6, -49.2, 24.6), (-47.5, -31.0, 24.6), (-55.5, -44.2, 29.4)): hang.append(dict(piece='Pavilion', at=np.array([x, y, z]), yaw=0.))
@@ -99,7 +101,7 @@ def crown(R, H, cap='glaze', rise=.95, seg=16, tiers=3, spire=1.):
             for j in range(1, 6): m.quad('ashlar', P3(*o[j], .1), P3(*e[j], .1), P3(*e[j+1], .1), P3(*o[j+1], .1), None, .95)
     # Drum of small lights under the cap, gold ring, cap with raised ribs.
     r = .56*R; z = .93*H; oct_(m, 'plaster', r*.92, r*.88, z, H, col=(.8, 1.)); A = np.arange(9)*math.tau/8
-    m.lathe('gilt', (0, 0, H-.04), [(r*.9, 0), (r*1.1, .06), (r*1.1, .2+.02*R), (r*1.0, .28+.02*R)], seg, .95); z = H+.22+.02*R; prof = [(r*1.0, 0), (r*1.04, r*.28), (r*.92, r*.62), (r*.62, r*.92), (r*.22, r*1.08)]; m.lathe('glaze', (0, 0, z), prof, seg, np.array([[.7, .8, .55]]*5)[:, 1])
+    m.lathe('plaster', (0, 0, H-.10-.10*R), [(r*.80, 0), (r*1.04, .08+.10*R)], seg, np.array([.7, .85])); m.lathe('gilt', (0, 0, H-.04), [(r*.9, 0), (r*1.1, .06), (r*1.1, .2+.02*R), (r*1.0, .28+.02*R)], seg, .95); z = H+.22+.02*R; prof = [(r*1.0, 0), (r*1.04, r*.28), (r*.92, r*.62), (r*.62, r*.92), (r*.22, r*1.08)]; m.lathe('glaze', (0, 0, z), prof, seg, np.array([[.7, .8, .55]]*5)[:, 1])
     for P, U, C, N in [m.parts['glaze'].pop()]: m.parts['glaze'].append((P, U, C*np.array([.62, 1.15, .72]), N))
     for i in range(8):
         a = (i+.5)*math.pi/4; e = np.array([-math.sin(a), math.cos(a), 0])*.055*R**.5; q = [np.array([(x+.05)*math.cos(a), (x+.05)*math.sin(a), z+y+.03]) for x, y in prof]
@@ -154,7 +156,7 @@ def stonehall(l):
     for g in (-1, 1):
         a, b = (q(-Lh/2, -W/2, 0), q(Lh/2, -W/2, 0)) if g < 0 else (q(Lh/2, W/2, 0), q(-Lh/2, W/2, 0)); F = Face([*a[:2], foot], [*b[:2], foot], [*a[:2], ev], [*b[:2], ev]); holes = []
         for s in np.linspace(2.4, Lh-2.4, 4):
-            o = outline('round', s, 7.0-foot-.4, 1.3, 1.9, 3); holes.append(o); opening(m, F, o, .5, 'glyph', rect=lambda uv: cell(OPEN['win_amber'], uv))
+            o = outline('round', s, 7.0-foot-.4, 1.3, 1.9, 3); holes.append(o); opening(m, F, o, .5, 'glyph', rect=lambda uv: cell(OPEN['win_amber'], uv)); band(m, F, o, .24, .14, 'trim', TRIM['key'][:2], skipbase=False)
         panel(m, F, 'glyph', holes, tint=tc)
         for s in np.linspace(.6, Lh-.6, 5): fin(m, F, s, 1.0, .75, 0, ev-foot-.6, .3, 'glyph')
         k = Lh/4; m.quad('trim', F.at(0, ev-foot-.75, .2), F.at(Lh, ev-foot-.75, .2), F.at(Lh, ev-foot, .2), F.at(0, ev-foot, .2), [(0, .6875), (k, .6875), (k, .875), (0, .875)]); m.quad('trim', F.at(0, ev-foot-.75), F.at(Lh, ev-foot-.75), F.at(Lh, ev-foot-.75, .2), F.at(0, ev-foot-.75, .2), [(0, .69), (k, .69), (k, .7), (0, .7)], .5)

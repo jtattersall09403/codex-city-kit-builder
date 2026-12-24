@@ -162,3 +162,22 @@ def mend(pieces, refs, eyes, skip=(), rounds=3, graze=.08, **k):
                     out += [x for x in ((P[keep], U[keep], C[keep], N_[keep]), (P[q][:, ::-1], U[q][:, ::-1], C[q][:, ::-1], -N_[q][:, ::-1])) if len(x[0])]
                 m.parts[mat] = out
     return found
+
+
+def seal(pieces, refs, eyes, skip=(), rounds=2, reach=160.):
+    """The last pass over a finished place, after `mend`: every one-sided face whose back is still seen, near or from as far as `reach` metres, is laid twice.
+    `mend` turns a face about when nobody near it sees its front, and looks no further than 45 m, so the head of a far tower or the end of a pent roof can still
+    be turned away from whoever stands in the field; here nothing is turned, only added to. -> how many were found each round."""
+    found = []; E = np.asarray(eyes, float); far = E[np.unique(np.floor(E/[14., 14., 20.]).astype(int), axis=0, return_index=True)[1]]          # `backs` asks the nearest few hundred eyes: among ten thousand they are all close by, so the far look has its own, one to a square
+    for _ in range(rounds):
+        T, who = world(pieces, refs, skip); two = sided(T); bad = np.zeros(len(T), bool); bad[list(backs(T, eyes, graze=.08))] = True; bad[list(backs(T, far, graze=.08, reach=reach, each=60, least=.02))] = True; bad &= ~two; found.append(int(bad.sum())); act = {}; a = 0
+        if not bad.any(): break
+        for r in refs:
+            n = sum(len(q[0]) for k, rows in pieces[r[0]].parts.items() if k not in skip for q in rows); act[r[0]] = act.get(r[0], np.zeros(n, bool)) | bad[a:a+n]; a += n
+        for name, b in act.items():
+            i = 0; m = pieces[name]
+            for mat in [q for q in m.parts if q not in skip]:
+                for P, U, C, N_ in list(m.parts[mat]):
+                    q = b[i:i+len(P)]; i += len(P)
+                    if q.any(): C = np.broadcast_to(C, P.shape); m.parts[mat].append((P[q][:, ::-1], U[q][:, ::-1], C[q][:, ::-1], -N_[q][:, ::-1]))
+    return found

@@ -45,8 +45,10 @@ def ship():
             if (k == k2 != 2 and k != 1) or (k == 2 and g < 0): m.beam('wood', (q[4]+r[0])/2+[0, 0, .05], (q2[4]+r2[0])/2+[0, 0, .05], .24, .12, .75)
             if not (k == 2 and g > 0): e = r2[1]-r[1]; n = np.hypot(*e[:2]); z0, z1 = D-.3, max(q[4][2], q2[4][2]); m.solid([*((r[1]+r2[1])/2+[0, g*.06, 0])[:2], (z0+z1)/2], (n, .16, z1-z0), math.atan2(e[1], e[0]))
             s0, s1 = q[3]+[0, g*.05, -.05], q2[3]+[0, g*.05, -.05]; m.beam('trim', s0, s1, .10, .30, .95, (.38, .42))
+        # Forward of the last frame the planks run on to the raked stem.
+        q = R[-1]; st = np.array([(max(h-.35+(v[2]-1.6)*.325, v[0]), g*.05, v[2]) for v in q]); G_ = np.stack([q, st]); m.grid('wood', G_, np.dstack((G_[..., 0]/2, G_[..., 2]/2)), .8, True, g < 0); G_ = np.stack([[q[4]-[0, g*.13, 0], [q[4][0], q[4][1]-g*.13, D]], [st[4]-[0, g*.03, 0], [st[4][0]-.6, 0, D]]]); m.grid('wood', G_, np.dstack((G_[..., 0]/2, G_[..., 2]/2)), .7, False, g < 0); m.beam('wood', q[4]+[0, -g*.05, .05], st[4]+[0, 0, .05], .24, .12, .75, ends=True)
         for x in (9.0,): w = float(beamed(x)); y = g*(w*1.02+.07); f = 1 if g > 0 else -1; m.lathe('gilt', (x, y-g*.05, 2.62), [(.30, 0), (.30, .01)], 10); m.quad('openings', *[(x+f*i*.34*-1, y+g*.02, 2.62+j*.22) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], cell(OPEN['win_amber'], SQ), .9)
-    P = deckline(.1); m.poly('wood', [(*q, D) for q in P], [(q[0]/2, q[1]/2) for q in P], .95); m.hull([(*q, z) for q in deckline(.05) for z in (D-.5, D)])
+    P = [(x, -max(float(beamed(x))-.06, .02)) for x in sorted({x for x, _ in X})]; P = np.array(P+[(x, -y) for x, y in P[::-1]]); m.poly('wood', [(*q, D) for q in P], [(q[0]/2, q[1]/2) for q in P], .95); m.hull([(*q, z) for q in deckline(.05) for z in (D-.5, D)])
     # The stern house: its front wall and door stand on the deck, the steering deck is its roof.
     w = float(beamed(c))-.12; F = Face([c, -w, D], [c, w, D], [c, -w*.98, poop], [c, w*.98, poop]); o = outline('round', w, 0., 1.1, 2.1, 4); win = [outline('round', w+s, .85, .55, .85, 2) for s in (1.75,)]
     opening(m, F, o, .3, 'wood', rect=lambda uv: cell(OPEN['dark'], uv)); [opening(m, F, q, .15, 'wood', rect=lambda uv: cell(OPEN['win_amber'], uv)) for q in win]; panel(m, F, 'wood', [o, *win]); band(m, F, o, .16, .07, 'trim', (.38, .42))
@@ -61,7 +63,7 @@ def ship():
     def line(a, b, sag=.0, r=.024):
         P = craft.sag(a, b, sag, 7) if sag else [np.asarray(a, float), np.asarray(b, float)]; [nature.tube(m, np.asarray(p, float), np.asarray(q, float), r, r, 4, 'bark', 0., .8) for p, q in zip(P, P[1:])]
     for x, top, y0, y1 in ((1.35, 12.6, (-4.6, 5.4), (5.4, 13.2)), (7.4, 9.4, (3.2, 5.2), (10.3, 9.6))):
-        m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.05), [(.05, 0), (.16, .16), (.0, .42)], 6); m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85, ends=True)
+        m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.05), [(.115, 0), (.115, .07), (.16, .18), (.0, .44)], 8); m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85, ends=True)
         rigging.furled(m, A, B, .23 if x < 5 else .19, 8 if x < 5 else 6, int(x))
         s_ = (x-A[0])/(B[0]-A[0]); X_ = A+(B-A)*s_          # where the yard crosses its mast it is lashed, hoisted and steadied at both ends
         for d_ in (-.16, 0, .16): m.lathe('bark', (x, .13, X_[2]+d_-.04), [(.33, 0), (.36, .04), (.33, .08)], 7, .75)
@@ -80,7 +82,8 @@ def stern(m, h, c, D, poop, keel):
     """The stern house from outside: ribs, shuttered windows under little hoods, a carved cornice, a glazed gallery hung over the rudder, an open rail
     that sweeps up aft to a carved board and two scrolled posts, and a reed tilt over the tiller."""
     t = float(beamed(-h)); W = lambda x, z, e=.03: np.array([x, g*(float(beamed(x))*(1.02-.09*(z-D+.25)/(poop+.35-D))+e), z]); rise = lambda x: poop+.80+.55*np.clip((c-x)/(h+c), 0, 1)**1.8
-    T = np.array([(-h, -t*.62, keel(-h)+.35), (-h, -t*1.02, D-.25), (-h, -t*.93, poop+.10), (-h, t*.93, poop+.10), (-h, t*1.02, D-.25), (-h, t*.62, keel(-h)+.35)]); m.poly('wood', T, [(q[1]/2, q[2]/2) for q in T], .85)
+    lo = keel(-h); T = [(-h*.97, 0., lo), (-h*.98, t*.62, lo+.35), (-h, t*.95, max(.75, lo+.6)), (-h, t*1.02, D-.25), (-h, t*.93, poop+.10)]          # the side planks' own last points, or water shows at the corner
+    for a_, b_ in zip(T, T[1:]): m.quad('wood', (a_[0], a_[1], a_[2]), (a_[0], -a_[1], a_[2]), (b_[0], -b_[1], b_[2]), (b_[0], b_[1], b_[2]), [(a_[1]/2, a_[2]/2), (-a_[1]/2, a_[2]/2), (-b_[1]/2, b_[2]/2), (b_[1]/2, b_[2]/2)], .85)
     for g in (-1, 1):
         for x in (-10.72, -8.9, -7.1, c-.12): m.beam('wood', W(x, D-.1), W(x, poop+.05), .20, .18, .72)
         for a_, b_ in ((-h, -8.2), (-8.2, c)):

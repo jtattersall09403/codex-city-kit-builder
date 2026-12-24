@@ -81,13 +81,13 @@ def run(r, coarse=False):
     m = Mesh(); a, b, n, L = r['a'], r['b'], r['n'], r['L']; f0, top = r['foot'], r['crest']; H = top-f0; lean = .10*min(H, 14); k = TILE['trim']
     F = Face([*a, f0], [*b, f0], [*(a-n*lean*.8), top], [*(b-n*lean*.8), top]); tint = lambda P: np.interp(P[:, 2], [f0, f0+1.2, f0+3.5, top-1, top], [.5, .62, .93, 1, .9])[:, None]*np.array([1, .96, .88])
     # Blind arches: a recessed arcade every nine metres.
-    holes = []; bays = int((L-5)/6.2)
+    holes = []; piers = []; bays = int((L-5)/6.2)
     ground = max(outside(a+(b-a)*t, n) for t in (.2, .5, .8)); y0 = max(1.0, ground-f0+.3)
     for j in range(bays):
         s = L/2+(j-(bays-1)/2)*6.2
         if (r['i']+j) % 2 == 0 and H-y0 > 7:
-            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[.9, 1.1], backmat='plaster', inner=.6, col=.85); band(m, F, o, .35, .1, 'ashlar', (0, .12))
-        else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0)
+            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[3.6/TILE['ashlar'], 4.4/TILE['ashlar']], backmat='ashlar', inner=.6, col=.72); band(m, F, o, .35, .1, 'ashlar', (0, .12))
+        else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0); piers.append(s+1.6)
     walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
     base = y0+.95; cuts = sorted((float(o[:, 0].min())-.36, float(o[:, 0].max())+.36) for o in holes); at = 0.
     for a_, b_ in [*cuts, (L, L)]: a_-at > .5 and skirt(m, F, at, a_, base); at = b_
@@ -103,7 +103,9 @@ def run(r, coarse=False):
     # A smooth banded parapet inside and out; the fort alone has battlements. Banners between the arches.
     m.quad('trim', [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], [*ia, walk+.62], [*ib, walk+.62], [(0, .5625), (L/k, .5625), (L/k, .6875), (0, .6875)]); m.quad('plaster', [*(ia+n*.3), walk], [*(ib+n*.3), walk], [*(ib+n*.3), walk+.62], [*(ia+n*.3), walk+.62], None, .85); m.quad('plaster', [*ib, walk-.02], [*ia, walk-.02], [*ia, walk+.62], [*ib, walk+.62], None, .95)
     if L > 9 and r['i'] % 2 == 0:
-        for q in (.5,) if L < 16 else (.3, .7): m.quad('cloth', F.at(L*q-.55, H-5.2, .2), F.at(L*q+.55, H-5.2, .2), F.at(L*q+.55, H-1.2, .2), F.at(L*q-.55, H-1.2, .2), cell(skins.CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)]))
+        for q in (.5,) if L < 16 else (.3, .7):
+            q = min(np.arange(1.2, L-1.2, .1), key=lambda s: abs(s-L*q)+99*(any(abs(s-c) < 1.5 for c in piers) or any(o[:, 0].min()-1. < s < o[:, 0].max()+1. for o in holes)))/L          # clear of the piers, which stand further out than a cloth hangs, and of the blocked arches
+            m.quad('cloth', F.at(L*q-.55, H-5.2, .2), F.at(L*q+.55, H-5.2, .2), F.at(L*q+.55, H-1.2, .2), F.at(L*q-.55, H-1.2, .2), cell(skins.CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)]))
     d = (A+B)/2-n*(THICK-lean*.8)/2; m.solid((*((a+b)/2-n*THICK/2), (f0+walk)/2), (L, THICK, walk-f0), math.atan2(*(b-a)[::-1])); m.solid((*((A+B)/2-n*.28), top-.3), (L, .55, 2.2), math.atan2(*(b-a)[::-1]))
     return m
 
@@ -119,7 +121,7 @@ def inner(m, r, F, y0):
     a, b = TRIM['wine'][:2]; m.quad('trim', F.at(0, F.H-.62, .09), F.at(F.L, F.H-.62, .09), F.at(F.L, F.H-.16, .09), F.at(0, F.H-.16, .09), [(0, a), (F.L/4, a), (F.L/4, b), (0, b)]); m.quad('trim', F.at(0, F.H-.16, .09), F.at(F.L, F.H-.16, .09), F.at(F.L, F.H-.16), F.at(0, F.H-.16), [(0, b-.02), (F.L/4, b-.02), (F.L/4, b), (0, b)])
 
 
-def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, glyph=True, cap=1.):
+def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, glyph=True, cap=1., sole=True):
     """The city's signature: a tapering lime pylon with painted crown. Local frame, front to -y, base at z=0."""
     m = Mesh(); P = np.array([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]); body = H-1.5*cap; T = P*taper
     tint = lambda Q: np.interp(Q[:, 2], [-foot, .5, 3.5, body-1, body], [.5, .66, .95, 1, .9])[:, None]*np.array([1, .96, .88])
@@ -148,9 +150,9 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
         walled(m, F, 'plaster', holes, tint=tint, foot=foot+.2)
         if H > 7:
-            sole = foot+(1.25 if arch else 2.6); cut = [q for o in holes[:1] if arch for q in (float(o[:, 0].min())-.72, float(o[:, 0].max())+.72)]; e = [0., *cut, F.L]
-            for a_, b_ in zip(e[::2], e[1::2]): skirt(m, F, a_, b_, sole, ends=bool(cut))
-            fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), sole+.12, 1.1*cap, .9, foot=not (arch and holes))
+            low = foot+(1.25 if arch else 2.6); cut = [q for o in holes[:1] if arch for q in (float(o[:, 0].min())-.72, float(o[:, 0].max())+.72)]; e = [0., *cut, F.L]
+            if sole: [skirt(m, F, a_, b_, low, ends=bool(cut)) for a_, b_ in zip(e[::2], e[1::2])]          # a dressed foot, but not where the tower stands on a terrace no wider than itself
+            fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), low+.12, 1.1*cap, .9, foot=not (arch and holes))
         if glyph:
             y = foot+body*.86
             for dx in (-1, 0, 1):

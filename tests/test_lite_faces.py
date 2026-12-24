@@ -57,9 +57,11 @@ class Unmet(unittest.TestCase):
         self.assertTrue(faces.backs(np.concatenate([away, away]), eyes))
         other = np.array([x[[1, 2, 3]], x[[1, 3, 0]]]); self.assertFalse(faces.backs(np.concatenate([away, other]), eyes))          # its two sides cut along other diagonals (Tsonac)
 
-    def test_a_closed_post_shows_no_back(self):
-        T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
-        self.assertFalse(faces.backs(T, eyes, least=1e-4))
+    def test_the_last_pass_gives_a_far_face_its_missing_side(self):
+        """Thorn's tower heads: seen from a field 100 m off, turned the wrong way, and the sky showed through them."""
+        class Piece: pass
+        T = box(s=6.); T[8] = T[8][::-1]; m = Piece(); one = np.ones((len(T), 3, 3)); m.parts = {'plaster': [(T, one[..., :2], one, one)]}; eyes = np.array([[100., 0, 2], [0, 100., 2], [0, -100., 2], [-100., 0, 2]]); refs = [('Tower', (0, 0, 0), 0., 1.)]
+        self.assertFalse(faces.backs(T, eyes)); self.assertTrue(faces.backs(T, eyes, reach=160.)); g = np.random.default_rng(1).uniform(-20, 20, (3000, 2)); g = g[(abs(g) > 8).any(1)]; faces.seal({'Tower': m}, refs, np.concatenate([np.column_stack((g, np.zeros(len(g))+.2)), eyes])); W, _ = faces.world({'Tower': m}, refs, ()); self.assertEqual(len(W), len(T)+1); self.assertFalse(faces.backs(W, eyes, reach=160.))
 
     def test_a_closed_post_shows_no_back(self):
         T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)

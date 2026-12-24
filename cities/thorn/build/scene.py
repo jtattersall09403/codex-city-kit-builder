@@ -144,8 +144,8 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
             cloths.append(q_[:2]+n_*1.)
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
-    bloom(p, B); street_green(p, B); stalls(p, B); uses.place(p, height)
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
+    bloom(p, B); street_green(p, B); stalls(p, B); coarse or FAR or free(p); uses.place(p, height)
     for a, b in (((-24.6, -30., 32.), (-20.6, -42.4, 25.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
         a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
@@ -202,7 +202,7 @@ def one_sided(p):
         if not k.startswith('Dress_'): continue
         P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for rows in p.pieces[k].parts.values() for q in rows]); P = P[r.integers(len(P), size=40)]; c, s = np.cos(yaw), np.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at; a = r.uniform(0, 6.283, 40); near += list(np.column_stack((P[:, 0]+1.3*np.cos(a), P[:, 1]+1.3*np.sin(a), P[:, 2]+r.uniform(.5, 1.5, 40))))
     near = np.array(near); U = sh.union_all([shape(v['footprint']) for v in district()['spaces'].values()]).buffer(-.35); near = near[sh.contains_xy(U, *near[:, :2].T)]; near = near[[z > float(plan.street_level(x, y))+.9 for x, y, z in near]]
-    t = time.time(); no = (*skins.CUTOUT, 'land'); p.eyes = backs.outside(backs.world(p.pieces, p.refs, no)[0], [*eyes(), *eyes(2), *near]); p.backs = backs.repair(p.pieces, p.refs, p.eyes, no); print('faces', p.backs, 'then', backs.mend(p.pieces, p.refs, p.eyes, no), round(time.time()-t, 1), 's')
+    t = time.time(); no = (*skins.CUTOUT, 'land'); p.eyes = backs.outside(backs.world(p.pieces, p.refs, no)[0], [*eyes(), *eyes(2), *near]); p.backs = backs.repair(p.pieces, p.refs, p.eyes, no); print('faces', p.backs, 'then', backs.mend(p.pieces, p.refs, p.eyes, no), 'given a second side', backs.seal(p.pieces, p.refs, p.eyes, no), round(time.time()-t, 1), 's')
     from lite import join, unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=skins.CUTOUT), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
     [skins.panes(m) for m in p.pieces.values()]; join.neighbours(p); gather(p); return p
 
@@ -287,6 +287,27 @@ def stalls(p, B):
             h = [float(G(*(q+f*a+np.array([-f[1], f[0]])*b))) for a in (-1, 1) for b in (-1.6, 1.6)]
             if np.ptp(h) > .22: continue
             used.append(q); got += 1; p.put('Stall'+['Wine', 'Ochre', 'Rust', 'Indigo', 'Wine'][int(r.integers(5))], (*q, min(h)), math.atan2(f[1], f[0])+math.pi/2, 1., 'stall:'+k)
+
+
+POSTS = np.array([(x, y) for x in (-1.81, 1.81) for y in (-1.45, 1.45)])
+
+
+def free(p):
+    """No post of a stall stands in a wall, a parapet, a lamp or the water channel: the stall is moved the least way that sets all four free."""
+    here = [i for i, r in enumerate(p.refs) if r[0] in p.pieces]; T, who = backs.world(p.pieces, [p.refs[i] for i in here], ('land', 'water', 'cloth')); S = backs._scene(T); who = np.array([here[w[0]] for w in who]); rill = np.concatenate(RILL) if RILL else np.full((1, 2), 999.); a = np.arange(8)*math.tau/8; D = np.column_stack((np.cos(a), np.sin(a), 0*a)); moved = 0
+    things = np.array([r[1][:2] for r in p.refs if r[0] in ('LampPost', 'FireBowl', 'Crane', 'Well')])
+    for i, r in enumerate(p.refs):
+        if not r[0].startswith('Stall'): continue
+        c, s = math.cos(r[2]), math.sin(r[2]); R = np.array([[c, -s], [s, c]]); at = np.array(r[1], float); level = lambda W: np.ptp([float(plan.street_level(*w)) for w in W])
+
+        def fits(d):
+            W = POSTS@R.T+R@d+at[:2]; L = (things-at[:2]-R@d)@R if len(things) else np.zeros((0, 2))
+            if ((np.abs(L[:, 0]) < 2.25) & (L[:, 1] > -1.95) & (L[:, 1] < 1.9)).any() or np.hypot(*(rill[:, None]-W[None]).transpose(2, 0, 1)).min() < .42 or level(W) > max(.22, level(POSTS@R.T+at[:2])+.02): return False
+            O = np.array([[*w, at[2]+z] for w in W for z in (.25, .6, 1., 1.5, 2., 2.4)]); O, d_ = np.repeat(O, 8, 0), np.tile(D, (len(O), 1)); o = O-d_*.35; h = S.run(o.astype('f4'), d_.astype('f4')); t = S.run(o.astype('f4'), d_.astype('f4'), query='DISTANCE'); return not ((h >= 0) & (who[np.maximum(h, 0)] != i) & (t < .5)).any()
+        steps_ = sorted(((x, -y) for x in np.arange(-1.2, 1.21, .15) for y in np.arange(-.3, 1.21, .15)), key=lambda v: math.hypot(*v)); d = next((np.array(v) for v in steps_ if fits(np.array(v))), None)
+        if d is None: print('stall not free', r[0], at.round(1).tolist())
+        elif np.hypot(*d) > .01: moved += 1; at[:2] += R@d; p.refs[i] = (r[0], tuple(map(float, at)), *r[2:])
+    print('stalls moved clear', moved)
 
 
 def shrubbery(p, k, q, a):
