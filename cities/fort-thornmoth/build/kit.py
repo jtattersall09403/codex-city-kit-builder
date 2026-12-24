@@ -25,16 +25,19 @@ NOTSHEETS = {'land', 'water', 'mud'}                                      # the 
 BOX = (-292., -92., -176., 24.)                                           # ours, ground included
 Z = 10.29; X0, Y0, X1, Y1 = -265., -55., -225., -15.                      # the yard and the wall's outer foot
 FOOT, T, LEAN = Z-3.5, 1.8, .055
-C = np.array([(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]); QUAY = 1.45
+C = np.array([(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]); QUAY = 1.45; WALK = Z+5.2           # the wall walk, one level all round
 SIDES = []                                                                # south, east, north, west: (corner, along, out, yaw)
 for i in range(4): a, b = C[i], C[(i+1) % 4]; u = (b-a)/40.; SIDES.append((a, u, np.array([u[1], -u[0]]), math.atan2(u[1], u[0])))
+
+
+def turn2(a, b): return float(a[0]*b[1]-a[1]*b[0])                        # which way b lies from a, seen from above
 
 
 class Place:
     """{piece: Mesh} and placements (piece, position, yaw, scale, owner)."""
     def __init__(self): self.pieces = {}; self.refs = []; self.lamps = []; self.plants = []; self.people = []
     def piece(self, name, m): self.pieces[name] = m
-    def put(self, name, at=(0, 0, 0), yaw=0., scale=1., owner=''): self.refs.append((name, tuple(map(float, at)), float(yaw), float(scale), owner))
+    def put(self, name, at=(0, 0, 0), yaw=0., scale=1., owner=''): self.refs.append((name, tuple(map(float, at)), float(yaw), scale, owner))
     def world(self, name, m, owner=''):
         """A one-off mass drawn in place: its file is local to the middle of its foot."""
         lo, hi = m.bounds(); c = np.array([(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, lo[2]]).round(2); self.piece(name, mesh.Mesh().add(m, -c)); self.put(name, c, 0., 1., owner)

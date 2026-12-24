@@ -45,7 +45,7 @@ def watersteps(m, r):
     x, y, w = -192.72, -13.4, 1.42; n = steps(m, (x, y), -math.pi/2, w, QUAY, -.62, .31, r); x1 = x+w/2; tint = slime()
     q = [(x1, y-n, -1.8), (x1, y, -1.8), (x1, y, QUAY), (x1, y-n, -.62)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x1, y, -1.8), (x-w/2, y, -1.8), (x-w/2, y, QUAY), (x1, y, QUAY)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x-w/2, y-n, -1.8), (x1, y-n, -1.8), (x1, y-n, -.62), (x-w/2, y-n, -.62)]; m.quad('bond', *q, None, .4)
     for i, t in enumerate(m.parts['ashlar'][-1:]): pass
-    beam(m, (x1-.10, y+.1, QUAY-.2), (x1-.10, y+.1, QUAY+1.0), .12, .12, .8); beam(m, (x1-.10, y-n-.1, -1.2), (x1-.10, y-n-.1, .55), .12, .12, .55); craft.rope(m, craft.sag((x1-.10, y+.1, QUAY+.86), (x1-.10, y-n-.1, .40), .12, 6), .022, ROPE, sides=4)
+    beam(m, (x1-.10, y+.1, QUAY-.2), (x1-.10, y+.1, QUAY+1.0), .12, .12, .8); beam(m, (x1-.10, y-n-.1, -1.2), (x1-.10, y-n-.1, .55), .12, .12, .55); craft.rope(m, craft.sag((x1-.10, y+.1, QUAY+.86), (x1-.10, y-n-.1, .40), .12, 6), .022, ROPE, sides=3, tail=False)
 
 
 def terrace(m, r, height):
@@ -77,19 +77,19 @@ def gatehouse(m, r):
     for i, (p, q) in enumerate((((x1, y1), (x0, y1)), ((x0, y0), (x1, y0)))):
         f = Face([*p, z-2], [*q, z-2], [*p, top], [*q, top]); o = outline('round', w, 2., 2., 2.7, 5); skin(m, f, [o], tint, step=2.4, rows=(2., 3.2)); band(m, f, o, .36, .1, 'ashlar', (0, .12)); quoins(m, f, (0, 1), 1.6, f.H, r)
         A = f.at(o[:, 0], o[:, 1]); d = np.array([0, y0-y1 if f.out[1] > 0 else y1-y0, 0])/2
-        for i in range(1, len(o)): j = (i+1) % len(o); m.quad('bond', A[j], A[i], A[i]+d, A[j]+d, None, .6)
+        for i in range(1, len(o)): j = (i+1) % len(o); m.quad('bond', A[i], A[j], A[j]+d, A[i]+d, None, .6)
     f = Face((x1, y0, z-2), (x1, y1, z-2), (x1, y0, top), (x1, y1, top)); pt = np.array([(.0, 1.6), (1.5, 1.6), (1.2, 2.6), (1.45, 3.5), (.9, 4.3), (.45, 5.1), (0, 5.4)]); skin(m, f, [pt], tint, step=9, rows=(3.2,)); fill(m, f, pt, tint); quoins(m, f, (1,), 1.6, f.H, r)
     q = [[x0, y1, z-2], [x0, y0, z-2], [x0, y0, top], [x0, y1, top]]; m.quad('bond', *q, None, tint(np.array(q)))
     for x in (-1, 1): m.solid(((x0+x1)/2+x*(w+1.)/2, (y0+y1)/2, z+1.8), (w-1., y1-y0, H+.4))
     m.solid(((x0+x1)/2, (y0+y1)/2, z+(2.7+H)/2), (2., y1-y0, H-2.7)); s = np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]); s = inset(s, -.24); storey(m, s, top, top+2.1, r, 2, (1,), .7, 1.1); cap(m, s, top+2.1, .75, .66)
     for x in (-1., 1.): leaf(m, ((x0+x1)/2+x*.93, y1-.35, z), -math.pi/2, 1.0, 2.62, 1.75, seed=int(x)+4)          # both leaves stand open against the passage
     for s_, l in ((.30, .55), (.78, .42)):          # reed shutters propped out over the river
-        F = Face((*s[1], top), (*s[2], top), (*s[1], top+2.1), (*s[2], top+2.1)); a, b = F.L*s_-.46, F.L*s_+.40; q = [F.at(a, 1.85-1.0, .12+l), F.at(b, 1.85-1.0, .12+l), F.at(b, 1.92, .10), F.at(a, 1.92, .10)]; matting(m, q[0][:2], q[1][:2], q[0][2], 1., seed=3) if False else tilted(m, q); beam(m, F.at(a+.1, .9, .1), F.at(a+.1, .92, .1+l), .05, .05, .8)
+        F = Face((*s[1], top), (*s[2], top), (*s[1], top+2.1), (*s[2], top+2.1)); a, b = F.L*s_-.46, F.L*s_+.40; q = [F.at(a, 1.85-1.0, .12+l), F.at(b, 1.85-1.0, .12+l), F.at(b, 1.92, .10), F.at(a, 1.92, .10)]; tilted(m, q); beam(m, F.at(a+.1, .9, .1), F.at(a+.1, .92, .1+l), .05, .05, .8)
 
 
 def tilted(m, q):
     """A mat on a tilted frame: both faces."""
-    v0, v1 = REED.v('mat', .97), REED.v('mat', .03); L = np.linalg.norm(q[1]-q[0]); uv = [(0, v0), (L/2, v0), (L/2, v1), (0, v1)]; m.quad('reed', *q, uv, 1.); m.quad('reed', *q[::-1], uv[::-1], .5); [trunk(m, a, b, .025, .025, .9, 4) for a, b in ((q[0], q[1]), (q[3], q[2]))]
+    v0, v1 = REED.v('mat', .97), REED.v('mat', .03); L = np.linalg.norm(q[1]-q[0]); uv = [(0, v0), (L/2, v0), (L/2, v1), (0, v1)]; twoface(m, q, uv, 1., .8); [trunk(m, a, b, .025, .025, .9, 4) for a, b in ((q[0], q[1]), (q[3], q[2]))]
 
 
 def davit(m):
@@ -100,8 +100,8 @@ def davit(m):
     path = [(x-3.1, y, z+2.45), (x-1.5, y, z+2.95), (x, y, z+3.22), (x+1.8, y, z+3.62), (x+3.3, y, z+3.78), (x+4.5, y, z+3.66)]; craft.bent(m, path, .20, .22, TIMBER, 'beam0', taper=.55, arris=0); b = np.array(path[-1]); c = np.array(path[0])
     wares.block(m, (c[0]+.12, y, z+.95), (.62, .5, .66), .1, .85, 5, .03); hoist.sling(m, c+[.12, 0, -.05], (c[0]+.12, y, z+1.28), (.62, .5, .66), .022, ROPE, 'rope', .1)
     bind(m, b-[.28, 0, -.02], (1, 0, -.1), .17, 3, .02); k = b-[.22, 0, .1]; e = np.array([k[0], y, z+1.75]); craft.rope(m, np.linspace(k, e, 4), .022, ROPE, sides=5); hoist.hook(m, e+[0, 0, .02], .07, .022, IRON, 'bar', axis=(0, 1, 0), sides=5)
-    g = wares.crate(.74, .56, .46, None, 9); m.add(g, (k[0], y, z+.62), .35); [craft.rope(m, craft.sag(e-[0, 0, .12], (k[0]+.33*math.cos(a), y+.25*math.sin(a), z+1.08), .0, 2), .014, ROPE, sides=4, tail=False) for a in (.9, 2.5, 4.0, 5.6)]
-    craft.rope(m, craft.sag((x-1.6, y, z+2.86), (x-2.1, y+.7, z+.1), .15, 5), .018, ROPE, sides=4); m.solid((x, y, z+1.6), (.5, .5, 3.4)); m.solid((c[0]+.12, y, z+1.2), (.7, .6, .8))
+    g = wares.crate(.74, .56, .46, None, 9); m.add(g, (k[0], y, z+.62), .35); [craft.rope(m, craft.sag(e-[0, 0, .12], (k[0]+.33*math.cos(a), y+.25*math.sin(a), z+1.08), .0, 2), .014, ROPE, sides=3, tail=False) for a in (.9, 2.5, 4.0, 5.6)]
+    craft.rope(m, craft.sag((x-1.6, y, z+2.86), (x-2.1, y+.7, z+.1), .15, 5), .018, ROPE, sides=3, tail=False); m.solid((x, y, z+1.6), (.5, .5, 3.4)); m.solid((c[0]+.12, y, z+1.2), (.7, .6, .8))
 
 
 SHED = (-204.0, -195.0, -31.5, -26.5)
@@ -122,12 +122,12 @@ def shed(m, r):
         bind(m, H[4], (0, 1, 0), .15, 5, .02); trunk(m, (x, y0-.35, z+2.42), (x, y1+.35, z+2.42), .085, .08, .85)
     for y in (y0, y1): trunk(m, (x0-.5, y, z+2.28), (x1+.6, y, z+2.28), .08, .075, .85)
     for y in (ym-1.55, ym+1.55): trunk(m, (x0-.3, y, arch(y)-.10), (x1+.5, y, arch(y)-.10), .045, .04, .75, 5)
-    q = np.array([(x0-.1, y0), (x1+.45, y0), (x1+.45, y1), (x0-.1, y1)]); thatched(m, q, z+2.35, sec, .62, (1, 3), .90, .98, .18, seed=3, gable_over=.5)
+    q = np.array([(x0-.1, y0), (x1+.45, y0), (x1+.45, y1), (x0-.1, y1)]); thatched(m, q, z+2.35, sec, .62, (1, 3), .90, .98, .18, seed=3, gable_over=.5, fine=True)
     for x, g in ((x0-.02, -1), (x1+.18, 1)):          # an apron of reed under each end of the roof; the river's is cut high for the mast
         N = 12; Y = np.linspace(y0+.12, y1-.12, N+1); lo = lambda y: z+2.45+(.95*math.cos((y-ym)/W*1.45) if g > 0 else 0)
         for i in range(N):
             a, b = Y[i], Y[i+1]; za, zb = lo(a)-r.uniform(0, .12), lo(b)-r.uniform(0, .12); P = [(x, a, za), (x, b, zb), (x, b, arch(b)-.02), (x, a, arch(a)-.02)]; f = r.uniform(0, 1); c = r.uniform(.8, 1.05); v0, v1 = REED.v('reed', .03), REED.v('reed', .97)
-            for s in (1, -1): craft._quad(m, 'reed', P, [(f, v0), (f, v1), (f+(P[2][2]-zb)/2, v1), (f+(P[3][2]-za)/2, v0)], c*(1. if s == g else .55), [np.array([s*1., 0, 0])]*4)
+            uv = [(f, v0), (f, v1), (f+(P[2][2]-zb)/2, v1), (f+(P[3][2]-za)/2, v0)]; k_ = (0, 1, 2, 3) if g > 0 else (2, 1, 0, 3); twoface(m, [np.array(P[k]) for k in k_], [uv[k] for k in k_], c, .55)
     canes(m, (x0, y1), (x0, y0), z+.7, 1.72, seed=1, ragged=.02); canes(m, (x0, y0), (X[1], y0), z+.7, 1.50, seed=2, ragged=.03); canes(m, (X[1], y0), (X[2], y0), z+.7, .85, 1.0, seed=3, ties=(.2, .8)); canes(m, (X[1], y1), (x0, y1), z+.7, 1.1, 1.5, seed=4)
     for x in np.arange(-201.6, -195, 1.45): trunk(m, (x, ym-1.15, z+.08), (x+.08, ym+1.15, z+.08), .085, .08, .85)
     for y in (ym-.75, ym+.75): beam(m, (-195.3, y, z+.07), (-188.4, y, -.95), .24, .20, .75)
@@ -137,7 +137,7 @@ def shed(m, r):
     a, b = np.array([x0+.9, ym-.85, z+.78]), np.array([x0+.9, ym+.85, z+.78]); hoist.drum(m, a, b, .12, TIMBER, 'beam0', (REED, 'rope'), 6, .02, sides=8)
     for y in (ym-1., ym+1.): beam(m, (x0+.9, y, z-.05), (x0+.9, y, z+1.15), .16, .22, .95); beam(m, (x0+.9, y, z+.55), (x0+.25, y, z+.05), .1, .12, .8)
     for t in (.3, 1.87): trunk(m, (x0+.9+.5*math.cos(t), ym+1.16, z+.78+.5*math.sin(t)), (x0+.9-.5*math.cos(t), ym+1.16, z+.78-.5*math.sin(t)), .03, .03, 1., 5)
-    craft.rope(m, craft.sag((x0+1.02, ym, z+.84), (-201.7, ym, z+.62), .06, 4), .02, ROPE, sides=4); m.solid((x0+.9, ym, z+.5), (.5, 2.3, 1.1)); m.solid((-199.4, ym, z+.4), (4.2, 1.4, .9))
+    craft.rope(m, craft.sag((x0+1.02, ym, z+.84), (-201.7, ym, z+.62), .06, 4), .02, ROPE, sides=3, tail=False); m.solid((x0+.9, ym, z+.5), (.5, 2.3, 1.1)); m.solid((-199.4, ym, z+.4), (4.2, 1.4, .9))
 
 
 def jetty(m, a, yaw, L, w, z=QUAY, foot=-3.2, seed=0):
@@ -155,15 +155,15 @@ def jetty(m, a, yaw, L, w, z=QUAY, foot=-3.2, seed=0):
 
 def build(height):
     """({piece: mesh}, refs that stand on it)."""
-    r = np.random.default_rng(23); m = Mesh(); yb = terrace(m, r, height); front(m, r); watersteps(m, r); gatehouse(m, r); pave(m, QUAYS, QUAY, 'court', wetfloor, 2.9); K = Mesh(); shed(K, r); davit(K); jetty(K, (-193.45, -22.), 0., 15.2, 2.2, seed=1); jetty(K, (-179.5, -22.9), -math.pi/2, 4.4, 2.6, seed=2)
+    r = np.random.default_rng(23); m = Mesh(); yb = terrace(m, r, height); front(m, r); watersteps(m, r); G = Mesh(); gatehouse(G, r); pave(m, QUAYS, QUAY, 'court', wetfloor, 2.9); K, B, J = Mesh(), Mesh(), Mesh(); shed(B, r); davit(K); jetty(J, (-193.45, -22.), 0., 15.2, 2.2, seed=1); jetty(J, (-179.5, -22.9), -math.pi/2, 4.4, 2.6, seed=2)
     for y in (-28.9, -24.6, -17.9): m.lathe('ashlar', (-194.35, y, QUAY), [(.24, 0), (.19, .30), (.25, .40), (.26, .54), (.06, .64)], 7, .8); m.solid((-194.35, y, QUAY+.3), (.42, .42, .6)); 
-    bind(K, (-194.35, -17.9, QUAY+.22), (0, 0, 1), .42, 3, .022); craft.rope(K, craft.sag((-194.2, -17.8, QUAY+.2), (-184.2, -19.7, .72), .9, 9), .02, ROPE, sides=4)
-    W = wares; goods(K, [(W.barrel(seed=1), -207.9, -23.1, .3), (W.barrel(seed=2), -207.6, -22.35, 1.), (W.barrel(.62, .24, 3), -207.0, -23.2, 1.), (W.coil(), -207.0, -21.5, .4), (W.crate(.8, .6, .5, None, 3), -207.95, -21.55, .1),          # in the vault
-                         (W.crate(.95, .7, .55, None, 4), -205.2, -27.1+1.0, .06), (W.crate(.72, .52, .46, None, 5), -205.25, -26.05, .3, .55), (W.pile(3, 2), -205.1, -29.9+4.9+.2, 1.5) if False else (W.coil(.30, 4), -204.3, -25.4, 0.),
-                         (W.crate(1., .7, .6, None, 6), -197.2, -13.3, .12), (W.barrel(seed=4), -198.3, -13.0, 0.), (W.barrel(seed=5), -198.6, -13.75, 2.), (W.bale(1), -200.6, -10.3, .1), (W.bale(2), -201.5, -10.35, -.1), (W.crate(1., .62, .46, None, 8), -199.6, -10.2, .05), (W.netting(1), -196.2, -16.4, 1.55),
-                         (W.basket('salt'), -201.4, -11.6, 0.), (W.coil(.24), -194.9, -19.5, 0.), (W.barrel(.62, .24, 6), -196.0, -25.6, 0.)], QUAY)
-    goods(K, [(W.basket(None), -179.0, -25.9, 0.), (W.coil(.25), -180.2, -26.3, .3)], QUAY); LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='spar', flower=.35, size=1.24, full=.76, fine=False)
-    for a, b, za, zb, s0, s1, d, seed in (((-206.6, -32.4), (-206.6, -24.7), QUAY+3.6, QUAY+3.0, 4.0, 6.7, 1.9, 3), ((-210.7, -13.4), (-210.7, -9.0), QUAY+3.6, QUAY+3.2, .3, 0, 0, 0), ((-210.8, -9.), (-193.9, -9.), QUAY+3.2, QUAY+.55, 2.2, 6.0, 1.3, 9), ((-206.4, -24.6), (-206.4, -20.2), STEP+.85, STEP+.85, 3.3, 4.6, 1.2, 12)):
+    bind(K, (-194.35, -17.9, QUAY+.22), (0, 0, 1), .42, 3, .022); craft.rope(K, craft.sag((-194.2, -17.8, QUAY+.2), (-184.2, -19.7, .72), .9, 9), .02, ROPE, sides=3, tail=False)
+    W = wares; goods(K, [(W.barrel(seed=1), -207.9, -23.1, .3), (W.barrel(seed=2), -207.6, -22.35, 1.), (W.crate(.8, .6, .5, None, 3), -207.95, -21.55, .1),          # in the vault
+                         (W.crate(.72, .52, .46, None, 5), -205.25, -26.05, .3),
+                         (W.crate(1., .7, .6, None, 6), -197.2, -13.3, .12), (W.barrel(seed=4), -198.3, -13.0, 0.), (W.bale(1), -200.6, -10.3, .1), (W.crate(1., .62, .46, None, 8), -199.6, -10.2, .05), (W.netting(1), -196.2, -16.4, 1.55),
+                         (W.basket('salt'), -201.4, -11.6, 0.)], QUAY)
+    goods(K, [(W.basket(None), -179.0, -25.9, 0.)], QUAY); LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='spar', flower=.05, size=1.24, full=.60, fine=False)
+    for a, b, za, zb, s0, s1, d, seed in (((-206.6, -32.4), (-206.6, -24.7), QUAY+3.6, QUAY+3.0, 4.0, 6.7, 1.9, 3), ((-210.8, -9.), (-193.9, -9.), QUAY+3.2, QUAY+.55, 2.2, 6.0, 1.3, 9)):
         if s1 > s0: climber.spill(K, Face((*a, QUAY-1), (*b, QUAY-1), (*a, za+.16), (*b, zb+.16)), s0, s1, LOOK, drop=d, holes=[], over=.1, seed=seed)
     refs = [('Skiff', (-181.6, -19.6, -.02), .06, 1.15), ('Skiff', (-199.4, -29.0, QUAY+.30), .02, 1.05), ('LampPost', (-194.95, -20.6, QUAY), 1.571, 1.), ('Brazier', (-205.3, -15.4, QUAY), 0., 1.), ('Brazier', (-218.4, -20.2, Z-.02), 0., 1.)]
-    return dict(Quay=m, QuayWorks=K), refs
+    return dict(Quay=m, RiverGate=G, BoatShed=B, Jetty=J, Davit=K), refs

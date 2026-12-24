@@ -39,50 +39,33 @@ def skin(m, f, holes, tint, mat='bond', step=3.2, rows=(3.5, 4.4, 5.6)):
 
 
 def quoins(m, f, ends, h0, h1, r):
-    """Dressed corner stones, long and short by turns, a finger proud of the wall."""
+    """Dressed corner stones, long and short by turns, just proud of the wall."""
     h = h0; k = int(r.integers(2))
     while h < h1-.2:
-        t = min(float(r.uniform(.34, .52)), h1-h)
+        t = min(float(r.uniform(.40, .60)), h1-h)
         for e in ends:
-            w = (.62, .36)[(k+e) % 2]*r.uniform(.9, 1.1); a, b = (0, w) if e == 0 else (f.L-w, f.L); q = f.at([a, b, b, a], [h+.012, h+.012, h+t-.012, h+t-.012], .035); u = r.random()*3; c = r.uniform(.72, 1.02)*(.72+.28*min(1, max(0, (h-3.4)/1.6)))
+            w = (.62, .36)[(k+e) % 2]*r.uniform(.9, 1.1); a, b = (0, w) if e == 0 else (f.L-w, f.L); q = f.at([a, b, b, a], [h+.012, h+.012, h+t-.012, h+t-.012], .015); u = r.random()*3; c = r.uniform(.72, 1.02)*(.72+.28*min(1, max(0, (h-3.4)/1.6)))
             m.quad('ashlar', *q, [(u, h/3), (u+w/3, h/3), (u+w/3, (h+t)/3), (u, (h+t)/3)], np.array([1., .96, .88])*c)
-            x = b if e == 0 else a; m.quad('ashlar', *(f.at([x, x, x, x], [h+.012, h+.012, h+t-.012, h+t-.012], [.035, 0, 0, .035])[::1 if e == 0 else -1]), None, .55*c)
         h += t; k += 1
 
 
 def patch(f, s, y, w, t, r):
-    """The outline of a hole once breached and walled up again."""
-    A = np.sort(r.uniform(0, math.tau, 11)); return np.column_stack((s+w/2*np.cos(A)*r.uniform(.75, 1.05, 11), y+t/2*np.sin(A)*r.uniform(.75, 1.05, 11)))
+    """The outline of a hole once breached and walled up again: it steps from stone to stone, as a mason toothed it in."""
+    n = max(2, round(t/.42)); h = np.linspace(y-t/2, y+t/2, n+1); half = lambda k: w/2*math.sqrt(max(.12, 1-(2*(k+.5)/n-1)**2)); L = [s-half(k)*r.uniform(.8, 1.12) for k in range(n)]; R = [s+half(k)*r.uniform(.8, 1.12) for k in range(n)]
+    return np.array([v for k in range(n) for v in ((R[k], h[k]), (R[k], h[k+1]))]+[v for k in range(n)[::-1] for v in ((L[k], h[k+1]), (L[k], h[k]))])
 
 
 def fill(m, f, o, tint, mat='rubble'):
     P = f.at(o[:, 0], o[:, 1], .02); m.poly(mat, P, f.uv(o[:, 0], o[:, 1], mat)+.37, tint(P)*np.array([1.25, 1.12, .95]))
 
 
-def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.07):
+def merlons(m, a, u, n, s0, s1, z, r, y, every=1.85, thick=.55, off=.62, lost=.07, gaps=()):
     k = max(1, int((s1-s0-.9)/every)); g = (s1-s0-.9)/max(k, 1)
     for i in range(k+1):
         c = a+u*(s0+.45+g*i)-n*off; x = r.random(); h = .86 if x > lost*2 else .34 if x > lost else 0
-        if not h: continue
+        if not h or any(abs(s0+.45+g*i-q) < e/2+.5 for q, e in gaps): continue
         q = [*c, z]; m.box('bond', q, (1.02, thick, h), y, r.uniform(.78, .98), .97, 'b')
-        if h > .5: m.box('ashlar', [*c, z+h], (1.14, thick+.14, .13), y, r.uniform(.7, .95), .86, 'b')
-
-
-def stretch(m, a, u, n, s0, s1, H, holes, r, ends=(1, 1), low=0., patches=()):
-    """One length of curtain wall: its outer face leans in, its walk lies behind a battlement."""
-    y = math.atan2(u[1], u[0]); L = s1-s0; h = Z+H-FOOT; o = LEAN*h; A, B = a+u*s0, a+u*s1; f = Face([*A, FOOT], [*B, FOOT], [*(A-n*o), Z+H], [*(B-n*o), Z+H]); tint = weather(Z, Z+H); hs = [q-[s0, 0] for q in holes if s0 < q[:, 0].mean() < s1]; pt = [patch(f, s-s0, y_, w, t, r) for s, y_, w, t in patches if s0 < s < s1]
-    skin(m, f, hs+pt, tint); [fill(m, f, q, tint) for q in pt]; w = Z+H-1.1
-    g = Face([*(B-n*T), Z-.4], [*(A-n*T), Z-.4], [*(B-n*T), w], [*(A-n*T), w]); back = [np.column_stack((L-q[::-1, 0], q[::-1, 1]+FOOT-Z+.4)) for q in hs]; back = [np.roll(q, -(int(np.argmin(q[:, 1]+q[:, 0]*1e-3))), 0) for q in back]; panel(m, g, 'bond', back, tint=lambda P: np.full((len(P), 3), .86))
-    P = lambda s, d, z: [*(a+u*s-n*d), z]
-    for p, q in zip(cuts(L, 4)+s0, (cuts(L, 4)+s0)[1:]):
-        m.quad('ashlar', P(p, .92, w), P(q, .92, w), P(q, T, w), P(p, T, w), None, .82); m.quad('bond', P(q, .92, w), P(p, .92, w), P(p, .92, Z+H), P(q, .92, Z+H), None, .75); m.quad('ashlar', P(p, o, Z+H), P(q, o, Z+H), P(q, .92, Z+H), P(p, .92, Z+H), None, .85)
-    e = [f.at(x, h-.98+k*.17, d) for x in (0, L) for k, d in ((0, .0), (0, .11), (1, .11), (1, .0))]; m.quad('ashlar', e[1], e[5], e[6], e[2], None, .9); m.quad('ashlar', e[0], e[4], e[5], e[1], None, .5); m.quad('ashlar', e[2], e[6], e[7], e[3], None, .9)
-    for x, on, sg in ((s0, ends[0], -1), (s1, ends[1], 1)):          # where it stands higher than its neighbour
-        if on: q = [P(x, o*.6, Z+low-.6), P(x, T, Z+low-.6), P(x, T, w), P(x, .92, w), P(x, .92, Z+H), P(x, o, Z+H)]; m.poly('bond', q if sg > 0 else q[::-1], None, .85)
-    merlons(m, a, u, n, s0, s1, Z+H, r, y); gaps = sorted([(q[:, 0].min()+s0, q[:, 0].max()+s0, q[:, 1].max()+FOOT) for q in hs]); c = [s0]+[v for p, q, _ in gaps for v in (p, q)]+[s1]
-    for p, q in zip(c[::2], c[1::2]): m.solid([*(a+u*(p+q)/2-n*T/2), Z+H/2-1], (q-p, T, H+1), y)
-    for p, q, t in gaps: m.solid([*(a+u*(p+q)/2-n*T/2), (t+Z+H)/2], (q-p, T, Z+H-t), y)
-    return f
+        if h > .5: m.box('ashlar', [*c, z+h-.01], (1.14, thick+.14, .14), y, r.uniform(.7, .95), .86)
 
 
 def buttress(m, a, u, n, s, H, y, r):
@@ -113,11 +96,11 @@ def storey(m, q, z0, z1, r, arches=3, lit=(1,), w=.85, t=1.45):
     for k in range(4):
         a, b = q[k], q[(k+1) % 4]; f = Face([*a, z0], [*b, z0], [*a, z1], [*b, z1]); hs = []; tint = weather(z0-9, z1)
         for i in range(arches):
-            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 3); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'dark'], uv)); band(m, f, o, .16, .045, 'ashlar', (0, .08))
+            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'dark'], uv)); band(m, f, o, .16, .045, 'ashlar', (0, .08))
         panel(m, f, 'bond', hs, tint=tint); quoins(m, f, (0, 1), 0, f.H, r)
         for h, e in ((-.02, .16), (.52, .07)): v = [f.at(x, h+c, d) for x, c, d in ((-e, 0, e), (f.L+e, 0, e), (f.L+e, .15, e), (-e, .15, e))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, h+.15), f.at(0, h+.15), None, .95); m.quad('ashlar', f.at(0, h), f.at(f.L, h), v[1], v[0], None, .45)
         n = f.out[:2]; y = f.yaw(); K = max(4, round(f.L/.95))
-        for i in range(K): c = f.at(f.L*(i+.5)/K, 0)[:2]; m.box('ashlar', [*(c-n*.02), z0-.46], (.26, .42, .46), y, .82, 1., 't'); 
+        for i in range(K): c = f.at(f.L*(i+.5)/K, 0)[:2]; m.box('ashlar', [*(c-n*.02), z0-.46], (.26, .42, .46), y, .82, 1., 'tn'); 
     m.poly('ashlar', np.column_stack((q[::-1], np.full(4, z0))), None, .4)
 
 
@@ -135,7 +118,7 @@ def shaft(m, c, h, top, taper, r, slits=(), foot=FOOT, mat='bond', lit=()):
 
 def cap(m, q, z, over, pitch, mat='tile', col=1.):
     if mat == 'thatch': return thatched(m, q, z, lambda d: d*pitch, over, col=col, seed=int(abs(q[0][0]*7)) % 99)
-    sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.0 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='wood' if mat == 'tile' else 'thatch', col=col)
+    sec = lambda d: d*pitch; top, R = roof(m, q, z, sec, mat, over, (), (0., 9.), 0., tails=1.7 if mat == 'tile' else 0., thick=.16 if mat == 'tile' else .34, soffit='wood' if mat == 'tile' else 'thatch', col=col)
     if mat == 'tile':
         for a, b in ridges(q, (), over, sec, z):
             if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
@@ -151,17 +134,17 @@ def revet(m, P, z0, top, thick=1.5, cop=True):
         for s, e in zip(K, K[1:]):
             A, B = a+(b-a)*s, a+(b-a)*e; za, zb = ta+(tb-ta)*s, ta+(tb-ta)*e; q = np.array([[*(A+n*.14), z0-2.4], [*(B+n*.14), z0-2.4], [*B, zb], [*A, za]]); tn = weather(z0, None); mid = [(q[0]*(1-k)+q[3]*k, q[1]*(1-k)+q[2]*k) for k in ((2.4+k)/(max(za, zb)-z0+2.4) for k in (.9, 2.))]; R = [(q[0], q[1]), *[v for v in mid if v[0][2] < za-.3 and v[1][2] < zb-.3], (q[3], q[2])]
             for (c0, c1), (d0, d1) in zip(R, R[1:]): v = np.array([c0, c1, d1, d0]); s0 = L*s; m.quad('bond', *v, [((s0 if j in (0, 3) else L*e)/4, x[2]/4) for j, x in enumerate(v)], tn(v))
-            m.quad('ashlar', [*(A+n*.1), za+.16], [*(B+n*.1), zb+.16], [*(B-n*thick), zb+.16], [*(A-n*thick), za+.16], None, .9); m.quad('ashlar', [*(A+n*.1), za-.02], [*(B+n*.1), zb-.02], [*(B+n*.1), zb+.16], [*(A+n*.1), za+.16], None, .95); m.quad('bond', [*(B-n*thick), min(za, zb)-1.], [*(A-n*thick), min(za, zb)-1.], [*(A-n*thick), za+.16], [*(B-n*thick), zb+.16], None, .6)
-        for q, t, g in ((a, ta, -1), (b, tb, 1)): v = [[*(q+n*.14), z0-2.4], [*(q-n*thick), z0-2.4], [*(q-n*thick), t+.16], [*(q+n*.1), t+.16]]; m.quad('bond', *(v if g > 0 else v[::-1]), None, .75)
+            m.quad('ashlar', [*(A+n*.1), za+.16], [*(B+n*.1), zb+.16], [*(B-n*thick), zb+.16], [*(A-n*thick), za+.16], None, .9); m.quad('ashlar', [*(A+n*.1), za-.02], [*(B+n*.1), zb-.02], [*(B+n*.1), zb+.16], [*(A+n*.1), za+.16], None, .95); m.quad('ashlar', [*(A-n*.02), za-.02], [*(B-n*.02), zb-.02], [*(B+n*.1), zb-.02], [*(A+n*.1), za-.02], None, .5); m.quad('bond', [*(B-n*thick), min(za, zb)-1.], [*(A-n*thick), min(za, zb)-1.], [*(A-n*thick), za+.16], [*(B-n*thick), zb+.16], None, .6)
+        for q, t, g in ((a, ta, -1), (b, tb, 1)): v = [[*(q+n*.14), z0-2.4], [*(q-n*thick), z0-2.4], [*(q-n*thick), t+.16], [*q, t+.16]]; m.quad('bond', *(v if g > 0 else v[::-1]), None, .75); v = [[*q, t-.02], [*(q+n*.1), t-.02], [*(q+n*.1), t+.16], [*q, t+.16]]; m.quad('ashlar', *(v[::-1] if g > 0 else v), None, .85)
         m.hull([(*(q+n*d), z) for q, t in ((a, ta), (b, tb)) for d in (.1, -thick) for z in (z0-1, t+.16)])
 
 
 def steps(m, c, yaw, w, z1, z0, run, r):
-    """A flight worn in its middle, stones of three to a tread. Returns its length."""
-    n = max(1, round((z1-z0)/.205)); h = (z1-z0)/n; u = np.array([math.cos(yaw), math.sin(yaw)]); v = np.array([-u[1], u[0]]); c = np.array(c, float); P = lambda s, t, z: np.array([*(c+u*s+v*t), z]); T_ = [-w/2, -w/5, w/5, w/2]
+    """A flight worn in its middle, two stones to a tread. Returns its length."""
+    n = max(1, round((z1-z0)/.205)); h = (z1-z0)/n; u = np.array([math.cos(yaw), math.sin(yaw)]); v = np.array([-u[1], u[0]]); c = np.array(c, float); P = lambda s, t, z: np.array([*(c+u*s+v*t), z]); T_ = [-w/2, r.uniform(-.12, .12)*w, w/2]
     for i in range(n):
-        z = z1-h*(i+1); k = r.uniform(.8, 1.02, 3)
-        for j in range(3):
+        z = z1-h*(i+1); k = r.uniform(.8, 1.02, 2); T_[1] = r.uniform(-.14, .14)*w
+        for j in range(2):
             a, b = T_[j], T_[j+1]; dip = [.0 if abs(t) > w/3 else .025 for t in (a, b)]; U = [(a/3+i*.37, 0), (b/3+i*.37, 0), (b/3+i*.37, run/3), (a/3+i*.37, run/3)]
             m.quad('ashlar', P(i*run+.03, a, z), P(i*run+.03, b, z), P(i*run, b, z+h-dip[1]), P(i*run, a, z+h-dip[0]), None, .58*k[j]); m.quad('ashlar', P(i*run, a, z-dip[0]), P((i+1)*run+.03, a, z-dip[0]), P((i+1)*run+.03, b, z-dip[1]), P(i*run, b, z-dip[1]), U, k[j]*np.array([1., .98, .90]))
     m.hull([P(s, g*w/2, q) for g in (-1, 1) for s, q in ((0, z1), (0, z1-1.2), (n*run, z0), (n*run, z0-1.2))]); return n*run

@@ -5,7 +5,7 @@ import shapely as sh
 from shapely.geometry import Polygon, box
 from kit import *
 from masons import *
-from carpentry import BOARDS
+from carpentry import BOARDS, twoface
 from lite import craft, collide, hoist, ironwork
 from lite.mesh import Mesh, Face
 
@@ -58,7 +58,7 @@ def brazier(tall=.62):
     """The keepers' fire bowl: a Legion corner stone set on end, an iron bowl on three legs hooked over it."""
     m = Mesh(); m.box('ashlar', (0, 0, -.25), (.78, .78, .40), .06, .8, .85, 'b'); m.box('ashlar', (0, 0, .15), (.56, .56, tall-.15), -.05, .95, .95, 'b'); z = tall
     for a in range(3): t = a*math.tau/3+.4; c, s = math.cos(t), math.sin(t); m.beam('metal', (c*.24, s*.24, z-.03), (c*.34, s*.34, z+.36), .045, .045, .7)
-    m.lathe('metal', (0, 0, z+.02), [(.10, 0), (.27, .10), (.40, .28), (.43, .40), (.39, .40), (.30, .24), (.0, .20)], 12, .75); m.solid((0, 0, .5), (.8, .8, 1.3)); return m
+    m.lathe('metal', (0, 0, z+.02), [(.10, 0), (.27, .10), (.40, .28), (.43, .40), (.36, .36), (.0, .20)], 9, .75); m.solid((0, 0, .5), (.8, .8, 1.3)); return m
 
 
 FIRE = .92          # the coals over the bowl's foot, at the tall of .62
@@ -69,7 +69,7 @@ def pennant(m, top, w, L, along, seed=0, col=1.):
     r = np.random.default_rng(seed); top = np.array(top, float); u = np.array([*along, 0.])[:3]; n = np.array([u[1], -u[0], 0]); T = np.linspace(0, 1, 5); c0 = r.uniform(0, 5); va, vb = REED.v('mat', .03), REED.v('mat', .97)
     P = lambda s, t: top+u*s*w*(.5 if t < .75 else .5*(1-(t-.75)/.25*.85))+n*(.03+.10*math.sin(3.4*t+c0)*t)+[0, 0, -L*t]; C_ = lambda t: np.array([.62, .84, .60])*(1.05-.25*t)*col if t < .7 else np.array([1.15, 1.10, 1.0])*col
     for a, b in zip(T, T[1:]):
-        q = [P(-1, b), P(1, b), P(1, a), P(-1, a)]; k = w/2/.44*(vb-va)*(.5 if w < .44 else .5*.44/w*w/.44); vm = (va+vb)/2; half = min(w, .44)/.88*(vb-va); uv = [(b*L/2, vm-half), (b*L/2, vm+half), (a*L/2, vm+half), (a*L/2, vm-half)]; cc = [C_(b), C_(b), C_(a), C_(a)]; m.quad('reed', *q, uv, cc); m.quad('reed', *q[::-1], uv[::-1], [.8*v for v in cc[::-1]])
+        q = [P(-1, b), P(1, b), P(1, a), P(-1, a)]; k = w/2/.44*(vb-va)*(.5 if w < .44 else .5*.44/w*w/.44); vm = (va+vb)/2; half = min(w, .44)/.88*(vb-va); uv = [(b*L/2, vm-half), (b*L/2, vm+half), (a*L/2, vm+half), (a*L/2, vm-half)]; cc = [C_(b), C_(b), C_(a), C_(a)]; twoface(m, q, uv, cc, .8)
     trunk(m, top-u*(w/2+.12), top+u*(w/2+.12), .03, .03, .9, 5); trunk(m, P(0, 1.)+[0, 0, .12], P(0, 1.)-[0, 0, .16], .022, .008, 2.4, 4, cap=False)
 
 

@@ -18,12 +18,17 @@ BOARDS = ('board0', 'board1', 'board2', 'board3')
 def _rng(*p): return np.random.default_rng([int(abs(v)*53) % 65521 for v in np.ravel(p)])
 
 
+def twoface(m, q, uv, col=1., back=.75, N=None):
+    """A sheet seen from both sides. Both faces part along the same diagonal, so that each lies exactly behind the other."""
+    c = np.broadcast_to(np.array([np.broadcast_to(v, 3) for v in col]) if np.ndim(col) or isinstance(col, list) else float(col), (4, 3)); i = [2, 1, 0, 3]; m.quad('reed', *q, uv, c, None if N is None else [N]*4); m.quad('reed', *[q[k] for k in i], [uv[k] for k in i], c[i]*back, None if N is None else [-np.asarray(N)]*4)
+
+
 def beam(m, a, b, w, h=None, col=1., ends=True, taper=1., arris=0, row=None):
     """A squared timber with its grain along it and its rings at the ends."""
     r = _rng(a, b); craft.member(m, a, b, w, h or w, SPAR, row or ('beam0', 'beam1')[int(r.integers(2))], arris=arris, col=col*r.uniform(.9, 1.06), seed=int(r.integers(999)), taper=taper, ends=(ends, ends))
 
 
-def trunk(m, a, b, r0, r1=None, col=1., n=6, cap=True, bend=0., steps=1, tide=None):
+def trunk(m, a, b, r0, r1=None, col=1., n=5, cap=True, bend=0., steps=1, tide=None):
     """A river pole from a to b: grain along it, a strip of the sheet to each side, thinner at its head, cut ends with rings. tide: height the water stands at; it is dark and green below."""
     a, b = np.asarray(a, float), np.asarray(b, float); g = _rng(a, b); r1 = r0*.86 if r1 is None else r1; f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); ts = {0., 1.}
     if steps > 1: ts |= set(np.linspace(0, 1, steps+1))
@@ -42,12 +47,11 @@ def trunk(m, a, b, r0, r1=None, col=1., n=6, cap=True, bend=0., steps=1, tide=No
 
 
 def bind(m, at, axis, w, n=4, r=.018, h=None, up=(0, 0, 1), close=False):
-    """Turns of cord round a joint. close: each turn modelled, for one at the eye; else a sleeve of the drawn cord, swelling at its middle, 24 triangles."""
+    """Turns of cord round a joint. close: each turn modelled, for one at the eye; else a sleeve of the drawn cord, 10 triangles."""
     if close: craft.turns(m, at, axis, w, h or w, n, r, ROPE, up=up); return
-    at = np.asarray(at, float); f, x, y = craft.frame(at, at+np.asarray(axis, float), up); L = max(.06, 2.1*r*n); va, vb = REED.v('rope', .04), REED.v('rope', .96); k = 6; A = np.linspace(0, math.tau, k+1)+math.pi/6; R = np.array([.52, .60, .52]); a, b = w*1.0, (h or w)*1.0
+    at = np.asarray(at, float); f, x, y = craft.frame(at, at+np.asarray(axis, float), up); L = max(.06, 2.1*r*n); va, vb = REED.v('rope', .04), REED.v('rope', .96); k = 5; A = np.linspace(0, math.tau, k+1)+math.pi/5; a, b = w*.60, (h or w)*.60
     for i in range(k):
-        N0, N1 = (x*math.cos(t)+y*math.sin(t) for t in (A[i], A[i+1])); Q = [[at+f*L*(t-.5)+x*math.cos(q)*a*c+y*math.sin(q)*b*c for q in (A[i], A[i+1])] for t, c in zip((0, .5, 1), R)]; u = i*w*.5
-        for z in (0, 1): craft._quad(m, 'reed', [Q[z][0], Q[z][1], Q[z+1][1], Q[z+1][0]], [(u, va), (u+w*.5, va), (u+w*.5, vb), (u, vb)], .92 if z else .72, [N0, N1, N1, N0])
+        N0, N1 = (x*math.cos(t)+y*math.sin(t) for t in (A[i], A[i+1])); P = [at+f*L*t+x*math.cos(q)*a+y*math.sin(q)*b for t, q in ((-.5, A[i]), (-.5, A[i+1]), (.5, A[i+1]), (.5, A[i]))]; u = i*w*.5; craft._quad(m, 'reed', P, [(u, va), (u+w*.5, va), (u+w*.5, vb), (u, vb)], .84, [N0, N1, N1, N0])
 
 
 def boards(m, P, u, v, L, W, z, w=.24, thick=.06, col=.9, seed=0, gap=.014, over=.07, under=True, pegs=True, u3=None):
@@ -69,7 +73,7 @@ def canes(m, a, b, z0, h0, h1=None, col=1., seed=0, both=True, ragged=.10, lean=
     for i in range(N):
         s, e = L*i/N, L*(i+1)/N; ts, te = H(s)+K[i], H(e)+K[i]+g.uniform(-.04, .04); f = g.uniform(0, 1); c = col*g.uniform(.84, 1.12); d = np.full(3, c*.62), np.full(3, c)
         uv = [(f, va), (f, vb), (f+te/2, vb), (f+ts/2, va)]; m.quad('reed', P(s, -.02), P(e, -.02), P(e, te), P(s, ts), uv, [d[0], d[0], d[1], d[1]], [n3]*4)
-        if both: m.quad('reed', P(e, -.02), P(s, -.02), P(s, ts), P(e, te), [uv[1], uv[0], uv[3], uv[2]], .74*c, [-n3]*4)
+        if both: m.quad('reed', P(e, te), P(e, -.02), P(s, -.02), P(s, ts), [uv[2], uv[1], uv[0], uv[3]], .74*c, [-n3]*4)
     for t in ties:
         for d in (.028, -.028) if both else (.028,): craft.rope(m, [P(-.02, H(0)*t, d), P(L/2, H(L/2)*t-.015, d*1.2), P(L+.02, H(L)*t, d)], .020, REED, 'bark', sides=3, col=.8, tail=False)
 
@@ -80,11 +84,11 @@ def matting(m, a, b, z0, h, col=1., both=True, lean=0., seed=0):
     P = lambda s, t: np.array([*(a+u*s+o*lean*t), z0[0]+(z0[1]-z0[0])*s/L+h*t])
     for i in range(k):
         f = g.uniform(0, 1); c = col*g.uniform(.88, 1.08); q = [P(0, i/k), P(L, i/k), P(L, (i+1)/k), P(0, (i+1)/k)]; uv = [(f, va), (f+L/2, va), (f+L/2, vb), (f, vb)]; m.quad('reed', *q, uv, c)
-        if both: m.quad('reed', *q[::-1], uv[::-1], .7*c)
+        if both: m.quad('reed', *[q[k] for k in (2, 1, 0, 3)], [uv[k] for k in (2, 1, 0, 3)], .7*c)
 
 
-def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.15, col=1., seed=0, lining=True, ridge=True, hips=True, gable_over=.45):
-    """A reed roof in courses. Each sheaf runs from its ragged lip up under the course above; the lip has its own cut face. sec(d): height at d in from the eave. Returns the ridge's height."""
+def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.15, col=1., seed=0, lining=True, ridge=True, hips=True, gable_over=.45, fine=False):
+    """A reed roof in courses. Each sheaf runs from its ragged lip up under the course above; the lip has its own cut face. sec(d): height at d in from the eave. fine: each sheaf rounded, for a roof at the eye. Returns the ridge's height."""
     g = np.random.default_rng(seed+5); p = np.asarray(poly, float); n = len(p); o = inset(p, [-(gable_over if i in gables else over) for i in range(n)]); R = reach(o, gables); run = np.linspace(0, R, 60); arc = np.r_[0, np.cumsum(np.hypot(np.diff(run), np.diff([sec(x) for x in run])))]; K = max(2, round(arc[-1]/course)); D = np.interp(np.linspace(0, arc[-1], K+1), arc, run); va, vb = REED.v('thatch', .02), REED.v('thatch', .98); up = lambda d: z+sec(min(max(d, 0), R))
     for i, q, d in planes(o, gables, (0., 1e3)):
         a, b = o[i], o[(i+1) % n]; e = (b-a)/np.hypot(*(b-a)); w = np.array([-e[1], e[0]]); S, dd = (q-a)@e, (q-a)@w
@@ -102,9 +106,12 @@ def thatched(m, poly, z, sec, over=.6, gables=(), course=.78, sheaf=.55, thick=.
             for j in range(N):
                 A, B = low(cut[j], drop[j]), low(cut[j+1], drop[j+1]+g.uniform(-.03, .03)); C, E = high(cut[j+1]), high(cut[j]); lift = nn*th; f = g.uniform(0, 1); t = col*g.uniform(.84, 1.10); La = np.linalg.norm(E-A)/2+.05; m1 = (A+B)/2+nn*(th+.035)-np.array([*w, 0.])*g.uniform(.0, .06); rn = [np.array([*(e*s*.35), 0.]) for s in (-1, 0, 1)]; hi = (C+E)/2+nn*.03; vm = (va+vb)/2
                 k0, k1 = np.full(3, t), np.full(3, t*.60 if c < K-1 else t*.9)          # dark where the course above shades it
-                for P, V, X in (([A+lift, m1, hi, E], (va, vm), (0, 1)), ([m1, B+lift, C, hi], (vm, vb), (1, 2))): N4 = [craft.unit(nn+rn[X[0]]), craft.unit(nn+rn[X[1]]), craft.unit(nn+rn[X[1]]), craft.unit(nn+rn[X[0]])]; craft._quad(m, 'reed', P, [(f, V[0]), (f, V[1]), (f+La, V[1]), (f+La, V[0])], [k0, k0, k1, k1], N4)
+                N4 = [craft.unit(nn+rn[0]), craft.unit(nn+rn[2]), craft.unit(nn+rn[2]), craft.unit(nn+rn[0])]
+                if not fine: craft._quad(m, 'reed', [A+lift, B+lift, C, E], [(f, va), (f, vb), (f+La, vb), (f+La, va)], [k0, k0, k1, k1], N4)
+                for P, V, X in () if not fine else (([A+lift, m1, hi, E], (va, vm), (0, 1)), ([m1, B+lift, C, hi], (vm, vb), (1, 2))): N4 = [craft.unit(nn+rn[X[0]]), craft.unit(nn+rn[X[1]]), craft.unit(nn+rn[X[1]]), craft.unit(nn+rn[X[0]])]; craft._quad(m, 'reed', P, [(f, V[0]), (f, V[1]), (f+La, V[1]), (f+La, V[0])], [k0, k0, k1, k1], N4)
                 lo = -nn*(.03 if c else .02); for_lip = [A+lo, B+lo, B+lift, m1, A+lift]; x = np.array([*(-w), -.25]); x /= np.linalg.norm(x)          # the cut ends
-                for P, uv in (([for_lip[0], (A+B)/2+lo, m1, for_lip[4]], (va, vm)), ([(A+B)/2+lo, for_lip[1], for_lip[2], m1], (vm, vb))): craft._quad(m, 'reed', P, [(f, uv[0]), (f, uv[1]), (f+.05, uv[1]), (f+.05, uv[0])], [np.full(3, t*.45)]*2+[np.full(3, t*.86)]*2, [x]*4)
+                if not fine: craft._quad(m, 'reed', [A+lo, B+lo, B+lift, A+lift], [(f, va), (f, vb), (f+.05, vb), (f+.05, va)], [np.full(3, t*.45)]*2+[np.full(3, t*.86)]*2, [x]*4)
+                for P, uv in () if not fine else (([for_lip[0], (A+B)/2+lo, m1, for_lip[4]], (va, vm)), ([(A+B)/2+lo, for_lip[1], for_lip[2], m1], (vm, vb))): craft._quad(m, 'reed', P, [(f, uv[0]), (f, uv[1]), (f+.05, uv[1]), (f+.05, uv[0])], [np.full(3, t*.45)]*2+[np.full(3, t*.86)]*2, [x]*4)
                 if c == 0 and (r0-l0)/N > .3:          # loose ends hang from the eave
                     for _ in range(1): s = g.uniform(.1, .9); q0 = A+(B-A)*s+lift*g.uniform(.1, .6); wd = g.uniform(.05, .12); dn = np.array([*(-w*g.uniform(.05, .16)), -g.uniform(.12, .26)]); e3 = np.array([*e, 0.]); T = [q0-e3*wd, q0+e3*wd, q0+dn+e3*g.uniform(-.05, .05)]; uv = [(0, va), (0, va+(vb-va)*.3), (.12, va+(vb-va)*.15)]; m.tris('reed', T, uv, t*.8); m.tris('reed', T[::-1], uv[::-1], t*.45)
         if lining:

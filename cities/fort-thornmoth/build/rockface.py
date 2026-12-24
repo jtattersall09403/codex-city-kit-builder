@@ -32,7 +32,7 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
     V = np.stack([Q[None, :, 0]+N[None, :, 0]*d, Q[None, :, 1]+N[None, :, 1]*d, hgt-np.where(H > .985, .12, 0)], -1); a, b = H.shape; i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
     v0 = V.reshape(-1, 3); n = np.cross(v0[T_[:, 1]]-v0[T_[:, 0]], v0[T_[:, 2]]-v0[T_[:, 0]]); want = np.repeat(np.repeat(N[None, :-1], a-1, 0).reshape(-1, 2), 2, 0)
     if (n[:, :2]*want).sum() < 0: T_ = T_[:, ::-1]
-    v, f = fs.simplify(v0.astype('f4'), T_.astype('i4'), target_count=int(tris), agg=4); v = v.astype(float); skin(m, v, f, seed, moss, top)
+    v, f = fs.simplify(v0.astype('f4'), T_.astype('i4'), target_count=int(tris), agg=8); v = v.astype(float); skin(m, v, f, seed, moss, top)
     if solid:
         for x in np.arange(0, L-.1, 4.):
             J = [int(np.argmin(np.abs(S-y))) for y in (x, min(x+4., L))]; pts = []

@@ -9,7 +9,7 @@ from kit import *
 STANDS = dict(
     Jungle=dict(eye=(-296, -44, 8.6), aim=(-262, -33, 13.6), lens=26), West=dict(eye=(-277.5, -36.2, 11.4), aim=(-264, -34.6, 13.6), lens=20), Court=dict(eye=(-259.5, -43.5, 12.0), aim=(-236, -28, 13.2), lens=19),
     Toll=dict(eye=(-204.5, -47.5, 10.4), aim=(-223, -33, 13.2), lens=24), Rim=dict(eye=(-160, -42, 14.5), aim=(-232, -32, 11.5), lens=34), Boat=dict(eye=(-139, -8, 1.8), aim=(-214, -25, 9.5), lens=30),
-    Quay=dict(eye=(-195.6, -13.2, 3.1), aim=(-212, -23.5, 9.2), lens=19), Walk=dict(eye=(-256.5, -53.8, 17.2), aim=(-226, -46, 16.2), lens=20))
+    Quay=dict(eye=(-195.6, -13.2, 3.1), aim=(-212, -23.5, 9.2), lens=19), Walk=dict(eye=(-238.5, -53.78, 17.1), aim=(-262, -53.2, 17.0), lens=20))
 
 
 def show(q, views, out, maps, size=(1400, 860), spp=16, tag='', back=None, bare=False, sun=(36, 146), grey=False):

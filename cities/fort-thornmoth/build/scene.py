@@ -3,23 +3,19 @@ import math, pickle, sys, time
 import numpy as np
 import shapely as sh
 from kit import *
-import hill, moth, plan, shell
-from lite.mesh import Mesh
-from lite import shade, collide
-
-
-def lots(): return [l for k in plan.FORT for l in plan.buildings()[k]['lots']]
+import hill
+from lite import shade
 
 
 def assemble(shaded=True):
-    p = Place(); t = time.time(); import props, harbour, uses
-    for l in lots(): m, h = shell.shell(l); p.world('House_'+l['id'].replace('.', '_'), m, l['id'])
-    import river, bluff, fittings
-    o, h = moth.build()
-    for k, m in o.items(): p.world(k, m, 'fort')
-    p.world('Outworks', moth.outworks(hill.height).add(moth.path(hill.height)), 'fort'); p.piece('Brazier', fittings.brazier()); p.world('TollBar', Mesh().add(uses.tollbar(), (-219., -36., float(hill.height(-219., -36.))+.05), math.pi/4), 'toll')
-    K = props.kit(); [p.piece(k, K[k]) for k in ('Skiff', 'LampPost', 'FireBowl', 'GateLeaves', 'DoorPlank')]
-    for q in h: p.put(q['piece'], q['at'], q['yaw'], 1., 'fort')
+    p = Place(); t = time.time(); import props, rampart, crown, gates, court, ranges, river, bluff, fittings
+    for f in (rampart, crown, gates, court): [p.world(k, m, 'fort') for k, m in f.build().items()]
+    o, doors = ranges.build(); [p.world(k, m, k[6:].replace('_', '.') if k.startswith('House_') else 'fort') for k, m in o.items()]
+    p.piece('Door', gates.door()); p.piece('Brazier', fittings.brazier()); K = props.kit(); [p.piece(k, K[k]) for k in ('Skiff', 'LampPost', 'WallLampBox')]
+    for at, yaw, lot, slot in doors:
+        n = np.array([math.sin(yaw), -math.cos(yaw), 0]); u = np.array([math.cos(yaw), math.sin(yaw), 0]); p.put('Door', at, yaw, 1., f'{lot}|{slot}'); lot not in ('MothBarracks.1', 'MothArms.0', 'MothBond.1') and p.put('WallLampBox', at+n*.17+u*1.12+[0, 0, 2.35], yaw, 1., lot)
+    at, yaw = gates.DOOR[0]; p.put('Door', at, yaw, (.82, 1., .91), 'MothCaptain|MothCaptain.gate.door')
+    for i in (1, 3): a, u, n, y = SIDES[i]; [p.put('Brazier', (*(a+u*(20+g*4.0)+n*3.3), Z-.02), 0., 1., 'fort') for g in (-1, 1)]
     o, h = river.build(hill.height); [p.world(k, m, 'river') for k, m in o.items()]; [p.put(*q, 'river') for q in h]
     clear = sh.union_all([bluff.QUAYS.buffer(1.2), sh.box(-219, -25.5, -205.8, -13), sh.LineString(bluff.ROAD).buffer(3.4), sh.LineString(bluff.TOLL).buffer(3.4), sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.box(-196, -31.5, -187, -26.5), sh.box(-194, -24, -177, -20)]); bluff.place(p, hill.height, clear)
     if shaded: print('shaded', shade.place(p.pieces, p.refs, [hill.landmesh().merged()['land'][0]], skip=('leaf', 'openings', 'land'), store=WORK/'shade.pkl'))
