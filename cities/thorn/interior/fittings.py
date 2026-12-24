@@ -205,10 +205,20 @@ def rails(style, w, h=2.1):
     m.boxes.append([0, .22, h/2, w, .14, h, 0.]); return m
 
 
-def niche(style, w=.95, h=2.2):
+def niche(style, w=.95, h=2.2, sun=False):
     """A household shrine: a framed recess with a shelf for the ancestors' things."""
     m = Mesh(); d = .30; a = 'pointed' if style in ('dres', 'civic', 'velothi') else 'round' if style == 'imperial' else 'rect'; mat = body(style); s = tone(style); f = front(-w/2, w/2, d, 0, h); o = outline(a, w/2, .92, w-.38, h-1.1, 4)
-    zone(m, f, 0, h, mat, [o], 0., None, lambda s_, y: np.interp(y, [0, .5], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); B(m, mat, -w/2, w/2, 0, d, 0, h, .85*s, 'nsb'); reveal(m, f, o, d-.04, 'trim' if False else mat, 0., 0., 'fill', dict(velothi='dome', dres='ochre').get(style, mat), None, .8, .55, True, .7)
+    zone(m, f, 0, h, mat, [o], 0., None, lambda s_, y: np.interp(y, [0, .5], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); B(m, mat, -w/2, w/2, 0, d, 0, h, .85*s, 'nsb'); reveal(m, f, o, d-.04, 'trim' if False else mat, 0., 0., 'fill', 'dome' if sun else dict(velothi='dome', dres='ochre').get(style, mat), (lambda uv: uv*[1, .9]+[0, .03]) if sun else None, .8, .55, True, .7)
+    if sun:          # one of the Nine: a gilt sun with nine rays, raised on the painted recess
+        z0 = 1.98; v0, v1 = T('gilt'); vm = (v0+v1)/2; P = lambda q, a, y: np.array([q*math.sin(a), y, z0+q*math.cos(a)]); s9 = math.tau/18
+        for i in range(9):
+            for j, (R, g) in enumerate(((.40, .085), (.27, .06))):          # long rays, and short ones between them
+                a = math.tau*i/9+j*s9; tip, l, k, rt = P(R, a, .052), P(.13, a-g*2.6, .05), P(.13, a, .078), P(.13, a+g*2.6, .05); m.tris('trim', [l, tip, k], [(0, v0), (R/4, vm), (0, vm)], 1.2); m.tris('trim', [k, tip, rt], [(0, vm), (R/4, vm), (0, v1)], 1.0)
+        for i in range(18):          # the face: a low boss with a rim
+            a, b = i*s9, (i+1)*s9
+            for q0, y0, q1, y1, c in ((.155, .05, .145, .085, .9), (.145, .085, .12, .085, 1.25), (.12, .085, .0, .11, 1.1)):
+                A = [P(q0, a, y0), P(q1, a, y1), P(q1, b, y1), P(q0, b, y0)]; uv = [(q0*a/4, v0), (q0*a/4, vm), (q0*b/4, vm), (q0*b/4, v0)]
+                m.tris('trim', [A[3], A[1], A[0]], [uv[3], uv[1], uv[0]], c); q1 and m.tris('trim', [A[3], A[2], A[1]], [uv[3], uv[2], uv[1]], c)
     band(m, f, o, .10, .035, 'trim', T(dict(dres='gilt', velothi='bluetile', civic='gilt', tile='teal').get(style, 'voussoir')), False); B(m, 'trim', -w/2-.05, w/2+.05, 0, d+.12, .80, .90, 1., 's', 'nosing'); B(m, 'trim', -w/2-.015, w/2+.015, 0, d+.02, .42, .66, 1., 'sbt', dict(dres='fret', velothi='mould', civic='wine', tile='teal').get(style, 'carved')); m.boxes.append([0, .15, h/2, w, .3, h, 0.]); return m
 
 
@@ -335,7 +345,7 @@ def piece(c, r, kind, w=None):
     st = r.style if r.style in shells.STYLE else 'dres'; H = round((r.h+(.0 if not (r.roof and r.roof != 'flat') else 1.6))*10)/10
     if kind == 'hearth': H = r.info['dome']['spring'] if r.info.get('dome') else H; name = f'Hearth_{st}_{round(H*10)}'; make = lambda: hearth(st, H)
     elif kind == 'stove': name = f'Stove_{st}_{round(H*10)}'; make = lambda: stove(st, H)
-    elif kind == 'niche9': name = 'Shrine_nine'; make = lambda: niche('imperial', 1.5, 3.0)
+    elif kind == 'niche9': name = 'Shrine_nine'; make = lambda: niche('imperial', 1.5, 3.0, True)
     elif kind == 'tiers': name = 'Bunk2'; make = lambda: bunk('timber', 2.06, 2)
     elif kind == 'dais': name = f'Dais_{st}_{round(w*100)}'; make = lambda: dais(st, w, 2.2)
     elif kind in signs.SIGNS: w = w or signs.SIGNS[kind][1]; name = f'Own_{kind}_{st if kind in ("ledge", "backrest") else "any"}_{round(w*100)}'; make = lambda: signs.SIGNS[kind][0](st, w)
@@ -440,6 +450,19 @@ def middle(c, r, F, q):
         if name: c.put(name, at, yaw)
         mark(c, r, q, np.array(p), yaw, (w, d), name, None, foot, room_); return True
     return False
+
+
+def rows(c, r, F, q):
+    """Benches in pairs with an aisle between, one behind another, all looking at the first shrine of the room."""
+    w, d = q['rows']; S = next((z for z in c.reserves if z['role'] == 'shrine' and z['room'] == r.id), None)
+    if S is None: return False
+    t = S['position'][3]; o = np.array([-math.sin(t), math.cos(t)]); a = np.array([o[1], -o[0]]); p0 = np.array(S['position'][:2])+c.origin[:2]; solid = sh.union_all([*F.block, *[k.buffer(-.5) for k in F.keep]]); n = 0          # a kneeler's elbow room may be shared
+    for k in range(q['most']):
+        for s in (-1, 1):
+            p = p0+o*(q['first']+k*q['step'])+a*s*(w/2+q['aisle']/2); foot = Polygon([p+a*i*w/2+o*j*d/2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            if not r.floor.buffer(-.15).contains(foot) or foot.intersects(solid) or not F.joined([foot]): continue
+            F.block.append(foot); mark(c, r, q, p, t+math.pi if t <= 0 else t-math.pi, (w, d), None, None, foot, foot.buffer(.3, join_style='mitre')); n += 1
+    return n > 0
 
 
 def cage(c, r, F, q):

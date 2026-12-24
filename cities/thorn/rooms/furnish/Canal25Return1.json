@@ -1,4 +1,4 @@
-{"room": "Canal25Return1", "about": "A pot mender with small children, so mended pots stand high and unmended ones low.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal25Return1", "kind": "home", "about": "A pot mender with small children, so mended pots stand high and unmended ones low.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the couple", "serves": ["homes"], "must": true, "pose": [2.06, -3.405, 0.0, 1.5506], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "a small child", "serves": ["homes"], "must": true, "pose": [0.461, 0.887, 0.0, 0.1481], "form": "thorn:FurnitureReedWineBed"},
@@ -46,12 +46,12 @@
   {"id": "sign-b", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-0.0b-5", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [5.069, -1.81, 1.266, 4.7124], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "mat-c", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:0.0b", "bench-2"], "faces": "s"}, "why": "warm underfoot", "pose": [3.281, 2.475, 0.0, 0.0], "form": "thorn:FurnitureReedRug"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0b-5", "along": 0.35}, "why": "water for the night", "pose": [4.774, 1.637, 0.0, 4.7124], "form": "ware:OilJar"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0b", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [2.537, 0.42, 2.11, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "w", "in": "zone:0.0", "along": 0.25, "height": 1.55}, "id": "sign-d", "pose": [-5.058, -2.336, 1.071, 1.5708], "form": "thorn:FurnitureReedPegs"},
   {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "n", "in": "zone:0.0b", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [3.062, 4.602, 1.35, 0.0]},
   {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "e", "in": "zone:0.0b", "along": 0.25, "height": 1.5}, "id": "sign-f", "pose": [4.974, 2.264, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-h", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "the pot mender's household", "amount": "some", "why": "the good things, out of reach"},
   {"role": "goods", "goods": "tools", "owner": "the pot mender's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "s", "in": "zone:0.0b", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [2.866, -3.678, 1.35, 3.1416]},
-  {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [-4.929, 2.17, 1.35, 1.5708]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0b", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [2.537, 0.42, 2.11, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"role": "goods", "goods": "kitchen", "owner": "the pot mender's household", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-e", "pose": [-4.929, 2.17, 1.35, 1.5708]}
  ],
  "left_free": []}

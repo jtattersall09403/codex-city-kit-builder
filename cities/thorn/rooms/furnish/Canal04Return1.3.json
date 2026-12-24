@@ -1,4 +1,4 @@
-{"room": "Canal04Return1.3", "about": "An old laundry hand's room: a bed, a chest and her reeds.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal04Return1.3", "kind": "home", "about": "An old laundry hand's room: a bed, a chest and her reeds.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "an old laundry hand", "serves": ["homes"], "must": true, "pose": [-0.903, -0.725, 0.0, 0.7647], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-3.0-3", "along": 0.7, "height": 1.75}, "why": "she makes one each winter", "pose": [1.023, -1.001, 1.343, 4.4518], "form": "thorn:FurnitureReedStar"},

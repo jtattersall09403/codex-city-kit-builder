@@ -1,16 +1,8 @@
 {"room": "Canal22", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-a", "pose": [0.908, 0.913, 1.566, 5.9573], "owner": "the hearing clerk"},
-  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.258, 0.806, 1.552, 4.4514], "owner": "the hearing clerk"},
-  {"id": "loose-3", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-a", "pose": [0.72, 0.964, 1.552, 6.0245], "owner": "the hearing clerk"},
-  {"id": "loose-4", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.516, 1.017, 1.552, 5.5031], "owner": "the hearing clerk"},
-  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.075, 0.9, 1.552, 0.6919], "owner": "the hearing clerk"},
-  {"id": "loose-6", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.387, 1.114, 1.552, 6.0245], "owner": "the hearing clerk"},
-  {"id": "loose-7", "edid": "Pearl", "record": "INGR", "on": "sign-a", "goods": "goods-b", "pose": [-2.224, 0.231, 1.667, 1.6414], "owner": "the hearing clerk"},
-  {"id": "loose-8", "edid": "FoodWineBottle02", "record": "ALCH", "on": "sign-a", "goods": "goods-b", "pose": [-2.221, 0.666, 1.653, 5.2826], "owner": "the hearing clerk"},
-  {"id": "loose-9", "edid": "GlazedGoblet01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-2.222, 0.876, 1.653, 2.0445], "owner": "the hearing clerk"},
-  {"id": "loose-10", "edid": "GlazedGoblet01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-2.222, 1.056, 1.653, 4.0989], "owner": "the hearing clerk"},
-  {"id": "loose-11", "edid": "BasicKnife01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-2.34, 0.552, 1.653, 3.2748], "owner": "the hearing clerk"},
-  {"id": "loose-12", "edid": "GlazedCup01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-2.222, 1.236, 1.653, 0.9242], "owner": "the hearing clerk"},
-  {"id": "loose-13", "edid": "GlazedCup01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [-2.192, 0.456, 1.653, 4.2393], "owner": "the hearing clerk"}
+  {"id": "loose-1", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-a", "pose": [-1.051, 1.44, 1.564, 5.9573], "owner": "the hearing clerk"},
+  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.758, 1.348, 1.55, 4.4514], "owner": "the hearing clerk"},
+  {"id": "loose-3", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-a", "pose": [-1.239, 1.49, 1.55, 6.0245], "owner": "the hearing clerk"},
+  {"id": "loose-4", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.413, 1.536, 1.55, 6.0245], "owner": "the hearing clerk"},
+  {"id": "loose-5", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-1.177, -0.215, 0.0, 4.7425], "owner": "the hearing clerk"}
  ]}

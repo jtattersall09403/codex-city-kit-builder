@@ -1,14 +1,11 @@
 {"room": "Canal16Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "DollTurtle", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.498, 2.528, 1.552, 4.7323], "owner": "the eel catcher"},
-  {"id": "loose-2", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.011, 2.529, 1.581, 1.4987], "owner": "the eel catcher"},
-  {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.393, 2.508, 1.552, 4.7643], "owner": "the eel catcher"},
-  {"id": "loose-4", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-1.938, -0.55, 1.552, 4.3044], "owner": "the eel catcher"},
-  {"id": "loose-5", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-1.878, -0.608, 1.552, 0.1067], "owner": "the eel catcher"},
-  {"id": "loose-6", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-1.939, 0.236, 1.652, 3.1416], "owner": "the eel catcher"},
-  {"id": "loose-7", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-b", "pose": [-0.709, 1.656, 0.0, 3.1334], "owner": "the eel catcher"},
-  {"id": "loose-8", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-1.508, 2.423, 0.257, 3.2426], "owner": "the eel catcher"},
-  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-1.753, 1.979, 0.257, 4.9226], "owner": "the eel catcher"},
-  {"id": "loose-10", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [-1.192, 2.43, 0.0, 3.2426], "owner": "the eel catcher"},
-  {"id": "loose-11", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [-0.89, -2.54, 0.0, 0.0023], "owner": "the eel catcher"}
+  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.003, 2.53, 1.559, 1.4987], "owner": "the eel catcher"},
+  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.289, 2.569, 1.53, 4.7643], "owner": "the eel catcher"},
+  {"id": "loose-3", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.297, 2.53, 1.53, 0.8352], "owner": "the eel catcher"},
+  {"id": "loose-4", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.356, 2.499, 1.53, 2.4056], "owner": "the eel catcher"},
+  {"id": "loose-5", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-0.783, -2.574, 0.0, 6.2824], "owner": "the eel catcher"},
+  {"id": "loose-6", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-b", "pose": [-1.12, 1.94, 0.029, 3.1211], "owner": "the eel catcher"},
+  {"id": "loose-7", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.511, 2.344, 0.257, 3.0258], "owner": "the eel catcher"},
+  {"id": "loose-8", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.78, 1.849, 0.257, 4.7058], "owner": "the eel catcher"}
  ]}

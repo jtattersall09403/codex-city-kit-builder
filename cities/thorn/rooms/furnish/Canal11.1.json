@@ -1,4 +1,4 @@
-{"room": "Canal11.1", "about": "The son of the incense rollers and family, above them and not on speaking terms: a separate fire and a separate shrine.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal11.1", "kind": "home", "about": "The son of the incense rollers and family, above them and not on speaking terms: a separate fire and a separate shrine.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-5.665, 0.515, 0.0, 1.8926], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bed-b", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [6.632, -0.648, 0.0, 3.1416], "form": "thorn:FurnitureDresBed"},

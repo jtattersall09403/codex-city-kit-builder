@@ -21,6 +21,8 @@ F_.KIT.update({k: (None, None, v[2], v[3], bool(v[4])) for k, v in signs.SIGNS.i
 def S(use, role, w=None, where='any', fit=None, d=None, h=None, clear=None, note='', tall=None): return dict(use=use, role=role, w=w, where=where, fit=fit, d=d, h=h, clear=clear, note=note, tall=tall)
 def M(use, role, w, d, h=.8, note='', kind=None, gap=.6): return dict(use=use, role=role, mid=(w, d), h=h, kind=kind, note=note, gap=gap)
 
+def ROWS(use, role, w, d, note='', most=2, first=2.8, step=1.45, aisle=1.2): return dict(use=use, role=role, rows=(w, d), h=.9, note=note, most=most, first=first, step=step, aisle=aisle)
+
 def BED(where='far', note=''): return S('sleep', 'berth', 2.1, where, d=.95, h=1.3, clear=.95, note=note)
 def CHEST(where='party', note='', use='keep'): return S(use, 'chest', 1.2, where, d=.6, h=1.3, clear=.8, note=note)
 def DRESSER(where='back', use='store', note=''): return S(use, 'dresser', 1.4, where, d=.5, h=2.05, clear=.95, tall=True, note=note)
@@ -87,7 +89,7 @@ HOUSE = {
     r0_0=[COUNTER(2., 'sell', 'far', .95, 'scrolls and gems'), S('work', 'enchanting table', 1.8, 'any', d=1.2, h=2., clear=1.2, note='pale wall behind shows the work'), S('sit', 'bench', 1.6, 'light', 'bench'), DRESSER('back', 'sell'), BED('far', 'the enchanter, behind a hanging'), CHEST()]),
  'Votives': H('lamp oil and offerings for the shrines', VEL, 'the seller is not named', 1, L('smoke', 'blue', 1.2, floor='dressed'), {'0.0': ('oilpans', 1.6)}, r0_0=[COUNTER(2., 'sell', 'face', .95, 'lamp oil and offerings'), SHELF('back', 'sell'), DRESSER('back', 'sell'), BED('far', 'the seller, behind a hanging'), CHEST(), STORES(note='oil jars')]),
  'Nine': H('the chapel of the Nine', IMP, 'the Nine\'s remaining priest', 0, dict(tint=(1., .98, .94), wash=(.50, .60, .74), line=3.3, gilt=True, field='lime', foot=('dressed', (.62, .64, .68)), arch='round', floor='redtile', border=None, ceil='painted'), {},
-    r0_0=[S('pray', 'shrine', None, 'face', 'niche9'), *[S('pray', 'shrine', None, 'any', 'niche9') for _ in range(5)], *[M('sit', 'pew', 2.2, .66, .9, 'benches face the first shrine', gap=.45) for _ in range(4)], S('wash', 'basin', None, 'near', 'basin')], r1_0=[HEARTH, BED(note='the priest'), DESK(), DRESSER('back', 'write'), CHEST(), TABLE, STORES()]),
+    r0_0=[S('pray', 'shrine', None, 'face', 'niche9'), *[S('pray', 'shrine', None, 'any', 'niche9') for _ in range(5)], ROWS('sit', 'pew', 1.6, .66, 'benches face the first shrine'), S('wash', 'basin', None, 'near', 'basin')], r1_0=[HEARTH, BED(note='the priest'), DESK(), DRESSER('back', 'write'), CHEST(), TABLE, STORES()]),
  'NineReturn1': H('lodgings let by the chapel', IMP, 'the Nine\'s remaining priest', 4, dict(field='lime', tint=W['cream'], arch='round'), {'0.0': ('backrest', 1.7)}),
  'OldKeep': H('the watch of Thorn: the desk, the bounty book, the sergeant above', IMP, 'the Vicecanons\' watch', 2, dict(), {'0.0': ('pegs', 2.0)},
     r0_0=[COUNTER(3., 'guard', 'face', 1.0, 'bounties are paid here'), S('sit', 'petition bench', 2., 'light', 'bench'), HEARTH, M('eat', 'guards\' table', 1.8, .9), DRESSER('back', 'guard', 'bounty records'), CHEST(use='guard', note='seized weapons'), S('guard', 'guard post', 1., 'near', d=.9, h=2., clear=.6)], r0_1=[DESK(note='the sergeant'), CHEST(), DRESSER('back', 'write')], r0_2=[BED(note='the sergeant'), CHEST(), SEAT, HEARTH, DESK()], r0_3=[S('guard', 'lookout', 1.2, 'light', d=.9, h=2., clear=.6), S('guard', 'arms rack', 2., 'back', d=.5, h=2., clear=.9, tall=True), STORES(note='signal oil and rope'), SEAT], r1_0=[S('guard', 'arms rack', 1.8, 'back', d=.5, h=2., clear=.9, tall=True), PEGS('capes and lanterns'), S('sit', 'bench', 1.6, 'light', 'bench')], r1_1=[STORES(w=2.), STORES(), CHEST(use='guard', note='lost and found')]),
@@ -299,5 +301,5 @@ def restore(c, r, keep):
 def fill(c, r, steps, wide=.27):
     F = F_.Floor(r); F.wide = wide; r.F = F; F_.piers(c, r); missed = []
     for q in steps:
-        if not (F_.middle if 'mid' in q else F_.cage if 'cage' in q else F_.put)(c, r, F, q): missed.append(q)
+        if not (F_.middle if 'mid' in q else F_.rows if 'rows' in q else F_.cage if 'cage' in q else F_.put)(c, r, F, q): missed.append(q)
     return missed

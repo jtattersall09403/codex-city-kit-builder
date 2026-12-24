@@ -1,4 +1,4 @@
-{"room": "Canal23Stilt", "about": "A cutpurse who passes for a ferry hand. Everything here can be carried out of the hatch in one go.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal23Stilt", "kind": "home", "about": "A cutpurse who passes for a ferry hand. Everything here can be carried out of the hatch in one go.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "teaches picking pockets", "serves": ["homes"], "must": true, "pose": [-1.589, -1.716, 0.0, 6.2832], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bench-a", "piece": "reed work table", "role": "table", "put": {"against": "wall-0.0-2", "along": 0.88}, "why": "boat tackle", "user": "the ferry hand", "serves": ["homes"], "must": true, "pose": [-1.65, 1.628, 0.0, 1.5708], "form": "thorn:FurnitureReedWorkTable"},

@@ -1,4 +1,4 @@
-{"room": "Canal16Stilt", "about": "An eel catcher and a child on stilts over the water. The floor hatch is the larder.", "table": "04ae9fa582a5", "narrow": ["cook"],
+{"room": "Canal16Stilt", "kind": "home", "about": "An eel catcher and a child on stilts over the water. The floor hatch is the larder.", "table": "7a09cfffbce7", "narrow": ["cook"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "the eel catcher", "serves": ["homes"], "must": true, "pose": [-1.675, -1.71, 0.0, 0.0], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the eel catcher", "serves": ["homes"], "must": true, "pose": [0.0, 2.265, 0.0, 4.7124], "form": "thorn:FurnitureReedWineBed"},

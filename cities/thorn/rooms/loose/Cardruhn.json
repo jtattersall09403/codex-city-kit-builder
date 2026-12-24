@@ -1,15 +1,13 @@
 {"room": "Cardruhn", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.493, 2.506, 1.552, 4.9642], "owner": "House Cardruhn"},
-  {"id": "loose-2", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.644, 2.532, 1.552, 1.5796], "owner": "House Cardruhn"},
-  {"id": "loose-3", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-1.778, 2.501, 1.566, 0.106], "owner": "House Cardruhn"},
-  {"id": "loose-4", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-b", "pose": [-2.032, 2.494, 1.552, 0.0216], "owner": "House Cardruhn"},
-  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.343, 2.509, 1.552, 0.4344], "owner": "House Cardruhn"},
-  {"id": "loose-6", "edid": "GlazedGoblet01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.193, 2.512, 1.552, 3.5206], "owner": "House Cardruhn"},
-  {"id": "loose-7", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-c", "pose": [1.6, 2.705, 1.694, 0.0], "owner": "House Cardruhn"},
-  {"id": "loose-8", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [1.712, 1.657, 0.0, 3.1509], "owner": "Ervyn Cardruhn"},
-  {"id": "loose-9", "edid": "Book1CheapBiographyofBarenziahvIII", "record": "BOOK", "on": "bed-b", "pose": [-1.31, 1.916, 0.043, 0.0746], "owner": "House Cardruhn"},
-  {"id": "loose-10", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [0.821, -1.507, 0.0, 5.7482], "owner": "House Cardruhn"},
-  {"id": "loose-11", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "pose": [-1.651, -0.055, 0.0, 5.6497], "owner": "House Cardruhn"},
-  {"id": "loose-12", "edid": "GlazedJugLarge01", "record": "MISC", "on": "floor", "pose": [-1.61, 0.489, 0.0, 6.2497], "owner": "House Cardruhn"}
+  {"id": "loose-1", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-3.426, 1.713, 1.55, 4.9642], "owner": "House Cardruhn"},
+  {"id": "loose-2", "edid": "GlazedCup01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-3.426, 1.563, 1.55, 1.5796], "owner": "House Cardruhn"},
+  {"id": "loose-3", "edid": "Pearl", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-3.428, 1.428, 1.564, 1.6552], "owner": "House Cardruhn"},
+  {"id": "loose-4", "edid": "FoodWineBottle02", "record": "ALCH", "on": "ledge-a", "goods": "goods-b", "pose": [-3.426, 1.234, 1.55, 1.5708], "owner": "House Cardruhn"},
+  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [-1.398, 2.443, 0.0, 4.7702], "owner": "Ervyn Cardruhn"},
+  {"id": "loose-6", "edid": "Book1CheapBiographyofBarenziahvIII", "record": "BOOK", "on": "bed-b", "pose": [1.545, 1.305, 0.043, 4.7616], "owner": "House Cardruhn"},
+  {"id": "loose-7", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [0.795, -1.514, 0.0, 5.6293], "owner": "House Cardruhn"},
+  {"id": "loose-8", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [1.279, -1.186, 0.0, 5.8693], "owner": "House Cardruhn"},
+  {"id": "loose-9", "edid": "BasketClosed01", "record": "MISC", "on": "floor", "pose": [-1.512, -0.108, 0.0, 5.7898], "owner": "House Cardruhn"},
+  {"id": "loose-10", "edid": "Basket04", "record": "MISC", "on": "floor", "pose": [-1.642, 0.479, 0.0, 0.2266], "owner": "House Cardruhn"}
  ]}

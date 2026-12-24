@@ -1,4 +1,4 @@
-{"room": "Canal03", "about": "A meal sifter in a tall narrow house. Flour gets up every stair, so food is kept in jars with lids.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal03", "kind": "home", "about": "A meal sifter in a tall narrow house. Flour gets up every stair, so food is kept in jars with lids.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the eldest daughter or son", "serves": ["homes"], "must": true, "pose": [6.275, -6.026, 6.6, 3.6697], "form": "thorn:FurnitureReedBed"},
   {"id": "chest-b", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-2"}, "why": "their own clothes and small things", "owner": "the eldest daughter or son", "contents": "clothes", "lock": 0, "must": true, "pose": [6.357, 0.242, 6.6, 0.779], "form": "thorn:FurnitureReedPaintedChest"},
@@ -18,6 +18,7 @@
   {"id": "sign-b", "piece": "reed woven panel", "role": "dressing", "put": {"hung": "wall-0.1-5", "along": 0.5, "height": 1.5}, "why": "to cover a bare wall", "pose": [7.347, -3.352, 4.039, 4.7124], "form": "thorn:FurnitureReedWovenPanel"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.1-5", "along": 0.05}, "why": "kept cool against the stone", "pose": [7.149, 0.39, 3.3, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [7.149, 0.958, 3.3, 4.7124], "form": "ware:StoreJar"},
+  {"id": "store-b", "piece": "wide basket", "role": "store", "put": {"against": "stores-1-wall", "along": 0.5}, "why": "fleece", "pose": [7.245, -1.909, 6.6, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [7.431, -4.319, 7.67, 4.7124], "form": "thorn:FurnitureReedPegs"},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.2-5", "along": 0.5, "height": 1.4}, "why": "the one shelf of the room", "pose": [7.344, -3.286, 7.83, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
@@ -55,6 +56,7 @@
   {"id": "jar-j", "piece": "tall jar", "role": "store", "put": {"against": "wall-2.0-5", "along": 0.05}, "why": "kept cool against the stone", "pose": [-6.455, 7.714, 0.24, 0.0], "form": "ware:OilJar"},
   {"id": "jar-k", "piece": "wide jar", "role": "store", "put": {"at": "jar-j", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-7.023, 7.714, 0.24, 0.0], "form": "ware:StoreJar"},
   {"id": "jar-l", "piece": "tall jar", "role": "store", "put": {"at": "jar-j", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-5.873, 7.714, 0.24, 0.0], "form": "ware:OilJar"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "berth-1", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [6.164, -6.266, 8.926, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"role": "goods", "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "e", "in": "zone:0.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [7.458, -1.19, 1.35, 4.7124]},
   {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:0.1", "along": 0.5, "height": 1.5}, "id": "sign-f", "pose": [7.342, -3.296, 4.63, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-a", "role": "goods", "put": {"on": "sign-f"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "put up here and forgotten"},
@@ -63,8 +65,6 @@
   {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "e", "in": "zone:0.0", "along": 0.75, "height": 1.5}, "id": "sign-l", "pose": [7.392, -5.378, 1.33, 4.7124], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-k", "role": "goods", "put": {"on": "sign-l"}, "goods": "household", "owner": "the sifter's household", "amount": "some", "why": "put up here and forgotten"},
   {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "e", "in": "zone:0.1", "along": 0.9, "height": 1.55}, "id": "sign-q", "pose": [7.421, -6.756, 4.37, 4.7124], "form": "thorn:FurnitureReedPegs"},
-  {"role": "goods", "goods": "tools", "owner": "the sifter's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:2.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-d", "pose": [-5.085, 7.998, 1.59, 0.0]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.2", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [5.266, -3.544, 10.109, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.2", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [4.645, -3.544, 9.331, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"role": "goods", "goods": "tools", "owner": "the sifter's household", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:2.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-d", "pose": [-5.085, 7.998, 1.59, 0.0]}
  ],
  "left_free": []}

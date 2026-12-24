@@ -1,4 +1,4 @@
-{"room": "Cardruhn.1", "about": "The shipping desk. Everything the house still owns passes over it.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Cardruhn.1", "kind": "home", "about": "The shipping desk. Everything the house still owns passes over it.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "shipping strongbox, lid free", "owner": "House Cardruhn", "contents": "stock", "lock": 0, "serves": ["cardruhn-house"], "must": true, "pose": [2.505, -2.327, 0.0, 3.1632], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"fills": "desk-1"}, "why": "papers and accounts, with the light on them", "user": "House Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [-3.692, -1.028, 0.0, 1.5708], "form": "thorn:FurnitureDresDesk"},
@@ -24,6 +24,6 @@
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.35}, "why": "the same again, by the other wall", "pose": [0.572, -2.282, 0.0, 3.1632], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.14, -2.27, 0.0, 3.1632], "form": "ware:StoreJar"},
   {"id": "jar-f", "piece": "tall jar", "role": "store", "put": {"at": "jar-d", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-0.01, -2.295, 0.0, 3.1632], "form": "ware:OilJar"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-0.023, 0.043, 2.111, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [-0.023, 0.043, 2.111, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

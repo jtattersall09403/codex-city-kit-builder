@@ -1,4 +1,4 @@
-{"room": "Vicecanons", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Vicecanons", "kind": "office", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"fills": "chest-1"}, "why": "stolen goods; the Vicecanons' clerk has the key", "owner": "the Vicecanons' clerk", "contents": "stolen goods", "lock": 3, "serves": ["stolen-goods"], "must": true, "pose": [-5.248, 1.307, 0.0, 1.2848], "form": "thorn:FurnitureDresStrappedChest"},
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": 0.9}, "why": "papers and accounts, with the light on them", "user": "the clerk of the log", "serves": ["stolen-goods"], "must": true, "pose": [2.533, -1.529, 0.0, 3.1425], "form": "thorn:FurnitureReedSmallTable"},
@@ -12,7 +12,6 @@
   {"piece": "reed wall shelf", "role": "store", "why": "small tools and spare parts", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [2.688, -1.859, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-b"}, "goods": "tools", "owner": "the Vicecanons' clerk", "amount": "some", "why": "small tools and spare parts"},
   {"piece": "reed wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.75, "height": 1.5}, "id": "sign-e", "pose": [-2.272, -1.742, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "sign-e"}, "goods": "papers", "owner": "the Vicecanons' clerk", "amount": "some", "why": "last year's papers"},
-  {"role": "goods", "goods": "tools", "owner": "the Vicecanons' clerk", "amount": "some", "why": "the larger tools", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.1}, "id": "along-c", "pose": [4.035, -1.666, 0.0, 3.1416]}
+  {"id": "goods-d", "role": "goods", "put": {"on": "sign-e"}, "goods": "papers", "owner": "the Vicecanons' clerk", "amount": "some", "why": "last year's papers"}
  ],
  "left_free": []}

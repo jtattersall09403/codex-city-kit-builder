@@ -1,4 +1,4 @@
-{"room": "Canal20", "about": "A hide scraper and an old mother. The work is kept by the door because of the smell, and she sleeps upstairs with the window open.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal20", "kind": "home", "about": "A hide scraper and an old mother. The work is kept by the door because of the smell, and she sleeps upstairs with the window open.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "an elder", "serves": ["homes"], "must": true, "pose": [0.522, 8.182, 3.0, 4.6598], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "chest-1-wall", "along": 0.9}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the hide scraper's household", "contents": "household", "lock": 0, "must": true, "pose": [1.363, 2.65, 0.0, 4.7124], "form": "thorn:FurnitureReedPaintedChest"},
@@ -18,7 +18,7 @@
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the hide scraper's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "cask-a", "piece": "store barrel", "role": "container", "put": {"against": "wall-0.0-2", "along": 0.06}, "why": "water, carried in each morning", "owner": "the hide scraper's household", "contents": "food", "lock": 0, "pose": [-1.195, -7.941, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
   {"id": "cask-b", "piece": "store barrel", "role": "container", "put": {"at": "cask-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the next one", "owner": "the hide scraper's household", "contents": "food", "lock": 0, "pose": [-1.195, -7.185, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
-  {"id": "sign-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.7}, "why": "the best one, used at feasts", "pose": [-0.017, -8.66, 1.315, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
+  {"id": "sign-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.0-1", "along": 0.5, "height": 1.7}, "why": "the best one, used at feasts", "pose": [-1.073, -0.35, 1.315, 0.0], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.05}, "why": "oil and pickled greens", "pose": [1.263, -8.439, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [0.695, -8.439, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "goods-e", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the hide scraper's household", "amount": "some", "why": "scrapers and pegs", "serves": ["homes"]},
@@ -28,7 +28,7 @@
   {"id": "goods-f", "role": "goods", "put": {"on": "shelf-a"}, "goods": "household", "owner": "the hide scraper's household", "amount": "few", "why": "in daily use", "serves": ["homes"]},
   {"id": "ledge-c", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.4}, "why": "put down here and never moved", "pose": [0.039, 8.474, 1.23, 6.2306], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "the hide scraper's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"id": "sign-b", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [0.049, 8.569, 1.266, 6.2306], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "sign-b", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [0.436, -8.633, 1.266, 3.1835], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.05}, "why": "kept cool against the stone", "pose": [1.359, 7.955, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "wait-a", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.2}, "why": "somewhere to sit down", "user": "whoever comes", "pose": [-0.492, 8.362, 0.0, 6.2306], "form": "thorn:FurnitureWatchSettle"},
   {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.92}, "why": "kept here because it is dry", "pose": [-1.103, 0.507, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
@@ -38,7 +38,7 @@
   {"id": "goods-h", "role": "goods", "put": {"on": "shelf-b"}, "goods": "household", "owner": "the hide scraper's household", "amount": "few", "why": "in daily use", "serves": ["homes"]},
   {"id": "goods-i", "role": "goods", "put": {"on": "household-niche-1"}, "goods": "offerings", "owner": "the hide scraper's household", "amount": "few", "why": "a niche the old Dunmer builders left: a sprig from the Hist and small charms stand in it", "serves": ["homes"]},
   {"id": "panel-a", "piece": "reed woven panel", "role": "dressing", "put": {"hung": "bare-wall-1-wall", "along": "middle", "height": 1.6}, "why": "the one large hanging of the house", "pose": [1.579, 4.446, 3.839, 4.7124], "form": "thorn:FurnitureReedWovenPanel"},
-  {"id": "own-b", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.1-2", "along": 0.5, "height": 1.75}, "why": "her mother's", "pose": [0.02, 0.327, 4.422, 3.1416], "form": "thorn:FurnitureReedStar"},
+  {"id": "own-b", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.1-2", "along": 0.5, "height": 1.75}, "why": "her mother's", "pose": [0.02, 0.323, 4.343, 3.1416], "form": "thorn:FurnitureReedStar"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.05}, "why": "filled from the canal each morning", "pose": [1.084, 0.475, 3.0, 3.1416], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-d", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.1-2", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [0.025, 0.408, 4.23, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-j", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "the hide scraper's household", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
@@ -46,9 +46,8 @@
   {"id": "sign-c", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.1-3", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [1.602, 4.399, 4.314, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:1.1", "bench-2"], "faces": "s"}, "why": "warm underfoot", "pose": [0.04, 2.458, 3.0, 0.0], "form": "thorn:FurnitureReedRug"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.05}, "why": "water for the night", "pose": [-1.041, 0.521, 3.0, 3.1416], "form": "ware:OilJar"},
-  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "w", "in": "zone:1.0", "along": 0.5, "height": 1.6}, "id": "sign-z\u009e", "pose": [-1.505, 4.06, 1.272, 1.5708], "form": "thorn:FurnitureReedStar"},
-  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "w", "in": "zone:1.1", "along": 0.5, "height": 1.5}, "id": "sign-z\u009f", "pose": [-1.424, 4.476, 4.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-k", "role": "goods", "put": {"on": "sign-z\u009f"}, "goods": "household", "owner": "the hide scraper's household", "amount": "some", "why": "what is wanted at night"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.1", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-d", "pose": [0.009, 2.771, 5.977, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.1", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-e", "pose": [0.009, 2.771, 5.977, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "reed wall shelf", "role": "store", "why": "what is wanted at night", "put": {"hung": "w", "in": "zone:1.1", "along": 0.5, "height": 1.5}, "id": "sign-z\u015a", "pose": [-1.424, 4.476, 4.33, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
+  {"id": "goods-k", "role": "goods", "put": {"on": "sign-z\u015a"}, "goods": "household", "owner": "the hide scraper's household", "amount": "some", "why": "what is wanted at night"}
  ],
  "left_free": [{"id": "free-a", "at": "zone:1.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

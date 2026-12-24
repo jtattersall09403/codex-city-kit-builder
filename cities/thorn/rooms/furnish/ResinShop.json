@@ -1,4 +1,4 @@
-{"room": "ResinShop", "about": "A Dunmer apothecary who sells marsh resin to people who grew up on it, and is careful to be exact.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "ResinShop", "kind": "shop", "about": "A Dunmer apothecary who sells marsh resin to people who grew up on it, and is careful to be exact.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "apothecary", "serves": ["apothecary"], "must": true, "pose": [-3.094, 2.547, 3.4, 5.6449], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the resin seller", "contents": "household", "lock": 0, "must": true, "pose": [7.178, 2.584, 3.42, 3.8163], "form": "thorn:FurnitureDresCarvedChest"},
@@ -81,12 +81,10 @@
   {"id": "kept-s", "piece": "wide basket", "role": "store", "put": {"against": "wall-2.1-3", "along": 0.08}, "why": "kept here because it is dry", "pose": [-5.381, -0.461, 3.43, 4.9907], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "ledge-i", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-2.1-2", "along": 0.5, "height": 1.4}, "why": "put down here and never moved", "pose": [-6.883, -3.381, 4.68, 3.4199], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-p", "role": "goods", "put": {"on": "ledge-i"}, "goods": "household", "owner": "the resin seller", "amount": "some", "why": "small things in daily use", "serves": ["apothecary"]},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.7, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-f", "pose": [1.311, 0.948, 2.167, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:2.1", "where": [0.7, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-j", "pose": [-5.903, -2.031, 5.633, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
   {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:0.1", "along": 0.5, "height": 1.6}, "id": "sign-d", "pose": [7.418, 4.703, 4.267, 0.0], "form": "thorn:FurnitureThornHanging"},
   {"role": "goods", "goods": "for sale", "owner": "the resin seller", "amount": "some", "why": "hung up so it is seen from the door", "put": {"hung": "n", "in": "zone:1.0", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-0.726, 4.808, 1.35, 0.0]},
-  {"role": "goods", "goods": "tools", "owner": "the resin seller", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:1.1", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [0.787, 4.688, 4.75, 0.0]},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-0.547, 1.014, 2.163, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [-2.336, 1.211, 1.998, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:1.0", "where": [0.7, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-c", "pose": [1.311, 0.948, 2.167, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:2.1", "where": [0.7, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-f", "pose": [-5.903, -2.031, 5.633, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"role": "goods", "goods": "tools", "owner": "the resin seller", "amount": "some", "why": "each tool on its own peg", "put": {"hung": "n", "in": "zone:1.1", "along": 0.5, "height": 1.7}, "wide": 1.2, "id": "wall-b", "pose": [0.787, 4.688, 4.75, 0.0]}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

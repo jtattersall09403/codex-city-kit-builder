@@ -1,4 +1,4 @@
-{"room": "Canal07", "about": "Watch families. The locksmith is a watchman off duty, and no lock in the lane is a secret here.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal07", "kind": "home", "about": "Watch families. The locksmith is a watchman off duty, and no lock in the lane is a secret here.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-0.869, -4.955, 3.3, 1.6815], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the watch families", "contents": "household", "lock": 0, "must": true, "pose": [-0.946, -2.318, 3.3, 1.0537], "form": "thorn:FurnitureReedPaintedChest"},
@@ -34,7 +34,7 @@
   {"id": "kept-d", "piece": "wide jar", "role": "store", "put": {"at": "kept-c", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [2.549, -2.036, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.4}, "why": "put down here and never moved", "pose": [-0.815, -5.318, 1.25, 3.2522], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the watch families", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
-  {"id": "sign-a", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-1.0-2", "along": 0.5, "height": 1.5}, "why": "to cover a bare wall", "pose": [-0.951, -5.343, 0.747, 3.2522], "form": "thorn:FurnitureThornHanging"},
+  {"id": "sign-a", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-1.0-4", "along": 0.5, "height": 1.5}, "why": "to cover a bare wall", "pose": [3.975, -2.144, 0.747, 3.1416], "form": "thorn:FurnitureThornHanging"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.65}, "why": "kept cool against the stone", "pose": [1.065, -4.164, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.065, -3.596, 0.0, 4.7124], "form": "ware:StoreJar"},
   {"id": "goods-h", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the watch families", "amount": "some", "why": "a lodger", "serves": ["homes"]},

@@ -1,4 +1,4 @@
-{"room": "Canal18Stilt", "about": "An old couple who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Canal18Stilt", "kind": "home", "about": "An old couple who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the old couple", "serves": ["homes"], "must": true, "pose": [0.0, 2.265, 0.0, 4.7124], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "the old couple", "serves": ["homes"], "must": true, "pose": [-1.675, -1.71, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},

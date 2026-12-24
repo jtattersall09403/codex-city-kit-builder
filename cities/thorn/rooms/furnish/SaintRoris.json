@@ -1,4 +1,4 @@
-{"room": "SaintRoris", "about": "The shrine. The Dunmer built it; both peoples kneel in it.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "SaintRoris", "kind": "temple", "about": "The shrine. The Dunmer built it; both peoples kneel in it.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "hall small table", "role": "table", "put": {"against": "wall-0.0-8", "along": 0.12}, "why": "offerings", "user": "the Temple", "serves": ["roris-shrine"], "must": true, "pose": [3.604, 7.121, 0.0, 4.765], "form": "thorn:FurnitureHallSmallTable"},
   {"id": "goods-a", "role": "goods", "put": {"on": "altar-1"}, "goods": "offerings", "owner": "the Temple", "amount": "few", "why": "what visitors leave: candles, fruit, a coin", "serves": ["roris-shrine"]},
@@ -24,7 +24,6 @@
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the Temple", "amount": "some", "why": "small things in daily use", "serves": ["roris-shrine"]},
   {"id": "sign-b", "piece": "hall hanging", "role": "dressing", "put": {"hung": "wall-0.0-9", "along": 0.5, "height": 1.5}, "why": "the same again, by the other wall", "pose": [-1.6, 9.688, 0.522, 0.0], "form": "thorn:FurnitureHallHanging"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.35}, "why": "the same again, by the other wall", "pose": [2.419, -5.404, 0.0, 1.5263], "form": "ware:OilJar"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.8, 0.8]}, "why": "lit at dusk by whoever is last in", "id": "lamp-g", "pose": [3.245, 5.978, 2.122, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.8, 0.2]}, "why": "lit at dusk by whoever is last in", "id": "lamp-i", "pose": [2.994, -5.88, 2.591, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "basin-1", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-0.488, 9.563, 2.486, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
  ],
  "left_free": []}

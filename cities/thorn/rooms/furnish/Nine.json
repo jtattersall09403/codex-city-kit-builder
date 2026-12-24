@@ -1,4 +1,4 @@
-{"room": "Nine", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "04ae9fa582a5", "narrow": [],
+{"room": "Nine", "kind": "temple", "about": "A chapel for a faith with one priest and four pews left. It is swept every day.", "table": "7a09cfffbce7", "narrow": [],
  "things": [
   {"id": "pew-a", "piece": "dres settle", "role": "seat", "put": {"fills": "pew-1"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [0.169, -2.553, 0.0, 4.9024], "form": "thorn:FurnitureDresSettle"},
   {"id": "pew-d", "piece": "dres settle", "role": "seat", "put": {"fills": "pew-4"}, "why": "faces the first shrine", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [-0.987, -4.842, 0.0, 0.19], "form": "thorn:FurnitureDresSettle"},
@@ -13,16 +13,9 @@
   {"id": "pew-f", "piece": "dres settle", "role": "seat", "put": {"middle": "zone:0.0", "faces": "n"}, "why": "faces the shrines", "user": "worshippers", "pose": [0.035, -0.012, 0.0, 3.1416], "form": "thorn:FurnitureDresSettle"},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.08}, "why": "kept here because it is dry", "pose": [5.077, -6.551, 0.0, 4.7124], "form": "ware:OpenCrate"},
   {"id": "sign-a", "piece": "woven star", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [5.311, -6.555, 1.363, 4.7124], "form": "King of the Murkmire.esp:0C1E68"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [0.058, -0.039, 8.664, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.3, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-b", "pose": [-2.358, -0.06, 9.429, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.3]}, "why": "lit at dusk by whoever is last in", "id": "lamp-d", "pose": [-0.216, -4.116, 10.259, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.2, 0.8]}, "why": "lit at dusk by whoever is last in", "id": "lamp-h", "pose": [-3.303, 6.068, 8.941, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.8, 0.2]}, "why": "lit at dusk by whoever is last in", "id": "lamp-i", "pose": [3.275, -6.135, 8.669, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
-  {"role": "goods", "goods": "household", "owner": "the chapel", "amount": "some", "why": "things nobody has found a place for", "wide": 0.6, "put": {"against": "e", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u009f", "pose": [4.45, -5.469, 0.0, 4.7124]},
-  {"role": "goods", "goods": "stores", "owner": "the chapel", "amount": "some", "why": "jars and baskets, some of them empty", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u00fa", "pose": [0.731, -8.979, 0.0, 3.1416]},
-  {"role": "goods", "goods": "stores", "owner": "the chapel", "amount": "some", "why": "kept here because it is dry", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.9}, "id": "along-z\u015a", "pose": [-0.63, -9.386, 0.0, 3.1416]},
-  {"role": "goods", "goods": "household", "owner": "the chapel", "amount": "some", "why": "things nobody has found a place for", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.8}, "id": "along-z\u01cb", "pose": [0.005, -9.24, 0.0, 3.1416]},
-  {"role": "goods", "goods": "stores", "owner": "the chapel", "amount": "some", "why": "jars and baskets, some of them empty", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u0250", "pose": [4.237, -4.829, 0.0, 4.7124]},
-  {"role": "goods", "goods": "stores", "owner": "the chapel", "amount": "some", "why": "kept here because it is dry", "wide": 0.4, "put": {"against": "n", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u02d5", "pose": [-4.012, 8.979, 0.0, 0.0]}
+  {"piece": "wall candle", "role": "light", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.7}, "why": "the lamps do not reach this far", "id": "candle-g", "pose": [0.448, -9.311, 1.389, 3.1416], "form": "Skyrim.esm:05D6E4"},
+  {"piece": "candle stand", "role": "light", "put": {"at": "shrine-5", "side": "front", "gap": 0.12}, "why": "stood where the lamps do not reach", "id": "stand-o", "pose": [0.275, 0.497, 0.0, 5.2523], "form": "Skyrim.esm:05F222"},
+  {"piece": "candle stand", "role": "light", "put": {"at": "pew-4", "side": "right", "gap": 0.12}, "why": "stood where the lamps do not reach", "id": "stand-q", "pose": [0.65, -4.54, 0.0, 0.19], "form": "Skyrim.esm:05F222"},
+  {"role": "goods", "goods": "household", "owner": "the chapel", "amount": "some", "why": "things nobody has found a place for", "wide": 0.6, "put": {"against": "e", "in": "zone:0.0", "along": 0.1}, "id": "along-z\u009f", "pose": [4.45, -5.469, 0.0, 4.7124]}
  ],
  "left_free": []}

@@ -1,4 +1,4 @@
-{"room": "Canal01Return1", "about": "Three small homes joined along one walk. They share water, wood and children, so every door has a neighbour's basket by it.", "table": "04ae9fa582a5", "narrow": ["cook"],
+{"room": "Canal01Return1", "kind": "home", "about": "Three small homes joined along one walk. They share water, wood and children, so every door has a neighbour's basket by it.", "table": "7a09cfffbce7", "narrow": ["cook"],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [4.968, -4.964, 3.3, 4.0929], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "an elder", "serves": ["homes"], "must": true, "pose": [-3.877, -4.992, 3.3, 0.7086], "form": "thorn:FurnitureReedBed"},
@@ -80,6 +80,7 @@
   {"id": "mat-c", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-b", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-3.124, -4.346, 3.3, 2.2794], "form": "thorn:FurnitureReedRug"},
   {"id": "goods-n", "role": "goods", "put": {"on": "household-niche-1"}, "goods": "offerings", "owner": "the three households", "amount": "few", "why": "a niche the old Dunmer builders left: a sprig from the Hist and small charms stand in it", "serves": ["homes"]},
   {"id": "own-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.1b-7", "along": 0.5, "height": 1.75}, "why": "the elder is listened to along the whole walk", "pose": [-1.985, -0.888, 4.616, 0.5756], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "wash-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.1b-1", "along": 0.05}, "why": "filled from the canal each morning", "pose": [-3.266, -5.928, 3.3, 2.2794], "form": "thorn:FurnitureThornWashstand"},
   {"id": "ledge-e", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-1.1b-7", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-3.001, 0.735, 4.53, 0.5756], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-o", "role": "goods", "put": {"on": "ledge-e"}, "goods": "household", "owner": "the three households", "amount": "some", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "sign-e", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.1b-7", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-1.171, -0.441, 4.592, 0.5756], "form": "thorn:FurnitureReedStar"},

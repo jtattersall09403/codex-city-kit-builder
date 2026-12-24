@@ -1,11 +1,17 @@
 {"room": "Canal17Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.937, -0.359, 1.581, 6.2555], "owner": "the stilt-house weaver"},
-  {"id": "loose-2", "edid": "Shell01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-1.903, 0.134, 1.552, 3.1416], "owner": "the stilt-house weaver"},
-  {"id": "loose-3", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "ledge-a", "goods": "goods-a", "pose": [-1.939, 0.362, 1.552, 1.5708], "owner": "the stilt-house weaver"},
-  {"id": "loose-4", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-0.986, -2.479, 0.0, 6.2757], "owner": "the stilt-house weaver"},
-  {"id": "loose-5", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [1.658, 2.53, 0.257, 3.1803], "owner": "the stilt-house weaver"},
-  {"id": "loose-6", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "pose": [1.236, 2.589, 0.0, 4.3803], "owner": "the stilt-house weaver"},
-  {"id": "loose-7", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [1.781, 1.362, 0.0, 1.4914], "owner": "the stilt-house weaver"},
-  {"id": "loose-8", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [1.293, 1.421, 0.0, 2.6914], "owner": "the stilt-house weaver"}
+  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.333, 2.628, 1.559, 4.6847], "owner": "the stilt-house weaver"},
+  {"id": "loose-2", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.118, 2.629, 1.53, 6.2479], "owner": "the stilt-house weaver"},
+  {"id": "loose-3", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.057, 2.6, 1.53, 0.4404], "owner": "the stilt-house weaver"},
+  {"id": "loose-4", "edid": "GhostToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [-0.364, 2.689, 1.53, 1.7436], "owner": "the stilt-house weaver"},
+  {"id": "loose-5", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.202, 2.57, 1.53, 4.8599], "owner": "the stilt-house weaver"},
+  {"id": "loose-6", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "sign-c", "goods": "goods-b", "pose": [-1.938, 0.227, 1.659, 6.2348], "owner": "the stilt-house weaver"},
+  {"id": "loose-7", "edid": "MudcrabToken", "record": "MISC", "on": "sign-c", "goods": "goods-b", "pose": [-1.938, -0.283, 1.63, 4.9359], "owner": "the stilt-house weaver"},
+  {"id": "loose-8", "edid": "MudcrabToken", "record": "MISC", "on": "sign-c", "goods": "goods-b", "pose": [-1.91, -0.343, 1.63, 3.0599], "owner": "the stilt-house weaver"},
+  {"id": "loose-9", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.775, -1.108, 0.0, 4.597], "owner": "the stilt-house weaver"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.57, -0.561, 0.0, 5.077], "owner": "the stilt-house weaver"},
+  {"id": "loose-11", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [-1.892, -1.615, 0.0, 0.1138], "owner": "the stilt-house weaver"},
+  {"id": "loose-12", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-0.156, -2.349, 0.257, 0.0748], "owner": "the stilt-house weaver"},
+  {"id": "loose-13", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [0.287, -2.35, 0.257, 0.0748], "owner": "the stilt-house weaver"},
+  {"id": "loose-14", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-0.634, -2.427, 0.0, 1.3948], "owner": "the stilt-house weaver"}
  ]}

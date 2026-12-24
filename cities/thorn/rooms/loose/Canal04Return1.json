@@ -1,15 +1,14 @@
 {"room": "Canal04Return1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.342, -0.857, 0.944, 0.1582], "owner": "the laundry worker"},
-  {"id": "loose-2", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.343, -0.86, 1.115, 0.2921], "owner": "the laundry worker"},
-  {"id": "loose-3", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.463, -1.002, 1.058, 3.261], "owner": "the laundry worker"},
-  {"id": "loose-4", "edid": "RuinsLinenPile01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.103, -0.827, 0.944, 6.2438], "owner": "the laundry worker"},
-  {"id": "loose-5", "edid": "ALPAClutterVossaSatlPart02", "record": "STAT", "on": "sign-d", "goods": "goods-b", "pose": [-1.726, -0.373, 1.753, 1.7173], "owner": "the laundry worker"},
-  {"id": "loose-6", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "sign-d", "goods": "goods-b", "pose": [-1.728, 0.03, 1.653, 4.6402], "owner": "the laundry worker"},
-  {"id": "loose-7", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-1.049, 2.367, 0.0, 2.4356], "owner": "the laundry worker"},
-  {"id": "loose-8", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [0.243, -1.638, 0.0, 1.03], "owner": "the laundry worker"},
-  {"id": "loose-9", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-0.183, -2.046, 0.0, 2.59], "owner": "the laundry worker"},
-  {"id": "loose-10", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-1.49, 3.652, 0.257, 4.6856], "owner": "the laundry worker"},
-  {"id": "loose-11", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-1.045, 3.357, 0.257, 0.6824], "owner": "the laundry worker"},
-  {"id": "loose-12", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-1.58, 3.287, 0.0, 0.2024], "owner": "the laundry worker"}
+  {"id": "loose-1", "edid": "ClothesIron", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.481, -0.938, 1.014, 3.077], "owner": "the laundry worker"},
+  {"id": "loose-2", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-1.482, -0.607, 0.8, 1.5708], "owner": "the laundry worker"},
+  {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "sign-d", "goods": "goods-b", "pose": [-1.687, 0.339, 1.63, 0.0929], "owner": "the laundry worker"},
+  {"id": "loose-4", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "sign-d", "goods": "goods-b", "pose": [-1.682, -0.014, 1.659, 3.0106], "owner": "the laundry worker"},
+  {"id": "loose-5", "edid": "MudcrabToken", "record": "MISC", "on": "sign-d", "goods": "goods-b", "pose": [-1.711, -0.373, 1.63, 0.2824], "owner": "the laundry worker"},
+  {"id": "loose-6", "edid": "MudcrabToken", "record": "MISC", "on": "sign-d", "goods": "goods-b", "pose": [-1.68, -0.314, 1.63, 5.5725], "owner": "the laundry worker"},
+  {"id": "loose-7", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-1.222, 2.419, 0.0, 3.9121], "owner": "the laundry worker"},
+  {"id": "loose-8", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.218, -1.624, 0.257, 0.8489], "owner": "the laundry worker"},
+  {"id": "loose-9", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "pose": [-0.05, -2.098, 0.257, 2.5289], "owner": "the laundry worker"},
+  {"id": "loose-10", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "floor", "pose": [-0.267, -1.552, 0.0, 2.0489], "owner": "the laundry worker"},
+  {"id": "loose-11", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.493, 3.649, 0.0, 4.6425], "owner": "the laundry worker"}
  ]}

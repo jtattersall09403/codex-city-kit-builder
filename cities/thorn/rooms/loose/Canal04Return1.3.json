@@ -1,6 +1,9 @@
 {"room": "Canal04Return1.3", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [0.08, -0.985, 0.029, 0.7018], "owner": "an old laundry hand"},
-  {"id": "loose-2", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [0.664, -1.205, 0.0, 1.392], "owner": "an old laundry hand"},
-  {"id": "loose-3", "edid": "XanmeerClutterPot01", "record": "STAT", "on": "floor", "pose": [0.683, -0.724, 0.0, 1.992], "owner": "an old laundry hand"}
+  {"id": "loose-1", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.84, -1.275, 1.559, 2.7568], "owner": "an old laundry hand"},
+  {"id": "loose-2", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.895, -0.989, 1.53, 5.9564], "owner": "an old laundry hand"},
+  {"id": "loose-3", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.898, -1.291, 1.53, 2.8887], "owner": "an old laundry hand"},
+  {"id": "loose-4", "edid": "MudcrabToken", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [0.876, -1.377, 1.53, 5.6578], "owner": "an old laundry hand"},
+  {"id": "loose-5", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [0.213, -1.319, 0.0, 5.3911], "owner": "an old laundry hand"},
+  {"id": "loose-6", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [0.695, -1.058, 0.0, 1.3279], "owner": "an old laundry hand"}
  ]}
