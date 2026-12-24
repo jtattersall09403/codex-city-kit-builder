@@ -340,7 +340,7 @@ def shared(v):
     def more(F):
         for a, y, q in A:
             F.hand(a, (0, y*.3, 1), q*y, curl=.18, size=.19, segs=2, sides=4)
-    return F.make(1290, .023, strands=4, more=more, thick=.024, roots=8, flare=.5)
+    return F.make(1100, .023, strands=4, more=more, thick=.024, roots=8, flare=.5)
 
 
 def chestface(v):
