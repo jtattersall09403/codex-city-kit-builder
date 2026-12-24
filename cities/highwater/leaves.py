@@ -1,0 +1,100 @@
+"""The nine leaves of Highwater: where each stands, how it is torn, what holds it up. Metres from the place's anchor, x east, y north, z over the water."""
+import json
+import math
+
+import numpy as np
+
+import leaf
+from stock import HERE, rand, unit
+
+DECK = 6.4
+# name: middle, radius, notch (degrees against the clock from east), and what leaf.Leaf takes
+LAND = 78.                       # where on leaf 4 the bank is stepped onto
+AT = {1: (-46.6, -17.2), 2: (-33., -8.), 3: (-19.4, -16.7), 4: (10., 19.), 5: (21.5, 3.), 6: (38.2, -7.5), 7: (56., -15.), 8: (74.3, -9.5), 9: (88.2, -.8)}
+RAD = {1: 8.9, 2: 8.4, 3: 8.7, 4: 8.8, 5: 8.3, 6: 8.1, 7: 8.6, 8: 8.0, 9: 7.9}
+LEAN = {2: (90., 20.2), 9: (32., 16.6)}         # the leaned ones: which side is low, by how many degrees
+MID = {2: 4.02, 9: 3.97}                        # and the height of their middle
+
+
+def toward(a, b):
+    p, q = AT[a], AT[b]
+    return math.degrees(math.atan2(q[1]-p[1], q[0]-p[0]))
+
+
+def bank(x, y):
+    """Leaf 4's north side has been trodden down onto the grass: 0.75 m lower at its lip."""
+    a = np.degrees(np.arctan2(y, x))
+    k = np.clip(1-np.abs((a-LAND+180) % 360-180)/30, 0, 1)
+    k = k*k*(3-2*k)
+    return -.95*k*np.clip((np.hypot(x, y)-5.6)/5., 0, 1.1)
+
+
+SHAPE = {
+    1: dict(notch=-150, open=[(38, 1.7)], low=[(-78, 1.9, .42)], eaten=1, tint=(1., 1., .96), keep=[(-3.6, -.6, 5.2)]),
+    2: dict(notch=205, open=[(90, 3.6), (-52, 1.9), (-128, 1.9)], low=[(-90, 7.4, .10), (-22, 3., .62), (20, 2.6, .5), (160, 2., .35)], eaten=3, tint=(.96, .92, .72), keep=[(0, 0, 3.2), (0, 6, 3.2), (0, -6, 3.2)]),
+    3: dict(notch=-64, open=[(151, 1.7)], low=[(20, 1.6, .55)], eaten=1, tint=(.94, 1., .92), keep=[(0, 0, 4.6)]),
+    4: dict(notch=182, open=[(LAND, 4.4), (toward(4, 5), 1.8)], low=[(LAND+22, 2.4, .5), (LAND-24, 2., .35), (-120, 1.4, .6)], eaten=2, droop=bank, swell=lambda d: 1.5*leaf.bell(d, LAND, 26)**.7, tint=(1., .98, .86), pond=(-3.6, -2.6, 2.1), keep=[(2, 4, 3)]),
+    5: dict(notch=70, open=[(toward(5, 4), 1.8), (toward(5, 6), 1.8)], low=[(-110, 2.2, .3)], eaten=3, pond=(1.2, 3.2, 2.5), tint=(.90, 1., .88)),
+    6: dict(notch=-100, open=[(toward(6, 5), 1.8), (toward(6, 7), 1.8)], low=[(48, 1.6, .5), (75, 1.2, .7)], eaten=2, pond=(-.5, -4.3, 2.0), tint=(1., .96, .80)),
+    7: dict(notch=118, open=[(toward(7, 6), 1.8), (toward(7, 8), 1.8)], low=[(-70, 3., .2)], eaten=3, pond=(3.6, -3.4, 2.7), tint=(.92, .98, .94), egg=.055),
+    8: dict(notch=-135, open=[(toward(8, 7), 1.8), (toward(8, 9)-2, 2.0)], low=[(-14, 2.2, .55)], eaten=2, pond=(-1.6, 3.9, 2.1), tint=(1., 1., .90)),
+    9: dict(notch=118, open=[(LEAN[9][0]+180, 2.1), (LEAN[9][0]-4, 6.4)], low=[(-22, 2.4, .5), (80, 2.2, .4), (150, 1.6, .5)], eaten=3, tint=(.90, .90, .70), gap=9., keep=[(5, 3, 3.2), (-5, -3, 3)]),
+}
+
+
+def make(n):
+    L = leaf.Leaf(f"{n}", RAD[n], **SHAPE[n])
+    return L
+
+
+def lean(n):
+    return leaf.tilt(*LEAN[n]) if n in LEAN else np.eye(3)
+
+
+def on(n, x, y, z=0.):
+    """A point of leaf n's own frame in the place's metres."""
+    c = np.array([*AT[n], MID.get(n, DECK)])
+    return c+lean(n) @ np.array([x, y, z], float)
+
+
+def rim(n, deg, f=1., z=0.):
+    """A point at an angle of leaf n, f of the way to its rim, in the place's metres, on its deck."""
+    L = make(n)
+    a = math.radians(deg)
+    q = float(L.radius(a))*f
+    p = np.array([q*math.cos(a), q*math.sin(a)])
+    return on(n, *p, float(L.deck(p))+z)
+
+
+# where a stalk stands in the mud, from its leaf's middle, and the two places it is pushed aside on its way up (share of its height, x, y)
+STALK = {1: ((-1.2, 1.4), (.35, -1.5, .3), (.72, .7, -.5), .45), 3: ((1.9, -.8), (.3, 2.6, .5), (.70, -.6, .6), .42), 4: ((.6, -1.1), (.4, .9, -.6), (.75, .1, .2), .43),
+         5: ((-2.2, -1.), (.4, -1.5, .6), (.75, .5, .5), .38), 6: ((1.1, 2.1), (.33, 1.9, 1.), (.7, -.7, -.4), .37), 7: ((-2.3, .6), (.38, -2.2, -.9), (.74, .4, -.6), .44), 8: ((1.6, 1.5), (.3, .5, 1.9), (.68, .5, -.7), .39)}
+
+
+def stalks(ground):
+    out = {}
+    for n, (foot, a, b, r) in STALK.items():
+        c = np.array(AT[n], float)
+        z0, z1 = ground(*(c+foot))-.45, DECK-.40
+        h = z1-z0
+        out[n] = leaf.stalk(str(n), [(*(c+foot), z0), (*(c+a[1:]), z0+h*a[0]), (*(c+b[1:]), z0+h*b[0]), (*c, z1)], r)
+    # the two that gave way: the stalk has folded, and the fold still props the leaf
+    for n, foot, side, bow in ((2, (-1.4, -3.6), (2.3, -2.2), 1.), (9, (-3.4, 1.4), (1.2, 2.7), 1.)):
+        c = on(n, 0, 0, -.36)
+        z0 = ground(c[0]+foot[0], c[1]+foot[1])-.45
+        up = lean(n) @ (0, 0, 1.)
+        k = np.array([c[0]+side[0], c[1]+side[1], (z0+c[2])/2+.1])
+        lo = leaf.stalk(f"{n} lower", [(c[0]+foot[0], c[1]+foot[1], z0), (c[0]+foot[0]*.75+side[0]*.25, c[1]+foot[1]*.75+side[1]*.25, z0+1.0), k], .43, 8, crown=False)
+        hi = leaf.stalk(f"{n} upper", [k+(0, 0, -.12), (k+c-up*.9)/2+(0, 0, .12), c-up*.45, c], .42, 9, foot=False)
+        out[n] = lo.add(hi)
+    return out
+
+
+def pieces(ground):
+    out = {}
+    for n in AT:
+        M = make(n).mesh()
+        out[f"Leaf{n}"] = leaf.carry(M, lean(n), (*AT[n], MID.get(n, DECK)))
+    for n, M in stalks(ground).items():
+        out[f"Stalk{n}"] = M
+    return out
