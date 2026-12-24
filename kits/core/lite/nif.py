@@ -31,7 +31,7 @@ def writer():
     root = HERE.parents[2]; src = HERE/'nif.cpp'; ny = Path(os.environ.get('NIFLY', root/'work/scratch/nifly')); out = root/'work/scratch'/f'nifmany-{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}'
     if not out.exists():
         if not (ny/'build/libnifly.a').exists(): raise SystemExit(f'nifly is not built in {ny}: run targets/skyrim-se/compile.sh once')
-        t = out.with_suffix('.tmp'); subprocess.run(['g++', '-std=c++17', '-O1', f'-I{ny}/include', f'-I{ny}/external', str(src), str(ny/'build/libnifly.a'), '-o', str(t)], check=True); t.rename(out)
+        out.parent.mkdir(parents=True, exist_ok=True); t = out.with_suffix('.tmp'); subprocess.run(['g++', '-std=c++17', '-O1', f'-I{ny}/include', f'-I{ny}/external', str(src), str(ny/'build/libnifly.a'), '-o', str(t)], check=True); t.rename(out)
     return out
 
 
