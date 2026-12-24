@@ -30,8 +30,6 @@ def rows():
     put("arrive.road", "stand", (*p, g(*p)), (-33, -12), "the player comes off the road here: flower, boat and the line of leaves in one look")
     p = (-51., 28.)
     put("road.clear", "area", (*p, g(*p)), (-42, 15), "from (-60, 40) to (-42, 15) nothing of the kit's stands: the road")
-    q = leaves.rim(9, leaves.LEAN[9][0]-9, .86)
-    put("marker.mn02.curtain", "stand", q, low(6, 1), "main quest 2: where one stands on the broken leaf and looks at the dead curtain along its low rim")
     c1 = low(2., 2.8)
     put("npc.mn02.crocodile-1", "beast", c1, low(9, 3), "the pool's own beast: in the shallows by the low rim, its back to the rim")
     c2 = low(6., .2)

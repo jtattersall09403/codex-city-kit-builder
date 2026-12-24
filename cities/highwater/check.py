@@ -71,6 +71,8 @@ def main():
     tris = sum(m[k].count for k, *_ in plan.site())
     draws = sum(len(m[k].parts) for k, *_ in plan.site())
     print(f"  {tris} triangles, {draws} draws, {len(n)} pieces")
+    if any(not flat and len(q) > 3 for p in m.values() for h in p.hulls for q, flat in collide.tops(h)):
+        bad.append("a tilted floor with more than three corners")
     if tris > 250000 or draws > 220:
         bad.append("budget")
     print("FAULTS: "+", ".join(bad) if bad else "no faults")

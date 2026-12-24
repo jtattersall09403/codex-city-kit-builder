@@ -816,7 +816,7 @@
    "for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"
   },
   {
-   "id": "thing.mn02.moss-basket",
+   "id": "thing.mn02.moss-satchel",
    "kind": "container",
    "at": [
     1.225,
@@ -824,23 +824,7 @@
     0.05
    ],
    "turn": 2.4435,
-   "for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
-  },
-  {
-   "id": "marker.mn02.cave-beach",
-   "kind": "area",
-   "at": [
-    -31.0,
-    0.0,
-    0.55
-   ],
-   "turn": 0.0,
-   "wide": [
-    1.6,
-    5.0,
-    3.0
-   ],
-   "for": "main quest 2: across the whole way at the throat's foot, x by y by up"
+   "for": "main quest 2: his satchel with the cut moss in it, the game's own, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
   },
   {
    "id": "day.4",
@@ -1114,18 +1098,6 @@
    "lean": 1.35,
    "scale": 0.7,
    "why": "an anchor on its side in the silt; bounds 2.4 by 1.8 by 2.7 m at full size: seat it on the bottom"
-  },
-  {
-   "id": "moss-basket",
-   "base": "ware:DeepBasket",
-   "at": [
-    1.225,
-    10.452,
-    0.05
-   ],
-   "turn": 2.4435,
-   "scale": 1.0,
-   "why": "the moss-cutter's basket, open, the cut moss in it"
   },
   {
    "id": "strongbox",
@@ -1735,6 +1707,6 @@
   "draws": 27,
   "placed": 14,
   "models": 14,
-  "solids": 3887
+  "solids": 4898
  }
 }

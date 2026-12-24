@@ -316,14 +316,12 @@ def cavern():
              dict(id="strongbox", kind="container", at=[6.2, -1.6, bz(6.2, -1.6)], turn=.7, **{"for": "on the lake's bottom, 4 m down, behind the anchor"}),
              dict(id="fish.a", kind="beast", at=[2.5, -6.0, -2.2], turn=1.2, **{"for": "a small fish of prey, over the cradle"}), dict(id="fish.b", kind="beast", at=[9.5, 1.0, -2.4], turn=-2.0, **{"for": "a small fish of prey, by the strongbox"}),
              dict(id="porch.sinks-slowly", kind="work", at=[round(v, 3) for v in h(-3.05, -1.6)], turn=round(H, 4), **{"for": "Sinks-Slowly at her rail, looking to the beach"}), dict(id="bed.sinks-slowly", kind="bed", at=[round(v, 3) for v in h(2.28, -1.44)], turn=0., **{"for": "her bed"})]
-    c_, b_, ft = cave.by_stalk(*cave.CUTTER, .05), cave.by_stalk(*cave.BASKET2, .05), throat.FOOT
+    c_, b_ = cave.by_stalk(*cave.CUTTER, .05), cave.by_stalk(*cave.SATCHEL, .05)
     spots += [dict(id="npc.mn02.moss-cutter", kind="person", at=ok((*c_[:2], .05)), turn=round(math.radians(cave.CUTTER[0])-H, 4), **{"for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"}),
-              dict(id="thing.mn02.moss-basket", kind="container", at=ok((*b_[:2], .05)), turn=round(math.radians(cave.BASKET2[0])-H, 4), **{"for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"}),
-              dict(id="marker.mn02.cave-beach", kind="area", at=ok(ft), turn=0., wide=[1.6, 5.0, 3.0], **{"for": "main quest 2: across the whole way at the throat's foot, x by y by up"})]
+              dict(id="thing.mn02.moss-satchel", kind="container", at=ok((*b_[:2], .05)), turn=round(math.radians(cave.SATCHEL[0])-H, 4), **{"for": "main quest 2: his satchel with the cut moss in it, the game's own, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"})]
     held = [dict(id="basket", base="ware:HungBasket", at=[*cave.BASKET[:2], round(cave.BASKET[2]-.722+.02, 3)], turn=0., scale=1., why="hung on the line that comes down out of the dark"),
             dict(id="window-lantern", base="King of the Murkmire.esp:0CC2AD", at=[round(v, 3) for v in h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.03)], turn=1.2, scale=1., why="the lamp in the window, hung inside from the wall's top pole"),
             dict(id="anchor", base="ArgoniaOwn.esp:00C000", at=[7.6, -2.2, round(bz(7.6, -2.2)+.40, 3)], turn=2.2, lean=1.35, scale=.7, why="an anchor on its side in the silt; bounds 2.4 by 1.8 by 2.7 m at full size: seat it on the bottom"),
-            dict(id="moss-basket", base="ware:DeepBasket", at=ok((*b_[:2], .05)), turn=round(math.radians(cave.BASKET2[0])-H, 4), scale=1., why="the moss-cutter's basket, open, the cut moss in it"),
             dict(id="strongbox", base="Skyrim.esm:09424C", at=[6.2, -1.6, bz(6.2, -1.6)], turn=.7, scale=1., why="the find below")]
     fires_ = [dict(id="window", kind="lantern", at=ok(h(afloat.LAMP[0]+.30, afloat.LAMP[1], 1.30)), light=True, shadow=True, fixture="held: the hanging lantern"),
               dict(id="stove", kind="shut", at=ok(h(2.93, .55, .35)), width=.4, light=True, light_at=ok(h(2.30, .55, .7)), fixture="held: the wood burner")]

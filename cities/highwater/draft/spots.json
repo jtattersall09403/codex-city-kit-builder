@@ -34,23 +34,6 @@
   "for": "from (-60, 40) to (-42, 15) nothing of the kit's stands: the road"
  },
  {
-  "id": "marker.mn02.curtain",
-  "need": "outpost-m11-m63",
-  "kind": "stand",
-  "at": [
-   -105409.4,
-   166302.6,
-   146.1
-  ],
-  "turn": -1.0052,
-  "metres": [
-   94.151,
-   1.68,
-   2.086
-  ],
-  "for": "main quest 2: where one stands on the broken leaf and looks at the dead curtain along its low rim"
- },
- {
   "id": "npc.mn02.crocodile-1",
   "need": "outpost-m11-m63",
   "kind": "beast",
@@ -415,7 +398,7 @@
   "for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"
  },
  {
-  "id": "thing.mn02.moss-basket",
+  "id": "thing.mn02.moss-satchel",
   "need": "outpost-m11-m63",
   "room": "rooms/Cavern",
   "kind": "container",
@@ -430,25 +413,7 @@
    10.452,
    0.05
   ],
-  "for": "main quest 2: his open basket with the cut moss in it, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
- },
- {
-  "id": "marker.mn02.cave-beach",
-  "need": "outpost-m11-m63",
-  "room": "rooms/Cavern",
-  "kind": "area",
-  "at": [
-   -2170.0,
-   0.0,
-   38.5
-  ],
-  "turn": 0.0,
-  "metres": [
-   -31.0,
-   0.0,
-   0.55
-  ],
-  "for": "main quest 2: across the whole way at the throat's foot, x by y by up"
+  "for": "main quest 2: his satchel with the cut moss in it, the game's own, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
  },
  {
   "id": "day.4",

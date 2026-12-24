@@ -483,7 +483,7 @@ def pads():
 
 
 MOSSY = 2                             # the stalk the living moss hangs from: the house is moored to it
-CUTTER, BASKET2 = (50., 1.55), (230., 1.05)          # on the broad leaf, degrees round the stalk and metres from its skin: where the moss-cutter sits looking out, and his basket with the stalk between
+CUTTER, SATCHEL = (50., 1.55), (230., 1.05)          # on the broad leaf, degrees round the stalk and metres from its skin: where the moss-cutter sits looking out, and his satchel with the stalk between
 
 
 def by_stalk(deg, off, z, n=MOSSY):
