@@ -192,7 +192,7 @@ def fitted(row, x0, x1, h):
     return 1 - lead - x0 / (g * f), g * f
 
 
-def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None, g=None):
+def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, rgb=None, g=None, top=False):
     """A flat painted strip standing proud of the wall."""
     a, b = TRIM.rows[row]
     u0 = (E.a @ E.d) / 4 if u0 is None else u0
@@ -200,10 +200,10 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
     if x1 - x0 > 9:         # a long strip in lengths, so a merged street or pyramid can be cut into pieces
         n = ceil((x1 - x0) / 6)
         for i in range(n):
-            band(m, E, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z, h, row, proud, y, u0, bottom, False, rgb, g)
+            band(m, E, x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n, z, h, row, proud, y, u0, bottom, False, rgb, g, top)
         if ends:
             for x, e in ((x0, 0), (x1, 1)):
-                band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb, g)
+                band(m, E, x - .001 * e, x + .001 * (1 - e), z, h, row, proud, y, u0, bottom, True, rgb, g, top)
         return
     p = [E.at(x0, f, z), E.at(x1, f, z), E.at(x1, f, z + h), E.at(x0, f, z + h)]
     g = g or 4 * h / ((b - a) * 4) if row in ('panels', 'fret', 'frieze') else 4        # figures keep their shape whatever height a band is drawn at
@@ -212,6 +212,10 @@ def band(m, E, x0, x1, z, h, row, proud, y=0., u0=None, bottom=True, ends=True, 
         s, t = TRIM.rows['stone']
         p = [E.at(x0, y, z), E.at(x1, y, z), E.at(x1, f, z), E.at(x0, f, z)]
         m.poly('trim', p, [(x0 / 4, s), (x1 / 4, s), (x1 / 4, s + proud / 4), (x0 / 4, s + proud / 4)], (0, 0, -1), .75)
+    if top:             # one that ends below the eye
+        s, t = TRIM.rows['stone']
+        p = [E.at(x0, f, z + h), E.at(x1, f, z + h), E.at(x1, y, z + h), E.at(x0, y, z + h)]
+        m.poly('trim', p, [(x0 / 4, s), (x1 / 4, s), (x1 / 4, s + proud / 4), (x0 / 4, s + proud / 4)], (0, 0, 1), rgb)
     if ends:
         for x, sg in ((x0, -1), (x1, 1)):
             p = [E.at(x, y, z), E.at(x, f, z), E.at(x, f, z + h), E.at(x, y, z + h)]
@@ -235,7 +239,7 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
             if not e:
                 band(m, E, x - (.001 if x else 0), x + (0 if x else .001), low - h, h, frieze_, p, y, bottom=False)
     if frieze == 'frieze':
-        band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False)
+        band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False, top=True)
     # butt joint: this side runs past the first corner and stops against the next side at the second
     course(m, E, x0 - ext0 * .34, x1 - ext1 * .38, low, CORNICE, .34, .72, CAP, y=y, lens=(1.0, 2.0), hide=('b' if m.lod else 'bd') + ('r' if ext1 else ''))
 
@@ -641,14 +645,18 @@ def swap(m, o, *block, **k):
     g = Mesh(0); g.r = m.r; g.block('trim', o, *block, **k)
 
 
-def socket(m, o, A, w=.40, h=.36, post=.13):
-    """The stone a post stands in: a battered foot, a worn collar, the post wedged tight and lashed over it."""
+def socket(m, o, A, w=.40, h=.36, post=.13, leg=None):
+    """The stone a post stands in: a battered foot, a worn collar, the post wedged tight and lashed over it. leg: the two ends of a post that leans, so that its rope goes round it as it stands."""
+    at_, B_ = o + Z * (h + .16), A
+    if leg is not None:
+        a, b = [np.asarray(q, float) for q in leg]; u = (b - a) / np.linalg.norm(b - a)
+        at_, B_ = a + u * ((at_[2] - a[2]) / u[2]), np.stack((A[:, 0], np.cross(u, A[:, 0]), u), 1)
     from worn import dressed
     if m.thrift:
         with aside(m, o):
             m.block('trim', o - Z * .04, A, (w + .06, w + .06, h * .60 + .04), STONE2, .035, .012, 'd', taper=.03)
             m.block('trim', o + Z * h * .56, A, (w - .05, w - .05, h * .44), CAP, .035, .012, 'd', taper=.03)
-            wrap(m, o + Z * (h + .16), A, post + .006, post + .006, 3)
+            wrap(m, at_, B_, post, post, 3)
         return
     with aside(m, o):
         dressed(m, 'trim', o - Z * .04, (w + .06, w + .06, h * .60 + .04), STONE2, A, r=.03, seg=.24, chips=0, taper=.03, top=False)
@@ -656,7 +664,7 @@ def socket(m, o, A, w=.40, h=.36, post=.13):
         for s in (-1, 1):
             c = o + A @ np.array((s * (post / 2 + .012), .01 * s, h - .02))
             m.block('wood', c, A, (.03, .075, .075), beam_uv, .006, .004, 'd', rgb=np.full(3, .9))
-        wrap(m, o + Z * (h + .16), A, post + .006, post + .006, 3)
+        wrap(m, at_, B_, post, post, 3)
 
 
 def braces(m, top, A, along, post=.13, reach=.42):
@@ -754,25 +762,26 @@ def timber_uv(f, x, y, w, h, k):
     return ((int(k * 8) + .5 + (x - w / 2) / q) / 8, (a + b) / 2 + (y - h / 2) / q * (b - a))
 
 
-def wrap(m, c, A, w, d, n=3, pitch=.055, out=.022, sides=0):
-    """Rope turned n times round a member at c. A's third column runs along it; sides > 0 for a round one of radius w."""
+def wrap(m, c, A, w, d, n=3, pitch=.05, out=.020, sides=0):
+    """Rope turned n times round a member at c, pulled tight: each turn a crest between two grooves that touch the wood. A's third column runs along the member; sides > 0 for a round one of radius w."""
     if m.lod:
         return
     v0, v1 = [v / 2 for v in WOOD['rope']]
     A = np.asarray(A, float)
     if sides:
-        P = [np.array((cos(i * 2 * pi / sides), sin(i * 2 * pi / sides), 0)) * (w + out) for i in range(sides)]
+        P = [np.array((cos(i * 2 * pi / sides), sin(i * 2 * pi / sides), 0)) * w for i in range(sides)]
     else:
-        x, y, c_ = w / 2 + out, d / 2 + out, .03
-        P = [np.array(q) for q in ((-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0))] if m.thrift else [np.array(q) for q in ((-x + c_, -y, 0), (x - c_, -y, 0), (x, -y + c_, 0), (x, y - c_, 0), (x - c_, y, 0), (-x + c_, y, 0), (-x, y - c_, 0), (-x, -y + c_, 0))]
+        P = [np.array(q, float) for q in ((-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0))]
+    off = [q / np.abs(q).max() for q in P]
+    tilt = m.r.uniform(-.08, .08)               # no two lashings lie at the same slant
     for i in range(n):
         z, u = (i - (n - 1) / 2) * pitch, m.r.random()
-        for p, q in zip(P, P[1:] + P[:1]):
-            L = np.linalg.norm(q - p)
-            slope = np.array((0, 0, m.r.uniform(-.004, .004)))
-            e = np.array((0, 0, pitch * .56))
-            g = np.array((q[1] - p[1], p[0] - q[0], 0)) / L
-            m.poly('wood', [c + A @ v for v in (p + (0, 0, z) - e, q + (0, 0, z) - e + slope, q + (0, 0, z) + e + slope, p + (0, 0, z) + e)], [(u, v1), (u + L / 2, v1), (u + L / 2, v0), (u, v0)], A @ g, m.r.uniform(.9, 1.1))
+        rings = [[p + o * e + (0, 0, z + h + p[0] * tilt) for p, o in zip(P, off)] for e, h in ((.002, -pitch / 2), (out, 0.), (.002, pitch / 2))]
+        tone = m.r.uniform(.88, 1.1)
+        for k in range(len(P)):
+            q = (k + 1) % len(P); L = np.linalg.norm(P[q] - P[k]); g = np.array((P[q][1] - P[k][1], P[k][0] - P[q][0], 0)) / L
+            for lo, hi, va, vb, dz in ((rings[0], rings[1], v1, (v0 + v1) / 2, -.6), (rings[1], rings[2], (v0 + v1) / 2, v0, .6)):
+                m.poly('wood', [c + A @ v for v in (lo[k], lo[q], hi[q], hi[k])], [(u, va), (u + L / 2, va), (u + L / 2, vb), (u, vb)], A @ ((g + (0, 0, dz)) / hypot(1, .6)), tone * (.82 if dz < 0 else 1.))
             u += L / 2
 
 

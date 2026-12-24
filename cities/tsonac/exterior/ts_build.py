@@ -1586,7 +1586,7 @@ def hide_frame(city, name, a, b, z, seed=0):
         tie(m, p + Z * (H + .02), .30, .17, np.stack((n, -d, Z), 1), 5, .018)
         if not city.lod:
             for s in (-1, 1):               # each leg stands in a worked stone, so it does not walk
-                K.socket(m, p + n * s * .81, np.stack((d, n, Z), 1), .34, .20, .15)
+                K.socket(m, p + n * s * .81, np.stack((d, n, Z), 1), .34, .20, .13, leg=(p + n * s * .85, p - n * s * .10 + Z * (H + .25)))
         m.hit(p + Z * 1.3, (.3, 1.5, 2.6), axes=np.stack((d, n, Z), 1))
     L = np.linalg.norm(b - a)
     k = max(4, round(L / 1.0))
