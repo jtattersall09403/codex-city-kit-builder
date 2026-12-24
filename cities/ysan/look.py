@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1]/"kits"/"core")]
 from lite.show import Stage  # noqa: E402
 
-VIEWS = dict(road=((-108, 14, 3.4), (-50, -5, 9), 24), sea=((52, -14, 1.8), (-30, 2, 8), 28), south=((-14, -72, 3), (-40, -3, 8), 24), end=((32, 4.3, 2.9), (-40, -2, 8), 28), island=((150, 4, 6), (-30, 0, 8), 50),
+VIEWS = dict(yard=((-48.5, 13.2, 4.1), (-60, 24, 3.6), 24), yard2=((-83.5, 14.5, 3.7), (-72, 24, 4.0), 22), way=((-95, 8.5, 3.6), (-70, -4, 7), 24), road=((-108, 14, 3.4), (-50, -5, 9), 24), sea=((52, -14, 1.8), (-30, 2, 8), 28), south=((-14, -72, 3), (-40, -3, 8), 24), end=((32, 4.3, 2.9), (-40, -2, 8), 28), island=((150, 4, 6), (-30, 0, 8), 50),
              root=((-24, -5, 3.0), (-8, 7, 3.4), 24), mouth=((5, 11, 1.9), (-8, 11, 3.4), 24), jaw=((1.5, 7.5, 2.0), (-4.5, 10.5, 1.4), 28), socket=((-14, 24, 3.4), (-9.5, 11, 5.4), 26),
              arch=((35, 14, 1.0), (30, 6, .4), 28), arch2=((31, 11.5, .9), (28.9, 6.4, .2), 30), deck=((0, 3.6, 2.9), (30, 4.6, 2.6), 24), cords=((25.5, 5.6, 2.9), (31, 2.4, 2.0), 26),
              hand=((-31, -31.5, 3.6), (-45, -20.5, 3.6), 24), feet=((-47, -44, 3.4), (-60, -20, 8.4), 22), scaffold=((-96, -34, 3.3), (-71, -19, 8), 24), back=((-52, 9, 4.1), (-62, -14, 10), 20), necktop=((-64.5, -9.6, 25.7), (-60.4, -14.2, 23.4), 20), neck=((-61.6, -12.8, 25.6), (-5, 6, 2), 20), rim=((-54, -34, 27), (-61.5, -13, 23.6), 34),
@@ -60,13 +60,13 @@ def sand():
         return x.outputs[2]
     z = N.new("ShaderNodeSeparateXYZ")
     L.new(g.outputs["Position"], z.inputs[0])
-    c = times(ramp(noise(.35), (.35, (.23, .185, .115)), (.68, (.33, .27, .18))), ramp(noise(45., detail=2.), (.35, (.72, .70, .68)), (.62, (1, 1, 1))))
+    c = times(ramp(noise(.55, detail=9.), (.38, (.21, .165, .10)), (.62, (.34, .28, .19))), ramp(noise(45., detail=2.), (.35, (.72, .70, .68)), (.62, (1, 1, 1))))
     c = times(c, ramp(z.outputs[2], (.12, (.42, .40, .40)), (.42, (1, 1, 1))))
     L.new(c, b.inputs["Base Color"])
     u, w = N.new("ShaderNodeBump"), N.new("ShaderNodeBump")
-    u.inputs["Strength"].default_value, u.inputs["Distance"].default_value = .5, .05
+    u.inputs["Strength"].default_value, u.inputs["Distance"].default_value = .55, .07
     w.inputs["Strength"].default_value, w.inputs["Distance"].default_value = .5, .012
-    L.new(noise(1.6, (1., 5., 1.), 3.), u.inputs["Height"])
+    L.new(noise(2.6, (1., 1.7, 1.), 6.), u.inputs["Height"])
     L.new(noise(40.), w.inputs["Height"])
     L.new(u.outputs[0], w.inputs["Normal"])
     L.new(w.outputs[0], b.inputs["Normal"])

@@ -407,7 +407,7 @@ def piers(M, R):
         o, T, U, N_ = np.array([*(m+n*.012), UP+1.18]), np.array([*t, 0]), np.array([0, 0, 1.]), np.array([*n, 0])
         k = 16
         a = np.linspace(0, math.tau, k+1)
-        gone = i in (3, 8)        # two have been levered out, and their beds are bare
+        gone = i == 3        # one has been levered out, and its bed is bare
         prof = [(.50, -.02), (.47, .07), (.37, .08), (.345, .02), (.30, .02)]+([(.27, .005), (.10, -.004), (0., -.004)] if gone else [(.27, .085), (.10, .13), (0., .135)])
         G = np.array([o+T*(np.cos(a)*u)[:, None]*1.02+U*(np.sin(a)*u)[:, None]*.92+N_*v for u, v in prof])
         col = np.array([.55, 1.02, 1.05, .45, .45, 1.0, 1.06, 1.06])[:, None, None]*np.array([1., .98, .93])*R.uniform(.85, 1.)

@@ -75,7 +75,7 @@ def pile(name, n, a, h, courses, gone, stair=False):
                 sea = edge and R.random() < (.22 if k < courses/2 else .07)       # some came up from the bight and have not been dressed again
                 mid = (np.array(lo)+hi)/2+push
                 yaw = spin(R.gauss(0, .012))
-                block(M, lo, hi, R, np.array([.70, .69, .60])*R.uniform(.80, 1.05) if sea else c, show=show, mat=SEA if sea else STONE, chip=.55, turn=(yaw, mid), wear=.045 if sea else .024)
+                block(M, lo, hi, R, np.array([.70, .69, .60])*R.uniform(.80, 1.05) if sea else c, show=show, mat=SEA if sea else STONE, chip=.8, turn=(yaw, mid), wear=.05 if sea else .032)
                 if not sea and R.random() < (.45 if h > .8 else .20):
                     knobs(M, R, lo, hi, yaw, mid, show, c)
                 if last and R.random() < .7:
