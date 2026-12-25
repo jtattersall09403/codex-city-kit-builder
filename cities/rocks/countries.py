@@ -245,7 +245,7 @@ def river_landmark():
     def shape(s, z, d):
         x = (s - L * .52) / 3.6; k = np.clip(np.searchsorted(b, z, 'right') - 1, 0, len(b) - 2); step = b[k]; chute = np.exp(-np.abs(x) ** 2.6); d = d - chute * (1.1 + .10 * step) + chute * .9 * ease(1 - (z - step) / .8) * (z < H - .3)
         t = np.clip((s - 3.) / run_, 0, 1) * H; q = ease((z - t + .12) / .18) * ease((t + 3. - z) / .7) * ease((s - 1.8) / .6) * ease((L - .8 - s) / .6); return d * (1 - q) + q * (np.minimum(d, .2) * .3 - 1.45 - .9 * chute)
-    m = run(C, seed, L, H, shape=shape, tris=5800, limit=9000, tint=RIVER.tint, cover=True, back=4.2, h=.14, most=90, solid=.7); m.deep = 2.4; return m
+    m = run(C, seed, L, H, shape=shape, tris=5800, limit=9000, tint=RIVER.tint, cover=True, back=4.2, h=.14, most=90); m.deep = 2.4; return m
 
 
 RIVER = Kind('banks-river', 'River', tint=river_tint, bank_tint=soil_tint, rubble='rubble', grit=(.23, .23, .215), grow=None, roots=(2.4, 1.1, .026), out=.3, fringe=1., limit=1180, talus=dict(worn=.22, sides=9, square=.5),
@@ -440,7 +440,7 @@ def ridge_tint(P, N, i):
 
 def slope(K, seed, length=10., high=3.6):
     """The long side of a tilted bed: a slab you can walk up, stepped where a sheet of it has gone."""
-    C = replace(K.cliff, lean=1.75, dip=0., beds=(.35, 1.), proud=.16, top=.06, joints=(2., 5.), setback=.18, block=.16, stagger=1., crack=(.08, .06), seam=(.05, .04), wear=.09, rough=(.12, .8), foot=(.5, .4), sway=.7, chip=.10, seed=K.cliff.seed + 7); m = run(C, seed, length, high, tris=int(74 * length), tint=K.tint, cover=False, back=2.2, seat=.8, h=.10, solid=.8); m.set_back = 1.75 * high + .6; return m
+    C = replace(K.cliff, lean=1.75, dip=0., beds=(.35, 1.), proud=.16, top=.06, joints=(2., 5.), setback=.18, block=.16, stagger=1., crack=(.08, .06), seam=(.05, .04), wear=.09, rough=(.12, .8), foot=(.5, .4), sway=.7, chip=.10, seed=K.cliff.seed + 7); m = run(C, seed, length, high, tris=int(74 * length), tint=K.tint, cover=False, back=2.2, seat=.8, h=.10); m.set_back = 1.75 * high + .6; return m
 
 
 def tilted(K, seed):
