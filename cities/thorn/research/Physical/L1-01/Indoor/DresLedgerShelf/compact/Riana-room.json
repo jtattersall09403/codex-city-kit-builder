@@ -1,0 +1,1476 @@
+{
+ "services": [
+  {
+   "service": "riana",
+   "reserves": [
+    "reading desk",
+    "reader access",
+    "records chest",
+    "visitor access",
+    "private container",
+    "archive access"
+   ]
+  }
+ ],
+ "exposure": 0.065,
+ "shell": "HomeThorn_Riana",
+ "exterior": "Riana",
+ "door": "Leaf",
+ "transform": [
+  -4.440892098500626e-16,
+  -4.697000000000001,
+  0.0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -4.440892098500626e-16,
+  -3.628000000000001,
+  0.032,
+  0
+ ],
+ "views": {
+  "Rise": [
+   [
+    -3.5655,
+    -0.513,
+    1.365
+   ],
+   [
+    -1.0055,
+    2.7670000000000003,
+    1.593
+   ],
+   20
+  ],
+  "Work": [
+   [
+    4.120000000000001,
+    -0.877,
+    1.55
+   ],
+   [
+    -3.9980000000000007,
+    0.175,
+    1.449
+   ],
+   19
+  ],
+  "Entry": [
+   [
+    -3.7090000000000005,
+    -1.502,
+    1.66
+   ],
+   [
+    4.0120000000000005,
+    -0.475,
+    1.446
+   ],
+   20
+  ],
+  "Service": [
+   [
+    -0.38,
+    -2.1000000000000005,
+    1.55
+   ],
+   [
+    -3.2000000000000006,
+    -3.8000000000000007,
+    1.09
+   ],
+   20
+  ],
+  "Loft": [
+   [
+    3.915000000000001,
+    -1.667,
+    4.984999999999999
+   ],
+   [
+    -4.119000000000001,
+    0.122,
+    4.813
+   ],
+   20
+  ],
+  "LedgerShelf": [
+   [
+    1.399590873718262,
+    2.268767175674438,
+    1.4428358602523803
+   ],
+   [
+    4.069590873718262,
+    1.7087671756744385,
+    1.0928358602523804
+   ],
+   26
+  ],
+  "ShelfJoints": [
+   [
+    2.9995908737182617,
+    1.0387671756744383,
+    1.2128358602523803
+   ],
+   [
+    4.039590873718262,
+    1.7087671756744385,
+    0.8928358602523804
+   ],
+   26
+  ],
+  "ShelfCrown": [
+   [
+    2.519590873718262,
+    1.3287671756744384,
+    1.7128358602523803
+   ],
+   [
+    4.039590873718262,
+    1.7087671756744385,
+    1.7328358602523803
+   ],
+   34
+  ],
+  "ShelfBase": [
+   [
+    2.649590873718262,
+    2.0887671756744384,
+    0.7528358602523804
+   ],
+   [
+    4.039590873718262,
+    1.7087671756744385,
+    0.30283586025238035
+   ],
+   34
+  ]
+ },
+ "reserves": [
+  {
+   "role": "reading desk",
+   "position": [
+    -3.2000000000000006,
+    -3.8000000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    1.56,
+    1.1,
+    1.53
+   ]
+  },
+  {
+   "role": "reader access",
+   "position": [
+    -3.2000000000000006,
+    -2.5900000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  },
+  {
+   "role": "records chest",
+   "position": [
+    3.2000000000000006,
+    -3.8600000000000008,
+    0.017,
+    0
+   ],
+   "extent": [
+    1.49,
+    0.89,
+    1.14
+   ]
+  },
+  {
+   "role": "visitor access",
+   "position": [
+    3.2000000000000006,
+    -2.770000000000001,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  },
+  {
+   "role": "private container",
+   "position": [
+    -3.2000000000000006,
+    -3.9750000000000005,
+    3.409,
+    0
+   ],
+   "extent": [
+    1.33,
+    0.74,
+    1.06
+   ]
+  },
+  {
+   "role": "archive access",
+   "position": [
+    -3.2000000000000006,
+    -2.880000000000001,
+    3.409,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  },
+  {
+   "role": "trial ledger shelf access",
+   "position": [
+    3.439590873718262,
+    1.7087671756744385,
+    0.015681488275527955,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  }
+ ],
+ "checks": {
+  "foot0": [
+   -3.0845000000000002,
+   3.5525000000000007,
+   0.0
+  ],
+  "landing0": [
+   3.0845000000000002,
+   3.5525000000000007,
+   3.4
+  ],
+  "centre": [
+   0,
+   0,
+   0.018
+  ],
+  "reader access": [
+   -3.2000000000000006,
+   -2.5900000000000007,
+   0.017
+  ],
+  "visitor access": [
+   3.2000000000000006,
+   -2.770000000000001,
+   0.017
+  ],
+  "loft": [
+   0,
+   -3.3900000000000006,
+   3.4
+  ],
+  "archive access": [
+   -3.2000000000000006,
+   -2.880000000000001,
+   3.409
+  ],
+  "trial ledger shelf access": [
+   3.439590873718262,
+   1.7087671756744385,
+   0.015681488275527955
+  ]
+ },
+ "routes": {
+  "rise0": [
+   [
+    -3.0845000000000002,
+    3.5525000000000007,
+    0.0
+   ],
+   [
+    -2.3635,
+    3.5525000000000007,
+    0.095
+   ],
+   [
+    2.3635,
+    3.5525000000000007,
+    3.318
+   ],
+   [
+    3.0845000000000002,
+    3.5525000000000007,
+    3.4
+   ]
+  ]
+ },
+ "parts": [],
+ "programme": {
+  "walls": [
+   [
+    "WDW",
+    "WWW",
+    "WWW",
+    "WWW"
+   ],
+   [
+    "WWW",
+    "WWW",
+    "WWW",
+    "WWW"
+   ]
+  ],
+  "style": [
+   "ochre",
+   "ochre"
+  ],
+  "tradition": "dres",
+  "trade": "riana",
+  "flue": null,
+  "rank": 1,
+  "paving": "clay",
+  "leaves": [
+   [
+    "Leaf",
+    0,
+    -4.697000000000001,
+    0,
+    3.141592653589793
+   ]
+  ],
+  "services": [
+   {
+    "service": "riana",
+    "reserves": [
+     "reading desk",
+     "reader access",
+     "records chest",
+     "visitor access",
+     "private container",
+     "archive access"
+    ]
+   }
+  ]
+ },
+ "slot": "Riana/entry.1",
+ "exteriorOrdinal": 102,
+ "exteriorPose": [
+  -40.197,
+  -57.999999999976026,
+  0.0,
+  -1.5707963268
+ ],
+ "galleries": [],
+ "name": "Riana",
+ "operator": "homestead",
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "reading desk",
+    "before": [
+     -3.2000000000000006,
+     -3.8000000000000007,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.007969,
+      "median": -0.004454,
+      "p90": -0.002926,
+      "medianGap": 0.004454
+     },
+     "collision": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "reader access",
+    "before": [
+     -3.2000000000000006,
+     -2.5900000000000007,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.005363,
+      "p90": -0.002636,
+      "medianGap": 0.005363
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/2": {
+    "role": "records chest",
+    "before": [
+     3.2000000000000006,
+     -3.8600000000000008,
+     0.017,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.005552,
+      "p90": -0.003367,
+      "medianGap": 0.005552
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/3": {
+    "role": "visitor access",
+    "before": [
+     3.2000000000000006,
+     -2.770000000000001,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.00654,
+      "p90": -0.00363,
+      "medianGap": 0.00654
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/4": {
+    "role": "private container",
+    "before": [
+     -3.2000000000000006,
+     -3.9750000000000005,
+     3.409,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014821,
+      "median": -0.012456,
+      "p90": -0.00977,
+      "medianGap": 0.012456
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0095,
+      "median": -0.0095,
+      "p90": -0.0095
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/5": {
+    "role": "archive access",
+    "before": [
+     -3.2000000000000006,
+     -2.880000000000001,
+     3.409,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.013267,
+      "median": -0.011117,
+      "p90": -0.009547,
+      "medianGap": 0.011117
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0095,
+      "median": -0.0095,
+      "p90": -0.0095
+     }
+    },
+    "status": "as drawn"
+   }
+  },
+  "baseMm": 3
+ },
+ "lights": [
+  {
+   "position": [
+    -3.2,
+    -4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -3.2000000000000006,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -2.783622174461934e-16,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    3.1999999999999997,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    5.567244348923868e-16,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.545999999999999,
+    3.200000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    8.350866523385803e-16,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -3.1999999999999993,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.2,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    0.0,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -3.2000000000000006,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -2.783622174461934e-16,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    3.1999999999999997,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    5.567244348923868e-16,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.545999999999999,
+    3.200000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    8.350866523385803e-16,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -3.1999999999999993,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  }
+ ],
+ "triangles": [
+  147003,
+  29238
+ ],
+ "boxes": 884,
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.01066,
+   "Rise": 1.00582,
+   "Work": 0.43925,
+   "Entry": 0.88903,
+   "Service": 1.53718,
+   "Loft": 0.67583
+  }
+ },
+ "revision": "574e9dbe77490fd1069c5fabdeddf9e8a4d389ff91eed30089070dc301ae1dd3",
+ "fixedFurnishings": [
+  {
+   "id": "DresLedgerShelfCompact-1",
+   "purpose": "provisional fixed ledger shelf trial, additional use; no confirmed placement",
+   "pose": [
+    4.199590873718262,
+    1.7087671756744385,
+    0.012835860252380371,
+    -1.5707963267948966
+   ],
+   "owner": null,
+   "ownerForm": null,
+   "actualForm": null,
+   "geometry": "STAT",
+   "fulfills": [],
+   "additionalUseConfirmed": false,
+   "surfaces": [
+    {
+     "id": "ledger-low",
+     "signature": "STAT",
+     "supportZ": 0.34,
+     "polygons": [
+      [
+       [
+        -0.34,
+        -0.17,
+        0.34
+       ],
+       [
+        0.34,
+        -0.17,
+        0.34
+       ],
+       [
+        0.34,
+        0.157,
+        0.34
+       ],
+       [
+        -0.34,
+        0.157,
+        0.34
+       ]
+      ]
+     ],
+     "surfaceThicknessMetres": 0.06,
+     "load": "Ordinary loose books, small urns and ledgers; measured fit",
+     "nativeReference": null,
+     "fixtureAnimation": null,
+     "movingParts": [],
+     "looseItems": "native separately",
+     "contactFrame": "Local xyz metres; +Z up; -Y user side",
+     "topRayRanges": {
+      "0": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "1": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "collision": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      }
+     },
+     "overheadRayRanges": {
+      "0": {
+       "samples": 153,
+       "minClearHeight": 0.3677436411380768,
+       "maxClearHeight": 0.4608082175254822
+      },
+      "1": {
+       "samples": 153,
+       "minClearHeight": 0.36768049001693726,
+       "maxClearHeight": 0.46017974615097046
+      },
+      "collision": {
+       "samples": 153,
+       "minClearHeight": 0.36900001764297485,
+       "maxClearHeight": 0.46000000834465027
+      }
+     },
+     "clearHeightMetres": 0.36768049001693726,
+     "roomPolygons": [
+      [
+       [
+        4.029590873718262,
+        2.0487671756744383,
+        0.3528358602523804
+       ],
+       [
+        4.029590873718262,
+        1.3687671756744384,
+        0.3528358602523804
+       ],
+       [
+        4.356590873718262,
+        1.3687671756744384,
+        0.3528358602523804
+       ],
+       [
+        4.356590873718262,
+        2.0487671756744383,
+        0.3528358602523804
+       ]
+      ]
+     ],
+     "roomSupportZ": 0.3528358602523804
+    },
+    {
+     "id": "ledger-middle",
+     "signature": "STAT",
+     "supportZ": 0.86,
+     "polygons": [
+      [
+       [
+        -0.34,
+        -0.17,
+        0.86
+       ],
+       [
+        0.34,
+        -0.17,
+        0.86
+       ],
+       [
+        0.34,
+        0.157,
+        0.86
+       ],
+       [
+        -0.34,
+        0.157,
+        0.86
+       ]
+      ]
+     ],
+     "surfaceThicknessMetres": 0.06,
+     "load": "Ordinary loose books, small urns and ledgers; measured fit",
+     "nativeReference": null,
+     "fixtureAnimation": null,
+     "movingParts": [],
+     "looseItems": "native separately",
+     "contactFrame": "Local xyz metres; +Z up; -Y user side",
+     "topRayRanges": {
+      "0": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "1": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "collision": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      }
+     },
+     "overheadRayRanges": {
+      "0": {
+       "samples": 153,
+       "minClearHeight": 0.38749900460243225,
+       "maxClearHeight": 0.48325538635253906
+      },
+      "1": {
+       "samples": 153,
+       "minClearHeight": 0.3875042796134949,
+       "maxClearHeight": 0.4829367697238922
+      },
+      "collision": {
+       "samples": 153,
+       "minClearHeight": 0.38899996876716614,
+       "maxClearHeight": 0.48000001907348633
+      }
+     },
+     "clearHeightMetres": 0.38749900460243225,
+     "roomPolygons": [
+      [
+       [
+        4.029590873718262,
+        2.0487671756744383,
+        0.8728358602523804
+       ],
+       [
+        4.029590873718262,
+        1.3687671756744384,
+        0.8728358602523804
+       ],
+       [
+        4.356590873718262,
+        1.3687671756744384,
+        0.8728358602523804
+       ],
+       [
+        4.356590873718262,
+        2.0487671756744383,
+        0.8728358602523804
+       ]
+      ]
+     ],
+     "roomSupportZ": 0.8728358602523804
+    },
+    {
+     "id": "ledger-high",
+     "signature": "STAT",
+     "supportZ": 1.4,
+     "polygons": [
+      [
+       [
+        -0.34,
+        -0.17,
+        1.4
+       ],
+       [
+        0.34,
+        -0.17,
+        1.4
+       ],
+       [
+        0.34,
+        0.157,
+        1.4
+       ],
+       [
+        -0.34,
+        0.157,
+        1.4
+       ]
+      ]
+     ],
+     "surfaceThicknessMetres": 0.06,
+     "load": "Ordinary loose books, small urns and ledgers; measured fit",
+     "nativeReference": null,
+     "fixtureAnimation": null,
+     "movingParts": [],
+     "looseItems": "native separately",
+     "contactFrame": "Local xyz metres; +Z up; -Y user side",
+     "topRayRanges": {
+      "0": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "1": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      },
+      "collision": {
+       "topSamples": 153,
+       "maxTopDelta": 0.0
+      }
+     },
+     "overheadRayRanges": {
+      "0": {
+       "samples": 153,
+       "minClearHeight": 0.4223850667476654,
+       "maxClearHeight": 0.5799070596694946
+      },
+      "1": {
+       "samples": 153,
+       "minClearHeight": 0.41609126329421997,
+       "maxClearHeight": 0.5799999833106995
+      },
+      "collision": {
+       "samples": 153,
+       "minClearHeight": 0.41700002551078796,
+       "maxClearHeight": 0.5799999833106995
+      }
+     },
+     "clearHeightMetres": 0.41609126329421997,
+     "roomPolygons": [
+      [
+       [
+        4.029590873718262,
+        2.0487671756744383,
+        1.4128358602523803
+       ],
+       [
+        4.029590873718262,
+        1.3687671756744384,
+        1.4128358602523803
+       ],
+       [
+        4.356590873718262,
+        1.3687671756744384,
+        1.4128358602523803
+       ],
+       [
+        4.356590873718262,
+        2.0487671756744383,
+        1.4128358602523803
+       ]
+      ]
+     ],
+     "roomSupportZ": 1.4128358602523803
+    }
+   ],
+   "user": [
+    3.439590873718262,
+    1.7087671756744385,
+    0.015681488275527955,
+    1.5707963267948966
+   ],
+   "sourceAtlas": "981236185cc71e113c5e3daa4f5b5d1360dfaf17fdf873caecba1724c3b3596a",
+   "userFacingRoomXYZ": [
+    1.0,
+    6.123233995736766e-17,
+    0.0
+   ],
+   "userPositionConvention": "standing capsule; face +Y in stock local frame",
+   "nativeRecordStatus": "Unbound; separately generated static, no native interaction.",
+   "measurements": {
+    "floors": {
+     "0": {
+      "min": 0.010210923850536346,
+      "max": 0.012835860252380371,
+      "samples": 45
+     },
+     "1": {
+      "min": 0.01029251515865326,
+      "max": 0.012757837772369385,
+      "samples": 45
+     },
+     "collision": {
+      "min": 0.0,
+      "max": 0.0,
+      "samples": 45
+     }
+    },
+    "assembled": {
+     "0": {
+      "triangles": 6277,
+      "bounds": [
+       [
+        -0.5421972274780273,
+        -0.2513663291931154,
+        -0.012000000104308128
+       ],
+       [
+        0.543115496635437,
+        0.24445848464965805,
+        2.05020534992218
+       ]
+      ],
+      "topSamples": 459,
+      "maxTopDelta": 0.0,
+      "footSamples": 45,
+      "maxPossibleFootGap": -0.009375061839818954
+     },
+     "1": {
+      "triangles": 2412,
+      "bounds": [
+       [
+        -0.541717529296875,
+        -0.25137085914611834,
+        -0.012000000104308128
+       ],
+       [
+        0.5429983139038086,
+        0.24436168670654282,
+        2.0517269372940063
+       ]
+      ],
+      "topSamples": 459,
+      "maxTopDelta": 0.0,
+      "footSamples": 45,
+      "maxPossibleFootGap": -0.009456649422645569
+     },
+     "collision": {
+      "triangles": 768,
+      "bounds": [
+       [
+        -0.5399999618530273,
+        -0.23500008583068868,
+        -0.012000000104308128
+       ],
+       [
+        0.5399999618530273,
+        0.24199991226196274,
+        2.0499998331069946
+       ]
+      ],
+      "topSamples": 459,
+      "maxTopDelta": 0.0,
+      "footSamples": 45,
+      "maxPossibleFootGap": 0.0008358582854270935
+     }
+    },
+    "clearance": "clear",
+    "wall": {
+     "userFloorMin": 0.0,
+     "userFloorMax": 0.014681488275527954,
+     "userFloorRays": 507,
+     "backingMin": 0.14844486117362976,
+     "backingMax": 0.21805405616760254,
+     "backingRays": 15,
+     "floorMin": 0.0,
+     "floorMax": 0.012835860252380371,
+     "floorRays": 135
+    }
+   }
+  }
+ ],
+ "visibility": null
+}

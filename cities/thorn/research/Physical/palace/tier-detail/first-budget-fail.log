@@ -1,0 +1,65 @@
+test_actual_pylon_open_bore (test_palace_tier.PalaceTier.test_actual_pylon_open_bore) ... ok
+test_door_and_occupied_alternate_gallery (test_palace_tier.PalaceTier.test_door_and_occupied_alternate_gallery) ... ok
+test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) ... 
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='tier', mode='near') ... FAIL
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='tier', mode='mid') ... FAIL
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='gallery', mode='near') ... FAIL
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='gallery', mode='mid') ... FAIL
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='pylon', mode='mid') ... FAIL
+  test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='upper', mode='mid') ... FAIL
+test_floor_deck_and_roof_supported (test_palace_tier.PalaceTier.test_floor_deck_and_roof_supported) ... ok
+test_invalid_envelopes (test_palace_tier.PalaceTier.test_invalid_envelopes) ... ok
+test_side_stair_treads_turn_and_guards (test_palace_tier.PalaceTier.test_side_stair_treads_turn_and_guards) ... ok
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='tier', mode='near')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 35823 not less than 32000
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='tier', mode='mid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 8972 not less than 6500
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='gallery', mode='near')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 14357 not less than 12500
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='gallery', mode='mid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 4988 not less than 3700
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='pylon', mode='mid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 4536 not less than 4000
+
+======================================================================
+FAIL: test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) (name='upper', mode='mid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/palace-detail14/trial/test_palace_tier.py", line 40, in test_envelopes_and_budget
+    self.assertLess(len(t),cap[1] if mode=='mid' else cap[0])
+AssertionError: 4392 not less than 4000
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.694s
+
+FAILED (failures=6)

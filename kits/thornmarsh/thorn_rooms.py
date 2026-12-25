@@ -49,7 +49,7 @@ COUNTERS = {'inn','apothecary','one','trader','factor','ulvarys','cardruhn','smi
 BEDS = {'inn','home','guard','safehouse','chainbreakers'}
 
 
-def survey(b,source):
+def survey(b,source,*,expected=None):
     w,d,n = b['w'],b['d'],b['levels']
     check(all(type(v) is int for v in (w,d,n)) and w in (3,5)
           and d in (2,3) and n in (1,2), b['id'], 'unsupported spans')
@@ -60,6 +60,8 @@ def survey(b,source):
     family = 'palace' if style=='temple' else style
     prefix = 'Tm'+family.title()
     parts = {prefix+'Entry':'plasterentry', prefix+'Light':'plasterlight'}
+    if expected is not None:
+        parts[prefix+'Solid']='plastersolid'
     rows = []
     for key,*pose in source['layout']:
         if pose[4]!=b['id']:
@@ -70,6 +72,10 @@ def survey(b,source):
                              centre=[b['x'],b['y'],b['z']],yawDegrees=math.degrees(b['a'])))
     walls = [['W'*k for k in (w,d,w,d)] for _ in range(n)]
     walls[0][0] = 'W'*(w//2)+'D'+'W'*(w//2)
+    if expected is not None:
+        check(sum(row[0] in parts.values() for row in rows)==2*(w+d)*n,
+              b['id'],'missing physical panel')
+        walls = expected
     check(actual['walls']==walls, b['id'], 'window or door mismatch')
     return dict(walls=actual['walls'], style=[MATERIALS[style]]*n, tradition=style, trade=service,
                 flue=None, rank=2 if style in ('temple','palace') else 1,
@@ -436,9 +442,9 @@ def visibility(folder,model,record):
     return report
 
 
-def bind(b,source):
+def bind(b,source,*,expected=None,cell_type=None):
     host = roomkit.valid(b['id'])
-    cell = Cell(host,survey(b,source))
+    cell = (cell_type or Cell)(host,survey(b,source,expected=expected))
     cell.shell = roomkit.valid('HomeThorn_'+host)
     record = cell.room()
     record.update(roomkit.exterior(source,record),name=host,operator='homestead')
@@ -451,8 +457,8 @@ def bind(b,source):
     return record,cell.build
 
 
-def bake_one(output,b,source,meta):
-    record,build = bind(b,source)
+def bake_one(output,b,source,meta,*,expected=None,cell_type=None):
+    record,build = bind(b,source,expected=expected,cell_type=cell_type)
     key = record['shell']
     folder = output/key
     layout = [[key,0,0,0,0,b['id'],1,1,1],['Leaf',*record['transform'],b['id'],1,1,1]]
@@ -462,7 +468,9 @@ def bake_one(output,b,source,meta):
     for role,field in [('load','transform'),('arrival','arrival')]:
         rows = [p for tag,*p in sockets if tag==role]
         check(len(rows)==1 and np.allclose(rows[0],record[field],rtol=0,atol=.0001),key,role)
-    check(sum(tag=='daylight' for tag,*_ in sockets)==2*(b['w']+b['d'])*b['levels']-1,key,'window count')
+    windows = (sum(run.count('W') for course in expected for run in course)
+               if expected is not None else 2*(b['w']+b['d'])*b['levels']-1)
+    check(sum(tag=='daylight' for tag,*_ in sockets)==windows,key,'window count')
     record.update(lights=roomkit.lights('homestead',model),triangles=counts,
                   boxes=sum(len(model['pieces'][row[0]]['hulls']) for row in layout),
                   enclosure=roomkit.enclosure(folder,record,model),

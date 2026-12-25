@@ -1,0 +1,47 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "height": 1.8285714285714285,
+  "step": 0.45714285714285713,
+  "slopeDegrees": 45,
+  "cell": 0.05714285714285714,
+  "cellHeight": 0.02857142857142857
+ },
+ "scope": "Local metres. Arrival round trips on strongly connected Recast compact spans, separate visible and collision streams. Swept actor disk above step height with sampled floor bearing. Excludes future objects, animation, runtime navigation and external links.",
+ "rooms": {
+  "HomeThorn_Ulvarys": {
+   "name": "HomeThorn_Ulvarys",
+   "slot": "Ulvarys/entry.1",
+   "revision": "3d43c9cbbac81120e0d5b7c35a3abd4df53138ee5eb3595730dbce0e3c578257",
+   "stations": 15,
+   "lineCount": 6,
+   "key": "f8e4dfa22bebff4d9d553910fc5f0ae9e3ddf23499460661889b3e3cb57c72c2",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Ulvarys/f8e4dfa22bebff4d9d553910fc5f0ae9e3ddf23499460661889b3e3cb57c72c2.json",
+   "seconds": 3.253
+  },
+  "HomeThorn_Riana": {
+   "name": "HomeThorn_Riana",
+   "slot": "Riana/entry.1",
+   "revision": "574e9dbe77490fd1069c5fabdeddf9e8a4d389ff91eed30089070dc301ae1dd3",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "24a6581b8bd2c7434dedbc08ee6729aaedeada2c244004962583e1d3db5936e4",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Riana/24a6581b8bd2c7434dedbc08ee6729aaedeada2c244004962583e1d3db5936e4.json",
+   "seconds": 1.003
+  }
+ },
+ "tested": 2,
+ "clear": 2
+}

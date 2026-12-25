@@ -1,0 +1,216 @@
+{
+ "room": "Hearing",
+ "about": "people wait here to be heard; nothing stands where a person is let go",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "offerings",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: petals, incense, candles, small bowls of oil"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "offerings",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "offerings",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "kitchen",
+   "owner": "the Vicecanons",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
+  },
+  {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "bench-1",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-1-spot"
+   },
+   "user": "the Vicecanons",
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -3.349,
+    2.721,
+    -0.0,
+    6.2586
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "bench-2",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-2-spot"
+   },
+   "user": "the Vicecanons",
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -13.735,
+    0.583,
+    -0.0,
+    1.5284
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "small-table-1",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "small-table-1-spot"
+   },
+   "user": "the Vicecanons",
+   "why": "where the reckoning is done",
+   "pose": [
+    15.006,
+    3.066,
+    -0.001,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "small-table-1-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "small-table-1",
+    "side": "front"
+   },
+   "user": "the Vicecanons",
+   "why": "whoever works at the table",
+   "pose": [
+    15.006,
+    2.384,
+    -0.001,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "small-table-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "small-table-1"
+   },
+   "goods": "papers",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the day's counting"
+  },
+  {
+   "id": "rugs-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-1"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-2"
+   },
+   "goods": "for sale",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

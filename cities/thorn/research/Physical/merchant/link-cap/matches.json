@@ -1,0 +1,170 @@
+{
+ "A1": {
+  "feature": "Long clay roof ridge, first rolls and sky",
+  "image": "upper.jpg",
+  "rect": [
+   0,
+   0.12,
+   0.28,
+   0.25
+  ],
+  "note": "Long shallow ridge and row of raised clay rolls correspond.",
+  "defects": [
+   "Reference fine irregular moss and chipped rounded roll ends are less prominent; actual ridge surface broadly mottled and thin joins."
+  ]
+ },
+ "B1": {
+  "feature": "Swept roof ridge towards lifted verge",
+  "image": "upper.jpg",
+  "rect": [
+   0.24,
+   0.06,
+   0.34,
+   0.3
+  ],
+  "note": "Continuous upward curve retained, all roof triangles byte-identical.",
+  "defects": [
+   "Study weather-speckled ridge has more irregular edges and local moss; actual seam and curvature simplified."
+  ]
+ },
+ "C1": {
+  "feature": "Raised verge and contextual stair",
+  "image": "upper.jpg",
+  "rect": [
+   0.43,
+   0,
+   0.31,
+   0.38
+  ],
+  "note": "Full unchanged silhouette, inclined roof end and mock stair still visible.",
+  "defects": [
+   "Study chipped ridge and busy tread nosing; actual stair remains the temporary sample, and mid loses tread articulation."
+  ]
+ },
+ "D1": {
+  "feature": "Outer red shade with brackets against sky",
+  "image": "upper.jpg",
+  "rect": [
+   0.83,
+   0.14,
+   0.17,
+   0.29
+  ],
+  "note": "Surviving outer cloth and bracket retained; sheltered sides unchanged.",
+  "defects": [
+   "Canvas needs stronger fold, brass end and hem detail; upper sky still misses actual city context."
+  ]
+ },
+ "A2": {
+  "feature": "Clay half-round roll rhythm and tile beds",
+  "image": "upper.jpg",
+  "rect": [
+   0,
+   0.22,
+   0.28,
+   0.48
+  ],
+  "note": "Raised courses and narrower rolls modelled; no masonry intrudes.",
+  "defects": [
+   "Study has finescale chipped clay, discontinuous water marks and individual roll ends; actual tile textures more regular and smoother."
+  ]
+ },
+ "B2": {
+  "feature": "Clay tiles at sloped roof rake",
+  "image": "upper.jpg",
+  "rect": [
+   0.24,
+   0.22,
+   0.34,
+   0.48
+  ],
+  "note": "Roof runoff retained to swept eave without old stone projection through tiles.",
+  "defects": [
+   "Study has darker moss and varied chip ends. Actual neat round roll profile repeats at same spacing."
+  ]
+ },
+ "C2": {
+  "feature": "Sloped stone shoulder under untouched verge",
+  "image": "upper.jpg",
+  "rect": [
+   0.49,
+   0.34,
+   0.35,
+   0.36
+  ],
+  "note": "Lowered shoulder meets the masonry pier under the full verge; measured roof clearance 68.938 mm minimum over both visual cuts.",
+  "defects": [
+   "Reference has a more dressed, locally chipped bevel and dirt at the join; actual thin seam breaks and simpler sloped profile need polish."
+  ]
+ },
+ "D2": {
+  "feature": "Straight stone cap, paving behind and outer canvas",
+  "image": "upper.jpg",
+  "rect": [
+   0.72,
+   0.35,
+   0.28,
+   0.4
+  ],
+  "note": "Straight cap and repeated stone matte courses remain.",
+  "defects": [
+   "Study stone retains more alternating coarse blocks, moss and sharper bevel; provisional deck and sky context unchanged."
+  ]
+ },
+ "A3": {
+  "feature": "Vault crown, dressed stone band and wood eave",
+  "image": "upper.jpg",
+  "rect": [
+   0,
+   0.61,
+   0.3,
+   0.39
+  ],
+  "note": "Stone arch and layered clay eave over opening are retained.",
+  "defects": [
+   "Study hand-worked dark timber grain, coarse stone edges and grime have greater detail; actual relief is weaker."
+  ]
+ },
+ "B3": {
+  "feature": "Roof timber trim, triangular vents and arch impost",
+  "image": "upper.jpg",
+  "rect": [
+   0.23,
+   0.57,
+   0.32,
+   0.43
+  ],
+  "note": "Triangular recess band under eave and arch ring remain.",
+  "defects": [
+   "Deep trim and dark wood finish need more varied section, bevel, and staining; archive shows existing very regular arch courses."
+  ]
+ },
+ "C3": {
+  "feature": "Pier meeting sloped red/drip bands and ochre vent wall",
+  "image": "upper.jpg",
+  "rect": [
+   0.48,
+   0.55,
+   0.35,
+   0.45
+  ],
+  "note": "Curved eave terminates onto continuous lowered screen cap bands with roof held clear.",
+  "defects": [
+   "Study smaller-scale chipped and moss-covered lip with thicker shaped layers; actual junction has thin dark cap seam and uniform red trim."
+  ]
+ },
+ "D3": {
+  "feature": "Dressed triangular vents across battered ochre screen",
+  "image": "upper.jpg",
+  "rect": [
+   0.71,
+   0.58,
+   0.29,
+   0.42
+  ],
+  "note": "Shallow triangles and continuous straight cap remain; both actual cuts keep silhouette.",
+  "defects": [
+   "Study stronger stone facets and plaster repair scale; actual ochre stains more repetitive; triangular recesses still shallow."
+  ]
+ }
+}

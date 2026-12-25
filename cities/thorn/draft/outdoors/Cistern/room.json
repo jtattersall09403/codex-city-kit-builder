@@ -1,0 +1,236 @@
+{
+ "shell": "Cistern",
+ "title": "Cistern",
+ "outdoors": true,
+ "world": [
+  206036.3,
+  162852.2,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the water carriers",
+ "arrival": [
+  0.318,
+  0.826,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "GableRow",
+   "kind": "way in",
+   "position": [
+    0.677,
+    1.759,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.318,
+    0.826,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "TollArch",
+   "kind": "way in",
+   "position": [
+    1.584,
+    7.612,
+    0.105,
+    0.0
+   ],
+   "arrival": [
+    1.38,
+    6.633,
+    0.105,
+    0.0
+   ]
+  },
+  {
+   "slot": "Petitioners",
+   "kind": "way in",
+   "position": [
+    4.78,
+    6.307,
+    0.061,
+    0.0
+   ],
+   "arrival": [
+    4.176,
+    5.51,
+    0.061,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltCourt",
+   "kind": "way in",
+   "position": [
+    -1.795,
+    -6.337,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -1.522,
+    -5.375,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    4.548,
+    1.037,
+    0.812,
+    2.042
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier1",
+   "position": [
+    6.013,
+    2.479,
+    0.49,
+    2.042
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.22
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier2",
+   "position": [
+    6.28,
+    2.616,
+    0.73,
+    2.042
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    3.865,
+    -4.249,
+    0.812,
+    0.7854
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2-tier1",
+   "position": [
+    5.689,
+    -5.197,
+    0.49,
+    0.7854
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.22
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2-tier2",
+   "position": [
+    5.901,
+    -5.409,
+    0.73,
+    0.7854
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "tall-jar-1-spot",
+   "position": [
+    -7.142,
+    -1.206,
+    0.0,
+    4.7398
+   ],
+   "extent": [
+    0.56,
+    0.71,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "hi": [
+    8.0,
+    8.0,
+    4.0
+   ],
+   "floor": 197.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the water carriers",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the water carriers",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

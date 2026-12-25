@@ -25,7 +25,7 @@ def streams(atlas):
 
 class PrisonReturns(unittest.TestCase):
     def test_seats_and_openings(self):
-        plot = next(b for b in roomkit.read(ROOT/'cities/thorn/plan.json')['buildings']
+        plot = next(b for b in roomkit.read(ROOT/'tests/fixtures/thorn-compact.json')['buildings']
                     if b['service']=='bond')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

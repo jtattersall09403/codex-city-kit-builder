@@ -1,0 +1,37 @@
+{
+ "room": "BarrackWalk",
+ "about": "the watch's stores and washing",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  },
+  {
+   "id": "crates-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-2"
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

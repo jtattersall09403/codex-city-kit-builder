@@ -1,0 +1,4 @@
+Meshes: [('MothWatch', [19482, 2316], [11, 11]), ('MothWater', [10418, 1356], [6, 6]), ('MothBay', [3981, 312], [5, 5]), ('MothReturn', [3657, 312], [5, 5]), ('MothTower', [13184, 1848], [5, 5]), ('MothBar', [1274, 360], [6, 6]), ('MothBarClosedProof', [1294, 360], [6, 6])]
+Textures: ['ashlar', 'bronze', 'cedar', 'endgrain', 'freestone', 'iron', 'ivory', 'madder', 'oak', 'patina', 'shadow', 'smoked', 'splash', 'worn']
+Prepared candidate-only object LOD:  [('MothWatch', [48, 48]), ('MothWater', [26, 26]), ('MothBay', [10, 10]), ('MothReturn', [10, 10]), ('MothTower', [10, 10])]
+Need runtime DOOR and MothBar separation: [] ['MothBar', 'MothBarClosedProof']

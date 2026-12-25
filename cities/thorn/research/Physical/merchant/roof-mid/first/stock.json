@@ -1,0 +1,123 @@
+[
+ {
+  "depth": 1,
+  "end": true,
+  "pose": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "countsBefore": [
+   8878,
+   1000
+  ],
+  "countsAfter": [
+   8878,
+   1576
+  ],
+  "calls": 24,
+  "crestSamples": 120,
+  "exposedCrests": 120,
+  "minCrestLift_m": 0.0631561279296875,
+  "medianCrestLift_m": 0.09662723541259766,
+  "footSamples": 240,
+  "seatedFeet": 240,
+  "minimumFootEmbed_m": 0.020065225927265673,
+  "medianFootEmbed_m": 0.06508626611523438,
+  "meanNearErrorBefore_m": 0.09030500799417496,
+  "meanNearErrorAfter_m": 0.0188624057918787,
+  "maximumNearErrorAfter_m": 0.027208328247070312,
+  "materials": [
+   "oak",
+   "endgrain",
+   "smoked",
+   "ochre",
+   "patina",
+   "bronze"
+  ],
+  "nearByteIdentical": true,
+  "hullsIdentical": true,
+  "socketsIdentical": true
+ },
+ {
+  "depth": 2,
+  "end": false,
+  "pose": [
+   4.0,
+   -3.0,
+   2.0,
+   0.91
+  ],
+  "countsBefore": [
+   10187,
+   448
+  ],
+  "countsAfter": [
+   10187,
+   1104
+  ],
+  "calls": 20,
+  "crestSamples": 220,
+  "exposedCrests": 220,
+  "minCrestLift_m": 0.06115531921386719,
+  "medianCrestLift_m": 0.08771991729736328,
+  "footSamples": 440,
+  "seatedFeet": 440,
+  "minimumFootEmbed_m": 0.042054299781249416,
+  "medianFootEmbed_m": 0.07542467899267566,
+  "meanNearErrorBefore_m": 0.09686246514320374,
+  "meanNearErrorAfter_m": 0.01876983605325222,
+  "maximumNearErrorAfter_m": 0.026988983154296875,
+  "materials": [
+   "oak",
+   "smoked",
+   "endgrain",
+   "patina"
+  ],
+  "nearByteIdentical": true,
+  "hullsIdentical": true,
+  "socketsIdentical": true
+ },
+ {
+  "depth": 3,
+  "end": true,
+  "pose": [
+   -4.0,
+   3.0,
+   1.0,
+   1.82
+  ],
+  "countsBefore": [
+   23858,
+   2368
+  ],
+  "countsAfter": [
+   23858,
+   3904
+  ],
+  "calls": 24,
+  "crestSamples": 408,
+  "exposedCrests": 408,
+  "minCrestLift_m": 0.030818939208984375,
+  "medianCrestLift_m": 0.0832204818725586,
+  "footSamples": 816,
+  "seatedFeet": 816,
+  "minimumFootEmbed_m": 0.012584721937832999,
+  "medianFootEmbed_m": 0.07942034109179663,
+  "meanNearErrorBefore_m": 0.09349207580089569,
+  "meanNearErrorAfter_m": 0.01902911625802517,
+  "maximumNearErrorAfter_m": 0.028589248657226562,
+  "materials": [
+   "oak",
+   "endgrain",
+   "smoked",
+   "ochre",
+   "patina",
+   "bronze"
+  ],
+  "nearByteIdentical": true,
+  "hullsIdentical": true,
+  "socketsIdentical": true
+ }
+]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/thorn-keep19/stage/old_keep_review.py", line 153, in <module>
+    run(args.out,args.baseline)
+  File "/tmp/thorn-keep19/stage/old_keep_review.py", line 142, in run
+    rr['physical']=measure(r,m,alt);print(name,rr['before'],rr['after'],rr['physical']['bayBearing'],flush=True)
+                   ^^^^^^^^^^^^^^^^
+  File "/tmp/thorn-keep19/stage/old_keep_review.py", line 92, in measure
+    assert minrelief>.025 and minback>.02,(key,lod,minrelief,minback)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('OldKeepEntry', 0, 0.09698832035064697, -0.2469043880701065)

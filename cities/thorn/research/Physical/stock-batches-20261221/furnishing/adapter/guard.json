@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "readbackSHA256": "5912d46ba37d7f292686b4781776e592dedab1c71771726911bf4694bdb45b1f",
+  "fixtures": {
+    "HomeThorn_Riana/DresLedgerShelfCompact-1": {
+      "piece": "DresLedgerShelfCompact",
+      "revision": "527e8a9cc94fb88a9e824516bb2eccf13b0f33d9365aa1d70867b115ebb277d6",
+      "fixtureSHA256": "cfd8c8df1d06abecfcc61207253b32acbab7e82dc5386ad8ce67c6ad328b041d",
+      "near": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023",
+      "mid": "5db6cd931fa904ed480b216798b06314415cbdaa0fa91a772a2bb095065090e2"
+    },
+    "HomeThorn_Ulvarys/DresLedgerShelfCompact-1": {
+      "piece": "DresLedgerShelfCompact",
+      "revision": "7601b5a71f6de8bda9c2ee164a618a79f747c53b74dce1b74208b1aecb86890c",
+      "fixtureSHA256": "18d3f99e75d41dcad43708d825e8c2a97bdebf83046edb14cc742336db93bb1d",
+      "near": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023",
+      "mid": "5db6cd931fa904ed480b216798b06314415cbdaa0fa91a772a2bb095065090e2"
+    }
+  }
+}

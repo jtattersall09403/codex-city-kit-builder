@@ -1,4 +1,3 @@
-"""Render measured Velothi shrine prototypes for the unscored L1-01 trial."""
 from pathlib import Path
 from functools import partial
 from tempfile import TemporaryDirectory
@@ -12,7 +11,7 @@ from fittings import lantern
 from test_velothi_crown import proof,EXAMPLES
 from math import pi,cos,sin
 
-MATS=Path('work/Thorn/materials')
+MATS=Path(__import__('os').environ.get('VELOTHI_MATS','work/Thorn/materials'))
 META=roomkit.read(MATS/'index.json')
 VIEWS={'front':[[0,-13.8,1.72],[.1,0,3.75],31.],
        'head':[[2.7,-5.6,1.65],[2.6,-1.2,1.62],37.],
@@ -63,24 +62,24 @@ def render(OUT):
                 img.save(fn,quality=94,subsampling=0)
                 report['imageSha256']=hashlib.sha256(fn.read_bytes()).hexdigest()
                 doc['views'][fn.name]=report
-    # Held-back, taller precinct shaft at the revised composition's
-    # SaintRorisReturn1 dimensions. Existing room programme still needs
-    # integration; this is a separate physical alternate.
-    with TemporaryDirectory() as temp:
-        d=Path(temp)
-        _,counts=roomkit.bake(d,lib,[['VelothiDeck',0,0,0,0,'Street surfaces',1,1,1],
-                ['VelothiTall',0,0,0,0,'Velothi',1,1,1]],META,interior=False)
-        doc['alternateCounts']=counts
-        view=[[4.2,-14.6,1.65],[0,0,5.25],31.]
-        for pass_,lev,grey in [('near',0,False),('grey',0,True),('mid',1,False)]:
-            img,report=thorn_lens.render(d/'atlas',view,960,lev,grey,MATS,3,20.,
-                                        soiled=not grey,sun_direction=(.39,-.74,.88))
-            fn=OUT/('tall-'+pass_+'.jpg')
-            img.save(fn,quality=94,subsampling=0)
-            report['imageSha256']=hashlib.sha256(fn.read_bytes()).hexdigest()
-            doc['views'][fn.name]=report
+    # Held-back taller blue and alternate broad gold variant. Both
+    # preserve the same metal and aperture family under another radius.
+    for key,tag,view in [('VelothiTall','tall',[[4.2,-14.6,1.65],[0,0,5.25],31.]),
+                         ('VelothiGoldTall','gold-tall',[[4.2,-14.9,1.65],[0,0,4.55],31.])]:
+        with TemporaryDirectory() as temp:
+            d=Path(temp)
+            _,counts=roomkit.bake(d,lib,[['VelothiDeck',0,0,0,0,'Street surfaces',1,1,1],
+                    [key,0,0,0,0,'Velothi',1,1,1]],META,interior=False)
+            doc[tag+'Counts']=counts
+            for pass_,lev,grey in [('near',0,False),('grey',0,True),('mid',1,False)]:
+                img,report=thorn_lens.render(d/'atlas',view,960,lev,grey,MATS,3,20.,
+                                            soiled=not grey,sun_direction=(.39,-.74,.88))
+                fn=OUT/(tag+'-'+pass_+'.jpg')
+                img.save(fn,quality=94,subsampling=0)
+                report['imageSha256']=hashlib.sha256(fn.read_bytes()).hexdigest()
+                doc['views'][fn.name]=report
     (OUT/'receipt.json').write_text(json.dumps(doc,indent=1)+'\n')
-    print(doc['counts'],doc['alternateCounts'],{k:v['roofDelta'] for k,v in doc['proof'].items()})
+    print(doc['counts'],doc['tallCounts'],{k:v['roofDelta'] for k,v in doc['proof'].items()})
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

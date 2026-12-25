@@ -61,8 +61,9 @@ def stain_digest(key):
     data=[finish.STAINS[key],inspect.getsource(finish.pigment)]
     return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 
-def _mask(root):
-    path=root/'leafcards_a.png'
+def _mask(root,key='leafcards'):
+    if key not in finish.CUTOUTS:raise ValueError('Unknown cutout material')
+    path=root/(key+'_a.png')
     with Image.open(path) as image:
         if image.mode!='L' or image.size!=(2048,2048):
             raise ValueError('Expected 2K leaf coverage')
@@ -74,7 +75,7 @@ def _mask(root):
     return coverage,hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _through(scene,origins,rays,data,d,marked,alpha,stats):
+def _through(scene,origins,rays,data,d,marked,alpha,stats,groups=None):
     """Nearest accepted surface. Advance only holes, retaining original ray distances."""
     hit=scene.run(origins,rays,output=1)
     ids=hit['primID']
@@ -88,7 +89,14 @@ def _through(scene,origins,rays,data,d,marked,alpha,stats):
         tri=ids[active]
         uv=(data[tri,0,6:]+d[tri,0,6:]*hit['u'][active,None]
             +d[tri,1,6:]*hit['v'][active,None])
-        active=active[sample(alpha,uv)[:,0]<127.5]
+        if groups is None:
+            active=active[sample(alpha,uv)[:,0]<127.5]
+        else:
+            discard=np.zeros(len(active),dtype=bool)
+            for group in np.unique(groups[tri]):
+                use=groups[tri]==group
+                discard[use]=sample(alpha[group],uv[use])[:,0]<127.5
+            active=active[discard]
         if not len(active):break
         rejects+=len(active)
         depth+=1
@@ -130,7 +138,7 @@ def _through(scene,origins,rays,data,d,marked,alpha,stats):
 
 
 def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8,*,masked=False):
-    cards='leafcards' in packed
+    cards=set(finish.CUTOUTS)&packed.keys()
     if cards and not masked:raise ValueError('Use masked coverage inspection for nonopaque stock')
     if not 32<=width<=2048 or lens<=0 or not 1<=ambient_samples<=64:raise ValueError('Camera range')
     height=width*3//4
@@ -146,11 +154,20 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8,*,masked
     rays=camera(eye,aim,lens,width,height)
     origins=np.tile(np.array(eye,dtype='f'),(len(rays),1))
     if cards:
-        alpha,mask_sha=_mask(root)
-        marked=groups==names.index('leafcards')
+        masks={name:_mask(root,name) for name in sorted(cards)}
+        marked=np.isin(groups,[names.index(name) for name in cards])
         probes={k:{} for k in ('primary','sun','ambient')}
+        # Keep legacy reports and single-sheet traversal unchanged.
+        if len(masks)==1:
+            alpha,sha=next(iter(masks.values()))
+            mask_sha=sha if 'leafcards' in masks else {'ricecards':sha}
+            alpha_groups=None
+        else:
+            alpha={names.index(name):value[0] for name,value in masks.items()}
+            mask_sha={name:value[1] for name,value in masks.items()}
+            alpha_groups=groups
         def trace(o,r,kind):
-            return _through(scene,o,r,data,d,marked,alpha,probes[kind])
+            return _through(scene,o,r,data,d,marked,alpha,probes[kind],alpha_groups)
     hits=trace(origins,rays,'primary') if cards else scene.run(origins,rays,output=1)
     keep=hits['geomID']>=0
     if not keep.any():raise ValueError('Empty framing')
@@ -196,7 +213,7 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8,*,masked
             colour[which]*=np.einsum('ij,ijk->ik',np.stack([1-u-v,u,v],1),rgb)
         # The 600 m soil tint spans the survey. Match the detail scale in finish.py.
         slope=sample(ts,uv*245 if key=='silt' else uv)/127.5-1
-        response='leaf' if key=='leafcards' else finish.substrate(key)
+        response='leaf' if key in finish.CUTOUTS else finish.substrate(key)
         slope[:,:2]*=finish.profiles[response].normal
         mapped[which]=unit(T[which]*slope[:,0:1]+B[which]*slope[:,1:2]+N[which]*slope[:,2:3])
     def shade(norm,albedo):
@@ -240,16 +257,17 @@ def run(args):
     meta=json.loads(Path('materials/index.json').read_bytes())
     finishes=json.loads(Path('plans/finishes.json').read_bytes())
     import leaf_transfer
-    if args.leafcards and args.profile!='game':raise ValueError('Cutout stock requires game profile')
-    with leaf_transfer.bindings(args.leafcards):
-        if args.leafcards:meta['leafcards']=[1.]
+    keys={k for k,enable in (('leafcards',args.leafcards),('ricecards',getattr(args,'ricecards',False))) if enable}
+    if keys and args.profile!='game':raise ValueError('Cutout stock requires game profile')
+    with leaf_transfer.bindings(keys):
+        meta.update({k:[1.] for k in keys})
         fab,digest,total=stock_pack.replay(lib[args.key],args.zone,args.key,args.lod,args.profile,meta,finishes)
     packed,variant=stock_pack.scale_mesh(fab.packed,args.scale)
     v=np.concatenate([v[:,:3] for v,ids in packed.values()])
     lo,hi=v.min(0),v.max(0)
     aim=args.aim if args.aim is not None else .5*(lo+hi)
     eye=args.eye if args.eye is not None else aim+unit(np.array([.34,-1.,.22]))*np.linalg.norm(hi-lo)*(.64+args.lens/26)
-    frame,report=snapshot(packed,fab.parts,site/'materials',eye,aim,args.lens,args.width,args.sun,args.samples,masked=args.leafcards)
+    frame,report=snapshot(packed,fab.parts,site/'materials',eye,aim,args.lens,args.width,args.sun,args.samples,masked=bool(keys))
     report.update(profile=args.profile,zone=args.zone,lod=args.lod,key=args.key,scale=args.scale,mesh=digest,owners=stock_pack.owner_digest(fab),geometry=variant,triangles=total)
     args.out.mkdir(exist_ok=False,parents=True)
     path=args.out/'view.jpg'
@@ -273,4 +291,5 @@ if __name__=='__main__':
     cli.add_argument('--width',type=int,default=640)
     cli.add_argument('--samples',type=int,default=8)
     cli.add_argument('--leafcards',action='store_true',help='Use prepared game leafcards and native coverage')
+    cli.add_argument('--ricecards',action='store_true',help='Use prepared saltrice sheet and native coverage')
     run(cli.parse_args())

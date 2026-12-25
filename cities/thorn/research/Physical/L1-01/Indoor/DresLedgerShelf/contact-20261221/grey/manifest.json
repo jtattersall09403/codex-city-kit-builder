@@ -1,0 +1,757 @@
+{
+  "study": {
+    "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/study.png",
+    "sha256": "4be543c01cb043421cb84b4bcd518d7c6833a153707b99d199155f14f1d150b7",
+    "file": "sources/4be543c01cb043421cb84b4bcd518d7c6833a153707b99d199155f14f1d150b7.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/shelf/grey/grey.json",
+    "file": "matches.json",
+    "sha256": "1df5c4ebc42146e71d64c6caf25959b9e4adcf2222235599b86cbb798bb4e039"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Bronze strip on the left window return and dark leaded quarry pane",
+      "rect": [
+        0.0,
+        0.0,
+        0.26607142857142857,
+        0.36666666666666664
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "db24910d5f411aae5750d7af02017d570106b15695e6c7f0c501ef137065e730"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        298,
+        308
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          298,
+          308
+        ],
+        "sha256": "2b8e9b8d6acdfccdeead7601b5307da98323e40ed995185fa7a0922940930e30"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "62a1e6f5c0fa1b949a42c237b0028e503593d285ea8b557bad360d9a28355f5a"
+      }
+    },
+    "B1": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Left peg pair and the stepped bearing under the high apron",
+      "rect": [
+        0.22767857142857142,
+        0.004761904761904762,
+        0.275,
+        0.31547619047619047
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "fef20cd4b6d4a49fb6bce04cca6b1bbccd9347802c8aa4f73c019bc280c35d41"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        255,
+        4,
+        563,
+        269
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          308,
+          265
+        ],
+        "sha256": "654d39ccc561dc63fe340a1d3c7ffabc4c03c77af7a7cb4075554c21bd37fdf9"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "eeaedb069fbbb3b5e48c9438cb8b86731b987147ac27273751a25c4f4ad56442"
+      }
+    },
+    "C1": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Stepped bronze crossing, upper right peg pair and bearing",
+      "rect": [
+        0.44107142857142856,
+        0.004761904761904762,
+        0.3053571428571429,
+        0.275
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cb8cadb3a88efba2a98c95113c16c8a53c4e921edca274fec05bbe09b1e2fc90"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        494,
+        4,
+        836,
+        235
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          342,
+          231
+        ],
+        "sha256": "45e5034caa0e9ed791292af81594998f8b670d32351058929f94f5e3db7796bf"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "bc7ff833b32098fbcffde2eb1b06a8fdf9178ca4a5a7d1db3cf25fa9948b753f"
+      }
+    },
+    "D1": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Right high pier and its stepped vertical trim",
+      "rect": [
+        0.6955357142857143,
+        0.0,
+        0.3044642857142857,
+        0.3404761904761905
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c58fd9decf43ef29094dc30d2fad1cc7d1eff1405cc0c07bf8f74f14c558d7df"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        779,
+        0,
+        1120,
+        286
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          341,
+          286
+        ],
+        "sha256": "5e3e33cef2dc9dc51750345a43a55f45a2a93b809cd753f68c5a1ab44beca394"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "bd3c101233b6d0ce5d9909f240d81e82c9068761e97838cc53592c2e81d2c68c"
+      }
+    },
+    "A2": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Window sill shoulder and inset jade",
+      "rect": [
+        0.0,
+        0.25833333333333336,
+        0.2857142857142857,
+        0.4023809523809524
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3432627ed861ea8f09f10cb60124b7c5a711c72906acd5f75fee98c53d76f7f3"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        217,
+        320,
+        555
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          320,
+          338
+        ],
+        "sha256": "4ac08165b6296e1480635f42850e8bd231e581730f063cc77e3d4ec632756945"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "e7e4e9591ad14705286aa2b860fe7a4a7c9a24ec57f8825054b2d10e9102ee7b"
+      }
+    },
+    "B2": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Mid peg pair, left stone return and apron underside",
+      "rect": [
+        0.22410714285714287,
+        0.305952380952381,
+        0.2767857142857143,
+        0.34404761904761905
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "62da04555cf7e191e82de4455118e46c66384c333ad4d45a9d57e9724bcdbb1c"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        251,
+        257,
+        561,
+        546
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          310,
+          289
+        ],
+        "sha256": "7f30dfd71272d89661b9b3204c41011f5c3c50ade775c5be2c676d578a0b3be0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "55a9cb5e5c161e38cd0b8d67736c44434079f734033683be0a8e2683a607d714"
+      }
+    },
+    "C2": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Back seam, mid shelf rim, peg pair and right bracket",
+      "rect": [
+        0.4330357142857143,
+        0.28809523809523807,
+        0.31339285714285714,
+        0.3952380952380952
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f78ff84c9e3c18e92e82362616989e521595119b833f0f32b28f044ba3d21be2"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        485,
+        242,
+        836,
+        574
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          351,
+          332
+        ],
+        "sha256": "d4415b62591dc47ced74d44c7a4fc37936131c103ae09fbe5a53a96ebf7f70c5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "9357c8fe62c8c33e6ef94ee1326eb0e98139374a635f72103cd66cd680c9e388"
+      }
+    },
+    "D2": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Right pier jade and course junction",
+      "rect": [
+        0.6883928571428571,
+        0.2785714285714286,
+        0.31160714285714286,
+        0.4095238095238095
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9a092637ce08ae4cec0b39aa00af2b51023cb86878e2b7749a833425e0096429"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        771,
+        234,
+        1120,
+        578
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          349,
+          344
+        ],
+        "sha256": "cfb266769aaeacd36e9609952996b40c94c8c8bcc20d6f347c8d06424074d786"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "54273ae9051e26909513e54c03925eaca27e5206668aed84fc1b551d0927fb30"
+      }
+    },
+    "A3": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Stained wall base, window corbel and floor bond",
+      "rect": [
+        0.0,
+        0.5916666666666667,
+        0.29464285714285715,
+        0.4083333333333333
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "144de5f9727a98f91e4257fc5f95fe1da24d19a516276134afa2a168e6d889a4"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        497,
+        330,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          330,
+          343
+        ],
+        "sha256": "0711ff21b39945f45e4bd3c924d104c87a99b7493c6ab7106c0aa89bff91bfdd"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "46a97a056b1206ed4ef6d4c89eb044076bfcfe181a313aac2670dea58bb12ed1"
+      }
+    },
+    "B3": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Left lower bronze turn, end pegs and bearing",
+      "rect": [
+        0.23392857142857143,
+        0.5976190476190476,
+        0.27232142857142855,
+        0.4023809523809524
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "bae1454b575c8ea61073b23ba50fecfccaf890e85acab3f85f0077c102a82418"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        262,
+        502,
+        567,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          305,
+          338
+        ],
+        "sha256": "a3471d22f9cbbf1dbab225f810848ca784677abfe4838369468a244124adba20"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "b6860d948d7d9245a6a0374c775eeed36c8401e453e9b13d92a05e4339381fa6"
+      }
+    },
+    "C3": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+      "feature": "Low plank deck, centre plaque and base band",
+      "rect": [
+        0.41696428571428573,
+        0.6130952380952381,
+        0.2955357142857143,
+        0.3869047619047619
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "bf7fa5321cfd1487dc03954eaf6946f2c8a0b5d2572f9bce980de203ae075ca2"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-ShelfJoints-0-grey.jpg",
+        "sha256": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+        "file": "sources/0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        467,
+        515,
+        798,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          331,
+          325
+        ],
+        "sha256": "7def155d74fd93440eb928af54758f3b14cf49ead6165b75bc00392546382881"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a0cf7ebef958969769963e4452d36139b5903236e6192a322abc3862b3a2c749"
+      }
+    },
+    "D3": {
+      "image": "cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-LedgerShelf-0-grey.jpg",
+      "feature": "Right rail end and stone foot",
+      "rect": [
+        0.5035714285714286,
+        0.5666666666666667,
+        0.23035714285714284,
+        0.3547619047619048
+      ],
+      "note": "Technical correspondence only. Inspect the paired crops and read the review in README.md.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e884df3a8a80193e60ba03f61751cd6db7dfb480e45a3a4384af225d144b168d"
+      },
+      "source": {
+        "path": "/workspace/workshop/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/frames/Ulvarys-LedgerShelf-0-grey.jpg",
+        "sha256": "51998f6c5c4f0904a48fec31676df4ed261ae77c69f1f8b64c8f42ba6f2da787",
+        "file": "sources/51998f6c5c4f0904a48fec31676df4ed261ae77c69f1f8b64c8f42ba6f2da787.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        564,
+        476,
+        822,
+        774
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          258,
+          298
+        ],
+        "sha256": "91202e60222f9e7e41171565086cd395acedecd6e301ca4acfa0576887ba5e42"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "3c2b5b8f53d1d0df88879000d158eb0241d69311a8c73fe30c3c64871e2e86ee"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

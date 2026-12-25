@@ -10,14 +10,16 @@ import numpy as np
 from .faces import _dirs, _scene, world
 
 SPOTS = np.array([[1/3, 1/3, 1/3], [.86, .07, .07], [.07, .86, .07], [.07, .07, .86]])
+MORE = np.array([[a, b, 8-a-b] for a in range(1, 7) for b in range(1, 8-a)])/8.          # for a face over a tenth of a square metre: a wall is not judged by four points
 
 
 def hidden(T, ground, near=None, cover=None, room=.55, head=.8, graze=.2, n=90):
     """T: every triangle that stands in the way (m, 3, 3). ground(x, y) -> height. near: which to ask about. cover: which are opaque, all when not given. -> mask over T."""
     T = np.asarray(T, float); S = _scene(T if cover is None else T[cover]); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); u = N/np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; out = np.zeros(len(T), bool); D = _dirs(n)
     left = np.arange(len(T)) if near is None else np.flatnonzero(near)
-    for w in SPOTS:          # a face seen from one point is asked no more
-        keep = []
+    big = np.linalg.norm(N, axis=1) > .2
+    for j_, w in enumerate((*SPOTS, *MORE)):          # a face seen from one point is asked no more
+        keep = [left[~big[left]]] if j_ >= len(SPOTS) else []; left = left[big[left]] if keep else left
         for i in range(0, len(left), 8000):
             k = left[i:i+8000]; c = np.einsum('k,nkj->nj', w, T[k]); v = np.repeat(u[k], n, 0); d = np.tile(D, (len(k), 1)); s = np.sign((d*v).sum(1)); s[s == 0] = 1; g = d*s[:, None]; flat = (g*v).sum(1) < graze; d = g; O = np.repeat(c, n, 0)+v*.004
             h = np.asarray(S.run(O.astype('f4'), d.astype('f4'), query='DISTANCE')).astype(float); ok = (h > room) & ~flat; fall = ok & (d[:, 2] < 0); j = np.flatnonzero(fall)

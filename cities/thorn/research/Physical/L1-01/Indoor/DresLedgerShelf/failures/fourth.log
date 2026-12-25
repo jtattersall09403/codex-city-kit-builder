@@ -1,0 +1,12 @@
+HomeThorn_Ulvarys [7.379522972106933, 2.028743267059326, 0.013989940285682678, -1.5707963267948966] {'backingMin': 0.16297654807567596, 'backingMax': 0.3127814829349518, 'backingRays': 15, 'floorMin': -7.450580596923828e-09, 'floorMax': 0.013989940285682678, 'floorRays': 135}
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 160, in <module>
+    p=argparse.ArgumentParser();p.add_argument('out',type=Path);run(p.parse_args().out)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 151, in run
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelf',.017,[7.1,2.1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 118, in run_one
+    assert err<.0015,(mode,surf['id'],err)
+           ^^^^^^^^^
+AssertionError: ('0', 'ledger-middle', 0.005530357360839844)

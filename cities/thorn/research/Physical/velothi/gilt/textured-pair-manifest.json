@@ -1,0 +1,784 @@
+{
+  "study": {
+    "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/study.png",
+    "sha256": "cdcf92d434546635176871715022830e3f3818a7218cd99ee278eb13ded3582f",
+    "file": "sources/cdcf92d434546635176871715022830e3f3818a7218cd99ee278eb13ded3582f.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/matches.json",
+    "file": "matches.json",
+    "sha256": "931bd108b72e4c5369d15ec9bdd84efbda64561f1ac726d04a24501adcb21879"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Tall blue lapped crown left and frieze",
+      "image": "roof-near.jpg",
+      "rect": [
+        0,
+        0.15,
+        0.205,
+        0.62
+      ],
+      "note": "True cap shoulders, rounded gilt cuffs and raised leading are now present. Aged metal more coherent with study.",
+      "defects": [
+        "Roof sheet lap lines remain low in diffuse contrast; no individual stud marks."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "bca70bb659c56480e158f65e82ac468be1651a333601f2fa8def28a497297218"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/roof-near.jpg",
+        "sha256": "4a9bc6b06575960fa24ce30ee0a50ac58a067a6e350970499dc00253edf44af9",
+        "file": "sources/4a9bc6b06575960fa24ce30ee0a50ac58a067a6e350970499dc00253edf44af9.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        0,
+        108,
+        197,
+        555
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          197,
+          447
+        ],
+        "sha256": "db1488787925ec864b2882b9e3597676245538af3201c598206f43049984ded6"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "3c1e7a31833b9c5c5dd7694811f95afc36f74975f3b0ed0c6be826bf8b014f43"
+      }
+    },
+    "B1": {
+      "feature": "Tall blue right return and apex",
+      "image": "front-near.jpg",
+      "rect": [
+        0.205,
+        0.125,
+        0.235,
+        0.265
+      ],
+      "note": "Gilt meridian highlights and finial now warm gold. Grey shows physical lobed foot.",
+      "defects": [
+        "Study has more slender ribs, finer plated divisions and larger finial lobes."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b6b679ae6867df1fc134bc556db5afa0baa73df2696e6c4fafac8b71ef5ac96f"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        237,
+        108,
+        511,
+        340
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          274,
+          232
+        ],
+        "sha256": "716a63258f9f66d6d8ee467b01dbcf0d12958f328224c7f29bc3893e1e497057"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "ba19c4dca16ae0225f313795439b329114bc6f870fa33ccac564365c6c60d415"
+      }
+    },
+    "C1": {
+      "feature": "Broad gilt cap left and finial",
+      "image": "roof-near.jpg",
+      "rect": [
+        0.25,
+        0.15,
+        0.49,
+        0.67
+      ],
+      "note": "New muted aged gilt source reads gold and receives the warm specular shader in native export. Actual formed surface and ribs preserved mid.",
+      "defects": [
+        "Offline diffuse-only roof is too flat and mottled compared with study metal sheen. Individual sheet seam and fixing heads need better relief."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d4989c1af233e6613829da3112a2b39fbe4f15fb6dd80988d8e75b1e78aaef85"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/roof-near.jpg",
+        "sha256": "4a9bc6b06575960fa24ce30ee0a50ac58a067a6e350970499dc00253edf44af9",
+        "file": "sources/4a9bc6b06575960fa24ce30ee0a50ac58a067a6e350970499dc00253edf44af9.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        240,
+        108,
+        711,
+        591
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          471,
+          483
+        ],
+        "sha256": "ee09c2bf6afe7bc06ae84e6d483fff78b1c0299ff22d94fe47c782a2fef0faa3"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "0d0ced72fcee89c807e1074ffc3759a1ce7b309fb936fe04a5bcc57ef6787241"
+      }
+    },
+    "D1": {
+      "feature": "Broad dome right return and crown moulding",
+      "image": "front-near.jpg",
+      "rect": [
+        0.64,
+        0.19,
+        0.2,
+        0.27
+      ],
+      "note": "True rounded rim and cuffs, frieze lead thicker than prior pass.",
+      "defects": [
+        "Study cornice has richer carved sections and roof overlaps more visually explicit."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c1b6f44097d8a8b1561bad43309c7a5cef9a47d897e42a107cbafe111756f473"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        742,
+        165,
+        975,
+        401
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          233,
+          236
+        ],
+        "sha256": "80838f005f4d1a8c3b93ed17c1b8c9673a731381bf3e21f84ebfb983f6219b31"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6da95a59f1c42e96081d902cdde7a663e1130ce90a86c512b71dfd6436d47196"
+      }
+    },
+    "A2": {
+      "feature": "Tall lancet, cut wall panel and left doorway jamb",
+      "image": "front-near.jpg",
+      "rect": [
+        0.17,
+        0.34,
+        0.15,
+        0.45
+      ],
+      "note": "True lancet opens through shell; uninscribed lozenge panel now actual geometry. Lantern bracket still seated in fixture.",
+      "defects": [
+        "Study panel larger and integrated directly into stone field, no external frame. Wall and trim needs warmer richer chipped limestone."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5c7cbd614ba5131377abcaeaf4ace1083a86702f9b1633c9e36b1b9fbfabf3a2"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        197,
+        295,
+        372,
+        688
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          175,
+          393
+        ],
+        "sha256": "7b6f28a4af3db932973caf6664b92d84574860f6b4574e5f52fa1bdedb358a7b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "0befb079c60b2e0755de1d44d1ed37859363f196b9d9000b6954eb52fa630c3e"
+      }
+    },
+    "B2": {
+      "feature": "Tall arch return shoulder and wall panel",
+      "image": "front-near.jpg",
+      "rect": [
+        0.24,
+        0.36,
+        0.2,
+        0.46
+      ],
+      "note": "Recessed profile and true opening. Two triangular holes and relief panel visible.",
+      "defects": [
+        "Thicker carved voussoir and horizontal hairlines at outer trim remain to refine."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3fa7e42a805a8c68eccd4cee81d22a5a27965889788115f17fa6c0cef0c0b799"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        278,
+        313,
+        511,
+        714
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          233,
+          401
+        ],
+        "sha256": "2a3d4c4a84a776ad09ed96f6c26e9700d16aba61f154f1c08004950297db1a2d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "d8e0d79528a5375e7d7ea17adb475639e331e1434747ebc693bb56677a34472e"
+      }
+    },
+    "C2": {
+      "feature": "Broad left lancet and carved lozenge",
+      "image": "front-near.jpg",
+      "rect": [
+        0.48,
+        0.38,
+        0.18,
+        0.42
+      ],
+      "note": "Lancet visible. Short broad form omits flank panel when current safe bounds intersect opening clearance.",
+      "defects": [
+        "Study lozenge not present in short broad form; alternative tall gold panel present. Need fit one exact larger version without clipping opening."
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "125d7efce63624f88bfcae51df04153b56a7c59760b82882e5c6dc9aad748fb0"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        556,
+        330,
+        766,
+        696
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          210,
+          366
+        ],
+        "sha256": "b1bf06aa6f71b8eec719ae504e23b618b96f95645e514573b91317e7366523b6"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a11d5671b38061c7d0cd929156515d3d6be7120f28d3c8d085996cfaac512b3d"
+      }
+    },
+    "D2": {
+      "feature": "Broad door arch and right jamb",
+      "image": "head-near.jpg",
+      "rect": [
+        0.045,
+        0.03,
+        0.91,
+        0.92
+      ],
+      "note": "Actual deep arch throat and fixed trial slab. Human-height camera confirms thickness/clear access.",
+      "defects": [
+        "Study has carved altar niche and stepped moulding; trial chamber is empty/plain."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a431f8b53d0d9ba5228189c9c07630cc568555a069e6ba5c4b3c3b91089d56f1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/head-near.jpg",
+        "sha256": "c36600b4c55c7d82346e13427ae561bdd50ec7f451dcba243c4389ae473f1b5a",
+        "file": "sources/c36600b4c55c7d82346e13427ae561bdd50ec7f451dcba243c4389ae473f1b5a.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        43,
+        21,
+        917,
+        684
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          874,
+          663
+        ],
+        "sha256": "e53d2d5af13888cb507e33892beec0a1436de9a48ef59b784ff73895c7a60098"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "e5d9ac15406fd18989c43408bbf76df0bf65ffc26039d1357f314a0a7cbbdb9f"
+      }
+    },
+    "A3": {
+      "feature": "Tall weathered base and collar blocks",
+      "image": "front-near.jpg",
+      "rect": [
+        0.17,
+        0.67,
+        0.235,
+        0.27
+      ],
+      "note": "Actual raised masonry shoulders and joints, coherent single stone batch.",
+      "defects": [
+        "Study plinth stronger nose and weathered discrete stone blocks. Actual footing partly smooth."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "13a1482aeba842c3d863a845821a923f3d2ebe5359a599c920cdd22f95179c77"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        197,
+        582,
+        470,
+        818
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          273,
+          236
+        ],
+        "sha256": "4a508a0ce61a7edcf1bb4dfb2c1970772f594be446976be619ce7224c005ee18"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "efed176041bc57ee2569494db91b74d386a51c00522d7d68615de475f70267de"
+      }
+    },
+    "B3": {
+      "feature": "Tall two steps, interior and between shafts",
+      "image": "front-near.jpg",
+      "rect": [
+        0.27,
+        0.67,
+        0.23,
+        0.32
+      ],
+      "note": "Actual two step climb, passage, floor and broad gap. Study composition now has a neutral paved coupon.",
+      "defects": [
+        "Actual interior offering ledge simple, no panelled recess; plinth treads need richer individual courses."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c269d1de93a3994fe06a0c21f620c01c580fc7b448fa0c5ff6df1055fde65b76"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        313,
+        582,
+        580,
+        862
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          267,
+          280
+        ],
+        "sha256": "b9bd305e66f0960a6e9ab1f614b8eb915767462505f0710ce26d0592266bbcee"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "494ab6d80691451b9b296f18ec66ae50dd40a63f15b87a41e2dade267eac1de7"
+      }
+    },
+    "C3": {
+      "feature": "Broad left footing and entrance approach",
+      "image": "front-near.jpg",
+      "rect": [
+        0.48,
+        0.66,
+        0.255,
+        0.29
+      ],
+      "note": "True two tread approach and low block collar.",
+      "defects": [
+        "Plinth toe profile flat, interior wall unworked, pavement simple trial."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1d17d5fbe6f517e0aa376cb696a177f05e58baebaa77fed1b299eb1b22cb670a"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        556,
+        574,
+        853,
+        827
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          297,
+          253
+        ],
+        "sha256": "acda3d7e417fb4da084f95b48ed1ceca6affa34b79bcb069ae6af4bf7070bf71"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "977e976da83e70963856eba1a069cc6e733087a11df00203137e42e140640a12"
+      }
+    },
+    "D3": {
+      "feature": "Broad right base, plinth and pavements",
+      "image": "front-near.jpg",
+      "rect": [
+        0.72,
+        0.65,
+        0.26,
+        0.33
+      ],
+      "note": "Actual coherent low collar weather, real integrated geometry.",
+      "defects": [
+        "Study wider worn bevels and stronger block relief; current pavement baseline lacks authored precinct drainage."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "8b726528bb70a66b26fbd548dd457e93393ea821b0ec45dacbd5fe970abb6dae"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/velothi-next14/out/front-near.jpg",
+        "sha256": "cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154",
+        "file": "sources/cc48d8a940ae222a911580395947439ea64f14398f0c39dd05a58c20ff5c2154.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        835,
+        565,
+        1137,
+        853
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          302,
+          288
+        ],
+        "sha256": "547bd1fc8ca2d6eb6786b3c7687c6458a8c2ab4fc4ac9f3bc35ae241a1c9d9ac"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "d01def463c2a5d9cb0609dad401e197a6b14dccb88dd59374b7c3f62945ca770"
+      }
+    }
+  },
+  "missing": [
+    "C2"
+  ],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 11,
+    "missing": 1
+  }
+}

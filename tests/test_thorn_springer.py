@@ -68,7 +68,7 @@ def survey(parts, pose):
 class ResetArch(unittest.TestCase):
     def test_seats(self):
         meta = json.loads((ROOT/'kits/materials/scales.json').read_text())
-        plan = json.loads((ROOT/'cities/thorn/plan.json').read_text())
+        plan = json.loads((ROOT/'tests/fixtures/thorn-compact.json').read_text())
         lib, rows = {}, []
         precinct.dress(lib, lambda *row: rows.append(row), lambda *args: lambda *r: None, plan)
         poses = [row for row in rows if row[0]=='OldNiche']

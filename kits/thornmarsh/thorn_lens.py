@@ -1,6 +1,6 @@
 """Review a packed exterior, room or isolated test assembly with the kit's camera.
 
-Run from a staged site with --atlas atlas --view KEY [--grey] [--level 1].
+Run from a staged site with --atlas atlas --view KEY [--grey | --pair] [--level 1].
 Views come from survey/views.json. Override --views for an independent study.
 Material receipts distinguish sampled maps from diagnostic fallback colours.
 Opaque, double-sided, direct and ambient diffuse lighting. No game post effects.
@@ -194,7 +194,10 @@ def surface(root,groups,uv,footprint,N,T,B,report,*,pigment=True):
     return colour
 
 
-def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,soiled=False,sun_direction=(.47,-.65,.73)):
+def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,pair=False,soiled=False,sun_direction=(.47,-.65,.73)):
+    """With pair=True return (grey, finish) results from one set of rays."""
+    if pair and (soiled or grey):
+        raise ValueError('Use pair with an ordinary textured view')
     eye,aim,focal=view
     eye,aim=np.asarray(eye,'f'),np.asarray(aim,'f')
     coats=None
@@ -232,15 +235,8 @@ def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,soiled=False,su
         ambient+=np.where(hit['geomID']<0,1.,np.clip(hit['tfar']/1.1,0,1))
         angle+=2.399963
     footprint = hits['tfar'][keep]*density*36/(focal*width)
-    colour=.43 if grey else surface(root,groups,uv,footprint,N,T,B,report,pigment=coats is None)
-    if coats:
-        colour*=rgb
-    sky=(.5+.5*N[:,2:3])*[.26,.31,.37]+[.146,.132,.117]
-    direct=(np.maximum(0,N@sun)*lit)[:,None]*[1.36,1.195,.988]
-    field=colour*(sky*(.25+.75*ambient[:,None]/ao)+direct)
-    out=np.empty((len(rays),3),'f')
-    out[:]=[.49,.621,.706]
-    out[keep]=field
+    # Compute common water visibility once, before perturbing any normals.
+    water=None
     if sea is not None:
         # An analytic review plane at game water height. Never bake into navigation.
         report['diagnosticSeaLevel']=sea
@@ -254,10 +250,25 @@ def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,soiled=False,su
             ripple=np.sin(3*x+1.6*y+.6*np.cos(4*y))*.024+np.sin(4.5*y+.2*x)*.014
             fresnel=np.clip((1+rays[wet,2])**4+ripple,0,.95)[:,None]
             ref=np.array([.058,.171,.184])*(.57+.43*sunlit[:,None])
-            out[wet]=ref*(1-fresnel)+np.array([.49,.621,.706])*fresnel
+            water=ref*(1-fresnel)+np.array([.49,.621,.706])*fresnel
 
-    image=(np.clip(out.reshape(height,width,3),0,1)**(1/2.2)*255+.5).astype('u1')
-    return Image.fromarray(image),report
+    def shade(plain):
+        colour=.43 if plain else surface(root,groups,uv,footprint,N,T,B,report,pigment=coats is None)
+        if coats:
+            colour*=rgb
+        sky=(.5+.5*N[:,2:3])*[.26,.31,.37]+[.146,.132,.117]
+        direct=(np.maximum(0,N@sun)*lit)[:,None]*[1.36,1.195,.988]
+        field=colour*(sky*(.25+.75*ambient[:,None]/ao)+direct)
+        out=np.empty((len(rays),3),'f')
+        out[:]=[.49,.621,.706]
+        out[keep]=field
+        if water is not None:
+            out[wet]=water
+        image=(np.clip(out.reshape(height,width,3),0,1)**(1/2.2)*255+.5).astype('u1')
+        return Image.fromarray(image),dict(report,grey=True,materials={},missing=[]) if plain else report
+
+    # surface() modifies N in place, so grey must go first.
+    return (shade(True),shade(False)) if pair else shade(grey)
 
 
 def main():
@@ -272,19 +283,23 @@ def main():
     p.add_argument('--sea',type=float,help='Review plane Z in the surveyed frame')
     p.add_argument('--soiled',action='store_true',help='Apply the current SOIL_PLAN at packed vertices')
     p.add_argument('--grey',action='store_true')
+    p.add_argument('--pair',action='store_true',help='Share rays for grey and ordinary finish')
     p.add_argument('--ao',type=int,default=5)
     p.add_argument('--margin',type=float,default=20.,help='Shadow caster margin in metres')
     a=p.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]+',a.view) or not 32<=a.width<=2048 or not 1<=a.ao<=64 or a.margin<0:
         p.error('Expected safe view name, width 32..2048, AO 1..64 and nonnegative margin')
     view=json.loads(a.views.read_text())[a.view]
-    image,report=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin,a.sea,soiled=a.soiled)
-    dest=a.output/(a.view+'-'+str(a.level)+('-grey' if a.grey else '-soil' if a.soiled else ''))
-    a.output.mkdir(parents=True,exist_ok=True)
-    image.save(dest.with_suffix('.jpg'),quality=95,subsampling=0)
-    report['image']=digest(dest.with_suffix('.jpg'))
-    dest.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')
-    print(dest,report['triangles'],'triangles,',report['covered'],'pixels. Missing maps:',report['missing'])
+    if a.pair and (a.grey or a.soiled):
+        p.error('--pair cannot be combined with --grey or --soiled')
+    result=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin,a.sea,pair=a.pair,soiled=a.soiled)
+    for image,report in (result if a.pair else [result]):
+        dest=a.output/(a.view+'-'+str(a.level)+('-grey' if report['grey'] else '-soil' if a.soiled else ''))
+        a.output.mkdir(parents=True,exist_ok=True)
+        image.save(dest.with_suffix('.jpg'),quality=95,subsampling=0)
+        report['image']=digest(dest.with_suffix('.jpg'))
+        dest.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')
+        print(dest,report['triangles'],'triangles,',report['covered'],'pixels. Missing maps:',report['missing'])
 
 
 if __name__=='__main__':

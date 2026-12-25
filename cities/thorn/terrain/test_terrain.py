@@ -50,7 +50,7 @@ class TestThorn(unittest.TestCase):
             from grading import solve, BEARING, DECK
         here = Path(__file__).parent
         land = shape(json.loads((here/'coast.json').read_text())['land'])
-        plan = json.loads((here.parent/'plan.json').read_text())
+        plan = json.loads((here.parents[2]/'tests/fixtures/thorn-compact.json').read_text())
         road = self.site['road346']
         track = self.site['fort_track']
         pin = next(p for p in self.site['neighbours'] if p['id'] == 'fort-thornmoth')
@@ -119,7 +119,7 @@ class TestThorn(unittest.TestCase):
         else:
             from grading import solve, BEARING, DECK
         here = Path(__file__).parent
-        plan = json.loads((here.parent/'plan.json').read_text())
+        plan = json.loads((here.parents[2]/'tests/fixtures/thorn-compact.json').read_text())
         land = shape(json.loads((here/'coast.json').read_text())['land'])
         field = solve(plan, self.site, land)
         self.assertEqual(field.report['changedWet'], 0)

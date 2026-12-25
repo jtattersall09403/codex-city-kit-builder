@@ -24,10 +24,10 @@ def validate_slots(rows,refs,nif):
  return expected
 
 def validate_assets(R,files,txt):
- masked=False
+ masked=set()
  with (R/'texels.csv').open() as data:
   for row in csv.DictReader(data):
-   masked|=row['material']=='leafcards'
+   if row['material'] in ('leafcards','ricecards'):masked.add(row['material'])
    assert not int(row['zeroUV']) and not int(row['zeroArea']),row
  with (R/'readback.csv').open() as data:
   nif={row['mesh']:row for row in csv.DictReader(data)}
@@ -37,22 +37,27 @@ def validate_assets(R,files,txt):
  dds={}
  index=json.loads(Path('materials/index.json').read_text())
  cards={k:int(row['cutoutTris']) for k,row in nif.items() if int(row.get('cutoutTris',0))}
- if masked!=bool(cards):raise ValueError('Masked source and packed shapes disagree')
+ if bool(masked)!=bool(cards):raise ValueError('Masked source and packed shapes disagree')
  if cards:
   import leaf_transfer
   from packcheck import decode
   decode.cache_clear()
-  index['leafcards']=[1.]
-  leaf_transfer.validate_dds(txt)
+  index.update({m:[1.] for m in masked})
+  for m in masked:leaf_transfer.validate_dds(txt,m)
+  observed=set()
   for k,count in cards.items():
-   if len(decode(files/(k+'.nif'))[0]['leafcards'])!=3*count:
-    raise ValueError((k,'wrong leaf triangle count'))
+   shapes=decode(files/(k+'.nif'))[0]
+   present={m for m in shapes if m in leaf_transfer.KEYS}
+   observed.update(present)
+   if sum(len(shapes[m]) for m in present)!=3*count:
+    raise ValueError((k,'wrong cutout triangle count'))
+  if observed!=masked:raise ValueError('Cutout material selection differs')
  for k in index:
   if k=='silt':continue
   for n in ['', '_n']:
    p=txt/(k+n+'.dds')
    data=p.read_bytes()
-   bc3=bool(n) or k=='leafcards'
+   bc3=bool(n) or k in ('leafcards','ricecards')
    assert data[:4]==b'DDS ' and data[84:88]==(b'DXT5' if bc3 else b'DXT1')
    with Image.open(p) as image:
     size=image.width
@@ -126,7 +131,7 @@ if __name__=='__main__':
  if (b/'groups.json').is_file()!=grouped:raise ValueError('Survey and project must both be packed or both modular')
  import surface_bake
  keys=set(json.loads(Path('materials/index.json').read_bytes()))
- if main.get('cutoutTriangles') or proj.get('cutoutTriangles'):keys.add('leafcards')
+ keys.update(k.removesuffix('.dds') for k in main['textureHashes'] if k in ('leafcards.dds','ricecards.dds'))
  try:
   surface_bake.verify(keys,staged=(main['textureHashes'],proj['textureHashes']))
  except ValueError as error:

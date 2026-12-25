@@ -1,0 +1,2295 @@
+{
+ "scope": "Detached physical platform + current reed wall fixture. Cropped roof and temporary return panel. Neither city assembly nor pinned game terrain.",
+ "terrain": {
+  "origin_units": [
+   186880.0,
+   196992.0
+  ],
+  "anchor_units": [
+   213176.3,
+   170762.2
+  ],
+  "row_range": [
+   381,
+   792
+  ],
+  "column_range": [
+   372,
+   784
+  ],
+  "sample_units": 128.0,
+  "water_units": 0,
+  "units_per_m": 70.0,
+  "shape": [
+   411,
+   412
+  ],
+  "status": "source replay only",
+  "pinned": false,
+  "sha256": "8606aa4ed39dd9c32719106f97b722588e3db09f8c94d071871ef26efda8e014",
+  "reference_sha256": "11e61844e2afc47b8836f7cf9999633416457186c4631f8a77b87bfe206edc3e",
+  "source": "skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+  "format": "north-up int16 game units differenced along rows from zero, C order, little-endian, zlib + base64",
+  "sample_sha256": "c13bd32cc199817405a0228bd2cfe2719bac09684aff52b0b0ed3ba55703a89b"
+ },
+ "cases": {
+  "Canal17": {
+   "centre": [
+    -8.75,
+    -86.95
+   ],
+   "a": 0.0,
+   "size": [
+    8.5,
+    6.5,
+    2.6
+   ],
+   "survey": [
+    {
+     "local": [
+      -4.01,
+      -2.98
+     ],
+     "xy": [
+      -12.76,
+      -89.93
+     ],
+     "low": -1.7142857142857142,
+     "high": -1.5999999999999999,
+     "nativeCorners": [
+      [
+       -1.7142857142857142,
+       -1.7142857142857142
+      ],
+      [
+       -1.7142857142857142,
+       -1.5999999999999999
+      ],
+      [
+       -1.5999999999999999,
+       -1.5999999999999999
+      ]
+     ],
+     "bottom": -2.164285714285714
+    },
+    {
+     "local": [
+      -1.65,
+      -2.98
+     ],
+     "xy": [
+      -10.4,
+      -89.93
+     ],
+     "low": -2.057142857142857,
+     "high": -1.5999999999999999,
+     "nativeCorners": [
+      [
+       -1.7142857142857142,
+       -2.057142857142857
+      ],
+      [
+       -1.5999999999999999,
+       -2.057142857142857
+      ],
+      [
+       -1.5999999999999999,
+       -1.9428571428571428
+      ]
+     ],
+     "bottom": -2.507142857142857
+    },
+    {
+     "local": [
+      1.3,
+      -2.98
+     ],
+     "xy": [
+      -7.45,
+      -89.93
+     ],
+     "low": -2.742857142857143,
+     "high": -2.5142857142857142,
+     "nativeCorners": [
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      4.01,
+      -2.98
+     ],
+     "xy": [
+      -4.74,
+      -89.93
+     ],
+     "low": -2.9714285714285715,
+     "high": -2.742857142857143,
+     "nativeCorners": [
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ],
+      [
+       -2.742857142857143,
+       -2.857142857142857
+      ],
+      [
+       -2.742857142857143,
+       -2.857142857142857
+      ]
+     ],
+     "bottom": -3.4214285714285717
+    },
+    {
+     "local": [
+      -4.01,
+      0
+     ],
+     "xy": [
+      -12.76,
+      -86.95
+     ],
+     "low": -1.8285714285714285,
+     "high": -1.7142857142857142,
+     "nativeCorners": [
+      [
+       -1.8285714285714285,
+       -1.7142857142857142
+      ],
+      [
+       -1.7142857142857142,
+       -1.7142857142857142
+      ]
+     ],
+     "bottom": -2.2785714285714285
+    },
+    {
+     "local": [
+      -1.65,
+      0
+     ],
+     "xy": [
+      -10.4,
+      -86.95
+     ],
+     "low": -2.057142857142857,
+     "high": -1.7142857142857142,
+     "nativeCorners": [
+      [
+       -1.7142857142857142,
+       -2.057142857142857
+      ],
+      [
+       -1.7142857142857142,
+       -2.057142857142857
+      ]
+     ],
+     "bottom": -2.507142857142857
+    },
+    {
+     "local": [
+      1.3,
+      0
+     ],
+     "xy": [
+      -7.45,
+      -86.95
+     ],
+     "low": -2.742857142857143,
+     "high": -2.5142857142857142,
+     "nativeCorners": [
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      4.01,
+      0
+     ],
+     "xy": [
+      -4.74,
+      -86.95
+     ],
+     "low": -2.9714285714285715,
+     "high": -2.742857142857143,
+     "nativeCorners": [
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ],
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ]
+     ],
+     "bottom": -3.4214285714285717
+    },
+    {
+     "local": [
+      -4.01,
+      2.98
+     ],
+     "xy": [
+      -12.76,
+      -83.97
+     ],
+     "low": -1.8285714285714285,
+     "high": -1.7142857142857142,
+     "nativeCorners": [
+      [
+       -1.8285714285714285,
+       -1.7142857142857142
+      ],
+      [
+       -1.8285714285714285,
+       -1.7142857142857142
+      ]
+     ],
+     "bottom": -2.2785714285714285
+    },
+    {
+     "local": [
+      -1.65,
+      2.98
+     ],
+     "xy": [
+      -10.4,
+      -83.97
+     ],
+     "low": -2.057142857142857,
+     "high": -1.7142857142857142,
+     "nativeCorners": [
+      [
+       -1.7142857142857142,
+       -2.057142857142857
+      ],
+      [
+       -1.7142857142857142,
+       -2.057142857142857
+      ]
+     ],
+     "bottom": -2.507142857142857
+    },
+    {
+     "local": [
+      1.3,
+      2.98
+     ],
+     "xy": [
+      -7.45,
+      -83.97
+     ],
+     "low": -2.742857142857143,
+     "high": -2.5142857142857142,
+     "nativeCorners": [
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      4.01,
+      2.98
+     ],
+     "xy": [
+      -4.74,
+      -83.97
+     ],
+     "low": -2.9714285714285715,
+     "high": -2.742857142857143,
+     "nativeCorners": [
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ],
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ]
+     ],
+     "bottom": -3.4214285714285717
+    }
+   ],
+   "measurements": {
+    "0": {
+     "visualTris": 12930,
+     "collisionTris": 384,
+     "bedFits": [
+      {
+       "visual": [
+        {
+         "minimumEmbed_m": 0.45283329486846924,
+         "footBottomLocal_m": -2.167119026184082
+        },
+        {
+         "minimumEmbed_m": 0.45061206817626953,
+         "footBottomLocal_m": -2.5077550411224365
+        },
+        {
+         "minimumEmbed_m": 0.45343685150146484,
+         "footBottomLocal_m": -3.196294069290161
+        },
+        {
+         "minimumEmbed_m": 0.4507114887237549,
+         "footBottomLocal_m": -3.422140121459961
+        },
+        {
+         "minimumEmbed_m": 0.44877612590789795,
+         "footBottomLocal_m": -2.2773475646972656
+        },
+        {
+         "minimumEmbed_m": 0.45307326316833496,
+         "footBottomLocal_m": -2.510216236114502
+        },
+        {
+         "minimumEmbed_m": 0.44765520095825195,
+         "footBottomLocal_m": -3.1905124187469482
+        },
+        {
+         "minimumEmbed_m": 0.4523322582244873,
+         "footBottomLocal_m": -3.4237608909606934
+        },
+        {
+         "minimumEmbed_m": 0.4518779516220093,
+         "footBottomLocal_m": -2.280449390411377
+        },
+        {
+         "minimumEmbed_m": 0.4498472213745117,
+         "footBottomLocal_m": -2.5069901943206787
+        },
+        {
+         "minimumEmbed_m": 0.45223045349121094,
+         "footBottomLocal_m": -3.1950876712799072
+        },
+        {
+         "minimumEmbed_m": 0.4507575035095215,
+         "footBottomLocal_m": -3.4221861362457275
+        }
+       ]
+      },
+      {
+       "collision": [
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.164285659790039
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.278571367263794
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.278571367263794
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        }
+       ]
+      }
+     ],
+     "visualDeck": {
+      "rays": 10829,
+      "min_m": -0.009418576955795288,
+      "max_m": 0.002237081527709961
+     },
+     "collisionDeck": {
+      "rays": 10829,
+      "min_m": 0.0,
+      "max_m": 0.0
+     },
+     "walkSegmentsClear": 8
+    },
+    "1": {
+     "visualTris": 3012,
+     "collisionTris": 384,
+     "bedFits": [
+      {
+       "visual": [
+        {
+         "minimumEmbed_m": 0.44873344898223877,
+         "footBottomLocal_m": -2.1630191802978516
+        },
+        {
+         "minimumEmbed_m": 0.45058465003967285,
+         "footBottomLocal_m": -2.50772762298584
+        },
+        {
+         "minimumEmbed_m": 0.4492976665496826,
+         "footBottomLocal_m": -3.192154884338379
+        },
+        {
+         "minimumEmbed_m": 0.44969606399536133,
+         "footBottomLocal_m": -3.4211246967315674
+        },
+        {
+         "minimumEmbed_m": 0.449802041053772,
+         "footBottomLocal_m": -2.2783734798431396
+        },
+        {
+         "minimumEmbed_m": 0.4497947692871094,
+         "footBottomLocal_m": -2.5069377422332764
+        },
+        {
+         "minimumEmbed_m": 0.4511241912841797,
+         "footBottomLocal_m": -3.193981409072876
+        },
+        {
+         "minimumEmbed_m": 0.45011353492736816,
+         "footBottomLocal_m": -3.421542167663574
+        },
+        {
+         "minimumEmbed_m": 0.44905388355255127,
+         "footBottomLocal_m": -2.277625322341919
+        },
+        {
+         "minimumEmbed_m": 0.4492051601409912,
+         "footBottomLocal_m": -2.506348133087158
+        },
+        {
+         "minimumEmbed_m": 0.4489622116088867,
+         "footBottomLocal_m": -3.191819429397583
+        },
+        {
+         "minimumEmbed_m": 0.4496936798095703,
+         "footBottomLocal_m": -3.4211223125457764
+        }
+       ]
+      },
+      {
+       "collision": [
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.164285659790039
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.278571367263794
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.278571367263794
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.5071427822113037
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        }
+       ]
+      }
+     ],
+     "visualDeck": {
+      "rays": 10829,
+      "min_m": -0.009202659130096436,
+      "max_m": 0.00188484787940979
+     },
+     "collisionDeck": {
+      "rays": 10829,
+      "min_m": 0.0,
+      "max_m": 0.0
+     },
+     "walkSegmentsClear": 8
+    }
+   },
+   "views": {
+    "Canal17-bank-near.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 0,
+     "grey": false,
+     "covered": 749239,
+     "reverse": 2,
+     "materials": {
+      "drift": {
+       "pixels": 338731,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 11621,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 2559,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "cord": {
+       "pixels": 6782,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 292336,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 94483,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "shadow": {
+       "pixels": 2727,
+       "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+       "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "699db4d595ea8b7e6c65872abaa2507df61128ae0d23d9a8211bb896d9059c9a"
+    },
+    "Canal17-bank-grey.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 0,
+     "grey": true,
+     "covered": 749239,
+     "reverse": 2,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c"
+    },
+    "Canal17-bank-mid.jpg": {
+     "triangles": 8510,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "71bee76db670578b4fa7c99ecc48dcd66de8dae4a01672993f0e44594f55a7a8",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 1,
+     "grey": false,
+     "covered": 747858,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 345903,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "oak": {
+       "pixels": 2960,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+       "pixels": 6468,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "cord": {
+       "pixels": 1020,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 292656,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 96289,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "shadow": {
+       "pixels": 2562,
+       "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+       "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "a002a5e37c6c5da328701c6afb35378b518173a20aea2ab6ccc9da8eb4f864e9"
+    },
+    "Canal17-water-near.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       8,
+       -9,
+       -1.18
+      ],
+      [
+       0,
+       0,
+       0.04
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": false,
+     "covered": 533436,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 219536,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 6846,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 4591,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "cord": {
+       "pixels": 1308,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 227609,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 71414,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "shadow": {
+       "pixels": 2132,
+       "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+       "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "c7c7334a3bae76bb3315f444fb596f2ee75cf1255a67b70bc36b9c3042244a5b"
+    },
+    "Canal17-water-grey.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "view": [
+      [
+       8,
+       -9,
+       -1.18
+      ],
+      [
+       0,
+       0,
+       0.04
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": true,
+     "covered": 533436,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42"
+    },
+    "Canal17-walk-near.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": false,
+     "covered": 502834,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 340908,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 5067,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 9804,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "cord": {
+       "pixels": 11381,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 53479,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 73037,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "freestone": {
+       "pixels": 9158,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "4f33e04c0428ad6a103ef3ac2baeef79e374c8253b0d9a89c552f17c23d8cba0"
+    },
+    "Canal17-walk-grey.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": true,
+     "covered": 502834,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "fc5ee4263114e7fa57e37203e7cc2c463fa5d08334daa4b49b8db3989a753971"
+    },
+    "Canal17-walk-mid.jpg": {
+     "triangles": 8510,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "71bee76db670578b4fa7c99ecc48dcd66de8dae4a01672993f0e44594f55a7a8",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 1,
+     "grey": false,
+     "covered": 502642,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 336706,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "oak": {
+       "pixels": 9957,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+       "pixels": 6141,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "cord": {
+       "pixels": 2255,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 55266,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 83138,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "freestone": {
+       "pixels": 9179,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "7e8736efa9f52efcb1860fbd172e7a76f529c9b6c3e6c5f442f3ca3c93031ecb"
+    },
+    "Canal17-contact-near.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -4.8,
+       -4.9,
+       -1.25
+      ],
+      [
+       -2.1,
+       -0.6,
+       -1.63
+      ],
+      38.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": false,
+     "covered": 643456,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 349941,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 17,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 2513,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "earth": {
+       "pixels": 290985,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "29e6a648eb69992a47de24dea3daf29b25ffa52028f64f4357e32d9b63974bcf"
+    },
+    "Canal17-contact-grey.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "view": [
+      [
+       -4.8,
+       -4.9,
+       -1.25
+      ],
+      [
+       -2.1,
+       -0.6,
+       -1.63
+      ],
+      38.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": true,
+     "covered": 643456,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "1d2e06fe2de74d81eeb8f2bce368a5ddf441716b85accd0042299cbd5d7af751"
+    },
+    "Canal17-foot-near.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -6.35,
+       1.8,
+       -1.21
+      ],
+      [
+       -2.8,
+       2.7,
+       -1.96
+      ],
+      42.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": false,
+     "covered": 596009,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 172378,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 1,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 82,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "earth": {
+       "pixels": 423548,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "a59256ce4baff49718004995f921f9c88d0c58437331014f3f1ee1ea2ac898e4"
+    },
+    "Canal17-foot-grey.jpg": {
+     "triangles": 37406,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "d645d7c2566ff5d87dc9c2c18b555d1cc8776fd080b705a2bfc4197570b77879",
+     "mesh": "fb2072b13452f04fcb08a8d2d62c391f486ab82315a55e0fe480ac37fc1f14a3",
+     "view": [
+      [
+       -6.35,
+       1.8,
+       -1.21
+      ],
+      [
+       -2.8,
+       2.7,
+       -1.96
+      ],
+      42.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": true,
+     "covered": 596009,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "6d872e49889bb8cd5afaee720d6f4c447f628975a2f5d04b45e5a166cef6b78d"
+    }
+   },
+   "counts": [
+    37406,
+    8510
+   ]
+  },
+  "Canal16-rotated": {
+   "centre": [
+    -8.75,
+    -67.45
+   ],
+   "a": 3.141592653589793,
+   "size": [
+    8.5,
+    6.5,
+    2.6
+   ],
+   "survey": [
+    {
+     "local": [
+      -4.01,
+      -2.98
+     ],
+     "xy": [
+      -4.74,
+      -64.47
+     ],
+     "low": -2.857142857142857,
+     "high": -2.6285714285714286,
+     "nativeCorners": [
+      [
+       -2.6285714285714286,
+       -2.857142857142857
+      ],
+      [
+       -2.742857142857143,
+       -2.857142857142857
+      ]
+     ],
+     "bottom": -3.3071428571428574
+    },
+    {
+     "local": [
+      -1.65,
+      -2.98
+     ],
+     "xy": [
+      -7.1,
+      -64.47
+     ],
+     "low": -2.742857142857143,
+     "high": -2.057142857142857,
+     "nativeCorners": [
+      [
+       -2.057142857142857,
+       -2.6285714285714286
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      1.3,
+      -2.98
+     ],
+     "xy": [
+      -10.05,
+      -64.47
+     ],
+     "low": -2.5142857142857142,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.8285714285714285,
+       -1.9428571428571428,
+       -2.057142857142857
+      ],
+      [
+       -1.8285714285714285,
+       -1.9428571428571428,
+       -2.5142857142857142
+      ]
+     ],
+     "bottom": -2.9642857142857144
+    },
+    {
+     "local": [
+      4.01,
+      -2.98
+     ],
+     "xy": [
+      -12.76,
+      -64.47
+     ],
+     "low": -1.9428571428571428,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ],
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ]
+     ],
+     "bottom": -2.392857142857143
+    },
+    {
+     "local": [
+      -4.01,
+      0
+     ],
+     "xy": [
+      -4.74,
+      -67.45
+     ],
+     "low": -2.857142857142857,
+     "high": -2.742857142857143,
+     "nativeCorners": [
+      [
+       -2.742857142857143,
+       -2.857142857142857
+      ],
+      [
+       -2.742857142857143,
+       -2.857142857142857
+      ]
+     ],
+     "bottom": -3.3071428571428574
+    },
+    {
+     "local": [
+      -1.65,
+      0
+     ],
+     "xy": [
+      -7.1,
+      -67.45
+     ],
+     "low": -2.742857142857143,
+     "high": -2.5142857142857142,
+     "nativeCorners": [
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ],
+      [
+       -2.5142857142857142,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      1.3,
+      0
+     ],
+     "xy": [
+      -10.05,
+      -67.45
+     ],
+     "low": -2.5142857142857142,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.8285714285714285,
+       -1.9428571428571428,
+       -2.5142857142857142
+      ],
+      [
+       -1.8285714285714285,
+       -2.057142857142857,
+       -2.5142857142857142
+      ]
+     ],
+     "bottom": -2.9642857142857144
+    },
+    {
+     "local": [
+      4.01,
+      0
+     ],
+     "xy": [
+      -12.76,
+      -67.45
+     ],
+     "low": -1.9428571428571428,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ],
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ]
+     ],
+     "bottom": -2.392857142857143
+    },
+    {
+     "local": [
+      -4.01,
+      2.98
+     ],
+     "xy": [
+      -4.74,
+      -70.43
+     ],
+     "low": -2.9714285714285715,
+     "high": -2.742857142857143,
+     "nativeCorners": [
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ],
+      [
+       -2.742857142857143,
+       -2.9714285714285715
+      ]
+     ],
+     "bottom": -3.4214285714285717
+    },
+    {
+     "local": [
+      -1.65,
+      2.98
+     ],
+     "xy": [
+      -7.1,
+      -70.43
+     ],
+     "low": -2.742857142857143,
+     "high": -2.6285714285714286,
+     "nativeCorners": [
+      [
+       -2.6285714285714286,
+       -2.742857142857143
+      ],
+      [
+       -2.6285714285714286,
+       -2.742857142857143
+      ]
+     ],
+     "bottom": -3.192857142857143
+    },
+    {
+     "local": [
+      1.3,
+      2.98
+     ],
+     "xy": [
+      -10.05,
+      -70.43
+     ],
+     "low": -2.6285714285714286,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.8285714285714285,
+       -2.057142857142857,
+       -2.6285714285714286
+      ],
+      [
+       -1.8285714285714285,
+       -2.057142857142857,
+       -2.6285714285714286
+      ]
+     ],
+     "bottom": -3.0785714285714287
+    },
+    {
+     "local": [
+      4.01,
+      2.98
+     ],
+     "xy": [
+      -12.76,
+      -70.43
+     ],
+     "low": -1.9428571428571428,
+     "high": -1.8285714285714285,
+     "nativeCorners": [
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ],
+      [
+       -1.9428571428571428,
+       -1.8285714285714285
+      ]
+     ],
+     "bottom": -2.392857142857143
+    }
+   ],
+   "measurements": {
+    "0": {
+     "visualTris": 12926,
+     "collisionTris": 384,
+     "bedFits": [
+      {
+       "visual": [
+        {
+         "minimumEmbed_m": 0.4516487121582031,
+         "footBottomLocal_m": -3.3087916374206543
+        },
+        {
+         "minimumEmbed_m": 0.45097827911376953,
+         "footBottomLocal_m": -3.193835496902466
+        },
+        {
+         "minimumEmbed_m": 0.45264554023742676,
+         "footBottomLocal_m": -2.9669313430786133
+        },
+        {
+         "minimumEmbed_m": 0.44955599308013916,
+         "footBottomLocal_m": -2.3924131393432617
+        },
+        {
+         "minimumEmbed_m": 0.4491462707519531,
+         "footBottomLocal_m": -3.3062891960144043
+        },
+        {
+         "minimumEmbed_m": 0.4503467082977295,
+         "footBottomLocal_m": -3.193203926086426
+        },
+        {
+         "minimumEmbed_m": 0.44879794120788574,
+         "footBottomLocal_m": -2.9630837440490723
+        },
+        {
+         "minimumEmbed_m": 0.4511667490005493,
+         "footBottomLocal_m": -2.394023895263672
+        },
+        {
+         "minimumEmbed_m": 0.4511864185333252,
+         "footBottomLocal_m": -3.4226150512695312
+        },
+        {
+         "minimumEmbed_m": 0.45162510871887207,
+         "footBottomLocal_m": -3.1944823265075684
+        },
+        {
+         "minimumEmbed_m": 0.4512348175048828,
+         "footBottomLocal_m": -3.079806327819824
+        },
+        {
+         "minimumEmbed_m": 0.45077836513519287,
+         "footBottomLocal_m": -2.3936355113983154
+        }
+       ]
+      },
+      {
+       "collision": [
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.307142972946167
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.9642856121063232
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.307142972946167
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.9642856121063232
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.078571319580078
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        }
+       ]
+      }
+     ],
+     "visualDeck": {
+      "rays": 10829,
+      "min_m": -0.009418576955795288,
+      "max_m": 0.002237081527709961
+     },
+     "collisionDeck": {
+      "rays": 10829,
+      "min_m": 0.0,
+      "max_m": 0.0
+     },
+     "walkSegmentsClear": 8
+    },
+    "1": {
+     "visualTris": 3012,
+     "collisionTris": 384,
+     "bedFits": [
+      {
+       "visual": [
+        {
+         "minimumEmbed_m": 0.44965553283691406,
+         "footBottomLocal_m": -3.3067984580993652
+        },
+        {
+         "minimumEmbed_m": 0.44989514350891113,
+         "footBottomLocal_m": -3.1927523612976074
+        },
+        {
+         "minimumEmbed_m": 0.45006823539733887,
+         "footBottomLocal_m": -2.9643540382385254
+        },
+        {
+         "minimumEmbed_m": 0.45058929920196533,
+         "footBottomLocal_m": -2.393446445465088
+        },
+        {
+         "minimumEmbed_m": 0.4513535499572754,
+         "footBottomLocal_m": -3.3084964752197266
+        },
+        {
+         "minimumEmbed_m": 0.4504396915435791,
+         "footBottomLocal_m": -3.1932969093322754
+        },
+        {
+         "minimumEmbed_m": 0.4505345821380615,
+         "footBottomLocal_m": -2.964820384979248
+        },
+        {
+         "minimumEmbed_m": 0.44940435886383057,
+         "footBottomLocal_m": -2.392261505126953
+        },
+        {
+         "minimumEmbed_m": 0.4511246681213379,
+         "footBottomLocal_m": -3.422553300857544
+        },
+        {
+         "minimumEmbed_m": 0.4505341053009033,
+         "footBottomLocal_m": -3.1933913230895996
+        },
+        {
+         "minimumEmbed_m": 0.45014429092407227,
+         "footBottomLocal_m": -3.0787158012390137
+        },
+        {
+         "minimumEmbed_m": 0.45039618015289307,
+         "footBottomLocal_m": -2.3932533264160156
+        }
+       ]
+      },
+      {
+       "collision": [
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.307142972946167
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.9642856121063232
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.307142972946167
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -2.9642856121063232
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        },
+        {
+         "minimumEmbed_m": 0.4500000476837158,
+         "footBottomLocal_m": -3.421428680419922
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.192857027053833
+        },
+        {
+         "minimumEmbed_m": 0.4499998092651367,
+         "footBottomLocal_m": -3.078571319580078
+        },
+        {
+         "minimumEmbed_m": 0.44999992847442627,
+         "footBottomLocal_m": -2.392857074737549
+        }
+       ]
+      }
+     ],
+     "visualDeck": {
+      "rays": 10829,
+      "min_m": -0.009202659130096436,
+      "max_m": 0.00188484787940979
+     },
+     "collisionDeck": {
+      "rays": 10829,
+      "min_m": 0.0,
+      "max_m": 0.0
+     },
+     "walkSegmentsClear": 8
+    }
+   },
+   "views": {
+    "Canal16-rotated-bank-near.jpg": {
+     "triangles": 37344,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "82092e1105ce76859755b48029ef803dfcb9e7fd3b9a3b12d917effa94a12847",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 0,
+     "grey": false,
+     "covered": 821027,
+     "reverse": 2,
+     "materials": {
+      "drift": {
+       "pixels": 375396,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 11898,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 2327,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "cord": {
+       "pixels": 6793,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 327395,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 94491,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "shadow": {
+       "pixels": 2727,
+       "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+       "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "1cb48634a28e1a6b2607c1cc03f05913fd6de0fdbc95f2a53e090c77376953ab"
+    },
+    "Canal16-rotated-bank-grey.jpg": {
+     "triangles": 37344,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "82092e1105ce76859755b48029ef803dfcb9e7fd3b9a3b12d917effa94a12847",
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 0,
+     "grey": true,
+     "covered": 821027,
+     "reverse": 2,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "f0bc4b49d85575421cd9261e487f88610c6d98c9490ff9dc4a757ad4d3627927"
+    },
+    "Canal16-rotated-bank-mid.jpg": {
+     "triangles": 8452,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "ec91efa4c5726ae968790046d0d5ec4ebf4fde9ae139de4615a047f1777e8b9d",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -8.0,
+       -9.0,
+       -1.12
+      ],
+      [
+       0,
+       0,
+       0.18
+      ],
+      35.0
+     ],
+     "width": 1200,
+     "height": 900,
+     "level": 1,
+     "grey": false,
+     "covered": 820288,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 379383,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "oak": {
+       "pixels": 3244,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+       "pixels": 6528,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "cord": {
+       "pixels": 1022,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 331257,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 96292,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "shadow": {
+       "pixels": 2562,
+       "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+       "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "aee90f542fcc04935f0fb4140848af01c431b2d74f14d99bea2bdc5ee04df6cb"
+    },
+    "Canal16-rotated-walk-near.jpg": {
+     "triangles": 37344,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "82092e1105ce76859755b48029ef803dfcb9e7fd3b9a3b12d917effa94a12847",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": false,
+     "covered": 487976,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 340797,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "endgrain": {
+       "pixels": 5067,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "oak": {
+       "pixels": 9806,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "cord": {
+       "pixels": 11422,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 38689,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 73037,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "freestone": {
+       "pixels": 9158,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "d754ac4952aadc9dfe60380525d53956d1dad21408b121aa12dd9a01d5691713"
+    },
+    "Canal16-rotated-walk-grey.jpg": {
+     "triangles": 37344,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "82092e1105ce76859755b48029ef803dfcb9e7fd3b9a3b12d917effa94a12847",
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 0,
+     "grey": true,
+     "covered": 487976,
+     "reverse": 0,
+     "materials": {},
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "6927b92ba32dfecb49e6eab7cc37c4d39049b9a22c2694a08c0ade44e6141e81"
+    },
+    "Canal16-rotated-walk-mid.jpg": {
+     "triangles": 8452,
+     "placed": 10,
+     "culled": 0,
+     "atlas": "c0fd2b0478be26c5987cfb4ec4885c6fec71e460ecbf1837715c664164e7ef3e",
+     "mesh": "ec91efa4c5726ae968790046d0d5ec4ebf4fde9ae139de4615a047f1777e8b9d",
+     "soil": {
+      "force": null,
+      "profiles": {
+       "reed": 4,
+       "street": 1
+      },
+      "sha256": "e1b7da196d52b748a17b4d9ca703d2c80754582effce862445d42a171e6c7931"
+     },
+     "view": [
+      [
+       -2.88,
+       -6,
+       1.65
+      ],
+      [
+       -2.55,
+       2,
+       0.6
+      ],
+      32.0
+     ],
+     "width": 960,
+     "height": 720,
+     "level": 1,
+     "grey": false,
+     "covered": 487671,
+     "reverse": 0,
+     "materials": {
+      "drift": {
+       "pixels": 336619,
+       "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      },
+      "oak": {
+       "pixels": 9964,
+       "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+       "pixels": 6141,
+       "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "cord": {
+       "pixels": 2256,
+       "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      },
+      "earth": {
+       "pixels": 40374,
+       "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+       "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+      },
+      "wicker": {
+       "pixels": 83138,
+       "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      },
+      "freestone": {
+       "pixels": 9179,
+       "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+       "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      }
+     },
+     "missing": [],
+     "opaque": true,
+     "ambientSamples": 3,
+     "frustumPaddingMetres": 20.0,
+     "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+     "sunDirection": [
+      -0.56110680103302,
+      -0.3768627345561981,
+      0.7369760274887085
+     ],
+     "diagnosticSeaLevel": -2.4,
+     "sha256": "23c640c4779197b94decb5ebf62b4620577563fe1d436e4e7ddedd62c754465c"
+    }
+   },
+   "counts": [
+    37344,
+    8452
+   ]
+  }
+ }
+}

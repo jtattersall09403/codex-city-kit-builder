@@ -21,7 +21,7 @@ from fabric import Fabric, frame
 class Fieldwork(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.plan=thorn_site.load(ROOT/'cities/thorn/plan.json')
+        cls.plan=thorn_site.load(ROOT/'tests/fixtures/thorn-compact.json')
         cls.rows=[]
         cls.points={}
         lib={}

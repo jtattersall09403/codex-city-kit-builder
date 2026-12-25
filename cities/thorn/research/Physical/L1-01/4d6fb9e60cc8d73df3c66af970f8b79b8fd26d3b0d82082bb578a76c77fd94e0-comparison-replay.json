@@ -1,0 +1,28 @@
+{
+ "finish": {
+  "counts": {
+   "matched": 9,
+   "unavailable": 3
+  },
+  "replayedIdenticalTiles": {
+   "reference": true,
+   "actual": true,
+   "grid": true,
+   "rows": true
+  },
+  "freshArchiveSha256": "62ed1907abaf60e5b6468de006ea27ff5f7d3f31e3928879c2d22a7a83be3687"
+ },
+ "grey": {
+  "counts": {
+   "matched": 9,
+   "unavailable": 3
+  },
+  "replayedIdenticalTiles": {
+   "reference": true,
+   "actual": true,
+   "grid": true,
+   "rows": true
+  },
+  "freshArchiveSha256": "bc9c788dce2971b42ef53b9ecccb35507c05acd01d272d74c35e97cf21e4087c"
+ }
+}

@@ -1,0 +1,228 @@
+[
+ {
+  "role": "hist",
+  "key": "ARGThoHist",
+  "stand_in": true,
+  "at": [
+   200506.3,
+   164322.2,
+   150.52
+  ],
+  "turn": 0,
+  "footprint": [
+   8.0,
+   8.0
+  ],
+  "crown": 44.0,
+  "height": 24.0,
+  "why": "the great Hist by the toll road"
+ },
+ {
+  "role": "berth",
+  "name": "QuestBerth",
+  "outline": [
+   [
+    218286.3,
+    167402.2
+   ],
+   [
+    218286.3,
+    167682.2
+   ],
+   [
+    217376.3,
+    167682.2
+   ],
+   [
+    217376.3,
+    167402.2
+   ]
+  ]
+ },
+ {
+  "role": "berth",
+  "name": "PublicBerth",
+  "outline": [
+   [
+    218286.3,
+    163972.2
+   ],
+   [
+    218286.3,
+    164392.2
+   ],
+   [
+    217376.3,
+    164392.2
+   ],
+   [
+    217376.3,
+    163972.2
+   ]
+  ]
+ },
+ {
+  "role": "sign",
+  "trade": "smith",
+  "door": "WestForge.0.door",
+  "at": [
+   202902.99,
+   164493.33,
+   434.0
+  ],
+  "turn": 0.60553,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "inn",
+  "door": "DockTavern.0.door",
+  "at": [
+   216532.8,
+   164459.96,
+   365.4
+  ],
+  "turn": 0.0,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "alchemist",
+  "door": "ResinShop.1.door",
+  "at": [
+   209749.61,
+   161420.01,
+   394.1
+  ],
+  "turn": 2.20894,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "spell seller",
+  "door": "ConclaveOne.0.door",
+  "at": [
+   210076.04,
+   167929.21,
+   1603.7
+  ],
+  "turn": 2.92286,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "general trader",
+  "door": "StoneMarket.0.door",
+  "at": [
+   213275.15,
+   162743.7,
+   337.4
+  ],
+  "turn": 4.71239,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "hunter",
+  "door": "HideStore.0.door",
+  "at": [
+   215941.3,
+   165977.56,
+   449.4
+  ],
+  "turn": 0.0,
+  "size": [
+   0.5,
+   0.8
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "banner",
+  "owner": "House Cardruhn",
+  "door": "Cardruhn.0.door",
+  "at": [
+   209399.05,
+   163701.04,
+   394.1
+  ],
+  "turn": 0.54042,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "water",
+  "key": "ARGThoCistern",
+  "at": [
+   206036.3,
+   162852.2,
+   206.5
+  ],
+  "size": [
+   5.54,
+   5.54
+  ]
+ },
+ {
+  "role": "water",
+  "key": "ARGThoRitualPool",
+  "at": [
+   210719.3,
+   166954.2,
+   638.4
+  ],
+  "size": [
+   10.9,
+   10.9
+  ]
+ },
+ {
+  "role": "water",
+  "key": "ARGThoWell",
+  "at": [
+   203586.3,
+   164042.2,
+   213.5
+  ],
+  "size": [
+   1.48,
+   1.48
+  ]
+ },
+ {
+  "role": "water",
+  "key": "ARGThoWell",
+  "at": [
+   203866.3,
+   165022.2,
+   234.5
+  ],
+  "size": [
+   1.48,
+   1.48
+  ]
+ }
+]

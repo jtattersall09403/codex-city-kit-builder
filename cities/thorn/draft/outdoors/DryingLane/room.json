@@ -1,0 +1,127 @@
+{
+ "shell": "DryingLane",
+ "title": "DryingLane",
+ "outdoors": true,
+ "world": [
+  210591.2,
+  162824.2,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the resin people",
+ "arrival": [
+  -0.987,
+  2.662,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "GrainBend",
+   "kind": "way in",
+   "position": [
+    -1.334,
+    3.6,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.987,
+    2.662,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "DockLane",
+   "kind": "way in",
+   "position": [
+    1.559,
+    -3.541,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    1.156,
+    -2.626,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "deep-basket-1-spot",
+   "position": [
+    -2.092,
+    0.126,
+    0.0,
+    5.1289
+   ],
+   "extent": [
+    0.51,
+    0.67,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "deep-basket-2-spot",
+   "position": [
+    2.231,
+    -0.695,
+    0.0,
+    1.9866
+   ],
+   "extent": [
+    0.51,
+    0.67,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "deep-basket-3-spot",
+   "position": [
+    1.166,
+    1.717,
+    0.0,
+    1.9866
+   ],
+   "extent": [
+    0.51,
+    0.67,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.7,
+    -4.7,
+    0.0
+   ],
+   "hi": [
+    3.46,
+    4.57,
+    4.0
+   ],
+   "floor": 35.9,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

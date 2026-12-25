@@ -1,8 +1,8 @@
-import subprocess, sys
+import importlib.util, subprocess, sys
 from pathlib import Path
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-import export as E
+spec = importlib.util.spec_from_file_location('tools_export', Path(__file__).resolve().parents[1]/'tools/export.py'); E = importlib.util.module_from_spec(spec); spec.loader.exec_module(E)          # by its path: a kit has an export.py too
 
 
 def test_an_export_comes_back_by_its_hash_and_only_ours_is_sent(tmp_path):

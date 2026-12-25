@@ -1,0 +1,430 @@
+{
+ "schema": 1,
+ "exteriorSignature": "980bcc12062c67ac2de1aa47e63dbd03935195ee002431bca5e67f5b319736e7",
+ "pieces": {
+  "TmDresLight": [
+   {
+    "material": "amber",
+    "center": [
+     0.00018,
+     0.041048,
+     1.730157
+    ],
+    "extent": [
+     1.20058,
+     0.038535,
+     1.468506
+    ]
+   }
+  ]
+ },
+ "instructions": [
+  "Coordinates use metres in local interior space, localSU uses 70 Skyrim units per metre. Apply the cell placement once.",
+  "Match by slot, piece and socket. The face normal points into the room. Projected survey points are door-relative correspondence estimates only.",
+  "Paired means geometrically aligned. Check reveals, party walls, weather, obstructions and light overlap in game before enabling. Hold all other states for manual resolution.",
+  "Window glass needs its own tested emittance material and a separate fixture-linked LIGH. Use a cell template and a deliberate day/night controller. Never copy renderer watts or place a lamp per pane automatically.",
+  "Keep roof vents diffuse and verify well connections before adding any shaft. No sky source in sealed holds. See docs/daylight-skyrim.md."
+ ],
+ "totals": {
+  "rooms": 1,
+  "openings": 4,
+  "states": {
+   "paired": 4
+  }
+ },
+ "rooms": {
+  "HomeThorn_Canal25": {
+   "shell": "HomeThorn_Canal25",
+   "slot": "Canal25/entry.1",
+   "revision": "bc50f2856db3d520fb4873eec071e22f31419b732b302ab598b40d4761432e88",
+   "pieces": {
+    "HomeThorn_Canal25": [
+     {
+      "material": "amber",
+      "center": [
+       -4.759062,
+       1.599938,
+       1.730197
+      ],
+      "extent": [
+       0.038291,
+       1.199698,
+       1.470148
+      ]
+     },
+     {
+      "material": "amber",
+      "center": [
+       -4.759009,
+       -1.600101,
+       1.72992
+      ],
+      "extent": [
+       0.038663,
+       1.200512,
+       1.470181
+      ]
+     },
+     {
+      "material": "amber",
+      "center": [
+       -3.199858,
+       -3.158892,
+       1.729896
+      ],
+      "extent": [
+       1.199988,
+       0.038368,
+       1.470311
+      ]
+     },
+     {
+      "material": "amber",
+      "center": [
+       3.200017,
+       -3.15917,
+       1.730167
+      ],
+      "extent": [
+       1.20049,
+       0.038063,
+       1.470014
+      ]
+     }
+    ]
+   },
+   "openings": [
+    {
+     "id": "Canal25/entry.1/HomeThorn_Canal25/daylight/1/-3200,-2946,1730",
+     "role": "daylight",
+     "piece": "HomeThorn_Canal25",
+     "position": [
+      -3.2,
+      -2.946,
+      1.73
+     ],
+     "localSU": [
+      -224.0,
+      -206.22,
+      121.1
+     ],
+     "state": "paired",
+     "emit": false,
+     "socketIndex": 1,
+     "pane": {
+      "piece": "HomeThorn_Canal25",
+      "pane": 2,
+      "host": "Canal25",
+      "center": [
+       -3.199858,
+       -3.158892,
+       1.729896
+      ],
+      "yaw": 0.0,
+      "material": "amber",
+      "extent": [
+       1.199988,
+       0.038368,
+       1.470311
+      ]
+     },
+     "axis": [
+      -3.2,
+      -3.158892,
+      1.73
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "intoRoom": [
+      -3.2,
+      -1.646,
+      1.22
+     ],
+     "projectedSurveyM": [
+      -125.961652,
+      -55.107371,
+      8.73
+     ],
+     "surveyOutward": [
+      0.14834,
+      -0.988936,
+      0.0
+     ],
+     "exteriorCandidates": [
+      {
+       "piece": "TmDresLight",
+       "pane": 0,
+       "host": "Canal25",
+       "center": [
+        -125.961465,
+        -55.107403,
+        8.730157
+       ],
+       "yaw": 0.14888994760949725,
+       "material": "amber",
+       "extent": [
+        1.20058,
+        0.038535,
+        1.468506
+       ],
+       "depthM": 0.0001,
+       "offAxisM": 0.0002
+      }
+     ],
+     "standOffM": 0.21289
+    },
+    {
+     "id": "Canal25/entry.1/HomeThorn_Canal25/daylight/3/3200,-2946,1730",
+     "role": "daylight",
+     "piece": "HomeThorn_Canal25",
+     "position": [
+      3.2,
+      -2.946,
+      1.73
+     ],
+     "localSU": [
+      224.0,
+      -206.22,
+      121.1
+     ],
+     "state": "paired",
+     "emit": false,
+     "socketIndex": 3,
+     "pane": {
+      "piece": "HomeThorn_Canal25",
+      "pane": 3,
+      "host": "Canal25",
+      "center": [
+       3.200017,
+       -3.15917,
+       1.730167
+      ],
+      "yaw": 0.0,
+      "material": "amber",
+      "extent": [
+       1.20049,
+       0.038063,
+       1.470014
+      ]
+     },
+     "axis": [
+      3.2,
+      -3.15917,
+      1.73
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "intoRoom": [
+      3.2,
+      -1.646,
+      1.22
+     ],
+     "projectedSurveyM": [
+      -119.632418,
+      -54.158267,
+      8.73
+     ],
+     "surveyOutward": [
+      0.14834,
+      -0.988936,
+      0.0
+     ],
+     "exteriorCandidates": [
+      {
+       "piece": "TmDresLight",
+       "pane": 0,
+       "host": "Canal25",
+       "center": [
+        -119.632272,
+        -54.158025,
+        8.730157
+       ],
+       "yaw": 0.14888994760949725,
+       "material": "amber",
+       "extent": [
+        1.20058,
+        0.038535,
+        1.468506
+       ],
+       "depthM": -0.0002,
+       "offAxisM": 0.0002
+      }
+     ],
+     "standOffM": 0.21317
+    },
+    {
+     "id": "Canal25/entry.1/HomeThorn_Canal25/daylight/4/-4546,1600,1730",
+     "role": "daylight",
+     "piece": "HomeThorn_Canal25",
+     "position": [
+      -4.546,
+      1.6,
+      1.73
+     ],
+     "localSU": [
+      -318.22,
+      112.0,
+      121.1
+     ],
+     "state": "paired",
+     "emit": false,
+     "socketIndex": 4,
+     "pane": {
+      "piece": "HomeThorn_Canal25",
+      "pane": 0,
+      "host": "Canal25",
+      "center": [
+       -4.759062,
+       1.599938,
+       1.730197
+      ],
+      "yaw": 0.0,
+      "material": "amber",
+      "extent": [
+       0.038291,
+       1.199698,
+       1.470148
+      ]
+     },
+     "axis": [
+      -4.759062,
+      1.6,
+      1.73
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "intoRoom": [
+      -3.246,
+      1.6,
+      1.22
+     ],
+     "projectedSurveyM": [
+      -128.209401,
+      -50.632401,
+      8.73
+     ],
+     "surveyOutward": [
+      -0.988936,
+      -0.14834,
+      0.0
+     ],
+     "exteriorCandidates": [
+      {
+       "piece": "TmDresLight",
+       "pane": 0,
+       "host": "Canal25",
+       "center": [
+        -128.209265,
+        -50.632563,
+        8.730157
+       ],
+       "yaw": 4.861278927994187,
+       "material": "amber",
+       "extent": [
+        1.20058,
+        0.038535,
+        1.468506
+       ],
+       "depthM": -0.0001,
+       "offAxisM": 0.0002
+      }
+     ],
+     "standOffM": 0.21306
+    },
+    {
+     "id": "Canal25/entry.1/HomeThorn_Canal25/daylight/5/-4546,-1600,1730",
+     "role": "daylight",
+     "piece": "HomeThorn_Canal25",
+     "position": [
+      -4.546,
+      -1.6,
+      1.73
+     ],
+     "localSU": [
+      -318.22,
+      -112.0,
+      121.1
+     ],
+     "state": "paired",
+     "emit": false,
+     "socketIndex": 5,
+     "pane": {
+      "piece": "HomeThorn_Canal25",
+      "pane": 1,
+      "host": "Canal25",
+      "center": [
+       -4.759009,
+       -1.600101,
+       1.72992
+      ],
+      "yaw": 0.0,
+      "material": "amber",
+      "extent": [
+       0.038663,
+       1.200512,
+       1.470181
+      ]
+     },
+     "axis": [
+      -4.759009,
+      -1.6,
+      1.73
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "intoRoom": [
+      -3.246,
+      -1.6,
+      1.22
+     ],
+     "projectedSurveyM": [
+      -127.734659,
+      -53.79699,
+      8.73
+     ],
+     "surveyOutward": [
+      -0.988936,
+      -0.14834,
+      0.0
+     ],
+     "exteriorCandidates": [
+      {
+       "piece": "TmDresLight",
+       "pane": 0,
+       "host": "Canal25",
+       "center": [
+        -127.734576,
+        -53.797159,
+        8.730157
+       ],
+       "yaw": 4.861278927994187,
+       "material": "amber",
+       "extent": [
+        1.20058,
+        0.038535,
+        1.468506
+       ],
+       "depthM": -0.0001,
+       "offAxisM": 0.0002
+      }
+     ],
+     "standOffM": 0.21301
+    }
+   ],
+   "cellPolicy": "inspect-openings",
+   "previewLights": 4
+  }
+ }
+}

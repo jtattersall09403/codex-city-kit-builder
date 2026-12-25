@@ -1,0 +1,14 @@
+{
+  "units": "Metres east and north of Thorn origin, inner and outer radius, paving profile. Tied to the existing flat atlas. Re-anchor to revised streets on replanning.",
+  "anchors": ["Field Walk", "Loom Row", "Hearings", "Salt Way", "Sluice", "Old Ferry", "Bund", "Thornmoth"],
+  "marks": [
+    [-128, -113, 2.1, 8.5, "cartMud"],
+    [-93, -88.6, 1.8, 7.4, "cartMud"],
+    [-53, -82, 1.4, 5.4, "cartMud"],
+    [-15.8, -76, 2.2, 8.6, "runoff"],
+    [-65.3, -118, 2.7, 9.3, "runoff"],
+    [-32, -119, 1.6, 6.8, "runoff"],
+    [-62, -168, 1.8, 6.2, "cartMud"],
+    [-191.5, -66, 2.3, 7.2, "cartMud"]
+  ]
+}

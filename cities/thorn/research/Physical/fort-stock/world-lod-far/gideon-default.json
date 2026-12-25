@@ -1,0 +1,714 @@
+{
+  "actualGideonStock": {
+    "Curtain": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "ed910c62c54b4e669802b43ca415b3c1207dbf53bb141f4cc4e650bf30f1908f"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "ed910c62c54b4e669802b43ca415b3c1207dbf53bb141f4cc4e650bf30f1908f"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "ed910c62c54b4e669802b43ca415b3c1207dbf53bb141f4cc4e650bf30f1908f"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 17,
+        "sameBytes": true,
+        "sha256": "73dc5690838bbdfb50e270990b4802201e4254d2c86eb57b54fde0fc4ebcfb22"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 17,
+        "sameBytes": true,
+        "sha256": "73dc5690838bbdfb50e270990b4802201e4254d2c86eb57b54fde0fc4ebcfb22"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 25,
+        "sameBytes": true,
+        "sha256": "2e15accc47ce3bad01a650c90eb8359c10e19f290fe25000b815098afb3adaf4"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 25,
+        "sameBytes": true,
+        "sha256": "2e15accc47ce3bad01a650c90eb8359c10e19f290fe25000b815098afb3adaf4"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "01781a6e96c67fdaffcd87423ada35909a67d0d2669df636a67f8d8f2e8f4c62"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "01781a6e96c67fdaffcd87423ada35909a67d0d2669df636a67f8d8f2e8f4c62"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "01781a6e96c67fdaffcd87423ada35909a67d0d2669df636a67f8d8f2e8f4c62"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "01781a6e96c67fdaffcd87423ada35909a67d0d2669df636a67f8d8f2e8f4c62"
+      }
+    ],
+    "Throat": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "bda3a11cc43e56d62cd0812fc0ed1e0e54b69f25df391721456ad0d9c1cf2b1e"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "bda3a11cc43e56d62cd0812fc0ed1e0e54b69f25df391721456ad0d9c1cf2b1e"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "bda3a11cc43e56d62cd0812fc0ed1e0e54b69f25df391721456ad0d9c1cf2b1e"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "b5b15939f8c7aa2a3fa272356f8cc8b9caaaa559e5baf79770c08dcf74140ec8"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "b5b15939f8c7aa2a3fa272356f8cc8b9caaaa559e5baf79770c08dcf74140ec8"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "7c0c0139d62059f5c62c54dcd9349b2811747359c3ffbfdff4e593d271a5b39b"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "7c0c0139d62059f5c62c54dcd9349b2811747359c3ffbfdff4e593d271a5b39b"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "7904797c4c0e4c59ab8ead717abcce4814c37de5ca3b602e74331c8b27604d4b"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "d3de0b43fe8b686b662a3eb0f2897ed05674bc8a8e8679eb36a38b8ac896395b"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "d3de0b43fe8b686b662a3eb0f2897ed05674bc8a8e8679eb36a38b8ac896395b"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "d3de0b43fe8b686b662a3eb0f2897ed05674bc8a8e8679eb36a38b8ac896395b"
+      }
+    ],
+    "Bastion": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "e63c1758e7ad26fe5d184137083968728c1a5c957ca19113db7d89963fe15819"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "e63c1758e7ad26fe5d184137083968728c1a5c957ca19113db7d89963fe15819"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "e63c1758e7ad26fe5d184137083968728c1a5c957ca19113db7d89963fe15819"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "b0103d0ee2d507e24f57a349031e8904d4fe45747ac7fce73da3b67a4117f8ba"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "b0103d0ee2d507e24f57a349031e8904d4fe45747ac7fce73da3b67a4117f8ba"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "22c407879cbd85f74199abc12cf67dc61ef98c59ca7be020bb2c174f0aba1624"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "22c407879cbd85f74199abc12cf67dc61ef98c59ca7be020bb2c174f0aba1624"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 34,
+        "sameBytes": true,
+        "sha256": "00bba9d463debbc67f9fb8fe58874b10b685af48b940a49927a72627b5b72d9f"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "aa7eb71931d2331a87a5abd78456616fb26e1d0c036f39437c2099b96066b2e6"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "aa7eb71931d2331a87a5abd78456616fb26e1d0c036f39437c2099b96066b2e6"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 38,
+        "sameBytes": true,
+        "sha256": "aa7eb71931d2331a87a5abd78456616fb26e1d0c036f39437c2099b96066b2e6"
+      }
+    ],
+    "Belvedere": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "690398b8ea613d8ab63746da19cf18ef8cb62cf7718f29ac2d35a6bea096928a"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "690398b8ea613d8ab63746da19cf18ef8cb62cf7718f29ac2d35a6bea096928a"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "690398b8ea613d8ab63746da19cf18ef8cb62cf7718f29ac2d35a6bea096928a"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "17dbe43c7ca58f7f9e7e55be4a8de58a2f4790886a349c8149fc78c0b055daee"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 18,
+        "sameBytes": true,
+        "sha256": "17dbe43c7ca58f7f9e7e55be4a8de58a2f4790886a349c8149fc78c0b055daee"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "37b8322b27954467feb9f839c5f7ec742c0f874f8e768dac09d4ef53ac6a732a"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 26,
+        "sameBytes": true,
+        "sha256": "37b8322b27954467feb9f839c5f7ec742c0f874f8e768dac09d4ef53ac6a732a"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 33,
+        "sameBytes": true,
+        "sha256": "23cdf3634b56e02d153904e967a0b12351f6c185a16f84cdf0dc03bbc24f1227"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 39,
+        "sameBytes": true,
+        "sha256": "d9088c28010e9b143e7c3a1db762d73c77a388f37c208e8ea20ce075a6448411"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 54,
+        "sameBytes": true,
+        "sha256": "fb2429395a2d514a92ec653670c0d6b5669b1580ae6d5e174d6904ae9e061c1e"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 69,
+        "sameBytes": true,
+        "sha256": "02837658d3627cbcbddea564ef3240e6a23cbb70cde35e31aa888174e0f7de88"
+      }
+    ],
+    "CurtainTrimL": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "14de36411c1889124cfca896cae741c1ad8943123bbae4beeaa0a4db711919c5"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "14de36411c1889124cfca896cae741c1ad8943123bbae4beeaa0a4db711919c5"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "14de36411c1889124cfca896cae741c1ad8943123bbae4beeaa0a4db711919c5"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 17,
+        "sameBytes": true,
+        "sha256": "0a66f25370e8a9a823ba9a64d660151efb4f2228b5909ca723a40d9245c73797"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 17,
+        "sameBytes": true,
+        "sha256": "0a66f25370e8a9a823ba9a64d660151efb4f2228b5909ca723a40d9245c73797"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 25,
+        "sameBytes": true,
+        "sha256": "993f4cc3e0aa57000c68c7892f3a3f9a2517344fd7e4fea412496544a30010a9"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 25,
+        "sameBytes": true,
+        "sha256": "993f4cc3e0aa57000c68c7892f3a3f9a2517344fd7e4fea412496544a30010a9"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "3392767a22136e1ae369c67f515705cf9360296e4301c16f56937868f231f605"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "3392767a22136e1ae369c67f515705cf9360296e4301c16f56937868f231f605"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "3392767a22136e1ae369c67f515705cf9360296e4301c16f56937868f231f605"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 32,
+        "sameBytes": true,
+        "sha256": "3392767a22136e1ae369c67f515705cf9360296e4301c16f56937868f231f605"
+      }
+    ],
+    "Causeway": [
+      {
+        "op": [
+          0,
+          0
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          0,
+          1
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          0,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          2,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          2,
+          3
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          4,
+          2
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          4,
+          3
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          6,
+          3
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          8,
+          3
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          12,
+          3
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      },
+      {
+        "op": [
+          16,
+          4
+        ],
+        "triangles": 10,
+        "sameBytes": true,
+        "sha256": "eedf4af43323294792df0eb8699cd96645946ab2ca1397211be580b80ef2330a"
+      }
+    ]
+  },
+  "gameProfile": true,
+  "materials": "Thorn compatible material index; original stock constructors",
+  "scope": "Six stock keys plus all default massing options; full Gideon city not baked",
+  "sourceCounts": [
+    124711,
+    16690
+  ],
+  "identicalBlockChoicesAndUsage": [
+    [
+      {
+        "level": 4,
+        "budget": 9327,
+        "fits": true,
+        "worst": 111,
+        "massing": [
+          [
+            16,
+            4,
+            6
+          ]
+        ],
+        "choice": {
+          "Bastion": [
+            16,
+            4
+          ],
+          "Belvedere": [
+            16,
+            4
+          ],
+          "Causeway": [
+            16,
+            4
+          ],
+          "Curtain": [
+            16,
+            4
+          ],
+          "CurtainTrimL": [
+            16,
+            4
+          ],
+          "Throat": [
+            16,
+            4
+          ]
+        },
+        "blocks": {
+          "0,0": 108,
+          "1,0": 111
+        }
+      },
+      {
+        "level": 8,
+        "budget": 14263,
+        "fits": true,
+        "worst": 204,
+        "massing": [
+          [
+            12,
+            3,
+            6
+          ]
+        ],
+        "choice": {
+          "Bastion": [
+            12,
+            3
+          ],
+          "Belvedere": [
+            12,
+            3
+          ],
+          "Causeway": [
+            12,
+            3
+          ],
+          "Curtain": [
+            12,
+            3
+          ],
+          "CurtainTrimL": [
+            12,
+            3
+          ],
+          "Throat": [
+            12,
+            3
+          ]
+        },
+        "blocks": {
+          "0,0": 204
+        }
+      }
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ]
+}

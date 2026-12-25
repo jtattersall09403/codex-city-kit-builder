@@ -1,0 +1,91 @@
+{
+  "scope": "previous wider stock trial vs current compact final verified room contexts; actual world pose intentionally changed",
+  "beforeReceipt": "../../shelf22/adapter",
+  "afterRoomSet": "revised",
+  "afterBaselineRoot": "../../paving22/site/Review/room-trial",
+  "beforeItemPoses": [
+    [
+      4.0666,
+      2.0932,
+      0.3581,
+      -1.3963
+    ],
+    [
+      4.0666,
+      2.0932,
+      0.8781,
+      -1.3963
+    ],
+    [
+      4.0666,
+      1.9368,
+      1.4181,
+      -1.693
+    ]
+  ],
+  "afterItemPoses": [
+    [
+      4.1866,
+      1.7564,
+      0.3558,
+      -1.3963
+    ],
+    [
+      4.1866,
+      1.7564,
+      0.8758,
+      -1.3963
+    ],
+    [
+      4.1866,
+      1.6408,
+      1.4158,
+      -1.693
+    ]
+  ],
+  "boardChanges": {
+    "Riana": {
+      "ledger-low": {
+        "oldClear": 0.36689502000808716,
+        "newClear": 0.36768049001693726,
+        "oldZ": 0.35514582335948947,
+        "newZ": 0.3528358602523804
+      },
+      "ledger-middle": {
+        "oldClear": 0.386919766664505,
+        "newClear": 0.38749900460243225,
+        "oldZ": 0.8751458233594894,
+        "newZ": 0.8728358602523804
+      },
+      "ledger-high": {
+        "oldClear": 0.4154145121574402,
+        "newClear": 0.41609126329421997,
+        "oldZ": 1.4151458233594894,
+        "newZ": 1.4128358602523803
+      }
+    },
+    "Ulvarys": {
+      "ledger-low": {
+        "oldClear": 0.3682578206062317,
+        "newClear": 0.36768049001693726,
+        "oldZ": 0.3539899402856827,
+        "newZ": 0.3510021680593491
+      },
+      "ledger-middle": {
+        "oldClear": 0.388374388217926,
+        "newClear": 0.38749900460243225,
+        "oldZ": 0.8739899402856827,
+        "newZ": 0.871002168059349
+      },
+      "ledger-high": {
+        "oldClear": 0.41700002551078796,
+        "newClear": 0.41609126329421997,
+        "oldZ": 1.4139899402856826,
+        "newZ": 1.411002168059349
+      }
+    }
+  },
+  "tallItemMetres": 0.34,
+  "minHeightBudgetMetres": 0.345,
+  "replacementRequired": false
+}
