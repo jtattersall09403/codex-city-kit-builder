@@ -19,6 +19,7 @@
   {"id": "sacks", "piece": "lidded basket", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.88}, "why": "nose bags", "pose": [1.319, 0.357, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "oil", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.75}, "why": "lamp oil for the road", "pose": [2.014, 0.378, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "hang-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "feed-1", "where": [0.3, 0.3]}, "why": "medicine for the beasts, out of their reach", "pose": [6.845, 0.317, 2.324, 0.0], "form": "ware:HungBasket"},
-  {"id": "hang-2", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "tack", "where": [0.15, 0.5]}, "why": "fly weed", "pose": [3.247, 4.145, 2.238, 0.0], "form": "Skyrim.esm:034D2C"}
+  {"id": "hang-2", "piece": "drying frost mirriam", "role": "dressing", "put": {"over": "tack", "where": [0.15, 0.5]}, "why": "fly weed", "pose": [3.247, 4.145, 2.238, 0.0], "form": "Skyrim.esm:034D2C"},
+  {"id": "pitch", "piece": "deep basket", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.63}, "why": "dry moss, to pack round what breaks", "user": "carters"}
  ],
  "left_free": [{"id": "floor", "at": "clear-floor", "why": "a wheel is rolled and a pole turned round here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}, {"id": "unlit-store-2", "at": "store 2", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

@@ -45,6 +45,10 @@
   {"id": "seat-w3", "piece": "stool", "role": "seat", "put": {"against": "w", "in": "zone:W", "along": 0.88}, "why": "children are washed here", "user": "both houses", "pose": [5.992, 4.65, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "drying-1", "role": "goods", "put": {"on": "dryer-1"}, "goods": "kitchen", "owner": "the western family", "amount": "full", "why": "sliced fruit drying"},
   {"id": "drying-2", "role": "goods", "put": {"on": "dryer-2"}, "goods": "kitchen", "owner": "the western family", "amount": "full", "why": "sliced fruit drying"},
-  {"id": "drying-3", "role": "goods", "put": {"on": "dryer-3"}, "goods": "kitchen", "owner": "the western family", "amount": "full", "why": "sliced fruit drying"}
+  {"id": "drying-3", "role": "goods", "put": {"on": "dryer-3"}, "goods": "kitchen", "owner": "the western family", "amount": "full", "why": "sliced fruit drying"},
+  {"id": "sack-w", "piece": "sack", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.8}, "why": "meal for the western table", "user": "the western stallkeeper"},
+  {"id": "dishes", "piece": "open shelf", "role": "store", "put": {"against": "w", "in": "zone:W", "along": 0.2}, "why": "dishes both families wash at the jar", "user": "both families"},
+  {"id": "dishes-goods", "role": "goods", "put": {"on": "dishes"}, "goods": "kitchen", "amount": "some", "why": "dishes both families wash at the jar", "owner": "both families"},
+  {"id": "sack-e", "piece": "sack", "role": "store", "put": {"against": "w", "in": "zone:B", "along": 0.86}, "why": "meal and dried roots for the eastern table", "user": "the eastern stallkeeper"}
  ],
  "left_free": [{"id": "well", "at": "zone:W", "why": "rain falls through here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}, {"id": "unlit-store-2", "at": "store 2", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}
