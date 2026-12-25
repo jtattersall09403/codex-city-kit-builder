@@ -123,8 +123,9 @@ def span(f):
   for i in [1,2,3]:
    f.beam('patina',(s*1.574,-.216,2.879),(s*(1.574-.166*i),-.231,3.672),.075,.071)
 
-def screen(f,w=3.2,op=True):
+def screen(f,w=3.2,op=True,column=None):
  # Load-bearing oak screen with paired opposing aprons and a true cut arch.
+ # Each apron ends against the jamb and the end post. None is laid on the side (-1, 1) where a round column stands in the wall.
  B=f.box
  r=1.103 if op else 0
  h=2.304
@@ -133,7 +134,9 @@ def screen(f,w=3.2,op=True):
   B('oak',x,0,1.966,w/2-r,.244,3.964,hit=True)
   B('cedar',s*(w/2-.093),0,1.921,.178,.362,3.851,.017)
   for side in (-1,1):
-   with f.at(x,side*.129,0,pi if side>0 else 0):dado(f,w/2-r-.024)
+   u,v=r+.172 if op else 0,w/2-.18
+   if s!=column:
+    with f.at(s*(u+v)/2,side*.129,0,pi if side>0 else 0):dado(f,v-u)
  if op:
   f.arch('patina',0,0,h,r,.179,.371,15,.716)
   for s in (-1,1):
@@ -382,7 +385,7 @@ def layout(p):
    # Small lateral aisles behind the orders. The wing joint is internal.
    for x in (-8,-4.8,-1.6,1.6,4.8,8):put('Drum',x,3.839*s,z)
    for i in range(-2,3):put('Span',i*P,3.839*s,z,pi if s<0 else 0)
-   for j in (-1,1):put('Double',8*s,j*2.224,z,s*pi/2)
+   for j in (-1,1):put('Double',8*s,j*2.224,z,j*pi/2)      # its +x end is the one the last column stands in
    for x in (9.6,12.8,16):put('Through' if x!=12.8 else 'Blind',s*x,-4.8,z)
    put('Flue',s*9.74,-.02,z)
    put('Flue',s*13.124,-7.124,z)
@@ -409,7 +412,7 @@ def routes():
  return lines
 
 def register(lib,plan=PLAN):
- fixed=dict(Soffit=soffit,Drum=drum,Span=span,Bowl=bowl,Double=partial(screen,w=4.448),
+ fixed=dict(Soffit=soffit,Drum=drum,Span=span,Bowl=bowl,Double=partial(screen,w=4.448,column=1),
   Through=screen,Blind=partial(screen,op=False),Stair=stair,Stone=stone,Heron=relief,Rose=rose,Flue=chase)
  for k,v in fixed.items():lib['Council'+k]=v
  for c in 'WPSD':lib['CouncilWall'+c]=partial(casement,mode=c)
