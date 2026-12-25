@@ -51,7 +51,7 @@ def check(key,source,folder,proposed,normal,colour,bake,finish,versions,audit):
     item['structure']={}
     for name in (base,tex):
         if name not in actual:continue
-        cut=name==base and key==bake.CUTOUT
+        cut=name==base and key in bake.CUTOUTS
         code='DXT5' if name==tex or cut else 'DXT1'
         shape=bake._chain(folder/name,width,code,cut,key)
         item['structure'][name]=[shape['format'],shape['mipBytes'],shape['levels']]
@@ -92,7 +92,7 @@ def check(key,source,folder,proposed,normal,colour,bake,finish,versions,audit):
         item['mipBytes']=record['mipBytes']
         item['recordSHA256']=wrapper['sha256']
         item['changed']=[n for n,v in current['hashes'].items() if actual.get(n)!=v]
-        if key==bake.CUTOUT:
+        if key in bake.CUTOUTS:
             item['coverage']={k:record['maps'][base][k] for k in
                 ('coveredTexels','alphaThreshold','nativeCoveredTexels','changedAlphaTestTexels')}
             levels=current['colour']
@@ -127,7 +127,7 @@ def main():
     summary=dict(version=versions,audit=audit,rows={},errors={})
     with contextlib.chdir(site):
         keys=set(opt.only or read(Path('materials/index.json')))
-        if not opt.only and leaf_transfer.installed():keys.add('leafcards')
+        if not opt.only:keys.update(leaf_transfer.installed_keys())
         keys.discard('silt')
         import re
         if not keys or any(not re.fullmatch('[A-Za-z0-9_-]+',k) for k in keys):raise ValueError('Invalid keys')

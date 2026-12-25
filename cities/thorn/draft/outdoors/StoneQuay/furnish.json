@@ -1,0 +1,164 @@
+{
+ "room": "StoneQuay",
+ "about": "stone, timber, pots and clay from the country round",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "tools",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "what lies ready to hand on the counter: chisels, hammers, clay lumps, ingots"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: bowls, jugs, cups, urns"
+  },
+  {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-4"
+   },
+   "goods": "tools",
+   "owner": "the stone market",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: hooks, knives, leather strips, lanterns"
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-2"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-3"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-4"
+   },
+   "goods": "stores",
+   "owner": "the stone market",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tall-jar-1-spot"
+   },
+   "user": "the stone market",
+   "why": "water or oil, by the wall",
+   "pose": [
+    7.552,
+    12.913,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

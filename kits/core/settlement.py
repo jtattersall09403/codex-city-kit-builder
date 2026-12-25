@@ -233,6 +233,8 @@ def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired
  data['fabrication']=dict(profile=os.getenv('KIT_PROFILE','source'),surfaceDetail=data['profile'],
                           leafcardsRequested=leaf_transfer.requested(),exteriorLeafcards=leaf_transfer.enabled(model),
                           materialIndexSHA256=hashlib.sha256(Path('materials/index.json').read_bytes()).hexdigest())
+ if 'ricecards' in leaf_transfer.requested_keys() or 'ricecards' in leaf_transfer.active(model):
+  data['fabrication']['cutoutMaterials']=sorted(leaf_transfer.active(model))
  if selected is not None:data['fabrication']['firedRoofKeys']=selected
  data['geometrySHA256']={name:hashlib.file_digest((output/'atlas'/name).open('rb'),'sha256').hexdigest() for name in ('city0.bin','city1.bin','city.json')}
  data['triangles']=dict(near=cost[0],far=cost[1])

@@ -1,0 +1,647 @@
+{
+ "shell": "HomeThorn_Riana",
+ "transform": [
+  -4.440892098500626e-16,
+  -4.697000000000001,
+  0.0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -4.440892098500626e-16,
+  -3.628000000000001,
+  0.032,
+  0
+ ],
+ "triangles": [
+  929593,
+  25962
+ ],
+ "lights": [
+  {
+   "position": [
+    -3.2,
+    -4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -3.2000000000000006,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -2.783622174461934e-16,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    3.1999999999999997,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    5.567244348923868e-16,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.546000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.545999999999999,
+    3.200000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    8.350866523385803e-16,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -3.1999999999999993,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.2,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    0.0,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -3.2000000000000006,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -2.783622174461934e-16,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    3.1999999999999997,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    5.567244348923868e-16,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.546000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.545999999999999,
+    3.200000000000001,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    8.350866523385803e-16,
+    5.13
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -3.1999999999999993,
+    5.13
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  }
+ ],
+ "atlas": {
+  "city.json": "8d6057735eb5181f66feaec5aafe4389a7bb9909a49461e312f974a04a6a9138",
+  "city0.bin": "1ef53e9fe036f7b9bc22243dfc0d0c026bf17db96e3cbe0dc8b081988cefe360",
+  "city1.bin": "5e728c800226178a9dbc0f4b13d41da50734307777fdbee0066ec2017fafe7af"
+ },
+ "room": "54ad8e729eab1f1c89a617feef3d742059d646ed06ed164d4d2e9d60f50cf903",
+ "camera": [
+  [
+   2.45,
+   0.12,
+   1.6
+  ],
+  [
+   -1.45,
+   -3.05,
+   1.52
+  ],
+  19
+ ],
+ "measures": {
+  "0": {
+   "16x12": {
+    "hits": {
+     "HomeThorn_Riana/oak": 80,
+     "HomeThorn_Riana/fired": 45,
+     "HomeThorn_Riana/smoked": 15,
+     "HomeThorn_Riana/ochre": 21,
+     "HomeThorn_Riana/freestone": 6,
+     "HomeThorn_Riana/glaze": 1,
+     "HomeThorn_Riana/patina": 7,
+     "Leaf/iron": 2,
+     "Leaf/oak": 5,
+     "HomeThorn_Riana/cedar": 2,
+     "HomeThorn_Riana/quarry": 7,
+     "HomeThorn_Riana/iron": 1
+    },
+    "escaped": 0,
+    "nearest_m": 2.708008289337158,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "40x30": {
+    "hits": {
+     "HomeThorn_Riana/oak": 447,
+     "HomeThorn_Riana/ochre": 159,
+     "HomeThorn_Riana/smoked": 107,
+     "HomeThorn_Riana/patina": 60,
+     "HomeThorn_Riana/fired": 289,
+     "HomeThorn_Riana/flags": 1,
+     "HomeThorn_Riana/cedar": 4,
+     "HomeThorn_Riana/endgrain": 1,
+     "HomeThorn_Riana/freestone": 48,
+     "Leaf/oak": 45,
+     "Leaf/iron": 5,
+     "HomeThorn_Riana/quarry": 32,
+     "HomeThorn_Riana/iron": 2
+    },
+    "escaped": 0,
+    "nearest_m": 2.574549913406372,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "floor_z_m": [
+    0.01344,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "ceiling_z_m": [
+    3.26933,
+    2.92582,
+    3.2714,
+    2.92004
+   ]
+  },
+  "1": {
+   "16x12": {
+    "hits": {
+     "HomeThorn_Riana/oak": 80,
+     "HomeThorn_Riana/fired": 44,
+     "HomeThorn_Riana/smoked": 14,
+     "HomeThorn_Riana/ochre": 21,
+     "HomeThorn_Riana/freestone": 6,
+     "HomeThorn_Riana/glaze": 1,
+     "HomeThorn_Riana/patina": 7,
+     "HomeThorn_Riana/flags": 2,
+     "Leaf/oak": 7,
+     "HomeThorn_Riana/cedar": 2,
+     "HomeThorn_Riana/quarry": 8
+    },
+    "escaped": 0,
+    "nearest_m": 2.71256160736084,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "40x30": {
+    "hits": {
+     "HomeThorn_Riana/oak": 444,
+     "HomeThorn_Riana/ochre": 151,
+     "HomeThorn_Riana/smoked": 109,
+     "HomeThorn_Riana/patina": 58,
+     "HomeThorn_Riana/fired": 276,
+     "HomeThorn_Riana/flags": 17,
+     "HomeThorn_Riana/cedar": 4,
+     "HomeThorn_Riana/endgrain": 1,
+     "HomeThorn_Riana/freestone": 55,
+     "Leaf/oak": 50,
+     "HomeThorn_Riana/quarry": 35
+    },
+    "escaped": 0,
+    "nearest_m": 2.577012062072754,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "floor_z_m": [
+    0.01348,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "ceiling_z_m": [
+    3.27011,
+    2.91825,
+    3.27022,
+    2.91771
+   ]
+  },
+  "collision": {
+   "floor_z_m": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "ceiling_z_m": [
+    3.2605,
+    3.2605,
+    3.2605,
+    3.2605
+   ]
+  }
+ },
+ "layout": [
+  [
+   "HomeThorn_Riana",
+   0,
+   0,
+   0,
+   0,
+   "Riana",
+   1,
+   1,
+   1
+  ],
+  [
+   "Leaf",
+   -4.440892098500626e-16,
+   -4.697000000000001,
+   0.0,
+   3.141592653589793,
+   "Riana",
+   1,
+   1,
+   1
+  ]
+ ]
+}

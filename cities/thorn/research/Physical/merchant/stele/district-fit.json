@@ -1,0 +1,64 @@
+{
+ "districtSha256": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+ "cityCentre": [
+  -57.5,
+  -117.5
+ ],
+ "marketFloor": 2.4,
+ "reservationRadius": 2.65,
+ "measuredClearances": {
+  "0": {
+   "0": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4023488662608592,
+    "area_m2": 17.94090012241463,
+    "clearRing1_2m": true
+   },
+   "18.22": {
+    "contains": true,
+    "distanceToMarketEdge": 1.50096610020229,
+    "area_m2": 17.940900122414636,
+    "clearRing1_2m": true
+   },
+   "45": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4006668313205823,
+    "area_m2": 17.940900122414632,
+    "clearRing1_2m": true
+   },
+   "90": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4015377173676327,
+    "area_m2": 17.940900122414625,
+    "clearRing1_2m": true
+   }
+  },
+  "1": {
+   "0": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4023188248054617,
+    "area_m2": 17.942136492344705,
+    "clearRing1_2m": true
+   },
+   "18.22": {
+    "contains": true,
+    "distanceToMarketEdge": 1.5008984582967264,
+    "area_m2": 17.9421364923447,
+    "clearRing1_2m": true
+   },
+   "45": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4007317099434058,
+    "area_m2": 17.94213649234468,
+    "clearRing1_2m": true
+   },
+   "90": {
+    "contains": true,
+    "distanceToMarketEdge": 1.4010707083913772,
+    "area_m2": 17.9421364923447,
+    "clearRing1_2m": true
+   }
+  }
+ },
+ "scope": "Current measured district polygon; other placed furniture, surface grades and complete market aisle remain unproved."
+}

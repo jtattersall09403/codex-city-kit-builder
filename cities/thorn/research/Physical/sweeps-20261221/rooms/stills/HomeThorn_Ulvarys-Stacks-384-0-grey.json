@@ -1,0 +1,44 @@
+{
+ "triangles": 202026,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "14ed4dfc7632012f34284650363d3fd4d9f94fa9eb0bc287f7eca0ff9ad0318a",
+ "mesh": "d8b02f2eff4ab61f791685cb7272f2eb041a1b9380eeeb2958d601381920dd17",
+ "view": [
+  [
+   2.76,
+   -3.55,
+   1.48
+  ],
+  [
+   -3.09,
+   -1.66,
+   1.44
+  ],
+  19
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_Ulvarys",
+ "roomRevision": "c53cbdf2435b6331d92265374a8fde50919bdc3e908676a5e204677eb606def4",
+ "viewName": "Stacks",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_Ulvarys/atlas/views.json",
+ "viewsSha": "bcb2bdeaceeda0f8d438f34a3682adf0037934a8062828bba002d78fbeed9e1f",
+ "jpegSha": "43840593fca9b78c59b8712332088010bf76b17a66f769e331547ec94aa3d410",
+ "materialsRoot": "/workspace/baymaps"
+}

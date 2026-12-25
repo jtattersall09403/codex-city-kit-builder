@@ -1,0 +1,1024 @@
+{
+ "scope": "Actual mature crop and existing Ivy in same native atlas; test placement outside city only. Neither stock nor material visual quality rescored.",
+ "sources": {
+  "roomkit": "7ef45d1201bba321799557d6ed4a4fedbd6465c24b3004b5196c69069a2a0362",
+  "leaf_transfer": "41ec8f45408fc0b4048affa4b75505c1466afd7b40adc22bd0c7101c105f862f",
+  "surface_bake": "b82c46141d50d44cefcc6cdc254f9c0c805cb6528a55c1d074c3aa593c98ee00",
+  "export": "28fb88d064e9470a9aa288e7bc0ff9a3146d219869015cbe755a46cc39108fe3",
+  "packcheck": "b0fd0cabf294b1456380b65389bf25303c36001917c1102fcc83f5ff16ec8822",
+  "saltrice_stock.py": "f473146e49101fe59e50b37fcf43fb74fffdcb2baae2ca644b82b8c2ee47a51f",
+  "ricesheet.py": "df2458acc9dfb0188a51c53c8e4d14181237686c576571dd39feab23ba0767c5",
+  "mixed_proof.py": "4aecd19a891834f2144b9a5370e101e3bcc8797c0c1b88a8c7f1605241f24c46"
+ },
+ "writer": "f1d0e86c06c65579bc1a982b341986c83372fe2025996d81c720a4b424afb66c",
+ "decoder": "64f42f460906bedd087c103e4384c4b2d93929ced28d20260f94839e7b84ce6f",
+ "atlas": {
+  "city.json": "56fb9e95eaf06bb225dd8727c3a16f7122773f91efed37159212b051e732f222",
+  "city0.bin": "b82a8c5515da3fd5342c6e7702ce46dcf78f55a8924ec1588e3f33f7ce881766",
+  "city1.bin": "c1a792a13ef5c16143ce39ad0bd38221f50c4e098a7636bccc0d9c069cb47f36"
+ },
+ "previousPhysical": "2f15cf226f22d0cb5ef69b4ce90caa9cd5772f9fbfaea1dc7e462cd063c69822",
+ "previousNative": "f81f304b9b525a22542065206c2b108dedbc6ec452cc48888c7a74e01112915e",
+ "previousMixedMaterials": "22eda64a58d5fe324dcbfdba67177054a97b52e238c34d8b360f5c3e9c7659f3",
+ "actualCounts": [
+  14976,
+  7150
+ ],
+ "preservedFieldRows": [
+  [
+   "FieldCross",
+   0,
+   0,
+   0,
+   0,
+   "Farm crossing",
+   1,
+   1,
+   1
+  ],
+  [
+   "FieldContext",
+   0,
+   0,
+   0,
+   0,
+   "Farm approach",
+   1,
+   1,
+   1
+  ],
+  [
+   "Saltrice",
+   -3.26,
+   -4.02,
+   0.02,
+   0,
+   "Saltrice",
+   1,
+   1,
+   1
+  ],
+  [
+   "Saltrice",
+   -3.26,
+   4.02,
+   0.02,
+   0,
+   "Saltrice",
+   1,
+   1,
+   1
+  ],
+  [
+   "Saltrice",
+   3.26,
+   -4.02,
+   0.02,
+   0,
+   "Saltrice",
+   1,
+   1,
+   1
+  ],
+  [
+   "Saltrice",
+   3.26,
+   4.02,
+   0.02,
+   0,
+   "Saltrice",
+   1,
+   1,
+   1
+  ]
+ ],
+ "exactGeometryHashes": {
+  "FieldCross": {
+   "0": {
+    "basalt": "b1a7ca74d04916d81c9f7aa0113ada45b1b578056789ce304a692833ba586aa8",
+    "wet": "fd9bb5df41ccb98f1b5632b61b6949a2d5c9830526e4022575aa15c0a27b9b0f",
+    "oldstone": "658124f538dd026ad636f4607314b56069c9683390d33a67dcad83855472f288",
+    "splash": "40ec931fe966045197c5d3e7facea6164170d23ff777989c746005e6d48066bb",
+    "patina": "124e902cae1c3e3eecb634d4908bc51e939a749c05c7cc03913636e329f3d52d"
+   },
+   "1": {
+    "basalt": "b1a7ca74d04916d81c9f7aa0113ada45b1b578056789ce304a692833ba586aa8",
+    "wet": "fd9bb5df41ccb98f1b5632b61b6949a2d5c9830526e4022575aa15c0a27b9b0f",
+    "oldstone": "299d4469abc5a546e58fd6e62c9aaf1786f255e8c25508e265e66de5e5e4e67c",
+    "splash": "8a177a411f370c912fe6c608df5f478505774db0cb0de7bd46786de648506e4f",
+    "patina": "a835f0340b968377c9c136732e67f2c29c67887390951bbc09938e4259c8a701"
+   }
+  },
+  "FieldContext": {
+   "0": {
+    "earth": "8351fca3b721240f50b2beda28a21d932fc216ab4e2b73a940cd1f56e619d558",
+    "splash": "5e9d7c6e5e25710d954c74eebefd10a2afd216c2e1f46ab1e6895860d563feb9",
+    "patina": "d985ca4b6f9de2b83f96d61b9fef420474abda738f65037779981064799febbf",
+    "endgrain": "f7b4f13de58f1a8c808134c88d661be9b20871c6968bb8aea19a29894f7a5463",
+    "drift": "3fd34330763c575d8a09e45359849ae1a0c720bd34803092c1f7a1c92caf5ab4",
+    "oak": "4398a5eccc1344f5fafb3b085a4b87d2b0198b699496a435bf9737a55a23c50e",
+    "wet": "06fb21382f05fe9e8f0e033fbcabb0d11a3736d54a553c0468f3a4b93e8a8fc3"
+   },
+   "1": {
+    "earth": "d2b62053b8c14e1d501773057e6eaa579b7b81d61030b81b32692e1575b7bcab",
+    "splash": "0e441a1bbc8ce4cb86b1d1e1c861595e1bd2482a60f906e3543f81b7b7af3dc6",
+    "patina": "aa9bc22dd6316dcb8f872107f4dc6cb8ca1ecbc80d85fff61ae658c987c4b50b",
+    "drift": "f45492af6dcc3004448f87fc99831dff42e04024ba19ecc728eaf06188c11693",
+    "oak": "b328df541b3e59c95d91b065765a01b4a4b66d37307faa4f80bf90a1169caa05",
+    "wet": "06fb21382f05fe9e8f0e033fbcabb0d11a3736d54a553c0468f3a4b93e8a8fc3"
+   }
+  },
+  "Saltrice": {
+   "0": {
+    "ricecards": "7196e0f4b25bc01a7cf76dd313356525655e9dca878fdd829cc240957c84d324",
+    "rush": "0eb7785a7c9eb107b0617c9760c8582aff5c1630861d0deb5a6c8b8e3fbeb22f"
+   },
+   "1": {
+    "ricecards": "cd18cb3571b43f68d69091975d49b6c750125f72918747b300fd27a9a0ab18fe",
+    "rush": "fc86e698ae9b051f110b0a387a7410f2da55c2c41e966d127aa2d302fc45885f"
+   }
+  },
+  "ThornSaltrice": {
+   "0": {
+    "ricecards": "9e2b6441285c94aee1a8b3c4b048362c4805f5d7d59a59a4816ce7a63208c382",
+    "rush": "da55146c747857f8759f2d6a3f013a7b93a62e8bd527ac35bf2a938a1d5e504f"
+   },
+   "1": {
+    "ricecards": "f06f77053f25cd913d0fa7204c6171d1700d9de700270d87b218596e2f5e2446",
+    "rush": "5617916a2c599d11f228b22cfd13ef8e65c73767f6a0a74c424cf578f072da99"
+   }
+  },
+  "Ivy": {
+   "0": {
+    "leafcards": "5f638dd84a91f23cf634457ce9d76b878699f2e706630efc548b9345d77847ad",
+    "moss": "567c6e665dcf7d429e4ebdde65be1be3b1c8f8dafe52d1bd5adbf0b56d6b19cf"
+   },
+   "1": {
+    "leafcards": "8f6bcecaab0e93e999c1bdda59fa6984ed04ffbd18be1b63296914b9fdfcead0"
+   }
+  }
+ },
+ "rootClearance": {
+  "primary": {
+   "0": {
+    "tris": 2520,
+    "bounds": [
+     [
+      -2.491262197494507,
+      -1.9899495840072632,
+      -0.04392664507031441
+     ],
+     [
+      2.5467073917388916,
+      1.9622377157211304,
+      0.9896451830863953
+     ]
+    ],
+    "roots": 63,
+    "rootMinMax_m": [
+     -0.030185803771018982,
+     -0.028999999165534973
+    ],
+    "heightMinMax_m": [
+     0.7187992334365845,
+     0.9896451830863953
+    ],
+    "reserveClearance_m": []
+   },
+   "1": {
+    "tris": 1260,
+    "bounds": [
+     [
+      -2.491118907928467,
+      -1.9866952896118164,
+      -0.04180051013827324
+     ],
+     [
+      2.5482797622680664,
+      1.9521723985671997,
+      0.990805983543396
+     ]
+    ],
+    "roots": 63,
+    "rootMinMax_m": [
+     -0.030127491801977158,
+     -0.024423496797680855
+    ],
+    "heightMinMax_m": [
+     0.7203301787376404,
+     0.990805983543396
+    ],
+    "reserveClearance_m": []
+   }
+  },
+  "alternate": {
+   "0": {
+    "tris": 640,
+    "bounds": [
+     [
+      -1.7318077087402344,
+      -1.4900405406951904,
+      -0.04327515512704849
+     ],
+     [
+      1.6921281814575195,
+      1.471248984336853,
+      0.9368374943733215
+     ]
+    ],
+    "roots": 16,
+    "rootMinMax_m": [
+     -0.02902630716562271,
+     -0.028999999165534973
+    ],
+    "heightMinMax_m": [
+     0.7246821522712708,
+     0.9368374943733215
+    ],
+    "reserveClearance_m": [
+     [
+      0.0,
+      0.0,
+      0.48,
+      0.6232439606792087
+     ],
+     [
+      0.82,
+      -0.54,
+      0.48,
+      0.8227202724600368
+     ]
+    ]
+   },
+   "1": {
+    "tris": 320,
+    "bounds": [
+     [
+      -1.7228367328643799,
+      -1.4781466722488403,
+      -0.041242070496082306
+     ],
+     [
+      1.678334355354309,
+      1.4630132913589478,
+      0.9381858706474304
+     ]
+    ],
+    "roots": 16,
+    "rootMinMax_m": [
+     -0.029129132628440857,
+     -0.024190181866288185
+    ],
+    "heightMinMax_m": [
+     0.7261937260627747,
+     0.9381858706474304
+    ],
+    "reserveClearance_m": [
+     [
+      0.0,
+      0.0,
+      0.48,
+      0.6332239385304528
+     ],
+     [
+      0.82,
+      -0.54,
+      0.48,
+      0.8099258069679516
+     ]
+    ]
+   }
+  }
+ },
+ "rgbaSheetProof": {
+  "ricecards_r.png": "76e0b875a3b173ed5d5d55390cd4efd9d590fb6723333ced93d92d7b266c49df",
+  "ricecards_a.png": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+  "ricecards_n.png": "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997",
+  "ricecards.png": "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+  "tile0": {
+   "coverage": 0.21321964263916016,
+   "min": 0,
+   "max": 255
+  },
+  "tile1": {
+   "coverage": 0.2503499984741211,
+   "min": 0,
+   "max": 255
+  },
+  "tile2": {
+   "coverage": 0.22066020965576172,
+   "min": 0,
+   "max": 255
+  },
+  "tile3": {
+   "coverage": 0.23856353759765625,
+   "min": 0,
+   "max": 255
+  }
+ },
+ "native": {
+  "Saltrice": {
+   "refs": [
+    {
+     "mesh": "ARGGidSaltrice_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      -228.2,
+      -281.4,
+      1.4000000000000001
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Saltrice"
+    },
+    {
+     "mesh": "ARGGidSaltrice_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      -228.2,
+      281.4,
+      1.4000000000000001
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Saltrice"
+    },
+    {
+     "mesh": "ARGGidSaltrice_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      228.2,
+      -281.4,
+      1.4000000000000001
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Saltrice"
+    },
+    {
+     "mesh": "ARGGidSaltrice_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      228.2,
+      281.4,
+      1.4000000000000001
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Saltrice"
+    }
+   ],
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street.nif",
+      "digest": "e518d04cafe70383258c7bc11775c8424baac686fb7d1c5900101f260b3ffbcd",
+      "bytes": 202003,
+      "triangles": 2520,
+      "parts": {
+       "ricecards": 1512,
+       "rush": 1008
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.0039211083860959395,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0052748942714340025
+      },
+      "shaders": [
+       {
+        "material": "ricecards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\ricecards.dds",
+         "textures\\Argonia\\Gideon\\ricecards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 5808,
+      "minHalfUVArea2": 0.00034450856037437916
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.03018580563366413,
+       -0.028999999165534973
+      ],
+      "bounds": [
+       [
+        -2.491262197494507,
+        -1.9899497032165527,
+        -0.04392664507031441
+       ],
+       [
+        2.5467073917388916,
+        1.9622377157211304,
+        0.9896451830863953
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 2520
+     },
+     "materials": {
+      "ricecards": 1512
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street_lod_0.nif",
+      "digest": "674362de81f30f4dbc764bd063ba621451614d51bc19d367e88a1a79568b352f",
+      "bytes": 89227,
+      "triangles": 1260,
+      "parts": {
+       "ricecards": 756,
+       "rush": 504
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003921443574568806,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0053056516724335895
+      },
+      "shaders": [
+       {
+        "material": "ricecards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\ricecards.dds",
+         "textures\\Argonia\\Gideon\\ricecards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 2520,
+      "minHalfUVArea2": 0.0007326758932322264
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.030127491801977158,
+       -0.024423496797680855
+      ],
+      "bounds": [
+       [
+        -2.491118907928467,
+        -1.9866951704025269,
+        -0.04180051013827324
+       ],
+       [
+        2.5482797622680664,
+        1.9521723985671997,
+        0.9908060431480408
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 1260
+     },
+     "materials": {
+      "ricecards": 756
+     }
+    }
+   }
+  },
+  "ThornSaltrice": {
+   "refs": [
+    {
+     "mesh": "ARGGidThornSaltrice_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      840,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Saltrice"
+    }
+   ],
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street.nif",
+      "digest": "c06efe11de53f3a688233ed210d8911941846dfbb68693f155443b0ad89511d2",
+      "bytes": 52227,
+      "triangles": 640,
+      "parts": {
+       "ricecards": 384,
+       "rush": 256
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.00390444479736618,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0051518646674356405
+      },
+      "shaders": [
+       {
+        "material": "ricecards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\ricecards.dds",
+         "textures\\Argonia\\Gideon\\ricecards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 1480,
+      "minHalfUVArea2": 0.0003494194243103266
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.02902630716562271,
+       -0.028999999165534973
+      ],
+      "bounds": [
+       [
+        -1.7318077087402344,
+        -1.4900405406951904,
+        -0.04327515512704849
+       ],
+       [
+        1.6921281814575195,
+        1.471248984336853,
+        0.9368374347686768
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6232439606792087
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8227202724600368
+       ]
+      ],
+      "triangles": 640
+     },
+     "materials": {
+      "ricecards": 384
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street_lod_0.nif",
+      "digest": "07caca64b282caeca1cab2757eeddc96cfa81a9cce4d0d17147f680d4260b497",
+      "bytes": 23427,
+      "triangles": 320,
+      "parts": {
+       "ricecards": 192,
+       "rush": 128
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003919400070227841,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.005213379469434717
+      },
+      "shaders": [
+       {
+        "material": "ricecards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\ricecards.dds",
+         "textures\\Argonia\\Gideon\\ricecards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 640,
+      "minHalfUVArea2": 0.000738995848223567
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.029129134491086006,
+       -0.024190181866288185
+      ],
+      "bounds": [
+       [
+        -1.7228367328643799,
+        -1.4781466722488403,
+        -0.041242070496082306
+       ],
+       [
+        1.678334355354309,
+        1.4630132913589478,
+        0.9381858706474304
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6332239385304528
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8099258069679516
+       ]
+      ],
+      "triangles": 320
+     },
+     "materials": {
+      "ricecards": 192
+     }
+    }
+   }
+  },
+  "Ivy": {
+   "refs": [
+    {
+     "mesh": "ARGGidIvy_soil_street",
+     "type": "STAT",
+     "slot": null,
+     "position": [
+      1050,
+      0,
+      140
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "section": "Farm test ivy"
+    }
+   ],
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidIvy_soil_street.nif",
+      "digest": "c50d0a24be0886e263f101065a929ceff8d183e7a59a8dc56c5984148388d8d9",
+      "bytes": 57791,
+      "triangles": 970,
+      "parts": {
+       "leafcards": 244,
+       "moss": 726
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.00392027906343051,
+       "uvRepeat": 0.000194549560546875,
+       "rgb": 0,
+       "tangentDotNormal": 0.006689734717416407
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "moss",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 5.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.2199999988079071,
+        "textures": [
+         "textures\\Argonia\\Gideon\\moss.dds",
+         "textures\\Argonia\\Gideon\\moss_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 1592,
+      "minHalfUVArea2": 5.289912223815918e-06
+     },
+     "materials": {
+      "leafcards": 244
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidIvy_soil_street_lod_0.nif",
+      "digest": "28d74cc239bfe7a5d0d8229d6464f5d554326fc75671591ad8e73174cf1e0fdc",
+      "bytes": 15930,
+      "triangles": 218,
+      "parts": {
+       "leafcards": 218
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.0039215686274509665,
+       "uvRepeat": 0.00023043155670166016,
+       "rgb": 0,
+       "tangentDotNormal": 0.004321414840446083
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       }
+      ],
+      "shapes": 1,
+      "vertices": 436,
+      "minHalfUVArea2": 0.0031623244285583496
+     },
+     "materials": {
+      "leafcards": 218
+     }
+    }
+   }
+  }
+ },
+ "compressedSheets": {
+  "leafcards": {
+   "files": {
+    "leafcards.dds": {
+     "hash": "215d3abdd7442f87395ed5ce4b1713adb62a6ea1790d3f47842b1c403586eb2d",
+     "bytes": 5592560
+    },
+    "leafcards_n.dds": {
+     "hash": "4db91e47e6d644512535f4634c3daed266eda7d3389b7db36dd130e2d4e7866a",
+     "bytes": 5592560
+    }
+   },
+   "mask": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+   "decode": {
+    "format": "BC3",
+    "fourCC": "DXT5",
+    "fileBytes": 5592560,
+    "mipBytes": 5592432,
+    "levelBytes": [
+     4194304,
+     1048576,
+     262144,
+     65536,
+     16384,
+     4096,
+     1024,
+     256,
+     64,
+     16,
+     16,
+     16
+    ],
+    "levels": 12,
+    "width": 2048,
+    "alphaThreshold": 128,
+    "coveredTexels": [
+     1532018,
+     383231,
+     95751,
+     23938,
+     5994,
+     1516,
+     385,
+     99,
+     24,
+     6,
+     1,
+     0
+    ],
+    "nativeCoveredTexels": 1532018,
+    "changedAlphaTestTexels": 0
+   }
+  },
+  "ricecards": {
+   "files": {
+    "ricecards.dds": {
+     "hash": "9d13b96991253f14c8e16adfb1ef6ccd079d8b47a34fdd2d810d9ff1c9e2e245",
+     "bytes": 5592560,
+     "isolatedPrevious": {
+      "hash": "4f31e420733e1824b8391c40b6bc7874127d88ab7d949a5bc3b96bb472c0e420",
+      "changedBytesByMip": {
+       "128": 33,
+       "64": 80,
+       "32": 45,
+       "16": 17
+      }
+     }
+    },
+    "ricecards_n.dds": {
+     "hash": "80fff816c9371130b109eb907735d9b8e75fbb4a4b57871e6b40dd0ef5d5441b",
+     "bytes": 5592560,
+     "isolatedPrevious": {
+      "hash": "80fff816c9371130b109eb907735d9b8e75fbb4a4b57871e6b40dd0ef5d5441b",
+      "changedBytesByMip": {}
+     }
+    }
+   },
+   "mask": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "decode": {
+    "format": "BC3",
+    "fourCC": "DXT5",
+    "fileBytes": 5592560,
+    "mipBytes": 5592432,
+    "levelBytes": [
+     4194304,
+     1048576,
+     262144,
+     65536,
+     16384,
+     4096,
+     1024,
+     256,
+     64,
+     16,
+     16,
+     16
+    ],
+    "levels": 12,
+    "width": 2048,
+    "alphaThreshold": 128,
+    "coveredTexels": [
+     967619,
+     241939,
+     60479,
+     15119,
+     3788,
+     950,
+     253,
+     73,
+     15,
+     4,
+     0,
+     0
+    ],
+    "nativeCoveredTexels": 967619,
+    "changedAlphaTestTexels": 0
+   }
+  }
+ },
+ "unchangedIvyNative": true
+}

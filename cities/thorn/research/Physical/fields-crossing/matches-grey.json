@@ -1,0 +1,154 @@
+{
+  "A1": {
+    "feature": "Fort, tree and planted region",
+    "note": "Finite coupon excludes the fort, Hist and actual field network; no composition approval.",
+    "unavailable": true,
+    "defects": [
+      "Finite coupon excludes the fort, Hist and actual field network; no composition approval."
+    ]
+  },
+  "B1": {
+    "feature": "City behind working fields",
+    "note": "Placed city and populated fields absent from isolated stock.",
+    "unavailable": true,
+    "defects": [
+      "Placed city and populated fields absent from isolated stock."
+    ]
+  },
+  "C1": {
+    "feature": "Upper city wall and roof composition",
+    "note": "Placed city skyline unavailable.",
+    "unavailable": true,
+    "defects": [
+      "Placed city skyline unavailable."
+    ]
+  },
+  "D1": {
+    "feature": "City wall, terraces and trellis",
+    "note": "Actual city visual context unavailable.",
+    "unavailable": true,
+    "defects": [
+      "Actual city visual context unavailable."
+    ]
+  },
+  "A2": {
+    "feature": "Muddy bund, coping and stone wing",
+    "image": "primary/eye-grey.jpg",
+    "rect": [
+      0,
+      0.35,
+      0.49,
+      0.35
+    ],
+    "note": "Sloped earth shoulder now bears against slab; mud texture is smooth, abutment stone needs more irregular large corner blocks.",
+    "missing": false,
+    "defects": [
+      "Sloped earth shoulder now bears against slab; mud texture is smooth, abutment stone needs more irregular large corner blocks."
+    ]
+  },
+  "B2": {
+    "feature": "Deck blocks and open mouth",
+    "image": "primary/mouth-grey.jpg",
+    "rect": [
+      0.02,
+      0.1,
+      0.62,
+      0.65
+    ],
+    "note": "Open aperture and solid deck match functional section; study has prominent chipped single stone slabs rather than flat brick texture and regular seams.",
+    "missing": false,
+    "defects": [
+      "Open aperture and solid deck match functional section; study has prominent chipped single stone slabs rather than flat brick texture and regular seams."
+    ]
+  },
+  "C2": {
+    "feature": "Masonry head and right wing",
+    "image": "primary/mouth-grey.jpg",
+    "rect": [
+      0.49,
+      0.14,
+      0.51,
+      0.65
+    ],
+    "note": "Measured supported head and clear opening; squared jamb details need distinct relief and staggered front block courses, possible coplanar dashes.",
+    "missing": false,
+    "defects": [
+      "Measured supported head and clear opening; squared jamb details need distinct relief and staggered front block courses, possible coplanar dashes."
+    ]
+  },
+  "D2": {
+    "feature": "Earth slope and fence beside path",
+    "image": "primary/eye-grey.jpg",
+    "rect": [
+      0.67,
+      0.2,
+      0.33,
+      0.55
+    ],
+    "note": "Fence present and slope ties into field; surface ruts, ponding, root cover and carved coping absent.",
+    "missing": false,
+    "defects": [
+      "Fence present and slope ties into field; surface ruts, ponding, root cover and carved coping absent."
+    ]
+  },
+  "A3": {
+    "feature": "Saltrice clumps and muddy field",
+    "image": "primary/eye-grey.jpg",
+    "rect": [
+      0,
+      0.65,
+      0.43,
+      0.35
+    ],
+    "note": "Rice roots seated; broad opaque angular leaves and flag seedheads need narrower curves, more densely branched panicles.",
+    "missing": false,
+    "defects": [
+      "Rice roots seated; broad opaque angular leaves and flag seedheads need narrower curves, more densely branched panicles."
+    ]
+  },
+  "B3": {
+    "feature": "Plants and wet stone under wing",
+    "image": "primary/eye-grey.jpg",
+    "rect": [
+      0.3,
+      0.51,
+      0.37,
+      0.49
+    ],
+    "note": "Ground vegetation generic rice and no broad close ground weeds; stone wet material visible but moss growth absent.",
+    "missing": false,
+    "defects": [
+      "Ground vegetation generic rice and no broad close ground weeds; stone wet material visible but moss growth absent."
+    ]
+  },
+  "C3": {
+    "feature": "Flowing water in open ditch",
+    "image": "primary/mouth-grey.jpg",
+    "rect": [
+      0.24,
+      0.49,
+      0.46,
+      0.51
+    ],
+    "note": "Real clear dry invert exists. Final water and actual flowing surface are missing.",
+    "missing": true,
+    "defects": [
+      "Real clear dry invert exists. Final water and actual flowing surface are missing."
+    ]
+  },
+  "D3": {
+    "feature": "Ditch coping and edge planting",
+    "image": "primary/eye-grey.jpg",
+    "rect": [
+      0.65,
+      0.54,
+      0.35,
+      0.46
+    ],
+    "note": "Coping geometry intact and dry bed visible; roughness, erosion, smaller moss/weeds and water remain missing.",
+    "missing": false,
+    "defects": [
+      "Coping geometry intact and dry bed visible; roughness, erosion, smaller moss/weeds and water remain missing."
+    ]
+  }
+}

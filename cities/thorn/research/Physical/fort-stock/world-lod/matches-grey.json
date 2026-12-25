@@ -1,0 +1,165 @@
+{
+  "A1": {
+    "feature": "Empty blue background",
+    "note": "Upper-left sky is empty in both; this cell establishes background only. No built surface to compare. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0,
+      0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "B1": {
+    "feature": "Rear left tower crown",
+    "note": "Only the upper crown of the rear tower crosses the lower edge. Segmented crown preserves detached squared merlons and width. Small cap bevels omitted. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "cap trim omitted at world cut"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.25,
+      0,
+      0.25,
+      0.342
+    ]
+  },
+  "C1": {
+    "feature": "Empty blue background",
+    "note": "Upper central sky above rear ward and East arch matches empty background. No architectural feature merits credit. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.5,
+      0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "D1": {
+    "feature": "Empty blue background",
+    "note": "Upper right blue backdrop matches empty background. No built feature to grade. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.75,
+      0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "A2": {
+    "feature": "Left watchtower crown, curtain and outer wall face",
+    "note": "Actual exterior front corner crenels and left curtain keep silhouette and opening gap. Reference has richer crown cornice and dressed corner quoins; world stone forms materially simplified. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "lost cornice profile and tower slits",
+      "vertical profile/material-island seams visible under flat grey"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.05,
+      0.35,
+      0.225,
+      0.34
+    ]
+  },
+  "B2": {
+    "feature": "Rear tower, hidden Water arch and front Watch canopy",
+    "note": "Actual rear tower, low arch and gate canopy align with generated subject. Crown separates merlons rather than deep beams. Gate canopy reduced to timber band; arch surrounds and slit recesses simplified. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "arch trim and recessed apertures smaller than near stock",
+      "vertical profile/material-island seams visible under flat grey"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.255,
+      0.32,
+      0.25,
+      0.35
+    ]
+  },
+  "C2": {
+    "feature": "Rear East arch, Watch gate upper body and foreground crown",
+    "note": "East arch remains open with measured width/height, matching gate and crown silhouette. Candidate leaves dark coarse material rather than contrasting voussoirs; depth is projected. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "no contrasting stone trim",
+      "world projection simplifies wall thickness"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.49,
+      0.33,
+      0.26,
+      0.36
+    ]
+  },
+  "D2": {
+    "feature": "Rear right tower and long upper curtain",
+    "note": "Tower merlons remain separate and right side wall run continuous. Midsource crown molding, vertical repairs and material edges are reduced. Distinct foreground/right curtain joins aligned. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "cornice and repair definition reduced",
+      "vertical profile/material-island seams visible under flat grey"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.75,
+      0.35,
+      0.16,
+      0.35
+    ]
+  },
+  "A3": {
+    "feature": "Empty lower background",
+    "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+    "defects": [],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0,
+      0.8,
+      0.25,
+      0.2
+    ]
+  },
+  "B3": {
+    "feature": "Watch gate throat and front lower abutments",
+    "note": "Only lower pier/linked curtain edges enter this study tile. Candidate crop deliberately includes Watch arch and lower abutments for context. The open passage and splash band persist; no additional subject below these edges.",
+    "defects": [
+      "voussoir relief and trim reduced"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.26,
+      0.55,
+      0.25,
+      0.22
+    ]
+  },
+  "C3": {
+    "feature": "Foreground tower foot and wall return",
+    "note": "Wet base continuous from adjacent linked front curtain to tower foot after fix. Candidate corner extrusions simplify courses and gradient definition; silhouette still intact. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+    "defects": [
+      "stone course and water band transition coarsened",
+      "vertical profile/material-island seams visible under flat grey"
+    ],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.485,
+      0.585,
+      0.27,
+      0.26
+    ]
+  },
+  "D3": {
+    "feature": "Empty lower background",
+    "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+    "defects": [],
+    "image": "lod4-primary-grey.jpg",
+    "rect": [
+      0.88,
+      0.68,
+      0.12,
+      0.32
+    ]
+  }
+}

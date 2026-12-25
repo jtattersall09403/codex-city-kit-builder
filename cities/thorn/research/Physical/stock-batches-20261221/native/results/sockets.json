@@ -1,0 +1,1782 @@
+{
+ "script": "4f7aa7de038a929ec2b280b966800e4743c97bfdead5ad6c7c51bd8e42c3edfd",
+ "readback": "93a1c6b235db0284960278da24028d799898ff05b0d2422adc16d0702dd3cc95",
+ "summary": {
+  "furniture3": {
+   "sockets": {
+    "wall-pin": 29,
+    "peg-tip": 7,
+    "belt-hook": 4,
+    "bar-centre": 1
+   },
+   "0": {
+    "triangles": 6407,
+    "shapes": 24,
+    "vertices": 7062,
+    "collisionTriangles": 0,
+    "bytes": 274656,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.0004316568374633789,
+    "normalError": 0.003921623148170239,
+    "maxPieceTriangles": 1428,
+    "maxMaterialTriangles": 1368,
+    "maxHullErrorMM": 0
+   },
+   "1": {
+    "triangles": 1696,
+    "shapes": 22,
+    "vertices": 2999,
+    "collisionTriangles": 0,
+    "bytes": 115636,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.0004316568374633789,
+    "normalError": 0.003921461339090326,
+    "maxPieceTriangles": 420,
+    "maxMaterialTriangles": 344,
+    "maxHullErrorMM": 0
+   }
+  },
+  "Standard": {
+   "sockets": {
+    "blade-seat": 2,
+    "load": 1,
+    "left": 1,
+    "right": 1,
+    "passage": 1,
+    "pool_end": 1
+   },
+   "0": {
+    "triangles": 7878,
+    "shapes": 15,
+    "vertices": 10788,
+    "collisionTriangles": 552,
+    "bytes": 406276,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.0006981492042541504,
+    "normalError": 0.0039215802791998655,
+    "maxPieceTriangles": 3438,
+    "maxMaterialTriangles": 2216,
+    "maxHullErrorMM": 0.00011160562634880577
+   },
+   "1": {
+    "triangles": 3256,
+    "shapes": 13,
+    "vertices": 5111,
+    "collisionTriangles": 0,
+    "bytes": 188554,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.0006981492042541504,
+    "normalError": 0.0039215686274509665,
+    "maxPieceTriangles": 1464,
+    "maxMaterialTriangles": 648,
+    "maxHullErrorMM": 0
+   }
+  },
+  "Narrow34": {
+   "sockets": {
+    "blade-seat": 2,
+    "load": 1,
+    "left": 1,
+    "right": 1,
+    "passage": 1,
+    "pool_end": 1
+   },
+   "0": {
+    "triangles": 7318,
+    "shapes": 15,
+    "vertices": 10044,
+    "collisionTriangles": 552,
+    "bytes": 379108,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.0004678964614868164,
+    "normalError": 0.0039215686274509665,
+    "maxPieceTriangles": 2878,
+    "maxMaterialTriangles": 1832,
+    "maxHullErrorMM": 0.00010974978443597959
+   },
+   "1": {
+    "triangles": 3048,
+    "shapes": 13,
+    "vertices": 4790,
+    "collisionTriangles": 0,
+    "bytes": 177034,
+    "cornerErrorUnits": 0.0,
+    "uvRepeatError": 0.00045037269592285156,
+    "normalError": 0.0039215686274509665,
+    "maxPieceTriangles": 1464,
+    "maxMaterialTriangles": 496,
+    "maxHullErrorMM": 0
+   }
+  }
+ },
+ "pieces": {
+  "DockCupRail": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.5409999999999999,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.8053397769793942,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.888422909791057,
+      17.09982693388154
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.5409999999999999,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.2785648384708685,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.303584379795787,
+      17.492881875270328
+     ]
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.38999999999999996,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.8350580000087066
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.19499999999999998,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.4946115495104449
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.0,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.0184822055574623
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.195,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.1449093695081118
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.38999999999999996,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.7953250610362351
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.5409999999999999,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.438334220646974,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.894877485555334,
+      17.084927848902105
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.5409999999999999,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.1834598942650714,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.309368337352048,
+      17.486828706314327
+     ]
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.38999999999999996,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.6083726196298639
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.19499999999999998,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.11110153258257026
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.0,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.4553980737564052
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.195,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.32720496917625963
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.38999999999999996,
+      -0.179,
+      0.091
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.8532221793707688
+    }
+   ]
+  },
+  "CanalWrapRail": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.341,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.7070915675879026,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.053217751665343,
+      17.333200706670734
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.341,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.7242114387451534,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.48333397705125,
+      16.703021037628513
+     ]
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.19,
+      -0.227,
+      0.225
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.2860406424587727
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.19,
+      -0.227,
+      0.225
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.194035770145864
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.341,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.400813385726887,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.067583653175493,
+      17.308896887777617
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.341,
+      0.0,
+      0.009
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.24378240828923362,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.55050838741549,
+      16.722820555687903
+     ]
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      -0.19,
+      -0.227,
+      0.225
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.107502864424139
+    },
+    {
+     "name": "peg-tip",
+     "xyz": [
+      0.19,
+      -0.227,
+      0.225
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.122216213796274
+    }
+   ]
+  },
+  "KeepBeltRail": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.6619999999999999,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.649221122751823,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.900101198852802,
+      17.08478868115105
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.6619999999999999,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.1788723745596084,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.757964032302787,
+      16.829408668856683
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.425,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.375708191362427,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.44624680998263,
+      17.69887237158121
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      -0.425,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.5101002932730925
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.14166666666666666,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.954864802268892,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.389231106169383,
+      17.538364519250962
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      -0.14166666666666666,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.5129932210467616
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.14166666666666666,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.534021413175356,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.035881401816994,
+      17.282149592720504
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      0.14166666666666666,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.1365484245551667
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.425,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.338571065870076,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.818983541633052,
+      16.944576414839805
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      0.425,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.097388426683723
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.6619999999999999,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.908869630630499,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.941458880817393,
+      17.07555236511718
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.6619999999999999,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.5747634022682426,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.764777244896337,
+      16.82683764649043
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.425,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.7860036719980488,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.46622607960135,
+      17.695578442488177
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      -0.425,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.4478129128537538
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.14166666666666666,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.4321898508444897,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.406932085932343,
+      17.53152031404611
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      -0.14166666666666666,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.3402337372449882
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.14166666666666666,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.07837602969093,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.043073822199563,
+      17.28249941959187
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      0.14166666666666666,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.6702904623663896
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.425,
+      0.0,
+      0.03
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.924728038620438,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.817344770694156,
+      16.956272690447726
+     ]
+    },
+    {
+     "name": "belt-hook",
+     "xyz": [
+      0.425,
+      -0.124,
+      -0.122
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.7525341770441579
+    }
+   ]
+  },
+  "HideDryingBar": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.69,
+      0.0,
+      -0.246
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.7619385765116813,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.30582728453114,
+      17.50545540137417
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.69,
+      0.0,
+      0.238
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 4.603035986807437,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.445492860111404,
+      16.55261423534453
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.69,
+      0.0,
+      -0.246
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.741643929243822,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.70962126394392,
+      16.847672323804375
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.69,
+      0.0,
+      0.238
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 4.131874055988474,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.358987913064514,
+      17.51273146576039
+     ]
+    },
+    {
+     "name": "bar-centre",
+     "xyz": [
+      0.0,
+      -0.278,
+      0.17
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 52.651655606701944
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.69,
+      0.0,
+      -0.246
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.4214545129359903,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.311858907406997,
+      17.478044789743468
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.69,
+      0.0,
+      0.238
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 5.089428188066508,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.437484606621602,
+      16.514800511777477
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.69,
+      0.0,
+      -0.246
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.5819123409714804,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.701298325218833,
+      16.852986198480895
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.69,
+      0.0,
+      0.238
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 4.208440506452389,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.372008322272382,
+      17.49632697027918
+     ]
+    },
+    {
+     "name": "bar-centre",
+     "xyz": [
+      0.0,
+      -0.278,
+      0.17
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 49.07402156057851
+    }
+   ]
+  },
+  "UlvarysSkid": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.8300394401251862,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.274304122709772,
+      17.38629460630399
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.38025698780485817,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.749084403490205,
+      16.96262741309803
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.38910710557106143,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.43575260419357,
+      16.612430874490908
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.74141599104577,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.52387835650139,
+      16.64953967591584
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.3536809970683343,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.649791764335777,
+      16.905841115365345
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.423570274705891,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.530057655207507,
+      17.82879697609298
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.439532577581102,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.861180424162683,
+      17.061750176396654
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.6807378121677243,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.637067010836965,
+      17.78391323605986
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.5374154851370924,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.106734312026266,
+      17.22317883653622
+     ]
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.6957302401659082,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.333960916100562,
+      17.421651041411508
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.20791587047108312,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.7878495813419,
+      16.978387180430623
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.3985848736855342,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.477897146419874,
+      16.62801459382488
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.1858017743688873,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.558456467971553,
+      16.667552767421448
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.8609425471490777,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.67313119307926,
+      16.90153895003081
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.72,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.970213564665365,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.54381761132747,
+      17.78457755754728
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      -0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.7086048142980073,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.873035477689342,
+      17.036986502483938
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.0491694278127435,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.667765885938888,
+      17.768050139205844
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.72,
+      0.0,
+      0.365
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.9510159899789822,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.139233353555174,
+      17.21899103843039
+     ]
+    }
+   ]
+  },
+  "GrainRubBoard": {
+   "0": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.86,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.3624558294238507,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.854849410008914,
+      17.092357448318996
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.86,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.2964907227398244,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.846898930489267,
+      17.037969772831865
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.119466926364885,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.852503161076413,
+      17.949923735399395
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 2.0045021825970846,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.536376095699985,
+      16.750338704977985
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.86,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 5.120202639205178,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.946518142658235,
+      17.046289387940096
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.86,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 4.572388110259118,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.06196593386542,
+      17.19289703298875
+     ]
+    }
+   ],
+   "1": [
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.86,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 4.469921885354907,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.8735243661872,
+      17.072428590713375
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      -0.86,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 3.927520438643327,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.87051018718341,
+      17.023346824886413
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 5.606915343899314,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.83763770582344,
+      17.901532905634063
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.0,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 5.190722773763726,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.53700615521351,
+      16.71437164652423
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.86,
+      0.0,
+      -0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 6.660110246617851,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      16.990017468038324,
+      17.064345290673526
+     ]
+    },
+    {
+     "name": "wall-pin",
+     "xyz": [
+      0.86,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 6.3760888022573905,
+     "rays": 13,
+     "crossing": 13,
+     "seatMM": [
+      17.08117371561514,
+      17.210992469566065
+     ]
+    }
+   ]
+  },
+  "BladeStandard": {
+   "0": [
+    {
+     "name": "blade-seat",
+     "xyz": [
+      -1.43,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.11892693905322213
+    },
+    {
+     "name": "blade-seat",
+     "xyz": [
+      1.43,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.9171325077862478
+    },
+    {
+     "name": "load",
+     "xyz": [
+      0.0,
+      0.19,
+      0.0
+     ],
+     "yaw": 3.141592653589793,
+     "surfaceDistanceMM": 747.7728214108029,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.8333142524601684,
+      "minWidthM": 1.4969940702772462,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "hulls": {
+      "missedOverheadY": [
+       0.345
+      ],
+      "missedWidthY": [
+       0.345
+      ],
+      "minClearanceM": 2.8866667130179704,
+      "minWidthM": 1.4999999927729364,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 32
+     },
+     "throat": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.8866667130179704,
+      "minWidthM": 1.4999999927729364,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    }
+   ],
+   "1": [
+    {
+     "name": "blade-seat",
+     "xyz": [
+      -1.43,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0009022700603421295
+    },
+    {
+     "name": "blade-seat",
+     "xyz": [
+      1.43,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.7103398782191133
+    },
+    {
+     "name": "load",
+     "xyz": [
+      0.0,
+      0.19,
+      0.0
+     ],
+     "yaw": 3.141592653589793,
+     "surfaceDistanceMM": 747.9067332812202,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.83096572636245,
+      "minWidthM": 1.4969774186448292,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    }
+   ]
+  },
+  "ReedStandard": {
+   "0": [],
+   "1": []
+  },
+  "PortalStandard": {
+   "0": [
+    {
+     "name": "left",
+     "xyz": [
+      -2.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "right",
+     "xyz": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "passage",
+     "xyz": [
+      0.0,
+      0.255,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 799.9998181598297,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.5959944837719946,
+      "minWidthM": 1.5700149962336196,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "hulls": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.7675000671222802,
+      "minWidthM": 1.5999999128282067,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "throat": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.7675000671222802,
+      "minWidthM": 1.5999999128282067,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    },
+    {
+     "name": "pool_end",
+     "xyz": [
+      2.65,
+      -1.7,
+      0.0
+     ],
+     "yaw": 1.5707963267948966,
+     "surfaceDistanceMM": 0.0
+    }
+   ],
+   "1": [
+    {
+     "name": "left",
+     "xyz": [
+      -2.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "right",
+     "xyz": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "passage",
+     "xyz": [
+      0.0,
+      0.255,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 799.9998181598297,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.5956409795591773,
+      "minWidthM": 1.5598448654809447,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    },
+    {
+     "name": "pool_end",
+     "xyz": [
+      2.65,
+      -1.7,
+      0.0
+     ],
+     "yaw": 1.5707963267948966,
+     "surfaceDistanceMM": 0.0
+    }
+   ]
+  },
+  "BladeNarrow": {
+   "0": [
+    {
+     "name": "blade-seat",
+     "xyz": [
+      -1.3,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.8930854946607176
+    },
+    {
+     "name": "blade-seat",
+     "xyz": [
+      1.3,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.7254932354040184
+    },
+    {
+     "name": "load",
+     "xyz": [
+      0.0,
+      0.19,
+      0.0
+     ],
+     "yaw": 3.141592653589793,
+     "surfaceDistanceMM": 748.7809435324709,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.8351361189774322,
+      "minWidthM": 1.4981667717766354,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "hulls": {
+      "missedOverheadY": [
+       0.345
+      ],
+      "missedWidthY": [
+       0.345
+      ],
+      "minClearanceM": 2.8866667130179704,
+      "minWidthM": 1.500000111967325,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 32
+     },
+     "throat": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.8866667130179704,
+      "minWidthM": 1.500000111967325,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    }
+   ],
+   "1": [
+    {
+     "name": "blade-seat",
+     "xyz": [
+      -1.3,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.6234992394014889
+    },
+    {
+     "name": "blade-seat",
+     "xyz": [
+      1.3,
+      -0.12,
+      3.82
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 1.7745239435685594
+    },
+    {
+     "name": "load",
+     "xyz": [
+      0.0,
+      0.19,
+      0.0
+     ],
+     "yaw": 3.141592653589793,
+     "surfaceDistanceMM": 748.983772502552,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.8337438276943256,
+      "minWidthM": 1.4982584442416322,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    }
+   ]
+  },
+  "ReedNarrow": {
+   "0": [],
+   "1": []
+  },
+  "PortalNarrow": {
+   "0": [
+    {
+     "name": "left",
+     "xyz": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "right",
+     "xyz": [
+      1.7,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "passage",
+     "xyz": [
+      0.0,
+      0.255,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 799.9999551836238,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.5999739741483743,
+      "minWidthM": 1.570096019776148,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "hulls": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.7675000671222802,
+      "minWidthM": 1.6000000320225956,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     },
+     "throat": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.7675000671222802,
+      "minWidthM": 1.6000000320225956,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    },
+    {
+     "name": "pool_end",
+     "xyz": [
+      2.65,
+      -1.7,
+      0.0
+     ],
+     "yaw": 1.5707963267948966,
+     "surfaceDistanceMM": 0.0
+    }
+   ],
+   "1": [
+    {
+     "name": "left",
+     "xyz": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "right",
+     "xyz": [
+      1.7,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 0.0
+    },
+    {
+     "name": "passage",
+     "xyz": [
+      0.0,
+      0.255,
+      0.0
+     ],
+     "yaw": 0.0,
+     "surfaceDistanceMM": 799.9999551836238,
+     "arch": {
+      "missedOverheadY": [],
+      "missedWidthY": [],
+      "minClearanceM": 2.595811415461403,
+      "minWidthM": 1.5585928434742873,
+      "overheadRays": 153,
+      "widthRays": 135,
+      "misses": 0
+     }
+    },
+    {
+     "name": "pool_end",
+     "xyz": [
+      2.65,
+      -1.7,
+      0.0
+     ],
+     "yaw": 1.5707963267948966,
+     "surfaceDistanceMM": 0.0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "inputs": {
+  "views.json": "1abf4db7dcc04ff5ae65ea812e797cc81638162399b5eaf425df9d55acd0a405",
+  "city.json": "23ef5430315af37c3b7a2fd3ba04398b01c6aab7abb55ac5d9fee96a60d2c2bd",
+  "city1.bin": "b100caf2c8bd690d26b34c1dd9b82ffb3e5f58e27d66afaff1460950dbfb3aa5",
+  "sweep.py": "90fabae23aaa0b2a34a64b04c311217c1e587b61ee5e88319df132a139555f8e",
+  "thorn_lens.py": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "stock_lens.py": "181fb869d4d7ae77a2071c308e3fed335ee3eb08bc889445d21eeb733740f52b"
+ },
+ "cut": "legacy compact city forced mid, offline",
+ "placed": 2041,
+ "triangles": 1207213,
+ "pairs": [
+  {
+   "name": "Market",
+   "view": [
+    [
+     -58,
+     -84,
+     1.64
+    ],
+    [
+     -48,
+     -59,
+     4.3
+    ],
+    23
+   ],
+   "cameraOrigin": "survey/views.json",
+   "covered": 318240,
+   "texture": "4dc03ef77fc5da08bd03438af80cebee52041355987fc390d4a8d166b54686a1",
+   "grey": "26d1ccc4dff291669cedf3db864820afcb64929ea376874c1d5110d051192917"
+  },
+  {
+   "name": "Merchants",
+   "view": [
+    [
+     -47.4,
+     -81.4,
+     1.66
+    ],
+    [
+     -50.2,
+     -90.3,
+     3.1
+    ],
+    17
+   ],
+   "cameraOrigin": "sweep.py custom survey in legacy metres",
+   "covered": 357408,
+   "texture": "4ba6183edfade54692d5d354206aae5d8b49c0a6fd6740a9a53a7e27abf97074",
+   "grey": "32ed802746bc4be53635f0027c16a861ede8724ec61121c62dbd25f182a09b23"
+  },
+  {
+   "name": "Quay",
+   "view": [
+    [
+     62,
+     -86,
+     2
+    ],
+    [
+     68,
+     -55,
+     4.6
+    ],
+    25
+   ],
+   "cameraOrigin": "survey/views.json",
+   "covered": 200928,
+   "texture": "895554d242c20f500773e939b5e1f5355c3ea77e2bfec25d49ea3231fdd7e813",
+   "grey": "9fe721a222608d6705bc94d575d5492c18187f40bc78f6243b738eae650cf539"
+  },
+  {
+   "name": "Shipping",
+   "view": [
+    [
+     123,
+     -125,
+     40
+    ],
+    [
+     45,
+     -63,
+     3
+    ],
+    36
+   ],
+   "cameraOrigin": "survey/views.json",
+   "covered": 227366,
+   "texture": "3c54146c983a6ba5b61316538048540940551a8a1fb3bb9755d0c0672db2f93a",
+   "grey": "9c8983893f861f6df0528fa66b8dbddbb7a08ac72dee447330b666aaf14f6f91"
+  },
+  {
+   "name": "South",
+   "view": [
+    [
+     -40,
+     -350,
+     197
+    ],
+    [
+     -40,
+     -93,
+     0
+    ],
+    32
+   ],
+   "cameraOrigin": "survey/views.json",
+   "covered": 365202,
+   "texture": "45ea68c5e22d1b59e7fd803c49aa5cda80fce93a709e8de3cc180cbdc04f7819",
+   "grey": "23db89c3fed1d9669a93fc4f9f1a1bc607f79552189c8dc19af9a91505b7c5be"
+  },
+  {
+   "name": "SouthCloser",
+   "view": [
+    [
+     -27,
+     -230,
+     84
+    ],
+    [
+     -59,
+     -81,
+     2
+    ],
+    26
+   ],
+   "cameraOrigin": "sweep.py custom survey in legacy metres",
+   "covered": 302780,
+   "texture": "a6655fd7ac27ee53ae67713c0836d400edb2e37662a98fcee60627af7424366a",
+   "grey": "e4e21e83fa24479ab74b8f2c9a3fa279e724a5dc84a6add1311704ebc6bc7272"
+  }
+ ]
+}

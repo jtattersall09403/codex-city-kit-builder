@@ -1,0 +1,35 @@
+{
+ "room": "YardCut",
+ "about": "wash stones and lines",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the washers",
+   "why": "what they use through the day, kept by them",
+   "owner": "the washers",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    0.243,
+    0.679,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

@@ -1,0 +1,330 @@
+{
+  "scope": "Dry conditional gravity connector; native water and downstream discharge unbound",
+  "pose": [
+    9.4,
+    -10.6,
+    0.0
+  ],
+  "route": [
+    [
+      8.88,
+      -8.25
+    ],
+    [
+      8.88,
+      -7.9
+    ],
+    [
+      6.943950379239346,
+      -2.8288087908905
+    ]
+  ],
+  "length": 5.778192002259772,
+  "grade": 0.015,
+  "sourceInvert": -0.5,
+  "endInvert": -0.5866728800338966,
+  "collectorOutlet": -0.69,
+  "collectorFloor": -0.74,
+  "rillStation": 5.979360227304918,
+  "rillInvert": -0.0389428,
+  "directFailureRise": 0.5477300800338967,
+  "maxPipeCrown": -0.33,
+  "requiredDeckCover": 0.3,
+  "sockets": [
+    [
+      "rill-head",
+      12.0,
+      0.0,
+      -0.032,
+      3.141592653589793
+    ],
+    [
+      "rill-outlet",
+      -6.0,
+      -20.0,
+      -0.066,
+      0.0
+    ],
+    [
+      "overflow-conduit-end",
+      6.943950379239346,
+      -2.8288087908905,
+      -0.5866728800338966,
+      0.0
+    ],
+    [
+      "overflow-collector-outlet",
+      6.747784272555008,
+      -2.3149811363327597,
+      -0.69,
+      3.5062890219703866
+    ],
+    [
+      "rill-collector-grate",
+      6.854783967110102,
+      -2.595250766091527,
+      -0.0239428,
+      0.0
+    ],
+    [
+      "water-level",
+      9.4,
+      -10.6,
+      0.431,
+      0.0
+    ],
+    [
+      "overflow-in",
+      8.88,
+      -8.825,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-drop",
+      8.88,
+      -8.36,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-pipe",
+      8.88,
+      -8.25,
+      -0.5,
+      3.141592653589793
+    ],
+    [
+      "water-out",
+      10.291661651076236,
+      -11.491661651076235,
+      1.023,
+      0.7853981633974483
+    ],
+    [
+      "water-out",
+      8.508338348923765,
+      -11.491661651076235,
+      1.023,
+      -0.7853981633974485
+    ]
+  ],
+  "counts": [
+    29444,
+    9186
+  ],
+  "streams": {
+    "near": {
+      "mode": "near",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 29444
+    },
+    "mid": {
+      "mode": "mid",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 9186
+    },
+    "collision": {
+      "mode": "collision",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "roofDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.029999999329447746,
+        0.029999999329447746,
+        0.029999999329447746
+      ],
+      "triangles": 864
+    }
+  },
+  "sources": {
+    "market_overflow.py": "d12aacc0ad45f4210bf359b8134a4645e8eda63b7347d566f2ae221211496dc7",
+    "cistern_court.py": "91705ac1f1cde0d6b9298487d38d0dade6c146604a1317467aac7c64e9504651",
+    "market_cistern.py": "6996d4b985238021f0630f57e8bd287ee3197b500f97ad5177ab2fd23a9f1c98",
+    "probe_overflow.py": "40043f51e89e5e02e9931a0c6cd21dceaedda1dc1ac8702dbf60fa70477bb562"
+  },
+  "atlas": {
+    "city.json": "90837d81d74be848e2f0740e60e93243d5f77962a625d5eda4f5b2586930321d",
+    "city0.bin": "1aa8fa4bf97eb1c6dc280732c4603e4274bfc8f8b6184856066e3dd06da41ca5",
+    "city1.bin": "c17a102096e858dfeec65ffacb62072270e92872402d746e9aee1cd0b4ec2aac"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "priorRecipeCount": 21,
+  "defaultUnchanged": true,
+  "existingRecipesUnchangedWithOptIn": true,
+  "nextRandomDrawUnchanged": true,
+  "actualOptInGiltInput": [
+    [
+      151,
+      121,
+      71
+    ],
+    [
+      [
+        2048,
+        2048
+      ],
+      "float32",
+      "594328a70f58f16805cdfb27ae2e962d36f7d3c7c4f85918de903883b87e043f"
+    ],
+    [
+      [
+        2048,
+        2048
+      ],
+      "float32",
+      "fd49c82ab8fd501d27c8e77f216efd35b35d033211f90e27fd338c7e4488cca6"
+    ],
+    1,
+    123,
+    [
+      [
+        2048,
+        2048,
+        3
+      ],
+      "float32",
+      "dbf070f454e79fca0db15a153b5d673340ddd15e392605bf125aa4210aa43834"
+    ]
+  ]
+}

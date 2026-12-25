@@ -12,7 +12,7 @@ import subprocess,tempfile
 import numpy as np
 
 from relief import STAINS
-OPAQUE=frozenset(STAINS)|frozenset('ashlar basalt brick bronze cedar clay damp drift earth endgrain fired flags freestone iron oak ochre oldstone patina plaster setts smoked splash umber wash wet worn'.split())
+OPAQUE=frozenset(STAINS)|frozenset('ashlar basalt brick bronze gilt cedar clay damp dreslime dresochre drift earth endgrain fired flags freestone iron oak ochre oldstone patina plaster setts smoked splash umber wash wet worn'.split())
 
 @lru_cache(None)
 def kernel():

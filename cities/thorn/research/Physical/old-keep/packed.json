@@ -1,0 +1,375 @@
+{
+  "scope": "Detached coupon offline NIF readback; no placed or functional light claims",
+  "hashes": {
+    "city.json": "04848e85a2926451ab0ed21862bb38cb7ab76869c918f59a8688bfe4327119e3",
+    "city1.bin": "41c161540c3631024bdd852a75df3a5f2595a548b58129c65866370a8ad3021c",
+    "city0.bin": "7750cedffb646a557c206dbdca7dd0b20f2f8d3c49a33927724ca8730bc5c524"
+  },
+  "writer": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+  "decoded": {
+    "modular": {
+      "near": {
+        "collision": 1872,
+        "triangles": 160312,
+        "shapes": 227,
+        "lightHistograms": {
+          "sphere": {
+            "0": 227
+          },
+          "box": {
+            "0": 227
+          },
+          "vertex": {
+            "0": 227
+          }
+        },
+        "overFour": {
+          "sphere": 0,
+          "box": 0,
+          "vertex": 0
+        },
+        "warnings": []
+      },
+      "distant": {
+        "collision": 0,
+        "triangles": 20092,
+        "shapes": 188,
+        "lightHistograms": {
+          "sphere": {
+            "0": 188
+          },
+          "box": {
+            "0": 188
+          },
+          "vertex": {
+            "0": 188
+          }
+        },
+        "overFour": {
+          "sphere": 0,
+          "box": 0,
+          "vertex": 0
+        },
+        "warnings": []
+      }
+    },
+    "packed": {
+      "near": {
+        "collision": 1872,
+        "triangles": 160312,
+        "shapes": 89,
+        "lightHistograms": {
+          "sphere": {
+            "0": 89
+          },
+          "box": {
+            "0": 89
+          },
+          "vertex": {
+            "0": 89
+          }
+        },
+        "overFour": {
+          "sphere": 0,
+          "box": 0,
+          "vertex": 0
+        },
+        "warnings": []
+      },
+      "distant": {
+        "collision": 0,
+        "triangles": 20092,
+        "shapes": 75,
+        "lightHistograms": {
+          "sphere": {
+            "0": 75
+          },
+          "box": {
+            "0": 75
+          },
+          "vertex": {
+            "0": 75
+          }
+        },
+        "overFour": {
+          "sphere": 0,
+          "box": 0,
+          "vertex": 0
+        },
+        "warnings": []
+      }
+    }
+  },
+  "readback": {
+    "verified": {
+      "socketMaxMetresOrDirection": 1.3322676295501878e-15,
+      "collisionMaxUnits": 1.3332664934750937e-05,
+      "positionMaxUnits": 3.0517578125e-05,
+      "normalMaxComponent": 0.007843137254901933,
+      "tangentMaxComponent": 0.007843137254902155,
+      "tangentCornersOver04": 0,
+      "bitangentMaxComponent": 0.003924156170265425,
+      "bitangentCornersOver04": 0,
+      "groupedCorners": 409401
+    },
+    "before": {
+      "objects": 23,
+      "boxes": 156,
+      "sockets": 60,
+      "shapes0": 227,
+      "triangles0": 160312,
+      "shapes1": 188,
+      "triangles1": 20092,
+      "referencedMiB0": 2.526423454284668,
+      "bases0": 5,
+      "referencedMiB1": 0.4249753952026367,
+      "bases1": 5
+    },
+    "after": {
+      "objects": 10,
+      "boxes": 156,
+      "sockets": 60,
+      "shapes0": 89,
+      "triangles0": 160312,
+      "shapes1": 75,
+      "triangles1": 20092,
+      "referencedMiB0": 4.117801666259766,
+      "bases0": 6,
+      "referencedMiB1": 0.7196617126464844,
+      "bases1": 6
+    },
+    "units": "MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source."
+  },
+  "cameras": {
+    "count": 4,
+    "order": "[median, 95th, most] of [triangles, shapes]",
+    "modular": [
+      [
+        160312.0,
+        160312.0,
+        160312.0
+      ],
+      [
+        227.0,
+        227.0,
+        227.0
+      ]
+    ],
+    "unrepaired": [
+      [
+        160312.0,
+        160312.0,
+        160312.0
+      ],
+      [
+        89.0,
+        89.0,
+        89.0
+      ]
+    ],
+    "packed": [
+      [
+        160312.0,
+        160312.0,
+        160312.0
+      ],
+      [
+        89.0,
+        89.0,
+        89.0
+      ]
+    ],
+    "fewerShapes": 4,
+    "moreShapes": 0,
+    "moreTriangles": 0,
+    "worse": 0,
+    "worst": [],
+    "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+  },
+  "lod": {
+    "note": "Object LOD candidates. Lay LOD/meshes over Data/meshes for the LOD generator run only.",
+    "levels": [
+      {
+        "level": 4,
+        "budget": 9327,
+        "fits": true,
+        "worst": 80,
+        "massing": [
+          [
+            16,
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "level": 8,
+        "budget": 14263,
+        "fits": true,
+        "worst": 68,
+        "massing": [
+          [
+            12,
+            3,
+            2
+          ]
+        ]
+      }
+    ],
+    "smallUnits": 512,
+    "models": 2,
+    "files": 4,
+    "triangles": {
+      "4": 80,
+      "8": 68
+    }
+  },
+  "rules": {
+    "limit": 2000,
+    "span": 10,
+    "member": 40000,
+    "dense": 6000,
+    "total": 150000,
+    "separate": [],
+    "view": {
+      "shapes": [
+        0.05,
+        10
+      ],
+      "triangles": [
+        0.1,
+        20000
+      ],
+      "floor": 0.5
+    },
+    "lights": {
+      "socket": "light",
+      "roles": {
+        "OldKeepLight": null
+      },
+      "pieces": "(?!)",
+      "radius": 512,
+      "floor": 256,
+      "limit": 4,
+      "shadows": 4,
+      "cut": [
+        2,
+        3,
+        4
+      ],
+      "midCut": []
+    },
+    "lod": {
+      "levels": [
+        4,
+        8
+      ],
+      "blockTriangles": [
+        9327,
+        14263
+      ],
+      "smallUnits": 512,
+      "massing": [
+        [
+          [
+            16,
+            4
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            12,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "near": {
+      "pieceTriangles": 8000
+    },
+    "tolerance": 0.05,
+    "budget": {
+      "references": 2771,
+      "nearShapes": 14639,
+      "nearTriangles": 63559502,
+      "distantShapes": 10621,
+      "distantTriangles": 1442975,
+      "viewShapes95": 8689.949999999986,
+      "viewTriangles95": 30705396.549999997,
+      "collisionBoxes": 11930,
+      "texturePairsCell": 42,
+      "lod4BlockTriangles": 9061,
+      "lod8BlockTriangles": 12003,
+      "shapesOverLightLimit": 1
+    }
+  },
+  "lights": []
+}

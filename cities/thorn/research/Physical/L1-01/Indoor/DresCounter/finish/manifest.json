@@ -1,0 +1,781 @@
+{
+  "study": {
+    "path": "/tmp/thorn-fixed14/evidence/study.jpg",
+    "sha256": "9ca833983ab588fd15a9362a9e5faf7042e060e52b322fc9a3b4236c287c3436",
+    "file": "sources/9ca833983ab588fd15a9362a9e5faf7042e060e52b322fc9a3b4236c287c3436.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thorn-fixed14/evidence/matched/finish.json",
+    "file": "matches.json",
+    "sha256": "27de66399563ebc5edafc9892e025fd9021de09a5d25543c58a68439f63c40a5"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Outer timber and plaster under the jamb capital",
+      "rect": [
+        0,
+        0,
+        0.264,
+        0.333
+      ],
+      "note": "Actual has matching plaster patches and framing but lower local depth; inherited weathering is continuous.",
+      "defects": [
+        "Coarser surface holes and weaker local wood highlights."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "851afaba883b44ed80460828495f1c2316d65028936a2483eafd7db8d4eea0fb"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        381,
+        360
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          381,
+          360
+        ],
+        "sha256": "715fab668e4277e3696d6feaad11793e8b7b9faf78695d7293b59ed1adadcd72"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2355,
+          1138
+        ],
+        "sha256": "3a988b858fa875995accd9d62b69d8ad1ad99a0f78dea7ebfd07da2eb7f2ad73"
+      }
+    },
+    "B1": {
+      "feature": "Left window header, dark diamond bars and pilaster head",
+      "rect": [
+        0.25,
+        0,
+        0.25,
+        0.333
+      ],
+      "note": "Matched timber and stone construction with inherited reveal geometry.",
+      "defects": [
+        "Actual mullions project less from the frame; stone capital cooler."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3263d4f98028b8f2bda0b742cc40fadc5805c641eeaa058a400f17d2853008e6"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        360,
+        0,
+        720,
+        360
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          360,
+          360
+        ],
+        "sha256": "3c752fe7afd0012fc75e44d76da7812a20e07d8a5468302c63235ea25c4e883d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "41018883a3f1fe89f06ee5438cc50c7bebbcb631b8d9b8422c3ab41e9e004e1b"
+      }
+    },
+    "C1": {
+      "feature": "Corner beams and second bay capital",
+      "rect": [
+        0.5,
+        0,
+        0.25,
+        0.333
+      ],
+      "note": "Same room corner and engaged trim.",
+      "defects": [
+        "Shallower aged relief and darker finish in the actual."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e69b9269182e7c4f985c26288b0cabbc2104dff9c881d35720c9e411dc4827ea"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        720,
+        0,
+        1080,
+        360
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          360,
+          360
+        ],
+        "sha256": "52ecc9e4f630969b401dc0ea3033ca72f2968f4b19452a5dd10b0800131fbcaf"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "00ccefc1392983b0ad1b9ef2137592488a2bc2a0a415bcb6b725ebc14208bbcb"
+      }
+    },
+    "D1": {
+      "feature": "Right window and capital",
+      "rect": [
+        0.75,
+        0,
+        0.25,
+        0.333
+      ],
+      "note": "Same right bay and inset.",
+      "defects": [
+        "Reference has richer grain, finer local gold edges."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "efbd425a63f6a99b48311e71b4f63da7232ddc65158ef66e983fb33f22272f1c"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1080,
+        0,
+        1440,
+        360
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          360,
+          360
+        ],
+        "sha256": "7526fc6f2651c7e06c220859f40a758f52253a1377c590e19515f1c7e6392b63"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "0ea335e38515e60564fc74b26765013e9127a8a24d09a00ba97c7beef5226bf4"
+      }
+    },
+    "A2": {
+      "feature": "Counter left end, back edge and bearing shoulder beneath adjacent jamb",
+      "rect": [
+        0.276,
+        0.445,
+        0.195,
+        0.225
+      ],
+      "note": "Actual desk is narrower in camera composition but the edge and foot bearing match. The cap carries the rail; glaze panel remains partly visible.",
+      "defects": [
+        "Reference left cap has more prominent inset; actual top is darker and rail bulky."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0ebd8daf05e5b6eb201049e3c9a725c04a50f187069c3ad12f303e33bb0203eb"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        397,
+        480,
+        679,
+        724
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          282,
+          244
+        ],
+        "sha256": "192ea0c7a9794da3c180c8be6e9857df8166c8ae36f4e87181805ac5e8048099"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "ad774879b4e810538b2b2f3293fc8562f4d8db46648d8a737e550818b5d05066"
+      }
+    },
+    "B2": {
+      "feature": "Working surface, front apron and left support cap",
+      "rect": [
+        0.345,
+        0.462,
+        0.2,
+        0.24
+      ],
+      "note": "Top boards and central apron correspond; the shortened actual apron exposes part of the glazed cap at shoulder.",
+      "defects": [
+        "Reference has a wider and more detailed apron and brighter oak; geometry remains too thick and visually flat."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "953f3e6887c2efdb3598df747d1841b459c6008dcdf56228b4b904f2efa3e9d0"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        496,
+        498,
+        785,
+        759
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          289,
+          261
+        ],
+        "sha256": "dae80ff5f8b41b19b42961009547d88d3e87d76b719d1bc67fa03c7e09706c0d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "1430f6dab0f193529fae69a5164702f6af92f86c6ea4512e473739e925e4659d"
+      }
+    },
+    "C2": {
+      "feature": "Right bearing, sill and rear corner wall",
+      "rect": [
+        0.535,
+        0.415,
+        0.245,
+        0.275
+      ],
+      "note": "Both support shoulders are under continuous top. Rear tie now sits near upper shoulder.",
+      "defects": [
+        "Actual cap has lower relief and less ornate inset."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c90d4d821fd940fb3076db7393c95634d18bf011269899cb9b82480235cc3248"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        770,
+        448,
+        1124,
+        746
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          354,
+          298
+        ],
+        "sha256": "e9a564463d3336070ede16ac679fa45eb6c61a86ce2bb9ca7953b93f4a16635f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f71dd82c44fd3c5bd8d1d8d1e2173df054e897e4cf887e05e4ded4748327bcc3"
+      }
+    },
+    "D2": {
+      "feature": "Right wall sill, lower plaster and footing",
+      "rect": [
+        0.77,
+        0.325,
+        0.23,
+        0.345
+      ],
+      "note": "Same inherited sill brackets and stone/plaster joint.",
+      "defects": [
+        "Reference has richer chipped edges; existing actual material variation is larger scale."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1f07f8a77936af45db38af56dd286e7c28513a6417049755ad61aa2d967c532b"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1108,
+        351,
+        1440,
+        724
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          332,
+          373
+        ],
+        "sha256": "704fac44922a11dea1ba1962d0ddea7de8c4e52053696437816e5f9de2549324"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "0ce398156ad3e44dbaac12d77e295d65710fa1af7fbc41433c89f8c1e358fd40"
+      }
+    },
+    "A3": {
+      "feature": "Left support slope, inset motifs and seated foot",
+      "rect": [
+        0.305,
+        0.6,
+        0.19,
+        0.28
+      ],
+      "note": "Actual tapered side pier has broad footing and bronze/jade lines, two faces visible.",
+      "defects": [
+        "Reference stepped motif has greater relief and less uniformly green-grey stone; actual motif partly flat."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "49a79ea432e29c7a57dc75f87c989a184ed78c1f366f612406455d790da7fbc8"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        439,
+        648,
+        713,
+        951
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          274,
+          303
+        ],
+        "sha256": "90d14b53dcf28c8d83553743c142aa5d49f2afd20b9d214d8f4533a761c7a4c7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "642ed8d5aab5de7d930e854c189756aee4e49a5e1bfe2b0670d84f2c4284a19b"
+      }
+    },
+    "B3": {
+      "feature": "Left front pier, gap under desk and floor",
+      "rect": [
+        0.375,
+        0.6,
+        0.2,
+        0.3
+      ],
+      "note": "Both feet and the open knee span are physically visible.",
+      "defects": [
+        "Actual motifs have tiny local occlusions/discontinuities and less mottled patina."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "53beea0d1745372a0802c8d3ea5c3ea25e1020f391dd08595ebf5691496e7095"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        540,
+        648,
+        828,
+        972
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          288,
+          324
+        ],
+        "sha256": "d5342027c684d914f3869403410c12fc81fea5e1cc675645d6f23468919fdd44"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "7cd76cfbda9cb106ad816e219354b4262f986bace4f1fc032c69ea8f0e9a1766"
+      }
+    },
+    "C3": {
+      "feature": "Far right pier and its footing, patterned tile approach",
+      "rect": [
+        0.46,
+        0.59,
+        0.19,
+        0.25
+      ],
+      "note": "The right pier sits on the existing floor and leaves an open foot space.",
+      "defects": [
+        "Reference relief and foot trim are finer; actual end profile is simpler."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0875fee7757e7167d4ec931a6063ce79ac21a659e5672f0c53e0d08b50343359"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        662,
+        637,
+        936,
+        908
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          274,
+          271
+        ],
+        "sha256": "0f1a5976264f4a62fa2f10fb5e033e90aba9c1213ccb5dbbfd0dbd590bc8c4f0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "cb3562d55c86fedfe342e7ed967d4cfc218889898e4836716269fd954fa5e21a"
+      }
+    },
+    "D3": {
+      "feature": "Unobstructed floor tiles at right bay",
+      "rect": [
+        0.75,
+        0.67,
+        0.25,
+        0.33
+      ],
+      "note": "Same floor and intentional user approach.",
+      "defects": [
+        "Reference darker joints and stronger local texture."
+      ],
+      "image": "Reading-0.jpg",
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e677f30b55272f5d70eb0f89cf347f5bb0801945935a4cacf96ff6dfd8e8bab8"
+      },
+      "source": {
+        "path": "/tmp/thorn-fixed14/evidence/Reading-0.jpg",
+        "sha256": "f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db",
+        "file": "sources/f07d2928e2dd7d4230cd8d6b90865f37f297fd33a4354f9d91b6e20132b282db.jpeg",
+        "size": [
+          1440,
+          1080
+        ]
+      },
+      "actualBox": [
+        1080,
+        723,
+        1440,
+        1080
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          360,
+          357
+        ],
+        "sha256": "3891706842daae9420a43756c10a37aac14dd051b187125bd7961bc537a083ff"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "e19650ffce3c92e0fb27bbde4549fc0ee10640f596c45a3d349504f6b98ddfe4"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

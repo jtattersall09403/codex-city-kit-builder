@@ -1,0 +1,206 @@
+{
+ "A1": {
+  "feature": "Outer timber and plaster under the jamb capital",
+  "rect": [
+   0,
+   0,
+   0.264,
+   0.333
+  ],
+  "note": "Actual has matching plaster patches and framing but lower local depth; inherited weathering is continuous.",
+  "defects": [
+   "Coarser surface holes and weaker local wood highlights."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "B1": {
+  "feature": "Left window header, dark diamond bars and pilaster head",
+  "rect": [
+   0.25,
+   0,
+   0.25,
+   0.333
+  ],
+  "note": "Matched timber and stone construction with inherited reveal geometry.",
+  "defects": [
+   "Actual mullions project less from the frame; stone capital cooler."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "C1": {
+  "feature": "Corner beams and second bay capital",
+  "rect": [
+   0.5,
+   0,
+   0.25,
+   0.333
+  ],
+  "note": "Same room corner and engaged trim.",
+  "defects": [
+   "Shallower aged relief and darker finish in the actual."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "D1": {
+  "feature": "Right window and capital",
+  "rect": [
+   0.75,
+   0,
+   0.25,
+   0.333
+  ],
+  "note": "Same right bay and inset.",
+  "defects": [
+   "Reference has richer grain, finer local gold edges."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "A2": {
+  "feature": "Counter left end, back edge and bearing shoulder beneath adjacent jamb",
+  "rect": [
+   0.276,
+   0.445,
+   0.195,
+   0.225
+  ],
+  "note": "Actual desk is narrower in camera composition but the edge and foot bearing match. The cap carries the rail; glaze panel remains partly visible.",
+  "defects": [
+   "Reference left cap has more prominent inset; actual top is darker and rail bulky."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "B2": {
+  "feature": "Working surface, front apron and left support cap",
+  "rect": [
+   0.345,
+   0.462,
+   0.2,
+   0.24
+  ],
+  "note": "Top boards and central apron correspond; the shortened actual apron exposes part of the glazed cap at shoulder.",
+  "defects": [
+   "Reference has a wider and more detailed apron and brighter oak; geometry remains too thick and visually flat."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "C2": {
+  "feature": "Right bearing, sill and rear corner wall",
+  "rect": [
+   0.535,
+   0.415,
+   0.245,
+   0.275
+  ],
+  "note": "Both support shoulders are under continuous top. Rear tie now sits near upper shoulder.",
+  "defects": [
+   "Actual cap has lower relief and less ornate inset."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "D2": {
+  "feature": "Right wall sill, lower plaster and footing",
+  "rect": [
+   0.77,
+   0.325,
+   0.23,
+   0.345
+  ],
+  "note": "Same inherited sill brackets and stone/plaster joint.",
+  "defects": [
+   "Reference has richer chipped edges; existing actual material variation is larger scale."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "A3": {
+  "feature": "Left support slope, inset motifs and seated foot",
+  "rect": [
+   0.305,
+   0.6,
+   0.19,
+   0.28
+  ],
+  "note": "Actual tapered side pier has broad footing and bronze/jade lines, two faces visible.",
+  "defects": [
+   "Reference stepped motif has greater relief and less uniformly green-grey stone; actual motif partly flat."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "B3": {
+  "feature": "Left front pier, gap under desk and floor",
+  "rect": [
+   0.375,
+   0.6,
+   0.2,
+   0.3
+  ],
+  "note": "Both feet and the open knee span are physically visible.",
+  "defects": [
+   "Actual motifs have tiny local occlusions/discontinuities and less mottled patina."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "C3": {
+  "feature": "Far right pier and its footing, patterned tile approach",
+  "rect": [
+   0.46,
+   0.59,
+   0.19,
+   0.25
+  ],
+  "note": "The right pier sits on the existing floor and leaves an open foot space.",
+  "defects": [
+   "Reference relief and foot trim are finer; actual end profile is simpler."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ },
+ "D3": {
+  "feature": "Unobstructed floor tiles at right bay",
+  "rect": [
+   0.75,
+   0.67,
+   0.25,
+   0.33
+  ],
+  "note": "Same floor and intentional user approach.",
+  "defects": [
+   "Reference darker joints and stronger local texture."
+  ],
+  "image": "Reading-0-grey.jpg",
+  "missing": false,
+  "unavailable": false,
+  "measurements": {}
+ }
+}

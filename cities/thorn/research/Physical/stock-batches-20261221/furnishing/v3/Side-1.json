@@ -1,0 +1,79 @@
+{
+  "triangles": 11410,
+  "placed": 15,
+  "culled": 0,
+  "atlas": "74a0e4d7125b2a8b51070b4266cf2b46aef084dad66cf8fe76ce78f91b489e77",
+  "mesh": "01461aba7c9ef6bf585cc124184b244254a133bea417f590946de4fe5a6e80e2",
+  "view": [
+    [
+      3.9,
+      -3.2,
+      1.79
+    ],
+    [
+      0.17,
+      0,
+      1.4
+    ],
+    23
+  ],
+  "width": 896,
+  "height": 672,
+  "level": 1,
+  "grey": false,
+  "covered": 410748,
+  "reverse": 0,
+  "materials": {
+    "dreslime": {
+      "pixels": 239772,
+      "colour": "f4e16218d9a9f7cd84ef33bee9dc6d19804ac9f02dc7a6238071989433f895b0",
+      "normal": "f05d5b742cc790ecb1a946c0ece209d62e0eb5bf1fbd9378f10a436e1ac9f080"
+    },
+    "patina": {
+      "pixels": 129445,
+      "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+      "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+    },
+    "drift": {
+      "pixels": 3596,
+      "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+      "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+    },
+    "bronze": {
+      "pixels": 2976,
+      "colour": "5144a4bcecebea934e1620b5849312d82af1da8c478311eefb1aeeecd0a2c3f9",
+      "normal": "02b38f5f494c7bfb2eb3372080e008d7902c7afab1fcffdd89d84bd5b1fb241d"
+    },
+    "cord": {
+      "pixels": 177,
+      "colour": "711d7e8546edbfdb6e5d220ff8aa5686c2c166e0eb1ba1705af9bc3b293ee39a",
+      "normal": "d7ce104235de21eff04748f347bb7aeba69e7140d62c8dab5577a9a306aabb0b"
+    },
+    "oak": {
+      "pixels": 24663,
+      "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+      "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+    },
+    "endgrain": {
+      "pixels": 553,
+      "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+      "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+    },
+    "cedar": {
+      "pixels": 9566,
+      "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+      "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+    }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 4,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "94edb71c7fcdcc7bfdb946b01f22d7e6b5f2907157d3210565e93fa0eb201be6",
+  "sunDirection": [
+    0.4333500266075134,
+    -0.5993138551712036,
+    0.6730755567550659
+  ],
+  "image": "ac21693b6d98ba6ec63e935d359624278c9b8638756264bc212ebfe197da8ae2"
+}

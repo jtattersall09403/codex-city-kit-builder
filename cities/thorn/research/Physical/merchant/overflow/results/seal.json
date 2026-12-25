@@ -1,0 +1,107 @@
+{
+ "atlas": {
+  "city.json": "ef685f90d157fffd8df154b25bafd5fb9c2b227b769555204ee087356cbf6246",
+  "city0.bin": "ae74cd5546721bfc7731969a692ddef7ea05026dc6b4279cab0337d720e57053",
+  "city1.bin": "a0c045d918f1a5cda660f4c4e349d2d3208768ec34b66a024a3261b3d1256fba"
+ },
+ "radialOrigin_m": 1.46,
+ "raysPerLevel": 1440,
+ "streams": {
+  "near": {
+   "0.2": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.4694438874721527
+   },
+   "0.35": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.47033199667930603
+   },
+   "0.39": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.47056883573532104
+   },
+   "0.418": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9657753705978394
+   },
+   "0.431": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9657711982727051
+   },
+   "0.48": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.41692715883255005
+   }
+  },
+  "mid": {
+   "0.2": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.46944499015808105
+   },
+   "0.35": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.4703330993652344
+   },
+   "0.39": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.4705699384212494
+   },
+   "0.418": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9631576538085938
+   },
+   "0.431": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9631462693214417
+   },
+   "0.48": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.41691747307777405
+   }
+  },
+  "collision": {
+   "0.2": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.46124598383903503
+   },
+   "0.35": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.46124595403671265
+   },
+   "0.39": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.46124595403671265
+   },
+   "0.418": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9646025896072388
+   },
+   "0.431": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9646025896072388
+   },
+   "0.48": {
+    "escapeBeyond2_5m": 0,
+    "sampleDegrees": [],
+    "max_m": 0.9646025896072388
+   }
+  }
+ }
+}

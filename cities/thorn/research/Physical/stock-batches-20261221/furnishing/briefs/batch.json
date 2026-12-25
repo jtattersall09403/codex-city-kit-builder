@@ -1,0 +1,1815 @@
+{
+ "schema": 1,
+ "stockContext": {
+  "DresReadingCounter": {
+   "source": "kits/thornmarsh/dres_fittings.py",
+   "digest": "5d1961c6e0cdc7bf676f7e3edbcad42758e6b61412a6f9923e9b3d96f74e0dd8",
+   "nominalMetres": [
+    1.46,
+    0.76,
+    0.99
+   ],
+   "attachment": "floor"
+  },
+  "DresLedgerCounter": {
+   "source": "kits/thornmarsh/dres_fittings.py",
+   "digest": "5d1961c6e0cdc7bf676f7e3edbcad42758e6b61412a6f9923e9b3d96f74e0dd8",
+   "nominalMetres": [
+    1.24,
+    0.7,
+    0.99
+   ],
+   "attachment": "floor"
+  },
+  "DresLedgerShelf": {
+   "source": "kits/thornmarsh/dres_ledger_shelf.py",
+   "digest": "6e3a776f8b46cee63e1c0f8040d51f3b6dfeaf6f8b39af844af92267471afbdb",
+   "nominalMetres": [
+    1.6,
+    0.46,
+    2.05
+   ],
+   "attachment": "floor"
+  },
+  "DresLedgerShelfNarrow": {
+   "source": "kits/thornmarsh/dres_ledger_shelf.py",
+   "digest": "6e3a776f8b46cee63e1c0f8040d51f3b6dfeaf6f8b39af844af92267471afbdb",
+   "nominalMetres": [
+    1.32,
+    0.46,
+    2.05
+   ],
+   "attachment": "floor"
+  },
+  "DresLedgerShelfCompact": {
+   "source": "kits/thornmarsh/dres_ledger_shelf.py",
+   "digest": "6e3a776f8b46cee63e1c0f8040d51f3b6dfeaf6f8b39af844af92267471afbdb",
+   "nominalMetres": [
+    1.08,
+    0.46,
+    2.05
+   ],
+   "attachment": "floor"
+  },
+  "DresTallyMat": {
+   "source": "kits/thornmarsh/dres_tally.py",
+   "digest": "99800b9bce96e325cbfe562378e752fc3d949881602de16927a95e6b46334436",
+   "plateDatums": [
+    [
+     -0.485,
+     0.0,
+     0.63
+    ],
+    [
+     0.485,
+     0.0,
+     0.63
+    ]
+   ],
+   "attachment": "wall"
+  }
+ },
+ "scope": "Proposed wall variants. No room, native selection, ownership, occupied pose or acceptance granted.",
+ "source": {
+  "cities/thorn/research/Physical/wall-use-20261221/README.md": "c9f9b27b05b7076938f06a9dfebc2f6d0cddaa4ea0acb0e860db04f8cce460f3",
+  "cities/thorn/blocks/district.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+  "cities/thorn/authority/assignments.json": "e20140821a675272e58d3faa52df59cb098a9049b5f92e3823e9c292b81fd893",
+  "cities/thorn/integration/native-inventory.json": "b6b9b2b1329a5c269b4fc058c5f5b9abd74c88b8bfd43154d474841e4d5b8c28",
+  "cities/thorn/items.json": "cae585ad165e303e2cebcde1a0e05bcde75263f46464de6a8ccb677704c65ba5",
+  "cities/thorn/plan.json": "b255416613ebdfc4ae9254d7c14dddf4028968ae30b0830ab295732f3f1282d1",
+  "directions.txt": "7e4b6555a8defbc0b8695a0ede6cc61f0e6f65f9ffc8f47d83112f3f6c2905e3"
+ },
+ "gameMain": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+ "families": {
+  "peg": {
+   "state": "adapt",
+   "operator": "kits/blackwood/homestead.py#rack",
+   "methodDigest": "fe299b6c3742c1b0cfc741efded845c8a075fa5d3ae0ff4b8c89e1633b861739",
+   "test": "Change bracket pitch and root depth to match measured posts."
+  },
+  "board": {
+   "state": "adapt",
+   "operator": "kits/core/worked.py#timber",
+   "methodDigest": "5c16cfee99cdb4db56714ebd9842ddaa71cb567d6c5492a230841ba648b409a8",
+   "test": "Bed replaceable strips on framing and measure the loaded aisle."
+  },
+  "hook": {
+   "state": "adapt",
+   "operator": "kits/blackwood/smithy.py#hook_rail",
+   "methodDigest": "7fe7cdfc97261b857a3c040903dd49d516c77d94dd2438b4579f59dd988bf8e9",
+   "test": "Test exposed tips, extraction and reach from the permitted side."
+  },
+  "rail": {
+   "state": "adapt",
+   "operator": "kits/core/worked.py#handrail",
+   "methodDigest": "59fd1d3aa08a017f3208e76a11cb44ec83a67cc64001f873d5b1ef9f9e89404f",
+   "test": "Check end bearing, free span and wet or moving loads."
+  },
+  "cleat": {
+   "state": "missing",
+   "operator": "kits/blackwood/fittings.py#bitt",
+   "methodDigest": "823ac53a6d5cf8974badfb51535ef83f2d1ada68838332ed857cebcc2fe4ce37",
+   "test": "Develop wall cleat and test line path and pull direction."
+  },
+  "ledge": {
+   "state": "adapt",
+   "operator": "kits/blackwood/homestead.py#craft",
+   "methodDigest": "8bc743106a1f4ff2fe438e98f85866016210876b3e2add7e6d0b10b8d8425456",
+   "test": "Fit knees and profile. Probe support strips, overhead and pickup path."
+  },
+  "incision": {
+   "state": "missing",
+   "operator": "kits/core/fabric.py#Fabric.slab",
+   "methodDigest": "9df49e5d7ed44457f291af416bc89b39048c95e1ff08531f880b1d7293057fd8",
+   "test": "Design shallow relief in the host surface and compare grazing light."
+  },
+  "finish": {
+   "state": "adapt",
+   "operator": "kits/materials/dres_wash.py#recipe",
+   "methodDigest": "41bfb9bb0886aebe906bfe443ed74175a05b4e4de5ed9f6c576c4105dae3c6b5",
+   "test": "Check substrate, loss and maintained wash. No projecting stock."
+  },
+  "lining": {
+   "state": "missing",
+   "operator": "kits/core/fabric.py#Fabric.loft",
+   "methodDigest": "f92ede30162cc13ad77e3bb3a55326878d30c2eaa2fd3d603a4b970b996fcf0d",
+   "test": "Profile lining to the curve. Prove drainage or heat separation."
+  },
+  "case": {
+   "state": "missing",
+   "operator": "kits/thornmarsh/dres_ledger_shelf.py#stock",
+   "methodDigest": "0a2a2a62141472ea50d1858546bf2910a7ce0c664689a23f1fb3c93efb19d98c",
+   "test": "Match opening angle and insertion path. No inert inventory surrogate."
+  },
+  "niche": {
+   "state": "missing",
+   "operator": "kits/core/worked.py#arc",
+   "methodDigest": "2bbffa49691cc3e400b8c24e2673a7251d9ebaa07354bfddee1c23f89c885518",
+   "test": "Measure residual masonry and avoid cutting through party walls."
+  },
+  "basin": {
+   "state": "missing",
+   "operator": "kits/core/metalstock.py#cast",
+   "methodDigest": "fd7032e43383cd2b4cac02d02460a07f32e4cce5c237517e6f0ea21592dcd988",
+   "test": "Prove bed, drain, material limits and removable tray clearance."
+  },
+  "back": {
+   "state": "missing",
+   "operator": "kits/core/worked.py#timber",
+   "methodDigest": "5c16cfee99cdb4db56714ebd9842ddaa71cb567d6c5492a230841ba648b409a8",
+   "test": "Backs stay separate from native use and wake volumes."
+  },
+  "slat": {
+   "state": "adapt",
+   "operator": "kits/core/worked.py#timber",
+   "methodDigest": "5c16cfee99cdb4db56714ebd9842ddaa71cb567d6c5492a230841ba648b409a8",
+   "test": "Prove air gap, framing contacts and intended visibility."
+  },
+  "comb": {
+   "state": "missing",
+   "operator": "kits/blackwood/fibre_stock.py#strand",
+   "methodDigest": "960829dcab9d6813d517568623611129ca9aae75f05efda6b44ff72a593835ee",
+   "test": "Test tine attachment, removal cone and snag clearance."
+  },
+  "strap": {
+   "state": "adapt",
+   "operator": "kits/core/metalstock.py#strap",
+   "methodDigest": "3a1289263e39f5f5c53b58404e737e9f2bd09edf76c2083a31e8e3f1dc1c468b",
+   "test": "Match bearing hardware. Textile ties need their own tension test."
+  },
+  "cloth": {
+   "state": "adapt",
+   "operator": "kits/blackwood/fibre_stock.py#woven_drop",
+   "methodDigest": "72908b4ffe658d34ef1c94d367f6c58f39c740f92202d59add642ced6b137557",
+   "test": "Check back face, tension, framed support and routes at maximum sag."
+  },
+  "vent": {
+   "state": "missing",
+   "operator": "kits/core/fabric.py#Fabric.loft",
+   "methodDigest": "f92ede30162cc13ad77e3bb3a55326878d30c2eaa2fd3d603a4b970b996fcf0d",
+   "test": "Measure actual light and privacy through the high opening."
+  },
+  "shutter": {
+   "state": "missing",
+   "operator": "kits/core/metalstock.py#pin",
+   "methodDigest": "6765b93330d1ff136029d288a23dea9a4e9986a46d7b0ef1bb68688ea72717dd",
+   "test": "Hold fixed until hinge, stops, swing, clearance and native state are proven."
+  },
+  "mirror": {
+   "state": "missing",
+   "operator": "kits/core/metalstock.py#pin",
+   "methodDigest": "6765b93330d1ff136029d288a23dea9a4e9986a46d7b0ef1bb68688ea72717dd",
+   "test": "Verify both mounts, reflection response and glare."
+  },
+  "net": {
+   "state": "missing",
+   "operator": "kits/blackwood/fibre_stock.py#strand",
+   "methodDigest": "960829dcab9d6813d517568623611129ca9aae75f05efda6b44ff72a593835ee",
+   "test": "Test full loaded envelope over the standing and sleeping routes."
+  },
+  "tally": {
+   "state": "stock",
+   "operator": "kits/thornmarsh/dres_tally.py#tally",
+   "methodDigest": "225c25e5003b7fc8694b7f3fe3168d5b65d9102d32d32292ad011e5054fddb50",
+   "test": "DresTallyMat. Verify plate and turn contact, sill, cord and approach."
+  }
+ },
+ "proposals": {
+  "DockCupRail": {
+   "context": "DockTavern",
+   "heldBack": "Canal24Return1",
+   "comparison": "Compare cup removal with a basket at full wet depth.",
+   "state": "proposed only"
+  },
+  "CanalWrapRail": {
+   "context": "Canal01",
+   "heldBack": "MothBarracks",
+   "comparison": "Check a wet threshold wrap against a bunk-end equipment load.",
+   "state": "proposed only"
+  },
+  "KeepBeltRail": {
+   "context": "OldKeepReturn1",
+   "heldBack": "TwoLanterns",
+   "comparison": "Short spool board as a domestic alternative, without guard marks.",
+   "state": "proposed only"
+  },
+  "HideDryingBar": {
+   "context": "HideStore",
+   "heldBack": "Canal03Return1",
+   "comparison": "Compare batten-backed hides with a free span between returns.",
+   "state": "proposed only"
+  },
+  "UlvarysSkid": {
+   "context": "Ulvarys",
+   "heldBack": "MothBond",
+   "comparison": "Check patrolled stack edges against guard-only confiscation storage.",
+   "state": "proposed only"
+  },
+  "GrainRubBoard": {
+   "context": "GuildGranary",
+   "heldBack": "Canal18",
+   "comparison": "Compare dry aisle abrasion with a wet, removable splash course.",
+   "state": "proposed only"
+  }
+ },
+ "hosts": {
+  "Canal01": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal01",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal01.household-chest": "CONT",
+    "legacy.canal01.single-bed": "FURN"
+   }
+  },
+  "Canal02": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal02",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal02.household-chest": "CONT",
+    "legacy.canal02.single-bed": "FURN"
+   }
+  },
+  "Canal03": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal03",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal03.household-chest": "CONT",
+    "legacy.canal03.single-bed": "FURN"
+   }
+  },
+  "Canal04": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal04",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal04.household-chest": "CONT",
+    "legacy.canal04.single-bed": "FURN"
+   }
+  },
+  "Canal05": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal05",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal05.household-chest": "CONT",
+    "legacy.canal05.single-bed": "FURN"
+   }
+  },
+  "Canal06": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal06",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal06.household-chest": "CONT",
+    "legacy.canal06.single-bed": "FURN"
+   }
+  },
+  "Canal07": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal07",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal07.household-chest": "CONT",
+    "legacy.canal07.single-bed": "FURN"
+   }
+  },
+  "Canal08": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal08",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal08.household-chest": "CONT",
+    "legacy.canal08.single-bed": "FURN"
+   }
+  },
+  "Canal09": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal09",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal09.household-chest": "CONT",
+    "legacy.canal09.single-bed": "FURN"
+   }
+  },
+  "Canal10": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal10",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal10.household-chest": "CONT",
+    "legacy.canal10.single-bed": "FURN"
+   }
+  },
+  "Canal11": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal11",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal11.household-chest": "CONT",
+    "legacy.canal11.single-bed": "FURN"
+   }
+  },
+  "Canal12": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal12",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal12.household-chest": "CONT",
+    "legacy.canal12.single-bed": "FURN"
+   }
+  },
+  "Canal13": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal13",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal13.household-chest": "CONT",
+    "legacy.canal13.single-bed": "FURN"
+   }
+  },
+  "Canal14": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal14",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal14.household-chest": "CONT",
+    "legacy.canal14.single-bed": "FURN"
+   }
+  },
+  "Canal15": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal15",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal15.household-chest": "CONT",
+    "legacy.canal15.single-bed": "FURN"
+   }
+  },
+  "Canal16": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal16",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal16.household-chest": "CONT",
+    "legacy.canal16.single-bed": "FURN"
+   }
+  },
+  "Canal17": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal17",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal17.household-chest": "CONT",
+    "legacy.canal17.single-bed": "FURN"
+   }
+  },
+  "Canal18": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal18",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal18.household-chest": "CONT",
+    "legacy.canal18.single-bed": "FURN"
+   }
+  },
+  "Canal19": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal19",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal19.household-chest": "CONT",
+    "legacy.canal19.single-bed": "FURN"
+   }
+  },
+  "Canal20": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal20",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal20.household-chest": "CONT",
+    "legacy.canal20.single-bed": "FURN"
+   }
+  },
+  "Canal21": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal21",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal21.household-chest": "CONT",
+    "legacy.canal21.single-bed": "FURN"
+   }
+  },
+  "Canal22": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal22",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal22.household-chest": "CONT",
+    "legacy.canal22.single-bed": "FURN"
+   }
+  },
+  "Canal23": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal23",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal23.household-chest": "CONT",
+    "legacy.canal23.single-bed": "FURN"
+   }
+  },
+  "Canal24": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal24",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal24.household-chest": "CONT",
+    "legacy.canal24.single-bed": "FURN"
+   }
+  },
+  "Canal25": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal25",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [
+    "DresLedgerCounter",
+    "DresTallyMat"
+   ],
+   "nativeExclusions": {
+    "legacy.canal25.household-chest": "CONT",
+    "legacy.canal25.single-bed": "FURN"
+   }
+  },
+  "Canal26": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal26",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal26.household-chest": "CONT",
+    "legacy.canal26.single-bed": "FURN"
+   }
+  },
+  "Canal27": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal27",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal27.household-chest": "CONT",
+    "legacy.canal27.single-bed": "FURN"
+   }
+  },
+  "Canal28": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Canal28",
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.canal28.household-chest": "CONT",
+    "legacy.canal28.single-bed": "FURN"
+   }
+  },
+  "Cardruhn": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Cardruhn",
+   "scope": "Proposed private rooms. The stall, ship and Ovezza hall have separate controls.",
+   "operator": "House Cardruhn",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.cardruhn.shipping-strongbox": "CONT",
+    "legacy.cardruhn.private-container": "CONT"
+   }
+  },
+  "ConclaveOne": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_ConclaveOne",
+   "scope": "Spell service and workbench. Enchanter access for House Cardruhn 5.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.enchanter": "NPC_",
+    "thorn.enchanting": "FURN",
+    "legacy.conclaveone.private-container": "CONT"
+   }
+  },
+  "DockTavern": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_DockTavern",
+   "scope": "Separate rented bed, working hearth and trainer.",
+   "operator": "Innkeeper",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.innkeeper": "NPC_",
+    "thorn.rented-bed": "FURN",
+    "thorn.cooking": "FURN",
+    "thorn.purse-cutter": "NPC_"
+   }
+  },
+  "GuildGranary": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_GuildGranary",
+   "scope": "Closed former Mages Guild hall, now grain storage.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.guildgranary.records-chest": "CONT",
+    "legacy.guildgranary.private-container": "CONT"
+   }
+  },
+  "HideStore": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_HideStore",
+   "scope": "Storage beside the tanning work, outside its use envelope.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.hidestore.records-chest": "CONT"
+   }
+  },
+  "MerchantHall": {
+   "site": "thorn",
+   "roomHint": null,
+   "scope": "Meetings and sealed samples by the cistern. Resolve tenant before showing marks.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {}
+  },
+  "MothArms": {
+   "site": "fort-thornmoth",
+   "roomHint": "HomeThorn_MothArms",
+   "scope": "Public sales separate from locked stock.",
+   "operator": "The Archwardens",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "fort.quartermaster": "NPC_",
+    "fort.quartermaster-bed": "FURN",
+    "legacy.motharms.armour-chest": "CONT",
+    "legacy.motharms.vendor-inventory-container": "CONT"
+   }
+  },
+  "MothBarracks": {
+   "site": "fort-thornmoth",
+   "roomHint": "HomeThorn_MothBarracks",
+   "scope": "Guest bunk conditional on trust or rank and bounty checks.",
+   "operator": "The Archwardens",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "fort.guest-bunk": "FURN",
+    "fort.watch-bunk.1": "FURN",
+    "fort.watch-bunk.2": "FURN",
+    "fort.watch-bunk.3": "FURN",
+    "fort.watch-bunk.4": "FURN",
+    "fort.watch-bunk.5": "FURN",
+    "fort.watch-bunk.6": "FURN",
+    "fort.watch-bunk.7": "FURN",
+    "fort.watch-bunk.8": "FURN"
+   }
+  },
+  "MothBond": {
+   "site": "fort-thornmoth",
+   "roomHint": "HomeThorn_MothBond",
+   "scope": "Separate cell, evidence, prisoner gear and locked contraband store.",
+   "operator": "The Archwardens",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "fort.contraband-door": "DOOR",
+    "fort.confiscated-goods": "UNRESOLVED",
+    "fort.evidence-stolen": "CONT",
+    "fort.evidence-inventory": "CONT",
+    "fort.prison-marker": "REFR-marker",
+    "fort.prison-bed.west": "FURN",
+    "fort.cell-gate.west": "DOOR",
+    "fort.prison-bed.east": "FURN",
+    "fort.cell-gate.east": "DOOR"
+   }
+  },
+  "MothCaptain": {
+   "site": "fort-thornmoth",
+   "roomHint": "HomeThorn_MothCaptain",
+   "scope": "Captain drills in yard and dines with Vicecanons. Private orders.",
+   "operator": "The Archwardens",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "fort.captain": "NPC_",
+    "fort.captain-bed": "FURN",
+    "legacy.mothcaptain.pay-chest": "CONT"
+   }
+  },
+  "Nine": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Nine",
+   "scope": "Old Imperial quarter shrines. Keep separate from the fort shrine.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.nine.nine-shrine": "ACTI"
+   }
+  },
+  "OldKeep": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_OldKeep",
+   "scope": "Bounty counter and barracks without prison.",
+   "operator": "Local watch",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.oldkeep.arms-chest": "CONT",
+    "legacy.oldkeep.single-bed": "FURN"
+   }
+  },
+  "ResinShop": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_ResinShop",
+   "scope": "Separate sales counter and use side of lab.",
+   "operator": "Apothecary",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.apothecary": "NPC_",
+    "thorn.alchemy": "FURN"
+   }
+  },
+  "Riana": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Riana",
+   "scope": "Preserve a separate entrance and hall. Current keeper unresolved.",
+   "operator": null,
+   "contextOnly": [
+    "DresReadingCounter",
+    "DresLedgerShelf"
+   ],
+   "nativeExclusions": {
+    "legacy.riana.records-chest": "CONT",
+    "legacy.riana.private-container": "CONT"
+   }
+  },
+  "SaintRoris": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_SaintRoris",
+   "scope": "Shrine maintained by local families. Keep the offering and use fronts accessible.",
+   "operator": "Dunmer families",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.saint-roris": "ACTI",
+    "legacy.saintroris.private-container": "CONT"
+   }
+  },
+  "SaltriceQueen": {
+   "site": "thorn",
+   "roomHint": "QueenHold",
+   "scope": "Master hold door. Distinct quest states and escape from public landing.",
+   "operator": "House Cardruhn",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.queen-door": "DOOR",
+    "thorn.queen-hold-barrels": "CONT",
+    "thorn.queen-hold-strongbox": "CONT",
+    "thorn.queen-hold-satchel": "CONT",
+    "thorn.queen-binding-stone": "UNRESOLVED",
+    "thorn.queen-orders": "BOOK",
+    "thorn.queen-quay-encounter": "REFR-marker"
+   }
+  },
+  "StoneMarket": {
+   "site": "thorn",
+   "roomHint": null,
+   "scope": "Public balance. Cardruhn stall separate.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {}
+  },
+  "TearFactors": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_TearFactors",
+   "scope": "Proposed merchants’ lodging.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.tearfactors.vendor-inventory-container": "CONT",
+    "legacy.tearfactors.private-container": "CONT"
+   }
+  },
+  "ThornPalace": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_ThornPalace",
+   "scope": "Reception and outlook over paddies. Keep the decision hall distinct.",
+   "operator": "Vicecanons and the saltrice field-owners",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.thornpalace.audience-seat": "FURN",
+    "legacy.thornpalace.records-chest": "CONT",
+    "legacy.thornpalace.private-container": "CONT"
+   }
+  },
+  "TollClerk": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_TollClerk",
+   "scope": "Local receiving desk. Fort toll collected at the road bar.",
+   "operator": "Vicecanons",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "legacy.tollclerk.private-container": "CONT"
+   }
+  },
+  "TwoLanterns": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_TwoLanterns",
+   "scope": "Seloth door and two iron lanterns. Member bed and chest. Legal ending closes, Fire adds fence.",
+   "operator": "Chainbreakers",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.seloth-door": "DOOR",
+    "thorn.seloth-bed": "FURN",
+    "thorn.seloth-chest": "CONT",
+    "thorn.seloth": "NPC_"
+   }
+  },
+  "Ulvarys": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Ulvarys",
+   "scope": "Counting-house. Expert lock at night. Keep letter chest and cash strongbox separate.",
+   "operator": "House Ulvarys",
+   "contextOnly": [
+    "DresLedgerCounter",
+    "DresLedgerShelfNarrow",
+    "DresLedgerShelfCompact"
+   ],
+   "nativeExclusions": {
+    "thorn.ulvarys-door": "DOOR",
+    "thorn.ulvarys-letters": "CONT",
+    "thorn.ulvarys-gold": "CONT",
+    "thorn.ulvarys-search": "REFR-marker",
+    "thorn.ulvarys-watch.1": "NPC_",
+    "thorn.ulvarys-watch.2": "NPC_",
+    "legacy.ulvarys.private-container": "CONT"
+   }
+  },
+  "Vicecanons": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_Vicecanons",
+   "scope": "Field hearings, log handover, Owing release outside, locked evidence.",
+   "operator": "Vicecanons",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.owing-stolen": "CONT",
+    "legacy.vicecanons.private-container": "CONT"
+   }
+  },
+  "Votives": {
+   "site": "thorn",
+   "roomHint": null,
+   "scope": "Offerings and lamp oil. Verify connection to shrine.",
+   "operator": null,
+   "contextOnly": [],
+   "nativeExclusions": {}
+  },
+  "WestForge": {
+   "site": "thorn",
+   "roomHint": "HomeThorn_WestForge",
+   "scope": "Keep a second operator path and separate trading queue.",
+   "operator": "West gate smith",
+   "contextOnly": [],
+   "nativeExclusions": {
+    "thorn.smith": "NPC_",
+    "thorn.forge": "FURN",
+    "thorn.anvil": "FURN",
+    "thorn.grindstone": "FURN",
+    "thorn.armour-workbench": "FURN",
+    "thorn.smelter": "FURN",
+    "legacy.westforge.stock-chest": "CONT"
+   }
+  }
+ },
+ "cases": {
+  "ThornPalace": {
+   "host": "ThornPalace",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "incision",
+    "finish"
+   ],
+   "variant": "irrigation gallery and audience colour return",
+   "brief": "Let raking light pick out a shallow carved field of branching irrigation channels on the stepped gallery breast. Carry one line into the audience recess in muted mineral colour.",
+   "exclusion": "Keep the actual view to the fields unframed by cloth. Protect the seat, approach, records and overlooking rail. Study the channels without asserting a land boundary.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Vicecanons": {
+   "host": "Vicecanons",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "case",
+    "finish"
+   ],
+   "variant": "boundary strips in grooves and washable evidence face",
+   "brief": "Cut grooves in a clerk’s backing board for movable boundary strips. On the private side use plain washable plaster behind locked evidence.",
+   "exclusion": "Leave both claimants visible to each other and the factor. No issued judgments on static paper. Keep log handover, chest lid and stolen goods access clear.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Riana": {
+   "host": "Riana",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "ledge",
+    "finish"
+   ],
+   "variant": "sloped reading bay with stair termination",
+   "brief": "Test a low run of sloped reading rests between masonry shoulders, with a fine ruled band stopping at the stair. Let upper lime panels reflect daylight onto the desk.",
+   "exclusion": "Keep the narrow stair, landing, reader, records and undercut for knees clear. Keeper unknown. No insignia, assigned spells or hanging books above the route.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "SaintRoris": {
+   "host": "SaintRoris",
+   "part": "host",
+   "style": "velothi",
+   "families": [
+    "niche",
+    "basin"
+   ],
+   "variant": "gilt blue recess and two votive cups",
+   "brief": "Frame the raised devotion point with a blue mineral recess, a restrained gilt inner rib and two small stone cups for offerings.",
+   "exclusion": "Keep the activation face and family approach open. Source any saint image and offerings before fitting. Separate lamp heat from the finish.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "SaintRorisReturn1": {
+   "host": "SaintRoris",
+   "part": "conditional return",
+   "style": "velothi",
+   "families": [
+    "basin",
+    "finish"
+   ],
+   "variant": "lamp tray and soot fan",
+   "brief": "Set a removable brass drip tray into a side niche where spent lamps could cool. Use a small smoke fan above the source.",
+   "exclusion": "Keep the return to the worship space quiet and clear. Verify the niche depth against the curved shell, lamp sockets and custodial storage.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "ConclaveOne": {
+   "host": "ConclaveOne",
+   "part": "host",
+   "style": "velothi",
+   "families": [
+    "case",
+    "finish"
+   ],
+   "variant": "angled radial teaching cells with pale work background",
+   "brief": "Build radial pigeonholes into the teaching wall, each opening angled toward the seller. Set one pale stone patch behind the enchanter to reveal the work silhouette.",
+   "exclusion": "Leave the working arc, demonstration and customer’s sightline clear. Source gems and scrolls individually. Keep the Cardruhn exercise usable.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Nine": {
+   "host": "Nine",
+   "part": "host",
+   "style": "imperial",
+   "families": [
+    "niche",
+    "ledge"
+   ],
+   "variant": "Imperial surround and polished wax sill",
+   "brief": "Restore narrow moulded stone surrounds in the inherited Imperial recesses. Use candle wax and a polished sill below the selected shrine.",
+   "exclusion": "Leave the central approach and each usable altar front free. Confirm shrine identities and count before adding imagery.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "NineReturn1": {
+   "host": "Nine",
+   "part": "conditional return",
+   "style": "imperial",
+   "families": [
+    "back",
+    "finish"
+   ],
+   "variant": "shallow bench back at lime repair",
+   "brief": "Let a repaired lime panel and one shallow bench back continue the turn away from the lit recesses.",
+   "exclusion": "Keep the side passage free of extra altars. Verify any usable bench separately and leave the return corner visible.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "OldKeep": {
+   "host": "OldKeep",
+   "part": "host",
+   "style": "imperial",
+   "families": [
+    "rail",
+    "incision"
+   ],
+   "variant": "rebated petition bar with obsolete fixing scars",
+   "brief": "Set a scuffed petition rail into the masonry by the bounty desk. Let earlier fixing holes remain where another board once sat.",
+   "exclusion": "Leave guard views and payment approach open. No prison fittings, current Imperial badge or invented watch crest.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "OldKeepReturn1": {
+   "host": "OldKeep",
+   "part": "conditional return",
+   "style": "imperial",
+   "families": [
+    "peg",
+    "board"
+   ],
+   "variant": "belt bearer and replaceable chest backing",
+   "brief": "Peg a short belt rail into the sleeping bay’s timber bearer and fit a replaceable backboard beside the arms chest.",
+   "exclusion": "Leave wake, chest lid and defensive slit clear. Loose equipment depends on local guard ownership.",
+   "proposal": "KeepBeltRail",
+   "heldBackFor": null
+  },
+  "WestForge": {
+   "host": "WestForge",
+   "part": "host",
+   "style": "imperial",
+   "families": [
+    "hook",
+    "lining"
+   ],
+   "variant": "cool tool band and hot clay cheek",
+   "brief": "Carry a heat-darkened, replaceable clay cheek up beside the flue. Put measured tool silhouettes and iron hooks on the cool wall only.",
+   "exclusion": "Leave the hot face bare, including space for sparks and exhaust. Verify the second operator, Huzei’s approach, stock chest and sales route.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "TollClerk": {
+   "host": "TollClerk",
+   "part": "host",
+   "style": "imperial",
+   "families": [
+    "ledge",
+    "case"
+   ],
+   "variant": "document return and worn elbow ledge",
+   "brief": "Fit a narrow return slot and worn writing ledge to the desk partition for receiving local documents.",
+   "exclusion": "Keep the visitor elbow and private storage clear. Resolve the desk’s custody before introducing documents. The toll belongs at the fort.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "TollClerkReturn1": {
+   "host": "TollClerk",
+   "part": "conditional return",
+   "style": "imperial",
+   "families": [
+    "slat"
+   ],
+   "variant": "wrapper drying rack",
+   "brief": "Carry stacked shallow drying slats for damp wrappers on the inner face of the return.",
+   "exclusion": "Keep the public face plain and preserve the through route. Verify that the slats clear shutters and cannot reveal private papers.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "ResinShop": {
+   "host": "ResinShop",
+   "part": "host",
+   "style": "velothi",
+   "families": [
+    "lining",
+    "ledge"
+   ],
+   "variant": "curved glazed catch band with retaining lip",
+   "brief": "Line a curved counter recess with glazed catch tiles and short retaining lips. Use a cleaned arc where jars are lifted repeatedly.",
+   "exclusion": "Keep the lab side and seller’s reach clear. Check vessel footprints, ingredient ownership and native station motion.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "ResinShopReturn1": {
+   "host": "ResinShop",
+   "part": "conditional return",
+   "style": "velothi",
+   "families": [
+    "comb",
+    "basin"
+   ],
+   "variant": "two-rib comb and catch tray",
+   "brief": "Suspend a removable drying comb from two actual ribs in the ventilated bay, with a tray below to catch fragments.",
+   "exclusion": "Keep the window swing and hot apparatus clear. Only assigned ingredients may be gathered or taken.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "GuildGranary": {
+   "host": "GuildGranary",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "board",
+    "finish"
+   ],
+   "variant": "aisle rub guard and conditional teaching bay repair",
+   "brief": "Let a blocked high teaching recess retain a small loss of lime revealing old brick if confirmed. Fit low sacrificial rub boards along the working aisle.",
+   "exclusion": "Keep grain dry, old Guild marks absent, sacks away from damp walls and records reachable. Test porter turns with full stacks.",
+   "proposal": "GrainRubBoard",
+   "heldBackFor": null
+  },
+  "Cardruhn": {
+   "host": "Cardruhn",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "case",
+    "peg"
+   ],
+   "variant": "lacquer sample recess with bare pins",
+   "brief": "In the proposed private rooms, try a recessed lacquered case with empty sample pins and a rubbed lip above the shipping desk.",
+   "exclusion": "Leave the shipping strongbox sweep and private storage open. The trade banner belongs to the active stall. No necromancy display or implied hall here.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "TearFactors": {
+   "host": "TearFactors",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "case",
+    "strap"
+   ],
+   "variant": "travel case recess and stowed straps",
+   "brief": "Fit an inset travelling case stand with narrow hanging straps that tuck away when empty. Let the plaster show two different case widths.",
+   "exclusion": "Keep the guest side private and the route to stock clear. Reconcile proposed lodging with the historical trader and vendor inventory before placing goods.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Ulvarys": {
+   "host": "Ulvarys",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "board",
+    "cleat",
+    "ledge"
+   ],
+   "variant": "stack skid with separate seal rest and cord tie",
+   "brief": "Protect stack walls with horizontal skids. Inside the partition give the factor a fitted seal rest and low cord cleats beside a clean writing surface.",
+   "exclusion": "Preserve darkness and hiding gaps, both patrols, loft and escape. Keep letter chest and cash strongbox separate with full lid travel. No exposed quest letters, great roll or invented banner.",
+   "proposal": "UlvarysSkid",
+   "heldBackFor": null
+  },
+  "DockTavern": {
+   "host": "DockTavern",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "peg",
+    "cloth",
+    "lining"
+   ],
+   "variant": "server cup band with separate sleep lining and hearth shield",
+   "brief": "Behind the server try a peg rail with uneven cup shadows. Give the rented room a tight woven head lining. Return a blackened masonry splash panel around the hearth.",
+   "exclusion": "Keep cooking animation, trainer conversation, inn queue and guest wake apart. No cloth over the fire. Bind cups, bed and pot separately.",
+   "proposal": "DockCupRail",
+   "heldBackFor": null
+  },
+  "HideStore": {
+   "host": "HideStore",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "slat",
+    "rail"
+   ],
+   "variant": "ventilated removable skin bar",
+   "brief": "Test spaced wall battens and removable drying bars, with a clear air gap behind stored skins and abrasion at the ends.",
+   "exclusion": "Keep the floor edge washable, records accessible and hides out of the tanning rack path. Replace the inherited grain assumptions when the storage layout is resolved.",
+   "proposal": "HideDryingBar",
+   "heldBackFor": null
+  },
+  "TwoLanterns": {
+   "host": "TwoLanterns",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "board",
+    "cleat"
+   ],
+   "variant": "unmarked spool panel and clean bedfold patch",
+   "brief": "Inside Seloth’s door place an ordinary household repair board with cord spools and a shielded patch of clean wall where a bedfold rests.",
+   "exclusion": "Preserve the named door and exactly two identifying iron lanterns. No further faction clues. Verify Master lock, key and member entry. Keep member bed, chest, confrontation and conditional trade clear.",
+   "proposal": null,
+   "heldBackFor": "KeepBeltRail"
+  },
+  "TwoLanternsReturn1": {
+   "host": "TwoLanterns",
+   "part": "conditional return",
+   "style": "tile",
+   "families": [
+    "cloth"
+   ],
+   "variant": "reversible privacy blind",
+   "brief": "Hang a plain reversible reed blind at the private turn if its support sits within the return.",
+   "exclusion": "Leave a bare bypass. Check sightlines and access in open, closed and Fire states. No additional signal light or false passage.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "SaltriceQueen": {
+   "host": "SaltriceQueen",
+   "part": "host",
+   "style": "vessel",
+   "families": [
+    "board",
+    "cleat"
+   ],
+   "variant": "rib chafe strip and cargo lashing points",
+   "brief": "In QueenHold fit a chafed strip against the ribs and shallow belaying cleats for cargo lashings. Show empty tie positions where loads have moved.",
+   "exclusion": "Keep the Master door, barrels, satchel, strongbox, rising dead, orders and binding stone clear. Test crew combat and escape in both stories. No loose rope across the deck.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "MerchantHall": {
+   "host": "MerchantHall",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "lining",
+    "rail",
+    "basin"
+   ],
+   "variant": "amber truss lining and seal sample support",
+   "brief": "Let amber light cross an angled truss lining. Below it set a sample rail with individual seal cups on a carved corbelled backing. Repeat the cistern’s turn at the foot.",
+   "exclusion": "Keep the palace view, gable glass, seated conversation, undercroft and sample handling unobstructed. Resolve tenant before showing any marks.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Votives": {
+   "host": "Votives",
+   "part": "host",
+   "style": "velothi",
+   "families": [
+    "basin",
+    "niche"
+   ],
+   "variant": "stepped oil pan recess",
+   "brief": "Fit low fireproof oil pans into a stepped side recess with pale wipe marks behind the filling point.",
+   "exclusion": "Keep oil handling apart from flames. Leave the link to the shrine open pending its route and any sales or offering assignment.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "StoneMarket": {
+   "host": "StoneMarket",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "incision",
+    "peg"
+   ],
+   "variant": "plumb cut and off-duty pan sockets",
+   "brief": "Use an incised plumb line on a single massive pier as the background to the public balance. Provide stone sockets for hanging empty pans after use.",
+   "exclusion": "Keep the beam swing, queues and public through way clear. Check the real balance and any moving pieces. No Cardruhn pitch here.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal01": {
+   "host": "Canal01",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "peg",
+    "board"
+   ],
+   "variant": "two rain-wrap pegs and plank kick strip",
+   "brief": "Put a replaceable plank kick strip and two short rain-wrap pegs on the WagonRest side. Let wheel dust stop at the first post.",
+   "exclusion": "Keep the curtain backing dry and visible. Check that a wet wrap clears the threshold and bed.",
+   "proposal": "CanalWrapRail",
+   "heldBackFor": null
+  },
+  "Canal01Return1": {
+   "host": "Canal01",
+   "part": "conditional return",
+   "style": "timber",
+   "families": [
+    "ledge"
+   ],
+   "variant": "draining boot steps",
+   "brief": "Peg a stepped boot shelf to a bearer near SaltSteps, with a drip space below.",
+   "exclusion": "Keep the BarrackWalk turn bare. Test the longest shelf against movement between both parts.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal02": {
+   "host": "Canal02",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "back",
+    "finish"
+   ],
+   "variant": "patched window seat shoulder",
+   "brief": "Use a FortRoad-facing stone window seat back with a patched strip of lime at shoulder level.",
+   "exclusion": "Leave the curtain face free of deep sockets and check actual sitting and standing headroom.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal02Return1": {
+   "host": "Canal02",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "shutter"
+   ],
+   "variant": "hinged privacy panel and inset latch",
+   "brief": "Try a hinged inside privacy shutter with an inset latch plate at the WestPost corner.",
+   "exclusion": "Keep the facing WestRim reveal plain. Confirm the exact window, swept arc and outer landing.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal03": {
+   "host": "Canal03",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "finish",
+    "niche",
+    "basin"
+   ],
+   "variant": "cold wall with sheltered bowl drip lip",
+   "brief": "Let rounded lime run uninterrupted along the curtain. Fit a sheltered bowl recess on the OldMill side with a small dark stone drip lip.",
+   "exclusion": "Keep the long cold wall ventilated. Confirm the bowl can be lifted clear and that the niche leaves masonry behind it.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal03Return1": {
+   "host": "Canal03",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "rail"
+   ],
+   "variant": "airing span between opposing returns",
+   "brief": "On the sheltered side of the SaltCourt turn place a short rail for airing cloth, supported by opposing returns.",
+   "exclusion": "Leave the SmithYard edge clear of textiles. Check cross breeze, headroom and spans.",
+   "proposal": null,
+   "heldBackFor": "HideDryingBar"
+  },
+  "Canal04": {
+   "host": "Canal04",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "finish",
+    "ledge"
+   ],
+   "variant": "paired ochre lines and elbow rest",
+   "brief": "Paint a pair of thin ochre lines around the deep NineWay opening and terminate them at a rubbed stone elbow rest.",
+   "exclusion": "Keep the TollArch view spare. Check privacy and the sill with a seated actor before adding anything on it.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal04Return1": {
+   "host": "Canal04",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "vent"
+   ],
+   "variant": "high translucent clay screen",
+   "brief": "Let a high translucent pierced clay screen break views from Petitioners while admitting moving light to the connecting wall.",
+   "exclusion": "Keep the lower passage smooth for shoulders. Confirm wall bearing, fall protection and the sightline from the street.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal05": {
+   "host": "Canal05",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "back",
+    "slat"
+   ],
+   "variant": "lashed post backrest",
+   "brief": "Lash a low slatted backrest to the interior posts on the LowerPass side. Let the base air through behind it.",
+   "exclusion": "Leave the narrow RushWalk transition open. Check the seat or bed edge and its use direction.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal05Return1": {
+   "host": "Canal05",
+   "part": "conditional return",
+   "style": "timber",
+   "families": [
+    "cloth",
+    "rail"
+   ],
+   "variant": "removable windbreak with tension bar",
+   "brief": "Place a removable woven windbreak between the ReedEnd posts with a tensioning bar just inside the frame.",
+   "exclusion": "Keep the joint to the host uncovered for inspection. Check loose ends against door and foot traffic.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal06": {
+   "host": "Canal06",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "ledge"
+   ],
+   "variant": "high folded bedding shelf on wooden knees",
+   "brief": "Try a single high ledge on triangular wood knees for folded bedding above a dry bay toward BarrackWalk.",
+   "exclusion": "Leave the SaltSteps face and bed head free of overhead loads. Test reach and supporting posts before adding a bundle.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal07": {
+   "host": "Canal07",
+   "part": "host",
+   "style": "imperial",
+   "families": [
+    "mirror",
+    "peg"
+   ],
+   "variant": "angled metal mirror on reveal pins",
+   "brief": "Let an inherited squared Imperial reveal carry a small household mirror of worked metal on inset side pins, angled away from ForgePass.",
+   "exclusion": "Leave the NineCourt side free of insignia. Check glare and mounting depth against the actual light.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal08": {
+   "host": "Canal08",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "niche"
+   ],
+   "variant": "rounded plaster object pocket",
+   "brief": "Form a curved plaster pocket just inside the SaltCourt turn with smooth finger wear around one small object seat.",
+   "exclusion": "Leave the market window clear. Resolve the object and its ownership before filling the pocket.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal08Return1": {
+   "host": "Canal08",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "vent"
+   ],
+   "variant": "offset clay baffle",
+   "brief": "Break direct views from the market with offset clay ventilation blocks near the high wall.",
+   "exclusion": "Keep the short DockLane edge plain. Verify the offset actually screens the bed from public view.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal09": {
+   "host": "Canal09",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "shutter",
+    "ledge"
+   ],
+   "variant": "folding work leaf with fixed-position control",
+   "brief": "Recess a folding work leaf against the timber frame on the SaltCourt side, with a worn strip marking the propped position.",
+   "exclusion": "Keep the RushWalk windows free. Select a fixed position unless the hinge and both routes are proven.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal10": {
+   "host": "Canal10",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "incision"
+   ],
+   "variant": "flush chevron jamb",
+   "brief": "In this roughly 42 m² plot, put shallow incised chevrons on the GableRow jamb where a projecting piece would crowd the room.",
+   "exclusion": "Leave the other jamb and the Cistern side plain. Check projections again with the full bed and chest.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal11": {
+   "host": "Canal11",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "ledge"
+   ],
+   "variant": "party-side stepped stone and wooden insert",
+   "brief": "Terminate a stepped stone ledge against the Canal27 party line, with a fitted wooden insert for small domestic wares.",
+   "exclusion": "Keep the stair-facing opening bare. Do not cut into the neighbour or disturb the gallery load path.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal12": {
+   "host": "Canal12",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "incision"
+   ],
+   "variant": "polished wave relief",
+   "brief": "Set a narrow, polished stone relief into the inner turn toward UpperPass. Use light from the high approach to pick out a shallow wave.",
+   "exclusion": "Keep the curtain and the outward view free. Check the true uphill sightline and restrained depth in shadow.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal13": {
+   "host": "Canal13",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "lining",
+    "basin"
+   ],
+   "variant": "overlapped clay wash lining",
+   "brief": "Line a small recess beside CourtEast with overlapping painted clay slips for a wash vessel.",
+   "exclusion": "Leave the TearFactors party wall sealed. Check splash drainage, drying, lifting room and an independent vessel support.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal14": {
+   "host": "Canal14",
+   "part": "host",
+   "style": "reed",
+   "families": [
+    "cloth"
+   ],
+   "variant": "mended mat band in varied densities",
+   "brief": "Use the long SaltCourt side for a band of replaceable reed mats with differing weave densities. Bind one mended panel in lighter fibre.",
+   "exclusion": "Keep the Cistern turn and roof vents open. Hang each panel from actual framing and check lash tension.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal15": {
+   "host": "Canal15",
+   "part": "host",
+   "style": "reed",
+   "families": [
+    "net"
+   ],
+   "variant": "low loaded wrap sling",
+   "brief": "Fit a short looped net for light folded wraps on the ReedEnd side below the low roof.",
+   "exclusion": "Leave the curtain side bare to dry. Measure the loaded sag and keep it outside head and sleep space.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal16": {
+   "host": "Canal16",
+   "part": "host",
+   "style": "reed",
+   "families": [
+    "cloth"
+   ],
+   "variant": "light baffle above seat",
+   "brief": "Stretch a pale woven light baffle between the MillAlley posts to soften light above a seat.",
+   "exclusion": "Leave a clear gap under the eaves on RushWalk. Test sunlight, support and clearance from cooking heat.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal17": {
+   "host": "Canal17",
+   "part": "host",
+   "style": "reed",
+   "families": [
+    "comb",
+    "strap"
+   ],
+   "variant": "split cane comb with repaired binding",
+   "brief": "Tie a comb of split cane into a DryingLane-side post for airing small woven utensils. Let one repaired binding show how the device works.",
+   "exclusion": "Keep the DockLane threshold and grain-side vent clear. Test the low roof, post connection and extraction angle.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal18": {
+   "host": "Canal18",
+   "part": "host",
+   "style": "reed",
+   "families": [
+    "slat",
+    "board"
+   ],
+   "variant": "splash slats and sacrificial base",
+   "brief": "Protect the inner face near DockSteps with spaced vertical splash slats and a removable lower strip.",
+   "exclusion": "Leave the long curtain side accessible for drying. Check the water path, fixing feet and wet-to-dry floor transition.",
+   "proposal": null,
+   "heldBackFor": "GrainRubBoard"
+  },
+  "Canal19": {
+   "host": "Canal19",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "finish",
+    "incision"
+   ],
+   "variant": "blue-grey jamb and eye line",
+   "brief": "Let an angled blue-grey lime wash turn only into the StepsEast jamb, finishing in a thin incised line at eye height.",
+   "exclusion": "Leave the BlueArcade side quiet. Confirm reflected daylight and avoid implying shrine affiliation.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal20": {
+   "host": "Canal20",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "shutter"
+   ],
+   "variant": "independently stacked timber shutters",
+   "brief": "Fit narrow stacked wooden shutters to the HideYard side so the room can air above a closed lower panel.",
+   "exclusion": "Keep the Arrival corner free of hanging goods. Verify both shutter sweeps and the actual window height.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal21": {
+   "host": "Canal21",
+   "part": "host",
+   "style": "velothi",
+   "families": [
+    "back",
+    "lining"
+   ],
+   "variant": "segmented head lining with ceramic stop",
+   "brief": "Follow the polygonal chamber with a low segmented head lining on the private side. Use one muted ceramic end cap at the turn.",
+   "exclusion": "Keep the ShrineCourt reveal plain and the wake space clear. No devotional identity inferred from the curved shell.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal22": {
+   "host": "Canal22",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "finish"
+   ],
+   "variant": "flush burnished border only",
+   "brief": "On this roughly 40 m² plot let burnished lime and a fine dark border at the Hearing recess carry the room. Omit projecting furniture on that wall.",
+   "exclusion": "Keep the RecordLane turn bare until the opening and lid sweep are established. Preserve real corner thickness.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal23": {
+   "host": "Canal23",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "case",
+    "slat"
+   ],
+   "variant": "stick cradle and full-length mat extraction",
+   "brief": "Pin a ventilated stick cradle for rolled dry mats under a tie on the GrainBend face. Let the wood polish at the sliding end.",
+   "exclusion": "Leave the WeighYard opening and the pull-out path clear. Check extraction at full mat length.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal24": {
+   "host": "Canal24",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "slat"
+   ],
+   "variant": "sleep screen with sky gap",
+   "brief": "Use a slatted inside screen to guard sleep privacy from Arrival while keeping a narrow band of sky visible.",
+   "exclusion": "Leave the joint with the return clear. Confirm sightlines from both dock and bed, including at night.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal24Return1": {
+   "host": "Canal24",
+   "part": "conditional return",
+   "style": "timber",
+   "families": [
+    "rail",
+    "peg"
+   ],
+   "variant": "basket rail under wet load",
+   "brief": "Add a weathered horizontal rail and individual pegs for drip-drying baskets on the sheltered Arrival side.",
+   "exclusion": "Keep the rail off the common way and clear of the main screen. Verify wet load support.",
+   "proposal": null,
+   "heldBackFor": "DockCupRail"
+  },
+  "Canal25": {
+   "host": "Canal25",
+   "part": "host",
+   "style": "dres",
+   "families": [
+    "tally"
+   ],
+   "variant": "pinned cord and woven writing bay",
+   "brief": "Trial an open woven panel on pinned cords over the counter. Let the lime show through. Test a solid east backing and the west light separately before placing the rail.",
+   "exclusion": "Keep the rear curtain side quiet, gallery door clear and the chest and wake positions usable. Prove the rail bears in the wall, pins catch cord and no cord drapes onto the worktop.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal25Return1": {
+   "host": "Canal25",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "rail",
+    "board"
+   ],
+   "variant": "folded stair handhold and shoulder strip",
+   "brief": "At a possible folded stair use only a rubbed handhold and a replaceable shoulder strip keyed into the inner return.",
+   "exclusion": "Keep landing, rise and overhead space bare. Test the +2.4 to +7 connection in section first. No glazing through either shared joint.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal25Return2": {
+   "host": "Canal25",
+   "part": "conditional return",
+   "style": "dres",
+   "families": [
+    "basin"
+   ],
+   "variant": "recessed draining cups",
+   "brief": "Try a run of recessed ceramic drip cups at a sheltered drying bay toward UpperPass if that use survives.",
+   "exclusion": "Leave the curtain joint exposed for maintenance. Confirm drainage, approach grade and ownership of any loose pots.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal26": {
+   "host": "Canal26",
+   "part": "host",
+   "style": "tile",
+   "families": [
+    "cloth"
+   ],
+   "variant": "amber textile frame",
+   "brief": "Span a domestic textile frame between timber supports near GableRow. Test a faded amber edging seen through borrowed light from the court.",
+   "exclusion": "Keep the MerchantHall wall closed and the Cistern view free. Avoid a second trade display. Check actual light direction.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal27": {
+   "host": "Canal27",
+   "part": "host",
+   "style": "civic",
+   "families": [
+    "back",
+    "incision"
+   ],
+   "variant": "flush seat-bearing discs",
+   "brief": "Place a row of flush stone discs at the StepsWest return where a low seat back bears. Terminate it before the entry turns.",
+   "exclusion": "Keep the shared Canal11 wall intact and the stair side unencumbered. Check seat use and exit.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "Canal28": {
+   "host": "Canal28",
+   "part": "host",
+   "style": "timber",
+   "families": [
+    "rail",
+    "peg",
+    "board"
+   ],
+   "variant": "peg-bracketed rain cape bar with drip guard",
+   "brief": "Hang a rain cape bar from two pegged post brackets facing PuntLane. Let repeated drips darken a replaceable floor guard.",
+   "exclusion": "Keep the HideStore joint sealed and ShipQuay passage clear. Check hanging depth and the wet side of the threshold.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "MothBarracks": {
+   "host": "MothBarracks",
+   "part": "host",
+   "style": "fort",
+   "families": [
+    "peg",
+    "strap"
+   ],
+   "variant": "paired bunk-end pegs with reed repairs",
+   "brief": "Fit paired hardwood equipment pegs at the feet of watch bunks and occasional reed-lashed repairs to the original bearer. Give the guest a plain clean patch.",
+   "exclusion": "Leave each sleep and wake volume and slit clear. Verify eight historical watch bunks, separate guest access and the trust or rank and bounty states.",
+   "proposal": null,
+   "heldBackFor": "CanalWrapRail"
+  },
+  "MothCaptain": {
+   "host": "MothCaptain",
+   "part": "host",
+   "style": "fort",
+   "families": [
+    "shutter",
+    "case"
+   ],
+   "variant": "private shuttered orders and shield support",
+   "brief": "Let one stone recess hold a shuttered orders board with a worn thumb catch. Keep a modest shield rest below a real tie on the private side.",
+   "exclusion": "Keep the training route and drill sightline clear. No readable orders in public. Check captain’s bed, pay chest and any banner movement outside the door.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "MothArms": {
+   "host": "MothArms",
+   "part": "host",
+   "style": "fort",
+   "families": [
+    "case",
+    "board"
+   ],
+   "variant": "armour display supports at issue counter",
+   "brief": "Set a compact display of fitted armour rests on a timber backboard beside the issue counter. Use empty sockets behind locked stock to show withdrawals.",
+   "exclusion": "Leave the customer side and the quartermaster’s bed clear. Separate sale stock, loot, armour chest and vendor inventory. Bind displayed equipment before populating.",
+   "proposal": null,
+   "heldBackFor": null
+  },
+  "MothBond": {
+   "host": "MothBond",
+   "part": "host",
+   "style": "fort",
+   "families": [
+    "hook",
+    "board",
+    "finish"
+   ],
+   "variant": "guard-only hooks and store skids outside plain cells",
+   "brief": "Leave the two cell faces plain, with a rubbed lime repair low near the beds. Keep inventory hooks on a guard-only partition and reinforced skids inside the confiscation store.",
+   "exclusion": "Keep all gate swings, prisoner beds and guard sightlines clear. Separate evidence, prisoner gear and contraband access. No reachable hooks through bars. Test lawful release and escape.",
+   "proposal": null,
+   "heldBackFor": "UlvarysSkid"
+  }
+ }
+}

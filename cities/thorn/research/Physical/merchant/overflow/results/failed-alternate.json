@@ -1,0 +1,462 @@
+{
+  "scope": "Dry conditional gravity connector; native water and downstream discharge unbound",
+  "pose": [
+    9.4,
+    -10.6,
+    0.0
+  ],
+  "route": [
+    [
+      8.88,
+      -8.25
+    ],
+    [
+      8.88,
+      -7.9
+    ],
+    [
+      6.943950379239346,
+      -2.8288087908905
+    ]
+  ],
+  "length": 5.778192002259772,
+  "grade": 0.015,
+  "sourceInvert": -0.5,
+  "endInvert": -0.5866728800338966,
+  "collectorOutlet": -0.69,
+  "collectorFloor": -0.74,
+  "rillStation": 5.979360227304918,
+  "rillInvert": -0.0389428,
+  "directFailureRise": 0.5477300800338967,
+  "maxPipeCrown": -0.33,
+  "requiredDeckCover": 0.3,
+  "sockets": [
+    [
+      "rill-head",
+      12.0,
+      0.0,
+      -0.032,
+      3.141592653589793
+    ],
+    [
+      "rill-outlet",
+      -6.0,
+      -20.0,
+      -0.066,
+      0.0
+    ],
+    [
+      "overflow-conduit-end",
+      6.943950379239346,
+      -2.8288087908905,
+      -0.5866728800338966,
+      0.0
+    ],
+    [
+      "overflow-collector-outlet",
+      6.747784272555008,
+      -2.3149811363327597,
+      -0.69,
+      3.5062890219703866
+    ],
+    [
+      "rill-collector-grate",
+      6.854783967110102,
+      -2.595250766091527,
+      -0.0239428,
+      0.0
+    ],
+    [
+      "water-level",
+      9.4,
+      -10.6,
+      0.431,
+      0.0
+    ],
+    [
+      "overflow-in",
+      8.88,
+      -8.825,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-drop",
+      8.88,
+      -8.36,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-pipe",
+      8.88,
+      -8.25,
+      -0.5,
+      3.141592653589793
+    ],
+    [
+      "water-out",
+      10.291661651076236,
+      -11.491661651076235,
+      1.023,
+      0.7853981633974483
+    ],
+    [
+      "water-out",
+      8.508338348923765,
+      -11.491661651076235,
+      1.023,
+      -0.7853981633974485
+    ]
+  ],
+  "counts": [
+    29444,
+    9186
+  ],
+  "streams": {
+    "near": {
+      "mode": "near",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 29444
+    },
+    "mid": {
+      "mode": "mid",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 9186
+    },
+    "collision": {
+      "mode": "collision",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": [
+            {
+              "i": 1,
+              "from_": [
+                8.92,
+                -7.89262,
+                -0.46525
+              ],
+              "to": [
+                6.98132,
+                -2.81454,
+                -0.54667
+              ],
+              "hit": 5.388679027557373
+            }
+          ]
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": [
+            {
+              "i": 0,
+              "from_": [
+                8.92,
+                -8.25,
+                -0.42
+              ],
+              "to": [
+                8.92,
+                -7.89262,
+                -0.42525
+              ],
+              "hit": 0.34657639265060425
+            },
+            {
+              "i": 1,
+              "from_": [
+                8.92,
+                -7.89262,
+                -0.42525
+              ],
+              "to": [
+                6.98132,
+                -2.81454,
+                -0.50667
+              ],
+              "hit": 0.047499172389507294
+            }
+          ]
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": [
+            {
+              "i": 1,
+              "from_": [
+                8.88,
+                -7.9,
+                -0.46525
+              ],
+              "to": [
+                6.94395,
+                -2.82881,
+                -0.54667
+              ],
+              "hit": 5.381369113922119
+            }
+          ]
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": [
+            {
+              "i": 0,
+              "from_": [
+                8.88,
+                -8.25,
+                -0.42
+              ],
+              "to": [
+                8.88,
+                -7.9,
+                -0.42525
+              ],
+              "hit": 0.3313053250312805
+            },
+            {
+              "i": 1,
+              "from_": [
+                8.88,
+                -7.9,
+                -0.42525
+              ],
+              "to": [
+                6.94395,
+                -2.82881,
+                -0.50667
+              ],
+              "hit": 0.047434739768505096
+            }
+          ]
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": [
+            {
+              "i": 1,
+              "from_": [
+                8.84,
+                -7.90738,
+                -0.46525
+              ],
+              "to": [
+                6.90658,
+                -2.84308,
+                -0.54667
+              ],
+              "hit": 5.374058723449707
+            }
+          ]
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": [
+            {
+              "i": 0,
+              "from_": [
+                8.84,
+                -8.25,
+                -0.42
+              ],
+              "to": [
+                8.84,
+                -7.90738,
+                -0.42525
+              ],
+              "hit": 0.3160341680049896
+            },
+            {
+              "i": 1,
+              "from_": [
+                8.84,
+                -7.90738,
+                -0.42525
+              ],
+              "to": [
+                6.90658,
+                -2.84308,
+                -0.50667
+              ],
+              "hit": 0.047370295971632004
+            }
+          ]
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "roofDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.029999999329447746,
+        0.029999999329447746,
+        0.029999999329447746
+      ],
+      "triangles": 864
+    }
+  },
+  "sources": {
+    "market_overflow.py": "e2203e86df388e291009c90f11c1846505ee0dcc333e204563c4ce77c50b5665",
+    "cistern_court.py": "91705ac1f1cde0d6b9298487d38d0dade6c146604a1317467aac7c64e9504651",
+    "market_cistern.py": "6996d4b985238021f0630f57e8bd287ee3197b500f97ad5177ab2fd23a9f1c98",
+    "probe_overflow.py": "40043f51e89e5e02e9931a0c6cd21dceaedda1dc1ac8702dbf60fa70477bb562"
+  },
+  "atlas": {
+    "city.json": "e7bfb5f12e4080d948fcc7e5b3725238995d02f025fe09021c65ec0325874cce",
+    "city0.bin": "1aa8fa4bf97eb1c6dc280732c4603e4274bfc8f8b6184856066e3dd06da41ca5",
+    "city1.bin": "c17a102096e858dfeec65ffacb62072270e92872402d746e9aee1cd0b4ec2aac"
+  }
+}

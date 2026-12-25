@@ -6,7 +6,11 @@
 
 [Daylight study prompt](concepts/day-market.txt) · Use muted mineral lime, faded wine and ink, tarnished metal with bright handles, flaking edges and repairs. Run stains down from actual ledges. Let rising damp, mud splash and salts break unevenly around local grade. Pack silt into low parts of streets, reveal the worn stone crown through tracks, trap petals and broken reed at the edges and leave drains and walking lines functional. Concentrate clutter around use. Keep carved ornament, precious inlay and planted terraces legible. Check each material in ordinary light with the same camera and exposure as the clean sample. Storm skies and rain remain optional weather. Authorised flag colours and symbols follow the game records.
 
-The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) take precedence over depicted distances and locations. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
+The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) supply working dimensions. Revise them wherever they conflict with the selected overview. Keep the old keep inside the city at left. The sole exception to the overall composition is the separate fort on a more distant western hill. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
+
+## Regional construction and interior identity
+
+See [cultural identity and acceptance](CULTURAL-IDENTITY.md) for the owner’s explicit requirement that Thorn’s buildings and rooms have a recognisable construction language distinct from Gideon, especially Dres rooms. The approved street composition and wet-climate finish remain authoritative. Distinct physical sections, openings, ceilings, floor materials and furnishings must survive grey and textured review, actual alternate uses and native export. Shared engineering and unchanged reference-city defaults remain mandatory.
 
 ## Primary composition
 

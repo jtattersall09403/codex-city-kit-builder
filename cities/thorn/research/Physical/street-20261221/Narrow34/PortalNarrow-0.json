@@ -1,0 +1,89 @@
+{
+  "triangles": 7562,
+  "placed": 4,
+  "culled": 0,
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "view": [
+    [
+      5.65,
+      -6.4,
+      1.59
+    ],
+    [
+      4.1000000000000005,
+      -0.1,
+      1.975
+    ],
+    34
+  ],
+  "width": 896,
+  "height": 672,
+  "level": 0,
+  "grey": false,
+  "covered": 306816,
+  "reverse": 0,
+  "materials": {
+    "patina": {
+      "pixels": 88641,
+      "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+      "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+    },
+    "drift": {
+      "pixels": 22510,
+      "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+      "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+    },
+    "cord": {
+      "pixels": 2588,
+      "colour": "711d7e8546edbfdb6e5d220ff8aa5686c2c166e0eb1ba1705af9bc3b293ee39a",
+      "normal": "d7ce104235de21eff04748f347bb7aeba69e7140d62c8dab5577a9a306aabb0b"
+    },
+    "endgrain": {
+      "pixels": 1110,
+      "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+      "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+    },
+    "straw": {
+      "pixels": 242,
+      "colour": "866024684b791dd42f57ed7a34b53d4689226281d2fb25e4ca86466302eb2655",
+      "normal": "47d65560f8150adfa8e7443a9e1880a6a426b1f5abae0fd9cfbbd9855e939a10"
+    },
+    "rush": {
+      "pixels": 10191,
+      "colour": "35480a0d2544516f7befb6b3a17f11fd336b2d1157bbf3bf1e76e3a1b2fb71dd",
+      "normal": "e63c6ba95d94dc19cbb63657ea26f32e7c65c3f7d3da3b65fa8ac9ea8d090e3b"
+    },
+    "ivory": {
+      "pixels": 84275,
+      "colour": "a6c57dd620692394c2a7e109dc0f2faf12ebf7e93b5141ffe9da8f5cf946dfda",
+      "normal": "c12e270859d46bb217ee16ebfab9ebce41adea2f56e37c002d1fb333c876ecf9"
+    },
+    "gilt": {
+      "pixels": 11037,
+      "colour": "85536fe000a9c06c702ed4d8dea94afe3944d2242052a5bfe7ccc29bf41efcfe",
+      "normal": "eb77e91663365bc553d791839c648f7c870c1599dbc27ba4c4579c5cf9fae278"
+    },
+    "glaze": {
+      "pixels": 32196,
+      "colour": "4ae3a16c208f03640989bb8daebcfa7938e19cffb5904a2a432ef5ef2d2ac386",
+      "normal": "5fce6eac236aa86ee2366c55330dfb2649eaa96a280bc89149e810ba8a33aa25"
+    },
+    "freestone": {
+      "pixels": 54026,
+      "colour": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+      "normal": "4d82b077faac1251d84cc7498193048a38f028083d268d7997bb6b65b31e3685"
+    }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 4,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "94edb71c7fcdcc7bfdb946b01f22d7e6b5f2907157d3210565e93fa0eb201be6",
+  "sunDirection": [
+    0.4333500266075134,
+    -0.5993138551712036,
+    0.6730755567550659
+  ],
+  "image": "07a094bf0e0f295e8c53e4c336156f6ca011b2ac7b88a1dce9d506a9dca20314"
+}

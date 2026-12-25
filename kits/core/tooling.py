@@ -72,15 +72,66 @@ def lattice(v,limit):
  return np.concatenate(out).reshape(-1,8).astype('f')
 
 from functools import lru_cache
+def _sampling_cache(root,src,cmd):
+ """Optional process-shared cache. Trust only the calling user and local toolchain."""
+ import ctypes,fcntl,hashlib,os,stat,subprocess,tempfile,shutil
+ from pathlib import Path
+ # Do not use a checkout, a public scratch directory or a symlink for native code.
+ if not root.is_absolute() or '..' in root.parts:raise ValueError('absolute cache path required')
+ uid=os.geteuid()
+ for parent in reversed(root.parents):
+  if parent.parent==parent:continue
+  s=parent.lstat()
+  if not stat.S_ISDIR(s.st_mode) or s.st_uid not in (0,uid) or s.st_mode&0o022:
+   raise ValueError('unsafe sampling cache ancestor')
+ root.mkdir(mode=0o700,exist_ok=True)
+ fd=os.open(root,os.O_DIRECTORY|os.O_NOFOLLOW|os.O_RDONLY)
+ try:
+  s=os.fstat(fd)
+  if s.st_uid!=uid or s.st_mode&0o077:raise ValueError('sampling cache needs private ownership and mode 0700')
+  compiler=shutil.which(cmd[0])
+  if compiler is None:raise FileNotFoundError(cmd[0])
+  compiler=Path(compiler).resolve()
+  driver=hashlib.sha256(compiler.read_bytes()).hexdigest()
+  version=subprocess.check_output([cmd[0],'-v'],stderr=subprocess.STDOUT)
+  # Snapshot the translation unit once, including system headers and defines.
+  source=hashlib.sha256(src.read_bytes()).hexdigest()
+  unit=subprocess.check_output([*cmd,'-E',src])
+  recipe=(*cmd,'-x','c++-cpp-output','-')
+  key=hashlib.sha256(repr((recipe,str(compiler),driver,version,source)).encode()+unit).hexdigest()
+  lib=root/(key+'.so')
+  receipt=root/(key+'.sha256')
+  fcntl.flock(fd,fcntl.LOCK_EX)
+  def valid(path):
+   try:s=path.lstat()
+   except FileNotFoundError:return False
+   return stat.S_ISREG(s.st_mode) and s.st_uid==uid and s.st_nlink==1 and not s.st_mode&0o022
+  if not (valid(lib) and valid(receipt) and
+          receipt.read_bytes()==hashlib.sha256(lib.read_bytes()).hexdigest().encode()):
+   with tempfile.TemporaryDirectory(dir=root) as td:
+    trial=Path(td)/'refine.so'
+    subprocess.run([*recipe,'-o',trial],input=unit,check=True)
+    stamp=Path(td)/'stamp'
+    stamp.write_text(hashlib.sha256(trial.read_bytes()).hexdigest())
+    trial.chmod(0o500)
+    stamp.chmod(0o400)
+    os.replace(trial,lib)
+    os.replace(stamp,receipt)
+  return ctypes.CDLL(str(lib))
+ finally:os.close(fd)
+
 @lru_cache(None)
 def library():
- import ctypes,hashlib,tempfile,subprocess,os
+ import ctypes,tempfile,subprocess,os
  from pathlib import Path
  src=Path(__file__).with_name('sampling.cpp')
- # Compile from local source into a private, process-owned temporary directory.
+ cmd=['g++','-shared','-fPIC','-std=c++17','-O3']
+ cache=os.getenv('KIT_SAMPLING_CACHE')
+ if cache and os.name=='posix':
+  return _sampling_cache(Path(cache),src,cmd)
  with tempfile.TemporaryDirectory() as td:
   lib=Path(td)/'refine.so'
-  subprocess.run(['g++','-shared','-fPIC','-std=c++17','-O3',str(src),'-o',str(lib)],check=True)
+  subprocess.run([*cmd,str(src),'-o',str(lib)],check=True)
   return ctypes.CDLL(str(lib))
 @lru_cache(None)
 def sampler():

@@ -1,0 +1,917 @@
+{
+ "DresLedgerShelf": {
+  "0": {
+   "burial": {
+    "shells": 186,
+    "shellFaces": 23534,
+    "candidates": 4517,
+    "separated": 3138,
+    "buried": 2280,
+    "faces": 24846,
+    "margin": 0.00025,
+    "perMaterial": {
+     "splash": 20,
+     "patina": 149,
+     "freestone": 147,
+     "bronze": 1014,
+     "glaze": 151,
+     "endgrain": 44,
+     "cedar": 441,
+     "oak": 302,
+     "iron": 12
+    }
+   },
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 81,
+     "oldLargestSignedGapMM": 1.7597422285983988,
+     "minEmbedMM": 4.258858052364617,
+     "maxEmbedMM": 10.345927022998442,
+     "worstPointXZ": [
+      0.0,
+      0.1561
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.2600990391447853,
+     "minEmbedMM": 7.347455853555173,
+     "maxEmbedMM": 10.539450355744606,
+     "worstPointXZ": [
+      0.21,
+      1.9313
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 148,
+     "oldLargestSignedGapMM": 1.861850436132323,
+     "minEmbedMM": 6.120605642296634,
+     "maxEmbedMM": 9.892017149998795,
+     "worstPointXZ": [
+      -0.26198,
+      0.28600000000000003
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.0033161182923522,
+     "minEmbedMM": 8.999626823284979,
+     "maxEmbedMM": 10.672697899862998,
+     "worstPointXZ": [
+      0.619,
+      0.326
+     ],
+     "frontDeltaMM": 2.003606280887027e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 9,
+     "oldLargestSignedGapMM": 1.1045914052256744,
+     "minEmbedMM": 6.869551235585525,
+     "maxEmbedMM": 10.208603825512919,
+     "worstPointXZ": [
+      -0.40210000000000007,
+      0.8045
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 5,
+     "oldLargestSignedGapMM": 0.05650763336687015,
+     "minEmbedMM": 7.918377304486496,
+     "maxEmbedMM": 8.981282346870428,
+     "worstPointXZ": [
+      0.619,
+      0.8099999999999999
+     ],
+     "frontDeltaMM": 6.292658477624613e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 154,
+     "oldLargestSignedGapMM": 3.708487537662286,
+     "minEmbedMM": 4.239792398122333,
+     "maxEmbedMM": 9.915706678764124,
+     "worstPointXZ": [
+      -0.1253,
+      1.3534999999999997
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.300615594363591,
+     "minEmbedMM": 9.196084300313295,
+     "maxEmbedMM": 10.419995848957086,
+     "worstPointXZ": [
+      -0.619,
+      1.35
+     ],
+     "frontDeltaMM": 7.963545184397347e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  },
+  "1": {
+   "burial": {},
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -2.052159392044145,
+     "minEmbedMM": 8.040124309949881,
+     "maxEmbedMM": 9.54576615768296,
+     "worstPointXZ": [
+      -0.0266,
+      0.15309999999999999
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.327023005396416,
+     "minEmbedMM": 7.338086883574846,
+     "maxEmbedMM": 9.976610456470192,
+     "worstPointXZ": [
+      -0.6392500000000001,
+      1.9175
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.7241615364143306,
+     "minEmbedMM": 8.720152018593359,
+     "maxEmbedMM": 9.877173131616262,
+     "worstPointXZ": [
+      -0.2085,
+      0.28735000000000005
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.4671065783763704,
+     "minEmbedMM": 9.431949403287732,
+     "maxEmbedMM": 10.970993467031287,
+     "worstPointXZ": [
+      0.619,
+      0.29000000000000004
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 120,
+     "oldLargestSignedGapMM": 1.1738721545359043,
+     "minEmbedMM": 6.754307730914011,
+     "maxEmbedMM": 8.649094820754211,
+     "worstPointXZ": [
+      0.2439,
+      0.8045
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 14,
+     "oldLargestSignedGapMM": 1.028087387863641,
+     "minEmbedMM": 6.981842593723586,
+     "maxEmbedMM": 9.451979996792176,
+     "worstPointXZ": [
+      -0.619,
+      0.8099999999999999
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.9945849223009229,
+     "minEmbedMM": 8.951246003083751,
+     "maxEmbedMM": 10.751935043101984,
+     "worstPointXZ": [
+      -0.0907,
+      1.3664999999999998
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -2.000303387451219,
+     "minEmbedMM": 9.906439751738356,
+     "maxEmbedMM": 10.584391283683242,
+     "worstPointXZ": [
+      -0.619,
+      1.386
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  }
+ },
+ "DresLedgerShelfNarrow": {
+  "0": {
+   "burial": {
+    "shells": 174,
+    "shellFaces": 20128,
+    "candidates": 3926,
+    "separated": 2856,
+    "buried": 2054,
+    "faces": 21424,
+    "margin": 0.00025,
+    "perMaterial": {
+     "splash": 20,
+     "patina": 152,
+     "freestone": 143,
+     "bronze": 987,
+     "glaze": 145,
+     "endgrain": 42,
+     "cedar": 352,
+     "oak": 186,
+     "iron": 27
+    }
+   },
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.9830981270078365,
+     "minEmbedMM": 7.014529346131643,
+     "maxEmbedMM": 8.855903250988007,
+     "worstPointXZ": [
+      0.0907,
+      0.1561
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.40334157807481175,
+     "minEmbedMM": 6.38719370362173,
+     "maxEmbedMM": 10.507052274112583,
+     "worstPointXZ": [
+      0.1847,
+      1.9324999999999999
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 135,
+     "oldLargestSignedGapMM": 3.6030211199394033,
+     "minEmbedMM": 4.450548181505587,
+     "maxEmbedMM": 8.67787059479594,
+     "worstPointXZ": [
+      -0.23622,
+      0.28750000000000003
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.0413001327102267,
+     "minEmbedMM": 9.041271060394124,
+     "maxEmbedMM": 10.350729347515102,
+     "worstPointXZ": [
+      -0.47900000000000004,
+      0.29000000000000004
+     ],
+     "frontDeltaMM": 2.8318410394412297e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 90,
+     "oldLargestSignedGapMM": 2.70731008597766,
+     "minEmbedMM": 5.242643829358684,
+     "maxEmbedMM": 10.21227811815853,
+     "worstPointXZ": [
+      -0.1847,
+      0.815
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 2,
+     "oldLargestSignedGapMM": 0.04523310048215601,
+     "minEmbedMM": 7.9493743468452,
+     "maxEmbedMM": 10.721110496426627,
+     "worstPointXZ": [
+      0.47900000000000004,
+      0.84
+     ],
+     "frontDeltaMM": 4.53357512641972e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 129,
+     "oldLargestSignedGapMM": 2.1665026999368453,
+     "minEmbedMM": 5.9363114881932635,
+     "maxEmbedMM": 9.468947442600072,
+     "worstPointXZ": [
+      -0.069,
+      1.3634999999999997
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 10,
+     "oldLargestSignedGapMM": 0.8492912372820294,
+     "minEmbedMM": 7.199124424802611,
+     "maxEmbedMM": 8.43505545228404,
+     "worstPointXZ": [
+      -0.48200000000000004,
+      1.383
+     ],
+     "frontDeltaMM": 4.434662609353879e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  },
+  "1": {
+   "burial": {},
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.6171628262288398,
+     "minEmbedMM": 6.655688122934544,
+     "maxEmbedMM": 8.988228978666108,
+     "worstPointXZ": [
+      -0.42675,
+      0.1075
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -2.2958245365040653,
+     "minEmbedMM": 8.322472079367065,
+     "maxEmbedMM": 9.555242250901374,
+     "worstPointXZ": [
+      -0.5202500000000001,
+      1.9144999999999999
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.0642477956076812,
+     "minEmbedMM": 9.026298219171391,
+     "maxEmbedMM": 9.979683089207047,
+     "worstPointXZ": [
+      0.2085,
+      0.28735000000000005
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.1448032118625828,
+     "minEmbedMM": 9.167669559468127,
+     "maxEmbedMM": 9.939693242828257,
+     "worstPointXZ": [
+      -0.48200000000000004,
+      0.29300000000000004
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 69,
+     "oldLargestSignedGapMM": 0.8414351388150443,
+     "minEmbedMM": 7.133026272141491,
+     "maxEmbedMM": 10.013712728231761,
+     "worstPointXZ": [
+      0.30690000000000006,
+      0.8074999999999999
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 10,
+     "oldLargestSignedGapMM": 1.7806401189647825,
+     "minEmbedMM": 6.205301294325088,
+     "maxEmbedMM": 10.222013974193894,
+     "worstPointXZ": [
+      0.47900000000000004,
+      0.846
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 165,
+     "oldLargestSignedGapMM": 1.6488044595776852,
+     "minEmbedMM": 6.392676772735029,
+     "maxEmbedMM": 7.559195368457089,
+     "worstPointXZ": [
+      -0.30690000000000006,
+      1.3475
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 20,
+     "oldLargestSignedGapMM": 1.6269966936008629,
+     "minEmbedMM": 6.412552044847169,
+     "maxEmbedMM": 7.786412088006955,
+     "worstPointXZ": [
+      -0.47900000000000004,
+      1.386
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  }
+ },
+ "DresLedgerShelfCompact": {
+  "0": {
+   "burial": {
+    "shells": 168,
+    "shellFaces": 17186,
+    "candidates": 3675,
+    "separated": 2595,
+    "buried": 1942,
+    "faces": 18466,
+    "margin": 0.00025,
+    "perMaterial": {
+     "splash": 20,
+     "patina": 142,
+     "freestone": 142,
+     "bronze": 1025,
+     "glaze": 134,
+     "endgrain": 37,
+     "cedar": 268,
+     "oak": 138,
+     "iron": 36
+    }
+   },
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -3.154842746394521,
+     "minEmbedMM": 9.14766981082596,
+     "maxEmbedMM": 11.447082879366576,
+     "worstPointXZ": [
+      0.32475000000000004,
+      0.1075
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.4710429582885922,
+     "minEmbedMM": 6.482557795269184,
+     "maxEmbedMM": 37.25108429924121,
+     "worstPointXZ": [
+      0.0473,
+      1.9555
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 117,
+     "oldLargestSignedGapMM": 2.6895699408575613,
+     "minEmbedMM": 5.479531555827366,
+     "maxEmbedMM": 11.229903860984242,
+     "worstPointXZ": [
+      0.22530000000000003,
+      0.28450000000000003
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 20,
+     "oldLargestSignedGapMM": 2.841149986678726,
+     "minEmbedMM": 5.154219870304982,
+     "maxEmbedMM": 7.312091778601287,
+     "worstPointXZ": [
+      -0.35900000000000004,
+      0.326
+     ],
+     "frontDeltaMM": 4.878131260044327e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 92,
+     "oldLargestSignedGapMM": 3.2298564327396253,
+     "minEmbedMM": 4.738037498934728,
+     "maxEmbedMM": 9.176211976972798,
+     "worstPointXZ": [
+      0.22530000000000003,
+      0.8045
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 5,
+     "oldLargestSignedGapMM": 0.315082638455616,
+     "minEmbedMM": 7.781035186414237,
+     "maxEmbedMM": 9.866227603590072,
+     "worstPointXZ": [
+      0.35900000000000004,
+      0.8099999999999999
+     ],
+     "frontDeltaMM": 4.329826802651482e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 127,
+     "oldLargestSignedGapMM": 2.487345118621087,
+     "minEmbedMM": 5.521397933150624,
+     "maxEmbedMM": 9.226630397364739,
+     "worstPointXZ": [
+      0.22530000000000003,
+      1.3475
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 165,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.6613115171850148,
+     "minEmbedMM": 8.599813308189763,
+     "maxEmbedMM": 9.809678808876038,
+     "worstPointXZ": [
+      0.35900000000000004,
+      1.386
+     ],
+     "frontDeltaMM": 7.350734909650214e-06,
+     "packed": {
+      "backsCulled": 20,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  },
+  "1": {
+   "burial": {},
+   "sameHullsSocketsAndNonBronzeXYZ": true,
+   "contacts": {
+    "base": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.5866610787893523,
+     "minEmbedMM": 6.579488143220791,
+     "maxEmbedMM": 7.84625558858576,
+     "worstPointXZ": [
+      0.32475000000000004,
+      0.1075
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "crown": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -2.6148545463323956,
+     "minEmbedMM": 8.615108911196184,
+     "maxEmbedMM": 35.61367769448004,
+     "worstPointXZ": [
+      0.39865,
+      1.9175
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.34": {
+     "rays": 165,
+     "oldGapCount": 165,
+     "oldLargestSignedGapMM": 2.892318897993962,
+     "minEmbedMM": 5.189434072465526,
+     "maxEmbedMM": 7.078133198077763,
+     "worstPointXZ": [
+      0.02659999999999999,
+      0.30650000000000005
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.34": {
+     "rays": 20,
+     "oldGapCount": 20,
+     "oldLargestSignedGapMM": 3.4429143190708444,
+     "minEmbedMM": 4.577723052588661,
+     "maxEmbedMM": 6.071110790797141,
+     "worstPointXZ": [
+      -0.35900000000000004,
+      0.326
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "0.86": {
+     "rays": 165,
+     "oldGapCount": 165,
+     "oldLargestSignedGapMM": 0.9621377772103257,
+     "minEmbedMM": 7.097732515863598,
+     "maxEmbedMM": 8.024728368170003,
+     "worstPointXZ": [
+      0.1165,
+      0.8135
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 0.86": {
+     "rays": 20,
+     "oldGapCount": 10,
+     "oldLargestSignedGapMM": 0.6184809955661896,
+     "minEmbedMM": 7.465765199054481,
+     "maxEmbedMM": 8.773536917345975,
+     "worstPointXZ": [
+      0.36200000000000004,
+      0.813
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "1.4": {
+     "rays": 165,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -1.6546946042997057,
+     "minEmbedMM": 9.627261531747894,
+     "maxEmbedMM": 10.709859373101121,
+     "worstPointXZ": [
+      0.0473,
+      1.3664999999999998
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    },
+    "pins 1.4": {
+     "rays": 20,
+     "oldGapCount": 0,
+     "oldLargestSignedGapMM": -0.6785043291707427,
+     "minEmbedMM": 8.609768612919789,
+     "maxEmbedMM": 10.100075587943708,
+     "worstPointXZ": [
+      0.35900000000000004,
+      1.386
+     ],
+     "frontDeltaMM": 0.0,
+     "packed": {
+      "backsCulled": 0,
+      "frontAbsentOrMoved": 0,
+      "receiverAbsentOrMoved": 0
+     }
+    }
+   }
+  }
+ }
+}

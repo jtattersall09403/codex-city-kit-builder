@@ -1,0 +1,44 @@
+{
+ "Ulvarys-ShelfJoints-1-grey.jpg": {
+  "triangles": 39674,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "2de38d75051f8a1ee6ed2dc78753450e38718b5d03395c35ae19cf7484021bcc",
+   "city1.bin": "ea7a5b0d8c271725fbdfdf077590671ef77285fa5eea95180fe0db2901f174a6"
+  },
+  "mesh": "ea7a5b0d8c271725fbdfdf077590671ef77285fa5eea95180fe0db2901f174a6",
+  "view": [
+   [
+    6.199522972106934,
+    1.0387433338165282,
+    1.211002168059349
+   ],
+   [
+    7.239522972106934,
+    1.7087433338165283,
+    0.8910021680593491
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 1,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+  "roomRevision": "ef9bb0da616a1f952af0d7e0789ffb8cb9b04ece8705f57e547f98f029386d8f"
+ }
+}

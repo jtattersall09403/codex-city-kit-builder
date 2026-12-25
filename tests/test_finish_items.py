@@ -95,6 +95,14 @@ class Finish(unittest.TestCase):
             self.stage()
         self.assertFalse((self.out/"review.json").exists())
 
+    def test_exact_support_passed_to_solver(self):
+        obj = self.space["things"][0]
+        obj.pop("fills")
+        obj.update(on="room", near="centre", height=0.607, support_z_m=0.607)
+        self.stage()  # synthetic hit at support + .003
+        request = json.loads((self.out/self.room/"layout.json").read_text())
+        self.assertEqual(request["things"][0]["support_z_m"], 0.607)
+
     def test_wrong_shelf(self):
         obj = self.space["things"][0]
         obj.pop("fills")

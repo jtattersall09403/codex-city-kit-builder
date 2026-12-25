@@ -78,6 +78,19 @@ class Cliffs(unittest.TestCase):
         self.assertGreaterEqual(float(v.min()), ROWS['rubble'][0]); self.assertLessEqual(float(v.max()), ROWS['rubble'][1])
         a = m.merged()['cover'][0]; self.assertAlmostEqual(float(np.linalg.norm(np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]), axis=1).sum() / 2), 9., 3)
 
+    def test_a_root_takes_one_tone_or_a_colour_a_point(self):
+        from lite.mesh import Mesh
+        X = [(0, 0, 0), (0, 0, 1.), (0, .1, 2.)]; many = np.array([(1., .5, .2), (.8, .5, .2), (.2, .5, .9)])
+        for col, want in ((.7, (.7, .7, .7)), ((.2, .6, .9), None), (many, many)):
+            m = Mesh(); cliff.tube(m, X, .1, col=col); c = m.merged()['cover'][2]; self.assertEqual(c.shape[-1], 3)
+            if want is not None: self.assertEqual({tuple(k) for k in np.round(np.asarray(c, float).reshape(-1, 3), 2)}, {tuple(k) for k in np.round(np.atleast_2d(want), 2)})
+
+    def test_a_slim_tip_does_not_squeeze_its_sheet(self):
+        m = cliff.stand(self.C, 9, (6, 5), 22., taper=.7, crown=.2, h=.2, tris=2500); P, UV = m.merged()['stone'][:2]; mid = P.mean(1)
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); area = np.linalg.norm(n, axis=1); tip = (mid[:, 2] > 17) & (area > .02); e, f = UV[:, 1] - UV[:, 0], UV[:, 2] - UV[:, 0]
+        wide = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]) * cliff.TILE[0] * cliff.TILE[1] / area      # sheet laid on a square metre of rock
+        self.assertGreater(tip.sum(), 20); self.assertLess(float(np.average(wide[tip], weights=area[tip])), 1.6)
+
 
 if __name__ == '__main__':
     unittest.main()

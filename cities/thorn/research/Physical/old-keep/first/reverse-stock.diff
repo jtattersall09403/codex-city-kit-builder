@@ -1,0 +1,44 @@
+--- final/new-name-stock
++++ first/old-name-stock
+@@ -30,34 +30,11 @@
+         for m,v in saved.items():
+             if v is marker:delattr(f,m)
+             else:setattr(f,m,v)
+-    # Full-width keyed shoulder stones cover the old smooth pier face.
+-    # Half-piers terminate exactly at their bay edge and bond across a
+-    # consecutive run. No stone invades the adjacent shutter edge.
++    # Key alternating dressed shoulder courses into the primary wall, stopping
++    # short of the fixed shutter sweep and lower splash band. Original
++    # continuous piers remain the core. These small face stones are seated.
+     for side in (-1,1):
+-        for i,z in enumerate((.61, .98, 1.35, 1.72, 2.09, 2.46, 2.83,3.115)):
+-            inner=1.304 if (i+int(side>0))%2==0 else 1.382
+-            width=1.598-inner
+-            h=.343 if i<7 else .205
+-            f.box('freestone',side*(inner+1.598)*.5,.018,z,width,.234,h,.009,exposed=True)
+-    # Local secondary brick repair at the entry's older masonry. The
+-    # repair is below the shutter and outside the load threshold.
+-    if door:
+-        f.box('brick',-1.094,-.001,.685,.293,.044,.34,.003)
+-
+-
+-def assemble(lib,put,w,d,levels):
+-    """Opt-in historic watch fabric with independent key names per bay type.
+-
+-    The complete standard house recipe provides the roof, doors, closed
+-    returns and sockets. Only the two Imperial bay keys are substituted.
+-    Existing stock names and other callers remain untouched.
+-    """
+-    from functools import partial
+-    catalogue={}
+-    rename={'TmImperialEntry':'OldKeepEntry','TmImperialLight':'OldKeepLight'}
+-    def add(k,*pose):
+-        out=rename.get(k,k)
+-        if k in rename:lib.setdefault(out,partial(bay,door=k.endswith('Entry')))
+-        else:lib.setdefault(out,catalogue[k])
+-        put(out,*pose)
+-    house.assemble(catalogue,add,'imperial',w,d,levels)
++        for i,z in enumerate((.61, .98, 1.35, 1.72, 2.09, 2.46, 2.83)):
++            reach=.126 if (i+int(side>0))%2==0 else .061
++            x=side*(1.378-reach/2)
++            f.box('freestone',x,.025,z,reach+.023,.187,.343,.009,exposed=True)

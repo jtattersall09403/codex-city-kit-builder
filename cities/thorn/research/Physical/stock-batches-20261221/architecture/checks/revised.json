@@ -1,0 +1,144 @@
+{
+ "atlases": {
+  "Standard": {
+   "city.json": "dbea151e96b80c72d031a4839261daec79f489d0e6968ddad84dcc98fe8c244a",
+   "city0.bin": "d8afea8614f3ffcfbcf60c84c566faceccfd86ce5b5fde3bc48599c2d270a339",
+   "city1.bin": "94402c74ca120141d30fa889aa02066acae6f1272ffaf50aed0831552e6ed98d",
+   "placement": [
+    "PortalStandard",
+    4.9,
+    0,
+    0,
+    0,
+    "Portal",
+    1,
+    1,
+    1
+   ],
+   "near": {
+    "shapes": 5,
+    "minAreaM2": 0.00016945698007475585,
+    "minUVArea": 0.00015049938519950956,
+    "heightM": 4.0
+   },
+   "mid": {
+    "shapes": 5,
+    "minAreaM2": 0.0005281759076751769,
+    "minUVArea": 0.00015049938519950956,
+    "heightM": 4.0
+   }
+  },
+  "Narrow34": {
+   "city.json": "70fbfe6a8a098d3014e6b734562772abcdf542b50c3b79c6d76dbe290dd2926a",
+   "city0.bin": "651cc73e879868e4951a86ba4058566e718e3ff4c94040b9995dcffdc4819142",
+   "city1.bin": "84af822180bac26ba5298307e4f5c72953a6590746c79310775ba0e92e75203d",
+   "placement": [
+    "PortalNarrow",
+    4.1000000000000005,
+    0,
+    0,
+    0,
+    "Portal",
+    1,
+    1,
+    1
+   ],
+   "near": {
+    "shapes": 5,
+    "minAreaM2": 0.00016866372607182711,
+    "minUVArea": 0.00015049938519950956,
+    "heightM": 4.0
+   },
+   "mid": {
+    "shapes": 5,
+    "minAreaM2": 0.0005600577569566667,
+    "minUVArea": 0.00015049938519950956,
+    "heightM": 4.0
+   }
+  }
+ },
+ "measurements": [
+  {
+   "near": {
+    "triangles": 2656,
+    "widthM": [
+     1.6000380516052246,
+     1.6030375957489014
+    ],
+    "minOverheadM": 2.434216022491455,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5773295164108276,
+     0.581436812877655
+    ]
+   },
+   "mid": {
+    "triangles": 1464,
+    "widthM": [
+     1.6000380516052246,
+     1.6030375957489014
+    ],
+    "minOverheadM": 2.4296915531158447,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5775770545005798,
+     0.58134526014328
+    ]
+   },
+   "collision": {
+    "triangles": 240,
+    "widthM": [
+     1.600000023841858,
+     1.600000023841858
+    ],
+    "minOverheadM": 2.505000114440918,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5799999237060547,
+     0.5800000429153442
+    ]
+   }
+  },
+  {
+   "near": {
+    "triangles": 2656,
+    "widthM": [
+     1.6001160144805908,
+     1.6024181842803955
+    ],
+    "minOverheadM": 2.436420440673828,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5768430233001709,
+     0.5812520980834961
+    ]
+   },
+   "mid": {
+    "triangles": 1464,
+    "widthM": [
+     1.6001160144805908,
+     1.6024181842803955
+    ],
+    "minOverheadM": 2.431041717529297,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5768503546714783,
+     0.5814290046691895
+    ]
+   },
+   "collision": {
+    "triangles": 240,
+    "widthM": [
+     1.600000023841858,
+     1.600000023841858
+    ],
+    "minOverheadM": 2.505000114440918,
+    "maxBearingErrorM": 7.450580596923828e-09,
+    "copingM": [
+     0.5799999237060547,
+     0.5800000429153442
+    ]
+   }
+  }
+ ]
+}

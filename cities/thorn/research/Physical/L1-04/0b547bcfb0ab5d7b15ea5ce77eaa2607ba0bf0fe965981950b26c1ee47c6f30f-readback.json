@@ -1,0 +1,3686 @@
+{
+  "profile": "game",
+  "soil": "fort",
+  "sourceSha256": "697625be32ca6ec70597924f961f79f9cd2dd580cb12c10162db52f12d3a35b8",
+  "writerSha256": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+  "atlasHashes": {
+    "city.json": "670d9c71c0f49752e829157af600d3a00f73552eb4d00b474ed257a0d0f9babc",
+    "city1.bin": "a7921bbc01d3cd13fd91f2320015fd66e1d7f8f1d8fda627389409bc7d960908",
+    "city0.bin": "cf1bdf1202d61301391b19fa9c517feaf91b15094cdbbb5494968c63b70a1ac1"
+  },
+  "keys": {
+    "MothWatch": {
+      "0": {
+        "file": "ARGGidMothWatch_soil_fort.nif",
+        "sha256": "9b5b70dc52b56f11b8fcbc51ad46600ec6eb4e7bb8619b5ab0d0493ae0ffd65f",
+        "shapes": 11,
+        "vertices": 26983,
+        "renderTriangles": 19482,
+        "collisionTriangles": 528,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 991025,
+        "minHalfUVArea": 1.5869736671447754e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921568393707275,
+        "tangentDotNormalMax": 0.007950788158400696,
+        "uvRepeatError": 0.0018880367279052734,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "collision": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "readSourceTris": 19482
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "shadow",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 4.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.12999999523162842,
+            "textures": [
+              "textures\\Argonia\\Gideon\\shadow.dds",
+              "textures\\Argonia\\Gideon\\shadow_n.dds"
+            ]
+          },
+          {
+            "material": "ivory",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ivory.dds",
+              "textures\\Argonia\\Gideon\\ivory_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "cedar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.36000001430511475,
+            "textures": [
+              "textures\\Argonia\\Gideon\\cedar.dds",
+              "textures\\Argonia\\Gideon\\cedar_n.dds"
+            ]
+          },
+          {
+            "material": "smoked",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 11.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.29100000858306885,
+            "textures": [
+              "textures\\Argonia\\Gideon\\smoked.dds",
+              "textures\\Argonia\\Gideon\\smoked_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothWatch_soil_fort_lod_0.nif",
+        "sha256": "e00cf7355625ce5ca75a21ee009676acf45b152ce5ffbc85149d1124e2fec928",
+        "shapes": 11,
+        "vertices": 5358,
+        "renderTriangles": 2316,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 189598,
+        "minHalfUVArea": 0.002116958610713482,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921423940097535,
+        "tangentDotNormalMax": 0.005336409073433246,
+        "uvRepeatError": 0.0009756088256835938,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "readSourceTris": 2316
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "shadow",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 4.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.12999999523162842,
+            "textures": [
+              "textures\\Argonia\\Gideon\\shadow.dds",
+              "textures\\Argonia\\Gideon\\shadow_n.dds"
+            ]
+          },
+          {
+            "material": "ivory",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ivory.dds",
+              "textures\\Argonia\\Gideon\\ivory_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "cedar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.36000001430511475,
+            "textures": [
+              "textures\\Argonia\\Gideon\\cedar.dds",
+              "textures\\Argonia\\Gideon\\cedar_n.dds"
+            ]
+          },
+          {
+            "material": "smoked",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 11.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.29100000858306885,
+            "textures": [
+              "textures\\Argonia\\Gideon\\smoked.dds",
+              "textures\\Argonia\\Gideon\\smoked_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothWater": {
+      "0": {
+        "file": "ARGGidMothWater_soil_fort.nif",
+        "sha256": "3e8a5bb435ec2eaef44cc49a60c094a8b79e6d3dbaeb870df82ee49519216902",
+        "shapes": 6,
+        "vertices": 14429,
+        "renderTriangles": 10418,
+        "collisionTriangles": 468,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 532423,
+        "minHalfUVArea": 1.5757977962493896e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921322419731865,
+        "tangentDotNormalMax": 0.007181853133410299,
+        "uvRepeatError": 0.0007679462432861328,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "collision": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "readSourceTris": 10418
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "ivory",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ivory.dds",
+              "textures\\Argonia\\Gideon\\ivory_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothWater_soil_fort_lod_0.nif",
+        "sha256": "dc4fa09c3b3f935cf14bda8b3115c371c4ef5c566b142631b04bf8045bc00526",
+        "shapes": 6,
+        "vertices": 3100,
+        "renderTriangles": 1356,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 109772,
+        "minHalfUVArea": 0.007105469703674316,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921393760069947,
+        "tangentDotNormalMax": 0.005397923875432531,
+        "uvRepeatError": 0.0009737014770507812,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "apertureRays": 1247,
+            "blocked": 0
+          },
+          "readSourceTris": 1356
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "ivory",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ivory.dds",
+              "textures\\Argonia\\Gideon\\ivory_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothBay": {
+      "0": {
+        "file": "ARGGidMothBay_soil_fort.nif",
+        "sha256": "e6b36085d1e4028ba9fd5e7c602ce977a3286776c664d1e96bbc66a9fdac02e4",
+        "shapes": 5,
+        "vertices": 4061,
+        "renderTriangles": 3981,
+        "collisionTriangles": 72,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 157177,
+        "minHalfUVArea": 1.609325408935547e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921503471393195,
+        "tangentDotNormalMax": 0.007181853133410188,
+        "uvRepeatError": 0.000690460205078125,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "readSourceTris": 3981
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothBay_soil_fort_lod_0.nif",
+        "sha256": "c6027cc54981ba1cdb7178936df25d0df16244d4583b0ec359b46a53265f93f1",
+        "shapes": 5,
+        "vertices": 722,
+        "renderTriangles": 312,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 27052,
+        "minHalfUVArea": 0.011142678558826447,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.0039171808175559875,
+        "tangentDotNormalMax": 0.00023068050749711598,
+        "uvRepeatError": 0.0008749961853027344,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "readSourceTris": 312
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothReturn": {
+      "0": {
+        "file": "ARGGidMothReturn_soil_fort.nif",
+        "sha256": "c4630577c5470c82eecc21cca2cd75a1d66deb30f5bd12b18fd810eed2ee0b32",
+        "shapes": 5,
+        "vertices": 3817,
+        "renderTriangles": 3657,
+        "collisionTriangles": 72,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 147425,
+        "minHalfUVArea": 1.71661376953125e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003919909859749993,
+        "tangentDotNormalMax": 0.007304882737408647,
+        "uvRepeatError": 0.000690460205078125,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "readSourceTris": 3657
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothReturn_soil_fort_lod_0.nif",
+        "sha256": "c888f59faaa0ed55c977aefd45dfac3fcc66160b8bb3d68e20935ac0d55de82d",
+        "shapes": 5,
+        "vertices": 676,
+        "renderTriangles": 312,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 25580,
+        "minHalfUVArea": 0.011146828532218933,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003919045039769031,
+        "tangentDotNormalMax": 0.000322952710495962,
+        "uvRepeatError": 0.0008749961853027344,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "readSourceTris": 312
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothTower": {
+      "0": {
+        "file": "ARGGidMothTower_soil_fort.nif",
+        "sha256": "06d5233eeae681ca44206fdbeab9f17f6a2e3848fc69b53662a007d322cfe8a5",
+        "shapes": 5,
+        "vertices": 16638,
+        "renderTriangles": 13184,
+        "collisionTriangles": 348,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 617987,
+        "minHalfUVArea": 7.152557373046875e-06,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921542506591935,
+        "tangentDotNormalMax": 0.007858515955401713,
+        "uvRepeatError": 0.0007157325744628906,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "0": [
+              0.95804,
+              0.95971
+            ],
+            "1.5708": [
+              0.95798,
+              0.96046
+            ],
+            "3.1416": [
+              0.95647,
+              0.96036
+            ],
+            "-1.5708": [
+              0.9558,
+              0.95702
+            ]
+          },
+          "collision": {
+            "0": [
+              0.97,
+              0.97
+            ],
+            "1.5708": [
+              0.97,
+              0.97
+            ],
+            "3.1416": [
+              0.97,
+              0.97
+            ],
+            "-1.5708": [
+              0.97,
+              0.97
+            ]
+          },
+          "readSourceTris": 13184
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothTower_soil_fort_lod_0.nif",
+        "sha256": "cda2d081fe79af126d41d1e1d650ede34e06f72644eb8ef2b339e3f28705e1bf",
+        "shapes": 5,
+        "vertices": 3938,
+        "renderTriangles": 1848,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 139180,
+        "minHalfUVArea": 0.0009655170142650604,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003920396556164718,
+        "tangentDotNormalMax": 0.00041522491349480634,
+        "uvRepeatError": 0.0009206533432006836,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "0": [
+              0.95813,
+              0.95985
+            ],
+            "1.5708": [
+              0.95805,
+              0.96023
+            ],
+            "3.1416": [
+              0.95657,
+              0.96038
+            ],
+            "-1.5708": [
+              0.95602,
+              0.95701
+            ]
+          },
+          "readSourceTris": 1848
+        },
+        "shader": [
+          {
+            "material": "ashlar",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.33000001311302185,
+            "textures": [
+              "textures\\Argonia\\Gideon\\ashlar.dds",
+              "textures\\Argonia\\Gideon\\ashlar_n.dds"
+            ]
+          },
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "patina",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 12.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.4300000071525574,
+            "textures": [
+              "textures\\Argonia\\Gideon\\patina.dds",
+              "textures\\Argonia\\Gideon\\patina_n.dds"
+            ]
+          },
+          {
+            "material": "worn",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 18.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.48399999737739563,
+            "textures": [
+              "textures\\Argonia\\Gideon\\worn.dds",
+              "textures\\Argonia\\Gideon\\worn_n.dds"
+            ]
+          },
+          {
+            "material": "freestone",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 10.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3499999940395355,
+            "textures": [
+              "textures\\Argonia\\Gideon\\freestone.dds",
+              "textures\\Argonia\\Gideon\\freestone_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothBar": {
+      "0": {
+        "file": "ARGGidMothBar_soil_fort.nif",
+        "sha256": "ed24bcd9c2e635a84336ef90ebb56660ac5d4fc8471cf3166f4ea00974dceaa5",
+        "shapes": 6,
+        "vertices": 2332,
+        "renderTriangles": 1274,
+        "collisionTriangles": 84,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 86094,
+        "minHalfUVArea": 2.7567148208618164e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921423706353844,
+        "tangentDotNormalMax": 0.007028066128412121,
+        "uvRepeatError": 0.0009758472442626953,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "barrierHeightRays": 145,
+            "blocked": 0
+          },
+          "collision": {
+            "barrierHeightRays": 145,
+            "blocked": 0
+          },
+          "readSourceTris": 1274
+        },
+        "shader": [
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "iron",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 31.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.7300000190734863,
+            "textures": [
+              "textures\\Argonia\\Gideon\\iron.dds",
+              "textures\\Argonia\\Gideon\\iron_n.dds"
+            ]
+          },
+          {
+            "material": "madder",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 7.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.28999999165534973,
+            "textures": [
+              "textures\\Argonia\\Gideon\\madder.dds",
+              "textures\\Argonia\\Gideon\\madder_n.dds"
+            ]
+          },
+          {
+            "material": "bronze",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 52.0,
+            "specularColor": [
+              1.0,
+              0.7139999866485596,
+              0.39399999380111694
+            ],
+            "specularStrength": 0.8999999761581421,
+            "textures": [
+              "textures\\Argonia\\Gideon\\bronze.dds",
+              "textures\\Argonia\\Gideon\\bronze_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothBar_soil_fort_lod_0.nif",
+        "sha256": "62608f7fbf2d899fe92a728aff9086b17ded5a3aa74cc67aa51b186aef0bbabc",
+        "shapes": 6,
+        "vertices": 712,
+        "renderTriangles": 360,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 27371,
+        "minHalfUVArea": 0.005193248391151428,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003919067205973903,
+        "tangentDotNormalMax": 0.003952326028450582,
+        "uvRepeatError": 0.0012807846069335938,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "barrierHeightRays": 145,
+            "blocked": 0
+          },
+          "readSourceTris": 360
+        },
+        "shader": [
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "iron",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 31.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.7300000190734863,
+            "textures": [
+              "textures\\Argonia\\Gideon\\iron.dds",
+              "textures\\Argonia\\Gideon\\iron_n.dds"
+            ]
+          },
+          {
+            "material": "madder",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 7.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.28999999165534973,
+            "textures": [
+              "textures\\Argonia\\Gideon\\madder.dds",
+              "textures\\Argonia\\Gideon\\madder_n.dds"
+            ]
+          },
+          {
+            "material": "bronze",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 52.0,
+            "specularColor": [
+              1.0,
+              0.7139999866485596,
+              0.39399999380111694
+            ],
+            "specularStrength": 0.8999999761581421,
+            "textures": [
+              "textures\\Argonia\\Gideon\\bronze.dds",
+              "textures\\Argonia\\Gideon\\bronze_n.dds"
+            ]
+          }
+        ]
+      }
+    },
+    "MothBarClosedProof": {
+      "0": {
+        "file": "ARGGidMothBarClosedProof_soil_fort.nif",
+        "sha256": "19b51db1e4839c0c9c46833d950a4e0bc472931e4670d981be70e621a74756f1",
+        "shapes": 6,
+        "vertices": 2354,
+        "renderTriangles": 1294,
+        "collisionTriangles": 84,
+        "collisionLayers": [
+          1
+        ],
+        "bytes": 86918,
+        "minHalfUVArea": 2.7567148208618164e-05,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003921216083507817,
+        "tangentDotNormalMax": 0.007520184544406061,
+        "uvRepeatError": 0.0007228851318359375,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "barrierHeightRays": 145,
+            "blocked": 145
+          },
+          "collision": {
+            "barrierHeightRays": 145,
+            "blocked": 145
+          },
+          "readSourceTris": 1294
+        },
+        "shader": [
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "iron",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 31.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.7300000190734863,
+            "textures": [
+              "textures\\Argonia\\Gideon\\iron.dds",
+              "textures\\Argonia\\Gideon\\iron_n.dds"
+            ]
+          },
+          {
+            "material": "madder",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 7.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.28999999165534973,
+            "textures": [
+              "textures\\Argonia\\Gideon\\madder.dds",
+              "textures\\Argonia\\Gideon\\madder_n.dds"
+            ]
+          },
+          {
+            "material": "bronze",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 52.0,
+            "specularColor": [
+              1.0,
+              0.7139999866485596,
+              0.39399999380111694
+            ],
+            "specularStrength": 0.8999999761581421,
+            "textures": [
+              "textures\\Argonia\\Gideon\\bronze.dds",
+              "textures\\Argonia\\Gideon\\bronze_n.dds"
+            ]
+          }
+        ]
+      },
+      "1": {
+        "file": "ARGGidMothBarClosedProof_soil_fort_lod_0.nif",
+        "sha256": "fd35b6b16e5851d1f7d810cac7405ea5c6428d3dae2916b2d02607649ea09080",
+        "shapes": 6,
+        "vertices": 712,
+        "renderTriangles": 360,
+        "collisionTriangles": 0,
+        "collisionLayers": [],
+        "bytes": 27371,
+        "minHalfUVArea": 0.005193248391151428,
+        "cornerErrorGameUnits": 0.0,
+        "normalComponentError": 0.003903935520614965,
+        "tangentDotNormalMax": 0.003890811226451351,
+        "uvRepeatError": 0.0015354156494140625,
+        "vertexRGBError": 0.0,
+        "pigment": "fort; opaque alpha=255 verified",
+        "physical": {
+          "render": {
+            "barrierHeightRays": 145,
+            "blocked": 145
+          },
+          "readSourceTris": 360
+        },
+        "shader": [
+          {
+            "material": "splash",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 21.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.550000011920929,
+            "textures": [
+              "textures\\Argonia\\Gideon\\splash.dds",
+              "textures\\Argonia\\Gideon\\splash_n.dds"
+            ]
+          },
+          {
+            "material": "oak",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 8.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.3199999928474426,
+            "textures": [
+              "textures\\Argonia\\Gideon\\oak.dds",
+              "textures\\Argonia\\Gideon\\oak_n.dds"
+            ]
+          },
+          {
+            "material": "endgrain",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 5.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.23999999463558197,
+            "textures": [
+              "textures\\Argonia\\Gideon\\endgrain.dds",
+              "textures\\Argonia\\Gideon\\endgrain_n.dds"
+            ]
+          },
+          {
+            "material": "iron",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 31.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.7300000190734863,
+            "textures": [
+              "textures\\Argonia\\Gideon\\iron.dds",
+              "textures\\Argonia\\Gideon\\iron_n.dds"
+            ]
+          },
+          {
+            "material": "madder",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 7.0,
+            "specularColor": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "specularStrength": 0.28999999165534973,
+            "textures": [
+              "textures\\Argonia\\Gideon\\madder.dds",
+              "textures\\Argonia\\Gideon\\madder_n.dds"
+            ]
+          },
+          {
+            "material": "bronze",
+            "flags": [
+              2147484417,
+              32801
+            ],
+            "gloss": 52.0,
+            "specularColor": [
+              1.0,
+              0.7139999866485596,
+              0.39399999380111694
+            ],
+            "specularStrength": 0.8999999761581421,
+            "textures": [
+              "textures\\Argonia\\Gideon\\bronze.dds",
+              "textures\\Argonia\\Gideon\\bronze_n.dds"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Detached modular masonry and toll bar pose NIFs. Game runtime and actual placement remain open.",
+  "references": [
+    {
+      "mesh": "ARGGidMothWatch_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        0.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothWater_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        1400.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothBay_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        2800.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothReturn_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        4200.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothTower_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        5600.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothBar_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        7000.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothBarClosedProof_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        8400.0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "section": "Gatehouse"
+    },
+    {
+      "mesh": "ARGGidMothTower_soil_fort",
+      "type": "STAT",
+      "slot": null,
+      "position": [
+        0,
+        -1400,
+        0
+      ],
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "section": "Rampart"
+    }
+  ],
+  "nativeDoorRoles": {
+    "Leaf": "entry",
+    "Casement": "gallery",
+    "Hatch": "trap",
+    "WicketLeafL": "swing",
+    "WicketLeafR": "swing"
+  },
+  "protectedKeysDefault": [],
+  "protectedKeysExplicit": [
+    "MothBar",
+    "MothBarClosedProof"
+  ],
+  "actualFortSockets": {
+    "equalAcrossCuts": true,
+    "localPoses": {
+      "MothWatch": [
+        [
+          [
+            "toll_guard",
+            4.45,
+            3.8,
+            0.0,
+            0.0
+          ],
+          [
+            "cart_wait",
+            0.0,
+            -7.0,
+            0.0,
+            0.0
+          ],
+          [
+            "passage",
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            "toll_guard",
+            4.45,
+            3.8,
+            0.0,
+            0.0
+          ],
+          [
+            "cart_wait",
+            0.0,
+            -7.0,
+            0.0,
+            0.0
+          ],
+          [
+            "passage",
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "MothWater": [
+        [
+          [
+            "passage",
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            "passage",
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "MothBay": [
+        [
+          [
+            "joint",
+            -2.0,
+            0.0,
+            4.695,
+            0.0
+          ],
+          [
+            "joint",
+            2.0,
+            0.0,
+            4.695,
+            0.0
+          ]
+        ],
+        [
+          [
+            "joint",
+            -2.0,
+            0.0,
+            4.695,
+            0.0
+          ],
+          [
+            "joint",
+            2.0,
+            0.0,
+            4.695,
+            0.0
+          ]
+        ]
+      ],
+      "MothReturn": [
+        [
+          [
+            "joint",
+            -1.75,
+            0.0,
+            4.695,
+            0.0
+          ],
+          [
+            "joint",
+            1.75,
+            0.0,
+            4.695,
+            0.0
+          ]
+        ],
+        [
+          [
+            "joint",
+            -1.75,
+            0.0,
+            4.695,
+            0.0
+          ],
+          [
+            "joint",
+            1.75,
+            0.0,
+            4.695,
+            0.0
+          ]
+        ]
+      ],
+      "MothTower": [
+        [],
+        []
+      ],
+      "MothBar": [
+        [
+          [
+            "pivot",
+            0.0,
+            -3.85,
+            1.116,
+            0.0
+          ],
+          [
+            "catch",
+            0.0,
+            3.85,
+            1.116,
+            0.0
+          ]
+        ],
+        [
+          [
+            "pivot",
+            0.0,
+            -3.85,
+            1.116,
+            0.0
+          ],
+          [
+            "catch",
+            0.0,
+            3.85,
+            1.116,
+            0.0
+          ]
+        ]
+      ],
+      "MothBarClosedProof": [
+        [
+          [
+            "pivot",
+            0.0,
+            -3.85,
+            1.116,
+            0.0
+          ],
+          [
+            "catch",
+            0.0,
+            3.85,
+            1.116,
+            0.0
+          ]
+        ],
+        [
+          [
+            "pivot",
+            0.0,
+            -3.85,
+            1.116,
+            0.0
+          ],
+          [
+            "catch",
+            0.0,
+            3.85,
+            1.116,
+            0.0
+          ]
+        ]
+      ]
+    },
+    "worldLocalSockets": [
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -6.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -10.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -10.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -14.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -14.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          -18.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          10.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          6.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          14.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          10.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          18.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -20.0,
+          14.0,
+          4.695
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -4.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -7.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -7.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -11.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -11.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -14.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -14.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -18.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -10.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -6.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -14.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -10.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -18.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          -14.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          6.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          10.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          10.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          14.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          14.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          20.0,
+          18.0,
+          4.695
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          7.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          4.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          11.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          7.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          14.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          11.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          18.0,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothReturn",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          14.5,
+          20.0,
+          4.695
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -18.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -14.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -14.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -10.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -10.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -6.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -6.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -2.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          -2.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          2.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          2.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          6.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          6.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          10.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          10.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          14.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          14.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBay",
+        "role": "joint",
+        "section": "Rampart",
+        "position": [
+          18.0,
+          -20.0,
+          4.695
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothWatch",
+        "role": "toll_guard",
+        "section": "Gatehouse",
+        "position": [
+          -16.2,
+          -4.45,
+          0.0
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothWatch",
+        "role": "cart_wait",
+        "section": "Gatehouse",
+        "position": [
+          -27.0,
+          -4.286263797015736e-16,
+          0.0
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothWatch",
+        "role": "passage",
+        "section": "Gatehouse",
+        "position": [
+          -20.0,
+          0.0,
+          0.0
+        ],
+        "yaw": -1.5707963267948966
+      },
+      {
+        "key": "MothWater",
+        "role": "passage",
+        "section": "Postern",
+        "position": [
+          0.0,
+          20.0,
+          0.0
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "key": "MothBar",
+        "role": "pivot",
+        "section": "Toll",
+        "position": [
+          -23.3,
+          -3.85,
+          1.116
+        ],
+        "yaw": 0.0
+      },
+      {
+        "key": "MothBar",
+        "role": "catch",
+        "section": "Toll",
+        "position": [
+          -23.3,
+          3.85,
+          1.116
+        ],
+        "yaw": 0.0
+      }
+    ],
+    "checkedExpected": {
+      "pivot": [
+        -23.3,
+        -3.85,
+        1.116
+      ],
+      "catch": [
+        -23.3,
+        3.85,
+        1.116
+      ],
+      "toll_guard": [
+        -16.2,
+        -4.45,
+        0
+      ]
+    },
+    "nifCarriesSockets": false,
+    "transfer": "Authored registration metadata; actual fort global origin and animation unbound."
+  },
+  "decodedBearing": {
+    "MothBay": {
+      "0": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        },
+        "collision": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      },
+      "1": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      }
+    },
+    "MothReturn": {
+      "0": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        },
+        "collision": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      },
+      "1": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      }
+    },
+    "MothTower": {
+      "0": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        },
+        "collision": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      },
+      "1": {
+        "render": {
+          "points": 153,
+          "upHits": 153,
+          "downHits": 153
+        }
+      }
+    }
+  },
+  "socketLedger": {
+    "MothWatch": {
+      "local": [
+        [
+          "toll_guard",
+          4.45,
+          3.8,
+          0.0,
+          0.0
+        ],
+        [
+          "cart_wait",
+          0.0,
+          -7.0,
+          0.0,
+          0.0
+        ],
+        [
+          "passage",
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            4.45,
+            3.8,
+            0.0
+          ],
+          "yaw": 0.0,
+          "role": "toll_guard"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            0.0,
+            -7.0,
+            0.0
+          ],
+          "yaw": 0.0,
+          "role": "cart_wait"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0,
+          "role": "passage"
+        }
+      ]
+    },
+    "MothWater": {
+      "local": [
+        [
+          "passage",
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            20.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0,
+          "role": "passage"
+        }
+      ]
+    },
+    "MothBay": {
+      "local": [
+        [
+          "joint",
+          -2.0,
+          0.0,
+          4.695,
+          0.0
+        ],
+        [
+          "joint",
+          2.0,
+          0.0,
+          4.695,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            38.0,
+            0.0,
+            4.695
+          ],
+          "yaw": 0.0,
+          "role": "joint"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            42.0,
+            0.0,
+            4.695
+          ],
+          "yaw": 0.0,
+          "role": "joint"
+        }
+      ]
+    },
+    "MothReturn": {
+      "local": [
+        [
+          "joint",
+          -1.75,
+          0.0,
+          4.695,
+          0.0
+        ],
+        [
+          "joint",
+          1.75,
+          0.0,
+          4.695,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            58.25,
+            0.0,
+            4.695
+          ],
+          "yaw": 0.0,
+          "role": "joint"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            61.75,
+            0.0,
+            4.695
+          ],
+          "yaw": 0.0,
+          "role": "joint"
+        }
+      ]
+    },
+    "MothTower": {
+      "local": [],
+      "transformed": []
+    },
+    "MothBar": {
+      "local": [
+        [
+          "pivot",
+          0.0,
+          -3.85,
+          1.116,
+          0.0
+        ],
+        [
+          "catch",
+          0.0,
+          3.85,
+          1.116,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            100.0,
+            -3.85,
+            1.116
+          ],
+          "yaw": 0.0,
+          "role": "pivot"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            100.0,
+            3.85,
+            1.116
+          ],
+          "yaw": 0.0,
+          "role": "catch"
+        }
+      ]
+    },
+    "MothBarClosedProof": {
+      "local": [
+        [
+          "pivot",
+          0.0,
+          -3.85,
+          1.116,
+          0.0
+        ],
+        [
+          "catch",
+          0.0,
+          3.85,
+          1.116,
+          0.0
+        ]
+      ],
+      "transformed": [
+        {
+          "section": "Gatehouse",
+          "pos": [
+            120.0,
+            -3.85,
+            1.116
+          ],
+          "yaw": 0.0,
+          "role": "pivot"
+        },
+        {
+          "section": "Gatehouse",
+          "pos": [
+            120.0,
+            3.85,
+            1.116
+          ],
+          "yaw": 0.0,
+          "role": "catch"
+        }
+      ]
+    }
+  },
+  "objectLOD": {
+    "MothWatch": {
+      "sizeUnits": 1227.9074211936638,
+      "candidates": [
+        {
+          "level": 4,
+          "option": [
+            16,
+            4
+          ],
+          "sha256": "a149d8dcb9032f2e260a118a195aa5366f02401a6e78cbdf5e7042d6190ddd1a",
+          "bytes": 6390,
+          "triangles": 48,
+          "lo": [
+            -424.6079406738281,
+            -236.69900512695312,
+            -140.1539764404297
+          ],
+          "hi": [
+            424.60400390625,
+            165.54161071777344,
+            650.2877807617188
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "level": 8,
+          "option": [
+            12,
+            3
+          ],
+          "sha256": "a149d8dcb9032f2e260a118a195aa5366f02401a6e78cbdf5e7042d6190ddd1a",
+          "bytes": 6390,
+          "triangles": 48,
+          "lo": [
+            -424.6079406738281,
+            -236.69900512695312,
+            -140.1539764404297
+          ],
+          "hi": [
+            424.60400390625,
+            165.54161071777344,
+            650.2877807617188
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "MothWater": {
+      "sizeUnits": 853.3501424650821,
+      "candidates": [
+        {
+          "level": 4,
+          "option": [
+            16,
+            4
+          ],
+          "sha256": "03e6573947ccd29c82c6e14a589dd7648b0238b5611e7b4feb13ea674ebaf991",
+          "bytes": 3696,
+          "triangles": 26,
+          "lo": [
+            -284.527099609375,
+            -94.09051513671875,
+            -140.07994079589844
+          ],
+          "hi": [
+            284.5673828125,
+            94.16332244873047,
+            467.2901306152344
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "level": 8,
+          "option": [
+            12,
+            3
+          ],
+          "sha256": "03e6573947ccd29c82c6e14a589dd7648b0238b5611e7b4feb13ea674ebaf991",
+          "bytes": 3696,
+          "triangles": 26,
+          "lo": [
+            -284.527099609375,
+            -94.09051513671875,
+            -140.07994079589844
+          ],
+          "hi": [
+            284.5673828125,
+            94.16332244873047,
+            467.2901306152344
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "MothBay": {
+      "sizeUnits": 662.8315431802855,
+      "candidates": [
+        {
+          "level": 4,
+          "option": [
+            16,
+            4
+          ],
+          "sha256": "6e550c0143b5a2c4795b1de422b8dfa15dd4b94ba3b65d6585318b1323369f0c",
+          "bytes": 1884,
+          "triangles": 10,
+          "lo": [
+            -140.1916961669922,
+            -75.62286376953125,
+            -148.30572509765625
+          ],
+          "hi": [
+            140.20970153808594,
+            71.47430419921875,
+            434.0027160644531
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "level": 8,
+          "option": [
+            12,
+            3
+          ],
+          "sha256": "6e550c0143b5a2c4795b1de422b8dfa15dd4b94ba3b65d6585318b1323369f0c",
+          "bytes": 1884,
+          "triangles": 10,
+          "lo": [
+            -140.1916961669922,
+            -75.62286376953125,
+            -148.30572509765625
+          ],
+          "hi": [
+            140.20970153808594,
+            71.47430419921875,
+            434.0027160644531
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "MothReturn": {
+      "sizeUnits": 648.9027888931336,
+      "candidates": [
+        {
+          "level": 4,
+          "option": [
+            16,
+            4
+          ],
+          "sha256": "23d7cda2bc8a67803f08394b39fe04c235626cba6d585e8e02f5e39a9818e340",
+          "bytes": 1884,
+          "triangles": 10,
+          "lo": [
+            -122.70861053466797,
+            -75.69441223144531,
+            -148.24928283691406
+          ],
+          "hi": [
+            122.72785949707031,
+            71.49015808105469,
+            434.1358642578125
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "level": 8,
+          "option": [
+            12,
+            3
+          ],
+          "sha256": "23d7cda2bc8a67803f08394b39fe04c235626cba6d585e8e02f5e39a9818e340",
+          "bytes": 1884,
+          "triangles": 10,
+          "lo": [
+            -122.70861053466797,
+            -75.69441223144531,
+            -148.24928283691406
+          ],
+          "hi": [
+            122.72785949707031,
+            71.49015808105469,
+            434.1358642578125
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "MothTower": {
+      "sizeUnits": 886.2000145435786,
+      "candidates": [
+        {
+          "level": 4,
+          "option": [
+            16,
+            4
+          ],
+          "sha256": "e8ff7976dce5b3876d79186672c3a9e468490521cd97d31a50f2e4781f6be341",
+          "bytes": 1521,
+          "triangles": 10,
+          "lo": [
+            -169.09205627441406,
+            -168.81568908691406,
+            -157.76589965820312
+          ],
+          "hi": [
+            169.0793914794922,
+            168.96002197265625,
+            588.4901733398438
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "level": 8,
+          "option": [
+            12,
+            3
+          ],
+          "sha256": "e8ff7976dce5b3876d79186672c3a9e468490521cd97d31a50f2e4781f6be341",
+          "bytes": 1521,
+          "triangles": 10,
+          "lo": [
+            -169.09205627441406,
+            -168.81568908691406,
+            -157.76589965820312
+          ],
+          "hi": [
+            169.0793914794922,
+            168.96002197265625,
+            588.4901733398438
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "textureKeys": [
+    "ashlar",
+    "bronze",
+    "cedar",
+    "endgrain",
+    "freestone",
+    "iron",
+    "ivory",
+    "madder",
+    "oak",
+    "patina",
+    "shadow",
+    "smoked",
+    "splash",
+    "worn"
+  ]
+}

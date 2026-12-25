@@ -1,0 +1,4759 @@
+{
+ "samples": {
+  "HomeThorn_ThornPalace": {
+   "archetype": "palace / 5 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_ThornPalace-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 61.36840498177082
+  },
+  "HomeThorn_Vicecanons": {
+   "archetype": "imperial / 5 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_Vicecanons-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 11,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 72.80611771354165
+  },
+  "HomeThorn_Riana": {
+   "archetype": "dres / 3 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_Riana-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 49.71068850520833
+  },
+  "HomeThorn_SaintRoris": {
+   "archetype": "temple / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_SaintRoris-Rise-320-0.jpg",
+   "camera": "Rise",
+   "materials": 11,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 54.75445648697916
+  },
+  "HomeThorn_ConclaveOne": {
+   "archetype": "dres / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_ConclaveOne-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0001171875,
+   "meanLuminance": 49.724449354166666
+  },
+  "HomeThorn_Nine": {
+   "archetype": "imperial / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Nine-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 12,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 63.96423008854166
+  },
+  "HomeThorn_OldKeep": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_OldKeep-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 12,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 63.23109072656249
+  },
+  "HomeThorn_WestForge": {
+   "archetype": "reed / 3 \u00d7 3 / 1 levels",
+   "file": "stills/HomeThorn_WestForge-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 16,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0003515625,
+   "meanLuminance": 59.97122909635417
+  },
+  "HomeThorn_TollClerk": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_TollClerk-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0001171875,
+   "meanLuminance": 62.748711375
+  },
+  "HomeThorn_ResinShop": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_ResinShop-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 16,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0001171875,
+   "meanLuminance": 57.48204618229167
+  },
+  "HomeThorn_GuildGranary": {
+   "archetype": "dres / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_GuildGranary-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 49.60582436197917
+  },
+  "HomeThorn_Cardruhn": {
+   "archetype": "dres / 3 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_Cardruhn-Work-320-0.jpg",
+   "camera": "Work",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 48.50357713541667
+  },
+  "HomeThorn_TearFactors": {
+   "archetype": "dres / 3 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_TearFactors-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0003385416666666667,
+   "meanLuminance": 49.050165552083335
+  },
+  "HomeThorn_Ulvarys": {
+   "archetype": "dres / 5 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_Ulvarys-Stacks-320-0.jpg",
+   "camera": "Stacks",
+   "materials": 16,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 44.75778484635416
+  },
+  "HomeThorn_DockTavern": {
+   "archetype": "reed / 3 \u00d7 3 / 2 levels",
+   "file": "stills/HomeThorn_DockTavern-Guest-320-0.jpg",
+   "camera": "Guest",
+   "materials": 11,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.94569699739583
+  },
+  "HomeThorn_HideStore": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_HideStore-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.20690145833333
+  },
+  "HomeThorn_TwoLanterns": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_TwoLanterns-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.87565818489584
+  },
+  "HomeThorn_Canal01": {
+   "archetype": "reed / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal01-Rise-320-0.jpg",
+   "camera": "Rise",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 52.51517106770833
+  },
+  "HomeThorn_Canal02": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal02-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.02143767187499
+  },
+  "HomeThorn_Canal03": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal03-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.375217593749994
+  },
+  "HomeThorn_Canal04": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal04-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.925834434895826
+  },
+  "HomeThorn_Canal05": {
+   "archetype": "reed / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal05-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.432943010416665
+  },
+  "HomeThorn_Canal06": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal06-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.71637104687499
+  },
+  "HomeThorn_Canal07": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal07-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.898111421875
+  },
+  "HomeThorn_Canal08": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal08-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.51244605989584
+  },
+  "HomeThorn_Canal09": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal09-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.142399692708324
+  },
+  "HomeThorn_Canal10": {
+   "archetype": "reed / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal10-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.13443005729166
+  },
+  "HomeThorn_Canal11": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal11-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.200614708333326
+  },
+  "HomeThorn_Canal12": {
+   "archetype": "reed / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal12-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 1.3020833333333334e-05,
+   "meanLuminance": 56.8462352734375
+  },
+  "HomeThorn_Canal13": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal13-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.95631540364583
+  },
+  "HomeThorn_Canal14": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal14-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.659587596354164
+  },
+  "HomeThorn_Canal15": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal15-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.31819065885417
+  },
+  "HomeThorn_Canal16": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal16-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.52012308072917
+  },
+  "HomeThorn_Canal17": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal17-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.130296200520824
+  },
+  "HomeThorn_Canal18": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal18-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.264300864583326
+  },
+  "HomeThorn_Canal19": {
+   "archetype": "dres / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal19-Loft-320-0.jpg",
+   "camera": "Loft",
+   "materials": 12,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 50.58895773958333
+  },
+  "HomeThorn_Canal20": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal20-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.000228291666666
+  },
+  "HomeThorn_Canal21": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal21-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.57028770572917
+  },
+  "HomeThorn_Canal22": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal22-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.61775541666666
+  },
+  "HomeThorn_Canal23": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal23-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 55.7409505546875
+  },
+  "HomeThorn_Canal24": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal24-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.14577017968748
+  },
+  "HomeThorn_Canal25": {
+   "archetype": "dres / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal25-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 50.410023427083324
+  },
+  "HomeThorn_Canal26": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal26-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.507908703125004
+  },
+  "HomeThorn_Canal27": {
+   "archetype": "reed / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_Canal27-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.335329440104154
+  },
+  "HomeThorn_Canal28": {
+   "archetype": "reed / 3 \u00d7 2 / 1 levels",
+   "file": "stills/HomeThorn_Canal28-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 57.49854720052083
+  },
+  "HomeThorn_MothBarracks": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_MothBarracks-Bunks-320-0.jpg",
+   "camera": "Bunks",
+   "materials": 11,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 73.97223860677082
+  },
+  "HomeThorn_MothCaptain": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_MothCaptain-Entry-320-0.jpg",
+   "camera": "Entry",
+   "materials": 12,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 63.123208416666664
+  },
+  "HomeThorn_MothBond": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_MothBond-Guard-320-0.jpg",
+   "camera": "Guard",
+   "materials": 13,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 56.29433294531249
+  },
+  "HomeThorn_MothArms": {
+   "archetype": "imperial / 3 \u00d7 2 / 2 levels",
+   "file": "stills/HomeThorn_MothArms-Counter-320-0.jpg",
+   "camera": "Counter",
+   "materials": 14,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.00171875,
+   "meanLuminance": 69.0786691953125
+  },
+  "QueenCabin": {
+   "archetype": "ship / QueenCabin",
+   "file": "stills/QueenCabin-Trader-320-0.jpg",
+   "camera": "Trader",
+   "materials": 10,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 2.604166666666667e-05,
+   "meanLuminance": 38.650462749999996
+  },
+  "QueenHold": {
+   "archetype": "ship / QueenHold",
+   "file": "stills/QueenHold-Coast-320-0.jpg",
+   "camera": "Coast",
+   "materials": 8,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 0.0,
+   "meanLuminance": 39.17215744270833
+  },
+  "PacketHold": {
+   "archetype": "ship / PacketHold",
+   "file": "stills/PacketHold-Lighter-320-0.jpg",
+   "camera": "Lighter",
+   "materials": 8,
+   "missing": [],
+   "coverage": 1.0,
+   "reversed": 3.90625e-05,
+   "meanLuminance": 40.04066162239583
+  }
+ },
+ "missing": {},
+ "distinctCameras": 13,
+ "pairScope": "Same eye, aim, lens, dimensions, profile, AO. JPEG RGB errors in 0\u2013255 levels. Texture or lighting similarity alone earns no credit.",
+ "matchedPairs": [
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal22",
+   "rmse": 6.829952716827393,
+   "meanAbsoluteError": 4.388055324554443
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal10",
+   "rmse": 6.943500518798828,
+   "meanAbsoluteError": 4.458376884460449
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.014235019683838,
+   "meanAbsoluteError": 4.469557285308838
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.049716472625732,
+   "meanAbsoluteError": 4.4286370277404785
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.113260746002197,
+   "meanAbsoluteError": 4.519644260406494
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.209662914276123,
+   "meanAbsoluteError": 4.588962554931641
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.2163848876953125,
+   "meanAbsoluteError": 4.519349098205566
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.2407002449035645,
+   "meanAbsoluteError": 4.645573139190674
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.272468090057373,
+   "meanAbsoluteError": 4.655525207519531
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal14",
+   "rmse": 7.389321327209473,
+   "meanAbsoluteError": 4.672634601593018
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.402316570281982,
+   "meanAbsoluteError": 4.542690753936768
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.405416965484619,
+   "meanAbsoluteError": 4.611267566680908
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.465972423553467,
+   "meanAbsoluteError": 4.5775909423828125
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.498666286468506,
+   "meanAbsoluteError": 4.656774997711182
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.5550642013549805,
+   "meanAbsoluteError": 4.67726993560791
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.5586113929748535,
+   "meanAbsoluteError": 4.643125057220459
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.564402103424072,
+   "meanAbsoluteError": 4.656171798706055
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.58797550201416,
+   "meanAbsoluteError": 4.663368225097656
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.610031604766846,
+   "meanAbsoluteError": 4.71772575378418
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal08",
+   "rmse": 7.616813659667969,
+   "meanAbsoluteError": 4.698463439941406
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.6269097328186035,
+   "meanAbsoluteError": 4.617400169372559
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.6339216232299805,
+   "meanAbsoluteError": 4.754387855529785
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.712289333343506,
+   "meanAbsoluteError": 4.600399494171143
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal12",
+   "rmse": 7.737625598907471,
+   "meanAbsoluteError": 4.878177165985107
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.73806095123291,
+   "meanAbsoluteError": 4.711389064788818
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_HideStore",
+   "rmse": 7.738717555999756,
+   "meanAbsoluteError": 4.833250999450684
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal08",
+   "rmse": 7.758768558502197,
+   "meanAbsoluteError": 4.623728275299072
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal03",
+   "rmse": 7.759877681732178,
+   "meanAbsoluteError": 4.691115379333496
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.774536609649658,
+   "meanAbsoluteError": 4.886888027191162
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal21",
+   "rmse": 7.779601573944092,
+   "meanAbsoluteError": 4.79175329208374
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.787740230560303,
+   "meanAbsoluteError": 4.650234222412109
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal08",
+   "rmse": 7.794053077697754,
+   "meanAbsoluteError": 4.855342864990234
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.799928665161133,
+   "meanAbsoluteError": 4.794157981872559
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal03",
+   "rmse": 7.805508613586426,
+   "meanAbsoluteError": 4.8334808349609375
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.815237998962402,
+   "meanAbsoluteError": 4.758472442626953
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal14",
+   "rmse": 7.815621852874756,
+   "meanAbsoluteError": 4.735937595367432
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.843896389007568,
+   "meanAbsoluteError": 4.656406402587891
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.86810302734375,
+   "meanAbsoluteError": 4.810247421264648
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal13",
+   "rmse": 7.885350704193115,
+   "meanAbsoluteError": 4.747130870819092
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal15",
+   "rmse": 7.89640474319458,
+   "meanAbsoluteError": 4.713637351989746
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.908257007598877,
+   "meanAbsoluteError": 4.5690016746521
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.921422004699707,
+   "meanAbsoluteError": 4.66026496887207
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal22",
+   "rmse": 7.931091785430908,
+   "meanAbsoluteError": 4.598832607269287
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal14",
+   "rmse": 7.960511207580566,
+   "meanAbsoluteError": 4.825633525848389
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal28",
+   "rmse": 7.9790825843811035,
+   "meanAbsoluteError": 4.910920143127441
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal18",
+   "rmse": 7.989161968231201,
+   "meanAbsoluteError": 4.7212934494018555
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal14",
+   "rmse": 7.989989280700684,
+   "meanAbsoluteError": 4.904205799102783
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal22",
+   "rmse": 8.0048246383667,
+   "meanAbsoluteError": 4.8594746589660645
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.005309104919434,
+   "meanAbsoluteError": 4.722230911254883
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.012017250061035,
+   "meanAbsoluteError": 4.753767490386963
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.017817497253418,
+   "meanAbsoluteError": 4.700308322906494
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.022221565246582,
+   "meanAbsoluteError": 4.710169315338135
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal13",
+   "rmse": 8.042169570922852,
+   "meanAbsoluteError": 4.701905250549316
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.09070110321045,
+   "meanAbsoluteError": 4.688480854034424
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.11961555480957,
+   "meanAbsoluteError": 4.727747440338135
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 8.139122009277344,
+   "meanAbsoluteError": 5.387460708618164
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.143152236938477,
+   "meanAbsoluteError": 4.738710880279541
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal12",
+   "rmse": 8.14626407623291,
+   "meanAbsoluteError": 4.862882137298584
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.1752347946167,
+   "meanAbsoluteError": 4.7530035972595215
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.194893836975098,
+   "meanAbsoluteError": 4.796063423156738
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.204413414001465,
+   "meanAbsoluteError": 4.750229835510254
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 8.253262519836426,
+   "meanAbsoluteError": 5.4810028076171875
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.25337028503418,
+   "meanAbsoluteError": 4.804474830627441
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.308451652526855,
+   "meanAbsoluteError": 4.833367824554443
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal22",
+   "rmse": 8.312140464782715,
+   "meanAbsoluteError": 4.8671441078186035
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal18",
+   "rmse": 8.315877914428711,
+   "meanAbsoluteError": 4.842360973358154
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal11",
+   "rmse": 8.324077606201172,
+   "meanAbsoluteError": 4.855768203735352
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.325013160705566,
+   "meanAbsoluteError": 4.915889739990234
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal20",
+   "rmse": 8.338151931762695,
+   "meanAbsoluteError": 4.837469577789307
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.355558395385742,
+   "meanAbsoluteError": 4.94973087310791
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal22",
+   "rmse": 8.364914894104004,
+   "meanAbsoluteError": 4.713936805725098
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal14",
+   "rmse": 8.38370418548584,
+   "meanAbsoluteError": 4.832612991333008
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal18",
+   "rmse": 8.38879680633545,
+   "meanAbsoluteError": 4.840933322906494
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal13",
+   "rmse": 8.39559268951416,
+   "meanAbsoluteError": 4.800438404083252
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal13",
+   "rmse": 8.405592918395996,
+   "meanAbsoluteError": 4.838437557220459
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal18",
+   "rmse": 8.407326698303223,
+   "meanAbsoluteError": 4.995542526245117
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.421082496643066,
+   "meanAbsoluteError": 4.876141548156738
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal26",
+   "rmse": 8.432394027709961,
+   "meanAbsoluteError": 4.963693618774414
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.433111190795898,
+   "meanAbsoluteError": 4.972187519073486
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.440215110778809,
+   "meanAbsoluteError": 4.945217132568359
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal14",
+   "rmse": 8.445317268371582,
+   "meanAbsoluteError": 4.974118709564209
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.451516151428223,
+   "meanAbsoluteError": 4.953315734863281
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.468692779541016,
+   "meanAbsoluteError": 4.9463019371032715
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.482027053833008,
+   "meanAbsoluteError": 4.928190231323242
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal04",
+   "rmse": 8.48288631439209,
+   "meanAbsoluteError": 4.94020414352417
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal11",
+   "rmse": 8.502911567687988,
+   "meanAbsoluteError": 4.925416469573975
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.510059356689453,
+   "meanAbsoluteError": 5.024166584014893
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal09",
+   "rmse": 8.511362075805664,
+   "meanAbsoluteError": 4.994136333465576
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal11",
+   "rmse": 8.520995140075684,
+   "meanAbsoluteError": 4.9721269607543945
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal18",
+   "rmse": 8.522939682006836,
+   "meanAbsoluteError": 4.922630310058594
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal11",
+   "rmse": 8.54079532623291,
+   "meanAbsoluteError": 4.902079105377197
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.559921264648438,
+   "meanAbsoluteError": 4.9642014503479
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.571102142333984,
+   "meanAbsoluteError": 4.909834861755371
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.602319717407227,
+   "meanAbsoluteError": 4.844635486602783
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal20",
+   "rmse": 8.603139877319336,
+   "meanAbsoluteError": 4.865047931671143
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal13",
+   "rmse": 8.60544204711914,
+   "meanAbsoluteError": 4.968602657318115
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal24",
+   "rmse": 8.622979164123535,
+   "meanAbsoluteError": 4.88585090637207
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal08",
+   "rmse": 8.639213562011719,
+   "meanAbsoluteError": 5.000173568725586
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal14",
+   "rmse": 8.650185585021973,
+   "meanAbsoluteError": 4.971701622009277
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.651623725891113,
+   "meanAbsoluteError": 4.860924243927002
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.653121948242188,
+   "meanAbsoluteError": 4.9877471923828125
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.665406227111816,
+   "meanAbsoluteError": 4.92653226852417
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.676802635192871,
+   "meanAbsoluteError": 5.072348117828369
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal14",
+   "rmse": 8.763344764709473,
+   "meanAbsoluteError": 4.891119956970215
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal20",
+   "rmse": 8.781919479370117,
+   "meanAbsoluteError": 4.99034309387207
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal18",
+   "rmse": 8.787525177001953,
+   "meanAbsoluteError": 5.023515701293945
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal24",
+   "rmse": 8.792545318603516,
+   "meanAbsoluteError": 4.962413311004639
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal04",
+   "rmse": 8.802069664001465,
+   "meanAbsoluteError": 5.118216037750244
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.824295043945312,
+   "meanAbsoluteError": 5.0820183753967285
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal22",
+   "rmse": 8.856593132019043,
+   "meanAbsoluteError": 4.968203067779541
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.856929779052734,
+   "meanAbsoluteError": 5.190781116485596
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.85805892944336,
+   "meanAbsoluteError": 4.956714630126953
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal15",
+   "rmse": 8.860211372375488,
+   "meanAbsoluteError": 5.097187519073486
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal21",
+   "rmse": 8.883016586303711,
+   "meanAbsoluteError": 5.08547306060791
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal17",
+   "rmse": 8.890401840209961,
+   "meanAbsoluteError": 4.908515453338623
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal04",
+   "rmse": 8.898225784301758,
+   "meanAbsoluteError": 5.090633869171143
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal20",
+   "rmse": 8.90174674987793,
+   "meanAbsoluteError": 5.2280120849609375
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal02",
+   "rmse": 8.905721664428711,
+   "meanAbsoluteError": 5.147122383117676
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal28",
+   "rmse": 8.916584968566895,
+   "meanAbsoluteError": 5.066111087799072
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal24",
+   "rmse": 8.93026351928711,
+   "meanAbsoluteError": 5.132964611053467
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal08",
+   "rmse": 8.941147804260254,
+   "meanAbsoluteError": 5.023454666137695
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal14",
+   "rmse": 8.966622352600098,
+   "meanAbsoluteError": 5.083559036254883
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal24",
+   "rmse": 8.967857360839844,
+   "meanAbsoluteError": 5.080321311950684
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.003324508666992,
+   "meanAbsoluteError": 5.18871545791626
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.00605583190918,
+   "meanAbsoluteError": 5.0679731369018555
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal21",
+   "rmse": 9.007364273071289,
+   "meanAbsoluteError": 5.137096405029297
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.024916648864746,
+   "meanAbsoluteError": 5.131340980529785
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal09",
+   "rmse": 9.03415298461914,
+   "meanAbsoluteError": 5.116861820220947
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.041645050048828,
+   "meanAbsoluteError": 5.264492034912109
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal02",
+   "rmse": 9.046436309814453,
+   "meanAbsoluteError": 5.123142242431641
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal15",
+   "rmse": 9.050150871276855,
+   "meanAbsoluteError": 5.039127826690674
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.059684753417969,
+   "meanAbsoluteError": 5.188177108764648
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.063165664672852,
+   "meanAbsoluteError": 5.044032096862793
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal21",
+   "rmse": 9.063644409179688,
+   "meanAbsoluteError": 5.071970462799072
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal22",
+   "rmse": 9.06927490234375,
+   "meanAbsoluteError": 5.0707597732543945
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.073246955871582,
+   "meanAbsoluteError": 5.1041579246521
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal11",
+   "rmse": 9.079291343688965,
+   "meanAbsoluteError": 5.073897361755371
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal09",
+   "rmse": 9.090707778930664,
+   "meanAbsoluteError": 5.08542537689209
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal22",
+   "rmse": 9.11264419555664,
+   "meanAbsoluteError": 5.123645782470703
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal21",
+   "rmse": 9.114852905273438,
+   "meanAbsoluteError": 5.212769031524658
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.130457878112793,
+   "meanAbsoluteError": 4.92941427230835
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal13",
+   "rmse": 9.13965129852295,
+   "meanAbsoluteError": 5.2123870849609375
+  },
+  {
+   "first": "HomeThorn_Canal24",
+   "second": "HomeThorn_Canal28",
+   "rmse": 9.140874862670898,
+   "meanAbsoluteError": 5.163802146911621
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.146646499633789,
+   "meanAbsoluteError": 5.092156887054443
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.149275779724121,
+   "meanAbsoluteError": 5.13389778137207
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal27",
+   "rmse": 9.166091918945312,
+   "meanAbsoluteError": 5.32668399810791
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal13",
+   "rmse": 9.167608261108398,
+   "meanAbsoluteError": 5.2159504890441895
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal08",
+   "rmse": 9.172307968139648,
+   "meanAbsoluteError": 5.1930036544799805
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal03",
+   "rmse": 9.2084321975708,
+   "meanAbsoluteError": 5.194214344024658
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.213825225830078,
+   "meanAbsoluteError": 5.2006425857543945
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.24976921081543,
+   "meanAbsoluteError": 5.133880138397217
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.250650405883789,
+   "meanAbsoluteError": 5.26762580871582
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.253710746765137,
+   "meanAbsoluteError": 5.202126502990723
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.265869140625,
+   "meanAbsoluteError": 5.3164191246032715
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.283453941345215,
+   "meanAbsoluteError": 5.185373306274414
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.303606986999512,
+   "meanAbsoluteError": 5.177717208862305
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal13",
+   "rmse": 9.314318656921387,
+   "meanAbsoluteError": 5.264683246612549
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal11",
+   "rmse": 9.316572189331055,
+   "meanAbsoluteError": 5.2640061378479
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal11",
+   "rmse": 9.3313627243042,
+   "meanAbsoluteError": 5.193264007568359
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal14",
+   "rmse": 9.345568656921387,
+   "meanAbsoluteError": 5.31467866897583
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 9.351303100585938,
+   "meanAbsoluteError": 5.372165679931641
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal15",
+   "rmse": 9.36255168914795,
+   "meanAbsoluteError": 5.233962535858154
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.368744850158691,
+   "meanAbsoluteError": 5.105390548706055
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal28",
+   "rmse": 9.380159378051758,
+   "meanAbsoluteError": 5.347986221313477
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal06",
+   "rmse": 9.383917808532715,
+   "meanAbsoluteError": 5.405117034912109
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.402913093566895,
+   "meanAbsoluteError": 5.094848155975342
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal11",
+   "rmse": 9.408580780029297,
+   "meanAbsoluteError": 5.191293239593506
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal06",
+   "rmse": 9.415876388549805,
+   "meanAbsoluteError": 5.094001770019531
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.421470642089844,
+   "meanAbsoluteError": 5.244487762451172
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.444113731384277,
+   "meanAbsoluteError": 5.389413833618164
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.452093124389648,
+   "meanAbsoluteError": 5.274240493774414
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal08",
+   "rmse": 9.458935737609863,
+   "meanAbsoluteError": 5.247395992279053
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.461748123168945,
+   "meanAbsoluteError": 5.175004482269287
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.46496868133545,
+   "meanAbsoluteError": 5.194457530975342
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.473456382751465,
+   "meanAbsoluteError": 5.34306001663208
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.480695724487305,
+   "meanAbsoluteError": 5.245108604431152
+  },
+  {
+   "first": "HomeThorn_Canal26",
+   "second": "HomeThorn_Canal28",
+   "rmse": 9.48073959350586,
+   "meanAbsoluteError": 5.218784809112549
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 9.497273445129395,
+   "meanAbsoluteError": 5.417751789093018
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.506299018859863,
+   "meanAbsoluteError": 5.12131929397583
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal04",
+   "rmse": 9.513409614562988,
+   "meanAbsoluteError": 5.280247211456299
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal08",
+   "rmse": 9.536398887634277,
+   "meanAbsoluteError": 5.323007583618164
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal14",
+   "rmse": 9.539676666259766,
+   "meanAbsoluteError": 5.270946025848389
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal13",
+   "rmse": 9.543386459350586,
+   "meanAbsoluteError": 5.244075298309326
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.54981517791748,
+   "meanAbsoluteError": 5.312721252441406
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal22",
+   "rmse": 9.556066513061523,
+   "meanAbsoluteError": 5.301779747009277
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.558961868286133,
+   "meanAbsoluteError": 5.226254463195801
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.55943489074707,
+   "meanAbsoluteError": 5.355946063995361
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal28",
+   "rmse": 9.562195777893066,
+   "meanAbsoluteError": 5.327452182769775
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.564608573913574,
+   "meanAbsoluteError": 5.460477352142334
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.582724571228027,
+   "meanAbsoluteError": 5.2926130294799805
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.5996732711792,
+   "meanAbsoluteError": 5.351809978485107
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal06",
+   "rmse": 9.604453086853027,
+   "meanAbsoluteError": 5.409188270568848
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.605566024780273,
+   "meanAbsoluteError": 5.357564926147461
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal27",
+   "rmse": 9.629115104675293,
+   "meanAbsoluteError": 5.467291831970215
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal14",
+   "rmse": 9.633363723754883,
+   "meanAbsoluteError": 5.361262798309326
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal15",
+   "rmse": 9.638445854187012,
+   "meanAbsoluteError": 5.4413323402404785
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal03",
+   "rmse": 9.652462005615234,
+   "meanAbsoluteError": 5.478125095367432
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.654169082641602,
+   "meanAbsoluteError": 5.317100524902344
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.668695449829102,
+   "meanAbsoluteError": 5.270138740539551
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.675697326660156,
+   "meanAbsoluteError": 5.294522762298584
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal16",
+   "rmse": 9.691839218139648,
+   "meanAbsoluteError": 5.34208345413208
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal04",
+   "rmse": 9.704728126525879,
+   "meanAbsoluteError": 5.287196159362793
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.72043514251709,
+   "meanAbsoluteError": 5.383072853088379
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 9.721244812011719,
+   "meanAbsoluteError": 5.527018070220947
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.72374439239502,
+   "meanAbsoluteError": 5.354526996612549
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal22",
+   "rmse": 9.728425025939941,
+   "meanAbsoluteError": 5.958949565887451
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal21",
+   "rmse": 9.746603012084961,
+   "meanAbsoluteError": 5.393620014190674
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.769752502441406,
+   "meanAbsoluteError": 5.336197853088379
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal28",
+   "rmse": 9.773463249206543,
+   "meanAbsoluteError": 5.397335052490234
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.780539512634277,
+   "meanAbsoluteError": 5.2617926597595215
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.792643547058105,
+   "meanAbsoluteError": 5.998125076293945
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.811211585998535,
+   "meanAbsoluteError": 5.375685691833496
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal15",
+   "rmse": 9.81519889831543,
+   "meanAbsoluteError": 5.348250865936279
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal20",
+   "rmse": 9.83313274383545,
+   "meanAbsoluteError": 5.32980489730835
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal16",
+   "rmse": 9.843127250671387,
+   "meanAbsoluteError": 5.480429649353027
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.849641799926758,
+   "meanAbsoluteError": 5.348107814788818
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.854717254638672,
+   "meanAbsoluteError": 5.473506927490234
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal21",
+   "rmse": 9.870757102966309,
+   "meanAbsoluteError": 5.934140682220459
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal17",
+   "rmse": 9.883894920349121,
+   "meanAbsoluteError": 5.519735336303711
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal24",
+   "rmse": 9.906085014343262,
+   "meanAbsoluteError": 5.439418315887451
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal11",
+   "rmse": 9.906434059143066,
+   "meanAbsoluteError": 5.411440849304199
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal27",
+   "rmse": 9.928611755371094,
+   "meanAbsoluteError": 5.608532905578613
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.943544387817383,
+   "meanAbsoluteError": 6.1328558921813965
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.946311950683594,
+   "meanAbsoluteError": 5.425764083862305
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal13",
+   "rmse": 9.950502395629883,
+   "meanAbsoluteError": 5.367478370666504
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal18",
+   "rmse": 9.960091590881348,
+   "meanAbsoluteError": 5.51296854019165
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal26",
+   "rmse": 9.965465545654297,
+   "meanAbsoluteError": 5.382287502288818
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal07",
+   "rmse": 9.97895622253418,
+   "meanAbsoluteError": 5.464574813842773
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal09",
+   "rmse": 10.007493019104004,
+   "meanAbsoluteError": 5.472621440887451
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_TollClerk",
+   "rmse": 10.00768756866455,
+   "meanAbsoluteError": 5.709353446960449
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.012113571166992,
+   "meanAbsoluteError": 5.453750133514404
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal14",
+   "rmse": 10.041683197021484,
+   "meanAbsoluteError": 5.968489646911621
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal28",
+   "rmse": 10.058938980102539,
+   "meanAbsoluteError": 6.059374809265137
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal15",
+   "rmse": 10.062190055847168,
+   "meanAbsoluteError": 5.434401035308838
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal13",
+   "rmse": 10.076709747314453,
+   "meanAbsoluteError": 5.376731872558594
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.097926139831543,
+   "meanAbsoluteError": 5.578576564788818
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 10.100543022155762,
+   "meanAbsoluteError": 5.535642147064209
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal11",
+   "rmse": 10.103180885314941,
+   "meanAbsoluteError": 5.4946441650390625
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.131635665893555,
+   "meanAbsoluteError": 5.659865379333496
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal05",
+   "rmse": 10.136571884155273,
+   "meanAbsoluteError": 6.131402015686035
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal08",
+   "rmse": 10.139344215393066,
+   "meanAbsoluteError": 6.155920028686523
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.142239570617676,
+   "meanAbsoluteError": 5.606328010559082
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal05",
+   "rmse": 10.164060592651367,
+   "meanAbsoluteError": 6.189019203186035
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.174532890319824,
+   "meanAbsoluteError": 5.303572177886963
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal24",
+   "rmse": 10.1858549118042,
+   "meanAbsoluteError": 5.611653804779053
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.228235244750977,
+   "meanAbsoluteError": 5.6727519035339355
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal05",
+   "rmse": 10.228652000427246,
+   "meanAbsoluteError": 6.201523303985596
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal22",
+   "rmse": 10.246077537536621,
+   "meanAbsoluteError": 6.028958320617676
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.278080940246582,
+   "meanAbsoluteError": 5.507321834564209
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.287690162658691,
+   "meanAbsoluteError": 5.53585958480835
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal24",
+   "rmse": 10.294798851013184,
+   "meanAbsoluteError": 5.586276054382324
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal06",
+   "rmse": 10.32576847076416,
+   "meanAbsoluteError": 5.500998497009277
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.325824737548828,
+   "meanAbsoluteError": 5.601679801940918
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal06",
+   "rmse": 10.331609725952148,
+   "meanAbsoluteError": 5.5389323234558105
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal17",
+   "rmse": 10.35805892944336,
+   "meanAbsoluteError": 5.602386951446533
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.379880905151367,
+   "meanAbsoluteError": 5.605268955230713
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal09",
+   "rmse": 10.386992454528809,
+   "meanAbsoluteError": 6.318724155426025
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.396910667419434,
+   "meanAbsoluteError": 5.571518898010254
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal13",
+   "rmse": 10.40428352355957,
+   "meanAbsoluteError": 6.254492282867432
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.457777976989746,
+   "meanAbsoluteError": 5.628233432769775
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal21",
+   "rmse": 10.470763206481934,
+   "meanAbsoluteError": 6.167933940887451
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal02",
+   "rmse": 10.473631858825684,
+   "meanAbsoluteError": 5.773780345916748
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.479166984558105,
+   "meanAbsoluteError": 5.611215114593506
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.479743003845215,
+   "meanAbsoluteError": 5.72576379776001
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal20",
+   "rmse": 10.491716384887695,
+   "meanAbsoluteError": 5.6109418869018555
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.53098201751709,
+   "meanAbsoluteError": 5.6597137451171875
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal20",
+   "rmse": 10.549930572509766,
+   "meanAbsoluteError": 5.620954990386963
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal28",
+   "rmse": 10.564879417419434,
+   "meanAbsoluteError": 6.226744651794434
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.59952163696289,
+   "meanAbsoluteError": 5.5737762451171875
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.605823516845703,
+   "meanAbsoluteError": 5.702430725097656
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.614730834960938,
+   "meanAbsoluteError": 5.718203067779541
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.632944107055664,
+   "meanAbsoluteError": 5.559782981872559
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.634125709533691,
+   "meanAbsoluteError": 5.68657112121582
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal17",
+   "rmse": 10.634663581848145,
+   "meanAbsoluteError": 6.289040565490723
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal14",
+   "rmse": 10.655731201171875,
+   "meanAbsoluteError": 6.245173454284668
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal15",
+   "rmse": 10.667657852172852,
+   "meanAbsoluteError": 6.398042678833008
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal24",
+   "rmse": 10.66845417022705,
+   "meanAbsoluteError": 5.868593692779541
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.673449516296387,
+   "meanAbsoluteError": 5.553814888000488
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.673908233642578,
+   "meanAbsoluteError": 5.784327030181885
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal17",
+   "rmse": 10.70838737487793,
+   "meanAbsoluteError": 5.798685073852539
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.718063354492188,
+   "meanAbsoluteError": 5.820295333862305
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal10",
+   "rmse": 10.721209526062012,
+   "meanAbsoluteError": 6.298919200897217
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal10",
+   "rmse": 10.727338790893555,
+   "meanAbsoluteError": 6.335355758666992
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal28",
+   "rmse": 10.727453231811523,
+   "meanAbsoluteError": 6.272456645965576
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal16",
+   "rmse": 10.736695289611816,
+   "meanAbsoluteError": 5.751414775848389
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal10",
+   "rmse": 10.747257232666016,
+   "meanAbsoluteError": 6.339587688446045
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal11",
+   "rmse": 10.751855850219727,
+   "meanAbsoluteError": 6.3822832107543945
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal10",
+   "rmse": 10.753704071044922,
+   "meanAbsoluteError": 6.351736068725586
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal05",
+   "rmse": 10.755328178405762,
+   "meanAbsoluteError": 6.319488048553467
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.757586479187012,
+   "meanAbsoluteError": 5.808085918426514
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal12",
+   "rmse": 10.759790420532227,
+   "meanAbsoluteError": 6.478324890136719
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.765851020812988,
+   "meanAbsoluteError": 5.699670314788818
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_Canal28",
+   "rmse": 10.776313781738281,
+   "meanAbsoluteError": 5.771162986755371
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal07",
+   "rmse": 10.881597518920898,
+   "meanAbsoluteError": 5.730759620666504
+  },
+  {
+   "first": "HomeThorn_Canal24",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.896799087524414,
+   "meanAbsoluteError": 5.8602519035339355
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal22",
+   "rmse": 10.899725914001465,
+   "meanAbsoluteError": 6.495815753936768
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal10",
+   "rmse": 10.900749206542969,
+   "meanAbsoluteError": 6.408541679382324
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal13",
+   "rmse": 10.91821002960205,
+   "meanAbsoluteError": 6.386237144470215
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal18",
+   "rmse": 10.93643569946289,
+   "meanAbsoluteError": 6.458585262298584
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal23",
+   "rmse": 10.96713924407959,
+   "meanAbsoluteError": 5.874561786651611
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal26",
+   "rmse": 10.997466087341309,
+   "meanAbsoluteError": 5.750911235809326
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal21",
+   "rmse": 11.018444061279297,
+   "meanAbsoluteError": 6.554713726043701
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal15",
+   "rmse": 11.02344036102295,
+   "meanAbsoluteError": 6.398589611053467
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal05",
+   "rmse": 11.06097412109375,
+   "meanAbsoluteError": 6.537560939788818
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.063159942626953,
+   "meanAbsoluteError": 6.377708435058594
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.080954551696777,
+   "meanAbsoluteError": 5.865208148956299
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal17",
+   "rmse": 11.089029312133789,
+   "meanAbsoluteError": 6.375221252441406
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal11",
+   "rmse": 11.098639488220215,
+   "meanAbsoluteError": 6.307465076446533
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal06",
+   "rmse": 11.103180885314941,
+   "meanAbsoluteError": 6.129674434661865
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.140456199645996,
+   "meanAbsoluteError": 5.85961389541626
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.144116401672363,
+   "meanAbsoluteError": 5.943064212799072
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal14",
+   "rmse": 11.155198097229004,
+   "meanAbsoluteError": 6.556527614593506
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal20",
+   "rmse": 11.166518211364746,
+   "meanAbsoluteError": 6.671176433563232
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.166606903076172,
+   "meanAbsoluteError": 6.589930534362793
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal05",
+   "rmse": 11.17087459564209,
+   "meanAbsoluteError": 6.613111972808838
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal26",
+   "rmse": 11.202173233032227,
+   "meanAbsoluteError": 6.054327487945557
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.206068992614746,
+   "meanAbsoluteError": 6.5250349044799805
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.206562042236328,
+   "meanAbsoluteError": 6.468563556671143
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.213470458984375,
+   "meanAbsoluteError": 6.6035284996032715
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.223811149597168,
+   "meanAbsoluteError": 6.551718711853027
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal06",
+   "rmse": 11.233776092529297,
+   "meanAbsoluteError": 6.715946197509766
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal07",
+   "rmse": 11.291031837463379,
+   "meanAbsoluteError": 6.6967620849609375
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal24",
+   "rmse": 11.294096946716309,
+   "meanAbsoluteError": 6.58859395980835
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal10",
+   "rmse": 11.34312629699707,
+   "meanAbsoluteError": 6.5762152671813965
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal24",
+   "rmse": 11.3450927734375,
+   "meanAbsoluteError": 5.972595691680908
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.407816886901855,
+   "meanAbsoluteError": 6.024227619171143
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal17",
+   "rmse": 11.414141654968262,
+   "meanAbsoluteError": 6.65043830871582
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal13",
+   "rmse": 11.424582481384277,
+   "meanAbsoluteError": 6.599422931671143
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.505431175231934,
+   "meanAbsoluteError": 6.183775901794434
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal15",
+   "rmse": 11.511602401733398,
+   "meanAbsoluteError": 6.631557941436768
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal10",
+   "rmse": 11.512616157531738,
+   "meanAbsoluteError": 6.61789083480835
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal20",
+   "rmse": 11.525566101074219,
+   "meanAbsoluteError": 6.6684417724609375
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.552433013916016,
+   "meanAbsoluteError": 6.113259315490723
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal26",
+   "rmse": 11.555448532104492,
+   "meanAbsoluteError": 6.750329971313477
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal16",
+   "rmse": 11.577178001403809,
+   "meanAbsoluteError": 6.079669952392578
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal16",
+   "rmse": 11.600014686584473,
+   "meanAbsoluteError": 6.2318878173828125
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal10",
+   "rmse": 11.64736270904541,
+   "meanAbsoluteError": 6.830047607421875
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal10",
+   "rmse": 11.662069320678711,
+   "meanAbsoluteError": 6.736414909362793
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.670371055603027,
+   "meanAbsoluteError": 6.150130271911621
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal24",
+   "rmse": 11.689852714538574,
+   "meanAbsoluteError": 6.618619918823242
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.732734680175781,
+   "meanAbsoluteError": 6.762300491333008
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal12",
+   "rmse": 11.752196311950684,
+   "meanAbsoluteError": 6.8114237785339355
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal23",
+   "rmse": 11.764294624328613,
+   "meanAbsoluteError": 6.045633792877197
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_Canal24",
+   "rmse": 11.830317497253418,
+   "meanAbsoluteError": 6.259678840637207
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal27",
+   "rmse": 11.837334632873535,
+   "meanAbsoluteError": 6.982795238494873
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal10",
+   "rmse": 11.851133346557617,
+   "meanAbsoluteError": 6.798611164093018
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal25",
+   "rmse": 11.863688468933105,
+   "meanAbsoluteError": 7.234583377838135
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal27",
+   "rmse": 11.873641967773438,
+   "meanAbsoluteError": 6.852795124053955
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal16",
+   "rmse": 11.88762092590332,
+   "meanAbsoluteError": 6.93894100189209
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal26",
+   "rmse": 11.901250839233398,
+   "meanAbsoluteError": 6.809210300445557
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal27",
+   "rmse": 11.988027572631836,
+   "meanAbsoluteError": 7.010312557220459
+  },
+  {
+   "first": "HomeThorn_Canal27",
+   "second": "HomeThorn_Canal28",
+   "rmse": 12.029452323913574,
+   "meanAbsoluteError": 6.781258583068848
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal20",
+   "rmse": 12.03388786315918,
+   "meanAbsoluteError": 7.0775041580200195
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.078351020812988,
+   "meanAbsoluteError": 7.038198947906494
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.092241287231445,
+   "meanAbsoluteError": 7.035399436950684
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal23",
+   "rmse": 12.112632751464844,
+   "meanAbsoluteError": 6.3524394035339355
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal12",
+   "rmse": 12.145486831665039,
+   "meanAbsoluteError": 6.938992977142334
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.154635429382324,
+   "meanAbsoluteError": 6.9780988693237305
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal12",
+   "rmse": 12.161023139953613,
+   "meanAbsoluteError": 7.158407211303711
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.161955833435059,
+   "meanAbsoluteError": 6.966345310211182
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal24",
+   "rmse": 12.168374061584473,
+   "meanAbsoluteError": 6.925156116485596
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.178557395935059,
+   "meanAbsoluteError": 7.057612895965576
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal26",
+   "rmse": 12.261136054992676,
+   "meanAbsoluteError": 6.9086198806762695
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal25",
+   "rmse": 12.272261619567871,
+   "meanAbsoluteError": 7.6575822830200195
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal23",
+   "rmse": 12.305394172668457,
+   "meanAbsoluteError": 6.4731035232543945
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.337739944458008,
+   "meanAbsoluteError": 7.1444010734558105
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal16",
+   "rmse": 12.340140342712402,
+   "meanAbsoluteError": 7.096536636352539
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.34687328338623,
+   "meanAbsoluteError": 7.264431476593018
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal23",
+   "rmse": 12.403457641601562,
+   "meanAbsoluteError": 7.2167534828186035
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.43677043914795,
+   "meanAbsoluteError": 7.189752578735352
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.609360694885254,
+   "meanAbsoluteError": 7.178346157073975
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.64211368560791,
+   "meanAbsoluteError": 7.202990531921387
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal23",
+   "rmse": 12.660511016845703,
+   "meanAbsoluteError": 7.113368034362793
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.677345275878906,
+   "meanAbsoluteError": 7.203949451446533
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.761943817138672,
+   "meanAbsoluteError": 7.313732624053955
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal16",
+   "rmse": 12.808123588562012,
+   "meanAbsoluteError": 7.347578048706055
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.88509750366211,
+   "meanAbsoluteError": 7.404210090637207
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal27",
+   "rmse": 12.993500709533691,
+   "meanAbsoluteError": 7.371410369873047
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.041129112243652,
+   "meanAbsoluteError": 7.596097946166992
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal23",
+   "rmse": 13.18187427520752,
+   "meanAbsoluteError": 7.475225925445557
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.20942497253418,
+   "meanAbsoluteError": 7.554661273956299
+  },
+  {
+   "first": "HomeThorn_Canal24",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.30109691619873,
+   "meanAbsoluteError": 7.621788024902344
+  },
+  {
+   "first": "HomeThorn_Canal26",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.43179702758789,
+   "meanAbsoluteError": 7.590460300445557
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.538339614868164,
+   "meanAbsoluteError": 7.6617536544799805
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_Canal27",
+   "rmse": 13.671624183654785,
+   "meanAbsoluteError": 7.930260181427002
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 16.456541061401367,
+   "meanAbsoluteError": 8.984349250793457
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_OldKeep",
+   "rmse": 16.474910736083984,
+   "meanAbsoluteError": 8.967904090881348
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_TollClerk",
+   "rmse": 16.913665771484375,
+   "meanAbsoluteError": 9.313532829284668
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal25",
+   "rmse": 17.269834518432617,
+   "meanAbsoluteError": 12.104578971862793
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal25",
+   "rmse": 17.289350509643555,
+   "meanAbsoluteError": 11.996015548706055
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_ConclaveOne",
+   "rmse": 17.915496826171875,
+   "meanAbsoluteError": 12.686410903930664
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 17.990272521972656,
+   "meanAbsoluteError": 13.025720596313477
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 17.998550415039062,
+   "meanAbsoluteError": 12.998311996459961
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 18.040708541870117,
+   "meanAbsoluteError": 12.853854179382324
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal05",
+   "rmse": 18.09377670288086,
+   "meanAbsoluteError": 10.733450889587402
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal10",
+   "rmse": 18.29084587097168,
+   "meanAbsoluteError": 11.02633285522461
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal18",
+   "rmse": 18.424917221069336,
+   "meanAbsoluteError": 11.342469215393066
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal05",
+   "rmse": 18.499038696289062,
+   "meanAbsoluteError": 11.090468406677246
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 18.563186645507812,
+   "meanAbsoluteError": 11.073810577392578
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 18.579362869262695,
+   "meanAbsoluteError": 11.139383316040039
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal10",
+   "rmse": 18.604248046875,
+   "meanAbsoluteError": 11.147066116333008
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal24",
+   "rmse": 18.62360954284668,
+   "meanAbsoluteError": 11.412191390991211
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal22",
+   "rmse": 18.630657196044922,
+   "meanAbsoluteError": 11.518927574157715
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal28",
+   "rmse": 18.734235763549805,
+   "meanAbsoluteError": 11.56558609008789
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_HideStore",
+   "rmse": 18.777788162231445,
+   "meanAbsoluteError": 11.564274787902832
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal03",
+   "rmse": 18.797115325927734,
+   "meanAbsoluteError": 11.631449699401855
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal21",
+   "rmse": 18.817707061767578,
+   "meanAbsoluteError": 11.575472831726074
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal14",
+   "rmse": 18.83016014099121,
+   "meanAbsoluteError": 11.685482025146484
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal17",
+   "rmse": 18.839191436767578,
+   "meanAbsoluteError": 11.597421646118164
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal08",
+   "rmse": 18.83953094482422,
+   "meanAbsoluteError": 11.687530517578125
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 18.85905647277832,
+   "meanAbsoluteError": 11.715243339538574
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal15",
+   "rmse": 18.876461029052734,
+   "meanAbsoluteError": 11.722031593322754
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal27",
+   "rmse": 18.902177810668945,
+   "meanAbsoluteError": 11.581028938293457
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal12",
+   "rmse": 18.969911575317383,
+   "meanAbsoluteError": 11.454118728637695
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal12",
+   "rmse": 19.070817947387695,
+   "meanAbsoluteError": 11.416857719421387
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal11",
+   "rmse": 19.090978622436523,
+   "meanAbsoluteError": 11.738363265991211
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal13",
+   "rmse": 19.094663619995117,
+   "meanAbsoluteError": 11.798645973205566
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal09",
+   "rmse": 19.10206413269043,
+   "meanAbsoluteError": 11.852843284606934
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 19.119041442871094,
+   "meanAbsoluteError": 11.437760353088379
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal02",
+   "rmse": 19.20825958251953,
+   "meanAbsoluteError": 11.906523704528809
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal04",
+   "rmse": 19.20846939086914,
+   "meanAbsoluteError": 11.939943313598633
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal20",
+   "rmse": 19.256893157958984,
+   "meanAbsoluteError": 11.902673721313477
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal20",
+   "rmse": 19.259302139282227,
+   "meanAbsoluteError": 11.744935035705566
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal07",
+   "rmse": 19.282548904418945,
+   "meanAbsoluteError": 11.962035179138184
+  },
+  {
+   "first": "HomeThorn_Canal27",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 19.519519805908203,
+   "meanAbsoluteError": 11.988715171813965
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal27",
+   "rmse": 19.520885467529297,
+   "meanAbsoluteError": 11.901206970214844
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal05",
+   "rmse": 19.52178382873535,
+   "meanAbsoluteError": 12.318511009216309
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 19.55830955505371,
+   "meanAbsoluteError": 12.196831703186035
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal10",
+   "rmse": 19.567996978759766,
+   "meanAbsoluteError": 12.23108959197998
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal22",
+   "rmse": 19.594318389892578,
+   "meanAbsoluteError": 12.084540367126465
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal06",
+   "rmse": 19.711261749267578,
+   "meanAbsoluteError": 12.303624153137207
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal26",
+   "rmse": 19.715843200683594,
+   "meanAbsoluteError": 12.279292106628418
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal12",
+   "rmse": 19.7504940032959,
+   "meanAbsoluteError": 12.37844181060791
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal21",
+   "rmse": 19.775964736938477,
+   "meanAbsoluteError": 12.139886856079102
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 19.786006927490234,
+   "meanAbsoluteError": 12.18220043182373
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal06",
+   "rmse": 19.79817771911621,
+   "meanAbsoluteError": 12.153636932373047
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal28",
+   "rmse": 19.846492767333984,
+   "meanAbsoluteError": 12.18199634552002
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal16",
+   "rmse": 19.86607551574707,
+   "meanAbsoluteError": 12.222474098205566
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal21",
+   "rmse": 19.88140296936035,
+   "meanAbsoluteError": 12.216584205627441
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal14",
+   "rmse": 19.8984375,
+   "meanAbsoluteError": 12.296849250793457
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal03",
+   "rmse": 19.92021942138672,
+   "meanAbsoluteError": 12.351749420166016
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal18",
+   "rmse": 19.93092155456543,
+   "meanAbsoluteError": 12.377604484558105
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal26",
+   "rmse": 19.932573318481445,
+   "meanAbsoluteError": 12.013697624206543
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal22",
+   "rmse": 19.94635581970215,
+   "meanAbsoluteError": 12.552096366882324
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal08",
+   "rmse": 19.985506057739258,
+   "meanAbsoluteError": 12.38424015045166
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal16",
+   "rmse": 19.99505615234375,
+   "meanAbsoluteError": 12.531081199645996
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal14",
+   "rmse": 19.997346878051758,
+   "meanAbsoluteError": 12.438867568969727
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.009737014770508,
+   "meanAbsoluteError": 12.373984336853027
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal11",
+   "rmse": 20.057161331176758,
+   "meanAbsoluteError": 12.336883544921875
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal08",
+   "rmse": 20.06749153137207,
+   "meanAbsoluteError": 12.45203971862793
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal22",
+   "rmse": 20.089000701904297,
+   "meanAbsoluteError": 12.35033893585205
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 20.100404739379883,
+   "meanAbsoluteError": 12.425151824951172
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal02",
+   "rmse": 20.10965347290039,
+   "meanAbsoluteError": 12.28876781463623
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal28",
+   "rmse": 20.118789672851562,
+   "meanAbsoluteError": 12.592000961303711
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal15",
+   "rmse": 20.11894416809082,
+   "meanAbsoluteError": 12.370976448059082
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal09",
+   "rmse": 20.119407653808594,
+   "meanAbsoluteError": 12.451918601989746
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal18",
+   "rmse": 20.12750816345215,
+   "meanAbsoluteError": 12.584648132324219
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal04",
+   "rmse": 20.133085250854492,
+   "meanAbsoluteError": 12.439175605773926
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 20.141754150390625,
+   "meanAbsoluteError": 12.552882194519043
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal17",
+   "rmse": 20.145824432373047,
+   "meanAbsoluteError": 12.435169219970703
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal09",
+   "rmse": 20.152360916137695,
+   "meanAbsoluteError": 12.596123695373535
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.18091583251953,
+   "meanAbsoluteError": 12.496458053588867
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal13",
+   "rmse": 20.183115005493164,
+   "meanAbsoluteError": 12.322895050048828
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.206207275390625,
+   "meanAbsoluteError": 12.473316192626953
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal13",
+   "rmse": 20.220230102539062,
+   "meanAbsoluteError": 12.453923225402832
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.229093551635742,
+   "meanAbsoluteError": 12.540390968322754
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_HideStore",
+   "rmse": 20.252336502075195,
+   "meanAbsoluteError": 12.463993072509766
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal28",
+   "rmse": 20.25994300842285,
+   "meanAbsoluteError": 12.579540252685547
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal03",
+   "rmse": 20.264781951904297,
+   "meanAbsoluteError": 12.650712013244629
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal21",
+   "rmse": 20.280467987060547,
+   "meanAbsoluteError": 12.61658000946045
+  },
+  {
+   "first": "HomeThorn_Canal28",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.28460121154785,
+   "meanAbsoluteError": 12.683428764343262
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal11",
+   "rmse": 20.311033248901367,
+   "meanAbsoluteError": 12.715689659118652
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal15",
+   "rmse": 20.33848762512207,
+   "meanAbsoluteError": 12.721579551696777
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal14",
+   "rmse": 20.362873077392578,
+   "meanAbsoluteError": 12.655121803283691
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal18",
+   "rmse": 20.37417984008789,
+   "meanAbsoluteError": 12.560737609863281
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal17",
+   "rmse": 20.374847412109375,
+   "meanAbsoluteError": 12.770225524902344
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_HideStore",
+   "rmse": 20.383615493774414,
+   "meanAbsoluteError": 12.628320693969727
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.388803482055664,
+   "meanAbsoluteError": 12.720056533813477
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 20.3925724029541,
+   "meanAbsoluteError": 12.834375381469727
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.40155792236328,
+   "meanAbsoluteError": 12.685165405273438
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal23",
+   "rmse": 20.425792694091797,
+   "meanAbsoluteError": 12.784778594970703
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.427928924560547,
+   "meanAbsoluteError": 12.791519165039062
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal09",
+   "rmse": 20.430166244506836,
+   "meanAbsoluteError": 12.721614837646484
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal24",
+   "rmse": 20.432880401611328,
+   "meanAbsoluteError": 12.689739227294922
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.461702346801758,
+   "meanAbsoluteError": 12.732195854187012
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal23",
+   "rmse": 20.463682174682617,
+   "meanAbsoluteError": 12.625381469726562
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.506725311279297,
+   "meanAbsoluteError": 12.85346794128418
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal07",
+   "rmse": 20.532787322998047,
+   "meanAbsoluteError": 12.684687614440918
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal11",
+   "rmse": 20.572364807128906,
+   "meanAbsoluteError": 12.78154468536377
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal15",
+   "rmse": 20.583093643188477,
+   "meanAbsoluteError": 12.767547607421875
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.58353042602539,
+   "meanAbsoluteError": 12.826119422912598
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal08",
+   "rmse": 20.595861434936523,
+   "meanAbsoluteError": 12.84858512878418
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 20.597990036010742,
+   "meanAbsoluteError": 12.854206085205078
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.600961685180664,
+   "meanAbsoluteError": 12.805846214294434
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal27",
+   "rmse": 20.611778259277344,
+   "meanAbsoluteError": 13.187721252441406
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal20",
+   "rmse": 20.615522384643555,
+   "meanAbsoluteError": 13.003385543823242
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal04",
+   "rmse": 20.636402130126953,
+   "meanAbsoluteError": 12.95692253112793
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.644948959350586,
+   "meanAbsoluteError": 12.806775093078613
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal02",
+   "rmse": 20.66787338256836,
+   "meanAbsoluteError": 12.873906135559082
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.68074607849121,
+   "meanAbsoluteError": 12.98412799835205
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 20.684877395629883,
+   "meanAbsoluteError": 13.03946590423584
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal17",
+   "rmse": 20.685571670532227,
+   "meanAbsoluteError": 12.890308380126953
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal07",
+   "rmse": 20.69194793701172,
+   "meanAbsoluteError": 12.992192268371582
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.7152042388916,
+   "meanAbsoluteError": 12.894674301147461
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal24",
+   "rmse": 20.719385147094727,
+   "meanAbsoluteError": 13.0764799118042
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal03",
+   "rmse": 20.719972610473633,
+   "meanAbsoluteError": 12.978259086608887
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_HideStore",
+   "rmse": 20.722936630249023,
+   "meanAbsoluteError": 12.85012149810791
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.731061935424805,
+   "meanAbsoluteError": 12.967764854431152
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal20",
+   "rmse": 20.734195709228516,
+   "meanAbsoluteError": 12.810395240783691
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal04",
+   "rmse": 20.749853134155273,
+   "meanAbsoluteError": 12.85367202758789
+  },
+  {
+   "first": "HomeThorn_Canal24",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.819204330444336,
+   "meanAbsoluteError": 13.000781059265137
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal02",
+   "rmse": 20.83049964904785,
+   "meanAbsoluteError": 13.063980102539062
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.853872299194336,
+   "meanAbsoluteError": 12.981736183166504
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 20.904525756835938,
+   "meanAbsoluteError": 13.163342475891113
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal13",
+   "rmse": 20.917964935302734,
+   "meanAbsoluteError": 13.055230140686035
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal24",
+   "rmse": 20.930999755859375,
+   "meanAbsoluteError": 13.136528015136719
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal06",
+   "rmse": 20.95583724975586,
+   "meanAbsoluteError": 13.181453704833984
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 21.00360870361328,
+   "meanAbsoluteError": 13.129687309265137
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal07",
+   "rmse": 21.04706573486328,
+   "meanAbsoluteError": 13.203888893127441
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal06",
+   "rmse": 21.088214874267578,
+   "meanAbsoluteError": 13.164149284362793
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 21.09113311767578,
+   "meanAbsoluteError": 13.248958587646484
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal26",
+   "rmse": 21.10021209716797,
+   "meanAbsoluteError": 13.245247840881348
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal16",
+   "rmse": 21.164737701416016,
+   "meanAbsoluteError": 13.42320728302002
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 21.1777400970459,
+   "meanAbsoluteError": 13.294426918029785
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal16",
+   "rmse": 21.22954750061035,
+   "meanAbsoluteError": 13.281961441040039
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal23",
+   "rmse": 21.251949310302734,
+   "meanAbsoluteError": 13.44897174835205
+  },
+  {
+   "first": "HomeThorn_Canal26",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 21.313814163208008,
+   "meanAbsoluteError": 13.401397705078125
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal26",
+   "rmse": 21.314395904541016,
+   "meanAbsoluteError": 13.329957008361816
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 21.38850975036621,
+   "meanAbsoluteError": 13.382317543029785
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal05",
+   "rmse": 21.568035125732422,
+   "meanAbsoluteError": 13.669279098510742
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal10",
+   "rmse": 21.74462890625,
+   "meanAbsoluteError": 13.716388702392578
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal23",
+   "rmse": 21.770755767822266,
+   "meanAbsoluteError": 13.585000038146973
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal12",
+   "rmse": 22.26114273071289,
+   "meanAbsoluteError": 14.061327934265137
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal27",
+   "rmse": 22.522050857543945,
+   "meanAbsoluteError": 14.355077743530273
+  },
+  {
+   "first": "HomeThorn_Canal23",
+   "second": "HomeThorn_Canal25",
+   "rmse": 23.957672119140625,
+   "meanAbsoluteError": 16.782941818237305
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal27",
+   "rmse": 24.13038444519043,
+   "meanAbsoluteError": 16.65542984008789
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal27",
+   "rmse": 24.36719512939453,
+   "meanAbsoluteError": 16.907169342041016
+  },
+  {
+   "first": "HomeThorn_TwoLanterns",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.45741081237793,
+   "meanAbsoluteError": 17.371723175048828
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal23",
+   "rmse": 24.505176544189453,
+   "meanAbsoluteError": 18.289766311645508
+  },
+  {
+   "first": "HomeThorn_Canal16",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.657041549682617,
+   "meanAbsoluteError": 17.381526947021484
+  },
+  {
+   "first": "HomeThorn_Canal24",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.675209045410156,
+   "meanAbsoluteError": 17.447952270507812
+  },
+  {
+   "first": "HomeThorn_Canal11",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.712665557861328,
+   "meanAbsoluteError": 17.367544174194336
+  },
+  {
+   "first": "HomeThorn_Canal25",
+   "second": "HomeThorn_Canal26",
+   "rmse": 24.726200103759766,
+   "meanAbsoluteError": 17.391345977783203
+  },
+  {
+   "first": "HomeThorn_Canal07",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.726638793945312,
+   "meanAbsoluteError": 17.484054565429688
+  },
+  {
+   "first": "HomeThorn_Canal06",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.748746871948242,
+   "meanAbsoluteError": 17.424243927001953
+  },
+  {
+   "first": "HomeThorn_Canal20",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.76221466064453,
+   "meanAbsoluteError": 17.409387588500977
+  },
+  {
+   "first": "HomeThorn_Canal02",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.842073440551758,
+   "meanAbsoluteError": 17.585460662841797
+  },
+  {
+   "first": "HomeThorn_Canal17",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.858915328979492,
+   "meanAbsoluteError": 17.504552841186523
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal26",
+   "rmse": 24.863643646240234,
+   "meanAbsoluteError": 18.63628387451172
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal23",
+   "rmse": 24.86777687072754,
+   "meanAbsoluteError": 18.414770126342773
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal12",
+   "rmse": 24.877140045166016,
+   "meanAbsoluteError": 17.308130264282227
+  },
+  {
+   "first": "HomeThorn_Canal13",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.895395278930664,
+   "meanAbsoluteError": 17.523815155029297
+  },
+  {
+   "first": "HomeThorn_Canal15",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.90473175048828,
+   "meanAbsoluteError": 17.54999542236328
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 24.906768798828125,
+   "meanAbsoluteError": 18.75181770324707
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_WestForge",
+   "rmse": 24.924049377441406,
+   "meanAbsoluteError": 17.84760856628418
+  },
+  {
+   "first": "HomeThorn_Canal09",
+   "second": "HomeThorn_Canal25",
+   "rmse": 24.928342819213867,
+   "meanAbsoluteError": 17.669809341430664
+  },
+  {
+   "first": "HomeThorn_Canal25",
+   "second": "HomeThorn_Canal28",
+   "rmse": 24.93172836303711,
+   "meanAbsoluteError": 17.661970138549805
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal16",
+   "rmse": 24.932416915893555,
+   "meanAbsoluteError": 18.5460147857666
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal23",
+   "rmse": 24.94013023376465,
+   "meanAbsoluteError": 17.761566162109375
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal10",
+   "rmse": 24.951580047607422,
+   "meanAbsoluteError": 17.390012741088867
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal24",
+   "rmse": 25.004831314086914,
+   "meanAbsoluteError": 18.742820739746094
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal12",
+   "rmse": 25.021442413330078,
+   "meanAbsoluteError": 17.397361755371094
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal10",
+   "rmse": 25.03985023498535,
+   "meanAbsoluteError": 17.33782958984375
+  },
+  {
+   "first": "HomeThorn_Canal14",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.06056785583496,
+   "meanAbsoluteError": 17.861215591430664
+  },
+  {
+   "first": "HomeThorn_Canal04",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.068464279174805,
+   "meanAbsoluteError": 17.742238998413086
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal27",
+   "rmse": 25.09258460998535,
+   "meanAbsoluteError": 19.06925392150879
+  },
+  {
+   "first": "HomeThorn_Canal03",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.104835510253906,
+   "meanAbsoluteError": 17.87818145751953
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal23",
+   "rmse": 25.107431411743164,
+   "meanAbsoluteError": 17.897005081176758
+  },
+  {
+   "first": "HomeThorn_Canal08",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.11849594116211,
+   "meanAbsoluteError": 17.82979965209961
+  },
+  {
+   "first": "HomeThorn_Canal21",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.119152069091797,
+   "meanAbsoluteError": 17.798402786254883
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal20",
+   "rmse": 25.127119064331055,
+   "meanAbsoluteError": 18.79499626159668
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.13796615600586,
+   "meanAbsoluteError": 17.86330223083496
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal06",
+   "rmse": 25.138896942138672,
+   "meanAbsoluteError": 18.848064422607422
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal07",
+   "rmse": 25.152517318725586,
+   "meanAbsoluteError": 18.916641235351562
+  },
+  {
+   "first": "HomeThorn_Canal25",
+   "second": "HomeThorn_Canal27",
+   "rmse": 25.168182373046875,
+   "meanAbsoluteError": 18.331571578979492
+  },
+  {
+   "first": "HomeThorn_Canal18",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.16893196105957,
+   "meanAbsoluteError": 17.737899780273438
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal13",
+   "rmse": 25.18160629272461,
+   "meanAbsoluteError": 18.997529983520508
+  },
+  {
+   "first": "HomeThorn_HideStore",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.19389533996582,
+   "meanAbsoluteError": 17.80748176574707
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal02",
+   "rmse": 25.201210021972656,
+   "meanAbsoluteError": 18.86737060546875
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal17",
+   "rmse": 25.231895446777344,
+   "meanAbsoluteError": 18.897045135498047
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal11",
+   "rmse": 25.260478973388672,
+   "meanAbsoluteError": 18.926250457763672
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 25.282501220703125,
+   "meanAbsoluteError": 18.207447052001953
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal26",
+   "rmse": 25.286584854125977,
+   "meanAbsoluteError": 18.805429458618164
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal05",
+   "rmse": 25.28932762145996,
+   "meanAbsoluteError": 17.723962783813477
+  },
+  {
+   "first": "HomeThorn_Canal22",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.298389434814453,
+   "meanAbsoluteError": 17.965007781982422
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal09",
+   "rmse": 25.33141326904297,
+   "meanAbsoluteError": 19.12224006652832
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal15",
+   "rmse": 25.352312088012695,
+   "meanAbsoluteError": 19.061185836791992
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal04",
+   "rmse": 25.396406173706055,
+   "meanAbsoluteError": 19.06079864501953
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal05",
+   "rmse": 25.39693832397461,
+   "meanAbsoluteError": 17.73750877380371
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal08",
+   "rmse": 25.39755630493164,
+   "meanAbsoluteError": 19.112335205078125
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal16",
+   "rmse": 25.405832290649414,
+   "meanAbsoluteError": 18.895837783813477
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal14",
+   "rmse": 25.419538497924805,
+   "meanAbsoluteError": 19.164575576782227
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal28",
+   "rmse": 25.42253875732422,
+   "meanAbsoluteError": 19.185199737548828
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_HideStore",
+   "rmse": 25.458845138549805,
+   "meanAbsoluteError": 19.184383392333984
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal21",
+   "rmse": 25.472135543823242,
+   "meanAbsoluteError": 19.17212677001953
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal12",
+   "rmse": 25.48143196105957,
+   "meanAbsoluteError": 19.48539924621582
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal03",
+   "rmse": 25.482515335083008,
+   "meanAbsoluteError": 19.28507423400879
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 25.49091339111328,
+   "meanAbsoluteError": 18.2497615814209
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal18",
+   "rmse": 25.53380584716797,
+   "meanAbsoluteError": 19.23747444152832
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 25.54939842224121,
+   "meanAbsoluteError": 19.32110595703125
+  },
+  {
+   "first": "HomeThorn_Canal12",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.56707000732422,
+   "meanAbsoluteError": 18.627466201782227
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_TollClerk",
+   "rmse": 25.576805114746094,
+   "meanAbsoluteError": 18.117694854736328
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal27",
+   "rmse": 25.587472915649414,
+   "meanAbsoluteError": 19.38890266418457
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal16",
+   "rmse": 25.593290328979492,
+   "meanAbsoluteError": 18.24303436279297
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal06",
+   "rmse": 25.60576820373535,
+   "meanAbsoluteError": 19.146453857421875
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_TwoLanterns",
+   "rmse": 25.635475158691406,
+   "meanAbsoluteError": 19.214054107666016
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.647016525268555,
+   "meanAbsoluteError": 18.46084976196289
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal24",
+   "rmse": 25.649444580078125,
+   "meanAbsoluteError": 18.451940536499023
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal20",
+   "rmse": 25.655475616455078,
+   "meanAbsoluteError": 19.223316192626953
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal22",
+   "rmse": 25.6623592376709,
+   "meanAbsoluteError": 19.355052947998047
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal10",
+   "rmse": 25.67569351196289,
+   "meanAbsoluteError": 19.6173095703125
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal26",
+   "rmse": 25.68818473815918,
+   "meanAbsoluteError": 18.253007888793945
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal24",
+   "rmse": 25.689159393310547,
+   "meanAbsoluteError": 19.111984252929688
+  },
+  {
+   "first": "HomeThorn_Canal10",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.701698303222656,
+   "meanAbsoluteError": 18.6732120513916
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal07",
+   "rmse": 25.703428268432617,
+   "meanAbsoluteError": 19.270967483520508
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 25.734479904174805,
+   "meanAbsoluteError": 18.38749122619629
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal16",
+   "rmse": 25.741426467895508,
+   "meanAbsoluteError": 18.438203811645508
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal07",
+   "rmse": 25.744476318359375,
+   "meanAbsoluteError": 18.3344669342041
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 25.799976348876953,
+   "meanAbsoluteError": 18.36933135986328
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal13",
+   "rmse": 25.84223175048828,
+   "meanAbsoluteError": 18.526935577392578
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal13",
+   "rmse": 25.84986686706543,
+   "meanAbsoluteError": 19.321718215942383
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal11",
+   "rmse": 25.864774703979492,
+   "meanAbsoluteError": 18.626428604125977
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal17",
+   "rmse": 25.868621826171875,
+   "meanAbsoluteError": 19.259357452392578
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal06",
+   "rmse": 25.86916732788086,
+   "meanAbsoluteError": 18.57023048400879
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal02",
+   "rmse": 25.87068748474121,
+   "meanAbsoluteError": 19.302947998046875
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal26",
+   "rmse": 25.87418556213379,
+   "meanAbsoluteError": 18.57313346862793
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal20",
+   "rmse": 25.8822021484375,
+   "meanAbsoluteError": 18.60621452331543
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal28",
+   "rmse": 25.89069366455078,
+   "meanAbsoluteError": 18.4786319732666
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Canal05",
+   "rmse": 25.89693832397461,
+   "meanAbsoluteError": 19.80251693725586
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal11",
+   "rmse": 25.90845489501953,
+   "meanAbsoluteError": 19.289257049560547
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal09",
+   "rmse": 25.925935745239258,
+   "meanAbsoluteError": 19.503616333007812
+  },
+  {
+   "first": "HomeThorn_Canal05",
+   "second": "HomeThorn_Canal25",
+   "rmse": 25.929750442504883,
+   "meanAbsoluteError": 18.95306396484375
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal15",
+   "rmse": 25.93994903564453,
+   "meanAbsoluteError": 19.382091522216797
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal07",
+   "rmse": 25.94136619567871,
+   "meanAbsoluteError": 18.563976287841797
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal06",
+   "rmse": 25.949495315551758,
+   "meanAbsoluteError": 18.681623458862305
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal02",
+   "rmse": 25.958599090576172,
+   "meanAbsoluteError": 18.605716705322266
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal11",
+   "rmse": 25.959611892700195,
+   "meanAbsoluteError": 18.587074279785156
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal20",
+   "rmse": 25.9698543548584,
+   "meanAbsoluteError": 18.586923599243164
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal24",
+   "rmse": 25.97567367553711,
+   "meanAbsoluteError": 18.69224739074707
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal15",
+   "rmse": 25.982135772705078,
+   "meanAbsoluteError": 18.672439575195312
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal17",
+   "rmse": 25.985980987548828,
+   "meanAbsoluteError": 18.6430721282959
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal09",
+   "rmse": 26.00006866455078,
+   "meanAbsoluteError": 18.805803298950195
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal04",
+   "rmse": 26.020456314086914,
+   "meanAbsoluteError": 18.702486038208008
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_OldKeep",
+   "rmse": 26.021289825439453,
+   "meanAbsoluteError": 18.698585510253906
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal28",
+   "rmse": 26.022968292236328,
+   "meanAbsoluteError": 19.579622268676758
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal04",
+   "rmse": 26.027429580688477,
+   "meanAbsoluteError": 19.441532135009766
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal12",
+   "rmse": 26.03025245666504,
+   "meanAbsoluteError": 19.73337173461914
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 26.030941009521484,
+   "meanAbsoluteError": 18.47640609741211
+  },
+  {
+   "first": "HomeThorn_SaintRoris",
+   "second": "HomeThorn_Canal01",
+   "rmse": 26.03593635559082,
+   "meanAbsoluteError": 18.276948928833008
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal13",
+   "rmse": 26.052494049072266,
+   "meanAbsoluteError": 18.699188232421875
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal14",
+   "rmse": 26.05396270751953,
+   "meanAbsoluteError": 18.86429214477539
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 26.073177337646484,
+   "meanAbsoluteError": 18.519926071166992
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal21",
+   "rmse": 26.08285140991211,
+   "meanAbsoluteError": 19.521541595458984
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal03",
+   "rmse": 26.085681915283203,
+   "meanAbsoluteError": 19.62698745727539
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal17",
+   "rmse": 26.08810806274414,
+   "meanAbsoluteError": 18.66571617126465
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal14",
+   "rmse": 26.09107208251953,
+   "meanAbsoluteError": 19.67259979248047
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_HideStore",
+   "rmse": 26.094478607177734,
+   "meanAbsoluteError": 19.617921829223633
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 26.098262786865234,
+   "meanAbsoluteError": 18.639249801635742
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal02",
+   "rmse": 26.103256225585938,
+   "meanAbsoluteError": 18.74993133544922
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal28",
+   "rmse": 26.10379409790039,
+   "meanAbsoluteError": 18.82712745666504
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal08",
+   "rmse": 26.10823631286621,
+   "meanAbsoluteError": 19.594743728637695
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 26.121912002563477,
+   "meanAbsoluteError": 19.60466957092285
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_ResinShop",
+   "rmse": 26.123506546020508,
+   "meanAbsoluteError": 18.75260353088379
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal09",
+   "rmse": 26.185068130493164,
+   "meanAbsoluteError": 18.85770034790039
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal14",
+   "rmse": 26.191356658935547,
+   "meanAbsoluteError": 18.820764541625977
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal18",
+   "rmse": 26.19431495666504,
+   "meanAbsoluteError": 19.710369110107422
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal08",
+   "rmse": 26.19813346862793,
+   "meanAbsoluteError": 18.95822525024414
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal15",
+   "rmse": 26.20027732849121,
+   "meanAbsoluteError": 18.789648056030273
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal21",
+   "rmse": 26.206806182861328,
+   "meanAbsoluteError": 18.968563079833984
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal03",
+   "rmse": 26.210546493530273,
+   "meanAbsoluteError": 18.984704971313477
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_HideStore",
+   "rmse": 26.22370147705078,
+   "meanAbsoluteError": 18.9190673828125
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal04",
+   "rmse": 26.260967254638672,
+   "meanAbsoluteError": 18.819149017333984
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal10",
+   "rmse": 26.278093338012695,
+   "meanAbsoluteError": 19.93435287475586
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal18",
+   "rmse": 26.281702041625977,
+   "meanAbsoluteError": 19.020933151245117
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal21",
+   "rmse": 26.314607620239258,
+   "meanAbsoluteError": 18.998254776000977
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_HideStore",
+   "rmse": 26.342926025390625,
+   "meanAbsoluteError": 19.010486602783203
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Canal22",
+   "rmse": 26.35430908203125,
+   "meanAbsoluteError": 19.03331184387207
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal22",
+   "rmse": 26.357154846191406,
+   "meanAbsoluteError": 19.872764587402344
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal08",
+   "rmse": 26.35765838623047,
+   "meanAbsoluteError": 18.963584899902344
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal03",
+   "rmse": 26.379528045654297,
+   "meanAbsoluteError": 19.003259658813477
+  },
+  {
+   "first": "HomeThorn_ResinShop",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 26.421363830566406,
+   "meanAbsoluteError": 19.153928756713867
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal18",
+   "rmse": 26.458974838256836,
+   "meanAbsoluteError": 19.174427032470703
+  },
+  {
+   "first": "HomeThorn_GuildGranary",
+   "second": "HomeThorn_Canal22",
+   "rmse": 26.491525650024414,
+   "meanAbsoluteError": 19.158706665039062
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_Canal05",
+   "rmse": 26.501155853271484,
+   "meanAbsoluteError": 20.193485260009766
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_Canal25",
+   "rmse": 26.8568172454834,
+   "meanAbsoluteError": 19.878767013549805
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_WestForge",
+   "rmse": 27.127397537231445,
+   "meanAbsoluteError": 18.005720138549805
+  },
+  {
+   "first": "HomeThorn_Canal25",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 27.146886825561523,
+   "meanAbsoluteError": 20.10835075378418
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_Canal25",
+   "rmse": 27.15041732788086,
+   "meanAbsoluteError": 20.170516967773438
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_WestForge",
+   "rmse": 27.205533981323242,
+   "meanAbsoluteError": 17.959718704223633
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_TollClerk",
+   "rmse": 27.216129302978516,
+   "meanAbsoluteError": 17.996828079223633
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 27.27852439880371,
+   "meanAbsoluteError": 18.087295532226562
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_Nine",
+   "rmse": 28.02682876586914,
+   "meanAbsoluteError": 20.608736038208008
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 28.149234771728516,
+   "meanAbsoluteError": 20.772855758666992
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_Canal25",
+   "rmse": 28.650310516357422,
+   "meanAbsoluteError": 21.79099464416504
+  },
+  {
+   "first": "HomeThorn_ConclaveOne",
+   "second": "HomeThorn_WestForge",
+   "rmse": 29.381431579589844,
+   "meanAbsoluteError": 22.506710052490234
+  },
+  {
+   "first": "HomeThorn_WestForge",
+   "second": "HomeThorn_GuildGranary",
+   "rmse": 29.54388427734375,
+   "meanAbsoluteError": 22.49601173400879
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_Nine",
+   "rmse": 29.970972061157227,
+   "meanAbsoluteError": 22.8634033203125
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_TollClerk",
+   "rmse": 30.001604080200195,
+   "meanAbsoluteError": 23.042509078979492
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 30.230514526367188,
+   "meanAbsoluteError": 23.264427185058594
+  },
+  {
+   "first": "HomeThorn_Riana",
+   "second": "HomeThorn_OldKeep",
+   "rmse": 30.24239158630371,
+   "meanAbsoluteError": 23.397703170776367
+  },
+  {
+   "first": "HomeThorn_Nine",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 30.442636489868164,
+   "meanAbsoluteError": 23.136497497558594
+  },
+  {
+   "first": "HomeThorn_TollClerk",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 30.6044864654541,
+   "meanAbsoluteError": 23.544918060302734
+  },
+  {
+   "first": "HomeThorn_TearFactors",
+   "second": "HomeThorn_MothCaptain",
+   "rmse": 30.7639102935791,
+   "meanAbsoluteError": 23.666549682617188
+  },
+  {
+   "first": "HomeThorn_OldKeep",
+   "second": "HomeThorn_TearFactors",
+   "rmse": 30.80409049987793,
+   "meanAbsoluteError": 23.828134536743164
+  },
+  {
+   "first": "HomeThorn_ThornPalace",
+   "second": "HomeThorn_Vicecanons",
+   "rmse": 38.27619171142578,
+   "meanAbsoluteError": 28.642000198364258
+  }
+ ]
+}

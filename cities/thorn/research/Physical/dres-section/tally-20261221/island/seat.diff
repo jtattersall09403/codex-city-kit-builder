@@ -1,0 +1,11 @@
+--- /workspace/workshop/work/Thorn/src/fixed_counter_trial.py	2026-12-21 18:09:33.826306890 +0000
++++ fit_recessed.py	2026-12-21 18:25:43.091158636 +0000
+@@ -86,7 +86,7 @@
+         assert record['programme']['trade']=='home' and record['programme']['tradition']=='dres'
+         assert record['revision']==roomcheck.digest([atlas/n for n in ('city.json','city0.bin','city1.bin')])
+         # Lower the sunk foot to the collision floor as well as the visual tile.
+-        pose[2]=min(pose[2],floors['collision']['min']+.012)
++        pose[2]=min(pose[2],floors['collision']['min']+.012)-.00125
+     # Old room mesh must be clear above the base. A compact conservative
+     # object bounding box witnesses any hidden collision, floor excluded.
+     for mode in ('0','collision','1'):

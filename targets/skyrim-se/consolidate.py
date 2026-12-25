@@ -160,7 +160,7 @@ def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=(),*,separate=(),mot
   raise ValueError('Choose an existing fixed static without reservations')
  piece=lib[repeat]
  require_local_frame(repeat,piece)
- if piece['sockets'] or any(m in ('leafcards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
+ if piece['sockets'] or any(m in ('leafcards','ricecards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
   raise ValueError('Keep socket, masked and lamp assets independent')
  if batch not in (2,3) or not piece['0'] or len(piece['hulls'])*batch>86:
   raise ValueError('Expected two or three nonempty pieces within the collision budget')
@@ -300,7 +300,7 @@ def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
   require_local_frame(key,piece)
   if key in denied or piece.get('sockets') or not piece['0'] or not piece['1']:
    raise ValueError(('Expected independent static stock with both levels and no sockets',key))
-  if any(m in ('leafcards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
+  if any(m in ('leafcards','ricecards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
    raise ValueError(('Keep masked and lamp stock independent',key))
  for key,x,y,z,a,_,u,v,w in rows:
   if key in chosen and (not np.isfinite([x,y,z,a,u,v,w]).all() or min(u,v,w)<=0):

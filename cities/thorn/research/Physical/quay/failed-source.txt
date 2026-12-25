@@ -1,0 +1,26 @@
+test_bay_opening_and_reuse (test_quay_stock.QuayStock.test_bay_opening_and_reuse) ... ok
+test_bearing_heads (test_quay_stock.QuayStock.test_bearing_heads) ... FAIL
+test_reject_unsupported (test_quay_stock.QuayStock.test_reject_unsupported) ... ok
+test_two_joined_sections (test_quay_stock.QuayStock.test_two_joined_sections) ... FAIL
+
+======================================================================
+FAIL: test_bearing_heads (test_quay_stock.QuayStock.test_bearing_heads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/quay22/src/test_quay_stock.py", line 26, in test_bearing_heads
+    self.assertGreater(len(m),20)
+AssertionError: 12 not greater than 20
+
+======================================================================
+FAIL: test_two_joined_sections (test_quay_stock.QuayStock.test_two_joined_sections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/quay22/src/test_quay_stock.py", line 36, in test_two_joined_sections
+    z=cast(m,p0,[0,0,-1]);self.assertTrue(np.isfinite(z).all());self.assertLessEqual(abs(z).max(),.025)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.188s
+
+FAILED (failures=2)

@@ -29,5 +29,9 @@ class Unseen(unittest.TestCase):
         for clear, left in (((), 0), (('worn',), 2)):
             P = {'House': house()}; unseen.drop(P, [('House', (0, 0, 0), 0., 1., 'h')], self.ground, clear=clear); self.assertEqual(front(P['House']), left)
 
+    def test_a_wall_is_asked_all_over(self):
+        floor = np.array([[[-50, -50, 0], [50, -50, 0], [50, 50, 0]], [[-50, -50, 0], [50, 50, 0], [-50, 50, 0]]], float); wall = box((-5, 0, 0), (5, 1, 6))
+        crates = np.concatenate([box(p-[.5, .3, .5], p+[.5, -.02, .5]) for p in unseen.SPOTS @ wall[4]]); self.assertFalse(unseen.hidden(np.concatenate([floor, wall, crates]), self.ground)[6])          # crates stand before its four points
+
 
 if __name__ == '__main__': unittest.main()

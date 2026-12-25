@@ -1,0 +1,95 @@
+{
+  "MothWatch": {
+    "frontMidProjected_m2": 81.10757601035013,
+    "candidate": {
+      "4": {
+        "projected_m2": 136.98243534123344,
+        "intersectionOverUnion": 0.592102015183955,
+        "missing_m2": 0.0,
+        "extra_m2": 55.87485933088331,
+        "apertureRays": 1247,
+        "filled": 1247
+      },
+      "8": {
+        "projected_m2": 136.98243534123344,
+        "intersectionOverUnion": 0.592102015183955,
+        "missing_m2": 0.0,
+        "extra_m2": 55.87485933088331,
+        "apertureRays": 1247,
+        "filled": 1247
+      }
+    }
+  },
+  "MothWater": {
+    "frontMidProjected_m2": 41.91775177626586,
+    "candidate": {
+      "4": {
+        "projected_m2": 70.53412898334426,
+        "intersectionOverUnion": 0.5942903439860179,
+        "missing_m2": 0.0,
+        "extra_m2": 28.616377207078415,
+        "apertureRays": 1247,
+        "filled": 1247
+      },
+      "8": {
+        "projected_m2": 70.53412898334426,
+        "intersectionOverUnion": 0.5942903439860179,
+        "missing_m2": 0.0,
+        "extra_m2": 28.616377207078415,
+        "apertureRays": 1247,
+        "filled": 1247
+      }
+    }
+  },
+  "MothBay": {
+    "frontMidProjected_m2": 31.378656573997613,
+    "candidate": {
+      "4": {
+        "projected_m2": 33.322469917840635,
+        "intersectionOverUnion": 0.941666588682182,
+        "missing_m2": 0.0,
+        "extra_m2": 1.9438133438430263
+      },
+      "8": {
+        "projected_m2": 33.322469917840635,
+        "intersectionOverUnion": 0.941666588682182,
+        "missing_m2": 0.0,
+        "extra_m2": 1.9438133438430263
+      }
+    }
+  },
+  "MothReturn": {
+    "frontMidProjected_m2": 27.665199586601588,
+    "candidate": {
+      "4": {
+        "projected_m2": 29.171133817463897,
+        "intersectionOverUnion": 0.9483758759503289,
+        "missing_m2": 0.0,
+        "extra_m2": 1.5059342308623078
+      },
+      "8": {
+        "projected_m2": 29.171133817463897,
+        "intersectionOverUnion": 0.9483758759503289,
+        "missing_m2": 0.0,
+        "extra_m2": 1.5059342308623078
+      }
+    }
+  },
+  "MothTower": {
+    "frontMidProjected_m2": 45.895173013746515,
+    "candidate": {
+      "4": {
+        "projected_m2": 51.502548856101384,
+        "intersectionOverUnion": 0.8911243041966347,
+        "missing_m2": 0.0,
+        "extra_m2": 5.607375842354867
+      },
+      "8": {
+        "projected_m2": 51.502548856101384,
+        "intersectionOverUnion": 0.8911243041966347,
+        "missing_m2": 0.0,
+        "extra_m2": 5.607375842354867
+      }
+    }
+  }
+}
