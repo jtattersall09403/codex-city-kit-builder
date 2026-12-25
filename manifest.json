@@ -1,113 +1,113 @@
 {
- "made_at": "7a2c6ab36148c8b557f2a714a28d6bf5f9d478e1",
+ "made_at": "1a3bc1195f52a8109a7e4e4659d99428852a4003",
  "files": {
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsArches.nif": {
-   "bytes": 98028,
-   "sha256": "e74bdfeb1b3de9ebbb8c503db29671a641bb84c6c62668ff86685ce10930a424"
+   "bytes": 98498,
+   "sha256": "fd4e5655d01defec6050c63d07a9de96c083f086118084cc99d6233e047e7292"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsDoors.nif": {
-   "bytes": 60379,
-   "sha256": "2fd277a90a43e39ea7c7ffbbb8c0a0d9d5628d689f906c654e7b12f0a20eab58"
+   "bytes": 60519,
+   "sha256": "c7136bf5a1192501b800ca28447690bc09006bd497ad72e6ad507e037dcee7ec"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsHall.nif": {
-   "bytes": 47514,
-   "sha256": "06247af052fcc1260440d3e4d6e139f352226a5c84fb930349a8c1f8973fdcf7"
+   "bytes": 47636,
+   "sha256": "c3e0267682a6fb5b5bcb7de6d17f88ff1348412da50b6e48539faa72ff9f352d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsHallBoards.nif": {
-   "bytes": 17452,
-   "sha256": "65ac51ebd97d7d17f7b387f0af1d2ba332b87e3c5b02d5fa6026e4d0d21155c8"
+   "bytes": 17414,
+   "sha256": "36008a3d0ec9fa44b892f5dd9b8249846b3935f94b8edace00b67235df6b214e"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsHallFloor.nif": {
-   "bytes": 73414,
-   "sha256": "752cf1f928635e4417b796d94295430701c2814c4c79b6e2d270e536fc5a617e"
+   "bytes": 73682,
+   "sha256": "f3baa8b86639c6a1f83da40c3b6df5e08dbad3aff25d82e47ee14791ba7c7dff"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsHallWalls.nif": {
-   "bytes": 120777,
-   "sha256": "f61427601a9d9fbb05b952754830a14e28c54e1f9bcf0a8d02fe7e3e907f5a96"
+   "bytes": 120739,
+   "sha256": "55eb2ff34eec83e4afdd503a178f5d04979c24f88d5db311655631b8a24fa962"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsHallWindows.nif": {
-   "bytes": 84650,
-   "sha256": "c681d75a20dca57e037fc49ff70cbf77b21811b144ca1dbf5b5852a45d8af106"
+   "bytes": 85691,
+   "sha256": "13385c89f8dee67da25433ab6da8ea44921ab86e44ef635a8f66aafa0f855682"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsLamps.nif": {
    "bytes": 148746,
-   "sha256": "9dfdef3ba305535e9b1eb8025a8c012678138a7181e701c5151739b508d99e16"
+   "sha256": "5e894c29e0192791075539d7469288b9914abe43f19b0c292acfcec28ee14429"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsLoftWalls.nif": {
-   "bytes": 6909,
-   "sha256": "eb58353be309aef35f142803f4b6ee63297544fa6479f6625120dc67427fedf0"
+   "bytes": 7043,
+   "sha256": "8e83050a5ef07839fba293fbfd5cecf410390b596316fed4fbb580c94ae608fa"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsLoftWindows.nif": {
-   "bytes": 82304,
-   "sha256": "4da2b1044bfc2e7571af07ea180afc9213fe1e225901ee70ecfb8d3de1adf54b"
+   "bytes": 81742,
+   "sha256": "733019a21fab77445629f4c24a397cd7fe2001d9abc18730d205aba12e4470ce"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsMending.nif": {
-   "bytes": 43341,
-   "sha256": "47690139fcdacd693665a2aba3b212b3c9c2316e4d0a52aa808c9557b0551e51"
+   "bytes": 43443,
+   "sha256": "6a3725b790948e03492e3cd5ac15e7b1aa692743b47462221d6dc7da88bd5d5d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsRail.nif": {
-   "bytes": 7266,
-   "sha256": "9c8c43971425a02baf6816c2e7a8d3ccb15e14808addbfd12540879f2aae6203"
+   "bytes": 8994,
+   "sha256": "eeecdd5253cb8945088ed25ce5399603261aac21cf6781b0f784052c8ebe5889"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsRoof.nif": {
    "bytes": 37446,
    "sha256": "d414eb7084003f552fda2317e42b6e2731dbd4c296e92ddbb009d49e44e5fbc4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsStair.nif": {
-   "bytes": 39111,
-   "sha256": "f126627b1ecb5c58504bde09de1bddde03fc00bea1e7537155d510a172e686cb"
+   "bytes": 39589,
+   "sha256": "5967e30fda65af8deb4e3257a47d2d847002b49fd44bfebd03120bcf9cab1e8d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultFloor.nif": {
-   "bytes": 71009,
-   "sha256": "8a2e73c8df4935c2053649fa27d3af32552e4096a7fac9ed4e490123f3f6c63d"
+   "bytes": 70677,
+   "sha256": "40741182812b48dedf55d3554b139360f0d00b9866495093350486d59418eea3"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultPiers.nif": {
-   "bytes": 126582,
-   "sha256": "988cb5657cc5406c97f73e524bd55936763dd1c5fb014dfe3e407b53ffe28ebc"
+   "bytes": 126352,
+   "sha256": "2b98c3efb6c3f17aefc386971ac1103dade30f396877969107d24f5b617dac54"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultRibs.nif": {
-   "bytes": 211236,
-   "sha256": "5b020726ac9106bf092b693d3752c216fd53abea08b98ae1e207d65da9e63436"
+   "bytes": 210992,
+   "sha256": "a59ec39d8726644852992c65426f27147e32df25e1c121b96edd8aae2f7e8605"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultWalls.nif": {
-   "bytes": 121888,
-   "sha256": "4187f72b9a97364c01d51af5ac517cfaea1e3c472d3b8be35571c72482dca6cb"
+   "bytes": 121950,
+   "sha256": "bee6d42d6c93fe5ef24bc731d3fdc10a0afafe767ce5e3a1a100e7cfc3d164c0"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultWeb.nif": {
-   "bytes": 31566,
-   "sha256": "9cb6d38f57d6778b490ba317e5c3fe45d4fe6a0345a78a9c9110d971d6a1c1fa"
+   "bytes": 31604,
+   "sha256": "f84ae4500cdb3e007a423fedc7230b47beb4916f7db31e5bc07bf9f97ad55296"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomArmsVaultWindows.nif": {
-   "bytes": 84535,
-   "sha256": "f758375f0d8724a853d8ecea349900996d6d4dc252ea6af1733a7f872d76e067"
+   "bytes": 84623,
+   "sha256": "80d4eae203c13eaea67726eb0287a3b0d9b5faa65bfb1bd3cdebe920320b462b"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksArches.nif": {
-   "bytes": 99578,
-   "sha256": "734c1a811df2a8952571f9c504a69262cdf9c8760d58e3a15f82851688b23d31"
+   "bytes": 100781,
+   "sha256": "2b390f5a30cb93809568bcc30991a94b778024b424dfd3b5242509ed87231520"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksDoors.nif": {
-   "bytes": 60097,
-   "sha256": "2f51ba1cb9b45b45422456f15176cd1b47a8e4e3d55a4162770e26fb0f85ed38"
+   "bytes": 61632,
+   "sha256": "6e9a4156a675663b1e8af618532b20d5ba5a771790eab943f4b08ad6cbd40a9a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksHall.nif": {
-   "bytes": 59926,
-   "sha256": "7af0b7f010b191d6e49d9999645cefe80a5a1ad3f718f44b0044cff391713c1d"
+   "bytes": 60762,
+   "sha256": "0529c026ab823e528c7a2e8c48e82bf391a3f90e8b72266cb5277b9b7aa63e3d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksHallBoards.nif": {
-   "bytes": 17418,
-   "sha256": "4d02829e875b881b74f7af042c5975a1043fd04778b2297944b200b9220ab483"
+   "bytes": 17354,
+   "sha256": "1fbdaa2317178fc3ee99df9709a48cb3dd29f5b4e1284fc9fb6317fefe708a45"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksHallFloor.nif": {
-   "bytes": 94970,
-   "sha256": "ac5f8cd5c08a908e4e8c9a6177bb757c8ac8030886e8aae8828fb4531f6af60b"
+   "bytes": 94664,
+   "sha256": "ad045f1e6e19ababf706defc528030d3f4d399a6b8ca64dd22b64d04495a91b8"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksHallWalls.nif": {
-   "bytes": 125083,
-   "sha256": "00919c60521ac43e0acf7b17fdd7a9e1234442b02ad4dea867c8055cda34d08c"
+   "bytes": 125045,
+   "sha256": "65d90f413bddcb7a58235751f66022c337b182b2222f56a7b44bb33aa9af2610"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksHallWindows.nif": {
-   "bytes": 84922,
-   "sha256": "f85f5beca9abef4ec5d9d72e96398f8bc8f3eecde9e1685f15b649e3d9cf6209"
+   "bytes": 86271,
+   "sha256": "d8c74fab6ade283c66c8a934e600afe6fc74f4434bd3e4e24dd299ad3cf5da34"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksLamps.nif": {
    "bytes": 148750,
@@ -118,156 +118,156 @@
    "sha256": "7715bcee533b522bb7d090f2e056dd2bb31eb94a8199553193a6cf05bd565427"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksLoftWindows.nif": {
-   "bytes": 82302,
-   "sha256": "cc5e7696d3bafd993019983d8bc6d677466ca320f96e4d7df6579bb8cb0b277b"
+   "bytes": 82456,
+   "sha256": "541a9c82b7ba38f477470a5f2faf2f15f2afb38c0ee24e8f067c1eb07ef1d124"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksMending.nif": {
-   "bytes": 44253,
-   "sha256": "a4a2fbdb77e1a05a03e27c93a9ecb869c2343fe36399842df63ed163229e65e6"
+   "bytes": 44425,
+   "sha256": "c116a694a3b5647b32ba6511957c776e65430da7e465e14a5add0d1c531d5be4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksRail.nif": {
-   "bytes": 7206,
-   "sha256": "3e638bdff6f597dae774fc96aebc47913020d1eaf88a72616b2d60262bfd657e"
+   "bytes": 8934,
+   "sha256": "2088262b3491811a13cce254eec07a5d5c56012afaf41d07c3e377382ddea40f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksRoof.nif": {
    "bytes": 39486,
    "sha256": "f281938eda3730004982585965306134e1ae2b18646f431c9b4da230df1bbd8a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksStair.nif": {
-   "bytes": 39191,
-   "sha256": "3ea53df843b9e4c64d19929a7dc18a2f9e11d6f620dc00684868b225657167da"
+   "bytes": 39019,
+   "sha256": "e5c27673cec9a82c754bb94d1d40a4094be64f1fcfae42382a3520ae45117b7f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultFloor.nif": {
-   "bytes": 77307,
-   "sha256": "31d8f1834685f4fe4346e864570c013ef6719feb49739aff4ca8591d129ae798"
+   "bytes": 77511,
+   "sha256": "0b3d522392d0e3296ee5e7ef258b1b1c253a4cc4eb91db695b2094538777c775"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultPiers.nif": {
-   "bytes": 125870,
-   "sha256": "519a6a9897ca165a7daabc29cb3ec4ea9253315cce944a73314b8fdb52ed7b0d"
+   "bytes": 126232,
+   "sha256": "e5d1add63c4e494c73bfeec50084f30baf9a4673389ee19c93756835a8865b54"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultRibs.nif": {
-   "bytes": 239528,
-   "sha256": "29a75117d5892e76fc7e8f012680dd3731a4d458d05cd1d52b5aab422b85cd8d"
+   "bytes": 238776,
+   "sha256": "5587c46ae7ac372a3fa8131ce2aa62370ac01b75e5c336e56481c4e5227b1e89"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultWalls.nif": {
-   "bytes": 125486,
-   "sha256": "a37fc6d65afa0e75b14fdbf703112957407ec3261b5a65c8926c11e289df1243"
+   "bytes": 125358,
+   "sha256": "d4a1938915a2dbd0523f4fbffa90923e8a54d1ee197542175d785d6b193ef0a2"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultWeb.nif": {
-   "bytes": 33586,
-   "sha256": "eca175189d3462d829a891aa23d5073ed74dacb22e2242b12d851b08c00c555d"
+   "bytes": 33624,
+   "sha256": "75623a7b576b78fc955e396ac12ca497902becc5b18f4e4bc7608cdcb0513a86"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBarracksVaultWindows.nif": {
-   "bytes": 84667,
-   "sha256": "80c430b5b7677a97f6f968e53f23a6ce8257878b26f79b0ddf953f084fc32057"
+   "bytes": 84629,
+   "sha256": "53e9bd33490bac4b1ea8befd46f972004a6be5193a5faa90548438a18ef1b0f5"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondArches.nif": {
-   "bytes": 49654,
-   "sha256": "ac907ac856a1a7fbc00ad39225014bb5b9350fa0efdf35535b8562f8854a70c6"
+   "bytes": 49776,
+   "sha256": "45bc1834c0c6b6c10125fcd7d3be21c188f37c0fdddb142a12561d9b05a531de"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondCageBars.nif": {
-   "bytes": 85884,
-   "sha256": "6e5f4982ca91f21da949922fc382d679cbaa911a3892cded19ed731a673e66b6"
+   "bytes": 85642,
+   "sha256": "e7939e746ca0f7b8f5f2460870215b77f50c18c987c7b3cb7d96b5de2b26b676"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondCellBars.nif": {
-   "bytes": 109938,
-   "sha256": "0127eda8126cf5d378936cd6819ddb6c4addb0560d19e075c3f1d206d539951f"
+   "bytes": 109976,
+   "sha256": "54acb0fed2d27c061b30d01766b9f975738aa04612ae605a759fabfc090a80c8"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondCellIrons.nif": {
    "bytes": 291604,
    "sha256": "ec7114c4d200d7bb980e6e0b11ffce22d132e9cd205e10bc40fb7a047158e1aa"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondCellWall.nif": {
-   "bytes": 198102,
-   "sha256": "97663865b22ab99a662b47216705f29c6c3ffdcd7a13846f326ae69cd8698dc8"
+   "bytes": 198230,
+   "sha256": "f779acbdad0d4aded9423a967b030c164f00759d2e85f76510450b46f1e8d684"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondDoors.nif": {
    "bytes": 60117,
    "sha256": "490450d329eacdfa4f975751097255211bba3f5ab174b5fecc8afa7666e2c3a6"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondHall.nif": {
-   "bytes": 59896,
-   "sha256": "881cd7f6f24697ed1a69df489ff243bee11a77c4b8215d89603c2484374cd81d"
+   "bytes": 59558,
+   "sha256": "4f022487297f90bb46cdddf605cffcd59e5746c8f7679fe38493242b0cb1d5c6"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondHallBoards.nif": {
-   "bytes": 26462,
-   "sha256": "1f2def4a2d58483789a690acfbccbb12af714012eb436b91cdce27daee08a8a4"
+   "bytes": 26360,
+   "sha256": "f199beaac7d6c3b4be3512fe3c0da454880e546ca956405f6a964108f5d3572e"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondHallFloor.nif": {
-   "bytes": 78284,
-   "sha256": "96f4c22bf95c55f32e99f9b6570d3051aa520619b72ba93a29cc5572600ddfcd"
+   "bytes": 77774,
+   "sha256": "c02427c2232a08d726c4ad2580cad3624aaafdbafc4223c67c574fe64794bc62"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondHallWalls.nif": {
-   "bytes": 87385,
-   "sha256": "068e6d76fbc36e33f40cfb44f280c29abbb2c492fad756b734880010d5ef4950"
+   "bytes": 87397,
+   "sha256": "2627261b689c9242911c5cab7a8c9d067fc9cc5357c76f551ba805df5fc9da1f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondHallWindows.nif": {
-   "bytes": 87712,
-   "sha256": "da49c545548df006192edd4baf1728f0e17fcb9dd659984d7f675a7046e83129"
+   "bytes": 89207,
+   "sha256": "9519773c101579bd5d347f6f2e83f7744ab24963c733ae48b2f711644ad506e3"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondLamps.nif": {
    "bytes": 185470,
    "sha256": "9be5424c81cce040df9dffdf9f5268267b2447873112f58a83fd0068d52f7b7a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondLoftWalls.nif": {
-   "bytes": 7587,
-   "sha256": "35f98e66b31b3a5aab87f8c802bf75d5e28d330f372c03c60c2f91f8acc5a933"
+   "bytes": 7993,
+   "sha256": "2c63c0c2e9180d2a687a7720d8067950dc41c65c6682f765a24746a41c0a4057"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondLoftWindows.nif": {
-   "bytes": 81984,
-   "sha256": "73d182aea7815c50b03e30abb1ad5c382e00b440c3910732896656c77fc406f2"
+   "bytes": 81952,
+   "sha256": "b299e6d97facdb4a06bb6648ec911b41e32238ce202acb4cffd557815828fc2d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondMending.nif": {
    "bytes": 43997,
-   "sha256": "6d97dee12a477d9889e23ef219c8b60e9b665eaed9b53c6f46f19ccacd330e88"
+   "sha256": "8fdd86071d438d63097780317b3a7a269afa71e69b601e1433b8fc6ada890c98"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondRail.nif": {
-   "bytes": 7202,
-   "sha256": "37b074fbce4f528b371a7f057f4293fad09334cd1e1c1e2fcb2fc97bd747ea05"
+   "bytes": 8930,
+   "sha256": "7f903444677dd94dcb89dfaf78e35a94a4beb0913d6691f24608b72e78c3f14b"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondRoof.nif": {
    "bytes": 39482,
    "sha256": "7478bde656dc50bb81512ab9f6c0ac7de0ed0e52bffb3e18e234e336ebc65253"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondStair.nif": {
-   "bytes": 39327,
-   "sha256": "3272dc2b9c8d63f16e3b23a952fcea087488e17b9316f3a1ba97b1a65828d49c"
+   "bytes": 38913,
+   "sha256": "e22d3d004390f7644bf4dff7e02da212e54388fb6a9e11a72128f3958b032d83"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultFloor.nif": {
-   "bytes": 94929,
-   "sha256": "92c312fbdd78e87e0623e685b36598fd5af8cf42fbfb387a022380427af5937f"
+   "bytes": 95031,
+   "sha256": "ca831bd6ebc7f490ab6b46f2dc4d084a220cd88be481adebd45cb324a09cd237"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultPiers.nif": {
-   "bytes": 125676,
-   "sha256": "973c933d930f7dd49f501895c7a55f3c0ba6d224d5e0723984d3ebeca0c61126"
+   "bytes": 126178,
+   "sha256": "29e999baf97450d985ba9efeaf3ab963cbecdbcb2b6706bf0260bccefe84d09e"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultRibs.nif": {
-   "bytes": 231189,
-   "sha256": "57a9a34fe82a886f5672d4b729a0b046cbe0d9a29a4a1ee1ef245dc3673ee38c"
+   "bytes": 230171,
+   "sha256": "77c9d88d368fea63c2faed6669abe34b96630e70a758a564c522581bb663e915"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultWalls.nif": {
-   "bytes": 87238,
-   "sha256": "febfd24f79aa935289fd2b948549e9f388203f8a123559f0d5590830dd1ecbab"
+   "bytes": 87326,
+   "sha256": "7057088a4d32475638d09d97a956e5f5d6caf8ed695cf2a0a6fb8a408f3a2459"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultWeb.nif": {
    "bytes": 33620,
    "sha256": "ace1b15cd7e3b264c8d44b37140e48c0460c2458c2e706b35c7032922329f275"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomBondVaultWindows.nif": {
-   "bytes": 88147,
-   "sha256": "66fd8ff8962c327a2239338d1c99d96c47c8edc90d3b4448d5087e8527b3ff11"
+   "bytes": 88301,
+   "sha256": "af342484273181a682c537586921591df9cf0245c7f21fa7ebae86cc7280f22a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainArches.nif": {
-   "bytes": 99141,
-   "sha256": "f0eca9479c0adf0c13cbff0dd206268b3a9b52345d0dca540c4ef3d6c869a9fc"
+   "bytes": 97557,
+   "sha256": "65456b3360ece52449b94b482b03affb8fc461dec6c4df9f0ff7e57442142d66"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainDoors.nif": {
-   "bytes": 60434,
-   "sha256": "5d83365a70da722d39a06472190fe3ff08e48e88ffaab670f5575763082f6a34"
+   "bytes": 60568,
+   "sha256": "3fc876c5982b4c373ca520524e72b3acbcb9eeb7fb46d3ef34c71c68af300f49"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainGateCeiling.nif": {
-   "bytes": 32906,
-   "sha256": "df13f70a80915461efd07da53a4ac87b895b8480adce033fa9d852c5f940523a"
+   "bytes": 32830,
+   "sha256": "7207474766de5c5e1dec93d41467286abb556fdd3e9e1be4e5f3f7a7211fb81a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainGateCeilingBoards.nif": {
    "bytes": 23048,
@@ -278,40 +278,40 @@
    "sha256": "94ccf546480706c5458aa4cdc6aed4d81163b90ce85070f9203c361a404ada78"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainGateFloor.nif": {
-   "bytes": 98506,
-   "sha256": "ce40abdf9eab35604153dcca7477b8ab25f67b359823c90c024f16554c656d32"
+   "bytes": 98264,
+   "sha256": "70ede7be83945783e2eaa4dce450a7193105575bc78754fe7d66cb749e15fd3b"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainGateWalls.nif": {
-   "bytes": 82558,
-   "sha256": "4dd00e8452a630e70e90b4f69cefac956e287abf886867890fc0ebfed4764cdc"
+   "bytes": 82602,
+   "sha256": "a6a1b81d268e5882afbae095b0e11cc8d9a7e31d2bee90b8e2f66c91ff9a130a"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainGateWindows.nif": {
-   "bytes": 192581,
-   "sha256": "06df70bc76301e1599cf1cac58b2f0a16cb2e93366732e2152e77da618f99fcc"
+   "bytes": 192633,
+   "sha256": "a3d67168c3ce292ef45ac57d6ee22949d9161134d0ca86c479d001a64f5cba06"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainHall.nif": {
-   "bytes": 48149,
-   "sha256": "3db5f3ba60a260f575d9a44db680074b80d0d7923b1d4683138d99dd46acc280"
+   "bytes": 47907,
+   "sha256": "38a9cca5324cbaf8be77f409b6568534fce6ab4647eacb46d5ffb708cdaba367"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainHallBoards.nif": {
-   "bytes": 26465,
-   "sha256": "0cade520a1b6928e922a2f0aa11cd9adebc1d616623ea1f869dad424d9c6ca9b"
+   "bytes": 26427,
+   "sha256": "36a1e7c528e5602dcc25ab5d9e2d384f6c3b84045f02d0b45307909b93be06d4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainHallFloor.nif": {
-   "bytes": 70781,
-   "sha256": "3aff39a11b78b99eb24a9c901a68aa3e8f34d3f59fa3c8dfa13662bc2a3ca912"
+   "bytes": 71151,
+   "sha256": "39235ec546b189895bddba3d03f2648012471235b783805961a80892b6319fbe"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainHallWalls.nif": {
-   "bytes": 121920,
-   "sha256": "28ce60b40209ddb41363366f255eb8bef04ab601c3d84c61a8089b2d4024fc14"
+   "bytes": 122162,
+   "sha256": "340381002781ee248301e8128748e870fb68d065a5593d51d5260ba90f2130ca"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainHallWindows.nif": {
-   "bytes": 84971,
-   "sha256": "a6c97aa82c9bc744142e2506cdd98250cd55dcdc5debf14a81fc486e5d2cbef6"
+   "bytes": 85470,
+   "sha256": "10176a02f40da695d7226c227024886ab31971358f8f37019e8361db122ece69"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainLamps.nif": {
    "bytes": 194838,
-   "sha256": "3c4cfd75fc0d7016b1fb1abf42ab57212022e602c0a44e2f3f7f92d2f80acb0f"
+   "sha256": "1126ca7808a55c3c1f1a53306f911b01eca150da1b2e970018d7858b22ff7835"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainLoftWalls.nif": {
    "bytes": 7476,
@@ -322,164 +322,188 @@
    "sha256": "e45437cf58a60e11caae731026901fbff54da4434a4a8b2fe8ba2985e207ba3d"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainLoftWindows.nif": {
-   "bytes": 81943,
-   "sha256": "00e315ee91b63dc951b916249ec67cba4e065791bebdd950d2e77e470fb51082"
+   "bytes": 82167,
+   "sha256": "d2a668ebf2254980ba3420b770a12773fe64509b2d6f0f975211ece36a04b7a9"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainMending.nif": {
-   "bytes": 43250,
-   "sha256": "48c8fb5de51a7f352aebe296d8c3858a676c621bfef16c9289588bc52ddfe26c"
+   "bytes": 43148,
+   "sha256": "6f2a75020cce59a8526362b831caa3bb35a0ad27a2f7c1aa2284d2745ebb8f16"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainPassage.nif": {
-   "bytes": 53029,
-   "sha256": "f1085caa4a2914e54fe05486ae0dd6e7f882e0f662d6b0363f2c478d8ed1e660"
+   "bytes": 52901,
+   "sha256": "d32a5c3203201aa80ebfe1f1dd558bbfe40169330c2967c94bcf0b13d83cc3a5"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainRail.nif": {
-   "bytes": 7269,
-   "sha256": "adf3e5003d8746ef3347e5b4578ce277d667703aa282abe57d9f65701f14b43f"
+   "bytes": 8997,
+   "sha256": "56e165f8ca1b780b8a8f42a1d53146bbdd9c8c918b52555e2ad381e498cbf522"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainRoof.nif": {
    "bytes": 37449,
    "sha256": "0052fd29f94287d4d4a73092f33daf4463c04233570097e018ac038c4d9b86a0"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainStair.nif": {
-   "bytes": 39452,
-   "sha256": "8d9f908216d2837fff9dfee9be734901d7382ec402519f42caa88e9e502763ef"
+   "bytes": 39420,
+   "sha256": "e1e90644b5a4486e8f5263108e265928965326f2ecd68e666199292dbf2c6c78"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultFloor.nif": {
-   "bytes": 73724,
-   "sha256": "e5d8332ac7e6eda4c9bc217efda9e422813fd0a1b5b7ce637ca6e404bc62880b"
+   "bytes": 74030,
+   "sha256": "bfaf355ae588d5c744d43b3c69eb1d3819bbfe691d326df20320027f35735cac"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultPiers.nif": {
-   "bytes": 128073,
-   "sha256": "a3bbe7eede878f430ab7fd855c3fb8031374ddf27b195a383b29abd3c3d76bde"
+   "bytes": 128219,
+   "sha256": "d9d70a0c136a71d1e9042d6eaa7ace395a508bc512c41629e6bb101a3db7ba20"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultRibs.nif": {
-   "bytes": 204918,
-   "sha256": "15f7809db24aa557bb6c9c4f78e1203779d9a9536dd56384e8a7c0f258063a54"
+   "bytes": 206472,
+   "sha256": "6804409230b66599a9aceaebed67da4dd611660ffc274f0519e202fbd7d790ec"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultWalls.nif": {
-   "bytes": 120257,
-   "sha256": "17d773f233ec69efa4db9a892071675d5dd15c0b6cb14dde8cc588eb5fdba1f9"
+   "bytes": 120415,
+   "sha256": "e7b870c0c7401dd7a1a6f0e46706f7080754fb68e0affeddcca5a046bf5d5de3"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultWeb.nif": {
-   "bytes": 31607,
-   "sha256": "9e2ad85f0411fcc2783857a83c0ccf1b75ac85b4a64b6e6cbdf8925e274984e4"
+   "bytes": 31601,
+   "sha256": "247d59c0104c6d3e964931bac0d4afccecba5b7e1e9955be002ca96b0d3839d2"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCaptainVaultWindows.nif": {
-   "bytes": 85342,
-   "sha256": "1594e8d67c5ae4731edac5718793266d7a8d6aa61ea4f1aa21071d6ece86d8ee"
+   "bytes": 84328,
+   "sha256": "0b7e6b25f055d2c04592d06eb09dba7e3f8f9fdc4f67108d86ce96fad3822900"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomCellGate.nif": {
-   "bytes": 19856,
-   "sha256": "2079a318aac4b093162a83384b7b330f462888a4a72aa8587c31c0928a76d860"
+   "bytes": 19792,
+   "sha256": "2cb55ac0cad0f86fb866c2048fc7fe15a4344d371477adcdd7d3480a0f7606bc"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortArmourCross.nif": {
-   "bytes": 72591,
-   "sha256": "bbd65c52713ae82c1130c5f1462c9c044a63e291a1f70f472a993ad87887dc25"
+   "bytes": 72221,
+   "sha256": "c344e3f7560f38f9b4f3b7bcbd830ca425bca43d9cbff6ea9cb612d217334e63"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortBench.nif": {
-   "bytes": 13450,
-   "sha256": "1fbce2bbffa48bf9e01222e8a2905e6cc8904efbad3a340a0a85fd1937ea80cd"
+   "bytes": 13150,
+   "sha256": "eeaa4bede3b0dad2733383f44630316ff44db6df33136c9de8a8b4319fb08d39"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortBunk.nif": {
-   "bytes": 66320,
-   "sha256": "6e55c9fff57594b8bb950d2f2e4ba39ce9fbfc9026a10dda1dbf3611f467280d"
+   "bytes": 65942,
+   "sha256": "e07984054bad32099fe5967b218332c9a6bfa3cd377065fff867e968b4180207"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortBunkBone.nif": {
-   "bytes": 64294,
-   "sha256": "ee46a6f3e28bc15013205959e4c5b855ab7772c64ec45854d5ec7d9a9a4a9a7d"
+   "bytes": 64664,
+   "sha256": "0ff037e409ecb52043cf13fecd6f4a9a9f5b277f37f31ec4451271ff293ebde4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortBunkRust.nif": {
-   "bytes": 65150,
-   "sha256": "ceedab886d8b72d92c90e0a5ab467f9decbf68fa0226d64953c5977673cab62e"
+   "bytes": 65646,
+   "sha256": "9ea47a3d1e6627fd5174b2993f22c66d237b31b240cf1e57be85feff83421118"
+  },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortCaskRack.nif": {
+   "bytes": 90880,
+   "sha256": "a53f29750cc3743c258c13fdc7dcc85e8587dbb9f83bcabc019edfa79ad7d0c4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortChest.nif": {
-   "bytes": 73055,
-   "sha256": "5bc2615cb5e865ab729c08c647e80a95e5bbc9d9f14d57cd269dc2880d752663"
+   "bytes": 73361,
+   "sha256": "efcddeb3d51d9f23a9e90fcb4f2abb78c50cbf43e7c1863882df5ce085731d6b"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortDesk.nif": {
-   "bytes": 46355,
-   "sha256": "d739d64404bb0021f148ec5beb9aa249598d859ab20e0f492bc867980c5f7240"
+   "bytes": 46291,
+   "sha256": "1e2b0735fc6bf591ef52d388e6aacbd79ba4b0e3d97100aeb998126900b9d4a2"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortHanging.nif": {
-   "bytes": 35459,
-   "sha256": "d3d84623de6d5c320c4a7063f0db29f974d4defbbaa5ae4bfaa7086b53df0da1"
+   "bytes": 35589,
+   "sha256": "d38b8a23ecd8f0edb9ba599f7e59eb82dcd508c6b434a1e62dcf250715cf4c22"
+  },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortHearth.nif": {
+   "bytes": 92362,
+   "sha256": "cc5f005da2f2e3e2e3062153b21157e073558b78d1ede9cc112bfc3adbd6d957"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortHookRail.nif": {
-   "bytes": 42281,
-   "sha256": "01cdc9a9b34c385e13d795de115ffb5f77097c6f791d3fb52a29cba893bc6870"
+   "bytes": 42529,
+   "sha256": "67af008dd7200f058f0f39c2189fad02651cadfe182d0153e097b7fa394ce2f9"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortHookRailRope.nif": {
-   "bytes": 50193,
-   "sha256": "c5d038896d420d5b9bc06963a795b61b2124018c6034a663e7ad0016e4583f75"
+   "bytes": 50609,
+   "sha256": "c44ed29ff26583649feda0ba28f70011e4ab8fc5e36114ebc959cf538ac2eb14"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortLocker.nif": {
    "bytes": 69648,
-   "sha256": "113310e7f790fd6c6e6b96f05335cfa537b69b7ec0f8ae2c0ebb5c8ae5c5156f"
+   "sha256": "ea038f7a56770fc98573ec5c2a4bcbd1736c4c685b253b592aef28fc548d7afd"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortMessTable.nif": {
    "bytes": 32767,
    "sha256": "5ed84893f85b6d8d6c11196fb38557c410f58c237ee62227ba2d0ec330adb635"
   },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortNarrowHearth.nif": {
+   "bytes": 92414,
+   "sha256": "d30216af3be055771bcc9ce96958c57c7361665430b2010232d7d80b201d10f5"
+  },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortNestBox.nif": {
-   "bytes": 69056,
-   "sha256": "b5a5309c9d55ba913cea86e515625bda37cf645105dcf89537d6a5103aa25175"
+   "bytes": 69158,
+   "sha256": "f176c14e9c4f8e4dea233f1408dc14dfad1dbe044f59fbeff37527ea6a646716"
+  },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortOarRack.nif": {
+   "bytes": 37081,
+   "sha256": "83ff72a3f18301cff328ecc5a1143619eb4fb296aa1260902b9055872efe3dbb"
+  },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortPikeStand.nif": {
+   "bytes": 16849,
+   "sha256": "cd57c7e0bddcbe696de32d8c4b36abc17cfe0885d427b47f402a50118fc3af5f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortReedScreen.nif": {
-   "bytes": 33641,
-   "sha256": "3d443fffa7f021a935a53b8ccd14e4ae1766284136b26cf354bd220addcc7d04"
+   "bytes": 33903,
+   "sha256": "b7eddc346f02058564950ab4fd79c896a0881373a905b02a764c4be55d729508"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortRopeCrate.nif": {
-   "bytes": 114166,
-   "sha256": "9209e12fa72e5f907f7bf617771ab5c91c907029e0659c84f3f79f4ee744b776"
+   "bytes": 115018,
+   "sha256": "c39aa5e09627ddb23fadf53141568525833a211d860962f1a4b949e9b5e5db1f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortRushMat.nif": {
    "bytes": 14259,
    "sha256": "26321a25b54d0ee2b553b021b17bcd555a926a3c244e50361f4433424408990c"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortShelves.nif": {
-   "bytes": 65026,
-   "sha256": "51c6aad5adcdbfe21785c4f493db750ff2b3de42edf45a6cd784c03d7b0a3d81"
+   "bytes": 65504,
+   "sha256": "d37aea55bbe589c6edecc31103ed4f5605550dd43fc86e4b7b919877eaec0a31"
+  },
+  "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortShieldStand.nif": {
+   "bytes": 108024,
+   "sha256": "3b5c11d68ceb289415d8a291044c06cf8055b2d586239d6f91dfb59c53011a8f"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortShortRail.nif": {
-   "bytes": 34900,
-   "sha256": "0074f5641243c45e1ef227ad7bbcf305f496c82fa3c8b85f1513b0351fde3381"
+   "bytes": 34836,
+   "sha256": "5b5c7403582df9146860f02c5cd6365dc04691829b052a3557653aca7fcfd110"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortSideTable.nif": {
-   "bytes": 29461,
-   "sha256": "58e9b6847caab9d58867db9021dc7189cd3bbfa46f1c6cb2832e48e0f53297b7"
+   "bytes": 29671,
+   "sha256": "32597dcbb42f62165b33de7a0b12c75c0161c744916d4b3ecd469cfc941a1819"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortStool.nif": {
-   "bytes": 18944,
-   "sha256": "952f0887b9f2fff16aece2b65212585a03b32717e798013e8be3bb7b3851bb2c"
+   "bytes": 18842,
+   "sha256": "36efdfed166b34295c853119af11d16f082ee4556d30101195897b56deeea5e9"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortWallShelf.nif": {
-   "bytes": 14852,
-   "sha256": "995dffb137d00eb0ddce6c5ce34a2c501b89ec54819fb02795aa20748eae8338"
+   "bytes": 14858,
+   "sha256": "b2ab58328ae44a4eb04b29c7d01fe3f106341ac2e63f6bd2e19506078ed998d4"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomFortWorkbench.nif": {
-   "bytes": 41673,
-   "sha256": "fb2b1e0565f8666ef7b3a5f10becf2ee14dd45181acd94e5dc23089c19dd3246"
+   "bytes": 42789,
+   "sha256": "e7ae9f52e2659989c33d0f332971edcd8da0490cfc7356c6eb62976f33cc0b0c"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomIssueCounter.nif": {
-   "bytes": 87726,
-   "sha256": "8a055dfa1f07c2bd441f13c822c3416f663c2b4b290dba57f866890ca6589215"
+   "bytes": 89256,
+   "sha256": "7d838182583e7899a75c2cb9d7c286be91d17e5d71309b63a5c7969ef8f7ba65"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomIssueSpearRack.nif": {
-   "bytes": 84470,
-   "sha256": "a6325f6e462daccdd34318544ab0206cdaaeff9371e6c83fcd9a65bdd890e8b1"
+   "bytes": 83700,
+   "sha256": "1564c527a917820ccc8e6c0d2d814b85bfab4e6fe67b20881bb5ce50057d0d65"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomIssueSwordRack.nif": {
-   "bytes": 216504,
-   "sha256": "d1afd08ec85af114f742152b49f77578d7bd2360b784a11a8d6742b5b310d399"
+   "bytes": 216396,
+   "sha256": "10fd15826a388a7d8c0c0caf3d492bbebe5da78919b795d20f5fb19b63b4e8a1"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomLeaf.nif": {
-   "bytes": 27058,
-   "sha256": "e64d952526730c1765d39d9fc6076b1ac0346c2407872697371eb28ab0c565b7"
+   "bytes": 26878,
+   "sha256": "cbb68085dc0da8a798dbc436a7e23d4d7a4db92ea5293e89ce903911e82f0233"
   },
   "meshes/Argonia/Thornmoth/rooms/ARGFtmRoomShieldBoard.nif": {
-   "bytes": 97820,
-   "sha256": "324c646ae15ae365522118e688e643e13fc0c48824b2ed08e8a8d30214a6c9e9"
+   "bytes": 98096,
+   "sha256": "8c8cfb31c099a5e0b5d13b1eca55508228a1a6dbe41375b83a0911fb6470627e"
   }
  }
 }
