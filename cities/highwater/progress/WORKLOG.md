@@ -91,7 +91,7 @@ More choices, with reasons:
 - **Stalks stand on roots.** Eight to ten buttresses leave each stalk up to a metre high and go into the mud three metres out. Where the foot is in the pool they start higher, so that they show over the water.
 - **Four more sheets: the rock again, flowstone, shingle and the petal's outside.** One stone sheet bent round floor, wall and drip was what the lead and the reader both called basic.
 - **The old level is 2.55 metres on every stalk.** The lake stood there for a year on its way down. Shells end at one line, so the eye puts water back a second time.
-- **`big` is carried by the leaves, the flower, the house, the hole, the boat's bed and the cavern's four large models.** `docs/cost.md` allows it for a place's few great things. The leaves are the ground of this place.
+- **`big` is carried by the leaves, the flower, the house, the hole, the boat's bed and the cavern's six large models.** `docs/cost.md` allows it for a place's few great things. The leaves are the ground of this place.
 - **Each dark is modelled about the foot of its opening and looks out along +y.** Its arrival is 103 units in front below the bank and 110 in the cavern. Rays from one to the other meet no stone, drawn or solid.
 - **Every crossing's boards run past a log and are tied down to it, and pegs through the leaf hold the log.** This is done for all seven, not only for leaf 9's.
 - **A thin steam is drawn in the cavern's pictures**, and `room.json` says it as `fog`. The water in them is a clear sheet in place of the game's.
@@ -135,6 +135,8 @@ A third reader saw the nine cured pictures: five were read as basic and four as 
 - **The old leaf in the cavern met its stalk in a plain dark ring.** The collar there was inside out. It is the leaf's own skin now, drawn up the stalk in uneven tongues. The mooring rope is tied with a knot. The leaf stays bare: the moss-cutter's camp stands on it.
 - **`seen.py` wiped what readers had said.** It wrote each row anew. It carries their words and the cures over now; the rows were put back from 3d3767cb.
 - **Two readings of the same nine pictures.** The game's side had them read as well, and its reader found eight good and one basic. The stricter reading stands in `seen.json`, because its faults were there when looked at closely.
+
+- **`CaveDrops` and `CaveStalks` are `big` too** (25 December). They are the whole roof's stones and all nine stalks, each one model and one draw; cut up they would only cost more draws. `build.py` stops now at any model over 6,000 triangles that is not in `BIG`.
 
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 

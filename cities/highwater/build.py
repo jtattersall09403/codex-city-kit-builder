@@ -14,7 +14,7 @@ from lite import dds, nif
 
 DOOR = {"HoleDark", "CaveDark"}
 # over 6,000 triangles, by the lead's word of 24 December: the flower, the house afloat, the cavern; and with them the leaves, which are the ground of this place, and its stone
-BIG = {*(f"Leaf{n}" for n in range(1, 10)), "Flower", "FloatHouse", "Cavern", "CaveThroat", "CaveStones", "CavePads", "Hole", "BoatBed"}
+BIG = {*(f"Leaf{n}" for n in range(1, 10)), "Flower", "FloatHouse", "Cavern", "CaveThroat", "CaveStones", "CaveDrops", "CaveStalks", "CavePads", "Hole", "BoatBed"}
 FOLDER = "Argonia\\Highwater"
 
 
@@ -22,6 +22,9 @@ def main():
     if check.main()+below_check.main()+backs.main() and "--anyway" not in sys.argv:
         raise SystemExit("not written")
     P = models.pieces()
+    over = [f"{k} {m.count:,}" for k, m in P.items() if m.count > 6000 and k not in BIG]       # the cost check reads the outside's pieces only
+    if over:
+        raise SystemExit("not written: over 6,000 triangles and not in BIG: "+", ".join(over))
     d = HERE/"draft"
     n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({"big": True} if k in BIG else {})) for k, m in P.items()], "Argonia", LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")

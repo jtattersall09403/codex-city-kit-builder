@@ -74,7 +74,8 @@
 -54.3,
 462.9
 ],
-"radius": 2652.5
+"radius": 2652.5,
+"big": true
 },
 "ARGHigCaveLine": {
 "triangles": 68,
@@ -126,7 +127,8 @@
 0.8,
 411.0
 ],
-"radius": 2382.5
+"radius": 2382.5,
+"big": true
 },
 "ARGHigCaveStones": {
 "triangles": 8816,
