@@ -69,3 +69,23 @@ seen from the step in front of it, with what stands before it.
 11. `serves`: a list on each building, each room and each row of `spaces.json`, with the ids of the needs it meets. The needs, the people who want a bed and the city's law are in `cities/<city>/PROGRAMME.md` and `programme.json` on main. Read them before you plan a room or a street, and again when main changes them: `git fetch`, then `git show origin/main:cities/<city>/PROGRAMME.md`. We write those two files and you never edit them. Whatever cannot fit your plan, say on your pull request.
 
 Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Disagree here if a rule stops something you need.
+
+## 5. The pieces every place needs: call them, do not model them again
+
+`kits/core/lite/wares.py` holds the small ones and `kits/core/lite/works.py` the built ones, each the best that Thorn, Tsonac, the fort, Highwater, Ysan and Gideon had made. Each is one call with its measures and **your own sheets**, so two places that call the same function share its make and nothing of its look. A sheet goes in as a stock: `craft.Stock('coldbrine_wood', wood.rows(), 2.)`, the same with `fibre.rows()`, `metal.rows(0)` and a glass sheet; `wares.dyes(look, mat)` for a cloth sheet and `wares.shelf(look, mat)` for one of `sheets/goods.py` (pottery, sacking, heaps). Each returns a `Mesh` in metres with its collision; `seed` makes the next one differ. `tools/shared_proof.py` holds three calls of each to copy. Finished places are not changed.
+
+| For | Call | You say | Triangles |
+| --- | --- | --- | --- |
+| Awning, hanging, sail cloth ([picture](images/shared/cloth.jpg)) | `wares.cloth(outline, stock, row, sag, hem)` | four corners; hem `swag`, `fringe`, `roll` or `raw`; a fibre stock gives a mat | 550 to 630 |
+| Reed mat on a wall, a floor or a roof ([picture](images/shared/mat.jpg)) | `wares.mat(outline, stock, sag, fringe)` | how long the loose reed ends are, 0 for none | 240 to 290 |
+| Shade on four posts ([picture](images/shared/canopy.jpg)) | `works.canopy(w, l, stock, row, wood, fibre, posts)` | posts `pole`, `sawn` or `bamboo`; the counter is your own | 1,540 to 2,660 |
+| Cane or woven screen ([picture](images/shared/screen.jpg)) | `works.screen(w, h, fibre, wood, kind)` | `cane` or `weave`; the share that is `loose` and `broken`; the `gap` the light comes through | 810 to 1,660 for 2 m |
+| Lamp on a rope, a bracket or a post ([picture](images/shared/lantern.jpg)) | `mesh, fires = wares.lantern(body, hang, metal, glass, fibre, wood)` | body `cage`, `box`, `gourd` or `bowl`; hang `rope`, `bracket` or `post`. `wares.burn(fires, id, at, yaw)` gives the rows for [fire](fire-kit.md) | 420 to 1,070 |
+| Goods in a basket, sack, crate or barrel ([basket](images/shared/basket.jpg), [sack](images/shared/sack.jpg), [crate](images/shared/crate.jpg), [barrel](images/shared/barrel.jpg)) | `wares.basket(fill, fibre, goods)`, `sack(fill, goods)`, `crate(fill, wood, goods)`, `barrel(fill, wood, goods, hoop)` | what fills it, by the name of a heap on your goods sheet. Shut, tied or empty ones are the game's own: place those | 340 for a sack of grain to 1,480 for a barrel of salt |
+| Your people's store jar ([picture](images/shared/jar.jpg)) | `wares.jar(goods, ware, h, r, lid=wood)` | which of your two wares, its height, a lid or none | 320 to 750 |
+| Full sacks stacked ([picture](images/shared/pile.jpg)) | `wares.pile(goods, tie, rows, wide)` | courses, and sacks across the foot | 820 to 1,910 |
+| Open boat with oars ([picture](images/shared/boat.jpg)) | `works.boat(l, b, d, wood, skin, fibre)` | `smooth` or `lapped` planks; the water is at z = 0; mast and cargo are your own | 1,670 to 1,960 |
+| Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 340 a metre |
+| Ladder ([picture](images/shared/ladder.jpg)) | `works.ladder(h, wood, fibre)` | the height of the floor it serves; `pole` or `bamboo` | 290 to 1,340 |
+| Stair between two rooms ([picture](images/shared/stairs.jpg)) | `st = rooms.stairs(lower, upper)`, then `works.stairs(st, wood)` | the two rooms. `lite/rooms.py` finds a place with headroom over every tread, or returns None and there is no stair | 560 to 1,000 |
+| One post, a boarded floor, a lashing on round wood | `works.pole`, `cover.boards_over`, `craft.bind` | what the rest is made of | 60 to 130 a post |

@@ -32,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / 'tools') not in sys.path: sys.path.append(str(ROOT / 'tools'))
+import main_check; main_check.on()                                              # no push to main without its check
 KNOWN = ('docs/images/kits/thorn.jpg', 'docs/images/kits/tsonac.jpg')          # finished work, set unnamed among the rest: they prove the reader's eye
 UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 

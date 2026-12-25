@@ -42,13 +42,14 @@ class Mesh:
         elif C.ndim == 1 and len(C) == 4: C = np.repeat(C[i][:, None], 3, 1)
         self.tris(mat, P[i], uv[i], C, None if N is None else np.asarray(N, float)[i])
 
-    def grid(self, mat, P, UV, col=1., smooth=True, flip=False):
-        """P[r, c, 3], UV[r, c, 2]. Smooth normals from the grid itself."""
+    def grid(self, mat, P, UV, col=1., smooth=True, flip=False, back=False):
+        """P[r, c, 3], UV[r, c, 2]. Smooth normals from the grid itself. flip and back both face the other way along the
+        same cuts, so the inside of a twisted skin never crosses its outside; use one of them, not both."""
         P = np.asarray(P, float); UV = np.asarray(UV, float); r, c = P.shape[:2]
         i = np.arange(r*c).reshape(r, c)
         q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
         if flip: q = q[:, [0, 3, 2, 1]]          # turned about on the same diagonal, so that a sheet laid twice, once for each side, never crosses itself
-        t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3); X = P.reshape(-1, 3); T = X[t]
+        t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3); t = t[:, ::-1] if back else t; X = P.reshape(-1, 3); T = X[t]
         n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); N = None
         if smooth:
             acc = np.zeros_like(X)
