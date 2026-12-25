@@ -6,6 +6,9 @@ os.environ['ONLY_MADE'] = 'goods'
 HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/rooms'; CELL = (800, 450); GAP = 6
 
 
+EYES = {'Canal23': {'0.1': ((-2.05, .75), (.5, -.35)), '1.0': ((3.0, 3.6), (.5, 1.5))}}          # where the most of a room is seen from is not where its trade is: (from, towards)
+
+
 def views(c):
     """One eye a room, chosen in the room as it is furnished: where the most of its furniture is seen from at least 1.5 m off, with depth behind it, and
     the most different things of its life among them. A house of one or two rooms shows its largest a second time, from where what the first left out is seen."""
@@ -37,7 +40,9 @@ def views(c):
                 ok = (n >= 0) & (n < len(own)) & ~near & (q < 9); S = seen(e, D, q, ok); m = np.mean(np.minimum(q, 7))/7+1.6*np.mean(ok)-2.5*near.mean()-1.2*np.mean(q < 2.3); m += .25*hearts(e, f, z); ALL.append((m, e, a, S)); m += .07*len(S)
                 if best is None or m > best[0]: best = m, e, a, S
         if best is None: v = build.eyes(c); k = build.key_(r); out[k+'a'] = v.get(k+'c', v[k+'a']); continue
-        _, e, a, S = best; look = lambda e, a: (list(e), [e[0]+5*np.cos(a), e[1]+5*np.sin(a), z+1.32], 18); out[build.key_(r)+'a'] = look(e, a)
+        _, e, a, S = best
+        if at_ := EYES.get(c.id, {}).get(r.id.split('.', 1)[-1] if r.id.count('.') > 1 else r.id): e = np.array([*at_[0], z+1.62]); a = np.arctan2(*(np.array(at_[1])-at_[0])[::-1])
+        look = lambda e, a: (list(e), [e[0]+5*np.cos(a), e[1]+5*np.sin(a), z+1.32], 18); out[build.key_(r)+'a'] = look(e, a)
         if len(c.rooms) < 3 and len(out) == 1: _, e2, a2, _ = max(ALL, key=lambda q: q[0]+.10*len(q[3]-S)-.6*max(0, np.cos(q[2]-a)-.3)); out[build.key_(r)+'b'] = look(e2, a2)
     return out
 

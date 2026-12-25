@@ -12,7 +12,7 @@ import sys
 import time
 from itertools import combinations_with_replacement as pick
 import numpy as np
-from shapely import union_all
+from shapely import prepare as prep, union_all
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.affinity import rotate, translate
 import full
@@ -21,7 +21,7 @@ import own
 
 GIVES = ('kept', 'jar', 'cask', 'sign', 'wood', 'tray', 'ledge', 'wall', 'fish')          # what only fills a wall
 FREE = ('floor', 'guard post', 'gate', 'quiet way', 'hiding', 'lookout', 'pitch', 'cell', 'devotion', 'open hearth')          # spots kept clear: the word is in the role
-STILL = {'Canal25Return1': 'an empty house for sale', **dict.fromkeys(('MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'), 'the rooms of Fort Thornmoth: their own session has them')}
+STILL = dict.fromkeys(('MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'), 'the rooms of Fort Thornmoth: their own session has them')          # no other room is left short, whatever it is used for
 WALLS_ONLY = {'MothCaptain'}          # clear floor for two
 # word: the piece in a (Dres, marsh, watch, hall) house
 WORD = {'larder': ('dres pantry', 'reed cupboard', 'watch press', 'dres pantry'), 'press': ('thorn wardrobe', 'reed cupboard', 'watch press', 'thorn wardrobe'), 'long': ('dres long table', 'reed long table', 'watch long table', 'hall long table'), 'bench table': ('dres work table', 'reed work table', 'watch work table', 'hall work table'),
@@ -60,6 +60,19 @@ _dom = [('bench', W_, 'seat', 0, None, ('boots come off here', 'baskets are set 
 _trade = [('bench', W_, 'seat', 0, None, ('for whoever is waiting', 'the noon meal is eaten here')), ('thorn coffer', W_, 'store', 0, None, ('the takings, until they are counted',)), ('watch locker', W_, 'store', 0, None, ('coats and dry shoes',)), ('desk', W_, 'table', 1, ('papers', 'some'), ('what comes in and goes out is written down here',)), ('thorn washstand', W_, 'store', 0, None, ('hands first, then the goods',)), ('press', W_, 'store', 0, None, ('aprons, and what must stay dry',)), ('thorn timber rack', W_, 'store', 0, None, ('poles and boards for mending',)), ('tall shelf', W_, 'store', 0, ('tools', 'some'), ('jars, twine and spare handles',)), ('thorn sack pile', W_, 'store', 0, None, ('not yet entered in the book',)), ('small', B_, 'table', 1, ('papers', 'few'), ('labels are written here',))]
 MORE = {k: _dom for k in ('home', 'rich house', 'bunkhouse', 'inn')}
 TRADE = {'loom': ('home', 'weav', 'cloth'), 'thorn timber rack': ('store', 'works', 'timber', 'repair', 'boat'), 'thorn vat': ('tann', 'hide', 'dye', 'laundry', 'reed', 'wash', 'basket', 'cloth', 'glue'), 'thorn drying rack': ('laundry', 'cloth', 'dye', 'wash', 'fish', 'weav', 'net', 'home')}          # only where such work is done
+
+
+# what one house has that no other has, room by room, and where it goes if a wall is given: it goes in first, and in such a house nothing of the general lists comes twice
+EMPTY = ('Canal25Return1',)          # nobody lives in it: it gets what is written for it and nothing of anybody's day
+HOUSE = {
+ 'Canal25Return1': {'0.0': [('reed cupboard', W_, 'store', 0, ('kitchen', 'few'), ('built in with the kitchen, so it is sold with the house',)), ('stack of crates', W_, 'store', 0, None, ("boxed up by the steward's men and never sent for",))],
+                    '0.0b': [('thorn kick wheel', W_, 'store', 0, None, ("the pot mender's wheel: the stone is too heavy to carry down to a boat",), *({'against': 'wall-0.0b-5', 'along': a} for a in (.533, .5, .56, .6))), ('thorn sheeted settle', W_, 'store', 0, None, ('the good settle, covered against the dust',)), ('thorn sheeted table', B_, 'store', 0, None, ('what was on the shelves is boxed on the table, under one sheet',)), ('thorn store rack', W_, 'store', 0, ('household', 'few'), ('mended pots stood here to dry',)), ("potter's tool board", W_, 'dressing', 0, None, ('he took the tools and left the board',), *({'hung': w, 'along': a, 'height': 1.7} for w in ('wall-0.0b-5', 'wall-0.0b-1', 'wall-0.0b-2') for a in (.31, .5, .2, .4, .6, .7, .1, .8, .9))), ('thorn vat', W_, 'store', 0, None, ('clay was soaked in it, and it has dried out',)), ('thorn work bench', W_, 'table', 0, ('tools', 'few'), ('the mending bench, pinned to the floor',))]},
+ 'Canal23': {'1.0': [('rope coils on a rail', W_, 'dressing', 0, None, ('lines of three lengths, dry for the next boat',), *({'hung': w, 'along': a, 'height': 1.75} for w in ('wall-1.0-2', 'wall-1.0-4', 'wall-1.0-1') for a in (.3, .5, .4, .2, .6, .7, .8, .1, .9))), ('net and snare rail', W_, 'dressing', 0, None, ('one net is out at the river, and this is the other',), *({'hung': w, 'along': a, 'height': 1.75} for w in ('wall-1.0-4', 'wall-1.0-2', 'wall-1.0-1') for a in (.3, .5, .4, .2, .6, .7, .8, .1, .9))), ('stack of small casks', W_, 'store', 0, None, ('empty and stopped tight: they lift what is too heavy to carry up',), *({'against': 'net-mender-station-1-wall', 'along': a} for a in (1., .9, .8, .5))), ('reed painted chest', W_, 'store', 0, None, ('sailcloth, cut small for patches',))],
+             '0.0': [('stack of crates', W_, 'store', 0, None, ("this week's finds, not opened yet",)), ('thorn washstand', W_, 'store', 0, None, ('hands and faces are washed here before anybody goes up',), *({'middle': 'zone:0.0', 'faces': 'wall-0.0-3', 'shift': [x, y]} for x, y in ((-.818, -3.082), (-.75, -3.), (-.7, -2.95)))), ('wide jar', W_, 'store', 0, None, ('eels in salt, for the days nobody goes down',), *({'against': w, 'along': a} for w in ('wall-0.0-4', 'wall-0.0-1', 'wall-0.0-3') for a in (0.8, 0.75, 0.7, 0.65, 0.9, 0.6, 0.55, 0.95, 0.85, 0.5, 0.3, 0.2, 0.1))), ('lidded basket', W_, 'store', 0, None, ('dry clothes for whoever comes in wet',))],
+             '0.1': [('thorn coffer', W_, 'store', 0, None, ('small things from the wreck, each in its own cloth',), {'against': 'wall-0.1-6', 'along': .5}, {'against': 'wall-0.1-6', 'along': .3}, {'against': 'wall-0.1-6', 'along': .7}), ('tall jar', W_, 'store', 0, None, ('sand, for scouring brass',), *({'against': w, 'along': a} for w in ('wall-0.1-3', 'wall-0.1-5', 'wall-0.1-2') for a in (0.62, 0.6, 0.66, 0.7, 0.55, 0.75, 0.45, 0.4, 0.9, 0.1))), ('thorn wreck timbers', B_, 'store', 0, None, ('from a ship that went down before Ozi was hatched',)), ('thorn long crate', W_, 'store', 0, None, ("brass from the wreck, to be cleaned for Nakuma's shop",)), ('thorn drying rack', W_, 'store', 0, None, ('wet things from the last dive',)), ('thorn work bench', B_, 'table', 1, ('tools', 'some'), ('river mud is scraped off here before anything is priced',)), ('reed shelf', W_, 'store', 0, ('household', 'some'), ('found on the river bed and not for sale',))],
+             '0.2': [('reed long shelf', W_, 'store', 0, ('household', 'some'), ("Ozi's own finds, in the order she found them",)), ('tall jar', W_, 'store', 0, None, ('water for the night',)), ('thorn coffer', W_, 'store', 0, None, ('what the three of them would take if the house burned',))],
+             '1.1': [('reed shelf', W_, 'store', 0, ('household', 'some'), ('books off a ship, dried page by page',)), ('lidded basket', W_, 'store', 0, None, ('sheets, kept clean for whoever is hurt',)), ('thorn washstand', W_, 'store', 0, None, ('clean water, for a cut or a morning',))]},
+}
 
 
 def lives(k, roles, area):
@@ -146,7 +159,7 @@ class Fill:
         """What the check does not ask and a person sees."""
         z = r['floor']; g = Polygon(r['outline']).buffer(.06)
         if deep(self.world, t.t.piece, t.t.pose) > .03: return 'in the stone'
-        if abs(t.lo-z) > .3 or not g.contains(t.plan.centroid) or t.plan.difference(g).area > .05*t.plan.area: return 'another room'
+        if row['put'].get('hung') is None and abs(t.lo-z) > .3 or not g.contains(t.plan.centroid) or t.plan.difference(g).area > .05*t.plan.area: return 'another room'
         if any(abs(f-z) < .6 and q.intersects(t.plan) for q, f in self.keepfree+self.fronts): return 'kept clear'
         if row['role'] != 'seat' and any(abs(u['at'][2]-z) < .6 and t.plan.distance(Point(u['at'][:2])) < .40 for u in self.rec['uses']): return 'where somebody stands'
         if t.hi-t.lo > 1.15 and any(abs(w['position'][2]-z) < .6 and rect(dict(position=w['position'], extent=[w['extent'][0], 1.2, 2.])).intersection(t.plan).area > .3*t.plan.area for w in self.rec['walls'] if w['use'].startswith('own-wall') and w.get('piece')): return 'before what the house has made of its wall'
@@ -211,16 +224,42 @@ class Fill:
             if all(np.hypot(q[0]-a[0], q[1]-a[1]) > .55 for a, _ in out): out.append((q, c))
         return [{'middle': c, 'faces': f} for _, c in out[:14] for f in ('se' if piece['size'][0] > piece['size'][1]*1.2 else 's')]
 
+    def free(self, r, p, snug, step=.1):
+        """Floor that is free for the piece, found first from what is drawn: level under it, open to its height, nothing standing there. Its back is turned to a wall of the part; the snuggest places come first, or the most open."""
+        g = Polygon(r['outline']); z = r['floor']; h = p['size'][2]; x0, y0, x1, y1 = g.bounds; X, Y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step)); q = np.column_stack((X.ravel(), Y.ravel())); at = np.column_stack((q, np.full(len(q), z+.2)))
+        ok = (np.abs(self.world.cast(at, [0, 0, -1])-.2) < .035) & (self.world.cast(at, [0, 0, 1.]) > h-.17) & ~self.world.inside(at)
+        for t in np.arange(.5, h, .3): ok &= ~self.world.inside(np.column_stack((q, np.full(len(q), z+t))))
+        G = union_all([box(x-step/2-1e-3, y-step/2-1e-3, x+step/2+1e-3, y+step/2+1e-3) for x, y in q[ok]]).buffer(.02).intersection(g.buffer(-.02))-union_all([t.plan.buffer(.02) for t in self.fit.L.values() if not t.flat and t.lo < z+h and t.hi > z+.05]+[a for a, f in self.keepfree+self.fronts if abs(f-z) < .6]+[w for w, f in zip(self.fit.ways, self.fit.z) if abs(f-z) < .6]); w, d = p['size'][0]/2, p['size'][1]/2; out = []; done = []
+        c = np.array(self.fit.room.spot('zone:'+r['id'].split('.', 1)[1])[0][:2]); prep(G)
+        for wall in (v for v in self.rec['walls'] if v['room'] == r['id'] and v['use'].startswith('wall-') and v['use'][5:6].isdigit()):
+            n = np.asarray(self.fit.room._side({'against': wall['use']}, 'against')[0]); t = np.array([n[1], -n[0]])
+            if any(abs(n@m) > .999 and n@m > 0 for m in done): continue
+            done.append(n); R = lambda o: Polygon([o+t*i*w+n*j*d for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            for o in q[ok]:
+                if not G.contains(R(o)): continue
+                for _ in range(6):
+                    if not G.contains(R(o+n*.02)): break
+                    o = o+n*.02
+                back = np.mean([not G.covers(Point(o+t*u*w*.9+n*(d+.12))) for u in (-1, -.5, 0, .5, 1)]); ends = np.mean([not G.covers(Point(o+t*s*(w+.15)+n*v*d*.6)) for s in (-1, 1) for v in (-1, 0, 1)]); front = np.mean([G.covers(Point(o+t*u*w*.8-n*(d+.45))) for u in (-1, 0, 1)])
+                if snug and (back < .75 or front < .6): continue
+                out.append((-(back+.5*ends) if snug else -G.boundary.distance(Point(o)), o, wall['use']))
+        got = []
+        for v, o, a in sorted(out, key=lambda e: e[0]):          # a stride apart
+            if all(np.hypot(*(o-b)) > .45 for b, _ in got): got.append((o, a))
+            if len(got) > 13: break
+        return [dict(middle='zone:'+r['id'].split('.', 1)[1], faces=a, shift=[round(float(v), 3) for v in o-c]) for o, a in got]
+
     def name(self): self.n += 1; ids = {q['id'] for q in self.f['things']}; return next(i for i in (f'part-{chr(97+j//26)}{chr(97+j % 26)}' for j in range(676)) if i not in ids)
 
     def add(self, z, part):
-        word, how, role, seats, goods, whys = part; r = self.zones[z]; h = {'dres': 0, 'reed': 1, 'watch': 2, 'hall': 3}.get(self.hand, (self.seed+list(self.zones).index(z)) % 2); piece = WORD[word][h] if word in WORD else word; p = self.P[piece]; why = [w for w in whys if w not in self.said]
+        word, how, role, seats, goods, whys, *at = part; r = self.zones[z]; h = {'dres': 0, 'reed': 1, 'watch': 2, 'hall': 3}.get(self.hand, (self.seed+list(self.zones).index(z)) % 2); piece = WORD[word][h] if word in WORD else word; p = self.P[piece]; why = [w for w in whys if w not in self.said]
         if not why: why = [whys[0]]
         i = self.name(); row = dict(id=i, piece=piece, role=role, put=None, why=why[(self.seed+self.n) % len(why)], **({'user': self.plan.h.folk} if role == 'seat' or seats else {}), **(dict(owner=self.plan.h.folk, contents='household', lock=0) if role == 'container' else {})); big = r['area'] > 40; puts = []
         if how != W_ and self.k not in WALLS_ONLY and r['area'] > 14: puts = self.middles(r, p)
         if how == B_: puts = puts+self.walls_of(r, p) if big else self.walls_of(r, p)+puts
         elif how == W_: puts = self.walls_of(r, p)
-        for put in puts:
+        if self.k in HOUSE: puts = puts+self.free(r, p, how == W_)
+        for put in at or puts:
             row['put'] = put; gone = self.one(row, r)
             if gone is None: continue
             new = [dict(row, pose=[round(float(v), 4) for v in self.fit.room.things[i].pose], form=p['form'])]; self.f['things'] = [q for q in self.f['things'] if q['id'] not in gone]+new; self.went += gone
@@ -248,6 +287,7 @@ class Fill:
 
     def fits(self, z, part, used):
         word, how, *_ = part; q = self.roles[z]; r = self.zones[z]
+        if self.k in HOUSE and self.had(z, part): return False
         if word in TRADE and not any(w in x for x in q | {full.kind(self.k), str(self.f.get('about', '')).lower()} for w in TRADE[word]): return False
         if word == 'thorn screen' and self.hand in ('reed', 'watch'): return False
         if word in ('dres drawer shelf', 'dres bookcase', 'dres narrow bookcase', 'dres roll rack') and self.hand == 'reed' and full.kind(self.k) != 'books and learning': return False
@@ -257,7 +297,10 @@ class Fill:
 
     def run(self, patience=400):
         a, _, b, _ = full.MIDDLE[full.kind(self.k)]; t0 = time.time(); R = self.now(); first = full.share(R); held = 0
-        while time.time()-t0 < patience:
+        for z, parts in HOUSE.get(self.k, {}).items():
+            for p in parts:
+                if not any(q.get('why') == p[5][0] for q in self.f['things']) and self.add(z, p) is None: print(f'   {self.k}.{z}: no place for {p[0]}', flush=True)
+        while time.time()-t0 < patience and self.k not in EMPTY:
             R = self.now(); f, w = full.share(R)
             if f >= a-.002 and w >= b-.002 or f > a*1.3: break
             where = {z: {i for i, t in self.fit.L.items() if abs(t.lo-r['floor']) < .7 and Polygon(r['outline']).buffer(.05).contains(t.plan.centroid)} for z, r in self.zones.items()}
@@ -290,11 +333,11 @@ class Fill:
         """The whole room is asked again: what of these brought a fault goes, the last first."""
         less = lambda rows, gone: [q for q in rows if q['id'] not in gone and (q.get('put') or {}).get('on') not in gone and (q.get('put') or {}).get('at') not in gone]
         for _ in range(12):
-            bad = [x for x in self.faults(self.f['things']) if x not in self.base]; mine = [q['id'] for q in self.f['things'] if q['id'].startswith('part-') and (q['put'].get('at') or '')[:4] != 'part']
+            bad = [x for x in self.faults(self.f['things']) if x not in self.base and 'it is bare' not in str(x)]; mine = [q['id'] for q in self.f['things'] if q['id'].startswith('part-') and (q['put'].get('at') or '')[:4] != 'part']
             if not bad or not mine: return
             hit = next((i for x in bad for i in [x[0], *re.findall(r'part-[a-z]+', str(x))] if str(i).startswith('part-')), None)
             if hit is None:
-                hit = next((i for i in mine[::-1] if len([x for x in self.faults(less(self.f['things'], {i})) if x not in self.base]) < len(bad)), mine[-1])
+                hit = next((i for i in mine[::-1] if len([x for x in self.faults(less(self.f['things'], {i})) if x not in self.base and 'it is bare' not in str(x)]) < len(bad)), mine[-1])
             self.f['things'] = less(self.f['things'], {hit}); self.lay(self.f['things'])
 
 

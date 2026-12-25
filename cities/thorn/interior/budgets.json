@@ -2,12 +2,12 @@
 "totals": {
 "cells": 91,
 "rooms": 256,
-"models": 1259,
+"models": 1264,
 "textures": 38,
 "texture_mb": 74.3,
-"placements": 15171,
+"placements": 15168,
 "doors": 130,
-"solids": 10209,
+"solids": 10274,
 "over": []
 },
 "cells": {
@@ -1055,9 +1055,9 @@
 "cell": "Canal23",
 "rooms": 5,
 "area": 132,
-"triangles": 66578,
-"draws": 221,
-"things": 174,
+"triangles": 61056,
+"draws": 214,
+"things": 168,
 "models": 29,
 "sheets": 13,
 "lights": 14,
@@ -1070,11 +1070,11 @@
 ],
 "left_out": 7,
 "furniture": {
-"made": 43,
-"held": 14,
-"loose": 74,
-"triangles": 40391,
-"draws": 109
+"made": 39,
+"held": 22,
+"loose": 64,
+"triangles": 34869,
+"draws": 102
 }
 },
 "Canal23Stilt": {
@@ -1185,9 +1185,9 @@
 "cell": "Canal25Return1",
 "rooms": 2,
 "area": 89,
-"triangles": 35377,
-"draws": 138,
-"things": 128,
+"triangles": 46963,
+"draws": 144,
+"things": 131,
 "models": 13,
 "sheets": 12,
 "lights": 8,
@@ -1200,11 +1200,11 @@
 ],
 "left_out": 0,
 "furniture": {
-"made": 25,
-"held": 11,
-"loose": 54,
-"triangles": 22776,
-"draws": 72
+"made": 26,
+"held": 9,
+"loose": 58,
+"triangles": 34362,
+"draws": 78
 }
 },
 "Canal25Return2": {
@@ -14400,6 +14400,17 @@
 "joiner"
 ]
 },
+"FurnitureThornKickWheel": {
+"triangles": 1941,
+"shapes": 4,
+"solids": 21,
+"sheets": [
+"boards",
+"bronze",
+"dressed",
+"lime"
+]
+},
 "FurnitureThornLeatherFrame": {
 "triangles": 613,
 "shapes": 3,
@@ -14416,6 +14427,18 @@
 "solids": 5,
 "sheets": [
 "boards",
+"lime"
+]
+},
+"FurnitureThornLineRack": {
+"triangles": 4836,
+"shapes": 5,
+"solids": 11,
+"sheets": [
+"beam",
+"boards",
+"dressed",
+"joiner",
 "lime"
 ]
 },
@@ -14516,6 +14539,24 @@
 "joiner"
 ]
 },
+"FurnitureThornSheetedSettle": {
+"triangles": 4560,
+"shapes": 2,
+"solids": 10,
+"sheets": [
+"cloth",
+"joiner"
+]
+},
+"FurnitureThornSheetedTable": {
+"triangles": 4514,
+"shapes": 2,
+"solids": 3,
+"sheets": [
+"cloth",
+"joiner"
+]
+},
 "FurnitureThornSickleRack": {
 "triangles": 536,
 "shapes": 3,
@@ -14590,6 +14631,15 @@
 "solids": 11,
 "sheets": [
 "beam",
+"boards",
+"bronze"
+]
+},
+"FurnitureThornWreckTimbers": {
+"triangles": 1301,
+"shapes": 2,
+"solids": 20,
+"sheets": [
 "boards",
 "bronze"
 ]

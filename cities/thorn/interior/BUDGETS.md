@@ -2,7 +2,7 @@
 
 Written by `export.py` from the files it made. Skyrim's middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn's own furniture; of pieces the game or a mod holds, only the number of things.
 
-91 interiors. 256 rooms. 1259 models. 15171 placements. 130 door pairs. 38 textures, 74.3 MB.
+91 interiors. 256 rooms. 1264 models. 15168 placements. 130 door pairs. 38 textures, 74.3 MB.
 
 Over budget: nothing.
 
@@ -48,12 +48,12 @@ Over budget: nothing.
 | Canal21 | 2 | 39 | 24,842 | 66 | 67 | 11 | 11 | 4 | 3 | 121 | 2,136 |
 | Canal22 | 1 | 10 | 3,886 | 24 | 21 | 7 | 10 | 2 | 2 | 37 | 1,068 |
 | Canal22.1 | 1 | 14 | 7,318 | 24 | 22 | 7 | 9 | 4 | 4 | 37 | 1,783 |
-| Canal23 | 5 | 132 | 66,578 | 221 | 174 | 29 | 13 | 14 | 4 | 216 | 2,303 |
+| Canal23 | 5 | 132 | 61,056 | 214 | 168 | 29 | 13 | 14 | 4 | 216 | 2,303 |
 | Canal23Stilt | 1 | 24 | 12,764 | 49 | 51 | 7 | 12 | 4 | 4 | 29 | 620 |
 | Canal24 | 4 | 141 | 58,615 | 187 | 227 | 20 | 11 | 13 | 4 | 148 | 1,861 |
 | Canal24Return1 | 3 | 125 | 49,296 | 183 | 189 | 20 | 12 | 10 | 4 | 123 | 1,895 |
 | Canal25 | 4 | 186 | 63,781 | 184 | 325 | 22 | 12 | 12 | 4 | 141 | 3,145 |
-| Canal25Return1 | 2 | 89 | 35,377 | 138 | 128 | 13 | 12 | 8 | 4 | 121 | 2,092 |
+| Canal25Return1 | 2 | 89 | 46,963 | 144 | 131 | 13 | 12 | 8 | 4 | 121 | 2,092 |
 | Canal25Return2 | 1 | 59 | 25,234 | 77 | 73 | 9 | 12 | 5 | 4 | 32 | 1,032 |
 | Canal25Return2.1 | 1 | 52 | 28,450 | 91 | 76 | 8 | 13 | 5 | 4 | 31 | 2,608 |
 | Canal26 | 8 | 237 | 86,509 | 315 | 308 | 36 | 13 | 18 | 4 | 329 | 2,005 |
