@@ -42,13 +42,17 @@ def ha(a, h, d=0.): r = (hr(h)+d)*(1+.018*math.sin(3*a+1.)+.012*math.sin(5*a)); 
 def hive(lofty=True):
     """A basket as tall as the tower under it: reed in thirteen courses over bent poles that spring from the broken stone, hooped with withies, a round door and a stage over the river stair."""
     m = Mesh(); g = np.random.default_rng(612); H = np.r_[-.55, np.cumsum(np.full(13, 1.))*(11.7+.55)/13-.55]; dz = LOFT-HZ
-    WAYS = (math.pi, -math.pi/2); by = lambda a, d: abs((a-d+math.pi) % math.tau-math.pi)          # and where the wall walk goes through, west and south
-    inside = lambda a, h0, h1: h0 < .8 and any(by(a, d)*hr((h0+h1)/2) < .80 for d in WAYS) or abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr((h0+h1)/2) < DOOR_W-.06 and h1 > dz+.05 and h0 < dz+1.86
+    WAYS = (math.pi-.104, -math.pi/2+.104); by = lambda a, d: abs((a-d+math.pi) % math.tau-math.pi)          # and where the wall walk goes through, west and south: each hoop stands on the middle of the tower's own door
+    inside = lambda a, h0, h1: h0 < .3 and any(by(a, d)*hr((h0+h1)/2) < .70 for d in WAYS) or abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr((h0+h1)/2) < DOOR_W-.06 and h1 > dz+.05 and h0 < dz+1.86
     for c in range(13):
-        h0, h1 = H[c], H[c+1]; n = max(7, round(math.tau*hr(h0)/.75)); off = g.uniform(0, 1); A = (np.arange(n+1)+off+np.r_[g.uniform(-.17, .17, n), 0])*math.tau/n; A[-1] = A[0]+math.tau; th = .20 if c else .26; dr = g.uniform(0, .17, n+1); dr[-1] = dr[0]; slope = (hr(h1)-hr(h0))/(h1-h0)
+        h0, h1 = H[c], H[c+1]; n = max(7, round(math.tau*hr(h0)/.75)); off = g.uniform(0, 1); A = (np.arange(n+1)+off+np.r_[g.uniform(-.17, .17, n), 0])*math.tau/n; A[-1] = A[0]+math.tau
+        if c < 2:          # the skirt is cut to the hoops: its sheaves end at each leg, and a short one goes over the head
+            E_ = [A[0]+(d+s*.72/hr(.3)-A[0]) % math.tau for d in WAYS for s in (-1, 1)]; A = np.array(sorted([a for a in A if all(abs(a-e) > .06 for e in E_) and not any(by(a, d)*hr(.3) < .72 for d in WAYS)]+E_)); n = len(A)-1
+        th = .20 if c else .26; dr = g.uniform(0, .17, n+1); dr[-1] = dr[0]; slope = (hr(h1)-hr(h0))/(h1-h0)
         for i in range(n):
             a0, a1 = A[i], A[i+1]; am = (a0+a1)/2
             if inside(am, h0, h1): continue
+            h0 = 1.0 if c == 1 and any(by(am, d)*hr(.3) < .70 for d in WAYS) else H[c]
             k = g.uniform(.80, 1.12); o = [V3(math.cos(a), math.sin(a), -slope*.8) for a in (a0, am, a1)]; o = [v/np.linalg.norm(v) for v in o]; lo = [ha(a0, h0-dr[i], th), ha(am, h0-(dr[i]+dr[i+1])/2-g.uniform(0, .07), th+.055), ha(a1, h0-dr[i+1], th)]; hi = [ha(a, h1+.05, .045) for a in (a0, am, a1)]; f = g.uniform(0, 1); La = np.linalg.norm(hi[0]-lo[0])/2; vm = (TH[0]+TH[1])/2; c0, c1 = np.full(3, k), np.full(3, k*.58)
             green = np.array([.92, 1.02, .78]) if g.random() < .16+.02*c else 1.; c0 = c0*green
             for j, (va, vb) in enumerate(((TH[0], vm), (vm, TH[1]))): _q(m, 'reed', [lo[j], lo[j+1], hi[j+1], hi[j]], [(f, va), (f, vb), (f+La, vb), (f+La, va)], [c0, c0, c1, c1], [o[j]*1.+V3(-math.sin(am), math.cos(am), 0)*(-.3 if j == 0 else 0), o[j+1]+V3(-math.sin(am), math.cos(am), 0)*(.3 if j == 1 else 0), o[j+1], o[j]])
@@ -57,12 +61,13 @@ def hive(lofty=True):
     # withies round every other course, tied where they pass a pole
     ribs = np.arange(9)*math.tau/9+.18
     for c, h in enumerate((.95, 2.7, 4.6, 6.5, 8.4, 10.2)):
-        A = np.linspace(0, math.tau, 17 if h < 7 else 13); near = [abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr(h) < DOOR_W+.1 and dz < h < dz+1.9 for a in A]; P = [ha(a, h+.05*math.sin(4*a+c), .20) for a in A]; run = []
+        A = np.linspace(0, math.tau, 16 if h < 7 else 13); near = [abs((a-DOOR_A+math.pi) % math.tau-math.pi)*hr(h) < DOOR_W+.1 and dz < h < dz+1.9 for a in A]; P = [ha(a, h+.05*math.sin(4*a+c), .20) for a in A]; run = []
         if any(near): i = [k for k in range(len(A)) if near[k]]; P = P[max(i):-1]+P[:min(i)+1]
         tube(m, P, .062 if c % 2 else .05, row='rope' if c % 2 else 'bark', n=4, col=.95)
     # the poles: sprung from the broken stone outside, bent over the reed, tied together above it like a brush
     for i, a in enumerate(ribs):
         if abs((a-DOOR_A+math.pi) % math.tau-math.pi) < .30: a += .36 if (a-DOOR_A) > 0 else -.36
+        if by(a, WAYS[0])*hr(0) < 1.2: a -= .20          # and clear of the wall walk's way in from the west
         Hh = [-1.75, -.7, .6, 2.6, 4.8, 7., 9., 10.8, 11.9]; P = [ha(a, max(h, -.55), .28)+V3(0, 0, min(h+.55, 0)) for h in Hh]; P[0] = P[0]-V3(math.cos(a), math.sin(a), 0)*.05; tip = ha(a+math.pi, 11.9, .10+.05*(i % 3))+V3(-math.cos(a)*.34, -math.sin(a)*.34, .95+.35*((i*5) % 4)/3); P.append(tip); tube(m, P, np.r_[np.linspace(.105, .055, len(P)-1), .022], 'spar', 'beam0' if i % 2 else 'beam1', 5, .95)
         for h in (.95, 4.2)+((7.5,) if i % 2 else ()): bind(m, ha(a, h, .26), (0, 0, 1), .24, 4, .02)
         q = P[0]; b = V3(math.cos(a), math.sin(a), 0); trunk(m, q-b*1.1+[0, 0, .25], q+b*.30+[0, 0, .25], .055, .045, 1.5, 5); bind(m, q+[0, 0, .28], (0, 0, 1), .26, 4, .022)          # a bone pin through the stone holds its foot
@@ -192,7 +197,7 @@ class Lie:
         i, j = int(round((x-self.o[0])/self.q)), int(round((y-self.o[1])/self.q)); z = self.g[j, i] if 0 <= j < self.g.shape[0] and 0 <= i < self.g.shape[1] else -99.; return max(z, float(self.h(x, y)))
 
 
-def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spread=1.5, reach=8., inner=None):
+def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spread=1.5, reach=8., inner=None, behind=.75):
     """Roots of one tree poured over a wall and down the rock. a, u, n: the wall's outer foot at FOOT, along, out. s0..s1: where they come over its head at `top`."""
     g = np.random.default_rng(seed); a, u, n = np.asarray(a, float), np.asarray(u, float), np.asarray(n, float); on = lambda s, z, d: V3(*(a+u*s+n*(d-lean*(z-FOOT))), z); mid = (s0+s1)/2
     def run(s, z, r, first, ds):
@@ -211,7 +216,7 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
             P.append(V3(*q2, t+r*.35)); R.append(r); gone += np.hypot(*(q2-q)); q = q2; zl = t
         P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', BOARDS[int(g.integers(4))], 5 if r0 > .15 else 4, C_, vary=.16, gen=g); return P, R
     for i in range(count):
-        s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -.75); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -.28), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
+        s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -behind); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -.28), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
         if r > thick*.8:
             j = int(len(P)*g.uniform(.25, .45)); q = P[j]; run((q[:2]-a)@u, q[2], r*.55, [q-V3(0, 0, -.1)], ds+g.choice([-.9, .9]))
         if inner is not None and i % 3 == 0:          # and some go down on the court's side
@@ -246,8 +251,8 @@ def roots(lie):
     """{piece: mesh}: where the wall would have fallen without it."""
     out = {}
     for k, side, s0, s1, seed, sp in HOSTS:
-        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 7 if k == 'RootsNorth' else 6, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
-        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy=(0, 1.) if k == 'RootsEast' else None, down=(np.asarray(u, float), np.asarray(n, float), lie))
+        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 7 if k == 'RootsNorth' else 6, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None, behind=.38 if k in ('RootsWest', 'RootsSouth') else .75); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
+        if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy={'RootsWest': (1., 0)}.get(k, (0, 1.)), down=(np.asarray(u, float), np.asarray(n, float), lie))
         from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.12, seed=seed+3)
         out[k] = m
     from crown import AT, HALF

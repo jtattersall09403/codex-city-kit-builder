@@ -83,9 +83,9 @@ WARES = [('FortYard', 'Mending', -260.6, -41.6, H), ('FortYard', 'Timber', -262.
          ('FortToll', 'CrateShut', -218.6, -29.7, .2), ('FortToll', 'Barrel', -217.7, -29.6, 0.), ('FortToll', 'Basket', -217.0, -30.4, 0.), ('FortToll', 'Sacks', -222.6, -39.9, .4), ('FortToll', 'NightCart', -219.4, -40.0, 2.5),
          ('FortJetty', 'CrateRope', -205.6, -28.4, .1), ('FortJetty', 'Coil', -194.6, -26.6, .4), ('FortJetty', 'Netting', -204.9, -11.0, H), ('FortJetty', 'Barrel', -205.6, -30.2, .4), ('FortJetty', 'Pail', -195.2, -19.3, 1.),
          ('FortWest', 'Faggot', -268.3, -30.6, .3), ('FortWest', 'Barrel', -268.2, -39.6, .2),
-         ('FortWalk', 'Barrel', -229.2, -53.6, 0.), ('FortWalk', 'CrateShut', -250.4, -53.6, 0.), ('FortWalk', 'Coil', -243.6, -53.7, 0.)]
+         ('FortWalk', 'Barrel', -248.4, -54.2, 0.), ('FortWalk', 'CrateShut', -250.4, -53.6, 0.), ('FortWalk', 'Coil', -243.6, -53.7, 0.)]
 # space, the game's piece, x, y, yaw it looks along (sin, -cos), role, user, why
-HELD = [('FortYard', 'armour bench', -245.9, -50.9, math.pi, 'station', 'the quartermaster', "the garrison's armour is mended here, and nobody is shown the rust"), ('FortYard', 'grindstone', -244.1, -49.8, math.pi, 'station', 'the garrison', 'edges are kept here'),
+HELD = [('FortYard', 'armour bench', -245.9, -50.9, math.pi, 'station', 'the quartermaster', "the garrison's armour is mended here, and nobody is shown the rust"), ('FortYard', 'grindstone', -243.6, -48.4, math.pi, 'station', 'the garrison', 'edges are kept here'),
         ('FortYard', 'straw post', -238.2, -37.6, -H, 'store', 'the captain', "the captain's straw man for beginners"), ('FortYard', 'weapon rack', -262.9, -26.6, H, 'store', 'the garrison', 'drill spears, taken up on the way to the square'), ('FortYard', 'shield stand', -238.4, -31.6, 0., 'store', 'the captain', "shields for the captain's pupils"),
         ('FortYard', 'back bench', -262.7, -31.9, H, 'seat', 'the watch', 'the bench in the shade, for whoever is off watch'), ('FortYard', 'store barrel', -257.8, -24.2, 0., 'container', 'the garrison', 'salt fish for the week'), ('FortYard', 'tall jar', -243.6, -24.2, 0., 'store', 'the captain', 'oil for the lamps'), ('FortYard', 'chopping block', -237.6, -43.7, .4, 'station', 'the garrison', 'wood for the brazier is split here'),
         ('FortYard', 'fish frame', -258.6, -43.4, .2, 'store', 'the gaoler', 'eels dry here for the cells and for the ducks'),
@@ -100,10 +100,10 @@ PEOPLE = [('FortYard', 'the captain', (-245.0, -33.2), 0., 'teaches shield to tw
 
 def place(p):
     """Puts the wares, returns the rows of the record: {space: [row]}."""
-    out = {k: [] for k in SPACES}; F = {k: Free(p, k) for k in SPACES}; from furnish.put import table; size = lambda n: (table().get('pieces') or table())[n]['size']; lost = []
+    out = {k: [] for k in SPACES}; F = {k: Free(p, k) for k in SPACES}; from furnish.put import table; size = lambda n: (table().get('pieces') or table())[n]['size']; front = lambda n: (table().get('pieces') or table())[n].get('front'); lost = []
     for s, who, at, yaw, does in PEOPLE: F[s].busy = F[s].busy.union(Point(at).buffer(.38)); out[s].append(dict(person=who, at=(*at, F[s].at(*at)), yaw=yaw, does=does))
     for s, n, x, y, a, role, who, why in HELD:
-        w, d, h = size(n); q = F[s].fit(x, y, a, w+.06, d+.06)
+        w, d, h = size(n); w, d = (d, w) if front(n) in ('-x', '+x', 'x') else (w, d); q = F[s].fit(x, y, a, w+.06, d+.06)          # a piece used from its end is as wide as it is long
         if q is None: lost.append((s, n)); continue
         out[s].append(dict(piece=n, at=(*q, F[s].at(*q)), yaw=a, size=(w+.06, d+.06), high=h, role=role, user=who, why=why))
     for s, n, x, y, a in WARES:

@@ -10,7 +10,7 @@
 {"id":"thornmoth-5263e6abb7690d","key":"ARGFtmCrateShut","pos":[197790.3,168683.2,717.5],"turn":6.08319,"scale":1.0,"cell":[48,41],"section":"FortToll"}
 {"id":"thornmoth-91471460e66d30","key":"ARGFtmNightCart","pos":[197811.3,167962.2,717.5],"turn":3.78319,"scale":1.0,"cell":[48,41],"section":"FortToll"}
 {"id":"thornmoth-e56724a5fadc5b","key":"ARGFtmSacks","pos":[197601.3,167969.2,717.5],"turn":5.88319,"scale":1.0,"cell":[48,41],"section":"FortToll"}
-{"id":"thornmoth-acc4c34a6ae732","key":"ARGFtmBarrel","pos":[197223.3,167010.2,1085.0],"turn":0.0,"scale":1.0,"cell":[48,40],"section":"FortWalk"}
+{"id":"thornmoth-acc4c34a6ae732","key":"ARGFtmBarrel","pos":[195788.3,166982.2,1085.0],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"FortWalk"}
 {"id":"thornmoth-ab2423c817b14b","key":"ARGFtmCoil","pos":[196130.79,166983.23,1085.0],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"FortWalk"}
 {"id":"thornmoth-bbc6a381ff9005","key":"ARGFtmCrateShut","pos":[195642.07,166982.9,1085.0],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"FortWalk"}
 {"id":"thornmoth-d8de7c43e96178","key":"ARGFtmBarrel","pos":[194402.3,167976.2,713.73],"turn":6.08319,"scale":1.0,"cell":[47,41],"section":"FortWest"}
@@ -182,12 +182,12 @@
 {"id":"thornmoth-6eced234c50138","key":"ARGFtmRoadWest","pos":[193602.9,168227.5,431.9],"turn":0.0,"scale":1.0,"cell":[47,41],"section":"fort"}
 {"id":"thornmoth-789c62079bd4fe","key":"ARGFtmRootsEast","pos":[197580.3,168801.5,497.0],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"fort"}
 {"id":"thornmoth-3227778d5f5f69","key":"ARGFtmRootsNorth","pos":[195614.7,169885.8,324.1],"turn":0.0,"scale":1.0,"cell":[47,41],"section":"fort"}
-{"id":"thornmoth-c9364048b30968","key":"ARGFtmRootsSouth","pos":[195142.9,166693.1,296.8],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"fort"}
+{"id":"thornmoth-c9364048b30968","key":"ARGFtmRootsSouth","pos":[195142.9,166659.5,296.8],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"fort"}
 {"id":"thornmoth-e89e1156c8a9c4","key":"ARGFtmRootsTower","pos":[197861.0,169691.2,56.0],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"fort"}
-{"id":"thornmoth-112e4d840e0066","key":"ARGFtmRootsWest","pos":[194418.4,167279.0,288.4],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"fort"}
+{"id":"thornmoth-112e4d840e0066","key":"ARGFtmRootsWest","pos":[194405.8,167279.0,288.4],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"fort"}
 {"id":"thornmoth-b13b37b1dcbf2b","key":"ARGFtmToll","pos":[199209.9,167838.3,374.5],"turn":0.0,"scale":1.0,"cell":[48,40],"section":"fort"}
 {"id":"thornmoth-32dbe8a76fbfd5","key":"ARGFtmTowerBroken","pos":[197314.3,169600.2,475.3],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"fort"}
-{"id":"thornmoth-e8a21e7013f452","key":"ARGFtmTowerHive","pos":[197366.8,169607.2,1052.8],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"fort"}
+{"id":"thornmoth-e8a21e7013f452","key":"ARGFtmTowerHive","pos":[197368.9,169607.2,1052.8],"turn":0.0,"scale":1.0,"cell":[48,41],"section":"fort"}
 {"id":"thornmoth-d39564cdd5eb83","key":"ARGFtmTowerLegion","pos":[194738.3,167024.2,475.3],"turn":0.0,"scale":1.0,"cell":[47,40],"section":"fort"}
 {"id":"thornmoth-d324e8baa7e36a","key":"ARGFtmTowerSignal","pos":[194738.3,169600.2,475.3],"turn":0.0,"scale":1.0,"cell":[47,41],"section":"fort"}
 {"id":"thornmoth-ab84507ac5ac8a","key":"ARGFtmTowerWatch","pos":[197314.3,167024.2,475.3],"turn":0.0,"scale":1.0,"cell":[48,40],"section":"fort"}
