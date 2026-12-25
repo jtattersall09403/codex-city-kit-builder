@@ -118,7 +118,7 @@ def link(cell, A, B):
         up = o.z-r.z; r.holes[k].append(Hole('link', s, w, max(0., up), t if up <= 0 else t, max(.05, gap/2), o.id, dict(rise=up))); r.claim(k, s-w/2-.15, s+w/2+.15, 'link')
         if up > .02:
             n = math.ceil(up/.2-1e-6); g = .28; f = [r.spot(k, s-w/2-.02), r.spot(k, s+w/2+.02)]; m = r.inward(k); T = []
-            for q in range(n-1 if up > .21 else 0): T.append((ring_of(Polygon([f[0]+m*0, f[1]+m*0, f[1]+m*g*(n-1-q), f[0]+m*g*(n-1-q)])), r.z+(q+1)*up/n))
+            for q in range(n if up > .21 else 0): T.append((ring_of(Polygon([f[0]+m*0, f[1]+m*0, f[1]+m*(g*(n-1-q)+.13), f[0]+m*(g*(n-1-q)+.13)])), r.z+(q+1)*up/n-(.004 if q == n-1 else 0)))          # the last is the sill itself, a stone before the wall
             r.info.setdefault('steps', []).append((T, k, s, w, up, n)); r.solid.append(Polygon([f[0], f[1], f[1]+m*(g*(n-1)+.7), f[0]+m*(g*(n-1)+.7)])); r.holes[k][-1].t = min(t, r.h-.1-up)
         else: r.solid.append(Polygon([r.spot(k, s-w/2), r.spot(k, s+w/2), r.spot(k, s+w/2, .7), r.spot(k, s-w/2, .7)]))
     cell.links.append((a.id, b.id, dz)); return True

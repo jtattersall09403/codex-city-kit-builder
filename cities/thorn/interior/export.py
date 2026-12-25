@@ -72,11 +72,15 @@ def furniture_model(n):
 
 def sights(c, folder):
     """What no tall thing may stand before: the windows, the ways through and the edges of the stairwells, for furnishing.py."""
-    (folder/'windows.json').write_text(json.dumps([[*[round(float(v), 3) for p in (r.spot(i, h.s-h.w/2-.06, 0.), r.spot(i, h.s+h.w/2+.06, 0.)) for v in p-c.origin[:2]], round(float(r.z+h.h0-.1-c.origin[2]), 3), round(float(r.z+h.h0+h.t+.05-c.origin[2]), 3)] for r in c.rooms for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')]))          # so nothing is hung across one
+    signs_ = []          # and the wall a house is remembered by: nothing is hung across it
+    for q in c.reserves:
+        if q['role'] != 'own wall' or not q['fitting'] or q['fitting'].split('_')[1] in ('lining', 'frame', 'board', 'backrest', 'oilpans', 'ledge', 'cradle'): continue
+        lo, hi = c.pieces[q['fitting']].bounds(); x, y, z, a = q['position'][:4]; u = np.array([math.cos(a), math.sin(a)])*(hi[0]-lo[0])/2; signs_.append([round(float(v), 3) for v in (x-u[0], y-u[1], x+u[0], y+u[1], z+lo[2], z+hi[2])])
+    (folder/'windows.json').write_text(json.dumps([[*[round(float(v), 3) for p in (r.spot(i, h.s-h.w/2-.14, 0.), r.spot(i, h.s+h.w/2+.14, 0.)) for v in p-c.origin[:2]], round(float(r.z+h.h0-.12-c.origin[2]), 3), round(float(r.z+h.h0+h.t+.20-c.origin[2]), 3)] for r in c.rooms for i in range(r.n) for h in r.holes[i] if h.kind in ('window', 'shop')]+signs_))          # so nothing is hung across one
     at = lambda p: [round(float(v), 3) for v in np.asarray(p)[:2]-c.origin[:2]]; S = []
     for r in c.rooms:
         z = round(float(r.z-c.origin[2]), 3)
-        S += [['way', *at(r.spot(i, h.s-h.w/2-.22, 0.)), *at(r.spot(i, h.s+h.w/2+.22, 0.)), round(z+float(h.h0), 3)] for i in range(r.n) for h in r.holes[i] if h.kind in ('link', 'door')]
+        S += [['way', *at(r.spot(i, h.s-h.w/2-.32, 0.)), *at(r.spot(i, h.s+h.w/2+.32, 0.)), round(z+float(h.h0), 3)] for i in range(r.n) for h in r.holes[i] if h.kind in ('link', 'door')]
         S += [['well', *at(a), *at(b), z] for a, b in r.info.get('guards', [])]
     (folder/'ways.json').write_text(json.dumps(S))
 

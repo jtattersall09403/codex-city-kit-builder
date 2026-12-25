@@ -30,6 +30,8 @@ def discs(st, w, z=1.9, r=.17, two=False):
 def wave(st, w, z=1.45, rows=2):
     """A shallow carved wave."""
     m = Mesh(); s = np.linspace(-w/2, w/2, max(13, round(w/.10)))
+    y0, y1 = z-.15, z+(rows-1)*.2+.15; m.poly('lime', [[w/2, .003, y0], [-w/2, .003, y0], [-w/2, .003, y1], [w/2, .003, y1]], None, np.array((.20, .36, .34)))          # its sunk ground is painted
+    for x in (-w/2, w/2): path(m, 'trim', [[x, .004, y0-.025], [x, .004, y1+.025]], .06, .034, T('plain'), .96, normal=(0, 1, 0))
     for k in range(rows):          # each wave is cut in two steps, a broad low one with a narrow ridge on it, between two plain fillets
         P = np.column_stack((s, np.full(len(s), .004), z+k*.2+.065*np.sin(s*math.tau/.95+k*1.3))); path(m, 'trim', P, .085, .022, T('plain'), .86-.05*k, normal=(0, 1, 0)); path(m, 'trim', P+[0, .018, 0], .036, .022, T('plain'), 1., normal=(0, 1, 0))
     for y in (z-.15, z+(rows-1)*.2+.15): path(m, 'trim', [[-w/2, .004, y], [w/2, .004, y]], .05, .030, T('plain'), .96, normal=(0, 1, 0))
@@ -54,19 +56,20 @@ def slips(st, w=1.3, z=.8, h=1.1):
     B(m, 'trim', -w/2-.07, w/2+.07, 0, .1, z+h+.04, z+h+.14, 1., 's', 'nosing'); return m
 
 
-def slats(st, w, h=1.35, pale=.95):
-    """Spaced upright splash boards on two rails."""
-    m = Mesh(); n = max(4, round(w/.21))
-    for z in (.22, h-.18): B(m, 'beam', -w/2, w/2, 0, .035, z, z+.07, .8, 's')
-    for i in range(n): x = -w/2+(i+.5)*w/n; B(m, 'boards', x-.075, x+.075, .035, .06, .04+(i % 3)*.012, h-(i*5 % 4)*.02, pale*(.85+.05*(i*7 % 4)), 's')
-    return m
+def slats(st, w, h=.90, pale=.95):
+    """A low splash board: close upright boards with a shadow between, under one capping rail. It stands clear of the wall's own foot and frieze and ends below a window's sill."""
+    m = Mesh(); n = max(4, round(w/.19)); d = .17
+    B(m, 'beam', -w/2, w/2, 0, d, .03, h-.05, .45, 's')
+    for i in range(n): x = -w/2+(i+.5)*w/n; a = w/n/2-.006; B(m, 'boards', x-a, x+a, d, d+.028, .04+(i % 3)*.006, h-.05, pale*(.82+.06*(i*7 % 4)), 's')
+    for z in (.02, h-.17): B(m, 'beam', -w/2-.01, w/2+.01, d, d+.05, z, z+.10, .8, 's')
+    B(m, 'beam', -w/2-.04, w/2+.04, 0, d+.075, h-.05, h, .95, 's'); return m
 
 
 def battens(st, w, h=2.1):
-    """Level battens that hold goods off the wall."""
+    """Level battens that hold goods off the wall, on posts that pass in front of its frieze."""
     m = Mesh()
-    for x in np.linspace(-w/2+.1, w/2-.1, max(2, round(w/1.1)+1)): B(m, 'beam', x-.045, x+.045, 0, .05, .1, h, .8, 's')
-    for z in np.linspace(.25, h-.1, 6): B(m, 'deck', -w/2, w/2, .05, .085, z, z+.09, .95, '')
+    for x in np.linspace(-w/2+.1, w/2-.1, max(2, round(w/1.1)+1)): B(m, 'beam', x-.045, x+.045, 0, .165, .05, h, .8, 's')
+    for z in np.linspace(.25, h-.1, 6): B(m, 'deck', -w/2, w/2, .165, .20, z, z+.09, .95, 's')
     return m
 
 
@@ -80,7 +83,7 @@ def vents(st, w=1.6, z=1.9, rows=3):
     B(m, 'trim', -w/2-.08, w/2+.08, 0, .11, z+rows*h, z+rows*h+.08, 1., 's', 'nosing'); return m
 
 
-def lining(st, w, z=.55, h=1.25):
+def lining(st, w, z=.92, h=1.0):
     """A fixed lining of split reed in panels, lashed to two rails: part of the wall, so undyed."""
     m = Mesh(); n = max(2, round(w/.85)); C = [(1, .97, .9), (.86, .8, .7)]
     for i in range(n): x0, x1 = -w/2+i*w/n+.03, -w/2+(i+1)*w/n-.03; B(m, 'reeds', x0, x1, 0, .03+.008*(i % 2), z, z+h, np.array(C[i % 2]), 's')
@@ -156,11 +159,12 @@ def pins(st, w=1.2, z=1.0, h=.9):
 
 def screenvent(st, w=1.5, z=1.1, h=1.2):
     """A pierced clay screen in a stone frame."""
-    m = Mesh(); f = front(-w/2, w/2, .05, z, z+h); B(m, 'glass' if False else 'clay', -w/2, w/2, 0, .01, z, z+h, .15, 's'); n = round(w/.25); k = round(h/.25)
+    m = Mesh(); f = front(-w/2, w/2, .05, z, z+h); m.poly('lime', [[w/2, .024, z], [-w/2, .024, z], [-w/2, .024, z+h], [w/2, .024, z+h]], None, .045); n = round(w/.25); k = round(h/.25)
     for i in range(n+1): x = -w/2+i*w/n; m.beam('clay', [x, .035, z], [x, .035, z+h], .05, .05, 1.)
     for j in range(k):
         for i in range(n): x = -w/2+(i+.5)*w/n; q = z+(j+.5)*h/k; m.beam('clay', [x-.11, .035, q-.11], [x+.11, .035, q+.11], .035, .04, .9); m.beam('clay', [x-.11, .035, q+.11], [x+.11, .035, q-.11], .035, .04, .9)
     for q in (z-.08, z+h): B(m, 'trim', -w/2-.1, w/2+.1, 0, .11, q, q+.1, 1., 's', 'plain')
+    for s in (-1, 1): B(m, 'trim', s*(w/2+.045)-.05, s*(w/2+.045)+.05, 0, .10, z, z+h, .95, '', 'plain')
     return m
 
 
@@ -199,7 +203,7 @@ def board(st, w=1.5, z=.95, h=.9):
 
 
 # name: (maker, usual width, depth, clear floor, needs plain wall high up)
-SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevron=(chevron, .6, .06, .4, 1), slips=(slips, 1.4, .18, .7, 1), slats=(slats, 2.2, .08, .4, 0), battens=(battens, 2.4, .1, .5, 1), vents=(vents, 1.6, .12, .3, 1), lining=(lining, 2.5, .07, .4, 1), ledge=(ledge, 1.9, .36, .4, 1),
+SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevron=(chevron, .6, .06, .4, 1), slips=(slips, 1.4, .18, .7, 1), slats=(slats, 2.2, .25, .4, 0), battens=(battens, 2.4, .2, .5, 1), vents=(vents, 1.6, .12, .3, 1), lining=(lining, 2.5, .07, .4, 1), ledge=(ledge, 1.9, .36, .4, 1),
              pegs=(pegs, 1.5, .16, .5, 1), cups=(cups, 1.7, .26, .6, 0), frame=(frame, 1.7, .14, .5, 1), radial=(radial, 2.7, .34, 1., 1), channels=(channels, 5., .1, 1., 1), pins=(pins, 1.3, .17, .6, 1), screenvent=(screenvent, 1.6, .12, .4, 1), backrest=(backrest, 1.7, .47, .6, 0), cradle=(cradle, 1.6, .47, .5, 1),
              oilpans=(oilpans, 1.6, .5, .8, 1), board=(board, 1.5, .13, .9, 1))
 

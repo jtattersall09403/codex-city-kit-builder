@@ -93,19 +93,27 @@ def oven(style):
     P = outline('round', .30, 0, .46, .40, 3); f = front(-.30, .30, 1.085, .745, 1.4); m.poly('clay', f.at(P[:, 0], P[:, 1], .012), None, .08); band(m, f, P, .09, .06, 'clay', (0., .03), True, .9); m.boxes.append([0, .52, .75, 1.6, 1.05, 1.5, 0.]); return m
 
 
+def embers(m, x0, x1, y0, y1, z, n=46):
+    """A fire bed as it lies when the cook has raked it: a kerb of clay round it, grey ash heaped to the back, and black coals."""
+    G = np.random.default_rng(n); k = .05
+    for a, b, c, d in ((x0-k, x1+k, y1, y1+k), (x0-k, x0, y0, y1), (x1, x1+k, y0, y1)): B(m, 'clay', a, b, c, d, z, z+.075, .62, 'b')
+    X, Y = np.linspace(x0, x1, 9), np.linspace(y0, y1, 6); P = np.array([[(x, y, z+.012+.045*math.exp(-((x/(x1-x0)*2.6)**2+((y-y0-.4*(y1-y0))/(y1-y0)*2.4)**2))+G.uniform(0, .010)) for x in X] for y in Y]); C = np.array([[np.array((.34, .32, .30))*G.uniform(.7, 1.1) for _ in X] for _ in Y]).reshape(-1, 3); m.grid('lime', P, np.array([[(x, y) for x in X] for y in Y]), C, True)
+    for _ in range(n): x, y = G.normal((x0+x1)/2, (x1-x0)*.17), G.normal(y0+(y1-y0)*.5, (y1-y0)*.16); s = G.uniform(.012, .030); x, y = np.clip(x, x0+s, x1-s), np.clip(y, y0+s, y1-s); m.box('lime', (x, y, z+.035), (2*s, 1.5*s, 1.3*s), G.uniform(0, 3), top=G.uniform(.45, .8), col=np.array((.075, .068, .065))*G.uniform(.8, 1.6))
+
+
 def stove(style, H):
     """A small raised cooking hearth for a small room: plinth, arched fire mouth, hot plate and a flue to the ceiling."""
     m = Mesh(); mat = body(style) if style in STONE else 'clay'; s = tone(style); w = .52; f = front(-w, w, .62, 0, .84); a = 'pointed' if style in ('dres', 'velothi', 'civic') else 'round'; P = outline(a, w, .14, .62, .52, 4)
     zone(m, f, 0, .84, mat, [P], 0., None, lambda x, y: np.interp(y, [0, .84], [.7, 1.])[:, None]*np.ones(3)*s, corner=0); reveal(m, f, P, .57, 'clay', 0., .04, 'fill', 'clay', None, .16, .04, True, .03); band(m, f, P, .09, .03, 'clay' if style not in STONE else 'trim', T('voussoir') if style in STONE else (0., .03), True, .95)
-    B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); m.poly('clay', [[-.32, .20, .925], [.32, .20, .925], [.32, .55, .925], [-.32, .55, .925]], None, .14)
+    B(m, mat, -w, w, 0, .62, 0, .84, .85*s, 'nstb'); B(m, 'trim', -w-.05, w+.05, 0, .67, .84, .92, 1., 'b', 'nosing'); embers(m, -.36, .36, .16, .58, .92)
     A = [np.array([x, y, .92]) for x, y in ((.40, .18), (-.40, .18), (-.40, 0), (.40, 0))]; q = [np.array([x, y, 1.75]) for x, y in ((.17, .26), (-.17, .26), (-.17, 0), (.17, 0))]
-    for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(mat, A[i], A[j], q[j], q[i], None, np.array([.6, .6, .85, .85])[:, None]*np.ones(3)*s)
+    for i, j in ((0, 1), (1, 2), (3, 0)): m.quad(mat, A[i], A[j], q[j], q[i], None, np.array([.22, .22, .80, .80])[:, None]*np.ones(3)*s)
     B(m, mat, -.17, .17, 0, .26, 1.75, H, .85*s, 'tb'); B(m, 'trim', -.20, .20, 0, .29, 1.72, 1.82, .95, '', 'nosing'); m.boxes += [[0, .33, .46, 1.1, .67, .92, 0.], [0, .13, H/2+.5, .36, .27, H-1., 0.]]; return m
 
 
 def forge(style):
     m = Mesh(); s = np.array((.66, .68, .72)) if style == 'imperial' else 1.; B(m, 'dressed', -1.05, 1.05, 0, 1.15, 0, .78, .9*s, 'sbt'); B(m, 'trim', -1.1, 1.1, 0, 1.2, .78, .92, s, 'sb', 'nosing')
-    B(m, 'clay', -.55, .55, .3, .95, .90, 1.02, .5, 'b'); m.poly('clay', [[-.45, .38, 1.025], [.45, .38, 1.025], [.45, .87, 1.025], [-.45, .87, 1.025]], None, .12)
+    B(m, 'clay', -.55, .55, .3, .95, .90, 1.02, .5, 'b'); embers(m, -.52, .52, .33, .92, 1.02, 80)
     for x in (-.98, .98): m.beam('beam', [x, 1.08, .92], [x, 1.08, 2.05], .13, .13, .9)
     m.beam('beam', [-1.12, 1.08, 2.05], [1.12, 1.08, 2.05], .17, .2, .9, ends=True); q = lambda x, y, z: np.array([x, y, z], float); A = [q(1.05, 1.15, 2.13), q(-1.05, 1.15, 2.13), q(-1.05, 0, 2.13), q(1.05, 0, 2.13)]; C = [q(.36, .5, 3.4), q(-.36, .5, 3.4), q(-.36, 0, 3.4), q(.36, 0, 3.4)]
     for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('dressed', A[i], A[j], C[j], C[i], None, np.array([.8, .8, .55, .55])[:, None]*np.ones(3)*s); m.quad('clay', A[j]-[0, 0, .01], A[i]-[0, 0, .01], C[i]-[0, 0, .05], C[j]-[0, 0, .05], None, .12)

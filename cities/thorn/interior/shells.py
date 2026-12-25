@@ -79,6 +79,7 @@ def walls(room, top=None, look=None):
         if H-ch-k-hb > .6: path(m, 'beam' if wood else 'trim', [[*(b-c_*.004), z+k+hb-.01], [*(b-c_*.004), z+H-ch+.01]], .15, .040, None if wood else T('plain'), .92, normal=np.array([*c_, 0.])); path(m, 'beam' if wood else 'trim', [[*(b+c_*.026), z+k+hb-.01], [*(b+c_*.026), z+H-ch+.01]], .07, .030, None if wood else T('plain'), 1., normal=np.array([*c_, 0.]))
         if H-ch-k-hb > .6:          # the bead ends in a stop above the wall's foot and one under its cornice
             for y0, y1 in ((z+k+hb-.01, z+k+hb+.10), (z+H-ch-.09, z+H-ch+.01)): path(m, 'beam' if wood else 'trim', [[*(b+c_*.012), y0], [*(b+c_*.012), y1]], .20, .075, None if wood else T('plain'), 1., normal=np.array([*c_, 0.]))
+        o_ = q['out']+(.025 if hb else 0); path(m, 'beam' if wood else 'trim', [[*(b+c_*(o_*.75-.01)), z], [*(b+c_*(o_*.75-.01)), z+k+hb+.06]], .22, .055, None if wood else T('plain'), .95, normal=np.array([*c_, 0.]))          # it stands on a foot of its own, down to the floor
         S = [(0., k, q['foot'][0], q['out'], None, np.asarray(q['foot'][1])*.9)]
         if hb: S.append((k, k+hb, 'trim', q['out']+.025, T(q['band'][0]), .95))
         for h0, h1, mat, o, st, c in S:
@@ -219,6 +220,12 @@ def beams(m, room, g, z, q, step=.85, size=(.16, .18), along=None, soffit='board
         for l in sh.get_parts(c):
             if l.length > .5: p, r = np.array(l.coords)[[0, -1]]; bar(m, mat, [*p, z], [*r, z], size[0], size[1], .85)
             if l.length > .5 and q.get('painted'): stripe(m, [*p, z-size[1]-.004], [*r, z-size[1]-.004], size[0]*.94, q['painted'])
+    for p in pieces_of(room.info['well']) if room.info.get('well') is not None else []:          # round a stairwell the cut joists are framed into a trimmer
+        r = ring_of(p.simplify(.02))
+        for x, y in zip(r, np.roll(r, -1, 0)):
+            L = math.dist(x, y)
+            if L < .25 or room.poly.exterior.distance(Point((x+y)/2)) < .16: continue
+            u = (y-x)/L; o = np.array([u[1], -u[0]])*size[0]/2; bar(m, mat, [*(x+o-u*.02), z], [*(y+o+u*.02), z], size[0], size[1]+.025, .95)
     if deep:
         for k in ([.5] if wide < 7.5 else [1/3, 2/3]):
             y = t.min()+wide*k; c = LineString([w*y+a*(s.min()-1), w*y+a*(s.max()+1)]) & g
@@ -473,6 +480,7 @@ def ceiling(room, look=None):
 
 
 # ---------------------------------------------------------------------------------------------- stairs
+BLIND = ((.17, .34, .32), (.46, .15, .10))
 def flank(m, P, u, w, ln, z, zs, slope, q, side):
     """The closed side of a stair, else one blank wall: a row of blind arches that climb with the steps, set back in shade, over a plain foot."""
     h = lambda s: zs-z+s*slope; s0 = max(.25, (1.2-(zs-z))/slope); n = int((ln-.12-s0)/.86)
@@ -480,8 +488,8 @@ def flank(m, P, u, w, ln, z, zs, slope, q, side):
     flip = np.dot((u[1], -u[0]), w) < 0; A, B = (P, P+u*ln) if not flip else (P+u*ln, P); H = h(ln); f = Face([*A, z], [*B, z], [*A, z+H], [*B, z+H]); at = lambda s: s if not flip else ln-s; wood = q['rib'] in ('beam', 'reeds'); k = TILE[side]
     for i in range(n):
         c = ln-.12-.86*(i+.5); t = h(c-.31)-.16-.30; t = min(t, 1.9)
-        if t < .45: continue
-        o = outline('rect' if wood else q['arch'] if q['arch'] in ('round', 'pointed') else 'rect', at(c), .30, .62, t, 4); m.poly(side, f.at(o[:, 0], o[:, 1], .006), o/k, np.interp(o[:, 1], [.3, .3+t], [.62, .42])[:, None]*np.ones(3))
+        if t < .80: continue
+        o = outline('rect' if wood else q['arch'] if q['arch'] in ('round', 'pointed') else 'rect', at(c), .30, .62, t, 4); m.poly(side, f.at(o[:, 0], o[:, 1], .006), o/k, np.interp(o[:, 1], [.3, .3+t], [1., .8])[:, None]*np.array(BLIND[i % 2]))          # painted within, so it is not taken for a door that was filled in
         band(m, f, o, .085, .035, 'beam' if wood else 'trim', (0., .05) if wood else T('voussoir'), False)
     L = [f.at(x, y, d) for x, y, d in ((0, .0, .03), (ln, .0, .03), (ln, .2, .03), (0, .2, .03))]; mat = 'beam' if wood else 'trim'; v = (0., .1) if wood else T('mould'); m.quad(mat, *L, [(0, v[0]), (ln/4, v[0]), (ln/4, v[1]), (0, v[1])], .85); m.quad(mat, L[3], L[2], f.at(ln, .2, 0), f.at(0, .2, 0), [(0, v[1]-.01), (ln/4, v[1]-.01), (ln/4, v[1]), (0, v[1])], .95)
 

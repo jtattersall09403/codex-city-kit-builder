@@ -53,8 +53,8 @@ def stand_in(n, p):
     elif n == 'feather hanging':
         W.round_(m, (-w/2, .02, h-.03), (w/2, .02, h-.03), .014, 6)
         for i in range(14):
-            x = -w/2+w*(i+.5)/14; c = [(.62, .54, .40), (.34, .15, .09), (.16, .26, .24)][i % 3]; L = h*(.40+.22*(i % 2)+.12*abs(np.sin(i*.8))); k = [(0, .02), (.024, .22), (.030, .55), (.020, .86), (0, 1.)]; W.round_(m, (x, .015, h-.03), (x, .012, h-.05-L*.1), .003, 3, 'cloth', ends=False)
-            P = [[x+q, .004+.004*(i % 2), h-.05-L*(.08+.92*t)] for q, t in k]+[[x-q, .004+.004*(i % 2), h-.05-L*(.08+.92*t)] for q, t in k[-2:0:-1]]; m.poly('lime', P[::-1], None, c); m.poly('lime', P, None, c)
+            x = -w/2+w*(i+.5)/14; c = [(.30, .17, .10), (.42, .11, .06), (.08, .24, .22)][i % 3]; L = h*(.40+.22*(i % 2)+.12*abs(np.sin(i*.8))); k = [(0, .02), (.024, .22), (.030, .55), (.020, .86), (0, 1.)]; W.round_(m, (x, .015, h-.03), (x, .012, h-.05-L*.1), .003, 3, 'cloth', ends=False)
+            P = [[x+q, .004+.004*(i % 2), h-.05-L*(.08+.92*t)] for q, t in k]+[[x-q, .004+.004*(i % 2), h-.05-L*(.08+.92*t)] for q, t in k[-2:0:-1]]; m.poly('lime', P[::-1], None, c); m.poly('lime', P, None, c); m.beam('lime', [x, -.004, h-.05-L*.06], [x, -.004, h-.05-L*.93], .006, .005, (.82, .72, .52))          # a pale shaft down each
     else: return None
     return m
 
@@ -95,11 +95,12 @@ FLASK = [(.62, 0), (.84, .04), (.88, .42), (.68, .58), (.28, .70), (.24, .92), (
 PAIL = [(.74, 0), (.78, .02), (.96, 1.), (.88, .99), (.74, .2), (0, .2)]
 CAP = [(.30, 0), (.26, .35), (.24, .60), (.95, .62), (1., .70), (.70, .90), (0, 1.)]
 LUMP = [(0, 0), (.55, .03), (.85, .16), (1., .42), (.93, .68), (.70, .88), (.35, .98), (0, 1.)]
+SHELL = [(0, 0), (.5, .03), (.92, .16), (1., .30), (.86, .40), (.88, .46), (.66, .56), (.68, .62), (.46, .72), (.47, .77), (.24, .88), (0, 1.)]          # a whorled sea shell
 CREEL = [(.66, 0), (.92, .3), (1., .55), (.86, .92), (.80, 1.)]
 CLAY, WOOD, IRON, PALE, LEAF = (.40, .20, .12), (.8, .62, .42), (.50, .50, .52), (.85, .78, .62), (.42, .5, .25)
 FORMS = (('Tankard|Flagon', CUP, 'boards', (.8, .7, .6)), ('SilverGoblet', GOB, 'bronze', (.8, .9, 1.)), ('Goblet', GOB, 'lime', (.10, .20, .19)), ('GlazedCup|Inkwell', CUP, 'lime', (.30, .30, .20)), ('BowlWood|WoodenBowl', BOWL, 'boards', (.95, .8, .65)), ('WoodenPlate', DISH, 'boards', (.95, .8, .65)), ('SilverPlate|BasicPlate', DISH, 'bronze', (.75, .8, .85)), ('GlazedPlate', DISH, 'lime', (.34, .17, .10)),
          ('Soup|Noodles', BOWL, 'lime', (.42, .22, .12)), ('Bottle|Alto|Restore|Resist|Fortify|Cure|JeelSa|TeeLel', FLASK, 'lime', (.10, .14, .07)), ('Basket0|BasketClosed|ClutterBasket', CREEL, 'basket', (1., 1., 1.)), ('IronPot', BOWL, 'bronze', (.32, .32, .35)), ('Urn0|Pottery04|Pottery03|Jug02', JAR, 'lime', (.30, .16, .09)), ('Glazed02', JAR, 'lime', (.10, .19, .18)), ('Jug', JUG, 'lime', (.20, .20, .10)), ('Pot0|Pottery|ClutterPot', JAR, 'lime', CLAY),
-         ('Mushroom', CAP, 'lime', (.62, .42, .26)), ('Garlic$|Egg|Pearl', LUMP, 'lime', (.95, .88, .74)), ('Apple', LUMP, 'lime', (.35, .06, .03)), ('Potato|Bread|Flatbread', LUMP, 'lime', (.55, .33, .15)), ('Cabbage|Pod', LUMP, 'lime', (.22, .32, .12)), ('JazBay|Juniper', LUMP, 'lime', (.10, .05, .14)), ('Cheese', PAIL, 'lime', (.75, .5, .18)), ('SaltPile|BoneMeal', LUMP, 'lime', (.95, .92, .85)), ('Ore|Turtle|Bee|Chitin|Shell', LUMP, 'lime', (.35, .30, .24)), ('Sap', LUMP, 'lime', (.75, .32, .05)))
+         ('Mushroom', CAP, 'lime', (.62, .42, .26)), ('Garlic$|Egg|Pearl', LUMP, 'lime', (.95, .88, .74)), ('Apple', LUMP, 'lime', (.35, .06, .03)), ('Potato|Bread|Flatbread', LUMP, 'lime', (.55, .33, .15)), ('Cabbage|Pod', LUMP, 'lime', (.22, .32, .12)), ('JazBay|Juniper', LUMP, 'lime', (.10, .05, .14)), ('Cheese', PAIL, 'lime', (.75, .5, .18)), ('SaltPile|BoneMeal', LUMP, 'lime', (.95, .92, .85)), ('Shell0', SHELL, 'lime', (.74, .55, .42)), ('Amber', LUMP, 'lime', (.62, .30, .05)), ('Doll|Turtle', LUMP, 'lime', (.20, .26, .13)), ('Ore|Bee|Chitin|Shell', LUMP, 'lime', (.35, .30, .24)), ('Sap', LUMP, 'lime', (.75, .32, .05)))
 
 
 def round_form(prof, mat, c, hx, hy, h, n=14):
@@ -120,7 +121,7 @@ def small_form(n, hx, hy, h):
             for V, U, C, N in L_:
                 V = V.copy(); V[..., 2] = V[..., 2] if not low else np.minimum(V[..., 2], low*hi[2]); q = V-np.array([0, 0, lo[2]]); m._put(mat, q*k*[1, 1, 1/(low or 1)], U, C, N)
         return m
-    if 'WallBasket' in n: p = Mesh(); R_ = max(hx, h/2); W.woven(p, (0, 0, 0), [(.96*R_, .05), (.86*R_, .02), (.4*R_, .008), (0, .004)], 24); W.coil(p, (0, 0, 0), .96*R_, .05, .014, 24); q = Mesh(); [q._put(mat, np.stack([V[..., 0], -V[..., 2]-.03+.04, V[..., 1]+h/2], -1), U, C, np.stack([N[..., 0], -N[..., 2], N[..., 1]], -1)) for mat, L_ in p.parts.items() for V, U, C, N in L_]; return q
+    if 'WallBasket' in n: p = Mesh(); R_ = max(hx, h/2); W.woven(p, (0, 0, 0), [(.96*R_, .05), (.86*R_, .02), (.4*R_, .008), (0, .004)], 24); W.coil(p, (0, 0, 0), .96*R_, .05, .014, 24); q = Mesh(); [q._put(mat, np.stack([V[..., 0], -V[..., 2]-.03+.04, V[..., 1]+h/2], -1), U, C, np.stack([N[..., 0], -N[..., 2], N[..., 1]], -1)) for mat, L_ in p.parts.items() for V, U, C, N in L_]; [W.round_(q, (x_, .02, h*.93), (0, .02, h+.09), .007, 5, 'cloth', ends=False) for x_ in (-R_*.42, R_*.42)]; W.round_(q, (0, .05, h+.09), (0, -.03, h+.10), .012, 6, 'bronze'); return q          # on a cord over a nail
     for word, prof, mat, c in FORMS:
         if re.search(word, n): return round_form(prof, mat, c, hx, hy, h)
     q = Mesh()
@@ -130,15 +131,30 @@ def small_form(n, hx, hy, h):
     elif 'PaperRoll' in n or 'Scrolls' in n: K = [(0, 0)] if 'Roll' in n else [(-.8, 0), (0, 0), (.8, 0), (-.4, 1), (.4, 1)]; r = h/2 if 'Roll' in n else h/3.6; [W.round_(q, (-L*.95, a*r*2.4, r+b*r*1.75), (L*.95, a*r*2.4+.01, r+b*r*1.75), r, 12, 'lime', (.80, .70, .50)) for a, b in K]; [W.round_(q, (-L*.08, a*r*2.4, r+b*r*1.75), (L*.08, a*r*2.4+.002, r+b*r*1.75), r*1.05, 12, 'lime', (.30, .08, .06), ends=False) for a, b in K]; [W.round_(q, (s_*L*.94, a*r*2.4, r+b*r*1.75), (s_*L*.955, a*r*2.4+.002, r+b*r*1.75), r*.45, 8, 'lime', (.45, .36, .24)) for a, b in K for s_ in (-1, 1)]
     elif 'Firewood' in n: k = 3 if 'Pile' in n else 1; r = h/(2*k); [W.round_(q, (-L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), (L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), r, 7) for i in range(k) for j in range(k-i)]
     elif re.search('Hanging|fishhang', n):
-        G = np.random.default_rng(len(n)); fish = 'fish' in n or 'Rabbit' in n or 'Pheas' in n; garlic = 'Garlic' in n; q = Mesh(); W.round_(q, (0, 0, h*.8), (0, 0, h+.05), .005, 4, 'cloth', ends=False); W.round_(q, (0, -.02, h+.05), (0, .09, h+.05), .010, 5, 'bronze')
+        G = np.random.default_rng(len(n)); fish = 'fish' in n or 'Rabbit' in n or 'Pheas' in n; garlic = 'Garlic' in n; q = Mesh(); W.round_(q, (0, 0, h*.8), (0, 0, h+.05), .009, 5, 'cloth', ends=False); W.round_(q, (0, -.03, h+.05), (0, .09, h+.05), .013, 6, 'bronze')
         for i in range(5 if fish else 10 if garlic else 16):
             if fish or garlic: z = h*(.02+.8*(i/(5 if fish else 10))); x = .35*L*(-1)**i; p = round_form(LUMP, 'lime', (.38, .34, .28) if fish else (.92, .85, .72), .045 if fish else .035, .02 if fish else .035, h*.42 if fish else .06, 7); q.add(p, (x if not fish else x*.8, 0, min(z, h*.55) if fish else z))
-            else: a = G.uniform(0, 6.28); b = np.array([L*.8*np.cos(a), w*.8*np.sin(a), h*G.uniform(0, .45)]); t = np.array([0, 0, h*.86]); s_ = np.array([-np.sin(a), np.cos(a), 0])*.02; mid = t*.35+b*.65; [q.quad('reeds', *(P if f > 0 else P[::-1]), None, np.array(LEAF)*G.uniform(.7, 1.2)) for f in (1, -1) for P in [[t, mid-s_, b, mid+s_]]]
+            else: a = G.uniform(0, 6.28); b = np.array([L*.8*np.cos(a), w*.8*np.sin(a), h*G.uniform(0, .45)]); t = np.array([0, 0, h*.86]); s_ = np.array([-np.sin(a), np.cos(a), 0])*.02; mid = t*.35+b*.65; [q.quad('lime', *(P if f > 0 else P[::-1]), None, np.array((.20, .28, .11))*G.uniform(.7, 1.3)) for f in (1, -1) for P in [[t, mid-s_, b, mid+s_]]]
         return q
     elif 'Lantern01' in n: q.lathe('bronze', (0, 0, 0), [(.8*w, 0), (.8*w, .03), (.6*w, .05)], 8, .8); q.lathe('lampglass', (0, 0, 0), [(.6*w, .05), (.6*w, h*.62)], 8, 1.); q.lathe('bronze', (0, 0, 0), [(.8*w, h*.62), (.75*w, h*.67), (.25*w, h*.84), (0, h*.85)], 8, .8); W.coil(q, (0, 0, 0), .2*w, h*.92, .006, 8)
     elif 'GlazedCandles' in n: q.lathe('lime', (0, 0, 0), [(L*.8, 0), (L, h*.10), (L*.9, h*.12), (0, h*.06)], 12, .4); [W.round_(q, (x*L, y*L, h*.06), (x*L, y*L, h*t), L*.22, 8, 'lime', (.95, .85, .62)) for x, y, t in ((-.35, -.2, .95), (.35, -.1, .7), (0, .4, .5))]
     elif 'KeyPegHolder' in n: q.box('boards', (0, w*.6, h*.35), (2*L, .03, h*.5), 0, .85); [W.round_(q, (x*L, w*.6, h*.5), (x*L, w*.6-.09, h*.55), .012, 6, 'beam') for x in (-.7, -.23, .23, .7)]; [W.round_(q, (x*L, w*.6-.06, h*.5), (x*L, w*.6-.06, h*.05), .006, 4, 'bronze') for x in (-.7, .23)]
     elif 'BeeHoneyComb' in n or 'Rags' in n: W.cushion(q, (0, 0, 0), 2*L, 2*w, h, 'ochre' if 'Bee' in n else 'linen', 5, 4, seed=7, col=(.85, .6, .25) if 'Bee' in n else (.8, .75, .65))
+    elif 'Feather' in n:          # three of them laid across each other: a pale shaft, a brown vane to each side, a dark tip
+        for a, g, z in ((-.30, 1., .004), (.05, .82, .009), (.38, 1.12, .014)):
+            u = np.array([np.cos(a), np.sin(a), 0]); v = np.array([-u[1], u[0], 0]); l = L*.95; e = max(.022, min(.05, w*.35)); o = np.array([0, 0, z]); S_ = np.linspace(-.55, 1., 6); B_ = np.array([.5, .95, 1., .9, .6, 0.])*e
+            for f in (1, -1):
+                for j in range(5): q.quad('lime', *([o+u*l*S_[j], o+u*l*S_[j+1], o+u*l*S_[j+1]+v*f*B_[j+1]+[0, 0, .006], o+u*l*S_[j]+v*f*B_[j]+[0, 0, .006]][::f]), None, np.array((.52, .36, .22) if j < 3 else (.20, .13, .09))*g)
+            q.beam('lime', o-u*l+[0, 0, .003], o+u*l*.8+[0, 0, .007], .006, .005, (.88, .80, .62))
+    elif re.search('Lavender|DragonsTongue|Nightshade|ElvesEar|Juniper|deathBell|Mirriam|Wheat|Thistle|SpikyGrass', n):          # a tied bunch lying on its side: stalks, a cord, leaves that bend up and down, a flower or an ear on some
+        G = np.random.default_rng(sum(map(ord, n))); green = np.array((.46, .36, .14) if 'Wheat' in n else (.30, .36, .20) if 'Mirriam' in n else (.17, .27, .09)); bloom = dict(Lave=(.34, .22, .46), Nigh=(.28, .16, .40), Whea=(.62, .46, .16), Thist=(.42, .20, .40), Drag=(.62, .34, .08), deat=(.30, .24, .52), Juni=(.12, .16, .34)); b_ = next((c for a, c in bloom.items() if n.startswith(a)), None); hh = max(h, .035); e = min(w, L*.6)
+        for j in range(11):
+            t = (j-5)/5; end = np.array([L*G.uniform(.55, .98), e*t*.92, hh*G.uniform(.15, .95)]); mid = np.array([L*.10, e*t*.34, hh*(.45+.25*(j % 2))]); foot = np.array([-L*.95, e*t*.18, .010+.004*(j % 3)]); W.round_(q, foot, mid, .0035, 4, 'lime', green*.8, ends=False); W.round_(q, mid, end, .003, 4, 'lime', green*.9, ends=False)
+            d = (end-mid)/np.linalg.norm(end-mid); sd = np.array([-d[1], d[0], 0]); sd = sd/np.linalg.norm(sd); up = np.array([0, 0, 1.])
+            for k in range(3):
+                for f in (1, -1): a = mid+(end-mid)*(.1+.28*k); l = L*.26; tip = a+d*l+sd*f*l*.55+up*G.uniform(-.004, .012); m1 = (a+tip)/2+up*.006; q_ = [a, m1-sd*f*.0+d*.013, tip, m1-d*.013]; g = green*G.uniform(.75, 1.3); q.quad('lime', *q_, None, g); q.quad('lime', *q_[::-1], None, g*.8)
+            if b_ and j % 2 == 0: p = round_form(LUMP, 'lime', b_, .011, .011, .05, 6); V, U, C, N = p.parts['lime'][0]; R = np.column_stack([np.cross([0, 1., 0], d)/np.linalg.norm(np.cross([0, 1., 0], d)), np.cross(d, np.cross([0, 1., 0], d))/np.linalg.norm(np.cross([0, 1., 0], d)), d]); q._put('lime', V@R.T+end-d*.03, U, C, N@R.T)
+        W.round_(q, (-L*.42, 0, hh*.30), (-L*.34, 0, hh*.32), max(.012, e*.22), 9, 'cloth')
     elif re.search('Feather|MothWing|Lavender|DragonsTongue|Nightshade|ElvesEar|Juniper|deathBell|Mirriam|Wheat|Thistle|SpikyGrass', n): c = (.40, .28, .18) if 'Feather' in n else (.75, .42, .12) if 'Monarch' in n else (.18, .28, .50) if 'Moth' in n else LEAF; [q.quad('reeds' if c is LEAF else 'lime', *(P if f > 0 else P[::-1]), None, np.array(c)*g) for g, a in ((1., -.35), (.8, 0.), (1.1, .35)) for f in (1, -1) for P in [[[-L*.95, 0, .006], [0, w*a*2-w*.22, max(h*.5, .008)], [L*.95, w*a*2.4, .006], [0, w*a*2+w*.22, max(h*.5, .010)]]]]
     elif re.search('FoodCarrot|FoodLeek$|Taproot|CanisRoot|CreepCluster|Lichen|FoodPotato$|ClothesIron', n):
         c = (.62, .25, .06) if 'Carrot' in n else (.55, .62, .35) if 'Leek' in n else (.48, .32, .18) if 'Potato' in n else IRON if 'Iron' in n else (.36, .26, .16); p = round_form([(0, 0), (.35, .05), (.75, .30), (1., .62), (.92, .86), (.5, .97), (0, 1.)], 'bronze' if 'Iron' in n else 'lime', c, h/2, h/2, 2*L, 10); V, U, C, N = p.parts['bronze' if 'Iron' in n else 'lime'][0]; k = max(w/(h/2), 1); R = np.array([[0, 0, 1.], [0, k, 0], [-1, 0, 0]]); q._put('bronze' if 'Iron' in n else 'lime', V@R.T+[-L, 0, h/2], U, C, N@R.T)

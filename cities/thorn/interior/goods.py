@@ -157,7 +157,7 @@ FLOOR_OF = {'HideStore': ['CrocodilePelt*4', 'Bucket02a Bucket01', 'Leather01*5 
             'GuildGranary': ['BasketClosed01+3', 'Basket05 Basket04', 'BasketClosed01+2 Bucket01', 'Wheat+3'], 'Riana': ['ALPAClutterScrollsChest01', 'BasketClosed01 Basket04', 'ALPAClutterPottery04 ALPAClutterPottery03']}
 FLOOR_OF['Riana.1'] = FLOOR_OF['Riana']
 BEDSIDE = dict(sax=['ALPAClutterPottery02', 'GlazedCup01', 'DollTurtle', 'SaxhleelBoneFlute', 'ALPAClutterPottery05'], dun=['GlazedCup01', 'GlazedJugSmall01', 'GlazedGoblet01', 'BOOK'], imp=['BasicTankard01', 'Flagon', 'BasicTankard01 BasicWoodenBowl01', 'BOOK'])
-FULL = dict(few=.22, some=.34, full=.46)          # how much of a top is covered when enough has been laid
+FULL = dict(few=.30, some=.38, full=.46)          # how much of a top is covered when enough has been laid
 
 
 # What our pictures show for a word of told.py: the loose piece nearest to it. The game's own things are laid by skyrim-argonia.
@@ -308,7 +308,7 @@ def lay(k):
         full = [t.free.area for t in L]; cover = lambda l: sum(q.area for q in taken[l])/full[l]
         for g in G:
             for again in range(4):          # until enough of it is covered
-                spoken = lot.spoken(g) if not again else []; todo = spoken+lot.groups(g, PC.get(on), boards)[len(spoken)//2 if spoken else 0:]; per = max(1, math.ceil(len(todo)/len(L))); most = FULL[g['amount']]*(1. if boards or (g.get('of') or g['goods']) in ('for sale', 'arms') else .8)
+                spoken = lot.spoken(g) if not again else []; todo = spoken+lot.groups(g, PC.get(on), boards)[len(spoken)//2 if spoken else 0:]; per = max(1, math.ceil(len(todo)/len(L))); most = max(FULL[g['amount']], .42 if PC.get(on) == 'wall shelf' else 0.)*(1. if boards or (g.get('of') or g['goods']) in ('for sale', 'arms') else .8)
                 if again and (g['goods'] == 'offerings' and on.startswith('altar') or min(cover(l) for l in range(len(L))) > most): break
                 for j, text in enumerate(todo):
                     order = sorted(range(len(L)), key=lambda l: (cover(l) > most, (l-at) % len(L))) if boards else range(len(L))
@@ -344,7 +344,7 @@ def walls(lot, put, rows, world):
         def free(e, m, z, hx, hy):          # not into what stands on a shelf or a table under it
             low, h = small(e)[3:]; lo, hi = z, z+h
             c_, mx, my = small(e)[:3]; g_ = rect(m, g['pose'][3], mx, my)          # nor across a window and its stones, a corbel, or what hangs there already
-            if any(min(hi, z1)-max(lo, z0) > .03 and g_.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.24, cap_style='square')) for x0, y0, x1, y1, z0, z1 in panes) or any(min(hi, t_.pose[2]+b_)-max(lo, t_.pose[2]+a_) > .02 and any(Polygon(o_).buffer(.03).intersects(g_) for o_ in O_) for t_ in wallside for a_, b_, O_ in [(l0-t_.pose[2], l1-t_.pose[2], oo) for l0, l1, oo in t_.layers()]): return False
+            if any(min(hi, z1)-max(lo, z0) > .03 and g_.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.18, cap_style='square')) for x0, y0, x1, y1, z0, z1 in panes) or any(min(hi, t_.pose[2]+b_)-max(lo, t_.pose[2]+a_) > .02 and any(Polygon(o_).buffer(.03).intersects(g_) for o_ in O_) for t_ in wallside for a_, b_, O_ in [(l0-t_.pose[2], l1-t_.pose[2], oo) for l0, l1, oo in t_.layers()]): return False
             if world.inside(np.array([[*(m+turned([x_, y_], g['pose'][3])), z_] for x_ in np.linspace(-hx, hx, 5) for y_ in (0., -hy) for z_ in np.linspace(lo+.04, hi-.04, 4)]), .02).any(): return False
             for q in rows:
                 c, qx, qy, _, qh = small(q['edid']); p = np.array(q['pose'][:2])+turned(c, q['pose'][3]); b = q['pose'][2]+SIZE[q['edid']]['from'][2]

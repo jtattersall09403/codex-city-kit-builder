@@ -316,14 +316,15 @@ def clear(k):
 
 
 def deep(W, piece, pose):
-    """How far a piece goes into what is drawn of the room: a wall's foot, a pier, a parapet. Cast from the middle of each outline to its corners at half its height."""
+    """How far a piece goes into what is drawn of the room: a wall's foot, a pier, a parapet. Cast from the middle of each outline to its corners at its foot, half its height and its head: a corbel or a cornice meets only the head."""
     from furnish.put import Thing
     t = Thing({'id': ''}, piece, pose); most = 0.
     for lo, hi, O in t.layers():
         for o in O:
-            o = np.asarray(o); c = o.mean(0); v = o-c; L = np.hypot(*v.T); at = np.array([*c, (lo+hi)/2])
-            for d, l in zip(v, L):
-                if l > .02: most = max(most, l-float(W.cast(at[None], np.r_[d/l, 0])[0]))
+            o = np.asarray(o); c = o.mean(0); v = o-c; L = np.hypot(*v.T); 
+            for z in {(lo+hi)/2, max(lo+.05, hi-.04)} | ({lo+.12} if hi-lo > .5 else set()):
+                for d, l in zip(v, L):
+                    if l > .02: most = max(most, l-float(W.cast(np.array([[*c, z]]), np.r_[d/l, 0])[0]))
     return most
 
 
@@ -373,7 +374,7 @@ def nudge(k):
 def heal(k):
     """After the building itself has changed: what has a fault is set down elsewhere, or goes if the house can do without it; a wall left blank is hung."""
     if k in STILL and k.startswith('Moth'): return k, [], [], []
-    G = Fill(k, False); of = lambda q: q.get('put') or {}; out, moved, stuck = [], [], set()
+    G = Fill(k, False); of = lambda q: q.get('put') or {}; out, moved, stuck, level = [], [], set(), 0
     def poses(rows):
         room = F.Room(G.rec, G.world, G.P); T = {}
         for q in rows:
@@ -392,7 +393,7 @@ def heal(k):
         said = [i for x in bad for i in [x[0], *re.findall(r'[a-z]+-[a-z]+', str(x[1]))] if i in ids and i not in stuck]; c = [i for i in dict.fromkeys(said) if not any(q.get('must') for q in less(rows, i)[1])]
         if c:
             n = {i: len([x for x in G.faults(less(rows, i)[0]) if 'blank for' not in str(x[1])]) for i in c[:10]}; b = min(n, key=lambda i: (n[i], not i.startswith(GIVES)))
-            if n[b] < len(bad): rows, went = less(rows, b); out += went; continue
+            if n[b] < len(bad) or n[b] == len(bad) and level < 6: level += n[b] == len(bad); rows, went = less(rows, b); out += went; continue          # one narrow way may be made by several things together
         m = next((i for i in dict.fromkeys(said) if ids[i].get('must') and 'piece' in ids[i] and not {'on', 'hung'} & set(of(ids[i]))), None)
         if m is None: break
         rest, s = less(rows, m); G.f['things'] = rest; G.lay(rest); row = next(q for q in s if q['id'] == m); home = next((r for r in G.rec['rooms'] if 'pose' in row and abs(r['floor']-row['pose'][2]) < .7 and Polygon(r['outline']).buffer(.2).contains(Point(row['pose'][:2]))), None); got = None

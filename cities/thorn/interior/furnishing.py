@@ -258,7 +258,7 @@ class Fit:
 
     def glass(self, t):
         """Whether a hung thing covers part of a window. The pane stands back in the wall; a shelf may run on under its sill."""
-        r, up = (.12, .04) if t.t.piece.get('tops') else (.25, .04)          # nor its surround of stone
+        r, up = (.17, .04) if t.t.piece.get('tops') else (.25, .04)          # nor its surround of stone
         return any(min(t.hi, z1)-max(t.lo, z0) > up and t.plan.intersection(LineString([(x0, y0), (x1, y1)]).buffer(r, cap_style='square')).area > .0015 for x0, y0, x1, y1, z0, z1 in self.panes())
 
     def hides(self, t, h):
