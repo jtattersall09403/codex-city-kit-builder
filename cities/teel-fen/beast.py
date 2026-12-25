@@ -403,6 +403,15 @@ def growth(M, S, g):
         tube(M, spline([p-o*.1, p+o*.10, p+o*.20-(0, 0, l*.5), p+o*.12-(g.uniform(-.1, .1), g.uniform(-.2, .2), l)], 6), [.05, .05, .035, .010], 5, STRAND, g.uniform(.55, .95))
 
 
+def hollow(p):
+    """Whether a point lies in the room inside the shell."""
+    if not -10.6 < p[1] < 11.0:
+        return False
+    q = np.array([ring(p[1], t, -WALL) for t in np.linspace(0, 2*math.pi, 49)])[:, [0, 2]]
+    e, v = q[1:]-q[:-1], p[[0, 2]]-q[:-1]
+    return bool((np.sign(e[:, 0]*v[:, 1]-e[:, 1]*v[:, 0]) > 0).mean() > .95)
+
+
 def collide(M, B):
     """The shell as staves, a leg as lengths, a rib as a post. Open where the belly, the neck and the mud are."""
     T = np.linspace(0, 2*math.pi, 13)
@@ -419,9 +428,13 @@ def collide(M, B):
     A = np.linspace(0, 2*math.pi, 7)[:-1]
     for L in [*B.legs, B.tail]:
         n = len(L.P)-1
-        for i in range(0, n-1, 3):
+        i = 0
+        while i < n-1 and hollow(L.P[i]):          # it is drawn from the shell outwards: its beginning on the body's middle line would stand unseen in the way inside
+            i += 1
+        for i in range(i, n-1, 3):
             j = min(i+3, n)
-            M.hull(np.concatenate([L.P[k]+L.R[k]*.98*(L.A[k]*np.cos(A)[:, None]+L.B[k]*np.sin(A)[:, None]) for k in (i, j)]))
+            Q = np.concatenate([L.P[k]+L.R[k]*.98*(L.A[k]*np.cos(A)[:, None]+L.B[k]*np.sin(A)[:, None]) for k in (i, j)])
+            M.hull(Q[[not hollow(q) for q in Q]])
     for y in CAGE:
         for t0, t1 in ((2.5, 3.1), (3.1, 3.7), (3.7, 4.3)):
             M.hull(np.concatenate([ring(np.array(y), np.array(t), -.20)+.2*np.stack([np.cos(A), np.sin(A), 0*A], -1) for t in (t0, t1)]))

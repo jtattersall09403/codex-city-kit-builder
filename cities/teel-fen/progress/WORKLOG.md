@@ -87,6 +87,17 @@ Two readers who were told nothing looked at the 24 pictures. After the last cure
 | A flat black patch at the foot of the crocodile's raised leg | it was the shadow of the raised foot, proved with a ray from the patch to the sun: no face of the model is wrong. The picture is taken with the sun further west |
 | A plain drum round the smoke hole, a hearth like a lid | the ends of the roots stand up torn round the hole; baked clods and burnt ends lie round the ash |
 
+## Solids that did not follow the drawing (25 December)
+
+A check on the built place found two floors at the slump that were solid and drawn nowhere, 5.2 and 2.1 square metres. The [section](slump-section.png) shows them before and after.
+
+| Fault | Cause | Cure |
+|---|---|---|
+| Two flat tops beside the way in, over the dug slope | two wedges set by hand to hold the banks, which the ground holds already | taken out |
+| The crust 0.3 to 0.8 m softer than it looks | one flat slab under a humped crust | the solids are small slabs of the crust's own points, and rings of the great roots: 88 in all |
+| Stumps nobody could see in the way through the crocodile, 0.6 to 2 m up | the solid of each leg began on the body's middle line | it begins where the leg leaves the shell |
+| The kit's check said nothing of the two floors | `kits/core/lite/walked.py` read `heights.json`, the ground before the slope was dug, and never `LAND.npz`, so the tops lay under earth | the ground the place has changed is read first; a test covers it |
+
 ## Left at 90
 
 - Six pictures are still marked broken, so `handover.py check` does not pass:

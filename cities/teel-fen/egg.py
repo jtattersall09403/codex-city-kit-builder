@@ -272,7 +272,7 @@ def mouth():
     M, B = mesh.Mesh(), Body(61)
     a = B.limb([(-1.75, -1.5, -.5), (-1.35, -.45, .25), (-1.08, .0, 1.2), (-.72, .10, 2.25), (.15, .15, 2.95), (1.4, .35, 3.0), (2.8, .5, 2.45), (4.1, .3, 1.75)], [.30, .36, .34, .33, .36, .34, .27, .15], .12, n=15)
     b = B.limb([(1.95, -1.1, -.5), (1.42, -.25, .3), (1.12, .05, 1.3), (.86, .22, 2.2), (.10, .45, 2.75), (-1.1, .8, 2.75), (-2.6, .8, 2.35), (-3.6, .4, 1.8)], [.26, .34, .32, .30, .32, .30, .24, .13], .12, n=15)
-    c = B.limb([(.9, .60, 2.62), (1.7, .72, 2.56), (2.6, .80, 2.28), (3.4, .72, 1.88), (4.2, .5, 1.35)], [.22, .27, .27, .23, .12], .10, n=10)          # a third lies under the first, on the torn edge of the bank
+    c = c_ = B.limb([(.9, .60, 2.62), (1.7, .72, 2.56), (2.6, .80, 2.28), (3.4, .72, 1.88), (4.2, .5, 1.35)], [.22, .27, .27, .23, .12], .10, n=10)          # a third lies under the first, on the torn edge of the bank
     g = np.random.default_rng(5)
     B.fine = 1.2
     for L in (a, b, c):          # each is a bundle of roots that turn about one another
@@ -337,11 +337,23 @@ def mouth():
         e = unit(V(g.uniform(-.5, .5), -1, g.uniform(-.5, .25)))
         tube(M, spline([p-e*.30, p+e*l*.45, p+e*l*.8+(g.uniform(-.08, .08), 0, -.10*l), p+e*l+(g.uniform(-.12, .12), 0, -.28*l)], 7), [r, r*.9, r*.65, r*(.2 if i % 3 else .6)], 5, STRAND, g.uniform(.6, 1.08))
     banks(M, np.random.default_rng(29))
-    for s in (-1, 1):
-        M.hull(np.array([(s*x, y, z) for x in (.80, 1.5) for y in (-.5, .7) for z in (-.4, 2.3)]))
-        M.hull(np.array([(s*1.45, 0, -.4), (s*1.45, .9, -.4), (s*3.3, -2.2, -.4), (s*3.6, .9, -.4), (s*1.45, 0, 2.1), (s*1.45, .9, 2.1), (s*3.3, -2.2, 2.1), (s*3.6, .9, 2.1)]))
-    M.hull(np.array([(x, y, z) for x in (-1.6, 1.6) for y in (0, 1.2) for z in (2.42, 2.95)]))
-    M.hull(np.array([(x, y, z) for x in (-3.6, 3.6) for y, z in ((.9, 1.9), (.9, 2.35), (2.6, 2.35), (4.7, 1.75), (4.7, 1.5))]))
+    # solid where it is drawn, and nowhere else: the crust and the torn face in small slabs of their own points, and the great roots ring by ring.
+    # The banks of the way in are the ground's, which is solid itself
+    slab = lambda a, b, c, e, back: M.hull(np.concatenate([P[a:b, c:e].reshape(-1, 3), P[a:b, c:e].reshape(-1, 3)+back]))
+    for c in range(0, n-1, 3):
+        for k in range(12, 24, 3):
+            slab(k, k+4, c, c+4, (0, 0, -.12))
+    for q0, q1 in ((0, lo), (hi, n-1)):
+        cuts = np.unique(np.linspace(q0, q1, 4).round().astype(int))
+        for c, e in zip(cuts, cuts[1:]):
+            for k in range(0, 12, 4):
+                slab(k, k+5, c, e+1, (0, .25, 0))
+    turn = np.arange(8)*math.pi/4
+    for L in (a, b, c_):
+        at = np.unique(np.linspace(0, len(L.P)-1, 8 if L is not c_ else 5).round().astype(int))
+        rings = [L.point(np.full(8, L.s[k]), turn, .03) for k in at]
+        for p, q in zip(rings, rings[1:]):
+            M.hull(np.concatenate([p, q]))
     return M
 
 

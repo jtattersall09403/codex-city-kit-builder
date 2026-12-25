@@ -56,6 +56,22 @@ class TeelFen(unittest.TestCase):
         for make, ground in ((egg.rest, None), (egg.mouth, low), (lambda: people.post(2), None), (lambda: people.nearly(0), None)):
             self.assertEqual(ends.loose(make, *([ground] if ground else [])), [])
 
+    def test_the_slump_is_solid_where_it_is_drawn(self):
+        """Its bank once had a flat slab half a metre under the crust, and two wedges that stood out of the slope with nothing drawn on them."""
+        import sys
+        import numpy as np
+        from scipy.spatial import ConvexHull
+        from lite import walked
+        import egg
+        m = egg.mouth()
+        X, Y = np.meshgrid(np.arange(-4.4, 4.6, .1), np.arange(-2.4, 4.9, .1))
+        P = np.column_stack((X.ravel(), Y.ravel(), np.full(X.size, 9.)))
+        drawn, solid = (9-walked._drop(walked._scene(t), P, 50)[0] for t in (walked.plain(np.concatenate([np.asarray(r[0]).reshape(-1, 3, 3) for v in m.parts.values() for r in v])), np.concatenate([h[ConvexHull(h).simplices] for h in m.hulls])))
+        k = np.isfinite(solid)
+        self.assertLess((k & ~np.isfinite(drawn)).sum()*.01, .15)
+        k &= np.isfinite(drawn)
+        self.assertLess((abs(solid-drawn)[k] > .3).mean(), .03)
+
     def test_no_body_is_cut_open(self):
         """The skin of a head on legs is whole above the mud: no rim, so no hole that the sky shows through."""
         import collections
