@@ -2,7 +2,7 @@
 
 At 90 or over: 8 of 8
 
-By the builder's own mark against `docs/when-to-stop.md`. Three readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken), the third at those nine after their cures (five basic, four broken), the fourth at the five cured after that (five basic, none broken). What the last one found is under "Left at 90".
+By the builder's own mark against `docs/when-to-stop.md`. Four readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken), the third at those nine after their cures (five basic, four broken), the fourth at the five cured after that (five basic, none broken). What the last one found is under "Left at 90".
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
@@ -13,7 +13,7 @@ By the builder's own mark against `docs/when-to-stop.md`. Three readers who had 
 | 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | fedea227 |
 | 6. The hole, the cavern, the floating house | 90 | | a99ada1b |
 | 7. Outdoor spaces furnished | 90 | | a4bab2f3 |
-| 8. Handover | 90 | | this commit |
+| 8. Handover | 90 | | b1aafb85 |
 
 ## Choices, with reasons
 
