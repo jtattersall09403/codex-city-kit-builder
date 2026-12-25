@@ -87,6 +87,10 @@ def crown(M, seed, swell=0., cut=None, end=False, notch=False, tail=1., nx=22, n
     if Nn[top].mean((0, 1))[2] < 0:
         M.parts[MASS].pop()
         M.grid(MASS, P, UV, C, True, flip=True)
+    if end:                                                 # where the body turns to face along the hedge, its picture is laid flat from there: along x it would be drawn out in rays
+        A = M.parts[MASS][-1]
+        f = (np.abs(A[3].reshape(len(A[0]), -1, 3).mean(1)[:, 0]) > .42) & (A[0][..., 0].mean(1) < 5)
+        A[1][f] = A[0][f][..., 1:]/3.
     if hole is not None:
         A = M.parts[MASS][-1]
         far = np.hypot(A[0][..., 0].mean(1)-hole[0], A[0][..., 1].mean(1)-hole[1]) > hole[2]
@@ -395,7 +399,17 @@ def tip(seed=41):
     """The hedge's last trees, at the water: x=0 is the open end."""
     M = mesh.Mesh()
     P, _ = crown(M, seed, end=True)
-    leaves(M, P, seed, 460, skirt=40, vault=12)
+    leaves(M, P, seed, 430, skirt=40, vault=12)
+    g = np.random.default_rng(seed+9)
+    n = unit(np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)))
+    n = n*np.sign(((P-P.mean((0, 1)))*n).sum(-1).mean())
+    face = [(i, j) for i in range(1, len(P)-1) for j in range(P.shape[1]-1) if P[i, j, 0] < 3.6 and P[i, j, 2] > 5.4 and n[i, j, 0] < -.3]
+    for q in g.choice(len(face), 84):                        # the end itself hangs full of sprays, one over another, as the sides do
+        i, j = face[q]
+        o = unit(n[i, j]+g.normal(0, .18, 3))
+        dn = unit(np.array([0, g.normal(0, .22), -1.])-o*(-o[2])+o*g.uniform(.05, .30))
+        h = g.uniform(1.2, 2.1)
+        card(M, P[i, j]+o*.10-dn*h*.4+[0, g.uniform(-.3, .3), 0], unit(np.cross(dn, o)), dn, h*g.uniform(.65, .9), h, o, ("mat", "trails", "mat2", "bush")[q % 4], g.uniform(.55, .9)*np.interp(P[i, j, 2], [5, 9], [.7, 1.05]), g.random() < .5, bow=.14)
     roots(M, seed, xs=(1.9, 4.5, 7.1), outer=(3, 4))
     R = rand(f"tip{seed}")
     for s in (1, -1):                                        # legs that stand out past the end, on both hands of the open channel
@@ -429,6 +443,10 @@ def jamb(seed, mirror=False, hole=None):
         y = (1 if k % 4 else -1)*g.uniform(4.6, 6.3)
         L = g.uniform(1.7, 2.5)
         card(M, [SL-.16-.05*(k % 3), y, g.uniform(6.6, 7.6)], np.array([g.uniform(-.25, .25), 1., 0]), np.array([-.04, g.uniform(-.15, .15), -1.]), L*g.uniform(.5, .8), L, np.array([1., 0, .1]), ("trails", "mat", "bush")[k % 3], g.uniform(.45, .8), g.random() < .5, bow=.10)
+    for k in range(34):                                      # and the whole wall of the gap is leaves and hanging twigs
+        y = -6.+9.8*(k+g.uniform(0, 1))/34
+        L = g.uniform(1.4, 2.3)
+        card(M, [SL-.15-.04*(k % 4), y, g.uniform(7.3, 7.9)-.75*(k % 2)], np.array([g.uniform(-.2, .2), 1., 0]), np.array([-.03, g.uniform(-.12, .12), -1.]), L*g.uniform(.6, .9), L, np.array([1., 0, .1]), ("mat", "trails", "bush", "mat2")[k % 4], g.uniform(.45, .8), g.random() < .5, bow=.08)
     roots(M, seed, xs=(1.35, 4.1, 6.35), outer=(3, 4))
     # nothing may lean into the gap
     for m, rows in list(M.parts.items()):
@@ -437,7 +455,7 @@ def jamb(seed, mirror=False, hole=None):
             Q[..., 0] = np.where(Q[..., 0] > SL-.12, np.where(Q[..., 2] > 0, SL-.12-.04*(Q[..., 0] % .5), Q[..., 0]), Q[..., 0]) if m != MASS else np.minimum(Q[..., 0], SL)
     for r in M.parts[MASS]:                                  # and the body's low corner stands back behind its leaves
         Q = r[0]
-        low = np.clip((8.0-Q[..., 2])/.8, 0, 1)*np.clip((Q[..., 1]-3.4)/.6, 0, 1)
+        low = np.clip((8.0-Q[..., 2])/.8, 0, 1)*np.interp(Q[..., 1], [3.4, 4.], [.75, 1.])
         Q[..., 0] = np.minimum(Q[..., 0], SL-.62*low)
     R = rand(f"stub{seed}")
     g = np.random.default_rng(seed)

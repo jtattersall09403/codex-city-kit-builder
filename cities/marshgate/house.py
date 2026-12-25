@@ -144,7 +144,7 @@ def frame():
             craft.turns(M, (x+math.copysign(.02, x), y, 5.9), (0, 0, 1), .34, .34, 5, .022, ROPE, col=.7)
         craft.member(M, (x, -6.9, top+.14), (x, 6.9, top+.14), .28, .28, O, "beam0", col=.55, seed=5)
         for y in (-6., -3.):
-            craft.member(M, (x, y, 5.6), (x*.45, y, top+.0), .15, .15, O, "beam1", col=.6)
+            craft.member(M, (x, y, 5.6), (x*.45, y, top+.36), .15, .15, O, "beam1", col=.6)
     packed(M, [(x+math.copysign(.14, x), y) for x in (-2.18, 2.18) for y in (-6., 5.95)], 5, .27, 7)
     for y in (-6.0, -4.5, -3., -1.4, .1):
         pole(M, (-2.75, y, top+.38), (2.75, y+R.uniform(-.1, .1), top+.38), .10, R, col=.55)
@@ -415,7 +415,7 @@ def house():
             hi.append(zt+(ze-zt)*t**.86+.02)
         S = np.array(xs2)
         for sg in (1, -1):
-            Q = np.array([[(x, y+o*sg*.03, z) for x, z in zip(S, h)] for h in ([min(EAVE-.12, v-.05) for v in hi], hi)])
+            Q = np.array([[(x, y-o*.05+o*sg*.03, z) for x, z in zip(S, h)] for h in ([min(EAVE-.34, v-.05) for v in hi], hi)])
             UV = np.array([[(t*.4, 1-(a+.004+(b-a-.008)*(j % 2))) for j in range(17)] for t in (0, 1)])
             fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0])[1]*o*sg < 0
             M.grid(FIBRE, Q, UV, .55, True, flip=bool(fl))
