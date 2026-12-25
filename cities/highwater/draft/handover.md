@@ -11,7 +11,7 @@ Python with numpy, scipy, shapely, Pillow, mapbox_earcut, embreex, scikit-image 
 | `python cities/highwater/plan.py` | placements, spots, rain ponds, the ground, reservations | 2 s |
 | `python cities/highwater/spaces.py` | seven outdoor spaces, the cavern with its house, fires, held pieces, the pair of doors; checks the furniture | 15 s |
 | `python cities/highwater/build.py` | runs `check.py`, `below_check.py` and `backs.py`, then writes models, far models, bases and sheets to `draft/Data` (git ignores it) | 60 s |
-| `python cities/highwater/seen.py`, then `python tools/handover.py check highwater` | enters every gallery picture in `draft/seen.json`, then says what stands in no picture, is unread or is not cured | 5 s |
+| `python cities/highwater/seen.py`, then `python tools/handover.py check highwater` | enters every gallery picture in `draft/seen.json`, beside what readers have said of it, then says what stands in no picture, is unread or is not cured | 5 s |
 | `python cities/highwater/backs.py` | every face whose back a walker can see | 5 s |
 | `python cities/highwater/look.py OUT`, `below.py OUT` | the pictures | 40 s each |
 | `python tools/register.py check highwater --here` | the register | 5 s |
@@ -38,8 +38,8 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 | Outside | 244,938 in 118 draws, 67 once joined | 250,000 |
 | The flower | 26,758 | 40,000, `big` |
 | A leaf | 14,366 to 14,690 | 40,000, `big` |
-| The floating house | 17,066 | 40,000, `big` |
-| The cavern with the house | 128,157 | 135,000, its own bound |
+| The floating house | 17,200 | 40,000, `big` |
+| The cavern with the house | 130,186 | 135,000, its own bound |
 | The cavern's walls | 38,793 | 40,000, `big` |
 | The far models, all of them | 4,632 | a seventh of the near ones |
 | Lights reaching one spot | 3 at most | 6 |

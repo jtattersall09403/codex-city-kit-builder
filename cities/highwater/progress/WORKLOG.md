@@ -126,6 +126,9 @@ A third reader saw the nine cured pictures: five were read as basic and four as 
 - **The rock at the hole ended in blades, with seams where its picture changed direction.** It has 12,000 triangles instead of 7,000, and a ledge carries the wall's picture on.
 - **Broken stone stood hollow on the slope.** Each stone lies by the lowest ground under it.
 - **Dry weed stood off the stalks as loose hairs.** It lies close on them.
+- **The old leaf in the cavern met its stalk in a plain dark ring.** The collar there was inside out. It is the leaf's own skin now, drawn up the stalk in uneven tongues. The mooring rope is tied with a knot. The leaf stays bare: the moss-cutter's camp stands on it.
+- **`seen.py` wiped what readers had said.** It wrote each row anew. It carries their words and the cures over now; the rows were put back from 3d3767cb.
+- **Two readings of the same nine pictures.** The game's side had them read as well, and its reader found eight good and one basic. The stricter reading stands in `seen.json`, because its faults were there when looked at closely.
 
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 

@@ -467,9 +467,12 @@ def pads():
         pad(M, *q, rand("highwater broad leaf 3") if q[3] == "broad" else R)
     x, y, r = *by_stalk(0, 0, .05)[:2], STALKS[MOSSY][2]          # the broad leaf's skin has healed about the stalk in a thick collar
     x -= r
-    A = np.linspace(0, math.tau, 25)
-    Q = np.array([[(x+(r+o+.03*math.sin(5*a))*math.cos(a), y+(r+o+.03*math.sin(5*a))*math.sin(a), z) for a in A] for o, z in ((.30, .035), (.20, .10), (.09, .12), (-.06, .06))])
-    M.grid(HORN, Q, np.stack(np.broadcast_arrays(A[None], np.array([.03, .1, .2, .27])[:, None]), -1), np.array([[.55, .66, .36], [.62, .60, .38], [.58, .46, .32], [.25, .2, .14]])[:, None]*np.ones((4, 25, 3)), True, flip=True)
+    A = np.linspace(0, math.tau, 41)
+    climb = .10+.05*np.sin(3*A+1.)+.035*np.sin(7*A)+.02*np.sin(13*A+2.)            # the leaf's own skin, drawn up the stalk in uneven tongues, its lip dried brown
+    out = np.array([.52, .30, .13, .035, -.03])[:, None]+np.array([.05, .04, .02, .0, .0])[:, None]*np.sin(5*A)
+    z = np.array([.030, .055, .10, 0., 0.])[:, None]+np.array([0., 0., 0., 1., .82])[:, None]*(.10+climb)
+    Q = np.stack([x+(r+out)*np.cos(A), y+(r+out)*np.sin(A), z], -1)
+    M.grid(LEAF, Q, np.stack([np.broadcast_to(A*r/4, z.shape), np.broadcast_to(np.array([.0, .06, .11, .19, .21])[:, None], z.shape)], -1), np.array([[.72, .50, .50], [.70, .48, .46], [.62, .42, .36], [.56, .36, .24], [.30, .20, .14]])[:, None]*np.ones((5, 41, 3)), True)
     for i, (x, y) in enumerate(((-24.6, .7), (-21.2, 6.0), (-17.4, 3.0), (-14.6, 8.3), (-11.7, 2.7), (-8.0, 1.5), (4.8, 8.6), (12.6, -.4), (-19.6, -2.2), (-12.9, -1.4))):       # buds on their stems, one or two at a place, the largest about to open
         for _ in range(R.randrange(1, 4)):
             u, v, h, a = x+R.gauss(0, .45), y+R.gauss(0, .45), R.uniform(.25, .95), R.uniform(0, 6.28)

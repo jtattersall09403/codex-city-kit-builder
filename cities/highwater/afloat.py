@@ -319,6 +319,13 @@ def house():
     e = s-unit((s-p)*(1, 1, 0))*.46
     craft.rope(M, craft.sag(p+(0, .09, .30), e, .42, 10), .018, ROPE, sides=5)
     craft.lashing(M, s, (0, 0, 1.), 1.03, 1.03, 3, .022, ROPE, sides=16)
+    o = unit((np.array([8.2, 15.4])-TO).tolist()+[0.])               # tied where he can stand to do it, on the old leaf
+    t = np.cross((0, 0, 1.), o)              # two half hitches over the turns, and the spare end hanging
+    k = s+o*.54
+    for d in (-.035, .035):
+        craft.rope(M, [k+t*d+(0, 0, .085)-o*.05, k+t*d*1.6+(0, 0, .05)+o*.03, k+t*d*1.6-(0, 0, .05)-o*-.03, k+t*d-(0, 0, .085)-o*.05], .021, ROPE, sides=5)
+    craft.rope(M, [k-t*.08+(0, 0, .02), k+o*.055, k+t*.09-(0, 0, .02)], .024, ROPE, sides=5)
+    craft.rope(M, [k+t*.09-(0, 0, .02), k+t*.12-(0, 0, .16), k+t*.10-(0, 0, .34)+o*.02, k+t*.115-(0, 0, .46)], .019, ROPE, sides=5)
     # two thin logs tied along the way in: the step up from the last leaf
     for q, r in ((.10, .10), (.29, .095)):
         pole(M, (-HX-q, .35, .15), (-HX-q-.02, 2.35, .15), r, R, 7, .62, .95)
