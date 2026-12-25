@@ -12,7 +12,7 @@
 3. No solid hangs where the air is drawn clear. Over each walked point, from the knee to the crown of the head, no collision
    stands more than a skin below the lowest thing drawn: a roof's block lower than its stones shuts the way under it.
 
-    python kits/core/lite/walked.py <city>        # faults 1 and 3 on the last export: its game files, where refs.jsonl puts them,
+    python kits/core/lite/walked.py <city or draft folder>        # faults 1 and 3 on the last export: its game files, where refs.jsonl puts them,
                                                   # walked from every standing point of spots.json and from in front of every door
 """
 import numpy as np
@@ -221,7 +221,7 @@ def exported(draft):
 def main(a):
     """The faults of one city's last export, printed; how many."""
     from pathlib import Path
-    placed, seeds, gone = exported(Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'); P, soft, _ = report(placed, seeds, skin=DEEP) if seeds else (np.zeros((0, 3)), [], [])
+    d = Path(a[0]); placed, seeds, gone = exported(d if (d/'refs.jsonl').exists() else Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'); P, soft, _ = report(placed, seeds, skin=DEEP) if seeds else (np.zeros((0, 3)), [], [])
     if gone: print('no model of ours for', len(gone), 'kinds of thing placed:', ', '.join(sorted(gone)[:6]))
     if not len(P): print('nobody can walk anywhere: no standing point stands on a floor'); return 1
     bad = [f'a foot falls through: {n}, {k} walked points, one at ({at[0]:.1f}, {at[1]:.1f}, {at[2]:.1f})' for n, k, at in soft]+hung(low(placed, P)); print('\n'.join([*bad, f'{len(P):,} walked points from {len(seeds)} standing points and doors, {len(bad)} faults'])); return len(bad)

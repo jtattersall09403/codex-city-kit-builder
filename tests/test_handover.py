@@ -48,3 +48,13 @@ def test_the_session_reads_its_own_pictures(tmp_path, capsys):
     run('rows', str(tmp_path / 'r.txt'))
     assert H.faults(tmp_path)[0] == 'g/inn.jpg: basic: An inn. The bar is a plain box.'
     run('meant', 'inn.jpg', 'the bar is a stand-in for the held one'); assert not run('check')
+
+
+def test_the_walk_is_told_and_fails_nothing(tmp_path, capsys, monkeypatch):
+    from lite import walked
+    H.walk(tmp_path); assert 'not made' in capsys.readouterr().out
+    (tmp_path / 'refs.jsonl').write_text(''); (tmp_path / 'Data').mkdir()
+    monkeypatch.setattr(walked, 'main', lambda a: print('a solid hangs in the way') or 27)
+    H.walk(tmp_path); assert 'a solid hangs' in capsys.readouterr().out
+    monkeypatch.setattr(walked, 'main', lambda a: 1 / 0)
+    H.walk(tmp_path); assert 'ZeroDivisionError' in capsys.readouterr().out
