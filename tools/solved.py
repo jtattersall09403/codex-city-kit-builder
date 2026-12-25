@@ -5,7 +5,7 @@
     python tools/solved.py page                     writes docs/solved-materials.md
     python tools/solved.py owe <city> <ref>...       the kits lane only: an older city's present count, which may fall and never rise
 
-The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py` and `cliff.py` over the painters of `kits/core/sheets`; the list is
+The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py`, `cliff.py`, `wares.py` and `works.py` over the painters of `kits/core/sheets`; the list is
 `kits/core/solved.json`. `check` finds two things, and `nif.write` asks it before it writes a model:
 
 1. **A row laid by hand.** Your code asks for the thatch, reed, mat, rope or board row of a sheet itself (`stock.v('thatch', ...)`,
@@ -138,6 +138,9 @@ def check(city, ref=None, worn=None):
 
 def before_export(models, looks):
     """nif.write asks this before it writes: the models of a kit's own city are laid from the library, or nothing is written."""
+    sys.path.append(str(ROOT / 'tools'))
+    import main_check
+    main_check.on()                       # no push to main without its check
     by = {}
     for q in models:
         m = re.search(r'cities/([\w-]+)/', Path(q['path']).resolve().as_posix())

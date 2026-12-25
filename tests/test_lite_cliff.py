@@ -61,6 +61,12 @@ class Cliffs(unittest.TestCase):
         m = cliff.run(self.C, 3, 16., 5.); P, U, *_ = m.merged()[self.C.mat]; x, u = P.reshape(-1, 3)[:, 0], np.mod(U.reshape(-1, 2)[:, 0], 1); front = lambda a, b: np.unique(np.round(np.mod(u - x / cliff.TILE[0], 1)[(x > a) & (x < b)], 1))
         self.assertLess(len(front(0, .3)), len(front(3, 13)))
 
+    def test_a_thin_top_never_comes_out_on_the_far_side(self):
+        from dataclasses import replace
+        C = replace(self.C, setback=1.3, block=.8)
+        for seed in range(4):
+            V = cliff.stand(C, seed, (1.4, 1.1), 6., taper=.3, crown=.55, seat=1.).face[0]; V = V[:len(V) * 3 // 5]; n = V.shape[1]; a = np.arange(n) * 2 * np.pi / n; self.assertGreater(float((V[..., 0] * np.cos(a) + V[..., 1] * np.sin(a)).min()), .05)
+
     def test_blocks(self):
         for seed in range(3):
             m = cliff.boulder(self.C, seed, 1.2); self.assertLessEqual(m.count, 360); self.assertGreater(len(m.hulls), 0); self.assertGreater(m.seat, .2)

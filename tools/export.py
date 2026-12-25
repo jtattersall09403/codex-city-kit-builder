@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT/'tools')); import main_check; main_check.on()         # no push to main without its check
 KINDS = {'.nif', '.dds', '.json', '.jsonl', '.npz', '.txt'}
 
 
