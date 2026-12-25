@@ -11,7 +11,7 @@ import os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = 'cities/dressing/build.py'
-LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|lite\.')
+LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|\blite\.')
 TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'main_check')}
 WORDS = ('.md', '.jpg', '.png', '.webp')
 
