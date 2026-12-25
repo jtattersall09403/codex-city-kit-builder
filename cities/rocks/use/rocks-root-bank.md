@@ -13,16 +13,16 @@ Dark mossed rock and earth bound by thick roots that pour over the edge, part an
 
 | Pieces | How many | Triangles |
 | --- | --- | --- |
-| cliff runs, corners and ends | 14 | 2,037 to 5,893 |
+| cliff runs, corners and ends | 14 | 2,061 to 5,763 |
 | caps | 6 | 637 to 1,129 |
 | scree, talus, fallen slab and small loose stones | 6 | 1,770 to 3,404 |
 | outcrops | 3 | 2,095 to 2,850 |
 | boulders | 8 | 156 to 1,548 |
 | slabs | 2 | 1,091 to 1,975 |
-| banks | 15 | 1,053 to 4,556 |
+| banks | 15 | 758 to 3,913 |
 | banks held up | 4 | 2,155 to 5,099 |
-| ways up | 3 | 4,404 to 5,816 |
-| hollow | 1 | 5,729 |
+| ways up | 3 | 4,377 to 5,816 |
+| hollow | 1 | 4,973 |
 | landmark | 1 | 14,062 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/rocks-root-bank-pair.jpg)

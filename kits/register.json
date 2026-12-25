@@ -1321,7 +1321,7 @@
    "picture": "images/kits/banks-mud.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "72460053",
+   "commit": "21671c23",
    "folders": [
     "cities/rocks"
    ],
@@ -1336,7 +1336,7 @@
     "rocks:ARGRokMud"
    ],
    "pieces": "29: banks of 4 and 8 m by 0.4, 0.8 and 1.5 m with corners, banks held by wattle and logs, steps, ramp and landing; its own: slicks for the tide flat; stranded mangrove roots; a drift line",
-   "cost": "scree, talus, fallen slab and small loose stones 1,734 to 2,142; banks 594 to 5,694; banks held up 2,206 to 5,089; ways up 3,746 to 5,632 triangles; 7 far models of 46 to 151; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "scree, talus, fallen slab and small loose stones 1,734 to 2,142; banks 594 to 5,694; banks held up 2,206 to 5,089; ways up 3,908 to 5,632 triangles; 7 far models of 46 to 179; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMud, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the bank with its ground line at the water. Lay `Slick` and `SlickSmall` before it so that the water covers their edges, and `Drift` along the high-water mark. There is no cliff, cap, scree, boulder, hollow, laid stone or landmark: the mud country has none. Half a page with pictures: cities/rocks/use/banks-mud.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1405,7 +1405,7 @@
    "picture": "images/kits/rocks-root-bank.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "72460053",
+   "commit": "21671c23",
    "folders": [
     "cities/rocks"
    ],
@@ -1419,7 +1419,7 @@
     "rocks:ARGRokRoot"
    ],
    "pieces": "64: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: an arch of grown roots over a path; the rock in its roots, 14.5 m, walked to 10 m",
-   "cost": "cliff runs, corners and ends 2,037 to 5,893; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 1,053 to 4,556; banks held up 2,155 to 5,099; ways up 4,404 to 5,816; hollow 5,729; landmark 14,062 triangles; 30 far models of 35 to 449; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 2,061 to 5,763; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 758 to 3,913; banks held up 2,155 to 5,099; ways up 4,377 to 5,816; hollow 4,973; landmark 14,062 triangles; 30 far models of 35 to 449; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRoot, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The roots belong to the face: put a tree above a run and it looks as if they were its own. For loose boulders in the Arnesian river country take `tsonac-rocks`. Half a page with pictures: cities/rocks/use/rocks-root-bank.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"

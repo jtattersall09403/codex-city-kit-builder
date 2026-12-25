@@ -10,7 +10,7 @@
 | banks-mud | 90 | handed over; left at 90: a smooth turf edge, crab holes without depth, the wattle's ends not turned back |
 | rocks-black-coast | 90 | handed over; left at 90: no foam or wet edge on boulders where the sea meets them, stair treads a little even, the smooth turf edge |
 | banks-river | 90 | handed over; left at 90: a smooth turf edge, the stair's head stands a little proud, the shore has no wet margin |
-| rocks-root-bank | 90 | handed over; left at 90: a smooth turf edge between its tufts, corners of the Held Rock too straight, small stones by the water all alike |
+| rocks-root-bank | 90 | handed over; left at 90: the side roots of the arch end in plain points; a smooth turf edge between its tufts, corners of the Held Rock too straight, small stones by the water all alike |
 | rocks-red-clay | 90 | handed over; left at 90: the sheet comes round again on its 3 m bank, a smooth turf edge between its tufts, streaks where the cliff bends in |
 | rocks-ridge | 90 | handed over; left at 90: a smooth turf edge between its tufts, two dark slots on the long slope, stair treads a little even |
 

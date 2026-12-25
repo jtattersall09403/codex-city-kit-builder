@@ -16,6 +16,6 @@ Low wet banks of brown and red delta mud: slick at the water, bound by roots at 
 | scree, talus, fallen slab and small loose stones | 2 | 1,734 to 2,142 |
 | banks | 15 | 594 to 5,694 |
 | banks held up | 3 | 2,206 to 5,089 |
-| ways up | 4 | 3,746 to 5,632 |
+| ways up | 4 | 3,908 to 5,632 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/banks-mud-pair.jpg)
