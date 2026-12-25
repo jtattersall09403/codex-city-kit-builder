@@ -484,8 +484,9 @@ def cargo(f,spec):
     if j in (2,4,6):
      y=p(z)[1]
      f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
-   knee(f,x,s,lambda t:fw(t)-.079,H-.112,.30 if salt else .45,.42 if salt else .56)
-   if fitted:f.hit_beam((x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125)
+   # The lighter has grown knees. The coaster's brace is a longer one, sawn, and its load is stowed against it.
+   if salt:knee(f,x,s,lambda t:fw(t)-.079,H-.112,.30,.42)
+   else:f.beam('drift',(x,s*(w-.071),H-.513),(x,s*(w-.502),H-.053),.147,.125,.011,hit=fitted)
    if salt:
     # The post hangs plumb from the knee, so its foot sets how far out it may stand.
     B('cedar',x,s*(min(w-.142,width(x,1.284)-.058)),(1.284+H-.25)/2,.101,.115,H-.25-1.284,.009)
@@ -507,7 +508,7 @@ def cargo(f,spec):
  f.turn('oak',mast,0,[(-.031,r+.012),(H+.027,r)],12)
  f.hit(mast,0,H/2,2*r,2*r,H)
  for z in (.241,H-.217):
-  f.turn('iron',mast,0,[(z,r-.012),(z+.001,r+.034),(z+.024,r+.046),(z+.121,r+.043),(z+.128,r+.024),(z+.129,r-.012)],14)          # shrunk on: it shuts against the mast
+  f.turn('iron',mast,0,[(z-.034,r-.004),(z+.006,r+.040),(z+.024,r+.046),(z+.121,r+.043),(z+.150,r-.004)],14)          # shrunk on: both edges run out into the mast
   if not f.lod:
    for j in range(10):
     with f.at(mast,0,z+.064,j*tau/10):

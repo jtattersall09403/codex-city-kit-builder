@@ -14,7 +14,7 @@
   {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "sacks in, sacks out", "put": {"in": "zone:A", "hung": "n", "along": 0.38, "height": 1.05}, "pose": [-0.535, 1.291, 0.655, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 0.62, "height": 1.35}, "pose": [0.926, 1.272, 1.25, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "rope and a lantern", "owner": "Salt lighter"},
-  {"id": "own-hanging-basket", "piece": "hanging basket", "role": "dressing", "why": "his dinner, over the wet", "put": {"over": "load-5", "where": [0.5, 0.5]}, "pose": [-3.07, 0.037, 0.819, 0.0], "form": "ware:HungBasket"},
+  {"id": "own-hanging-basket", "piece": "hanging basket", "role": "dressing", "why": "his dinner, over the wet", "put": {"over": "load-5", "where": [0.5, 0.2]}, "pose": [-3.07, 0.037, 0.819, 0.0], "form": "ware:HungBasket"},
   {"id": "own-hanging-fish", "piece": "hanging fish", "role": "dressing", "why": "his own catch, salted from the load", "put": {"over": "load-4", "where": [0.5, 0.5]}, "pose": [3.278, 0.926, 1.167, 0.0], "form": "Valenwood.esp:091DC9"}
  ],
  "left_free": [{"id": "hull", "at": "zone:A", "why": "salt is stowed low, so that the lighter does not roll"}]}
