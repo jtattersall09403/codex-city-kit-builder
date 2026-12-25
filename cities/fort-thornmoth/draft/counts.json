@@ -4,20 +4,20 @@
   170762.2
  ],
  "units_per_metre": 70.0,
- "bases": 84,
- "placements": 209,
- "triangles": 148813,
+ "bases": 85,
+ "placements": 201,
+ "triangles": 148653,
  "plants": 880,
  "doors": 11,
- "lamps": 13,
+ "lamps": 17,
  "lights": 8,
  "spaces": 5,
  "spots": 18,
  "occluders": 19,
  "far_models": 46,
- "far_share": 0.147,
+ "far_share": 0.146,
  "outdoors": {
-  "pieces": 21,
+  "pieces": 24,
   "wares": 35,
   "goods": 3,
   "spaces": 5,
@@ -34,7 +34,7 @@
     172442.2
    ]
   ],
-  "changed": 1971,
+  "changed": 1741,
   "steepest_step": 584.0,
   "limit": 1016.0,
   "over": "cities/thorn/draft/land.npz inside this box",
@@ -44,8 +44,8 @@
   }
  },
  "collision": {
-  "boxes": 316,
-  "hulls": 128
+  "boxes": 323,
+  "hulls": 596
  },
  "sheets": [
   "ashlar",

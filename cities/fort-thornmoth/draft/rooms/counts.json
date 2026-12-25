@@ -1,7 +1,7 @@
 {
  "rooms": 4,
- "models": 120,
- "triangles": 158680,
+ "models": 126,
+ "triangles": 165870,
  "doors": 12,
  "sheets": [
   "ashlar",
@@ -10,6 +10,7 @@
   "metal",
   "openings",
   "reed",
+  "rock",
   "rubble",
   "spar",
   "wares"
@@ -17,10 +18,10 @@
  "sheets_not_outside": [],
  "by_room": {
   "MothBarracks": {
-   "triangles": 71344,
-   "draws": 138,
-   "placed": 59,
-   "models": 39,
+   "triangles": 72817,
+   "draws": 142,
+   "placed": 60,
+   "models": 40,
    "sheets": [
     "ashlar",
     "bond",
@@ -28,17 +29,58 @@
     "metal",
     "openings",
     "reed",
+    "rock",
     "rubble",
     "spar",
     "wares"
    ],
    "solids": 41,
-   "lamps": 4
+   "lamps": 5
   },
   "MothCaptain": {
-   "triangles": 69214,
-   "draws": 148,
-   "placed": 66,
+   "triangles": 76139,
+   "draws": 163,
+   "placed": 70,
+   "models": 50,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 63,
+   "lamps": 6
+  },
+  "MothArms": {
+   "triangles": 68361,
+   "draws": 118,
+   "placed": 49,
+   "models": 41,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 41,
+   "lamps": 5
+  },
+  "MothBond": {
+   "triangles": 75687,
+   "draws": 144,
+   "placed": 62,
    "models": 47,
    "sheets": [
     "ashlar",
@@ -47,50 +89,13 @@
     "metal",
     "openings",
     "reed",
-    "rubble",
-    "spar",
-    "wares"
-   ],
-   "solids": 63,
-   "lamps": 5
-  },
-  "MothArms": {
-   "triangles": 63107,
-   "draws": 107,
-   "placed": 46,
-   "models": 38,
-   "sheets": [
-    "ashlar",
-    "bond",
-    "court",
-    "metal",
-    "openings",
-    "reed",
-    "rubble",
-    "spar",
-    "wares"
-   ],
-   "solids": 41,
-   "lamps": 4
-  },
-  "MothBond": {
-   "triangles": 72374,
-   "draws": 137,
-   "placed": 60,
-   "models": 45,
-   "sheets": [
-    "ashlar",
-    "bond",
-    "court",
-    "metal",
-    "openings",
-    "reed",
+    "rock",
     "rubble",
     "spar",
     "wares"
    ],
    "solids": 45,
-   "lamps": 5
+   "lamps": 6
   }
  }
 }

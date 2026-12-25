@@ -104,6 +104,19 @@
   "light": true
  },
  {
+  "id": "thornmoth-62644e01fb5605",
+  "kind": "smoke",
+  "at": [
+   195021.1,
+   167067.6,
+   1312.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
   "id": "thornmoth-0509084ef7d3cf",
   "kind": "lantern",
   "at": [
@@ -114,6 +127,19 @@
   "fixture": "ARGFtmWallLampBox",
   "belongs": "MothBarracks.0",
   "light": true
+ },
+ {
+  "id": "thornmoth-38f66a96518459",
+  "kind": "smoke",
+  "at": [
+   195468.4,
+   169556.8,
+   1081.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
  },
  {
   "id": "thornmoth-ab10f72bf4113d",
@@ -142,6 +168,19 @@
   "why": "a light stands near, or four already reach a wall beside it; it glows"
  },
  {
+  "id": "thornmoth-c3e30b67e213be",
+  "kind": "smoke",
+  "at": [
+   196533.8,
+   169355.2,
+   1211.0
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
   "id": "thornmoth-d402fe667e631a",
   "kind": "lantern",
   "at": [
@@ -153,6 +192,19 @@
   "belongs": "MothArms.1",
   "light": false,
   "why": "a light stands near, or four already reach a wall beside it; it glows"
+ },
+ {
+  "id": "thornmoth-df16fd95f5dfbe",
+  "kind": "smoke",
+  "at": [
+   196817.3,
+   167067.6,
+   1312.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
  },
  {
   "id": "thornmoth-a03c0d9d2298cd",

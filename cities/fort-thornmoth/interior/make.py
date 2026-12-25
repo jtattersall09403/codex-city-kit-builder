@@ -18,6 +18,9 @@ r3 = lambda v: [round(float(x), 3) for x in v]
 def wrap(a): return round(math.atan2(math.sin(a), math.cos(a)), 5)
 
 
+FIXED = dict(ARGFtmRoomIssueSwordRack="an iron bar runs through the guards of both rows and is locked at the rack's end: the swords are issued, never lent; a loose one lies on the counter or the bench")          # what of ours looks like a thing to take
+
+
 class Laid:
     """One cell turned as it lies in the world, its record and its furniture."""
     def __init__(self, id):
@@ -30,7 +33,7 @@ class Laid:
             rooms=[dict(id=q['id'], serves=C.serves, floor=round(q['floor'], 3), headroom=round(q['height'], 2), height=round(q['height'], 2), outline=[[x0, y0], [x1, y0], [x1, y1], [x0, y1]], area=round((x1-x0)*(y1-y0), 1), left_out=[]) for q in C.rooms for x0, x1, y0, y1 in [r3(z(q))]],
             uses=uses, zones=[dict(zone=key(q['id']), lo=[*r3((z(q)[0], z(q)[2])), round(q['floor'], 3)], hi=[*r3((z(q)[1], z(q)[3])), round(q['floor']+q['height'], 3)]) for q in C.rooms],
             reserves=[dict(id=q['id'], role=q['role'], position=pose(q['position']), extent=q['extent'], note=q['note']) for q in C.reserves], walls=[], checks={u['use']: u['at'] for u in uses}, routes={k: [t(p) for p in v] for k, v in C.routes.items()}, views={k: [t(e), t(a), l] for k, (e, a, l) in C.views.items()},
-            lights=[dict(l, at=t(l['at'])) for l in C.lights if l['kind'] == 'daylight'], fires=[dict(f, at=t(f['at'])) for f in C.fires], windows=[dict(at=t(w['at']), size=r3((w['w'], w['t'])), yaw=0.) for w in C.walls if w.get('window')], bounds=dict(lo=r3(np.min([[z(q)[0], z(q)[2], q['floor']] for q in C.rooms], 0)), hi=r3(np.max([[z(q)[1], z(q)[3], q['floor']+q['height']] for q in C.rooms], 0))), notes=getattr(C, 'notes', []), gives=C.gives, purpose=C.purpose)
+            lights=[dict(l, at=t(l['at'])) for l in C.lights if l['kind'] == 'daylight'], fires=[dict(f, at=t(f['at']), **({'light_at': t(f['light_at'])} if 'light_at' in f else {})) for f in C.fires], windows=[dict(at=t(w['at']), size=r3((w['w'], w['t'])), yaw=0.) for w in C.walls if w.get('window')], bounds=dict(lo=r3(np.min([[z(q)[0], z(q)[2], q['floor']] for q in C.rooms], 0)), hi=r3(np.max([[z(q)[1], z(q)[3], q['floor']+q['height']] for q in C.rooms], 0))), notes=getattr(C, 'notes', []), gives=C.gives, purpose=C.purpose)
         def turn(p):
             p = dict(p)
             if self.flip:
@@ -39,7 +42,7 @@ class Laid:
                 if 'where' in p: p['where'] = [round(1-v, 3) for v in p['where']]
             return p
         things = [dict(row, put=turn(row['put'])) for row, _ in C.things]; self.show = {row['id']: s_ for row, s_ in C.things if s_}
-        self.furnish = dict(room=id, kind=C.kind, whose=C.whose, about=C.about, things=things, left_free=[dict(q, **({'wall': SWAP[q['wall']]} if self.flip and 'wall' in q else {})) for q in C.free])
+        self.furnish = dict(room=id, kind=C.kind, whose=C.whose, about=C.about, fixed=FIXED, things=things, left_free=[dict(q, **({'wall': SWAP[q['wall']]} if self.flip and 'wall' in q else {})) for q in C.free])
         r = np.array([[s, 0, 0], [0, s, 0], [0, 0, 1.]]); self.solids = [(r@c, z_, r@m) for c, z_, m in C.solids]; self.R = r
         for m in C.pieces.values(): oursheet(m)
         self.shell = np.concatenate([v[0].reshape(-1, 3, 3)@r.T for m in C.pieces.values() for v in m.merged().values()]).astype('f4')
@@ -106,6 +109,8 @@ def draw(names, tag='', size=(1400, 860), spp=40):
             p = L.t(l['at'])
             if l['kind'] == 'daylight': S.lamp(p, l['colour'], l['watts'], l['size'])
             else: S.lamp(p, l['colour'], l['watts']*.55, l['size']); S.lamp([p[0], p[1], p[2]-.24], l['colour'], l['watts']*.75, l['size'])          # the game's light is not stopped by its own tray
+        from lite import fire          # the hearth's own flame, as the game will lay it; its light is among the lamps above
+        fire.draw(S.b, [dict(f, id=f['id'], at=L.t(f['at'])) for f in C.fires if f['kind'] == 'hearth'], scene=S.s, lit=False)
         for v in views or list(C.views): e, a, lens = L.record['views'][v]; t0 = time.time(); S.shoot(str(WORK/f'shots/{id}_{v}{tag}.jpg'), e, a, lens=lens, size=size, spp=spp, exposure=.75); print('shot', id, v, round(time.time()-t0, 1), 's', flush=True)
 
 

@@ -53,6 +53,9 @@ def main(models=True):
         n = Counter(r['mesh'] for r in rows); tri = sum(pieces[k].count*v for k, v in n.items()); draws = sum(len(pieces[k].merged())*v for k, v in n.items()); sheets = sorted({skins.GLASS.get(s, s) for k in n for s in pieces[k].merged()})
         L.record.update(turns='counter-clockwise seen from above, radians, metres; a turned thing looks along its own +y as furnish.json says', refs=rows, faults=bad, show={i: [dict(thing=q[0], at=[*q[1:3]], turn=q[3], shelf=(*q, 0)[4]) for q in s] for i, s in L.show.items()}, cost=dict(triangles=tri, draws=draws, placed=len(rows), models=len(n), sheets=sheets, solids=len(L.solids), lamps=len(L.record['fires'])))
         d = D/id; d.mkdir(exist_ok=True); (d/'room.json').write_text(json.dumps(L.record, indent=1)+'\n'); [shutil.copy(make.OUT/id/f, d/f) for f in ('furnish.json', 'solids.json')]; sums[id] = L.record['cost']; print(id, L.record['cost'], flush=True)
+    import yard                                                       # what stands in the yards of our own joinery is a model of ours too
+    for w in sorted({h[1] for h in yard.HELD} & set(key)):
+        if key[w] not in pieces: pieces[key[w]] = make.furniture(w)
     for k, m in sorted(pieces.items()):
         lo, hi = m.bounds(); bases[k] = dict(edid=k, sig='DOOR' if k in (P+'Leaf', P+'CellGate') else 'STAT', model=f'{O.FOLDER}\\{k}.nif', obnd=[*(math.floor(v*O.U) for v in lo), *(math.ceil(v*O.U) for v in hi)])
         if m.count > MOST or len(m.merged()) > SHEETS: print('OVER', k, m.count, len(m.merged()))

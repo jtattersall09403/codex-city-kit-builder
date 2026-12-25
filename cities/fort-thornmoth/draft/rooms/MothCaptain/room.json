@@ -336,7 +336,7 @@
    "id": "spot-post",
    "role": "spot",
    "position": [
-    -3.9,
+    -3.45,
     0.7,
     0.0,
     3.14159
@@ -461,13 +461,29 @@
    "note": "books of drill and of law, a helmet, a jug"
   },
   {
-   "id": "spot-table",
+   "id": "spot-hearth",
    "role": "spot",
    "position": [
-    0.88,
+    0.84,
     0.0,
     0.0,
     -1.5708
+   ],
+   "extent": [
+    1.384,
+    0.673,
+    2.24
+   ],
+   "note": "lit for whoever comes in wet to be paid"
+  },
+  {
+   "id": "spot-table",
+   "role": "spot",
+   "position": [
+    1.72,
+    -2.6,
+    0.0,
+    0.0
    ],
    "extent": [
     1.143,
@@ -480,17 +496,49 @@
    "id": "spot-barrel",
    "role": "spot",
    "position": [
-    1.35,
-    -2.5,
+    -1.34,
     0.0,
-    0.0
+    0.0,
+    1.5708
    ],
    "extent": [
     0.713,
     0.702,
     0.985
    ],
-   "note": "water"
+   "note": "water, for whoever is being taught"
+  },
+  {
+   "id": "spot-stand-l",
+   "role": "spot",
+   "position": [
+    -1.73,
+    -2.68,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.38,
+    0.44,
+    0.792
+   ],
+   "note": "shields for the lesson, light to heavy"
+  },
+  {
+   "id": "spot-stand-m",
+   "role": "spot",
+   "position": [
+    -4.41,
+    -2.68,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.38,
+    0.44,
+    0.792
+   ],
+   "note": "the other half of the class"
   },
   {
    "id": "spot-mat",
@@ -779,6 +827,22 @@
     0.807
    ],
    "note": "a tally of carts by the hour, scratched in the wood"
+  },
+  {
+   "id": "spot-casks-g",
+   "role": "spot",
+   "position": [
+    7.38,
+    -0.5,
+    4.95,
+    -1.5708
+   ],
+   "extent": [
+    1.56,
+    0.702,
+    1.47
+   ],
+   "note": "oil for the signal lamp and a winter of blankets, where the quartermaster does not count"
   },
   {
    "id": "spot-mat-g",
@@ -1207,6 +1271,25 @@
    "fixture": "Lamps",
    "room": "1.1",
    "light": true
+  },
+  {
+   "id": "fire-hearth",
+   "kind": "hearth",
+   "at": [
+    0.86,
+    0.0,
+    0.255
+   ],
+   "width": 0.86,
+   "light": true,
+   "light_at": [
+    1.46,
+    0.0,
+    0.62
+   ],
+   "shadow": true,
+   "fixture": "ARGFtmRoomFortNarrowHearth",
+   "room": "1.0"
   }
  ],
  "windows": [
@@ -1520,6 +1603,21 @@
    "thing": "box-w"
   },
   {
+   "id": "thornmoth-room-63fa2f450cfa2b",
+   "mesh": "ARGFtmRoomFortCaskRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.35,
+    -0.5,
+    4.949
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "casks-g"
+  },
+  {
    "id": "thornmoth-room-ddedac68922e0f",
    "mesh": "ARGFtmRoomFortHanging",
    "type": "STAT",
@@ -1578,6 +1676,21 @@
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "desk"
+  },
+  {
+   "id": "thornmoth-room-c1fd4deb5fd0c5",
+   "mesh": "ARGFtmRoomFortNarrowHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.833,
+    -0.001,
+    -0.003
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "hearth"
   },
   {
    "id": "thornmoth-room-88ab9212fcf335",
@@ -1750,11 +1863,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.378,
-    0.0,
-    -0.003
+    1.72,
+    -2.102,
+    -0.002
    ],
-   "yaw": -1.57079,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "seat-b"
@@ -2257,6 +2370,36 @@
    "thing": "spears-g"
   },
   {
+   "id": "thornmoth-room-179274edff5b47",
+   "mesh": "ARGFtmRoomFortShieldStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.73,
+    -2.68,
+    -0.002
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "stand-l"
+  },
+  {
+   "id": "thornmoth-room-1c3ff9e90372af",
+   "mesh": "ARGFtmRoomFortShieldStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.41,
+    -2.68,
+    -0.001
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "stand-m"
+  },
+  {
    "id": "thornmoth-room-8d249b1f69f2d4",
    "mesh": "ARGFtmRoomIssueSwordRack",
    "type": "STAT",
@@ -2277,11 +2420,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.88,
-    0.005,
-    -0.003
+    1.715,
+    -2.6,
+    -0.002
    ],
-   "yaw": 1.5708,
+   "yaw": -3.14159,
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "table"
@@ -2731,10 +2874,10 @@
   ]
  },
  "cost": {
-  "triangles": 69214,
-  "draws": 148,
-  "placed": 66,
-  "models": 47,
+  "triangles": 76139,
+  "draws": 163,
+  "placed": 70,
+  "models": 50,
   "sheets": [
    "ashlar",
    "bond",
@@ -2742,11 +2885,12 @@
    "metal",
    "openings",
    "reed",
+   "rock",
    "rubble",
    "spar",
    "wares"
   ],
   "solids": 63,
-  "lamps": 5
+  "lamps": 6
  }
 }

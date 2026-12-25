@@ -64,10 +64,10 @@
    "role": "stand",
    "id": "bench-1-spot",
    "position": [
-    2.23,
-    6.4,
+    0.73,
+    -6.0,
     0.54,
-    0.5416
+    0.1416
    ],
    "extent": [
     2.337,
@@ -80,7 +80,7 @@
    "role": "stand",
    "id": "store-barrel-1-spot",
    "position": [
-    2.23,
+    2.43,
     -5.9,
     0.54,
     1.5708
@@ -89,6 +89,22 @@
     0.753,
     0.742,
     1.03
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "fort-pike-stand-1-spot",
+   "position": [
+    1.63,
+    5.8,
+    0.54,
+    3.1416
+   ],
+   "extent": [
+    1.261,
+    0.556,
+    2.28
    ],
    "built": false
   }

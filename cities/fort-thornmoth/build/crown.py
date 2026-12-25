@@ -28,7 +28,7 @@ def shaft2(m, k0, top, taper, r, slits=(), lit=(), rough=None, open_=False, crow
         [fill(m, f, x, tint) for x in p]; quoins(m, f, (0, 1), 3., cutz if rough is not None else f.H, r); panel(m, g, 'bond', gh, tint=lambda V: np.full((len(V), 3), .62))
         L = 2*hw
         for x0, x1, z0, z1 in (((0, s-.49, WALK, zc), (s+.49, f.L, WALK, zc), (s-.49, s+.49, WALK+2.0, zc)) if k in D else ((0, f.L, WALK, zc),)):
-            if x1-x0 > .05: mid = f.at((x0+x1)/2, 0)[:2]-f.out[:2]*(.5+LEAN); m.solid((*mid, (z0+z1)/2), (x1-x0, 1.0, z1-z0), math.atan2(e[1], e[0]))
+            if x1-x0 > .05 and z1-z0 > .05: mid = f.at((x0+x1)/2, 0)[:2]-f.out[:2]*(.5+LEAN); m.solid((*mid, (z0+z1)/2), (x1-x0, 1.0, z1-z0), math.atan2(e[1], e[0]))
     m.poly('ashlar', np.column_stack((I, np.full(4, WALK))), None, .78); m.solid((*c, (FOOT+WALK)/2), (2*hw+.2, 2*hw+.2, WALK-FOOT))
     if not open_: m.quad('spar', *[(*I[i], zc) for i in (3, 2, 1, 0)], [(0, 0), (2.2, 0), (2.2, .24), (0, .24)], .5); m.solid((*c, (zc+top)/2), (2*hw, 2*hw, top-zc))
     return t
@@ -67,6 +67,7 @@ def broken():
         over_ = lambda x: sd is not None and x*L < sd+.8 and (x+1)*L > sd-.8; top = lambda x: max(z0+max(h[x], h[x+1])-(.12 if x % 2 else 0), WALK+2.5 if over_(x) else 0)
         for x in range(6):          # stone by stone: the break steps, it does not slope
             z1 = top(x); P0, P1, Q0, Q1 = o_[x], o_[x+1], n_[x], n_[x+1]; (m.quad('bond', [*P0, z0], [*P1, z0], [*P1, z1], [*P0, z1], [(x*L/4, z0/4), ((x+1)*L/4, z0/4), ((x+1)*L/4, z1/4), (x*L/4, z1/4)], .92)) if not over_(x) else panel(m, fo, 'bond', [outline('round', sd, WALK-z0, .98, 2.05, 2)], 0, z1-z0, x*L, (x+1)*L, lambda V: np.full((len(V), 3), .92)); m.quad('rubble', [*P0, z1], [*P1, z1], [*Q1, z1], [*Q0, z1], None, .95); (m.quad('rubble', [*Q1, z0], [*Q0, z0], [*Q0, z1], [*Q1, z1], None, .6)) if not over_(x) else panel(m, fi, 'rubble', [outline('round', float((np.array(door)-i[j])@(a-b))/(6*L), WALK-z0, .98, 2.05, 2)], 0, z1-z0, *(np.array([5-x, 6-x])*fi.L/6), lambda V: np.full((len(V), 3), .6))
+            s0 = max(z0, WALK+2.05) if over_(x) else z0; z1-s0 > .05 and m.hull([[*q, z] for q in (P0, P1, Q0, Q1) for z in (s0, z1)])          # each stone of the break carries a foot by itself
             for e, g in ((x, -1), (x+1, 1)):
                 zn = z0 if not 0 <= x+g < 6 else top(x+g)
                 if zn < z1-.03: q = [[*o_[e], zn], [*n_[e], zn], [*n_[e], z1], [*o_[e], z1]]; m.quad('rubble', *(q if g > 0 else q[::-1]), None, .75)

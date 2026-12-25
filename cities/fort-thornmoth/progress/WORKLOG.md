@@ -70,6 +70,46 @@ Last checked: 25 December 2026, before the hand-over.
 | The smithy's picture is drawn with more exposure | The forge stands in deep shade under its roof; the game's own fire lights it |
 | Creepers root on the outer lip of the wall | Rooted behind it, they hung over the walk in the way |
 
+## Round of 25 December, evening: solids, doors, built-in pieces
+
+**1. Eight pieces whose solid was broader than what is drawn.** `walked.py fort-thornmoth` on the export of 7a2c6ab3 found the eight named, and a ninth: a foot fell through at the mended tower. Each was cut in section at a quarter, a half and three quarters of its length, solids over drawn faces. Now: 8,713 walked points outside, 0 faults; 1,644 in the four cells, 0 faults.
+
+| Piece | Cause | Cure, in its maker |
+| --- | --- | --- |
+| CliffToll, CliffShoreN, CliffCragN, CragNW, CragS, TollS | a few broad hulls laid over a whole run of broken rock | `rockface.py`: `collide.follow` lays the solids under the drawn faces, patch by patch |
+| BoatShed | one box over the open slip, one round the skiff and one round the sawhorses | `river.py`: the slip has no box; skiff, windlass and sawhorse each their own |
+| Mending | one box over a heap with gaps in it | `yard.py`: each block, tile pile and basket is solid by itself |
+| TowerBroken | a solid of no height, and one hull over many crown stones | `crown.py`: such a solid is skipped, each stone has its own |
+
+The same fault was in the shared code: `kits/core/lite/cliff.py` made broad hulls for every country of rock, and `cities/rocks/parts.py` for its fallen stones. Cured there with `follow` and a test, as a commit of its own on `main` (12935beb). Of about 40 faulty pieces a country a handful is left, in overhangs and hollows: banks-river Run10High, Scree10 and Landmark, black-coast Landmark, red-clay Hollow, a step of StepsBank15. **`export/rocks` was made before this cure.** It is the rocks' own hand-over, so I left it: it wants a rebuild with `cities/rocks/build.py`; no drawn face moved.
+
+**2. Two tests that left the fort out.** `buildings.py` writes `cities/fort-thornmoth/buildings.json` in Thorn's own form, with all nine outside doors, the captain's from where its leaf hangs. `tests/test_fort_thornmoth.py` asks Thorn's two questions of the fort's own files: every outside door opens on one room, and every room (and yard) is furnished without a fault against today's table. The table the rooms name is checked too, so an older one fails. Nothing in `cities/thorn/` changed: that branch's session has said it takes its own two tests.
+
+**3. Nothing is bare by its use.** New pieces in `interior/joinery.py`, all in the table and in the furnishing rows:
+
+| Piece | Where |
+| --- | --- |
+| `fort hearth`, `fort narrow hearth`, each with its fire | one in every house: the watch's mess, the captain's office, the lofts of the arms store and the bond |
+| `fort cask rack` (casks below, sacks and blankets above) | arms store, bond, over the gate |
+| `fort shield stand` | arms store; two on the captain's drill floor |
+| `fort pike stand` under its strip of mat | toll and west gate |
+| `fort oar rack` | the quay |
+| `Flue`, a chimney with its smoke | over each of the four hearths |
+
+| Room | Floor covered, before and now (middle of its kind; barest tenth) | Walls used |
+| --- | --- | --- |
+| MothArms | 17, 20 (20; 16) | 48, 53 (62; 46) |
+| MothBarracks | 28, 29 (24; 21) | 53, 56 (66; 49) |
+| MothBond | 16, 18 (23; 17) | 49, 54 (65; 53) |
+| MothCaptain | 15, 18 (23; 17) | 50, 57 (65; 53) |
+
+Decisions:
+- **No rack stands on the wall walk.** It is .75 m clear between battlement and coping. Its shields, spears, coils and mat already hang flat behind the battlement.
+- **The walls stay under the middle.** What is left is doors, windows, stairs and the ways to them; a further piece took somebody's place to stand.
+- **The swords in the issue racks are ours** and nobody can take them: an iron bar is locked through the guards, and the rooms' `fixed` says so. Loose ones lie on the counter and the bench as held goods.
+- **The bench at the west gate** moved south beside the guard's supper barrel, to give the pikes the level ground.
+- **Fewer stones beside the roads** (one draw in six, not one in three): they paid for the chimneys and the yards' pieces.
+
 ## Studies
 
 Five pictures, 0.307 dollars of 0.50; three pictures left unused. What each asked for and what still falls short is in [the hand-over](../handover.md).

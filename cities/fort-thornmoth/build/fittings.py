@@ -64,6 +64,14 @@ def brazier(tall=.62):
 FIRE = .92          # the coals over the bowl's foot, at the tall of .62
 
 
+def flue():
+    """A chimney's head above a roof: rubble as the low walls are, a string, four stubs and a flagstone over them so the rain stays out. It stands on its own middle; the smoke leaves at FLUE."""
+    m = Mesh(); m.box('rubble', (0, 0, 0), (.80, .62, 1.72), 0, .92, .95, 'b'); m.box('ashlar', (0, 0, 1.70), (.90, .72, .12), 0, .95, 1., ''); m.box('openings', (0, 0, 1.82), (.50, .34, .02), 0, .3, 1., 'b')
+    for x in (-.31, .31):
+        for y in (-.22, .22): m.box('rubble', (x, y, 1.82), (.18, .18, .24), 0, .85, .95, 'bt')
+    m.box('ashlar', (.01, 0, 2.06), (.94, .76, .10), .02, .9, .96, ''); m.solid((0, 0, 1.08), (.84, .66, 2.16)); return m
+
+
 def pennant(m, top, w, L, along, seed=0, col=1.):
     """The keepers' colours on Imperial iron: a long tongue of plaited reed, bound at its head with cord and weighted with a bone pin; no sign on it."""
     r = np.random.default_rng(seed); top = np.array(top, float); u = np.array([*along, 0.])[:3]; n = np.array([u[1], -u[0], 0]); T = np.linspace(0, 1, 5); c0 = r.uniform(0, 5); va, vb = REED.v('mat', .03), REED.v('mat', .97)

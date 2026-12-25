@@ -86,6 +86,7 @@ def lights(p, most=12, apart=8.6):
     for r in p.refs: lo, hi = p.pieces[r[0]].bounds(); c, s = math.cos(r[2]), math.sin(r[2]); X = np.array([(a, b) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])])*r[3] @ np.array([[c, s], [-s, c]])+np.array(r[1][:2]); B.append((*X.min(0), r[1][2]+lo[2]*r[3], *X.max(0), r[1][2]+hi[2]*r[3]))
     B = np.array(B); n = np.zeros(len(B), int); rank = dict(Brazier=0, LampPost=1); lit = []; out = []
     for l in sorted(p.lamps, key=lambda l: (rank.get(l['fixture'], 2), tuple(l['at']))):
+        if l['kind'] == 'smoke': out.append(dict(id=wid('fire', 'Flue', *np.round(l['at'], 2)), kind='smoke', at=world(l['at']), fixture=PRE+'Flue', belongs='fort', light=False, why='the smoke of a hearth in the room below')); continue
         q = np.array(l['at']); reach = fire.lights([dict(id='x', kind=l['kind'], at=world(q), light=True, **({'width': l['width']} if 'width' in l else {}))], U, outside=True)[0]['radius']; hit = np.linalg.norm(np.maximum(np.maximum(B[:, :3]-q, q-B[:, 3:]), 0), axis=1) < reach; on = len(lit) < most and all(np.linalg.norm(q-o) >= apart for o in lit) and bool((n[hit] < 4).all()); n[hit] += on; on and lit.append(q)
         out.append(dict(id=wid('fire', l['fixture'], *np.round(q, 2)), kind=l['kind'], at=world(q), **({'width': l['width']} if 'width' in l else {}), fixture=PRE+l['fixture'], belongs=l['belongs'].split('|')[0], light=bool(on), **({} if on else {'why': 'a light stands near, or four already reach a wall beside it; it glows'})))
     return out
@@ -120,13 +121,13 @@ def spaces():
 
 def write(p, lod, bases):
     M, F = DATA/'meshes/Argonia/Thornmoth', WORK/'LOD/meshes/Argonia/Thornmoth'; T = DATA/'textures/Argonia/Thornmoth'; [d.mkdir(parents=True, exist_ok=True) for d in (M, F, T)]; rows = []; used = set()
-    for key in bases: m = p.pieces[key[len(PRE):]]; q = {k: v for k, v in m.merged().items() if k not in NOTSHEETS}; used |= set(q); rows.append(dict(path=M/f'{key}.nif', name=key, parts=q, boxes=m.boxes, hulls=m.hulls))
+    for key in bases: m = p.pieces[key[len(PRE):]]; q = {k: v for k, v in m.merged().items() if k not in NOTSHEETS}; used |= set(q); rows.append(dict(path=M/f'{key}.nif', name=key, parts=q, boxes=m.boxes, hulls=m.hulls, **({'goods': False} if key.startswith(PRE+'Fallen') else {})))
     for k, m in lod.items(): rows.append(dict(path=F/f'{PRE}{k}_lod_0.nif', name=k, far=True, parts={a: b for a, b in m.merged().items() if a not in NOTSHEETS}))
     keep = {r['path'].name for r in rows}; [f.unlink() for d in (M, F) for f in d.glob(PRE+'*.nif') if f.name not in keep]; n = nif.write(rows, FOLDER, LOOKS); C = json.loads((WORK/'cost.json').read_text()); save('cost.json', {k: v for k, v in C.items() if k in bases}); S = sorted({skins.GLASS.get(k, k) for k in used}); s = dds.pack(WORK/'maps', T, S); [f.unlink() for f in T.glob('*.dds') if f.name not in s]; print(len(rows), 'models', sum(v['triangles'] for v in n.values()), 'triangles', len(S), 'sheets', S, round(sum(v[2] for v in s.values())/1e6), 'MB'); return S
 
 
 def run(models=False, kept=False):
-    import pickle; t = time.time(); OUT.mkdir(exist_ok=True); K = WORK/'export.pkl'
+    import pickle; t = time.time(); OUT.mkdir(exist_ok=True); WORK.mkdir(parents=True, exist_ok=True); K = WORK/'export.pkl'
     if kept: p = pickle.loads(K.read_bytes())
     else: p = scene.assemble(); even(p); one_sided(p); K.write_bytes(pickle.dumps(p)); scene.keep(p)
     shut = leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door')); print('doors behind something', shut); bases, refs, doors = records(p); save('bases.json', bases); save('refs.jsonl', refs); save('interactions.json', doors)

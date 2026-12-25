@@ -1273,6 +1273,19 @@
    71
   ]
  },
+ "ARGFtmRoomFortCaskRack": {
+  "edid": "ARGFtmRoomFortCaskRack",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortCaskRack.nif",
+  "obnd": [
+   -54,
+   -26,
+   0,
+   54,
+   22,
+   103
+  ]
+ },
  "ARGFtmRoomFortChest": {
   "edid": "ARGFtmRoomFortChest",
   "sig": "STAT",
@@ -1310,6 +1323,19 @@
    53,
    3,
    122
+  ]
+ },
+ "ARGFtmRoomFortHearth": {
+  "edid": "ARGFtmRoomFortHearth",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortHearth.nif",
+  "obnd": [
+   -56,
+   -26,
+   0,
+   56,
+   25,
+   157
   ]
  },
  "ARGFtmRoomFortHookRail": {
@@ -1364,6 +1390,19 @@
    58
   ]
  },
+ "ARGFtmRoomFortNarrowHearth": {
+  "edid": "ARGFtmRoomFortNarrowHearth",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortNarrowHearth.nif",
+  "obnd": [
+   -48,
+   -24,
+   0,
+   48,
+   23,
+   157
+  ]
+ },
  "ARGFtmRoomFortNestBox": {
   "edid": "ARGFtmRoomFortNestBox",
   "sig": "STAT",
@@ -1375,6 +1414,32 @@
    40,
    29,
    26
+  ]
+ },
+ "ARGFtmRoomFortOarRack": {
+  "edid": "ARGFtmRoomFortOarRack",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortOarRack.nif",
+  "obnd": [
+   -74,
+   -14,
+   -1,
+   74,
+   12,
+   100
+  ]
+ },
+ "ARGFtmRoomFortPikeStand": {
+  "edid": "ARGFtmRoomFortPikeStand",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortPikeStand.nif",
+  "obnd": [
+   -43,
+   -18,
+   0,
+   43,
+   18,
+   157
   ]
  },
  "ARGFtmRoomFortReedScreen": {
@@ -1427,6 +1492,19 @@
    54,
    15,
    132
+  ]
+ },
+ "ARGFtmRoomFortShieldStand": {
+  "edid": "ARGFtmRoomFortShieldStand",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortShieldStand.nif",
+  "obnd": [
+   -48,
+   -15,
+   0,
+   48,
+   15,
+   56
   ]
  },
  "ARGFtmRoomFortShortRail": {

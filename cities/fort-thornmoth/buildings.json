@@ -1,0 +1,975 @@
+{
+ "schema": "thorn-buildings-v1",
+ "units": "metres east, north, up from water; 70 game units a metre",
+ "note": "The form of cities/thorn/buildings.json, for the fort's four houses, which that file leaves out: the fort has its own session. A building is one or more joined lots; each lot is one mass with its own floors and roof. Walls run counter-clockwise, wall i from a to b with the outside on its right hand; a wall that faces the curtain has the fort's own wall behind it. The lot MothCaptain.gate is the room over the east gate's vault.",
+ "buildings": [
+  {
+   "id": "MothArms",
+   "role": "MothArms",
+   "district": "FortThornmoth",
+   "style": "imperial",
+   "kind": "house",
+   "use": "Arms store with a sales counter",
+   "occupants": "Dunmer quartermaster",
+   "operator": "The Archwardens",
+   "player_can_enter": true,
+   "serves": [
+    "fort-services"
+   ],
+   "lots": [
+    {
+     "id": "MothArms.0",
+     "outline": [
+      [
+       -236.8,
+       -46.4
+      ],
+      [
+       -243.0,
+       -46.4
+      ],
+      [
+       -243.0,
+       -53.4
+      ],
+      [
+       -236.8,
+       -53.4
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      }
+     ],
+     "eave": 13.71,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothArms.0.door",
+       "wall": 0,
+       "at": [
+        -239.9,
+        -46.4,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      1
+     ],
+     "walls": [
+      {
+       "a": [
+        -236.8,
+        -46.4
+       ],
+       "b": [
+        -243.0,
+        -46.4
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -243.0,
+        -46.4
+       ],
+       "b": [
+        -243.0,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -243.0,
+        -53.4
+       ],
+       "b": [
+        -236.8,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -236.8,
+        -53.4
+       ],
+       "b": [
+        -236.8,
+        -46.4
+       ],
+       "faces": "curtain"
+      }
+     ]
+    },
+    {
+     "id": "MothArms.1",
+     "outline": [
+      [
+       -230.6,
+       -53.4
+      ],
+      [
+       -230.6,
+       -46.4
+      ],
+      [
+       -236.8,
+       -46.4
+      ],
+      [
+       -236.8,
+       -53.4
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      },
+      {
+       "floor": 13.71,
+       "height": 3.3
+      }
+     ],
+     "eave": 17.01,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothArms.1.door",
+       "wall": 1,
+       "at": [
+        -233.7,
+        -46.4,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      1
+     ],
+     "walls": [
+      {
+       "a": [
+        -230.6,
+        -53.4
+       ],
+       "b": [
+        -230.6,
+        -46.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -230.6,
+        -46.4
+       ],
+       "b": [
+        -236.8,
+        -46.4
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -236.8,
+        -46.4
+       ],
+       "b": [
+        -236.8,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -236.8,
+        -53.4
+       ],
+       "b": [
+        -230.6,
+        -53.4
+       ],
+       "faces": "curtain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MothBarracks",
+   "role": "MothBarracks",
+   "district": "FortThornmoth",
+   "style": "imperial",
+   "kind": "house",
+   "use": "Barracks with a guest bunk",
+   "occupants": "Ten Archwardens and an authorised guest",
+   "operator": "The Archwardens",
+   "player_can_enter": true,
+   "serves": [
+    "fort-garrison"
+   ],
+   "lots": [
+    {
+     "id": "MothBarracks.0",
+     "outline": [
+      [
+       -254.7,
+       -16.6
+      ],
+      [
+       -262.4,
+       -16.6
+      ],
+      [
+       -262.4,
+       -23.6
+      ],
+      [
+       -254.7,
+       -23.6
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      },
+      {
+       "floor": 13.71,
+       "height": 3.3
+      }
+     ],
+     "eave": 17.01,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothBarracks.0.door",
+       "wall": 2,
+       "at": [
+        -258.55,
+        -23.6,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        -1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      1,
+      2
+     ],
+     "walls": [
+      {
+       "a": [
+        -254.7,
+        -16.6
+       ],
+       "b": [
+        -262.4,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -262.4,
+        -16.6
+       ],
+       "b": [
+        -262.4,
+        -23.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -262.4,
+        -23.6
+       ],
+       "b": [
+        -254.7,
+        -23.6
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -254.7,
+        -23.6
+       ],
+       "b": [
+        -254.7,
+        -16.6
+       ],
+       "faces": "curtain"
+      }
+     ]
+    },
+    {
+     "id": "MothBarracks.1",
+     "outline": [
+      [
+       -247.0,
+       -23.6
+      ],
+      [
+       -247.0,
+       -16.6
+      ],
+      [
+       -254.7,
+       -16.6
+      ],
+      [
+       -254.7,
+       -23.6
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      }
+     ],
+     "eave": 13.71,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothBarracks.1.door",
+       "wall": 3,
+       "at": [
+        -250.85,
+        -23.6,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        -1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      3
+     ],
+     "walls": [
+      {
+       "a": [
+        -247.0,
+        -23.6
+       ],
+       "b": [
+        -247.0,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -247.0,
+        -16.6
+       ],
+       "b": [
+        -254.7,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -254.7,
+        -16.6
+       ],
+       "b": [
+        -254.7,
+        -23.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -254.7,
+        -23.6
+       ],
+       "b": [
+        -247.0,
+        -23.6
+       ],
+       "faces": "FortYard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MothBond",
+   "role": "MothBond",
+   "district": "FortThornmoth",
+   "style": "imperial",
+   "kind": "house",
+   "use": "Bond store, custody desk and cells",
+   "occupants": "Guard, prisoners and custodian",
+   "operator": "The Archwardens",
+   "player_can_enter": true,
+   "serves": [
+    "fort-cells"
+   ],
+   "lots": [
+    {
+     "id": "MothBond.0",
+     "outline": [
+      [
+       -254.7,
+       -46.4
+      ],
+      [
+       -262.4,
+       -46.4
+      ],
+      [
+       -262.4,
+       -53.4
+      ],
+      [
+       -254.7,
+       -53.4
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      },
+      {
+       "floor": 13.71,
+       "height": 3.3
+      }
+     ],
+     "eave": 17.01,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothBond.0.door",
+       "wall": 0,
+       "at": [
+        -258.55,
+        -46.4,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      1
+     ],
+     "walls": [
+      {
+       "a": [
+        -254.7,
+        -46.4
+       ],
+       "b": [
+        -262.4,
+        -46.4
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -262.4,
+        -46.4
+       ],
+       "b": [
+        -262.4,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -262.4,
+        -53.4
+       ],
+       "b": [
+        -254.7,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -254.7,
+        -53.4
+       ],
+       "b": [
+        -254.7,
+        -46.4
+       ],
+       "faces": "curtain"
+      }
+     ]
+    },
+    {
+     "id": "MothBond.1",
+     "outline": [
+      [
+       -247.0,
+       -53.4
+      ],
+      [
+       -247.0,
+       -46.4
+      ],
+      [
+       -254.7,
+       -46.4
+      ],
+      [
+       -254.7,
+       -53.4
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      }
+     ],
+     "eave": 13.71,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothBond.1.door",
+       "wall": 1,
+       "at": [
+        -250.85,
+        -46.4,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      1
+     ],
+     "walls": [
+      {
+       "a": [
+        -247.0,
+        -53.4
+       ],
+       "b": [
+        -247.0,
+        -46.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -247.0,
+        -46.4
+       ],
+       "b": [
+        -254.7,
+        -46.4
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -254.7,
+        -46.4
+       ],
+       "b": [
+        -254.7,
+        -53.4
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -254.7,
+        -53.4
+       ],
+       "b": [
+        -247.0,
+        -53.4
+       ],
+       "faces": "curtain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MothCaptain",
+   "role": "MothCaptain",
+   "district": "FortThornmoth",
+   "style": "imperial",
+   "kind": "house",
+   "use": "Captain's quarters and office",
+   "occupants": "Watch captain",
+   "operator": "The Archwardens",
+   "player_can_enter": true,
+   "serves": [
+    "fort-garrison"
+   ],
+   "lots": [
+    {
+     "id": "MothCaptain.0",
+     "outline": [
+      [
+       -236.8,
+       -16.6
+      ],
+      [
+       -243.0,
+       -16.6
+      ],
+      [
+       -243.0,
+       -23.6
+      ],
+      [
+       -236.8,
+       -23.6
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      }
+     ],
+     "eave": 13.71,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothCaptain.0.door",
+       "wall": 2,
+       "at": [
+        -239.9,
+        -23.6,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        -1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      1,
+      2
+     ],
+     "walls": [
+      {
+       "a": [
+        -236.8,
+        -16.6
+       ],
+       "b": [
+        -243.0,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -243.0,
+        -16.6
+       ],
+       "b": [
+        -243.0,
+        -23.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -243.0,
+        -23.6
+       ],
+       "b": [
+        -236.8,
+        -23.6
+       ],
+       "faces": "FortYard"
+      },
+      {
+       "a": [
+        -236.8,
+        -23.6
+       ],
+       "b": [
+        -236.8,
+        -16.6
+       ],
+       "faces": "curtain"
+      }
+     ]
+    },
+    {
+     "id": "MothCaptain.1",
+     "outline": [
+      [
+       -230.6,
+       -23.6
+      ],
+      [
+       -230.6,
+       -16.6
+      ],
+      [
+       -236.8,
+       -16.6
+      ],
+      [
+       -236.8,
+       -23.6
+      ]
+     ],
+     "floor": 10.41,
+     "foot": 10.29,
+     "storeys": [
+      {
+       "floor": 10.41,
+       "height": 3.3
+      },
+      {
+       "floor": 13.71,
+       "height": 3.3
+      }
+     ],
+     "eave": 17.01,
+     "roof": "hip",
+     "doors": [
+      {
+       "id": "MothCaptain.1.door",
+       "wall": 3,
+       "at": [
+        -233.7,
+        -23.6,
+        10.41
+       ],
+       "outward": [
+        0.0,
+        -1.0
+       ],
+       "width": 1.2,
+       "height": 2.2,
+       "opens_on": "FortYard"
+      }
+     ],
+     "window_walls": [
+      0,
+      3
+     ],
+     "walls": [
+      {
+       "a": [
+        -230.6,
+        -23.6
+       ],
+       "b": [
+        -230.6,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -230.6,
+        -16.6
+       ],
+       "b": [
+        -236.8,
+        -16.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -236.8,
+        -16.6
+       ],
+       "b": [
+        -236.8,
+        -23.6
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -236.8,
+        -23.6
+       ],
+       "b": [
+        -230.6,
+        -23.6
+       ],
+       "faces": "FortYard"
+      }
+     ]
+    },
+    {
+     "id": "MothCaptain.gate",
+     "outline": [
+      [
+       -227.14,
+       -39.32
+      ],
+      [
+       -223.79,
+       -39.32
+      ],
+      [
+       -223.79,
+       -30.92
+      ],
+      [
+       -227.14,
+       -30.92
+      ]
+     ],
+     "floor": 16.69,
+     "foot": 16.69,
+     "storeys": [
+      {
+       "floor": 16.69,
+       "height": 2.45
+      }
+     ],
+     "eave": 19.14,
+     "roof": "flat",
+     "doors": [
+      {
+       "id": "MothCaptain.gate.door",
+       "wall": 0,
+       "at": [
+        -226.24,
+        -39.58,
+        16.69
+       ],
+       "outward": [
+        0.0,
+        -1.0
+       ],
+       "width": 1.05,
+       "height": 2.1,
+       "opens_on": "FortWalk"
+      }
+     ],
+     "window_walls": [],
+     "walls": [
+      {
+       "a": [
+        -227.14,
+        -39.32
+       ],
+       "b": [
+        -223.79,
+        -39.32
+       ],
+       "faces": "FortWalk"
+      },
+      {
+       "a": [
+        -223.79,
+        -39.32
+       ],
+       "b": [
+        -223.79,
+        -30.92
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -223.79,
+        -30.92
+       ],
+       "b": [
+        -227.14,
+        -30.92
+       ],
+       "faces": "curtain"
+      },
+      {
+       "a": [
+        -227.14,
+        -30.92
+       ],
+       "b": [
+        -227.14,
+        -39.32
+       ],
+       "faces": "curtain"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

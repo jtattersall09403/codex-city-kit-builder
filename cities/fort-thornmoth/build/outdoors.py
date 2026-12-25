@@ -31,13 +31,30 @@ def solids(p, box):
     return out
 
 
+def drawn(p): return np.concatenate([faces.world(p.pieces, p.refs, ('water',))[0], hill.landmesh().merged()['land'][0]])
+
+
+def shell(T, g, c, k):
+    """What is drawn round one space, for the checker: kept beside the build, never in the records."""
+    B = np.array(g.bounds); b = (*(B[:2]-1.), *(B[2:]+1.)); near = (T[:, :, 0].max(1) > b[0]) & (T[:, :, 0].min(1) < b[2]) & (T[:, :, 1].max(1) > b[1]) & (T[:, :, 1].min(1) < b[3])
+    w = WORK/'outdoors'/k; w.mkdir(parents=True, exist_ok=True); np.save(w/'shell.npy', (T[near]-c).astype('f4'))
+
+
+def middle(g, lv): m = np.array(g.centroid.coords[0]); return np.array([*m, lv if lv is not None else float(hill.height(*m))+.02]).round(2)
+
+
+def shells(p):
+    """The shells alone, on a machine that has the records and not the build."""
+    T = drawn(p); [shell(T, v[0], middle(v[0], v[1]), k) for k, v in yard.SPACES.items()]
+
+
 def write(p, spots):
     from furnish.check import write_solids
     from furnish.put import table
     from records import ANCHOR, world
-    digest = table()['digest']; shutil.rmtree(OUT, ignore_errors=True); n = Counter(); T = np.concatenate([faces.world(p.pieces, p.refs, ('water',))[0], hill.landmesh().merged()['land'][0]])
+    digest = table()['digest']; shutil.rmtree(OUT, ignore_errors=True); n = Counter(); T = drawn(p)
     for k, (g, lv, use, why, holder, ways, free, about) in yard.SPACES.items():
-        h = (lambda x, y: lv) if lv is not None else (lambda x, y: float(hill.height(x, y))+.02); m = np.array(g.centroid.coords[0]); c = np.array([*m, h(*m)]).round(2); rel = lambda q: [round(float(v), 3) for v in np.asarray(q, float)-c]; face = lambda a: round((a+math.pi) % math.tau, 4); res, things, people, use_ = [], [], [], Counter()
+        h = (lambda x, y: lv) if lv is not None else (lambda x, y: float(hill.height(x, y))+.02); c = middle(g, lv); rel = lambda q: [round(float(v), 3) for v in np.asarray(q, float)-c]; face = lambda a: round((a+math.pi) % math.tau, 4); res, things, people, use_ = [], [], [], Counter()
         def name(w): use_[w] += 1; return f"{w.replace(' ', '-').lower()}-{use_[w]}"
         for r in p.dressing[k]:
             if 'person' in r: people.append(dict(who=r['person'], position=[*rel(r['at']), face(r['yaw'])], does=r['does']))
@@ -51,7 +68,7 @@ def write(p, spots):
         B = np.array(g.bounds); lo, hi = B[:2]-c[:2], B[2:]-c[:2]; doors = []
         for q, w in ways: q = np.array(rel((*q, h(*q)))); v = -q[:2]/(np.hypot(*q[:2])+1e-6); doors.append(dict(slot=w, kind='way in', position=[*q.tolist(), 0.], arrival=[*(q[:2]+v).round(3).tolist(), float(q[2]), 0.]))
         rec = dict(shell=k, title=why, outdoors=True, world=world(c), turn=0, turns='counter-clockwise seen from above, radians; a turned thing looks along its own +y', operator=holder, arrival=doors[0]['arrival'], doors=doors, checks={s['id'].split('.')[1]: rel(s['metres']) for s in spots if g.buffer(.5).contains(sh.Point(s['metres'][:2])) and s['kind'] == 'stand' and abs(s['metres'][2]-c[2]) < 2}, views={}, lights=[], reserves=res, zones=[dict(zone='A', lo=[*lo.round(2).tolist(), 0.], hi=[*hi.round(2).tolist(), 4.], floor=round(g.area, 1), headroom=4.)], uses=[], serves=[], walls=[], people=people)
-        F = dict(room=k, about=about, table=digest, things=things, left_free=[dict(id='open', at='zone:A', why=free), *[dict(id=t['id']+'-top', at=t['id'], why='its weapons are its own') for t in things if t.get('piece') == 'weapon rack']]); f = OUT/k; f.mkdir(parents=True); (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); (f/'furnish.json').write_text(json.dumps(F, indent=1)+'\n'); b = (*(B[:2]-1.), *(B[2:]+1.)); near = (T[:, :, 0].max(1) > b[0]) & (T[:, :, 0].min(1) < b[2]) & (T[:, :, 1].max(1) > b[1]) & (T[:, :, 1].min(1) < b[3]); w = WORK/'outdoors'/k; w.mkdir(parents=True, exist_ok=True); np.save(w/'shell.npy', (T[near]-c).astype('f4'))
+        F = dict(room=k, about=about, table=digest, things=things, left_free=[dict(id='open', at='zone:A', why=free), *[dict(id=t['id']+'-top', at=t['id'], why='its weapons are its own') for t in things if t.get('piece') == 'weapon rack']]); f = OUT/k; f.mkdir(parents=True); (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); (f/'furnish.json').write_text(json.dumps(F, indent=1)+'\n'); b = (*(B[:2]-1.), *(B[2:]+1.)); shell(T, g, c, k)
         X, Y = np.meshgrid(np.arange(lo[0]+.25, hi[0], .5), np.arange(lo[1]+.25, hi[1], .5)); ok = sh.contains_xy(g, X+c[0], Y+c[1]); tiles = [(np.array([x, y, h(x+c[0], y+c[1])-c[2]-.05]), (.5, .5, .1), np.eye(3)) for x, y in zip(X[ok], Y[ok])]; write_solids(f/'solids.json', tiles+[(q-c, s, R) for q, s, R in solids(p, b)]); n['spaces'] += 1; n['people'] += len(people)
     return dict(n)
 

@@ -289,10 +289,26 @@
    "note": "the watch eats here, one half at a time"
   },
   {
+   "id": "spot-hearth",
+   "role": "spot",
+   "position": [
+    1.73,
+    2.61,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    1.384,
+    0.673,
+    2.24
+   ],
+   "note": "where the watch dries itself: the bench nearest it is never empty"
+  },
+  {
    "id": "spot-swords",
    "role": "spot",
    "position": [
-    2.05,
+    3.33,
     2.62,
     0.0,
     3.14159
@@ -308,17 +324,17 @@
    "id": "spot-spears",
    "role": "spot",
    "position": [
-    3.68,
-    2.66,
+    5.3,
+    -2.7,
     0.0,
-    3.14159
+    0.0
    ],
    "extent": [
     1.349,
     0.359,
     2.221
    ],
-   "note": "spears for the walk"
+   "note": "spears for the walk, by the door"
   },
   {
    "id": "spot-food",
@@ -1023,6 +1039,25 @@
    "fixture": "Lamps",
    "room": "0.1",
    "light": true
+  },
+  {
+   "id": "fire-hearth",
+   "kind": "hearth",
+   "at": [
+    1.73,
+    2.59,
+    0.255
+   ],
+   "width": 0.86,
+   "light": true,
+   "light_at": [
+    1.73,
+    1.99,
+    0.62
+   ],
+   "shadow": true,
+   "fixture": "ARGFtmRoomFortNarrowHearth",
+   "room": "1.0"
   }
  ],
  "windows": [
@@ -1509,6 +1544,21 @@
    "thing": "guest"
   },
   {
+   "id": "thornmoth-room-e036c03d92ef12",
+   "mesh": "ARGFtmRoomFortNarrowHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.729,
+    2.617,
+    -0.003
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "hearth"
+  },
+  {
    "id": "thornmoth-room-296e3f75eeb721",
    "mesh": "ARGFtmRoomFortWorkbench",
    "type": "STAT",
@@ -1959,11 +2009,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.68,
-    2.661,
+    5.3,
+    -2.701,
     0.0
    ],
-   "yaw": 1e-05,
+   "yaw": -3.14159,
    "scale": 1.0,
    "section": "MothBarracks",
    "thing": "spears"
@@ -1974,9 +2024,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.05,
+    3.33,
     2.625,
-    -0.002
+    0.0
    ],
    "yaw": 1e-05,
    "scale": 1.0,
@@ -2407,10 +2457,10 @@
   ]
  },
  "cost": {
-  "triangles": 71344,
-  "draws": 138,
-  "placed": 59,
-  "models": 39,
+  "triangles": 72817,
+  "draws": 142,
+  "placed": 60,
+  "models": 40,
   "sheets": [
    "ashlar",
    "bond",
@@ -2418,11 +2468,12 @@
    "metal",
    "openings",
    "reed",
+   "rock",
    "rubble",
    "spar",
    "wares"
   ],
   "solids": 41,
-  "lamps": 4
+  "lamps": 5
  }
 }

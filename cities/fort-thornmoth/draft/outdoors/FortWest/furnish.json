@@ -1,7 +1,7 @@
 {
  "room": "FortWest",
  "about": "The old gate looks at the trees and the trees look back. The night guard sits here, on the far side of the fort from the toll.",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "bench-1",
@@ -11,12 +11,12 @@
     "fills": "bench-1-spot"
    },
    "user": "the night guard",
-   "why": "the night guard sits facing the trees",
+   "why": "the night guard sits by his supper, his back to the roots, and watches the road come out of the trees",
    "pose": [
-    2.23,
-    6.4,
+    0.73,
+    -6.0,
     0.52,
-    3.6832
+    3.2832
    ],
    "form": "King of the Murkmire.esp:08EACA"
   },
@@ -33,12 +33,29 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    2.23,
+    2.43,
     -5.9,
     0.52,
     4.7124
    ],
    "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "fort-pike-stand-1",
+   "piece": "fort pike stand",
+   "role": "store",
+   "put": {
+    "fills": "fort-pike-stand-1-spot"
+   },
+   "user": "the night guard",
+   "why": "the long ones, for whatever comes out of the trees on four legs",
+   "pose": [
+    1.63,
+    5.8,
+    0.52,
+    0.0
+   ],
+   "form": "thornmoth:RoomFortPikeStand"
   }
  ],
  "left_free": [

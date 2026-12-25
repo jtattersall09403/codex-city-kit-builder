@@ -14,6 +14,7 @@ def assemble(shaded=True, dressed=True):
     p.piece('Door', gates.door()); p.piece('Brazier', fittings.brazier()); K = props.kit(); [p.piece(k, K[k]) for k in ('LampPost', 'WallLampBox')]; import river as rv; p.piece('Skiff', rv.skiff())
     for at, yaw, lot, slot in doors:
         n = np.array([math.sin(yaw), -math.cos(yaw), 0]); u = np.array([math.cos(yaw), math.sin(yaw), 0]); p.put('Door', at, yaw, 1., f'{lot}|{slot}'); lot not in ('MothBarracks.1', 'MothArms.0', 'MothBond.1') and p.put('WallLampBox', at+n*.17+u*1.12+[0, 0, 2.35], yaw, 1., lot)
+    p.piece('Flue', fittings.flue()); [p.put('Flue', q, yaw, 1., 'fort') for q, yaw in FLUES]
     [p.world('GateLeaves'+k, gates.LEAVES[i], 'FortThornmoth|Fort'+k) for i, k in ((1, 'E'), (3, 'W'))]
     at, yaw = gates.DOOR[0]; p.put('Door', at, yaw, (.82, 1., .91), 'MothCaptain|MothCaptain.gate.door')
     for i in (1, 3): a, u, n, y = SIDES[i]; [p.put('Brazier', (*(a+u*(20+g*4.0)+n*3.3), Z-.02), 0., 1., 'fort') for g in (-1, 1)]
@@ -26,6 +27,10 @@ def assemble(shaded=True, dressed=True):
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
 
 
+# above each hearth of the four rooms: (its place, foot sunk in the roof; its turn). The captain's stands off the higher roof beside it
+FLUES = [((-252.97, -17.22, 13.5), 0.), ((-237.75, -20.1, 15.35), math.pi/2), ((-233.70, -52.78, 16.8), 0.), ((-259.36, -52.78, 16.8), 0.)]
+
+
 def fires(p):
     """Every flame and lamp as a row: a brazier's bed, a lamp's middle."""
     out = []
@@ -33,7 +38,7 @@ def fires(p):
         k = {'Brazier': ('brazier', FIRE), 'WallLampBox': ('lantern', None), 'LampPost': ('lantern', None)}.get(n)
         if k is None: continue
         lo, hi = p.pieces[n].bounds(); g = [v[0].reshape(-1, 3) for a, v in p.pieces[n].merged().items() if a in ('lampglass', 'paneglass', 'openings')]; c = (np.concatenate(g).min(0)+np.concatenate(g).max(0))/2 if g else np.array([0, 0, k[1] or (lo[2]+hi[2])/2]); s, q = math.sin(yaw), math.cos(yaw); w = np.array([at[0]+c[0]*q-c[1]*s, at[1]+c[0]*s+c[1]*q, at[2]+c[2]]); out.append(dict(kind=k[0], at=w, fixture=n, belongs=own, light=True, **({'width': .72} if k[0] == 'brazier' else {})))
-    import court; out.append(dict(kind='forge', at=np.array(court.FORGE), fixture='CourtWorks', belongs='fort', light=True, width=.62)); return out
+    import court; out.append(dict(kind='forge', at=np.array(court.FORGE), fixture='CourtWorks', belongs='fort', light=True, width=.62)); out += [dict(kind='smoke', at=np.array(q)+[0, 0, 1.95], fixture='Flue', belongs='fort', light=False) for q, _ in FLUES]; return out
 
 
 FIRE = .92
@@ -49,7 +54,12 @@ def standins(p):
         return m
     def chop(): m = M(); m.lathe('spar', (0, 0, 0), [(.34, 0), (.32, .4), (0, .41)], 10, [.7, .95, 1.05]); m.beam('spar', (.02, 0, .44), (.45, .12, .86), .03, .04, 1.1); m.box('metal', (.0, -.01, .38), (.05, .20, .14), .25, 1.2, .8); [m.add(wares.faggot(1), (.55, .35, 0), .8)]; return m
     def bench2(): m = M(); m.add(J.bench_(1.5)); m.quad('spar', (-.72, .15, .62), (.72, .15, .62), (.72, .20, .92), (-.72, .20, .92), [(0, .02), (.7, .02), (.7, .11), (0, .11)], .9); m.quad('spar', (.72, .17, .62), (-.72, .17, .62), (-.72, .22, .92), (.72, .22, .92), [(0, .02), (.7, .02), (.7, .11), (0, .11)], .6); [m.beam('spar', (x, .14, 0), (x, .22, .95), .07, .06, .8) for x in (-.68, .68)]; return m
-    W = {'armour bench': J.workbench_, 'grindstone': J.grind_, 'straw post': J.post_, 'weapon rack': J.spearrack_, 'shield stand': lambda: M().add(J.shields_(), (0, 0, .55)), 'back bench': bench2, 'bench': J.bench_, 'store barrel': lambda: J.barrel_(3), 'tall jar': J.jar_, 'chopping block': chop, 'fish frame': fish, 'small table': lambda: J.table_(1.1, .6, .8), 'stool': J.stool_, 'deep basket': lambda: J.basket_(1), 'fish basket': lambda: J.basket_(3), 'net basket': lambda: wares.basket(None, .27, .4)}
+    def frame():          # the held stand is 1.6 wide and 2.2 high: posts, a rail, the shields on it
+        m = M().add(J.shields_(1.5), (0, 0, .95))
+        for x in (-.74, .74): m.beam('spar', (x, .10, 0), (x, .10, 2.2), .08, .08, .85, ends=True); m.beam('spar', (x, -.38, .05), (x, .42, .05), .10, .09, .8, ends=True)
+        for z in (.55, 2.05): m.beam('spar', (-.76, .10, z), (.76, .10, z), .07, .06, .95)
+        return m
+    W = {'armour bench': J.workbench_, 'grindstone': J.grind_, 'straw post': J.post_, 'weapon rack': J.spearrack_, 'shield stand': frame, 'back bench': bench2, 'bench': J.bench_, 'store barrel': lambda: J.barrel_(3), 'tall jar': J.jar_, 'fort pike stand': J.pikestand_, 'fort oar rack': J.oarrack_, 'chopping block': chop, 'fish frame': fish, 'small table': lambda: J.table_(1.1, .6, .8), 'stool': J.stool_, 'deep basket': lambda: J.basket_(1), 'fish basket': lambda: J.basket_(3), 'net basket': lambda: wares.basket(None, .27, .4)}
     for rows in p.dressing.values():
         for r in rows:
             n = r.get('piece')

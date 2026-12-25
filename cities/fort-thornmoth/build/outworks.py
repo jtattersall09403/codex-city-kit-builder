@@ -50,7 +50,7 @@ def verge(p, line, seed, gap=1.5):
     r = np.random.default_rng(seed); l = LineString(line); k = 0
     for s in np.arange(1., l.length-1, gap):
         for g in (-1, 1):
-            if r.random() < .64: continue
+            if r.random() < .84: continue
             q = np.array(l.interpolate(s+r.uniform(-.5, .5)).coords[0]); t = np.array(l.interpolate(min(s+.6, l.length)).coords[0])-np.array(l.interpolate(max(s-.6, 0)).coords[0]); t /= np.hypot(*t); q = q+np.array([-t[1], t[0]])*g*r.uniform(1.8, 2.5)
             if sh.box(X0-3, Y0-1, X1+4.5, Y1+1).contains(Point(q)) or Point(q).distance(sh.box(-224, -41, -214, -29)) < .5: continue
             z = float(r.uniform(.22, .46)); p.put('Fallen'+('Boulder', 'Heap', 'Slab')[int(r.integers(3))], (*q, G(*q)-.30*z), float(r.uniform(0, 6.3)), round(z, 2), 'bluff'); k += 1

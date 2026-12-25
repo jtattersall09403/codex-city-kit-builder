@@ -7,6 +7,7 @@ metre costs 35 to 60 triangles. The hill's own ground stands behind it: `behind(
 import math
 import numpy as np
 from kit import *
+from lite import collide
 from lite.rock import _noise, MOSS
 
 OUT = 2.1          # metres the foot stands out from the brow
@@ -35,12 +36,8 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
     v0 = V.reshape(-1, 3); n = np.cross(v0[T_[:, 1]]-v0[T_[:, 0]], v0[T_[:, 2]]-v0[T_[:, 0]]); want = np.repeat(np.repeat(N[None, :-1], a-1, 0).reshape(-1, 2), 2, 0)
     if (n[:, :2]*want).sum() < 0: T_ = T_[:, ::-1]
     v, f = fs.simplify(v0.astype('f4'), T_.astype('i4'), target_count=int(tris), agg=8); v = v.astype(float); skin(m, v, f, seed, moss, top, turf=turf)
-    if solid:
-        for x in np.arange(0, L-.1, 4.):
-            J = [int(np.argmin(np.abs(S-y))) for y in (x, min(x+4., L))]; pts = []
-            for j in J:
-                e = float(end[j]); pts += [(*(Q[j]+N[j]*w), z) for w, z in ((-.6, F[j]-1), ((lean+.6)*(.25+.75*e), F[j]-1), ((lean+.45)*(.25+.75*e), F[j]+.2), (.75*e, B[j]-.25-(1-e)*(B[j]-F[j])*.45), (-.6, B[j]-.15-(1-e)*(B[j]-F[j])*.45))]
-            m.hull(pts)
+    if solid:          # as the thinned rock stands, bay by bay: a block drawn from brow to foot stood out over every bay as a floor nobody sees
+        d = Q[-1]-Q[0]; [m.hull(h) for h in collide.follow(v[f], math.atan2(d[1], d[0]), most=48)]
 
 
 def skin(m, V, T_, seed, moss, top, mat='rock', turf=0):

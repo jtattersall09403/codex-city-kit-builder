@@ -1,7 +1,7 @@
 {
  "room": "FortToll",
  "about": "Every cart to Thorn stops here. The tally of cords faces the guard, not the traveller; a table stands where baskets are opened. One cart is let by at night and nobody opens it.",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "small-table-1",
@@ -64,6 +64,23 @@
     0.0
    ],
    "form": "ware:DeepBasket"
+  },
+  {
+   "id": "fort-pike-stand-1",
+   "piece": "fort pike stand",
+   "role": "store",
+   "put": {
+    "fills": "fort-pike-stand-1-spot"
+   },
+   "user": "the toll guard",
+   "why": "pikes to bar the road with; in ten years it has been barred twice",
+   "pose": [
+    -3.155,
+    7.374,
+    -0.02,
+    0.0
+   ],
+   "form": "thornmoth:RoomFortPikeStand"
   }
  ],
  "left_free": [

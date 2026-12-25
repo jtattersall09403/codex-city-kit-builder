@@ -43,10 +43,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmNetting.nif",
   "obnd": [
-   -39,
+   -42,
    -21,
-   -1,
-   39,
+   -2,
+   42,
    21,
    33
   ]
@@ -186,10 +186,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmJar.nif",
   "obnd": [
-   -18,
+   -20,
    -18,
    0,
-   18,
+   20,
    18,
    61
   ]
@@ -660,6 +660,19 @@
    1273,
    1277,
    371
+  ]
+ },
+ "ARGFtmFlue": {
+  "edid": "ARGFtmFlue",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\ARGFtmFlue.nif",
+  "obnd": [
+   -33,
+   -28,
+   0,
+   35,
+   28,
+   152
   ]
  },
  "ARGFtmGateEast": {

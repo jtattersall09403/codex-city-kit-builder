@@ -1,7 +1,7 @@
 {
  "room": "FortJetty",
  "about": "The watch keeps one boat afloat and one on its cradle. Rope, nets and oil are where hands find them in the dark.",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "fish-basket-1",
@@ -73,6 +73,23 @@
     0.0
    ],
    "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "fort-oar-rack-1",
+   "piece": "fort oar rack",
+   "role": "store",
+   "put": {
+    "fills": "fort-oar-rack-1-spot"
+   },
+   "user": "the boat hand",
+   "why": "oars and a boathook for the watch boat, off the wet boards",
+   "pose": [
+    -7.18,
+    3.69,
+    -0.02,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortOarRack"
   },
   {
    "id": "craterope-1-goods",

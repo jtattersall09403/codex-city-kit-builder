@@ -7,7 +7,7 @@ from kit import *
 from masons import *
 from fittings import *
 from bluff import HEAD, STEP, QUAYS
-from lite import climber, shade
+from lite import climber, collide, shade
 import wares, green
 
 TX = HEAD[0]+17*.0          # set by the stair
@@ -140,14 +140,14 @@ def shed(m, r):
     for d in (-.55, .55):
         for g in (-1, 1): trunk(m, (hx+d+g*.10, hy-g*.28, z), (hx+d-g*.05, hy+g*.05, z+.66), .035, .03, .9, 5)
         trunk(m, (hx+d, hy-.24, z+.60), (hx+d, hy+.24, z+.60), .04, .04, .85, 5)
-    boards(m, (hx-1.15, hy-.14, 0), (1, 0), (0, 1), 2.4, .26, z+.68, .26, .045, 1.15, 14); m.solid((hx, hy, z+.35), (2.3, .5, .7)); m.beam('metal', (hx+.3, hy-.05, z+.70), (hx+.52, hy+.02, z+.71), .06, .03, 1.1); trunk(m, (hx+.40, hy-.02, z+.71), (hx+.36, hy-.02, z+.92), .016, .016, 1.1, 5)
+    boards(m, (hx-1.15, hy-.14, 0), (1, 0), (0, 1), 2.4, .26, z+.68, .26, .045, 1.15, 14); m.solid((hx-.0+.05, hy-.01, z+.36), (2.4, .28, .72)); [m.solid((hx+d, hy, z+.31), (.12, .5, .62)) for d in (-.55, .55)]; m.beam('metal', (hx+.3, hy-.05, z+.70), (hx+.52, hy+.02, z+.71), .06, .03, 1.1); trunk(m, (hx+.40, hy-.02, z+.71), (hx+.36, hy-.02, z+.92), .016, .016, 1.1, 5)
     for i, q in enumerate(((.10, 0), (.02, .28))): A, B = np.array([X[1]+.30+q[1], y1+.05, z+2.55]), np.array([X[1]+.42+q[1]*1.4, y1+.72, z+.02]); trunk(m, A, B, .028, .034, 1.05, 5, cap=False); u_ = (B-A)/np.linalg.norm(B-A); m.beam('spar', B-u_*.02, B-u_*.72, .16, .028, 1.05)
     tx, ty = -200.7, y1+1.15; [m.box('ashlar', (tx+.2*math.cos(a), ty+.2*math.sin(a), z), (.18, .16, .13), a, .5, .85, 'b') for a in (0, 2.1, 4.2)]; m.lathe('metal', (tx, ty, z+.13), [(.10, 0), (.22, .08), (.25, .22), (.21, .33), (.23, .36), (.19, .35), (.18, .27), (0, .27)], 10, [.5, .55, .6, .6, .7, .3, .10, .08]); trunk(m, (tx+.05, ty, z+.36), (tx+.24, ty+.12, z+.86), .014, .014, 1., 5); m.solid((tx, ty, z+.25), (.5, .5, .5))
     for i in range(16): a = r.uniform(0, 6.3); c = np.array([hx+r.normal(0, .55), hy+r.normal(0, .32), z+.012]); e_, f_ = np.array([math.cos(a), math.sin(a), 0])*.09, np.array([-math.sin(a), math.cos(a), .12])*.035; m.quad('spar', c-e_-f_, c+e_-f_, c+e_+f_, c-e_+f_, [(0, .02), (.09, .02), (.09, .05), (0, .05)], 1.6)
     a, b = np.array([x0+.9, ym-.85, z+.78]), np.array([x0+.9, ym+.85, z+.78]); hoist.drum(m, a, b, .12, TIMBER, 'beam0', (REED, 'rope'), 6, .02, sides=8)
     for y in (ym-1., ym+1.): beam(m, (x0+.9, y, z-.05), (x0+.9, y, z+1.15), .16, .22, .95); beam(m, (x0+.9, y, z+.55), (x0+.25, y, z+.05), .1, .12, .8)
     for t in (.3, 1.87): trunk(m, (x0+.9+.5*math.cos(t), ym+1.16, z+.78+.5*math.sin(t)), (x0+.9-.5*math.cos(t), ym+1.16, z+.78-.5*math.sin(t)), .03, .03, 1., 5)
-    craft.rope(m, craft.sag((x0+1.02, ym, z+.84), (-201.7, ym, z+.62), .06, 4), .02, ROPE, sides=3, tail=False); m.solid((x0+.9, ym, z+.5), (.5, 2.3, 1.1)); m.solid((-199.4, ym, z+.4), (4.2, 1.4, .9))
+    craft.rope(m, craft.sag((x0+1.02, ym, z+.84), (-201.7, ym, z+.62), .06, 4), .02, ROPE, sides=3, tail=False); m.solid((x0+.9, ym, z+.45), (.28, 2., .9)); [m.solid((x0+.9, y, z+.57), (.18, .24, 1.16)) for y in (ym-1., ym+1.)]          # the boat on the slip has a solid of her own
 
 
 def skiff(L=5.2, B=1.38, D=.56):
@@ -167,7 +167,7 @@ def skiff(L=5.2, B=1.38, D=.56):
     m.beam('spar', (-L/2*.86, 0, low(.86)-.05), (0, 0, low(0)-.05), .07, .09, .75); m.beam('spar', (0, 0, low(0)-.05), (L/2*.86, 0, low(.86)-.05), .07, .09, .75)
     boards(m, (-1.5, -.30, 0), (1, 0), (0, 1), 3.0, .60, .10, .2, .03, .8, 6)
     for x in (-1.15, .35, 1.45): ww = w(x*2/L)*1.86; boards(m, (x-.13, -ww/2, 0), (0, 1), (-1, 0), ww, .26, .34, .26, .04, .98, int(x*10)+20) if False else m.box('spar', (x, 0, .32), (.25, ww, .04), 0, 1.0)
-    [trunk(m, (-1.6, y, .40), (1.7, y*.7, .43), .025, .022, 1.05, 5) for y in (-.22, .24)]; return m
+    T = np.concatenate([v[0] for v in m.merged().values()]); [m.hull(h) for h in collide.follow(T, 0., pitch=.1, skin=.09, least=.3, below=.10, most=32)]; [trunk(m, (-1.6, y, .40), (1.7, y*.7, .43), .025, .022, 1.05, 5) for y in (-.22, .24)]; return m          # solid as she is built, bottom, seats and sides: a foot stands in her and not over her
 
 
 def jetty(m, a, yaw, L, w, z=QUAY, foot=-3.2, seed=0):

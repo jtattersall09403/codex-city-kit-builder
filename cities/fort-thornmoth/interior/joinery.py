@@ -5,6 +5,7 @@ kits/core/furnish/table.json, drawn at their measured size so that a picture sho
 import json, math
 from roomshell import *
 import wares
+from lite import cover as woven
 from lite.mesh import Mesh
 from mending import _q
 from carpentry import _rng
@@ -376,6 +377,91 @@ def pail_(): return wares.pail()
 
 
 BED = lambda c, s: (lambda: bunk(c, s))
+def hearth_(w=1.42, d=.66, j=.24, seed=0, mended=False):
+    """A guard-room hearth of the Legion's: a raised stone, two jambs of three blocks, one long lintel that cracked and was strapped, a hood of brick
+    drawn back into the wall. The bed is bare ash; the flame is a row of `fires`."""
+    m = Mesh(); g = np.random.default_rng(seed); W = w/2; st = lambda c, z, col, sk='b': blockstone(m, c, z, 0, col=np.array(col), seed=int(g.integers(99)), skip=sk, e=.018)          # one stone of the sheet to a block
+    s = lambda *k: np.array(k)*g.uniform(.86, 1.02); y1 = d/2; L0, L1 = .22, 1.12
+    for i, (a, b) in enumerate(((-W-.02, -W*.28), (-W*.28+.006, W*.36), (W*.36+.006, W+.02))): st(((a+b)/2, -.015, 0), (b-a, d+.03-.02*(i % 2), L0-.006*(i == 1)), s(.74, .72, .68), 'b')          # the raised stone, in three
+    for sx in (-1, 1):
+        z = L0
+        for k, h in enumerate(((.34, .25, .31), (.27, .36, .27))[sx > 0]): o = g.uniform(-.008, .008); st((sx*(W-j/2)+o, .06+o, z), (j-.01*(k == 1), d-.13, h-.007), s(.66, .64, .60)*(1-.12*k), 'b'); z += h
+        st((sx*(W-j/2-.01), .045, L1-.10), (j+.05, d-.09, .10), s(.70, .68, .64), 'b')          # the corbel the lintel sits on
+    B = W-j; soot = [(.16, .15, .14), (.16, .15, .14), (.09, .085, .08), (.09, .085, .08)]; m.quad('bond', (-B, y1-.10, L0), (B, y1-.10, L0), (B, y1-.10, L1+.2), (-B, y1-.10, L1+.2), None, soot)          # the back, black with use
+    for sx in (-1, 1): q = [(sx*B*.995, -.20, L0), (sx*B*.995, y1-.10, L0), (sx*B*.995, y1-.10, L1), (sx*B*.995, -.20, L1)]; m.quad('bond', *(q if sx < 0 else q[::-1]), None, .20)
+    x = np.linspace(-B*.98, B*.98, 7); y = np.linspace(-d/2+.12, y1-.11, 5); X, Y = np.meshgrid(x, y); Z = L0+.006+.032*np.clip(1-(X/B)**4, 0, 1)*np.clip(1-((Y-.04)/(d*.42))**4, 0, 1)+.006*np.sin(17*X+9*Y); m.grid('rock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*1.4, (.30-.16*np.exp(-((X/.30)**2+((Y-.03)/.16)**2)))[..., None]*np.array([1., .98, .95]))          # ash, darkest where the fire lies
+    m.quad('ashlar', (-B, d/2-.10, L1+.004), (B, d/2-.10, L1+.004), (B, -d/2+.05, L1+.004), (-B, -d/2+.05, L1+.004), None, .16)          # the lintel's underside, sooted
+    k = -.12*w if mended else .16*w
+    for a, b, dz in ((-W-.05, k-.004, 0.), (k+.004, W+.05, -.012)): st(((a+b)/2, .03, L1+dz), (b-a, d-.02, .27), s(.72, .70, .66), 'b')          # the lintel, broken once
+    iron(m, (k-.20, -d/2+.028, L1+.13), (k+.20, -d/2+.028, L1+.12), .055, .012, .9); [nail(m, (k+u, -d/2+.022, L1+.125), (0, -1, 0), .015) for u in (-.16, .16)]
+    st((0, .015, L1+.27), (w+.16, d+.01, .07), s(.80, .78, .73), 'b'); z0, z1, z2 = L1+.34, L1+.74, L1+1.12
+    P = [(z0, W-.03, -d/2+.06), (z1, W*.80, -d/2+.20), (z2, W*.62, -d/2+.33)]; tint = (np.array([.80, .74, .66]), np.array([.62, .57, .52]))
+    for (a, wa, ya), (b, wb, yb) in zip(P, P[1:]):
+        m.quad('bond', (-wa, ya, a), (wa, ya, a), (wb, yb, b), (-wb, yb, b), [(-wa/2, a/2), (wa/2, a/2), (wb/2, b/2), (-wb/2, b/2)], [tint[0], tint[0], tint[1], tint[1]])
+        for sx in (-1, 1): q = [(sx*wa, ya, a), (sx*wa, y1, a), (sx*wb, y1, b), (sx*wb, yb, b)]; u = [(ya/2, a/2), (y1/2, a/2), (y1/2, b/2), (yb/2, b/2)]; m.quad('bond', *(q if sx > 0 else q[::-1]), u if sx > 0 else u[::-1], .60)
+    m.quad('bond', (-P[2][1], P[2][2], z2), (P[2][1], P[2][2], z2), (P[2][1], y1, z2), (-P[2][1], y1, z2), None, .5)
+    for sx in (-1, 1): X = sx*B*.52; iron(m, (X, -d/2+.10, L0+.02), (X, y1-.16, L0+.07), .026, .030, .5, 1); iron(m, (X, -d/2+.11, L0), (X, -d/2+.11, L0+.26), .028, .028, .6, 1); craft.member(m, V3(X, -d/2+.11, L0+.24), V3(X, -d/2+.11, L0+.30), .05, .05, IRON, 'bar', col=.7)          # firedogs
+    iron(m, (-B, .02, L1-.12), (B, .02, L1-.12), .026, .026, .45, 1); [iron(m, (x_, .02, L1-.12), (x_, .02, L1-.30), .014, .014, .45, 1) for x_ in (-.12, .17)]          # the bar for a pot
+    m.solid((0, 0, L0/2), (w+.04, d, L0)); [m.solid((sx*(W-j/2), .05, (L0+L1)/2), (j, d-.10, L1-L0)) for sx in (-1, 1)]; m.solid((0, .02, L1+.17), (w+.12, d-.02, .34)); m.solid((0, .15, (z0+z2)/2), (w*.80, d-.30, z2-z0)); m.solid((0, y1-.05, .7), (w, .1, 1.)); return m
+
+
+def caskrack_(L=1.5, w=.60, seed=0):
+    """Two casks on a cradle and a deck over them for what is folded, rolled and tied: how a fort keeps its stores off a wet floor."""
+    m = Mesh(); g = np.random.default_rng(seed); h = 1.42; X, Y = L/2-.04, w/2-.04
+    for sx in (-1, 1):
+        for sy in (-1, 1): bar(m, (sx*X, sy*Y, 0), (sx*X, sy*Y, h+.05*sy), .08, .08, .84, seed=sx+3*sy)
+        for z in (.14, .84, h-.02): bar(m, (sx*X, -w/2+.01, z), (sx*X, w/2-.01, z), .06, .08, .8)
+        bar(m, (sx*(X-.02), Y, .30), (sx*(X-.42), Y, .82), .05, .05, .75)
+    for sy in (-1, 1): bar(m, (-L/2-.02, sy*(Y-.05), .19), (L/2+.02, sy*(Y-.05), .19), .07, .10, .9, 'beam1'); bar(m, (-L/2+.02, sy*Y, .84), (L/2-.02, sy*Y, .84), .05, .09, .95, 'beam1')
+    q = wares.barrel(.58, .25, seed+1); R = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)          # laid down, its head to the room
+    for sx in (-1, 1):
+        for mat, rows in q.parts.items(): m.parts.setdefault(mat, []).extend([(np.asarray(P)@R.T@np.array([[math.cos(.1*sx), -math.sin(.1*sx), 0], [math.sin(.1*sx), math.cos(.1*sx), 0], [0, 0, 1]]).T+V3(sx*.345, .29, .48), U, np.asarray(K)*(.95 if sx > 0 else .84), *rest) for P, U, K, *rest in rows])
+        bar(m, (sx*.345-.20, -.06, .255), (sx*.345-.06, -.06, .235), .09, .05, .8); bar(m, (sx*.345+.20, -.06, .255), (sx*.345+.06, -.06, .235), .09, .05, .8); trunk(m, V3(sx*.345, -.27, .33), V3(sx*.345, -.37, .32), .016, .013, 1.3, 6)          # wedges, and a spigot
+    planks(m, -L/2+.01, L/2-.01, -w/2+.02, w/2-.02, .915, 3, .035, 'x', .95, seed)
+    for i, x in enumerate((-.52, -.27, -.03)):          # blankets in rolls, their ends to the room, two turns of cord on each
+        r = (.115, .125, .105)[i]; col = (GREEN*.85, BONE*.7, RUST*.9)[i]; a = np.linspace(0, math.tau, 11); y = np.array([-w/2+.05, -w/2+.065, -.02, w/2-.075, w/2-.06]); k = np.array([.86, 1., .97, 1., .86]); A, Y_ = np.meshgrid(a, y); K = k[:, None]*r*(1+.03*np.sin(3*A+i)); G = np.stack([x+K*np.cos(A), Y_, .918+r+K*np.sin(A)], -1); m.grid('wares', G[:, ::-1], wares.band('sack', A[:, ::-1]*r+i, .1+.8*(Y_-y[0])/(y[-1]-y[0])), np.broadcast_to(col, G.shape), True, False)
+        m.poly('wares', G[0][:-1], wares.band('sack', G[0][:-1, 0], .5+0*G[0][:-1, 0]), col*.55); m.poly('wares', G[0][:-1]*V3(1, 1, 1)*V3(.45, 1, .45)+V3(x*.55, -.004, (.918+r)*.55), wares.band('sack', G[0][:-1, 0], .5+0*G[0][:-1, 0]), col*.85)
+        craft.rope(m, [V3(x+(r+.006)*math.cos(b), -.10, .918+r+(r+.006)*math.sin(b)) for b in np.linspace(0, math.tau, 11)], .008, ROPE, sides=4, tail=False)
+    m.add(wares.sack(None, .40, .16, 3), (.27, .02, .915)); m.add(wares.sack(None, .36, .15, 5), (.55, -.04, .915), 1.)
+    m.boxes, m.hulls = [], []; m.solid((0, 0, .46), (L, w, .92)); m.solid((-.27, 0, 1.03), (.76, w-.08, .23)); [m.solid((sx*X, 0, 1.16), (.08, w, .56)) for sx in (-1, 1)]; m.solid((.41, 0, 1.08), (.60, .36, .33)); return m
+
+
+def shieldstand_(L=1.36, w=.46):
+    """A low trestle with slots, where the shields for the lesson stand on their points: three weights of them."""
+    m = Mesh(); X = L/2-.05
+    for sx in (-1, 1): bar(m, (sx*X, -w/2+.02, .03), (sx*X, w/2-.02, .03), .09, .06, .8); bar(m, (sx*X, w/2-.09, .05), (sx*X, w/2-.09, .70), .08, .08, .86, seed=sx+1); bar(m, (sx*X, -w/2+.06, .05), (sx*X, w/2-.12, .46), .05, .05, .8)
+    bar(m, (-L/2, w/2-.09, .62), (L/2, w/2-.09, .62), .06, .10, .95, 'beam1'); bar(m, (-L/2+.03, -.10, .09), (L/2-.03, -.10, .09), .16, .05, .85, 'beam1')
+    for i in range(3):
+        x = -L/2+.23+(L-.46)*i/2; bar(m, (x+.225, -.10, .10), (x+.225, -.10, .17), .035, .14, .8) if i < 2 else None
+        q = Mesh(); shield(q, (0, 0, 0), .235+.010*(i % 2), (GREEN, RUST, BONE*.8)[i]); a = -.20; R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+        for mat, rows in q.parts.items(): m.parts.setdefault(mat, []).extend([(np.asarray(P)@R.T+V3(x, .035, .455), *rest[:2], *[np.asarray(n)@R.T for n in rest[2:]]) for P, *rest in rows])
+    m.boxes, m.hulls = [], []; m.solid((0, .02, .40), (L, w-.06, .80)); return m
+
+
+def pikestand_(L=1.0, h=2.1):
+    """For the open: four spears under a hand's breadth of reed roof, butts in a stone with holes that was once a door sill."""
+    m = Mesh(); X = L/2-.05; m.box('ashlar', (0, .02, 0), (L-.12, .26, .13), 0, .80, .97, 'b')
+    for sx in (-1, 1): craft.member(m, V3(sx*X, .10, 0), V3(sx*X, .10, h), .08, .08, SPAR, 'beam0', arris=0, col=.84)
+    for z, y in ((1.30, .04), (h-.06, .10)): craft.member(m, V3(-L/2, y, z), V3(L/2, y, z), .07, .06, SPAR, 'beam1', arris=0, col=.92)
+    woven.mat_over(m, [V3(-L/2-.10, .24, h+.12), V3(L/2+.10, .24, h+.10), V3(L/2+.10, -.24, h-.10), V3(-L/2-.10, -.24, h-.12)], REED, fringe=0., hem=False, col=.85, out=(0, 0, 1.))
+    for i in range(5):
+        if i == 3: continue
+        x = -L/2+.17+(L-.34)*i/4; H = (1.86, 1.78, 1.90, 0, 1.82)[i]; p, t = V3(x, -.02, .12), V3(x+(-.02, .015, .01, 0, -.01)[i], .0, H-.26); trunk(m, p, t, .017, .015, 1.05, 4); craft.member(m, t, t+V3(0, 0, .10), .055, .014, IRON, 'strap', arris=0, col=STEEL*1.2, up=(0, 1, 0)); craft.member(m, t+V3(0, 0, .10), t+V3(0, 0, .27), .055, .012, IRON, 'strap', arris=0, col=STEEL*1.3, taper=.12, up=(0, 1, 0))
+    m.solid((0, .04, 1.05), (L, .26, 2.1)); return m
+
+
+def oarrack_(L=2.1):
+    """Two forked posts, three oars and a boat hook laid across them, a coil hung on the end: what the watch boat needs and nobody should have to look for."""
+    m = Mesh(); X = L/2-.42
+    for sx in (-1, 1):
+        trunk(m, V3(sx*X, .04, 0), V3(sx*X, .06, 1.42), .055, .045, .85, 6); craft.member(m, V3(sx*X, .16, .03), V3(sx*X, -.20, .03), .10, .07, SPAR, 'beam0', arris=0, col=.8)
+        for z in (.50, .86, 1.22): trunk(m, V3(sx*X, .05, z), V3(sx*X, -.18, z+.07), .022, .016, .95, 4)
+    for i, (z, y) in enumerate(((.565, -.09), (.925, -.10), (1.285, -.08))):
+        s = (-1) ** i; trunk(m, V3(-s*(L/2-.02), y, z), V3(s*(L/2-.55), y, z+.01), .021, .024, 1.1, 5); craft.member(m, V3(s*(L/2-.58), y, z+.01), V3(s*L/2, y, z), .15, .022, SPAR, 'board1', arris=0, col=1.05, up=(0, 1, 0))
+    trunk(m, V3(-L/2+.1, -.02, 1.33), V3(L/2-.2, -.02, 1.34), .016, .016, .9, 4); iron(m, (L/2-.2, -.02, 1.34), (L/2-.06, -.02, 1.30), .03, .02, .8, 1)
+    m.solid((0, -.03, .72), (L, .30, 1.44)); return m
+
+
 MADE = {          # word: (model, kind, whose taste, the held piece it takes the place of, what was tried first)
  'fort bunk': (BED(GREEN, 1), 'bed', 'watch', 'cot', 'held cots are Nordic planks and hide; these are Legion bunks cut down and laced with reed'),
  'fort bunk bone': (BED(BONE*.8, 2), 'bed', 'watch', 'cot', 'the same bunk under the blanket kept for a guest'),
@@ -403,6 +489,12 @@ MADE = {          # word: (model, kind, whose taste, the held piece it takes the
  'fort nest box': (ducks_, 'store', 'watch', 'crate', 'nothing is held that ducks would nest in'),
  'fort rush mat': (lambda: mat_(), 'rug', 'watch', 'rush rug', 'the held rush rug is a plain card'),
  'fort armour cross': (standarmour_, 'store', 'watch', 'armour stand', 'the held stand is bare'),
+ 'fort hearth': (lambda: hearth_(), 'hearth', 'watch', 'brazier', 'no fireplace is held; the held brazier is an iron bowl for the middle of a floor'),
+ 'fort narrow hearth': (lambda: hearth_(1.20, .60, .16, 4, True), 'hearth', 'watch', 'brazier', 'the same hearth made to stand between two arches'),
+ 'fort cask rack': (lambda: caskrack_(), 'store', 'watch', 'wide barrel stand', 'the held barrel stand carries casks alone and is an inn\'s'),
+ 'fort shield stand': (lambda: shieldstand_(), 'store', 'watch', 'shield stand', 'the held shield stand is Nordic and too tall to stand under a window'),
+ 'fort pike stand': (lambda: pikestand_(), 'store', 'watch', 'weapon rack', 'no held rack takes spears, and none has a roof'),
+ 'fort oar rack': (lambda: oarrack_(), 'store', 'watch', 'weapon rack', 'nothing is held that oars lie on'),
 }
 HELD = {'straw post': post_, 'grindstone': grind_, 'crate': crate_, 'store barrel': barrel_, 'tall jar': jar_, 'lidded basket': basket_, 'wide basket': lambda: basket_(1), 'tied sack': sack_, 'sack': lambda: wares.pile(2, 1), 'table candle': tablecandle_, 'candle stand': candlestand_, 'rope coil': lambda: wares.coil(.2, 3)}
 HANDS = {'fort bunk': 'lie', 'fort bench': 'sit', 'fort stool': 'sit'}
@@ -425,7 +517,7 @@ def measured(word):
     if word == 'fort shelves': row['tops'] = [dict(z=round(float(z), 3), outline=rect(w/2-.08, d/2-.06), room=.45) for z in np.linspace(.16, 1.76, 4)]
     if kind == 'bed': row.update(front='+x', enter=[dict(side=s, stand=[(1 if s == '+x' else -1)*(w/2+.20), -.16]) for s in ('+x', '-x')], lie=dict(bedding='a straw tick, a pillow, a blanket', z=.52, head='+y', pillow=[0., .78], size=[.80, 1.94]))
     if kind == 'seat': row.update(enter=[dict(side=q, stand=v) for x in ((-.45, .45) if w > 1 else (0.,)) for q, v in (('-y', [x, round(-d/2-.40, 3)]), ('+y', [x, round(d/2+.40, 3)]))]+([] if w > 1 else [dict(side=q, stand=[k*round(w/2+.22, 3), 0.]) for q, k in (('+x', 1), ('-x', -1))]), sit=dict(z=.45, at=[[-.45, 0.], [.45, 0.]] if w > 1 else [[0., 0.]], faces='-y'))
-    if kind in ('table', 'container', 'shelf') : row['use'] = [dict(side='-y', stand=[0., round(-d/2-.36, 3)])]
+    if kind in ('table', 'container', 'shelf', 'hearth') : row['use'] = [dict(side='-y', stand=[0., round(-d/2-.36, 3)])]
     if kind == 'table': row['bears'] = ['table candle', 'crate', 'lidded basket', 'wide basket', 'strongbox', 'scroll chest']
     return row
 
