@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'cities/rocks'), str(ROOT / 'kits/core')]
 DRAFT = ROOT / 'cities/rocks/draft'
+OWN = [p.stem for p in (ROOT / 'cities/rocks').glob('*.py')]; HAD = {k: sys.modules.pop(k) for k in OWN if k in sys.modules}      # other kits have a kit.py and a walk.py too
 try:
     import fast_simplification, scipy, skimage  # noqa: F401, E401
     import numpy as np
@@ -15,6 +16,17 @@ try:
     import walk
 except ImportError:
     kit = None
+MINE = {k: sys.modules.pop(k) for k in OWN if k in sys.modules}; sys.modules.update(HAD)
+
+
+def setUpModule():
+    """The kit's own files under their own names while these tests run: it loads some late, and its workers look them up."""
+    HAD.clear(); HAD.update({k: sys.modules.pop(k) for k in OWN if k in sys.modules}); sys.modules.update(MINE); sys.path[:0] = [str(ROOT / 'cities/rocks'), str(ROOT / 'kits/core')]
+
+
+def tearDownModule():
+    for k in OWN: sys.modules.pop(k, None)
+    sys.modules.update(HAD); del sys.path[:2]
 
 
 @unittest.skipIf(kit is None, 'the sculptor needs scipy, scikit-image and fast-simplification')
