@@ -56,6 +56,7 @@ Cost of the heaviest view: 174,002 triangles, 32 draws once joined (144 before),
 
 Twenty-six pictures, all read cold by readers without a brief. None is broken. Both readers of the outside called it a stone colossus and its head at the first look. What was plainly wrong is cured. This is left:
 
+- The check of the walk still lists `ARGYsaPlatform`: its rays go up through the gaps between the boards. The solid is as deep as the beams under them, and nothing hangs in a walker's way.
 - Straight from behind, the head shows neither eye nor jaw, and a reader took it for a spiked dome of unknown use. From every other side it was read as a head.
 - The bed of the haulway ends in a ragged edge on the sand. The game's ground paint should run up to it.
 - The floor and roof of the mouth are pitted stone with few joints to be seen.

@@ -239,16 +239,16 @@
 "radius": 678.7
 },
 "ARGYsaHallPassage": {
-"triangles": 3396,
+"triangles": 3486,
 "sheets": [
 "YsaDeep"
 ],
 "middle": [
--424.3,
+-442.9,
 -136.5,
 -71.9
 ],
-"radius": 563.0
+"radius": 580.3
 },
 "ARGYsaHallSleeperA": {
 "triangles": 2189,
@@ -347,7 +347,7 @@
 "big": true
 },
 "ARGYsaHeadBoards": {
-"triangles": 3052,
+"triangles": 3108,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre",
@@ -355,10 +355,10 @@
 ],
 "middle": [
 0.0,
--189.0,
-188.6
+-186.2,
+180.9
 ],
-"radius": 276.7
+"radius": 281.7
 },
 "ARGYsaHeadHall": {
 "triangles": 3318,

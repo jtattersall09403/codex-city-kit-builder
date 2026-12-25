@@ -137,6 +137,9 @@ def passage():
         wall(M, R, a, b, DEEP, 1.25, keep=lambda s, t, Q, a=a, d=d: (Q[:, 1].min()+DEEP < max(top(a[0]+d*q) for q in Q[:, 0])) and Q[:, 1].max()+DEEP > min(bot(a[0]+d*q) for q in Q[:, 0]))
     w = DOOR[0]/2
     wall(M, R, (-13.44, lo), (-13.44, hi), FLOOR, 1.2, [(1.15-w, 1.15+w, FLOOR, 1.2)], long=.5)
+    floor(M, R, HX[1], -13.44, AXIS-w-.05, AXIS+w+.05, FLOOR, long=1.4, course=1.4)       # through the thickness of the hall's wall: its sill and its sides
+    wall(M, R, (HX[1], AXIS+w), (-13.44, AXIS+w), FLOOR, DOOR[1], long=1.1)
+    wall(M, R, (-13.44, AXIS-w), (HX[1], AXIS-w), FLOOR, DOOR[1], long=1.1)
     # what fell from the pocket's roof
     for x, y, z, sx, sy, sz, a in ((-7.9, -3.2, DEEP+.18, 1.0, .7, .45, .3), (-7.2, -2.1, DEEP+.15, .8, .6, .4, -.5), (-8.1, -2.2, DEEP+.12, .6, .45, .3, 1.1)):
         c, s = math.cos(a), math.sin(a)

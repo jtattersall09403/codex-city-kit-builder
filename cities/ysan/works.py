@@ -584,7 +584,7 @@ def platform():
         beam(M, (x+w/2, -Y-e, T-.025), (x+w/2, Y+R.uniform(0, .1), T-.025), w-.014, .05, R, arris=.006)
         x += w
     block(M, (-.8, -Y-.62, -.3), (.8, -Y-.12, .20), R, tone(R, .80), show="nsewt")
-    M.solid((0, 0, T-.2), (2*X, 2*Y, .4))
+    M.solid((0, 0, T-.11), (2*X, 2*Y, .22))       # as deep as its beams: the sand falls away under it and a walker goes there
     M.solid((0, -Y-.37, -.05), (1.6, .5, .5))
     M.shade(lambda P, N: np.where(P[:, 2] < T-.06, np.interp(P[:, 2], [-.1, T-.06], [.45, .7]), 1.))
     return M

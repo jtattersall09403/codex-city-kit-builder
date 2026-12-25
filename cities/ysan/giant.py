@@ -260,6 +260,20 @@ def steps(M, R, block, tone):
                 M.quad("TsoIn_rubble", *p, None, .82)
 
 
+def within(f, lo, hi, axis, cuts):
+    """Convex solids that lie inside the form f: one for each slice of the box between two cuts, reaching as far as its stone does and no further."""
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    P = np.stack(np.meshgrid(*[np.arange(a, b+.1, .2) for a, b in zip(lo, hi)], indexing="ij"), -1).reshape(-1, 3)
+    P = P[f(P) < -.05]
+    D = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if i or j or k], float)
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        Q = P[(P[:, axis] >= a-.11) & (P[:, axis] <= b+.11)]
+        if len(Q) > 20:
+            out.append(np.unique(Q[(Q @ D.T).argmax(0)], axis=0))
+    return out
+
+
 def solids(M):
     """What stops a walker: a few blocks for each limb, and the floors he walks on."""
     def bar(a, b, wa, wb, up=(0, 0, 1), cut=.12):
@@ -271,7 +285,7 @@ def solids(M):
     H = {"GiantTrunk": [], "GiantLegs": [], "GiantArm": [], "GiantTail": []}
     t, l, a, g = (H[k] for k in H)
     M_ = {k: M[k] for k in H}
-    M_["GiantTrunk"].solid((0, -2.6, 3.), (14.0, 8.4, 6.4))
+    M_["GiantTrunk"].solid((0, -2.85, 3.), (14.0, 7.9, 6.4))
     t += [bar((0, -2.8, 6), (0, -3.1, 11), (11.0, 7.2), (11.3, 7.0), (0, 1, 0)), bar((0, -3.1, 11), (0, -3.2, 18.4), (11.6, 7.0), (13.4, 6.8), (0, 1, 0)),
           bar((3.0, -3.2, 17.3), (8.6, -3.2, 17.3), (5.6, 4.4), (5.6, 4.4)), bar((-3.0, -3.2, 16.9), (-8.6, -3.2, 16.9), (5.6, 4.4), (5.6, 4.4)),
           bar(SHO, SHO+(1., 2.9, -4.6), (5.4, 5.2), (4.3, 4.2), (0, 1, 0))]
@@ -283,7 +297,12 @@ def solids(M):
         M_["GiantTrunk"].solid((cx, cy, (z+NECK)/2), (sx, sy, NECK-z))
     for s in (-1, 1):
         m = np.array([s, 1, 1])
-        l += [bar(HIP*m, KNEE*m+(0, -.8 if s < 0 else .6, -.3 if s < 0 else .2), (4.9, 5.0), (4.2, 4.2)), bar((KNEE+(0, .5, 2.2 if s > 0 else 2.2))*m, FOOT*m, (4.2, 4.4), (4.2, 4.6), (0, 1, 0)), bar((FOOT+(0, -1.9, .1))*m, (FOOT+(0, 6.0, -.5))*m, (3.8, 2.5), (4.6, 1.0))]
+        l += [bar(HIP*m, KNEE*m+(0, -.8 if s < 0 else .6, -.3 if s < 0 else .2), (4.9, 5.0), (4.2, 4.2))]
+        l += within(lambda P, s=s: leg(P, s), (min(s*2.5, s*10.5), 6.6, 1.6), (max(s*2.5, s*10.5), 17, 14.4), 2, (1.6, 2.3, 3., 3.8, 4.8, 6., 7.8, 9.8, 12., 14.4))
+        l += within(lambda P, s=s: leg(P, s), (min(s*2, s*12), 7, -1.4), (max(s*2, s*12), 20, 2.4), 1, (7, 9.4, 11.8, 13., 14.6))
+        for i in (-1, 0, 1):       # each toe by itself: a foot goes between them
+            c = FOOT*m+(i*1.6, 3.4, -.25)
+            l += within(lambda P, c=c, i=i: np.minimum(limb(P, c, c+(i*.35, 2.4, -.1), (1.45, 1.9), (1.2, 1.4), .55), limb(P, c+(i*.35, 2.1, .1), c+(i*.6, 4., -.75), (.8, 1.05), (.18, .24), .12)), c-(1.8, 1.2, 1.4), c+(1.8, 4.2, 1.2), 1, (c[1]-.4, c[1]+1.1, c[1]+2.3, c[1]+4.))
     M_["GiantLegs"].solid((0, 5.2, LAP/2-.6), (8.2, 9.4, LAP+1.2))
     l += [bar((-3.95, 11.0, 13.85), (-5.7, 10.9, 8.0), (3.0, 1.75), (1.2, 1.3), (0, 1, 0)), bar(REST[0], REST[1], (3.2, 3.0), (2.6, 2.0)), bar(REST[1]+(0, -.4, 0), REST[1]+(-.2, 3.4, -.1), (3.0, 1.8), (4.0, 1.4)),
           bar(REST[1]+(-.2, 4.2, .2), REST[1]+(-.2, 4.6, -3.9), (4.8, 1.3), (4.6, .9), (0, 1, 0))]
@@ -292,7 +311,8 @@ def solids(M):
         p, q = np.array(p), np.array(q)
         l.append([np.array([v[0]+s*w/2, v[1], z]) for v, z0 in ((p, low[0]), (q, low[1])) for s in (-1, 1) for z in (z0, v[2]-.05)])
     a += [[np.array([x, y, z]) for y, top in ((5.9, 17.52), (-1.6, 19.12)) for x in (-9.0, -5.5) for z in (top-3.3, top)],
-          bar(ELBOW+(-.2, .6, .0), WRIST, (4.0, 3.6), (4.3, 4.3), (0, 1, 0))]
+          bar(ELBOW+(-.2, .6, .0), ELBOW+(WRIST-ELBOW)*.18, (4.0, 3.6), (4.2, 4.), (0, 1, 0))]
+    a += within(arm, (-16.6, 4.5, .4), (-5, 13.6, 13.6), 2, (.4, 1.8, 3.2, 5.2, 7.4, 9.6, 11.6, 13.6))
     p, q, w = FLIGHTS[3]
     t.append([np.array([v[0], v[1]+s*w/2, z]) for v in (p, q) for s in (-1, 1) for z in (18., v[2]-.05)])
     M_["GiantArm"].solid((-6.9, -3., 18.2), (4.2, 2.8, 1.8))

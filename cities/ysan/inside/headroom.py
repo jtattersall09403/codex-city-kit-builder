@@ -65,6 +65,8 @@ def boards():
             craft.member(M, (x+w/2, y0, DECK-.03), (x+w/2, y1, DECK-.03), w-.012, .06, WOOD, f"b{k % 7}", arris=.008, col=np.array(R.choice([(1., .93, .82), (.86, .84, .80), (.74, .60, .46), (1., .80, .60), (.62, .60, .56)]))*R.uniform(.8, 1.15), seed=k)       # boards of more than one boat
             k += 1
         x += w
+    for x0, x1, k in ((-2.62, .35, 5), (.36, 2.62, 2)):       # a spar in two lengths under the ends by the mouth: they stood over a black gap
+        craft.member(M, (x0, -.36, DECK-.17), (x1, -.36, DECK-.17), .20, .22, WOOD, f"b{k}", arris=.02, col=np.array((.74, .60, .46))*(1. if k == 5 else .86), seed=90+k)
     frame(M, R)
     M.solid((0, -2.7, DECK-.1), (5., 4.8, .2))
     return M

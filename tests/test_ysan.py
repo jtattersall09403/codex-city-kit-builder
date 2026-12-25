@@ -26,6 +26,25 @@ class Ysan(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual([i for i in NEEDED if i not in ids], [])
 
+    def test_stone_underfoot_through_every_doorway(self):
+        """The sill between the passage and the drowned hall was once solid with nothing drawn: a black slot across the way in."""
+        sys.path.insert(0, str(HERE/"inside"))
+        import hall
+        import rooms
+        P = {k: f()[0] for k, f in hall.ROOMS.items()}
+        T = np.asarray(rooms.tris(P, [(k, (0., 0., 0.), 0.) for k in hall.ROOMS])).reshape(-1, 3, 3)
+        cx, y1 = hall.CELL[0], hall.HY[1]
+        way = [(x, hall.AXIS) for x in np.arange(-31.5, -11.3, .1)]+[(cx, y) for y in np.arange(y1-1, y1+3.5, .1)]
+        a, b, c = T[:, 0, :2], T[:, 1, :2], T[:, 2, :2]
+        d = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1])
+        ok = abs(d) > 1e-6
+        d = np.where(ok, d, 1)
+        for x, y in way:
+            u = ((b[:, 1]-c[:, 1])*(x-c[:, 0])+(c[:, 0]-b[:, 0])*(y-c[:, 1]))/d
+            v = ((c[:, 1]-a[:, 1])*(x-c[:, 0])+(a[:, 0]-c[:, 0])*(y-c[:, 1]))/d
+            z = u*T[:, 0, 2]+v*T[:, 1, 2]+(1-u-v)*T[:, 2, 2]
+            self.assertTrue((ok & (u >= -1e-6) & (v >= -1e-6) & (u+v <= 1+1e-6) & (z < 1.3)).any(), f"nothing drawn underfoot at {x:.1f}, {y:.1f}")
+
     def test_sky_between_giant_and_head(self):
         """From the road, the jetty's end, the sea and the island. Once the head stood right in front of the giant."""
         spots = {s["id"]: s["metres"] for s in read("spots.json")}
