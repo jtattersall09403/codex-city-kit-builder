@@ -228,7 +228,7 @@ def head_solids(M, I):
     M.solid((0, -2.7, 6.2), (5.4, 5.4, 3.2))
     for s in (-1, 1):
         M.hull([(s*x, y, z) for x in (1.75, 3.0) for y in (-.4, .95) for z in (F-.1, 3.6)])
-    M.hull([(x, y, z) for y, w, z0, z1 in ((.4, 5.6, 3.95, 7.5), (3.0, 4.6, 2.95, 6.5), (8.3, 3.3, 3.8, 5.9)) for x in (-w/2, w/2) for z in (z0, z1)])
+    M.hull([(x, y, z) for y, w, z0, z1 in ((.4, 5.6, 3.66, 7.5), (3.0, 4.6, 3.32, 6.5), (8.3, 3.3, 3.70, 5.9)) for x in (-w/2, w/2) for z in (z0, z1)])
     for x, y, z, h in head.SPINES:
         for s in (-1, 1):
             if x or s > 0:

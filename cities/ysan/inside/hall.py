@@ -466,7 +466,8 @@ def chamber():
             t = unit(q-p)
             for u in (-1, 1):
                 M.solid((*(c+n*.3+t*u*(spring+side/2)/2), UP+1.6), (side/2-spring+.1, .6, 3.2), ang)
-            M.solid((*(c+n*.3), top+.8), (2*spring, .6, 1.6), ang)
+            d = .2 if i == SIDES//2-1 else .6       # the stair's ceiling rises straight behind its gate: the head over it is no thicker than that
+            M.solid((*(c+n*d/2), top+.8), (2*spring, d, 1.6), ang)
         else:
             M.solid((*(c+n*.3), UP+1.6), (side+.3, .6, 3.2), ang)
         for j, d in ((2, .55), (4, 1.6)):
