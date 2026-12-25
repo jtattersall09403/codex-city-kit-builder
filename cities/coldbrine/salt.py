@@ -157,8 +157,9 @@ def colour(V, N, deep, seed=5):
     return t*(tone*(1+.10*noise(V.astype("f4"), 31, 2.2)))[:, None]
 
 
-def lay(M, V, T, col, metres=4., mat=SALT, crease=.80):
-    """Triangles with their picture laid flat from the side each looks to; sharp where they meet at a corner."""
+def lay(M, V, T, col, metres=4., mat=SALT, crease=.80, calm=0):
+    """Triangles with their picture laid flat from the side each looks to; sharp where they meet at a corner.
+    calm: how many rounds a facet asks its neighbours which side the picture comes from, so that it breaks along an edge of the rock and not facet by facet."""
     n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
     u = unit(n)
     order = np.argsort(T.ravel(), kind="stable")
@@ -170,6 +171,15 @@ def lay(M, V, T, col, metres=4., mat=SALT, crease=.80):
             q = owner[start[v]:start[v+1]]
             N[a, b] = n[q[u[q] @ u[a] > crease]].sum(0)
     axis = np.abs(u*(1, 1, .95)).argmax(1)
+    if calm:
+        w = n.copy()
+        for _ in range(calm):
+            at = np.zeros((len(V), 3))
+            for b in range(3):
+                np.add.at(at, T[:, b], np.abs(w))
+            w = unit(at[T].sum(1))*np.linalg.norm(n, axis=1)[:, None]
+        side = np.abs(w*(1, 1, .95)).argmax(1)
+        axis = np.where(np.abs(u)[np.arange(len(T)), side] > .5, side, axis)      # never so far aslant that the picture is drawn out to twice its length
     P = V[T]
     uv = np.empty((len(T), 3, 2))
     for a, (x, y) in enumerate(((1, 2), (0, 2), (0, 1))):

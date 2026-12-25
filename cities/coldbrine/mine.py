@@ -622,12 +622,24 @@ def pieces():
     bur = ~pool & np.where(m[:, 0] > -26., m[:, 1] < 8.5, m[:, 1] < 12.6)
     fn = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
     floor_ = (fn[:, 2] > .86*np.linalg.norm(fn, axis=1)) & (m[:, 2] > .3) & ~((np.hypot(m[:, 0]+36, m[:, 1]-27.5) < 5.6))
-    ids = np.unique(V.round(3), axis=0, return_inverse=True)[1].reshape(-1)[T[floor_]]      # a level step on a wall is rock: floor is what one can walk on from facet to facet
+    idv = np.unique(V.round(3), axis=0, return_inverse=True)[1].reshape(-1)
+    ids = idv[T[floor_]]      # a level step on a wall is rock: floor is what one can walk on from facet to facet
     joined = connected_components(coo_matrix((np.ones(2*len(ids)), (ids[:, :2].ravel(), ids[:, 1:].ravel())), shape=(len(V), len(V))), directed=False)[1][ids[:, 0]]
     floor_[floor_] = np.bincount(joined, np.linalg.norm(fn[floor_], axis=1)/2)[joined] > 4.
     c = np.flatnonzero(floor_)                              # nor on a lump that stands up from it
     near = cKDTree(m[c, :2]).query_ball_point(m[c, :2], 1.3)
     floor_[c] = [m[t, 2] < np.median(m[q, 2])+.14 for t, q in zip(c, near)]
+    lie = fn[:, 2] > .55*np.linalg.norm(fn, axis=1)
+    side = np.sort(np.stack([idv[T], idv[np.roll(T, -1, 1)]], -1), -1).reshape(-1, 2)            # who shares an edge with whom
+    order = np.lexsort(side.T)
+    pair = np.flatnonzero((side[order[1:]] == side[order[:-1]]).all(1))
+    pa, pb = order[pair]//3, order[pair+1]//3
+    tree = cKDTree(m[c, :2])
+    d_, q_ = tree.query(m[:, :2], 8)
+    level = np.median(m[c, 2][q_], 1)
+    for _ in range(4):                                      # the edge of the floor runs clean: no flap of rock lies on it, and no tooth of floor stands in the rock
+        w = np.bincount(np.r_[pa, pb], np.r_[floor_[pb], floor_[pa]], len(T))
+        floor_ = (floor_ & (w > 1)) | (~floor_ & (w > 1) & lie & (m[:, 2] < level+.16) & (d_[:, 0] < .8))
     for a, b in zip(STAIR, STAIR[1:]):                          # and none beside the steps, which are cut from the rock
         d, L = np.subtract(b, a)[:2], math.dist(a[:2], b[:2])
         if abs(b[2]-a[2]) > .5:
@@ -636,7 +648,7 @@ def pieces():
     for n, k in (("MinePool", pool), ("MineGalleries", ~pool & ~bur), ("MineBurrow", bur)):
         M = out[n] = mesh.Mesh()
         low = k & floor_
-        salt.lay(M, V, T[k & ~low], col, 4.)
+        salt.lay(M, V, T[k & ~low], col, 4., calm=3)
         if low.any():                                       # trodden: small salt and silt, pressed smooth
             salt.lay(M, V, T[low], np.clip(col*(.62, .60, .58), 0, 1), 4., mat=FLOOR)
     g = np.random.default_rng(12)

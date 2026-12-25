@@ -47,6 +47,9 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The mine's ledges are rock.** Any level facet took the floor's material, so grey slabs lay in the wall. Floor is now what joins facet to facet over more than 4 square metres.
 - **Salt seams grow on the rock.** They were one shelf at one radius, so they stood off the wall in hollows and showed as loose shards where the rock had swallowed them. Every row of the crust is now laid on the rock at its own height; it breaks off where the water found no hold, and ends where a line comes down to the floor.
 - **No floor beside the steps.** The cut floor under the mine's stair showed through the treads in the floor's material. It is rock there now.
+- **No squares in the rock salt.** The sheet `CbSalt` stamped 2,600 square steps, each a fifth lighter or darker than its neighbours, so every wall looked pasted together from scraps. A step now shows by its edge alone, and is half the size. This was the cause of what four readers had named "patches in squares".
+- **The picture on the mine's rock breaks along an edge of the rock** (`calm` in `salt.lay`), since a facet asks its neighbours which side the picture comes from.
+- **The edge of the mine's floor runs clean.** Single facets of rock lay on the floor like flaps, and teeth of floor stood in the rock. A facet now goes with its neighbours.
 - **Floor is only what lies level with the floor round it.** Lumps that stand up from it keep their rock on top.
 - **The rubble keeps its throw** (`THROW`). The crust has its own dice now, and a second throw left a slab with a dead straight edge in the older shaft.
 - **The view from the old opening stands 0.8 m further out,** where a player leans to look. From behind, the sides of the opening filled the picture at arm's length.
@@ -60,7 +63,7 @@ None: 0 pictures, 0.00 dollars, both places.
 
 Small marks that the readers named. None is a hole, a missing side, a floating piece or something that stops a player.
 
-- **The mine:** the walls are patched in squares where two rock pictures meet; rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
+- **The mine:** rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
 - **The pans:** the paving's outer edge is straight.
 - **The pan-house:** the salt under the beams repeats and has a straight upper edge; the salt on the rims is thick and faceted; the rivets are flat; the hearth's bed is smooth with little ash; the chimney's outline is smooth; the vault bends in flats; the floor shows no trodden track.
 - **The adit:** the black of the passage is a flat plane, and the sun can lie on it.
