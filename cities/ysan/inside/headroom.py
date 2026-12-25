@@ -77,7 +77,7 @@ def steps():
         y1 = y0+GO+.06 if i < N-1 else -.12
         x1 = X[1]+R.uniform(-.05, .05)
         new = i in (1, 4, 5)
-        block(M, (X[0], y0, z-RISE+.004), (x1, y1, z), R, tone(R, .80, .98) if new else R.uniform(1.25, 1.5), wear=.035, show="tse", mat=STONE if new else SEA)
+        block(M, (X[0], y0, z-RISE+.004), (x1, y1, z), R, R.uniform(1.5, 1.7) if new else R.uniform(1.25, 1.5), wear=.035, show="tse", mat=SEA)       # the later ones are only a little cleaner: clean pale stone looked unfinished here
     for y0, y1, z0, z1 in ((Y0+2*GO, -.12, F, F+2*RISE), (Y0+4*GO, -.12, F+2*RISE, F+4*RISE), (Y0+6*GO, -.12, F+4*RISE, F+6*RISE), (Y0+8*GO, -.12, F+6*RISE, F+8*RISE)):       # the body of the pile under them
         y = y0
         while y < y1-.02:
