@@ -989,7 +989,7 @@ def _(m):
             a, b, z, H = X[i]+.016, X[i+1]-.016, Z[j], Z[j+1]-Z[j]-.03; x = a; n = 0
             if G.random() < .06: continue
             def roll(x, y, z, r, tint):
-                T = np.linspace(0, math.tau, 9)[:-1]+.3; round_(m, (x, y, z), (x, d/2-.03, z), r, 8, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
+                T = np.linspace(0, math.tau, 8)[:-1]; round_(m, (x, y, z), (x, d/2-.03, z), r, 7, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
                 for q, e, k in ((r, 0, .72), (r*.45, .001, .16)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
             full = G.random() < .45
             while x < b-.05:
