@@ -1,0 +1,285 @@
+{
+ "exterior": "Soulrest coaster",
+ "shell": "CoastHold",
+ "kind": "cargo",
+ "length": 17.6,
+ "beam": 4.8,
+ "draft": 0.95,
+ "freeboard": 1.39,
+ "mast": -1.527,
+ "pitch": 1.04,
+ "door": "Hatch",
+ "transform": [
+  1.417,
+  -0.964,
+  2.107,
+  0
+ ],
+ "arrival": [
+  1.417,
+  0.11,
+  0.03,
+  0
+ ],
+ "reserve": [
+  {
+   "use": "cargo",
+   "centre": [
+    3.652,
+    0.79,
+    0.003
+   ],
+   "size": [
+    0.952,
+    0.398,
+    0.772
+   ]
+  },
+  {
+   "use": "cargo",
+   "centre": [
+    0.864,
+    0.786,
+    0.003
+   ],
+   "size": [
+    0.748,
+    0.417,
+    0.715
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    1.417,
+    0.11
+   ],
+   [
+    0,
+    0.11
+   ],
+   [
+    -0.817,
+    0.762
+   ],
+   [
+    -2.077,
+    0.762
+   ],
+   [
+    -2.685,
+    0
+   ],
+   [
+    -3.8614,
+    0
+   ]
+  ],
+  [
+   [
+    1.417,
+    0.11
+   ],
+   [
+    2.213,
+    0.11
+   ],
+   [
+    4.8368,
+    0
+   ]
+  ]
+ ],
+ "exposure": 1.17,
+ "views": {
+  "Coast": [
+   [
+    -3.844,
+    0.389,
+    1.234
+   ],
+   [
+    1.083,
+    -0.072,
+    1.054
+   ],
+   19
+  ],
+  "Trap": [
+   [
+    3.718,
+    -0.11,
+    1.439
+   ],
+   [
+    0.696,
+    -0.683,
+    1.175
+   ],
+   21
+  ]
+ },
+ "slot": "Soulrest coaster/trap.1",
+ "exteriorOrdinal": 3179,
+ "exteriorPose": [
+  -97.90299999999999,
+  -7.475999999999999,
+  1.397,
+  0
+ ],
+ "galleries": [],
+ "name": "Soulrest hold",
+ "operator": "hold",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserve/0": {
+    "role": "cargo",
+    "before": [
+     3.652,
+     0.79,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.002947,
+      "median": -0.001803,
+      "p90": -0.000992,
+      "medianGap": 0.001803
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0035,
+      "median": -0.0035,
+      "p90": -0.0035
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserve/1": {
+    "role": "cargo",
+    "before": [
+     0.864,
+     0.786,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.013988,
+      "median": -0.002489,
+      "p90": -0.001539,
+      "medianGap": 0.002489
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0035,
+      "median": -0.0035,
+      "p90": -0.0035
+     }
+    },
+    "status": "as drawn"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.4408,
+   "Coast": 0.68814,
+   "Trap": 0.47455
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -4.731400000000001,
+    0.0,
+    1.258
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    5.681800000000001,
+    0.0,
+    1.258
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    -1.0469999999999997,
+    0.0,
+    1.147
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0,
+    0,
+    1.525
+   ],
+   "color": [
+    0.77,
+    0.86,
+    1
+   ],
+   "watts": 54,
+   "size": 0.735
+  }
+ ],
+ "triangles": [
+  61560,
+  19808
+ ],
+ "boxes": 127,
+ "revision": "6dc06ef741b76932784b9c6100c7838ff39621d4e44bb851faf4c0ee96a3f266"
+}

@@ -1,0 +1,263 @@
+{
+ "exterior": "Salt lighter",
+ "stowage": {
+  "stall": [
+   -2.66,
+   -1.12,
+   0.71
+  ],
+  "rack": [
+   -3.0,
+   0.2,
+   0.85,
+   1.2
+  ]
+ },
+ "shell": "SaltHold",
+ "kind": "salt",
+ "length": 12.89,
+ "beam": 3.66,
+ "draft": 1.53,
+ "freeboard": 0.917,
+ "mast": -1.506,
+ "pitch": 0.86,
+ "door": "Hatch",
+ "transform": [
+  1.93,
+  0,
+  2.133,
+  0
+ ],
+ "arrival": [
+  1.93,
+  -0.38,
+  0.03,
+  3.141592653589793
+ ],
+ "reserve": [
+  {
+   "use": "salt bin",
+   "centre": [
+    0.388,
+    0.68,
+    0.048
+   ],
+   "size": [
+    0.605,
+    0.362,
+    0.676
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    1.93,
+    -0.38
+   ],
+   [
+    0.957,
+    -0.68
+   ],
+   [
+    -1.178,
+    -0.68
+   ],
+   [
+    -1.7,
+    -0.63
+   ],
+   [
+    -1.856,
+    -0.595
+   ],
+   [
+    -2.037,
+    -0.488
+   ],
+   [
+    -2.175,
+    -0.26
+   ],
+   [
+    -2.35,
+    0
+   ],
+   [
+    -2.534,
+    0
+   ]
+  ],
+  [
+   [
+    1.93,
+    -0.38
+   ],
+   [
+    2.726,
+    -0.38
+   ],
+   [
+    3.22127,
+    0
+   ]
+  ]
+ ],
+ "exposure": 1.17,
+ "views": {
+  "Lighter": [
+   [
+    0.025,
+    -0.395,
+    1.147
+   ],
+   [
+    3.969,
+    -0.158,
+    1.037
+   ],
+   18
+  ],
+  "SaltBilge": [
+   [
+    0.095,
+    -0.194,
+    1.373
+   ],
+   [
+    1.256,
+    0.367,
+    0.377
+   ],
+   19
+  ]
+ },
+ "slot": "Salt lighter/trap.1",
+ "exteriorOrdinal": 3185,
+ "exteriorPose": [
+  -98.723,
+  -20.943,
+  0.923,
+  0
+ ],
+ "galleries": [],
+ "name": "Salt hold",
+ "operator": "hold",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserve/0": {
+    "role": "salt bin",
+    "before": [
+     0.388,
+     0.68,
+     0.048,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.047279,
+      "median": -0.046897,
+      "p90": -0.001861,
+      "medianGap": 0.046897
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0485,
+      "median": -0.0485,
+      "p90": -0.002
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.56004,
+   "Lighter": 0.79,
+   "SaltBilge": 0.57022
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -3.3702099999999997,
+    0.0,
+    1.258
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    4.066270000000001,
+    0.0,
+    1.258
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    -1.0779999999999998,
+    0.0,
+    1.147
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0,
+    0,
+    1.525
+   ],
+   "color": [
+    0.77,
+    0.86,
+    1
+   ],
+   "watts": 54,
+   "size": 0.735
+  }
+ ],
+ "triangles": [
+  61180,
+  18822
+ ],
+ "boxes": 134,
+ "revision": "383e4f4889135ab2159520743729a714e23c3fce008ce8d8f54d31a9812a1e17"
+}

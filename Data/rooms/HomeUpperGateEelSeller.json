@@ -1,0 +1,524 @@
+{
+ "services": [],
+ "shell": "HomeUpperGateEelSeller",
+ "exterior": "Upper gate eel seller",
+ "door": "Leaf",
+ "transform": [
+  -1.8,
+  0.103,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -1.8,
+  1.116,
+  0.033,
+  0
+ ],
+ "parts": [],
+ "views": {
+  "Desk": [
+   [
+    1.248,
+    2.293,
+    1.503
+   ],
+   [
+    1.788,
+    0.313,
+    1.286
+   ],
+   19
+  ],
+  "Rise": [
+   [
+    -2.829,
+    1.174,
+    1.559
+   ],
+   [
+    -0.678,
+    2.613,
+    1.725
+   ],
+   20
+  ],
+  "Loft": [
+   [
+    2.7670000000000003,
+    1.337,
+    4.95
+   ],
+   [
+    -3.0300000000000002,
+    1.863,
+    4.71
+   ],
+   19
+  ],
+  "Lights": [
+   [
+    2.7600000000000002,
+    2.5989999999999998,
+    4.916
+   ],
+   [
+    0.508,
+    0.289,
+    4.916
+   ],
+   17
+  ],
+  "WestStore": [
+   [
+    -2.94,
+    1.239,
+    1.532
+   ],
+   [
+    -4.37,
+    3.177,
+    1.142
+   ],
+   19
+  ],
+  "WestLoft": [
+   [
+    -2.94,
+    1.031,
+    4.932
+   ],
+   [
+    -4.37,
+    3.177,
+    4.542
+   ],
+   19
+  ]
+ },
+ "checks": {
+  "foot": [
+   -2.1740833333333334,
+   2.4015,
+   0.17894736842105263
+  ],
+  "landing": [
+   2.734,
+   2.4015,
+   3.4
+  ],
+  "work": [
+   2.503,
+   1.223,
+   0.017
+  ],
+  "wake": [
+   -3.662,
+   1.069,
+   3.4179999999999997
+  ],
+  "storage": [
+   1.345,
+   1.551,
+   0.016
+  ],
+  "window": [
+   1.36,
+   1.065,
+   3.4179999999999997
+  ],
+  "WestStore": [
+   -4.266,
+   1.239,
+   0.012
+  ],
+  "WestLoft": [
+   -4.266,
+   1.031,
+   3.412
+  ]
+ },
+ "routes": {
+  "rise": [
+   [
+    -2.1740833333333334,
+    2.4015,
+    0.17894736842105263
+   ],
+   [
+    2.1630000000000003,
+    2.4015,
+    3.318
+   ],
+   [
+    2.734,
+    2.4015,
+    3.4
+   ]
+  ],
+  "WestStore": [
+   [
+    -0.822,
+    1.239,
+    0.012
+   ],
+   [
+    -4.266,
+    1.239,
+    0.012
+   ]
+  ],
+  "WestLoft": [
+   [
+    -0.822,
+    1.031,
+    3.412
+   ],
+   [
+    -4.266,
+    1.031,
+    3.412
+   ]
+  ]
+ },
+ "reserves": [
+  {
+   "role": "family bed",
+   "position": [
+    -3.662,
+    2.364,
+    3.4179999999999997,
+    0.0
+   ],
+   "extent": [
+    2.024,
+    1.204,
+    1.226
+   ]
+  },
+  {
+   "role": "wake",
+   "position": [
+    -3.662,
+    1.069,
+    3.4179999999999997,
+    0.0
+   ],
+   "extent": [
+    0.912,
+    0.912,
+    1.836
+   ]
+  },
+  {
+   "role": "family chest",
+   "position": [
+    1.743,
+    2.518,
+    0.016,
+    3.141592653589793
+   ],
+   "extent": [
+    0.792,
+    0.588,
+    0.798
+   ]
+  },
+  {
+   "role": "work idle",
+   "position": [
+    2.503,
+    1.223,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.894,
+    0.896,
+    1.844
+   ]
+  }
+ ],
+ "exposure": 0.08,
+ "slot": "Upper gate eel seller/entry.1",
+ "exteriorOrdinal": 3501,
+ "exteriorPose": [
+  24.200748505849663,
+  51.121899519222495,
+  2.75,
+  -0.23036338470972906
+ ],
+ "galleries": [],
+ "name": "Upper gate eel seller",
+ "operator": "curtain_rooms",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "family bed",
+    "before": [
+     -3.662,
+     2.364,
+     3.4179999999999997,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.022069,
+      "median": -0.019593,
+      "p90": -0.017514,
+      "medianGap": 0.019593
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.022,
+      "median": -0.022,
+      "p90": -0.0185
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/1": {
+    "role": "wake",
+    "before": [
+     -3.662,
+     1.069,
+     3.4179999999999997,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.021142,
+      "median": -0.019657,
+      "p90": -0.017457,
+      "medianGap": 0.019657
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.022,
+      "median": -0.022,
+      "p90": -0.0185
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/2": {
+    "role": "family chest",
+    "before": [
+     1.743,
+     2.518,
+     0.016,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.032196,
+      "median": -0.014278,
+      "p90": -0.010893,
+      "medianGap": 0.014278
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.016,
+      "median": -0.016,
+      "p90": -0.016
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/3": {
+    "role": "work idle",
+    "before": [
+     2.503,
+     1.223,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.025745,
+      "median": -0.019953,
+      "p90": -0.016777,
+      "medianGap": 0.019953
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.7233,
+   "Desk": 0.81637,
+   "Rise": 0.76948,
+   "Loft": 0.62268,
+   "Lights": 0.62927,
+   "WestStore": 0.85716,
+   "WestLoft": 0.57058
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -4.7590505,
+    0.421,
+    1.596
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -4.7590505,
+    0.421,
+    4.996
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -1.8,
+    0.43,
+    2.53
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -2.309,
+    0.462,
+    4.8485
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -1.291,
+    0.462,
+    4.8485
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    1.8,
+    0.494,
+    1.73
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    1.8,
+    0.474,
+    4.843999999999999
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  }
+ ],
+ "triangles": [
+  43791,
+  5496
+ ],
+ "boxes": 73,
+ "revision": "1da4d924a1827ccf5909017fa491cd4e3c531567ef7b30b459c789d39cbbc113"
+}

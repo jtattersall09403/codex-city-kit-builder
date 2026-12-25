@@ -1,0 +1,447 @@
+{
+ "shell": "Lodge3",
+ "exterior": "Saxhleel",
+ "slot": "Saxhleel/entry.3",
+ "door": "Leaf",
+ "transform": [
+  0,
+  -3.204,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  0,
+  -2.107,
+  0.028,
+  0
+ ],
+ "reserves": [
+  {
+   "role": "foldingCot",
+   "position": [
+    0.04,
+    2.282,
+    0.008,
+    3.12413936106985
+   ],
+   "extent": [
+    2.06,
+    0.832,
+    0.628
+   ]
+  },
+  {
+   "role": "foldingCotAccess",
+   "position": [
+    -0.774,
+    1.305,
+    0.037,
+    3.12413936106985
+   ],
+   "extent": [
+    0.923,
+    0.923,
+    1.868
+   ]
+  },
+  {
+   "role": "stitchIdle",
+   "position": [
+    0.481,
+    -0.596,
+    0.037,
+    0.3141592653589793
+   ],
+   "extent": [
+    0.622,
+    0.746,
+    1.882
+   ]
+  },
+  {
+   "role": "stitchIdleAccess",
+   "position": [
+    0.481,
+    -0.596,
+    0.037,
+    0.3141592653589793
+   ],
+   "extent": [
+    0.923,
+    0.923,
+    1.868
+   ]
+  }
+ ],
+ "checks": {
+  "layOut": [
+   -0.794,
+   -0.905,
+   0
+  ],
+  "otherEnd": [
+   2.164,
+   0.048,
+   0
+  ],
+  "foldingCot": [
+   -0.774,
+   1.305,
+   0.037
+  ],
+  "stitchIdle": [
+   0.481,
+   -0.596,
+   0.037
+  ]
+ },
+ "lights": [
+  {
+   "position": [
+    2.4647082991705123,
+    -1.4230000000000003,
+    2.431
+   ],
+   "color": [
+    0.894,
+    0.928,
+    1
+   ],
+   "watts": 86,
+   "size": 0.998,
+   "sizeY": 0.56,
+   "direction": [
+    -0.8660254037844386,
+    0.5000000000000001,
+    -0.45
+   ]
+  },
+  {
+   "position": [
+    2.4647082991705127,
+    1.4229999999999994,
+    2.431
+   ],
+   "color": [
+    0.894,
+    0.928,
+    1
+   ],
+   "watts": 86,
+   "size": 0.998,
+   "sizeY": 0.56,
+   "direction": [
+    -0.8660254037844387,
+    -0.4999999999999998,
+    -0.45
+   ]
+  },
+  {
+   "position": [
+    -1.4229999999999992,
+    2.464708299170513,
+    2.431
+   ],
+   "color": [
+    1,
+    0.727,
+    0.483
+   ],
+   "watts": 86,
+   "size": 0.998,
+   "sizeY": 0.56,
+   "direction": [
+    0.4999999999999997,
+    -0.8660254037844388,
+    -0.45
+   ]
+  },
+  {
+   "position": [
+    -2.4647082991705136,
+    -1.422999999999998,
+    2.431
+   ],
+   "color": [
+    1,
+    0.727,
+    0.483
+   ],
+   "watts": 86,
+   "size": 0.998,
+   "sizeY": 0.56,
+   "direction": [
+    0.866025403784439,
+    0.49999999999999933,
+    -0.45
+   ]
+  },
+  {
+   "position": [
+    0,
+    0,
+    5.621
+   ],
+   "color": [
+    0.712,
+    0.821,
+    1
+   ],
+   "watts": 147,
+   "size": 0.677,
+   "sizeY": 0.56,
+   "direction": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "position": [
+    0.413,
+    -0.68,
+    2.693
+   ],
+   "color": [
+    1,
+    0.639,
+    0.317
+   ],
+   "watts": 78,
+   "size": 0.511
+  }
+ ],
+ "exposure": 0.356,
+ "views": {
+  "Interior": [
+   [
+    0.081,
+    -2.6380000000000003,
+    1.583
+   ],
+   [
+    0,
+    0.947,
+    1.929
+   ],
+   16.5
+  ],
+  "Work": [
+   [
+    -0.524,
+    -2.476,
+    1.588
+   ],
+   [
+    0.365,
+    0.801,
+    1.75
+   ],
+   20
+  ],
+  "Return": [
+   [
+    0.277,
+    2.44,
+    1.653
+   ],
+   [
+    0,
+    -3.204,
+    1.354
+   ],
+   18
+  ],
+  "Crown": [
+   [
+    0.325,
+    -2.46,
+    1.639
+   ],
+   [
+    -0.13,
+    0.109,
+    4.56
+   ],
+   17
+  ]
+ },
+ "exteriorOrdinal": 3128,
+ "exteriorPose": [
+  -164.22291585738358,
+  59.891663429534354,
+  2.6,
+  0.24497866312686414
+ ],
+ "galleries": [],
+ "name": "Reed lodge 3",
+ "operator": "reedrooms",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "foldingCot",
+    "before": [
+     0.04,
+     2.282,
+     0.008,
+     3.12413936106985
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 220,
+      "fraction": 0.8907,
+      "cornerFraction": 0.746,
+      "p10": -0.012343,
+      "median": -0.008161,
+      "p90": -0.00674,
+      "medianGap": 0.008161
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.008,
+      "median": -0.008,
+      "p90": -0.008
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "foldingCotAccess",
+    "before": [
+     -0.774,
+     1.305,
+     0.037,
+     3.12413936106985
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.04097,
+      "median": -0.020178,
+      "p90": -0.011198,
+      "medianGap": 0.020178
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.037,
+      "median": -0.037,
+      "p90": -0.037
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/2": {
+    "role": "stitchIdle",
+    "before": [
+     0.481,
+     -0.596,
+     0.037,
+     0.3141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.01962,
+      "median": -0.019162,
+      "p90": -0.018315,
+      "medianGap": 0.019162
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.037,
+      "median": -0.037,
+      "p90": -0.037
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/3": {
+    "role": "stitchIdleAccess",
+    "before": [
+     0.481,
+     -0.596,
+     0.037,
+     0.3141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.019622,
+      "median": -0.019132,
+      "p90": -0.018232,
+      "medianGap": 0.019132
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.037,
+      "median": -0.037,
+      "p90": -0.037
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.03707,
+   "Interior": 0.53347,
+   "Work": 0.5435,
+   "Return": 0.65097,
+   "Crown": 0.65592
+  }
+ },
+ "triangles": [
+  70612,
+  7180
+ ],
+ "boxes": 23,
+ "revision": "17ea007da3566096477466549c66a398e9063ad8c1ab156f9e354b0e05fef998"
+}

@@ -1,0 +1,1498 @@
+{
+ "exterior": "West arena yard",
+ "shell": "RuctionHall",
+ "door": "Leaf",
+ "transform": [
+  0,
+  -18.957,
+  5.22,
+  3.141592653589793
+ ],
+ "arrival": [
+  0,
+  -18.203,
+  5.26,
+  0
+ ],
+ "exposure": -0.42,
+ "checks": {
+  "challenger queue": [
+   -10.026,
+   1.158,
+   0.03
+  ],
+  "challenger second": [
+   -10.026,
+   -1.158,
+   0.03
+  ],
+  "challenger spectator": [
+   -6.95764809400418,
+   -4.017,
+   0.03
+  ],
+  "novice queue": [
+   10.026,
+   1.158,
+   0.03
+  ],
+  "novice second": [
+   10.026,
+   -1.158,
+   0.03
+  ],
+  "novice spectator": [
+   6.95764809400418,
+   -4.017,
+   0.03
+  ],
+  "Drusus Faleria": [
+   0,
+   10.29,
+   0.032
+  ],
+  "customer": [
+   0,
+   8.15,
+   0.032
+  ]
+ },
+ "reserves": [
+  {
+   "role": "challenger queue marker",
+   "position": [
+    -10.026,
+    1.158,
+    0.03,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "challenger second marker",
+   "position": [
+    -10.026,
+    -1.158,
+    0.03,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "challenger duel start marker",
+   "position": [
+    -2.025,
+    0,
+    -0.641,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "challenger spectator marker",
+   "position": [
+    -6.95764809400418,
+    -4.017,
+    0.03,
+    -1.0471975511965976
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "novice queue marker",
+   "position": [
+    10.026,
+    1.158,
+    0.03,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "novice second marker",
+   "position": [
+    10.026,
+    -1.158,
+    0.03,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "novice duel start marker",
+   "position": [
+    2.025,
+    0,
+    -0.641,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "novice spectator marker",
+   "position": [
+    6.95764809400418,
+    -4.017,
+    0.03,
+    1.0471975511965976
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "yield marker",
+   "position": [
+    -3,
+    0,
+    -0.641,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "Drusus Faleria marker",
+   "position": [
+    0,
+    10.29,
+    0.032,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "customer marker",
+   "position": [
+    0,
+    8.15,
+    0.032,
+    0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.84
+   ]
+  },
+  {
+   "role": "private vendor inventory",
+   "position": [
+    -1.117,
+    10.313,
+    0.03,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.698,
+    0.647,
+    0.957
+   ]
+  }
+ ],
+ "services": [
+  {
+   "record": [
+    "gideon",
+    15
+   ],
+   "service": "fence",
+   "reserves": [
+    "Drusus Faleria marker",
+    "customer marker",
+    "private vendor inventory"
+   ]
+  }
+ ],
+ "slot": "West arena yard/entry.1",
+ "exteriorOrdinal": 2011,
+ "exteriorPose": [
+  -57.113616005474995,
+  -31.851499999999994,
+  2.616,
+  4.1887902047863905
+ ],
+ "galleries": [],
+ "name": "Ruction Ring",
+ "operator": "undercroft",
+ "views": {
+  "RuctionEntry": [
+   [
+    0,
+    -17.8,
+    6.847
+   ],
+   [
+    0,
+    -8.12,
+    0.846
+   ],
+   23
+  ],
+  "RuctionReveal": [
+   [
+    -0.65,
+    -8.04,
+    1.69
+   ],
+   [
+    1.66,
+    3.08,
+    1.64
+   ],
+   19
+  ],
+  "RuctionPit": [
+   [
+    -4.21,
+    -2.43,
+    0.94
+   ],
+   [
+    1.36,
+    1.89,
+    1.81
+   ],
+   22
+  ],
+  "RuctionBuyer": [
+   [
+    -2.39,
+    7.21,
+    1.63
+   ],
+   [
+    0.21,
+    9.63,
+    1.58
+   ],
+   21
+  ],
+  "RuctionPrep": [
+   [
+    -9,
+    -1.348,
+    1.66
+   ],
+   [
+    -9.88,
+    1.25,
+    1.24
+   ],
+   20
+  ],
+  "RuctionArcade": [
+   [
+    2.91,
+    7.92,
+    1.62
+   ],
+   [
+    7.73,
+    4.08,
+    1.46
+   ],
+   21
+  ],
+  "RuctionReturn": [
+   [
+    0.14,
+    -7.44,
+    1.59
+   ],
+   [
+    0,
+    -17.92,
+    6.47
+   ],
+   21
+  ],
+  "RuctionDrain": [
+   [
+    2.59,
+    3.894,
+    0.92
+   ],
+   [
+    3.032,
+    5.264,
+    -0.63
+   ],
+   26
+  ]
+ },
+ "routes": {
+  "entry": [
+   [
+    0,
+    -18.203,
+    5.22
+   ],
+   [
+    0,
+    -17.875,
+    5.22
+   ],
+   [
+    0,
+    -9.088000000000001,
+    0
+   ],
+   [
+    0,
+    -7.91,
+    0
+   ]
+  ],
+  "challenge": [
+   [
+    -9,
+    0,
+    0
+   ],
+   [
+    -6.48,
+    0,
+    0
+   ],
+   [
+    -5.15,
+    0,
+    -0.68
+   ],
+   [
+    5.15,
+    0,
+    -0.68
+   ],
+   [
+    6.48,
+    0,
+    0
+   ],
+   [
+    9,
+    0,
+    0
+   ]
+  ],
+  "west": [
+   [
+    -0.0,
+    -7.91,
+    0
+   ],
+   [
+    -2.1197279793896446,
+    -7.910932517307469,
+    0
+   ],
+   [
+    -4.369999999999999,
+    -7.569062029075995,
+    0
+   ],
+   [
+    -6.434671708797581,
+    -6.434671708797583,
+    0
+   ],
+   [
+    -7.83752990424917,
+    -4.525000000000001,
+    0
+   ],
+   [
+    -8.78026576096763,
+    -2.3526651199819133,
+    0
+   ],
+   [
+    -9.02,
+    -5.523157064154562e-16,
+    0
+   ],
+   [
+    -8.78026576096763,
+    2.3526651199819124,
+    0
+   ],
+   [
+    -7.837529904249171,
+    4.524999999999999,
+    0
+   ],
+   [
+    -6.434671708797583,
+    6.434671708797581,
+    0
+   ],
+   [
+    -4.424999999999999,
+    7.664324823492282,
+    0
+   ],
+   [
+    -2.0917755225185752,
+    7.80661252806825,
+    0
+   ],
+   [
+    -9.564491501340828e-16,
+    7.81,
+    0
+   ]
+  ],
+  "east": [
+   [
+    0.0,
+    -7.91,
+    0
+   ],
+   [
+    2.1197279793896446,
+    -7.910932517307469,
+    0
+   ],
+   [
+    4.369999999999999,
+    -7.569062029075995,
+    0
+   ],
+   [
+    6.434671708797581,
+    -6.434671708797583,
+    0
+   ],
+   [
+    7.83752990424917,
+    -4.525000000000001,
+    0
+   ],
+   [
+    8.78026576096763,
+    -2.3526651199819133,
+    0
+   ],
+   [
+    9.02,
+    -5.523157064154562e-16,
+    0
+   ],
+   [
+    8.78026576096763,
+    2.3526651199819124,
+    0
+   ],
+   [
+    7.837529904249171,
+    4.524999999999999,
+    0
+   ],
+   [
+    6.434671708797583,
+    6.434671708797581,
+    0
+   ],
+   [
+    4.424999999999999,
+    7.664324823492282,
+    0
+   ],
+   [
+    2.0917755225185752,
+    7.80661252806825,
+    0
+   ],
+   [
+    9.564491501340828e-16,
+    7.81,
+    0
+   ]
+  ],
+  "challenger to pit": [
+   [
+    -10.026,
+    1.158,
+    0
+   ],
+   [
+    -9.03,
+    0,
+    0
+   ],
+   [
+    -6.48,
+    0,
+    0
+   ],
+   [
+    -5.15,
+    0,
+    -0.68
+   ],
+   [
+    -2.025,
+    0,
+    -0.68
+   ]
+  ],
+  "challenger retreat": [
+   [
+    -2.025,
+    0,
+    -0.68
+   ],
+   [
+    -3.44,
+    0,
+    -0.68
+   ],
+   [
+    -5.15,
+    0,
+    -0.68
+   ],
+   [
+    -6.48,
+    0,
+    0
+   ],
+   [
+    -9,
+    0,
+    0
+   ]
+  ],
+  "challenger flank": [
+   [
+    -2.025,
+    0,
+    -0.68
+   ],
+   [
+    -2.55,
+    -2.341,
+    -0.68
+   ],
+   [
+    0,
+    -3.028,
+    -0.68
+   ],
+   [
+    2.55,
+    -2.341,
+    -0.68
+   ],
+   [
+    2.025,
+    0,
+    -0.68
+   ]
+  ],
+  "novice to pit": [
+   [
+    10.026,
+    1.158,
+    0
+   ],
+   [
+    9.03,
+    0,
+    0
+   ],
+   [
+    6.48,
+    0,
+    0
+   ],
+   [
+    5.15,
+    0,
+    -0.68
+   ],
+   [
+    2.025,
+    0,
+    -0.68
+   ]
+  ],
+  "novice retreat": [
+   [
+    2.025,
+    0,
+    -0.68
+   ],
+   [
+    3.44,
+    0,
+    -0.68
+   ],
+   [
+    5.15,
+    0,
+    -0.68
+   ],
+   [
+    6.48,
+    0,
+    0
+   ],
+   [
+    9,
+    0,
+    0
+   ]
+  ],
+  "novice flank": [
+   [
+    2.025,
+    0,
+    -0.68
+   ],
+   [
+    2.55,
+    2.341,
+    -0.68
+   ],
+   [
+    0,
+    3.028,
+    -0.68
+   ],
+   [
+    -2.55,
+    2.341,
+    -0.68
+   ],
+   [
+    -2.025,
+    0,
+    -0.68
+   ]
+  ]
+ },
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "challenger queue marker",
+    "before": [
+     -10.026,
+     1.158,
+     0.03,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/1": {
+    "role": "challenger second marker",
+    "before": [
+     -10.026,
+     -1.158,
+     0.03,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/2": {
+    "role": "challenger duel start marker",
+    "before": [
+     -2.025,
+     0.0,
+     -0.641,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.038249,
+      "median": -0.038148,
+      "p90": -0.038036,
+      "medianGap": 0.038148
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.039,
+      "median": -0.039,
+      "p90": -0.039
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/3": {
+    "role": "challenger spectator marker",
+    "before": [
+     -6.95764809400418,
+     -4.017,
+     0.03,
+     -1.0471975511965976
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/4": {
+    "role": "novice queue marker",
+    "before": [
+     10.026,
+     1.158,
+     0.03,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/5": {
+    "role": "novice second marker",
+    "before": [
+     10.026,
+     -1.158,
+     0.03,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/6": {
+    "role": "novice duel start marker",
+    "before": [
+     2.025,
+     0.0,
+     -0.641,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.038714,
+      "median": -0.038595,
+      "p90": -0.028248,
+      "medianGap": 0.038595
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.039,
+      "median": -0.039,
+      "p90": -0.039
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/7": {
+    "role": "novice spectator marker",
+    "before": [
+     6.95764809400418,
+     -4.017,
+     0.03,
+     1.0471975511965976
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/8": {
+    "role": "yield marker",
+    "before": [
+     -3.0,
+     0.0,
+     -0.641,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.038335,
+      "median": -0.03823,
+      "p90": -0.032923,
+      "medianGap": 0.03823
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.039,
+      "median": -0.039,
+      "p90": -0.039
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/9": {
+    "role": "Drusus Faleria marker",
+    "before": [
+     0.0,
+     10.29,
+     0.032,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.032,
+      "median": -0.032,
+      "p90": -0.032,
+      "medianGap": 0.032
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.032,
+      "median": -0.032,
+      "p90": -0.032
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/10": {
+    "role": "customer marker",
+    "before": [
+     0.0,
+     8.15,
+     0.032,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.032,
+      "median": -0.032,
+      "p90": -0.032,
+      "medianGap": 0.032
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.032,
+      "median": -0.032,
+      "p90": -0.032
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/11": {
+    "role": "private vendor inventory",
+    "before": [
+     -1.117,
+     10.313,
+     0.03,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03,
+      "medianGap": 0.03
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.03,
+      "median": -0.03,
+      "p90": -0.03
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.72179,
+   "RuctionEntry": 0.75284,
+   "RuctionReveal": 1.31518,
+   "RuctionPit": 1.52948,
+   "RuctionBuyer": 0.65425,
+   "RuctionPrep": 1.37481,
+   "RuctionArcade": 1.52935,
+   "RuctionReturn": 1.03677,
+   "RuctionDrain": 1.60089
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    1.5903107669536753,
+    -5.886,
+    1.6039999999999999
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    4.320249524093796,
+    -4.302270143198369,
+    1.6039999999999999
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    5.451999999999999,
+    -9.44314100286552,
+    2.391
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    4.249999999999999,
+    -7.361215932167729,
+    2.645
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    8.5,
+    -5.204748896376251e-16,
+    2.645
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    9.44314100286552,
+    5.451999999999998,
+    2.391
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    1.5657504759062024,
+    5.892580910152043,
+    1.6039999999999999
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    9.880450375520846e-16,
+    8.068,
+    2.645
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -4.3202495240937955,
+    4.30227014319837,
+    1.6039999999999999
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -5.451999999999997,
+    9.44314100286552,
+    2.391
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -8.5,
+    1.5614246689128753e-15,
+    2.645
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -9.443141002865518,
+    -5.452000000000001,
+    2.391
+   ],
+   "color": [
+    0.53,
+    0.72,
+    1
+   ],
+   "watts": 170,
+   "size": 0.4
+  },
+  {
+   "position": [
+    -1.5657504759062062,
+    -5.892580910152042,
+    1.6039999999999999
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -4.2500000000000036,
+    -7.361215932167726,
+    2.645
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    0.0,
+    -18.008,
+    7.063
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    0.0,
+    -14.461,
+    5.0348811881188125
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    0.0,
+    -1.272,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    1.101584313613806,
+    -0.6360000000000001,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    1.1015843136138062,
+    0.6359999999999997,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    1.5577507285154333e-16,
+    1.272,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -1.1015843136138057,
+    0.6360000000000006,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    -1.101584313613806,
+    -0.6360000000000001,
+    2.8930000000000002
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 125,
+   "size": 0.36
+  },
+  {
+   "position": [
+    0.0,
+    0.0,
+    2.605
+   ],
+   "color": [
+    1,
+    0.52,
+    0.225
+   ],
+   "watts": 825,
+   "size": 0.36
+  }
+ ],
+ "triangles": [
+  149681,
+  31446
+ ],
+ "boxes": 235,
+ "revision": "3b0a186fbc83ee72419833e7eb678396949c4b6ca5a2d7ae0f65cf57a62cc12f"
+}

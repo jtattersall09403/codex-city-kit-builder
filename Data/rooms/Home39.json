@@ -1,0 +1,265 @@
+{
+ "services": [],
+ "exposure": 0.31,
+ "shell": "Home39",
+ "exterior": "Tenement 39",
+ "door": "Leaf",
+ "transform": [
+  1.6,
+  -1.497,
+  0.0,
+  3.141592653589793
+ ],
+ "arrival": [
+  1.6,
+  -0.7100000000000001,
+  0.032,
+  0
+ ],
+ "views": {
+  "Hearth": [
+   [
+    -0.9470000000000001,
+    -0.723,
+    1.454
+   ],
+   [
+    -2.826,
+    -0.166,
+    1.276
+   ],
+   17
+  ],
+  "Work": [
+   [
+    2.52,
+    0,
+    1.55
+   ],
+   [
+    -2.398,
+    0.175,
+    1.449
+   ],
+   19
+  ],
+  "Entry": [
+   [
+    -2.109,
+    -0.676,
+    1.66
+   ],
+   [
+    2.412,
+    -0.475,
+    1.446
+   ],
+   20
+  ],
+  "Craft": [
+   [
+    0.8029999999999999,
+    -0.44,
+    1.492
+   ],
+   [
+    -1.5550000000000002,
+    -1.327,
+    1.231
+   ],
+   22
+  ]
+ },
+ "reserves": [
+  {
+   "role": "seat",
+   "position": [
+    -1.5550000000000002,
+    -0.606,
+    0.021,
+    3.141592653589793
+   ],
+   "extent": [
+    0.773,
+    0.731,
+    1.841
+   ]
+  },
+  {
+   "role": "fish container",
+   "position": [
+    -1.8590000000000002,
+    0.782,
+    0.019,
+    0
+   ],
+   "extent": [
+    0.562,
+    0.722,
+    0.972
+   ]
+  }
+ ],
+ "checks": {
+  "work": [
+   -0.529,
+   -0.606,
+   0.019
+  ],
+  "storage": [
+   -0.9840000000000002,
+   0.782,
+   0.019
+  ]
+ },
+ "routes": {},
+ "parts": [],
+ "slot": "Tenement 39/entry.1",
+ "exteriorOrdinal": 1784,
+ "exteriorPose": [
+  -52.128171132664576,
+  -22.843111477827623,
+  2.959,
+  3.595378259108319
+ ],
+ "galleries": [],
+ "name": "Tenement 39",
+ "operator": "homestead",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "seat",
+    "before": [
+     -1.5550000000000002,
+     -0.606,
+     0.021,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.01003,
+      "median": -0.009228,
+      "p90": -0.006533,
+      "medianGap": 0.009228
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.021,
+      "median": -0.021,
+      "p90": -0.021
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "fish container",
+    "before": [
+     -1.8590000000000002,
+     0.782,
+     0.019,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.019,
+      "median": -0.008748,
+      "p90": -0.0083,
+      "medianGap": 0.008748
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.019,
+      "median": -0.019,
+      "p90": -0.019
+     }
+    },
+    "status": "as drawn"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.75479,
+   "Hearth": 0.68839,
+   "Work": 0.5446,
+   "Entry": 0.36094,
+   "Craft": 0.96865
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -1.6,
+    -1.346,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -2.946,
+    5.411714205432154e-16,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  }
+ ],
+ "triangles": [
+  17569,
+  2782
+ ],
+ "boxes": 25,
+ "revision": "c10619d95704652454c8272cc40745643d7e48a56ea0b9a3db93af8da30bcb8e"
+}
