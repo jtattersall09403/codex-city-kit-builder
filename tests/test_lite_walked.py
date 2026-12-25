@@ -28,6 +28,26 @@ class TestWalked(unittest.TestCase):
         for deep in (.3,.6,2.):
             found=walked.check(doorway(False,True,deep),SEED);self.assertEqual(len(found),1);self.assertIn('a floor nobody can see: sill',found[0])
         self.assertEqual(walked.check(doorway(False,True)+[dict(name='bolster',drawn=level(10,3.3,10.6,4.7,-.05))],SEED),[])
+    def test_an_unseen_sill_is_found_however_the_house_is_turned(self):
+        for a in (0,.3,.785,1.2):
+            c,s=np.cos(a),np.sin(a);R=np.array([[c,s,0],[-s,c,0],[0,0,1]])
+            for sill in (False,True):
+                rows=[dict(p,drawn=p['drawn']@R,solid=p['solid']@R) for p in doorway(sill,True,.3)]
+                self.assertEqual([r[0] for r in walked.blind(rows,walked.report(rows,np.array(SEED)@R)[0])],[] if sill else ['sill'],a)
+    def test_a_sill_that_shows_the_ground_under_the_house_is_found(self):
+        self.assertIn('nobody can see: sill',walked.check(doorway(False,True)+[dict(name='earth',drawn=level(9,0,12,8,-.8))],SEED)[0])
+    def test_a_sill_up_a_step_is_found(self):
+        rows=doorway(False,True);rows[2]=dict(name='hall',drawn=level(10.6,0,18,8,.43),solid=box(10.6,0,-.3,18,8,.43))
+        self.assertEqual([r[0] for r in walked.blind(rows,walked.report(rows,SEED)[0])],['sill'])
+    def test_ground_that_is_only_looked_at(self):
+        foot=dict(name='footing',drawn=np.zeros((0,3,3)),solid=box(10,0,-1,16,8,-.02));land=dict(name='Land',drawn=np.zeros((0,3,3)),solid=np.zeros((0,3,3)),earth=level(9,-1,20,9,0))
+        self.assertIn('footing',walked.check([yard(),foot],SEED)[0]);self.assertEqual(walked.check([yard(),foot,land],SEED),[])
+    def test_an_export_nothing_of_which_can_be_walked_is_a_fault(self):
+        import contextlib,io,json,tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d)/'rooms/Hall').mkdir(parents=True);(Path(d)/'rooms/Hall/room.json').write_text(json.dumps(dict(arrival=[0,0,0,0],refs=[dict(mesh='Gone',position=[0,0,0],yaw=0)])))
+            with contextlib.redirect_stdout(io.StringIO()) as said:self.assertEqual(walked.main([d]),1)
+        self.assertIn('in Hall: not walked',said.getvalue())
     def test_a_doorway_drawn_and_not_solid_is_named_for_its_solid(self):
         found=walked.check(doorway(True,False,3.),SEED);self.assertEqual(len(found),1);self.assertIn('not solid: sill',found[0])
     def test_what_is_no_unseen_floor(self):
