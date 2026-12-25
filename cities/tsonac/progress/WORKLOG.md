@@ -102,3 +102,5 @@ Per cent is against the 90 level: reads right to a stranger, walkable, lit, furn
 | piece | roof shades and the masons' shelter, lapped boards in place of reed | 88 | own mark | board edges dead straight | this commit |
 | dress | two places for the owners’ banner on the Tree-Minders’ Hall, in the porch bays beside the door on Hist Square | 90 | own mark | the cloth itself is the project’s | this commit |
 | fault | rope lashings stood off the posts as boxes; the red strip under every frieze had no top | 100 | own mark | nothing: cured in the kit | this commit |
+| fault | solid where nothing is drawn: the Hist's steps, all ten rocks, the mooring raft; ledges and the Hist's kerb had no solid | 100 | measured | nothing found by `walked.py tsonac` under this head. Left: plinth ledges a hand wide and awning cloth carry no foot | this commit |
+| dress | loom, shield stand and herb trough moved clear of a stone ledge, the grindstone to the other wall | 100 | measured | nothing | this commit |

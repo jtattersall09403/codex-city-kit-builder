@@ -110,3 +110,36 @@ def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
         with f.at(*q, axes=np.stack([U, V, N], axis=1)): f.hit(0, 0, 0, w/math.sqrt(1-U[2]**2), d/math.sqrt(1-V[2]**2), thick)
         count += 1
     return count
+
+
+def follow(F, axes, tol=.1, limit=18, grain=.12, least=.005):
+    """Convex solids for a form that is not convex: the points inside it are halved, worst first, until no solid spans a hollow.
+
+    F: the form over a grid of `axes` (three rows of metres), under 0 inside it and about metres outside. A solid is wrong by the room in it that lies more
+    than `tol` outside the form, in cubic metres; one under `least` is left. Every corner is a point of the form, so no solid stands outside it but across a hollow."""
+    from scipy.spatial import ConvexHull, QhullError
+    grain = max(grain, float(np.prod([a[-1]-a[0] for a in axes])/40000)**(1/3)); k = [max(1, round(grain/(a[1]-a[0]))) for a in axes]; F = F[::k[0], ::k[1], ::k[2]]; axes = [a[::n] for a, n in zip(axes, k)]; step = np.array([a[1]-a[0] for a in axes])
+    P = np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3); f = F.reshape(-1); air = P[f > tol]; room = float(step.prod())
+    a = np.arange(8)*math.pi/4; D = np.array([(0, 0, 1), (0, 0, -1), *[(math.cos(t+o)*math.cos(e), math.sin(t+o)*math.cos(e), math.sin(e)) for e, o in ((-.8, 0), (-.25, .39), (.25, 0), (.7, .39), (1.15, 0)) for t in a]])          # more of them above, where a foot stands
+
+    def solid(Q):
+        """(what it spans in m3, its corners, its points) or None for a sliver."""
+        if len(Q) < 12: return None
+        V = np.unique(Q[(Q @ D.T).argmax(0)], axis=0)
+        try: H = ConvexHull(V)
+        except QhullError: return None
+        lo, hi = V.min(0), V.max(0); A = air[((air > lo) & (air < hi)).all(1)]
+        return (float((A @ H.equations[:, :3].T+H.equations[:, 3] < 0).all(1).sum())*room if len(A) else 0., V[H.vertices], Q)
+    out = [q for q in [solid(P[f < 0])] if q]
+    while out and len(out) < limit:
+        out.sort(key=lambda q: -q[0]); w, _, Q = out[0]; best = None
+        if w < least: break
+        for i in range(3):
+            for part in np.arange(1, 12)/12:
+                c = Q[:, i].min()+part*np.ptp(Q[:, i]); two = [solid(Q[Q[:, i] <= c+step[i]*.51]), solid(Q[Q[:, i] >= c-step[i]*.51])]          # both halves hold the row at the cut, so nothing falls between them
+                if None in two: continue
+                s = two[0][0]+two[1][0]
+                if best is None or s < best[0]: best = (s, two)
+        if best is None: out[0] = (0., *out[0][1:]); continue
+        out[0:1] = best[1]
+    return [q[1] for q in out]

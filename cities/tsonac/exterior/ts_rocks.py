@@ -8,6 +8,7 @@ import hashlib, pickle
 from pathlib import Path
 import numpy as np
 import lean, rock
+from lite import collide
 from lean import Mesh
 from rock import carve
 
@@ -35,7 +36,7 @@ _kept = {}
 def shapes():
     """The ten, shaded by their own hollows; kept in work/ts until this file or the sculptor changes."""
     if not _kept:
-        key = hashlib.sha1(b''.join(Path(p).read_bytes() for p in (__file__, rock.__file__, lean.__file__))).hexdigest()[:12]
+        key = hashlib.sha1(b''.join(Path(p).read_bytes() for p in (__file__, rock.__file__, lean.__file__, collide.__file__))).hexdigest()[:12]
         f = HERE.parents[2] / f'work/ts/rocks-{key}.pkl'
         if f.exists():
             _kept.update(pickle.loads(f.read_bytes()))

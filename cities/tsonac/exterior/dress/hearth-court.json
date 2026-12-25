@@ -1,7 +1,7 @@
 {"spots": [
   {"id": "hearth-cart-spot", "at": [16.4, 22.4], "looks": "w", "size": [1.5, 2.4]},
   {"id": "hearth-timber-spot", "at": [20.6, 22.2], "looks": "n", "size": [2.95, 1.15]},
-  {"id": "blade-chest-spot", "at": [6.4, 21.5], "looks": "n", "size": [1.2, 0.7]}
+  {"id": "blade-chest-spot", "at": [6.4, 21.85], "looks": "n", "size": [1.2, 0.7]}
  ],
  "things": [
   {"id": "blade-goods", "role": "goods", "put": {"on": "counter-blades"}, "goods": "for sale", "owner": "the smith", "amount": "full", "items": ["King of the Murkmire.esp:57AA3C", "King of the Murkmire.esp:57AA3D", "King of the Murkmire.esp:098EC0", "King of the Murkmire.esp:098EC1", "King of the Murkmire.esp:098EC3", "Skyrim.esm:05ACE4", "Here There Be Monsters - Curse of Cipactli.esp:81A1F3"], "why": "knives, nails and bar iron"},

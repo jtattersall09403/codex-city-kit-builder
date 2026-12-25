@@ -1234,14 +1234,16 @@ def hist_ring(city):
             m.poly('trim', [(*(p * lip), zt - .13), (*(q * lip), zt - .13), (*(q * lip), zt - .02), (*(p * lip), zt - .02)], [(i * u, c1), ((i + 1) * u, c1), ((i + 1) * u, c1 - .03), (i * u, c1 - .03)], N4, col)
             T4 = np.array([(*(p * lip), zt - .02), (*(q * lip), zt - .02), (*(q * nxt), zt), (*(p * nxt), zt)])
             m.poly('roof', T4, T4[:, :2] / 4 + .37 * j, (0, 0, 1), col)         # rubbed slabs, as on the roofs
-        for i in range(8):
-            t = 2 * pi * (i + .5) / 8
-            m.hit(((r + nxt) / 2 * cos(t), (r + nxt) / 2 * sin(t), z + step / 2), (r - nxt + .15, 2 * r * sin(pi / 8), step), yaw=t)
+        h = pi / 20; o = r * cos(h); w = o - nxt + (.12 if j < 2 else .5)          # a block for every two of the drawn sides, its corners on the drawn edge: eight long ones stood .7 m out over the paving
+        for i in range(20):
+            t = 2 * h * (i + .5)
+            m.hit(((o - w / 2) * cos(t), (o - w / 2) * sin(t), z + step / 2), (w, 2 * r * sin(h), step), yaw=t)
     r = rr[-1]
     top = S + 3 * step
     for i in range(n // 2):
         t = 2 * pi * (i + .5) / (n // 2)
         m.block('trim', np.array(((r - .2) * cos(t), (r - .2) * sin(t), top - .1)), axes(t + pi / 2), (2 * r * sin(pi / (n // 2)) - .03, .42, .46), STONE2, .04, .02, 'd')
+        m.hit(((r - .2) * cos(t), (r - .2) * sin(t), top + .13), (.42, 2 * r * sin(pi / (n // 2)), .46), yaw=t)          # the kerb carries a foot too
     d = Point(0, 0).buffer(r - .35, quad_segs=4)
     m.floor('soil', d, top + .1, 3.)
     for g in T.BUILD and constrained_delaunay_triangles(d).geoms:
@@ -1431,6 +1433,7 @@ def quay(city):
         y = -9.9 + (i - (n - 1) / 2) * w
         a, b_ = X + 2.4 + d.uniform(-.25, .25), X + 12.0 + d.uniform(-.45, .45)
         K.pole(raft, (a, y, .16), (b_, y + d.uniform(-.03, .03), .16), .25 + d.uniform(-.02, .03), 7, cap=True, rgb=np.array((1, .95, .86)) * d.uniform(.60, .86))
+        raft.hit(((a + b_) / 2, y, .2), (b_ - a, w, .44))          # no two logs end alike: each carries its own length
     for x in (3.6, 7.2, 10.8):
         c = np.array((X + x, -9.9, .52))
         K.pole(raft, c - (0, n * w / 2 + .15, 0), c + (0, n * w / 2 + .15, 0), .12, 7, cap=True, rgb=(.8, .74, .66))
@@ -1443,7 +1446,6 @@ def quay(city):
         craft.rope(g, craft.sag((X + 3.6, -8.0, .62), (X + .55, -7.75, T.Q + .42), .35, 7), .036, *ROPE, sides=5, tail=False)
         turns(g, np.array((X + 3.6, -7.98, .52)), (0, 1, 0), .27, .27, 4, .036)
     raft.take(g)
-    raft.hit((X + 7.2, -9.9, .2), (9.7, n * w, .44))
     crane(city, np.array((25.2 * U, 4.6 * U - .4, T.Q)))
 
 

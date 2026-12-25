@@ -242,6 +242,8 @@ def crown(m, E, R, x0=0., x1=None, frieze='frieze', y=0., ext0=0., ext1=0.):
         band(m, E, x0 - ext0 * .11, x1 + ext1 * .11, low - h - FILLET, FILLET, 'red', .11, y, ends=False, top=True)
     # butt joint: this side runs past the first corner and stops against the next side at the second
     course(m, E, x0 - ext0 * .34, x1 - ext1 * .38, low, CORNICE, .34, .72, CAP, y=y, lens=(1.0, 2.0), hide=('b' if m.lod else 'bd') + ('r' if ext1 else ''))
+    if x1 - ext1 * .38 - x0 + ext0 * .34 > .1:
+        m.hit(E.at((x0 - ext0 * .34 + x1 - ext1 * .38) / 2, y + .02, low + CORNICE / 2), (x1 - ext1 * .38 - x0 + ext0 * .34, .72, CORNICE), axes=E.A)          # a ledge a foot can stand on carries it
 
 
 def parapet(m, E, z, x0=0., x1=None, h=.42, posts=True, t=.46, y=.02, hit=True):

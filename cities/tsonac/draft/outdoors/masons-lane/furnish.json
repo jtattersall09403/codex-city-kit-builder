@@ -1,5 +1,5 @@
 {
- "from": "142d81736e51fcb375e99a90668f115a",
+ "from": "e2143593c45947e39e29c4f906e35789",
  "space": "masons-lane",
  "faults": 0,
  "in_refs": [
@@ -95,18 +95,17 @@
    "piece": "grindstone",
    "role": "station",
    "put": {
-    "at": "lane-slabs",
-    "side": "left",
-    "slide": 0,
-    "gap": 0.08
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.45
    },
    "owner": "mason family A",
    "why": "both families use it and argue over it",
    "pose": [
-    -1.303,
-    2.632,
+    0.845,
+    -1.526,
     -0.0,
-    1.5708
+    4.7124
    ],
    "form": "Skyrim.esm:06E9C2"
   },
@@ -159,5 +158,5 @@
   }
  ],
  "awaiting": [],
- "table": "8464aa6e967f"
+ "table": "7f5db1dcb1d9"
 }

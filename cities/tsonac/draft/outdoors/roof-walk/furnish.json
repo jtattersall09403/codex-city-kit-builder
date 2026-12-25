@@ -1,5 +1,5 @@
 {
- "from": "142d81736e51fcb30f8acee389f68bfd",
+ "from": "e2143593c45947e3c238381ab48bcba6",
  "space": "roof-walk",
  "faults": 0,
  "in_refs": [
@@ -175,13 +175,14 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.14
+    "along": 0.14,
+    "off": 0.08
    },
    "owner": "the cook row",
    "why": "kept by the cook row",
    "pose": [
     17.061,
-    -4.603,
+    -4.523,
     0.0,
     3.1416
    ],
@@ -323,7 +324,7 @@
    "why": "whoever has an hour sits to it",
    "pose": [
     14.984,
-    -4.603,
+    -4.523,
     0.0,
     3.1416
    ],
@@ -378,5 +379,5 @@
   }
  ],
  "awaiting": [],
- "table": "8464aa6e967f"
+ "table": "7f5db1dcb1d9"
 }

@@ -14,7 +14,7 @@
   {"id": "row-seat-1", "piece": "stone seat, red", "role": "seat", "put": {"at": "row-table", "side": "left", "gap": 0.05}, "why": "a place at supper"},
   {"id": "row-seat-2", "piece": "stone seat", "role": "seat", "put": {"at": "row-table", "side": "right", "gap": 0.05}, "why": "a place at supper"},
   {"id": "row-goods", "role": "goods", "put": {"on": "row-table"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:0B9BCC"], "why": "bowls"},
-  {"id": "row-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.14}, "owner": "the cook row", "why": "kept by the cook row"},
+  {"id": "row-herbs", "piece": "herb trough", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.14, "off": 0.08}, "owner": "the cook row", "why": "kept by the cook row"},
   {"id": "row-dry", "piece": "drying rack", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.47}, "owner": "the quarry porters", "why": "the porters' washing"},
   {"id": "tan-frame", "piece": "hide frame", "role": "station", "put": {"against": "e", "in": "zone:B", "along": 0.5, "off": 0.2}, "user": "the hunters", "serves": ["tanning"], "why": "hides are scraped and stretched here"},
   {"id": "tan-barrel", "piece": "store barrel", "role": "container", "put": {"fills": "tan-barrel-spot"}, "owner": "the hunters", "contents": "stock", "lock": 0, "serves": ["tanning"], "why": "oak bark in water"},
