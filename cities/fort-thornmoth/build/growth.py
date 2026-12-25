@@ -54,7 +54,7 @@ def rows(p):
         for s in np.arange(2, 38, 1.5):
             if r.random() < .45: put(str(r.choice(['fern', 'fern', 'shrub'])), *(a+u*(s+r.uniform(-.5, .5))+n*r.uniform(1.75, 2.3)), r.uniform(.5, .8), .4)
     # inside: what comes up where the setts have parted against a wall, and what the keepers have put in jars
-    for x, y, k, t in ((-262.8, -24.6, 'fern', .6), (-262.7, -39.9, 'fern', .55), (-246.6, -24.1, 'fern', .5), (-227.3, -30.1, 'fern', .6), (-229.7, -47.2, 'leafy', .7), (-262.9, -46.0, 'fern', .5), (-243.5, -46.0, 'fern', .5)): out.append(dict(kind=k, at=(x, y, Z), tall=t, wide=round(KINDS[k]['spread']*t*.7, 2), fixture='joint', why='the setts have parted here against the wall and nobody pulls it'))
+    for x, y, k, t in ((-262.8, -24.6, 'fern', .6), (-262.7, -39.9, 'fern', .55), (-246.6, -24.1, 'fern', .5), (-227.3, -30.1, 'fern', .6), (-229.7, -47.2, 'fern', .5), (-262.9, -46.0, 'fern', .5), (-243.5, -46.0, 'fern', .5)): out.append(dict(kind=k, at=(x, y, Z), tall=t, wide=round(KINDS[k]['spread']*t*.7, 2), fixture='joint', why='the setts have parted here against the wall and nobody pulls it'))
     for i, (n, at, yaw, sc, own) in enumerate([v for v in p.refs if v[0] == 'PlantPot']): out.append(dict(kind=('fern', 'leafy', 'palm', 'flowering')[i % 4], at=(at[0], at[1], at[2]+SOIL), tall=(.7, .75, 1.1, .8)[i % 4], wide=1., fixture='ARGFtmPlantPot'))
     for i, v in enumerate(out): v['id'] = f'ftm-plant-{i:03d}'
     return out

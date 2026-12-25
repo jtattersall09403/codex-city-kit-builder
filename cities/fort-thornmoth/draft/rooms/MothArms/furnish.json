@@ -1,43 +1,667 @@
-{"room": "MothArms", "kind": "shop", "whose": "the quartermaster", "about": "Dulvas Raviel sells what the Legion left. Racks in order, crates still tied with Legion rope, and more gone from the store than the issue book says.", "narrow": ["sleep", "work 2"], "table": "8464aa6e967f",
- "things": [
-  {"id": "counter", "piece": "issue counter", "role": "table", "put": {"fills": "spot-counter"}, "why": "arms are looked over and paid for across it; nobody but the quartermaster goes round", "must": true, "user": "the quartermaster", "serves": ["fort-services"], "pose": [-3.861, -0.02, 0.0, 3.1416], "form": "thornmoth:RoomIssueCounter"},
-  {"id": "g-counter", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "the quartermaster", "amount": "some", "why": "a sword and a dagger laid out for a buyer, the issue ledger open beside the candle"},
-  {"id": "swords-a", "piece": "issue sword rack", "role": "store", "put": {"fills": "spot-swords-a"}, "why": "Legion short swords behind a locked bar; an empty notch is one sold", "pose": [-1.92, -2.685, -0.002, 3.1416], "form": "thornmoth:RoomIssueSwordRack"},
-  {"id": "swords-b", "piece": "issue sword rack", "role": "store", "put": {"fills": "spot-swords-b"}, "why": "the second rack, not so well kept", "pose": [-3.78, -2.685, 0.0, 3.1416], "form": "thornmoth:RoomIssueSwordRack"},
-  {"id": "coat", "piece": "fort armour cross", "role": "store", "put": {"fills": "spot-coat"}, "why": "the best coat left, set where the lamp falls on it", "pose": [-4.88, -2.62, -0.002, 3.1416], "form": "thornmoth:RoomFortArmourCross"},
-  {"id": "shelf-a", "piece": "fort shelves", "role": "store", "put": {"fills": "spot-shelf-a"}, "why": "helmets, straps and arrow heads by number", "pose": [-5.416, -1.293, -0.003, 1.5708], "form": "thornmoth:RoomFortShelves"},
-  {"id": "g-shelf-a", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the quartermaster", "amount": "full", "why": "gloves, a belt, a hinge and nails sorted into jars"},
-  {"id": "shields-a", "piece": "shield board", "role": "dressing", "put": {"hung": "w", "in": "zone:0.0", "along": 0.8, "height": 1.45}, "why": "three marsh shields taken in trade, chained", "pose": [-5.549, 1.241, 1.071, 1.5708], "form": "thornmoth:RoomShieldBoard"},
-  {"id": "crate-a", "piece": "fort rope crate", "role": "store", "put": {"fills": "spot-crate-a"}, "why": "Legion rope, still in the coils it was sent in", "pose": [-4.835, 2.249, -0.001, 1.5708], "form": "thornmoth:RoomFortRopeCrate"},
-  {"id": "barrel-a", "piece": "store barrel", "role": "store", "put": {"fills": "spot-barrel-a"}, "why": "oil for the blades", "pose": [-1.3, -0.55, -0.004, 6.2832], "form": "ware:OakBarrelStore"},
-  {"id": "bench-a", "piece": "fort stool", "role": "seat", "put": {"fills": "spot-bench-a"}, "why": "for whoever waits to be served", "user": "a buyer", "pose": [-1.35, 0.35, -0.005, 3.1416], "form": "thornmoth:RoomFortStool"},
-  {"id": "mat-a", "piece": "fort rush mat", "role": "dressing", "put": {"fills": "spot-mat-a"}, "why": "buyers stand on it; the flags are cold", "pose": [-3.1, 1.15, -0.005, 3.1416], "form": "thornmoth:RoomFortRushMat"},
-  {"id": "bench-w", "piece": "fort workbench", "role": "table", "put": {"fills": "spot-bench-w"}, "why": "straps cut and hilts bound, under the window", "user": "the quartermaster", "pose": [1.523, 2.552, -0.002, 6.2832], "form": "thornmoth:RoomFortWorkbench"},
-  {"id": "g-bench-w", "role": "goods", "put": {"on": "bench-w"}, "goods": "tools", "owner": "the quartermaster", "amount": "some", "why": "a hammer, a knife and thongs of hide"},
-  {"id": "shelf-b", "piece": "fort shelves", "role": "store", "put": {"fills": "spot-shelf-b"}, "why": "stores counted in the Legion's day and never since", "pose": [1.443, -2.716, -0.002, 3.1416], "form": "thornmoth:RoomFortShelves"},
-  {"id": "g-shelf-b", "role": "goods", "put": {"on": "shelf-b"}, "goods": "stores", "owner": "the quartermaster", "amount": "full", "why": "boots, rope, a lamp and jars of salve"},
-  {"id": "spears-b", "piece": "issue spear rack", "role": "store", "put": {"fills": "spot-spears-b"}, "why": "spears that have been mended", "pose": [3.0, -2.681, -0.008, 3.1416], "form": "thornmoth:RoomIssueSpearRack"},
-  {"id": "swords-c", "piece": "issue spear rack", "role": "store", "put": {"fills": "spot-swords-c"}, "why": "the long ones are for boar", "pose": [4.34, -2.681, -0.001, 3.1416], "form": "thornmoth:RoomIssueSpearRack"},
-  {"id": "crate-c", "piece": "crate", "role": "store", "put": {"fills": "spot-crate-c"}, "why": "arrow shafts", "pose": [2.55, -1.14, 0.0, 4.7124], "form": "ware:OpenCrate"},
-  {"id": "crate-d", "piece": "crate", "role": "store", "put": {"fills": "spot-crate-d"}, "why": "arrow shafts, a second crate the book does not show", "pose": [2.52, -0.45, 0.0, 4.7124], "form": "ware:OpenCrate"},
-  {"id": "rope-b", "piece": "fort rope crate", "role": "store", "put": {"fills": "spot-rope-b"}, "why": "more of the rope", "pose": [3.351, -0.745, 0.0, 3.1416], "form": "thornmoth:RoomFortRopeCrate"},
-  {"id": "keg-s", "piece": "store barrel", "role": "store", "put": {"fills": "spot-keg-s"}, "why": "lamp oil, under the stair", "pose": [5.14, -0.95, -0.003, 4.7124], "form": "ware:OakBarrelStore"},
-  {"id": "sack-s", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-s"}, "why": "rags for the blades", "pose": [5.1, -1.55, 0.0, 4.7124], "form": "ware:TiedSack"},
-  {"id": "sack-t", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-t"}, "why": "more rags", "pose": [5.2, -2.1, -0.003, 4.7124], "form": "ware:TiedSack"},
-  {"id": "basket-s", "piece": "wide basket", "role": "store", "put": {"fills": "spot-basket-s"}, "why": "broken buckles", "pose": [5.33, -2.6, -0.002, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "rail-a", "piece": "fort short rail", "role": "dressing", "put": {"hung": "w", "in": "zone:1.0", "along": 0.5, "height": 1.35}, "why": "halters and belts, on hooks made good with bone", "pose": [0.618, -0.006, 1.04, 1.5708], "form": "thornmoth:RoomFortShortRail"},
-  {"id": "shields-b", "piece": "shield board", "role": "dressing", "put": {"hung": "e", "in": "zone:1.0", "along": 0.16, "height": 1.55}, "why": "three more, their faces scraped of whatever they bore", "pose": [5.549, 1.407, 1.171, 4.7124], "form": "thornmoth:RoomShieldBoard"},
-  {"id": "wheel", "piece": "grindstone", "role": "station", "put": {"fills": "spot-wheel"}, "why": "a grindstone by the light: whoever buys a blade may put an edge on it", "must": true, "serves": ["fort-services"], "user": "the quartermaster", "pose": [1.75, 1.55, 3.288, 1.5708], "form": "Skyrim.esm:06E9C2"},
-  {"id": "bed", "piece": "fort bunk rust", "role": "bed", "put": {"fills": "spot-bed"}, "why": "a Legion bunk, made as if it were inspected", "must": true, "user": "the quartermaster", "serves": ["fort-services"], "pose": [1.1, -1.629, 3.294, 6.2832], "form": "thornmoth:RoomFortBunkRust"},
-  {"id": "chest", "piece": "fort chest", "role": "container", "put": {"fills": "spot-chest"}, "why": "coin and clothes; the lock is new, and the quartermaster has the one key", "must": true, "owner": "the quartermaster", "contents": "household", "lock": 3, "pose": [2.95, -2.545, 3.288, 3.1416], "form": "thornmoth:RoomFortChest"},
-  {"id": "desk", "piece": "fort desk", "role": "table", "put": {"fills": "spot-desk"}, "why": "the issue book, ten years back: the numbers do not agree with the racks", "user": "the quartermaster", "pose": [3.547, 2.5, 3.294, 6.2832], "form": "thornmoth:RoomFortDesk"},
-  {"id": "g-desk", "role": "goods", "put": {"on": "desk"}, "goods": "papers", "owner": "the quartermaster", "amount": "some", "why": "the issue book, an invoice with a name scratched out, a quill"},
-  {"id": "seat", "piece": "fort stool", "role": "seat", "put": {"at": "desk", "side": "front"}, "why": "for the one who keeps the book", "user": "the quartermaster", "pose": [3.55, 1.952, 3.294, 3.1416], "form": "thornmoth:RoomFortStool"},
-  {"id": "mat-b", "piece": "fort rush mat", "role": "dressing", "put": {"fills": "spot-mat-b"}, "why": "beside the bed", "pose": [2.05, -1.35, 3.286, 4.7124], "form": "thornmoth:RoomFortRushMat"},
-  {"id": "ash", "piece": "tall jar", "role": "store", "put": {"fills": "spot-ash"}, "why": "ash from the east, kept shut", "pose": [4.2, -2.5, 3.288, 3.1416], "form": "ware:OilJar"},
-  {"id": "cloth", "piece": "fort hanging", "role": "dressing", "put": {"hung": "e", "in": "zone:1.1", "along": 0.5, "height": 1.45}, "why": "a length of green over the draught", "pose": [5.581, -0.051, 3.885, 4.7124], "form": "thornmoth:RoomFortHanging"},
-  {"id": "rail-b", "piece": "fort hook rail", "role": "dressing", "put": {"hung": "w", "in": "zone:1.1", "along": 0.3, "height": 1.25}, "why": "a cloak from drier country", "pose": [0.577, -0.901, 4.01, 1.5708], "form": "thornmoth:RoomFortHookRail"},
-  {"id": "ledge", "piece": "fort wall shelf", "role": "dressing", "put": {"hung": "w", "in": "zone:1.1", "along": 0.72, "height": 1.45}, "why": "what he brought with him", "pose": [0.65, 1.005, 4.599, 1.5708], "form": "thornmoth:RoomFortWallShelf"},
-  {"id": "g-ledge", "role": "goods", "put": {"on": "ledge"}, "goods": "household", "owner": "the quartermaster", "amount": "few", "why": "a cup, an urn no bigger than a fist, a book of the east"}
+{
+ "room": "MothArms",
+ "kind": "shop",
+ "whose": "the quartermaster",
+ "about": "Dulvas Raviel sells what the Legion left. Racks in order, crates still tied with Legion rope, and more gone from the store than the issue book says.",
+ "narrow": [
+  "sleep",
+  "work 2"
  ],
- "left_free": [{"id": "free-a", "at": "sell", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "zone:0.0", "wall": "e", "why": "the ways through to the store"}]}
+ "table": "8464aa6e967f",
+ "things": [
+  {
+   "id": "counter",
+   "piece": "issue counter",
+   "role": "table",
+   "put": {
+    "fills": "spot-counter"
+   },
+   "why": "arms are looked over and paid for across it; nobody but the quartermaster goes round",
+   "must": true,
+   "user": "the quartermaster",
+   "serves": [
+    "fort-services"
+   ],
+   "pose": [
+    -3.861,
+    -0.02,
+    0.0,
+    3.1416
+   ],
+   "form": "thornmoth:RoomIssueCounter"
+  },
+  {
+   "id": "g-counter",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "the quartermaster",
+   "amount": "some",
+   "why": "a sword and a dagger laid out for a buyer, the issue ledger open beside the candle"
+  },
+  {
+   "id": "swords-a",
+   "piece": "issue sword rack",
+   "role": "store",
+   "put": {
+    "fills": "spot-swords-a"
+   },
+   "why": "Legion short swords behind a locked bar; an empty notch is one sold",
+   "pose": [
+    -1.92,
+    -2.685,
+    -0.002,
+    3.1416
+   ],
+   "form": "thornmoth:RoomIssueSwordRack"
+  },
+  {
+   "id": "swords-b",
+   "piece": "issue sword rack",
+   "role": "store",
+   "put": {
+    "fills": "spot-swords-b"
+   },
+   "why": "the second rack, not so well kept",
+   "pose": [
+    -3.78,
+    -2.685,
+    0.0,
+    3.1416
+   ],
+   "form": "thornmoth:RoomIssueSwordRack"
+  },
+  {
+   "id": "coat",
+   "piece": "fort armour cross",
+   "role": "store",
+   "put": {
+    "fills": "spot-coat"
+   },
+   "why": "the best coat left, set where the lamp falls on it",
+   "pose": [
+    -4.88,
+    -2.62,
+    -0.002,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortArmourCross"
+  },
+  {
+   "id": "shelf-a",
+   "piece": "fort shelves",
+   "role": "store",
+   "put": {
+    "fills": "spot-shelf-a"
+   },
+   "why": "helmets, straps and arrow heads by number",
+   "pose": [
+    -5.416,
+    -1.293,
+    -0.003,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortShelves"
+  },
+  {
+   "id": "g-shelf-a",
+   "role": "goods",
+   "put": {
+    "on": "shelf-a"
+   },
+   "goods": "for sale",
+   "owner": "the quartermaster",
+   "amount": "full",
+   "why": "gloves, a belt, a hinge and nails sorted into jars"
+  },
+  {
+   "id": "shields-a",
+   "piece": "shield board",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:0.0",
+    "along": 0.8,
+    "height": 1.45
+   },
+   "why": "three marsh shields taken in trade, chained",
+   "pose": [
+    -5.549,
+    1.241,
+    1.071,
+    1.5708
+   ],
+   "form": "thornmoth:RoomShieldBoard"
+  },
+  {
+   "id": "crate-a",
+   "piece": "fort rope crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate-a"
+   },
+   "why": "Legion rope, still in the coils it was sent in",
+   "pose": [
+    -4.835,
+    2.249,
+    -0.001,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortRopeCrate"
+  },
+  {
+   "id": "barrel-a",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "spot-barrel-a"
+   },
+   "why": "oil for the blades",
+   "pose": [
+    -1.3,
+    -0.55,
+    -0.004,
+    6.2832
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "bench-a",
+   "piece": "fort stool",
+   "role": "seat",
+   "put": {
+    "fills": "spot-bench-a"
+   },
+   "why": "for whoever waits to be served",
+   "user": "a buyer",
+   "pose": [
+    -1.35,
+    0.35,
+    -0.005,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortStool"
+  },
+  {
+   "id": "mat-a",
+   "piece": "fort rush mat",
+   "role": "dressing",
+   "put": {
+    "fills": "spot-mat-a"
+   },
+   "why": "buyers stand on it; the flags are cold",
+   "pose": [
+    -3.1,
+    1.15,
+    -0.005,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortRushMat"
+  },
+  {
+   "id": "bench-w",
+   "piece": "fort workbench",
+   "role": "table",
+   "put": {
+    "fills": "spot-bench-w"
+   },
+   "why": "straps cut and hilts bound, under the window",
+   "user": "the quartermaster",
+   "pose": [
+    1.523,
+    2.552,
+    -0.002,
+    6.2832
+   ],
+   "form": "thornmoth:RoomFortWorkbench"
+  },
+  {
+   "id": "g-bench-w",
+   "role": "goods",
+   "put": {
+    "on": "bench-w"
+   },
+   "goods": "tools",
+   "owner": "the quartermaster",
+   "amount": "some",
+   "why": "a hammer, a knife and thongs of hide"
+  },
+  {
+   "id": "shelf-b",
+   "piece": "fort shelves",
+   "role": "store",
+   "put": {
+    "fills": "spot-shelf-b"
+   },
+   "why": "stores counted in the Legion's day and never since",
+   "pose": [
+    1.443,
+    -2.716,
+    -0.002,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortShelves"
+  },
+  {
+   "id": "g-shelf-b",
+   "role": "goods",
+   "put": {
+    "on": "shelf-b"
+   },
+   "goods": "stores",
+   "owner": "the quartermaster",
+   "amount": "full",
+   "why": "boots, rope, a lamp and jars of salve"
+  },
+  {
+   "id": "spears-b",
+   "piece": "issue spear rack",
+   "role": "store",
+   "put": {
+    "fills": "spot-spears-b"
+   },
+   "why": "spears that have been mended",
+   "pose": [
+    3.0,
+    -2.681,
+    -0.008,
+    3.1416
+   ],
+   "form": "thornmoth:RoomIssueSpearRack"
+  },
+  {
+   "id": "swords-c",
+   "piece": "issue spear rack",
+   "role": "store",
+   "put": {
+    "fills": "spot-swords-c"
+   },
+   "why": "the long ones are for boar",
+   "pose": [
+    4.34,
+    -2.681,
+    -0.001,
+    3.1416
+   ],
+   "form": "thornmoth:RoomIssueSpearRack"
+  },
+  {
+   "id": "crate-c",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate-c"
+   },
+   "why": "arrow shafts",
+   "pose": [
+    2.55,
+    -1.14,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "crate-d",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate-d"
+   },
+   "why": "arrow shafts, a second crate the book does not show",
+   "pose": [
+    2.52,
+    -0.45,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "rope-b",
+   "piece": "fort rope crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-rope-b"
+   },
+   "why": "more of the rope",
+   "pose": [
+    3.351,
+    -0.745,
+    0.0,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortRopeCrate"
+  },
+  {
+   "id": "keg-s",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "spot-keg-s"
+   },
+   "why": "lamp oil, under the stair",
+   "pose": [
+    5.14,
+    -0.95,
+    -0.003,
+    4.7124
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "sack-s",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack-s"
+   },
+   "why": "rags for the blades",
+   "pose": [
+    5.1,
+    -1.55,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "sack-t",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack-t"
+   },
+   "why": "more rags",
+   "pose": [
+    5.2,
+    -2.1,
+    -0.003,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "basket-s",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket-s"
+   },
+   "why": "broken buckles",
+   "pose": [
+    5.33,
+    -2.6,
+    -0.002,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "rail-a",
+   "piece": "fort short rail",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:1.0",
+    "along": 0.5,
+    "height": 1.35
+   },
+   "why": "halters and belts, on hooks made good with bone",
+   "pose": [
+    0.618,
+    -0.006,
+    1.04,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortShortRail"
+  },
+  {
+   "id": "shields-b",
+   "piece": "shield board",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:1.0",
+    "along": 0.16,
+    "height": 1.55
+   },
+   "why": "three more, their faces scraped of whatever they bore",
+   "pose": [
+    5.549,
+    1.407,
+    1.171,
+    4.7124
+   ],
+   "form": "thornmoth:RoomShieldBoard"
+  },
+  {
+   "id": "wheel",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "fills": "spot-wheel"
+   },
+   "why": "a grindstone by the light: whoever buys a blade may put an edge on it",
+   "must": true,
+   "serves": [
+    "fort-services"
+   ],
+   "user": "the quartermaster",
+   "pose": [
+    1.75,
+    1.55,
+    3.288,
+    1.5708
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "bed",
+   "piece": "fort bunk rust",
+   "role": "bed",
+   "put": {
+    "fills": "spot-bed"
+   },
+   "why": "a Legion bunk, made as if it were inspected",
+   "must": true,
+   "user": "the quartermaster",
+   "serves": [
+    "fort-services"
+   ],
+   "pose": [
+    1.1,
+    -1.629,
+    3.294,
+    6.2832
+   ],
+   "form": "thornmoth:RoomFortBunkRust"
+  },
+  {
+   "id": "chest",
+   "piece": "fort chest",
+   "role": "container",
+   "put": {
+    "fills": "spot-chest"
+   },
+   "why": "coin and clothes; the lock is new, and the quartermaster has the one key",
+   "must": true,
+   "owner": "the quartermaster",
+   "contents": "household",
+   "lock": 3,
+   "pose": [
+    2.95,
+    -2.545,
+    3.288,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortChest"
+  },
+  {
+   "id": "desk",
+   "piece": "fort desk",
+   "role": "table",
+   "put": {
+    "fills": "spot-desk"
+   },
+   "why": "the issue book, ten years back: the numbers do not agree with the racks",
+   "user": "the quartermaster",
+   "pose": [
+    3.547,
+    2.5,
+    3.294,
+    6.2832
+   ],
+   "form": "thornmoth:RoomFortDesk"
+  },
+  {
+   "id": "g-desk",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "papers",
+   "owner": "the quartermaster",
+   "amount": "some",
+   "why": "the issue book, an invoice with a name scratched out, a quill"
+  },
+  {
+   "id": "seat",
+   "piece": "fort stool",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front"
+   },
+   "why": "for the one who keeps the book",
+   "user": "the quartermaster",
+   "pose": [
+    3.55,
+    1.952,
+    3.294,
+    3.1416
+   ],
+   "form": "thornmoth:RoomFortStool"
+  },
+  {
+   "id": "mat-b",
+   "piece": "fort rush mat",
+   "role": "dressing",
+   "put": {
+    "fills": "spot-mat-b"
+   },
+   "why": "beside the bed",
+   "pose": [
+    2.05,
+    -1.35,
+    3.286,
+    4.7124
+   ],
+   "form": "thornmoth:RoomFortRushMat"
+  },
+  {
+   "id": "ash",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-ash"
+   },
+   "why": "ash from the east, kept shut",
+   "pose": [
+    4.2,
+    -2.5,
+    3.288,
+    3.1416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cloth",
+   "piece": "fort hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:1.1",
+    "along": 0.5,
+    "height": 1.45
+   },
+   "why": "a length of green over the draught",
+   "pose": [
+    5.581,
+    -0.051,
+    3.885,
+    4.7124
+   ],
+   "form": "thornmoth:RoomFortHanging"
+  },
+  {
+   "id": "rail-b",
+   "piece": "fort hook rail",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:1.1",
+    "along": 0.3,
+    "height": 1.25
+   },
+   "why": "a cloak from drier country",
+   "pose": [
+    0.577,
+    -0.901,
+    4.01,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortHookRail"
+  },
+  {
+   "id": "ledge",
+   "piece": "fort wall shelf",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:1.1",
+    "along": 0.72,
+    "height": 1.45
+   },
+   "why": "what he brought with him",
+   "pose": [
+    0.65,
+    1.005,
+    4.599,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortWallShelf"
+  },
+  {
+   "id": "g-ledge",
+   "role": "goods",
+   "put": {
+    "on": "ledge"
+   },
+   "goods": "household",
+   "owner": "the quartermaster",
+   "amount": "few",
+   "why": "a cup, an urn no bigger than a fist, a book of the east"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "free-a",
+   "at": "sell",
+   "why": "whoever buys or asks stands here"
+  },
+  {
+   "id": "free-b",
+   "at": "zone:0.0",
+   "wall": "e",
+   "why": "the ways through to the store"
+  },
+  {
+   "id": "caps",
+   "at": "built",
+   "why": "the flat tops here are the caps of the vault piers, no shelves"
+  }
+ ]
+}
