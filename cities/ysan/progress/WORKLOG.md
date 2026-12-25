@@ -64,3 +64,9 @@ The two rooms were measured against `docs/rooms-for-furnishing.md`. The divers' 
 - **First cold reading, 26 pictures:** 14 good, 12 basic, none broken. Cured: the back of the head was a flat wall, and now ends in a broken neck with its packing showing; the awning hangs in folds with a loose hem; the mat in the mouth is the library's `cover.mat`; the haulway has a bed of trodden stone; three pictures have a new viewpoint.
 - **Answered as meant:** the rooms' furniture, the shop's goods and the ground are the game's own and are left out of the pictures; the piles are a stone yard, not houses.
 - **Second reading of the nine changed pictures:** six good. The back of the head was cured once more and read once more; what is left is in `draft/handover.md`.
+
+## 25 December, what a walker meets
+
+- `main` now has a check of the walk. It found solids in the way at the giant's shins, feet and leaning arm: straight blocks, wider than the curved stone they stood for. They are now cut from the form itself (`giant.within`), so they cannot stand outside it, and each toe has its own.
+- The tent platforms' solid is as deep as their beams, no deeper. The check still lists one, because its rays pass between the boards.
+- No drawn stone changed.
