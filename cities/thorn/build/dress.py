@@ -143,7 +143,12 @@ def walls(g, k, C, r, lay, all_):
         if np.abs(np.polyval(f, Z.ravel())-d).max() > .05 or not -.02 < f[0] < .35: continue
         m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s), strands=lambda: W.strands(s), hides=lambda: W.hides(s))[kind]()
         for n_, rows in m.parts.items(): m.parts[n_] = [(Q+np.stack([0*Q[..., 0], f[0]*Q[..., 2], 0*Q[..., 0]], -1), U, C_, N_) for Q, U, C_, N_ in rows]
-        at = P[:2]+N*(1.3-np.polyval(f, base)); lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
+        at = P[:2]+N*(1.3-np.polyval(f, base))
+        if kind == 'ladder':          # it stands: both feet on one level, found under the feet and not under the walker
+            F = np.array([[*(at+N*.42+u*x), P[2]+.6] for x in (-.25, .25)]); z = F[:, 2]-g.far(F, (0, 0, -1), 5.)
+            if np.ptp(z) > .04 or abs(z[0]-P[2]) > .5: continue
+            P = np.array([*P[:2], z.min()])
+        lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
     return len(done)
 
 

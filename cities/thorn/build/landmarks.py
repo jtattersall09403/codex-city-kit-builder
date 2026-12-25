@@ -121,8 +121,9 @@ def dome(R, H, seg=20):
         a = i*math.tau/n; o = np.array([(-w/2, 0), (w/2, 0), (w/2, h*.5), (w*.3, h*.8), (0, h), (-w*.3, h*.8), (-w/2, h*.5)]); r = R*1.01+.03
         m.poly('openings', [(r*math.cos(a)-x*math.sin(a), r*math.sin(a)+x*math.cos(a), H*.14+y) for x, y in o], cell(OPEN['win_amber'], (o-[-w/2, 0])/[w, h]))
     c = [(R*1.02*math.cos(t), R*.86*math.sin(t)) for t in np.linspace(0, math.pi/2-.06, 7)]; m.lathe('gilt', (0, 0, H), c, seg, np.array([.72, .9, 1, 1, 1, 1, 1]))
-    for i in range(10):       # dark vents, as painted
-        a = i*math.tau/10+.3; t = .62; r, z = R*1.028*math.cos(t), H+R*.868*math.sin(t); e = np.array([-math.sin(a), math.cos(a), 0]); tz, tr = R*.86*math.cos(t), -R*1.02*math.sin(t); f = np.array([math.cos(a)*tr, math.sin(a)*tr, tz])/math.hypot(tz, tr); c0 = np.array([r*math.cos(a), r*math.sin(a), z]); m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3][::1], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+    lo, hi = np.array(c[2]), np.array(c[3])
+    for i in range(10):       # dark vents, each flat on the middle of one face of the dome: set on the true curve they stood off its flat faces
+        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); c0 = on((lo+hi)/2)-f*.07+np.cross(e, f)*.015; m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
     z = H+R*.86; m.lathe('gilt', (0, 0, z-.1), [(R*.12, 0), (R*.16, R*.1), (R*.05, R*.22), (R*.09, R*.32), (.02, R*.8)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
 
 

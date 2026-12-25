@@ -386,6 +386,20 @@ def hull(P):
     return np.array(sh.orient_polygons(Polygon(P).convex_hull).exterior.coords)[:-1]
 
 
+def blunt(Q, least=50., cut=.6):
+    """An outline with its sharp corners cut across: the eave of a corner of 30 degrees runs 2 m out past the wall, a spike. The cut stays inside the eave, so the wall below is still covered."""
+    out = []
+    for i, q in enumerate(Q):
+        a, b = Q[i-1]-q, Q[(i+1) % len(Q)]-q; A, B = np.hypot(*a), np.hypot(*b)
+        out += [q+a/A*cut, q+b/B*cut] if (a @ b)/(A*B) > math.cos(math.radians(least)) and min(A, B) > 3*cut else [q]
+    return np.array(out)
+
+
+def ends(Q):
+    """The two walls of an outline a ridge runs between: the shortest, and the one that best faces away from it."""
+    e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); i = min(range(len(Q)), key=lambda k: Ls[k]); return i, max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k])
+
+
 def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     """Roof of a lot."""
     kind = l['roof']; n = len(T); st = l['style']
@@ -406,7 +420,8 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     Q = hull(T); e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); gables = ()
     if kind in ('gable', 'barrel') and len(Q) >= 4:
         # Gable the two shortest opposed edges, so the ridge runs the long way.
-        i = min((k for k in range(len(Q))), key=lambda k: Ls[k]); j = max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gables = (i, j)
+        gables = ends(Q)
+        if kind == 'gable' and (e[gables[0]] @ e[gables[1]])/(Ls[gables[0]]*Ls[gables[1]]) > -.7: gables = (); Q = blunt(Q)          # no two walls face away from each other: a roof forced on it ends in half a gable, so it slopes to every side
     over = dict(gable=.65, hip=.55, thatch=.7, barrel=.25)[kind]; R = reach(inset(Q, -over), gables)
     if kind == 'gable':
         rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else 1.05, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))

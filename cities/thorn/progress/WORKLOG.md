@@ -46,7 +46,7 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
 | Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket | r48 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | @@COST | r48 |
+| cost, by docs/cost.md | 90 | heaviest view 640,000 triangles and 220 joined draws, 21 lights; heaviest 25 squares 776,000 and 1,216 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,216 for 78,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.5 ms saved for 0.07 ms spent, so the triangles stay | r48 |
 
 ## Made pieces
 
