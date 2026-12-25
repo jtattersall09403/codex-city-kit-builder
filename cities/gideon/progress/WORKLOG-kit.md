@@ -242,13 +242,13 @@ The owner saw a wall walk that ended at the side of a tower, and asked for a wal
 
 ## Floors that were solid and drawn nowhere
 
-Each finding was looked at in section, through what is drawn and what is solid.
+With the world's places set, and before any cure, the check told of three pieces only: `IvyPlotTipped`, `Wherry` and `LaneE3N2`. The rest of the list came from the mixed places below, or was under what the check tells of.
 
-- **`LaneE6S6`, `LaneE6S7` and the joined wall `Fixed23c46ee1a894a171`:** two causes. The last export was made without `PROJECT_SITE`, so its road floors ran to the plan's South Watch while the bridge and walls ran to the world's. `tools/change.sh` now asks for the world's places by itself, and says so plainly when it cannot. The joined wall is two lengths of road wall there, and has no fault of its own.
+- **`LaneE6S6`, `LaneE6S7` and the joined wall `Fixed23c46ee1a894a171`:** one cause. The last export was made without `PROJECT_SITE`, so its road floors ran to the plan's South Watch. The game's list holds those floors beside the bridge pier, `LaneE6S8` and some walls of the world's road, and other walls of the plan's: `LaneE6S6` there is within 0.01 m of the plan's shape and 8.6 m off the world's. `tools/change.sh` now asks for the world's places by itself, and says so plainly when it cannot. The joined wall is two lengths of road wall beside that road, and the check does not tell of it once the road is in its place.
 - **Streets, `LaneE1S1` among them:** the boxes under a street stood square to the map, so a road at an angle had a stair of corners outside its edge. `bed()` in `kits/core/lite/collide.py` now turns its boxes the way the floor's outline runs, and halves a box with a strip or a corner that has nothing drawn on it. This is shared code: every kit that lays its floors with `bed` or `carry` gets it at its next export.
 - **`Precinct480000G3`:** the wall was solid to its full height where its top stones have fallen. Its solid now steps down with the stones, at every height of that wall.
-- **Found besides:** the oval ivy beds had an oblong solid with corners outside the kerb, and the ferry's floor stood out at the bow. Both cured.
+- **Found besides:** the oval ivy beds had an oblong solid with corners outside the kerb, and the floors of the two ferry boats stood out at the bow. Both cured.
 - **The check** now counts moss as something to see, so a planted bed is not told of as an unseen floor.
-- **`lamps.json`** was made with the plan's South Watch too. Made again, still 35 of 102 lit.
+- **`lamps.json`** was chosen again with the world's places: the same 35 of 102 lamps are lit, so the file is unchanged.
 
 **Measured on the export with the world's places:** solid street tops with nothing drawn near them, wherever a person could stand, 34.8 m2 before and 7.7 after, all of it rims narrower than the check tells of. The walk check finds nothing, from the doors or from 1,165 points spread over every street and yard. Solids: 17,890 boxes before, 19,087 after.

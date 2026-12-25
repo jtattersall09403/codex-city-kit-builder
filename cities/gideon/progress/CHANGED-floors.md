@@ -10,7 +10,7 @@ It must print `places of the world`. If it prints `NOT FOR THE GAME`, do not tak
 
 ## The road to the South Watch
 
-The last export (`cc32ba0a`) was made without the world's own places. Its road floors run to where the plan drew the South Watch, and the bridge, the last length of road and the walls run to where it stands in the world.
+The last export (`cc32ba0a`) was made without the world's own places. Its road floors run to where the plan drew the South Watch, while the game's list also holds a bridge pier, the last length of road (`LaneE6S8`) and some walls of the road to where it stands in the world.
 
 **In the right export and not in that one: 46**
 
