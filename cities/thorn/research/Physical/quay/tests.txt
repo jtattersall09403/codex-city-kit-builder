@@ -1,0 +1,10 @@
+test_bay_opening_and_reuse (test_quay_stock.QuayStock.test_bay_opening_and_reuse) ... ok
+test_bearing_heads (test_quay_stock.QuayStock.test_bearing_heads) ... ok
+test_reject_unsupported (test_quay_stock.QuayStock.test_reject_unsupported) ... ok
+test_two_joined_sections (test_quay_stock.QuayStock.test_two_joined_sections) ... ok
+test_valley_seated (test_quay_stock.QuayStock.test_valley_seated) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.426s
+
+OK

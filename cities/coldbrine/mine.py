@@ -10,6 +10,9 @@ import math
 import pickle
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
 
 import stock
 
@@ -186,65 +189,56 @@ def stairs(M):
 
 
 def rims(M, g):
-    """Old water lines: shelves of white crust all round the chamber, one over another, and cubes grown on them."""
+    """Old water lines: white crust that has grown on the rock all round the chamber, one line over another, with cubes and knobs on it. Every row of it is laid
+    on the rock at its own height, so that it follows each step and hollow; it swells, thins and breaks off as a stain does."""
     U = rock()[1]
-    n = 150
+    n = 220
     A = np.linspace(0, math.tau, n+1)
-    for z, out in ((.10, .26), (.66, .16), (1.62, .50), (2.75, .34), (4.45, .42), (5.9, .20)):
-        r = np.array([U.reach((0, 0, z), (math.cos(a), math.sin(a), 0), 13.) for a in A])
+    at = lambda z: np.array([U.reach((0, 0, h), (math.cos(a), math.sin(a), 0), 13.) for a, h in zip(A, z)])
+    for z, out in ((.10, .20), (.66, .13), (1.62, .20), (2.75, .16), (4.45, .18), (5.9, .13)):
+        zz = z+.05*np.sin(A*4+z*5)+.025*np.sin(A*19+z)
+        r = at(zz)
         ok = r < (10.3 if z > .5 else 9.9)
         if 2.2 < z < 5.7:                                    # none across the old opening that looks on the pool
             ok &= np.abs((A-math.atan2(-8.7, -3.6)+math.pi) % math.tau-math.pi) > .44
-        q = np.array([np.median(np.where(ok, r, 9.2)[np.arange(i-2, i+3) % n]) for i in range(n+1)])
-        q = np.minimum(q+.05, np.where(ok, r+.12, q))
-        o = out*(1+.45*np.sin(A*9+z*3)+.3*np.sin(A*23+z))*.8
-        zz = z+.035*np.sin(A*4+z*5)
-        drip = .11+.26*np.abs(np.sin(A*17+z*7))*np.abs(np.sin(A*5+z))
-        prof = [(.60, .05, .8), (-.02, .075, 1.), (None, .03, 1.), (None, -.09, 1.), (-.45, None, .78), (.55, None, .5)]
+        ok &= np.sin(A*5+z*3)+.7*np.sin(A*11+z*7)+.4*np.sin(A*2+z) > -.75      # where the water found no hold
+        air = np.array([U.reach(((q-.35)*math.cos(a), (q-.35)*math.sin(a), h), (0, 0, -1.), 1.) for a, h, q in zip(A, zz, r)])
+        ok &= air > .24 if z > .5 else True                 # a line that comes down to the floor ends there
+        swell = out*(.75+.3*np.sin(A*9+z*3)+.25*np.sin(A*23+z))
+        drip = .10+.22*np.abs(np.sin(A*17+z*7))*np.abs(np.sin(A*5+z))
+        drip = np.minimum(drip, (air-.08)/1.15) if z > .5 else drip
         i = 0
         while i < n:
             if not ok[i]:
                 i += 1
                 continue
             j = i
-            while j < n and ok[j+1] and abs(q[j+1]-q[j]) < 1.0:
+            while j < n and ok[j+1] and abs(r[j+1]-r[j]) < .45:
                 j += 1
-            if j-i >= 3:
+            if j-i >= 5:
                 k = np.arange(i, j+1)
-                fade = np.clip(np.minimum(k-i, j-k)/2.+.15, 0, 1) if j-i < n-1 else np.ones(len(k))
+                fade = np.clip(np.minimum(k-i, j-k)/5., 0, 1)**.7
                 G = []
-                back = np.full(len(k), .60)                 # how far it may go into the rock: not through to a passage behind
-                for e in np.arange(.72, .05, -.08):
-                    hit = U.at(np.stack([(q[k]+e)*np.cos(A[k]), (q[k]+e)*np.sin(A[k]), zz[k]], -1)) < .04
-                    back = np.where(hit, max(.0, e-.12), back)
-                for a, (dr, dz, c) in enumerate(prof):
-                    dr = np.minimum(dr, back) if a in (0, 5) else dr
-                    rr = q[k]+(dr if a in (0, 1, 5) else -o[k]*fade*(1. if a < 4 else .45))
-                    h = zz[k]+(dz if dz is not None else -drip[k]*(1 if a == 4 else 1.4)-.05)
-                    G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h], -1))
+                for up, thick, c in ((.10, -.05, .86), (.055, .55, .95), (.0, 1., 1.), (-.35, .85, .97), (-.75, .45, .88), (-1.15, -.05, .7)):      # how high, how far out, how light
+                    h = zz+(up if up > 0 else up*drip)*np.r_[np.zeros(i), .04+.96*fade, np.zeros(n-j)]
+                    rr = np.clip(at(h)[k], r[k]-.25, r[k]+.22)  # over a hollow it hangs a little
+                    rr = np.median([rr, np.r_[rr[0], rr[:-1]], np.r_[rr[1:], rr[-1]]], 0)      # no single notch of the rock tears it into a comb
+                    rr = rr-(swell[k]*fade*thick if thick > 0 else thick)
+                    G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h[k]], -1))
                 G = np.array(G)
-                UV = np.stack(np.broadcast_arrays((A[k]*9/3.)[None], (np.array([0, .08, .16, .19, .25, .33])[:, None]+z)), -1)
+                run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[2], axis=0), axis=1))]; fall = np.r_[np.zeros((1, len(k))), np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2), 0)]
+                UV = np.stack(np.broadcast_arrays((run/1.6)[None], fall/1.6+z), -1)       # by its own length, so that no crack is drawn out
                 m = len(k)//2
-                up = np.cross(G[1, m+1]-G[1, m], G[2, m]-G[1, m])[2]
-                M.grid(CRUST, G, UV, np.array([p[2] for p in prof])[:, None, None]*(.80+.20*np.abs(np.sin(A[k]*13+z*3))*np.abs(np.cos(A[k]*5-z)))[None, :, None]*np.array((1., .965, .92)), True, flip=bool(up < 0))
-                spots = []
-                for _ in range(int((j-i)*.55)):
-                    t = g.integers(i, j+1)
-                    rr = q[t]-o[t]*g.uniform(.1, .7)
-                    spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05, g.uniform(.05, .17)))
-                salt.cubes(M, spots, g, tint=(1., 1., .98))
-                grown = []
-                for t in g.integers(i, j+1, int((j-i)*1.6)):            # knobs along its lip, and what has run down from it and set
-                    f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
-                    rr = q[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
-                    grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)))
-                salt.heads(M, grown, seed=int(z*100)+i)
-                for t in g.integers(i, j+1, int((j-i)*.30)):
-                    f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
-                    rr = q[t]-o[t]*fade[t-i]*.55
-                    c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08])
-                    L, w = g.uniform(.15, .55), g.uniform(.03, .07)
-                    tube(M, CRUST, [c+[0, 0, .10], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .006], 6, 1., lumps=.14, u=t*.1)
+                e = np.cross(G[2, m+1]-G[2, m], G[3, m]-G[2, m])
+                tone = np.array([.86, .95, 1., .97, .88, .7])[:, None, None]*(.80+.20*np.abs(np.sin(A[k]*13+z*3))*np.abs(np.cos(A[k]*5-z)))[None, :, None]*np.array((1., .965, .92))
+                M.grid(CRUST, G, UV, tone, True, flip=bool(e[0]*math.cos(A[k[m]])+e[1]*math.sin(A[k[m]]) < 0))
+                lip = lambda t, f, dz=0.: np.array([(r[t]-swell[t]*fade[t-i]*f)*math.cos(A[t]), (r[t]-swell[t]*fade[t-i]*f)*math.sin(A[t]), zz[t]+dz])
+                salt.cubes(M, [(*lip(t, g.uniform(.2, .7), .03), g.uniform(.04, .11)*max(.35, fade[t-i])) for t in g.integers(i+2, j-1, int((j-i)*.35))], g, tint=(1., 1., .98))
+                salt.heads(M, [(lip(t, g.uniform(.4, .85), g.uniform(-.05, .04)), np.array([-math.cos(A[t]), -math.sin(A[t]), .5]), g.uniform(.03, .08)*max(.4, fade[t-i])) for t in g.integers(i+2, j-1, int((j-i)*1.1))], seed=int(z*100)+i)
+                for t in g.integers(i+3, j-2, int((j-i)*.22)) if j-i > 7 else ():
+                    c = lip(t, .6, -.04)
+                    L, w = g.uniform(.10, .34)*max(.3, fade[t-i]), g.uniform(.02, .045)*max(.4, fade[t-i])
+                    tube(M, CRUST, [c+[0, 0, .08], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .005], 6, 1., lumps=.14, u=t*.1)
             i = j+1
 
 
@@ -268,6 +262,24 @@ def fur(M, x, y, z, r, g, h=.5):
     salt.heads(M, grown, seed=int(abs(x)*97+abs(y)*13))
 
 
+def cracked(M, a, k, b, w, h, S, row, arris, col, seed=0):
+    """A timber that has given way: two straight lengths that meet in a break at k, with the torn grain standing out on the side that was pulled."""
+    a, k, b = (np.asarray(v, float) for v in (a, k, b))
+    e, f = unit(k-a), unit(b-k)
+    side = tuple(np.eye(3)[0] if abs(unit(b-a)[2]) > .7 else np.eye(3)[2])
+    craft.member(M, a, k+e*w*.30, w, h, S, row, col=col, arris=arris, seed=seed, up=side)
+    craft.member(M, k-f*w*.22, b, w*.97, h*.97, S, row, col=col*.94, arris=arris, seed=seed+7, up=side)
+    out = k-(a+b)/2
+    out = unit(out) if np.linalg.norm(out) > .01 else np.array([0, 0, -1.])
+    dice = np.random.default_rng(seed+11)
+    across = unit(np.cross(e, out))
+    for i in range(6):
+        t, u = (i+.5)/6-.5, dice.choice((-1, 1))
+        q = k+across*t*w*.86+out*min(w, h)*.42
+        n = unit((e if u > 0 else -f)+out*dice.uniform(.12, .42))
+        craft.member(M, q-n*.10, q+n*dice.uniform(.10, .26), .034, .026, S, row, col=min(1., col*1.5), arris=0., seed=seed+20+i, taper=.15, up=tuple(across))
+
+
 def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
     """One set of timbers across a gallery: two posts, a cap, poles over it. p: the floor's middle; d: along the gallery. lean: how far each post's head has gone, across."""
     p, d = np.asarray(p, float), unit(np.r_[np.asarray(d, float)[:2], 0])
@@ -278,7 +290,7 @@ def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
         a[2] = floor_at(*a[:2], p[2]+1.2)-.05
         b = p+s*(k*(w-.05)+q)+[0, 0, h]+d*R.uniform(-.06, .06)
         if abs(q) > .12:
-            craft.bent(M, curve([a, (a+b)/2+s*q*.55, b], 5), .19, .19, S, "beam0", arris=.018, col=R.uniform(.6, .85), seed=R.randrange(99))
+            cracked(M, a, a+(b-a)*.56+s*q*.38, b, .19, .19, S, "beam0", .018, R.uniform(.6, .85), R.randrange(99))
         else:
             craft.member(M, a, b, .19, .19, S, f"beam{R.randrange(2)}", up=tuple(d), col=R.uniform(.6, .9), arris=.018, seed=R.randrange(99))
         if crust and R.random() < .8:
@@ -289,7 +301,7 @@ def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
     e = unit(b-a)
     P = [a-e*.30+[0, 0, .10], (a+b)/2+[0, 0, .10-sag], b+e*.30+[0, 0, .10]]
     if sag > .05:
-        craft.bent(M, curve(P, 4), .22, .22, S, "beam1", arris=.02, col=R.uniform(.6, .85))
+        cracked(M, P[0], P[1], P[2], .22, .22, S, "beam1", .02, R.uniform(.6, .85))
     else:
         craft.member(M, P[0], P[2], .22, .22, S, "beam1", col=R.uniform(.65, .9), arris=.02, seed=R.randrange(99))
     return top
@@ -325,16 +337,14 @@ def lamp(M, g, p, wall=None):
     q = lambda i, k, zz: np.array([x+A[i % 4][0]*k*(1+.06*math.sin(i*3+x)), y+A[i % 4][1]*k, z+zz])
     for i in range(4):
         rows = [(r*.92, 0.), (r, .05), (r, .19), (r*.82, .25), (r*.50, .25), (r*.42, .13)]
-        for (k0, z0), (k1, z1), cc in zip(rows, rows[1:], (.8, 1., 1.1, 1.2, 1.3)):
-            M.quad(PANE_GLOW, q(i, k0, z0), q(i+1, k0, z0), q(i+1, k1, z1), q(i, k1, z1), [(0, 0), (.1, 0), (.1, .1), (0, .1)], np.clip(c[i % 2]*cc, 0, 1))
+        for n, ((k0, z0), (k1, z1), cc) in enumerate(zip(rows, rows[1:], (.62, .95, 1.25, 1.5, 1.7))):      # white salt that the flame shows amber through, brightest by the lip
+            v = (0, .06, .20, .28, .36, .46)
+            M.quad(CRUST, q(i, k0, z0), q(i+1, k0, z0), q(i+1, k1, z1), q(i, k1, z1), [((i+e)*.30+x, v[n+f]+y) for e, f in ((0, 0), (1, 0), (1, 1), (0, 1))], np.clip(c[i % 2]*cc, 0, 1))
     M.poly(SALT, [q(i, r*.42, .13) for i in range(4)], None, (.16, .10, .06))                # the oil
     craft.member(M, (x+.02, y, z+.12), (x, y, z+.185), .016, .016, FE, "bar", arris=0., col=.25)     # its wick
     for i in range(4):                                      # soot where the flame has licked the lip
         M.quad(SALT, q(i, r*.80, .2515), q(i+1, r*.80, .2515), q(i+1, r*.505, .2525), q(i, r*.505, .2525), [(0, 0), (.1, 0), (.1, .1), (0, .1)], (.34, .22, .14))
     LAMPS.append((x, y, z+.185))
-
-
-PANE_GLOW = SALT
 
 
 def landing(M, R, g):
@@ -391,6 +401,9 @@ def shaft(M, R, g):
     craft.rope(M, [np.array([x+.012*math.sin(z), y, z]) for z in np.linspace(top[2]-.05, 13.6, 12)], .030, ROPE)
 
 
+PROPS = (-19.79, 12.54)                                       # where the squared props are stacked (draft/rooms/Mine/furnish.json)
+
+
 def sets(M, R, g):
     """The timbered galleries: sets two metres apart, poles over them, a run of planks on the floor for the barrows."""
     def run(P, step, start, stop, bend=0.):
@@ -422,8 +435,10 @@ def sets(M, R, g):
             a, b = [np.array([np.interp(v, S, P[:, i]) for i in range(3)]) for v in (t, min(t+q, S[-1]-.2))]
             e = unit(b-a)
             s = np.array([-e[1], e[0], 0])
+            near = a+(b-a)*np.clip(((np.array([*PROPS, 0])-a)[:2] @ (b-a)[:2])/((b-a)[:2] @ (b-a)[:2]), 0, 1)
+            N = mesh.Mesh() if math.dist(near[:2], PROPS) < .75 else M      # none into the stack of props: the boards there have been taken up
             for y in (-.16, .13):
-                board(M, a+s*(y+R.uniform(-.03, .03))+[0, 0, .055], b+s*(y+R.uniform(-.03, .03))+[0, 0, .055], .26, .05, R, col=R.uniform(.5, .8), arris=.006)
+                board(N, a+s*(y+R.uniform(-.03, .03))+[0, 0, .055], b+s*(y+R.uniform(-.03, .03))+[0, 0, .055], .26, .05, R, col=R.uniform(.5, .8), arris=.006)
             t += q+.04
 
 
@@ -433,7 +448,7 @@ def seated(spots):
     for x, y, z, s in spots:
         f = [floor_at(x+a*s*.42, y+b*s*.42, z+.35+.3*s) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))]
         if max(f)-min(f) < .5*s+.04:
-            out.append((x, y, min(f)-.01, s))
+            out.append((x, y, min(f)-.02-.10*s, s))           # well down: what is drawn of the floor lies a little under what was cut
     return out
 
 
@@ -572,10 +587,10 @@ def bent_props(M, R, g):
         a, b = np.array([x, y0, floor_at(x, y0+.1, 1.6)-.05]), np.array([x+R.uniform(-.2, .2), y1, floor_at(x, y1, 2.4)-.1])
         ta, tb = np.array([x, y0+.05, 3.35]), np.array([b[0]+l*.4, y1-l, 3.25])
         for p, q in ((a, ta), (b, tb)):
-            craft.bent(M, curve([p, (p+q)/2+[l*.5, l*.4 if p is a else -l*.4, 0], q], 5), .26, .26, O, "beam0", arris=.022, col=.72)
+            cracked(M, p, p+(q-p)*(.52 if p is a else .60)+[l*.45, l*.35 if p is a else -l*.35, 0], q, .26, .26, O, "beam0", .022, .72, int(-x))
             fur(M, *p[:3], .18, g, .55)
             M.hull([v+[i*.13, j*.13, 0] for v in (p, q) for i in (-1, 1) for j in (-1, 1)])
-        craft.bent(M, curve([ta+[0, -.2, .14], (ta+tb)/2+[0, 0, .14-sag*.4], tb+[0, .2, .14]], 6), .28, .30, O, "beam1", arris=.024, col=.7)
+        cracked(M, ta+[0, -.2, .14], ta+(tb-ta)*(.5+.1*l)+[0, 0, .14-sag*.4], tb+[0, .2, .14], .28, .30, O, "beam1", .024, .7, int(-x)+3)
     a, b = np.array([-22.9, 5.4, .9]), np.array([-20.2, 4.3, .62])                      # one lies where it fell
     craft.member(M, a, b, .26, .26, O, "beam0", col=.75, arris=.02)
     craft.member(M, (-19.4, 5.6, 2.3), (-17.2, 5.0, .62), .22, .22, O, "beam1", col=.7, arris=.02)
@@ -585,14 +600,14 @@ def nest(M, g):
     """The crab's bed: salt crushed small and pushed up in a ring by what turns round in it."""
     x, y, z = LAIR
     A = np.linspace(0, math.tau, 25)
-    G = np.array([[(x+.2+r*(1+.06*math.sin(3*a))*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+h*(.55+.45*math.sin(a-1.1+math.pi)) + (.0 if h else -.05)) for a in A] for r, h in ((2.55, 0), (2.2, .24), (1.95, .30), (1.6, .10), (1.1, .035), (.02, .03))])
+    G = np.array([[(x+.2+r*(1+.06*math.sin(3*a))*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+h*(.82+.18*math.sin(a-1.1+math.pi)) + (.0 if h else -.10)) for a in A] for r, h in ((2.62, 0), (2.3, .22), (1.98, .36), (1.66, .17), (1.2, .09), (.02, .07))])
     G[:, -1] = G[:, 0]
     up = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2]
     M.grid(CRUST, G, G[..., :2]/3., np.array([.62, .82, .95, .8, .7, .7])[:, None].repeat(25, 1), True, flip=bool(up < 0))
     s = []
     for a in g.uniform(0, 6.28, 90):
         r = g.normal(1.92, .13)
-        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.18*(.55-.45*math.sin(a-1.1)), g.uniform(.05, .15)))
+        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.33*(.82-.18*math.sin(a-1.1))-.03, g.uniform(.05, .15)))
     salt.cubes(M, s, g, mat=CRUST, tint=(.88, .86, .83))
 
 
@@ -615,27 +630,86 @@ def ends(M, R):
         M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.012, .013, .014))
 
 
+THROW = dict(state=dict(state=142289973066397282095750656655833066317, inc=141594020766391051164819261345714058667), has_uint32=1, uinteger=2178997413)      # the throw of the rubble that was looked at and found good; the crust has dice of its own
+
+
+def dulled(V, T, rounds=3):
+    """The rock without the thin blades that cutting it down to few facets leaves: where two sides of a point look away from each other, the point goes back among its neighbours."""
+    key, idv = np.unique(V.round(3), axis=0, return_inverse=True)
+    idv = idv.reshape(-1)
+    P, F = np.zeros((len(key), 3)), idv[T]
+    P[idv] = V
+    e = np.concatenate((F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]))
+    for _ in range(rounds):
+        u = unit(np.cross(P[F[:, 1]]-P[F[:, 0]], P[F[:, 2]]-P[F[:, 0]]))
+        s, c = np.zeros_like(P), np.zeros(len(P))
+        for k in range(3):
+            np.add.at(s, F[:, k], u)
+            np.add.at(c, F[:, k], 1)
+        thin = np.linalg.norm(s, axis=1)/np.maximum(c, 1) < .45
+        w, m = np.zeros_like(P), np.zeros(len(P))
+        for a, b in ((0, 1), (1, 0)):
+            np.add.at(w, e[:, a], P[e[:, b]])
+            np.add.at(m, e[:, a], 1)
+        P = np.where(thin[:, None], .35*P+.65*w/np.maximum(m, 1)[:, None], P)
+    return P[idv]
+
+
 def pieces():
     """{piece: Mesh}, all in the mine's own metres."""
     q, U = rock()
     out = {}
     LAMPS.clear()
     V, T, col = q["V"], q["T"], q["col"]
+    V = dulled(V, T)
     m = V[T].mean(1)
     side = (m[:, 0]-(-10.6))*np.cos(.72)*1.+(m[:, 1]-6.6)*-np.sin(.72)*1. > 0
     pool = np.where(m[:, 1] > 2., side, m[:, 0] > -12.)
     bur = ~pool & np.where(m[:, 0] > -26., m[:, 1] < 8.5, m[:, 1] < 12.6)
     fn = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
     floor_ = (fn[:, 2] > .86*np.linalg.norm(fn, axis=1)) & (m[:, 2] > .3) & ~((np.hypot(m[:, 0]+36, m[:, 1]-27.5) < 5.6))
+    idv = np.unique(V.round(3), axis=0, return_inverse=True)[1].reshape(-1)
+    ids = idv[T[floor_]]      # a level step on a wall is rock: floor is what one can walk on from facet to facet
+    joined = connected_components(coo_matrix((np.ones(2*len(ids)), (ids[:, :2].ravel(), ids[:, 1:].ravel())), shape=(len(V), len(V))), directed=False)[1][ids[:, 0]]
+    floor_[floor_] = np.bincount(joined, np.linalg.norm(fn[floor_], axis=1)/2)[joined] > 4.
+    c = np.flatnonzero(floor_)                              # nor on a lump that stands up from it
+    near = cKDTree(m[c, :2]).query_ball_point(m[c, :2], 1.3)
+    floor_[c] = [m[t, 2] < np.median(m[q, 2])+.14 for t, q in zip(c, near)]
+    lie = fn[:, 2] > .55*np.linalg.norm(fn, axis=1)
+    side = np.sort(np.stack([idv[T], idv[np.roll(T, -1, 1)]], -1), -1).reshape(-1, 2)            # who shares an edge with whom
+    order = np.lexsort(side.T)
+    pair = np.flatnonzero((side[order[1:]] == side[order[:-1]]).all(1))
+    pa, pb = order[pair]//3, order[pair+1]//3
+    tree = cKDTree(m[c, :2])
+    d_, q_ = tree.query(m[:, :2], 8)
+    level = np.median(m[c, 2][q_], 1)
+    for _ in range(4):                                      # the edge of the floor runs clean: no flap of rock lies on it, and no tooth of floor stands in the rock
+        w = np.bincount(np.r_[pa, pb], np.r_[floor_[pb], floor_[pa]], len(T))
+        floor_ = (floor_ & (w > 1)) | (~floor_ & (w > 1) & lie & (m[:, 2] < level+.16) & (d_[:, 0] < .8))
+    both = floor_[pa] & floor_[pb]                          # what that has cut loose, or left touching at a corner, is rock again
+    joined = connected_components(coo_matrix((np.ones(both.sum()), (pa[both], pb[both])), shape=(len(T), len(T))), directed=False)[1]
+    floor_ &= np.bincount(joined, np.linalg.norm(fn, axis=1)/2*floor_)[joined] > 4.
+    for a, b in zip(STAIR, STAIR[1:]):                          # and none beside the steps, which are cut from the rock
+        d, L = np.subtract(b, a)[:2], math.dist(a[:2], b[:2])
+        if abs(b[2]-a[2]) > .5:
+            t = ((m[:, :2]-a[:2])@d)/L**2
+            floor_ &= ~((t > -.03) & (t < 1.03) & (np.abs((m[:, 0]-a[0])*d[1]-(m[:, 1]-a[1])*d[0])/L < 3.) & (np.abs(m[:, 2]-a[2]-t*(b[2]-a[2])) < 1.8))
+    lower = np.where(floor_[pa], m[pb, 2]-m[pa, 2], m[pa, 2]-m[pb, 2]) < .02
+    cut = (floor_[pa] != floor_[pb]) & ~lower               # not where the floor breaks off over the pool
+    ends_ = side[order[pair[cut]]]                          # where floor meets rock
+    where = np.zeros((idv.max()+1, 3))
+    where[idv] = V
+    seam = where[ends_]
     for n, k in (("MinePool", pool), ("MineGalleries", ~pool & ~bur), ("MineBurrow", bur)):
         M = out[n] = mesh.Mesh()
         low = k & floor_
-        salt.lay(M, V, T[k & ~low], col, 4.)
+        salt.lay(M, V, T[k & ~low], col, 4., calm=3)
         if low.any():                                       # trodden: small salt and silt, pressed smooth
             salt.lay(M, V, T[low], np.clip(col*(.62, .60, .58), 0, 1), 4., mat=FLOOR)
     g = np.random.default_rng(12)
+    g.bit_generator.state = {**g.bit_generator.state, **THROW}
     M = out["MineCrust"] = mesh.Mesh()
-    rims(M, g)
+    rims(M, np.random.default_rng(12))
     M = out["MineStair"] = mesh.Mesh()
     stairs(M)
     M = out["MineLanding"] = mesh.Mesh()
@@ -653,6 +727,12 @@ def pieces():
         lamp(M, g, c-o*(t-.21), w)
     M = out["MineBroken"] = mesh.Mesh()
     broken(M, g)
+    dice, foot = np.random.default_rng(5), []               # and what crumbles from the wall, all along its foot
+    for a, b in seam:
+        for _ in range(dice.poisson(math.dist(a, b)*2.6*(1+.9*math.sin(a[0]*1.7+a[1]*1.3)))):
+            p = a+(b-a)*dice.random()+[*dice.normal(0, .07, 2), 0]
+            foot.append((*p[:2], p[2]-.02, float(np.clip(abs(dice.normal(0, .13)), .06, .34))))
+    salt.cubes(M, foot, dice)
     M = out["MineFace"] = mesh.Mesh()
     face(M, rand("mine face"), g)
     M = out["MineWall"] = mesh.Mesh()
@@ -681,9 +761,10 @@ def standing(names):
     return [(k, 0., 0., 0., 0.) for k in names if k != "GalleryDoor"]+[("GalleryDoor", *p, a+math.pi/2, .39)]
 
 
-VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-4.3, -9.9, 4.65), (-.7, 0, 1.9), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
-             gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-29.5, 7.8, 2.0), (-33.2, 3.4, 1.0), 15),
-             burrow=((-43., -.4, 2.2), (-34, 3.6, 1.6), 18), wall=((-30.4, 3.2, 1.9), (-26.6, 1.8, 1.6), 17), nine=((-25.7, .9, 2.0), (-17., 1.6, 1.3), 15), chest=((-19.5, -.8, 2.1), (-25.8, 3.6, 1.2), 15), plan=((-15, 9, 75), (-15, 9.01, 0), 24))
+VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-4.0, -9.1, 4.65), (-.7, 0, 1.9), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
+             gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-31.3, 8.0, 2.0), (-32.5, 3.4, .8), 15),
+             burrow=((-43., -.4, 2.2), (-34, 3.6, 1.6), 18), wall=((-30.4, 3.2, 1.9), (-26.6, 1.8, 1.6), 17), nine=((-25.7, .9, 2.0), (-17., 1.6, 1.3), 15), chest=((-19.5, -.8, 2.1), (-25.8, 3.6, 1.2), 15),
+             bin=((-6.0, .9, 2.15), (-8.4, 3.3, .9), 16), bench=((-15.4, 21.9, 2.3), (-17.8, 19.9, 1.), 16), props=((-17.2, 11.6, 2.2), (-20.6, 13.1, .8), 16), plan=((-15, 9, 75), (-15, 9.01, 0), 24))
 
 
 if __name__ == "__main__":

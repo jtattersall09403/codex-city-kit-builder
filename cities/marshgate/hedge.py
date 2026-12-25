@@ -241,10 +241,23 @@ def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, 
         q = curve([p, p+(e-p)*[.55, .55, .12]+[0, 0, .10], e+[0, 0, .3], e-[0, 0, .3]], 2)
         bough(M, q, rr[i]*np.linspace(.72, .58, len(q)), 4, col*.8, u=R.random(), lumps=.08)
     if solid:
-        i = len(P)//2
-        for s, e in ((0, i), (i, len(P)-1)):
-            hull(M, P[s], P[e], r*.95)
+        chords(M, P, r*.95)
     return P, rr
+
+
+def chords(M, P, r, off=.12):
+    """Solids along a bent root: as few straight ones as keep within off metres of it, so that none cuts across the air under its arch."""
+    todo = [(0, len(P)-1)]
+    while todo:
+        s, e = todo.pop()
+        d = unit(P[e]-P[s])
+        w = P[s:e+1]-P[s]
+        g = np.linalg.norm(w-(w @ d)[:, None]*d, axis=1)
+        k = s+int(g.argmax())
+        if g.max() > off and s < k < e:
+            todo += [(k, e), (s, k)]
+        else:
+            hull(M, P[s], P[e], r)
 
 
 def hull(M, a, b, r):
@@ -381,7 +394,10 @@ def bed(x0=0., x1=SL, nx=9, seed=1):
     Z = -1.08+.05*noise2(X[:, None]*1.3, Y[None]*2, seed)*e+np.interp(np.abs(Y), [1.5, 1.95, 2.6], [0, .28, 1.0])[None]
     P = np.stack(np.broadcast_arrays(X[:, None], Y[None], Z), -1)
     M.grid(BARK, P, P[..., :2]/2., (.55, .52, .40), True, flip=True)
-    M.solid(((x0+x1)/2, 0, -1.30), (x1-x0, 3.9, .45))
+    M.solid(((x0+x1)/2, 0, -1.30), (x1-x0, 3.0, .45))
+    for s in (-1, 1):                                        # and its sides, as they rise to the bank
+        for (y0, z0), (y1, z1) in (((1.5, -1.075), (1.95, -.80)), ((1.95, -.80), (2.6, -.08))):
+            M.hull([(x, s*y, z-d) for x in (x0, x1) for y, z in ((y0, z0), (y1, z1)) for d in (0., .4)])
     return M
 
 

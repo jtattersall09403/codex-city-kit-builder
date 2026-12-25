@@ -1,0 +1,102 @@
+{
+  "gameBranch": "f068089da2c99fcd1776626cef20f05d1c55f7cd",
+  "rooms": {
+    "Riana": {
+      "room": "HomeThorn_Riana",
+      "stock": "DresLedgerShelfNarrow",
+      "baselineAtlas": {
+        "city.json": "fb3086dd7b7ca6d2f3ed90ddeeca97f3e566ebf5e1aa7403e2374ad57ee733b2",
+        "city0.bin": "3adfb4157c33811b44e60cf2206ee1c6ab0372c8eea66b1407e6eafd3aa21c94",
+        "city1.bin": "d192f408ed20f3038ecea84b39d1fbd3a78f45999fe136091b64938afa3884e1"
+      },
+      "sourceAtlas": "fb3086dd7b7ca6d2f3ed90ddeeca97f3e566ebf5e1aa7403e2374ad57ee733b2",
+      "isolatedAtlas": {
+        "city.json": "a91b1e0476b37d61b05a8d473f3b98548221c5e19fbf3aa08ac24b23fe886515",
+        "city0.bin": "3e96bf1e3fee8a39b2c55d1284cd62704c60604b65662704e5e476cfb201cc71",
+        "city1.bin": "edb9c5fc8aab0ddfafc29cfc05bace74325c23e1ce8919e2f926978f443dd086"
+      },
+      "roomAtlas": {
+        "city.json": "cb0e9facdafc9d7018d3c5c1bd2b8dd95495287ba64ee66ed0d23b839bc22605",
+        "city0.bin": "967938c645898d3208402dc7df2f91d8b29efa7b1cde82de5f9b6444538a67b8",
+        "city1.bin": "336209e624ecf654c538a2acdaea1bf04e55f18e67db396caab43b6f85d432ef"
+      },
+      "roomRevision": "3a1fb328c0257cf58c230f0c61f1794d0cb2537afff5aa190c6a75ea988ecbbd",
+      "streams": {
+        "0": {
+          "prefixBytes": 10754592,
+          "appendedBytes": 839712,
+          "completeByteComparison": true,
+          "triangles": 8747
+        },
+        "1": {
+          "prefixBytes": 1577856,
+          "appendedBytes": 200448,
+          "completeByteComparison": true,
+          "triangles": 2088
+        }
+      },
+      "identicalHullCount": 59,
+      "identicalSockets": true,
+      "nativeNear": "200483d06952f1b99ab218fe41a2063b7ad0326931c7480d0963ca5097e7f98d",
+      "nativeMid": "3d69df56594cbd37b220f9085c4eb3f0003876c72a8fcf7e61d673225cef03cb",
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "actualForm": null,
+      "ownerForm": null
+    },
+    "Ulvarys": {
+      "room": "HomeThorn_Ulvarys",
+      "stock": "DresLedgerShelf",
+      "baselineAtlas": {
+        "city.json": "07695e4c2f9acfb57dcea1b0a740d2c471cc5e88708ae7e34d5e9865e806e0d6",
+        "city0.bin": "76eeb64ffa82c8d53c70f7f2f48fa82e42015c69321c601b45a71b64d1c929ff",
+        "city1.bin": "e27e639a1649c5670a086e802162be8fe3e27927b1c3d0308084167781839c9f"
+      },
+      "sourceAtlas": "07695e4c2f9acfb57dcea1b0a740d2c471cc5e88708ae7e34d5e9865e806e0d6",
+      "isolatedAtlas": {
+        "city.json": "b6dbbc44426303cf022b2e3108c168ea5f5ae2aac4fb597c5ee77b592068f615",
+        "city0.bin": "8dae8edaed901957b31d0e15f6665b64c08196e8d1cb55d2b3494ae1b889bff1",
+        "city1.bin": "09bd24cdcebfec31ec9a5f5a3bd0c93f82e8839fd904df37ea140c1daaf87a29"
+      },
+      "roomAtlas": {
+        "city.json": "87a2ea76b5af6c1c4fda4e51406d149304910c9da2d38bbb54069a89a7057ec5",
+        "city0.bin": "b84505aaeef81125377d1381662f33c35f5e249fdedad65b11774c1607aac048",
+        "city1.bin": "9c63c31f5d6c6e02a43593fe3357c359d73638c4f85e2722f679a545cd597287"
+      },
+      "roomRevision": "8915e26de69bb2bdf5d9ca5932c0fe368376613750e967614360c89a53928d11",
+      "streams": {
+        "0": {
+          "prefixBytes": 15618144,
+          "appendedBytes": 892992,
+          "completeByteComparison": true,
+          "triangles": 9302
+        },
+        "1": {
+          "prefixBytes": 2201856,
+          "appendedBytes": 202752,
+          "completeByteComparison": true,
+          "triangles": 2112
+        }
+      },
+      "identicalHullCount": 61,
+      "identicalSockets": true,
+      "nativeNear": "23ed657dc3536145100bb0b7c5b082f592a00e5b31fb7d1b440b72026e56cf92",
+      "nativeMid": "1bcfae5dbc06d784343e44b48a795cccc16bf90ae4d211d4b90374581a678af2",
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "actualForm": null,
+      "ownerForm": null
+    }
+  },
+  "sourceSHA256": {
+    "dres_ledger_shelf.py": "8f3fbf77d85a17a86ac376968d632654750b4b6ce85093040a006220601811c2",
+    "shelf_trial.py": "ad68e81c0ca141be281f384b5c3812525cc4f44860b826a372ab239548631849",
+    "shelf_export.py": "6d21107a3be1ffcebde0132de9ce6bfdff45c6aa775d43964252c93779af6554"
+  }
+}

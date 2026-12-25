@@ -1,7 +1,7 @@
 """python cities/coldbrine/seen.py draw [name ...]    The hand-over's pictures of both places, by an ordinary walker's eye.
 python cities/coldbrine/seen.py add                 Enters every picture that is not in the hand-over's list yet.
 
-Pictures go to cities/<city>/progress/gallery, their titles to captions.jsonl beside them. Held pieces are never drawn (WORKLOG.md)."""
+Pictures go to cities/<city>/progress/gallery, their titles to captions.jsonl beside them. Held pieces are blocks at their own measures; what the kit makes itself is drawn as it is (WORKLOG.md)."""
 import json
 import os
 import subprocess
@@ -23,8 +23,13 @@ OUT = dict(
                    m06="tunnel The channel under the hedge", m07="tunnel_gap The bridge from the water", m08="rope The knotted rope", m09="house The wardens' house", m10="house_in In the wardens' house", m11="stair The stair and the gap", m12="bridge The gap and its bridge", m13="bar The bar on the road", m14="hedge_north! The lamp in the house by night"))
 IN = dict(c20=("PanHouse", "pans", "The boiling pans", "store or works"), c21=("PanHouse", "overpans", "The pans from the loft's rail", "store or works"), c22=("PanHouse", "loft", "The hired hands' loft", "store or works"), c23=("Hut", "stove", "The overseer's room", "home"), c24=("Shed", "shed_in", "Where the diggers sleep", "bunkhouse"),
           c25=("Mine", "pool", "The black pool under the shaft", "cave"), c26=("Mine", "window", "The pool through the old opening", "cave"), c27=("Mine", "stair2", "The stair down", "cave"), c28=("Mine", "gallery", "The propped gallery", "cave"), c29=("Mine", "face", "The working face", "cave"), c30=("Mine", "older2", "The older works", "cave"),
-          c31=("Mine", "lair", "The crab's lair", "cave"), c32=("Mine", "wall", "The walled gallery's door", "cave"), c33=("Mine", "nine", "Behind the wall", "cave"))
+          c31=("Mine", "lair", "The crab's lair", "cave"), c32=("Mine", "wall", "The walled gallery's door", "cave"), c33=("Mine", "nine", "Behind the wall", "cave"),
+          c34=("PanHouse", "rack", "The draining rack and the packing bench", "store or works"), c35=("PanHouse", "stores", "The salt bin and the settling vat", "store or works"), c36=("PanHouse", "shelf", "Tubs and fuel under the drying shelf", "store or works"),
+          c37=("Mine", "bin", "The bin at the landing", "cave"), c38=("Mine", "bench", "The bench at the face", "cave"), c39=("Mine", "props", "Timber for the bend", "cave"))
 SLOW = dict(pool=1, window=1)          # drawn with the dust in the shaft's light
+
+
+MADE = {"c20", "c22", "c26", "c28", "c29", "c33", "c34", "c35", "c36", "c37", "c38", "c39"}      # a close look at the kit's own work: the game's pieces are left out and not drawn as blocks
 
 
 def path(city, k):
@@ -47,8 +52,8 @@ def draw(want):
         out = [r for r in R if not r[4]]
         if out:
             subprocess.run([sys.executable, str(HERE/"look.py"), d, *[r[2] for r in out]], env=env, check=True, stdout=subprocess.DEVNULL)
-        for room in {r[4] for r in R if r[4]}:
-            subprocess.run([sys.executable, str(HERE/"inside_look.py"), d, room, *[r[2] for r in R if r[4] == room]], env=env, check=True, stdout=subprocess.DEVNULL)
+        for room, made in {(r[4], r[1] in MADE) for r in R if r[4]}:
+            subprocess.run([sys.executable, str(HERE/"inside_look.py"), d, room, *[r[2] for r in R if r[4] == room and (r[1] in MADE) == made]], env={**env, "MADE": "1" if made else ""}, check=True, stdout=subprocess.DEVNULL)
         for city, k, v, *_ in R:
             to = path(city, k)
             to.parent.mkdir(parents=True, exist_ok=True)

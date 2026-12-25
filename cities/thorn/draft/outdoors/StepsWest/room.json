@@ -1,0 +1,95 @@
+{
+ "shell": "StepsWest",
+ "title": "StepsWest",
+ "outdoors": true,
+ "world": [
+  207861.2,
+  164518.9,
+  462.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the ward",
+ "arrival": [
+  9.127,
+  0.171,
+  0.038,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ClaimsStair",
+   "kind": "way in",
+   "position": [
+    10.127,
+    0.19,
+    0.038,
+    0.0
+   ],
+   "arrival": [
+    9.127,
+    0.171,
+    0.038,
+    0.0
+   ]
+  },
+  {
+   "slot": "Petitioners",
+   "kind": "way in",
+   "position": [
+    -10.079,
+    -0.53,
+    0.01,
+    0.0
+   ],
+   "arrival": [
+    -9.08,
+    -0.477,
+    0.01,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    1.702,
+    -1.335,
+    -0.003,
+    0.0291
+   ],
+   "extent": [
+    1.55,
+    0.78,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -10.99,
+    -2.34,
+    0.0
+   ],
+   "hi": [
+    10.13,
+    1.89,
+    4.0
+   ],
+   "floor": 68.9,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

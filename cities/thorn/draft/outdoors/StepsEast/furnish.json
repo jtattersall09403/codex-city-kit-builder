@@ -1,0 +1,43 @@
+{
+ "room": "StepsEast",
+ "about": "tea on the stair's landing",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the tea seller",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    0.817,
+    -0.762,
+    -0.003,
+    3.8484
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "rugs-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-1"
+   },
+   "goods": "for sale",
+   "owner": "the tea seller",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

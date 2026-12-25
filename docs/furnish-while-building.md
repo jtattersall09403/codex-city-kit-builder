@@ -66,7 +66,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past. `slide`: up to 0.3 along the wall, off a post that stands into the spot | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |
@@ -169,6 +169,8 @@ A piece of furniture is seen from an arm's length, longer than any wall. It gets
 3. **A study for each family of rooms.** Inside the place's budget ([studies](studies.md)), generate a picture of the room as it should look, furniture and all, from the room's own words; at most one a room. Take from it how the pieces are made: joints, thickness, wear, how cloth falls. Copy no object from it outright.
 4. **Model how it was made.** Boards have thickness, gaps and ends. Joints have pegs or lashings. Dressed stone has chamfered, chipped edges, tool marks and shaped feet, and a seat worn hollow. Cloth sags between its supports, folds over a rail, has a hem and lashings, and no two lengths are the same. A piece someone stands beside takes 600 to 2,500 triangles; one that reads as a box is not done however few it costs.
 5. **Look at it enlarged.** Draw it from standing eyes at 1 m, on four sides, cut each picture into a grid and read every tile: flat faces, sharp edges, stretched grain, floating parts, two pieces through each other. Model again what fails, then look at it in its room.
+
+6. **Put it in the table by its measures.** `kits/core/furnish/own.py` reads the finished mesh and writes `kits/core/furnish/made/<city>.json`; from then on it has a word and is placed and checked like a held piece. `cities/coldbrine/joinery.py` is a short example. Its row in the export carries `thing`, the id of the furnishing row that it stands for, so that it is not set down twice.
 
 **Plants.** Never model a plant in a pot: build the pot with bare earth and write a `plants` row, as `docs/plant-kit.md` says.
 

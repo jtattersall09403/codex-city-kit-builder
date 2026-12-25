@@ -1,0 +1,804 @@
+{
+  "Riana": {
+    "id": "DresLedgerShelfCompact-1",
+    "purpose": "provisional fixed ledger shelf trial, additional use; no confirmed placement",
+    "pose": [
+      4.199590873718262,
+      1.7087671756744385,
+      0.012835860252380371,
+      -1.5707963267948966
+    ],
+    "owner": null,
+    "ownerForm": null,
+    "actualForm": null,
+    "geometry": "STAT",
+    "fulfills": [],
+    "additionalUseConfirmed": false,
+    "surfaces": [
+      {
+        "id": "ledger-low",
+        "signature": "STAT",
+        "supportZ": 0.34,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              0.34
+            ],
+            [
+              0.34,
+              -0.17,
+              0.34
+            ],
+            [
+              0.34,
+              0.157,
+              0.34
+            ],
+            [
+              -0.34,
+              0.157,
+              0.34
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.3677436411380768,
+            "maxClearHeight": 0.4608082175254822
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.36768049001693726,
+            "maxClearHeight": 0.46017974615097046
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.36900001764297485,
+            "maxClearHeight": 0.46000000834465027
+          }
+        },
+        "clearHeightMetres": 0.36768049001693726,
+        "roomPolygons": [
+          [
+            [
+              4.029590873718262,
+              2.0487671756744383,
+              0.3528358602523804
+            ],
+            [
+              4.029590873718262,
+              1.3687671756744384,
+              0.3528358602523804
+            ],
+            [
+              4.356590873718262,
+              1.3687671756744384,
+              0.3528358602523804
+            ],
+            [
+              4.356590873718262,
+              2.0487671756744383,
+              0.3528358602523804
+            ]
+          ]
+        ],
+        "roomSupportZ": 0.3528358602523804
+      },
+      {
+        "id": "ledger-middle",
+        "signature": "STAT",
+        "supportZ": 0.86,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              0.86
+            ],
+            [
+              0.34,
+              -0.17,
+              0.86
+            ],
+            [
+              0.34,
+              0.157,
+              0.86
+            ],
+            [
+              -0.34,
+              0.157,
+              0.86
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.38749900460243225,
+            "maxClearHeight": 0.48325538635253906
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.3875042796134949,
+            "maxClearHeight": 0.4829367697238922
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.38899996876716614,
+            "maxClearHeight": 0.48000001907348633
+          }
+        },
+        "clearHeightMetres": 0.38749900460243225,
+        "roomPolygons": [
+          [
+            [
+              4.029590873718262,
+              2.0487671756744383,
+              0.8728358602523804
+            ],
+            [
+              4.029590873718262,
+              1.3687671756744384,
+              0.8728358602523804
+            ],
+            [
+              4.356590873718262,
+              1.3687671756744384,
+              0.8728358602523804
+            ],
+            [
+              4.356590873718262,
+              2.0487671756744383,
+              0.8728358602523804
+            ]
+          ]
+        ],
+        "roomSupportZ": 0.8728358602523804
+      },
+      {
+        "id": "ledger-high",
+        "signature": "STAT",
+        "supportZ": 1.4,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              1.4
+            ],
+            [
+              0.34,
+              -0.17,
+              1.4
+            ],
+            [
+              0.34,
+              0.157,
+              1.4
+            ],
+            [
+              -0.34,
+              0.157,
+              1.4
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.4223850667476654,
+            "maxClearHeight": 0.5799070596694946
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.41609126329421997,
+            "maxClearHeight": 0.5799999833106995
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.41700002551078796,
+            "maxClearHeight": 0.5799999833106995
+          }
+        },
+        "clearHeightMetres": 0.41609126329421997,
+        "roomPolygons": [
+          [
+            [
+              4.029590873718262,
+              2.0487671756744383,
+              1.4128358602523803
+            ],
+            [
+              4.029590873718262,
+              1.3687671756744384,
+              1.4128358602523803
+            ],
+            [
+              4.356590873718262,
+              1.3687671756744384,
+              1.4128358602523803
+            ],
+            [
+              4.356590873718262,
+              2.0487671756744383,
+              1.4128358602523803
+            ]
+          ]
+        ],
+        "roomSupportZ": 1.4128358602523803
+      }
+    ],
+    "user": [
+      3.439590873718262,
+      1.7087671756744385,
+      0.015681488275527955,
+      1.5707963267948966
+    ],
+    "sourceAtlas": "981236185cc71e113c5e3daa4f5b5d1360dfaf17fdf873caecba1724c3b3596a",
+    "userFacingRoomXYZ": [
+      1.0,
+      6.123233995736766e-17,
+      0.0
+    ],
+    "userPositionConvention": "standing capsule; face +Y in stock local frame",
+    "nativeRecordStatus": "Unbound; separately generated static, no native interaction.",
+    "measurements": {
+      "floors": {
+        "0": {
+          "min": 0.010210923850536346,
+          "max": 0.012835860252380371,
+          "samples": 45
+        },
+        "1": {
+          "min": 0.01029251515865326,
+          "max": 0.012757837772369385,
+          "samples": 45
+        },
+        "collision": {
+          "min": 0.0,
+          "max": 0.0,
+          "samples": 45
+        }
+      },
+      "assembled": {
+        "0": {
+          "triangles": 6277,
+          "bounds": [
+            [
+              -0.5421972274780273,
+              -0.2513663291931154,
+              -0.012000000104308128
+            ],
+            [
+              0.543115496635437,
+              0.24445848464965805,
+              2.05020534992218
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": -0.009375061839818954
+        },
+        "1": {
+          "triangles": 2412,
+          "bounds": [
+            [
+              -0.541717529296875,
+              -0.25137085914611834,
+              -0.012000000104308128
+            ],
+            [
+              0.5429983139038086,
+              0.24436168670654282,
+              2.0517269372940063
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": -0.009456649422645569
+        },
+        "collision": {
+          "triangles": 768,
+          "bounds": [
+            [
+              -0.5399999618530273,
+              -0.23500008583068868,
+              -0.012000000104308128
+            ],
+            [
+              0.5399999618530273,
+              0.24199991226196274,
+              2.0499998331069946
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": 0.0008358582854270935
+        }
+      },
+      "clearance": "clear",
+      "wall": {
+        "userFloorMin": 0.0,
+        "userFloorMax": 0.014681488275527954,
+        "userFloorRays": 507,
+        "backingMin": 0.14844486117362976,
+        "backingMax": 0.21805405616760254,
+        "backingRays": 15,
+        "floorMin": 0.0,
+        "floorMax": 0.012835860252380371,
+        "floorRays": 135
+      }
+    }
+  },
+  "Ulvarys": {
+    "id": "DresLedgerShelfCompact-1",
+    "purpose": "provisional fixed ledger shelf trial, additional use; no confirmed placement",
+    "pose": [
+      7.399522972106934,
+      1.7087433338165283,
+      0.01100216805934906,
+      -1.5707963267948966
+    ],
+    "owner": "House Ulvarys",
+    "ownerForm": null,
+    "actualForm": null,
+    "geometry": "STAT",
+    "fulfills": [],
+    "additionalUseConfirmed": false,
+    "surfaces": [
+      {
+        "id": "ledger-low",
+        "signature": "STAT",
+        "supportZ": 0.34,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              0.34
+            ],
+            [
+              0.34,
+              -0.17,
+              0.34
+            ],
+            [
+              0.34,
+              0.157,
+              0.34
+            ],
+            [
+              -0.34,
+              0.157,
+              0.34
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.3677436411380768,
+            "maxClearHeight": 0.4608082175254822
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.36768049001693726,
+            "maxClearHeight": 0.46017974615097046
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.36900001764297485,
+            "maxClearHeight": 0.46000000834465027
+          }
+        },
+        "clearHeightMetres": 0.36768049001693726,
+        "roomPolygons": [
+          [
+            [
+              7.229522972106934,
+              2.048743333816528,
+              0.3510021680593491
+            ],
+            [
+              7.229522972106934,
+              1.3687433338165282,
+              0.3510021680593491
+            ],
+            [
+              7.556522972106934,
+              1.3687433338165282,
+              0.3510021680593491
+            ],
+            [
+              7.556522972106934,
+              2.048743333816528,
+              0.3510021680593491
+            ]
+          ]
+        ],
+        "roomSupportZ": 0.3510021680593491
+      },
+      {
+        "id": "ledger-middle",
+        "signature": "STAT",
+        "supportZ": 0.86,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              0.86
+            ],
+            [
+              0.34,
+              -0.17,
+              0.86
+            ],
+            [
+              0.34,
+              0.157,
+              0.86
+            ],
+            [
+              -0.34,
+              0.157,
+              0.86
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.38749900460243225,
+            "maxClearHeight": 0.48325538635253906
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.3875042796134949,
+            "maxClearHeight": 0.4829367697238922
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.38899996876716614,
+            "maxClearHeight": 0.48000001907348633
+          }
+        },
+        "clearHeightMetres": 0.38749900460243225,
+        "roomPolygons": [
+          [
+            [
+              7.229522972106934,
+              2.048743333816528,
+              0.871002168059349
+            ],
+            [
+              7.229522972106934,
+              1.3687433338165282,
+              0.871002168059349
+            ],
+            [
+              7.556522972106934,
+              1.3687433338165282,
+              0.871002168059349
+            ],
+            [
+              7.556522972106934,
+              2.048743333816528,
+              0.871002168059349
+            ]
+          ]
+        ],
+        "roomSupportZ": 0.871002168059349
+      },
+      {
+        "id": "ledger-high",
+        "signature": "STAT",
+        "supportZ": 1.4,
+        "polygons": [
+          [
+            [
+              -0.34,
+              -0.17,
+              1.4
+            ],
+            [
+              0.34,
+              -0.17,
+              1.4
+            ],
+            [
+              0.34,
+              0.157,
+              1.4
+            ],
+            [
+              -0.34,
+              0.157,
+              1.4
+            ]
+          ]
+        ],
+        "surfaceThicknessMetres": 0.06,
+        "load": "Ordinary loose books, small urns and ledgers; measured fit",
+        "nativeReference": null,
+        "fixtureAnimation": null,
+        "movingParts": [],
+        "looseItems": "native separately",
+        "contactFrame": "Local xyz metres; +Z up; -Y user side",
+        "topRayRanges": {
+          "0": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "1": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          },
+          "collision": {
+            "topSamples": 153,
+            "maxTopDelta": 0.0
+          }
+        },
+        "overheadRayRanges": {
+          "0": {
+            "samples": 153,
+            "minClearHeight": 0.4223850667476654,
+            "maxClearHeight": 0.5799070596694946
+          },
+          "1": {
+            "samples": 153,
+            "minClearHeight": 0.41609126329421997,
+            "maxClearHeight": 0.5799999833106995
+          },
+          "collision": {
+            "samples": 153,
+            "minClearHeight": 0.41700002551078796,
+            "maxClearHeight": 0.5799999833106995
+          }
+        },
+        "clearHeightMetres": 0.41609126329421997,
+        "roomPolygons": [
+          [
+            [
+              7.229522972106934,
+              2.048743333816528,
+              1.411002168059349
+            ],
+            [
+              7.229522972106934,
+              1.3687433338165282,
+              1.411002168059349
+            ],
+            [
+              7.556522972106934,
+              1.3687433338165282,
+              1.411002168059349
+            ],
+            [
+              7.556522972106934,
+              2.048743333816528,
+              1.411002168059349
+            ]
+          ]
+        ],
+        "roomSupportZ": 1.411002168059349
+      }
+    ],
+    "user": [
+      6.639522972106934,
+      1.7087433338165283,
+      0.01605289226770401,
+      1.5707963267948966
+    ],
+    "sourceAtlas": "41d58b7199bc94983b9d9468f7f873d6745707cda7e873d0c0ea136e7f74f0eb",
+    "userFacingRoomXYZ": [
+      1.0,
+      6.123233995736766e-17,
+      0.0
+    ],
+    "userPositionConvention": "standing capsule; face +Y in stock local frame",
+    "nativeRecordStatus": "Unbound; separately generated static, no native interaction.",
+    "measurements": {
+      "floors": {
+        "0": {
+          "min": 0.008798331022262573,
+          "max": 0.01100216805934906,
+          "samples": 45
+        },
+        "1": {
+          "min": 0.008803196251392365,
+          "max": 0.01094546914100647,
+          "samples": 45
+        },
+        "collision": {
+          "min": -7.450580596923828e-09,
+          "max": -7.450580596923828e-09,
+          "samples": 45
+        }
+      },
+      "assembled": {
+        "0": {
+          "triangles": 6277,
+          "bounds": [
+            [
+              -0.5421972274780273,
+              -0.2513663291931154,
+              -0.012000000104308128
+            ],
+            [
+              0.543115496635437,
+              0.24445848464965805,
+              2.0502053648233414
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": -0.009796161204576492
+        },
+        "1": {
+          "triangles": 2412,
+          "bounds": [
+            [
+              -0.541717529296875,
+              -0.25137062072753924,
+              -0.012000000104308128
+            ],
+            [
+              0.5429983139038086,
+              0.24436168670654282,
+              2.0517269521951675
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": -0.009801022708415985
+        },
+        "collision": {
+          "triangles": 768,
+          "bounds": [
+            [
+              -0.5399999618530273,
+              -0.23500032424926778,
+              -0.012000000104308128
+            ],
+            [
+              0.5399999618530273,
+              0.24199991226196274,
+              2.049999848008156
+            ]
+          ],
+          "topSamples": 459,
+          "maxTopDelta": 0.0,
+          "footSamples": 45,
+          "maxPossibleFootGap": -0.0009978264570236206
+        }
+      },
+      "clearance": "clear",
+      "wall": {
+        "userFloorMin": -7.450580596923828e-09,
+        "userFloorMax": 0.01505289226770401,
+        "userFloorRays": 507,
+        "backingMin": 0.1535540521144867,
+        "backingMax": 0.21847878396511078,
+        "backingRays": 15,
+        "floorMin": -7.450580596923828e-09,
+        "floorMax": 0.01100216805934906,
+        "floorRays": 135
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ from stock import HERE, mesh
 SRC = dict(coldbrine=HERE, marshgate=HERE.parent/"marshgate")
 sys.path.insert(1, str(SRC["marshgate"]))
 # place: {module: files its models hang on}
-FILES = dict(marshgate=dict(hedge=("hedge",), house=("house", "hedge")), coldbrine=dict(pans=("pans",), yard=("yard",), rocks=("rocks", "salt")))
+FILES = dict(marshgate=dict(hedge=("hedge",), house=("house", "hedge")), coldbrine=dict(pans=("pans",), yard=("yard",), rocks=("rocks", "salt"), joinery=("joinery", "salt")))
 ROOT = ("land", "stock")
 
 

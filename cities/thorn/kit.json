@@ -1,12 +1,21 @@
 {
-  "libraries": ["blackwood", "thornmarsh"],
-  "driver": "thorn_site",
+  "libraries": [
+    "blackwood",
+    "thornmarsh"
+  ],
+  "materialRecipes": [
+    "gilt",
+    "dreslime",
+    "dresochre"
+  ],
+  "driver": "thorn_district",
   "sourceFolders": [
     "workshop/site",
     "workshop/market",
     "workshop/construction",
     "workshop/finishes",
     "workshop/export",
-    "workshop/access"
+    "workshop/access",
+    "workshop/palace"
   ]
 }

@@ -1,0 +1,224 @@
+{
+ "patina": {
+  "sha256": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   17.910098045219044,
+   15.146383300449044
+  ],
+  "horizontalOverVertical": 1.1824669751153112
+ },
+ "freestone": {
+  "sha256": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   14.366824908291777,
+   14.53359718762133
+  ],
+  "horizontalOverVertical": 0.988525051494368
+ },
+ "worn": {
+  "sha256": "c4d899246493762da1781a13b824e8678405327f05a8b73c1d6ee0831e6aee4c",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   19.272533271847674,
+   19.350539143502214
+  ],
+  "horizontalOverVertical": 0.9959688011235215
+ },
+ "plaster": {
+  "sha256": "ac98b19880b1fb99e6c82b3ae8b529e80fd9ce66f4bbc7820bf0b7e14cda637a",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   46.63497336416381,
+   44.803644730820906
+  ],
+  "horizontalOverVertical": 1.0408745459068225
+ },
+ "ochre": {
+  "sha256": "2666c519b3eca8df06ee8f0dc3b725e669c22b4ba8f87a5b81729287fdd4a4b5",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   29.96937689379935,
+   27.912006960352286
+  ],
+  "horizontalOverVertical": 1.0737091365866116
+ }
+}
+/tmp/dres-seat 0 {
+ "mesh": "d674e65d01dd7adc8dba8b7de835038849c7be68c398b3de95c1bfe53a45f5c5",
+ "atlas": "644d6fecb34583bc46e82763b47176e67c7c903f5b36844b27aa8a47487f2083",
+ "patina": {
+  "count": 500,
+  "area_m2": 43.16582515187602,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.009022811130695,
+   1.0196252343868428,
+   1.0282099865376753
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9497276524109355,
+   2.0425261772903416
+  ],
+  "xyProjectionResidualMm95Max": [
+   3.607148519645655,
+   4.830647557014719
+  ]
+ },
+ "freestone": {
+  "count": 48,
+  "area_m2": 4.215307663299752,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0082382149268123,
+   1.0235307252779051,
+   1.0250839088896055
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.956024576596201,
+   2.0352742656846687
+  ],
+  "xyProjectionResidualMm95Max": [
+   1212.2646565320367,
+   1213.430301138744
+  ]
+ }
+}
+/tmp/dres-seat 1 {
+ "mesh": "9af64a9ed1a625d624aa09b833aa4769d8f65f5adab555cf6f5c2c189f0c4403",
+ "atlas": "644d6fecb34583bc46e82763b47176e67c7c903f5b36844b27aa8a47487f2083",
+ "patina": {
+  "count": 172,
+  "area_m2": 44.677966551731764,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058785616676853,
+   1.0104808062383315,
+   1.017784384674505
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9793247685882687,
+   2.0292076673752333
+  ],
+  "xyProjectionResidualMm95Max": [
+   3.607484438719943,
+   4.518796901351555
+  ]
+ },
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.360048201740275,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.005805551345992,
+   1.010223483348768,
+   1.0103913436376581
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9860003419439698,
+   2.0170036327647316
+  ],
+  "xyProjectionResidualMm95Max": [
+   986.2099205209587,
+   987.6758033389676
+  ]
+ }
+}
+freestone samples 8 over .005 8 min,median,max cycles [0.07041789 0.40184022 0.46396412]
+patina samples 86 over .005 0 min,median,max cycles [3.97189532e-05 6.46063329e-04 1.88840292e-03]
+/tmp/dres-seat-game 0 {
+ "mesh": "65d12351c31ae1ec9a866ed8f36990c504b5867291f7bce5b70ebf0cf7c6a09a",
+ "atlas": "13916a350ff446521c958f3d76f0ef85d198ae6c2c41544b09c04379b0badce6",
+ "patina": {
+  "count": 172,
+  "area_m2": 43.166399563274894,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0060589007462144,
+   1.011444556408979,
+   1.018205948664456
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.980497389881529,
+   2.0290959932682204
+  ],
+  "xyProjectionResidualMm95Max": [
+   3.593423136472866,
+   4.830647557014719
+  ]
+ },
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.215611964879621,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0059280362827352,
+   1.0103533985471345,
+   1.0105198771222892
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9858460013425847,
+   2.0160801152822607
+  ],
+  "xyProjectionResidualMm95Max": [
+   1210.5667787641814,
+   1212.141090027907
+  ]
+ }
+}
+/tmp/dres-seat-game 1 {
+ "mesh": "a6175d27cbb28fb788248558bef12c7c3983fa9788f4ab5e62277fb2e197e7ff",
+ "atlas": "13916a350ff446521c958f3d76f0ef85d198ae6c2c41544b09c04379b0badce6",
+ "patina": {
+  "count": 172,
+  "area_m2": 44.677966551731764,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058785616676853,
+   1.0104808062383315,
+   1.017784384674505
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9793247685882687,
+   2.0292076673752333
+  ],
+  "xyProjectionResidualMm95Max": [
+   3.607484438719943,
+   4.518796901351555
+  ]
+ },
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.360048201740275,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.005805551345992,
+   1.010223483348768,
+   1.0103913436376581
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9860003419439698,
+   2.0170036327647316
+  ],
+  "xyProjectionResidualMm95Max": [
+   986.2099205209587,
+   987.6758033389676
+  ]
+ }
+}
+freestone samples 8 over .005 8 min,median,max cycles [0.0709913  0.40152087 0.46473684]
+patina samples 86 over .005 0 min,median,max cycles [8.88966258e-06 1.33797157e-04 3.56865688e-04]

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 158, in <module>
+    p=argparse.ArgumentParser();p.add_argument('out',type=Path);run(p.parse_args().out)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 149, in run
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelf',3.409,[7.1,-3.2])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 74, in run_one
+    pose,wall,floors=candidates(folder,record,model,key,level,np.array(preferred))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 68, in candidates
+    raise ValueError(('no measured shelf wall bay',record['shell'],level))
+ValueError: ('no measured shelf wall bay', 'HomeThorn_Ulvarys', 3.409)

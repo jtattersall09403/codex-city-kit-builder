@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Tall blue lapped crown left and frieze",
+  "image": "roof-near.jpg",
+  "rect": [
+   0,
+   0.15,
+   0.205,
+   0.62
+  ],
+  "note": "True cap shoulders, rounded gilt cuffs and raised leading are now present. Aged metal more coherent with study.",
+  "defects": [
+   "Roof sheet lap lines remain low in diffuse contrast; no individual stud marks."
+  ],
+  "missing": false
+ },
+ "B1": {
+  "feature": "Tall blue right return and apex",
+  "image": "front-near.jpg",
+  "rect": [
+   0.205,
+   0.125,
+   0.235,
+   0.265
+  ],
+  "note": "Gilt meridian highlights and finial now warm gold. Grey shows physical lobed foot.",
+  "defects": [
+   "Study has more slender ribs, finer plated divisions and larger finial lobes."
+  ],
+  "missing": false
+ },
+ "C1": {
+  "feature": "Broad gilt cap left and finial",
+  "image": "roof-near.jpg",
+  "rect": [
+   0.25,
+   0.15,
+   0.49,
+   0.67
+  ],
+  "note": "New muted aged gilt source reads gold and receives the warm specular shader in native export. Actual formed surface and ribs preserved mid.",
+  "defects": [
+   "Offline diffuse-only roof is too flat and mottled compared with study metal sheen. Individual sheet seam and fixing heads need better relief."
+  ],
+  "missing": false
+ },
+ "D1": {
+  "feature": "Broad dome right return and crown moulding",
+  "image": "front-near.jpg",
+  "rect": [
+   0.64,
+   0.19,
+   0.2,
+   0.27
+  ],
+  "note": "True rounded rim and cuffs, frieze lead thicker than prior pass.",
+  "defects": [
+   "Study cornice has richer carved sections and roof overlaps more visually explicit."
+  ],
+  "missing": false
+ },
+ "A2": {
+  "feature": "Tall lancet, cut wall panel and left doorway jamb",
+  "image": "front-near.jpg",
+  "rect": [
+   0.17,
+   0.34,
+   0.15,
+   0.45
+  ],
+  "note": "True lancet opens through shell; uninscribed lozenge panel now actual geometry. Lantern bracket still seated in fixture.",
+  "defects": [
+   "Study panel larger and integrated directly into stone field, no external frame. Wall and trim needs warmer richer chipped limestone."
+  ],
+  "missing": false
+ },
+ "B2": {
+  "feature": "Tall arch return shoulder and wall panel",
+  "image": "front-near.jpg",
+  "rect": [
+   0.24,
+   0.36,
+   0.2,
+   0.46
+  ],
+  "note": "Recessed profile and true opening. Two triangular holes and relief panel visible.",
+  "defects": [
+   "Thicker carved voussoir and horizontal hairlines at outer trim remain to refine."
+  ],
+  "missing": false
+ },
+ "C2": {
+  "feature": "Broad left lancet and carved lozenge",
+  "image": "front-near.jpg",
+  "rect": [
+   0.48,
+   0.38,
+   0.18,
+   0.42
+  ],
+  "note": "Lancet visible. Short broad form omits flank panel when current safe bounds intersect opening clearance.",
+  "defects": [
+   "Study lozenge not present in short broad form; alternative tall gold panel present. Need fit one exact larger version without clipping opening."
+  ],
+  "missing": true
+ },
+ "D2": {
+  "feature": "Broad door arch and right jamb",
+  "image": "head-near.jpg",
+  "rect": [
+   0.045,
+   0.03,
+   0.91,
+   0.92
+  ],
+  "note": "Actual deep arch throat and fixed trial slab. Human-height camera confirms thickness/clear access.",
+  "defects": [
+   "Study has carved altar niche and stepped moulding; trial chamber is empty/plain."
+  ],
+  "missing": false
+ },
+ "A3": {
+  "feature": "Tall weathered base and collar blocks",
+  "image": "front-near.jpg",
+  "rect": [
+   0.17,
+   0.67,
+   0.235,
+   0.27
+  ],
+  "note": "Actual raised masonry shoulders and joints, coherent single stone batch.",
+  "defects": [
+   "Study plinth stronger nose and weathered discrete stone blocks. Actual footing partly smooth."
+  ],
+  "missing": false
+ },
+ "B3": {
+  "feature": "Tall two steps, interior and between shafts",
+  "image": "front-near.jpg",
+  "rect": [
+   0.27,
+   0.67,
+   0.23,
+   0.32
+  ],
+  "note": "Actual two step climb, passage, floor and broad gap. Study composition now has a neutral paved coupon.",
+  "defects": [
+   "Actual interior offering ledge simple, no panelled recess; plinth treads need richer individual courses."
+  ],
+  "missing": false
+ },
+ "C3": {
+  "feature": "Broad left footing and entrance approach",
+  "image": "front-near.jpg",
+  "rect": [
+   0.48,
+   0.66,
+   0.255,
+   0.29
+  ],
+  "note": "True two tread approach and low block collar.",
+  "defects": [
+   "Plinth toe profile flat, interior wall unworked, pavement simple trial."
+  ],
+  "missing": false
+ },
+ "D3": {
+  "feature": "Broad right base, plinth and pavements",
+  "image": "front-near.jpg",
+  "rect": [
+   0.72,
+   0.65,
+   0.26,
+   0.33
+  ],
+  "note": "Actual coherent low collar weather, real integrated geometry.",
+  "defects": [
+   "Study wider worn bevels and stronger block relief; current pavement baseline lacks authored precinct drainage."
+  ],
+  "missing": false
+ }
+}

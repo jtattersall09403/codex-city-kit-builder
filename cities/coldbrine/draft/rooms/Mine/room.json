@@ -254,8 +254,8 @@
   ],
   "window": [
    [
-    -4.3,
-    -9.9,
+    -4.0,
+    -9.1,
     4.65
    ],
    [
@@ -358,14 +358,14 @@
   ],
   "lair": [
    [
-    -29.5,
-    7.8,
+    -31.3,
+    8.0,
     2.0
    ],
    [
-    -33.2,
+    -32.5,
     3.4,
-    1.0
+    0.8
    ],
    15
   ],
@@ -420,6 +420,45 @@
     1.2
    ],
    15
+  ],
+  "bin": [
+   [
+    -6.0,
+    0.9,
+    2.15
+   ],
+   [
+    -8.4,
+    3.3,
+    0.9
+   ],
+   16
+  ],
+  "bench": [
+   [
+    -15.4,
+    21.9,
+    2.3
+   ],
+   [
+    -17.8,
+    19.9,
+    1.0
+   ],
+   16
+  ],
+  "props": [
+   [
+    -17.2,
+    11.6,
+    2.2
+   ],
+   [
+    -20.6,
+    13.1,
+    0.8
+   ],
+   16
   ]
  },
  "uses": [],
@@ -445,9 +484,9 @@
    "id": "landing",
    "role": "store",
    "position": [
-    -7.4,
+    -7.6,
     0.8,
-    0.468,
+    0.469,
     -1.5708
    ],
    "extent": [
@@ -461,13 +500,13 @@
    "id": "bench",
    "role": "store",
    "position": [
-    -17.7,
-    20.0,
-    0.6,
-    0.0
+    -15.1,
+    20.4,
+    0.602,
+    1.5708
    ],
    "extent": [
-    1.5,
+    1.2,
     0.6,
     0.8
    ],
@@ -477,31 +516,15 @@
    "id": "seat",
    "role": "seat",
    "position": [
-    -16.8,
-    19.3,
-    0.586,
+    -16.5,
+    18.4,
+    0.602,
     0.0
    ],
    "extent": [
     0.6,
     0.6,
     0.5
-   ],
-   "built": false
-  },
-  {
-   "id": "cart",
-   "role": "store",
-   "position": [
-    -16.5,
-    20.3,
-    0.6,
-    0.2
-   ],
-   "extent": [
-    1.2,
-    0.7,
-    0.8
    ],
    "built": false
   },
@@ -525,10 +548,10 @@
    "id": "face-cask",
    "role": "store",
    "position": [
-    -17.5,
-    21.6,
-    0.6,
-    -1.5708
+    -15.3,
+    19.5,
+    0.603,
+    1.5708
    ],
    "extent": [
     0.6,
@@ -582,6 +605,54 @@
     0.6,
     0.6,
     0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "bin",
+   "role": "store",
+   "position": [
+    -8.12,
+    3.05,
+    0.444,
+    -1.5708
+   ],
+   "extent": [
+    2.02,
+    0.9,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "work",
+   "role": "station",
+   "position": [
+    -17.38,
+    20.3,
+    0.6,
+    -1.77
+   ],
+   "extent": [
+    1.95,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "props",
+   "role": "store",
+   "position": [
+    -19.8,
+    12.55,
+    0.607,
+    0.1
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.7
    ],
    "built": false
   },
@@ -723,7 +794,7 @@
    "at": [
     -21.3,
     5.0,
-    1.096
+    1.307
    ],
    "turn": 0.1,
    "why": "one of the nine, where the roof caught them",
@@ -735,7 +806,7 @@
    "at": [
     -19.4,
     5.3,
-    0.93
+    0.856
    ],
    "turn": 1.3,
    "why": "one of the nine, where the roof caught them",
@@ -919,7 +990,7 @@
    "at": [
     -19.9,
     5.6,
-    1.015
+    0.895
    ],
    "turn": 0.9,
    "why": "on the fourth's ankle: he was never let off it"
@@ -1507,48 +1578,6 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/55d5b8fe34a3fdee",
-   "mesh": "ARGCbMineCrust7",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/65e4a211f90d1da5",
-   "mesh": "ARGCbMineCrust8",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/28f095241bde0118",
-   "mesh": "ARGCbMineCrust9",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
    "id": "coldbrine/94d17187bc8c64d0",
    "mesh": "ARGCbMineStair",
    "type": "STAT",
@@ -1689,6 +1718,20 @@
    "section": "coldbrine/Mine"
   },
   {
+   "id": "coldbrine/ed42054f34599e27",
+   "mesh": "ARGCbMineBroken3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
    "id": "coldbrine/3a8935da594d6a20",
    "mesh": "ARGCbMineFace",
    "type": "STAT",
@@ -1813,14 +1856,59 @@
    "yaw": -5.0124,
    "scale": 1.0,
    "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/54c48338abe5e3a2",
+   "mesh": "ARGCbSaltBin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -570.22,
+    213.64,
+    31.08
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "coldbrine/Mine",
+   "thing": "bin"
+  },
+  {
+   "id": "coldbrine/201b775b7fb33325",
+   "mesh": "ARGCbPackBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1217.3,
+    1421.0,
+    42.0
+   ],
+   "yaw": -1.3716,
+   "scale": 1.0,
+   "section": "coldbrine/Mine",
+   "thing": "work"
+  },
+  {
+   "id": "coldbrine/21b50b3a043796b0",
+   "mesh": "ARGCbPropStack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1385.37,
+    877.94,
+    42.42
+   ],
+   "yaw": -3.2416,
+   "scale": 1.0,
+   "section": "coldbrine/Mine",
+   "thing": "props"
   }
  ],
  "cost": {
-  "triangles": 186645,
-  "draws": 90,
-  "placed": 43,
-  "models": 40,
-  "solids": 2418
+  "triangles": 175745,
+  "draws": 94,
+  "placed": 44,
+  "models": 41,
+  "solids": 2429
  },
  "water": 0.0,
  "water_says": "one level water at z 0 in the round chamber, black and quite calm, 2 metres deep; its bed is ours. It stands at -9.8 to 9.8 in x and y",

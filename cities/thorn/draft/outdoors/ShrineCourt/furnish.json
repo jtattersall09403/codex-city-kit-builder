@@ -1,0 +1,54 @@
+{
+ "room": "ShrineCourt",
+ "about": "offerings along the walls, mats for those who kneel; the pool's edge stays clear",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "rugs-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-1"
+   },
+   "goods": "for sale",
+   "owner": "the shrine's priests",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "rugs-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "rugs-2"
+   },
+   "goods": "for sale",
+   "owner": "the shrine's priests",
+   "amount": "some",
+   "why": "laid out on the mat to be looked at"
+  },
+  {
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tall-jar-1-spot"
+   },
+   "user": "the shrine's priests",
+   "why": "water or oil, by the wall",
+   "pose": [
+    2.891,
+    -4.468,
+    -0.0,
+    5.4105
+   ],
+   "form": "ware:OilJar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

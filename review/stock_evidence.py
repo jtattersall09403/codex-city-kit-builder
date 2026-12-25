@@ -130,9 +130,15 @@ def lenses(site,extras,maps=None,galleries=()):
                 if None in cache[mat] or hashes!=cache[mat]:state='maps changed'
                 if mat in finish.STAINS and d.get('pigments',{}).get(mat)!=stain_digest(mat):
                     state='pigment changed'
-            if 'leafcards' in d['materials'] or 'cutout' in d:
-                if not d.get('alphaSHA256') or d['alphaSHA256']!=digest(maps/'leafcards_a.png'):
-                    state='mask changed'
+            if set(d['materials'])&{'leafcards','ricecards'} or 'cutout' in d:
+                stamp=d.get('alphaSHA256')
+                if isinstance(stamp,dict):
+                    valid=(bool(stamp) and set(stamp)<={'leafcards','ricecards'} and
+                           (set(d['materials'])&{'leafcards','ricecards'})<=stamp.keys() and
+                           all(value and value==digest(maps/(key+'_a.png')) for key,value in stamp.items()))
+                else:
+                    valid=bool(stamp) and 'ricecards' not in d['materials'] and stamp==digest(maps/'leafcards_a.png')
+                if not valid:state='mask changed'
         row=dict(file=str(path),image=d.get('imageSHA256'),status=state,groups=len(d.get('exposed',[])))
         records.append(row)
         if state=='unmatched':by[d['zone'],d['key'],d['lod'],d['geometry']].append((d,row))

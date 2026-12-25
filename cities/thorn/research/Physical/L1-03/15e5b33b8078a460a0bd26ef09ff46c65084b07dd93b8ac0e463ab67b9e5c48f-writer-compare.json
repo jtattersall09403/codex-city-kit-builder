@@ -1,0 +1,43 @@
+{
+  "defaultFields": [
+    "freestone",
+    "ivory",
+    "basalt",
+    "leaf",
+    "amber",
+    "glaze",
+    "madder",
+    "shadow",
+    "moss",
+    "ashlar",
+    "flags"
+  ],
+  "oldProfiles": 44,
+  "equalScaleMetadata": 44,
+  "writer": {
+    "--finish-v1": {
+      "byteIdentical": true,
+      "sha256": "6457800ec1028473b9d7f9321b59872e67d39a81b0c9b87080297fe0f74665af",
+      "bytes": 20661,
+      "shapes": 45
+    },
+    "--finish-v2": {
+      "byteIdentical": true,
+      "sha256": "64d711d76c66ff39a221870fcd6196f13f6c8e88d44c2ee9ed1ef133acbd5d22",
+      "bytes": 21201,
+      "shapes": 45
+    },
+    "--finish-v3": {
+      "byteIdentical": true,
+      "sha256": "3d5bdfcb476a383ce5c8eab30bc68e4e5bc7b9ea96994848ef0b7eea05ddab22",
+      "bytes": 20685,
+      "shapes": 45
+    },
+    "--lod": {
+      "byteIdentical": true,
+      "sha256": "41fddac88907f06e4098428e5a8004396be3b5c3597cbf59c91ad8387e608358",
+      "bytes": 20621,
+      "shapes": 45
+    }
+  }
+}

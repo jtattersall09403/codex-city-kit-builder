@@ -1,0 +1,186 @@
+{
+ "A1": {
+  "feature": "Upper gallery rail left corner and open sky",
+  "image": "hearing.jpg",
+  "rect": [
+   0.11,
+   0.325,
+   0.215,
+   0.18
+  ],
+  "note": "Actual raised terrace rail and masonry post silhouette. Two adjacent crossed panels now joined in each bay; near coping has true cut joints.",
+  "defects": [
+   "Study top corner has taller head platform and more variable stone joints. Actual cross sections are thinner."
+  ],
+  "missing": false
+ },
+ "B1": {
+  "feature": "Upper coping and enclosed gallery silhouette",
+  "image": "hearing.jpg",
+  "rect": [
+   0.245,
+   0.39,
+   0.22,
+   0.14
+  ],
+  "note": "Real sky-visible open guard with intervening piers; roof soffit below is seated along the posts.",
+  "defects": [
+   "Study broader cap and stronger chamfers, more open carven slots. Actual rail roof level remains simply capped."
+  ],
+  "missing": false
+ },
+ "C1": {
+  "feature": "Left bronze crest vane and cap",
+  "image": "crest.jpg",
+  "rect": [
+   0.205,
+   0.302,
+   0.32,
+   0.59
+  ],
+  "note": "Exact original stepped bronze crest and cut stone seat; crown remains identical to previous model.",
+  "defects": [
+   "Gold bronze still has diffuse weathering only, study catches individual edges more strongly."
+  ],
+  "missing": false
+ },
+ "D1": {
+  "feature": "Right crest and keyed crown frieze",
+  "image": "crest.jpg",
+  "rect": [
+   0.475,
+   0.3,
+   0.33,
+   0.59
+  ],
+  "note": "Original crest and actual stone square fret strip still visible. Top silhouette matches the original architecture at both cuts.",
+  "defects": [
+   "Study crown has deeper stepped reglets and angular fret blocks; triangular vents below actual fret band have shallow closed insets, not functioning openings."
+  ],
+  "missing": false
+ },
+ "A2": {
+  "feature": "Gallery carved capital, canopy and dark fanlight",
+  "image": "gallery-close.jpg",
+  "rect": [
+   0.0,
+   0.06,
+   0.93,
+   0.88
+  ],
+  "note": "New timber capital and keyed carved insert seated against post, knee braces and the original eave beam. Deep shaded human-height reveal.",
+  "defects": [
+   "Actual canopy roof underside remains a large flat face with only partially visible joist ends; study has thicker corbels.",
+   "Lattice correspondence is separately close in B2, not visible at this sheltered camera."
+  ],
+  "missing": false
+ },
+ "B2": {
+  "feature": "Joined lower lattice, coping, red cornice and masonry",
+  "image": "lower-left.jpg",
+  "rect": [
+   0.018,
+   0.015,
+   0.941,
+   0.31
+  ],
+  "note": "Actual two-X guardwork close and in daylight. Solid posts, cap, two real crossed members and intermediate rib; madder band and splash stand below. Gallery fanlights and capital joinery are examined in A2 and A1.",
+  "defects": [
+   "Study rail has interlaced diagonals and narrower openings; actual two-X pattern is sparser. Cornice stain and irregular repair are comparatively uniform."
+  ],
+  "missing": false
+ },
+ "C2": {
+  "feature": "Battered pylon collar and carved shoulder",
+  "image": "side.jpg",
+  "rect": [
+   0.27,
+   0.03,
+   0.56,
+   0.6
+  ],
+  "note": "New connected upper moulding and lower diamond relief follow actual sloped bearing and return around corner; ray measurements confirm relief.",
+  "defects": [
+   "Study carved crossed interlace is more continuous and heavier. Actual relief uses individual diamonds, plaster field still broad.",
+   "Grey pass gives 19mm of ornament relief on 40mm side facing; study much deeper interlaced sculpture."
+  ],
+  "missing": false
+ },
+ "D2": {
+  "feature": "Pointed deep pylon bore, outer rib and terrace protection",
+  "image": "roof.jpg",
+  "rect": [
+   0.24,
+   0.0,
+   0.72,
+   0.92
+  ],
+  "note": "True fitted crown bore with visible depth, jamb lip, seat and same 5.7m full passage.",
+  "defects": [
+   "Study deep arch is shown only in elevation; actual interior has large mottled plaster planes. More carved stone profiles and varied repairs are needed."
+  ],
+  "missing": false
+ },
+ "A3": {
+  "feature": "Lower timber leaf, masonry jambs and radial fanlight",
+  "image": "lower-left.jpg",
+  "rect": [
+   0.024,
+   0.29,
+   0.456,
+   0.655
+  ],
+  "note": "Door and stone reveal are physically seated in wall with separate native-sized leaf; bronze fanlight spokes now span actual pointed head.",
+  "defects": [
+   "Study has heavier door lintel straps and cut jamb blocks; source is less ornate. Black glazing uses closed opaque plane."
+  ],
+  "missing": false
+ },
+ "B3": {
+  "feature": "Lower walk-through arcade and supported pavement",
+  "image": "lower-left.jpg",
+  "rect": [
+   0.413,
+   0.29,
+   0.49,
+   0.655
+  ],
+  "note": "True arcade leads to occupied floor; verified both geometry streams. Thick arch ring and stone splash define facade.",
+  "defects": [
+   "Study distinct rough ashlar inner course, larger keys and larger weathered brick loss; actual visible inside is plain textured plaster.",
+   "Look through reveals actual flat plaster lining and a single upper deck soffit; study stronger inner arch stones."
+  ],
+  "missing": false
+ },
+ "C3": {
+  "feature": "Quarry-glazed window, fanlight and stained plinth",
+  "image": "arcade.jpg",
+  "rect": [
+   0.063,
+   0.22,
+   0.46,
+   0.69
+  ],
+  "note": "Actual new bronze radial bars are clearly visible; glass below reuses measured quarry stock and returned sill over wet base courses.",
+  "defects": [
+   "Study masonry joints and localized broken plaster are sharper; observed minor seam in independent wall spans, sill comparatively square."
+  ],
+  "missing": false
+ },
+ "D3": {
+  "feature": "Right arcade, splash course and street edge",
+  "image": "lower-right.jpg",
+  "rect": [
+   0.0,
+   0.26,
+   0.99,
+   0.71
+  ],
+  "note": "Actual broad arcade and corner bearing at upper landing, no invented open gap; same lower building construction and connected flag apron.",
+  "defects": [
+   "Study flags more irregularly stained, arcade reveal stone more detailed. Site drainage and furnishing not present in this coupon.",
+   "Roof water outlet currently ends at a separate fitting; no vertical drainage network or occupation yet."
+  ],
+  "missing": false
+ }
+}

@@ -1,0 +1,34 @@
+# Dres blade entry, v3 comparator
+
+This is a stock trial. The derived study is the left 724 × 724 panel of the new 2172 × 724 triptych. See PLAN.md for the preceding v2 measurement, dimensional targets and budget. Narrow34 names the group. Its blade is **3.2 m canted**, while Standard is **4.0 m neutral**. Both stand 4.0 m high, facing −Y.
+
+Run sections.py with the original v2 batch root to recover before.jsonl. From the workshop root run test_dres_blade.py and repeat.py with the workshop dependencies available, saving stdout in report.jsonl and repeat.jsonl. The 16 source and game cuts across both widths and both stances hold 60.86–63.38° breaks on the central arris where the two lower v2 sections read 0°. The toe to upper step repeat gap grows from 104–106 to 169–173 mm narrow and 413–415 to 477–479 mm standard. Bearing penetration measures 11.13–17.59 mm, amber backing lies 119.77–120.32 mm behind the wall face. A pilot source plate bulged by 4.88 mm. The final guide constrains the plate. The repeat test uses all sixteen ordered neighbours at the wall, plate and dado. The 14.4 m row costs 7,424 near and 3,056 mid triangles without burial, 24 groups and 92 boxes before packing. It tests seams, not the visual rhythm of an occupied street.
+
+## Export
+
+The separate blade-only run reused the export team's decoder and ray routine, so it checks repeatability of that method. Four NIFs match their corresponding batch files byte for byte. Each has six visual groups with 1,856 triangles near or 764 mid. Near has 276 collision triangles in 23 boxes, layer 1. No measured corner change, worst UV phase error below .000972, normal component error below .003922, no inverted UV turns. Hull discrepancy below .000112 mm. Each near throat passes 153 upward and 135 transverse ray stations on both rendered and collision geometry. The v2 omissions on the rear face at Y=.345 m are gone. Minimum visual width exceeds 1.49697 m, headroom exceeds 2.83096 m for probes within ±32/70 m. The conservative 1.46 × 2.08 m core clears both hull and visual bounds. No claim for runtime collision, lights, door travel, staged LOD switch or world LOD.
+
+## Visual correspondence
+
+Run python see.py BATCH_V3 TRIPTYCH OUTPUT to recover the crops. views/opened.json records all 72 cell coordinates and hashes plus camera, atlas and image receipts. The first tile is the native study, the next two are native grey and finish and the last two enlarge each actual by two using nearest sampling. Opened all twelve cells in both widths of Line-0, forced Line-1 and held-back Back-0. Columns follow the **same physical side** from behind, so their screen order reverses on Back. The study only shows the front. Rear observations concern the corresponding returns and omissions. The street floor in these tests is a witness surface.
+
+| Cell | Line near and forced mid, both widths | Held-back rear near, both widths |
+|---|---|---|
+| A1 | Oak top overhang reads in grey and brown finish. Missing study corbel. Left grille bright near, partly hidden by narrow lean, disappears at mid. Top band in heavy shadow. | Flat dark plate over ochre. Pinhole marks down the outer edge. No view through the amber backing. |
+| B1 | Left ascent to pointed crown makes a strong dark return. Gilt thread drops at mid. Standard shows a fine spot on the field. | Point closes cleanly in grey with a dark inside face and narrow trailing rim. |
+| C1 | Right arch shoulder reads in lit grey and dark stone. Narrow has a small mark. Ochre lacks the reference stain contrast. | Thin opposite return remains legible against sky, with little surface variation above. |
+| D1 | Right grille clearer than the left on narrow. Lost diagonals at mid. Missing corner grain and stub bracket. | Bright side reveal meets adjacent projecting stock against sky. Dark rear plate but no projecting bracket of its own. |
+| A2 | Bright collar interrupts a sharp left ridge on both cuts. Narrow shaft leans inward more. Upper reverse sweep is weak. | Plain shadowed plaster with little black vertical flecks at the concealed vent boundary. |
+| B2 | Left leg has a shallow metal line against black stone and intermittent dark ticks in grey. Mid retains recessed step without metal. | Broad inner cheek lights in grey. Brown-grey stone finish has no block courses. |
+| C2 | Right leg recedes into collar shadow. Lining continues through spring with no joints like those in the study. | Far return is a fine dark line on ochre continuing past spring. Clear sky through opening. |
+| D2 | Collar and mottled red face hold both cuts but upper shaft looks almost straight. Vertical dotted seam clearer on Standard. | Narrow exposes the red flank and a sliver of gilt collar beyond the return. Standard mostly hides it. Marks on plaster. |
+| A3 | Toe steps forward in grey. Cut loss softens the ledge, dark finish unjointed and clean. | Rear wall dies into the floor with no visible exterior shoe here. Ground shadow reaches across the test apron. |
+| B3 | Small grey dashes along inner lip near. Gold reaches the threshold, mid loses it and keeps the dark basalt step. | Toe glimpsed through opening on both rigs. Stepped profile clearer in grey. |
+| C3 | Open path with diagonal shadow. Boot shifted toward D3. No wet paving or planting. | Shadow across bare path, narrow rim reaches floor with no raised tread. |
+| D3 | Low dado and two boot courses. Narrow shadow conceals part of joint. Missing vines and splashed base. | Outside toe projects beyond sunlit side face. Narrow shows more flank and red shaft above it. |
+
+## Detail and next trial
+
+Opened full native 896 × 672 grey and finish pairs for BladeStandard and BladeNarrow both cuts, listed in detail.sha256. The sharp ridge, dark recessed lip and amber reads survive close inspection. Mid simplifies the vents to rectangular amber slots, erases the gilded arch line and reduces boot bevels. There is still a conspicuous stepped silhouette and shoulder band. The narrowed vent on the left almost vanishes behind the shaft. The right plaster line has dark pin marks on both cuts.
+
+Manual near ridge traces in screen pixels from top to shoulder, for direction only given different perspectives. The study left ridge turns from (152,104) to (158,171) then (109,282) and (105,333). Standard runs (277,119), (276,176), (251,278), (247,311). Study right moves from (507,84) to (517,155) then (476,270) and (471,333). Standard runs (625,90), (625,139), (635,270), (636,303). Narrow right moves (598,92), (603,170), (610,302). The study's upper counterturn is especially weak on the far support. Try pushing both ridges further streetward around the shoulder, drawing the upper neck inward and flaring back into the plate, then measuring again from both obliques. Preserve the opening and vent sightline. A single repeated module with the same unmarked bases and plaster fields will still look mechanical. Keep this in development.

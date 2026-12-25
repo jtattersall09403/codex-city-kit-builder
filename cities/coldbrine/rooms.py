@@ -142,10 +142,19 @@ def pan(M, R, g, i, x):
             M.tris(WALL, t, [(v[0]/4.+i*.3, v[1]/4.) for v in t], [(.60, .56, .52)]*3)
         M.solid((c, y, h/2), (.40, d+.1, h))
         lump(M, R, (c+R.uniform(-.05, .05), y-d/2-.12, .0), R.uniform(.16, .3), .07)
-    M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
+    U, V = np.meshgrid(np.linspace(x-w/2+.3, x+w/2-.3, 7), np.linspace(y-d/2-.1, y+d/2+.1, 11), indexing="ij")      # the bed of the trench: fieldstone laid flat and burnt black, worn hollow under the fire
+    B = np.stack([U, V, .014+.012*np.sin(U*11+i)*np.sin(V*9+i*2)], -1)
+    M.grid(WALL, B, B[..., :2]/2.6+i*.3, (.17+.07*np.sin(U*7+V*5+i))[..., None]*np.array((1., .93, .87)), True, flip=np.cross(B[1, 0]-B[0, 0], B[0, 1]-B[0, 0])[2] > 0)
     gr = rand(f"hearth{i}")                                # what is new here draws its own numbers, so that the rest lies as it lay
-    G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .010+h) for a in np.linspace(0, math.tau, 13)] for q, h in ((1., 0.), (.74, .022), (.40, .034), (.01, .036))])
-    M.grid(FLOOR, G, G[..., :2]/4., np.array([.16, .30, .42, .40])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
+    G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .006+h+(.012*math.sin(a*5+q*9+i) if q > .1 else 0)) for a in np.linspace(0, math.tau, 13)] for q, h in ((.80, 0.), (.60, .026), (.34, .040), (.01, .044))])
+    M.grid(FLOOR, G, G[..., :2]/4., np.array([.07, .13, .20, .17])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
+    ge, rk = np.random.default_rng(700+i), rand(f"coal{i}")                      # charcoal and half-burnt ends in it, and flat stones where the stoker kneels
+    for k in range(26):
+        a, q = ge.uniform(0, math.tau), ge.uniform(.15, 1.)**.6
+        s_ = ge.uniform(.018, .048)
+        stone(M, (x+.50*q*math.cos(a), y-.30+.70*q*math.sin(a), .03), (s_*1.5, s_, s_*.8), rk, ge.uniform(.16, .34))
+    for k in range(5):
+        stone(M, (x-.48+k*.24, y-d/2-.10+ge.uniform(-.03, .03), .008), (ge.uniform(.11, .135), ge.uniform(.09, .13), .035), rk, ge.uniform(.32, .5))
     for s in (-1, 1):                                      # each bank ends in stones that turn the corner, not in a cut face
         for r_, z in enumerate(np.arange(.02, top-.42, .17)):
             for e in (-1, 1):
@@ -252,7 +261,7 @@ def pan_house():
         y0 = R.uniform(-1.9, -1.2)
         for span in (R.uniform(1.3, 1.9), R.uniform(1.2, 1.7)):       # salt that has dried along the belly of the beam, and hangs from it in short thick teeth
             ys = np.linspace(y0, y0+span, 8)
-            salt.crust(M, [np.array([x+.012*math.sin(q*7), q, under(q)]) for q in ys], (0, 0, -1), .085*np.array([.45, .9, 1.05, .9, 1.1, .95, .8, .4]), .045*np.array([.5, 1., 1.2, .9, 1.2, 1., .8, .5]), sink=.05, seed=int(100+x*10+y0*7))
+            salt.crust(M, [np.array([x+.012*math.sin(q*7), q, under(q)]) for q in ys], (0, 0, -1), .085*np.array([.30, .75, 1.05, .9, 1.1, .95, .65, .25]), .045*np.array([.12, .7, 1.2, .8, 1.2, 1., .5, .08]), sink=.05, seed=int(100+x*10+y0*7))
             for q in ys[1:-1:2]:
                 y, L, e = q+R.uniform(-.06, .06), R.uniform(.06, .22), R.uniform(.7, 1.2)
                 b = under(y)
@@ -318,7 +327,7 @@ def pan_house():
     tube(M, OLD, hand[1:], .040, 6, .85)
     beam(M, hand[0], hand[1]+[0, 0, .05], .09, .09, R, S=O)
     import mine
-    mine.lamp(M, g, (x0+.35, .3, z))
+    mine.lamp(M, g, (x0+.35, .3, z-.012))                   # down in the boards, which lie a few millimetres uneven
     FIRES["PanHouse"].append(dict(id="loft-lamp", kind="candle", at=[round(float(v), 3) for v in mine.LAMPS.pop()], light=True, fixture="built in"))
     # by the door: a trough hewn from one log, for the brine that is carried in
     x, y = 8.15, -1.2
@@ -549,7 +558,8 @@ def shed():
 LEAF = dict(PanHouse=("PanHouseDoor", P_DOOR, P_Y), Hut=("HutDoor", H_DOOR, H_Y), Shed=("ShedDoor", S_DOOR, S_Y))
 MAKE = dict(PanHouse=pan_house, Hut=hut, Shed=shed)
 VIEWS = dict(
-    PanHouse=dict(pans=((8.0, -2.9, 1.9), (-3.5, .6, 1.1), 17), pans2=((-3.2, 2.75, 1.75), (5., -.6, 1.2), 16), loft=((-6.05, -1.9, 4.15), (-8.7, 1.6, 2.9), 14), overpans=((-6.1, -.3, 4.0), (4., .4, .9), 17), door=((2.0, -2.6, 1.8), (8.4, -1.6, 1.1), 15)),
+    PanHouse=dict(pans=((8.0, -2.9, 1.9), (-3.5, .6, 1.1), 17), pans2=((-3.2, 2.75, 1.75), (5., -.6, 1.2), 16), loft=((-6.05, -1.9, 4.15), (-8.7, 1.6, 2.9), 14), overpans=((-6.1, -.3, 4.0), (4., .4, .9), 17), door=((2.0, -2.6, 1.8), (8.4, -1.6, 1.1), 15),
+                  rack=((-2.6, -2.2, 1.8), (1.9, -3.1, .9), 16), stores=((5.4, .9, 1.85), (8.9, 2.2, .7), 15), shelf=((-3.6, 1.9, 1.8), (1.5, 3.3, .8), 16)),
     Hut=dict(room=((2.45, -1.75, 1.85), (-2.0, .6, 1.1), 15), stove=((-2.45, -1.0, 1.8), (2.2, .4, 1.1), 15)),
     Shed=dict(shed_in=((3.7, -2.05, 1.75), (-2.4, 1.0, .7), 15), shed_door=((-3.6, .0, 1.7), (1.8, -1.9, 1.1), 15)))
 DAY = (.86, .93, 1.)

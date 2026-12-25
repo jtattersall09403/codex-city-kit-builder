@@ -1,0 +1,146 @@
+{
+ "width": 960,
+ "height": 720,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "views": {
+  "Bay": [
+   [
+    1.46,
+    0.25,
+    1.6
+   ],
+   [
+    4.32,
+    -1.91,
+    1.44
+   ],
+   22
+  ],
+  "Tally": [
+   [
+    3.18,
+    -1.6,
+    1.6
+   ],
+   [
+    4.6,
+    -1.6,
+    1.87
+   ],
+   33
+  ],
+  "Return": [
+   [
+    3.32,
+    -2.66,
+    1.55
+   ],
+   [
+    4.62,
+    -1.57,
+    1.83
+   ],
+   28
+  ]
+ },
+ "atlas": "09c0c89a2d947e11516e16367d75c353ff90b557edf9dc040af12822fca0364f",
+ "levels": {
+  "0": {
+   "mesh": "f8214b7e209f2068a1fdfe84b0b3d9533966071ebdf1a91efd4d9fb9c2660e89",
+   "triangles": 113329,
+   "frames": {
+    "Bay": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Tally": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Return": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    }
+   }
+  },
+  "1": {
+   "mesh": "b4f3773bc4d917a91bca24cc4b1b74b353a6e5d107b4b5345c10c0fa27723787",
+   "triangles": 11106,
+   "frames": {
+    "Bay": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Tally": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Return": {
+     "covered": 691200,
+     "reverse": 1,
+     "reverseInFloat64": 0,
+     "pixels": [
+      {
+       "pixel": [
+        477,
+        370
+       ],
+       "material": "cord",
+       "primitive": 371,
+       "distance": 1.6523702144622803,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "cord",
+         "primitive": 368,
+         "front": true,
+         "position": [
+          4.568500010477559,
+          -1.605961497174026,
+          1.796124947258564
+         ],
+         "distance": 1.6523702284465431
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "cord",
+         "primitive": 371,
+         "front": false,
+         "position": [
+          4.56850006350534,
+          -1.6059614524056436,
+          1.7961249577122782
+         ],
+         "distance": 1.6523702986279796
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 65,
+         "front": true,
+         "position": [
+          4.570087925615612,
+          -1.6046209094868165,
+          1.79643798336681
+         ],
+         "distance": 1.6544718091730988
+        }
+       ],
+       "spacing": 1.1920928955078125e-07
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,865 @@
+{
+ "scope": "Isolated physical stock; no live game references or runtime activation claims.",
+ "writerSHA256": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "atlas": {
+  "city.json": "258b2ff292c52ee67225e915ac165a57483a386666ceea525aea986f8512e063",
+  "city1.bin": "bed3c0c36990e39617e314e942b29155f7305f119895a377708d8c5be5106118",
+  "city0.bin": "1a2f318fc4a991657924307e348ecfafdb92414610a9b4c0790530bdbb608871"
+ },
+ "keys": {
+  "0": {
+   "file": "ARGGidMarketStele_soil_street.nif",
+   "sha256": "db3771828b157390069cde697328bd97c9378c47acc52f5b9ac88973ac5abd88",
+   "shapes": 11,
+   "vertices": 34266,
+   "renderTriangles": 16038,
+   "collisionTriangles": 132,
+   "collisionLayers": [
+    1
+   ],
+   "bytes": 1198923,
+   "minHalfUVArea2": 1.0438670869916677e-06,
+   "cornerErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.000244140625,
+   "vertexRGBError": 0.0,
+   "shader": [
+    {
+     "material": "earth",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 5.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.2199999988079071,
+     "textures": [
+      "textures\\Argonia\\Gideon\\earth.dds",
+      "textures\\Argonia\\Gideon\\earth_n.dds"
+     ]
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929,
+     "textures": [
+      "textures\\Argonia\\Gideon\\splash.dds",
+      "textures\\Argonia\\Gideon\\splash_n.dds"
+     ]
+    },
+    {
+     "material": "basalt",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 15.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.46000000834465027,
+     "textures": [
+      "textures\\Argonia\\Gideon\\basalt.dds",
+      "textures\\Argonia\\Gideon\\basalt_n.dds"
+     ]
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574,
+     "textures": [
+      "textures\\Argonia\\Gideon\\patina.dds",
+      "textures\\Argonia\\Gideon\\patina_n.dds"
+     ]
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421,
+     "textures": [
+      "textures\\Argonia\\Gideon\\bronze.dds",
+      "textures\\Argonia\\Gideon\\bronze_n.dds"
+     ]
+    },
+    {
+     "material": "quarry",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858,
+     "textures": [
+      "textures\\Argonia\\Gideon\\quarry.dds",
+      "textures\\Argonia\\Gideon\\quarry_n.dds"
+     ]
+    },
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185,
+     "textures": [
+      "textures\\Argonia\\Gideon\\oldstone.dds",
+      "textures\\Argonia\\Gideon\\oldstone_n.dds"
+     ]
+    },
+    {
+     "material": "moss",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 5.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.2199999988079071,
+     "textures": [
+      "textures\\Argonia\\Gideon\\moss.dds",
+      "textures\\Argonia\\Gideon\\moss_n.dds"
+     ]
+    },
+    {
+     "material": "leaf",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 17.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.5199999809265137,
+     "textures": [
+      "textures\\Argonia\\Gideon\\leaf.dds",
+      "textures\\Argonia\\Gideon\\leaf_n.dds"
+     ]
+    },
+    {
+     "material": "madder",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 7.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.28999999165534973,
+     "textures": [
+      "textures\\Argonia\\Gideon\\madder.dds",
+      "textures\\Argonia\\Gideon\\madder_n.dds"
+     ]
+    },
+    {
+     "material": "amber",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 40.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.7200000286102295,
+     "textures": [
+      "textures\\Argonia\\Gideon\\amber.dds",
+      "textures\\Argonia\\Gideon\\amber_n.dds"
+     ]
+    }
+   ],
+   "physical": {
+    "render": {
+     "radialHitRange": [
+      2.2755345702171326,
+      2.428638756275177
+     ],
+     "sweeps": 32,
+     "blocked": 0,
+     "radius": 2.4905474185943604,
+     "zMax": 3.8512206077575684
+    },
+    "collision": {
+     "radialHitRange": [
+      2.2899999618530273,
+      2.478678286075592
+     ],
+     "sweeps": 32,
+     "blocked": 0,
+     "radius": 2.4786781557647095,
+     "zMax": 3.8500000211820007
+    }
+   }
+  },
+  "1": {
+   "file": "ARGGidMarketStele_soil_street_lod_0.nif",
+   "sha256": "37d14b991a48ae26543ada2cdf486e2f4d139632cd85b11afca0ff6560429366",
+   "shapes": 11,
+   "vertices": 17780,
+   "renderTriangles": 8168,
+   "collisionTriangles": 0,
+   "collisionLayers": [],
+   "bytes": 622208,
+   "minHalfUVArea2": 1.6098885680548847e-05,
+   "cornerErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.00024390220642089844,
+   "vertexRGBError": 0.0,
+   "shader": [
+    {
+     "material": "earth",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 5.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.2199999988079071,
+     "textures": [
+      "textures\\Argonia\\Gideon\\earth.dds",
+      "textures\\Argonia\\Gideon\\earth_n.dds"
+     ]
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929,
+     "textures": [
+      "textures\\Argonia\\Gideon\\splash.dds",
+      "textures\\Argonia\\Gideon\\splash_n.dds"
+     ]
+    },
+    {
+     "material": "basalt",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 15.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.46000000834465027,
+     "textures": [
+      "textures\\Argonia\\Gideon\\basalt.dds",
+      "textures\\Argonia\\Gideon\\basalt_n.dds"
+     ]
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574,
+     "textures": [
+      "textures\\Argonia\\Gideon\\patina.dds",
+      "textures\\Argonia\\Gideon\\patina_n.dds"
+     ]
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421,
+     "textures": [
+      "textures\\Argonia\\Gideon\\bronze.dds",
+      "textures\\Argonia\\Gideon\\bronze_n.dds"
+     ]
+    },
+    {
+     "material": "quarry",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858,
+     "textures": [
+      "textures\\Argonia\\Gideon\\quarry.dds",
+      "textures\\Argonia\\Gideon\\quarry_n.dds"
+     ]
+    },
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185,
+     "textures": [
+      "textures\\Argonia\\Gideon\\oldstone.dds",
+      "textures\\Argonia\\Gideon\\oldstone_n.dds"
+     ]
+    },
+    {
+     "material": "moss",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 5.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.2199999988079071,
+     "textures": [
+      "textures\\Argonia\\Gideon\\moss.dds",
+      "textures\\Argonia\\Gideon\\moss_n.dds"
+     ]
+    },
+    {
+     "material": "leaf",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 17.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.5199999809265137,
+     "textures": [
+      "textures\\Argonia\\Gideon\\leaf.dds",
+      "textures\\Argonia\\Gideon\\leaf_n.dds"
+     ]
+    },
+    {
+     "material": "madder",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 7.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.28999999165534973,
+     "textures": [
+      "textures\\Argonia\\Gideon\\madder.dds",
+      "textures\\Argonia\\Gideon\\madder_n.dds"
+     ]
+    },
+    {
+     "material": "amber",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 40.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.7200000286102295,
+     "textures": [
+      "textures\\Argonia\\Gideon\\amber.dds",
+      "textures\\Argonia\\Gideon\\amber_n.dds"
+     ]
+    }
+   ],
+   "physical": {
+    "render": {
+     "radialHitRange": [
+      2.2757057547569275,
+      2.428638756275177
+     ],
+     "sweeps": 32,
+     "blocked": 0,
+     "radius": 2.4904820919036865,
+     "zMax": 3.8512206077575684
+    }
+   }
+  }
+ },
+ "sockets": [
+  [
+   "root-vine-0",
+   -0.7,
+   -1.46,
+   0.413,
+   0.0
+  ],
+  [
+   "vine-node-0-1",
+   -0.5038318140587627,
+   -1.258,
+   0.72,
+   0.0
+  ],
+  [
+   "vine-node-0-2",
+   -0.3341815351128413,
+   -1.2313999999999998,
+   0.96,
+   0.0
+  ],
+  [
+   "vine-node-0-3",
+   -0.21181630605959373,
+   -1.19549,
+   1.23,
+   0.0
+  ],
+  [
+   "vine-node-0-4",
+   -0.14724887199111364,
+   -1.1648999999999998,
+   1.46,
+   0.0
+  ],
+  [
+   "vine-node-0-5",
+   -0.13845775030202748,
+   -1.1303199999999998,
+   1.72,
+   0.0
+  ],
+  [
+   "vine-node-0-6",
+   -0.17132561632806212,
+   -1.0983999999999998,
+   1.96,
+   0.0
+  ],
+  [
+   "vine-node-0-7",
+   -0.2227008347049438,
+   -1.0664799999999999,
+   2.2,
+   0.0
+  ],
+  [
+   "vine-node-0-8",
+   -0.26541820227564944,
+   -1.03722,
+   2.42,
+   0.0
+  ],
+  [
+   "vine-node-0-9",
+   -0.27419008705008274,
+   -1.0052999999999999,
+   2.66,
+   0.0
+  ],
+  [
+   "root-vine-1",
+   1.46,
+   0.7325824080129718,
+   0.413,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-1",
+   1.2486899999999999,
+   0.750552231169119,
+   0.83,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-2",
+   1.2101199999999999,
+   0.7257111816213538,
+   1.12,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-3",
+   1.1728799999999997,
+   0.6446102370557284,
+   1.4,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-4",
+   1.13165,
+   0.5060010886037698,
+   1.71,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-5",
+   1.09042,
+   0.3211068533774198,
+   2.02,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-6",
+   1.05185,
+   0.11118819086856985,
+   2.31,
+   1.5707963267948966
+  ],
+  [
+   "vine-node-1-7",
+   1.0185999999999997,
+   -0.0970673564565426,
+   2.56,
+   1.5707963267948966
+  ],
+  [
+   "root-vine-2",
+   0.3460612244458236,
+   1.46,
+   0.413,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-1",
+   0.20082591003981498,
+   1.2486899999999999,
+   0.83,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-2",
+   0.10950341990096611,
+   1.2101199999999999,
+   1.12,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-3",
+   0.07659390028431606,
+   1.1728799999999997,
+   1.4,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-4",
+   0.09392986067426815,
+   1.13165,
+   1.71,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-5",
+   0.1424474037400992,
+   1.09042,
+   2.02,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-6",
+   0.1963204873784375,
+   1.05185,
+   2.31,
+   3.141592653589793
+  ],
+  [
+   "vine-node-2-7",
+   0.22856164862207828,
+   1.0185999999999997,
+   2.56,
+   3.141592653589793
+  ],
+  [
+   "root-bed-0",
+   0.0,
+   -1.7,
+   0.414,
+   0.0
+  ],
+  [
+   "root-bed-1",
+   0.7493361000905733,
+   -1.525940827522827,
+   0.414,
+   0.4564740763718791
+  ],
+  [
+   "root-bed-2",
+   1.438814359655185,
+   -0.9054353861264978,
+   0.414,
+   1.0091160734343418
+  ],
+  [
+   "root-bed-3",
+   1.6982390327485613,
+   0.07735753130259025,
+   0.414,
+   1.6163164756058948
+  ],
+  [
+   "root-bed-4",
+   1.4149546141401113,
+   0.9422862834211314,
+   0.414,
+   2.158301269944129
+  ],
+  [
+   "root-bed-5",
+   0.8636031033751526,
+   1.4643051867151209,
+   0.414,
+   2.60872925548465
+  ],
+  [
+   "root-bed-6",
+   0.11748205013434392,
+   1.6959357204494019,
+   0.414,
+   3.0724304399032927
+  ],
+  [
+   "root-bed-7",
+   -0.8054975977478402,
+   1.4970549822977306,
+   0.414,
+   -2.647966664856225
+  ],
+  [
+   "root-bed-8",
+   -1.5145551936005752,
+   0.7720897393033559,
+   0.414,
+   -2.0422371811596416
+  ],
+  [
+   "root-bed-9",
+   -1.6969852781501202,
+   -0.10119765679974331,
+   0.414,
+   -1.5112330800775082
+  ],
+  [
+   "root-bed-10",
+   -1.4876053119341104,
+   -0.8228185923430623,
+   0.414,
+   -1.0655637909558726
+  ],
+  [
+   "root-bed-11",
+   -0.9508670800646455,
+   -1.4092025390444538,
+   0.414,
+   -0.5935816377334027
+  ],
+  [
+   "base",
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "soil-level",
+   0.0,
+   0.0,
+   0.432,
+   0.0
+  ],
+  [
+   "gardener-0",
+   0.0,
+   -3.17,
+   0.0,
+   0.0
+  ],
+  [
+   "gardener-1",
+   2.2415284963613553,
+   -2.2415284963613558,
+   0.0,
+   0.7853981633974483
+  ],
+  [
+   "gardener-2",
+   3.17,
+   -1.9410651766485548e-16,
+   0.0,
+   1.5707963267948966
+  ],
+  [
+   "gardener-3",
+   2.2415284963613558,
+   2.2415284963613553,
+   0.0,
+   2.356194490192345
+  ],
+  [
+   "gardener-4",
+   3.8821303532971097e-16,
+   3.17,
+   0.0,
+   3.141592653589793
+  ],
+  [
+   "gardener-5",
+   -2.2415284963613553,
+   2.241528496361356,
+   0.0,
+   -2.3561944901923453
+  ],
+  [
+   "gardener-6",
+   -3.17,
+   5.823195529945664e-16,
+   0.0,
+   -1.5707963267948968
+  ],
+  [
+   "gardener-7",
+   -2.241528496361356,
+   -2.241528496361355,
+   0.0,
+   -0.7853981633974485
+  ]
+ ],
+ "worldLOD": [
+  {
+   "level": 4,
+   "option": [
+    16,
+    4
+   ],
+   "sha256": "e14d3a4c72de9a18818cba808dac42a0ce3cb48fef79b62aba858b4507fbc096",
+   "bytes": 7197,
+   "triangles": 65,
+   "lo": [
+    -164.42431640625,
+    -164.43087768554688,
+    -1.9224029779434204
+   ],
+   "hi": [
+    164.454833984375,
+    164.419677734375,
+    269.58544921875
+   ],
+   "uv": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "level": 8,
+   "option": [
+    12,
+    3
+   ],
+   "sha256": "65ddbdfcf1105bef5770c768753e39e7c0482a4215f4be11ef9670ce47dfc0af",
+   "bytes": 5757,
+   "triangles": 49,
+   "lo": [
+    -164.42431640625,
+    -164.43087768554688,
+    -1.9224029779434204
+   ],
+   "hi": [
+    164.454833984375,
+    164.419677734375,
+    269.58544921875
+   ],
+   "uv": [
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

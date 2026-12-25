@@ -80,7 +80,7 @@
    "id": "WhitePan",
    "name": "The white pan",
    "use": "yard",
-   "for": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it",
+   "for": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it. A row of tubs takes what is raked",
    "holder": "the diggers",
    "ground": 227.5,
    "outline": [
@@ -156,7 +156,7 @@
    "id": "PanYard",
    "name": "Before the pan-house",
    "use": "yard",
-   "for": "casks and sacks that wait for the cart",
+   "for": "casks and sacks that wait for the cart, and a crib of mangrove under the eave",
    "holder": "the overseer",
    "ground": 149.4,
    "outline": [
@@ -169,12 +169,12 @@
      148018.3
     ],
     [
-     201928.0,
-     148282.9
+     201912.7,
+     148429.0
     ],
     [
-     201510.3,
-     148239.0
+     201495.0,
+     148385.1
     ]
    ],
    "ways_in": [
@@ -197,8 +197,8 @@
        146.6
       ],
       [
-       201733.1,
-       148128.6,
+       201725.4,
+       148201.7,
        149.4
       ]
      ],
@@ -221,8 +221,8 @@
       262.1
      ],
      "target": [
-      201733.1,
-      148128.6,
+      201725.4,
+      148201.7,
       205.4
      ]
     }
@@ -232,7 +232,7 @@
    "id": "ShaftHead",
    "name": "The head of the shaft",
    "use": "yard",
-   "for": "ropes and buckets by the headframe",
+   "for": "ropes and buckets by the headframe, and pit timber that has not gone down yet",
    "holder": "the overseer",
    "ground": 169.5,
    "outline": [
@@ -245,12 +245,12 @@
      148895.5
     ],
     [
-     201797.6,
-     149092.8
+     201783.2,
+     149132.3
     ],
     [
-     201468.7,
-     148973.1
+     201454.3,
+     149012.5
     ]
    ],
    "ways_in": [
@@ -273,8 +273,8 @@
        169.4
       ],
       [
-       201669.0,
-       148934.3,
+       201661.8,
+       148954.0,
        169.5
       ]
      ],
@@ -297,8 +297,8 @@
       284.9
      ],
      "target": [
-      201669.0,
-      148934.3,
+      201661.8,
+      148954.0,
       225.5
      ]
     }
@@ -486,7 +486,7 @@
      "at": [
       198968.2,
       149262.1,
-      71.7
+      70.9
      ],
      "from": "the way",
      "main": true
@@ -498,7 +498,7 @@
       [
        198968.2,
        149262.1,
-       71.7
+       70.9
       ],
       [
        199186.1,
@@ -522,7 +522,7 @@
      "eye": [
       198968.2,
       149262.1,
-      187.2
+      186.4
      ],
      "target": [
       199186.1,

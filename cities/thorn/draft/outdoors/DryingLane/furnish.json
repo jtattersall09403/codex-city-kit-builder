@@ -1,0 +1,66 @@
+{
+ "room": "DryingLane",
+ "about": "trays and racks take all the sun the lane gets",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "deep-basket-1",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "deep-basket-1-spot"
+   },
+   "user": "the resin people",
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    -2.092,
+    0.126,
+    0.0,
+    1.9873
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "deep-basket-2",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "deep-basket-2-spot"
+   },
+   "user": "the resin people",
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    2.231,
+    -0.695,
+    0.0,
+    5.1282
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "deep-basket-3",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "deep-basket-3-spot"
+   },
+   "user": "the resin people",
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    1.166,
+    1.717,
+    0.0,
+    5.1282
+   ],
+   "form": "ware:DeepBasket"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

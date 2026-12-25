@@ -1,0 +1,85 @@
+{
+ "triangles": 88231,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "6d8ed14667abd3447c22169a4d82240e186f257797c3b7bf8d9c839e0c1be921",
+ "mesh": "ce7b3c7b19193962902635c080d81de9f7cb92c8b9ae7c4d3521bc1b69ba50ee",
+ "view": [
+  [
+   0.025,
+   -0.395,
+   1.147
+  ],
+  [
+   3.969,
+   -0.158,
+   1.037
+  ],
+  18
+ ],
+ "width": 320,
+ "height": 240,
+ "level": 0,
+ "grey": false,
+ "covered": 76800,
+ "reverse": 3,
+ "materials": {
+  "endgrain": {
+   "pixels": 786,
+   "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+   "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+  },
+  "oak": {
+   "pixels": 35612,
+   "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+   "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+  },
+  "drift": {
+   "pixels": 28284,
+   "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+   "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+  },
+  "shadow": {
+   "pixels": 281,
+   "colour": "8823937fbf73897a0ec2ea716bfd161cc813a7bf15b19ea2810341e6cfc6dda2",
+   "normal": "1ba7c604140f2c453e6b6f1af16e60f36bc628ab5f35577631075a1971809fac"
+  },
+  "cedar": {
+   "pixels": 9241,
+   "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+   "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+  },
+  "bronze": {
+   "pixels": 703,
+   "colour": "5144a4bcecebea934e1620b5849312d82af1da8c478311eefb1aeeecd0a2c3f9",
+   "normal": "02b38f5f494c7bfb2eb3372080e008d7902c7afab1fcffdd89d84bd5b1fb241d"
+  },
+  "iron": {
+   "pixels": 1798,
+   "colour": "64a681729a72c3ffcb4e4ea38c91a96c75d05806dd9b11f353b20dbcba2d9d0c",
+   "normal": "d356974434b32ede24364be576a35fe8f3b26a006cdde74252da9cb214a1d8f6"
+  },
+  "amber": {
+   "pixels": 95,
+   "colour": "9c0fb6a3aed502be6d14edfac4dd0da619c257b9e7a879e9ffc9bb2669a66d4d",
+   "normal": "ae489ee29ea23f0de50c46128aa0f81c193dd33052ec155e24046b931cb28078"
+  }
+ },
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 4,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "PacketHold",
+ "roomRevision": "de5086573db677765ef682ddb1cfed6914999494c2b4a710107b0b1380324e5c",
+ "viewName": "Lighter",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/PacketHold/atlas/views.json",
+ "viewsSha": "7e71e788445d5156dc0acedfe67afa3fcb5ea43758cb826323dad687192c9609",
+ "jpegSha": "dc2f6dd1ea00a3774ce9222f1df1646700e8940524d3dcaf9e654a71a87af6f6",
+ "materialsRoot": "/workspace/baymaps"
+}

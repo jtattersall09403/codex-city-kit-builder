@@ -2,7 +2,7 @@
  "shell": "PanYard",
  "title": "Before the pan-house",
  "outdoors": true,
- "about": "casks and sacks that wait for the cart",
+ "about": "casks and sacks that wait for the cart, and a crib of mangrove under the eave",
  "world": [
   201733.8,
   148121.7,
@@ -41,6 +41,22 @@
  "reserves": [
   {
    "role": "store",
+   "id": "crib",
+   "position": [
+    -1.818,
+    3.429,
+    0.247,
+    0.1047
+   ],
+   "extent": [
+    1.38,
+    0.6,
+    1.24
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
    "id": "load",
    "position": [
     -0.748,
@@ -76,16 +92,16 @@
   {
    "zone": "A",
    "lo": [
-    -3.193,
+    -3.412,
     -2.104,
     0.0
    ],
    "hi": [
     3.172,
-    2.303,
+    4.391,
     3.0
    ],
-   "floor": 22.8,
+   "floor": 35.4,
    "headroom": 3.0
   }
  ],

@@ -1,0 +1,155 @@
+{
+  "A1": {
+    "feature": "Far-left background and sliver of left crown",
+    "note": "The study includes only the leftmost crown sliver at lower edge. Candidate retains the crown edge; no subject elsewhere. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.0,
+      0.0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "B1": {
+    "feature": "Tower and Watch gate crown edges",
+    "note": "At the bottom edge of this cell the generated tower crenel tops and Watch upper fin meet the sky. Candidate retains the spaced crenels. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.25,
+      0.0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "C1": {
+    "feature": "Watch right-side crown edge",
+    "note": "The crown right fin projects into bottom edge of the study tile; same in candidate. Full gap above its deck remains. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.5,
+      0.0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "D1": {
+    "feature": "Empty background",
+    "note": "Sky only in both study and actual crop. No architecture to grade. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.75,
+      0.0,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "A2": {
+    "feature": "MothTower left edge, projecting cornice and wet base ledge",
+    "note": "The candidate retains measured ledges and vertical left profile. Near slit and alternating dressed quoins are omitted at world distance. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [
+      "near-cut relief simplified",
+      "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+    ],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.0,
+      0.3333333333333333,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "B2": {
+    "feature": "MothTower and Watch hoarding",
+    "note": "Left stock stepped crown and shaft reflect measured profile. Candidate restores narrower body, vertical base staining and ledge. Slit detail and alternating quoins remain simplified; horizontal stone course appears greatly coarser. Hoarding projects at correct left side, visible angled roof and lower bracket. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [
+      "near-cut relief simplified",
+      "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+    ],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.25,
+      0.3333333333333333,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "C2": {
+    "feature": "MothWatch side body, MothBay end profile",
+    "note": "Watch width tapers to the measured side shape, separate fin and open elevated gap preserved, vertical dirt/stone transition at base. MothBay side shoulder and isolated outer battlement match; source decorative courses are simplified and texture size increases at world LOD. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [
+      "near-cut relief simplified",
+      "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+    ],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.5,
+      0.3333333333333333,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "D2": {
+    "feature": "Empty right background",
+    "note": "Empty sky beyond the MothBay end silhouette; no built feature. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.75,
+      0.3333333333333333,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "A3": {
+    "feature": "MothTower low left base edge",
+    "note": "Only the lower left splash-band margin crosses the cell top. Candidate preserves measured plinth and vertical base stains. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.0,
+      0.6666666666666666,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "B3": {
+    "feature": "Tower base and Watch base left",
+    "note": "Matching foot projection and plinth margins retained. Candidate dirt direction corrected from prior horizontal streaks; no full-resolution stone joint fidelity claimed. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.25,
+      0.6666666666666666,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "C3": {
+    "feature": "Watch base and MothBay floor-side foot",
+    "note": "Both lower footprints remain distinct and stepped. Candidate continuous splash reduces old material separation seam and side bulge. Bay shadow conceals small vertical texture detail. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.5,
+      0.6666666666666666,
+      0.25,
+      0.3333333333333333
+    ]
+  },
+  "D3": {
+    "feature": "Empty lower-right background",
+    "note": "No architecture in study or actual. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+    "defects": [],
+    "image": "candidate-lod4-end-grey.jpg",
+    "rect": [
+      0.75,
+      0.6666666666666666,
+      0.25,
+      0.3333333333333333
+    ]
+  }
+}

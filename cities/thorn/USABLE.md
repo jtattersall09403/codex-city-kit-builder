@@ -1,5 +1,7 @@
 # Usable furniture in Thorn and Fort Thornmoth
 
+**Current integration register:** [service and fixture obligations](integration/README.md), [native validation contract and tests](https://github.com/jtattersall09403/skyrim-argonia/blob/9218c7124a0d0a8172a1e8f0b17beaf00940c833/docs/design/kit-native-usable.md). These resolve requirements and refusal semantics; actual game forms, animation, plugin and engine verification remain open.
+
 **Integration design, 21 December 2026.** Author placement in the kit. Resolve the working references against the installed game. Use an existing Skyrim or mod furniture record (FURN) and its model by default. Custom appearances are possible. The game project already copies furniture, changes cloth and pairs a visible hammock with a separate sleep marker. Neither site has passed an in-game use test here.
 
 ## What to build

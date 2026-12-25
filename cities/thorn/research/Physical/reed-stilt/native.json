@@ -1,0 +1,118 @@
+{
+ "StiltA": {
+  "0": {
+   "file": "ARGGidStiltA_soil_reed.nif",
+   "sha256": "766f136638c9d86f8a7368baf8435bd87ee123a4aafd3504417114835c576d24",
+   "renderTris": 12897,
+   "shapes": 4,
+   "verts": 16436,
+   "collisionTris": 384,
+   "bytes": 609831,
+   "positionErrorGameUnits": 0.0,
+   "normalError": 0.0039215686274509665,
+   "uvRepeatError": 0.0006618499755859375,
+   "collisionVertexErrorGameUnits": 1.0856098714223963e-05,
+   "layers": [
+    1
+   ],
+   "stain": {
+    "belowWaterRGBMean": [
+     125.52857142857142,
+     132.19880952380953,
+     121.31468253968254
+    ],
+    "atDeckRGBMean": [
+     208.4292863359443,
+     210.838772845953,
+     206.92058311575283
+    ]
+   },
+   "colourError": 0.0
+  },
+  "1": {
+   "file": "ARGGidStiltA_soil_reed_lod_0.nif",
+   "sha256": "07d4c319b12a3e4c56a53fb45eebe1254cd09e906b62a0b29c3dcc3a57bb84ab",
+   "renderTris": 3012,
+   "shapes": 4,
+   "verts": 6337,
+   "collisionTris": 0,
+   "bytes": 222554,
+   "positionErrorGameUnits": 0.0,
+   "normalError": 0.003921399882205634,
+   "uvRepeatError": 0.0009694099426269531,
+   "collisionVertexErrorGameUnits": 0.0,
+   "layers": [],
+   "stain": {
+    "belowWaterRGBMean": [
+     125.08404558404558,
+     131.8048433048433,
+     120.88034188034187
+    ],
+    "atDeckRGBMean": [
+     209.34990138067062,
+     211.7084812623274,
+     207.88145956607494
+    ]
+   },
+   "colourError": 0.0
+  }
+ },
+ "StiltB": {
+  "0": {
+   "file": "ARGGidStiltB_soil_reed.nif",
+   "sha256": "3e65c8ccb3b2b1ab552e52d461cfa2836fb33ce766f29b045c7cab48f44b5ee4",
+   "renderTris": 12888,
+   "shapes": 4,
+   "verts": 16363,
+   "collisionTris": 384,
+   "bytes": 607441,
+   "positionErrorGameUnits": 0.0,
+   "normalError": 0.0039215686274509665,
+   "uvRepeatError": 0.0006618499755859375,
+   "collisionVertexErrorGameUnits": 1.3025270493103976e-05,
+   "layers": [
+    1
+   ],
+   "stain": {
+    "belowWaterRGBMean": [
+     123.70833333333333,
+     130.45771604938273,
+     119.44876543209877
+    ],
+    "atDeckRGBMean": [
+     208.4044821583986,
+     210.8078764142733,
+     206.88272410791993
+    ]
+   },
+   "colourError": 0.0
+  },
+  "1": {
+   "file": "ARGGidStiltB_soil_reed_lod_0.nif",
+   "sha256": "9553a275f37577da9cbe1929d2ea7e101784caca421514998a1db06e3c8f44a4",
+   "renderTris": 3012,
+   "shapes": 4,
+   "verts": 6297,
+   "collisionTris": 0,
+   "bytes": 221274,
+   "positionErrorGameUnits": 0.0,
+   "normalError": 0.003921679655710886,
+   "uvRepeatError": 0.0009694099426269531,
+   "collisionVertexErrorGameUnits": 0.0,
+   "layers": [],
+   "stain": {
+    "belowWaterRGBMean": [
+     123.28104575163398,
+     130.06209150326796,
+     119.00217864923748
+    ],
+    "atDeckRGBMean": [
+     209.35779092702168,
+     211.7207100591716,
+     207.88047337278107
+    ]
+   },
+   "colourError": 0.0
+  }
+ }
+}

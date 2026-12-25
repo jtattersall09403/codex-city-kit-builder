@@ -2,7 +2,7 @@
  "shell": "ShaftHead",
  "title": "The head of the shaft",
  "outdoors": true,
- "about": "ropes and buckets by the headframe",
+ "about": "ropes and buckets by the headframe, and pit timber that has not gone down yet",
  "world": [
   201664.8,
   148925.3,
@@ -41,6 +41,22 @@
  "reserves": [
   {
    "role": "store",
+   "id": "props",
+   "position": [
+    -1.068,
+    1.473,
+    -0.005,
+    0.3491
+   ],
+   "extent": [
+    1.98,
+    0.74,
+    0.64
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
    "id": "jar",
    "position": [
     1.29,
@@ -76,16 +92,16 @@
   {
    "zone": "A",
    "lo": [
-    -2.802,
+    -3.008,
     -2.136,
     0.0
    ],
    "hi": [
     2.922,
-    2.393,
+    2.957,
     3.0
    ],
-   "floor": 15.0,
+   "floor": 18.0,
    "headroom": 3.0
   }
  ],

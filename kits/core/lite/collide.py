@@ -31,6 +31,7 @@ def ring(p): return np.array(p.simplify(.01).exterior.coords)[:-1, :2]
 
 def slab(m, g, z, thick=.4, cell=None, slack=.985):
     """Walkable ground: blocks whose tops follow z(x, y)."""
+    if g.is_empty: return
     a, b, c, d = g.bounds; cells = [g] if cell is None else [g & box(x, y, x+cell, y+cell) for x in np.arange(math.floor(a/cell)*cell, c, cell) for y in np.arange(math.floor(b/cell)*cell, d, cell)]
     for q in cells:
         for p in convex_parts(q, slack):
@@ -49,6 +50,58 @@ def prism(m, poly, z0, z1, lean=0., doors=()):
             lo = ring(p); up = p & inner(b)
             if up.is_empty: continue
             up = ring(max(sh.get_parts(up), key=lambda k: k.area)); m.hull(np.concatenate([np.column_stack((lo, np.full(len(lo), a))), np.column_stack((up, np.full(len(up), b)))]))
+
+
+def columns(m, tris, ground, cell=.8, fine=.1, spare=.16, bury=.5):
+    """Convex blocks under a rock with hollows, read from the triangles that are drawn and from nothing else: `tris`, as made, before anything is stood on them.
+
+    The rock is looked through from above every `fine` metres. A square of `cell` metres is one block over each stretch of rock. It is quartered, down to twice `fine`,
+    where that block breaks what walked.py asks over more than `spare` square metres: a top with nothing drawn at it, a drawn floor with no top at it, a foot that hangs
+    lower than the stone over somebody's head. So a notch, a lip or a doorway inside a square is left open, and the rest stays a few large blocks: the game tries every one.
+    Blocks read from the field a rock was cut from, or at one size of square, fill what the cut left empty: a floor that nobody can see.
+    ground(x, y): where the rock goes into the earth; what lies wholly under it is not made. Returns how many blocks."""
+    from .walked import _drop, _scene, _up
+    T = np.asarray(tris, 'f4').reshape(-1, 3, 3); lo, hi = T.min((0, 1)), T.max((0, 1)); up = _up(T)[0]; s = _scene(T); k = round(cell/fine); nx, ny = [int(math.ceil((hi[i]-lo[i])/cell-1e-6))*k for i in (0, 1)]
+    X, Y = np.meshgrid(lo[0]+(np.arange(nx)+.5)*fine, lo[1]+(np.arange(ny)+.5)*fine, indexing='ij'); O = np.column_stack((X.ravel(), Y.ravel(), np.full(nx*ny, hi[2]+1.))); G = np.asarray(ground(O[:, 0], O[:, 1]), float); R = [[] for _ in range(nx*ny)]; live = np.arange(nx*ny)
+    while len(live):                                                     # every stretch of rock over each point, from the top down
+        d, t = _drop(s, O[live], 1e4); ok = t >= 0; live, d, t = live[ok], d[ok], t[ok]; O[live, 2] -= d
+        for i, z, a in zip(live, O[live, 2], up[t]):
+            r = R[i]
+            if a > 0: r.append([None, z]) if not r or r[-1][0] is not None else None      # two tops with no underside between them are one rock
+            elif r and r[-1][0] is None: r[-1][0] = z
+        O[live, 2] -= .004
+    R = [[(-99. if a is None else a, b) for a, b in r if b > g-.05 and (a is None or b-a > .05)] for r, g in zip(R, G)]; count = 0
+    def plane(P, z):
+        A = np.column_stack((P-P.mean(0), np.ones(len(P)))); c = np.linalg.lstsq(A, z, rcond=None)[0] if len(P) > 3 else np.array([0, 0, z.mean()]); c = c*np.array([*[min(1., 1.2/max(math.hypot(*c[:2]), 1e-9))]*2, 1.]); return c, P.mean(0), z-(P-P.mean(0))@c[:2]-c[2]
+    def wrong(q, B):
+        """Does this point of the plan break a rule, with these blocks (foot, top) over it?"""
+        r, g = R[q], G[q]; over = lambda z: min((a for a, b in r if a > z), default=99.)
+        for u, t in B:
+            if t > g+.4 and not any(a-.05 <= t <= b+.4 for a, b in r) and over(t)-t > 1.: return True
+            if u > g+.4 and over(u-.6) > u+.12 and not any(a < u < b for a, b in r): return True
+        return any(b > g+.1 and over(b)-b > 1.8 and not any(b-.4 < t < b+.25 for _, t in B) for _, b in r)
+    todo = [(i, j, k) for i in range(0, nx, k) for j in range(0, ny, k)]
+    while todo:
+        i, j, w = todo.pop(); at = [a*ny+b for a in range(i, i+w) for b in range(j, j+w)]; layers = []
+        for q in at:
+            for r in R[q]:
+                L = next((L for L in layers if q not in L and min(r[1], L['z'][1])-max(r[0], L['z'][0]) > .05), None)
+                if L is None: layers.append({'z': r, q: r})
+                else: L[q] = r
+        if not layers: continue
+        made = []
+        for L in layers:
+            q = [a for a in L if a != 'z']; P = np.column_stack((X.ravel()[q], Y.ravel()[q])); a, b = np.array([L[v] for v in q]).T; g = G[q]; sunk = a < g-.2
+            if len(q) < .5*w*w: continue
+            top = plane(P, b); foot = (np.zeros(3), P[0], np.array([0.])) if sunk.mean() >= .5 else plane(P[~sunk], a[~sunk])
+            if sunk.mean() >= .5: foot[0][2] = min(g.min(), b.min())-bury
+            else: foot[0][2] += max(0., np.percentile(foot[2], 90)-.05)
+            made.append([lambda p, f=f: (p-f[1])@f[0][:2]+f[0][2] for f in (foot, top)])
+        P = np.column_stack((X.ravel()[at], Y.ravel()[at])); Z = [(u(P), np.maximum(t(P), u(P)+.05)) for u, t in made]
+        if w > 2 and sum(wrong(q, [(u[n], t[n]) for u, t in Z]) for n, q in enumerate(at))*fine**2 > spare: h = w//2; todo += [(i+a, j+b, h) for a in (0, h) for b in (0, h)]; continue
+        C = np.array([lo[:2]+np.array([a, b])*fine for a, b in ((i, j), (i+w, j), (i+w, j+w), (i, j+w))])
+        for u, t in made: f = u(C); m.hull(np.concatenate((np.column_stack((C, f)), np.column_stack((C, np.maximum(t(C), f+.05)))))); count += 1
+    return count
 
 
 def surface(boxes, hulls):
@@ -109,3 +162,42 @@ def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
         with f.at(*q, axes=np.stack([U, V, N], axis=1)): f.hit(0, 0, 0, w/math.sqrt(1-U[2]**2), d/math.sqrt(1-V[2]**2), thick)
         count += 1
     return count
+
+
+def follow(tris, turn=0., pitch=.2, skin=.16, least=.5, below=.5, most=64):
+    """Convex solids under a drawn open surface, a cliff's or a bank's: [points]. Their tops are the drawn surface itself, seen from above, never a
+    line drawn over it: a block over a bay or past an edge is a floor nobody can see, and one under it lets a foot sink. A patch of the plan is halved
+    where its solid would stand more than `skin` off the rock, the worst first, down to `least` metres or till there are `most`.
+    turn: which way the surface runs, so that the patches lie along it."""
+    import heapq
+    from scipy.ndimage import minimum_filter
+    from scipy.spatial import ConvexHull, QhullError
+    from .walked import _drop, _scene
+    T = np.asarray(tris, float).reshape(-1, 3, 3); c, s = math.cos(turn), math.sin(turn); R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]]); T = T @ R.T; lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); T = T-lo
+    nx, ny = np.maximum(1, np.ceil((hi-lo)[:2]/pitch).astype(int)); I, J = np.meshgrid(np.arange(nx), np.arange(ny), indexing='ij'); X, Y = (I+.5)*pitch, (J+.5)*pitch; high = float((hi-lo)[2])+1.
+    H = high-_drop(_scene(T), np.column_stack((X.ravel(), Y.ravel(), np.full(X.size, high))), 1e4)[0].reshape(X.shape); ok = np.isfinite(H); h_ = pitch*.45
+    under = _drop(_scene(T*(1, 1, -1)), np.column_stack((X.ravel(), Y.ravel(), np.full(X.size, 1.))), 1e4)[0].reshape(X.shape)-1.; foot_ = minimum_filter(np.where(ok, H, np.inf), 3, mode='nearest'); foot_ = np.where(ok, np.minimum(foot_, under), np.inf)          # a step in the rock is solid down to its own foot, and an overhang to its underside: no way in below them
+    rim = np.array([(-h_, -h_), (h_, -h_), (h_, h_), (-h_, h_)])
+    def fit(i, k, j, l):
+        """The solid over one patch and how far it stands off what is drawn; nothing where nothing is drawn."""
+        f = ok[i:k, j:l]
+        if not f.any(): return None
+        r, q = np.flatnonzero(f.any(1)), np.flatnonzero(f.any(0)); i, k, j, l = i+r[0], i+r[-1]+1, j+q[0], j+q[-1]+1; f = ok[i:k, j:l]; x, y, h = X[i:k, j:l], Y[i:k, j:l], H[i:k, j:l]
+        gx, gy = (np.clip(np.nan_to_num(np.gradient(np.where(f, h, np.nan), pitch, axis=a)), -1.2, 1.2) if h.shape[a] > 1 else np.zeros_like(h) for a in (0, 1))          # each look stands for its own square of the plan, which slopes as the rock does
+        P = np.concatenate([np.column_stack((x[f]+a, y[f]+b, h[f]+a*gx[f]+b*gy[f])) for a, b in rim]); foot = min(P[:, 2].min(), foot_[i:k, j:l].min())-below; P = np.concatenate((P, np.column_stack((P[:, :2], np.full(len(P), foot)))))
+        try: hull = ConvexHull(P)
+        except QhullError: return None
+        E = hull.equations[hull.equations[:, 2] > 1e-6]; z = -(np.column_stack((x.ravel(), y.ravel()))@E[:, :2].T+E[:, 3])/E[:, 2]; w = z.argmin(1); z = z[np.arange(len(z)), w].reshape(x.shape); up = E[w, 2].reshape(x.shape)
+        flat = hull.equations[np.abs(hull.equations[:, 2]) < 1e-6]; within = ((np.column_stack((x.ravel(), y.ravel()))@flat[:, :2].T+flat[:, 3]) < -.02).all(1).reshape(x.shape)
+        off = np.where(f, (z-np.where(f, h, 0))*up, np.where(within, .3, 0.)); return float(off.max()), (i, k, j, l), P[hull.vertices], off
+    first = fit(0, nx, 0, ny); todo = [(-first[0], 0, first)] if first else []; done = []; n = 1; small = max(1, round(least/pitch))
+    while todo:
+        _, _, (off, (i, k, j, l), P, O) = heapq.heappop(todo)
+        if off <= skin or max(k-i, l-j) <= small or len(done)+len(todo)+2 > most: done.append(P); continue
+        best = None
+        for a, b in [(0, v) for v in np.unique(np.linspace(i+1, k-1, 7).astype(int)) if k-i > 1]+[(1, v) for v in np.unique(np.linspace(j+1, l-1, 7).astype(int)) if l-j > 1]:
+            two = [q for q in (fit(i, b, j, l), fit(b, k, j, l)) if q] if a == 0 else [q for q in (fit(i, k, j, b), fit(i, k, b, l)) if q]; cost = sum(np.maximum(q[3]-skin/2, 0).sum() for q in two)
+            if best is None or cost < best[0]: best = (cost, two)
+        for q in best[1] if best else (): heapq.heappush(todo, (-q[0], n, q)); n += 1
+        if best is None: done.append(P)
+    return [(P+lo) @ R for P in done]

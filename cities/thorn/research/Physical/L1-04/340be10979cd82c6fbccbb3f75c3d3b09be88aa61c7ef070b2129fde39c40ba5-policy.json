@@ -1,0 +1,169 @@
+{
+  "separate": [
+    "MothBar"
+  ],
+  "lod": {
+    "profiles": {
+      "MothBay": {
+        "axis": 1,
+        "crown": 5.288,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      },
+      "MothReturn": {
+        "axis": 1,
+        "crown": 5.288,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      },
+      "MothTower": {
+        "axis": 1,
+        "crown": 7.481,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      },
+      "MothWatch": {
+        "axis": 1,
+        "crown": 8.376,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      },
+      "MothEast": {
+        "axis": 1,
+        "crown": 7.392,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      },
+      "MothWater": {
+        "axis": 1,
+        "crown": 5.762,
+        "stone": [
+          "ashlar",
+          "freestone",
+          "worn",
+          "patina",
+          "ivory",
+          "shadow"
+        ],
+        "merges": {
+          "freestone": "ashlar",
+          "worn": "ashlar",
+          "patina": "ashlar",
+          "ivory": "ashlar",
+          "shadow": "ashlar",
+          "oak": "cedar",
+          "endgrain": "cedar"
+        },
+        "occlude": {
+          "ashlar": [
+            "splash"
+          ]
+        }
+      }
+    },
+    "exclude": [
+      "MothBar"
+    ]
+  },
+  "note": "Local fort silhouette experiment; keep independently moving toll arm out of fixed packing and static world LOD, no effect to Gideon defaults."
+}

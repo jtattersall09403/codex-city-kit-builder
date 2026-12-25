@@ -85,8 +85,8 @@ def salt(seed=71):
     F = cliff.Face(scans=(("rock_face_03", 1.), ("dark_rock_02", .45)), ramp=((.060, .066, .074), (.215, .225, .232), (.44, .445, .44)), deep=.034, beds=5, bed=.45, runs=.25, run=(.60, .60, .585), shine=.4, seed=seed)
     C, h, s, metres = cliff.face(F, finish=False)
     sq, tone = _salt_square(seed)
-    C = C*(1+.20*tone)[..., None]
-    h = h+sq
+    C = C*(1+.045*tone)[..., None]                       # a cleavage step is the same rock: it shows by its edge, never as a patch of another colour
+    h = h+.6*sq
     y = np.mgrid[0:N, 0:N][0].astype("f4")/N
     wob = .016*noise(seed+31, 2, 20, 1.5, stretch=2.)
     for at, w, dark in ((.13, .020, .55), (.47, .030, .45), (.78, .012, .6)):       # beds with earth in them
@@ -94,7 +94,7 @@ def salt(seed=71):
         C = mix(C, C*A(.92, .64, .46), dark*band)
     fine = noise(seed+3, 200, 900, .2)
     C = mix(C, A(.66, .67, .66), .5*ease(fine, 1.9, 2.8))                              # a face of a crystal here and there
-    return out(C, h, np.clip(s+.5*ease(fine, 1.7, 2.6)+.15*tone, .05, 1), metres, "stone", .8)
+    return out(C, h, np.clip(s+.5*ease(fine, 1.7, 2.6)+.06*tone, .05, 1), metres, "stone", .8)
 
 
 def _salt_square(seed):
@@ -107,7 +107,7 @@ def _salt_square(seed):
         x, y = r.integers(0, N, 2)
         if r.random() > some[y, x]:
             continue
-        size = r.uniform(.03, .16)
+        size = r.uniform(.02, .09)
         w, t, c = size*r.uniform(.6, 1.5)/px, size*r.uniform(.4, 1.)/px, r.normal(0, .10)
         a, b = int(w/2)+2, int(t/2)+2
         Y, X = np.ogrid[-b:b, -a:a]

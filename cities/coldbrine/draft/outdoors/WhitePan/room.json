@@ -2,7 +2,7 @@
  "shell": "WhitePan",
  "title": "The white pan",
  "outdoors": true,
- "about": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it",
+ "about": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it. A row of tubs takes what is raked",
  "world": [
   200897.0,
   149738.4,
@@ -54,6 +54,22 @@
     1.0
    ],
    "built": false
+  },
+  {
+   "role": "store",
+   "id": "tubs",
+   "position": [
+    6.3,
+    1.55,
+    -0.01,
+    0.12
+   ],
+   "extent": [
+    1.92,
+    0.57,
+    0.53
+   ],
+   "built": true
   }
  ],
  "zones": [

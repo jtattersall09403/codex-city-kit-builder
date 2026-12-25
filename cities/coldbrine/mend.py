@@ -8,8 +8,9 @@ import numpy as np
 from stock import HERE, LEAF, mesh
 
 
-def _sig(P):
-    h = hashlib.sha1(b"8")
+def _sig(P, eyes):
+    h = hashlib.sha1(b"9")
+    h.update(np.round(np.array(eyes, "f8"), 3).tobytes())          # another place to stand shows other backs
     for k in sorted(P):
         for m, rows in P[k].parts.items():
             for r in rows:
@@ -56,7 +57,7 @@ def mend(P, refs, eyes, name, skip=(LEAF,), rays=1400, rounds=3):
     if M.parts:
         P["_earth"], refs = M, [*refs, ("_earth", 0., 0., 0., 0., 1.)]
     f = HERE/"draft"/"maps"/f"mended-{name}.pkl"
-    sig = _sig(P)
+    sig = _sig(P, eyes)
     if f.exists():
         s, parts = pickle.loads(f.read_bytes())
         if s == sig:

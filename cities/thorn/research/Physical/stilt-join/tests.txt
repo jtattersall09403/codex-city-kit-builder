@@ -1,0 +1,14 @@
+test_collision_seam_lap (test_stilt_links.StiltLinks.test_collision_seam_lap) ... ok
+test_end_caps (test_stilt_links.StiltLinks.test_end_caps) ... ok
+test_invalid_input (test_stilt_links.StiltLinks.test_invalid_input) ... ok
+test_support_stations (test_stilt_links.StiltLinks.test_support_stations) ... ok
+test_deck_ground_links (test_reed_stilt.Stilt.test_deck_ground_links) ... ok
+test_joined_public_boardwalk (test_reed_stilt.Stilt.test_joined_public_boardwalk) ... ok
+test_measured_bearing_chain (test_reed_stilt.Stilt.test_measured_bearing_chain) ... ok
+test_no_bad_beds (test_reed_stilt.Stilt.test_no_bad_beds) ... ok
+test_reusable_section (test_reed_stilt.Stilt.test_reusable_section) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.142s
+
+OK

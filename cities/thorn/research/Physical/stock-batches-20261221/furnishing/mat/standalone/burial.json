@@ -1,0 +1,18 @@
+{
+ "DresTallyMat": {
+  "shells": 6,
+  "shellFaces": 720,
+  "candidates": 422,
+  "separated": 193,
+  "buried": 92,
+  "faces": 2182,
+  "margin": 0.00025,
+  "perMaterial": {
+   "cord": 63,
+   "madder": 0,
+   "lozenge": 0,
+   "bronze": 20,
+   "smoked": 9
+  }
+ }
+}

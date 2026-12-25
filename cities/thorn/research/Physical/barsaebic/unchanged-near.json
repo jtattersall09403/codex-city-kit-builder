@@ -1,0 +1,26 @@
+{
+ "drain": {
+  "nearSHA256": "800ed3252b7bb7cc75a6576ed6eec663ba7e263f59ffb97c21763925d17b5886",
+  "beforeMidSHA256": "0343a506101b12a361262f416552e4329ac906be7c88e93f44af1810f405656b",
+  "afterMidSHA256": "24a819d90a9af0e83b152027b637f432d17d2bc796214e3892949b3c2c6ab701",
+  "layoutEqual": true,
+  "hullsEqual": true,
+  "socketsEqual": true
+ },
+ "court": {
+  "nearSHA256": "b765b51f59a7b7f133a3d73da9ecbf97abadba4b9ec9e34cba471e7e0f1353ca",
+  "beforeMidSHA256": "1243bd1e7fe2b2ac2ad67c36333bbd2e27160844fe36336b432c040d95dd445e",
+  "afterMidSHA256": "066b73ff29aac7fc81ac0e457548ed955d27b0065855a4d099b71b0390421c35",
+  "layoutEqual": true,
+  "hullsEqual": true,
+  "socketsEqual": true
+ },
+ "joined": {
+  "nearSHA256": "a977ce3b749181050cf7ab41cf337577dd0028df54d0b28af3ff8aa4a591d6ad",
+  "beforeMidSHA256": "4ea700a8b6f44a316608d032141bdb09cbf66a734aed7736703bfabdc3f0cc96",
+  "afterMidSHA256": "d56ad1f6f58b1e048ac07b0a0f1d80a2d7e6eb0aa8a014bb8cca850f11f714a3",
+  "layoutEqual": true,
+  "hullsEqual": true,
+  "socketsEqual": true
+ }
+}

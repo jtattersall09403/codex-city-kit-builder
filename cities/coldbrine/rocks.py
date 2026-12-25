@@ -9,6 +9,7 @@ import numpy as np
 import land
 import salt
 from stock import CRUST, FLOOR, O, ROCK, SALT, T as TARRED, TAR, beam, craft, curve, mesh, noise2, rand, tube, unit
+from lite import collide
 
 POOL = (.9, -1.95, 1.75, 1.25)                              # the brine: its middle, half its length and width
 LEVEL = -.10
@@ -68,39 +69,12 @@ def _block(at, lo, hi, solid, cuts, tris, inner, name, sill=None):
         low_ = m[:, 2] < .6
         salt.lay(M, V, T[s & flat & ~low_], c, 4., mat=SALT)
         salt.lay(M, V, T[s & flat & low_], np.clip(c*(.84, .82, .80), 0, 1), 4., mat=FLOOR)
-    return M, U
+    return M, U, V[T]
 
 
-def stand(M, U, at, lo, hi, step=.8):
-    """What a person bumps into and stands on: upright blocks read from the rock as it was cut, so that none stands out past what is drawn."""
-    xs, ys = (np.arange(lo[a], hi[a]+step, step) for a in (0, 1))
-    zs = np.arange(lo[2], hi[2]+.05, .1)
-
-    def runs(x, y):
-        """The stretches of rock over one point, from below."""
-        f = U.at(np.stack([np.full(len(zs), x), np.full(len(zs), y), zs], -1))
-        on = np.r_[False, f > 0, False]
-        e = np.flatnonzero(on[1:] != on[:-1])
-        edge = lambda k: zs[0] if k == 0 else zs[-1] if k == len(zs) else zs[k-1]+.1*abs(f[k-1])/max(abs(f[k-1])+abs(f[k]), 1e-9)
-        return [(edge(a), edge(b)) for a, b in zip(e[::2], e[1::2])]
-    C = {(i, j): runs(x, y) for i, x in enumerate(xs) for j, y in enumerate(ys)}
-    for i in range(len(xs)-1):
-        for j in range(len(ys)-1):
-            x, y = (xs[i]+xs[i+1])/2, (ys[j]+ys[j+1])/2
-            g = float(land.ground(*outside(at, x, y)))-at["floor"]
-            for a, b in runs(x, y):
-                if b < g-.12:                               # the ground itself is solid there
-                    continue
-                P = []
-                for u, v in ((i, j), (i+1, j), (i+1, j+1), (i, j+1)):
-                    r = max(C[u, v], key=lambda q: min(b, q[1])-max(a, q[0]), default=(0., 0.))
-                    p, q = r if min(b, r[1])-max(a, r[0]) > .05 else (a, b)
-                    # a corner over which the rock is gone keeps the middle's height; none goes further than a slope would
-                    top, foot = float(np.clip(q, b-.7, b+.7)), float(np.clip(p, a-.7, a+.7))
-                    if a < g-.3:
-                        foot = min(g, b)-.5
-                    P += [(xs[u], ys[v], max(top, foot+.06)), (xs[u], ys[v], foot)]
-                M.hull(P)
+def stand(M, at, rock):
+    """What a person bumps into and stands on: blocks read from the rock as it is drawn, so that none fills a notch or a doorway that the rock leaves open."""
+    collide.columns(M, rock, lambda x, y: land.ground(*outside(at, x, y))-at["floor"])
 
 
 def drop(U, x, y, z=2.):
@@ -120,7 +94,7 @@ def hollow():
     mouth = lambda x, y, z: np.maximum(np.abs(y-.2)-2.5-.12*(x-2), z-2.55+.09*(y-.2)**2)+np.where(x < 1, 9., 0.)
     hole = lambda x, y, z: (np.hypot((y-HOLE[1])/1.32, (z-1.12)/1.36)-1)*1.32+np.where((x > -2.) | (x < -5.4), 9., 0.)
     floor = lambda x, y: -.03*np.sin(x*2)*np.sin(y*2.3)-.62*np.clip((1.12-ell(x, y, 0))/.35, 0, 1)
-    M, U = _block(at, (-8.2, -8., -.9), (6.8, 8., 5.2), solid, [(room, floor, .9), (mouth, floor, .9), (hole, lambda x, y: x*0+.05, .1)], 13000, lambda m: ((room(*m.T) < .75) | (hole(*m.T) < .5)) & (m[:, 0] < 3.4), "hollow", lambda x, y, z: (x > 1.6) & (np.abs(y-.2) < 2.95+.12*(x-2)) & (z < .60))
+    M, U, rock = _block(at, (-8.2, -8., -.9), (6.8, 8., 5.2), solid, [(room, floor, .9), (mouth, floor, .9), (hole, lambda x, y: x*0+.05, .1)], 13000, lambda m: ((room(*m.T) < .75) | (hole(*m.T) < .5)) & (m[:, 0] < 3.4), "hollow", lambda x, y, z: (x > 1.6) & (np.abs(y-.2) < 2.95+.12*(x-2)) & (z < .60))
     g = np.random.default_rng(6)
     A = np.linspace(0, math.tau, 49)
     # the rims: three sills of crust, the lowest at the brine
@@ -173,7 +147,7 @@ def hollow():
     salt.cubes(M, [(x, y, drop(U, x, y, 1.6)-.02, .06+abs(g.normal(0, .17))) for x, y in zip(g.normal(-2.6, .5, 60), HOLE[1]+g.choice((-1, 1), 60)*g.normal(1.65, .3, 60)) if U.at([(x, y, .8)])[0] < -.05], g)
     e = [np.array([-5.0, HOLE[1]-1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, 3.]), np.array([-5.0, HOLE[1]-1.9, 3.])]
     M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.010, .010, .011))
-    stand(M, U, at, (-8.2, -8., -.9), (6.8, 8., 5.2))
+    stand(M, at, rock)
     return M
 
 
@@ -197,7 +171,7 @@ def adit():
         c = (np.sqrt(((x+.6)/2.4)**2+((y+3.4)/2.0)**2+((z+.5)/3.1)**2)-1)*2.2
         return np.minimum(np.minimum(a, b), c)+.22*np.sin(x*1.1)*np.sin(y*.9+1)
     way = lambda x, y, z: np.maximum(np.abs(y)-1.32, z-2.5+.25*y**2)+np.where(x < -3.4, 9., 0.)
-    M, U = _block(at, (-9.4, -7., -.8), (3.6, 7., 5.3), solid, [(way, lambda x, y: x*0, 1.)], 7500, lambda m: (np.abs(m[:, 1]) < 2.4) & (m[:, 0] < .5) & (m[:, 2] < 3.3) & (way(*m.T) < .7), "adit")
+    M, U, rock = _block(at, (-9.4, -7., -.8), (3.6, 7., 5.3), solid, [(way, lambda x, y: x*0, 1.)], 7500, lambda m: (np.abs(m[:, 1]) < 2.4) & (m[:, 0] < .5) & (m[:, 2] < 3.3) & (way(*m.T) < .7), "adit")
     R, g = rand("adit"), np.random.default_rng(8)
     for x, l, h in ((1.15, (.20, -.05), 2.32), (-.7, (.05, -.34), 2.30)):           # two sets, the outer one leaning
         t = []
@@ -229,7 +203,7 @@ def adit():
             continue
         spots.append((x, y, z-.03, .08+abs(g.normal(0, .22))))
     salt.cubes(M, spots, g)
-    stand(M, U, at, (-9.4, -7., -.8), (3.6, 7., 5.3))
+    stand(M, at, rock)
     return M
 
 

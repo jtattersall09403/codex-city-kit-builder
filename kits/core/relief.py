@@ -19,8 +19,8 @@ from collections import defaultdict
 families={
  'wood':(*WOOD,'endgrain','shadow','signpaint','greyoak','greycross'),
  'stone':(*(m for m in STAINS if substrate(m)=='freestone'),'patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt','courtstone'),
- 'hearth':('clay','umber','ochre','plaster','fired','smoked','rooftile'),
- 'forged':('bronze','iron'),
+ 'hearth':('clay','umber','ochre','plaster','dresochre','dreslime','fired','smoked','rooftile'),
+ 'forged':('bronze','iron','gilt'),
  'glass':('glaze','quarry','amber'),
  'fibre':('rush','thatch','leaf','moss','straw','madder','brocade','cord','lozenge','wicker')}
 lookup={m:k for k,items in families.items() for m in items}
@@ -88,7 +88,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
  support={} if seal and profile!='game' and not fitted else None
  for mat,v in mesh.items():
   if not len(v):continue
-  if mat=='leafcards':continue  # bow and crease are built along the stem, never detach the root
+  if mat in ('leafcards','ricecards'):continue  # bow and crease are built along the stem, never detach the root
   kind=lookup[mat]
   if not level and profile!='game':
    pitch,span=density(key,kind,detail)

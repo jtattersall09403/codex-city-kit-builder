@@ -1,0 +1,225 @@
+{
+ "study": "87c8a138bc2c1f0dd4bbc18c9a72c7289a3c9307bfda4fc726100389947e0766",
+ "assignments": "6a1c0d1d76d96f6b4ec3c73737c531f1aef78a4745efa68eed066816c969af39",
+ "frames": {
+  "eye.jpg": "0cc7b3ef8be4079d9dd8611c1b9310273a1c69efb055620b23be9ac66b5e7a5f",
+  "eye-grey.jpg": "dd19b8bd35584a04eb44d900d9a8ffeda56eca4b1018dd34fe46cb70085ef77d",
+  "eye-mid.jpg": "dcb4d38866b21ee6a27b471368241e193d9c611f97c16d82ab1e95dc7fa28d17",
+  "eye-mid-grey.jpg": "074343852d4e1d59b09b9708b165abc100b27f0b90f2f8995b0a287406ddcec3",
+  "close.jpg": "5cd3a947ba756b6c5d8dbef2781af4ff6b7fb3be86205d170f11342c801e0714",
+  "close-grey.jpg": "0af6ed0cb1c4940bf0aa115e475fe03c3fa1f1da4c43afc5886078086b95aec3",
+  "held.jpg": "39f18416a1cccf04ad60c1741065225713db952bb2b24abbd5ddaf66900cdc92"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    180,
+    306,
+    405
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    300,
+    180,
+    636,
+    414
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "C1": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    600,
+    180,
+    906,
+    387
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "D1": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    900,
+    180,
+    1200,
+    405
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    0,
+    288,
+    312,
+    666
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    330,
+    306,
+    660,
+    648
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    600,
+    324,
+    936,
+    666
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    900,
+    324,
+    1200,
+    738
+   ],
+   "finish": "eye.jpg",
+   "grey": "eye-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    12,
+    18,
+    588,
+    468
+   ],
+   "finish": "close.jpg",
+   "grey": "close-grey.jpg"
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    180,
+    252,
+    744,
+    819
+   ],
+   "finish": "close.jpg",
+   "grey": "close-grey.jpg"
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    456,
+    315,
+    972,
+    900
+   ],
+   "finish": "close.jpg",
+   "grey": "close-grey.jpg"
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    720,
+    297,
+    1200,
+    900
+   ],
+   "finish": "close.jpg",
+   "grey": "close-grey.jpg"
+  }
+ },
+ "finishCounts": {
+  "matched": 12
+ },
+ "greyCounts": {
+  "matched": 12
+ }
+}

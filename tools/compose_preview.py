@@ -49,7 +49,7 @@ def select_assets(scene,materials,assets):
     for m in materials:
         surface=scene['surfaces'][m]
         base=surface[3].get('substrate',m) if len(surface)>3 and isinstance(surface[3],dict) else m
-        if base=='leafcards' and base not in table and 'leaf' in table:
+        if base in ('leafcards','ricecards') and base not in table and 'leaf' in table:
             table[base]={**table['leaf'],'mapSizes':{}}
         require(isinstance(base,str) and re.fullmatch(r'[A-Za-z0-9_-]+',base) and base in table,
                 'Missing response profile for '+m)
@@ -70,7 +70,7 @@ def preview_sheet(assets,profiles,folder):
     sheet=Image.new('RGBA',(columns*size,math.ceil(len(profiles)/columns)*size))
     for i,key in enumerate(profiles):
         with Image.open(assets/(key+'.webp')) as image:
-            if key=='leafcards':
+            if key in ('leafcards','ricecards'):
                 require('A' in image.getbands() and image.getchannel('A').getextrema()==(0,255),
                         'Expected masked leaf colour')
             tile=image.resize((size,size),Image.Resampling.LANCZOS,reducing_gap=2.)

@@ -1,0 +1,334 @@
+{
+ "pieces": {
+  "ReedStiltCanal17": {
+   "0": {
+    "file": "ARGGidReedStiltCanal17_soil_reed.nif",
+    "sha256": "8b303160bef07cfe0c1b51ba24dd1ed00ae4c7bc59917dc902072b68401259f3",
+    "renderTriangles": 12912,
+    "shapes": 4,
+    "verts": 16443,
+    "collisionTriangles": 384,
+    "bytes": 610145,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0006618499755859375,
+    "collisionVertexErrorGameUnits": 1.0856098714223963e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltCanal17_soil_reed_lod_0.nif",
+    "sha256": "0d134083d4246702cea286f4ae96e718a331f491f569cc69d853d03700563bb5",
+    "renderTriangles": 3012,
+    "shapes": 4,
+    "verts": 6331,
+    "collisionTriangles": 0,
+    "bytes": 222362,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921196273728889,
+    "UVRepeatError": 0.0009694099426269531,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltCanal18": {
+   "0": {
+    "file": "ARGGidReedStiltCanal18_soil_reed.nif",
+    "sha256": "d5c4a637148db8b0da9969b0b0f92e7a3049ce46f3edc06735bb7854b6659999",
+    "renderTriangles": 12900,
+    "shapes": 4,
+    "verts": 16449,
+    "collisionTriangles": 384,
+    "bytes": 610265,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0006618499755859375,
+    "collisionVertexErrorGameUnits": 1.089371227315929e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltCanal18_soil_reed_lod_0.nif",
+    "sha256": "9b8d9f0fadd12b3c96bfb7350102b375165919eeec6dcac5536d4ea80c63e655",
+    "renderTriangles": 3012,
+    "shapes": 4,
+    "verts": 6341,
+    "collisionTriangles": 0,
+    "bytes": 222682,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921156475232834,
+    "UVRepeatError": 0.0009694099426269531,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltCanal23": {
+   "0": {
+    "file": "ARGGidReedStiltCanal23_soil_reed.nif",
+    "sha256": "8cb013b46739691a52c42d4b9c052615999d898d40b6544604287ec531f9f4d1",
+    "renderTriangles": 12898,
+    "shapes": 4,
+    "verts": 16400,
+    "collisionTriangles": 384,
+    "bytes": 608685,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0006618499755859375,
+    "collisionVertexErrorGameUnits": 1.089371227315929e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltCanal23_soil_reed_lod_0.nif",
+    "sha256": "995b481df6f428a69edf6f2dea33e81b8facd012248b345178c7c9c9922d31ca",
+    "renderTriangles": 3012,
+    "shapes": 4,
+    "verts": 6339,
+    "collisionTriangles": 0,
+    "bytes": 222618,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039213474365134005,
+    "UVRepeatError": 0.0009694099426269531,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltCanal16": {
+   "0": {
+    "file": "ARGGidReedStiltCanal16_soil_reed.nif",
+    "sha256": "02df8487f84d6b3a8e9a925babadd620c62be77f41f1b8575145e5cc8aee35fe",
+    "renderTriangles": 12888,
+    "shapes": 4,
+    "verts": 16414,
+    "collisionTriangles": 384,
+    "bytes": 609073,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0006618499755859375,
+    "collisionVertexErrorGameUnits": 1.089371227315929e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltCanal16_soil_reed_lod_0.nif",
+    "sha256": "d92260a3f64200a6a1857403b306b6a8dc8dbed0a3916f8410d480e3a2b8bfe5",
+    "renderTriangles": 3012,
+    "shapes": 4,
+    "verts": 6329,
+    "collisionTriangles": 0,
+    "bytes": 222298,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921265228121862,
+    "UVRepeatError": 0.0009694099426269531,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltSouthLink": {
+   "0": {
+    "file": "ARGGidReedStiltSouthLink_soil_reed.nif",
+    "sha256": "20e27f395a3ccee3a8b8d66dfaa0d957da44017a8150fc1e42a504e3e62bb166",
+    "renderTriangles": 3583,
+    "shapes": 4,
+    "verts": 4803,
+    "collisionTriangles": 168,
+    "bytes": 179243,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0007658004760742188,
+    "collisionVertexErrorGameUnits": 8.449036403523572e-06,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltSouthLink_soil_reed_lod_0.nif",
+    "sha256": "ba236dafbfe1ac5a8d234a74c921cd7043fdc5bdc37a48726f1e51e00750fdf8",
+    "renderTriangles": 836,
+    "shapes": 4,
+    "verts": 1736,
+    "collisionTriangles": 0,
+    "bytes": 62266,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003918945710896793,
+    "UVRepeatError": 0.0009334087371826172,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltNorthLink": {
+   "0": {
+    "file": "ARGGidReedStiltNorthLink_soil_reed.nif",
+    "sha256": "c99473ea6def95b3a73d03bb2805789ad55541bf87d4b14d0dc6351de1348a01",
+    "renderTriangles": 8862,
+    "shapes": 4,
+    "verts": 11282,
+    "collisionTriangles": 300,
+    "bytes": 419741,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0007028579711914062,
+    "collisionVertexErrorGameUnits": 8.822710534323537e-06,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltNorthLink_soil_reed_lod_0.nif",
+    "sha256": "7dfa3648080761bffe6cc7b74d6f3e65d7c5defd6be57cfdd9283e6cf357e12a",
+    "renderTriangles": 1924,
+    "shapes": 4,
+    "verts": 3893,
+    "collisionTriangles": 0,
+    "bytes": 137818,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921397994546272,
+    "UVRepeatError": 0.0009499788284301758,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedStiltBridgeHead": {
+   "0": {
+    "file": "ARGGidReedStiltBridgeHead_soil_reed.nif",
+    "sha256": "5ed024e45c402bbead54c3ad5565e15bdbe916a054a601d79bcea6e034b3f1d2",
+    "renderTriangles": 13519,
+    "shapes": 4,
+    "verts": 17430,
+    "collisionTriangles": 360,
+    "bytes": 645099,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0009620189666748047,
+    "collisionVertexErrorGameUnits": 1.1450772132874445e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedStiltBridgeHead_soil_reed_lod_0.nif",
+    "sha256": "22cd12b03d2847d4116aabf5d05914a9e1f43d7449909acbfb479fedc170bf78",
+    "renderTriangles": 3504,
+    "shapes": 4,
+    "verts": 7241,
+    "collisionTriangles": 0,
+    "bytes": 254434,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921366868741671,
+    "UVRepeatError": 0.0009729862213134766,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedShoreGate": {
+   "0": {
+    "file": "ARGGidReedShoreGate_soil_reed.nif",
+    "sha256": "df60272b043fea5181ee619b005f303cc69fe885758ffc05d79bca05676401a1",
+    "renderTriangles": 6568,
+    "shapes": 5,
+    "verts": 10321,
+    "collisionTriangles": 168,
+    "bytes": 374107,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.0003829002380371094,
+    "collisionVertexErrorGameUnits": 1.0171053671886827e-05,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedShoreGate_soil_reed_lod_0.nif",
+    "sha256": "0209807c249f6ed95b996712afadc1c1cc44edfdad2f00221821a30a483bb049",
+    "renderTriangles": 168,
+    "shapes": 5,
+    "verts": 348,
+    "collisionTriangles": 0,
+    "bytes": 14220,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 0.00023734569549560547,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  },
+  "ReedShoreApron": {
+   "0": {
+    "file": "ARGGidReedShoreApron_soil_reed.nif",
+    "sha256": "cf1de58203dfae4d97f24bc9646bfb304731751eda021a724f9fe83a67acb14e",
+    "renderTriangles": 2406,
+    "shapes": 3,
+    "verts": 3741,
+    "collisionTriangles": 24,
+    "bytes": 136211,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.003921517437579514,
+    "UVRepeatError": 0.0003829002380371094,
+    "collisionVertexErrorGameUnits": 3.966278802671256e-06,
+    "collisionLayers": [
+     1
+    ],
+    "rgbError": 0.0
+   },
+   "1": {
+    "file": "ARGGidReedShoreApron_soil_reed_lod_0.nif",
+    "sha256": "2a2ee9210afb90a4d5b00ddd5462486171bbe163e23795203615aa4534d38f7a",
+    "renderTriangles": 24,
+    "shapes": 2,
+    "verts": 52,
+    "collisionTriangles": 0,
+    "bytes": 2789,
+    "positionErrorGameUnits": 0.0,
+    "normalError": 0.0039215686274509665,
+    "UVRepeatError": 2.9325485229492188e-05,
+    "collisionVertexErrorGameUnits": 0.0,
+    "collisionLayers": [],
+    "rgbError": 0.0
+   }
+  }
+ },
+ "nativeSeams": {
+  "near": {
+   "actualReadbackRays": 9200,
+   "bounds_m": [
+    -0.026121139526367188,
+    0.0017437934875488281
+   ]
+  },
+  "mid": {
+   "actualReadbackRays": 9200,
+   "bounds_m": [
+    -0.008138775825500488,
+    0.001605898141860962
+   ]
+  },
+  "collision": {
+   "actualReadbackRays": 9200,
+   "bounds_m": [
+    -2.9802322387695312e-08,
+    2.9802322387695312e-08
+   ]
+  }
+ },
+ "midCollisionPolicy": "native lod object contains none; source mid hull checked separately"
+}

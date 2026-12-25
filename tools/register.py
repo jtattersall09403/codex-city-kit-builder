@@ -148,6 +148,8 @@ def read(tree, folders):
 
 def where(tree, module, near):
     """The file a bare import means: beside the importer first, then the shared core, then a library if only one has it."""
+    if (ROOT / 'kits/core' / module).is_dir():          # `from furnish.put import table` means the shared folder, not some city's own furnish.py
+        return None
     hits = tree.stem.get(module, [])
     for test in (lambda h: str(Path(h).parent) == str(Path(near).parent), lambda h: h.startswith(near.rsplit('/', 1)[0]), lambda h: h.startswith('kits/core/'), lambda h: h.startswith('kits/materials/')):
         for h in hits:

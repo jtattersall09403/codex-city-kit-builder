@@ -1,0 +1,781 @@
+{
+  "study": {
+    "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/study.png",
+    "sha256": "3390da4fa4d544b6f094f1f730f339891c8e7f84539ceb1e4c594abc0735f84b",
+    "file": "sources/3390da4fa4d544b6f094f1f730f339891c8e7f84539ceb1e4c594abc0735f84b.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/reed-stilt17/out/game/correspondence/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "b3e899bf4300be058d93bc3af7496f13b7dc33352d20e8f54db4da6501e3b31a"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-walk-grey.jpg",
+      "rect": [
+        0.04,
+        0.38,
+        0.38,
+        0.46
+      ],
+      "feature": "Guard posts, two rails and rope",
+      "note": "Guard carries both rail heights; rope stands on post at near cut, thinner profile in mid. Study round rail; ours hewn rectangular beam.",
+      "defects": [
+        "Study round rail; ours hewn rectangular beam."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cb509b0d23cbd105d9aea170616a6e2016277a136f0d6a12cfaf6796afd7356d"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-walk-grey.jpg",
+        "sha256": "fc5ee4263114e7fa57e37203e7cc2c463fa5d08334daa4b49b8db3989a753971",
+        "file": "sources/fc5ee4263114e7fa57e37203e7cc2c463fa5d08334daa4b49b8db3989a753971.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        38,
+        273,
+        404,
+        605
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          366,
+          332
+        ],
+        "sha256": "a87d3049a599cea4b2f0a4510449bc41a1bc06beb57e34aebc697b4c1b11bd8b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2265,
+          1138
+        ],
+        "sha256": "0b607aa9269521aa8b99857b4857370b0fb5a9e35c724c1722d5e03172b01c87"
+      }
+    },
+    "B1": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+      "rect": [
+        0.25,
+        0.11,
+        0.34,
+        0.33
+      ],
+      "feature": "Woven screen, window and guard",
+      "note": "Actual inherited coarse wicker and discrete grille members; finer weave and rail wear in study.",
+      "defects": [
+        "Actual inherited coarse wicker and discrete grille members; finer weave and rail wear in study."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9cb4a0f7c3b7049796e782ba19a20505ccf1a8fd2798b605bb418ae5f2b4d90f"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+        "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c",
+        "file": "sources/1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        300,
+        99,
+        708,
+        396
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          408,
+          297
+        ],
+        "sha256": "25a224bc445e6d5d4c10fa5bf3520390f727a2f10eecd2518f7171a5b9982437"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2517,
+          1138
+        ],
+        "sha256": "47e33a3ea4f81e74418002e67a680c31724db34a4742ad721a986420832459ef"
+      }
+    },
+    "C1": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+      "rect": [
+        0.27,
+        0.22,
+        0.2,
+        0.29
+      ],
+      "feature": "Corner post lashing and sill",
+      "note": "Actual two bands on driven guard; study post coincides with corner dwelling, ours guard at outer edge.",
+      "defects": [
+        "Actual two bands on driven guard; study post coincides with corner dwelling, ours guard at outer edge."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c6851b1fda3a16431cbb5cee7f751dc288e6753a5bb99d7ba42b87ff723208f0"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+        "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c",
+        "file": "sources/1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        324,
+        198,
+        564,
+        459
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          240,
+          261
+        ],
+        "sha256": "7dd7b30753854b73d4afa14e6a02a229fba243fed8aaa7164cda35d503f88df4"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "92deb00506175cfb1db2b87a0b70a08d5ad230965097927fdee741a445248b13"
+      }
+    },
+    "D1": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+      "rect": [
+        0.58,
+        0.02,
+        0.39,
+        0.41
+      ],
+      "feature": "East wall window and lower plate",
+      "note": "Inherited window and plate preserve clear silhouettes; less crossgrain surface relief, no distant city in detached fixture.",
+      "defects": [
+        "Inherited window and plate preserve clear silhouettes; less crossgrain surface relief, no distant city in detached fixture."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "99d9888569d63788b54058ffc79cb03ee8e8c43d9695d4bc808ba27e20da8317"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+        "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42",
+        "file": "sources/93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        556,
+        14,
+        932,
+        310
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          376,
+          296
+        ],
+        "sha256": "e2e203f40e34c394f3e1e1c5fe5b657f17f3d03c873e1fa98b29ba7c19924c4b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2325,
+          1138
+        ],
+        "sha256": "db826e2c3276cbbedd405700eb46485c2505d82d292ac379dcc436d1d9195997"
+      }
+    },
+    "A2": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+      "rect": [
+        0.05,
+        0.44,
+        0.24,
+        0.32
+      ],
+      "feature": "Transverse header, pile and braces",
+      "note": "Actual stacked beam, angled brace and deep pile. Study shows more rotated natural beam edges and peg ends.",
+      "defects": [
+        "Study shows more rotated natural beam edges and peg ends."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cc142ee0a525d1e5635091c26dbc4d84d373aec53d6f864aa335701aad1e396b"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+        "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c",
+        "file": "sources/1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        60,
+        396,
+        348,
+        684
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          288,
+          288
+        ],
+        "sha256": "c3ec436eb5dd5df981cdc500a721eb0be89b72975ef91ef0eb1f21c5ba0d5982"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a338b4e20ea3f5c56d07720771d07b7857e04fe4be2ecd26b4812e434649f2b4"
+      }
+    },
+    "B2": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+      "rect": [
+        0.25,
+        0.4,
+        0.3,
+        0.34
+      ],
+      "feature": "Sill and brace bearing",
+      "note": "Actual solid sill/header layers and bracing; wider cap scarf and more individual timber texture in study.",
+      "defects": [
+        "Actual solid sill/header layers and bracing; wider cap scarf and more individual timber texture in study."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "8bd82803f792429be6341bdd40071dba6a667256834e591a43d86c9a94213a00"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+        "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c",
+        "file": "sources/1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        300,
+        360,
+        660,
+        666
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          360,
+          306
+        ],
+        "sha256": "952a9442efe3a91c6296e9381a23e20af1f4b258a0e6f6060e36d0a3bbf3f7f8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6a985c8d204c459cef2785a2aaffd8a3b63216c9fe52c24d92006781cd0a6604"
+      }
+    },
+    "C2": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+      "rect": [
+        0.43,
+        0.41,
+        0.3,
+        0.39
+      ],
+      "feature": "Pile-to-joist and peg join",
+      "note": "Actual pile top intersects girder; bolts/peg ends fewer, timber crosscuts need more broken weathered edges.",
+      "defects": [
+        "Actual pile top intersects girder; bolts/peg ends fewer, timber crosscuts need more broken weathered edges."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "70b1ce9a4658fd466ef27e025d3126aefea9c6bd8d332bdb7a1bd2d991847713"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+        "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42",
+        "file": "sources/93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        412,
+        295,
+        701,
+        576
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          289,
+          281
+        ],
+        "sha256": "3437aa452d188ae69296f6037ee2c87ffba113d2752ceeded9634e8850631cae"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f836c868a5e3edacd0f8bdb103172a29914441b76ab5d877b5d7d612a7ca6e7a"
+      }
+    },
+    "D2": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+      "rect": [
+        0.7,
+        0.43,
+        0.28,
+        0.4
+      ],
+      "feature": "Water-facing structural bracing",
+      "note": "Three visible rear piles and diagonal braces to supported timber. Study detail denser, camera background unresolved.",
+      "defects": [
+        "Study detail denser, camera background unresolved."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "344e8961b3208500dc3ae1d4fbbe6fe818cbba6944a28504ebb7b54ea9d38baf"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+        "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42",
+        "file": "sources/93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        672,
+        309,
+        941,
+        598
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          269,
+          289
+        ],
+        "sha256": "b43979607ec17b063eb5be002db2e389d07047ee5e9f5e9e1f2db5adecfc241f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "7272dc53ade4c573f01338d9465bf58e01775feb90062d5cfea3707af67dbf1d"
+      }
+    },
+    "A3": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+      "rect": [
+        0.015,
+        0.66,
+        0.32,
+        0.33
+      ],
+      "feature": "Exposed shoreline and pile feet",
+      "note": "Replay grid proves bed intersection; mud has less micro-relief and wet detail. No detached shore dressing.",
+      "defects": [
+        "No detached shore dressing."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "26542b418bc0e9e77ca53a6eaaa4f332476894cb6b21359feeb226ba030fc119"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+        "sha256": "1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c",
+        "file": "sources/1bc9aeabba2db363bb0def518fc4fe439b6be843c318672baa740b1c2533a18c.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        18,
+        594,
+        402,
+        891
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          384,
+          297
+        ],
+        "sha256": "77fc0ea454e59ed5ffbc5e152a3d3fe2e7f1a83be0b9923fb07d6b0ed20d6ebc"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2373,
+          1138
+        ],
+        "sha256": "85a3c7f86eafd3f76e652563bf2d9dffef70185044a4cdd4c772802483c23ee4"
+      }
+    },
+    "B3": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-contact-grey.jpg",
+      "rect": [
+        0.08,
+        0.49,
+        0.47,
+        0.5
+      ],
+      "feature": "Near pile foot through wet silt",
+      "note": "Continuous grain without green collar; mud grade touches actual pile, study roots are intentionally omitted for driven timber.",
+      "defects": [
+        "Continuous grain without green collar; mud grade touches actual pile, study roots are intentionally omitted for driven timber."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "ef231ed0199fe09677f4bd1e449f0bebe05b36779c7c7b3d6eca1d8cf4f937c1"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-contact-grey.jpg",
+        "sha256": "1d2e06fe2de74d81eeb8f2bce368a5ddf441716b85accd0042299cbd5d7af751",
+        "file": "sources/1d2e06fe2de74d81eeb8f2bce368a5ddf441716b85accd0042299cbd5d7af751.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        76,
+        352,
+        528,
+        713
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          452,
+          361
+        ],
+        "sha256": "094500fc08d8f54e8bf9461492386190b637a6492e70307117006bf8eca5b009"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "ff9c664253db1e84649772f40dc4e4d5e2ce73b870cc4779b70efb6d5fd263ba"
+      }
+    },
+    "C3": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+      "rect": [
+        0.47,
+        0.66,
+        0.32,
+        0.32
+      ],
+      "feature": "Waterline silhouette and pile foot",
+      "note": "Actual analytic water plane and soil absorption. Study has wet sheen and roots; real runtime water not checked.",
+      "defects": [
+        "Study has wet sheen and roots; real runtime water not checked."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "2955d3b9cb4daba6d6ac2e0b2f9cd6800d50581740e2fd3c916b8fe1876abbb7"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+        "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42",
+        "file": "sources/93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        451,
+        475,
+        759,
+        706
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          308,
+          231
+        ],
+        "sha256": "df9a50abf108baf483b9f7372e2fff943c02dd6b487261e9e41ee95935c60bda"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "ba786e8dea15e5493ee36e8748d4a69da3e75e83c46b84eb0e5a63141966a325"
+      }
+    },
+    "D3": {
+      "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+      "rect": [
+        0.74,
+        0.66,
+        0.25,
+        0.33
+      ],
+      "feature": "Shallow water and adjacent pile feet",
+      "note": "Adjacent pile foot in analytic sea. Native diagonals and exact tide need pinned game sample.",
+      "defects": [
+        "Native diagonals and exact tide need pinned game sample."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "48126e7db2202580ceb47f7b9f77d577af6714ccb554c5cf2f53e55c807f4b5d"
+      },
+      "source": {
+        "path": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+        "sha256": "93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42",
+        "file": "sources/93c996dc503c128bdbb05189c0438ff9043818a5e4ab6e9af1123e4466091d42.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        710,
+        475,
+        951,
+        713
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          241,
+          238
+        ],
+        "sha256": "859dda8f67c284cb28dc9ca22cdb9622b0b3baff5922f80a46da7e6819b8bc18"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "381b27cdb94aa0e20ee0208e846b5c7e2de040719a1601be6cff1bea5732d0b1"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}
