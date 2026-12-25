@@ -1325,6 +1325,93 @@ def _(m):
 
 
 
+# ---------------------------------------------------------------- a house that stands empty, and a house of divers
+def sheeted(m, boxes, w, d, at=(0., 0.), region='linen', col=1., step=.066, seed=1, turns=420, slip=.25, tuck=None):
+    """A cloth w by d let fall over blocks (x0, x1, y0, y1, top) and drawn where it comes to rest: its folds and its corners are those the blocks give it. tuck: the line (y, z) it is first laid along, from its front hem."""
+    G = np.random.default_rng(seed); nx, ny = round(w/step)+1, round(d/step)+1; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx)+at[0], np.linspace(-d/2, d/2, ny)+at[1]); P = np.stack([X, Y, np.full(X.shape, max(b[4] for b in boxes)+.05)+G.uniform(0, .012, X.shape)], -1)
+    if tuck: T = np.array(tuck, float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; f = np.linspace(0, d, ny)[:, None]; P[..., 1], P[..., 2] = np.interp(f, L, T[:, 0]), np.interp(f, L, T[:, 1])+G.uniform(0, .008, X.shape)
+    Q = P.copy(); lx, ly = w/(nx-1), d/(ny-1); B = [np.array(b)+(-.011, .011, -.011, .011, .009) for b in boxes]
+    pairs = [((slice(None), slice(a, nx-k, 2*k)), (slice(None), slice(a+k, nx, 2*k)), k*lx, g) for k, g in ((1, .5), (2, .10)) for a in range(2*k)]+[((slice(a, ny-k, 2*k), slice(None)), (slice(a+k, ny, 2*k), slice(None)), k*ly, g) for k, g in ((1, .5), (2, .10)) for a in range(2*k)]
+    pairs += [((slice(a, ny-1, 2), slice(0, nx-1)), (slice(a+1, ny, 2), slice(1, nx)), math.hypot(lx, ly), .18) for a in (0, 1)]+[((slice(a, ny-1, 2), slice(1, nx)), (slice(a+1, ny, 2), slice(0, nx-1)), math.hypot(lx, ly), .18) for a in (0, 1)]
+    for k in range(turns):
+        V = (P-Q)*.965; Q = P.copy(); W = P.copy(); P = P+V; P[..., 2] -= .0021
+        for _ in range(5):
+            for a, b, L, g in pairs:
+                n = min(P[a].shape[0], P[b].shape[0]), min(P[a].shape[1], P[b].shape[1]); A, C = P[a][:n[0], :n[1]], P[b][:n[0], :n[1]]; e = C-A; l = np.linalg.norm(e, axis=-1, keepdims=True); f = g*(l-L)/np.maximum(l, 1e-9)*e; A += f; C -= f
+        for x0, x1, y0, y1, z in B:          # out of a block by the side it came in at, and held there by its own weight
+            D, O = (np.stack([V[..., 0]-x0, x1-V[..., 0], V[..., 1]-y0, y1-V[..., 1], z-V[..., 2]], -1) for V in (P, W)); k_ = (D > 0).all(-1); i = O.argmin(-1)
+            for j, (ax, v) in enumerate(((0, x0), (0, x1), (1, y0), (1, y1), (2, z))): q = k_ & (i == j); P[q, ax] = v; Q[q] = P[q]-(P[q]-Q[q])*slip
+        q = P[..., 2] < .012; P[q, 2] = .012; Q[q] = P[q]-(P[q]-Q[q])*.3
+    P = np.round(P, 4); N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9); lay(m, P, region, w, d, col); V, U, C, M = m.parts['cloth'][-1]; m.parts['cloth'].append((V[:, ::-1]-M[:, ::-1]*.006, U[:, ::-1], C[:, ::-1]*.7, -M[:, ::-1]))          # its inner face, cut along the same lines
+    for E, M in ((P[0], N[0]), (P[-1][::-1], N[-1][::-1]), (P[:, -1], N[:, -1]), (P[::-1, 0], N[::-1, 0])): lay(m, np.stack([E-M*.012, E+M*.004]), region, len(E)*step, .03, np.asarray(col)*.72)          # the hem, twice as thick
+    return P
+
+
+@piece('thorn sheeted settle', 'settle', 'store', 'any', 'tried the held corner settle: its picture shows a bare seat in use, and nothing held is furniture under a sheet')
+def _(m):
+    w = 1.42
+    for x in (-w/2+.05, w/2-.05): y_ = x*.93; leg(m, y_, -.17, .38, .030); wood(m, y_-.028, y_+.028, .185, .225, 0, .92); wood(m, y_-.016, y_+.016, -.16, .18, .11, .16)
+    wood(m, -w/2+.10, w/2-.10, -.20, -.17, .29, .38, 'jfret')
+    sheeted(m, [(-w/2, w/2, -.25, .24, .43), (-w/2, w/2, .16, .245, 1.06), (-w/2, -w/2+.07, -.24, .24, .66), (w/2-.07, w/2, -.24, .24, .66)], 2.24, 1.96, (.02, 0), seed=3, col=(1.0, .97, .90), tuck=[(-.30, .10), (-.27, .46), (.145, .46), (.145, 1.08), (.262, 1.08), (.275, 0), (.275, -1)])
+
+
+@piece('thorn sheeted table', 'table under a sheet', 'store', 'any', 'tried the held clothes line and cloth rack for the sheet: their pictures show washing, and nothing held is furniture under a sheet')
+def _(m):
+    """A small table with what was on the shelves boxed and set down on it, as a house is left, and one sheet over all."""
+    for x in (-.57, .57):
+        for y in (-.28, .28): leg(m, x, y, .72, .034)
+        wood(m, x-.018, x+.018, -.27, .27, .13, .18)
+    wood(m, -.57, .57, -.018, .018, .135, .175)
+    sheeted(m, [(-.70, .70, -.40, .40, .78), (-.50, .02, -.24, .20, 1.13), (.16, .56, -.18, .22, .96)], 2.50, 1.85, (-.03, .02), seed=8, col=(.94, .92, .88), step=.070)
+
+
+@piece('thorn kick wheel', "potter's wheel", 'store', 'any', "tried the held potter's tool board and spinning wheel: the first is a board of outlines and the second is for yarn; nobody holds a potter's wheel")
+def _(m):
+    """A potter's kick wheel: a stone below for the foot, a turned head above, a board to sit on and a shelf for wet pots."""
+    for x in (-.56, .50):
+        for y in (-.36, .36): wood(m, x-.04, x+.04, y-.04, y+.04, 0, .80 if y > 0 else .60, mat='boards', col=.80)
+        wood(m, x-.032, x+.032, -.36, .36, .06, .14, mat='boards', col=.72); wood(m, x-.03, x+.03, .30, .36, .64, .74, mat='boards', col=.76)
+    for y, z in ((.36, .10), (-.36, .10)): wood(m, -.56, .50, y-.03, y+.03, z, z+.08, mat='boards', col=.74)
+    boards(m, -.64, .58, -.47, -.20, .56, .60, 2, seed=4, mat='boards', col=1.0); boards(m, -.64, .58, .17, .47, .80, .835, 2, seed=9, mat='boards', col=.95)
+    wood(m, -.56, .50, .01, .07, .60, .66, mat='boards', col=.74); [wood(m, x-.03, x+.03, -.20, .36, .60, .655, mat='boards', col=.72) for x in (-.56, .50)]          # the yoke the shaft turns in
+    c = (-.03, .0); wood(m, -.56, .50, -.05, .05, .0, .05, mat='boards', col=.66); round_(m, (*c, .05), (*c, .74), .024, 8, 'bronze', IRON, ends=False)
+    m.lathe('dressed', (*c, .13), [(.02, 0), (.30, 0), (.335, .012), (.345, .045), (.335, .078), (.30, .09), (.10, .092), (.085, .115), (.03, .118)], 22, .92); m.lathe('boards', (*c, .72), [(.03, -.03), (.075, -.025), (.085, 0), (.165, .004), (.172, .016), (.166, .03), (0, .034)], 18, 1.05)
+    turn(m, 'lime', (c[0], c[1], .752), [(.135, 0), (.150, .006), (.120, .016), (.085, .018), (.04, .026), (0, .024)], 14, CLAY_['pale'])          # clay dried on the head
+    jar(m, [(.075, 0), (.08, .01), (.125, .09), (.12, .15), (.085, .20), (.088, .225), (.078, .22), (.07, .16)], 'pale', 14, c=(-.42, .32, .835)); jar(m, [(.06, 0), (.095, .05), (.125, .085), (.128, .095), (.115, .09), (.08, .045), (0, .02)], 'red', 14, c=(.36, .30, .835))
+    turn(m, 'lime', (.02, .33, .835), [(.10, 0), (.115, .03), (.10, .085), (.055, .115), (0, .12)], 10, np.array(CLAY_['brown'])*1.3)          # a lump of clay, wedged and left
+
+
+@piece('thorn wreck timbers', 'timbers of a wreck', 'store', 'any', "tried the held boat's rib on trestles: its picture shows clean new work on a builder's trestles, and no broken plank or ship's wheel is held")
+def _(m):
+    """What came up from a wreck and was too good to burn: a rib and planks of her side on two bearers, her wheel leaning on them."""
+    G = np.random.default_rng(12); sea = (.80, .84, .78)
+    for x in (-.70, .62): wood(m, x-.055, x+.055, -.30, .30, 0, .09, mat='boards', col=.62)
+    for k, (y, z, L, o, t) in enumerate(((-.17, .09, 1.80, -.02, .05), (.04, .09, 1.62, .06, .06), (.21, .09, 1.86, .0, .05), (-.10, .145, 1.50, -.10, .045), (.13, .155, 1.70, .05, .05))):          # planks, their ends broken where she struck
+        b = .085+.012*(k % 2); n = 5; Y = np.linspace(-b, b, n+1); e = [G.uniform(.0, .13, n+1), G.uniform(.0, .10, n+1)]; top = np.array([[(o+s*(L/2-e[0 if s < 0 else 1][i]), y+Y[i], z+t) for i in range(n+1)] for s in (-1, 1)]); c = np.array(sea)*G.uniform(.75, 1.15); u = .02+.125*k
+        for i in range(n):
+            p, q, r_, s_ = top[0, i], top[1, i], top[1, i+1], top[0, i+1]; dn = np.array([0, 0, -t]); uv = [(u+i*.018, p[0]/2), (u+i*.018, q[0]/2), (u+(i+1)*.018, r_[0]/2), (u+(i+1)*.018, s_[0]/2)]; m.quad('boards', p, q, r_, s_, uv, c); m.quad('boards', q+dn, r_+dn, r_, q, [(u, 0), (u+.02, 0), (u+.02, t/2), (u, t/2)], c*.62); m.quad('boards', s_+dn, p+dn, p, s_, [(u, 0), (u+.02, 0), (u+.02, t/2), (u, t/2)], c*.62)
+        for i, fl in ((0, 1), (n, -1)): p, q = top[0, i], top[1, i]; V = [p+dn, q+dn, q, p][::fl]; m.quad('boards', *V, [(u, p[0]/2), (u, q[0]/2), (u+t/2, q[0]/2), (u+t/2, p[0]/2)][::fl], c*.85)
+        for x in (-.52, .10, .50): round_(m, (o+x*L/1.8, y+.03*(-1)**k, z+t-.004), (o+x*L/1.8, y+.03*(-1)**k, z+t+.006), .013, 6, 'bronze', (.30, .62, .50))          # copper nails, green
+    A = np.linspace(-.62, .52, 11); C = [np.array([-.04+1.45*math.sin(a)*.98, .215, .27+1.45*(1-math.cos(a))*.95]) for a in A]          # one rib, sawn to its curve
+    loft_ = [(p, np.array([-math.sin(a), 0, math.cos(a)])) for p, a in zip(C, A)]
+    for j, ((p, n), (q, n_)) in enumerate(zip(loft_, loft_[1:])):
+        h, d = .062, .05; O = lambda c, k, i, y: c+k*i*h+np.array([0, y*d, 0]); U = lambda v: [(v, j*.07), (v, j*.07+.07), (v+.055, j*.07+.07), (v+.055, j*.07)]
+        for a, b, k in (((1, -1), (1, 1), .95), ((1, 1), (-1, 1), .7), ((-1, 1), (-1, -1), .5), ((-1, -1), (1, -1), .85)): m.quad('boards', O(p, n, *a), O(q, n_, *a), O(q, n_, *b), O(p, n, *b), U(.30), np.array(sea)*k)
+    for (p, n), s in ((loft_[0], -1), (loft_[-1], 1)): V = [p+n*i*.062+np.array([0, y*.05, 0]) for i, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; m.quad('boards', *(V if s > 0 else V[::-1]), [(.4, .1), (.45, .1), (.45, .15), (.4, .15)], np.array(sea)*.6)
+    lean = .36; up, nor = np.array([0, math.sin(lean), math.cos(lean)]), np.array([0, -math.cos(lean), math.sin(lean)]); R = .36; c = np.array([.34, -.40, .012])+up*(R+.115)          # the wheel, leaning on the planks
+    at = lambda a, r, o=0.: c+(np.array([1., 0, 0])*math.cos(a)+up*math.sin(a))*r+nor*o; S = 24; W = (.95, .62, .40)
+    for i in range(S):
+        a, b = math.tau*i/S, math.tau*(i+1)/S; ring = ((R-.045, -.022), (R+.012, -.026), (R+.018, 0.), (R+.012, .026), (R-.045, .022))
+        for (r0, o0), (r1, o1), k in zip(ring, ring[1:]+ring[:1], (.6, .9, .9, 1., .7)): m.quad('boards', at(a, r0, o0), at(b, r0, o0), at(b, r1, o1), at(a, r1, o1), [(.55, i*.06), (.55, i*.06+.06), (.58, i*.06+.06), (.58, i*.06)], np.array(W)*k)
+    for i in range(8):
+        a = math.tau*(i+.5)/8
+        if i == 2: round_(m, at(a, .06), at(a, .19), .016, 6, 'boards', W, r1=.010); continue          # one spoke went with her
+        round_(m, at(a, .06), at(a, R-.03), .015, 7, 'boards', W, ends=False); low_ = c[2]+up[2]*math.sin(a)*(R+.12) < .02; round_(m, at(a, R+.01), at(a, R+(.03 if low_ else .055)), .012, 7, 'boards', W, r1=.019, ends=False); round_(m, at(a, R+(.03 if low_ else .055)), at(a, R+(.05 if low_ else .112)), .019, 7, 'boards', W, r1=.012)
+    P = [(0., -.034), (.045, -.034), (.075, -.028), (.075, .028), (.045, .036), (.02, .046), (0, .046)]
+    for (r0, o0), (r1, o1) in zip(P, P[1:]):
+        for i in range(12): a, b = math.tau*i/12, math.tau*(i+1)/12; m.quad('bronze', at(a, r0, o0), at(b, r0, o0), at(b, r1, o1), at(a, r1, o1), [(.1+.02*i, r0), (.12+.02*i, r0), (.12+.02*i, r1+.02), (.1+.02*i, r1+.02)], (.55, .72, .55))
+
+
 def hang_over(m, x, w, z, L, c, n=11):
     """A length of cloth folded over a pole: one skin that rounds the pole and falls in two leaves, its folds deeper toward uneven hems."""
     U = np.linspace(-1, 1, n); H = np.array([1., .72, .42, .16, .035, 0]); rows = []; ph = x*9
@@ -1384,7 +1471,7 @@ def cut(T, a, b):
     return np.array(out).reshape(-1, 3, 3)
 
 
-PARTED = ('thorn cook table', 'thorn work bench')
+PARTED = ('thorn kick wheel', 'thorn wreck timbers', 'thorn cook table', 'thorn work bench')
 HELD = ('thorn timber rack', 'thorn washstand')      # long timbers and a basin: nobody lays a thing on them
 def parted(name, e):
     """The bands of a piece whose drawn boards lie a little over a band's foot, cut at each board, so that nothing solid stands over it."""
@@ -1393,12 +1480,17 @@ def parted(name, e):
     B = sorted([b for b in BANDS if b < h-.02 and all(abs(b-z) > .06 for z in Z)]+Z+[h]); return [dict(z=[a, b], outlines=o) for a, b in zip(B, B[1:]) if b-a > .01 for o in [outline(cut(T, a, b)[..., :2])] if o]
 
 
+SOLID = {          # pieces whose solids are given part by part: (x0, x1, y0, y1, z0, z1)
+ 'thorn sheeted table': [(-.76, .76, -.46, .46, 0, .789), (-.51, .03, -.25, .21, .789, 1.139), (.15, .57, -.19, .23, .789, .969)]}
+
+
 def solids(name):
     """What stops a body or a cup: blocks over each band's outlines; for shelves the boards, back and ends, so that what lies inside lies free."""
     from shapely.geometry import MultiPoint
     e = json.loads(TABLE.read_text())['pieces'][name]; w, d, h = e['size']; x, y = e['middle']; H = []
     if e['kind'] in ('rug', 'hung') and not e['tops']: return []
     def block(x0, x1, y0, y1, z0, z1): H.append(np.array([(a, b, c) for a in (x0, x1) for b in (y0, y1) for c in (z0, z1)]))
+    if name in SOLID: [block(*b) for b in SOLID[name]]; return H
     if e['kind'] == 'shelf' or e['kind'] == 'hung':
         Z = [t['z'] for t in e['tops']]; x0, x1, y0, y1 = x-w/2, x+w/2, y-d/2, y+d/2
         for i, z in enumerate(Z): block(x0, x1, y0, y1, 0. if i == 0 and z > .6 else z-.04, z)
