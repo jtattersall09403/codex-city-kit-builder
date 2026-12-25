@@ -49,7 +49,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |
 | ![Tsonac, outside](images/kits/tsonac.jpg)<br>**Tsonac, outside** | Terraces of pale mossy stone climbing to a stepped pyramid, red and green carved bands, creepers and a carvers’ quay | exported, `build/tsonac-exterior` | 1: tsonac | in the game, with its rooms' dressing outdoors: 585,860 triangles, 137 shapes in the heaviest 25 cells, limit 700,000 |
 | **Tsonac, inside** | Stone rooms with carved bands, light wells and smoked ceilings, floors worn by feet and water | in work, `build/tsonac-interior` | 1: tsonac | 734 to 6,711 triangles and 31 to 251 draws a room, 17 sheets of 49 MB |
-| ![Thorn, outside](images/kits/thorn.jpg)<br>**Thorn, outside** | A pale walled harbour city climbing to gilded towers, with flared red and blue roofs, banners, covered streets and a reed stilt row, under a hill fort | exported, `build/thorn-exterior` | 2: thorn, fort-thornmoth | 222,632 triangles, 1,583 draws and 21 sheets in the heaviest 25 cells; 275,760 triangles in all |
+| ![Thorn, outside](images/kits/thorn.jpg)<br>**Thorn, outside** | A pale walled harbour city climbing to gilded towers, with flared red and blue roofs, banners, covered streets and a reed stilt row, under a hill fort | exported, `build/thorn-exterior` | 2: thorn, fort-thornmoth | 381,104 triangles, 1,681 draws and 24 sheets in the heaviest 25 cells without plants; 487,337 triangles in all |
 | **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
 | **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
 | **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 | 71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592 |
@@ -94,22 +94,22 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
 | Root and Sap (the Root-Roads) | mesh | none | field | none | fibre (1); stone (1); openings (1) |
-| Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
+| Teel-Fen | dds, inside, mesh, nif, shade, show | none | field, moss | cover, dressed, faces, plants, weather | leaves (1); joinery (1); roofs (1) |
 | Gideon | none | shade | none | none | nothing |
-| Tsonac, outside | dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
+| Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, faces, fire, hoist | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
-| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
-| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (2); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
+| Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, join, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
+| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms, shelved | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Ysan | collide, dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (2); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
 | Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
-| Tsonac river and hill rock | none | none | none | none | nothing |
-| Chixathe Mesa: chalk under a hard cap | none | none | none | none | nothing |
-| Mud banks of the mangroves and the bights | none | none | none | none | nothing |
-| Black coast headlands | none | none | none | none | nothing |
-| River banks and falls | none | none | none | none | nothing |
-| Root banks of the old jungle | none | none | none | none | nothing |
-| Red clay rises | none | none | none | none | nothing |
-| Grey ridges with tilted beds | none | none | none | none | nothing |
+| Tsonac river and hill rock | collide | none | none | none | nothing |
+| Chixathe Mesa: chalk under a hard cap | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| Mud banks of the mangroves and the bights | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| Black coast headlands | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| River banks and falls | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| Root banks of the old jungle | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| Red clay rises | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
+| Grey ridges with tilted beds | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 | The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
@@ -124,7 +124,7 @@ The last column counts functions whose names say they do a job a shared file doe
 * **Gideon South Watch**: the lean of the tower and its bell.
 * **Tsonac, outside**: the wave and glyph carving; the twelve carved months; the masons’ crane; the great steps and the council entrance.
 * **Tsonac, inside**: the carved room bands and corner heads; the forge vault.
-* **Thorn, outside**: the flared roofs and their fins; the merchants’ hall; the covered streets; the reed stilt row.
+* **Thorn, outside**: the flared roofs and their fins; the merchants’ hall; the covered streets; the reed stilt row; the harbour crane whose jib is a pointed arch laid on its side; the Saltrice Queen; the hall of dark carved stone on the quay.
 * **Thorn, inside**: the fretwork screens; the bronze lamps; the house signs.
 * **Room furnishing**: the arrangement of each room, written for that household.
 * **Town ware**: its turned legs and hooped barrels, in the houses’ own oak.
