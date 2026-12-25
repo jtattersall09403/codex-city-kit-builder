@@ -199,14 +199,14 @@ def crossed(side):
 def ascent():
     """The claims stair: four flights of twenty-four, eight metres wide, cheeks and bowl plinths."""
     m = Mesh(); x0, x1 = -65., -57.; y = -98.5; z = STAIR['low']; hang = []; k = TILE['ashlar']; rr = np.random.default_rng(24)
-    m.solid(((x0+x1)/2, -99.25, z-.3), (8, 1.5, .6)); m.quad('flags', [x0-.8, -100, z], [x1+.8, -100, z], [x1+.8, y+.05, z], [x0-.8, y+.05, z])
+    m.solid(((x0+x1)/2, -99.25, z-.3), (9.6, 1.5, .6)); m.quad('flags', [x0-.8, -100, z], [x1+.8, -100, z], [x1+.8, y+.05, z], [x0-.8, y+.05, z])
     for f in range(4):
         for i in range(24):
             a_, b_, c_, t_, q_ = rr.random(5); c_ = .86+.2*c_
             m.quad('trim', [x0, y, z], [x1, y, z], [x1, y, z+RISE], [x0, y, z+RISE], [(a_, COPE+.04), (a_+2, COPE+.04), (a_+2, COPE+.084), (a_, COPE+.084)], np.array([.5, .5, .95, .95])*c_)
             if i % 6 == 5: v_ = skins.TRIM['blue' if f % 2 else 'wine'][:2]; m.quad('trim', [x0, y-.006, z+.012], [x1, y-.006, z+.012], [x1, y-.006, z+RISE-.02], [x0, y-.006, z+RISE-.02], [(0, v_[0]), (12, v_[0]), (12, v_[1]), (0, v_[1])])          # a glazed riser every sixth step
             z += RISE; m.quad('trim', [x0, y, z], [x1, y, z], [x1, y+.325, z], [x0, y+.325, z], [(a_, COPE), (a_+2, COPE), (a_+2, COPE+.081), (a_, COPE+.081)], np.array([1.25, 1.22, 1.15])*c_); y += .325
-        end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (8, end-y, .6)); m.quad('flags', [x0-.8, y, z], [x1+.8, y, z], [x1+.8, end, z], [x0-.8, end, z]); y = end
+        end = y+1.6 if f < 3 else -60.; m.hull([[x, q, h-d] for x in (x0, x1) for q, h in ((y-7.8, z-4.2+.06), (y, z)) for d in (0, .8)]); m.solid(((x0+x1)/2, (y+end)/2, z-.3), (9.6, end-y, .6)); m.quad('flags', [x0-.8, y, z], [x1+.8, y, z], [x1+.8, end, z], [x0-.8, end, z]); y = end
     # Cheeks: a sloping wall each side, stepped at the landings, broken where the side lanes arrive.
     for side, xa, xb in ((-1, -65.8, x0), (1, x1, -56.2)):
         y = -98.5; z = STAIR['low']
@@ -218,7 +218,7 @@ def ascent():
                 m.quad('ashlar', [a, yb, zb-3.], [a, ya, za-3.], [a, ya, top(ya)], [a, yb, top(yb)], None, .8) if side < 0 else m.quad('ashlar', [b, ya, za-3.], [b, yb, zb-3.], [b, yb, top(yb)], [b, ya, top(ya)], None, .8)
                 m.quad('trim', [a, ya, top(ya)], [b, ya, top(ya)], [b, yb, top(yb)], [a, yb, top(yb)], [(0, .5625), (0, .6875), (2.2, .6875), (2.2, .5625)])
                 m.quad('ashlar', [a, ya, za-3.], [b, ya, za-3.], [b, ya, top(ya)], [a, ya, top(ya)]); m.quad('ashlar', [b, yb, zb-.5], [a, yb, zb-.5], [a, yb, top(yb)], [b, yb, top(yb)])
-                m.solid(((a+b)/2, (ya+yb)/2, (za+zb)/2+.3), (.8, yb-ya, max(zb-za, 1.2)+1.2))
+                m.hull([[x, q, h] for x in (a, b) for q in (ya, yb) for h in (za-1., top(q))])          # as it is drawn: a level block stood over the lower steps
             for ya, yb, sill in cut:          # a door behind the cheek: the wall opens, and a level stone runs out to the stair
                 m.quad('flags', [a, ya, sill], [b, ya, sill], [b, yb, sill], [a, yb, sill]); e_ = b if side < 0 else a; p_ = [[e_, ya, sill-1.4], [e_, yb, sill-1.4], [e_, yb, sill], [e_, ya, sill]]; m.quad('ashlar', *(p_ if side < 0 else p_[::-1]), None, .85); m.solid(((a+b)/2, (ya+yb)/2, sill-.3), (.8, yb-ya, .6))
             ya, za = y0, z0; yb, zb = y1, z0+4.2
@@ -307,7 +307,7 @@ def build():
     held = held.difference(flights.buffer(.001)).difference(pads)
     for (i, j), g in split_cells(held, 29.5):          # on the masonry's own half-metre grid, or a strip a finger wide falls out between two squares
         k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
-        if k: bank(out[k], g, stairs=flights); collide.slab(out[k], g, G, .5, 1.5, .95)
+        if k: bank(out[k], g, stairs=flights); T_ = sh.box(*TOE[:4]); collide.slab(out[k], g.difference(T_), G, .5, 1.5, .95); collide.slab(out[k], g & T_, lambda x, y: np.minimum(G(x, y), TOE[4]), .5, 1.5, .95)
     for g, *at in doors:
         i, j = int(math.floor(g.centroid.x/29.257)), int(math.floor(g.centroid.y/29.257)); k = next((q for q in (f'Pave{v}_{i+9}_{j+9}' for v in ('Flags', 'Setts')) if q in out), None)
         if k: landing(out[k], *at)

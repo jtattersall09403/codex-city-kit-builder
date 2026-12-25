@@ -12,7 +12,7 @@
 "radius": 74.1
 },
 "ARGThoBridge_0": {
-"triangles": 370,
+"triangles": 371,
 "sheets": [
 "ashlar",
 "setts",
@@ -42,7 +42,7 @@
 "radius": 563.0
 },
 "ARGThoBridge_2": {
-"triangles": 374,
+"triangles": 375,
 "sheets": [
 "ashlar",
 "setts",
@@ -57,7 +57,7 @@
 "radius": 563.7
 },
 "ARGThoBridge_3": {
-"triangles": 378,
+"triangles": 373,
 "sheets": [
 "ashlar",
 "setts",
@@ -72,7 +72,7 @@
 "radius": 560.1
 },
 "ARGThoBridge_4": {
-"triangles": 251,
+"triangles": 247,
 "sheets": [
 "ashlar",
 "setts",
@@ -139,7 +139,7 @@
 "radius": 428.3
 },
 "ARGThoCistern": {
-"triangles": 356,
+"triangles": 355,
 "sheets": [
 "ashlar",
 "glyph",
@@ -154,7 +154,7 @@
 "radius": 526.9
 },
 "ARGThoClaimsStair": {
-"triangles": 521,
+"triangles": 522,
 "sheets": [
 "ashlar",
 "flags",
@@ -168,7 +168,7 @@
 "radius": 1609.4
 },
 "ARGThoCrane": {
-"triangles": 3184,
+"triangles": 3173,
 "sheets": [
 "ashlar",
 "metal",
@@ -185,7 +185,7 @@
 "radius": 356.5
 },
 "ARGThoCurtain00a": {
-"triangles": 3041,
+"triangles": 3046,
 "sheets": [
 "ashlar",
 "cloth",
@@ -203,7 +203,7 @@
 "radius": 1352.6
 },
 "ARGThoCurtain01a": {
-"triangles": 3998,
+"triangles": 3997,
 "sheets": [
 "ashlar",
 "cloth",
@@ -238,7 +238,7 @@
 "radius": 870.8
 },
 "ARGThoCurtain03a": {
-"triangles": 3708,
+"triangles": 3707,
 "sheets": [
 "ashlar",
 "cloth",
@@ -273,7 +273,7 @@
 "radius": 730.2
 },
 "ARGThoCurtain05a": {
-"triangles": 4089,
+"triangles": 4095,
 "sheets": [
 "ashlar",
 "cloth",
@@ -323,7 +323,7 @@
 "radius": 554.0
 },
 "ARGThoCurtain08a": {
-"triangles": 2721,
+"triangles": 2714,
 "sheets": [
 "ashlar",
 "cloth",
@@ -356,7 +356,7 @@
 "radius": 905.3
 },
 "ARGThoCurtain10a": {
-"triangles": 1821,
+"triangles": 1819,
 "sheets": [
 "ashlar",
 "cloth",
@@ -373,7 +373,7 @@
 "radius": 1140.9
 },
 "ARGThoCurtain11a": {
-"triangles": 1480,
+"triangles": 1481,
 "sheets": [
 "ashlar",
 "plaster",
@@ -388,7 +388,7 @@
 "radius": 1036.5
 },
 "ARGThoCurtain12a": {
-"triangles": 4582,
+"triangles": 4581,
 "sheets": [
 "ashlar",
 "cloth",
@@ -436,7 +436,7 @@
 "radius": 963.2
 },
 "ARGThoCurtain14b": {
-"triangles": 1871,
+"triangles": 1872,
 "sheets": [
 "ashlar",
 "cloth",
@@ -452,7 +452,7 @@
 "radius": 1175.6
 },
 "ARGThoCurtain15a": {
-"triangles": 2509,
+"triangles": 2508,
 "sheets": [
 "ashlar",
 "leaf",
@@ -468,7 +468,7 @@
 "radius": 1468.5
 },
 "ARGThoCurtain16a": {
-"triangles": 2587,
+"triangles": 2588,
 "sheets": [
 "ashlar",
 "cloth",
@@ -486,7 +486,7 @@
 "radius": 1374.7
 },
 "ARGThoCurtain17a": {
-"triangles": 1996,
+"triangles": 1994,
 "sheets": [
 "ashlar",
 "openings",
@@ -502,7 +502,7 @@
 "radius": 1412.8
 },
 "ARGThoCurtain18a": {
-"triangles": 1320,
+"triangles": 1322,
 "sheets": [
 "ashlar",
 "cloth",
@@ -518,7 +518,7 @@
 "radius": 1354.9
 },
 "ARGThoCurtain19a": {
-"triangles": 2029,
+"triangles": 2033,
 "sheets": [
 "ashlar",
 "openings",
@@ -534,7 +534,7 @@
 "radius": 1357.0
 },
 "ARGThoCurtain20a": {
-"triangles": 870,
+"triangles": 865,
 "sheets": [
 "ashlar",
 "cloth",
@@ -551,7 +551,7 @@
 "radius": 984.5
 },
 "ARGThoCurtain21a": {
-"triangles": 1060,
+"triangles": 1057,
 "sheets": [
 "ashlar",
 "plaster",
@@ -566,7 +566,7 @@
 "radius": 1069.6
 },
 "ARGThoCurtain22a": {
-"triangles": 1720,
+"triangles": 1716,
 "sheets": [
 "ashlar",
 "cloth",
@@ -695,7 +695,7 @@
 "radius": 130.3
 },
 "ARGThoDoorTemple_110_250": {
-"triangles": 4,
+"triangles": 5,
 "sheets": [
 "openings"
 ],
@@ -707,7 +707,7 @@
 "radius": 95.7
 },
 "ARGThoDoorTemple_130_250": {
-"triangles": 4,
+"triangles": 5,
 "sheets": [
 "openings"
 ],
@@ -719,7 +719,7 @@
 "radius": 98.7
 },
 "ARGThoDoorWork_130_250": {
-"triangles": 10,
+"triangles": 9,
 "sheets": [
 "openings"
 ],
@@ -731,7 +731,7 @@
 "radius": 98.5
 },
 "ARGThoDress_0_m4": {
-"triangles": 4756,
+"triangles": 4764,
 "sheets": [
 "wares"
 ],
@@ -755,7 +755,7 @@
 "radius": 395.2
 },
 "ARGThoDress_1_m2": {
-"triangles": 4795,
+"triangles": 4801,
 "sheets": [
 "openings",
 "wares"
@@ -768,7 +768,7 @@
 "radius": 760.3
 },
 "ARGThoDress_1_m2a": {
-"triangles": 5007,
+"triangles": 5013,
 "sheets": [
 "openings",
 "wares"
@@ -781,7 +781,7 @@
 "radius": 715.5
 },
 "ARGThoDress_1_m2b": {
-"triangles": 4920,
+"triangles": 4925,
 "sheets": [
 "openings",
 "wares"
@@ -806,7 +806,7 @@
 "radius": 425.1
 },
 "ARGThoDress_1_m3": {
-"triangles": 5571,
+"triangles": 5570,
 "sheets": [
 "openings",
 "wares"
@@ -819,7 +819,7 @@
 "radius": 764.9
 },
 "ARGThoDress_1_m3a": {
-"triangles": 5664,
+"triangles": 5666,
 "sheets": [
 "openings",
 "wares"
@@ -858,7 +858,7 @@
 "radius": 532.8
 },
 "ARGThoDress_1_m4a": {
-"triangles": 4664,
+"triangles": 4667,
 "sheets": [
 "openings",
 "wares"
@@ -871,7 +871,7 @@
 "radius": 717.4
 },
 "ARGThoDress_2_m2": {
-"triangles": 4030,
+"triangles": 4036,
 "sheets": [
 "wares"
 ],
@@ -883,7 +883,7 @@
 "radius": 983.9
 },
 "ARGThoDress_2_m3": {
-"triangles": 4445,
+"triangles": 4455,
 "sheets": [
 "wares"
 ],
@@ -908,7 +908,7 @@
 "radius": 650.0
 },
 "ARGThoDress_2_m4": {
-"triangles": 1728,
+"triangles": 1725,
 "sheets": [
 "wares"
 ],
@@ -920,7 +920,7 @@
 "radius": 426.6
 },
 "ARGThoDress_m1_m2": {
-"triangles": 3277,
+"triangles": 3265,
 "sheets": [
 "wares"
 ],
@@ -932,7 +932,7 @@
 "radius": 612.3
 },
 "ARGThoDress_m1_m2a": {
-"triangles": 3259,
+"triangles": 3255,
 "sheets": [
 "wares"
 ],
@@ -944,7 +944,7 @@
 "radius": 878.9
 },
 "ARGThoDress_m1_m3": {
-"triangles": 4906,
+"triangles": 4896,
 "sheets": [
 "wares"
 ],
@@ -956,7 +956,7 @@
 "radius": 673.5
 },
 "ARGThoDress_m1_m3a": {
-"triangles": 2904,
+"triangles": 2897,
 "sheets": [
 "openings",
 "wares"
@@ -969,7 +969,7 @@
 "radius": 886.9
 },
 "ARGThoDress_m1_m3b": {
-"triangles": 3530,
+"triangles": 3534,
 "sheets": [
 "openings",
 "wares"
@@ -982,7 +982,7 @@
 "radius": 1022.8
 },
 "ARGThoDress_m1_m4": {
-"triangles": 4330,
+"triangles": 4323,
 "sheets": [
 "openings",
 "wares"
@@ -995,7 +995,7 @@
 "radius": 755.8
 },
 "ARGThoDress_m1_m4a": {
-"triangles": 4411,
+"triangles": 4399,
 "sheets": [
 "openings",
 "wares"
@@ -1008,7 +1008,7 @@
 "radius": 663.1
 },
 "ARGThoDress_m1_m4b": {
-"triangles": 4292,
+"triangles": 4296,
 "sheets": [
 "wares"
 ],
@@ -1020,7 +1020,7 @@
 "radius": 837.9
 },
 "ARGThoDress_m1_m4c": {
-"triangles": 4673,
+"triangles": 4676,
 "sheets": [
 "openings",
 "wares"
@@ -1033,7 +1033,7 @@
 "radius": 939.7
 },
 "ARGThoDress_m1_m5": {
-"triangles": 2307,
+"triangles": 2312,
 "sheets": [
 "wares"
 ],
@@ -1058,7 +1058,7 @@
 "radius": 1106.8
 },
 "ARGThoDress_m2_m2a": {
-"triangles": 5324,
+"triangles": 5326,
 "sheets": [
 "openings",
 "wares"
@@ -1083,7 +1083,7 @@
 "radius": 1478.9
 },
 "ARGThoDress_m2_m3": {
-"triangles": 3727,
+"triangles": 3721,
 "sheets": [
 "openings",
 "wares"
@@ -1096,7 +1096,7 @@
 "radius": 1113.4
 },
 "ARGThoDress_m2_m3a": {
-"triangles": 3982,
+"triangles": 3973,
 "sheets": [
 "openings",
 "wares"
@@ -1109,7 +1109,7 @@
 "radius": 1285.7
 },
 "ARGThoDress_m2_m4": {
-"triangles": 4452,
+"triangles": 4453,
 "sheets": [
 "openings",
 "wares"
@@ -1122,7 +1122,7 @@
 "radius": 786.7
 },
 "ARGThoDress_m2_m4a": {
-"triangles": 4643,
+"triangles": 4650,
 "sheets": [
 "openings",
 "wares"
@@ -1135,7 +1135,7 @@
 "radius": 725.1
 },
 "ARGThoDress_m2_m4b": {
-"triangles": 4451,
+"triangles": 4450,
 "sheets": [
 "openings",
 "wares"
@@ -1148,7 +1148,7 @@
 "radius": 993.4
 },
 "ARGThoDress_m2_m4c": {
-"triangles": 4638,
+"triangles": 4644,
 "sheets": [
 "openings",
 "wares"
@@ -1161,7 +1161,7 @@
 "radius": 592.9
 },
 "ARGThoDress_m2_m5": {
-"triangles": 5089,
+"triangles": 5073,
 "sheets": [
 "openings",
 "wares"
@@ -1174,7 +1174,7 @@
 "radius": 1055.3
 },
 "ARGThoDress_m2_m5a": {
-"triangles": 4824,
+"triangles": 4827,
 "sheets": [
 "wares"
 ],
@@ -1186,7 +1186,7 @@
 "radius": 925.7
 },
 "ARGThoDress_m2_m5b": {
-"triangles": 5063,
+"triangles": 5068,
 "sheets": [
 "openings",
 "wares"
@@ -1199,7 +1199,7 @@
 "radius": 787.4
 },
 "ARGThoDress_m3_m2": {
-"triangles": 4900,
+"triangles": 4899,
 "sheets": [
 "openings",
 "wares"
@@ -1212,7 +1212,7 @@
 "radius": 1326.6
 },
 "ARGThoDress_m3_m3": {
-"triangles": 5597,
+"triangles": 5598,
 "sheets": [
 "openings",
 "wares"
@@ -1238,7 +1238,7 @@
 "radius": 955.7
 },
 "ARGThoDress_m3_m4": {
-"triangles": 4019,
+"triangles": 4024,
 "sheets": [
 "openings",
 "wares"
@@ -1251,7 +1251,7 @@
 "radius": 1001.9
 },
 "ARGThoDress_m3_m4a": {
-"triangles": 3931,
+"triangles": 3927,
 "sheets": [
 "openings",
 "wares"
@@ -1264,7 +1264,7 @@
 "radius": 895.2
 },
 "ARGThoDress_m3_m4b": {
-"triangles": 4060,
+"triangles": 4073,
 "sheets": [
 "openings",
 "wares"
@@ -1277,7 +1277,7 @@
 "radius": 827.8
 },
 "ARGThoDress_m3_m5": {
-"triangles": 4542,
+"triangles": 4546,
 "sheets": [
 "openings",
 "wares"
@@ -1290,7 +1290,7 @@
 "radius": 748.0
 },
 "ARGThoDress_m3_m5a": {
-"triangles": 4617,
+"triangles": 4627,
 "sheets": [
 "openings",
 "wares"
@@ -1316,7 +1316,7 @@
 "radius": 915.2
 },
 "ARGThoDress_m3_m5c": {
-"triangles": 5323,
+"triangles": 5325,
 "sheets": [
 "wares"
 ],
@@ -1328,7 +1328,7 @@
 "radius": 769.0
 },
 "ARGThoDress_m3_m6": {
-"triangles": 3859,
+"triangles": 3861,
 "sheets": [
 "openings",
 "wares"
@@ -1341,7 +1341,7 @@
 "radius": 1196.8
 },
 "ARGThoDress_m4_m2": {
-"triangles": 2781,
+"triangles": 2776,
 "sheets": [
 "openings",
 "wares"
@@ -1354,7 +1354,7 @@
 "radius": 1128.8
 },
 "ARGThoDress_m4_m3": {
-"triangles": 4564,
+"triangles": 4562,
 "sheets": [
 "openings",
 "wares"
@@ -1367,7 +1367,7 @@
 "radius": 973.4
 },
 "ARGThoDress_m4_m3a": {
-"triangles": 4480,
+"triangles": 4485,
 "sheets": [
 "openings",
 "wares"
@@ -1380,7 +1380,7 @@
 "radius": 705.4
 },
 "ARGThoDress_m4_m3b": {
-"triangles": 4740,
+"triangles": 4734,
 "sheets": [
 "openings",
 "wares"
@@ -1393,7 +1393,7 @@
 "radius": 1082.1
 },
 "ARGThoDress_m4_m4": {
-"triangles": 5155,
+"triangles": 5141,
 "sheets": [
 "openings",
 "wares"
@@ -1406,7 +1406,7 @@
 "radius": 1015.4
 },
 "ARGThoDress_m4_m4a": {
-"triangles": 5006,
+"triangles": 5000,
 "sheets": [
 "openings",
 "wares"
@@ -1419,7 +1419,7 @@
 "radius": 864.2
 },
 "ARGThoDress_m4_m4b": {
-"triangles": 4939,
+"triangles": 4937,
 "sheets": [
 "openings",
 "wares"
@@ -1432,7 +1432,7 @@
 "radius": 1047.4
 },
 "ARGThoDress_m4_m5": {
-"triangles": 4653,
+"triangles": 4654,
 "sheets": [
 "openings",
 "wares"
@@ -1445,7 +1445,7 @@
 "radius": 1203.1
 },
 "ARGThoDress_m4_m5a": {
-"triangles": 5040,
+"triangles": 5034,
 "sheets": [
 "openings",
 "wares"
@@ -1458,7 +1458,7 @@
 "radius": 947.3
 },
 "ARGThoDress_m5_m2": {
-"triangles": 3095,
+"triangles": 3091,
 "sheets": [
 "wares"
 ],
@@ -1470,7 +1470,7 @@
 "radius": 1123.7
 },
 "ARGThoDress_m5_m2a": {
-"triangles": 3431,
+"triangles": 3422,
 "sheets": [
 "openings",
 "wares"
@@ -1483,7 +1483,7 @@
 "radius": 794.1
 },
 "ARGThoDress_m5_m3": {
-"triangles": 4077,
+"triangles": 4076,
 "sheets": [
 "openings",
 "wares"
@@ -1496,7 +1496,7 @@
 "radius": 1147.8
 },
 "ARGThoDress_m5_m3a": {
-"triangles": 4435,
+"triangles": 4440,
 "sheets": [
 "openings",
 "wares"
@@ -1509,7 +1509,7 @@
 "radius": 1149.7
 },
 "ARGThoDress_m5_m4": {
-"triangles": 4197,
+"triangles": 4199,
 "sheets": [
 "openings",
 "wares"
@@ -1522,7 +1522,7 @@
 "radius": 872.8
 },
 "ARGThoDress_m5_m4a": {
-"triangles": 4313,
+"triangles": 4307,
 "sheets": [
 "openings",
 "wares"
@@ -1535,7 +1535,7 @@
 "radius": 761.8
 },
 "ARGThoDress_m5_m4b": {
-"triangles": 3591,
+"triangles": 3603,
 "sheets": [
 "openings",
 "wares"
@@ -1548,7 +1548,7 @@
 "radius": 666.5
 },
 "ARGThoDress_m5_m4c": {
-"triangles": 5039,
+"triangles": 5035,
 "sheets": [
 "openings",
 "wares"
@@ -1561,7 +1561,7 @@
 "radius": 789.4
 },
 "ARGThoDress_m5_m5": {
-"triangles": 3457,
+"triangles": 3460,
 "sheets": [
 "openings",
 "wares"
@@ -1574,7 +1574,7 @@
 "radius": 624.1
 },
 "ARGThoDress_m6_m3": {
-"triangles": 4823,
+"triangles": 4829,
 "sheets": [
 "openings",
 "wares"
@@ -1587,7 +1587,7 @@
 "radius": 712.0
 },
 "ARGThoDress_m6_m3a": {
-"triangles": 4591,
+"triangles": 4588,
 "sheets": [
 "openings",
 "wares"
@@ -1600,7 +1600,7 @@
 "radius": 738.9
 },
 "ARGThoDress_m6_m3b": {
-"triangles": 4916,
+"triangles": 4919,
 "sheets": [
 "openings",
 "wares"
@@ -1613,7 +1613,7 @@
 "radius": 782.4
 },
 "ARGThoDress_m6_m4": {
-"triangles": 4353,
+"triangles": 4357,
 "sheets": [
 "openings",
 "wares"
@@ -1626,7 +1626,7 @@
 "radius": 963.4
 },
 "ARGThoFerryBench": {
-"triangles": 276,
+"triangles": 275,
 "sheets": [
 "ashlar",
 "thatch",
@@ -1642,7 +1642,7 @@
 "radius": 192.1
 },
 "ARGThoFieldShelter": {
-"triangles": 1721,
+"triangles": 1725,
 "sheets": [
 "ashlar",
 "bark",
@@ -1673,7 +1673,7 @@
 "radius": 73.1
 },
 "ARGThoGangplank": {
-"triangles": 110,
+"triangles": 109,
 "sheets": [
 "bark",
 "wood"
@@ -1686,7 +1686,7 @@
 "radius": 82.7
 },
 "ARGThoGrainYard": {
-"triangles": 844,
+"triangles": 848,
 "sheets": [
 "ashlar",
 "openings",
@@ -1701,7 +1701,7 @@
 "radius": 1131.5
 },
 "ARGThoGreatGate": {
-"triangles": 1264,
+"triangles": 1261,
 "sheets": [
 "ashlar",
 "openings",
@@ -1731,7 +1731,7 @@
 "radius": 159.2
 },
 "ARGThoHouse_Canal01Return1_0": {
-"triangles": 10002,
+"triangles": 10009,
 "sheets": [
 "ashlar",
 "cloth",
@@ -1853,7 +1853,7 @@
 "radius": 700.1
 },
 "ARGThoHouse_Canal02_0": {
-"triangles": 13761,
+"triangles": 13748,
 "sheets": [
 "ashlar",
 "cloth",
@@ -1875,7 +1875,7 @@
 "big": true
 },
 "ARGThoHouse_Canal03Return1_0": {
-"triangles": 13970,
+"triangles": 13971,
 "sheets": [
 "ashlar",
 "cloth",
@@ -1972,7 +1972,7 @@
 "radius": 526.7
 },
 "ARGThoHouse_Canal04Return1_0": {
-"triangles": 14966,
+"triangles": 14967,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2016,7 +2016,7 @@
 "radius": 768.5
 },
 "ARGThoHouse_Canal04Return1_2": {
-"triangles": 11417,
+"triangles": 11422,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2094,7 +2094,7 @@
 "radius": 868.1
 },
 "ARGThoHouse_Canal05Return1_0": {
-"triangles": 7087,
+"triangles": 7088,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2243,7 +2243,7 @@
 "radius": 738.2
 },
 "ARGThoHouse_Canal08Return1_0": {
-"triangles": 14683,
+"triangles": 14690,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2305,7 +2305,7 @@
 "big": true
 },
 "ARGThoHouse_Canal09_1": {
-"triangles": 15746,
+"triangles": 15728,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2402,7 +2402,7 @@
 "radius": 740.1
 },
 "ARGThoHouse_Canal12_0": {
-"triangles": 6054,
+"triangles": 6060,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2422,7 +2422,7 @@
 "big": true
 },
 "ARGThoHouse_Canal12_1": {
-"triangles": 5898,
+"triangles": 5917,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2442,7 +2442,7 @@
 "big": true
 },
 "ARGThoHouse_Canal13_0": {
-"triangles": 13624,
+"triangles": 13628,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2519,7 +2519,7 @@
 "radius": 712.5
 },
 "ARGThoHouse_Canal15_0": {
-"triangles": 6512,
+"triangles": 6528,
 "sheets": [
 "ashlar",
 "leaf",
@@ -2557,7 +2557,7 @@
 "radius": 587.3
 },
 "ARGThoHouse_Canal16Stilt_0": {
-"triangles": 2320,
+"triangles": 2321,
 "sheets": [
 "openings",
 "thatch",
@@ -2618,7 +2618,7 @@
 "radius": 411.4
 },
 "ARGThoHouse_Canal17_0": {
-"triangles": 11471,
+"triangles": 11486,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2656,7 +2656,7 @@
 "radius": 411.4
 },
 "ARGThoHouse_Canal18_0": {
-"triangles": 15677,
+"triangles": 15680,
 "sheets": [
 "ashlar",
 "cloth",
@@ -2776,7 +2776,7 @@
 "radius": 538.8
 },
 "ARGThoHouse_Canal20_0": {
-"triangles": 2929,
+"triangles": 2932,
 "sheets": [
 "ashlar",
 "openings",
@@ -2935,7 +2935,7 @@
 "radius": 577.5
 },
 "ARGThoHouse_Canal24Return1_0": {
-"triangles": 3893,
+"triangles": 3892,
 "sheets": [
 "ashlar",
 "openings",
@@ -3152,7 +3152,7 @@
 "radius": 616.6
 },
 "ARGThoHouse_Cardruhn_0": {
-"triangles": 6577,
+"triangles": 6576,
 "sheets": [
 "ashlar",
 "cloth",
@@ -3190,7 +3190,7 @@
 "radius": 591.2
 },
 "ARGThoHouse_DockTavern_0": {
-"triangles": 3234,
+"triangles": 3216,
 "sheets": [
 "ashlar",
 "openings",
@@ -3223,7 +3223,7 @@
 "radius": 649.3
 },
 "ARGThoHouse_GatePier_0": {
-"triangles": 1126,
+"triangles": 1125,
 "sheets": [
 "ashlar",
 "leaf",
@@ -3314,7 +3314,7 @@
 "radius": 733.4
 },
 "ARGThoHouse_NineReturn1_0": {
-"triangles": 3883,
+"triangles": 3888,
 "sheets": [
 "ashlar",
 "openings",
@@ -3363,7 +3363,7 @@
 "radius": 695.7
 },
 "ARGThoHouse_Nine_0": {
-"triangles": 10581,
+"triangles": 10567,
 "sheets": [
 "ashlar",
 "openings",
@@ -3611,7 +3611,7 @@
 "radius": 477.1
 },
 "ARGThoHouse_TollClerkReturn1_0": {
-"triangles": 2264,
+"triangles": 2251,
 "sheets": [
 "ashlar",
 "cloth",
@@ -3649,7 +3649,7 @@
 "radius": 634.2
 },
 "ARGThoHouse_TollClerk_0": {
-"triangles": 2898,
+"triangles": 2903,
 "sheets": [
 "ashlar",
 "openings",
@@ -3737,7 +3737,7 @@
 "radius": 668.3
 },
 "ARGThoHouse_TwoLanterns_0": {
-"triangles": 5303,
+"triangles": 5301,
 "sheets": [
 "ashlar",
 "openings",
@@ -3941,7 +3941,7 @@
 "radius": 2819.1
 },
 "ARGThoLampIron": {
-"triangles": 92,
+"triangles": 89,
 "sheets": [
 "glyph",
 "openings"
@@ -3954,7 +3954,7 @@
 "radius": 42.4
 },
 "ARGThoLampPost": {
-"triangles": 294,
+"triangles": 295,
 "sheets": [
 "ashlar",
 "openings",
@@ -4059,7 +4059,7 @@
 "radius": 246.2
 },
 "ARGThoMark_ConclaveOne_0": {
-"triangles": 6300,
+"triangles": 6315,
 "sheets": [
 "ashlar",
 "cloth",
@@ -4083,7 +4083,7 @@
 "big": true
 },
 "ARGThoMark_MerchantHall_0": {
-"triangles": 11016,
+"triangles": 11001,
 "sheets": [
 "ashlar",
 "flags",
@@ -4104,7 +4104,7 @@
 "big": true
 },
 "ARGThoMark_OldKeep_0": {
-"triangles": 13756,
+"triangles": 13759,
 "sheets": [
 "ashlar",
 "cloth",
@@ -4143,7 +4143,7 @@
 "radius": 725.7
 },
 "ARGThoMark_SaintRorisReturn1_0": {
-"triangles": 4866,
+"triangles": 4875,
 "sheets": [
 "ashlar",
 "flags",
@@ -4162,7 +4162,7 @@
 "big": true
 },
 "ARGThoMark_SaintRoris_0": {
-"triangles": 8013,
+"triangles": 8003,
 "sheets": [
 "ashlar",
 "flags",
@@ -4183,7 +4183,7 @@
 "big": true
 },
 "ARGThoMark_StoneMarket_0": {
-"triangles": 2708,
+"triangles": 2705,
 "sheets": [
 "ashlar",
 "glyph",
@@ -4202,7 +4202,7 @@
 "big": true
 },
 "ARGThoMark_ThornPalace_0": {
-"triangles": 11317,
+"triangles": 11322,
 "sheets": [
 "ashlar",
 "flags",
@@ -4223,7 +4223,7 @@
 "big": true
 },
 "ARGThoMark_Ulvarys_0": {
-"triangles": 10439,
+"triangles": 10456,
 "sheets": [
 "ashlar",
 "flags",
@@ -4241,7 +4241,7 @@
 "big": true
 },
 "ARGThoMark_Ulvarys_1": {
-"triangles": 2106,
+"triangles": 2109,
 "sheets": [
 "ashlar",
 "openings",
@@ -4306,7 +4306,7 @@
 "radius": 228.7
 },
 "ARGThoMooringPostRow0": {
-"triangles": 2088,
+"triangles": 2100,
 "sheets": [
 "bark",
 "wares"
@@ -4319,7 +4319,7 @@
 "radius": 1307.3
 },
 "ARGThoMooringPostRow1": {
-"triangles": 1566,
+"triangles": 1575,
 "sheets": [
 "bark",
 "wares"
@@ -4332,7 +4332,7 @@
 "radius": 1347.6
 },
 "ARGThoMooringPostRow2": {
-"triangles": 2436,
+"triangles": 2450,
 "sheets": [
 "bark",
 "wares"
@@ -4372,7 +4372,7 @@
 "radius": 49.2
 },
 "ARGThoPaddy_16_16": {
-"triangles": 3077,
+"triangles": 3070,
 "sheets": [
 "leaf",
 "mud"
@@ -4385,7 +4385,7 @@
 "radius": 2916.6
 },
 "ARGThoPaddy_16_17": {
-"triangles": 3310,
+"triangles": 3314,
 "sheets": [
 "leaf",
 "mud"
@@ -4398,7 +4398,7 @@
 "radius": 2931.8
 },
 "ARGThoPaddy_16_20": {
-"triangles": 1940,
+"triangles": 1934,
 "sheets": [
 "leaf",
 "mud"
@@ -4411,7 +4411,7 @@
 "radius": 2095.2
 },
 "ARGThoPaddy_16_21": {
-"triangles": 3275,
+"triangles": 3280,
 "sheets": [
 "leaf",
 "mud"
@@ -4437,7 +4437,7 @@
 "radius": 2545.7
 },
 "ARGThoPaddy_17_16": {
-"triangles": 5658,
+"triangles": 5656,
 "sheets": [
 "leaf",
 "mud"
@@ -4450,7 +4450,7 @@
 "radius": 3436.6
 },
 "ARGThoPaddy_17_17": {
-"triangles": 4620,
+"triangles": 4625,
 "sheets": [
 "leaf",
 "mud"
@@ -4476,7 +4476,7 @@
 "radius": 647.6
 },
 "ARGThoPaddy_17_20": {
-"triangles": 1790,
+"triangles": 1798,
 "sheets": [
 "leaf",
 "mud"
@@ -4489,7 +4489,7 @@
 "radius": 2270.2
 },
 "ARGThoPaddy_17_21": {
-"triangles": 4381,
+"triangles": 4376,
 "sheets": [
 "leaf",
 "mud"
@@ -4502,7 +4502,7 @@
 "radius": 3171.0
 },
 "ARGThoPaddy_18_15": {
-"triangles": 3814,
+"triangles": 3818,
 "sheets": [
 "leaf",
 "mud"
@@ -4515,7 +4515,7 @@
 "radius": 3067.5
 },
 "ARGThoPaddy_18_16": {
-"triangles": 3586,
+"triangles": 3583,
 "sheets": [
 "leaf",
 "mud"
@@ -4528,7 +4528,7 @@
 "radius": 3210.6
 },
 "ARGThoPaddy_18_17": {
-"triangles": 1131,
+"triangles": 1127,
 "sheets": [
 "leaf",
 "mud"
@@ -4541,7 +4541,7 @@
 "radius": 2280.7
 },
 "ARGThoPaddy_18_20": {
-"triangles": 3139,
+"triangles": 3135,
 "sheets": [
 "leaf",
 "mud"
@@ -4554,7 +4554,7 @@
 "radius": 2547.9
 },
 "ARGThoPaddy_18_21": {
-"triangles": 2471,
+"triangles": 2468,
 "sheets": [
 "leaf",
 "mud"
@@ -4606,7 +4606,7 @@
 "radius": 2595.0
 },
 "ARGThoPaddy_19_20": {
-"triangles": 1265,
+"triangles": 1262,
 "sheets": [
 "leaf",
 "mud"
@@ -4697,7 +4697,7 @@
 "radius": 1405.5
 },
 "ARGThoPaveFlags_6_6": {
-"triangles": 129,
+"triangles": 128,
 "sheets": [
 "flags",
 "trim"
@@ -4748,7 +4748,7 @@
 "radius": 968.1
 },
 "ARGThoPaveFlags_7_6": {
-"triangles": 1817,
+"triangles": 1822,
 "sheets": [
 "ashlar",
 "flags",
@@ -4776,7 +4776,7 @@
 "radius": 1352.8
 },
 "ARGThoPaveFlags_8_6": {
-"triangles": 871,
+"triangles": 870,
 "sheets": [
 "ashlar",
 "flags",
@@ -4902,7 +4902,7 @@
 "radius": 1435.7
 },
 "ARGThoPaveSetts_5_5": {
-"triangles": 1662,
+"triangles": 1661,
 "sheets": [
 "setts",
 "trim"
@@ -4915,7 +4915,7 @@
 "radius": 1459.4
 },
 "ARGThoPaveSetts_5_6": {
-"triangles": 2365,
+"triangles": 2364,
 "sheets": [
 "ashlar",
 "setts",
@@ -4929,7 +4929,7 @@
 "radius": 1493.9
 },
 "ARGThoPaveSetts_5_7": {
-"triangles": 1597,
+"triangles": 1598,
 "sheets": [
 "setts",
 "trim"
@@ -4978,7 +4978,7 @@
 "radius": 1243.4
 },
 "ARGThoPaveSetts_6_6": {
-"triangles": 4114,
+"triangles": 4112,
 "sheets": [
 "setts",
 "trim"
@@ -4991,7 +4991,7 @@
 "radius": 1358.6
 },
 "ARGThoPaveSetts_6_7": {
-"triangles": 706,
+"triangles": 705,
 "sheets": [
 "setts",
 "trim"
@@ -5016,7 +5016,7 @@
 "radius": 1440.4
 },
 "ARGThoPaveSetts_7_5": {
-"triangles": 1384,
+"triangles": 1383,
 "sheets": [
 "setts",
 "trim"
@@ -5029,7 +5029,7 @@
 "radius": 1402.8
 },
 "ARGThoPaveSetts_7_6": {
-"triangles": 3316,
+"triangles": 3315,
 "sheets": [
 "setts",
 "trim"
@@ -5042,7 +5042,7 @@
 "radius": 1195.4
 },
 "ARGThoPaveSetts_7_6b": {
-"triangles": 3340,
+"triangles": 3337,
 "sheets": [
 "setts",
 "trim"
@@ -5055,7 +5055,7 @@
 "radius": 1221.4
 },
 "ARGThoPaveSetts_7_7": {
-"triangles": 4517,
+"triangles": 4512,
 "sheets": [
 "setts",
 "trim"
@@ -5105,7 +5105,7 @@
 "radius": 1171.2
 },
 "ARGThoPaveSetts_8_6": {
-"triangles": 4389,
+"triangles": 4388,
 "sheets": [
 "setts",
 "trim"
@@ -5131,7 +5131,7 @@
 "radius": 990.5
 },
 "ARGThoPavilion": {
-"triangles": 1378,
+"triangles": 1382,
 "sheets": [
 "cloth",
 "wood"
@@ -5209,7 +5209,7 @@
 "radius": 1675.4
 },
 "ARGThoRitualPool": {
-"triangles": 581,
+"triangles": 579,
 "sheets": [
 "ashlar",
 "flags",
@@ -5236,7 +5236,7 @@
 "radius": 48.4
 },
 "ARGThoSaltriceQueen": {
-"triangles": 9558,
+"triangles": 9563,
 "sheets": [
 "bark",
 "cloth",
@@ -5256,7 +5256,7 @@
 "big": true
 },
 "ARGThoShip": {
-"triangles": 3736,
+"triangles": 3740,
 "sheets": [
 "bark",
 "trim",
@@ -5272,7 +5272,7 @@
 "radius": 660.8
 },
 "ARGThoSkiff": {
-"triangles": 386,
+"triangles": 381,
 "sheets": [
 "wood"
 ],
@@ -5284,7 +5284,7 @@
 "radius": 200.6
 },
 "ARGThoSouthRoad": {
-"triangles": 2782,
+"triangles": 2779,
 "sheets": [
 "setts"
 ],
@@ -5296,7 +5296,7 @@
 "radius": 3831.6
 },
 "ARGThoStairPylon": {
-"triangles": 888,
+"triangles": 884,
 "sheets": [
 "ashlar",
 "gilt",
@@ -5313,7 +5313,7 @@
 "radius": 470.5
 },
 "ARGThoStallIndigo": {
-"triangles": 530,
+"triangles": 536,
 "sheets": [
 "cloth",
 "timber",
@@ -5327,7 +5327,7 @@
 "radius": 203.9
 },
 "ARGThoStallOchre": {
-"triangles": 533,
+"triangles": 534,
 "sheets": [
 "cloth",
 "timber",
@@ -5341,7 +5341,7 @@
 "radius": 203.9
 },
 "ARGThoStallRust": {
-"triangles": 526,
+"triangles": 522,
 "sheets": [
 "cloth",
 "timber",
@@ -5355,7 +5355,7 @@
 "radius": 203.9
 },
 "ARGThoStallWine": {
-"triangles": 540,
+"triangles": 541,
 "sheets": [
 "cloth",
 "timber",
@@ -5369,7 +5369,7 @@
 "radius": 203.9
 },
 "ARGThoStele": {
-"triangles": 3009,
+"triangles": 3008,
 "sheets": [
 "glyph",
 "leaf",
@@ -5398,7 +5398,7 @@
 "radius": 1203.0
 },
 "ARGThoStoneQuay": {
-"triangles": 446,
+"triangles": 445,
 "sheets": [
 "ashlar",
 "flags",
@@ -5413,7 +5413,7 @@
 "radius": 1572.6
 },
 "ARGThoTollRoad": {
-"triangles": 412,
+"triangles": 413,
 "sheets": [
 "setts"
 ],
@@ -5501,7 +5501,7 @@
 "radius": 670.7
 },
 "ARGThoWallPylon190": {
-"triangles": 513,
+"triangles": 514,
 "sheets": [
 "ashlar",
 "openings",

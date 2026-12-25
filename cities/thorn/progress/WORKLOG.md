@@ -153,3 +153,4 @@ Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. N
 - Pots stand in rows along a few lanes.
 - Palms, round trees and the Hist are stand-ins for the game's own.
 - One carpet pattern in five dyes: the sheet is full.
+- `python kits/core/lite/walked.py thorn`: ten findings are left of 27, all on parapet tops (solid a little above the stone, so nobody steps over) and on plinth ledges over half a metre high, where nobody can stand.

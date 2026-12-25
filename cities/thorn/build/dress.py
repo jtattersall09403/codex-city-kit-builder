@@ -94,12 +94,15 @@ def _box(t):
 def stock(trade, r):
     """What a stall shows, in the stall's own frame: counter at y -1.1 and .81 high, seller behind it, shelf at the back, strings over the counter. Counter and shelf are bare: what lies on them is the game's own, so a player can take it."""
     m = Mesh(); s = lambda: int(r.integers(999)); C = .812; g = 1 if r.random() < .5 else -1; on = lambda q, x, y=-1.1, a=0., k=1.: m.add(q, (g*x, y, C), a, k); at = lambda q, x, y, a=0.: m.add(q, (g*x, y, 0), a)
-    if trade == 'cloth': m.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0))
-    elif trade == 'rope': [m.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; m.add(W.netting(s()), (1.35, -.3, 0))
-    elif trade == 'stone': m.add(_stones(s()), (-.5, .8, 0))
-    else: m.add(W.steps([], 1.9, 3, s()), (-.62, .86, 0))
+    back = Mesh()          # what stands at the seller's back, solid by its own shape
+    if trade == 'cloth': back.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0))
+    elif trade == 'rope': [back.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; m.add(W.netting(s()), (1.35, -.3, 0))
+    elif trade == 'stone': back.add(_stones(s()), (-.5, .8, 0))
+    else: back.add(W.steps([], 1.9, 3, s()), (-.62, .86, 0))
     [at(q, x, y, a) for q, x, y, a in ((W.sack('rice', .5, .23, s()) if trade not in ('cloth', 'pots', 'relics', 'stone') else W.jar('sea', .8, .27, s()), 1.45, -.45, 0), (W.crate(.6, .46, .4, None, s()), -1.42, -.42, 1.5))]
-    m.hulls, m.boxes = [], []; m.solid((-.62, .86, .42), (1.95, .85, .84)); [m.solid((g*x, -.45, .3), (.5, .5, .6)) for x in (-1.42, 1.45)]; return m, g
+    if trade in ('cloth', 'rope', 'stone'): lo, hi = (np.array(v) for v in Mesh.bounds(back)); m.hulls, m.boxes = [], []; m.solid((*(lo+hi)[:2]/2, hi[2]/2), (*(hi-lo)[:2], hi[2])); hs = m.boxes; m.add(back); m.hulls, m.boxes = [], hs[:1]
+    else: m.hulls, m.boxes = [], []; m.add(back)
+    [m.solid((g*x, -.45, h/2), (.5, .5, h)) for x, h in ((-1.42, .42), (1.45, .5 if trade not in ('cloth', 'pots', 'relics', 'stone') else .8))]; return m, g
 
 
 class Ground:

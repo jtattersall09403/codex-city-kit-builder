@@ -322,7 +322,7 @@ def cistern():
         for q, r in zip(p, p[1:]): m.quad('water', q-w, q+w, r+w, r-w, None, 1.); m.quad('water', q+w, q-w, r-w, r+w, None, 1.)
     for a in (math.pi*.5, math.pi*1.05, math.pi*1.95):
         c = np.array([5.1*math.cos(a), 5.1*math.sin(a), -.2]); m.box('glyph', c, (2.3, .75, .52), a+math.pi/2, .9, 1., 'b'); m.box('ashlar', c+[0, 0, .52], (2.5, .9, .16), a+math.pi/2); m.solid(c+[0, 0, .3], (2.4, .85, .7), a+math.pi/2)
-    m.solid((0, 0, .3), (6.6, 6.6, 1.0)); m.solid((0, 0, 2.), (3.2, 3.2, 3.6)); return m
+    [m.hull([(r*math.cos(a), r*math.sin(a), z) for a in A[:-1] for r, z in q]) for q in (((3.52, -.2), (3.52, .8)), ((1.85, .3), (1.8, 2.4)), ((1.4, 2.4), (1.4, 3.72)))]; return m          # solid as it is drawn: eight sided
 
 
 def pool():
@@ -341,6 +341,8 @@ def pool():
             i = g*(w-.27); m.quad('ashlar', *f([(p, o, za+.60), (q, o, zb+.60), (q, o, zb+.74), (p, o, za+.74)]), u(.25, .32), 1.); m.quad('ashlar', *f([(p, o, za+.74), (q, o, zb+.74), (q, i, zb+.74), (p, i, za+.74)]), u(.5, .67), 1.1); m.quad('ashlar', *f([(q, i, zb+.60), (p, i, za+.60), (p, i, za+.74), (q, i, zb+.74)]), u(.25, .32), .9); m.quad('ashlar', *f([(p, i, za+.60), (q, i, zb+.60), (q, o, zb+.60), (p, o, za+.60)]), u(.5, .6), .5)
     for x in (-1, 1):
         for g in (-1, 1): e = (x*(R+1.2), g*w, -.1); m.box('ashlar', e, (.46, .46, 1.38), 0, .95, .94, 'b'); m.box('trim', (e[0], e[1], 1.28), (.54, .54, .16), 0, 1., .9, '', [(0, .57), (.14, .57), (.14, .61), (0, .61)]); m.solid((e[0], e[1], .55), (.46, .46, 1.5))
+    m.hull([(R*math.cos(a), R*math.sin(a), z) for a in A[:-1:2] for z in (-.3, -.02)])          # a floor a hand under the water, and the rim: nobody steps through either
+    for a, b in zip(A[:-1:2], A[2::2]): m.hull([(r*math.cos(q), r*math.sin(q), z) for q in (a, b) for r in (R-.15, R+.45) for z in (-.2, .42)])
     return m
 
 

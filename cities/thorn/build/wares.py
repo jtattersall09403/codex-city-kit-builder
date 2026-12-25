@@ -352,7 +352,7 @@ def steps(fills, w=1.5, n=3, seed=0):
             if f in ('sea', 'earth'): m.add(jar(f, r.uniform(.24, .34), r.uniform(.09, .12), k), at)
             elif f == 'bowls': m.add(bowlset('earth' if k % 2 else 'sea', k), at, r.uniform(0, 1), .62)
             else: m.add(basket(f, .17, .13, False, k, .9), at)
-    m.hulls, m.boxes = [], []; m.solid((0, 0, .3), (w, .9, .6)); return m
+    m.hulls, m.boxes = [], []; [m.solid((0, -.30+i*.30, (.235+i*.24)/2), (w, .29, .235+i*.24)) for i in range(n)]; return m          # each step is solid up to its own board, or what lies on the lower ones is pushed out
 
 
 def timber(L=2.6, n=9, seed=0):
