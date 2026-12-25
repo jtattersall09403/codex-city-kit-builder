@@ -39,7 +39,7 @@ Each room of `rooms/` has its own frame, in metres.
 |---|---|---|
 | Outside, which is also its heaviest view | 230,954 in 115 draws, 46 once joined | 250,000 and 750 |
 | The mine | 190,568 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
-| The far models, all of them | 26,861 | a seventh of the near ones |
+| The far models, all of them | 26,864 | a seventh of the near ones |
 
 ## What the intake has to do
 
