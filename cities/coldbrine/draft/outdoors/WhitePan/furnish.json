@@ -1,0 +1,9 @@
+{"room": "WhitePan", "kind": "ring", "about": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it. A row of tubs takes what is raked", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "basket", "piece": "deep basket", "role": "store", "put": {"fills": "bags"}, "user": "the diggers", "why": "raked salt, to be carried up to dry", "pose": [5.9, 0.4, -0.01, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "basket-2", "piece": "wide basket", "role": "store", "put": {"at": "basket", "side": "right", "gap": 0.15}, "user": "the diggers", "why": "the same", "pose": [5.289, 0.4, -0.01, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "basket-3", "piece": "deep basket", "role": "store", "put": {"at": "basket", "side": "left", "gap": 0.2}, "user": "the diggers", "why": "the same, and it leaks", "pose": [6.588, 0.4, -0.01, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"at": "basket-3", "side": "left", "gap": 0.2}, "user": "the diggers", "why": "water to drink, with the whole pan white round it", "pose": [7.39, 0.4, -0.01, 3.1416], "form": "ware:OakBarrelStore"},
+  {"id": "cask-top", "role": "goods", "put": {"on": "cask"}, "goods": "household", "owner": "the diggers", "amount": "few", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:065C98", "Journey to Baan Malur.esp:07DC85"], "why": "a cup, and bread wrapped in a rag"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the crab's track and the rows between the heaps"}]}

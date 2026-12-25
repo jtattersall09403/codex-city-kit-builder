@@ -50,7 +50,7 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 
 ## Your list
 
-Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.
+Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). A sheet that a neighbour paints and you only wear says whose it is (`of`), and that city answers for it. `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.
 
 ## When the library has nothing that will do
 

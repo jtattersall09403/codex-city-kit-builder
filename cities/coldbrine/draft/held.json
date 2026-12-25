@@ -1,0 +1,275 @@
+[
+ {
+  "id": "coldbrine.CookFire.pot",
+  "want": "an iron cooking pot, hung by its handle",
+  "why": "on the built hook over the fire",
+  "space": "CookFire",
+  "pos": [
+   201087.4,
+   148005.9,
+   185.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metres": [
+   -23.78,
+   -15.55,
+   2.65
+  ]
+ },
+ {
+  "id": "coldbrine.CookFire.bowls",
+  "want": "a stack of wooden bowls",
+  "why": "on the third block of salt",
+  "space": "CookFire",
+  "pos": [
+   201110.5,
+   148131.9,
+   199.3
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.88319
+  ],
+  "metres": [
+   -23.45,
+   -13.75,
+   2.847
+  ]
+ },
+ {
+  "id": "coldbrine.WhitePan.rake-1",
+  "want": "a long wooden salt rake",
+  "why": "the second of two, laid down on the crust where the row ends",
+  "space": "WhitePan",
+  "pos": [
+   201002.0,
+   149976.4,
+   229.6
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metres": [
+   -25.0,
+   12.6,
+   3.28
+  ]
+ },
+ {
+  "id": "coldbrine.WhitePan.rake-2",
+  "want": "a long wooden salt rake, leaning on a heap",
+  "why": "against the heap",
+  "space": "WhitePan",
+  "pos": [
+   200540.0,
+   149493.4,
+   231.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.08319
+  ],
+  "metres": [
+   -31.6,
+   5.7,
+   3.3
+  ]
+ },
+ {
+  "id": "coldbrine.WhitePan.barrow",
+  "want": "a wheelbarrow, loaded with salt",
+  "why": "between the rows, half loaded",
+  "space": "WhitePan",
+  "pos": [
+   201198.0,
+   149745.4,
+   228.9
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.93319
+  ],
+  "metres": [
+   -22.2,
+   9.3,
+   3.27
+  ]
+ },
+ {
+  "id": "coldbrine.WhitePan.shovel",
+  "want": "a wooden shovel",
+  "why": "beside the barrow",
+  "space": "WhitePan",
+  "pos": [
+   201100.0,
+   149724.4,
+   229.6
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.78319
+  ],
+  "metres": [
+   -23.6,
+   9.0,
+   3.28
+  ]
+ },
+ {
+  "id": "coldbrine.PanYard.barrow",
+  "want": "a wheelbarrow, empty, tipped on its nose",
+  "why": "put by",
+  "space": "PanYard",
+  "pos": [
+   201911.1,
+   148041.8,
+   147.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.97847
+  ],
+  "metres": [
+   -12.012,
+   -15.038,
+   2.107
+  ]
+ },
+ {
+  "id": "coldbrine.ShaftHead.bucket-1",
+  "want": "an iron-bound wooden bucket",
+  "why": "brine, on its way to the first pan",
+  "space": "ShaftHead",
+  "pos": [
+   201782.1,
+   148930.7,
+   170.2
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.63412
+  ],
+  "metres": [
+   -13.856,
+   -2.338,
+   2.432
+  ]
+ },
+ {
+  "id": "coldbrine.ShaftHead.bucket-2",
+  "want": "an iron-bound wooden bucket",
+  "why": "the other of the pair",
+  "space": "ShaftHead",
+  "pos": [
+   201801.2,
+   148960.0,
+   171.6
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.03412
+  ],
+  "metres": [
+   -13.583,
+   -1.92,
+   2.452
+  ]
+ },
+ {
+  "id": "coldbrine.ShedFront.shackles",
+  "want": "three shackles on one chain, hung on the shed's post",
+  "why": "for the seventh. There were seven",
+  "space": "ShedFront",
+  "pos": [
+   200491.1,
+   147325.4,
+   235.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.07177
+  ],
+  "metres": [
+   -32.299,
+   -25.271,
+   3.365
+  ]
+ },
+ {
+  "id": "coldbrine.Hollow.shell",
+  "want": "a broken mudcrab shell",
+  "why": "cast, and rolled out of the way",
+  "space": "Hollow",
+  "pos": [
+   198889.6,
+   149419.1,
+   68.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.95762
+  ],
+  "metres": [
+   -55.177,
+   4.638,
+   0.971
+  ]
+ },
+ {
+  "id": "coldbrine.OlderMouth.barrow",
+  "want": "a wheelbarrow, broken, without its wheel",
+  "why": "left when the shaft was",
+  "space": "OlderMouth",
+  "pos": [
+   198433.1,
+   151167.7,
+   87.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.40197
+  ],
+  "metres": [
+   -61.699,
+   29.619,
+   1.243
+  ]
+ },
+ {
+  "id": "coldbrine.Well.bucket",
+  "want": "a wooden bucket on a rope",
+  "why": "beside the well's rim",
+  "space": "Well",
+  "pos": [
+   204719.0,
+   155597.4,
+   438.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.98319
+  ],
+  "metres": [
+   28.1,
+   92.9,
+   6.265
+  ]
+ }
+]

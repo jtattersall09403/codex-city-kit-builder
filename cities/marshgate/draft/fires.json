@@ -1,0 +1,39 @@
+[
+ {
+  "id": "marshgate/basket",
+  "kind": "brazier",
+  "at": [
+   204018.3,
+   148557.2,
+   271.8
+  ],
+  "width": 0.64,
+  "light": true,
+  "fixture": "ARGMgBasket",
+  "what": "from dusk"
+ },
+ {
+  "id": "marshgate/WardensHouse/hearth",
+  "kind": "cook",
+  "at": [
+   204283.6,
+   147659.5,
+   569.1
+  ],
+  "width": 0.56,
+  "light": false,
+  "why": "the lamp over the middle of the one room reaches it: two lights so near would double",
+  "fixture": "ARGMgHearth"
+ },
+ {
+  "id": "marshgate/WardensHouse/lamp",
+  "kind": "lantern",
+  "at": [
+   204528.6,
+   147807.5,
+   675.5
+  ],
+  "light": true,
+  "fixture": "held: the hanging lantern"
+ }
+]

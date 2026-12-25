@@ -1,0 +1,242 @@
+{
+ "ARGMgHedgeA": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -545,
+   -103,
+   656,
+   538,
+   980
+  ]
+ },
+ "ARGMgHedgeB": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -555,
+   -103,
+   663,
+   552,
+   1063
+  ]
+ },
+ "ARGMgHedgeC": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -552,
+   -104,
+   701,
+   547,
+   976
+  ]
+ },
+ "ARGMgHedgeTip": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeTip.nif",
+  "sig": "STAT",
+  "obnd": [
+   -147,
+   -540,
+   -103,
+   667,
+   531,
+   978
+  ]
+ },
+ "ARGMgHedgeJambW": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeJambW.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -562,
+   -103,
+   602,
+   548,
+   982
+  ]
+ },
+ "ARGMgHedgeJambE": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeJambE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -550,
+   -103,
+   657,
+   533,
+   981
+  ]
+ },
+ "ARGMgHedgeLintel": {
+  "model": "Argonia\\Marshgate\\ARGMgHedgeLintel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -521,
+   474,
+   346,
+   127,
+   981
+  ]
+ },
+ "ARGMgBars": {
+  "model": "Argonia\\Marshgate\\ARGMgBars.nif",
+  "sig": "STAT",
+  "obnd": [
+   1,
+   -4,
+   -32,
+   596,
+   2,
+   203
+  ]
+ },
+ "ARGMgBarsBent": {
+  "model": "Argonia\\Marshgate\\ARGMgBarsBent.nif",
+  "sig": "STAT",
+  "obnd": [
+   1,
+   -9,
+   -32,
+   596,
+   9,
+   203
+  ]
+ },
+ "ARGMgBed": {
+  "model": "Argonia\\Marshgate\\ARGMgBed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -182,
+   -78,
+   597,
+   182,
+   -5
+  ]
+ },
+ "ARGMgBedGap": {
+  "model": "Argonia\\Marshgate\\ARGMgBedGap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -183,
+   -78,
+   281,
+   183,
+   -5
+  ]
+ },
+ "ARGMgBridge": {
+  "model": "Argonia\\Marshgate\\ARGMgBridge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -149,
+   -450,
+   -64,
+   149,
+   455,
+   231
+  ]
+ },
+ "ARGMgFrame": {
+  "model": "Argonia\\Marshgate\\ARGMgFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -193,
+   -483,
+   -141,
+   193,
+   483,
+   560
+  ]
+ },
+ "ARGMgHouse": {
+  "model": "Argonia\\Marshgate\\ARGMgHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -388,
+   -33,
+   69,
+   388,
+   638,
+   1153
+  ]
+ },
+ "ARGMgStair": {
+  "model": "Argonia\\Marshgate\\ARGMgStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   299,
+   495,
+   94,
+   908,
+   618,
+   636
+  ]
+ },
+ "ARGMgHearth": {
+  "model": "Argonia\\Marshgate\\ARGMgHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -248,
+   307,
+   559,
+   -158,
+   379,
+   589
+  ]
+ },
+ "ARGMgBar": {
+  "model": "Argonia\\Marshgate\\ARGMgBar.nif",
+  "sig": "STAT",
+  "obnd": [
+   236,
+   603,
+   46,
+   302,
+   1046,
+   202
+  ]
+ },
+ "ARGMgBasket": {
+  "model": "Argonia\\Marshgate\\ARGMgBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   265,
+   1103,
+   55,
+   326,
+   1165,
+   301
+  ]
+ },
+ "ARGMgRope": {
+  "model": "Argonia\\Marshgate\\ARGMgRope.nif",
+  "sig": "STAT",
+  "obnd": [
+   185,
+   7,
+   -67,
+   316,
+   93,
+   690
+  ]
+ },
+ "ARGMgSign": {
+  "model": "Argonia\\Marshgate\\ARGMgSign.nif",
+  "sig": "STAT",
+  "obnd": [
+   -350,
+   -1622,
+   46,
+   -286,
+   -1459,
+   289
+  ]
+ }
+}

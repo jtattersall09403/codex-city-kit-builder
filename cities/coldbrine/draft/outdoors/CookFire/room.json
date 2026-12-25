@@ -1,0 +1,187 @@
+{
+ "shell": "CookFire",
+ "title": "The diggers' cook fire",
+ "outdoors": true,
+ "about": "a fire in the open between shed and pan-house, and what six can sit on",
+ "world": [
+  201086.0,
+  148002.4,
+  143.5
+ ],
+ "turn": 0,
+ "operator": "the diggers",
+ "arrival": [
+  2.6,
+  2.3,
+  0.001,
+  2.2
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.6,
+    2.3,
+    0.001,
+    2.2
+   ],
+   "arrival": [
+    2.6,
+    2.3,
+    0.001,
+    2.2
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "fire",
+   "kind": "cook",
+   "at": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "width": 0.65,
+   "light": true,
+   "fixture": "ARGCbCookFire"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "hearth",
+   "id": "fire",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.3,
+    1.2,
+    0.2
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "jar",
+   "position": [
+    -2.2,
+    1.95,
+    0.001,
+    -2.3
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "board",
+   "position": [
+    -2.2,
+    -1.5,
+    -0.0,
+    -0.9
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "wood",
+   "position": [
+    2.35,
+    -2.05,
+    0.0,
+    0.8
+   ],
+   "extent": [
+    1.1,
+    0.6,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.9,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    2.9,
+    2.6,
+    3.0
+   ],
+   "floor": 30.2,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the diggers",
+   "at": "fire",
+   "side": "front",
+   "does": "eats"
+  },
+  {
+   "who": "the diggers",
+   "at": "fire",
+   "side": "back",
+   "does": "eats"
+  },
+  {
+   "who": "the diggers",
+   "at": "fire",
+   "side": "left",
+   "does": "eats"
+  }
+ ],
+ "held": [
+  {
+   "id": "pot",
+   "want": "an iron cooking pot, hung by its handle",
+   "at": [
+    0.02,
+    0.05,
+    0.6
+   ],
+   "turn": 0.0,
+   "why": "on the built hook over the fire"
+  },
+  {
+   "id": "bowls",
+   "want": "a stack of wooden bowls",
+   "at": [
+    0.35,
+    1.85,
+    0.797
+   ],
+   "turn": 0.4,
+   "why": "on the third block of salt"
+  }
+ ],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

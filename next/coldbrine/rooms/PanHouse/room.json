@@ -1,0 +1,721 @@
+{
+ "shell": "PanHouse",
+ "slot": "coldbrine/PanHouse",
+ "title": "The pan-house",
+ "turn": 0,
+ "about": "six iron pans over their fires in one long tarred house, steam in the reed, and two hands asleep over the warm end",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.235,
+   0.2
+  ],
+  "down": [
+   0.2,
+   0.175,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.18
+  ]
+ },
+ "built": {
+  "for": "the overseer",
+  "by": "Dunmer",
+  "holder": "the overseer",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "the hired hands",
+  "before": "a warm door at night",
+  "use": "work",
+  "open": "by day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the second hand's locked chest",
+    "new": false,
+    "at": [
+     "chest-2"
+    ]
+   },
+   {
+    "kind": "goods",
+    "what": "fine salt",
+    "new": false,
+    "at": [
+     "cask"
+    ]
+   }
+  ],
+  "why": "cities/coldbrine/BRIEF.md",
+  "made": ""
+ },
+ "lives": [
+  {
+   "who": "the hired hands",
+   "use": "sleep",
+   "at": "hands.bed-1"
+  },
+  {
+   "who": "the hired hands",
+   "use": "sleep",
+   "at": "hands.bed-2"
+  }
+ ],
+ "operator": "the overseer",
+ "arrival": [
+  5.6,
+  -2.5,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "coldbrine/panhouse/in",
+   "base": "ARGCbPanHouseDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "coldbrine/panhouse",
+   "position": [
+    5.6,
+    -3.53,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    5.6,
+    -2.5,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.25,
+    2.25
+   ],
+   "says": "out to the yard"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -9.0,
+   -3.5,
+   -0.2
+  ],
+  "hi": [
+   9.0,
+   3.5,
+   5.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.0,
+    -3.5,
+    0.0
+   ],
+   "hi": [
+    9.0,
+    3.5,
+    3.0
+   ],
+   "floor": 126.0,
+   "headroom": 2.4
+  },
+  {
+   "zone": "L",
+   "lo": [
+    -9.0,
+    -2.38,
+    2.42
+   ],
+   "hi": [
+    -5.75,
+    3.5,
+    5.0
+   ],
+   "floor": 19.1,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "pans": [
+   [
+    8.0,
+    -2.9,
+    1.9
+   ],
+   [
+    -3.5,
+    0.6,
+    1.1
+   ],
+   17
+  ],
+  "pans2": [
+   [
+    -3.2,
+    2.75,
+    1.75
+   ],
+   [
+    5.0,
+    -0.6,
+    1.2
+   ],
+   16
+  ],
+  "loft": [
+   [
+    -6.05,
+    -1.9,
+    4.15
+   ],
+   [
+    -8.7,
+    1.6,
+    2.9
+   ],
+   14
+  ],
+  "overpans": [
+   [
+    -6.1,
+    -0.3,
+    4.0
+   ],
+   [
+    4.0,
+    0.4,
+    0.9
+   ],
+   17
+  ],
+  "door": [
+   [
+    2.0,
+    -2.6,
+    1.8
+   ],
+   [
+    8.4,
+    -1.6,
+    1.1
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "hands.bed-1",
+   "role": "berth",
+   "position": [
+    -8.42,
+    -1.1,
+    2.42,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "hands.bed-2",
+   "role": "berth",
+   "position": [
+    -8.42,
+    1.62,
+    2.42,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "bags",
+   "role": "store",
+   "position": [
+    5.78,
+    2.95,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.6,
+    0.7,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "under",
+   "role": "store",
+   "position": [
+    -8.3,
+    1.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.7,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "under-2",
+   "role": "store",
+   "position": [
+    -8.45,
+    -0.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    -6.55,
+    2.95,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.1,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "wood-2",
+   "role": "store",
+   "position": [
+    -6.55,
+    -0.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-1",
+   "role": "chest",
+   "position": [
+    -6.75,
+    2.72,
+    2.42,
+    3.1416
+   ],
+   "extent": [
+    0.8,
+    0.55,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-2",
+   "role": "chest",
+   "position": [
+    -6.12,
+    0.35,
+    2.42,
+    1.5708
+   ],
+   "extent": [
+    0.8,
+    0.55,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "trough",
+   "role": "station",
+   "position": [
+    8.15,
+    -1.2,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.4,
+    0.68,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "spots": [
+  {
+   "id": "hands.bed-1",
+   "kind": "bed",
+   "at": [
+    -8.42,
+    -1.1,
+    2.42
+   ],
+   "turn": -1.5708,
+   "for": "a hired hand's, in the loft end"
+  },
+  {
+   "id": "hands.bed-2",
+   "kind": "bed",
+   "at": [
+    -8.42,
+    1.62,
+    2.42
+   ],
+   "turn": -1.5708,
+   "for": "a hired hand's, in the loft end"
+  },
+  {
+   "id": "works.3",
+   "kind": "work",
+   "at": [
+    1.8,
+    -1.35,
+    0.0
+   ],
+   "turn": 0.0,
+   "for": "stirs a boiling pan"
+  },
+  {
+   "id": "works.4",
+   "kind": "work",
+   "at": [
+    -4.35,
+    -1.35,
+    0.0
+   ],
+   "turn": 0.0,
+   "for": "scrapes a boiling pan"
+  }
+ ],
+ "held": [
+  {
+   "id": "rake",
+   "want": "a long-handled rake or hoe, leaning",
+   "at": [
+    3.0,
+    -3.2,
+    0.0
+   ],
+   "turn": 3.1416,
+   "why": "skims the pans"
+  },
+  {
+   "id": "bucket-1",
+   "want": "an iron-bound wooden bucket",
+   "at": [
+    7.4,
+    -1.9,
+    0.0
+   ],
+   "turn": 0.4,
+   "why": "brine from the shaft"
+  },
+  {
+   "id": "bucket-2",
+   "want": "an iron-bound wooden bucket",
+   "at": [
+    7.5,
+    -0.6,
+    0.0
+   ],
+   "turn": 1.4,
+   "why": "the other of the pair"
+  },
+  {
+   "id": "skimmer",
+   "want": "a ladle or iron skimmer",
+   "at": [
+    -0.3,
+    -0.95,
+    0.9
+   ],
+   "turn": 0.3,
+   "why": "on the rim of the third pan"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "trench-1",
+   "kind": "cook",
+   "at": [
+    -4.35,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "trench-2",
+   "kind": "cook",
+   "at": [
+    -2.3,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": false,
+   "fixture": "built in",
+   "why": "the trench beside it lights the same boards"
+  },
+  {
+   "id": "trench-3",
+   "kind": "cook",
+   "at": [
+    -0.25,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "trench-4",
+   "kind": "cook",
+   "at": [
+    1.8,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "trench-5",
+   "kind": "coals",
+   "at": [
+    3.85,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": false,
+   "fixture": "built in",
+   "why": "the trench beside it lights the same boards"
+  },
+  {
+   "id": "trench-6",
+   "kind": "cook",
+   "at": [
+    5.9,
+    0.15,
+    0.03
+   ],
+   "width": 0.62,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "loft-lamp",
+   "kind": "candle",
+   "at": [
+    -8.65,
+    0.3,
+    2.605
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "vents",
+   "at": [
+    -1.5,
+    -3.0,
+    1.9
+   ],
+   "radius": 7.0,
+   "strength": 0.87,
+   "colour": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day through the front vents"
+  },
+  {
+   "kind": "daylight",
+   "id": "vents-east",
+   "at": [
+    6.6,
+    2.9,
+    1.8
+   ],
+   "radius": 6.0,
+   "strength": 0.73,
+   "colour": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day through the east vents"
+  }
+ ],
+ "mostLightsAtOneSpot": 5,
+ "people": [
+  {
+   "who": "the diggers",
+   "spot": "works.3",
+   "does": "stirs a boiling pan"
+  },
+  {
+   "who": "the diggers",
+   "spot": "works.4",
+   "does": "scrapes a pan that has boiled dry"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "coldbrine/a8cb7b6f521b6003",
+   "mesh": "ARGCbPanHouseInside1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/7532b759e0a68fde",
+   "mesh": "ARGCbPanHouseInside2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/208c272317c278c9",
+   "mesh": "ARGCbPanHouseInside3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/39b4b3e84a9bb30f",
+   "mesh": "ARGCbPanHouseInside4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/e7b0385713f64dbc",
+   "mesh": "ARGCbPanHouseInside5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/cdd94b0ddfd2711f",
+   "mesh": "ARGCbPanHouseInside6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/e8e07e5287b91c19",
+   "mesh": "ARGCbPanHouseDoor",
+   "type": "DOOR",
+   "slot": "coldbrine/panhouse/in",
+   "position": [
+    435.75,
+    -247.1,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  }
+ ],
+ "cost": {
+  "triangles": 34692,
+  "draws": 50,
+  "placed": 7,
+  "models": 7,
+  "solids": 59
+ }
+}

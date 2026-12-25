@@ -1,0 +1,96 @@
+{
+ "shell": "OlderMouth",
+ "title": "The older shaft's mouth",
+ "outdoors": true,
+ "about": "a cut in the hill, with bent props and nobody's tools",
+ "world": [
+  198867.0,
+  151299.4,
+  80.5
+ ],
+ "turn": 0,
+ "operator": "the overseer",
+ "arrival": [
+  -8.304,
+  -1.268,
+  0.227,
+  -1.4312
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -8.304,
+    -1.268,
+    0.227,
+    -1.4312
+   ],
+   "arrival": [
+    -8.304,
+    -1.268,
+    0.227,
+    -1.4312
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "stuff",
+   "position": [
+    -4.287,
+    0.327,
+    -0.011,
+    -3.002
+   ],
+   "extent": [
+    0.9,
+    0.5,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.135,
+    -2.837,
+    0.0
+   ],
+   "hi": [
+    -1.263,
+    1.376,
+    3.0
+   ],
+   "floor": 24.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [
+  {
+   "id": "barrow",
+   "want": "a wheelbarrow, broken, without its wheel",
+   "at": [
+    -6.199,
+    -1.881,
+    0.093
+   ],
+   "turn": -0.402,
+   "why": "left when the shaft was"
+  }
+ ],
+ "built": {
+  "by": "Dunmer"
+ }
+}

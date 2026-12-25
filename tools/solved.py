@@ -133,7 +133,14 @@ def check(city, ref=None, worn=None):
     else:
         read = lambda p: json.loads(p.read_text()) if p.is_file() else {}
         cost, said = read(d / 'draft/cost.json'), read(d / 'materials.json')
-    return faults(city, files(city, ref), said, sheets(cost) if worn is None else worn, owed_of(city))
+    worn, lent = set(sheets(cost) if worn is None else worn), []
+    for s in sorted(worn):                                      # a neighbour's sheet, worn here too: the neighbour's own row and code answer for it
+        of = (said.get(s) or {}).get('of')
+        if of and of != city:
+            theirs = json.loads((git('show', f'{ref}:cities/{of}/materials.json') if ref else (ROOT / 'cities' / of / 'materials.json').read_text() if (ROOT / 'cities' / of / 'materials.json').is_file() else '') or '{}')
+            lent += [f'{q} (worn in {city} too)' for q in faults(of, files(of, ref), theirs, [s], owed_of(of)) if q.startswith(f'{s}:')]
+            worn.remove(s)
+    return faults(city, files(city, ref), said, worn, owed_of(city)) + lent
 
 
 def before_export(models, looks):
@@ -159,7 +166,7 @@ def page():
          '| | Material | Call | Painter | Cost | From |', '| --- | --- | --- | --- | --- | --- |']
     for k, v in LIST['materials'].items():
         o.append(f"| ![{k}]({v['picture']}) | **{k}**<br>{v['what']} | `{v['say']}` | `{v['paint']}` | {v['cost']} | {v['from']} |")
-    o += ['', '## Your list', '', 'Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.', '',
+    o += ['', '## Your list', '', 'Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). A sheet that a neighbour paints and you only wear says whose it is (`of`), and that city answers for it. `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.', '',
           '## When the library has nothing that will do', '', '1. Lay the nearest library material first and look at it on your piece.', '2. If a setting is missing, add the setting to the library, for everyone, in a small push to main.',
           "3. If it is truly another material, make it and give it a row with `new`, `tried` and `since`. `tried` says which library material you laid and what was wrong with it.", '4. The day it reads well, move it into the library with a row in `kits/core/solved.json` and a picture, and call it from there. A material no other place could want stays with you, with the reason in `only_here`.', '',
           '## Cities from before 25 December 2026', '', '`kits/core/solved_owed.json` counts what the older cities still lay by hand. A count may fall and never rise, and nothing there is remade for its own sake. When you mend such a piece for another reason, call the library then.', '']
