@@ -162,3 +162,42 @@ def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
         with f.at(*q, axes=np.stack([U, V, N], axis=1)): f.hit(0, 0, 0, w/math.sqrt(1-U[2]**2), d/math.sqrt(1-V[2]**2), thick)
         count += 1
     return count
+
+
+def follow(tris, turn=0., pitch=.2, skin=.16, least=.5, below=.5, most=64):
+    """Convex solids under a drawn open surface, a cliff's or a bank's: [points]. Their tops are the drawn surface itself, seen from above, never a
+    line drawn over it: a block over a bay or past an edge is a floor nobody can see, and one under it lets a foot sink. A patch of the plan is halved
+    where its solid would stand more than `skin` off the rock, the worst first, down to `least` metres or till there are `most`.
+    turn: which way the surface runs, so that the patches lie along it."""
+    import heapq
+    from scipy.ndimage import minimum_filter
+    from scipy.spatial import ConvexHull, QhullError
+    from .walked import _drop, _scene
+    T = np.asarray(tris, float).reshape(-1, 3, 3); c, s = math.cos(turn), math.sin(turn); R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]]); T = T @ R.T; lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); T = T-lo
+    nx, ny = np.maximum(1, np.ceil((hi-lo)[:2]/pitch).astype(int)); I, J = np.meshgrid(np.arange(nx), np.arange(ny), indexing='ij'); X, Y = (I+.5)*pitch, (J+.5)*pitch; high = float((hi-lo)[2])+1.
+    H = high-_drop(_scene(T), np.column_stack((X.ravel(), Y.ravel(), np.full(X.size, high))), 1e4)[0].reshape(X.shape); ok = np.isfinite(H); h_ = pitch*.45
+    under = _drop(_scene(T*(1, 1, -1)), np.column_stack((X.ravel(), Y.ravel(), np.full(X.size, 1.))), 1e4)[0].reshape(X.shape)-1.; foot_ = minimum_filter(np.where(ok, H, np.inf), 3, mode='nearest'); foot_ = np.where(ok, np.minimum(foot_, under), np.inf)          # a step in the rock is solid down to its own foot, and an overhang to its underside: no way in below them
+    rim = np.array([(-h_, -h_), (h_, -h_), (h_, h_), (-h_, h_)])
+    def fit(i, k, j, l):
+        """The solid over one patch and how far it stands off what is drawn; nothing where nothing is drawn."""
+        f = ok[i:k, j:l]
+        if not f.any(): return None
+        r, q = np.flatnonzero(f.any(1)), np.flatnonzero(f.any(0)); i, k, j, l = i+r[0], i+r[-1]+1, j+q[0], j+q[-1]+1; f = ok[i:k, j:l]; x, y, h = X[i:k, j:l], Y[i:k, j:l], H[i:k, j:l]
+        gx, gy = (np.clip(np.nan_to_num(np.gradient(np.where(f, h, np.nan), pitch, axis=a)), -1.2, 1.2) if h.shape[a] > 1 else np.zeros_like(h) for a in (0, 1))          # each look stands for its own square of the plan, which slopes as the rock does
+        P = np.concatenate([np.column_stack((x[f]+a, y[f]+b, h[f]+a*gx[f]+b*gy[f])) for a, b in rim]); foot = min(P[:, 2].min(), foot_[i:k, j:l].min())-below; P = np.concatenate((P, np.column_stack((P[:, :2], np.full(len(P), foot)))))
+        try: hull = ConvexHull(P)
+        except QhullError: return None
+        E = hull.equations[hull.equations[:, 2] > 1e-6]; z = -(np.column_stack((x.ravel(), y.ravel()))@E[:, :2].T+E[:, 3])/E[:, 2]; w = z.argmin(1); z = z[np.arange(len(z)), w].reshape(x.shape); up = E[w, 2].reshape(x.shape)
+        flat = hull.equations[np.abs(hull.equations[:, 2]) < 1e-6]; within = ((np.column_stack((x.ravel(), y.ravel()))@flat[:, :2].T+flat[:, 3]) < -.02).all(1).reshape(x.shape)
+        off = np.where(f, (z-np.where(f, h, 0))*up, np.where(within, .3, 0.)); return float(off.max()), (i, k, j, l), P[hull.vertices], off
+    first = fit(0, nx, 0, ny); todo = [(-first[0], 0, first)] if first else []; done = []; n = 1; small = max(1, round(least/pitch))
+    while todo:
+        _, _, (off, (i, k, j, l), P, O) = heapq.heappop(todo)
+        if off <= skin or max(k-i, l-j) <= small or len(done)+len(todo)+2 > most: done.append(P); continue
+        best = None
+        for a, b in [(0, v) for v in np.unique(np.linspace(i+1, k-1, 7).astype(int)) if k-i > 1]+[(1, v) for v in np.unique(np.linspace(j+1, l-1, 7).astype(int)) if l-j > 1]:
+            two = [q for q in (fit(i, b, j, l), fit(b, k, j, l)) if q] if a == 0 else [q for q in (fit(i, k, j, b), fit(i, k, b, l)) if q]; cost = sum(np.maximum(q[3]-skin/2, 0).sum() for q in two)
+            if best is None or cost < best[0]: best = (cost, two)
+        for q in best[1] if best else (): heapq.heappush(todo, (-q[0], n, q)); n += 1
+        if best is None: done.append(P)
+    return [(P+lo) @ R for P in done]
