@@ -1,0 +1,1065 @@
+{
+ "made_at": "295d704e3196f86a996bd3d327b392c77c3c5517",
+ "files": {
+  "lod.json": {
+   "bytes": 11240,
+   "sha256": "b39a32e2069b07af6e0bf2a168d5fbfec2da7dd850e623e8a61864a08f914186"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoApothecaryStores.nif": {
+   "bytes": 567451,
+   "sha256": "d3757f30e0a6bed0f5b62b221be047d29b291d00a52711f22036dcbb565a7fbe"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoApothecaryStores_lod_0.nif": {
+   "bytes": 53394,
+   "sha256": "40414f66ed0234c6898d6e812adf419649010dc6faa7a2702d9a2f7f3de23d39"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCaravanHouse.nif": {
+   "bytes": 519153,
+   "sha256": "fb7428adda51bdafa98a8be62d0b06c07e819d5b637ff6848e3fa9821fc44b0b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCaravanHouse_lod_0.nif": {
+   "bytes": 53397,
+   "sha256": "55dac749e02a81a9594d5a859113892e10a399b140cc58d9bcbc54bbc45978ef"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCartStore.nif": {
+   "bytes": 374352,
+   "sha256": "7d2e64e34fc7401e8f09505b4df6aa2fed3dbe9afc0b5c3aa40af027afcfd24e"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCartStore_lod_0.nif": {
+   "bytes": 38748,
+   "sha256": "96e86017916be038eab12df56385508ce2e7b70fbd7fbd1c36c251e958a3f81c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversHomes.nif": {
+   "bytes": 588647,
+   "sha256": "5e40211f3871c581e1fce423e28ea2e039a43029ba3f1f07b6f7ef54b03d3b3b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversHomes_lod_0.nif": {
+   "bytes": 71776,
+   "sha256": "f599ae9b56582adcc42ead885b7d933cbbc5093101b65382d6ed93cfb1aa0a51"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversStone.nif": {
+   "bytes": 37056,
+   "sha256": "1567e49fc1d87d0677ca266e0de77f2c7b2b347f163d8c1fa9cb9279d798ac14"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversStone_lod_0.nif": {
+   "bytes": 22443,
+   "sha256": "a4100665165f4ea637da2e724123cb5097e6cf8ff1fa5b4a6969e8fab0bfada4"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversYard.nif": {
+   "bytes": 503782,
+   "sha256": "0d773b0db9a0335008dc9fabcf13591ac487d7c585dce7f0afc07aefb6a50aa7"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCarversYard_lod_0.nif": {
+   "bytes": 53732,
+   "sha256": "2d4f4a92cf4f3641392e3aaf1be73e1d722f26ba8aa71fd0f8c8cd61deb81374"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCookRow.nif": {
+   "bytes": 464794,
+   "sha256": "a022c0f3025d9eeda0e032744870b59281d7e2a641c46538fbdadfdc97113691"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCookRow_lod_0.nif": {
+   "bytes": 60440,
+   "sha256": "6f207b6be0e8649e21ac919f775394fe35c8ed6be5eff4eff9839b47e8470838"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCrane.nif": {
+   "bytes": 210145,
+   "sha256": "56f86afcb96b708aecc2c85f18379f87db054e72bea79dfe782e4ecc3981d962"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoCrane_lod_0.nif": {
+   "bytes": 7073,
+   "sha256": "482f9cce1a01d87f3b47d1debd9b814322b60e1aed33c47f80ee8425353f65b2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoDreamLodgings.nif": {
+   "bytes": 581358,
+   "sha256": "091490a86727fad1514fa41f4f613ded0b84a5064243c764251ac052844e4865"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoDreamLodgings_lod_0.nif": {
+   "bytes": 62723,
+   "sha256": "8fabfcb97764f255835f135dfc10a5b9e948ef67d291b229fd272a125e87589b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoElderEast.nif": {
+   "bytes": 619708,
+   "sha256": "208c0ad560ff01a99c5788b3218d99343f784f615942b111749d8c8b878fb2bc"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoElderEast_lod_0.nif": {
+   "bytes": 54744,
+   "sha256": "9476c2f55947b64224f7dbc37262554f79523ce289c0588c066c31c8cb767958"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoElderWest.nif": {
+   "bytes": 502086,
+   "sha256": "fe6daf604d29a6f1d6d1f44e0baf6c3553ee2dadb6e19615540698119cb32fec"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoElderWest_lod_0.nif": {
+   "bytes": 56707,
+   "sha256": "1baf5502fce0f802be1a958fc98de8d31b47829f066235cf996d550f6bdafa0f"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoForge.nif": {
+   "bytes": 583352,
+   "sha256": "d2bceb4d1f88c1de44ae732c13596bfcb97137dbd29a8200920f31e414302059"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoForge_lod_0.nif": {
+   "bytes": 66010,
+   "sha256": "25ca3486c69b3efce33639c7b8a6ddb786f574915efff51f8b5ace8fa603eab5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoFruitReturn.nif": {
+   "bytes": 617631,
+   "sha256": "021c63ce0daf23c1ee1d5f7fd581682a7d3564053cc0527406352c82839fd016"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoFruitReturn_lod_0.nif": {
+   "bytes": 72893,
+   "sha256": "c814e601da59c984f1d978322259e5e32af67576542ef127b6272244d614fe78"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGamMeeshHouse.nif": {
+   "bytes": 489504,
+   "sha256": "f32c98e8858ea5161e60f6502ae092b107f8e760978e94211d03d79a9e68da43"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGamMeeshHouse_lod_0.nif": {
+   "bytes": 51816,
+   "sha256": "3d826de61ba651f0ded55820b00ba9be5cd3b8a7cb695a246d664cb654d2b6ce"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGateThorn.nif": {
+   "bytes": 34273,
+   "sha256": "e5346d3841d98d5b6e06f478f8c0f7cf9c42faedde7f501022b397de0423756a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGateThorn_lod_0.nif": {
+   "bytes": 3468,
+   "sha256": "2514dc85f16b50994c817cbac58e2787c58ad7d02017e89eb1c183b3c63661d3"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGateTselan.nif": {
+   "bytes": 64478,
+   "sha256": "35edea8219da90725144cf4f8b42fc4ead12d5f8c5e17e91a9ce3e3cb76434f0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGateTselan_lod_0.nif": {
+   "bytes": 3469,
+   "sha256": "e63b10e04a7bc2f1643cb97f53621f52a0418ce22a173498b198addc5486f617"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround23.nif": {
+   "bytes": 6438,
+   "sha256": "d5fbf9c53deebc06b605959f42fd9c9a4d59e8613c23207915c2a5f94a467f5c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround23_lod_0.nif": {
+   "bytes": 2116,
+   "sha256": "542d46c482ccf1621470a8ea3e93c10db4b479dd25ce684c786f1ef4e271684c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround24.nif": {
+   "bytes": 46491,
+   "sha256": "4134e2518269b9c110f135475af6331c2f7939a3c5f3d5abf667d588713c49d7"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround24_lod_0.nif": {
+   "bytes": 22312,
+   "sha256": "80fe1dcc383da454eeaca722c864b3b3097e900ebd0c21d9c5d5a6339f8a1474"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround25.nif": {
+   "bytes": 38719,
+   "sha256": "99b8b6ab675c11f17f0c240f9209fe691e840cbb07d47f4b970fec5cae0f902c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround25_lod_0.nif": {
+   "bytes": 16480,
+   "sha256": "25fcec70dea58ad91371087e0cf77e701f5dafefdb080273e3f5e63371ea1bde"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround26.nif": {
+   "bytes": 27861,
+   "sha256": "1465ce302164a5dece7cd8327b427bf4398903c7147ccd55537e694d4796027b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround26_lod_0.nif": {
+   "bytes": 4704,
+   "sha256": "7cdb7697066334e9fe8350fa7732011fe83fcb7992c790de50c96db8e9ba890b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround27.nif": {
+   "bytes": 19791,
+   "sha256": "9e3acb58b5b2c22482f95411f892744a28732e10cdd3bab562a195a4a4987335"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround27_lod_0.nif": {
+   "bytes": 2580,
+   "sha256": "cf4b75b49eebf5fcb989c46cf4e8856dfc44b2026d1dcee637c9f28f09f4148d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround33.nif": {
+   "bytes": 10774,
+   "sha256": "967ab2007be7f2975dad2d80661d55afa48721df35bb09284e85d19db1fa4159"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround33_lod_0.nif": {
+   "bytes": 4674,
+   "sha256": "dfe49cae21174289e8640586e0a43dc37b5dda4f92af11604659d578958a8446"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround34.nif": {
+   "bytes": 8272,
+   "sha256": "69094b622e75512898f3df63d5d821d98712cf9d33b86f3e68bdf98b1190918d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround34_lod_0.nif": {
+   "bytes": 3403,
+   "sha256": "c0e083c8afc3148c9484ad937a2e6e8de227d557fa5d9c3b42331b71e289fc19"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround36.nif": {
+   "bytes": 34484,
+   "sha256": "76f6ad7579a85fb671cd89d5aae4e350d2c0347cd05a5965af9ad33abbee90b0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround36_lod_0.nif": {
+   "bytes": 3963,
+   "sha256": "72012d992217daa2b2e62b7773026bbe3230b30a593832a7b9e5e06d33ecc59b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround37.nif": {
+   "bytes": 150483,
+   "sha256": "00eaa647348e4c3679f40e7fc3a03ed84828ca139b4d4cf7b826261d667f6f5b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround37_lod_0.nif": {
+   "bytes": 36296,
+   "sha256": "269fc7de3a44c0bc0ab1e7a47030d4af369371b42315ce6396770b97575a598a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround38.nif": {
+   "bytes": 4335,
+   "sha256": "a506964347a21a7664d15d31cb1e3efb1cbee39179b84d4a1a5b8904d91ed2fb"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround38_lod_0.nif": {
+   "bytes": 1824,
+   "sha256": "344d5ee896ee255b98106496816db9fdb90f678173b72dc79d11c21df2c32a9c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround39.nif": {
+   "bytes": 25402,
+   "sha256": "f455c81d2b6dab86a94d3c512eaf3e4a12f33c1ac1d7837ae3dd529896be8292"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround39_lod_0.nif": {
+   "bytes": 879,
+   "sha256": "02a98fcd7f7309c2ad24eb91796617ae3ad754a03a9a47d32b5d6837a7505a10"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround43.nif": {
+   "bytes": 25358,
+   "sha256": "6f8193f030472ef3ac6fc7bad95b801a404b1b1d98734f3d514ff27bb63c1620"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround43_lod_0.nif": {
+   "bytes": 4970,
+   "sha256": "d186bc4a24bf628ca77ff88c0ca43b1313b7bb2f30d7531cfdf321fb4ffa96ca"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround44.nif": {
+   "bytes": 11495,
+   "sha256": "7608e7df55f3f1d86c08cbeecd7f5bb39093a4f2914deae44eedb7856b3ef67d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround44_lod_0.nif": {
+   "bytes": 3736,
+   "sha256": "941a39dd74f107117166f4705eaaeeb7e269fbb30258ed9e1f510d77762b0f61"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround45.nif": {
+   "bytes": 11502,
+   "sha256": "e79b33e4d54fc46e16e423f718e179d0d1811748d694d87f91ad5542fe80b6b2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround45_lod_0.nif": {
+   "bytes": 5696,
+   "sha256": "ede2000c12061d983eedc62ed5e6315d3454ea17917ffc4b6623adf36f6f8e5a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround46.nif": {
+   "bytes": 31349,
+   "sha256": "d083d555a63ddaecad7a4179c5ee70ef52ef86ff594686ae454bcfaf3726e9ae"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround46_lod_0.nif": {
+   "bytes": 12314,
+   "sha256": "f9b5ece72b4663c1aa53c3a79623987a89aa3394e2df6e5f12c0b6bf877680fc"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround47.nif": {
+   "bytes": 124499,
+   "sha256": "52b483d1b0455724cbfa85cdfc661a81ccec52b4a64ea96d0e4dbdeebbaba70b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround47_lod_0.nif": {
+   "bytes": 37669,
+   "sha256": "a5e067f2708bec28955ad28cc9062dd20b392bb1a74e14af6794e68f7f89e7c9"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround48.nif": {
+   "bytes": 73433,
+   "sha256": "5b48f05b5858ff4010840e54249dcb90482582daec12719c23a62508a738f9cb"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround48_lod_0.nif": {
+   "bytes": 30326,
+   "sha256": "3e0f62c44fd65ad9f6d7fda35afc3a47a1f3922c717faaeaad4ecb1a21c0224a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround49.nif": {
+   "bytes": 50539,
+   "sha256": "400a04233bfed1e1f5830ecd19dc2a62fbd2076e7007ed7923cb557b3a2c00a6"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround49_lod_0.nif": {
+   "bytes": 12326,
+   "sha256": "73902f1fa20371c002340101e6c305c5b2daedf74848d4e3b6a7515718a7be83"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround53.nif": {
+   "bytes": 22372,
+   "sha256": "0386c37b489fa48fbe5669ee776979ac142f8bec20a51a5c4f4ca8d569a3433a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround53_lod_0.nif": {
+   "bytes": 6145,
+   "sha256": "bff0a035fed7c13497a80b29d485a2971df16514e89eaaebb9564b14aee745c2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround54.nif": {
+   "bytes": 32212,
+   "sha256": "078227717a525c0c6a60af3a2b0cff51876ad09ba42934616771eb15e2297f69"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround54_lod_0.nif": {
+   "bytes": 6303,
+   "sha256": "4f4a7ce2b753871fcc514dddd2fe57b6541ccc13b481ba533828d01030f08cb0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround55.nif": {
+   "bytes": 17756,
+   "sha256": "4791e6af947d0260f53676872ebb306321f191612f0c2b74cec816a5ff33f482"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround55_lod_0.nif": {
+   "bytes": 721,
+   "sha256": "656fdbf4260ffdef4552a522e244dd7751ca9fda1a38596e460981436a5a7c70"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround56.nif": {
+   "bytes": 23178,
+   "sha256": "144a222dbcb242e53034cb7b60befbf2c69a15ede47fe6c4cf61a50974da9ccf"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround56_lod_0.nif": {
+   "bytes": 4748,
+   "sha256": "8e04a9621a859b0e80fc57feb6d7451992e9cb3ec15131f945926710cad01d7a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround57.nif": {
+   "bytes": 216329,
+   "sha256": "7e0fafb8654d1ab2668289ee97872deb56edacd5a372d6b6884626da925b80d6"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround57_lod_0.nif": {
+   "bytes": 15157,
+   "sha256": "d9745fbc6ab94957af22b745538244c348cd1867a0ccf037347effedd890dad7"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround58.nif": {
+   "bytes": 73878,
+   "sha256": "13b75d7a5402a742356d035e105b06566a9afdc33dab47b3dc829952de618bf5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround58_lod_0.nif": {
+   "bytes": 11369,
+   "sha256": "c60f38c7a812853310fec57321e8553b0abac637c31f3a6deba246688a7f82f7"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround59.nif": {
+   "bytes": 2819,
+   "sha256": "fce807374274a92cb1a908fe1e2f66f485ff569a6689085262a9f5c8b56f6c07"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround63.nif": {
+   "bytes": 81122,
+   "sha256": "81341d0a44bad59a943b517261d702b2980c3c57485163a3d3902c6c726bedf1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround63_lod_0.nif": {
+   "bytes": 14289,
+   "sha256": "8415f115f84b89f0da77f0387751922724559fcff7ec04f639bad5de7a743e52"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround64.nif": {
+   "bytes": 45330,
+   "sha256": "cc45e29e577e641804e5aae115c2abb11d4d57901090801736b6be56da015f06"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround64_lod_0.nif": {
+   "bytes": 13479,
+   "sha256": "323e83ac5c94ba7af0427cd81c3c27f5c32f68d861bdb790cc83aa1825ea2dc5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround65.nif": {
+   "bytes": 27190,
+   "sha256": "58e7207f10513f18d6dd4d90f5516445532b843ee74158d1fd6dfb8efbad86ba"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround65_lod_0.nif": {
+   "bytes": 5385,
+   "sha256": "8891b0043afcb853a614ec740c2bd6018c02edbf2a0c6165a9f66c26bcfc88e5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround66.nif": {
+   "bytes": 23366,
+   "sha256": "7a34fa04c2f0c69d7717ccb44aa391a77ef820d6c0f316ac491fbbcc0642b775"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround66_lod_0.nif": {
+   "bytes": 5045,
+   "sha256": "4ea5b6312944e3a5ae1b82f9091b3bc38f4d4993ea4a32e7bda16d4b53e6a2b0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround67.nif": {
+   "bytes": 103240,
+   "sha256": "9a982527e10f9ba520fd6550ebfd2d3768a04abf33e10d528e20d7c2907730df"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround67_lod_0.nif": {
+   "bytes": 9137,
+   "sha256": "ec173e0b4b8743622a642bc108f8f59a6502f8511d8bc0f1351fd9029053da4c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround68.nif": {
+   "bytes": 89800,
+   "sha256": "3b6a1c0cbd1c56be460a56d11873565b90d552eb44ba73c58d95a6e75fab6cf3"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround68_lod_0.nif": {
+   "bytes": 14897,
+   "sha256": "e423f79879a15552bf2e0a8e8f75ae0cca64a776cdf42113f7179725a4d44db8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround69.nif": {
+   "bytes": 4227,
+   "sha256": "4de407328c7bd6c85c068742a04ba2d113fb8e64cdbf422a4649e20e3216f288"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround71.nif": {
+   "bytes": 4366,
+   "sha256": "b2140a3fe5dfbc897c5d831fc65f15605f9f51a82d21e5c4c3ab78a7fea9d319"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround72.nif": {
+   "bytes": 25650,
+   "sha256": "6481f19e4e19cf8fcb79fc7209505d5bead0952d8f1f02a989f5b82ab1c31ae1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround72_lod_0.nif": {
+   "bytes": 1003,
+   "sha256": "adeb4838127ee0e7bac29578bdb6211bcdbd4d6c37a085a1267a74e747dcd6d1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround73.nif": {
+   "bytes": 141201,
+   "sha256": "f299f8ad26fc89cba96caf23333d6662f9f5342fe4cffce94d60b998b29703bb"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround73_lod_0.nif": {
+   "bytes": 23412,
+   "sha256": "f9b909b5e82975fcb5b403b84710820ca989d35b2b6e47fc4d7b1d7756dea3d9"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround74.nif": {
+   "bytes": 53071,
+   "sha256": "766ca6fd113932fe16ec879602d1dcc62bbc80e40897bac9e3a99186cc884179"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround74_lod_0.nif": {
+   "bytes": 845,
+   "sha256": "55b3474c238260659d900003f8364d714a38a99fdd983581a0301df60a16816d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround75.nif": {
+   "bytes": 174328,
+   "sha256": "57f72890475fd2e2461a217ddb8766b79ee1052b8b006e6e73f729a8d7387f9e"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround75_lod_0.nif": {
+   "bytes": 17785,
+   "sha256": "69090a999d654f94ca9e1de5d1c9e145bc87f302f1d1003992398370b098b788"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround76.nif": {
+   "bytes": 38550,
+   "sha256": "e93a103dde3cd89244a5dc2ced7c39d902d633b8ab52de2674bf5ef4bd59e7ba"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround76_lod_0.nif": {
+   "bytes": 9229,
+   "sha256": "cc4d29b832854e841ae7864a85d39b18abb2c8f0c4289936b33f3267aa75c5be"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround77.nif": {
+   "bytes": 102758,
+   "sha256": "18f856526a9ef5248e1663e63e9d9f9937188346c348f559f05ebf5e858ca83b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround77_lod_0.nif": {
+   "bytes": 23587,
+   "sha256": "fbc8831d88b85c14bcb8d2ca3332c97e63df1fabd572f9c0fa6b26833041fb3e"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround78.nif": {
+   "bytes": 97266,
+   "sha256": "b3e39edae6ff16aab308bd7c361cc23533970cd8940968ff9dd9ea9c43b3ccf4"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround78_lod_0.nif": {
+   "bytes": 24164,
+   "sha256": "7827c1a41e2a1b50f9f615dbaf52533bf3435f685cbae412de75ef0212fa02a3"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround81.nif": {
+   "bytes": 19456,
+   "sha256": "76a87221b19dff717f39b1f076a4164c5499ed7027241a0460d5e4de59576c89"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround81_lod_0.nif": {
+   "bytes": 755,
+   "sha256": "d4876c89781b22da7d8a5d6e6af06cc404cbd9b2e3be75192be555df77b99165"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround82.nif": {
+   "bytes": 6988,
+   "sha256": "212373f74373cb6d449becbf14bf2e5bedb56077ad0dd6d3b1e059293fa67d8b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround83.nif": {
+   "bytes": 101034,
+   "sha256": "93dbaa94b2532d09f3e1a25b061d4e81ae5c1ba36c632117adfaa8ae5a1b27e0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround83_lod_0.nif": {
+   "bytes": 2788,
+   "sha256": "e07ae43e5b4606cf6962212172c6a262fb042efbefcacc4a725958addc089432"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround84.nif": {
+   "bytes": 242507,
+   "sha256": "b06754af487a9d95659463014a2ba9c85354342adc85f315b0b5e6d92f15da04"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround84_lod_0.nif": {
+   "bytes": 27502,
+   "sha256": "7e6be95086be2a7a148d5cad0caf378b8e9280b58cf94dfc29a81c2877735ec8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround85.nif": {
+   "bytes": 115101,
+   "sha256": "fa3b34d992c343f1b1fdc8475b133e53c45d8da8db611845463f45ad3fa1aed9"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround85_lod_0.nif": {
+   "bytes": 31318,
+   "sha256": "273bf6a7faeecf01f9f6447eb3049b2aa7fc6cdca852143f595876bb7047f9d2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround86.nif": {
+   "bytes": 158761,
+   "sha256": "0fbcb2f784b6d9a48f75112b5f1926b2307858b9d3df2c802440474ea3c68e86"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround86_lod_0.nif": {
+   "bytes": 48024,
+   "sha256": "52079eec9cc724a6cdbf07ed88d33d5a8840ac4983d0d0c17ea5f3bbb08f083d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround87.nif": {
+   "bytes": 106215,
+   "sha256": "9827edf520aa8754a1d2fcabd7c6b6ad726e9a95a1758db2c5620f6421235b24"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround87_lod_0.nif": {
+   "bytes": 34717,
+   "sha256": "f7d26c90f0f5c29d8b9f571f85613959c34cac64b52da24e8dfc89d450aece53"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround88.nif": {
+   "bytes": 5731,
+   "sha256": "e4e7f682dbb87d142c1cbb0c81d9e3920862178ee4c2b4cd7055a225cbb163d4"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround88_lod_0.nif": {
+   "bytes": 3020,
+   "sha256": "b33b0eb3cd5be77d7b252cb8840090b0fd5e04a7dca54f0970ce9347fe00474f"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround93.nif": {
+   "bytes": 24592,
+   "sha256": "4d8874a0ac88602cf79210523075c82dab037cef65aa9f7c2f20cf50d38ebd40"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround93_lod_0.nif": {
+   "bytes": 3209,
+   "sha256": "87193e49c1e7fa8a468d605fbf2c7cce994b7633dcb0eeac46e70678039aa1ea"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround94.nif": {
+   "bytes": 89555,
+   "sha256": "de6ea18bde8e1cbe0b5250e1a3ac6745492f66319700d1e1c7ea994aaff1cc3f"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround94_lod_0.nif": {
+   "bytes": 33374,
+   "sha256": "a21eb9627c9660a82e2b58cf578e7bd4322b7315cf8947e34386e8abdd2f0e17"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround95.nif": {
+   "bytes": 81205,
+   "sha256": "4a3544e2fb350d5c6217f96cba073f3ea1606b704b6daf2c41d338af1f651d07"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround95_lod_0.nif": {
+   "bytes": 18164,
+   "sha256": "eea086571a0012b346c0765c50d42560b45fa7e50dd00aaa1c1771e556152597"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround96.nif": {
+   "bytes": 80605,
+   "sha256": "b79254a0d3e9bb00d49ade38d2dda7530a0f734546fce038d976dc4821dd1044"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround96_lod_0.nif": {
+   "bytes": 14680,
+   "sha256": "ff74243d800566c5b5f3953dfca3de82879be52c8f2fde1b603a13326f0886cb"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround97.nif": {
+   "bytes": 152121,
+   "sha256": "24959f7f5486cd3c35f533420c8cdeedbebc32d10e23d4d6af2074080e440ea1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround97_lod_0.nif": {
+   "bytes": 23357,
+   "sha256": "6340516c446c1c56f14e7334af115be08cbf0423a32efb7b14139bf1f58c9f71"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround98.nif": {
+   "bytes": 4551,
+   "sha256": "cc16f39f79eb9f3441a8f8cb5ca494cbeacbcf15cc791b8fbdd11f9b1728422d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoGround98_lod_0.nif": {
+   "bytes": 2828,
+   "sha256": "befcfcc7f3402faec931fb7bb9cdbf855c843bb225cd7e7bfe963dcb30b127e1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHighWatch.nif": {
+   "bytes": 499950,
+   "sha256": "69a0546156a47e8c8dec10971b7005034d7471f6068be3b148cb83d62086d1ae"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHighWatch_lod_0.nif": {
+   "bytes": 70183,
+   "sha256": "43035b1e189d21c008b69d3089b4461555bfa4051376578532e9f3fe3f1c7a1f"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHistRing.nif": {
+   "bytes": 112637,
+   "sha256": "d20dfd30dc6041e7267ce52799e5f87f6d64a3f6618cb153926ab13b64dc6db0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHistRing_lod_0.nif": {
+   "bytes": 21808,
+   "sha256": "3513746cbc081df3ac88eb7bd8bf798e1fa81895cce281f2f12c58d219b32225"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHuntersHouse.nif": {
+   "bytes": 567649,
+   "sha256": "42264fbb6fb6cad0b848cd454ff1373ebf4435dccace184dd9fc87ef978cbbb6"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoHuntersHouse_lod_0.nif": {
+   "bytes": 64913,
+   "sha256": "63931dd92b10aa0556506f203e889e62df9a208e2d8938ac50cab102facf839c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLeaf.nif": {
+   "bytes": 7081,
+   "sha256": "76cd3e7abeff492a7106288e60863194c8d533bd4631bbefac88c3584da7c8b5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLeafGreat.nif": {
+   "bytes": 7086,
+   "sha256": "f28319edfc27a4320cc836ab5aa725a38abc4d2a9cbafbed33a5ab7fef69704d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLinkMasonsLane.nif": {
+   "bytes": 39883,
+   "sha256": "3690699408dcfe6d99bee9f2618fe0f5e7f6a62618cde609c1eabc07af6b1d8c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLinkWaterStair.nif": {
+   "bytes": 46349,
+   "sha256": "23b256fbbb0eb49f5f03b383b338336bd4414ae506963f7c9064a87978541fb2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoListeningRoom.nif": {
+   "bytes": 451748,
+   "sha256": "3f5dc43a0696369a243dda017a94e74b50194c69102da93bcb8c0be754e452bf"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoListeningRoom_lod_0.nif": {
+   "bytes": 48633,
+   "sha256": "79adbbbe3face69bd53c9dbab25f47d4b7089d3f7be92d26fdd6a07f9ff7fa31"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLowWatch.nif": {
+   "bytes": 264097,
+   "sha256": "7477650db349808117590df1323df8f4c76fdca144dfbe00dd92e1ef8c362a3c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLowWatch_lod_0.nif": {
+   "bytes": 34722,
+   "sha256": "2ace12d6a53fd34d21cd5a4e6e497786b661c14690dc145e6bda2dc74faa9d5b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLowerMarket.nif": {
+   "bytes": 645464,
+   "sha256": "f49e896e84526e0304338eb71dcab73c8adbce0e05587b6e4b93ad2e3945d6b2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoLowerMarket_lod_0.nif": {
+   "bytes": 66552,
+   "sha256": "c5e48e1a0e0f3bd4480c9c37d51d8ba932acf408ca1b72868549f53cf67a9e58"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMarketHomes.nif": {
+   "bytes": 677382,
+   "sha256": "4f72c31301c1a967821884fab85a110cfab4ad4886f49cfee7f75345e98e1a83"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMarketHomes_lod_0.nif": {
+   "bytes": 74501,
+   "sha256": "7f78aafa45543ef8badf16db3787a29ee9b3bba6ae1fc3c9605fb6d2a7cd9ff9"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMasonEast.nif": {
+   "bytes": 429234,
+   "sha256": "fbfa5a1c69112f1d8ddd5f4a48397f30a42d59ab2c8d064b898c48d44f9ae534"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMasonEast_lod_0.nif": {
+   "bytes": 45587,
+   "sha256": "6f1d0d0ada6fb871d4a0b2ade3b8647ade2e559b76cdf5ff3d357bd5a7edcf5d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMasonWest.nif": {
+   "bytes": 611644,
+   "sha256": "4c77e76a338deef499e665ac686b8bc1c08dec23e5bc799abdfb7f35b2a57497"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMasonWest_lod_0.nif": {
+   "bytes": 76025,
+   "sha256": "9f50c0dab1ec8e82b839963a5dee59b78dfe34b7180b57e291ada558254e3be5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMudRing.nif": {
+   "bytes": 58046,
+   "sha256": "d1601b2483f4ee8596718a7eec22cdc051542f199f66a21866675596450247d1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoMudRing_lod_0.nif": {
+   "bytes": 16667,
+   "sha256": "cdb0e87c13bb892976dd0572ed88230ce1ce8db25819317b3983254f3eed1343"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuarryBunks.nif": {
+   "bytes": 581026,
+   "sha256": "1bb77af7a36ae607ab28cb6d6b431ba6294dc3ee2a1f41782d0e92488da0f242"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuarryBunks_lod_0.nif": {
+   "bytes": 88321,
+   "sha256": "4215af9ee042df9ae53eb4ec3256be6b923f03f2bee0d30b43c8531934a5649f"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuarryHouse.nif": {
+   "bytes": 656650,
+   "sha256": "6a8a1f8fe35d1e076d8f97a946216c6a61dccd40240527055f4e75c1e6f6455c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuarryHouse_lod_0.nif": {
+   "bytes": 59815,
+   "sha256": "929c0b177fb47ce61a04e767c33d33cabba4376fbefa458724479c7ac312cd65"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuayHouse.nif": {
+   "bytes": 702251,
+   "sha256": "e5472fb2974335752d9016b24d37b17c293d195cc701413a6a733562dd0f26b9"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoQuayHouse_lod_0.nif": {
+   "bytes": 75055,
+   "sha256": "c2941184dd40c434857670f0cb0b5f7e8c767cf239cab70fc6fc93c25a328568"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRaft.nif": {
+   "bytes": 62659,
+   "sha256": "fef8843dc8bd7cea9abbebb494f1d52ba5f391f5b15c18b23ad26cdae3782596"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRaftStore.nif": {
+   "bytes": 444484,
+   "sha256": "43001ede681d7de0a830d461bd287cc39fbcc1b5559653c2f4f81a2d3de67d10"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRaftStore_lod_0.nif": {
+   "bytes": 59567,
+   "sha256": "d75e13d745970744f71f7896c746291d5d98def97d39cc5a77c1a1783edddd68"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRaft_lod_0.nif": {
+   "bytes": 5464,
+   "sha256": "f27d1a6293e4466a96d6dd9cad03d9395a9d0726fd0e0e2f18d89c32af15a906"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockBoulderA.nif": {
+   "bytes": 15567,
+   "sha256": "e262b35de3c158e24a0370779b35993036d64057c77e7495c9e1579ac427a421"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockBoulderB.nif": {
+   "bytes": 21661,
+   "sha256": "40a27dc5d36138f986cb45b899391ef76d25c83b6895c57e292a4c2087f401b5"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockBoulderC.nif": {
+   "bytes": 22705,
+   "sha256": "a95d9eb012aa4b57ee6d8bdb8d20aca070cd5df24ba490c3f701b5c7543f8f46"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockCobbleA.nif": {
+   "bytes": 22088,
+   "sha256": "a456c4bb6f77b4f404aef6f6e8fa0df8bafd32a68c9b5568cdac4e07dd7c046a"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockCragA.nif": {
+   "bytes": 71316,
+   "sha256": "0ac9b11dbd5f07e3774253fbb6de72cf896b51f82f76041a8bf8dcc710edeecb"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockCragB.nif": {
+   "bytes": 56408,
+   "sha256": "5c174fad801f3a44c37b998c09ab24c1e10a718a4f895962ae894421e105bde2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockCragB_lod_0.nif": {
+   "bytes": 12265,
+   "sha256": "4e4db3b00b48b637a8dd85b9d41d9b40b44a8c9bd001433037b8d8a86bd8db07"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockFaceA.nif": {
+   "bytes": 66864,
+   "sha256": "58b0da860367bddf143a1a756e06d72ae67312ac0837e6779acb7dbede78a206"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockFaceA_lod_0.nif": {
+   "bytes": 13857,
+   "sha256": "4fcf6eee34f959cd2be383fbbe4326fcf077ebef4f5f3c091b26ac1949b6faed"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockLedgeA.nif": {
+   "bytes": 38271,
+   "sha256": "a2a7b55f48abdbd38deebc67fd403f864209d349f59eb03cd680cc9713dae190"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockQuarryA.nif": {
+   "bytes": 54948,
+   "sha256": "a450b58974da7b87a5a0275b74b3e942341255da9f9fb702c1ee99f3daf420aa"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoRockSplitA.nif": {
+   "bytes": 37393,
+   "sha256": "b92547fd86c36448c2934fded92450605de131c222b417dce82de42863f049ff"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoSapSeller.nif": {
+   "bytes": 613886,
+   "sha256": "2347a80b93c888358a2422fd41cbd8d1a3e5b26a80693fed21a99a10ae137a92"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoSapSeller_lod_0.nif": {
+   "bytes": 60984,
+   "sha256": "05183d342eed440bdbb8379b79617df9ce9380875598bfaa44070ba2cc5c3aab"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoSisterRing.nif": {
+   "bytes": 17983,
+   "sha256": "2df52b79e9ec54bc0d7d779a79db1c64b58722240cc87e2c5367a7d5e85ca5be"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoSmokeHouse.nif": {
+   "bytes": 399336,
+   "sha256": "ebe4c1bf083b085355ef8681848610b7b104d6cc9534eefa4785fe759b44727d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoSmokeHouse_lod_0.nif": {
+   "bytes": 45950,
+   "sha256": "ccf0da3f85c48943542f1f3d6f9808ec547d38bdd1990160529d0bc18d94b49b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoTreeMindersHall.nif": {
+   "bytes": 709394,
+   "sha256": "59772e683521fd1b92b803ce5a131be3dd1f8494afecb00bc8a93a476a5d6cee"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoTreeMindersHall_lod_0.nif": {
+   "bytes": 83218,
+   "sha256": "1e29239360b704e72a3f026c8338dc7ea35f441ca858176edcaf4f7958fa65d3"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoWheelwright.nif": {
+   "bytes": 429648,
+   "sha256": "d4f4c799f8d12ab5e06cedb24bcb2f56cd73e952a5ce7a4d9c3fa73044a163c6"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoWheelwright_lod_0.nif": {
+   "bytes": 44614,
+   "sha256": "338d9ad121a039c02bafbbb59457d4ed19fff1d19d6baa29d1768ff3cfb48429"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerNE.nif": {
+   "bytes": 453828,
+   "sha256": "c20e9738d4457f38bc074d255ae5b56b106e0dd7a5e103fb9e11f32bbd47fcf8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerNE_lod_0.nif": {
+   "bytes": 97807,
+   "sha256": "cf977791ca8e3f45f00cbef28b9b74d960e79334de713ac61aa517e01a118733"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerNW.nif": {
+   "bytes": 478592,
+   "sha256": "de91a99481e90bd5706479d4997dafb556622f1f29adda654d6af9a718d119f2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerNW_lod_0.nif": {
+   "bytes": 81630,
+   "sha256": "b051b58dbaff0259667a72fffe10d11fe13bdb4174dbf51c2e92dde6550997db"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerSE.nif": {
+   "bytes": 453828,
+   "sha256": "3863900553a7ca56cd28f31079ebc676dd780df9b625f74ff5c606cec49e3314"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerSE_lod_0.nif": {
+   "bytes": 99081,
+   "sha256": "c57e00310fae8f139128296946e281f00bc9e89b7229c3792ea3f0bc47e623a8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerSW.nif": {
+   "bytes": 440422,
+   "sha256": "cf5e9b52c1b691ace66e4fe7df8bfaa5e4d1ac0d5ad730c3867506fdc3a01115"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoXanmeerSW_lod_0.nif": {
+   "bytes": 77290,
+   "sha256": "c6779192b650b253df8974b2a577cce1f5561569cc6f8417338c308aeb96ac0e"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardBanker.nif": {
+   "bytes": 63483,
+   "sha256": "f6a0ae8ac0663741af01a42b746a0a8f23f13e145abb720f71c2ea8a90a204e6"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardBankerCap.nif": {
+   "bytes": 72940,
+   "sha256": "bdae07c45b2d750a774baef2df0a200dda654aa3309cfbb9818585944af1633d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardBlockPile.nif": {
+   "bytes": 70222,
+   "sha256": "d154e9c79dfa3690c7880563ed24b5cf92ed9316722646134913143445d59164"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardCanopy.nif": {
+   "bytes": 61949,
+   "sha256": "1a426e14e30b7821ec0fb66de137291b3a8bf7e3542b8a47de9432b9fa9cf3f0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardCanopyOchre.nif": {
+   "bytes": 62024,
+   "sha256": "4946f8c8442361d3b11e2c185b442c9aa8fcf206de2caa198e009ca366f72f98"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardClothRack.nif": {
+   "bytes": 67824,
+   "sha256": "8927846eb77e82b603be313df9aec61d876d0e199c2983f5a03c5cc1566ec7c2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardCookStone.nif": {
+   "bytes": 63658,
+   "sha256": "f01b2533a2fcf0bb08cc407d56196fd373a3be17e745558fd870d8d526b6635e"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardDryingRack.nif": {
+   "bytes": 68003,
+   "sha256": "86db9e65ccf498b0771fc1b436a8916b32a57f731f716f7f5f5a85506fec0bae"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardGoodsStepsOchre.nif": {
+   "bytes": 53470,
+   "sha256": "e4b4e3eae25c0cc287481e0f6ab9263b35cf5c8068a18273cdfab81f791cd93c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardGreatBlock.nif": {
+   "bytes": 32147,
+   "sha256": "343a147026d6c5b4d16ef643d3ca74a72cd2d4ec8a96448cd1500d555b9c8e78"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardHandCart.nif": {
+   "bytes": 46525,
+   "sha256": "3170de41bb8e87e252c4a33d5c6fc213cae4ee7e24b823d91e203550e8d65ce1"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardHerbTrough.nif": {
+   "bytes": 58521,
+   "sha256": "db0d7279ea3ceb52405a5dcdc7b4394cfa97e6f3cda6600fcbdbdffcc5bb7c96"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardJarLedge.nif": {
+   "bytes": 41161,
+   "sha256": "ba1b6235c6bc4b1351b8d43146e1705dda75c9d85352112548e1a04899cd5cbd"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardLoadedSledge.nif": {
+   "bytes": 59975,
+   "sha256": "861c139234930434ce124fe1a515272590b0f246466ab8108e8da3cee21aed7c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardLowStoneTable.nif": {
+   "bytes": 50718,
+   "sha256": "758db4839ca938abcae575bbd36fcc163e3886831b79108b74bf54886d5a320d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardOffcuts.nif": {
+   "bytes": 78492,
+   "sha256": "1cbc124083fe8f527c4ac90e7bc31133c3cdaa6d450feb0a42e8d7c2671603f8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardOfferingStone.nif": {
+   "bytes": 66573,
+   "sha256": "740fadbd07ce72bc09cd786f27cbef527a4685329cae32aac5b5c99494f1417d"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardReedSheaves.nif": {
+   "bytes": 76016,
+   "sha256": "d4156f8ea837d4a8f4f9fa9fa4e10e23460c515e549b462c45387018544830ab"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardRolledMats.nif": {
+   "bytes": 63749,
+   "sha256": "e6c6d5e60822f630d57f60e0dee0900459f6cd5f26221a37bb390ecb79d55dc0"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardScaffold.nif": {
+   "bytes": 58961,
+   "sha256": "132175ace582e8f73c3ce68a5515595685c1dfb0ed7e992cc87c0d0feec3a392"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardSlabRack.nif": {
+   "bytes": 35990,
+   "sha256": "451bca85028ae6206934e44ed7178fae862052ce75a2caadc6c26766cb53353b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardSledge.nif": {
+   "bytes": 29579,
+   "sha256": "f486c85cfae02b7b9362aae08585ab5523c4221572bb80901f7dd404295d544b"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardStoneSeat.nif": {
+   "bytes": 56428,
+   "sha256": "18149cccdfeb5028b2c354e0981da23b3e6725a4b33c79e1d366c838e9e272a2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardStoneSeatOchre.nif": {
+   "bytes": 56145,
+   "sha256": "0a698a13b3aaefec3ce2335d6bdf4773a0381f187ee0c45d1caf88557e0870db"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardStoneSeatRed.nif": {
+   "bytes": 56943,
+   "sha256": "01841f1d5ebd476e6055b3005595a8844710822a7be11132528292a7c8c691f8"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardTimberStack.nif": {
+   "bytes": 33570,
+   "sha256": "e09083b8e9b6477777a29d8b841bd6432aa457ad512b2a8084e0d95cb4444ff2"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardTradeTable.nif": {
+   "bytes": 72183,
+   "sha256": "192ecd8ccf6bf986cac98ea03662778b6dc389f627c1c595227b99b0a9b4fd2c"
+  },
+  "meshes/Argonia/Tsonac/ARGTsoYardWashStone.nif": {
+   "bytes": 79254,
+   "sha256": "07e09502009073c6b8734870b41dc3d251817875e1de9429b3f5857cdf2f296f"
+  },
+  "textures/Argonia/Tsonac/carve.dds": {
+   "bytes": 2796344,
+   "sha256": "80c4b9fe95afeecc2df12706cabef555f35a93a573727ae9a94e4bf0fe3b33ef"
+  },
+  "textures/Argonia/Tsonac/carve_n.dds": {
+   "bytes": 5592560,
+   "sha256": "65aab1f68e95a2a133ea5e030b342c8693d2df7670fa7d384411a32601b3e013"
+  },
+  "textures/Argonia/Tsonac/cloth.dds": {
+   "bytes": 699192,
+   "sha256": "8069cd470a079b3ac768db025f4c146610910a428e11a941147b5b7382024697"
+  },
+  "textures/Argonia/Tsonac/cloth_n.dds": {
+   "bytes": 1398256,
+   "sha256": "7690402c56d94546ae792236e97f643896db9f12cf09fe4d1dabdcf48fabfe53"
+  },
+  "textures/Argonia/Tsonac/flags.dds": {
+   "bytes": 2796344,
+   "sha256": "9b2a21616e42b0d982cf96c64c01df312f855019e293258d0b96b7fcaa0e18de"
+  },
+  "textures/Argonia/Tsonac/flags_n.dds": {
+   "bytes": 5592560,
+   "sha256": "b0448a95ff8b814103c8dc387e51bf28935b5631b38c24782cb7e707fbdb9e58"
+  },
+  "textures/Argonia/Tsonac/glow.dds": {
+   "bytes": 43832,
+   "sha256": "06d1926fe6489208c69aeb2adfd429d78bd18e886d2d8fd4cbdee2f9d37ec2a8"
+  },
+  "textures/Argonia/Tsonac/glow_g.dds": {
+   "bytes": 43832,
+   "sha256": "ae78f60de20e2fb1ec02b23209985c28102016e2847f71224c71060bbf292253"
+  },
+  "textures/Argonia/Tsonac/glow_n.dds": {
+   "bytes": 87536,
+   "sha256": "f02b4055d4c139a41e1e89fb18caaf6a684d159c0ff3be2480f43b0f997c2817"
+  },
+  "textures/Argonia/Tsonac/hide.dds": {
+   "bytes": 1398256,
+   "sha256": "e1c4a2e580ac05f1b1f15f70f99a7dbe08a0b62ece94e1fa685a28e7f084c391"
+  },
+  "textures/Argonia/Tsonac/hide_n.dds": {
+   "bytes": 1398256,
+   "sha256": "53f46fdf09f65f665718ae7f368d618adb8643a56c1d7b1421820466b105bf38"
+  },
+  "textures/Argonia/Tsonac/lantern.dds": {
+   "bytes": 11064,
+   "sha256": "238b5ba48e58a43b80a963aa80764f9c9a65e50902ce53749569220066f40df0"
+  },
+  "textures/Argonia/Tsonac/lantern_g.dds": {
+   "bytes": 11064,
+   "sha256": "8d0473e2d2b5502c78f33a4880e0fc83f6471220845c15d47715825f70b8d7e5"
+  },
+  "textures/Argonia/Tsonac/lantern_n.dds": {
+   "bytes": 22000,
+   "sha256": "e274aa77fa088e7ec5a5ef98a8d9aac81367e84c9a5fb91735f5897d8e6f0501"
+  },
+  "textures/Argonia/Tsonac/metal.dds": {
+   "bytes": 174904,
+   "sha256": "2e67a7778bc32599792516b0a4545f053c8c83ce376a880bd3ab95e5dee72e8c"
+  },
+  "textures/Argonia/Tsonac/metal_n.dds": {
+   "bytes": 349680,
+   "sha256": "96a54442772d49d53c1f9e8057944feb56fca2f3d3797df8a30fc38874bcf966"
+  },
+  "textures/Argonia/Tsonac/months.dds": {
+   "bytes": 2796344,
+   "sha256": "d1bf05c99090fc2005a10f20fca291b2fbc4288625098f281bc08361ae6ab162"
+  },
+  "textures/Argonia/Tsonac/months_n.dds": {
+   "bytes": 5592560,
+   "sha256": "f79c636131e8205c6d74438384ded20d6120cbdbc0b9d2e72a84656ee8d4e754"
+  },
+  "textures/Argonia/Tsonac/rock.dds": {
+   "bytes": 2796344,
+   "sha256": "b72df269b8d88d7fef46d98b8ef3d3359f4ff9a7c93d290d1abb706cd6385ef1"
+  },
+  "textures/Argonia/Tsonac/rock_n.dds": {
+   "bytes": 5592560,
+   "sha256": "da560436d7414a47f26d74bf0eb9f877c80aa47ae378e368783cf98e8ff57d3a"
+  },
+  "textures/Argonia/Tsonac/roof.dds": {
+   "bytes": 699192,
+   "sha256": "324d6a0592669b0483cf62fbff1551b6ea30cb1dabf1992b0689bd8f9ad03e86"
+  },
+  "textures/Argonia/Tsonac/roof_n.dds": {
+   "bytes": 1398256,
+   "sha256": "e379f39b5d4a4caadf77b917a057a9f539ea37c4500677302cc06ed22cc0cddb"
+  },
+  "textures/Argonia/Tsonac/small.dds": {
+   "bytes": 2796344,
+   "sha256": "2ec257b9a59ca7d8679b130fd74ec97285462b9c480526e24f63f825d72a8b8d"
+  },
+  "textures/Argonia/Tsonac/small_g.dds": {
+   "bytes": 699192,
+   "sha256": "7a2cdf562f36051b93c61244667f682e182874b0386d0ac912eac433f452e07c"
+  },
+  "textures/Argonia/Tsonac/small_n.dds": {
+   "bytes": 5592560,
+   "sha256": "a9b2ed636c2081c8b27133be1874d206aa5594d295b36b1a83a380d95d64fe1f"
+  },
+  "textures/Argonia/Tsonac/soil.dds": {
+   "bytes": 699192,
+   "sha256": "73b84fab717c0c93205aa6354843870b66711831cdafdf6b8e3ccba313f25d86"
+  },
+  "textures/Argonia/Tsonac/soil_n.dds": {
+   "bytes": 1398256,
+   "sha256": "532cce3de239f08215c0b2dacc2ee673db01d975cde8e3bce597766b7c463558"
+  },
+  "textures/Argonia/Tsonac/trim.dds": {
+   "bytes": 2796344,
+   "sha256": "2d21b44e019b5e78ed09cd8ffd79b498ab6a16c85f4238904d9e8f04626ce5dd"
+  },
+  "textures/Argonia/Tsonac/trim_n.dds": {
+   "bytes": 5592560,
+   "sha256": "f8a8c57dd2e92e0889de9372739e698efe34fc3157e1e7d7ba620427fbe11cfd"
+  },
+  "textures/Argonia/Tsonac/vine.dds": {
+   "bytes": 1398256,
+   "sha256": "a439c70a3daaf40e5ce4eaee8e2f789e36597270df6670447e7c1393d5af6fdc"
+  },
+  "textures/Argonia/Tsonac/vine_n.dds": {
+   "bytes": 1398256,
+   "sha256": "9478175085bfe30ecf294e7d444c001d61a83c0743321d9294fb3c49e18341a2"
+  },
+  "textures/Argonia/Tsonac/wall.dds": {
+   "bytes": 2796344,
+   "sha256": "ad94889d2b9b8b31dfdc7deaa25ac01e279601a811dec841ab4081102a184e82"
+  },
+  "textures/Argonia/Tsonac/wall_n.dds": {
+   "bytes": 5592560,
+   "sha256": "ce8ad218f2bc43bd572b85bbe2ed7475352de5ca5591aa716e89453c146cb564"
+  },
+  "textures/Argonia/Tsonac/wallwet.dds": {
+   "bytes": 2796344,
+   "sha256": "5fbc28937d1320709e892cd706971fad5a51f8d4122fe2d5f27d9564d30e516b"
+  },
+  "textures/Argonia/Tsonac/wallwet_n.dds": {
+   "bytes": 5592560,
+   "sha256": "c1282766299405a741f6e4810f92efd6fa671bd27055d7c2b22588239f9ed350"
+  },
+  "textures/Argonia/Tsonac/wood.dds": {
+   "bytes": 699192,
+   "sha256": "2122c5bf58a8aadff5d996cb507e34eb4d27caf6476d85200f7c22762acc5efc"
+  },
+  "textures/Argonia/Tsonac/wood_n.dds": {
+   "bytes": 1398256,
+   "sha256": "45e49e7789587d870da26fdc8dc3ec28bee0589ce709772e792ab724448d824a"
+  }
+ }
+}
