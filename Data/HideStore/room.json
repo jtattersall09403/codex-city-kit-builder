@@ -680,10 +680,10 @@
    "id": "basin-1",
    "role": "basin",
    "position": [
-    3.196,
-    -0.018,
+    -0.01,
+    5.48,
     0.0,
-    0.0
+    3.14159
    ],
    "extent": [
     1.0,
@@ -731,10 +731,10 @@
    "id": "light-5",
    "role": "light",
    "position": [
-    -2.9,
-    5.58,
+    2.876,
+    -0.118,
     1.87,
-    3.14159
+    0.0
    ],
    "extent": [
     0.2,
@@ -968,14 +968,14 @@
    "use": "own-wall-1",
    "room": "HideStore.0.0b",
    "position": [
-    3.726,
+    3.676,
     1.26,
     0.0,
     -1.57079
    ],
    "extent": [
     3.0,
-    0.1,
+    0.2,
     2.0
    ],
    "piece": "ARGThoInOwn_battens_any_300_w2"
@@ -984,14 +984,14 @@
    "use": "own-wall-2",
    "room": "HideStore.0.1b",
    "position": [
-    3.726,
+    3.676,
     -2.146,
     3.0,
     -1.57079
    ],
    "extent": [
     2.2,
-    0.1,
+    0.2,
     2.0
    ],
    "piece": "ARGThoInOwn_battens_any_220_w2"

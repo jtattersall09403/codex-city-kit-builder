@@ -13,6 +13,8 @@
   {"id": "goods-d", "role": "goods", "put": {"on": "table-a"}, "goods": "papers", "owner": "the keeper of the books", "amount": "some", "why": "two readers, or one with a large book. Here: a reader's candle, a volume in Jel and a contract"},
   {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.3}, "why": "kept here because it is dry", "pose": [0.667, -2.48, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"piece": "hanging lantern", "role": "light", "put": {"over": "zone:0.0", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [-0.145, 0.11, 1.905, 0.0], "form": "King of the Murkmire.esp:0CC2AD"},
+  {"id": "rubbing", "piece": "thorn rubbings", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.15, "height": 1.6}, "why": "rubbings of the old Dres field stones, all that is left of the survey", "pose": [3.097, 1.1, 0.96, 4.5472], "form": "thorn:FurnitureThornRubbings"},
+  {"id": "star", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.85, "height": 1.6}, "why": "over the shelf of primers", "pose": [-2.274, -2.767, 1.173, 3.1416], "form": "thorn:FurnitureReedStar"},
   {"id": "part-aa", "piece": "dres bookcase d", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.632}, "why": "read, lent out and written in", "pose": [0.771, 0.864, 0.0, 0.5717], "form": "thorn:FurnitureDresBookcaseD"}
  ],
  "left_free": []}

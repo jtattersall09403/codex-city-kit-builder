@@ -28,7 +28,7 @@
   {"id": "jar-h", "piece": "wide jar", "role": "store", "put": {"at": "jar-g", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [7.149, 0.958, 6.6, 4.7124], "form": "ware:StoreJar"},
   {"id": "jar-i", "piece": "tall jar", "role": "store", "put": {"at": "jar-g", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [7.149, -0.192, 6.6, 4.7124], "form": "ware:OilJar"},
   {"id": "goods-e", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Olm-Kazu", "amount": "some", "why": "bread and flour", "serves": ["homes"]},
-  {"id": "goods-f", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Olm-Kazu", "amount": "some", "why": "sieves and a scoop. Here: a jar of nails, an axe head and a mug by the work", "serves": ["homes"]},
+  {"id": "goods-f", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Olm-Kazu", "amount": "some", "why": "bowls and a scoop. Here: a jar of nails, an axe head and a mug by the work", "serves": ["homes"]},
   {"id": "stock-a", "piece": "store barrel", "role": "container", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "meal from the old mill", "owner": "Olm-Kazu", "contents": "stock", "lock": 0, "serves": ["homes"], "pose": [4.975, 7.43, 0.05, 0.0], "form": "ware:OakBarrelStore"},
   {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"at": "bench-a", "side": "left", "gap": 0.06, "faces": "same"}, "why": "bran", "serves": ["homes"], "pose": [2.872, 7.43, 0.05, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "dry-a", "piece": "hanging basket", "role": "dressing", "put": {"over": "bench-a", "where": [0.15, 0.5]}, "why": "kept from the rats", "pose": [3.36, 7.43, 2.324, 0.0], "form": "ware:HungBasket"},
@@ -38,7 +38,6 @@
   {"id": "board-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-1.0-1", "along": 0.093}, "why": "dough is shaped here", "user": "Olm-Kazu", "form": "thorn:FurnitureReedSmallTable", "pose": [0.005, 5.135, 0.05, 2.0915]},
   {"id": "goods-h", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "Olm-Kazu", "amount": "some", "why": "what is being cut up. Here: an egg in a cup, a ladle across the pot and a bottle with an inch in it", "serves": ["homes"]},
   {"id": "own-b", "piece": "hanging basket", "role": "dressing", "put": {"over": "counter-1", "where": [0.5, 0.5]}, "why": "bread, out of reach of mice", "pose": [5.649, 2.448, 2.146, 0.0], "form": "ware:HungBasket"},
-  {"id": "sign-d", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.0-5", "along": 0.5, "height": 1.7}, "why": "the best one, used at feasts", "pose": [5.543, 0.69, 1.323, 3.9206], "form": "thorn:FurnitureReedStar"},
   {"id": "jar-j", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.05}, "why": "oil and pickled greens", "pose": [6.754, 2.132, 0.05, 3.9206], "form": "ware:OilJar"},
   {"id": "jar-k", "piece": "wide jar", "role": "store", "put": {"at": "jar-j", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [6.35, 1.733, 0.05, 3.9206], "form": "ware:StoreJar"},
   {"id": "store-g", "piece": "sack", "role": "store", "put": {"against": "stores-3-wall", "along": 0}, "why": "flour", "pose": [-1.925, 5.454, 0.24, 2.6992], "form": "Skyrim.esm:10E886"},
@@ -77,7 +76,8 @@
   {"id": "part-ar", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.2-1", "along": 0.644}, "why": "the noon meal is eaten here", "user": "Olm-Kazu", "pose": [5.735, -0.311, 6.6, 0.779], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-as", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.886}, "why": "hands first, then the goods", "pose": [7.22, -6.596, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-at", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.2-2", "along": 0.085}, "why": "not yet entered in the book", "pose": [6.808, -6.699, 6.6, 2.0989], "form": "thorn:FurnitureThornSackPile"},
-  {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-shelf-2-wall", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [7.455, -0.879, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-shelf-2-wall", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [7.447, -0.879, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "sign-d", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.0-5", "along": 0.25, "height": 1.7}, "why": "the best one, used at feasts", "pose": [6.222, 1.209, 1.323, 3.9206], "form": "thorn:FurnitureReedStar"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

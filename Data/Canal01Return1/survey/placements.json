@@ -290,47 +290,8 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   -153.571,
-   488.711,
-   243.6
-  ],
-  "yaw": 2.96174,
-  "scale": 1.0,
-  "section": "Canal01Return1"
- },
- {
-  "mesh": "ARGThoInCorbelLow_dres",
-  "type": "STAT",
-  "slot": null,
-  "position": [
-   -98.303,
-   184.737,
-   243.6
-  ],
-  "yaw": -0.17985,
-  "scale": 1.0,
-  "section": "Canal01Return1"
- },
- {
-  "mesh": "ARGThoInCorbelLow_dres",
-  "type": "STAT",
-  "slot": null,
-  "position": [
-   -311.288,
-   460.035,
-   243.6
-  ],
-  "yaw": 2.96174,
-  "scale": 1.0,
-  "section": "Canal01Return1"
- },
- {
-  "mesh": "ARGThoInCorbel_dres",
-  "type": "STAT",
-  "slot": null,
-  "position": [
-   -256.02,
-   156.061,
+   -413.737,
+   127.385,
    243.6
   ],
   "yaw": -0.17985,
@@ -355,11 +316,50 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   -413.737,
-   127.385,
+   -256.02,
+   156.061,
    243.6
   ],
   "yaw": -0.17985,
+  "scale": 1.0,
+  "section": "Canal01Return1"
+ },
+ {
+  "mesh": "ARGThoInCorbelLow_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -311.288,
+   460.035,
+   243.6
+  ],
+  "yaw": 2.96174,
+  "scale": 1.0,
+  "section": "Canal01Return1"
+ },
+ {
+  "mesh": "ARGThoInCorbelLow_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -98.303,
+   184.737,
+   243.6
+  ],
+  "yaw": -0.17985,
+  "scale": 1.0,
+  "section": "Canal01Return1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -153.571,
+   488.711,
+   243.6
+  ],
+  "yaw": 2.96174,
   "scale": 1.0,
   "section": "Canal01Return1"
  },
@@ -407,11 +407,24 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   -501.617,
-   -47.694,
+   -501.669,
+   -47.505,
    243.6
   ],
-  "yaw": 1.15804,
+  "yaw": 1.17373,
+  "scale": 1.0,
+  "section": "Canal01Return1"
+ },
+ {
+  "mesh": "ARGThoInCorbelLow_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   43.624,
+   181.16,
+   243.6
+  ],
+  "yaw": -1.96787,
   "scale": 1.0,
   "section": "Canal01Return1"
  },
@@ -420,11 +433,11 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   42.517,
-   190.587,
+   -463.791,
+   -183.867,
    243.6
   ],
-  "yaw": -1.98355,
+  "yaw": 1.17373,
   "scale": 1.0,
   "section": "Canal01Return1"
  },
@@ -433,24 +446,11 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   -463.686,
-   -184.247,
+   60.661,
+   36.058,
    243.6
   ],
-  "yaw": 1.15804,
-  "scale": 1.0,
-  "section": "Canal01Return1"
- },
- {
-  "mesh": "ARGThoInCorbel_dres",
-  "type": "STAT",
-  "slot": null,
-  "position": [
-   59.621,
-   44.914,
-   243.6
-  ],
-  "yaw": -1.98355,
+  "yaw": -1.96787,
   "scale": 1.0,
   "section": "Canal01Return1"
  },

@@ -4,8 +4,6 @@
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "Cuts-Her-Own-Row", "serves": ["homes"], "must": true, "pose": [1.636, -1.397, 0.0, 3.1416], "form": "thorn:FurnitureDresDesk"},
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-1.7, -0.117, 0.0, 1.3734], "form": "ware:SplitLogs"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Cuts-Her-Own-Row", "amount": "some", "why": "Cuts-Her-Own-Row. Here: a deed closed with wax of two colours, a candle stub and a rolled chart", "serves": ["homes"]},
-  {"id": "shelf-a", "piece": "dres lattice shelf", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.5}, "why": "claims", "serves": ["homes"], "pose": [1.53, 0.661, 0.0, 6.0245], "form": "thorn:FurnitureDresLatticeShelf"},
-  {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "papers", "owner": "Cuts-Her-Own-Row", "amount": "some", "why": "claims. Here: a judgement not yet read out, a field map drawn by one side and a letter half written", "serves": ["homes"]},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.9}, "why": "the Threeth side", "pose": [-1.534, 1.082, 0.0, 1.3734], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.1}, "why": "the Vaxeel side", "pose": [1.706, -1.48, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"}
  ],

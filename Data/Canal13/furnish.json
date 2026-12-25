@@ -9,11 +9,11 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Nakuma", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "own-a", "piece": "wind chimes", "role": "dressing", "put": {"over": "counter-1", "where": [0.5, 0.5]}, "why": "strung from beads that split", "pose": [0.109, -0.217, 1.229, 0.0], "form": "King of the Murkmire.esp:198D13"},
   {"id": "own-b", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.75}, "why": "shell and rush", "pose": [-0.055, -2.23, 1.323, 3.1416], "form": "thorn:FurnitureReedStar"},
-  {"id": "sign-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.7, "height": 1.7}, "why": "the best one, used at feasts", "pose": [3.635, -0.841, 1.315, 4.9574], "form": "King of the Murkmire.esp:0157E5"},
   {"role": "goods", "goods": "household", "owner": "Nakuma", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-2.838, -2.268, 1.35, 3.1416]},
   {"id": "part-aa", "piece": "reed cupboard", "role": "store", "put": {"against": "bead-stringer-station-1-wall", "along": 0.143}, "why": "food that has to breathe, behind doors the rats cannot open", "pose": [-2.581, -0.559, 0.0, 0.4516], "form": "thorn:FurnitureReedCupboard"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "kitchen", "owner": "Nakuma", "amount": "some", "why": "food that has to breathe, behind doors the rats cannot open. Here: a dish of shell discs, a brass plate polished on one side and herbs in a mug"},
   {"id": "part-ab", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.001}, "why": "the day's receipts", "pose": [-3.68, -1.048, 0.0, 0.4515], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ac", "piece": "thorn washstand", "role": "store", "put": {"against": "dresser-1-wall", "along": 1.0}, "why": "hands first, then the goods", "pose": [-1.425, -2.12, 0.0, 3.1416], "form": "thorn:FurnitureThornWashstand"}
+  {"id": "part-ac", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.409}, "why": "hands first, then the goods", "pose": [0.624, -2.12, 0.0, 3.1416], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "sign-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.75, "height": 1.7}, "why": "the best one, used at feasts", "pose": [3.783, -1.027, 1.315, 4.9574], "form": "King of the Murkmire.esp:0157E5"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

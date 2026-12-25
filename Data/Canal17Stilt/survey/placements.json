@@ -69,11 +69,11 @@
   "type": "STAT",
   "slot": null,
   "position": [
-   -150.5,
-   -128.1,
+   150.5,
+   135.1,
    0.0
   ],
-  "yaw": 1.5708,
+  "yaw": -1.5708,
   "scale": 1.0,
   "section": "Canal17Stilt"
  },
@@ -83,7 +83,7 @@
   "slot": null,
   "position": [
    84.0,
-   100.1,
+   -93.1,
    0.0
   ],
   "yaw": -1.5708,

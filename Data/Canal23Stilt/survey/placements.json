@@ -52,19 +52,6 @@
   "section": "Canal23Stilt"
  },
  {
-  "mesh": "ARGThoInOwn_ledge_reed_140_w2",
-  "type": "STAT",
-  "slot": null,
-  "position": [
-   -150.5,
-   144.2,
-   0.0
-  ],
-  "yaw": 1.5708,
-  "scale": 1.0,
-  "section": "Canal23Stilt"
- },
- {
   "mesh": "ARGThoInFirepit_reed_w2",
   "type": "STAT",
   "slot": null,
@@ -74,6 +61,19 @@
    0.0
   ],
   "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInOwn_ledge_reed_140_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   95.9,
+   198.8,
+   0.0
+  ],
+  "yaw": 3.14159,
   "scale": 1.0,
   "section": "Canal23Stilt"
  },

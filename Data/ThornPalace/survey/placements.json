@@ -1,6 +1,6 @@
 [
  {
-  "mesh": "ARGThoInThornPalace_0_0_Stair0",
+  "mesh": "ARGThoInThornPalace_0_0_Stair0_w3",
   "type": "STAT",
   "slot": null,
   "position": [
@@ -53,6 +53,19 @@
  },
  {
   "mesh": "ARGThoInThornPalace_0_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ThornPalace"
+ },
+ {
+  "mesh": "ARGThoInThornPalace_0_0_Over_B_w3",
   "type": "STAT",
   "slot": null,
   "position": [
