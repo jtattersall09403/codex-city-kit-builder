@@ -142,12 +142,14 @@ def pan(M, R, g, i, x):
             M.tris(WALL, t, [(v[0]/4.+i*.3, v[1]/4.) for v in t], [(.60, .56, .52)]*3)
         M.solid((c, y, h/2), (.40, d+.1, h))
         lump(M, R, (c+R.uniform(-.05, .05), y-d/2-.12, .0), R.uniform(.16, .3), .07)
-    M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
+    U, V = np.meshgrid(np.linspace(x-w/2+.3, x+w/2-.3, 7), np.linspace(y-d/2-.1, y+d/2+.1, 11), indexing="ij")      # the bed of the trench: fieldstone laid flat and burnt black, worn hollow under the fire
+    B = np.stack([U, V, .014+.012*np.sin(U*11+i)*np.sin(V*9+i*2)], -1)
+    M.grid(WALL, B, B[..., :2]/2.6+i*.3, (.17+.07*np.sin(U*7+V*5+i))[..., None]*np.array((1., .93, .87)), True, flip=np.cross(B[1, 0]-B[0, 0], B[0, 1]-B[0, 0])[2] > 0)
     gr = rand(f"hearth{i}")                                # what is new here draws its own numbers, so that the rest lies as it lay
-    G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .010+h) for a in np.linspace(0, math.tau, 13)] for q, h in ((1., 0.), (.74, .022), (.40, .034), (.01, .036))])
+    G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .006+h+(.012*math.sin(a*5+q*9+i) if q > .1 else 0)) for a in np.linspace(0, math.tau, 13)] for q, h in ((.80, 0.), (.60, .026), (.34, .040), (.01, .044))])
     M.grid(FLOOR, G, G[..., :2]/4., np.array([.07, .13, .20, .17])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
     ge, rk = np.random.default_rng(700+i), rand(f"coal{i}")                      # charcoal and half-burnt ends in it, and flat stones where the stoker kneels
-    for k in range(16):
+    for k in range(26):
         a, q = ge.uniform(0, math.tau), ge.uniform(.15, 1.)**.6
         s_ = ge.uniform(.018, .048)
         stone(M, (x+.50*q*math.cos(a), y-.30+.70*q*math.sin(a), .03), (s_*1.5, s_, s_*.8), rk, ge.uniform(.16, .34))
