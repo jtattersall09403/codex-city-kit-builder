@@ -1,0 +1,781 @@
+{
+  "study": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice21/study/study.jpg",
+    "sha256": "87c8a138bc2c1f0dd4bbc18c9a72c7289a3c9307bfda4fc726100389947e0766",
+    "file": "sources/87c8a138bc2c1f0dd4bbc18c9a72c7289a3c9307bfda4fc726100389947e0766.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/pairs/grey.json",
+    "file": "matches.json",
+    "sha256": "e5d1dd32ba3e9f7644e0a104a2e5d46abd74c994869c0edd42f3dabc2030c368"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Far left rice canopy against sky",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0,
+        0.2,
+        0.255,
+        0.25
+      ],
+      "note": "Far rice now carries multiple continuous bowed golden heads; more sky holes than reference, with repeated symmetric plant profiles.",
+      "defects": [
+        "Reference mature foliage has more natural leaf splay; card shadows and gold highlights are coarse."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "8f4da69e079b6df220196a140fa1df59ef342f99036a2d35552fe9b9dfe835f1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        0,
+        180,
+        306,
+        405
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          306,
+          225
+        ],
+        "sha256": "9509bab3a486fd626e1bca33e3f677f63976ca0694ed059ae44d1c3dd46b1156"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "bfc23daa6365bd247a965a8e85108844252fa05dec0013491ea20037c867ade2"
+      }
+    },
+    "B1": {
+      "feature": "Gap at channel mouth and inner crop shoulder",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.25,
+        0.2,
+        0.28,
+        0.26
+      ],
+      "note": "Fringe retains clear channel, nearly closed crown rows appear where old stock showed isolated bare stalks.",
+      "defects": [
+        "Actual grain hues brighter than study and card clumps still repetitive."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b02669bbe7d6a4d3a5e40e42d648a9bc56eb1170abab4433c860cb8332fb109c"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        300,
+        180,
+        636,
+        414
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          336,
+          234
+        ],
+        "sha256": "64d7ad394d3c91f6b0029dc38c1fb7c6c1b5dc7c9880a5db0b3c266461b2f7d6"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f86588cca93d71c9c167ff158b8e20321717d8e67f0044922c9b793cbe5ddf8d"
+      }
+    },
+    "C1": {
+      "feature": "Far rice crowns across centre-right",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.5,
+        0.2,
+        0.255,
+        0.23
+      ],
+      "note": "Overlapping heads form a continuous band of arched foliage; exact far distribution follows the registered patches.",
+      "defects": [
+        "Dark diagnostic background changes overall visibility; grain silhouettes heavily repeated."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cca47a14489fb58d42b1fc021104b89655180973c8027b8aea2873a32af9bc98"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        600,
+        180,
+        906,
+        387
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          306,
+          207
+        ],
+        "sha256": "5b8a0922d6a913b4e55412a12c70c9007331b0bd9e9a60c4a3b5620c6a28a8f4"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "2a961fe1eb8e94cf2058928af2527879297a1615215627f9f906fe32fc03f980"
+      }
+    },
+    "D1": {
+      "feature": "Rice canopy behind actual rail",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.75,
+        0.2,
+        0.25,
+        0.25
+      ],
+      "note": "Original rail retained and visible. Full crop crown now extends horizontally behind it.",
+      "defects": [
+        "Target canopy more irregular, with gentler green edges."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "efd8b0cb65cb0be0a897c9edabf31a7ac91424cb61e4f4975afd20812e841241"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        900,
+        180,
+        1200,
+        405
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          300,
+          225
+        ],
+        "sha256": "62f53fe97a5b93c2973d60860b30a3dcd421ab9505433f3458db4bf3be3f844b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "62634fbb982e5c9dfb30a90da87b5b8e91a43ea63cb0a07f4ec2c151344a7eb0"
+      }
+    },
+    "A2": {
+      "feature": "Crop roots at bare bank shoulder",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0,
+        0.32,
+        0.26,
+        0.42
+      ],
+      "note": "Fuller foreground plant mass and base contacts. Bank is unchanged context.",
+      "defects": [
+        "Target earth is damp brown; actual unchanged earth muted ochre, and grain heads chunky."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0eaea8b3320d0fcae61e00bbc9bb9ad804865fabe38c27f7b58362041e3fc771"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        0,
+        288,
+        312,
+        666
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          312,
+          378
+        ],
+        "sha256": "ca0e6be8121f8d1e92062df3ba5ba312ecc2dd3edd5fe8634288fb142b53a99c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "7de30b2ff8a6eb0bea1cf720e96448f87562abc53cccac2838252789049d0b14"
+      }
+    },
+    "B2": {
+      "feature": "Bridge and crop fringe",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.275,
+        0.34,
+        0.275,
+        0.38
+      ],
+      "note": "Crop kept off bridge and channel. Actual near and far grain profiles remain clear.",
+      "defects": [
+        "New canopy significantly denser. Reference smaller individual seed shapes and more visible leaf bends."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "251d367c26b1c41fb30d018f6c7660571cfb572244445a459d1465c5e082ebac"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        330,
+        306,
+        660,
+        648
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          330,
+          342
+        ],
+        "sha256": "c0901eba9cb7928934caefd3da04fd1b988f6a08c0b14025971725060d012639"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "5ca8dad7dd9757ec916c5c57560f8baf88dfd55ea72fbafc9d1156fdee3c6bae"
+      }
+    },
+    "C2": {
+      "feature": "Crossing aperture and bowed seed heads",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.5,
+        0.36,
+        0.28,
+        0.38
+      ],
+      "note": "Aperture remains open, depth ordering clear; foreground card planes carry long bowed crop profiles.",
+      "defects": [
+        "Repeated tightly arrayed seed clusters create coarse golden pattern."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "7b5de16ac67db7d71c9c65039a9a761d13ac9b7d49d093c4cf5cceb555afa559"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        600,
+        324,
+        936,
+        666
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          336,
+          342
+        ],
+        "sha256": "18d78d56b593d8befa78667c9bfe4501614bddcd44da7a744dce5e2cc982bda0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "e5b2342c1aaebcc5dd042809318d3b3a0366d5c49316c667cfc70b39bed41a71"
+      }
+    },
+    "D2": {
+      "feature": "Channel side and rooted foliage",
+      "image": "eye-grey.jpg",
+      "rect": [
+        0.75,
+        0.36,
+        0.25,
+        0.46
+      ],
+      "note": "Crop roots and real ditch clearance preserved, nearest seed head now full.",
+      "defects": [
+        "Study shows less symmetric spray, more varied green-gold and clear wet bank."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "28588db60ee859de37d6eec1ad3e901868524a69c0e74a80e907a225c8fa9ca1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/eye-grey.jpg",
+        "sha256": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f",
+        "file": "sources/775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        900,
+        324,
+        1200,
+        738
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          300,
+          414
+        ],
+        "sha256": "722db8a990ea5e08bde84ef762161cc14dac1a3ad37260103c51fc268172bc40"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "2993c30cce90aefb01fd15ca290ff57822304cf3297f351399bd6768410238d8"
+      }
+    },
+    "A3": {
+      "feature": "Hanging grains and arched blades at foreground left",
+      "image": "close-grey.jpg",
+      "rect": [
+        0.01,
+        0.02,
+        0.48,
+        0.5
+      ],
+      "note": "Alpha cutout preserves repeated smooth bow, full branch silhouettes. Overlapping near card panels remain visible at close scale.",
+      "defects": [
+        "Grains markedly fuller, now too thick and tightly repeated. Fine veins less natural than study."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "bd803efaa3874afa61496ce1cf901da7137e36a3722ab45650c2673b2bd6fb5d"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/close-grey.jpg",
+        "sha256": "322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6",
+        "file": "sources/322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        12,
+        18,
+        588,
+        468
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          576,
+          450
+        ],
+        "sha256": "4c53f7db2dcb0560e11dc9129d4ebd65f00e18589dbb50823c5beb8067212dc2"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "4dd160916b215d1a75cbd793fc66f3f5a6c26c7ba8fdefad216cf7109f8e5de4"
+      }
+    },
+    "B3": {
+      "feature": "Dense stem bundles and downward bowed panicles",
+      "image": "close-grey.jpg",
+      "rect": [
+        0.15,
+        0.28,
+        0.47,
+        0.63
+      ],
+      "note": "Rooted planes support many hanging heads with clear arch silhouettes but flat profile edges.",
+      "defects": [
+        "Lush and mature; repeated scroll-like grain clusters and planar faces visible, scale of kernels too large."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c63c7bfc49c43b085d99d3f1974e6695668626335d91f86aeae42361ff6169b8"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/close-grey.jpg",
+        "sha256": "322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6",
+        "file": "sources/322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        180,
+        252,
+        744,
+        819
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          564,
+          567
+        ],
+        "sha256": "42743939729021eec69b7d33e00f44aac96aa0280e7e3c3233f8800f9b7da12d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "0586adf3bf797fd207ec6fa23a60778eb9b5abbb6a2763b8e9989be81008b054"
+      }
+    },
+    "C3": {
+      "feature": "Root bearing in wet soil and curved hanging crop",
+      "image": "close-grey.jpg",
+      "rect": [
+        0.38,
+        0.35,
+        0.43,
+        0.65
+      ],
+      "note": "Multiple true roots and culm heels touch ground. Root-adjacent alpha edges flatter than reference.",
+      "defects": [
+        "Damp roots have dark ochre stems but no authored soil/root litter."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f931f737df1e965e84db0ef9d6a670caee28f85b854d3a648cca5b7a339ee404"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/close-grey.jpg",
+        "sha256": "322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6",
+        "file": "sources/322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        456,
+        315,
+        972,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          516,
+          585
+        ],
+        "sha256": "a38dd44ea7f0c22994fe0bdf24594400d6b320a4b782e85cae7fe2324c8f0c06"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "239e5b10fc4264dc0369f4a0b0149615628859420c62de9778e0280d5f68e8e3"
+      }
+    },
+    "D3": {
+      "feature": "Splayed narrow leaves and overhanging seed branches",
+      "image": "close-grey.jpg",
+      "rect": [
+        0.6,
+        0.33,
+        0.4,
+        0.67
+      ],
+      "note": "Bowed silhouettes and overlapped heads, rear cutout seam and planar blades visible.",
+      "defects": [
+        "Reference finer smooth taper and more irregular slender grains."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "695f3b3933902489709506f2a228127bfc8a4bad2ae6603138419126c6b29c4e"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/rice22/results/first/close-grey.jpg",
+        "sha256": "322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6",
+        "file": "sources/322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        720,
+        297,
+        1200,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          480,
+          603
+        ],
+        "sha256": "5237e95b60bae7a43447753180f8a783352dd93a9209914080184d0179407359"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "78cd6815711014789fde1ab14111b462b7181a0e5a01a53729e9fe11907309e0"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

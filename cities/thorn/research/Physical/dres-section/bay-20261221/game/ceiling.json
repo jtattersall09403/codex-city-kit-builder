@@ -1,0 +1,80 @@
+{
+  "source": {
+    "city.json": "d9f892917040a9301156dd9bae4c95f02b9c439ed14afbfc84b3a8cc06ba5549",
+    "city0.bin": "8408595bc2d0b3563f278acd0f937f88d6b99ed0506045399f2959d00d3ada72",
+    "city1.bin": "9fb5db3938777753ff63accf7ccb59f36a53c5cabfbc1a0b63b3ba89f9070030"
+  },
+  "probe_count": 36531,
+  "bounds_m": [
+    [
+      -4.45,
+      4.45
+    ],
+    [
+      -2.65,
+      2.65
+    ]
+  ],
+  "statistics": [
+    "min",
+    "median",
+    "p95",
+    "max"
+  ],
+  "collision_m": [
+    2.736,
+    3.195,
+    3.266,
+    3.27
+  ],
+  "0": {
+    "ceiling_m": [
+      2.521,
+      3.196,
+      3.268,
+      3.271
+    ],
+    "collision_minus_visual_mm": [
+      -15.469,
+      -2.796,
+      0.347,
+      214.642
+    ],
+    "abs_error_mm": [
+      0.0,
+      2.796,
+      6.926,
+      214.642
+    ],
+    "over_30mm": 1,
+    "outside_x_mm": 0.0
+  },
+  "1": {
+    "ceiling_m": [
+      2.521,
+      3.194,
+      3.266,
+      3.271
+    ],
+    "collision_minus_visual_mm": [
+      -9.954,
+      -0.072,
+      1.476,
+      214.642
+    ],
+    "abs_error_mm": [
+      0.0,
+      0.597,
+      7.042,
+      214.642
+    ],
+    "over_30mm": 1,
+    "outside_x_mm": 0.0
+  },
+  "near_mid_abs_mm": [
+    0.0,
+    2.404,
+    5.447,
+    7.575
+  ]
+}

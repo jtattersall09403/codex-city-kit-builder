@@ -1,0 +1,50 @@
+{
+ "triangles": 1207213,
+ "placed": 1,
+ "culled": 0,
+ "atlas": "ea0b11aabb889d5442de93e80996b7c1864fbdfcd85c4a54110674e26147cb29",
+ "mesh": "c07196d95fe986522f90b418fac86ec08e0e60007944d22adcd9b1ef4c33bcfc",
+ "view": [
+  [
+   -47.4,
+   -81.4,
+   1.66
+  ],
+  [
+   -50.2,
+   -90.3,
+   3.1
+  ],
+  17
+ ],
+ "width": 800,
+ "height": 600,
+ "level": 1,
+ "grey": true,
+ "covered": 357408,
+ "reverse": 624,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 2,
+ "frustumPaddingMetres": 1000.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "diagnosticSeaLevel": -1.5,
+ "sourceAtlas": "23ef5430315af37c3b7a2fd3ba04398b01c6aab7abb55ac5d9fee96a60d2c2bd",
+ "sourceMesh": "b100caf2c8bd690d26b34c1dd9b82ffb3e5f58e27d66afaff1460950dbfb3aa5",
+ "placements": 2041,
+ "survey": "1abf4db7dcc04ff5ae65ea812e797cc81638162399b5eaf425df9d55acd0a405",
+ "method": "World-space mid cut grouped by material. All placements included. No geometry reduction.",
+ "groupingScript": "90fabae23aaa0b2a34a64b04c311217c1e587b61ee5e88319df132a139555f8e",
+ "image": "32ed802746bc4be53635f0027c16a861ede8724ec61121c62dbd25f182a09b23",
+ "surveyKey": "Merchants",
+ "subject": "Compact legacy city and low-ground fort before the district redesign",
+ "cameraOrigin": "sweep.py custom survey in legacy metres",
+ "cut": "forced mid",
+ "gameCapture": false
+}

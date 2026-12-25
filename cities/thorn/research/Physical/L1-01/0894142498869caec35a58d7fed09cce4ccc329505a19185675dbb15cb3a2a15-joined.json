@@ -1,0 +1,33 @@
+{
+  "previousFailure": "Mid visual ray 127.55604mm drop at y=-1mm, near and both collision streams passed. Independent relief warp shifted the two mating edges.",
+  "after": {
+    "0": {
+      "visual": {
+        "rays": 2511,
+        "min_m": -0.0009256303310394287,
+        "max_m": 6.352365016937256e-05,
+        "paths": 3
+      },
+      "collision": {
+        "rays": 2511,
+        "min_m": -1.4901161193847656e-08,
+        "max_m": -1.4901161193847656e-08,
+        "paths": 3
+      }
+    },
+    "1": {
+      "visual": {
+        "rays": 2511,
+        "min_m": -0.0006904006004333496,
+        "max_m": 4.971027374267578e-05,
+        "paths": 3
+      },
+      "collision": {
+        "rays": 2511,
+        "min_m": -1.4901161193847656e-08,
+        "max_m": -1.4901161193847656e-08,
+        "paths": 3
+      }
+    }
+  }
+}

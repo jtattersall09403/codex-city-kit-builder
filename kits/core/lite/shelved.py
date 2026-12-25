@@ -17,7 +17,7 @@ import numpy as np
 CLEAR, WIDE, AREA, HIGH = .15, .12, .02, 2.3   # m over a top, m across it, m2 of it, m: over that nobody lays or takes anything
 SKIN = .03                                     # m a solid top may stand off the drawn one
 PITCH, BOARD, THIN = .02, .04, .03             # m: the grid, how thick a board is made, the thinnest slab worth a solid
-GOODS = re.compile(r'(?i)niche|window|light(?!er|house)|shel(f|ves)|sill|ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
+GOODS = re.compile(r'(?i)niche|window|light(?!er|house)|shel(f|ves)|sill|(?<!s)ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
 NEVER = re.compile(r'(?i)stair|step|ramp|rock|cliff|roof|floor|terrace|street|road|deck|vault|lod')
 
 
@@ -155,7 +155,7 @@ def _shut(T, tops_, parts):
     u = [min(t[0] for t in tops_), max(t[1] for t in tops_), min(t[2] for t in tops_), max(t[3] for t in tops_)]; z0 = min(t[4] for t in tops_); z1 = max(t[4]+min(t[5], 1.) for t in tops_); out = []
     P = np.array([(u[0]+(u[1]-u[0])*a, u[2]+(u[3]-u[2])*b, t[4]+min(t[5], 1.)*c) for t in tops_ for a in (.25, .5, .75) for b in (.25, .5, .75) for c in (.35, .65)])
     for side in range(4):
-        a, b, sign = side//2, 1-side//2, 1 if side % 2 else -1; H = (_over(T[:, :, [b, 2, a]], P[:, [b, 2]])-P[:, a, None])*sign; met = np.where(H > .01, H, np.inf).min(1); near = (u[side]-P[:, a])*sign
+        a, b, sign = side//2, 1-side//2, 1 if side % 2 else -1; H = (_over(T[:, :, [b, 2, a]], P[:, [b, 2]])-P[:, a, None])*sign; met = np.where(H > .01, H, np.inf).min(1, initial=np.inf); near = (u[side]-P[:, a])*sign
         if (met < near+.12).mean() < .6: continue
         q = list(u); q[side], q[side-sign] = u[side]+sign*THIN, u[side]
         if any(min(p[1], q[1])-max(p[0], q[0]) > .5*(q[1]-q[0]) and min(p[3], q[3])-max(p[2], q[2]) > .5*(q[3]-q[2]) and p[5]-p[4] > .9*(z1-z0) for p in parts): continue
@@ -188,10 +188,10 @@ def shelved(tris, boxes, hulls=()):
     boxes, hulls = boxes+[b for b in map(_upright, hulls) if b], [h for h in hulls if _upright(h) is None]; new = []
     for b in boxes:                                                       # the room over each top taken out of the box that fills it
         x, y, z, w, d, h, a = b; c, s = np.cos(a), np.sin(a); mine = []; R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]])
-        square = min(abs(s), abs(c)) < 1e-3
+        square = min(abs(s), abs(c)) < .1                                    # a few degrees off is cut as it lies
         for t in (tt if square else tops((T-[x, y, 0]) @ R.T)):
             if square:
-                q = (np.array([[t[0], t[2]], [t[1], t[3]]])-[x, y]) @ R[:2, :2].T; p = (*sorted(q[:, 0]), *sorted(q[:, 1]), t[4], t[5])
+                q = (np.array([(i, j) for i in t[:2] for j in t[2:4]])-[x, y]) @ R[:2, :2].T; p = (q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max(), t[4], t[5])
             else: p = t
             if _meets((-w/2, w/2, -d/2, d/2, z-h/2, z+h/2), p): mine.append(p)
         parts = [(-w/2, w/2, -d/2, d/2, z-h/2, z+h/2)]

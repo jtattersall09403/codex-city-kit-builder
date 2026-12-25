@@ -12,13 +12,14 @@ import numpy as np
 import streets
 import thatching
 import roofing
+import swept_tile
 from quarries import pane
 
 BAY, RISE = 3.2, 3.4
 STYLES = ('dres', 'reed', 'imperial', 'temple', 'palace')
 
 
-def _window(f, reed, *, compact=False):
+def _window(f, reed, *, compact=False, west_rim=False):
     b = f.box
     f.socket('light', 0, 0, 1.01)
     if reed:
@@ -29,11 +30,15 @@ def _window(f, reed, *, compact=False):
         for k in range(4):
             b('wicker', 0, .115, 1.171+k*.35, 1.173, .066, .117, .008)
         return
-    pane(f, 0, .184, 1.73, 1.16, .046, 1.44, shift=(.11, .34), bed=.029)
-    for x in (-.29, 0, .29):
-        b('oak', x, .111, 1.73, .053, .114, 1.44, .006)
-    for h in (1.42, 1.99):
-        b('oak', 0, .067, h, 1.18, .091, .071, .006)
+    if west_rim:
+        from dres_section import light
+        light(f, domestic=True, exterior=True)
+    else:
+        pane(f, 0, .184, 1.73, 1.16, .046, 1.44, shift=(.11, .34), bed=.029)
+        for x in (-.29, 0, .29):
+            b('oak', x, .111, 1.73, .053, .114, 1.44, .006)
+        for h in (1.42, 1.99):
+            b('oak', 0, .067, h, 1.18, .091, .071, .006)
     # The shutters fold back past both jambs. The pintles register on
     # their outer edges and the braces bear towards the lower pintle.
     for s in (-1, 1):
@@ -54,8 +59,8 @@ def _window(f, reed, *, compact=False):
         f.beam('oak', (x-.21*s, -.151, 1.19), (x+.21*s, -.151, 2.264), .071, .056, .008)
 
 
-def _bay(f, family, door):
-    _wall(f, family, door)
+def _bay(f, family, door, *, west_rim=False):
+    _wall(f, family, door, west_rim=west_rim)
     # A recessed bed under the next lift. The two shell faces and lintel
     # are independently worked and can retreat several mm at a course end.
     # Carry the bearing slightly past the bay ends. Keep all openings clear.
@@ -71,9 +76,11 @@ def _reed_bed(x,y,z):
     return abs(abs(x)-1.47)<.12 and .035<y<.17 and 2.80<z<3.01
 
 
-def _wall(f, family, door):
+def _wall(f, family, door, *, west_rim=False):
+    if west_rim and (door or family != 'dres'):
+        raise ValueError('WestRim requires a Dres light')
     compact = not door and not f.lod and f.profile=='game'
-    if not door:
+    if not door and not west_rim:
         # Fixed windows. A shot cannot penetrate the grille into an empty shell.
         f.hit(0, .227 if family == 'reed' else .173, 1.73, 1.16, .087, 1.44)
     if family == 'imperial':
@@ -122,7 +129,7 @@ def _wall(f, family, door):
     else:
         b(m, 0, .19, low/2, 2*half, .38, low, hit=True)
         b(timber, 0, -.025, .943, 1.614, .469, .136, .018)
-        _window(f, reed, compact=compact and family=='dres')
+        _window(f, reed, compact=compact and family=='dres', west_rim=west_rim)
     b(timber, 0, .031, top+.048, 2*half+.381, .387, .113, .012)
     if not reed:
         rise = .624 if door else .443
@@ -145,7 +152,7 @@ def _rise(run, reed):
     return run * (.847 if reed else .686)
 
 
-def _roof(f, depth, reed, end):
+def _roof(f, depth, reed, end, *, mid_roll=False):
     """One width of a gable. If end, the +X verge rises into a pair of horns.
 
     Opposite end is this same component rotated by pi. Front and back meet
@@ -248,7 +255,7 @@ def _roof(f, depth, reed, end):
         else:
             # Courses overlap along the pitch. Round barge rolls turn up at
             # the outer verge. Their lower beds follow the same curved stations.
-            steps=stages if f.lod else 2*stages
+            steps=stages if f.lod and not (mid_roll and f.profile=='game') else 2*stages
             for j in range(steps):
                 v,V=run*j/steps,run*(j+1)/steps
                 for x,X in zip(spans,spans[1:]):
@@ -262,6 +269,15 @@ def _roof(f, depth, reed, end):
                         v,V=run*k/stages,run*(k+1)/stages
                         f.beam('smoked',(x,side*v,z(x,v)+.072),
                                (x,side*V,z(x,V)+.072),.109,rounds=6)
+            elif mid_roll and f.profile=='game':
+                # Keep the actual roll pitch and lifted eave in the game
+                # middle cut. Lower tabs seat in unchanged ceramic pans;
+                # ten exposed triangles per span instead of round tubes.
+                for j in range(round(width/.32)):
+                    x=-1.6+width*(j+.5)/round(width/.32)
+                    stations=[(x,side*v,z(x,v)+.072)
+                              for v in np.linspace(0,run,stages+1)]
+                    swept_tile.roll(f,stations,.109,foot=.116,crest=.047)
         if end and not reed:
             f.beam('patina', (right,side*.91,z(right,.91)), (right+.129,-side*.439,z(right,0)+.853), .176,.194,.019)
             f.beam('bronze', (right+.108,-side*.261,z(right,0)+.652),

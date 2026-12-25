@@ -1,0 +1,176 @@
+{
+ "A1": {
+  "feature": "Sky and distant planted border / left flank",
+  "image": "eye.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   0.35,
+   0.39
+  ],
+  "note": "The study cell is predominantly sky with distant vegetation; isolated stock has clear silhouette and empty sky. The contextual background is intentionally absent in this physical trial.",
+  "defects": [
+   "No actual distant landscape yet; scope is the stock only."
+  ],
+  "missing": true
+ },
+ "B1": {
+  "feature": "Left corbelled cap, mineral collar and upper shoulder",
+  "image": "upper.jpg",
+  "rect": [
+   0.34,
+   0.32,
+   0.2,
+   0.29
+  ],
+  "note": "The actual cap sits on the mineral collar and battered shaft. Bronze diamond returns and two courses survive both cuts.",
+  "defects": [
+   "Study has more individually jointed stone, chips and a distinct tool-relief edge.",
+   "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+  ]
+ },
+ "C1": {
+  "feature": "Right collar, cap arris and stepped corners",
+  "image": "upper.jpg",
+  "rect": [
+   0.5,
+   0.32,
+   0.21,
+   0.3
+  ],
+  "note": "Actual side cap and inset mineral row held at the same camera. Geometry retains cut planes, bearing, and undercut crown.",
+  "defects": [
+   "Coarse stone profile and relief depth on the upper cap are still simpler than study.",
+   "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+  ]
+ },
+ "D1": {
+  "feature": "Right skyline and distant context",
+  "image": "eye.jpg",
+  "rect": [
+   0.65,
+   0.0,
+   0.35,
+   0.42
+  ],
+  "note": "Study has distant architecture and vegetation, while this proved stock only has sky; right cap silhouette can be read with adjacent C1.",
+  "defects": [
+   "Actual city backdrop and silhouette context remain unbuilt."
+  ],
+  "missing": true
+ },
+ "A2": {
+  "feature": "Left background and planting edge at shaft foot",
+  "image": "bed.jpg",
+  "rect": [
+   0.22,
+   0.41,
+   0.22,
+   0.24
+  ],
+  "note": "Actual planted soil and curb hold rooted leaves, vines and the masonry border at the same part of the installation.",
+  "defects": [
+   "Distant street context unavailable; foliage and underplanting coverage are thinner, leaves are more angular."
+  ]
+ },
+ "B2": {
+  "feature": "Left trained climb and recessed geometric shaft relief",
+  "image": "bed.jpg",
+  "rect": [
+   0.33,
+   0.1,
+   0.2,
+   0.43
+  ],
+  "note": "Actual vine crosses the real battered shaft and preserves buds and upper/lower key bands. Roses are muted red, not study magenta.",
+  "defects": [
+   "Botanical grouping, texture/curvature, masonry tool wear and edge breakup remain limited."
+  ]
+ },
+ "C2": {
+  "feature": "Central/right shaft corner, bearing and cut meander course",
+  "image": "bed.jpg",
+  "rect": [
+   0.47,
+   0.11,
+   0.24,
+   0.41
+  ],
+  "note": "Continuous diagonal corner, keyed block rows and raised meander read in grey and finish; contact between courses visible.",
+  "defects": [
+   "Study keys are thicker rounded sculpted stone and individual block cuts less regular."
+  ]
+ },
+ "D2": {
+  "feature": "Right planted border edge and absent contextual distant terrace",
+  "image": "bed.jpg",
+  "rect": [
+   0.61,
+   0.14,
+   0.24,
+   0.39
+  ],
+  "note": "The reference cell shows the right planting rim in lower-left; actual edge and rooted plant are present (adjacent vine also visible), but no distant terrace is in this isolated trial.",
+  "defects": [
+   "Plant groups simpler, lower soil should gain broad mottled litter, humid stains and irregular moss."
+  ]
+ },
+ "A3": {
+  "feature": "Left curb, footing and pavement",
+  "image": "bed.jpg",
+  "rect": [
+   0.2,
+   0.5,
+   0.22,
+   0.27
+  ],
+  "note": "Octagonal coping sectors meet on stone bearings, and plinth sits on pavement at grade.",
+  "defects": [
+   "Study stones have thicker bedding and chips; individual coping cuts and wet flags are cleaner here."
+  ]
+ },
+ "B3": {
+  "feature": "Front-left kneewall carved keys and jade inlay",
+  "image": "bed.jpg",
+  "rect": [
+   0.28,
+   0.52,
+   0.28,
+   0.24
+  ],
+  "note": "Actual jade panel has bronze frame; real recessed stone joints and separate raised key stones sit in the knee wall.",
+  "defects": [
+   "Study has stronger varied moss and splash, a taller visually dominant basal course, and richer relief.",
+   "At close inspection some mid seams and lower key-stone bedding are stippled; check face adjacency and texture scaling."
+  ]
+ },
+ "C3": {
+  "feature": "Front-right kneewall pier, inlay, coping and soil lip",
+  "image": "bed.jpg",
+  "rect": [
+   0.49,
+   0.5,
+   0.27,
+   0.28
+  ],
+  "note": "Actual bronze return and mineral face physically seat; retained soil level lies below coping.",
+  "defects": [
+   "Study mineral face larger and bronze more mottled; current rim top smooth.",
+   "Actual mid key face has simplified corner and exposed shadow line; basal substrate is too regular and bright."
+  ]
+ },
+ "D3": {
+  "feature": "Right wall return, planted lip and pavement",
+  "image": "bed.jpg",
+  "rect": [
+   0.68,
+   0.43,
+   0.19,
+   0.31
+  ],
+  "note": "Returned coping encloses actual soil, and side mouldings preserve profile and heritage-neutral diamonds.",
+  "defects": [
+   "Paving context not placed in city; fewer irregular small shoots and richer base dirt required."
+  ]
+ }
+}

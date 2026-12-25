@@ -68,6 +68,14 @@ class Furnish(unittest.TestCase):
         self.says(tried(dict(id='w', piece='woven panel', role='dressing', put=dict(hung='n', along=.35, height=1.4, **{'in': 'zone:A'}), why='x')), 'w', 'window')
         self.says(tried(dict(id='door', piece='long shelf', role='store', put=dict(at='door-1', gap=.05), why='x')), 'door', 'in the way in')
 
+    def test_a_deep_bed_stands_at_a_kept_wall(self):
+        """A kept wall is seen from 0.6 off it; a bed of half a room's depth still has its back to it."""
+        wall = [((2.5, 2, -.1), (6, 8, .2), I), ((2.5, 3.1, 1.4), (6, .2, 2.8), I)]
+        room = Room(dict(arrival=[2.5, 1, 0, 0], walls=[dict(use='wall-1', position=[2.5, 3., 0, 0], extent=[4., .1, 2.])]), Boxes(wall), P)
+        deep = next(k for k, p in P.items() if p['kind'] == 'bed' and min(p['size'][:2]) > 1.25)
+        t = room.put(dict(id='b', piece=deep, put={'against': 'wall-1', 'along': .5}))
+        self.assertAlmostEqual(t.middle()[1] + t.half(np.array([0, 1.])), 3., delta=.03)
+
     def test_bare(self):
         """What a room is sent back for: nothing on a table, a blank wall, a dark place, too few things; each says what to do."""
         self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')

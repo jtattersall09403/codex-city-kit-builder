@@ -1,0 +1,211 @@
+{
+ "study": "7dd197e447959d665671551951259e3cfa3f470a3e8b5d8dc31df253652c25b5",
+ "assignments": "2612dcdc87d817092d44497e63e50ac92e56b6cc7d4d2ddc0d4146484642ed67",
+ "frames": {
+  "integrated-rear.jpg": "bcf395d5eed8afcac2b936e5e1326d09dddf1d06c6006b20fb46012d0250dceb",
+  "integrated-rear-grey.jpg": "a16a2eca845e76020c481327064bc6c77471e5e1e116d0e660227279a10aa1bc",
+  "integrated-rear-mid.jpg": "52c5cdb83916bdcb5423b6d33aad4966f8819149dbf83ffda0f13044af0ec710",
+  "integrated-grate.jpg": "13116b4ea3472bcc479797a9b04ebf717271e986f69ac0ffd22e59ac8d81f5cf",
+  "integrated-grate-grey.jpg": "6e181b57cd79483faa5e420d8b222c29f2492df119789123363717ec253a89df",
+  "integrated-grate-mid.jpg": "bfc181afad803bdcbb7cac7459cbf49c210c597bea685549a6bf53a24ab1abcc",
+  "detail-inlet.jpg": "549d387ff8330c4eb3a05efc61c8949e3288525527db2eee85bfc41b6929b4e9",
+  "detail-inlet-grey.jpg": "03220845653943e2cb94ad347983bf21f005e8822b8049a6cdd035ccdf05826d",
+  "detail-inlet-mid.jpg": "6bf89369bbf2c5ac288ed17e307890dc13ee3e9fd89b3b15f73bd32ab6363727",
+  "detail-water.jpg": "3906bb65c6620b58838ece9ef80430ecb4f2b2128c8ec7d559d1a5f5dbf446f0",
+  "detail-water-grey.jpg": "2f53843ba203d03226ae87982a6c5fd741605c631a13c954792b5089b6a445e1",
+  "detail-water-mid.jpg": "83d5de93f779aed2854c90bf7d691108cd809a6460dbb705a928db923dcfc818"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    159,
+    0,
+    524,
+    336
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    392,
+    54,
+    717,
+    290
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "C1": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    509,
+    113,
+    829,
+    357
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "D1": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    750,
+    84,
+    1120,
+    395
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    0,
+    285,
+    381,
+    546
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    0,
+    373,
+    493,
+    710
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    380,
+    310,
+    852,
+    689
+   ],
+   "finish": "detail-water.jpg",
+   "grey": "detail-water-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    341,
+    268,
+    779,
+    555
+   ],
+   "finish": "detail-inlet.jpg",
+   "grey": "detail-inlet-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    369,
+    235,
+    773,
+    588
+   ],
+   "finish": "integrated-grate.jpg",
+   "grey": "integrated-grate-grey.jpg"
+  },
+  "B3": {
+   "status": "unavailable",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": null
+  },
+  "C3": {
+   "status": "unavailable",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": null
+  },
+  "D3": {
+   "status": "unavailable",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": null
+  }
+ },
+ "finishCounts": {
+  "matched": 9,
+  "unavailable": 3
+ },
+ "greyCounts": {
+  "matched": 9,
+  "unavailable": 3
+ }
+}

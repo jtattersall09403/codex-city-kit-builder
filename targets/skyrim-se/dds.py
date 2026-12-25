@@ -135,7 +135,7 @@ def filtered_coverage(a,want):
  gain=np.partition(needed.ravel(),target)[target].clip(0.,.85)
  a+=rise*(.70*gain)
 
-def stalk_paths(mask):
+def stalk_paths(mask,tiles=(0,1,3)):
  # At 128 texels per sprig the authored veins are still traceable.
  # Follow the high-opacity routes from each major blade to the root.
  # The lance pair in tile 2 has no branching and two separate origins.
@@ -149,7 +149,7 @@ def stalk_paths(mask):
   (nodes[:-1,:-1],nodes[1:,1:]),(nodes[1:,:-1],nodes[:-1,1:]))])
  step=np.where(np.isin(dst-src,[1,n]),1.,2**.5)
  paths={}
- for tile in (0,1,3):
+ for tile in tiles:
   y,x=divmod(tile,2)
   a=mask[n*y:n*y+n,n*x:n*x+n]
   tag,_=label(a>201)
@@ -239,7 +239,7 @@ def emit(key,normal,spec=None):
   mask=np.asarray(finish.game_mask(key),dtype='f')
   assert mask.shape==im.size
  else:field=linear[np.asarray(im)]
- cutout=not normal and key=='leafcards'
+ cutout=not normal and key in finish.CUTOUTS
  if cutout:
   paths=None
   alpha=np.asarray(Image.open('materials/'+key+'_a.png').convert('L'),dtype='f')
@@ -258,7 +258,7 @@ def emit(key,normal,spec=None):
   else:
    image=rgba(255*np.where(field<=.0031308,field*12.92,1.055*field**(1/2.4)-.055))
   if cutout:
-   if size==256:paths=stalk_paths(alpha)
+   if size==256:paths=stalk_paths(alpha) if key=='leafcards' else stalk_paths(alpha,tiles=(0,1,2,3))
    adjusted=alpha if size==im.width else cutout_mip(alpha,coverage,paths)
    image.putalpha(Image.fromarray(np.rint(adjusted).astype('uint8')))
   b=io.BytesIO();image.save(b,'DDS',pixel_format='DXT5' if normal or cutout else 'DXT1')
@@ -281,6 +281,5 @@ def emit(key,normal,spec=None):
 if __name__=='__main__':
  import leaf_transfer,surface_bake
  keys=set(json.loads(Path('materials/index.json').read_bytes()))
- if leaf_transfer.installed():
-  keys.add('leafcards')
+ keys.update(leaf_transfer.installed_keys())
  surface_bake.ensure(keys)

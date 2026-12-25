@@ -1,0 +1,721 @@
+{
+ "district": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+ "massing": "e3bf4dcc2048636e7038a266eb403ea67bdc4b495704b7003189974ce52054b4",
+ "styles": {
+  "velothi": 7,
+  "imperial": 8,
+  "tile": 7,
+  "civic": 7,
+  "dres": 18,
+  "timber": 12,
+  "reed": 5
+ },
+ "hipRule": 31,
+ "sharedEdges": 0,
+ "plots": {
+  "SaintRoris": {
+   "style": "velothi",
+   "block": 1,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.0,
+    "StoneMarket"
+   ],
+   "footprintM2": 114.897,
+   "otherTraditionsM": {}
+  },
+  "SaintRorisReturn1": {
+   "style": "velothi",
+   "block": 1,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.0,
+    "ThornPalace"
+   ],
+   "footprintM2": 291.367,
+   "otherTraditionsM": {}
+  },
+  "OldKeep": {
+   "style": "imperial",
+   "block": 2,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal02Return1"
+   ],
+   "footprintM2": 108.569,
+   "otherTraditionsM": {}
+  },
+  "OldKeepReturn1": {
+   "style": "imperial",
+   "block": 2,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal04"
+   ],
+   "footprintM2": 270.089,
+   "otherTraditionsM": {}
+  },
+  "Nine": {
+   "style": "imperial",
+   "block": 3,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal04"
+   ],
+   "footprintM2": 192.024,
+   "otherTraditionsM": {}
+  },
+  "NineReturn1": {
+   "style": "imperial",
+   "block": 3,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal04Return1"
+   ],
+   "footprintM2": 185.302,
+   "otherTraditionsM": {}
+  },
+  "Ulvarys": {
+   "style": "tile",
+   "block": 4,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal28"
+   ],
+   "footprintM2": 293.64,
+   "otherTraditionsM": {}
+  },
+  "Canal26": {
+   "style": "tile",
+   "block": 5,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.4,
+    "Canal27"
+   ],
+   "footprintM2": 150.572,
+   "otherTraditionsM": {}
+  },
+  "MerchantHall": {
+   "style": "tile",
+   "block": 5,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.4,
+    "Canal27"
+   ],
+   "footprintM2": 178.544,
+   "otherTraditionsM": {}
+  },
+  "TwoLanterns": {
+   "style": "tile",
+   "block": 6,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.5,
+    "Canal03"
+   ],
+   "footprintM2": 168.505,
+   "otherTraditionsM": {}
+  },
+  "TwoLanternsReturn1": {
+   "style": "tile",
+   "block": 6,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.8,
+    "Canal05"
+   ],
+   "footprintM2": 184.898,
+   "otherTraditionsM": {}
+  },
+  "TollClerk": {
+   "style": "imperial",
+   "block": 7,
+   "sharedHipRule": true,
+   "nearestOther": [
+    5.807,
+    "Canal04"
+   ],
+   "footprintM2": 156.181,
+   "otherTraditionsM": {}
+  },
+  "TollClerkReturn1": {
+   "style": "imperial",
+   "block": 7,
+   "sharedHipRule": true,
+   "nearestOther": [
+    5.0,
+    "Canal04"
+   ],
+   "footprintM2": 139.689,
+   "otherTraditionsM": {}
+  },
+  "ThornPalace": {
+   "style": "civic",
+   "block": 8,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.0,
+    "Canal22"
+   ],
+   "footprintM2": 462.02,
+   "otherTraditionsM": {}
+  },
+  "StoneMarket": {
+   "style": "civic",
+   "block": 9,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Votives"
+   ],
+   "footprintM2": 279.908,
+   "otherTraditionsM": {}
+  },
+  "Canal04": {
+   "style": "dres",
+   "block": 10,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Nine"
+   ],
+   "footprintM2": 98.579,
+   "otherTraditionsM": {}
+  },
+  "Canal04Return1": {
+   "style": "dres",
+   "block": 10,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Nine"
+   ],
+   "footprintM2": 168.902,
+   "otherTraditionsM": {}
+  },
+  "Canal27": {
+   "style": "civic",
+   "block": 11,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.4,
+    "Canal26"
+   ],
+   "footprintM2": 134.998,
+   "otherTraditionsM": {}
+  },
+  "Canal11": {
+   "style": "civic",
+   "block": 11,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.2,
+    "Canal04Return1"
+   ],
+   "footprintM2": 130.282,
+   "otherTraditionsM": {}
+  },
+  "Canal01": {
+   "style": "timber",
+   "block": 12,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.8,
+    "Canal03Return1"
+   ],
+   "footprintM2": 99.925,
+   "otherTraditionsM": {}
+  },
+  "Canal01Return1": {
+   "style": "timber",
+   "block": 12,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal07"
+   ],
+   "footprintM2": 160.416,
+   "otherTraditionsM": {}
+  },
+  "Canal02": {
+   "style": "dres",
+   "block": 13,
+   "sharedHipRule": false,
+   "nearestOther": [
+    5.8,
+    "Canal06"
+   ],
+   "footprintM2": 88.602,
+   "otherTraditionsM": {}
+  },
+  "Canal02Return1": {
+   "style": "dres",
+   "block": 13,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "OldKeep"
+   ],
+   "footprintM2": 168.229,
+   "otherTraditionsM": {}
+  },
+  "Canal25": {
+   "style": "dres",
+   "block": 14,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "OldKeep"
+   ],
+   "footprintM2": 123.829,
+   "otherTraditionsM": {}
+  },
+  "Canal25Return1": {
+   "style": "dres",
+   "block": 14,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Nine"
+   ],
+   "footprintM2": 112.952,
+   "otherTraditionsM": {}
+  },
+  "Canal25Return2": {
+   "style": "dres",
+   "block": 14,
+   "sharedHipRule": false,
+   "nearestOther": [
+    2.912,
+    "Canal12"
+   ],
+   "footprintM2": 140.868,
+   "otherTraditionsM": {}
+  },
+  "Canal03": {
+   "style": "dres",
+   "block": 15,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.5,
+    "TwoLanterns"
+   ],
+   "footprintM2": 117.709,
+   "otherTraditionsM": {}
+  },
+  "Canal03Return1": {
+   "style": "dres",
+   "block": 15,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.8,
+    "Canal01"
+   ],
+   "footprintM2": 141.169,
+   "otherTraditionsM": {}
+  },
+  "HideStore": {
+   "style": "timber",
+   "block": 16,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Ulvarys"
+   ],
+   "footprintM2": 97.6,
+   "otherTraditionsM": {}
+  },
+  "Canal28": {
+   "style": "timber",
+   "block": 16,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Ulvarys"
+   ],
+   "footprintM2": 103.56,
+   "otherTraditionsM": {}
+  },
+  "Canal08": {
+   "style": "dres",
+   "block": 17,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Canal14"
+   ],
+   "footprintM2": 76.451,
+   "otherTraditionsM": {}
+  },
+  "Canal08Return1": {
+   "style": "dres",
+   "block": 17,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.4,
+    "Canal16"
+   ],
+   "footprintM2": 94.434,
+   "otherTraditionsM": {}
+  },
+  "Canal05": {
+   "style": "timber",
+   "block": 18,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.8,
+    "Canal09"
+   ],
+   "footprintM2": 73.364,
+   "otherTraditionsM": {}
+  },
+  "Canal05Return1": {
+   "style": "timber",
+   "block": 18,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.8,
+    "Canal09"
+   ],
+   "footprintM2": 77.864,
+   "otherTraditionsM": {}
+  },
+  "Canal24": {
+   "style": "timber",
+   "block": 19,
+   "sharedHipRule": true,
+   "nearestOther": [
+    46.0,
+    "Ulvarys"
+   ],
+   "footprintM2": 80.5,
+   "otherTraditionsM": {}
+  },
+  "Canal24Return1": {
+   "style": "timber",
+   "block": 19,
+   "sharedHipRule": true,
+   "nearestOther": [
+    46.0,
+    "Ulvarys"
+   ],
+   "footprintM2": 72.0,
+   "otherTraditionsM": {}
+  },
+  "Canal14": {
+   "style": "reed",
+   "block": 20,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal08"
+   ],
+   "footprintM2": 151.033,
+   "otherTraditionsM": {}
+  },
+  "Canal12": {
+   "style": "civic",
+   "block": 21,
+   "sharedHipRule": false,
+   "nearestOther": [
+    2.912,
+    "Canal25Return2"
+   ],
+   "footprintM2": 143.404,
+   "otherTraditionsM": {}
+  },
+  "TearFactors": {
+   "style": "dres",
+   "block": 22,
+   "sharedHipRule": false,
+   "nearestOther": [
+    9.6,
+    "Canal11"
+   ],
+   "footprintM2": 71.083,
+   "otherTraditionsM": {}
+  },
+  "Canal13": {
+   "style": "dres",
+   "block": 22,
+   "sharedHipRule": false,
+   "nearestOther": [
+    5.967,
+    "Canal21"
+   ],
+   "footprintM2": 72.607,
+   "otherTraditionsM": {}
+  },
+  "DockTavern": {
+   "style": "timber",
+   "block": 23,
+   "sharedHipRule": true,
+   "nearestOther": [
+    22.2,
+    "Ulvarys"
+   ],
+   "footprintM2": 126.4,
+   "otherTraditionsM": {}
+  },
+  "GuildGranary": {
+   "style": "dres",
+   "block": 24,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.0,
+    "StoneMarket"
+   ],
+   "footprintM2": 126.083,
+   "otherTraditionsM": {}
+  },
+  "Canal06": {
+   "style": "timber",
+   "block": 25,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal07"
+   ],
+   "footprintM2": 109.177,
+   "otherTraditionsM": {}
+  },
+  "Canal07": {
+   "style": "imperial",
+   "block": 26,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal01Return1"
+   ],
+   "footprintM2": 109.139,
+   "otherTraditionsM": {}
+  },
+  "ResinShop": {
+   "style": "velothi",
+   "block": 27,
+   "sharedHipRule": false,
+   "nearestOther": [
+    5.6,
+    "Canal08Return1"
+   ],
+   "footprintM2": 117.713,
+   "otherTraditionsM": {}
+  },
+  "ResinShopReturn1": {
+   "style": "velothi",
+   "block": 27,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Canal18"
+   ],
+   "footprintM2": 125.128,
+   "otherTraditionsM": {}
+  },
+  "Vicecanons": {
+   "style": "civic",
+   "block": 28,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.205,
+    "NineReturn1"
+   ],
+   "footprintM2": 104.719,
+   "otherTraditionsM": {}
+  },
+  "Canal19": {
+   "style": "dres",
+   "block": 29,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Canal21"
+   ],
+   "footprintM2": 101.639,
+   "otherTraditionsM": {}
+  },
+  "Canal09": {
+   "style": "tile",
+   "block": 30,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal16"
+   ],
+   "footprintM2": 93.557,
+   "otherTraditionsM": {}
+  },
+  "Cardruhn": {
+   "style": "dres",
+   "block": 31,
+   "sharedHipRule": false,
+   "nearestOther": [
+    9.6,
+    "MerchantHall"
+   ],
+   "footprintM2": 93.566,
+   "otherTraditionsM": {}
+  },
+  "WestForge": {
+   "style": "imperial",
+   "block": 32,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal01Return1"
+   ],
+   "footprintM2": 89.549,
+   "otherTraditionsM": {}
+  },
+  "Canal15": {
+   "style": "reed",
+   "block": 33,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.8,
+    "Canal05Return1"
+   ],
+   "footprintM2": 86.579,
+   "otherTraditionsM": {}
+  },
+  "Canal16": {
+   "style": "reed",
+   "block": 34,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "Canal09"
+   ],
+   "footprintM2": 83.458,
+   "otherTraditionsM": {}
+  },
+  "Canal17": {
+   "style": "reed",
+   "block": 35,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "ResinShopReturn1"
+   ],
+   "footprintM2": 80.23,
+   "otherTraditionsM": {}
+  },
+  "Canal18": {
+   "style": "reed",
+   "block": 36,
+   "sharedHipRule": true,
+   "nearestOther": [
+    3.6,
+    "ResinShopReturn1"
+   ],
+   "footprintM2": 157.296,
+   "otherTraditionsM": {}
+  },
+  "Canal23": {
+   "style": "timber",
+   "block": 37,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.0,
+    "Canal18"
+   ],
+   "footprintM2": 75.716,
+   "otherTraditionsM": {}
+  },
+  "Votives": {
+   "style": "velothi",
+   "block": 38,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "StoneMarket"
+   ],
+   "footprintM2": 77.73,
+   "otherTraditionsM": {}
+  },
+  "ConclaveOne": {
+   "style": "velothi",
+   "block": 39,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.4,
+    "Canal22"
+   ],
+   "footprintM2": 77.337,
+   "otherTraditionsM": {}
+  },
+  "Canal20": {
+   "style": "timber",
+   "block": 40,
+   "sharedHipRule": true,
+   "nearestOther": [
+    19.8,
+    "Ulvarys"
+   ],
+   "footprintM2": 69.161,
+   "otherTraditionsM": {}
+  },
+  "Riana": {
+   "style": "dres",
+   "block": 41,
+   "sharedHipRule": false,
+   "nearestOther": [
+    4.2,
+    "Canal21"
+   ],
+   "footprintM2": 65.399,
+   "otherTraditionsM": {}
+  },
+  "Canal21": {
+   "style": "velothi",
+   "block": 42,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.6,
+    "Canal19"
+   ],
+   "footprintM2": 58.362,
+   "otherTraditionsM": {}
+  },
+  "Canal10": {
+   "style": "tile",
+   "block": 43,
+   "sharedHipRule": true,
+   "nearestOther": [
+    4.4,
+    "Canal03"
+   ],
+   "footprintM2": 42.43,
+   "otherTraditionsM": {}
+  },
+  "Canal22": {
+   "style": "dres",
+   "block": 44,
+   "sharedHipRule": false,
+   "nearestOther": [
+    3.4,
+    "ConclaveOne"
+   ],
+   "footprintM2": 39.994,
+   "otherTraditionsM": {}
+  },
+  "GatePier": {
+   "style": "civic",
+   "block": 45,
+   "sharedHipRule": false,
+   "nearestOther": [
+    6.0,
+    "Canal18"
+   ],
+   "footprintM2": 11.333,
+   "otherTraditionsM": {}
+  }
+ }
+}

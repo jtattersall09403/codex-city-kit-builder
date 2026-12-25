@@ -1,0 +1,276 @@
+{
+ "0": {
+  "mesh": "65d12351c31ae1ec9a866ed8f36990c504b5867291f7bce5b70ebf0cf7c6a09a",
+  "materials": {
+   "ochre": {
+    "triangles": 1574,
+    "minAreaMm2": 12.889058743043813,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "patina": {
+    "triangles": 13530,
+    "minAreaMm2": 27.284006257169867,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.757408,
+     1.314926
+    ],
+    "outsideOneMicron": 22
+   },
+   "freestone": {
+    "triangles": 13461,
+    "minAreaMm2": 27.34606954944384,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "oak": {
+    "triangles": 2045,
+    "minAreaMm2": 8.79694969463052,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -39.555836,
+     -39.219332
+    ],
+    "outsideOneMicron": 0
+   },
+   "endgrain": {
+    "triangles": 300,
+    "minAreaMm2": 1398.882504167171,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -42.988586,
+     -42.707634
+    ],
+    "outsideOneMicron": 0
+   },
+   "madder": {
+    "triangles": 3456,
+    "minAreaMm2": 2.4420896634640923,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.937653,
+     0.146675
+    ],
+    "outsideOneMicron": 46
+   },
+   "quarry": {
+    "triangles": 360,
+    "minAreaMm2": 0.5215981597609498,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -21.644878,
+     -21.660995
+    ],
+    "outsideOneMicron": 0
+   },
+   "glaze": {
+    "triangles": 1430,
+    "minAreaMm2": 7.698848021386823,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -151.55201,
+     -235.228491
+    ],
+    "outsideOneMicron": 0
+   },
+   "bronze": {
+    "triangles": 490,
+    "minAreaMm2": 164.30092814155552,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -205.342102,
+     -190.469933
+    ],
+    "outsideOneMicron": 0
+   },
+   "plaster": {
+    "triangles": 388,
+    "minAreaMm2": 12616.159222593367,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     -60.893965
+    ],
+    "outsideOneMicron": 0
+   },
+   "flags": {
+    "triangles": 44,
+    "minAreaMm2": 24.1767566996493,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "smoked": {
+    "triangles": 99,
+    "minAreaMm2": 20.82316899641419,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -163.087654,
+     -157.185984
+    ],
+    "outsideOneMicron": 0
+   }
+  }
+ },
+ "1": {
+  "mesh": "a6175d27cbb28fb788248558bef12c7c3983fa9788f4ab5e62277fb2e197e7ff",
+  "materials": {
+   "ochre": {
+    "triangles": 468,
+    "minAreaMm2": 55899.82197818474,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "patina": {
+    "triangles": 4396,
+    "minAreaMm2": 955.8149797713846,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.907612,
+     1.087475
+    ],
+    "outsideOneMicron": 18
+   },
+   "freestone": {
+    "triangles": 3768,
+    "minAreaMm2": 2815.3868494547382,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "oak": {
+    "triangles": 768,
+    "minAreaMm2": 23565.529698388596,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -40.756989,
+     -40.704918
+    ],
+    "outsideOneMicron": 0
+   },
+   "endgrain": {
+    "triangles": 384,
+    "minAreaMm2": 1322.385198582114,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -40.756989,
+     -40.704918
+    ],
+    "outsideOneMicron": 0
+   },
+   "madder": {
+    "triangles": 1536,
+    "minAreaMm2": 142.0152440252703,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "quarry": {
+    "triangles": 108,
+    "minAreaMm2": 22718.542294006053,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -21.646309,
+     -21.664572
+    ],
+    "outsideOneMicron": 0
+   },
+   "glaze": {
+    "triangles": 624,
+    "minAreaMm2": 540.270794780569,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -151.536751,
+     -235.144806
+    ],
+    "outsideOneMicron": 0
+   },
+   "bronze": {
+    "triangles": 140,
+    "minAreaMm2": 145.14073821637768,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -205.331135,
+     -189.047766
+    ],
+    "outsideOneMicron": 0
+   },
+   "plaster": {
+    "triangles": 196,
+    "minAreaMm2": 25370.331166232863,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     -60.957861
+    ],
+    "outsideOneMicron": 0
+   },
+   "flags": {
+    "triangles": 12,
+    "minAreaMm2": 598596.343377178,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "smoked": {
+    "triangles": 48,
+    "minAreaMm2": 5048.745856490838,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -163.386154,
+     -156.950188
+    ],
+    "outsideOneMicron": 0
+   }
+  }
+ }
+}

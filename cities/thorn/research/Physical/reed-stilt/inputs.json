@@ -1,0 +1,56 @@
+{
+  "cities/thorn/concepts/overview.png": "bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39",
+  "cities/thorn/concepts/reed.png": "0c5b08cfd1957d42061780372856a80723330ba730d67209604c9ac3349d3732",
+  "cities/thorn/concepts/day-market.png": "52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4",
+  "cities/thorn/blocks/district.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+  "kits/core/fabric.py": "9a7751c69d9880b8b9e374c8ff5c9f83f754b8670b83e164ab918f58b5cd67da",
+  "kits/core/worked.py": "c5dfc9780977d9064f90e13376f878591e6fbfd9e7cfe9468c80c5ac954f91ef",
+  "kits/core/relief.py": "8849448b59e1acf6b06fe75638b333134449f23c5c3b2e11bce0d41e49814c06",
+  "kits/blackwood/estuary.py": "062426d243b0d9dd372fe7afc3eb0168424a213bc20398deb62164a67c40c1af",
+  "kits/core/roomkit.py": "8cd29294e0c69b55bed3637342f0e249cfc00ee3b9e9faf3f998a924878ed268",
+  "targets/skyrim-se/export.py": "7e6c45adb132d226aed35ba15ab94e3db937328f727f2c39d3d5159f46d0e382",
+  "targets/skyrim-se/writer.cpp": "6df97cefb27d7475f414cba06683061d41a4de5ba856d0bff462e9040f1c0487",
+  "replaySource": {
+    "origin_units": [
+      186880.0,
+      196992.0
+    ],
+    "anchor_units": [
+      213176.3,
+      170762.2
+    ],
+    "row_range": [
+      381,
+      792
+    ],
+    "column_range": [
+      372,
+      784
+    ],
+    "sample_units": 128.0,
+    "water_units": 0,
+    "units_per_m": 70.0,
+    "shape": [
+      411,
+      412
+    ],
+    "status": "source replay only",
+    "pinned": false,
+    "sha256": "8606aa4ed39dd9c32719106f97b722588e3db09f8c94d071871ef26efda8e014",
+    "reference_sha256": "11e61844e2afc47b8836f7cf9999633416457186c4631f8a77b87bfe206edc3e",
+    "source": "skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+    "format": "north-up int16 game units differenced along rows from zero, C order, little-endian, zlib + base64",
+    "sample_sha256": "c13bd32cc199817405a0228bd2cfe2719bac09684aff52b0b0ed3ba55703a89b"
+  },
+  "proofMaterialManifest": "47cc2e37b7b394fa263c6b160ffd96567bdb236821dde5267e9ada358fd3076b",
+  "originalStudy": "3390da4fa4d544b6f094f1f730f339891c8e7f84539ceb1e4c594abc0735f84b",
+  "profile": "game",
+  "studyGuidance": "Conditioned on overview.png, reed.png, day-market.png and actual baseline-water-near render; close three-quarter view of 2.4 m-high driven pile reed waterfront dwelling, with worn timber, woven infill, wet piles, braces, shade, continuous walkway and tide line. No living roots requested; generated image depicted roots, excluded from physical stock.",
+  "referencesFrozenAsShown": {
+    "day-market-reference.jpg": "bd052186feb3b204a9499ea2a620cd0d7566de4a44487d0d2183f06fd506e407",
+    "reed-reference.jpg": "f4a452cd2dc18b00d3672dd5b4af938eeb951050c325585ff6099034817d000b",
+    "overview-reference.jpg": "c111e0d118daf04a78e0413dfab1fb20f6b6ccf48258016d3846c25b7610de88"
+  },
+  "kits/thornmarsh/house.py": "3c13067cb9c78b5963d4c32b53de44ac0b7c243e4401503dd2850f2b9b7c9339",
+  "kits/thornmarsh/thorn_lens.py": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3"
+}

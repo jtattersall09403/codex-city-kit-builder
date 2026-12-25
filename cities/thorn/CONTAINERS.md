@@ -1,5 +1,7 @@
 # Working containers · House Ulvarys
 
+**Current integration register:** [service and fixture obligations](integration/README.md), [native validation contract and tests](https://github.com/jtattersall09403/skyrim-argonia/blob/9218c7124a0d0a8172a1e8f0b17beaf00940c833/docs/design/kit-native-usable.md). These resolve requirements and refusal semantics; actual game forms, animation, plugin and engine verification remain open.
+
 Use two reviewed native **CONT** records, one per need. Place each with a single **REFR**. Fit the fixed woodwork and props around the moving lids. A custom finish can retain the working model and compatible animation. A new moving mesh needs its own rig, opening and closing test and matching collision.
 
 ## From room to inventory

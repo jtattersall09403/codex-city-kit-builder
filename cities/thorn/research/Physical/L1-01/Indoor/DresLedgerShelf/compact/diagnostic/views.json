@@ -1,0 +1,883 @@
+{
+  "Ulvarys-LedgerShelf.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        4.599522972106934,
+        2.268743333816528,
+        1.441002168059349
+      ],
+      [
+        7.269522972106934,
+        1.7087433338165283,
+        1.0910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {
+      "ochre": {
+        "pixels": 123000,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "quarry": {
+        "pixels": 109300,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "patina": {
+        "pixels": 100992,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 194642,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+        "pixels": 116,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+        "pixels": 16108,
+        "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+        "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      },
+      "cedar": {
+        "pixels": 30092,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      },
+      "flags": {
+        "pixels": 1503,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      },
+      "smoked": {
+        "pixels": 55628,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "bronze": {
+        "pixels": 7896,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "freestone": {
+        "pixels": 151807,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 5695,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "fired": {
+        "pixels": 134209,
+        "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "splash": {
+        "pixels": 9812,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "424ce0bc868add3860111ccb5026af0fcfdc5f80f9b924e4db80b2fd0067e5d4",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-LedgerShelf-grey.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        4.599522972106934,
+        2.268743333816528,
+        1.441002168059349
+      ],
+      [
+        7.269522972106934,
+        1.7087433338165283,
+        1.0910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "bb326a967ca991a5befe5eae22e05bde7c816da5e290b231dd9fb68047904378",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfCrown.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        5.719522972106934,
+        1.3287433338165282,
+        1.711002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        1.731002168059349
+      ],
+      34
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {
+      "ochre": {
+        "pixels": 171838,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "quarry": {
+        "pixels": 68369,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "patina": {
+        "pixels": 79988,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 302324,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "iron": {
+        "pixels": 12622,
+        "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+        "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      },
+      "cedar": {
+        "pixels": 88760,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      },
+      "smoked": {
+        "pixels": 7880,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "bronze": {
+        "pixels": 17532,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "freestone": {
+        "pixels": 184267,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 7212,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "endgrain": {
+        "pixels": 8,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "32321bd5569a8c6164256fcf136eaf2619f502c03e7039191a5000e78f3ed4a3",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfCrown-grey.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        5.719522972106934,
+        1.3287433338165282,
+        1.711002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        1.731002168059349
+      ],
+      34
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfJoints.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        6.199522972106934,
+        1.0387433338165282,
+        1.211002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        0.8910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {
+      "ochre": {
+        "pixels": 154125,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "quarry": {
+        "pixels": 15945,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "patina": {
+        "pixels": 122988,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 210695,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+        "pixels": 862,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+        "pixels": 4834,
+        "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+        "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      },
+      "flags": {
+        "pixels": 1054,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      },
+      "smoked": {
+        "pixels": 43556,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "bronze": {
+        "pixels": 23606,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "freestone": {
+        "pixels": 201788,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 6370,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "fired": {
+        "pixels": 71113,
+        "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "splash": {
+        "pixels": 8228,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      },
+      "cedar": {
+        "pixels": 75636,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "1012d30f5397877c986eac3c2354a0f5890d2697845564115d37da23643c374c",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfJoints-grey.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        6.199522972106934,
+        1.0387433338165282,
+        1.211002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        0.8910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfBase.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        5.849522972106934,
+        2.088743333816528,
+        0.751002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        0.30100216805934904
+      ],
+      34
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 0,
+    "materials": {
+      "ochre": {
+        "pixels": 24677,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "patina": {
+        "pixels": 155612,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 138744,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "flags": {
+        "pixels": 3463,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      },
+      "smoked": {
+        "pixels": 122055,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "freestone": {
+        "pixels": 175460,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 6406,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "fired": {
+        "pixels": 178663,
+        "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "splash": {
+        "pixels": 52833,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      },
+      "bronze": {
+        "pixels": 21221,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "cedar": {
+        "pixels": 61366,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      },
+      "endgrain": {
+        "pixels": 16,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+        "pixels": 284,
+        "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+        "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "41d07b3a583b5b54f5f1dbb5c85fb3fbe5fa6610cbf93193723255837c4ba78b",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-ShelfBase-grey.jpg": {
+    "triangles": 208303,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+    "view": [
+      [
+        5.849522972106934,
+        2.088743333816528,
+        0.751002168059349
+      ],
+      [
+        7.239522972106934,
+        1.7087433338165283,
+        0.30100216805934904
+      ],
+      34
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 0,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-LedgerShelf-mid.jpg": {
+    "triangles": 39674,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "a4a28f1f4500b04e60894cc8933a6d1b7ea337132a5d4b56647b7780bed54a6d",
+    "view": [
+      [
+        4.599522972106934,
+        2.268743333816528,
+        1.441002168059349
+      ],
+      [
+        7.269522972106934,
+        1.7087433338165283,
+        1.0910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 1,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {
+      "ochre": {
+        "pixels": 120839,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "quarry": {
+        "pixels": 123369,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "patina": {
+        "pixels": 102842,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 196595,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+        "pixels": 118,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "cedar": {
+        "pixels": 30362,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      },
+      "flags": {
+        "pixels": 5638,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      },
+      "bronze": {
+        "pixels": 7068,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "freestone": {
+        "pixels": 152812,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 5866,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "fired": {
+        "pixels": 131151,
+        "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "smoked": {
+        "pixels": 54715,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "splash": {
+        "pixels": 9425,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "bcf055241f350f1f40076e0766a825edfe5e30f7932603462ce2219dfa94b805",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Ulvarys-LedgerShelf-mid-grey.jpg": {
+    "triangles": 39674,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+    "mesh": "a4a28f1f4500b04e60894cc8933a6d1b7ea337132a5d4b56647b7780bed54a6d",
+    "view": [
+      [
+        4.599522972106934,
+        2.268743333816528,
+        1.441002168059349
+      ],
+      [
+        7.269522972106934,
+        1.7087433338165283,
+        1.0910021680593491
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 1,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 1,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "4b8fb99fab63f9602953548486f3061e962171e5b444c6b78c4641619cfcd20c",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Riana-LedgerShelf.jpg": {
+    "triangles": 147003,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "fbe6013624f8e6216efec0989be0569e744cb7c14cba124bac10a5f3be750b97",
+    "mesh": "8d3b0621afcfced9977331d74f5b8759aba4e8ee7b017d36a933bfbf1c70a8f9",
+    "view": [
+      [
+        1.399590873718262,
+        2.268767175674438,
+        1.4428358602523803
+      ],
+      [
+        4.069590873718262,
+        1.7087671756744385,
+        1.0928358602523804
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": false,
+    "covered": 940800,
+    "reverse": 0,
+    "materials": {
+      "ochre": {
+        "pixels": 123305,
+        "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+        "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+      },
+      "quarry": {
+        "pixels": 109337,
+        "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+        "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+      },
+      "patina": {
+        "pixels": 100578,
+        "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+        "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+      },
+      "oak": {
+        "pixels": 194990,
+        "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+        "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      },
+      "endgrain": {
+        "pixels": 107,
+        "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+        "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      },
+      "iron": {
+        "pixels": 15996,
+        "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+        "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      },
+      "cedar": {
+        "pixels": 29878,
+        "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+        "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      },
+      "flags": {
+        "pixels": 1437,
+        "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+        "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+      },
+      "freestone": {
+        "pixels": 152470,
+        "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+        "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+      },
+      "glaze": {
+        "pixels": 5499,
+        "colour": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+        "normal": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a"
+      },
+      "bronze": {
+        "pixels": 7771,
+        "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+        "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+      },
+      "fired": {
+        "pixels": 142908,
+        "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "smoked": {
+        "pixels": 46710,
+        "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+        "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+      },
+      "splash": {
+        "pixels": 9814,
+        "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+        "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+      }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "f7752114f1fbc32cf7e71eec4524624277e5dd420dae2215be483179e6edd339",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  },
+  "Riana-LedgerShelf-grey.jpg": {
+    "triangles": 147003,
+    "placed": 3,
+    "culled": 0,
+    "atlas": "fbe6013624f8e6216efec0989be0569e744cb7c14cba124bac10a5f3be750b97",
+    "mesh": "8d3b0621afcfced9977331d74f5b8759aba4e8ee7b017d36a933bfbf1c70a8f9",
+    "view": [
+      [
+        1.399590873718262,
+        2.268767175674438,
+        1.4428358602523803
+      ],
+      [
+        4.069590873718262,
+        1.7087671756744385,
+        1.0928358602523804
+      ],
+      26
+    ],
+    "width": 1120,
+    "height": 840,
+    "level": 0,
+    "grey": true,
+    "covered": 940800,
+    "reverse": 0,
+    "materials": {},
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 6,
+    "frustumPaddingMetres": 20.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+      0.32121893763542175,
+      -0.6094923615455627,
+      0.7248017191886902
+    ],
+    "image": "879dfdaa06ba70aa2f49de0ebd73d25acdbe6bf8a857c3084847b006c92b14b2",
+    "kind": "daylight material diagnostic, actual complete room atlas; not installed room light",
+    "context": "current source room with fixed shelf"
+  }
+}

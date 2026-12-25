@@ -1,0 +1,67 @@
+{
+  "packed/atlas/city.json": {
+    "baseline": "c02b2fe711bea2af78a21e88c0a2f869196b3f4021de10055b8b0693679c7ac6",
+    "final": "c02b2fe711bea2af78a21e88c0a2f869196b3f4021de10055b8b0693679c7ac6",
+    "same": true
+  },
+  "packed/atlas/city0.bin": {
+    "baseline": "7571cfa796bd7c496ad70dcaad8a3ffd5cbda29990a3d30a2af8edf3b69219d3",
+    "final": "7571cfa796bd7c496ad70dcaad8a3ffd5cbda29990a3d30a2af8edf3b69219d3",
+    "same": true
+  },
+  "packed/atlas/city1.bin": {
+    "baseline": "81c6703dd1a15b124f17961c15a7b81551b340587565ca5b21513eb3563df491",
+    "final": "81c6703dd1a15b124f17961c15a7b81551b340587565ca5b21513eb3563df491",
+    "same": true
+  },
+  "nifs/MothWater-lod4.nif": {
+    "baseline": "a91d35b32885e8de32c26aa77ae9395f76f660366aa13709b06df08f1e090633",
+    "final": "a91d35b32885e8de32c26aa77ae9395f76f660366aa13709b06df08f1e090633",
+    "same": true
+  },
+  "nifs/MothWatch-lod4.nif": {
+    "baseline": "edb0eb932aa832bf7ae22860f0090aa341c16e9b554b2fee7ad2831ecf8fa368",
+    "final": "edb0eb932aa832bf7ae22860f0090aa341c16e9b554b2fee7ad2831ecf8fa368",
+    "same": true
+  },
+  "nifs/MothTower-lod4.nif": {
+    "baseline": "ade7c33647d8ab2c541a6b1bde546211d1bd8c890e2b2a9f7b0bec057d8a11bd",
+    "final": "ade7c33647d8ab2c541a6b1bde546211d1bd8c890e2b2a9f7b0bec057d8a11bd",
+    "same": true
+  },
+  "nifs/MothReturn-lod4.nif": {
+    "baseline": "c8c87b49324d703180fabf7243e0c1ca132bf9aa445b3d2ebdb1fb8e143971bf",
+    "final": "c8c87b49324d703180fabf7243e0c1ca132bf9aa445b3d2ebdb1fb8e143971bf",
+    "same": true
+  },
+  "nifs/MothEast-lod4.nif": {
+    "baseline": "1fbe6c999740baa2e0c443a2e129a507ad2880531f5618e437f9163cba89e842",
+    "final": "1fbe6c999740baa2e0c443a2e129a507ad2880531f5618e437f9163cba89e842",
+    "same": true
+  },
+  "nifs/MothBay-lod4.nif": {
+    "baseline": "c7389c9396f27af1e214158bf6a992ad9ebe2bc7bb569ad6caa269877eba042d",
+    "final": "c7389c9396f27af1e214158bf6a992ad9ebe2bc7bb569ad6caa269877eba042d",
+    "same": true
+  },
+  "LOD4/far-near.jpg": {
+    "baseline": "74f629e4f4446f79c998bb68c4597131480e37dc533ef6bc80bda1823c6be772",
+    "final": "74f629e4f4446f79c998bb68c4597131480e37dc533ef6bc80bda1823c6be772",
+    "same": true
+  },
+  "LOD4/alternate-near.jpg": {
+    "baseline": "0111b133e05eeacaa548822859013053006582c987edd1239e9160e259a45c85",
+    "final": "0111b133e05eeacaa548822859013053006582c987edd1239e9160e259a45c85",
+    "same": true
+  },
+  "LOD4/primary-grey.jpg": {
+    "baseline": "5d24bb6cb66b9aa0a0c4378ebb2148eb2427af2133bc617e4b9efc4bf9c4234b",
+    "final": "5d24bb6cb66b9aa0a0c4378ebb2148eb2427af2133bc617e4b9efc4bf9c4234b",
+    "same": true
+  },
+  "LOD4/primary-near.jpg": {
+    "baseline": "25c6911c3f9f52e6ec41bc262684c9286060df5b6fb18c0b9dfd0441a22102b5",
+    "final": "25c6911c3f9f52e6ec41bc262684c9286060df5b6fb18c0b9dfd0441a22102b5",
+    "same": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "triangles": 89410,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "914e22711669c04259f4db798dd477ce566b496a92891f9eb9522b1e09d6d900",
+ "mesh": "e721e761fa66e52d4bba358617ac04240182b52a16e9d1859d3b92cc4365d055",
+ "view": [
+  [
+   -3.844,
+   0.389,
+   1.234
+  ],
+  [
+   1.083,
+   -0.072,
+   1.054
+  ],
+  19
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 4,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "QueenHold",
+ "roomRevision": "9042548997c4773c1f2dcbc29f7237ff28e516b25d1512ab31b9e63be7c0dcd3",
+ "viewName": "Coast",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/QueenHold/atlas/views.json",
+ "viewsSha": "a3f6a0d767a9b3e4f2822521b814f14804af02cefc92e585c00a8c06182ea366",
+ "jpegSha": "29c69f02c2f4d64fe014e2362285d5e20bd41a749bfbda7769a12920c809ce24",
+ "materialsRoot": "/workspace/baymaps"
+}

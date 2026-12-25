@@ -1,0 +1,332 @@
+{
+  "schema": "thorn-district-v1",
+  "district": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+  "fort": [
+    -245,
+    -35
+  ],
+  "cityHosts": 48,
+  "publicSpaces": 51,
+  "roomBriefs": {
+    "Canal01": {
+      "parts": [
+        "Canal01",
+        "Canal01Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal02": {
+      "parts": [
+        "Canal02",
+        "Canal02Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal03": {
+      "parts": [
+        "Canal03",
+        "Canal03Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal04": {
+      "parts": [
+        "Canal04",
+        "Canal04Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal05": {
+      "parts": [
+        "Canal05",
+        "Canal05Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal06": {
+      "parts": [
+        "Canal06"
+      ],
+      "status": "new section required"
+    },
+    "Canal07": {
+      "parts": [
+        "Canal07"
+      ],
+      "status": "new section required"
+    },
+    "Canal08": {
+      "parts": [
+        "Canal08",
+        "Canal08Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal09": {
+      "parts": [
+        "Canal09"
+      ],
+      "status": "new section required"
+    },
+    "Canal10": {
+      "parts": [
+        "Canal10"
+      ],
+      "status": "new section required"
+    },
+    "Canal11": {
+      "parts": [
+        "Canal11"
+      ],
+      "status": "new section required"
+    },
+    "Canal12": {
+      "parts": [
+        "Canal12"
+      ],
+      "status": "new section required"
+    },
+    "Canal13": {
+      "parts": [
+        "Canal13"
+      ],
+      "status": "new section required"
+    },
+    "Canal14": {
+      "parts": [
+        "Canal14"
+      ],
+      "status": "new section required"
+    },
+    "Canal15": {
+      "parts": [
+        "Canal15"
+      ],
+      "status": "new section required"
+    },
+    "Canal16": {
+      "parts": [
+        "Canal16"
+      ],
+      "status": "new section required"
+    },
+    "Canal17": {
+      "parts": [
+        "Canal17"
+      ],
+      "status": "new section required"
+    },
+    "Canal18": {
+      "parts": [
+        "Canal18"
+      ],
+      "status": "new section required"
+    },
+    "Canal19": {
+      "parts": [
+        "Canal19"
+      ],
+      "status": "new section required"
+    },
+    "Canal20": {
+      "parts": [
+        "Canal20"
+      ],
+      "status": "new section required"
+    },
+    "Canal21": {
+      "parts": [
+        "Canal21"
+      ],
+      "status": "new section required"
+    },
+    "Canal22": {
+      "parts": [
+        "Canal22"
+      ],
+      "status": "new section required"
+    },
+    "Canal23": {
+      "parts": [
+        "Canal23"
+      ],
+      "status": "new section required"
+    },
+    "Canal24": {
+      "parts": [
+        "Canal24",
+        "Canal24Return1"
+      ],
+      "status": "new section required"
+    },
+    "Canal25": {
+      "parts": [
+        "Canal25",
+        "Canal25Return1",
+        "Canal25Return2"
+      ],
+      "status": "new section required"
+    },
+    "Canal26": {
+      "parts": [
+        "Canal26"
+      ],
+      "status": "new section required"
+    },
+    "Canal27": {
+      "parts": [
+        "Canal27"
+      ],
+      "status": "new section required"
+    },
+    "Canal28": {
+      "parts": [
+        "Canal28"
+      ],
+      "status": "new section required"
+    },
+    "Cardruhn": {
+      "parts": [
+        "Cardruhn"
+      ],
+      "status": "new section required"
+    },
+    "ConclaveOne": {
+      "parts": [
+        "ConclaveOne"
+      ],
+      "status": "new section required"
+    },
+    "DockTavern": {
+      "parts": [
+        "DockTavern"
+      ],
+      "status": "new section required"
+    },
+    "GuildGranary": {
+      "parts": [
+        "GuildGranary"
+      ],
+      "status": "new section required"
+    },
+    "HideStore": {
+      "parts": [
+        "HideStore"
+      ],
+      "status": "new section required"
+    },
+    "MerchantHall": {
+      "parts": [
+        "MerchantHall"
+      ],
+      "status": "new section required"
+    },
+    "MothArms": {
+      "parts": [],
+      "status": "new section required"
+    },
+    "MothBarracks": {
+      "parts": [],
+      "status": "new section required"
+    },
+    "MothBond": {
+      "parts": [],
+      "status": "new section required"
+    },
+    "MothCaptain": {
+      "parts": [],
+      "status": "new section required"
+    },
+    "Nine": {
+      "parts": [
+        "Nine",
+        "NineReturn1"
+      ],
+      "status": "new section required"
+    },
+    "OldKeep": {
+      "parts": [
+        "OldKeep",
+        "OldKeepReturn1"
+      ],
+      "status": "new section required"
+    },
+    "ResinShop": {
+      "parts": [
+        "ResinShop",
+        "ResinShopReturn1"
+      ],
+      "status": "new section required"
+    },
+    "Riana": {
+      "parts": [
+        "Riana"
+      ],
+      "status": "new section required"
+    },
+    "SaintRoris": {
+      "parts": [
+        "SaintRoris",
+        "SaintRorisReturn1"
+      ],
+      "status": "new section required"
+    },
+    "StoneMarket": {
+      "parts": [
+        "StoneMarket"
+      ],
+      "status": "new section required"
+    },
+    "TearFactors": {
+      "parts": [
+        "TearFactors"
+      ],
+      "status": "new section required"
+    },
+    "ThornPalace": {
+      "parts": [
+        "ThornPalace"
+      ],
+      "status": "new section required"
+    },
+    "TollClerk": {
+      "parts": [
+        "TollClerk",
+        "TollClerkReturn1"
+      ],
+      "status": "new section required"
+    },
+    "TwoLanterns": {
+      "parts": [
+        "TwoLanterns",
+        "TwoLanternsReturn1"
+      ],
+      "status": "new section required"
+    },
+    "Ulvarys": {
+      "parts": [
+        "Ulvarys"
+      ],
+      "status": "new section required"
+    },
+    "Vicecanons": {
+      "parts": [
+        "Vicecanons"
+      ],
+      "status": "new section required"
+    },
+    "Votives": {
+      "parts": [
+        "Votives"
+      ],
+      "status": "new section required"
+    },
+    "WestForge": {
+      "parts": [
+        "WestForge"
+      ],
+      "status": "new section required"
+    }
+  },
+  "scope": "L1 survey only. No constructed rooms, collision or game placements."
+}

@@ -1,0 +1,149 @@
+{
+ "shell": "HideYard",
+ "title": "HideYard",
+ "outdoors": true,
+ "world": [
+  216311.6,
+  165319.7,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the tanners",
+ "arrival": [
+  -1.645,
+  -11.259,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Arrival",
+   "kind": "way in",
+   "position": [
+    -1.79,
+    -12.248,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -1.645,
+    -11.259,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "ShipQuay",
+   "kind": "way in",
+   "position": [
+    8.408,
+    5.75,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    7.583,
+    5.186,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "YardCut",
+   "kind": "way in",
+   "position": [
+    0.679,
+    7.711,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.591,
+    6.715,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "stand": [
+   -0.99,
+   -1.75,
+   0.0
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "hide-frame-1-spot",
+   "position": [
+    -2.97,
+    4.394,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    1.52,
+    1.7,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "hide-frame-2-spot",
+   "position": [
+    -2.97,
+    -1.039,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    1.52,
+    1.7,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "tall-jar-1-spot",
+   "position": [
+    -3.463,
+    -9.805,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    0.56,
+    0.71,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.99,
+    -12.25,
+    0.0
+   ],
+   "hi": [
+    8.41,
+    7.95,
+    4.0
+   ],
+   "floor": 122.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

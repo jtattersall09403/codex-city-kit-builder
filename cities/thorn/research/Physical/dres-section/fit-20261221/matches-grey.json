@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Springing corbel",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   0.32916666666666666,
+   0.3972222222222222
+  ],
+  "note": "The stepped stone bears on a taper. Its jade inset sits high against the rib, leaving a plain broad face.",
+  "missing": false,
+  "defects": [
+   "Lower the insert and return the gilt line."
+  ]
+ },
+ "B1": {
+  "feature": "Door crown",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.17916666666666667,
+   0.06666666666666667,
+   0.375,
+   0.3736111111111111
+  ],
+  "note": "Two rings converge on a projecting jade diamond. The opening below the key is plain plaster.",
+  "missing": false,
+  "defects": [
+   "Check the underside and carved step depths in front view."
+  ]
+ },
+ "C1": {
+  "feature": "Rib underside",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.43645833333333334,
+   0.0,
+   0.3458333333333333,
+   0.3902777777777778
+  ],
+  "note": "Long bronze stripe stays continuous. The straight span has no study-like voussoir rhythm.",
+  "missing": false,
+  "defects": [
+   "Give the span a joint rhythm and turn the soffit at its seat."
+  ]
+ },
+ "D1": {
+  "feature": "Rib against ceiling",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.6666666666666666,
+   0.0,
+   0.3333333333333333,
+   0.41944444444444445
+  ],
+  "note": "The radial streak is gone. The large brown patch dominates the uninterrupted plaster.",
+  "missing": false,
+  "defects": [
+   "Localise wear to the perimeter and roof leaks."
+  ]
+ },
+ "A2": {
+  "feature": "Ochre field beside left jamb",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.25555555555555554,
+   0.3333333333333333,
+   0.4305555555555556
+  ],
+  "note": "Panel outlines run down into the horizontal band without the little square return. Dark blots compete with the inlay.",
+  "missing": false,
+  "defects": [
+   "Add stop motifs and reduce damp above the dado."
+  ]
+ },
+ "B2": {
+  "feature": "Double leaf",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.20416666666666666,
+   0.2875,
+   0.35104166666666664,
+   0.4625
+  ],
+  "note": "Rings, plates and studded straps are distinct in grey. They darken almost to the board value.",
+  "missing": false,
+  "defects": [
+   "Check forced mid hardware and verify actual use clearance."
+  ]
+ },
+ "C2": {
+  "feature": "Paired window recesses",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.4479166666666667,
+   0.2625,
+   0.3,
+   0.42083333333333334
+  ],
+  "note": "Both ledges and paired brackets read. The nearer arch runs up against the rib. The panes give no impression of daylight.",
+  "missing": false,
+  "defects": [
+   "Inspect the head junction and check a lit regional pane."
+  ]
+ },
+ "D2": {
+  "feature": "Wall return",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.6666666666666666,
+   0.2638888888888889,
+   0.3333333333333333,
+   0.41944444444444445
+  ],
+  "note": "The line continues above the stone base. The vertical bars terminate through it and the quarry pattern dominates the adjacent pane.",
+  "missing": false,
+  "defects": [
+   "Turn the corners and check the window at the oblique angle."
+  ]
+ },
+ "A3": {
+  "feature": "Left plinth",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.5819444444444445,
+   0.321875,
+   0.41805555555555557
+  ],
+  "note": "A gap splits the lower strip. Its sharp ends stand out against the continuous dark floor border.",
+  "missing": false,
+  "defects": [
+   "Resolve the toe course and recheck the wall foot."
+  ]
+ },
+ "B3": {
+  "feature": "Threshold and lower straps",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.21041666666666667,
+   0.5805555555555556,
+   0.35104166666666664,
+   0.41944444444444445
+  ],
+  "note": "The dark strip continues across both leaves. Paving seams are straight with little edge wear.",
+  "missing": false,
+  "defects": [
+   "Verify the load threshold and weather the actual route."
+  ]
+ },
+ "C3": {
+  "feature": "Floor behind window",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.45729166666666665,
+   0.55,
+   0.3145833333333333,
+   0.43333333333333335
+  ],
+  "note": "A single very light repair cuts into a grid of stretched streaks. The grey joints lack chips.",
+  "missing": false,
+  "defects": [
+   "Recheck the floor UV aspect and introduce worn corners."
+  ]
+ },
+ "D3": {
+  "feature": "Right floor border",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.6708333333333333,
+   0.5486111111111112,
+   0.32916666666666666,
+   0.4486111111111111
+  ],
+  "note": "The red return is thin but visible. Slab streaks line up across parallel courses.",
+  "missing": false,
+  "defects": [
+   "Orient the stone grain per slab and inspect the far edge."
+  ]
+ }
+}

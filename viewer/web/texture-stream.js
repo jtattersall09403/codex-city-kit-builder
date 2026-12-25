@@ -34,7 +34,7 @@ function placeholder(slot,name,preview){
   texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
   texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
  }
- const empty=name==='leafcards'&&slot==='map';
+ const empty=(name==='leafcards'||name==='ricecards')&&slot==='map';
  const t=new T.DataTexture(new Uint8Array(empty?[0,0,0,0]:colors[slot]),1,1);
  if(slot==='map')t.colorSpace=T.SRGBColorSpace;
  t.needsUpdate=true;return t;

@@ -1,0 +1,2589 @@
+{
+ "checker": "2da3e52125d1ace19686c4435bb39712107eae2922f7ee7d3684ec164ca36517",
+ "writer": null,
+ "revision": "cf9ca4688cdb562946e97efd4b0272c8f90a9ef2ee851ad753ce6cc4245f9daa",
+ "control": "c598adcc937b91a8315765778e8cef8ed119f73f6d357c58de011b402e1f6b01",
+ "room": "4779c149427c3278a5e378a091dc8fc947b5f6606b7135bd5fe1cd4a45ad6ffe",
+ "unchanged": {
+  "arrival": true,
+  "slot": true,
+  "transform": true,
+  "exteriorPose": true,
+  "reserves": false,
+  "checks": false,
+  "routes": true,
+  "services": true,
+  "references": true
+ },
+ "socketsRemoved": [
+  [
+   "reserve-single-bed",
+   3.2,
+   2.36,
+   0.0131,
+   0.0
+  ],
+  [
+   "reserve-wake",
+   3.2,
+   1.32,
+   0.0131,
+   0.0
+  ]
+ ],
+ "socketsAdded": [
+  [
+   "reserve-single-bed",
+   3.2,
+   2.36,
+   0.0101,
+   0.0
+  ],
+  [
+   "reserve-wake",
+   3.2000000000000006,
+   1.3200000000000003,
+   0.009,
+   0.0
+  ]
+ ],
+ "markers": {
+  "arrival": [
+   -4.440892098500626e-16,
+   -2.0280000000000005,
+   0.032
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.018
+  ],
+  "resident access": [
+   -3.2000000000000006,
+   -0.9900000000000002,
+   0.017
+  ],
+  "wake": [
+   3.2000000000000006,
+   1.3200000000000003,
+   0.009
+  ]
+ },
+ "objects": [
+  "reserves/0/household chest",
+  "reserves/2/single bed"
+ ],
+ "conflicts": [],
+ "actorM": {
+  "height": 1.8285714285714285,
+  "radius": 0.45714285714285713,
+  "step": 0.45714285714285713,
+  "grid": 0.05714285714285714
+ },
+ "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+ "scans": {
+  "sourceCollision": {
+   "clearance": {},
+   "blocked": [],
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.0101,
+     "median": -0.0101,
+     "p90": -0.0101,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       10.1,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.009,
+     "median": -0.009,
+     "p90": -0.009,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       9.0,
+       9.0
+      ]
+     }
+    }
+   },
+   "routes": {
+    "empty": {
+     "triangles": 4020,
+     "spans": 26530,
+     "public": {
+      "islands": 6,
+      "arrivalSpans": 12181
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 113,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 4044,
+     "spans": 25149,
+     "public": {
+      "islands": 5,
+      "arrivalSpans": 10763
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 115,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    }
+   },
+   "triangles": 4020,
+   "sha256": "6d0ccb0fca3e2368ee4153875bba79af6804ab3d8decf10419b38f15332e17ff",
+   "boundary": {
+    "west": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      -4.8,
+      -3.2,
+      0.0
+     ]
+    },
+    "east": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      4.8,
+      -3.066,
+      0.0
+     ]
+    },
+    "south": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      -4.8,
+      -3.2,
+      0.0
+     ]
+    },
+    "north": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      4.666,
+      3.2,
+      0.0
+     ]
+    }
+   },
+   "bearing": {
+    "-1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.78,
+       2.78
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     }
+    },
+    "-1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.78,
+       2.78
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     }
+    },
+    "1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.78,
+       2.78
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     }
+    },
+    "1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.78,
+       2.78
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 99,
+      "range": []
+     }
+    }
+   },
+   "windowLedges": {
+    "undersideM": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      0.926,
+      0.926
+     ]
+    },
+    "supportM": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      0.964,
+      0.964
+     ]
+    },
+    "gapMm": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      -37.999997,
+      -37.999989
+     ]
+    }
+   }
+  },
+  "sourceNear": {
+   "clearance": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/patina",
+      "intersections": 0,
+      "baseContacts": 39,
+      "riseMm": 3
+     },
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 6,
+      "riseMm": 2
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/patina",
+      "intersections": 0,
+      "baseContacts": 41,
+      "riseMm": 3
+     }
+    ]
+   },
+   "blocked": [],
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.00592,
+     "p90": -0.005078,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.785327,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006601,
+     "median": -0.00626,
+     "p90": -0.005636,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.301849,
+       6.788309
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000315,
+     "median": 0.001046,
+     "p90": 0.001459,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.980344,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001481,
+     "median": 0.001777,
+     "p90": 0.002274,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.571685,
+       -1.280546
+      ]
+     }
+    }
+   },
+   "routes": {
+    "empty": {
+     "triangles": 39713,
+     "spans": 26333,
+     "public": {
+      "islands": 6,
+      "arrivalSpans": 11984
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 113,
+      "missed": 0,
+      "range": [
+       2.724499,
+       3.271032
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 39737,
+     "spans": 24951,
+     "public": {
+      "islands": 5,
+      "arrivalSpans": 10586
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 115,
+      "missed": 0,
+      "range": [
+       2.724499,
+       3.271032
+      ]
+     }
+    }
+   },
+   "triangles": 39713,
+   "sha256": "57ce6a54b495e42034928e8651e62b38454857198dbe39b7ec2f4f2e06eb4cf4",
+   "boundary": {
+    "west": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      -4.8,
+      -3.070094,
+      0.005274
+     ]
+    },
+    "east": {
+     "over10mm": 0,
+     "maximumMm": 0.937,
+     "worstM": [
+      4.800938,
+      3.056577,
+      1.029093
+     ]
+    },
+    "south": {
+     "over10mm": 0,
+     "maximumMm": 0.147,
+     "worstM": [
+      4.669001,
+      -3.200147,
+      2.836332
+     ]
+    },
+    "north": {
+     "over10mm": 0,
+     "maximumMm": 1.315,
+     "worstM": [
+      4.631553,
+      3.201315,
+      0.610158
+     ]
+    }
+   },
+   "bearing": {
+    "-1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.760094,
+       2.760679
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780355,
+       2.781575
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -20.95015,
+       -20.207487
+      ]
+     }
+    },
+    "-1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.760503,
+       2.761687
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780454,
+       2.781943
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -21.357227,
+       -19.479182
+      ]
+     }
+    },
+    "1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.759972,
+       2.760937
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.7803,
+       2.781446
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -21.473534,
+       -19.388124
+      ]
+     }
+    },
+    "1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.759878,
+       2.761728
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780158,
+       2.780871
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -20.99286,
+       -18.436395
+      ]
+     }
+    }
+   },
+   "windowLedges": {
+    "undersideM": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      0.923413,
+      0.927888
+     ]
+    },
+    "supportM": {
+     "samples": 1134,
+     "missed": 1134,
+     "range": []
+    },
+    "gapMm": {
+     "samples": 1134,
+     "missed": 1134,
+     "range": []
+    }
+   },
+   "vaultM": {
+    "-3.2": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.270187,
+      3.271268
+     ]
+    },
+    "-1.6": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      2.735787,
+      2.736092
+     ]
+    },
+    "0": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.270853,
+      3.27121
+     ]
+    },
+    "1.6": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      2.735273,
+      2.735986
+     ]
+    },
+    "3.2": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.269026,
+      3.26962
+     ]
+    }
+   }
+  },
+  "sourceMid": {
+   "clearance": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/patina",
+      "intersections": 0,
+      "baseContacts": 31,
+      "riseMm": 3
+     },
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 5,
+      "riseMm": 2
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/patina",
+      "intersections": 0,
+      "baseContacts": 32,
+      "riseMm": 3
+     }
+    ]
+   },
+   "blocked": [],
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.01277,
+     "median": -0.005858,
+     "p90": -0.005131,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.836267,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006582,
+     "median": -0.006241,
+     "p90": -0.005569,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.214279,
+       6.759327
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000414,
+     "median": 0.00111,
+     "p90": 0.001434,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.950016,
+       0.183371
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001487,
+     "median": 0.001781,
+     "p90": 0.002236,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.570024,
+       -1.327681
+      ]
+     }
+    }
+   },
+   "routes": {
+    "empty": {
+     "triangles": 13324,
+     "spans": 26329,
+     "public": {
+      "islands": 6,
+      "arrivalSpans": 11980
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 113,
+      "missed": 0,
+      "range": [
+       2.7245,
+       3.271018
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 13348,
+     "spans": 24943,
+     "public": {
+      "islands": 5,
+      "arrivalSpans": 10581
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         3.2,
+         -1.94286,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.499
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      }
+     },
+     "sampledCentreHeadroomM": {
+      "samples": 115,
+      "missed": 0,
+      "range": [
+       2.7245,
+       3.271018
+      ]
+     }
+    }
+   },
+   "triangles": 13324,
+   "sha256": "b62be8472e481bf649b441a066f288238ff3a9b9ba7f137a0bb1a07991c23277",
+   "boundary": {
+    "west": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      -4.8,
+      -3.065211,
+      0.0
+     ]
+    },
+    "east": {
+     "over10mm": 0,
+     "maximumMm": 0.907,
+     "worstM": [
+      4.800908,
+      -3.099981,
+      0.908227
+     ]
+    },
+    "south": {
+     "over10mm": 0,
+     "maximumMm": 0.0,
+     "worstM": [
+      -3.778551,
+      -3.2,
+      0.0
+     ]
+    },
+    "north": {
+     "over10mm": 0,
+     "maximumMm": 1.087,
+     "worstM": [
+      4.624944,
+      3.201087,
+      0.603696
+     ]
+    }
+   },
+   "bearing": {
+    "-1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.759568,
+       2.760595
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780188,
+       2.781297
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -20.808067,
+       -20.505816
+      ]
+     }
+    },
+    "-1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.76092,
+       2.762131
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780773,
+       2.782216
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -21.261256,
+       -19.091215
+      ]
+     }
+    },
+    "1.6,-2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.760691,
+       2.761235
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.780217,
+       2.78119
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -20.494245,
+       -18.982328
+      ]
+     }
+    },
+    "1.6,2.96": {
+     "ribSoffitM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.759924,
+       2.761021
+      ]
+     },
+     "capTopM": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       2.779934,
+       2.780573
+      ]
+     },
+     "gapMm": {
+      "samples": 99,
+      "missed": 0,
+      "range": [
+       -20.646833,
+       -19.290838
+      ]
+     }
+    }
+   },
+   "windowLedges": {
+    "undersideM": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      0.923489,
+      0.928128
+     ]
+    },
+    "supportM": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      0.960492,
+      0.967267
+     ]
+    },
+    "gapMm": {
+     "samples": 1134,
+     "missed": 0,
+     "range": [
+      -40.320026,
+      -34.947187
+     ]
+    }
+   },
+   "vaultM": {
+    "-3.2": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.27015,
+      3.271204
+     ]
+    },
+    "-1.6": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      2.735784,
+      2.736099
+     ]
+    },
+    "0": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.270848,
+      3.271188
+     ]
+    },
+    "1.6": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      2.735294,
+      2.735994
+     ]
+    },
+    "3.2": {
+     "samples": 53,
+     "missed": 0,
+     "range": [
+      3.268986,
+      3.269547
+     ]
+    }
+   }
+  }
+ }
+}

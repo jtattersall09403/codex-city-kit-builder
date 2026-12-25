@@ -1,0 +1,28 @@
+{
+ "sourceCommit": "87f20c53ace8a7a4868c0661e938e94f5044e1f3",
+ "profile": "source",
+ "inputs": {
+  "cities/thorn/plan.json": "1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2",
+  "cities/gideon/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+  "kits/materials/scales.json": "f540e37f91d0fc337b048fe15efbc4e1f43b2c21a8f86d6aaf41d4befa306631"
+ },
+ "selectedOperators": {
+  "review/bearing.py": "4fa189b7c6580e18740f72757b1009e66c078f07f7c91eacc1bef07819d44967",
+  "kits/thornmarsh/dres_fittings.py": "e63496099a31fdac64459693f44eb3fb33410089009814b588721864d001e650",
+  "kits/core/fabric.py": "d748f73d06c9f3b5ebe0c9d3fc54467d484d268f44d683586f669b1833be58fd",
+  "kits/materials/finish.py": "755a0000e55d0f96051648a85dc5828bf8df11007a66052575d5fa47ccc85cb6",
+  "kits/blackwood/homestead.py": "3a8ddaf1f9e51cef712e380f0cdb7c34366e241b4026aa6844202c1e7d189c51",
+  "kits/thornmarsh/house.py": "3c13067cb9c78b5963d4c32b53de44ac0b7c243e4401503dd2850f2b9b7c9339",
+  "kits/blackwood/housing.py": "5c789db8111a4523f8d769f639a1d21245bf3044e6e8d6d4b53043384eeb7991",
+  "kits/core/relief.py": "7a95a21deafae1a760521e346e880a8a9d544e0f0b7de83e6e9d00f601c08717",
+  "review/roomcheck.py": "3f3dcf8be265faf29ca78ac4c416bb3eca9d5893b1a8f4b60e2cb48839ef544f",
+  "kits/core/roomkit.py": "7ef45d1201bba321799557d6ed4a4fedbd6465c24b3004b5196c69069a2a0362",
+  "review/screenray.py": "3368c5d3a48251d8f701212f8955b9baec9134e0f75a6684060f7960ac8519db",
+  "kits/core/settled_flags.py": "d5c77e1f149d12d2225ecf8060426ea34c22929397d31e252969ea571e29c8cc",
+  "kits/blackwood/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+  "kits/thornmarsh/thorn_lens.py": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "kits/thornmarsh/thorn_rooms.py": "791250e5c3bec63fe50f91011d063cec97ffd0acd2815ec6c30b5a70ffcff67b"
+ },
+ "preparedSourceCount": 487,
+ "preparedSourceSHA256": "c5a5bcc7834e4ddf6f1790c34bd48d655986e6faed99119336efce1f65aa8f22"
+}

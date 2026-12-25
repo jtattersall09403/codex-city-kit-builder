@@ -1,0 +1,772 @@
+{
+  "study": {
+    "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/study-original.png",
+    "sha256": "c085e7df1e8a9e068e98cb5c02f19caaf299b4ba676bf23b525940d6da04e6d5",
+    "file": "sources/c085e7df1e8a9e068e98cb5c02f19caaf299b4ba676bf23b525940d6da04e6d5.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/matches-near.json",
+    "file": "matches.json",
+    "sha256": "b66c5d2d62afeb0f3d98145f581723d2b8956308b92aeed79fe655f45ca5759a"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Empty blue background",
+      "note": "Upper-left sky is empty in both; this cell establishes background only. No built surface to compare. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera.",
+      "defects": [],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "565a68b6a2cd5b18da3960f9886d893ca81b1619fa6676eeee1017670ab98bf5"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "cb820e2d654edfe7639c2def5d0dcb0de567dacd834c054d9b11f20cb8eaedfe"
+      }
+    },
+    "B1": {
+      "feature": "Rear left tower crown",
+      "note": "Only the upper crown of the rear tower crosses the lower edge. Segmented crown preserves detached squared merlons and width. Small cap bevels omitted. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera.",
+      "defects": [
+        "cap trim omitted at world cut"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.25,
+        0,
+        0.25,
+        0.342
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "de8dd00ae9996d3b10ec91ff4f7da27651270148dd2400a4a82371a642f75b0b"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        0,
+        800,
+        411
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          400,
+          411
+        ],
+        "sha256": "f83546d238d7095578e61129122e09c1817f0c784e74df7dcf36487d6cae4b8f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "1934ce6303aaf47ff93513d43f708b200ba24fb861491658db161773a3f12af0"
+      }
+    },
+    "C1": {
+      "feature": "Empty blue background",
+      "note": "Upper central sky above rear ward and East arch matches empty background. No architectural feature merits credit. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera.",
+      "defects": [],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.5,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "987d45b1ee88ef9586041b5b66eacecefb650965b650811c786de21082bc9b75"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "a70f5152874018fec847f5fcef6675b194eaa8cb2671a88e5d61c140adf12e47"
+      }
+    },
+    "D1": {
+      "feature": "Empty blue background",
+      "note": "Upper right blue backdrop matches empty background. No built feature to grade. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera.",
+      "defects": [],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.75,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "ee1b2643ac9238800641224aa0f88eadca72d4f64483a3a08ec7b78428ea3312"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "452258e7bb184b6e623351bad8a44f8c260c655e68223acdfcef46079e0be045"
+      }
+    },
+    "A2": {
+      "feature": "Left watchtower crown, curtain and outer wall face",
+      "note": "Actual exterior front corner crenels and left curtain keep silhouette and opening gap. Reference has richer crown cornice and dressed corner quoins; world stone forms materially simplified. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera. In current LOD8, the front corner tower has continuous side mass and a wet lower band. The profile of broad merlons remains readable.",
+      "defects": [
+        "lost cornice profile and tower slits"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.05,
+        0.35,
+        0.225,
+        0.34
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "8fff353d320fd4d7781f84598fa8ffcab3f79a26925ecf4bc3b916a6116ce8b9"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        80,
+        420,
+        440,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          360,
+          408
+        ],
+        "sha256": "0edfcb90dd640fb5e060198be861e42cefbbc93a0008bb04fc71536704513fb4"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "81ac6088b2747d92e6d631c437ebdef467d45c7acbc86e2d6c123a78347cd453"
+      }
+    },
+    "B2": {
+      "feature": "Rear tower, hidden Water arch and front Watch canopy",
+      "note": "Actual rear tower, low arch and gate canopy align with generated subject. Crown separates merlons rather than deep beams. Gate canopy reduced to timber band; arch surrounds and slit recesses simplified. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera. Front canopy brown material remains, and broad shadow beneath its hoarding is visible. Generated canopy projects farther.",
+      "defects": [
+        "arch trim and recessed apertures smaller than near stock"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.255,
+        0.32,
+        0.25,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0802e40d16bd566d74e8993019561e9239f6073fcc2bf2c665fb36f22b9edc62"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        408,
+        384,
+        808,
+        804
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          400,
+          420
+        ],
+        "sha256": "6fa2d25b0e80139bc42e84786ae68a7a74b3eb05578a9e27ab045cf3ef0f7c88"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "521fea5282cfd6cd2c74332cc35f7053ae75dfac20c168e1a0495256b9cd0c43"
+      }
+    },
+    "C2": {
+      "feature": "Rear East arch, Watch gate upper body and foreground crown",
+      "note": "East arch remains open with measured width/height, matching gate and crown silhouette. Candidate leaves dark coarse material rather than contrasting voussoirs; depth is projected. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera. Prior source camera fixes arch clear height and stepped crown; generated study has a smoother arch. Lower silhouette projection still aligned.",
+      "defects": [
+        "no contrasting stone trim",
+        "world projection simplifies wall thickness"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.49,
+        0.33,
+        0.26,
+        0.36
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "76f6a40817e5731ada0b23ffae2365da3b796b38e96980fcfce6296badbae5c4"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        784,
+        396,
+        1200,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          416,
+          432
+        ],
+        "sha256": "ec9e953dee729686b9773368287bfea7f9d198d51ed8e424bbe60349ca117827"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2565,
+          1138
+        ],
+        "sha256": "6985694f701591ce0447d4eb623339939e053529b6398338dc648077a2e226e9"
+      }
+    },
+    "D2": {
+      "feature": "Rear right tower and long upper curtain",
+      "note": "Tower merlons remain separate and right side wall run continuous. Midsource crown molding, vertical repairs and material edges are reduced. Distinct foreground/right curtain joins aligned. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera. Right exterior has intact long wall and continuous side band; generated finish is lighter and greener.",
+      "defects": [
+        "cornice and repair definition reduced"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.75,
+        0.35,
+        0.16,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1828778ef2b81f773052b0518ece017d2fda22a3c5c121503df373927dcb1508"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        420,
+        1456,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          256,
+          420
+        ],
+        "sha256": "06fa7b3b259016fa29bbd10873387f8f68682a8a67d60e848991de7acb2caa6e"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6e25a383cef45963a7f8dea6602bf0b359fbc32aefc8713d8c35deba9e81de2c"
+      }
+    },
+    "A3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0,
+        0.8,
+        0.25,
+        0.2
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9a2978ade52735e7ab90dfc5f249e703d8b156497c4a438fb902d19fe36b084d"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        960,
+        400,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          400,
+          240
+        ],
+        "sha256": "e516fdcc1773a85b73fc7cb4143f45644ec78d61f3dc618d86d18e78ddeca753"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "29dbe9b26d2175fcf8a090ed0b18ec8d2172791170025fcd95a422ff7a81581c"
+      }
+    },
+    "B3": {
+      "feature": "Watch gate throat and front lower abutments",
+      "note": "Only lower pier/linked curtain edges enter this study tile. Candidate crop deliberately includes Watch arch and lower abutments for context. The open passage and splash band persist; no additional subject below these edges. Actual darkened foot band reads in texture and stepped thickness shows in grey.",
+      "defects": [
+        "voussoir relief and trim reduced"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.26,
+        0.55,
+        0.25,
+        0.22
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1c5efa39cb5dbc1d6c05e44d0bb867402a00ba6f245e087c1fbd0a7216db008c"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        416,
+        660,
+        816,
+        924
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          400,
+          264
+        ],
+        "sha256": "3f67bad2316146db2971691d902c1152b87da15fb0f78c4754d29485baa6dabe"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "79ec315bd6e837da1c6f521aa3244f4e2a6fa7dfa9c45e8e2bd8497895496c27"
+      }
+    },
+    "C3": {
+      "feature": "Foreground tower foot and wall return",
+      "note": "Wet base continuous from adjacent linked front curtain to tower foot after fix. Candidate corner extrusions simplify courses and gradient definition; silhouette still intact. Textured LOD8 pass uses coarser depth caps on Watch and East and capped depth 2 elsewhere, with the exact source camera. Lower base silhouette has continuous wet band and no new side-ray holes in the final cap policy. The new study has lighter olive staining.",
+      "defects": [
+        "stone course and water band transition coarsened"
+      ],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.485,
+        0.585,
+        0.27,
+        0.26
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cf9de6e4a6b824d7a389de69cf9dacf2d5bbb89ccf8e09aebf529872cedec6c2"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        776,
+        702,
+        1208,
+        1014
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          432,
+          312
+        ],
+        "sha256": "369ea1c4ff280833560201e09840aaa8238855425bb65af191270e3e04a99932"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "8820f176892f2b29fd9c515ef62ba04980337c9c468cb07450cee36b33bce6a8"
+      }
+    },
+    "D3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod8-primary-near.jpg",
+      "rect": [
+        0.88,
+        0.68,
+        0.12,
+        0.32
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "6e37855ba127386a7e62c15f571dad642f31678d3c40932eed3a106483534b3a"
+      },
+      "source": {
+        "path": "/tmp/thornfort-far20/publish/cities/thorn/research/Physical/fort-stock/world-lod-far/lod8-primary-near.jpg",
+        "sha256": "09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477",
+        "file": "sources/09671aced36ebea18a6cb25a3d2a2513f22542fe2748e0337487549f4a85f477.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1408,
+        816,
+        1600,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          192,
+          384
+        ],
+        "sha256": "771a2c71955f6f7a19462e7a20165ea2741cba7f75d521cd2af45ce07101a84c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f18d467e569011a32dddee031a417c412faf7e60d34f59855a993e0fa170e19e"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}
