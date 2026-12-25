@@ -6,7 +6,7 @@
    -607,
    -1212,
    -124,
-   199,
+   216,
    -591,
    508
   ]
@@ -18,7 +18,7 @@
    -702,
    -671,
    -150,
-   197,
+   209,
    -165,
    697
   ]
@@ -28,21 +28,21 @@
   "sig": "STAT",
   "obnd": [
    -1006,
-   -233,
+   -238,
    -147,
-   -285,
-   655,
-   669
+   -280,
+   656,
+   682
   ]
  },
  "ARGCbMinePool4": {
   "model": "Argonia\\Coldbrine\\ARGCbMinePool4.nif",
   "sig": "STAT",
   "obnd": [
-   -378,
+   -352,
    -264,
    -150,
-   215,
+   219,
    750,
    952
   ]
@@ -65,9 +65,9 @@
   "obnd": [
    510,
    -1212,
-   -80,
+   -119,
    1321,
-   -310,
+   -308,
    896
   ]
  },
@@ -75,24 +75,24 @@
   "model": "Argonia\\Coldbrine\\ARGCbMinePool7.nif",
   "sig": "STAT",
   "obnd": [
-   130,
-   -373,
+   142,
+   -352,
    -150,
-   560,
+   577,
    691,
-   942
+   730
   ]
  },
  "ARGCbMinePool8": {
   "model": "Argonia\\Coldbrine\\ARGCbMinePool8.nif",
   "sig": "STAT",
   "obnd": [
-   498,
-   -343,
+   515,
+   -339,
    -150,
    1305,
-   458,
-   894
+   441,
+   835
   ]
  },
  "ARGCbMineGalleries1": {
@@ -183,108 +183,48 @@
   "model": "Argonia\\Coldbrine\\ARGCbMineCrust1.nif",
   "sig": "STAT",
   "obnd": [
-   -619,
+   -752,
    -742,
-   -39,
-   16,
-   -308,
-   426
+   -23,
+   239,
+   108,
+   418
   ]
  },
  "ARGCbMineCrust2": {
   "model": "Argonia\\Coldbrine\\ARGCbMineCrust2.nif",
   "sig": "STAT",
   "obnd": [
-   -752,
-   -357,
+   -678,
+   75,
    -32,
-   -346,
-   65,
-   424
+   230,
+   713,
+   323
   ]
  },
  "ARGCbMineCrust3": {
   "model": "Argonia\\Coldbrine\\ARGCbMineCrust3.nif",
   "sig": "STAT",
   "obnd": [
-   -735,
-   37,
-   -39,
-   -363,
-   620,
-   425
+   199,
+   -652,
+   -18,
+   762,
+   61,
+   419
   ]
  },
  "ARGCbMineCrust4": {
   "model": "Argonia\\Coldbrine\\ARGCbMineCrust4.nif",
   "sig": "STAT",
   "obnd": [
-   -408,
-   228,
-   -32,
-   17,
-   726,
-   424
-  ]
- },
- "ARGCbMineCrust5": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust5.nif",
-  "sig": "STAT",
-  "obnd": [
-   7,
-   -734,
-   -30,
-   435,
-   -458,
-   425
-  ]
- },
- "ARGCbMineCrust6": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust6.nif",
-  "sig": "STAT",
-  "obnd": [
-   384,
-   -585,
-   -36,
-   718,
-   -135,
-   428
-  ]
- },
- "ARGCbMineCrust7": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust7.nif",
-  "sig": "STAT",
-  "obnd": [
-   553,
-   -172,
-   -32,
+   212,
+   29,
+   -29,
    762,
-   231,
-   422
-  ]
- },
- "ARGCbMineCrust8": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust8.nif",
-  "sig": "STAT",
-  "obnd": [
-   7,
-   436,
-   -38,
-   379,
    722,
-   425
-  ]
- },
- "ARGCbMineCrust9": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust9.nif",
-  "sig": "STAT",
-  "obnd": [
-   338,
-   190,
-   -28,
-   695,
-   595,
-   424
+   419
   ]
  },
  "ARGCbMineStair": {
@@ -388,9 +328,9 @@
   "sig": "STAT",
   "obnd": [
    -3241,
-   1212,
+   1260,
    62,
-   -2132,
+   -2157,
    2444,
    287
   ]
@@ -399,7 +339,7 @@
   "model": "Argonia\\Coldbrine\\ARGCbMineBroken2.nif",
   "sig": "STAT",
   "obnd": [
-   -2147,
+   -2180,
    -293,
    17,
    -225,

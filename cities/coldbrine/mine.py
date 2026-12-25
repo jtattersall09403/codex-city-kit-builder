@@ -6,10 +6,13 @@
     the burrow     gnawed round and smooth: the lair, the way out to the hollow
     the gallery    behind a rough wall with a door in it: where nine lie
 """
+import copy
 import math
 import pickle
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 import stock
 
@@ -213,6 +216,13 @@ def rims(M, g):
             if j-i >= 3:
                 k = np.arange(i, j+1)
                 fade = np.clip(np.minimum(k-i, j-k)/4., .04, 1)**.7 if j-i < n-1 else np.ones(len(k))
+                out_ = U.at(np.stack([(lie[k]-o[k]*.5)*np.cos(A[k]), (lie[k]-o[k]*.5)*np.sin(A[k]), zz[k]+.03], -1)) < 0      # where the rock has swallowed half the shelf only slivers of it would show: none there
+                parts = [q_ for q_ in np.split(np.arange(len(k)), np.flatnonzero(np.diff(out_.astype(int)))+1) if out_[q_[0]] and len(q_) > 3]
+                shown = np.zeros(len(k), bool)
+                for q_ in parts:
+                    shown[q_] = True
+                    if len(q_) < len(k):
+                        fade[q_] = np.minimum(fade[q_], np.clip(np.minimum(q_-q_[0], q_[-1]-q_)/4., .04, 1)**.7)
                 G = []
                 back = np.full(len(k), .60)                 # how far it may go into the rock: not through to a passage behind
                 for e in np.arange(.72, .05, -.08):
@@ -227,17 +237,24 @@ def rims(M, g):
                 UV = np.stack(np.broadcast_arrays((A[k]*9/3.)[None], (np.array([0, .08, .16, .19, .25, .33])[:, None]+z)), -1)
                 m = len(k)//2
                 up = np.cross(G[1, m+1]-G[1, m], G[2, m]-G[1, m])[2]
-                M.grid(CRUST, G, UV, np.array([p[2] for p in prof])[:, None, None]*(.80+.20*np.abs(np.sin(A[k]*13+z*3))*np.abs(np.cos(A[k]*5-z)))[None, :, None]*np.array((1., .965, .92)), True, flip=bool(up < 0))
-                spots = []
+                tone = np.array([p[2] for p in prof])[:, None, None]*(.80+.20*np.abs(np.sin(A[k]*13+z*3))*np.abs(np.cos(A[k]*5-z)))[None, :, None]*np.array((1., .965, .92))
+                for q_ in parts:
+                    M.grid(CRUST, G[:, q_], UV[:, q_], tone[:, q_], True, flip=bool(up < 0))
+                spots, seen = [], []
                 for _ in range(int((j-i)*.55)):
                     t = g.integers(i, j+1)
                     rr = lie[t]-o[t]*fade[t-i]*g.uniform(.1, .7)
                     spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05*fade[t-i], g.uniform(.05, .17)*max(.4, fade[t-i])))
-                salt.cubes(M, spots, g, tint=(1., 1., .98))
+                    seen.append(bool(shown[t-i]))
+                salt.cubes(M, [q_ for q_, v in zip(spots, seen) if v], copy.deepcopy(g), tint=(1., 1., .98))
+                salt.cubes(mesh.Mesh(), spots, g, tint=(1., 1., .98))      # the draws go on as they were, so that nothing else in the mine moves
                 grown = []
                 for t in g.integers(i, j+1, int((j-i)*1.6)):            # knobs along its lip, and what has run down from it and set
                     f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
                     rr = lie[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
+                    if not shown[t-i]:
+                        g.uniform(size=2)
+                        continue
                     grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)*max(.45, fade[t-i])))
                 salt.heads(M, grown, seed=int(z*100)+i)
                 for t in g.integers(i, j+1, int((j-i)*.30)):
@@ -245,6 +262,8 @@ def rims(M, g):
                     rr = lie[t]-o[t]*fade[t-i]*.55
                     c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08*fade[t-i]])
                     L, w = g.uniform(.15, .55)*max(.3, fade[t-i]), g.uniform(.03, .07)*max(.4, fade[t-i])
+                    if not shown[t-i]:
+                        continue
                     tube(M, CRUST, [c+[0, 0, .10], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .006], 6, 1., lumps=.14, u=t*.1)
             i = j+1
 
@@ -626,6 +645,9 @@ def pieces():
     bur = ~pool & np.where(m[:, 0] > -26., m[:, 1] < 8.5, m[:, 1] < 12.6)
     fn = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
     floor_ = (fn[:, 2] > .86*np.linalg.norm(fn, axis=1)) & (m[:, 2] > .3) & ~((np.hypot(m[:, 0]+36, m[:, 1]-27.5) < 5.6))
+    ids = np.unique(V.round(3), axis=0, return_inverse=True)[1].reshape(-1)[T[floor_]]      # a level step on a wall is rock: floor is what one can walk on from facet to facet
+    joined = connected_components(coo_matrix((np.ones(2*len(ids)), (ids[:, :2].ravel(), ids[:, 1:].ravel())), shape=(len(V), len(V))), directed=False)[1][ids[:, 0]]
+    floor_[floor_] = np.bincount(joined, np.linalg.norm(fn[floor_], axis=1)/2)[joined] > 4.
     for n, k in (("MinePool", pool), ("MineGalleries", ~pool & ~bur), ("MineBurrow", bur)):
         M = out[n] = mesh.Mesh()
         low = k & floor_

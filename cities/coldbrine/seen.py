@@ -29,7 +29,7 @@ IN = dict(c20=("PanHouse", "pans", "The boiling pans", "store or works"), c21=("
 SLOW = dict(pool=1, window=1)          # drawn with the dust in the shaft's light
 
 
-MADE = {"c20", "c28", "c29", "c34", "c35", "c36", "c37", "c38", "c39"}      # a close look at the kit's own work: the game's pieces are left out and not drawn as blocks
+MADE = {"c20", "c22", "c28", "c29", "c34", "c35", "c36", "c37", "c38", "c39"}      # a close look at the kit's own work: the game's pieces are left out and not drawn as blocks
 
 
 def path(city, k):

@@ -1550,76 +1550,6 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/6ac3b66951966e10",
-   "mesh": "ARGCbMineCrust5",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/01e3c2b7136a1ca9",
-   "mesh": "ARGCbMineCrust6",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/55d5b8fe34a3fdee",
-   "mesh": "ARGCbMineCrust7",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/65e4a211f90d1da5",
-   "mesh": "ARGCbMineCrust8",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
-   "id": "coldbrine/28f095241bde0118",
-   "mesh": "ARGCbMineCrust9",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
    "id": "coldbrine/94d17187bc8c64d0",
    "mesh": "ARGCbMineStair",
    "type": "STAT",
@@ -1932,10 +1862,10 @@
   }
  ],
  "cost": {
-  "triangles": 190568,
-  "draws": 103,
-  "placed": 46,
-  "models": 43,
+  "triangles": 161796,
+  "draws": 92,
+  "placed": 41,
+  "models": 38,
   "solids": 2429
  },
  "water": 0.0,

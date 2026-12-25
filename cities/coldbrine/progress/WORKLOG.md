@@ -44,6 +44,10 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The mine got a bin at the landing, a bench at the face and timber at the bend**, and no more. The table has no figure for a mine. Most of its 380 square metres is water and broken rock; the walled gallery stays open because the nine get up there, and the lair because the crab needs it.
 - **Seven pieces are the kit's own** (`joinery.py`): the table has shut casks, dining boards and herb frames, and nothing that holds wet or loose salt. Three also stand outside: wood by the pan-house, props by the shaft, tubs at the white pan. No study was bought for them: the rooms' own pictures already fix the timber, the iron and the salt, and the pieces are the plain gear of any open-pan works.
 - **What two fresh readers of the new pictures found, and we cured:** loose salt lay in rods and lids; the props ran together; the shaft's paving hung open at the stair's head (it was so before); the salt lamp read as a block of wood, because a thumb's breadth of the rock picture was drawn over it; the salt seams and the crust under the beams ended in cut faces; the ash before the fires was a blank pale sheet.
+- **The mine's ledges are rock.** Any level facet took the floor's material, so grey slabs lay in the wall. Floor is now what joins facet to facet over more than 4 square metres.
+- **Salt seams only where they stand out of the rock.** Where the rock had swallowed more than half the shelf, slivers of it showed as loose white shards. Those lengths are gone, and 28,800 triangles with them.
+- **The loft's lamp stands 12 mm down,** since the boards under it lie a few millimetres uneven and light showed beneath it.
+- **The loft is drawn without its beds and chests** in c22, as the close views are. The furniture check counts them.
 - **Close views leave the game's own pieces out** (`MADE` in `seen.py`), so that a reader judges what the kit made. The wide views keep them as plain blocks, and the furniture check reads them all in both.
 - **`mend.py` keeps its work by the shape and the places a person stands.** It used to go by the shape alone, so a new view was never looked at from behind.
 - **The hedge's ribs run from one trunk into another, and each trunk has a root straight under it.** So no end is free and no trunk hangs. The channel's pictures are taken with the sun low, when it lies in slats on the water.
@@ -55,6 +59,8 @@ Small marks that the readers named. None is a hole, a missing side, a floating p
 - **The mine:** the walls are patched in squares where two rock pictures meet; rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
 - **The pans:** the paving's outer edge is straight.
 - **The pan-house:** the salt under the beams repeats and has a straight upper edge; the salt on the rims is thick and faceted; the rivets are flat; the hearth's bed is smooth with little ash; the chimney's outline is smooth; the vault bends in flats; the floor shows no trodden track.
+- **The adit:** the black of the passage is a flat plane, and the sun can lie on it.
+- **The loft:** its roof bends in flats; its lamp has no flame in the preview.
 - **The yard:** the ground carries no ruts, since the ground is the game's own; the props of the pan-house stand at one spacing.
 - **The hedge:** from afar its top is even; the root arches are one kind, some with a hard bend; no wet band where roots stand in the water; its body shows between the sprays close to.
 - **The wardens' stair:** its far rope runs into the leaves.

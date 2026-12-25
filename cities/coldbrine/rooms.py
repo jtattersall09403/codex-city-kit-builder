@@ -327,7 +327,7 @@ def pan_house():
     tube(M, OLD, hand[1:], .040, 6, .85)
     beam(M, hand[0], hand[1]+[0, 0, .05], .09, .09, R, S=O)
     import mine
-    mine.lamp(M, g, (x0+.35, .3, z))
+    mine.lamp(M, g, (x0+.35, .3, z-.012))                   # down in the boards, which lie a few millimetres uneven
     FIRES["PanHouse"].append(dict(id="loft-lamp", kind="candle", at=[round(float(v), 3) for v in mine.LAMPS.pop()], light=True, fixture="built in"))
     # by the door: a trough hewn from one log, for the brine that is carried in
     x, y = 8.15, -1.2
