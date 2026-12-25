@@ -66,6 +66,8 @@ def build(lib,put):
  blocks.register(lib)
  runs=json.loads((Path(__file__).parents[1]/'plans/streets.json').read_text())
  joined=blocks.plots(runs)
+ import homestead
+ stairs=homestead.dark()          # the bays a flight climbs over inside: solid outside too
  def house(name,x,y,a,n=3,d=2,storeys=2,m='brick',upper='plaster',z=2.6,door=True,chim=True):
   group=name
   slot=43 if name=='Weaver' else 44 if name=='Dyer' else len(homes)
@@ -99,6 +101,7 @@ def build(lib,put):
      if name=='Dibellaseum' and side==0 and not lvl and i in [0,4]:k='ochresolid'
      if not entry and name in ['Jail','Company'] and not lvl:k='Grille'
      if side==2 and backing.covered(name,n-1-i,lvl):k=(m if not lvl else upper)+'solid'
+     if side==2 and (lvl,i) in stairs.get(name,()):k=(m if not lvl else upper)+'solid'
      if side in adjacent or arena_blocks.party(name,side,i,lvl):k='Party'
      if wing and side==0 and not entry:k='ochresolid'
      if man and not wing and side==0 and not entry and 3<=i<=7:k='Paired'

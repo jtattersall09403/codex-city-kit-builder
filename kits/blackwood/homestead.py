@@ -359,6 +359,10 @@ def houses():
  for k,spec in site_plan('homestead.json').items():
   h=House(k,spec);h.plain_stair=True
   yield h
+def dark():
+ """The rear bays built blind because a stair climbs over them, as (storey, bay) by exterior name. The street side builds
+ the same bays solid, so no window shows from outside that is a plain wall within."""
+ return {h.name:{(j,l) for j,storey in enumerate(h.spec['walls']) for l,c in enumerate(storey[2]) if c in 'WG' and h.crossed(j,l)} for h in houses()}
 def register(lib):
  for h in houses():lib[h.shell]=h.build
 def rooms():return {h.name:h.room() for h in houses()}
@@ -442,7 +446,7 @@ def hood(f,run,cross):
    for a,b in zip(cut,cut[1:]):
     e=JOINT/2/wide(side,z);m_=stock or ('smoked' if k==SOOTY and r.random()<.45 else 'fired');brick(m_,side,a+(e if a else 0),b-(e if b<1 else 0),z,top,bed+(r.uniform(0,.005) if 0<a and b<1 else 0),DEEP)
  # From the first bend to the shaft the flue is laid in the shaft's own bond.
- f.loft('brick',[ring(z,BRICK) for z in (BEND+.03,2.341,2.701,3.275)],cap=False,wrap=False)
+ f.loft('brick',[ring(z,BRICK) for z in (BEND+.03,2.701,3.275)],cap=False,wrap=False)
  # Where it leans out over the room it hangs from the joists: a strap round it, and a flat bar up from each side.
  z=2.94;f.loft('iron',[ring(z-.03,.02),ring(z-.03,.006),ring(z+.03,.006),ring(z+.03,.02)],cap=False,wrap=False)
  for i in (0,1,2,3):

@@ -6,7 +6,9 @@ from metalstock import square
 from fabric import *
 from functools import partial
 
-def bay(f,kind,material):
+def bay(f,kind,material,*,board=False):
+ # `board`: a fitted desk runs under this window. The stone sill then rests on it, .92 m up, stops at the wall's face,
+ # and has no brackets: the board carries it, and nothing of the stone comes through the wood.
  # A wall in the same datum as streets.bay. The finish and joinery
  # project inwards (+Y), into the room.
  B=f.box
@@ -37,9 +39,10 @@ def bay(f,kind,material):
    B('quarry',0,.183,b+h/2,w,.045,h,hit=True)
    for i in (-1,0,1):B('oak',i*.29,.24,b+h*.5,.041,.075,h,.004)
    for j in (1,2):B('oak',0,.26,b+j*h/3,w,.072,.048,.005)
-   B('patina',0,.349,b-.045,w+.358,.418,.106,.012)
+   if board:B('patina',0,.27,.9705,w+.358,.262,.099,.012)
+   else:B('patina',0,.349,b-.045,w+.358,.418,.106,.012)
    for s in (-1,1):
-    B('freestone',s*.495,.401,b-.171,.134,.227,.177,.013)
+    if not board:B('freestone',s*.495,.401,b-.171,.134,.227,.177,.013)
     B('oak',s*.553,.256,b+h*.5,.065,.131,h,.006)
    if not f.lod:
     for j in (0,1,2):

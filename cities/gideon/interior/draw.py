@@ -159,6 +159,10 @@ def built(name):
             made.register(lib)
             for r in (made.rooms().values() if hasattr(made, 'rooms') else ()):
                 parts += r.get('parts') or [] if r['shell'] == name else []
+    if name not in lib and name.startswith('HomeC') | name.startswith('HomeUpper'):          # a house in the curtain is fitted to its run, which the street plan measures: it needs a prepared city in work/
+        for survey in sorted((ROOT / 'work').glob('*/survey/wallhomes.json'))[:1]:
+            sys.path.append(str(ROOT / 'cities/gideon'))
+            importlib.import_module('curtain_rooms').register(lib, survey)
     if name not in lib:
         return None
     size, got = json.loads((ROOT / 'kits/materials/scales.json').read_text()), []
