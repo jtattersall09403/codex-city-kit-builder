@@ -383,6 +383,9 @@ def shaft(M, R, g):
     craft.rope(M, [np.array([x+.012*math.sin(z), y, z]) for z in np.linspace(top[2]+.0, 13.6, 12)], .030, ROPE)
 
 
+PROPS = (-19.79, 12.54)                                       # where the squared props are stacked (draft/rooms/Mine/furnish.json)
+
+
 def sets(M, R, g):
     """The timbered galleries: sets two metres apart, poles over them, a run of planks on the floor for the barrows."""
     def run(P, step, start, stop, bend=0.):
@@ -414,8 +417,10 @@ def sets(M, R, g):
             a, b = [np.array([np.interp(v, S, P[:, i]) for i in range(3)]) for v in (t, min(t+q, S[-1]-.2))]
             e = unit(b-a)
             s = np.array([-e[1], e[0], 0])
+            near = a+(b-a)*np.clip(((np.array([*PROPS, 0])-a)[:2] @ (b-a)[:2])/((b-a)[:2] @ (b-a)[:2]), 0, 1)
+            N = mesh.Mesh() if math.dist(near[:2], PROPS) < .75 else M      # none into the stack of props: the boards there have been taken up
             for y in (-.16, .13):
-                board(M, a+s*(y+R.uniform(-.03, .03))+[0, 0, .055], b+s*(y+R.uniform(-.03, .03))+[0, 0, .055], .26, .05, R, col=R.uniform(.5, .8), arris=.006)
+                board(N, a+s*(y+R.uniform(-.03, .03))+[0, 0, .055], b+s*(y+R.uniform(-.03, .03))+[0, 0, .055], .26, .05, R, col=R.uniform(.5, .8), arris=.006)
             t += q+.04
 
 
@@ -425,7 +430,7 @@ def seated(spots):
     for x, y, z, s in spots:
         f = [floor_at(x+a*s*.42, y+b*s*.42, z+.35+.3*s) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))]
         if max(f)-min(f) < .5*s+.04:
-            out.append((x, y, min(f)-.01, s))
+            out.append((x, y, min(f)-.02-.10*s, s))           # well down: what is drawn of the floor lies a little under what was cut
     return out
 
 
@@ -645,6 +650,11 @@ def pieces():
         if abs(b[2]-a[2]) > .5:
             t = ((m[:, :2]-a[:2])@d)/L**2
             floor_ &= ~((t > -.03) & (t < 1.03) & (np.abs((m[:, 0]-a[0])*d[1]-(m[:, 1]-a[1])*d[0])/L < 3.) & (np.abs(m[:, 2]-a[2]-t*(b[2]-a[2])) < 1.8))
+    cut = floor_[pa] != floor_[pb]
+    ends_ = side[order[pair[cut]]]                          # where floor meets rock
+    where = np.zeros((idv.max()+1, 3))
+    where[idv] = V
+    seam = where[ends_]
     for n, k in (("MinePool", pool), ("MineGalleries", ~pool & ~bur), ("MineBurrow", bur)):
         M = out[n] = mesh.Mesh()
         low = k & floor_
@@ -672,6 +682,12 @@ def pieces():
         lamp(M, g, c-o*(t-.21), w)
     M = out["MineBroken"] = mesh.Mesh()
     broken(M, g)
+    dice, foot = np.random.default_rng(5), []               # and what crumbles from the wall, all along its foot
+    for a, b in seam:
+        for _ in range(dice.poisson(math.dist(a, b)*2.6*(1+.9*math.sin(a[0]*1.7+a[1]*1.3)))):
+            p = a+(b-a)*dice.random()+[*dice.normal(0, .07, 2), 0]
+            foot.append((*p[:2], p[2]-.02, float(np.clip(abs(dice.normal(0, .13)), .06, .34))))
+    salt.cubes(M, foot, dice)
     M = out["MineFace"] = mesh.Mesh()
     face(M, rand("mine face"), g)
     M = out["MineWall"] = mesh.Mesh()

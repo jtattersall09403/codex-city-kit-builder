@@ -484,9 +484,9 @@
    "id": "landing",
    "role": "store",
    "position": [
-    -7.4,
+    -7.6,
     0.8,
-    0.468,
+    0.469,
     -1.5708
    ],
    "extent": [
@@ -516,9 +516,9 @@
    "id": "seat",
    "role": "seat",
    "position": [
-    -16.7,
+    -16.5,
     18.4,
-    0.604,
+    0.602,
     0.0
    ],
    "extent": [
@@ -806,7 +806,7 @@
    "at": [
     -19.4,
     5.3,
-    0.93
+    0.856
    ],
    "turn": 1.3,
    "why": "one of the nine, where the roof caught them",
@@ -990,7 +990,7 @@
    "at": [
     -19.9,
     5.6,
-    1.015
+    0.895
    ],
    "turn": 0.9,
    "why": "on the fourth's ankle: he was never let off it"
@@ -1718,6 +1718,34 @@
    "section": "coldbrine/Mine"
   },
   {
+   "id": "coldbrine/ed42054f34599e27",
+   "mesh": "ARGCbMineBroken3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/c402ca5a687e2df5",
+   "mesh": "ARGCbMineBroken4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
    "id": "coldbrine/3a8935da594d6a20",
    "mesh": "ARGCbMineFace",
    "type": "STAT",
@@ -1890,10 +1918,10 @@
   }
  ],
  "cost": {
-  "triangles": 169783,
-  "draws": 93,
-  "placed": 43,
-  "models": 40,
+  "triangles": 184408,
+  "draws": 95,
+  "placed": 45,
+  "models": 42,
   "solids": 2429
  },
  "water": 0.0,

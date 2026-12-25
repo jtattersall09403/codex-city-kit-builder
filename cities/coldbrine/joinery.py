@@ -287,7 +287,7 @@ def props():
     """Pit timber waiting to be set: seven square props and a bundle of wedges on two sleepers, two of them bored through with old pins."""
     M, R = mesh.Mesh(), rand("prop stack")
     L = 1.9
-    for x in (-.62, .60):
+    for x in (-.80, .77):
         beam(M, (x, -.36, .05), (x+.02, .36, .05), .12, .10, R, S=O)
     z = .10
     for j, Y in enumerate(((-.27, -.09, .10, .275), (-.19, .005, .20), (-.08, .12))):

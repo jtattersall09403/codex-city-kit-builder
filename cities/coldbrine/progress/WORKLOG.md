@@ -50,6 +50,9 @@ None: 0 pictures, 0.00 dollars, both places.
 - **No squares in the rock salt.** The sheet `CbSalt` stamped 2,600 square steps, each a fifth lighter or darker than its neighbours, so every wall looked pasted together from scraps. A step now shows by its edge alone, and is half the size. This was the cause of what four readers had named "patches in squares".
 - **The picture on the mine's rock breaks along an edge of the rock** (`calm` in `salt.lay`), since a facet asks its neighbours which side the picture comes from.
 - **The edge of the mine's floor runs clean.** Single facets of rock lay on the floor like flaps, and teeth of floor stood in the rock. A facet now goes with its neighbours.
+- **Crumbled rock lies along the foot of the mine's walls,** where the floor meets them. Every reader had missed it.
+- **Loose stones lie a tenth of their size deeper.** They were set by the floor as it was cut, and the drawn floor lies a little under that.
+- **The stack of props has its bearers near its ends,** and the barrow boards stop short of it.
 - **Floor is only what lies level with the floor round it.** Lumps that stand up from it keep their rock on top.
 - **The rubble keeps its throw** (`THROW`). The crust has its own dice now, and a second throw left a slab with a dead straight edge in the older shaft.
 - **The view from the old opening stands 0.8 m further out,** where a player leans to look. From behind, the sides of the opening filled the picture at arm's length.
