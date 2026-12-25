@@ -1453,6 +1453,34 @@
    "updated": "2026-12-24"
   },
   {
+   "id": "rocks-ridge",
+   "name": "Grey ridges with tilted beds",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Grey rock in thick beds all tipped one way, a steep broken side and a long shelving one, with orange, white and green lichen",
+   "picture": "images/kits/rocks-ridge.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "ba8c6570",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Aunike Ridge",
+    "the Valley of Storms",
+    "the hills of Aphon Isle"
+   ],
+   "models": [
+    "rocks:ARGRokRidge"
+   ],
+   "pieces": "66: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: the shelving side in two widths, walked up; slabs tipped with the beds; the leaning tooth, 13.5 m, walked to 10 m",
+   "cost": "cliff runs, corners and ends 837 to 4,785; caps 723 to 1,440; scree, talus, fallen slab and small loose stones 2,549 to 4,210; outcrops 1,975 to 3,770; boulders 152 to 1,548; slabs 1,092 to 1,976; banks 485 to 1,579; banks held up 2,129 to 5,036; ways up 2,845 to 5,724; hollow 3,741; landmark 5,799 triangles; 31 far models of 35 to 392; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRidge, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The beds tip down to the right of whoever faces a run. Keep the runs of one hill facing one way, `Slope..` on its other side, and set two runs face to face for a ravine. Half a page with pictures: cities/rocks/use/rocks-ridge.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
    "id": "posed-bodies",
    "name": "Posed bodies",
    "kind": "furnishing",

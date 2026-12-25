@@ -40,6 +40,9 @@ def main(which):
             for r, (k, at, yaw, scale) in enumerate(T.refs):
                 if r not in T.shown: continue
                 n = model(c, k); R.append(dict(id=f"rocks/{hashlib.sha1(f'{c}/{s}/{r}'.encode()).hexdigest()[:16]}", key=n, section=f'{c} {s}', pos=[round(at[0] * U + q * 20000, 1), round(at[1] * U + i * 30000, 1), round(at[2] * U, 1)], turn=round(-yaw % (2 * math.pi), 4), scale=scale, what=s))
+    made = {r['path'] for r in near + away}                 # what an earlier build made and this one does not is no part of the kit
+    for f in (*(D / 'Data/meshes/Argonia/Rocks').glob('*.nif'), *(D / 'Data/LOD/meshes/Argonia/Rocks').glob('*.nif')):
+        if f not in made: f.unlink()
     a = nif.write(near, 'Argonia', LOOKS); b = nif.write(away, 'Argonia', LOOKS); dump = lambda rows: '[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n'
     (D / 'bases.json').write_text('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in B.items()) + '\n}\n'); (D / 'lod/lod.json').write_text(dump(L)); (D / 'refs.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in R))
     for n in ('cover', *countries.SHEETS):              # the packer reads name.png and name_n.png

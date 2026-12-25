@@ -1,6 +1,6 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 6 of 7.** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 7 of 7.** Brief: `docs/briefs/rocks.md`.
 
 ## Where each item stands
 
@@ -12,7 +12,7 @@
 | banks-river | 90 | handed over; left at 90: a smooth turf edge, the stair's head stands a little proud, the shore has no wet margin |
 | rocks-root-bank | 90 | handed over; left at 90: a smooth turf edge between its tufts, corners of the Held Rock too straight, small stones by the water all alike |
 | rocks-red-clay | 90 | handed over; left at 90: the sheet comes round again on its 3 m bank, a smooth turf edge between its tufts, streaks where the cliff bends in |
-| rocks-ridge | 86 | redraw, its reading |
+| rocks-ridge | 90 | handed over; left at 90: a smooth turf edge between its tufts, two dark slots on the long slope, stair treads a little even |
 
 ## The rules that bind this work, checked again before each hand-over
 
@@ -65,22 +65,22 @@
 
 ## Each part, in every country that has it
 
-Stands at, before the cold reading. The commit is the one this line stands in.
+Stands at, after each country's one cold reading and its round of cures. The commit is the one this line stands in.
 
 | Part | mesa | mud | coast | river | root | clay | ridge | Missing against 90 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cliff runs | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
-| Corners and ends | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
-| Caps | 88 | none | 86 | 86 | 86 | 86 | 86 | the reading |
-| Foot: scree, slab, talus | 86 | none | 86 | 86 | 86 | 86 | 86 | the reading |
-| Outcrops | 86 | none | 86 | 86 | 86 | 84 | 86 | the reading |
-| Boulders | 88 | none | 88 | 88 | 88 | 86 | 88 | the reading |
-| Slab and ledge | 86 | none | 86 | 86 | 86 | 84 | 86 | the reading |
-| Banks | 86 | 88 | 86 | 88 | 86 | 86 | 86 | the reading |
-| Held banks | 88 | 88 | 88 | 88 | 88 | 88 | 88 | the reading |
-| Ways up | 88 | 88 | 88 | 88 | 88 | 88 | 88 | the reading |
-| Landmark | 88 | none | 88 | 86 | 88 | 86 | 88 | the reading |
-| Hollow | 88 | none | 88 | 88 | 88 | 88 | 88 | the reading |
+| Cliff runs | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: the sheet comes round again on a very long face |
+| Corners and ends | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: streaks in the sheet at an inner bend |
+| Caps | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: a smooth turf edge between its tufts |
+| Foot: scree, slab, talus | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: little fine rubble between the large blocks |
+| Outcrops | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: a little soft in mesa |
+| Boulders | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: no wet edge where water meets them |
+| Slab and ledge | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: plain sides |
+| Banks | 90 | 90 | 90 | 90 | 90 | 90 | 90 | left at 90: a smooth turf edge; no wet margin on the shore |
+| Held banks | 90 | 90 | 90 | 90 | 90 | 90 | 90 | left at 90: the wattle's ends are not turned back |
+| Ways up | 90 | 90 | 90 | 90 | 90 | 90 | 90 | left at 90: treads a little even; a plain side on the cut stair |
+| Landmark | 90 | none | 90 | 90 | 90 | 90 | 90 | left at 90: corners too straight on the Held Rock |
+| Hollow | 90 | none | 90 | 90 | 90 | 90 | 90 | none known |
 
 Left out, because the country has none: mud has no cliff, cap, scree, outcrop, boulder, slab, hollow, laid stone or landmark; red clay has no laid stone.
 
