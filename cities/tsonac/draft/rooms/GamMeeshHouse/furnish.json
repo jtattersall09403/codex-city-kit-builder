@@ -15,7 +15,6 @@
   {"id": "tools", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "Gam-Meesh", "amount": "full", "why": "files, tongs and a blade being fitted"},
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the household", "amount": "some", "why": "the meal"},
   {"id": "cups", "role": "goods", "put": {"on": "shelf-1"}, "goods": "household", "owner": "the household", "amount": "full", "why": "cups, bowls and a book on forge work"},
-  {"id": "folded", "role": "goods", "put": {"on": "clothes"}, "goods": "household", "owner": "the household", "amount": "some", "why": "a folded tunic"},
   {"id": "charcoal", "piece": "wide basket", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "water", "to": "left"}, "why": "forge charcoal", "pose": [0.295, 3.652, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.63}, "why": "for the oven", "pose": [0.318, 2.916, 0.0, 1.5708], "form": "ware:SplitLogs"},
   {"id": "oil-jar", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 1}, "why": "quenching oil", "pose": [2.099, 0.369, 0.0, 3.1416], "form": "ware:OilJar"},

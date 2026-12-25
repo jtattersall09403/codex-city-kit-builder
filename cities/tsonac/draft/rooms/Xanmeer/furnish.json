@@ -100,7 +100,7 @@
   {"id": "hill-1", "piece": "stool", "role": "seat", "put": {"at": "hill-table", "side": "front", "slide": -0.4}, "why": "for whoever claims the wall", "user": "petitioners"},
   {"id": "hill-2", "piece": "stool", "role": "seat", "put": {"at": "hill-table", "side": "front", "slide": 0.4}, "why": "for whoever says it is his", "user": "petitioners"},
   {"id": "finds", "piece": "rough open shelf", "role": "store", "put": {"against": "n", "in": "zone:F", "along": 0.62}, "why": "what comes out of the old floor, sorted by the wall it lay under", "user": "the masons"},
-  {"id": "finds-goods", "role": "goods", "put": {"on": "finds"}, "goods": "tools", "owner": "the masons", "amount": "full", "why": "broken carvings, bowls, a lamp and brushes"},
+  {"id": "finds-goods", "role": "goods", "put": {"on": "finds"}, "goods": "tools", "owner": "the masons", "amount": "full", "why": "broken carvings, bowls, a lamp and chisels"},
   {"id": "camp-table", "piece": "work table", "role": "table", "put": {"against": "w", "in": "zone:F", "along": 0.95}, "why": "rubbings are made here", "user": "the masons"},
   {"id": "rubbings", "role": "goods", "put": {"on": "camp-table"}, "goods": "papers", "owner": "the masons", "amount": "some", "why": "rubbings, charcoal and a lamp"}
  ],

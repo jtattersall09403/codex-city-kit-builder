@@ -26,7 +26,6 @@
   {"id": "meal-w", "role": "goods", "put": {"on": "table-w"}, "goods": "kitchen", "owner": "the western household", "amount": "few", "why": "a pot and two spoons"},
   {"id": "meal-e", "role": "goods", "put": {"on": "table-e"}, "goods": "kitchen", "owner": "the eastern household", "amount": "full", "why": "more dishes than two people need"},
   {"id": "stones", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the western household", "amount": "some", "why": "pattern stones"},
-  {"id": "cloth", "role": "goods", "put": {"on": "chest-e"}, "goods": "household", "owner": "the eastern household", "amount": "few", "why": "a robe folded where it shows"},
   {"id": "blanks", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food-w", "to": "right"}, "why": "blanks", "pose": [5.365, 7.02, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "water-w", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "food-w", "to": "left"}, "why": "water, for the stone and the pot", "pose": [3.943, 6.978, 0.0, 0.0], "form": "ware:OilJar"},
   {"id": "dust", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "beside": "bench", "to": "right"}, "why": "chips, swept up twice a day", "pose": [1.912, 6.999, 0.0, 6.2143], "form": "King of the Murkmire.esp:08EADD"},

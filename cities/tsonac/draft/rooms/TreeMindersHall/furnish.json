@@ -18,7 +18,6 @@
   {"id": "spells", "role": "goods", "put": {"on": "spell-shelf"}, "goods": "for sale", "owner": "Akeeta-Sul", "amount": "full", "why": "scrolls, dust and two staves"},
   {"id": "counter", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Akeeta-Sul", "amount": "some", "why": "a scroll unrolled for a buyer"},
   {"id": "writing", "role": "goods", "put": {"on": "order-table"}, "goods": "papers", "owner": "the Sisei-Xul", "amount": "full", "why": "a teaching being copied"},
-  {"id": "dues", "role": "goods", "put": {"on": "order-chest"}, "goods": "papers", "owner": "the Sisei-Xul", "amount": "few", "why": "the roll of members"},
   {"id": "sap", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "spell-shelf", "to": "right"}, "why": "sap given out on feast days", "pose": [5.02, 0.389, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "sap-2", "piece": "wide jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "sap", "to": "right"}, "why": "water the tree was washed with", "pose": [4.442, 0.378, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "dust", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.37}, "why": "dust and dried bark, sold by the pinch", "pose": [3.442, 6.942, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},

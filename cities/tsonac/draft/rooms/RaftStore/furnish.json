@@ -8,7 +8,6 @@
   {"id": "fares", "piece": "household chest", "role": "container", "put": {"against": "n", "in": "zone:A 2", "along": 0.55}, "why": "fares", "owner": "the raft-master", "contents": "stock", "lock": 2, "serves": ["root-landing"], "must": true, "pose": [1.952, 5.075, 2.97, 0.0], "form": "ware:OakChestStore"},
   {"id": "own", "piece": "lidded basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.95}, "why": "all the caller owns", "pose": [3.259, 5.134, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "gear-goods", "role": "goods", "put": {"on": "gear"}, "goods": "tools", "owner": "the raft-master", "amount": "full", "why": "rope, a hammer and lamps"},
-  {"id": "tally", "role": "goods", "put": {"on": "fares"}, "goods": "papers", "owner": "the raft-master", "amount": "few", "why": "the passenger tally"},
   {"id": "coil-3", "piece": "rope coil", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "gear", "to": "right"}, "why": "mooring rope", "pose": [0.332, 4.739, 0.0, 1.5708], "form": "ware:RopeCoil"},
   {"id": "coil-4", "piece": "rope coil", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "gear", "to": "left"}, "why": "tow line", "pose": [0.33, 3.145, 0.0, 1.5708], "form": "ware:RopeCoil"},
   {"id": "coats", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "w", "in": "zone:V", "along": 0.5, "height": 1.55}, "why": "oiled coats", "pose": [0.223, 0.756, 0.965, 1.5708], "form": "ware:CloakRail"},

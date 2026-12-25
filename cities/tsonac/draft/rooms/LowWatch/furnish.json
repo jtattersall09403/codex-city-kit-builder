@@ -21,7 +21,6 @@
   {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "seized", "where": [0.5, 0.5]}, "why": "smoked fish", "form": "ware:HungBasket"},
   {"id": "own", "piece": "lidded basket", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.75}, "why": "a spare set of clothes each", "pose": [0.35, 3.994, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.37, "height": 1.75}, "why": "supper comes on this", "pose": [5.426, 3.351, 1.365, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "taken", "role": "goods", "put": {"on": "seized"}, "goods": "papers", "owner": "the watch", "amount": "few", "why": "the list of what was taken"},
   {"id": "spears", "piece": "weapon rack", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "table", "to": "right"}, "why": "both watchmen reach their arms from bed", "user": "the watch", "pose": [2.078, 1.01, 0.0, 3.1416], "form": "Valenwood.esp:227525"},
   {"id": "lantern", "piece": "saxhleel lantern", "role": "light", "put": {"over": "table", "where": [0.5, 0.5]}, "why": "the elders give each watch its lantern"}
  ],

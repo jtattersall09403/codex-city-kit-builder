@@ -21,7 +21,6 @@
   {"id": "files", "role": "goods", "put": {"on": "papers"}, "goods": "papers", "owner": "the elder", "amount": "full", "why": "claims, year by year"},
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the household", "amount": "some", "why": "bowls and a pot"},
   {"id": "bowls", "role": "goods", "put": {"on": "shelf-1"}, "goods": "kitchen", "owner": "the household", "amount": "full", "why": "crocks and a jug"},
-  {"id": "token", "role": "goods", "put": {"on": "claims"}, "goods": "papers", "owner": "the elder", "amount": "few", "why": "the receipt of the last thing brought in"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "claims", "to": "left"}, "why": "for the hearth", "pose": [0.36, 2.009, 0.0, 1.5708], "form": "ware:SplitLogs"},
   {"id": "claims-crate", "piece": "crate", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "what nobody has claimed", "pose": [3.236, 5.138, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "tray", "piece": "flat basket", "role": "dressing", "put": {"hung": "n", "in": "zone:A", "along": 0.5, "height": 1.75}, "why": "the bread tray", "pose": [0.437, 5.41, 1.365, 0.0], "form": "King of the Murkmire.esp:0157E5"},

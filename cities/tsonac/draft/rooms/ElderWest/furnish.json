@@ -24,7 +24,6 @@
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the household", "amount": "some", "why": "bowls for the next meal"},
   {"id": "bowls", "role": "goods", "put": {"on": "kitchen-shelf"}, "goods": "kitchen", "owner": "the household", "amount": "full", "why": "bowls, cups and a ladle"},
   {"id": "bed-things", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "the household", "amount": "some", "why": "what is wanted at night"},
-  {"id": "folded", "role": "goods", "put": {"on": "chest"}, "goods": "household", "owner": "the household", "amount": "few", "why": "the good robe, folded on the lid"},
   {"id": "letters", "role": "goods", "put": {"on": "ledge-3"}, "goods": "papers", "owner": "the elder", "amount": "some", "why": "the case in hand"},
   {"id": "records", "role": "goods", "put": {"on": "papers"}, "goods": "papers", "owner": "the elder", "amount": "full", "why": "the judgements"},
   {"id": "gifts", "role": "goods", "put": {"on": "ledge-1"}, "goods": "offerings", "owner": "the elder", "amount": "some", "why": "what callers leave: fruit, honey, an amber drop"},

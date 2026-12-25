@@ -14,7 +14,6 @@
   {"id": "water", "piece": "tall jar", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "food", "to": "right"}, "why": "water", "pose": [2.248, 0.371, 0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "pegs-1", "piece": "cloak pegs", "role": "dressing", "put": {"hung": "s", "in": "zone:A", "along": 0.95, "height": 1.55}, "why": "wet cloaks", "pose": [3.135, 0.147, 0.965, 3.1416], "form": "ware:CloakRail"},
   {"id": "meal", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the porters", "amount": "some", "why": "bread, a jug and mugs"},
-  {"id": "lent", "role": "goods", "put": {"on": "loan"}, "goods": "tools", "owner": "the quarry", "amount": "few", "why": "a lamp left to be filled"},
   {"id": "rexu-box", "piece": "small chest", "role": "container", "put": {"against": "s", "in": "zone:A", "along": 0.88}, "why": "things nobody asks Rexu about", "owner": "Rexu", "contents": "stock", "lock": 2, "pose": [1.606, 0.356, 0.0, 3.1416], "form": "ware:OakChestSmallStore"},
   {"id": "coil-7", "piece": "rope coil", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "ropes", "to": "right"}, "why": "lowering rope", "pose": [0.71, 2.402, 0.0, 1.5708], "form": "ware:RopeCoil"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:A", "beside": "food", "to": "left"}, "why": "for the pit", "pose": [3.859, 1.001, 0.0, 3.1416], "form": "ware:SplitLogs"},

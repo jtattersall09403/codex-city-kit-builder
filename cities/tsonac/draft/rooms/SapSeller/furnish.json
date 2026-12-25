@@ -38,8 +38,6 @@
   {"id": "essences", "role": "goods", "put": {"on": "small-jars"}, "goods": "for sale", "owner": "the sap-seller", "amount": "full", "why": "essences by the thimble"},
   {"id": "brewing", "role": "goods", "put": {"on": "brew-table"}, "goods": "tools", "owner": "the sap-seller", "amount": "some", "why": "the batch in hand"},
   {"id": "own-things", "role": "goods", "put": {"on": "home-shelf"}, "goods": "household", "owner": "the household", "amount": "some", "why": "what the two of them own"},
-  {"id": "ledger", "role": "goods", "put": {"on": "trade-chest"}, "goods": "papers", "owner": "the sap-seller", "amount": "few", "why": "who owes for what"},
-  {"id": "folded", "role": "goods", "put": {"on": "home-chest"}, "goods": "household", "owner": "the household", "amount": "few", "why": "a coat folded on the lid"},
   {"id": "stock", "role": "goods", "put": {"on": "shelf-1"}, "goods": "for sale", "owner": "the sap-seller", "amount": "full", "why": "bottles against the light by the door"},
   {"id": "finished", "role": "goods", "put": {"on": "ware"}, "goods": "for sale", "owner": "the sap-seller", "amount": "full", "why": "larger jars of draught"},
   {"id": "makings", "role": "goods", "put": {"on": "ledge-1"}, "goods": "tools", "owner": "the sap-seller", "amount": "some", "why": "knives, bowls and a scoop"},
