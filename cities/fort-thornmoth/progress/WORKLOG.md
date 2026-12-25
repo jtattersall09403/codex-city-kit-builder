@@ -126,6 +126,19 @@ The fifth found nothing broken, but three in a row took the oars for brooms; the
 
 Ten pictures still stand as basic: `court`, `mending`, `tollbank`, `tollside`, `tollface`, `tollsface`, `shore`, `MothBond_hearth`, `oars` and `gatefoot`. They are written with their findings in `draft/seen.json`; the main ones are under "Left at 90". They were not taken further: the round was for the solids, the tests and the built-in pieces, and the fort has 280 triangles left for the rest.
 
+**5. Reported at the end, not taken up.** Another session sent ten more faults, seen on the export of 7a2c6ab3. The order for this round was the three points above "and nothing more", so they are listed for the owner to give out. None has been checked on the present models.
+
+1. Toll: the roofs of the booth and the notice board run through each other; the north brazier stands in the booth, the hanging mat cuts its bowl; roots of `RootsEast` run through both roofs.
+2. `GateWest`, west wall, `GateEast`: sky through slits between the facing stones beside the arch.
+3. `MusterRoof`: posts and lashings come through the thatch.
+4. The forge: corners of both neighbours' roofs stab into its roof.
+5. `WalkWorks`: the middle strut hangs into the gate's opening; the handrail runs past its last post.
+6. `CourtWorks`: the hitching rail's bars run half their length past the last post.
+7. `GateWest`'s vault and jambs, the forge's side walls: the stone's picture is smeared.
+8. Door and window surrounds round the yard stand off the wall and leave slits.
+9. `Brazier`: the far side of the bowl may not be drawn.
+10. The niche in the north range may be open to the wall behind it and under its sill.
+
 ## Studies
 
 Five pictures, 0.307 dollars of 0.50; three pictures left unused. What each asked for and what still falls short is in [the hand-over](../handover.md).
