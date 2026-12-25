@@ -1408,7 +1408,7 @@
    "id": "dressing",
    "name": "The pieces rooms and streets still lack",
    "kind": "furnishing",
-   "state": "planned",
+   "state": "taken in",
    "look": "Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched",
    "branch": "build/dressing",
    "folders": [
@@ -1427,7 +1427,9 @@
    ],
    "by": "Dressing cloud session (docs/briefs/dressing.md)",
    "repo": "kits",
-   "updated": "2026-12-24"
+   "updated": "2026-12-24",
+   "cost": "465,254 triangles in 332 models, 70 to 3,822 a piece, most of them 600 to 2,000; one sheet each, four sheets of 1024 in all",
+   "picture": "images/kits/dressing.jpg"
   }
  ]
 }
