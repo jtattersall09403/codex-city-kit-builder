@@ -373,15 +373,14 @@ def floor(i):
         tip = np.array([x-c[0]-d[0]*r*.8, y-c[1]-d[1]*r*.8, z-.165])
         for k in range(8):
             M.tris(CRUST, [G[4, k], G[4, k+1], tip], [u[4, k], u[4, k+1], (x/3., y/3.)], [[.40]*3, [.40]*3, [.24]*3])
-    # what carries a walker: one flat box a strip
+    # what carries a walker: one flat block a strip
     a = x0
     while a < x1:
         g = F.intersection(box(a, y0, min(a+2., x1), y1))
         for part in getattr(g, "geoms", [g]):
             if part.geom_type == "Polygon" and part.area > .3:
-                u0, v0, u1, v1 = part.bounds
                 z = LEVEL[i]-DEEP if i < 6 else LEVEL[6]+.04
-                M.solid(((u0+u1)/2-c[0], (v0+v1)/2-c[1], z-.10), (u1-u0, v1-v0, .20))
+                M.hull([(u-c[0], v-c[1], z-d) for u, v in list(part.convex_hull.exterior.coords)[:-1] for d in (0., .20)])      # as slanted as the pan's own edge
         a += 2.
     return M
 

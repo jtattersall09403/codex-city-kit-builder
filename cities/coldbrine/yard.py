@@ -87,6 +87,22 @@ def hull_roof(M, R, hx, hy, eave, high, nx=26, blunt=9., mat="reed", patch=(), s
     return at
 
 
+def wall_solid(M, x, y, z0, z1, thick=.25):
+    """Four walls and no lid: x and y half the house's outer size."""
+    h, z = z1-z0, (z0+z1)/2
+    for s in (-1, 1):
+        M.solid((0, s*(y-thick/2), z), (2*x, thick, h))
+        M.solid((s*(x-thick/2), 0, z), (thick, 2*y-2*thick, h))
+
+
+def roof_solid(M, at, S=(-.95, -.7, -.35, 0, .35, .7, .95), T=(0, .3, .62, .97)):
+    """Each slope's own tilted slabs, within the thatch: nothing solid hangs under the roof that is drawn."""
+    for side in (1, -1):
+        for s0, s1 in zip(S, S[1:]):
+            for t0, t1 in zip(T, T[1:]):
+                M.hull([at(s, t, side, u) for s in (s0, s1) for t in (t0, t1) for u in (.02, .14)])
+
+
 # ---- walls ------------------------------------------------------------------------------------------------------------------------------------------------
 
 def footing(M, R, pts, high, wide=.34, n=None, mat=WALL, lean=.05):
@@ -287,8 +303,8 @@ def pan_house():
     for x, y, top in CHIMNEYS:
         chimney(M, R, x, y, 3.2, top)
     feet(M, 3, [(x*(1+.16/X), y*(1+.16/Y)) for x, y in ring], g, gaps=[(dx, -Y, 1.0)])
-    M.solid((0, 0, W/2), (2*X, 2*Y, W+.4))
-    M.hull([at(s, t, sd, .1) for s in (-.95, -.5, 0, .5, .95) for t in (0, .5, 1) for sd in (1, -1)])
+    wall_solid(M, X, Y, -.2, W+.2)
+    roof_solid(M, at)
     # the drip off the eaves has built salt along the back wall's foot
     for x in (-7.5, -4.6, -1.9, 2.3, 5.4, 8.):
         lump(M, R, (x, Y+.85+R.uniform(-.2, .2), g(x, Y+.85)-.03), R.uniform(.35, .7), R.uniform(.10, .24))
@@ -458,7 +474,8 @@ def headframe():
     for a, b in (((sx-.78, -.8), (sx+.78, -.8)), ((sx-.78, .8), (sx+.78, .8)), ((sx-.8, -.72), (sx-.8, .72)), ((sx+.8, -.72), (sx+.8, .72))):
         craft.member(M, (*a, .22), (*b, .22), .13, .24, T, "beam0", col=.85, arris=.012)
     dark(M, *[np.array(p) for p in ((sx-.75, -.75, -.25), (sx+.75, -.75, -.25), (sx+.75, .75, -.25), (sx-.75, .75, -.25))])
-    M.solid(((px+.40+x1)/2, 0, -.04), (x1-px-.40, 2*d+.6, .24))
+    M.solid(((px+.40+x1)/2, 0, .065), (x1-px-.40, 2*d+.6, .075))
+    M.solid(((x1-2.2)/2, 0, zf-.15), (x1+2.2, 2*d, .30))          # the floor of the cut
     M.solid((px, 0, .25), (.30, 3.2, .28))
     M.solid((sx, 0, .3), (1.7, 1.7, .5))
     M.solid((low[0], 0, .66), (.3, 1.4, 1.05))
@@ -593,8 +610,8 @@ def hut():
     c = np.array([1.5, .55, 0])
     craft.turned(M, c+[0, 0, 3.4], (0, 0, 1), [(0, .17), (1.05, .13), (1.10, .19), (1.22, .19), (1.26, .13)], craft.Stock(WALL, {"all": (.1, .5)}, 4., "stone"), "all", 10, col=(.75, .52, .40))
     feet(M, 4, [(-X-.30, -Y-.30), (X+.30, -Y-.30), (X+.30, Y+.30), (-X-.30, Y+.30)], g, gaps=[(dx, Y+.3, 1.1)])
-    M.solid((0, 0, W/2), (2*X+.4, 2*Y+.4, W+.3))
-    M.hull([at(s, t, sd, .05) for s in (-.95, -.5, 0, .5, .95) for t in (0, .5, 1) for sd in (1, -1)])
+    wall_solid(M, X+.2, Y+.2, -.15, W+.15)
+    roof_solid(M, at)
     return M
 
 
@@ -644,8 +661,8 @@ def shed():
         craft.member(M, (x, y+.03, 1.0), (x, y-.11, 1.0), .07, .016, RUST, "strap", arris=0.)
         craft.member(M, (x, y-.105, .99), (x, y-.105, 1.17), .07, .014, RUST, "strap", up=(0, 1, 0), arris=0.)
     at = hull_roof(M, R, X+.75, Y+.75, 2.12, 1.45, nx=14, blunt=7., patch=((.4, .55, .10, .2, -1), (-.35, .3, .12, .15, 1)), sag=.22)
-    M.solid((0, 0, 1.1), (2*X+.1, 2*Y+.1, 2.6))
-    M.hull([at(s, t, sd, .05) for s in (-.95, 0, .95) for t in (0, .5, 1) for sd in (1, -1)])
+    wall_solid(M, X+.05, Y+.05, -.2, 2.4)
+    roof_solid(M, at)
     return M
 
 

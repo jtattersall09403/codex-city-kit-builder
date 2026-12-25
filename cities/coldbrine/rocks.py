@@ -71,6 +71,38 @@ def _block(at, lo, hi, solid, cuts, tris, inner, name, sill=None):
     return M, U
 
 
+def stand(M, U, at, lo, hi, step=.8):
+    """What a person bumps into and stands on: upright blocks read from the rock as it was cut, so that none stands out past what is drawn."""
+    xs, ys = (np.arange(lo[a], hi[a]+step, step) for a in (0, 1))
+    zs = np.arange(lo[2], hi[2]+.05, .1)
+
+    def runs(x, y):
+        """The stretches of rock over one point, from below."""
+        f = U.at(np.stack([np.full(len(zs), x), np.full(len(zs), y), zs], -1))
+        on = np.r_[False, f > 0, False]
+        e = np.flatnonzero(on[1:] != on[:-1])
+        edge = lambda k: zs[0] if k == 0 else zs[-1] if k == len(zs) else zs[k-1]+.1*abs(f[k-1])/max(abs(f[k-1])+abs(f[k]), 1e-9)
+        return [(edge(a), edge(b)) for a, b in zip(e[::2], e[1::2])]
+    C = {(i, j): runs(x, y) for i, x in enumerate(xs) for j, y in enumerate(ys)}
+    for i in range(len(xs)-1):
+        for j in range(len(ys)-1):
+            x, y = (xs[i]+xs[i+1])/2, (ys[j]+ys[j+1])/2
+            g = float(land.ground(*outside(at, x, y)))-at["floor"]
+            for a, b in runs(x, y):
+                if b < g-.12:                               # the ground itself is solid there
+                    continue
+                P = []
+                for u, v in ((i, j), (i+1, j), (i+1, j+1), (i, j+1)):
+                    r = max(C[u, v], key=lambda q: min(b, q[1])-max(a, q[0]), default=(0., 0.))
+                    p, q = r if min(b, r[1])-max(a, r[0]) > .05 else (a, b)
+                    # a corner over which the rock is gone keeps the middle's height; none goes further than a slope would
+                    top, foot = float(np.clip(q, b-.7, b+.7)), float(np.clip(p, a-.7, a+.7))
+                    if a < g-.3:
+                        foot = min(g, b)-.5
+                    P += [(xs[u], ys[v], max(top, foot+.06)), (xs[u], ys[v], foot)]
+                M.hull(P)
+
+
 def drop(U, x, y, z=2.):
     return z-U.reach((x, y, z), (0, 0, -1.), 5.)
 
@@ -141,14 +173,7 @@ def hollow():
     salt.cubes(M, [(x, y, drop(U, x, y, 1.6)-.02, .06+abs(g.normal(0, .17))) for x, y in zip(g.normal(-2.6, .5, 60), HOLE[1]+g.choice((-1, 1), 60)*g.normal(1.65, .3, 60)) if U.at([(x, y, .8)])[0] < -.05], g)
     e = [np.array([-5.0, HOLE[1]-1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, 3.]), np.array([-5.0, HOLE[1]-1.9, 3.])]
     M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.010, .010, .011))
-    # solids: the walls in arcs, the roof, the floor
-    B = np.radians(np.arange(38, 324, 26))
-    for a, b in zip(B, B[1:]):
-        if abs(math.degrees((a+b)/2)-172) < 14:
-            continue
-        M.hull([(.0+r0*math.cos(t), r0*math.sin(t), z) for t in (a, b) for r0, z in ((4.35, -.5), (4.2, 2.0), (6.2, -.5), (5.4, 3.0))])
-    M.hull([(4.4*math.cos(t)-.6, 4.4*math.sin(t), 2.95) for t in np.linspace(0, 6.28, 9)]+[(2.4*math.cos(t)-1.4, 2.6*math.sin(t), 4.2) for t in np.linspace(0, 6.28, 7)])
-    M.hull([(x, y, z) for x, y in ((-5, -.6), (-5, 4.), (3.5, 4.), (3.5, -.55), (-3.6, -3.4), (-1.2, -3.4)) for z in (0., -.4)])
+    stand(M, U, at, (-8.2, -8., -.9), (6.8, 8., 5.2))
     return M
 
 
@@ -204,9 +229,7 @@ def adit():
             continue
         spots.append((x, y, z-.03, .08+abs(g.normal(0, .22))))
     salt.cubes(M, spots, g)
-    for s in (-1, 1):
-        M.hull([(x, s*y, z) for x in (-3., .9) for y in (1.45, 4.2) for z in (-.4, 3.)])
-    M.hull([(x, y, z) for x in (-6., .9) for y in (-3., 3.) for z in (2.95, 4.2)])
+    stand(M, U, at, (-9.4, -7., -.8), (3.6, 7., 5.3))
     return M
 
 

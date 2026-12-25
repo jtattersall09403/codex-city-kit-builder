@@ -36,6 +36,7 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The gallery is for the reader alone.** The plain cream shapes in the rooms mark where the game's own pieces go, since no game file may be here; `furnish.json` and `held.json` say what each is. The pictures for people are drawn on the game's side.
 - **Each room's inside is cut into models of 6,000 triangles at the most** (`cutup.py`), without the faces that nobody can see from inside.
 - **The fire basket's coals lie .66 metres across, bar to bar**, so that the smallest flame of the game stands on them all round.
+- **The roofs, the two rocks and the floors are solid where they are drawn.** Each roof slope has its own tilted slabs and a house four walls and no lid; the blocks of the hollow and the older shaft are read from the rock as it was cut. `python kits/core/lite/walked.py coldbrine` finds 0 faults.
 - **The hedge's ribs run from one trunk into another, and each trunk has a root straight under it.** So no end is free and no trunk hangs. The channel's pictures are taken with the sun low, when it lies in slats on the water.
 
 ## Left at 90
