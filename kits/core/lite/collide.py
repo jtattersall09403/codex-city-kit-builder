@@ -5,13 +5,14 @@ import shapely as sh
 from shapely.geometry import Polygon, box
 
 
-def convex_parts(g, slack=.985, least=.03):
-    """Cut a polygon into few convex ones: ear clip, then join while the join stays convex."""
+def convex_parts(g, slack=.985, least=.03, out_=.15):
+    """Cut a polygon into few convex ones: ear clip, then join while the join stays convex. A join may add slack of its area, and nowhere reach more than out_ metres
+    past the polygon: by area alone a broad floor swallows a notch a man can stand in, solid and drawn nowhere."""
     import mapbox_earcut as e
-    out = []
+    out = []; near = g.buffer(out_, quad_segs=2); fits = lambda u: near.covers(u.convex_hull)
     for p in sh.get_parts(g):
         if p.geom_type != 'Polygon' or p.area < least: continue
-        if not p.interiors and p.area > slack*p.convex_hull.area: out.append(p.convex_hull); continue
+        if not p.interiors and p.area > slack*p.convex_hull.area and fits(p): out.append(p.convex_hull); continue
         p = sh.orient_polygons(p.simplify(.02)); r = [np.array(q.coords)[:-1, :2] for q in (p.exterior, *p.interiors)]; P = np.concatenate(r); T = [Polygon(P[t]) for t in e.triangulate_float64(P, np.cumsum([len(q) for q in r]).astype('uint32')).reshape(-1, 3)]; T = [t for t in T if t.area > 1e-4]
         while True:
             best = None
@@ -19,7 +20,7 @@ def convex_parts(g, slack=.985, least=.03):
                 for j in range(i):
                     if T[i].distance(T[j]) > .001: continue
                     u = T[i].union(T[j]); k = u.area/u.convex_hull.area
-                    if k > slack and (best is None or u.area > best[0]): best = (u.area, i, j, u.convex_hull)
+                    if k > slack and (best is None or u.area > best[0]) and fits(u): best = (u.area, i, j, u.convex_hull)
             if best is None: break
             T = [t for k, t in enumerate(T) if k not in best[1:3]]+[best[3]]
         out += [t for t in T if t.area > least]
@@ -29,13 +30,13 @@ def convex_parts(g, slack=.985, least=.03):
 def ring(p): return np.array(p.simplify(.01).exterior.coords)[:-1, :2]
 
 
-def slab(m, g, z, thick=.4, cell=None, slack=.985):
-    """Walkable ground: blocks whose tops follow z(x, y)."""
+def slab(m, g, z, thick=.4, cell=None, slack=.985, level=True):
+    """Walkable ground: blocks whose tops follow z(x, y). level: their under sides are level, for ground; False where people pass beneath: the under side follows the top."""
     if g.is_empty: return
     a, b, c, d = g.bounds; cells = [g] if cell is None else [g & box(x, y, x+cell, y+cell) for x in np.arange(math.floor(a/cell)*cell, c, cell) for y in np.arange(math.floor(b/cell)*cell, d, cell)]
     for q in cells:
         for p in convex_parts(q, slack):
-            r = ring(p); t = np.asarray(z(r[:, 0], r[:, 1]), float); m.hull(np.concatenate([np.column_stack((r, t)), np.column_stack((r, np.full(len(r), t.min()-thick)))]))
+            r = ring(p); t = np.asarray(z(r[:, 0], r[:, 1]), float); m.hull(np.concatenate([np.column_stack((r, t)), np.column_stack((r, np.full(len(r), t.min()-thick) if level else t-thick))]))
 
 
 def prism(m, poly, z0, z1, lean=0., doors=()):
@@ -140,3 +141,23 @@ def bed(f, tris, skin=.03, pitch=.25, least=.6, thick=.4, level=.64):
         with f.at(*q, axes=np.stack([U, V, N], axis=1)): f.hit(0, 0, 0, w/math.sqrt(1-U[2]**2), d/math.sqrt(1-V[2]**2), thick)
         count += 1
     return count
+
+
+def underfoot(m, tris, below=np.inf, above=-np.inf, skin=.05, thick=.2, reach=.1, **how):
+    """Hulls for a light-kit mesh under every drawn floor that none of its own solids carries within `reach`: petals, roots, bundles, the bed of a lake. Between two heights. Call it last; how many were laid."""
+    from contextlib import contextmanager
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    T = np.asarray(tris, float).reshape(-1, 3, 3); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); z = T[:, :, 2].mean(1); T = T[(n[:, 2] > .64*np.maximum(np.linalg.norm(n, axis=1), 1e-12)) & (z < below) & (z > above)]
+    if not len(T): return 0
+    if m.boxes or m.hulls:
+        s = EmbreeScene(); TriangleMesh(s, np.concatenate(surface(m.boxes, m.hulls)).astype('f4')); P = np.concatenate([T.mean(1)[None], T.transpose(1, 0, 2)*.9+T.mean(1)*.1]).reshape(-1, 3)
+        d = s.run((P+[.0013, .0007, .25]).astype('f4'), np.tile(np.array([0, 0, -1], 'f4'), (len(P), 1)), query='DISTANCE', dists=np.full(len(P), 1e3, 'f4')); T = T[(d.reshape(4, -1) > .25+reach).any(0)]
+
+    class Hulls:                                                             # bed() asks for a fabric's two calls
+        @contextmanager
+        def at(self, x, y, z, axes): self.c, self.R = np.array([x, y, z]), axes; yield
+        def hit(self, x, y, z, w, d, h):                                     # upright sides and three corners where it tilts: level_or_three has nothing left to cut
+            q = np.array([self.c+self.R@np.array([i*w/2, j*d/2, h/2]) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            for t in (q,) if np.ptp(q[:, 2]) < 1e-3 else (q[[0, 1, 2]], q[[0, 2, 3]]): m.hull(np.concatenate([t, t-[0, 0, h]]))
+    return bed(Hulls(), T, skin=skin, thick=thick, **how) if len(T) else 0

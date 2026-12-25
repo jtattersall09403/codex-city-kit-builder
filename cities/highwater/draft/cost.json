@@ -316,7 +316,7 @@
 "big": true
 },
 "ARGHigLeaf2": {
-"triangles": 14366,
+"triangles": 14222,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -442,7 +442,7 @@
 "big": true
 },
 "ARGHigLeaf9": {
-"triangles": 14390,
+"triangles": 14246,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -729,9 +729,9 @@
 "middle": [
 0.4,
 8.6,
--169.8
+-167.7
 ],
-"radius": 564.0
+"radius": 564.8
 },
 "ARGHigTreads9": {
 "triangles": 1612,
@@ -742,8 +742,8 @@
 "middle": [
 -18.3,
 -8.4,
--160.4
+-158.3
 ],
-"radius": 536.5
+"radius": 537.1
 }
 }

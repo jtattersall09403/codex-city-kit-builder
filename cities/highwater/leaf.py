@@ -39,6 +39,7 @@ class Leaf:
         pond: x, y, radius. eaten: panes gone; Highwater has none, since a hole read as a fault from above and from below. gap: half the notch, in degrees at the rim. droop: f(x, y) -> metres added to z.
         swell: f(degrees) -> metres added to the radius. keep: (x, y, radius) where no pane may go."""
         self.name, self.r, self.notch, self.open, self.low, self.pond, self.gap = name, r, notch, open, low, pond, math.radians(gap)
+        self.way = None          # steps on it: degrees they go down towards, half their width
         self.droop, self.tint, self.eaten, self.keep, self.swell = droop, np.array(tint), eaten, keep, swell
         R = self.R = rand("highwater leaf "+name)
         self.wob = [(k, R.uniform(-1, 1)*egg/k**.5, R.uniform(0, math.tau)) for k in (2, 3, 5, 7)]
@@ -303,7 +304,7 @@ class Leaf:
         """What lies on a leaf that nobody sweeps: dead scraps of leaf, dry and curled, blown up against the rim; and on the rain a skin of small round weed at its shore."""
         R = rand(f"highwater litter {self.name}")
         at = []
-        for _ in range(60):
+        for _ in range(0 if self.way else 60):          # a leaf that leans keeps none: they slide off
             if len(at) == 6:
                 break
             a, f = R.uniform(0, math.tau), 1-abs(R.gauss(0, .16))-.07
@@ -314,7 +315,7 @@ class Leaf:
             at.append(p)
         skin = np.concatenate([r[0].reshape(-1, 3, 3) for k in (LEAF, LEAF2) for r in M.parts.get(k, ())])
         for p in at:
-            l, w, t, roll = R.uniform(.24, .50), R.uniform(.10, .20), R.uniform(0, 6.28), R.uniform(.05, .22)
+            l, w, t, roll = R.uniform(.24, .50), R.uniform(.10, .20), R.uniform(0, 6.28), R.uniform(.04, .12)
             e, s = np.array([math.cos(t), math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
             q = np.array([[[*(p+e*l*u+s*w*k*v), .010+w*k*abs(v)*roll+.008*max(u, 0)**3] for v in (-1, 0, 1)] for u, k in ((-1, .3), (-.4, 1.), (.45, .85), (1., .08))])
             z = top_of(skin, q[..., :2])
@@ -325,7 +326,7 @@ class Leaf:
             uv = np.array([[(o+.18*v, o*.7+.20*u) for v in range(3)] for u in range(4)])
             tone = np.array([1.0, .74, .46])*R.uniform(.62, .95)
             for down in (False, True):
-                M.grid(LEAF, q-(0, 0, .005 if down else 0), uv, np.clip(tone*(.6 if down else 1.)*np.ones((4, 3, 3)), 0, 1), True, flip=(np.cross(q[1, 1]-q[0, 1], q[0, 2]-q[0, 1])[2] > 0) != down)
+                M.grid(LEAF, q-(0, 0, .005 if down else 0), uv, np.clip(tone*(.92 if down else 1.)*np.ones((4, 3, 3)), 0, 1), True, flip=(np.cross(q[1, 1]-q[0, 1], q[0, 2]-q[0, 1])[2] > 0) != down)
         if self.pond:
             x, y, r = self.pond
             z = float(self.deck(np.array([x, y])))*0-.041
@@ -400,6 +401,9 @@ class Leaf:
                 high, wide = high*np.r_[.55, .90, np.ones(4), .3], wide*np.r_[.8, .97, np.ones(4), .5]
             else:
                 high[-1] *= .8
+            if self.way:                    # under a way that is walked the ribs were pared down, so that its logs lie clear of them
+                b, half = math.radians(self.way[0]), self.way[1]
+                high = high*np.interp(np.abs(P[:, :2] @ (-math.sin(b), math.cos(b))), [half+.2, half+.9], [.40, 1.])
             self.ridge(M, P, wide, high, False, np.array([1., .97, .92])*R.uniform(.84, 1.)*np.interp(f, [.02, .16], [.72, 1.])[:, None, None], "vein", 5)
 
     def ribs(self, M):
@@ -595,22 +599,22 @@ class Leaf:
             w = half*R.uniform(.88, 1.06)
             off, turn = R.uniform(-.10, .10), R.uniform(-.035, .035)
             P = [d*(t+turn*k)+e*(k*w+off) for k in (-1, 1)]
-            P = [p+(0, 0, float(self.deck(p))-.008) for p in P]
-            craft.member(M, P[0], P[1], .25*R.uniform(.9, 1.1), .10, WOOD, f"b{R.randrange(7)}", arris=.018, up=tuple(self.level), col=R.uniform(.74, .98), seed=i+int(t*10), taper=R.uniform(.9, 1.1))
+            P = [p+(0, 0, float(self.deck(p))-.008)+self.level*.03 for p in P]          # thick enough to stand clear of the leaf's ribs
+            craft.member(M, P[0], P[1], .25*R.uniform(.9, 1.1), .16, WOOD, f"b{R.randrange(7)}", arris=.018, up=tuple(self.level), col=R.uniform(.74, .98), seed=i+int(t*10), taper=R.uniform(.9, 1.1))
             for k in (-1, 1) if i % 4 == 0 else ():       # pegs on the lower side of every fourth: the side poles hold the rest
                 p = d*(t+.155+turn*k*.8)+e*(k*(w-.20)+off)
                 p = p+(0, 0, float(self.deck(p)))
-                pole(M, p-self.level*.12, p+self.level*.17, .030, R, 5, .8, .9)
+                pole(M, p-self.level*.12, p+self.level*.23, .030, R, 5, .8, .9)
         for k in (-1, 1):           # a long pole over the ends of them on each side, tied down: it holds them together, and a foot that slips finds it
             Q = [d*t+e*k*(half-.13+.03*math.sin(t*1.7)) for t in np.linspace(lo-.25, hi-gap*.4, 4)]
-            Q = [p+(0, 0, float(self.deck(p)))+self.level*(.098+.012*(j % 2)) for j, p in enumerate(Q)]
+            Q = [p+(0, 0, float(self.deck(p)))+self.level*(.158+.012*(j % 2)) for j, p in enumerate(Q)]
             for p, q in zip(Q, Q[1:]):
                 f = unit(q-p)
                 pole(M, p-f*.16, q+f*.16, .044, R, 6, R.uniform(.78, .95), .88)
             T = np.arange(lo, hi, gap)[1::4]
             for t in T:
                 p = d*t+e*k*(half-.13)
-                craft.lashing(M, p+(0, 0, float(self.deck(p)))+self.level*.062, d, .10, .15, 2, .012, ROPE, up=tuple(self.level), sides=6)
+                craft.lashing(M, p+(0, 0, float(self.deck(p)))+self.level*.112, d, .10, .19, 2, .012, ROPE, up=tuple(self.level), sides=6)
 
     def solids(self, M):
         """The deck in convex blocks, the pond's floor lower; the rim as a railing of leaned blocks, open where it is torn away."""
@@ -625,7 +629,7 @@ class Leaf:
             r_ = np.array(q.exterior.coords)[:-1]
             M.hull(np.concatenate([np.column_stack((r_, np.full(len(r_), k))) for k in (-.15, -.4)]))
             g = g-q
-        collide.slab(M, g, z, .28, cell=6. if self.droop else None, slack=.97)
+        collide.slab(M, g, z, .15, cell=4. if self.droop else None, slack=.97, level=not self.droop)          # people pass under the leaves that lean
         i, n = 0, len(P)
         while i < n:
             j = i+(4 if i < FINE else 1)
@@ -836,4 +840,5 @@ def stalk(name, points, r=.40, n=30, wet=0., kink=None, lid=None, ground=None):
     k = [0, *range(4, n-2, 4), n-1]
     for a, b in zip(k, k[1:]):
         M.hull([P[i]+np.array([math.cos(t), math.sin(t), 0])*q[i]*.95 for i in (a, b) for t in A])
+    collide.underfoot(M, np.concatenate([r[0] for r in M.parts[HORN]]), below=g+.9, skin=.15, thick=.15, least=.6)          # its roots, where they lie low enough to step on
     return M

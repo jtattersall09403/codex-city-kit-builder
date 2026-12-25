@@ -1,4 +1,4 @@
-{"room": "FirstLeaf", "kind": "works", "about": "the wardens' fire, their smoke rack and the rim where Nur-daro fishes", "narrow": [], "table": "8464aa6e967f",
+{"room": "FirstLeaf", "kind": "works", "about": "the wardens' fire, their smoke rack and the rim where Nur-daro fishes", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "right", "gap": 0.42, "faces": "it"}, "user": "Zee-nassa", "why": "Zee-nassa's: from it she sees the ramp", "pose": [-41.6, -20.864, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "back", "gap": 0.42, "faces": "it"}, "user": "the wardens", "why": "for whoever has come up", "pose": [-40.136, -19.4, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},

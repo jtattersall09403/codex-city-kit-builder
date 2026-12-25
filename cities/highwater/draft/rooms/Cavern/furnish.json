@@ -1,4 +1,4 @@
-{"room": "Cavern", "kind": "ring", "about": "an old woman's one room on the water, and nothing else of anybody's", "narrow": [], "table": "8464aa6e967f",
+{"room": "Cavern", "kind": "ring", "about": "an old woman's one room on the water, and nothing else of anybody's", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth"}, "user": "Sinks-Slowly", "must": true, "why": "her feet to the stove", "pose": [1.28, 2.16, 0.44, 4.7124], "form": "ware:ReedPallet"},
   {"id": "stove", "piece": "wood burner", "role": "station", "put": {"fills": "stove"}, "user": "Sinks-Slowly", "why": "it dries the bed as much as it cooks", "pose": [1.93, 4.15, 0.44, 4.7124], "form": "King of the Murkmire.esp:1AD5CF"},

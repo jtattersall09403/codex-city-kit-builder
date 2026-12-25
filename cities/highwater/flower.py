@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 import leaf
-from lite import craft
+from lite import collide, craft
 from stock import HORN, HORNS, PETAL, PETAL2, ROPE, mesh, rand, unit
 
 DOOR = 40.                       # degrees against the clock from east
@@ -250,3 +250,4 @@ def solids(M, g, step, n):
     k = np.linspace(first, last, 11)
     for a, b in zip(np.radians(k), np.radians(k[1:])):
         M.hull([(r*math.cos(t), r*math.sin(t), z) for t in (a, b) for r, z in ((3.05, -.1), (3.6, -.1), (3.70, 2.6), (4.05, 2.6))])
+    collide.underfoot(M, np.concatenate([r[0] for k, rows in M.parts.items() if k != HORN for r in rows]), below=1.2, above=.1, skin=.12, thick=.12, least=1.2)          # the petals that lie

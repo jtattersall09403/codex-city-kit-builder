@@ -138,6 +138,22 @@ A third reader saw the nine cured pictures: five were read as basic and four as 
 
 - **`CaveDrops` and `CaveStalks` are `big` too** (25 December). They are the whole roof's stones and all nine stalks, each one model and one draw; cut up they would only cost more draws. `build.py` stops now at any model over 6,000 triangles that is not in `BIG`.
 
+## Solid where it is drawn, and nowhere else (25 December)
+
+Found by the walk check main now holds (`kits/core/lite/walked.py`), run on the built models. Outside it finds nothing now.
+
+- **Five leaves carried a foot over their open notch**, 2.6 to 4.4 square metres each. The floor's solid was joined by area alone, and a notch is 1 in 100 of a leaf. `collide.convex_parts` never reaches more than 15 cm past a floor now, for every kit; every kit's tests pass.
+- **What lies on a leaf was drawn and not solid**: the flower's fallen petals, the boat's reed bundles, the stalks' roots, the moss over the broken leaf's edge, the treads. New shared call `collide.underfoot` lays a block under each drawn floor that has none.
+- **The cavern's floor was a flat slab over a bed that rises and falls**, up to half a metre off, and the throat's floor ran on, unseen, over the beach. Both follow what is drawn.
+- **Leaves were solid deeper than they are thick**, so a man under one struck his head on nothing. They are 15 cm now.
+- **The leaf's ribs came up through the ramp's logs**, seen by three readers of a new picture. The ribs are pared down along the way and the logs are 16 cm thick. Leaves that lean keep no dead scraps, which read as slits.
+
+Left as it is, with the reason:
+
+- **14 rows of "a bank where people walk"** (over 2.5 square metres), all meant, none a way: the standing rim beside the ramp (Leaf2); the rock the hole is worn through (Hole); the flower's petals (8 rows); the roots at the feet of four stalks (1, 2, 5, 7). The ways up are the ramp, the bank's step and the planks.
+- **In the cavern**: 19 points of the lake's edge and 59 under its overhanging wall, all two metres or more under water. Eight points on one of the small leaves that bear nobody: only the line of leaves to the house does, and a swimmer passes through the others.
+- **Two pictures of this are in `progress/solids/`**, apart from the gallery. Four readers called the ramp's broken and two the notch's. What was right in it is cured. The rest is answered: the brown strip is a petal curled up off the leaf; the logs stand 5 to 9 cm deep in the leaf, measured.
+
 ## From under the water (25 December, found by the game's side)
 
 - **No whole leaf on the lower lake had an under side.** A swimmer looked through it at whoever stood on it. All have one now, below the water line all over; the broad leaf's shows its ribs.

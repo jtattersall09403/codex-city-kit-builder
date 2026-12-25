@@ -6,6 +6,7 @@ import numpy as np
 
 import leaf
 import moss
+from lite import collide
 from stock import HERE, mesh, rand, unit
 
 DECK = 6.4
@@ -118,6 +119,7 @@ def pieces(ground):
     out = {}
     for n in AT:
         L = make(n)
+        L.way = {2: (90, 1.5), 9: (LEAN[9][0], .9)}.get(n)
         M = L.mesh()
         T = mesh.Mesh()       # the treads are a piece of their own: a leaf with them in it is over the game's 6,000 a model
         L.level = lean(n).T @ np.array([0, 0, 1.])
@@ -128,10 +130,12 @@ def pieces(ground):
             L.steps(T, LEAN[9][0], .9, -6.8, 6.6, .95)
         out[f"Leaf{n}"] = leaf.carry(M, lean(n), (*AT[n], MID.get(n, DECK)))
         if T.count:
+            collide.underfoot(T, np.concatenate([r[0] for rows in T.parts.values() for r in rows]), below=.3, skin=.09, thick=.12, pitch=.5, least=2.)
             out[f"Treads{n}"] = leaf.carry(T, lean(n), (*AT[n], MID.get(n, DECK)))
     for n, M in stalks(ground).items():
         out[f"Stalk{n}"] = M
     out["Moss9"] = moss.curtain(make(9), lambda p: on(9, *p), lean(9), LEAN[9][0])
+    collide.underfoot(out["Moss9"], np.concatenate([q for rows in out["Moss9"].parts.values() for r in rows for q in (r[0], r[0][:, ::-1])]), skin=.15, thick=.1, least=.6)          # the mat over the leaf's edge: a foot stands on it
     for k, M in planks.pieces().items():
         out[k] = M
     import plan

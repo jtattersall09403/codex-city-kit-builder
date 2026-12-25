@@ -6,10 +6,11 @@ some old enough to bear a person; a house on a raft lies moored to a stalk.
 import math
 
 import numpy as np
+from shapely.geometry import Polygon
 
 import leaf
 import throat
-from stock import BEACH, FLOW, HORN, LEAF, ROCK, ROPE, UNDER, mesh, rand, unit
+from stock import BEACH, FLOW, HORN, LEAF, ROCK, ROPE, UNDER, mesh, rand, spin, unit
 from lite import collide, craft
 from lite.mesh import TILE
 
@@ -210,6 +211,10 @@ def stones():
         under = [((0, 0, -foot*.60), (r[0]*1.10, r[1]*1.12, foot*.64))] if foot > .9 else []
         S = rock.carve(60+i, [((0, 0, r[2]*.15), r), ((r[0]*.95, r[1]*.45, -.1), (r[0]*.62, r[1]*.66, r[2]*.62)), ((-r[0]*.8, -r[1]*.75, -.15), (r[0]*.45, r[1]*.5, r[2]*.45)), *under], tris=600 if foot > 1.8 else 430 if big else 330, worn=.13, sides=11, beds=(.42, .16, (.05, .09)), joints=[((1., .3, .1), .1, .05, .16)], rough=.05, moss=0., depth=foot if under else .6, grid=64, name="fallen", mat=ROCK)
         M.add(S, (x, y, z), t, tint=.80 if z > -.6 else .72)
+        q = np.concatenate([r_[0] for rows in S.parts.values() for r_ in rows]).reshape(-1, 3)
+        w = np.array([(a*math.cos(t), a*math.sin(t), b) for a, b in ((1, 0), (.8, .6), (.35, .94), (.8, -.6)) for t in np.arange(10)*math.pi/5])
+        q = q[np.unique((q @ w.T).argmax(0))]
+        M.hull((q.mean(0)+(q-q.mean(0))*(.94, .94, 1)) @ spin(t).T+(x, y, z))          # solid as it was cut
     # broken stone at the walls' foot, thick by the wall and thin away from it, none on the way
     spots = []
     while len(spots) < 230:
@@ -231,8 +236,6 @@ def stones():
     near = cKDTree(V[:, :2])
     spots = [(x, y, float(np.median(V[near.query((x, y), k=4)[1], 2])), s) for x, y, _, s in spots]
     sculpt.shards(M, spots, R, .82)
-    for x, y, z, r, t in SHORE[:6]:
-        M.solid((x, y, z+r[2]*.2), (r[0]*1.5, r[1]*1.5, r[2]*1.6), t)
     return M
 
 
@@ -311,13 +314,20 @@ def weed():
     return M
 
 
+def drawn(M):
+    """Every triangle of a mesh."""
+    return np.concatenate([r[0] for rows in M.parts.values() for r in rows])
+
+
 def solid(M):
-    # solids: the beach follows its shape, the lake's floor is broad, the walls are leaned blocks
-    for x0, x1 in ((-36, -28.5), (-28.5, -25.5), (-25.5, -22.5), (-22.5, -19), (-19, -15)):
-        for y0 in range(-20, 20, 5):
-            q = [(x, y) for x in (x0, x1) for y in (y0, y0+5)]
-            M.hull([(x, y, float(bed(x, y))+k) for x, y in q for k in (0, -.5)])
-    M.solid((10., 0, BED-.5), (52., 46., 1.))
+    # solids: the beach and the lake's floor are carried as they are drawn, the walls are leaned blocks
+    T = drawn(M)
+    c = T.mean(1)
+    f = np.hypot(c[:, 0], c[:, 1])/edge(np.arctan2(c[:, 1], c[:, 0]))
+    dry = c[:, 0] < -23
+    collide.underfoot(M, T[(f < 1.03) & dry], below=1., skin=.12, thick=.5, least=1.5)
+    for near in (False, True):          # nobody walks here but on the bottom, under the water; the walls' foot is steep and takes smaller blocks
+        collide.underfoot(M, T[(f < 1.) & ((f > .86) == near) & ~dry], below=1., skin=.25, thick=.5, least=1.25 if near else 3., pitch=.25)
     k = np.linspace(-math.pi, math.pi, 25)
     for i in range(24):
         if abs((k[i]+k[i+1])/2) > math.pi-.14:
@@ -341,7 +351,7 @@ def stalks():
         roots(M, n, c, q, R)
         if abs(x) < 34:
             A = np.arange(6)*math.pi/3
-            for i, j in ((9, 14), (14, 22)):
+            for i, j in ((9, 14), (14, 16), (16, 19), (19, 22)):
                 M.hull([c[k]+np.array([math.cos(t), math.sin(t), 0])*q[k] for k in (i, j) for t in A])
     return M
 
@@ -468,8 +478,9 @@ def pad(M, x, y, d, how, R):
         E = np.stack([move(P)[1:, b], move(np.concatenate([P[1:-1, b]-Z3*.10, (P[-1, b]-Z3*.13)[None]]))])
         M.grid(HORN, E, np.stack(np.broadcast_arrays(np.linspace(0, r/3, E.shape[1])[None], np.array([.21, .28])[:, None]), -1), .8, True, flip=b == 0)
     if walk:
-        k = np.linspace(0, math.tau, 13)[:-1]
-        M.hull([(x+r*1.04*math.cos(a), y+r*1.04*math.sin(a), h) for a in k for h in (-.30, .05)])
+        out = P[-1]+(P[-1]-(x, y, 0))*.04
+        way = Polygon(np.concatenate([out[::4], P[::-1, -1], P[:, 0]])[:, :2]).buffer(0)          # the notch is open water: no foot is carried there
+        collide.slab(M, way, lambda u, v: np.full(len(u), .05), .18, slack=.95)
 
 
 def pads():

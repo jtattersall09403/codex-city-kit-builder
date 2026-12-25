@@ -50,7 +50,7 @@ def floors(M, path, half, thick=.35):
     for i in range(len(P)-1):
         M.hull([P[j]+S[j]*s*(half[j]+.25)+Z*q for j in (i, i+1) for s in (-1, 1) for q in (0, -thick)])
         for s in (-1, 1):
-            M.hull([P[j]+S[j]*s*(half[j]*k)+Z*q for j in (i, i+1) for k, q in ((1.0, -.2), (1.4, -.2), (1.12, 1.3), (1.5, 1.3), (.78, 2.2), (1.3, 2.2))])
+            M.hull([P[j]+S[j]*s*(half[j]*k)+Z*q for j in (i, i+1) for k, q in ((1.0, -.2), (1.4, -.2), (1.12, 1.3), (1.5, 1.3), (.88, 2.2), (1.3, 2.2))])
 
 
 def dark(wide):
@@ -229,7 +229,8 @@ def inside(rock, split):
         p = way[i]+S[i]*g.choice((-1, 1))*r[i]*g.uniform(.62, .98)+(way[i+1]-way[i])*g.random()
         spots.append((*p, .07+abs(g.normal(0, .11))))
     sculpt.shards(M, spots, R, .72)
-    floors(M, way, r*.86)
+    on = (way[:, 0] < FOOT[0]-1.4) | (np.arange(len(way)) < len(way)-7)          # its floor stops where it is drawn to: from there the beach carries, a step lower
+    floors(M, np.concatenate([way[on], [(FOOT[0]-.95, FOOT[1], FOOT[2]-.10)]]), np.append(r[on], r[-1])*.86)
     D = dark(2.75)      # the way back up
     return M, D, way
 

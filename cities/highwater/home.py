@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from stock import FIBRE, HORN, HORNS, ROPE, mat, mesh, pole, rand, spike, unit
-from lite import craft
+from lite import collide, craft
 from sheets import fibre
 
 BASE, SIZE, KEEL = "ArgoniaOwn.esp:00C014", .85, .64
@@ -158,6 +158,7 @@ def pieces():
     path = craft.sag(s, bow, .22, 9)+[bow+(-.30, .10, .02), bow+(-.50, .14, -.35)]
     craft.rope(M, path, .021, ROPE, sides=6)
     M.add(coil(R), (KNOT[0]-.75, KNOT[1]-.45, .01))
+    collide.underfoot(M, np.concatenate([r[0] for r in M.parts["YsaFibre"]]), below=.6, above=.1, skin=.08)          # the bundles
     return dict(BoatBed=M)
 
 
