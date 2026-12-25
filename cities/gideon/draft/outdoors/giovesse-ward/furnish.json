@@ -1,0 +1,349 @@
+{
+ "room": "giovesse-ward",
+ "kind": "works",
+ "things": [
+  {
+   "id": "watch-roof",
+   "piece": "mat shelter",
+   "role": "dressing",
+   "put": {
+    "fills": "roof"
+   },
+   "owner": "Gratian Muro",
+   "must": true,
+   "why": "he built it himself against the rain; the hanging mat keeps the wind off his papers",
+   "pose": [
+    -10.79,
+    1.1,
+    0.0,
+    1.5708
+   ],
+   "form": "ours:YardMatShelter"
+  },
+  {
+   "id": "stone-sledge",
+   "piece": "stone sledge",
+   "role": "dressing",
+   "put": {
+    "fills": "sledge"
+   },
+   "owner": "Meeka-Sul",
+   "must": true,
+   "why": "loaded with corner stones for the smith\u2019s new hearth in Gideon; it goes down by the east bank, not the stair",
+   "pose": [
+    8.507,
+    -4.595,
+    0.0,
+    4.7124
+   ],
+   "form": "ours:YardStoneSledge"
+  },
+  {
+   "id": "stone-pile",
+   "piece": "stone stack",
+   "role": "dressing",
+   "put": {
+    "fills": "pile"
+   },
+   "owner": "Meeka-Sul",
+   "must": true,
+   "why": "the next load, sorted by height",
+   "pose": [
+    14.968,
+    -4.836,
+    0.0,
+    3.1416
+   ],
+   "form": "ours:YardStoneStack"
+  },
+  {
+   "id": "watch-table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "desk"
+   },
+   "user": "Gratian Muro",
+   "must": true,
+   "serves": [
+    "ghost watching"
+   ],
+   "why": "set where he can see the hatch and still reach the gate",
+   "pose": [
+    -10.5,
+    1.1,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "watch-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "watch-table",
+    "side": "back",
+    "gap": 0.08
+   },
+   "user": "Gratian Muro",
+   "must": true,
+   "why": "his back to the wall, his face to the hatch",
+   "pose": [
+    -11.282,
+    1.1,
+    0.0,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "watch-candle",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "watch-table",
+    "where": [
+     0.2,
+     0.75
+    ]
+   },
+   "why": "he stays until the light goes",
+   "pose": [
+    -10.674,
+    0.871,
+    0.844,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "watch-papers",
+   "role": "goods",
+   "put": {
+    "on": "watch-table"
+   },
+   "goods": "papers",
+   "amount": "few",
+   "owner": "Gratian Muro",
+   "why": "dates, sounds and a drawing of the hatch"
+  },
+  {
+   "id": "watch-chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "kit"
+   },
+   "owner": "Gratian Muro",
+   "contents": "household",
+   "lock": 1,
+   "must": true,
+   "why": "salt, bells and his other coat",
+   "pose": [
+    -11.36,
+    2.4,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "watch-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "watch-chest",
+    "side": "left",
+    "gap": 0.12,
+    "faces": "same"
+   },
+   "why": "salt for the threshold",
+   "pose": [
+    -11.36,
+    1.647,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "old-bowl",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "fills": "bowl"
+   },
+   "must": true,
+   "why": "the garrison\u2019s own fire bowl, stood up again",
+   "pose": [
+    -12.6,
+    -2.0,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:05F227"
+  },
+  {
+   "id": "bowl-wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "old-bowl",
+    "side": "left",
+    "gap": 0.5
+   },
+   "why": "fallen lath, sorted dry from wet",
+   "pose": [
+    -12.6,
+    -3.417,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "stone-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "heap"
+   },
+   "owner": "Meeka-Sul",
+   "must": true,
+   "serves": [
+    "digging"
+   ],
+   "why": "the good corners of dressed stone go down in this",
+   "pose": [
+    10.8,
+    -5.3,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "stone-crate",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "at": "stone-basket",
+    "side": "right",
+    "gap": 0.12,
+    "faces": "same"
+   },
+   "why": "an empty barrel stood on end for the tools",
+   "pose": [
+    10.078,
+    -5.3,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "dig-tools",
+   "role": "goods",
+   "put": {
+    "on": "stone-crate"
+   },
+   "goods": "tools",
+   "amount": "few",
+   "owner": "Meeka-Sul",
+   "why": "pick, wedges and a short bar"
+  },
+  {
+   "id": "stone-sack-1",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "stone-basket",
+    "side": "left",
+    "gap": 0.12,
+    "faces": "same"
+   },
+   "why": "lime mortar knocked off, kept for the yam bed",
+   "pose": [
+    11.426,
+    -5.3,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "stone-sack-2",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "stone-sack-1",
+    "side": "left",
+    "gap": 0.04,
+    "faces": "same"
+   },
+   "why": "another",
+   "pose": [
+    11.99,
+    -5.3,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "seat-jar-1",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "seat"
+   },
+   "why": "a flower jar at the foot of the ducal seat",
+   "pose": [
+    -1.8,
+    3.3,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "seat-jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "seat-jar-1",
+    "side": "left",
+    "gap": 0.06
+   },
+   "why": "its fellow",
+   "pose": [
+    -2.176,
+    3.3,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "ward",
+   "at": "zone:B",
+   "why": "nobody has lived here since the dukes; the emptiness is the point"
+  },
+  {
+   "id": "east",
+   "at": "zone:C",
+   "why": "open grass between the falls"
+  }
+ ],
+ "narrow": [],
+ "table": "5933a06595dd",
+ "faults": 0,
+ "in_refs": [
+  "watch-roof",
+  "stone-sledge",
+  "stone-pile"
+ ]
+}

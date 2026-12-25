@@ -1,0 +1,133 @@
+{
+ "shell": "Gideon outdoors, giovesse-stair",
+ "world": [
+  -233753.7,
+  3619.9,
+  924.7
+ ],
+ "turn": 0,
+ "arrival": [
+  0.0,
+  -0.25,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "from Castle Road",
+   "position": [
+    0.0,
+    -1.05,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -0.25,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "from the castle ward",
+   "position": [
+    0.0,
+    1.05,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    0.0,
+    0.25,
+    0.0,
+    3.1416
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.05,
+    -1.15,
+    0.0
+   ],
+   "hi": [
+    2.05,
+    1.15,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.05,
+   -4.15,
+   -0.5
+  ],
+  "hi": [
+   5.05,
+   4.15,
+   4.0
+  ]
+ },
+ "uses": [],
+ "reserves": [
+  {
+   "id": "west pier",
+   "role": "spot",
+   "position": [
+    -1.75,
+    0.75,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    2.0
+   ]
+  },
+  {
+   "id": "east pier",
+   "role": "spot",
+   "position": [
+    1.33,
+    0.75,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    2.0
+   ]
+  }
+ ],
+ "walls": [],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "offerings"
+ ],
+ "views": {
+  "1": [
+   [
+    0.0,
+    -3.55,
+    1.69
+   ],
+   [
+    -1.0,
+    1.85,
+    0.69
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "offerings to Dibella, left at the foot of the stair",
+  "by": "whoever still climbs up to the old chapel"
+ },
+ "people": []
+}

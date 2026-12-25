@@ -12,7 +12,7 @@ def register(keys,gain,tone):
  for k in keys.split():
   if k in MATERIALS:raise KeyError(k)
   MATERIALS[k]=(gain,tone)
-register('oak cedar redcedar signpaint',.72,.68)
+register('oak cedar redcedar signpaint doorsheet',.72,.68)
 register('drift greyoak',.86,-.28)
 register('endgrain greycross',.98,.23)
 register('iron bronze',.58,-.5)

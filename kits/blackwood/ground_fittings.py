@@ -186,7 +186,10 @@ def _casting(f,m,section,n):
     # less than 1 mm chord recession, even at maximum diameter.
     if getattr(f,"profile","source")=="game" and not f.lod:
         from polish import turned
-        return turned(f,m,0,0,section,(9 if n<=12 else 16) if f.lean else 16 if n<=12 else 40,0)
+        if f.lean:
+            k=8 if n<=12 else 14;rings=[[(r*cos(i*tau/k),r*sin(i*tau/k),z) for i in range(k)] for z,r in (section[-2:] if n>12 and len(section)>2 else section)]
+            f.loft(m,rings,cap=False,wrap=False);return f.face(m,rings[-1]) if section[-1][1]>=section[0][1] or n<=12 or m!='iron' or len(section)==2 else None
+        return turned(f,m,0,0,section,16 if n<=12 else 40,0)
     f.turn(m,0,0,section,n)
 
 def _pan(f,rad,stone):

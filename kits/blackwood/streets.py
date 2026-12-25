@@ -27,6 +27,11 @@ def leaf(f,*,detailed=False):
   B('iron',s*.141,-.047,1.075,.127,.040,.259,.009)
   f.beam('bronze',(s*.141,-.062,1.114),(s*.141,-.152,1.114),.043,rounds=7)
   loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782,distant=detailed)
+def sash(f,m,x,y,z,w,d,h,_=0):
+ """A glazing bar: its front and the two sides that turn to the glass. Its ends are in the frame."""
+ a,b,p,q,l,t=x-w/2,x+w/2,y-d/2,y+d/2,z-h/2,z+h/2;s=(f.r.random(),f.r.random())
+ f.face(m,[(a,p,l),(b,p,l),(b,p,t),(a,p,t)],s)
+ for r in ([(a,q,l),(a,p,l),(a,p,t),(a,q,t)],[(b,p,l),(b,q,l),(b,q,t),(b,p,t)]) if h>w else ([(a,q,l),(b,q,l),(b,p,l),(a,p,l)],[(a,p,t),(b,p,t),(b,q,t),(a,q,t)]):f.face(m,r,s)
 def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight=False):
  B=f.box
  timber=m=='plaster';wood='oak' if timber else 'freestone'
@@ -34,26 +39,29 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
  w,h,b=(1.5,2.29,0) if door else (1.16,1.44,1.01)
  if kind=='solid':B(m,0,.19,1.7,3.2,.38,3.4,hit=True,exposed=m=='ashlar')
  else:
+  if door and f.around:f.lean=True
   for s in [-1,1]:B(m,s*(3.2+w)/4,.19,1.7,(3.2-w)/2,.38,3.4,hit=True,exposed=m=='ashlar')
   if b:B(m,0,.19,b/2,w,.38,b,hit=True,exposed=m=='ashlar')
   top=b+h
+  if door and f.around:f.lean=True
   B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True,exposed=m=='ashlar')
   f.bedding(m,.174,w,top,b,flush_ends=timber)
   if door:
+   if f.around:f.lean=False          # the door's own frame, as designed
    f.socket('load',0,.103,0)
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)
    f.arch(wood,0,-.064,top,w/2,.176,.22,11,.486)
    joinery.capital(f,wood,fanlight=fanlight)
    f.slab('quarry',archline(0,top,w/2,.48,'quarry') if not f.lod else [(w/2*cos(t*pi/12),top+.48*sin(t*pi/12)) for t in range(13)],-.022,.076)
-
+   if f.around:f.lean=True
   else:
    f.socket('light',0,0,b)
    joinery.casing(f,w,b,h,timber,m=='brick',compact=compact)
    from quarries import pane
    pane(f,0,.183,b+h/2,w,.045,h,shift=glass_shift,bed=.029)
    for i in range(1,4 if not bars else 7):
-    B('iron' if bars else 'oak',w*(i/(7 if bars else 4)-.5),.089,b+h/2,.036,.062,h,.005)
-   for i in (1,2):B('oak',0,.056,b+i*h/3,w,.086,.058,.006)
+    (partial(sash,f) if f.lean and not bars else B)('iron' if bars else 'oak',w*(i/(7 if bars else 4)-.5),.089,b+h/2,.036,.062,h,.005)
+   for i in (1,2):(partial(sash,f) if f.lean else B)('oak',0,.056,b+i*h/3,w,.086,.058,.006)
    if not f.lod:
     for s in [-1,1]:
      B('freestone',s*.486,-.128,b-.184,.142,.244,.26,.019)
@@ -86,6 +94,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
+ if f.around:f.lean=False
 def order(f,h=3.4,m='ivory',drums=0):
  B=f.box
  B('freestone',0,0,.132,.74,.74,.264,.018,True)
@@ -169,14 +178,14 @@ def gallery_order(f):
     if short:z=2+(z-2)*.782;r=.2+(r-.2)*.75
     strips.append([(a*w,-r-h*b,z) for a,b in [(-1,0),(-.74,.65),(-.34,.34),(0,1),(.34,.34),(.74,.65),(1,0)]])
    for lo,hi in zip(strips,strips[1:]):
-    for i in range(6):f.face('freestone',[lo[i],lo[i+1],hi[i+1],hi[i]])
+    for i in range(len(lo)-1):f.face('freestone',[lo[i],lo[i+1],hi[i+1],hi[i]])
    f.face('freestone',strips[-1][::-1])
  # Closed volute eyes on the four projecting shoulders.
  for j in range(4):
   with f.at(a=(j+.5)*pi/2):
    f.beam('patina',(0,-.253,2.19),(0,-.364,2.344),.126,.141,.012)
    with f.at(0,-.358,2.281,axes=np.array([[0,0,1],[1,0,0],[0,1,0]])):
-    f.turn('freestone',0,0,[(-.091,.035),(-.081,.043),(-.076,.069),(-.059,.078),(.059,.078),(.076,.069),(.081,.043),(.091,.035)],10)
+    f.turn('freestone',0,0,[(-.089,.04),(-.072,.077),(.072,.077),(.089,.04)] if f.lean else [(-.091,.035),(-.081,.043),(-.076,.069),(-.059,.078),(.059,.078),(.076,.069),(.081,.043),(.091,.035)],10)
 
 def loggia(f):
  # Self-supporting exposed ring. Bond the brick spandrel to a recessed
@@ -192,7 +201,7 @@ def loggia(f):
    x,u=pt(i);y,v=pt(i+1)
    if not i:x=1.6+side*1.6
    f.slab('brick',[(x,u),(x,3.437),(y,3.437),(y,v)][::side],0,.399)
-  if not f.lod:
+  if not f.lod and not f.lean:          # behind the arch's own ring
    for j in range(12):
     def cut(i,w):return 1.6+side*(r+w)*cos(i*pi/24),z+(rise+w)*sin(i*pi/24)
     f.slab('patina',[cut(j,.007),cut(j,.242),cut(j+1,.242),cut(j+1,.007)][::side],0,.414)
@@ -214,7 +223,8 @@ def rail(f):
  # Keep the coping weather joint closed across local end wear.
  B('ivory',0,0,.966,3.203,.382,.162,.016)
  for i in range(8):
-  f.turn('freestone',(i-3.5)*.399,0,[(.181,.115),(.30,.102),(.487,.068),(.715,.121),(.892,.098)] if f.lean else [(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],7 if f.lean else 8)
+  if f.lean:post(f,'freestone',(i-3.5)*.399,0,[(.181,.117),(.487,.068),(.715,.121),(.892,.098)],6);continue
+  f.turn('freestone',(i-3.5)*.399,0, [(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
  f.hit(0,0,.51,3.2,.34,1.02)
 def flue(f):
  for z,h,w,m in [(1.56,3.12,.737,'brick'),(2.815,.116,.877,'freestone'),(3.06,.18,.974,'freestone'),(3.206,.127,.73,'basalt')]:

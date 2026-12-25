@@ -139,12 +139,12 @@ def watchseat(f):
    B('freestone' if j!=2 else 'worn',(a+b)*.5,(j-2)*.697,-.043,b-a-.004,.694,.086,.009)
    a=b
 
-def guard(f,a,b,z,h=1.03):
+def guard(f,a,b,z,h=1.03,rail='cedar'):
  x,y=a;u,v=b;L=hypot(u-x,v-y)
  with f.at(x,y,z,atan2(v-y,u-x)):
   for t in np.linspace(.05,L-.05,max(2,ceil(L/.56)+1)):
    f.box('oak',t,0,h*.46,.106,.106,h*1.117,.009)
-  f.box('cedar',L/2,0,h*.445,L,.084,.097,.007)
+  f.box(rail,L/2,0,h*.445,L,.084,.097,.007)
   f.box('oak',L/2,0,h,L+.036,.144,.126,.013)
   f.hit(L/2,0,h/2,L,.121,h)
 
@@ -170,7 +170,8 @@ def descent(f):
   for j in range(7):f.hit(x,1.56+j*.34,1.3*(1-j/7)+.48,.129,.34,.96)
   # Fall protection along the exposed faces of the castle deck.
   f.hit(2.40*s,3.23,.499,.69,5.502,.998)
- f.hit(0,5.63,.499,4.98,.69,.998)
+ # The parapet across from the steps is open in the middle, toward the arch of the gate.
+ for s in (-1,1):f.hit(s*1.655,5.63,.499,1.67,.69,.998)
 
 def flight(f,first=False,last=False):
  # 10 rises. +Y up, right flight toward north, return reversed in plan.

@@ -10,13 +10,23 @@ def compact(f):
 
 def axle(f,m,y,z,profile):
  with f.at(0,y,z,axes=np.array([[0.,0,1],[1.,0,0],[0.,1,0]])):
+  if getattr(f,'lean',False):
+   # A pin the size of a thumb is a hexagon, a wheel's boss ten or twelve sides.
+   from polish import rolled_normals
+   r=max(r for _,r in profile);n=6 if r<.04 else 8 if r<.09 else 10 if r<.2 else 12
+   rings=[[(q*cos(i*tau/n),q*sin(i*tau/n),z_) for i in range(n)] for z_,q in profile];rolled_normals(f,m,rings);f.loft(m,rings,cap=False)
+   # A head's inner end is in the plate it holds.
+   lo,hi=profile[0][0],profile[-1][0]
+   if lo<0 or m!='bronze':f.face(m,rings[0][::-1])
+   if hi>0 or m!='bronze':f.face(m,rings[-1])
+   return
   f.turn(m,0,0,profile,16,game_error=.0024 if m in ('iron','bronze') else None)
 
 def shaft(f,m,x,u,y,z,r):
  axle(f,m,y,z,[(min(x,u),r),(max(x,u),r)])
 
 def wheel_band(f,x,y,z,inset,r,d):
- n=12 if f.lod else 20 if getattr(f,'lean',False) else 32 if compact(f) else circle(r,24,'iron')
+ n=12 if f.lod else 16 if getattr(f,'lean',False) else 32 if compact(f) else circle(r,24,'iron')
  e=min(.006,(r-inset)*.15)
  rows=[]
  for b,h in [(-d,r),(d,r),(d,inset),(-d,inset),(-d,r)] if getattr(f,'lean',False) else [(-d,r-e),(-d+e,r),(d-e,r),(d,r-e),(d,inset),(-d,inset),(-d,r-e)]:
@@ -48,6 +58,16 @@ def lead(f,path,diameter,material='cord',caps=False,*,running=False,closed=False
  if caps:
   for c,row,sign in ((path[0],rings[0],-1),(path[-1],rings[-1],1)):
    for j in range(n):f.face(material,[c,row[j-1],row[j]][::sign])
+
+def tuft(f,m,p,y,d):
+ # A stain or a tuft a few millimetres proud of the stone is its face alone.
+ if getattr(f,'lean',False):f.face(m,[(x,y-d/2,z) for x,z in p],(f.r.random(),f.r.random()))
+ else:f.slab(m,p,y,d)
+
+def inward(f,m,first,hidden):
+ # A rope wound round timber shows its outer half.
+ keep=f.faces[m][:first]+[r for r in f.faces[m][first:] if not hidden((r[0]-f.org)@f.R)]
+ f.faces[m][:]=keep
 
 def plinth(f):
  # Two recessed arched panels on each cheek between chiselled pilasters.
@@ -82,7 +102,11 @@ def plinth(f):
       points.append([(a,y+.011,z-.008),(a,y-.004,z-.003),
                      (a,y-.006,z+.005+lip*.62),(a,y+.006,z+.011+lip)])
      if compact(f):points=[points[i] for i in ((0,8,15) if getattr(f,'lean',False) else (0,3,8,12,15))]
-     f.loft('splash',[p[::-1] for p in points])
+     if getattr(f,'lean',False):
+      # The front and the lip of the crust: its back is on the stone, its two ends run out.
+      for p,q in zip(points,points[1:]):
+       for i in (1,2):f.face('splash',[p[i],q[i],q[i+1],p[i+1]])
+     else:f.loft('splash',[p[::-1] for p in points])
      if z<.12:
       for q in range(8):
        a=x+r.uniform(-w,w)*.74
@@ -92,7 +116,7 @@ def plinth(f):
         # Preserve the two material-offset draws of each source tuft.
         r.random();r.random()
         if q%(7 if getattr(f,'lean',False) else 3):continue
-        f.slab('moss',[(a-width*.5,v-height*.5),(a+width*.5,v-height*.3),
+        tuft(f,'moss',[(a-width*.5,v-height*.5),(a+width*.5,v-height*.3),
                       (a+width*.26,v+height*.5),(a-width*.34,v+height*.23)],y-.005,.009)
        else:b('moss',a,y-.005,v,width,.009,height,.003)
    for x in (-.366,.359):
@@ -101,7 +125,7 @@ def plinth(f):
     for z,d,y in ((.704,.067,-.897),(.78,.11,-.928)):
      for offset in (-.019,.021):
       thin=r.uniform(.003,.009);u=x+offset
-      f.slab('smoked',[(u-thin,z+.027),(u+thin,z+.015),(u+.013,z+d),(u-.016,z+d)],y,.008)
+      tuft(f,'smoked',[(u-thin,z+.027),(u+thin,z+.015),(u+.013,z+d),(u-.016,z+d)],y,.008)
 
 def hoist(f,*,joined=False):
  plinth(f);y=.341;z=1.597
@@ -140,7 +164,11 @@ def hoist(f,*,joined=False):
    for i in range(30):
     a=i*tau/30;c,t=cos(a),sin(a)
     with f.at(x,y+.491*c,z+.491*t,axes=np.array([[1.,0,0],[0,c,-t],[0,t,c]])):
-     f.box('iron',0,0,0,.079,.056,.047,.005)
+     if getattr(f,'lean',False):
+      a,b,d=.0395,.028,.0235;p=[(-a,-b),(-a,b),(a,b),(a,-b)]
+      for (u,v),(U,V) in zip(p,p[1:]):f.face('iron',[(u,v,-d),(u,v,d),(U,V,d),(U,V,-d)])
+      for s_ in (-1,1):f.face('iron',[(u,v,s_*d) for u,v in p][::-s_])
+     else:f.box('iron',0,0,0,.079,.056,.047,.005)
  if not f.lod:
   f.beam('iron',(-.548,y+.13,1.049),(-.489,y+.316,1.224),.062,.07,.004)
   shaft(f,'bronze',-.733,-.49,y+.129,1.054,.042)
@@ -200,7 +228,8 @@ def sheave(f,reach=4.65,drop=4.27,*,joined=False):
   # fleet angle into the 72 mm throat of the heel sheave.
   tail=[(-.374,.541,1.521),(-.373,.587,1.538),(-.372,.619,1.562)]
   path[1:1]=[(.025,.635,h-.376),(.004,.635,h-.16)]
-  lead(f,tail+drum+path,.062,running=True)
+  first=len(f.faces['cord']);lead(f,tail+drum+path,.062,running=True)
+  if getattr(f,'lean',False):inward(f,'cord',first,lambda p:np.ptp(p[:,0])<.2 and np.hypot(p[:,1]-.341,p[:,2]-1.597).mean()<.292 and abs(p[:,0]).max()<.42)
  else:lead(f,path,.062)
  for s in [-1,1]:
   # Strap from each side across the heel and outboard end of the timber.
@@ -250,9 +279,11 @@ def davit(f,reach=4.65,drop=4.27):
    pts=[];z=2.402+k*.049
    for j in range(4):
     a=j*pi/2
-    for t in np.linspace(a,a+pi/2,4 if joined else 6):
+    for t in np.linspace(a,a+pi/2,(3 if getattr(f,'lean',False) else 4) if joined else 6):
      pts.append((.17*cos(a)-.17*sin(a)+.065*cos(t),-.423+.17*sin(a)+.17*cos(a)+.065*sin(t),z))
+   first=len(f.faces['cord'])
    if joined:lead(f,[*pts,pts[0]],.049,running=True,closed=True,phase=.049*k)
    else:lead(f,[pts[-1],*pts,pts[0]],.049)
+   if joined and getattr(f,'lean',False):inward(f,'cord',first,lambda p:max(abs(p[:,0].mean()),abs(p[:,1].mean()+.423))<.232)
  f.socket('hook',0,-reach,drop-.855)
  f.socket('crank',1.162,.341,2.003)

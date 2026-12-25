@@ -139,8 +139,9 @@ def bank(f,freeboard=2.61):
   B('basalt',x,2.665,-.063,4.8/7-.007,1.471,.158,.015)
  for side in (-1,1):
   x=side*1.933
-  B('splash',x,-3.435,-2.075,.748,.573,3.854,.023)
-  riser(f,'worn',x,-3.45,-.035,.801,.66,.322,r,field=True)
+  # Pier and head run out to the end of the bay: two lengths of quay close on each other.
+  B('splash',side*1.9795,-3.435,-2.075,.841,.573,3.854,.023 if not f.lean else 0)
+  riser(f,'worn',side*1.968,-3.45,-.035,.866,.66,.322,r,field=True)
   # Keep the face clear for the warp eye, tide staff and fender shoe.
   for u in (-1,1):
    plate(f,x+.297*u,-3.776,-.026,.113,.347,(0,))

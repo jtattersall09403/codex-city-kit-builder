@@ -1,0 +1,110 @@
+{
+ "room": "giovesse-stair",
+ "kind": "works",
+ "things": [
+  {
+   "id": "oil-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "west pier"
+   },
+   "owner": "free",
+   "must": true,
+   "why": "lamp oil for the goddess, topped up by whoever passes",
+   "pose": [
+    -1.75,
+    0.75,
+    0.0,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "flower-jar-1",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "oil-jar",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "marsh flowers in it",
+   "pose": [
+    -1.75,
+    0.236,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "gift-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "east pier"
+   },
+   "owner": "free",
+   "must": true,
+   "serves": [
+    "offerings"
+   ],
+   "why": "small gifts, kept dry under the lid",
+   "pose": [
+    1.33,
+    0.75,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "flower-jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "gift-basket",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "its fellow",
+   "pose": [
+    1.33,
+    0.236,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "flower-jar-3",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "flower-jar-2",
+    "side": "left",
+    "gap": 0.06
+   },
+   "why": "an empty one",
+   "pose": [
+    0.954,
+    0.236,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stair",
+   "at": "zone:A",
+   "why": "the stair is the only way up"
+  }
+ ],
+ "narrow": [],
+ "table": "5933a06595dd",
+ "faults": 0,
+ "in_refs": []
+}
