@@ -5,7 +5,7 @@
 "models": 1259,
 "textures": 38,
 "texture_mb": 74.3,
-"placements": 15132,
+"placements": 15151,
 "doors": 130,
 "solids": 10224,
 "over": []
@@ -743,11 +743,11 @@
 "cell": "Canal16",
 "rooms": 2,
 "area": 69,
-"triangles": 29731,
-"draws": 97,
-"things": 84,
+"triangles": 24760,
+"draws": 94,
+"things": 108,
 "models": 11,
-"sheets": 12,
+"sheets": 13,
 "lights": 8,
 "reach": 4,
 "solids": 99,
@@ -758,11 +758,11 @@
 ],
 "left_out": 2,
 "furniture": {
-"made": 22,
-"held": 10,
-"loose": 37,
-"triangles": 24766,
-"draws": 56
+"made": 20,
+"held": 12,
+"loose": 61,
+"triangles": 19795,
+"draws": 53
 }
 },
 "Canal16Stilt": {
@@ -821,9 +821,9 @@
 "cell": "Canal17Stilt",
 "rooms": 1,
 "area": 24,
-"triangles": 8924,
-"draws": 48,
-"things": 39,
+"triangles": 9997,
+"draws": 49,
+"things": 35,
 "models": 8,
 "sheets": 11,
 "lights": 3,
@@ -836,11 +836,11 @@
 ],
 "left_out": 0,
 "furniture": {
-"made": 10,
-"held": 4,
-"loose": 17,
-"triangles": 6895,
-"draws": 28
+"made": 11,
+"held": 5,
+"loose": 11,
+"triangles": 7968,
+"draws": 29
 }
 },
 "Canal18": {
@@ -1081,9 +1081,9 @@
 "cell": "Canal23Stilt",
 "rooms": 1,
 "area": 24,
-"triangles": 9966,
-"draws": 44,
-"things": 39,
+"triangles": 12764,
+"draws": 49,
+"things": 51,
 "models": 7,
 "sheets": 12,
 "lights": 4,
@@ -1096,11 +1096,11 @@
 ],
 "left_out": 1,
 "furniture": {
-"made": 10,
-"held": 6,
-"loose": 16,
-"triangles": 7942,
-"draws": 26
+"made": 11,
+"held": 4,
+"loose": 29,
+"triangles": 10740,
+"draws": 31
 }
 },
 "Canal24": {
@@ -1497,9 +1497,9 @@
 "cell": "GuildGranary",
 "rooms": 3,
 "area": 73,
-"triangles": 26236,
-"draws": 105,
-"things": 117,
+"triangles": 26845,
+"draws": 104,
+"things": 104,
 "models": 18,
 "sheets": 12,
 "lights": 8,
@@ -1512,19 +1512,19 @@
 ],
 "left_out": 1,
 "furniture": {
-"made": 13,
-"held": 18,
-"loose": 58,
-"triangles": 10850,
-"draws": 34
+"made": 14,
+"held": 13,
+"loose": 49,
+"triangles": 11459,
+"draws": 33
 }
 },
 "HideStore": {
 "cell": "HideStore",
 "rooms": 5,
 "area": 170,
-"triangles": 44523,
-"draws": 161,
+"triangles": 43748,
+"draws": 159,
 "things": 212,
 "models": 23,
 "sheets": 10,
@@ -1538,11 +1538,11 @@
 ],
 "left_out": 0,
 "furniture": {
-"made": 36,
+"made": 35,
 "held": 45,
-"loose": 100,
-"triangles": 33996,
-"draws": 85
+"loose": 101,
+"triangles": 33221,
+"draws": 83
 }
 },
 "MerchantHall": {

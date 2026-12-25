@@ -2,7 +2,7 @@
 
 Written by `export.py` from the files it made. Skyrim's middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn's own furniture; of pieces the game or a mod holds, only the number of things.
 
-91 interiors. 256 rooms. 1259 models. 15132 placements. 130 door pairs. 38 textures, 74.3 MB.
+91 interiors. 256 rooms. 1259 models. 15151 placements. 130 door pairs. 38 textures, 74.3 MB.
 
 Over budget: nothing.
 
@@ -36,10 +36,10 @@ Over budget: nothing.
 | Canal13.1 | 1 | 25 | 11,618 | 41 | 38 | 7 | 12 | 4 | 4 | 37 | 2,435 |
 | Canal14 | 4 | 147 | 76,521 | 231 | 244 | 26 | 13 | 14 | 4 | 236 | 3,178 |
 | Canal15 | 2 | 72 | 26,054 | 106 | 94 | 11 | 13 | 8 | 4 | 94 | 1,081 |
-| Canal16 | 2 | 69 | 29,731 | 97 | 84 | 11 | 12 | 8 | 4 | 99 | 1,046 |
+| Canal16 | 2 | 69 | 24,760 | 94 | 108 | 11 | 13 | 8 | 4 | 99 | 1,046 |
 | Canal16Stilt | 1 | 24 | 7,907 | 41 | 40 | 8 | 12 | 4 | 4 | 30 | 615 |
 | Canal17 | 1 | 57 | 30,350 | 96 | 81 | 8 | 13 | 6 | 4 | 76 | 4,350 |
-| Canal17Stilt | 1 | 24 | 8,924 | 48 | 39 | 8 | 11 | 3 | 3 | 30 | 615 |
+| Canal17Stilt | 1 | 24 | 9,997 | 49 | 35 | 8 | 11 | 3 | 3 | 30 | 615 |
 | Canal18 | 5 | 124 | 59,502 | 211 | 216 | 28 | 13 | 16 | 4 | 260 | 2,298 |
 | Canal18Stilt | 1 | 24 | 11,238 | 54 | 38 | 8 | 12 | 4 | 4 | 30 | 621 |
 | Canal19 | 1 | 48 | 13,658 | 49 | 89 | 10 | 11 | 6 | 4 | 59 | 2,254 |
@@ -49,7 +49,7 @@ Over budget: nothing.
 | Canal22 | 1 | 10 | 3,886 | 24 | 21 | 7 | 10 | 2 | 2 | 37 | 1,068 |
 | Canal22.1 | 1 | 14 | 7,318 | 24 | 22 | 7 | 9 | 4 | 4 | 37 | 1,783 |
 | Canal23 | 5 | 132 | 66,578 | 221 | 174 | 29 | 13 | 14 | 4 | 216 | 2,303 |
-| Canal23Stilt | 1 | 24 | 9,966 | 44 | 39 | 7 | 12 | 4 | 4 | 29 | 620 |
+| Canal23Stilt | 1 | 24 | 12,764 | 49 | 51 | 7 | 12 | 4 | 4 | 29 | 620 |
 | Canal24 | 4 | 141 | 58,615 | 187 | 227 | 20 | 11 | 13 | 4 | 148 | 1,861 |
 | Canal24Return1 | 3 | 125 | 49,296 | 183 | 189 | 20 | 12 | 10 | 4 | 123 | 1,895 |
 | Canal25 | 4 | 186 | 63,781 | 184 | 325 | 22 | 12 | 12 | 4 | 141 | 3,145 |
@@ -65,8 +65,8 @@ Over budget: nothing.
 | Cardruhn.1 | 1 | 42 | 15,392 | 56 | 85 | 10 | 11 | 4 | 3 | 57 | 2,678 |
 | ConclaveOne | 1 | 53 | 31,001 | 85 | 83 | 8 | 13 | 5 | 4 | 73 | 2,737 |
 | DockTavern | 4 | 161 | 62,283 | 195 | 243 | 23 | 13 | 14 | 4 | 163 | 1,605 |
-| GuildGranary | 3 | 73 | 26,236 | 105 | 117 | 18 | 12 | 8 | 4 | 201 | 3,780 |
-| HideStore | 5 | 170 | 44,523 | 161 | 212 | 23 | 10 | 15 | 4 | 175 | 1,896 |
+| GuildGranary | 3 | 73 | 26,845 | 104 | 104 | 18 | 12 | 8 | 4 | 201 | 3,780 |
+| HideStore | 5 | 170 | 43,748 | 159 | 212 | 23 | 10 | 15 | 4 | 175 | 1,896 |
 | MerchantHall | 2 | 318 | 86,994 | 266 | 447 | 16 | 13 | 20 | 4 | 94 | 2,364 |
 | MothArms | 3 | 89 | 18,487 | 89 | 86 | 16 | 13 | 9 | 4 | 41 | 1,833 |
 | MothBarracks | 3 | 115 | 34,164 | 139 | 123 | 16 | 13 | 9 | 4 | 49 | 2,160 |
