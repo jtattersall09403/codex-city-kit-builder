@@ -7,7 +7,7 @@ import numpy as np
 
 import salt
 from spots import DOORS
-from stock import CRUST, FE, FIBRE, FLOOR, HERE, O, OLD, PANE, ROPE, RUST, SALT, T as TARRED, TAR, WALL, beam, board, craft, curve, mesh, rand, tube, unit
+from stock import CRUST, FE, FIBRE, FLOOR, HERE, O, OLD, PANE, ROPE, RUST, SALT, T as TARRED, TAR, WALL, beam, board, craft, curve, mesh, rand, tube, unit, wind
 from yard import CHIMNEYS, DH, DW, HH, HT, HW, ROW, SH, SHH, SW, WINDOW, backing, boarded, door_frame, lump, stone
 from lite import hoist
 
@@ -176,14 +176,9 @@ def pan(M, R, g, i, x):
             p, o = np.array([x+R.uniform(-.8, .8), y+s*(d/2+.03), z1+.005]), np.array([0, s, 0.])
         else:
             p, o = np.array([x+s*(w/2+.03), y+R.uniform(-1.05, 1.05), z1+.005]), np.array([s, 0, 0.])
-        t = np.array([-o[1], o[0], 0])
-        L, ww = R.uniform(.12, .42), R.uniform(.07, .18)
-        rows = []
-        for h, q, b in ((0., 1.15, -.10), (.0, 1.2, .02), (L*.35, 1., .045), (L*.75, .6, .05), (L, .12, .03)):
-            rows.append([p+o*(b if j == 1 else b-.03)+t*ww*q*(j-1)-[0, 0, h-(.02 if b < 0 else 0)] for j in range(3)])
-        H = np.array(rows)
-        n = np.cross(H[2, 1]-H[2, 0], H[3, 0]-H[2, 0])
-        M.grid(CRUST, H, np.array([[(j*.05, r*.05) for j in range(3)] for r in range(5)]), np.array([1., 1., .97, .9, .8])[:, None].repeat(3, 1), True, flip=bool(n @ o < 0))
+        L, ww = R.uniform(.12, .34), R.uniform(.05, .12)
+        run = [p-o*.10+[0, 0, .01], p-o*.01+[0, 0, .012], p+o*.012-[0, 0, .05], p-o*.004-[0, 0, L*.6], p-o*.012-[0, 0, L]]       # over the rim and down the iron
+        salt.crust(M, run, [(0, 0, 1), o*.5+[0, 0, .8], o, o, o], ww*np.array([.9, 1.1, 1., .7, .38]), [.03, .045, .05, .045, .03], sink=.03, seed=k+i*11)
     M.solid((x, y, (z0+z1)/2), (w+.06, d+.06, .32))
     FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.35, 3), .06], width=.95, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
 
@@ -210,7 +205,8 @@ def pan_house():
         for k in range(R.randrange(3, 6)):                  # salt that hangs under them, in short thick teeth
             y = R.uniform(-1.2, 2.4)
             L = R.uniform(.08, .30)
-            tube(M, CRUST, [np.array([x+R.uniform(-.05, .05), y, W+.05]), np.array([x, y, W-.02-L*.5]), np.array([x, y, W-.02-L])], [.05, .032, .006], 6, 1.)
+            e = R.uniform(.6, 1.3)
+            tube(M, CRUST, [np.array([x+R.uniform(-.05, .05), y, W+.10]), np.array([x+.01, y, W-.01]), np.array([x, y+.012*e, W-.02-L*.3]), np.array([x, y, W-.02-L*.65]), np.array([x, y, W-.02-L])], [.085*e, .070*e, .042, .026, .005], 6, 1., lumps=.16, u=y)
     M.hull([(x, y, z) for x in (-X, X) for y, z in ((-Y, W), (Y, W), (0, W+H), (0, W+H+.2), (-Y, W+.2), (Y, W+.2))]) if False else None
     for i, x in enumerate(PAN["x"]):
         pan(M, R, g, i, x)
@@ -425,7 +421,7 @@ def shed():
             for z in (.45, 1.05, 1.68):
                 tube(M, OLD, [np.array([*(p+d*s+o*.085), z+.015*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, 4)], .028, 5, .65)
                 for s in np.linspace(s0+.3, s1-.3, max(2, round((s1-s0)/.95))):
-                    craft.turns(M, (*(p+d*s+o*.07), z), (*d, 0), .10, .12, 2, .010, ROPE)
+                    wind(M, (*(p+d*s+o*.07), z), (*d, 0), .10, .12, 2, .010, ROPE)
         for s in np.linspace(0, L, round(L/2.1)+1)[:-1]:
             if gap and gap[0]-.1 < s < gap[1]+.1:
                 continue

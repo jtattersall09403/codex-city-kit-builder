@@ -5,14 +5,17 @@ Every piece stands on its pan's own middle, x east and y north, z over the water
 import math
 
 import numpy as np
+
+import stock
 from scipy.spatial import cKDTree
 from shapely import contains_xy, distance, points
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 
 import land
+import salt
 from land import FLOORS, LEVEL, WALLS, ground
-from stock import CRUST, FLOOR, O, OLD, ROPE, RUST, WALL, beam, board, craft, mesh, noise1, noise2, rand, tube, unit
+from stock import CRUST, FLOOR, O, OLD, ROPE, RUST, WALL, beam, board, craft, mesh, noise1, noise2, rand, tube, unit, wind
 
 DEEP = .045                                                 # a finger
 TOP = .20                                                   # a wall's top over its own water
@@ -70,6 +73,7 @@ def wall(i):
     at = lambda q: np.array([np.interp(q, s, P[:, 0]), np.interp(q, s, P[:, 1])])
     nt = lambda q: unit(np.array([np.interp(q, s, n[:, 0]), np.interp(q, s, n[:, 1])]))
     body, crust, tone, cuv, buv, cc = [], [], [], [], [], []
+    gr, grown, flakes = np.random.default_rng(50+i), [], []
     hulls = []
     for k, q in enumerate(st):
         p, m = at(q), nt(q)
@@ -99,26 +103,44 @@ def wall(i):
         tone.append([.42, .72, .92, .96, .9, .7, .55])
         hulls.append(([(p+m*(-(w/2+lean))), (p+m*(w/2+.12))], zb-.3, zt))
         # the salt: from the water's edge up the inner face, over the top, and as far across as it has crept; in places right over and down the outside
-        full = np.array([(w/2+.10, LEVEL[i]-.06), (w/2+.05, zt-.09), (w/2-.05, zt+.005), (0., zt+.012), (-(w/2-.02), zt-.012), (-(w/2+.07), zt-.12), (-(w/2+lean*.75), max(zb+.02, zt-.62))])
+        full = np.array([(w/2+.12, LEVEL[i]-DEEP-.16 if i < 6 else LEVEL[i]-.16), (w/2+.05, zt-.09), (w/2-.05, zt+.005), (0., zt+.012), (-(w/2-.02), zt-.012), (-(w/2+.07), zt-.12), (-(w/2+lean*.75), max(zb+.02, zt-.62))])
+        for f, h in ((1, 5), (2, 4), (3, 3), (4, 2), (5, 1)):   # it lies on the stones as they are
+            full[f] += (j[h], j[h]*.35)
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(full, axis=0).T))]
         creep = float(noise1(same*.9, i*7+5))+.6*float(noise1(same*2.7, i*7+6))
         reach = run[2]+(run[4]-run[2])*np.clip(.48+.42*creep, .08, 1.)
         tongue = np.clip((creep-.62)/.5, 0, 1)*(run[6]-run[4])
         reach = reach+tongue
+        reach = max(run[1]+.05, reach+gr.uniform(-.13, .13)*(0 if i == 0 and (k == 0 or k == len(st)-1) else 1))      # its edge is ragged
         if notch or mend:
             reach = run[1]+.05
         t = np.array([0., .10, .22, .34, .46, .60, .74, .88, 1.])
-        rr = t*reach
+        if notch or mend:
+            rr = t*reach
+        else:                                                # a row of corners on each edge of the wall, so that no stone comes through
+            reach = max(reach, run[2]+.10)
+            rr = np.r_[0, run[1]*.55, run[1], (run[1]+run[2])/2, run[2], run[2]+(reach-run[2])*np.array([.3, .6, .85, 1.])]
         q2 = np.stack([np.interp(rr, run, full[:, 0]), np.interp(rr, run, full[:, 1])], -1)
         N = np.gradient(q2, axis=0)
         N = np.stack([-N[:, 1], N[:, 0]], -1)/np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
         N = np.where((N[:, 1:] < -.3), -N, N)
-        thick = max(.014, .050+.030*float(noise1(same*1.7, i*7+8))+.030*float(noise1(same*4.3, i*7+4)))*np.array([.2, 1., 1.25, 1.2, 1., .85, .75, .55, .0])
+        thick = max(.034, .056+.030*float(noise1(same*1.7, i*7+8))+.030*float(noise1(same*4.3, i*7+4)))*np.array([.2, 1., 1.25, 1.2, 1., .85, .75, .55, .0])
         edge = np.exp(-((rr-run[1])/.13)**2)*max(.02, .10+.11*float(noise1(same*1.35, i*7+9))+.10*float(noise1(same*3.9, i*7+10)))*(0 if notch else 1)          # the lip that hangs over the water
         bump = .022*np.sin(np.arange(9)*2.1+q*7.3+2*math.sin(q*2.9))*np.array([0, 1, 1, 1, 1, 1, 1, .6, 0])
-        q2 = q2+N*(thick+bump)[:, None]+np.stack([edge, -edge*.25], -1)
+        q2 = q2+N*(thick+bump+gr.uniform(-.010, .022, 9)*np.array([0, 1, 1, 1, 1, 1, 1, 1, 0]))[:, None]+np.stack([edge*.45, -edge*.6], -1)
         q2[-1] -= N[-1]*.012
         crust.append([[*(p+m*a), z] for a, z in q2])
+        if not notch and not mend:
+            for _ in range(1 if gr.random() < .85 else 0):   # grown knobs at the water and along the salt's own edge, and broken bits on the stones past it
+                h = gr.choice((1, 1, 2, 5, 6, 7))
+                v = q2[h]+(q2[h+1]-q2[h])*gr.random()
+                o = p+m*v[0]+np.array([-m[1], m[0]])*gr.uniform(-.23, .23)
+                grown.append(((*o, v[1]-.01), (*(m*N[h][0]), N[h][1]), gr.uniform(.035, .10)))
+            if gr.random() < .5:
+                v = np.array([np.interp(min(run[-1], reach+gr.uniform(.0, .22)), run, full[:, e]) for e in (0, 1)])
+                if v[0] > -(w/2-.04):
+                    o = p+m*v[0]+np.array([-m[1], m[0]])*gr.uniform(-.23, .23)
+                    flakes.append((*o, v[1]-.004, gr.uniform(.04, .12)))
         cuv.append([(q/3., v/3.) for v in rr])
         cc.append([(.62, .60, .58), (.86, .85, .84), (1., 1., 1.), (1., 1., .99), (1., .99, .97), (.97, .95, .92), (.93, .90, .86), (.84, .80, .75), (.66, .61, .55)])
     B, C = np.array(body), np.array(crust)
@@ -128,6 +150,8 @@ def wall(i):
         col = np.array(col)
         up = np.cross(G[:-1, 4]-G[:-1, 3], G[1:, 3]-G[:-1, 3])[:, 2].sum()        # grid's own winding makes the normal (next column) x (next row)
         M.grid(mat, G, np.array(UV), col, True, flip=bool(up < 0))
+    salt.heads(M, grown, CRUST, i)
+    salt.cubes(M, flakes, gr, CRUST, (1., .985, .96))
     # stones that stand out of the outer edge, no two alike, and some that have rolled to the foot
     q = 1.5
     while q < L-1.5:
@@ -192,7 +216,7 @@ def mended(M, i, at, nt, s, P, R):
         g = base(v)
         t = np.array([*(p+nt(v)*R.uniform(.02, .10)), zt+R.uniform(.10, .42)])
         beam(M, (*(p-nt(v)*.10), g-.4), t, .13, .11, R, arris=.012)
-        craft.turns(M, (*(p+nt(v)*.0), zt+.0), (0, 0, 1), .17, .15, 3, .013, ROPE)
+        wind(M, (*(p+nt(v)*.0), zt+.0), (0, 0, 1), .17, .15, 3, .013, ROPE)
     for v0, v1 in zip(q, q[1:]):
         z = LEVEL[i+1]+.02
         while z < zt+.02:
@@ -331,16 +355,18 @@ def floor(i):
         put(FLOOR, T, 0., shade(i, T[..., 0], T[..., 1]))
     else:
         Z = floor_z(i, T[..., 0], T[..., 1])
-        wet = np.clip((LEVEL[6]+.03-Z)/.05, 0, 1)[..., None]
+        wet = np.clip((LEVEL[6]+.05-Z+.03*noise2(T[..., 0]*2.1, T[..., 1]*2.1, 71))/.11, 0, 1)[..., None]**1.3
         put(CRUST, T, 0., (1-wet)*np.array((1., .995, .98))+wet*np.array((.66, .60, .56)))
     for (x, y, r, a) in holes:                              # a clean pointed pit with the salt pushed up round it, deeper on the side the leg leaned to
         z = float(floor_z(6, x, y))
         d = np.array([math.cos(a), math.sin(a)])
-        R3 = [(ring(x, y, r, a, 1.75), 0.), (ring(x, y, r, a, 1.30), .040), (ring(x, y, r, a, 1.), .022), (ring(x-d[0]*r*.5, y-d[1]*r*.5, r, a, .55), -.13)]
-        G = np.array([[(px-c[0], py-c[1], (float(floor_z(6, px, py)) if n == 0 else z+h)) for px, py in P] for n, (P, h) in enumerate(R3)])
+        gm = np.random.default_rng(int(abs(x)*1000+abs(y)*77))
+        R3 = [(ring(x, y, r, a, 1.75), 0.), (ring(x, y, r, a, 1.32), .030), (ring(x, y, r, a, .98), .006), (ring(x-d[0]*r*.5, y-d[1]*r*.5, r, a, .50), -.13)]
+        push = gm.uniform(-.2, 1.5, 8)                       # pushed up here, broken down there: no two alike
+        G = np.array([[(px-c[0]+(gm.normal(0, .014) if n else 0), py-c[1]+(gm.normal(0, .014) if n else 0), (float(floor_z(6, px, py)) if n == 0 else z+h*(push[e] if n < 3 else 1))) for e, (px, py) in enumerate(P)] for n, (P, h) in enumerate(R3)])
         G = np.concatenate([G, G[:, :1]], 1)
         u = np.stack([G[..., 0]/3., G[..., 1]/3.], -1)
-        M.grid(CRUST, G, u, np.array([1., 1., .8, .42])[:, None].repeat(9, 1), True, flip=False)
+        M.grid(CRUST, G, u, np.array([1., 1., .8, .42])[:, None].repeat(9, 1), False, flip=False)
         tip = np.array([x-c[0]-d[0]*r*.9, y-c[1]-d[1]*r*.9, z-.27])
         for k in range(8):
             A, B = G[3, k], G[3, k+1]
@@ -363,18 +389,24 @@ def heap(seed):
     M = mesh.Mesh()
     R = rand(f"heap{seed}")
     h, r = (.62, .70, .48, .30)[seed], (.80, .92, .74, .86)[seed]
-    A = np.linspace(0, math.tau, 15)
+    n = 19
+    A = np.linspace(0, math.tau, n)
+    g = np.random.default_rng(seed+20)
+    lob = 1+.13*np.sin(2*A+seed*1.7)+.08*np.sin(3*A+seed)+.05*np.sin(7*A+seed*2)
+    cut = 1-.30*np.exp(-((A-2.2-seed)/.42)**2)                # where the shovel has been in it
+    top = np.array([.10*math.cos(seed*2.), .10*math.sin(seed*2.+1)])
     G = []
-    for t in np.linspace(0, 1, 7):
-        G.append([(r*(1-t)**.82*(1+.09*math.sin(3*a+seed)+.05*math.sin(7*a+t*5+seed))*math.cos(a)+.05*seed*t, r*(1-t)**.82*(1+.08*math.cos(2*a+seed*2))*math.sin(a), -.05+h*(t+.035*math.sin(5*a+t*9+seed))) for a in A])
+    for t, q in ((-.10, 1.34), (.015, 1.20), (.09, .98), (.26, .80), (.47, .60), (.68, .40), (.87, .20), (1., .03)):       # its foot has slumped out flat
+        j = 1+g.uniform(-.055, .055, n)
+        rr = r*q*(lob if q > .5 else 1+(lob-1)*q)*(cut if .1 < t < .95 else 1.)*j
+        G.append(np.stack([rr*np.cos(A)+top[0]*max(t, 0), rr*np.sin(A)+top[1]*max(t, 0), h*(t+(g.uniform(-.025, .025, n) if .05 < t < 1 else np.zeros(n)))], -1))
     G = np.array(G)
     G[:, -1] = G[:, 0]
-    G[-1] = G[-1].mean(0)
-    M.grid(CRUST, G, np.array([[(a*r/3., t*.3) for a in A] for t in range(7)]), np.array([.62, .84, .97, 1., 1., 1., 1.])[:, None].repeat(15, 1), True)
-    for _ in range(9):                                      # lumps that rolled off it
+    M.grid(CRUST, G, G[..., :2]/1.6+seed*.3, np.array([.80, .90, .92, .95, .98, 1., 1., 1.])[:, None].repeat(n, 1), True)
+    for _ in range(16):                                     # lumps that rolled off it
         a, d = R.uniform(0, 6.28), r*R.uniform(.9, 1.35)
         q = R.uniform(.03, .075)
-        stone(M, (d*math.cos(a), d*math.sin(a), .0), (q, q*.8, q), R, .97, CRUST)
+        salt.cubes(M, [(d*math.cos(a), d*math.sin(a), -.01, q*1.8)], g, CRUST, (1., .985, .96))
     M.hull([(r*.8*math.cos(a), r*.8*math.sin(a), 0) for a in A[::2]]+[(0, 0, h*.8)])
     return M
 
@@ -412,7 +444,7 @@ def well():
     for s in (-1, 1):
         craft.member(M, (s*1.12, .1, .2), (s*1.05, .0, 1.75), .15, .15, O, "beam0", col=.8, arris=.012, seed=3+s)
     from lite import hoist
-    hoist.drum(M, (-1.2, 0, 1.55), (1.2, 0, 1.55), .10, O, "beam1", (ROPE, "rope"), 7, .018)
+    stock.drum(M, (-1.2, 0, 1.55), (1.2, 0, 1.55), .10, O, "beam1", (ROPE, "rope"), 7, .018)
     for s in (-1, 1):
         craft.member(M, (s*1.22, -.30, 1.55), (s*1.22, .30, 1.55), .05, .06, O, "edge", col=.9)
     craft.rope(M, craft.smooth_path([(.12, .115, 1.55), (.12, .10, .3), (.13, .08, -1.6)], .5), .016, ROPE, sides=5)

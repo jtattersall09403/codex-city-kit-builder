@@ -1,6 +1,6 @@
 {
 "ARGMgBar": {
-"triangles": 492,
+"triangles": 734,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -8,14 +8,14 @@
 "Coldbrine\\CbWall"
 ],
 "middle": [
-272.8,
-816.4,
+268.5,
+824.4,
 123.9
 ],
-"radius": 227.4
+"radius": 236.1
 },
 "ARGMgBars": {
-"triangles": 577,
+"triangles": 555,
 "sheets": [
 "Coldbrine\\CbIron"
 ],
@@ -27,7 +27,7 @@
 "radius": 319.4
 },
 "ARGMgBarsBent": {
-"triangles": 1178,
+"triangles": 1170,
 "sheets": [
 "Coldbrine\\CbIron"
 ],
@@ -39,20 +39,21 @@
 "radius": 319.4
 },
 "ARGMgBasket": {
-"triangles": 692,
+"triangles": 841,
 "sheets": [
 "Coldbrine\\CbIron",
-"Coldbrine\\CbOld"
+"Coldbrine\\CbOld",
+"Coldbrine\\CbWall"
 ],
 "middle": [
-295.4,
-1134.0,
+296.3,
+1135.2,
 176.4
 ],
-"radius": 126.1
+"radius": 126.5
 },
 "ARGMgBed": {
-"triangles": 176,
+"triangles": 179,
 "sheets": [
 "Marshgate\\MgBark"
 ],
@@ -64,19 +65,19 @@
 "radius": 351.5
 },
 "ARGMgBedGap": {
-"triangles": 83,
+"triangles": 84,
 "sheets": [
 "Marshgate\\MgBark"
 ],
 "middle": [
 140.0,
-0.0,
+0.1,
 -41.6
 ],
-"radius": 232.4
+"radius": 232.5
 },
 "ARGMgBridge": {
-"triangles": 4862,
+"triangles": 4858,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -90,10 +91,11 @@
 "radius": 498.0
 },
 "ARGMgFrame": {
-"triangles": 1341,
+"triangles": 1908,
 "sheets": [
 "Coldbrine\\CbFibre",
-"Coldbrine\\CbOld"
+"Coldbrine\\CbOld",
+"Coldbrine\\CbWall"
 ],
 "middle": [
 -0.0,
@@ -116,7 +118,7 @@
 "radius": 58.9
 },
 "ARGMgHedgeA": {
-"triangles": 19514,
+"triangles": 19541,
 "sheets": [
 "Coldbrine\\CbIron",
 "Marshgate\\MgBark",
@@ -124,15 +126,15 @@
 "Marshgate\\MgMass"
 ],
 "middle": [
-286.4,
--5.5,
-428.0
+289.9,
+2.1,
+434.5
 ],
-"radius": 837.1,
+"radius": 851.3,
 "big": true
 },
 "ARGMgHedgeB": {
-"triangles": 19489,
+"triangles": 19499,
 "sheets": [
 "Coldbrine\\CbIron",
 "Marshgate\\MgBark",
@@ -140,15 +142,15 @@
 "Marshgate\\MgMass"
 ],
 "middle": [
-296.4,
-2.4,
-468.4
+296.8,
+-12.9,
+469.4
 ],
-"radius": 859.0,
+"radius": 858.5,
 "big": true
 },
 "ARGMgHedgeC": {
-"triangles": 20629,
+"triangles": 20644,
 "sheets": [
 "Coldbrine\\CbIron",
 "Marshgate\\MgBark",
@@ -156,15 +158,15 @@
 "Marshgate\\MgMass"
 ],
 "middle": [
-290.4,
--11.1,
-422.9
+302.2,
+6.3,
+430.3
 ],
-"radius": 839.8,
+"radius": 846.5,
 "big": true
 },
 "ARGMgHedgeJambE": {
-"triangles": 20597,
+"triangles": 20843,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbOld",
@@ -173,15 +175,15 @@
 "Marshgate\\MgMass"
 ],
 "middle": [
-329.2,
--4.4,
-426.1
+330.8,
+-7.4,
+430.6
 ],
-"radius": 833.4,
+"radius": 830.8,
 "big": true
 },
 "ARGMgHedgeJambW": {
-"triangles": 20970,
+"triangles": 21212,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbOld",
@@ -191,14 +193,14 @@
 ],
 "middle": [
 266.4,
--9.3,
-422.6
+-1.0,
+432.5
 ],
-"radius": 824.5,
+"radius": 832.9,
 "big": true
 },
 "ARGMgHedgeLintel": {
-"triangles": 1992,
+"triangles": 2112,
 "sheets": [
 "Marshgate\\MgBark",
 "Marshgate\\MgLeaf",
@@ -206,13 +208,13 @@
 ],
 "middle": [
 139.8,
--197.2,
-709.3
+-192.0,
+728.9
 ],
-"radius": 433.2
+"radius": 449.5
 },
 "ARGMgHedgeTip": {
-"triangles": 22797,
+"triangles": 22828,
 "sheets": [
 "Coldbrine\\CbIron",
 "Marshgate\\MgBark",
@@ -220,25 +222,26 @@
 "Marshgate\\MgMass"
 ],
 "middle": [
-265.2,
--9.9,
-430.3
+259.8,
+-11.3,
+435.2
 ],
-"radius": 858.6,
+"radius": 864.2,
 "big": true
 },
 "ARGMgHouse": {
-"triangles": 12789,
+"triangles": 13425,
 "sheets": [
 "Coldbrine\\CbFibre",
-"Coldbrine\\CbOld"
+"Coldbrine\\CbOld",
+"Coldbrine\\CbWall"
 ],
 "middle": [
 0.0,
-290.0,
+298.8,
 611.0
 ],
-"radius": 743.2,
+"radius": 747.2,
 "big": true
 },
 "ARGMgRope": {
@@ -255,17 +258,18 @@
 "radius": 385.8
 },
 "ARGMgSign": {
-"triangles": 236,
+"triangles": 374,
 "sheets": [
 "Coldbrine\\CbFibre",
-"Coldbrine\\CbOld"
+"Coldbrine\\CbOld",
+"Coldbrine\\CbWall"
 ],
 "middle": [
--311.1,
+-317.5,
 -1540.3,
 167.5
 ],
-"radius": 147.7
+"radius": 148.9
 },
 "ARGMgStair": {
 "triangles": 2014,

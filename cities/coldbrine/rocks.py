@@ -38,7 +38,7 @@ def whole(T, n, least=150):
     return np.bincount(of[T[:, 0]])[of[T[:, 0]]] >= least
 
 
-def _block(at, lo, hi, solid, cuts, tris, inner, name):
+def _block(at, lo, hi, solid, cuts, tris, inner, name, sill=None):
     """A rock in the open with hollows in it. cuts: (wall, floor, rough); inner(m): which faces are salt."""
     U = salt.Hollow(lo, hi, .16)
     U.F[:] = -.9
@@ -47,6 +47,9 @@ def _block(at, lo, hi, solid, cuts, tris, inner, name):
         U.cut(wall, floor, (lo, hi), rough, 4, .4)
     U.F[:, :, 0] = np.maximum(U.F[:, :, 0], -.05)
     V, T, deep, N = U.skin(tris, rim=False)
+    if sill is not None:                                    # its threshold is trodden level
+        k = sill(*V.T)
+        V[k, 2] = np.minimum(V[k, 2], .0)
     g = low(at, V)
     T = T[(V[T][..., 2]-g[T]).max(1) > -.12]                # what lies wholly under the ground is not made
     T = T[whole(T, len(V))]
@@ -85,29 +88,35 @@ def hollow():
     mouth = lambda x, y, z: np.maximum(np.abs(y-.2)-2.5-.12*(x-2), z-2.55+.09*(y-.2)**2)+np.where(x < 1, 9., 0.)
     hole = lambda x, y, z: (np.hypot((y-HOLE[1])/1.32, (z-1.12)/1.36)-1)*1.32+np.where((x > -2.) | (x < -5.4), 9., 0.)
     floor = lambda x, y: -.03*np.sin(x*2)*np.sin(y*2.3)-.62*np.clip((1.12-ell(x, y, 0))/.35, 0, 1)
-    M, U = _block(at, (-8.2, -8., -.9), (6.8, 8., 5.2), solid, [(room, floor, .9), (mouth, floor, .9), (hole, lambda x, y: x*0+.05, .1)], 13000, lambda m: ((room(*m.T) < .75) | (hole(*m.T) < .5)) & (m[:, 0] < 3.4), "hollow")
+    M, U = _block(at, (-8.2, -8., -.9), (6.8, 8., 5.2), solid, [(room, floor, .9), (mouth, floor, .9), (hole, lambda x, y: x*0+.05, .1)], 13000, lambda m: ((room(*m.T) < .75) | (hole(*m.T) < .5)) & (m[:, 0] < 3.4), "hollow", lambda x, y, z: (x > 1.6) & (np.abs(y-.2) < 2.95+.12*(x-2)) & (z < .60))
     g = np.random.default_rng(6)
     A = np.linspace(0, math.tau, 49)
     # the rims: three sills of crust, the lowest at the brine
-    for q0, h, w in ((.98, .02, .30), (1.36, .045, .15), (1.62, .05, .10)):
+    for q0, h, w in ((.98, .035, .30), (1.36, .075, .13), (1.60, .06, .09)):
         G = []
         for a in A:
-            k = q0*(1+.05*math.sin(5*a+q0*9)+.035*math.sin(9*a))
+            k = q0*(1+.05*math.sin(5*a+q0*9)+.035*math.sin(9*a)+.02*math.sin(17*a+q0*5))
             row = []
             for e, dz in ((-w*.55, -.13), (-w*.42, .0), (0, h), (w*.5, h*.6), (w, -.05)):
                 r = k+e
                 x, y = POOL[0]+POOL[2]*r*math.cos(a), POOL[1]+POOL[3]*r*math.sin(a)
                 f = min(drop(U, x, y, 1.0), .16) if e >= 0 else 0.
-                row.append((x, y, (max(f, LEVEL+.02) if q0 < 1 else f)+dz+(.02 if q0 < 1 else 0.)))
+                row.append((x, y, (max(f, LEVEL+.02) if q0 < 1 else f)+dz*(1+.45*math.sin(a*13+e*9)*(dz > 0))+(.02 if q0 < 1 else 0.)))
             G.append(row)
         G[-1] = G[0]
         G = np.array(G)
         up = np.cross(G[1, 2]-G[0, 2], G[0, 3]-G[0, 2])[2]
         M.grid(CRUST, G, G[..., :2]/3., np.array([.7, .95, 1., 1., .7])[None].repeat(len(A), 0), True, flip=bool(up > 0))
+    grown = []
+    for a, q in zip(g.uniform(0, math.tau, 110), g.choice((1.02, 1.36, 1.60), 110, p=(.4, .35, .25))):       # and grown knobs along them
+        q = q*(1+.05*math.sin(5*a+q*9)+.035*math.sin(9*a))+g.normal(0, .035)
+        x, y = POOL[0]+POOL[2]*q*math.cos(a), POOL[1]+POOL[3]*q*math.sin(a)
+        grown.append(((x, y, max(min(drop(U, x, y, 1.), .16), LEVEL+.02)+.03), (0, 0, 1), g.uniform(.03, .10)))
+    salt.heads(M, grown)
     salt.cubes(M, [(POOL[0]+POOL[2]*r*math.cos(a), POOL[1]+POOL[3]*r*math.sin(a), drop(U, POOL[0]+POOL[2]*r*math.cos(a), POOL[1]+POOL[3]*r*math.sin(a), 1.)-.01, g.uniform(.05, .22)) for a, r in zip(g.uniform(0, 6.28, 46), g.normal(1.3, .17, 46))], g, tint=(1., 1., .98))
     # the walls have wept: tongues of crust on the salt, thickest behind the pool
-    for i in range(26):
-        a = g.uniform(math.radians(200), math.radians(330)) if i < 17 else g.uniform(math.radians(60), math.radians(150))
+    for i in range(70):
+        a = g.uniform(math.radians(200), math.radians(330)) if i < 30 else g.uniform(math.radians(60), math.radians(150))
         z = g.uniform(.9, 2.1)
         o = np.array([.4, 0., z])
         d = np.array([math.cos(a), math.sin(a), 0.])
@@ -116,18 +125,15 @@ def hollow():
             continue
         p = o+d*t
         L = min(z-.1, g.uniform(.4, 1.3))
-        s = np.array([-d[1], d[0], 0])
-        Z = np.linspace(0, 1, 6)
-        w = g.uniform(.10, .26)*np.array([.5, 1., .9, .7, .5, .12])
-        G = []
-        for k, ww in zip(Z, w):
+        run = []
+        for k in np.linspace(0, 1, 6):                       # where the rock steps back under it, it hangs clear; it never steps back with it
             q = np.array([.4, 0., z-L*k])
-            f = q+d*(U.reach(q, d, 7.))
-            f = f if np.linalg.norm(f-p) < 1.4 else p-[0, 0, L*k]
-            G.append([f-s*ww+d*.05, f-s*ww*.6-d*.05, f-d*.09, f+s*ww*.6-d*.05, f+s*ww+d*.05])
-        G = np.array(G)
-        n = np.cross(G[1, 2]-G[0, 2], G[0, 3]-G[0, 2])
-        M.grid(CRUST, G, np.array([[(j*.05, k*L/3) for j in range(5)] for k in Z]), np.array([.7, 1, 1, .95, .9, .8])[:, None].repeat(5, 1), True, flip=bool(n @ -d > 0))
+            t = min(U.reach(q, d, 7.), t+.03)
+            run.append(q+d*t)
+        if np.linalg.norm(np.diff(np.array(run), axis=0)[:, :2], axis=1).max() > .16:
+            continue
+        r = g.uniform(.030, .075)*np.array([.55, 1.1, 1., .75, .5, .08])   # round all the way, so that it reads from the side as well
+        tube(M, CRUST, [q-d*rr*.35 for q, rr in zip(run, r)], r, 7, (.86, .85, .82), lumps=.16, u=i*.37)
     # what the crab has pushed out of its hole, and its marks through it
     salt.cubes(M, [(x, y, drop(U, x, y, 1.6)-.02, .06+abs(g.normal(0, .17))) for x, y in zip(g.normal(-2.6, .5, 60), HOLE[1]+g.choice((-1, 1), 60)*g.normal(1.65, .3, 60)) if U.at([(x, y, .8)])[0] < -.05], g)
     e = [np.array([-5.0, HOLE[1]-1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, 3.]), np.array([-5.0, HOLE[1]-1.9, 3.])]
@@ -158,7 +164,7 @@ def adit():
     at = land.ADIT
 
     def solid(x, y, z):
-        a = (np.sqrt(((x+4.2)/5.2)**2+((y+.4)/5.0)**2+((z+.8)/5.6)**2)-1)*4.6
+        a = (np.sqrt(((x+4.2)/5.2)**2+((y+.4)/4.3)**2+((z+.8)/5.6)**2)-1)*4.6
         b = (np.sqrt(((x+1.2)/2.6)**2+((y-3.5)/2.4)**2+((z+.5)/4.0)**2)-1)*2.6
         c = (np.sqrt(((x+.6)/2.4)**2+((y+3.4)/2.0)**2+((z+.5)/3.1)**2)-1)*2.2
         return np.minimum(np.minimum(a, b), c)+.22*np.sin(x*1.1)*np.sin(y*.9+1)

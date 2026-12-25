@@ -128,7 +128,7 @@
    "arrival": [
     -42.945,
     -0.454,
-    0.645,
+    0.649,
     5.0124
    ],
    "clear": [
@@ -306,14 +306,14 @@
   ],
   "gallery": [
    [
-    -9.0,
-    5.1,
-    2.1
+    -9.3,
+    5.35,
+    1.75
    ],
    [
     -17.5,
     12.0,
-    1.6
+    1.55
    ],
    18
   ],
@@ -445,9 +445,9 @@
    "id": "landing",
    "role": "store",
    "position": [
-    -7.4,
+    -7.8,
     0.8,
-    0.464,
+    0.463,
     -1.5708
    ],
    "extent": [
@@ -463,7 +463,7 @@
    "position": [
     -18.2,
     18.7,
-    0.602,
+    0.6,
     0.0
    ],
    "extent": [
@@ -479,7 +479,7 @@
    "position": [
     -17.5,
     19.4,
-    0.603,
+    0.6,
     0.0
    ],
    "extent": [
@@ -493,7 +493,7 @@
    "id": "cart",
    "role": "store",
    "position": [
-    -16.3,
+    -16.5,
     20.1,
     0.6,
     0.2
@@ -615,7 +615,7 @@
    "at": [
     -23.6,
     5.35,
-    1.069
+    1.471
    ],
    "turn": 2.7,
    "why": "one of the nine, where the roof caught them",
@@ -627,7 +627,7 @@
    "at": [
     -21.3,
     5.0,
-    1.024
+    1.052
    ],
    "turn": 0.1,
    "why": "one of the nine, where the roof caught them",
@@ -639,7 +639,7 @@
    "at": [
     -19.4,
     5.3,
-    1.223
+    1.115
    ],
    "turn": 1.3,
    "why": "one of the nine, where the roof caught them",
@@ -711,7 +711,7 @@
    "at": [
     -27.6,
     16.35,
-    1.815
+    1.816
    ],
    "turn": 2.9,
    "why": "in the north wall where the gallery bends"
@@ -722,7 +722,7 @@
    "at": [
     -39.6,
     24.6,
-    3.52
+    3.522
    ],
    "turn": 1.0,
    "why": "in the older shaft's side"
@@ -757,7 +757,7 @@
    "at": [
     -30.0,
     7.9,
-    0.504
+    0.505
    ],
    "turn": 0.8,
    "why": "what it has cast"
@@ -801,7 +801,7 @@
    "at": [
     -16.2,
     18.95,
-    0.603
+    0.601
    ],
    "turn": 3.1416,
    "why": "by the way in"
@@ -823,7 +823,7 @@
    "at": [
     -19.9,
     5.6,
-    0.759
+    1.188
    ],
    "turn": 0.9,
    "why": "on the fourth's ankle: he was never let off it"
@@ -839,7 +839,7 @@
    "at": [
     -1.782,
     -2.97,
-    0.7
+    0.735
    ],
    "light": true,
    "fixture": "built in"
@@ -850,7 +850,7 @@
    "at": [
     -7.209,
     -3.341,
-    0.7
+    0.735
    ],
    "light": true,
    "fixture": "built in"
@@ -861,7 +861,7 @@
    "at": [
     -9.9,
     7.75,
-    2.2
+    2.235
    ],
    "light": true,
    "fixture": "built in"
@@ -872,7 +872,7 @@
    "at": [
     -18.9,
     11.35,
-    2.1
+    2.135
    ],
    "light": true,
    "fixture": "built in"
@@ -883,7 +883,7 @@
    "at": [
     -24.0,
     12.75,
-    2.15
+    2.185
    ],
    "light": true,
    "fixture": "built in"
@@ -894,7 +894,7 @@
    "at": [
     15.2,
     -7.4,
-    10.85
+    10.885
    ],
    "light": true,
    "fixture": "built in"
@@ -905,7 +905,7 @@
    "at": [
     8.6,
     -16.35,
-    7.25
+    7.285
    ],
    "light": true,
    "fixture": "built in"
@@ -916,7 +916,7 @@
    "at": [
     2.4,
     -15.9,
-    6.05
+    6.085
    ],
    "light": true,
    "fixture": "built in"
@@ -927,7 +927,7 @@
    "at": [
     -5.9,
     -12.9,
-    4.35
+    4.385
    ],
    "light": true,
    "fixture": "built in"
@@ -938,7 +938,7 @@
    "at": [
     -14.7,
     22.35,
-    0.73
+    0.765
    ],
    "light": true,
    "fixture": "built in"
@@ -949,7 +949,7 @@
    "at": [
     -19.2,
     21.25,
-    1.09
+    1.125
    ],
    "light": true,
    "fixture": "built in"
@@ -1299,16 +1299,16 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/c4772fb5419557a7",
+   "id": "coldbrine/ab63b23fd510703f",
    "mesh": "ARGCbGalleryDoor",
    "type": "DOOR",
    "slot": "coldbrine/mine/gallery",
    "position": [
-    -1870.743,
-    165.256,
+    -1895.617,
+    86.49,
     27.3
    ],
-   "yaw": 1.87668,
+   "yaw": -1.26492,
    "scale": 1.0,
    "section": "coldbrine/Mine"
   },
@@ -1356,11 +1356,11 @@
   }
  ],
  "cost": {
-  "triangles": 125945,
-  "draws": 33,
+  "triangles": 215205,
+  "draws": 36,
   "placed": 17,
   "models": 14,
-  "solids": 2422
+  "solids": 2414
  },
  "water": 0.0,
  "water_says": "one level water at z 0 in the round chamber, black and quite calm, 2 metres deep; its bed is ours. It stands at -9.8 to 9.8 in x and y",

@@ -1,5 +1,9 @@
 # Coldbrine Mine and Marshgate Watch: work log
 
+At 90 or over: 0 of 6
+
+(The six: Coldbrine's outside, its Hut, Mine, PanHouse and Shed, and Marshgate's outside.)
+
 Per cent stands against 90, which is the mark for handing over.
 
 | Item | Per cent | What is missing | Commit |
@@ -29,3 +33,5 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The pans' far floors take their colour from one sheet of their own, `CbPans`.** A far model has no vertex colour in the game, and the seven tints are what is seen of this place from a distance.
 - **`mend.py` runs last on every model.** It gives a second side to each face whose back a walker can see. That adds about 4 per cent of triangles.
 - **The hearth in the wardens' house has a flame and no light of its own.** The lamp hangs 4.4 metres from it, and two lights stand 8.4 metres apart at the least.
+- **Held pieces are not drawn.** No stand-in may be in a picture, and no game file may be here. The rooms look emptier in the gallery than they will be: `furnish.json` and `held.json` say what goes in.
+- **The hedge's ribs run from one trunk into another, and each trunk has a root straight under it.** So no end is free and no trunk hangs. The channel's pictures are taken with the sun low, when it lies in slats on the water.

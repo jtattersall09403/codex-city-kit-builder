@@ -94,6 +94,20 @@ def _grain(M, row="edge"):
     q[..., 0], q[..., 1] = q[..., 1], v0+(v1-v0)*t
 
 
+def packed(M, spots, seed, r=.22, n=6):
+    """Stones rammed in round the foot of each post. spots: (x, y)."""
+    import salt
+    from stock import WALL
+    g = np.random.default_rng(seed)
+    out = []
+    for x, y in spots:
+        for a in np.arange(n)*math.tau/n+g.uniform(0, 1):
+            q = r*g.uniform(.85, 1.35)
+            p = x+q*math.cos(a), y+q*math.sin(a)
+            out.append((*p, ground(*p)-.015, g.uniform(.13, .26)))
+    salt.cubes(M, out, g, WALL, (.84, .82, .78))
+
+
 def pole(M, a, b, r, R, col=None, sides=6, bow=.02, taper=.86, row=None):
     a, b = np.asarray(a, float), np.asarray(b, float)
     L = np.linalg.norm(b-a)
@@ -131,6 +145,7 @@ def frame():
         craft.member(M, (x, -6.9, top+.14), (x, 6.9, top+.14), .28, .28, O, "beam0", col=.55, seed=5)
         for y in (-6., -3.):
             craft.member(M, (x, y, 5.6), (x*.45, y, top+.0), .15, .15, O, "beam1", col=.6)
+    packed(M, [(x+math.copysign(.14, x), y) for x in (-2.18, 2.18) for y in (-6., 5.95)], 5, .27, 7)
     for y in (-6.0, -4.5, -3., -1.4, .1):
         pole(M, (-2.75, y, top+.38), (2.75, y+R.uniform(-.1, .1), top+.38), .10, R, col=.55)
     return M
@@ -196,11 +211,11 @@ def roof(M, R):
             S = np.linspace(-1, 1, nx+1)
             T = np.array([t0, (t0+t1)/2, t1-.02, t1])
             low = [t1+R.uniform(-.018, .018) for _ in S]
-            up = np.array([.05, .15, .20, .17])
+            up = np.array([-.02, .13, .25, .23])
             P = np.array([[at(s, t if i < 2 else t-t1+low[j], u+.02*math.sin(s*9+n), side) for j, s in enumerate(S)] for i, (t, u) in enumerate(zip(T, up))])
             L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, nx//2], axis=0), axis=1))]
             off = R.random()
-            UV = np.array([[(off+l/2., 1-(a+.004+(b-a-.008)*abs(((j/nx*5.4+.13*n) % 2)-1))) for j in range(nx+1)] for l in L])
+            UV = np.array([[(off+l/2., 1-(a+.004+(b-a-.008)*abs((j+n) % 2-1))) for j in range(nx+1)] for l in L])
             c = np.array([[(.50 if i == 0 else .82 if i < 3 else .70)*(1+.10*math.sin(j*2.7+n*1.9)+.05*math.sin(j*7.1)) for j in range(nx+1)] for i in range(4)])
             fl = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, side, .7]) < 0
             M.grid(FIBRE, P, UV, c, True, flip=fl)
@@ -215,9 +230,9 @@ def roof(M, R):
                 e = at(s+R.uniform(-.03, .03), t1+R.uniform(.02, .07), .10+R.uniform(-.06, .05), side)
                 spike(M, p, e, .013, R)
         # the underside, seen from the floor
-        S = np.linspace(-1, 1, 9)
+        S = np.linspace(-1, 1, 17)                          # as many stations as the reed's row is wide: it folds back exactly there
         P = np.array([[at(s, t, -.06, side) for s in S] for t in (.03, .35, .7, 1.03)])
-        UV = np.array([[(t*2.4, 1-(a+.004+(b-a-.008)*abs(((j*.6) % 2)-1))) for j in range(9)] for t in (0, .35, .7, 1.03)])
+        UV = np.array([[(t*2.4, 1-(a+.004+(b-a-.008)*abs(j % 2-1))) for j in range(17)] for t in (0, .35, .7, 1.03)])
         fl = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, -side, -.7]) < 0
         M.grid(FIBRE, P, UV, .5, True, flip=fl)
         for s in np.linspace(-.9, .9, 7):                   # rafters
@@ -225,11 +240,11 @@ def roof(M, R):
         for t in (.4, .72):
             pole(M, at(-.96, t, -.20, side), at(.96, t, -.20, side), .035, R, col=.5, sides=5, bow=.0)
     for s in (-1, 1):                                       # the gables lean out: a reed screen under each horn
-        P = np.array([[np.array([s*(4.15+.75*(1-h)), yc+k*(hy-.10)*(1-h)**.84, EAVE-.30+(ridge(4.6)-EAVE-.1)*h]) for k in np.linspace(-1, 1, 7)] for h in np.linspace(0, .97, 5)])
+        P = np.array([[np.array([s*(4.15+.75*(1-h)), yc+k*(hy-.10)*(1-h)**.84, EAVE-.30+(ridge(4.6)-EAVE-.1)*h]) for k in np.linspace(-1, 1, 11)] for h in np.linspace(0, .97, 5)])
         a2, b2 = fibre.rows()["cane"] if "cane" in fibre.rows() else (a, b)
         for o, sg in ((.02, 1), (-.02, -1)):
             Q = P+[s*o, 0, 0]
-            UV = np.array([[(h*1.8+.2, 1-(a2+.004+(b2-a2-.008)*abs(((k*.9) % 2)-1))) for k in range(7)] for h in range(5)])
+            UV = np.array([[(h*1.8+.2, 1-(a2+.004+(b2-a2-.008)*abs(k % 2-1))) for k in range(11)] for h in range(5)])
             fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ np.array([s*sg, 0, 0]) < 0
             M.grid(FIBRE, Q, UV, .7 if sg > 0 else .5, True, flip=fl)
         for k in (-1, 1):                                   # the barge: a rope of reed as thick as an arm, up to the horn and past it
@@ -339,6 +354,7 @@ def house():
         pole(M, (xx, y1+.10, g-.5), (xx, y1-.08, FLOOR+1.08), .085, R)
         M.solid((xx, y1, (g+FLOOR)/2), (.17, .17, FLOOR-g))
         craft.turns(M, (xx, y1-.02, FLOOR-.2), (0, 0, 1), .22, .30, 4, .016, ROPE)
+    packed(M, [(xx, y1+.06) for xx in (lx0+.13, lx1-.12)], 6, .19)
     yy = Y1+.05
     while yy < y1-.03:
         w = min(R.uniform(.2, .28), y1-yy)
@@ -354,7 +370,7 @@ def house():
             craft.turns(M, (x+math.copysign(.09, x), y+side*.09, EAVE+.03), (0, 0, 1), .22, .22, 5, .016, ROPE)
         pole(M, (X0-.55, y+side*.10, EAVE+.12), (X1+.55, y+side*.10, EAVE+.12), .085, R, bow=0.)
     for x in xs:
-        pole(M, (x+math.copysign(.1, x), Y0-.25, EAVE+.25), (x+math.copysign(.1, x), Y1+.25, EAVE+.25), .07, R, bow=0.)
+        pole(M, (x+math.copysign(.1, x), Y0-.02, EAVE+.20), (x+math.copysign(.1, x), Y1+.02, EAVE+.20), .07, R, bow=0.)
     for x in (X0+.02, X1-.02):
         pole(M, (x, (Y0+Y1)/2, FLOOR-.3), (x+math.copysign(.12, x), (Y0+Y1)/2, EAVE+2.2), .08, R)
     # the rail: two poles and a net of rope between
@@ -388,6 +404,21 @@ def house():
     _mat(M, Y0+.25, yc-.12, X1+.04, top, FLOOR+.12, R, 1, 1)
     _mat(M, yc+.12, Y1-.25, X1+.04, top, top, R, 1, 1)
     roof(M, R)
+    a, b = fibre.rows()["cane"] if "cane" in fibre.rows() else fibre.rows()["thatch"]
+    for y, o in ((Y0+.10, -1), (Y1-.10, 1)):                 # reed stuffed between the plate and the thatch: no wind comes in there
+        S = np.linspace(X0-.30, X1+.30, 17)
+        hi, xs2 = [], []
+        for s in np.linspace(-1, 1, 17):                     # up to the reed's own underside, all the way to the gable
+            t = 2.43/(3.45+.25*s*s)
+            zt, ze = 14.05+1.35*abs(s)**2.2, EAVE-.42+.45*abs(s)**3
+            xs2.append(s*(4.35+t**1.1+.35*abs(s)**3*(1-t))*.985)
+            hi.append(zt+(ze-zt)*t**.86+.02)
+        S = np.array(xs2)
+        for sg in (1, -1):
+            Q = np.array([[(x, y+o*sg*.03, z) for x, z in zip(S, h)] for h in ([min(EAVE-.12, v-.05) for v in hi], hi)])
+            UV = np.array([[(t*.4, 1-(a+.004+(b-a-.008)*(j % 2))) for j in range(17)] for t in (0, 1)])
+            fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0])[1]*o*sg < 0
+            M.grid(FIBRE, Q, UV, .55, True, flip=bool(fl))
     # what the roof does over the sleepers: a solid so that nothing falls through
     for s in (-1, 1):
         M.hull([(x, yc+s*y, z) for x in (-5, 5) for y, z in ((.05, 14.), (3.4, EAVE-.35), (3.4, EAVE-.15), (.05, 14.3))])
@@ -453,6 +484,7 @@ def bar():
     for s in (0, 1):
         q = [c+[math.cos(s*1.57)*.21, math.sin(s*1.57)*.24, .0], c+[math.cos(s*1.57)*.13, math.sin(s*1.57)*.13, .24], a+[0, .18, .11], c-[math.cos(s*1.57)*.13, math.sin(s*1.57)*.13, -.24], c-[math.cos(s*1.57)*.21, math.sin(s*1.57)*.24, .0], c-[0, 0, .26], c+[math.cos(s*1.57)*.21, math.sin(s*1.57)*.24, .0]]
         craft.rope(M, q, .015, ROPE, sides=5)
+    packed(M, [(x, y), (x+.2, y+4.25)], 7, .24)
     M.solid((x, y, g+.5), (.24, .24, 1.9))
     M.hull([p+[dx, 0, dz] for p in (a, b) for dx in (-.08, .08) for dz in (-.08, .08)])
     return M
@@ -468,8 +500,7 @@ def basket():
     x, y = BASKET
     g = ground(x, y)
     craft.member(M, (x, y, g-.8), (x+.02, y, g+2.05), .19, .19, O, "beam1", col=.6, arris=.01)
-    for k in range(3):                                       # stones wedged round its foot
-        pass
+    packed(M, [(x, y)], 8, .22, 7)
     z = g+2.05
     craft.hoop(M, (x+.02, y, z-.10), (0, 0, 1), .19, .19, .06, RUST, "strap")
     rings = [(.17, z+.10), (.26, z+.34), (.30, z+.52)]
@@ -520,6 +551,7 @@ def sign():
     x, y = SIGN
     g = ground(x, y)
     pole(M, (x, y, g-.7), (x+.10, y+.05, g+2.75), .085, R, sides=8)
+    packed(M, [(x, y)], 9, .20, 7)
     M.solid((x+.05, y, g+1.2), (.2, .2, 3.2))
     for z, dx, dy, L in ((2.30, .25, -1., 1.25), (1.92, -.15, 1., 1.15)):
         d = unit((dx, dy, 0))

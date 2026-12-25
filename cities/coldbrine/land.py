@@ -247,7 +247,7 @@ def cut(Z):
     way = np.array([(x-3.*math.cos(a), y-3.*math.sin(a), z-.1), (x+5*math.cos(a), y+5*math.sin(a), z), (x+17*math.cos(a), y+17*math.sin(a), 1.95)])
     f, t = _along(way, X, Y)
     want = np.interp(t, [0, 8/20, 1], way[:, 2])
-    k = 1-smooth((f-1.7)/1.7)
+    k = 1-smooth((f-1.7)/3.2)
     Z = np.where(k > 0, np.minimum(Z, Z*(1-k)+want*k), Z)
     # the warden's ground beside the open bar, trodden level at the foot of the rock
     p = hedge(GAP-5.0, 13.9)

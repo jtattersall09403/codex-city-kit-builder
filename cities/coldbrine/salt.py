@@ -5,9 +5,11 @@
     V, T, col = U.skin(tris, tone)              corners, faces, colour; then lay() of this file puts them in a mesh
 Each hollow is asked at the middle of the block a point lies in, not at the point: so a block stands or has gone as a whole.
 """
+import math
+
 import numpy as np
 
-from stock import SALT, unit
+from stock import CRUST, SALT, unit
 
 
 def noise(P, seed, wave, octaves=2):
@@ -176,31 +178,103 @@ def lay(M, V, T, col, metres=4., mat=SALT, crease=.80):
     M.tris(mat, P, uv, np.clip(col, 0, 1)[T], unit(N))
 
 
+def _broken(n=36):
+    """Shapes a blow leaves of rock salt: a crooked block, two or three corners gone, no two faces square to each other."""
+    from scipy.spatial import ConvexHull
+    g = np.random.default_rng(77)
+    out = []
+    for _ in range(n):
+        P = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float)
+        P[:, 0] += P[:, 2]*g.uniform(-.28, .28)
+        P[:, 1] += P[:, 2]*g.uniform(-.25, .25)
+        P += g.uniform(-.20, .20, P.shape)
+        gone = g.choice(8, g.integers(2, 5), replace=False)
+        Q = [p for k, p in enumerate(P) if k not in gone]
+        for k in gone:                                      # each lost corner leaves a slanting face
+            c = g.uniform(.35, 1.2, 3)
+            Q += [P[k]-np.sign(P[k])*c*e for e in np.eye(3)]
+        Q = np.array(Q)
+        H = ConvexHull(Q)
+        T = H.simplices.copy()
+        m = np.cross(Q[T[:, 1]]-Q[T[:, 0]], Q[T[:, 2]]-Q[T[:, 0]])
+        T[(m*H.equations[:, :3]).sum(1) < 0] = T[(m*H.equations[:, :3]).sum(1) < 0][:, ::-1]
+        out.append((Q, T, H.equations[:, :3]))
+    return out
+
+
+_BROKEN = []
+
+
 def cubes(M, spots, g, mat=SALT, tint=None):
-    """Broken salt: each lump a box with its corners knocked, lying as it fell. spots: (x, y, ground's z, size)."""
+    """Broken salt, each lump lying as it fell and settled by its own weight. spots: (x, y, ground's z, size)."""
+    if not _BROKEN:
+        _BROKEN.extend(_broken())
     for x, y, z, s in spots:
-        d = s*np.array([1, g.uniform(.6, 1.), g.uniform(.45, .85)])*.5
-        a, b, c = g.uniform(0, 6.28), g.uniform(-.35, .35), g.uniform(-.35, .35)
+        Q, T, E = _BROKEN[g.integers(len(_BROKEN))]
+        d = s*np.array([1, g.uniform(.55, .95), g.uniform(.42, .78)])*.5
+        a, b, c = g.uniform(0, 6.28), g.uniform(-.28, .28), g.uniform(-.28, .28)
         ca, sa, cb, sb, cc, sc = np.cos(a), np.sin(a), np.cos(b), np.sin(b), np.cos(c), np.sin(c)
         R = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, cb, -sb], [0, sb, cb]]) @ np.array([[cc, 0, sc], [0, 1, 0], [-sc, 0, cc]])
         t = (TINTS[g.choice(6, p=SHARE)] if tint is None else np.asarray(tint))*g.uniform(.8, 1.1)
-        q = np.array([x, y, z+d[2]*.62])
+        P = (Q*d) @ R.T
+        n = unit((E/d) @ R.T)
+        keep = n[:, 2] > -.72                                # what it lies on is not made
+        P = P+[x, y, z-P[:, 2].min()-.30*d[2]*2]              # a third of it is in the ground
+        F = P[T[keep]]
+        n = n[keep]
+        axis = np.abs(n).argmax(1)
+        uv = np.empty((len(F), 3, 2))
         o = g.random(2)
-        for i in range(3):
-            for f in (-1, 1):
-                n = np.zeros(3)
-                n[i] = f
-                if (R @ n)[2] < -.75:
-                    continue
-                j, k = (i+1) % 3, (i+2) % 3
-                c4 = []
-                for p, r in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-                    v = np.zeros(3)
-                    v[i], v[j], v[k] = f*d[i]*(1-.10*((p*7+r*3+i) % 3)*.5), p*d[j], r*d[k]
-                    c4.append(q+R @ v)
-                if f < 0:
-                    c4 = c4[::-1]
-                c4 = np.array(c4)
-                sh = np.clip(.45+.75*(c4[:, 2]-z)/max(d[2]*2, .05), .4, 1.1)
-                uv = np.array([(0, 0), (d[j]*2, 0), (d[j]*2, d[k]*2), (0, d[k]*2)])/2.6+o
-                M.quad(mat, *c4, uv, np.clip(t[None]*sh[:, None], 0, 1))
+        for k, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+            q = axis == k
+            uv[q] = F[q][..., [i, j]]/2.6+o
+        sh = np.clip(.42+.72*(F[..., 2]-z)/max(d[2]*1.4, .03), .36, 1.08)
+        M.tris(mat, F, uv, np.clip(t[None, None]*sh[..., None], 0, 1))
+
+
+def crust(M, P, out, w, thick, mat=CRUST, sides=7, sink=.10, seed=0, col=(1., .985, .96)):
+    """Salt that has run and set, along a line of points that lie on what it runs on: thick, knobbly, its sides let into the surface, its end a drop.
+    out: the way off the surface, one or one a point; w: half its width at each point; thick: how far it stands off."""
+    P = np.asarray(P, float)
+    n = len(P)
+    out = unit(np.broadcast_to(np.asarray(out, float), (n, 3)))
+    w, thick = np.broadcast_to(np.asarray(w, float), n), np.broadcast_to(np.asarray(thick, float), n)
+    d = unit(np.gradient(P, axis=0))
+    s = unit(np.cross(d, out))
+    A = np.linspace(-1, 1, sides)
+    g = np.random.default_rng(seed)
+    k = 1+g.uniform(-.24, .24, (n, sides))
+    k[:, 0] = k[:, -1] = 1
+    h = np.sqrt(np.maximum(0, 1-A**2))
+    G = P[:, None]+s[:, None]*(w[:, None]*A*(1+.12*np.sin(np.arange(n)*2.3+seed))[:, None])[..., None]+out[:, None]*((thick[:, None]*h*k)-sink*(np.abs(A) > .99))[..., None]
+    end = P[-1]+d[-1]*w[-1]*.9-out[-1]*sink*.3
+    G = np.concatenate([(P[0]-d[0]*w[0]*.3-out[0]*sink)[None, None].repeat(sides, 1), G, end[None, None].repeat(sides, 1)])
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, sides//2], axis=0), axis=1))]
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[1+n//2], axis=0), axis=1))]
+    UV = np.stack(np.broadcast_arrays(run[None]/1.6+seed*.37, L[:, None]/1.6), -1)
+    c = np.array([.55, .80, .97, 1., .97, .80, .55]) if sides == 7 else np.interp(np.abs(A), [0, .6, 1], [1., .92, .58])
+    C = (c[None]*np.r_[.9, np.ones(n), .8][:, None])[..., None]*np.asarray(col)
+    i = 1+n//2
+    q = np.cross(G[i, 3]-G[i, 2], G[i+1, 2]-G[i, 2]) @ out[n//2]
+    M.grid(mat, G, UV, np.clip(C, 0, 1), True, flip=bool(q < 0))
+
+
+def heads(M, spots, mat=CRUST, seed=0, col=(1., .985, .96)):
+    """Knobs of grown salt, like the heads of a cauliflower, half in what they grow on. spots: (point, the way out, radius)."""
+    g = np.random.default_rng(seed)
+    for p, o, r in spots:
+        o = unit(np.asarray(o, float))
+        x = unit(np.cross(o, (0, 0, 1.) if abs(o[2]) < .8 else (1., 0, 0)))
+        y = np.cross(o, x)
+        a = g.uniform(0, 6.28)
+        A = np.linspace(0, math.tau, 7)
+        rows = []
+        for q, h in ((1.05, -.25), (1.0, .22), (.62, .62), (.02, .78)):
+            j = 1+g.uniform(-.20, .20, 7)
+            j[-1] = j[0]
+            rows.append([np.asarray(p)+(x*math.cos(t+a)+y*math.sin(t+a))*r*q*k+o*r*h for t, k in zip(A, j)])
+        G = np.array(rows)
+        u = g.random(2)
+        UV = np.array([[(u[0]+math.cos(t)*r*q/1.6, u[1]+math.sin(t)*r*q/1.6) for t in A] for q in (1.2, 1., .6, 0)])
+        q = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ (G[1, 0]-np.asarray(p))
+        M.grid(mat, G, UV, np.array([.6, .82, 1., 1.])[:, None, None]*np.ones((1, 7, 1))*np.asarray(col), True, flip=bool(q < 0))

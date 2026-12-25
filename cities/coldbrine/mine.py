@@ -11,6 +11,8 @@ import pickle
 
 import numpy as np
 
+import stock
+
 import salt
 from stock import CRUST, FE, FLOOR, HERE, O, OLD, ROPE, RUST, SALT, T as TARRED, TAR, WALL, beam, board, craft, curve, mesh, rand, tube, unit
 from lite import hoist
@@ -91,6 +93,8 @@ def carved():
     way(U, [(*a, 3.45), (*b, 3.45)], .95, 1.75, own=.35, floor=lambda x, y: x*0+3.45)
     way(U, GAL, 1.35, 2.65)
     way(U, FACE, 1.35, 2.65)
+    for P in (GAL, FACE):                                   # they trimmed what stood in the timbers' way
+        way(U, P, 1.55, 2.82, rough=0., arch=.0)
     # the working place: its far side cut in benches
     cx, cy = WORK
     U.cut(lambda x, y, z: np.maximum(np.maximum(np.abs(x-cx)-3.3, np.abs(y-cy)-2.9), z-.6-3.3), lambda x, y: .6+.42*np.clip(np.floor((y-cy-1.1+.25*np.sin(x*1.4))/.62)+1, 0, 4)+.42*np.clip(np.floor((x-cx-2.0)/.7)+1, 0, 2)*(y > cy-1.2), ((cx-5, cy-5, 0), (cx+5, cy+5, 5.5)), 1., 3, .5)
@@ -186,12 +190,14 @@ def rims(M, g):
     for z, out in ((.10, .26), (.66, .16), (1.62, .50), (2.75, .34), (4.45, .42), (5.9, .20)):
         r = np.array([U.reach((0, 0, z), (math.cos(a), math.sin(a), 0), 13.) for a in A])
         ok = r < (10.3 if z > .5 else 9.9)
+        if 2.2 < z < 5.7:                                    # none across the old opening that looks on the pool
+            ok &= np.abs((A-math.atan2(-8.7, -3.6)+math.pi) % math.tau-math.pi) > .44
         q = np.array([np.median(np.where(ok, r, 9.2)[np.arange(i-2, i+3) % n]) for i in range(n+1)])
         q = np.minimum(q+.05, np.where(ok, r+.12, q))
         o = out*(1+.45*np.sin(A*9+z*3)+.3*np.sin(A*23+z))*.8
         zz = z+.035*np.sin(A*4+z*5)
         drip = .11+.26*np.abs(np.sin(A*17+z*7))*np.abs(np.sin(A*5+z))
-        prof = [(.22, .07, .8), (-.02, .075, 1.), (None, .03, 1.), (None, -.07, 1.), (-.45, None, .78), (.18, None, .5)]
+        prof = [(.60, .05, .8), (-.02, .075, 1.), (None, .03, 1.), (None, -.09, 1.), (-.45, None, .78), (.55, None, .5)]
         i = 0
         while i < n:
             if not ok[i]:
@@ -204,7 +210,12 @@ def rims(M, g):
                 k = np.arange(i, j+1)
                 fade = np.clip(np.minimum(k-i, j-k)/2.+.15, 0, 1) if j-i < n-1 else np.ones(len(k))
                 G = []
+                back = np.full(len(k), .60)                 # how far it may go into the rock: not through to a passage behind
+                for e in np.arange(.72, .05, -.08):
+                    hit = U.at(np.stack([(q[k]+e)*np.cos(A[k]), (q[k]+e)*np.sin(A[k]), zz[k]], -1)) < .04
+                    back = np.where(hit, max(.0, e-.12), back)
                 for a, (dr, dz, c) in enumerate(prof):
+                    dr = np.minimum(dr, back) if a in (0, 5) else dr
                     rr = q[k]+(dr if a in (0, 1, 5) else -o[k]*fade*(1. if a < 4 else .45))
                     h = zz[k]+(dz if dz is not None else -drip[k]*(1 if a == 4 else 1.4)-.05)
                     G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h], -1))
@@ -219,17 +230,39 @@ def rims(M, g):
                     rr = q[t]-o[t]*g.uniform(.1, .7)
                     spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05, g.uniform(.05, .17)))
                 salt.cubes(M, spots, g, tint=(1., 1., .98))
+                grown = []
+                for t in g.integers(i, j+1, int((j-i)*1.6)):            # knobs along its lip, and what has run down from it and set
+                    f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
+                    rr = q[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
+                    grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)))
+                salt.heads(M, grown, seed=int(z*100)+i)
+                for t in g.integers(i, j+1, int((j-i)*.30)):
+                    f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
+                    rr = q[t]-o[t]*fade[t-i]*.55
+                    c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08])
+                    L, w = g.uniform(.15, .55), g.uniform(.03, .07)
+                    tube(M, CRUST, [c+[0, 0, .10], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .006], 6, 1., lumps=.14, u=t*.1)
             i = j+1
 
 
 def fur(M, x, y, z, r, g, h=.5):
     """Salt that has climbed a post from its foot."""
-    A = np.linspace(0, math.tau, 8)
-    Z = np.array([-.25, 0, h*.45, h*.8, h])
-    G = np.array([[(x+rr*(1+.25*math.sin(a*3+i*2))*math.cos(a), y+rr*(1+.25*math.sin(a*3+i*2))*math.sin(a), z+k+.06*math.sin(a*2+x)*(i > 1)) for a in A] for i, (k, rr) in enumerate(zip(Z, (r*1.7, r*1.75, r*1.45, r*1.25, r*.95)))])
+    n = 11
+    A = np.linspace(0, math.tau, n)
+    top = np.array([1+.07*math.sin(2*a+x*3)+.05*math.sin(5*a+y*5) for a in A])       # it has climbed higher on one side than on another
+    j = 1+g.uniform(-.12, .16, (7, n))
+    rows = []
+    for i, (k, rr) in enumerate(((-.25, 2.3), (.0, 2.15), (.22, 1.72), (.50, 1.52), (.82, 1.42), (1.0, 1.22), (1.04, .5))):
+        rows.append([(x+r*rr*j[i, q]*math.cos(a), y+r*rr*j[i, q]*math.sin(a), z+(k*h*top[q]*(.8+.2*j[i, q]) if k > 0 else k)) for q, a in enumerate(A)])
+    G = np.array(rows)
     G[:, -1] = G[:, 0]
-    M.grid(CRUST, G, np.array([[(a*.12+x, k/3.) for a in A] for k in Z]), np.array([.6, .75, .95, 1., 1.])[:, None].repeat(8, 1), True)
-    salt.cubes(M, [(x+r*1.4*math.cos(a), y+r*1.4*math.sin(a), z+g.uniform(0, h*.7), g.uniform(.04, .10)) for a in g.uniform(0, 6.28, 5)], g, tint=(1., 1., .98))
+    M.grid(CRUST, G, np.array([[(a*r*1.6/1.6+x, k*h/1.6) for a in A] for k in (-.2, 0, .3, .55, .8, 1., 1.3)]), np.array([.55, .72, .88, .97, 1., .95, .8])[:, None].repeat(n, 1), True)
+    grown = []
+    for a in g.uniform(0, math.tau, 12):
+        k = g.uniform(0, .85)
+        rr = r*np.interp(k, [0, .22, .5, .8, 1], [2.1, 1.66, 1.45, 1.28, 1.])
+        grown.append(((x+rr*math.cos(a), y+rr*math.sin(a), z+k*h), (math.cos(a), math.sin(a), .35), r*g.uniform(.22, .55)))
+    salt.heads(M, grown, seed=int(abs(x)*97+abs(y)*13))
 
 
 def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
@@ -291,8 +324,11 @@ def lamp(M, g, p, wall=None):
         rows = [(r*.92, 0.), (r, .05), (r, .19), (r*.82, .25), (r*.50, .25), (r*.42, .13)]
         for (k0, z0), (k1, z1), cc in zip(rows, rows[1:], (.8, 1., 1.1, 1.2, 1.3)):
             M.quad(PANE_GLOW, q(i, k0, z0), q(i+1, k0, z0), q(i+1, k1, z1), q(i, k1, z1), [(0, 0), (.1, 0), (.1, .1), (0, .1)], np.clip(c[i % 2]*cc, 0, 1))
-    M.poly(SALT, [q(i, r*.42, .13) for i in range(4)], None, (1., .85, .6))
-    LAMPS.append((x, y, z+.15))
+    M.poly(SALT, [q(i, r*.42, .13) for i in range(4)], None, (.16, .10, .06))                # the oil
+    craft.member(M, (x+.02, y, z+.12), (x, y, z+.185), .016, .016, FE, "bar", arris=0., col=.25)     # its wick
+    for i in range(4):                                      # soot where the flame has licked the lip
+        M.quad(SALT, q(i, r*.80, .2515), q(i+1, r*.80, .2515), q(i+1, r*.505, .2525), q(i, r*.505, .2525), [(0, 0), (.1, 0), (.1, .1), (0, .1)], (.34, .22, .14))
+    LAMPS.append((x, y, z+.185))
 
 
 PANE_GLOW = SALT
@@ -324,7 +360,7 @@ def landing(M, R, g):
         o = c+np.array([*(d*y), 0])
         craft.member(M, o, o+[0, 0, .78], .12, .09, O, "beam0", up=(*s, 0), col=.8)
         craft.member(M, o+np.array([*(s*-.35), .02]), o+[0, 0, .52], .07, .07, O, "edge", col=.7)
-    hoist.drum(M, c+np.array([*(d*-.42), .62]), c+np.array([*(d*.42), .62]), .085, O, "beam1", (ROPE, "rope"), 8, .022)
+    stock.drum(M, c+np.array([*(d*-.42), .62]), c+np.array([*(d*.42), .62]), .085, O, "beam1", (ROPE, "rope"), 8, .022)
     lamp(M, g, P(L-.3, -1.02, .05))
     lamp(M, g, P(.25, 1.0, .05))
     return P
@@ -434,6 +470,26 @@ def broken(M, g):
     salt.cubes(M, spots, g)
 
 
+def squared(M, g, p, yaw):
+    """A block dressed for the barrow: its edges chipped, no face quite flat."""
+    c, s = math.cos(yaw), math.sin(yaw)
+    rows = []
+    n = 4
+    for h, k in ((0., .95), (.03, 1.), (.17, 1.01), (.29, .99), (.325, .90)):
+        ring = []
+        for (ax, ay), (bx, by) in zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), ((1, -1), (1, 1), (-1, 1), (-1, -1))):
+            for t in np.arange(n)/n:
+                e = .93 if t == 0 else 1.
+                u, v = (ax+(bx-ax)*t)*.25*k*e+g.normal(0, .006), (ay+(by-ay)*t)*.22*k*e+g.normal(0, .006)
+                ring.append((p[0]+c*u-s*v, p[1]+s*u+c*v, p[2]+h+g.normal(0, .005)))
+        rows.append(ring+ring[:1])
+    G = np.array(rows)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[1], axis=0), axis=1))]/2.6+g.random()
+    M.grid(SALT, G, np.array([[(l, h/2.6) for l in L] for h in (0, .03, .17, .29, .34)]), np.array([.5, .68, .84, .95, 1.])[:, None].repeat(4*n+1, 1), False)
+    M.poly(SALT, G[-1][:-1], None, (.92, .91, .92))
+    M.solid((p[0], p[1], p[2]+.165), (.5, .44, .32), yaw)
+
+
 def face(M, R, g):
     """Where they cut: blocks squared and stacked for the barrow, and a lamp on the bench."""
     cx, cy = WORK
@@ -441,7 +497,7 @@ def face(M, R, g):
     for i, (x, y) in enumerate(((-2.6, -.9), (-2.05, -1.0), (-2.6, -.35))):
         for k in range(3 if i == 0 else 2 if i == 1 else 1):
             z = floor_at(cx+x, cy+y, 2.4)+k*.33
-            salt.cubes(M, [(cx+x, cy+y, z-.11, .52)], np.random.default_rng(3), tint=(.95, .9, .86)) if False else M.box(SALT, (cx+x, cy+y, z+.165), (.50, .44, .32), yaw=.06*((i+k) % 3-1), col=(.86, .84, .84))
+            salt.cubes(M, [(cx+x, cy+y, z-.11, .52)], np.random.default_rng(3), tint=(.95, .9, .86)) if False else squared(M, g, (cx+x, cy+y, z), .06*((i+k) % 3-1))
             n += 1
     lamp(M, g, (cx+1.9, cy+.75, floor_at(cx+1.9, cy+.75, 3.4)))
     lamp(M, g, (cx-2.6, cy-.35, floor_at(cx-2.6, cy-.35, 2.4)+.34))
@@ -461,13 +517,13 @@ def rough_wall(M, R, g):
             ring = ring[::-1]
         M.poly(WALL, ring, [(p[:2] @ s/4., p[2]/4.) for p in ring], (.66, .64, .62))
         spots = []
-        for _ in range(90):
+        for _ in range(46):
             u, z = g.uniform(-1.9, 1.9), g.uniform(z0, 3.4)
             if abs(u) < W/2+.32 and z < z0+H+.45:
                 continue
             p = q(u, z, side*.25)
-            spots.append((*p, g.uniform(.16, .42)))
-        salt.cubes(M, spots, g)
+            spots.append((*p, g.uniform(.12, .27)))
+        salt.cubes(M, spots, g, tint=(.60, .57, .53))
     for u in (-W/2-.08, W/2+.08):
         craft.member(M, q(u, z0-.05), q(u, z0+H), .19, .60, TARRED, "beam0", up=(*d, 0), col=.85, arris=.018) if False else craft.member(M, q(u, z0-.05), q(u, z0+H), .60, .19, TARRED, "beam0", up=(*s, 0), col=.85, arris=.018)
     craft.member(M, q(-W/2-.5, z0+H+.12), q(W/2+.5, z0+H+.14), .62, .26, TARRED, "beam1", col=.85, arris=.02)
@@ -608,12 +664,12 @@ def standing(names):
     """(piece, x, y, turn, z) inside."""
     x, y, a = DOOR
     s = np.array([-math.sin(a), math.cos(a)])
-    p = np.array([x, y])+s*.59-np.array([math.cos(a), math.sin(a)])*.16
-    return [(k, 0., 0., 0., 0.) for k in names if k != "GalleryDoor"]+[("GalleryDoor", *p, a-math.pi/2, .39)]
+    p = np.array([x, y])-s*.59-np.array([math.cos(a), math.sin(a)])*.16
+    return [(k, 0., 0., 0., 0.) for k in names if k != "GalleryDoor"]+[("GalleryDoor", *p, a+math.pi/2, .39)]
 
 
 VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-5.6, -11.7, 4.4), (-1., 0, 1.8), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
-             gallery=((-9., 5.1, 2.1), (-17.5, 12., 1.6), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-29.5, 7.8, 2.0), (-33.2, 3.4, 1.0), 15),
+             gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-29.5, 7.8, 2.0), (-33.2, 3.4, 1.0), 15),
              burrow=((-43., -.4, 2.2), (-34, 3.6, 1.6), 18), wall=((-30.4, 3.2, 1.9), (-26.6, 1.8, 1.6), 17), nine=((-25.7, .9, 2.0), (-17., 1.6, 1.3), 15), chest=((-19.5, -.8, 2.1), (-25.8, 3.6, 1.2), 15), plan=((-15, 9, 75), (-15, 9.01, 0), 24))
 
 

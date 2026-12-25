@@ -9,7 +9,7 @@ from stock import HERE, LEAF, mesh
 
 
 def _sig(P):
-    h = hashlib.sha1(b"5")
+    h = hashlib.sha1(b"6")
     for k in sorted(P):
         for m, rows in P[k].parts.items():
             for r in rows:
@@ -59,7 +59,9 @@ def mend(P, refs, eyes, name, skip=(LEAF,), rays=1400, rounds=3):
                     w = S[(S >= i) & (S < i+len(P_))]-i
                     i += len(P_)
                     if len(w):
-                        new.append((P_[w][:, ::-1], U[w][:, ::-1], np.broadcast_to(C, P_.shape)[w][:, ::-1], -N[w][:, ::-1]))
+                        n_ = np.cross(P_[w][:, 1]-P_[w][:, 0], P_[w][:, 2]-P_[w][:, 0])
+                        n_ /= np.maximum(np.linalg.norm(n_, axis=1), 1e-9)[:, None]
+                        new.append((P_[w][:, ::-1]-n_[:, None]*.004, U[w][:, ::-1], np.broadcast_to(C, P_.shape)[w][:, ::-1], -N[w][:, ::-1]))
                 q[k].parts[m] = [*q[k].parts[m], *new]
     print("mended", name, dict(n), file=sys.stderr)
     f.write_bytes(pickle.dumps((sig, {k: m.parts for k, m in q.items()})))

@@ -437,7 +437,7 @@
    "at": [
     -0.35,
     -2.08,
-    0.62
+    0.655
    ],
    "light": true,
    "shadow": true,
@@ -498,8 +498,8 @@
   }
  ],
  "cost": {
-  "triangles": 6697,
-  "draws": 8,
+  "triangles": 10463,
+  "draws": 9,
   "placed": 2,
   "models": 2,
   "solids": 10

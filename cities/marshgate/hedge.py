@@ -120,7 +120,7 @@ def leaves(M, P, seed, n=430, skirt=26, vault=16, keep=lambda p: True):
         N = -N
     area = np.linalg.norm(np.cross(P[1:, :-1]-P[:-1, :-1], P[:-1, 1:]-P[:-1, :-1]), axis=-1)
     zc = P[:-1, :-1, 2]
-    area = area*np.interp(zc, [4.9, 5.4, 6.2], [0., .8, 1.])
+    area = area*np.interp(zc, [4.9, 5.4, 6.2, 10.8, 12.], [0., .8, 1., 1., 1.7])
     pick = g.choice(area.size, n, p=area.ravel()/area.sum())
     for q in pick:
         i, j = divmod(q, b)
@@ -132,7 +132,7 @@ def leaves(M, P, seed, n=430, skirt=26, vault=16, keep=lambda p: True):
         down = np.array([g.normal(0, .35), nn[1]*.6*(nn[2] > .5), -1.])
         if nn[2] > .8:
             down = np.array([g.normal(0, 1), np.sign(p[1]+.01)*1., -.25])
-        down = unit(down-nn*(down@nn)+nn*g.uniform(.10, .75))
+        down = unit(down-nn*(down@nn)+nn*(g.uniform(.10, .75) if p[2] < 11.2 else g.uniform(.4, 1.5)))
         side = unit(np.cross(down, nn))
         w, h = g.uniform(.75, 1.25), g.uniform(.95, 1.7)
         card(M, p-down*h*.35+nn*.05, side, down, w, h, nn, ("mat", "mat2", "bush", "mat")[g.integers(4)], g.uniform(.62, 1.05)*np.interp(p[2], [5, 7.5, 12], [.55, .85, 1.05]), g.random() < .5, bow=.18)
@@ -181,7 +181,7 @@ def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, 
     pts = [a, a+[d[0]*.22, d[1]*.22, k], a+[d[0]*.55, d[1]*.55, k*.72]+w, a+np.array([d[0]*.84, d[1]*.84, 0])+[0, 0, d[2]*.45+k*.2]+w*.6, b+[0, 0, .25], b-[0, 0, .35]]
     P = curve(pts, n)
     t = np.linspace(0, 1, len(P))
-    rr = r*np.interp(t, [0, .15, .55, .85, 1], [1.25, 1., .80, .74, 1.15])*(1+.07*np.sin(t*23+R.random()*6))
+    rr = r*np.interp(t, [0, .15, .55, .85, 1], [1.25, 1., .80, .78, 1.75])*(1+.07*np.sin(t*23+R.random()*6))
     z = P[:, 2]
     c = col*np.interp(z, [-.4, .15, .55, 1.2, 3.4], [.42, .50, .95, .85, .72])[:, None]*np.where((z > .1)[:, None] & (z < .5)[:, None], (.82, 1., .62), (1., 1., 1.))
     tube(M, BARK, P, rr, sides, c, u=R.random(), lumps=.10)
@@ -321,7 +321,7 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=3):
         L = R.uniform(.5, 1.6)
         P = curve([(x, y, 4.6), (x+R.uniform(-.1, .1), y+R.uniform(-.1, .1), 4.6-L*.55), (x+R.uniform(-.2, .2), y, 4.2-L)], 3)
         if P[-1, 2] > 2.35:
-            tube(M, BARK, P, np.linspace(.035, .016, len(P)), 4, .6, u=R.random())
+            tube(M, BARK, P, np.array([.034, .028, .031, .022, .024, .014, .003])[:len(P)], 4, (.62, .56, .44), u=R.random())
 
 
 def bed(x0=0., x1=SL, nx=9, seed=1):
@@ -413,12 +413,32 @@ def jamb(seed, mirror=False, hole=None):
     leaves(M, P[P[:, 0, 0] <= SL-NOTCH[0]-.05], seed, 330, skirt=0, vault=8)
     low = P[P[:, 0, 0] >= SL-NOTCH[0]-.3][:-1]
     leaves(M, low, seed+1, 90, skirt=14, vault=4, keep=lambda p: p[1] < -.3 or p[2] < 6.9)
+    g = np.random.default_rng(seed+5)
+    E = P[-1]                                                # all round the cut the growth turns its corner: twigs and leaves, not an edge
+    rim = [i for i in range(len(E)) if abs(E[i][1]) > 3.8 and 4.8 < E[i][2] < 7.9]
+    for k in range(64):
+        i = g.choice(rim) if k % 2 else g.integers(len(E))
+        p = E[i]
+        if not 3.9 < p[2] < 8.2 or (p[1] > .4 and p[2] > GAP_Z-.2):
+            continue
+        y = np.sign(p[1]) if abs(p[1]) > 1.2 else g.choice((-1, 1))
+        L = g.uniform(.9, 1.7)
+        a = g.uniform(-.9, .9)
+        card(M, p+[-.10+g.uniform(-.25, .06), -.10*y, .35], np.array([math.sin(a), math.cos(a), 0]), np.array([g.uniform(-.1, .02), g.uniform(-.2, .3)*y, -1.]), L*g.uniform(.6, .95), L, np.array([1., .4*y, .2]), ("mat", "bush", "mat2", "trails")[g.integers(4)], g.uniform(.45, .85), g.random() < .5, bow=.12)
+    for k in range(16):                                      # the low corners of the cut hang down past themselves
+        y = (1 if k % 4 else -1)*g.uniform(4.6, 6.3)
+        L = g.uniform(1.7, 2.5)
+        card(M, [SL-.16-.05*(k % 3), y, g.uniform(6.6, 7.6)], np.array([g.uniform(-.25, .25), 1., 0]), np.array([-.04, g.uniform(-.15, .15), -1.]), L*g.uniform(.5, .8), L, np.array([1., 0, .1]), ("trails", "mat", "bush")[k % 3], g.uniform(.45, .8), g.random() < .5, bow=.10)
     roots(M, seed, xs=(1.35, 4.1, 6.35), outer=(3, 4))
     # nothing may lean into the gap
     for m, rows in list(M.parts.items()):
         for i, r in enumerate(rows):
             Q = r[0]
             Q[..., 0] = np.where(Q[..., 0] > SL-.12, np.where(Q[..., 2] > 0, SL-.12-.04*(Q[..., 0] % .5), Q[..., 0]), Q[..., 0]) if m != MASS else np.minimum(Q[..., 0], SL)
+    for r in M.parts[MASS]:                                  # and the body's low corner stands back behind its leaves
+        Q = r[0]
+        low = np.clip((8.0-Q[..., 2])/.8, 0, 1)*np.clip((Q[..., 1]-3.4)/.6, 0, 1)
+        Q[..., 0] = np.minimum(Q[..., 0], SL-.62*low)
     R = rand(f"stub{seed}")
     g = np.random.default_rng(seed)
     for _ in range(26):                                      # branches sawn off flush with the cut
@@ -473,6 +493,16 @@ def lintel(seed=61):
         M.parts[MASS].pop()
         M.grid(MASS, P, UV, C, True, flip=True)
     leaves(M, P[1:-1], seed, 170, skirt=0, vault=0)
+    g = np.random.default_rng(seed+3)
+    for k in range(34):                                      # it has grown together with its neighbours: the seam on each hand is under leaves
+        i = g.integers(8, n-6)
+        p = P[1 if k % 2 else -2][i]
+        if p[1] > -3.6 and p[2] < 8.6:
+            continue
+        out = unit(np.array([0, *(p[1:]-[-2.8, 10.2])]))
+        dn = unit(np.array([g.normal(0, .2), 0, -1.])+out*.25)
+        L = g.uniform(1.0, 1.7)
+        card(M, p+out*.28+[0, 0, L*.4], np.array([1., 0, 0]), dn, L*g.uniform(.8, 1.05), L, out, ("mat", "bush", "mat2")[g.integers(3)], g.uniform(.7, 1.05), g.random() < .5, bow=.15)
     R = rand("lintel")
     for y in (-5.6, -3.4, -1.3, .3):                         # living boughs trained straight across
         P2 = curve([(-.9, y+.2, 7.5), (1., y-.1, 7.72), (3., y+.15, 7.70), (4.9, y-.1, 7.5)], 4)

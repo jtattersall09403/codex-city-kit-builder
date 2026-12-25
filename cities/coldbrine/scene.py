@@ -41,6 +41,11 @@ def ground():
     side = np.abs(n.mean(1)).argmax(1)
     UV = np.where((side == 2)[:, None, None], T[..., :2], np.where((side == 0)[:, None, None], T[..., 1:], T[..., ::2]))
     M.tris("land", T, UV/3., q(C), n)
+    for E, out in ((A[0], (0, -1)), (A[-1], (0, 1)), (A[:, 0], (-1, 0)), (A[:, -1], (1, 0))):       # past its edge it falls away to the bare country
+        F = E+np.array([*out, 0])*160.
+        F[:, 2] = np.where(E[:, 2] > .62, .5, E[:, 2])
+        G = np.stack([E, F]) if out[0]-out[1] > 0 else np.stack([F, E])
+        M.grid("land", G, G[..., :2]/3., (.85, 0, 0), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
     return M
 
 

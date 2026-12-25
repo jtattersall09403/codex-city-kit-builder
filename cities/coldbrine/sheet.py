@@ -47,82 +47,76 @@ def wall():
 
 
 def crust(seed=21):
-    big, mid, fine = noise(seed, 2, 12, 1.4), noise(seed+1, 10, 90, 1.), noise(seed+2, 100, 800, .3)
-    p, ip, _ = net(seed+3, 5, .03)                                                  # plates between low ridges
-    k1, i1, n1 = net(seed+9, 44, .008)                                              # knobs
-    k2, i2, n2 = net(seed+15, 120, .003)
-    ridge = 1-ease(p, 0., .22)
-    lump = ease(big+.8*mid, -.6, 1.2)
+    """Salt that dried here year on year: grown heads like cauliflower, four sizes of them one on the other, and loose grain between."""
+    big, mid, fine = noise(seed, 2, 12, 1.4), noise(seed+1, 10, 90, 1.), noise(seed+2, 100, 900, .2)
+    lump = ease(big+.8*mid, -.8, 1.3)
     r = np.random.default_rng(seed)
-    up1, up2 = r.uniform(.3, 1., n1)[i1], r.uniform(.3, 1., n2)[i2]
-    h = .010*ridge+.010*np.sqrt(k1)*up1*(.35+.65*lump)+.0032*np.sqrt(k2)*up2+.006*big+.0004*fine
-    deep = blur(h, 14)-h
-    C = mix(A(.62, .60, .57), A(.74, .73, .70), ease(k1*up1+.4*mid, .1, 1.1))
-    C = mix(C, A(.40, .37, .33), .60*ease(deep, .0008, .0055))
-    C = mix(C, A(.50, .44, .38), .45*ease(-big+.5*mid, .6, 1.8))
-    C = mix(C, A(.80, .80, .79), .5*ease(k2*up2, .5, .95)*lump)
-    s = np.clip(.22+.35*ease(fine, .8, 2.2)+.12*k2*up2, 0, 1)
-    return out(C, h, s, 3., "plaster", .5)
+    h, top = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
+    for q, (n, up, warp) in enumerate(((13, .030, .010), (34, .014, .005), (85, .0062, .002), (210, .0026, 0.))):
+        k, i, m = net(seed+3+6*q, n, warp)
+        size = r.uniform(.25, 1., m)[i]*(.30+.70*lump if q else 1.)
+        h += up*np.sqrt(np.clip(k, 0, 1))*size
+        top += (.18, .26, .30, .26)[q]*k*size
+    h = h+.010*big+.0006*fine
+    deep = blur(h, 16)-h
+    C = mix(A(.60, .585, .56), A(.80, .795, .78), ease(top, .12, .55))
+    C = mix(C, A(.42, .395, .36), .55*ease(deep, .001, .011))
+    C = mix(C, A(.56, .50, .44), .35*ease(-big+.5*mid, .6, 1.8))
+    C = C*(1+.05*fine)[..., None]
+    return out(C, h, np.clip(.16+.5*ease(fine, 1.3, 2.4)+.12*top, 0, 1), 3., "plaster", .42)
 
 
 def floor(seed=51):
-    big, mid, fine = noise(seed, 2, 10, 1.5), noise(seed+1, 8, 80, 1.1), noise(seed+2, 80, 700, .4)
-    p, ip, n = net(seed+4, 7, .035)
-    crack = (1-ease(p, 0., .10))*ease(big+.7*mid, -.4, .9)
-    skin = ease(noise(seed+7, 4, 90, 1.)+.35*noise(seed+8, 90, 400, .5), .55, 1.5)     # rafts of salt lying on the silt
-    h = .004*big+.0025*mid+.0003*fine-.004*crack+.0035*skin
-    C = A(.52, .50, .48)*np.ones((N, N, 1), "f4")*(1+.07*mid+.03*fine+.09*big)[..., None]
-    C = mix(C, A(.30, .28, .26), .5*crack)
-    C = mix(C, A(.78, .77, .75), .55*skin)
-    return out(C, h, .30+.2*skin, 4., "plaster", .3)
+    big, mid, fine = noise(seed, 2, 10, 1.5), noise(seed+1, 8, 120, 1.), noise(seed+2, 80, 900, .3)
+    p, ip, n = net(seed+4, 9, .004)                                                 # it has shrunk into plates, here and there
+    crack = (1-ease(p, 0., .045))*ease(big+.9*mid, .2, 1.5)
+    k, i, m = net(seed+9, 150, .002)
+    grain = k*np.random.default_rng(seed).uniform(0, 1, m)[i]
+    skin = ease(noise(seed+7, 3, 60, 1.2)+.5*noise(seed+8, 60, 500, .4), .3, 1.9)      # where the salt lies thicker
+    h = .004*big+.0025*mid+.0004*fine-.003*crack+.0022*grain*(.35+skin)+.003*skin
+    C = A(.52, .50, .48)*np.ones((N, N, 1), "f4")*(1+.10*mid+.05*fine+.09*big)[..., None]
+    C = mix(C, A(.34, .32, .30), .35*crack)
+    C = mix(C, A(.78, .77, .75), .50*skin*(.55+.45*grain))
+    return out(C, h, .26+.2*skin+.3*ease(fine, 1.5, 2.5), 4., "plaster", .3)
 
 
 def salt(seed=71):
-    """4 m. Salt cleaves square: the face is a crowd of flat steps, big ones first and small ones in their corners, each leaning its own way. Level beds of dirtier salt run through."""
+    """4 m. Rock salt as a face that was broken and has wept since: the beds and breaks of real rock, grey and cold, a little clear in its deep places; the square cleavage only as fine steps in them."""
+    F = cliff.Face(scans=(("rock_face_03", 1.), ("dark_rock_02", .45)), ramp=((.060, .066, .074), (.215, .225, .232), (.44, .445, .44)), deep=.034, beds=5, bed=.45, runs=.25, run=(.60, .60, .585), shine=.4, seed=seed)
+    C, h, s, metres = cliff.face(F, finish=False)
+    sq, tone = _salt_square(seed)
+    C = C*(1+.20*tone)[..., None]
+    h = h+sq
+    y = np.mgrid[0:N, 0:N][0].astype("f4")/N
+    wob = .016*noise(seed+31, 2, 20, 1.5, stretch=2.)
+    for at, w, dark in ((.13, .020, .55), (.47, .030, .45), (.78, .012, .6)):       # beds with earth in them
+        band = np.exp(-(np.abs((y+wob-at+.5) % 1-.5)/w)**2.)*ease(noise(seed+40+int(at*100), 2, 30, 1.2, stretch=.4), -1.2, .4)
+        C = mix(C, C*A(.92, .64, .46), dark*band)
+    fine = noise(seed+3, 200, 900, .2)
+    C = mix(C, A(.66, .67, .66), .5*ease(fine, 1.9, 2.8))                              # a face of a crystal here and there
+    return out(C, h, np.clip(s+.5*ease(fine, 1.7, 2.6)+.15*tone, .05, 1), metres, "stone", .8)
+
+
+def _salt_square(seed):
+    """Small flat steps with square corners, in some places and not in others: height, and how much each is in the light."""
     px = 4./N
     r = np.random.default_rng(seed)
-    big, mid, fine, cloud = noise(seed+1, 2, 9, 1.5), noise(seed+2, 8, 90, 1.), noise(seed+3, 90, 900, .3), noise(seed+4, 3, 40, 1.5)
-    h, tone, turn = .012*big, np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
-    n = 1500
-    some = ease(noise(seed+20, 2, 12, 1.3), -1.1, .6)
-    for q in range(n):
-        size = .75*(1-q/n)**2.2+.05
-        w, t = size*r.uniform(.5, 1.5)/px, size*r.uniform(.35, 1.)/px
+    h, tone = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
+    some = ease(noise(seed+20, 3, 16, 1.2), .0, 1.2)
+    for q in range(2600):
         x, y = r.integers(0, N, 2)
-        if q > 120 and r.random() > some[y, x]:
+        if r.random() > some[y, x]:
             continue
+        size = r.uniform(.03, .16)
+        w, t, c = size*r.uniform(.6, 1.5)/px, size*r.uniform(.4, 1.)/px, r.normal(0, .10)
         a, b = int(w/2)+2, int(t/2)+2
         Y, X = np.ogrid[-b:b, -a:a]
-        c = r.normal(0, .16)
         u, v = X+Y*c, Y-X*c
-        k = np.clip(np.minimum(w/2-np.abs(u), t/2-np.abs(v))/2.2, 0, 1).astype("f4")
+        k = np.clip(np.minimum(w/2-np.abs(u), t/2-np.abs(v))/2.5, 0, 1).astype("f4")
         iy, ix = np.ix_((np.arange(-b, b)+y) % N, (np.arange(-a, a)+x) % N)
-        lift, lx, ly, to = r.uniform(-1, 1)*.020*size**.5, r.normal(0, .035), r.normal(0, .035), r.uniform(-1, 1)
-        base = float(h[y, x])*.55
-        h[iy, ix] = h[iy, ix]*(1-k)+k*(base+lift+(u*lx+v*ly)*px)
-        tone[iy, ix] = tone[iy, ix]*(1-.75*k)+.75*k*to
-    g = np.hypot(np.roll(h, -2, 0)-np.roll(h, 2, 0), np.roll(h, -2, 1)-np.roll(h, 2, 1))/(4*px)
-    edge = ease(g, .18, .75)
-    near = ease(blur(edge, 5), .02, .30)
-    high = ease(h-blur(h, 9), .0002, .004)
-    wide = blur(edge, 24)
-    inner = 1-ease(wide, .03, .22)                                                      # clear, so a wide face is deep
-    y = np.mgrid[0:N, 0:N][0].astype("f4")/N
-    veil = noise(seed+5, 5, 160, 1., stretch=.16)
-    C = mix(A(.150, .158, .166), A(.36, .365, .365), ease(.55*tone+.55*cloud+.25*mid, -1.3, 1.5))
-    C = C*(1-.42*inner)[..., None]
-    L, H = cliff.scan('rock_face_03', 260)
-    C = C*(np.clip(L, .35, 2.2)**.75)[..., None]
-    C = mix(C, A(.60, .61, .60), .42*near*high*ease(cloud+.8*mid, -.5, 1.3))
-    h = h+.0045*np.clip(H, -3, 3)
-    C = mix(C, A(.50, .50, .485), .28*ease(veil, .5, 2.))
-    wob = .016*noise(seed+31, 2, 20, 1.5, stretch=2.)
-    for at, w, dark in ((.13, .018, .7), (.21, .006, .6), (.47, .026, .55), (.52, .005, .7), (.78, .010, .7), (.90, .004, .5)):
-        band = np.exp(-(np.abs((y+wob-at+.5) % 1-.5)/w)**2.5)*ease(noise(seed+40+int(at*100), 2, 30, 1.2, stretch=.4), -1.2, .4)
-        C = mix(C, C*A(.80, .56, .40), dark*band)
-        h = h-.004*band*dark
-    s = np.clip(.45+.35*inner+.25*(fine > 1.6)-.2*edge, .05, 1)
-    return out(C, h+.0004*fine+.0010*mid, s, 4., "stone", .75)
+        h[iy, ix] = h[iy, ix]*(1-k)+k*(r.uniform(-1, 1)*.004+(u*r.normal(0, .03)+v*r.normal(0, .03))*px)
+        tone[iy, ix] = tone[iy, ix]*(1-k)+k*r.uniform(-1, 1)
+    return h, tone
 
 
 def rock():

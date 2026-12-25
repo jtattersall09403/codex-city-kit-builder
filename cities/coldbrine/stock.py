@@ -103,6 +103,31 @@ def tube(M, mat, path, r, sides=7, col=1., around=None, metres=None, flat=None, 
     return X
 
 
+def wind(M, at, axis, w, h, n, r, S, row="rope", up=(0, 0, 1), col=1.):
+    """A lashing: turns of rope drawn tight round something squared, each turn round in itself, the corners cut."""
+    at = np.asarray(at, float)
+    f, x, y = craft.frame(at, at+np.asarray(axis, float), up)
+    W, H, e = w/2, h/2, .30*min(w, h)
+    ring = np.array([(-W+e, -H), (W-e, -H), (W, -H+e), (W, H-e), (W-e, H), (-W+e, H), (-W, H-e), (-W, -H+e), (-W+e, -H)])
+    out = unit(ring/(W, H))
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]/S.metres
+    rows, uv, c = [], [], []
+    for i in range(n):
+        for s, d, t in ((-1, -.35, .04), (0, 1.25, .5), (1, -.35, .96)):
+            j = .25*r*np.sin(i*2.4+np.arange(9)*math.tau/8)
+            rows.append([at+x*(px+ox*r*d)+y*(py+oy*r*d)+f*((2*i-n+1+s)*r+q) for (px, py), (ox, oy), q in zip(ring, out, j)])
+            uv.append([(u+.13*i, S.v(row, t)) for u in run])
+            c.append(.62 if s else 1.)
+    M.grid(S.mat, rows[::-1], uv[::-1], np.array(c)[::-1, None]*np.ones(9)*np.asarray(col), True)
+
+
+def loop(M, c, a, b, r, S, sides=4):
+    """One turn of rope round two timbers where they cross: a and b its half widths, as vectors."""
+    c, a, b = (np.asarray(v, float) for v in (c, a, b))
+    P = [c+a*math.copysign(abs(math.cos(t))**.6, math.cos(t))+b*math.copysign(abs(math.sin(t))**.6, math.sin(t)) for t in np.linspace(.2, math.tau+.2, 11)]
+    craft.rope(M, P, r, S, sides=sides, tail=False)
+
+
 def curve(points, n=8):
     """A smooth line through points."""
     P = np.asarray(points, float)
@@ -131,3 +156,22 @@ def noise2(x, y, seed):
             a, p = g.uniform(0, 6.28, 2)
             out = out+.6**i*np.sin(f*(x*math.cos(a)+y*math.sin(a))*1.6+p)
     return out/3.4
+
+
+def drum(M, a, b, r, S, row, fibre, turns, rr, **k):
+    """hoist.drum with the barrel's grain along it, as a log's runs."""
+    from lite import hoist
+    rows = M.parts.setdefault(S.mat, [])
+    n = len(rows)
+    out = hoist.drum(M, a, b, r, S, row, fibre, turns, rr, **k)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f, x, y = craft.frame(a, b)
+    A = np.linspace(0, math.tau, 13)
+    ts = np.linspace(0, 1, 5)
+    L = np.linalg.norm(b-a)
+    G = np.array([[a+(b-a)*t+(x*math.cos(q)+y*math.sin(q))*r for q in A] for t in ts])
+    UV = np.array([[(t*L/S.metres, float(S.v(row, .06+.88*abs(2*j/12-1)))) for j in range(13)] for t in ts])
+    m = len(rows)
+    M.grid(S.mat, G, UV, 1., True, flip=True)
+    rows[n] = rows.pop() if len(rows) == m+1 else rows[n]
+    return out

@@ -3,48 +3,48 @@
   "model": "Argonia\\Marshgate\\ARGMgHedgeA.nif",
   "sig": "STAT",
   "obnd": [
-   -74,
-   -544,
-   -103,
-   647,
-   533,
-   959
+   -83,
+   -543,
+   -104,
+   662,
+   547,
+   973
   ]
  },
  "ARGMgHedgeB": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeB.nif",
   "sig": "STAT",
   "obnd": [
-   -52,
-   -537,
-   -103,
-   645,
-   542,
-   1040
+   -59,
+   -545,
+   -104,
+   653,
+   519,
+   1043
   ]
  },
  "ARGMgHedgeC": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeC.nif",
   "sig": "STAT",
   "obnd": [
-   -73,
-   -557,
-   -103,
-   654,
-   535,
-   949
+   -56,
+   -545,
+   -104,
+   661,
+   558,
+   965
   ]
  },
  "ARGMgHedgeTip": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeTip.nif",
   "sig": "STAT",
   "obnd": [
-   -137,
-   -551,
+   -147,
+   -553,
    -103,
-   668,
-   531,
-   963
+   666,
+   530,
+   974
   ]
  },
  "ARGMgHedgeJambW": {
@@ -52,11 +52,11 @@
   "sig": "STAT",
   "obnd": [
    -69,
-   -550,
-   -103,
+   -544,
+   -104,
    602,
-   531,
-   949
+   542,
+   969
   ]
  },
  "ARGMgHedgeJambE": {
@@ -64,11 +64,11 @@
   "sig": "STAT",
   "obnd": [
    -5,
-   -556,
-   -103,
-   664,
-   547,
-   955
+   -549,
+   -104,
+   667,
+   534,
+   965
   ]
  },
  "ARGMgHedgeLintel": {
@@ -76,11 +76,11 @@
   "sig": "STAT",
   "obnd": [
    -66,
-   -501,
-   478,
+   -503,
+   476,
    346,
-   106,
-   941
+   119,
+   981
   ]
  },
  "ARGMgBars": {
@@ -111,7 +111,7 @@
   "model": "Argonia\\Marshgate\\ARGMgBed.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   -1,
    -182,
    -78,
    597,
@@ -123,11 +123,11 @@
   "model": "Argonia\\Marshgate\\ARGMgBedGap.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   -1,
    -182,
    -78,
-   280,
-   182,
+   281,
+   183,
    -5
   ]
  },
@@ -163,7 +163,7 @@
    -41,
    69,
    388,
-   621,
+   638,
    1153
   ]
  },
@@ -195,11 +195,11 @@
   "model": "Argonia\\Marshgate\\ARGMgBar.nif",
   "sig": "STAT",
   "obnd": [
-   251,
+   236,
    603,
    46,
-   295,
-   1030,
+   302,
+   1045,
    202
   ]
  },
@@ -210,8 +210,8 @@
    270,
    1108,
    55,
-   321,
-   1160,
+   323,
+   1162,
    298
   ]
  },
@@ -231,7 +231,7 @@
   "model": "Argonia\\Marshgate\\ARGMgSign.nif",
   "sig": "STAT",
   "obnd": [
-   -336,
+   -349,
    -1622,
    46,
    -286,
