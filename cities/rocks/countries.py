@@ -113,7 +113,7 @@ MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.036, .0
 # --- the black coast: Hatandros' heads, Skeith ------------------------------------------------------------------------------------
 def coast_tint(P, N, i):
     z = P[..., 2]; n = _noise(P, 51, 2.4, 3); wet = ease((1.35 + .35 * n - z) / .35); weed = wet * ease(.55 + .9 * _noise(P, 52, 1.1, 3)) * ease((1.15 + .3 * n - z) / .3); barn = np.exp(-((z - 1.32 - .25 * n) / .20) ** 2) * ease(.35 + _noise(P, 53, .6, 3)); lic = ease(.05 + 1.1 * _noise(P, 54, 2.2, 3)) * ease((z - 3.) / 2.); up = ease((N[..., 2] - .5) / .3)
-    c = lit(i, .54, .2, .30, .10) + .05 * up; return rgb(c, ((.90, 1.0, .95), 1 + 0 * z), ((.52, .56, .54), .8 * wet), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
+    c = lit(i, .54, .2, .30, .10) + .05 * up; return rgb(c, ((.90, 1.0, .95), 1 + 0 * z), ((.52, .56, .54), .8 * wet), ((.50, .52, .50), .7 * ease((.45 + .25 * n - z) / .25)), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
 
 
 def coast_shape(q, L, high):
@@ -127,7 +127,8 @@ def coast_shape(q, L, high):
 def coast_grow(K, name, m, g):
     """Weed hangs from the rock as high as the tide reaches."""
     if not getattr(m, 'face', None) or name not in ('run', 'bank', 'outcrop', 'hollow', 'stack'): return
-    V, P = m.face; closed = P is V; n = P.shape[1]; hang(m, P, V[..., 2], g, int(np.clip(m.length * 2.2 if hasattr(m, 'length') and not closed else 12, 5, 26)), (.35, 1.15), ('weed', 'weed2'), (.42, .75), closed, col=(.5, .75))
+    V, P = m.face; closed = P is V; n = P.shape[1]; k = np.clip(m.length * 1.5 if hasattr(m, 'length') and not closed else 9, 4, 18); high = min(1.2, .62 * m.high)
+    for part, band, size, tone in ((.45, (.5 * high, high), (.45, .95), (.62, .60, .42)), (.7, (.2 * high, .75 * high), (.28, .55), (.50, .62, .36)), (1., (.10, .5 * high), (.16, .34), (.42, .66, .34))): hang(m, P, V[..., 2], g, int(round(k * part)), band, ('weed', 'weed2'), size, closed, col=(.6, 1.), tone=tone)
 
 
 def torn(m, a, b, down, cell, col, bow, n, g):
@@ -137,7 +138,7 @@ def torn(m, a, b, down, cell, col, bow, n, g):
     for j in range(4): m.quad('cover', at(j, t[j]), at(j + 1, t[j + 1]), at(j + 1, 1.), at(j, 1.), [uv(j, t[j]), uv(j + 1, t[j + 1]), uv(j + 1, 1.), uv(j, 1.)], col, N)
 
 
-def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=None):
+def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=None, tone=(1., 1., 1.)):
     """Weed, moss and creeper on a face, hung from a point of it: three bent pieces, each at its own depth and slant, never one flat picture.
     What grows from earth, a fern on a ledge, is the place's own: a spot in `grows`."""
     c = P[..., :2].mean((0, 1)); rows, cols = P.shape[:2]
@@ -148,7 +149,7 @@ def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=N
         if np.cross(y - x, down) @ n < 0: x, y = y, x
         cell = cells[int(g.integers(len(cells)))]; side = y - x
         for i in range(3):
-            f = (1., .72, .60)[i]; o = side * (0, -.34, .30)[i] + n * (.0, .07, .11)[i] * s + np.array((0, 0, (.0, -.10, .06)[i] * s)); mid = (x + y) / 2 + o; tilt = n * (0, .12, -.10)[i] * s; torn(m, mid - side * f / 2 + tilt, mid + side * f / 2 - tilt, down * f * g.uniform(.85, 1.1), cell, g.uniform(*col), .10 * s, n, g)
+            f = (1., .72, .60)[i]; o = side * (0, -.34, .30)[i] + n * (.0, .07, .11)[i] * s + np.array((0, 0, (.0, -.10, .06)[i] * s)); mid = (x + y) / 2 + o; tilt = n * (0, .12, -.10)[i] * s; torn(m, mid - side * f / 2 + tilt, mid + side * f / 2 - tilt, down * f * g.uniform(.85, 1.1), cell, g.uniform(*col) * np.array(tone), .10 * s, n, g)
 
 
 def ledge_shelf(K, seed, w=9., d=5.5):
@@ -169,13 +170,13 @@ def pillars(K, seed):
 
 def coast_landmark():
     """The Grey Tooth: a spire of the black coast, 26 m, with the way the wreckers cut up it."""
-    C = replace(COAST.cliff, setback=.34, chip=.3, foot=(1.4, 1.6), notch=(), wear=.08, crack=(.10, .3), sway=.5, slant=.6); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.6, wide=1.6, climb=14., lean=(1.9, -.8), seat=2., crown=.30, square=1., h=.13, tris=5800)
+    C = replace(COAST.cliff, setback=.5, chip=.34, beds=(1.1, 3.4), proud=.34, block=.34, stagger=.75, foot=(.9, 1.2), notch=(), wear=.06, crack=(.10, .34), seam=(.07, .22), sway=.4, slant=.7); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.6, wide=1.6, climb=14., lean=(1.9, -.8), rugged=1.2, seat=2., crown=.30, square=1., h=.13, tris=5800)
     q = stand(C, 547, (3.2, 2.8), 15.5, sides=5, taper=.55, square=1., crown=.45, tris=2200, seat=2., tint=coast_tint, lean=(1.5, .4)); far = q.far; put(m, q, (7.6, 1.6, 0)); m.far.add(far, (7.6, 1.6, 0)); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
 
 
-COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.27, .30, .285), grow=coast_grow, shape=coast_shape, out=.12, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
+COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.15, .165, .158), crag=dict(setback=.5, block=.34, beds=(.7, 2.2), proud=.26, stagger=.6, joints=(.7, 2.), foot=(.35, .6), sway=.3, crack=(.09, .4), seam=(.06, .16), slant=.5, notch=(), wear=.05), grow=coast_grow, shape=coast_shape, out=.12, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
              cliff=Country('coast', seed=21, flow=.8, start=0.703, beds=(1.6, 5.5), proud=.10, joints=(.6, 2.6), setback=.66, block=.20, stagger=.45, tilt=.16, crack=(.09, .42), seam=(.04, .06), wear=.05, rough=(.10, 1.3), slant=1.1, chip=.34, sway=1.15, lean=.07, foot=(1.0, .7), notch=(1.15, .5, .30), top=.16, turf=(.80, .86, .60)),
-             bank=Country('coast', seed=22, flow=.8, start=0.703, beds=(.3, .9), proud=.14, joints=(.5, 1.6), setback=.30, block=.10, stagger=.3, tilt=.1, crack=(.07, .2), wear=.05, rough=(.06, .8), chip=.2, sway=.4, lean=.32, foot=(.7, .5), top=.12, turf=(.80, .86, .60)),
+             bank=Country('coast', seed=22, flow=.8, start=0.703, beds=(.3, .9), proud=.14, joints=(.5, 1.6), setback=.34, block=.20, stagger=.5, tilt=.16, crack=(.07, .3), seam=(.05, .12), wear=.035, rough=(.05, .8), chip=.26, sway=.35, lean=.20, foot=(.35, .4), top=.12, turf=(.80, .86, .60)),
              cap=Country('coast', seed=23, flow=.8, start=0.703, beds=(.4, 1.), proud=.10, joints=(.8, 2.), setback=.30, block=.10, crack=(.08, .3), wear=.05, chip=.2, sway=.3, lean=.05, foot=(0, 1), top=.12, turf=(.80, .86, .60)),
              extra=dict(SeaLedge=ledge_shelf, Shingle=shingle, Pillars=pillars, Arch=lambda K, s: arch(K, s, 8., 7.5, 2.2, 2.6)))
 COAST_FACE = Face(scans=(('dark_rock_02', 1.), ('rock_face_03', .5)), ramp=((.020, .024, .022), (.098, .112, .102), (.215, .235, .210)), contrast=.95, beds=4, bed=.4, runs=.3, run=(.05, .055, .05), lichen=(((.26, .25, .17), .16, 9),), shine=.3, metres=8., seed=21, depth=.6)
@@ -416,7 +417,7 @@ def pinnacles(K, seed):
 
 def clay_landmark():
     """The Red Chair: what is left of a rise when rain has had the rest: 15 m, a hard red seat at every band."""
-    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.25, wide=1.45, climb=10.8, pitch=5., seat=1.8, crown=.05, square=.35, h=.14, tris=5800)
+    C = replace(CLAY.cliff, foot=(2.2, 2.0), flute=.42, hard=((3.9, .4, .35), (8.3, .4, .35), (12.6, .5, .4)), wear=.10); return pillar(C, 843, (6.0, 5.0), 15., clay_tint, sides=9, taper=.26, out=.25, wide=1.45, climb=10.8, pitch=5., rugged=1., seat=1.8, crown=.05, square=.35, h=.14, tris=5800)
 
 
 _clay = dict(proud=.06, joints=(3., 7.), setback=.12, crack=(.06, .02), block=.0, stagger=0., slant=.35, chip=.0, seam=(.05, .05), wear=.07)

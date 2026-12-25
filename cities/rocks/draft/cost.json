@@ -497,16 +497,16 @@
 "radius": 214.2
 },
 "ARGRokClayLandmark": {
-"triangles": 5796,
+"triangles": 5800,
 "sheets": [
 "Rocks\\clay"
 ],
 "middle": [
 -22.7,
--2.6,
+-2.1,
 467.0
 ],
-"radius": 960.4,
+"radius": 960.7,
 "big": true
 },
 "ARGRokClayLedge": {
@@ -865,199 +865,199 @@
 "radius": 645.5
 },
 "ARGRokCoastBank4x08": {
-"triangles": 569,
+"triangles": 859,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-67.2,
--31.0
+93.9,
+-31.3
 ],
-"radius": 211.1
+"radius": 221.5
 },
 "ARGRokCoastBank4x15": {
-"triangles": 745,
+"triangles": 1022,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-140.0,
-35.0,
--0.0
+140.2,
+67.1,
+-2.8
 ],
-"radius": 222.1
+"radius": 229.5
 },
 "ARGRokCoastBank4x30": {
-"triangles": 916,
+"triangles": 1274,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 140.0,
-48.3,
-55.1
+73.7,
+52.9
 ],
-"radius": 258.7
+"radius": 256.9
 },
 "ARGRokCoastBank8x08": {
-"triangles": 1124,
+"triangles": 1621,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-69.6,
--21.6
+89.0,
+-27.7
 ],
-"radius": 316.9
+"radius": 322.9
 },
 "ARGRokCoastBank8x15": {
-"triangles": 1298,
+"triangles": 1979,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-84.5,
--1.2
+94.8,
+-0.5
 ],
-"radius": 334.8
+"radius": 329.0
 },
 "ARGRokCoastBank8x30": {
-"triangles": 1843,
+"triangles": 2772,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 280.0,
-34.5,
+49.5,
 50.7
 ],
-"radius": 362.5
+"radius": 355.3
 },
 "ARGRokCoastBankIn08": {
-"triangles": 633,
+"triangles": 859,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-140.4,
-7.2,
-11.2
+141.5,
+11.8,
+11.6
 ],
-"radius": 237.0
+"radius": 235.2
 },
 "ARGRokCoastBankIn15": {
-"triangles": 716,
+"triangles": 1028,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-147.2,
-11.7,
-32.8
+142.3,
+12.9,
+32.7
 ],
-"radius": 262.5
+"radius": 254.7
 },
 "ARGRokCoastBankIn30": {
-"triangles": 874,
+"triangles": 1241,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-165.7,
-21.8,
-84.4
+159.2,
+20.7,
+84.1
 ],
-"radius": 294.5
+"radius": 283.1
 },
 "ARGRokCoastBankOn08": {
-"triangles": 1177,
+"triangles": 1665,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-280.7,
-37.6,
-8.6
+280.9,
+45.0,
+8.5
 ],
 "radius": 343.6
 },
 "ARGRokCoastBankOn15": {
-"triangles": 1460,
+"triangles": 2121,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-281.0,
-42.2,
-35.5
+280.8,
+49.4,
+35.2
 ],
-"radius": 352.9
+"radius": 345.5
 },
 "ARGRokCoastBankOn30": {
-"triangles": 1802,
+"triangles": 2762,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-296.8,
-52.7,
-91.6
+280.0,
+50.6,
+91.5
 ],
-"radius": 390.4
+"radius": 374.4
 },
 "ARGRokCoastBankOut08": {
-"triangles": 632,
+"triangles": 835,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-84.1,
-76.0,
+85.3,
+79.1,
 7.0
 ],
-"radius": 197.3
+"radius": 181.6
 },
 "ARGRokCoastBankOut15": {
-"triangles": 649,
+"triangles": 958,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-105.1,
-68.7,
-36.1
+91.6,
+81.2,
+35.8
 ],
-"radius": 216.3
+"radius": 196.0
 },
 "ARGRokCoastBankOut30": {
-"triangles": 797,
+"triangles": 1212,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-104.6,
-72.7,
-84.4
+91.5,
+81.8,
+84.1
 ],
-"radius": 242.1
+"radius": 225.1
 },
 "ARGRokCoastBoulder05A": {
 "triangles": 156,
@@ -1234,20 +1234,20 @@
 "radius": 179.6
 },
 "ARGRokCoastEndL": {
-"triangles": 1900,
+"triangles": 2068,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 298.7,
-94.4,
+91.2,
 112.3
 ],
-"radius": 429.8
+"radius": 431.1
 },
 "ARGRokCoastEndLHigh": {
-"triangles": 4304,
+"triangles": 4376,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1260,7 +1260,7 @@
 "radius": 640.9
 },
 "ARGRokCoastEndR": {
-"triangles": 1855,
+"triangles": 1975,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1273,17 +1273,17 @@
 "radius": 439.1
 },
 "ARGRokCoastEndRHigh": {
-"triangles": 4430,
+"triangles": 4646,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-403.5,
+399.5,
 66.5,
 285.9
 ],
-"radius": 647.5
+"radius": 650.2
 },
 "ARGRokCoastFallen": {
 "triangles": 2226,
@@ -1298,7 +1298,7 @@
 "radius": 278.2
 },
 "ARGRokCoastHollow": {
-"triangles": 4114,
+"triangles": 4282,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1311,20 +1311,20 @@
 "radius": 555.7
 },
 "ARGRokCoastIn": {
-"triangles": 1309,
+"triangles": 1429,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-218.7,
+230.0,
 -11.3,
 145.0
 ],
-"radius": 422.7
+"radius": 415.2
 },
 "ARGRokCoastInHigh": {
-"triangles": 1983,
+"triangles": 2103,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1337,17 +1337,17 @@
 "radius": 539.0
 },
 "ARGRokCoastLaid15": {
-"triangles": 2372,
+"triangles": 2351,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-140.9,
-67.6,
+140.8,
+67.5,
 36.9
 ],
-"radius": 231.9
+"radius": 231.7
 },
 "ARGRokCoastLanding": {
 "triangles": 5724,
@@ -1362,17 +1362,17 @@
 "radius": 213.5
 },
 "ARGRokCoastLandmark": {
-"triangles": 10581,
+"triangles": 10710,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-83.7,
-40.9,
+66.8,
+33.4,
 909.2
 ],
-"radius": 1446.5,
+"radius": 1434.9,
 "big": true
 },
 "ARGRokCoastLedge": {
@@ -1388,95 +1388,95 @@
 "radius": 219.2
 },
 "ARGRokCoastLogs15": {
-"triangles": 2208,
+"triangles": 2194,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-138.9,
+139.9,
 40.1,
 18.5
 ],
-"radius": 229.4
+"radius": 230.2
 },
 "ARGRokCoastOut": {
-"triangles": 1061,
+"triangles": 1133,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 137.1,
-108.0,
+107.6,
 141.4
 ],
-"radius": 337.8
+"radius": 338.0
 },
 "ARGRokCoastOutHigh": {
-"triangles": 1484,
+"triangles": 1556,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-137.6,
+138.0,
 92.5,
 313.5
 ],
-"radius": 467.1
+"radius": 467.2
 },
 "ARGRokCoastOutcropLow": {
-"triangles": 2167,
+"triangles": 2288,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--47.2,
--23.8,
+-16.3,
+-1.9,
 16.4
 ],
-"radius": 379.3
+"radius": 312.1
 },
 "ARGRokCoastOutcropMid": {
-"triangles": 3390,
+"triangles": 3509,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--45.9,
-4.2,
-65.8
+-8.0,
+5.4,
+68.2
 ],
-"radius": 421.5
+"radius": 362.9
 },
 "ARGRokCoastOutcropTall": {
-"triangles": 3390,
+"triangles": 3510,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
--25.3,
--31.3,
+-17.3,
+-11.2,
 191.2
 ],
-"radius": 464.7
+"radius": 444.4
 },
 "ARGRokCoastPillars": {
-"triangles": 3927,
+"triangles": 4287,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-121.9,
+125.5,
 9.9,
 213.6
 ],
-"radius": 455.9
+"radius": 458.3
 },
 "ARGRokCoastRampBank15": {
 "triangles": 1319,
@@ -1492,72 +1492,72 @@
 "radius": 396.1
 },
 "ARGRokCoastRun06": {
-"triangles": 1542,
+"triangles": 1638,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-221.0,
+222.7,
 97.6,
 140.6
 ],
-"radius": 382.9
+"radius": 384.1
 },
 "ARGRokCoastRun06High": {
-"triangles": 2306,
+"triangles": 2402,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-199.4,
+195.6,
 137.6,
 313.8
 ],
-"radius": 522.8
+"radius": 524.7
 },
 "ARGRokCoastRun10": {
-"triangles": 2426,
+"triangles": 2594,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-350.1,
+352.2,
 98.5,
 140.4
 ],
-"radius": 494.0
+"radius": 496.5
 },
 "ARGRokCoastRun10High": {
-"triangles": 3845,
+"triangles": 4013,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
 349.9,
-62.5,
+63.6,
 314.6
 ],
-"radius": 580.8
+"radius": 580.5
 },
 "ARGRokCoastRun16": {
-"triangles": 3712,
+"triangles": 3952,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-546.2,
+544.3,
 18.6,
 142.5
 ],
-"radius": 683.1
+"radius": 684.9
 },
 "ARGRokCoastRun16High": {
-"triangles": 4695,
+"triangles": 4935,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1596,7 +1596,7 @@
 "radius": 407.5
 },
 "ARGRokCoastSeaLedge": {
-"triangles": 2168,
+"triangles": 2288,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
@@ -1647,17 +1647,17 @@
 "radius": 503.6
 },
 "ARGRokCoastStepsBank15": {
-"triangles": 3037,
+"triangles": 3149,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-182.7,
-152.7,
-34.2
+175.1,
+155.7,
+34.1
 ],
-"radius": 324.1
+"radius": 317.6
 },
 "ARGRokCoastStrew": {
 "triangles": 2158,
@@ -1704,20 +1704,20 @@
 ],
 "middle": [
 140.0,
-48.4,
+48.9,
 14.8
 ],
-"radius": 221.4
+"radius": 221.0
 },
 "ARGRokCoastWattle15": {
-"triangles": 5072,
+"triangles": 5062,
 "sheets": [
 "Rocks\\coast",
 "Rocks\\cover"
 ],
 "middle": [
-139.8,
-48.4,
+139.5,
+48.3,
 38.8
 ],
 "radius": 230.3

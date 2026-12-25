@@ -240,7 +240,7 @@ def edge(c):
     if 'foot' in K.has: L.foot('Scree10', A[1], 0, .2, 0); L.foot('Talus', A[4], 1.5, .3, 0); L.foot('Scree06', A[4], 9, .2, 0); L.foot('Fallen', A[6], -1, .5, 0); L.foot('Scree10', A[7], .5, .2, 0); L.foot('Scree06', A[0], 5, .1, 0)
     for k, i, a, o in (('Boulder50A', 4, 5, 8), ('Boulder25A', 4, 1, 6), ('Boulder25B', 4, 11, 5.5), ('Boulder12A', 1, 4, 6), ('Boulder12B', 4, 8, 10), ('Boulder05A', 4, 4, 11), ('Boulder05B', 4, 7, 6), ('Boulder12A', 7, 5, 7), ('Boulder50B', 7, 2, 9), ('Boulder05A', 7, 6, 6), ('Boulder05B', 1, 6, 5), ('Boulder25B', 0, 4, 7), ('Boulder12B', 8, 3, 5)): L.foot(k, A[i], a, o, sink=.12)
     L.strew(A[1:-1], (1.2, 4.)); L.strew(A[1:-1], (3.5, 8.), 6., .6); own(L, c, 'edge', A); mid = L.spot(A[4], 7, 0); n = np.array((sin(A[4][4]), -cos(A[4][4]))); f = np.array((cos(A[4][4]), sin(A[4][4]))); man = L.spot(A[4], 9.5, 7.5); tall = 21 if K.stack else 11
-    L.shot(f'{c}-front', mid + n * 50 - f * 4, mid + f * 2, 3., tall * .42, 30, man); L.shot(f'{c}-near', man + n * 9 + f * 3, man - n * 8 - f * 2, 1.8, 3.6, 24, man); L.shot(f'{c}-far', mid + n * 200 - f * 30, mid, 6., tall * .5, 82); return L
+    L.shot(f'{c}-front', mid + n * 50 - f * 4, mid + f * 2, 3., tall * .42, 30, man); L.shot(f'{c}-near', man + n * 9 + f * 3, man - n * 8 - f * 2, 1.8, 3.6, 24, man); L.shot(f'{c}-far', mid + n * 172 - f * 105, mid, 6., tall * .5, 82); return L
 
 
 def foot(c):

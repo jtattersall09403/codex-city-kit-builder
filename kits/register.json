@@ -1350,7 +1350,7 @@
    "picture": "images/kits/rocks-black-coast.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "ea901746",
+   "commit": "8fc62fa8",
    "folders": [
     "cities/rocks"
    ],
@@ -1362,8 +1362,8 @@
    "models": [
     "rocks:ARGRokCoast"
    ],
-   "pieces": "66: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps, ramp and landing, a stair up a cliff, a hollow; its own: a sea arch walked under and over; a cluster of broken pillars; a wave-cut ledge; a shingle beach; the spire, 26 m with a second broken tip, walked to 13 m",
-   "cost": "cliff runs, corners and ends 356 to 1,563; caps 262 to 529; scree, talus and fallen slab 755 to 1,332; outcrops 566 to 1,278; boulders 60 to 596; slabs 416 to 760; banks 197 to 647; banks held up 734 to 1,025; ways up 906 to 1,490; hollow 1,645; landmark 9,246 triangles; 33 far models of 36 to 1,495; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "pieces": "67: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a sea arch walked under and over; a cluster of broken pillars; a wave-cut ledge; a shingle beach; the spire, 26 m with a second broken tip, walked to 13 m",
+   "cost": "cliff runs, corners and ends 1,133 to 4,935; caps 553 to 1,290; scree, talus, fallen slab and small loose stones 1,710 to 3,798; outcrops 2,288 to 3,510; boulders 156 to 1,548; slabs 1,085 to 1,975; banks 835 to 2,772; banks held up 2,194 to 5,062; ways up 3,149 to 5,724; hollow 4,282; landmark 10,710 triangles; 33 far models of 35 to 580; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokCoast, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The wet band is painted up to 1 m over the ground line: put that line at low water. `SeaLedge` stands 0.45 m into the water, `Shingle` closes the clefts. Half a page with pictures: cities/rocks/use/rocks-black-coast.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1405,7 +1405,7 @@
    "picture": "images/kits/rocks-root-bank.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "f9720530",
+   "commit": "8fc62fa8",
    "folders": [
     "cities/rocks"
    ],

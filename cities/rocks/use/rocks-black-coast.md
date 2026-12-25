@@ -13,16 +13,16 @@ Dark grey-green rock broken in upright pillars and ribs, black with weed and bar
 
 | Pieces | How many | Triangles |
 | --- | --- | --- |
-| cliff runs, corners and ends | 14 | 1,061 to 4,695 |
+| cliff runs, corners and ends | 14 | 1,133 to 4,935 |
 | caps | 6 | 553 to 1,290 |
 | scree, talus, fallen slab and small loose stones | 6 | 1,710 to 3,798 |
-| outcrops | 3 | 2,167 to 3,390 |
+| outcrops | 3 | 2,288 to 3,510 |
 | boulders | 8 | 156 to 1,548 |
 | slabs | 2 | 1,085 to 1,975 |
-| banks | 15 | 569 to 1,843 |
-| banks held up | 4 | 2,208 to 5,072 |
-| ways up | 3 | 3,037 to 5,724 |
-| hollow | 1 | 4,114 |
-| landmark | 1 | 10,581 |
+| banks | 15 | 835 to 2,772 |
+| banks held up | 4 | 2,194 to 5,062 |
+| ways up | 3 | 3,149 to 5,724 |
+| hollow | 1 | 4,282 |
+| landmark | 1 | 10,710 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/rocks-black-coast-pair.jpg)

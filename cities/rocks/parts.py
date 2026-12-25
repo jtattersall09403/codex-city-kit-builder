@@ -342,9 +342,9 @@ def hollow(K, seed, high=5., wide=5.2, tall=2.9, deep=3.8, length=10.):
     m = run(K.cliff, seed, length, high, shape=bite, tris=min(1040, K.limit), tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
 
 
-def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, tris=3600, tile=None, climb=None, **more):
+def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, tris=3600, tile=None, climb=None, rugged=0., **more):
     """A great rock with a way up it: its beds break back in one ledge that winds round to the top, wide enough to walk, never steeper
-    than 25 degrees. `climb`: how high the ledge goes, where the tip above it is for looking at. Between one round and the next the face leans out over the ledge by about `out` metres, as cliffs do."""
+    than 25 degrees. `rugged`: how much of its beds and joints a slim tip keeps where it can be cut no thinner. `climb`: how high the ledge goes, where the tip above it is for looking at. Between one round and the next the face leans out over the ledge by about `out` metres, as cliffs do."""
     g = np.random.default_rng(seed + 3); w1, w2 = g.uniform(0, 6.28, 2); climb = climb or high; turns = int(np.ceil(climb / pitch)) + 1
     def way(a, k): return ((np.mod(a - start, 2 * pi)) / (2 * pi) + k) * pitch + .28 * np.sin(2 * a + w1) * np.minimum(1, k + 1) - .28 * np.sin(2 * start + w1)
     def shape(a, z, d):
@@ -357,7 +357,7 @@ def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, 
         d = whole(a, z, d); near = 1. if climb < high else 0.
         for a0, w, z0, deep, tip in gone: x = np.angle(np.exp(1j * (a - a0))); d = d - deep * float(min(half)) * .36 * ease((w - np.abs(x)) / .10) * ease((z - z0 - tip * x * 2) / .18) * near
         return d
-    slim = float(min(half)) * .72; taper = more.get('taper', .35); inner = shape; shape = lambda a, z, d: np.maximum(inner(a, z, d), .8 - 1.18 * slim * (1 - taper * np.clip(z / high, 0, 1) ** 1.4)); m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
+    slim = float(min(half)) * .72; taper = more.get('taper', .35); inner = shape; shape = lambda a, z, d: np.maximum(inner(a, z, d), .8 - 1.18 * slim * (1 - taper * np.clip(z / high, 0, 1) ** 1.4) + .30 * slim * np.tanh(rugged * (d - d.mean(1, keepdims=True)) / (.30 * slim))); m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
     from scipy.spatial import ConvexHull
     def hull(P): m.hulls.append(P[ConvexHull(P, qhull_options='QJ').vertices])
     m.hulls = []; side = 14; a = np.arange(n) * 2 * pi / n; mid = lambda z: lean * (max(z, 0) / high) ** 1.2
