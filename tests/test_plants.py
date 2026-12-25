@@ -26,7 +26,7 @@ class Rows(unittest.TestCase):
 
     def test_a_plant_of_the_kits_own_fails(self):
         for k in ('TreeWide', 'PotPalm', 'ARGThoShrub', 'IvyHang', 'BloomClimb', 'BananaPalm', 'ReedsTall', 'Hist'): self.assertEqual(plants.grown(k), k != 'PotPalm', k)
-        for k in ('TreeRing', 'StreetWall', 'Palmette-Frieze', 'House_12', 'Trestle', 'Bushel', 'HistCarving'): self.assertFalse(plants.grown(k), k)
+        for k in ('TreeRing', 'StreetWall', 'Palmette-Frieze', 'House_12', 'Trestle', 'Bushel', 'HistCarving', 'ARGThoInFirepit_reed', 'Bench_reed_160'): self.assertFalse(plants.grown(k), k)
         self.assertIn('2 placed', plants.faults([], [('Shrub', [0, 0, 0], 1)]*2)[0])
 
     def test_kind_and_size(self):

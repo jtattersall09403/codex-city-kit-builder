@@ -50,6 +50,16 @@ def test_the_session_reads_its_own_pictures(tmp_path, capsys):
     run('meant', 'inn.jpg', 'the bar is a stand-in for the held one'); assert not run('check')
 
 
+def test_rooms_beside_the_draft_folder_are_asked_for_too(tmp_path):
+    d = tmp_path / 'draft'; d.mkdir(); (d / 'bases.json').write_text('{}'); (tmp_path / 'rooms').mkdir(); (tmp_path / 'rooms/Cellar.json').write_text('{}')
+    assert 'room in no picture: Cellar' in H.faults(d)
+    assert H.main(['add', str(d), '--picture', 'g/c.jpg', '--room', 'Cellar']) == 1          # it stands bare
+    (tmp_path / 'rooms/furnish').mkdir(); (tmp_path / 'rooms/furnish/Cellar.json').write_text(json.dumps(dict(things=[dict(id='cask', piece='store barrel', role='store')])))
+    (tmp_path / 'rooms/loose').mkdir(); (tmp_path / 'rooms/loose/Cellar.json').write_text(json.dumps(dict(loose=[dict(edid='GlazedCup01', on='cask')])))
+    assert H.main(['add', str(d), '--picture', 'g/c.jpg', '--room', 'Cellar']) == 0; H.main(['read', str(d), 'c.jpg', 'good'])
+    assert H.faults(d) == []
+
+
 def test_the_walk_is_told_and_fails_nothing(tmp_path, capsys, monkeypatch):
     from lite import walked
     H.walk(tmp_path); assert 'not made' in capsys.readouterr().out

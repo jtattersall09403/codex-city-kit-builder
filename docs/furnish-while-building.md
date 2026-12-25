@@ -58,6 +58,14 @@ The check writes `pose` and `form` into each row. They are its results: a pose y
 
 A bed's row in the table has `lie`: `z`, the height of the surface a person lies on; `size`, its width and length; `head`, the end the head goes; `at`, where each sleeper lies; and `bedding`, what the model already carries (lay none of yours on it). A seat has `sit`: `z`, `at`, and `faces`, the way a sitter looks. A bed or seat you make says the same in its row, a bed with `pillow` (the middle of the pillow) in place of `at`: a raised bed's surface is 0.50 to 0.57 over the floor, a mat's 0.10 to 0.15, a seat's 0.42 to 0.46. From that, `enter` and a simple solid of the piece, our intake makes it something a person can lie or sit on; the model carries no marker.
 
+**Give an owner's things their places first.** The two or three things that say whose a room is, or what it is for, get a reserve in the room's plan. Asked for after the baskets and jars are down, they find every good wall taken. In a room that is already settled, `cities/thorn/interior/hand.py` shows the narrow way: the thing is tried at each wall, and only the fillers that stand there give way.
+
+**Hung things are measured against each other.** Two cloths on one wall are a finger deep, so their plans hardly meet. `furnish/check.py` now measures how far one covers the other along the wall.
+
+**A window stands back in its wall.** A test for "hangs across a window" that looks 0.12 m from the pane misses a cloth on the face of a thick wall. Thorn looks 0.25 m (`Fit.glass` in its `furnishing.py`).
+
+**Logs on a fire rest on something.** One at the back of the bed, the others with one end on it and one on the bed. Set them by the height of the bed the kit draws, never by a round number.
+
 ## The words of `put`
 
 A row has exactly one of the eight words in bold.
@@ -84,6 +92,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Every bed and seat can be got onto from one side at least. Every table, station, container and shelf has 0.91 by 0.91 clear before it for whoever works there, and a chest's lid has its swing. People sit at a table instead of standing at it when a seat is `at` it.
 - Hung things leave windows clear, and no spot has more than six lights with yours counted.
 - Whoever gets onto a bed or a seat does so beside its own marker (`enter` in the table), so a second bed across its end can shut the first.
+- Every bed, seat, table and chest can be walked to in the solid room, on the floor it stands on: `kits/core/furnish/reach.py` walks it with all the furniture standing and names the one thing to move first. The plan check does not see a bed on a ledge nobody climbs. Run it as you place, not only at the end.
 - Every need of the room is served, and every sleeper has a bed.
 - The room is not bare, no wall is blank and nowhere people are is dark at night (below).
 
@@ -108,6 +117,8 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 | `clothes` | a wall |
 
 **Whose room it is shows in the words of `why`.** The code lays what `items` lists, then reads the `why` of the row and lays the things it speaks of, in sight along the top, with fewer of the general kind beside them. "Two knives, a boot and an apple by the lamp" puts those there; "what is left of the week" puts only the general kind. So a room's story is told in plain things: write three or four on each row, others on the next row, and let no two rooms tell the same. `kits/core/furnish/words.json` lists the words: `held` are laid, `none` have no loose piece, and the check says which rows speak of one. Where such a thing makes the room (a carter's collars, a weaver's yarn), make it as a fixed thing: hung, stacked or tied, with `made` and `fixed`.
+
+**Two faults that leave a room bare and pass every check.** A table whose stools are drawn up is used from its stools: count it as seated, or your own search refuses whatever comes after it because "nobody can stand at the table". Thorn's palace went from 195 things to 282 when this was put right. And a lamp that comes as furniture must give light in your pictures, or you will judge a lit room as dark.
 
 **What the code adds, so that you never write it.** Before each who has a seat at a table, a dish and a cup, and food in the middle they share. By each bed, a basket or a box of the sleeper's, a light and a small thing of theirs. Pieces of one word in more than one shape, so that two jars side by side differ, and no two of the same goods side by side on a top.
 

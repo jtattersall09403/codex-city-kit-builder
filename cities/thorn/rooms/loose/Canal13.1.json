@@ -1,0 +1,20 @@
+{"room": "Canal13.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "Gold001", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.631, 1.92, 0.8, 3.2708], "owner": "Rovo Drinith"},
+  {"id": "loose-2", "edid": "Gold001", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.676, 1.87, 0.8, 5.1848], "owner": "Rovo Drinith"},
+  {"id": "loose-3", "edid": "Gold001", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.625, 1.827, 0.8, 6.1341], "owner": "Rovo Drinith"},
+  {"id": "loose-4", "edid": "GlazedCandles01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.741, 1.732, 0.8, 5.5554], "owner": "Rovo Drinith"},
+  {"id": "loose-5", "edid": "GlazedGoblet01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.624, 1.579, 0.8, 3.1536], "owner": "Rovo Drinith"},
+  {"id": "loose-6", "edid": "BasicTankard01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.77, 1.294, 0.8, 5.5248], "owner": "Rovo Drinith"},
+  {"id": "loose-7", "edid": "BlacksmithHammer01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "laid": "x", "pose": [2.977, 1.289, 0.814, 0.2559], "owner": "Rovo Drinith"},
+  {"id": "loose-8", "edid": "BasicKnife01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [3.007, 1.53, 0.8, 3.2373], "owner": "Rovo Drinith"},
+  {"id": "loose-9", "edid": "Flagon", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.624, 1.176, 0.8, 1.8939], "owner": "Rovo Drinith"},
+  {"id": "loose-10", "edid": "BlacksmithHammer01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "laid": "x", "pose": [2.378, 1.863, 0.814, 3.4931], "owner": "Rovo Drinith"},
+  {"id": "loose-11", "edid": "BasicKnife01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [2.412, 1.486, 0.8, 0.2079], "owner": "Rovo Drinith"},
+  {"id": "loose-12", "edid": "HangingFrostMirriam", "record": "FLOR", "on": "wall", "goods": "wall-a", "pose": [-1.799, 2.303, 1.902, 0.0], "owner": "Rovo Drinith"},
+  {"id": "loose-13", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.29, 2.416, 1.097, 0.0], "owner": "Rovo Drinith"},
+  {"id": "loose-14", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.002, 2.416, 1.092, 0.0], "owner": "Rovo Drinith"},
+  {"id": "loose-15", "edid": "DollTurtle", "record": "MISC", "on": "bed-a", "pose": [-1.116, -1.038, 0.0, 3.6822], "owner": "whoever stays with the goods"},
+  {"id": "loose-16", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "pose": [3.152, 0.899, 0.0, 0.3333], "owner": "Rovo Drinith"},
+  {"id": "loose-17", "edid": "Basket03", "record": "MISC", "on": "floor", "pose": [1.286, 2.285, 0.0, 3.1414], "owner": "Rovo Drinith"}
+ ]}

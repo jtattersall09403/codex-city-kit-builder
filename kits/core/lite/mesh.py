@@ -11,6 +11,11 @@ import mapbox_earcut as earcut
 TILE = {}
 
 
+def cross(a, b):
+    """np.cross for rows of three, several times quicker on small arrays."""
+    x, y, z = a[..., 0], a[..., 1], a[..., 2]; u, v, w = b[..., 0], b[..., 1], b[..., 2]; n = np.empty(np.broadcast_shapes(a.shape, b.shape)); n[..., 0] = y*w-z*v; n[..., 1] = z*u-x*w; n[..., 2] = x*v-y*u; return n
+
+
 class Mesh:
     def __init__(self):
         self.parts = {}
@@ -22,7 +27,7 @@ class Mesh:
 
     def tris(self, mat, P, UV, col=1., N=None):
         P = np.asarray(P, float).reshape(-1, 3, 3); UV = np.asarray(UV, float).reshape(-1, 3, 2)
-        n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); a = np.linalg.norm(n, axis=1)
+        n = cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); a = np.linalg.norm(n, axis=1)
         keep = a > 1e-7
         if N is None: N = np.repeat((n/np.maximum(a, 1e-12)[:, None])[:, None], 3, 1)
         else: N = np.asarray(N, float).reshape(-1, 3, 3)
@@ -50,7 +55,7 @@ class Mesh:
         q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
         if flip: q = q[:, ::-1]
         t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3); t = t[:, ::-1] if back else t; X = P.reshape(-1, 3); T = X[t]
-        n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); N = None
+        n = cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); N = None
         if smooth:
             acc = np.zeros_like(X)
             for k in range(3): np.add.at(acc, t[:, k], n)

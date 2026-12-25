@@ -1,0 +1,186 @@
+{
+ "else": {
+  "room": [
+   null,
+   "no reader has marked it",
+   "this commit"
+  ],
+  "made piece": [
+   null,
+   "no reader has marked it",
+   "this commit"
+  ]
+ },
+ "items": {
+  "part:furnishing check, all 91": [
+   95,
+   "0 faults in the 87 rooms of this branch",
+   "a16e16b7"
+  ],
+  "part:furniture as game models": [
+   95,
+   "none; 84 pieces, both sides of every panel drawn, measured by backs.py",
+   "this commit"
+  ],
+  "part:plaster": [
+   null,
+   "quiet limewash; no reader marks a sheet by itself",
+   "this commit"
+  ],
+  "part:reed, mat, thatch, glass sheets": [
+   92,
+   "Glass is on the shared recipe; the woven sheets are photographs that repeat both ways, which the shared atlas does not",
+   "44fe9192"
+  ],
+  "part:repository tests": [
+   95,
+   "391 files, 1,547 tests, none failing",
+   "this commit"
+  ],
+  "part:fires and lamps": [
+   92,
+   "none",
+   "f03a15cc"
+  ],
+  "part:doors and ways": [
+   95,
+   "0 of 1,136 checks lost, walked in the rooms' own collision; four ways and three arrivals cured on 25 December",
+   "a16e16b7"
+  ],
+  "part:beds": [
+   92,
+   "none; a bed or a bunk place for each of the 98 people where their day says they sleep",
+   "this commit"
+  ],
+  "part:every bed, seat and work place reached on foot": [
+   95,
+   "1,598 checked, 0 out of reach",
+   "a16e16b7"
+  ],
+  "part:cost, by docs/cost.md": [
+   93,
+   "none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220",
+   "this commit"
+  ],
+  "part:goods rows that name what lies there": [
+   95,
+   "none; 905 rows told, no two the same",
+   "90025c62"
+  ],
+  "part:what every interior gives the player": [
+   95,
+   "none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md)",
+   "23c02b77"
+  ],
+  "part:every owner's look in the owner's rooms": [
+   90,
+   "25 rooms carry `whose`; the owners' things are listed in the pull request; small wrong things in the front rooms are goods rows",
+   "this commit"
+  ],
+  "part:hearths, all of them": [
+   92,
+   "logs now rest on each other and on the bed; before, two of three stood in the air",
+   "this commit"
+  ]
+ },
+ "left": [
+  "Bed pillows a little sharp at their edges",
+  "ThornPalace: one table and one chair many times over",
+  "DockTavern: the bar is not in the first view from the door",
+  "Ulvarys and the Saltrice Queen: dark between their lamps",
+  "Nine: its five side niches are the same; three pews in a large nave, as more would shut the way to its side shrines",
+  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (under the limit of 6,000 triangles)",
+  "ResinShop: at the barest tenth of an apothecary's floor (18 per cent), not the middle; little free floor is left beside its ways", "WestForge: a joint of one millimetre between the reveal and the jamb of its street door"
+ ],
+ "decided": [
+  "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",
+  "House Threeth: Galyn and Shaleen on the street floor, Cuts-Her-Own-Row and Paalu above, as the cast has them.",
+  "Canal18: a spare key in place of a hireling.",
+  "Canal25Return1 stays empty and for sale.",
+  "The five homes short of a bed got one each; bunks count as two places.",
+  "A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.",
+  "Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.",
+  "No fire burns aboard the Saltrice Queen; every cooking pot hangs over a fire of its own (checked in the records of all 91).",
+  "An owner's signature things get a place of their own in a room's plan, or are put in by `interior/hand.py`, where only what fills a wall gives way.",
+  "Vicecanons: the benches that face one seat stand in the council hall; the officers' own rooms have the clerk's desk and the lanterns.",
+  "The woven and reed walls keep their photographed sheets: a wall 6 m long needs a sheet that repeats both ways, and the shared fibre sheet is an atlas of rows. The window and lamp glass is on the shared recipe.",
+  "The palace is held to two limits: its bare shell to the limit of a shell, and the furnished whole to Skyrim's nine in ten (tests/test_thorn_interior.py).",
+  "interior/full.py measures how full a room is, one row an interior; the second counter (fullness.py, one row a storey) went, so that there is one.",
+  "A held piece with no fair stand-in is left out of the pictures: such a room is a little barer on its sheet than in the game.",
+  "Canal23 stands at the barest tenth of a home and not at the middle: its five rooms are of 19 to 28 m2, two flights go through them and every long wall has a window or a door in it.",
+  "The hole of a stairwell counts neither as bare floor nor as bare wall in interior/full.py: nothing can stand there.",
+  "The sheets for our own readers draw the goods of rooms/loose as stand-ins at their measured size: without them the first reader called 14 of 17 rooms basic for bare tops alone, which no player will see. A held piece that would be a block is still left out (progress/rooms/README.md).",
+  "Canal25Return1 stands at 18 per cent of floor covered: it is empty and for sale, by the lead's ruling, and is not filled to the middle of a home.",
+  "Rooms that stay under the middle figure are those where one piece more shuts a way to a bed, a stair or a door (interior/fuller.py --more finds no place), or puts a second of the same thing beside the first. None of this branch's stands under the barest tenth on both measures.",
+  "No second bed in Canal13, Canal19.1, Canal22.1, Canal08Return1 and Canal04Return1: none has two metres of free wall that leaves the ways open.",
+  "A person who comes in stands a metre inside the door, or on the nearest floor to it that is clear of the wall's stone foot (build.landing). Doors have not moved.",
+  "The reading rounds end with the one of 25 December, by the lead's ruling: a later cure only where the place's agent asks for it.",
+  "A timber stair that stands clear of the floor has boarded sides (WestForge, OldKeep, OldKeepReturn1.1). A picture's eye counts the forge, the counter and the wall a house has made its own."
+ ],
+ "rules": [
+  "Main furniture (floor covered, walls used) is ours; small stores, hangings and goods are added by the lead's code afterwards.",
+  "Reach the middle figure of the kind with another working part of the same life, never by repeating a thing and never by blocking a way; at the middle a room is done and is not filled further.",
+  "No loose thing is modelled. Every table and shelf keeps a goods row, and no line of what lies there is said twice.",
+  "Shells, doors and signs stay as they are. No new people, quests, signs, banners or companions.",
+  "Nothing Nordic. No plants modelled in pots, no modelled flames, no Hist.",
+  "A front room never gives its owner away: TwoLanterns, HideStore, Cardruhn (and no bone, body or coffin in Cardruhn).",
+  "MothCaptain keeps clear floor for two; Canal25Return1 stays empty and for sale.",
+  "A made piece has real joinery, is inspected up close and stays within its limits; held pieces first where one of the right hand exists.",
+  "Our own readers read, by the message tools/handover.py prints and nothing else. Broken and basic are both faults and are cured in form and material, worst first; basic is never left at 90. Enough is: no picture broken, every plainly wrong thing cured, and what remains is meant or taste; how many read good is no gate.",
+  "Only the new pictures are read again. Marks are the readers', not the builder's. Small faults alone go under 'left at 90'.",
+  "One clean picture of every room goes over, recorded with tools/handover.py; a picture shown to anyone else draws made pieces only (ONLY_MADE=1).",
+  "Send what is ready: intake is room by room. Nobody waits for a verdict.",
+  "The four rooms of Fort Thornmoth (Moth...) belong to the fort's session: not touched, not exported, not handed over from here.",
+  "Rooms under the barest tenth of their kind come first, the bookshop first of all; hand over in batches of about fifteen with the commit named on the pull request.",
+  "A room keeps inside Skyrim's nine in ten; nothing is left basic to save triangles (docs/cost.md).",
+  "Fetch before every push, never force, one line on the pull request at each push; the work log is current in the same commit as the work.",
+  "export/thorn-rooms is pushed after every batch and its commit named on the pull request; the intake takes the files by their hashes."
+ ],
+ "owed": [
+  [
+   "Every room at the middle of its kind: floor covered",
+   null,
+   "measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided'"
+  ],
+  [
+   "Every room at the middle of its kind: walls used",
+   null,
+   "measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided'"
+  ],
+  [
+   "One clean picture of every room, recorded with tools/handover.py",
+   95,
+   "a sheet for each of the 87 rooms of this work, every zone of a room once, recorded; the fort's four are its own session's"
+  ],
+  [
+   "Every picture read cold, its findings cured and recorded",
+   92,
+   "each sheet read cold; what was broken or basic cured and drawn anew; the last five read again after their cures: one good, four answered from USES.md and what the preview leaves out"
+  ],
+  [
+   "Reed, mat, thatch and glass sheets on the shared recipes",
+   95,
+   "glass moved to the shared recipe; the two woven sheets kept, with the reason under 'decided'"
+  ],
+  [
+   "Cost: the shell and the furnished room each held to its own limit",
+   95,
+   "no model over its count, no room over Skyrim's nine in ten; the palace's shell and its furnished whole each have a limit of their own"
+  ],
+  [
+   "Goods on every new table and shelf, no line twice",
+   95,
+   "905 rows told, none twice; 8,112 held things laid; what found no room on a top is left to the lead's code"
+  ],
+  [
+   "Export, records, counts and tests after the furniture",
+   95,
+   "1,215 models exported, records and counts from the same run; Thorn's own tests pass"
+  ],
+  [
+   "Hand-over written",
+   95,
+   "on pull request 5"
+  ]
+ ]
+}

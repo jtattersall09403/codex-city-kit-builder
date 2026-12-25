@@ -1,0 +1,11 @@
+{"room": "Canal04Return1.3", "kind": "home", "about": "The room Meekus-Ra rents under another name. He copies labels here at night.", "table": "7f5db1dcb1d9", "narrow": [],
+ "things": [
+  {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-3.0-1", "along": 0.3}, "why": "private papers; Meekus-Ra has the key", "owner": "Meekus-Ra", "contents": "papers", "lock": 1, "serves": ["homes"], "must": true, "pose": [-0.313, -1.488, 0.0, 2.3355], "form": "thorn:FurnitureReedPaintedChest"},
+  {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "two lists of the same crates", "serves": ["homes"], "must": true, "pose": [-1.209, -0.34, 0.0, 2.3355], "form": "thorn:FurnitureReedSmallTable"},
+  {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "desk-a", "side": "left", "slide": 0.8}, "why": "whoever works here sits to it", "user": "two lists of the same crates", "must": true, "pose": [-0.841, -0.967, 0.0, 0.7647], "form": "thorn:FurnitureReedStool"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Meekus-Ra", "amount": "some", "why": "two lists of the same crates. Here: two lists of the same crates, a manifest with one line too many and a mug gone cold", "serves": ["homes"]},
+  {"id": "own-a", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-3.0-5", "along": 0.5, "height": 1.75}, "why": "it was here when he came", "pose": [-0.147, 1.195, 1.323, 0.6928], "form": "thorn:FurnitureReedStar"},
+  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "pegs-1-wall", "along": 0.025}, "why": "seals, wax and what is signed", "pose": [1.646, 2.127, 0.0, 4.4518], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-ab", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-3.0-1", "along": 0.002}, "why": "hands are washed before the meal", "pose": [0.316, -2.205, 0.0, 2.3355], "form": "thorn:FurnitureThornWashstand"}
+ ],
+ "left_free": []}

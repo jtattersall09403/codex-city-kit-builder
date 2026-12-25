@@ -1,0 +1,16 @@
+{"room": "Canal04Return1", "kind": "home", "about": "The counter of Shalku's wash-house. Dirty bundles go in, clean ones come out, and what was in the pockets goes in the box.", "table": "7f5db1dcb1d9", "narrow": [],
+ "things": [
+  {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "lost things; Shalku has the key", "owner": "Shalku", "contents": "evidence", "lock": 3, "serves": ["homes"], "must": true, "pose": [-1.508, 0.627, 0.0, 1.5708], "form": "thorn:FurnitureDresStrappedChest"},
+  {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "laundry-station-1-wall", "along": "middle"}, "why": "the laundry's bench, in the best light", "user": "Shalku", "serves": ["homes"], "must": true, "pose": [-0.186, 2.222, 0.0, 5.4771], "form": "thorn:FurnitureReedSmallTable"},
+  {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Shalku", "amount": "some", "why": "soap and a beating stick. Here: a button tin and a lace end, a letter gone soft in the wash and a bucket with a rope handle", "serves": ["homes"]},
+  {"id": "stock-c", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.1}, "why": "dry cloth, folded", "serves": ["homes"], "pose": [1.426, 0.482, 0.0, 4.2487], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "goods-b", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Shalku", "amount": "some", "why": "bundles are left and fetched here", "serves": ["homes"]},
+  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "coats nobody has fetched", "pose": [0.291, -2.181, 1.069, 4.0836], "form": "thorn:FurnitureReedPegs"},
+  {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.08}, "why": "food for the week", "pose": [-1.046, 3.417, 0.0, 5.4771], "form": "ware:OpenCrate"},
+  {"piece": "reed star", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "w", "in": "zone:0.0", "along": 0.5, "height": 1.6}, "id": "sign-a", "pose": [-1.797, 0.353, 1.173, 1.5708], "form": "thorn:FurnitureReedStar"},
+  {"piece": "feather hanging", "role": "dressing", "why": "moves when somebody comes in", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.6}, "id": "sign-b", "pose": [-1.809, 1.975, 1.166, 1.5708], "form": "King of the Murkmire.esp:0C1E5C"},
+  {"id": "part-aa", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-0.0-1", "along": 1.0}, "why": "washing that dries by the fire", "pose": [-1.498, 3.315, 0.0, 1.5708], "form": "thorn:FurnitureThornDryingRack"},
+  {"id": "part-ab", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.807}, "why": "the day's receipts", "pose": [-1.613, 2.311, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-ac", "piece": "thorn washstand", "role": "store", "put": {"against": "own-wall-1", "along": 0.417}, "why": "hands first, then the goods", "pose": [1.036, 1.225, 0.0, 5.4771], "form": "thorn:FurnitureThornWashstand"}
+ ],
+ "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

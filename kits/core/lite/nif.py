@@ -119,12 +119,16 @@ def resolid(models):
 
 def write(models, folder, looks, jobs=4):
     """Writes every model; returns {file stem: counts}. Several writers run side by side."""
-    models = list(models); allowed(models, looks); exe = writer(); out = {}
+    models = list(models); allowed(models, looks)
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
-    def run(part):
-        R = [pack(q, folder, looks) for q in part]; p = subprocess.run([str(exe)], input=struct.pack('<I', len(R))+b''.join(r[0] for r in R), capture_output=True)
-        if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
-        return {Path(q['path']).stem: r[1] for q, r in zip(part, R)}
-    with ThreadPoolExecutor(jobs) as ex:
-        for r in ex.map(run, [models[i::jobs] for i in range(min(jobs, len(models)))]): out.update(r)
+    R = [pack(q, folder, looks) for q in models]; send([r[0] for r in R], jobs); out = {Path(q['path']).stem: r[1] for q, r in zip(models, R)}
     cost.note(models, out, looks); return out
+
+
+def send(blobs, jobs=4):
+    """Packed models to the writer. pack() may have run in other processes."""
+    blobs = list(blobs); exe = writer()
+    def run(part):
+        p = subprocess.run([str(exe)], input=struct.pack('<I', len(part))+b''.join(part), capture_output=True)
+        if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
+    with ThreadPoolExecutor(jobs) as ex: list(ex.map(run, [blobs[i::jobs] for i in range(min(jobs, len(blobs)))]))
