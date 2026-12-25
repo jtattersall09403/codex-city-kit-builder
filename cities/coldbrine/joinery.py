@@ -124,7 +124,7 @@ def rack():
             lumps(M, lambda g, x=x: (x+g.uniform(-.13, .13), y+g.uniform(-.13, .13), z+.245), 2, 40+j*7+i, r=(.018, .042))
         for x in (-W/2+.05, W/2-.05):
             wind(M, (x, y-.185, z+.072), (0, 0, 1), .12, .10, 3, .009, ROPE)
-        gz = z-.36 if j else .20
+        gz = .665 if j else .20      # each lies on its row of rails
         for s in (-1, 1):                                    # the gutter: two planks set as a V, white along the bottom
             board(M, (-W/2+.02, y+s*.060, gz+.055), (W/2-.02, y+s*.060, gz+.040), .15, .024, R, S=T, up=(0, -s*.75, .66), col=.9)
         swept(M, -W/2+.24, W/2-.24, y, gz+.004, 4-j, 50+j, b=(.018, .036), h=(.008, .020))

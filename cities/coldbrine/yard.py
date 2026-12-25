@@ -10,7 +10,7 @@ import stock
 
 import land
 import salt
-from stock import CRUST, FE, FIBRE, IRON, O, OLD, PANE, ROCK, ROPE, RUST, SALT, T, TAR, WALL, beam, board, craft, curve, mesh, noise1, noise2, rand, tube, unit, loop, wind
+from stock import CRUST, FE, FIBRE, IRON, O, OLD, PANE, ROCK, ROPE, RUST, SALT, T, TAR, WALL, beam, board, craft, curve, mesh, noise1, noise2, rand, tube, unit, wind
 from lite import cover, hoist
 from pans import stone
 from spots import DOORS
@@ -360,12 +360,16 @@ def headframe():
         mid = a+w*.5+np.array([R.uniform(-.07, .07), R.uniform(-.07, .07), 0])
         P = curve([a, mid, b+w*.055], 6)
         craft.bent(M, P, .30, .30, T, "beam0", arris=.022, taper=.72, col=.85, seed=i)
-        legs.append((a, b))
+        legs.append((a, b, np.array(P)))
         for k in range(3):
             q = R.uniform(0, 6.28)
             stone(M, (f[0]+.34*math.cos(q), f[1]+.34*math.sin(q), z-.05), (.26, .2, .2), R, .8)
         M.hull([p+[dx, dy, 0] for p in (a, b) for dx in (-.15, .15) for dy in (-.15, .15)])
-    at = lambda i, t: legs[i][0]+(legs[i][1]-legs[i][0])*t
+    def at(i, t):                                             # on the leg as it grew, which is not quite the straight line from foot to head
+        a, b, P = legs[i]
+        z = a[2]+(b[2]-a[2])*t
+        return np.array([np.interp(z, P[:, 2], P[:, 0]), np.interp(z, P[:, 2], P[:, 1]), z])
+
     for n, t in enumerate((.30, .60, .84)):                  # girts, each lashed over the legs
         for i in range(4):
             j = (i+1) % 4
@@ -376,12 +380,17 @@ def headframe():
             o = unit(np.r_[(a+b)[:2]/2-[sx, 0], 0])*.16
             craft.member(M, a-d*.34+o, b+d*.34+o, .16, .18, T, "beam1", col=.85, seed=n*4+i, arris=.014)
             for p, j in ((a, i), (b, j)):                    # rope drawn crosswise over the two, and round itself between them
-                up = unit(legs[j][1]-legs[j][0])
+                up = unit(at(j, t+.03)-at(j, t-.03))
                 u = unit(o)
+                h = .15*(1-.28*t)
+                s = unit(np.cross(up, (0, 0, 1)))
+                _, gs, gu = craft.frame(a, b)
+                two = [(p, up, s*h, np.cross(s, up)*h), (p+o, d, gs*.08, gu*.09)]
                 for k in (-1, 1):
                     side = unit(up*k+d)
                     for e in (-.027, .027):
-                        loop(M, p+o*.5+unit(np.cross(u, side))*e, u*.225, side*(.205-.03*t), .021, ROPE)
+                        n_ = unit(np.cross(u, side))
+                        _lash(M, p+o*.5+n_*e, n_, two, .021)
     for i, t0, t1 in ((0, .31, .59), (2, .31, .59), (1, .61, .83), (2, .61, .83), (3, .61, .83)):  # braces
         j = (i+1) % 4
         o = unit(np.r_[(at(i, .5)+at(j, .5))[:2]/2-[sx, 0], 0])*.10
@@ -504,6 +513,22 @@ def headframe():
             q = R.uniform(.06, .15)
             stone(M, (x+R.uniform(-.8, .8), y+R.uniform(-.6, .6), g(x, y)), (q, q*.8, q), R, 1., SALT)
     return M
+
+
+def _lash(M, p, n, timbers, r):
+    """One turn of rope drawn tight round two timbers, in the plane through p square to n. A timber: (a point of it, its way, across, up), the last two as half widths."""
+    from shapely.geometry import MultiPoint
+    n = unit(n)
+    a = unit(np.cross(n, (0, 0, 1)))
+    b = np.cross(n, a)
+    Q = []
+    for c, d, s, u in timbers:
+        for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            q = np.asarray(c)+s*i+u*j
+            q = q+d*((p-q) @ n)/(d @ n)-p
+            Q.append((q @ a, q @ b))
+    ring = np.array(MultiPoint(Q).convex_hull.buffer(r*.75, quad_segs=1).exterior.coords)
+    craft.rope(M, [p+a*x+b*y for x, y in ring], r, ROPE, sides=4, tail=False)
 
 
 def _lining(M, R, a, b, z0, z1):

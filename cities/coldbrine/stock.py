@@ -122,13 +122,6 @@ def wind(M, at, axis, w, h, n, r, S, row="rope", up=(0, 0, 1), col=1.):
     M.grid(S.mat, rows[::-1], uv[::-1], np.array(c)[::-1, None]*np.ones(9)*np.asarray(col), True)
 
 
-def loop(M, c, a, b, r, S, sides=4):
-    """One turn of rope round two timbers where they cross: a and b its half widths, as vectors."""
-    c, a, b = (np.asarray(v, float) for v in (c, a, b))
-    P = [c+a*math.copysign(abs(math.cos(t))**.6, math.cos(t))+b*math.copysign(abs(math.sin(t))**.6, math.sin(t)) for t in np.linspace(.2, math.tau+.2, 11)]
-    craft.rope(M, P, r, S, sides=sides, tail=False)
-
-
 def curve(points, n=8):
     """A smooth line through points."""
     P = np.asarray(points, float)

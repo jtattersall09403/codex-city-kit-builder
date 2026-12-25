@@ -197,7 +197,8 @@ def rims(M, g):
             ok &= np.abs((A-math.atan2(-8.7, -3.6)+math.pi) % math.tau-math.pi) > .44
         q = np.array([np.median(np.where(ok, r, 9.2)[np.arange(i-2, i+3) % n]) for i in range(n+1)])
         q = np.minimum(q+.05, np.where(ok, r+.12, q))
-        o = out*(1+.45*np.sin(A*9+z*3)+.3*np.sin(A*23+z))*.8
+        lie = np.where(ok & (r-q < .9), np.maximum(q, r+.03), q)      # it lies on the rock: where the wall draws back, so does the crust
+        o = np.minimum(out, .40)*(1+.45*np.sin(A*9+z*3)+.3*np.sin(A*23+z))*.8
         zz = z+.035*np.sin(A*4+z*5)
         drip = .11+.26*np.abs(np.sin(A*17+z*7))*np.abs(np.sin(A*5+z))
         prof = [(.60, .05, .8), (-.02, .075, 1.), (None, .03, 1.), (None, -.09, 1.), (-.45, None, .78), (.55, None, .5)]
@@ -215,11 +216,11 @@ def rims(M, g):
                 G = []
                 back = np.full(len(k), .60)                 # how far it may go into the rock: not through to a passage behind
                 for e in np.arange(.72, .05, -.08):
-                    hit = U.at(np.stack([(q[k]+e)*np.cos(A[k]), (q[k]+e)*np.sin(A[k]), zz[k]], -1)) < .04
+                    hit = U.at(np.stack([(lie[k]+e)*np.cos(A[k]), (lie[k]+e)*np.sin(A[k]), zz[k]], -1)) < .04
                     back = np.where(hit, max(.0, e-.12), back)
                 for a, (dr, dz, c) in enumerate(prof):
                     dr = np.minimum(dr, back) if a in (0, 5) else dr
-                    rr = q[k]+(dr if a in (0, 1, 5) else -o[k]*fade*(1. if a < 4 else .45))
+                    rr = lie[k]+(dr if a in (0, 1, 5) else -o[k]*fade*(1. if a < 4 else .45))
                     h = zz[k]+(dz if dz is not None else -drip[k]*(1 if a == 4 else 1.4)-.05)*fade     # each end thins to nothing against the rock
                     G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h], -1))
                 G = np.array(G)
@@ -230,18 +231,18 @@ def rims(M, g):
                 spots = []
                 for _ in range(int((j-i)*.55)):
                     t = g.integers(i, j+1)
-                    rr = q[t]-o[t]*fade[t-i]*g.uniform(.1, .7)
+                    rr = lie[t]-o[t]*fade[t-i]*g.uniform(.1, .7)
                     spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05*fade[t-i], g.uniform(.05, .17)*max(.4, fade[t-i])))
                 salt.cubes(M, spots, g, tint=(1., 1., .98))
                 grown = []
                 for t in g.integers(i, j+1, int((j-i)*1.6)):            # knobs along its lip, and what has run down from it and set
                     f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
-                    rr = q[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
+                    rr = lie[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
                     grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)*max(.45, fade[t-i])))
                 salt.heads(M, grown, seed=int(z*100)+i)
                 for t in g.integers(i, j+1, int((j-i)*.30)):
                     f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
-                    rr = q[t]-o[t]*fade[t-i]*.55
+                    rr = lie[t]-o[t]*fade[t-i]*.55
                     c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08*fade[t-i]])
                     L, w = g.uniform(.15, .55)*max(.3, fade[t-i]), g.uniform(.03, .07)*max(.4, fade[t-i])
                     tube(M, CRUST, [c+[0, 0, .10], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .006], 6, 1., lumps=.14, u=t*.1)
