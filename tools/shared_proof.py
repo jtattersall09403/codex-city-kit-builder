@@ -56,6 +56,10 @@ def stair(folk, *a, risers=True, floor=False, **k):
     if floor:
         A, B, zs, go, n, _, p, r, u = st.flights[-1]; w = craft.unit(A-p); W = np.hypot(*(A-p)); e, z = p+u*n*go, zs+n*st.flights[0][5]; c = [e+u*x+w*y for x, y in ((0, -.2), (1.3, -.2), (1.3, W+.2), (0, W+.2))]; cover.boards_over(m, Polygon(c), w, z-.004, folk.WOOD, .22, .05, .9, (0, .02))
         for x in (.12, 1.18): a, b = (e+u*x+w*y for y in (-.24, W+.24)); works.pole(m, (*a, z-.125), (*b, z-.125), .075, folk.WOOD, 'sawn'); [works.pole(m, (*(e+u*x+w*y), -.05), (*(e+u*x+w*y), z-.19), .075, folk.WOOD, 'sawn') for y in (-.05, W+.05)]
+        P = [e+u*x+w*y for x, y in ((.10, -.13), (1.23, -.13), (1.23, W+.13), (.10, W+.13))]          # the floor's own rail on its open sides, as a place would have it
+        for p in P[1:] if len(st.flights) == 1 else P: works.pole(m, (*p, z-.02), (*p, z+1.04), .075, folk.WOOD, 'sawn')
+        for a, b in list(zip(P, P[1:]))[len(st.flights) == 1:]: [works.pole(m, (*a, z+h), (*b, z+h), .055, folk.WOOD, 'sawn') for h in (.50, .96)]
+        for x, k in ((.12, .5), (1.18, -.5)): q = e+u*x+w*(W+.05); works.pole(m, (*q, z-.75), (*(q+u*k), z-.13), .06, folk.WOOD, 'sawn')
     return mesh.Mesh().add(m, (-(lo[0]+hi[0])/2, -(lo[1]+hi[1])/2, 0))
 
 
@@ -66,7 +70,7 @@ def cargo(folk, *near):
 SUBJECTS = dict(
     cloth=[lambda: wares.cloth([(-1.3, 1., 2.45), (1.3, 1., 2.45), (1.3, -1., 2.0), (-1.3, -1., 2.0)], T.DYES, 'wine', hem='swag', tie=T.FIBRE),
            lambda: wares.cloth([(-1.3, 1., 2.45), (1.3, 1., 2.45), (1.3, -1., 2.0), (-1.3, -1., 2.0)], T.DYES, 'ochre', hem='fringe', tie=T.FIBRE, seed=2),
-           lambda: wares.cloth([(-1.3, 1., 2.45), (1.3, 1., 2.45), (1.3, -1., 2.0), (-1.3, -1., 2.0)], S.DYES, 'clay', sag=.32, hem='roll', seed=4)],
+           lambda: wares.cloth([(-1.3, 1., 2.45), (1.3, 1., 2.45), (1.3, -1., 2.0), (-1.3, -1., 2.0)], S.DYES, 'clay', sag=.32, hem='roll', tie=S.FIBRE, seed=4)],
     mat=[lambda: wares.mat([(-.75, 0, 2.05), (.75, 0, 2.05), (.75, 0, .35), (-.75, 0, .35)], T.FIBRE, seed=1),
          lambda: wares.mat([(-.75, 0, 2.05), (.75, 0, 2.05), (.75, 0, .35), (-.75, 0, .35)], S.FIBRE, fringe=.24, seed=2),
          lambda: wares.mat([(-.85, .9, .03), (.85, .9, .03), (.85, -.9, .03), (-.85, -.9, .03)], T.FIBRE, fringe=0, seed=3)],
@@ -80,7 +84,7 @@ SUBJECTS = dict(
     crate=[lambda: wares.crate('peach', T.WOOD, T.GOODS), lambda: wares.crate('shell', S.WOOD, S.GOODS, .62, .62, .36, seed=2), lambda: wares.crate('roots', S.WOOD, S.GOODS, .92, .56, .50, seed=3)],
     barrel=[lambda: wares.barrel('rice', T.WOOD, T.GOODS, T.METAL), lambda: wares.barrel('salt', S.WOOD, S.GOODS, S.FIBRE, 'bark', seed=2), lambda: wares.barrel('shell', S.WOOD, S.GOODS, S.METAL, h=.60, r=.34, seed=3)],
     pile=[lambda: wares.pile(T.GOODS, T.FIBRE), lambda: wares.pile(S.GOODS, S.FIBRE, 2, 2, seed=4), lambda: wares.pile(T.GOODS, T.FIBRE, 2, 4, seed=9)],
-    boat=[lambda: works.boat(5.2, 1.4, .60, T.WOOD, 'smooth', T.FIBRE), lambda: works.boat(5.2, 1.4, .56, S.WOOD, 'lapped', S.FIBRE), lambda: works.boat(3.6, 1.15, .48, S.WOOD, 'smooth', seats=2, seed=5)],
+    boat=[lambda: works.boat(5.2, 1.4, .60, T.WOOD, 'smooth', T.FIBRE), lambda: works.boat(5.2, 1.4, .56, S.WOOD, 'lapped', S.FIBRE), lambda: works.boat(3.6, 1.15, .48, S.WOOD, 'smooth', seats=2, oars=False, seed=5)],
     jetty=[lambda: works.jetty([(0, 0), (7, 0)], 2.2, T.WOOD, T.FIBRE, start=True), lambda: works.jetty([(0, 0), (4.5, 0), (4.5, 4.5)], 1.8, S.WOOD, S.FIBRE, start=True, seed=2), lambda: works.jetty([(0, 0), (4, 0), (7, 1.8)], 1.4, S.WOOD, S.FIBRE, z=.8, start=True, seed=3)],
     ladder=[lambda: works.ladder(3., T.WOOD, T.FIBRE), lambda: works.ladder(2.6, S.WOOD, S.FIBRE, kind='bamboo', seed=2), lambda: works.ladder(2.2, S.WOOD, w=.40, lean=.2, seed=3)],
     stairs=[lambda **k: stair(T, 6., 3.4, 3., **k), lambda **k: stair(S, 3.6, 3.4, 3., **k), lambda **k: stair(S, 5.2, 3.2, 2.4, risers=False, **k)])
@@ -152,16 +156,20 @@ def look(out, names, size=(1600, 890), spp=20):
                 for y in range(-4, 5): g.quad('paving', (x*3, y*3, 0), (x*3+3, y*3, 0), (x*3+3, y*3+3, 0), (x*3, y*3+3, 0), [(0, 0), (1, 0), (1, 1), (0, 1)])
         back = dict(lantern=0., ladder=0., mat=1.6, screen=1.5, basket=.75, jar=.7, sack=.7, crate=.8, barrel=.8, pile=1.3, cloth=2.2, canopy=3., stairs=1.8).get(name)
         if back is not None: g.quad('lime', (-16, back, 0), (16, back, 0), (16, back, 4), (-16, back, 4), [(0, 0), (8, 0), (8, 1), (0, 1)]) if name != 'ladder' else g.quad('lime', (-16, back, 0), (16, back, 0), (16, back, 4), (-16, back, 4), [(0, 0), (8, 0), (8, 1), (0, 1)])
-        S_.piece('ground', g.merged()); S_.place('ground'); fires, seen = [], []
+        fires, seen = [], []
         for i, f in enumerate(SUBJECTS[name]):
             made = f(**({'floor': True} if name == 'stairs' else {})); folk = S if any(k.startswith(B) for k in (made[0] if isinstance(made, tuple) else made).parts) else T; x = (i-1)*gap; y, z, a = 0., 0., 0.
             if name == 'boat': a = -.9
             if name == 'stairs': a = math.pi*(i != 1)
+            if name == 'stairs':          # its closed side stands against a wall, as the plan means it to
+                p, q = made.bounds(); y = back-.02-(q[1] if i == 1 else -p[1])
+                if i == 1: e = x+q[0]+.02; [g.quad('lime', (u, v, 0), (r, s, 0), (r, s, 3.4), (u, v, 3.4), [(0, 0), (.7, 0), (.7, .85), (0, .85)]) for u, v, r, s in ((e, back, e, y+p[1]-.1), (e, y+p[1]-.1, e+.35, y+p[1]-.1), (e+.35, y+p[1]-.1, e+.35, back))]; g.quad('lime', (e, y+p[1]-.1, 3.4), (e+.35, y+p[1]-.1, 3.4), (e+.35, back, 3.4), (e, back, 3.4), [(0, 0), (.1, 0), (.1, .7), (0, .7)])
             if name == 'jetty': x, y, a = (-6.8, -1.8, 5.6)[i], 3., -1.05
             if name == 'lantern': z = (2.05, 0, 2.5)[i]; y = (0, -.9, -.5)[i]
             if name == 'pile': a = .15
             if isinstance(made, tuple): made, ff = made; fires += wares.burn(ff, f'{name}-{i}', (x, y, z), a)
             m = mesh.Mesh().add(made); m.add(host(name, i, folk), (0, 0, -z)); S_.piece(f'{name}{i}', m.merged()); S_.place(f'{name}{i}', (x, y, z), a); (p, q), (c, n) = made.bounds() if name == 'cloth' else m.bounds(), (math.cos(a), math.sin(a)); seen += [(x+c*u-n*v, y+n*u+c*v, max(z+w, 0)) for u in (p[0], q[0]) for v in (p[1], q[1]) for w in (p[2], q[2])]
+        S_.piece('ground', g.merged()); S_.place('ground')
         if fires: from lite import fire; bad = fire.faults(fires); assert not bad, bad; fire.draw(S_.b, fires, lit=True)
         S_.shoot(out/f'{name}.jpg', eye, *frame(eye, seen, size), spp)
 

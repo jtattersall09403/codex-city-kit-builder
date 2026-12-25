@@ -130,17 +130,19 @@ def boat(l, b, d, wood, skin='smooth', fibre=None, seats=3, oars=True, seed=0):
             I0, I1 = (np.array([at(s, t, q, -.022) if abs(s) < 1 else at(s, t, q)*.96+at(S[1 if s < 0 else -2], t, q, -.022)*.04 for s in S]) for t in (t0, t1)); m.grid(wood.mat, np.stack([I0, I1]), uv, _arr([c0*.55, c0*.74])[:, None]*np.ones(N), True, flip=q > 0, back=True)
             if not lap and k: _seam(m, wood, [at(s, t0, q, .002) for s in S], q, U)
         rail = [at(s, 1., q, -.008)+Z*.016 for s in S]; craft.bent(m, rail, .080, .050, wood, 'edge', up=(0, 1, 0), arris=.010, col=1.04, seed=seed)
-        for s in S[2:-2]: R = [at(s, t, q, -.040) for t in (.22, .55, .97)]; [craft.member(m, p, e, .042, .036, wood, 'beam1', arris=0, col=.86, ends=(False, False), seed=seed) for p, e in zip(R, R[1:])]
+        for s in S[2:-2]: R = [at(s, t, q, -.040) for t in (.22, .55, 1.)]; [craft.member(m, p, e, .042, .036, wood, 'beam1', arris=0, col=.86, ends=(False, False), seed=seed) for p, e in zip(R, R[1:])]
     for z, k, f in ((-.004, .55, False), (.024, .50, True)):          # the keel plank closes the two sides, inside and out
         G = np.array([[at(s, 0, q)*[1, 1.04, 1]+Z*z for s in S] for q in (-1, 1)]); m.grid(wood.mat, G, np.stack([np.column_stack((S*l/4, np.full(N, wood.v('board1', t)))) for t in (.3, .7)]), k, True, flip=not f)
     for q in (-1, 1): foot, head = at(q, 0, 1)*[1, 0, 1], at(q, 1., 1)*[1, 0, 1]; path = [foot*[.80, 0, 1]+Z*(low(.80)-low(1)-.045), foot-[q*.03, 0, .035], (foot+head)/2+[q*.015, 0, 0], head+[q*.035, 0, .10+.16*d*(q > 0)]]; craft.bent(m, craft.smooth_path(path, .4), .070, .095, wood, 'beam0', up=(0, 1, 0), arris=.010, seed=seed+q, col=.88)
     craft.member(m, (-l*.41, 0, low(.82)-.030), (0, 0, low(0)-.035), .062, .08, wood, 'beam1', arris=.006, col=.7, ends=(False, False)); craft.member(m, (0, 0, low(0)-.035), (l*.41, 0, low(.82)-.030), .062, .08, wood, 'beam1', arris=.006, col=.7, ends=(False, False))
-    z = max(.085, low(.5)+.05); sweep = 1/(1.35 if lap else 1.6); up = lambda s, h: ((h-low(s))/(top(s)-low(s)))**sweep; Q = [s for s in np.linspace(-.9, .9, 13) if low(s) < z-.03]; side = [(s*l/2, abs(at(s, up(s, z), 1, -.026)[1])) for s in Q]
+    z = max(.085, low(.5)+.05); sweep = 1/(1.35 if lap else 1.6); up = lambda s, h: ((h-low(s))/(top(s)-low(s)))**sweep; Q = [s for s in np.linspace(-.9, .9, 13) if low(s) < z-.03]; side = [(s*l/2, abs(at(s, up(s, z), 1, -.014)[1])) for s in Q]; bilge = _arr([*side, *((x, -y) for x, y in side[::-1])])[::-1]; m.poly(wood.mat, np.c_[bilge, np.full(len(bilge), z-.030)], np.c_[bilge[:, 0]/wood.metres, wood.v('board1', .5+bilge[:, 1]*.6/b)], .20)          # the dark under the boards, or the sea shows between them
     cover.boards_over(m, Polygon([*side, *((x, -y) for x, y in side[::-1])]), (1, 0), z, wood, .19, .025, .80, (0, .0), seed=seed+6, under=False)          # out to her sides and clear of the waterline, or the sea lies inside her
     seat = low(0)+(top(0)-low(0))*.72; t = up(0, seat)
     for i, s in enumerate(np.linspace(-.46, .56, seats)): y = abs(at(s, t, 1, -.03)[1]); e = seat+(top(s)-top(0))*.6; cover.boards_over(m, box(s*l/2-.12, -y, s*l/2+.12, y), (0, 1), e, wood, .24, .035, .98, (0, 0), seed=seed+20+i); [craft.member(m, (s*l/2, q*y*.55, z-.02), (s*l/2, q*y*.55, e-.03), .05, .05, wood, 'beam0', arris=0, col=.8, ends=(False, False)) for q in (-1, 1)]
     if oars:
-        for q in (-1, 1): a, e = _arr((-l*.33, q*b*.20, seat+.045)), _arr((l*.24, q*b*.15, seat+.075)); pole(m, a, e, .021, wood, col=1.05, sides=5, taper=1.); cover.boards_over(m, box(l*.20, q*b*.15-.055, l*.20+.50, q*b*.15+.055), (1, 0), seat+.088, wood, .2, .018, 1.05, (0, 0), seed=seed+30+q, new=0)
+        for q in (-1, 1): j, o = g.uniform(-.05, .05)*l, g.uniform(-.05, .05)*b; a, e = _arr((-l*.33+j, q*b*.20-o, seat+.045)), _arr((l*.24+j, q*b*.15+o, seat+.075)); pole(m, a, e, .021, wood, col=1.05, sides=5, taper=1.); cover.boards_over(m, box(l*.20+j, q*b*.15+o-.055, l*.20+j+.50, q*b*.15+o+.055), (1, 0), seat+.088, wood, .2, .018, 1.05, (0, 0), seed=seed+30+q, new=0)
+    for q in (-1, 1):          # a pair of thole pins for each oar
+        for x in (-.035, .055): p = at(.08+2*x/l, 1., q, -.008); craft.member(m, p-Z*.02, p+Z*.115, .022, .022, wood, 'beam0', arris=0, col=.95)
     if fibre is not None: s = .86; craft.rope(m, craft.smooth_path([at(1, 1., 1)*[1, 0, 1]+Z*.03, (l*.40, .03, top(.8)-.06), (l*.34, .05, z+.06), (l*.30, -.10, z+.035), (l*.25, .02, z+.035), (l*.30, .10, z+.035)], .2), .012, fibre, sides=4)
     m.solid((0, 0, (top(0)+low(0))/2-.05), (l*.72, b*.86, d*.7)); return m
 
@@ -201,8 +203,9 @@ def stairs(st, wood, risers=True, rail=.92, seed=0, thick=.045):
     on the open side. The plan's own frame: put it where the rooms are."""
     m, g = Mesh(), np.random.default_rng(seed); rise = st.flights[0][5]; bar = lambda a, b, w, h, row, up=(0, 0, 1), col=.9, ends=(True, True), arris=.006: craft.member(m, a, b, w, h, wood, row, arris=arris, up=up, col=col, seed=int(g.integers(999)), ends=ends); three = lambda p, z: _arr((*p, z)); newels = []
     def newel(p, z0, z1):
-        if any(np.hypot(*(p-q)) < .14 for q in newels): return
-        newels.append(p); bar(three(p, z0), three(p, z1), .095, .095, 'beam0', arris=.010, ends=(False, True)); craft.turned(m, three(p, z1), Z, [(0, .066), (.014, .072), (.030, .064), (.052, .020)], wood, 'beam1', 8)
+        for q in newels:          # two flights share the post at their turn: it is as tall as the higher rail needs
+            if np.hypot(*(p-q[0])) < .14: q[1:] = min(q[1], z0), max(q[2], z1); return q[0]
+        newels.append([p, z0, z1]); return p
     for x, (a, b, zs, go, n, _, p, r, u) in enumerate(st.flights):
         w = craft.unit(a-p); W = np.hypot(*(a-p)); lead = x+1 < len(st.flights); u3 = _arr((*u, 0)); w3 = _arr((*w, 0)); slope = craft.unit(_arr((*(u*go), rise)))
         for k in range(n):
@@ -212,10 +215,11 @@ def stairs(st, wood, risers=True, rail=.92, seed=0, thick=.045):
             A, B = three(p+w*off, zs+rise*.45), three(r+w*off, zs+(n+.45)*rise); bar(A-slope*.02, B-slope*(.02 if lead else .0), .042, .30, 'board1', up=np.cross(np.cross(slope, Z), slope), col=col, arris=.006, ends=(off > .1, off > .1))
         if risers: c0, c1 = zs+rise*.45-.13, zs+(n+.45)*rise-.13; Q = [three(p+w*.03, c0), three(r+w*.03, c1), three(r+w*(W-.03), c1), three(p+w*(W-.03), c0)]; Q = Q if np.cross(Q[1]-Q[0], Q[2]-Q[1])[2] < 0 else Q[::-1]; m.quad(wood.mat, *Q, [(0, float(wood.v('board3', .1))), (n*go/2, float(wood.v('board3', .1))), (n*go/2, float(wood.v('board3', .9))), (0, float(wood.v('board3', .9)))], .55)          # boarded under, or an open flight shows the back of its risers
         first = st.open if x == 0 else 0; inn = -w*.03; A, B = a+u*go*first+inn, b+inn; za, zb = zs+rise*(first+.5), zs+(n+.5)*rise
-        newel(A-u*.02, zs if x == 0 else zs-.3, za+rail+.08); newel(B+u*.02, zb-.42, zb+rail+.08)
+        A, B = newel(A-u*.02, zs if x == 0 else zs-.3, za+rail+.08), newel(B+u*.02, zb-.42, zb+rail+.08)
         bar(three(A, za+rail-.03), three(B, zb+rail-.03), .062, .070, 'beam1', arris=.014, ends=(False, False)); bar(three(A, za+.20), three(B, zb+.20), .040, .050, 'beam1', ends=(False, False))
         k = max(2, round(np.hypot(*(B-A))/.16))
         for t in np.linspace(0, 1, k+1)[1:-1]: q = A+(B-A)*t; z = za+(zb-za)*t; bar(three(q, z+.21), three(q, z+rail-.05), .030, .030, 'beam0', arris=0, ends=(False, False), col=.86)
+    for p, z0, z1 in newels: bar(three(p, z0), three(p, z1), .095, .095, 'beam0', arris=.010, ends=(False, True)); craft.turned(m, three(p, z1), Z, [(0, .066), (.014, .072), (.030, .064), (.052, .020)], wood, 'beam1', 8)
     turn = [t for t in st.treads if not any(abs(t[1]-(zs+(k+1)*rise)) < 1e-6 and Polygon(t[0]).within(Polygon([a, b, r, p]).buffer(.03)) for a, b, zs, go, n, _, p, r, u in st.flights for k in range(n))]
     for ring, z, _ in turn:          # the landing, on joists and a leg at each corner
         G = Polygon(ring); u = st.flights[0][8]; cover.boards_over(m, G.buffer(-.004), (-u[1], u[0]), z, wood, .21, thick, .95, (0, 0), seed=seed+5); R = np.array(sh.orient_polygons(G).exterior.coords)[:-1]; I = np.array(sh.orient_polygons(G.buffer(-.045, join_style='mitre')).exterior.coords)[:-1]

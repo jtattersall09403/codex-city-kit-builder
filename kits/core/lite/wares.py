@@ -43,12 +43,13 @@ def dyes(look, mat='cloth'):
 @dataclass
 class Shelf(craft.Stock):
     heaps: dict = field(default_factory=dict)       # {heap: (u0, v0, u1, v1)}, v from the sheet's top
+    skins: dict = field(default_factory=dict)       # what one piece of the heap wears, its size and how long it is
 
 
 def shelf(look, mat='goods'):
     """The stock of a sheet painted by sheets/goods.py."""
     from sheets import goods as g
-    return Shelf(mat, g.rows(), g.METRES, 'clay', heaps=g.heaps(look))
+    return Shelf(mat, g.rows(), g.METRES, 'clay', heaps=g.heaps(look), skins=g.skins(look))
 
 
 # ------------------------------------------------------------------------------------------- cloth and matting
@@ -65,10 +66,10 @@ def cloth(outline, stock, row, sag=.25, hem='swag', drop=.34, swag=.13, tie=None
     if stock.kind == 'fibre': return mat(outline, stock, sag=sag, fringe=drop*.4 if hem in ('swag', 'fringe') else 0., seed=seed)
     if hem not in ('swag', 'fringe', 'roll', 'raw'): raise ValueError(f'no hem {hem!r}')
     m, q, g = Mesh(), _arr(outline), np.random.default_rng(seed); wide, deep = np.linalg.norm(q[1]-q[0]+q[2]-q[3])/2, np.linalg.norm(q[3]-q[0]+q[2]-q[1])/2
-    k = max(2, round(wide/1.15)); n = max(1, round(deep/.62)); S, T = np.linspace(0, 1, 3*k+1), np.linspace(0, 1, 2*n+1 if n > 1 else 4); dip = swag*np.abs(np.sin(np.pi*S*k)) if hem in ('swag', 'fringe') and not held else 0*S
+    J = 5; k = max(2, round(wide/1.15)); n = max(1, round(deep/.62)); S, T = np.linspace(0, 1, J*k+1), np.linspace(0, 1, 2*n+1 if n > 1 else 4); dip = swag*np.abs(np.sin(np.pi*S*k)) if hem in ('swag', 'fringe') and not held else 0*S
     P = _net(q, S, T); s, t = S[None], T[:, None]; belly = sag*4*t*(1-t)*(.20+.80*4*s*(1-s)) if held else sag*4*s*(1-s)*(.4+.6*t)*(1-.6*t)+.64*sag*np.sin(np.pi*t)
     P[..., 2] -= belly+dip[None]*t; P[..., 2] += .012*np.sin(7*S*k+3*T[:, None]*n)*np.sin(np.pi*t)
-    if hem == 'raw' and torn: P[-1, 1:-1] += (q[0]+q[1]-q[2]-q[3])/2/deep*g.uniform(0, torn, 3*k-1)[:, None]
+    if hem == 'raw' and torn: P[-1, 1:-1] += (q[0]+q[1]-q[2]-q[3])/2/deep*g.uniform(0, torn, J*k-1)[:, None]
     u0 = g.random(); U = u0+S*wide/stock.metres; fold = np.abs((T*n+1) % 2-1) if n > 1 else T          # each width is turned over against the last, so the picture runs on
     V = stock.v(row, .03+.52*fold); UV = np.stack(np.broadcast_arrays(U[None], V[:, None]), -1); seam = np.where((np.arange(len(T)) % 2 == 0) & (T > 0) & (T < 1), .84, 1.) if n > 1 else np.ones(len(T))
     tone = ((1.04-.20*(dip[None]/max(swag, 1e-6))*t)*seam[:, None])[..., None]*np.ones(3)*col; _skins(m, stock, P, UV, tone, thick, .55, shut=-1 if hem in ('swag', 'fringe') and drop > 0 else None)
@@ -86,7 +87,7 @@ def cloth(outline, stock, row, sag=.25, hem='swag', drop=.34, swag=.13, tie=None
             for f in (.2, .5, .8):
                 p = R[-1, i]+(R[-1, i+1]-R[-1, i])*f; e = (R[-1, i+1]-R[-1, i])*.10; tip = p-Z*g.uniform(.05, .10)+out*g.uniform(-.02, .02); uv = [(U[i], float(stock.v(row, .60))), (U[i]+.01, float(stock.v(row, .66))), (U[i]+.02, float(stock.v(row, .60)))]; T3 = [p-e+Z*.02, tip, p+e+Z*.02]; w = 1 if np.cross(T3[1]-T3[0], T3[2]-T3[0]) @ out > 0 else -1; m.tris(stock.mat, T3[::w], uv[::w], .85*_arr(col)); m.tris(stock.mat, T3[::-w], uv[::-w], .55*_arr(col))
     if tie:          # a cord through the edge at each tie, over what it is tied to, the end left hanging
-        for i in range(0, 3*k+1, 3): p = edge[i]; e = out*.024; craft.rope(m, [p-e+Z*.03, p+e+Z*.012, p+e*1.2-Z*.05, p+e*1.4-Z*g.uniform(.13, .19)], .009, tie, sides=3, col=.8)
+        for i in range(0, J*k+1, J if held or hem in ('swag', 'fringe') else J*k): p = edge[i]; e = out*.024; craft.rope(m, [p-e+Z*.03, p+e+Z*.012, p+e*1.2-Z*.05, p+e*1.4-Z*g.uniform(.13, .19)], .009, tie, sides=3, col=.8)
     return m
 
 
@@ -105,12 +106,33 @@ def _turn(m, stock, row, at, prof, n=10, wrap=None, col=1., squash=1., v=None, l
     m.grid(stock.mat, P, np.stack(np.broadcast_arrays(u0+np.linspace(0, wrap, n+1)[None], stock.v(row, 1-t)[:, None]), -1), np.broadcast_to(_arr(col), (len(p),))[:, None]*np.ones(n+1), True)
 
 
-def heap(goods, kind, r, h, n=9, col=1., squash=1., seed=0):
-    """A mound of something, its picture laid over it from above; its rim is uneven, as a mound's is."""
+def heap(goods, kind, r, h, n=9, col=1., squash=1., square=False, most=44, seed=0):
+    """A mound of something: its picture laid over it from above, and on that the things themselves, one by one, so that they break its
+    outline. A powder or a fine grain is the mound alone. square: it fills a box r and r*squash half across, into the corners."""
     if kind not in goods.heaps: raise ValueError(f'no heap {kind!r} on this sheet: it has {", ".join(goods.heaps)}')
-    m, q = Mesh(), np.random.default_rng(seed); a, b, c, d = goods.heaps[kind]; b, d = 1-d, 1-b; rings = 4 if r > .2 else 3; A = np.arange(n)*math.tau/n+q.uniform(-.12, .12, n); R = np.array([1., .82, .56, .27] if rings == 4 else [1., .74, .38])[:, None]*q.uniform(.96, 1.04, (rings, n)); H = np.array([0, .45, .80, .97] if rings == 4 else [0, .55, .92])[:, None]+q.uniform(-.045, .045, (rings, n)); X, Y = np.cos(A)*R, np.sin(A)*R
-    P = np.stack([X*r, Y*r*squash, H*h], -1); k = min(.48, r/.62); U = np.stack([(a+c)/2+X*(c-a)*k, (b+d)/2+Y*(d-b)*k*squash], -1); P, U = np.concatenate([P, P[:, :1]], 1), np.concatenate([U, U[:, :1]], 1); m.grid(goods.mat, P, U, np.array([.62, .88, 1., 1.04])[:rings, None]*np.ones(n+1)*col)
-    top, mid = np.array([0, 0, h]), np.array([(a+c)/2, (b+d)/2]); m.tris(goods.mat, [[P[-1, i], P[-1, i+1], top] for i in range(n)], [[U[-1, i], U[-1, i+1], mid] for i in range(n)], 1.06*col); return m
+    m, q = Mesh(), np.random.default_rng(seed); a, b, c, d = goods.heaps[kind]; b, d = 1-d, 1-b; rings = 4 if r > .2 else 3; n = 16 if square else n; own = goods.skins.get(kind); out = (lambda t: (np.abs(np.cos(t))**8+np.abs(np.sin(t))**8)**-.125) if square else (lambda t: 1.+0*t)
+    A = np.arange(n)*math.tau/n+(0 if square else q.uniform(-.12, .12, n)); lv = np.array([1., .82, .56, .27] if rings == 4 else [1., .74, .38]); up = np.array([0, .45, .80, .97] if rings == 4 else [0, .55, .92]); rag = q.uniform(.96, 1.04, (rings, n)); rag[0] = 1; R = lv[:, None]*rag*out(A); H = up[:, None]+q.uniform(-.045, .045, (rings, n)); X, Y = np.cos(A)*R, np.sin(A)*R
+    P = np.stack([X*r, Y*r*squash, H*h], -1); s = min(r, .23/(1.09 if square else 1.)); ku, kv = s/.55, s/.60; U = np.stack([(a+c)/2+X*(c-a)*ku, (b+d)/2+Y*(d-b)*kv*squash], -1); P, U = np.concatenate([P, P[:, :1]], 1), np.concatenate([U, U[:, :1]], 1); col = col*(.60 if own else 1.); m.grid(goods.mat, P, U, np.array([.62, .88, 1., 1.04])[:rings, None]*np.ones(n+1)*col)
+    top, mid = np.array([0, 0, h]), np.array([(a+c)/2, (b+d)/2]); m.tris(goods.mat, [[P[-1, i], P[-1, i+1], top] for i in range(n)], [[U[-1, i], U[-1, i+1], mid] for i in range(n)], 1.06*col)
+    if own: _things(m, goods, own, r, squash, h, out, lambda k: np.interp(k, lv[::-1], up[::-1]), most, col/.60, q)
+    return m
+
+
+def _things(m, goods, own, r, squash, h, out, rise, most, col, q):
+    """The things on a heap: a fruit, an egg or a root of 16 triangles each, or a folded leaf of 8, lying as the slope lies."""
+    u0, u1, tiles, size, long = own; leaf = .3 < long < .4; size, most = (.78*size, 2*most) if leaf else (size, most); level = lambda p: np.hypot(p[0]/r, p[1]/r/squash)/out(np.arctan2(p[1]/squash, p[0])); z = lambda p: rise(level(p))*h; room = 1-min(.35, size*(.55 if leaf else .8)/(r*squash)); area = 3.14*r*r*squash; far = max(1.62*size*(.62 if leaf else math.sqrt(long)), .80*math.sqrt(area/most)*(.8 if leaf else 1)); at = []
+    for p in q.uniform(-1.1, 1.1, (3000, 2))*[r, r*squash]:
+        if level(p) < room and all((p[0]-x)**2+(p[1]-y)**2 > far*far for x, y in at): at.append(p)
+        if len(at) >= most: break
+    ring = lambda e, n, o=0.: np.stack([np.cos(np.arange(n)*math.tau/n+o)*math.cos(e), np.sin(np.arange(n)*math.tau/n+o)*math.cos(e), np.full(n, math.sin(e))], 1); V = np.r_[ring(-.15, 8), ring(.78, 4, math.pi/8), [[0, 0, 1.]]]          # eight sides where the outline is, four above
+    F = np.array([t for i in range(4) for a, b, c, d, e in [(2*i, 2*i+1, (2*i+2) % 8, 8+i, 8+(i+1) % 4)] for t in ((a, b, d), (b, c, e), (b, e, d), (d, e, 12))])
+    for i, p in enumerate(at):
+        e = .004; slope = _arr([(z(p-[e, 0])-z(p+[e, 0]))/(2*e), (z(p-[0, e])-z(p+[0, e]))/(2*e), 1.]); up = craft.unit(craft.unit(slope)+[*q.uniform(-.22, .22, 2), 0]); yaw = q.uniform(0, math.tau); x = craft.unit(np.cross(np.cross(up, [math.cos(yaw), math.sin(yaw), 0]), up)); y = np.cross(up, x); s = size*q.uniform(.98, 1.24); v0, v1 = tiles[int(q.integers(6))]; k = col*q.uniform(.84, 1.10); c = _arr((*p, z(p)))
+        tile = lambda W: np.stack([(u0+u1)/2+W[..., 0]*(u1-u0)*.47, 1-(v0+v1)/2+W[..., 1]*(v1-v0)*.47], -1)
+        if leaf:
+            t = q.uniform(.25, .95); L = _arr([(-1, 0, -.15), (.05, .62, .22), (.05, -.62, .22), (.0, 0, .0), (1, 0, -.35*q.random())]); G = c+up*.004+(L[:, :1]*(x*math.cos(t)+up*math.sin(t))+L[:, 1:2]*y+L[:, 2:]*(up*math.cos(t)-x*math.sin(t)))*s+up*s*math.sin(t)*.7; T = _arr([(0, 2, 3), (0, 3, 1), (3, 2, 4), (3, 4, 1)]).astype(int); w = tile(L[:, :2]); m.tris(goods.mat, G[T], w[T], k); m.tris(goods.mat, (G-(up*math.cos(t)-x*math.sin(t))*.0012)[T][:, ::-1], w[T][:, ::-1], .72*k)
+        else:
+            S = _arr([s, s*long, s*(long if long < .7 else .5+.5*long)]); bend = V[:, :1]**2*(-.35 if long < .7 else 0); W = V*S+[0, 0, 1]*bend*s; G = c+up*S[2]*.30+W[:, :1]*x+W[:, 1:2]*y+W[:, 2:]*up; N = V/S; N = N[:, :1]*x+N[:, 1:2]*y+N[:, 2:]*up; N /= np.linalg.norm(N, axis=1, keepdims=True); shade = np.repeat((k*np.r_[np.full(8, .62), np.full(4, 1.), 1.05])[:, None], 3, 1); m.tris(goods.mat, G[F], tile(V[:, :2])[F], shade[F], N[F])
 
 
 def basket(fill, fibre, goods, r=.27, h=.34, ears=True, full=1., seed=0):
@@ -119,8 +141,9 @@ def basket(fill, fibre, goods, r=.27, h=.34, ears=True, full=1., seed=0):
     if big: _turn(m, fibre, 'cane', (0, 0, 0), [(r*.72, 0), (r*.92, h*.45), (r, h*.94), (r*1.08, h*.97), (r*1.10, h+.022), (r*1.02, h+.045), (r*.93, h+.02), (r*.88, h*.72)], n, 1., [.55, .85, .8, .95, 1.1, 1.2, .8, .4], u0=seed*.3, v=[.02, .4, .84, .88, .93, .98, .92, .6])
     else: _turn(m, fibre, 'cane', (0, 0, 0), [(r*.74, 0), (r, h-.012), (r*1.05, h), (r*1.0, h+.02), (r*.9, h), (r*.86, h*.7)], n, .5, [.55, .95, 1.1, 1.15, .8, .4], u0=seed*.3, v=[.02, .8, .86, .93, .88, .6])
     m.add(heap(goods, fill, r*.93, (.07+.08*full)*r/.27, n, seed=seed), (0, 0, h*(.66+.20*min(full, 1))))
+    if big: craft.rope(m, [(r*1.055*math.cos(a), r*1.055*math.sin(a), h+.030) for a in np.linspace(0, math.tau, n+1)], .019, fibre, 'rope', sides=4, col=1.05, tail=False)          # the rim is plaited over
     if ears and big:
-        for s in (-1, 1): craft.rope(m, [(s*(r*1.04+.03*math.sin(a)), .10*math.cos(a), h-.015+.11*math.sin(a)) for a in np.linspace(0, math.pi, 7)], .013, fibre, 'rope', sides=4, col=.9)
+        for s in (-1, 1): craft.rope(m, [(s*(r*.98), .10, h*.72), *[(s*(r*1.06+.03*math.sin(a)), .10*math.cos(a), h+.005+.11*math.sin(a)) for a in np.linspace(0, math.pi, 7)], (s*(r*.98), -.10, h*.72)], .013, fibre, 'rope', sides=4, col=.9)
     m.solid((0, 0, h/2), (r*1.8, r*1.8, h)); return m
 
 
@@ -139,15 +162,15 @@ def jar(goods, ware='ware0', h=.78, r=.25, belly=.55, handles=None, lid=None, se
 
 def sack(fill, goods, h=.62, r=.24, col=1., seed=0):
     """An open sack with its mouth rolled down, showing what is in it. A tied one is held: see the top of the file."""
-    m, q = Mesh(), np.random.default_rng(seed); _turn(m, goods, 'sack', (0, 0, 0), [(r*.88, 0), (r*1.08, h*.09), (r*1.13, h*.30), (r*1.04, h*.55), (r*.96, h*.74), (r*1.08, h*.77), (r*1.14, h*.82), (r*1.06, h*.88), (r*.90, h*.85), (r*.80, h*.70)], 14, .5, _arr([.5, .78, .92, .97, .72, .95, 1.1, 1.1, .8, .45])*col, v=[0, .08, .28, .55, .74, .80, .87, .94, .99, .9], lump=.045, g=q, squash=.88, u0=.25+seed*.02)
+    m, q = Mesh(), np.random.default_rng(seed); _turn(m, goods, 'sack', (0, 0, 0), [(r*.88, 0), (r*1.08, h*.09), (r*1.13, h*.30), (r*1.04, h*.55), (r*.96, h*.74), (r*1.08, h*.77), (r*1.14, h*.82), (r*1.06, h*.88), (r*.90, h*.85), (r*.80, h*.70)], 14, .75, _arr([.5, .78, .92, .97, .72, .95, 1.1, 1.1, .8, .45])*col, v=[0, .08, .28, .55, .74, .80, .87, .94, .99, .9], lump=.065, g=q, squash=.88, u0=.125+seed*.02)
     m.add(heap(goods, fill, r*.92, .11, 12, squash=.88, seed=seed), (0, 0, h*.79)); m.solid((0, 0, h*.42), (r*1.9, r*1.6, h*.84)); return m
 
 
 def _laid(goods, tie, seed, L=.70, r=.19):
-    """A full sack lying down along x, flat where it bears, its neck tied and its two bottom corners standing out like ears."""
-    m, q = Mesh(), np.random.default_rng(seed); X = _arr([-.50, -.47, -.36, -.14, .10, .27, .36, .40, .46, .50])*L; R = _arr([.35, .80, .97, 1.05, 1.02, .80, .42, .24, .38, .44])*r; n = 12; A = np.linspace(0, math.tau, n+1)-math.pi/2; lump = 1+.05*q.uniform(-1, 1, (len(X), n)); lump = np.c_[lump, lump[:, :1]]
-    y, z = np.cos(A)*1.12, np.sin(A)*.86; z = np.where(z < -.62, -.62+(z+.62)*.15, z); axis = np.interp(X/L, [-.5, .2, .5], [.128, .128, .10]); P = np.stack([np.broadcast_to(X[:, None], lump.shape), y*R[:, None]*lump, np.maximum(axis[:, None]+z*R[:, None]*lump, 0)], -1); t = (X/L+.5); shade = np.clip(.62+P[..., 2]*1.9, .45, 1.08)*np.array([.8, .95, 1, 1, 1, .95, .75, .55, 1., 1.1])[:, None]
-    m.grid(goods.mat, P, np.stack(np.broadcast_arrays(np.linspace(0, .5, n+1)[None]+.02*seed, goods.v('sack', 1-(.03+.94*t))[:, None]), -1), shade, True)
+    """A full sack lying down along x, flat where it bears, its bottom sewn flat across with a corner at each side, its neck tied and gathered."""
+    m, q = Mesh(), np.random.default_rng(seed); X = _arr([-.545, -.50, -.40, -.16, .10, .27, .36, .40, .45, .50])*L; R = _arr([.96, .98, 1.0, 1.05, 1.02, .80, .42, .24, .36, .46])*r; n = 12; A = np.linspace(0, math.tau, n+1)-math.pi/2; lump = 1+.075*q.uniform(-1, 1, (len(X), n)); lump[:2] = 1; lump[-2:] *= 1+_arr([.14, .24])[:, None]*np.where(np.arange(n) % 2, 1, -1); lump = np.c_[lump, lump[:, :1]]
+    y, z = np.cos(A)*1.12, np.sin(A)*.86; z = np.where(z < -.62, -.62+(z+.62)*.15, z); flat = np.where(np.arange(len(X)) == 0, .05, np.where(np.arange(len(X)) == 1, .10, 1.)); axis = np.interp(X/L, [-.545, -.40, .2, .5], [.085, .128, .128, .10]); P = np.stack([np.broadcast_to(X[:, None], lump.shape), y*R[:, None]*lump, np.maximum(axis[:, None]+z*(R*flat)[:, None]*lump, 0)], -1); t = np.r_[0, np.cumsum(np.hypot(np.diff(X), np.diff(R*flat)))]; t = t/t[-1]; shade = np.clip(.62+P[..., 2]*1.9, .45, 1.08)*np.array([1.02, .66, 1, 1, 1, .95, .75, .55, 1., 1.1])[:, None]
+    m.grid(goods.mat, P, np.stack(np.broadcast_arrays(np.linspace(.1, .9, n+1)[None]+.02*seed, goods.v('sack', 1-(.03+.94*t))[:, None]), -1), shade, True)
     for e, s in ((0, -1), (len(X)-1, 1)): c = P[e].mean(0)+[s*(.004 if s < 0 else -.03), 0, 0]; ring = P[e]; m.tris(goods.mat, [[ring[i], ring[i+1], c][::s] for i in range(n)], [[(.3+.02*i, float(goods.v('sack', .9 if s < 0 else .1))), (.32+.02*i, float(goods.v('sack', .9 if s < 0 else .1))), (.31+.02*i, float(goods.v('sack', .8 if s < 0 else .15)))][::s] for i in range(n)], .75 if s < 0 else .35)
     craft.turns(m, (.395*L, 0, float(np.interp(.395, [.2, .5], [.128, .10]))), (1, 0, 0), .24*r*2.1, .24*r*1.7, 2, .008, tie, col=.85); return m
 
@@ -169,8 +192,9 @@ def crate(fill, wood, goods, w=.72, d=.52, h=.46, seed=0):
     for x in (-1, 1):
         for i in range(k): z = (i+.5)*hh; bar((x*(w/2-t/2-.004), -d/2+t, z), (x*(w/2-t/2-.004), d/2-t, z), t, hh-.022, r.uniform(.78, 1.05), ends=(False, False))
         for y in (-1, 1): bar((x*(w/2-.045), y*(d/2+.010), 0), (x*(w/2-.045), y*(d/2+.010), h+.012), .062, .022, .80, up=(0, 1, 0))
-    u = .5; m.quad(wood.mat, *[(x*(w/2-t), y*(d/2-t), h*.5) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(u, float(wood.v('board2', .1))), (u+w/2, float(wood.v('board2', .1))), (u+w/2, float(wood.v('board2', .9))), (u, float(wood.v('board2', .9)))], .18)          # the dark behind the gaps
-    m.add(heap(goods, fill, w*.485, .17, 12, squash=(d-2*t)/(w*.95), seed=seed), (0, 0, h*.74)); m.solid((0, 0, h/2), (w, d+.02, h)); return m
+    c = [(x*(w/2-t-.003), y*(d/2-t-.003)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; e = [float(wood.v('board2', q)) for q in (.1, .9)]
+    for a, b in zip(c, c[1:]+c[:1]): m.quad(wood.mat, (*a, .015), (*b, .015), (*b, h*.80), (*a, h*.80), [(0, e[0]), (w/2, e[0]), (w/2, e[1]), (0, e[1])], .16)          # the dark behind the gaps, or the ground shows through a full crate
+    m.add(heap(goods, fill, w/2-t-.002, .13, squash=(d/2-t-.002)/(w/2-t-.002), square=True, seed=seed), (0, 0, h*.80)); m.solid((0, 0, h/2), (w, d+.02, h)); return m
 
 
 def barrel(fill, wood, goods, hoop, row='strap', h=.86, r=.29, seed=0):
@@ -182,7 +206,8 @@ def barrel(fill, wood, goods, hoop, row='strap', h=.86, r=.29, seed=0):
         I = [(q*math.cos(a), q*math.sin(a), z) for q, z, a in ((rim[0], h, A[0]), (rim[0], h, A[1]), (rim[0]-.030, h-.002, A[1]), (rim[0]-.030, h-.002, A[0]))]; e = [float(wood.v('end', q)) for q in (.3, .42)]; m.quad(wood.mat, *I, [(u, e[0]), (u+.06, e[0]), (u+.06, e[1]), (u, e[1])], 1.05*k)
         B = [(q*math.cos(a), q*math.sin(a), z) for q, z, a in ((rim[0]-.030, h-.002, A[0]), (rim[0]-.030, h-.002, A[1]), (rim[0]-.045, h-.15, A[1]), (rim[0]-.045, h-.15, A[0]))]; m.quad(wood.mat, *B, [(u, uv[0, 0, 1]), (u, uv[0, 1, 1]), (u+.075, uv[0, 1, 1]), (u+.075, uv[0, 0, 1])], [.8*k, .8*k, .35, .35])
     for z in (.10, .27, .73, .90): q = np.interp(z*h, P[:, 1], P[:, 0]); s = (np.interp(z*h+.02, P[:, 1], P[:, 0])-np.interp(z*h-.02, P[:, 1], P[:, 0]))/.04; _turn(m, hoop, row, (0, 0, z*h), [(q-.02*s-.003, -.024), (q-.02*s+.007, -.020), (q+.02*s+.007, .020), (q+.02*s-.003, .024)], n, None, [.7, 1., 1., .8], v=[0, .1, .9, 1.], turn=0.)
-    m.add(heap(goods, fill, rim[0]-.035, .13, 12, seed=seed), (0, 0, h-.10)); m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
+    _turn(m, wood, 'board2', (0, 0, 0), [(P[0, 0]-.010, .004), (P[1, 0]-.010, P[1, 1]), (P[2, 0]-.010, P[2, 1]), (P[3, 0]-.010, P[3, 1]), (rim[0]-.010, h-.012)], n, None, .14, turn=0.)          # the dark behind the joints: a full barrel lets no light through
+    m.add(heap(goods, fill, rim[0]-.034, .13, 14, most=36, seed=seed), (0, 0, h-.10)); m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
 
 
 # ------------------------------------------------------------------------------------------- lamps

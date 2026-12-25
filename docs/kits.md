@@ -64,7 +64,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Outdoor and half-open dressing** | Yards, quays, markets, arcades and stalls dressed for the people who use them | in work | 0 |  |
 | **Posed bodies** | The still body of a dead person, posed from the held body and clothes of their own people, for a place whose story has one | in work | 1: outpost-m13-m65 |  |
 | ![The pieces rooms and streets still lack](images/kits/dressing.jpg)<br>**The pieces rooms and streets still lack** | Narrow furniture, fixed sets and trade shelves in four makes: Argonian, marsh Imperial, Dunmer, and poor and patched | taken in, `build/dressing` | 0 | 465,254 triangles in 332 models, 70 to 3,822 a piece, most of them 600 to 2,000; one sheet each, four sheets of 1024 in all |
-| ![The pieces every place needs](images/shared/ladder.jpg)<br>**The pieces every place needs** | Awning, canopy, screen, lantern, full baskets, jars, sacks, crates and barrels, boat, jetty, ladder and stair: one call each, in the caller's own sheets, colours and measures | in work, `build/shared-pieces` | 0 | measured: baskets, jars, sacks, crates and barrels 165 to 750 triangles; cloth and mats 240 to 450; lanterns 420 to 1,070; screens 810 to 1,660; ladders and stairs 290 to 1,340; piles 820 to 1,910; canopies 1,270 to 2,660; boats 1,690 to 1,890; jetties 2,370 to 3,140 for 7 to 9 m; one to three sheets each, all the caller's own |
+| ![The pieces every place needs](images/shared/lantern.jpg)<br>**The pieces every place needs** | Awning, canopy, screen, lantern, full baskets, jars, sacks, crates and barrels, boat, jetty, ladder and stair: one call each, in the caller's own sheets, colours and measures | in work, `build/shared-pieces` | 0 | measured: baskets, jars, sacks, crates and barrels 320 to 1,270 triangles, the goods on them one by one; cloth and mats 240 to 630; lanterns 420 to 1,070; screens 810 to 1,660; ladders and stairs 290 to 1,340; piles 820 to 1,910; canopies 1,540 to 2,660; boats 1,670 to 1,960; jetties 2,370 to 3,140 for 7 to 9 m; one to three sheets each, all the caller's own |
 
 ## Roads and bridges
 
@@ -97,7 +97,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Tsonac river and hill rock | none | none | none | none | nothing |
 | Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
-| The pieces every place needs | none | none | cloth, goods | none | fibre (1); timber (1); joinery (1) |
+| The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
