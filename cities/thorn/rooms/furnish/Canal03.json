@@ -28,7 +28,7 @@
   {"id": "jar-h", "piece": "wide jar", "role": "store", "put": {"at": "jar-g", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [7.149, 0.958, 6.6, 4.7124], "form": "ware:StoreJar"},
   {"id": "jar-i", "piece": "tall jar", "role": "store", "put": {"at": "jar-g", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [7.149, -0.192, 6.6, 4.7124], "form": "ware:OilJar"},
   {"id": "goods-e", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Olm-Kazu", "amount": "some", "why": "bread and flour", "serves": ["homes"]},
-  {"id": "goods-f", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Olm-Kazu", "amount": "some", "why": "sieves and a scoop. Here: a jar of nails, an axe head and a mug by the work", "serves": ["homes"]},
+  {"id": "goods-f", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Olm-Kazu", "amount": "some", "why": "bowls and a scoop. Here: a jar of nails, an axe head and a mug by the work", "serves": ["homes"]},
   {"id": "stock-a", "piece": "store barrel", "role": "container", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "meal from the old mill", "owner": "Olm-Kazu", "contents": "stock", "lock": 0, "serves": ["homes"], "pose": [4.975, 7.43, 0.05, 0.0], "form": "ware:OakBarrelStore"},
   {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"at": "bench-a", "side": "left", "gap": 0.06, "faces": "same"}, "why": "bran", "serves": ["homes"], "pose": [2.872, 7.43, 0.05, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "dry-a", "piece": "hanging basket", "role": "dressing", "put": {"over": "bench-a", "where": [0.15, 0.5]}, "why": "kept from the rats", "pose": [3.36, 7.43, 2.324, 0.0], "form": "ware:HungBasket"},
@@ -78,6 +78,5 @@
   {"id": "part-as", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.886}, "why": "hands first, then the goods", "pose": [7.22, -6.596, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-at", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.2-2", "along": 0.085}, "why": "not yet entered in the book", "pose": [6.808, -6.699, 6.6, 2.0989], "form": "thorn:FurnitureThornSackPile"},
   {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-shelf-2-wall", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [7.455, -0.879, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"}
- ],
+  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -20,7 +20,7 @@
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:0.1", "light-4"], "faces": "s"}, "why": "warm underfoot", "pose": [-1.318, -1.671, 3.37, 0.0], "form": "thorn:FurnitureReedRug"},
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.5}, "why": "their good clothes", "pose": [-0.357, -0.064, 3.37, 0.0], "form": "thorn:FurnitureThornCoffer"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.3}, "why": "filled from the canal each morning", "pose": [1.548, -1.962, 3.37, 4.5325], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "goods-f", "role": "goods", "put": {"on": "bench-b"}, "goods": "tools", "owner": "Tumbles-In", "amount": "some", "why": "a ring, a purse and one glove. Here: a mug from the tavern, a letter found under a table and twine", "serves": ["homes"]},
+  {"id": "goods-f", "role": "goods", "put": {"on": "bench-b"}, "goods": "tools", "owner": "Tumbles-In", "amount": "some", "why": "a ring, a coin and one glove. Here: a mug from the tavern, a letter found under a table and twine", "serves": ["homes"]},
   {"id": "stock-c", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.1}, "why": "gloves and hats", "serves": ["homes"], "pose": [-1.866, 5.887, 0.0, 5.495], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "stock-d", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.1}, "why": "shoes, none of them a pair", "serves": ["homes"], "pose": [-2.545, 1.45, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "goods-g", "role": "goods", "put": {"on": "bench-c"}, "goods": "tools", "owner": "Tumbles-In", "amount": "some", "why": "the tools of the house. Here: a coil of cord, an axe head and a saw", "serves": ["homes"]},
@@ -52,6 +52,5 @@
   {"id": "part-aq", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-2", "along": 0.002}, "why": "baskets are set down here on the way in", "user": "Tumbles-In", "pose": [-2.604, -6.081, 3.37, 1.5708], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ar", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.002}, "why": "hands are washed before the meal", "pose": [-2.376, 6.445, 0.0, 5.495], "form": "thorn:FurnitureThornWashstand"},
   {"id": "sign-by-n", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-1", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-0.353, -0.014, 4.547, 0.0], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "sign-by-w", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-2", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.623, -3.356, 4.547, 1.5708], "form": "thorn:FurnitureThornSmallHanging"}
- ],
+  {"id": "sign-by-w", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-2", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.623, -3.356, 4.547, 1.5708], "form": "thorn:FurnitureThornSmallHanging"}],
  "left_free": [{"id": "free-a", "at": "work-floor-1", "why": "kept clear to work on"}]}

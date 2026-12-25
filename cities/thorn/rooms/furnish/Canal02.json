@@ -36,8 +36,6 @@
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.1", "dresser-4"], "faces": "s"}, "why": "warm underfoot", "pose": [3.728, 1.05, 3.3, 0.0], "form": "thorn:FurnitureThornRug"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.05}, "why": "water for the night", "pose": [5.874, 3.903, 3.3, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [5.874, 3.335, 3.3, 4.7124], "form": "ware:StoreJar"},
-  {"id": "shelf-g", "piece": "dres lattice shelf", "role": "store", "put": {"against": "wall-0.1b-3", "along": 0.3}, "why": "books", "serves": ["homes"], "pose": [-2.768, 1.747, 3.3, 0.2915], "form": "thorn:FurnitureDresLatticeShelf"},
-  {"id": "goods-o", "role": "goods", "put": {"on": "shelf-g"}, "goods": "papers", "owner": "Tedryn Dravel", "amount": "some", "why": "books. Here: a certificate, a petition and a folded map", "serves": ["homes"]},
   {"id": "store-a", "piece": "thorn coffer", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "deeds of families that have gone", "pose": [2.168, 2.873, 3.3, 4.7124], "form": "thorn:FurnitureThornCoffer"},
   {"id": "store-b", "piece": "lidded basket", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "letters to be sorted", "pose": [2.083, 2.238, 3.3, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "store-c", "piece": "thorn coffer", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-b", "to": "right", "gap": 0.06}, "why": "deeds of families that have gone", "pose": [2.113, 1.604, 3.3, 4.7124], "form": "thorn:FurnitureThornCoffer"},
@@ -55,7 +53,7 @@
   {"id": "cases-a", "piece": "dres bookcase b", "role": "store", "put": {"against": "dresser-3-wall", "along": 0.5}, "why": "bought by the house and sold by the book", "pose": [3.68, 3.967, 0.0, 0.2915], "form": "thorn:FurnitureDresBookcaseB"},
   {"id": "cases-b", "piece": "dres bookcase c", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.85}, "why": "letters bound into books", "pose": [2.321, 3.559, 0.0, 0.2915], "form": "thorn:FurnitureDresBookcaseC"},
   {"id": "cases-c", "piece": "dres narrow bookcase b", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.3}, "why": "shelved by family name, not by title", "pose": [5.939, 3.704, 0.0, 4.7124], "form": "thorn:FurnitureDresNarrowBookcaseB"},
-  {"id": "cases-f", "piece": "dres bookcase d", "role": "store", "put": {"against": "wall-0.1b-1", "along": 0.7}, "why": "bought by the box and not read yet", "pose": [-2.846, -0.013, 3.3, 2.698], "form": "thorn:FurnitureDresBookcaseD"},
-  {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-4", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [6.023, 0.097, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"}
- ],
+  {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-4", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [6.023, 0.097, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"against": "wall-0.1-2", "along": 0.29}, "user": "Ervas Dravo", "must": true, "why": "Ervas Dravo sleeps here, away from the door"},
+  {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"against": "wall-0.1b-1", "along": 0.69}, "user": "Velsa Dravo", "must": true, "why": "Velsa Dravo sleeps here, away from the door"}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

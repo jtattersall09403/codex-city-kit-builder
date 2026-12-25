@@ -26,7 +26,7 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "board-a"}, "goods": "kitchen", "owner": "the Temple", "amount": "some", "why": "what is being cut up. Here: a robe to be let out, a refectory loaf and a crock of butter", "serves": ["roris-shrine"]},
   {"id": "kept-a", "piece": "wide jar", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.15, "faces": "same"}, "why": "gruel for the sick", "pose": [-0.401, 1.238, 0.0, 4.6985], "form": "ware:StoreJar"},
   {"id": "sign-a", "piece": "hall hanging", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.5}, "why": "the best one, used at feasts", "pose": [-0.123, 4.137, 0.522, 4.6985], "form": "thorn:FurnitureHallHanging"},
-  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "oil and pickled greens", "pose": [-8.804, 4.878, 0.0, 0.0787], "form": "ware:OilJar"},
+  {"id": "jar-a", "piece": "ash urn", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "ashes waiting for a place in the shrine"},
   {"id": "kept-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.08}, "why": "food for the week", "pose": [-1.403, -0.401, 0.0, 3.1277], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "kept-d", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.92}, "why": "food for the week", "pose": [-9.283, 4.702, 0.0, 1.524], "form": "ware:OpenCrate"},
   {"id": "shelf-b", "piece": "dres lattice shelf", "role": "store", "put": {"against": "dresser-2-wall", "along": "middle"}, "why": "what the house uses every day", "serves": ["roris-shrine"], "pose": [-5.106, -6.255, 0.0, 3.1277], "form": "thorn:FurnitureDresLatticeShelf"},
@@ -135,6 +135,5 @@
   {"id": "part-am", "piece": "dres bookcase d", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.711}, "why": "read, lent out and written in", "pose": [3.288, -6.381, 0.0, 3.1277], "form": "thorn:FurnitureDresBookcaseD"},
   {"id": "part-bl", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-0.0d-2", "along": 1.0}, "why": "washing that dries by the fire", "pose": [0.933, 0.025, 0.0, 3.1892], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "part-ar", "piece": "hall chest", "role": "container", "put": {"against": "wall-0.0b-2", "along": 0.65}, "why": "table linen", "owner": "the Temple", "contents": "household", "lock": 0, "pose": [6.229, -0.708, 0.0, 0.0476], "form": "thorn:FurnitureHallChest"},
-  {"id": "part-bk", "piece": "hall settle", "role": "seat", "put": {"against": "wall-0.0-2", "along": 0.307}, "why": "for whoever has eaten", "user": "the Temple", "pose": [-3.329, -0.279, 0.0, 3.1277], "form": "thorn:FurnitureHallSettle"}
- ],
+  {"id": "part-bk", "piece": "hall settle", "role": "seat", "put": {"against": "wall-0.0-2", "along": 0.307}, "why": "for whoever has eaten", "user": "the Temple", "pose": [-3.329, -0.279, 0.0, 3.1277], "form": "thorn:FurnitureHallSettle"}],
  "left_free": [{"id": "free-a", "at": "robing-floor-1", "why": "kept clear"}]}

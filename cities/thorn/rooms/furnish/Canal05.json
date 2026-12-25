@@ -17,7 +17,7 @@
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.05}, "why": "oil and pickled greens", "pose": [2.474, 5.831, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [2.474, 5.263, 0.0, 4.7124], "form": "ware:StoreJar"},
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-0.965, -1.736, 0.03, 2.3178], "form": "thorn:FurnitureReedRug"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Mehz-Ra", "amount": "some", "why": "brushes, a lamp and lockpicks. Here: a peg off a tent, a mug of cold tea and a jar of nails", "serves": ["homes"]},
+  {"id": "goods-d", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Mehz-Ra", "amount": "some", "why": "rags, a lamp and lockpicks. Here: a peg off a tent, a mug of cold tea and a jar of nails", "serves": ["homes"]},
   {"id": "stock-a", "piece": "crate", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "finds not yet cleaned", "serves": ["homes"], "pose": [-0.525, -3.792, 0.03, 2.3178], "form": "ware:OpenCrate"},
   {"id": "stock-b", "piece": "tall jar", "role": "store", "put": {"against": "wall-shelf-2-wall", "along": 0.1}, "why": "lamp oil", "serves": ["homes"], "pose": [2.474, -4.4, 0.03, 4.7124], "form": "ware:OilJar"},
   {"id": "stack-a", "piece": "lidded basket", "role": "store", "put": {"middle": "stack-1", "faces": "s"}, "why": "saltrice, sewn and tallied", "pose": [0.09, -2.964, 0.03, 0.0], "form": "King of the Murkmire.esp:08EADC"},
@@ -37,6 +37,6 @@
   {"id": "part-af", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.715}, "why": "water is brought up at night for the morning", "pose": [-2.084, -1.075, 0.03, 1.1706], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ag", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-5", "along": 1.0}, "why": "baskets are set down here on the way in", "user": "Mehz-Ra", "pose": [1.009, 6.452, 0.0, 1.1706], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ah", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.22}, "why": "the papers of the house and what was saved", "pose": [-0.84, 2.001, 0.0, 1.1706], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ai", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.742}, "why": "hands are washed before the meal", "pose": [0.703, 5.512, 0.0, 1.1706], "form": "thorn:FurnitureThornWashstand"}
- ],
+  {"id": "part-ai", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.742}, "why": "hands are washed before the meal", "pose": [0.703, 5.512, 0.0, 1.1706], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "chest-own", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-0.0-2", "along": 0.15}, "why": "finds she has not sold, an Apprentice lock", "owner": "the household", "contents": "household", "must": true}],
  "left_free": []}

@@ -1,6 +1,5 @@
 {"room": "OldKeepReturn1", "kind": "guard", "whose": "vicecanons", "about": "The watch's barracks. Two peoples share the bunks and only the cooking is argued about.", "table": "7f5db1dcb1d9", "narrow": ["store 2"],
  "things": [
-  {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-5.55, -1.298, 0.0, 4.8613], "form": "thorn:FurnitureWatchBunk"},
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "the watch, up to ten", "serves": ["watch-house"], "must": true, "pose": [-2.344, -0.832, 0.0, 4.8613], "form": "thorn:FurnitureWatchBunk"},
   {"id": "chest-a", "piece": "watch locker", "role": "container", "put": {"fills": "chest-1", "back": -0.05}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the watch", "contents": "household", "lock": 0, "must": true, "pose": [2.724, 1.276, 0.31, 3.2905], "form": "thorn:FurnitureWatchLocker"},
   {"id": "chest-b", "piece": "watch locker", "role": "container", "put": {"fills": "chest-2", "back": -0.05}, "why": "their own clothes and small things", "owner": "the watch, up to ten", "contents": "clothes", "lock": 0, "must": true, "pose": [-1.621, 3.664, 3.61, 4.8613], "form": "thorn:FurnitureWatchLocker"},
@@ -146,6 +145,5 @@
   {"id": "part-az", "piece": "watch settle", "role": "seat", "put": {"against": "arms-rack-1-wall", "along": 1.0}, "why": "where boots come off", "user": "the watch", "pose": [4.102, 1.549, 0.31, 3.2905], "form": "thorn:FurnitureWatchSettle"},
   {"id": "sign-by-w", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.1-4", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [-6.675, -2.153, 4.272, 1.5708], "form": "thorn:FurnitureReedStar"},
   {"id": "sign-z0", "piece": "reed wall shelf", "role": "dressing", "why": "kept up out of the wet", "put": {"hung": "w", "in": "zone:1.1", "along": 0.35, "height": 1.3}, "pose": [-6.592, -3.66, 4.43, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "part-ba", "piece": "watch press", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.002}, "why": "one cupboard between four", "pose": [-6.375, 0.34, 3.61, 1.5708], "form": "thorn:FurnitureWatchPress"}
- ],
+  {"id": "part-ba", "piece": "watch press", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.002}, "why": "one cupboard between four", "pose": [-6.375, 0.34, 3.61, 1.5708], "form": "thorn:FurnitureWatchPress"}],
  "left_free": [{"id": "free-a", "at": "drill-floor-1", "why": "kept clear"}]}

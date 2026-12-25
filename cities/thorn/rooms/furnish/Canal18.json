@@ -33,7 +33,6 @@
   {"id": "store-b", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "salt", "pose": [-0.154, -0.306, 0.0, 0.7854], "form": "ware:StoreJar"},
   {"id": "pegs-d", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-4-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-4.428, -6.055, 1.069, 2.7465], "form": "thorn:FurnitureReedPegs"},
   {"id": "sign-b", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-2.0-2", "along": 0.5, "height": 1.7}, "why": "the best one, used at feasts", "pose": [0.55, -5.378, 1.272, 4.3255], "form": "thorn:FurnitureReedStar"},
-  {"id": "pot-d", "piece": "cooking pot", "role": "station", "put": {"on": "light-9", "where": [0.5, 0.2]}, "why": "the evening meal", "user": "Mudreen and the neighbours", "serves": ["homes"], "pose": [-2.437, -10.694, 0.1, 4.3255], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "wood-d", "piece": "firewood", "role": "store", "put": {"at": "hearth-4", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.469, -12.393, 0.0, 4.3255], "form": "ware:SplitLogs"},
   {"id": "seat-f", "piece": "reed stool", "role": "seat", "put": {"at": "table-b", "side": "back"}, "why": "one each", "user": "Mudreen and the neighbours", "pose": [-4.784, -9.178, 0.0, 4.3255], "form": "thorn:FurnitureReedStool"},
   {"id": "seat-g", "piece": "reed stool", "role": "seat", "put": {"at": "table-b", "side": "left"}, "why": "one each", "user": "Mudreen and the neighbours", "pose": [-4.528, -10.315, 0.0, 5.8963], "form": "thorn:FurnitureReedStool"},
@@ -63,6 +62,5 @@
   {"id": "cask-e", "piece": "store barrel", "role": "container", "put": {"against": "wall-2.0-2", "along": 0.7}, "why": "water, carried in each morning", "owner": "Mudreen and the neighbours", "contents": "food", "lock": 0, "form": "ware:OakBarrelStore", "pose": [-0.034, -5.441, 0.0, 4.3255]},
   {"id": "part-am", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.317}, "why": "hands are washed before the meal", "form": "thorn:FurnitureThornWashstand", "pose": [-2.124, -6.846, 0.0, 2.6564]},
   {"id": "part-ab", "piece": "reed painted chest", "role": "container", "put": {"against": "kitchen-bench-3-wall", "along": 1.0}, "why": "table linen", "owner": "Mudreen and the neighbours", "contents": "household", "lock": 0, "pose": [-1.316, -7.165, 0.0, 2.7465], "form": "thorn:FurnitureReedPaintedChest"},
-  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-7", "along": 0.06}, "why": "the oldest one's place after a meal", "user": "Mudreen and the neighbours", "pose": [4.38, 9.539, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"}
- ],
+  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-7", "along": 0.06}, "why": "the oldest one's place after a meal", "user": "Mudreen and the neighbours", "pose": [4.38, 9.539, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"}],
  "left_free": []}

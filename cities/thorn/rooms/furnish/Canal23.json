@@ -39,7 +39,7 @@
   {"id": "kept-g", "piece": "wide basket", "role": "store", "put": {"at": "kept-f", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-0.32, -2.815, 6.6, 3.927], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "sign-b", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.2-6", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-2.612, 0.228, 7.914, 1.7819], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat-c", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:0.2", "bench-1"], "faces": "n"}, "why": "warm underfoot", "pose": [-1.125, -2.837, 6.6, 3.1416], "form": "thorn:FurnitureReedRug"},
-  {"id": "goods-g", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the divers' household", "amount": "some", "why": "twine, needles of bone. Here: a broken jar from the river bed, pegs, freshly cut and a spade's worn blade", "serves": ["homes"]},
+  {"id": "goods-g", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "the divers' household", "amount": "some", "why": "twine, a tooth to pierce with. Here: a broken jar from the river bed, pegs, freshly cut and a spade's worn blade", "serves": ["homes"]},
   {"id": "stock-a", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.1}, "why": "a net to be mended", "serves": ["homes"], "pose": [1.191, 5.737, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "stock-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.9}, "why": "floats", "serves": ["homes"], "pose": [4.379, 5.68, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "dry-b", "piece": "hanging basket", "role": "dressing", "put": {"over": "bench-a", "where": [0.15, 0.5]}, "why": "kept from the rats", "pose": [1.919, -0.038, 2.187, 0.0], "form": "ware:HungBasket"},
@@ -68,6 +68,5 @@
   {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-3", "along": 0.002}, "why": "the papers of the house and what was saved", "pose": [1.622, -1.251, 3.3, 3.927], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-al", "piece": "thorn washstand", "role": "store", "put": {"against": "net-mender-station-1-wall", "along": 0.171}, "why": "hands are washed before the meal", "pose": [3.457, 2.29, 0.0, 4.4209], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-am", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.164}, "why": "hands are washed before the meal", "pose": [-1.355, 1.416, 3.3, 5.6103], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-an", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-4", "along": 0.153}, "why": "seals, wax and what is signed", "pose": [3.91, 4.534, 3.3, 4.4209], "form": "thorn:FurnitureThornCoffer"}
- ],
+  {"id": "part-an", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-4", "along": 0.153}, "why": "seals, wax and what is signed", "pose": [3.91, 4.534, 3.3, 4.4209], "form": "thorn:FurnitureThornCoffer"}],
  "left_free": []}
