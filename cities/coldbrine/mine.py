@@ -262,6 +262,24 @@ def fur(M, x, y, z, r, g, h=.5):
     salt.heads(M, grown, seed=int(abs(x)*97+abs(y)*13))
 
 
+def cracked(M, a, k, b, w, h, S, row, arris, col, seed=0):
+    """A timber that has given way: two straight lengths that meet in a break at k, with the torn grain standing out on the side that was pulled."""
+    a, k, b = (np.asarray(v, float) for v in (a, k, b))
+    e, f = unit(k-a), unit(b-k)
+    side = tuple(np.eye(3)[0] if abs(unit(b-a)[2]) > .7 else np.eye(3)[2])
+    craft.member(M, a, k+e*w*.30, w, h, S, row, col=col, arris=arris, seed=seed, up=side)
+    craft.member(M, k-f*w*.22, b, w*.97, h*.97, S, row, col=col*.94, arris=arris, seed=seed+7, up=side)
+    out = k-(a+b)/2
+    out = unit(out) if np.linalg.norm(out) > .01 else np.array([0, 0, -1.])
+    dice = np.random.default_rng(seed+11)
+    across = unit(np.cross(e, out))
+    for i in range(6):
+        t, u = (i+.5)/6-.5, dice.choice((-1, 1))
+        q = k+across*t*w*.86+out*min(w, h)*.42
+        n = unit((e if u > 0 else -f)+out*dice.uniform(.12, .42))
+        craft.member(M, q-n*.10, q+n*dice.uniform(.10, .26), .034, .026, S, row, col=min(1., col*1.5), arris=0., seed=seed+20+i, taper=.15, up=tuple(across))
+
+
 def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
     """One set of timbers across a gallery: two posts, a cap, poles over it. p: the floor's middle; d: along the gallery. lean: how far each post's head has gone, across."""
     p, d = np.asarray(p, float), unit(np.r_[np.asarray(d, float)[:2], 0])
@@ -272,7 +290,7 @@ def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
         a[2] = floor_at(*a[:2], p[2]+1.2)-.05
         b = p+s*(k*(w-.05)+q)+[0, 0, h]+d*R.uniform(-.06, .06)
         if abs(q) > .12:
-            craft.bent(M, curve([a, (a+b)/2+s*q*.55, b], 5), .19, .19, S, "beam0", arris=.018, col=R.uniform(.6, .85), seed=R.randrange(99))
+            cracked(M, a, a+(b-a)*.56+s*q*.38, b, .19, .19, S, "beam0", .018, R.uniform(.6, .85), R.randrange(99))
         else:
             craft.member(M, a, b, .19, .19, S, f"beam{R.randrange(2)}", up=tuple(d), col=R.uniform(.6, .9), arris=.018, seed=R.randrange(99))
         if crust and R.random() < .8:
@@ -283,7 +301,7 @@ def frame(M, R, g, p, d, w=1.17, h=2.28, lean=(0., 0.), S=O, sag=0., crust=.35):
     e = unit(b-a)
     P = [a-e*.30+[0, 0, .10], (a+b)/2+[0, 0, .10-sag], b+e*.30+[0, 0, .10]]
     if sag > .05:
-        craft.bent(M, curve(P, 4), .22, .22, S, "beam1", arris=.02, col=R.uniform(.6, .85))
+        cracked(M, P[0], P[1], P[2], .22, .22, S, "beam1", .02, R.uniform(.6, .85))
     else:
         craft.member(M, P[0], P[2], .22, .22, S, "beam1", col=R.uniform(.65, .9), arris=.02, seed=R.randrange(99))
     return top
@@ -569,10 +587,10 @@ def bent_props(M, R, g):
         a, b = np.array([x, y0, floor_at(x, y0+.1, 1.6)-.05]), np.array([x+R.uniform(-.2, .2), y1, floor_at(x, y1, 2.4)-.1])
         ta, tb = np.array([x, y0+.05, 3.35]), np.array([b[0]+l*.4, y1-l, 3.25])
         for p, q in ((a, ta), (b, tb)):
-            craft.bent(M, curve([p, (p+q)/2+[l*.5, l*.4 if p is a else -l*.4, 0], q], 5), .26, .26, O, "beam0", arris=.022, col=.72)
+            cracked(M, p, p+(q-p)*(.52 if p is a else .60)+[l*.45, l*.35 if p is a else -l*.35, 0], q, .26, .26, O, "beam0", .022, .72, int(-x))
             fur(M, *p[:3], .18, g, .55)
             M.hull([v+[i*.13, j*.13, 0] for v in (p, q) for i in (-1, 1) for j in (-1, 1)])
-        craft.bent(M, curve([ta+[0, -.2, .14], (ta+tb)/2+[0, 0, .14-sag*.4], tb+[0, .2, .14]], 6), .28, .30, O, "beam1", arris=.024, col=.7)
+        cracked(M, ta+[0, -.2, .14], ta+(tb-ta)*(.5+.1*l)+[0, 0, .14-sag*.4], tb+[0, .2, .14], .28, .30, O, "beam1", .024, .7, int(-x)+3)
     a, b = np.array([-22.9, 5.4, .9]), np.array([-20.2, 4.3, .62])                      # one lies where it fell
     craft.member(M, a, b, .26, .26, O, "beam0", col=.75, arris=.02)
     craft.member(M, (-19.4, 5.6, 2.3), (-17.2, 5.0, .62), .22, .22, O, "beam1", col=.7, arris=.02)
@@ -582,14 +600,14 @@ def nest(M, g):
     """The crab's bed: salt crushed small and pushed up in a ring by what turns round in it."""
     x, y, z = LAIR
     A = np.linspace(0, math.tau, 25)
-    G = np.array([[(x+.2+r*(1+.06*math.sin(3*a))*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+h*(.55+.45*math.sin(a-1.1+math.pi)) + (.0 if h else -.05)) for a in A] for r, h in ((2.55, 0), (2.2, .24), (1.95, .30), (1.6, .10), (1.1, .035), (.02, .03))])
+    G = np.array([[(x+.2+r*(1+.06*math.sin(3*a))*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+h*(.82+.18*math.sin(a-1.1+math.pi)) + (.0 if h else -.10)) for a in A] for r, h in ((2.62, 0), (2.3, .22), (1.98, .36), (1.66, .17), (1.2, .09), (.02, .07))])
     G[:, -1] = G[:, 0]
     up = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2]
     M.grid(CRUST, G, G[..., :2]/3., np.array([.62, .82, .95, .8, .7, .7])[:, None].repeat(25, 1), True, flip=bool(up < 0))
     s = []
     for a in g.uniform(0, 6.28, 90):
         r = g.normal(1.92, .13)
-        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.18*(.55-.45*math.sin(a-1.1)), g.uniform(.05, .15)))
+        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.33*(.82-.18*math.sin(a-1.1))-.03, g.uniform(.05, .15)))
     salt.cubes(M, s, g, mat=CRUST, tint=(.88, .86, .83))
 
 

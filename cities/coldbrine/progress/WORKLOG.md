@@ -4,7 +4,7 @@ At 90 or over: 6 of 6
 
 (The six: Coldbrine's outside, its Hut, Mine, PanHouse and Shed, and Marshgate's outside.)
 
-Per cent stands against 90, which is the mark for handing over. It is my own count. At their last reading the reader called 14 of the 45 pictures good and 31 basic, none broken.
+Per cent stands against 90, which is the mark for handing over. It is my own count. At their last reading the readers called 14 of the 51 pictures of both places good and 37 basic, none broken.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
@@ -52,6 +52,8 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The edge of the mine's floor runs clean.** Single facets of rock lay on the floor like flaps, and teeth of floor stood in the rock. A facet now goes with its neighbours.
 - **No thin blades in the mine's rock** (`dulled`). Cutting it down to few facets left fins that hung from the wall like loose boards; such points go back among their neighbours.
 - **The view of the crab's lair stands further west,** so that it shows the ring, both ways in and the walled door.
+- **Pit props crack, they do not bend** (`cracked`). They were swept along a curve, and every reader called them rubber. Each is now two straight lengths that meet in a torn break.
+- **The ring in the crab's lair stands clear of the floor all round.** One side was so low that the floor came through it.
 - **Crumbled rock lies along the foot of the mine's walls,** where the floor meets them. Every reader had missed it.
 - **Loose stones lie a tenth of their size deeper.** They were set by the floor as it was cut, and the drawn floor lies a little under that.
 - **The stack of props has its bearers near its ends,** and the barrow boards stop short of it.
@@ -68,7 +70,7 @@ None: 0 pictures, 0.00 dollars, both places.
 
 Small marks that the readers named. None is a hole, a missing side, a floating piece or something that stops a player.
 
-- **The mine:** rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
+- **The mine:** rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth. The floor is smooth, with drawn cracks and no trodden track. The salt lamps show no flame in the preview. Salt at the props' feet is one shape. The lair's bed is plain, and the walled gallery is bare without the held pieces that stand in it.
 - **The pans:** the paving's outer edge is straight.
 - **The pan-house:** the salt under the beams repeats and has a straight upper edge; the salt on the rims is thick and faceted; the rivets are flat; the hearth's bed is smooth with little ash; the chimney's outline is smooth; the vault bends in flats; the floor shows no trodden track.
 - **The adit:** the black of the passage is a flat plane, and the sun can lie on it.
