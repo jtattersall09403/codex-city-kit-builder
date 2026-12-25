@@ -230,3 +230,12 @@ The owner saw a wall walk that ended at the side of a tower, and asked for a wal
 - **Counted** with the shared counter (`kits/core/lite/cost.py`), doors and lamps never joined: the heaviest view goes from 1,047 draws to 736, against the kit's limit of 750. It uses 272 materials where it used 555, counting each loose door's own.
 - **Lit lamps:** `cities/gideon/lamps.json` says for each of the 102 outdoor lamps whether it casts a light. 35 do, never nearer than 13.9 m to each other. The others keep their lantern and glowing glass. `tools/lamps.py` chooses them for any city: of each closest pair, the lamp with more light left round it goes dark.
 - **Compared close up**, before and after: a door, a casement, a street lamp and the quay's ironwork. They look the same.
+
+## The export of this branch, made and counted locally
+
+- **Whole city exported** (`tools/change.sh ... "*"`): 2,036 models, 86 textures. The last export lacked the leaf cards' texture because their finish is only known inside `leaf_transfer.bindings`. `tools/textures.py` now makes or copies every texture the models name, and fails when one is missing.
+- **Shapes read back from the models:** door leaf 1, casement 2 (the glass apart), wall lamp 2 (the glass apart), hatch 3, wicket leaves 1.
+- **Draws in the heaviest 25 squares,** kit alone, doors and lamps never joined, 40 m blocks: 1,273 before, 860 now (door leaves, casements, hatches and lamps 546 to 227).
+- **A fault found by a stranger's reading, and cured:** each small face of a knob had been slid onto the sheet by itself, which drew a pinwheel on it. Faces that hang together now move together. In our own previews the metal of the sheet looks a little chalky, because one preview material cannot be both wood and metal; the game's file carries each material's own highlight.
+- **The chimney hood of the rooms** is on `build/gideon-hood` (`670a6d0a`): brick courses, black over the fire, a lip, bands at the bends, and a foot and collar upstairs. A stranger's reading of its last form is owed before it is merged.
+- **`tools/change.sh` works on a true copy.** Given a built city through links, it copied the links and wrote this branch's code and plans over the built city. It now copies what a link points to; `tests/test_change_stage.py` proves it.
