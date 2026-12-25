@@ -11,7 +11,7 @@ for every place that needs something alive and wooden. All sizes are metres.
 | Chamber wall | `chamber.Chamber.wall`, `.vein`, `.ribs` | the inside of a tunnel or a room, along a winding line, with roots over it |
 | Floor | `chamber.Chamber.floor` | level mud from wall to wall |
 | Opening | `chamber.Chamber.opening` | an end wall with a way through it under two roots that lean together, 1.46 wide and 2.34 high |
-| Sheet | `sheets.py` | five: running root, closed skin with scales of bark, wet mud with root in it, hanging root hair, amber |
+| Sheet | `sheets.py` | four: running root, closed skin with scales of bark, wet mud with root in it, amber. Moss that hangs is the library's, `lite/cover.py` `moss` |
 | Test | `ends.py` | the open ends of roots that lie in no other part and not in the mud: a model with none has no root that hangs in the air |
 
 ## A body

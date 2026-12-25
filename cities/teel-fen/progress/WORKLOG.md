@@ -13,6 +13,41 @@ At 90 or over: **8 of 8**
 | 7. Outdoor spaces, furnished | 90 | see below | a925c9b |
 | 8. Handover | 90 | nothing: [handover.md](../draft/handover.md) | 789037a |
 
+## How dressed the walks and the spaces are
+
+Asked for on 25 December: every street and outdoor space at least as full, from a walker's eye, as the middle one of the game's own five walled cities. Measured by
+`kits/core/lite/dressed.py`, in parts of a hundred.
+
+| Where | Dressed: before, now, at least | Blank looks: before, now, at most |
+|---|---|---|
+| walk.line 1 of 4 | 0, **10.9**, 10.2 | 98, **8**, 28 |
+| walk.line 2 of 4 | 0, **10.8**, 10.2 | 100, **11**, 28 |
+| walk.line 3 of 4 | 0, **10.6**, 10.2 | 100, **12**, 28 |
+| walk.line 4 of 4 | 0, **10.7**, 10.2 | 100, **8**, 28 |
+| walk.minder | 0, **11.5**, 10.2 | 51, **13**, 28 |
+| way.south-east 1 of 2 | 0, **11.3**, 10.2 | 98, **11**, 28 |
+| way.south-east 2 of 2 | 0, **10.5**, 10.2 | 100, **14**, 28 |
+| way.slump | 0, **10.7**, 10.2 | 100, **23**, 28 |
+| arrive.road | 0, **11.8**, 10.2 | 60, **15**, 28 |
+| Egg | 0, **7.3**, 5.8 | 75, **22**, 33 |
+| Lip | 0, **8.6**, 5.8 | 56, **28**, 33 |
+| Kneel | 0, **8.6**, 5.8 | 50, **10**, 33 |
+| Creek | 0, **9.7**, 5.8 | 85, **20**, 33 |
+| BodyNorth | 0, **14.8**, 5.8 | 79, **9**, 33 |
+| BodySouth | 0, **7.7**, 5.8 | 69, **23**, 33 |
+| Tree | 0, **6.0**, 5.8 | 73, **14**, 33 |
+
+| Decision | Reason |
+|---|---|
+| The line's walk, the minder's walk, the ways in and the way from the road count as streets | they are what a person walks here; there is no other street |
+| The tree does not count towards the figure | it is the game's own model and is not in our scene |
+| Growth stands in some hundred and twenty groups, each mostly of one plant with others among it, with bare marsh between them, never evenly | a few full groups read as a wild place, and the measure is met by them |
+| Low growth between the walk and the figures, taller behind it | every figure is still seen whole from the walk |
+| Nothing grows in the line of sight from `vision`, `arrive.road`, `bow.sedge` and `stand.sealed-scar` | each of those spots is there for its view |
+| Moss hangs inside the crocodile: the library's own hanging moss, on the wall and never over the walk | no plant grows from the floor in there; the root hair drawn first read as dark cards |
+| Every thing that stands on the ground is set at the lowest real ground under its feet | a flat floor left a basket 39 centimetres over the creek's bank |
+| The takers' crates stand between the ribs | a free place found first from the real triangles |
+
 ## One look by a reader who had no brief
 
 They saw every picture in the gallery once. The kneeling woman read as tender and sad, the line as an eerie procession, the hollow beast as one to look up at,

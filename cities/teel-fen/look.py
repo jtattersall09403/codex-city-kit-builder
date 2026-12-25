@@ -18,6 +18,7 @@ def views(at):
              house=((50.5, 11.5, 3.9), (54.4, 21, 4.0), 24), lip=((45.6, 17.5, 3.8), (52, 21.0, 3.6), 24), slump=((-2.74, -1.94, 5.4), (-2.74, 8.86, 2.6), 24), crust=((-7.6, 14.6, 5.5), (-2.4, 10.2, 4.2), 24), bank=((-6.9, 5.2, 5.2), (-2.2, 10.0, 3.3), 22), through=((-124.6, -25.6, 3.7), (-124.4, -12, 3.2), 20), mouth=((-2.34, 3.86, 3.8), (-2.74, 8.86, 2.9), 24),
              beast=((-144.5, -30, 3.4), (-125.5, -16.5, 4.7), 23), belly=((-136, -20, 3.7), (-124, -15, 3.6), 22), neck=((-121.5, 2.5, 3.6), (-124.6, -10, 3.4), 26), inside=((-124.2, -7.6, 3.6), (-124.5, -24, 3.0), 18), hill=((-92, -7, 5.4), (-124, -17, 4.0), 32),
              far=((52, 9.5, 4.2), (-60, -6, 3.6), 20), rump=((-112, -36, 4.6), (-124, -18, 3.6), 24), wait=((29.5, 20.8, 4.4), (37.6, 14.6, 3.7), 40), air=((30, -46, 34), (22, 2, 2), 26), kinds=((-16, -10.5, 4.9), (-3, -2.5, 4.0), 30), post=((-52.6, -9.8, 5.5), (-48.2, -6.6, 4.7), 30), egg=((54.6, 17.0, 3.9), (52.9, 22.2, 3.5), 18), end=((-65, -12.2, 5.3), (-50, -7, 4.6), 32))
+    V.update(walk=((41.5, -5.6, 3.95), (24, -6.0, 3.3), 24), middle=((-8, -5.0, 5.3), (-24, -5.6, 4.4), 24), last_walk=((-36, -8.6, 5.65), (-56, -8.6, 4.7), 24), creek=((60.4, -2.2, 3.1), (66.5, 4.6, 1.1), 24), kneel=((37.6, 9.6, 4.3), (45.0, 5.0, 2.7), 24), south=((60, -4.4, 3.3), (76, -17, 1.6), 24), hair=((-123.2, -13.6, 3.7), (-125.2, -7.4, 3.5), 18))
     for i in range(1, 34):       # one figure close, from in front and to the side
         k = next((r for r in at if r[5] == f"figure {i+1} of the line, counted from the tree"), None)
         if k:
@@ -35,7 +36,7 @@ def main():
     D = pickle.loads((HERE/"draft"/"maps"/"scene.pkl").read_bytes())
     sys.path.insert(0, str(HERE))
     at = json.loads((HERE/"draft"/"maps"/"seated.json").read_text())
-    S = Stage(D["skins"], cutout=D["cut"], maps=D["maps"], sun=sun, sky=.9, both=("water", "ground", "sedge"))
+    S = Stage(D["skins"], cutout=D["cut"], maps=D["maps"], sun=sun, sky=.9, both=("water", "ground", "sedge", "leaf"))
     m = S.material("ground")
     n, l = m.node_tree.nodes, m.node_tree.links
     p = n["Principled BSDF"]

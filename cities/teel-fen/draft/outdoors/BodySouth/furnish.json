@@ -1,6 +1,86 @@
-{"room": "BodySouth", "kind": "ring", "about": "the south end of the hollow body, in among the legs", "narrow": [], "table": "4458346f72b7",
+{
+ "room": "BodySouth",
+ "kind": "ring",
+ "about": "the south end of the hollow body, in among the legs",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "seat"}, "user": "the sap-takers", "why": "brought here by one who does not like the mud", "pose": [-127.3, -21.8, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "mat-1", "side": "right", "gap": 0.35}, "user": "the sap-takers", "why": "meal and dried fish for a week", "pose": [-123.55, -20.688, 0.0, 1.5708], "form": "ware:TiedSack"}
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "fills": "wall"
+   },
+   "user": "the sap-takers",
+   "why": "wet clothes, strung along the ribs",
+   "pose": [
+    -123.75,
+    -21.1,
+    -0.02,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "wall-2"
+   },
+   "user": "the sap-takers",
+   "why": "empty ones, for the next jars",
+   "pose": [
+    -123.28,
+    -19.6,
+    -0.02,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "seat"
+   },
+   "user": "the sap-takers",
+   "why": "brought here by one who does not like the mud",
+   "pose": [
+    -127.3,
+    -21.8,
+    -0.02,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "mat-1",
+    "side": "left",
+    "gap": 0.35
+   },
+   "user": "the sap-takers",
+   "why": "meal and dried fish for a week",
+   "pose": [
+    -123.55,
+    -22.912,
+    -0.02,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  }
  ],
- "left_free": [{"id": "open", "at": "zone:A", "why": "room to stand and be seen"}]}
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "room to stand and be seen"
+  }
+ ]
+}

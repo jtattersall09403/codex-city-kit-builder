@@ -43,7 +43,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 
 | Kit | Look | State | Places | Cost, measured |
 | --- | --- | --- | --- | --- |
-| **Teel-Fen** | An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 244,955 triangles, 67 draws outside; 218,587 in the room of hands; the five sheets of its family and none of its own |
+| **Teel-Fen** | An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head | in work, `build/teel-fen` | 2: outpost-m13-m65, outpost-m6-m66 | 245,539 triangles, 68 draws outside; 218,587 in the room of hands; the five sheets of its family and none of its own |
 | ![Gideon](images/kits/gideon.jpg)<br>**Gideon** | A walled Imperial river city of brick, ochre plaster and pale ashlar, with a harbour, an arena and a reed water district | taken in | 1: gideon | in the game, after our cut, at e1af918: 1.65 million triangles in the heaviest 25 cells, limit 1.6 million; 62 street blocks |
 | **Giovesse** | An Imperial castle over its own hamlet and undercroft, half fallen on one side | taken in | 1: giovesse | counted with Gideon |
 | **Gideon South Watch** | A leaning signal tower on its own landing, with a cellar under it | taken in | 1: gideon | counted with Gideon |

@@ -53,9 +53,12 @@ def house():
               it("table", "saxhleel small table", "table", "low, so that one can eat sitting on a bed", PAA, fills="by-door-e"),
               it("clothes", "deep basket", "store", "a cloak for the fog, shared", HUL, fills="nook-w"),
               it("roots", "lidded basket", "store", "roots for the pot, out of the damp", PAA, fills="nook-e"),
+              it("leaf", "drying elves ear", "dressing", "leaf from the minder's bench, dried where the damp cannot get at it", HEEM, over="nook-w", where=[.5, .5], foot=1.95),
+              it("hung", "hanging basket", "dressing", "bread and roots, where nothing that crawls can reach", PAA, over="nook-e", where=[.5, .5], foot=1.95),
+              it("hung-2", "drying frost mirriam", "dressing", "sweet leaf against the damp", HEEM, over="by-door-w", where=[.5, .5], foot=1.95),
               goods("table-top", "table", "kitchen", "a wooden bowl, a cup and a candle", PAA)]
     lamp = at("House", 0, .02, 3.88-.02)
-    return S.record(HEEM, "the inside of the egg: three beds round the wall and a fire of nobody's own outside", things, (0, -4.2), (0, -5.4), "home", (0, 0), free="the middle, where all three stand up in the morning",
+    return dict(round=[S.p(2.1*math.cos(t), 2.1*math.sin(t)) for t in np.linspace(0, math.tau, 16, endpoint=False)]) | S.record(HEEM, "the inside of the egg: three beds round the wall and a fire of nobody's own outside", things, (0, -4.2), (0, -5.4), "home", (0, 0), free="the middle, where all three stand up in the morning",
                     people=[], fires=[dict(id="lamp", kind="lantern", at=[round(float(lamp[0]), 3), round(float(lamp[1]), 3), 3.25], width=.12, light=True, fixture="built in")], where="the tree")
 
 
@@ -93,18 +96,31 @@ def kneel():
               it("fungus", "murk jar", "store", "swamp fungus in brine", HEEM, at="bench", side="left", gap=.1),
               it("paste", "murk jar", "store", "a remedy that has to stand for a month", HEEM, at="bench", side="right", gap=.1),
               it("moss", "deep basket", "store", "moss picked off the oldest ones", HEEM, at="paste", side="right", gap=.1),
+              it("herbs", "narrow herb drying frame", "store", "roots and leaf hung to dry for the remedies", HEEM, at="fungus", side="left", gap=.15),
+              goods("herb-row", "herbs", "for sale", "herbs in bunches and mushrooms laid to dry", HEEM, "some"),
               it("stool", "stool", "seat", "for whoever has come to buy, or to be taught", HEEM, at="mat", side="right", gap=.5, faces="it")]
     return S.record(HEEM, "the minder's kneel on the west side of the tree, and the low bench beside it", things, (-1.9, -1.2), (-3.2, -1.6), "works", (0, 0), free="before the mat, towards the tree", people=[dict(who=HEEM, at="mat", side="right", does="kneels, trades and teaches")], where="the tree")
 
 
 def creek():
+    """The bank by the forked rest. It falls to the water, so each thing stands where the ground is nearly level."""
     x, y, a = REST
-    S = Space(x, y, a, ground(x, y)+.02, (2.2, 2.2), 3.)
-    S.sol += near(x, y, 4., S.z)
-    S.floor(8., 8.)
+    S = Space(x, y, a, ground(x, y)+.02, (4.9, 3.9), 3.)
+    S.sol += near(x, y, 6., S.z)
+    S.floor(15., 15.)
+    q = lambda X, Y: turn((X-x, Y-y), -a)
     S.spot("rest", "top", 0, 0, 0., (1.9, .3, 1.1), built=True)
-    things = [it("catch", "net basket", "store", "for eels, still wet", PAA, at="rest", side="left", gap=.35), it("line", "rope coil", "store", "to come back along when the fog is down", PAA, at="catch", side="front", gap=.15)]
-    return S.record(PAA, "the head of the creek, where the cook leaves the spears", things, (0, -1.9), (0, -3.4), "ring", (0, 0), free="the bank", people=[dict(who=PAA, at="catch", side="front", does="spears fish")], where="the tree")
+    S.spot("dry", "store", *q(63.3, 2.0), .5, (2.6, 2.7, 2.6))
+    S.spot("post", "store", *q(65.3, 6.9), .9, (.55, .35, 1.2))
+    S.spot("catch", "store", *q(65.6, 5.7), .2, (.6, .6, .5))
+    things = [it("frame", "fish frame", "store", "eels split and hung in the wind", PAA, fills="dry"),
+              it("net", "rope and net on a post", "store", "the short net, out of the mud", PAA, fills="post"),
+              it("catch", "net basket", "store", "for eels, still wet", PAA, fills="catch"),
+              it("basket", "fish basket", "store", "what is split and ready for the pot", PAA, at="frame", side="left", gap=.15),
+              it("line", "rope coil", "store", "to come back along when the fog is down", PAA, at="net", side="right", gap=.12),
+              it("bench", "short street bench", "seat", "where the net is mended", PAA, at="net", side="front", gap=1.15, faces="it"),
+              it("bait", "deep basket", "store", "worms and offal for the lines, with a wet cloth over", PAA, at="bench", side="left", gap=.12)]
+    return S.record(PAA, "the head of the creek, where the cook leaves the spears and dries the catch", things, (0, -1.9), (0, -4.6), "ring", (0, 0), free="the bank", people=[dict(who=PAA, at="catch", side="front", does="spears fish")], where="the tree")
 
 
 def body_north():
@@ -112,13 +128,17 @@ def body_north():
     x, y, _ = at("Beast", 0, 6.9)
     S = Space(x, y, 0., BEAST_Z+.02, (2.0, 2.9), 3.)
     S.sol += near(x, y, 4.5, S.z, (), 3., .15, .10)
-    S.floor(5., 9.)
+    S.floor(9., 9.)
     S.spot("crate", "store", .40, .75, H, (.7, .5, .4))
     S.spot("jars", "store", .50, -.30, H, (.35, .35, .4))
+    S.spot("wall-s", "store", .66, -2.05, H, (.95, .42, .8))
+    S.spot("wall-n", "store", .22, 1.75, H, (.5, .45, .7))
     things = [it("crate", "crate", "store", "turned over for a table", TAKERS, fills="crate"),
               it("jar-1", "murk jar", "store", "one of five, stopped with clay", TAKERS, fills="jars"),
               it("jar-2", "murk jar", "store", "one of five", TAKERS, at="jar-1", side="right", gap=.08), it("jar-3", "murk jar", "store", "one of five", TAKERS, at="jar-1", side="front", gap=.08),
-              it("jar-4", "murk jar", "store", "one of five", TAKERS, at="jar-2", side="right", gap=.10)]
+              it("jar-4", "murk jar", "store", "one of five", TAKERS, at="jar-2", side="right", gap=.10),
+              it("crates", "stack of crates", "store", "straw-packed, for carrying the jars away", TAKERS, fills="wall-s"),
+              it("meal", "tied sack", "store", "the straw that is left", TAKERS, fills="wall-n")]
     lamp = at("Beast", .1, 6.2, 0)
     return S.record(TAKERS, "the north end of the hollow body, by the hole where a neck would be", things, (0, 2.6), (0, 5.4), "store", (0, 0), free="the way from the round hole down the body",
                     fires=[dict(id="lamp", kind="lantern", at=[lamp[0], lamp[1], 2.35], width=.12, light=True, fixture="lantern")], where="the round hole")
@@ -138,8 +158,12 @@ def body_south():
     S.spot("mat-1", "floor", *q(*MAT), 0., (1.0, 2.0, .05), built=True)
     S.spot("mat-2", "floor", *q(*THREE["sleep"]), H, (1.0, 2.0, .05), built=True)
     S.spot("seat", "seat", *q(*THREE["sit"]), 0., (.5, .5, .5))
-    things = [it("stool", "stool", "seat", "brought here by one who does not like the mud", TAKERS, fills="seat"),
-              it("sack", "tied sack", "store", "meal and dried fish for a week", TAKERS, at="mat-1", side="right", gap=.35)]
+    S.spot("wall", "store", *q(.25, -4.7), H, (1.8, .4, 1.9))
+    S.spot("wall-2", "store", *q(.72, -3.2), H, (.95, .42, .8))
+    things = [it("line", "drying line between posts", "store", "wet clothes, strung along the ribs", TAKERS, fills="wall"),
+              it("crates", "stack of crates", "store", "empty ones, for the next jars", TAKERS, fills="wall-2"),
+              it("stool", "stool", "seat", "brought here by one who does not like the mud", TAKERS, fills="seat"),
+              it("sack", "tied sack", "store", "meal and dried fish for a week", TAKERS, at="mat-1", side="left", gap=.35)]
     return S.record(TAKERS, "the south end of the hollow body, in among the legs", things, (-1.2, -2.9), (-1.2, -5.), "ring", (0, 0), free="room to stand and be seen", people=[dict(who=TAKERS, at="stool", side="front", does="sits")], where="the open side between the legs")
 
 
@@ -296,7 +320,7 @@ def main(want):
     put("reservations.json", [dict(id="teel-fen/tree", role="hist", pos=plan.world(x, y, z), turn=a, radius=round(6*70.), height=round(8.5*70), what="the game's own young Hist in its three forms: our side stands it here; nothing of the kit is within 6 metres of its middle"),
                               dict(id="teel-fen/pool", role="hist pool", pos=plan.world(x+2.2, y-2.2, z), turn=0, radius=round(3.*70), height=70, what="its sap pool, eggs and nests, on the south and east of its roots"),
                               dict(id="teel-fen/hands/body", role="held body", space="RoomOfHands", spot="body.wall", what="a held body in held clothes and boots, set by our side at body.wall")])
-    for k in ("lights.json", "plants.json", "occlusion.json"):
+    for k in ("lights.json", "occlusion.json"):          # plants.json is grow.py's
         put(k, [])
 
 

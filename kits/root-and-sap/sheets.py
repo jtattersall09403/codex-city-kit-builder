@@ -3,7 +3,7 @@
     python kits/root-and-sap/sheets.py OUT [name ...]
 
 GRAIN RUNS ALONG U, the way the root grows. RooStrand is a bundle of running roots; RooSkin is the same wood where the strands have
-closed into one smooth skin with scales of bark; RooMud is wet marsh mud with fine root in it; RooMoss is a cut-out: hanging root hair above, moss below.
+closed into one smooth skin with scales of bark; RooMud is wet marsh mud with fine root in it. Moss that hangs is the library's (sheets/moss.py).
 """
 import math
 import sys
@@ -123,42 +123,6 @@ def mud(N=1024, metres=2.4, seed=51):
     return C, h, shine, metres
 
 
-def moss(N=1024, seed=71):
-    """A cut-out in two bands: 0 to .5 of the height root hair hanging from its upper edge, .5 to 1 a cushion of moss."""
-    g = np.random.default_rng(seed)
-    A = np.zeros((N, N), "f4")
-    C = np.zeros((N, N, 3), "f4")
-    C[:N//2], C[N//2:] = lin(92, 78, 58), lin(74, 86, 36)
-    h = np.zeros((N, N), "f4")
-    y = np.arange(N//2)
-    for i in range(330):
-        x0, L, w = g.random()*N, (N//2-14)*(.25+.75*g.random()**1.3), g.uniform(1.3, 4.2)
-        t = y/L
-        x = x0+g.normal()*34*t**1.5+9*np.sin(t*g.uniform(3, 9)+g.random()*6)*t
-        ww = np.where(t < 1, w*(1-t*.7), 0)
-        col = mix(lin(120, 104, 80), lin(66, 54, 40), np.full(1, g.random()))[0]*g.uniform(.7, 1.15)
-        for d in range(-5, 6):
-            on = abs(d) < ww
-            xi = np.rint(x+d).astype(int) % N
-            A[y[on], xi[on]] = 1
-            C[y[on], xi[on]] = col*(1-.35*abs(d)/5)
-            h[y[on], xi[on]] = .003*(1-abs(d)/5)
-    A[:10] = 1
-    # moss: sprigs over sprigs
-    for i in range(5200):
-        x, z = g.random()*N, g.random()
-        yb = N-1-z**1.0*(N*.36+N*.09*math.sin(x/N*2*math.pi*3+1)+N*.03*math.sin(x/N*2*math.pi*11))
-        a, L = g.normal(0, .7), g.uniform(12, 30)
-        col = mix(lin(62, 78, 28), lin(132, 142, 62), np.full(1, g.random()*.6+.4*z))[0]*(.45+.65*z)
-        s = np.linspace(0, 1, 16)
-        px, py = x+np.sin(a)*L*s, yb-np.cos(a)*L*s
-        for d in (-2, -1, 0, 1, 2):
-            xi, yi = np.rint(px+d*(1-s*.6)).astype(int) % N, np.clip(np.rint(py).astype(int), N//2+2, N-1)
-            A[yi, xi], C[yi, xi], h[yi, xi] = 1, col*(1-.14*abs(d)), .004*z
-    A[N-int(N*.06):] = 1
-    return C, h, np.full((N, N), .10, "f4"), 1., A
-
-
 def amber(N=512, seed=91):
     """Sap showing through a skin of root: what glows at the end of a chamber."""
     H, I, X = strands(N, seed, 90, (5, 26), 1.6)
@@ -171,7 +135,7 @@ def amber(N=512, seed=91):
     return C, (H*.012).astype("f4"), np.clip(.25+.5*gap, 0, 1), 1.2, None, G
 
 
-MADE = dict(RooStrand=strand, RooSkin=skin, RooMud=mud, RooMoss=moss, RooAmber=amber)
+MADE = dict(RooStrand=strand, RooSkin=skin, RooMud=mud, RooAmber=amber)
 
 
 def paint(out, want=()):

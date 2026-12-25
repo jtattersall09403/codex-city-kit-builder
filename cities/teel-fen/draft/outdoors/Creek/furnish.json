@@ -1,6 +1,144 @@
-{"room": "Creek", "kind": "ring", "about": "the head of the creek, where the cook leaves the spears", "narrow": [], "table": "4458346f72b7",
+{
+ "room": "Creek",
+ "kind": "ring",
+ "about": "the head of the creek, where the cook leaves the spears and dries the catch",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "catch", "piece": "net basket", "role": "store", "put": {"at": "rest", "side": "left", "gap": 0.35}, "user": "Paa-shei", "why": "for eels, still wet", "pose": [68.091, 4.944, 0.0, 3.4916], "form": "ccBGSSSE001-Fish.esm:000D6F"},
-  {"id": "line", "piece": "rope coil", "role": "store", "put": {"at": "catch", "side": "front", "gap": 0.15}, "user": "Paa-shei", "why": "to come back along when the fog is down", "pose": [67.86, 5.576, 0.0, 3.4916], "form": "ware:RopeCoil"}
+  {
+   "id": "frame",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "fills": "dry"
+   },
+   "user": "Paa-shei",
+   "why": "eels split and hung in the wind",
+   "pose": [
+    63.3,
+    2.0,
+    0.47,
+    3.9916
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
+   "id": "net",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "fills": "post"
+   },
+   "user": "Paa-shei",
+   "why": "the short net, out of the mud",
+   "pose": [
+    65.3,
+    6.9,
+    0.241,
+    4.3916
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "catch",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "catch"
+   },
+   "user": "Paa-shei",
+   "why": "for eels, still wet",
+   "pose": [
+    65.6,
+    5.7,
+    0.156,
+    3.6916
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "frame",
+    "side": "left",
+    "gap": 0.15
+   },
+   "user": "Paa-shei",
+   "why": "what is split and ready for the pot",
+   "pose": [
+    64.515,
+    3.383,
+    0.436,
+    3.9916
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "line",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "net",
+    "side": "right",
+    "gap": 0.12
+   },
+   "user": "Paa-shei",
+   "why": "to come back along when the fog is down",
+   "pose": [
+    65.097,
+    6.289,
+    0.257,
+    4.3916
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "at": "net",
+    "side": "front",
+    "gap": 1.15,
+    "faces": "it"
+   },
+   "user": "Paa-shei",
+   "why": "where the net is mended",
+   "pose": [
+    63.869,
+    7.375,
+    0.518,
+    1.25
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "bait",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "bench",
+    "side": "left",
+    "gap": 0.12
+   },
+   "user": "Paa-shei",
+   "why": "worms and offal for the lines, with a wet cloth over",
+   "pose": [
+    63.596,
+    6.553,
+    0.534,
+    1.25
+   ],
+   "form": "ware:DeepBasket"
+  }
  ],
- "left_free": [{"id": "open", "at": "zone:A", "why": "the bank"}]}
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the bank"
+  }
+ ]
+}

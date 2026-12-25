@@ -85,6 +85,38 @@
     0.5
    ],
    "built": false
+  },
+  {
+   "role": "store",
+   "id": "wall",
+   "position": [
+    -123.75,
+    -21.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.8,
+    0.4,
+    1.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "wall-2",
+   "position": [
+    -123.28,
+    -19.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.95,
+    0.42,
+    0.8
+   ],
+   "built": false
   }
  ],
  "zones": [

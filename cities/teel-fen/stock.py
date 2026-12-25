@@ -7,15 +7,28 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [p for p in (str(ROOT/"kits"/"root-and-sap"), str(ROOT/"kits"/"core")) if p not in sys.path]
+sys.path[:] = [str(ROOT/"kits"/"core"), str(ROOT/"kits"/"root-and-sap")]+[p for p in sys.path if Path(p).name not in ("core", "root-and-sap")]          # core first: root-and-sap has a sheets.py of its own
 import grown  # noqa: E402
 from grown import SKIN, STRAND, Body, tube, unit  # noqa: E402,F401
 from lite import mesh  # noqa: E402
+from sheets import field, moss  # noqa: E402
 
 MUD, MOSS, AMBER = "RooMud", "RooMoss", "RooAmber"
 mesh.TILE.update({MUD: 2.4, MOSS: 1., AMBER: .34})
 LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), MUD: dict(gloss=46, spec=.38, solid="dirt"),
          MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), AMBER: dict(gloss=50, spec=.5, glow=1.0, solid="wood")}
+
+
+def hanging(out=HERE/"draft"/"maps"):
+    """The library's hanging moss, browner and greener than it comes, as the shade in the crocodile and the marsh would have it."""
+    if (out/"RooMoss.key").exists():
+        return
+    C, h, s, m, *more = moss.moss(9, (58, 58, 34), (150, 152, 88), (128, 104, 66))
+    field.save(out, MOSS, C, h, s, m, *more)
+    (out/"RooMoss.png").write_bytes((out/"RooMoss_d.png").read_bytes())
+    (out/"RooMoss.key").write_text("moss.moss 9\n")
+
+
 V = lambda *a: np.array(a, float)
 
 

@@ -72,6 +72,16 @@ class TeelFen(unittest.TestCase):
         k &= np.isfinite(drawn)
         self.assertLess((abs(solid-drawn)[k] > .3).mean(), .03)
 
+    def test_nothing_grows_on_the_walk_or_by_the_tree(self):
+        """A metre and a half of the line's walk is clear of every stem, and the ring round the tree is the tree's own."""
+        import numpy as np
+        L = np.array(read("walk.json")["line"], float)[:, :2]*70+(-81000, 141066)
+        P = np.array([p["at"][:2] for p in read("plants.json")], float)
+        a, b = L[:-1], L[1:]-L[:-1]
+        t = (((P[:, None]-a)*b).sum(-1)/(b*b).sum(-1)).clip(0, 1)
+        self.assertGreater(np.linalg.norm(P[:, None]-a-b*t[..., None], axis=-1).min(), .75*70)
+        self.assertGreater(np.linalg.norm(P-np.array(self.spots["tree.hist"]["at"][:2]), axis=1).min(), 6*70)
+
     def test_no_body_is_cut_open(self):
         """The skin of a head on legs is whole above the mud: no rim, so no hole that the sky shows through."""
         import collections

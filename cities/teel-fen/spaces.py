@@ -97,6 +97,26 @@ class Space:
                     step=[*s.tolist(), step[2] if len(step) > 2 else plan.ground(*s)], look=self.p(*look), kind=kind, free=free, people=list(people), fires=list(fires), S=self.p)
 
 
+def seat(f, z0):
+    """Open ground is never level, and the shared check takes one floor for all of a space: each thing on the ground is set at the lowest ground under its own
+    feet, and what is on it or against it goes with it. So a foot may go into the ground and none is over it."""
+    import dressing
+    r = json.loads(f.read_text())
+    put = {}
+    for t in r["things"]:
+        if not t.get("pose") or t.get("piece") not in dressing.TABLE:
+            continue
+        x, y, _z, a = t["pose"]
+        on = put.get(t["put"].get("on"))
+        if on is None:
+            feet = np.concatenate([np.array(o) for o in dressing.TABLE[t["piece"]]["layers"][0]["outlines"]])
+            P = np.array([turn(p, a) for p in feet])+(x, y)
+            on = float(np.min(plan.ground(P[:, 0], P[:, 1])))-z0 if t["put"].get("on") is None else _z
+        put[t["id"]] = on
+        t["pose"][2] = round(on, 3)
+    f.write_text(json.dumps(r, indent=1)+"\n")
+
+
 def write(n, name, q):
     """One space's folder, checked; and its row for spaces.json."""
     w = lambda p, z: plan.world(float(p[0]), float(p[1]), float(z))
@@ -114,6 +134,8 @@ def write(n, name, q):
     (f/"furnish.json").write_text(json.dumps(dict(room=n, kind=q["kind"], about=q["about"], things=q["things"], left_free=[dict(id="open", at="zone:A", why=q["free"])]), indent=1)+"\n")
     print("==", n)
     check.main([str(f), "--plan", str(D/"maps"/f"{n}.png")])
-    return dict(id=n, name=name, use="yard", **{"for": q["about"]}, holder=q["of"], ground=round(z0*U, 1), outline=[w(p, 0)[:2] for p in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))],
+    if n != "Egg":
+        seat(f/"furnish.json", z0)
+    return dict(id=n, name=name, use="yard", **{"for": q["about"]}, holder=q["of"], ground=round(z0*U, 1), outline=[w(p, 0)[:2] for p in (q["round"] if "round" in q else ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1])))],
                 ways_in=[dict(at=ways[1], **{"from": q["where"]}, main=True)], ways=[dict(line=[ways[0], ways[1], mid], wide=1.2, **{"for": "people"})], pitches=[], walls=[], edges=[], cover=[], seams=[],
                 outside=True, serves=[], views=[dict(eye=[*ways[0][:2], ways[0][2]+115], target=[*mid[:2], mid[2]+60])])

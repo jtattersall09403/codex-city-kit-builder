@@ -1,4 +1,4 @@
-"""python cities/teel-fen/scene.py     What look.py draws: every piece where it stands, on the ground, with the water. Paint the sheets first (models are remembered)."""
+"""python cities/teel-fen/scene.py [--bare]     What look.py draws: every piece where it stands, on the ground, with the water. Paint the sheets first (models are remembered)."""
 import math
 import pickle
 
@@ -88,10 +88,17 @@ def main():
     R += [("Gap", x, y+.30, a, z, 1.), ("Ground", 0, 0, 0, 0, 1.), ("Water", 0, 0, 0, 0, 1.), ("Beyond", 0, 0, 0, 0, 1.)]
     R += sedge()
     import json
+    import sys
+    if "--bare" not in sys.argv and (MAPS/"shown.pkl").exists():          # --bare: before it was dressed
+        more, stand = pickle.loads((MAPS/"shown.pkl").read_bytes())
+        P.update(more)
+        R += stand
+        skins["leaf"] = (1, (.85, .85, .85), 6, .04)
+        skins.update({k: (1, (.5, .45, .38), 30, .3) for m in more.values() for k in m if k != "leaf"})
     (MAPS/"seated.json").write_text(json.dumps(plan.seated()))
     raw = lambda a: (np.asarray(a, "f4").tobytes(), tuple(int(v) for v in np.shape(a)))
     (MAPS/"scene.pkl").write_bytes(pickle.dumps(dict(pieces={k: {q: [raw(a) for a in v] for q, v in m.items()} for k, m in P.items()}, refs=[(r[0], *map(float, r[1:])) for r in R], skins=skins, maps=str(MAPS), cut=[MOSS])))
-    n = [(k, sum(len(v[0]) for v in P[k].values())) for k, *_ in R if not k.startswith(("Ground", "Water", "Beyond", "Tuft"))]
+    n = [(k, sum(len(v[0]) for v in P[k].values())) for k, *_ in R if not k.startswith(("Ground", "Water", "Beyond", "Tuft", "Grown", "Kit"))]
     print(len(n), "placed,", sum(v for _, v in n), "triangles,", sum(len(P[k]) for k, _ in n), "draws")
 
 

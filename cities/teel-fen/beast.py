@@ -8,7 +8,8 @@ import math
 
 import numpy as np
 
-from stock import MUD, SKIN, STRAND, Body, V, mesh, tube, unit
+from stock import MOSS, MUD, SKIN, STRAND, Body, V, mesh, tube, unit
+from lite import cover  # noqa: E402  (after stock, which finds it)
 from grown import sheet, spline  # noqa: E402,I001
 
 HALF = 10.6
@@ -310,6 +311,7 @@ def near(step=.085, faces=20500, dress=True):
         tube(M, spline(P, 14), np.array([.10, .34, .36, .32, .28, .22, .10]), 7, MUD, .85, up=(0, 0, 1), flat=1.5)
     splinters(M, B, g)
     growth(M, S, g)
+    hair(M, B, np.random.default_rng(29))
     collide(M, B)
     return M, B
 
@@ -401,6 +403,15 @@ def growth(M, S, g):
         o = V(math.cos(t), 0, math.sin(t))
         l = g.uniform(.5, 1.3)
         tube(M, spline([p-o*.1, p+o*.10, p+o*.20-(0, 0, l*.5), p+o*.12-(g.uniform(-.1, .1), g.uniform(-.2, .2), l)], 6), [.05, .05, .035, .010], 5, STRAND, g.uniform(.55, .95))
+
+
+def hair(M, B, g):
+    """Moss that has got in and hangs down the inside of the shell in locks: thick by the round hole, thin along the back. The library's own (cover.moss), each lock's
+    head in the wall."""
+    P = [(y+g.uniform(-.10, .10), math.pi-g.uniform(.25, 1.0)) for y in np.arange(6.2, 9.6, .055)]
+    for y in (9.0, 8.1, 6.9, 5.6, 4.0, 2.2, .2, -1.8, -3.4, -5.0, -6.8):          # in drifts on the other side, with bare wall between them
+        P += [(y+g.normal(0, .22), g.uniform(.35, 1.0)) for _ in range(int(g.integers(5, 11)))]
+    cover.moss(M, [ring(np.array(y), np.array(a), -WALL+.09)+(0, 0, .10) for y, a in P], MOSS, seed=31, long=(.45, 1.25), wide=(.28, .50), col=.9)
 
 
 def hollow(p):
