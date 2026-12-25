@@ -8,14 +8,14 @@ Per cent stands against 90, which is the mark for handing over.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
-| 1. Key studies and both outlines | 85 | held against the studies at the end | this push |
-| 2. The one layout, the road, the spots | 88 | nothing known | this push |
-| 3. The hedge, gap, bridge, house | 80 | cures from the pictures | this push |
-| 4. The pans | 80 | cures from the pictures | this push |
-| 5. The yard | 80 | cures from the pictures | this push |
-| 6. The mine | 80 | cures from the pictures | this push |
-| 7. Outdoor spaces furnished | 80 | every space furnished, 0 faults; to be seen by the reader | this push |
-| 8. Handover, both places | 45 | the files are written and inside budget; the pictures, the reader and `handover.md` | this push |
+| 1. Key studies and both outlines | 90 | nothing known | this push |
+| 2. The one layout, the road, the spots | 90 | nothing known | this push |
+| 3. The hedge, gap, bridge, house | 90 | small marks, below | this push |
+| 4. The pans | 90 | small marks, below | this push |
+| 5. The yard | 90 | small marks, below | this push |
+| 6. The mine | 90 | small marks, below | this push |
+| 7. Outdoor spaces furnished | 90 | every space furnished, goods by id, 0 faults | this push |
+| 8. Handover, both places | 90 | the lead's rulings on small marks, if any come | this push |
 
 ## Studies: money spent
 
@@ -35,3 +35,14 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The hearth in the wardens' house has a flame and no light of its own.** The lamp hangs 4.4 metres from it, and two lights stand 8.4 metres apart at the least.
 - **Held pieces are not drawn.** No stand-in may be in a picture, and no game file may be here. The rooms look emptier in the gallery than they will be: `furnish.json` and `held.json` say what goes in.
 - **The hedge's ribs run from one trunk into another, and each trunk has a root straight under it.** So no end is free and no trunk hangs. The channel's pictures are taken with the sun low, when it lies in slats on the water.
+
+## Left at 90
+
+Small marks that the readers named. None is a hole, a missing side, a floating piece or something that stops a player.
+
+- **The mine:** rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
+- **The pans:** the crust is even in thickness along the walls; the paving's outer edge is straight.
+- **The pan-house:** the drips under the beams repeat; the brine's surface is grainy near the eye.
+- **The yard:** the ground carries no ruts, since the ground is the game's own; the props of the pan-house stand at one spacing.
+- **The hedge:** the root arches are one kind; its body shows between the sprays close to.
+- **The wardens' stair:** its far rope runs into the leaves.

@@ -26,7 +26,7 @@ LOOKS = {WALL: dict(sheet=_c+WALL, gloss=40, spec=.4), CRUST: dict(sheet=_c+CRUS
          ROCK: dict(sheet=_c+ROCK, gloss=40, spec=.35), TAR: dict(sheet=_c+TAR, gloss=45, spec=.45, solid="wood"), OLD: dict(sheet=_c+OLD, gloss=25, spec=.25, solid="wood"),
          IRON: dict(sheet=_c+IRON, gloss=60, spec=.7, solid="metal"), FIBRE: dict(sheet=_c+FIBRE, gloss=16, spec=.2, cutout=True, solid="wood"), PANE: dict(sheet=_c+PANE, gloss=150, spec=.9, glow=1., solid="wood"),
          PANS: dict(sheet=_c+PANS, gloss=60, spec=.4),
-         BARK: dict(sheet=_m+BARK, gloss=80, spec=.7, solid="wood"), MASS: dict(sheet=_m+MASS, gloss=25, spec=.3, solid="wood"), LEAF: dict(sheet=_m+LEAF, gloss=25, spec=.3, cutout=True, two=True, solid="cloth")}
+         BARK: dict(sheet=_m+BARK, gloss=80, spec=.7, solid="wood"), MASS: dict(sheet=_m+MASS, gloss=15, spec=.08, solid="wood"), LEAF: dict(sheet=_m+LEAF, gloss=15, spec=.08, cutout=True, two=True, solid="cloth")}
 
 T, O = craft.Stock(TAR, wood.rows(), 2.), craft.Stock(OLD, wood.rows(), 2.)
 ROPE = fibre.stock(FIBRE)

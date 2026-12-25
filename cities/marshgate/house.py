@@ -70,9 +70,7 @@ def bridge():
         for a, b in ((-3.6, -1.7), (-1.8, .06), (-.06, 1.8), (1.7, 3.6)):
             q = lambda y, h: (x+math.copysign(.045, x), y, deck(y)+h)
             tube(M, OLD, [q(a, .98), q((a+b)/2, .96), q(b, .98)], .045, 6, .95, metres=2.)
-            _grain(M)
             tube(M, OLD, [q(a, .52), q((a+b)/2, .50), q(b, .53)], .036, 5, .8, metres=2.)
-            _grain(M)
         for y in (-3.45, -1.75, 0, 1.75, 3.45):
             craft.turns(M, (x+math.copysign(.045, x), y, deck(y)+.95), (0, 0, 1), .15, .17, 4, .014, ROPE)
     n = 8
@@ -83,15 +81,6 @@ def bridge():
         M.solid((s*2.03, 0, 2.45), (.12, 7.1, 1.4))
         M.solid((0, s*2.2, .4), (4., .3, 2.6))
     return M
-
-
-def _grain(M, row="edge"):
-    """Lay the last tube of old wood along one row of the timber sheet."""
-    v0, v1 = O.v(row, .96), O.v(row, .04)
-    q = M.parts[OLD][-1][1]
-    u = q[..., 0].copy()
-    t = np.abs(u*4 % 2-1)
-    q[..., 0], q[..., 1] = q[..., 1], v0+(v1-v0)*t
 
 
 def packed(M, spots, seed, r=.22, n=6):
@@ -116,8 +105,8 @@ def pole(M, a, b, r, R, col=None, sides=6, bow=.02, taper=.86, row=None):
     t = np.linspace(0, 1, k)
     w = x*R.uniform(-1, 1)+y*R.uniform(-1, 1)
     P = [a+(b-a)*s+w*bow*L*math.sin(math.pi*s) for s in t]
-    tube(M, OLD, P, r*(1-(1-taper)*t), sides, R.uniform(.6, .9) if col is None else col, metres=2., around=.5, u=R.random())
-    _grain(M, row or f"beam{R.randrange(2)}")
+    tube(M, OLD, P, r*(1-(1-taper)*t), sides, R.uniform(.6, .9) if col is None else col, metres=2., u=R.random())
+    R.randrange(2)                                          # keeps every later draw of R where it stood
     for p, n, q in ((P[-1], unit(P[-1]-P[-2]), r*taper), (P[0], unit(P[0]-P[1]), r)):
         A = np.linspace(0, math.tau, sides+1)[:-1]
         _, u, v = craft.frame(p, p+n)
@@ -345,7 +334,7 @@ def house():
             zt, ze = 14.05+1.35*abs(s)**2.2, EAVE-.42+.45*abs(s)**3
             xs2.append(s*(4.35+t**1.1+.35*abs(s)**3*(1-t))*.985)
             hi.append(zt+(ze-zt)*t**.86+.02)
-        cover.mat_over(M, [[(x, y-o*.05, z) for x, z in zip(xs2, h)] for h in (hi, [min(EAVE-.34, v-.05) for v in hi])], ROPE, fringe=0, hem=False, col=.6, out=(0, o, 0), seed=int(9+o))
+        cover.mat_over(M, [[(x, y+o*.065, z) for x, z in zip(xs2, h)] for h in (hi, [min(EAVE-.34, v-.05) for v in hi])], ROPE, fringe=0, hem=False, col=.6, out=(0, o, 0), seed=int(9+o))
     # what the roof does over the sleepers: a solid so that nothing falls through
     for s in (-1, 1):
         M.hull([(x, yc+s*y, z) for x in (-5, 5) for y, z in ((.05, 14.), (3.4, EAVE-.35), (3.4, EAVE-.15), (.05, 14.3))])

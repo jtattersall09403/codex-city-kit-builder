@@ -52,8 +52,8 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | **Thorn, inside** | Limewashed rooms with dark red timber, bronze lamps, fretwork screens and woven reed | in work, `build/thorn-interior` | 2: thorn, fort-thornmoth |  |
 | **Ysan** | A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him | in work, `build/ysan` | 1: ysan |  |
 | **Highwater** | A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower | in work, `build/highwater` | 1: outpost-m11-m63 | 71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592 |
-| **Coldbrine Mine** | Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt | in work, `build/coldbrine-marshgate` | 1: mine-28-m65 |  |
-| **Marshgate Watch** | A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside | in work, `build/coldbrine-marshgate` | 1: outpost-29-m66 |  |
+| **Coldbrine Mine** | Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt | in work, `build/coldbrine-marshgate` | 1: mine-28-m65 | 229,270 triangles, 44 draws once joined and 11 sheets of its own outside; its mine 210,912, a room |
+| **Marshgate Watch** | A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside | in work, `build/coldbrine-marshgate` | 1: outpost-29-m66 | 249,727 triangles, 21 draws once joined and 3 sheets of its own |
 | **Teel-Fen** | A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water | in work, `build/teel-fen` | 1: outpost-m13-m65 |  |
 | **Fort Thornmoth** | A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it | planned, `build/fort-thornmoth` | 1: fort-thornmoth |  |
 
@@ -93,10 +93,10 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
 | Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
 | Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | dds, inside, mesh, nif, show | none | fibre, field | craft | cloth (1); noise (2); stone (1); timber (4); gear (1); joinery (2); openings (1) |
+| Ysan | dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (2); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
 | Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
-| Coldbrine Mine | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field, glass, leaf, masonry, metal, wood | craft, faces, fire, hoist, ironwork, leaves, rock, walked | fibre (1); leaves (1); stone (2); openings (2); weather (1) |
-| Marshgate Watch | none | none | fibre, leaf | none | fibre (1); leaves (1); joinery (1) |
+| Coldbrine Mine | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field, glass, masonry, metal, wood | cover, craft, faces, fire, hoist, ironwork, leaves, rock, walked | fibre (1); leaves (1); stone (2); openings (2); weather (1) |
+| Marshgate Watch | none | none | cliff, field, leaf | cover | fibre (1); leaves (1); joinery (1) |
 | Teel-Fen | dds, inside, mesh, nif, shade, show | none | none | faces, weather | joinery (1); roofs (1) |
 | Tsonac river and hill rock | none | none | none | none | nothing |
 | Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |

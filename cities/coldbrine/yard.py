@@ -619,8 +619,9 @@ def shed():
         for i, (s0, s1) in enumerate(spans):                 # upright reed, sewn in bundles
             u0, u1 = p+d*s0+o*.045, p+d*s1+o*.045
             foot = min(g(*(p+d*s)) for s in np.linspace(s0, s1, 7))-.08
-            for q, r, z, h, k in ((u0, u1, min(foot, -.05), .92-foot, 1), (u0-o*.035, u1-o*.035, .72, 1.52, 2)):      # two lengths, the lower lapping the upper
-                cover.reed_wall(M, *((r, q) if np.cross(r-q, o) > 0 else (q, r)), z, h, ROPE, both=False, ragged=.05, seed=k*10+i, ties=(), col=.95 if k == 1 else 1.05)
+            u0, u1 = u0-d*(.045 if s0 == 0 else 0), u1+d*(.045 if s1 == L else 0)          # to the corner, where the next wall meets it
+            z = min(foot, -.05)
+            cover.reed_wall(M, *((u1, u0) if np.cross(u1-u0, o) > 0 else (u0, u1)), z, 2.24-z, ROPE, both=False, ragged=.05, seed=10+i, ties=())
             for z in (.45, 1.05, 1.68):
                 P = [np.array([*(p+d*s+o*(.105+.01*math.sin(s*3))), z+.02*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, max(2, round((s1-s0)/1.1)+1))]
                 tube(M, OLD, P, .030, 5, .8, metres=2., around=.08)
@@ -629,8 +630,8 @@ def shed():
         for s in np.linspace(0, L, round(L/1.75)+1)[:-1]:    # the poles, outside, bark on
             if gap and gap[0]-.1 < s < gap[1]+.1:
                 continue
-            f = p+d*s+o*.19-d*(.17 if s == 0 else 0)
-            t = np.array([*(f-o*.03+d*R.uniform(-.06, .06)), 2.42])
+            f = p+d*s+o*(.10 if s == 0 else .19)-d*(.10 if s == 0 else 0)
+            t = np.array([*(f-o*.03+d*R.uniform(-.06, .06)*(s > 0)), 2.42 if s else 2.16])    # a corner's stops under the eave, which is low there
             tube(M, OLD, [np.array([*f, g(*f)-.2]), (np.array([*f, 0])+t)/2+[.02, .02, 0], t], [.085, .075, .065], 7, R.uniform(.6, .85), metres=2., around=.14)
             for z in (.45, 1.68):
                 wind(M, (*(f-o*.05), z), (0, 0, 1), .20, .22, 3, .013, ROPE)

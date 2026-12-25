@@ -165,7 +165,8 @@ def pan(M, R, g, i, x):
             craft.pin(M, p+[0, 0, -.12]-o*.03, p+[0, 0, -.12]+o*.022, .018, RUST, "worn", sides=5, heads=(False, True))
     full = (.20, .17, .10, .23, .14, .19)[i]
     col = [(.34, .52, .47), (.62, .66, .60), (.97, .95, .92), (.26, .42, .39), (.93, .90, .86), (.50, .58, .54)][i]
-    G = np.array([[(x+u*(w/2-.10), y+v*(d/2-.10), z0+.05+full+(.045*max(0, math.sin(u*5+i)*math.sin(v*6+i*2)) if i in (2, 4) else 0)+(.05 if max(abs(u), abs(v)) > .98 else 0)) for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
+    rim_ = .035+.095*(z1-(z0+.05+full+.05))/(z1-z0-.05)-.004        # as far in as the iron slopes at that height: it meets the iron all round
+    G = np.array([[(x+u*(w/2-rim_), y+v*(d/2-rim_), z0+.05+full+(.045*max(0, math.sin(u*5+i)*math.sin(v*6+i*2)) if i in (2, 4) else 0)+(.05 if max(abs(u), abs(v)) > .98 else 0)) for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
     edge = np.array([[1. if max(abs(u), abs(v)) > .7 else 0. for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
     c = np.asarray(col)*(1-edge[..., None])+edge[..., None]
     M.grid(CRUST if i in (2, 4) else FLOOR, G, G[..., :2]/3., np.clip(c, 0, 1), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
@@ -377,11 +378,15 @@ def hut():
     c = np.array([x, y, .36])+d*.462
     e = [c+s*(.155*math.cos(t))+np.array([0, 0, .145*math.sin(t)]) for t in np.linspace(0, math.tau, 13)[:-1]]
     _poly(M, TAR, e, d, (.02, .012, .008), [(.05+.0004*math.cos(t), .92+.0004*math.sin(t)) for t in np.linspace(0, math.tau, 13)[:-1]])
-    k_ = [c+d*.004+s*(.125*math.cos(t))+np.array([0, 0, -.045+.062*math.sin(t)*(1. if math.sin(t) < 0 else .45)]) for t in np.linspace(0, math.tau, 11)[:-1]]      # a bank of coals behind the lip
-    _poly(M, PANE, k_, d, (1., .30, .07), [(.02+.01*math.cos(t), .02+.01*math.sin(t)) for t in np.linspace(0, math.tau, 11)[:-1]])
-    for t in range(7):
-        q = c+d*.012+s*R.uniform(-.09, .09)+np.array([0, 0, R.uniform(-.085, -.03)])
-        craft.member(M, q-s*.018, q+s*.018+[0, 0, R.uniform(-.012, .012)], .030, .012, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", col=.05, arris=0.)
+    for t in range(22):                                    # a bank of coals behind the lip: black lumps, and the glow between them
+        u = R.uniform(-1, 1)
+        q = c+d*R.uniform(.006, .016)+s*u*.115+np.array([0, 0, -.10+R.uniform(0, .075)*(1-u*u*.7)])
+        r = R.uniform(.013, .024)
+        ring = [q+s*r*math.cos(a)*R.uniform(.8, 1.2)+np.array([0, 0, r*.75*math.sin(a)*R.uniform(.7, 1.2)]) for a in np.linspace(0, math.tau, 6)[:-1]]
+        if t % 3:
+            _poly(M, SALT, ring, d, np.array((.10, .085, .08))*R.uniform(.5, 1.6))
+        else:
+            _poly(M, PANE, [v-d*.004 for v in ring], d, (1., .30, .07), [(.02+.01*math.cos(a), .02+.01*math.sin(a)) for a in np.linspace(0, math.tau, 6)[:-1]])
     craft.rope(M, [q+d*.012 for q in (*e, e[0])], .030, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", sides=8, col=(.15, .10, .075), tail=False)
     M.solid((x, y, .5), (.86, .86, 1.0))
     M.solid((x, y, .035), (1.2, 1.16, .07))
@@ -437,7 +442,7 @@ def shed():
             top = (lambda s: arch((p+d*s)[1], Y, W, H)) if ends_ else (lambda s: W+.02)
             cuts = np.linspace(s0, s1, max(2, round((s1-s0)/.8))+1) if ends_ else [s0, s1]
             for i, (e0, e1) in enumerate(zip(cuts, cuts[1:])):
-                for z, u, hs in ((-.03, .05, lambda s: min(1.25, top(s))), (1.05, .025, lambda s: max(.3, top(s)-1.0))):
+                for z, u, hs in ((-.03, .05, lambda s: top(s)+.05),):
                     v0, v1, h0, h1 = p+d*e0+o*u, p+d*e1+o*u, hs(e0), hs(e1)
                     if np.cross(v1-v0, o) > 0:
                         v0, v1, h0, h1 = v1, v0, h1, h0
@@ -460,13 +465,15 @@ def shed():
                 M.solid((*(p+d*(s0+s1)/2-o*.1), 1.3), (s1-s0, .2, 2.8))
     doorway(M, R, S_DOOR, Y, S=O)
     vault(M, R, X, Y, W, H, "reed", 1.7, ribs=O, col=.55)
+    ridge = arch(0, Y, W, H)-.13                            # the log that the two poles carry, under every rib
+    tube(M, OLD, [np.array([-X+.05, .01, ridge]), np.array([0, -.02, ridge-.03]), np.array([X-.05, .01, ridge])], .065, 7, .7)
     for x in (-1.45, 1.45):                                # two poles in the middle, polished at the height of a hand
-        P = [np.array([x, .05, -.1]), np.array([x+.03, .0, 1.2]), np.array([x, 0, arch(0, Y, W, H)-.10])]
+        P = [np.array([x, .05, -.1]), np.array([x+.03, .0, 1.2]), np.array([x, 0, ridge])]
         tube(M, OLD, P, [.085, .078, .07], 8, [.6, 1., .6])
         M.solid((x, 0, 1.6), (.17, .17, 3.2))
         for z in (1.72, 1.80):
             craft.pin(M, (x-.17, 0, z), (x+.17, 0, z+.02), .018, O, "end", sides=6)
-        lamp_ = None
+        wind(M, (x, 0, ridge-.06), (0, 0, 1), .19, .19, 4, .012, ROPE)
     craft.rope(M, [np.array([-1.45, 0, 1.95]), np.array([-.7, 0, 1.86]), np.array([0, 0, 1.83]), np.array([.7, 0, 1.86]), np.array([1.45, 0, 1.95])], .012, ROPE)
     # old reed under each of the six, trodden to the shape of who lies there, and a sill of split logs at their feet
     for i, (x, y) in enumerate(MATS):

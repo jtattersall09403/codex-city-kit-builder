@@ -1241,9 +1241,16 @@
    ],
    "by": "Coldbrine and Marshgate cloud session",
    "repo": "kits",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "held": [
     "every loose thing a player can take"
+   ],
+   "cost": "229,270 triangles, 44 draws once joined and 11 sheets of its own outside; its mine 210,912, a room",
+   "borrows": [
+    {
+     "file": "cities/marshgate/hedge_sheet.py",
+     "why": "two places that touch, one build: one painter writes the sheets of both"
+    }
    ]
   },
   {
@@ -1269,7 +1276,7 @@
    ],
    "by": "Coldbrine and Marshgate cloud session",
    "repo": "kits",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "borrows": [
     {
      "file": "cities/coldbrine/stock.py",
@@ -1286,11 +1293,16 @@
     {
      "file": "cities/coldbrine/spots.py",
      "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/salt.py",
+     "why": "two places that touch, one build: the stones packed round its post feet are cut by Coldbrine's code"
     }
    ],
    "held": [
     "every loose thing a player can take"
-   ]
+   ],
+   "cost": "249,727 triangles, 21 draws once joined and 3 sheets of its own"
   },
   {
    "id": "teel-fen",

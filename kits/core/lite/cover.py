@@ -72,6 +72,12 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
         e = 1e-3
         n = np.cross(S(u+e, t)-S(u-e, t), S(u, t+e)-S(u, t-e))
         return unit(n if n @ way(u, t) > 0 else -n)
+    # the underside's panels are flat: on a face that is hollow along its length their middles stand over it, and came out through the reed in dark slanting lines
+    k = max(1, round(girth/1.4))
+    sink = .05+max(0, max(((S(j/k, a)+S((j+1)/k, b))/2-S((j+.5)/k, (a+b)/2)) @ normal((j+.5)/k, max((a+b)/2, .01)) for a, b in zip(D, D[1:]) for j in range(k)))
+    # how far a course's foot goes in: past the flat of the course under it, which on a face that is round up its slope lies below the true shape
+    hump = lambda a, b: max((S(u, (a+b)/2)-(S(u, a)+S(u, b))/2) @ normal(u, max((a+b)/2, .01)) for u in U[:-1]+1/16)
+    deep = [.02, *(.03+max(0, hump(a, b)) for a, b in zip(D[:-2], D[1:-1]))]
     for c in range(K):
         d0, d1 = D[c], D[c+1]
         wide = np.linalg.norm(np.diff([S(u, d0+1e-4) for u in U], axis=0), axis=1).sum()
@@ -85,33 +91,34 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
         for j in range(N):
             u0, u1 = cut[j], cut[j+1]
             fall = [unit(S(u, d0)-S(u, d0+.02)) for u in (u0, u1)]
-            A, B = S(u0, d0)+fall[0]*drop[j], S(u1, d0)+fall[1]*(drop[j+1]+g.uniform(-.03, .03))
+            A, B = S(u0, d0)+fall[0]*drop[j], S(u1, d0)+fall[1]*drop[j+1]
             E, C = S(u0, d1), S(u1, d1)
             um = (u0+u1)/2
             nn = normal(um, (d0+d1)/2)
             side = unit(B-A) if np.linalg.norm(B-A) > 1e-6 else unit(np.cross(fall[0], nn))
-            lift, lo = nn*th, -nn*(.03 if c else .02)
+            na, nb = normal(u0, max(d0, .01)), normal(u1, max(d0, .01))      # both sheaves at a cut stand off along the same line there: on a round roof they gaped
+            la, lb, oa, ob = na*th, nb*th, -na*deep[c], -nb*deep[c]
             f, t = g.uniform(0, 1), col*g.uniform(.84, 1.10)*np.broadcast_to(np.asarray(shade((A+B)/2), float), 3)
             La = np.linalg.norm(E-A)/stock.metres+.05
             low, high = t, t*(.60 if c < K-1 else .9)              # dark where the course above shades it
             nl, nr = unit(nn-side*.35), unit(nn+side*.35)          # each sheaf is lit as if round
             mid, hi = (A+B)/2+nn*(th+.035)+(fall[0]+fall[1])*g.uniform(0, .03), (C+E)/2+nn*.03
             face = unit((fall[0]+fall[1])/2+nn*.25)                # the cut ends
-            parts = [((A, B, C, E), A+lift, B+lift, va, vb, nl, nr)] if not fine else [((A, (A+B)/2, hi, E), A+lift, mid, va, vm, nl, nn), (((A+B)/2, B, C, hi), mid, B+lift, vm, vb, nn, nr)]
-            for (a, b, top_r, top_l), pa, pb, v0, v1, n0, n1 in parts:
+            parts = [((A, B, C, E), A+la, B+lb, oa, ob, va, vb, nl, nr)] if not fine else [((A, (A+B)/2, hi, E), A+la, mid, oa, (oa+ob)/2, va, vm, nl, nn), (((A+B)/2, B, C, hi), mid, B+lb, (oa+ob)/2, ob, vm, vb, nn, nr)]
+            for (a, b, top_r, top_l), pa, pb, a_, b_, v0, v1, n0, n1 in parts:
                 craft._quad(m, stock.mat, [pa, pb, top_r, top_l], [(f, v0), (f, v1), (f+La, v1), (f+La, v0)], [low, low, high, high], [n0, n1, n1, n0])
-                craft._quad(m, stock.mat, [a+lo, b+lo, pb, pa], [(f, v0), (f, v1), (f+.05, v1), (f+.05, v0)], [t*.45, t*.45, t*.86, t*.86], [face]*4)
+                craft._quad(m, stock.mat, [a+a_, b+b_, pb, pa], [(f, v0), (f, v1), (f+.05, v1), (f+.05, v0)], [t*.45, t*.45, t*.86, t*.86], [face]*4)
             down = unit((A+B)/2-(C+E)/2)-np.array([0, 0, .16])
-            edge = [A+lift, mid, B+lift] if fine or wide/N > .5 else [A+lift, B+lift]
+            edge = [A+la, mid, B+lb] if fine or wide/N > .5 else [A+la, B+lb]
             for x0, x1 in zip(edge, edge[1:]):
                 fringe(m, x0, x1, down, .36 if c else .44, nn, stock, t*.97, g)
             if c == 0:
-                fringe(m, A+lo+lift*.35, B+lo+lift*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
+                fringe(m, A+oa+la*.35, B+ob+lb*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
         if under:
-            k = max(1, round(girth/1.4))                        # the same cuts in every course: on a curved roof other cuts let slits of sky through
+            # the same cuts in every course: on a curved roof other cuts let slits of sky through
             V = stock.v('reed', .03), stock.v('reed', .97)
             for j in range(k):
-                q = [S(u, d)-normal(u, max(d, .01))*.05 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
+                q = [S(u, d)-normal(u, max(d, .01))*sink for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
                 _sheet(m, stock.mat, q, [(0, V[0]), (La, V[0]), (La, V[1]), (0, V[1])], .46*col, -normal((j+.5)/k, (d0+d1)/2))
     return D
 

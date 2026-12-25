@@ -34,7 +34,7 @@ def loop(n=60):
 def lumps(x, u, z, seed):
     """Bosses of leaf: rounded, one against the next, with dark cracks between."""
     g = np.random.default_rng(seed)
-    a = noise2(x*.85+u*.35, z*.95+u*.2, seed)+.5*noise2(x*1.9, z*1.9+u, seed+1)
+    a = noise2(x*.85+u*.35, z*.95+u*.2, seed)+.22*noise2(x*1.9, z*1.9+u, seed+1)
     return 1-np.abs(np.clip(a, -1.3, 1.3))*1.25+g.uniform(-.1, .1)
 
 
@@ -74,8 +74,8 @@ def crown(M, seed, swell=0., cut=None, end=False, notch=False, tail=1., nx=22, n
             q[hit, 1] = GAP_Z-.05
             q[wall, 0] = np.minimum(q[wall, 0], NOTCH[1])
         P[i] = np.column_stack((np.full(nt+1, x)+(0 if cut is not None and x > cut-.3 or d < .02 else .22*np.sin(z*1.7+i*2.3+u)), q))
-        tone = np.clip(.50+.55*k, .32, 1.)*np.interp(q[:, 1], [3.6, 4.6, 5.6, 7.5, 12], [.80, .72, .66, .90, 1.1])
-        C[i] = np.clip(tone, .2, 1.)
+        tone = .62*np.clip(.50+.55*k, .32, 1.)*np.interp(q[:, 1], [3.6, 4.6, 5.6, 7.5, 12], [.80, .72, .66, .90, 1.1])
+        C[i] = np.clip(tone, .12, 1.)
     P[:, -1], C[:, -1] = P[:, 0], C[:, 0]
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
     UV = np.stack(np.broadcast_arrays(run[None]/3., X[:, None]/3.), -1)
@@ -114,7 +114,7 @@ def crown(M, seed, swell=0., cut=None, end=False, notch=False, tail=1., nx=22, n
 NOTCH = (2.75, .75)             # how far the house reaches into the crown along x, and the u its back stands at
 
 
-def leaves(M, P, seed, n=430, skirt=26, vault=16, keep=lambda p: True):
+def leaves(M, P, seed, n=1060, skirt=26, vault=16, keep=lambda p: True):
     """Sprays of leaf over the crown, standing a little off it; along its lower edge they hang."""
     g = np.random.default_rng(seed)
     a, b = P.shape[0]-1, P.shape[1]-1
@@ -193,8 +193,8 @@ def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, 
         i = int(len(P)*R.uniform(.42, .62))
         p = P[i]
         e = b+[R.uniform(-.75, .75), R.uniform(-.55, .55), 0]
-        q = curve([p, p+(e-p)*[.55, .55, .12]+[0, 0, .10], e+[0, 0, .3], e-[0, 0, .3]], 3)
-        tube(M, BARK, q, rr[i]*np.linspace(.72, .58, len(q)), max(5, sides-2), col*.8, u=R.random(), lumps=.08)
+        q = curve([p, p+(e-p)*[.55, .55, .12]+[0, 0, .10], e+[0, 0, .3], e-[0, 0, .3]], 2)
+        tube(M, BARK, q, rr[i]*np.linspace(.72, .58, len(q)), 4, col*.8, u=R.random(), lumps=.08)
     if solid:
         i = len(P)//2
         for s, e in ((0, i), (i, len(P)-1)):
@@ -275,7 +275,7 @@ def trunks(M, seed, side, xs, top=7.4, sides=6):
     return feet
 
 
-def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=3):
+def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=2):
     """Every root of one section. way: (x, side): a gap in the roots wide enough to walk in by."""
     R = rand(f"roots{seed}")
     F = {s: trunks(M, seed, s, [x+R.uniform(-.35, .35) for x in xs]) for s in (1, -1)}
@@ -299,7 +299,7 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=3):
                 bx = x+(q-.5)*R.uniform(1.0, 2.2)
                 if not clear(bx, s):
                     bx = way[0]+math.copysign(R.uniform(1.15, 1.4), bx-way[0])
-                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.30, .75), R.uniform(.12, .19), R, 6, n=4, bow=R.uniform(-.55, .55))
+                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.30, .75), R.uniform(.12, .19), R, 6, n=3, bow=R.uniform(-.55, .55))
                 mussels(M, P, rr, R)
                 if q == 0 and R.random() < .72:
                     i = int(np.argmin(np.abs(P[:, 2]-R.uniform(.85, 1.35))))
@@ -387,7 +387,7 @@ def bars(kind="straight", L=SL, seed=1):
     return M
 
 
-def section(seed, way=None, swell=0., n=430):
+def section(seed, way=None, swell=0., n=1060):
     M = mesh.Mesh()
     P, _ = crown(M, seed, swell)
     leaves(M, P, seed, n)
@@ -399,7 +399,7 @@ def tip(seed=41):
     """The hedge's last trees, at the water: x=0 is the open end."""
     M = mesh.Mesh()
     P, _ = crown(M, seed, end=True)
-    leaves(M, P, seed, 430, skirt=40, vault=12)
+    leaves(M, P, seed, 1200, skirt=40, vault=12)
     g = np.random.default_rng(seed+9)
     n = unit(np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)))
     n = n*np.sign(((P-P.mean((0, 1)))*n).sum(-1).mean())
@@ -420,13 +420,21 @@ def tip(seed=41):
     return M
 
 
+def clear_room(M, x0=-9.):
+    """No leaf hangs into the wardens' room."""
+    for i, r in enumerate(M.parts[LEAF]):
+        q = r[0]
+        room = ((q[..., 0] > x0) & (q[..., 1] > .95) & (q[..., 2] > 7.85) & (q[..., 2] < 10.9)).any(1)
+        M.parts[LEAF][i] = tuple(v[~room] for v in r)
+
+
 def jamb(seed, mirror=False, hole=None):
     """The section beside the gap: cut square at its far end, and its crown is left open there for the house."""
     M = mesh.Mesh()
     P, _ = crown(M, seed, cut=SL, notch=True, hole=hole, nx=24)
-    leaves(M, P[P[:, 0, 0] <= SL-NOTCH[0]-.05], seed, 330, skirt=0, vault=8)
+    leaves(M, P[P[:, 0, 0] <= SL-NOTCH[0]-.05], seed, 1000, skirt=0, vault=8)
     low = P[P[:, 0, 0] >= SL-NOTCH[0]-.3][:-1]
-    leaves(M, low, seed+1, 90, skirt=14, vault=4, keep=lambda p: p[1] < -.3 or p[2] < 6.9)
+    leaves(M, low, seed+1, 260, skirt=14, vault=4, keep=lambda p: p[1] < -.3 or p[2] < 6.9)
     g = np.random.default_rng(seed+5)
     E = P[-1]                                                # all round the cut the growth turns its corner: twigs and leaves, not an edge
     rim = [i for i in range(len(E)) if abs(E[i][1]) > 3.8 and 4.8 < E[i][2] < 7.9]
@@ -448,6 +456,7 @@ def jamb(seed, mirror=False, hole=None):
         L = g.uniform(1.4, 2.3)
         card(M, [SL-.15-.04*(k % 4), y, g.uniform(7.3, 7.9)-.75*(k % 2)], np.array([g.uniform(-.2, .2), 1., 0]), np.array([-.03, g.uniform(-.12, .12), -1.]), L*g.uniform(.6, .9), L, np.array([1., 0, .1]), ("mat", "trails", "bush", "mat2")[k % 4], g.uniform(.45, .8), g.random() < .5, bow=.08)
     roots(M, seed, xs=(1.35, 4.1, 6.35), outer=(3, 4))
+    clear_room(M, SL-NOTCH[0]+.12)
     # nothing may lean into the gap
     for m, rows in list(M.parts.items()):
         for i, r in enumerate(rows):
@@ -502,7 +511,7 @@ def lintel(seed=61):
         k = lumps(x+5., Q[:, 0], Q[:, 1], seed)
         out = unit(Q-[-2.8, 10.2])
         P[i] = np.column_stack((np.full(n+1, x), Q+out*(np.where(Q[:, 1] > 8, .5, .10)*(k-.55))[:, None]))
-        C[i] = np.clip((.42+.55*k)*np.interp(Q[:, 1], [7.6, 8.5, 12], [.38, .8, 1.05]), .12, 1)
+        C[i] = np.clip(.62*(.42+.55*k)*np.interp(Q[:, 1], [7.6, 8.5, 12], [.38, .8, 1.05]), .12, 1)
     P[:, -1], C[:, -1] = P[:, 0], C[:, 0]
     UV = np.stack(np.broadcast_arrays(t[None]/3., X[:, None]/3.), -1)
     M.grid(MASS, P, UV, C, True)
@@ -510,7 +519,7 @@ def lintel(seed=61):
     if Nn[A.mean(1)[:, 2] > 12.3].mean((0, 1))[2] < 0:
         M.parts[MASS].pop()
         M.grid(MASS, P, UV, C, True, flip=True)
-    leaves(M, P[1:-1], seed, 170, skirt=0, vault=0)
+    leaves(M, P[1:-1], seed, 480, skirt=0, vault=0)
     g = np.random.default_rng(seed+3)
     for k in range(34):                                      # it has grown together with its neighbours: the seam on each hand is under leaves
         i = g.integers(8, n-6)
@@ -521,6 +530,7 @@ def lintel(seed=61):
         dn = unit(np.array([g.normal(0, .2), 0, -1.])+out*.25)
         L = g.uniform(1.0, 1.7)
         card(M, p+out*.28+[0, 0, L*.4], np.array([1., 0, 0]), dn, L*g.uniform(.8, 1.05), L, out, ("mat", "bush", "mat2")[g.integers(3)], g.uniform(.7, 1.05), g.random() < .5, bow=.15)
+    clear_room(M)
     R = rand("lintel")
     for y in (-5.6, -3.4, -1.3, .3):                         # living boughs trained straight across
         P2 = curve([(-.9, y+.2, 7.5), (1., y-.1, 7.72), (3., y+.15, 7.70), (4.9, y-.1, 7.5)], 4)

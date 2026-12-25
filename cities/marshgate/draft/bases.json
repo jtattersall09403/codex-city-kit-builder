@@ -3,36 +3,36 @@
   "model": "Argonia\\Marshgate\\ARGMgHedgeA.nif",
   "sig": "STAT",
   "obnd": [
-   -83,
-   -543,
+   -85,
+   -545,
    -104,
-   662,
-   547,
-   973
+   679,
+   538,
+   980
   ]
  },
  "ARGMgHedgeB": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeB.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
-   -545,
+   -68,
+   -555,
    -104,
-   653,
-   519,
-   1043
+   666,
+   552,
+   1063
   ]
  },
  "ARGMgHedgeC": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeC.nif",
   "sig": "STAT",
   "obnd": [
-   -56,
-   -545,
+   -60,
+   -552,
    -104,
-   661,
-   558,
-   965
+   663,
+   547,
+   976
   ]
  },
  "ARGMgHedgeTip": {
@@ -40,23 +40,23 @@
   "sig": "STAT",
   "obnd": [
    -147,
-   -556,
-   -103,
-   663,
-   538,
-   973
+   -540,
+   -104,
+   665,
+   531,
+   978
   ]
  },
  "ARGMgHedgeJambW": {
   "model": "Argonia\\Marshgate\\ARGMgHedgeJambW.nif",
   "sig": "STAT",
   "obnd": [
-   -69,
-   -544,
+   -70,
+   -562,
    -104,
    602,
-   542,
-   969
+   548,
+   982
   ]
  },
  "ARGMgHedgeJambE": {
@@ -64,11 +64,11 @@
   "sig": "STAT",
   "obnd": [
    -5,
-   -549,
+   -550,
    -104,
-   667,
-   534,
-   965
+   657,
+   533,
+   981
   ]
  },
  "ARGMgHedgeLintel": {
@@ -76,10 +76,10 @@
   "sig": "STAT",
   "obnd": [
    -66,
-   -503,
-   476,
+   -521,
+   474,
    346,
-   119,
+   127,
    981
   ]
  },
@@ -160,7 +160,7 @@
   "sig": "STAT",
   "obnd": [
    -388,
-   -32,
+   -33,
    69,
    388,
    638,
