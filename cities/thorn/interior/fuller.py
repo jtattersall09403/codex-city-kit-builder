@@ -149,6 +149,7 @@ class Fill:
         if abs(t.lo-z) > .3 or not g.contains(t.plan.centroid) or t.plan.difference(g).area > .05*t.plan.area: return 'another room'
         if any(abs(f-z) < .6 and q.intersects(t.plan) for q, f in self.keepfree+self.fronts): return 'kept clear'
         if row['role'] != 'seat' and any(abs(u['at'][2]-z) < .6 and t.plan.distance(Point(u['at'][:2])) < .40 for u in self.rec['uses']): return 'where somebody stands'
+        if t.hi-t.lo > 1.15 and any(abs(w['position'][2]-z) < .6 and rect(dict(position=w['position'], extent=[w['extent'][0], 1.2, 2.])).intersection(t.plan).area > .3*t.plan.area for w in self.rec['walls'] if w['use'].startswith('own-wall') and w.get('piece')): return 'before what the house has made of its wall'
         if any(min(t.hi, z1)-max(t.lo, z0) > .2 and t.plan.intersects(LineString([(x0, y0), (x1, y1)]).buffer(.35, cap_style='flat')) for x0, y0, x1, y1, z0, z1 in self.fit.panes()): return 'before a window'
         lost, now = self.floors.lost(self.solid())
         if set(lost)-self.shut: return 'shuts a way'

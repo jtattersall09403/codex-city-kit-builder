@@ -122,7 +122,7 @@
   {"id": "part-bf", "piece": "watch bench", "role": "seat", "put": {"against": "arms-rack-1-wall", "along": 0.021}, "why": "the noon meal is eaten here", "user": "the watch", "pose": [-3.654, -0.872, 9.9, 1.5708], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-bg", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.3-1", "along": 0.777}, "why": "for whoever is waiting", "user": "the watch", "pose": [-3.654, 0.657, 9.9, 1.5708], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ah", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-2", "along": 0.002}, "why": "for whoever is waiting", "user": "the watch", "pose": [3.154, -5.771, 3.3, 2.615], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-am", "piece": "watch open shelf", "role": "store", "put": {"against": "wall-0.0-4", "along": 1.0}, "why": "dearer things, higher up", "pose": [3.835, -5.399, 0.0, 4.7124], "form": "thorn:FurnitureWatchOpenShelf"},
+  {"id": "part-am", "piece": "watch open shelf", "role": "store", "put": {"against": "stores-1-wall", "along": 0.786}, "why": "dearer things, higher up", "pose": [-2.963, 1.632, 9.9, 6.2367], "form": "thorn:FurnitureWatchOpenShelf"},
   {"id": "goods-part-am", "role": "goods", "put": {"on": "part-am"}, "goods": "for sale", "owner": "the watch", "amount": "some", "why": "dearer things, higher up"}
  ],
- "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "guard-post-1", "why": "a guard stands here"}, {"id": "free-c", "at": "lookout-1", "why": "kept clear for its use"}]}
+ "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "guard-post-1", "why": "a guard stands here"}, {"id": "free-c", "at": "lookout-1", "why": "kept clear for its use"}, {"id": "free-w0", "at": "zone:0.0", "wall": "e", "why": "the watch's own row of pegs runs along it"}]}

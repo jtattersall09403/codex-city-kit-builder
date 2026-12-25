@@ -38,10 +38,13 @@
   {"id": "loose-36", "edid": "MothWingMonarch", "record": "INGR", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.395, -1.009, 0.58, 4.5697], "owner": "Mirise Oren"},
   {"id": "loose-37", "edid": "AmberBee", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.26, -0.871, 1.026, 3.0622], "owner": "Mirise Oren"},
   {"id": "loose-38", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "part-ab", "goods": "goods-part-ab", "pose": [-2.605, -0.764, 0.94, 3.0622], "owner": "Mirise Oren"},
-  {"id": "loose-39", "edid": "GlazedCup01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.199, -0.875, 0.58, 2.5686], "owner": "Mirise Oren"},
-  {"id": "loose-40", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-5.696, 1.973, 1.584, 0.0], "owner": "Mirise Oren"},
-  {"id": "loose-41", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "bed-b", "pose": [-5.242, 1.242, 0.0, 4.7976], "owner": "the sick"},
-  {"id": "loose-42", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-c", "pose": [0.827, -0.227, 0.0, 6.2028], "owner": "the sick"},
-  {"id": "loose-43", "edid": "DollTurtle", "record": "MISC", "on": "bed-d", "pose": [1.541, 1.174, 0.0, 0.0449], "owner": "the sick"},
-  {"id": "loose-44", "edid": "Bucket02a", "record": "MISC", "on": "floor", "goods": "along-b", "pose": [7.928, 1.409, 0.0, 1.605], "owner": "Mirise Oren"}
+  {"id": "loose-39", "edid": "LeatherStrips", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-2.575, -0.766, 0.249, 2.9827], "owner": "Mirise Oren"},
+  {"id": "loose-40", "edid": "GlazedCup01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.199, -0.875, 0.58, 4.6863], "owner": "Mirise Oren"},
+  {"id": "loose-41", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-5.704, 1.973, 1.605, 0.0], "owner": "Mirise Oren"},
+  {"id": "loose-42", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [4.702, 0.836, 0.0, 3.178], "owner": "the sick"},
+  {"id": "loose-43", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-5.238, 1.25, 0.0, 0.1127], "owner": "the sick"},
+  {"id": "loose-44", "edid": "AmberSprigganDoll", "record": "MISC", "on": "bed-c", "pose": [0.869, -0.213, 0.014, 1.6022], "owner": "the sick"},
+  {"id": "loose-45", "edid": "XanmeerClutterPot03", "record": "STAT", "on": "bed-d", "pose": [1.768, 1.179, 0.0, 4.686], "owner": "the sick"},
+  {"id": "loose-46", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "goods": "along-b", "pose": [7.974, 1.338, 0.257, 1.5336], "owner": "Mirise Oren"},
+  {"id": "loose-47", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "floor", "goods": "along-b", "pose": [7.757, 1.719, 0.0, 2.3736], "owner": "Mirise Oren"}
  ]}

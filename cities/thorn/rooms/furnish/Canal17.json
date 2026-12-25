@@ -40,7 +40,6 @@
   {"id": "part-ag", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.179}, "why": "water is brought up at night for the morning", "pose": [3.375, -1.388, 0.0, 3.6315], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ah", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-6", "along": 0.002}, "why": "boots come off here", "user": "the gang hands", "pose": [2.582, 4.308, 0.0, 5.1289], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ai", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.367}, "why": "the papers of the house and what was saved", "pose": [1.88, -2.158, 0.0, 3.6315], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-11", "along": 0.742}, "why": "an hour lying down after the midday meal", "user": "the gang hands", "pose": [-1.723, 3.102, 0.0, 0.2204], "form": "thorn:FurnitureWatchSettle"},
-  {"id": "part-aj", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-0.0-11", "along": 1.0}, "why": "washing that dries by the fire", "pose": [-1.554, 3.056, 0.0, 0.2204], "form": "thorn:FurnitureThornDryingRack"}
+  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-11", "along": 0.742}, "why": "an hour lying down after the midday meal", "user": "the gang hands", "pose": [-1.723, 3.102, 0.0, 0.2204], "form": "thorn:FurnitureWatchSettle"}
  ],
  "left_free": []}

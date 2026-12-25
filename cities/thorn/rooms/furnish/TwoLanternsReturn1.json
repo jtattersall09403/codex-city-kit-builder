@@ -197,7 +197,7 @@
   {"id": "stack-e", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.286}, "why": "saltrice, sewn and tallied", "pose": [2.624, -5.954, 0.02, 4.3121], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "stack-f", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.929}, "why": "saltrice", "pose": [2.613, -4.209, 0.02, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "part-af", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-1.2-4", "along": 0.001}, "why": "cups, plates and the good jug", "pose": [3.034, -3.158, 6.21, 3.1416], "form": "thorn:FurnitureDresSideboard"},
-  {"id": "goods-part-af", "role": "goods", "put": {"on": "part-af"}, "goods": "kitchen", "owner": "the back household", "amount": "some", "why": "cups, plates and the good jug"},
+  {"id": "goods-part-af", "role": "goods", "put": {"on": "part-af"}, "goods": "kitchen", "owner": "the back household", "amount": "some", "why": "cups, plates and the good jug. Here: a beaker of sour beer, a crab on a plate and a pitcher of water"},
   {"id": "part-bb", "piece": "dres bench", "role": "seat", "put": {"against": "wall-1.0b-2", "along": 1.0}, "why": "boots come off here", "user": "the back household", "pose": [0.098, -2.628, 0.01, 4.7124], "form": "thorn:FurnitureDresBench"}
  ],
  "left_free": [{"id": "free-a", "at": "work-floor-1", "why": "kept clear to work on"}, {"id": "free-a", "at": "zone:1.0b", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

@@ -103,7 +103,7 @@
   {"id": "part-af", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.702}, "why": "dearer things, higher up", "pose": [-0.219, -5.44, 0.0, 3.7851], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-part-af", "role": "goods", "put": {"on": "part-af"}, "goods": "for sale", "owner": "Mehz-Ra", "amount": "some", "why": "dearer things, higher up"},
   {"id": "sign-by-s", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.1-1", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.9, 0.42, 5.272, 3.1416], "form": "thorn:FurnitureReedStar"},
-  {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.5}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [1.364, -0.526, 0.0, 0.0], "form": "thorn:FurnitureReedShelf"},
+  {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.786}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [3.239, -0.526, 0.0, 0.0], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Mehz-Ra", "amount": "full", "why": "in daily use", "serves": ["homes"]}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "map-table-1", "why": "the plan covers the whole table, and the crews stand round it"}, {"id": "free-c", "at": "work-floor-1", "why": "kept clear to work on"}]}

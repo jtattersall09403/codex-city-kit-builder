@@ -131,8 +131,7 @@
   {"id": "part-bl", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-0.0d-2", "along": 1.0}, "why": "washing that dries by the fire", "pose": [0.933, 0.025, 0.0, 3.1892], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "part-ar", "piece": "hall chest", "role": "container", "put": {"against": "wall-0.0b-2", "along": 0.65}, "why": "table linen", "owner": "the Temple", "contents": "household", "lock": 0, "pose": [6.229, -0.708, 0.0, 0.0476], "form": "thorn:FurnitureHallChest"},
   {"id": "part-bk", "piece": "hall settle", "role": "seat", "put": {"against": "wall-0.0-2", "along": 0.307}, "why": "for whoever has eaten", "user": "the Temple", "pose": [-3.329, -0.279, 0.0, 3.1277], "form": "thorn:FurnitureHallSettle"},
-  {"id": "part-av", "piece": "thorn screen", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.383}, "why": "keeps the draught off the table", "pose": [5.961, -6.493, 0.0, 3.1277], "form": "thorn:FurnitureThornScreen"},
   {"id": "part-ba", "piece": "thorn screen", "role": "store", "put": {"against": "wall-0.0d-4", "along": 0.851}, "why": "folded back by day", "pose": [7.618, 6.146, 0.0, 0.0787], "form": "thorn:FurnitureThornScreen"},
   {"id": "jar-a", "piece": "dunmer urn", "role": "store", "put": {"against": "berth-3-wall", "along": 0.857}, "why": "ashes waiting for a place in the shrine", "pose": [-7.35, -1.309, 0.0, 6.2693], "form": "Dragonborn.esm:03A609"}
  ],
- "left_free": [{"id": "free-a", "at": "robing-floor-1", "why": "kept clear"}]}
+ "left_free": [{"id": "free-a", "at": "robing-floor-1", "why": "kept clear"}, {"id": "free-w0", "at": "zone:0.0b", "wall": "s", "why": "the house's own painted stones run along it"}]}
