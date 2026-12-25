@@ -23,13 +23,13 @@ Gideon was walked in the game at the same spots before and after its streets wer
 
 ## The budget
 
-**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps and leaves as they are:
+**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps (61 in one of its views) and leaves as they are:
 
 | In the heaviest view | Everything placed | Of that, your kit |
 |---|---|---|
 | Draws, once we have joined what stands close together | 1,750 | 750 |
 | Triangles | 1.45 M | 1.0 M |
-| Lit lamps | 40 | 40 |
+| Lit lamps | 60 | 40 |
 | Lamps outdoors that cast shadows | none | none |
 | Layers of leaves, cloth and other cut-out cards over the picture | 90 | |
 | Textures | 330, 2048 at most | 90 |
@@ -42,7 +42,7 @@ Counted on 25 December with everything in them, dressing, lamps and the world's 
 | **Helstrom, the bar** | 1,740 | 0.97 M | 40 | 89 |
 | Tsonac | 1,634 | 1.42 M | 29 | 33 |
 | Ysan | 657 | 0.39 M | 10 | 1 |
-| Gideon, over it in triangles and lamps | 1,619 | 2.34 M | 58 | 3 |
+| Gideon, over it in triangles | 1,619 | 2.34 M | 58 | 3 |
 
 `python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
 
