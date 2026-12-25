@@ -344,6 +344,13 @@ def turns(m, at, axis, w, h, n, r, stock, row='rope', up=(0, 0, 1), col=1.):
     m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(dark, 5, 1) * np.asarray(col), True)
 
 
+def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
+    """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between."""
+    at = np.asarray(at); f, x, y = frame(at, at+np.asarray(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = np.asarray([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope
+    P = at+f*s[:, None, None]+R[:, None, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y); u = A*r/fibre.metres; u = np.broadcast_to(u, (k, sides+1))+.13*(np.arange(k)//2)[:, None]; v = np.broadcast_to(np.asarray([float(fibre.v('rope', .5 if i % 2 else .02)) for i in range(k)])[:, None], u.shape)
+    m.grid(fibre.mat, P, np.stack([u, v], -1), np.broadcast_to(np.asarray([1. if i % 2 else .5 for i in range(k)])[:, None]*col, u.shape), True, flip=True)
+
+
 def chain(m, path, stock, row, link=.09, bar=.012, col=1.):
     """Links set square to each other along a path. Each is a ring of eight, three sided: 48 triangles. Beyond 6 m away use a card."""
     P = np.asarray(path, float)
