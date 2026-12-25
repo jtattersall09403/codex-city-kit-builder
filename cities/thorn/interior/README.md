@@ -46,7 +46,7 @@ Run these in this folder with the kit's Python. Each works on every cell, or on 
 | `full.py`, `fuller.py` | how full a room is, and what brings it to the middle of its kind (`LIFE`: the parts of each life, its commonest first) |
 | `goods.py`, `loose.json` | where each loose thing would lie, for our pictures; the game's own are laid from the `goods` rows |
 | `dressed.py` | our pictures of a furnished room. Our own pieces are as exported. Held pieces and loose things are stand-ins at their measured size |
-| `worklog.py`, `worklog.json` | the work log, `../progress/WORKLOG.md` |
+| `worklog.py`, `worklog.json` | the work log, `../progress/WORKLOG-ROOMS.md` |
 | `ship.py` | the inside of the Saltrice Queen |
 | `palette.py` | the 16 texture sheets and the uses that share one by tint (`ALIAS`) |
 

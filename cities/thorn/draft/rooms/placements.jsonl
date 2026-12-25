@@ -941,8 +941,8 @@
 {"mesh":"ARGThoInCanal17Stilt_0_0_Over_w2","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal17Stilt"}
 {"mesh":"ARGThoInDoorPlank_120x220","type":"DOOR","slot":"Canal17Stilt.0.door","position":[168.7,3.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal17Stilt"}
 {"mesh":"ARGThoInOwn_lining_any_170","type":"STAT","slot":null,"position":[-150.5,133.7,0.0],"yaw":1.5708,"scale":1.0,"section":"Canal17Stilt"}
-{"mesh":"ARGThoInOven_reed","type":"STAT","slot":null,"position":[-150.5,-128.1,0.0],"yaw":1.5708,"scale":1.0,"section":"Canal17Stilt"}
-{"mesh":"ARGThoInCounter_reed_120_w2","type":"STAT","slot":null,"position":[84.0,100.1,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal17Stilt"}
+{"mesh":"ARGThoInOven_reed","type":"STAT","slot":null,"position":[150.5,135.1,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal17Stilt"}
+{"mesh":"ARGThoInCounter_reed_120_w2","type":"STAT","slot":null,"position":[84.0,-93.1,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal17Stilt"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-115.5,198.8,133.0],"yaw":3.14159,"scale":1.0,"section":"Canal17Stilt"}
 {"mesh":"ARGThoInCanal18_0_0_Walls","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal18"}
 {"mesh":"ARGThoInCanal18_0_0_Floor","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal18"}
@@ -1135,8 +1135,8 @@
 {"mesh":"ARGThoInCanal23Stilt_0_0_Floor_w2","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal23Stilt"}
 {"mesh":"ARGThoInCanal23Stilt_0_0_Over_w2","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal23Stilt"}
 {"mesh":"ARGThoInDoorPlank_120x220","type":"DOOR","slot":"Canal23Stilt.0.door","position":[168.7,3.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal23Stilt"}
-{"mesh":"ARGThoInOwn_ledge_reed_140_w2","type":"STAT","slot":null,"position":[-150.5,144.2,0.0],"yaw":1.5708,"scale":1.0,"section":"Canal23Stilt"}
 {"mesh":"ARGThoInFirepit_reed_w2","type":"STAT","slot":null,"position":[-16.406,3.5,0.0],"yaw":-1.5708,"scale":1.0,"section":"Canal23Stilt"}
+{"mesh":"ARGThoInOwn_ledge_reed_140_w2","type":"STAT","slot":null,"position":[95.9,198.8,0.0],"yaw":3.14159,"scale":1.0,"section":"Canal23Stilt"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[115.5,-191.8,133.0],"yaw":-0.0,"scale":1.0,"section":"Canal23Stilt"}
 {"mesh":"ARGThoInCanal24_0_0_Stair0_w1","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal24"}
 {"mesh":"ARGThoInCanal24_0_0_Walls_w1","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal24"}
