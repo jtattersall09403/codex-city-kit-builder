@@ -21,13 +21,13 @@ python draft.py --models                         # records, models, sheets as DD
 |---|---|
 | `bases.json` | each model: key, file, bounds, static or door |
 | `refs.jsonl` | buildings, streets, walls and fixed pieces: id, key, world position, turn in radians clockwise, scale, cell, section |
-| `planting.jsonl` | suggested trees, palms, reeds, pots and bushes, same columns. Swap for held plants or drop; nothing else depends on them |
+| `plants.json` | every plant that grows from earth, as rows for the game's own (`kits/core/lite/plants.py`): kind, soil, height, breadth. Pots, beds and tree rings are ours and bare |
 | `interactions.json` | 131 building doors by their `buildings.json` id, the ship's among them, and 2 gate doors |
 | `lamps.json` | every lit lamp; `light: true` where it should cast light. No model takes more than four |
 | `occluders.json` | upright planes inside solid walls: centre, turn, width, height |
 | `land.npz` | heights in the game's grid with a weight that falls to 0 at the edge; row 0 is north |
 | `ground-intent.json` | ground paint by plain name, and the ground build the land was cut from |
-| `reservations.json` | the Hist, two ship berths, and still water in basins with its level |
+| `reservations.json` | the Hist, two ship berths, still water in basins with its level, and the held trade signs (6) and faction banners (6) by their doors |
 | `spaces.json` | the dressing plan for 61 open spaces, 8 of them outside the streets (`outside: true`), each with the needs it `serves` |
 | `spots.json` | 65 named points for people and things: need, kind, position, turn (a person at 0 faces north) |
 | `lod.json` | full and far triangle counts for each far model |

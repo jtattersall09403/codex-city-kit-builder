@@ -152,13 +152,13 @@ def tinter(l, r):
 
 def shell(l, coarse=False):
     m = Mesh(); hang = []; r = rnd(l['id'], 'shell'); P = np.array(l['poly']); n = len(P); st = l['style']; flat = l['roof'] == 'flat'
-    wall, foot = WALL[st], FOOT[st]; z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
+    wall, foot = ('bond', 'bond') if l['id'].startswith('Moth') else (WALL[st], FOOT[st]); z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
     lean = LEAN if st in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if st == 'imperial' else 0.)
     side = [beside(l, e) for e in l['edges']]; street = [s is None for s in side]
     tint, colour = tinter(l, r)
-    top_in = [lean*H if s else 0. for s in street]; T = inset(P, top_in)
+    top_in = [lean*H if s else 0. for s in street]; T = tuck(P, top_in)
     if coarse:
-        T = inset(P, top_in)
+        T = tuck(P, top_in)
         for i in range(n):
             j = (i+1) % n; m.quad(wall, [*P[i], base], [*P[j], base], [*T[j], top], [*T[i], top], None, colour)
         cover(m, l, T, top, r, colour, street, True); return m, hang
@@ -218,17 +218,20 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
         if seen: hang.append(dict(piece=dict(temple='WallLampBowl', plank='WallLampBox', poor='WallLampReed', old='WallLampBowl').get(kind, 'WallLamp') if st != 'reed' else 'WallLampReed', at=f.at(s+d['width']/2+.62, min(2.35, l['storey_m']-.5), .02), yaw=f.yaw()))
     rain = []; bays = max(0, int((L-.9)/(2.9 if st != 'imperial' else 2.7))); mid = [L/2+(k-(bays-1)/2)*(L-.6)/max(bays, 1) for k in range(bays)]
     if bays == 0 and L > 1.9 and not d: mid = [L/2]
+    if st == 'reed' and d and bays == 1 and L > 5: mid = [1.25]          # a hut a single bay wide has its window beside the door
     awn = []; box_ = []; fins = []
     for fl in range(l['storeys']):
         y = fl*h; edge = lambda s, w: w/2+.35+LEAN*y < s < L-w/2-.35-LEAN*y
         for k, s in enumerate(mid):
             if fl == 0:
-                if d and abs(s-d['t']*L) < d['width']/2+1.45: continue
+                if d and abs(s-d['t']*L) < d['width']/2+(1.45 if st != 'reed' else 1.1): continue
                 if shop and edge(s, 2.0) and h > 2.9 and e['ground'][1]-e['ground'][0] < .7 and l['floor']-e['ground'][0] < .9:
                     if d and abs(s-d['t']*L) < d['width']/2+1.7: continue
                     o = outline('pointed' if pointed else 'round', s, .45, 1.9, 2.25, 6); holes.append(o)
                     opening(m, f, o, .62, 'ashlar', rect=lambda uv: cell(OPEN['shop'], uv), inner=.55); sill(m, f, s, .47, 2.2, 'wood'); band(m, f, o, .2, .08, 'ashlar', (0, .08), skipbase=False); awn.append(s); continue
-                if not seen: continue
+                if not seen:
+                    if e['faces'] == 'open' and st in ('tile', 'timber') and edge(s, 1.) and reach_up(f, s) < .4 and h > 2.6: shut(m, f, s, 1.3)          # a store's back over the water: shuttered, never a blank side
+                    continue
                 w, t, y0 = (.62, 1.15, 1.45) if pointed else (.85, .95, 1.15)
                 if reach_up(f, s) > y0-.45: continue
             else: w, t, y0 = (.8, 1.55, .85) if pointed else (.95, 1.15, .9)
@@ -237,13 +240,13 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if st == 'reed': o = outline('rect', s, y+y0, .9, .75)
             elif st == 'timber': o = outline('rect', s, y+y0, w, t)
             elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 4)
-            else: o = outline('pointed', s, y+y0, w, t, 4)
+            else: o = outline('pointed', s, y+y0, w, t, 3 if fl else 4)
             holes.append(o); name = dict(dres='win_amber', civic='win_amber', velothi='win_lattice', tile='win_grille', timber='win_grille', reed='louvre', imperial='win_grille')[st]
             if pointed and fl == 0: name = 'fret'
             opening(m, f, o, .26, wall if lime or st == 'imperial' else 'wood', rect=lambda uv, q=name: cell(OPEN[q], uv))
             # Surround: a stone mould on lime walls, a wooden frame on timbered ones.
             if lime and pointed: band(m, f, o, .11, .06, 'ashlar', (0, .05))
-            elif st in ('tile', 'timber'): band(m, f, o, .09, .05, 'wood', (.3, .35))
+            elif st in ('tile', 'timber', 'reed'): band(m, f, o, .09, .05, 'wood', (.3, .35))
             elif st == 'imperial': band(m, f, o, .2, .05, 'ashlar', (0, .1))
             rain.append((s-w/2-.15, s+w/2+.15, y+y0-.12, min(1.7, y+y0-.2))); sill(m, f, s, y+y0, w+.3, 'ashlar' if lime or st == 'imperial' else 'wood')
             if st in ('tile', 'timber') and fl and w > .7:
@@ -287,8 +290,9 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             strip(m, f, s, y0, f.H, .2)
         for y in ([h] if l['storeys'] > 1 else [])+([2*h] if l['storeys'] > 2 else [])+[f.H-.12]: rail(m, f, 0, L, y, .2)
     if st == 'reed':
-        for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, 0, f.H, .17)
+        for s in (.1, L-.1, *[(a+b)/2 for a, b in zip(mid, mid[1:])]): strip(m, f, s, d['height']+.15 if d and abs(s-d['t']*L) < d['width']/2+.25 else 0, f.H, .17)          # a post over a door stops at its head
         rail(m, f, 0, L, f.H-.1, .16)
+        if not d: rail(m, f, 0, L, .52, .13)
 
 
 def reach_up(f, s):
@@ -344,21 +348,29 @@ def sill(m, f, s, y, w, mat):
     m.quad(mat, f.at(a, y-.12), q[0], q[3], f.at(a, y)); m.quad(mat, q[1], f.at(b, y-.12), f.at(b, y), q[2])
 
 
-def board(m, f, s, y, w, t, swing=1):
-    a, b = s-w/2, s+w/2; oa, ob = (.03, .03+w*.34) if swing > 0 else (.03+w*.34, .03); e = .045          # hung on the window side, standing a little open
+def shut(m, f, s, y, w=1., t=1.05):
+    """A light with both leaves closed: a frame, a sill and two shutters flat on the wall. No glass is lit behind it, so the room inside need not have it."""
+    [board(m, f, s+g*w/4, y, w/2-.01, t, g, 0.) for g in (-1, 1)]; [strip(m, f, s+g*(w/2+.05), y-.02, y+t+.06, .11, .09) for g in (-1, 1)]; rail(m, f, s-w/2-.1, s+w/2+.1, y+t+.06, .13, .10); sill(m, f, s, y, w+.3, 'wood')
+
+
+def board(m, f, s, y, w, t, swing=1, ajar=.34):
+    a, b = s-w/2, s+w/2; oa, ob = (.03, .03+w*ajar) if swing > 0 else (.03+w*ajar, .03); e = .045          # hung on the window side, standing a little open
     p, q, u, v = f.at(a, y, oa+e), f.at(b, y, ob+e), f.at(b, y+t, ob+e), f.at(a, y+t, oa+e); c = OPEN['shutter']; m.quad('openings', p, q, u, v, cell(c, [(0, 0), (1, 0), (1, 1), (0, 1)]))
     P, Q, U, V = f.at(a, y, oa), f.at(b, y, ob), f.at(b, y+t, ob), f.at(a, y+t, oa); m.quad('openings', Q, P, V, U, cell(c, [(1, 0), (0, 0), (0, 1), (1, 1)]), .55); edge = cell(c, [(.03, .1), (.05, .1), (.05, .9), (.03, .9)])
     for k in ((P, p, v, V), (q, Q, U, u), (v, u, U, V), (P, Q, q, p)): m.quad('openings', *k, edge, .7)
 
 
 def balcony(m, f, s, y, w=2.1, d=.85):
+    """A stone balcony: a floor slab with a lip, carved panels set back between corner piers, a coping that overhangs both ways."""
     a, b = s-w/2, s+w/2; F = lambda x, h, o: f.at(x, h, o)
-    m.quad('ashlar', F(a, y, d), F(b, y, d), F(b, y+.18, d), F(a, y+.18, d)); m.quad('ashlar', F(a, y, 0), F(b, y, 0), F(b, y, d), F(a, y, d), None, .45); m.quad('ashlar', F(a, y+.18, d), F(b, y+.18, d), F(b, y+.18, 0), F(a, y+.18, 0))
-    uv = lambda k: cell(RELIEF['panel'], [(0, 0), (k, 0), (k, 1), (0, 1)])
-    m.quad('relief', F(a, y+.18, d), F(b, y+.18, d), F(b, y+.95, d), F(a, y+.95, d), uv(1)); m.quad('relief', F(b, y+.18, d-.12), F(a, y+.18, d-.12), F(a, y+.95, d-.12), F(b, y+.95, d-.12), uv(1), .7)
-    for x, g in ((a, 1), (b, -1)):
-        q = [F(x, y, 0), F(x, y, d), F(x, y+.95, d), F(x, y+.95, 0)]; m.quad('relief', *(q if g > 0 else q[::-1]), uv(.4)); q = [F(x+g*.12, y+.18, d-.12), F(x+g*.12, y+.18, 0), F(x+g*.12, y+.95, 0), F(x+g*.12, y+.95, d-.12)]; m.quad('relief', *(q if g > 0 else q[::-1]), uv(.4), .7)
-    m.quad('ashlar', F(a, y+.95, d), F(b, y+.95, d), F(b, y+.95, d-.12), F(a, y+.95, d-.12))
+    def bar(x0, x1, y0, y1, o0, o1, mat='ashlar', col=.95, faces='flrtbk', uv=None):          # a block standing on the wall's own frame: front, left, right, top, under, back
+        P = dict(f=[(x0, y0, o1), (x1, y0, o1), (x1, y1, o1), (x0, y1, o1)], l=[(x0, y0, o0), (x0, y0, o1), (x0, y1, o1), (x0, y1, o0)], r=[(x1, y0, o1), (x1, y0, o0), (x1, y1, o0), (x1, y1, o1)], t=[(x0, y1, o1), (x1, y1, o1), (x1, y1, o0), (x0, y1, o0)], b=[(x0, y0, o0), (x1, y0, o0), (x1, y0, o1), (x0, y0, o1)], k=[(x1, y0, o0), (x0, y0, o0), (x0, y1, o0), (x1, y1, o0)])
+        for k in faces: m.quad(mat, *(F(*q) for q in P[k]), uv, col*dict(f=1., l=.9, r=.9, t=1.05, b=.5, k=.8)[k])
+    uv = lambda k: cell(RELIEF['panel'], [(0, .1), (k, .1), (k, .95), (0, .95)]); bar(a-.07, b+.07, y, y+.18, 0, d+.07, faces='flrtb'); bar(a, b, y+.18, y+.82, d-.11, d-.03, 'relief', .95, 'fk', uv(1))
+    for x0, x1 in ((a+.03, a+.11), (b-.11, b-.03)): bar(x0, x1, y+.18, y+.82, 0, d-.1, 'relief', .95, 'lr', uv(.4))
+    for x0 in (a-.01, b-.21): bar(x0, x0+.22, y+.18, y+.84, d-.21, d+.01, faces='flrk')          # piers at the corners
+    bar(a-.06, b+.06, y+.82, y+.95, d-.19, d+.06)
+    for x0 in (a-.06, b-.19): bar(x0, x0+.25, y+.82, y+.95, 0, d-.19, faces='lrtb')
     for x in (s-w*.32, s+w*.32):       # stepped corbels
         fin_ = [F(x-.1, y-.55, 0), F(x+.1, y-.55, 0), F(x+.1, y, d*.8), F(x-.1, y, d*.8)]; m.quad('ashlar', *fin_, None, .6)
         for g in (-1, 1): q = [F(x+g*.1, y-.55, 0), F(x+g*.1, y, 0), F(x+g*.1, y, d*.8)]; m.poly('ashlar', q if g < 0 else q[::-1], None, .7)
@@ -381,11 +393,25 @@ def hull(P):
     return np.array(sh.orient_polygons(Polygon(P).convex_hull).exterior.coords)[:-1]
 
 
+def blunt(Q, least=50., cut=.6):
+    """An outline with its sharp corners cut across: the eave of a corner of 30 degrees runs 2 m out past the wall, a spike. The cut stays inside the eave, so the wall below is still covered."""
+    out = []
+    for i, q in enumerate(Q):
+        a, b = Q[i-1]-q, Q[(i+1) % len(Q)]-q; A, B = np.hypot(*a), np.hypot(*b)
+        out += [q+a/A*cut, q+b/B*cut] if (a @ b)/(A*B) > math.cos(math.radians(least)) and min(A, B) > 3*cut else [q]
+    return np.array(out)
+
+
+def ends(Q):
+    """The two walls of an outline a ridge runs between: the shortest, and the one that best faces away from it."""
+    e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); i = min(range(len(Q)), key=lambda k: Ls[k]); return i, max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k])
+
+
 def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     """Roof of a lot."""
     kind = l['roof']; n = len(T); st = l['style']
     if kind == 'flat':
-        deck = top-.95; I = inset(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
+        deck = top-.95; I = tuck(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
         for i in range(n):
             j = (i+1) % n; m.quad('plaster', [*I[j], deck], [*I[i], deck], [*I[i], top], [*I[j], top], None, colour*.8)
             m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], strip_uv(T, i, 'blue' if r2 else 'wine'), 1.)
@@ -394,29 +420,55 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
             a, b = TRIM['wine'][:2]; ringstrip(m, T, top-.42, top-.04, .07, 'trim', (a, b), street)
             if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)
             for i in range(n):          # corner posts
-                if street[i] or street[i-1]:
-                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, 'b', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
+                if (street[i] or street[i-1]) and turns(T, i):
+                    q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('ashlar', [*q, top-.74], (.40, .40, .25), yaw, .85, 1.8, 't'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, '', [(0, .02), (.18, .02), (.18, .11), (0, .11)])
             Pg = Polygon(I); c = Pg.representative_point(); hang.append(dict(piece='RoofTerrace', at=np.array([c.x, c.y, deck]), yaw=0, poly=I, area=Pg.area, seed=l['id']))
         return
     Q = hull(T); e = np.roll(Q, -1, 0)-Q; Ls = np.hypot(*e.T); gables = ()
     if kind in ('gable', 'barrel') and len(Q) >= 4:
         # Gable the two shortest opposed edges, so the ridge runs the long way.
-        i = min((k for k in range(len(Q))), key=lambda k: Ls[k]); j = max((k for k in range(len(Q)) if k != i), key=lambda k: -(e[k] @ e[i])/(Ls[k]*Ls[i])-.02*Ls[k]); gables = (i, j)
+        gables = ends(Q)
+        if kind == 'gable' and (e[gables[0]] @ e[gables[1]])/(Ls[gables[0]]*Ls[gables[1]]) > -.7: gables = (); Q = blunt(Q)          # no two walls face away from each other: a roof forced on it ends in half a gable, so it slopes to every side
     over = dict(gable=.65, hip=.55, thatch=.7, barrel=.25)[kind]; R = reach(inset(Q, -over), gables)
     if kind == 'gable':
-        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else .6, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))
-    elif kind == 'hip': rise = min(3.0, R*.62); sec = lambda d: rise*d/R; roof(m, Q, top, sec, 'tile', over, gables, (0., R+1), 0., tails=0 if coarse else .7)
+        rise = min(3.3, R*.78); sec = lambda d: rise*(.55*(d/R)+.45*(d/R)**2.1); top_, R = roof(m, Q, top, sec, 'tile', over, gables, (0., R*.4, R*.75, R+1), .35, wall='plaster' if st == 'tile' else 'wood', tails=0 if coarse else 1.05, verge=None if coarse else ('trim', *TRIM['blue' if sum(map(ord, l['id'])) % 2 else 'wine'][:2]))
+    elif kind == 'hip': rise = min(3.0, R*.62); sec = lambda d: rise*d/R; roof(m, Q, top, sec, 'tile', over, gables, (0., R+1), 0., tails=0 if coarse else 1.05)
     elif kind == 'thatch': rise = min(3.1, R*.95); sec = lambda d: rise*math.sin(min(d/R, 1)*math.pi/2)**.85; roof(m, Q, top, sec, 'thatch', over, gables, (0., R*.3, R*.65, R+1), 0., .32, 'thatch')
     else: rise = min(2.6, R*.8); sec = lambda d: rise*math.sqrt(max(0, 1-(1-min(d/R, 1))**2)); roof(m, Q, top, sec, 'glaze', over, gables, (0., R*.08, R*.3, R*.6, R+1), 0., .2, 'trim', wall='plaster')
     if coarse: return
+    for t in eaves(Q, T): m.tris('wood', np.column_stack((t[::-1], np.full(3, top-.02)))[None], (t[::-1]/2.)[None], np.full((1, 3, 3), .5))
     if kind in ('gable', 'hip'):
-        for a, b in ridges(Q, gables, over, sec, top):
-            if math.dist(a, b) > .6: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9)
+        for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
+            if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9, ends=True)
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
     if kind == 'barrel':          # a glazed ridge between two spires
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
         for i in gables: finial(m, Q, i, gables, over, sec, top, st)
+
+
+def tuck(P, d):
+    """`inset`, but a side shorter than the inset takes up closes to a point: left to itself it comes out the other way round, and its parapet hangs outside the house."""
+    P = np.asarray(P, float); I = inset(P, d); n = len(P)
+    for i in range(n):
+        j = (i+1) % n
+        if (I[j]-I[i]) @ (P[j]-P[i]) < 0: u = (P[j]-P[i])/np.hypot(*(P[j]-P[i]))*.002; c = (I[i]+I[j])/2; I[i], I[j] = c-u, c+u          # never quite nothing: a moulding is run along each side
+    return I
+
+
+def turns(T, i, least=1.3):
+    """Whether two walls of some length meet at corner i at an angle: a corner stands a post, a rounded front of short faces does not."""
+    a, b = T[i]-T[i-1], T[(i+1) % len(T)]-T[i]; A, B = np.hypot(*a), np.hypot(*b); return min(A, B) > least and (a[0]*b[1]-a[1]*b[0])/(A*B) > .5
+
+
+def eaves(Q, T):
+    """The roof stands on the plain outline Q. Where the wall T steps in from it, the underside is boarded over: triangles, counter-clockwise from above."""
+    out = []
+    for p in sh.get_parts(Polygon(Q).difference(Polygon(T).buffer(-.03))):
+        if p.geom_type != 'Polygon' or p.area < .06: continue
+        p = p.buffer(-.02, join_style=2).buffer(.02, join_style=2)          # not the hair-thin strip where wall and outline are one
+        for t in sh.get_parts(sh.constrained_delaunay_triangles(p)): q = np.array(sh.orient_polygons(t).exterior.coords)[:3, :2]; out.append(q)
+    return out
 
 
 def finial(m, Q, i, gables, over, sec, top, st):

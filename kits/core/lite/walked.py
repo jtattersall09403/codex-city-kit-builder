@@ -12,7 +12,7 @@
 3. No solid hangs where the air is drawn clear. Over each walked point, from the knee to the crown of the head, no collision
    stands more than a skin below the lowest thing drawn: a roof's block lower than its stones shuts the way under it.
 
-    python kits/core/lite/walked.py <city>        # faults 1 and 3 on the last export: its game files, where refs.jsonl puts them,
+    python kits/core/lite/walked.py <city or draft folder>        # faults 1 and 3 on the last export: its game files, where refs.jsonl puts them,
                                                   # walked from every standing point of spots.json and from in front of every door
 """
 import numpy as np
@@ -209,9 +209,11 @@ def exported(draft):
             q = readback.model(files[k]); t, roof = parts(q['drawn'].items()); made[k] = t, q['solid'], roof
         t, s, roof = made[k]; size = [size]*3 if np.isscalar(size) else size; out.append(stand(k, t, s, (k, *((np.array(at)-O)/U), -turn, None, *size), roof))
     f = d/'heights.json'; g = json.loads(f.read_text()) if f.exists() else {}
-    if {'x0', 'y0', 'step', 'z'} <= set(g):
-        z = np.array(g['z'], float); y, x = np.meshgrid(g['y0']+np.arange(z.shape[0])*g['step'], g['x0']+np.arange(z.shape[1])*g['step'], indexing='ij'); v = np.stack((x, y, z), -1)
-        a, b, c, e = v[:-1, :-1], v[:-1, 1:], v[1:, 1:], v[1:, :-1]; T = np.concatenate([np.stack(q, 2).reshape(-1, 3, 3) for q in ((a, b, c), (a, c, e))]); out.append(dict(name='the ground', drawn=T, solid=T, stair=True))
+    if (d/'land.npz').exists() and not g: q = np.load(d/'land.npz'); g = dict(z=(q['z']-O[2])/U, x=(q['x']-O[0])/U, y=(q['y']-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
+    elif {'x0', 'y0', 'step', 'z'} <= set(g): g = dict(z=np.array(g['z'], float), y=g['y0']+np.arange(len(g['z']))*g['step'], x=g['x0']+np.arange(len(g['z'][0]))*g['step'])
+    if 'x' in g:
+        y, x = np.meshgrid(g['y'], g['x'], indexing='ij'); v = np.stack((x, y, g['z']), -1)
+        a, b, c, e = v[:-1, :-1], v[:-1, 1:], v[1:, 1:], v[1:, :-1]; T = np.concatenate([np.stack(q, 2).reshape(-1, 3, 3) for q in ((a, b, c), (a, c, e))]); out.append(dict(name='the ground', drawn=T[:0] if 'under' in g else T, solid=T, stair=True))
     seeds = [(np.array(p)-O)/U for p in [s['at'] for s in spots if s.get('kind') == 'stand' and len(s.get('at') or ()) == 3]+doors_]
     return out, seeds, gone
 
@@ -219,7 +221,7 @@ def exported(draft):
 def main(a):
     """The faults of one city's last export, printed; how many."""
     from pathlib import Path
-    placed, seeds, gone = exported(Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'); P, soft, _ = report(placed, seeds, skin=DEEP) if seeds else (np.zeros((0, 3)), [], [])
+    d = Path(a[0]); placed, seeds, gone = exported(d if (d/'refs.jsonl').exists() else Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'); P, soft, _ = report(placed, seeds, skin=DEEP) if seeds else (np.zeros((0, 3)), [], [])
     if gone: print('no model of ours for', len(gone), 'kinds of thing placed:', ', '.join(sorted(gone)[:6]))
     if not len(P): print('nobody can walk anywhere: no standing point stands on a floor'); return 1
     bad = [f'a foot falls through: {n}, {k} walked points, one at ({at[0]:.1f}, {at[1]:.1f}, {at[2]:.1f})' for n, k, at in soft]+hung(low(placed, P)); print('\n'.join([*bad, f'{len(P):,} walked points from {len(seeds)} standing points and doors, {len(bad)} faults'])); return len(bad)

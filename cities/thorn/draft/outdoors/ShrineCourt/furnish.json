@@ -1,7 +1,7 @@
 {
  "room": "ShrineCourt",
  "about": "offerings along the walls, mats for those who kneel; the pool's edge stays clear",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "rugs-1-goods",
@@ -33,7 +33,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the shrine's priests",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    2.891,
+    -4.468,
+    -0.0,
+    5.4105
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -42,5 +49,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

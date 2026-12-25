@@ -1,7 +1,7 @@
 {
  "room": "TempleWalk",
  "about": "the procession passes between jars of flower water",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -43,5 +43,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

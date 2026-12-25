@@ -1,7 +1,7 @@
 {
  "room": "WeighYard",
  "about": "saltrice waits by the wall to be weighed; the cook feeds the porters",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -75,10 +75,10 @@
    "put": {
     "on": "stall-3"
    },
-   "goods": "kitchen",
+   "goods": "for sale",
    "owner": "the grain porters",
-   "amount": "full",
-   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: salt piles, coin purse, scales"
   },
   {
    "id": "stall-3-tier1-goods",
@@ -86,7 +86,7 @@
    "put": {
     "on": "stall-3-tier1"
    },
-   "goods": "kitchen",
+   "goods": "for sale",
    "owner": "the grain porters",
    "amount": "some",
    "why": "the show behind the seller"
@@ -97,65 +97,10 @@
    "put": {
     "on": "stall-3-tier2"
    },
-   "goods": "kitchen",
+   "goods": "for sale",
    "owner": "the grain porters",
    "amount": "some",
    "why": "the show behind the seller"
-  },
-  {
-   "id": "bench-1",
-   "piece": "bench",
-   "role": "seat",
-   "put": {
-    "fills": "bench-1-spot"
-   },
-   "user": "the grain porters",
-   "why": "somewhere to sit and wait"
-  },
-  {
-   "id": "small-table-1",
-   "piece": "small table",
-   "role": "table",
-   "put": {
-    "fills": "small-table-1-spot"
-   },
-   "user": "the grain porters",
-   "why": "where the reckoning is done"
-  },
-  {
-   "id": "small-table-1-stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "small-table-1",
-    "side": "front"
-   },
-   "user": "the grain porters",
-   "why": "whoever works at the table"
-  },
-  {
-   "id": "small-table-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "small-table-1"
-   },
-   "goods": "papers",
-   "owner": "the grain porters",
-   "amount": "some",
-   "why": "the day's counting"
-  },
-  {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
-   "put": {
-    "fills": "store-barrel-1-spot"
-   },
-   "user": "the grain porters",
-   "why": "what they use through the day, kept by them",
-   "owner": "the grain porters",
-   "contents": "food",
-   "lock": 0
   }
  ],
  "left_free": [
@@ -164,5 +109,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

@@ -1,7 +1,7 @@
 {
  "room": "SmithYard",
  "about": "coal by the forge wall, quench water, iron come in by the bale",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "store-barrel-1",
@@ -14,7 +14,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the smith",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    -1.606,
+    2.889,
+    0.001,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -23,5 +30,6 @@
    "at": "zone:A",
    "why": "the smith's and Huzei's places"
   }
- ]
+ ],
+ "narrow": []
 }

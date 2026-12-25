@@ -31,6 +31,7 @@ def ring(p): return np.array(p.simplify(.01).exterior.coords)[:-1, :2]
 
 def slab(m, g, z, thick=.4, cell=None, slack=.985):
     """Walkable ground: blocks whose tops follow z(x, y)."""
+    if g.is_empty: return
     a, b, c, d = g.bounds; cells = [g] if cell is None else [g & box(x, y, x+cell, y+cell) for x in np.arange(math.floor(a/cell)*cell, c, cell) for y in np.arange(math.floor(b/cell)*cell, d, cell)]
     for q in cells:
         for p in convex_parts(q, slack):

@@ -17,6 +17,7 @@ cure is taste. `cured --picture NEW` has the new picture read again; `meant` ans
 the brief means so, with the brief's line, and leaves the reading as it is. Broken fails: cure it, or, where what is left is
 real but small, ask for the lead's ruling, written with `left`; no session gives it to itself. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
+`check` also walks the last export and prints where a foot sinks or something undrawn stops it; those lines fail nothing.
 `add` takes no picture of a room or a place whose spaces stand bare, and `check` fails while a solved material is laid another
 way (tools/solved.py) or a built space is not furnished (tools/furnished.py). These are working pictures for the reader. The
 ones people are shown are drawn on the game's side, with the game's own pieces in place.
@@ -132,6 +133,18 @@ def costs(city, draft):
     return ['cost: '+b for b in cost.faults(city, draft)]
 
 
+def walk(draft):
+    """Prints where a walker of the last export sinks or is stopped by nothing drawn (kits/core/lite/walked.py). To look at, never a gate: a solid a little
+    over a parapet or a ledge nobody climbs is meant. So a walk that cannot be made says so and stops nothing."""
+    if not (Path(draft)/'refs.jsonl').exists() or not (Path(draft)/'Data').is_dir(): print('the walk: not made, no export of an outside is here'); return
+    sys.path.insert(0, str(ROOT/'kits/core'))
+    print('the walk, each line to look at: cure what a player meets, and leave what is meant', flush=True)
+    try:
+        from lite import walked
+        walked.main([str(Path(draft).resolve())])
+    except Exception as e: print(f'the walk: not made, {type(e).__name__}: {e}')
+
+
 def message(draft):
     """The reader's whole message: each unread picture with its kind of place, the yardsticks, the form of a row."""
     rows = [r for r in load(draft) if not r.get('read')]; kinds = sorted({r['kind'] for r in rows if r.get('kind') in KIND})
@@ -171,6 +184,7 @@ def main(argv):
     p.add_argument('--rooms', action='store_true', help='the rooms alone: the outside is another branch\'s to hand over')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
+        if not a.rooms: walk(draft)
         got = faults(draft, a.rooms)+rules(draft)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0

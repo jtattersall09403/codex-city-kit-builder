@@ -62,6 +62,118 @@
   ]
  },
  {
+  "role": "sign",
+  "trade": "smith",
+  "door": "WestForge.0.door",
+  "at": [
+   202902.99,
+   164493.33,
+   434.0
+  ],
+  "turn": 0.60553,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "inn",
+  "door": "DockTavern.0.door",
+  "at": [
+   216532.8,
+   164459.96,
+   365.4
+  ],
+  "turn": 0.0,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "alchemist",
+  "door": "ResinShop.1.door",
+  "at": [
+   209749.61,
+   161420.01,
+   394.1
+  ],
+  "turn": 2.20894,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "spell seller",
+  "door": "ConclaveOne.0.door",
+  "at": [
+   210076.04,
+   167929.21,
+   1603.7
+  ],
+  "turn": 2.92286,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "general trader",
+  "door": "StoneMarket.0.door",
+  "at": [
+   213275.15,
+   162743.7,
+   337.4
+  ],
+  "turn": 4.71239,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "sign",
+  "trade": "hunter",
+  "door": "HideStore.0.door",
+  "at": [
+   215941.3,
+   165977.56,
+   449.4
+  ],
+  "turn": 0.0,
+  "size": [
+   0.5,
+   0.8
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
+  "role": "banner",
+  "owner": "House Cardruhn",
+  "door": "Cardruhn.0.door",
+  "at": [
+   209399.05,
+   163701.04,
+   394.1
+  ],
+  "turn": 0.54042,
+  "size": [
+   0.8,
+   1.5
+  ],
+  "why": "flat on the wall by the door it speaks for"
+ },
+ {
   "role": "water",
   "key": "ARGThoCistern",
   "at": [

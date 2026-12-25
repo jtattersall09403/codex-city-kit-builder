@@ -55,3 +55,13 @@ def test_rooms_beside_the_draft_folder_are_asked_for_too(tmp_path):
     assert 'room in no picture: Cellar' in H.faults(d)
     H.main(['add', str(d), '--picture', 'g/c.jpg', '--room', 'Cellar']); H.main(['read', str(d), 'c.jpg', 'good'])
     assert H.faults(d) == []
+
+
+def test_the_walk_is_told_and_fails_nothing(tmp_path, capsys, monkeypatch):
+    from lite import walked
+    H.walk(tmp_path); assert 'not made' in capsys.readouterr().out
+    (tmp_path / 'refs.jsonl').write_text(''); (tmp_path / 'Data').mkdir()
+    monkeypatch.setattr(walked, 'main', lambda a: print('a solid hangs in the way') or 27)
+    H.walk(tmp_path); assert 'a solid hangs' in capsys.readouterr().out
+    monkeypatch.setattr(walked, 'main', lambda a: 1 / 0)
+    H.walk(tmp_path); assert 'ZeroDivisionError' in capsys.readouterr().out

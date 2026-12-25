@@ -11,7 +11,7 @@ from lite.mesh import Mesh, Face, inset, TILE
 from lite.parts import outline, opening, band, panel, ringstrip, roof
 from lime import walled
 from ground import district, QUAY, QUAY_Z, SITE
-from plan import FORT_Z
+from plan import FORT_Z, AWAY
 import streets
 
 DECK = 2.4
@@ -53,7 +53,7 @@ def flight(m, c, yaw, w, z0, z1, run=.36, mat='ashlar', cheeks=True):
     for g in (-1, 1):
         a, b = P(0, g*w/2, 0), P(e, g*w/2, 0); q = [[*a[:2], z0-1.6], [*b[:2], z0-1.6], [*b[:2], z0+.35], [*a[:2], z1+.35]]; m.quad(mat, *(q if g < 0 else q[::-1]), None, .8)
         if cheeks:
-            o = P(0, g*(w/2+.35), 0), P(e, g*(w/2+.35), 0); q = [[*o[0][:2], z0-1.6], [*o[1][:2], z0-1.6], [*o[1][:2], z0+.35], [*o[0][:2], z1+.35]]; m.quad(mat, *(q if g < 0 else q[::-1]), None, .8)
+            o = P(0, g*(w/2+.35), 0), P(e, g*(w/2+.35), 0); q = [[*o[0][:2], z0-1.6], [*o[1][:2], z0-1.6], [*o[1][:2], z0+.35], [*o[0][:2], z1+.35]]; m.hull([[*x[:2], h] for x, h in ((a, z1), (o[0], z1), (b, z0), (o[1], z0)) for h in (h-1., h+.35)]); m.quad(mat, *(q if g < 0 else q[::-1]), None, .8)
             t = [[*a[:2], z1+.35], [*o[0][:2], z1+.35], [*o[1][:2], z0+.35], [*b[:2], z0+.35]]; m.quad(mat, *(t[::-1] if g > 0 else t)); q = [[*b[:2], z0-1.6], [*o[1][:2], z0-1.6], [*o[1][:2], z0+.35], [*b[:2], z0+.35]]; m.quad(mat, *(q[::-1] if g < 0 else q)); q = [[*a[:2], z0], [*o[0][:2], z0], [*o[0][:2], z1+.35], [*a[:2], z1+.35]]; m.quad(mat, *(q if g < 0 else q[::-1]))
     return e
 
@@ -100,30 +100,37 @@ def lowquay():
     """The carved hall's landing south of the bridge, with steps down from the water gate."""
     m = Mesh(); P = np.array(QUAY); P = ring(Polygon(P)); g = Polygon(P); hall = box(*[a+b for a, b in zip((-12.5, -117., .5, -107.4), (.1, .1, -.1, -.1))])
     quaywall(m, P, QUAY_Z, gaps=[i for i in range(len(P)) if (P[i][0] < -12 and P[(i+1) % len(P)][0] < -12)], strip='fretstone'); hang = []
-    pave(m, g.difference(hall), QUAY_Z, 'flags')
-    flight(m, (-9.6, -97.1), -math.pi/2, 5.2, QUAY_Z, DECK, .38)
+    pave(m, g.difference(hall.buffer(-.9, join_style=2)), QUAY_Z, 'flags')
+    flight(m, (-9.6, -97.1), -math.pi/2, 5.2, QUAY_Z+.015, DECK, .38)
     m.box('ashlar', (-9.6, -96.9, QUAY_Z-.5), (6., .5, DECK-QUAY_Z+.5), 0, .8, 1., 'b')
     flight(m, (9.3, -109.), 0., 4.4, -.6, QUAY_Z, .36); flight(m, (-3., -124.), -math.pi/2, 4., .9, QUAY_Z, .36)
     for a, b in (((9.4, -118.), (9.4, -111.8)), ((9.4, -106.2), (9.4, -101.)), ((9.4, -101.), (6.2, -97.2)), ((4., -124.), (9.4, -118.))): low(m, a, b, QUAY_Z, .6, .4)
     # Flower blocks at the corners and lamp plinths.
-    for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1.))
+    for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1., owner='square|bed'))
     for x, y in ((3.2, -104.6), (3.2, -119.6), (8.6, -112.2)): hang.append(dict(piece='LampPost', at=np.array([x, y, QUAY_Z]), yaw=0.))
     hang.append(dict(piece='Stele', at=np.array([-1.6, -103., QUAY_Z]), yaw=0., scale=.74)); 
-    for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-8., -121.), (3., -122.)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))
+    for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-6.4, -119.8), (.2, -120.2)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))
     return m, hang
 
 
 def stilts():
     """Plank deck and piles of the reed row."""
-    m = Mesh(); d = shape(district()['waterfront']['deck']); x0, y0, x1, y1 = d.bounds; x1 += .9; z = DECK
+    m = Mesh(); d = shape(district()['waterfront']['deck']); x0, y0, x1, y1 = d.bounds; x1 += .9; z = DECK-.012
     for y in np.arange(y0, y1-.1, 5): m.quad('wood', (x0, y, z), (x1, y, z), (x1, min(y+5, y1), z), (x0, min(y+5, y1), z), [(y/2, x0/2), (y/2, x1/2), ((y+5)/2, x1/2), ((y+5)/2, x0/2)], .85); m.solid(((x0+x1)/2, y+2.5, z-.15), (x1-x0, 5, .3))
     m.quad('wood', (x1, y0, z-.35), (x1, y1, z-.35), (x1, y1, z), (x1, y0, z), None, .8); m.quad('wood', (x1, y1, z-.35), (x0, y1, z-.35), (x0, y1, z), (x1, y1, z), None, .8); m.quad('wood', (x1, y0, z-.3), (x0, y0, z-.3), (x0, y1, z-.3), (x1, y1, z-.3), None, .4)
     for y in np.linspace(y0+.6, y1-.4, 14):
-        for x in (x1-.15, -8.6): m.lathe('bark', (x, y, -2.8), [(.16, 0), (.13, 2.8+z-.05+(.95 if x > -6 else -.25))], 5, .8)
+        for x in (x1-.15, -8.6): m.lathe('bark', (x, y, -2.8), [(.16, 0), (.13, 2.8+z-.05+(.95 if x > -6 else -.25)), (.0, 2.8+z-.04+(.95 if x > -6 else -.25))], 6, .8)
         m.beam('wood', (x0+.5, y, z-.45), (x1, y, z-.45), .16, .2, .6)
     for h in (.45, .85): m.beam('wood', (x1-.15, y0+.6, z+h), (x1-.15, y1-.4, z+h), .09, .1, .9)
     m.solid((x1-.12, (y0+y1)/2, z+.5), (.15, y1-y0, 1.)); hang = []
     for y in (y0+7, y0+20): jetty(m, (x1, y), 0., 5.5, 1.7); hang.append(dict(piece='Skiff', at=np.array([x1+3.6, y+2.1, -.02]), yaw=.1))
+    import plan, wares as W          # what a fishing household keeps at its door, hard against the wall: 1 m of the walk stays clear
+    for i, l in enumerate(sorted((l for b in plan.buildings().values() if b['district'] == 'StiltRow' for l in b['lots']), key=lambda l: l['poly'][0][1])):
+        ys = [q[1] for q in l['poly']]; yc, x0 = (min(ys)+max(ys))/2, max(q[0] for q in l['poly']); put = lambda k, s, d_, z_=0., a_=0.: m.add(k, (x0+d_, yc+s, z+z_), math.pi/2+a_)
+        if i == 0: put(W.netting(1), -1.75, .24); put(W.coil(.24), 2.45, .34)
+        elif i == 1: put(W.barrel(.8, .27, 2, 'salt'), 2.45, .34); put(W.trays(3), 1.95, .02, .55); put(W.basket(None, .25, .34, True, 4), -1.2, .33)
+        elif i == 2: put(W.drying(5, 1.3), -2.2, .03, 1.35); put(W.nest(6), 2.5, .36); put(W.pail(7), 1.95, .28, 0., .4)
+        else: put(W.rolls(8), 2.4, .06); put(W.netting(9), -1.75, .24); put(W.coil(.2), -2.6, .30)
     return m, hang
 
 
@@ -132,8 +139,10 @@ def jetty(m, a, yaw, L, w, z=DECK, foot=-3.2):
     m.quad('wood', P(0, -w/2, z), P(L, -w/2, z), P(L, w/2, z), P(0, w/2, z), [(0, 0), (0, L/2), (w/2, L/2), (w/2, 0)], .85); m.quad('wood', P(0, w/2, z-.22), P(L, w/2, z-.22), P(L, -w/2, z-.22), P(0, -w/2, z-.22), None, .4)
     for g in (-1, 1): q = [P(0, g*w/2, z-.22), P(L, g*w/2, z-.22), P(L, g*w/2, z), P(0, g*w/2, z)]; m.quad('wood', *(q if g < 0 else q[::-1]), None, .8)
     m.quad('wood', P(L, -w/2, z-.22), P(L, w/2, z-.22), P(L, w/2, z), P(L, -w/2, z), None, .8)
+    for g in (-1, 1): m.beam('wood', P(-.02, g*(w/2-.06), z-.03), P(L+.05, g*(w/2-.06), z-.03), .15, .13, .72, ends=True)          # an edge beam over the planks' ends
+    m.beam('wood', P(L-.04, -w/2, z-.03), P(L-.04, w/2, z-.03), .15, .13, .72)
     for s in np.arange(1.6, L+.1, max(2.4, L/max(1, round(L/3)))):
-        for g in (-1, 1): m.lathe('bark', P(s-.2, g*w/2, foot), [(.17, 0), (.14, z-foot+.75)], 5, .8)
+        for g in (-1, 1): m.lathe('bark', P(s-.2, g*w/2, foot), [(.17, 0), (.14, z-foot+.72), (.11, z-foot+.77), (.0, z-foot+.78)], 6, .8)
         m.beam('wood', P(s-.2, -w/2, z-.35), P(s-.2, w/2, z-.35), .18, .22, .6)
     m.solid(P(L/2, 0, z-.15), (L, w, .3), yaw)
 
@@ -141,7 +150,7 @@ def jetty(m, a, yaw, L, w, z=DECK, foot=-3.2):
 def quayside():
     """Island paving, walls, landings and its fixed gear."""
     out = {}; hang = []; g, plots = island(); P = ring(g); m = Mesh(); quaywall(m, P, DECK, strip='key'); out['IslandWall'] = m
-    for (i, j), q in streets.split_cells(g.difference(plots.buffer(-.02))): m = Mesh(); pave(m, q, DECK, 'flags'); out[f'IslandPave_{i+9}_{j+9}'] = m
+    for (i, j), q in streets.split_cells(g.difference(plots.buffer(-1.3, join_style=2))): m = Mesh(); pave(m, q, DECK, 'flags'); out[f'IslandPave_{i+9}_{j+9}'] = m
     m = Mesh(); d = district(); hang_ = hang.append; x1 = g.bounds[2]
     for k, r in d['outer_reserves'].items():
         x0, y0, xb, y1 = shape(r['footprint'] if 'footprint' in r else r).bounds; jetty(m, (x0-.4, (y0+y1)/2), 0., xb-x0+.4, min(4., y1-y0))
@@ -151,7 +160,7 @@ def quayside():
     e = LineString(P[[i for i in range(len(P))]+[0]]); L = e.length
     for s in np.arange(2, L, 5.2):
         q = e.interpolate(s); n = np.array([q.x, q.y]); c = np.array(g.centroid.coords[0]); o = (n-c)/np.hypot(*(n-c)); hang_(dict(piece='MooringPost', at=np.array([*(n+o*.55), -3.2]), yaw=s))
-    for x, y in ((56.5, -58), (56.5, -74), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
+    for x, y in ((56.5, -58), (56.5, -75.35), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
     for x, y, c in ((57.6, -79., 'Wine'), (47., -94., 'Ochre'), (57.8, -54., 'Rust'), (57.6, -72.5, 'Indigo'), (57.4, -47., 'Ochre')): hang_(dict(piece='Stall'+c, at=np.array([x, y, DECK]), yaw=1.57))
     return out, hang
 
@@ -179,7 +188,9 @@ def yard():
         F = Face([*b, 2.2], [*a, 2.2], [*b, h+.9], [*a, h+.9]); holes = []; c = int(L/3.1)
         for k in range(c):
             if h < 5: break
-            o = outline('round', L/2+(k-(c-1)/2)*3.0, .2, 2.1, min(3.2, h-2.8), 3); holes.append(o); opening(m, F, o, .36, 'ashlar', rect=lambda uv: cell(OPEN['win_amber'], uv)); band(m, F, o, .25, .08, 'ashlar', (0, .08))
+            s_ = L/2+(k-(c-1)/2)*3.0+np.array([-1., 0, 1.])
+            if float(np.max(G(*(b+(a-b)*(s_/L)[:, None]-nn*.3).T))) > 2.9: continue          # the hill lies against the wall here: no store opens into earth
+            o = outline('round', L/2+(k-(c-1)/2)*3.0, .2, 2.1, min(3.2, h-2.8), 3); holes.append(o); opening(m, F, o, .36, 'ashlar', rect=lambda uv: cell(OPEN['gate'], uv)); band(m, F, o, .25, .08, 'ashlar', (0, .08))
         walled(m, F, 'plaster', holes, tint=lambda q: np.interp(q[:, 2], [2.2, 3.4, h], [.6, .92, 1.])[:, None]*np.array([1, .96, .88])); a3, b3 = [*b, h+.9], [*a, h+.9]; m.quad('trim', a3, b3, [*(a+nn*.55), h+.9], [*(b+nn*.55), h+.9], [(0, .5625), (L/4, .5625), (L/4, .6875), (0, .6875)]); rear(m, a+nn*.55, b+nn*.55, h, L, G); u, w = TRIM['blue'][:2]; m.quad('trim', F.at(0, F.H-.5, .06), F.at(L, F.H-.5, .06), F.at(L, F.H-.02, .06), F.at(0, F.H-.02, .06), [(0, u), (L/4, u), (L/4, w), (0, w)])
         for e_, g_ in ((a, 1), (b, -1)): q = [[*e_, 2.], [*(e_+nn*.55), 2.], [*(e_+nn*.55), h+.9], [*e_, h+.9]]; m.quad('plaster', *(q if g_ < 0 else q[::-1]), None, [.8, .8, 1., 1.] if g_ < 0 else [1., 1., .8, .8])          # closed at both ends: it is seen from Temple Walk
         m.solid([*((a+b)/2+nn*.27), (h+3)/2], (L, .55, h-1.), math.atan2(*(b-a)[::-1]))
@@ -188,40 +199,14 @@ def yard():
 
 
 # ------------------------------------------------------------------ the fort
-def fort():
-    """Four square towers, battlemented rubble wall, east and west gates and the jetty postern."""
-    m = Mesh(); z = FORT_Z; hang = []; X0, Y0, X1, Y1 = -265., -55., -225., -15.; H = 6.2; T = 1.8; R = Mesh()
-    foot = z-3.5; tint = lambda P: np.interp(P[:, 2], [foot, z, z+2, z+H], [.5, .66, .95, 1.])
-    gate = {1: ('E', .5, 3.4, 4.2), 3: ('W', .5, 3.4, 4.2)}; C = np.array([(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)])
-    for i in range(4):
-        a, b = C[i], C[(i+1) % 4]; L = 40.; u = (b-a)/L; n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); outs = [(20., 3.4, 4.3)] if i in gate else []
-        if i == 1: outs.append((33., 1.7, 2.7))
-        F = Face([*a, foot], [*b, foot], [*(a-n*.35), z+H], [*(b-n*.35), z+H]); I = Face([*(b-n*T), z-.4], [*(a-n*T), z-.4], [*(b-n*T), z+H-1.1], [*(a-n*T), z+H-1.1]); ho, hi = [], []
-        for s, w, h in outs:
-            o = outline('round', s, z-foot, w, h, 5); ho.append(o); p = outline('round', L-s, .4, w, h, 5); hi.append(p); A, B = F.at(o[:, 0], o[:, 1]), I.at(2*(L-s)-p[:, 0], p[:, 1])
-            for q in range(1, len(o)): r = (q+1) % len(o); m.quad('rubble', A[r], A[q], B[q], B[r], None, .6)
-            m.quad('setts', [*(a+u*(s-w/2)), z+.03], [*(a+u*(s+w/2)), z+.03], [*(a+u*(s+w/2)-n*T), z+.03], [*(a+u*(s-w/2)-n*T), z+.03]); band(m, F, o, .45, .12, 'rubble', (0, .15))
-        panel(m, F, 'rubble', ho, tint=tint); panel(m, I, 'rubble', hi, tint=lambda P: np.full(len(P), .9)); w = z+H-1.1
-        m.quad('flags', [*(a-n*.9), w], [*(b-n*.9), w], [*(b-n*T), w], [*(a-n*T), w], None, .9); m.quad('rubble', [*(b-n*.9), w], [*(a-n*.9), w], [*(a-n*.9), z+H], [*(b-n*.9), z+H], None, .8); m.quad('rubble', [*(a-n*.35), z+H], [*(b-n*.35), z+H], [*(b-n*.9), z+H], [*(a-n*.9), z+H])
-        for s in np.arange(4.5, 36.5, 1.9): m.box('rubble', [*(a+u*s-n*.62), z+H], (1.05, .56, .85), y, 1., .98, 'b')
-        cuts = [0]+[v for s, wd, h in sorted(outs) for v in (s-wd/2, s+wd/2)]+[L]
-        for p, q in zip(cuts[::2], cuts[1::2]): m.solid([*(a+u*(p+q)/2-n*T/2), z+H/2-1], (q-p, T, H+1), y)
-        for s, wd, h in outs: m.solid([*(a+u*s-n*T/2), z+(h+H)/2], (wd, T, H-h), y)
-        if i in gate:
-            for g in (-1, 1):
-                q = a+u*(20+g*3.7)+n*.3; m.box('rubble', [*q, foot], (1.7, 1.6, H+3.5+.9), y, .9, .9, 'b'); m.solid([*q, z+2], (1.6, 1.5, 9), y); o = F.at(20+g*3.7, 6.4, 1.02); w_ = np.array([*u, 0])*.5
-                m.quad('cloth', o-w_, o+w_, o+w_+[0, 0, 3.], o-w_+[0, 0, 3.], cell(CLOTH['banner'], [(0, 0), (1, 0), (1, 1), (0, 1)])); hang.append(dict(piece='FireBowl', at=np.array([*(a+u*(20+g*3.0)+n*2.2), z]), yaw=0.))
-            hang.append(dict(piece='GateLeaves', at=np.array([*(a+u*20-n*1.2), z+.02]), yaw=y, door=f'Fort{gate[i][0]}'))
-    m2 = Mesh()
-    for i, (x, y) in enumerate(C+np.array([(1.6, 1.6), (-1.6, 1.6), (-1.6, -1.6), (1.6, -1.6)])):
-        q = np.array([(x-3.3, y-3.3), (x+3.3, y-3.3), (x+3.3, y+3.3), (x-3.3, y+3.3)]); t = inset(q, .45); top = z+10.6
-        for k in range(4):
-            F = Face([*q[k], foot], [*q[(k+1) % 4], foot], [*t[k], top], [*t[(k+1) % 4], top]); hs = []
-            for hgt in (z-foot+4.2, z-foot+7.9): o = outline('round', 3.3, hgt, .75, 1.35, 2); hs.append(o); opening(m2, F, o, .3, 'rubble', rect=lambda uv: cell(OPEN['win_grille'], uv))
-            panel(m2, F, 'rubble', hs, tint=tint); m2.quad('ashlar', F.at(0, F.H-2.9, .08), F.at(F.L, F.H-2.9, .08), F.at(F.L, F.H-2.6, .08), F.at(0, F.H-2.6, .08))
-        roof(m2, t, top, lambda d: d*.62, 'tile', .75, (), (0., 9.), 0.); m2.solid((x, y, z+3.5), (6.3, 6.3, 14))
-    yardm = Mesh(); pave(yardm, box(X0+T, Y0+T, X1-T, Y1-T), z+.02, 'setts')
-    return dict(FortWall=m, FortTowers=m2, FortYard=yardm), hang
+def banners():
+    """Where the garrison's own banner hangs, two at each gate of the fort: the top of the cloth, its turn and its size. The game's piece, never a mark of ours."""
+    C = np.array([(-265., -55.), (-225., -55.), (-225., -15.), (-265., -15.)]); out = []
+    for i in (1, 3): u = (C[(i+1) % 4]-C[i])/40.; n = np.array([u[1], -u[0]]); out += [dict(at=(*(C[i]+u*(20+g*3.7)+n*1.17), FORT_Z+5.9), yaw=math.atan2(u[1], u[0]), size=[1., 3.]) for g in (-1, 1)]
+    return out
+
+
+SETT = ((288, 142, 402, 193), (470, 335, 565, 382), (362, 433, 465, 486), (500, 848, 608, 893), (117, 40, 215, 95), (657, 145, 752, 194), (558, 433, 640, 482))          # single stones on the paving sheet, in nine-hundredths of it from its top left
 
 
 def roads(height):
@@ -230,9 +215,15 @@ def roads(height):
     for name, xy, w in (('TollRoad', d[1:], 4.6), ('SouthRoad', [(-74.4, -156.5), (-75, -160), *json.loads((SITE/'fields/network.json').read_text())['paths'][0]['xy'][2:]], 3.6)):
         l = LineString(xy); 
         for _ in range(2): p = np.array(l.coords); q = np.vstack([p[:1], *[np.array([p[i]*.75+p[i+1]*.25, p[i]*.25+p[i+1]*.75]) for i in range(len(p)-1)], p[-1:]]); l = LineString(q)
+        if name == 'TollRoad': l = max(sh.get_parts(l.intersection(sh.box(AWAY[2], -200, 200, 200))), key=lambda q: q.length)          # west of here the road is the fort's
         n = int(l.length/2.); S = np.linspace(0, l.length, n+1); P = np.array([l.interpolate(s).coords[0] for s in S]); t = np.gradient(P, axis=0); t /= np.hypot(*t.T)[:, None]; v = np.stack([-t[:, 1], t[:, 0]], 1); r = np.random.default_rng(4); off = np.array([-.5, -.32, 0, .32, .5]); m = Mesh()
         E = P[:, None]+v[:, None]*(off[None, :, None]*w+0*P[:, None]); E[:, [0, -1]] += v[:, None]*r.uniform(-.25, .25, (n+1, 2, 1)); Z = height(E[..., 0], E[..., 1])+.07; Z[:, [0, -1]] -= .16
         for i in range(0, n, 14): k = slice(i, min(i+15, n+1)); m.grid('setts', np.dstack([E[k], Z[k]]), np.stack(np.broadcast_arrays((off*w/3)[None], S[k][:, None]/3), -1), np.broadcast_to([.55, .85, 1., .85, .55], Z[k].shape), True, True)
+        # Loose stones trodden out of both edges and half sunk, so the paving does not end in a cut line on the grass.
+        q = np.random.default_rng(9 if name == 'TollRoad' else 10); L = l.length
+        for s in np.arange(.3, L-.3, .62):
+            i = min(int(s/L*n), n-1); f = s/L*n-i; c0 = P[i]+(P[i+1]-P[i])*f; side = v[i]*(1 if q.random() < .5 else -1); c1 = c0+side*(w*.48+q.exponential(.26)); a = q.uniform(0, 3.1); e = np.array([math.cos(a), math.sin(a)]); o_ = np.array([-e[1], e[0]]); sx = SETT[int(q.integers(len(SETT)))]; k_ = q.uniform(.95, 1.35); x, y = (sx[2]-sx[0])/600*k_, (sx[3]-sx[1])/600*k_; Q = np.array([c1+e*x*i_+o_*y*j_ for i_, j_ in ((-1, -1), (1, -.8), (.9, 1), (-1, .9))]); g_ = lambda k: float(height(*k)); up = q.uniform(.015, .04); T = [[*k, g_(k)+up] for k in Q]; B = [[*(c1+(k-c1)*1.3), g_(k)-.10] for k in Q]; u = q.uniform(0, 1, 2); t = np.array([.62, .68, .50])*q.uniform(.8, 1.25)
+            m.quad('setts', *T, [(sx[i_]/900, 1-sx[j_]/900) for i_, j_ in ((0, 3), (2, 3), (2, 1), (0, 1))], t); [m.quad('setts', B[k], B[(k+1) % 4], T[(k+1) % 4], T[k], [(u[0], u[1]), (u[0]+x/2, u[1]), (u[0]+x/2, u[1]+.03), (u[0], u[1]+.03)], t*.6) for k in range(4)]
         out[name] = m
         for s in np.arange(6, l.length-4, 13): q = np.array(l.interpolate(s).coords[0]); i = min(int(s/2), n); q = q+v[i]*(w/2+.7)*(1 if int(s/13) % 2 else -1); hang.append(dict(piece='RoadPost', at=np.array([*q, float(height(q[0], q[1]))]), yaw=s))
     return out, hang

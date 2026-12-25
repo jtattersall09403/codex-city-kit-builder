@@ -1,17 +1,24 @@
 {
  "room": "NineCourt",
  "about": "two jars, one tray of petals someone still brings",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
-   "id": "back-bench-1",
-   "piece": "back bench",
+   "id": "bench-1",
+   "piece": "bench",
    "role": "seat",
    "put": {
-    "fills": "back-bench-1-spot"
+    "fills": "bench-1-spot"
    },
    "user": "the Nine",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "somewhere to sit and wait",
+   "pose": [
+    -3.792,
+    3.911,
+    0.001,
+    0.0062
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "small, quiet and little used"
   }
- ]
+ ],
+ "narrow": []
 }

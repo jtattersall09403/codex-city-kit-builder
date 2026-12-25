@@ -56,16 +56,16 @@
  "reserves": [
   {
    "role": "stand",
-   "id": "back-bench-1-spot",
+   "id": "bench-1-spot",
    "position": [
-    -7.987,
-    -4.02,
-    0.0,
-    0.0
+    -3.792,
+    3.911,
+    0.001,
+    3.1478
    ],
    "extent": [
-    1.55,
-    0.62,
+    2.32,
+    0.9,
     1.1
    ],
    "built": false

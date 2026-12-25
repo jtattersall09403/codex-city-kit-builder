@@ -1,7 +1,7 @@
 {
  "room": "HideYard",
  "about": "tubs, salt and hanging hides",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "hide-frame-1",
@@ -11,7 +11,14 @@
     "fills": "hide-frame-1-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry"
+   "why": "a hide stretched to dry",
+   "pose": [
+    -2.97,
+    4.394,
+    0.0,
+    1.5708
+   ],
+   "form": "Black Marsh.esm:1DE970"
   },
   {
    "id": "hide-frame-2",
@@ -21,20 +28,31 @@
     "fills": "hide-frame-2-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry"
+   "why": "a hide stretched to dry",
+   "pose": [
+    -2.97,
+    -1.039,
+    0.0,
+    1.5708
+   ],
+   "form": "Black Marsh.esm:1DE970"
   },
   {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "store-barrel-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the tanners",
-   "why": "what they use through the day, kept by them",
-   "owner": "the tanners",
-   "contents": "food",
-   "lock": 0
+   "why": "water or oil, by the wall",
+   "pose": [
+    -3.463,
+    -9.805,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -43,5 +61,6 @@
    "at": "zone:A",
    "why": "before the working rack"
   }
- ]
+ ],
+ "narrow": []
 }

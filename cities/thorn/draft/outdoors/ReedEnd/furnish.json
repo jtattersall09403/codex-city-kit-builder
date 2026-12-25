@@ -1,20 +1,24 @@
 {
  "room": "ReedEnd",
  "about": "cut reed and field baskets by the arch",
- "table": "00162121f402",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
-   "id": "store-barrel-1",
-   "piece": "store barrel",
-   "role": "container",
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
    "put": {
-    "fills": "store-barrel-1-spot"
+    "fills": "tall-jar-1-spot"
    },
    "user": "the field people",
-   "why": "what they use through the day, kept by them",
-   "owner": "the field people",
-   "contents": "food",
-   "lock": 0
+   "why": "water or oil, by the wall",
+   "pose": [
+    -1.025,
+    1.894,
+    -0.031,
+    1.3909
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -23,5 +27,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

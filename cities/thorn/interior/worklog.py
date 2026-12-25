@@ -1,9 +1,9 @@
-"""Writes progress/WORKLOG.md: every item of the inside with how far it stands against the 90 per cent level. The scores are judgements, kept by hand
+"""Writes progress/WORKLOG-ROOMS.md: every item of the inside with how far it stands against the 90 per cent level. The scores are judgements, kept by hand
 in worklog.json: {"item": [score, "what is missing", "commit"]}. A room or a piece nobody has scored takes its kind's line, which says so."""
 import json, sys
 from pathlib import Path
 import full, furniture
-HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/WORKLOG.md'
+HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/WORKLOG-ROOMS.md'
 
 
 def marks():

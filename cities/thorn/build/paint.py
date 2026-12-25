@@ -91,7 +91,7 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 def plaster(o):
     """Limewash painted as a wall by the shared recipe: rain at its top, damp at its foot, old coats, cracks. lime.py lays it."""
     from sheets.plaster import Plaster, plaster as shared
-    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.045, fallen=.003, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
+    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.016, fallen=.0, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
     keep(o, 'plaster', c, h, s, m, (.60, .49, .345))
 
 
@@ -108,7 +108,24 @@ def ashlar(o):
 
 
 def rubble(o):
-    c, h, rub, *_ = _blocks(1301, (.345, .335, .32), (110, 210), (150, 380), 'quarry_wall', joint=11, lift=.018, proud=.013, tilt=.008, rough=.0045, warp=7, corner=30); keep(o, 'rubble', c, h, .08+.05*rub, 3., (.185, .163, .137), .8, 'stone')
+    """Split stone of two beds in low, wandering courses: the fort, retaining walls and the hill's own masonry."""
+    c, h, sh_, m = masonry.stone(masonry.Stone(base=(134, 128, 118), pale=(170, 162, 148), joint=(84, 73, 58), others=(((132, 120, 102), .30), ((112, 111, 108), .16)), grain='quarry_wall', high=(.20, .40), long=(.28, .78), gap=.011, deep=.015, proud=.012, tilt=.008, rough=.0045, corner=.034, crooked=.011, split=.05, chips=.6, vary=.75, moss=.10, stain=.5, belly=.008, seed=13)); keep(o, 'rubble', c, h, sh_, m, (.185, .163, .137), .8, 'stone')
+
+
+def bond(o):
+    """Fort Thornmoth's wall: squared stone of three beds in uneven courses, tied every two metres by three rows of thin red tile, the
+    joints packed with lime that rain has washed out in places. No other wall of the city has the red courses."""
+    c, h, s, m = masonry.stone(masonry.Stone(base=(158, 144, 118), pale=(202, 188, 158), joint=(96, 84, 66), others=(((138, 118, 92), .22), ((132, 129, 119), .16), ((172, 146, 108), .10)), grain='rock_05', high=(.22, .46), long=(.30, .95), gap=.013, deep=.018, proud=.013, tilt=.006, rough=.0040, corner=.026, crooked=.008, split=.14, chips=.8, vary=.85, pits=.6, tool='margin', tooled=.25, moss=.06, stain=.75, runs=.45, belly=.009, seed=29))
+    c2, h2, s2, _ = masonry.stone(masonry.Stone(base=(150, 84, 58), pale=(188, 124, 90), joint=(104, 92, 74), others=(((122, 60, 44), .30), ((164, 112, 76), .18), ((112, 90, 74), .12)), grain='rock_05', high=(.074, .096), long=(.24, .44), gap=.010, deep=.010, proud=.007, tilt=.003, rough=.0020, corner=.010, crooked=.004, split=0., chips=.9, vary=.9, pits=.5, stain=.7, runs=.3, belly=.002, seed=37))
+    n = c.shape[0]; lum = c2.mean(-1); c2 = lum[..., None]*.94+(c2-lum[..., None])*.62; y = (np.arange(n)+.5)*m/n; row = lum.mean(1); joint = [k for k in range(2, n-2) if row[k] == row[max(0, k-14):k+15].min()]; c = c.copy(); h = h.copy(); s = np.broadcast_to(s, h.shape).copy()          # its own bed joints: a band starts and ends on one
+    for top in (.62, 2.62):
+        a = min(joint, key=lambda k: abs(k*m/n-top)); b = min((k for k in joint if k > a), key=lambda k: abs((k-a)*m/n-.255)); d = np.minimum(np.arange(n)-a, b-np.arange(n))[:, None]+1.6*field.noise(3101+a, 6, 60); w = field.ease(d, -1., 3.); c = field.mix(c, c2, w); h = h*(1-w)+(h2-.004)*w; s = s*(1-w)+np.broadcast_to(s2, h.shape)*w; e = np.exp(-(d/3.5)**2); c = c*(1-.55*e)[..., None]; h = h-.007*e
+    keep(o, 'bond', c, h, s, m, (.262, .216, .158), 1.0, 'stone')
+
+
+def rock(o):
+    """The bluff under the fort: dark river stone in thin beds, the shared rock sheet in Thorn's own colour."""
+    c, h, s, m = stone.rock(131); keep(o, 'rock', c, h, s, m, (.150, .138, .112), .9, 'stone')
 
 
 def flags(o):
@@ -157,7 +174,7 @@ def worn(o):
     """Where the lime has fallen: the rubble of the wall behind it, cut out along the broken edge of the coat. Cells in skins.WORN."""
     from sheets.field import noise as fn, ease
     c, h, s, m = masonry.stone(masonry.Stone(base=(158, 138, 108), pale=(196, 176, 142), others=(((128, 112, 92), .3), ((174, 138, 98), .22)), joint=(140, 122, 94), grain='quarry_wall', high=(.12, .25), long=(.18, .5), flush=.35, gap=.02, deep=.018, corner=.03, chips=.6, vary=.55, seed=6), n=N)
-    q = N/4.; y, x = np.mgrid[0:N, 0:N].astype('f4'); X = (x+.5)/q; Y = 4-(y+.5)/q; wob = .10*fn(6101, 3, 12, 1.2)+.040*fn(6102, 12, 45, 1.2)+.006*fn(6103, 45, 160, .8); D = np.full((N, N), -1., 'f4'); r = np.random.default_rng(61)
+    q = N/4.; y, x = np.mgrid[0:N, 0:N].astype('f4'); X = (x+.5)/q; Y = 4-(y+.5)/q; wob = .10*fn(6101, 3, 12, 1.2)+.030*fn(6102, 12, 45, 1.2)-.030*np.abs(fn(6105, 14, 60, 1.))+.012*np.abs(fn(6106, 30, 120, 1.))+.005*fn(6103, 60, 300, .5); D = np.full((N, N), -1., 'f4'); r = np.random.default_rng(61)          # lime snaps: corners and short straight breaks, no soft curves
     def cell_(k): u0, v0, u1, v1 = skins.WORN[k]; return (X >= u0*4) & (X < u1*4) & (Y >= v0*4) & (Y < v1*4), X-u0*4, Y-v0*4, (u1-u0)*4, (v1-v0)*4
     for k in skins.WORN:
         M, a, b, w, t = cell_(k)
@@ -170,10 +187,12 @@ def worn(o):
         if k == 'head': side = b-.012
         if k.startswith('corner'): side = np.minimum(w-a, np.minimum(b, t-b))-.012
         D = np.where(M, np.minimum(d, side), D)
-    lip = 1-ease(D, .012, .034); inner = ease(D, .02, .16)          # the coat's broken edge, then its shadow on the stone
-    up = np.roll(D, int(.05*q), 0); under = 1-ease(up, .0, .06)      # shade under the upper edge
-    lime = np.array([.60, .49, .345], 'f4')*1.12; c = c*(.62+.38*inner)[..., None]*(1-.45*under*(1-lip))[..., None]; res = ease(fn(6104, 3, 40, 1.)-1.6*inner, .1, .7)*(1-lip); c = field.mix(c, lime*.82, .75*res); c = field.mix(c, lime, lip)
-    h = h*.8+.030*lip; near = distance_transform_edt(D < -.01, return_distances=False, return_indices=True); keep(o, 'worn', c[near[0], near[1]], h[near[0], near[1]], .1, m, (.47, .385, .275), alpha=(D > 0).astype('f4'))
+    lip = 1-ease(D, .006, .012); under_ = .030+.026*fn(6107, 6, 40, 1.)+.010*np.abs(fn(6108, 40, 160, .8)); base = (1-ease(D, under_, under_+.007))*(1-lip); inner = ease(D-np.maximum(under_, 0), .0, .10)          # the white coat's broken edge, the brown coat under it, then the stone
+    up = np.roll(D, int(.035*q), 0); under = 1-ease(up, .0, .05)      # shade under the upper edge
+    grit = fn(6109, 120, 700, .2); lime = np.array([.60, .49, .345], 'f4')*1.12; brown = np.array([.335, .235, .150], 'f4'); c = c*(.66+.34*inner)[..., None]*(1-.42*under*(1-lip))[..., None]
+    thin = ease(fn(6104, 6, 60, .8)+.45*grit-1.35-1.2*inner, .0, .35)*(1-lip)*(1-base); c = field.mix(c, brown*1.25, .6*thin)          # what is left of the brown coat in the hollows of the stone
+    c = field.mix(c, brown*(1+.16*grit+.10*fn(6110, 10, 60, 1.))[..., None]*(1-.35*under*(1-lip))[..., None], base); c = field.mix(c, lime*(1+.03*grit)[..., None], lip)
+    h = h*.8+.012*base+.0012*grit*base+.026*lip; near = distance_transform_edt(D < -.01, return_distances=False, return_indices=True); keep(o, 'worn', c[near[0], near[1]], h[near[0], near[1]], .06, m, (.47, .385, .275), alpha=(D > 0).astype('f4'))
 
 
 def wares(o):
@@ -205,10 +224,12 @@ def wares(o):
     g, u, v, t = row('rug'); a = (u) % 1; z = np.abs((a*4) % 1-.5)*2; dia = np.floor(z*6)/6+np.abs(v-.5)*1.7; f = np.broadcast_to(lin((116, 34, 40)), (*u.shape, 3)).copy(); f[dia < .85] = lin((34, 48, 92)); f[dia < .62] = lin((204, 150, 76)); f[dia < .42] = lin((116, 34, 40)); f[dia < .2] = lin((214, 190, 140)); e_ = np.minimum(v, 1-v)*t; f[e_ < .05] = lin((204, 150, 76)); f[e_ < .035] = lin((40, 30, 36)); w = np.sin(2*math.pi*u/.012)*np.sin(2*math.pi*v*t/.012); h[g] = .0015*w; c[g] = f*(1+.10*w+.10*mid[g]+.06*fine[g])[..., None]
     # heaps: many small things, each a round of its own, the higher hiding the lower
     LOOK = dict(peach=(230, .034, 1., [(222, 128, 62), (206, 84, 56), (232, 168, 84)], .3), plum=(330, .027, 1., [(104, 34, 62), (132, 44, 58), (76, 32, 66)], .45), gourd=(60, .070, .8, [(198, 156, 66), (120, 128, 58), (206, 116, 48)], .25), greens=(420, .060, .34, [(74, 112, 48), (104, 138, 62), (54, 90, 44)], .15), roots=(170, .062, .42, [(150, 104, 72), (176, 128, 92), (122, 84, 66)], .08),
-                fish=(120, .115, .24, [(130, 140, 142), (164, 166, 158), (98, 112, 122)], .7), shell=(260, .034, .8, [(214, 192, 164), (186, 152, 130), (232, 218, 196)], .4), rice=(5200, .0085, .42, [(222, 196, 138), (206, 174, 112), (234, 214, 164)], .1), saffron=(0, 0, 0, [(216, 142, 34)], .05), madder=(0, 0, 0, [(164, 48, 30)], .05), indigo=(0, 0, 0, [(40, 48, 118)], .05), salt=(900, .016, .9, [(226, 220, 208), (206, 200, 192), (238, 234, 226)], .5), coal=(320, .036, .75, [(34, 32, 32), (48, 46, 46), (26, 26, 28)], .3), petals=(900, .022, .6, [(206, 58, 112), (226, 110, 150), (222, 176, 88)], .1))
+                stone=(0, 0, 0, [(150, 140, 122)], .05), shell=(260, .034, .8, [(214, 192, 164), (186, 152, 130), (232, 218, 196)], .4), rice=(5200, .0085, .42, [(222, 196, 138), (206, 174, 112), (234, 214, 164)], .1), saffron=(0, 0, 0, [(216, 142, 34)], .05), madder=(0, 0, 0, [(164, 48, 30)], .05), indigo=(0, 0, 0, [(40, 48, 118)], .05), salt=(900, .016, .9, [(226, 220, 208), (206, 200, 192), (238, 234, 226)], .5), coal=(320, .036, .75, [(34, 32, 32), (48, 46, 46), (26, 26, 28)], .3), petals=(900, .022, .6, [(206, 58, 112), (226, 110, 150), (222, 176, 88)], .1))
     for k_, (n, R_, asp, cols, sh_) in LOOK.items():
-        u0, v0, u1, v1 = skins.HEAPS[k_]; j0, j1 = round(u0*N), round(u1*N); i0, i1 = round((1-v1)*N), round((1-v0)*N); W, T = j1-j0, i1-i0; z = np.zeros((T, W), 'f4'); f = np.broadcast_to(lin(cols[0])*.22, (T, W, 3)).copy(); q = N/4
+        u0, v0, u1, v1 = skins.HEAPS[k_]; j0, j1 = round(u0*N), round(u1*N); i0, i1 = round((1-v1)*N), round((1-v0)*N); W, T = j1-j0, i1-i0; z = np.zeros((T, W), 'f4'); f = np.broadcast_to(lin(cols[0])*(.62 if k_ in ('salt', 'rice') else .22), (T, W, 3)).copy(); q = N/4
         if not n: z = .004*fn(7120+j0, 60, 400, .4)[i0:i1, j0:j1]+.006*mid[i0:i1, j0:j1]; f = lin(cols[0])*(1+.10*fine[i0:i1, j0:j1]+.12*mid[i0:i1, j0:j1])[..., None]
+        if k_ == 'stone':          # one dressed stone: tooled in slanting strokes, pitted, its edges knocked and pale
+            X, Y = np.meshgrid((np.arange(W)+.5)/W, (np.arange(T)+.5)/T); e_ = np.minimum(np.minimum(X, 1-X), np.minimum(Y, 1-Y))+.012*mid[i0:i1, j0:j1]; pit = ease(fn(7140, 60, 240, .6)[i0:i1, j0:j1], 1.2, 2.); tool = np.sin(2*math.pi*(X*15+Y*9+.35*mid[i0:i1, j0:j1]))*ease(big[i0:i1, j0:j1]+.4*mid[i0:i1, j0:j1], -.6, .6); z = .0022*tool-.006*pit+.004*mid[i0:i1, j0:j1]-.012*(1-ease(e_, 0, .06)); f = f*(1+.10*tool-.45*pit+.10*big[i0:i1, j0:j1]+.22*(1-ease(e_, .0, .05)))[..., None]*np.array([1., .985, .95])
         for _ in range(n):
             x_, y_, th, lift, a_ = r.uniform(0, W), r.uniform(0, T), r.uniform(0, math.pi), r.uniform(0, .6)*R_, R_*r.uniform(.8, 1.15); rad = int(a_*q)+2; l0, l1, m0, m1 = max(0, int(x_)-rad), min(W, int(x_)+rad+1), max(0, int(y_)-rad), min(T, int(y_)+rad+1)
             if l1 <= l0 or m1 <= m0: continue
@@ -225,16 +246,38 @@ def wares(o):
     keep(o, 'wares', np.clip(c, 0, 1), h, s, 4., tuple(np.clip(c, 0, 1).mean((0, 1))))
 
 
+def _whole(sheet, row, tall, make):
+    """A shared sheet that holds several rows, drawn as one of its rows from edge to edge."""
+    old = sheet.ROWS, getattr(sheet, 'EDGED', ()); sheet.ROWS = {row: tall}
+    if hasattr(sheet, 'EDGED'): sheet.EDGED = ()
+    try: return make()
+    finally:
+        sheet.ROWS = old[0]
+        if hasattr(sheet, 'EDGED'): sheet.EDGED = old[1]
+
+
 def gilt(o):
-    f, g = noise('gi1', 20, .9), noise('gi2', 4, 1.5); rib = np.abs(((xx*10) % 1)-.5)*2; seam = ((yy*8) % 1 < .05); c = mix(C(226, 164, 62), C(176, 112, 38), ss(.4, .7, g)); c = mix(c, C(92, 78, 46), ss(.66, .85, g)*.35); c *= (.72+.28*ss(0, .25, rib))[..., None]*(1-.25*seam)[..., None]*(1+.2*(f-.5))[..., None]; save(o, 'gilt', c, ss(0, .3, rib)*.3+.1*g+.02*f, 7., .85-.4*ss(.62, .78, g))
+    """The shared gilded bronze, in the raised ribs Thorn's domes are plated with."""
+    from sheets import metal
+    c, h, s, _ = _whole(metal, 'plate', (-1., 2.), lambda: metal.metal(metal.of(metal.GILT, drawn=.3, chased=.5, rub=.6) if hasattr(metal, 'of') else metal.GILT, n=N, metres=2.)); x = (np.arange(N)[None]+.5)/N*10 % 1; y = (np.arange(N)[:, None]+.5)/N*8 % 1; rib = np.abs(x-.5)*2; low = field.ease(rib, 0., .16); seam = 1-field.ease(np.minimum(y, 1-y), .0, .03)
+    keep(o, 'gilt', c*(.50+.50*low)[..., None]*(1-.35*seam)[..., None], h+.006*field.ease(rib, 0., .5)-.002*seam, s*(.5+.5*low), 2., (.66, .36, .080), 1.15)
 
 
 def thatch(o):
-    g = noise('t1', 6, .7, 400, 1., .06); f = noise('t2', 3, 1.5); v = (yy*5+.12*(f-.5)+.06*noise('t3', 20, 1.)) % 1; c = mix(C(116, 86, 48), C(198, 164, 104), ss(.32, .68, g)); c = mix(c, C(120, 112, 84), ss(.5, .7, f)*.45); c *= (.52+.48*ss(0, .28, v))[..., None]; save(o, 'thatch', c, .4*g+(1-v)*.22, 9., .06+.05*g)
+    """Reed laid in four courses down 2.4 m of roof: every stalk its own, tied in bundles, each course cut to an uneven edge that shades the one below."""
+    from sheets.field import noise as fn, ease; from scipy.ndimage import zoom
+    m = 2.4; v = 1-(np.arange(N, dtype='f4')+.5)[:, None]/N*np.ones((1, N), 'f4'); u = np.ones((N, 1), 'f4')*(np.arange(N, dtype='f4')+.5)[None]/N; big, mid = fn(7301, 2, 10, 1.3), fn(7302, 1, 6, 1.2)
+    bundle = np.random.default_rng(73).uniform(-1, 1, (4, 27)).astype('f4'); edge = np.floor(v*4+.5).astype(int) % 4; b0 = np.floor(((u+.006*mid) % 1)*27).astype(int) % 27; cut = v*4+.10*bundle[edge, b0]+.05*fn(7303, 60, 300, .4, stretch=60.); k = np.floor(cut).astype(int) % 4; t = cut % 1          # t: 0 at a course's cut foot, 1 where the next covers it
+    stalk = fn(7304, 60, 420, .35, stretch=30.); hair = fn(7305, 200, 900, .2, stretch=20.);          # a stretch over 1 draws noise out down the sheet, the way straw lies
+    tone = bundle[k, b0]; x = ((u+.006*mid)*27) % 1; round_ = np.sin(np.pi*np.clip(x, .02, .98))**.5
+    h = .040*(1-t)+.012*round_+.0045*stalk+.0016*hair; c = np.array([.40, .285, .135], 'f4')*(1+.26*stalk+.10*hair+.16*tone+.12*big)[..., None].clip(.25, 2.); grey = ease(big+.5*mid+.6*(1-t), -.2, 1.6)[..., None]; c = c*(1-.32*grey)+c.mean(-1, keepdims=True)*np.array([1.02, 1., .92], 'f4')*.32*grey
+    c = c*(.45+.55*ease(1-t, .02, .22))[..., None]*(.78+.22*round_)[..., None]*(1+.22*(1-ease(t, .0, .10)))[..., None]; keep(o, 'thatch', c, h, .06, m, (.315, .235, .125), kind='wood', depth=.8)
 
 
 def weave(o):
-    n = 26; u, v = xx*n, yy*n; k = (np.floor(u)+np.floor(v)) % 2; a = np.where(k == 0, np.sin((u % 1)*np.pi), np.sin((v % 1)*np.pi)); f = noise('we', 3, 1.6); c = mix(C(120, 88, 50), C(192, 150, 92), a*.8); c *= (.8+.4*f)[..., None]; save(o, 'weave', c, a*.12, 9., .08+.05*a)
+    """The shared matting, split cane in a herringbone: the walls of the stilt row and every basket's side."""
+    from sheets import fibre
+    c, h, s, m = _whole(fibre, 'mat', 2., lambda: fibre.fibre(fibre.Fibre(straw=(176, 136, 84), strand=.034, age=.35, wet=.18, weave='twill', seed=5), n=N)); keep(o, 'weave', c, h, s*.6, m, (.36, .245, .125))
 
 
 def bark(o):
@@ -385,48 +428,19 @@ def relief(o):
 
 
 def cloth(o):
-    """The four awnings by the shared recipe, woven all over; the banner is ours and takes a corner of the last row."""
+    """The four awnings by the shared recipe, woven all over; the plain hanging of the city wall takes a corner of the last row. It carries no mark: a banner is a faction's, and no town has one."""
     c, h, s, m, a = cloths.cloth(cloths.Cloth(cells=dict(wine=((116, 30, 48), (204, 152, 74), 'scallop:rich'), ochre=((196, 134, 56), (112, 38, 42), 'dagged:rich'), indigo=((48, 50, 104), (200, 158, 88), 'scallop:rich'), rust=((160, 66, 42), (214, 168, 98), 'dagged:rich')), fade=.22, dirt=.3, folds=.8, weave=1., seed=2), n=N)
     s_ = Sheet((116, 30, 48)); b = At(s_, skins.CLOTH['banner']); g, e = (120, 28, 40), (206, 158, 80); b.poly([(.08, .06), (.5, .0), (.92, .06), (.92, 1), (.08, 1)], col=g, a=255, h=.3)
-    [b.rect(x, .05, x+.05, 1, col=e, h=.4) for x in (.13, .82)]; b.line([(.5, .34), (.33, .58), (.5, .82), (.67, .58), (.5, .34), (.5, .2)], .045, col=e, h=.5); b.line([(.5, .46), (.42, .58), (.5, .70), (.58, .58), (.5, .46)], .03, col=e, h=.5); b.rect(.08, .92, .92, .96, col=e, h=.4)
+    [b.rect(x, .05, x+.05, 1, col=e, h=.4) for x in (.13, .82)]; [b.rect(.18, y, .82, y+.018, col=e, h=.4) for y in (.30, .34, .60, .64)]; b.rect(.08, .92, .92, .96, col=e, h=.4)
     for i in range(6): b.poly([(.2+.1*i, .10), (.3+.1*i, .10), (.25+.1*i, .16)], col=e, h=.4)
     cb, hb, ab, _ = s_.out(); cb, hb, ab = cb[::-1], hb[::-1], ab[::-1]; n = N//4; lin = np.where(cb <= .04045, cb/12.92, ((cb+.055)/1.055)**2.4); sl = np.s_[N-n:, :n]; w = field.noise(77, 2, 40, 1.2, stretch=8., shape=(n, n))
     c[sl] = lin[sl]*(1+.16*w)[..., None]; h[sl] = .010*w; a[sl] = ab[sl] > .5; keep(o, 'cloth', c, h, s, m, tuple(c.mean((0, 1))), alpha=(a > .5).astype('f4'))
 
 
 def leaf(o):
-    s = Sheet((52, 70, 24)); r = R('lf'); A = {k: At(s, v) for k, v in skins.LEAF.items()}; asp = {k: (v[3]-v[1])/(v[2]-v[0]) for k, v in skins.LEAF.items()}
-    def blade(c, k, x, y, L, w, t, col, h=.5):
-        u = np.array([math.cos(t), math.sin(t)/asp[k]]); v = np.array([-math.sin(t), math.cos(t)/asp[k]]); p = np.array([x, y]); q = [p, p+u*L*.35+v*w, p+u*L*.7+v*w*.8, p+u*L, p+u*L*.7-v*w*.8, p+u*L*.35-v*w]
-        c.poly(q, col=col, a=255, h=h); c.poly([q[0], q[1], q[2], q[3]], col=np.array(col)*1.16, h=h+.2)
-    G = lambda a, b: np.array(a)+(np.array(b)-np.array(a))*r.random()
-    k = 'canopy'; c = A[k]
-    for x, y, t, L in [(.5, .02, 1.57+d, l) for d, l in ((-.9, .5), (-.45, .7), (0, .8), (.45, .7), (.9, .5))]: c.line([(x, y), (x+L*math.cos(t), y+L*math.sin(t))], .018, col=(74, 54, 34), a=255)
-    for i in range(620): d = math.sqrt(r.random())*.47; a = r.uniform(0, 6.28); x, y = .5+d*math.cos(a), .52+d*.94*math.sin(a); blade(c, k, x-.03, y, r.uniform(.07, .12), .018, r.uniform(0, 6.28), G((58, 78, 24), (150, 158, 58))*(.62+.5*y), r.uniform(.2, .8))
-    k = 'broad'; c = A[k]
-    for i in range(46): t = r.uniform(.25, 2.9); L = r.uniform(.35, .62)*(.7+.35*math.sin(t)); blade(c, k, .5+r.uniform(-.1, .1), .02+r.uniform(0, .12), L, .06, t, G((48, 84, 30), (126, 156, 62)), r.uniform(.2, .8))
-    k = 'fern'; c = A[k]
-    for i in range(22):
-        t = .3+2.54*i/21+r.uniform(-.06, .06); L = r.uniform(.6, .95)*(.62+.35*math.sin(t)); P = [(.5+L*.62*q*math.cos(t)*(1+.2*q), .03+L*q*math.sin(t)-.18*q*q) for q in np.linspace(0, 1, 12)]; col = G((58, 96, 36), (138, 170, 72)); c.line(P, .012, col=col*.8, a=255)
-        for (x, y), (x2, y2) in zip(P[1:], P[2:]): d = math.atan2(y2-y, x2-x); [blade(c, k, x, y, .12, .016, d+g, col*r.uniform(.8, 1.1), .5) for g in (-.9, .9)]
-    k = 'grass'; c = A[k]
-    for i in range(120): x = r.uniform(.02, .98); t = 1.57+r.uniform(-.28, .28); L = r.uniform(.5, .97); blade(c, k, x, 0, L, .012, t, G((92, 122, 36), (184, 190, 84))*r.uniform(.8, 1.05), r.uniform(.2, .8))
-    k = 'palm'; c = A[k]; c.line([(0, .5), (1, .5)], .012, col=(140, 132, 70), a=255)
-    for i in range(62):
-        x = .02+.95*i/61; L = .13*(1-.78*x)*(1.1 if x > .06 else .6)
-        for g in (-1, 1): blade(c, k, x, .5, L*1.35, .0065, g*(1.0-.35*x), G((62, 92, 32), (142, 160, 70)), .5)
-    k = 'bloom'; c = A[k]; lobes = [(.5, .82, .40, .13), (.22, .66, .15, .26), (.45, .55, .17, .38), (.68, .62, .16, .30), (.84, .74, .11, .17), (.34, .36, .10, .24), (.60, .30, .08, .22)]; dens = lambda x, y: max(1.-((x-a)/w)**2-((y-b)/h)**2 for a, b, w, h in lobes)*.75+.12
-    for i in range(3000):
-        x, y = r.random(2)
-        if dens(x, y) < .22+.4*r.random(): continue
-        if r.random() < .30: blade(c, k, x, y, .055, .013, r.uniform(0, 6.28), G((56, 88, 34), (122, 146, 58)), .3)
-        else: b = G((206, 34, 110), (255, 112, 168))*r.uniform(.72, 1.); [blade(c, k, x, y, .034, .012, a+r.uniform(-.3, .3), np.clip(b, 0, 255), r.uniform(.5, .9)) for a in (0, 2.1, 4.2)]
-    k = 'ivy'; c = A[k]
-    for i in range(14):
-        x = .06+.88*i/13+r.uniform(-.02, .02); L = r.uniform(.38, .90); P = [(x+.02*math.sin(q*9+i), 1-L*q) for q in np.linspace(0, 1, 26)]; c.line(P, .006, col=(70, 62, 34), a=255)
-        for x_, y_ in P: [blade(c, k, x_, y_, r.uniform(.04, .07), .016, r.uniform(-2.9, -.2), G((58, 84, 30), (134, 148, 60)), r.uniform(.3, .8)) for _ in range(3)]
-    c = A['pot']; [c.rect(-.02, y/20-.05, 1.02, y/20+.06, col=np.array([44, 78, 128])*r.uniform(.86, 1.12)*(1 if y % 9 else .7), a=255, h=.4) for y in range(-1, 22)]; [c.rect(x, 0, x+.012, 1, col=(66, 104, 150), a=255, h=.45) for x in r.random(9)]
-    c, h, a, _ = s.out(); m = a > .5; d, ix = distance_transform_edt(~m, return_indices=True); c = np.where(m[..., None], c, c[ix[0], ix[1]]); f = noise('lff', 30, .8); save(o, 'leaf', c*(1+.18*(f-.5))[..., None], gaussian_filter(h, 1.)*.25, 6., np.full((N, N), .2), alpha=np.clip((a-.25)*2, 0, 1), wrap=False)
+    """Thorn's leaf and flower, from the shared recipe: what climbs, and the rice."""
+    from sheets import leaf as leaves
+    c, h, s, m, a = leaves.leaf(skins.PLANT, n=N); keep(o, 'leaf', c[::-1], h[::-1], s[::-1], m, tuple(c.mean((0, 1))), alpha=a[::-1])
 
 
 def timber(o):
@@ -440,11 +454,21 @@ def metal(o):
 
 
 
-ALL = dict(timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
-BIG = {'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf'}      # 2048: walls, floors, roofs, trim and the two atlases
+ALL = dict(bond=bond, rock=rock, timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
+BIG = {'bond', 'rock', 'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf', 'thatch'}      # 2048: walls, floors, roofs, trim and the two atlases
+def stamp(k):
+    """What a sheet was painted by: its own recipe here and its size. The export compares it, so a sheet older than its recipe never leaves."""
+    import hashlib, inspect; return hashlib.sha1(f"{2048 if k in BIG else 1024}{inspect.getsource(ALL[k])}".encode()).hexdigest()
+
+
+def old(maps, names):
+    """The sheets of `names` in the folder `maps` that today's recipes did not paint."""
+    f = lambda k: Path(maps)/f'{k}.recipe'; return [k for k in names if k in ALL and not (f(k).is_file() and f(k).read_text() == stamp(k))]
+
+
 def one(a):
     global N, yy, xx
-    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]
+    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); (Path(a[0])/f'{a[1]}.recipe').write_text(stamp(a[1])); return a[1]
 
 
 if __name__ == '__main__':
