@@ -5,6 +5,7 @@ are the room's own. The held furniture is the game's and is in no repository of 
 where, never how it looks. Pictures go to cities/gideon/progress/rooms; tools/handover.py lists them for the reader."""
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'kits/core'), str(HERE)]      # first: furnish.py here has the package's name
-OUT = ROOT / 'cities/gideon/progress/rooms'
+OUT = Path(os.environ.get('PICTURES') or ROOT / 'cities/gideon/progress/rooms')      # PICTURES=folder: a look for yourself, that replaces no picture of the room
 VIEW = dict(WatchCellar='Hall', CouncilSeat='Petitions', RuctionHall='RuctionReveal', HearingHall='Hearing', Home14='Work', Custody='Sentence', Lodge4='Return',
             SmithyShop=((1.5, -1.8, 1.65), (-3.0, -.1, 1.15)), SaltHold=((-2.7, 0., 1.35), (3.2, .1, .6)), PlaitCabin='Visitor', Home15='Entry', Home30='Entry', Vesting='Press', Retreat='Cell', Shopfloor='Sales', 
             HomeCastleGateTollHouse='Loft', **{k: 'Lights' for k in ('HomeCastleBankFactors', 'HomeCastleBankTallyHouse', 'HomeUpperGateEelSeller', 'HomeUpperGateHerbDryer')},
@@ -377,8 +378,10 @@ def standpoint(e, t, shapes, made):
     scene = rtcs.EmbreeScene()
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate((t, np.array(B, float).reshape(-1, 3, 3))), 'f4'))
     import os
-    if os.environ.get('SEE') or e.folder_name in VIEW:              # SEE=Entry: try one of the room's other views
+    if os.environ.get('SEE') or e.folder_name in VIEW:              # SEE=Entry: try one of the room's other views, or a look of your own, SEE='x,y,z>x,y,z'
         v = os.environ.get('SEE') or VIEW[e.folder_name]
+        if isinstance(v, str) and '>' in v:
+            return [[float(q) for q in w.split(',')] for w in v.split('>')]
         return e.record['views'][v][:2] if isinstance(v, str) else v
     stands = [(q[0], q[1], .22 + .06 * (q[0][2] < 2.5)) for k, q in e.record['views'].items() if k != 'Hearth']      # a hearth close by tells nothing of the room
     for z in e.record['zones']:

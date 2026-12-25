@@ -92,10 +92,20 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 
 **The armour bench** is worked from its long side, as the shared table now says. In `SmithyShop` it stands with its back to the partition and is worked from the aisle. In `HomeCompany` the firewood came to the fire and the sealed boxes went to the far wall; in `Home41` the stool changed sides of its table.
 
+**Built into the rooms, and cured in the kit** (each in the piece's own maker, so every room and city that uses it has it)
+
+- **Ring, `RuctionHall`** (`kits/blackwood/pitworks.py`, new): two-tier plank stands in the watchers' bays, where there was a flat bench; a plank step behind the rail so a second row sees; a practice post in each fighters' bay; the bell that starts a bout, on the challenger's pier; a chalked slate of odds by the betting table. The rail, the fighters' hooks and the barred counter were there before.
+- **Hold, `SaltHold`** (`kits/blackwood/hold.py`): a stowage stall aft, its posts grooved and its boards lifting out, and a rack slung under the beams with two spare poles lashed to it. A hold asks for them with `stowage` in `holds.json`; no other boat does yet.
+- **Forge, `SmithyShop`** (`smithy.py`): the hood is laid brick on a stone kerb, hollow and black inside, with two iron straps. It was one flat-sided block.
+- **Hearths of all the homes** (`homestead.py`): a firebox with a black back, splayed cheeks and an iron plate. The back was clean brick near the face of the arch and read as a doorway bricked up. A folded strip in eight chimney hoods is gone.
+- **Back walls of 27 homes** (`district.py`): the rear bay a stair climbs across is solid inside, and now outside too.
+- **The five houses by the castle** (`shopfloor.py`, `wardrooms.py`): the window sill rests on the fitted desk; it came through it. The arcade's glass stands near the room, leaded, with no brick seen behind it.
+- **Hangings of the Lodges** (`reedrooms.py`): the worked lozenges are sewn to the cloth; they floated off it, with one side.
+
 **Left at 90**
 
 - In 16 rooms a stretch of wall 2.4 to 5.3 m long is bare at eye height, and the check passes over it: it counts a window on the floor above or below as if it were in that wall. `CouncilSeat`, `HearingHall` and 14 homes; the longest are in `HearingHall` (5.3 m), `Home25` and `Home26` (4.1 m).
-- The forge in `SmithyShop` has no bed of coals and no soot on its back wall.
+- The forge in `SmithyShop` has no bed of coals.
 - In `RuctionHall` the fighters' rack stands by the foot of the stairs, partly behind the rail from some seats.
 - The sample case is in `HomeCompany` alone. In the factor's house it would close the way to the store boards, which already show a basket from each hold.
 - `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
@@ -113,7 +123,7 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 - The four boat rooms have 7 to 17 kinds of thing. More would close the way through them.
 - Two cask pieces, the candle frame and the drawer cabinet are 3,016 to 3,360 triangles, over the 2,500 we aim at.
 - The folding screen shows a narrow gap beside its cloth, and the made pieces have slivers at some joints.
-- In fourteen rooms some built cloth, cord or glass has one side only. The list is below; the cure is in the building, not in its furniture.
+- In some rooms built cloth, cord or glass measures as one-sided in the list below. The list reads shells rounded to a centimetre, so cloth thinner than that shows there though it has both sides; measured from the kit itself, none is left that shows.
 
 | Made piece | Model | Triangles | Rooms | Made for | Held pieces tried first |
 |---|---|---|---|---|---|

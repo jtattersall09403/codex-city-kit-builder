@@ -452,11 +452,43 @@ def hood(f,run,cross):
  for i in (0,1,2,3):
   x,y,_=ring(z)[i]*.88+ring(z).mean(0)*.12;f.beam('iron',(x+(.05 if i in (1,2) else -.05),y,z-.02),(x+(.05 if i in (1,2) else -.05),y,3.36),.034,.011)
 
+def firebox(f):
+ """The box behind the arch: black back and splayed cheeks, set as deep as the wall allows, an iron plate where the fire leans.
+
+ Its back stood near the arch's own face in clean brick, and from across the room it read as a doorway bricked up."""
+ B=f.box;Y=.255;FRONT=.46;          # studs of the wall stand .21 out behind it, and a window's sill .28
+ low,top=.15,1.42;inner,mouth=.352,.4855
+ B('brick',0,.19,.764,1.251,.11,1.237)
+ if f.lod:
+  f.face('smoked',[(inner,Y,low),(-inner,Y,low),(-inner,Y,top),(inner,Y,top)])
+  for s in (-1,1):
+   q=[(s*mouth,FRONT,low),(s*inner,Y,low),(s*inner,Y,top),(s*mouth,FRONT,top)];f.face('smoked',q if s>0 else q[::-1])
+  return
+ # Soot is thickest at the back and low in the corners: the bricks there are black, and those by the mouth and the crown keep some red.
+ r=random.Random(f.key+' firebox');inside='shadow'
+ B('shadow',0,Y-.006,(low+top)/2,2*inner+.02,.012,top-low,.001)
+ for j in range(7):
+  z=low+.092+j*.18
+  cut=[-1,*[(-1+2*(i+(.5 if j%2 else 0))/3) for i in range(1-j%2,3)],1]
+  for a,b in zip(cut,cut[1:]):B('smoked' if j>5 or j==5 and r.random()<.5 else inside,(a+b)/2*inner,Y+.012+r.uniform(0,.006),z,(b-a)*inner-.007,.03,.172,.004)
+  for s in (-1,1):
+   for a,b in ((0,.5),(.5,1)) if j%2 else ((0,.28),(.28,.78),(.78,1)):
+    m='smoked' if b==1 or j>4 and r.random()<.6 else inside
+    P=lambda k:(s*(inner+(mouth-inner)*k),Y+(FRONT-Y)*k)
+    q=[(*P(b),z-.09),(*P(a),z-.09),(*P(a),z+.09),(*P(b),z+.09)];f.face(m,q if s>0 else q[::-1])
+ # A cast plate leans against the back, its rim moulded; soot lies on the hearthstone before it.
+ with f.at(0,Y+.056,.158,axes=np.array([[1,0,0],[0,1,-.07],[0,.07,1.]])):
+  B('iron',0,0,.29,.50,.022,.58,.004)
+  for s in (-1,1):B('iron',s*.238,.014,.29,.03,.02,.58,.005)
+  for z in (.015,.565):B('iron',0,.014,z,.50,.02,.03,.005)
+  f.loft('iron',[[(u*k,y,.30+v*k) for u,v in ((0,-.15),(.11,0),(0,.15),(-.11,0))] for y,k in ((.010,1),(.022,.72))][::-1],cap=False,wrap=False);f.face('iron',[(u*.72,.022,.30+v*.72) for u,v in ((0,-.15),(.11,0),(0,.15),(-.11,0))][::-1])
+ B('shadow',0,.45,.1535,.74,.34,.005)
+
 def hearth(f,run,cross,levels,bread):
  # Wall-frame +Y faces into the room. Cross is measured towards local -X.
  B=f.box
  B('basalt',0,.459,.078,1.658,.902,.148,.014,True)
- B('brick',0,.223,.764,1.251,.123,1.237)
+ firebox(f)
  for s in (-1,1):
   for i in range(5):
    B('fired',s*.61,.425,.244+.187*i,.251,.494,.184,.008)
@@ -480,11 +512,6 @@ def hearth(f,run,cross,levels,bread):
  if bread:
   for s in (-1,1):B('iron',s*.437,.646,1.067,.073,.073,.235,.008)
   f.socket('oven',0,.985,.025)
- if not f.lod:
-  for j in range(7):
-   pieces=4 if j%2 else 3
-   for a in range(pieces):
-    B('smoked' if j>3 else 'fired',((a+.5)/pieces-.5)*.972,.294,.224+j*.178,.972/pieces-.006,.032,.17,.004)
 
 def vent(f,x,y,*,levels=2):
  # The narrow smoke room draws through a clay-lined rear exhaust into the loft.

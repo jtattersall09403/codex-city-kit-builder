@@ -3517,7 +3517,7 @@ def worklog():
             '- The four boat rooms have 7 to 17 kinds of thing. More would close the way through them.',
             '- Two cask pieces, the candle frame and the drawer cabinet are 3,016 to 3,360 triangles, over the 2,500 we aim at.',
             '- The folding screen shows a narrow gap beside its cloth, and the made pieces have slivers at some joints.',
-            '- In fourteen rooms some built cloth, cord or glass has one side only. The list is below; the cure is in the building, not in its furniture.', '',
+            '- In some rooms built cloth, cord or glass measures as one-sided in the list below. The list reads shells rounded to a centimetre, so cloth thinner than that shows there though it has both sides; measured from the kit itself, none is left that shows.', '',
             '| Made piece | Model | Triangles | Rooms | Made for | Held pieces tried first |', '|---|---|---|---|---|---|', *(f'| {q[0]} | `{q[2]}` | {q[1]} | {q[3]} | {q[4]} | {q[5]} |' for q in made), '',
             f'Surfaces seen from behind, by `backcheck.py` (lite.faces.backs): {len(backs)} rooms looked at, {sum(v[2] == 0 for v in backs.values())} have none. It looks at the built shells only, and these are the rest. The made furniture has its own check, `furniture.py --backs`, which finds only slivers at joints:', '',
             '| Room | Faces | Square metres | Built of |', '|---|---|---|---|', *(f"| {k} | {v[2]} | {v[3]} | {', '.join(v[4])} |" for k, v in sorted(backs.items(), key=lambda q: -q[1][3]) if v[2]), '',

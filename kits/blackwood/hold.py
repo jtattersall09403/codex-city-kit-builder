@@ -286,6 +286,50 @@ def _side_hit(f,width,p,q,z,u,s):
   # includes twist from the change of rake between frames.
   f.hit(0,s*.035,0,2*half[0]+.026,2*half[1]+.086,2*half[2]+.036)
 
+def stall(f,width,H,x0,x1,y):
+ """A stowage stall against the north side: grooved posts from floor to beam, with pound boards dropped in between them.
+
+ The ends run out to the ship's side, cut to its slope. The front boards stop low, so a sack is lifted over and not up."""
+ B=f.box;t=.042
+ for x in (x0,x1):
+  s=1 if x==x0 else -1
+  B('oak',x,y,H/2-.055,.105,.11,H-.11,.012,True)
+  B('iron',x,y,.11,.121,.126,.05,.004);B('iron',x,y,H-.21,.121,.126,.05,.004)
+  # Two battens make the groove the front boards slide in, and two more hold the end boards.
+  for d in (-.036,.036):B('cedar',x+s*.068,y+d,.33,.034,.022,.62,.005)
+  for d in (-.036,.036):B('cedar',x+d,y+.072,.42,.022,.036,.80,.005)
+  for k in range(4):
+   z=.012+.196*k;out=min(width(x+d,q) for d in (-.03,.03) for q in (z,z+.19))+.012
+   f.loft('drift' if k%2 else 'oak',[[(x-t/2,y+.05,z+a),(x+t/2,y+.05,z+a),(x+t/2,out,z+a),(x-t/2,out,z+a)] for a in (0,.188+f.r.uniform(-.006,0))],(f.r.random(),f.r.random()))
+  a,b=y+.05,width(x,.4);f.hit(x,(a+b)/2,.40,t+.02,b-a,.80)
+ for k in range(3):
+  z=.012+.196*k;q=f.r.uniform(-.008,.004)
+  B('oak' if k%2 else 'drift',(x0+x1)/2,y+q*.5,z+.094,x1-x0-.12,t,.186,.007)
+  if k==2:
+   # A hand hole at each end of the top board, to lift it out by.
+   for u in (x0+.34,x1-.34):
+    for v in (-1,1):B('shadow',u,y+q*.5+v*(t/2+.0008),z+.10,.12,.002,.036)
+ f.hit((x0+x1)/2,y,.30,x1-x0,.06,.60)
+
+
+def rack(f,H,xs,y0,y1):
+ """A rack slung under the beams for what is too long to stow: hangers at each beam, slats, and two spare poles lashed down."""
+ B=f.box;z=H-.30;a,b=xs[0],xs[-1]
+ for x in xs:
+  for y in (y0,y1):
+   B('oak',x,y,(z+H-.10)/2+.0,.062,.05,H-.10-z+.06,.007)
+   for u in (z+.01,H-.14):f.beam('iron',(x-.036,y,u),(x+.036,y,u),.02,rounds=6)
+  B('oak',x,(y0+y1)/2,z,.07,y1-y0+.12,.055,.007)
+ n=3
+ for i in range(n):
+  y=y0+.075+(y1-y0-.15)*i/(n-1);B('drift',(a+b)/2,y,z+.04,b-a+.22,.075,.024,.005)
+ for y,r,e in ((y0+.12,.036,.10),(y1-.13,.031,-.06)):
+  f.beam('oak',(a-.14+e,y,z+.055+r),(b+.12+e,y+.03,z+.055+r),2*r,rounds=8)
+  for x in (a+.13,b-.17):
+   for d in (0,.03,.06):f.beam('cord',(x+d,y-r-.03,z+.03),(x+d,y,z+.063+2*r),.017,rounds=5);f.beam('cord',(x+d,y,z+.063+2*r),(x+d,y+r+.045,z+.03),.017,rounds=5)
+ f.hit((a+b)/2,(y0+y1)/2,z+.05,b-a+.22,y1-y0+.1,.14)
+
+
 def cargo(f,spec):
  fitted=spec.get('fittedSides',False)
  open_rungs=spec.get('openRungs',False)
@@ -469,6 +513,9 @@ def cargo(f,spec):
   for i in range(9):
    f.beam('bronze',(xh-.98+.245*i,yh+s*.794,H-.067),(xh-.98+.245*i,yh+s*.728,H-.067),.039,rounds=6)
  ladder(f,xh,yh,h,1 if salt else -1,open_rungs=open_rungs)
+ built_in=spec.get('stowage',{})
+ if 'stall' in built_in:stall(f,width,H,*built_in['stall'])
+ if 'rack' in built_in:rack(f,H,[x for x in xs if built_in['rack'][0]<x<built_in['rack'][1]],*built_in['rack'][2:])
 
 def register(lib,plans=None):
  for spec in (plans or rooms()).values():
