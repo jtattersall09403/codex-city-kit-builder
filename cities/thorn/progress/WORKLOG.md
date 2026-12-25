@@ -41,12 +41,12 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Quays, piers and landings | 90 | six-sided capped posts, edge beams, stairs with stringers | r48 |
 | Field shelter and gate shed | 90 | straw with a ragged edge, closed behind | r48 |
 | Rice and field water | 90 | round clumps, stubble in the resting fields, grass over the water's edge | r48 |
-| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,186 | r48 |
+| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,183 | r48 |
 | Faces turned away (`faces.seal`) | 92 | every face whose back is seen, near or from 160 m, is laid on both sides | r48 |
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
 | Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket | r48 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | heaviest view 669,000 triangles and 231 joined draws, 25 lights; heaviest 25 squares 775,000 and 1,186 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,186 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r48 |
+| cost, by docs/cost.md | 90 | heaviest view 667,000 triangles and 231 joined draws, 25 lights; heaviest 25 squares 773,000 and 1,183 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,183 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r48 |
 
 ## Made pieces
 
@@ -153,4 +153,4 @@ Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. N
 - Pots stand in rows along a few lanes.
 - Palms, round trees and the Hist are stand-ins for the game's own.
 - One carpet pattern in five dyes: the sheet is full.
-- `python kits/core/lite/walked.py thorn`: ten findings are left of 27, all on parapet tops (solid a little above the stone, so nobody steps over) and on plinth ledges over half a metre high, where nobody can stand.
+- `python kits/core/lite/walked.py thorn`: five findings are left of 27, all on the battered feet of houses, 20 cm wide and over half a metre high. Nobody can stand on one, and a solid for each wall would be some hundreds more blocks.

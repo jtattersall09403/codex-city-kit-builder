@@ -12,7 +12,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - 58 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods in joined models, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us.
 - Climbers on 63 walls (`kits/core/lite/climber.py`) and 609 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them. The Hist in the pictures is a stand-in and is not among the models.
 - 152 lamps, of which 30 cast light. Six trade signs and six faction banners, all the game's own, as rows with the spot by each door (`build/signs.py`). Thorn itself has no mark.
-- Walkable collision on every street, stair, deck and bridge; far models for 127 pieces; 64 occlusion planes.
+- Walkable collision on every street, stair, deck and bridge; far models for 128 pieces; 64 occlusion planes.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
 
 ## Checks

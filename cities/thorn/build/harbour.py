@@ -39,8 +39,8 @@ def low(m, a, b, z, h=.85, t=.34, mat='ashlar'):
     """Low parapet wall between two points, coped, with end piers."""
     a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)); u = (b-a)/L; n = np.array([u[1], -u[0]]); a = a-n*t; b = b-n*t; y = math.atan2(u[1], u[0]); c = (a+b)/2+n*t/2
     m.box(mat, [*c, z], (L, t, h-.14), y, .92, 1., 'b'); m.box('trim', [*c, z+h-.14], (L, t+.14, .14), y, 1., 1., '', [(0, .5625), (L/4, .5625), (L/4, .6), (0, .6)])
-    for p in (a, b): m.box(mat, [*(p+n*t/2), z], (.6, .6, h+.2), y, .95, .94, 'b')
-    m.solid([*c, z+h/2], (L, t, h+.6), y)
+    for p in (a, b): m.box(mat, [*(p+n*t/2), z], (.6, .6, h+.2+.03*abs(math.cos(y))), y, .95, .94, 'b')
+    m.solid([*c, z+h/2-.15], (L, t, h+.3), y)
 
 
 def flight(m, c, yaw, w, z0, z1, run=.36, mat='ashlar', cheeks=True):
@@ -82,7 +82,7 @@ def bridge():
                 y1, y0 = ys+g*(w+.28), ys+g*(w-.12); f = lambda q: q if g < 0 else q[::-1]
                 m.quad('ashlar', *f([(a, y1, A-.6), (b, y1, B-.6), (b, y1, B+.8), (a, y1, A+.8)]), None, .92); m.quad('ashlar', *f([(b, y0, B), (a, y0, A), (a, y0, A+.8), (b, y0, B+.8)]), None, .85)
                 m.quad('trim', *f([(a, y1+g*.05, A+.8), (b, y1+g*.05, B+.8), (b, y0-g*.05, B+.8), (a, y0-g*.05, A+.8)]), [(a/4, .57), (b/4, .57), (b/4, .68), (a/4, .68)]); m.quad('ashlar', *f([(a, y0, A-.6), (b, y0, B-.6), (b, y1, B-.6), (a, y1, A-.6)]), None, .5)
-                m.quad('trim', *f([(a, y1+g*.03, A-.1), (b, y1+g*.03, B-.1), (b, y1+g*.03, B+.3), (a, y1+g*.03, A+.3)]), [(a/4, .25), (b/4, .25), (b/4, .375), (a/4, .375)]); m.solid(((a+b)/2, ys+g*(w+.08), (A+B)/2+.6), (b-a, .4, 1.4))
+                m.quad('trim', *f([(a, y1+g*.03, A-.1), (b, y1+g*.03, B-.1), (b, y1+g*.03, B+.3), (a, y1+g*.03, A+.3)]), [(a/4, .25), (b/4, .25), (b/4, .375), (a/4, .375)]); m.hull([(x, y_, h) for x, z_ in ((a, A), (b, B)) for y_ in (y0, y1) for h in (z_-.6, z_+.8)])
         for x in ((x0+5,) if s else (x0+5,))+((x0+10,) if s < 4 else ()):
             t = z(x)-.6; stone = abs((x+13) % 10-5) < .1
             for g in (-1, 1):

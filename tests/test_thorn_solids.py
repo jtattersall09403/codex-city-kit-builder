@@ -13,7 +13,7 @@ class Solids(unittest.TestCase):
     def setUpClass(cls):
         """Thorn's own modules, and the names given back: other kits have files of the same names."""
         names = [p.stem for p in HERE.glob('*.py')]; old, had = list(sys.path), {k: sys.modules.pop(k, None) for k in names}; sys.path[:0] = [str(HERE), str(ROOT/'kits/core')]
-        try: cls.marks, cls.dress, cls.streets = (importlib.import_module(k) for k in ('landmarks', 'dress', 'streets')); cls.stair = cls.streets.ascent()[0]
+        try: cls.marks, cls.dress, cls.streets = (importlib.import_module(k) for k in ('landmarks', 'dress', 'streets')); cls.stair = cls.streets.ascent()[0]; cls.paved = [m for k, m in cls.streets.build()[0].items() if k.startswith('Pave')]; cls.wares, cls.bridge = importlib.import_module('wares'), importlib.import_module('harbour').bridge()[0]
         finally:
             sys.path[:] = old
             for k, v in had.items():
@@ -33,6 +33,25 @@ class Solids(unittest.TestCase):
         m = self.marks.pool(); A = np.arange(.4, 6.2, .7); A = A[np.abs(np.sin(A)*5) > 1.5]
         z = self.tops(m, [(4*math.cos(a), 4*math.sin(a)) for a in A]); self.assertTrue(((z > -.2) & (z < .12)).all(), z)          # ankle deep in water at .12
         z = self.tops(m, [(5.75*math.cos(a), 5.75*math.sin(a)) for a in A]); self.assertTrue((np.abs(z-.42) < .05).all(), z)
+
+    def test_no_ground_comes_through_the_flags_by_the_pool(self):
+        q = np.load(ROOT/'cities/thorn/draft/land.npz'); from scipy.interpolate import RegularGridInterpolator as R; G = R((q['y'][::-1], q['x']), q['z'][::-1]/70); m = self.marks.pool(); at = np.array([-35.1, -54.4])
+        P = np.array([(x, y) for x in np.arange(-42.1, -41, .15) for y in np.arange(-58.2, -55.7, .25)]); land = G((P[:, 1]*70+170762.2, P[:, 0]*70+213176.3)); top = np.maximum(9.05, 9+self.tops(m, P-at, False)); self.assertTrue((land < top).all(), P[land >= top])
+
+    def test_a_parapet_and_a_cart_are_solid_no_further_than_they_are_drawn(self):
+        q = {k: m for k, m in self.bridge.items()}; P = [(x, y) for x in np.arange(-12, 36, 1.3) for y in (-97.08, -90.92)]; n = 0
+        for i, m in q.items():
+            s, d = self.tops(m, P), self.tops(m, P, False); k = (s > 2) & (d > 2) & (d < 4.6); n += k.sum(); self.assertLess((s-d)[k].max(), .12, i)
+        self.assertGreater(n, 30); m = self.wares.cart(); self.assertLess(self.tops(m, [(0, -1.)])[0], 0); self.assertGreater(self.tops(m, [(.373, -1.)])[0], .4)
+
+    def test_no_wall_of_the_hill_is_smeared(self):
+        """A sheet drawn across a face that looks another way is pulled into streaks: under a third of its stone's own size."""
+        bad = 0.
+        for m in self.paved:
+            for v in [m.merged()['ashlar']] if 'ashlar' in m.parts else ():
+                P, U = (np.asarray(q)[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3, np.shape(q)[-1]) if np.shape(q)[1] == 4 else np.asarray(q) for q in v[:2]); a, b, u, w = P[:, 1]-P[:, 0], P[:, 2]-P[:, 0], U[:, 1]-U[:, 0], U[:, 2]-U[:, 0]
+                A, B = np.linalg.norm(np.cross(a, b), axis=1)/2, abs(u[:, 0]*w[:, 1]-u[:, 1]*w[:, 0])/2*self.streets.TILE['ashlar']**2; bad += A[(B < .35*A) & (A > .02)].sum()
+        self.assertLess(bad, 1.)
 
     def test_a_cheek_of_the_claims_stair_is_no_higher_than_it_is_drawn(self):
         m = self.stair; P = [(x, y) for x in (-65.5, -56.6) for y in np.arange(-97.6, -66, .7)]; s, d = self.tops(m, P), self.tops(m, P, False); self.assertGreater((d > 0).sum(), 40); self.assertLess((s-d)[d > 0].max(), .12)

@@ -202,7 +202,7 @@ def cart(load=('sack', 'gourd'), seed=0):
     slab(m, (0, .1+L/2, z+.03), (w, .025, .32), 0, 'boards', .95, 1.); pole(m, (-w/2-.12, .16, .40), (w/2+.12, .16, .40), .03, n=5); r = np.random.default_rng(seed)
     for i, (x, y) in enumerate(((-.2, .45), (.2, .42), (-.2, -.1), (.2, -.14))):
         k = load[(i+seed) % len(load)]; m.add(sack(None if i % 2 else None, .52, .20, seed+i) if k == 'sack' else jar('sea', .5, .18, i, True) if k == 'jar' else bolts(6, i) if k == 'bolts' else basket(k, .20, .26, False, seed+i), (x, y, z+.03), r.uniform(0, 6))
-    m.hulls, m.boxes = [], []; m.solid((0, .15, .5), (1.15, 1.45, 1.)); m.solid((0, -1., .45), (.8, .9, .2)); return m
+    m.hulls, m.boxes = [], []; m.solid((0, .1, .43), (1.1, 1.35, .86)); [m.hull([(g*x+dx, y, z_+dz) for x, y, z_ in ((.385, -.55, .46), (.361, -1.42, .42)) for dx in (-.04, .04) for dz in (-.04, .04)]) for g in (-1, 1)]; return m          # each shaft by itself: one block over both was a floor in the air between them
 
 
 def rack(kind='cloth', seed=0, L=2.3, h=1.75):
