@@ -1,4 +1,4 @@
-"""Two faults no city may leave the kit with. Everything here is plain arrays in metres, so any kit's export can ask.
+"""Three faults no city may leave the kit with. Everything here is plain arrays in metres, so any kit's export can ask.
 
     from lite import walked
     faults = walked.check(placed, seeds)          # run it before the models are written; a line in it stops the export
@@ -9,13 +9,20 @@
    where 1.85 is clear overhead. Under each walked point some collision has its top within a skin (10 cm) of what is drawn.
 2. No bank where people walk. Drawn ground between a stair's pitch and a wall's (40 to 70 degrees), over 2.5 square metres
    a metre high and broader than a knocked edge, that rises from a walked point in plain sight is a wall or a stair that was never made.
+3. No solid hangs where the air is drawn clear. Over each walked point, from the knee to the crown of the head, no collision
+   stands more than a skin below the lowest thing drawn: a roof's block lower than its stones shuts the way under it.
+
+    python kits/core/lite/walked.py <city>        # faults 1 and 3 on the last export: its game files, where refs.jsonl puts them,
+                                                  # walked from every standing point of spots.json and from in front of every door
 """
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
+U = 70.                                                # game units to a metre
 STEP, UP, HEAD, SKIN, OVER = .5, .45, 1.85, .1, .25      # metres; OVER: how far a solid may stand above what is drawn
+KNEE, ROOM, NARROW, DEEP = .5, .25, .4, .45                                             # m over the floor: lower than this a solid is a step or a sill; m over the head the walking mesh asks for; m a solid may stand out; m a foot may sink before it is a fall
 FEW, BANK, HIGH, NEAR, LEVEL, BROAD = 8, 2.5, 1., 1.2, .64, .15                 # points that make a piece walked; m2; m; m from the walk; up-turn of a floor; m: narrower is a stone's or a board's knocked edge
 
 
@@ -83,6 +90,7 @@ def walk(T, seeds, step=STEP, shut=None):
         for k in range(int((b-a).max()) if len(a) else 0):
             i = np.flatnonzero(a+k < b); j = a[i]+k; rise = np.abs(h[j]-h[i]); near = rise <= UP; A.append(i[near]); B.append(j[near])
     # no wall between the two: a line at the knee and one at the chest
+    if not A: return P[:0], t[:0]
     A, B = np.concatenate(A), np.concatenate(B); free = np.ones(len(A), bool)
     for up_ in (.65, 1.4):
         O = P[A]+[0, 0, up_]; D = P[B]+[0, 0, up_]-O; L = np.linalg.norm(D, axis=1); hit = scene.run(O.astype('f4'), (D/L[:, None]).astype('f4'), query='DISTANCE', dists=L.astype('f4')); free &= hit >= L*.999
@@ -146,13 +154,13 @@ def doors(district):
     return [(x+1.6*np.sin(a), y-1.6*np.cos(a), z-d) for h in district['homes'] for x, y, z, a in h['doors'] for d in (0, .36)]
 
 
-def report(placed, seeds, step=STEP):
+def report(placed, seeds, step=STEP, skin=SKIN):
     """(walked points, [(name, points without a solid, one of them)], [(name, square metres, where)])."""
     drawn = [plain(p['drawn']) for p in placed]; first = np.cumsum([0]+[len(t) for t in drawn]); T = np.concatenate(drawn); shut = np.concatenate([np.arange(len(d)) >= len(d)-p.get('roof', 0) for d, p in zip(drawn, placed)]); P, t = walk(T, seeds, step, shut); scene = _scene(T); who = np.searchsorted(first, t, 'right')-1
     solid = [np.asarray(p.get('solid', ()), 'f4').reshape(-1, 3, 3) for p in placed]; S = np.concatenate(solid); d = np.full(len(P), np.inf)
     if len(S):
         S = _scene(S)                                                                # a foot is wider than the seam between two boxes: any of five points under it will do
-        for x, y in ((0, 0), (.2, 0), (-.2, 0), (0, .2), (0, -.2)): d = np.minimum(d, _drop(S, P+[x, y, OVER], OVER+SKIN)[0])
+        for x, y in ((0, 0), (.2, 0), (-.2, 0), (0, .2), (0, -.2)): d = np.minimum(d, _drop(S, P+[x, y, OVER], OVER+skin)[0])
     soft = []; steep = []
     for i in np.unique(who):
         q = P[who == i]; bare = ~np.isfinite(d[who == i])
@@ -162,8 +170,62 @@ def report(placed, seeds, step=STEP):
     return P, sorted(soft, key=lambda r: -r[1]), sorted(steep, key=lambda r: -r[1])
 
 
+def low(placed, P):
+    """Solids in the way of a walked body where the air is drawn clear: [(name, points, one of them)]. A solid that stands out
+    less than NARROW from the stone it is under is that stone's; one further out is a wall nobody can see."""
+    if not len(P): return []
+    solid = [np.asarray(p.get('solid', ()), 'f4').reshape(-1, 3, 3) for p in placed]; first = np.cumsum([0]+[len(t) for t in solid]); S = np.concatenate(solid)
+    if not len(S): return []
+    T = _scene(np.concatenate([plain(p['drawn']) for p in placed])); S = _scene(S); O = (P+[0, 0, KNEE]).astype('f4'); up = np.tile(np.array([0, 0, 1], 'f4'), (len(P), 1))
+    q = S.run(O, up, output=1); hit = np.where(q['geomID'] >= 0, q['tfar'], np.inf); on = q['primID'].astype(int); d = T.run(O, up, output=1); d = np.where(d['geomID'] >= 0, d['tfar'], np.inf)
+    bad = np.flatnonzero((hit < HEAD+ROOM-KNEE) & (d-hit > SKIN))
+    for a in np.arange(8)*np.pi/4:
+        for z in (.1, .9): bad = bad[T.run(O[bad]+np.array([0, 0, z], 'f4'), np.tile(np.array([np.cos(a), np.sin(a), 0], 'f4'), (len(bad), 1)), query='DISTANCE', dists=np.full(len(bad), NARROW, 'f4')) >= NARROW*.999] if len(bad) else bad
+    who = np.searchsorted(first, on[bad], 'right')-1; out = [(placed[i]['name'], int((who == i).sum()), P[bad[who == i]][(who == i).sum()//2]) for i in np.unique(who) if (who == i).sum() >= FEW]
+    return sorted(out, key=lambda r: -r[1])
+
+
 def check(placed, seeds, step=STEP):
     """The faults in words, worst first. An empty list lets the export go on."""
     P, soft, steep = report(placed, seeds, step); f = lambda v: '({:.1f}, {:.1f}, {:.1f})'.format(*v)
     if not len(P): return ['nobody can walk anywhere: no seed stands on a floor']
-    return [f'not solid: {n}, {k} walked points, one at {f(at)}' for n, k, at in soft]+[f'a bank where people walk: {a:.1f} m2 of {n} at {f(at)}: it wants a stair, a wall or level ground' for n, a, at in steep]
+    return [f'not solid: {n}, {k} walked points, one at {f(at)}' for n, k, at in soft]+[f'a bank where people walk: {a:.1f} m2 of {n} at {f(at)}: it wants a stair, a wall or level ground' for n, a, at in steep]+hung(low(placed, P))
+
+
+def hung(rows): return ['a solid hangs in the way: {}, {} walked points, one at ({:.1f}, {:.1f}, {:.1f}): make it no lower and no wider than what is drawn'.format(n, k, *at) for n, k, at in rows]
+
+
+def exported(draft):
+    """(rows for report(), seeds) of the last export of a light-kit place, from its game files. Metres from the place's anchor; a turn in refs.jsonl runs with the clock."""
+    import json
+    from pathlib import Path
+    from lite import cost, readback
+    d = Path(draft); _, R, _, doors_, _ = cost.export(d); files = {f.stem: f for f in (d/'Data').rglob('*.nif') if '_lod_' not in f.name}; made = {}; out = []; gone = set()
+    spots = json.loads((d/'spots.json').read_text()) if (d/'spots.json').exists() else []; spots = spots if isinstance(spots, list) else spots.get('spots', [])
+    m = next((s for s in spots if 'metres' in s and 'at' in s), None); O = np.array(m['at'], float)-U*np.array(m['metres'], float) if m else np.median([r[1] for r in R], 0)*[1, 1, 0]
+    for k, at, turn, size in R:
+        if k not in files: gone.add(k); continue
+        if k not in made:
+            q = readback.model(files[k]); t, roof = parts(q['drawn'].items()); made[k] = t, q['solid'], roof
+        t, s, roof = made[k]; size = [size]*3 if np.isscalar(size) else size; out.append(stand(k, t, s, (k, *((np.array(at)-O)/U), -turn, None, *size), roof))
+    f = d/'heights.json'; g = json.loads(f.read_text()) if f.exists() else {}
+    if {'x0', 'y0', 'step', 'z'} <= set(g):
+        z = np.array(g['z'], float); y, x = np.meshgrid(g['y0']+np.arange(z.shape[0])*g['step'], g['x0']+np.arange(z.shape[1])*g['step'], indexing='ij'); v = np.stack((x, y, z), -1)
+        a, b, c, e = v[:-1, :-1], v[:-1, 1:], v[1:, 1:], v[1:, :-1]; T = np.concatenate([np.stack(q, 2).reshape(-1, 3, 3) for q in ((a, b, c), (a, c, e))]); out.append(dict(name='the ground', drawn=T, solid=T, stair=True))
+    seeds = [(np.array(p)-O)/U for p in [s['at'] for s in spots if s.get('kind') == 'stand' and len(s.get('at') or ()) == 3]+doors_]
+    return out, seeds, gone
+
+
+def main(a):
+    """The faults of one city's last export, printed; how many."""
+    from pathlib import Path
+    placed, seeds, gone = exported(Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'); P, soft, _ = report(placed, seeds, skin=DEEP) if seeds else (np.zeros((0, 3)), [], [])
+    if gone: print('no model of ours for', len(gone), 'kinds of thing placed:', ', '.join(sorted(gone)[:6]))
+    if not len(P): print('nobody can walk anywhere: no standing point stands on a floor'); return 1
+    bad = [f'a foot falls through: {n}, {k} walked points, one at ({at[0]:.1f}, {at[1]:.1f}, {at[2]:.1f})' for n, k, at in soft]+hung(low(placed, P)); print('\n'.join([*bad, f'{len(P):,} walked points from {len(seeds)} standing points and doors, {len(bad)} faults'])); return len(bad)
+
+
+if __name__ == '__main__':
+    import sys
+    from pathlib import Path
+    sys.path[0] = str(Path(__file__).resolve().parents[1]); sys.exit(min(main(sys.argv[1:]), 1))
