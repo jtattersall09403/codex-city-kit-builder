@@ -1,13 +1,13 @@
 {
- "made_at": "4f749799c905467f856e02b7a28fb6c1b8806444",
+ "made_at": "ed0c331c8478eb330e88bba628f86c58fd022617",
  "files": {
   "LOD/meshes/Argonia/Marshgate/ARGMgBarsBent_lod_0.nif": {
    "bytes": 11859,
    "sha256": "6a9a988bc6967ce5251ee28682eb72ec65cc67c4eeea90ca4e87252af7c859ed"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgBars_lod_0.nif": {
-   "bytes": 5099,
-   "sha256": "438d4a2916525b8b6c710cef1b8b5a3aba1eec922fd0c2782b25920a64cd0b87"
+   "bytes": 4603,
+   "sha256": "cd5f60630336c55af90dfc5a4d9167c82455a7c50032e261294db84ded6bc48b"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgBridge_lod_0.nif": {
    "bytes": 69270,
@@ -18,36 +18,36 @@
    "sha256": "402d485b3015ba7a57bb6bb08d2402dab2eb793fc6db8e160f4e712780235eab"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeA_lod_0.nif": {
-   "bytes": 186089,
-   "sha256": "0e06a6cfbfdc5dee288648418109a961dd3458909fb09184f10dbbaabc3e0cdf"
+   "bytes": 185583,
+   "sha256": "63aa18964db27526ae085959159ece1dd21c22c4aad545a13d63db9409122899"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeB_lod_0.nif": {
-   "bytes": 168447,
-   "sha256": "09f1aec61ee4f2ccf2df03bba5ae45b144c82ca64d0c6368e32c4cef6ebc5ae8"
+   "bytes": 168975,
+   "sha256": "8ce4e0dabc6dc5e589f033073ec3cc702bc6992fc97c613961c8de393471e02c"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeC_lod_0.nif": {
-   "bytes": 184695,
-   "sha256": "5e149a455f1c0b8a23d5723f9bed4e5d8a0c3717910ac5ab7d3e62cb001e8722"
+   "bytes": 185195,
+   "sha256": "c4a247d4e78700249de7e65af93966a029aab9d03f0f7b855a7cf2d176654442"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeJambE_lod_0.nif": {
-   "bytes": 185293,
-   "sha256": "1243b408fcca489e60ecff52e57631a65484f3dee406cf97005db46aadc5ce29"
+   "bytes": 185007,
+   "sha256": "2c6858882e2c0d87eb30ff27424d20b3130e7feaa8951e0dacf53ec192d8b5e1"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeJambW_lod_0.nif": {
-   "bytes": 190609,
-   "sha256": "06bcfea9bbecf282ff01a80532d54428baad9b71fb0e6def5697744c2e185f6a"
+   "bytes": 191273,
+   "sha256": "7ca5f843eaa2c18a658a4c08fb415da3726b150d1511edf33c40e5666b1db59d"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeLintel_lod_0.nif": {
    "bytes": 35212,
    "sha256": "2ed34d98390eca87304dd8fdabb5fe32eae8e1714bd938f4db0243a34cf47afe"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHedgeTip_lod_0.nif": {
-   "bytes": 218421,
-   "sha256": "b810c691526c76cd86da145a8b3da7a2e88012784707dbf253eb45934259ca5f"
+   "bytes": 219539,
+   "sha256": "ad51f6decc4a8177a843d97a0b9b520e9fed64b1268ebe336f06876b461c3ea8"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgHouse_lod_0.nif": {
-   "bytes": 144040,
-   "sha256": "f1d6e139b225c1b4c8699b765e183adc7179c31c6027b3526a5eb4fe0852ad4b"
+   "bytes": 142906,
+   "sha256": "879487c2739370a9cca748ed6eb163e3a858f5b45a4bfaba685c700c63661b98"
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgRope_lod_0.nif": {
    "bytes": 2035,
@@ -55,87 +55,87 @@
   },
   "LOD/meshes/Argonia/Marshgate/ARGMgStair_lod_0.nif": {
    "bytes": 7208,
-   "sha256": "33955d9c5484a0fd54ffd154430b11a84d7ad9c7df7d06e412ad4f831560e14c"
+   "sha256": "de4899c05a1d64b39fa283afe91ebcf24d954d90c5bb88a6d1f955e933f3b1d5"
   },
   "meshes/Argonia/Marshgate/ARGMgBar.nif": {
-   "bytes": 43657,
-   "sha256": "5622a0afa49fdf282c7f90d965b5480c1ec8e0e61f925f159d32fb8577ecb53e"
+   "bytes": 43249,
+   "sha256": "e6c365905d3a8b32897bc9b3912215ac53d0ceb7e82c28e674a275f29c8a2fb4"
   },
   "meshes/Argonia/Marshgate/ARGMgBars.nif": {
-   "bytes": 32764,
-   "sha256": "df1d745981efaa123156efaab88bebc9032a422f02ae231b3ac9fe956aa41c3d"
+   "bytes": 30544,
+   "sha256": "b818784242fe210466d2d8e59f4e2b3aaffb15177d9a119e7f6ef43cbcdc8262"
   },
   "meshes/Argonia/Marshgate/ARGMgBarsBent.nif": {
-   "bytes": 43238,
-   "sha256": "56d21526b5d40e119422bffe9694fbd1e6ce7baca343fbdc9408ce13d685d774"
+   "bytes": 42894,
+   "sha256": "fcd1f6e4f8bb8c3d1f0793f8825e3c47a9448603775afbbc5402c1d03b79d25a"
   },
   "meshes/Argonia/Marshgate/ARGMgBasket.nif": {
-   "bytes": 111105,
-   "sha256": "e47c5470cf3c3638ecaba1f628b7f4c7d658af85a320772d5979a7694c9bb0f4"
+   "bytes": 111241,
+   "sha256": "b752c8da5cb2f6fb89a1fcdc22d8fd4eef303d0d1baa6d133e6fe5350b4869c4"
   },
   "meshes/Argonia/Marshgate/ARGMgBed.nif": {
-   "bytes": 7591,
-   "sha256": "b795e07636b0a62ad87b22896de1aefef8e8cf5dced493f6bfdb04c2c185bea7"
+   "bytes": 9061,
+   "sha256": "cd8796cc02f9fd4cde745509e5caf7c211745614efa950766f882adb53425475"
   },
   "meshes/Argonia/Marshgate/ARGMgBedGap.nif": {
-   "bytes": 4650,
-   "sha256": "a3bfa6eaeb1ef4e7c496b635327aa7300904205c54461ff3a6dbb4aaecab17f2"
+   "bytes": 5948,
+   "sha256": "b1f6d5216bf6b8a1f0b3e1043e747d6ef8ee3dab68e281f3521d16d58115cffd"
   },
   "meshes/Argonia/Marshgate/ARGMgBridge.nif": {
-   "bytes": 231476,
-   "sha256": "4fe47334517f5ddd599b259d7279f24ecf2286e2b8027611367b9d50b3c42682"
+   "bytes": 231380,
+   "sha256": "5241321801598a1a38da6558b2556d4e971116f263366b4704752d6cb870c219"
   },
   "meshes/Argonia/Marshgate/ARGMgFrame.nif": {
-   "bytes": 113109,
-   "sha256": "d6d51ba2359fe242c2e532d7d33d2bc5b94ec0104ef0adca79cc987ec382d195"
+   "bytes": 113491,
+   "sha256": "c82806eac683dad1c7b4d3a0ed5e1769362ba4f9f3c7c91d6358cccb0492662f"
   },
   "meshes/Argonia/Marshgate/ARGMgHearth.nif": {
-   "bytes": 8755,
-   "sha256": "06e62748c8e88edba17299d029dcbfe9422571bbfb124ee9e3aa3dc8bcf71179"
+   "bytes": 8691,
+   "sha256": "462cda6f79df7735a939b2ffacc42f27701613438070ed2f930d9956d8f77357"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeA.nif": {
-   "bytes": 753256,
-   "sha256": "53aae815bb0f0a548603d14aad1816646e55d70a803b102a7d8e41df4e9a171c"
+   "bytes": 775000,
+   "sha256": "10bdde7aaa0f5f4352d8905f38692ae198c31ee42ac27a3d1d2ba4a8a7e6a495"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeB.nif": {
-   "bytes": 706056,
-   "sha256": "616f5fc5002a0c56adda09d3dc671789899bcad8080aed9172c008f444f30e81"
+   "bytes": 728812,
+   "sha256": "b449e7df985c25ff4d0cf77647b7348c43a1b390ff506a5c2e4eb90a9ce63d1b"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeC.nif": {
-   "bytes": 755982,
-   "sha256": "cb22a8cdf016de28c5295b940025431c3c0af1c86f7fb8e34d76e03aa55dab77"
+   "bytes": 776840,
+   "sha256": "fd4f8889214a85cd56e21e3c66e6264398243e2127d4c86a6de2305cfe48643b"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeJambE.nif": {
-   "bytes": 756631,
-   "sha256": "a5cb798d2b4fc3a5e38352849856a70308088788b6c15dfed6fb9402edb32d5e"
+   "bytes": 779379,
+   "sha256": "a0134261b7288d95d8bd6b91106e558557825aea4255a90662cf24d75b56f6af"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeJambW.nif": {
-   "bytes": 806255,
-   "sha256": "f85df28b47c6dba1c49e68fd3beecdcb5f506330d5b629b0034bf6b8f7f8b41a"
+   "bytes": 829483,
+   "sha256": "90ebc1f12c0a5b60bac597e47e248badcb0415aa063dea781e30e1509e8932fd"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeLintel.nif": {
    "bytes": 140164,
    "sha256": "34feed26627c4903db5937b4b96e34063925b67a4327e527b3240e2768a1ff00"
   },
   "meshes/Argonia/Marshgate/ARGMgHedgeTip.nif": {
-   "bytes": 884558,
-   "sha256": "c3e08b05076b07c34790f1e5a59a695462c0dbeaca01cb697b279c057cd5f37c"
+   "bytes": 912042,
+   "sha256": "ae11e2eaedb481202617495aa95bd5c94103660857eae1aab647d8efd27d5ccd"
   },
   "meshes/Argonia/Marshgate/ARGMgHouse.nif": {
-   "bytes": 634803,
-   "sha256": "791add88bbd60e4a055a6b3b230ec38888a1c59a253d71b80dafcc5ebf17403b"
+   "bytes": 631801,
+   "sha256": "43ad5c8b006f2ead4f0a533ba4ac67d9ad9fab774c2f790c6a856a33ebe4f6ff"
   },
   "meshes/Argonia/Marshgate/ARGMgRope.nif": {
-   "bytes": 73861,
-   "sha256": "4c72b108762d31d0af26221fedbb5af876a4f61996920e687a9a94efa430994a"
+   "bytes": 73573,
+   "sha256": "a443e94b0c7212a67a890e66e2b2091219419c21f6721375555b08b465e18b97"
   },
   "meshes/Argonia/Marshgate/ARGMgSign.nif": {
-   "bytes": 31498,
-   "sha256": "b355a382ea94fea73f0671afe40954cbcbca89080faea89eaf34b37f30283e6d"
+   "bytes": 31702,
+   "sha256": "873dac71b7cbea14474c0f68b764f3b6b7cf257ddea462b351f8756e2f567aa4"
   },
   "meshes/Argonia/Marshgate/ARGMgStair.nif": {
-   "bytes": 86491,
-   "sha256": "a63fcdf399b251e4146bc55cc52c2708c8b08d122a01c893267ea1fce9870841"
+   "bytes": 86497,
+   "sha256": "2aa784af78c20c134b628e97825bf6e39b3c00000cd44d674d2ae0b856db602d"
   },
   "textures/Argonia/Marshgate/MgBark.dds": {
    "bytes": 2796344,
