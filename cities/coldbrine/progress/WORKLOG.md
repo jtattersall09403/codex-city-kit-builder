@@ -47,7 +47,9 @@ None: 0 pictures, 0.00 dollars, both places.
 - **The mine's ledges are rock.** Any level facet took the floor's material, so grey slabs lay in the wall. Floor is now what joins facet to facet over more than 4 square metres.
 - **Salt seams grow on the rock.** They were one shelf at one radius, so they stood off the wall in hollows and showed as loose shards where the rock had swallowed them. Every row of the crust is now laid on the rock at its own height; it breaks off where the water found no hold, and ends where a line comes down to the floor.
 - **No floor beside the steps.** The cut floor under the mine's stair showed through the treads in the floor's material. It is rock there now.
-- **The rubble was thrown again,** since the crust has its own dice now. The furniture check finds no fault.
+- **Floor is only what lies level with the floor round it.** Lumps that stand up from it keep their rock on top.
+- **The rubble keeps its throw** (`THROW`). The crust has its own dice now, and a second throw left a slab with a dead straight edge in the older shaft.
+- **The view from the old opening stands 0.8 m further out,** where a player leans to look. From behind, the sides of the opening filled the picture at arm's length.
 - **The loft's lamp stands 12 mm down,** since the boards under it lie a few millimetres uneven and light showed beneath it.
 - **The loft is drawn without its beds and chests** in c22, and the pool from the opening and the nine's gallery without theirs in c26 and c33, as the close views are. The furniture check counts them.
 - **Close views leave the game's own pieces out** (`MADE` in `seen.py`), so that a reader judges what the kit made. The wide views keep them as plain blocks, and the furniture check reads them all in both.

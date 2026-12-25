@@ -12,6 +12,7 @@ import pickle
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
 
 import stock
 
@@ -202,9 +203,10 @@ def rims(M, g):
             ok &= np.abs((A-math.atan2(-8.7, -3.6)+math.pi) % math.tau-math.pi) > .44
         ok &= np.sin(A*5+z*3)+.7*np.sin(A*11+z*7)+.4*np.sin(A*2+z) > -.75      # where the water found no hold
         air = np.array([U.reach(((q-.35)*math.cos(a), (q-.35)*math.sin(a), h), (0, 0, -1.), 1.) for a, h, q in zip(A, zz, r)])
-        ok &= air > .16 if z > .5 else True                 # a line that comes down to the floor ends there
+        ok &= air > .24 if z > .5 else True                 # a line that comes down to the floor ends there
         swell = out*(.75+.3*np.sin(A*9+z*3)+.25*np.sin(A*23+z))
         drip = .10+.22*np.abs(np.sin(A*17+z*7))*np.abs(np.sin(A*5+z))
+        drip = np.minimum(drip, (air-.08)/1.15) if z > .5 else drip
         i = 0
         while i < n:
             if not ok[i]:
@@ -218,12 +220,14 @@ def rims(M, g):
                 fade = np.clip(np.minimum(k-i, j-k)/5., 0, 1)**.7
                 G = []
                 for up, thick, c in ((.10, -.05, .86), (.055, .55, .95), (.0, 1., 1.), (-.35, .85, .97), (-.75, .45, .88), (-1.15, -.05, .7)):      # how high, how far out, how light
-                    h = zz+(up if up > 0 else up*drip)*np.r_[np.zeros(i), .25+.75*fade, np.zeros(n-j)]
-                    rr = np.clip(at(h)[k], r[k]-.12, r[k]+.22)  # over a hollow it hangs a little, and it does not run out over a step or a floor below
+                    h = zz+(up if up > 0 else up*drip)*np.r_[np.zeros(i), .04+.96*fade, np.zeros(n-j)]
+                    rr = np.clip(at(h)[k], r[k]-.25, r[k]+.22)  # over a hollow it hangs a little
+                    rr = np.median([rr, np.r_[rr[0], rr[:-1]], np.r_[rr[1:], rr[-1]]], 0)      # no single notch of the rock tears it into a comb
                     rr = rr-(swell[k]*fade*thick if thick > 0 else thick)
                     G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h[k]], -1))
                 G = np.array(G)
-                UV = np.stack(np.broadcast_arrays((A[k]*9/3.)[None], (np.array([0, .06, .12, .19, .26, .33])[:, None]+z)), -1)
+                run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[2], axis=0), axis=1))]; fall = np.r_[np.zeros((1, len(k))), np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2), 0)]
+                UV = np.stack(np.broadcast_arrays((run/1.6)[None], fall/1.6+z), -1)       # by its own length, so that no crack is drawn out
                 m = len(k)//2
                 e = np.cross(G[2, m+1]-G[2, m], G[3, m]-G[2, m])
                 tone = np.array([.86, .95, 1., .97, .88, .7])[:, None, None]*(.80+.20*np.abs(np.sin(A[k]*13+z*3))*np.abs(np.cos(A[k]*5-z)))[None, :, None]*np.array((1., .965, .92))
@@ -603,6 +607,9 @@ def ends(M, R):
         M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.012, .013, .014))
 
 
+THROW = dict(state=dict(state=142289973066397282095750656655833066317, inc=141594020766391051164819261345714058667), has_uint32=1, uinteger=2178997413)      # the throw of the rubble that was looked at and found good; the crust has dice of its own
+
+
 def pieces():
     """{piece: Mesh}, all in the mine's own metres."""
     q, U = rock()
@@ -618,6 +625,9 @@ def pieces():
     ids = np.unique(V.round(3), axis=0, return_inverse=True)[1].reshape(-1)[T[floor_]]      # a level step on a wall is rock: floor is what one can walk on from facet to facet
     joined = connected_components(coo_matrix((np.ones(2*len(ids)), (ids[:, :2].ravel(), ids[:, 1:].ravel())), shape=(len(V), len(V))), directed=False)[1][ids[:, 0]]
     floor_[floor_] = np.bincount(joined, np.linalg.norm(fn[floor_], axis=1)/2)[joined] > 4.
+    c = np.flatnonzero(floor_)                              # nor on a lump that stands up from it
+    near = cKDTree(m[c, :2]).query_ball_point(m[c, :2], 1.3)
+    floor_[c] = [m[t, 2] < np.median(m[q, 2])+.14 for t, q in zip(c, near)]
     for a, b in zip(STAIR, STAIR[1:]):                          # and none beside the steps, which are cut from the rock
         d, L = np.subtract(b, a)[:2], math.dist(a[:2], b[:2])
         if abs(b[2]-a[2]) > .5:
@@ -630,6 +640,7 @@ def pieces():
         if low.any():                                       # trodden: small salt and silt, pressed smooth
             salt.lay(M, V, T[low], np.clip(col*(.62, .60, .58), 0, 1), 4., mat=FLOOR)
     g = np.random.default_rng(12)
+    g.bit_generator.state = {**g.bit_generator.state, **THROW}
     M = out["MineCrust"] = mesh.Mesh()
     rims(M, np.random.default_rng(12))
     M = out["MineStair"] = mesh.Mesh()
@@ -677,7 +688,7 @@ def standing(names):
     return [(k, 0., 0., 0., 0.) for k in names if k != "GalleryDoor"]+[("GalleryDoor", *p, a+math.pi/2, .39)]
 
 
-VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-4.3, -9.9, 4.65), (-.7, 0, 1.9), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
+VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-4.0, -9.1, 4.65), (-.7, 0, 1.9), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
              gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-29.5, 7.8, 2.0), (-33.2, 3.4, 1.0), 15),
              burrow=((-43., -.4, 2.2), (-34, 3.6, 1.6), 18), wall=((-30.4, 3.2, 1.9), (-26.6, 1.8, 1.6), 17), nine=((-25.7, .9, 2.0), (-17., 1.6, 1.3), 15), chest=((-19.5, -.8, 2.1), (-25.8, 3.6, 1.2), 15),
              bin=((-6.0, .9, 2.15), (-8.4, 3.3, .9), 16), bench=((-15.4, 21.9, 2.3), (-17.8, 19.9, 1.), 16), props=((-17.2, 11.6, 2.2), (-20.6, 13.1, .8), 16), plan=((-15, 9, 75), (-15, 9.01, 0), 24))
