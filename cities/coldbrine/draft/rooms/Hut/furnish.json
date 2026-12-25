@@ -1,4 +1,4 @@
-{"room": "Hut", "kind": "home", "about": "one dry boarded room with a window on the shed's door", "narrow": [], "table": "8464aa6e967f",
+{"room": "Hut", "kind": "home", "about": "one dry boarded room with a window on the shed's door", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "bed", "piece": "dunmer bed", "role": "bed", "put": {"fills": "overseer.bed", "head": "left"}, "user": "the overseer", "must": true, "why": "House Dres sent it with him, and it is too good for the room", "pose": [1.27, -1.1, 0.0, 4.7124], "form": "Dragonborn.esm:021749"},
   {"id": "chair", "piece": "dunmer chair", "role": "seat", "put": {"fills": "chair"}, "user": "the overseer", "why": "from it he sees the shed's door", "pose": [-1.95, -1.26, 0.0, 3.1416], "form": "Dragonborn.esm:036795"},

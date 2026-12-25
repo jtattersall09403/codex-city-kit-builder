@@ -1,4 +1,4 @@
-{"room": "ShedFront", "kind": "ring", "about": "a door that is barred on this side", "narrow": [], "table": "8464aa6e967f",
+{"room": "ShedFront", "kind": "ring", "about": "a door that is barred on this side", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "jar", "piece": "store barrel", "role": "store", "put": {"fills": "jar"}, "user": "the overseer", "why": "their water, outside the door and not inside", "pose": [-1.627, 0.337, 0.005, 0.0698], "form": "ware:OakBarrelStore"},
   {"id": "jar-top", "role": "goods", "put": {"on": "jar"}, "goods": "household", "owner": "the overseer", "amount": "few", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:065C98"], "why": "one cup for six, and the bread"},

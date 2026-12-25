@@ -1,4 +1,4 @@
-{"room": "Mine", "kind": "ring", "about": "a cut stair down to a black pool under a shaft of day, and galleries in clear grey salt", "narrow": [], "table": "8464aa6e967f",
+{"room": "Mine", "kind": "ring", "about": "a cut stair down to a black pool under a shaft of day, and galleries in clear grey salt", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "chest"}, "owner": "nobody", "contents": "treasure", "lock": 4, "why": "sealed with salt and with a lock. No key is known", "pose": [-16.35, -0.9, 0.402, 4.7124], "form": "ware:OakChestStore"},
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "landing"}, "user": "the diggers", "why": "hooks and spare staves for the buckets", "pose": [-7.4, 0.8, 0.468, 1.5708], "form": "ware:OpenCrate"},

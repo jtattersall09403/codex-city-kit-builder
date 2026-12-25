@@ -1,4 +1,4 @@
-{"room": "Hollow", "kind": "ring", "about": "a mouth in the slope under the last pan, a pool of brine with a white rim, and a hole at its back", "narrow": [], "table": "8464aa6e967f",
+{"room": "Hollow", "kind": "ring", "about": "a mouth in the slope under the last pan, a pool of brine with a white rim, and a hole at its back", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "bag", "piece": "tied sack", "role": "store", "put": {"fills": "bag"}, "user": "Neeja", "why": "a night's things: whoever waits here has waited before", "pose": [-0.975, -2.659, 0.0, 3.5256], "form": "ware:TiedSack"},
   {"id": "jar", "piece": "store barrel", "role": "store", "put": {"at": "bag", "side": "left", "gap": 0.1}, "user": "Neeja", "why": "it came down on the tide, and it is a table now", "pose": [-0.307, -2.389, 0.0, 3.5256], "form": "ware:OakBarrelStore"},

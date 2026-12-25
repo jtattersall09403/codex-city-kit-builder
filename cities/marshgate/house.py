@@ -407,6 +407,31 @@ def bar():
 
 
 BASKET = (4.2, 16.2)
+BASKET_BED = 2.29                  # the coals' top over the ground: they lie bar to bar, .66 across, so that the flame stands on them all round
+
+
+def _coals(M, R, c, z):
+    """The bed: burnt lumps packed to the bars, over ash that fills the bowl below them. Its top is where the flame of fires.json stands."""
+    from stock import WALL
+    top = z+BASKET_BED-2.05
+    A = np.linspace(0, math.tau, 17)
+    at = lambda r, t, h: (c[0]+r*math.cos(t), c[1]+r*math.sin(t), h)
+    P = np.array([[at(r*(1+.02*math.sin(5*t)), t, h) for t in A] for r, h in ((.19, z+.03), (.215, z+.06), (.318, z+.19), (.30, top-.025), (.15, top-.02), (.004, top-.02))])
+    M.grid(WALL, P, np.stack([P[..., 0]+P[..., 2], P[..., 1]], -1), np.array([(.10, .09, .085)]*3+[(.17, .15, .14)]*3)[:, None].repeat(17, 1), True)
+    M.poly(WALL, [at(.19, t, z+.03) for t in A[:0:-1]], None, .08)
+    spots = [(.285, t+R.uniform(-.05, .05)) for t in np.linspace(0, math.tau, 17)[:-1]]+[(.19, t+R.uniform(-.1, .1)) for t in np.linspace(.2, math.tau+.2, 11)[:-1]]+[(.085, t) for t in np.linspace(.5, math.tau+.5, 6)[:-1]]+[(0., 0.)]
+    for q, t in spots:                                       # each a broken lump of its own turn and height
+        r, p = R.uniform(.042, .056), R.uniform(0, 6)
+        m = np.array(at(q, t, top-.03))
+        n = 6
+        B = [p+math.tau*i/n for i in range(n)]
+        low = [m+[r*1.1*math.cos(b), r*math.sin(b), -.012] for b in B]
+        tip = R.uniform(.022, .034)
+        up = [m+[r*.62*math.cos(b+.2)*R.uniform(.8, 1.2), r*.62*math.sin(b+.2)*R.uniform(.8, 1.2), tip] for b in B]
+        k = np.array((.13, .115, .11))*R.uniform(.6, 1.7)
+        for i in range(n):
+            M.quad(WALL, low[i], low[(i+1) % n], up[(i+1) % n], up[i], None, k*R.uniform(.8, 1.2))
+        M.poly(WALL, up, None, k*1.25)
 
 
 def basket():
@@ -419,17 +444,18 @@ def basket():
     packed(M, [(x, y)], 8, .22, 7)
     z = g+2.05
     craft.hoop(M, (x+.02, y, z-.10), (0, 0, 1), .19, .19, .06, RUST, "strap")
-    rings = [(.17, z+.10), (.26, z+.34), (.30, z+.52)]
+    rings = [(.22, z+.05), (.335, z+.22), (.355, z+.40), (.37, z+.56)]
     for r, h in rings:
         pts = [(x+.02+r*math.cos(t), y+r*math.sin(t), h) for t in np.linspace(0, math.tau, 13)]
         for a, b in zip(pts, pts[1:]):
             craft.member(M, a, b, .012, .034, RUST, "strap", arris=0., ends=(False, False), col=.8)
     for t in np.linspace(0, math.tau, 9)[:-1]:
         c, s = math.cos(t), math.sin(t)
-        P = [np.array([x+.02+c*r, y+s*r, h]) for r, h in ((.03, z+.0), (.12, z+.03), (.175, z+.10), (.265, z+.34), (.305, z+.52), (.35, z+.60))]
+        P = [np.array([x+.02+c*r, y+s*r, h]) for r, h in ((.03, z+.0), (.14, z+.01), (.225, z+.05), (.34, z+.22), (.36, z+.40), (.375, z+.56), (.42, z+.64))]
         craft.rope(M, P, .011, RUST, "bar", sides=4)
+    _coals(M, R, (x+.02, y), z)
     M.solid((x, y, g+.9), (.2, .2, 2.4))
-    M.solid((x, y, z+.3), (.6, .6, .6))
+    M.solid((x, y, z+.3), (.7, .7, .6))
     return M
 
 

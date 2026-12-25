@@ -1,4 +1,4 @@
-{"room": "BarFoot", "kind": "ring", "about": "the open bar, a basket of fire on a post, and a warden's seat", "narrow": [], "table": "8464aa6e967f",
+{"room": "BarFoot", "kind": "ring", "about": "the open bar, a basket of fire on a post, and a warden's seat", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood"}, "user": "the wardens", "why": "for the basket: it burns from dusk", "pose": [0.158, 0.86, 0.0, 5.5612], "form": "ware:SplitLogs"},
   {"id": "seat", "piece": "stool", "role": "seat", "put": {"fills": "seat"}, "user": "the wardens", "why": "the bar's warden sits when nobody comes", "pose": [0.629, -0.421, -0.0, 2.4196], "form": "King of the Murkmire.esp:08EAD4"},

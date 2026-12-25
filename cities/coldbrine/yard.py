@@ -78,7 +78,7 @@ def hull_roof(M, R, hx, hy, eave, high, nx=26, blunt=9., mat="reed", patch=(), s
     seed = R.randrange(9999)
     if mat == "reed":
         cover.thatch(M, round_, ROPE, out=way, seed=seed, tint=tint)
-        cover.ridge(M, [at(s, 0, 1, u) for s, u in ((-.90, -.22), (-.85, .02), *((s, .16) for s in np.linspace(-.78, .78, 13)), (.85, .02), (.90, -.22))], ROPE, r=.27, tie=1.1, seed=seed)
+        cover.ridge(M, [at(s, 0, 1, u) for s, u in ((-.90, -.22), (-.85, .02), *((s, .16) for s in np.linspace(-.78, .78, 13)), (.85, .02), (.90, -.22))], ROPE, r=.27, tie=1.1, seed=seed, droop=1.1)
     else:
         cover.shingles(M, round_, T, out=way, seed=seed)
     for s in np.linspace(-.93, .93, max(5, round(hx*2/1.25))):   # rafter tails
@@ -690,24 +690,25 @@ def cook_fire():
         c = np.array([x, y, 0])
         z = max(g(*(c+d*t)[:2]) for t in (-L/2, 0, L/2))
         P = [c+d*t+[0, 0, z+.17] for t in np.linspace(-L/2, L/2, 5)]
-        tube(M, OLD, P, [.20, .21, .205, .195, .185], 9, .8, metres=2., around=.35, flat=((0, 0, 1), .86), cap=True)
+        tube(M, OLD, P, [.20, .21, .205, .195, .185], 14, .8, metres=2., around=.35, flat=((0, 0, 1), .86), cap=True)
         M.solid((x, y, z+.16), (L, .4, .36), a)
         for t in (-L*.3, L*.33):
             stone(M, (*(c+d*t+np.array([-d[1], d[0], 0])*.2)[:2], z-.05), (.14, .12, .14), R, .7)
     q = np.random.default_rng(12)
-    for x, y, a in ((1.75, -.75, .4), (1.9, .55, 1.1), (.35, 1.85, 2.2)):     # lumps of rock salt, rubbed round and hollowed by those who sit on them
+    for x, y, a, wx, wy, tall, slope in ((1.75, -.75, .4, .37, .25, .84, .05), (1.9, .55, 1.1, .27, .25, 1.08, -.03), (.35, 1.85, 2.2, .33, .28, .93, .07)):     # one long and low, one upright, one worn aslant: lumps of rock salt, rubbed round and hollowed by those who sit on them
         z = g(x, y)
         A = np.linspace(0, math.tau, 13)
         lob = 1+.10*np.sin(2*A+a)+.07*np.sin(3*A+a*3)
         rows = []
         for h, r in ((-.12, .96), (.03, 1.04), (.17, 1.05), (.31, .99), (.40, .84), (.415, .55), (.385, .05)):
             e = r*lob*(1+q.uniform(-.035, .035, 13))
-            rows.append(np.stack([x+.31*e*np.cos(A+a), y+.26*e*np.sin(A+a), z+h+q.uniform(-.012, .012, 13)*(h < .4)], -1))
+            u, v = wx*e*np.cos(A), wy*e*np.sin(A)
+            rows.append(np.stack([x+u*math.cos(a)-v*math.sin(a), y+u*math.sin(a)+v*math.cos(a), z+h*(tall if h > 0 else 1)+(slope*u/wx if h > .2 else 0)+q.uniform(-.012, .012, 13)*(h < .4)], -1))
         G = np.array(rows)
         G[:, -1] = G[:, 0]
         n_ = np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0]) @ (G[2, 0]-[x, y, z+.17])
         M.grid(SALT, G, np.array([[(t*.30/2.6+a, h/2.6) for t in A] for h in (0, .12, .26, .40, .52, .62, .74)]), np.array([.45, .66, .84, .95, 1., 1., .95])[:, None].repeat(13, 1), True, flip=bool(n_ < 0))
-        M.solid((x, y, z+.18), (.5, .42, .42), a)
+        M.solid((x, y, z+.2*tall), (wx*1.75, wy*1.75, .41*tall), a)
     M.solid((0, 0, g(0, 0)+.05), (1.1, 1.0, .2))
     return M
 

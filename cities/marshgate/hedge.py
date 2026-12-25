@@ -232,7 +232,7 @@ def mussels(M, P, rr, R):
     if len(I) < 2 or R.random() < .2:
         return
     face = -np.sign(P[I[0], 1])
-    for _ in range(R.randint(9, 17)):
+    for _ in range(R.randint(7, 12)):
         z = min(R.uniform(.02, .75), R.uniform(.02, 1.1))
         i = I[np.argmin(np.abs(P[I, 2]-z))]
         j = min(i+1, len(P)-1) if P[min(i+1, len(P)-1), 2] < P[i, 2] else i-1
@@ -244,9 +244,9 @@ def mussels(M, P, rr, R):
         up = unit(np.array([R.gauss(0, .6), R.gauss(0, .3), 1.])*R.choice((1, -1, 1)))
         up = unit(up-n*(up@n))
         s = np.cross(up, n)
-        L = R.uniform(.045, .085)
-        ring = [c-up*L, c+s*L*.50+up*L*.25, c+up*L, c-s*L*.50+up*L*.25]
-        top = c+n*L*.62+up*L*.2
+        L = R.uniform(.030, .052)
+        ring = [c-up*L, c-up*L*.1+s*L*.40, c+up*L*.62+s*L*.36, c+up*L, c+up*L*.62-s*L*.36, c-up*L*.1-s*L*.40]
+        top = c+n*L*.42+up*L*.25
         col = np.array([.20, .24, .36])*R.uniform(.7, 1.7)
         for p, q in zip(ring, ring[1:]+ring[:1]):
             t = (p, q, top) if np.cross(q-p, top-p)@(p+q+top-3*c+n*.02) > 0 else (q, p, top)

@@ -111,7 +111,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
             down = unit((A+B)/2-(C+E)/2)-np.array([0, 0, .16])
             edge = [A+la, mid, B+lb] if fine or wide/N > .5 else [A+la, B+lb]
             for x0, x1 in zip(edge, edge[1:]):
-                fringe(m, x0, x1, down, .36 if c else .44, nn, stock, t*.97, g)
+                fringe(m, x0, x1, down-nn*.45 if c else down, .36 if c else .44, nn, stock, t*.97, g)      # a lapped course's straw falls over its cut face to the course under it
             if c == 0:
                 fringe(m, A+oa+la*.35, B+ob+lb*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
         if under:
@@ -134,8 +134,9 @@ def verge(m, surface, u, stock, thick=.15, col=1., steps=6, outward=None):
         craft._quad(m, stock.mat, q, [(0, va), (0, vb), (.07, vb), (.07, va)], .62*col, [n]*4)
 
 
-def ridge(m, path, stock, r=.21, col=1., seed=0, tie=1.):
-    """Long reed rolled over a pole along a path (it may dip or rise), bound every `tie` metres, its two ends spread like a brush."""
+def ridge(m, path, stock, r=.21, col=1., seed=0, tie=1., droop=0.):
+    """Long reed rolled over a pole along a path (it may dip or rise), bound every `tie` metres, its two ends spread like a brush.
+    droop: how steeply those ends fall, on a roof that drops away under them."""
     P = np.asarray(path, float)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     N = max(2, round(L[-1]/tie))*2
@@ -160,7 +161,7 @@ def ridge(m, path, stock, r=.21, col=1., seed=0, tie=1.):
             ok = np.cross(q[1]-q[0], q[2]-q[0]) @ (way[k]*sg) > 0
             m.tris(stock.mat, q if ok else q[::-1], uv if ok else uv[::-1], .5*col)
         for j in range(n):
-            fringe(m, ring[k][j], ring[k][j+1], way[k]*sg, .34, unit(ring[k][j]-C[k]), stock, .8*col)
+            fringe(m, ring[k][j], ring[k][j+1], unit(way[k]*sg-np.array([0, 0, droop])), .34, unit(ring[k][j]-C[k]), stock, .8*col)
     for i in range(2, N, 2):
         craft.turns(m, C[i], way[i], 2*R[i]*.80, 2*R[i]*.80, 3, .02, stock)
 

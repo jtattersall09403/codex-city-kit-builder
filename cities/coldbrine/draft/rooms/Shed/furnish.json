@@ -1,4 +1,4 @@
-{"room": "Shed", "kind": "guard", "about": "a reed shed that locks from the outside; six sleep on its floor", "narrow": [], "table": "8464aa6e967f",
+{"room": "Shed", "kind": "guard", "about": "a reed shed that locks from the outside; six sleep on its floor", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "mat-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "digger.1"}, "user": "the diggers", "must": true, "why": "by the wall, where the reed lets the wind in", "pose": [-3.45, 1.36, 0.09, 0.0], "form": "ware:ReedPallet"},
   {"id": "mat-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "digger.2"}, "user": "the diggers", "must": true, "why": "the youngest's", "pose": [-2.05, 1.36, 0.09, 0.0], "form": "ware:ReedPallet"},

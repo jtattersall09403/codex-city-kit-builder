@@ -1,4 +1,4 @@
-{"room": "OlderMouth", "kind": "ring", "about": "a cut in the hill, with bent props and nobody's tools", "narrow": [], "table": "8464aa6e967f",
+{"room": "OlderMouth", "kind": "ring", "about": "a cut in the hill, with bent props and nobody's tools", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "stuff"}, "user": "the overseer", "why": "rotten; wedges and a rusted lamp", "pose": [-4.287, 0.327, -0.011, 0.1396], "form": "ware:OpenCrate"},
   {"id": "coil", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.15}, "user": "the overseer", "why": "grey, and it breaks in the hand", "pose": [-3.562, 0.429, -0.011, 0.1396], "form": "ware:RopeCoil"},

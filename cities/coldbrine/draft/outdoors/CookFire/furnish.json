@@ -1,4 +1,4 @@
-{"room": "CookFire", "kind": "ring", "about": "a fire in the open between shed and pan-house, and what six can sit on", "narrow": [], "table": "8464aa6e967f",
+{"room": "CookFire", "kind": "ring", "about": "a fire in the open between shed and pan-house, and what six can sit on", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar"}, "user": "the diggers", "why": "water", "pose": [-2.2, 1.95, 0.001, 0.8416], "form": "ware:StoreJar"},
   {"id": "basket", "piece": "deep basket", "role": "store", "put": {"at": "jar", "side": "right", "gap": 0.12}, "user": "the diggers", "why": "roots and small crabs for the pot", "pose": [-1.786, 2.413, 0.001, 0.8416], "form": "ware:DeepBasket"},

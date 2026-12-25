@@ -156,13 +156,6 @@ def pan(M, R, g, i, x):
                 q, uv = q[::-1], uv[::-1]
             M.quad(RUST.mat, *q, uv, col)
     _poly(M, RUST.mat, lo, (0, 0, -1), .3)
-    for k in range(4):                                     # rivets along the seam, and crust that has run over the rim
-        a, b = up[k], up[(k+1) % 4]
-        for t in np.linspace(.08, .92, 7 if k % 2 == 0 else 9):
-            p = a+(b-a)*t
-            o = np.array([p[0]-x, p[1]-y, 0])
-            o = np.array([np.sign(o[0]), 0, 0]) if k % 2 else np.array([0, np.sign(o[1]), 0])
-            craft.pin(M, p+[0, 0, -.12]-o*.03, p+[0, 0, -.12]+o*.022, .018, RUST, "worn", sides=5, heads=(False, True))
     full = (.20, .17, .10, .23, .14, .19)[i]
     col = [(.34, .52, .47), (.62, .66, .60), (.97, .95, .92), (.26, .42, .39), (.93, .90, .86), (.50, .58, .54)][i]
     rim_ = .035+.095*(z1-(z0+.05+full+.05))/(z1-z0-.05)-.004        # as far in as the iron slopes at that height: it meets the iron all round
@@ -170,6 +163,7 @@ def pan(M, R, g, i, x):
     edge = np.array([[1. if max(abs(u), abs(v)) > .7 else 0. for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
     c = np.asarray(col)*(1-edge[..., None])+edge[..., None]
     M.grid(CRUST if i in (2, 4) else FLOOR, G, G[..., :2]/3., np.clip(c, 0, 1), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    tongues = []
     for k in range(9):                                     # tongues down the outside
         s = R.choice((-1, 1))
         if R.random() < .5:
@@ -177,8 +171,18 @@ def pan(M, R, g, i, x):
         else:
             p, o = np.array([x+s*(w/2+.03), y+R.uniform(-1.05, 1.05), z1+.005]), np.array([s, 0, 0.])
         L, ww = R.uniform(.12, .34), R.uniform(.05, .12)
+        tongues.append((p, ww))
         run = [p-o*.10+[0, 0, .01], p-o*.01+[0, 0, .012], p+o*.012-[0, 0, .05], p-o*.004-[0, 0, L*.6], p-o*.012-[0, 0, L]]       # over the rim and down the iron
         salt.crust(M, run, [(0, 0, 1), o*.5+[0, 0, .8], o, o, o], ww*np.array([.9, 1.1, 1., .7, .38]), [.03, .045, .05, .045, .03], sink=.03, seed=k+i*11)
+    for k in range(4):                                     # rivets along the seam; the salt has closed over those it ran across
+        a, b = up[k], up[(k+1) % 4]
+        for t in np.linspace(.08, .92, 7 if k % 2 == 0 else 9):
+            p = a+(b-a)*t
+            o = np.array([p[0]-x, p[1]-y, 0])
+            o = np.array([np.sign(o[0]), 0, 0]) if k % 2 else np.array([0, np.sign(o[1]), 0])
+            if any(np.hypot(*(p-q)[:2]) < ww+.09 for q, ww in tongues):
+                continue
+            craft.pin(M, p+[0, 0, -.12]-o*.03, p+[0, 0, -.12]+o*.022, .018, RUST, "worn", sides=5, heads=(False, True))
     for k in range(4):                                     # and all along the rim it has boiled over, thick here and thin there
         a, b = up[k], up[(k+1) % 4]
         T_ = np.linspace(R.uniform(.02, .10), R.uniform(.86, .98), 11)

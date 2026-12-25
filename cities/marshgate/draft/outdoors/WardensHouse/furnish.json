@@ -1,4 +1,4 @@
-{"room": "WardensHouse", "kind": "guard", "about": "a room of reed and rope in the branches over the road: five mats, a clay hearth and one chest", "narrow": [], "table": "8464aa6e967f",
+{"room": "WardensHouse", "kind": "guard", "about": "a room of reed and rope in the branches over the road: five mats, a clay hearth and one chest", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "mat-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed.1"}, "user": "the wardens", "must": true, "why": "the sergeant's, farthest from the stair", "pose": [-3.545, -1.302, 0.0, 5.5612], "form": "ware:ReedPallet"},
   {"id": "mat-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed.2"}, "user": "the wardens", "must": true, "why": "a warden's", "pose": [-2.104, 0.334, 0.0, 5.5612], "form": "ware:ReedPallet"},

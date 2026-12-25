@@ -1,4 +1,4 @@
-{"room": "WhitePan", "kind": "ring", "about": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it", "narrow": [], "table": "8464aa6e967f",
+{"room": "WhitePan", "kind": "ring", "about": "the last pan, dry and white, raked into rows of heaps; a crab has crossed it", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "basket", "piece": "deep basket", "role": "store", "put": {"fills": "bags"}, "user": "the diggers", "why": "raked salt, to be carried up to dry", "pose": [5.9, 0.4, -0.01, 3.1416], "form": "ware:DeepBasket"},
   {"id": "basket-2", "piece": "wide basket", "role": "store", "put": {"at": "basket", "side": "right", "gap": 0.15}, "user": "the diggers", "why": "the same", "pose": [5.289, 0.4, -0.01, 3.1416], "form": "King of the Murkmire.esp:08EADD"},

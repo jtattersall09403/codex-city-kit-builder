@@ -1,4 +1,4 @@
-{"room": "ShaftHead", "kind": "ring", "about": "ropes and buckets by the headframe", "narrow": [], "table": "8464aa6e967f",
+{"room": "ShaftHead", "kind": "ring", "about": "ropes and buckets by the headframe", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "ropes"}, "user": "the overseer", "why": "shackle pins, wedges, a mallet", "pose": [-0.735, 0.265, -0.001, 0.3491], "form": "ware:OpenCrate"},
   {"id": "coil", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.12}, "user": "the overseer", "why": "new rope, and nobody has yet dared to hang it", "pose": [-0.075, 0.505, -0.001, 0.3491], "form": "ware:RopeCoil"},

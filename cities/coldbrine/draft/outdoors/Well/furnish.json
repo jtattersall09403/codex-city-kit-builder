@@ -1,4 +1,4 @@
-{"room": "Well", "kind": "ring", "about": "the old stone well over the first pan, and its trough", "narrow": [], "table": "8464aa6e967f",
+{"room": "Well", "kind": "ring", "about": "the old stone well over the first pan, and its trough", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "jar", "piece": "store barrel", "role": "store", "put": {"fills": "jar"}, "user": "the diggers", "why": "sweet water, for whoever works this end: the well's is not to be drunk", "pose": [2.1, -2.8, -0.078, 6.2832], "form": "ware:OakBarrelStore"},
   {"id": "jar-top", "role": "goods", "put": {"on": "jar"}, "goods": "household", "owner": "the diggers", "amount": "few", "items": ["Skyrim.esm:0319E3", "Journey to Baan Malur.esp:07DC85", "Skyrim.esm:065C98"], "why": "a cup, a rag and a cake of bread"},

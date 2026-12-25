@@ -127,7 +127,7 @@ def basket():
     import house
     x, y = house.BASKET
     p = hedge(land.GAP-x-.02, y)
-    return dict(id="marshgate/basket", kind="brazier", at=world(*p[:2], house.ground(x, y)+2.05+.12), width=.58, light=True, fixture="ARGMgBasket", what="from dusk")
+    return dict(id="marshgate/basket", kind="brazier", at=world(*p[:2], house.ground(x, y)+house.BASKET_BED), width=.64, light=True, fixture="ARGMgBasket", what="from dusk")
 
 
 # ---------------------------------------------------------------- the whole
