@@ -340,6 +340,8 @@ class Fit:
                 if any(b > z-.02 and a < z+(.55 if f['kind'] == 'candle' else 1.1) and p.intersects(g) for a, b, p in t.layers): return f"in the flame of {f['id']}"
         if on is None and kind not in ('hung', 'over'):
             xy = C.cells(t.layers[0][2]); down = self.w.cast(np.column_stack((xy, np.full(len(xy), t.lo+.2))), [0, 0, -1])
+            for q in ((.03, 0), (-.03, 0), (0, .03), (0, -.03)):          # a gap between two boards is no hole: the check's own measure
+                if (gap := down > .23).any(): down[gap] = np.minimum(down[gap], self.w.cast(np.column_stack((xy[gap]+q, np.full(gap.sum(), t.lo+.2))), [0, 0, -1]))
             if (np.abs(down-.2) > .03).mean() > .1: return 'no level floor under it'
         for way, z in zip(self.ways, self.z):
             if not t.flat and t.lo < z+C.HEADWAY and t.hi > z+.02 and t.plan.intersects(way): return 'in the way in'

@@ -79,7 +79,7 @@ A row has exactly one of the eight words in bold.
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |
 | **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
-| **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
+| **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w`, or a wall of `room.json` it turns its back to; `shift`: metres east and north of there | In the middle of it, or midway between them, or a measured step off that: free floor under a stair or beside a slanted wall |
 
 `along` is where you want it on the wall. Where a post, a lamp or an oven is in the way it takes the nearest free length.
 

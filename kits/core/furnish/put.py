@@ -651,11 +651,9 @@ class Room:
         q = [self.spot(k)[0] for k in (n if isinstance(n, list) else [n])]
         c = np.mean(q, 0)
         s = w.get('faces', 's')
-        if s not in SIDE:
-            raise Unput('`faces` is n, e, s or w')
-        a = facing(piece['front'], SIDE[s])
+        a = facing(piece['front'], SIDE[s] if s in SIDE else -self._side({'against': s}, 'against')[0])      # a side, or a wall it turns its back to
         m = turned(piece['middle'], a)
-        return [*(c[:2] - m), q[0][2], a], None
+        return [*(c[:2] + w.get('shift', (0, 0)) - m), q[0][2], a], None
 
 
 def needs(row):
