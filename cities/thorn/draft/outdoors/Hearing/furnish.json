@@ -110,14 +110,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -3.32,
-    2.72,
-    -0.0,
-    6.2586
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "bench-2",
@@ -127,14 +120,7 @@
     "fills": "bench-2-spot"
    },
    "user": "the Vicecanons",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -14.001,
-    0.683,
-    -0.0,
-    1.522
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "small-table-1",
@@ -144,14 +130,7 @@
     "fills": "small-table-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "where the reckoning is done",
-   "pose": [
-    -13.532,
-    -3.297,
-    -0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAC6"
+   "why": "where the reckoning is done"
   },
   {
    "id": "small-table-1-stool",
@@ -162,14 +141,7 @@
     "side": "front"
    },
    "user": "the Vicecanons",
-   "why": "whoever works at the table",
-   "pose": [
-    -13.532,
-    -2.615,
-    -0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "why": "whoever works at the table"
   },
   {
    "id": "small-table-1-goods",
@@ -211,6 +183,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

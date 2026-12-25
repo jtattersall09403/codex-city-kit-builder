@@ -4,10 +4,10 @@
   170762.2
  ],
  "units_per_metre": 70.0,
- "bases": 254,
- "placements": 457,
- "plants": 607,
- "climbers": 63,
+ "bases": 253,
+ "placements": 489,
+ "plants": 609,
+ "climbers": 62,
  "doors": 123,
  "lamps": 152,
  "lights": 30,
@@ -15,8 +15,8 @@
  "spots": 55,
  "pitches": 30,
  "occluders": 64,
- "far_models": 124,
- "far_share": 0.031,
+ "far_models": 126,
+ "far_share": 0.03,
  "ground_strokes": 249,
  "land": {
   "changed": 17217,
@@ -28,7 +28,7 @@
   }
  },
  "collision": {
-  "boxes": 2250,
-  "hulls": 2862
+  "boxes": 2218,
+  "hulls": 2866
  }
 }

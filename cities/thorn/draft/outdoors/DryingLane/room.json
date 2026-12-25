@@ -58,24 +58,8 @@
    "role": "stand",
    "id": "deep-basket-1-spot",
    "position": [
-    0.992,
-    2.111,
-    0.0,
-    1.9866
-   ],
-   "extent": [
-    0.51,
-    0.67,
-    1.1
-   ],
-   "built": false
-  },
-  {
-   "role": "stand",
-   "id": "deep-basket-2-spot",
-   "position": [
-    -1.166,
-    -1.967,
+    -2.092,
+    0.126,
     0.0,
     5.1289
    ],
@@ -88,10 +72,26 @@
   },
   {
    "role": "stand",
+   "id": "deep-basket-2-spot",
+   "position": [
+    2.231,
+    -0.695,
+    0.0,
+    1.9866
+   ],
+   "extent": [
+    0.51,
+    0.67,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
    "id": "deep-basket-3-spot",
    "position": [
-    2.274,
-    -0.793,
+    1.166,
+    1.717,
     0.0,
     1.9866
    ],

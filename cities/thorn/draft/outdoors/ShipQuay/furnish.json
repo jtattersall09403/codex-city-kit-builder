@@ -124,14 +124,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the ship masters",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -1.669,
-    10.129,
-    0.12,
-    1.5708
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "cargo-1-goods",
@@ -261,6 +254,5 @@
    "at": "zone:A",
    "why": "the Queen's gangplank"
   }
- ],
- "narrow": []
+ ]
 }
