@@ -564,8 +564,8 @@ def SmokeHouse():
         if x != 4.5:                                       # the middle pole, over the fires, is for fish
             r.free('hides', (3.2, 4, .80, int(x)), x, 4.4, 90, z=2.88)
         r.free('hides', (3.2, 3, .95, int(x) + 9), x, 4.4, 90, z=4.26)
-    r.free('firepit', (.62,), 4.5, 3.45)
-    r.free('firepit', (.62,), 4.5, 5.02)
+    r.free('firepit', (.62,), 4.5, 3.40)
+    r.free('firepit', (.62,), 4.5, 5.09)
     r.fit('basin', (1.4, .9, .7), 8, 2, 'e', dx=1, out=.5)
     r.free('counter', (1.4,), 3.95, 1.42, -90, face='jade', ends=1, wash='chalk')       # by the door, its face to whoever comes in
     r.use('sell', 2.2, .3, 3.1, 1.5, 'w', fill=0, who='buyers', id='before-counter')

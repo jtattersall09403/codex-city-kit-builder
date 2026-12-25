@@ -215,7 +215,7 @@
   {"fit": ["butt", [0.46], 8.161, 1.347, 0.009, 4.7124], "why": "whoever wants to learn the bow shoots across the room at it"},
   {"fit": ["hideframe", [1.05, 1.5], 7.457, 5.513, 0.007, 0.0], "why": "a small one, for a child's coat"}
  ], "things": [
-  {"id": "horn", "piece": "wide basket", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.37}, "why": "horn and claw"},
+  {"id": "horn", "piece": "wide basket", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.65}, "why": "horn and claw"},
   {"id": "tallow", "piece": "wide jar", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "salt", "to": "left"}, "why": "tallow"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 1}, "why": "for the fire"},
   {"id": "brains", "piece": "lidded basket", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.75}, "why": "bark for tanning"},

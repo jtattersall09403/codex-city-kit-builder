@@ -52,6 +52,8 @@ def style(name):
     s = dict(STYLES[base], name=base)
     if h:
         s['h'] = float(h)
+        if base == 'lined' and s['h'] >= 3.4:           # a high wall has room to carry its band clear over a door's plaque
+            s['bands'] = [('ripple', 2.79, .04)]
     return s
 
 
@@ -828,7 +830,7 @@ def stairwall(run, rise=3.66, w=.32, guard=.0, foot=0., m='fret', cut=''):
         L = run + .12
         _row(p, 'slab', 0, L, -.05, 0, 0, .30, skip='zY')
         for i, z in enumerate(np.linspace(.30, rise - .02, 9)[:-1]):      # quoins, long and short by turns
-            p.box('slab', L - (.42 if i % 2 else .26), -.010, z + .005, L, 0, z + (rise - .32) / 8 - .005, .012, 'Y', tint=((.80, .76, .68), (.90, .86, .77))[i % 3 > 0])
+            p.box('slab', L - (.44 if i % 2 else .28), -.042, z + .012, L, 0, z + (rise - .32) / 8 - .012, .022, 'Y', tint=((.92, .88, .80), (1, .96, .88))[i % 3 > 0])
         if cut in PANELS:
             px, py, pw, ph = PANELS[cut]
             hh = 1.36

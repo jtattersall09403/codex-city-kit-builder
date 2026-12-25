@@ -1,6 +1,6 @@
 {
  "rooms": 27,
- "models": 961,
+ "models": 962,
  "sheets": {
   "ashlar": 8.0,
   "basalt": 2.0,
@@ -167,7 +167,7 @@
    "faults": 0
   },
   "HuntersHouse": {
-   "triangles": 14969,
+   "triangles": 14983,
    "draws": 163,
    "solids": 58,
    "placed": 64,
@@ -179,11 +179,11 @@
    "faults": 0
   },
   "SmokeHouse": {
-   "triangles": 36555,
+   "triangles": 36823,
    "draws": 160,
    "solids": 62,
    "placed": 71,
-   "models": 42,
+   "models": 43,
    "sheets": 13,
    "textureMB": 56.0,
    "lights": 7,
@@ -251,7 +251,7 @@
    "faults": 0
   },
   "QuayHouse": {
-   "triangles": 16863,
+   "triangles": 16865,
    "draws": 278,
    "solids": 134,
    "placed": 108,
@@ -494,7 +494,7 @@
   },
   "ARGTsoInBeamLog9Wave0Soot40": {
    "triangles": 203,
-   "corners": 193,
+   "corners": 190,
    "shapes": 1,
    "solids": 1
   },
@@ -505,8 +505,8 @@
    "solids": 1
   },
   "ARGTsoInBeamLog9Wave0Soot42": {
-   "triangles": 200,
-   "corners": 185,
+   "triangles": 202,
+   "corners": 187,
    "shapes": 1,
    "solids": 1
   },
@@ -2760,6 +2760,12 @@
    "shapes": 2,
    "solids": 0
   },
+  "ARGTsoInHangpole370Soot54": {
+   "triangles": 380,
+   "corners": 218,
+   "shapes": 2,
+   "solids": 0
+  },
   "ARGTsoInHatch2x4305366": {
    "triangles": 16,
    "corners": 32,
@@ -2833,32 +2839,32 @@
    "solids": 0
   },
   "ARGTsoInHides32039512": {
-   "triangles": 1355,
-   "corners": 1059,
+   "triangles": 1358,
+   "corners": 1063,
    "shapes": 2,
    "solids": 0
   },
   "ARGTsoInHides32039513Soot53": {
-   "triangles": 1379,
-   "corners": 1109,
+   "triangles": 1385,
+   "corners": 1113,
    "shapes": 2,
    "solids": 0
   },
   "ARGTsoInHides32039514": {
-   "triangles": 1362,
-   "corners": 1077,
+   "triangles": 1368,
+   "corners": 1081,
    "shapes": 2,
    "solids": 0
   },
-  "ARGTsoInHides3204803Soot49": {
-   "triangles": 1828,
-   "corners": 1469,
+  "ARGTsoInHides3204803": {
+   "triangles": 1731,
+   "corners": 1370,
    "shapes": 2,
    "solids": 0
   },
   "ARGTsoInHides3204805": {
-   "triangles": 1827,
-   "corners": 1483,
+   "triangles": 1832,
+   "corners": 1488,
    "shapes": 2,
    "solids": 0
   },
@@ -3307,8 +3313,8 @@
    "solids": 1
   },
   "ARGTsoInLightLinedx3p42Lattice2153901951": {
-   "triangles": 418,
-   "corners": 776,
+   "triangles": 419,
+   "corners": 779,
    "shapes": 6,
    "solids": 1
   },
@@ -3325,38 +3331,38 @@
    "solids": 1
   },
   "ARGTsoInLightLinedx3p42Slot3204951450": {
-   "triangles": 357,
-   "corners": 669,
+   "triangles": 358,
+   "corners": 672,
    "shapes": 5,
    "solids": 1
   },
   "ARGTsoInLightLinedx3p57Lattice2153901951": {
-   "triangles": 410,
-   "corners": 762,
+   "triangles": 411,
+   "corners": 765,
    "shapes": 6,
    "solids": 1
   },
   "ARGTsoInLightLinedx3p57Slot1611301100": {
-   "triangles": 172,
-   "corners": 302,
+   "triangles": 173,
+   "corners": 305,
    "shapes": 5,
    "solids": 1
   },
   "ARGTsoInLightLinedx3p57Slot1611301101": {
-   "triangles": 198,
-   "corners": 360,
+   "triangles": 200,
+   "corners": 366,
    "shapes": 5,
    "solids": 1
   },
   "ARGTsoInLightLinedx3p57Slot3204951450": {
-   "triangles": 370,
-   "corners": 700,
+   "triangles": 372,
+   "corners": 706,
    "shapes": 5,
    "solids": 1
   },
   "ARGTsoInLightLinedx3p57Slot3204951453": {
-   "triangles": 363,
-   "corners": 689,
+   "triangles": 364,
+   "corners": 692,
    "shapes": 5,
    "solids": 1
   },
@@ -4915,8 +4921,8 @@
    "solids": 7
   },
   "ARGTsoInStairwall35236670FretShelf": {
-   "triangles": 454,
-   "corners": 862,
+   "triangles": 456,
+   "corners": 868,
    "shapes": 4,
    "solids": 7
   },
@@ -5503,20 +5509,20 @@
    "solids": 1
   },
   "ARGTsoInWallLinedx3p5711": {
-   "triangles": 68,
-   "corners": 136,
+   "triangles": 69,
+   "corners": 139,
    "shapes": 3,
    "solids": 1
   },
   "ARGTsoInWallLinedx3p5722": {
-   "triangles": 109,
-   "corners": 217,
+   "triangles": 111,
+   "corners": 223,
    "shapes": 3,
    "solids": 1
   },
   "ARGTsoInWallLinedx3p5723": {
-   "triangles": 122,
-   "corners": 246,
+   "triangles": 123,
+   "corners": 249,
    "shapes": 3,
    "solids": 1
   },
