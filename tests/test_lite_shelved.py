@@ -43,7 +43,7 @@ def test_a_right_piece_and_a_face_shut_inside_are_left_alone():
 
 
 def test_which_pieces():
-    assert shelved.carries(dict(path='a/ArgNicheWorkShelf21.nif')) and shelved.carries(dict(path='DeepBasket.nif')) and not shelved.carries(dict(path='ArgStairStand.nif'))
+    assert shelved.carries(dict(path='a/ArgNicheWorkShelf21.nif')) and shelved.carries(dict(path='DeepBasket.nif')) and not shelved.carries(dict(path='ArgSledge.nif')) and not shelved.carries(dict(path='ArgStairStand.nif'))
     assert not shelved.carries(dict(path='ArgWall.nif')) and shelved.carries(dict(path='ArgWall.nif', goods=True)) and not shelved.carries(dict(path='DeepBasket.nif', goods=False))
 
 
@@ -52,3 +52,13 @@ def test_the_writer_stops_at_a_piece_that_drops_its_goods(monkeypatch):
     P = niche(); q = dict(path='ArgNicheShelf.nif', parts={'stone': (P, P[:, :, :2], P, P)}, boxes=BLOCK); b, h = nif.standing(q); assert not shelved.fallen(P, b, h)
     monkeypatch.setattr(shelved, 'shelved', lambda T, b, h: (b, h))
     with pytest.raises(ValueError, match='would fall in the game'): nif.standing(q)
+
+
+def test_a_shell_is_cured_only_round_the_spot_its_goods_lie_at(monkeypatch, tmp_path):
+    import goods_solids, nif
+    away = slab(7, 7.6, -.3, .3, .9, .95); wall = np.concatenate([niche(), slab(-6, 9, -6, 6, -1.3, -1.2), away]); wrote = []
+    monkeypatch.setattr(nif, 'seen', lambda f: (wall, [list(BLOCK[0]), [1.5, 0, -1.3, 15, 12, .2, 0.]], [], 1)); monkeypatch.setattr(nif, 'resolid', wrote.extend)
+    t = [t for t in shelved.tops(niche()) if t[5] < 5][0]; p = [(t[0]+t[1])/2, (t[2]+t[3])/2, t[4]]
+    name, n, bad = goods_solids.spots((tmp_path/'Shell.nif', tmp_path/'out.nif', [p], False)); assert not bad and n[1] > n[0]
+    x, y = p[:2]; on = [b for b in wrote[0]['boxes'] if abs(b[0]-x) < b[3]/2 and abs(b[1]-y) < b[4]/2 and abs(b[2]+b[5]/2-p[2]) < .03]; assert on
+    assert not any(b[0] > 6.5 and b[2] > .5 for b in wrote[0]['boxes'])
