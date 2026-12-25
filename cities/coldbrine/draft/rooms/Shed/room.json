@@ -511,6 +511,20 @@
    "section": "coldbrine/Shed"
   },
   {
+   "id": "coldbrine/41ac93f787ec8a85",
+   "mesh": "ARGCbShedInside4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Shed"
+  },
+  {
    "id": "coldbrine/ebb6b5260d96d7fa",
    "mesh": "ARGCbShedDoor",
    "type": "DOOR",
@@ -526,10 +540,10 @@
   }
  ],
  "cost": {
-  "triangles": 18164,
-  "draws": 14,
-  "placed": 4,
-  "models": 4,
+  "triangles": 18984,
+  "draws": 20,
+  "placed": 5,
+  "models": 5,
   "solids": 10
  }
 }

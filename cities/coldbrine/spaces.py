@@ -202,7 +202,7 @@ def by_fire():
     S.spot("wood", "store", 2.35, -2.05, .8, (1.1, .6, .6), S.under(2.35, -2.05))
     S.hold("pot", "an iron cooking pot, hung by its handle", .02, .05, 0., "on the built hook over the fire", .60)
     S.hold("bowls", "a stack of wooden bowls", .35, 1.85, .4, "on the third block of salt", S.under(.35, 1.85)+.42)
-    S.fires.append(dict(id="fire", kind="cook", at=r3((0, 0, S.under(0, 0)+.05)), width=.9, light=True, fixture="ARGCbCookFire"))
+    S.fires.append(dict(id="fire", kind="cook", at=r3((0, 0, S.under(0, 0)+.05)), width=.65, light=True, fixture="ARGCbCookFire"))
     S.people += [dict(who=DIG, at="fire", side=q, does="eats") for q in ("front", "back", "left")]
     things = [it("jar", "wide jar", "store", "water", DIG, fills="jar"), it("basket", "deep basket", "store", "roots and small crabs for the pot", DIG, at="jar", side="right", gap=.12), it("board", "store barrel", "store", "roots in sand. Its head is the only table they have", DIG, fills="board"), goods("board-top", "board", "kitchen", "a ladle, bowls, a crab that nobody has yet cracked", DIG, "bowl|ladle|crab|root", "some"), it("wood", "firewood", "store", "mangrove; it smokes", DIG, fills="wood"), it("block", "chopping block", "station", "for the wood, and for the crabs", DIG, at="wood", side="left", gap=.35)]
     return S.write("The diggers' cook fire", DIG, "a fire in the open between shed and pan-house, and what six can sit on", things, ((2.6, 2.3), 2.2), "ring", "the ring round the fire, and the way through the yard", "Saxhleel")

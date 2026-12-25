@@ -1,0 +1,421 @@
+{
+ "shell": "Hut",
+ "slot": "coldbrine/Hut",
+ "title": "The overseer's hut",
+ "turn": 0,
+ "about": "one dry boarded room with a window on the shed's door",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.3,
+   0.265,
+   0.22
+  ],
+  "down": [
+   0.21,
+   0.19,
+   0.165
+  ],
+  "sides": [
+   0.27,
+   0.235,
+   0.2
+  ]
+ },
+ "built": {
+  "for": "the overseer",
+  "by": "Dunmer",
+  "holder": "the overseer",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "the overseer",
+  "before": "a locked door",
+  "use": "home",
+  "open": "when he is in it",
+  "lock": "hard",
+  "gives": [
+   {
+    "kind": "key",
+    "what": "the shed's key",
+    "new": true,
+    "at": [
+     "key"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "his chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   }
+  ],
+  "why": "cities/coldbrine/BRIEF.md",
+  "made": ""
+ },
+ "lives": [
+  {
+   "who": "the overseer",
+   "use": "sleep",
+   "at": "overseer.bed"
+  }
+ ],
+ "operator": "the overseer",
+ "arrival": [
+  -1.2,
+  1.18,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "coldbrine/hut/in",
+   "base": "ARGCbHutDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "coldbrine/hut",
+   "position": [
+    -1.2,
+    2.21,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    -1.2,
+    1.18,
+    0.0,
+    3.1416
+   ],
+   "clear": [
+    1.15,
+    2.25
+   ],
+   "says": "out to the yard"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.88,
+   -2.18,
+   -0.2
+  ],
+  "hi": [
+   2.88,
+   2.18,
+   4.3
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.88,
+    -2.1799999999999997,
+    0.0
+   ],
+   "hi": [
+    2.88,
+    2.1799999999999997,
+    2.6
+   ],
+   "floor": 25.1,
+   "headroom": 2.5
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "room": [
+   [
+    2.45,
+    -1.75,
+    1.85
+   ],
+   [
+    -2.0,
+    0.6,
+    1.1
+   ],
+   15
+  ],
+  "stove": [
+   [
+    -2.45,
+    -1.0,
+    1.8
+   ],
+   [
+    2.2,
+    0.4,
+    1.1
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "overseer.bed",
+   "role": "berth",
+   "position": [
+    1.27,
+    -1.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.7,
+    1.7,
+    1.5
+   ],
+   "built": false
+  },
+  {
+   "id": "board",
+   "role": "top",
+   "position": [
+    -1.715,
+    -1.88,
+    0.79,
+    0.0
+   ],
+   "extent": [
+    2.28,
+    0.54,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf",
+   "role": "top",
+   "position": [
+    -1.74,
+    -2.02,
+    1.64,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    0.24,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -2.46,
+    1.12,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.12,
+    0.7,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    2.46,
+    1.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "urn",
+   "role": "store",
+   "position": [
+    0.55,
+    1.72,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.76,
+    0.76,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "chair",
+   "role": "seat",
+   "position": [
+    -1.95,
+    -1.26,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "stove",
+   "role": "hearth",
+   "position": [
+    1.72,
+    0.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.2,
+    1.16,
+    1.1
+   ],
+   "built": true
+  }
+ ],
+ "spots": [
+  {
+   "id": "overseer.bed",
+   "kind": "bed",
+   "at": [
+    1.25,
+    -1.2,
+    0.0
+   ],
+   "turn": 0.0,
+   "for": "he sleeps here with the key on its hook: a player picks the shed's lock meanwhile"
+  }
+ ],
+ "held": [
+  {
+   "id": "key",
+   "want": "an iron key, hung on the built hook",
+   "at": [
+    -2.15,
+    2.05,
+    1.45
+   ],
+   "turn": 3.1416,
+   "why": "the shed's key, by itself"
+  },
+  {
+   "id": "coat",
+   "want": "a hung cloak or coat",
+   "at": [
+    1.15,
+    2.02,
+    1.62
+   ],
+   "turn": 3.1416,
+   "why": "on the third peg"
+  },
+  {
+   "id": "whip",
+   "want": "a coiled rope or strap, hung",
+   "at": [
+    1.75,
+    2.02,
+    1.62
+   ],
+   "turn": 3.1416,
+   "why": "on the fifth peg"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "stove",
+   "kind": "shut",
+   "fixture": "built in",
+   "at": [
+    1.263,
+    0.481,
+    0.36
+   ],
+   "light": false,
+   "why": "a slit of glow only"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window",
+   "at": [
+    -2.3,
+    -0.35,
+    1.6
+   ],
+   "radius": 6.0,
+   "strength": 0.87,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": true,
+   "fixture": "the day in the window"
+  }
+ ],
+ "mostLightsAtOneSpot": 5,
+ "people": [
+  {
+   "who": "the overseer",
+   "at": "board",
+   "side": "front",
+   "does": "sits and looks at the shed"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "coldbrine/518f84c95dd2e48b",
+   "mesh": "ARGCbHutInside",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Hut"
+  },
+  {
+   "id": "coldbrine/b2767925938c341d",
+   "mesh": "ARGCbHutDoor",
+   "type": "DOOR",
+   "slot": "coldbrine/hut/in",
+   "position": [
+    -124.25,
+    154.7,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Hut"
+  }
+ ],
+ "cost": {
+  "triangles": 6208,
+  "draws": 9,
+  "placed": 2,
+  "models": 2,
+  "solids": 16
+ }
+}

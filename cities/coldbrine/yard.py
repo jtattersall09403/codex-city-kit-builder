@@ -522,8 +522,9 @@ def bucket(M, R, top):
     M.poly(SALT, [(x+.44*math.cos(t), y+.44*math.sin(t), z-1.15+.58+.05*math.sin(3*t)) for t in A[:-1]], None, .9)
     for q in range(5):
         stone(M, (x+R.uniform(-.24, .24), y+R.uniform(-.24, .24), z-1.15+.58), (.13, .1, .13), R, 1., SALT)
-    for zz, r in ((.12, r0+.018), (.62, r1-.012)):
-        hoist.ring(M, (x, y, z-1.15+zz), (0, 0, 1), r+.006, .012, .05, RUST, "strap", n=14)
+    for zz in (.12, .62):                                    # outside the staves' own corners all the way round
+        r = math.hypot(r0+(r1-r0)*zz/h, .1175)
+        hoist.ring(M, (x, y, z-1.15+zz), (0, 0, 1), (r+.006)/math.cos(math.pi/24), .012, .05, RUST, "strap", n=24)
     bail = [np.array([x, y+s*.50, z-1.15+.66+.0]) for s in (-1,)]+[np.array([x, y+.5*math.sin(t), z-1.15+.70+.42*math.cos(t)]) for t in np.linspace(-1.4, 1.4, 9)]+[np.array([x, y+.50, z-1.15+.66])]
     craft.rope(M, bail, .016, RUST, "bar", sides=5)
 
@@ -681,7 +682,7 @@ def shed_bar():
 # ---- the diggers' fire ------------------------------------------------------------------------------------------------------------------------------------
 
 def cook_fire():
-    """A ring of blackened stones in a trodden hollow, a pole over it on two forks, and what six can sit on: two logs, two blocks of salt, a stone."""
+    """A ring of blackened stones in a trodden hollow, a pole over it on two forks (the pot hangs from it by its own two hangers), and what six can sit on: two logs, two blocks of salt, a stone."""
     M = mesh.Mesh()
     R = rand("cookfire")
     g = lambda x, y: ground("CookFire", x, y)
@@ -699,9 +700,6 @@ def cook_fire():
         tube(M, OLD, [np.array([x, .05*s, g(x, 0)-.3]), np.array([x*.98, .03*s, .7]), np.array([x*1.0, 0, 1.42])], [.05, .045, .04], 6, .7, metres=2., around=.1)
         tube(M, OLD, [np.array([x*.99, 0, 1.15]), np.array([x*1.0, .10, 1.34]), np.array([x*1.0, .16, 1.50])], [.035, .03, .02], 5, .7, metres=2., around=.08)
     tube(M, OLD, [np.array([-1.3, .06, 1.33]), np.array([0, .05, 1.28]), np.array([1.32, .06, 1.33])], .036, 6, .55, metres=2., around=.1)
-    chain = [np.array([.02, .05, 1.26]), np.array([.02, .05, .98])]
-    craft.chain(M, chain, RUST, "bar", link=.07, bar=.007)
-    hoist.hook(M, (.02, .05, .93), .035, .008, RUST, "bar")
     for x, y, a, L in ((.1, -1.75, .05, 2.1), (-1.95, .35, 1.45, 1.8)):      # logs squared on top by sitting
         d = np.array([math.cos(a), math.sin(a), 0])
         c = np.array([x, y, 0])

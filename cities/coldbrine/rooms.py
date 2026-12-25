@@ -226,7 +226,7 @@ def pan(M, R, g, i, x):
         ww[[0, -1]] = .015
         salt.crust(M, [a+(b-a)*t+o*.028+[0, 0, .001] for t in T_], (0, 0, 1), ww, ww*.55, sink=.012, seed=k+i*17+400)
     M.solid((x, y, (z0+z1)/2), (w+.06, d+.06, .32))
-    FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.30, 3), .03], width=.62, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
+    FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.30, 3), .03], width=.62, over=.52, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
 
 
 def pan_house():
@@ -479,9 +479,10 @@ def shed():
         ends_ = abs(o[0]) > 0
         for s0, s1 in [(0, L)] if gap is None else [(0, gap[0]), (gap[1], L)]:
             top = (lambda s: arch((p+d*s)[1], Y, W, H)) if ends_ else (lambda s: W+.02)
+            backing(M, p+d*s0, p+d*s1, 0, W+.12, o, S=TARRED)        # dark behind the reed: what shows between the stems is no sky
             cuts = np.linspace(s0, s1, max(2, round((s1-s0)/.8))+1) if ends_ else [s0, s1]
             for i, (e0, e1) in enumerate(zip(cuts, cuts[1:])):
-                for z, u, hs in ((-.03, .05, lambda s: top(s)+.05),):
+                for z, u, hs in ((-.03, .05, lambda s: top(s)+.20),):       # up past the thatch: an uneven top shows no sky
                     v0, v1, h0, h1 = p+d*e0+o*u, p+d*e1+o*u, hs(e0), hs(e1)
                     if np.cross(v1-v0, o) > 0:
                         v0, v1, h0, h1 = v1, v0, h1, h0
@@ -490,6 +491,9 @@ def shed():
                 tube(M, OLD, [np.array([*(p+d*s+o*.085), z+.015*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, 4)], .028, 5, .65)
                 for s in np.linspace(s0+.3, s1-.3, max(2, round((s1-s0)/.95))):
                     wind(M, (*(p+d*s+o*.080), z+.015*math.sin(s*2.3+z)), (*d, 0), .068, .068, 3, .009, ROPE)
+        if ends_:
+            v = np.linspace(-Y, Y, 13)
+            _poly(M, TAR, [(p[0]-o[0]*.02, y, arch(y, Y, W, H)+.05) for y in v]+[(p[0]-o[0]*.02, Y, W-.1), (p[0]-o[0]*.02, -Y, W-.1)], (*o, 0), .16)
         for s in np.linspace(0, L, round(L/2.1)+1)[:-1]:
             if gap and gap[0]-.1 < s < gap[1]+.1:
                 continue

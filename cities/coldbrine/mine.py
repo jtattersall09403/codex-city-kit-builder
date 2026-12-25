@@ -388,7 +388,7 @@ def shaft(M, R, g):
     import yard
     top = np.array([x, y, 4.1])
     yard.bucket(M, R, top)
-    craft.rope(M, [np.array([x+.012*math.sin(z), y, z]) for z in np.linspace(top[2]+.0, 13.6, 12)], .030, ROPE)
+    craft.rope(M, [np.array([x+.012*math.sin(z), y, z]) for z in np.linspace(top[2]-.05, 13.6, 12)], .030, ROPE)
 
 
 def sets(M, R, g):
