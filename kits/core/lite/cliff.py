@@ -250,10 +250,10 @@ def tube(m, path, r, sides=5, col=1., row='bark', slide=0., cap=False, flat=1.):
     X = np.asarray(path, float); r = np.broadcast_to(np.asarray(r, float), len(X)); f = np.gradient(X, axis=0); f /= np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-9); up = np.array((0, 0, 1.)) if abs(f[0, 2]) < .9 else np.array((0, 1., 0)); rows, nor = [], []
     for x, d, q in zip(X, f, r):
         a = np.cross(d, up); a /= max(np.linalg.norm(a), 1e-9); up = np.cross(a, d); t = np.arange(sides + 1) * 2 * pi / sides; n = np.cos(t)[:, None] * a + np.sin(t)[:, None] * up; rows.append(x + q * n * 1.); nor.append(n)
-    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.08 + .84 * np.minimum(np.arange(sides + 1) / (sides // 2), (sides - np.arange(sides + 1)) / (sides - sides // 2)))); C = np.broadcast_to(np.asarray(col, float).reshape(-1, 1) if np.ndim(col) else np.full((len(X), 1), float(col)), (len(X), 1))
+    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.08 + .84 * np.minimum(np.arange(sides + 1) / (sides // 2), (sides - np.arange(sides + 1)) / (sides - sides // 2)))); C = np.asarray(col, float); C = C if C.ndim == 2 else np.broadcast_to(C.reshape(-1, 1), (len(X), 3))      # one tone, one a point, or a colour a point
     i = np.arange(len(X) * (sides + 1)).reshape(len(X), -1); F = np.concatenate((np.stack((i[:-1, :-1], i[1:, :-1], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[:-1, 1:]), -1).reshape(-1, 3)))
     uv = np.stack(np.broadcast_arrays(L[:, None] / COVER, V), -1).reshape(-1, 2); g = P.reshape(-1, 3)[F]; ok = (np.cross(g[:, 1] - g[:, 0], g[:, 2] - g[:, 0]) * K.reshape(-1, 3)[F].mean(1)).sum(-1); F = np.where((ok < 0)[:, None], F[:, ::-1], F)
-    m._put('cover', P.reshape(-1, 3)[F], uv[F], np.repeat(np.broadcast_to(C, (len(X), sides + 1)).reshape(-1, 1), 3, 1)[F], K.reshape(-1, 3)[F])
+    m._put('cover', P.reshape(-1, 3)[F], uv[F], np.repeat(C, sides + 1, 0)[F], K.reshape(-1, 3)[F])
     if cap:                                         # the cut end shows its rings
         cp, cq = ROWS['cells']; u0 = CELL.index('end') / 8
         for e, s in ((0, -1), (len(X) - 1, 1)):
