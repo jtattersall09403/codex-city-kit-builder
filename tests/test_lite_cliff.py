@@ -40,6 +40,18 @@ class Cliffs(unittest.TestCase):
             self.assertLessEqual(m.count, cliff.MOST * 1.1); self.assertLess(m.far.count, .3 * m.count); self.assertGreater(len(m.hulls), 0)
             self.assertTrue(all(np.isfinite(r[0]).all() for r in m.merged().values()))
 
+    def test_the_solid_of_rock_is_the_rock_that_is_drawn(self):
+        """A block over a bay or past the lip was a floor nobody could see: seven metres square of it on one fort's river cliff."""
+        from lite import collide, walked
+        cap = cliff.run(self.C, 6, 10, 1.9, seat=0., under=1.5, out=1., back=2.8); rock = cliff.stand(self.C, 7, (2., 1.4), 2., taper=.16, square=.9)
+        for m in [*self.runs, cap, rock]:
+            drawn = np.concatenate([v[0] for v in m.merged().values()]).astype('f4'); solid = np.concatenate(collide.surface(m.boxes, m.hulls)).astype('f4'); lo, hi = m.bounds()
+            g = np.array([[[lo[0]-6, lo[1]-6, 0], [hi[0]+6, lo[1]-6, 0], [hi[0]+6, hi[1]+6, 0]], [[lo[0]-6, lo[1]-6, 0], [hi[0]+6, hi[1]+6, 0], [lo[0]-6, hi[1]+6, 0]]], 'f4')
+            placed = [dict(name='rock', drawn=drawn, solid=solid), dict(name='ground', drawn=g, solid=g, earth=True, stair=True)]; top = drawn[walked._up(drawn)[0] > .8].mean(1)
+            P, _, _ = walked.report(placed, [(x, lo[1]-2, 0) for x in np.linspace(lo[0], hi[0], 4)]+[tuple(q) for q in top[::5]], skin=walked.DEEP); self.assertGreater(len(P), 50); self.assertEqual(walked.blind(placed, P), [])
+            T = drawn; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]; k = (np.abs(n[:, 2]) < .5) & (T.mean(1)[:, 2] > .1); Q = T.mean(1)[k]; n = n[k]*(1, 1, 0); n /= np.linalg.norm(n, axis=1)[:, None]
+            r = walked._scene(solid).run((Q+n*.6).astype('f4'), (-n).astype('f4'), output=1); self.assertLess(float((r['tfar'] > 1.4).mean()), .03)          # and no way into the rock below a ledge
+
     def test_corner_turns(self):
         self.assertAlmostEqual(self.runs[2].ends[1][2], radians(60)); self.assertAlmostEqual(self.runs[3].ends[1][2], radians(-60))
 

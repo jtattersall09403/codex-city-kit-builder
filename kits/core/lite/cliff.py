@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from math import cos, pi, radians, sin
 import numpy as np
 from .mesh import Mesh
+from .collide import follow
 from .rock import _noise
 
 BLEND, LAP = 1.3, .5
@@ -191,27 +192,6 @@ def turfed(m, C, V, earth, across, tris, stand_, closed=False, light=None):
     tone = .90 + .16 * _noise(W[t], 78, 1.7, 3)[..., None]; col = np.array(C.turf) * k * tone * (1 - e) + np.array(C.turf) * np.array(SOIL) * 1.15 * tone * e; N = N + (0, 0, .35); N /= np.linalg.norm(N, axis=-1, keepdims=True); lay(m, 'turf', W[t], s, y, np.clip(col, .03, 1), N)
 
 
-def solids(P, back, tol=.30, least=.9, limit=28):
-    """Convex solids over a sheet of points P [rows, cols, 3], each a patch and the same patch moved by `back`; a patch is halved where its solid would stand off the rock."""
-    from scipy.spatial import ConvexHull, QhullError
-    todo = [(0, P.shape[0] - 1, 0, P.shape[1] - 1)]; out = []; B = P + back
-    def solid(q):
-        i, k, j, l = q; a, b = max(1, (k - i) // 6), max(1, (l - j) // 6); r, c = np.unique(np.r_[i:k + 1:a, k]), np.unique(np.r_[j:l + 1:b, l]); X = P[np.ix_(r, c)].reshape(-1, 3)
-        H = ConvexHull(np.concatenate((X, B[np.ix_(r, c)].reshape(-1, 3))), qhull_options='QJ'); inside = -(X @ H.equations[:, :3].T + H.equations[:, 3]).max(1); return H.points[H.vertices], float(np.percentile(inside, 93))
-    scored = [(solid(q), q) for q in todo]
-    while scored:
-        scored.sort(key=lambda v: v[0][1]); (h, off), q = scored.pop(); i, k, j, l = q; tall = np.linalg.norm(P[k, (j + l) // 2] - P[i, (j + l) // 2]); wide = np.linalg.norm(P[(i + k) // 2, l] - P[(i + k) // 2, j])
-        if off < tol or max(tall, wide) < least or len(out) + len(scored) + 2 > limit or (k - i < 2 and l - j < 2):
-            out.append(h); continue
-        m = [(i, (i + k) // 2, j, l), ((i + k) // 2, k, j, l)] if (tall >= wide and k - i > 1) or l - j < 2 else [(i, k, j, (j + l) // 2), (i, k, (j + l) // 2, l)]
-        for e in m:
-            try:
-                scored.append((solid(e), e))
-            except QhullError:
-                pass
-    return out
-
-
 def paint(C, V, T, N, u, info, tint, uvs, cover, at=None):
     """The mesh from its parts. info: {name: value a vertex}; tint(V, N, info) -> rgb a corner; cover: which faces wear turf."""
     m = Mesh(); W = V if at is None else at; here = {k: v[T] for k, v in info.items()}; k = ~cover
@@ -292,7 +272,7 @@ def _plain(P, N, info):
     c = .86 + .16 * info['curve'] - .30 * info['open'] + .07 * info['tone']; return np.repeat(c[..., None], 3, -1)
 
 
-def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.4, tris=None, limit=1500, shape=None, tint=None, cover=False, ends=(True, True), solid=.8, h=None, tile=None, most=28, under=0., out=0., wide=None):
+def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.4, tris=None, limit=1500, shape=None, tint=None, cover=False, ends=(True, True), h=None, tile=None, most=28, under=0., out=0., wide=None):
     """A length of face. fall: metres over which its left and right end sink away. shape(s, z, d) -> d changes the face (a hollow, a stair).
     under: metres of soffit drawn below, going in from its lower edge, for a piece that hangs out; out: how far the whole face stands out.
     back: how far the top goes in from the edge. cover: does the top wear turf. ends: False leaves an end as the rock makes it."""
@@ -334,10 +314,10 @@ def run(C, seed, length, high, turn=0, radius=4., fall=(0, 0), seat=1.2, back=2.
         n0 = len(V) - nz - nt + 1; first = np.maximum((Z >= top - 1e-6).argmax(0), 2) if sinks else np.full(len(s), nz - 1); going = sum((1 - ease(t / (f * .75)) for f, t in ((fall[0], s), (fall[1], length - s)) if f), np.zeros(len(s))) * (.25 if under else 1.)       # a cap thins out to nothing on the level it lies on, with its turf still over it
         out_ = np.broadcast_to((0, 1., 0), (len(s), 3)); body = V[n0:].copy(); cell = float((top.max() + seat) / (nz - 1)); green = (*sod(np.concatenate((body[:nz], body[nz:])), np.minimum(first, nz - 1), nz, out_, cell, seed, w, going), I['light'][n0 + nz:])
         F = F if sinks else grid(n0 + nz + 2, V.shape[1]); drop = np.r_[0, np.minimum(.05 + .05 * np.arange(nt - 1), .09 if sinks else 9)][:, None] + .05; V = V.copy(); face_ = V.copy(); V[n0 + nz - 1:, :, 2] -= np.where(going > .3, 0, drop) if sinks else drop                 # under the turf the rock only turns in and down
-    lip = nz - 1 + (len(V) - nz - nt + 1); m = _finish(C, V, face_, F, I, green, tris or int(np.clip(area * C.area, 160, limit)), tint or _plain, cover, length, turn, radius, high, seat, solid, tile, seed, most); m.lip = lip; return m
+    lip = nz - 1 + (len(V) - nz - nt + 1); m = _finish(C, V, face_, F, I, green, tris or int(np.clip(area * C.area, 160, limit)), tint or _plain, cover, length, turn, radius, high, seat, tile, seed, most); m.lip = lip; return m
 
 
-def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high, seat, solid, tile, seed, most):
+def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high, seat, tile, seed, most):
     from scipy.spatial import cKDTree
     X = Vr.reshape(-1, 3); short = tile is None and length and length < .7 * TILE[0]; tile = tile or (length / max(1, round(length / TILE[0])) if length and not short else TILE[0], TILE[1])
     used = np.unique(F); near = cKDTree(X[used]); wave = lambda v, k, a, b: a * _noise(np.stack((v[:, 0], v[:, 1] * 0, v[:, 2]), -1), seed + k, b, 1)
@@ -354,7 +334,7 @@ def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high
         if green: P, e, y, l = green; turfed(m, C, P, e, y, int(n * .22), lambda v: bend(v, length, turn, radius), light=np.concatenate((np.ones((len(P) - len(l), l.shape[1])), l)))
         return m
     m = made(tris); m.far = made(max(36, tris * .06)); m.seat = seat; m.high = high; m.sod = None if green is None else bend(green[0][3], length, turn, radius); m.turf = None if green is None else bend(green[0], length, turn, radius)      # the line it hangs from, and all of it, for what grows there
-    P = bend(V, length, turn, radius); mid = radians(turn) / 2; m.hulls = [q for q in solids(P, solid * np.array((-sin(mid), cos(mid), -.35)), limit=most)]
+    P = bend(V, length, turn, radius); m.hulls = follow([q for v in m.parts.values() for a in v for q in a[0]], radians(turn) / 2, most=max(most, min(56, round(.45 * length * high))))          # from what is drawn, so nobody stands on a floor he cannot see
     e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; m.length = float(length); return m
 
 
@@ -400,13 +380,8 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
         uv[side] = np.stack((turn_ * (reps if round_ > .7 * T0[0] else round_ / T0[0]) + seed * .37 % 1, (p[..., 2] + C.flow * (r * taper * np.clip(p[..., 2] / high, 0, 1) ** 1.4 - C.foot[0] * size * np.exp(-np.maximum(p[..., 2], 0) / max(C.foot[1], .01)))) / T0[1] + seed * .23 % 1), -1)[side]; m = paint(C, vv, tt, N, u, info, tint or _plain, uv, np.zeros(len(tt), bool))
         if cover: turfed(m, C, green[0], green[1], green[2], int(count * .25), lambda v: v, True)
         return m
-    m = made(T); m.far = made(max(30, T * .06)); m.sod = None if green is None else green[0][3]; m.turf = None if green is None else green[0]; m.seat = seat; m.high = high; m.hulls = []; m.ends = []
-    P = np.concatenate((V, V[:, :1]), 1); step = max(1, P.shape[1] // 4); mid = np.array((*(np.asarray(lean, float) * .3), 0.))
-    from scipy.spatial import ConvexHull
-    cut = [z for z in np.linspace(0, nz - 1, max(2, int(np.ceil((high + seat) / 2.2)) + 1)).astype(int)]      # slices of the whole rock: each a solid through its middle, so nothing falls in
-    for i, j in zip(cut[:-1], cut[1:]):
-        q = np.concatenate((V[i:j + 1:max(1, (j - i) // 3), ::max(1, n // 14)].reshape(-1, 3), V[j, ::max(1, n // 14)])); m.hulls.append(q[ConvexHull(q, qhull_options='QJ').vertices])
-    q = V[nz - 1:, ::max(1, n // 12)].reshape(-1, 3); q = np.concatenate((q, q - (0, 0, .3))); m.hulls.append(q[ConvexHull(q, qhull_options='QJ').vertices]); m.reach = float(np.percentile(np.hypot(V[..., 0], V[..., 1]), 96)); m.face = (V, V); return m
+    m = made(T); m.far = made(max(30, T * .06)); m.sod = None if green is None else green[0][3]; m.turf = None if green is None else green[0]; m.seat = seat; m.high = high; m.hulls = follow([q for v in m.parts.values() for a in v for q in a[0]], most=most); m.ends = []
+    m.reach = float(np.percentile(np.hypot(V[..., 0], V[..., 1]), 96)); m.face = (V, V); return m
 
 
 def boulder(C, seed, size, tris=None, worn=.07, sides=9, flat=.72, long=1.25, parts=1, tint=None, beds=True, turn=0., moss=0., rough=.03, joints=1, tile=None, sink=.28, square=.8, tip=.22, grid=None):
