@@ -1397,6 +1397,34 @@
    "updated": "2026-12-24"
   },
   {
+   "id": "rocks-root-bank",
+   "name": "Root banks of the old jungle",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Dark mossed rock and earth bound by thick roots that pour over the edge, part and braid down the face; moss where water drips",
+   "picture": "images/kits/rocks-root-bank.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "2708be71",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Murkwood",
+    "the Arnesian Jungle",
+    "Blackwood"
+   ],
+   "models": [
+    "rocks:ARGRokRoot"
+   ],
+   "pieces": "64: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: an arch of grown roots over a path; the rock in its roots, 14.5 m, walked to 10 m",
+   "cost": "cliff runs, corners and ends 952 to 5,730; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,035 to 2,790; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 683 to 2,314; banks held up 2,155 to 5,099; ways up 3,379 to 5,816; hollow 4,651; landmark 12,475 triangles; 30 far models of 35 to 466; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRoot, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The roots belong to the face: put a tree above a run and it looks as if they were its own. For loose boulders in the Arnesian river country take `tsonac-rocks`. Half a page with pictures: cities/rocks/use/rocks-root-bank.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
    "id": "posed-bodies",
    "name": "Posed bodies",
    "kind": "furnishing",
