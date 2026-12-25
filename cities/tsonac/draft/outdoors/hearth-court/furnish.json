@@ -1,5 +1,5 @@
 {
- "from": "a3862e325525c151475f584034bb6cdd",
+ "from": "142d81736e51fcb35d893c96eb63c836",
  "space": "hearth-court",
  "faults": 0,
  "in_refs": [
@@ -102,7 +102,7 @@
    "owner": "the smith",
    "why": "split for the forge",
    "pose": [
-    9.119,
+    9.118,
     -1.11,
     -0.0,
     3.1416
@@ -192,8 +192,8 @@
    "owner": "the smith",
    "why": "wood is split for every house here",
    "pose": [
-    9.119,
-    -0.395,
+    9.118,
+    -0.39,
     -0.0,
     3.1416
    ],
@@ -268,5 +268,5 @@
   }
  ],
  "awaiting": [],
- "table": "4458346f72b7"
+ "table": "8464aa6e967f"
 }
