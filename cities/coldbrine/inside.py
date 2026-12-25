@@ -10,7 +10,7 @@ ROWS = dict([
     ("overseer.bed", ("Hut", "bed", (1.25, -1.20, 0.), 0., "he sleeps here with the key on its hook: a player picks the shed's lock meanwhile")),
     ("hands.bed-1", ("PanHouse", "bed", (-8.42, -1.10, LOFT), -H, "a hired hand's, in the loft end")),
     ("hands.bed-2", ("PanHouse", "bed", (-8.42, 1.62, LOFT), -H, "a hired hand's, in the loft end")),
-    *[(f"digger.{i+1}", ("Shed", "bed", (x, 1.36, .04), H, "a digger's mat")) for i, x in enumerate((-3.45, -2.05, -.65, .75, 2.15, 3.45))],
+    *[(f"digger.{i+1}", ("Shed", "bed", (x, 1.36, .09), H, "a digger's mat")) for i, x in enumerate((-3.45, -2.05, -.65, .75, 2.15, 3.45))],
     ("crab.lair", ("Mine", "beast", (-32., 5.3, .42), 2.2, "the giant mudcrab lies here")),
     ("bones.father", ("Mine", "thing", (-34.7, 7.1, .55), 0., "at the lair's edge: a sack of bones")),
     ("gallery.door", ("Mine", "door", (*mine.DOOR[:2], .40), mine.DOOR[2]-H, "the walled gallery's own door, locked")),

@@ -66,6 +66,8 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     K = max(2, round(arc[-1]/course))
     D = np.interp(np.linspace(0, arc[-1], K+1), arc, T)
 
+    girth = max(np.linalg.norm(np.diff([S(u, d+1e-4) for u in U], axis=0), axis=1).sum() for d in D[:-1])
+
     def normal(u, t):
         e = 1e-3
         n = np.cross(S(u+e, t)-S(u-e, t), S(u, t+e)-S(u, t-e))
@@ -106,7 +108,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
             if c == 0:
                 fringe(m, A+lo+lift*.35, B+lo+lift*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
         if under:
-            k = max(1, round(wide/1.4))
+            k = max(1, round(girth/1.4))                        # the same cuts in every course: on a curved roof other cuts let slits of sky through
             V = stock.v('reed', .03), stock.v('reed', .97)
             for j in range(k):
                 q = [S(u, d)-normal(u, max(d, .01))*.05 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]

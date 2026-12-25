@@ -41,6 +41,22 @@
  "reserves": [
   {
    "role": "store",
+   "id": "jar",
+   "position": [
+    1.7,
+    0.9,
+    0.057,
+    3.1416
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
    "id": "ropes",
    "position": [
     -0.6,

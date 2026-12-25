@@ -1,0 +1,46 @@
+{
+ "CbWall": {
+  "by": "masonry.stone",
+  "note": "old fieldstone, with the salt that has come through it"
+ },
+ "CbSalt": {
+  "by": "cliff.face",
+  "note": "rock salt: the library's cliff in cold greys, its square cleavage added"
+ },
+ "CbRock": {
+  "by": "cliff.face"
+ },
+ "CbTar": {
+  "by": "wood.timber"
+ },
+ "CbOld": {
+  "by": "wood.timber"
+ },
+ "CbIron": {
+  "by": "metal.pair"
+ },
+ "CbFibre": {
+  "by": "fibre.sheet"
+ },
+ "CbPane": {
+  "by": "glass.window"
+ },
+ "CbCrust": {
+  "new": "salt crust: grown heads of dried salt, four sizes of them, with grain between",
+  "tried": "plaster.plaster, painted at the same size beside it: it reads as a trowelled coat that flakes off a wall, with stone showing through, and has none of the small heads that salt grows",
+  "since": "2026-12-25",
+  "only_here": "only boiled or dried brine grows it, and no other place in the plan has salt pans"
+ },
+ "CbFloor": {
+  "new": "silt of a salt pan: nearly white, damp, with thin shrinkage plates",
+  "tried": "plaster.plaster, painted at the same size beside it: its holes and trowel sweeps cannot lie on a pan's bed, and its cracks are a wall's",
+  "since": "2026-12-25",
+  "only_here": "it is the bed of an evaporation pan, tinted by each model for its stage, and no other place has them"
+ },
+ "CbPans": {
+  "new": "the seven pans' floors seen from above, each at its stage, for their far models alone",
+  "tried": "the pans' own floor sheet on the far models: a far model keeps no colour of its own points, and all seven stages came out one grey",
+  "since": "2026-12-25",
+  "only_here": "it is a picture of these seven pans and lies on nothing else"
+ }
+}

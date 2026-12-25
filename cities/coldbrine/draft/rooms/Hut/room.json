@@ -161,8 +161,8 @@
    "id": "overseer.bed",
    "role": "berth",
    "position": [
-    1.25,
-    -1.2,
+    1.27,
+    -1.1,
     0.0,
     0.0
    ],
@@ -412,7 +412,7 @@
   }
  ],
  "cost": {
-  "triangles": 7101,
+  "triangles": 7754,
   "draws": 8,
   "placed": 2,
   "models": 2,

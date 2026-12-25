@@ -95,3 +95,19 @@ def test_a_bare_room_is_not_pictured(tmp_path):
     (d / 'rooms/Hut/room.json').write_text('{}')
     assert 'stands bare' in handover.not_shown(d, 'Hut')[0]
     assert handover.main(['add', str(d), '--picture', 'a.jpg', '--room', 'Hut']) == 1
+
+
+def test_a_neighbours_sheet_is_answered_for_by_the_neighbour(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    monkeypatch.setattr(S, 'OWED', tmp_path / 'none.json')
+    for c, row in (('a', {'X': dict(of='b')}), ('b', {'X': dict(by='fibre.sheet')})):
+        (tmp_path / 'cities' / c).mkdir(parents=True)
+        (tmp_path / 'cities' / c / 'materials.json').write_text(json.dumps(row))
+    assert 'no code of b calls it' in S.check('a', worn=['X'])[0]
+    (tmp_path / 'cities/b/paint.py').write_text('from sheets import fibre\nfibre.sheet(fibre.Fibre())\n')
+    assert S.check('a', worn=['X']) == []
+    (tmp_path / 'cities/b/materials.json').write_text('{}')
+    assert 'no row' in S.check('a', worn=['X'])[0]
+    (tmp_path / 'cities/a/materials.json').write_text(json.dumps({'X': dict(of='a')}))
+    assert S.check('a', worn=['X'])

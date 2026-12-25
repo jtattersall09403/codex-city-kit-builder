@@ -259,7 +259,7 @@
   "pos": [
    204719.0,
    155597.4,
-   439.6
+   438.5
   ],
   "rot": [
    0.0,
@@ -269,49 +269,7 @@
   "metres": [
    28.1,
    92.9,
-   6.28
-  ]
- },
- {
-  "id": "coldbrine.Well.jar",
-  "want": "a clay jar",
-  "why": "sweet water: the well's is not to be drunk",
-  "space": "Well",
-  "pos": [
-   204985.0,
-   155583.4,
-   445.9
-  ],
-  "rot": [
-   0.0,
-   0.0,
-   5.28319
-  ],
-  "metres": [
-   31.9,
-   92.7,
-   6.37
-  ]
- },
- {
-  "id": "coldbrine.Well.basket",
-  "want": "a wide basket",
-  "why": "clay and moss, to stop the walls with",
-  "space": "Well",
-  "pos": [
-   204999.0,
-   155527.4,
-   435.3
-  ],
-  "rot": [
-   0.0,
-   0.0,
-   4.28319
-  ],
-  "metres": [
-   32.1,
-   91.9,
-   6.219
+   6.265
   ]
  }
 ]

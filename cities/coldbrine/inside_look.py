@@ -59,6 +59,7 @@ def main(out, room, want):
         S.piece(k, m)
     for k, x, y, a, z in D["placed"]:
         S.place(k, (x, y, z), a, 1.)
+    S.furnish(HERE/"draft"/"rooms"/room)                    # what stands in it, before anybody sees it
     for w in D.get("water", ()):
         S.water = water(S, *w)
     fire.draw(S.b, D["fires"], bright=1.1)

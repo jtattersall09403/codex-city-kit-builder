@@ -8,8 +8,8 @@ import numpy as np
 import salt
 from spots import DOORS
 from stock import CRUST, FE, FIBRE, FLOOR, HERE, O, OLD, PANE, ROPE, RUST, SALT, T as TARRED, TAR, WALL, beam, board, craft, curve, mesh, rand, tube, unit, wind
-from yard import CHIMNEYS, DH, DW, HH, HT, HW, ROW, SH, SHH, SW, WINDOW, backing, boarded, door_frame, lump, stone
-from lite import hoist
+from yard import CHIMNEYS, DH, DW, HH, HT, HW, SH, SHH, SW, WINDOW, backing, boarded, door_frame, lump, stone
+from lite import cover, hoist
 
 EARTH, SOOT = np.array((.46, .37, .29)), np.array((.10, .09, .085))
 
@@ -23,20 +23,16 @@ def vault(M, R, X, Y, wall, high, mat, step=1.15, ribs=TARRED, col=.6):
     n = 14
     ys = Y*np.sin(np.linspace(-math.pi/2, math.pi/2, n+1))
     P = np.array([[(x, y, arch(y, Y, wall, high)) for y in ys] for x in np.linspace(-X, X, max(2, round(2*X/1.2))+1)])
-    s = np.r_[0, np.cumsum(np.hypot(np.diff(ys), np.diff([arch(y, Y, wall, high) for y in ys])))]
-    if mat == "reed":
-        a, b = ROW["thatch"]
-        w = (b-a)*2.
-        UV = np.array([[(v/2.+i*.31, 1-(a+.004+(b-a-.008)*(i % 2))) for v in s] for i in range(len(P))])
-        m = FIBRE
+    if mat == "reed":                                      # thatch as it is seen from beneath
+        for q in (-1, 1):
+            cover.thatch(M, lambda u, t, q=q: (X*(2*u-1), q*Y*math.cos(t*math.pi/2), arch(Y*math.cos(t*math.pi/2), Y, wall, high)+.05), ROPE, out=(0, q*.6, .8), seed=int(X*10)+q, col=col*1.7)
     else:
-        r = (TARRED.rows["board0"][0], TARRED.rows["board3"][1])
-        UV = np.array([[(p[0]/2., 1-(r[0]+.01+(r[1]-r[0]-.02)*((v*1.4) % 1))) for v, p in zip(s, row)] for row in P])
-        UV = np.array([[(p[0]/2., 1-(r[0]+.01+(r[1]-r[0]-.02)*(j % 2))) for j, p in enumerate(row)] for row in P])
-        m = TAR
-    c = np.array([[col*(.62+.38*abs(y/Y))*(1+.10*math.sin(i*2.3+j)) for j, y in enumerate(ys)] for i in range(len(P))])
-    f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, 1., -.3]) < 0
-    M.grid(m, P, UV, c, True, flip=bool(f))
+        for i, (p, q) in enumerate(zip(P[0], P[0][1:])):    # boards laid along the ribs, each breaking joint with the next
+            n_ = np.array([0, p[2]-q[2], q[1]-p[1]])
+            m = (p+q)/2+unit(n_)*.02
+            x1 = X*(.3 if i % 2 else -.25)
+            for a, b in ((-X, x1), (x1+.01, X)):
+                board(M, (a, m[1], m[2]), (b, m[1], m[2]), np.hypot(*(q-p)[1:])+.012, .035, R, S=TARRED, col=col*R.uniform(.8, 1.15)*(.75+.25*abs(m[1]/Y)), up=n_)
     xs = np.linspace(-X+.10, X-.10, max(3, round(2*X/step)))
     for x in xs:
         Q = [np.array([x, y, arch(y, Y, wall, high)-.07]) for y in ys[::2]]
@@ -190,7 +186,7 @@ def pan(M, R, g, i, x):
         ww[[0, -1]] = .015
         salt.crust(M, [a+(b-a)*t+o*.028+[0, 0, .001] for t in T_], (0, 0, 1), ww, ww*.55, sink=.012, seed=k+i*17+400)
     M.solid((x, y, (z0+z1)/2), (w+.06, d+.06, .32))
-    FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.35, 3), .06], width=.95, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
+    FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.30, 3), .03], width=.62, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
 
 
 def pan_house():
@@ -286,15 +282,11 @@ def pan_house():
     FIRES["PanHouse"].append(dict(id="loft-lamp", kind="candle", at=[round(float(v), 3) for v in mine.LAMPS.pop()], light=True, fixture="built in"))
     # by the door: a trough hewn from one log, for the brine that is carried in
     x, y = 8.15, -1.2
-    outer = [(-.30, .0), (-.34, .34), (-.31, .50), (-.24, .50), (-.20, .22), (.20, .22), (.24, .50), (.31, .50), (.34, .34), (.30, .0)]
-    G = np.array([[(x+u, y+t, h) for u, h in outer] for t in (-1.2, -.4, .4, 1.2)])
-    f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ np.array([-1., 0, 0]) < 0
-    s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(outer), axis=0).T))]
-    r = O.rows["board0"][0], O.rows["board3"][1]
-    M.grid(OLD, G, np.array([[(t*.5, 1-(r[0]+.01+(r[1]-r[0]-.02)*v/s[-1])) for v in s] for t in (-1.2, -.4, .4, 1.2)]), np.array([.55, .8, .9, 1., .6, .5, .9, 1., .8, .55])[None].repeat(4, 0), True, flip=bool(f))
-    for t, n_ in ((-1.2, -1), (1.2, 1)):
-        _poly(M, OLD, [(x+u, y+t, h) for u, h in ((-.30, 0), (-.34, .34), (-.31, .50), (.31, .50), (.34, .34), (.30, 0))], (0, n_, 0), .7)
-        _poly(M, OLD, [(x+u, y+t-n_*.12, h) for u, h in ((-.22, .2), (-.24, .5), (.24, .5), (.22, .2))], (0, -n_, 0), .5)
+    for s in (-1, 1):                                        # planks a hand thick, pegged
+        board(M, (x+s*.27, y-1.2, .25), (x+s*.30, y+1.2, .25), .50, .08, R, up=(s, 0, 0), col=.85)
+        craft.member(M, (x-.24, y+s*1.14, .25), (x+.24, y+s*1.14, .25), .48, .07, O, "board1", up=(0, 1, 0), col=.75)
+        for q in (-.7, .7):
+            craft.member(M, (x-.36, y+s*.02+q, .04), (x+.36, y+s*.02+q, .04), .10, .09, O, "beam1", col=.7) if s > 0 else None
     _poly(M, FLOOR, [(x+u, y+t, .37) for u, t in ((-.21, -1.08), (.21, -1.08), (.21, 1.08), (-.21, 1.08))], (0, 0, 1), (.42, .55, .52))
     M.solid((x, y, .25), (.68, 2.4, .5))
     lump(M, R, (x-.25, y+.9, .48), .14, .06)
@@ -436,26 +428,20 @@ def shed():
     R, g = rand("shed inside"), np.random.default_rng(43)
     X, Y, W, H = S_X, S_Y, S_WALL, S_HIGH
     earth(M, X, Y, EARTH*(.80, .80, .82), .02, [(1.2, -1.6, 1.4, .5), (0, -.7, 2.5, .25)])
-    a, b = ROW["reed"]
     for p, q, o, gap in (((-X, -Y), (X, -Y), (0, 1), (S_DOOR[1]+X-SW/2-.14, S_DOOR[1]+X+SW/2+.14)), ((X, Y), (-X, Y), (0, -1), None), ((X, -Y), (X, Y), (-1, 0), None), ((-X, Y), (-X, -Y), (1, 0), None)):
         p, q, o = np.array(p), np.array(q), np.array(o)
         L = np.linalg.norm(q-p)
         d = (q-p)/L
         ends_ = abs(o[0]) > 0
         for s0, s1 in [(0, L)] if gap is None else [(0, gap[0]), (gap[1], L)]:
-            n = max(2, round((s1-s0)/.42))
-            S = np.linspace(s0, s1, n+1)
             top = (lambda s: arch((p+d*s)[1], Y, W, H)) if ends_ else (lambda s: W+.02)
-            hs = [0, .6, 1.2, 1.8, 2.4, 3.0, 3.6]
-            for h, (z0, z1) in enumerate(zip(hs, hs[1:])):
-                if z0 > max(top(s) for s in S):
-                    break
-                G = np.array([[(*(p+d*s+o*(u+.02*math.sin(s*5+h))), min(z+.02*math.sin(s*4+h), top(s)+.03)) for s in S] for z, u in ((z0-.02, .05+.012*(h % 2)), (z1, .02))])
-                UV = np.array([[(z/2.+h*.37, 1-(a+.004+(b-a-.008)*((i+h) % 2))) for i in range(len(S))] for z in (z0, z1)])
-                c = np.array([[k*(1+.10*math.sin(s*3+h)) for s in S] for k in ((.42 if h == 0 else .62), .78)])[..., None]*np.array((1., .93, .84))
-                k_ = len(S)//2
-                f = np.cross(G[0, k_]-G[0, k_-1], G[1, k_]-G[0, k_]) @ np.r_[o, 0] < 0
-                M.grid(FIBRE, G, UV, c, True, flip=bool(f))
+            cuts = np.linspace(s0, s1, max(2, round((s1-s0)/.8))+1) if ends_ else [s0, s1]
+            for i, (e0, e1) in enumerate(zip(cuts, cuts[1:])):
+                for z, u, hs in ((-.03, .05, lambda s: min(1.25, top(s))), (1.05, .025, lambda s: max(.3, top(s)-1.0))):
+                    v0, v1, h0, h1 = p+d*e0+o*u, p+d*e1+o*u, hs(e0), hs(e1)
+                    if np.cross(v1-v0, o) > 0:
+                        v0, v1, h0, h1 = v1, v0, h1, h0
+                    cover.reed_wall(M, v0, v1, z, h0, ROPE, high1=h1, both=False, ragged=.03, seed=i+int(z*10), ties=(), col=.78)
             for z in (.45, 1.05, 1.68):
                 tube(M, OLD, [np.array([*(p+d*s+o*.085), z+.015*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, 4)], .028, 5, .65)
                 for s in np.linspace(s0+.3, s1-.3, max(2, round((s1-s0)/.95))):
@@ -484,23 +470,14 @@ def shed():
     craft.rope(M, [np.array([-1.45, 0, 1.95]), np.array([-.7, 0, 1.86]), np.array([0, 0, 1.83]), np.array([.7, 0, 1.86]), np.array([1.45, 0, 1.95])], .012, ROPE)
     # old reed under each of the six, trodden to the shape of who lies there, and a sill of split logs at their feet
     for i, (x, y) in enumerate(MATS):
-        a, b = ROW["thatch"]
-        hx, y0, y1 = R.uniform(.52, .58), y-1.0+R.uniform(0, .08), min(y+1.03, Y-.14)
-        U_, V_ = np.linspace(-1, 1, 11), np.linspace(-1, 1, 13)
-        skew, ph = R.uniform(-.05, .05), R.uniform(0, 6)
-        lie = lambda u, v: .10*(1-abs(u)**5)*(1-abs(v)**9)*(1-.42*math.exp(-(u/.52)**2-((v+.05)/.62)**2))+.05*math.exp(-((v-.82)/.15)**2-(u/.7)**4)
-        rim = lambda u, v: 1+.045*math.sin(v*9+ph)*abs(u)**3
-        G = np.array([[(x+u*hx*rim(u, v)+skew*v, (y0+y1)/2+v*(y1-y0)/2*(1+.02*math.sin(u*7+ph)), .012+lie(u, v)+.006*math.sin(u*9+v*13+ph)*(abs(u) < .9 and abs(v) < .95)) for u in U_] for v in V_])       # a pad of old reed, trodden hollow where one lies, higher at the head
-        th = R.uniform(.62, .85)
-        C = np.array([[th*(1-.35*max(abs(u), abs(v))**6-.18*math.exp(-(u/.5)**2-(v/.6)**2)) for u in U_] for v in V_])[..., None]*np.array((1., .94, .80))
-        M.grid(FIBRE, G, np.array([[(q[1]/2., 1-(a+.01+(b-a-.02)*(u+1)/2)) for u, q in zip(U_, row)] for row in G]), C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
-        for k in range(30):                                  # loose stalks at its edge, lying as they were laid
-            sd = R.choice((-1, 1))
-            t = math.pi/2+R.gauss(0, .30)
-            c_ = np.array([x+sd*hx*R.uniform(.82, 1.04), R.uniform(y0+.2, y1-.25)])
-            r = R.uniform(.14, .30)
-            e_ = np.array([math.cos(t), math.sin(t)])*r
-            craft.member(M, (*(c_-e_), .016), (*(c_+e_), .022+.02*R.random()), .011, .008, craft.Stock(FIBRE, {"r": (a+.02, a+.03)}, 2., "wood"), "r", col=R.uniform(.6, .95), arris=0.)
+        hx, y0, y1 = R.uniform(.50, .58), y-1.0+R.uniform(0, .10), min(y+1.03, Y-.14)
+        U_, V_ = np.linspace(-1, 1, 7), np.linspace(-1, 1, 9)
+        skew, ph, th = R.uniform(-.07, .07), R.uniform(0, 6), R.uniform(.55, .95)
+        lie = lambda u, v: .030*(1-abs(u)**7)*(1-abs(v)**11)*(1-.5*math.exp(-(u/.52)**2-((v+.05)/.62)**2))+.018*math.sin(v*5+ph)*math.sin(u*2+ph)
+        for k, (w_, h_) in enumerate(((1.08, .0), (1., .036))):        # two old reed mats, one on the other, trodden hollow; the pallet lies on them
+            tw = (R.uniform(-.06, .06), R.uniform(-.05, .05))
+            G = np.array([[(x+u*hx*w_+skew*v+tw[0]*v+tw[1]*k, (y0+y1)/2+v*(y1-y0)/2*(1 if k else .97), .02+h_+(lie(u, v) if k else .008*math.sin(u*3+v*4+ph))) for u in U_] for v in V_])
+            cover.mat_over(M, G, ROPE, fringe=.16, thick=.045, col=th*np.array((1., .94, .82))*(1. if k else .8), out=(0, 0, 1), seed=i*3+k)
     for x0, x1 in ((-4.0, -1.35), (-1.25, 1.35), (1.45, 4.0)):
         tube(M, OLD, [np.array([x0, .21, .055]), np.array([(x0+x1)/2, .20, .07]), np.array([x1, .21, .055])], .07, 7, .75, cap=True)
     # one lamp that is theirs: a lump of salt on the sill by the door, burning whatever drips from the pan-house lamps

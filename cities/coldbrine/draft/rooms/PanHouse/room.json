@@ -478,10 +478,10 @@
    "kind": "cook",
    "at": [
     -4.35,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": true,
    "fixture": "built in"
   },
@@ -490,10 +490,10 @@
    "kind": "cook",
    "at": [
     -2.3,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": false,
    "fixture": "built in",
    "why": "the trench beside it lights the same boards"
@@ -503,10 +503,10 @@
    "kind": "cook",
    "at": [
     -0.25,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": true,
    "fixture": "built in"
   },
@@ -515,10 +515,10 @@
    "kind": "cook",
    "at": [
     1.8,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": true,
    "fixture": "built in"
   },
@@ -527,10 +527,10 @@
    "kind": "coals",
    "at": [
     3.85,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": false,
    "fixture": "built in",
    "why": "the trench beside it lights the same boards"
@@ -540,10 +540,10 @@
    "kind": "cook",
    "at": [
     5.9,
-    0.1,
-    0.06
+    0.15,
+    0.03
    ],
-   "width": 0.95,
+   "width": 0.62,
    "light": true,
    "fixture": "built in"
   },
@@ -642,7 +642,7 @@
   }
  ],
  "cost": {
-  "triangles": 27984,
+  "triangles": 31275,
   "draws": 11,
   "placed": 2,
   "models": 2,

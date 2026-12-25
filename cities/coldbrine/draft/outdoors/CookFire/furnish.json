@@ -1,8 +1,10 @@
-{"room": "CookFire", "kind": "ring", "about": "a fire in the open between shed and pan-house, and what six can sit on", "narrow": [], "table": "4458346f72b7",
+{"room": "CookFire", "kind": "ring", "about": "a fire in the open between shed and pan-house, and what six can sit on", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar"}, "user": "the diggers", "why": "water", "pose": [-2.2, 1.95, 0.001, 0.8416], "form": "ware:StoreJar"},
   {"id": "basket", "piece": "deep basket", "role": "store", "put": {"at": "jar", "side": "right", "gap": 0.12}, "user": "the diggers", "why": "roots and small crabs for the pot", "pose": [-1.786, 2.413, 0.001, 0.8416], "form": "ware:DeepBasket"},
+  {"id": "board", "piece": "store barrel", "role": "store", "put": {"fills": "board"}, "user": "the diggers", "why": "roots in sand. Its head is the only table they have", "pose": [-2.2, -1.5, -0.0, 2.2416], "form": "ware:OakBarrelStore"},
+  {"id": "board-top", "role": "goods", "put": {"on": "board"}, "goods": "kitchen", "owner": "the diggers", "amount": "some", "items": ["Skyrim.esm:03199A", "Skyrim.esm:0319E5", "ccBGSSSE001-Fish.esm:000EFE", "Skyrim.esm:01BCBC"], "why": "a ladle, bowls, a crab that nobody has yet cracked"},
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood"}, "user": "the diggers", "why": "mangrove; it smokes", "pose": [2.35, -2.05, 0.0, 3.9416], "form": "ware:SplitLogs"},
-  {"id": "block", "piece": "chopping block", "role": "station", "put": {"at": "wood", "side": "left", "gap": 0.35}, "user": "the diggers", "why": "for the wood, and for the crabs", "pose": [3.23, -1.144, 0.0, 3.9416], "form": "Skyrim.esm:02F590"}
+  {"id": "block", "piece": "chopping block", "role": "station", "put": {"at": "wood", "side": "left", "gap": 0.35}, "user": "the diggers", "why": "for the wood, and for the crabs", "pose": [3.233, -1.14, 0.0, 3.9416], "form": "Skyrim.esm:02F590"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the ring round the fire, and the way through the yard"}]}

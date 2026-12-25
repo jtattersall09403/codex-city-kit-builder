@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"coldbrine"))
 import land  # noqa: E402
 from stock import BARK, FE, FIBRE, IRON, O, OLD, ROPE, RUST, beam, board, craft, curve, mesh, rand, tube, unit  # noqa: E402
-from sheets import fibre  # noqa: E402
+from lite import cover  # noqa: E402
 
 G = land.GAP
 FLOOR = 8.0
@@ -154,48 +154,28 @@ def frame():
 def _mat(M, x0, x1, y, z1, z0, R, out, along=0):
     """A mat let down from the eaves, or, with z0 close to z1, rolled up under them. along: 0 on the long sides, 1 on the ends."""
     pt = (lambda s, o, z: np.array([s, y+o, z])) if along == 0 else (lambda s, o, z: np.array([y+o, s, z]))
-    a, b = fibre.rows()["mat"]
-    nx = max(3, round(abs(x1-x0)/.5))
-    X = np.linspace(x0, x1, nx+1)
+    n = max(2, round(abs(x1-x0)/.8))
+    X = np.linspace(x0, x1, n+1)
+    way = pt(0, out, 0)-pt(0, 0, 0)
+    c, seed = R.uniform(.8, 1.02), R.randrange(9999)
     if z1-z0 > .5:
-        wide = (b-a)*2
-        hs = np.r_[np.arange(0, z1-z0, wide), z1-z0]
-        belly = R.uniform(.02, .06)
-        for side, d in ((1, .014), (-1, -.014)):
-            P = np.array([[pt(x, out*(d+belly*math.sin(math.pi*min(1, h/(z1-z0)))+.03*math.sin(x*3.1+h*2)), z1-h) for x in X] for h in hs])
-            UV = np.array([[(x/2+.3, 1-(b-.004 if (i % 2) == (side > 0) else a+.004)) for x in X] for i in range(len(hs))])
-            c = np.array([[R.uniform(.72, .9)*(1 if side > 0 else .7) for _ in X] for _ in hs])
-            want = np.array(pt(0, out*side, 0)-pt(0, 0, 0))
-            fl = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ want < 0
-            M.grid(FIBRE, P, UV, c, True, flip=fl)
-        r, z = .032, z0
-    else:
-        r, z = .115, z1-.13
-    P = [pt(x, out*.02, z+.012*math.sin(x*4)) for x in np.linspace(x0-.04, x1+.04, 5)]
-    tube(M, FIBRE, P, r, 7, .85, metres=2.)
-    q = M.parts[FIBRE][-1][1]                               # the roll shows the mat's own weave
-    u = q[..., 0].copy()
-    q[..., 0], q[..., 1] = q[..., 1], 1-(a+.004+(b-a-.008)*np.abs(u*4 % 2-1))
-    if r > .1:
+        belly, k = R.uniform(.02, .06), max(2, round((z1-z0)/.7))
+        G = [[pt(x, out*(belly*math.sin(math.pi*h)+.03*math.sin(x*3.1+h*3)), z1-h*(z1-z0)) for x in X] for h in np.linspace(0, 1, k+1)]
+        cover.mat_over(M, G, ROPE, fringe=.10, hem=False, col=c, out=way, seed=seed)
+        pole(M, pt(x0-.05, out*.03, z0), pt(x1+.05, out*.03, z0), .026, R, sides=5, bow=.0)
+    else:                                                    # rolled: a turn and a bit, tied up at both ends
+        z = z1-.13
+        G = [[pt(x, out*(.02+(.12-.012*q/math.pi)*math.cos(q)), z+.012*math.sin(x*4)+(.12-.012*q/math.pi)*math.sin(q)) for x in np.linspace(x0-.04, x1+.04, n+1)] for q in np.linspace(.3, .3+2.6*math.pi, 10)]
+        cover.mat_over(M, G, ROPE, fringe=0, hem=False, col=c, out=way, seed=seed)
         for x in (x0+.25, x1-.25):
-            craft.turns(M, pt(x, out*.02, z), pt(1, 0, 0)-pt(0, 0, 0), .24, .24, 2, .010, ROPE)
-        for x in (x0-.04, x1+.04):
-            s = math.copysign(1, x-(x0+x1)/2)
-            A = np.linspace(0, math.tau, 9)[:-1]
-            ring = [pt(x+s*.004, out*.02+math.cos(t)*r*.98, z+math.sin(t)*r*.98) for t in A]
-            nn = pt(s, 0, 0)-pt(0, 0, 0)
-            if np.cross(ring[1]-ring[0], ring[2]-ring[1]) @ nn < 0:
-                ring = ring[::-1]
-            M.poly(FIBRE, ring, [(.1+.03*math.cos(t), 1-(a+.05)+.03*math.sin(t)) for t in A], .45)
+            craft.turns(M, pt(x, out*.02, z), pt(1, 0, 0)-pt(0, 0, 0), .26, .26, 2, .010, ROPE)
 
 
 def roof(M, R):
-    """Reed in four thick coats, steep, its ridge dipped like a hung rope and its two ends run up to horns that lean out."""
+    """Reed in thick courses, steep, its ridge dipped like a hung rope and its two ends run up to horns that lean out."""
     hx, hy, yc = 5.35, 3.45, (Y0+Y1)/2
-    a, b = fibre.rows()["thatch"]
     ridge = lambda x: 14.05+1.35*(abs(x)/4.6)**2.2
     xr = lambda t: 4.35                                    # half the ridge
-    nx = 18
 
     def at(s, t, up, side):
         """s -1..1 along, t 0 ridge .. 1 eave, up: off the roof's own face."""
@@ -205,69 +185,23 @@ def roof(M, R):
         z = zt+(ze-zt)*(t**.86)
         y = yc+side*(hy+.25*abs(s)**2)*t
         return np.array([x, y+side*up*.75, z+up*.65])
-    coats = [(.0, .36), (.27, .62), (.53, .84), (.76, 1.06)]
     for side in (1, -1):
-        for n, (t0, t1) in enumerate(coats):
-            S = np.linspace(-1, 1, nx+1)
-            T = np.array([t0, (t0+t1)/2, t1-.02, t1])
-            low = [t1+R.uniform(-.018, .018) for _ in S]
-            up = np.array([-.02, .13, .25, .23])
-            P = np.array([[at(s, t if i < 2 else t-t1+low[j], u+.02*math.sin(s*9+n), side) for j, s in enumerate(S)] for i, (t, u) in enumerate(zip(T, up))])
-            L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, nx//2], axis=0), axis=1))]
-            off = R.random()
-            UV = np.array([[(off+l/2., 1-(a+.004+(b-a-.008)*abs((j+n) % 2-1))) for j in range(nx+1)] for l in L])
-            c = np.array([[(.50 if i == 0 else .82 if i < 3 else .70)*(1+.10*math.sin(j*2.7+n*1.9)+.05*math.sin(j*7.1)) for j in range(nx+1)] for i in range(4)])
-            fl = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, side, .7]) < 0
-            M.grid(FIBRE, P, UV, c, True, flip=fl)
-            # the coat's cut foot, and what shows of its under side
-            Q = np.array([P[-1], [p+[0, -side*.16, -.13] for p in P[-1]]])
-            uv = np.array([[(j/nx*4, 1-a-.01) for j in range(nx+1)], [(j/nx*4, 1-a-.05) for j in range(nx+1)]])
-            fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ np.array([0, side, -.6]) < 0
-            M.grid(FIBRE, Q, uv, .42, False, flip=fl)
-            for _ in range(int(26+16*n)):                   # ends that nobody trimmed
-                s = R.uniform(-1, 1)
-                p = at(s, t1-.03, .13, side)
-                e = at(s+R.uniform(-.03, .03), t1+R.uniform(.02, .07), .10+R.uniform(-.06, .05), side)
-                spike(M, p, e, .013, R)
-        # the underside, seen from the floor
-        S = np.linspace(-1, 1, 17)                          # as many stations as the reed's row is wide: it folds back exactly there
-        P = np.array([[at(s, t, -.06, side) for s in S] for t in (.03, .35, .7, 1.03)])
-        UV = np.array([[(t*2.4, 1-(a+.004+(b-a-.008)*abs(j % 2-1))) for j in range(17)] for t in (0, .35, .7, 1.03)])
-        fl = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ np.array([0, -side, -.7]) < 0
-        M.grid(FIBRE, P, UV, .5, True, flip=fl)
+        face = lambda u, t, side=side: at(2*u-1, 1-t, 0, side)
+        cover.thatch(M, face, ROPE, course=.9, sheaf=.66, thick=.17, out=(0, side, .7), seed=40+side)
+        for u in (0., 1.):
+            cover.verge(M, face, u, ROPE, .16)
         for s in np.linspace(-.9, .9, 7):                   # rafters
             pole(M, at(s, .03, -.13, side), at(s, 1.0, -.13, side), .045, R, col=.55, sides=5, bow=.0)
         for t in (.4, .72):
             pole(M, at(-.96, t, -.20, side), at(.96, t, -.20, side), .035, R, col=.5, sides=5, bow=.0)
     for s in (-1, 1):                                       # the gables lean out: a reed screen under each horn
         P = np.array([[np.array([s*(4.15+.75*(1-h)), yc+k*(hy-.10)*(1-h)**.84, EAVE-.30+(ridge(4.6)-EAVE-.1)*h]) for k in np.linspace(-1, 1, 11)] for h in np.linspace(0, .97, 5)])
-        a2, b2 = fibre.rows()["cane"] if "cane" in fibre.rows() else (a, b)
-        for o, sg in ((.02, 1), (-.02, -1)):
-            Q = P+[s*o, 0, 0]
-            UV = np.array([[(h*1.8+.2, 1-(a2+.004+(b2-a2-.008)*abs(k % 2-1))) for k in range(11)] for h in range(5)])
-            fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ np.array([s*sg, 0, 0]) < 0
-            M.grid(FIBRE, Q, UV, .7 if sg > 0 else .5, True, flip=fl)
+        cover.mat_over(M, P, ROPE, fringe=0, hem=False, col=.75, out=(s, 0, 0), seed=int(5+s))
         for k in (-1, 1):                                   # the barge: a rope of reed as thick as an arm, up to the horn and past it
             P = [at(s*1.0, t, .10, k) for t in (1.04, .8, .55, .3, .1)]+[np.array([s*5.0, yc+k*.05, ridge(4.6)+.32]), np.array([s*5.45, yc+k*.02, ridge(4.6)+1.0])]
-            craft.rope(M, craft.smooth_path(curve(P, 3), .5), .11, ROPE, sides=7, col=.75)
+            craft.rope(M, craft.smooth_path(curve(P, 3), .5), .11, ROPE, sides=6, col=.75)
         craft.turns(M, (s*5.1, yc, ridge(4.6)+.50), (s*.5, 0, .75), .26, .26, 5, .022, ROPE)
-    P = [np.array([x, yc, ridge(x)+.17]) for x in np.linspace(-4.75, 4.75, 15)]
-    craft.rope(M, P, .19, ROPE, sides=8, col=.7)
-    for x in np.linspace(-4., 4., 7):
-        craft.turns(M, (x, yc, ridge(x)+.13), (1, 0, 0), .42, .44, 3, .024, ROPE, col=.9)
-
-
-def spike(M, a, b, r, R):
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    f, x, y = craft.frame(a, b)
-    p = [a+(x*math.cos(t)+y*math.sin(t))*r for t in (0, math.tau/3, 2*math.tau/3)]
-    v, u = 1-fibre.rows()["thatch"][0]-R.uniform(.02, .2), R.random()
-    c = R.uniform(.55, .95)
-    for i in range(3):
-        q = [p[i], p[(i+1) % 3], b]
-        if np.cross(q[1]-q[0], q[2]-q[0]) @ (q[0]+q[1]-2*a) < 0:
-            q = [q[1], q[0], q[2]]
-        M.tris(FIBRE, q, [(u, v), (u, v-.01), (u+.1, v)], c)
+    cover.ridge(M, [np.array([x, yc, ridge(x)+.16]) for x in np.linspace(-4.75, 4.75, 15)], ROPE, r=.25, tie=1.6, seed=6)
 
 
 STAIR = dict(y=7.95, wide=1.25)
@@ -404,21 +338,14 @@ def house():
     _mat(M, Y0+.25, yc-.12, X1+.04, top, FLOOR+.12, R, 1, 1)
     _mat(M, yc+.12, Y1-.25, X1+.04, top, top, R, 1, 1)
     roof(M, R)
-    a, b = fibre.rows()["cane"] if "cane" in fibre.rows() else fibre.rows()["thatch"]
     for y, o in ((Y0+.10, -1), (Y1-.10, 1)):                 # reed stuffed between the plate and the thatch: no wind comes in there
-        S = np.linspace(X0-.30, X1+.30, 17)
         hi, xs2 = [], []
         for s in np.linspace(-1, 1, 17):                     # up to the reed's own underside, all the way to the gable
             t = 2.43/(3.45+.25*s*s)
             zt, ze = 14.05+1.35*abs(s)**2.2, EAVE-.42+.45*abs(s)**3
             xs2.append(s*(4.35+t**1.1+.35*abs(s)**3*(1-t))*.985)
             hi.append(zt+(ze-zt)*t**.86+.02)
-        S = np.array(xs2)
-        for sg in (1, -1):
-            Q = np.array([[(x, y-o*.05+o*sg*.03, z) for x, z in zip(S, h)] for h in ([min(EAVE-.34, v-.05) for v in hi], hi)])
-            UV = np.array([[(t*.4, 1-(a+.004+(b-a-.008)*(j % 2))) for j in range(17)] for t in (0, 1)])
-            fl = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0])[1]*o*sg < 0
-            M.grid(FIBRE, Q, UV, .55, True, flip=bool(fl))
+        cover.mat_over(M, [[(x, y-o*.05, z) for x, z in zip(xs2, h)] for h in (hi, [min(EAVE-.34, v-.05) for v in hi])], ROPE, fringe=0, hem=False, col=.6, out=(0, o, 0), seed=int(9+o))
     # what the roof does over the sleepers: a solid so that nothing falls through
     for s in (-1, 1):
         M.hull([(x, yc+s*y, z) for x in (-5, 5) for y, z in ((.05, 14.), (3.4, EAVE-.35), (3.4, EAVE-.15), (.05, 14.3))])
@@ -558,23 +485,10 @@ def sign():
         a = np.array([x+.09, y+.03, g+z])
         n = np.array([-d[1], d[0], 0])
         off = n*.10
-        w = .115
-        pts = [a-d*.22+off+[0, 0, -w], a+d*(L-.22)+off+[0, 0, -w*.9], a+d*L+off+[0, 0, .02], a+d*(L-.18)+off+[0, 0, w*1.05], a-d*.25+off+[0, 0, w]]
-        uv = [(q @ d/2., 1-(O.rows["board2"][0]+.02+(w-(q[2]-a[2]))/2.)) for q in pts]
-        for o, s in ((n*.018, 1), (-n*.018, -1)):
-            Q = [q+o for q in pts]
-            if np.cross(Q[1]-Q[0], Q[2]-Q[1]) @ (n*s) < 0:
-                Q, u = Q[::-1], uv[::-1]
-            else:
-                u = uv
-            M.poly(OLD, Q, u, .95)
-        for i in range(5):
-            p, q = pts[i], pts[(i+1) % 5]
-            e = [p-n*.018, q-n*.018, q+n*.018, p+n*.018]
-            c = np.mean(pts, 0)
-            if np.cross(e[1]-e[0], e[2]-e[1]) @ ((p+q)/2-c) < 0:
-                e = e[::-1]
-            M.quad(OLD, *e, [(0, .02), (.3, .02), (.3, .04), (0, .04)], .7)
+        for k, (h0, h1) in enumerate(((-.115, -.002), (.002, .115))):      # two split boards side by side, the ends cut to no one length
+            craft.member(M, a-d*(.22+.03*k)+off+[0, 0, (h0+h1)/2], a+d*(L-.05*k)+off+[0, 0, (h0+h1)/2+.012], h1-h0, .036, O, f"board{2-k}", up=n, col=.95-.1*k, arris=.006, seed=k+int(z*10))
+        for s in (.0, L-.3):                                  # and the batten that holds them
+            craft.member(M, a+d*s+off*1.22+[0, 0, -.10], a+d*s+off*1.22+[0, 0, .10], .05, .022, O, "edge", up=n, col=.8, arris=0.)
         craft.turns(M, a+[.0, .0, .0], (0, 0, 1), .20, .24, 4, .013, ROPE)
     return M
 

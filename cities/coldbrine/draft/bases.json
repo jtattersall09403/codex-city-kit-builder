@@ -172,11 +172,11 @@
   "sig": "STAT",
   "obnd": [
    -632,
-   -259,
+   -268,
    -9,
    632,
-   252,
-   378
+   268,
+   389
   ]
  },
  "ARGCbPanHouseDoor": {
@@ -220,11 +220,11 @@
   "sig": "STAT",
   "obnd": [
    -294,
-   -189,
+   -200,
    -9,
    294,
-   179,
-   245
+   200,
+   256
   ]
  },
  "ARGCbShedDoor": {
@@ -483,19 +483,19 @@
   "model": "Argonia\\Coldbrine\\ARGCbPanHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -727,
-   -347,
+   -739,
+   -352,
    -60,
-   727,
-   364,
-   531
+   739,
+   352,
+   530
   ]
  },
  "ARGCbHeadframe": {
   "model": "Argonia\\Coldbrine\\ARGCbHeadframe.nif",
   "sig": "STAT",
   "obnd": [
-   -482,
+   -490,
    -247,
    -161,
    346,
@@ -508,10 +508,10 @@
   "sig": "STAT",
   "obnd": [
    -292,
-   -246,
+   -233,
    -40,
    292,
-   246,
+   241,
    327
   ]
  },
@@ -519,12 +519,12 @@
   "model": "Argonia\\Coldbrine\\ARGCbShed.nif",
   "sig": "STAT",
   "obnd": [
-   -365,
-   -258,
+   -376,
+   -269,
    -15,
-   365,
-   257,
-   268
+   376,
+   269,
+   274
   ]
  },
  "ARGCbCookFire": {

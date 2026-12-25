@@ -24,12 +24,12 @@ mesh.TILE.update({WALL: 4., CRUST: 3., FLOOR: 4., SALT: 4., ROCK: 3.2, TAR: 2., 
 _c, _m = "Coldbrine\\", "Marshgate\\"
 LOOKS = {WALL: dict(sheet=_c+WALL, gloss=40, spec=.4), CRUST: dict(sheet=_c+CRUST, gloss=60, spec=.5), FLOOR: dict(sheet=_c+FLOOR, gloss=60, spec=.4), SALT: dict(sheet=_c+SALT, gloss=120, spec=.9),
          ROCK: dict(sheet=_c+ROCK, gloss=40, spec=.35), TAR: dict(sheet=_c+TAR, gloss=45, spec=.45, solid="wood"), OLD: dict(sheet=_c+OLD, gloss=25, spec=.25, solid="wood"),
-         IRON: dict(sheet=_c+IRON, gloss=60, spec=.7, solid="metal"), FIBRE: dict(sheet=_c+FIBRE, gloss=16, spec=.2, solid="wood"), PANE: dict(sheet=_c+PANE, gloss=150, spec=.9, glow=1., solid="wood"),
+         IRON: dict(sheet=_c+IRON, gloss=60, spec=.7, solid="metal"), FIBRE: dict(sheet=_c+FIBRE, gloss=16, spec=.2, cutout=True, solid="wood"), PANE: dict(sheet=_c+PANE, gloss=150, spec=.9, glow=1., solid="wood"),
          PANS: dict(sheet=_c+PANS, gloss=60, spec=.4),
          BARK: dict(sheet=_m+BARK, gloss=80, spec=.7, solid="wood"), MASS: dict(sheet=_m+MASS, gloss=25, spec=.3, solid="wood"), LEAF: dict(sheet=_m+LEAF, gloss=25, spec=.3, cutout=True, two=True, solid="cloth")}
 
 T, O = craft.Stock(TAR, wood.rows(), 2.), craft.Stock(OLD, wood.rows(), 2.)
-ROPE = craft.Stock(FIBRE, fibre.rows(), 2.)
+ROPE = fibre.stock(FIBRE)
 FE = craft.Stock(IRON, metal.rows(0), 1., "iron", metal.EDGED)            # sound iron, used
 RUST = craft.Stock(IRON, metal.rows(1), 1., "iron", metal.EDGED)         # iron the salt has eaten
 CELLS = ("mat", "mat2", "trails", "bush", "broad", "ivy", "curtain", "beard")

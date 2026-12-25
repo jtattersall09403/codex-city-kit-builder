@@ -1,8 +1,9 @@
-{"room": "BarFoot", "kind": "ring", "about": "the open bar, a basket of fire on a post, and a warden's seat", "narrow": [], "table": "4458346f72b7",
+{"room": "BarFoot", "kind": "ring", "about": "the open bar, a basket of fire on a post, and a warden's seat", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood"}, "user": "the wardens", "why": "for the basket: it burns from dusk", "pose": [0.75, 0.45, 0.0, 4.7124], "form": "ware:SplitLogs"},
   {"id": "seat", "piece": "stool", "role": "seat", "put": {"fills": "seat"}, "user": "the wardens", "why": "the bar's warden sits when nobody comes", "pose": [0.1, -0.75, -0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"at": "catch", "side": "right", "gap": 0.12}, "user": "the wardens", "why": "water; a stranger may drink", "pose": [0.75, -1.025, 0.0, 4.7124], "form": "ware:StoreJar"},
-  {"id": "catch", "piece": "lidded basket", "role": "store", "put": {"at": "wood", "side": "right", "gap": 0.12}, "user": "the wardens", "why": "crabs out of the ditch, for the pot upstairs", "pose": [0.75, -0.419, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"}
+  {"id": "jar", "piece": "store barrel", "role": "store", "put": {"fills": "jar"}, "user": "the wardens", "why": "water; a stranger may drink", "pose": [-0.9, -0.9, 0.0, 4.7124], "form": "ware:OakBarrelStore"},
+  {"id": "jar-top", "role": "goods", "put": {"on": "jar"}, "goods": "household", "owner": "the wardens", "amount": "few", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:01D4EC"], "why": "a cup for strangers, and a torch for the basket"},
+  {"id": "catch", "piece": "lidded basket", "role": "store", "put": {"at": "wood", "side": "right", "gap": 0.12}, "user": "the wardens", "why": "crabs out of the ditch, for the pot upstairs", "pose": [0.75, -0.418, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way from the road to the stair"}]}

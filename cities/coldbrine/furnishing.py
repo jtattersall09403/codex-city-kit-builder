@@ -98,6 +98,14 @@ class Space:
         t = [c[2]+s[2]/2 for c, s, Q in self.solids if (abs(Q.T @ (np.array([u, v, 0])-[c[0], c[1], 0]))[:2] <= np.array(s[:2])/2+1e-6).all() and c[2]+s[2]/2 < most]
         return float(max(t)) if t else float(land.ground(*self.out(u, v))-self.z)
 
+    def level(self, i, role, u, v, b, size, reach=1.):
+        """A spot on the most level ground within reach of (u, v)."""
+        def rough(p):
+            h = [self.under(p[0]+x, p[1]+y) for x in (-.4, -.2, 0, .2, .4) for y in (-.4, -.2, 0, .2, .4)]
+            return max(h)-min(h)+.03*math.hypot(p[0]-u, p[1]-v)
+        u, v = min(((u+x, v+y) for x in np.arange(-reach, reach+.01, .2) for y in np.arange(-reach, reach+.01, .2)), key=rough)
+        self.spot(i, role, u, v, b, size, self.under(u, v))
+
     def spot(self, i, role, u, v, b, size, z=0., built=False):
         self.res.append(dict(role=role, id=i, position=[round(float(u), 3), round(float(v), 3), round(float(z), 3), round(float(b), 4)], extent=list(size), built=built))
 
@@ -121,8 +129,17 @@ def it(i, piece, role, why, user, **put):
     return dict(id=i, piece=piece, role=role, put=put, user=user, why=why)
 
 
-def goods(i, on, kind, why, owner, amount="few"):
-    return dict(id=i, role="goods", put={"on": on}, goods=kind, owner=owner, amount=amount, why=why)
+def goods(i, on, kind, why, owner, items, amount="few", **put):
+    """Loose things that a player can take: on a top, or (on None) along a wall: against or hung, in, along, wide. items: their names in kits/core/furnish/held.json, the game's own first."""
+    wide = {"wide": put.pop("wide")} if "wide" in put else {}
+    return dict(id=i, role="goods", put={"on": on} if on else put, **wide, goods=kind, owner=owner, amount=amount, items=[held_id(n) for n in items.split("|")], why=why)
+
+
+HELD = json.loads((HERE.parents[1]/"kits"/"core"/"furnish"/"held.json").read_text(encoding="utf-8"))["things"]
+
+
+def held_id(name):
+    return min((k for k, v in HELD.items() if v["name"] == name), key=lambda k: (not k.startswith("Skyrim.esm"), k))
 
 
 def pallet(i, who, why, spot):

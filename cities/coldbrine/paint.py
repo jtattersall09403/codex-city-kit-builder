@@ -8,6 +8,9 @@ import sheet
 from stock import HERE
 from sheets import field
 
+sys.path.append(str(HERE.parent/"marshgate"))
+import hedge_sheet  # noqa: E402
+
 OUT = HERE/"draft"/"maps"
 
 
@@ -64,7 +67,7 @@ def pans_sheet(n=1024):
     return (*field.develop(C.clip(0, 1).astype("f4"), z, z+.2, SIDE, "plaster", 0.), SIDE, None, None)
 
 
-ALL = dict(**sheet.OWN, grass=ground, mud=mud, CbPans=pans_sheet)
+ALL = dict(**sheet.OWN, **hedge_sheet.OWN, grass=ground, mud=mud, CbPans=pans_sheet)
 
 
 def one(k):
