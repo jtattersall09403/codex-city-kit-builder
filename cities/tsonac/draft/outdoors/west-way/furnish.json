@@ -1,0 +1,180 @@
+{
+ "from": "142d81736e51fcb3b55aa93898ded9bc",
+ "space": "west-way",
+ "faults": 0,
+ "in_refs": [
+  "gate-seat",
+  "climb-blocks"
+ ],
+ "things": [
+  {
+   "id": "gate-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "fills": "gate-seat-spot"
+   },
+   "must": true,
+   "serves": [
+    "west-gate"
+   ],
+   "why": "the guard sits when no one is looking",
+   "pose": [
+    -3.23,
+    4.52,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "gate-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "beside": "gate-seat",
+    "to": "left",
+    "gap": 0.15,
+    "against": "HighWatch 1"
+   },
+   "owner": "the watch",
+   "serves": [
+    "west-gate"
+   ],
+   "why": "water for people who have climbed the hill",
+   "pose": [
+    -3.27,
+    3.796,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "gate-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "beside": "gate-jar",
+    "to": "left",
+    "gap": 0.08,
+    "against": "HighWatch 1"
+   },
+   "owner": "the watch",
+   "why": "the watch's food",
+   "pose": [
+    -3.303,
+    3.201,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "climb-blocks",
+   "piece": "block pile",
+   "role": "store",
+   "put": {
+    "fills": "climb-blocks-spot"
+   },
+   "owner": "the watch",
+   "why": "stone for mending the wall",
+   "pose": [
+    2.37,
+    12.17,
+    2.743,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBlockPile"
+  },
+  {
+   "id": "gate-rack",
+   "piece": "shield stand",
+   "role": "store",
+   "put": {
+    "at": "gate-basket",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "shields the watch takes up at the gate",
+   "pose": [
+    -2.514,
+    3.201,
+    0.0,
+    1.5708
+   ],
+   "form": "Valenwood.esp:22751F"
+  },
+  {
+   "id": "gate-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "gate-basket",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the watch",
+   "why": "meal",
+   "pose": [
+    -3.303,
+    2.635,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "climb-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "climb-blocks",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "the watch",
+   "why": "to help a cart up the last of the climb",
+   "pose": [
+    2.37,
+    11.013,
+    2.743,
+    4.7124
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "gate-floor",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.08
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "few",
+   "why": "grain and a jug of ale the last cart owed the gate",
+   "wide": 1.0,
+   "pose": [
+    -1.669,
+    -0.757,
+    0.0,
+    3.1416
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "road",
+   "at": "zone:B",
+   "why": "the road to Tselan: carts climb it"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

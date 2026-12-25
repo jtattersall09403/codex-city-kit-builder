@@ -1,0 +1,330 @@
+{
+ "shell": "Tsonac outdoors, hearth-court",
+ "world": [
+  127976.7,
+  147039.7,
+  688.03
+ ],
+ "turn": 0,
+ "arrival": [
+  10.99,
+  0.69,
+  -0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "id": "from Cart Pass",
+   "position": [
+    11.79,
+    0.69,
+    -0.0,
+    1.5708
+   ],
+   "arrival": [
+    10.99,
+    0.69,
+    -0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "from Masons' Lane",
+   "position": [
+    -11.71,
+    0.19,
+    -0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -10.91,
+    0.19,
+    -0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "Tsonac/MasonEast.1",
+   "position": [
+    -7.493,
+    2.59,
+    0.02,
+    -3.1416
+   ],
+   "arrival": [
+    -7.493,
+    1.29,
+    -0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "Tsonac/GamMeeshHouse.1",
+   "position": [
+    5.49,
+    4.419,
+    0.02,
+    -3.1416
+   ],
+   "arrival": [
+    5.49,
+    3.119,
+    -0.0,
+    -3.1416
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.881,
+    -2.281,
+    -0.0
+   ],
+   "hi": [
+    11.89,
+    2.29,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -14.881,
+   -5.281,
+   -0.0
+  ],
+  "hi": [
+   14.89,
+   5.29,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "stall-blades",
+   "at": [
+    -3.47,
+    -1.434,
+    -0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "counter-blades",
+   "role": "top",
+   "position": [
+    -3.47,
+    -0.634,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "built bench 1",
+   "role": "top",
+   "position": [
+    -5.299,
+    1.741,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "hearth-cart-spot",
+   "role": "spot",
+   "position": [
+    2.69,
+    -0.91,
+    -0.0,
+    1.5708
+   ],
+   "extent": [
+    1.5,
+    2.4,
+    2.0
+   ]
+  },
+  {
+   "id": "hearth-timber-spot",
+   "role": "spot",
+   "position": [
+    6.89,
+    -1.11,
+    -0.0,
+    0.0
+   ],
+   "extent": [
+    2.95,
+    1.15,
+    2.0
+   ]
+  },
+  {
+   "id": "blade-chest-spot",
+   "role": "spot",
+   "position": [
+    -7.31,
+    -1.81,
+    -0.0,
+    0.0
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "MasonEast 1",
+   "position": [
+    -9.223,
+    2.29,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.66,
+    0.1,
+    2.6
+   ],
+   "belongs": "Mason family B"
+  },
+  {
+   "use": "MasonEast 2",
+   "position": [
+    -5.634,
+    2.29,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.92,
+    0.1,
+    2.6
+   ],
+   "belongs": "Mason family B"
+  },
+  {
+   "use": "GamMeeshHouse 1",
+   "position": [
+    7.311,
+    4.119,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.84,
+    0.1,
+    2.6
+   ],
+   "belongs": "Gam-Meesh's household"
+  }
+ ],
+ "checks": {
+  "buyer blades": [
+   -3.47,
+   0.466,
+   -0.0
+  ]
+ },
+ "lights": [
+  {
+   "kind": "forge",
+   "at": [
+    -4.567,
+    -7.269,
+    -1.433
+   ],
+   "radius": 7.3
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    2.442,
+    3.54,
+    2.327
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [
+  "forge"
+ ],
+ "views": {
+  "1": [
+   [
+    11.79,
+    0.69,
+    1.65
+   ],
+   [
+    0.004,
+    0.004,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    -11.71,
+    0.19,
+    1.65
+   ],
+   [
+    0.004,
+    0.004,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    36.49,
+    -25.31,
+    -6.579
+   ],
+   [
+    0.004,
+    0.004,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "forge work and mending",
+  "by": "Saxhleel",
+  "holder": "the smith",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "the smith's helper",
+   "at": "counter-blades",
+   "side": "back",
+   "does": "selling",
+   "when": "day"
+  }
+ ]
+}

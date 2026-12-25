@@ -1,0 +1,245 @@
+{
+ "shell": "Tsonac outdoors, bank-walk",
+ "world": [
+  129896.8,
+  143648.2,
+  367.99
+ ],
+ "turn": 0,
+ "arrival": [
+  -8.34,
+  -2.61,
+  0.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "id": "from Tsonac Market",
+   "position": [
+    -9.14,
+    -2.61,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -8.34,
+    -2.61,
+    0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "from Raft Quay",
+   "position": [
+    7.36,
+    6.64,
+    -1.828,
+    -3.1416
+   ],
+   "arrival": [
+    7.36,
+    5.84,
+    -1.828,
+    -3.1416
+   ]
+  },
+  {
+   "id": "Tsonac/ApothecaryStores.1",
+   "position": [
+    -3.837,
+    -6.246,
+    0.02,
+    -0.0
+   ],
+   "arrival": [
+    -3.837,
+    -4.946,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -9.14,
+    -4.117,
+    0.0
+   ],
+   "hi": [
+    9.146,
+    -0.46,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    5.489,
+    2.283,
+    -1.828
+   ],
+   "hi": [
+    9.146,
+    4.111,
+    1.172
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -12.14,
+   -7.117,
+   0.0
+  ],
+  "hi": [
+   12.146,
+   7.111,
+   4.0
+  ]
+ },
+ "uses": [],
+ "reserves": [
+  {
+   "id": "bank-reeds-spot",
+   "role": "spot",
+   "position": [
+    7.96,
+    -3.36,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.2,
+    1.1,
+    2.0
+   ]
+  },
+  {
+   "id": "bank-herbs-spot",
+   "role": "spot",
+   "position": [
+    -5.54,
+    -0.86,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.75,
+    0.65,
+    2.0
+   ]
+  },
+  {
+   "id": "bank-dry-spot",
+   "role": "spot",
+   "position": [
+    -0.64,
+    -0.96,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.5,
+    1.0,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "ApothecaryStores 1",
+   "position": [
+    -2.231,
+    -5.946,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    1.41,
+    0.1,
+    2.6
+   ],
+   "belongs": "The sap-seller's household"
+  }
+ ],
+ "checks": {},
+ "lights": [
+  {
+   "kind": "lantern",
+   "at": [
+    1.496,
+    -9.603,
+    2.327
+   ],
+   "radius": 7.3
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -11.353,
+    -3.704,
+    2.0
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [],
+ "views": {
+  "1": [
+   [
+    -9.14,
+    -2.61,
+    1.65
+   ],
+   [
+    7.317,
+    0.911,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    7.36,
+    6.64,
+    -1.854
+   ],
+   [
+    7.317,
+    0.911,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    9.06,
+    23.14,
+    -2.007
+   ],
+   [
+    7.317,
+    0.911,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "the way down the bank to the quay",
+  "by": "Saxhleel",
+  "holder": "the fishers",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "a fisher",
+   "at": "bank-reeds",
+   "side": "front",
+   "does": "binding reed",
+   "when": "day"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "from": "142d81736e51fcb3f6bf776a9c38ae50",
+ "space": "thorn-causeway",
+ "faults": 0,
+ "in_refs": [
+  "thorn-seat",
+  "thorn-blocks"
+ ],
+ "things": [
+  {
+   "id": "thorn-seat",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "fills": "thorn-seat-spot"
+   },
+   "must": true,
+   "serves": [
+    "thorn-gate"
+   ],
+   "why": "the guard's place through a long day",
+   "pose": [
+    2.86,
+    -0.2,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "thorn-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "beside": "thorn-seat",
+    "to": "right",
+    "gap": 0.1,
+    "against": "LowWatch 1"
+   },
+   "owner": "the watch",
+   "serves": [
+    "thorn-gate"
+   ],
+   "why": "water for people off the Thorn road",
+   "pose": [
+    2.809,
+    -0.874,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "thorn-blocks",
+   "piece": "block pile",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.95
+   },
+   "owner": "the watch",
+   "why": "stone to mend the causeway",
+   "pose": [
+    -2.623,
+    0.752,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBlockPile"
+  },
+  {
+   "id": "thorn-rack",
+   "piece": "shield stand",
+   "role": "store",
+   "put": {
+    "at": "thorn-blocks",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "shields the watch takes up at the gate",
+   "pose": [
+    -1.517,
+    0.752,
+    0.0,
+    1.5708
+   ],
+   "form": "Valenwood.esp:22751F"
+  },
+  {
+   "id": "thorn-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "thorn-jar",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "what was taken off a smuggler",
+   "pose": [
+    2.215,
+    -0.874,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "thorn-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "thorn-blocks",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the watch",
+   "why": "to haul out a cart",
+   "pose": [
+    -2.623,
+    -0.373,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "thorn-floor",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "some",
+   "why": "flour, salt and a bucket of coal, held till their owner pays",
+   "wide": 1.4,
+   "pose": [
+    2.921,
+    4.205,
+    0.0,
+    4.7124
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "road",
+   "at": "zone:A",
+   "why": "the road from Thorn, with a drain of carts all day"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

@@ -1,0 +1,75 @@
+{
+ "from": "142d81736e51fcb3947289b82f4d9b1c",
+ "space": "water-stair",
+ "faults": 0,
+ "in_refs": [],
+ "things": [
+  {
+   "id": "stair-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.93
+   },
+   "owner": "the caravan owners",
+   "why": "drinking water for people coming up from the rafts",
+   "pose": [
+    4.081,
+    1.439,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "stair-basket",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "built bench 1",
+    "side": "right",
+    "gap": 0.12
+   },
+   "owner": "a passenger",
+   "why": "a passenger's bundle, waiting",
+   "pose": [
+    1.123,
+    1.279,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "stair-floor",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "goods": "household",
+   "owner": "a passenger",
+   "amount": "few",
+   "why": "boots, a shirt and a loaf, set down on the way up",
+   "wide": 0.8,
+   "pose": [
+    -8.687,
+    1.548,
+    1.829,
+    0.0
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "passage",
+   "at": "zone:B",
+   "why": "a covered stair is kept clear from end to end"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

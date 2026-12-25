@@ -1,0 +1,382 @@
+{
+ "from": "142d81736e51fcb30f8acee389f68bfd",
+ "space": "roof-walk",
+ "faults": 0,
+ "in_refs": [
+  "cook-table",
+  "row-table",
+  "row-seat-1",
+  "row-seat-2",
+  "row-herbs",
+  "row-dry",
+  "tan-table"
+ ],
+ "things": [
+  {
+   "id": "bunk-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "QuarryBunks 1",
+    "along": "left"
+   },
+   "owner": "the quarry porters",
+   "why": "the porters' water",
+   "pose": [
+    -17.066,
+    1.093,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cook-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "CookRow 1",
+    "along": "left"
+   },
+   "owner": "the cook row",
+   "why": "three households share it",
+   "pose": [
+    -4.595,
+    1.342,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cook-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "beside": "cook-jar",
+    "to": "right",
+    "gap": 0.08,
+    "against": "CookRow 1"
+   },
+   "owner": "the cook row",
+   "why": "roots for the evening",
+   "pose": [
+    -4.0,
+    1.574,
+    0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "cook-table",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "fills": "cook-table-spot"
+   },
+   "owner": "the cook row",
+   "why": "the shared cooking spills out here",
+   "pose": [
+    7.31,
+    -4.19,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "cook-things",
+   "role": "goods",
+   "put": {
+    "on": "cook-table"
+   },
+   "goods": "kitchen",
+   "owner": "the cook row",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:005C43",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B40"
+   ],
+   "why": "flat bread, a bowl, garlic"
+  },
+  {
+   "id": "row-table",
+   "piece": "low stone table",
+   "role": "table",
+   "put": {
+    "fills": "supper"
+   },
+   "why": "the upper street's supper table",
+   "pose": [
+    14.21,
+    -3.44,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardLowStoneTable"
+  },
+  {
+   "id": "row-seat-1",
+   "piece": "stone seat, red",
+   "role": "seat",
+   "put": {
+    "at": "row-table",
+    "side": "left",
+    "gap": 0.05
+   },
+   "why": "a place at supper",
+   "pose": [
+    13.405,
+    -3.44,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatRed"
+  },
+  {
+   "id": "row-seat-2",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "at": "row-table",
+    "side": "right",
+    "gap": 0.05
+   },
+   "why": "a place at supper",
+   "pose": [
+    15.015,
+    -3.44,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "row-goods",
+   "role": "goods",
+   "put": {
+    "on": "row-table"
+   },
+   "goods": "household",
+   "owner": "free",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0B9BCC"
+   ],
+   "why": "bowls"
+  },
+  {
+   "id": "row-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "owner": "the cook row",
+   "why": "kept by the cook row",
+   "pose": [
+    17.061,
+    -4.603,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "row-dry",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.47
+   },
+   "owner": "the quarry porters",
+   "why": "the porters' washing",
+   "pose": [
+    1.323,
+    -4.041,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "tan-frame",
+   "piece": "hide frame",
+   "role": "station",
+   "put": {
+    "against": "e",
+    "in": "zone:B",
+    "along": 0.5,
+    "off": 0.2
+   },
+   "user": "the hunters",
+   "serves": [
+    "tanning"
+   ],
+   "why": "hides are scraped and stretched here",
+   "pose": [
+    21.775,
+    2.297,
+    0.0,
+    4.7124
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "tan-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "tan-barrel-spot"
+   },
+   "owner": "the hunters",
+   "contents": "stock",
+   "lock": 0,
+   "serves": [
+    "tanning"
+   ],
+   "why": "oak bark in water",
+   "pose": [
+    19.21,
+    1.26,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "tan-table",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "fills": "tan-table-spot"
+   },
+   "owner": "the hunters",
+   "must": true,
+   "serves": [
+    "tanning"
+   ],
+   "why": "skins are trimmed on it",
+   "pose": [
+    19.31,
+    3.26,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "tan-goods",
+   "role": "goods",
+   "put": {
+    "on": "tan-table"
+   },
+   "goods": "for sale",
+   "owner": "the hunters",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0DB5D2",
+    "Skyrim.esm:0800E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:44001F",
+    "King of the Murkmire.esp:000A09",
+    "King of the Murkmire.esp:000964"
+   ],
+   "why": "leather, strips, a jaguar skin"
+  },
+  {
+   "id": "tan-jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "along": 0.93,
+    "in": "zone:A"
+   },
+   "owner": "the hunters",
+   "why": "tallow",
+   "pose": [
+    18.597,
+    -0.615,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "row-loom",
+   "piece": "loom",
+   "role": "store",
+   "put": {
+    "at": "row-herbs",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.4
+   },
+   "owner": "the cook row",
+   "why": "whoever has an hour sits to it",
+   "pose": [
+    14.984,
+    -4.603,
+    0.0,
+    3.1416
+   ],
+   "form": "Valenwood.esp:03287A"
+  },
+  {
+   "id": "row-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "row-dry",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.15
+   },
+   "owner": "the cook row",
+   "why": "the dry things",
+   "pose": [
+    -0.243,
+    -4.041,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "tan-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "tan-barrel",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the hunters",
+   "why": "salt and bark",
+   "pose": [
+    19.21,
+    1.94,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:TiedSack"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "street",
+   "at": "zone:A",
+   "why": "everyone's way home"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

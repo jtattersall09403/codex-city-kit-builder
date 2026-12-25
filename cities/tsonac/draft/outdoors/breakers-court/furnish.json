@@ -1,0 +1,216 @@
+{
+ "from": "142d81736e51fcb30a7ac5d7e40e01a1",
+ "space": "breakers-court",
+ "faults": 0,
+ "in_refs": [
+  "break-offcuts",
+  "break-blocks",
+  "break-sledge"
+ ],
+ "things": [
+  {
+   "id": "labour-pallet",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bedroll"
+   },
+   "user": "the debtor",
+   "must": true,
+   "serves": [
+    "owing-work"
+   ],
+   "why": "for whoever is working a debt off",
+   "pose": [
+    5.213,
+    -1.282,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "labour-jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "along": 0.36,
+    "in": "zone:A"
+   },
+   "owner": "the debtor",
+   "serves": [
+    "owing-work"
+   ],
+   "why": "the debtor's water",
+   "pose": [
+    3.387,
+    -2.003,
+    -0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "break-offcuts",
+   "piece": "offcuts",
+   "role": "store",
+   "put": {
+    "fills": "break-offcuts-spot"
+   },
+   "owner": "the quarry crews",
+   "serves": [
+    "owing-work"
+   ],
+   "why": "what has been broken today",
+   "pose": [
+    -1.72,
+    -0.91,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOffcuts"
+  },
+  {
+   "id": "break-blocks",
+   "piece": "great block",
+   "role": "store",
+   "put": {
+    "fills": "break-blocks-spot"
+   },
+   "owner": "the quarry crews",
+   "why": "what has not been broken yet",
+   "pose": [
+    1.13,
+    -1.41,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardGreatBlock"
+  },
+  {
+   "id": "break-sledge",
+   "piece": "sledge",
+   "role": "store",
+   "put": {
+    "fills": "break-sledge-spot"
+   },
+   "owner": "the quarry crews",
+   "why": "empty, for the next load",
+   "pose": [
+    -4.77,
+    -1.11,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSledge"
+  },
+  {
+   "id": "crew-jar",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "QuarryHouse 1",
+    "along": "left"
+   },
+   "owner": "the quarry crews",
+   "why": "water for the crews",
+   "pose": [
+    0.696,
+    4.213,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "crew-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "beside": "crew-jar",
+    "to": "right",
+    "gap": 0.1,
+    "against": "QuarryHouse 1"
+   },
+   "owner": "the quarry crews",
+   "why": "their midday food",
+   "pose": [
+    1.265,
+    4.309,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "crew-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "crew-basket",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the crew",
+   "why": "sand",
+   "pose": [
+    1.816,
+    4.309,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "crew-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "break-sledge",
+    "side": "right",
+    "slide": 0.3,
+    "gap": 0.1
+   },
+   "owner": "the crew",
+   "why": "the drag rope",
+   "pose": [
+    -4.534,
+    -0.191,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "crew-floor",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "goods": "tools",
+   "owner": "the crew",
+   "amount": "few",
+   "why": "a mallet, a chisel and an empty jug, left where they were dropped",
+   "wide": 1.0,
+   "pose": [
+    -3.989,
+    1.949,
+    -0.0,
+    0.0
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stone",
+   "at": "labour-work",
+   "why": "chips fly here"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

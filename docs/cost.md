@@ -70,7 +70,7 @@ Counted on 25 December with everything in them, dressing, lamps and the world's 
 2. **Size on screen decides.** At 1080p a 1 cm detail is about 1 pixel at 10 m. If nobody can stand within 10 m of it, 1 cm of relief is wasted. Halve the detail for each doubling of the nearest distance.
 3. **A flat face is two triangles**, whatever its size. Rows of small alike things (tiles, reeds, wattle, bars) are one textured plane with real edges at the rim.
 4. **Leave out what nobody can see**: backs of boards, undersides, the frame inside a closed house.
-5. **Share sheets.** One material is one draw. Choose the city's sheets first, then nine for each building. Small materials share one sheet.
+5. **Share sheets.** One material is one draw. Choose the city's sheets first, then nine for each building. Small materials share one sheet. `kits/core/lite/strip.py` puts small tiling sheets on one at export, with no change to the models or the look (Tsonac: houses from 11 sheets to 9).
 6. **Normal maps are painted or made once for a tiling material** and used across the city. Never bake a high model onto one building: it needs a sheet of its own, and it takes hours.
 7. **Bake only shade and damp, into vertex colour**, at export. Never bake sunlight, lamplight or a cast shadow into anything.
 8. **See-through cards are tested, not blended**, and few deep. Ten layers of leaves are drawn ten times.

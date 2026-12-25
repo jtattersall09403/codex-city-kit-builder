@@ -1,0 +1,35 @@
+{"spots": [
+  {"id": "hist-offering-spot", "at": [10.9, -4.2], "looks": "w", "size": [1.1, 1.1]},
+  {"id": "evening", "at": [7.4, -14.7], "looks": "s", "size": [3.95, 3.35]}
+ ],
+ "things": [
+  {"id": "hist-offering", "piece": "offering stone", "role": "table", "put": {"fills": "hist-offering-spot"}, "must": true, "serves": ["hist-ring"], "why": "thanks are left within sight of the Hist, never against its ring"},
+  {"id": "hist-gifts", "role": "goods", "put": {"on": "hist-offering"}, "goods": "offerings", "owner": "the Hist", "amount": "some", "items": ["King of the Murkmire.esp:0B7A9B", "King of the Murkmire.esp:0A3267", "King of the Murkmire.esp:394B35", "Skyrim.esm:063B5F"], "why": "a shell, an amber doll, a cup of sap"},
+  {"id": "eve-table", "piece": "low stone table", "role": "table", "put": {"middle": "evening", "faces": "s"}, "must": true, "serves": ["evening-seats"], "why": "a board game that has been going for a month"},
+  {"id": "eve-seat-1", "piece": "stone seat", "role": "seat", "put": {"at": "eve-table", "side": "left", "gap": 0.05}, "serves": ["evening-seats"], "why": "the board players"},
+  {"id": "eve-seat-2", "piece": "stone seat, red", "role": "seat", "put": {"at": "eve-table", "side": "right", "gap": 0.05}, "serves": ["evening-seats"], "why": "the board players"},
+  {"id": "eve-seat-3", "piece": "stone seat, ochre", "role": "seat", "put": {"at": "eve-table", "side": "back", "gap": 0.05, "faces": "it"}, "why": "whoever is telling them how to play"},
+  {"id": "eve-goods", "role": "goods", "put": {"on": "eve-table"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:0B9BCC"], "why": "two cups"},
+  {"id": "hall-mat", "piece": "rush rug", "role": "dressing", "put": {"at": "hist-offering", "side": "back", "gap": 0.3}, "why": "where people kneel to speak to the Hist"},
+  {"id": "charm-table", "piece": "trade table", "role": "table", "put": {"against": "s", "in": "zone:C", "along": 0.86}, "owner": "the charm seller", "why": "charms sold to people who have come to see the Hist"},
+  {"id": "charm-goods", "role": "goods", "put": {"on": "charm-table"}, "goods": "for sale", "owner": "the charm seller", "amount": "full", "items": ["King of the Murkmire.esp:0A3267", "King of the Murkmire.esp:0A3268", "King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0F7AE7", "King of the Murkmire.esp:0F7AE8", "King of the Murkmire.esp:098ECC"], "why": "carved amulets and dolls"},
+  {"id": "charm-basket", "piece": "lidded basket", "role": "store", "put": {"at": "charm-table", "side": "left", "gap": 0.08}, "owner": "the charm seller", "why": "the rest of the stock"},
+  {"id": "smith-blocks", "piece": "firewood", "role": "store", "put": {"against": "w", "in": "zone:Forge", "along": 0.2}, "owner": "the smith", "why": "fuel for the forge"},
+  {"id": "smith-coal", "piece": "store barrel", "role": "container", "put": {"against": "w", "in": "zone:Forge", "along": 0.75}, "owner": "the smith", "contents": "stock", "lock": 0, "why": "charcoal"},
+  {"id": "smith-quench", "piece": "wide jar", "role": "store", "put": {"beside": "smith-coal", "to": "right", "against": "w", "in": "zone:Forge", "gap": 0.06}, "owner": "the smith", "why": "oil for the quench"},
+  {"id": "square-herbs-1", "piece": "herb trough", "role": "store", "put": {"against": "e", "in": "zone:G", "along": 0.5}, "owner": "the tree-minders", "why": "kept by the pupils"},
+  {"id": "square-herbs-2", "piece": "herb trough", "role": "store", "put": {"against": "n", "in": "zone:H", "along": 0.5}, "owner": "the tree-minders", "why": "kept by the pupils"},
+  {"id": "eve-shade", "piece": "canopy", "role": "dressing", "put": {"fills": "evening"}, "must": true, "why": "the only shade on the south side; the old people had it put up"},
+  {"id": "hall-jar-1", "piece": "wide jar", "role": "store", "put": {"against": "TreeMindersHall 1", "along": "middle"}, "owner": "the tree-minders", "why": "sap for the hall"},
+  {"id": "hall-jar-2", "piece": "woven urn", "role": "store", "put": {"against": "TreeMindersHall 1", "beside": "hall-jar-1", "to": "right", "gap": 0.06}, "owner": "the tree-minders", "why": "sap for the hall"},
+  {"id": "smith-stone", "piece": "chopping block", "role": "station", "put": {"at": "smith-blocks", "side": "front", "slide": 0, "gap": 0.5}, "owner": "the smith", "why": "kindling is split here"},
+  {"id": "charm-deep", "piece": "deep basket", "role": "store", "put": {"at": "charm-basket", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the charm seller", "why": "feathers and cord"}
+ ],
+ "people": [
+  {"who": "the tree-minder", "at": "hist-offering", "side": "left", "does": "watching the Hist", "when": "day"},
+  {"who": "two old masons", "at": "eve-table", "side": "left", "does": "playing a board game", "when": "evening"},
+  {"who": "the charm seller", "at": "charm-table", "side": "back", "does": "selling", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "ring", "at": "zone:A", "why": "people speak low near the Hist and nothing is ever stacked round it"}
+ ]}

@@ -1,0 +1,163 @@
+{
+ "from": "142d81736e51fcb375e99a90668f115a",
+ "space": "masons-lane",
+ "faults": 0,
+ "in_refs": [
+  "lane-slabs",
+  "lane-bench"
+ ],
+ "things": [
+  {
+   "id": "lane-slabs",
+   "piece": "slab rack",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.15
+   },
+   "owner": "mason family A",
+   "must": true,
+   "why": "finished work outside the family that made it",
+   "pose": [
+    -1.303,
+    3.942,
+    -0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardSlabRack"
+  },
+  {
+   "id": "lane-bench",
+   "piece": "banker, cap",
+   "role": "station",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.2
+   },
+   "owner": "mason family B",
+   "must": true,
+   "serves": [
+    "owing-work"
+   ],
+   "why": "the other family works where the first can see",
+   "pose": [
+    1.368,
+    3.924,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardBankerCap"
+  },
+  {
+   "id": "lane-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "lane-slabs",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.1
+   },
+   "owner": "mason family A",
+   "why": "tools, carried home each night",
+   "pose": [
+    -1.303,
+    5.437,
+    -0.0,
+    1.5708
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "lane-urn",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "at": "lane-bench",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.3
+   },
+   "owner": "mason family B",
+   "why": "water to keep the dust down",
+   "pose": [
+    1.368,
+    5.509,
+    -0.0,
+    4.7124
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "lane-stone",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "at": "lane-slabs",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "mason family A",
+   "why": "both families use it and argue over it",
+   "pose": [
+    -1.303,
+    2.632,
+    -0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "lane-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "lane-bench",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "mason family B",
+   "why": "sand for polishing",
+   "pose": [
+    1.368,
+    2.691,
+    -0.0,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "lane-floor",
+   "role": "goods",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "goods": "tools",
+   "owner": "mason family A",
+   "amount": "few",
+   "why": "mallets and points put down at noon",
+   "wide": 1.0,
+   "pose": [
+    -4.328,
+    0.95,
+    -0.0,
+    1.5708
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "free",
+   "at": "labour-free",
+   "why": "whoever has worked off a debt is let go here"
+  }
+ ],
+ "awaiting": [],
+ "table": "8464aa6e967f"
+}

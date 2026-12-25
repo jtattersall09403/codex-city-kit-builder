@@ -1,0 +1,492 @@
+[
+{
+"id": "hist-blessing",
+"serves": [
+"hist-ring"
+],
+"what": "a visitor kneels here and touches the ring",
+"who": "visitor",
+"at": [
+127559.5,
+145040.5,
+496.0
+],
+"turn": -0.9754,
+"room": 0.5
+},
+{
+"id": "hist-tree-minder",
+"serves": [
+"hist-ring"
+],
+"what": "the tree-minder stands beside the ring",
+"who": "the tree-minder",
+"at": [
+127489.5,
+144865.5,
+496.0
+],
+"turn": 0.8256,
+"room": 1.06
+},
+{
+"id": "raft-wait",
+"serves": [
+"raft-boarding"
+],
+"what": "the raft-master waits here day and night; the seat and lamp are beside them",
+"who": "the raft-master",
+"at": [
+130377.0,
+144813.0,
+112.0
+],
+"turn": -1.5493,
+"room": 3.34
+},
+{
+"id": "raft-board",
+"serves": [
+"raft-boarding"
+],
+"what": "a passenger steps down to the raft here",
+"who": "visitor",
+"at": [
+130464.5,
+144673.0,
+112.0
+],
+"turn": 1.5245,
+"room": 2.5
+},
+{
+"id": "raft-arrive",
+"serves": [
+"raft-boarding"
+],
+"what": "a passenger arrives here",
+"who": "visitor",
+"at": [
+130272.0,
+144673.0,
+112.0
+],
+"turn": -1.3405,
+"room": 2.51
+},
+{
+"id": "root-caller",
+"serves": [
+"root-landing"
+],
+"what": "whoever calls the worm waits here at every hour",
+"who": "the caller",
+"at": [
+130044.5,
+145618.0,
+112.0
+],
+"turn": 4.2314,
+"room": 1.0
+},
+{
+"id": "root-arrive",
+"serves": [
+"root-landing"
+],
+"what": "a passenger arrives here, on firm paving",
+"who": "visitor",
+"at": [
+130167.0,
+145075.5,
+112.0
+],
+"turn": 4.6516,
+"room": 1.77
+},
+{
+"id": "forge-forge",
+"serves": [
+"forge"
+],
+"what": "standing at the fire",
+"who": "smith",
+"at": [
+127647.0,
+146475.5,
+496.0
+],
+"turn": 0.0736,
+"room": 0.5
+},
+{
+"id": "forge-anvil",
+"serves": [
+"forge"
+],
+"what": "standing at the anvil",
+"who": "smith",
+"at": [
+127419.5,
+146458.0,
+496.0
+],
+"turn": 0.0695,
+"room": 2.0
+},
+{
+"id": "forge-grindstone",
+"serves": [
+"forge"
+],
+"what": "standing at the grindstone",
+"who": "smith",
+"at": [
+127944.5,
+146353.0,
+496.0
+],
+"turn": 1.5445,
+"room": 0.75
+},
+{
+"id": "forge-armour",
+"serves": [
+"forge"
+],
+"what": "standing at the armour workbench",
+"who": "smith",
+"at": [
+127279.5,
+146423.0,
+496.0
+],
+"turn": -0.7706,
+"room": 1.25
+},
+{
+"id": "forge-customer",
+"serves": [
+"forge"
+],
+"what": "a customer at the counter",
+"who": "visitor",
+"at": [
+127962.0,
+146160.5,
+496.0
+],
+"turn": 0.0106,
+"room": 1.25
+},
+{
+"id": "tanning-rack",
+"serves": [
+"tanning"
+],
+"what": "working the rack by the Hunters' House",
+"who": "the hunters",
+"at": [
+128557.0,
+148243.0,
+880.0
+],
+"turn": 1.6265,
+"room": 1.75
+},
+{
+"id": "labour-work",
+"serves": [
+"owing-work"
+],
+"what": "breaking stone to work a debt off",
+"who": "the debtor",
+"at": [
+126369.5,
+147070.5,
+688.0
+],
+"turn": 3.0567,
+"room": 0.56
+},
+{
+"id": "labour-bed",
+"serves": [
+"owing-work"
+],
+"what": "getting up from the bedroll",
+"who": "the debtor",
+"at": [
+126579.5,
+147070.5,
+688.0
+],
+"turn": 3.1276,
+"room": 1.25
+},
+{
+"id": "labour-free",
+"serves": [
+"owing-work"
+],
+"what": "let go here when the debt is paid",
+"who": "visitor",
+"at": [
+127017.0,
+147315.5,
+688.0
+],
+"turn": 3.1416,
+"room": 2.0
+},
+{
+"id": "guard-thorn",
+"serves": [
+"thorn-gate"
+],
+"what": "the guard on the Thorn gate, day and night",
+"who": "the watch",
+"at": [
+128889.5,
+142765.5,
+368.0
+],
+"turn": 3.3978,
+"room": 0.5
+},
+{
+"id": "guard-west",
+"serves": [
+"west-gate"
+],
+"what": "the guard on the Tselan gate, day and night",
+"who": "the watch",
+"at": [
+125284.5,
+148540.5,
+1072.0
+],
+"turn": 0.219,
+"room": 0.5
+},
+{
+"id": "stone-raft",
+"serves": [
+"stone-landing"
+],
+"what": "where the crane sets a block down",
+"who": "the carvers",
+"at": [
+130499.5,
+146353.0,
+112.0
+],
+"turn": 2.2771,
+"room": 1.5
+},
+{
+"id": "wash-water",
+"serves": [
+"water-wash"
+],
+"what": "drawing water at the fountain",
+"who": "anyone",
+"at": [
+124812.0,
+147175.5,
+688.0
+],
+"turn": 0.0223,
+"room": 0.5
+},
+{
+"id": "wash-cloth",
+"serves": [
+"water-wash"
+],
+"what": "cloth is washed from the water stair",
+"who": "anyone",
+"at": [
+130499.5,
+145635.5,
+112.0
+],
+"turn": 1.5627,
+"room": 1.0
+},
+{
+"id": "stall-cloth",
+"serves": [
+"market"
+],
+"what": "a stall that sells cloth",
+"who": "a stall keeper",
+"at": [
+129172.1,
+143462.4,
+368.0
+],
+"turn": 4.7124,
+"customer": [
+129039.1,
+143462.4,
+368.0
+]
+},
+{
+"id": "stall-tools",
+"serves": [
+"market"
+],
+"what": "a stall that sells tools",
+"who": "a stall keeper",
+"at": [
+129172.1,
+143756.8,
+368.0
+],
+"turn": 4.7124,
+"customer": [
+129039.1,
+143756.8,
+368.0
+]
+},
+{
+"id": "stall-cooked",
+"serves": [
+"market"
+],
+"what": "a stall that sells cooked food at midday",
+"who": "a stall keeper",
+"at": [
+129172.1,
+144051.2,
+368.0
+],
+"turn": 4.7124,
+"customer": [
+129039.1,
+144051.2,
+368.0
+]
+},
+{
+"id": "stall-fruit",
+"serves": [],
+"what": "a stall that sells fruit and roots",
+"who": "a stall keeper",
+"at": [
+128450.6,
+145073.5,
+368.0
+],
+"turn": 3.1416,
+"customer": [
+128450.6,
+144940.5,
+368.0
+]
+},
+{
+"id": "stall-fish",
+"serves": [],
+"what": "a stall that sells fish",
+"who": "a stall keeper",
+"at": [
+128847.4,
+145073.5,
+368.0
+],
+"turn": 3.1416,
+"customer": [
+128847.4,
+144940.5,
+368.0
+]
+},
+{
+"id": "stall-baskets",
+"serves": [],
+"what": "a stall that sells baskets and rope",
+"who": "a stall keeper",
+"at": [
+127989.8,
+143169.7,
+368.0
+],
+"turn": -0.0,
+"customer": [
+127989.8,
+143302.7,
+368.0
+]
+},
+{
+"id": "stall-pots",
+"serves": [],
+"what": "a stall that sells pots",
+"who": "a stall keeper",
+"at": [
+128322.6,
+143169.7,
+368.0
+],
+"turn": -0.0,
+"customer": [
+128322.6,
+143302.7,
+368.0
+]
+},
+{
+"id": "stall-blades",
+"serves": [],
+"what": "a stall that sells blades and nails",
+"who": "a stall keeper",
+"at": [
+127733.8,
+146939.3,
+688.0
+],
+"turn": -0.0,
+"customer": [
+127733.8,
+147072.3,
+688.0
+]
+},
+{
+"id": "quay-cart",
+"serves": [
+"quay-cart"
+],
+"what": "kept empty until a carter sets up here; a customer has room on the long side",
+"who": null,
+"at": [
+129794.6,
+144652.8,
+112.0
+],
+"turn": 0,
+"size": [
+4.0,
+3.0
+]
+},
+{
+"id": "root-ring",
+"serves": [
+"root-landing"
+],
+"what": "open mud where the rootworm rises; not a sap pool",
+"who": "the rootworm",
+"at": [
+129666.6,
+145420.8,
+96.6
+],
+"turn": 0,
+"radius": 4.06
+}
+]
