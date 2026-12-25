@@ -1,5 +1,5 @@
 {
- "made_at": "f972053068c70d298f646257fc8b2a1466ef78e0",
+ "made_at": "8fc62fa8ddebf2dbf5cdfa7e56c575f595604d43",
  "files": {
   "LOD/meshes/Argonia/Rocks/ARGRokClayBank8x08_lod_0.nif": {
    "bytes": 3887,
@@ -222,8 +222,8 @@
    "sha256": "c5a58f8343c277a850e9f3f09efb0975cc4ca29bd551563ea241da23ee14beef"
   },
   "LOD/meshes/Argonia/Rocks/ARGRokCoastPillars_lod_0.nif": {
-   "bytes": 12675,
-   "sha256": "90a784f3a03a461e555d62db2271ba37daaa187eddc5c882a8048fde61f9e63d"
+   "bytes": 12585,
+   "sha256": "dfd5df6c7adf6279ffd3b289c0cd8f6cd1d05fbe23aeedab3ad4a281bc025345"
   },
   "LOD/meshes/Argonia/Rocks/ARGRokCoastRun06High_lod_0.nif": {
    "bytes": 9074,
@@ -1047,271 +1047,271 @@
   },
   "meshes/Argonia/Rocks/ARGRokCoastArch.nif": {
    "bytes": 93975,
-   "sha256": "6bef92aeb284af89be28845315773ababd6c0c8a24ba17bccb64927dc8b3d16e"
+   "sha256": "f416f967683c4a5f1e3b51227af5b53315b8098dd8032f45c58008f6d189151d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank4x08.nif": {
-   "bytes": 34356,
-   "sha256": "30d14f1104861f1ea8ae13790adaf688862bf8a5889812966c895658339d64af"
+   "bytes": 34812,
+   "sha256": "c0e4c2ccf392ffd37a54c7245be1d4b6193f8e837ed6b3f4e29dbc2031f7cd51"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank4x15.nif": {
-   "bytes": 33140,
-   "sha256": "ddcf2550c00db649c24bd4ffd90bcb471f08516732a76ab12c8b6552e93426f5"
+   "bytes": 37820,
+   "sha256": "ae4b26974108e13265858cc8b6b926dbf90b307209a59eb18c593b4f14316dc8"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank4x30.nif": {
-   "bytes": 48958,
-   "sha256": "d65e80f2a3bc1f483da04b4f2597d843056cfa5a608f6463af990f4b18ad116e"
+   "bytes": 49486,
+   "sha256": "b0d599a14506ddcd0fe99234acfa31afacccd15f1a75e9d24d6c637b17b10ad0"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank8x08.nif": {
-   "bytes": 55918,
-   "sha256": "b16ea3fa8f4ca7088b837279e7818f7f2ecf807d9076728570d0e23a44770411"
+   "bytes": 59566,
+   "sha256": "871805f4859d943484bb1e90fd993e1cc2f663bbc187b345ebb8d57a36d87d8d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank8x15.nif": {
-   "bytes": 64786,
-   "sha256": "c28f0d981a4bb2832b5e44cb57819344ad4ba8fea71c617c7aa6fc405d1d8a5b"
+   "bytes": 68434,
+   "sha256": "b3339d873d756910070f5378f99c6e5fb0c523863b8c27954a8f3a3b6f989f54"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBank8x30.nif": {
-   "bytes": 103476,
-   "sha256": "7eb753b0fb89a48867a85705021612f56ac5fb10e81c24c586b9532af104d9d5"
+   "bytes": 108036,
+   "sha256": "8c12b30156edc9523dc1af4ba3266fd056213eb8df06d85a150512bf911ece2b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankIn08.nif": {
-   "bytes": 30236,
-   "sha256": "58f2e7b617f62e63856dbe1651273de3dccd3a960674e6b56140ae0dd4bde21e"
+   "bytes": 32060,
+   "sha256": "5874e9b55ddca578a5786e73db4bf3d2ac23e64d34fc9468e86616be28f67702"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankIn15.nif": {
-   "bytes": 37974,
-   "sha256": "3c44469d804be0ede74e952d893322168248a47083e39914728b77da07da4eb7"
+   "bytes": 39342,
+   "sha256": "cbc834610dda5c35d3d974bda1aa383d03948e2532ccab315815fb3e121359c0"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankIn30.nif": {
-   "bytes": 56460,
-   "sha256": "d8ac3ae4f5885bf9decd74c3c5ce61888d54e2a7b4aed16d242bc4201e7b443e"
+   "bytes": 58284,
+   "sha256": "f56babfc73e04fd37d92bbb2503d9b3392ef9b26a1494330a58e168010108959"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOn08.nif": {
-   "bytes": 57074,
-   "sha256": "b3cf652c01f6a928dd29ff2ceed4650cb16fd2bdf22797e64c3863f381d33f45"
+   "bytes": 59426,
+   "sha256": "801326735eadb0ea3db9843af624e4b122c452c022a813bb6a5b769bfb65bd6b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOn15.nif": {
-   "bytes": 68494,
-   "sha256": "2cd65713c8c4c2862ed1897b53b09b09c0c7f7b2f5a8a730c952b3acd942e0fb"
+   "bytes": 71758,
+   "sha256": "ddbca39634d0db60e6597417e591310fc8d0e593363e6814f06fa3d6769b45f5"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOn30.nif": {
-   "bytes": 101516,
-   "sha256": "95e6e169e35409052e373bc2baa75f309b8057ef4906c5e575b2fd1a20ea25e1"
+   "bytes": 106988,
+   "sha256": "d54abbebe65ce508c06cfb9cd03917ccbfacef0b7804da93d87bb9143da5d9b2"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOut08.nif": {
-   "bytes": 31695,
-   "sha256": "b6591bfc69b3d907e1d2edd22061d893d9315595d3136661c3c412388cbf5e37"
+   "bytes": 34167,
+   "sha256": "5474aa5fe54a03c45d664d7e488ac24c9336e414ee2cd63d196aa4c0eeb92d45"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOut15.nif": {
-   "bytes": 37005,
-   "sha256": "8f9f2eba872b10f69ec64d1bf9c1d3dc1ef74517ca49f3bbefe38c9592d71124"
+   "bytes": 37725,
+   "sha256": "d0e2e3e48e5db12ad2237f26759a4c03f47e0eb3cdc4d6f1a6fc6df0c50a2ac3"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBankOut30.nif": {
-   "bytes": 51831,
-   "sha256": "897b6c3f8aaec96f44ad437b0aa7dabdc89a210d1f1ac8b44c564a46eac6f1b4"
+   "bytes": 53655,
+   "sha256": "a5f1501d55ad812d97242b7b79bce5f10f8fc972818ef469d484e7497aaab9b0"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder05A.nif": {
    "bytes": 9907,
-   "sha256": "c2106e504a670efc3462dc2b3f68232959a9177066f8665cb3ac94b32a00a43a"
+   "sha256": "9dc0ac019f0c3a8b69122f847eafb72e1b0c0fc00b6ab3443dc76fd9a839e5fa"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder05B.nif": {
    "bytes": 9987,
-   "sha256": "154fc4cef25bfc8159e3593e838ddb14ac89aad40ee4381e31732d800f0e0957"
+   "sha256": "70bb1a7184a11d5880d36d96961f4d574e4dbe4ee1d63f43cb159d91318db12b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder12A.nif": {
    "bytes": 17879,
-   "sha256": "b311bee33c799b6816596ff11ccdb4430d68b63cac280a7ec85cadc71b278d12"
+   "sha256": "378023df31f8918cc168449713e00444de43d3d13c2747dce70883a6adf783c7"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder12B.nif": {
    "bytes": 24045,
-   "sha256": "dd03835adbd7a0da400447d4fc5c05f4e4cb5f944bce38cb9e34ec33f81d43b6"
+   "sha256": "96cbb9c6db060734f970fa8c68ac04370d44e9c618cbee25de1d854ad5897d6f"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder25A.nif": {
    "bytes": 34499,
-   "sha256": "e1f49d234037164c2a3c97777c7db6f0b74f460fc805eb0bef6d8ddb3fedcad4"
+   "sha256": "bfae242e4e728e59ec8cd3c9e7411079b8169f342d1110c50c733a508ff8f1f4"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder25B.nif": {
    "bytes": 39929,
-   "sha256": "25be8255a23292faabba35816df72cf621b8494353f19ea4b4ddcf383016e3c8"
+   "sha256": "0e3f029007bba30113e4021be2df73a6a27df829604040e58d02b4df60562c52"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder50A.nif": {
    "bytes": 55379,
-   "sha256": "014cba0ee4ccb340b2404cf1efccf90e690acf97a21af4af5abb34f65122fd9e"
+   "sha256": "92c4a043fac7be076dd35c728f286cf3bf344c5492abc5e8706cbf00828f80bf"
   },
   "meshes/Argonia/Rocks/ARGRokCoastBoulder50B.nif": {
    "bytes": 69897,
-   "sha256": "ee67b86b5f6f2670d2faf32b6360fb97584a8310a2662693d2f13a67d5d32053"
+   "sha256": "bbc6e6e52f2176a59222ea47dd6511daa9714e96538a6169ce93aa734519a44d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCap06.nif": {
    "bytes": 38801,
-   "sha256": "99e5093afddb9813766541a196a57d479def4895d69f30e11afd37f2cfc623ba"
+   "sha256": "db96fc0e0ad49dfd68f96b19bc5fddd8f4b562fcc86d85e43dc14ea5535bb99b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCap10.nif": {
    "bytes": 63925,
-   "sha256": "3e43be19f48931617e0e9544233138f8f9c4997340be9d4dd77c4f31a7edd61d"
+   "sha256": "91345f73aec7e5e2c50f8e46585e27a22cbd0d7300c7d5f09b0c601716c91dd8"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCapEndL.nif": {
    "bytes": 36351,
-   "sha256": "2f094821e987b8816fa0014bb4ce850f7339e6529447ee745685a3596136743a"
+   "sha256": "8ecf2e9f3436f8b3f7f32f7ea14720eb4a97a620ffe44f1239737eb91db6da60"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCapEndR.nif": {
    "bytes": 34945,
-   "sha256": "9615da25605ca4581a8dc5813669ffd102be873558b905f7df76107602e35d4c"
+   "sha256": "d2ab9b43e1185096c735aa8129bb7dbd368e4d1cb598c685dc4f2f9a0aaf6760"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCapIn.nif": {
    "bytes": 39159,
-   "sha256": "c1a703baa77c45d8af316ce33a649b97d413eca540ef6066dea13f2851e93f51"
+   "sha256": "92c82f245e7b415231dfc0f16c1e50e2cef9d6ae36e64e2a6f51ee08b38da156"
   },
   "meshes/Argonia/Rocks/ARGRokCoastCapOut.nif": {
    "bytes": 28496,
-   "sha256": "56c06d2a989886a7f07fbfb62f980f7eea883e052dce13a1bef601b378b911a7"
+   "sha256": "aa34cd022bf08d22d14ee22b71bda7e568d4d6e22ff1a89af401a1548224a965"
   },
   "meshes/Argonia/Rocks/ARGRokCoastEndL.nif": {
-   "bytes": 126638,
-   "sha256": "d37c7d44bf8a2a2c01d33edb4c1242b09337e0ef9c6e1f2d30918a4e1dea5156"
+   "bytes": 127430,
+   "sha256": "76f19e8555ad51db46852abefc02db4043fb869270ca4874c7b45fceba3a589f"
   },
   "meshes/Argonia/Rocks/ARGRokCoastEndLHigh.nif": {
-   "bytes": 239232,
-   "sha256": "b640be61e3aeb38d4b3e20fea38cdd45b20b2f46365f3598db642ef669312654"
+   "bytes": 245160,
+   "sha256": "afa4395a8babeb894b927041d73a9a786c579d61c173679b6cc1c7835d60bd8b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastEndR.nif": {
-   "bytes": 114784,
-   "sha256": "c66f3396d437c9b1cce19a2580fbbb9bc000a836e0480027ce3456ac6fc2c158"
+   "bytes": 121096,
+   "sha256": "519930efec2094c1c95cbb7eabb9497b31c3533b5f30761a0a7d57d4ac7daf04"
   },
   "meshes/Argonia/Rocks/ARGRokCoastEndRHigh.nif": {
-   "bytes": 254388,
-   "sha256": "a2d489cb0b97ba5ccd826e2d6fbf088b5fa9f9f7c958746cd4d773865e171861"
+   "bytes": 262140,
+   "sha256": "8674b9bed917d12743d1d66bda654565830cbae63cc63e2e49f321c0295bd75c"
   },
   "meshes/Argonia/Rocks/ARGRokCoastFallen.nif": {
    "bytes": 106181,
-   "sha256": "6a163eaf4ddd236c448b98f57d6f312ada7734d42cf1adeb99a3b33da57eb1d1"
+   "sha256": "84e32d34ffad1e18f1a99107d3dcec665b96ee5ecc3a949586a6237fd052c5d1"
   },
   "meshes/Argonia/Rocks/ARGRokCoastHollow.nif": {
-   "bytes": 232578,
-   "sha256": "b9b2814032696b0d78254c5411f89c2595643be9402bc3ffebd91c90ed4839ef"
+   "bytes": 239418,
+   "sha256": "dd350a06b233262fa14216577e3360c92586547ef85acb4f24ecc4dbc7c0cba7"
   },
   "meshes/Argonia/Rocks/ARGRokCoastIn.nif": {
-   "bytes": 88674,
-   "sha256": "996eec8546e3ed5c18eade35ae4ec6c4199bff72b185a2a838f18b4a82dc380b"
+   "bytes": 92322,
+   "sha256": "57acb1eeebea8a94bc5203859a8612fea9f539d55de6e831b9813a1e896016d9"
   },
   "meshes/Argonia/Rocks/ARGRokCoastInHigh.nif": {
-   "bytes": 140512,
-   "sha256": "7a4420898a7915820136e3bde73f14fb2ca46aed85ee678398477235063e62f4"
+   "bytes": 144160,
+   "sha256": "1bc3c8f13588e88e3828418bb1197004df6a613097946c0fa3ddb6fe2a3971a4"
   },
   "meshes/Argonia/Rocks/ARGRokCoastLaid15.nif": {
    "bytes": 125204,
-   "sha256": "c20f118eefe5ffd848e8a28581fd2014470a21f3ab7c0932910e5091a6ffa19a"
+   "sha256": "325927e5295a4cbe451ee2123d7b94089964c1f6e4db454d9cdc002b4a6619ab"
   },
   "meshes/Argonia/Rocks/ARGRokCoastLanding.nif": {
    "bytes": 152330,
    "sha256": "e4e5303033c7f542f2e17fb3312f9e9458360d9f958cbcb37f21a6595f02d62a"
   },
   "meshes/Argonia/Rocks/ARGRokCoastLandmark.nif": {
-   "bytes": 749688,
-   "sha256": "aece7cf90cb6f7bd25f66640d7b7de603d13cce071f41986fc08b4804aa13781"
+   "bytes": 753336,
+   "sha256": "7a727683863260cabf1bb3f08da3e47ea24ce599577fd2bf3b98b9d0a7dcb498"
   },
   "meshes/Argonia/Rocks/ARGRokCoastLedge.nif": {
    "bytes": 56010,
-   "sha256": "d0828695cd6ac56c7fa39811c68fd8d7589f42d187e1eaad0b2a9d8c700ce8cf"
+   "sha256": "c5be8bbd5c828075bd711add08248b8d4774bfe43254fe6e13a6726a4fd89ca2"
   },
   "meshes/Argonia/Rocks/ARGRokCoastLogs15.nif": {
    "bytes": 84096,
-   "sha256": "2648fc7e8d263eddef8f1e10a1dfb0637d9de308e049208ecf69446bed8c14df"
+   "sha256": "e088c492f038b85b003a45af4d524be3b3d8f8eae0efcee9effef786edf14402"
   },
   "meshes/Argonia/Rocks/ARGRokCoastOut.nif": {
-   "bytes": 95043,
-   "sha256": "fb47605ca10dd175dcf2785e6be606459492361953a111222d6f034d4e1ea99e"
+   "bytes": 97779,
+   "sha256": "6028140c703cd75dc1b53df97c589860beeb40d5eff430144b0e951cae824c1d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastOutHigh.nif": {
-   "bytes": 116799,
-   "sha256": "253471ad978f0b8d23f2743c48666cb9163cbb0f73f6d8c3b77d82ffe5c870de"
+   "bytes": 119535,
+   "sha256": "192316422b8f0345bd4eca45dd7f503397882623defb17049afeeb0f68f5fac5"
   },
   "meshes/Argonia/Rocks/ARGRokCoastOutcropLow.nif": {
-   "bytes": 99470,
-   "sha256": "2f580f7d42edc1ef9eca7c0dab28ffe87adfa942b1e0c2210fac5aa17e20369c"
+   "bytes": 103118,
+   "sha256": "975b8de5f1a5617d66ec667f3dcf8d3cd806c91c12587a41c32516dd6d2299c8"
   },
   "meshes/Argonia/Rocks/ARGRokCoastOutcropMid.nif": {
-   "bytes": 172398,
-   "sha256": "ebe311c276d441908dfd3022ebee51f461480d60eb71d9c38af8bd8fa0d40e43"
+   "bytes": 176046,
+   "sha256": "52f9701d365c702f3ad8b5600a428c0b77e7f187d4b5256ee7fd4377c0dec66f"
   },
   "meshes/Argonia/Rocks/ARGRokCoastOutcropTall.nif": {
-   "bytes": 194181,
-   "sha256": "49a4870b6f45456724435e8bad6d8b2c445d08efb9def52052c657a81daf00a9"
+   "bytes": 197829,
+   "sha256": "a2adaa8f4fb4921f21ccb2ed8178c32a6a4fb512cb44a4a751dc2aff5707d78d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastPillars.nif": {
-   "bytes": 207895,
-   "sha256": "aa650ca77f41437751876315ae80542831fd234937ad967d9186d19bdbb4325c"
+   "bytes": 217255,
+   "sha256": "74382f8d73830616a6c4b4de9c169aaa96b4757f8efa3f91e82be8c2866ba692"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun06.nif": {
-   "bytes": 104771,
-   "sha256": "a1818fd2312e3559460beadbeddaec5855988b17d3e441b51dd8d566c4536c8d"
+   "bytes": 108875,
+   "sha256": "0806aa5ae528546161de2fb218eaf6635a43bdf512768ba5f97b0ba2a78d88b1"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun06High.nif": {
-   "bytes": 159389,
-   "sha256": "1d3c4305518284e454f555a09595a36e78abe527d1e885891f2b7c9c60488e5d"
+   "bytes": 163493,
+   "sha256": "a62f30de781d77ace2e66173bf063ba46d39c1e8f370c06af4b10cd7c20df48b"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun10.nif": {
-   "bytes": 158473,
-   "sha256": "7c238487ac1ef55292f5e8582b6d3a5e11ce695295c627b4692b1f9ffadcdd5a"
+   "bytes": 165313,
+   "sha256": "1d8d4cfa7b34be14cc5586395215cd7b3c4ad0dfdaf02e61d4eb6ca1ee0393ae"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun10High.nif": {
-   "bytes": 227951,
-   "sha256": "c5491b56f2c5fb78a9a0f8fc0a3885062a224a6663fd2a38396ce8d08966f5c5"
+   "bytes": 234791,
+   "sha256": "f6084d5faecd4c92173967d18978a458e5dbd140bb8ea410e78a3bb687545692"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun16.nif": {
-   "bytes": 232533,
-   "sha256": "e33c626b5b7369114b8cc13f7a73a9bcc2afc1ad857e771bd71264881202d629"
+   "bytes": 240741,
+   "sha256": "e2670fd68445cd1bdcef3016e8f886dd24b6d5eb47b41acf1f7cfc52297bcd12"
   },
   "meshes/Argonia/Rocks/ARGRokCoastRun16High.nif": {
-   "bytes": 271795,
-   "sha256": "b61d61a7aaa612cbac1c9fb68ef509539ccfe532d292e1df0f1a5721822564ce"
+   "bytes": 280003,
+   "sha256": "14948ad9c75bf18570384d107aeaf5a102d4fe2ec80df11bc1a12693dd57a918"
   },
   "meshes/Argonia/Rocks/ARGRokCoastScree06.nif": {
    "bytes": 115911,
-   "sha256": "93e85c89d5285a43f8e0bddc3f349cf8c13e8834694b3d5e2c70192bf3cbbb31"
+   "sha256": "d344225f1fc1a1de2d8accc5e6d238ae75b68f05671a272cc693c87bd683ef03"
   },
   "meshes/Argonia/Rocks/ARGRokCoastScree10.nif": {
    "bytes": 173857,
-   "sha256": "ed8de1497b903c4ed87b279f14d47f8f6ef6e18612c500895aedba535298558d"
+   "sha256": "8c7addf56ae50b817d66ce089c109b5f97b0535990198e8565b4f83c6c6aec40"
   },
   "meshes/Argonia/Rocks/ARGRokCoastSeaLedge.nif": {
-   "bytes": 108556,
-   "sha256": "b394527840f4f995afa9b1ead583ab102736180420f4996939b7593d94ef61ca"
+   "bytes": 112204,
+   "sha256": "0e9463ee8c36e87db99ec3f7d37c99a4daf914c7208d8ffd19bceef945155bff"
   },
   "meshes/Argonia/Rocks/ARGRokCoastShelf.nif": {
    "bytes": 118588,
-   "sha256": "fe085005e58638828b2de225dc3ade55bba1d0030bc8f7cf23fcbe2e0ab102f6"
+   "sha256": "41e626806eef3001b9272cda82b53803b3d9f5370a0630475214e4bb60e403d5"
   },
   "meshes/Argonia/Rocks/ARGRokCoastShingle.nif": {
    "bytes": 144869,
-   "sha256": "a0e0b901168d3292011d0ef81ab4a1393711fc705ef61bc43d74e44a569a2e54"
+   "sha256": "c46da6ca7f011f0c1700a9da7637cc6153e8eaf7c1dd333e9c15e90c9cc57423"
   },
   "meshes/Argonia/Rocks/ARGRokCoastStairCliff.nif": {
-   "bytes": 220810,
-   "sha256": "e1b55509259ae30a94afd10f99e64e49ee02936d761b8b10354265b63e69bade"
+   "bytes": 220746,
+   "sha256": "96ee5c3f6eba86dcf0e79a94ac219acf050ffe3f121eef34faf916a29ab0a92c"
   },
   "meshes/Argonia/Rocks/ARGRokCoastStepsBank15.nif": {
-   "bytes": 117591,
-   "sha256": "4040a48e743115bfe3aab4a2b1a1ba065f1c78865ae9044b658bedfebba28a90"
+   "bytes": 121239,
+   "sha256": "553f7bd8290dd553e4a81a86747bfcf95d47452660d733f212f4a8fc93074654"
   },
   "meshes/Argonia/Rocks/ARGRokCoastStrew.nif": {
    "bytes": 112837,
-   "sha256": "60ef3e033551f24b281f7044aab91c5fb10b6b3215f0583f9955eaf36f5600b3"
+   "sha256": "e92b2d9b44b2bd9ff79d90f36e2786c18ce9281d684f900c2a2ae6f355302590"
   },
   "meshes/Argonia/Rocks/ARGRokCoastStrewWet.nif": {
    "bytes": 90600,
-   "sha256": "ea6ac411af3d718bdb31f947e8ef90a2091e82e09a1aec8f2d6bef09888845bb"
+   "sha256": "c85342f1bcae07cc2382c6c8e9a0ed8d135ac4830ba25da11dd014bb3ab0296d"
   },
   "meshes/Argonia/Rocks/ARGRokCoastTalus.nif": {
    "bytes": 177095,
-   "sha256": "1055defae02d62625d9047354537d97a6abc91193c995183d359132304f462cc"
+   "sha256": "1c4b0233b64a26c57d701f2fee8f53d02793d1f496ecdf0b8a87be5dcec89218"
   },
   "meshes/Argonia/Rocks/ARGRokCoastWattle08.nif": {
    "bytes": 114358,
-   "sha256": "b8d34de0b8359c20eb4a54ed80469d9a2dbb9b7f5a3f3ff003778998c1ef28be"
+   "sha256": "7b9ff99cd6ae7bd1fd089e28f6081af0975469e44c2f2983b3772ef44ef1ca34"
   },
   "meshes/Argonia/Rocks/ARGRokCoastWattle15.nif": {
    "bytes": 148674,
-   "sha256": "ef145625ce616063f04647469f7003ace98953a89271d7eae492dcdb4f8e9b61"
+   "sha256": "df261cd8b55828c645f84f18f4048c355444b835e226f55a39ab6929f460a475"
   },
   "meshes/Argonia/Rocks/ARGRokMesaBank4x08.nif": {
    "bytes": 41364,
@@ -2238,260 +2238,260 @@
    "sha256": "e279e9283c5a7c56742fd6f4fc492ab8c89cd5a325cfaa36c0b8075ff927df7f"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank4x08.nif": {
-   "bytes": 32228,
-   "sha256": "5cf317a73c3eec168684571e363183749f7575dd7c2ffbb3c5bc1448becbeac8"
+   "bytes": 42800,
+   "sha256": "c1da47a21726db661dc64c8ea4f36609c8b1c5c7548c5710d9309f149faf1e5b"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank4x15.nif": {
-   "bytes": 36436,
-   "sha256": "61b9816c4bbdb313e9645d40a3903de9ca8b6eb23830d9e8ddeb4db42af48ade"
+   "bytes": 60264,
+   "sha256": "ba5a6f7bf4d3fc0b42af5acb8e0e6d076a9f47c3374329e2d96dabdd0225a2d1"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank4x30.nif": {
-   "bytes": 43960,
-   "sha256": "72480276825d816b003e61932d960f0270a189a86b78553541aea598b0d05435"
+   "bytes": 69712,
+   "sha256": "80f2bae9b86dab9751d1cef69dcf2ccdcdea50c8fbc8f2920226759d89fe2c38"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank8x08.nif": {
-   "bytes": 59588,
-   "sha256": "fae097261f1d835b36e7652bcc8e305a8094419fe8f6669659576fd3a1934394"
+   "bytes": 79632,
+   "sha256": "fd46610987309ea13fdd320c1427d3145fbeec144cdb138077a8a4ea96e43390"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank8x15.nif": {
-   "bytes": 68992,
-   "sha256": "4f1694525720a598371c93e8fceb38eecd7b0523a7efd22f4d29d6d74876bc0a"
+   "bytes": 117432,
+   "sha256": "4bd4a4537ea18d2910592c189db358e6648af5ebc113dab54c9a368ddf1c247d"
   },
   "meshes/Argonia/Rocks/ARGRokRootBank8x30.nif": {
-   "bytes": 76426,
-   "sha256": "f283df3ad071ba98e1ec08a7c89ea7e31985458211a1b0f488b2bbe2cc773a4f"
+   "bytes": 118456,
+   "sha256": "46e7e057784ee8f90051ffa7d0ad2a67ecfa221163df8454dce758528448743f"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankIn08.nif": {
-   "bytes": 36616,
-   "sha256": "9876371e338258eb0b0ca718c9dbf96904f350d6f34a6165ff583ddffc7cbf0b"
+   "bytes": 62420,
+   "sha256": "d399b020a0f2d6d4648667b0c0d6cf5646439a3604b2b3637f5a0b8d6e39a115"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankIn15.nif": {
-   "bytes": 38846,
-   "sha256": "9703bde894e723d787d1b80635c3c7bfc2f6231a4b9ae6f848b64e6243baa096"
+   "bytes": 56260,
+   "sha256": "62a5ac99fbccdd2df30f687d0697027879a722b66d47b44e21c7bfe4a86f8d67"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankIn30.nif": {
-   "bytes": 49146,
-   "sha256": "ea25496ce39febffd04db09fb269b07e802063f82ae726cdbd29b9dc7e4a6bb5"
+   "bytes": 72992,
+   "sha256": "a57ab2481fa3ed195455396afcd37ecce562afd5873f4a5e518085003e3cc513"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOn08.nif": {
-   "bytes": 63982,
-   "sha256": "ee959da0ae80e47e8685ca2b1fe3caa1e6409874e5699fd13788ae573a778260"
+   "bytes": 115604,
+   "sha256": "85bd6deb7d8688f82e1f68278c6f182c7383597fd20a7845129481307a401187"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOn15.nif": {
-   "bytes": 74790,
-   "sha256": "984d61d5d0448c588c2f22ef5a9c840fdd8d4d6191d65575d8003a654c773218"
+   "bytes": 144346,
+   "sha256": "e6b80c0ca62ca579174dc8b5ef9d72a10ea2b4667820be8f727d8fbcdca2b67c"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOn30.nif": {
-   "bytes": 94988,
-   "sha256": "5fbcc30fa7c58e0192ec438c272bad7f48e8d4ca2d11e1ea183c16aae9a09bf7"
+   "bytes": 139448,
+   "sha256": "5cdd31d2252d579f5517f16929f63e46829520dcee35c25cc46310182d472572"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOut08.nif": {
-   "bytes": 31453,
-   "sha256": "851410106ba494f26c3422de22eeb396fd6c98c06da2242900a32d2e56d4a25b"
+   "bytes": 60387,
+   "sha256": "edbc46237a64e4306e5e0d6de462ef7b6ea7310d62014362087d7af8e8d012bf"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOut15.nif": {
-   "bytes": 41421,
-   "sha256": "d7efe26957658f2954b5d6124daa24b19105a40ac92ad0ec25d583c2a5c97a3c"
+   "bytes": 79877,
+   "sha256": "2d839df0fa7172d3861e2ef394e9b00ceb4b830542e46c962b26ea3c99eb7e63"
   },
   "meshes/Argonia/Rocks/ARGRokRootBankOut30.nif": {
-   "bytes": 47763,
-   "sha256": "70ec236e9e7ee499eb1858d578d6faf90f3f629d25f437c9759ccc7ef0100fa8"
+   "bytes": 62471,
+   "sha256": "a491bbc9ff757cf4b4b87d4757b3cf2b4c5107aeaadac5ce82919e2e16efcb94"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder05A.nif": {
    "bytes": 9279,
-   "sha256": "85a0dcf4ee68c5ada49da8dd1caec81367c2d01efbe6e10f6aa1294a2d7ec1a7"
+   "sha256": "9ac08ff6b9900a09565821ea67a2301fa10e8cbb420aae009dc9b1ae56904d5e"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder05B.nif": {
    "bytes": 9823,
-   "sha256": "a3bee2b857ff8bc590f73487ede7b64d037f9cd0be141d49d963191c7c27e7a7"
+   "sha256": "7455471299bb6da516ac04e50cd6da4ae7eb1e482d9bf8206617c25875568a00"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder12A.nif": {
    "bytes": 20241,
-   "sha256": "e36ab6bc070d0d7e3d94935b6aa27ba9859d8a46e6131855fd49aadba8aa9c9e"
+   "sha256": "16b147ebee6373fdc583e2c306e68b66b21c7bd49c76a17284af259ff9ee1ba4"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder12B.nif": {
    "bytes": 22041,
-   "sha256": "b818628b62f23835387c94de8c5eb9bc4ba5fee375a8f88e0208ca725597cd93"
+   "sha256": "4f11c0065fee09df50282196551e3da377f2dbe8e282bf848cebd8bb93353ef6"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder25A.nif": {
    "bytes": 36707,
-   "sha256": "9e6132171d34c5198a7eeda211844e10ba9a5793007aec3c6443a8ffc27cb537"
+   "sha256": "ecde4ed8cec892cf7b89e2988019b657d117e3a35580d50b21ce9223e8fa65b6"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder25B.nif": {
    "bytes": 41125,
-   "sha256": "562bbd965fdb0a28004aedd0059c9e54d949a7a0475a07fcaea5df4057fb2b88"
+   "sha256": "1591b7a792a338077ead823ee88bb4e72e4a5f4c0625ca106172280ed3ee110f"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder50A.nif": {
    "bytes": 55433,
-   "sha256": "45eab6bdf29914ed0341f94456808cacc87bc1ada5c68eb6d0a07e09e0d20ae7"
+   "sha256": "ffb75cd94b32edaf61e07470a01cf104f66bd5e68b2e474eacf9546cdf403188"
   },
   "meshes/Argonia/Rocks/ARGRokRootBoulder50B.nif": {
    "bytes": 57045,
-   "sha256": "0521bfc1827088c18ad1f0ff1e9f57dfa25ec449b2745dac3eef26aa364a3203"
+   "sha256": "1dfd2f17c9f0fe83e81575905fe86389158ab6e7988c41834961b8787ab52bdc"
   },
   "meshes/Argonia/Rocks/ARGRokRootCap06.nif": {
    "bytes": 34055,
-   "sha256": "94533a91ea806f657057db6b6fac84c9f57717f287e0dd2d7d2f903ff48174d9"
+   "sha256": "c17456775b523e3b9cea85d9517aa0353aabd8171a3ed006ac88dec7cee573ff"
   },
   "meshes/Argonia/Rocks/ARGRokRootCap10.nif": {
    "bytes": 53099,
-   "sha256": "85b4d6bc0b64e61c552585ba82c9fb8e113295fe84531c6806e85ca50c2e3ec6"
+   "sha256": "a072630e85a5ece4340b83c72bf25047bf14e27c37e1a9771d902daa34acd93e"
   },
   "meshes/Argonia/Rocks/ARGRokRootCapEndL.nif": {
    "bytes": 32545,
-   "sha256": "50201a785408eee36180d0b0b138f505668c8d14c98d5371b8af07fc2cc5a0ac"
+   "sha256": "4428b1d9915d2783ceae5a54602a0e209834453cec0c231763c4d47706a23235"
   },
   "meshes/Argonia/Rocks/ARGRokRootCapEndR.nif": {
    "bytes": 30783,
-   "sha256": "813e314485ec17d5a8684eaa7f878d5d1389ce8838a384205b35600910f20acc"
+   "sha256": "acb5262c422e3b76649d99ec7381429e941eae550b91025f259103bf3677f462"
   },
   "meshes/Argonia/Rocks/ARGRokRootCapIn.nif": {
    "bytes": 32079,
-   "sha256": "1931146ecfabcaaf0da4f9c5dff9210ab95a33d032fad43a357db8d4ae784a02"
+   "sha256": "b1772e1b19a4b6424fe80106313737ad4812922501987f0ba42ec0a567bb398b"
   },
   "meshes/Argonia/Rocks/ARGRokRootCapOut.nif": {
    "bytes": 34186,
-   "sha256": "269c769a85276817784a1809a109a59d5fd1b637c296c3e14befd1baa227f839"
+   "sha256": "aa1ebe5a81febed650b29a1d1467c59329cb0ee00a98c1af6ad81fbf40b1a584"
   },
   "meshes/Argonia/Rocks/ARGRokRootEndL.nif": {
-   "bytes": 117082,
-   "sha256": "6055549518a1e3f7fd7ee0b690703e1035f343417eda58fc0e5e6eda71c94474"
+   "bytes": 163186,
+   "sha256": "d82e22c717d68937f8ab76c538cef1ec5ba3181987d377acea61afbaf60cbf84"
   },
   "meshes/Argonia/Rocks/ARGRokRootEndLHigh.nif": {
-   "bytes": 206218,
-   "sha256": "0a95f1befb099944824dd21e1f53bdf4632952913cab5eac6d5d988b309b88cd"
+   "bytes": 197770,
+   "sha256": "e359eb48d3dec40726f4649ba5f263fe7fd892a02833c3d45c042769610119cd"
   },
   "meshes/Argonia/Rocks/ARGRokRootEndR.nif": {
-   "bytes": 100362,
-   "sha256": "76b83af1a33112e4acb5d2ac339e437c98e358e721fc97fcb733f35095b0e92e"
+   "bytes": 134358,
+   "sha256": "761c3dc4672545288a74ad205dc4b6da16c6929ba0335134a794fc2b7ea7e22d"
   },
   "meshes/Argonia/Rocks/ARGRokRootEndRHigh.nif": {
-   "bytes": 191572,
-   "sha256": "460b5c35506a96c9b27fe7ff614b89be4445ec158679f00569eeed25d9f2a34f"
+   "bytes": 212614,
+   "sha256": "997ab325f09dbbfc5a6e0896d544af63631d4384d7b50ce850eeaf3de246c201"
   },
   "meshes/Argonia/Rocks/ARGRokRootFallen.nif": {
    "bytes": 101873,
-   "sha256": "28f5fdc8ece5e024425c4fa351ad7b4e6040231f6714aba13ecce7ffffe88f97"
+   "sha256": "21299adcee86cf33d04e7b21b802360612fcfe704f92e31588c0517be0363fe9"
   },
   "meshes/Argonia/Rocks/ARGRokRootHollow.nif": {
-   "bytes": 215716,
-   "sha256": "bd3520a66672dcae42fc656114d37d3224c1adaa59323713092e182260557c1b"
+   "bytes": 245032,
+   "sha256": "fc78fd7cb5d8f9d752e654e79421c73dddb31aa7acf3d6d2c974d1701c8eec68"
   },
   "meshes/Argonia/Rocks/ARGRokRootIn.nif": {
-   "bytes": 84920,
-   "sha256": "2aa1570f2df6a6e9355cd46ba6cbb76ba764ffc0ab3f448108875fe27b5ff48c"
+   "bytes": 112426,
+   "sha256": "45864cbf391495308dc4c46f9fcfd5cac29b6f6f2fd84dcb7af6c56e67a2ed38"
   },
   "meshes/Argonia/Rocks/ARGRokRootInHigh.nif": {
-   "bytes": 137258,
-   "sha256": "54d0cf05ab5c6760680266a0efb2c19d417e5c3d7e73f0d2fbc893b89da7bf25"
+   "bytes": 136174,
+   "sha256": "88209360c98bb96176750ef1e8204293247eab616950c3d99dee79e4c69130ed"
   },
   "meshes/Argonia/Rocks/ARGRokRootLaid15.nif": {
    "bytes": 118124,
-   "sha256": "bc5bfae2b4f6e73b98afcedbddd0d28ed34344e821fd62bfde02faac93fb2560"
+   "sha256": "7dcbe0c73f776f517bfe6177c4f93aea8436423b637457e1212c16c13c721752"
   },
   "meshes/Argonia/Rocks/ARGRokRootLanding.nif": {
    "bytes": 155185,
    "sha256": "9367d102ea7559fcd5052fb9024d82c9a8b9dcd7d5a0382c8718d4593c337074"
   },
   "meshes/Argonia/Rocks/ARGRokRootLandmark.nif": {
-   "bytes": 596954,
-   "sha256": "c6d33ce37756dbf5c69762d2928741bae94a94c53acdb7fbed8655641edc74bd"
+   "bytes": 626106,
+   "sha256": "f04acd470119d7d0b516908442959b6462b688018ca2c42046bec2b19c25dbe0"
   },
   "meshes/Argonia/Rocks/ARGRokRootLedge.nif": {
    "bytes": 54874,
-   "sha256": "030a1c9bfd9cb112ff748525b3882498275daed22d937c8e4a9d6ea146fabc17"
+   "sha256": "16097e3d0e100f8a5c8ab4b14471be968c1c373a91de9afc67673c2e833c5edb"
   },
   "meshes/Argonia/Rocks/ARGRokRootLogs15.nif": {
    "bytes": 78638,
-   "sha256": "db604a07d4e771e0cbb3f2745e776519aac482cb544761402e990c7f29804530"
+   "sha256": "5f4193fde820ec0e457776121c6b44776d4138e59901ce6cdfdffffb6f7eff29"
   },
   "meshes/Argonia/Rocks/ARGRokRootOut.nif": {
-   "bytes": 58161,
-   "sha256": "363c717aaac31e8d77a1adab9489ab298b8621452aefa1d68af836942d7e91ad"
+   "bytes": 86551,
+   "sha256": "5d7062b3c4e1db85081230dfe3e5a42b4a5d20150e71688466cea5f7b9231eaa"
   },
   "meshes/Argonia/Rocks/ARGRokRootOutHigh.nif": {
-   "bytes": 100947,
-   "sha256": "c09f5d968d69bc7082de1fd1dc8155da1ead490b76b2e37fc10706db1a3e4d67"
+   "bytes": 129635,
+   "sha256": "13d91a2e1339780de9f7adae1849cc18f42a161a21d6b7c351f6cc5fd7f02d98"
   },
   "meshes/Argonia/Rocks/ARGRokRootOutcropLow.nif": {
-   "bytes": 82994,
-   "sha256": "82f76e039e9e15bde6345cc839540e985c03c7f3057450f70a10b1913e1513e7"
+   "bytes": 85274,
+   "sha256": "43e86dfbf8b7da1ee7753a1daacdc18bc175eaceb981e54108250ba588f860e1"
   },
   "meshes/Argonia/Rocks/ARGRokRootOutcropMid.nif": {
-   "bytes": 141354,
-   "sha256": "006a548c55714946cd0d75724fb772d5bc9f933024f35fb6707d56bb6192a7fb"
+   "bytes": 143634,
+   "sha256": "5d97516666931cece9284d196bb93752f62b0fdec2b5abd5443175b12a4c5f75"
   },
   "meshes/Argonia/Rocks/ARGRokRootOutcropTall.nif": {
-   "bytes": 164241,
-   "sha256": "6e250f5e8573f44bf0716dc7a3150586c4a7f20638b1aa261933f62c103c923a"
+   "bytes": 166521,
+   "sha256": "829da81710069c3beb05f3de1850513d2983d4fdb7da9785bfe06386fcbae0a2"
   },
   "meshes/Argonia/Rocks/ARGRokRootRootArch.nif": {
    "bytes": 56826,
-   "sha256": "224011d67ff696ff85c074ec77bec202c987a5d7d79c9c397efdcbdfb03b28c7"
+   "sha256": "61ca4cccedc1330935c955cffab01e9465daed93bd62a5fa95957b1011b45333"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun06.nif": {
-   "bytes": 89729,
-   "sha256": "492c989e3727af7b1269bff822c850e57c861304d0c21310e2d9b9caeecf5d69"
+   "bytes": 130821,
+   "sha256": "ef7bb6174abd6bcaa0d0b16e8dddeb6eef3d3e36976afa545f9a2d1d7e04d4bf"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun06High.nif": {
-   "bytes": 140895,
-   "sha256": "1bc2e45ab79d4edfcf151e45b8e67c44974965fe32ac9ce48f0a58fbc8f7fbb1"
+   "bytes": 163659,
+   "sha256": "49ac09028b5df71f0d2db5d8b8e2be226c5e6b749b7f076e966d893888f50a1c"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun10.nif": {
-   "bytes": 134755,
-   "sha256": "5af66a031a806e08d080946f23f8871db0dee141e7709928b972136e6885c65f"
+   "bytes": 198193,
+   "sha256": "9991e8e0e0538703ee63d51cde4642cfbdf97b6ede3b301bfa60ea98c81163b8"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun10High.nif": {
-   "bytes": 204837,
-   "sha256": "a037797f8b1d9ce2ee0c5b585cb556982e24f8a8b64d3eb87c8fd0db19c78176"
+   "bytes": 216751,
+   "sha256": "97c94dd9d4649d9eb061973614bd8c53b831a2c4e9f2407eb5bd761f042ef00f"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun16.nif": {
-   "bytes": 214127,
-   "sha256": "309e46287dd8efb5c7d4694fa7c21d9a3fb25564896b8cec2bb2b2977ba2d206"
+   "bytes": 261247,
+   "sha256": "6fdc0a94cff5a2c17600a36ebe5e53ee3250f2c6b43f8477a1d0d1bc7a0bfcca"
   },
   "meshes/Argonia/Rocks/ARGRokRootRun16High.nif": {
-   "bytes": 273185,
-   "sha256": "5363d9d35ee43efc4036c23208074d1ae114a40a9dae1fcc899fb6eb879086e8"
+   "bytes": 281683,
+   "sha256": "63f946deb09877fccbb43402529a91b75962a20b6ca133a736353fee97c4f6fd"
   },
   "meshes/Argonia/Rocks/ARGRokRootScree06.nif": {
    "bytes": 115753,
-   "sha256": "103f82a811e1e9422cdad6b61a5a0c37b506dcf2b63751959cdcb72db546a326"
+   "sha256": "24412a3cb3fdfb4ec11b6991977814e270a07b28ae2262b4baf18ba9c83819f2"
   },
   "meshes/Argonia/Rocks/ARGRokRootScree10.nif": {
    "bytes": 168775,
-   "sha256": "94362f605181086a432529d54873dd2f44bd57803b4e2ce049b946c641b30a6a"
+   "sha256": "b29299ba07f40e9d22f2b47aeb1a7acb21f3eddeb5e8c66c870ecd9cc1829730"
   },
   "meshes/Argonia/Rocks/ARGRokRootShelf.nif": {
    "bytes": 99640,
-   "sha256": "7ba3d4afb2e7ca352d5038e59c62bae94faaf67517928356055ba8375dea72f0"
+   "sha256": "49cb89920d024e4daedd2baa6b30f2b8491000bab5455d5d0af933dab5e5de64"
   },
   "meshes/Argonia/Rocks/ARGRokRootStairCliff.nif": {
-   "bytes": 221436,
-   "sha256": "1af4d8d78270e63d68464723b8e1442d521b375b13b9c3049940682e80306ba1"
+   "bytes": 234830,
+   "sha256": "7f2911dc5da88f63272c5cbac6db939c08fa094cb6ce099b3ffd39b476701628"
   },
   "meshes/Argonia/Rocks/ARGRokRootStepsBank15.nif": {
-   "bytes": 136961,
-   "sha256": "bcee7715df8b2f625c880f70c7e1082c4c8ae6dea16b08f4ebb2df82c7ca0be3"
+   "bytes": 180681,
+   "sha256": "62775d12da9681cd9ad68416d951a9934e24371a197c04ae13dc63f1b7a33339"
   },
   "meshes/Argonia/Rocks/ARGRokRootStrew.nif": {
    "bytes": 116825,
-   "sha256": "0474cb164d3643a3705956069aaefa0872807e8ba7c97a038c8c2b59423b11bb"
+   "sha256": "b47e24f141d066021fd445c5e640460eec97a6b08b83ce4acac24b8d722b5362"
   },
   "meshes/Argonia/Rocks/ARGRokRootStrewWet.nif": {
    "bytes": 94348,
-   "sha256": "a20f54c5330ebb682b37ef268a1ae3a53d272dd623458846ae666987574476ff"
+   "sha256": "2d1e47bd78b113e6d2270c568c89e9dff28f5e424e109aa6937ef92b310ecd34"
   },
   "meshes/Argonia/Rocks/ARGRokRootTalus.nif": {
    "bytes": 166713,
-   "sha256": "333c48206d252cd3cb858b203cea237bcb9a807103a24f98eaa1733c6a7b8829"
+   "sha256": "60e0b7c12764e01a61ff72f5fa5c889c7afc4b56f82fedde706abd37256bee22"
   },
   "meshes/Argonia/Rocks/ARGRokRootWattle08.nif": {
    "bytes": 111530,
-   "sha256": "00e5f95c93b3fdd316039008430e59a6d4a42a3f8b4b09d04ac954ce1a867b1d"
+   "sha256": "53e8e1edcb93236987a2175607a911d425cf19355a7a4cacdbdc1c89d4db1f88"
   },
   "meshes/Argonia/Rocks/ARGRokRootWattle15.nif": {
    "bytes": 146048,
-   "sha256": "c73e9044e1a65046bca0eef5524914523e1902256566989d2876d3857ab4ab30"
+   "sha256": "bcf1b3c8eb85139b817c3d91cf761b3fc9ec1f2dcfe4be0dfde29b8317f52a57"
   },
   "textures/Argonia/Rocks/clay.dds": {
    "bytes": 2796344,
