@@ -64,7 +64,8 @@ def ship():
         P = craft.sag(a, b, sag, 7) if sag else [np.asarray(a, float), np.asarray(b, float)]; [nature.tube(m, np.asarray(p, float), np.asarray(q, float), r, r, 4, 'bark', 0., .8) for p, q in zip(P, P[1:])]
     for x, top, y0, y1 in ((1.35, 12.6, (-4.6, 5.4), (5.4, 13.2)), (7.4, 9.4, (3.2, 5.2), (10.3, 9.6))):
         m.lathe('wood', (x, 0, D), [(.40, 0), (.40, .09), (.30, .16), (.22, .17)], 8, np.array([.5, .9, 1., .5])); m.lathe('metal', (x, 0, D+1.25), [(.225, 0), (.235, .02), (.235, .08), (.22, .10)], 8, .8)          # the partners' collar at the deck, and an iron hoop
-        m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.05), [(.115, 0), (.115, .07), (.16, .18), (.0, .44)], 8); m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85, ends=True)
+        m.lathe('bark', (x, 0, D-.1), [(.24, 0), (.17, (top-D)*.6), (.10, top-D)], 8, np.array([.6, .95, 1.])); m.lathe('gilt', (x, 0, top-.12), [(.095, 0), (.15, .20), (.16, .25), (.0, .51)], 8)          # no upright band: polished brass there mirrors the sky, and the knob seemed to hang above the mast
+        m.solid((x, 0, D+2), (.4, .4, 4)); A, B = np.array([y0[0], .28, y0[1]]), np.array([y1[0], .28, y1[1]]); m.beam('wood', A, B, .15, .17, .85, ends=True)
         rigging.furled(m, A, B, .23 if x < 5 else .19, 8 if x < 5 else 6, int(x))
         s_ = (x-A[0])/(B[0]-A[0]); X_ = A+(B-A)*s_          # where the yard crosses its mast it is lashed, hoisted and steadied at both ends
         for d_ in (-.16, 0, .16): m.lathe('bark', (x, .13, X_[2]+d_-.04), [(.33, 0), (.36, .04), (.33, .08)], 7, .75)

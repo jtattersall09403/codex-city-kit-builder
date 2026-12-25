@@ -129,7 +129,7 @@ def bank(m, g, cell=.5, stairs=None):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
                 w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
-                m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], np.full((len(P), 3), .92)[t])
+                m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], (np.full((len(P), 3), .92)*(shade(P) if np.hypot(*f)/(2*e) >= .6 else np.ones(len(P)))[:, None])[t])          # dark in the corner where it meets a house, or it reads as a slab leaned there
     for p in parts(g):          # the cut ends have a side: seen past a house's corner a wall with none is a loose sheet of stone. What nobody sees is taken out later
         p = sh.orient_polygons(p); zs = G(*sh.get_coordinates(sh.segmentize(p, .5)).T); foot = float(zs.min())-.3
         for ring_ in (p.exterior, *p.interiors):
@@ -293,7 +293,7 @@ def build():
         u = closed(u, unary_union([pool, *[q for k_, v_ in groups.items() if k_ != mat for q in v_]]))
         S_ = steep(u); S_ = unary_union([p for p in parts(S_.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & u; S_ = unary_union([S_, *[p for p in parts(u.difference(S_)) if p.area < 3 and p.buffer(.1).intersects(S_)]]) & u          # no sliver of sloping paving left between a stair and a wall; found for the city whole, so a stair does not break off where two squares meet
         rest = u.difference(S_); S_ = unary_union([S_, *[p for p in parts(rest.difference(rest.buffer(-.26).buffer(.30, join_style=2))) if p.area > .05 and p.buffer(.05).intersection(S_).area > .2*p.area]]) & u          # nor a gutter a foot wide beside the wall, open at its ends
-        S_ = unary_union([p for p in parts(S_) if np.ptp(G(*np.array(p.exterior.coords)[:, :2].T)) > (.36 if p.area > 6 else .55)])          # one lone step in the middle of a yard is a splinter, not a stair
+        S_ = unary_union([p for p in parts(S_) if np.ptp(G(*np.array(p.exterior.coords)[:, :2].T)) > (.36 if p.area > 6 else .55 if p.area > 1.6 else 1.)])          # one lone step in the middle of a yard is a splinter, not a stair
         u, S_ = u.difference(pads), S_.difference(pads)
         for (i, j), g in split_cells(u):
             m = Mesh(); s = S_ & g

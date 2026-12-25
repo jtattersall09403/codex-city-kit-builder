@@ -1,7 +1,7 @@
 {
  "room": "HideYard",
  "about": "tubs, salt and hanging hides",
- "table": "4458346f72b7",
+ "table": "8464aa6e967f",
  "things": [
   {
    "id": "hide-frame-1",
@@ -11,14 +11,7 @@
     "fills": "hide-frame-1-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry",
-   "pose": [
-    -2.97,
-    4.394,
-    0.0,
-    1.5708
-   ],
-   "form": "Black Marsh.esm:1DE970"
+   "why": "a hide stretched to dry"
   },
   {
    "id": "hide-frame-2",
@@ -28,14 +21,7 @@
     "fills": "hide-frame-2-spot"
    },
    "user": "the tanners",
-   "why": "a hide stretched to dry",
-   "pose": [
-    -2.97,
-    -1.04,
-    0.0,
-    1.5708
-   ],
-   "form": "Black Marsh.esm:1DE970"
+   "why": "a hide stretched to dry"
   },
   {
    "id": "tall-jar-1",
@@ -45,14 +31,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the tanners",
-   "why": "water or oil, by the wall",
-   "pose": [
-    5.778,
-    4.714,
-    0.0,
-    3.5297
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -61,6 +40,5 @@
    "at": "zone:A",
    "why": "before the working rack"
   }
- ],
- "narrow": []
+ ]
 }

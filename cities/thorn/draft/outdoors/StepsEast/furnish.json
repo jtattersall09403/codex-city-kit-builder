@@ -1,8 +1,18 @@
 {
  "room": "StepsEast",
  "about": "tea on the stair's landing",
- "table": "4458346f72b7",
+ "table": "8464aa6e967f",
  "things": [
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the tea seller",
+   "why": "a seat out of the way, its back to the wall"
+  },
   {
    "id": "rugs-1-goods",
    "role": "goods",
@@ -21,6 +31,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

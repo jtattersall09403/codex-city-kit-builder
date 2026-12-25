@@ -1,57 +1,13 @@
 {
  "room": "RecordLane",
  "about": "boxes of claims wait for the hoist",
- "table": "4458346f72b7",
+ "table": "8464aa6e967f",
  "things": [
-  {
-   "id": "stall-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "stall-1"
-   },
-   "goods": "for sale",
-   "owner": "the record keepers",
-   "amount": "full",
-   "why": "what lies ready to hand on the counter: goblets, a lute, soul gems, books, small urns"
-  },
-  {
-   "id": "stall-1-tier1-goods",
-   "role": "goods",
-   "put": {
-    "on": "stall-1-tier1"
-   },
-   "goods": "for sale",
-   "owner": "the record keepers",
-   "amount": "some",
-   "why": "the show behind the seller"
-  },
-  {
-   "id": "stall-1-tier2-goods",
-   "role": "goods",
-   "put": {
-    "on": "stall-1-tier2"
-   },
-   "goods": "for sale",
-   "owner": "the record keepers",
-   "amount": "some",
-   "why": "the show behind the seller"
-  },
   {
    "id": "crates-1-goods",
    "role": "goods",
    "put": {
     "on": "crates-1"
-   },
-   "goods": "stores",
-   "owner": "the record keepers",
-   "amount": "some",
-   "why": "left on the crate while the rest is carried"
-  },
-  {
-   "id": "crates-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "crates-2"
    },
    "goods": "stores",
    "owner": "the record keepers",
@@ -65,6 +21,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

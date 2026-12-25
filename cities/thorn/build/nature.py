@@ -36,8 +36,8 @@ def hist(R=22., H=24.):
         tips += pts[1:]
     for k in range(5): a = k*1.3; tube(m, np.array([math.cos(a)*1.2, math.sin(a)*1.2, 13.5]), np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.9]), 1.1, .4, 6, 'bark', 0, .9); tips.append(np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.88]))
     for t in tips:
-        for _ in range(7): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .8]; tube(m, t, c, .16, .05, 4, 'bark', 0, .8); card(m, c+[0, 0, -.8], 6.4, 4.6, r.uniform(0, 3.1), r.uniform(-.9, .9), 'bush', r.uniform(.72, 1.))
-        for _ in range(3): c = t+r.normal(0, 1, 3)*[1.7, 1.7, .3]; h = r.uniform(3.5, 6.5); tube(m, t, c, .16, .06, 4, 'bark', 0, .8); card(m, c+[0, 0, -h], 2., h, r.uniform(0, 3.1), 0., 'ivy', .8)
+        for _ in range(7): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .8]; tube(m, t, c, .16, .05, 3, 'bark', 0, .8); card(m, c+[0, 0, -.8], 6.4, 4.6, r.uniform(0, 3.1), r.uniform(-.9, .9), 'bush', r.uniform(.72, 1.))
+        for _ in range(3): c = t+r.normal(0, 1, 3)*[1.7, 1.7, .3]; h = r.uniform(3.5, 6.5); tube(m, t, c, .16, .06, 3, 'bark', 0, .8); card(m, c+[0, 0, -h], 2., h, r.uniform(0, 3.1), 0., 'ivy', .8)
     m.solid((0, 0, 5), (6, 6, 12)); return m
 
 

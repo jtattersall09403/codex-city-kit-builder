@@ -672,11 +672,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-2346ecbc45eaf7",
+  "id": "thorn-6e34d9459b8a09",
   "kind": "shrub",
   "at": [
-   202781.57,
-   163449.82,
+   202781.45,
+   163452.18,
    480.26
   ],
   "tall": 1.33,
@@ -684,11 +684,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-f1834a4117b201",
+  "id": "thorn-9077a7cbe4655b",
   "kind": "shrub",
   "at": [
-   202959.61,
-   163373.59,
+   202959.56,
+   163374.84,
    483.7
   ],
   "tall": 1.33,
@@ -768,38 +768,50 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-bb8cbcd3034499",
+  "id": "thorn-50fa0a0f369271",
   "kind": "palm",
   "at": [
-   202320.37,
-   164227.92,
-   721.15
+   202208.9,
+   164118.58,
+   715.24
   ],
   "tall": 1.59,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-2e837c4a729f8c",
+  "id": "thorn-52d72cba1034eb",
   "kind": "fern",
   "at": [
-   202261.07,
-   164121.81,
-   719.39
+   202662.51,
+   164141.1,
+   719.98
   ],
   "tall": 0.84,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-e4d20c68a98307",
+  "id": "thorn-a544cd5dd1b9be",
   "kind": "fern",
   "at": [
-   202767.87,
-   164076.67,
+   202265.98,
+   164228.33,
    722.4
   ],
   "tall": 0.86,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-7241a5e025b085",
+  "kind": "fern",
+  "at": [
+   202312.51,
+   164080.74,
+   720.82
+  ],
+  "tall": 0.83,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -900,122 +912,122 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-e464033cb5efca",
-  "kind": "shrub",
+  "id": "thorn-d5a4aaeae8785d",
+  "kind": "palm",
   "at": [
-   202641.19,
-   166630.84,
+   202632.12,
+   166630.66,
    786.8
   ],
-  "tall": 1.27,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-85f4d32d11c380",
-  "kind": "fern",
-  "at": [
-   202729.02,
-   166525.87,
-   788.1
-  ],
-  "tall": 0.83,
+  "tall": 1.6,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-ae03767267e162",
+  "id": "thorn-aa17cc69082847",
   "kind": "leafy",
   "at": [
-   202845.57,
-   166542.69,
-   795.2
+   202723.09,
+   166525.45,
+   788.1
   ],
   "tall": 1.2,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4900b9412f1b75",
-  "kind": "palm",
+  "id": "thorn-ae03767267e162",
+  "kind": "flowering",
   "at": [
-   202541.24,
-   166694.5,
-   786.8
+   202843.83,
+   166542.3,
+   795.2
   ],
-  "tall": 1.9,
-  "wide": 1.3,
+  "tall": 1.27,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4b1710fe435815",
-  "kind": "fern",
+  "id": "thorn-1d79c2b7bb8512",
+  "kind": "palm",
   "at": [
-   202534.55,
-   166821.54,
-   792.33
+   202528.57,
+   166694.48,
+   786.8
   ],
-  "tall": 0.8,
+  "tall": 1.56,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-92091a32e68680",
+  "id": "thorn-8c2963715fd4b0",
   "kind": "fern",
   "at": [
-   202376.17,
-   166739.43,
-   789.63
+   202521.65,
+   166821.82,
+   792.33
   ],
   "tall": 0.86,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-48cd58170cefa2",
+  "id": "thorn-467b8555a6aaf4",
   "kind": "leafy",
   "at": [
-   202782.5,
-   166627.91,
-   795.2
+   202357.58,
+   166739.51,
+   789.63
   ],
   "tall": 1.14,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-043d0841ada7a7",
+  "id": "thorn-48cd58170cefa2",
   "kind": "flowering",
   "at": [
-   203097.72,
-   166359.41,
-   581.57
+   202778.5,
+   166627.72,
+   795.2
   ],
   "tall": 1.31,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4b39e4aedbfc1e",
+  "id": "thorn-043d0841ada7a7",
   "kind": "leafy",
   "at": [
-   203220.06,
-   166280.2,
-   581.81
+   203097.72,
+   166359.41,
+   581.57
   ],
   "tall": 1.11,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-56d8c54046d5f5",
+  "id": "thorn-4b39e4aedbfc1e",
   "kind": "palm",
+  "at": [
+   203220.06,
+   166280.2,
+   581.81
+  ],
+  "tall": 1.45,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-56d8c54046d5f5",
+  "kind": "leafy",
   "at": [
    203577.11,
    166591.65,
    585.03
   ],
-  "tall": 1.45,
+  "tall": 1.03,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1099,8 +1111,8 @@
    167057.61,
    872.25
   ],
-  "tall": 1.74,
-  "wide": 1.3,
+  "tall": 1.42,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -1111,20 +1123,20 @@
    166940.37,
    876.4
   ],
-  "tall": 1.42,
+  "tall": 1.65,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-c86e3a639d9696",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    203418.41,
    166836.69,
    871.72
   ],
-  "tall": 1.65,
-  "wide": 1.2,
+  "tall": 1.18,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -1135,7 +1147,7 @@
    166952.9,
    872.83
   ],
-  "tall": 1.18,
+  "tall": 1.17,
   "wide": 1.25,
   "fixture": "built in"
  },
@@ -1147,20 +1159,20 @@
    166827.47,
    868.0
   ],
-  "tall": 1.76,
+  "tall": 1.78,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-65d5f8ed6c8969",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    203641.89,
    166851.38,
    876.26
   ],
-  "tall": 1.09,
-  "wide": 1.2,
+  "tall": 1.77,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -1237,25 +1249,25 @@
  },
  {
   "id": "thorn-18850dbc051a86",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    204696.95,
    167135.06,
    891.8
   ],
-  "tall": 1.27,
-  "wide": 1.1,
+  "tall": 1.5,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-6148623cfd5f49",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    204869.8,
    167006.09,
    896.48
   ],
-  "tall": 0.77,
+  "tall": 1.6,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1267,19 +1279,19 @@
    167151.36,
    891.8
   ],
-  "tall": 1.6,
-  "wide": 1.2,
+  "tall": 1.76,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-e28885f4793e9e",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    204310.8,
    167197.19,
    893.5
   ],
-  "tall": 1.07,
+  "tall": 1.47,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1291,20 +1303,20 @@
    167213.03,
    891.8
   ],
-  "tall": 1.47,
+  "tall": 1.65,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-054ca00e59b9dd",
-  "kind": "fern",
+  "kind": "flowering",
   "at": [
    204674.99,
    167316.62,
    900.2
   ],
-  "tall": 0.85,
-  "wide": 1.2,
+  "tall": 1.29,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -1327,32 +1339,32 @@
    167305.88,
    728.16
   ],
-  "tall": 0.77,
+  "tall": 0.86,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-d1ef16e36f9b48",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    205259.53,
    167050.22,
    728.51
   ],
-  "tall": 1.93,
-  "wide": 1.3,
+  "tall": 1.14,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-96ad8793508eec",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    205645.3,
    167184.0,
    720.96
   ],
-  "tall": 1.14,
-  "wide": 1.1,
+  "tall": 0.75,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -1363,7 +1375,7 @@
    167188.14,
    728.7
   ],
-  "tall": 1.45,
+  "tall": 1.7,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1375,32 +1387,32 @@
    167052.43,
    720.3
   ],
-  "tall": 1.7,
-  "wide": 1.2,
+  "tall": 1.93,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-910e15f850b905",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    205120.39,
    167024.16,
    722.42
   ],
-  "tall": 1.29,
-  "wide": 1.25,
+  "tall": 1.65,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-057b18ab2fad60",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    205299.69,
    167233.4,
    724.95
   ],
-  "tall": 1.65,
-  "wide": 1.2,
+  "tall": 1.28,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -1411,80 +1423,80 @@
    167292.13,
    720.3
   ],
-  "tall": 1.93,
+  "tall": 1.85,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-ba3f9bfc165202",
-  "kind": "flowering",
+  "kind": "shrub",
   "at": [
    206076.32,
    167055.67,
    803.34
-  ],
-  "tall": 1.23,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-5f64d15c5553a0",
-  "kind": "shrub",
-  "at": [
-   206133.62,
-   167278.47,
-   803.2
   ],
   "tall": 1.25,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-bcab6607a01e16",
+  "id": "thorn-5f64d15c5553a0",
   "kind": "palm",
   "at": [
-   206173.5,
-   167176.74,
-   806.06
+   206133.62,
+   167278.47,
+   803.2
   ],
   "tall": 1.66,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-8f22673d878c9d",
+  "id": "thorn-bcab6607a01e16",
   "kind": "leafy",
   "at": [
-   205912.02,
-   167019.15,
-   808.0
+   206173.5,
+   167176.74,
+   806.06
   ],
   "tall": 1.02,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-3480ad3cf15516",
+  "id": "thorn-8f22673d878c9d",
   "kind": "shrub",
   "at": [
-   206362.76,
-   167327.67,
-   1052.8
+   205912.02,
+   167019.15,
+   808.0
   ],
   "tall": 1.09,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-be060a483c713b",
+  "id": "thorn-3480ad3cf15516",
   "kind": "palm",
+  "at": [
+   206362.76,
+   167327.67,
+   1052.8
+  ],
+  "tall": 1.99,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-be060a483c713b",
+  "kind": "fern",
   "at": [
    206324.74,
    167507.38,
    1059.2
   ],
-  "tall": 1.99,
-  "wide": 1.3,
+  "tall": 0.74,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -1591,20 +1603,20 @@
    162582.03,
    473.2
   ],
-  "tall": 1.1,
+  "tall": 1.04,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-c58f5ade803ccc",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    204398.86,
    162890.86,
    468.38
   ],
-  "tall": 1.13,
-  "wide": 1.1,
+  "tall": 1.57,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -1615,7 +1627,7 @@
    162446.05,
    464.8
   ],
-  "tall": 1.57,
+  "tall": 1.43,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1627,7 +1639,7 @@
    162819.46,
    469.67
   ],
-  "tall": 0.74,
+  "tall": 0.86,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1681,14 +1693,14 @@
  },
  {
   "id": "thorn-dfb37066f1756d",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    203804.21,
    163211.93,
    704.9
   ],
-  "tall": 1.72,
-  "wide": 1.2,
+  "tall": 1.14,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -1699,43 +1711,43 @@
    163333.76,
    712.04
   ],
-  "tall": 1.47,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-9dd560c4177a08",
-  "kind": "palm",
-  "at": [
-   203486.53,
-   163136.24,
-   704.9
-  ],
   "tall": 1.63,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-f8a7ed4d3a9dc4",
+  "id": "thorn-9dd560c4177a08",
   "kind": "shrub",
   "at": [
-   204106.38,
-   163383.17,
-   480.2
+   203486.53,
+   163136.24,
+   704.9
   ],
   "tall": 1.34,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-621e39ac27bf7d",
+  "id": "thorn-f8a7ed4d3a9dc4",
   "kind": "leafy",
+  "at": [
+   204106.38,
+   163383.17,
+   480.2
+  ],
+  "tall": 1.2,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-621e39ac27bf7d",
+  "kind": "palm",
   "at": [
    204233.15,
    163088.5,
    473.39
   ],
-  "tall": 1.2,
+  "tall": 1.66,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1747,7 +1759,7 @@
    163462.89,
    471.8
   ],
-  "tall": 1.66,
+  "tall": 1.41,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -1759,20 +1771,20 @@
    163336.87,
    471.8
   ],
-  "tall": 1.41,
+  "tall": 1.69,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-723e19f452f84e",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    204348.56,
    163100.49,
    471.8
   ],
-  "tall": 1.69,
-  "wide": 1.2,
+  "tall": 1.22,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -1855,7 +1867,7 @@
    162075.03,
    681.51
   ],
-  "tall": 1.9,
+  "tall": 2.01,
   "wide": 1.3,
   "fixture": "built in"
  },
@@ -1867,32 +1879,32 @@
    162082.13,
    683.2
   ],
-  "tall": 1.73,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-80048d8c2c3148",
-  "kind": "palm",
-  "at": [
-   208534.96,
-   161894.06,
-   674.8
-  ],
   "tall": 1.68,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-61fcfb8b8e1a68",
+  "id": "thorn-80048d8c2c3148",
   "kind": "flowering",
+  "at": [
+   208534.96,
+   161894.06,
+   674.8
+  ],
+  "tall": 1.33,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-61fcfb8b8e1a68",
+  "kind": "palm",
   "at": [
    208273.88,
    162075.92,
    683.2
   ],
-  "tall": 1.33,
-  "wide": 1.25,
+  "tall": 1.91,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -1969,50 +1981,50 @@
  },
  {
   "id": "thorn-a552923bc8cdd0",
-  "kind": "palm",
+  "kind": "fern",
   "at": [
    209375.68,
    161922.65,
    682.37
   ],
-  "tall": 1.5,
+  "tall": 0.83,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-06c34eb0c5a89d",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    208801.71,
    162111.65,
    675.5
-  ],
-  "tall": 1.15,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-8a12fe47b685e2",
-  "kind": "palm",
-  "at": [
-   208791.04,
-   161857.43,
-   675.64
   ],
   "tall": 1.54,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-313cab884ce6df",
+  "id": "thorn-8a12fe47b685e2",
   "kind": "flowering",
+  "at": [
+   208791.04,
+   161857.43,
+   675.64
+  ],
+  "tall": 1.26,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-313cab884ce6df",
+  "kind": "palm",
   "at": [
    209130.87,
    161823.17,
    675.5
   ],
-  "tall": 1.26,
-  "wide": 1.25,
+  "tall": 1.68,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -2023,56 +2035,56 @@
    161848.0,
    675.5
   ],
-  "tall": 1.68,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-162e905844c425",
-  "kind": "palm",
-  "at": [
-   206741.3,
-   160842.77,
-   452.27
-  ],
   "tall": 1.67,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-e97e6b8ab30b4b",
+  "id": "thorn-162e905844c425",
   "kind": "shrub",
   "at": [
-   206748.39,
-   161054.43,
-   444.5
+   206741.3,
+   160842.77,
+   452.27
   ],
   "tall": 1.22,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-737875484e82db",
+  "id": "thorn-e97e6b8ab30b4b",
   "kind": "palm",
   "at": [
-   206735.03,
-   160947.75,
-   447.9
+   206748.39,
+   161054.43,
+   444.5
   ],
   "tall": 1.68,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-eb973352e2673f",
+  "id": "thorn-737875484e82db",
   "kind": "leafy",
+  "at": [
+   206735.03,
+   160947.75,
+   447.9
+  ],
+  "tall": 1.01,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-eb973352e2673f",
+  "kind": "palm",
   "at": [
    206725.84,
    160413.45,
    446.6
   ],
-  "tall": 1.01,
-  "wide": 1.2,
+  "tall": 1.82,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -2125,14 +2137,14 @@
  },
  {
   "id": "thorn-425df40f034378",
-  "kind": "fern",
+  "kind": "shrub",
   "at": [
    207049.01,
    160224.95,
    685.92
   ],
-  "tall": 0.74,
-  "wide": 1.2,
+  "tall": 1.32,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -2143,20 +2155,20 @@
    160449.29,
    685.6
   ],
-  "tall": 1.32,
+  "tall": 1.2,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-7e5c742be1c07f",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    207151.39,
    160559.38,
    683.77
   ],
-  "tall": 1.2,
-  "wide": 1.1,
+  "tall": 1.64,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -2167,7 +2179,7 @@
    160455.97,
    686.95
   ],
-  "tall": 1.64,
+  "tall": 1.54,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -2179,44 +2191,44 @@
    160325.29,
    680.4
   ],
-  "tall": 1.54,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-69cf7e6d2269a8",
-  "kind": "palm",
-  "at": [
-   207057.47,
-   160776.01,
-   451.03
-  ],
   "tall": 1.79,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-2a9665165155c5",
+  "id": "thorn-69cf7e6d2269a8",
   "kind": "shrub",
   "at": [
-   206981.44,
-   160921.06,
-   453.6
+   207057.47,
+   160776.01,
+   451.03
   ],
   "tall": 1.27,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-feffad3b803b43",
+  "id": "thorn-2a9665165155c5",
   "kind": "palm",
+  "at": [
+   206981.44,
+   160921.06,
+   453.6
+  ],
+  "tall": 1.6,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-feffad3b803b43",
+  "kind": "shrub",
   "at": [
    207313.16,
    162308.99,
    450.32
   ],
-  "tall": 1.6,
-  "wide": 1.2,
+  "tall": 1.33,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -2227,44 +2239,44 @@
    162154.83,
    453.17
   ],
-  "tall": 1.33,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-4c97b76ff92c90",
-  "kind": "shrub",
-  "at": [
-   207394.03,
-   162228.91,
-   445.2
-  ],
   "tall": 1.32,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-3e14055dccc633",
+  "id": "thorn-4c97b76ff92c90",
   "kind": "fern",
   "at": [
-   207616.65,
-   162569.64,
-   448.32
+   207394.03,
+   162228.91,
+   445.2
   ],
   "tall": 0.88,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-dadddff193de7b",
+  "id": "thorn-3e14055dccc633",
   "kind": "shrub",
+  "at": [
+   207616.65,
+   162569.64,
+   448.32
+  ],
+  "tall": 1.16,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-dadddff193de7b",
+  "kind": "leafy",
   "at": [
    207486.63,
    162163.65,
    449.29
   ],
-  "tall": 1.16,
-  "wide": 1.1,
+  "tall": 1.2,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -2317,26 +2329,26 @@
  },
  {
   "id": "thorn-2d464b9cc7c909",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    206827.19,
    162472.72,
    680.86
   ],
-  "tall": 1.13,
-  "wide": 1.1,
+  "tall": 0.89,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-6a5dc1afcfc235",
-  "kind": "fern",
+  "kind": "flowering",
   "at": [
    207118.03,
    166935.21,
    1174.82
   ],
-  "tall": 0.89,
-  "wide": 1.2,
+  "tall": 1.23,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -2347,44 +2359,44 @@
    167356.61,
    1169.0
   ],
-  "tall": 1.85,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a0e49380953ce5",
-  "kind": "palm",
-  "at": [
-   207092.78,
-   167156.3,
-   1169.0
-  ],
   "tall": 1.81,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
+  "id": "thorn-a0e49380953ce5",
+  "kind": "shrub",
+  "at": [
+   207092.78,
+   167156.3,
+   1169.0
+  ],
+  "tall": 1.15,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
   "id": "thorn-8484cc09c38e82",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    207183.8,
    166803.18,
    1171.3
   ],
-  "tall": 1.72,
-  "wide": 1.3,
+  "tall": 1.22,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-deb1456b62b243",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    207069.15,
    166835.14,
    1177.4
   ],
-  "tall": 2.0,
-  "wide": 1.3,
+  "tall": 1.3,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -2395,127 +2407,127 @@
    167046.4,
    1174.05
   ],
-  "tall": 1.96,
+  "tall": 1.85,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-82edca51a65fdd",
-  "kind": "shrub",
+  "id": "thorn-85f9a2f3f857fe",
+  "kind": "palm",
   "at": [
    207386.47,
    167328.33,
-   1625.51
+   1634.61
   ],
-  "tall": 1.23,
-  "wide": 1.1,
+  "tall": 2.01,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-3f0341486cb819",
-  "kind": "flowering",
+  "id": "thorn-ca4d8509b67e57",
+  "kind": "fern",
   "at": [
    207371.57,
    167189.27,
-   1629.59
-  ],
-  "tall": 1.34,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-e53d51423c5f0d",
-  "kind": "fern",
-  "at": [
-   207396.56,
-   166943.81,
-   1629.37
+   1638.69
   ],
   "tall": 0.78,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-3fcb0467a0f129",
+  "id": "thorn-083316605f9cc3",
   "kind": "shrub",
   "at": [
-   207455.64,
-   167122.55,
-   1623.3
+   207396.56,
+   166943.81,
+   1638.47
   ],
   "tall": 1.34,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-b984609b88079d",
+  "id": "thorn-b74a22654c6c0c",
   "kind": "flowering",
   "at": [
-   207419.62,
-   167716.01,
-   1623.3
+   207455.64,
+   167122.55,
+   1632.4
   ],
   "tall": 1.28,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-558bdbbb0a4599",
+  "id": "thorn-ab87cbd2bff31a",
   "kind": "fern",
   "at": [
-   207409.59,
-   166783.88,
-   1628.95
+   207419.62,
+   167716.01,
+   1632.4
   ],
   "tall": 0.83,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-fe8aab6819bd6f",
+  "id": "thorn-af2e60c51f8820",
   "kind": "leafy",
   "at": [
-   207470.0,
-   167229.25,
-   1623.3
+   207409.59,
+   166783.88,
+   1638.05
   ],
   "tall": 1.2,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-c13d0b39cbe985",
+  "id": "thorn-c11799c02cabc6",
   "kind": "flowering",
   "at": [
-   209483.81,
-   164769.77,
-   747.32
+   207470.0,
+   167229.25,
+   1632.4
   ],
   "tall": 1.18,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-7d69ef09f4c55d",
+  "id": "thorn-c13d0b39cbe985",
   "kind": "leafy",
   "at": [
-   209365.64,
-   165029.38,
-   980.0
+   209483.81,
+   164769.77,
+   747.32
   ],
   "tall": 1.16,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1aa10b4963832b",
+  "id": "thorn-7d69ef09f4c55d",
   "kind": "fern",
+  "at": [
+   209365.64,
+   165029.38,
+   980.0
+  ],
+  "tall": 0.82,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-1aa10b4963832b",
+  "kind": "palm",
   "at": [
    209508.46,
    165044.02,
    974.11
   ],
-  "tall": 0.82,
+  "tall": 1.43,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -2533,34 +2545,34 @@
  },
  {
   "id": "thorn-d3be5a25df1f01",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    209459.07,
    165286.15,
    995.4
-  ],
-  "tall": 1.65,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-0f3b7e6e7f685d",
-  "kind": "leafy",
-  "at": [
-   209588.81,
-   165609.84,
-   1324.44
   ],
   "tall": 1.17,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4c68e7a5409a88",
+  "id": "thorn-0f3b7e6e7f685d",
+  "kind": "palm",
+  "at": [
+   209588.81,
+   165609.84,
+   1324.44
+  ],
+  "tall": 1.75,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-a21ae533936a2d",
   "kind": "fern",
   "at": [
-   210461.7,
-   163979.68,
+   210465.52,
+   163978.56,
    447.44
   ],
   "tall": 0.6,
@@ -2568,51 +2580,63 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-526878d64fa6f3",
+  "id": "thorn-4fba8ba1eae687",
   "kind": "fern",
   "at": [
-   210461.7,
-   164053.63,
+   210466.27,
+   164052.36,
    447.44
   ],
   "tall": 0.6,
   "wide": 0.9,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-0c7c9b1e3c2bb1",
+  "kind": "shrub",
+  "at": [
+   210298.24,
+   163566.14,
+   680.32
+  ],
+  "tall": 1.2,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-36afe349b29586",
-  "kind": "leafy",
+  "kind": "flowering",
   "at": [
    210806.79,
    164704.64,
    454.63
   ],
-  "tall": 1.01,
-  "wide": 1.2,
+  "tall": 1.27,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-7416960ad75def",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    210303.27,
    164195.48,
    472.29
   ],
-  "tall": 1.8,
-  "wide": 1.3,
+  "tall": 1.17,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-6bc34dcf38b301",
-  "kind": "flowering",
+  "kind": "shrub",
   "at": [
    210325.58,
    164323.77,
    470.28
   ],
-  "tall": 1.27,
-  "wide": 1.25,
+  "tall": 1.3,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -2736,14 +2760,14 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-11bbe6a436842b",
+  "id": "thorn-a5d3460aa9cd55",
   "kind": "leafy",
   "at": [
-   202078.84,
-   165998.42,
+   202078.97,
+   165999.04,
    1012.58
   ],
-  "tall": 1.1,
+  "tall": 1.09,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -2751,11 +2775,11 @@
   "id": "thorn-0e5635bcd6428a",
   "kind": "leafy",
   "at": [
-   202072.92,
-   165893.35,
+   202073.06,
+   165893.66,
    1017.55
   ],
-  "tall": 1.04,
+  "tall": 1.22,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -2905,26 +2929,26 @@
  },
  {
   "id": "thorn-cdf1a57a831572",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    201878.61,
    165639.39,
    994.45
   ],
-  "tall": 1.19,
-  "wide": 1.1,
+  "tall": 1.8,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-9b0a31475c142c",
-  "kind": "leafy",
+  "kind": "flowering",
   "at": [
    201803.29,
    165428.14,
    986.48
   ],
-  "tall": 1.07,
-  "wide": 1.2,
+  "tall": 1.08,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -2935,20 +2959,20 @@
    165595.61,
    986.3
   ],
-  "tall": 1.8,
-  "wide": 1.3,
+  "tall": 1.44,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-d357fa3fd1fec6",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    202033.58,
    165668.17,
    994.7
   ],
-  "tall": 1.08,
-  "wide": 1.25,
+  "tall": 1.01,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -2977,26 +3001,26 @@
  },
  {
   "id": "thorn-21b611d603fe63",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    210421.96,
    161348.66,
    698.6
   ],
-  "tall": 1.65,
-  "wide": 1.3,
+  "tall": 1.02,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-36f8daf9d5d02a",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    210350.99,
    161257.35,
    698.6
   ],
-  "tall": 1.49,
-  "wide": 1.2,
+  "tall": 1.16,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -3055,8 +3079,8 @@
    161249.73,
    689.5
   ],
-  "tall": 1.44,
-  "wide": 1.2,
+  "tall": 1.71,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -3067,31 +3091,31 @@
    161093.67,
    697.9
   ],
-  "tall": 0.77,
+  "tall": 0.78,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-8585dd0828f1b0",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    209743.92,
    161082.14,
    689.5
   ],
-  "tall": 1.14,
-  "wide": 1.1,
+  "tall": 2.0,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-9d5b65d2e2b890",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    209909.26,
    161321.52,
    697.9
   ],
-  "tall": 0.78,
+  "tall": 1.55,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3139,44 +3163,44 @@
    161599.15,
    450.95
   ],
-  "tall": 1.2,
+  "tall": 1.27,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-355cdca01c81f5",
-  "kind": "fern",
+  "kind": "flowering",
   "at": [
    210057.19,
    161746.6,
    450.1
   ],
-  "tall": 0.89,
-  "wide": 1.2,
+  "tall": 1.08,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-bcecd3699fd7dc",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    210165.57,
    161803.62,
    456.47
   ],
-  "tall": 0.85,
-  "wide": 1.2,
+  "tall": 1.78,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-d61b5c4b8a13b6",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    210411.65,
    161936.79,
    450.1
   ],
-  "tall": 1.08,
-  "wide": 1.25,
+  "tall": 1.18,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -3187,56 +3211,56 @@
    162019.25,
    458.5
   ],
-  "tall": 1.78,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-bcc65beadc0ecb",
-  "kind": "palm",
-  "at": [
-   210529.01,
-   161633.65,
-   450.1
-  ],
-  "tall": 1.93,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-02de123022a652",
-  "kind": "palm",
-  "at": [
-   210498.61,
-   161861.26,
-   453.11
-  ],
   "tall": 1.41,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-2b974190474313",
+  "id": "thorn-bcc65beadc0ecb",
   "kind": "shrub",
   "at": [
-   210532.09,
-   161755.35,
-   453.95
+   210529.01,
+   161633.65,
+   450.1
   ],
   "tall": 1.17,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-cb4eb5a985377b",
+  "id": "thorn-02de123022a652",
   "kind": "fern",
+  "at": [
+   210498.61,
+   161861.26,
+   453.11
+  ],
+  "tall": 0.76,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-2b974190474313",
+  "kind": "fern",
+  "at": [
+   210532.09,
+   161755.35,
+   453.95
+  ],
+  "tall": 0.76,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-cb4eb5a985377b",
+  "kind": "palm",
   "at": [
    208217.59,
    166100.08,
    1353.1
   ],
-  "tall": 0.76,
-  "wide": 1.2,
+  "tall": 1.73,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -3247,20 +3271,20 @@
    166128.71,
    1347.33
   ],
-  "tall": 1.48,
+  "tall": 1.61,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-5a52258c1e8ac3",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    207822.02,
    166201.0,
    1351.84
   ],
-  "tall": 1.73,
-  "wide": 1.3,
+  "tall": 1.22,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -3271,7 +3295,7 @@
    166437.94,
    1628.2
   ],
-  "tall": 1.61,
+  "tall": 1.56,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3283,44 +3307,44 @@
    166440.95,
    1636.6
   ],
-  "tall": 1.22,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-1c92c4562b63f4",
-  "kind": "palm",
-  "at": [
-   208045.07,
-   166370.06,
-   1636.6
-  ],
-  "tall": 1.56,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-64a01e78006458",
-  "kind": "flowering",
-  "at": [
-   208424.86,
-   166244.5,
-   1633.3
-  ],
   "tall": 1.26,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-2dfa92b9b522e3",
+  "id": "thorn-1c92c4562b63f4",
   "kind": "leafy",
+  "at": [
+   208045.07,
+   166370.06,
+   1636.6
+  ],
+  "tall": 1.12,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-64a01e78006458",
+  "kind": "fern",
+  "at": [
+   208424.86,
+   166244.5,
+   1633.3
+  ],
+  "tall": 0.79,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-2dfa92b9b522e3",
+  "kind": "palm",
   "at": [
    210646.22,
    165509.25,
    742.98
   ],
-  "tall": 1.12,
-  "wide": 1.2,
+  "tall": 1.73,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -3337,13 +3361,13 @@
  },
  {
   "id": "thorn-3f361dd093f1e0",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    210541.26,
    165267.86,
    739.28
   ],
-  "tall": 0.77,
+  "tall": 1.48,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3355,56 +3379,56 @@
    165143.61,
    738.24
   ],
-  "tall": 1.06,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-d173ccea2c0379",
-  "kind": "palm",
-  "at": [
-   210687.33,
-   165660.91,
-   740.06
-  ],
-  "tall": 1.48,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-c1288e09756d50",
-  "kind": "leafy",
-  "at": [
-   210499.11,
-   165368.66,
-   742.13
-  ],
   "tall": 1.03,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-db4d4ed0792f6a",
+  "id": "thorn-d173ccea2c0379",
   "kind": "fern",
   "at": [
-   210362.38,
-   165614.01,
-   958.64
+   210687.33,
+   165660.91,
+   740.06
   ],
   "tall": 0.89,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
+  "id": "thorn-c1288e09756d50",
+  "kind": "palm",
+  "at": [
+   210499.11,
+   165368.66,
+   742.13
+  ],
+  "tall": 1.88,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-db4d4ed0792f6a",
+  "kind": "palm",
+  "at": [
+   210362.38,
+   165614.01,
+   958.64
+  ],
+  "tall": 1.43,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
   "id": "thorn-e45822909d566e",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    210292.27,
    165516.88,
    959.0
   ],
-  "tall": 1.25,
-  "wide": 1.1,
+  "tall": 1.72,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -3415,31 +3439,31 @@
    165664.83,
    951.55
   ],
-  "tall": 1.43,
+  "tall": 1.66,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-ace574fb066703",
-  "kind": "leafy",
+  "kind": "flowering",
   "at": [
    206903.44,
    161791.9,
    446.41
   ],
-  "tall": 1.05,
-  "wide": 1.2,
+  "tall": 1.22,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-e06321141e12bf",
-  "kind": "palm",
+  "kind": "fern",
   "at": [
    207031.3,
    161731.91,
    448.35
   ],
-  "tall": 1.66,
+  "tall": 0.76,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3451,32 +3475,32 @@
    164200.61,
    735.19
   ],
-  "tall": 1.22,
+  "tall": 1.3,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-7af190cde21fa4",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    209712.49,
    164087.8,
    738.79
   ],
-  "tall": 0.76,
+  "tall": 1.68,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-f30c72f1db17b6",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    209732.87,
    164289.99,
    732.2
   ],
-  "tall": 1.95,
-  "wide": 1.3,
+  "tall": 1.12,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -3487,7 +3511,7 @@
    164281.86,
    740.4
   ],
-  "tall": 1.68,
+  "tall": 1.5,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3511,7 +3535,7 @@
    162507.89,
    451.5
   ],
-  "tall": 1.14,
+  "tall": 1.34,
   "wide": 1.25,
   "fixture": "built in"
  },
@@ -3523,7 +3547,7 @@
    162460.06,
    451.5
   ],
-  "tall": 1.5,
+  "tall": 1.72,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3535,20 +3559,20 @@
    162702.44,
    443.1
   ],
-  "tall": 2.01,
-  "wide": 1.3,
+  "tall": 1.53,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-3665c2f3365752",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    209969.66,
    162347.74,
    451.5
   ],
-  "tall": 1.72,
-  "wide": 1.2,
+  "tall": 1.16,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -3679,19 +3703,19 @@
    163254.19,
    682.5
   ],
-  "tall": 1.84,
+  "tall": 1.69,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-d0551f2f593ced",
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
    211571.41,
    162741.94,
    451.5
   ],
-  "tall": 1.01,
+  "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -3805,14 +3829,14 @@
  },
  {
   "id": "thorn-a53afbeef2ee15",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    209521.06,
    166433.74,
    1621.2
   ],
-  "tall": 1.12,
-  "wide": 1.1,
+  "tall": 1.98,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -3829,14 +3853,14 @@
  },
  {
   "id": "thorn-2cafbd5c5268cc",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    209359.9,
    166441.61,
    1612.8
   ],
-  "tall": 1.26,
-  "wide": 1.25,
+  "tall": 1.54,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -3847,56 +3871,56 @@
    166182.6,
    920.5
   ],
-  "tall": 1.62,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a6a6db8badcd4f",
-  "kind": "shrub",
-  "at": [
-   210521.47,
-   166243.92,
-   912.19
-  ],
-  "tall": 1.19,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-b015483cab68d2",
-  "kind": "palm",
-  "at": [
-   210302.53,
-   166356.76,
-   916.91
-  ],
   "tall": 2.0,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-a26f3c2cbc695a",
+  "id": "thorn-a6a6db8badcd4f",
   "kind": "flowering",
   "at": [
-   210251.1,
-   166227.46,
-   912.8
+   210521.47,
+   166243.92,
+   912.19
   ],
   "tall": 1.25,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-2e6d0506138b72",
+  "id": "thorn-b015483cab68d2",
   "kind": "leafy",
+  "at": [
+   210302.53,
+   166356.76,
+   916.91
+  ],
+  "tall": 1.01,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-a26f3c2cbc695a",
+  "kind": "palm",
+  "at": [
+   210251.1,
+   166227.46,
+   912.8
+  ],
+  "tall": 1.68,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-2e6d0506138b72",
+  "kind": "shrub",
   "at": [
    210251.67,
    166462.32,
    912.8
   ],
-  "tall": 1.01,
-  "wide": 1.2,
+  "tall": 1.33,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -3925,58 +3949,34 @@
  },
  {
   "id": "thorn-541f9f52d2d6c0",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    209836.61,
    167242.53,
    1620.09
   ],
-  "tall": 1.72,
-  "wide": 1.2,
+  "tall": 1.31,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-f1513be652c56a",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    209717.6,
    167254.75,
    1627.18
-  ],
-  "tall": 1.14,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-832f033f9f46e3",
-  "kind": "shrub",
-  "at": [
-   211910.94,
-   167977.57,
-   1057.0
-  ],
-  "tall": 1.31,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-559ca56b827dbe",
-  "kind": "palm",
-  "at": [
-   211925.24,
-   167052.72,
-   1057.0
   ],
   "tall": 1.63,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-24a12db090323b",
+  "id": "thorn-832f033f9f46e3",
   "kind": "leafy",
   "at": [
-   211994.5,
-   167010.39,
+   211910.94,
+   167977.57,
    1057.0
   ],
   "tall": 1.03,
@@ -3984,11 +3984,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-bbbdb5e165d8a3",
+  "id": "thorn-559ca56b827dbe",
   "kind": "shrub",
   "at": [
-   211819.13,
-   167821.75,
+   211925.24,
+   167052.72,
    1057.0
   ],
   "tall": 1.16,
@@ -3996,15 +3996,39 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-0afcedd0fcd968",
+  "id": "thorn-24a12db090323b",
   "kind": "flowering",
+  "at": [
+   211994.5,
+   167010.39,
+   1057.0
+  ],
+  "tall": 1.26,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-bbbdb5e165d8a3",
+  "kind": "flowering",
+  "at": [
+   211819.13,
+   167821.75,
+   1057.0
+  ],
+  "tall": 1.22,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-0afcedd0fcd968",
+  "kind": "leafy",
   "at": [
    211590.14,
    168053.89,
    1057.0
   ],
-  "tall": 1.26,
-  "wide": 1.25,
+  "tall": 1.07,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4015,40 +4039,16 @@
    169063.6,
    1382.5
   ],
-  "tall": 1.22,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-2ac3df9245e1d2",
-  "kind": "leafy",
-  "at": [
-   211764.38,
-   168508.13,
-   1382.5
-  ],
-  "tall": 1.07,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-ef965d12fcc40b",
-  "kind": "flowering",
-  "at": [
-   210885.46,
-   168633.57,
-   1382.5
-  ],
   "tall": 1.14,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1da576991aca1e",
+  "id": "thorn-2ac3df9245e1d2",
   "kind": "fern",
   "at": [
-   211578.11,
-   168686.09,
+   211764.38,
+   168508.13,
    1382.5
   ],
   "tall": 0.72,
@@ -4056,11 +4056,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-dcb9b360daa68a",
+  "id": "thorn-ef965d12fcc40b",
   "kind": "palm",
   "at": [
-   211452.69,
-   168453.97,
+   210885.46,
+   168633.57,
    1382.5
   ],
   "tall": 2.01,
@@ -4068,51 +4068,75 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-5651c31d263ba0",
+  "id": "thorn-1da576991aca1e",
   "kind": "leafy",
+  "at": [
+   211578.11,
+   168686.09,
+   1382.5
+  ],
+  "tall": 1.11,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-dcb9b360daa68a",
+  "kind": "leafy",
+  "at": [
+   211452.69,
+   168453.97,
+   1382.5
+  ],
+  "tall": 1.11,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-5651c31d263ba0",
+  "kind": "shrub",
   "at": [
    208883.23,
    167333.47,
    1766.1
-  ],
-  "tall": 1.11,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-d4c23d67af9110",
-  "kind": "leafy",
-  "at": [
-   207936.23,
-   167467.4,
-   1760.9
-  ],
-  "tall": 1.11,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-65bd0f5d720b55",
-  "kind": "shrub",
-  "at": [
-   209457.92,
-   168351.82,
-   2099.66
   ],
   "tall": 1.31,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-7524e539bb83e1",
+  "id": "thorn-d4c23d67af9110",
+  "kind": "fern",
+  "at": [
+   207936.23,
+   167467.4,
+   1760.9
+  ],
+  "tall": 0.88,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-65bd0f5d720b55",
   "kind": "palm",
+  "at": [
+   209457.92,
+   168351.82,
+   2099.66
+  ],
+  "tall": 1.71,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-7524e539bb83e1",
+  "kind": "shrub",
   "at": [
    209722.2,
    168428.48,
    2100.55
   ],
-  "tall": 1.7,
-  "wide": 1.2,
+  "tall": 1.12,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -4123,40 +4147,16 @@
    167806.72,
    2349.64
   ],
-  "tall": 1.71,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-1dddb5163636c5",
-  "kind": "shrub",
-  "at": [
-   211231.37,
-   167686.28,
-   970.2
-  ],
-  "tall": 1.12,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-f275a078ffc318",
-  "kind": "palm",
-  "at": [
-   211318.49,
-   167498.63,
-   970.2
-  ],
   "tall": 1.53,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-f6afd28b61cc83",
+  "id": "thorn-1dddb5163636c5",
   "kind": "leafy",
   "at": [
-   211107.11,
-   167610.24,
+   211231.37,
+   167686.28,
    970.2
   ],
   "tall": 1.08,
@@ -4164,15 +4164,39 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-ba24fc9d7cc035",
+  "id": "thorn-f275a078ffc318",
   "kind": "fern",
+  "at": [
+   211318.49,
+   167498.63,
+   970.2
+  ],
+  "tall": 0.73,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-f6afd28b61cc83",
+  "kind": "palm",
+  "at": [
+   211107.11,
+   167610.24,
+   970.2
+  ],
+  "tall": 1.7,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-ba24fc9d7cc035",
+  "kind": "shrub",
   "at": [
    211383.93,
    167563.53,
    970.2
   ],
-  "tall": 0.73,
-  "wide": 1.2,
+  "tall": 1.23,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -4183,40 +4207,16 @@
    167487.99,
    970.2
   ],
-  "tall": 1.7,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-d206ca4494fb15",
-  "kind": "shrub",
-  "at": [
-   209973.08,
-   167806.93,
-   1725.5
-  ],
-  "tall": 1.23,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-e9c606cf3869b8",
-  "kind": "palm",
-  "at": [
-   210120.02,
-   167797.35,
-   1725.5
-  ],
   "tall": 1.72,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-7733b010a0dd52",
+  "id": "thorn-d206ca4494fb15",
   "kind": "flowering",
   "at": [
-   210469.1,
-   167675.34,
+   209973.08,
+   167806.93,
    1725.5
   ],
   "tall": 1.23,
@@ -4224,11 +4224,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-133d5dc7c857e1",
+  "id": "thorn-e9c606cf3869b8",
   "kind": "leafy",
   "at": [
-   210153.89,
-   167758.29,
+   210120.02,
+   167797.35,
    1725.5
   ],
   "tall": 1.13,
@@ -4236,14 +4236,38 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-eb007a42eca611",
+  "id": "thorn-7733b010a0dd52",
   "kind": "fern",
+  "at": [
+   210469.1,
+   167675.34,
+   1725.5
+  ],
+  "tall": 0.86,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-133d5dc7c857e1",
+  "kind": "fern",
+  "at": [
+   210153.89,
+   167758.29,
+   1725.5
+  ],
+  "tall": 0.83,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-eb007a42eca611",
+  "kind": "leafy",
   "at": [
    210367.44,
    167702.67,
    1725.5
   ],
-  "tall": 0.86,
+  "tall": 1.05,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4339,20 +4363,20 @@
    167278.16,
    667.8
   ],
-  "tall": 1.48,
+  "tall": 1.46,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-6b0e08c867ddb0",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    210806.82,
    167450.54,
    667.8
   ],
-  "tall": 1.29,
-  "wide": 1.25,
+  "tall": 1.17,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4367,13 +4391,13 @@
  },
  {
   "id": "thorn-f9974066f79136",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    211105.39,
    166630.24,
    667.8
   ],
-  "tall": 1.46,
+  "tall": 1.13,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4385,80 +4409,80 @@
    165640.26,
    304.63
   ],
-  "tall": 1.17,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-3796a9d88c7b59",
-  "kind": "leafy",
-  "at": [
-   203772.31,
-   165739.63,
-   309.27
-  ],
-  "tall": 1.13,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-07c66668663dfd",
-  "kind": "leafy",
-  "at": [
-   204061.67,
-   166465.81,
-   379.77
-  ],
   "tall": 1.19,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-429939247ae845",
+  "id": "thorn-3796a9d88c7b59",
   "kind": "palm",
   "at": [
-   203798.26,
-   166295.92,
-   352.15
+   203772.31,
+   165739.63,
+   309.27
   ],
   "tall": 1.91,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-440bdde9f75b9f",
+  "id": "thorn-07c66668663dfd",
   "kind": "palm",
   "at": [
-   203699.58,
-   165782.6,
-   310.77
+   204061.67,
+   166465.81,
+   379.77
   ],
   "tall": 1.73,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4d4b9834256ad8",
+  "id": "thorn-429939247ae845",
   "kind": "fern",
   "at": [
-   205306.33,
-   166171.81,
-   426.56
+   203798.26,
+   166295.92,
+   352.15
   ],
   "tall": 0.87,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4492ed04f8eecb",
+  "id": "thorn-440bdde9f75b9f",
   "kind": "flowering",
+  "at": [
+   203699.58,
+   165782.6,
+   310.77
+  ],
+  "tall": 1.11,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-4d4b9834256ad8",
+  "kind": "palm",
+  "at": [
+   205306.33,
+   166171.81,
+   426.56
+  ],
+  "tall": 1.42,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-4492ed04f8eecb",
+  "kind": "leafy",
   "at": [
    204872.01,
    166601.46,
    439.33
   ],
-  "tall": 1.11,
-  "wide": 1.25,
+  "tall": 1.1,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4469,7 +4493,7 @@
    166569.27,
    426.55
   ],
-  "tall": 1.42,
+  "tall": 1.46,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4481,7 +4505,7 @@
    166641.19,
    457.34
   ],
-  "tall": 1.1,
+  "tall": 1.23,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4505,7 +4529,7 @@
    165993.21,
    416.96
   ],
-  "tall": 1.04,
+  "tall": 1.14,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4517,20 +4541,20 @@
    165684.11,
    400.47
   ],
-  "tall": 1.81,
-  "wide": 1.3,
+  "tall": 1.65,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-5160cfb0d4187e",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    205051.87,
    165111.79,
    312.51
   ],
-  "tall": 1.25,
-  "wide": 1.1,
+  "tall": 0.79,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4541,68 +4565,68 @@
    165111.79,
    299.52
   ],
-  "tall": 1.65,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-704e2871ea4bec",
-  "kind": "fern",
-  "at": [
-   205417.06,
-   165601.68,
-   395.43
-  ],
-  "tall": 0.79,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a6556882e2a198",
-  "kind": "palm",
-  "at": [
-   204797.99,
-   165138.18,
-   292.08
-  ],
   "tall": 1.57,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-39aa02a84814f5",
+  "id": "thorn-704e2871ea4bec",
   "kind": "leafy",
   "at": [
-   216936.7,
-   167164.2,
-   202.3
+   205417.06,
+   165601.68,
+   395.43
   ],
   "tall": 1.19,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-d3db6d1741c570",
+  "id": "thorn-a6556882e2a198",
   "kind": "fern",
   "at": [
-   215808.3,
-   167998.6,
-   202.3
+   204797.99,
+   165138.18,
+   292.08
   ],
   "tall": 0.89,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1b96ad457960c7",
+  "id": "thorn-39aa02a84814f5",
   "kind": "shrub",
+  "at": [
+   216936.7,
+   167164.2,
+   202.3
+  ],
+  "tall": 1.32,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-d3db6d1741c570",
+  "kind": "palm",
+  "at": [
+   215808.3,
+   167998.6,
+   202.3
+  ],
+  "tall": 1.47,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-1b96ad457960c7",
+  "kind": "leafy",
   "at": [
    216292.7,
    168004.2,
    202.3
   ],
-  "tall": 1.32,
-  "wide": 1.1,
+  "tall": 1.14,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4613,7 +4637,7 @@
    168410.2,
    202.3
   ],
-  "tall": 1.47,
+  "tall": 1.67,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4631,26 +4655,26 @@
  },
  {
   "id": "thorn-67c49148ac740b",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    216843.49,
    168388.73,
    202.3
   ],
-  "tall": 1.1,
-  "wide": 1.1,
+  "tall": 0.79,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-5d2ca71d10ba63",
-  "kind": "flowering",
+  "kind": "shrub",
   "at": [
    206522.49,
    163027.0,
    202.33
   ],
-  "tall": 1.29,
-  "wide": 1.25,
+  "tall": 1.25,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -4661,56 +4685,56 @@
    163627.73,
    202.3
   ],
-  "tall": 0.79,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-561e954946b272",
-  "kind": "shrub",
-  "at": [
-   204862.37,
-   161677.56,
-   212.54
-  ],
-  "tall": 1.25,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-ee3da5c6886c29",
-  "kind": "fern",
-  "at": [
-   204862.39,
-   162376.52,
-   217.15
-  ],
   "tall": 0.75,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-354901587d3aab",
+  "id": "thorn-561e954946b272",
   "kind": "flowering",
   "at": [
-   204862.39,
-   162597.1,
-   218.39
+   204862.37,
+   161677.56,
+   212.54
   ],
   "tall": 1.09,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1416dc6055aa70",
+  "id": "thorn-ee3da5c6886c29",
   "kind": "leafy",
+  "at": [
+   204862.39,
+   162376.52,
+   217.15
+  ],
+  "tall": 1.14,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-354901587d3aab",
+  "kind": "palm",
+  "at": [
+   204862.39,
+   162597.1,
+   218.39
+  ],
+  "tall": 1.81,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-1416dc6055aa70",
+  "kind": "shrub",
   "at": [
    205323.86,
    162457.11,
    206.53
   ],
-  "tall": 1.14,
-  "wide": 1.2,
+  "tall": 1.09,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -4721,20 +4745,20 @@
    160811.43,
    203.61
   ],
-  "tall": 1.81,
-  "wide": 1.3,
+  "tall": 1.51,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-e46257d7836174",
-  "kind": "shrub",
+  "kind": "leafy",
   "at": [
    206427.69,
    161250.64,
    203.26
   ],
-  "tall": 1.09,
-  "wide": 1.1,
+  "tall": 1.08,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4745,19 +4769,19 @@
    161559.66,
    203.15
   ],
-  "tall": 1.51,
+  "tall": 1.57,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-b1105ce7d63cf1",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    206179.19,
    162228.77,
    202.48
   ],
-  "tall": 1.08,
+  "tall": 1.47,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4769,19 +4793,19 @@
    162359.63,
    202.49
   ],
-  "tall": 1.57,
+  "tall": 1.66,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-a1ebc81d6387c3",
-  "kind": "palm",
+  "kind": "fern",
   "at": [
    204834.93,
    164729.6,
    257.04
   ],
-  "tall": 1.47,
+  "tall": 0.81,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -4799,74 +4823,74 @@
  },
  {
   "id": "thorn-92ff16c9420f2b",
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
    204540.21,
    163887.17,
    232.28
-  ],
-  "tall": 1.11,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-6bd5f1fcc125e9",
-  "kind": "palm",
-  "at": [
-   204102.9,
-   164540.96,
-   239.75
-  ],
-  "tall": 1.83,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-7d63bf90675876",
-  "kind": "fern",
-  "at": [
-   204011.96,
-   164343.95,
-   230.53
   ],
   "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-6e396b7047b4f2",
+  "id": "thorn-6bd5f1fcc125e9",
   "kind": "fern",
   "at": [
-   205411.39,
-   163481.53,
-   220.15
+   204102.9,
+   164540.96,
+   239.75
   ],
   "tall": 0.79,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-8cc55de9f8a919",
+  "id": "thorn-7d63bf90675876",
   "kind": "shrub",
   "at": [
-   205600.04,
-   163374.57,
-   210.85
+   204011.96,
+   164343.95,
+   230.53
   ],
   "tall": 1.23,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-53f305e6afb597",
+  "id": "thorn-6e396b7047b4f2",
   "kind": "shrub",
+  "at": [
+   205411.39,
+   163481.53,
+   220.15
+  ],
+  "tall": 1.24,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-8cc55de9f8a919",
+  "kind": "palm",
+  "at": [
+   205600.04,
+   163374.57,
+   210.85
+  ],
+  "tall": 1.83,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-53f305e6afb597",
+  "kind": "leafy",
   "at": [
    206011.79,
    163440.07,
    208.02
   ],
-  "tall": 1.24,
-  "wide": 1.1,
+  "tall": 1.16,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4877,44 +4901,44 @@
    164566.79,
    242.73
   ],
-  "tall": 1.83,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-525fbe5a32df79",
-  "kind": "leafy",
-  "at": [
-   205074.9,
-   163672.21,
-   227.88
-  ],
-  "tall": 1.16,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-bceb081266e63d",
-  "kind": "palm",
-  "at": [
-   205238.8,
-   163579.32,
-   224.89
-  ],
   "tall": 1.71,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-aa94d00b02fb18",
+  "id": "thorn-525fbe5a32df79",
   "kind": "palm",
+  "at": [
+   205074.9,
+   163672.21,
+   227.88
+  ],
+  "tall": 1.66,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-bceb081266e63d",
+  "kind": "flowering",
+  "at": [
+   205238.8,
+   163579.32,
+   224.89
+  ],
+  "tall": 1.3,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-aa94d00b02fb18",
+  "kind": "shrub",
   "at": [
    207805.91,
    167936.03,
    1378.3
   ],
-  "tall": 1.66,
-  "wide": 1.3,
+  "tall": 1.24,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -4925,20 +4949,20 @@
    167164.19,
    1378.3
   ],
-  "tall": 1.3,
+  "tall": 1.11,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-ca3c7537ae13cf",
-  "kind": "shrub",
+  "kind": "leafy",
   "at": [
    208670.4,
    167085.8,
    1378.3
   ],
-  "tall": 1.24,
-  "wide": 1.1,
+  "tall": 0.99,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -4955,46 +4979,22 @@
  },
  {
   "id": "thorn-744b3306865687",
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
    209524.02,
    168071.29,
    1378.3
   ],
-  "tall": 1.02,
+  "tall": 0.88,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-26c25acfa19f68",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    213247.7,
    162799.7,
-   146.3
-  ],
-  "tall": 1.04,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-1540a6d3cdad2d",
-  "kind": "palm",
-  "at": [
-   213247.7,
-   163016.7,
-   146.3
-  ],
-  "tall": 1.7,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-c5c25ad1eaa0f3",
-  "kind": "palm",
-  "at": [
-   213247.7,
-   163202.2,
    146.3
   ],
   "tall": 1.63,
@@ -5002,11 +5002,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-7693b010482b72",
+  "id": "thorn-1540a6d3cdad2d",
   "kind": "shrub",
   "at": [
-   213169.3,
-   163280.6,
+   213247.7,
+   163016.7,
    146.3
   ],
   "tall": 1.24,
@@ -5014,15 +5014,39 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-aef0b13f5d00a8",
+  "id": "thorn-c5c25ad1eaa0f3",
   "kind": "flowering",
+  "at": [
+   213247.7,
+   163202.2,
+   146.3
+  ],
+  "tall": 1.1,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-7693b010482b72",
+  "kind": "palm",
+  "at": [
+   213169.3,
+   163280.6,
+   146.3
+  ],
+  "tall": 1.91,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-aef0b13f5d00a8",
+  "kind": "fern",
   "at": [
    207266.61,
    164584.7,
    496.46
   ],
-  "tall": 1.1,
-  "wide": 1.25,
+  "tall": 0.88,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5033,19 +5057,19 @@
    164613.84,
    496.95
   ],
-  "tall": 1.91,
+  "tall": 1.84,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-47c062bea86f8e",
-  "kind": "fern",
+  "kind": "leafy",
   "at": [
    207847.64,
    165779.61,
    1084.3
   ],
-  "tall": 0.88,
+  "tall": 1.17,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -5057,8 +5081,8 @@
    163734.2,
    223.3
   ],
-  "tall": 1.84,
-  "wide": 1.3,
+  "tall": 1.59,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5069,44 +5093,44 @@
    163196.12,
    233.4
   ],
-  "tall": 1.17,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-c0d6f9606c282e",
-  "kind": "palm",
-  "at": [
-   203251.29,
-   163639.65,
-   224.62
-  ],
-  "tall": 1.59,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-8ed7ccca476dd1",
-  "kind": "leafy",
-  "at": [
-   202514.07,
-   164553.93,
-   250.84
-  ],
   "tall": 1.06,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1ed5d29e00d7b7",
+  "id": "thorn-c0d6f9606c282e",
   "kind": "flowering",
+  "at": [
+   203251.29,
+   163639.65,
+   224.62
+  ],
+  "tall": 1.32,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-8ed7ccca476dd1",
+  "kind": "palm",
+  "at": [
+   202514.07,
+   164553.93,
+   250.84
+  ],
+  "tall": 1.5,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-1ed5d29e00d7b7",
+  "kind": "palm",
   "at": [
    202369.04,
    165097.97,
    273.02
   ],
-  "tall": 1.32,
-  "wide": 1.25,
+  "tall": 1.46,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5117,56 +5141,56 @@
    164461.14,
    248.23
   ],
-  "tall": 1.5,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-3306a2dd92a685",
-  "kind": "palm",
-  "at": [
-   202553.43,
-   166417.88,
-   313.62
-  ],
-  "tall": 1.46,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-1e7bfcf50d09e8",
-  "kind": "palm",
-  "at": [
-   202902.65,
-   166249.27,
-   312.74
-  ],
   "tall": 1.54,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-a79c35cd38155b",
+  "id": "thorn-3306a2dd92a685",
   "kind": "fern",
   "at": [
-   203651.77,
-   166408.28,
-   343.65
+   202553.43,
+   166417.88,
+   313.62
   ],
   "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-df759f9944cb36",
+  "id": "thorn-1e7bfcf50d09e8",
   "kind": "shrub",
+  "at": [
+   202902.65,
+   166249.27,
+   312.74
+  ],
+  "tall": 1.2,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-a79c35cd38155b",
+  "kind": "flowering",
+  "at": [
+   203651.77,
+   166408.28,
+   343.65
+  ],
+  "tall": 1.33,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-df759f9944cb36",
+  "kind": "fern",
   "at": [
    202974.43,
    166211.25,
    312.62
   ],
-  "tall": 1.2,
-  "wide": 1.1,
+  "tall": 0.74,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5177,7 +5201,7 @@
    166916.09,
    386.45
   ],
-  "tall": 1.33,
+  "tall": 1.15,
   "wide": 1.25,
   "fixture": "built in"
  },
@@ -5189,20 +5213,20 @@
    166764.86,
    379.38
   ],
-  "tall": 0.74,
+  "tall": 0.81,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-45d880a5833b4a",
-  "kind": "flowering",
+  "kind": "shrub",
   "at": [
    205438.99,
    166861.46,
    497.87
   ],
-  "tall": 1.15,
-  "wide": 1.25,
+  "tall": 1.25,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -5231,14 +5255,14 @@
  },
  {
   "id": "thorn-e9650dde3c23a8",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    204690.21,
    162292.96,
    222.71
   ],
-  "tall": 1.25,
-  "wide": 1.25,
+  "tall": 1.14,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5249,56 +5273,56 @@
    163488.65,
    228.32
   ],
-  "tall": 1.21,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-318e3fbb222494",
-  "kind": "leafy",
-  "at": [
-   204417.33,
-   163532.28,
-   230.58
-  ],
-  "tall": 1.14,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-f042386f469027",
-  "kind": "flowering",
-  "at": [
-   215937.8,
-   165951.8,
-   202.3
-  ],
   "tall": 1.26,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-90509e6296a069",
+  "id": "thorn-318e3fbb222494",
   "kind": "flowering",
   "at": [
-   215808.3,
-   165951.8,
-   202.3
+   204417.33,
+   163532.28,
+   230.58
   ],
   "tall": 1.28,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-4900e1f4f2f1c7",
+  "id": "thorn-f042386f469027",
   "kind": "shrub",
+  "at": [
+   215937.8,
+   165951.8,
+   202.3
+  ],
+  "tall": 1.29,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-90509e6296a069",
+  "kind": "leafy",
+  "at": [
+   215808.3,
+   165951.8,
+   202.3
+  ],
+  "tall": 1.14,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-4900e1f4f2f1c7",
+  "kind": "palm",
   "at": [
    216284.3,
    166878.6,
    202.3
   ],
-  "tall": 1.29,
-  "wide": 1.1,
+  "tall": 1.65,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -5309,20 +5333,20 @@
    166878.6,
    202.3
   ],
-  "tall": 1.14,
+  "tall": 1.13,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-4bf08d90e31c58",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    216936.7,
    166226.2,
    202.3
   ],
-  "tall": 1.65,
-  "wide": 1.3,
+  "tall": 1.13,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -5339,45 +5363,21 @@
  },
  {
   "id": "thorn-bbcb1444751f64",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    216936.7,
    166401.2,
    202.3
   ],
-  "tall": 1.24,
-  "wide": 1.1,
+  "tall": 2.0,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-0addacbe7543c7",
-  "kind": "leafy",
-  "at": [
-   216721.8,
-   166878.6,
-   202.3
-  ],
-  "tall": 1.17,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-b4b4642294c4e9",
-  "kind": "fern",
-  "at": [
-   216858.3,
-   166878.6,
-   202.3
-  ],
-  "tall": 0.89,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-3103fec144a260",
   "kind": "flowering",
   "at": [
-   216368.3,
+   216721.8,
    166878.6,
    202.3
   ],
@@ -5386,11 +5386,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-b9ff4d20b50467",
+  "id": "thorn-b4b4642294c4e9",
   "kind": "palm",
   "at": [
-   208659.13,
-   162316.04,
+   216858.3,
+   166878.6,
    202.3
   ],
   "tall": 1.54,
@@ -5398,15 +5398,39 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-26325fea26269b",
+  "id": "thorn-3103fec144a260",
   "kind": "shrub",
+  "at": [
+   216368.3,
+   166878.6,
+   202.3
+  ],
+  "tall": 1.24,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-b9ff4d20b50467",
+  "kind": "flowering",
+  "at": [
+   208659.13,
+   162316.04,
+   202.3
+  ],
+  "tall": 1.32,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-26325fea26269b",
+  "kind": "palm",
   "at": [
    208088.52,
    162183.84,
    202.56
   ],
-  "tall": 1.24,
-  "wide": 1.1,
+  "tall": 1.94,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -5423,14 +5447,14 @@
  },
  {
   "id": "thorn-b4e06e62157ed8",
-  "kind": "leafy",
+  "kind": "shrub",
   "at": [
    208654.33,
    161639.83,
    203.52
   ],
-  "tall": 1.17,
-  "wide": 1.2,
+  "tall": 1.1,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -5447,38 +5471,38 @@
  },
  {
   "id": "thorn-83d59427c931f9",
-  "kind": "leafy",
+  "kind": "shrub",
   "at": [
    209312.2,
    162351.22,
    202.3
   ],
-  "tall": 1.18,
-  "wide": 1.2,
+  "tall": 1.14,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-73c730a9a0da26",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    208742.47,
    162305.59,
    202.3
   ],
-  "tall": 1.66,
-  "wide": 1.3,
+  "tall": 1.28,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-45cab9acec16e2",
-  "kind": "shrub",
+  "kind": "leafy",
   "at": [
    209178.39,
    161639.79,
    203.24
   ],
-  "tall": 1.14,
-  "wide": 1.1,
+  "tall": 1.13,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5495,121 +5519,121 @@
  },
  {
   "id": "thorn-0382dababde5d0",
-  "kind": "leafy",
+  "kind": "shrub",
   "at": [
    209557.22,
    161967.86,
    202.59
-  ],
-  "tall": 1.04,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-40c543fc172301",
-  "kind": "palm",
-  "at": [
-   206520.75,
-   160974.84,
-   203.54
-  ],
-  "tall": 1.84,
-  "wide": 1.3,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-43354687869363",
-  "kind": "shrub",
-  "at": [
-   206440.67,
-   160785.55,
-   203.73
   ],
   "tall": 1.26,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-50d32e129f4e75",
+  "id": "thorn-40c543fc172301",
   "kind": "leafy",
   "at": [
-   207330.64,
-   160466.15,
-   208.34
+   206520.75,
+   160974.84,
+   203.54
   ],
   "tall": 1.03,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-fe03cd77851b31",
+  "id": "thorn-43354687869363",
   "kind": "palm",
   "at": [
-   207266.18,
-   160111.57,
-   210.51
+   206440.67,
+   160785.55,
+   203.73
   ],
   "tall": 1.85,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-da23aa1bc8d348",
+  "id": "thorn-50d32e129f4e75",
   "kind": "shrub",
   "at": [
-   207356.3,
-   160607.29,
-   207.42
+   207330.64,
+   160466.15,
+   208.34
   ],
   "tall": 1.13,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-d49fe27c79ff56",
+  "id": "thorn-fe03cd77851b31",
   "kind": "flowering",
   "at": [
-   206931.72,
-   161229.34,
-   203.7
+   207266.18,
+   160111.57,
+   210.51
   ],
   "tall": 1.1,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-3eb1b6acf92e6b",
+  "id": "thorn-da23aa1bc8d348",
   "kind": "fern",
   "at": [
-   216494.3,
-   163938.6,
-   202.3
+   207356.3,
+   160607.29,
+   207.42
   ],
   "tall": 0.78,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-e922036a10061c",
+  "id": "thorn-d49fe27c79ff56",
   "kind": "leafy",
   "at": [
-   215808.3,
-   163938.6,
-   202.3
+   206931.72,
+   161229.34,
+   203.7
   ],
   "tall": 1.0,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-9bab102fccfeb4",
+  "id": "thorn-3eb1b6acf92e6b",
   "kind": "palm",
+  "at": [
+   216494.3,
+   163938.6,
+   202.3
+  ],
+  "tall": 1.65,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-e922036a10061c",
+  "kind": "palm",
+  "at": [
+   215808.3,
+   163938.6,
+   202.3
+  ],
+  "tall": 1.65,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-9bab102fccfeb4",
+  "kind": "fern",
   "at": [
    216578.3,
    163938.6,
    202.3
   ],
-  "tall": 1.65,
+  "tall": 0.89,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -5621,19 +5645,19 @@
    162480.65,
    202.3
   ],
-  "tall": 1.65,
+  "tall": 1.55,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-e0eeb953f965f1",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    207554.54,
    162855.45,
    202.36
   ],
-  "tall": 0.89,
+  "tall": 1.51,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -5651,38 +5675,38 @@
  },
  {
   "id": "thorn-2dfa09ff39f4f7",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    207119.62,
    162118.84,
    203.8
   ],
-  "tall": 1.55,
-  "wide": 1.2,
+  "tall": 1.26,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-57b86937038a7e",
-  "kind": "fern",
+  "kind": "leafy",
   "at": [
    207828.95,
    161927.65,
    203.12
   ],
-  "tall": 0.87,
+  "tall": 1.02,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-04f13ae2c8cb6a",
-  "kind": "leafy",
+  "kind": "flowering",
   "at": [
    206635.27,
    162309.34,
    203.45
   ],
-  "tall": 1.15,
-  "wide": 1.2,
+  "tall": 1.33,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -5699,86 +5723,86 @@
  },
  {
   "id": "thorn-8b1e853659dee6",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    207292.98,
    162826.14,
    210.42
   ],
-  "tall": 1.33,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-6128f060572538",
-  "kind": "leafy",
-  "at": [
-   209405.69,
-   164614.81,
-   496.31
-  ],
   "tall": 1.02,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-36d11f52f95f16",
-  "kind": "leafy",
-  "at": [
-   209622.6,
-   164614.81,
-   496.3
-  ],
-  "tall": 1.02,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-3c713be4dd4d32",
+  "id": "thorn-2c46effe32c102",
   "kind": "shrub",
   "at": [
-   209744.01,
-   164614.81,
-   496.3
+   207626.71,
+   167842.63,
+   1377.6
   ],
   "tall": 1.17,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1ebe67c9feaa82",
+  "id": "thorn-6128f060572538",
   "kind": "flowering",
   "at": [
-   209403.65,
-   165779.6,
-   1084.3
+   209405.69,
+   164614.81,
+   496.31
   ],
   "tall": 1.18,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-74ae0aadfda74b",
+  "id": "thorn-3c713be4dd4d32",
   "kind": "fern",
   "at": [
-   216303.9,
-   164973.2,
-   202.3
+   209744.01,
+   164614.81,
+   496.3
   ],
   "tall": 0.73,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-06c1b0b569dadf",
+  "id": "thorn-1ebe67c9feaa82",
   "kind": "fern",
+  "at": [
+   209403.65,
+   165779.6,
+   1084.3
+  ],
+  "tall": 0.8,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-74ae0aadfda74b",
+  "kind": "palm",
+  "at": [
+   216303.9,
+   164973.2,
+   202.3
+  ],
+  "tall": 1.74,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-06c1b0b569dadf",
+  "kind": "palm",
   "at": [
    216303.9,
    164504.2,
    202.3
   ],
-  "tall": 0.8,
-  "wide": 1.2,
+  "tall": 1.68,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -5789,20 +5813,20 @@
    164504.2,
    202.3
   ],
-  "tall": 1.74,
-  "wide": 1.3,
+  "tall": 1.4,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-b0f3dd5e8a0793",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    216728.8,
    165604.6,
    202.3
   ],
-  "tall": 1.68,
-  "wide": 1.3,
+  "tall": 1.34,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -5819,38 +5843,38 @@
  },
  {
   "id": "thorn-1a3b29b190e251",
-  "kind": "flowering",
+  "kind": "leafy",
   "at": [
    216858.3,
    165604.6,
    202.3
   ],
-  "tall": 1.09,
-  "wide": 1.25,
+  "tall": 1.04,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-e9a7e5e6fd7a85",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    216303.9,
    165526.2,
    202.3
   ],
-  "tall": 1.21,
-  "wide": 1.1,
+  "tall": 1.4,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-6749f9253c5aa3",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    216303.9,
    165057.2,
    202.3
   ],
-  "tall": 1.13,
-  "wide": 1.1,
+  "tall": 0.74,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -5861,8 +5885,8 @@
    163354.83,
    202.3
   ],
-  "tall": 1.4,
-  "wide": 1.2,
+  "tall": 1.65,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -5873,7 +5897,7 @@
    163450.71,
    202.3
   ],
-  "tall": 0.74,
+  "tall": 0.72,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -5885,7 +5909,7 @@
    163299.0,
    202.3
   ],
-  "tall": 1.65,
+  "tall": 1.99,
   "wide": 1.3,
   "fixture": "built in"
  },
@@ -5909,20 +5933,20 @@
    164495.8,
    202.32
   ],
-  "tall": 0.79,
+  "tall": 0.77,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-eaffb9335676be",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    210891.01,
    164495.8,
    202.34
   ],
-  "tall": 1.72,
-  "wide": 1.2,
+  "tall": 1.22,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -5987,38 +6011,38 @@
  },
  {
   "id": "thorn-5ded4f4bc32027",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    202355.54,
    165277.71,
    283.06
   ],
-  "tall": 1.57,
-  "wide": 1.2,
+  "tall": 1.31,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-33d63c9e6d75c4",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    202418.39,
    165369.02,
    286.76
   ],
-  "tall": 1.07,
-  "wide": 1.2,
+  "tall": 1.99,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-4f4ecb6034e92e",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    202516.49,
    165963.95,
    305.45
   ],
-  "tall": 1.31,
-  "wide": 1.1,
+  "tall": 1.73,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6041,8 +6065,8 @@
    165919.23,
    303.81
   ],
-  "tall": 1.73,
-  "wide": 1.2,
+  "tall": 1.79,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -6059,14 +6083,14 @@
  },
  {
   "id": "thorn-f393c1be08b476",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    202600.34,
    166022.04,
    306.58
   ],
-  "tall": 1.99,
-  "wide": 1.3,
+  "tall": 1.07,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6083,49 +6107,49 @@
  },
  {
   "id": "thorn-52a0ef7337c2db",
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
    203773.79,
    165354.62,
    253.97
-  ],
-  "tall": 1.09,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-f258a6845be559",
-  "kind": "leafy",
-  "at": [
-   203223.62,
-   165667.56,
-   286.6
-  ],
-  "tall": 1.07,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-68f060832c3f62",
-  "kind": "fern",
-  "at": [
-   209721.18,
-   161454.01,
-   202.98
   ],
   "tall": 0.73,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-f5f2c852b09a11",
+  "id": "thorn-f258a6845be559",
   "kind": "palm",
+  "at": [
+   203223.62,
+   165667.56,
+   286.6
+  ],
+  "tall": 1.59,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-68f060832c3f62",
+  "kind": "leafy",
+  "at": [
+   209721.18,
+   161454.01,
+   202.98
+  ],
+  "tall": 1.06,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-f5f2c852b09a11",
+  "kind": "leafy",
   "at": [
    209589.35,
    161276.27,
    203.36
   ],
-  "tall": 1.59,
+  "tall": 1.17,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6143,13 +6167,13 @@
  },
  {
   "id": "thorn-619f80759a31b6",
-  "kind": "fern",
+  "kind": "palm",
   "at": [
    210124.73,
    161989.26,
    202.44
   ],
-  "tall": 0.84,
+  "tall": 1.71,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6173,7 +6197,7 @@
    161613.4,
    202.75
   ],
-  "tall": 1.71,
+  "tall": 1.62,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6185,7 +6209,7 @@
    162050.73,
    202.35
   ],
-  "tall": 0.85,
+  "tall": 0.76,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6197,20 +6221,20 @@
    162271.02,
    202.35
   ],
-  "tall": 1.62,
-  "wide": 1.2,
+  "tall": 1.87,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-454e6f58ccd535",
-  "kind": "fern",
+  "kind": "shrub",
   "at": [
    210201.62,
    162030.26,
    202.42
   ],
-  "tall": 0.76,
-  "wide": 1.2,
+  "tall": 1.18,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -6221,20 +6245,20 @@
    166598.61,
    1378.29
   ],
-  "tall": 1.87,
+  "tall": 1.86,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-4f5c7a294aa9d7",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    210641.93,
    165108.69,
    496.3
   ],
-  "tall": 1.18,
-  "wide": 1.1,
+  "tall": 1.96,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -6245,8 +6269,8 @@
    165408.78,
    491.4
   ],
-  "tall": 1.86,
-  "wide": 1.3,
+  "tall": 1.67,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6257,19 +6281,19 @@
    161988.38,
    203.16
   ],
-  "tall": 1.96,
+  "tall": 1.9,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-37c198fa7d7192",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    206775.42,
    161685.76,
    203.24
   ],
-  "tall": 1.67,
+  "tall": 1.21,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6281,20 +6305,20 @@
    161448.64,
    203.47
   ],
-  "tall": 1.9,
-  "wide": 1.3,
+  "tall": 1.72,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-761af05f896433",
-  "kind": "leafy",
+  "kind": "flowering",
   "at": [
    207009.35,
    161916.13,
    203.45
   ],
-  "tall": 1.21,
-  "wide": 1.2,
+  "tall": 1.19,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -6311,14 +6335,14 @@
  },
  {
   "id": "thorn-c606137d0c2c6f",
-  "kind": "shrub",
+  "kind": "flowering",
   "at": [
    207166.76,
    161852.53,
    203.41
   ],
-  "tall": 1.33,
-  "wide": 1.1,
+  "tall": 1.34,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -6329,91 +6353,91 @@
    161549.71,
    203.8
   ],
-  "tall": 1.19,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-5b9d312d16e5dd",
-  "kind": "flowering",
-  "at": [
-   207671.88,
-   161648.42,
-   203.58
-  ],
-  "tall": 1.34,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a76db5a72e1fa2",
-  "kind": "shrub",
-  "at": [
-   207244.67,
-   161821.06,
-   203.39
-  ],
   "tall": 1.27,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-a77ab8fbee859d",
+  "id": "thorn-5b9d312d16e5dd",
   "kind": "shrub",
   "at": [
-   207140.77,
-   161283.88,
-   203.84
+   207671.88,
+   161648.42,
+   203.58
   ],
   "tall": 1.21,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-b7563be9848232",
+  "id": "thorn-a76db5a72e1fa2",
   "kind": "leafy",
   "at": [
-   207380.05,
-   161020.67,
-   205.14
+   207244.67,
+   161821.06,
+   203.39
   ],
   "tall": 1.18,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-c205859a4f1463",
+  "id": "thorn-a77ab8fbee859d",
   "kind": "fern",
   "at": [
-   209774.3,
-   164449.6,
-   496.29
+   207140.77,
+   161283.88,
+   203.84
   ],
   "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-c6dc6e13c089d3",
+  "id": "thorn-b7563be9848232",
   "kind": "flowering",
   "at": [
-   203190.56,
-   164850.65,
-   246.16
+   207380.05,
+   161020.67,
+   205.14
   ],
   "tall": 1.25,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
-  "id": "thorn-54b34bb83b4e98",
+  "id": "thorn-c205859a4f1463",
   "kind": "palm",
+  "at": [
+   209774.3,
+   164449.6,
+   496.29
+  ],
+  "tall": 1.68,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-c6dc6e13c089d3",
+  "kind": "palm",
+  "at": [
+   203190.56,
+   164850.65,
+   246.16
+  ],
+  "tall": 1.7,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-54b34bb83b4e98",
+  "kind": "leafy",
   "at": [
    202763.63,
    164803.22,
    255.62
   ],
-  "tall": 1.68,
+  "tall": 1.09,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6431,25 +6455,25 @@
  },
  {
   "id": "thorn-1a59eccda3a568",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    203045.17,
    164354.37,
    236.79
   ],
-  "tall": 1.24,
-  "wide": 1.25,
+  "tall": 1.54,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-a902668b3d6aec",
-  "kind": "fern",
+  "kind": "leafy",
   "at": [
    202753.61,
    164556.2,
    247.91
   ],
-  "tall": 0.8,
+  "tall": 1.07,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6467,62 +6491,62 @@
  },
  {
   "id": "thorn-9f7a95adbacc12",
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
    203910.66,
    164618.81,
    242.2
   ],
-  "tall": 1.09,
+  "tall": 0.76,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-b328d4ccb33220",
-  "kind": "shrub",
+  "kind": "leafy",
   "at": [
    203706.3,
    164708.58,
    244.3
-  ],
-  "tall": 1.14,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-aa1f4ad8c4c8cd",
-  "kind": "leafy",
-  "at": [
-   203399.78,
-   164145.83,
-   223.3
-  ],
-  "tall": 1.05,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-d21de8962911f9",
-  "kind": "leafy",
-  "at": [
-   203627.08,
-   164145.83,
-   223.41
   ],
   "tall": 1.23,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-1a2d4a2d2b91d9",
+  "id": "thorn-aa1f4ad8c4c8cd",
   "kind": "fern",
+  "at": [
+   203399.78,
+   164145.83,
+   223.3
+  ],
+  "tall": 0.76,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-d21de8962911f9",
+  "kind": "shrub",
+  "at": [
+   203627.08,
+   164145.83,
+   223.41
+  ],
+  "tall": 1.16,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-1a2d4a2d2b91d9",
+  "kind": "flowering",
   "at": [
    207495.4,
    160292.28,
    212.14
   ],
-  "tall": 0.76,
-  "wide": 1.2,
+  "tall": 1.14,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -6533,7 +6557,7 @@
    160673.43,
    208.25
   ],
-  "tall": 1.16,
+  "tall": 1.25,
   "wide": 1.1,
   "fixture": "built in"
  },
@@ -6551,13 +6575,13 @@
  },
  {
   "id": "thorn-56f98b4d03e7c4",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    208190.99,
    160288.63,
    221.8
   ],
-  "tall": 1.19,
+  "tall": 1.51,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -6581,68 +6605,68 @@
    161123.14,
    205.47
   ],
-  "tall": 0.75,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-92c032e483bbc9",
-  "kind": "flowering",
-  "at": [
-   207775.71,
-   160989.88,
-   206.38
-  ],
-  "tall": 1.17,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-647e22095291a0",
-  "kind": "fern",
-  "at": [
-   207835.75,
-   160896.84,
-   207.28
-  ],
   "tall": 0.86,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-d322c6d30a54ba",
+  "id": "thorn-92c032e483bbc9",
   "kind": "shrub",
   "at": [
-   208472.88,
-   161008.38,
-   206.68
+   207775.71,
+   160989.88,
+   206.38
   ],
   "tall": 1.19,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-ec2979dfc9fd37",
+  "id": "thorn-647e22095291a0",
   "kind": "leafy",
   "at": [
-   208303.05,
-   161405.38,
-   204.3
+   207835.75,
+   160896.84,
+   207.28
   ],
   "tall": 1.06,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-30529b99b7af9f",
+  "id": "thorn-d322c6d30a54ba",
   "kind": "fern",
+  "at": [
+   208472.88,
+   161008.38,
+   206.68
+  ],
+  "tall": 0.78,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-ec2979dfc9fd37",
+  "kind": "flowering",
+  "at": [
+   208303.05,
+   161405.38,
+   204.3
+  ],
+  "tall": 1.3,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-30529b99b7af9f",
+  "kind": "shrub",
   "at": [
    208551.57,
    161037.8,
    206.37
   ],
-  "tall": 0.78,
-  "wide": 1.2,
+  "tall": 1.18,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
@@ -6653,32 +6677,32 @@
    161249.51,
    204.37
   ],
-  "tall": 1.3,
+  "tall": 1.09,
   "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-4a7f432bddbdac",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    208982.82,
    161404.77,
    204.04
   ],
-  "tall": 1.18,
-  "wide": 1.1,
+  "tall": 1.51,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-1e7287522141f9",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    208765.93,
    161404.95,
    204.21
   ],
-  "tall": 1.09,
-  "wide": 1.25,
+  "tall": 1.72,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6725,8 +6749,8 @@
    162443.31,
    202.33
   ],
-  "tall": 1.72,
-  "wide": 1.2,
+  "tall": 1.89,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -6737,20 +6761,20 @@
    162548.31,
    202.33
   ],
-  "tall": 1.16,
+  "tall": 1.18,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-c6e7ac99752c32",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    210278.62,
    163013.94,
    202.3
   ],
-  "tall": 1.89,
-  "wide": 1.3,
+  "tall": 1.12,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6761,40 +6785,16 @@
    162934.55,
    202.3
   ],
-  "tall": 1.18,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a80240de0af497",
-  "kind": "leafy",
-  "at": [
-   211809.9,
-   163688.7,
-   202.3
-  ],
-  "tall": 1.12,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-bc21f61ca4e29e",
-  "kind": "leafy",
-  "at": [
-   211809.9,
-   163930.2,
-   202.3
-  ],
   "tall": 1.01,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-959b85ad59d80e",
+  "id": "thorn-a80240de0af497",
   "kind": "palm",
   "at": [
-   211623.6,
-   163363.35,
+   211809.9,
+   163688.7,
    202.3
   ],
   "tall": 1.48,
@@ -6802,11 +6802,11 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-4eeda3f80d1222",
+  "id": "thorn-bc21f61ca4e29e",
   "kind": "flowering",
   "at": [
-   211560.37,
-   163155.71,
+   211809.9,
+   163930.2,
    202.3
   ],
   "tall": 1.23,
@@ -6814,15 +6814,39 @@
   "fixture": "built in"
  },
  {
-  "id": "thorn-8e4bed92fdbd09",
+  "id": "thorn-959b85ad59d80e",
   "kind": "shrub",
+  "at": [
+   211623.6,
+   163363.35,
+   202.3
+  ],
+  "tall": 1.12,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-4eeda3f80d1222",
+  "kind": "shrub",
+  "at": [
+   211560.37,
+   163155.71,
+   202.3
+  ],
+  "tall": 1.28,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-8e4bed92fdbd09",
+  "kind": "palm",
   "at": [
    211323.52,
    162821.47,
    202.31
   ],
-  "tall": 1.12,
-  "wide": 1.1,
+  "tall": 1.79,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
@@ -6833,7 +6857,7 @@
    162547.55,
    202.32
   ],
-  "tall": 1.28,
+  "tall": 1.09,
   "wide": 1.1,
   "fixture": "built in"
  },
@@ -6851,26 +6875,26 @@
  },
  {
   "id": "thorn-0dc2a58e2ec071",
-  "kind": "shrub",
+  "kind": "palm",
   "at": [
    211095.97,
    161965.35,
    202.35
   ],
-  "tall": 1.19,
-  "wide": 1.1,
+  "tall": 1.63,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-86310febe2d79e",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    210627.86,
    163043.31,
    202.3
   ],
-  "tall": 1.26,
-  "wide": 1.25,
+  "tall": 1.69,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -6923,38 +6947,38 @@
  },
  {
   "id": "thorn-2dfff3e77ff48a",
-  "kind": "palm",
+  "kind": "flowering",
   "at": [
    211349.25,
    163166.02,
    202.3
   ],
-  "tall": 1.97,
-  "wide": 1.3,
+  "tall": 1.26,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-998ad6e6d600d5",
-  "kind": "leafy",
+  "kind": "palm",
   "at": [
    211307.55,
    167292.21,
    664.3
   ],
-  "tall": 1.13,
+  "tall": 1.71,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-20a3b37d06acb2",
-  "kind": "shrub",
+  "kind": "flowering",
   "at": [
    211422.3,
    167093.4,
    664.3
   ],
-  "tall": 1.26,
-  "wide": 1.1,
+  "tall": 1.3,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -6965,44 +6989,44 @@
    166647.18,
    664.29
   ],
-  "tall": 1.71,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-a04067af1457c9",
-  "kind": "flowering",
-  "at": [
-   211256.98,
-   166476.25,
-   664.29
-  ],
-  "tall": 1.3,
-  "wide": 1.25,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-735a9dc1a8b174",
-  "kind": "palm",
-  "at": [
-   211083.52,
-   166371.84,
-   664.27
-  ],
   "tall": 2.0,
   "wide": 1.3,
   "fixture": "built in"
  },
  {
-  "id": "thorn-97d952c5c614c9",
+  "id": "thorn-a04067af1457c9",
   "kind": "shrub",
+  "at": [
+   211256.98,
+   166476.25,
+   664.29
+  ],
+  "tall": 1.25,
+  "wide": 1.1,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-735a9dc1a8b174",
+  "kind": "flowering",
+  "at": [
+   211083.52,
+   166371.84,
+   664.27
+  ],
+  "tall": 1.25,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-97d952c5c614c9",
+  "kind": "flowering",
   "at": [
    211246.37,
    167888.37,
    724.03
   ],
-  "tall": 1.25,
-  "wide": 1.1,
+  "tall": 1.08,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
@@ -7019,37 +7043,37 @@
  },
  {
   "id": "thorn-d83d4d40d4c18c",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    216068.7,
    164889.2,
    202.3
   ],
-  "tall": 1.25,
-  "wide": 1.25,
+  "tall": 1.71,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-9d7ae35ec47901",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    216068.7,
    165141.2,
    202.3
   ],
-  "tall": 1.08,
-  "wide": 1.25,
+  "tall": 1.67,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-56ff64e805cf63",
-  "kind": "palm",
+  "kind": "fern",
   "at": [
    215992.32,
    165760.71,
    202.3
   ],
-  "tall": 1.71,
+  "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -7073,32 +7097,32 @@
    166598.6,
    1378.29
   ],
-  "tall": 0.74,
+  "tall": 0.85,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
   "id": "thorn-040f71855ebf96",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    209800.27,
    166598.6,
    1378.13
   ],
-  "tall": 1.45,
-  "wide": 1.2,
+  "tall": 1.19,
+  "wide": 1.1,
   "fixture": "built in"
  },
  {
   "id": "thorn-001d37ae73b66d",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
    210424.81,
    166528.27,
    664.36
   ],
-  "tall": 1.91,
-  "wide": 1.3,
+  "tall": 1.12,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -7109,44 +7133,44 @@
    163056.26,
    221.7
   ],
-  "tall": 1.19,
-  "wide": 1.1,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-398ec9551fa15e",
-  "kind": "leafy",
-  "at": [
-   204863.81,
-   162969.18,
-   219.55
-  ],
-  "tall": 1.12,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-bad00345f3d3f5",
-  "kind": "shrub",
-  "at": [
-   205013.89,
-   162885.78,
-   214.86
-  ],
   "tall": 1.09,
   "wide": 1.1,
   "fixture": "built in"
  },
  {
-  "id": "thorn-8adb2f0cb414f2",
+  "id": "thorn-398ec9551fa15e",
   "kind": "palm",
+  "at": [
+   204863.81,
+   162969.18,
+   219.55
+  ],
+  "tall": 1.68,
+  "wide": 1.3,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-bad00345f3d3f5",
+  "kind": "fern",
+  "at": [
+   205013.89,
+   162885.78,
+   214.86
+  ],
+  "tall": 0.75,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-8adb2f0cb414f2",
+  "kind": "leafy",
   "at": [
    205103.23,
    163225.38,
    216.83
   ],
-  "tall": 1.68,
-  "wide": 1.3,
+  "tall": 1.18,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -7157,44 +7181,44 @@
    163016.62,
    203.27
   ],
-  "tall": 0.75,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-54aee3688681b8",
-  "kind": "leafy",
-  "at": [
-   205337.12,
-   162706.23,
-   205.48
-  ],
-  "tall": 1.18,
-  "wide": 1.2,
-  "fixture": "built in"
- },
- {
-  "id": "thorn-d2e3a18facd283",
-  "kind": "fern",
-  "at": [
-   209539.65,
-   167170.51,
-   1378.3
-  ],
   "tall": 0.87,
   "wide": 1.2,
   "fixture": "built in"
  },
  {
-  "id": "thorn-f940469150a0b7",
+  "id": "thorn-54aee3688681b8",
   "kind": "flowering",
+  "at": [
+   205337.12,
+   162706.23,
+   205.48
+  ],
+  "tall": 1.31,
+  "wide": 1.25,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-d2e3a18facd283",
+  "kind": "leafy",
+  "at": [
+   209539.65,
+   167170.51,
+   1378.3
+  ],
+  "tall": 1.19,
+  "wide": 1.2,
+  "fixture": "built in"
+ },
+ {
+  "id": "thorn-f940469150a0b7",
+  "kind": "fern",
   "at": [
    209653.84,
    167085.83,
    1378.3
   ],
-  "tall": 1.31,
-  "wide": 1.25,
+  "tall": 0.77,
+  "wide": 1.2,
   "fixture": "built in"
  },
  {
@@ -7211,25 +7235,25 @@
  },
  {
   "id": "thorn-e30d959bd3772d",
-  "kind": "fern",
+  "kind": "flowering",
   "at": [
    209609.07,
    167085.83,
    1378.3
   ],
-  "tall": 0.87,
-  "wide": 1.2,
+  "tall": 1.12,
+  "wide": 1.25,
   "fixture": "built in"
  },
  {
   "id": "thorn-f1eb3163848657",
-  "kind": "palm",
+  "kind": "fern",
   "at": [
    209682.93,
    167476.08,
    1378.3
   ],
-  "tall": 1.59,
+  "tall": 0.75,
   "wide": 1.2,
   "fixture": "built in"
  },
@@ -7247,26 +7271,26 @@
  },
  {
   "id": "thorn-44aa0c5bed96b7",
-  "kind": "flowering",
+  "kind": "palm",
   "at": [
    211888.3,
    164355.8,
    202.3
   ],
-  "tall": 1.16,
-  "wide": 1.25,
+  "tall": 1.78,
+  "wide": 1.3,
   "fixture": "built in"
  },
  {
   "id": "thorn-d8af430afba2ac",
-  "kind": "palm",
+  "kind": "shrub",
   "at": [
    212073.8,
    164355.8,
    202.3
   ],
-  "tall": 1.46,
-  "wide": 1.2,
+  "tall": 1.18,
+  "wide": 1.1,
   "fixture": "built in"
  }
 ]

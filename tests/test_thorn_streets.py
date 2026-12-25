@@ -31,7 +31,9 @@ class Closed(unittest.TestCase):
     def test_a_retaining_wall_has_sides(self):
         """The cut end of a bank is closed by a side face, or it stands as a sheet past a house's corner."""
         import numpy as np
-        self.m.shade(np.zeros((1, 3))); m = self.m.Mesh(); self.m.bank(m, sh.box(-43.9, -58, -41.6, -54.2))
+        g, e = self.m.G, dict(self.m._edge); self.m.G = lambda x, y: 10+4*np.asarray(x, float); self.m._edge['solid'] = sh.box(50, 50, 51, 51)
+        try: m = self.m.Mesh(); self.m.bank(m, sh.box(0, 0, 2, 4))
+        finally: self.m.G = g; self.m._edge.clear(); self.m._edge.update(e)
         P = np.concatenate([r[0] for r in m.parts['ashlar']]); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]+1e-9
         self.assertGreater(int((np.abs(n[:, 2]) < .01).sum()), 6)
 

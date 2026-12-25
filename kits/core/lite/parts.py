@@ -199,8 +199,8 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             ed = lambda r: np.min([(r-o[x]) @ np.array([-(o[(x+1) % n]-o[x])[1], (o[(x+1) % n]-o[x])[0]])/np.hypot(*(o[(x+1) % n]-o[x])) for x in use], 0)
 
             def turns(a_, b_):
-                """Along a gable, where the slope over it bends: a straight board from one even mark to the next leaves a slit under every bend."""
-                t_ = np.linspace(0, 1, 2001); d_ = np.maximum(ed(a_+(b_-a_)*t_[:, None]), 0); c_ = [0., 1., t_[d_.argmax()]]+([] if not lift else list(np.linspace(0, 1, 9)))
+                """Along a gable, where the slope over it bends: the board turns there and nowhere else, or a slit opens between the two."""
+                t_ = np.linspace(0, 1, 2001); d_ = np.maximum(ed(a_+(b_-a_)*t_[:, None]), 0); c_ = [0., 1., t_[d_.argmax()]]
                 for h_ in bands: s_ = d_-h_; k_ = np.flatnonzero(s_[:-1]*s_[1:] < 0); c_ += list(t_[k_]+(t_[1]-t_[0])*s_[k_]/(s_[k_]-s_[k_+1]))
                 c_ = np.sort(c_); return c_[np.r_[True, np.diff(c_) > .002]] if c_[-1]-c_[-2] > .002 else np.r_[c_[:-1][np.r_[True, np.diff(c_[:-1]) > .002]][:-1], 1.]
             t = turns(a, b); q = a+(b-a)*t[:, None]; zt = up(q, np.maximum(ed(q), 0))

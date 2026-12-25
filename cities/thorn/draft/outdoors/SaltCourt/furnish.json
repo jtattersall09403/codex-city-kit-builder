@@ -1,7 +1,7 @@
 {
  "room": "SaltCourt",
  "about": "salt in crates and sacks at every door, weighed in the open",
- "table": "4458346f72b7",
+ "table": "8464aa6e967f",
  "things": [
   {
    "id": "shelf-1-goods",
@@ -33,14 +33,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the salt traders",
-   "why": "water or oil, by the wall",
-   "pose": [
-    -19.603,
-    7.408,
-    -0.021,
-    6.0645
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -49,6 +42,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }
