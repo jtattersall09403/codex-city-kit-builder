@@ -1,16 +1,13 @@
-{"room": "Canal22", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+{"room": "Canal22", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
   {"id": "loose-1", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.433, 0.988, 0.82, 0.067], "owner": "Quen-Sulei"},
   {"id": "loose-2", "edid": "RuinedBook", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.178, 0.924, 0.849, 1.0133], "owner": "Quen-Sulei"},
   {"id": "loose-3", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.031, 0.865, 0.82, 2.561], "owner": "Quen-Sulei"},
-  {"id": "loose-4", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.049, 0.928, 1.034, 4.3984], "owner": "Quen-Sulei"},
+  {"id": "loose-4", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [0.04, 1.018, 0.83, 2.8276], "owner": "Quen-Sulei"},
   {"id": "loose-5", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.549, 1.019, 0.82, 1.6049], "owner": "Quen-Sulei"},
-  {"id": "loose-6", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.533, 0.958, 1.034, 4.433], "owner": "Quen-Sulei"},
+  {"id": "loose-6", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [-0.493, 0.879, 0.83, 2.8622], "owner": "Quen-Sulei"},
   {"id": "loose-7", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.11, 0.813, 0.82, 3.602], "owner": "Quen-Sulei"},
-  {"id": "loose-8", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.162, 0.774, 1.034, 4.5627], "owner": "Quen-Sulei"},
-  {"id": "loose-9", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.045, 0.676, 0.849, 6.1077], "owner": "Quen-Sulei"},
-  {"id": "loose-10", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.017, 1.034, 0.82, 0.4456], "owner": "Quen-Sulei"},
-  {"id": "loose-11", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.028, 0.964, 1.034, 4.3275], "owner": "Quen-Sulei"},
-  {"id": "loose-12", "edid": "GlazedCandles01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.595, 0.844, 0.82, 4.2393], "owner": "Quen-Sulei"},
-  {"id": "loose-13", "edid": "PaperRoll", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-0.719, 1.352, 1.679, 2.7848], "owner": "Quen-Sulei"}
+  {"id": "loose-8", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [0.145, 0.71, 0.83, 2.9919], "owner": "Quen-Sulei"},
+  {"id": "loose-9", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.038, 0.647, 0.849, 6.1077], "owner": "Quen-Sulei"},
+  {"id": "loose-10", "edid": "PaperRoll", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-0.918, 1.405, 1.679, 5.8705], "owner": "Quen-Sulei"}
  ]}

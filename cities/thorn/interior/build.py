@@ -48,11 +48,13 @@ def fabric(c):
             for i in range(r.n): shells.zone(w, r.face(i), top, r.h, q['field'], [shells.opening_line(q['arch'], h) for h in r.holes[i]], 0., col=lambda s, y: np.full((len(s), 3), .8)*np.array(q.get('tint', (1, 1, 1.))), base=r.z % 4, corner=0)
         fl = shells.floor(r, look)
         for st in r.stairs:
+            f0 = st.flights[0]
+            if st.open < 3 and f0[4] > 5 and r.poly.exterior.distance(Point(np.asarray(f0[0])-np.asarray(f0[8])*.12)) < .82: st.open = 3; st.pinched = True          # the foot stands close to a wall: its first steps have no parapet and are entered from the side
             m, sol = shells.stair(r, st, look); emit(c, f'{name}_Stair{r.stairs.index(st)}', m, o)
             for a, b, p, e, z0, z1 in sol:          # its parapet, as a sloped wall
                 if q['rib'] in ('beam', 'reeds') or math.dist(a, b) < .3: continue
                 w_ = (np.asarray(a)-p)/math.dist(a, p); K = [[*(np.asarray(k_)+w_*y_), zz+h_] for h_ in (0., .86) for k_, zz in ((a, z0), (b, z1)) for y_ in (.05, -.12)]; c.solids.append(np.array(K)-o)
-            for a, b, p, e, z0, z1 in sol: c.solids.append(np.array([[*a, z0], [*p, z0], [*b, z1], [*e, z1], [*a, z0-.3], [*p, z0-.3], [*b, z1-.35], [*e, z1-.35]])-o)
+            for a, b, p, e, z0, z1 in sol: d0, d1 = (z0-.3, z1-.35) if not st.solid else (st.z0-.05,)*2; c.solids.append(np.array([[*a, z0], [*p, z0], [*b, z1], [*e, z1], [*a, d0], [*p, d0], [*b, d1], [*e, d1]])-o)          # a stair walled in below is solid to the floor
             for x, (t, z, _) in enumerate(st.treads):          # landings, and the open steps at the foot
                 if x < st.open: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), st.z0-o[2], z-o[2])
                 elif len(st.flights) > 1 and x == st.flights[0][4]: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), z-.25-o[2], z-o[2])

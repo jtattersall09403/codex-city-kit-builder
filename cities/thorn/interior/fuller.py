@@ -145,6 +145,7 @@ class Fill:
     def bad(self, t, row, r):
         """What the check does not ask and a person sees."""
         z = r['floor']; g = Polygon(r['outline']).buffer(.06)
+        if deep(self.world, t.t.piece, t.t.pose) > .03: return 'in the stone'
         if abs(t.lo-z) > .3 or not g.contains(t.plan.centroid) or t.plan.difference(g).area > .05*t.plan.area: return 'another room'
         if any(abs(f-z) < .6 and q.intersects(t.plan) for q, f in self.keepfree+self.fronts): return 'kept clear'
         if row['role'] != 'seat' and any(abs(u['at'][2]-z) < .6 and t.plan.distance(Point(u['at'][:2])) < .40 for u in self.rec['uses']): return 'where somebody stands'
@@ -314,10 +315,118 @@ def clear(k):
     return k, moved, out, *F.rehang(k)[1:]
 
 
-def put(k):
+def deep(W, piece, pose):
+    """How far a piece goes into what is drawn of the room: a wall's foot, a pier, a parapet. Cast from the middle of each outline to its corners at half its height."""
+    from furnish.put import Thing
+    t = Thing({'id': ''}, piece, pose); most = 0.
+    for lo, hi, O in t.layers():
+        for o in O:
+            o = np.asarray(o); c = o.mean(0); v = o-c; L = np.hypot(*v.T); at = np.array([*c, (lo+hi)/2])
+            for d, l in zip(v, L):
+                if l > .02: most = max(most, l-float(W.cast(at[None], np.r_[d/l, 0])[0]))
+    return most
+
+
+def nudge(k):
+    """What stands in the drawn stone goes clear of it: a little along or off its wall, else to another place in the room, and out if the house can do without it."""
+    if k in STILL: return k, [], [], []
+    G = Fill(k, False); rows = G.f['things']; moved, out, left = [], [], []; LEAST = .03; of = lambda r: (r.get('put') or {})
+    def laid(rows, only=None):
+        room = F.Room(G.rec, G.world, G.P); d = {}
+        for r in (r for r in rows if 'piece' in r):
+            try: t = room.put(r)
+            except F.U.Unput: d[r['id']] = 9.; continue
+            if t.piece['kind'] not in ('rug', 'over') and (only is None or r['id'] in only): d[r['id']] = deep(G.world, t.piece, t.pose)
+        return d, room
+    def with_(i, rows):
+        s = {i}
+        while m := {q['id'] for q in rows if q['id'] not in s and any(of(q).get(a) in s for a in ('on', 'in', 'at', 'beside', 'over'))}: s |= m
+        return s
+    now, _ = laid(rows); base = len(G.faults(rows))
+    for i in sorted((i for i, v in now.items() if v > LEAST), key=lambda i: -now[i]):
+        row = next((q for q in rows if q['id'] == i), None)
+        if row is None or laid(rows)[0].get(i, 0) <= LEAST: continue
+        now = laid(rows)[0]; w = of(row); s = with_(i, rows); S = (0, .05, -.05, .1, -.1, .15, -.15, .2, -.2, .25, -.25, .3, -.3); alts = []
+        if 'fills' in w: alts = sorted((dict(w, slide=a, back=b) for a in S for b in S), key=lambda q: abs(q['slide'])+abs(q['back']))
+        elif 'against' in w or 'corner' in w: alts = [dict(w, off=round(w.get('off', 0)+a, 2)) for a in (.04, .08, .12, .16, .2, .26)]
+        elif 'at' in w: alts = [dict(w, slide=round(w.get('slide', 0)+a, 2)) for a in S[1:]]
+        elif 'hung' in w: al = w.get('along', .5); alts = [dict(w, along=round(al+a, 3)) for a in S[1:]+(.4, -.4, .5, -.5) if isinstance(al, (int, float)) and 0 <= al+a <= 1]+[dict(w, height=round(w.get('height', 1.6)+a, 2)) for a in (.1, .2, -.1, -.2, .3)]
+        r = next((r for r in G.rec['rooms'] if i in G.fit.L and abs(r['floor']-G.fit.L[i].lo) < .7 and Polygon(r['outline']).buffer(.2).contains(G.fit.L[i].plan.centroid)), None)
+        if r and 'against' in w or r and 'middle' in w: alts += G.walls_of(r, G.P[row['piece']])[:24]
+        asked = 0
+        for put in alts:
+            if asked > 14: break
+            new = [dict(q, put={a: b for a, b in put.items() if b != 0 or a not in ('slide', 'back', 'off')}) if q['id'] == i else q for q in rows]; new = [{a: b for a, b in q.items() if a != 'pose'} if q['id'] in s else q for q in new]; d, room = laid(new, s)
+            if d.get(i, 9) > LEAST or any(d.get(x, 0) > max(LEAST, now.get(x, 0)) for x in s): continue
+            asked += 1
+            if len(G.faults(new)) > base: continue
+            rows = [dict(q, pose=[round(float(v), 4) for v in room.things[q['id']].pose]) if q['id'] in s and q['id'] in room.things and 'piece' in q else q for q in new]; rows = [{**{a: q[a] for a in q if a not in ('pose', 'form')}, 'pose': q['pose'], **({'form': q['form']} if 'form' in q else {})} if q['id'] in s and 'pose' in q else q for q in rows]; moved.append(i); break
+        if i not in moved:
+            less = [q for q in rows if q['id'] not in s]
+            if not any(q.get('must') for q in rows if q['id'] in s) and len(G.faults(less)) <= base: rows = less; out.append(i)
+            else: left.append((i, row['piece'], round(now[i], 2)))
+        G.f['things'] = rows; G.lay(rows)
+    if moved or out: G.path.write_text(F.text(G.f))
+    return k, moved, out, left
+
+
+def heal(k):
+    """After the building itself has changed: what has a fault is set down elsewhere, or goes if the house can do without it; a wall left blank is hung."""
+    if k in STILL and k.startswith('Moth'): return k, [], [], []
+    G = Fill(k, False); of = lambda q: q.get('put') or {}; out, moved, stuck = [], [], set()
+    def poses(rows):
+        room = F.Room(G.rec, G.world, G.P); T = {}
+        for q in rows:
+            if 'piece' in q:
+                try: T[q['id']] = [round(float(v), 4) for v in room.put(q).pose]
+                except F.U.Unput: pass
+        return [dict(q, pose=T[q['id']]) if q['id'] in T else q for q in rows]
+    def less(rows, i):
+        s = {i}
+        while m := {q['id'] for q in rows if q['id'] not in s and any(of(q).get(a) in s for a in ('on', 'in', 'at', 'beside', 'over'))}: s |= m
+        return [q for q in rows if q['id'] not in s], [q for q in rows if q['id'] in s]
+    rows = G.f['things']
+    for _ in range(40):
+        bad = [x for x in G.faults(rows) if 'blank for' not in str(x[1])]; ids = {q['id']: q for q in rows}
+        if not bad: break
+        said = [i for x in bad for i in [x[0], *re.findall(r'[a-z]+-[a-z]+', str(x[1]))] if i in ids and i not in stuck]; c = [i for i in dict.fromkeys(said) if not any(q.get('must') for q in less(rows, i)[1])]
+        if c:
+            n = {i: len([x for x in G.faults(less(rows, i)[0]) if 'blank for' not in str(x[1])]) for i in c[:10]}; b = min(n, key=lambda i: (n[i], not i.startswith(GIVES)))
+            if n[b] < len(bad): rows, went = less(rows, b); out += went; continue
+        m = next((i for i in dict.fromkeys(said) if ids[i].get('must') and 'piece' in ids[i] and not {'on', 'hung'} & set(of(ids[i]))), None)
+        if m is None: break
+        rest, s = less(rows, m); G.f['things'] = rest; G.lay(rest); row = next(q for q in s if q['id'] == m); home = next((r for r in G.rec['rooms'] if 'pose' in row and abs(r['floor']-row['pose'][2]) < .7 and Polygon(r['outline']).buffer(.2).contains(Point(row['pose'][:2]))), None); got = None
+        for r in sorted(G.rec['rooms'], key=lambda r: r is not home):
+            for put in G.walls_of(r, G.P[row['piece']])[:40]:
+                new = rest+[dict(q, put=put) if q['id'] == m else q for q in [{a: b for a, b in q.items() if a != 'pose'} for q in s]]; f = [x for x in G.faults(new) if 'blank for' not in str(x[1])]
+                if len(f) < len(bad) and not any(x[0] in {q['id'] for q in s} for x in f): got = new; break
+            if got: break
+        if got: rows = got; moved.append(m)
+        else: stuck.add(m)
+    rows = poses(rows); G.f['things'] = rows; G.lay(rows); back = []
+    for q in out:
+        if 'piece' not in q or q['id'].startswith('part-') or {'on', 'at', 'in', 'beside', 'over', 'hung'} & set(of(q)): continue
+        q = {a: b for a, b in q.items() if a != 'pose'}
+        for r, put in ((r, put) for r in G.rec['rooms'] for put in G.walls_of(r, G.P[q['piece']])[:10]):
+            q['put'] = put
+            if G.one(q, r) == []: rows.append(dict(q, pose=[round(float(v), 4) for v in G.fit.room.things[q['id']].pose])); back.append(q['id']); break
+    for x in [x for x in G.faults(rows) if 'blank for' in str(x[1])]:
+        zone = x[0][5:]; side = re.match(r'its (\w) wall', x[1])[1]; r = G.zones[zone]; had = {q['id'] for q in rows}
+        for piece, why, h, al in ((p, y, h, a) for p, y in (('thorn hanging', 'keeps the damp of that wall off the room'), ('reed woven panel', 'keeps the draught off that wall'), ('dres pegs', 'coats of whoever is in'), ('reed wall shelf', 'kept up out of the wet'), ('reed star', 'made by a child of the house')) for h in (1.5, 1.7, 1.3) for a in (.5, .35, .65, .2, .8, .1, .9)):
+            row = dict(id=next(f'sign-z{i}' for i in range(20) if f'sign-z{i}' not in had), piece=piece, role='dressing', why=why, put={'hung': side, 'in': 'zone:'+zone, 'along': al, 'height': h})
+            try: ok = bool(G.fit.tries(row)[0])
+            except F.U.Unput: ok = False
+            if ok: rows.append(dict(row, pose=[round(float(v), 4) for v in G.fit.room.things[row['id']].pose])); moved.append(row['id']); break
+    G.f['things'] = rows; G.path.write_text(F.text(G.f)); return k, moved, [q['id'] for q in out if q['id'] not in back], F.keep(k)[1]
+
+
+def more(k): return put(k, False)          # what stands stays: only what is wanting is added
+
+
+def put(k, anew=True):
     import told
     if k in STILL: return k, None, None, 0, [], [], 0.
-    t = time.time(); G = Fill(k); a, b = G.run(); n = sum(q['id'].startswith('part-') and 'piece' in q for q in G.f['things']); told.tell(k, [q for q in G.f['things'] if q['id'].startswith('goods-part')]) if False else None
+    t = time.time(); G = Fill(k, anew); a, b = G.run(); n = sum(q['id'].startswith('part-') and 'piece' in q for q in G.f['things']); told.tell(k, [q for q in G.f['things'] if q['id'].startswith('goods-part')]) if False else None
     G.path.write_text(F.text(G.f)); return k, a, b, n, G.went, F.keep(k)[1], time.time()-t
 
 
@@ -325,9 +434,13 @@ if __name__ == '__main__':
     from multiprocessing import Pool
     ks = sys.argv[1:] or sorted(p.stem for p in full.ROOMS.glob('*.json'))
     with Pool(4) as p:
+        if '--nudge' in ks or '--heal' in ks:
+            for r in p.imap_unordered(nudge if '--nudge' in ks else heal, [k for k in ks if k[:2] != '--'] or sorted(q.stem for q in full.ROOMS.glob('*.json')), chunksize=1):
+                if any(r[1:]): print(*r, flush=True)
+            sys.exit()
         if '--clear' in ks:
             for r in p.imap_unordered(clear, [k for k in ks if k != '--clear'] or sorted(q.stem for q in full.ROOMS.glob('*.json')), chunksize=1):
                 if any(r[1:]): print(*r, flush=True)
             sys.exit()
-        for k, a, b, n, went, faults, s in p.imap_unordered(put, ks, chunksize=1):
+        for k, a, b, n, went, faults, s in p.imap_unordered(more if '--more' in ks else put, [k for k in ks if k != '--more'], chunksize=1):
             if a: m = full.MIDDLE[full.kind(k)]; print(f"{k:18s} {full.kind(k):18s} floor {a[0]:4.0%} -> {b[0]:4.0%} of {m[0]:.0%}  walls {a[1]:4.0%} -> {b[1]:4.0%} of {m[2]:.0%}  {n} in, {len(went)} gave way, {s:.0f} s", *[f'\n   {i}: {w}' for i, w in faults], flush=True)

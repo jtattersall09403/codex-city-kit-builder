@@ -510,9 +510,10 @@ class Room:
         o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
         off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
         back = float(w.get('back') or 0)                       # nearer the wall behind it, for the way past its front
-        if not 0 <= back <= .3:
-            raise Unput('`back` is 0 to 0.3 m')
-        return [p['at'][0] - m[0] - look[0] * back, p['at'][1] - m[1] - look[1] * back, p['at'][2] - (off if 0 < off < .08 else 0), a], None
+        slide = float(w.get('slide') or 0)                     # along the wall, off a post or a pier that stands into the spot
+        if not (-.3 <= back <= .3 and -.3 <= slide <= .3):
+            raise Unput('`back` and `slide` are no more than 0.3 m')
+        return [p['at'][0] - m[0] - look[0] * back + t[0] * slide, p['at'][1] - m[1] - look[1] * back + t[1] * slide, p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']

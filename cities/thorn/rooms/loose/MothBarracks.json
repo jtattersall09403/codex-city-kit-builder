@@ -1,4 +1,4 @@
-{"room": "MothBarracks", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+{"room": "MothBarracks", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
   {"id": "loose-1", "edid": "RuinedBook", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-3.545, -0.013, 0.849, 4.6693], "owner": "the garrison"},
   {"id": "loose-2", "edid": "RuinsLinenPile01", "record": "MISC", "on": "table-a", "goods": "goods-a", "pose": [-3.827, 0.197, 0.92, 4.7426], "owner": "the garrison"},

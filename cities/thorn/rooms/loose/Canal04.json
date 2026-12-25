@@ -1,9 +1,13 @@
-{"room": "Canal04", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+{"room": "Canal04", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
   {"id": "loose-1", "edid": "FishToken", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [-1.795, 0.948, 1.63, 3.1181], "owner": "the Vaxeel family"},
   {"id": "loose-2", "edid": "MothWingMonarch", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-1.96, 1.085, 1.63, 1.0675], "owner": "the Vaxeel family"},
-  {"id": "loose-3", "edid": "HawkFeathers", "record": "INGR", "on": "ledge-a", "goods": "goods-b", "pose": [-1.698, 0.848, 1.73, 0.957], "owner": "the Vaxeel family"},
-  {"id": "loose-4", "edid": "LeatherStrips", "record": "MISC", "on": "bench-a", "goods": "goods-c", "pose": [-2.237, 1.785, 4.129, 0.0592], "owner": "the Vaxeel family"},
-  {"id": "loose-5", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.258, 2.248, 4.893, 0.0], "owner": "the Vaxeel family"},
-  {"id": "loose-6", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [-0.99, 0.783, 3.557, 5.8204], "owner": "the Vaxeel family"}
+  {"id": "loose-3", "edid": "Wheat", "record": "INGR", "on": "bench-a", "goods": "goods-c", "laid": "x", "pose": [2.745, -1.029, 4.314, 3.5832], "owner": "the Vaxeel family"},
+  {"id": "loose-4", "edid": "BlacksmithHammer01", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "laid": "x", "pose": [-0.396, 0.328, 3.874, 0.8612], "owner": "the Vaxeel family"},
+  {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "part-ad", "goods": "goods-part-ad", "pose": [-0.476, 0.255, 3.874, 0.9756], "owner": "the Vaxeel family"},
+  {"id": "loose-6", "edid": "Saw01", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "laid": "x", "pose": [-1.063, 0.789, 3.874, 2.55], "owner": "the Vaxeel family"},
+  {"id": "loose-7", "edid": "LeatherStrips", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "pose": [-1.622, 1.151, 3.889, 2.4763], "owner": "the Vaxeel family"},
+  {"id": "loose-8", "edid": "Flagon", "record": "MISC", "on": "part-ad", "goods": "goods-part-ad", "pose": [-0.562, 0.647, 3.86, 0.7409], "owner": "the Vaxeel family"},
+  {"id": "loose-9", "edid": "WallBasketHex04", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.734, 2.279, 4.983, 0.0], "owner": "the Vaxeel family"},
+  {"id": "loose-10", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [1.84, 1.842, 0.257, 1.8858], "owner": "the Vaxeel family"}
  ]}

@@ -43,7 +43,7 @@
   {"id": "part-aa", "piece": "watch shelf", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.242}, "why": "goods a buyer may pick up", "pose": [-5.422, -1.586, 0.0, 1.5708], "form": "thorn:FurnitureWatchShelf"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "the weigh house", "amount": "some", "why": "goods a buyer may pick up"},
   {"id": "part-ab", "piece": "watch press", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.675}, "why": "wet gear goes in here, against orders", "pose": [-5.402, 1.226, 0.0, 1.5708], "form": "thorn:FurnitureWatchPress"},
-  {"id": "part-ac", "piece": "watch shelf", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.001}, "why": "the week's best, at the height of a hand", "pose": [-4.764, 3.617, 0.0, 0.0], "form": "thorn:FurnitureWatchShelf"},
+  {"id": "part-ac", "piece": "watch shelf", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.001}, "why": "the week's best, at the height of a hand", "pose": [-4.743, 3.617, 0.0, 0.0], "form": "thorn:FurnitureWatchShelf"},
   {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "for sale", "owner": "the weigh house", "amount": "some", "why": "the week's best, at the height of a hand"},
   {"id": "part-ad", "piece": "watch open shelf", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.475}, "why": "dearer things, higher up", "pose": [-0.265, 3.757, 0.0, 0.0], "form": "thorn:FurnitureWatchOpenShelf"},
   {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "for sale", "owner": "the weigh house", "amount": "some", "why": "dearer things, higher up"}

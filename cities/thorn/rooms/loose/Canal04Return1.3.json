@@ -1,9 +1,8 @@
-{"room": "Canal04Return1.3", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise), what it lies on, the furnish.json row it belongs to, its owner",
+{"room": "Canal04Return1.3", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
  "loose": [
-  {"id": "loose-1", "edid": "RuinedBook", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.034, -0.507, 0.829, 4.2546], "owner": "Meekus-Ra"},
-  {"id": "loose-2", "edid": "ALPAClutterScrolls05", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [-1.323, -0.199, 0.8, 2.3355], "owner": "Meekus-Ra"},
-  {"id": "loose-3", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.994, -0.292, 0.8, 2.3656], "owner": "Meekus-Ra"},
-  {"id": "loose-4", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.464, -0.451, 0.8, 1.7562], "owner": "Meekus-Ra"},
-  {"id": "loose-5", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.488, -0.39, 1.014, 0.6385], "owner": "Meekus-Ra"},
-  {"id": "loose-6", "edid": "GlazedCandles01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.298, -0.625, 0.8, 2.3355], "owner": "Meekus-Ra"}
+  {"id": "loose-1", "edid": "RuinedBook", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.039, -0.503, 0.829, 4.2546], "owner": "Meekus-Ra"},
+  {"id": "loose-2", "edid": "ALPAClutterScrolls05", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [-1.328, -0.195, 0.8, 2.3355], "owner": "Meekus-Ra"},
+  {"id": "loose-3", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-0.999, -0.288, 0.8, 2.3656], "owner": "Meekus-Ra"},
+  {"id": "loose-4", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [-1.469, -0.447, 0.8, 1.7562], "owner": "Meekus-Ra"},
+  {"id": "loose-5", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [-1.281, -0.643, 0.81, 5.3509], "owner": "Meekus-Ra"}
  ]}

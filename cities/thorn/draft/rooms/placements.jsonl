@@ -121,6 +121,7 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[95.621,-185.496,179.2],"yaw":0.44392,"scale":1.0,"section":"Canal02"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[285.266,-275.688,179.2],"yaw":0.44392,"scale":1.0,"section":"Canal02"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-435.93,92.377,179.2],"yaw":2.25004,"scale":1.0,"section":"Canal02"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[350.7,-306.807,179.2],"yaw":-0.0,"scale":1.0,"section":"Canal02"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[350.7,328.366,179.2],"yaw":3.14159,"scale":1.0,"section":"Canal02"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[437.5,-296.594,136.5],"yaw":-1.5708,"scale":1.0,"section":"Canal02"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-403.262,51.763,136.5],"yaw":0.44392,"scale":1.0,"section":"Canal02"}
@@ -352,6 +353,7 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[19.771,-171.915,397.6],"yaw":1.21766,"scale":1.0,"section":"Canal04.1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-170.281,343.705,397.6],"yaw":1.95962,"scale":1.0,"section":"Canal04.1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[98.33,-385.048,397.6],"yaw":1.12343,"scale":1.0,"section":"Canal04.1"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[112.7,476.928,397.6],"yaw":3.14159,"scale":1.0,"section":"Canal04.1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[86.225,-352.208,367.5],"yaw":1.21766,"scale":1.0,"section":"Canal04.1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[199.5,482.792,367.5],"yaw":-1.5708,"scale":1.0,"section":"Canal04.1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-78.397,94.419,367.5],"yaw":1.21766,"scale":1.0,"section":"Canal04.1"}
@@ -439,7 +441,7 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[199.5,278.242,179.2],"yaw":-1.5708,"scale":1.0,"section":"Canal05"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[199.5,1.477,179.2],"yaw":-0.78008,"scale":1.0,"section":"Canal05"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[199.5,446.717,179.2],"yaw":-1.9397,"scale":1.0,"section":"Canal05"}
-{"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[95.273,554.022,179.2],"yaw":2.47192,"scale":1.0,"section":"Canal05"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[101.054,555.007,179.2],"yaw":-2.8095,"scale":1.0,"section":"Canal05"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-136.981,5.056,179.2],"yaw":0.99084,"scale":1.0,"section":"Canal05"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-87.484,4.53,136.5],"yaw":0.01064,"scale":1.0,"section":"Canal05"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[199.5,-288.262,168.7],"yaw":-1.5708,"scale":1.0,"section":"Canal05"}
@@ -607,6 +609,8 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-57.594,-282.912,179.2],"yaw":0.19926,"scale":1.0,"section":"Canal08"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-169.734,284.52,179.2],"yaw":2.55752,"scale":1.0,"section":"Canal08"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-302.407,-179.833,179.2],"yaw":1.12381,"scale":1.0,"section":"Canal08"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[210.7,-282.912,179.2],"yaw":-0.0,"scale":1.0,"section":"Canal08"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[210.7,236.966,179.2],"yaw":3.14159,"scale":1.0,"section":"Canal08"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-269.715,-65.412,136.5],"yaw":1.8491,"scale":1.0,"section":"Canal08"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[297.5,-228.884,136.5],"yaw":-1.5708,"scale":1.0,"section":"Canal08"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-17.5,-282.912,136.5],"yaw":-0.0,"scale":1.0,"section":"Canal08"}
@@ -651,6 +655,7 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[44.606,-275.912,179.2],"yaw":-0.7854,"scale":1.0,"section":"Canal08Return1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[44.606,173.728,179.2],"yaw":-2.29402,"scale":1.0,"section":"Canal08Return1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-294.7,216.141,179.2],"yaw":3.14159,"scale":1.0,"section":"Canal08Return1"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[-294.7,-275.912,179.2],"yaw":-0.0,"scale":1.0,"section":"Canal08Return1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[44.606,-225.272,136.5],"yaw":-1.5708,"scale":1.0,"section":"Canal08Return1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-381.5,179.088,136.5],"yaw":1.5708,"scale":1.0,"section":"Canal08Return1"}
 {"mesh":"ARGThoInHearth_dres_30_w2","type":"STAT","slot":null,"position":[60.006,-58.912,0.0],"yaw":1.5708,"scale":1.0,"section":"Canal08Return1"}
@@ -698,8 +703,11 @@
 {"mesh":"ARGThoInBasin_dres","type":"STAT","slot":null,"position":[455.705,57.998,0.7],"yaw":-1.34065,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInBench_dres_160","type":"STAT","slot":null,"position":[433.988,-34.692,0.7],"yaw":-1.34065,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-49.597,-91.194,210.7],"yaw":0.60849,"scale":1.0,"section":"Canal09"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[166.029,218.314,210.7],"yaw":-2.5331,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[70.39,-223.18,210.7],"yaw":0.60849,"scale":1.0,"section":"Canal09"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[331.412,151.491,210.7],"yaw":-2.5331,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[190.377,-355.165,210.7],"yaw":0.60849,"scale":1.0,"section":"Canal09"}
+{"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[444.298,9.311,210.7],"yaw":-2.5331,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[302.585,-442.19,137.2],"yaw":0.1974,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[266.744,177.62,137.2],"yaw":-2.7576,"scale":1.0,"section":"Canal09"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-12.566,252.442,137.2],"yaw":1.95479,"scale":1.0,"section":"Canal09"}
@@ -2011,6 +2019,7 @@
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-58.249,-115.002,374.5],"yaw":-0.2823,"scale":1.0,"section":"ResinShop"}
 {"mesh":"ARGThoInCorbel_velothi","type":"STAT","slot":null,"position":[-441.304,-259.843,181.3],"yaw":-0.2783,"scale":1.0,"section":"ResinShop"}
 {"mesh":"ARGThoInCorbel_velothi","type":"STAT","slot":null,"position":[-301.552,-219.914,181.3],"yaw":-1.0637,"scale":1.0,"section":"ResinShop"}
+{"mesh":"ARGThoInCorbelLow_velothi","type":"STAT","slot":null,"position":[-351.344,-45.644,181.3],"yaw":-2.34061,"scale":1.0,"section":"ResinShop"}
 {"mesh":"ARGThoInCorbel_velothi","type":"STAT","slot":null,"position":[-627.089,-312.924,181.3],"yaw":0.80099,"scale":1.0,"section":"ResinShop"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-362.128,-237.221,138.6],"yaw":-0.2783,"scale":1.0,"section":"ResinShop"}
 {"mesh":"ARGThoInCorbel_velothi","type":"STAT","slot":null,"position":[-649.001,-299.383,413.7],"yaw":0.38012,"scale":1.0,"section":"ResinShop"}
