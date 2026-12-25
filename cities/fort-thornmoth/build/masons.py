@@ -228,5 +228,12 @@ def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
     for s, g in ((s, g) for s in np.linspace(s0+.1, s1-.1, N) for g in (-1, 1)):          # knee braces, and a stone built into the wall where there is one
         if s0-.05 < s+g*.62 < s1+.05: beam(m, P(s, d, lo-.80), P(s+g*.62, d, lo-.17), .085, .085, .78)
     if N == 2: [m.box('ashlar', P(s, d, lo-.52), (.36, .34, .36), y, .85, 1.12, '') for s in (s0-.12, s1+.12)]
+    if mat == 'tile':          # the round cover tiles, seen from below as a row of ends past the eave; the two outermost run up the verge
+        dn = P(0, d+.4, lo-.1)-P(0, 0, hi); up = np.cross(np.array([*u, 0.]), dn/np.linalg.norm(dn)); up *= np.sign(up[2]); W = np.array([*u, 0.]); n_ = max(2, round((L+.6)/.26)); g = np.random.default_rng(seed)
+        for i in range(n_+1):
+            s = s0-.3+(L+.6)*i/n_; e1 = d+.47+g.uniform(-.015, .02); e0 = 0. if i in (0, n_) else d-.55; at = lambda e: P(s, e, hi)+[0, 0, dn[2]*e/(d+.4)]; A = np.linspace(0, math.pi, 5); R = .085; ring = lambda e, k=1.: [at(e)+W*math.cos(t)*R*k+up*(math.sin(t)*R*k-.01) for t in A]; c = g.uniform(.72, 1.0); Lh = (e1-e0)/TILE[mat]
+            m.grid(mat, np.array([ring(e0), ring(e1)]), np.array([[(.02+.10*j/4, v) for j in range(5)] for v in (0, Lh)]), c, True, float(np.cross(ring(e1)[2]-ring(e0)[2], ring(e0)[3]-ring(e0)[2])@up) > 0); lip, hole = ring(e1), ring(e1, .74)
+            for j in range(4): f = [lip[j], lip[j+1], hole[j+1], hole[j]]; f = f if np.cross(f[1]-f[0], f[2]-f[1])@dn > 0 else f[::-1]; m.quad(mat, *f, [(.02, .02), (.06, .02), (.06, .04), (.02, .04)], c*.9)
+            f = np.array(hole); f = f if np.cross(f[1]-f[0], f[2]-f[1])@dn > 0 else f[::-1]; m.poly(mat, f, np.array([(.05+.02*math.cos(t), .05+.02*math.sin(t)) for t in A]), .22)
     if mat == 'tile': [beam(m, P(s, d-.35, lo+.02), P(s, d+.52, lo-.30), .08, .10, .82) for s in np.arange(s0+.15, s1, .47)]
     trunk(m, P(s0-.35, d, lo-.1), P(s1+.35, d, lo-.1), .09, .08, .85)
