@@ -238,7 +238,8 @@ def blind(placed, P, step=STEP, skin=DEEP):
     n = round(step/FINE); g = (np.arange(n)-(n-1)/2)*FINE; at = np.round(P[:, :2]/step-[.0137/step, .0091/step]).astype(int); near = np.stack(np.meshgrid(g, g, indexing='ij'), -1).reshape(-1, 2); far = np.stack(np.meshgrid(np.arange(n), np.arange(n), indexing='ij'), -1).reshape(-1, 2)
     Q = np.repeat(P, len(near), axis=0); Q[:, :2] += np.tile(near, (len(P), 1)); key = np.repeat(at*n, len(near), axis=0)+np.tile(far, (len(P), 1)); d, t = _drop(s, Q+[0, 0, UP], 2*UP); k = t >= 0; Q, key, t = Q[k], key[k], t[k]; Q[:, 2] += UP-d[k]
     lift = Q[:, 2]/UP; own = np.unique(np.column_stack((key, np.round(lift))), axis=0, return_index=True)[1]; Q, key, t, lift = Q[own], key[own], t[own], lift[own]
-    bare = ~np.isfinite(_drop(T, Q+[0, 0, KNEE], KNEE+skin)[0]); there = np.column_stack((key, lift))
+    bare = ~np.isfinite(_drop(T, Q+[0, 0, KNEE], KNEE+skin)[0]); k = np.flatnonzero(bare); shut = np.zeros(len(Q), bool); shut[k] = inside(C, Q[k]+body)          # a look beside a wall may begin within it: the wall's underside is no floor
+    Q, key, t, lift, bare = Q[~shut], key[~shut], t[~shut], lift[~shut], bare[~shut]; there = np.column_stack((key, lift))
     block = lambda q: cKDTree(q).query_ball_point(q, 1.2, return_length=True) >= 5          # a foot's breadth, whichever way the floor is turned; 1.2: the next look may be a little up or down
     if not bare.any(): return []
     k = np.flatnonzero(bare); q = there[k]; full = block(q)
