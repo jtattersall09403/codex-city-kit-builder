@@ -56,7 +56,21 @@
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Marcia Tullus"},
   {"id": "own-clerk-s-high-desk", "piece": "clerk's high desk", "role": "table", "why": "the toll book lies here", "user": "Marcia Tullus", "put": {"in": "zone:A", "against": "s", "along": 1}, "pose": [-7.674, 0.733, 0.012, 3.1416], "form": "made:gideon:GidFurnClerksHighDesk"},
   {"id": "own-clerk-s-high-desk-holds", "role": "goods", "put": {"on": "own-clerk-s-high-desk"}, "goods": "papers", "amount": "few", "why": "papers and a quill", "owner": "Marcia Tullus"},
+  {"id": "own-roll-rack", "piece": "roll rack", "role": "dressing", "why": "the toll rolls, back to the last Duke", "put": {"in": "zone:A", "hung": "n", "along": 0.85, "height": 1.45}, "pose": [-1.114, 3.12, 1.002, 0.0], "form": "made:gideon:GidFurnRollRack"},
   {"id": "own-candle-stand", "piece": "candle stand", "role": "dressing", "why": "the counting goes on after dark", "put": {"in": "zone:A", "against": "e", "along": 0.5}, "pose": [7.17, 1.706, 0.012, 4.7124], "form": "Skyrim.esm:05F222"},
-  {"id": "own-roll-rack", "piece": "roll rack", "role": "dressing", "why": "the toll rolls, back to the last Duke", "put": {"in": "zone:A", "hung": "n", "along": 0.85, "height": 1.45}, "pose": [-1.114, 3.12, 1.002, 0.0], "form": "made:gideon:GidFurnRollRack"}
+  {"id": "toll-table", "piece": "long table", "role": "table", "put": {"middle": "confiscated bales", "faces": "s", "by": [-0.98, 0.1]}, "why": "bales are opened and written up on it"},
+  {"id": "toll-table-holds", "role": "goods", "put": {"on": "toll-table"}, "goods": "papers", "owner": "Marcia Tullus", "amount": "full", "why": "a ledger, a knife, a candle, coins"},
+  {"id": "seal-shelf", "piece": "bookcase", "role": "store", "put": {"in": "eel basket tallies", "against": "n", "along": 0.3}, "why": "tallies, by the basket"},
+  {"id": "seal-shelf-holds", "role": "goods", "put": {"on": "seal-shelf"}, "goods": "papers", "owner": "Marcia Tullus", "amount": "full", "why": "ledgers, papers"},
+  {"id": "west-shelf", "piece": "rough open shelf", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.5}, "why": "what nobody came back to pay for"},
+  {"id": "west-shelf-holds", "role": "goods", "put": {"on": "west-shelf"}, "goods": "stores", "owner": "Marcia Tullus", "amount": "full", "why": "a basket, bottles, a lantern"},
+  {"id": "count-table", "piece": "work table", "role": "table", "put": {"middle": "counting desk", "faces": "n", "by": [-0.88, 0.44]}, "why": "coins in stacks of ten"},
+  {"id": "count-table-holds", "role": "goods", "put": {"on": "count-table"}, "goods": "papers", "owner": "Marcia Tullus", "amount": "full", "why": "coins, a ledger, a candle"},
+  {"id": "gate-table", "piece": "square table", "role": "table", "put": {"middle": "gate gear", "faces": "n", "by": [0.96, -0.19]}, "why": "dice and an unfinished game"},
+  {"id": "gate-table-holds", "role": "goods", "put": {"on": "gate-table"}, "goods": "household", "owner": "Marcia Tullus", "amount": "full", "why": "cards, cups, coins, bread"},
+  {"id": "gate-armour", "piece": "armour stand", "role": "store", "put": {"in": "gate gear", "against": "s", "along": 0.8}, "why": "one harness between the two of them"},
+  {"id": "lantern-shelf", "piece": "mid shelf", "role": "store", "put": {"in": "lanterns", "against": "s", "along": 0.6}, "why": "lanterns, trimmed for the night"},
+  {"id": "lantern-shelf-holds", "role": "goods", "put": {"on": "lantern-shelf"}, "goods": "tools", "owner": "Marcia Tullus", "amount": "full", "why": "a lantern, candles, a bottle"},
+  {"id": "his-wardrobe", "piece": "wardrobe", "role": "container", "put": {"in": "his end", "against": "e", "along": 0.2}, "owner": "Marcia Tullus", "contents": "household", "lock": 0, "why": "two coats"}
  ],
  "left_free": [{"id": "gate-gear-weapon-rack-full", "at": "gate-gear-weapon-rack", "why": "its weapons are fixed to it"}, {"id": "board-wall", "at": "zone:A", "wall": "n", "why": "the long boards on this wall are built, with the tally sticks and lost things on them"}]}

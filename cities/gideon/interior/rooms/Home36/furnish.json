@@ -34,6 +34,18 @@
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0.43, "height": 1.05}, "pose": [-0.539, 1.332, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
   {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "the good plates", "owner": "Aurelia Hul-Keeth"},
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:B", "hung": "n", "along": 0, "height": 1.2}, "pose": [-1.784, 1.247, 4.281, 0.0], "form": "made:gideon:GidFurnLetterRack"},
-  {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Aurelia Hul-Keeth"}
+  {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Aurelia Hul-Keeth"},
+  {"id": "petition-table", "piece": "narrow table", "role": "table", "put": {"in": "petitioners", "against": "s", "along": 0.3}, "why": "petitions, under a stone"},
+  {"id": "petition-table-holds", "role": "goods", "put": {"on": "petition-table"}, "goods": "papers", "owner": "Aurelia Hul-Keeth", "amount": "full", "why": "petitions, letters, a candle, ink"},
+  {"id": "spice-cabinet", "piece": "chest of drawers", "role": "container", "put": {"in": "ink trough", "against": "s", "along": 0.5}, "owner": "Aurelia Hul-Keeth", "contents": "household", "lock": 0, "why": "spice boxes from her family"},
+  {"id": "spice-cabinet-holds", "role": "goods", "put": {"on": "spice-cabinet"}, "goods": "household", "owner": "Aurelia Hul-Keeth", "amount": "full", "why": "sugar, a silver box, a jug"},
+  {"id": "family-shelf", "piece": "fine bookcase", "role": "store", "put": {"in": "family cabinet", "against": "e", "along": 0.5}, "why": "her family's plate, and their portraits in small"},
+  {"id": "family-shelf-holds", "role": "goods", "put": {"on": "family-shelf"}, "goods": "household", "owner": "Aurelia Hul-Keeth", "amount": "full", "why": "a silver cup, plates, a statue, a book"},
+  {"id": "council-desk", "piece": "desk", "role": "table", "put": {"in": "council papers", "against": "s", "along": 0.6}, "why": "what the council will hear tomorrow"},
+  {"id": "council-desk-holds", "role": "goods", "put": {"on": "council-desk"}, "goods": "papers", "owner": "Aurelia Hul-Keeth", "amount": "full", "why": "papers, a ledger, ink, a candle"},
+  {"id": "council-chair", "piece": "fine chair", "role": "seat", "put": {"at": "council-desk", "side": "front"}, "why": "her seat at the papers"},
+  {"id": "upper-books", "piece": "mid shelf", "role": "store", "put": {"in": "writing side", "against": "s", "along": 0.5}, "why": "the books she reads for herself"},
+  {"id": "upper-books-holds", "role": "goods", "put": {"on": "upper-books"}, "goods": "papers", "owner": "Aurelia Hul-Keeth", "amount": "full", "why": "books, a candle"},
+  {"id": "upper-chest", "piece": "fine chest", "role": "container", "put": {"in": "bookcase", "against": "n", "along": 0.8}, "owner": "Aurelia Hul-Keeth", "contents": "household", "lock": 0, "why": "silk, and a ring she does not wear"}
  ],
  "left_free": []}

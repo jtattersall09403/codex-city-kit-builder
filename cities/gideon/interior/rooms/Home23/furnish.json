@@ -33,6 +33,19 @@
   {"id": "wall-painting-5", "piece": "painting", "role": "dressing", "why": "a white tree, left by the last tenant", "put": {"hung": "s", "in": "zone:B", "along": 0.3, "height": 1.6}, "pose": [1.651, -1.349, 4.662, 3.1416], "form": "Wyrmstooth.esp:5A6C6E"},
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "cook side", "hung": "n", "along": 1.0, "height": 1.2}, "pose": [-3.416, 1.317, 0.881, 0.0], "form": "made:gideon:GidFurnLetterRack"},
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Faendir"},
-  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "roads ridden this month", "put": {"in": "zone:A", "hung": "s", "along": 0.75, "height": 1.05}, "pose": [-2.046, -1.338, 0.625, 3.1416], "form": "made:gideon:GidFurnTallyBoard"}
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "roads ridden this month", "put": {"in": "zone:A", "hung": "s", "along": 0.75, "height": 1.05}, "pose": [-2.046, -1.338, 0.625, 3.1416], "form": "made:gideon:GidFurnTallyBoard"},
+  {"id": "packing-table", "piece": "narrow table", "role": "table", "put": {"in": "packing bench", "against": "s", "along": 0.6}, "why": "a satchel half packed"},
+  {"id": "packing-table-holds", "role": "goods", "put": {"on": "packing-table"}, "goods": "tools", "owner": "Faendir", "amount": "full", "why": "bread, a map, a knife, rope"},
+  {"id": "gear-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.7}, "why": "boots, grease, a lantern"},
+  {"id": "gear-shelf-holds", "role": "goods", "put": {"on": "gear-shelf"}, "goods": "tools", "owner": "Faendir", "amount": "full", "why": "boots, a lantern, a bottle, rope"},
+  {"id": "fire-chair", "piece": "back bench", "role": "seat", "put": {"in": "cook side", "against": "s", "along": 0.5}, "why": "wet boots come off here"},
+  {"id": "letters-table", "piece": "desk", "role": "table", "put": {"in": "letters by road", "against": "s", "along": 0.5}, "why": "letters in heaps, a heap to a road"},
+  {"id": "letters-table-holds", "role": "goods", "put": {"on": "letters-table"}, "goods": "papers", "owner": "Faendir", "amount": "full", "why": "letters, a map, a candle, ink"},
+  {"id": "letters-seat", "piece": "rush chair", "role": "seat", "put": {"at": "letters-table", "side": "front"}, "why": "a seat at the sorting"},
+  {"id": "letters-shelf", "piece": "low shelf", "role": "store", "put": {"in": "letters by road", "against": "s", "along": 0.95}, "why": "the slow roads"},
+  {"id": "letters-shelf-holds", "role": "goods", "put": {"on": "letters-shelf"}, "goods": "papers", "owner": "Faendir", "amount": "full", "why": "letters, books"},
+  {"id": "lost-chest", "piece": "crate", "role": "store", "put": {"in": "lost letters", "against": "n", "along": 0.8}, "why": "parcels with no such street"},
+  {"id": "bed-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "zone:B", "against": "s", "along": 0.85}, "why": "three shirts and a razor"},
+  {"id": "bed-shelf-holds", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "Faendir", "amount": "full", "why": "a cup, a candle"}
  ],
  "left_free": []}

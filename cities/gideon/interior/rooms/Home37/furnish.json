@@ -27,6 +27,20 @@
   {"id": "wall-tapestry-6", "piece": "tapestry", "role": "dressing", "why": "hide, tooled all over", "put": {"hung": "n", "in": "zone:A", "along": 0.4, "height": 1.55}, "pose": [-2.578, 1.429, 0.519, 0.0], "form": "Journey to Baan Malur.esp:230F4C"},
   {"id": "hides-to-season-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "hides to season", "hung": "e", "along": 0.95}, "pose": [4.555, -1.172, 4.84, 4.7124], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:B", "hung": "w", "along": 0, "height": 1.35}, "pose": [-4.532, -0.814, 4.62, 1.5708], "form": "made:gideon:GidFurnPegShelf"},
-  {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a hammer and a small box", "owner": "Uta-Meeh"}
+  {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a hammer and a small box", "owner": "Uta-Meeh"},
+  {"id": "boot-table", "piece": "work table", "role": "table", "put": {"in": "boot bench", "against": "s", "along": 0.6}, "why": "boots, from cut to laced"},
+  {"id": "boot-table-holds", "role": "goods", "put": {"on": "boot-table"}, "goods": "tools", "owner": "Uta-Meeh", "amount": "full", "why": "boots, a hammer, leather, a knife"},
+  {"id": "watch-shelf", "piece": "open shelf", "role": "store", "put": {"in": "boots for the watch", "against": "s", "along": 0.3}, "why": "twelve pairs, all one pattern"},
+  {"id": "watch-shelf-holds", "role": "goods", "put": {"on": "watch-shelf"}, "goods": "for sale", "owner": "Uta-Meeh", "amount": "full", "why": "boots, gloves"},
+  {"id": "hide-shelf", "piece": "rough open shelf", "role": "store", "put": {"in": "hides", "against": "n", "along": 0.4}, "why": "hides by the beast"},
+  {"id": "hide-shelf-holds", "role": "goods", "put": {"on": "hide-shelf"}, "goods": "stores", "owner": "Uta-Meeh", "amount": "full", "why": "hides, pelts, leather"},
+  {"id": "last-chest", "piece": "crate", "role": "store", "put": {"in": "wall of lasts", "against": "e", "along": 0.2}, "why": "lasts of people who have moved away"},
+  {"id": "finished-table", "piece": "narrow table", "role": "table", "put": {"in": "finished pairs", "against": "s", "along": 0.5}, "why": "finished, each pair with a name in it"},
+  {"id": "finished-table-holds", "role": "goods", "put": {"on": "finished-table"}, "goods": "for sale", "owner": "Uta-Meeh", "amount": "full", "why": "boots, shoes, gloves"},
+  {"id": "thread-shelf", "piece": "mid shelf", "role": "store", "put": {"in": "zone:B", "against": "s", "along": 0.9}, "why": "wax by the pound"},
+  {"id": "thread-shelf-holds", "role": "goods", "put": {"on": "thread-shelf"}, "goods": "tools", "owner": "Uta-Meeh", "amount": "full", "why": "wax, cord, jars, a knife"},
+  {"id": "season-crate", "piece": "crate", "role": "store", "put": {"in": "hides to season", "against": "s", "along": 0.5}, "why": "hides in salt"},
+  {"id": "upper-dresser", "piece": "dresser", "role": "container", "put": {"in": "zone:B", "against": "s", "along": 0.2}, "owner": "Uta-Meeh", "contents": "household", "lock": 0, "why": "aprons, and one white blouse"},
+  {"id": "upper-dresser-holds", "role": "goods", "put": {"on": "upper-dresser"}, "goods": "household", "owner": "Uta-Meeh", "amount": "full", "why": "linen, a candle"}
  ],
  "left_free": []}

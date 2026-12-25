@@ -35,6 +35,20 @@
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "old lamp bench", "hung": "e", "along": 0.75, "height": 1.35}, "pose": [2.932, -2.062, 1.22, 4.7124], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a hammer and tongs", "owner": "Gaxeel Ironhand"},
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0, "height": 1.05}, "pose": [-2.461, 2.925, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
-  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Gaxeel Ironhand"}
+  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Gaxeel Ironhand"},
+  {"id": "lamp-table", "piece": "work table", "role": "table", "put": {"middle": "old lamp bench", "faces": "s", "by": [0.6, 0.35]}, "why": "lamps in pieces, as they were left"},
+  {"id": "lamp-table-holds", "role": "goods", "put": {"on": "lamp-table"}, "goods": "tools", "owner": "Gaxeel Ironhand", "amount": "full", "why": "a lantern, a hammer, tongs, a file"},
+  {"id": "iron-shelf", "piece": "rough open shelf", "role": "store", "put": {"in": "iron from upriver", "against": "n", "along": 0.8}, "why": "bar and plate, too good to leave at the forge"},
+  {"id": "iron-shelf-holds", "role": "goods", "put": {"on": "iron-shelf"}, "goods": "tools", "owner": "Gaxeel Ironhand", "amount": "full", "why": "ingots, a hammer, tongs, nails"},
+  {"id": "kitchen-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.85}, "why": "one pot, one pan, and lamp oil"},
+  {"id": "kitchen-shelf-holds", "role": "goods", "put": {"on": "kitchen-shelf"}, "goods": "kitchen", "owner": "Gaxeel Ironhand", "amount": "full", "why": "a pot, bread, a jug"},
+  {"id": "shield-stand", "piece": "armour stand", "role": "store", "put": {"in": "shield wall", "against": "e", "along": 0.1}, "why": "the harness he made for his master's test"},
+  {"id": "drawing-table", "piece": "square table", "role": "table", "put": {"middle": "drawings", "faces": "e"}, "why": "drawings held flat with files"},
+  {"id": "drawing-table-holds", "role": "goods", "put": {"on": "drawing-table"}, "goods": "papers", "owner": "Gaxeel Ironhand", "amount": "full", "why": "drawings, a book, a candle, ink"},
+  {"id": "drawing-chair", "piece": "chair", "role": "seat", "put": {"at": "drawing-table", "side": "front"}, "why": "his seat at the drawings"},
+  {"id": "tool-rack", "piece": "mid shelf", "role": "store", "put": {"in": "zone:B", "against": "w", "along": 0.9}, "why": "tools in the order of a day's work"},
+  {"id": "tool-rack-holds", "role": "goods", "put": {"on": "tool-rack"}, "goods": "tools", "owner": "Gaxeel Ironhand", "amount": "full", "why": "a hammer, tongs, a chisel, a mallet"},
+  {"id": "river-crate", "piece": "crate", "role": "store", "put": {"in": "river things", "against": "e", "along": 0.9}, "why": "what he pulls out of the water"},
+  {"id": "bed-wardrobe", "piece": "wardrobe", "role": "container", "put": {"in": "river things", "against": "n", "along": 0.5}, "owner": "Gaxeel Ironhand", "contents": "household", "lock": 0, "why": "leather, mostly"}
  ],
  "left_free": []}

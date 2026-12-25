@@ -31,6 +31,19 @@
   {"id": "clothes-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "candle lantern", "put": {"over": "clothes", "where": [0.8, 0.5]}, "pose": [-0.514, 0.7, 5.566, 0.0], "form": "Skyrim.esm:02D847"},
   {"id": "own-clerk-s-high-desk", "piece": "clerk's high desk", "role": "table", "why": "he writes standing", "user": "Nuxal-Tei", "put": {"in": "zone:A", "against": "s", "along": 0.88}, "pose": [-3.847, 0.733, 0.012, 3.1416], "form": "made:gideon:GidFurnClerksHighDesk"},
   {"id": "own-clerk-s-high-desk-holds", "role": "goods", "put": {"on": "own-clerk-s-high-desk"}, "goods": "papers", "amount": "few", "why": "the cargo ledger, an invoice and a quill", "owner": "Nuxal-Tei"},
-  {"id": "own-sea-chart", "piece": "sea chart", "role": "dressing", "why": "the bay and the river mouths; she knows it by heart and he does not", "put": {"in": "zone:A", "hung": "n", "along": 0.75, "height": 1.62}, "pose": [2.046, 3.196, 0.951, 0.0], "form": "made:gideon:GidFurnSeaChart"}
+  {"id": "own-sea-chart", "piece": "sea chart", "role": "dressing", "why": "the bay and the river mouths; she knows it by heart and he does not", "put": {"in": "zone:A", "hung": "n", "along": 0.75, "height": 1.62}, "pose": [2.046, 3.196, 0.951, 0.0], "form": "made:gideon:GidFurnSeaChart"},
+  {"id": "ledger-desk", "piece": "desk", "role": "table", "put": {"in": "her ledgers", "against": "s", "along": 0.3}, "why": "her side of the Company's books"},
+  {"id": "ledger-desk-holds", "role": "goods", "put": {"on": "ledger-desk"}, "goods": "papers", "owner": "Nuxal-Tei", "amount": "full", "why": "a ledger, papers, ink, a candle"},
+  {"id": "sample-shelf", "piece": "bookcase", "role": "store", "put": {"in": "cargo samples", "against": "w", "along": 0.4}, "why": "a jar from every cargo"},
+  {"id": "sample-shelf-holds", "role": "goods", "put": {"on": "sample-shelf"}, "goods": "for sale", "owner": "Nuxal-Tei", "amount": "full", "why": "jars, a bottle"},
+  {"id": "gift-shelf", "piece": "fine cupboard", "role": "container", "put": {"in": "gifts from captains", "against": "e", "along": 0.4}, "owner": "Nuxal-Tei", "contents": "household", "lock": 0, "why": "gifts, not one of them written down"},
+  {"id": "gift-shelf-holds", "role": "goods", "put": {"on": "gift-shelf"}, "goods": "household", "owner": "Nuxal-Tei", "amount": "full", "why": "a silver cup, plates, a statue, a bottle"},
+  {"id": "dinner-round", "piece": "round table", "role": "table", "put": {"middle": "dinner table", "faces": "n", "by": [-0.82, -0.54]}, "why": "one table, and no ledgers on it"},
+  {"id": "dinner-round-holds", "role": "goods", "put": {"on": "dinner-round"}, "goods": "kitchen", "owner": "Nuxal-Tei", "amount": "full", "why": "plates, cups, bread, a jug"},
+  {"id": "second-cot", "piece": "cot", "role": "bed", "put": {"in": "second bed", "against": "w", "along": 0.3}, "why": "for a captain who has missed the tide"},
+  {"id": "upstairs-desk", "piece": "desk", "role": "table", "put": {"in": "window seat", "against": "s", "along": 0.2}, "why": "his seals and his complaints"},
+  {"id": "upstairs-desk-holds", "role": "goods", "put": {"on": "upstairs-desk"}, "goods": "papers", "owner": "Nuxal-Tei", "amount": "full", "why": "papers, wax, ink, a letter"},
+  {"id": "upstairs-chest", "piece": "dresser", "role": "container", "put": {"in": "clothes", "against": "s", "along": 0.5}, "owner": "Nuxal-Tei", "contents": "household", "lock": 0, "why": "her coats, his uniforms"},
+  {"id": "upstairs-chest-holds", "role": "goods", "put": {"on": "upstairs-chest"}, "goods": "household", "owner": "Nuxal-Tei", "amount": "full", "why": "linen, a candle"}
  ],
  "left_free": []}

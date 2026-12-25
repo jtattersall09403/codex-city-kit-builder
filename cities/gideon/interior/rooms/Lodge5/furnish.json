@@ -28,6 +28,10 @@
   {"id": "net-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "root side", "where": [0.8, 0.5], "foot": 1.96}, "why": "onions", "pose": [2.153, 0.694, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "net-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "fish side", "where": [0.8, 0.4], "foot": 1.96}, "why": "smoked fish", "pose": [2.034, -1.09, 1.96, 0.0], "form": "ware:HungBasket"},
   {"id": "net-3", "piece": "hanging basket", "role": "dressing", "put": {"over": "wash side", "where": [0.2, 0.6], "foot": 1.96}, "why": "dried pods", "pose": [-2.025, 1.098, 1.96, 0.0], "form": "ware:HungBasket"},
-  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "w", "along": 0.0, "height": 0.95}, "pose": [-2.975, -0.143, 0.384, 1.563], "form": "made:gideon:GidFurnRushWallMat"}
+  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "w", "along": 0.0, "height": 0.95}, "pose": [-2.975, -0.143, 0.384, 1.563], "form": "made:gideon:GidFurnRushWallMat"},
+  {"id": "meal-cupboard", "piece": "saxhleel low cupboard", "role": "container", "put": {"in": "meal side", "against": "w", "along": 0.3}, "owner": "the water district", "contents": "household", "lock": 0, "why": "meal, for whoever cooks today"},
+  {"id": "meal-cupboard-holds", "role": "goods", "put": {"on": "meal-cupboard"}, "goods": "kitchen", "owner": "the water district", "amount": "full", "why": "bread, bowls, a jug, garlic"},
+  {"id": "water-urn", "piece": "painted urn", "role": "store", "put": {"in": "water side", "against": "n", "along": 0.7}, "why": "drinking water"},
+  {"id": "root-basket", "piece": "wicker basket", "role": "store", "put": {"in": "root side", "against": "e", "along": 0.7}, "why": "roots"}
  ],
  "left_free": []}

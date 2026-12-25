@@ -32,6 +32,17 @@
   {"id": "firewood-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "firewood", "hung": "n", "along": 0.5}, "pose": [4.201, 3.162, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"},
   {"id": "washing-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "candle lantern", "put": {"over": "washing", "where": [0.2, 0.5]}, "pose": [0.515, 0.7, 5.566, 0.0], "form": "Skyrim.esm:02D847"},
   {"id": "own-weigh-beam", "piece": "weigh beam", "role": "station", "why": "coin is weighed, not counted twice", "user": "Wets-the-Ink", "put": {"in": "zone:A", "against": "s", "along": 0.12}, "pose": [3.895, 0.665, 0.012, 3.1416], "form": "made:gideon:GidFurnWeighBeam"},
-  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "a peg moved for each load", "put": {"in": "zone:A", "hung": "n", "along": 0.2, "height": 1.05}, "pose": [-1.48, 3.198, 0.637, 0.0], "form": "made:gideon:GidFurnTallyBoard"}
+  {"id": "own-tally-board", "piece": "tally board", "role": "dressing", "why": "a peg moved for each load", "put": {"in": "zone:A", "hung": "n", "along": 0.2, "height": 1.05}, "pose": [-1.48, 3.198, 0.637, 0.0], "form": "made:gideon:GidFurnTallyBoard"},
+  {"id": "folio-shelf", "piece": "bookcase", "role": "store", "put": {"in": "old folios", "against": "w", "along": 0.5}, "why": "folios the bank has no room for"},
+  {"id": "folio-shelf-holds", "role": "goods", "put": {"on": "folio-shelf"}, "goods": "papers", "owner": "Wets-the-Ink", "amount": "full", "why": "ledgers, books"},
+  {"id": "ink-desk", "piece": "desk", "role": "table", "put": {"in": "ink-stained desk", "against": "s", "along": 0.3}, "why": "ink on the desk, the wall and the chair"},
+  {"id": "ink-desk-holds", "role": "goods", "put": {"on": "ink-desk"}, "goods": "papers", "owner": "Wets-the-Ink", "amount": "full", "why": "papers, ink, a ledger, quills"},
+  {"id": "eating-round", "piece": "round table", "role": "table", "put": {"middle": "firewood", "faces": "n", "by": [-0.98, 0.0]}, "why": "supper, a neat half and another half"},
+  {"id": "eating-round-holds", "role": "goods", "put": {"on": "eating-round"}, "goods": "kitchen", "owner": "Wets-the-Ink", "amount": "full", "why": "bread, cups, a jug, cheese"},
+  {"id": "neat-shelf", "piece": "low shelf", "role": "store", "put": {"in": "neat desk", "against": "w", "along": 0.8}, "why": "her folios, squared"},
+  {"id": "neat-shelf-holds", "role": "goods", "put": {"on": "neat-shelf"}, "goods": "papers", "owner": "Wets-the-Ink", "amount": "full", "why": "ledgers, a candle, papers"},
+  {"id": "second-cot", "piece": "cot", "role": "bed", "put": {"in": "Yusra's things", "against": "s", "along": 0.2}, "why": "for a sister who visits"},
+  {"id": "wash-dresser", "piece": "dresser", "role": "container", "put": {"in": "washing", "against": "s", "along": 0.5}, "owner": "Wets-the-Ink", "contents": "household", "lock": 0, "why": "shirts, some of them clean"},
+  {"id": "wash-dresser-holds", "role": "goods", "put": {"on": "wash-dresser"}, "goods": "household", "owner": "Wets-the-Ink", "amount": "full", "why": "linen, soap, a cup"}
  ],
  "left_free": []}

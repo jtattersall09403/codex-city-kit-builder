@@ -37,6 +37,8 @@
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:B", "hung": "n", "along": 0.5, "height": 1.35}, "pose": [-1.14, 3.122, 4.62, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "two books and a cup", "owner": "Neetra-Ussa"},
   {"id": "own-small-cutting-slab", "piece": "small cutting slab", "role": "table", "why": "he skins them here", "user": "Neetra-Ussa", "put": {"in": "zone:A", "against": "s", "along": 0.75}, "pose": [-4.184, 0.719, 0.012, 3.1416], "form": "made:gideon:GidFurnSmallCuttingSlab"},
-  {"id": "own-small-cutting-slab-holds", "role": "goods", "put": {"on": "own-small-cutting-slab"}, "goods": "tools", "amount": "few", "why": "a knife", "owner": "Neetra-Ussa"}
+  {"id": "own-small-cutting-slab-holds", "role": "goods", "put": {"on": "own-small-cutting-slab"}, "goods": "tools", "amount": "few", "why": "a knife", "owner": "Neetra-Ussa"},
+  {"id": "sell-shelf", "piece": "narrow shop shelves", "role": "store", "put": {"in": "selling baskets", "against": "e", "along": 0.5}, "why": "what goes on her back in the morning"},
+  {"id": "sell-shelf-holds", "role": "goods", "put": {"on": "sell-shelf"}, "goods": "for sale", "owner": "Neetra-Ussa", "amount": "full", "why": "fish, a basket, a knife"}
  ],
  "left_free": []}

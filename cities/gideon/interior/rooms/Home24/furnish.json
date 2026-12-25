@@ -26,6 +26,15 @@
   {"id": "green-wood-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "green wood", "hung": "n", "along": 0.5}, "pose": [-2.692, 1.352, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-things-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "zone:B", "hung": "s", "along": 0.64}, "pose": [-0.785, -1.356, 4.84, 3.1416], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:B", "hung": "n", "along": 0.75, "height": 1.35}, "pose": [0.386, 1.262, 4.62, 0.0], "form": "made:gideon:GidFurnPegShelf"},
-  {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a knife and a small box", "owner": "Smokes-the-Eel"}
+  {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "tools", "amount": "some", "why": "a knife and a small box", "owner": "Smokes-the-Eel"},
+  {"id": "gut-table", "piece": "small cutting slab", "role": "table", "put": {"middle": "gutting trough", "faces": "n", "by": [0.19, -0.96]}, "why": "where the eels are split"},
+  {"id": "gut-table-holds", "role": "goods", "put": {"on": "gut-table"}, "goods": "kitchen", "owner": "Smokes-the-Eel", "amount": "full", "why": "fish, a knife, a bucket, salt"},
+  {"id": "smoke-rack", "piece": "small cooling rack", "role": "store", "put": {"in": "smoked eels", "against": "e", "along": 0.8}, "why": "this morning's, still warm"},
+  {"id": "smoke-rack-holds", "role": "goods", "put": {"on": "smoke-rack"}, "goods": "for sale", "owner": "Smokes-the-Eel", "amount": "full", "why": "fish, a basket"},
+  {"id": "smoke-barrel", "piece": "store barrel", "role": "container", "put": {"in": "zone:A", "against": "s", "along": 0.6}, "owner": "Smokes-the-Eel", "contents": "household", "lock": 0, "why": "brine"},
+  {"id": "loft-rack", "piece": "cooling rack", "role": "store", "put": {"in": "second smoking", "against": "e", "along": 0.5}, "why": "the slow smoke"},
+  {"id": "loft-rack-holds", "role": "goods", "put": {"on": "loft-rack"}, "goods": "for sale", "owner": "Smokes-the-Eel", "amount": "full", "why": "fish, herbs"},
+  {"id": "loft-table", "piece": "small table", "role": "table", "put": {"in": "hooks and strings", "against": "s", "along": 0.7}, "why": "hooks sorted by size"},
+  {"id": "loft-table-holds", "role": "goods", "put": {"on": "loft-table"}, "goods": "tools", "owner": "Smokes-the-Eel", "amount": "full", "why": "a knife, rope, a bowl"}
  ],
  "left_free": []}

@@ -18,6 +18,11 @@
   {"id": "knives-small-hanging", "piece": "peg shelf", "role": "dressing", "put": {"in": "zone:A", "height": 1.35, "hung": "e", "along": 0.79}, "why": "a ledge over a row of pegs", "pose": [2.932, -0.519, 1.239, 4.7124], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "ledge-goods", "role": "goods", "put": {"on": "ledge"}, "goods": "tools", "owner": "the city", "amount": "full", "why": "fish, a thin knife, a pail of heads"},
   {"id": "own-small-cooling-rack", "piece": "small cooling rack", "role": "store", "why": "the day's catch laid out to drip", "put": {"in": "zone:A", "against": "n", "along": 0.38}, "pose": [-0.592, 1.182, 0.019, 0.0], "form": "made:gideon:GidFurnSmallCoolingRack"},
-  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "for sale", "amount": "some", "why": "fish", "owner": "the city"}
+  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "for sale", "amount": "some", "why": "fish", "owner": "the city"},
+  {"id": "long-cutting-table", "piece": "work table", "role": "table", "put": {"middle": "cutting table", "faces": "n", "by": [0.59, -0.78]}, "why": "the second board, for the small fish"},
+  {"id": "long-cutting-table-holds", "role": "goods", "put": {"on": "long-cutting-table"}, "goods": "kitchen", "owner": "the city", "amount": "full", "why": "fish, a knife, a bucket"},
+  {"id": "crate-ice", "piece": "crate", "role": "store", "put": {"in": "baskets in", "against": "e", "along": 0.1}, "why": "scales and shell"},
+  {"id": "knife-shelf", "piece": "open shelf", "role": "store", "put": {"in": "scraps", "against": "s", "along": 0.5}, "why": "crocks of roe"},
+  {"id": "knife-shelf-holds", "role": "goods", "put": {"on": "knife-shelf"}, "goods": "for sale", "owner": "the city", "amount": "full", "why": "fish, jars, salt, bowls"}
  ],
  "left_free": [{"id": "wet-wall", "at": "zone:A", "wall": "s", "why": "the wall beside the door is where the water and scales are thrown when the room is washed down, so nothing is kept on it"}]}

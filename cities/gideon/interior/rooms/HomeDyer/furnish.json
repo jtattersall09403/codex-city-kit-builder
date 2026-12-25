@@ -31,6 +31,12 @@
   {"id": "wall-small-hanging-7", "piece": "striped wall cloth", "role": "dressing", "why": "over a crack in the plaster", "put": {"hung": "s", "in": "zone:B", "along": 0.5, "height": 1.05}, "pose": [1.273, -1.323, 3.952, 3.1416], "form": "made:gideon:GidFurnStripedWallCloth"},
   {"id": "mordant-jars-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "mordant jars", "hung": "n", "along": 0.95}, "pose": [4.377, 1.358, 4.84, 0.0], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-dye-vat", "piece": "dye vat", "role": "station", "why": "the red vat, a length half wrung over its bar", "user": "Dyes-Her-Hands", "put": {"in": "zone:B", "against": "n", "along": 0.88}, "pose": [4.12, 1.004, 3.4, 0.0], "form": "made:gideon:GidFurnDyeVat"},
+  {"id": "sale-rack", "piece": "cloth rack", "role": "store", "put": {"in": "wet cloth", "against": "e", "along": 0.8}, "why": "what was fetched out this morning"},
+  {"id": "sale-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.1}, "why": "hoods and shirts, by colour"},
+  {"id": "sale-shelf-holds", "role": "goods", "put": {"on": "sale-shelf"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "full", "why": "shirts, hats, robes, gloves"},
+  {"id": "loft-rack", "piece": "cloth rack", "role": "store", "put": {"in": "drying loft", "against": "e", "along": 0.5}, "why": "cloth in the draught"},
+  {"id": "root-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:B", "against": "s", "along": 0.4}, "why": "madder, weld, oak gall"},
+  {"id": "root-shelf-holds", "role": "goods", "put": {"on": "root-shelf"}, "goods": "stores", "owner": "Dyes-Her-Hands", "amount": "full", "why": "roots, bark, jars, flowers"},
   {"id": "more-cloth-rack", "piece": "cloth rack", "role": "store", "why": "yesterday's red", "put": {"in": "zone:A", "against": "n", "along": 0.96}, "pose": [3.911, 1.013, 0.0, 0.0], "form": "Valenwood.esp:03287C"}
  ],
  "left_free": []}

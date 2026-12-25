@@ -36,6 +36,9 @@
   {"id": "own-peg-shelf", "piece": "peg shelf", "role": "dressing", "why": "a ledge over a row of pegs", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.35}, "pose": [0.826, 3.122, 1.232, 0.0], "form": "made:gideon:GidFurnPegShelf"},
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "a bottle and a cup", "owner": "Tsalla-Mei"},
   {"id": "own-small-cooling-rack", "piece": "small cooling rack", "role": "store", "why": "bundles laid flat to dry on the slats", "put": {"in": "zone:A", "against": "s", "along": 0.12}, "pose": [3.898, 0.648, 0.012, 3.1416], "form": "made:gideon:GidFurnSmallCoolingRack"},
-  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "stores", "amount": "some", "why": "dried herbs", "owner": "Tsalla-Mei"}
+  {"id": "own-small-cooling-rack-holds", "role": "goods", "put": {"on": "own-small-cooling-rack"}, "goods": "stores", "amount": "some", "why": "dried herbs", "owner": "Tsalla-Mei"},
+  {"id": "dried-shelf", "piece": "open shelf", "role": "store", "put": {"in": "dried and tied", "against": "w", "along": 0.6}, "why": "dried and tied, by the dozen"},
+  {"id": "dried-shelf-holds", "role": "goods", "put": {"on": "dried-shelf"}, "goods": "for sale", "owner": "Tsalla-Mei", "amount": "full", "why": "herbs, jars, mushrooms"},
+  {"id": "sill-basket", "piece": "wide basket", "role": "store", "put": {"in": "turning sill", "against": "s", "along": 0.8}, "why": "stalks"}
  ],
  "left_free": []}

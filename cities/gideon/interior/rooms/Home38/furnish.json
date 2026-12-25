@@ -33,6 +33,18 @@
   {"id": "wall-painting-5", "piece": "painting", "role": "dressing", "why": "a boat he had to sell", "put": {"in": "zone:B", "hung": "n", "along": 0.0, "height": 1.6}, "pose": [-2.048, 1.349, 4.662, 0.0], "form": "Wyrmstooth.esp:5A6C6E"},
   {"id": "spare-baskets-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "spare baskets", "hung": "n", "along": 0.05}, "pose": [3.928, 1.271, 4.84, 6.036], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0.38, "height": 1.05}, "pose": [-0.939, 1.262, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
-  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Tavius Sharp-Tooth"}
+  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Tavius Sharp-Tooth"},
+  {"id": "scale-table", "piece": "narrow table", "role": "table", "put": {"in": "scales", "against": "s", "along": 0.3}, "why": "every eel is weighed twice"},
+  {"id": "scale-table-holds", "role": "goods", "put": {"on": "scale-table"}, "goods": "for sale", "owner": "Tavius Sharp-Tooth", "amount": "full", "why": "fish, salt, coins, a knife"},
+  {"id": "fish-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.1}, "why": "salt fish in crocks"},
+  {"id": "fish-shelf-holds", "role": "goods", "put": {"on": "fish-shelf"}, "goods": "for sale", "owner": "Tavius Sharp-Tooth", "amount": "full", "why": "fish, jars, salt"},
+  {"id": "fish-barrel", "piece": "store barrel", "role": "container", "put": {"in": "salt fish", "against": "n", "along": 0.7}, "owner": "Tavius Sharp-Tooth", "contents": "household", "lock": 0, "why": "in brine"},
+  {"id": "fish-basket", "piece": "fish basket", "role": "store", "put": {"in": "barrels", "against": "e", "along": 0.5}, "why": "tomorrow's load"},
+  {"id": "receipt-shelf", "piece": "pigeonhole case", "role": "store", "put": {"in": "toll receipts", "against": "s", "along": 0.6}, "why": "receipts, a hole to a year"},
+  {"id": "receipt-shelf-holds", "role": "goods", "put": {"on": "receipt-shelf"}, "goods": "papers", "owner": "Tavius Sharp-Tooth", "amount": "full", "why": "receipts, papers, a ledger"},
+  {"id": "basket-pile", "piece": "wicker basket", "role": "store", "put": {"in": "spare baskets", "against": "n", "along": 0.8}, "why": "for the live ones"},
+  {"id": "loft-table", "piece": "round table", "role": "table", "put": {"middle": "toll receipts", "faces": "n", "by": [-0.6, 0.5]}, "why": "supper, and a complaint half written"},
+  {"id": "loft-table-holds", "role": "goods", "put": {"on": "loft-table"}, "goods": "household", "owner": "Tavius Sharp-Tooth", "amount": "full", "why": "bread, a cup, a letter, a candle"},
+  {"id": "loft-barrel", "piece": "store barrel", "role": "container", "put": {"in": "larder chest", "against": "s", "along": 0.9}, "owner": "Tavius Sharp-Tooth", "contents": "household", "lock": 0, "why": "his own fish, from the good end"}
  ],
  "left_free": []}

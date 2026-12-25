@@ -34,6 +34,17 @@
   {"id": "own-lectern-holds", "role": "goods", "put": {"on": "own-lectern"}, "goods": "papers", "amount": "few", "why": "a quill", "owner": "Lucan Severinus"},
   {"id": "own-letter-rack", "piece": "letter rack", "role": "dressing", "why": "letters, a hole to a name", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 1.2}, "pose": [0.526, 1.322, 0.881, 0.0], "form": "made:gideon:GidFurnLetterRack"},
   {"id": "own-letter-rack-holds", "role": "goods", "put": {"on": "own-letter-rack"}, "goods": "papers", "amount": "some", "why": "papers", "owner": "Lucan Severinus"},
+  {"id": "tea-shelf", "piece": "open shelf", "role": "store", "put": {"in": "tea side", "against": "s", "along": 0.6}, "why": "tea, and the pots he cleans pens in"},
+  {"id": "tea-shelf-holds", "role": "goods", "put": {"on": "tea-shelf"}, "goods": "kitchen", "owner": "Lucan Severinus", "amount": "full", "why": "a jug, cups, honey, bread"},
+  {"id": "deed-shelf", "piece": "pigeonhole case", "role": "store", "put": {"in": "deeds to return", "against": "s", "along": 0.7}, "why": "the court's deeds, by their day"},
+  {"id": "deed-shelf-holds", "role": "goods", "put": {"on": "deed-shelf"}, "goods": "papers", "owner": "Lucan Severinus", "amount": "full", "why": "deeds, letters"},
+  {"id": "rubbing-chest", "piece": "scroll chest", "role": "store", "put": {"in": "rubbings", "against": "e", "along": 0.9}, "why": "rubbings, rolled"},
+  {"id": "roll-table", "piece": "narrow table", "role": "table", "put": {"in": "rolled rubbings", "against": "s", "along": 0.5}, "why": "a rubbing pinned out to dry"},
+  {"id": "roll-table-holds", "role": "goods", "put": {"on": "roll-table"}, "goods": "papers", "owner": "Lucan Severinus", "amount": "full", "why": "rubbings, charcoal, paper, a candle"},
+  {"id": "book-shelf", "piece": "bookcase", "role": "store", "put": {"in": "bookcase", "against": "n", "along": 0.7}, "why": "books on dead tongues"},
+  {"id": "book-shelf-holds", "role": "goods", "put": {"on": "book-shelf"}, "goods": "papers", "owner": "Lucan Severinus", "amount": "full", "why": "books, a skull"},
+  {"id": "lintel-crate", "piece": "crate", "role": "store", "put": {"in": "broken lintel pieces", "against": "s", "along": 0.8}, "why": "stone in straw"},
+  {"id": "bed-chest", "piece": "household chest", "role": "container", "put": {"in": "zone:B", "against": "s", "along": 0.75}, "owner": "Lucan Severinus", "contents": "household", "lock": 0, "why": "clothes with ink on the cuffs"},
   {"id": "over-the-stair", "piece": "painting", "role": "dressing", "why": "a gate he has never found", "put": {"in": "zone:B", "hung": "n", "along": 0.5, "height": 1.6}, "pose": [0.02, 1.427, 4.662, 0.0], "form": "Wyrmstooth.esp:5A6C6E"}
  ],
  "left_free": []}

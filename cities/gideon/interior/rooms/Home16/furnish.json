@@ -30,6 +30,18 @@
   {"id": "wall-painting-1", "piece": "painting", "role": "dressing", "why": "a ruin, so buyers have something to ask about", "put": {"hung": "n", "in": "zone:A", "along": 0.3, "height": 1.6}, "pose": [-2.271, 1.419, 1.263, 0.0], "form": "Wyrmstooth.esp:5A6C6E"},
   {"id": "wall-tapestry-3", "piece": "tapestry", "role": "dressing", "why": "old, or made to look it", "put": {"hung": "n", "in": "zone:B", "along": 0.7, "height": 1.55}, "pose": [2.195, 1.429, 3.919, 0.0], "form": "Journey to Baan Malur.esp:230F4C"},
   {"id": "wall-wall-map-5", "piece": "wall map", "role": "dressing", "why": "the marsh as it is thought to have been", "put": {"in": "zone:B", "hung": "n", "along": 0.54, "height": 1.6}, "pose": [0.416, 1.328, 4.283, 0.0], "form": "Journey to Baan Malur.esp:06BBA2"},
-  {"id": "viewing-table-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "viewing table", "hung": "e", "along": 0.5}, "pose": [6.161, -0.801, 1.44, 4.7124], "form": "Skyrim.esm:05D6E4"}
+  {"id": "viewing-table-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "viewing table", "hung": "e", "along": 0.5}, "pose": [6.161, -0.801, 1.44, 4.7124], "form": "Skyrim.esm:05D6E4"},
+  {"id": "viewing-long-table", "piece": "narrow table", "role": "table", "put": {"in": "viewing table", "against": "s", "along": 0.5}, "why": "pieces a buyer has asked to see"},
+  {"id": "viewing-long-table-holds", "role": "goods", "put": {"on": "viewing-long-table"}, "goods": "for sale", "owner": "Ovinius Calo", "amount": "full", "why": "silver, a cup, a statue, a ring"},
+  {"id": "stone-shelf", "piece": "low shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.35}, "why": "leaf-carved stone, the small pieces"},
+  {"id": "stone-shelf-holds", "role": "goods", "put": {"on": "stone-shelf"}, "goods": "for sale", "owner": "Ovinius Calo", "amount": "full", "why": "a statue, an urn, a bowl, a skull"},
+  {"id": "callers-bench", "piece": "back bench", "role": "seat", "put": {"in": "callers", "against": "s", "along": 0.3}, "why": "whoever has something to sell waits here"},
+  {"id": "unsold-shelf", "piece": "open shelf", "role": "store", "put": {"in": "unsold pieces", "against": "n", "along": 0.3}, "why": "what nobody will have"},
+  {"id": "unsold-shelf-holds", "role": "goods", "put": {"on": "unsold-shelf"}, "goods": "household", "owner": "Ovinius Calo", "amount": "full", "why": "an urn, a pot, a bowl, a candle"},
+  {"id": "packing-table", "piece": "work table", "role": "table", "put": {"in": "packing", "against": "s", "along": 0.5}, "why": "pieces go into straw here"},
+  {"id": "packing-table-holds", "role": "goods", "put": {"on": "packing-table"}, "goods": "stores", "owner": "Ovinius Calo", "amount": "full", "why": "straw, a jar, twine, a hammer"},
+  {"id": "dig-crate", "piece": "crate", "role": "store", "put": {"in": "digging gear", "against": "w", "along": 0.8}, "why": "straw and sacking"},
+  {"id": "bed-night-table", "piece": "night table", "role": "container", "put": {"in": "bed side", "against": "e", "along": 0.3}, "owner": "Ovinius Calo", "contents": "household", "lock": 0, "why": "the last thing he looks at"},
+  {"id": "bed-night-table-holds", "role": "goods", "put": {"on": "bed-night-table"}, "goods": "household", "owner": "Ovinius Calo", "amount": "full", "why": "a silver cup, a candle, a book"}
  ],
  "left_free": []}

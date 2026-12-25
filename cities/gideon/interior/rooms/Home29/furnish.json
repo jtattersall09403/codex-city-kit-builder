@@ -22,6 +22,14 @@
   {"id": "wash-trough-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "wash trough", "hung": "n", "along": 0.05}, "pose": [0.818, 1.352, 1.44, 0.0], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-chest-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "own chest", "hung": "s", "along": 0.75}, "pose": [-2.662, -1.353, 1.44, 3.1416], "form": "Skyrim.esm:05D6E4"},
   {"id": "own-crockery-rack", "piece": "crockery rack", "role": "dressing", "why": "the good ware, where it can be seen", "put": {"in": "zone:B", "hung": "n", "along": 0, "height": 1.05}, "pose": [-2.465, 1.327, 4.03, 0.0], "form": "made:gideon:GidFurnCrockeryRack"},
-  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Faustina Ree"}
+  {"id": "own-crockery-rack-holds", "role": "goods", "put": {"on": "own-crockery-rack"}, "goods": "kitchen", "amount": "some", "why": "plates and cups", "owner": "Faustina Ree"},
+  {"id": "boot-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.7}, "why": "mended and not fetched"},
+  {"id": "boot-shelf-holds", "role": "goods", "put": {"on": "boot-shelf"}, "goods": "for sale", "owner": "Faustina Ree", "amount": "full", "why": "boots, gloves, a hat"},
+  {"id": "hide-table", "piece": "small table", "role": "table", "put": {"in": "zone:A", "against": "s", "along": 0.95}, "why": "soles are cut on it"},
+  {"id": "hide-table-holds", "role": "goods", "put": {"on": "hide-table"}, "goods": "tools", "owner": "Faustina Ree", "amount": "full", "why": "leather, a knife, a hammer"},
+  {"id": "robe-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "pilgrims' cloaks", "against": "s", "along": 0.6}, "why": "robes, folded, with a day on each"},
+  {"id": "robe-shelf-holds", "role": "goods", "put": {"on": "robe-shelf"}, "goods": "for sale", "owner": "Faustina Ree", "amount": "full", "why": "robes, a hat, shoes"},
+  {"id": "rag-basket", "piece": "wide basket", "role": "store", "put": {"in": "rags by colour", "against": "s", "along": 0.4}, "why": "blue"},
+  {"id": "rag-basket-2", "piece": "deep basket", "role": "store", "put": {"in": "rags by colour", "against": "s", "along": 0.8}, "why": "everything that is not blue"}
  ],
  "left_free": []}
