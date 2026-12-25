@@ -20,6 +20,6 @@
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.222}, "why": "seals, wax and what is signed", "pose": [-2.7, 1.049, 0.0, 6.0254], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ag", "piece": "thorn washstand", "role": "store", "put": {"against": "desk-1-wall", "along": 0.011}, "why": "hands first, then the goods", "pose": [3.176, -1.72, 0.0, 3.1425], "form": "thorn:FurnitureThornWashstand"},
   {"id": "sign-by-s", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-8", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [-5.102, 0.007, 0.972, 2.2655], "form": "thorn:FurnitureReedStar"},
-  {"id": "sign-z0", "piece": "reed wall shelf", "role": "dressing", "why": "kept up out of the wet", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.05}, "pose": [-3.613, -1.777, 0.88, 3.1416], "form": "thorn:FurnitureReedWallShelf"}
+  {"id": "sign-z0", "piece": "reed wall shelf", "role": "dressing", "why": "kept up out of the wet", "put": {"hung": "s", "in": "zone:0.0", "along": 0.875, "height": 1.05}, "pose": [-3.372, -1.777, 0.88, 3.1416], "form": "thorn:FurnitureReedWallShelf"}
  ],
  "left_free": []}

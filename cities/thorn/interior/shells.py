@@ -546,6 +546,7 @@ def stair(room, st, look=None):
         if stone: m.quad('trim', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, v0), (z % 1+L/4, v0), (z % 1+L/4, v1), (z % 1, v1)], tone)
         else: m.quad('beam', [*a, z-rise], [*b, z-rise], [*b, z], [*a, z], [(z % 1, 0), (z % 1+L/2, 0), (z % 1+L/2, .1), (z % 1, .1)], .7)
     side = 'lime' if room.style == 'dres' else q['foot'][0]; stilt = not st.solid; posts_ = []; head = max(f[2]+f[4]*f[5] for f in st.flights)
+    if stilt and not stone: side = 'boards'          # a timber flight that stands clear of the floor carries no masonry on its string
     if stilt:          # the steps a turn is made of have an underside and an edge of their own
         run_ = [Polygon([a, b, r, p]).buffer(.02) for a, b, _, _, _, _, p, r, _ in st.flights]
         for ring, z, _ in st.treads:

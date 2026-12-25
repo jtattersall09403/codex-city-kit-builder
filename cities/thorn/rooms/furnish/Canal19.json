@@ -9,9 +9,6 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.88}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-0.246, -2.925, 0.0, 3.8502], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-d", "role": "goods", "put": {"on": "shelf-b"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
-  {"id": "stack-a", "piece": "crate", "role": "store", "put": {"middle": "stack-1", "faces": "n"}, "why": "worked stone", "pose": [0.688, 1.437, 0.0, 3.1416], "form": "ware:OpenCrate"},
-  {"id": "stack-c", "piece": "crate", "role": "store", "put": {"at": "stack-a", "side": "right", "faces": "same", "gap": 0.04}, "why": "iron from up the coast", "pose": [-0.021, 1.437, 0.0, 3.1416], "form": "ware:OpenCrate"},
-  {"id": "stack-d", "piece": "wide basket", "role": "store", "put": {"at": "stack-a", "side": "back", "faces": "same", "gap": 0.04}, "why": "rope", "pose": [0.688, 0.942, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "own-a", "piece": "wall map", "role": "dressing", "put": {"hung": "wall-0.0-1", "along": 0.2, "height": 1.75}, "why": "where the clay comes from", "pose": [-2.64, -0.35, 1.033, 1.069], "form": "Journey to Baan Malur.esp:06BBA2"},
   {"id": "cask-a", "piece": "store barrel", "role": "container", "put": {"against": "wall-0.0-6", "along": 0.3}, "why": "water, carried in each morning", "owner": "Bralsa Hlerith", "contents": "food", "lock": 0, "pose": [3.106, 3.828, 0.0, 4.8173], "form": "ware:OakBarrelStore"},
   {"id": "cask-b", "piece": "store barrel", "role": "container", "put": {"at": "cask-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the next one", "owner": "Bralsa Hlerith", "contents": "food", "lock": 0, "pose": [3.185, 3.076, 0.0, 4.8173], "form": "ware:OakBarrelStore"},
@@ -21,6 +18,10 @@
   {"role": "goods", "goods": "fuel", "owner": "Bralsa Hlerith", "amount": "some", "why": "dry wood for a week", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.9}, "id": "along-b", "pose": [3.422, 0.336, 0.0, 4.7124]},
   {"role": "goods", "goods": "kitchen", "owner": "Bralsa Hlerith", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.4}, "id": "along-c", "pose": [3.333, 2.525, 0.0, 4.8924]},
   {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-0.0-1", "along": 0.786}, "user": "Okeel-Shan", "must": true, "why": "Okeel-Shan sleeps here, away from the door", "pose": [-0.206, 3.104, 0.0, 5.7813], "form": "thorn:FurnitureDresWineBed"},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "dresser-2-wall", "along": 0.25, "height": 1.7}, "why": "the best one, used at feasts", "pose": [3.341, 5.003, 1.277, 4.8174], "form": "thorn:FurnitureThornSmallHanging"}
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "dresser-2-wall", "along": 0.25, "height": 1.7}, "why": "the best one, used at feasts", "pose": [3.341, 5.003, 1.277, 4.8174], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "ware-a", "piece": "dres drawer shelf", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.805}, "why": "bowls and tiles, sorted by glaze", "pose": [3.464, 1.656, 0.0, 4.8173], "form": "thorn:FurnitureDresDrawerShelf"},
+  {"id": "goods-ware-a", "role": "goods", "put": {"on": "ware-a"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "bowls and tiles, sorted by glaze"},
+  {"id": "ware-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.003}, "why": "clay, wetted every morning", "pose": [-1.407, -3.842, 0.0, 3.6409], "form": "ware:OpenCrate"},
+  {"id": "ware-c", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.856}, "why": "broken ware, kept for its colours", "pose": [-3.459, -4.971, 0.0, 3.6409], "form": "King of the Murkmire.esp:08EADD"}
  ],
- "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}
+ "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-s", "at": "stack-1", "why": "the floor before the fire is kept clear; the crates stand by the wall"}]}

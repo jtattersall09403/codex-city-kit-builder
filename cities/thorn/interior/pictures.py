@@ -19,6 +19,14 @@ def views(c):
     def seen(e, D, q, ok):
         """The kinds of furniture that at least three of the rays meet."""
         P = (e+D*q[:, None])[ok]; d = np.hypot(P[:, None, 0]-at[None, :, 0], P[:, None, 1]-at[None, :, 1])/wide+(P[:, None, 2] < at[None, :, 2]-.1)*9; i = d.argmin(1)[d.min(1) < 1] if len(P) else np.zeros(0, int); return {names[j] for j, k in zip(*np.unique(i, return_counts=True)) if k > 2}
+    rec = json.loads((HERE.parent/f'rooms/{c.id}.json').read_text()); H = [np.array(q['position'][:3]) for q in rec['reserves'] if q.get('built') and q['role'] in ('forge', 'counter', 'altar', 'shrine', 'oven', 'stove', 'hearth')]+[np.array(q['position'][:3]) for q in rec['walls'] if q['use'].startswith('own-wall') and q.get('piece')]
+    def hearts(e, f, z):
+        """How many of what the room is for (its forge, its counter, the wall the house has made its own) stand well inside the picture, two at most."""
+        n = 0
+        for h in H:
+            d = h-e; l = np.hypot(*d[:2])
+            if abs(h[2]-z) < .8 and 1.7 < l < 9 and d[:2]@f[:2] > .84*l and scene.run(e[None].astype('f4'), ((d+[0, 0, .9])/np.linalg.norm(d+[0, 0, .9]))[None].astype('f4'), query='DISTANCE')[0] > l-.9: n += 1
+        return min(n, 2)
     for r in sorted(c.rooms, key=lambda r: -r.floor.area):          # the largest room first: it gets the large picture
         z = r.z-c.origin[2]; g = r.floor.buffer(-.45); g = r.floor.buffer(-.2) if g.is_empty else g; x0, y0, x1, y1 = g.bounds; step = max(.45, (g.area/60)**.5); P = [(x, y) for x in np.arange(x0, x1+.01, step) for y in np.arange(y0, y1+.01, step) if g.contains(Point(x, y))] or [g.representative_point().coords[0]]; best = None; ALL = []
         for p in P:
@@ -26,7 +34,7 @@ def views(c):
             if 0 <= scene.run(e[None].astype('f4'), np.array([[0, 0, -1.]], 'f4'), query='DISTANCE')[0] < 1.4: continue          # standing in a bed or a table
             for a in np.linspace(0, 2*np.pi, 16, endpoint=False):
                 f = np.array([np.cos(a), np.sin(a), 0]); s = np.array([np.sin(a), -np.cos(a), 0]); D = f+U[:, None]*s+V[:, None]*[0, 0, 1.]; q = scene.run(np.broadcast_to(e, D.shape).astype('f4'), D.astype('f4'), query='DISTANCE'); n = scene.run(np.broadcast_to(e, D.shape).astype('f4'), D.astype('f4'), query='INTERSECT'); q = np.where(n < 0, 0, q); near = q < 1.6
-                ok = (n >= 0) & (n < len(own)) & ~near & (q < 9); S = seen(e, D, q, ok); m = np.mean(np.minimum(q, 7))/7+1.6*np.mean(ok)-2.5*near.mean()-1.2*np.mean(q < 2.3); ALL.append((m, e, a, S)); m += .07*len(S)
+                ok = (n >= 0) & (n < len(own)) & ~near & (q < 9); S = seen(e, D, q, ok); m = np.mean(np.minimum(q, 7))/7+1.6*np.mean(ok)-2.5*near.mean()-1.2*np.mean(q < 2.3); m += .25*hearts(e, f, z); ALL.append((m, e, a, S)); m += .07*len(S)
                 if best is None or m > best[0]: best = m, e, a, S
         if best is None: v = build.eyes(c); k = build.key_(r); out[k+'a'] = v.get(k+'c', v[k+'a']); continue
         _, e, a, S = best; look = lambda e, a: (list(e), [e[0]+5*np.cos(a), e[1]+5*np.sin(a), z+1.32], 18); out[build.key_(r)+'a'] = look(e, a)

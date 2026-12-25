@@ -91,6 +91,11 @@
   {"id": "part-ai", "piece": "watch locker", "role": "store", "put": {"against": "wall-1.1b-4", "along": 0.08}, "why": "coats and dry shoes", "pose": [-4.26, 1.195, 3.4, 0.9325], "form": "thorn:FurnitureWatchLocker"},
   {"id": "part-ao", "piece": "dres bench", "role": "seat", "put": {"against": "wall-1.1-4", "along": 1.0}, "why": "for whoever is waiting", "user": "the resin seller", "pose": [3.742, 0.832, 3.4, 4.9907], "form": "thorn:FurnitureDresBench"},
   {"id": "sign-b", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-1.0-1", "along": 0.9, "height": 1.7}, "why": "to cover a bare wall", "pose": [-4.819, 0.414, 1.277, 1.8491], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "pegs-a", "piece": "dres pegs", "role": "dressing", "put": {"hung": "wall-1.1-2", "along": 0.85, "height": 1.55}, "why": "wet clothes", "pose": [-1.072, 3.472, 4.441, 1.8531], "form": "thorn:FurnitureDresPegs"}
+  {"id": "pegs-a", "piece": "dres pegs", "role": "dressing", "put": {"hung": "wall-1.1-2", "along": 0.85, "height": 1.55}, "why": "wet clothes", "pose": [-1.072, 3.472, 4.441, 1.8531], "form": "thorn:FurnitureDresPegs"},
+  {"id": "more-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.89}, "why": "lamp oil", "pose": [-0.898, 3.92, 3.4, 1.8531], "form": "ware:OilJar"},
+  {"id": "more-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-2.1-2", "along": 0.003}, "why": "cut reed for packing", "pose": [-4.679, -2.72, 3.43, 3.4199], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "last-a", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.37}, "why": "empty flasks, to be boiled", "pose": [7.213, 2.283, 0.02, 3.8167], "form": "ware:OpenCrate"},
+  {"id": "last-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.0-4", "along": 1.0}, "why": "moss, shaken out", "pose": [-1.543, 4.605, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "last-c", "piece": "crate", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.617}, "why": "resin, still in the bark", "pose": [-7.619, -3.772, 0.03, 3.4199], "form": "ware:OpenCrate"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

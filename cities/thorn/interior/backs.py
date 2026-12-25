@@ -164,10 +164,18 @@ def close(m, eyes, goes=5):
     return m
 
 
+def off(T, E, d=.05):
+    """The eyes that stand off what they look at: the game draws nothing nearer than its near plane, so an eye a centimetre from a seam is nobody's."""
+    from scipy.spatial import cKDTree
+    n = np.clip(np.ceil(np.linalg.norm(T-np.roll(T, 1, 1), axis=2).max(1)/(d/2)), 1, 60).astype(int); P = []
+    for k in np.unique(n): w = np.array([(i, j, k-i-j) for i in range(k+1) for j in range(k+1-i)])/k; P.append(np.einsum('wv,tvc->twc', w, T[n == k]).reshape(-1, 3))
+    return E[cKDTree(np.concatenate(P)).query(E)[0] > d]
+
+
 def pieces(names=()):
     import furniture; bad = 0
     for k in names or furniture.PIECES:
-        T, K = stock(furniture.build(k)); b = holes(T, furniture_eyes(T, furniture.PIECES[k]['kind']))
+        T, K = stock(furniture.build(k)); b = holes(T, off(T, furniture_eyes(T, furniture.PIECES[k]['kind'])))
         if b: a = sum(x for x, _ in b.values()); bad += a > .01; c = collections.Counter(K[i] for i in b); i = max(b, key=lambda i: b[i][0]); print(f'{k}: {len(b)} of {len(T)}, {1e4*a:.0f} cm2', dict(c), 'largest', round(1e4*b[i][0]), 'at', T[i].mean(0).round(2).tolist(), 'seen from', b[i][1].round(2).tolist())
     print(len(names or furniture.PIECES), 'pieces', bad, "show more of a back than slivers"); return bad
 

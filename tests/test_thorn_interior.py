@@ -7,6 +7,7 @@ from pathlib import Path
 S = Path(__file__).resolve().parents[1]/'cities/thorn'
 read = lambda n: json.loads((S/n).read_text())
 B = read('buildings.json')['buildings']; ROOMS = {p.stem: json.loads(p.read_text()) for p in (S/'rooms').glob('*.json')}; COST = read('interior/budgets.json')
+FORT = {'MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'}          # the fort is left out of buildings.json: its own session has its doors and what stands in its rooms
 PLACED = [json.loads(v) for v in (S/'draft/rooms/placements.jsonl').read_text().splitlines()]
 
 
@@ -24,7 +25,7 @@ def loose(k):
 
 class ThornInterior(unittest.TestCase):
     def test_every_outside_door_opens_on_one_room(self):
-        want = Counter(d['id'] for b in B if b['player_can_enter'] for l in b['lots'] for d in l['doors']); have = Counter(d['outside'] for d in read('draft/rooms/doors.json')); self.assertEqual(want, have)
+        want = Counter(d['id'] for b in B if b['player_can_enter'] for l in b['lots'] for d in l['doors']); have = Counter(d['outside'] for d in read('draft/rooms/doors.json') if d['room'] not in FORT); self.assertEqual(want, have)
 
     def test_records_match_the_build(self):
         self.assertEqual(set(ROOMS), set(COST['cells'])); self.assertEqual(set(ROOMS), {p['section'] for p in PLACED}); self.assertEqual({d['room'] for d in read('draft/rooms/doors.json')}, set(ROOMS))
@@ -38,7 +39,7 @@ class ThornInterior(unittest.TestCase):
 
     def test_rooms_are_as_full_as_such_rooms_are(self):
         sys.path.insert(0, str(S/'interior')); import full          # docs/rooms-for-furnishing.md, "How full a room is"
-        left = {'Canal25Return1', 'Canal23', 'MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'}          # empty and for sale; its stairs take the floor; the fort's own session has the last four
+        left = {'Canal25Return1', 'Canal23'} | FORT          # empty and for sale; its stairs take the floor; the fort's own session has the last four
         got = read('interior/full.json'); self.assertEqual(set(got), set(ROOMS))
         for k, (floor, walls) in got.items():
             _, f, _, w = full.MIDDLE[full.kind(k)]; self.assertTrue(k in left or floor > f-.005 and walls > w-.005, (k, floor, walls))
@@ -66,7 +67,7 @@ class ThornInterior(unittest.TestCase):
             if n.split()[-1] in ('stool', 'bench') and e['kind'] == 'seat': self.assertLess(e['size'][2]-e['sit']['z'], .04, f'{n}: its top stands above where people sit')
 
     def test_every_room_is_furnished_without_a_fault(self):
-        with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
+        with Pool(4) as p: R = p.map(furnished, sorted(set(ROOMS)-FORT), chunksize=1)
         self.assertEqual([r for r in R if r[1]], [])
 
     def test_every_loose_thing_lies_on_something(self):
@@ -126,7 +127,8 @@ class ThornInterior(unittest.TestCase):
         """A press once stood half into the frame of a doorway, where nothing walks but every eye goes."""
         sys.path[:0] = [str(S/'interior'), str(S.parents[1]/'kits/core')]; import furnishing; from types import SimpleNamespace as O; from shapely.geometry import box
         F = furnishing.Fit.__new__(furnishing.Fit); F.ways_ = [['way', 0, 0, 1.2, 0, 0.]]; T = lambda x, h, kind='store': O(t=O(piece={'kind': kind}, on=None), lo=0., hi=h, plan=box(x, .1, x+.5, .6))
-        self.assertTrue(F.across(T(.9, 1.9))); self.assertFalse(F.across(T(1.3, 1.9))); self.assertFalse(F.across(T(.9, .8))); self.assertFalse(F.across(T(.9, 1.9, 'hung')))
+        self.assertTrue(F.across(T(.9, 1.9))); self.assertFalse(F.across(T(1.3, 1.9))); self.assertFalse(F.across(T(1.1, .8))); self.assertTrue(F.across(T(.6, .8)));          # a table may stand near a way, never across half of it
+        self.assertFalse(F.across(T(.9, 1.9, 'hung')))
 
 
 if __name__ == '__main__': unittest.main()

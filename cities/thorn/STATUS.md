@@ -42,7 +42,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 - Furniture in every room, chosen for who lives and works there (`rooms/furnish/<name>.json`). 102 pieces are Thorn's own, modelled in `interior/furniture.py` from studies of whole furnished rooms: tables, seats, beds, chests, dressers, a loom, racks, screens, rugs, hangings, and goods in bulk (bales, a sack pile, a rice bin). The rest are pieces the game or a mod holds, the smithy's anvil, grindstone and armour bench and the watch's weapon racks among them.
 - A bed or a place in a bunk for each of the 98 people where they sleep. A built bunk sleeps two.
 - Seven beds, each with a joined or lashed frame, a mattress, a pillow or bolster and a blanket, at the height a person lies at (0.50 to 0.57 m). `made/thorn.json` says where the head and the pillow are.
-- Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us. There are 8,954 of 250 kinds; where a list names one thing, a house takes the next of its kin, so no house owns ten of one cup.
+- Loose things on every table, shelf, counter, niche and shrine, by the beds and along the walls (`rooms/loose/<name>.json`). Each is a piece the game or a mod already holds, named by its editor id, with its place, what it lies on and whose it is. None is modelled by us. There are 8,112 of 250 kinds; where a list names one thing, a house takes the next of its kin, so no house owns ten of one cup.
 - Every hearth, stove, forge and lantern is a row of `fires`, with its light. Lamp glass and window panes are separate materials.
 - Every piece, room and cell inside the budgets. 16 texture sheets.
 
@@ -52,7 +52,7 @@ The guide is [interior/README.md](interior/README.md); the counts are in [interi
 - skyrim-argonia's own budget reader (`tools.kits.budgets kit`) opens all of the models: 396 triangles at the middle, 3,924 at most, 516 pixels a metre at the middle, no texture over 2048.
 - `interior/leaks.py` fires 5,000 rays from up to five standing places in each room: 69 of 91 interiors are fully closed, and in the rest a few rays in 100,000 find a crack. `interior/checks.py`: each room against `docs/rooms-for-furnishing.md`.
 - `interior/walk.py`: from every door to every use in 91 interiors, in the rooms' own collision, with the walker in `kits/core/furnish`. None is lost.
-- The furnishing check (`kits/core/furnish/check.py`, in the rooms as drawn): no fault in any of the 91.
+- The furnishing check (`kits/core/furnish/check.py`, in the rooms as drawn): no fault in any of the 87 of this work. The fort's four are asked by their own session: the table of pieces has changed since they were written.
 - `interior/goods.py`: every loose thing lies on something, none are in one place, and no book is twice in a house.
 - `kits/core/lite/fire.py check`: no fault. At most four lights meet at any spot, and every room has one.
 

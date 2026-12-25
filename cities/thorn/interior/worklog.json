@@ -89,8 +89,8 @@
   "DockTavern: the bar is not in the first view from the door",
   "Ulvarys and the Saltrice Queen: dark between their lamps",
   "Nine: its five side niches are the same; three pews in a large nave, as more would shut the way to its side shrines",
-  "Canal19: long plain walls between the shelves",
-  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (under the limit of 6,000 triangles)"
+  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (under the limit of 6,000 triangles)",
+  "ResinShop: at the barest tenth of an apothecary's floor (18 per cent), not the middle; little free floor is left beside its ways", "WestForge: a joint of one millimetre between the reveal and the jamb of its street door"
  ],
  "decided": [
   "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",
@@ -114,7 +114,8 @@
   "Rooms that stay under the middle figure are those where one piece more shuts a way to a bed, a stair or a door (interior/fuller.py --more finds no place), or puts a second of the same thing beside the first. None of this branch's stands under the barest tenth on both measures.",
   "No second bed in Canal13, Canal19.1, Canal22.1, Canal08Return1 and Canal04Return1: none has two metres of free wall that leaves the ways open.",
   "A person who comes in stands a metre inside the door, or on the nearest floor to it that is clear of the wall's stone foot (build.landing). Doors have not moved.",
-  "The reading rounds end with the one of 25 December, by the lead's ruling: a later cure only where the place's agent asks for it."
+  "The reading rounds end with the one of 25 December, by the lead's ruling: a later cure only where the place's agent asks for it.",
+  "A timber stair that stands clear of the floor has boarded sides (WestForge, OldKeep, OldKeepReturn1.1). A picture's eye counts the forge, the counter and the wall a house has made its own."
  ],
  "rules": [
   "Main furniture (floor covered, walls used) is ours; small stores, hangings and goods are added by the lead's code afterwards.",
@@ -148,13 +149,13 @@
   ],
   [
    "One clean picture of every room, recorded with tools/handover.py",
-   0,
-   "none recorded yet"
+   95,
+   "a sheet for each of the 87 rooms of this work, every zone of a room once, recorded; the fort's four are its own session's"
   ],
   [
    "Every picture read cold, its findings cured and recorded",
-   0,
-   "16 rooms read before this rule, none by it"
+   92,
+   "each sheet read cold; what was broken or basic cured and drawn anew; the last five read again after their cures: one good, four answered from USES.md and what the preview leaves out"
   ],
   [
    "Reed, mat, thatch and glass sheets on the shared recipes",
@@ -169,17 +170,17 @@
   [
    "Goods on every new table and shelf, no line twice",
    95,
-   "905 rows told, none twice; 8,099 held things laid; what found no room on a top is left to the lead's code"
+   "905 rows told, none twice; 8,112 held things laid; what found no room on a top is left to the lead's code"
   ],
   [
    "Export, records, counts and tests after the furniture",
-   0,
-   "follows the furniture"
+   95,
+   "1,215 models exported, records and counts from the same run; Thorn's own tests pass"
   ],
   [
    "Hand-over written",
-   0,
-   "last"
+   95,
+   "on pull request 5"
   ]
  ]
 }
