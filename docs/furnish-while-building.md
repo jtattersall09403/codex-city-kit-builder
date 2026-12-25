@@ -73,7 +73,6 @@ A row has exactly one of the eight words in bold.
 | **`over`**: a piece or a part | `where`: two shares of the part or piece below, west to east and south to north, however it is turned: `{"over": "counter-1", "where": [0.9, 0.5]}` hangs above the counter, nine tenths of the way to its east end and half way across it. `foot`: how high its lowest point is. `turn` | Tied to the lowest pole, beam or ceiling above that spot. Over a floor people walk its foot stays 1.95 up |
 | **`middle`**: a part, or a list of parts and pieces | `faces`: `n`, `e`, `s`, `w` | In the middle of it, or midway between them |
 
-A bed `against` a wall stands with its head to it; `lies: "along"` lays its long side there, for a narrow room.
 `along` is where you want it on the wall. Where a post, a lamp or an oven is in the way it takes the nearest free length.
 
 The parts of a room are the `use` words in `uses`, the `id` of each reserve (a built counter, ledge, shelf or table is a reserve of the role `top`), `zone:A` and so on for its zones, and `door-1` and on for its doors. If you want something in a place that no word here reaches, say so instead of finding numbers that happen to work.

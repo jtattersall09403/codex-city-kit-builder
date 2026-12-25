@@ -76,16 +76,6 @@ class Furnish(unittest.TestCase):
         t = room.put(dict(id='b', piece=deep, put={'against': 'wall-1', 'along': .5}))
         self.assertAlmostEqual(t.middle()[1] + t.half(np.array([0, 1.])), 3., delta=.03)
 
-    def test_a_bed_lies_along_a_wall_where_it_is_said_to(self):
-        """Its head to the wall it reaches two metres into a narrow room; lying along it, no more than its width, and is got into from the room."""
-        wall = [((2.5, 2, -.1), (6, 8, .2), I), ((2.5, 3.1, 1.4), (6, .2, 2.8), I)]
-        room = Room(dict(arrival=[2.5, 1, 0, 0], walls=[dict(use='wall-1', position=[2.5, 3., 0, 0], extent=[4., .1, 2.])]), Boxes(wall), P)
-        bed = next(k for k, p in P.items() if p['kind'] == 'bed' and max(p['size'][:2]) > 1.5 * min(p['size'][:2]))
-        t = room.put(dict(id='b', piece=bed, put={'against': 'wall-1', 'along': .5, 'lies': 'along'}))
-        self.assertLess(t.half(np.array([0, 1.])), t.half(np.array([1., 0])))
-        self.assertAlmostEqual(t.middle()[1] + t.half(np.array([0, 1.])), 3., delta=.05)
-        self.assertTrue(any(np.dot(t.way(q['side']), (0, -1)) > .9 for q in t.piece['enter']))
-
     def test_bare(self):
         """What a room is sent back for: nothing on a table, a blank wall, a dark place, too few things; each says what to do."""
         self.says(tried(drop=('meal',)), 'table', 'nothing lies on it')
