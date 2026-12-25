@@ -111,3 +111,14 @@ def test_a_neighbours_sheet_is_answered_for_by_the_neighbour(tmp_path, monkeypat
     assert 'no row' in S.check('a', worn=['X'])[0]
     (tmp_path / 'cities/a/materials.json').write_text(json.dumps({'X': dict(of='a')}))
     assert S.check('a', worn=['X'])
+
+
+def test_an_outdoor_space_is_written_about_the_worlds_axes(tmp_path):
+    import json
+    from unittest.mock import patch
+    for name, turn in (('Yard', -.1), ('Well', -0.0)):
+        d = tmp_path / 'cities/x/draft/outdoors' / name
+        d.mkdir(parents=True)
+        (d / 'room.json').write_text(json.dumps(dict(turn=turn)))
+    with patch.object(F, 'ROOT', tmp_path):
+        assert [r.split(':')[0] for r in F.turned('x')] == ['Yard']
