@@ -104,7 +104,7 @@ def bind(doc, locks, catalogue, markers):
     for room, space in doc["spaces"].items():
         items = []
         for t in space["things"]:
-            entry = {k: v for k, v in t.items() if k not in ("asset", "owner", "after", "support_z_m")}
+            entry = {k: v for k, v in t.items() if k not in ("asset", "owner", "after")}
             entry["base"] = locks[t["asset"]]["base"]
             items.append(entry)
         result[room] = dict(name=f"kit-{doc['place']}-{room}", things=items,

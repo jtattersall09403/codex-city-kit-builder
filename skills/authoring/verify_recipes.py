@@ -14,7 +14,28 @@ sys.path.insert(0, str(SCRIPTS))
 from study_prompt import START, DENSE
 keys=['stock_risk.py','stock_disposition.py','stock_lens.py','mossbed.recipe','native_maps.py','work.record','stock_build.py','--protected-stair','niAlphaproperty'.lower(),'surface_bake.py','development.panels','fracture.drum','settled_flags.floor','forgeskin.recipe','soil-sources.json','soil-fields.json','soiling.py','soil-beds.json','ground_dress.place','dressed_stock.course','weatheredoakwithends','work at three levels','physical materials and pieces','flexible modular kits','site authorship','parallel agents','ground dressing','--banners','banner_register','ducalbase','records.writs','streets.fluted_order','marktopal','aproncheck.py','lanes.apron','screenray.py','signpaint.fields','fittings.links','heraldry.factor_design','signfit.py','cover_between','motifs.json','votive.tablet','watch-akatosh','patron','roomset.seat','roofing.fitted','fittings.wicket','polish.cut_profile','dependency receipt','--interiors','src/clearance.py','surface_detail=edge','new-site','tools/reference.py','madderbank','previously unseen','2048','4096',START.lower(),'dense, finished build','study_prompt.py','correspondence.py','gameplay screenshot','inspect_city','grain.py','budget.py','survey','socket','mip','patrol','emblem','board','fence','arena','isolated','roof valleys','retaining face','multiscale surface irregularity','finial','party wall','footway','gutter','interior','grey','texture','mooring','collision','reference','dungeon','container','strongly connected','variation','skill','clearance','placement','overhead','12','profile','grid-pairs','height','aerial','tread','retest','party','traversal','unassigned ground','grassless','outward normal','abutment','open-space record','terrain','repository']
 keys += ["kit_leafcards=1", "stock_gallery.py", "stock_evidence.py", "finish.stains", "90%", "physical stock", "90 or above", "replay", "sha-256", "unassigned ground",
-         "weathered grey"]
+         "weathered grey", "imported geometry", "standing datum", "per-material mask",
+         "separate process", "installed lighting", "branch-unique material stem"]
+
+
+# Guard cultural acceptance in both main entry guides and the active shared
+# chapters. A stray mention in an unrelated chapter cannot satisfy this gate.
+identity_content = {
+    "SKILL.md": ("cultural identity acceptance", "derive-architecture-kit") ,
+    "references/evidence.md": ("establish cultural identity acceptance",
+                               "controlled predecessor comparison", "three scales",
+                               "ordinary daylight", "held-back room", "recorded origin",
+                               "twelve-cell", "independently measure"),
+    "references/construction.md": ("own the culture-specific section", "default construction"),
+    "references/interiors.md": ("derive the inside of every visible building tradition",
+                                "floor layouts", "controlled predecessor comparison",
+                                "held-back room", "wall sections"),
+    "references/delivery.md": ("record cultural proof with the ordinary review",
+                               "no averaging", "90%"),
+}
+# The derive index is already the derive skill and need not name itself.
+index_identity = {"derive-architecture-kit": ("cultural identity acceptance", "culture-specific construction"),
+                  "build-with-gideon": ("cultural identity acceptance", "derive-architecture-kit")}
 
 
 def require(ok, detail):
@@ -57,6 +78,17 @@ def verify(name, base, expected):
                 json.loads(body)
         chapters.append(text)
     require(all(key in visited for key in files if key.startswith("references/")), name + " unreachable reference")
+    for key, required in identity_content.items():
+        body = files[key].decode().lower()
+        terms = index_identity[name] if key == "SKILL.md" else required
+        require(all(term in body for term in terms),
+                f"{name} missing cultural identity acceptance in {key}")
+    for key, terms in {
+        "SKILL.md": ("broad parallel sweeps", "batch procedure"),
+        "references/evidence.md": ("reverse dependencies", "held-back cases", "placement-weighted cost"),
+        "references/interiors.md": ("batch furniture and wall dressing", "entire usable prism", "native exclusions"),
+    }.items():
+        require(all(term in files[key].decode().lower() for term in terms), f"{name} incomplete batch guidance in {key}")
     doc = "\n".join(chapters).lower()
     missing = [k for k in keys if k not in doc]
     require(not missing, f"{name} missing {missing}")

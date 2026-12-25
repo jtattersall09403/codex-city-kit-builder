@@ -1,0 +1,772 @@
+{
+  "study": {
+    "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/study-original.png",
+    "sha256": "db30f298643d1508e634234548a7b53180e73cb607a42e49e2901cc09b6da430",
+    "file": "sources/db30f298643d1508e634234548a7b53180e73cb607a42e49e2901cc09b6da430.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/matches-near.json",
+    "file": "matches.json",
+    "sha256": "93310af054e75fb016fe5814887e583d05c778c8ba93576b1172036b0615be38"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Empty blue background",
+      "note": "Upper-left sky is empty in both; this cell establishes background only. No built surface to compare. Textured pass compares world material islands at matching daylight.",
+      "defects": [],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a76f1fc1257a6c5afb0986c74f4e8e8516162a7ecddfe0760551a1c1ee9ec3e5"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "dbc69d62a4094e68130deaabcf52b7bddf712eab656be07067df9171506566fd"
+      }
+    },
+    "B1": {
+      "feature": "Rear left tower crown",
+      "note": "Only the upper crown of the rear tower crosses the lower edge. Segmented crown preserves detached squared merlons and width. Small cap bevels omitted. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "cap trim omitted at world cut"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.25,
+        0,
+        0.25,
+        0.342
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cf3bb422b7e690d2b52d133d95848381c87391c48b7c5994bd9e23bc840c774d"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        0,
+        800,
+        411
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          400,
+          411
+        ],
+        "sha256": "4e5da661e705bd21f0d978034731cbec1b344b815cb5f559ac474bf5f945f939"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "a44540d0ab5b5acf444b4e99f1f1d82a176ec213ace96833b79d5ccf66bc7662"
+      }
+    },
+    "C1": {
+      "feature": "Empty blue background",
+      "note": "Upper central sky above rear ward and East arch matches empty background. No architectural feature merits credit. Textured pass compares world material islands at matching daylight.",
+      "defects": [],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.5,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d2fb1f53b6aaa68fe7767ba241b1cc5f72599df83b8d3fbf8244f55290034a59"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "80eca2b28f4ba104582495f9d1a253bb9cdc7690fa0f75b6d643311762d2cac8"
+      }
+    },
+    "D1": {
+      "feature": "Empty blue background",
+      "note": "Upper right blue backdrop matches empty background. No built feature to grade. Textured pass compares world material islands at matching daylight.",
+      "defects": [],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.75,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0e9865925e2906eaa60d15c54d324fd15b61f827df7b56bdd8a57e50cafd6df1"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "d00c70efbdc0ce0486095ed0cd3f25d88aeaa7dad1765ee0659bc7adb25369c8"
+      }
+    },
+    "A2": {
+      "feature": "Left watchtower crown, curtain and outer wall face",
+      "note": "Actual exterior front corner crenels and left curtain keep silhouette and opening gap. Reference has richer crown cornice and dressed corner quoins; world stone forms materially simplified. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "lost cornice profile and tower slits"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.05,
+        0.35,
+        0.225,
+        0.34
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e2e63bdd6529bffb56f0a17639158f605904864df51bea5e7f7b40ee397b1c31"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        80,
+        420,
+        440,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          360,
+          408
+        ],
+        "sha256": "80af0e475992dd1b1ba59e2b45cd1abe74933a5f8c6c271ffdf6795a9c442551"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "748a4f7b5a36bc92f76f98b0d8b6dc4b1363b455b8707d2447d760e2c9df43b5"
+      }
+    },
+    "B2": {
+      "feature": "Rear tower, hidden Water arch and front Watch canopy",
+      "note": "Actual rear tower, low arch and gate canopy align with generated subject. Crown separates merlons rather than deep beams. Gate canopy reduced to timber band; arch surrounds and slit recesses simplified. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "arch trim and recessed apertures smaller than near stock"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.255,
+        0.32,
+        0.25,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "4c74f877dcdf278e9a7b8bc35ba8fbf62f0e0dd93480e8e6dbb5186988ee5847"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        408,
+        384,
+        808,
+        804
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          400,
+          420
+        ],
+        "sha256": "c4b6bc0bcdaa7e4f7fa12e3272ac18315763833dec10b00a1aaede3a02a4979d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "55d7c43351a39f41b29690781e6b595be823a0f17c66c399d893663c29cd80da"
+      }
+    },
+    "C2": {
+      "feature": "Rear East arch, Watch gate upper body and foreground crown",
+      "note": "East arch remains open with measured width/height, matching gate and crown silhouette. Candidate leaves dark coarse material rather than contrasting voussoirs; depth is projected. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "no contrasting stone trim",
+        "world projection simplifies wall thickness"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.49,
+        0.33,
+        0.26,
+        0.36
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "844ffc70104349ffcbeb5264cddd687b320f6d935aae1a42e5791606511c9995"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        784,
+        396,
+        1200,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          416,
+          432
+        ],
+        "sha256": "b2dbf8a0cc8ec7c4b59bfb6b0555966aca57c4545ff461b136c267c32ad9d1fa"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2565,
+          1138
+        ],
+        "sha256": "55e9b4ca6c3f10da1ec47183c1dd6129dd93cdc7abe81a7763fec6d48efd9594"
+      }
+    },
+    "D2": {
+      "feature": "Rear right tower and long upper curtain",
+      "note": "Tower merlons remain separate and right side wall run continuous. Midsource crown molding, vertical repairs and material edges are reduced. Distinct foreground/right curtain joins aligned. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "cornice and repair definition reduced"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.75,
+        0.35,
+        0.16,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "edc98504159f9f653e3c53fb5393f62665c8b0fac9ec6cf0a7c3391b7e37201c"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        420,
+        1456,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          256,
+          420
+        ],
+        "sha256": "6797bce53be00a6abd83c46dc9afe92ae1cdcbfb2554115e6edc2a49babbd3cb"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "40e5b78e584785a43cfc4c110269cf7de80c8e64a5ccca1d81e523cf52d7d621"
+      }
+    },
+    "A3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0,
+        0.8,
+        0.25,
+        0.2
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d2dbbe4073ab22234e078bdb09c1ee0753750586e655bd200e2629272fb26217"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        960,
+        400,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          400,
+          240
+        ],
+        "sha256": "e516fdcc1773a85b73fc7cb4143f45644ec78d61f3dc618d86d18e78ddeca753"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "b21c9b95169a4b80979e462b10ed0f8c167b3a9a19d4eb14123a98929f162124"
+      }
+    },
+    "B3": {
+      "feature": "Watch gate throat and front lower abutments",
+      "note": "Only lower pier/linked curtain edges enter this study tile. Candidate crop deliberately includes Watch arch and lower abutments for context. The open passage and splash band persist; no additional subject below these edges.",
+      "defects": [
+        "voussoir relief and trim reduced"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.26,
+        0.55,
+        0.25,
+        0.22
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9041e05f097b9062ffe1f03c6d9fbc46142a1471f61d3f56040cd5192ee53db6"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        416,
+        660,
+        816,
+        924
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          400,
+          264
+        ],
+        "sha256": "5d180ea70f75aa894e3a2b84a13a9a54cba6dd662f5f4aa479b8ad7e5e762d3f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "220e2361e706585794d745dfd8531ae86e711a4958ae5d51285dc4a0552cdcb6"
+      }
+    },
+    "C3": {
+      "feature": "Foreground tower foot and wall return",
+      "note": "Wet base continuous from adjacent linked front curtain to tower foot after fix. Candidate corner extrusions simplify courses and gradient definition; silhouette still intact. Textured pass compares world material islands at matching daylight.",
+      "defects": [
+        "stone course and water band transition coarsened"
+      ],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.485,
+        0.585,
+        0.27,
+        0.26
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "852e5d7efa6a6a3601190f24b3831b9d90245418ab27adcc62fcb0907ec337d5"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        776,
+        702,
+        1208,
+        1014
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          432,
+          312
+        ],
+        "sha256": "02ff248a08b67c964533532fa6dd9954b82a7ecf3ec9b4595406adfa6ef0b939"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "9c4be460191a5214fa2ff1a1088facafe5016f970f1b425b6a2c923f88a32c71"
+      }
+    },
+    "D3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod4-primary-near.jpg",
+      "rect": [
+        0.88,
+        0.68,
+        0.12,
+        0.32
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1dd0861952636a27fd0b568e927b961b2af75906990219b4194b3ed1ca0550f0"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-near.jpg",
+        "sha256": "45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48",
+        "file": "sources/45e0b621542e247eb655dd9c918e39e5cc35d94e9701ac578a493d2d463f6e48.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1408,
+        816,
+        1600,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          192,
+          384
+        ],
+        "sha256": "771a2c71955f6f7a19462e7a20165ea2741cba7f75d521cd2af45ce07101a84c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "36d00d043b99bd1503802daa98529bc2671ac34e0c3dcea128a80afef01d45de"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

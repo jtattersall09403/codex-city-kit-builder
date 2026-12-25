@@ -41,6 +41,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Pieces as meshes with materials | `kits/core/lite/mesh.py`, `parts.py` | Metres, UVs, vertex colour, collision boxes and hulls in one type | None |
 | Shade in corners and under eaves | `kits/core/lite/shade.py`, `place` | Written into vertex colour, so it adds no texture and no draw. It remembers its work and asks again only for pieces that changed | Seconds |
 | Collision | `kits/core/lite/collide.py` | Convex solids made from the real shape, not from its bounding box | A few solids a piece |
+| Tops goods lie on | `kits/core/lite/shelved.py` | A shelf, niche, sill, tray or basket is solid as its back, its sides and each board, out to the drawn edge; never one block over a recess, never nothing. `nif.write` does it and stops at a piece that would still drop its goods. A finished model is cured without drawing it again: `python kits/core/lite/goods_solids.py <models> <out> [prefix ...]` | About eight solids a niche |
 | Looking at the work | `kits/core/lite/show.py` outside, `inside.py` in rooms, `zoom.py` for close tiles | One light and one exposure, so two cities can be judged together. Leaves and cloth let light through | Seconds a view |
 | Fires, lamps and candles | `kits/core/lite/fire.py` | You say where a fire burns and how wide its bed is; the game's own flame goes there. `draw` puts a flame in your pictures ([fire](fire-kit.md)) | None: no flame is ever exported |
 | Writing the game's models | `kits/core/lite/nif.py` | Owned by the light kit | None |

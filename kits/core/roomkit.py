@@ -111,7 +111,7 @@ def enclosure(directory,record,city):
  scene=EmbreeScene();keep=[]
  for k,x,y,z,a,g,*scale in city['layout']:
   # Transparent foliage must never seal an otherwise open room.
-  groups=[g for g in city['pieces'][k]['0'] if g[0]!='leafcards']
+  groups=[g for g in city['pieces'][k]['0'] if g[0] not in ('leafcards','ricecards')]
   if not groups:continue
   v=np.concatenate([src[i//32:i//32+n,:3] for m,i,n in groups])@(np.diag(scale)@frame(a).T)+[x,y,z]
   keep.append(TriangleMesh(scene,np.ascontiguousarray(v.reshape(-1,3,3),dtype='f')))

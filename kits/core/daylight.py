@@ -26,7 +26,12 @@ def glass(atlas, *, exterior=False):
     for key,part in city['pieces'].items():
         if key in ('Water','WallFont'):continue
         for m,i,n in part['0']:
-            if m!='quarry' and not (m=='glaze' and (exterior or key.endswith('Cabin'))):continue
+            # Amber also occurs on gables, spouts and ornaments. Admit
+            # window stock only where the host supplies a light datum.
+            if m=='amber':
+                role='light' if exterior else 'daylight'
+                if not any(s[0]==role for s in part.get('sockets',())):continue
+            elif m!='quarry' and not (m=='glaze' and (exterior or key.endswith('Cabin'))):continue
             shapes.setdefault(key,{})[m]=raw[i//32:i//32+n,:3].copy()
     return city,shapes
 

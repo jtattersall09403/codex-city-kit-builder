@@ -1,0 +1,1964 @@
+[
+ {
+  "id": "thorn-a40919dc0c9624",
+  "kind": "brazier",
+  "at": [
+   201612.3,
+   166880.0,
+   388.08
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b1ab85b0fadc7f",
+  "kind": "brazier",
+  "at": [
+   201612.3,
+   166278.0,
+   388.08
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": true
+ },
+ {
+  "id": "thorn-48ad88aee718b3",
+  "kind": "brazier",
+  "at": [
+   207667.3,
+   159702.2,
+   301.14
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": true
+ },
+ {
+  "id": "thorn-fa383171828ba6",
+  "kind": "brazier",
+  "at": [
+   208269.3,
+   159702.2,
+   301.14
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-4a9c5ffa7b7d8a",
+  "kind": "brazier",
+  "at": [
+   212490.3,
+   163881.2,
+   274.68
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": true
+ },
+ {
+  "id": "thorn-90e1243ec00d24",
+  "kind": "brazier",
+  "at": [
+   212490.3,
+   164483.2,
+   274.68
+  ],
+  "width": 1.02,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "curtain",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-8ab8f8717aac2a",
+  "kind": "lantern",
+  "at": [
+   204684.18,
+   166530.52,
+   557.9
+  ],
+  "fixture": "built in",
+  "belongs": "OldKeepReturn1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-f6b8625ab760e4",
+  "kind": "lantern",
+  "at": [
+   205303.84,
+   165962.73,
+   536.2
+  ],
+  "fixture": "built in",
+  "belongs": "OldKeepReturn1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-e67f344be53b3f",
+  "kind": "lantern",
+  "at": [
+   205242.46,
+   165154.09,
+   441.7
+  ],
+  "fixture": "built in",
+  "belongs": "OldKeepReturn1.2",
+  "light": true
+ },
+ {
+  "id": "thorn-e251fc775f29aa",
+  "kind": "lantern",
+  "at": [
+   205586.47,
+   165814.07,
+   547.4
+  ],
+  "fixture": "built in",
+  "belongs": "Nine.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-da5b831ffb22f4",
+  "kind": "lantern",
+  "at": [
+   205803.87,
+   166640.28,
+   638.4
+  ],
+  "fixture": "built in",
+  "belongs": "Nine.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-bb85e5537990b1",
+  "kind": "lantern",
+  "at": [
+   206521.96,
+   165517.48,
+   635.6
+  ],
+  "fixture": "built in",
+  "belongs": "NineReturn1.0",
+  "light": true
+ },
+ {
+  "id": "thorn-134dad81bb819a",
+  "kind": "lantern",
+  "at": [
+   206432.06,
+   166640.31,
+   756.0
+  ],
+  "fixture": "built in",
+  "belongs": "NineReturn1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-08ab522acf1fbc",
+  "kind": "lantern",
+  "at": [
+   206997.54,
+   166456.58,
+   975.8
+  ],
+  "fixture": "built in",
+  "belongs": "NineReturn1.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-52960687571d87",
+  "kind": "lantern",
+  "at": [
+   207051.48,
+   163178.51,
+   362.6
+  ],
+  "fixture": "built in",
+  "belongs": "Canal26.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-53d67fb4ef5161",
+  "kind": "lantern",
+  "at": [
+   206885.87,
+   163965.45,
+   506.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal26.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-120040730e2d1a",
+  "kind": "lantern",
+  "at": [
+   206333.86,
+   161124.12,
+   324.8
+  ],
+  "fixture": "built in",
+  "belongs": "TwoLanternsReturn1.0",
+  "light": true
+ },
+ {
+  "id": "thorn-6c8cc6cbfd514c",
+  "kind": "lantern",
+  "at": [
+   206508.52,
+   161536.96,
+   324.1
+  ],
+  "fixture": "built in",
+  "belongs": "TwoLanternsReturn1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6aa05a3521f5ed",
+  "kind": "lantern",
+  "at": [
+   205865.63,
+   162282.87,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "TwoLanternsReturn1.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-25e526d57d87f5",
+  "kind": "lantern",
+  "at": [
+   204758.82,
+   163866.96,
+   354.9
+  ],
+  "fixture": "built in",
+  "belongs": "TollClerk.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b0e9a715bcaf3a",
+  "kind": "lantern",
+  "at": [
+   204061.72,
+   164350.82,
+   359.1
+  ],
+  "fixture": "built in",
+  "belongs": "TollClerk.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-cd7e4a86ce3447",
+  "kind": "lantern",
+  "at": [
+   205604.74,
+   163430.44,
+   339.5
+  ],
+  "fixture": "built in",
+  "belongs": "TollClerkReturn1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-9fe99ecc4baea8",
+  "kind": "lantern",
+  "at": [
+   205258.17,
+   163626.89,
+   349.3
+  ],
+  "fixture": "built in",
+  "belongs": "TollClerkReturn1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-317edaf9726cd5",
+  "kind": "lantern",
+  "at": [
+   205692.04,
+   164630.35,
+   324.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-76a6bca230871d",
+  "kind": "lantern",
+  "at": [
+   206274.22,
+   163897.13,
+   431.2
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04.1",
+  "light": true
+ },
+ {
+  "id": "thorn-432bfabcbf18af",
+  "kind": "lantern",
+  "at": [
+   206490.86,
+   163864.3,
+   436.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04Return1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-1f660c24e918f4",
+  "kind": "lantern",
+  "at": [
+   206779.2,
+   164419.21,
+   555.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04Return1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-8ebd225fa216f4",
+  "kind": "lantern",
+  "at": [
+   206507.58,
+   165221.51,
+   646.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04Return1.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-c0457407bfd54f",
+  "kind": "lantern",
+  "at": [
+   207133.54,
+   165465.3,
+   826.7
+  ],
+  "fixture": "built in",
+  "belongs": "Canal04Return1.3",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3ed0df5c6b33bd",
+  "kind": "lantern",
+  "at": [
+   207985.92,
+   164652.25,
+   618.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal27.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-205f52571eee4d",
+  "kind": "lantern",
+  "at": [
+   207330.72,
+   164962.9,
+   775.6
+  ],
+  "fixture": "built in",
+  "belongs": "Canal27.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-acf54766791bc1",
+  "kind": "lantern",
+  "at": [
+   207412.17,
+   165267.31,
+   893.9
+  ],
+  "fixture": "built in",
+  "belongs": "Canal11.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d76b5a1217e472",
+  "kind": "lantern",
+  "at": [
+   208095.32,
+   165728.67,
+   1199.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal11.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-18a0a17fcc9aab",
+  "kind": "lantern",
+  "at": [
+   203146.01,
+   163511.65,
+   355.6
+  ],
+  "fixture": "built in",
+  "belongs": "Canal01.0",
+  "light": true
+ },
+ {
+  "id": "thorn-13f5270e6b2dfd",
+  "kind": "lantern",
+  "at": [
+   201976.89,
+   164988.98,
+   396.9
+  ],
+  "fixture": "built in",
+  "belongs": "Canal01Return1.0",
+  "light": true
+ },
+ {
+  "id": "thorn-26190aaee57f91",
+  "kind": "lantern",
+  "at": [
+   202706.76,
+   164282.67,
+   363.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal01Return1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d9950cb55a196a",
+  "kind": "lantern",
+  "at": [
+   202557.7,
+   166472.39,
+   436.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal02.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-60683a12108c8b",
+  "kind": "lantern",
+  "at": [
+   203605.06,
+   166436.93,
+   461.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal02Return1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-46bce301c9880b",
+  "kind": "lantern",
+  "at": [
+   203865.77,
+   167102.56,
+   517.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal02Return1.1",
+  "light": true
+ },
+ {
+  "id": "thorn-88d6c2aee76ff8",
+  "kind": "lantern",
+  "at": [
+   204146.83,
+   166963.4,
+   541.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal25.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-183ccee3d10644",
+  "kind": "lantern",
+  "at": [
+   205278.64,
+   166894.9,
+   600.6
+  ],
+  "fixture": "built in",
+  "belongs": "Canal25Return1.0",
+  "light": true
+ },
+ {
+  "id": "thorn-b68b77f97b57bd",
+  "kind": "lantern",
+  "at": [
+   206216.31,
+   166912.73,
+   682.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal25Return2.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d736caed645af6",
+  "kind": "lantern",
+  "at": [
+   206696.98,
+   167306.88,
+   933.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal25Return2.1",
+  "light": true
+ },
+ {
+  "id": "thorn-4733736f651079",
+  "kind": "lantern",
+  "at": [
+   204653.1,
+   162273.34,
+   342.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal03.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-47808a31ded2db",
+  "kind": "lantern",
+  "at": [
+   204635.09,
+   162767.26,
+   345.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal03.1",
+  "light": true
+ },
+ {
+  "id": "thorn-be61d320794825",
+  "kind": "lantern",
+  "at": [
+   203374.57,
+   163290.62,
+   354.9
+  ],
+  "fixture": "built in",
+  "belongs": "Canal03Return1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3c8c012d0e6919",
+  "kind": "lantern",
+  "at": [
+   204084.64,
+   163576.99,
+   352.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal03Return1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-ebd1e55c82655c",
+  "kind": "lantern",
+  "at": [
+   216131.7,
+   165988.9,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "HideStore.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b160410b046c63",
+  "kind": "lantern",
+  "at": [
+   216899.6,
+   166203.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal28.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-326673c75df84c",
+  "kind": "lantern",
+  "at": [
+   216527.9,
+   166841.5,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal28.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-64a18b2dc5fa47",
+  "kind": "lantern",
+  "at": [
+   208084.33,
+   161983.74,
+   324.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal08.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-8d0dbc04d2e0ba",
+  "kind": "lantern",
+  "at": [
+   209154.63,
+   161690.73,
+   324.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal08Return1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-8f2c1016d8393f",
+  "kind": "lantern",
+  "at": [
+   206573.67,
+   160969.17,
+   324.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal05.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-1df22828a6cbc0",
+  "kind": "lantern",
+  "at": [
+   207277.45,
+   160458.27,
+   330.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal05Return1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6a97ba854467b9",
+  "kind": "lantern",
+  "at": [
+   207042.84,
+   161045.39,
+   325.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal05Return1.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3f406aa08c4e35",
+  "kind": "lantern",
+  "at": [
+   216065.9,
+   163901.5,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal24.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-5a78aa95ccd911",
+  "kind": "lantern",
+  "at": [
+   216870.9,
+   163901.5,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal24Return1.0",
+  "light": true
+ },
+ {
+  "id": "thorn-d1a17a3ac58447",
+  "kind": "lantern",
+  "at": [
+   207517.81,
+   162016.94,
+   324.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal14.0",
+  "light": true
+ },
+ {
+  "id": "thorn-73cc88c9e375fd",
+  "kind": "lantern",
+  "at": [
+   206844.04,
+   162281.98,
+   325.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal14.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-713a1b4dd59dd6",
+  "kind": "lantern",
+  "at": [
+   206982.97,
+   167185.74,
+   1035.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal12.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6e2d437dee3fdf",
+  "kind": "lantern",
+  "at": [
+   207575.77,
+   167496.73,
+   1498.7
+  ],
+  "fixture": "built in",
+  "belongs": "Canal12.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6111a8bbffe674",
+  "kind": "lantern",
+  "at": [
+   209605.23,
+   164665.73,
+   623.0
+  ],
+  "fixture": "built in",
+  "belongs": "TearFactors.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b0a2424a0eedb5",
+  "kind": "lantern",
+  "at": [
+   209256.83,
+   164870.04,
+   851.9
+  ],
+  "fixture": "built in",
+  "belongs": "TearFactors.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-0ea15376b1cc79",
+  "kind": "lantern",
+  "at": [
+   209836.99,
+   165466.6,
+   867.3
+  ],
+  "fixture": "built in",
+  "belongs": "Canal13.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-cf9fd75de8a7a3",
+  "kind": "lantern",
+  "at": [
+   209428.57,
+   165729.34,
+   1199.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal13.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6f719e892a8bb9",
+  "kind": "lantern",
+  "at": [
+   216705.7,
+   164462.9,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "DockTavern.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-2a2dfdcbeb424b",
+  "kind": "lantern",
+  "at": [
+   216534.9,
+   165567.5,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "DockTavern.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-275df93e6d66fc",
+  "kind": "lantern",
+  "at": [
+   210413.52,
+   163487.7,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "GuildGranary.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d76cdd6ce06256",
+  "kind": "lantern",
+  "at": [
+   210866.08,
+   164546.73,
+   332.5
+  ],
+  "fixture": "built in",
+  "belongs": "GuildGranary.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-7cc22feef2ad0e",
+  "kind": "lantern",
+  "at": [
+   210053.14,
+   163585.93,
+   347.9
+  ],
+  "fixture": "built in",
+  "belongs": "GuildGranary.2",
+  "light": true
+ },
+ {
+  "id": "thorn-f09073795c5f7e",
+  "kind": "lantern",
+  "at": [
+   202234.82,
+   166071.57,
+   429.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal06.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-ebd2b622ccdbea",
+  "kind": "lantern",
+  "at": [
+   202098.46,
+   165282.7,
+   404.6
+  ],
+  "fixture": "built in",
+  "belongs": "Canal06.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-5ec0aac1459336",
+  "kind": "lantern",
+  "at": [
+   202785.82,
+   165867.86,
+   429.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal07.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-263f8931bb78f9",
+  "kind": "lantern",
+  "at": [
+   203399.98,
+   165519.42,
+   408.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal07.1",
+  "light": true
+ },
+ {
+  "id": "thorn-8e0eb7792c19e0",
+  "kind": "lantern",
+  "at": [
+   209641.04,
+   161260.55,
+   324.1
+  ],
+  "fixture": "built in",
+  "belongs": "ResinShop.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-473a52ee1a199c",
+  "kind": "lantern",
+  "at": [
+   209252.69,
+   160832.95,
+   326.2
+  ],
+  "fixture": "built in",
+  "belongs": "ResinShop.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d3be49c91e184b",
+  "kind": "lantern",
+  "at": [
+   209978.63,
+   161853.64,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "ResinShopReturn1.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-080acd6a6cb38a",
+  "kind": "lantern",
+  "at": [
+   210817.09,
+   162006.39,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "ResinShopReturn1.1",
+  "light": true
+ },
+ {
+  "id": "thorn-fccace5918eaaf",
+  "kind": "lantern",
+  "at": [
+   208251.98,
+   165995.46,
+   1211.0
+  ],
+  "fixture": "built in",
+  "belongs": "Vicecanons.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-e1da354911c14a",
+  "kind": "lantern",
+  "at": [
+   208080.43,
+   166547.67,
+   1494.5
+  ],
+  "fixture": "built in",
+  "belongs": "Vicecanons.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-44ada1a8c60ce2",
+  "kind": "lantern",
+  "at": [
+   210755.38,
+   165273.0,
+   618.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal19.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d50b082c4cb593",
+  "kind": "lantern",
+  "at": [
+   210180.18,
+   165420.79,
+   830.9
+  ],
+  "fixture": "built in",
+  "belongs": "Canal19.1",
+  "light": true
+ },
+ {
+  "id": "thorn-5ad79b63f765eb",
+  "kind": "lantern",
+  "at": [
+   206826.3,
+   161936.97,
+   324.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal09.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-9cf60778c9ea12",
+  "kind": "lantern",
+  "at": [
+   207301.06,
+   161162.72,
+   325.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal09.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-6e280646ea8179",
+  "kind": "lantern",
+  "at": [
+   209555.2,
+   163611.68,
+   324.1
+  ],
+  "fixture": "built in",
+  "belongs": "Cardruhn.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3156c160fa7faa",
+  "kind": "lantern",
+  "at": [
+   209449.8,
+   164398.67,
+   612.5
+  ],
+  "fixture": "built in",
+  "belongs": "Cardruhn.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-19ae6cf7eedd6e",
+  "kind": "lantern",
+  "at": [
+   203049.83,
+   164402.58,
+   364.0
+  ],
+  "fixture": "built in",
+  "belongs": "WestForge.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-81f7ca28d47344",
+  "kind": "lantern",
+  "at": [
+   203508.99,
+   164666.29,
+   364.7
+  ],
+  "fixture": "built in",
+  "belongs": "WestForge.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-9294d9a242a54a",
+  "kind": "lantern",
+  "at": [
+   207536.04,
+   160308.36,
+   331.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal15.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-93d76e09b8fa5a",
+  "kind": "lantern",
+  "at": [
+   208323.14,
+   160724.56,
+   329.7
+  ],
+  "fixture": "built in",
+  "belongs": "Canal15.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-f1aa0c971adc42",
+  "kind": "lantern",
+  "at": [
+   207847.87,
+   161137.23,
+   326.2
+  ],
+  "fixture": "built in",
+  "belongs": "Canal16.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b7859e1772f206",
+  "kind": "lantern",
+  "at": [
+   208788.94,
+   161367.84,
+   325.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal16.1",
+  "light": true
+ },
+ {
+  "id": "thorn-a402961bc78ac4",
+  "kind": "lantern",
+  "at": [
+   210296.82,
+   162373.61,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal17.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3b8a9f63be58f0",
+  "kind": "lantern",
+  "at": [
+   211860.83,
+   163695.14,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal18.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-92857734df421e",
+  "kind": "lantern",
+  "at": [
+   211614.03,
+   163157.16,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal18.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-c7ff9ddc60a30d",
+  "kind": "lantern",
+  "at": [
+   211223.87,
+   162649.83,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal18.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-5a814614a3d566",
+  "kind": "lantern",
+  "at": [
+   211120.56,
+   161999.37,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal18.3",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-66138a93e148b3",
+  "kind": "lantern",
+  "at": [
+   211096.92,
+   162931.8,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal23.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-89aebb832fae78",
+  "kind": "lantern",
+  "at": [
+   211383.74,
+   163458.14,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal23.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-da6a3ec072e2b3",
+  "kind": "lantern",
+  "at": [
+   216031.6,
+   164866.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal20.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-57d28e2be426f6",
+  "kind": "lantern",
+  "at": [
+   216031.6,
+   165496.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal20.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-45ad7009681595",
+  "kind": "lantern",
+  "at": [
+   209579.48,
+   165995.73,
+   1211.0
+  ],
+  "fixture": "built in",
+  "belongs": "Riana.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-feeb6cd5e78f0e",
+  "kind": "lantern",
+  "at": [
+   209456.45,
+   166547.67,
+   1493.1
+  ],
+  "fixture": "built in",
+  "belongs": "Riana.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-449bfa8feabff6",
+  "kind": "lantern",
+  "at": [
+   210577.4,
+   166344.0,
+   785.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal21.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-0effb563b42bc7",
+  "kind": "lantern",
+  "at": [
+   210292.07,
+   166642.17,
+   786.1
+  ],
+  "fixture": "built in",
+  "belongs": "Canal21.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-2680f447b563f5",
+  "kind": "lantern",
+  "at": [
+   204915.95,
+   163287.95,
+   343.0
+  ],
+  "fixture": "built in",
+  "belongs": "Canal10.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-98fb634cfa4bc6",
+  "kind": "lantern",
+  "at": [
+   205304.94,
+   162766.59,
+   331.8
+  ],
+  "fixture": "built in",
+  "belongs": "Canal10.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-95966b7fa301aa",
+  "kind": "lantern",
+  "at": [
+   210308.8,
+   167193.47,
+   787.5
+  ],
+  "fixture": "built in",
+  "belongs": "Canal22.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-628ded82cb54e9",
+  "kind": "lantern",
+  "at": [
+   209855.52,
+   167136.73,
+   1499.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal22.1",
+  "light": true
+ },
+ {
+  "id": "thorn-2d1614fcb7e5fb",
+  "kind": "lantern",
+  "at": [
+   211856.07,
+   164458.09,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "GatePier.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-1e38e5464538e8",
+  "kind": "lantern",
+  "at": [
+   212808.1,
+   164761.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal17Stilt.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3b5e6a5e0624ac",
+  "kind": "lantern",
+  "at": [
+   212808.1,
+   165216.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal18Stilt.0",
+  "light": true
+ },
+ {
+  "id": "thorn-46541949e6f720",
+  "kind": "lantern",
+  "at": [
+   212808.1,
+   165671.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal23Stilt.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-60b7269faa40c0",
+  "kind": "lantern",
+  "at": [
+   212808.1,
+   166126.1,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Canal16Stilt.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-e9d918bfad7f83",
+  "kind": "lantern",
+  "at": [
+   204129.61,
+   165580.81,
+   425.6
+  ],
+  "fixture": "built in",
+  "belongs": "OldKeep.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-ae2c794b8ccd52",
+  "kind": "lantern",
+  "at": [
+   203671.78,
+   166148.2,
+   468.3
+  ],
+  "fixture": "built in",
+  "belongs": "OldKeep.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-05a8bad824ebf3",
+  "kind": "lantern",
+  "at": [
+   216899.6,
+   167662.6,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Ulvarys.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-2313376f48685e",
+  "kind": "lantern",
+  "at": [
+   217005.3,
+   167542.2,
+   365.4
+  ],
+  "fixture": "built in",
+  "belongs": "Ulvarys.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-544cdedb532511",
+  "kind": "lantern",
+  "at": [
+   216255.6,
+   168292.6,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Ulvarys.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d8a7bd7e4cb2c3",
+  "kind": "lantern",
+  "at": [
+   216656.69,
+   168430.0,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "Ulvarys.2",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-1cd8c4ef22d49a",
+  "kind": "lantern",
+  "at": [
+   208189.0,
+   163725.52,
+   323.4
+  ],
+  "fixture": "built in",
+  "belongs": "MerchantHall.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-b3dc409805057e",
+  "kind": "lantern",
+  "at": [
+   208101.77,
+   163591.13,
+   365.4
+  ],
+  "fixture": "built in",
+  "belongs": "MerchantHall.0",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-8e5b5573f1189c",
+  "kind": "brazier",
+  "at": [
+   208598.3,
+   163870.7,
+   255.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-e4f769d4fe8a5a",
+  "kind": "brazier",
+  "at": [
+   208598.3,
+   164528.7,
+   549.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-ac189b6c0db3ce",
+  "kind": "brazier",
+  "at": [
+   208598.3,
+   165186.7,
+   843.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-f4aba8ca2fc5d0",
+  "kind": "brazier",
+  "at": [
+   208598.3,
+   165844.7,
+   1137.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-2a84ef31a5e369",
+  "kind": "brazier",
+  "at": [
+   208598.3,
+   166590.2,
+   1432.9
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-5d144b98489933",
+  "kind": "brazier",
+  "at": [
+   209214.3,
+   163870.7,
+   255.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-17f011152bbfcf",
+  "kind": "brazier",
+  "at": [
+   209214.3,
+   164528.7,
+   549.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d0814073226772",
+  "kind": "brazier",
+  "at": [
+   209214.3,
+   165186.7,
+   843.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-55887b894dec02",
+  "kind": "brazier",
+  "at": [
+   209214.3,
+   165844.7,
+   1137.5
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-dd3e8ec95124fc",
+  "kind": "brazier",
+  "at": [
+   209214.3,
+   166590.2,
+   1432.9
+  ],
+  "width": 0.85,
+  "fixture": "ARGThoFireBowl",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-1ba3a9b17b526b",
+  "kind": "lantern",
+  "at": [
+   212616.3,
+   163966.6,
+   391.16
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-45e8e1bfb26576",
+  "kind": "lantern",
+  "at": [
+   212616.3,
+   164397.8,
+   391.16
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-5c6f915278b669",
+  "kind": "lantern",
+  "at": [
+   213316.3,
+   163966.6,
+   429.8
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-afcc68e1e62690",
+  "kind": "lantern",
+  "at": [
+   213316.3,
+   164397.8,
+   429.8
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-251be296361fef",
+  "kind": "lantern",
+  "at": [
+   214016.3,
+   163966.6,
+   442.68
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-25a42717bc07d0",
+  "kind": "lantern",
+  "at": [
+   214016.3,
+   164397.8,
+   442.68
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-3394eba3a5c34c",
+  "kind": "lantern",
+  "at": [
+   214716.3,
+   163966.6,
+   429.8
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-a043e34ebb7333",
+  "kind": "lantern",
+  "at": [
+   214716.3,
+   164397.8,
+   429.8
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-5642a880899389",
+  "kind": "lantern",
+  "at": [
+   215416.3,
+   163966.6,
+   391.16
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-13b8cc5c18948b",
+  "kind": "lantern",
+  "at": [
+   215416.3,
+   164397.8,
+   391.16
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-295b98255e5dde",
+  "kind": "lantern",
+  "at": [
+   217131.3,
+   166702.2,
+   357.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-68617a7139360b",
+  "kind": "lantern",
+  "at": [
+   217131.3,
+   165487.7,
+   357.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-f8c5d8c6da7d41",
+  "kind": "lantern",
+  "at": [
+   216116.3,
+   164322.2,
+   357.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-11505dbd7c3e57",
+  "kind": "lantern",
+  "at": [
+   217131.3,
+   167962.2,
+   357.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-66b9f73333935e",
+  "kind": "lantern",
+  "at": [
+   213400.3,
+   163440.2,
+   301.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-4fcea152893229",
+  "kind": "lantern",
+  "at": [
+   213400.3,
+   162390.2,
+   301.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": true
+ },
+ {
+  "id": "thorn-3a441643207ef1",
+  "kind": "lantern",
+  "at": [
+   213778.3,
+   162908.2,
+   301.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "street",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-d10c1370194e41",
+  "kind": "lantern",
+  "at": [
+   217285.3,
+   164336.2,
+   357.0
+  ],
+  "fixture": "ARGThoLampPost",
+  "belongs": "Arrival",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-abbf5eeaf25adc",
+  "kind": "lantern",
+  "at": [
+   204897.4,
+   162346.38,
+   331.8
+  ],
+  "fixture": "built in",
+  "belongs": "TwoLanterns.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ },
+ {
+  "id": "thorn-da7e53d9ce708a",
+  "kind": "lantern",
+  "at": [
+   204897.4,
+   162189.58,
+   331.8
+  ],
+  "fixture": "built in",
+  "belongs": "TwoLanterns.1",
+  "light": false,
+  "why": "a light stands within 19 m, or four already reach a wall beside it; its panes glow"
+ }
+]

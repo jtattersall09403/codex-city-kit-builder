@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_export.py", line 55, in <module>
+    run(q.root.resolve(),q.out.resolve(),q.writer.resolve())
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_export.py", line 32, in run
+    b=export.bake(key,np.ones(3),lod,'interior')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/export.py", line 86, in bake
+    info=model['pieces'][key];groups=info[str(distant)]
+         ~~~~~~~~~~~~~~~^^^^^
+KeyError: 'DresLedgerShelfNarrow'

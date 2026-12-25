@@ -1,0 +1,118 @@
+{
+ "room": "Arrival",
+ "about": "what came off the last boat",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the boatman",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the boatman",
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    8.093,
+    -3.44,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the boatman",
+   "why": "what they use through the day, kept by them",
+   "owner": "the boatman",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -8.254,
+    3.389,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-1"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-2"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  },
+  {
+   "id": "cargo-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "cargo-3"
+   },
+   "goods": "stores",
+   "owner": "the boatman",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "round the ferry bench: most visitors first set foot here"
+  }
+ ],
+ "narrow": []
+}

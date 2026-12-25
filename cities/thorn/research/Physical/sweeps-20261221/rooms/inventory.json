@@ -1,0 +1,1602 @@
+{
+ "source": "/workspace/freeze/work/Thorn/atlas/rooms",
+ "provenance": {
+  "index.json": "53009de7a6f003b9ac9b9dafd0906e5618aaa3c4165f09f93263e656c41b4484",
+  "Review/occupied.json": "c693fea85508e23edfb02e466c4400fd7b5597979844a26a6cd8e91fa015d302",
+  "Review/roomcheck/index.json": "bdd14b96bee88bf428c50423b85b75e1b6c8c4e44879ce74a85eeece10c5edfa",
+  "Review/entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+  "Review/locks.json": "1c008915a9642a8d4d3892479af96103ef24e6ba196067fe7416b8bc355ca653"
+ },
+ "scope": "Frozen compact layout. Recorded navigation only. Independent triangle and box sums from placed atlas references. Batches are pre-export material groups, no NIF or runtime claims.",
+ "all": {
+  "rooms": 52,
+  "near": 3400030,
+  "mid": 591636,
+  "collisionBoxes": 12822,
+  "collisionTris": 153864,
+  "batchesNear": 893,
+  "batchesMid": 795,
+  "refs": 104,
+  "atlasBytes": 386300445,
+  "lights": 731,
+  "cameras": 200,
+  "emptyStations": 333,
+  "occupiedStations": 333,
+  "occupiedObjects": 128,
+  "doors": 52,
+  "occupiedClear": {
+   "True": 52
+  },
+  "emptyClear": {
+   "True": 52
+  },
+  "clearance": {
+   "clear": 52
+  },
+  "midRatio": 0.174,
+  "range": {
+   "near": [
+    29149,
+    43799.0,
+    202026
+   ],
+   "mid": [
+    5520,
+    7089.0,
+    37262
+   ],
+   "collisionBoxes": [
+    9,
+    60.0,
+    1038
+   ],
+   "batchesNear": [
+    13,
+    17.0,
+    21
+   ]
+  },
+  "keys": [
+   "ThornPalace",
+   "Vicecanons",
+   "Riana",
+   "SaintRoris",
+   "ConclaveOne",
+   "Nine",
+   "OldKeep",
+   "WestForge",
+   "TollClerk",
+   "ResinShop",
+   "GuildGranary",
+   "Cardruhn",
+   "TearFactors",
+   "Ulvarys",
+   "DockTavern",
+   "HideStore",
+   "TwoLanterns",
+   "Canal01",
+   "Canal02",
+   "Canal03",
+   "Canal04",
+   "Canal05",
+   "Canal06",
+   "Canal07",
+   "Canal08",
+   "Canal09",
+   "Canal10",
+   "Canal11",
+   "Canal12",
+   "Canal13",
+   "Canal14",
+   "Canal15",
+   "Canal16",
+   "Canal17",
+   "Canal18",
+   "Canal19",
+   "Canal20",
+   "Canal21",
+   "Canal22",
+   "Canal23",
+   "Canal24",
+   "Canal25",
+   "Canal26",
+   "Canal27",
+   "Canal28",
+   "MothBarracks",
+   "MothCaptain",
+   "MothBond",
+   "MothArms",
+   "Queen chartroom",
+   "Queen bonded hold",
+   "Packet hold"
+  ]
+ },
+ "byArea": {
+  "Canal": {
+   "rooms": 28,
+   "near": 1181805,
+   "mid": 211072,
+   "collisionBoxes": 3548,
+   "collisionTris": 42576,
+   "batchesNear": 481,
+   "batchesMid": 408,
+   "refs": 56,
+   "atlasBytes": 134602878,
+   "lights": 312,
+   "cameras": 96,
+   "emptyStations": 130,
+   "occupiedStations": 130,
+   "occupiedObjects": 56,
+   "doors": 28,
+   "occupiedClear": {
+    "True": 28
+   },
+   "emptyClear": {
+    "True": 28
+   },
+   "clearance": {
+    "clear": 28
+   },
+   "midRatio": 0.1786,
+   "range": {
+    "near": [
+     29149,
+     30124.5,
+     117536
+    ],
+    "mid": [
+     5520,
+     5520.0,
+     22630
+    ],
+    "collisionBoxes": [
+     51,
+     51.0,
+     716
+    ],
+    "batchesNear": [
+     17,
+     17.0,
+     18
+    ]
+   },
+   "keys": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal19",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal25",
+    "Canal26",
+    "Canal27",
+    "Canal28"
+   ]
+  },
+  "Civic and trade": {
+   "rooms": 17,
+   "near": 1661265,
+   "mid": 286132,
+   "collisionBoxes": 7175,
+   "collisionTris": 86100,
+   "batchesNear": 305,
+   "batchesMid": 286,
+   "refs": 34,
+   "atlasBytes": 188626761,
+   "lights": 327,
+   "cameras": 78,
+   "emptyStations": 133,
+   "occupiedStations": 133,
+   "occupiedObjects": 46,
+   "doors": 17,
+   "occupiedClear": {
+    "True": 17
+   },
+   "emptyClear": {
+    "True": 17
+   },
+   "clearance": {
+    "clear": 17
+   },
+   "midRatio": 0.1722,
+   "range": {
+    "near": [
+     29813,
+     99129,
+     202026
+    ],
+    "mid": [
+     5520,
+     14852,
+     37262
+    ],
+    "collisionBoxes": [
+     51,
+     326,
+     1038
+    ],
+    "batchesNear": [
+     15,
+     18,
+     21
+    ]
+   },
+   "keys": [
+    "ThornPalace",
+    "Vicecanons",
+    "Riana",
+    "SaintRoris",
+    "ConclaveOne",
+    "Nine",
+    "OldKeep",
+    "WestForge",
+    "TollClerk",
+    "ResinShop",
+    "GuildGranary",
+    "Cardruhn",
+    "TearFactors",
+    "Ulvarys",
+    "DockTavern",
+    "HideStore",
+    "TwoLanterns"
+   ]
+  },
+  "Fort": {
+   "rooms": 4,
+   "near": 335376,
+   "mid": 50388,
+   "collisionBoxes": 1317,
+   "collisionTris": 15804,
+   "batchesNear": 67,
+   "batchesMid": 62,
+   "refs": 8,
+   "atlasBytes": 37331719,
+   "lights": 76,
+   "cameras": 20,
+   "emptyStations": 43,
+   "occupiedStations": 43,
+   "occupiedObjects": 21,
+   "doors": 4,
+   "occupiedClear": {
+    "True": 4
+   },
+   "emptyClear": {
+    "True": 4
+   },
+   "clearance": {
+    "clear": 4
+   },
+   "midRatio": 0.1502,
+   "range": {
+    "near": [
+     76257,
+     80000.0,
+     99119
+    ],
+    "mid": [
+     12048,
+     12432.0,
+     13476
+    ],
+    "collisionBoxes": [
+     301,
+     304.0,
+     408
+    ],
+    "batchesNear": [
+     16,
+     16.5,
+     18
+    ]
+   },
+   "keys": [
+    "MothBarracks",
+    "MothCaptain",
+    "MothBond",
+    "MothArms"
+   ]
+  },
+  "Vessel": {
+   "rooms": 3,
+   "near": 221584,
+   "mid": 44044,
+   "collisionBoxes": 782,
+   "collisionTris": 9384,
+   "batchesNear": 40,
+   "batchesMid": 39,
+   "refs": 6,
+   "atlasBytes": 25739087,
+   "lights": 16,
+   "cameras": 6,
+   "emptyStations": 27,
+   "occupiedStations": 27,
+   "occupiedObjects": 5,
+   "doors": 3,
+   "occupiedClear": {
+    "True": 3
+   },
+   "emptyClear": {
+    "True": 3
+   },
+   "clearance": {
+    "clear": 3
+   },
+   "midRatio": 0.1988,
+   "range": {
+    "near": [
+     43943,
+     88231,
+     89410
+    ],
+    "mid": [
+     7198,
+     17114,
+     19732
+    ],
+    "collisionBoxes": [
+     9,
+     374,
+     399
+    ],
+    "batchesNear": [
+     13,
+     13,
+     14
+    ]
+   },
+   "keys": [
+    "Queen chartroom",
+    "Queen bonded hold",
+    "Packet hold"
+   ]
+  }
+ },
+ "byArchetype": {
+  "dres / 3 \u00d7 2 / 1 levels": {
+   "rooms": 1,
+   "near": 53254,
+   "mid": 11242,
+   "collisionBoxes": 256,
+   "collisionTris": 3072,
+   "batchesNear": 17,
+   "batchesMid": 17,
+   "refs": 2,
+   "atlasBytes": 6253845,
+   "lights": 9,
+   "cameras": 3,
+   "emptyStations": 4,
+   "occupiedStations": 4,
+   "occupiedObjects": 2,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.2111,
+   "range": {
+    "near": [
+     53254,
+     53254,
+     53254
+    ],
+    "mid": [
+     11242,
+     11242,
+     11242
+    ],
+    "collisionBoxes": [
+     256,
+     256,
+     256
+    ],
+    "batchesNear": [
+     17,
+     17,
+     17
+    ]
+   },
+   "keys": [
+    "Canal25"
+   ]
+  },
+  "dres / 3 \u00d7 2 / 2 levels": {
+   "rooms": 3,
+   "near": 357935,
+   "mid": 68436,
+   "collisionBoxes": 2152,
+   "collisionTris": 25824,
+   "batchesNear": 52,
+   "batchesMid": 52,
+   "refs": 6,
+   "atlasBytes": 41422144,
+   "lights": 57,
+   "cameras": 15,
+   "emptyStations": 24,
+   "occupiedStations": 24,
+   "occupiedObjects": 8,
+   "doors": 3,
+   "occupiedClear": {
+    "True": 3
+   },
+   "emptyClear": {
+    "True": 3
+   },
+   "clearance": {
+    "clear": 3
+   },
+   "midRatio": 0.1912,
+   "range": {
+    "near": [
+     117536,
+     117611,
+     122788
+    ],
+    "mid": [
+     22630,
+     22630,
+     23176
+    ],
+    "collisionBoxes": [
+     716,
+     716,
+     720
+    ],
+    "batchesNear": [
+     17,
+     17,
+     18
+    ]
+   },
+   "keys": [
+    "ConclaveOne",
+    "GuildGranary",
+    "Canal19"
+   ]
+  },
+  "dres / 3 \u00d7 3 / 2 levels": {
+   "rooms": 3,
+   "near": 432913,
+   "mid": 81600,
+   "collisionBoxes": 2468,
+   "collisionTris": 29616,
+   "batchesNear": 53,
+   "batchesMid": 53,
+   "refs": 6,
+   "atlasBytes": 49967937,
+   "lights": 69,
+   "cameras": 15,
+   "emptyStations": 26,
+   "occupiedStations": 26,
+   "occupiedObjects": 9,
+   "doors": 3,
+   "occupiedClear": {
+    "True": 3
+   },
+   "emptyClear": {
+    "True": 3
+   },
+   "clearance": {
+    "clear": 3
+   },
+   "midRatio": 0.1885,
+   "range": {
+    "near": [
+     140726,
+     145672,
+     146515
+    ],
+    "mid": [
+     26826,
+     27352,
+     27422
+    ],
+    "collisionBoxes": [
+     820,
+     824,
+     824
+    ],
+    "batchesNear": [
+     17,
+     18,
+     18
+    ]
+   },
+   "keys": [
+    "Riana",
+    "Cardruhn",
+    "TearFactors"
+   ]
+  },
+  "dres / 5 \u00d7 3 / 2 levels": {
+   "rooms": 1,
+   "near": 202026,
+   "mid": 37262,
+   "collisionBoxes": 1038,
+   "collisionTris": 12456,
+   "batchesNear": 21,
+   "batchesMid": 21,
+   "refs": 2,
+   "atlasBytes": 23209708,
+   "lights": 31,
+   "cameras": 7,
+   "emptyStations": 14,
+   "occupiedStations": 14,
+   "occupiedObjects": 4,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1844,
+   "range": {
+    "near": [
+     202026,
+     202026,
+     202026
+    ],
+    "mid": [
+     37262,
+     37262,
+     37262
+    ],
+    "collisionBoxes": [
+     1038,
+     1038,
+     1038
+    ],
+    "batchesNear": [
+     21,
+     21,
+     21
+    ]
+   },
+   "keys": [
+    "Ulvarys"
+   ]
+  },
+  "imperial / 3 \u00d7 2 / 1 levels": {
+   "rooms": 1,
+   "near": 31106,
+   "mid": 5560,
+   "collisionBoxes": 51,
+   "collisionTris": 612,
+   "batchesNear": 15,
+   "batchesMid": 14,
+   "refs": 2,
+   "atlasBytes": 3535084,
+   "lights": 9,
+   "cameras": 3,
+   "emptyStations": 4,
+   "occupiedStations": 4,
+   "occupiedObjects": 2,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1787,
+   "range": {
+    "near": [
+     31106,
+     31106,
+     31106
+    ],
+    "mid": [
+     5560,
+     5560,
+     5560
+    ],
+    "collisionBoxes": [
+     51,
+     51,
+     51
+    ],
+    "batchesNear": [
+     15,
+     15,
+     15
+    ]
+   },
+   "keys": [
+    "Nine"
+   ]
+  },
+  "imperial / 3 \u00d7 2 / 2 levels": {
+   "rooms": 6,
+   "near": 494588,
+   "mid": 75060,
+   "collisionBoxes": 1923,
+   "collisionTris": 23076,
+   "batchesNear": 101,
+   "batchesMid": 94,
+   "refs": 12,
+   "atlasBytes": 55122019,
+   "lights": 114,
+   "cameras": 30,
+   "emptyStations": 59,
+   "occupiedStations": 59,
+   "occupiedObjects": 26,
+   "doors": 6,
+   "occupiedClear": {
+    "True": 6
+   },
+   "emptyClear": {
+    "True": 6
+   },
+   "clearance": {
+    "clear": 6
+   },
+   "midRatio": 0.1518,
+   "range": {
+    "near": [
+     76257,
+     79954.0,
+     99119
+    ],
+    "mid": [
+     12048,
+     12384.0,
+     13476
+    ],
+    "collisionBoxes": [
+     301,
+     303.5,
+     408
+    ],
+    "batchesNear": [
+     16,
+     16.5,
+     18
+    ]
+   },
+   "keys": [
+    "OldKeep",
+    "TollClerk",
+    "MothBarracks",
+    "MothCaptain",
+    "MothBond",
+    "MothArms"
+   ]
+  },
+  "imperial / 5 \u00d7 3 / 2 levels": {
+   "rooms": 1,
+   "near": 123203,
+   "mid": 18572,
+   "collisionBoxes": 366,
+   "collisionTris": 4392,
+   "batchesNear": 18,
+   "batchesMid": 17,
+   "refs": 2,
+   "atlasBytes": 13696376,
+   "lights": 31,
+   "cameras": 5,
+   "emptyStations": 11,
+   "occupiedStations": 11,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1507,
+   "range": {
+    "near": [
+     123203,
+     123203,
+     123203
+    ],
+    "mid": [
+     18572,
+     18572,
+     18572
+    ],
+    "collisionBoxes": [
+     366,
+     366,
+     366
+    ],
+    "batchesNear": [
+     18,
+     18,
+     18
+    ]
+   },
+   "keys": [
+    "Vicecanons"
+   ]
+  },
+  "palace / 5 \u00d7 3 / 2 levels": {
+   "rooms": 1,
+   "near": 139059,
+   "mid": 19484,
+   "collisionBoxes": 361,
+   "collisionTris": 4332,
+   "batchesNear": 18,
+   "batchesMid": 17,
+   "refs": 2,
+   "atlasBytes": 15304679,
+   "lights": 31,
+   "cameras": 5,
+   "emptyStations": 8,
+   "occupiedStations": 8,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1401,
+   "range": {
+    "near": [
+     139059,
+     139059,
+     139059
+    ],
+    "mid": [
+     19484,
+     19484,
+     19484
+    ],
+    "collisionBoxes": [
+     361,
+     361,
+     361
+    ],
+    "batchesNear": [
+     18,
+     18,
+     18
+    ]
+   },
+   "keys": [
+    "ThornPalace"
+   ]
+  },
+  "reed / 3 \u00d7 2 / 1 levels": {
+   "rooms": 24,
+   "near": 724483,
+   "mid": 133056,
+   "collisionBoxes": 1228,
+   "collisionTris": 14736,
+   "batchesNear": 411,
+   "batchesMid": 339,
+   "refs": 48,
+   "atlasBytes": 82691839,
+   "lights": 216,
+   "cameras": 72,
+   "emptyStations": 97,
+   "occupiedStations": 97,
+   "occupiedObjects": 48,
+   "doors": 24,
+   "occupiedClear": {
+    "True": 24
+   },
+   "emptyClear": {
+    "True": 24
+   },
+   "clearance": {
+    "clear": 24
+   },
+   "midRatio": 0.1837,
+   "range": {
+    "near": [
+     29149,
+     29867.5,
+     35112
+    ],
+    "mid": [
+     5520,
+     5520.0,
+     6096
+    ],
+    "collisionBoxes": [
+     51,
+     51.0,
+     55
+    ],
+    "batchesNear": [
+     17,
+     17.0,
+     20
+    ]
+   },
+   "keys": [
+    "ResinShop",
+    "HideStore",
+    "TwoLanterns",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal11",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal28"
+   ]
+  },
+  "reed / 3 \u00d7 2 / 2 levels": {
+   "rooms": 5,
+   "near": 381357,
+   "mid": 61280,
+   "collisionBoxes": 1505,
+   "collisionTris": 18060,
+   "batchesNear": 90,
+   "batchesMid": 80,
+   "refs": 10,
+   "atlasBytes": 42834037,
+   "lights": 95,
+   "cameras": 25,
+   "emptyStations": 35,
+   "occupiedStations": 35,
+   "occupiedObjects": 10,
+   "doors": 5,
+   "occupiedClear": {
+    "True": 5
+   },
+   "emptyClear": {
+    "True": 5
+   },
+   "clearance": {
+    "clear": 5
+   },
+   "midRatio": 0.1607,
+   "range": {
+    "near": [
+     75442,
+     76255,
+     76911
+    ],
+    "mid": [
+     12256,
+     12256,
+     12256
+    ],
+    "collisionBoxes": [
+     301,
+     301,
+     301
+    ],
+    "batchesNear": [
+     18,
+     18,
+     18
+    ]
+   },
+   "keys": [
+    "Canal01",
+    "Canal05",
+    "Canal10",
+    "Canal12",
+    "Canal27"
+   ]
+  },
+  "reed / 3 \u00d7 3 / 1 levels": {
+   "rooms": 1,
+   "near": 43655,
+   "mid": 6980,
+   "collisionBoxes": 65,
+   "collisionTris": 780,
+   "batchesNear": 20,
+   "batchesMid": 17,
+   "refs": 2,
+   "atlasBytes": 4880589,
+   "lights": 11,
+   "cameras": 3,
+   "emptyStations": 5,
+   "occupiedStations": 5,
+   "occupiedObjects": 2,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1599,
+   "range": {
+    "near": [
+     43655,
+     43655,
+     43655
+    ],
+    "mid": [
+     6980,
+     6980,
+     6980
+    ],
+    "collisionBoxes": [
+     65,
+     65,
+     65
+    ],
+    "batchesNear": [
+     20,
+     20,
+     20
+    ]
+   },
+   "keys": [
+    "WestForge"
+   ]
+  },
+  "reed / 3 \u00d7 3 / 2 levels": {
+   "rooms": 1,
+   "near": 95738,
+   "mid": 14852,
+   "collisionBoxes": 326,
+   "collisionTris": 3912,
+   "batchesNear": 21,
+   "batchesMid": 19,
+   "refs": 2,
+   "atlasBytes": 10694519,
+   "lights": 23,
+   "cameras": 6,
+   "emptyStations": 11,
+   "occupiedStations": 11,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1551,
+   "range": {
+    "near": [
+     95738,
+     95738,
+     95738
+    ],
+    "mid": [
+     14852,
+     14852,
+     14852
+    ],
+    "collisionBoxes": [
+     326,
+     326,
+     326
+    ],
+    "batchesNear": [
+     21,
+     21,
+     21
+    ]
+   },
+   "keys": [
+    "DockTavern"
+   ]
+  },
+  "ship / PacketHold": {
+   "rooms": 1,
+   "near": 88231,
+   "mid": 17114,
+   "collisionBoxes": 374,
+   "collisionTris": 4488,
+   "batchesNear": 13,
+   "batchesMid": 13,
+   "refs": 2,
+   "atlasBytes": 10226352,
+   "lights": 4,
+   "cameras": 2,
+   "emptyStations": 13,
+   "occupiedStations": 13,
+   "occupiedObjects": 1,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.194,
+   "range": {
+    "near": [
+     88231,
+     88231,
+     88231
+    ],
+    "mid": [
+     17114,
+     17114,
+     17114
+    ],
+    "collisionBoxes": [
+     374,
+     374,
+     374
+    ],
+    "batchesNear": [
+     13,
+     13,
+     13
+    ]
+   },
+   "keys": [
+    "Packet hold"
+   ]
+  },
+  "ship / QueenCabin": {
+   "rooms": 1,
+   "near": 43943,
+   "mid": 7198,
+   "collisionBoxes": 9,
+   "collisionTris": 108,
+   "batchesNear": 14,
+   "batchesMid": 13,
+   "refs": 2,
+   "atlasBytes": 4914485,
+   "lights": 8,
+   "cameras": 2,
+   "emptyStations": 4,
+   "occupiedStations": 4,
+   "occupiedObjects": 2,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1638,
+   "range": {
+    "near": [
+     43943,
+     43943,
+     43943
+    ],
+    "mid": [
+     7198,
+     7198,
+     7198
+    ],
+    "collisionBoxes": [
+     9,
+     9,
+     9
+    ],
+    "batchesNear": [
+     14,
+     14,
+     14
+    ]
+   },
+   "keys": [
+    "Queen chartroom"
+   ]
+  },
+  "ship / QueenHold": {
+   "rooms": 1,
+   "near": 89410,
+   "mid": 19732,
+   "collisionBoxes": 399,
+   "collisionTris": 4788,
+   "batchesNear": 13,
+   "batchesMid": 13,
+   "refs": 2,
+   "atlasBytes": 10598250,
+   "lights": 4,
+   "cameras": 2,
+   "emptyStations": 10,
+   "occupiedStations": 10,
+   "occupiedObjects": 2,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.2207,
+   "range": {
+    "near": [
+     89410,
+     89410,
+     89410
+    ],
+    "mid": [
+     19732,
+     19732,
+     19732
+    ],
+    "collisionBoxes": [
+     399,
+     399,
+     399
+    ],
+    "batchesNear": [
+     13,
+     13,
+     13
+    ]
+   },
+   "keys": [
+    "Queen bonded hold"
+   ]
+  },
+  "temple / 3 \u00d7 2 / 2 levels": {
+   "rooms": 1,
+   "near": 99129,
+   "mid": 14208,
+   "collisionBoxes": 301,
+   "collisionTris": 3612,
+   "batchesNear": 16,
+   "batchesMid": 16,
+   "refs": 2,
+   "atlasBytes": 10948582,
+   "lights": 19,
+   "cameras": 5,
+   "emptyStations": 8,
+   "occupiedStations": 8,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1433,
+   "range": {
+    "near": [
+     99129,
+     99129,
+     99129
+    ],
+    "mid": [
+     14208,
+     14208,
+     14208
+    ],
+    "collisionBoxes": [
+     301,
+     301,
+     301
+    ],
+    "batchesNear": [
+     16,
+     16,
+     16
+    ]
+   },
+   "keys": [
+    "SaintRoris"
+   ]
+  }
+ },
+ "byTradition": {
+  "dres": {
+   "rooms": 8,
+   "near": 1046128,
+   "mid": 198540,
+   "collisionBoxes": 5914,
+   "collisionTris": 70968,
+   "batchesNear": 143,
+   "batchesMid": 143,
+   "refs": 16,
+   "atlasBytes": 120853634,
+   "lights": 166,
+   "cameras": 40,
+   "emptyStations": 68,
+   "occupiedStations": 68,
+   "occupiedObjects": 23,
+   "doors": 8,
+   "occupiedClear": {
+    "True": 8
+   },
+   "emptyClear": {
+    "True": 8
+   },
+   "clearance": {
+    "clear": 8
+   },
+   "midRatio": 0.1898,
+   "range": {
+    "near": [
+     53254,
+     131757.0,
+     202026
+    ],
+    "mid": [
+     11242,
+     25001.0,
+     37262
+    ],
+    "collisionBoxes": [
+     256,
+     770.0,
+     1038
+    ],
+    "batchesNear": [
+     17,
+     17.5,
+     21
+    ]
+   },
+   "keys": [
+    "Riana",
+    "ConclaveOne",
+    "GuildGranary",
+    "Cardruhn",
+    "TearFactors",
+    "Ulvarys",
+    "Canal19",
+    "Canal25"
+   ]
+  },
+  "imperial": {
+   "rooms": 8,
+   "near": 648897,
+   "mid": 99192,
+   "collisionBoxes": 2340,
+   "collisionTris": 28080,
+   "batchesNear": 134,
+   "batchesMid": 125,
+   "refs": 16,
+   "atlasBytes": 72353479,
+   "lights": 154,
+   "cameras": 38,
+   "emptyStations": 74,
+   "occupiedStations": 74,
+   "occupiedObjects": 31,
+   "doors": 8,
+   "occupiedClear": {
+    "True": 8
+   },
+   "emptyClear": {
+    "True": 8
+   },
+   "clearance": {
+    "clear": 8
+   },
+   "midRatio": 0.1529,
+   "range": {
+    "near": [
+     31106,
+     79954.0,
+     123203
+    ],
+    "mid": [
+     5560,
+     12384.0,
+     18572
+    ],
+    "collisionBoxes": [
+     51,
+     303.5,
+     408
+    ],
+    "batchesNear": [
+     15,
+     16.5,
+     18
+    ]
+   },
+   "keys": [
+    "Vicecanons",
+    "Nine",
+    "OldKeep",
+    "TollClerk",
+    "MothBarracks",
+    "MothCaptain",
+    "MothBond",
+    "MothArms"
+   ]
+  },
+  "palace": {
+   "rooms": 1,
+   "near": 139059,
+   "mid": 19484,
+   "collisionBoxes": 361,
+   "collisionTris": 4332,
+   "batchesNear": 18,
+   "batchesMid": 17,
+   "refs": 2,
+   "atlasBytes": 15304679,
+   "lights": 31,
+   "cameras": 5,
+   "emptyStations": 8,
+   "occupiedStations": 8,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1401,
+   "range": {
+    "near": [
+     139059,
+     139059,
+     139059
+    ],
+    "mid": [
+     19484,
+     19484,
+     19484
+    ],
+    "collisionBoxes": [
+     361,
+     361,
+     361
+    ],
+    "batchesNear": [
+     18,
+     18,
+     18
+    ]
+   },
+   "keys": [
+    "ThornPalace"
+   ]
+  },
+  "reed": {
+   "rooms": 31,
+   "near": 1245233,
+   "mid": 216168,
+   "collisionBoxes": 3124,
+   "collisionTris": 37488,
+   "batchesNear": 542,
+   "batchesMid": 455,
+   "refs": 62,
+   "atlasBytes": 141100984,
+   "lights": 345,
+   "cameras": 106,
+   "emptyStations": 148,
+   "occupiedStations": 148,
+   "occupiedObjects": 63,
+   "doors": 31,
+   "occupiedClear": {
+    "True": 31
+   },
+   "emptyClear": {
+    "True": 31
+   },
+   "clearance": {
+    "clear": 31
+   },
+   "midRatio": 0.1736,
+   "range": {
+    "near": [
+     29149,
+     30105,
+     95738
+    ],
+    "mid": [
+     5520,
+     5520,
+     14852
+    ],
+    "collisionBoxes": [
+     51,
+     51,
+     326
+    ],
+    "batchesNear": [
+     17,
+     17,
+     21
+    ]
+   },
+   "keys": [
+    "WestForge",
+    "ResinShop",
+    "DockTavern",
+    "HideStore",
+    "TwoLanterns",
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal27",
+    "Canal28"
+   ]
+  },
+  "ship": {
+   "rooms": 3,
+   "near": 221584,
+   "mid": 44044,
+   "collisionBoxes": 782,
+   "collisionTris": 9384,
+   "batchesNear": 40,
+   "batchesMid": 39,
+   "refs": 6,
+   "atlasBytes": 25739087,
+   "lights": 16,
+   "cameras": 6,
+   "emptyStations": 27,
+   "occupiedStations": 27,
+   "occupiedObjects": 5,
+   "doors": 3,
+   "occupiedClear": {
+    "True": 3
+   },
+   "emptyClear": {
+    "True": 3
+   },
+   "clearance": {
+    "clear": 3
+   },
+   "midRatio": 0.1988,
+   "range": {
+    "near": [
+     43943,
+     88231,
+     89410
+    ],
+    "mid": [
+     7198,
+     17114,
+     19732
+    ],
+    "collisionBoxes": [
+     9,
+     374,
+     399
+    ],
+    "batchesNear": [
+     13,
+     13,
+     14
+    ]
+   },
+   "keys": [
+    "Queen chartroom",
+    "Queen bonded hold",
+    "Packet hold"
+   ]
+  },
+  "temple": {
+   "rooms": 1,
+   "near": 99129,
+   "mid": 14208,
+   "collisionBoxes": 301,
+   "collisionTris": 3612,
+   "batchesNear": 16,
+   "batchesMid": 16,
+   "refs": 2,
+   "atlasBytes": 10948582,
+   "lights": 19,
+   "cameras": 5,
+   "emptyStations": 8,
+   "occupiedStations": 8,
+   "occupiedObjects": 3,
+   "doors": 1,
+   "occupiedClear": {
+    "True": 1
+   },
+   "emptyClear": {
+    "True": 1
+   },
+   "clearance": {
+    "clear": 1
+   },
+   "midRatio": 0.1433,
+   "range": {
+    "near": [
+     99129,
+     99129,
+     99129
+    ],
+    "mid": [
+     14208,
+     14208,
+     14208
+    ],
+    "collisionBoxes": [
+     301,
+     301,
+     301
+    ],
+    "batchesNear": [
+     16,
+     16,
+     16
+    ]
+   },
+   "keys": [
+    "SaintRoris"
+   ]
+  }
+ }
+}

@@ -188,7 +188,7 @@ def stage(source):
     leaves = leaf_transfer.enabled(city)
     if not (shared/'sky.hdr').is_file():
         raise FileNotFoundError(shared/'sky.hdr')
-    with chdir(source), leaf_transfer.bindings(leaves):
+    with chdir(source), leaf_transfer.bindings(leaf_transfer.active(city)):
         responses = {m:finish.response(m) for m in sorted(
             {finish.substrate(name) for name in city['surfaces']} | {'wash'})}
     write(atlas/'response.json', responses)
@@ -209,9 +209,9 @@ def stage(source):
         if text.count(original) != 1:
             raise ValueError('Unexpected viewer template at ' + original)
         text = text.replace(original, replacement)
-    if leaves and ('materials.leafcards.alphaTest' not in text or
-                   'materials.leafcards.side=T.DoubleSide' not in text):
-        raise ValueError('Viewer lacks masked foliage support')
+    for card in leaf_transfer.active(city):
+        if f'materials.{card}.alphaTest' not in text or f'materials.{card}.side=T.DoubleSide' not in text:
+            raise ValueError(f'Viewer lacks {card} masked support')
     (atlas/'main.js').write_text(text, encoding='utf8')
     page = (shared/'index.html').read_text()
     page = page.replace('Blackwood &nbsp;·&nbsp; Argonia', 'Game profile · Exterior')

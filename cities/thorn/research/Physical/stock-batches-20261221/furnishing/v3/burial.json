@@ -1,0 +1,217 @@
+{
+ "Stand": {
+  "shells": 2,
+  "shellFaces": 88,
+  "candidates": 0,
+  "separated": 0,
+  "buried": 0,
+  "faces": 88,
+  "margin": 0.00025,
+  "perMaterial": {
+   "dreslime": 0,
+   "patina": 0
+  }
+ },
+ "DockCupRail": {
+  "shells": 13,
+  "shellFaces": 596,
+  "candidates": 188,
+  "separated": 85,
+  "buried": 73,
+  "faces": 860,
+  "margin": 0.00025,
+  "perMaterial": {
+   "endgrain": 30,
+   "drift": 0,
+   "bronze": 0,
+   "cord": 43,
+   "oak": 0
+  }
+ },
+ "CanalWrapRail": {
+  "shells": 5,
+  "shellFaces": 392,
+  "candidates": 298,
+  "separated": 160,
+  "buried": 14,
+  "faces": 968,
+  "margin": 0.00025,
+  "perMaterial": {
+   "endgrain": 14,
+   "drift": 0,
+   "bronze": 0,
+   "cord": 0
+  }
+ },
+ "KeepBeltRail": {
+  "shells": 17,
+  "shellFaces": 1380,
+  "candidates": 18,
+  "separated": 0,
+  "buried": 0,
+  "faces": 1380,
+  "margin": 0.00025,
+  "perMaterial": {
+   "oak": 0,
+   "endgrain": 0,
+   "bronze": 0
+  }
+ },
+ "HideDryingBar": {
+  "shells": 11,
+  "shellFaces": 624,
+  "candidates": 49,
+  "separated": 49,
+  "buried": 24,
+  "faces": 888,
+  "margin": 0.00025,
+  "perMaterial": {
+   "drift": 0,
+   "endgrain": 12,
+   "bronze": 0,
+   "cord": 12
+  }
+ },
+ "UlvarysSkid": {
+  "shells": 15,
+  "shellFaces": 1428,
+  "candidates": 0,
+  "separated": 0,
+  "buried": 0,
+  "faces": 1428,
+  "margin": 0.00025,
+  "perMaterial": {
+   "oak": 0,
+   "endgrain": 0,
+   "bronze": 0,
+   "cedar": 0
+  }
+ },
+ "GrainRubBoard": {
+  "shells": 11,
+  "shellFaces": 1000,
+  "candidates": 22,
+  "separated": 6,
+  "buried": 6,
+  "faces": 1000,
+  "margin": 0.00025,
+  "perMaterial": {
+   "oak": 0,
+   "endgrain": 0,
+   "patina": 4,
+   "bronze": 2
+  }
+ },
+ "DresLedgerShelf": {
+  "shells": 177,
+  "shellFaces": 6740,
+  "candidates": 1772,
+  "separated": 1533,
+  "buried": 1444,
+  "faces": 8128,
+  "margin": 0.00025,
+  "perMaterial": {
+   "splash": 20,
+   "patina": 150,
+   "freestone": 152,
+   "bronze": 941,
+   "glaze": 151,
+   "cedar": 0,
+   "endgrain": 30,
+   "oak": 0,
+   "iron": 0
+  }
+ },
+ "DresLedgerShelfNarrow": {
+  "shells": 165,
+  "shellFaces": 6368,
+  "candidates": 1760,
+  "separated": 1521,
+  "buried": 1443,
+  "faces": 7756,
+  "margin": 0.00025,
+  "perMaterial": {
+   "splash": 20,
+   "patina": 153,
+   "freestone": 147,
+   "bronze": 935,
+   "glaze": 143,
+   "cedar": 0,
+   "endgrain": 32,
+   "oak": 0,
+   "iron": 13
+  }
+ },
+ "DresLedgerShelfCompact": {
+  "shells": 159,
+  "shellFaces": 5992,
+  "candidates": 1714,
+  "separated": 1535,
+  "buried": 1470,
+  "faces": 7380,
+  "margin": 0.00025,
+  "perMaterial": {
+   "splash": 20,
+   "patina": 142,
+   "freestone": 151,
+   "bronze": 976,
+   "glaze": 134,
+   "cedar": 0,
+   "endgrain": 24,
+   "oak": 0,
+   "iron": 23
+  }
+ },
+ "DresReadingCounter": {
+  "shells": 41,
+  "shellFaces": 2592,
+  "candidates": 596,
+  "separated": 507,
+  "buried": 435,
+  "faces": 2864,
+  "margin": 0.00025,
+  "perMaterial": {
+   "patina": 1,
+   "freestone": 27,
+   "bronze": 346,
+   "glaze": 4,
+   "cedar": 56,
+   "endgrain": 1,
+   "oak": 0
+  }
+ },
+ "DresLedgerCounter": {
+  "shells": 41,
+  "shellFaces": 2544,
+  "candidates": 567,
+  "separated": 492,
+  "buried": 410,
+  "faces": 2816,
+  "margin": 0.00025,
+  "perMaterial": {
+   "patina": 1,
+   "freestone": 32,
+   "bronze": 315,
+   "glaze": 4,
+   "cedar": 55,
+   "endgrain": 3,
+   "oak": 0
+  }
+ },
+ "DresTallyMat": {
+  "shells": 6,
+  "shellFaces": 720,
+  "candidates": 422,
+  "separated": 193,
+  "buried": 92,
+  "faces": 2182,
+  "margin": 0.00025,
+  "perMaterial": {
+   "cord": 63,
+   "madder": 0,
+   "lozenge": 0,
+   "bronze": 20,
+   "smoked": 9
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "shell": "PublicBerth",
+ "title": "PublicBerth",
+ "outdoors": true,
+ "world": [
+  217817.3,
+  164182.2,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the boatman",
+ "arrival": [
+  -5.3,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Arrival",
+   "kind": "way in",
+   "position": [
+    -6.3,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -5.3,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    0.2,
+    -1.259,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.73,
+    0.88,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.7,
+    -2.0,
+    0.0
+   ],
+   "hi": [
+    6.7,
+    2.0,
+    4.0
+   ],
+   "floor": 53.6,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

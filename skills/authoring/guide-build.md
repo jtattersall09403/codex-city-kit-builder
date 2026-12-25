@@ -2,13 +2,19 @@
 
 Use this guide for an existing city, a new place in these traditions, or one building, street, interior or boat. A new culture or a missing construction system starts with the companion skill **derive-architecture-kit**. Keep the application and the reusable kit separate.
 
+**Work in broad parallel sweeps.** Start each level with a complete inventory and an illustrated comparison across its families. Use the [batch procedure](references/evidence.md) to generate many related pieces together, group failures by cause, repair shared operators and replay all affected cases. Include [furniture and wall dressing](references/interiors.md) from the first stock pass. Keep the ordered level gates and individual evidence requirements.
+
 ## Start a city with its streets
 
 For a new city or a redesign, generate [overall views](references/evidence.md) showing joined housing runs, corner turns, deep blocks and the streets, alleys, courts and yards they enclose. Establish the purpose, focus and permanent dressing of those spaces at concept stage. Show the images and wait for any requested approval before a detailed plan or build. Then design each space at the level of the kept studies and [account for all urban ground](references/site.md). Reuse the tested parts that fit this composition. An earlier site layout carries no presumption of approval.
 
 Keep the approved images in sight on every pass. Use [the evidence loop](references/evidence.md) to compare all twelve cells of the kept study with grey and textured renders, repair the source and verify again. Trace [terrain, ownership, banner permissions and working land](references/site.md) through to gameplay. For a furnished commission build all fixed dressing and author the placement of usable furniture and remaining items [inside and out](references/interiors.md). Update the dated [progress record](references/delivery.md) with each review.
 
-For every substantive change, [inspect the enlarged matches](references/evidence.md) for A1 through D3. Choose actual rectangles by feature, including another camera when needed. Check grey and finished pairs and the same lens at the distance switch. [Measure the game cost](references/skyrim-se.md) of repeats and check actual lamp positions before relying on packed counts. Carry open defects and the next test into the register.
+For every substantive change, [inspect the enlarged matches](references/evidence.md) for A1 through D3. Choose actual rectangles by feature, including another camera when needed. Check grey and finished pairs and the same lens at the distance switch. [Measure the game cost](references/skyrim-se.md) of repeats and check actual lamp positions before relying on packed counts. Carry open defects and the next test into the register. Gate imported room or exterior atlases against their current source scope, measure actor support independently of furnishing surfaces, and keep material diagnostics separate from installed lighting. Use the corresponding detailed procedures in the technical chapters.
+
+## Reuse engineering; select architecture from the brief
+
+Reuse existing visible stock only where builder, period, construction, local resources, use and the approved visual brief support it. For a distinct culture or appearance requirement, invoke derive-architecture-kit for the affected physical and room families before placing them. Keep the tested engineering, but create the required culture-specific sections, profiles, finishes and fitout. Follow [cultural identity acceptance](references/evidence.md) with actual grey and textured views, a held-back use and an explicit comparison against earlier stock. A previous city's passing marks, inherited materials or generic room outline carry no automatic approval for a new culture. Continue to apply the site's actual measured geometry and clearances.
 
 ## Choose the scope and check its readiness
 

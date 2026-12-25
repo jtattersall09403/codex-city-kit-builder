@@ -114,7 +114,7 @@ def carved_mouth(f):
 def cistern_carved(f):
     cistern(f,carved=True)
 
-def cistern(f, *, carved=False):
+def cistern(f, *, carved=False, overflow=False):
     b=f.box
     # Octagonal catch basin. Continuous lining backs the mitred coping.
     f.loft('splash', [[(2.243*cos(i*pi/4+pi/8),2.243*sin(i*pi/4+pi/8),h) for i in range(8)] for h in (-.108,.177)])
@@ -128,9 +128,17 @@ def cistern(f, *, carved=False):
     for i in range(8):
         with f.at(a=pi*i/4):
             for mat,r,R,z,Z in [('splash',1.78,2.083,.15,.434),('patina',1.726,2.123,.422,.532)]:
-                f.loft(mat,[[(s*u*tan(pi/8),-u,h) for s,u in
-                             ((-1,R),(1,R),(1,r),(-1,r))] for h in (z,Z)],wrap=False)
-            f.hit(0,-1.95,.253,1.716,.35,.53)
+                if overflow and i==4:
+                    from market_overflow import notched_band
+                    notched_band(f,mat,r,R,z,Z)
+                else:
+                    f.loft(mat,[[(s*u*tan(pi/8),-u,h) for s,u in
+                                 ((-1,R),(1,R),(1,r),(-1,r))] for h in (z,Z)],wrap=False)
+            if overflow and i==4:
+                from market_overflow import rear_chute
+                rear_chute(f)
+            else:
+                f.hit(0,-1.95,.253,1.716,.35,.53)
             b('basalt',0,-2.091,.244,.411,.119,.544,.019)
             lozenge(f,0,-2.16,.286,.141)
             # Preserve the projecting belt at mid for the opt-in carved
@@ -139,6 +147,7 @@ def cistern(f, *, carved=False):
             if not f.lod or carved:
                 for s in (-1,1):
                     for j in range(3):
+                        if overflow and i==4 and s==1 and j==1: continue
                         b('patina',s*(.332+.202*j),-2.085,.308,.172,.048,.121,.008)
     with f.at(a=pi/4):
         b('splash',0,0,.521,1.853,1.853,.851,.027,True)

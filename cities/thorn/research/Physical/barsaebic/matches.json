@@ -1,0 +1,173 @@
+{
+ "A1": {
+  "feature": "Coping, lip and left coarse masonry",
+  "image": "eye.jpg",
+  "rect": [
+   0.055,
+   0.15,
+   0.27,
+   0.28
+  ],
+  "note": "Full left cap skyline, horizontal bearing lip and part of upper repair.",
+  "defects": [
+   "Study chips and moss patches are more irregular; actual silhouette and bedding remain square for butt joins."
+  ]
+ },
+ "B1": {
+  "feature": "Top cap and pale rescued moulding",
+  "image": "upper.jpg",
+  "rect": [
+   0.28,
+   0.34,
+   0.28,
+   0.23
+  ],
+  "note": "Actual stepped coping, recessed face and broken older band below.",
+  "defects": [
+   "Shallower moulding, hard straight material transitions and reduced surface wear."
+  ]
+ },
+ "C1": {
+  "feature": "Later rough masonry and renewed bearing course",
+  "image": "upper.jpg",
+  "rect": [
+   0.51,
+   0.34,
+   0.26,
+   0.23
+  ],
+  "note": "Actual rough upper blocks and continuous load cap; original fragments embedded in later bed.",
+  "defects": [
+   "Fewer coarse chips, broad texture joints more regular."
+  ]
+ },
+ "D1": {
+  "feature": "Right coping return and end section",
+  "image": "upper.jpg",
+  "rect": [
+   0.77,
+   0.35,
+   0.18,
+   0.32
+  ],
+  "note": "Actual square end visible at oblique lens; this is designed for butt joints.",
+  "defects": [
+   "Exposed terminal face lacks complete stepped and pale dressed returns; add dedicated bonded end cap for open ends."
+  ]
+ },
+ "A2": {
+  "feature": "Left plinth shoulder and pale fine ashlar",
+  "image": "rim.jpg",
+  "rect": [
+   0.02,
+   0.195,
+   0.32,
+   0.48
+  ],
+  "note": "Actual stepped old foot, alternating lower course heights, and worn upper line.",
+  "defects": [
+   "Large even blocks and limited chipped edges; study has more local runoff and varied joints."
+  ]
+ },
+ "B2": {
+  "feature": "Left springer, steps and ashlar",
+  "image": "rim.jpg",
+  "rect": [
+   0.25,
+   0.285,
+   0.26,
+   0.42
+  ],
+  "note": "Direct left foot and rising stepped cut-stone arch; actual bore through wall.",
+  "defects": [
+   "Study shows more rounded thick voussoirs and deeply profiled paired line. Actual rings appear narrow in parts."
+  ]
+ },
+ "C2": {
+  "feature": "Pointed crown, opening, right springer",
+  "image": "rim.jpg",
+  "rect": [
+   0.46,
+   0.26,
+   0.25,
+   0.46
+  ],
+  "note": "Real bore, visible lined return and seating, actual segmented double-step rim.",
+  "defects": [
+   "Joint score and weathering weak; apex profile less richly curved. Wet sheen and sediment absent."
+  ]
+ },
+ "D2": {
+  "feature": "Right ashlar end and lower return",
+  "image": "upper.jpg",
+  "rect": [
+   0.72,
+   0.47,
+   0.205,
+   0.45
+  ],
+  "note": "Actual pale shoulder and upper coarse rebuild meet square modular end.",
+  "defects": [
+   "Terminal cap profile needs body and pale bond continuing around exposed end. Study is more weathered."
+  ]
+ },
+ "A3": {
+  "feature": "Plinth and paving foreground",
+  "image": "eye.jpg",
+  "rect": [
+   0.08,
+   0.61,
+   0.28,
+   0.36
+  ],
+  "note": "Actual authored grade slab and plinth contact; room reserved for placement.",
+  "defects": [
+   "No quayside water edge in isolated physical trial, study floor has more natural mud and broken edges."
+  ],
+  "missing": true
+ },
+ "B3": {
+  "feature": "Invert approach, paving and drain bed",
+  "image": "rim.jpg",
+  "rect": [
+   0.25,
+   0.6,
+   0.32,
+   0.38
+  ],
+  "note": "Sloping inset invert reaches grade and clear opening. Actual floor below.",
+  "defects": [
+   "No flowing water or algae; retain as site responsibility."
+  ]
+ },
+ "C3": {
+  "feature": "Right plinth shoulder, invert and paving",
+  "image": "rim.jpg",
+  "rect": [
+   0.51,
+   0.6,
+   0.3,
+   0.37
+  ],
+  "note": "Actual later upper wall rests on foot and grade, clear bore remains.",
+  "defects": [
+   "Study water staining and wash deposits exceed actual. Canal water unavailable in stock-only scope."
+  ],
+  "missing": true
+ },
+ "D3": {
+  "feature": "End footing and paving with canal context",
+  "image": "upper.jpg",
+  "rect": [
+   0.69,
+   0.77,
+   0.31,
+   0.23
+  ],
+  "note": "Actual bearing and slab meet at grade; no unplanned floating footing.",
+  "defects": [
+   "Canal edge and flowing water missing; no claim of river site or terrain integration."
+  ],
+  "missing": true
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "Riana-LedgerShelf-1.jpg": {
+  "triangles": 29238,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "15da6912cfad099faf094cf9e7297255721a71cb81d80b5da4376941cccd3156",
+   "city1.bin": "f524a8e34d6682fe3212118a1fd9d8d3538a75ec177ff77502caef636a6143b9"
+  },
+  "mesh": "f524a8e34d6682fe3212118a1fd9d8d3538a75ec177ff77502caef636a6143b9",
+  "view": [
+   [
+    1.399590873718262,
+    2.268767175674438,
+    1.4428358602523803
+   ],
+   [
+    4.069590873718262,
+    1.7087671756744385,
+    1.0928358602523804
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 1,
+  "grey": false,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {
+   "ochre": {
+    "pixels": 121067,
+    "colour": "2666c519b3eca8df06ee8f0dc3b725e669c22b4ba8f87a5b81729287fdd4a4b5",
+    "normal": "513700bb7e75b98ec986cca945fdbbb52448738a515968d2093791bcb5bef119"
+   },
+   "quarry": {
+    "pixels": 123352,
+    "colour": "2be41113d97e76186489f43c868cf7822261c21a523ed657b06b5dcd22c89fe9",
+    "normal": "7e20040d39bbee440307b6d95eadf0c73922cffd73d67e8ae201e4feccd8c826"
+   },
+   "patina": {
+    "pixels": 101817,
+    "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+    "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+   },
+   "oak": {
+    "pixels": 196971,
+    "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+    "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+   },
+   "endgrain": {
+    "pixels": 109,
+    "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+    "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+   },
+   "cedar": {
+    "pixels": 30179,
+    "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+    "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+   },
+   "flags": {
+    "pixels": 6343,
+    "colour": "69e97070beba285ee626c2fb16d384af9edb2e8a2fb53f8be8f8654afaa1c282",
+    "normal": "9b0f30a4bdce82360d603760d8d0983859972d9109b4cf0e3cb2bb600d40e8db"
+   },
+   "freestone": {
+    "pixels": 153770,
+    "colour": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+    "normal": "4d82b077faac1251d84cc7498193048a38f028083d268d7997bb6b65b31e3685"
+   },
+   "glaze": {
+    "pixels": 5793,
+    "colour": "4ae3a16c208f03640989bb8daebcfa7938e19cffb5904a2a432ef5ef2d2ac386",
+    "normal": "5fce6eac236aa86ee2366c55330dfb2649eaa96a280bc89149e810ba8a33aa25"
+   },
+   "bronze": {
+    "pixels": 7048,
+    "colour": "5144a4bcecebea934e1620b5849312d82af1da8c478311eefb1aeeecd0a2c3f9",
+    "normal": "02b38f5f494c7bfb2eb3372080e008d7902c7afab1fcffdd89d84bd5b1fb241d"
+   },
+   "fired": {
+    "pixels": 139726,
+    "colour": "5565158dad2ef37e8f41923faa46bc7a2624d8a93b32ac1ed7898cc2c66ce85b",
+    "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+   },
+   "smoked": {
+    "pixels": 45194,
+    "colour": "993e316d5056e039663c890d7ec3607fa54413a920d9798e72d3d2c45dfa5ec7",
+    "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+   },
+   "splash": {
+    "pixels": 9431,
+    "colour": "a4d4b21c46bd329379983a55b7aa75d2c99c1ef3c9f4f99698c0d2de0d4aed04",
+    "normal": "e562ddf158fd8c9a48746003e337a53a5c6cec953fc3dfe895c66ed43b1b8906"
+   }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "b3aeee07f682b38109b912350c91aa2e07a4f1d46f9ed7524485bdd0678ceb2f",
+  "roomRevision": "f9c4f3ed862ee05369d10e94982c513fadc147c9d0b51a014f87705be56e4058"
+ }
+}

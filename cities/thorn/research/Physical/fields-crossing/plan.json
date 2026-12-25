@@ -1,0 +1,802 @@
+[
+  {
+    "path": "ridge",
+    "water": 38,
+    "xy": [
+      -132.0,
+      -152.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 0,
+    "skew": 0.0,
+    "waterZ": 4.943428571428571,
+    "deckZ": 5.393428571428571,
+    "invert": 4.743428571428571,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "ridge",
+    "water": 41,
+    "xy": [
+      -132.0,
+      -172.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 1,
+    "skew": 0.0,
+    "waterZ": 4.934857142857143,
+    "deckZ": 5.384857142857143,
+    "invert": 4.734857142857143,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "ridge",
+    "water": 44,
+    "xy": [
+      -132.0,
+      -192.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 2,
+    "skew": 0.0,
+    "waterZ": 4.926285714285714,
+    "deckZ": 5.376285714285714,
+    "invert": 4.726285714285714,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "ridge",
+    "water": 47,
+    "xy": [
+      -132.0,
+      -212.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 3,
+    "skew": 0.0,
+    "waterZ": 4.917714285714286,
+    "deckZ": 5.367714285714286,
+    "invert": 4.717714285714286,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "ridge",
+    "water": 50,
+    "xy": [
+      -132.0,
+      -232.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 4,
+    "skew": 0.0,
+    "waterZ": 4.909142857142857,
+    "deckZ": 5.359142857142857,
+    "invert": 4.709142857142857,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "east",
+    "water": 53,
+    "xy": [
+      -75.0,
+      -192.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 5,
+    "skew": 0.0,
+    "waterZ": 2.089,
+    "deckZ": 2.539,
+    "invert": 1.889,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "east",
+    "water": 56,
+    "xy": [
+      -75.0,
+      -212.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 6,
+    "skew": 0.0,
+    "waterZ": 2.079,
+    "deckZ": 2.5290000000000004,
+    "invert": 1.8790000000000002,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "east",
+    "water": 59,
+    "xy": [
+      -75.0,
+      -232.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.48,
+    "ordinal": 7,
+    "skew": 0.0,
+    "waterZ": 2.069,
+    "deckZ": 2.519,
+    "invert": 1.869,
+    "clearLength": 2.0,
+    "span": 1.52,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "ridge",
+    "water": 64,
+    "xy": [
+      -132.0,
+      -180.0
+    ],
+    "kind": "covered conduit",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 8,
+    "skew": 0.0,
+    "waterZ": 5.1675,
+    "deckZ": 5.617500000000001,
+    "invert": 4.9675,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "gate",
+    "water": 65,
+    "xy": [
+      -95.362,
+      -180.0
+    ],
+    "kind": "covered conduit",
+    "deckWidth": 3.0,
+    "waterWidth": 0.85,
+    "ordinal": 9,
+    "skew": -0.5255070968639699,
+    "waterZ": 3.1147446153846152,
+    "deckZ": 3.5647446153846154,
+    "invert": 2.914744615384615,
+    "clearLength": 3.4679287865708908,
+    "span": 1.8900000000000001,
+    "yaw": -1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "intake",
+    "water": 66,
+    "xy": [
+      -203.0,
+      -200.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 1.8,
+    "waterWidth": 0.85,
+    "ordinal": 10,
+    "skew": 0.0,
+    "waterZ": 1.3107692307692307,
+    "deckZ": 1.7607692307692306,
+    "invert": 1.1107692307692307,
+    "clearLength": 1.8,
+    "span": 1.8900000000000001,
+    "yaw": 1.5707963267948966,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund1",
+    "water": 69,
+    "xy": [
+      -136.0,
+      -142.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 11,
+    "skew": 0.0,
+    "waterZ": 5.438000000000001,
+    "deckZ": 5.888000000000001,
+    "invert": 5.238,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund2",
+    "water": 70,
+    "xy": [
+      -136.0,
+      -162.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 12,
+    "skew": 0.0,
+    "waterZ": 5.418,
+    "deckZ": 5.868,
+    "invert": 5.218,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 72,
+    "xy": [
+      -136.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 13,
+    "skew": 0.0,
+    "waterZ": 5.398000000000001,
+    "deckZ": 5.848000000000001,
+    "invert": 5.198,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 73,
+    "xy": [
+      -136.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 14,
+    "skew": 0.0,
+    "waterZ": 5.378,
+    "deckZ": 5.828,
+    "invert": 5.178,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 74,
+    "xy": [
+      -136.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 15,
+    "skew": 0.0,
+    "waterZ": 5.3580000000000005,
+    "deckZ": 5.808000000000001,
+    "invert": 5.158,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund2",
+    "water": 76,
+    "xy": [
+      -166.0,
+      -162.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 16,
+    "skew": 0.0,
+    "waterZ": 3.0620000000000003,
+    "deckZ": 3.5120000000000005,
+    "invert": 2.862,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund1",
+    "water": 77,
+    "xy": [
+      -166.0,
+      -142.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 17,
+    "skew": 0.0,
+    "waterZ": 3.042,
+    "deckZ": 3.492,
+    "invert": 2.8419999999999996,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 78,
+    "xy": [
+      -166.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 18,
+    "skew": 0.0,
+    "waterZ": 3.0780000000000003,
+    "deckZ": 3.5280000000000005,
+    "invert": 2.878,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 79,
+    "xy": [
+      -166.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 19,
+    "skew": 0.0,
+    "waterZ": 3.058,
+    "deckZ": 3.508,
+    "invert": 2.8579999999999997,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 80,
+    "xy": [
+      -166.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 20,
+    "skew": 0.0,
+    "waterZ": 3.0380000000000003,
+    "deckZ": 3.4880000000000004,
+    "invert": 2.838,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 81,
+    "xy": [
+      -78.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 21,
+    "skew": 0.0,
+    "waterZ": 2.258,
+    "deckZ": 2.708,
+    "invert": 2.058,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 82,
+    "xy": [
+      -78.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 22,
+    "skew": 0.0,
+    "waterZ": 2.2380000000000004,
+    "deckZ": 2.6880000000000006,
+    "invert": 2.0380000000000003,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 83,
+    "xy": [
+      -78.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 23,
+    "skew": 0.0,
+    "waterZ": 2.218,
+    "deckZ": 2.668,
+    "invert": 2.018,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 85,
+    "xy": [
+      -200.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 24,
+    "skew": 0.0,
+    "waterZ": 1.438,
+    "deckZ": 1.888,
+    "invert": 1.238,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund2",
+    "water": 86,
+    "xy": [
+      -200.0,
+      -162.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 25,
+    "skew": 0.0,
+    "waterZ": 1.458,
+    "deckZ": 1.908,
+    "invert": 1.258,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund1",
+    "water": 87,
+    "xy": [
+      -200.0,
+      -142.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 26,
+    "skew": 0.0,
+    "waterZ": 1.478,
+    "deckZ": 1.928,
+    "invert": 1.278,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 88,
+    "xy": [
+      -200.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 27,
+    "skew": 0.0,
+    "waterZ": 1.422,
+    "deckZ": 1.8719999999999999,
+    "invert": 1.222,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 89,
+    "xy": [
+      -200.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 28,
+    "skew": 0.0,
+    "waterZ": 1.442,
+    "deckZ": 1.892,
+    "invert": 1.242,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund2",
+    "water": 91,
+    "xy": [
+      -164.0,
+      -162.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 29,
+    "skew": 0.0,
+    "waterZ": 3.498,
+    "deckZ": 3.9480000000000004,
+    "invert": 3.298,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund1",
+    "water": 92,
+    "xy": [
+      -164.0,
+      -142.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 30,
+    "skew": 0.0,
+    "waterZ": 3.518,
+    "deckZ": 3.968,
+    "invert": 3.3179999999999996,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 93,
+    "xy": [
+      -164.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 31,
+    "skew": 0.0,
+    "waterZ": 3.482,
+    "deckZ": 3.9320000000000004,
+    "invert": 3.282,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 94,
+    "xy": [
+      -164.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 32,
+    "skew": 0.0,
+    "waterZ": 3.502,
+    "deckZ": 3.952,
+    "invert": 3.3019999999999996,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 95,
+    "xy": [
+      -164.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 33,
+    "skew": 0.0,
+    "waterZ": 3.5220000000000002,
+    "deckZ": 3.9720000000000004,
+    "invert": 3.322,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund2",
+    "water": 97,
+    "xy": [
+      -104.0,
+      -162.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 34,
+    "skew": 0.0,
+    "waterZ": 3.558,
+    "deckZ": 4.008,
+    "invert": 3.3579999999999997,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund3",
+    "water": 98,
+    "xy": [
+      -104.0,
+      -182.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.8,
+    "waterWidth": 0.85,
+    "ordinal": 35,
+    "skew": 0.0,
+    "waterZ": 3.542,
+    "deckZ": 3.992,
+    "invert": 3.3419999999999996,
+    "clearLength": 2.8,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 99,
+    "xy": [
+      -104.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 36,
+    "skew": 0.0,
+    "waterZ": 3.5620000000000003,
+    "deckZ": 4.0120000000000005,
+    "invert": 3.362,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 100,
+    "xy": [
+      -104.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 37,
+    "skew": 0.0,
+    "waterZ": 3.582,
+    "deckZ": 4.032,
+    "invert": 3.3819999999999997,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund4",
+    "water": 101,
+    "xy": [
+      -45.0,
+      -202.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 38,
+    "skew": 0.0,
+    "waterZ": 1.078,
+    "deckZ": 1.528,
+    "invert": 0.8780000000000001,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -3.141592653589793,
+    "status": "uninstalled trial grade"
+  },
+  {
+    "path": "bund5",
+    "water": 103,
+    "xy": [
+      -45.0,
+      -222.0
+    ],
+    "kind": "culvert",
+    "deckWidth": 2.0,
+    "waterWidth": 0.85,
+    "ordinal": 39,
+    "skew": 0.0,
+    "waterZ": 1.082,
+    "deckZ": 1.532,
+    "invert": 0.8820000000000001,
+    "clearLength": 2.0,
+    "span": 1.8900000000000001,
+    "yaw": -0.0,
+    "status": "uninstalled trial grade"
+  }
+]

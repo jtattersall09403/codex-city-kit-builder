@@ -1,0 +1,191 @@
+# Thorn · district, grade and Dres room fit
+
+21 December 2026 · Read-only planning audit for L1-01 at workshop 87f20c5. The new Canal25 atlas is an isolated trial identified by three file hashes below. No design or game change. No grade.
+
+## Findings for the physical room stock
+
+The revised 64 parcels and 51 named spaces close against the mainland, bridge and island to less than 0.00001 m², including the curtain and excluding the separately accounted stilt deck. At historical positions, none of the 45 nominal city room plates fit their current same-role parcels even with attached returns. Only eight partly overlap. MerchantHall, StoneMarket and Votives are additional roles. The four Moth buildings remain separate. GatePier is a wall fitting. Keep the original room controls for comparison only.
+
+**Canal25.** The single-floor Dres room is a plausible first physical trial in plan. Its main parcel has 123.83 m². The trial aligns its 9.60 × 6.40 m nominal plate on WestRim, 50 mm behind the frontage at EN (−123.582106, −53.780820), yaw +0.148890 rad. Every actual near and mid vertex and every collision box corner in both control and new source atlases lies inside that convex parcel. The new room reaches ±4.997 m in local X, extending 197 mm beyond the nominal half-width. Tightest edges clear by 46.69 mm near, 46.98 mm mid and 50 mm collision. This test includes the load leaf. The parcel's 10.643 m eastern party line and 12.521 m rear curtain edge remain open, at least 1.175 m and 3.084 m respectively from this candidate. The nominal rectangle alone leaves 62.389 m². Use the full transformed footprint when fitting actual exterior returns. Rework glazing against neighbours. Leave no unassigned rear strip.
+
+The floor is planned at +7 m. Both adjacent lanes are marked +2.4 m. Revised trial terrain under the parcel ranges from +1.204 to +2.620 m. The rise from lane to floor is 4.60 m. Test a connected raised landing or accessible lower entry in section together with the WestPost stair, drainage, direct actor routes and rear retaining structure. The present horizontal placement establishes no real approach, entrance or exterior fit.
+
+**Riana.** The 9.60 × 9.60 m historical room requires 92.16 m² before adding external features. The revised trapezoid has 65.40 m² and is only 8.30 m deep. A level approach exists on paper at the +19.20 m Hearing edge on the north, midpoint EN (−51.91448, −60). CourtEast on the south is 4.20 m lower. Terrain falls up to 3.896 m below the proposed floor. At the north frontage midpoint with a 50 mm nominal setback and yaw π, the actual predecessor atlas extends past the most restrictive parcel edge by 2.095 m near and 2.094 m at mid and collision. This leaves 4,052 of 6,560 box corners outside. Keep the stair, reserve sizes, paired load door and programme obligations. Test a tapering 8.571 m north to 7.188 m south external section with a new stair layout and actual clear openings. Recheck the ledger shelf, reading access, archive, visitor, exterior and native surveys. The old dedicated service trial does not prove a matching installed room.
+
+**Other Dres envelopes.** A rectangle always contains a circle whose diameter equals the shorter side. At 1 mm radius tolerance the largest inscribed diameters exclude the historical sizes for TearFactors (7.300 m), Cardruhn (8.840 m) and Riana (7.862 m) against 9.60 m. GuildGranary (5.647 m) and Canal22 (4.266 m) also fail against 6.40 m. A successful circle test alone cannot establish rectangular fit. Six primary Dres plots were reed in the earlier plan. Verify these anew.
+
+## Composition and grade
+
+The selected overview at 440bac5c returned Git blob 09c9da059e08bb101722ef9d52effb0b3e96e0f4 via GitHub. The local image recomputes that blob and its SHA-256. The current district and blueprint match byte for byte. Comparing the full approved image and the published massing shows the old keep west of the palace, paired towers, blue and gold crowns to the east, the island quay and a dry southern road. The palace silhouette is comparatively narrow and its tiers visually merge. Its occupied podium spans 277 pixels at 1,800 px width. The gold dome reservation spans 39 px, smaller than the 44 px blue crown to its north, while the approved gold dome is visibly larger than any blue cap. Recheck available bearing and silhouette on the physical shrine before fixing the shafts. The waterfront and stilt row sit on the eastern channel behind the gate, while the approved image shows the waterfront across the foreground. Retain a separate east-channel view and preserve the measured dry Coldbrine approach.
+
+The stele is 3.5 m east of the stair in plan. In the published orthographic view its centre projects **16.4 pixels left** of the first-rise centre, opposite the approved composition. The published view exposes only 290 of 828 otherwise visible stone pixels and 1,438 of 2,566 planted-marker pixels at the source render size. A diagnostic camera looking along (+0.4, 1, −0.79) puts the marker 68.7 pixels right at 1,800 px width. Compare that angle with a southeast view before moving geometry. These are ray counts against the illustrative proxy, without an actual installed street, market or skyline. The approved art has no calibrated metre scale.
+
+Across 64 parcels the unpinned terrain exceeds nominal floors throughout 12 and in part of 23 more, at a 1 mm tolerance. Another 26 sit entirely above ground. Three touch. The trial palace apron is level, but the larger podium needs up to 17.810 m of support. The illustrated continuous +9.34 m curtain top drops as much as 9.86 m below the revised ground. The proxy outer fort road ends at +1.99 m beside a +10.286 m gate. The separate relief trial already gives a graded route. Use that profile in the measured model. The eastern hall's 98 m² slab requires 1.701–2.171 m of support across both possible LAND diagonals. Its previous sampled minimum structural depth of 1.728 m is optimistic by about 27 mm. The stele reserve needs up to 100 mm of cut and 254 mm of support. Measure the final retaining works after pinned LAND import and replay with both actual mesh streams.
+
+## Reproduction and limits
+
+Run the adjacent Python script from the workshop root with pinned requirements. Supply the baked control Canal25, trial Canal25 and control Riana room folders in that order as positional arguments, each with an atlas subfolder. The plan and camera tests can also run with no arguments. The source hashes below identify the measured revisions. The first full run reached the Riana atlas while it was still baking. The Riana measurement was rerun after the source atlas files were available and appended to the same log. The independent district tests passed 4/4 and the relief tests 7/7. A plan test and source atlas containment establish no NIF, final navigation, LOD, collision response, visual grade or gameplay approval.
+
+The script clips each candidate grid triangle to each exact footprint and evaluates the linear height plane at every resulting vertex, over both choices of diagonal. Heights are above water in metres. The signs in the last two columns denote floor minus terrain. Negative values indicate terrain exceeding the nominal floor. Matching street heights use declared datums, excluding the variable main stair. They are a first screen, as the illustrative massing steps several streets independently. The camera test rebuilds the published massing in memory and compares the planted marker alone with the full scene at its exact original pixel spacing. This was an inspection of existing geometry. No new architecture or accepted visual comparison is represented by the proxy.
+
+## Measurement log
+
+```text
+concepts/overview.png bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39
+blocks/district.json 69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1
+blocks/blueprint.json 69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1
+blocks/massing.png aa76ce961a73f65be1ee9ba9a05c31fd8e2ea994dcc526115327e5331aa2c70e
+blocks/massing.py e3bf4dcc2048636e7038a266eb403ea67bdc4b495704b7003189974ce52054b4
+blocks/district.py 3160cdda1d76d59701a0ba710247bfed53a879cccf399a2c7281a90da3f863fa
+terrain/revision/relief.py a65655f51adadaa501f5fd4e26968e8738855c0fb68ca1f43374aae43b57b8dc
+terrain/trial.json 337241070987879663a5082f48131a7bdf7123ed64a4a17126ddc1fe2b4bd6d0
+plan.json 1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2
+research/Physical/L1-01/Indoor/DresLedgerShelf/compact/Riana-room.json 0f0fd64d7c5186d3a6d868d57c87c8323cc33de5940070f4096292782538d3bd
+ground area, residual, beyond, overlap, m² 16391.356385 8.905944829263462e-13 3.552713678800501e-15 0.0
+city roles retained, missing, additional 45 [] ['MerchantHall', 'StoneMarket', 'Votives']
+compact plan plate coverage by current role including returns Counter({'none': 37, 'partial': 8})
+trial pinned? False
+parcel area, datum, min ground, max ground, min datum-ground, max datum-ground (m², m)
+SaintRoris            114.90 10.000   0.436  11.920  -1.920  +9.564
+SaintRorisReturn1     291.37 10.000   1.029  12.160  -2.160  +8.971
+OldKeep               108.57  5.000   2.400   3.147  +1.853  +2.600
+OldKeepReturn1        270.09  5.000   2.400   3.294  +1.706  +2.600
+Nine                  192.02  6.000   2.532   3.314  +2.686  +3.468
+NineReturn1           185.30  6.000   2.532  14.749  -8.749  +3.468
+Ulvarys               293.64  2.400   0.510   2.025  +0.375  +1.890
+Canal26               150.57  4.015   3.194   4.114  -0.099  +0.820
+MerchantHall          178.54  4.015   2.400   5.635  -1.620  +1.615
+TwoLanterns           168.50  2.400   4.457   4.800  -2.400  -2.057
+TwoLanternsReturn1    184.90  2.400   4.045   4.688  -2.288  -1.645
+TollClerk             156.18  3.000   2.400   4.091  -1.091  +0.600
+TollClerkReturn1      139.69  3.000   2.400   4.299  -1.299  +0.600
+ThornPalace           462.02 19.200   1.390  19.200  -0.000 +17.810
+StoneMarket           279.91  2.400   0.229   1.275  +1.125  +2.171
+Canal04                98.58  7.000   2.400   3.790  +3.210  +4.600
+Canal04Return1        168.90  7.000   3.014   8.621  -1.621  +3.986
+Canal27               135.00 10.800   3.824  10.360  +0.440  +6.976
+Canal11               130.28 10.800   7.050  14.066  -3.266  +3.750
+Canal01                99.93  3.000   3.030   3.744  -0.744  -0.030
+Canal01Return1        160.42  3.000   2.767   4.342  -1.342  +0.233
+Canal02                88.60  4.000   1.624   3.766  +0.234  +2.376
+Canal02Return1        168.23  4.000   1.334   2.720  +1.280  +2.666
+Canal25               123.83  7.000   1.204   2.620  +4.380  +5.796
+Canal25Return1        112.95  7.000   1.168   2.535  +4.465  +5.832
+Canal25Return2        140.87  7.000   1.100   3.867  +3.133  +5.900
+Canal03               117.71  3.000   3.780   4.800  -1.800  -0.780
+Canal03Return1        141.17  3.000   3.760   4.414  -1.414  -0.760
+HideStore              97.60  2.400   0.497   1.173  +1.227  +1.903
+Canal28               103.56  2.400   0.687   1.257  +1.143  +1.713
+Canal08                76.45  2.400   2.246   3.057  -0.657  +0.154
+Canal08Return1         94.43  2.400   1.652   2.578  -0.178  +0.748
+Canal05                73.36  2.400   3.746   4.401  -2.001  -1.346
+Canal05Return1         77.86  2.400   3.326   4.089  -1.689  -0.926
+Canal24                80.50  2.400   0.583   2.077  +0.323  +1.817
+Canal24Return1         72.00  2.400   0.887   2.171  +0.229  +1.513
+Canal14               151.03  2.400   3.127   4.229  -1.829  -0.727
+Canal12               143.40 15.000   7.050  19.039  -4.039  +7.950
+TearFactors            71.08 10.800   6.746  10.360  +0.440  +4.054
+Canal13                72.61 10.800  10.334  14.066  -3.266  +0.466
+DockTavern            126.40  2.400   1.143   1.844  +0.556  +1.257
+GuildGranary          126.08  2.400   1.110   4.722  -2.322  +1.290
+Canal06               109.18  4.000   3.307   4.194  -0.194  +0.693
+Canal07               109.14  4.000   2.400   4.229  -0.229  +1.600
+ResinShop             117.71  2.400   0.353   1.717  +0.683  +2.047
+ResinShopReturn1      125.13  2.400   1.024   1.600  +0.800  +1.376
+Vicecanons            104.72 19.200  14.476  19.200  -0.000  +4.724
+Canal19               101.64  6.600   2.328  14.422  -7.822  +4.272
+Canal09                93.56  2.400   3.083   4.000  -1.600  -0.683
+Cardruhn               93.57  2.400   2.361   5.635  -3.235  +0.039
+WestForge              89.55  3.000   3.379   4.275  -1.275  -0.379
+Canal15                86.58  2.400   1.943   3.355  -0.955  +0.457
+Canal16                83.46  2.400   1.728   2.974  -0.574  +0.672
+Canal17                80.23  2.400   1.410   2.031  +0.369  +0.990
+Canal18               157.30  2.400   0.800   1.600  +0.800  +1.600
+Canal23                75.72  2.400   0.994   1.581  +0.819  +1.406
+Votives                77.73  9.000   0.229   5.813  +3.187  +8.771
+ConclaveOne            77.34 13.000  11.497  19.200  -6.200  +1.503
+Canal20                69.16  2.400   0.840   1.245  +1.155  +1.560
+Riana                  65.40 19.200  15.304  19.200  -0.000  +3.896
+Canal21                58.36 10.000   6.830  19.200  -9.200  +3.170
+Canal10                42.43  2.400   4.254   4.558  -2.158  -1.854
+Canal22                39.99 16.000  18.121  19.200  -3.200  -2.121
+GatePier               11.33  2.400   0.604   0.800  +1.600  +1.796
+plot grade screening at 1 mm tolerance Counter({'terrain below throughout': 26, 'partial exceedance': 23, 'terrain above datum throughout': 12, 'touches': 3})
+Hearing               288.00 19.200  19.200  19.200  -0.000  +0.000
+Market                635.59  2.400   1.859   3.494  -1.094  +0.541
+CourtEast              24.91 15.000  14.066  15.304  -0.304  +0.934
+StepsEast              84.84  6.600   0.808   6.898  -0.298  +5.792
+ShrineCourt           251.57  9.000   0.229  18.931  -9.931  +8.771
+WestRim               225.34  2.400   2.196  17.733 -15.333  +0.204
+WestPost               35.07  2.400   1.328   3.046  -0.646  +1.072
+WaterGate              36.00  2.400   0.686   1.025  +1.375  +1.714
+Bridge                300.00  2.400  -1.636   0.953  +1.447  +4.036
+Arrival               184.00  2.400   0.744   2.171  +0.229  +1.656
+FortRoad              329.39  2.400   2.400   4.018  -1.618  +0.000
+fort                 1600.00 10.286  10.286  10.286  +0.000  +0.000
+hall                   98.00  2.400   0.229   0.699  +1.701  +2.171
+stele                  22.03  2.400   2.146   2.500  -0.100  +0.254
+deck                  255.00  2.400  -0.567   0.800  +1.600  +2.967
+curtain top           941.84  9.340   0.343  19.200  -9.860  +8.997
+plot, legacy style, nominal width/depth, parcel, max inscribed diameter ±.002m, plan overlap at original pose, declared matching-z frontage except ClaimsStair
+Canal04        reed   9.6  6.4   98.58   7.419   0.00 —
+Canal02        reed   9.6  6.4   88.60   8.047   0.00 —
+Canal25        dres   9.6  6.4  123.83  10.049   0.00 —
+Canal03        reed   9.6  6.4  117.71   7.767   0.00 —
+Canal08        reed   9.6  6.4   76.45   8.783   0.00 Market 7.56, SaltCourt 10.07, MillAlley 8.05
+TearFactors    dres   9.6  9.6   71.08   7.300   0.00 —
+Canal13        reed   9.6  6.4   72.61   8.300   0.00 —
+GuildGranary   dres   9.6  6.4  126.08   5.647   0.00 WeighYard 23.15, GrainBend 11.26, Votive 20.00, TempleWalk 7.86
+Canal19        dres   9.6  6.4  101.64   9.541   0.00 StepsEast 11.56
+Cardruhn       dres   9.6  9.6   93.57   8.840  45.41 Market 7.87, Votive 13.59
+Riana          dres   9.6  9.6   65.40   7.862   0.00 Hearing 8.57
+Canal22        reed   9.6  6.4   39.99   4.266   0.00 RecordLane 10.65
+Canal25 proxy 9.6 6.4 origin POINT (-123.58210647202326 -53.780819853178045) yaw_rad 0.14888994760949725 margin 0.04999964650062982 excess m² 0.0 remainder m² 62.38872051582649
+Canal25 proxy 10.2 7.0 origin POINT (-123.62660860790234 -53.48413894731755) yaw_rad 0.14888994760949725 margin 0.01062440721347002 excess m² 0.0 remainder m² 52.42872051582651
+Canal25 actual party and curtain edge lengths 10.642587431940392 12.52063858325701
+Riana room datum and clearance obligations
+leaf, exterior leaf, controls [-4.440892098500626e-16, -4.697000000000001, 0.0, 3.141592653589793] [-40.197, -57.999999999976026, 0.0, -1.5707963268] ['foot0', 'landing0', 'centre', 'reader access', 'visitor access', 'loft', 'archive access', 'trial ledger shelf access']
+Canal25 WestRim 12.336 parcel, declared space z 7 2.4 midpoint POINT (-123.09999999999998 -56.994863) ground 2.5484
+Canal25 WestPost 9.657 parcel, declared space z 7 2.4 midpoint POINT (-129.2 -53.08126149999999) ground 1.9312
+Riana ClaimsStair 8.3 parcel, declared space z 19.2 2.4 midpoint POINT (-56.2 -64.15) ground 17.369
+Riana Hearing 8.571 parcel, declared space z 19.2 19.2 midpoint POINT (-51.9144835 -60) ground 19.2
+Riana Votive 8.414 parcel, declared space z 19.2 2.4 midpoint POINT (-48.3206335 -64.15) ground 17.369
+Riana CourtEast 7.188 parcel, declared space z 19.2 15 midpoint POINT (-52.60615 -68.3) ground 15.3043
+fort gate ground vs massing road top +1.99 m 10.285714285714286
+proxy faces, stele stone, planting 206042 10 3012
+projected span px Occupied podium 276.82
+projected span px Terrace gallery 239.18
+projected span px Upper apartments 151.62
+projected span px South pylon 66.19
+projected span px Upper pylon 55.47
+projected span px SaintRoris 39.17
+projected span px SaintRorisReturn1 43.99
+projected span px ConclaveOne 26.66
+projected span px Votives 26.66
+view x=-0.32 marker top, first rise (px at 1800 wide) [823.7 649.5] [840.1 613.8] dx -16.4 visible/isolated pixels at 2340 wide: stone 290 828 with planting 1438 2566
+view x=+0.00 marker top, first rise (px at 1800 wide) [870.  662.3] [846.7 624.2] dx 23.3 visible/isolated pixels at 2340 wide: stone 273 732 with planting 1447 2466
+view x=+0.20 marker top, first rise (px at 1800 wide) [901.3 662.9] [853.6 630.4] dx 47.7 visible/isolated pixels at 2340 wide: stone 282 778 with planting 1501 2487
+view x=+0.40 marker top, first rise (px at 1800 wide) [930.3 657.9] [861.6 635. ] dx 68.7 visible/isolated pixels at 2340 wide: stone 292 827 with planting 1534 2507
+atlas HomeThorn_Canal25
+city.json 661a436938ede3ff5db07c4edee6c43b760b695eb3893e3846e37abc6364d4fa
+city0.bin f41f3b9b028da5c18f61cd8c62ec85b6701366c4b17940877405968585cf95cc
+city1.bin 39f74be31a1d6eb35cd93a37784ae3f4eb5a994cc44c77b631845efaf6f278e7
+Canal25 0 vertices 728640 local min/max [-4.83112 -3.2295  -0.19175] [4.9194  3.23136 3.40352] minimum edge margins m [0.0205  1.26868 3.0845  0.3963 ] outside >0.1 mm 0
+Canal25 1 vertices 31134 local min/max [-4.83027 -3.22994 -0.19041] [4.91941 3.23154 3.40384] minimum edge margins m [0.02006 1.26735 3.08426 0.39565] outside >0.1 mm 0
+Canal25 collision vertices 2048 local min/max [-4.8   -3.2   -0.188] [4.8 3.2 3.4] minimum edge margins m [0.05    1.36052 3.08595 0.39631] outside >0.1 mm 0
+atlas HomeThorn_Canal25
+city.json e7f76be7973801e3fcc33fe46d78f9b4f1dd362b1ec57538657e939fba7c83a5
+city0.bin 2f856e722b950ab9139cef078fa4ae6c75fe36b0fed386e31b919fb4bf97c3b9
+city1.bin 91cfe6db9371c62e4ab72c7609b088799fda95c7bb3cbbbccfdf0073fcf5b40b
+Canal25 0 vertices 438723 local min/max [-4.99658 -3.20331 -0.19175] [4.99708 3.20395 3.40387] minimum edge margins m [0.04669 1.17677 3.0845  0.21193] outside >0.1 mm 0
+Canal25 1 vertices 35412 local min/max [-4.99688 -3.20302 -0.19041] [4.99691 3.20245 3.40293] minimum edge margins m [0.04698 1.17622 3.08426 0.21087] outside >0.1 mm 0
+Canal25 collision vertices 2488 local min/max [-4.995 -3.2   -0.188] [4.995 3.2   3.4  ] minimum edge margins m [0.05    1.1751  3.08595 0.21088] outside >0.1 mm 0
+atlas HomeThorn_Riana
+city.json 8d6057735eb5181f66feaec5aafe4389a7bb9909a49461e312f974a04a6a9138
+city0.bin 1ef53e9fe036f7b9bc22243dfc0d0c026bf17db96e3cbe0dc8b081988cefe360
+city1.bin 5e728c800226178a9dbc0f4b13d41da50734307777fdbee0066ec2017fafe7af
+Riana 0 vertices 2788779 local min/max [-4.83031 -4.83123 -0.19198] [4.91959 4.8313  6.80336] minimum edge margins m [-1.3813  -2.09488  0.01877 -0.63407] outside >0.1 mm 1299014
+Riana 1 vertices 77886 local min/max [-4.82978 -4.83174 -0.18825] [4.91951 4.83102 6.8036 ] minimum edge margins m [-1.38102 -2.09426  0.01826 -0.634  ] outside >0.1 mm 54231
+Riana collision vertices 6560 local min/max [-4.8   -4.8   -0.188] [4.8 4.8 6.8] minimum edge margins m [-1.35    -2.09393  0.05    -0.51448] outside >0.1 mm 4052
+
+```

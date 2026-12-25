@@ -44,11 +44,49 @@ def _edge(f, length, climb, divisions):
             f.hit(0,0,0,.726,length/c,.268*c)
 
 
+def _mid_rise(f,y,z,depth,row):
+    """A cut at distance keeps the nosing's real profile and course shadows.
+
+    The visible backing runs behind the 19 mm overhang. Split its single
+    planar front into a lower stone course and a recessed darker washed
+    course under the lip, without adding coplanar overlay geometry.
+    """
+    a=WIDTH/2+.088
+    b=y+depth+.01
+    low=z-1.498
+    top=z-.008
+    # Same oldstone bearing block as the near/previous mid bed.
+    faces=[
+        [(-a,y,low),(-a,b,low),(a,b,low),(a,y,low)],
+        [(-a,y,top),(a,y,top),(a,b,top),(-a,b,top)],
+        [(-a,b,low),(-a,b,top),(a,b,top),(a,b,low)],
+        [(-a,y,low),(-a,y,top),(-a,b,top),(-a,b,low)],
+        [(a,y,low),(a,b,low),(a,b,top),(a,y,top)],
+        [(-a,y,low),(a,y,low),(a,y,z-.116),(-a,y,z-.116)]]
+    for face in faces:
+        f.face('oldstone',face)
+    f.face('basalt',[(-a,y,z-.116),(a,y,z-.116),(a,y,top),(-a,y,top)])
+    # Three long aggregate panels retain staggered joints (the near cut
+    # represents all six or seven actual blocks). 19mm projection equals
+    # the near nose and an 8mm recessed tread bed supports the joints.
+    widths=[2.72]*3 if row%2==0 else [1.36,2.72,2.72,1.36]
+    x=-WIDTH/2-.08
+    for i,w in enumerate(widths):
+        f.box('freestone' if (row+3*i)%7==0 else 'patina',
+              x+w/2,y+depth/2-.010,z-.026,w-.005,depth+.018,.052,
+              as_course=False)
+        x+=w
+
+
 def _bed(f,y,z,depth,row):
     half = WIDTH/2
     # Let the bed continue 10 mm under the next rise. Butt joints opened
     # after world transformation at the third landing in both packed streams.
     f.hit(0,y+depth/2+.005,z-.75,WIDTH+.16,depth+.01,1.5)
+    # Flight only. Rest geometry and every near cut retain the exact previous stock.
+    if f.lod and depth==PITCH:
+        _mid_rise(f,y,z,depth,row)
+        return
     # Carry a recessed bed behind the broken joints and under each lip.
     f.box('oldstone',0,y+depth/2+.005,z-.753,WIDTH+.176,depth+.01,1.49)
     if f.lod:

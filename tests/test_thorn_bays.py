@@ -59,6 +59,36 @@ class WindowBudget(unittest.TestCase):
                     y=a[ok,1]+(uv*np.stack([(b-a)[ok,1],(c-a)[ok,1]],axis=1)).sum(1)
                     self.assertTrue(np.any(abs(y[hit]+depth)<.015),(m,sign,z,y[hit]))
 
+    def test_west_rim_amber_grid(self):
+        import dres_section
+        meta=json.loads((ROOT/'kits/materials/scales.json').read_bytes())
+        for cut in (0,1):
+            default=window('dres',cut)
+            self.assertIn('quarry',default)
+            outer=Fabric('TmDresLight',cut,profile='game')
+            inner=Fabric('HomeThorn_Canal25',cut,profile='game')
+            with patch.object(outer,'box',wraps=outer.box) as weather, patch.object(inner,'box',wraps=inner.box) as room:
+                house._bay(outer,'dres',False,west_rim=True)
+                dres_section.opening(inner,'W',domestic=True)
+            def bars(box):
+                return [c.args[1:] for c in box.call_args_list if c.args[0]=='oak' and c.args[4] in (.037,1.18)]
+            outside,inside=bars(weather),bars(room)
+            self.assertEqual(len(outside),6)
+            np.testing.assert_allclose([p[0] for p in outside[:5]],[-.388,-.194,0,.194,.388])
+            self.assertAlmostEqual(outside[-1][2],2.145)
+            np.testing.assert_allclose([(x,.082-y,*p) for x,y,*p in outside],inside)
+            for f in (outer,inner):
+                self.assertEqual(sum(np.allclose(h[:6],[0,.041,1.73,1.2,.038,1.47]) for h in f.hulls),1)
+            packed=outer.pack(meta)
+            self.assertIn('amber',packed)
+            self.assertNotIn('quarry',packed)
+            for mat in ('cedar','iron','bronze'):
+                if mat in default:
+                    np.testing.assert_array_equal(packed[mat],default[mat].reshape(-1,8))
+        for family,door in [('dres',True),('reed',False),('imperial',False)]:
+            with self.assertRaises(ValueError):
+                house._bay(outer,family,door,west_rim=True)
+
     def test_dres_iron(self):
         mesh=window('dres')
         self.assertLessEqual(sum(map(len,mesh.values())),3883)

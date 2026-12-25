@@ -1,0 +1,781 @@
+{
+  "study": {
+    "path": "/workspace/scratch/73a92b269f6a/city/cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/study.jpg",
+    "sha256": "ef900608452415a8b8f9eb57e8931af78d2eca3854adfb766d124ae5a89b801e",
+    "file": "sources/ef900608452415a8b8f9eb57e8931af78d2eca3854adfb766d124ae5a89b801e.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/compare/grey/input.json",
+    "file": "matches.json",
+    "sha256": "022efdd1093ff46d363a7228e79fd78eb4d9e1f98cf48b9740f5c8b86ccb1751"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Window and upper masonry reveal",
+      "note": "Diamond glazing and heavy rectangular timber still retain a shared Gideon convention.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Diamond glazing and heavy rectangular timber still retain a shared Gideon convention."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-LedgerShelf-grey.jpg",
+      "rect": [
+        0.0,
+        0.0,
+        0.32142857142857145,
+        0.43452380952380953
+      ],
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0dc7e10c725c7bf0fe8adc4862527a2c0a0c770d077368e8e21bff4dffa9e285"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-LedgerShelf-grey.jpg",
+        "sha256": "bb326a967ca991a5befe5eae22e05bde7c816da5e290b231dd9fb68047904378",
+        "file": "sources/bb326a967ca991a5befe5eae22e05bde7c816da5e290b231dd9fb68047904378.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        360,
+        365
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          360,
+          365
+        ],
+        "sha256": "38e218b25bef6d89f6b6a10788ebc2ff0abea53c90eb4bb978a7c326d6357511"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4b05b0a8af4dea265fffd734d78a6a27747dd1aa29e6e4cabd22ff7738950106"
+      }
+    },
+    "B1": {
+      "feature": "Left crown, plank ends and pier capital",
+      "note": "Stepped teal band and stepped bearing capital match the motif; the reference has more defined bronze trim, worn profile and peg heads.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Stepped teal band and stepped bearing capital match the motif; the reference has more defined bronze trim, worn profile and peg heads."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+      "rect": [
+        0.15625,
+        0.14285714285714285,
+        0.39732142857142855,
+        0.4726190476190476
+      ],
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "56dc0d371a8b45feceaeef19a95ecb1c3b58a8c5eff3a4f912bc660e06ef8fdb"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+        "sha256": "82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd",
+        "file": "sources/82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        175,
+        120,
+        620,
+        517
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          445,
+          397
+        ],
+        "sha256": "4d6a3535d6ad237c2b2a7856e3c2763bb46d4192c9fdd98d995bfd1bd8233c78"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "4628286afa85839dbfcbd8c59399bc7ed1b4211f0c6806e33913fdceb6f2fb14"
+      }
+    },
+    "C1": {
+      "feature": "Right crown and upper board closure",
+      "note": "Wood and inlay present; reference has deeper projected head and denser end fastening.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Wood and inlay present; reference has deeper projected head and denser end fastening."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+      "rect": [
+        0.4642857142857143,
+        0.11904761904761904,
+        0.45982142857142855,
+        0.49404761904761907
+      ],
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d2aa8332f11b7f40a7d266de2f98ac85389499c01b2924dcf900d5cdca57ad6b"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+        "sha256": "82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd",
+        "file": "sources/82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        520,
+        100,
+        1035,
+        515
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          515,
+          415
+        ],
+        "sha256": "642f806489801615c2cfbd3d7d5c21ec425c8a85fcc76155680b4634041415f3"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "83e500ef409a3ba24032c71541cea6b9f6dc10bd07b8458c0c812a33bdc4cfd8"
+      }
+    },
+    "D1": {
+      "feature": "Right capital and adjoining wall surface",
+      "note": "Capital and weathered plaster present; reference finish has irregular spalls and clearer material edges.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Capital and weathered plaster present; reference finish has irregular spalls and clearer material edges."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+      "rect": [
+        0.6919642857142857,
+        0.03571428571428571,
+        0.3080357142857143,
+        0.4880952380952381
+      ],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "493659853a7d17695bff8d435caafbcbc62daf552a9bf3f3d345d38aa8a3cc1b"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfCrown-grey.jpg",
+        "sha256": "82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd",
+        "file": "sources/82a89a4f2e528b61022f10838fee678363d95d4639fff0c1e0a684f8cef28efd.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        775,
+        30,
+        1120,
+        440
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          345,
+          410
+        ],
+        "sha256": "57172fd3f368f1a38d91420a78ee00b4cd17d288765d332578d8e40f0e2ba39b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a95996e4748c497688f537a034a568d2a0849072a95674f9c7295621f2ebc416"
+      }
+    },
+    "A2": {
+      "feature": "Left reveal, glazing and corbel",
+      "note": "Shared diamond timber glazing remains. Stone visibly bears the sill; inlay low contrast.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Shared diamond timber glazing remains. Stone visibly bears the sill; inlay low contrast."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+      "rect": [
+        0.0,
+        0.0,
+        0.28125,
+        0.5952380952380952
+      ],
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1754111945e92ae1091e06ec1c9a3b4dfb5a0a01b94030e9d936c8930474574f"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+        "sha256": "6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625",
+        "file": "sources/6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        315,
+        500
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          315,
+          500
+        ],
+        "sha256": "ca65591b745c80f7e4d0577590c14343f253708cbc2e3a104e8e219fbc576a02"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "02a7937563c0ec18cac1f5ac421753c7347eaca9fd6c195154108c07ea57c63b"
+      }
+    },
+    "B2": {
+      "feature": "Left shelf end, corbel and upright",
+      "note": "Three stepped corbel layers and real 60mm board; narrower usable span and fewer pegs than study.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Three stepped corbel layers and real 60mm board; narrower usable span and fewer pegs than study."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+      "rect": [
+        0.1875,
+        0.005952380952380952,
+        0.38392857142857145,
+        0.5178571428571429
+      ],
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "63ad297fd9d932a9b46972712d17d7bc5e40a3ba9ca78ac149044624e1decbd1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+        "sha256": "6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625",
+        "file": "sources/6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        210,
+        5,
+        640,
+        440
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          430,
+          435
+        ],
+        "sha256": "976970793518e6a5618439ac86fa66237b0014195ff923de4efe9ac3fdd32616"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "4e36723cd6721ef0e3685d8f6406fd8cd6d73f7b837a7267a74af6ff054fb377"
+      }
+    },
+    "C2": {
+      "feature": "Middle board, backing and shelf edge",
+      "note": "Three-dimensional wood, distinct shelf and backing; visible repeating grain and shallow edge profile.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Three-dimensional wood, distinct shelf and backing; visible repeating grain and shallow edge profile."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+      "rect": [
+        0.375,
+        0.21428571428571427,
+        0.38392857142857145,
+        0.5595238095238095
+      ],
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c6e2cec414dc1d4bea510ce0f550e28cf4d18ca5efe3d7358b89f920c1d88ee5"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+        "sha256": "6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625",
+        "file": "sources/6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        420,
+        180,
+        850,
+        650
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          430,
+          470
+        ],
+        "sha256": "f6523dd9636a04fa27e6e59333740613d612c1069956b2e418591152ed72972c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "58af3958b3fade5686ce38e6ac3107991640b383f2e368ee556843817d5b1e74"
+      }
+    },
+    "D2": {
+      "feature": "Right pier inlay and neighbouring plaster",
+      "note": "Bronze and teal stepped treatment; a large right-edge field is the adjacent wall, not absent geometry. Upper copper ornament is subdued.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Bronze and teal stepped treatment; a large right-edge field is the adjacent wall, not absent geometry. Upper copper ornament is subdued."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+      "rect": [
+        0.6875,
+        0.10714285714285714,
+        0.3125,
+        0.5357142857142857
+      ],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "139f4f87a975a01a5a4aafb5d711d4e3c06bc0add44405099bf4483909259006"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfJoints-grey.jpg",
+        "sha256": "6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625",
+        "file": "sources/6725f91bea437ecdd5908064da8956b9a84da8e3961001f50c0e6811a8385625.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        770,
+        90,
+        1120,
+        540
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          350,
+          450
+        ],
+        "sha256": "292128c586d198b03367392558fbace6c8540cbe514731985d1c11638f3aa5f1"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "dc88c2e8d25ea8e3f8f51b513a3eab5f0a2f53183a20e0d594cd59ad4754f83b"
+      }
+    },
+    "A3": {
+      "feature": "Lower window reveal, sill and floor",
+      "note": "Actual connected sill/corbel and floor; common square clay floor visual needs dedicated regional replacement.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Actual connected sill/corbel and floor; common square clay floor visual needs dedicated regional replacement."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-LedgerShelf-grey.jpg",
+      "rect": [
+        0.0,
+        0.47619047619047616,
+        0.32142857142857145,
+        0.5238095238095238
+      ],
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e32e3171fcbf7cafe5712b1e2fe7dfb9f298d1d33e948fd164faf2ac38ab8762"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-LedgerShelf-grey.jpg",
+        "sha256": "bb326a967ca991a5befe5eae22e05bde7c816da5e290b231dd9fb68047904378",
+        "file": "sources/bb326a967ca991a5befe5eae22e05bde7c816da5e290b231dd9fb68047904378.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        400,
+        360,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          360,
+          440
+        ],
+        "sha256": "c1527baf6927d0543fdcf390e9872ae1bb8eca37a131e6501443dfacb737dc40"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "5415ca21985c7764d678eddc36435bf1e8d0aea8ec95d2587473df9741f004f2"
+      }
+    },
+    "B3": {
+      "feature": "Left lower board, bracket and base",
+      "note": "Stepped support and continuous masonry foot; reference much broader shelf/foot.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Stepped support and continuous masonry foot; reference much broader shelf/foot."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+      "rect": [
+        0.08928571428571429,
+        0.2261904761904762,
+        0.38839285714285715,
+        0.5892857142857143
+      ],
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0714bd9b4b4e76400b820b9ea66cda50bc50f7dbae7c4890e76508b977114cda"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+        "sha256": "85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7",
+        "file": "sources/85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        100,
+        190,
+        535,
+        685
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          435,
+          495
+        ],
+        "sha256": "55793c575a845e1d94435eb5bbab67622510eeb69d96a9b9ded878494851eac5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "0eb039d3a3c293d614a7c981b48e86caa5d2ea982b73e1efd77257fe00519647"
+      }
+    },
+    "C3": {
+      "feature": "Middle base, masonry and stepped bronze line",
+      "note": "Low water-stained base plus real band; dark stains overly uniform and abrupt versus the reference.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Low water-stained base plus real band; dark stains overly uniform and abrupt versus the reference."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+      "rect": [
+        0.29464285714285715,
+        0.24404761904761904,
+        0.45089285714285715,
+        0.6011904761904762
+      ],
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "08779b2060bbbd513d7f5ea2057592b079b180e4890f945d3ddf9d7e99509809"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+        "sha256": "85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7",
+        "file": "sources/85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        330,
+        205,
+        835,
+        710
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          505,
+          505
+        ],
+        "sha256": "d9ee9f8c9a697cd116e953a46e73730f3aba6ec4b2c5f14d2fd2de2aea9dd730"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "a96897be782a4a0df4b1d7753388a0d459d624dd8d23d092a72162b0b4a991f6"
+      }
+    },
+    "D3": {
+      "feature": "Right base, plinth termination and floor",
+      "note": "Real floor contact and visible junction; smaller base mass and less subtle wear than study.",
+      "missing": false,
+      "unavailable": false,
+      "defects": [
+        "Real floor contact and visible junction; smaller base mass and less subtle wear than study."
+      ],
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+      "rect": [
+        0.6607142857142857,
+        0.2857142857142857,
+        0.3392857142857143,
+        0.6964285714285714
+      ],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b5c095d59adcccf21a77c5259caacb850a2b3eab1ca7abf3db3f359ac7adc813"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/shelf25/diagnostic/Ulvarys-ShelfBase-grey.jpg",
+        "sha256": "85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7",
+        "file": "sources/85ecc76143cbc03a1d4ecef995c19b58d59a73299fdd2ffbfa35e782f0ddbdc7.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        740,
+        240,
+        1120,
+        825
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          380,
+          585
+        ],
+        "sha256": "4e1960dd413f4fb0f3cc343a31d287c4cfc3c74fe0ee788dfc4cfe8adbe7aae3"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2349,
+          1138
+        ],
+        "sha256": "386eb9502e86575c5874fcb2a446754a4942354979eed49969da1705d638ecf4"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

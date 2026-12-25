@@ -1,0 +1,48 @@
+{
+ "room": "TempleWalk",
+ "about": "the procession passes between jars of flower water",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "offerings",
+   "owner": "the shrines",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: petals, incense, candles, small bowls of oil"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "offerings",
+   "owner": "the shrines",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "offerings",
+   "owner": "the shrines",
+   "amount": "some",
+   "why": "the show behind the seller"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

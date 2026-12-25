@@ -1,0 +1,5 @@
+{
+ "failure": "Existing scratch NIF writer emitted white gilt specular [1,1,1] instead of required [1,.82,.52]; old cached binary excluded. Recompile current pinned writer source, rerun exact shader readback.",
+ "staleWriter": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "writerSource": "6df97cefb27d7475f414cba06683061d41a4de5ba856d0bff462e9040f1c0487"
+}

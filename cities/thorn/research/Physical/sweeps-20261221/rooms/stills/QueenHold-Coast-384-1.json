@@ -1,0 +1,85 @@
+{
+ "triangles": 19732,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "914e22711669c04259f4db798dd477ce566b496a92891f9eb9522b1e09d6d900",
+ "mesh": "edf1288233f5338e8ba858ae8fea620749760295b6a037958594b2997e9a5a98",
+ "view": [
+  [
+   -3.844,
+   0.389,
+   1.234
+  ],
+  [
+   1.083,
+   -0.072,
+   1.054
+  ],
+  19
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 1,
+ "grey": false,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {
+  "oak": {
+   "pixels": 69911,
+   "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+   "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+  },
+  "drift": {
+   "pixels": 36397,
+   "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+   "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+  },
+  "endgrain": {
+   "pixels": 161,
+   "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+   "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+  },
+  "iron": {
+   "pixels": 3342,
+   "colour": "64a681729a72c3ffcb4e4ea38c91a96c75d05806dd9b11f353b20dbcba2d9d0c",
+   "normal": "d356974434b32ede24364be576a35fe8f3b26a006cdde74252da9cb214a1d8f6"
+  },
+  "shadow": {
+   "pixels": 86,
+   "colour": "8823937fbf73897a0ec2ea716bfd161cc813a7bf15b19ea2810341e6cfc6dda2",
+   "normal": "1ba7c604140f2c453e6b6f1af16e60f36bc628ab5f35577631075a1971809fac"
+  },
+  "bronze": {
+   "pixels": 20,
+   "colour": "5144a4bcecebea934e1620b5849312d82af1da8c478311eefb1aeeecd0a2c3f9",
+   "normal": "02b38f5f494c7bfb2eb3372080e008d7902c7afab1fcffdd89d84bd5b1fb241d"
+  },
+  "amber": {
+   "pixels": 34,
+   "colour": "9c0fb6a3aed502be6d14edfac4dd0da619c257b9e7a879e9ffc9bb2669a66d4d",
+   "normal": "ae489ee29ea23f0de50c46128aa0f81c193dd33052ec155e24046b931cb28078"
+  },
+  "cedar": {
+   "pixels": 641,
+   "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+   "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+  }
+ },
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "QueenHold",
+ "roomRevision": "9042548997c4773c1f2dcbc29f7237ff28e516b25d1512ab31b9e63be7c0dcd3",
+ "viewName": "Coast",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/QueenHold/atlas/views.json",
+ "viewsSha": "a3f6a0d767a9b3e4f2822521b814f14804af02cefc92e585c00a8c06182ea366",
+ "jpegSha": "1ff4d20a33854a0d804a14b98244d266fbe10811f0d96285ec721de9cf6ac402",
+ "materialsRoot": "/workspace/baymaps"
+}

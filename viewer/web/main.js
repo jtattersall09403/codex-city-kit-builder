@@ -353,6 +353,10 @@ async function init(){
   materials.leafcards.side=T.DoubleSide;
   materials.leafcards.alphaTest=.5;
  }
+ if(materials.ricecards){
+  materials.ricecards.side=T.DoubleSide;
+  materials.ricecards.alphaTest=.5;
+ }
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
  soil.install(materials);

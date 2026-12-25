@@ -1,0 +1,37 @@
+--- a/kits/thornmarsh/dres_section.py
++++ b/kits/thornmarsh/dres_section.py
+@@ -2,0 +3 @@
++import random
+@@ -25 +26,6 @@
+-        B('madder', s*1.354, .137, 1.845, .024, .013, 1.81)
++        B('madder', s*1.354, .137, 1.879, .024, .013, 1.73)
++        # A small returned step, just above the painted dado.
++        for u, z, width, height in ((.042,1.115,.064,.018),(.083,1.129,.018,.046),
++                                    (.102,1.161,.056,.018),(.139,1.125,.018,.09),
++                                    (.107,1.089,.046,.018)):
++            B('madder', s*(1.354-u), .137, z, width, .013, height)
+@@ -158,3 +164,11 @@
+-            material = 'patina' if (i+3*j)%11 else 'freestone'
+-            B(material,(a+b)/2,((2*j+1)/9-1)*d,-.014,b-a-.007,2*d/9-.007,
+-              .05,.005,as_course=False)
++            material = 'worn' if (i+3*j)%11 else 'freestone'
++            # Keep each repair on one chart across cuts without reseeding
++            # the host's stream. Worn already uses the slab centre.
++            host = f.r
++            if material == 'freestone':
++                f.r = random.Random(f'DresRepair/{j}/{i}')
++            try:
++                B(material,(a+b)/2,((2*j+1)/9-1)*d,-.014,b-a-.007,2*d/9-.007,
++                  .05,.005,as_course=False)
++            finally:
++                f.r = host
+@@ -172,2 +186,7 @@
+-                mask = np.isclose(abs(xyz[:,axis]),bound,rtol=0,atol=1e-5)
+-                packed[mask,axis] = xyz[mask,axis]
++                # Ease displacement into the party plane over the last
++                # 25 mm, including bevels and newly sampled edges.
++                t = np.clip((bound-abs(xyz[:,axis]))/.025,0,1)
++                packed[:,axis] = xyz[:,axis]+t*t*(3-2*t)*(packed[:,axis]-xyz[:,axis])
++                if abs(packed[:,axis]).max()>bound+1e-6:
++                    i = abs(packed[:,axis]).argmax()
++                    print('OUTSIDE',material,axis,bound,xyz[i],packed[i,:3],flush=True)

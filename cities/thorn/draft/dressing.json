@@ -1,0 +1,8824 @@
+{
+ "about": "docs/spaces-for-dressing.md gives the ground; this says what each space holds. `things` are sets of the game project's outdoor code, to be placed by it round our own `built` wares; everything a visitor can pick up comes from these and from `counters`.",
+ "spaces": [
+  {
+   "space": "Market",
+   "palette": "thorn street",
+   "holder": "the stall's own seller",
+   "why": "the richest market of the north-east: every front spills onto the paving, and the middle stays open for the crowd",
+   "things": [
+    {
+     "set": "herb stall",
+     "id": "market.herb-stall",
+     "holder": "the stall's own seller"
+    },
+    {
+     "set": "counter of produce",
+     "id": "market.counter-of-produce",
+     "holder": "the stall's own seller"
+    },
+    {
+     "set": "wall bench",
+     "id": "market.wall-bench",
+     "holder": "the stall's own seller"
+    },
+    {
+     "set": "counted goods",
+     "id": "market.counted-goods",
+     "holder": "the stall's own seller"
+    },
+    {
+     "set": "waiting bench",
+     "id": "market.waiting-bench",
+     "holder": "the stall's own seller"
+    }
+   ],
+   "counters": [
+    {
+     "id": "Market.stall1",
+     "at": [
+      207845.8,
+      163321.2,
+      224.84
+     ],
+     "turn": 0.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "few",
+      "of": "folded cloth, rolled cloth, robes, a sewing basket",
+      "on": "counter",
+      "owner": "the stall's own seller"
+     }
+    },
+    {
+     "id": "Market.stall2",
+     "at": [
+      208241.3,
+      162502.2,
+      224.84
+     ],
+     "turn": 0.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "salt piles, fire salts, dried herbs, mortar and pestle",
+      "on": "counter",
+      "owner": "the stall's own seller"
+     }
+    },
+    {
+     "id": "Market.stall3",
+     "at": [
+      208675.3,
+      162313.2,
+      224.84
+     ],
+     "turn": 0.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "ash yams, comberries, gourds, scathecraw, saltrice loaves",
+      "on": "counter",
+      "owner": "the stall's own seller"
+     }
+    },
+    {
+     "id": "Market.stall4",
+     "at": [
+      209711.3,
+      163097.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "bowls, jugs, cups, urns",
+      "on": "counter",
+      "owner": "the stall's own seller"
+     }
+    },
+    {
+     "id": "Market.stall5",
+     "at": [
+      209641.3,
+      162852.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "goblets, a lute, soul gems, books, small urns",
+      "on": "counter",
+      "owner": "the stall's own seller"
+     }
+    },
+    {
+     "id": "Market.stall6",
+     "at": [
+      209396.3,
+      163482.2,
+      224.84
+     ],
+     "turn": 30.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "goblets, a lute, soul gems, books, small urns",
+      "on": "counter",
+      "owner": "Ervyn Cardruhn"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "Market.stall1",
+     "set": "stall:cloth",
+     "at": [
+      207845.8,
+      163321.2,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.stall2",
+     "set": "stall:spice",
+     "at": [
+      208241.3,
+      162502.2,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.stall3",
+     "set": "stall:produce",
+     "at": [
+      208675.3,
+      162313.2,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.stall4",
+     "set": "stall:pots",
+     "at": [
+      209711.3,
+      163097.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.stall5",
+     "set": "stall:general",
+     "at": [
+      209641.3,
+      162852.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.stall6",
+     "set": "stall:general",
+     "at": [
+      209396.3,
+      163482.2,
+      168.0
+     ],
+     "turn": 30.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "Ervyn Cardruhn"
+    },
+    {
+     "id": "Market.handcart1",
+     "set": "handcart",
+     "at": [
+      208294.2,
+      163472.47,
+      168.0
+     ],
+     "turn": 344.3,
+     "size": [
+      2.27,
+      1.4
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.handcart2",
+     "set": "handcart",
+     "at": [
+      207749.98,
+      162691.36,
+      168.0
+     ],
+     "turn": 225.0,
+     "size": [
+      2.23,
+      1.33
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.bench3",
+     "set": "bench",
+     "at": [
+      208648.3,
+      163658.29,
+      168.0
+     ],
+     "turn": 254.3,
+     "size": [
+      2.32,
+      0.9
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.bench4",
+     "set": "bench",
+     "at": [
+      208672.95,
+      162749.82,
+      168.0
+     ],
+     "turn": 188.4,
+     "size": [
+      2.32,
+      0.9
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.shelf5",
+     "set": "shelf",
+     "at": [
+      208014.63,
+      163740.03,
+      168.57
+     ],
+     "turn": 164.3,
+     "size": [
+      2.19,
+      0.91
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.shelf6",
+     "set": "shelf",
+     "at": [
+      209699.44,
+      162534.55,
+      168.0
+     ],
+     "turn": 155.6,
+     "size": [
+      2.18,
+      0.89
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.shelf7",
+     "set": "shelf",
+     "at": [
+      208947.14,
+      162621.83,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.18,
+      0.89
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.clothrack8",
+     "set": "clothrack",
+     "at": [
+      208944.36,
+      162406.07,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.26,
+      0.97
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.clothrack9",
+     "set": "clothrack",
+     "at": [
+      209134.56,
+      163548.76,
+      168.0
+     ],
+     "turn": 39.7,
+     "size": [
+      2.48,
+      0.93
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.clothrack10",
+     "set": "clothrack",
+     "at": [
+      208118.1,
+      162806.54,
+      168.0
+     ],
+     "turn": 248.3,
+     "size": [
+      2.31,
+      0.99
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.store barrel11",
+     "set": "store barrel",
+     "at": [
+      207819.3,
+      163576.22,
+      176.4
+     ],
+     "turn": 344.3,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.produce12",
+     "set": "produce",
+     "at": [
+      208286.8,
+      163779.83,
+      168.01
+     ],
+     "turn": 164.3,
+     "size": [
+      2.09,
+      0.7
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.produce13",
+     "set": "produce",
+     "at": [
+      207865.21,
+      162554.35,
+      168.0
+     ],
+     "turn": 225.0,
+     "size": [
+      2.11,
+      0.69
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.produce14",
+     "set": "produce",
+     "at": [
+      207805.03,
+      162890.89,
+      168.0
+     ],
+     "turn": 260.4,
+     "size": [
+      2.1,
+      0.69
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.produce15",
+     "set": "produce",
+     "at": [
+      208635.19,
+      162516.73,
+      168.0
+     ],
+     "turn": 188.7,
+     "size": [
+      2.11,
+      0.69
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.produce16",
+     "set": "produce",
+     "at": [
+      207605.8,
+      163378.1,
+      168.2
+     ],
+     "turn": 74.3,
+     "size": [
+      2.07,
+      0.64
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.jars17",
+     "set": "jars",
+     "at": [
+      208453.27,
+      163565.05,
+      168.0
+     ],
+     "turn": 344.3,
+     "size": [
+      2.09,
+      0.94
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.jars18",
+     "set": "jars",
+     "at": [
+      209852.51,
+      162654.39,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      1.36,
+      0.63
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.jars19",
+     "set": "jars",
+     "at": [
+      208441.34,
+      162368.28,
+      168.0
+     ],
+     "turn": 187.1,
+     "size": [
+      1.31,
+      0.91
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.jars20",
+     "set": "jars",
+     "at": [
+      207681.05,
+      163534.55,
+      176.4
+     ],
+     "turn": 344.3,
+     "size": [
+      1.69,
+      0.96
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.jars21",
+     "set": "jars",
+     "at": [
+      208032.17,
+      163503.1,
+      176.4
+     ],
+     "turn": 254.3,
+     "size": [
+      1.23,
+      0.77
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.spices22",
+     "set": "spices",
+     "at": [
+      209294.24,
+      163731.66,
+      168.03
+     ],
+     "turn": 31.0,
+     "size": [
+      1.79,
+      0.54
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.spices23",
+     "set": "spices",
+     "at": [
+      208475.98,
+      163367.71,
+      168.0
+     ],
+     "turn": 323.4,
+     "size": [
+      1.82,
+      0.56
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.rugs24",
+     "set": "rugs",
+     "at": [
+      207577.12,
+      162909.42,
+      169.5
+     ],
+     "turn": 208.7,
+     "size": [
+      2.11,
+      1.04
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.rugs25",
+     "set": "rugs",
+     "at": [
+      207948.54,
+      162774.49,
+      168.0
+     ],
+     "turn": 250.6,
+     "size": [
+      2.11,
+      1.06
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.rugs26",
+     "set": "rugs",
+     "at": [
+      208205.07,
+      162931.37,
+      168.0
+     ],
+     "turn": 257.5,
+     "size": [
+      2.11,
+      1.05
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.rugs27",
+     "set": "rugs",
+     "at": [
+      209059.71,
+      163453.15,
+      168.0
+     ],
+     "turn": 40.0,
+     "size": [
+      2.15,
+      1.13
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.pots29",
+     "set": "pots",
+     "at": [
+      208464.77,
+      162558.11,
+      168.0
+     ],
+     "turn": 207.3,
+     "size": [
+      1.97,
+      1.05
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.sacks33",
+     "set": "sacks",
+     "at": [
+      209451.33,
+      162852.8,
+      168.0
+     ],
+     "turn": 104.6,
+     "size": [
+      1.79,
+      0.95
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.sacks35",
+     "set": "sacks",
+     "at": [
+      208155.6,
+      163363.45,
+      168.0
+     ],
+     "turn": 299.6,
+     "size": [
+      1.87,
+      0.58
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.bales36",
+     "set": "bales",
+     "at": [
+      208618.77,
+      163489.31,
+      168.0
+     ],
+     "turn": 347.6,
+     "size": [
+      1.63,
+      0.59
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.bales37",
+     "set": "bales",
+     "at": [
+      208850.78,
+      162713.91,
+      168.0
+     ],
+     "turn": 157.9,
+     "size": [
+      1.66,
+      0.61
+     ],
+     "holder": "the stall's own seller"
+    },
+    {
+     "id": "Market.salt38",
+     "set": "salt",
+     "at": [
+      209221.66,
+      163669.79,
+      168.01
+     ],
+     "turn": 38.9,
+     "size": [
+      1.98,
+      0.62
+     ],
+     "holder": "the stall's own seller"
+    }
+   ]
+  },
+  {
+   "space": "Hearing",
+   "palette": "thorn street",
+   "holder": "the Vicecanons",
+   "why": "people wait here to be heard; nothing stands where a person is let go",
+   "things": [
+    {
+     "set": "wall bench",
+     "id": "hearing.wall-bench",
+     "holder": "the Vicecanons"
+    },
+    {
+     "set": "clerk's table",
+     "id": "hearing.clerks-table",
+     "holder": "the Vicecanons"
+    },
+    {
+     "set": "waiting bench",
+     "id": "hearing.waiting-bench",
+     "holder": "the Vicecanons"
+    }
+   ],
+   "counters": [
+    {
+     "id": "Hearing.stall1",
+     "at": [
+      209813.65,
+      166699.03,
+      1391.6
+     ],
+     "turn": 180.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "offerings",
+      "amount": "some",
+      "of": "petals, incense, candles, small bowls of oil",
+      "on": "counter",
+      "owner": "the Vicecanons"
+     }
+    },
+    {
+     "id": "Hearing.stall2",
+     "at": [
+      208210.2,
+      167021.44,
+      1400.84
+     ],
+     "turn": 360.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "kitchen",
+      "amount": "full",
+      "of": "stew bowls, roast fish, cups, bread, a ladle",
+      "on": "counter",
+      "owner": "the Vicecanons"
+     }
+    },
+    {
+     "id": "Hearing.stall3",
+     "at": [
+      209105.76,
+      167005.06,
+      1400.84
+     ],
+     "turn": 360.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "goblets, a lute, soul gems, books, small urns",
+      "on": "counter",
+      "owner": "the Vicecanons"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "Hearing.stall1",
+     "set": "stall:flowers",
+     "at": [
+      209813.65,
+      166699.03,
+      1334.76
+     ],
+     "turn": 180.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.stall2",
+     "set": "stall:cook",
+     "at": [
+      208210.2,
+      167021.44,
+      1344.0
+     ],
+     "turn": 360.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.stall3",
+     "set": "stall:general",
+     "at": [
+      209105.76,
+      167005.06,
+      1344.0
+     ],
+     "turn": 360.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.bench1",
+     "set": "bench",
+     "at": [
+      208671.87,
+      167032.66,
+      1344.0
+     ],
+     "turn": 1.4,
+     "size": [
+      2.32,
+      0.9
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.bench2",
+     "set": "bench",
+     "at": [
+      207944.86,
+      166882.99,
+      1344.0
+     ],
+     "turn": 272.4,
+     "size": [
+      2.32,
+      0.9
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.small table3",
+     "set": "small table",
+     "at": [
+      209956.71,
+      167037.6,
+      1343.92
+     ],
+     "turn": 0.0,
+     "size": [
+      0.97,
+      1.62
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.jars4",
+     "set": "jars",
+     "at": [
+      207792.54,
+      166613.23,
+      1329.43
+     ],
+     "turn": 180.0,
+     "size": [
+      1.75,
+      1.08
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.jars5",
+     "set": "jars",
+     "at": [
+      208874.57,
+      167091.82,
+      1344.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.96,
+      0.99
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.jars6",
+     "set": "jars",
+     "at": [
+      209599.71,
+      166977.39,
+      1344.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.17,
+      0.97
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.jars7",
+     "set": "jars",
+     "at": [
+      209379.98,
+      166942.61,
+      1344.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.33,
+      1.51
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar8",
+     "set": "onejar",
+     "at": [
+      208505.24,
+      166718.71,
+      1344.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.52,
+      0.76
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar9",
+     "set": "onejar",
+     "at": [
+      208004.59,
+      166602.77,
+      1343.99
+     ],
+     "turn": 180.0,
+     "size": [
+      0.57,
+      0.59
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar10",
+     "set": "onejar",
+     "at": [
+      209500.35,
+      166853.78,
+      1344.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.76,
+      0.69
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.onejar11",
+     "set": "onejar",
+     "at": [
+      209650.58,
+      166600.37,
+      1343.99
+     ],
+     "turn": 180.0,
+     "size": [
+      0.5,
+      0.75
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.rugs12",
+     "set": "rugs",
+     "at": [
+      207691.27,
+      166914.1,
+      1343.96
+     ],
+     "turn": 273.4,
+     "size": [
+      2.12,
+      1.07
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.rugs13",
+     "set": "rugs",
+     "at": [
+      209110.89,
+      166657.1,
+      1344.0
+     ],
+     "turn": 132.1,
+     "size": [
+      2.11,
+      1.05
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.petalstray14",
+     "set": "petalstray",
+     "at": [
+      208436.2,
+      167040.72,
+      1344.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.07,
+      0.5
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "Hearing.petalstray15",
+     "set": "petalstray",
+     "at": [
+      208278.07,
+      166602.48,
+      1343.99
+     ],
+     "turn": 180.0,
+     "size": [
+      1.1,
+      0.58
+     ],
+     "holder": "the Vicecanons"
+    }
+   ]
+  },
+  {
+   "space": "Cistern",
+   "palette": "thorn street",
+   "holder": "the water carriers",
+   "why": "the carriers' jars wait their turn by the water",
+   "things": [
+    {
+     "set": "wall bench",
+     "id": "cistern.wall-bench",
+     "holder": "the water carriers"
+    },
+    {
+     "set": "household wash",
+     "id": "cistern.household-wash",
+     "holder": "the water carriers"
+    },
+    {
+     "set": "rain cask",
+     "id": "cistern.rain-cask",
+     "holder": "the water carriers"
+    }
+   ],
+   "counters": [
+    {
+     "id": "Cistern.stall1",
+     "at": [
+      206423.26,
+      162959.76,
+      224.84
+     ],
+     "turn": 63.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "bowls, jugs, cups, urns",
+      "on": "counter",
+      "owner": "the water carriers"
+     }
+    },
+    {
+     "id": "Cistern.stall2",
+     "at": [
+      206361.27,
+      162500.3,
+      224.84
+     ],
+     "turn": 135.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "ash yams, comberries, gourds, scathecraw, saltrice loaves",
+      "on": "counter",
+      "owner": "the water carriers"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "Cistern.stall1",
+     "set": "stall:pots",
+     "at": [
+      206423.26,
+      162959.76,
+      168.0
+     ],
+     "turn": 63.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.stall2",
+     "set": "stall:produce",
+     "at": [
+      206361.27,
+      162500.3,
+      168.0
+     ],
+     "turn": 135.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jarcart1",
+     "set": "jarcart",
+     "at": [
+      205551.32,
+      162969.78,
+      168.13
+     ],
+     "turn": 268.4,
+     "size": [
+      2.21,
+      1.3
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.wash2",
+     "set": "wash",
+     "at": [
+      205863.49,
+      163046.09,
+      168.0
+     ],
+     "turn": 135.0,
+     "size": [
+      3.71,
+      0.98
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.wash3",
+     "set": "wash",
+     "at": [
+      205705.29,
+      162674.52,
+      168.01
+     ],
+     "turn": 351.0,
+     "size": [
+      3.7,
+      0.97
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jars4",
+     "set": "jars",
+     "at": [
+      205784.9,
+      163280.39,
+      168.32
+     ],
+     "turn": 341.5,
+     "size": [
+      2.98,
+      1.1
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jars5",
+     "set": "jars",
+     "at": [
+      206412.72,
+      163185.77,
+      168.01
+     ],
+     "turn": 57.1,
+     "size": [
+      1.2,
+      0.87
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jars6",
+     "set": "jars",
+     "at": [
+      205995.27,
+      163346.83,
+      170.76
+     ],
+     "turn": 341.5,
+     "size": [
+      2.02,
+      1.16
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jars7",
+     "set": "jars",
+     "at": [
+      206448.89,
+      162726.26,
+      168.0
+     ],
+     "turn": 279.0,
+     "size": [
+      1.45,
+      1.05
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.jars8",
+     "set": "jars",
+     "at": [
+      206063.8,
+      162594.47,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.47,
+      0.92
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.casks9",
+     "set": "casks",
+     "at": [
+      205672.86,
+      162921.02,
+      168.0
+     ],
+     "turn": 171.0,
+     "size": [
+      1.18,
+      1.01
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.casks10",
+     "set": "casks",
+     "at": [
+      205783.41,
+      162425.47,
+      168.08
+     ],
+     "turn": 210.7,
+     "size": [
+      1.8,
+      0.98
+     ],
+     "holder": "the water carriers"
+    },
+    {
+     "id": "Cistern.tall jar11",
+     "set": "tall jar",
+     "at": [
+      205536.34,
+      162767.78,
+      168.03
+     ],
+     "turn": 268.4,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the water carriers"
+    }
+   ]
+  },
+  {
+   "space": "NineCourt",
+   "palette": "thorn street",
+   "holder": "the Nine",
+   "why": "two jars, one tray of petals someone still brings",
+   "left_free": "small, quiet and little used",
+   "things": [
+    {
+     "set": "front bench",
+     "id": "ninecourt.front-bench",
+     "holder": "the Nine"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "NineCourt.bench1",
+     "set": "bench",
+     "at": [
+      203600.83,
+      165260.96,
+      210.1
+     ],
+     "turn": 359.6,
+     "size": [
+      2.32,
+      0.9
+     ],
+     "holder": "the Nine"
+    },
+    {
+     "id": "NineCourt.jars2",
+     "set": "jars",
+     "at": [
+      203361.66,
+      164715.07,
+      210.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.47,
+      0.88
+     ],
+     "holder": "the Nine"
+    },
+    {
+     "id": "NineCourt.jars3",
+     "set": "jars",
+     "at": [
+      203883.89,
+      164713.47,
+      209.41
+     ],
+     "turn": 180.0,
+     "size": [
+      1.87,
+      0.84
+     ],
+     "holder": "the Nine"
+    },
+    {
+     "id": "NineCourt.petalstray4",
+     "set": "petalstray",
+     "at": [
+      204234.06,
+      164702.66,
+      209.51
+     ],
+     "turn": 180.0,
+     "size": [
+      1.08,
+      0.53
+     ],
+     "holder": "the Nine"
+    },
+    {
+     "id": "NineCourt.onejar5",
+     "set": "onejar",
+     "at": [
+      204467.12,
+      164714.53,
+      210.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.49,
+      0.49
+     ],
+     "holder": "the Nine"
+    },
+    {
+     "id": "NineCourt.onejar6",
+     "set": "onejar",
+     "at": [
+      203812.76,
+      165272.0,
+      213.97
+     ],
+     "turn": 359.6,
+     "size": [
+      0.6,
+      0.62
+     ],
+     "holder": "the Nine"
+    }
+   ]
+  },
+  {
+   "space": "SmithYard",
+   "palette": "thorn street",
+   "holder": "the smith",
+   "why": "coal by the forge wall, quench water, iron come in by the bale",
+   "left_free": "the smith's and Huzei's places",
+   "things": [
+    {
+     "set": "grinding",
+     "id": "smithyard.grinding",
+     "holder": "the smith"
+    },
+    {
+     "set": "smith's yard goods",
+     "id": "smithyard.smiths-yard-goods",
+     "holder": "the smith"
+    },
+    {
+     "set": "coal bay",
+     "id": "smithyard.coal-bay",
+     "holder": "the smith"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "SmithYard.handcart1",
+     "set": "handcart",
+     "at": [
+      203776.19,
+      163744.19,
+      189.04
+     ],
+     "turn": 196.4,
+     "size": [
+      2.23,
+      1.34
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "SmithYard.store barrel2",
+     "set": "store barrel",
+     "at": [
+      203473.91,
+      164139.43,
+      189.04
+     ],
+     "turn": 0.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "SmithYard.coal3",
+     "set": "coal",
+     "at": [
+      203132.47,
+      163906.92,
+      189.13
+     ],
+     "turn": 270.0,
+     "size": [
+      1.38,
+      0.69
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "SmithYard.coal4",
+     "set": "coal",
+     "at": [
+      204040.04,
+      164057.0,
+      189.06
+     ],
+     "turn": 90.0,
+     "size": [
+      1.37,
+      0.7
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "SmithYard.casks5",
+     "set": "casks",
+     "at": [
+      203244.45,
+      163739.46,
+      189.4
+     ],
+     "turn": 180.0,
+     "size": [
+      1.84,
+      1.01
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "SmithYard.casks6",
+     "set": "casks",
+     "at": [
+      203572.57,
+      163736.14,
+      189.07
+     ],
+     "turn": 180.0,
+     "size": [
+      1.22,
+      0.62
+     ],
+     "holder": "the smith"
+    }
+   ]
+  },
+  {
+   "space": "ShrineCourt",
+   "palette": "thorn street",
+   "holder": "the shrine's priests",
+   "why": "offerings along the walls, mats for those who kneel; the pool's edge stays clear",
+   "things": [
+    {
+     "set": "temple jars",
+     "id": "shrinecourt.temple-jars",
+     "holder": "the shrine's priests"
+    },
+    {
+     "set": "offering seller",
+     "id": "shrinecourt.offering-seller",
+     "holder": "the shrine's priests"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "ShrineCourt.petalstray1",
+     "set": "petalstray",
+     "at": [
+      211183.28,
+      167068.48,
+      630.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.08,
+      0.55
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.petalstray2",
+     "set": "petalstray",
+     "at": [
+      211428.33,
+      166714.65,
+      629.53
+     ],
+     "turn": 105.0,
+     "size": [
+      1.07,
+      0.54
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.petalstray3",
+     "set": "petalstray",
+     "at": [
+      210518.25,
+      166430.99,
+      630.02
+     ],
+     "turn": 217.5,
+     "size": [
+      1.09,
+      0.54
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.petalstray4",
+     "set": "petalstray",
+     "at": [
+      211110.85,
+      166401.46,
+      629.97
+     ],
+     "turn": 226.3,
+     "size": [
+      1.08,
+      0.53
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.jars5",
+     "set": "jars",
+     "at": [
+      211018.05,
+      167293.63,
+      630.0
+     ],
+     "turn": 217.5,
+     "size": [
+      1.64,
+      0.83
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.jars6",
+     "set": "jars",
+     "at": [
+      210944.02,
+      166726.91,
+      638.4
+     ],
+     "turn": 142.5,
+     "size": [
+      1.51,
+      1.36
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.jars7",
+     "set": "jars",
+     "at": [
+      211438.09,
+      166942.65,
+      629.69
+     ],
+     "turn": 82.5,
+     "size": [
+      1.82,
+      1.37
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.jars8",
+     "set": "jars",
+     "at": [
+      210493.01,
+      166695.24,
+      638.4
+     ],
+     "turn": 217.5,
+     "size": [
+      1.65,
+      0.71
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.bowls9",
+     "set": "bowls",
+     "at": [
+      210768.46,
+      166515.75,
+      630.0
+     ],
+     "turn": 352.5,
+     "size": [
+      1.04,
+      0.55
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.bowls10",
+     "set": "bowls",
+     "at": [
+      210842.89,
+      167429.89,
+      630.63
+     ],
+     "turn": 290.0,
+     "size": [
+      1.0,
+      0.51
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.rugs11",
+     "set": "rugs",
+     "at": [
+      211208.64,
+      166816.98,
+      630.0
+     ],
+     "turn": 0.0,
+     "size": [
+      2.18,
+      1.21
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.rugs12",
+     "set": "rugs",
+     "at": [
+      211213.3,
+      166523.59,
+      629.89
+     ],
+     "turn": 132.5,
+     "size": [
+      2.18,
+      1.22
+     ],
+     "holder": "the shrine's priests"
+    },
+    {
+     "id": "ShrineCourt.tall jar13",
+     "set": "tall jar",
+     "at": [
+      211068.68,
+      166599.41,
+      630.0
+     ],
+     "turn": 50.0,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the shrine's priests"
+    }
+   ]
+  },
+  {
+   "space": "WeighYard",
+   "palette": "thorn street",
+   "holder": "the grain porters",
+   "why": "saltrice waits by the wall to be weighed; the cook feeds the porters",
+   "things": [
+    {
+     "set": "counted goods",
+     "id": "weighyard.counted-goods",
+     "holder": "the grain porters"
+    },
+    {
+     "set": "grain sacks",
+     "id": "weighyard.grain-sacks",
+     "holder": "the grain porters"
+    },
+    {
+     "set": "eating outside",
+     "id": "weighyard.eating-outside",
+     "holder": "the grain porters"
+    }
+   ],
+   "counters": [
+    {
+     "id": "WeighYard.stall1",
+     "at": [
+      210583.94,
+      163849.26,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the grain porters"
+     }
+    },
+    {
+     "id": "WeighYard.stall2",
+     "at": [
+      211397.41,
+      163765.58,
+      224.84
+     ],
+     "turn": 180.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "kitchen",
+      "amount": "full",
+      "of": "stew bowls, roast fish, cups, bread, a ladle",
+      "on": "counter",
+      "owner": "the grain porters"
+     }
+    },
+    {
+     "id": "WeighYard.stall3",
+     "at": [
+      211076.93,
+      164412.82,
+      224.84
+     ],
+     "turn": 321.1,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "salt piles, coin purse, scales",
+      "on": "counter",
+      "owner": "the grain porters"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "WeighYard.stall1",
+     "set": "stall:grain",
+     "at": [
+      210583.94,
+      163849.26,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.stall2",
+     "set": "stall:cook",
+     "at": [
+      211397.41,
+      163765.58,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the cook"
+    },
+    {
+     "id": "WeighYard.stall3",
+     "set": "stall:salt",
+     "at": [
+      211076.93,
+      164412.82,
+      168.0
+     ],
+     "turn": 321.1,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.handcart1",
+     "set": "handcart",
+     "at": [
+      210504.56,
+      164394.17,
+      168.02
+     ],
+     "turn": 270.1,
+     "size": [
+      2.23,
+      1.33
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.handcart2",
+     "set": "handcart",
+     "at": [
+      211785.09,
+      164411.05,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.27,
+      1.41
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sackpile3",
+     "set": "sackpile",
+     "at": [
+      210557.69,
+      163663.45,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.87,
+      0.84
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sackpile4",
+     "set": "sackpile",
+     "at": [
+      211761.58,
+      163919.86,
+      168.0
+     ],
+     "turn": 85.3,
+     "size": [
+      1.85,
+      0.78
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sackpile5",
+     "set": "sackpile",
+     "at": [
+      210485.85,
+      164060.14,
+      168.01
+     ],
+     "turn": 270.0,
+     "size": [
+      1.85,
+      0.79
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sackpile6",
+     "set": "sackpile",
+     "at": [
+      210485.97,
+      164228.39,
+      168.01
+     ],
+     "turn": 270.1,
+     "size": [
+      1.88,
+      0.79
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sacks7",
+     "set": "sacks",
+     "at": [
+      211185.2,
+      163675.37,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.84,
+      0.98
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sacks8",
+     "set": "sacks",
+     "at": [
+      210887.07,
+      164209.56,
+      168.0
+     ],
+     "turn": 297.0,
+     "size": [
+      1.86,
+      0.93
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sacks9",
+     "set": "sacks",
+     "at": [
+      211723.48,
+      163666.8,
+      168.0
+     ],
+     "turn": 125.4,
+     "size": [
+      1.9,
+      0.6
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.sacks10",
+     "set": "sacks",
+     "at": [
+      210653.75,
+      164106.38,
+      168.0
+     ],
+     "turn": 273.4,
+     "size": [
+      1.84,
+      1.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.bales11",
+     "set": "bales",
+     "at": [
+      210718.73,
+      164351.21,
+      168.0
+     ],
+     "turn": 302.7,
+     "size": [
+      1.66,
+      0.65
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.bales12",
+     "set": "bales",
+     "at": [
+      210841.65,
+      164059.22,
+      168.0
+     ],
+     "turn": 266.6,
+     "size": [
+      1.65,
+      0.65
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.casks13",
+     "set": "casks",
+     "at": [
+      211032.41,
+      163648.1,
+      168.0
+     ],
+     "turn": 123.8,
+     "size": [
+      1.14,
+      0.59
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "WeighYard.casks14",
+     "set": "casks",
+     "at": [
+      211675.55,
+      163809.11,
+      168.0
+     ],
+     "turn": 116.9,
+     "size": [
+      1.19,
+      1.0
+     ],
+     "holder": "the grain porters"
+    }
+   ]
+  },
+  {
+   "space": "FortRoad",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "the road in: sellers catch the carts while they wait",
+   "things": [
+    {
+     "set": "cart stood by",
+     "id": "fortroad.cart-stood-by",
+     "holder": "the ward"
+    },
+    {
+     "set": "feed",
+     "id": "fortroad.feed",
+     "holder": "the ward"
+    },
+    {
+     "set": "carter's things",
+     "id": "fortroad.carters-things",
+     "holder": "the ward"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "FortRoad.handcart1",
+     "set": "handcart",
+     "at": [
+      203054.72,
+      166122.57,
+      276.68
+     ],
+     "turn": 30.1,
+     "size": [
+      2.28,
+      1.42
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.handcart2",
+     "set": "handcart",
+     "at": [
+      202768.98,
+      166287.0,
+      278.18
+     ],
+     "turn": 25.8,
+     "size": [
+      2.26,
+      1.39
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.clothrack3",
+     "set": "clothrack",
+     "at": [
+      202022.61,
+      166671.74,
+      281.4
+     ],
+     "turn": 25.8,
+     "size": [
+      2.27,
+      0.76
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.produce4",
+     "set": "produce",
+     "at": [
+      203852.67,
+      165693.25,
+      273.06
+     ],
+     "turn": 30.2,
+     "size": [
+      2.07,
+      0.69
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.produce5",
+     "set": "produce",
+     "at": [
+      205220.65,
+      164500.44,
+      195.84
+     ],
+     "turn": 210.5,
+     "size": [
+      2.07,
+      0.66
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.jars6",
+     "set": "jars",
+     "at": [
+      205479.05,
+      164368.7,
+      168.13
+     ],
+     "turn": 210.5,
+     "size": [
+      1.55,
+      1.17
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.jars7",
+     "set": "jars",
+     "at": [
+      203675.15,
+      165418.49,
+      225.05
+     ],
+     "turn": 209.9,
+     "size": [
+      2.46,
+      0.97
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.jars8",
+     "set": "jars",
+     "at": [
+      202304.64,
+      166529.7,
+      280.35
+     ],
+     "turn": 25.8,
+     "size": [
+      1.34,
+      0.91
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.sacks9",
+     "set": "sacks",
+     "at": [
+      205233.98,
+      164872.94,
+      249.89
+     ],
+     "turn": 32.9,
+     "size": [
+      1.83,
+      0.95
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.sacks10",
+     "set": "sacks",
+     "at": [
+      204980.76,
+      164654.15,
+      218.59
+     ],
+     "turn": 210.5,
+     "size": [
+      1.83,
+      0.96
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "FortRoad.bales11",
+     "set": "bales",
+     "at": [
+      202546.43,
+      166374.84,
+      278.75
+     ],
+     "turn": 9.9,
+     "size": [
+      1.65,
+      0.62
+     ],
+     "holder": "the ward"
+    }
+   ]
+  },
+  {
+   "space": "Coldbrine",
+   "palette": "thorn street",
+   "holder": "the gate watch",
+   "why": "field baskets come in here every evening",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "coldbrine.barrow",
+     "holder": "the gate watch"
+    },
+    {
+     "set": "feed",
+     "id": "coldbrine.feed",
+     "holder": "the gate watch"
+    },
+    {
+     "set": "wall bench",
+     "id": "coldbrine.wall-bench",
+     "holder": "the gate watch"
+    }
+   ],
+   "counters": [
+    {
+     "id": "Coldbrine.stall1",
+     "at": [
+      209845.1,
+      162087.02,
+      224.96
+     ],
+     "turn": 35.3,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "kitchen",
+      "amount": "full",
+      "of": "stew bowls, roast fish, cups, bread, a ladle",
+      "on": "counter",
+      "owner": "the gate watch"
+     }
+    },
+    {
+     "id": "Coldbrine.stall2",
+     "at": [
+      208890.78,
+      161052.41,
+      227.41
+     ],
+     "turn": 341.6,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the gate watch"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "Coldbrine.stall1",
+     "set": "stall:cook",
+     "at": [
+      209845.1,
+      162087.02,
+      168.12
+     ],
+     "turn": 35.3,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.stall2",
+     "set": "stall:grain",
+     "at": [
+      208890.78,
+      161052.41,
+      170.57
+     ],
+     "turn": 341.6,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.handcart1",
+     "set": "handcart",
+     "at": [
+      209734.25,
+      162339.25,
+      168.05
+     ],
+     "turn": 63.4,
+     "size": [
+      2.26,
+      1.39
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.back bench3",
+     "set": "back bench",
+     "at": [
+      209516.32,
+      161182.62,
+      169.34
+     ],
+     "turn": 126.6,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.store barrel4",
+     "set": "store barrel",
+     "at": [
+      209366.38,
+      161020.76,
+      170.05
+     ],
+     "turn": 134.6,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.sackpile5",
+     "set": "sackpile",
+     "at": [
+      209838.13,
+      161705.99,
+      168.38
+     ],
+     "turn": 103.5,
+     "size": [
+      1.85,
+      0.82
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.sackpile6",
+     "set": "sackpile",
+     "at": [
+      208459.71,
+      160562.22,
+      178.03
+     ],
+     "turn": 315.0,
+     "size": [
+      1.84,
+      0.79
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.produce7",
+     "set": "produce",
+     "at": [
+      209775.04,
+      161529.17,
+      168.56
+     ],
+     "turn": 125.7,
+     "size": [
+      2.09,
+      0.66
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.produce8",
+     "set": "produce",
+     "at": [
+      208359.58,
+      160466.55,
+      180.4
+     ],
+     "turn": 315.0,
+     "size": [
+      1.45,
+      0.65
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "Coldbrine.casks12",
+     "set": "casks",
+     "at": [
+      209557.38,
+      161303.43,
+      169.1
+     ],
+     "turn": 134.0,
+     "size": [
+      1.15,
+      0.58
+     ],
+     "holder": "the gate watch"
+    }
+   ]
+  },
+  {
+   "space": "WaterGate",
+   "palette": "thorn street",
+   "holder": "the gate watch",
+   "why": "what the watch has set aside to look at again",
+   "left_free": "the gate's way",
+   "things": [
+    {
+     "set": "clerk's table",
+     "id": "watergate.clerks-table",
+     "holder": "the gate watch"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "WaterGate.bales2",
+     "set": "bales",
+     "at": [
+      211909.07,
+      164016.52,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.67,
+      0.61
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "WaterGate.casks3",
+     "set": "casks",
+     "at": [
+      212201.29,
+      164374.97,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.75,
+      1.02
+     ],
+     "holder": "the gate watch"
+    }
+   ]
+  },
+  {
+   "space": "GrainBend",
+   "palette": "thorn street",
+   "holder": "the grain porters",
+   "why": "wages are paid at the bend beside the dyer's trough",
+   "things": [
+    {
+     "set": "clerk's table",
+     "id": "grainbend.clerks-table",
+     "holder": "the grain porters"
+    },
+    {
+     "set": "dye tubs",
+     "id": "grainbend.dye-tubs",
+     "holder": "the grain porters"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "GrainBend.handcart1",
+     "set": "handcart",
+     "at": [
+      210766.89,
+      163285.76,
+      168.0
+     ],
+     "turn": 123.8,
+     "size": [
+      2.24,
+      1.35
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainBend.dye2",
+     "set": "dye",
+     "at": [
+      210928.28,
+      163501.67,
+      168.0
+     ],
+     "turn": 123.8,
+     "size": [
+      2.77,
+      0.74
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainBend.sackpile3",
+     "set": "sackpile",
+     "at": [
+      209961.88,
+      162904.27,
+      168.0
+     ],
+     "turn": 167.4,
+     "size": [
+      1.89,
+      0.84
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainBend.sackpile4",
+     "set": "sackpile",
+     "at": [
+      210196.36,
+      162987.03,
+      168.0
+     ],
+     "turn": 153.6,
+     "size": [
+      1.86,
+      0.79
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainBend.sacks5",
+     "set": "sacks",
+     "at": [
+      210185.88,
+      163298.17,
+      168.0
+     ],
+     "turn": 280.3,
+     "size": [
+      1.2,
+      0.51
+     ],
+     "holder": "the grain porters"
+    }
+   ]
+  },
+  {
+   "space": "GableRow",
+   "palette": "thorn street",
+   "holder": "the shops of the row",
+   "why": "a covered bend of small rich shops, their best outside",
+   "things": [
+    {
+     "set": "two jars and a bench",
+     "id": "gablerow.two-jars-and-a-bench",
+     "holder": "the shops of the row"
+    },
+    {
+     "set": "herbs on the wall",
+     "id": "gablerow.herbs-on-the-wall",
+     "holder": "the shops of the row"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "GableRow.shelf2",
+     "set": "shelf",
+     "at": [
+      205320.19,
+      163111.5,
+      174.63
+     ],
+     "turn": 209.3,
+     "size": [
+      2.18,
+      0.9
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.shelf3",
+     "set": "shelf",
+     "at": [
+      204801.33,
+      163791.8,
+      197.0
+     ],
+     "turn": 16.4,
+     "size": [
+      2.19,
+      0.91
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.clothrack4",
+     "set": "clothrack",
+     "at": [
+      204225.96,
+      163975.44,
+      192.5
+     ],
+     "turn": 16.4,
+     "size": [
+      2.32,
+      0.81
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.clothrack5",
+     "set": "clothrack",
+     "at": [
+      204839.01,
+      163376.45,
+      190.32
+     ],
+     "turn": 209.3,
+     "size": [
+      2.57,
+      0.77
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.spices6",
+     "set": "spices",
+     "at": [
+      204513.48,
+      163856.88,
+      197.3
+     ],
+     "turn": 41.1,
+     "size": [
+      1.79,
+      0.53
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.jars7",
+     "set": "jars",
+     "at": [
+      204302.54,
+      163590.55,
+      195.84
+     ],
+     "turn": 196.4,
+     "size": [
+      1.32,
+      1.37
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.jars8",
+     "set": "jars",
+     "at": [
+      204034.03,
+      163652.38,
+      191.55
+     ],
+     "turn": 196.4,
+     "size": [
+      2.77,
+      0.9
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.jars9",
+     "set": "jars",
+     "at": [
+      204983.59,
+      163690.25,
+      194.32
+     ],
+     "turn": 27.4,
+     "size": [
+      1.88,
+      1.47
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.jars10",
+     "set": "jars",
+     "at": [
+      205591.91,
+      163324.93,
+      174.37
+     ],
+     "turn": 5.2,
+     "size": [
+      1.71,
+      0.8
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.pots11",
+     "set": "pots",
+     "at": [
+      205132.14,
+      163256.45,
+      182.9
+     ],
+     "turn": 223.9,
+     "size": [
+      1.3,
+      0.61
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.pots12",
+     "set": "pots",
+     "at": [
+      204475.7,
+      163540.1,
+      195.98
+     ],
+     "turn": 255.4,
+     "size": [
+      1.31,
+      0.62
+     ],
+     "holder": "the shops of the row"
+    },
+    {
+     "id": "GableRow.produce13",
+     "set": "produce",
+     "at": [
+      204382.0,
+      163935.08,
+      196.48
+     ],
+     "turn": 16.4,
+     "size": [
+      1.46,
+      0.66
+     ],
+     "holder": "the shops of the row"
+    }
+   ]
+  },
+  {
+   "space": "TollArch",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "toll goods under the arch",
+   "left_free": "the arch's cartway",
+   "things": [
+    {
+     "set": "clerk's table",
+     "id": "tollarch.clerks-table",
+     "holder": "the ward"
+    },
+    {
+     "set": "counted goods",
+     "id": "tollarch.counted-goods",
+     "holder": "the ward"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "TollArch.bales2",
+     "set": "bales",
+     "at": [
+      205729.74,
+      164564.66,
+      168.4
+     ],
+     "turn": 33.1,
+     "size": [
+      1.65,
+      0.65
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "TollArch.casks3",
+     "set": "casks",
+     "at": [
+      206123.15,
+      164056.09,
+      293.38
+     ],
+     "turn": 59.0,
+     "size": [
+      1.16,
+      0.6
+     ],
+     "holder": "the ward"
+    }
+   ]
+  },
+  {
+   "space": "BarrackWalk",
+   "palette": "thorn street",
+   "holder": "the watch",
+   "why": "the watch's stores and washing",
+   "things": [
+    {
+     "set": "practice post",
+     "id": "barrackwalk.practice-post",
+     "holder": "the watch"
+    },
+    {
+     "set": "wall bench",
+     "id": "barrackwalk.wall-bench",
+     "holder": "the watch"
+    },
+    {
+     "set": "household wash",
+     "id": "barrackwalk.household-wash",
+     "holder": "the watch"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "BarrackWalk.wash2",
+     "set": "wash",
+     "at": [
+      202547.74,
+      165708.93,
+      264.34
+     ],
+     "turn": 80.9,
+     "size": [
+      3.7,
+      0.97
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.casks4",
+     "set": "casks",
+     "at": [
+      202619.09,
+      165251.65,
+      244.54
+     ],
+     "turn": 80.9,
+     "size": [
+      1.77,
+      1.01
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.casks5",
+     "set": "casks",
+     "at": [
+      202910.31,
+      164215.07,
+      201.27
+     ],
+     "turn": 215.5,
+     "size": [
+      1.13,
+      0.57
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.crates6",
+     "set": "crates",
+     "at": [
+      202489.31,
+      164752.78,
+      222.89
+     ],
+     "turn": 263.3,
+     "size": [
+      1.62,
+      0.66
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.crates7",
+     "set": "crates",
+     "at": [
+      202695.73,
+      164371.42,
+      209.94
+     ],
+     "turn": 215.5,
+     "size": [
+      1.6,
+      0.65
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.jars8",
+     "set": "jars",
+     "at": [
+      202692.21,
+      164615.25,
+      216.23
+     ],
+     "turn": 84.8,
+     "size": [
+      1.45,
+      1.0
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "BarrackWalk.jars9",
+     "set": "jars",
+     "at": [
+      202366.2,
+      165688.25,
+      264.99
+     ],
+     "turn": 259.4,
+     "size": [
+      1.7,
+      0.92
+     ],
+     "holder": "the watch"
+    }
+   ]
+  },
+  {
+   "space": "ForgePass",
+   "palette": "thorn street",
+   "holder": "the smith",
+   "why": "fuel put down where the forge takes it in",
+   "left_free": "narrow: deliveries pass here",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "forgepass.barrow",
+     "holder": "the smith"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "ForgePass.handcart1",
+     "set": "handcart",
+     "at": [
+      203834.31,
+      164403.24,
+      199.71
+     ],
+     "turn": 294.8,
+     "size": [
+      2.21,
+      1.3
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.coal3",
+     "set": "coal",
+     "at": [
+      203969.94,
+      164320.41,
+      195.13
+     ],
+     "turn": 57.5,
+     "size": [
+      1.36,
+      0.72
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.coal4",
+     "set": "coal",
+     "at": [
+      204143.12,
+      164631.18,
+      208.52
+     ],
+     "turn": 114.8,
+     "size": [
+      1.38,
+      0.74
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.crates6",
+     "set": "crates",
+     "at": [
+      203974.19,
+      164569.76,
+      205.87
+     ],
+     "turn": 14.9,
+     "size": [
+      1.6,
+      0.63
+     ],
+     "holder": "the smith"
+    },
+    {
+     "id": "ForgePass.casks8",
+     "set": "casks",
+     "at": [
+      203952.62,
+      164209.23,
+      191.37
+     ],
+     "turn": 114.8,
+     "size": [
+      1.2,
+      0.63
+     ],
+     "holder": "the smith"
+    }
+   ]
+  },
+  {
+   "space": "NineWay",
+   "palette": "thorn street",
+   "holder": "the households",
+   "why": "a lane of homes with a shelf for prayers",
+   "things": [
+    {
+     "set": "front bench",
+     "id": "nineway.front-bench",
+     "holder": "the households"
+    },
+    {
+     "set": "broom at the door",
+     "id": "nineway.broom-at-the-door",
+     "holder": "the households"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "NineWay.jars4",
+     "set": "jars",
+     "at": [
+      206316.11,
+      165174.19,
+      441.95
+     ],
+     "turn": 153.4,
+     "size": [
+      1.69,
+      0.88
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.jars5",
+     "set": "jars",
+     "at": [
+      204962.78,
+      165114.39,
+      271.03
+     ],
+     "turn": 0.0,
+     "size": [
+      0.94,
+      0.63
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.jars6",
+     "set": "jars",
+     "at": [
+      205426.67,
+      164932.02,
+      270.84
+     ],
+     "turn": 179.8,
+     "size": [
+      1.41,
+      0.95
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.petalstray7",
+     "set": "petalstray",
+     "at": [
+      206072.48,
+      165048.24,
+      389.38
+     ],
+     "turn": 154.0,
+     "size": [
+      1.09,
+      0.55
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.produce8",
+     "set": "produce",
+     "at": [
+      205870.56,
+      165146.31,
+      363.39
+     ],
+     "turn": 333.4,
+     "size": [
+      1.45,
+      0.65
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.onejar10",
+     "set": "onejar",
+     "at": [
+      206774.83,
+      165375.94,
+      551.25
+     ],
+     "turn": 153.4,
+     "size": [
+      0.41,
+      0.42
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.onejar12",
+     "set": "onejar",
+     "at": [
+      205927.53,
+      164947.62,
+      355.25
+     ],
+     "turn": 154.0,
+     "size": [
+      0.4,
+      0.41
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "NineWay.onejar14",
+     "set": "onejar",
+     "at": [
+      206633.57,
+      165548.83,
+      526.75
+     ],
+     "turn": 333.4,
+     "size": [
+      0.6,
+      0.41
+     ],
+     "holder": "the households"
+    }
+   ]
+  },
+  {
+   "space": "Petitioners",
+   "palette": "thorn street",
+   "holder": "the scriveners",
+   "why": "letter writers sit on mats by the wall; people wait with what they have brought",
+   "things": [
+    {
+     "set": "clerk's table",
+     "id": "petitioners.clerks-table",
+     "holder": "the scriveners"
+    },
+    {
+     "set": "waiting bench",
+     "id": "petitioners.waiting-bench",
+     "holder": "the scriveners"
+    },
+    {
+     "set": "two jars and a bench",
+     "id": "petitioners.two-jars-and-a-bench",
+     "holder": "the scriveners"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "Petitioners.jars6",
+     "set": "jars",
+     "at": [
+      206914.59,
+      164575.09,
+      460.4
+     ],
+     "turn": 296.6,
+     "size": [
+      1.89,
+      0.71
+     ],
+     "holder": "the scriveners"
+    },
+    {
+     "id": "Petitioners.jars8",
+     "set": "jars",
+     "at": [
+      206741.35,
+      163769.41,
+      291.36
+     ],
+     "turn": 118.0,
+     "size": [
+      1.0,
+      0.66
+     ],
+     "holder": "the scriveners"
+    }
+   ]
+  },
+  {
+   "space": "WestRim",
+   "palette": "thorn street",
+   "holder": "the households",
+   "why": "poorer homes under the curtain: washing, nets, the day's herbs",
+   "things": [
+    {
+     "set": "front bench",
+     "id": "westrim.front-bench",
+     "holder": "the households"
+    },
+    {
+     "set": "split logs",
+     "id": "westrim.split-logs",
+     "holder": "the households"
+    },
+    {
+     "set": "household wash",
+     "id": "westrim.household-wash",
+     "holder": "the households"
+    },
+    {
+     "set": "nets on a rack",
+     "id": "westrim.nets-on-a-rack",
+     "holder": "the households"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "WestRim.jars5",
+     "set": "jars",
+     "at": [
+      204594.18,
+      166736.12,
+      409.76
+     ],
+     "turn": 351.5,
+     "size": [
+      2.01,
+      0.84
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.jars6",
+     "set": "jars",
+     "at": [
+      205783.86,
+      166857.04,
+      487.58
+     ],
+     "turn": 0.0,
+     "size": [
+      1.24,
+      0.84
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.jars7",
+     "set": "jars",
+     "at": [
+      203452.15,
+      166247.62,
+      293.49
+     ],
+     "turn": 323.1,
+     "size": [
+      1.96,
+      0.95
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.jars8",
+     "set": "jars",
+     "at": [
+      204189.14,
+      166665.93,
+      372.32
+     ],
+     "turn": 351.5,
+     "size": [
+      1.35,
+      0.77
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.sacks9",
+     "set": "sacks",
+     "at": [
+      204941.93,
+      166785.22,
+      430.38
+     ],
+     "turn": 351.5,
+     "size": [
+      1.81,
+      0.92
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.sacks10",
+     "set": "sacks",
+     "at": [
+      203780.39,
+      166494.08,
+      321.14
+     ],
+     "turn": 323.1,
+     "size": [
+      1.86,
+      0.94
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.coil11",
+     "set": "coil",
+     "at": [
+      203480.89,
+      166061.45,
+      287.62
+     ],
+     "turn": 143.1,
+     "size": [
+      0.71,
+      0.78
+     ],
+     "holder": "the households"
+    },
+    {
+     "id": "WestRim.produce12",
+     "set": "produce",
+     "at": [
+      204381.53,
+      166693.59,
+      392.29
+     ],
+     "turn": 351.5,
+     "size": [
+      2.1,
+      0.69
+     ],
+     "holder": "the households"
+    }
+   ]
+  },
+  {
+   "space": "RopeLane",
+   "palette": "thorn street",
+   "holder": "the rope makers",
+   "why": "tackle is made and mended here",
+   "things": [
+    {
+     "set": "traps and rope",
+     "id": "ropelane.traps-and-rope",
+     "holder": "the rope makers"
+    },
+    {
+     "set": "sawing",
+     "id": "ropelane.sawing",
+     "holder": "the rope makers"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "RopeLane.coil2",
+     "set": "coil",
+     "at": [
+      205322.54,
+      166099.9,
+      388.72
+     ],
+     "turn": 259.0,
+     "size": [
+      0.67,
+      0.76
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil3",
+     "set": "coil",
+     "at": [
+      205463.44,
+      165340.02,
+      339.76
+     ],
+     "turn": 259.0,
+     "size": [
+      1.29,
+      0.83
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil4",
+     "set": "coil",
+     "at": [
+      205428.13,
+      166407.43,
+      421.04
+     ],
+     "turn": 79.1,
+     "size": [
+      1.25,
+      0.76
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil5",
+     "set": "coil",
+     "at": [
+      205387.28,
+      165769.25,
+      371.29
+     ],
+     "turn": 259.0,
+     "size": [
+      1.21,
+      0.78
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil6",
+     "set": "coil",
+     "at": [
+      205660.09,
+      165202.83,
+      341.87
+     ],
+     "turn": 79.1,
+     "size": [
+      1.14,
+      0.72
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.coil7",
+     "set": "coil",
+     "at": [
+      205222.48,
+      166608.06,
+      424.85
+     ],
+     "turn": 259.0,
+     "size": [
+      0.6,
+      0.73
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets8",
+     "set": "nets",
+     "at": [
+      205262.93,
+      166374.56,
+      405.16
+     ],
+     "turn": 259.0,
+     "size": [
+      1.85,
+      0.59
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets9",
+     "set": "nets",
+     "at": [
+      205489.44,
+      166106.2,
+      403.6
+     ],
+     "turn": 79.1,
+     "size": [
+      1.23,
+      0.64
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets10",
+     "set": "nets",
+     "at": [
+      205423.38,
+      165504.57,
+      353.42
+     ],
+     "turn": 259.0,
+     "size": [
+      1.88,
+      0.69
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.nets11",
+     "set": "nets",
+     "at": [
+      205630.32,
+      165374.57,
+      360.26
+     ],
+     "turn": 79.1,
+     "size": [
+      1.85,
+      0.63
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.casks14",
+     "set": "casks",
+     "at": [
+      205402.32,
+      166615.47,
+      437.47
+     ],
+     "turn": 79.1,
+     "size": [
+      1.27,
+      0.65
+     ],
+     "holder": "the rope makers"
+    },
+    {
+     "id": "RopeLane.casks15",
+     "set": "casks",
+     "at": [
+      205493.43,
+      165207.54,
+      327.36
+     ],
+     "turn": 259.0,
+     "size": [
+      1.23,
+      1.02
+     ],
+     "holder": "the rope makers"
+    }
+   ]
+  },
+  {
+   "space": "StepsWest",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "a rest for those who climb",
+   "left_free": "a stair's landing",
+   "things": [
+    {
+     "set": "wall bench",
+     "id": "stepswest.wall-bench",
+     "holder": "the ward"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "StepsWest.back bench1",
+     "set": "back bench",
+     "at": [
+      207980.31,
+      164425.46,
+      461.77
+     ],
+     "turn": 178.3,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.jars2",
+     "set": "jars",
+     "at": [
+      207731.54,
+      164417.3,
+      461.56
+     ],
+     "turn": 178.3,
+     "size": [
+      2.1,
+      0.75
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.jars3",
+     "set": "jars",
+     "at": [
+      208204.37,
+      164436.07,
+      461.86
+     ],
+     "turn": 178.3,
+     "size": [
+      0.87,
+      0.9
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar4",
+     "set": "onejar",
+     "at": [
+      207773.85,
+      164595.41,
+      462.01
+     ],
+     "turn": 358.7,
+     "size": [
+      1.18,
+      0.73
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar5",
+     "set": "onejar",
+     "at": [
+      207490.2,
+      164411.18,
+      458.95
+     ],
+     "turn": 178.3,
+     "size": [
+      0.51,
+      0.76
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar6",
+     "set": "onejar",
+     "at": [
+      208421.39,
+      164619.52,
+      462.4
+     ],
+     "turn": 358.7,
+     "size": [
+      0.7,
+      0.47
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar7",
+     "set": "onejar",
+     "at": [
+      207203.23,
+      164388.45,
+      460.53
+     ],
+     "turn": 175.2,
+     "size": [
+      0.59,
+      0.61
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.onejar8",
+     "set": "onejar",
+     "at": [
+      208140.53,
+      164613.7,
+      462.01
+     ],
+     "turn": 358.7,
+     "size": [
+      0.49,
+      0.45
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "StepsWest.bales9",
+     "set": "bales",
+     "at": [
+      208456.88,
+      164434.24,
+      461.6
+     ],
+     "turn": 178.3,
+     "size": [
+      1.64,
+      0.64
+     ],
+     "holder": "the ward"
+    }
+   ]
+  },
+  {
+   "space": "CourtWest",
+   "palette": "thorn street",
+   "holder": "the Vicecanons",
+   "why": "a court before the hall, kept seemly",
+   "left_free": "visitors stand here",
+   "things": [
+    {
+     "set": "two jars and a bench",
+     "id": "courtwest.two-jars-and-a-bench",
+     "holder": "the Vicecanons"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "CourtWest.back bench1",
+     "set": "back bench",
+     "at": [
+      207826.39,
+      165939.71,
+      1050.01
+     ],
+     "turn": 360.0,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "CourtWest.jars2",
+     "set": "jars",
+     "at": [
+      208030.56,
+      165908.19,
+      1050.0
+     ],
+     "turn": 360.0,
+     "size": [
+      2.31,
+      1.05
+     ],
+     "holder": "the Vicecanons"
+    }
+   ]
+  },
+  {
+   "space": "Votive",
+   "palette": "thorn street",
+   "holder": "the shrines",
+   "why": "dishes of petals and oil down both walls, all the way to the shrines",
+   "things": [
+    {
+     "set": "offering seller",
+     "id": "votive.offering-seller",
+     "holder": "the shrines"
+    },
+    {
+     "set": "temple jars",
+     "id": "votive.temple-jars",
+     "holder": "the shrines"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "Votive.jars2",
+     "set": "jars",
+     "at": [
+      209794.64,
+      163654.17,
+      187.28
+     ],
+     "turn": 284.9,
+     "size": [
+      1.68,
+      0.84
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "Votive.jars3",
+     "set": "jars",
+     "at": [
+      210163.46,
+      164599.25,
+      453.25
+     ],
+     "turn": 61.3,
+     "size": [
+      1.16,
+      0.81
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "Votive.jars4",
+     "set": "jars",
+     "at": [
+      209837.31,
+      163833.49,
+      218.61
+     ],
+     "turn": 284.9,
+     "size": [
+      1.28,
+      0.84
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "Votive.onejar5",
+     "set": "onejar",
+     "at": [
+      209752.18,
+      163540.92,
+      173.42
+     ],
+     "turn": 284.9,
+     "size": [
+      0.55,
+      0.5
+     ],
+     "holder": "the shrines"
+    }
+   ]
+  },
+  {
+   "space": "StepsEast",
+   "palette": "thorn street",
+   "holder": "the tea seller",
+   "why": "tea on the stair's landing",
+   "things": [
+    {
+     "set": "eating outside",
+     "id": "stepseast.eating-outside",
+     "holder": "the tea seller"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "StepsEast.back bench1",
+     "set": "back bench",
+     "at": [
+      210721.22,
+      164983.59,
+      461.76
+     ],
+     "turn": 139.5,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the tea seller"
+    },
+    {
+     "id": "StepsEast.rugs2",
+     "set": "rugs",
+     "at": [
+      210351.9,
+      164757.3,
+      461.92
+     ],
+     "turn": 151.3,
+     "size": [
+      2.11,
+      1.05
+     ],
+     "holder": "the tea seller"
+    },
+    {
+     "id": "StepsEast.bowls3",
+     "set": "bowls",
+     "at": [
+      210827.14,
+      165273.13,
+      461.96
+     ],
+     "turn": 319.4,
+     "size": [
+      1.01,
+      0.5
+     ],
+     "holder": "the tea seller"
+    },
+    {
+     "id": "StepsEast.jars4",
+     "set": "jars",
+     "at": [
+      210549.41,
+      164866.15,
+      461.97
+     ],
+     "turn": 151.3,
+     "size": [
+      1.8,
+      1.07
+     ],
+     "holder": "the tea seller"
+    },
+    {
+     "id": "StepsEast.jars5",
+     "set": "jars",
+     "at": [
+      210840.44,
+      165096.97,
+      461.66
+     ],
+     "turn": 139.5,
+     "size": [
+      1.43,
+      1.01
+     ],
+     "holder": "the tea seller"
+    }
+   ]
+  },
+  {
+   "space": "CourtEast",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "a seat and shade",
+   "left_free": "a small landing",
+   "things": [
+    {
+     "set": "two jars and a bench",
+     "id": "courteast.two-jars-and-a-bench",
+     "holder": "the ward"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "CourtEast.jars5",
+     "set": "jars",
+     "at": [
+      209639.86,
+      165926.01,
+      1048.52
+     ],
+     "turn": 0.0,
+     "size": [
+      1.43,
+      1.0
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.onejar6",
+     "set": "onejar",
+     "at": [
+      209297.32,
+      165769.35,
+      1049.92
+     ],
+     "turn": 180.0,
+     "size": [
+      0.46,
+      0.4
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.onejar7",
+     "set": "onejar",
+     "at": [
+      209417.8,
+      165951.73,
+      1050.01
+     ],
+     "turn": 0.0,
+     "size": [
+      0.54,
+      0.5
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "CourtEast.onejar10",
+     "set": "onejar",
+     "at": [
+      209615.33,
+      165770.35,
+      1049.58
+     ],
+     "turn": 180.0,
+     "size": [
+      0.44,
+      0.44
+     ],
+     "holder": "the ward"
+    }
+   ]
+  },
+  {
+   "space": "TempleWalk",
+   "palette": "thorn street",
+   "holder": "the shrines",
+   "why": "the procession passes between jars of flower water",
+   "things": [
+    {
+     "set": "temple jars",
+     "id": "templewalk.temple-jars",
+     "holder": "the shrines"
+    },
+    {
+     "set": "wall bench",
+     "id": "templewalk.wall-bench",
+     "holder": "the shrines"
+    }
+   ],
+   "counters": [
+    {
+     "id": "TempleWalk.stall1",
+     "at": [
+      209568.92,
+      167602.18,
+      1400.84
+     ],
+     "turn": 44.4,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "offerings",
+      "amount": "some",
+      "of": "petals, incense, candles, small bowls of oil",
+      "on": "counter",
+      "owner": "the shrines"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "TempleWalk.stall1",
+     "set": "stall:flowers",
+     "at": [
+      209568.92,
+      167602.18,
+      1344.0
+     ],
+     "turn": 44.4,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.jars1",
+     "set": "jars",
+     "at": [
+      209486.68,
+      167984.14,
+      1344.0
+     ],
+     "turn": 282.2,
+     "size": [
+      1.44,
+      1.35
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.jars2",
+     "set": "jars",
+     "at": [
+      209728.15,
+      168173.31,
+      1336.29
+     ],
+     "turn": 345.4,
+     "size": [
+      1.5,
+      1.01
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.jars3",
+     "set": "jars",
+     "at": [
+      209864.98,
+      168168.25,
+      1341.03
+     ],
+     "turn": 345.4,
+     "size": [
+      1.55,
+      1.44
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.jars4",
+     "set": "jars",
+     "at": [
+      209545.71,
+      167260.3,
+      1344.0
+     ],
+     "turn": 101.3,
+     "size": [
+      1.64,
+      1.03
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar5",
+     "set": "onejar",
+     "at": [
+      209552.43,
+      168151.55,
+      1340.11
+     ],
+     "turn": 345.4,
+     "size": [
+      0.55,
+      0.5
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar6",
+     "set": "onejar",
+     "at": [
+      209568.59,
+      168085.79,
+      1342.54
+     ],
+     "turn": 245.7,
+     "size": [
+      0.76,
+      0.71
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar7",
+     "set": "onejar",
+     "at": [
+      210996.29,
+      167567.08,
+      637.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.72,
+      0.42
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar8",
+     "set": "onejar",
+     "at": [
+      209581.74,
+      167379.75,
+      1344.0
+     ],
+     "turn": 101.3,
+     "size": [
+      0.61,
+      0.43
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar9",
+     "set": "onejar",
+     "at": [
+      209620.7,
+      168167.72,
+      1337.44
+     ],
+     "turn": 345.4,
+     "size": [
+      0.72,
+      0.53
+     ],
+     "holder": "the shrines"
+    },
+    {
+     "id": "TempleWalk.onejar10",
+     "set": "onejar",
+     "at": [
+      209521.6,
+      167134.18,
+      1344.0
+     ],
+     "turn": 101.3,
+     "size": [
+      0.5,
+      0.75
+     ],
+     "holder": "the shrines"
+    }
+   ]
+  },
+  {
+   "space": "BlueArcade",
+   "palette": "thorn street",
+   "holder": "the households of the arcade",
+   "why": "glazed galleries where the well-off sit in the evening",
+   "things": [
+    {
+     "set": "two jars and a bench",
+     "id": "bluearcade.two-jars-and-a-bench",
+     "holder": "the households of the arcade"
+    },
+    {
+     "set": "hung herbs",
+     "id": "bluearcade.hung-herbs",
+     "holder": "the households of the arcade"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "BlueArcade.jars3",
+     "set": "jars",
+     "at": [
+      211582.73,
+      167090.86,
+      613.1
+     ],
+     "turn": 273.2,
+     "size": [
+      1.71,
+      1.01
+     ],
+     "holder": "the households of the arcade"
+    },
+    {
+     "id": "BlueArcade.jars4",
+     "set": "jars",
+     "at": [
+      211820.57,
+      167568.6,
+      643.85
+     ],
+     "turn": 92.5,
+     "size": [
+      1.53,
+      0.64
+     ],
+     "holder": "the households of the arcade"
+    },
+    {
+     "id": "BlueArcade.jars5",
+     "set": "jars",
+     "at": [
+      211338.95,
+      168045.26,
+      702.38
+     ],
+     "turn": 40.7,
+     "size": [
+      1.12,
+      1.35
+     ],
+     "holder": "the households of the arcade"
+    },
+    {
+     "id": "BlueArcade.jars6",
+     "set": "jars",
+     "at": [
+      211599.21,
+      167415.18,
+      632.05
+     ],
+     "turn": 273.2,
+     "size": [
+      1.7,
+      0.79
+     ],
+     "holder": "the households of the arcade"
+    },
+    {
+     "id": "BlueArcade.jars7",
+     "set": "jars",
+     "at": [
+      211640.49,
+      167792.19,
+      667.34
+     ],
+     "turn": 40.8,
+     "size": [
+      2.15,
+      0.97
+     ],
+     "holder": "the households of the arcade"
+    },
+    {
+     "id": "BlueArcade.pots10",
+     "set": "pots",
+     "at": [
+      211784.98,
+      167176.61,
+      596.55
+     ],
+     "turn": 92.5,
+     "size": [
+      1.96,
+      1.06
+     ],
+     "holder": "the households of the arcade"
+    }
+   ]
+  },
+  {
+   "space": "RecordLane",
+   "palette": "thorn street",
+   "holder": "the record keepers",
+   "why": "boxes of claims wait for the hoist",
+   "things": [
+    {
+     "set": "unpacked crates",
+     "id": "recordlane.unpacked-crates",
+     "holder": "the record keepers"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "RecordLane.crates1",
+     "set": "crates",
+     "at": [
+      209835.19,
+      167433.79,
+      1343.9
+     ],
+     "turn": 194.8,
+     "size": [
+      1.59,
+      0.65
+     ],
+     "holder": "the record keepers"
+    }
+   ]
+  },
+  {
+   "space": "SaltCourt",
+   "palette": "thorn street",
+   "holder": "the salt traders",
+   "why": "salt in crates and sacks at every door, weighed in the open",
+   "things": [
+    {
+     "set": "clerk's table",
+     "id": "saltcourt.clerks-table",
+     "holder": "the salt traders"
+    },
+    {
+     "set": "spice bales",
+     "id": "saltcourt.spice-bales",
+     "holder": "the salt traders"
+    },
+    {
+     "set": "counted goods",
+     "id": "saltcourt.counted-goods",
+     "holder": "the salt traders"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "SaltCourt.handcart1",
+     "set": "handcart",
+     "at": [
+      208487.93,
+      161426.79,
+      169.92
+     ],
+     "turn": 180.0,
+     "size": [
+      2.22,
+      1.32
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.handcart2",
+     "set": "handcart",
+     "at": [
+      207989.23,
+      161540.11,
+      169.58
+     ],
+     "turn": 201.7,
+     "size": [
+      2.23,
+      1.33
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.shelf3",
+     "set": "shelf",
+     "at": [
+      208192.03,
+      161442.79,
+      169.87
+     ],
+     "turn": 201.7,
+     "size": [
+      2.17,
+      0.89
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.shelf4",
+     "set": "shelf",
+     "at": [
+      204537.96,
+      163232.77,
+      194.88
+     ],
+     "turn": 259.7,
+     "size": [
+      2.2,
+      0.92
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.clothrack5",
+     "set": "clothrack",
+     "at": [
+      209101.28,
+      161405.26,
+      169.6
+     ],
+     "turn": 180.0,
+     "size": [
+      2.65,
+      0.86
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.salt7",
+     "set": "salt",
+     "at": [
+      204645.51,
+      162829.98,
+      191.93
+     ],
+     "turn": 222.2,
+     "size": [
+      1.99,
+      0.63
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.salt8",
+     "set": "salt",
+     "at": [
+      206532.85,
+      162351.54,
+      168.67
+     ],
+     "turn": 21.5,
+     "size": [
+      1.98,
+      0.65
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.salt9",
+     "set": "salt",
+     "at": [
+      208667.97,
+      161403.3,
+      169.95
+     ],
+     "turn": 180.0,
+     "size": [
+      2.01,
+      0.65
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.salt10",
+     "set": "salt",
+     "at": [
+      204502.34,
+      163405.92,
+      195.63
+     ],
+     "turn": 259.7,
+     "size": [
+      1.97,
+      0.58
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.sackpile11",
+     "set": "sackpile",
+     "at": [
+      204577.27,
+      163012.29,
+      193.76
+     ],
+     "turn": 259.7,
+     "size": [
+      1.83,
+      0.83
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.sackpile12",
+     "set": "sackpile",
+     "at": [
+      208372.05,
+      161547.24,
+      169.56
+     ],
+     "turn": 111.4,
+     "size": [
+      1.87,
+      0.82
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.bales13",
+     "set": "bales",
+     "at": [
+      208150.31,
+      161616.89,
+      169.39
+     ],
+     "turn": 112.1,
+     "size": [
+      1.65,
+      0.67
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.bales14",
+     "set": "bales",
+     "at": [
+      204768.9,
+      162910.13,
+      188.05
+     ],
+     "turn": 290.2,
+     "size": [
+      1.67,
+      0.65
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltCourt.tall jar21",
+     "set": "tall jar",
+     "at": [
+      205482.97,
+      162659.57,
+      168.74
+     ],
+     "turn": 12.5,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the salt traders"
+    }
+   ]
+  },
+  {
+   "space": "RushWalk",
+   "palette": "thorn street",
+   "holder": "the mat weavers",
+   "why": "rushes are split and woven on the walk",
+   "things": [
+    {
+     "set": "basket work",
+     "id": "rushwalk.basket-work",
+     "holder": "the mat weavers"
+    },
+    {
+     "set": "wall bench",
+     "id": "rushwalk.wall-bench",
+     "holder": "the mat weavers"
+    }
+   ],
+   "counters": [
+    {
+     "id": "RushWalk.stall1",
+     "at": [
+      207614.57,
+      160935.84,
+      228.25
+     ],
+     "turn": 312.2,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the mat weavers"
+     }
+    },
+    {
+     "id": "RushWalk.stall2",
+     "at": [
+      208890.78,
+      161052.41,
+      227.41
+     ],
+     "turn": 341.6,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "few",
+      "of": "folded cloth, rolled cloth, robes, a sewing basket",
+      "on": "counter",
+      "owner": "the mat weavers"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "RushWalk.stall1",
+     "set": "stall:grain",
+     "at": [
+      207614.57,
+      160935.84,
+      171.41
+     ],
+     "turn": 312.2,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.stall2",
+     "set": "stall:cloth",
+     "at": [
+      208890.78,
+      161052.41,
+      170.57
+     ],
+     "turn": 341.6,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.back bench1",
+     "set": "back bench",
+     "at": [
+      208656.26,
+      160887.44,
+      173.22
+     ],
+     "turn": 159.9,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.matwork2",
+     "set": "matwork",
+     "at": [
+      206410.17,
+      161929.74,
+      168.65
+     ],
+     "turn": 239.7,
+     "size": [
+      3.08,
+      0.99
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.matwork3",
+     "set": "matwork",
+     "at": [
+      208205.21,
+      160904.85,
+      173.58
+     ],
+     "turn": 339.5,
+     "size": [
+      3.06,
+      0.97
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.matwork4",
+     "set": "matwork",
+     "at": [
+      207916.93,
+      160696.25,
+      175.34
+     ],
+     "turn": 191.3,
+     "size": [
+      3.1,
+      1.06
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.rugs5",
+     "set": "rugs",
+     "at": [
+      207953.75,
+      160864.57,
+      173.53
+     ],
+     "turn": 11.3,
+     "size": [
+      2.11,
+      1.05
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.rugs6",
+     "set": "rugs",
+     "at": [
+      208485.92,
+      160952.68,
+      172.93
+     ],
+     "turn": 345.8,
+     "size": [
+      2.09,
+      1.02
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.jars7",
+     "set": "jars",
+     "at": [
+      206568.84,
+      161689.07,
+      168.82
+     ],
+     "turn": 239.7,
+     "size": [
+      2.06,
+      1.44
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.jars8",
+     "set": "jars",
+     "at": [
+      208209.45,
+      160734.61,
+      175.44
+     ],
+     "turn": 159.9,
+     "size": [
+      1.96,
+      1.04
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.jars9",
+     "set": "jars",
+     "at": [
+      206847.65,
+      161327.67,
+      169.2
+     ],
+     "turn": 227.7,
+     "size": [
+      1.31,
+      0.86
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.produce10",
+     "set": "produce",
+     "at": [
+      206868.75,
+      161584.49,
+      169.02
+     ],
+     "turn": 47.7,
+     "size": [
+      2.1,
+      0.67
+     ],
+     "holder": "the mat weavers"
+    },
+    {
+     "id": "RushWalk.deep basket11",
+     "set": "deep basket",
+     "at": [
+      207316.69,
+      161092.09,
+      170.38
+     ],
+     "turn": 47.7,
+     "size": [
+      0.51,
+      0.67
+     ],
+     "holder": "the mat weavers"
+    }
+   ]
+  },
+  {
+   "space": "MillAlley",
+   "palette": "thorn street",
+   "holder": "the millers",
+   "why": "the broken stone still leans where it was dropped",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "millalley.barrow",
+     "holder": "the millers"
+    }
+   ],
+   "counters": [
+    {
+     "id": "MillAlley.stall1",
+     "at": [
+      207614.57,
+      160935.84,
+      228.25
+     ],
+     "turn": 312.2,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "goblets, a lute, soul gems, books, small urns",
+      "on": "counter",
+      "owner": "the millers"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "MillAlley.stall1",
+     "set": "stall:general",
+     "at": [
+      207614.57,
+      160935.84,
+      171.41
+     ],
+     "turn": 312.2,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "MillAlley.store barrel1",
+     "set": "store barrel",
+     "at": [
+      207876.85,
+      161455.56,
+      169.79
+     ],
+     "turn": 103.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "MillAlley.mill2",
+     "set": "mill",
+     "at": [
+      207701.31,
+      161416.19,
+      169.86
+     ],
+     "turn": 283.2,
+     "size": [
+      1.55,
+      0.97
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "MillAlley.sacks3",
+     "set": "sacks",
+     "at": [
+      207667.36,
+      161200.26,
+      170.66
+     ],
+     "turn": 283.2,
+     "size": [
+      1.84,
+      1.0
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "MillAlley.sacks4",
+     "set": "sacks",
+     "at": [
+      207795.77,
+      161050.67,
+      171.66
+     ],
+     "turn": 103.0,
+     "size": [
+      1.26,
+      0.58
+     ],
+     "holder": "the millers"
+    }
+   ]
+  },
+  {
+   "space": "DockLane",
+   "palette": "thorn street",
+   "holder": "the fishers",
+   "why": "stilt houses with the nets at their feet",
+   "things": [
+    {
+     "set": "nets on a rack",
+     "id": "docklane.nets-on-a-rack",
+     "holder": "the fishers"
+    },
+    {
+     "set": "eel tubs",
+     "id": "docklane.eel-tubs",
+     "holder": "the fishers"
+    },
+    {
+     "set": "net mending",
+     "id": "docklane.net-mending",
+     "holder": "the fishers"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "DockLane.nets3",
+     "set": "nets",
+     "at": [
+      211393.38,
+      162891.24,
+      168.01
+     ],
+     "turn": 135.0,
+     "size": [
+      1.87,
+      0.7
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.nets4",
+     "set": "nets",
+     "at": [
+      210489.96,
+      162198.46,
+      168.06
+     ],
+     "turn": 151.9,
+     "size": [
+      1.84,
+      0.61
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.nets5",
+     "set": "nets",
+     "at": [
+      211649.38,
+      163446.54,
+      168.0
+     ],
+     "turn": 106.9,
+     "size": [
+      1.86,
+      0.69
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.coil6",
+     "set": "coil",
+     "at": [
+      211186.26,
+      162687.63,
+      168.01
+     ],
+     "turn": 135.0,
+     "size": [
+      0.69,
+      0.77
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.coil7",
+     "set": "coil",
+     "at": [
+      211544.77,
+      163110.82,
+      168.01
+     ],
+     "turn": 106.9,
+     "size": [
+      0.66,
+      0.75
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.casks8",
+     "set": "casks",
+     "at": [
+      210199.82,
+      162086.74,
+      168.11
+     ],
+     "turn": 177.4,
+     "size": [
+      1.76,
+      1.0
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.casks9",
+     "set": "casks",
+     "at": [
+      210678.34,
+      162306.47,
+      168.04
+     ],
+     "turn": 206.9,
+     "size": [
+      1.75,
+      0.61
+     ],
+     "holder": "the fishers"
+    },
+    {
+     "id": "DockLane.jars10",
+     "set": "jars",
+     "at": [
+      210350.83,
+      162116.62,
+      168.08
+     ],
+     "turn": 151.9,
+     "size": [
+      1.23,
+      0.87
+     ],
+     "holder": "the fishers"
+    }
+   ]
+  },
+  {
+   "space": "DryingLane",
+   "palette": "thorn street",
+   "holder": "the resin people",
+   "why": "trays and racks take all the sun the lane gets",
+   "things": [
+    {
+     "set": "herb racks",
+     "id": "dryinglane.herb-racks",
+     "holder": "the resin people"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "DryingLane.deep basket1",
+     "set": "deep basket",
+     "at": [
+      210444.78,
+      162833.05,
+      168.01
+     ],
+     "turn": 246.1,
+     "size": [
+      0.51,
+      0.67
+     ],
+     "holder": "the resin people"
+    },
+    {
+     "id": "DryingLane.deep basket2",
+     "set": "deep basket",
+     "at": [
+      210747.34,
+      162775.57,
+      168.01
+     ],
+     "turn": 66.2,
+     "size": [
+      0.51,
+      0.67
+     ],
+     "holder": "the resin people"
+    },
+    {
+     "id": "DryingLane.deep basket3",
+     "set": "deep basket",
+     "at": [
+      210672.79,
+      162944.4,
+      168.01
+     ],
+     "turn": 66.2,
+     "size": [
+      0.51,
+      0.67
+     ],
+     "holder": "the resin people"
+    }
+   ]
+  },
+  {
+   "space": "Arrival",
+   "palette": "thorn street",
+   "holder": "the boatman",
+   "why": "what came off the last boat",
+   "left_free": "round the ferry bench: most visitors first set foot here",
+   "things": [
+    {
+     "set": "cart stood by",
+     "id": "arrival.cart-stood-by",
+     "holder": "the boatman"
+    },
+    {
+     "set": "cargo",
+     "id": "arrival.cargo",
+     "holder": "the boatman"
+    },
+    {
+     "set": "waiting bench",
+     "id": "arrival.waiting-bench",
+     "holder": "the boatman"
+    }
+   ],
+   "counters": [
+    {
+     "id": "Arrival.stall1",
+     "at": [
+      216466.3,
+      164182.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "kitchen",
+      "amount": "full",
+      "of": "stew bowls, roast fish, cups, bread, a ladle",
+      "on": "counter",
+      "owner": "the boatman"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "Arrival.stall1",
+     "set": "stall:cook",
+     "at": [
+      216466.3,
+      164182.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.handcart1",
+     "set": "handcart",
+     "at": [
+      216709.57,
+      163961.8,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.25,
+      1.36
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.back bench2",
+     "set": "back bench",
+     "at": [
+      217137.84,
+      163941.4,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.55,
+      0.78
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.store barrel3",
+     "set": "store barrel",
+     "at": [
+      215993.51,
+      164419.43,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.cargo4",
+     "set": "cargo",
+     "at": [
+      216007.72,
+      163953.51,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.29,
+      1.13
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.cargo5",
+     "set": "cargo",
+     "at": [
+      216372.92,
+      163954.43,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.3,
+      1.15
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.cargo6",
+     "set": "cargo",
+     "at": [
+      217297.83,
+      163965.26,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.3,
+      1.12
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.coil7",
+     "set": "coil",
+     "at": [
+      216514.45,
+      164423.85,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.16,
+      0.76
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.coil8",
+     "set": "coil",
+     "at": [
+      215828.53,
+      163982.72,
+      168.0
+     ],
+     "turn": 207.1,
+     "size": [
+      1.16,
+      0.77
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "Arrival.nets9",
+     "set": "nets",
+     "at": [
+      215834.78,
+      164426.29,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.87,
+      0.69
+     ],
+     "holder": "the boatman"
+    }
+   ]
+  },
+  {
+   "space": "ShipQuay",
+   "palette": "thorn street",
+   "holder": "the ship masters",
+   "why": "saltrice goes out, everything else comes in",
+   "left_free": "the Queen's gangplank",
+   "things": [
+    {
+     "set": "cargo",
+     "id": "shipquay.cargo",
+     "holder": "the ship masters"
+    },
+    {
+     "set": "casks",
+     "id": "shipquay.casks",
+     "holder": "the ship masters"
+    },
+    {
+     "set": "empty crates",
+     "id": "shipquay.empty-crates",
+     "holder": "the ship masters"
+    },
+    {
+     "set": "traps and rope",
+     "id": "shipquay.traps-and-rope",
+     "holder": "the ship masters"
+    },
+    {
+     "set": "nets on a rack",
+     "id": "shipquay.nets-on-a-rack",
+     "holder": "the ship masters"
+    }
+   ],
+   "counters": [
+    {
+     "id": "ShipQuay.stall1",
+     "at": [
+      217208.3,
+      165232.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "river and sea fish, mudcrab legs, clam meat, kwama eggs",
+      "on": "counter",
+      "owner": "the ship masters"
+     }
+    },
+    {
+     "id": "ShipQuay.stall2",
+     "at": [
+      217222.3,
+      166982.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "tools",
+      "amount": "some",
+      "of": "hooks, knives, leather strips, lanterns",
+      "on": "counter",
+      "owner": "the ship masters"
+     }
+    },
+    {
+     "id": "ShipQuay.stall3",
+     "at": [
+      217208.3,
+      165687.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "salt piles, fire salts, dried herbs, mortar and pestle",
+      "on": "counter",
+      "owner": "the ship masters"
+     }
+    },
+    {
+     "id": "ShipQuay.stall4",
+     "at": [
+      217194.3,
+      167472.2,
+      224.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "kitchen",
+      "amount": "full",
+      "of": "stew bowls, roast fish, cups, bread, a ladle",
+      "on": "counter",
+      "owner": "the ship masters"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "ShipQuay.stall1",
+     "set": "stall:fish",
+     "at": [
+      217208.3,
+      165232.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.stall2",
+     "set": "stall:rope",
+     "at": [
+      217222.3,
+      166982.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.stall3",
+     "set": "stall:spice",
+     "at": [
+      217208.3,
+      165687.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.stall4",
+     "set": "stall:cook",
+     "at": [
+      217194.3,
+      167472.2,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.handcart1",
+     "set": "handcart",
+     "at": [
+      216960.7,
+      165198.81,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      2.26,
+      1.39
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.handcart2",
+     "set": "handcart",
+     "at": [
+      216958.3,
+      167275.61,
+      176.4
+     ],
+     "turn": 270.0,
+     "size": [
+      2.22,
+      1.32
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.quaytimber3",
+     "set": "quaytimber",
+     "at": [
+      216947.53,
+      164971.82,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      2.95,
+      1.01
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.quaytimber4",
+     "set": "quaytimber",
+     "at": [
+      216883.55,
+      168009.99,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.93,
+      1.03
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.fish frame5",
+     "set": "fish frame",
+     "at": [
+      216879.93,
+      168249.0,
+      168.0
+     ],
+     "turn": 51.3,
+     "size": [
+      2.53,
+      2.86
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.store barrel6",
+     "set": "store barrel",
+     "at": [
+      216943.07,
+      165541.99,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo7",
+     "set": "cargo",
+     "at": [
+      216423.91,
+      168382.46,
+      168.0
+     ],
+     "turn": 1.3,
+     "size": [
+      2.31,
+      1.15
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo8",
+     "set": "cargo",
+     "at": [
+      216951.56,
+      167792.05,
+      176.4
+     ],
+     "turn": 270.0,
+     "size": [
+      2.29,
+      1.12
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo9",
+     "set": "cargo",
+     "at": [
+      217294.8,
+      166555.23,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.31,
+      1.13
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo10",
+     "set": "cargo",
+     "at": [
+      216952.49,
+      165377.16,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      2.29,
+      1.15
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo11",
+     "set": "cargo",
+     "at": [
+      217308.34,
+      164750.35,
+      168.0
+     ],
+     "turn": 252.8,
+     "size": [
+      2.31,
+      1.12
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo12",
+     "set": "cargo",
+     "at": [
+      217295.0,
+      165925.23,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.3,
+      1.12
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo13",
+     "set": "cargo",
+     "at": [
+      216637.64,
+      168128.36,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.31,
+      1.15
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.cargo14",
+     "set": "cargo",
+     "at": [
+      217294.58,
+      164980.23,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.32,
+      1.13
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.casks15",
+     "set": "casks",
+     "at": [
+      216947.71,
+      164594.13,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.15,
+      1.01
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.casks16",
+     "set": "casks",
+     "at": [
+      217157.26,
+      167664.78,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.16,
+      0.99
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.casks17",
+     "set": "casks",
+     "at": [
+      217364.36,
+      167263.17,
+      170.8
+     ],
+     "turn": 92.2,
+     "size": [
+      1.75,
+      0.58
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.casks18",
+     "set": "casks",
+     "at": [
+      216934.07,
+      164773.31,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.8,
+      0.62
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.sackpile19",
+     "set": "sackpile",
+     "at": [
+      217301.14,
+      166096.55,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.86,
+      0.81
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.sackpile20",
+     "set": "sackpile",
+     "at": [
+      216392.64,
+      168116.3,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.88,
+      0.8
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.sackpile21",
+     "set": "sackpile",
+     "at": [
+      217264.1,
+      167852.95,
+      168.0
+     ],
+     "turn": 70.0,
+     "size": [
+      1.88,
+      0.83
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.coil22",
+     "set": "coil",
+     "at": [
+      216674.15,
+      168388.39,
+      168.0
+     ],
+     "turn": 1.3,
+     "size": [
+      1.23,
+      0.82
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.coil23",
+     "set": "coil",
+     "at": [
+      216968.46,
+      167126.41,
+      168.0
+     ],
+     "turn": 317.7,
+     "size": [
+      1.25,
+      0.79
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.coil24",
+     "set": "coil",
+     "at": [
+      217267.53,
+      166233.99,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.21,
+      0.78
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.coil25",
+     "set": "coil",
+     "at": [
+      216938.98,
+      166271.47,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      0.68,
+      0.77
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.nets26",
+     "set": "nets",
+     "at": [
+      217312.97,
+      166380.23,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      1.84,
+      0.61
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.bales28",
+     "set": "bales",
+     "at": [
+      217179.35,
+      167276.07,
+      168.0
+     ],
+     "turn": 9.5,
+     "size": [
+      1.67,
+      0.68
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.bales29",
+     "set": "bales",
+     "at": [
+      217052.08,
+      168138.16,
+      168.0
+     ],
+     "turn": 359.7,
+     "size": [
+      1.65,
+      0.69
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.bales30",
+     "set": "bales",
+     "at": [
+      216496.09,
+      168269.98,
+      168.0
+     ],
+     "turn": 341.7,
+     "size": [
+      1.66,
+      0.64
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.bales31",
+     "set": "bales",
+     "at": [
+      217296.32,
+      167698.13,
+      168.0
+     ],
+     "turn": 11.8,
+     "size": [
+      1.67,
+      0.66
+     ],
+     "holder": "the ship masters"
+    },
+    {
+     "id": "ShipQuay.crates32",
+     "set": "crates",
+     "at": [
+      217173.7,
+      166559.6,
+      168.0
+     ],
+     "turn": 91.9,
+     "size": [
+      1.64,
+      0.68
+     ],
+     "holder": "the ship masters"
+    }
+   ]
+  },
+  {
+   "space": "HideYard",
+   "palette": "thorn street",
+   "holder": "the tanners",
+   "why": "tubs, salt and hanging hides",
+   "left_free": "before the working rack",
+   "things": [
+    {
+     "set": "hide frame",
+     "id": "hideyard.hide-frame",
+     "holder": "the tanners"
+    },
+    {
+     "set": "barrow",
+     "id": "hideyard.barrow",
+     "holder": "the tanners"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "HideYard.hide frame1",
+     "set": "hide frame",
+     "at": [
+      216103.73,
+      165627.26,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.52,
+      1.7
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.hide frame2",
+     "set": "hide frame",
+     "at": [
+      216103.73,
+      165246.99,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.52,
+      1.7
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.dye3",
+     "set": "dye",
+     "at": [
+      216070.59,
+      165008.25,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      2.79,
+      0.75
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.dye4",
+     "set": "dye",
+     "at": [
+      216301.12,
+      164655.28,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.78,
+      0.78
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.dye5",
+     "set": "dye",
+     "at": [
+      216741.51,
+      165838.38,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      2.76,
+      0.74
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.casks6",
+     "set": "casks",
+     "at": [
+      216293.04,
+      164870.64,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      1.75,
+      1.01
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.casks7",
+     "set": "casks",
+     "at": [
+      216418.01,
+      165600.46,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.15,
+      0.58
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.casks8",
+     "set": "casks",
+     "at": [
+      216079.82,
+      164517.17,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.73,
+      1.02
+     ],
+     "holder": "the tanners"
+    },
+    {
+     "id": "HideYard.tall jar11",
+     "set": "tall jar",
+     "at": [
+      216069.19,
+      164633.36,
+      168.0
+     ],
+     "turn": 270.0,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the tanners"
+    }
+   ]
+  },
+  {
+   "space": "WestPost",
+   "palette": "thorn street",
+   "holder": "the watch",
+   "why": "the sentry's water and line",
+   "things": [
+    {
+     "set": "wall bench",
+     "id": "westpost.wall-bench",
+     "holder": "the watch"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "WestPost.casks2",
+     "set": "casks",
+     "at": [
+      203964.48,
+      167310.43,
+      377.27
+     ],
+     "turn": 347.0,
+     "size": [
+      1.22,
+      1.02
+     ],
+     "holder": "the watch"
+    },
+    {
+     "id": "WestPost.coil3",
+     "set": "coil",
+     "at": [
+      204073.25,
+      167160.07,
+      389.4
+     ],
+     "turn": 90.0,
+     "size": [
+      1.27,
+      0.8
+     ],
+     "holder": "the watch"
+    }
+   ]
+  },
+  {
+   "space": "UpperPass",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "jars at the turn",
+   "left_free": "a stair",
+   "things": [],
+   "counters": [],
+   "built": []
+  },
+  {
+   "space": "PalaceReturn",
+   "palette": "thorn street",
+   "holder": "the palace steward",
+   "why": "the steward keeps it plain",
+   "left_free": "a stair",
+   "things": [],
+   "counters": [],
+   "built": [
+    {
+     "id": "PalaceReturn.jars1",
+     "set": "jars",
+     "at": [
+      207796.25,
+      167577.24,
+      1343.99
+     ],
+     "turn": 90.0,
+     "size": [
+      1.7,
+      1.44
+     ],
+     "holder": "the palace steward"
+    },
+    {
+     "id": "PalaceReturn.jars2",
+     "set": "jars",
+     "at": [
+      207718.26,
+      167879.47,
+      1343.98
+     ],
+     "turn": 339.7,
+     "size": [
+      1.96,
+      1.1
+     ],
+     "holder": "the palace steward"
+    }
+   ]
+  },
+  {
+   "space": "CrownLane",
+   "palette": "thorn street",
+   "holder": "the Conclave",
+   "why": "glass come in for the Conclave",
+   "things": [
+    {
+     "set": "unpacked crates",
+     "id": "crownlane.unpacked-crates",
+     "holder": "the Conclave"
+    }
+   ],
+   "counters": [],
+   "built": []
+  },
+  {
+   "space": "EastWalk",
+   "palette": "thorn street",
+   "holder": "the shrines",
+   "why": "a place to look down from",
+   "things": [
+    {
+     "set": "wall bench",
+     "id": "eastwalk.wall-bench",
+     "holder": "the shrines"
+    }
+   ],
+   "counters": [],
+   "built": []
+  },
+  {
+   "space": "LowerRim",
+   "palette": "thorn street",
+   "holder": "the dock hands",
+   "why": "gear for looking over hulls",
+   "things": [
+    {
+     "set": "rain cask",
+     "id": "lowerrim.rain-cask",
+     "holder": "the dock hands"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "LowerRim.store barrel1",
+     "set": "store barrel",
+     "at": [
+      212082.85,
+      164816.15,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the dock hands"
+    },
+    {
+     "id": "LowerRim.coil2",
+     "set": "coil",
+     "at": [
+      211926.82,
+      164672.21,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.11,
+      0.75
+     ],
+     "holder": "the dock hands"
+    },
+    {
+     "id": "LowerRim.coil3",
+     "set": "coil",
+     "at": [
+      212072.16,
+      164923.19,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.7,
+      0.77
+     ],
+     "holder": "the dock hands"
+    },
+    {
+     "id": "LowerRim.casks4",
+     "set": "casks",
+     "at": [
+      212043.65,
+      164718.02,
+      168.0
+     ],
+     "turn": 148.5,
+     "size": [
+      1.17,
+      0.61
+     ],
+     "holder": "the dock hands"
+    }
+   ]
+  },
+  {
+   "space": "PuntLane",
+   "palette": "thorn street",
+   "holder": "the boatmen",
+   "why": "punts are lifted here at night",
+   "left_free": "the dark corner where the fence stands",
+   "things": [
+    {
+     "set": "traps and rope",
+     "id": "puntlane.traps-and-rope",
+     "holder": "the boatmen"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "PuntLane.store barrel1",
+     "set": "store barrel",
+     "at": [
+      216010.43,
+      167079.43,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.cargo2",
+     "set": "cargo",
+     "at": [
+      216440.2,
+      167070.44,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      2.32,
+      1.14
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.coil3",
+     "set": "coil",
+     "at": [
+      216806.7,
+      167084.39,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.13,
+      0.74
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.coil4",
+     "set": "coil",
+     "at": [
+      216130.66,
+      166881.28,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.28,
+      0.78
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.nets5",
+     "set": "nets",
+     "at": [
+      216465.26,
+      166877.83,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.86,
+      0.68
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.casks6",
+     "set": "casks",
+     "at": [
+      215869.38,
+      166889.37,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      1.01
+     ],
+     "holder": "the boatmen"
+    },
+    {
+     "id": "PuntLane.casks7",
+     "set": "casks",
+     "at": [
+      216225.56,
+      167087.88,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.84,
+      0.64
+     ],
+     "holder": "the boatmen"
+    }
+   ]
+  },
+  {
+   "space": "YardCut",
+   "palette": "thorn street",
+   "holder": "the washers",
+   "why": "wash stones and lines",
+   "things": [
+    {
+     "set": "household wash",
+     "id": "yardcut.household-wash",
+     "holder": "the washers"
+    },
+    {
+     "set": "water cask",
+     "id": "yardcut.water-cask",
+     "holder": "the washers"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "YardCut.wash1",
+     "set": "wash",
+     "at": [
+      216526.71,
+      165943.44,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.05,
+      0.94
+     ],
+     "holder": "the washers"
+    },
+    {
+     "id": "YardCut.store barrel3",
+     "set": "store barrel",
+     "at": [
+      216179.53,
+      165945.43,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the washers"
+    },
+    {
+     "id": "YardCut.jars4",
+     "set": "jars",
+     "at": [
+      215909.11,
+      165778.2,
+      168.0
+     ],
+     "turn": 183.0,
+     "size": [
+      1.43,
+      1.07
+     ],
+     "holder": "the washers"
+    }
+   ]
+  },
+  {
+   "space": "SaltSteps",
+   "palette": "thorn street",
+   "holder": "the salt traders",
+   "why": "salt set down half way up",
+   "left_free": "a stair",
+   "things": [],
+   "counters": [],
+   "built": [
+    {
+     "id": "SaltSteps.salt1",
+     "set": "salt",
+     "at": [
+      202218.56,
+      165080.76,
+      239.27
+     ],
+     "turn": 169.7,
+     "size": [
+      1.97,
+      0.62
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.salt2",
+     "set": "salt",
+     "at": [
+      201704.93,
+      165042.72,
+      243.02
+     ],
+     "turn": 254.5,
+     "size": [
+      1.99,
+      0.63
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.jars3",
+     "set": "jars",
+     "at": [
+      201885.33,
+      165025.34,
+      240.21
+     ],
+     "turn": 169.7,
+     "size": [
+      3.06,
+      1.13
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.casks4",
+     "set": "casks",
+     "at": [
+      202213.6,
+      165256.2,
+      249.44
+     ],
+     "turn": 349.7,
+     "size": [
+      1.16,
+      0.58
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.casks5",
+     "set": "casks",
+     "at": [
+      201751.56,
+      165161.49,
+      248.39
+     ],
+     "turn": 349.7,
+     "size": [
+      1.17,
+      0.6
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar6",
+     "set": "onejar",
+     "at": [
+      202396.58,
+      165276.68,
+      248.19
+     ],
+     "turn": 349.7,
+     "size": [
+      0.56,
+      0.57
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar7",
+     "set": "onejar",
+     "at": [
+      201898.93,
+      165166.7,
+      247.71
+     ],
+     "turn": 40.5,
+     "size": [
+      0.92,
+      0.39
+     ],
+     "holder": "the salt traders"
+    },
+    {
+     "id": "SaltSteps.onejar8",
+     "set": "onejar",
+     "at": [
+      202096.17,
+      165238.11,
+      249.68
+     ],
+     "turn": 349.7,
+     "size": [
+      0.54,
+      0.49
+     ],
+     "holder": "the salt traders"
+    }
+   ]
+  },
+  {
+   "space": "WagonRest",
+   "palette": "thorn street",
+   "holder": "the carters",
+   "why": "beasts are watered here",
+   "things": [
+    {
+     "set": "feed",
+     "id": "wagonrest.feed",
+     "holder": "the carters"
+    },
+    {
+     "set": "carter's things",
+     "id": "wagonrest.carters-things",
+     "holder": "the carters"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "WagonRest.handcart1",
+     "set": "handcart",
+     "at": [
+      203166.22,
+      163155.44,
+      199.15
+     ],
+     "turn": 205.3,
+     "size": [
+      2.26,
+      1.38
+     ],
+     "holder": "the carters"
+    },
+    {
+     "id": "WagonRest.sacks3",
+     "set": "sacks",
+     "at": [
+      203112.08,
+      163306.74,
+      197.89
+     ],
+     "turn": 291.8,
+     "size": [
+      1.26,
+      0.54
+     ],
+     "holder": "the carters"
+    }
+   ]
+  },
+  {
+   "space": "OldMill",
+   "palette": "thorn street",
+   "holder": "the millers",
+   "why": "the old wheel's yard, now for storing sacks",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "oldmill.barrow",
+     "holder": "the millers"
+    },
+    {
+     "set": "grain sacks",
+     "id": "oldmill.grain-sacks",
+     "holder": "the millers"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "OldMill.handcart1",
+     "set": "handcart",
+     "at": [
+      204839.77,
+      162016.4,
+      181.48
+     ],
+     "turn": 90.0,
+     "size": [
+      2.24,
+      1.35
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "OldMill.mill3",
+     "set": "mill",
+     "at": [
+      204698.14,
+      162566.21,
+      189.62
+     ],
+     "turn": 270.0,
+     "size": [
+      1.53,
+      0.93
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "OldMill.sacks4",
+     "set": "sacks",
+     "at": [
+      204868.61,
+      162533.92,
+      183.58
+     ],
+     "turn": 90.0,
+     "size": [
+      1.21,
+      0.52
+     ],
+     "holder": "the millers"
+    },
+    {
+     "id": "OldMill.sacks5",
+     "set": "sacks",
+     "at": [
+      204867.44,
+      162163.85,
+      181.54
+     ],
+     "turn": 90.0,
+     "size": [
+      1.21,
+      0.56
+     ],
+     "holder": "the millers"
+    }
+   ]
+  },
+  {
+   "space": "LowerPass",
+   "palette": "thorn street",
+   "holder": "the gate watch",
+   "why": "water for the gate",
+   "left_free": "a stair",
+   "things": [],
+   "counters": [],
+   "built": [
+    {
+     "id": "LowerPass.casks1",
+     "set": "casks",
+     "at": [
+      206657.84,
+      161308.86,
+      169.05
+     ],
+     "turn": 112.9,
+     "size": [
+      1.8,
+      0.59
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.casks2",
+     "set": "casks",
+     "at": [
+      206387.06,
+      161129.48,
+      169.03
+     ],
+     "turn": 292.9,
+     "size": [
+      1.2,
+      0.98
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.jars3",
+     "set": "jars",
+     "at": [
+      206396.3,
+      160923.71,
+      169.24
+     ],
+     "turn": 221.7,
+     "size": [
+      1.0,
+      1.38
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.crates5",
+     "set": "crates",
+     "at": [
+      206462.36,
+      161335.71,
+      168.91
+     ],
+     "turn": 292.9,
+     "size": [
+      1.61,
+      0.67
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.sacks7",
+     "set": "sacks",
+     "at": [
+      206592.4,
+      161171.14,
+      169.11
+     ],
+     "turn": 112.9,
+     "size": [
+      1.16,
+      0.55
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.sacks8",
+     "set": "sacks",
+     "at": [
+      206416.22,
+      160712.31,
+      169.51
+     ],
+     "turn": 112.9,
+     "size": [
+      1.23,
+      0.53
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.onejar9",
+     "set": "onejar",
+     "at": [
+      206550.16,
+      161522.61,
+      168.86
+     ],
+     "turn": 17.7,
+     "size": [
+      0.69,
+      0.47
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.onejar10",
+     "set": "onejar",
+     "at": [
+      206491.6,
+      160999.0,
+      169.2
+     ],
+     "turn": 120.4,
+     "size": [
+      0.93,
+      0.45
+     ],
+     "holder": "the gate watch"
+    },
+    {
+     "id": "LowerPass.onejar11",
+     "set": "onejar",
+     "at": [
+      206380.61,
+      160812.45,
+      169.37
+     ],
+     "turn": 41.7,
+     "size": [
+      1.06,
+      0.62
+     ],
+     "holder": "the gate watch"
+    }
+   ]
+  },
+  {
+   "space": "ReedEnd",
+   "palette": "thorn street",
+   "holder": "the field people",
+   "why": "cut reed and field baskets by the arch",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "reedend.barrow",
+     "holder": "the field people"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "ReedEnd.matwork1",
+     "set": "matwork",
+     "at": [
+      207526.01,
+      160536.14,
+      175.03
+     ],
+     "turn": 100.3,
+     "size": [
+      1.78,
+      1.09
+     ],
+     "holder": "the field people"
+    },
+    {
+     "id": "ReedEnd.produce2",
+     "set": "produce",
+     "at": [
+      207373.23,
+      160700.37,
+      172.59
+     ],
+     "turn": 280.3,
+     "size": [
+      2.08,
+      0.7
+     ],
+     "holder": "the field people"
+    },
+    {
+     "id": "ReedEnd.sacks3",
+     "set": "sacks",
+     "at": [
+      207449.45,
+      160256.5,
+      177.68
+     ],
+     "turn": 55.9,
+     "size": [
+      1.81,
+      0.58
+     ],
+     "holder": "the field people"
+    },
+    {
+     "id": "ReedEnd.tall jar4",
+     "set": "tall jar",
+     "at": [
+      207344.26,
+      160538.27,
+      173.51
+     ],
+     "turn": 280.3,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the field people"
+    }
+   ]
+  },
+  {
+   "space": "DockSteps",
+   "palette": "thorn street",
+   "holder": "the net menders",
+   "why": "nets are mended on the steps",
+   "things": [
+    {
+     "set": "net mending",
+     "id": "docksteps.net-mending",
+     "holder": "the net menders"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "DockSteps.nets1",
+     "set": "nets",
+     "at": [
+      210788.9,
+      162177.83,
+      168.05
+     ],
+     "turn": 243.4,
+     "size": [
+      1.88,
+      0.71
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.nets2",
+     "set": "nets",
+     "at": [
+      211004.85,
+      161739.09,
+      168.08
+     ],
+     "turn": 243.4,
+     "size": [
+      1.22,
+      0.63
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.nets3",
+     "set": "nets",
+     "at": [
+      210921.51,
+      162318.74,
+      168.03
+     ],
+     "turn": 63.7,
+     "size": [
+      1.86,
+      0.69
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil4",
+     "set": "coil",
+     "at": [
+      211123.08,
+      161906.25,
+      168.06
+     ],
+     "turn": 63.7,
+     "size": [
+      0.67,
+      0.75
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil5",
+     "set": "coil",
+     "at": [
+      211105.57,
+      161735.63,
+      168.07
+     ],
+     "turn": 140.9,
+     "size": [
+      1.17,
+      0.75
+     ],
+     "holder": "the net menders"
+    },
+    {
+     "id": "DockSteps.coil6",
+     "set": "coil",
+     "at": [
+      210971.16,
+      161852.37,
+      168.07
+     ],
+     "turn": 243.4,
+     "size": [
+      1.18,
+      0.76
+     ],
+     "holder": "the net menders"
+    }
+   ]
+  },
+  {
+   "space": "Bridge",
+   "palette": "thorn street",
+   "holder": "the ward",
+   "why": "people fish from the refuges",
+   "left_free": "the crossing is never shut",
+   "things": [
+    {
+     "set": "traps and rope",
+     "id": "bridge.traps-and-rope",
+     "holder": "the ward"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "Bridge.nets1",
+     "set": "nets",
+     "at": [
+      212471.55,
+      164007.55,
+      185.66
+     ],
+     "turn": 180.0,
+     "size": [
+      1.87,
+      0.71
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets2",
+     "set": "nets",
+     "at": [
+      212447.4,
+      164346.52,
+      183.74
+     ],
+     "turn": 0.0,
+     "size": [
+      1.87,
+      0.72
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets3",
+     "set": "nets",
+     "at": [
+      215607.36,
+      164006.86,
+      181.89
+     ],
+     "turn": 180.0,
+     "size": [
+      1.88,
+      0.69
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.nets4",
+     "set": "nets",
+     "at": [
+      215617.0,
+      164358.99,
+      181.05
+     ],
+     "turn": 0.0,
+     "size": [
+      1.87,
+      0.65
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil5",
+     "set": "coil",
+     "at": [
+      215275.64,
+      164355.79,
+      206.69
+     ],
+     "turn": 0.0,
+     "size": [
+      1.1,
+      0.74
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil6",
+     "set": "coil",
+     "at": [
+      212743.55,
+      164011.72,
+      205.76
+     ],
+     "turn": 180.0,
+     "size": [
+      0.78,
+      0.83
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil7",
+     "set": "coil",
+     "at": [
+      215138.35,
+      164009.81,
+      215.21
+     ],
+     "turn": 180.0,
+     "size": [
+      1.21,
+      0.77
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.coil8",
+     "set": "coil",
+     "at": [
+      212751.26,
+      164357.43,
+      206.29
+     ],
+     "turn": 0.0,
+     "size": [
+      0.55,
+      0.69
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks9",
+     "set": "casks",
+     "at": [
+      215294.42,
+      164017.41,
+      205.39
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      0.99
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks10",
+     "set": "casks",
+     "at": [
+      212301.38,
+      164051.07,
+      171.07
+     ],
+     "turn": 180.0,
+     "size": [
+      1.17,
+      0.59
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.casks11",
+     "set": "casks",
+     "at": [
+      212321.42,
+      164312.64,
+      172.82
+     ],
+     "turn": 0.0,
+     "size": [
+      1.12,
+      0.59
+     ],
+     "holder": "the ward"
+    },
+    {
+     "id": "Bridge.sacks14",
+     "set": "sacks",
+     "at": [
+      212846.91,
+      164002.41,
+      212.38
+     ],
+     "turn": 180.0,
+     "size": [
+      1.25,
+      0.56
+     ],
+     "holder": "the ward"
+    }
+   ]
+  },
+  {
+   "space": "GrainYard",
+   "palette": "thorn street",
+   "holder": "the grain porters",
+   "why": "in and out of the granary",
+   "things": [
+    {
+     "set": "grain sacks",
+     "id": "grainyard.grain-sacks",
+     "holder": "the grain porters"
+    },
+    {
+     "set": "clerk's table",
+     "id": "grainyard.clerks-table",
+     "holder": "the grain porters"
+    },
+    {
+     "set": "cart stood by",
+     "id": "grainyard.cart-stood-by",
+     "holder": "the grain porters"
+    }
+   ],
+   "counters": [
+    {
+     "id": "GrainYard.stall1",
+     "at": [
+      211988.65,
+      165098.48,
+      224.84
+     ],
+     "turn": 90.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the grain porters"
+     }
+    },
+    {
+     "id": "GrainYard.stall2",
+     "at": [
+      211974.86,
+      165831.44,
+      224.84
+     ],
+     "turn": 90.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the grain porters"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "GrainYard.stall1",
+     "set": "stall:grain",
+     "at": [
+      211988.65,
+      165098.48,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.stall2",
+     "set": "stall:grain",
+     "at": [
+      211974.86,
+      165831.44,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.handcart1",
+     "set": "handcart",
+     "at": [
+      212050.21,
+      166319.36,
+      168.01
+     ],
+     "turn": 90.0,
+     "size": [
+      2.25,
+      1.37
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.handcart2",
+     "set": "handcart",
+     "at": [
+      212071.52,
+      165479.32,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      2.23,
+      1.33
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.handcart3",
+     "set": "handcart",
+     "at": [
+      211261.3,
+      165517.33,
+      168.37
+     ],
+     "turn": 263.9,
+     "size": [
+      2.25,
+      1.37
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.small table4",
+     "set": "small table",
+     "at": [
+      212042.26,
+      165289.03,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.97,
+      1.62
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.store barrel5",
+     "set": "store barrel",
+     "at": [
+      212086.72,
+      166176.44,
+      168.0
+     ],
+     "turn": 90.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile6",
+     "set": "sackpile",
+     "at": [
+      211839.87,
+      165618.16,
+      168.0
+     ],
+     "turn": 312.5,
+     "size": [
+      1.86,
+      0.79
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile7",
+     "set": "sackpile",
+     "at": [
+      211253.46,
+      165012.66,
+      171.5
+     ],
+     "turn": 263.3,
+     "size": [
+      1.86,
+      0.81
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile8",
+     "set": "sackpile",
+     "at": [
+      211815.64,
+      166292.53,
+      168.49
+     ],
+     "turn": 286.2,
+     "size": [
+      1.88,
+      0.8
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile9",
+     "set": "sackpile",
+     "at": [
+      211579.49,
+      164726.42,
+      168.0
+     ],
+     "turn": 143.1,
+     "size": [
+      1.86,
+      0.81
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sackpile10",
+     "set": "sackpile",
+     "at": [
+      211442.75,
+      165553.63,
+      168.01
+     ],
+     "turn": 287.4,
+     "size": [
+      1.88,
+      0.82
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sacks11",
+     "set": "sacks",
+     "at": [
+      211264.31,
+      165800.86,
+      171.5
+     ],
+     "turn": 319.4,
+     "size": [
+      1.83,
+      0.97
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sacks12",
+     "set": "sacks",
+     "at": [
+      211276.54,
+      164825.78,
+      182.73
+     ],
+     "turn": 263.3,
+     "size": [
+      1.86,
+      1.0
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.sacks13",
+     "set": "sacks",
+     "at": [
+      211396.47,
+      165920.82,
+      171.5
+     ],
+     "turn": 319.4,
+     "size": [
+      1.76,
+      0.99
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.bales14",
+     "set": "bales",
+     "at": [
+      211284.07,
+      164610.04,
+      168.26
+     ],
+     "turn": 263.3,
+     "size": [
+      1.65,
+      0.65
+     ],
+     "holder": "the grain porters"
+    },
+    {
+     "id": "GrainYard.bales15",
+     "set": "bales",
+     "at": [
+      211836.14,
+      165407.75,
+      168.0
+     ],
+     "turn": 113.9,
+     "size": [
+      1.67,
+      0.64
+     ],
+     "holder": "the grain porters"
+    }
+   ]
+  },
+  {
+   "space": "StoneQuay",
+   "palette": "thorn street",
+   "holder": "the stone market",
+   "why": "stone, timber, pots and clay from the country round",
+   "things": [
+    {
+     "set": "cargo",
+     "id": "stonequay.cargo",
+     "holder": "the stone market"
+    },
+    {
+     "set": "sawing",
+     "id": "stonequay.sawing",
+     "holder": "the stone market"
+    },
+    {
+     "set": "cart stood by",
+     "id": "stonequay.cart-stood-by",
+     "holder": "the stone market"
+    },
+    {
+     "set": "wood store",
+     "id": "stonequay.wood-store",
+     "holder": "the stone market"
+    }
+   ],
+   "counters": [
+    {
+     "id": "StoneQuay.stall1",
+     "at": [
+      213596.3,
+      163272.2,
+      168.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "tools",
+      "amount": "few",
+      "of": "chisels, hammers, clay lumps, ingots",
+      "on": "counter",
+      "owner": "the stone market"
+     }
+    },
+    {
+     "id": "StoneQuay.stall2",
+     "at": [
+      213596.3,
+      162677.2,
+      168.84
+     ],
+     "turn": 270.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "full",
+      "of": "bowls, jugs, cups, urns",
+      "on": "counter",
+      "owner": "the stone market"
+     }
+    },
+    {
+     "id": "StoneQuay.stall3",
+     "at": [
+      212728.3,
+      162376.2,
+      168.84
+     ],
+     "turn": 0.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "for sale",
+      "amount": "some",
+      "of": "saltrice, wickwheat, flour sacks, bread",
+      "on": "counter",
+      "owner": "the stone market"
+     }
+    },
+    {
+     "id": "StoneQuay.stall4",
+     "at": [
+      213190.3,
+      162348.2,
+      168.84
+     ],
+     "turn": 0.0,
+     "size": [
+      3.2,
+      0.75
+     ],
+     "bare": "the end third and the front edge",
+     "goods": {
+      "goods": "tools",
+      "amount": "some",
+      "of": "hooks, knives, leather strips, lanterns",
+      "on": "counter",
+      "owner": "the stone market"
+     }
+    }
+   ],
+   "built": [
+    {
+     "id": "StoneQuay.stall1",
+     "set": "stall:stone",
+     "at": [
+      213596.3,
+      163272.2,
+      112.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stall2",
+     "set": "stall:pots",
+     "at": [
+      213596.3,
+      162677.2,
+      112.0
+     ],
+     "turn": 270.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stall3",
+     "set": "stall:grain",
+     "at": [
+      212728.3,
+      162376.2,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stall4",
+     "set": "stall:rope",
+     "at": [
+      213190.3,
+      162348.2,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      3.6,
+      3.0
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.quaytimber1",
+     "set": "quaytimber",
+     "at": [
+      213153.14,
+      163713.77,
+      112.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.95,
+      0.95
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.quaytimber2",
+     "set": "quaytimber",
+     "at": [
+      213305.16,
+      162803.78,
+      112.0
+     ],
+     "turn": 264.7,
+     "size": [
+      3.0,
+      0.91
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.quaytimber3",
+     "set": "quaytimber",
+     "at": [
+      213571.13,
+      163647.67,
+      112.0
+     ],
+     "turn": 157.1,
+     "size": [
+      2.87,
+      0.98
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.quaytimber4",
+     "set": "quaytimber",
+     "at": [
+      212522.19,
+      163640.43,
+      112.0
+     ],
+     "turn": 290.9,
+     "size": [
+      2.89,
+      0.79
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stoneblocks5",
+     "set": "stoneblocks",
+     "at": [
+      213467.34,
+      162187.65,
+      112.0
+     ],
+     "turn": 132.0,
+     "size": [
+      1.66,
+      0.92
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stoneblocks6",
+     "set": "stoneblocks",
+     "at": [
+      213225.01,
+      163429.79,
+      112.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.68,
+      0.93
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stoneblocks7",
+     "set": "stoneblocks",
+     "at": [
+      212413.9,
+      163350.91,
+      112.0
+     ],
+     "turn": 290.9,
+     "size": [
+      1.65,
+      0.85
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.stoneblocks8",
+     "set": "stoneblocks",
+     "at": [
+      212930.97,
+      162511.37,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.64,
+      0.88
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.handcart9",
+     "set": "handcart",
+     "at": [
+      212727.29,
+      163321.89,
+      112.0
+     ],
+     "turn": 180.0,
+     "size": [
+      2.25,
+      1.37
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.handcart10",
+     "set": "handcart",
+     "at": [
+      213321.87,
+      163083.69,
+      112.0
+     ],
+     "turn": 270.0,
+     "size": [
+      2.22,
+      1.31
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.cargo11",
+     "set": "cargo",
+     "at": [
+      213614.74,
+      163833.82,
+      112.0
+     ],
+     "turn": 49.9,
+     "size": [
+      2.32,
+      1.14
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.cargo12",
+     "set": "cargo",
+     "at": [
+      213124.65,
+      163890.89,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      2.31,
+      1.12
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.cargo13",
+     "set": "cargo",
+     "at": [
+      212738.89,
+      163015.58,
+      87.5
+     ],
+     "turn": 274.7,
+     "size": [
+      2.29,
+      1.11
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.cargo14",
+     "set": "cargo",
+     "at": [
+      212783.62,
+      163741.59,
+      112.0
+     ],
+     "turn": 350.2,
+     "size": [
+      2.3,
+      1.11
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.casks15",
+     "set": "casks",
+     "at": [
+      213184.99,
+      162521.35,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.76,
+      0.6
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.casks16",
+     "set": "casks",
+     "at": [
+      213114.96,
+      162104.32,
+      114.8
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      0.57
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.casks17",
+     "set": "casks",
+     "at": [
+      211933.41,
+      162439.74,
+      112.0
+     ],
+     "turn": 206.6,
+     "size": [
+      1.21,
+      0.62
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.coil18",
+     "set": "coil",
+     "at": [
+      212321.2,
+      163671.93,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.24,
+      0.81
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.coil19",
+     "set": "coil",
+     "at": [
+      213520.27,
+      162387.13,
+      112.0
+     ],
+     "turn": 157.1,
+     "size": [
+      0.67,
+      0.75
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.coil20",
+     "set": "coil",
+     "at": [
+      213625.46,
+      163486.3,
+      112.0
+     ],
+     "turn": 337.1,
+     "size": [
+      1.26,
+      0.79
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.sackpile21",
+     "set": "sackpile",
+     "at": [
+      213763.13,
+      163061.33,
+      112.0
+     ],
+     "turn": 90.0,
+     "size": [
+      1.86,
+      0.83
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.sackpile22",
+     "set": "sackpile",
+     "at": [
+      213688.62,
+      162443.79,
+      112.0
+     ],
+     "turn": 132.0,
+     "size": [
+      1.85,
+      0.78
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.pots23",
+     "set": "pots",
+     "at": [
+      212970.48,
+      162160.94,
+      112.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.96,
+      1.05
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.pots24",
+     "set": "pots",
+     "at": [
+      212724.75,
+      162752.68,
+      87.5
+     ],
+     "turn": 216.8,
+     "size": [
+      1.96,
+      1.01
+     ],
+     "holder": "the stone market"
+    },
+    {
+     "id": "StoneQuay.tall jar25",
+     "set": "tall jar",
+     "at": [
+      213439.65,
+      163905.21,
+      112.0
+     ],
+     "turn": 0.0,
+     "size": [
+      0.56,
+      0.71
+     ],
+     "holder": "the stone market"
+    }
+   ]
+  },
+  {
+   "space": "QuestBerth",
+   "palette": "thorn street",
+   "holder": "the ship",
+   "why": "the Queen's last bales",
+   "left_free": "the gangplank and the crew's four places",
+   "things": [
+    {
+     "set": "cargo",
+     "id": "questberth.cargo",
+     "holder": "the ship"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "QuestBerth.coil1",
+     "set": "coil",
+     "at": [
+      217910.47,
+      167438.54,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.16,
+      0.73
+     ],
+     "holder": "the ship"
+    },
+    {
+     "id": "QuestBerth.bales2",
+     "set": "bales",
+     "at": [
+      217679.92,
+      167433.5,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.63,
+      0.59
+     ],
+     "holder": "the ship"
+    }
+   ]
+  },
+  {
+   "space": "SaltriceQueenDeck",
+   "palette": "thorn street",
+   "holder": "the Saltrice Queen",
+   "why": "deck cargo lashed amidships",
+   "left_free": "standing room for four and the cabin door",
+   "things": [
+    {
+     "set": "casks",
+     "id": "saltricequeendeck.casks",
+     "holder": "the Saltrice Queen"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "SaltriceQueenDeck.store barrel1",
+     "set": "store barrel",
+     "at": [
+      218749.39,
+      166994.73,
+      175.0
+     ],
+     "turn": 166.1,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the Saltrice Queen"
+    },
+    {
+     "id": "SaltriceQueenDeck.coil2",
+     "set": "coil",
+     "at": [
+      217916.41,
+      167227.16,
+      175.0
+     ],
+     "turn": 270.0,
+     "size": [
+      1.21,
+      0.77
+     ],
+     "holder": "the Saltrice Queen"
+    },
+    {
+     "id": "SaltriceQueenDeck.coil3",
+     "set": "coil",
+     "at": [
+      218262.52,
+      166940.72,
+      175.0
+     ],
+     "turn": 180.3,
+     "size": [
+      0.69,
+      0.78
+     ],
+     "holder": "the Saltrice Queen"
+    },
+    {
+     "id": "SaltriceQueenDeck.sackpile4",
+     "set": "sackpile",
+     "at": [
+      218701.47,
+      167269.28,
+      175.0
+     ],
+     "turn": 13.9,
+     "size": [
+      1.85,
+      0.81
+     ],
+     "holder": "the Saltrice Queen"
+    },
+    {
+     "id": "SaltriceQueenDeck.casks5",
+     "set": "casks",
+     "at": [
+      218410.13,
+      167311.45,
+      175.0
+     ],
+     "turn": 1.0,
+     "size": [
+      1.23,
+      0.64
+     ],
+     "holder": "the Saltrice Queen"
+    },
+    {
+     "id": "SaltriceQueenDeck.bales6",
+     "set": "bales",
+     "at": [
+      218949.38,
+      167086.21,
+      175.0
+     ],
+     "turn": 138.1,
+     "size": [
+      1.67,
+      0.63
+     ],
+     "holder": "the Saltrice Queen"
+    }
+   ]
+  },
+  {
+   "space": "PublicBerth",
+   "palette": "thorn street",
+   "holder": "the boatman",
+   "why": "oars and line for hire",
+   "things": [
+    {
+     "set": "traps and rope",
+     "id": "publicberth.traps-and-rope",
+     "holder": "the boatman"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "PublicBerth.store barrel1",
+     "set": "store barrel",
+     "at": [
+      217831.3,
+      164094.07,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "PublicBerth.coil2",
+     "set": "coil",
+     "at": [
+      217985.3,
+      164275.1,
+      168.0
+     ],
+     "turn": 0.0,
+     "size": [
+      1.2,
+      0.75
+     ],
+     "holder": "the boatman"
+    },
+    {
+     "id": "PublicBerth.nets3",
+     "set": "nets",
+     "at": [
+      217450.75,
+      164076.54,
+      168.0
+     ],
+     "turn": 180.0,
+     "size": [
+      1.87,
+      0.68
+     ],
+     "holder": "the boatman"
+    }
+   ]
+  },
+  {
+   "space": "field-hist",
+   "palette": "thorn street",
+   "holder": "the Argonians of Thorn",
+   "why": "small gifts at the roots' edge, on the city side",
+   "left_free": "standing room for ten",
+   "things": [
+    {
+     "set": "temple jars",
+     "id": "field-hist.temple-jars",
+     "holder": "the Argonians of Thorn"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "field-hist.petalstray1",
+     "set": "petalstray",
+     "at": [
+      201684.46,
+      164576.67,
+      206.04
+     ],
+     "turn": 254.5,
+     "size": [
+      1.1,
+      0.55
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.petalstray2",
+     "set": "petalstray",
+     "at": [
+      201610.4,
+      164847.11,
+      221.38
+     ],
+     "turn": 254.5,
+     "size": [
+      1.08,
+      0.54
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.petalstray3",
+     "set": "petalstray",
+     "at": [
+      201561.17,
+      164362.05,
+      182.25
+     ],
+     "turn": 151.9,
+     "size": [
+      1.07,
+      0.54
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.bowls4",
+     "set": "bowls",
+     "at": [
+      201744.41,
+      164349.86,
+      186.2
+     ],
+     "turn": 254.5,
+     "size": [
+      1.02,
+      0.51
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.bowls5",
+     "set": "bowls",
+     "at": [
+      201587.3,
+      164695.17,
+      210.84
+     ],
+     "turn": 74.5,
+     "size": [
+      1.02,
+      0.54
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.jars6",
+     "set": "jars",
+     "at": [
+      201578.93,
+      164464.3,
+      189.57
+     ],
+     "turn": 74.5,
+     "size": [
+      1.33,
+      1.05
+     ],
+     "holder": "the Argonians of Thorn"
+    },
+    {
+     "id": "field-hist.jars7",
+     "set": "jars",
+     "at": [
+      201596.73,
+      164590.39,
+      199.71
+     ],
+     "turn": 74.5,
+     "size": [
+      1.4,
+      1.03
+     ],
+     "holder": "the Argonians of Thorn"
+    }
+   ]
+  },
+  {
+   "space": "FieldShelter",
+   "palette": "thorn street",
+   "holder": "the Vicecanons",
+   "why": "what the gang carries",
+   "left_free": "the bedroll and the work spots",
+   "things": [
+    {
+     "set": "barrow",
+     "id": "fieldshelter.barrow",
+     "holder": "the Vicecanons"
+    }
+   ],
+   "counters": [],
+   "built": [
+    {
+     "id": "FieldShelter.store barrel1",
+     "set": "store barrel",
+     "at": [
+      206916.03,
+      159249.57,
+      280.0
+     ],
+     "turn": 258.7,
+     "size": [
+      0.73,
+      0.88
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "FieldShelter.sacks2",
+     "set": "sacks",
+     "at": [
+      207286.74,
+      159466.22,
+      249.49
+     ],
+     "turn": 232.9,
+     "size": [
+      1.82,
+      0.97
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "FieldShelter.produce3",
+     "set": "produce",
+     "at": [
+      207116.66,
+      159566.94,
+      273.98
+     ],
+     "turn": 225.0,
+     "size": [
+      2.09,
+      0.67
+     ],
+     "holder": "the Vicecanons"
+    },
+    {
+     "id": "FieldShelter.jars4",
+     "set": "jars",
+     "at": [
+      207124.46,
+      159083.17,
+      266.49
+     ],
+     "turn": 191.2,
+     "size": [
+      1.95,
+      1.1
+     ],
+     "holder": "the Vicecanons"
+    }
+   ]
+  }
+ ]
+}

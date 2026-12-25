@@ -1,0 +1,1258 @@
+{
+ "VelothiBlue": {
+  "0": {
+   "file": "ARGGidVelothiBlue.nif",
+   "bytes": 906254,
+   "sha256": "73d747de6725feb9ecd66a3164bf9ea35573daeaac2fbb66207ae8c188a5b194",
+   "renderTris": 20321,
+   "shapes": 10,
+   "verts": 26497,
+   "collisionTris": 3360,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.003921619116091346,
+   "uvRepeatError": 0.00024330615997314453,
+   "layers": [
+    1
+   ],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  },
+  "1": {
+   "file": "ARGGidVelothiBlue_lod_0.nif",
+   "bytes": 684535,
+   "sha256": "499b819b3e12c39473608e8452b3a49459a1c7c41c95644bdb5f029324045f5f",
+   "renderTris": 13421,
+   "shapes": 10,
+   "verts": 21433,
+   "collisionTris": 0,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.003921619116091346,
+   "uvRepeatError": 0.00024378299713134766,
+   "layers": [],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  }
+ },
+ "VelothiGold": {
+  "0": {
+   "file": "ARGGidVelothiGold.nif",
+   "bytes": 966792,
+   "sha256": "e7865a462138c8f993aaa1390aeabf7fe2084b4ea297fed7eada3b082e49fc8a",
+   "renderTris": 21982,
+   "shapes": 10,
+   "verts": 27968,
+   "collisionTris": 4188,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.0004031658172607422,
+   "layers": [
+    1
+   ],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  },
+  "1": {
+   "file": "ARGGidVelothiGold_lod_0.nif",
+   "bytes": 715867,
+   "sha256": "4271219aeb6451138bf531bb4e415ae18c59c1943abbdf9b83852181bb77f6b8",
+   "renderTris": 14373,
+   "shapes": 10,
+   "verts": 22348,
+   "collisionTris": 0,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.00045228004455566406,
+   "layers": [],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  }
+ },
+ "VelothiTall": {
+  "0": {
+   "file": "ARGGidVelothiTall.nif",
+   "bytes": 1108298,
+   "sha256": "d51717acec4a9de13084ef34daad6a8bb16ef38c4f4fd3723beb1993e5f876e1",
+   "renderTris": 25577,
+   "shapes": 10,
+   "verts": 31518,
+   "collisionTris": 6000,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.00043332576751708984,
+   "layers": [
+    1
+   ],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  },
+  "1": {
+   "file": "ARGGidVelothiTall_lod_0.nif",
+   "bytes": 783699,
+   "sha256": "8fff2d35e4227c004924330b74f0eb28c00b5feb003b33c7fb2e849a9ed03ead",
+   "renderTris": 15841,
+   "shapes": 10,
+   "verts": 24456,
+   "collisionTris": 0,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.0008682012557983398,
+   "layers": [],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  }
+ },
+ "VelothiGoldTall": {
+  "0": {
+   "file": "ARGGidVelothiGoldTall.nif",
+   "bytes": 1067318,
+   "sha256": "b44f9adc86bf53ec23420264851bb8d6e58952fe409695abbd8b0351ac30875d",
+   "renderTris": 24165,
+   "shapes": 10,
+   "verts": 30629,
+   "collisionTris": 5328,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215686274509665,
+   "uvRepeatError": 0.00026917457580566406,
+   "layers": [
+    1
+   ],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  },
+  "1": {
+   "file": "ARGGidVelothiGoldTall_lod_0.nif",
+   "bytes": 761243,
+   "sha256": "23a0c965967b2f4c3c45e69792d158cd1ed8a945760e945aefd1978b212e68bb",
+   "renderTris": 15085,
+   "shapes": 10,
+   "verts": 23816,
+   "collisionTris": 0,
+   "positionErrorGameUnits": 0.0,
+   "normalComponentError": 0.0039215932874118176,
+   "uvRepeatError": 0.0008682012557983398,
+   "layers": [],
+   "shaderReadback": [
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "flags",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574
+    },
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355
+    },
+    {
+     "material": "ashlar",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185
+    },
+    {
+     "material": "worn",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 18.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.48399999737739563
+    },
+    {
+     "material": "bronze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.7139999866485596,
+      0.39399999380111694
+     ],
+     "specularStrength": 0.8999999761581421
+    },
+    {
+     "material": "glaze",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 66.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.8100000023841858
+    },
+    {
+     "material": "gilt",
+     "flags": [
+      2147484417,
+      32769
+     ],
+     "gloss": 52.0,
+     "specularColor": [
+      1.0,
+      0.8199999928474426,
+      0.5199999809265137
+     ],
+     "specularStrength": 0.8999999761581421
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "count": 44,
+  "normalSHA256": {
+    "freestone": "a37f54b470e7f33b5fce1ed8642c30caea2ff1e2ed7ee6e9609e3179bb3015bb",
+    "ivory": "218caa1c9baf8a90ea7ea81cec331243ffc12315e4b952a5d1e6ddced09b3b79",
+    "basalt": "a3290d2a1c4b2eb0d9776c7e4fc90372f039782b2547532828171540218fa57a",
+    "ochre": "0f6a59da06548caf1740a0d100d11cacd10891cbdf8dcdc8cc7e11c6daacf8f9",
+    "plaster": "5ae57bf6be39f68f30329580ae9e5f6fab1ae312fe00f3e6f45b098ef1654171",
+    "moss": "fef86644662faa55cf6012eeb32a882b0babd636f06c91f20d08a22c6ba64459",
+    "earth": "a08232a99b0ae589438b799bc5fe960bc26d5b503e7d40dec7535ffc9adf5ffc",
+    "leaf": "00a41005ae2dd4385a9b8cef1d5febb571da3aa45f89027e94f0b66f5920c677",
+    "ashlar": "514d7626751e7d3ba00c9b298ecfbc12fa60ce293abb93c6ffdee6ac26ba3d22",
+    "brick": "9aa4365e45210cf521e032e2472bfcc9891618512fd0b62bd9ad26a28981ce96",
+    "flags": "6e2a47027d5a59b8b28954fbe1340cdd0e8037efcaf575fd45d129e90b43ebbc",
+    "madder": "4796d83280210a8618df0574b3eb25e28ccce0de3770693cae1e6705216b74bc",
+    "shadow": "0e534803c83587e652eb58e18556aa5e4428eea4884d5910c23ab3c2deb442d3",
+    "glaze": "9ce07150258eaec35a3e9653eab6c75c851842805913d04acd4ea82299cbe648",
+    "amber": "e0df582c4d2ae40fc7553d38610c37a42fe55785d8e4bb3e863cb37d7f317e5b",
+    "clay": "da39ba4289c1332eada3430e75bddf08c2b988ffb14c54bc64f6d8b2c4d759f7",
+    "oak": "29bfeee114882ddbbc59bf4462450d9459890bfbd4caccc53ce4df214fc3bbba",
+    "cedar": "d5fe08e39e7aa870ba9ea040d138ddfc02c2aacdfdac8988a09815cbd431b066",
+    "straw": "78ddfffedb31b9457f2f409252c7e8c865338bd1f3ad57a8e1647ba1527b9420",
+    "iron": "a544f5a6b4efd825b4bd544923bc6f833a9119ad415e16aeee0e49b019a0adc8",
+    "bronze": "d0311c575bd2f2d4ac3978ff30088c8e5cb34fb4e187b0c814f6910d3c7a182f",
+    "oldstone": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86",
+    "splash": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86",
+    "patina": "15bb8f77df6dcb679a5c72995dfad5aa293e0d9dcd5d8d8df3372aa413796be0",
+    "damp": "3c0ff2eb077f43bb8adedf071ddeca3711aebaebf03256a0b3477d4a2ea7a572",
+    "brocade": "5fb98c2979c11a57c0c2b2f1c1d56eb1282d081c1531568cbc054c72b5d3be8a",
+    "wicker": "bedd194d944a067680c9b53fce5bcf88e615e5c680727c8d050ee753665fbb5c",
+    "lozenge": "eaba76c57b13826e315710f44ef4ba49a6c9f227498ad99b016e91c91a5af2cf",
+    "drift": "0a90f8cf304dba6421b224dcd1526e262fa3a5c76bedaaaf15b7fd73af6a1dec",
+    "rush": "eed3d43baea39f0ee65df9202ab9bdd6a97316eb86068e9a6c72e09490860ba0",
+    "cord": "97fe0708713d7dfaae29e0e6fbcf24812d96a0e5676cf5cc66f190e816c12c1e",
+    "setts": "35ebdb7a4db26793372a2a861ae904084fcb1951030ed018c17ad54f595c5e00",
+    "wash": "167058b18025a88b6fdfe093a4d362d56b99c9cfa00130ff06055a3557341426",
+    "umber": "4733354cb683eb0c8ca070efdf5740aebf89b7aee16c7f64ffaab78bbe123acf",
+    "quarry": "0ba4fd0b2687455c2db2e0fb3cd774dbe64fce1a05bb5e7f42f17a3a9ad00a08",
+    "endgrain": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97",
+    "fired": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca",
+    "smoked": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca",
+    "worn": "20e4202e55b1a4ae710ee30c029ab171206a2c4ca3fe40885581aae7a76824d3",
+    "wet": "c97e4cab87145e69847f9339e8b42b0d50dbae5791ff814c4b87950c8a8f7043",
+    "signpaint": "6c991260cf4e82cabdb11bfb4422d6fe82c7ef28dd111e74443e51149eedef28",
+    "greyoak": "ce5666c77773ec245fdde12f041b7d9214b23fb7e1e11ecc4823d4421110823d",
+    "greycross": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97",
+    "gilt": "5b1a6d2a9109ddc091ae1832f9c69632971899b7ca7893de9928b30a7b6cfd27"
+  },
+  "allowedSharedNormalFields": [
+    {
+      "keys": [
+        "oldstone",
+        "splash"
+      ],
+      "reason": "Same bond and mortar through the tidal line.",
+      "sha256": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86"
+    },
+    {
+      "keys": [
+        "endgrain",
+        "greycross"
+      ],
+      "reason": "Exposure grade changes timber colour at the same cut.",
+      "sha256": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97"
+    },
+    {
+      "keys": [
+        "fired",
+        "smoked"
+      ],
+      "reason": "Surface darkens during firing on a common clay body.",
+      "sha256": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca"
+    }
+  ],
+  "giltUnique": true
+}
