@@ -1,17 +1,17 @@
 {
- "made_at": "d4cd4578367b644407e7ef571e58c16945b3ac03",
+ "made_at": "84009a6b268350f62d4f9ff00e052ac2e934d385",
  "files": {
   "LOD/meshes/Argonia/Coldbrine/ARGCbAdit_lod_0.nif": {
-   "bytes": 78186,
-   "sha256": "97ddf52279e4e093a413b7b0af78f0719695734deae55823539c8c8d2f2cf1c7"
+   "bytes": 78012,
+   "sha256": "3d0bb73084fe85f62daf9f8ec3a43ebbe5c09517b81c16dba5e6040447010c80"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbHeadframe_lod_0.nif": {
-   "bytes": 148589,
-   "sha256": "cefb7fad24f3ed53871e0b41ecbe2881cce5ecea2645cd28d0e51bb759762be4"
+   "bytes": 148909,
+   "sha256": "2eb4354573157d40965f38b3ce857ac39aacc85a716230884ce607f8d777c16d"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbHollow_lod_0.nif": {
-   "bytes": 226742,
-   "sha256": "24dfa02ef3dde3ba37649307836a6e26f0136c022bb5a219f961bcea78a59a2d"
+   "bytes": 226832,
+   "sha256": "164ead6667f913dece71b0f4cf84af636dc6b130a456f77fffabb7d33f01bbe8"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbHut_lod_0.nif": {
    "bytes": 75743,
@@ -46,12 +46,12 @@
    "sha256": "40b3e967b68e5ba28cccbdb4d49059b338ba7f50b9111ca0134bf3294e4328b6"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbPanHouse_lod_0.nif": {
-   "bytes": 211928,
-   "sha256": "d4a066e41e974e0565aef67c830809a3b543c880101f02b0bc60a00b8edaffc9"
+   "bytes": 212512,
+   "sha256": "f2e0133c78866a350f00fa9b5d89f316ec564f5be9b87c871913fa37bf1cc1fe"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbPanWall1_lod_0.nif": {
-   "bytes": 208055,
-   "sha256": "925e119888d4ecee38b44a88e3d6b6b388d6d8d77bc880f2e33f5ca34ab7639e"
+   "bytes": 208235,
+   "sha256": "33de97023a2bc85ab08cac37204ea26b0d6eaa8a4521771edf0a21dfb54cd2e1"
   },
   "LOD/meshes/Argonia/Coldbrine/ARGCbPanWall2_lod_0.nif": {
    "bytes": 162961,
@@ -82,12 +82,12 @@
    "sha256": "bd022be5fae678304ace8cad9c2eb00629af54ed3173e2f737147f9beba13463"
   },
   "meshes/Argonia/Coldbrine/ARGCbAdit.nif": {
-   "bytes": 527369,
-   "sha256": "136a758ce8340917c1c734e371c5c82ceaff01fba7bbc499e3f18a92fe0b0695"
+   "bytes": 527305,
+   "sha256": "1ddd262b881c9c8a69d0d5c80cca2477d69738332df5396d071ba4f3bb31dfb3"
   },
   "meshes/Argonia/Coldbrine/ARGCbCookFire.nif": {
-   "bytes": 103829,
-   "sha256": "26f9a6e9264178707f1f11e0e4362711661f44b4eaa53f3ecb38e3af7503b8af"
+   "bytes": 92485,
+   "sha256": "1c49293a12ef5eb33f68019d49f759f3e5bb2dafba0b04a43191e82601f5ae1e"
   },
   "meshes/Argonia/Coldbrine/ARGCbDark.nif": {
    "bytes": 1349,
@@ -98,16 +98,16 @@
    "sha256": "76365e1e1e7bf36b329ae7cccccdc246674371cb8a7fbb8568c7e60f70009762"
   },
   "meshes/Argonia/Coldbrine/ARGCbFuelCrib.nif": {
-   "bytes": 101381,
-   "sha256": "81f1a51935e75b8f89d76e0253cc195c2219b8ceacaef425f8f0e8ceb46960d2"
+   "bytes": 102197,
+   "sha256": "6776e0c744f20a4e97cdbf87ab837650427a344c3025ea1aff880f887588965c"
   },
   "meshes/Argonia/Coldbrine/ARGCbGalleryDoor.nif": {
-   "bytes": 34430,
-   "sha256": "ce3f5bd16f26b5fffb5030aef6dcdde3a085f8cacf13d8e297ba404b01b189e7"
+   "bytes": 34328,
+   "sha256": "0bfa8609b11755e74b2b3df52e3091064d7a7d85c05222a7186baac91b454312"
   },
   "meshes/Argonia/Coldbrine/ARGCbHeadframe.nif": {
-   "bytes": 626208,
-   "sha256": "e44d9f51111c72cd5ff5064a5d6b74da2900f987c00f90b5934d79caa2e8e735"
+   "bytes": 637350,
+   "sha256": "5bc3e88c991dea92af452b34bea36e8ac4cea690c6387c83fb664a6cb91e4ec1"
   },
   "meshes/Argonia/Coldbrine/ARGCbHeapA.nif": {
    "bytes": 40032,
@@ -118,24 +118,24 @@
    "sha256": "3521e142179b459552a469b1fd81de9dbedd4b936394c815cd2939c160419214"
   },
   "meshes/Argonia/Coldbrine/ARGCbHeapC.nif": {
-   "bytes": 37500,
-   "sha256": "17868a152ef737b748293770132778acc333ac1fed38d68f22e1300d5526ce6b"
+   "bytes": 37602,
+   "sha256": "9905d6cfa7f8736d64457805a9c17a8d0a82f6de7827ed0756599af5e85d595c"
   },
   "meshes/Argonia/Coldbrine/ARGCbHeapD.nif": {
-   "bytes": 38812,
-   "sha256": "14e915b7fbf0a0922757c093f1d86d5f66cdec07b2ea4c8edc56c96142022024"
+   "bytes": 38704,
+   "sha256": "3848f03cd1f43cfa1f5220c13730bbba36ce739ca86d50d692d6d684bb7e4873"
   },
   "meshes/Argonia/Coldbrine/ARGCbHollow.nif": {
-   "bytes": 1154333,
-   "sha256": "c508362c35b8c8c0556cc76e36b1d9f2e5661afbbf315589124fe209b8a21961"
+   "bytes": 1154639,
+   "sha256": "9a51a106de5f8c5ae9e32736d693891f8544c32c4807cb7a9a9af0d0f24e67c2"
   },
   "meshes/Argonia/Coldbrine/ARGCbHut.nif": {
-   "bytes": 748407,
-   "sha256": "16ec18d5facb5b49856aa3fbc45c1c0cdf4b684495c755f11a465059be80d32c"
+   "bytes": 748433,
+   "sha256": "b79cd482689ae8f8ecc2e1bc7d47168f734c4138be101a83582d7330b8b79b21"
   },
   "meshes/Argonia/Coldbrine/ARGCbHutDoor.nif": {
    "bytes": 33034,
-   "sha256": "37dce02d1cb6b1fcbbd33b8df743c3759870ec0eb94d9456e24181a33b188437"
+   "sha256": "d745a96420fa1ce6d35818cab32664cd7e6cbac6e050321d9dffbe508bdcdf94"
   },
   "meshes/Argonia/Coldbrine/ARGCbHutInside.nif": {
    "bytes": 282549,
@@ -166,28 +166,28 @@
    "sha256": "41aafa05a6ea67bd44c213d23b980cd420424cd19245b9de2106d1871f9c723a"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust1.nif": {
-   "bytes": 234478,
-   "sha256": "d81e04d764e1a88e9b8c1894531b8dbbaa45778b621d20a0c65a91ceb60843d9"
+   "bytes": 234440,
+   "sha256": "1cfca86e3ab321a09642058169c718e353b9d1998e96a00bd934244b0396806d"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust2.nif": {
-   "bytes": 240686,
-   "sha256": "e128a29b5a0328b18de600bc0aa960086f98f1e4fb5c2913298ccdb079886f1e"
+   "bytes": 240360,
+   "sha256": "b2492e697e9d7b332ca8ccb18e5f05a31ac11c013ca556308debadbbe8264cf9"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust3.nif": {
-   "bytes": 242094,
-   "sha256": "375829adf9eaa1985cbc523549b3e5ee24ff66a339bc481e67dd72d8ea063b69"
+   "bytes": 241710,
+   "sha256": "fdec49848a4690c8db3b4c14e89bc0bc627b9c3a6ac55e56e20c4a978c272cb3"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust4.nif": {
-   "bytes": 240046,
-   "sha256": "00ac368c935bd30d09ac55ab9323953cebbb0d802f93a1107fec98d3bd5cec6c"
+   "bytes": 240520,
+   "sha256": "b4adf4c03e73994488ac8a777a3441197c5173cf4936b13a18016171ab4bb937"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust5.nif": {
-   "bytes": 246446,
-   "sha256": "c4b12e01e2b09414790d085f38f40cbe43896465dec2ba48d1c959c3714bcb95"
+   "bytes": 245736,
+   "sha256": "eb30de79b93f5a3382b83cde9fd484ad05a98582fa73b4c3c1987dba45e5b6e8"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineCrust6.nif": {
-   "bytes": 251924,
-   "sha256": "1e6fdeb0041bf9211c1f861faf9439d3f1063c0ecf47c5f41e2fdd6eb2758876"
+   "bytes": 251598,
+   "sha256": "7b3862a9e3718bf2b21a1f6d6ce63cd4a7d7737a09a19d8621d486df7da9e8ef"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineFace.nif": {
    "bytes": 95883,
@@ -226,64 +226,64 @@
    "sha256": "fb74ceb7d106d1c802dd80fca671e46f50662d5baafd8d88e6d3ead01a5561bf"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool1.nif": {
-   "bytes": 422056,
-   "sha256": "97b792a91c8c3098d4731529eb7ff7015502b5d28a8ae951d9ea284dc637b23a"
+   "bytes": 421922,
+   "sha256": "5a7bc85bc7addfee4e3f9a46459f3e1ccc46e233cfe286f5a0f9b6e5c84b3d38"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool2.nif": {
-   "bytes": 406804,
-   "sha256": "c28c87a3e729dfd736a37aae10e710cd1f74f3b962b2ab05adce70e075dcb142"
+   "bytes": 406504,
+   "sha256": "abacdf4245a097d540fa406d2db634949d96be41d42410b498717635115d3bcc"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool3.nif": {
-   "bytes": 404004,
-   "sha256": "c3b5bd4a059f31542f576b4bc2a5398fd598faa6cbed3235147f0f27f6cf1559"
+   "bytes": 403966,
+   "sha256": "8f999af0f111c4d196031f2d34f2d31fbbe4a3a3df0b5229ed5a589a8cd79f0d"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool4.nif": {
-   "bytes": 396370,
-   "sha256": "cb6a3630b0545f748a6c68113773b0d8541e25ab1849ba2389b68422e00c8c71"
+   "bytes": 396172,
+   "sha256": "8400ba72b2567903f3427cdbdf4df5f6c4d5c97dbda64763750e29c29a1bd6b1"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool5.nif": {
-   "bytes": 453037,
-   "sha256": "7a0b357a594552084316eab5d719d0af10a1d60b7ca411f5903336269ec07834"
+   "bytes": 453063,
+   "sha256": "be0d9c35b108fe062d297373ee6c340cfc5d6b7a3f6d2c57bab03d89cd695f83"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool6.nif": {
-   "bytes": 419647,
-   "sha256": "45ad44b7ba0bae79dc07529319e9d114f824a2888dfcf40f7ff9021b6f854bfe"
+   "bytes": 419577,
+   "sha256": "4eabbca2827476f0396a0eae539ff212301363a85219a57f280883bf43d200fb"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool7.nif": {
-   "bytes": 422397,
-   "sha256": "09618721130a0e2fe3a19bac9435bf501f9d32860fb01da7e07c244b77e74439"
+   "bytes": 421937,
+   "sha256": "57edb72e689a6c1590e662cb08736f9920437e5ddcf5f56b2b3ab09263441ea6"
   },
   "meshes/Argonia/Coldbrine/ARGCbMinePool8.nif": {
-   "bytes": 445877,
-   "sha256": "c717a3ab2e10e3c240e46011f8f8dab1b0978eca8af625d611fd73b91330855b"
+   "bytes": 445743,
+   "sha256": "986e593b281fdfd60445543d85a3134a2958f9c2704150104c3380500be5daf0"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineShaft.nif": {
-   "bytes": 123350,
-   "sha256": "0e68165fc2e81839af3ad1b92c76903bead437b1710b097a967bae109798b1b7"
+   "bytes": 135224,
+   "sha256": "f6f68bb86aa818fdc0d82e6d93c395d6ecb6c083ab8837b0f294acab0f4986aa"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineStair.nif": {
-   "bytes": 168843,
-   "sha256": "8168ac3f9d70045ebba3b589bc97960a28d296789946d4c74bd6c3483b71690c"
+   "bytes": 168537,
+   "sha256": "6381416b57e3cbeccdbdc86de3e223a0bab3cbdde727af663da460adbd466c38"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineTimber1.nif": {
-   "bytes": 173520,
-   "sha256": "805da79b6b2b0b878b21013fb394870a8a5f9cfd5f76caca80f6fd2d60d28d35"
+   "bytes": 173450,
+   "sha256": "3f718b364df061c886b829604f16436774a5f31a296e553e1c8f00fa1a296ade"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineTimber2.nif": {
-   "bytes": 187960,
-   "sha256": "7264f317fc79363f84b12ff0022a5aaadf011dfbba540b80029d124d7b99d70f"
+   "bytes": 187858,
+   "sha256": "c0345f22db0300e0c9bf63d98cdeb1383f759849c2985413ebed719d11e0dbfd"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineTimber3.nif": {
-   "bytes": 176211,
-   "sha256": "b7e0c93d95d8557bf5aa84f02e837883cdabfd894daeadf7929fcf7ce905aa2a"
+   "bytes": 175981,
+   "sha256": "c0a6310d408275629b82427e8ef43048dcce23c438c367b9b5439135071c7d4b"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineTimber4.nif": {
-   "bytes": 173683,
-   "sha256": "58ed41946b354992d6e365a74717a1080bed24c20a6b54d7ed9649150505e743"
+   "bytes": 173747,
+   "sha256": "13e809b75faeadfc216c0506a9c6bbb7a1ec0bdf2f0a32273e12db2e06a12686"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineTimber5.nif": {
-   "bytes": 181136,
-   "sha256": "1b440f2cee5d9ec6f217fad1603e4f60269b668e84529b606871e5161adfcb28"
+   "bytes": 181104,
+   "sha256": "f9e7a4c70cfd43cda92ba6585a9337031d2454365d64b0dad8ae5641d439b514"
   },
   "meshes/Argonia/Coldbrine/ARGCbMineWall.nif": {
    "bytes": 6907,
@@ -322,12 +322,12 @@
    "sha256": "17f0b528954cbb53c5d1960ca7c69af46801777497e20bc4fbe733cdb6778a58"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanHouse.nif": {
-   "bytes": 1360934,
-   "sha256": "3915318ca53fd45c39d6f2f98d80bca2be2483f5dd31ec7ca2d3c87d841e9d20"
+   "bytes": 1361494,
+   "sha256": "93ac0f4b31809e5d007a6a4641cc8d64f0bf4c3e3154d2561b02a6407a73f3c9"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanHouseDoor.nif": {
-   "bytes": 36625,
-   "sha256": "dcdca70a2781ebdce50ab363b9b57de5119eeffe4d3ab7f337f2a04cedbc7761"
+   "bytes": 36421,
+   "sha256": "a8c6228442bd2ff6cced5054205422932cf61bb6f94c3f49cc07f4de52f92923"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanHouseInside1.nif": {
    "bytes": 328368,
@@ -362,36 +362,36 @@
    "sha256": "e59c3fdd0b0ea794777cb6c1286e20740a7cd40904f3a0ebe937e1174158de4c"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall1.nif": {
-   "bytes": 840038,
-   "sha256": "ed82eaeba1614df057c279a2170a8bde07104a1b3887717abd527ca6232bf868"
+   "bytes": 840146,
+   "sha256": "8211c4debbe6ca6998c47f7f8bb98d22be432f9d73972247e1ca5b384fc1f34c"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall2.nif": {
-   "bytes": 661920,
-   "sha256": "c10a2b7abc113f97f0c494e8d7e840eaeea4dd42fad9ff5a3b030745d6cc17ff"
+   "bytes": 661818,
+   "sha256": "486e708dc11db2df7cc72b2b785a82b3b503fc3faa0436c403afb3b53195153b"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall3.nif": {
-   "bytes": 564928,
-   "sha256": "54eb017b344c10bafdcb861fdbb5256eb94336701fd4c95a1a539eeae8aa7d9d"
+   "bytes": 565030,
+   "sha256": "7041abd8b837d01d5431993ff93df2317ded3b14db26d7caadde2099596e2dde"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall4.nif": {
-   "bytes": 658542,
-   "sha256": "61ae01ab67ca5a7199a32695d2efbe9d3a16f44afde79bbfb27940c00f5992d5"
+   "bytes": 658644,
+   "sha256": "f41fd68ff04932e223bd26814188e8a8a6083e69acfd5addc52a421ea8781fe0"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall5.nif": {
-   "bytes": 639301,
-   "sha256": "f05bad96cade4e32dd9ba7a9a99393c098d3c572a3648b45e04b4d668accabd6"
+   "bytes": 639823,
+   "sha256": "ce546892ceef0926486305e63d584d971ebf532f4bb032c7c7bf17957c5a5963"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall6.nif": {
-   "bytes": 579592,
-   "sha256": "70fefcf367fafb48e3e7094c695a5c2a50d28c2719fdeca0df005fbd3748ea52"
+   "bytes": 579286,
+   "sha256": "9698b4086353df269f1b66a36d6a473e04d39abfcae00dbfac512ff47ac6d281"
   },
   "meshes/Argonia/Coldbrine/ARGCbPanWall7.nif": {
    "bytes": 686898,
-   "sha256": "98fff928662bd2b70b926cf879434b0f39ba625f44fcc7891a126a98e4ee5f1c"
+   "sha256": "96636e3e98dc9772448f19b52f77e5d5c718e3b229f921fec88f7f97697fbaa3"
   },
   "meshes/Argonia/Coldbrine/ARGCbPropStack.nif": {
-   "bytes": 34918,
-   "sha256": "0cd3b44b5b82b9ee480ec2e04f2d6ab5647ffeb7300183a4b750e1005a16dcc9"
+   "bytes": 34816,
+   "sha256": "44aebf28d55650c0fd570276d18e9dd4adb098695cb3917841b02d2d90661286"
   },
   "meshes/Argonia/Coldbrine/ARGCbSaltBin.nif": {
    "bytes": 129092,
@@ -402,8 +402,8 @@
    "sha256": "c62036055526dfdc16826cf78f6cb43e50c42bf0cad2322c4fe8c7b647b7ea9e"
   },
   "meshes/Argonia/Coldbrine/ARGCbShed.nif": {
-   "bytes": 536335,
-   "sha256": "866493bec0cea852d74f30f6f40ec1beab05d5f491c048ed9c84fccccad50ea5"
+   "bytes": 536895,
+   "sha256": "547ee64f9214d68126512b1051e5767b457501a1001da8a6dcb1697870c54447"
   },
   "meshes/Argonia/Coldbrine/ARGCbShedBar.nif": {
    "bytes": 9332,
@@ -414,24 +414,28 @@
    "sha256": "c7c198ef0c7db1cdb73d4a668bf778b59cf0d6943d4b601edb2485a1e5dc339b"
   },
   "meshes/Argonia/Coldbrine/ARGCbShedInside1.nif": {
-   "bytes": 190746,
-   "sha256": "2c79ccaa1c909a2f0629bed040e1731265beb6d2b4e1f5755c0ebbfdb3689c4b"
+   "bytes": 152022,
+   "sha256": "746d786c9727ad9763bb87122eb20387bd077c1e4e6b72dbcb88967d3e219e66"
   },
   "meshes/Argonia/Coldbrine/ARGCbShedInside2.nif": {
-   "bytes": 204293,
-   "sha256": "adfa4504aed824093a390f0824907195c6a4440f41c354db18d223c94e5d602c"
+   "bytes": 152362,
+   "sha256": "d7ebe21c63f045777dc34027147e0128e022cb2bc00aa65d4d003aed03d5d8ed"
   },
   "meshes/Argonia/Coldbrine/ARGCbShedInside3.nif": {
-   "bytes": 193888,
-   "sha256": "284601d917770a3303077329855a150ba827b8087c295c3c04ec6cd71cfdf228"
+   "bytes": 150921,
+   "sha256": "29922625f2ab918b7e697bf05220a0a83afc53f721d0bf6f2671e8b39eae2d84"
+  },
+  "meshes/Argonia/Coldbrine/ARGCbShedInside4.nif": {
+   "bytes": 155057,
+   "sha256": "3735883a0c0d3014c8b914d2b82185213345625cf38bffae4ad36af2c0e7674c"
   },
   "meshes/Argonia/Coldbrine/ARGCbTubRow.nif": {
-   "bytes": 76031,
-   "sha256": "27ede28d2345160dbb0e2fa91515ecbc3537cf9c1843cd9ea7bfbd2c2b87d0a5"
+   "bytes": 76133,
+   "sha256": "b4324b305defb3e888cb91bcfdf34cc5a256209b8f9675458cadb94b720959d9"
   },
   "meshes/Argonia/Coldbrine/ARGCbWell.nif": {
    "bytes": 99576,
-   "sha256": "52117ec9578a7ae26d7ef26a617c2f91e982f01641ab6bc05f20a1a5d77d11bd"
+   "sha256": "f14636e9b83fcc287695dda79716077fae7f8fa87f0e0d89e51788c862fb76c9"
   },
   "textures/Argonia/Coldbrine/CbCrust.dds": {
    "bytes": 2796344,
@@ -458,12 +462,12 @@
    "sha256": "263588f9ef993ed7a70629640662788ff5a80a3be99ac9368021be61d037d538"
   },
   "textures/Argonia/Coldbrine/CbIron.dds": {
-   "bytes": 699192,
-   "sha256": "8e9d64a60aa01c91c9d6feaca1ffcba8e02fa052cfc915e5437b8df8a7a291b8"
+   "bytes": 2796344,
+   "sha256": "a1dfb8efd78aa233629202e7be98420179fa86e8e1c32e43e2208295c25da488"
   },
   "textures/Argonia/Coldbrine/CbIron_n.dds": {
-   "bytes": 1398256,
-   "sha256": "2613eafa41c85d295c96319318b4c7de27e8a16b69d653b91a12b77fb6b7c4e0"
+   "bytes": 5592560,
+   "sha256": "28d856a2616e98f4dc72bc25b23970684d4e6c1df79938e1298c5dab82c60663"
   },
   "textures/Argonia/Coldbrine/CbOld.dds": {
    "bytes": 2796344,
@@ -474,16 +478,16 @@
    "sha256": "cff409dbd8234855e9e96aa27e9136714e9957464f2acdd243bc4a037c31512a"
   },
   "textures/Argonia/Coldbrine/CbPane.dds": {
-   "bytes": 699192,
-   "sha256": "3aa07db1eeab2dc380a569ba51aff4f3a85aec323594c750d724ea875488c40a"
+   "bytes": 2796344,
+   "sha256": "04b6991acf112a49fe08f14059e39c01999e03e8d1928cb0f6f8a14f42d9b1a2"
   },
   "textures/Argonia/Coldbrine/CbPane_g.dds": {
-   "bytes": 699192,
-   "sha256": "81cd16f12dddec02a97ccca9ee3e72d49f95d48a76041dac7c1fde5fa844031a"
+   "bytes": 2796344,
+   "sha256": "2abdf9dfd56903ca9282e4f46d6f2c2859c4264e74f3423dc7f0bde0aee1e7e3"
   },
   "textures/Argonia/Coldbrine/CbPane_n.dds": {
-   "bytes": 1398256,
-   "sha256": "00c9dae4613479a3f328d44c359934c4a139643af222a8baedfcbb07fa26bdf6"
+   "bytes": 5592560,
+   "sha256": "638f9c5c4ecdfb3f951c41e3002563eae593315662d603e73c4d929526ff93e2"
   },
   "textures/Argonia/Coldbrine/CbPans.dds": {
    "bytes": 699192,
@@ -495,19 +499,19 @@
   },
   "textures/Argonia/Coldbrine/CbRock.dds": {
    "bytes": 2796344,
-   "sha256": "81c7ea9adb479aee379b8fd50da17c0c822558044c240650fa4c62ebe5ddfd0c"
+   "sha256": "c6622de38d1815de2441637c142316fecc5adfa2a8a72ffb430f5f1471ea5f21"
   },
   "textures/Argonia/Coldbrine/CbRock_n.dds": {
    "bytes": 5592560,
-   "sha256": "183a72542310934026d009e07af267c7b5bdac369564e63f570e5206b1398376"
+   "sha256": "a956dc1855d4d1a72cdfcc81aeb64afccc64ea67a4864789c61a1c617de7616a"
   },
   "textures/Argonia/Coldbrine/CbSalt.dds": {
    "bytes": 2796344,
-   "sha256": "6c970f4320b847986fafbf826fcc61cf98afaeabccce3abc33164315059af53c"
+   "sha256": "57aec498b64400da30794eae2828325c287aecdd206b03af85c0fd727de8d54f"
   },
   "textures/Argonia/Coldbrine/CbSalt_n.dds": {
    "bytes": 5592560,
-   "sha256": "be48d58d858b6d4705e90e11900be7394ca58a08bb065e9739e68f53f923041a"
+   "sha256": "684c90f35c092b44889c206421e2eefa14ec26777b398c5d57edcc67f41bb2d2"
   },
   "textures/Argonia/Coldbrine/CbTar.dds": {
    "bytes": 2796344,
