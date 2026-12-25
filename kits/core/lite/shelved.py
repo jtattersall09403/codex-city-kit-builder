@@ -155,7 +155,7 @@ def _shut(T, tops_, parts):
     u = [min(t[0] for t in tops_), max(t[1] for t in tops_), min(t[2] for t in tops_), max(t[3] for t in tops_)]; z0 = min(t[4] for t in tops_); z1 = max(t[4]+min(t[5], 1.) for t in tops_); out = []
     P = np.array([(u[0]+(u[1]-u[0])*a, u[2]+(u[3]-u[2])*b, t[4]+min(t[5], 1.)*c) for t in tops_ for a in (.25, .5, .75) for b in (.25, .5, .75) for c in (.35, .65)])
     for side in range(4):
-        a, b, sign = side//2, 1-side//2, 1 if side % 2 else -1; H = (_over(T[:, :, [b, 2, a]], P[:, [b, 2]])-P[:, a, None])*sign; met = np.where(H > .01, H, np.inf).min(1); near = (u[side]-P[:, a])*sign
+        a, b, sign = side//2, 1-side//2, 1 if side % 2 else -1; H = (_over(T[:, :, [b, 2, a]], P[:, [b, 2]])-P[:, a, None])*sign; met = np.where(H > .01, H, np.inf).min(1, initial=np.inf); near = (u[side]-P[:, a])*sign
         if (met < near+.12).mean() < .6: continue
         q = list(u); q[side], q[side-sign] = u[side]+sign*THIN, u[side]
         if any(min(p[1], q[1])-max(p[0], q[0]) > .5*(q[1]-q[0]) and min(p[3], q[3])-max(p[2], q[2]) > .5*(q[3]-q[2]) and p[5]-p[4] > .9*(z1-z0) for p in parts): continue
