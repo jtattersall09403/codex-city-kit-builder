@@ -206,6 +206,8 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             t = turns(a, b); q = a+(b-a)*t[:, None]; zt = up(q, np.maximum(ed(q), 0))
             for u in range(len(t)-1):
                 A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(verge[0] if verge else soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, [(w_/4, v) for w_, v in zip(np.linalg.norm(b-a)*np.array([t[u], t[u+1], t[u+1], t[u]]), (verge[1], verge[1], verge[2], verge[2]))] if verge else None, .9*col)
+            w_ = np.array([(b-a)[1], -(b-a)[0]])/np.hypot(*(b-a)); ins = q-w_*(over*.6+.03); zi = up(ins, np.maximum(ed(ins), 0))          # boards under the overhang, from the verge to the wall: the slope's own underside was there only where some eye had asked for it
+            for u in range(len(t)-1): m.quad(soffit, [*ins[u], zi[u]-.05], [*ins[u+1], zi[u+1]-.05], [*q[u+1], zt[u+1]-.05], [*q[u], zt[u]-.05], None, .5*col)
             if wall:
                 a0, b0 = p[i], p[j]; t0 = turns(a0, b0); q0 = a0+(b0-a0)*t0[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
                 P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]
@@ -217,13 +219,14 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             if mat == 'thatch':          # the straw hangs over its cut edge in uneven tufts: no roof of reed ends on a ruled line
                 g_ = np.random.default_rng(int(abs(a[0]*13+a[1]*7)*10) % 9973); x_ = np.r_[0, np.cumsum(g_.uniform(.10, .26, int(L/.18)))]; x_ = x_[x_ < L-.05]; x_ = np.r_[x_, L]; Q_ = a+v_*x_[:, None]; Z_ = up(Q_, np.zeros(len(Q_)))
                 for q0, q1, z0_, z1_, x0_, x1_ in zip(Q_, Q_[1:], Z_, Z_[1:], x_, x_[1:]):
-                    f_ = g_.uniform(.15, .85); e_ = q0+(q1-q0)*f_+w_*g_.uniform(.03, .10); h_ = g_.uniform(.10, .26); m.tris(mat, np.array([[[*(q0-w_*.03), z0_+.02], [*e_, (z0_+z1_)/2-h_], [*(q1-w_*.03), z1_+.02]]]), np.array([[[x0_/k, 0], [(x0_+(x1_-x0_)*f_)/k, -h_/k], [x1_/k, 0]]]), np.full((1, 3, 3), .92*g_.uniform(.8, 1.08))*np.array([1., .7, 1.])[None, :, None])
+                    f_ = g_.uniform(.15, .85)          # each tuft half as wide again as its place, or the shade behind shows between them as teeth
+                    e_ = q0+(q1-q0)*f_+w_*g_.uniform(.03, .10); h_ = g_.uniform(.10, .26); m.tris(mat, np.array([[[*(q0-(q1-q0)*.55-w_*.03), z0_+.02], [*e_, (z0_+z1_)/2-h_], [*(q1+(q1-q0)*.55-w_*.03), z1_+.02]]]), np.array([[[x0_/k, 0], [(x0_+(x1_-x0_)*f_)/k, -h_/k], [x1_/k, 0]]]), np.full((1, 3, 3), .92*g_.uniform(.8, 1.08))*np.array([1., .7, 1.])[None, :, None])
             ts = [0, 1]          # the slope's edge runs straight from corner to corner, so the boards under it do too
             for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
                 qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)
             for u, v in zip(ts, ts[1:]):
                 qa, qb = a+(b-a)*u, a+(b-a)*v; za, zb = up(np.array([qa, qb]), [0, 0])
-                m.quad(soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, .8*col)
+                m.quad(mat if mat == 'thatch' else soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, (.72 if mat == 'thatch' else .8)*col)          # straw behind the straw: a dark board showed between the tufts as black teeth
                 pa, pb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v
                 m.quad(soffit, [*pa, z+section(over)-thick], [*pb, z+section(over)-thick], [*qb, zb-thick], [*qa, za-thick], None, .5*col)
     return z+section(R), R

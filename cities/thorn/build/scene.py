@@ -145,9 +145,9 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
-    bloom(p, B); street_green(p, B); stalls(p, B); coarse or FAR or free(p); uses.place(p, height)
+    bloom(p, B); street_green(p, B); stalls(p, B); coarse or FAR or free(p); coarse or FAR or fixed(p); uses.place(p, height)
     for a, b in (((-24.6, -30., 32.), (-20.6, -42.4, 25.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
-        a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
+        a, b = [np.array([*landmarks.TURRETS.get(q[:2], q[:2]), q[2]]) for q in (a, b)]; L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.plants, p.wild, p.climbers = [], [], []
@@ -290,6 +290,18 @@ def stalls(p, B):
 
 
 POSTS = np.array([(x, y) for x in (-1.81, 1.81) for y in (-1.45, 1.45)])
+
+
+def fixed(p):
+    """A wall lamp or an awning is screwed to the wall that is there: many walls lean, and a plate set by the plan stood a hand's breadth off its wall."""
+    here = [r for r in p.refs if r[0] in p.pieces and r[0].startswith(('House', 'Mark'))]; S = backs._scene(backs.world(p.pieces, here, ('leaf', 'cloth'))[0]); n = 0
+    for i, r in enumerate(p.refs):
+        up = (-.12, 0., .12) if r[0].startswith('WallLamp') else (.15,) if r[0].startswith('Awning') else ()
+        if not up: continue
+        out = np.array([math.sin(r[2]), -math.cos(r[2]), 0.]); side = np.array([math.cos(r[2]), math.sin(r[2]), 0.]); w = (-.08, .08) if len(up) > 1 else (-1.2, 0., 1.2); O = np.array([np.array(r[1])+out*.6+side*s+[0, 0, z] for z in up for s in w])
+        d = S.run(O.astype('f4'), np.broadcast_to(-out, O.shape).astype('f4'), query='DISTANCE')-.6; d = d[np.abs(d) < .5]
+        if len(d) and abs(d.max()) > .015: n += 1; p.refs[i] = (r[0], tuple(map(float, np.array(r[1])-out*(d.max()+(.01 if len(up) > 1 else .0)))), *r[2:])
+    print('lamps and awnings set to their walls', n)
 
 
 def free(p):

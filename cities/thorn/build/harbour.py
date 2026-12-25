@@ -109,7 +109,7 @@ def lowquay():
     for x, y in ((5.6, -120.6), (6.6, -102.6)): m.box('glyph', (x, y, QUAY_Z), (1.5, 1.5, .9), .4, .95, .92, 'b'); m.solid((x, y, QUAY_Z+.4), (1.4, 1.4, 1.), .4); hang.append(dict(piece='BloomBush', at=np.array([x, y, QUAY_Z+.85]), yaw=1., owner='square|bed'))
     for x, y in ((3.2, -104.6), (3.2, -119.6), (8.6, -112.2)): hang.append(dict(piece='LampPost', at=np.array([x, y, QUAY_Z]), yaw=0.))
     hang.append(dict(piece='Stele', at=np.array([-1.6, -103., QUAY_Z]), yaw=0., scale=.74)); 
-    for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-8., -121.), (3., -122.)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))
+    for k, (x, y) in enumerate([(6., -107.), (6., -115.5), (-6.4, -119.8), (.2, -120.2)]): hang.append(dict(piece='Stall'+['Wine', 'Ochre', 'Rust', 'Indigo'][k], at=np.array([x, y, QUAY_Z]), yaw=[1.57, 1.57, 0, 0][k]))
     return m, hang
 
 
@@ -119,11 +119,18 @@ def stilts():
     for y in np.arange(y0, y1-.1, 5): m.quad('wood', (x0, y, z), (x1, y, z), (x1, min(y+5, y1), z), (x0, min(y+5, y1), z), [(y/2, x0/2), (y/2, x1/2), ((y+5)/2, x1/2), ((y+5)/2, x0/2)], .85); m.solid(((x0+x1)/2, y+2.5, z-.15), (x1-x0, 5, .3))
     m.quad('wood', (x1, y0, z-.35), (x1, y1, z-.35), (x1, y1, z), (x1, y0, z), None, .8); m.quad('wood', (x1, y1, z-.35), (x0, y1, z-.35), (x0, y1, z), (x1, y1, z), None, .8); m.quad('wood', (x1, y0, z-.3), (x0, y0, z-.3), (x0, y1, z-.3), (x1, y1, z-.3), None, .4)
     for y in np.linspace(y0+.6, y1-.4, 14):
-        for x in (x1-.15, -8.6): m.lathe('bark', (x, y, -2.8), [(.16, 0), (.13, 2.8+z-.05+(.95 if x > -6 else -.25))], 5, .8)
+        for x in (x1-.15, -8.6): m.lathe('bark', (x, y, -2.8), [(.16, 0), (.13, 2.8+z-.05+(.95 if x > -6 else -.25)), (.0, 2.8+z-.04+(.95 if x > -6 else -.25))], 6, .8)
         m.beam('wood', (x0+.5, y, z-.45), (x1, y, z-.45), .16, .2, .6)
     for h in (.45, .85): m.beam('wood', (x1-.15, y0+.6, z+h), (x1-.15, y1-.4, z+h), .09, .1, .9)
     m.solid((x1-.12, (y0+y1)/2, z+.5), (.15, y1-y0, 1.)); hang = []
     for y in (y0+7, y0+20): jetty(m, (x1, y), 0., 5.5, 1.7); hang.append(dict(piece='Skiff', at=np.array([x1+3.6, y+2.1, -.02]), yaw=.1))
+    import plan, wares as W          # what a fishing household keeps at its door, hard against the wall: 1 m of the walk stays clear
+    for i, l in enumerate(sorted((l for b in plan.buildings().values() if b['district'] == 'StiltRow' for l in b['lots']), key=lambda l: l['poly'][0][1])):
+        ys = [q[1] for q in l['poly']]; yc, x0 = (min(ys)+max(ys))/2, max(q[0] for q in l['poly']); put = lambda k, s, d_, z_=0., a_=0.: m.add(k, (x0+d_, yc+s, z+z_), math.pi/2+a_)
+        if i == 0: put(W.netting(1), -1.75, .24); put(W.coil(.24), 2.45, .34)
+        elif i == 1: put(W.barrel(.8, .27, 2, 'salt'), 2.45, .34); put(W.trays(3), 1.95, .02, .55); put(W.basket(None, .25, .34, True, 4), -1.2, .33)
+        elif i == 2: put(W.drying(5, 1.3), -2.2, .03, 1.35); put(W.nest(6), 2.5, .36); put(W.pail(7), 1.95, .28, 0., .4)
+        else: put(W.rolls(8), 2.4, .06); put(W.netting(9), -1.75, .24); put(W.coil(.2), -2.6, .30)
     return m, hang
 
 
@@ -132,8 +139,10 @@ def jetty(m, a, yaw, L, w, z=DECK, foot=-3.2):
     m.quad('wood', P(0, -w/2, z), P(L, -w/2, z), P(L, w/2, z), P(0, w/2, z), [(0, 0), (0, L/2), (w/2, L/2), (w/2, 0)], .85); m.quad('wood', P(0, w/2, z-.22), P(L, w/2, z-.22), P(L, -w/2, z-.22), P(0, -w/2, z-.22), None, .4)
     for g in (-1, 1): q = [P(0, g*w/2, z-.22), P(L, g*w/2, z-.22), P(L, g*w/2, z), P(0, g*w/2, z)]; m.quad('wood', *(q if g < 0 else q[::-1]), None, .8)
     m.quad('wood', P(L, -w/2, z-.22), P(L, w/2, z-.22), P(L, w/2, z), P(L, -w/2, z), None, .8)
+    for g in (-1, 1): m.beam('wood', P(-.02, g*(w/2-.06), z-.03), P(L+.05, g*(w/2-.06), z-.03), .15, .13, .72, ends=True)          # an edge beam over the planks' ends
+    m.beam('wood', P(L-.04, -w/2, z-.03), P(L-.04, w/2, z-.03), .15, .13, .72)
     for s in np.arange(1.6, L+.1, max(2.4, L/max(1, round(L/3)))):
-        for g in (-1, 1): m.lathe('bark', P(s-.2, g*w/2, foot), [(.17, 0), (.14, z-foot+.75)], 5, .8)
+        for g in (-1, 1): m.lathe('bark', P(s-.2, g*w/2, foot), [(.17, 0), (.14, z-foot+.72), (.11, z-foot+.77), (.0, z-foot+.78)], 6, .8)
         m.beam('wood', P(s-.2, -w/2, z-.35), P(s-.2, w/2, z-.35), .18, .22, .6)
     m.solid(P(L/2, 0, z-.15), (L, w, .3), yaw)
 

@@ -16,7 +16,12 @@ class Roof(unittest.TestCase):
         m = Mesh(); roof(m, BOX, 5., lambda d: .6*d, 'tile', .65, (1, 3), (0., 2., 9.), .35)
         tiles, boards = [np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in m.parts[k]]) for k in ('tile', 'wood')]
         self.assertAlmostEqual(tiles[np.abs(tiles[:, 1]+.65) < 1e-3][:, 2].min(), 5.35, 2)
-        edge = boards[(np.abs(boards[:, 1]+.65) < 1e-3)]; self.assertTrue(((edge[:, 0] < 0) | (edge[:, 0] > 12)).all(), 'a board that dips between the corners')
+        edge = boards[(np.abs(boards[:, 1]+.65) < 1e-3)]; self.assertTrue(((edge[:, 0] < .05) | (edge[:, 0] > 11.95)).all(), 'a board that dips between the corners')
+
+    def test_boards_close_the_overhang_of_a_gable(self):
+        """Thorn's dock tavern: from the lane a bright wedge showed through the roof, where one small face of its underside was missing."""
+        m = Mesh(); roof(m, BOX, 5., lambda d: .6*d, 'tile', .65, (1, 3), (0., 2., 9.)); Q = np.concatenate([np.asarray(q[0]) for q in m.parts['wood']]); n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])
+        under = (n[:, 2] < -1e-6) & (Q[..., 0].min(1) > 11.9); self.assertAlmostEqual(-n[under, 2].sum()/2, (7+1.3)*.42, delta=.15)
 
     def test_the_gable_wall_reaches_the_tiles_where_the_slope_bends(self):
         """Thorn's dyers' lane: a wedge of sky between gable wall and tiles, under each bend of a swept roof."""

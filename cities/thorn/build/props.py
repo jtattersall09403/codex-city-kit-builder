@@ -137,7 +137,7 @@ def boat(L, B, D, rig):
     if rig:
         m.poly('wood', [(L/2*.95, 0, D*.42)]+[(s*L/2*.93, w(s)*.9, D*.42) for s in S[1:-1]][::-1]+[(-L/2*.95, 0, D*.42)]+[(s*L/2*.93, -w(s)*.9, D*.42) for s in S[1:-1]], None, .8); m.solid((0, 0, D*.3), (L*.8, B*.8, D*.5)); m.lathe('bark', (.6, 0, D*.4), [(.17, 0), (.09, 10.5)], 6)
         a, b, c = np.array([3.9, 0, 3.6]), np.array([-2.9, 0, 10.6]), np.array([-4.7, 0, 3.]); m.beam('wood', a-(b-a)*.04, b+(b-a)*.04, .13, .13, .9, ends=True); rigging.lateen(m, a-[0, 0, .10], b-[0, 0, .10], c)
-        for x, y in ((5.6, 0), (-1.6, 1.7), (-1.6, -1.7), (-6.2, 0)): m.beam('bark', (.6, 0, 10.6), (x, y, D*.9), .035, .035, .8)
+        for x, y in ((-1.4, 1), (-1.4, -1), (-3.1, 1), (-3.1, -1)): e_ = g(x*2/L, y*.97); m.beam('bark', (.6, y*.05, 10.35), e_, .035, .035, .8); m.box('wood', (*e_[:2], e_[2]-.04), (.12, .10, .16), 0, .7)          # shrouds only, made fast to blocks on her rail: a stay to the stem went through the yard, and one aft ended in the air
         for z in (6.75, 6.95, 7.15): m.lathe('bark', (.6, 0, z), [(.155, 0), (.18, .05), (.155, .1)], 7, .75)
         rigging.rope(m, c, (-5.9, .9, D+.1), .022, .15); z = D*.42          # the sheet; then a reed tilt aft, a thwart, and what she carries
         rigging.tilt(m, -5.6, -3.4, 1.12, z, .55, 1.45, 2); m.box('wood', (-2.6, 0, z+.36), (.30, 3.3, .06), 0, .95); [m.box('wood', (-2.6, y, z), (.10, .10, .36), 0, .8, 1., 'tb') for y in (-1.3, 0, 1.3)]; m.solid((-2.6, 0, z+.2), (.3, 3.3, .42)); m.box('wood', (3.9, 0, z+.36), (.30, 2.0, .06), 0, .95); [m.box('wood', (3.9, y, z), (.10, .10, .36), 0, .8, 1., 'tb') for y in (-.8, .8)]

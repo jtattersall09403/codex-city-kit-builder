@@ -150,9 +150,9 @@ def pylon(w, d, H, taper=.68, foot=0., arch=None, through=False, wings=False, gl
                 if body*y > 2.5: o = outline('pointed', F.L/2, foot+body*y, .5, 1.3, 2); holes.append(o); opening(m, F, o, .3, 'plaster', rect=lambda uv: cell(OPEN['win_amber'], uv))
         walled(m, F, 'plaster', holes, tint=tint, foot=foot+.2)
         if H > 7:
-            low = foot+(1.25 if arch else 2.6); cut = [q for o in holes[:1] if arch for q in (float(o[:, 0].min())-.72, float(o[:, 0].max())+.72)]; e = [0., *cut, F.L]
+            low = foot+(1.25 if arch else 2.6); cut = [q for o in holes[:1] if arch and i in (0, 2) and (through or i == 0) for q in (float(o[:, 0].min())-.72, float(o[:, 0].max())+.72)]; e = [0., *cut, F.L]
             if sole: [skirt(m, F, a_, b_, low, ends=bool(cut)) for a_, b_ in zip(e[::2], e[1::2])]          # a dressed foot, but not where the tower stands on a terrace no wider than itself
-            fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), low+.12, 1.1*cap, .9, foot=not (arch and holes))
+            fallen(m, F, holes, tint, ('pylon', i, f'{w:.1f}', f'{H:.1f}'), low+.12, 1.1*cap, .9, foot=not cut)
         if glyph:
             y = foot+body*.86
             for dx in (-1, 0, 1):

@@ -74,10 +74,11 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
         band = polys(gen.filled(k*rise, (k+1.35)*rise)) & g
         for p in parts(band.simplify(.07), .004):
             p = sh.orient_polygons(p); r = [np.array(q.coords)[:-1, :2] for q in (p.exterior, *p.interiors)]; flat = np.concatenate(r); t = tri2(r); top = (k+1)*rise
+            crest = float(z(*sh.get_coordinates(sh.segmentize(p, .3)).T).max()); top = max(crest+.012, top-.8*rise) if crest < top-.05 and p.area < 3 else top          # the head of a flight ends level with the paving, not as a kerb across it
             P = np.column_stack((flat, np.full(len(flat), top))); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
             # A tread is one to three long stones: along the stair by its own axis, from worn front edge to back by the slope.
             d_ = flat-flat.mean(0); ax = np.linalg.eigh(d_.T @ d_)[1][:, 1]; run = d_ @ ax; w = p.area/max(np.ptp(run), .1); f_ = np.clip((z(*flat.T)-k*rise)/rise, 0, 1)
-            if w < 1.3:
+            if w < .74:          # a wider tread is paved like the lane; a metre of one smooth slab read as cloth
                 n_ = max(1, round(np.ptp(run)/2.1)); cut = np.linspace(run.min(), run.max(), n_+1); o = flat.mean(0); y = np.array([-ax[1], ax[0]]); far_ = np.abs(d_ @ y).max()+1          # each stone by its own axis, so the grain runs true round a bend
                 for u0, u1 in zip(cut, cut[1:]):
                     for s_ in parts(p & Polygon([o+ax*u+y*v for u, v in ((u0, -far_), (u1, -far_), (u1, far_), (u0, far_))]), .0005) if n_ > 1 else [p]:          # a thin stone left out is a hole in the step
@@ -118,13 +119,16 @@ def cliffs(u, over=1.5):
 
 def bank(m, g, cell=.5, stairs=None):
     """A battered retaining wall over a fall of the hill: coursed stone drawn level, with a coped parapet where people stand above it."""
-    k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds
+    k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds; slim = []
+    for p in parts(g.difference(g.buffer(-.8).buffer(1.)).buffer(.01)):          # a slip of fall against a house is cut off at a man's knee: the house's own wall stands behind it, and the slip leaned up it as a loose slab
+        r_ = np.array(p.minimum_rotated_rectangle.exterior.coords); s_ = min(np.hypot(*(r_[1]-r_[0])), np.hypot(*(r_[2]-r_[1]))); h_ = G(*np.array(p.exterior.coords)[:, :2].T)
+        if s_ < 1.7 and p.area < 8 and np.ptp(h_) > 2.5 and p.distance(_edge['solid']) < .3: slim.append((p.buffer(.01), float(h_.min())+.5)); print('slip cut down', np.round(p.centroid.coords[0], 1).tolist(), round(p.area, 1), round(float(np.ptp(h_)), 1))
     for x in np.arange(math.floor(a/cell)*cell, c, cell):
         for y in np.arange(math.floor(b/cell)*cell, d, cell):
             for p in parts(g & box(x, y, x+cell, y+cell), .004):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
-                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
+                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
                 m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], np.full((len(P), 3), .92)[t])
     for p in parts(g):
         q = np.array(sh.orient_polygons(p.simplify(.3)).exterior.coords)[:, :2]

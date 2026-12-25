@@ -91,7 +91,7 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 def plaster(o):
     """Limewash painted as a wall by the shared recipe: rain at its top, damp at its foot, old coats, cracks. lime.py lays it."""
     from sheets.plaster import Plaster, plaster as shared
-    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.045, fallen=.003, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
+    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.016, fallen=.0, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
     keep(o, 'plaster', c, h, s, m, (.60, .49, .345))
 
 

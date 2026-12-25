@@ -62,6 +62,7 @@ def palace(l):
     grand(m, ring(P[1]), 24.6, 29.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 29.4, 33.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
     south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2, sole=False); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2, sole=False)
     m.add(south, (-68.6, -47.4, 24.4)); m.add(up, (-61.0, -41.8, 32.8))
+    m.box('plaster', (-61.0, -41.8, 29.2), (10.8, 6.8, 3.62), 0., .92, 1., 'tb')          # the tower stands on a base of its own from the terrace below: its foot hung over the tier's edge
     # Garden pavilion with a swept wine roof on the second terrace, pots along the parapets.
     for x, y, z in ((-57.6, -49.2, 24.6), (-47.5, -31.0, 24.6), (-55.5, -44.2, 29.4)): hang.append(dict(piece='Pavilion', at=np.array([x, y, z]), yaw=0.))
     rng = plan.rnd('palace', 'green')
@@ -121,8 +122,24 @@ def dome(R, H, seg=20):
         m.poly('openings', [(r*math.cos(a)-x*math.sin(a), r*math.sin(a)+x*math.cos(a), H*.14+y) for x, y in o], cell(OPEN['win_amber'], (o-[-w/2, 0])/[w, h]))
     c = [(R*1.02*math.cos(t), R*.86*math.sin(t)) for t in np.linspace(0, math.pi/2-.06, 7)]; m.lathe('gilt', (0, 0, H), c, seg, np.array([.72, .9, 1, 1, 1, 1, 1]))
     for i in range(10):       # dark vents, as painted
-        a = i*math.tau/10+.3; t = .62; r, z = R*1.03*math.cos(t), H+R*.875*math.sin(t); e = np.array([-math.sin(a), math.cos(a), 0]); f = np.array([math.cos(a)*-.55, math.sin(a)*-.55, .83]); c0 = np.array([r*math.cos(a), r*math.sin(a), z]); m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3][::1], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+        a = i*math.tau/10+.3; t = .62; r, z = R*1.028*math.cos(t), H+R*.868*math.sin(t); e = np.array([-math.sin(a), math.cos(a), 0]); tz, tr = R*.86*math.cos(t), -R*1.02*math.sin(t); f = np.array([math.cos(a)*tr, math.sin(a)*tr, tz])/math.hypot(tz, tr); c0 = np.array([r*math.cos(a), r*math.sin(a), z]); m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3][::1], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
     z = H+R*.86; m.lathe('gilt', (0, 0, z-.1), [(R*.12, 0), (R*.16, R*.1), (R*.05, R*.22), (R*.09, R*.32), (.02, R*.8)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
+
+
+def seated(P, R, at, edge=.45, most=2.4):
+    """Where a tower stands whole on its roof: the nearest spot whose edge is `edge` metres inside the walls, a little narrower where the house is. Its corners cut the painted bands of the front when it stood nearer."""
+    g = Polygon(P); at = Point(at)
+    for k in np.arange(1., .44, -.05):
+        I = g.buffer(-(R*k+edge))
+        if not I.is_empty:
+            q = sh.get_coordinates(sh.shortest_line(at, I))[1]
+            if np.hypot(q[0]-at.x, q[1]-at.y) <= most: return float(R*k), (float(q[0]), float(q[1]))
+    return float(R*.45), (at.x, at.y)
+
+
+TURRETS = {}
+def turret(m, P, R, H, at, top, seg=12):
+    r, q = seated(P, R, at); TURRETS[at] = q; m.add(crown(r, H, seg=seg), (*q, top))
 
 
 def shrine(name, l):
@@ -131,10 +148,10 @@ def shrine(name, l):
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
     grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
-    if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); m.add(crown(1.9, 5.6, seg=12), (-17.6, -53.4, top))
-    if name == 'SaintRorisReturn1': m.add(crown(5.6, 14.0), (-24.6, -30.0, top)); m.add(crown(2.9, 8.4, seg=12), (-33.4, -30.6, top))
-    if name == 'ConclaveOne': m.add(crown(3.1, 9., seg=14), (-43.4, -43.4, top))
-    if name == 'Votives': m.add(crown(2.2, 6.4, seg=12), (-27.0, -45.0, top)); m.add(crown(1.6, 4.2, seg=12), (-26.4, -63.0, top))
+    if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); turret(m, P, 1.9, 5.6, (-17.6, -53.4), top)
+    if name == 'SaintRorisReturn1': turret(m, P, 5.6, 14., (-24.6, -30.0), top, 16); turret(m, P, 2.9, 8.4, (-33.4, -30.6), top)
+    if name == 'ConclaveOne': turret(m, P, 3.1, 9., (-43.4, -43.4), top, 14)
+    if name == 'Votives': turret(m, P, 2.2, 6.4, (-27.0, -45.0), top); turret(m, P, 1.6, 4.2, (-26.4, -63.0), top)
     c = Polygon(inset(P, 1.3)).buffer(0)
     rng = plan.rnd(name, 'pots')
     for _ in range(60):
@@ -235,6 +252,7 @@ def gablehall(l):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         dd = math.hypot(x1-x0, y1-y0); A_, B_, C_, D_ = at(s0+x0, y0, out+ov), at(s0+x1, y1, out+ov), at(s0+x1, y1, -back), at(s0+x0, y0, -back); m.quad('tile', B_, A_, D_, C_, [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)] if x0 < 0 else [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)][::1]); run += dd
         va, vb = TRIM['blue'][:2]; m.quad('trim', at(s0+x0, y0-.40, out+ov), at(s0+x1, y1-.40, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), [((run-dd)/4, va), (run/4, va), (run/4, vb), ((run-dd)/4, vb)], .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
+    m.poly(wall, [at(s0+x, y-.06, -back+.25) for x, y in pts]); m.poly(wall, [at(s0+x, y-.06, -back+.25) for x, y in pts[::-1]])          # the range is lower than the cross roof, so its far end is closed too
     m.beam('tile', at(s0, H+rise+.06, out+ov), at(s0, H+rise+.06, -back+1.), .34, .24, .9)
     shell.spire(m, at(s0, H+rise+.1, out+ov-.12), 1.5)
     # Porch: a tiled lean-to on posts with its own small gable over the door.

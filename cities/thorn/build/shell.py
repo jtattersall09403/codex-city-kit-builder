@@ -218,12 +218,13 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
         if seen: hang.append(dict(piece=dict(temple='WallLampBowl', plank='WallLampBox', poor='WallLampReed', old='WallLampBowl').get(kind, 'WallLamp') if st != 'reed' else 'WallLampReed', at=f.at(s+d['width']/2+.62, min(2.35, l['storey_m']-.5), .02), yaw=f.yaw()))
     rain = []; bays = max(0, int((L-.9)/(2.9 if st != 'imperial' else 2.7))); mid = [L/2+(k-(bays-1)/2)*(L-.6)/max(bays, 1) for k in range(bays)]
     if bays == 0 and L > 1.9 and not d: mid = [L/2]
+    if st == 'reed' and d and bays == 1 and L > 5: mid = [1.25]          # a hut a single bay wide has its window beside the door
     awn = []; box_ = []; fins = []
     for fl in range(l['storeys']):
         y = fl*h; edge = lambda s, w: w/2+.35+LEAN*y < s < L-w/2-.35-LEAN*y
         for k, s in enumerate(mid):
             if fl == 0:
-                if d and abs(s-d['t']*L) < d['width']/2+1.45: continue
+                if d and abs(s-d['t']*L) < d['width']/2+(1.45 if st != 'reed' else 1.1): continue
                 if shop and edge(s, 2.0) and h > 2.9 and e['ground'][1]-e['ground'][0] < .7 and l['floor']-e['ground'][0] < .9:
                     if d and abs(s-d['t']*L) < d['width']/2+1.7: continue
                     o = outline('pointed' if pointed else 'round', s, .45, 1.9, 2.25, 6); holes.append(o)

@@ -50,19 +50,21 @@ def build(rows):
     """{name: Mesh} of water and rice by half-cell blocks, and trees for the banks."""
     import mapbox_earcut as e
     M = {}; r = np.random.default_rng(9); trees = []; G = LEAF['grass']; half = ((.205, .04), (.275, .41), (.725, .52), (.765, .92)); blades = lambda k: cell(G, np.array([(half[k][0], 0), (half[k][0], 1), (half[k][1], 1), (half[k][1], 0)]))          # the sprig lies on its side: its stem runs under the water, and one side's leaves stand up as blades
+    tuft = lambda k: np.array([(.262+.108*(k % 2), .995), (.37+.112*(k % 2), .995), (.37+.112*(k % 2), .56), (.262+.108*(k % 2), .56)])          # half the hanging grass, root in the water and tips up
     for q, z, crop in rows:
         c = q.centroid; k = (int(c.x//BLOCK), int(c.y//BLOCK)); m = M.setdefault(k, Mesh()); q = sh.orient_polygons(q); P = np.array(q.exterior.coords)[:-1]; t = e.triangulate_float64(P, np.array([len(P)], 'uint32')).reshape(-1, 3).astype(int); Q = np.column_stack((P, np.full(len(P), z)))[t]
         n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])[:, 2] < 0; Q[n] = Q[n][:, ::-1]; m.tris('mud', Q, Q[..., :2]/5., np.ones((*Q.shape[:2], 3)))
-        if crop != 'bare':
-            col, h, gap = dict(young=(np.array([.95, 1.25, .75]), .45, 2.05), full=(np.array([.9, 1.1, .7]), .8, 1.5), ripe=(np.array([1.35, 1.2, .7]), .9, 1.5))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
+        if True:          # a field between crops is not a sheet of empty water: last year's stubble stands in it
+            col, h, gap = dict(bare=(np.array([1.5, 1.15, .75]), .24, 2.3), young=(np.array([.95, 1.25, .75]), .45, 2.05), full=(np.array([.9, 1.1, .7]), .8, 1.5), ripe=(np.array([1.35, 1.2, .7]), .9, 1.5))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
             for s in np.arange(-20, 20, gap):
                 l = inner & LineString([o+v*s-u*40, o+v*s+u*40])
                 for part in sh.get_parts(l):
                     if part.geom_type != 'LineString' or part.length < 1.2: continue
                     w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.1))
-                    for i in range(n):
-                        p0, p1 = a+f*L*i/n, a+f*L*(i+1)/n; mid = (p0+p1)/2+v*r.uniform(-.2, .2); g_ = (1-2*(i % 2))*r.uniform(.45, .85); k_ = (f*math.cos(g_)+v*math.sin(g_))*L/n*.48; p0, p1 = mid-k_, mid+k_          # clumps turned to and fro across the row: a straight sheet is a line of ladders to whoever stands at its end
-                        j = r.uniform(-.12, .12, 2); hh = h*r.uniform(.85, 1.15); m.quad('leaf', [*(p0+v*j[0]), z-.05], [*(p1+v*j[1]), z-.05], [*(p1+v*(j[1]+.18)), z+hh], [*(p0+v*(j[0]+.18)), z+hh], blades((i+int(s*7)) % 4), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.9, 1.05), np.broadcast_to([0, 0, 1.], (4, 3)))
+                    n = max(1, round(L/1.15))
+                    for i in range(n):          # each a clump of two sheets set across one another, so it has a round foot from every side: single sheets stood in the water as rows of ladders
+                        o_ = a+f*L*(i+.5)/n+v*r.uniform(-.28, .28)+f*r.uniform(-.2, .2); t_ = r.uniform(0, math.pi); hh = h*r.uniform(.8, 1.3); w_ = r.uniform(.30, .46)
+                        for g_ in (t_, t_+r.uniform(1.2, 1.9)): k_ = np.array([math.cos(g_), math.sin(g_)])*w_; s_ = r.uniform(-.16, .16, 2); m.quad('leaf', [*(o_-k_*.8), z-.05], [*(o_+k_*.8), z-.05], [*(o_+k_*1.15+s_), z+hh], [*(o_-k_*1.15+s_), z+hh], tuft(int(r.integers(2))), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.88, 1.08), np.broadcast_to([0, 0, 1.], (4, 3)))
         w = q.exterior; g = np.random.default_rng(int(abs(c.x*7+c.y*3)))          # grass and weed grown out over the water's edge, in clumps: a field's shore is never a ruled line
         for s in np.cumsum(g.choice([.45, .7, 1.1, 2.4], int(w.length/1.1))):
             if s >= w.length: break
