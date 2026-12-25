@@ -98,6 +98,13 @@ A check on the built place found two floors at the slump that were solid and dra
 | Stumps nobody could see in the way through the crocodile, 0.6 to 2 m up | the solid of each leg began on the body's middle line | it begins where the leg leaves the shell |
 | The kit's check said nothing of the two floors | `kits/core/lite/walked.py` read `heights.json`, the ground before the slope was dug, and never `LAND.npz`, so the tops lay under earth | the ground the place has changed is read first; a test covers it |
 
+A new reader with no brief then looked at the slump from afar and close up, and at the inside of the crocodile, and marked all three broken. Nothing drawn was changed in this round,
+so [seen.json](../draft/seen.json) keeps the readings that were ruled on; these are the new ones, left as they are:
+
+- Slump: sticks on the right bank that seem to lie loose; the blunt tip of the upper left root with a pale sliver under it; the inner right root, cut off under the arch with thin slivers at its top;
+  small bent roots on the mud that seem stuck on; a white speck in the shadow; long pale streaks in the marsh and the banks; a doorway of flat black.
+- Crocodile: the thin slit in the right wall, known; a stub of beam at the top right; the hard edge of the mud in the opening; grass through the wood at the lower left; a short root on the left wall.
+
 ## Left at 90
 
 - Six pictures are still marked broken, so `handover.py check` does not pass:
