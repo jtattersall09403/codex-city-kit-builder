@@ -549,7 +549,9 @@ def shed():
     for x in (-2.6, 2.6):       # knees between post and plate
         for y in (-1.75, 1.75):
             beam(M, (x, y, 1.72), (x-math.copysign(.62, x), y, eave+.24), .11, .11, R)
-    M.hull([(x, y, z) for x in (-3.3, 3.3) for y, z in ((-2.6, eave-.15), (2.6, eave-.15), (0, ridge+.35), (0, ridge+.05), (-2.6, eave+.1), (2.6, eave+.1))])
+    for s in (-1, 1):       # each side of the roof is solid by itself, as thick as its reed: one block over both hung to a walker's head
+        n = np.array([0, s*slope, 1])/math.hypot(1, slope)
+        M.hull([np.array([x, s*t, ridge+.02-t*slope])+n*h for x in (-3.3, 3.3) for t in (0, 2.5) for h in (.05, .27)])
     for x in (-2.45, 2.45):       # two lanterns of reed and horn, hung from the eave beam
         lamp(M, R, (x, -1.86, 2.52))
     return M
