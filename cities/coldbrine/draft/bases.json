@@ -185,7 +185,7 @@
   "obnd": [
    -671,
    -675,
-   -20,
+   -21,
    -132,
    41,
    426
@@ -234,7 +234,7 @@
    -156,
    404,
    -19,
-   423,
+   416,
    687,
    425
   ]
@@ -247,7 +247,7 @@
    34,
    -17,
    703,
-   526,
+   529,
    426
   ]
  },
@@ -663,36 +663,48 @@
   "model": "Argonia\\Coldbrine\\ARGCbShedInside1.nif",
   "sig": "STAT",
   "obnd": [
-   -294,
+   -296,
    -190,
    -8,
-   0,
-   190,
-   250
+   34,
+   175,
+   255
   ]
  },
  "ARGCbShedInside2": {
   "model": "Argonia\\Coldbrine\\ARGCbShedInside2.nif",
   "sig": "STAT",
   "obnd": [
-   -291,
-   -190,
-   -9,
-   291,
+   -294,
+   38,
+   -8,
+   294,
    190,
-   250
+   240
   ]
  },
  "ARGCbShedInside3": {
   "model": "Argonia\\Coldbrine\\ARGCbShedInside3.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   -26,
    -190,
    -9,
-   294,
+   296,
+   175,
+   255
+  ]
+ },
+ "ARGCbShedInside4": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedInside4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -294,
+   29,
+   -8,
+   296,
    190,
-   250
+   246
   ]
  },
  "ARGCbShedDoor": {
