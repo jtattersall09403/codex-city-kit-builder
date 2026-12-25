@@ -4,7 +4,7 @@ How it looks comes first. Cost is met by where the triangles go, never by a plai
 
 ## What costs frame time
 
-Gideon was walked in the game at the same spots before and after its streets were joined and cut. Milliseconds a frame at 1080p; 33 is 30 frames a second. Draws and triangles are the city's own in that view, counted from the files.
+Gideon was walked in the game at the same spots before and after its streets were joined and cut. Milliseconds a frame at 1080p. A fault in one of the game's own shader files, cured since, added about 11 ms to every frame of this table: read the differences, not the figures. Draws and triangles are the city's own in that view, counted from the files.
 
 | View | Before: draws, triangles, ms | After: draws, triangles, ms |
 |---|---|---|
@@ -17,33 +17,32 @@ Gideon was walked in the game at the same spots before and after its streets wer
 | South spot, back turned to the city | 162, 0.5 M, 25 | not walked again |
 
 - Measured: after the cut the graphics card was 41 to 56 in 100 busy in every street, so it is not the limit there. A draw costs up to 3.6 ms a thousand, a triangle up to 0.85 ms a million. **Draws, materials and lamps are what to save. Triangles that show are cheap.**
-- Measured: 25 ms is spent with the city behind you, so the city now adds 2 to 11 ms.
+- Measured: with the city behind you 25 of those milliseconds are still spent, so the city adds 2 to 11 ms.
 - Measured: at night the cut saved nothing. A joined block is touched by 8 lamps on average, where a single piece was touched by 2, and 48 in 100 of the block shapes are touched by more than 4.
 - Measured: Skyrim's five walled cities have 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures and 20 to 34 lights in their heaviest view, with everything in it, and no lamp outdoors that casts a shadow.
 
 ## The budget
 
-**Every place runs as well as the two best places we have walked.** Jal-Veesa runs at 41 frames a second by day and 39 by night, Helstrom at 37 and 33, and neither has a view that stays under 30. Measured there: one thread of the processor is 88 to 100 in 100 busy at every spot, the graphics card 38 to 50. That thread pays for each draw, about 3 ms a thousand, whatever its triangles. Jal-Veesa's heaviest view has 1,514 draws and is still well inside, so that is the most any view of ours has:
+**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps and leaves as they are:
 
 | In the heaviest view | Everything placed | Of that, your kit |
 |---|---|---|
-| Draws, once we have joined what stands close together | 1,520 | 750 |
-| Triangles | 1.5 M | 1.0 M |
-| Lit lamps | 35 | 35 |
+| Draws, once we have joined what stands close together | 1,750 | 750 |
+| Triangles | 1.45 M | 1.0 M |
+| Lit lamps | 40 | 40 |
 | Lamps outdoors that cast shadows | none | none |
+| Layers of leaves, cloth and other cut-out cards over the picture | 90 | |
 | Textures | 330, 2048 at most | 90 |
 
-Counted on 24 December with everything in them, dressing and plants included, as our side builds them:
+Counted on 25 December with everything in them, dressing, lamps and the world's own plants included, as our side builds them:
 
-| Place | Draws | Triangles | Materials | Lamps |
+| Place | Draws | Triangles | Lamps | Layers |
 |---|---|---|---|---|
-| Skyrim's five walled cities | 2,099 to 2,890 | 0.54 to 0.92 M | 280 to 364 textures | 20 to 34 |
-| **Jal-Veesa, the bar** | 1,516 | 1.00 M | 227 | 12 |
-| **Helstrom, the bar** | 736 | 0.29 M | 122 | 30 |
-| Tsonac | 1,693 (kit 160) | 1.41 M | 214 | 29 |
-| Thorn with the first fort | 747 (kit 351) | 0.84 M | 45 | 22 |
-| Gideon, before its last cut | 1,869 (kit 857) | 2.19 M | 167 | 55 |
-| Ysan | 505 (kit 86) | 0.28 M | 94 | 11 |
+| **Jal-Veesa, the bar** | 1,516 | 1.00 M | 12 | 7 |
+| **Helstrom, the bar** | 1,740 | 0.97 M | 40 | 89 |
+| Tsonac | 1,634 | 1.42 M | 29 | 33 |
+| Ysan | 657 | 0.39 M | 10 | 1 |
+| Gideon, over it in triangles and lamps | 1,619 | 2.34 M | 58 | 3 |
 
 `python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
 
