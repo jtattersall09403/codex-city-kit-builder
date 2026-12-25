@@ -12,6 +12,10 @@ Build the kit first. Put each fix at the lowest level that owns the defect. Make
 
 Before modelling anything, read [Build at Skyrim's cost](docs/cost.md): one page of measured limits, what to do about each, and what the game intake already does for you.
 
+## Before `main`
+
+Every session merges `main`, so one fault there stops them all. Push to it with `git push origin HEAD:main`, never by a merge on the web page. The hook `tools/hooks/pre-push` checks out your commit by itself, builds one place as real game files and runs the tests, and stops the push if either fails. The tools switch it on; in a new clone run `python tools/main_check.py on` first. Never pass it by with `--no-verify`. `python tools/main_check.py` runs the same check before you push.
+
 ## Solved materials first
 
 The first step for any surface is to call the library's material: `python tools/solved.py list`, [with pictures and costs](docs/solved-materials.md). Thatch, reed walls, mats, wattle, boards, shingles, timber, rope, moss, stone, plaster, tile, rock and metal are solved. Give the call your own shape and your sheet its own colours, and the first thing you lay is the finished thing. Never lay a plain version to improve later. Something the library cannot do is added to the library.

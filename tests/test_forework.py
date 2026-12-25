@@ -22,6 +22,11 @@ from fabric import Fabric
 SCALES = json.loads((ROOT/'kits/materials/scales.json').read_text())
 
 
+def setUpModule():
+    """`register` here is the target's, whatever test ran before: tools/ has another of the same name."""
+    sys.modules.pop('register', None); sys.path.insert(0, str(ROOT/'targets/skyrim-argonia'))
+
+
 def placed(rows, library, lod=0):
     stock = {}
     for key, x, y, z, a, group, *scale in rows:
