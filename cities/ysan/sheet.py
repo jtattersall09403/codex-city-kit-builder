@@ -1,4 +1,4 @@
-"""Ysan's own stone. YsaStone: pale limestone fresh from the saw and the point, a mean of about (176, 167, 146). YsaSea: the same
+"""Ysan's own stone. YsaStone: pale limestone fresh from the saw and the point, brought like every sheet to the contrast of Skyrim's own stone (field.develop). YsaSea: the same
 stone after a thousand years under the bight, dark, bored and furred. YsaScale: the giant's hide, rows of broad scales cut in
 relief, 4 m to a repeat; pale enough that vertex colour makes it old or new.
 """
@@ -25,14 +25,14 @@ def limestone(seed=16):
     for s, (u, v, lo) in enumerate(((66, 38, -.2), (-58, 44, .1))):
         w = np.sin(2*np.pi*(x*u+y*v)+2.4*noise(seed+4+s, 3, 26))
         cut = ease(w, .55, 1.)*ease(noise(seed+8+s, 12, 60, .8), -.2, .9)*ease(noise(seed+12+s, 2, 10), lo, lo+.9)
-        h -= .0021*cut
-        c *= (1-.20*cut+.05*(1-cut)*ease(w, -.2, .5))[..., None]
+        h -= .0009*cut
+        c *= (1-.09*cut+.05*(1-cut)*ease(w, -.2, .5))[..., None]
     shell = ease(-noise(seed+30, 90, 420, .6), 1.7, 2.5)       # the little holes shells leave
     h -= .0024*shell
     c *= (1-.40*shell)[..., None]
     run = ease(noise(seed+40, 3, 60, 1.1, stretch=.16), 1.0, 2.6)       # rain
     c *= (1-.20*run)[..., None]
-    return c, h.astype("f4"), np.full((N, N), .10, "f4"), 4.
+    return *develop(c.clip(0, 1).astype("f4"), h.astype("f4"), np.full((N, N), .10, "f4"), 4., "stone", .4), 4.
 
 
 def sea(seed=61):
