@@ -16,10 +16,8 @@
   {"id": "ledge-a", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-7.081, 1.612, 1.35, 6.2038], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-a"}, "goods": "for sale", "owner": "Mirise Oren", "amount": "full", "why": "small things in daily use", "serves": ["homes"]},
   {"id": "own-a", "piece": "drying elves ear", "role": "dressing", "put": {"over": "healer's-table-1", "where": [0.5, 0.2]}, "why": "for the fever", "pose": [8.312, -0.902, 2.161, 0.0], "form": "Skyrim.esm:034D2D"},
-  {"id": "kept-a", "piece": "cloth rack", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.7}, "why": "bandages, washed and hung", "pose": [-3.304, -1.208, 0.0, 3.1647], "form": "Valenwood.esp:03287C"},
   {"id": "kept-b", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.3}, "why": "boiled water", "pose": [-2.795, 1.053, 0.0, 6.2038], "form": "ware:OilJar"},
-  {"role": "goods", "goods": "kitchen", "owner": "Mirise Oren", "amount": "some", "why": "big pots, and what needs washing", "wide": 1.5, "put": {"against": "s", "in": "zone:0.0", "along": 0.6}, "id": "along-a", "pose": [-1.551, -1.152, 0.0, 3.1416]},
   {"role": "goods", "goods": "stores", "owner": "Mirise Oren", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.6, "put": {"against": "s", "in": "zone:0.0", "along": 0.3}, "id": "along-b", "pose": [2.492, -1.12, 0.0, 3.1416]},
-  {"id": "part-aa", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.604}, "why": "cloaks and the bedding that is spare", "pose": [2.059, 0.662, 0.0, 6.2038], "form": "thorn:FurnitureThornWardrobe"}
+  {"id": "sign-w0", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.7, "height": 1.6}, "why": "one of the beds is theirs, and so is this", "pose": [-3.253, -1.444, 0.847, 3.1647], "form": "thorn:FurnitureThornHanging"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

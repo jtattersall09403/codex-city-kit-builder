@@ -92,6 +92,7 @@
   {"id": "part-at", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.816}, "why": "lamp wicks, wax and thread", "pose": [-1.861, 6.761, 0.48, 0.1799], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-au", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.986}, "why": "the papers of the house and what was saved", "pose": [-2.326, -7.073, 0.0, 3.1416], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-av", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.1b-7", "along": 0.263}, "why": "baskets are set down here on the way in", "user": "Dezhal", "pose": [-3.049, -3.488, 3.3, 0.5756], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-aj", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.707}, "why": "counted at each change of the watch", "pose": [-2.775, 6.539, 0.48, 0.1799], "form": "thorn:FurnitureThornArmsRack"}
+  {"id": "part-aj", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.707}, "why": "counted at each change of the watch", "pose": [-2.775, 6.539, 0.48, 0.1799], "form": "thorn:FurnitureThornArmsRack"},
+  {"id": "part-aw", "piece": "watch locker", "role": "container", "put": {"against": "dresser-1-wall", "along": 1.0}, "why": "kept locked, the key with whoever is oldest", "owner": "Dezhal", "contents": "household", "lock": 0, "pose": [-3.331, -3.801, 0.0, 0.5756], "form": "thorn:FurnitureWatchLocker"}
  ],
  "left_free": [{"id": "free-a", "at": "drill-floor-1", "why": "kept clear"}, {"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}
