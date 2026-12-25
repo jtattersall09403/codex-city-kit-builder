@@ -378,7 +378,7 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
         d = d - .5 * size * ease((Z / top - .80) / .2) ** 1.5 - np.maximum(d, 0) * ease((Z / top - .7) / .2)
     else:                                           # nor has a low one: no bed at its edge stands out over the one below
         d = np.where(Z > .4 * top, np.minimum.accumulate(np.where(Z > .4 * top, d, 9.), 0), d) - .10 * size * ease((Z / top - .75) / .25)
-    k = float(np.clip(C.wear * min(1, r) / h, .5, 7)); d = gaussian_filter(d, k, mode=('nearest', 'wrap')); most_ = .66 * R * float(half.min()); d = np.where(d < 0, most_ * np.tanh(d / most_), d)      # no bed is cut past the middle of a thin top: it would come out on the far side
+    k = float(np.clip(C.wear * min(1, r) / h, .5, 7)); d = gaussian_filter(d, k, mode=('nearest', 'wrap')); most_ = .66 * R * float(half.min()); d = np.where(d < 0, most_ * np.tanh(d / most_), d) if shape is None else d      # no bed is cut past the middle of a thin top: it would come out on the far side
     ring = lambda R, d: (R * half[0] + d, R * half[1] + d)
     x, y = ring(R, d); rows = [np.stack((np.cos(A) * x, np.sin(A) * y, Z), -1)]; nt = max(4, round(r * .9 / h / 1.4)); t = np.linspace(0, 1, nt)[1:, None]; edge = rows[0][-1]; c0 = edge.mean(0); f = 1 - t
     c = edge[None] * f[..., None] + c0 * (1 - f[..., None]); zc = edge[:, 2] * f + (1 - f) * (float(np.percentile(edge[:, 2], 90)) + crown * .12 * high); c = np.stack((c[..., 0], c[..., 1], zc + np.minimum(1, r) * C.rough[0] * 1.6 * _noise(np.stack((c[..., 0], c[..., 1], 0 * zc), -1), seed + 11, max(.5, r * .7), 3) * np.sin(pi * np.clip(f, 0, 1)) ** .5), -1); rows.append(c)

@@ -194,7 +194,7 @@ def sod(K, seed):
 def tipped(K, seed, k, t):
     """One such piece, `k` metres long, turf up, turned over by `t` toward the water."""
     from lite.mesh import Mesh
-    g = np.random.default_rng(seed); q = stand(replace(K.bank, foot=(.1, .4), notch=(), hard=(), flute=0., sway=.1, lean=0., rough=(.07, .8)), seed, (k * .5, k * .36), k * .55, sides=9, taper=.06, square=.4, crown=.42, tris=int(110 + 230 * k), tint=K.bank_tint or K.tint, cover=True, seat=.4, tile=K.bank_tile); V, P = q.face; edge = P[int(np.abs(V[:, 0, 2] - k * .40).argmin())] if P.ndim == 3 else None
+    g = np.random.default_rng(seed); q = stand(replace(K.bank, foot=(.1, .4), notch=(), hard=(), flute=0., sway=.1, lean=0., rough=(.07, .8)), seed, (k * .5, k * .36), k * .55, sides=9, taper=.06, square=.4, crown=.42, tris=min(430, int(110 + 230 * k)), tint=K.bank_tint or K.tint, cover=True, seat=.4, tile=K.bank_tile); V, P = q.face; edge = P[int(np.abs(V[:, 0, 2] - k * .40).argmin())] if P.ndim == 3 else None
     from parts import fringe
     fringe(K, q, g, .8, deep=.55)
     c, s = cos(t), sin(t); R = np.array(((1, 0, 0), (0, c, -s), (0, s, c)))
