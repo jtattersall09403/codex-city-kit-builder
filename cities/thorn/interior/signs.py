@@ -18,11 +18,12 @@ def carved(m, x, z, r, col=1., n=16, paint=None):
     m.grid('trim', P, U, np.repeat([col*c*np.array(PAINT[paint % 2][0 if j < 4 else 1 if j < 6 else 2] if paint is not None else (1, 1, 1.)) for j, (*_, c) in enumerate(BOSS)], n+1, 0), True, normal([P[2, 0], P[2, 1], P[3, 1]])[1] < 0)
 
 
-def discs(st, w, z=1.9, r=.17, two=False):
-    """A row of flush stone discs."""
+def discs(st, w, z=1.9, r=.17, two=False, gaps=()):
+    """A row of flush stone discs; none stands within a gap (from, to)."""
     m = Mesh(); n = max(3, round(w/.46))
     for row in range(2 if two else 1):
         for x in (np.arange(n-row)-(n-1-row)/2)*w/n:
+            if any(a-r < x < b+r for a, b in gaps): continue
             carved(m, x, z+row*.42, r, .93 if row else 1., paint=round(x*9)+row)
     return m
 
@@ -208,8 +209,8 @@ SIGNS = dict(discs=(discs, 2.2, .06, .4, 0), wave=(wave, 2.6, .06, .4, 1), chevr
              oilpans=(oilpans, 1.6, .5, .8, 1), board=(board, 1.5, .13, .9, 1))
 
 
-def solid(kind, st, w):
+def solid(kind, st, w, **more):
     """The sign with the room it takes on the wall, so nothing is hung or stood through it. What holds things on its top is left open."""
-    m = SIGNS[kind][0](st, w)
+    m = SIGNS[kind][0](st, w, **more)
     if kind not in ('ledge', 'backrest', 'oilpans', 'board', 'frame'): (x0, y0, z0), (x1, y1, z1) = m.bounds(); m.boxes.append([(x0+x1)/2, max(y1, .02)/2, (z0+z1)/2, x1-x0, max(y1, .02), z1-z0, 0.])
     return m

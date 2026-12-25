@@ -14,8 +14,8 @@
  "items": {
   "part:furnishing check, all 91": [
    95,
-   "0 faults in 91 rooms; no hung thing over another (205 pairs were) or over a window (31 were)",
-   "this commit"
+   "0 faults in the 87 rooms of this branch",
+   "a16e16b7"
   ],
   "part:furniture as game models": [
    95,
@@ -43,9 +43,9 @@
    "f03a15cc"
   ],
   "part:doors and ways": [
-   92,
-   "none; walked in the rooms' collision",
-   "f03a15cc"
+   95,
+   "0 of 1,136 checks lost, walked in the rooms' own collision; four ways and three arrivals cured on 25 December",
+   "a16e16b7"
   ],
   "part:beds": [
    92,
@@ -54,73 +54,18 @@
   ],
   "part:every bed, seat and work place reached on foot": [
    95,
-   "1,239 checked, 0 out of reach",
-   "this commit"
+   "1,598 checked, 0 out of reach",
+   "a16e16b7"
   ],
   "part:cost, by docs/cost.md": [
    93,
    "none over a limit. Furthest over the 1,500 aim: the walls of Canal14 (3,924), Canal09 (3,922) and GuildGranary (3,781), one shape a room wide; two beds at 2,220",
    "this commit"
   ],
-  "room:Nine": [
-   55,
-   "read cold as a chapel, no plain fault; benches still loose, side niches alike",
-   "this commit"
-  ],
-  "room:Canal04Return1.3": [
-   null,
-   "cured since it was read at 44: now has a chest, a desk with label-copying on it and a lamp",
-   "23c02b77"
-  ],
-  "room:DockTavern": [
-   54,
-   "this view shows no bar; middle table with plain shapes for goods",
-   "this commit"
-  ],
-  "room:ThornPalace": [
-   66,
-   "one table and chairs many times over (facing benches added since); zigzag everywhere",
-   "this commit"
-  ],
-  "room:Cardruhn": [
-   46,
-   "empty middle of the floor; hood and headboard large in the view",
-   "this commit"
-  ],
-  "room:SaintRoris": [
-   63,
-   "overlit, no focal object in this view",
-   "this commit"
-  ],
-  "room:ResinShop": [
-   null,
-   "cured since it was read at 35: its stair wall has arches and its stove soot",
-   "this commit"
-  ],
-  "room:NineReturn1.1": [
-   null,
-   "cured since it was read at 40: a hanging, a bench and a lantern in the stair hall",
-   "this commit"
-  ],
-  "room:Canal19": [
-   62,
-   "long plain walls, bedding a little stiff",
-   "this commit"
-  ],
-  "room:MerchantHall": [
-   57,
-   "dark, one brown; marked before its table lanterns",
-   "this commit"
-  ],
-  "room:Ulvarys": [
-   90,
-   "read cold on 24 December as a warehouse or trading hall",
-   "this commit"
-  ],
   "part:goods rows that name what lies there": [
    95,
-   "none; 788 rows of 881 name their household's own things, no two the same",
-   "this commit"
+   "none; 905 rows told, no two the same",
+   "90025c62"
   ],
   "part:what every interior gives the player": [
    95,
@@ -132,46 +77,6 @@
    "25 rooms carry `whose`; the owners' things are listed in the pull request; small wrong things in the front rooms are goods rows",
    "this commit"
   ],
-  "room:Canal01": [
-   90,
-   "read cold on 24 December as a workroom with a hearth",
-   "this commit"
-  ],
-  "room:Canal01Return1": [
-   90,
-   "read cold on 24 December as a training room and a weapon store",
-   "this commit"
-  ],
-  "room:Canal02": [
-   90,
-   "read cold on 24 December as a study or library",
-   "this commit"
-  ],
-  "room:Canal02Return1": [
-   90,
-   "read cold on 24 December as a planning or map room",
-   "this commit"
-  ],
-  "room:Canal14": [
-   90,
-   "read cold on 24 December as taken for a laundry or cellar kitchen",
-   "this commit"
-  ],
-  "room:HideStore": [
-   90,
-   "read cold on 24 December as a shop with a tanner's side",
-   "this commit"
-  ],
-  "room:ConclaveOne": [
-   90,
-   "read cold on 24 December as a scholar's chamber; the richest of the eleven",
-   "this commit"
-  ],
-  "room:SaltriceQueen": [
-   90,
-   "read cold on 24 December as a cellar storeroom",
-   "this commit"
-  ],
   "part:hearths, all of them": [
    92,
    "logs now rest on each other and on the bed; before, two of three stood in the air",
@@ -179,25 +84,13 @@
   ]
  },
  "left": [
-  "Nine: three pews in a large nave; more would shut the way to its side shrines",
-  "ThornPalace: one table and one chair many times over, and the zigzag band in most of its rooms",
-  "DockTavern: the bar is not in the first view from the door",
-  "Cardruhn: the hood and a headboard are large in the first view",
-  "SaintRoris: evenly lit, no one thing leads the eye in the first view",
-  "MerchantHall: one brown through the hall",
-  "Canal19: long plain walls between the shelves",
-  "TwoLanterns: dark away from its lamps",
   "Bed pillows a little sharp at their edges",
-  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (3,781 to 3,924 triangles, under the limit of 6,000)",
-  "27 to 48 models a room, where Skyrim rooms run to about 80",
-  "Canal01Return1: one plain wall of 8 m beside the practice floor",
-  "TwoLanternsReturn1: its first room is plain; the sleepers' mats are in the rooms behind it",
-  "About 90 hangings came down where two shared one place or one covered a window; six walls now have a window and no cloth",
+  "ThornPalace: one table and one chair many times over",
+  "DockTavern: the bar is not in the first view from the door",
   "Ulvarys and the Saltrice Queen: dark between their lamps",
-  "Canal14: bright and sparse for its size",
-  "Canal01: the blades by the peg rail have pegs too small to see from the door",
-  "Nine: its five side niches are the same",
-  "HideStore: two crates in the middle of the floor"
+  "Nine: its five side niches are the same; three pews in a large nave, as more would shut the way to its side shrines",
+  "Canal19: long plain walls between the shelves",
+  "The walls of Canal14, Canal09 and GuildGranary are one shape a room wide (under the limit of 6,000 triangles)"
  ],
  "decided": [
   "House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).",
@@ -216,7 +109,12 @@
   "A held piece with no fair stand-in is left out of the pictures: such a room is a little barer on its sheet than in the game.",
   "Canal23 stands at the barest tenth of a home and not at the middle: its five rooms are of 19 to 28 m2, two flights go through them and every long wall has a window or a door in it.",
   "The hole of a stairwell counts neither as bare floor nor as bare wall in interior/full.py: nothing can stand there.",
-  "The sheets for our own readers draw the goods of rooms/loose as stand-ins at their measured size: without them the first reader called 14 of 17 rooms basic for bare tops alone, which no player will see. A held piece that would be a block is still left out (progress/rooms/README.md)."
+  "The sheets for our own readers draw the goods of rooms/loose as stand-ins at their measured size: without them the first reader called 14 of 17 rooms basic for bare tops alone, which no player will see. A held piece that would be a block is still left out (progress/rooms/README.md).",
+  "Canal25Return1 stands at 18 per cent of floor covered: it is empty and for sale, by the lead's ruling, and is not filled to the middle of a home.",
+  "Rooms that stay under the middle figure are those where one piece more shuts a way to a bed, a stair or a door (interior/fuller.py --more finds no place), or puts a second of the same thing beside the first. None of this branch's stands under the barest tenth on both measures.",
+  "No second bed in Canal13, Canal19.1, Canal22.1, Canal08Return1 and Canal04Return1: none has two metres of free wall that leaves the ways open.",
+  "A person who comes in stands a metre inside the door, or on the nearest floor to it that is clear of the wall's stone foot (build.landing). Doors have not moved.",
+  "The reading rounds end with the one of 25 December, by the lead's ruling: a later cure only where the place's agent asks for it."
  ],
  "rules": [
   "Main furniture (floor covered, walls used) is ours; small stores, hangings and goods are added by the lead's code afterwards.",
@@ -241,12 +139,12 @@
   [
    "Every room at the middle of its kind: floor covered",
    null,
-   "measured by interior/full.py"
+   "measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided'"
   ],
   [
    "Every room at the middle of its kind: walls used",
    null,
-   "measured by interior/full.py"
+   "measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided'"
   ],
   [
    "One clean picture of every room, recorded with tools/handover.py",
@@ -265,13 +163,13 @@
   ],
   [
    "Cost: the shell and the furnished room each held to its own limit",
-   70,
-   "one test holds the furnished palace to the limit of a bare shell"
+   95,
+   "no model over its count, no room over Skyrim's nine in ten; the palace's shell and its furnished whole each have a limit of their own"
   ],
   [
    "Goods on every new table and shelf, no line twice",
    95,
-   "954 rows told, none twice; 8,954 held things laid; what found no room on a top is left to the lead's code"
+   "905 rows told, none twice; 8,099 held things laid; what found no room on a top is left to the lead's code"
   ],
   [
    "Export, records, counts and tests after the furniture",

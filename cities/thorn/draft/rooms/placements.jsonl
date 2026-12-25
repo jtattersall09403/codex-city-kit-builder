@@ -1000,7 +1000,7 @@
 {"mesh":"ARGThoInDoorDres_130x250","type":"DOOR","slot":"Canal19.0.door","position":[124.159,-137.115,0.0],"yaw":-0.70863,"scale":1.0,"section":"Canal19"}
 {"mesh":"ARGThoInHearth_dres_30","type":"STAT","slot":null,"position":[-118.959,112.612,0.0],"yaw":2.07264,"scale":1.0,"section":"Canal19"}
 {"mesh":"ARGThoInCounter_dres_200","type":"STAT","slot":null,"position":[-154.269,-89.982,0.0],"yaw":2.07264,"scale":1.0,"section":"Canal19"}
-{"mesh":"ARGThoInOwn_discs_any_200","type":"STAT","slot":null,"position":[111.536,394.912,0.0],"yaw":3.14159,"scale":1.0,"section":"Canal19"}
+{"mesh":"ARGThoInOwn_discs_any_200_Canal19","type":"STAT","slot":null,"position":[111.536,394.912,0.0],"yaw":3.14159,"scale":1.0,"section":"Canal19"}
 {"mesh":"ARGThoInBench_dres_160","type":"STAT","slot":null,"position":[-168.9,-332.35,0.0],"yaw":-0.49935,"scale":1.0,"section":"Canal19"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-36.963,262.052,179.2],"yaw":2.07264,"scale":1.0,"section":"Canal19"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-137.981,77.945,179.2],"yaw":2.07264,"scale":1.0,"section":"Canal19"}
@@ -1570,7 +1570,7 @@
 {"mesh":"ARGThoInPier_tile_280_w5","type":"STAT","slot":null,"position":[-129.629,256.283,0.0],"yaw":-0.02906,"scale":1.0,"section":"MerchantHall"}
 {"mesh":"ARGThoInPier_tile_280_w5","type":"STAT","slot":null,"position":[-402.492,231.544,0.0],"yaw":-0.02906,"scale":1.0,"section":"MerchantHall"}
 {"mesh":"ARGThoInCounter_tile_340_w5","type":"STAT","slot":null,"position":[-498.4,-119.7,0.0],"yaw":1.5708,"scale":1.0,"section":"MerchantHall"}
-{"mesh":"ARGThoInOwn_discs_any_360","type":"STAT","slot":null,"position":[2.556,395.359,0.0],"yaw":3.11253,"scale":1.0,"section":"MerchantHall"}
+{"mesh":"ARGThoInOwn_discs_any_360_MerchantHall","type":"STAT","slot":null,"position":[2.556,395.359,0.0],"yaw":3.11253,"scale":1.0,"section":"MerchantHall"}
 {"mesh":"ARGThoInBench_tile_240_w5","type":"STAT","slot":null,"position":[494.756,-143.092,0.0],"yaw":-0.27458,"scale":1.0,"section":"MerchantHall"}
 {"mesh":"ARGThoInBench_tile_240_w5","type":"STAT","slot":null,"position":[581.0,322.574,0.0],"yaw":-1.5708,"scale":1.0,"section":"MerchantHall"}
 {"mesh":"ARGThoInHearth_tile_28_w5","type":"STAT","slot":null,"position":[357.306,405.671,0.0],"yaw":3.11253,"scale":1.0,"section":"MerchantHall"}

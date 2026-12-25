@@ -353,7 +353,7 @@
 "cell": "Canal05Return1",
 "rooms": 3,
 "area": 89,
-"triangles": 50786,
+"triangles": 50858,
 "draws": 160,
 "things": 138,
 "models": 18,
@@ -363,7 +363,7 @@
 "solids": 144,
 "doors": 2,
 "heaviest": [
-2416,
+2415,
 "Canal05Return1_0_1_Walls_w4"
 ],
 "left_out": 1,
@@ -899,7 +899,7 @@
 "cell": "Canal19",
 "rooms": 1,
 "area": 48,
-"triangles": 13658,
+"triangles": 13114,
 "draws": 49,
 "things": 89,
 "models": 10,
@@ -1549,7 +1549,7 @@
 "cell": "MerchantHall",
 "rooms": 2,
 "area": 318,
-"triangles": 86994,
+"triangles": 85911,
 "draws": 266,
 "things": 447,
 "models": 16,
@@ -1559,7 +1559,7 @@
 "solids": 94,
 "doors": 1,
 "heaviest": [
-2364,
+2362,
 "MerchantHall_0_1_Over_w5"
 ],
 "left_out": 0,
@@ -4155,7 +4155,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_0_Over": {
-"triangles": 1092,
+"triangles": 1171,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -4164,7 +4164,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_0_Stair0_w4": {
-"triangles": 2133,
+"triangles": 2129,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -4215,7 +4215,7 @@
 ]
 },
 "ARGThoInCanal05Return1_0_1_Walls_w4": {
-"triangles": 2416,
+"triangles": 2415,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -4245,7 +4245,7 @@
 ]
 },
 "ARGThoInCanal05Return1_1_0_Walls_w4": {
-"triangles": 1815,
+"triangles": 1813,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -8959,7 +8959,7 @@
 ]
 },
 "ARGThoInMerchantHall_0_0_Over_w5": {
-"triangles": 2254,
+"triangles": 2256,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -8968,7 +8968,7 @@
 ]
 },
 "ARGThoInMerchantHall_0_0_Stair0_w5": {
-"triangles": 2055,
+"triangles": 2056,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -9007,7 +9007,7 @@
 ]
 },
 "ARGThoInMerchantHall_0_1_Over_w5": {
-"triangles": 2364,
+"triangles": 2362,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -9017,7 +9017,7 @@
 ]
 },
 "ARGThoInMerchantHall_0_1_Walls_w5": {
-"triangles": 1125,
+"triangles": 1129,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -10889,8 +10889,8 @@
 "trim"
 ]
 },
-"ARGThoInOwn_discs_any_200": {
-"triangles": 1088,
+"ARGThoInOwn_discs_any_200_Canal19": {
+"triangles": 544,
 "shapes": 1,
 "solids": 1,
 "sheets": [
@@ -10913,8 +10913,8 @@
 "trim"
 ]
 },
-"ARGThoInOwn_discs_any_360": {
-"triangles": 2176,
+"ARGThoInOwn_discs_any_360_MerchantHall": {
+"triangles": 1088,
 "shapes": 1,
 "solids": 1,
 "sheets": [

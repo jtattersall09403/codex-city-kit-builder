@@ -269,7 +269,7 @@ def look(c, r):
 
 
 # Where a way beside a stair or a rail is only as wide as a person, the wall there has no stone foot to stand in it.
-CLOSE = {'Canal06.0.1': dict(out=0.), 'ResinShop.2.0': dict(parapet=.07), 'ResinShop.2.1': dict(out=0., band=None)}
+CLOSE = {'Canal05Return1.0.0': dict(lip=True), 'Canal06.0.1': dict(out=0.), 'ResinShop.2.0': dict(parapet=.07), 'ResinShop.2.1': dict(out=0., band=None)}
 
 
 QUAY = dict(DockTavern=1, MothBond=1, SaltriceQueen=1, HideStore=2, MerchantHall=5, ThornPalace=3, Vicecanons=3, TearFactors=3, OldKeep=1, Nine=3, WestForge=1)

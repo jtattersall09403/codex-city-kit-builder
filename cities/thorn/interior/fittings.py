@@ -436,6 +436,13 @@ def put(c, r, F, q, within=None):
     else: return kind == 'hearth' and q['use'] == 'cook' and put(c, r, F, dict(q, fit='stove', role='hearth'), within)      # a small room cooks on a small hearth
     _, i, s, foot, key, use = best; s += SLIDE.get((r.id, kind), 0.); at = np.append(r.spot(i, s, off), r.z)-c.origin; yaw = r.yaw(i); F.block.append(foot) if D > .2 else F.keep.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind'); name = None
     if kind: name = piece(c, r, kind, W); c.put(name, at, yaw)
+    if kind == 'discs':          # the row leaves out what would hang before a window
+        gaps = [(s-h.s-h.w/2-.26, s-h.s+h.w/2+.26) for h in r.holes[i] if h.kind == 'window' and h.h0 < 2.07 and h.h0+h.t > 1.73 and abs(h.s-s) < (h.w+W)/2+.1]
+        if gaps:
+            import signs
+            own = f'{name}_{c.id}'; c.refs[-1]['piece'] = own; c.pieces[own] = signs.solid(kind, r.style, W, gaps=gaps)
+            if not any(q_['piece'] == name for q_ in c.refs): c.pieces.pop(name)
+            name = own
     mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
     if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))
     if q['role'] == 'counter' and off: m = r.spot(i, s, off*.5); c.reserves.append(dict(role='idle', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.91, .91, 1.93], fitting=None, note='who serves here', wall=i, area=None))

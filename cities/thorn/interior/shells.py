@@ -488,6 +488,10 @@ def ceiling(room, look=None):
         for p in pieces_of(well):
             r = ring_of(p)
             for a, b in zip(r, np.roll(r, -1, 0)):
+                if q.get('lip'):          # seen from the room below, the edge is lined as its walls are and has a moulding at head and foot
+                    L = math.dist(a, b); k = TILE.get(q['field'], 1.); m.quad(q['field'], [*b, z], [*a, z], [*a, z+.3], [*b, z+.3], [(0, 0), (L/k, 0), (L/k, .3/k), (0, .3/k)], .8*np.array(q.get('tint', (1., 1., 1.))))
+                    if L > .2: n_ = np.array([-(b-a)[1], (b-a)[0]])/L; [path(m, 'trim', [[*(b+n_*.02), z+h_], [*(a+n_*.02), z+h_]], w_, .05, T('mould'), .95, normal=np.array([*n_, 0.])) for h_, w_ in ((.04, .11), (.27, .07))]
+                    continue
                 L = math.dist(a, b); v = T('plain'); m.quad('trim' if q['rib'] != 'beam' else 'beam', [*b, z], [*a, z], [*a, z+.3], [*b, z+.3], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .15), (0, .15)], .8)
                 if L > .05 and room.poly.exterior.distance(Point((a+b)/2)) < .12: n_ = np.array([-(b-a)[1], (b-a)[0]])/L*.13; m.quad('trim' if q['rib'] != 'beam' else 'beam', [*b, z+.299], [*a, z+.299], [*(a+n_), z+.299], [*(b+n_), z+.299], [(0, v[0]), (L/4, v[0]), (L/4, v[1]), (0, v[1])] if q['rib'] != 'beam' else [(0, 0), (L/2, 0), (L/2, .065), (0, .065)], .6)      # under the foot of the wall above
         up = room.info.get('above')          # where the wall above stands in from this one, its foot and the plinth's are closed from below
