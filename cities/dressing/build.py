@@ -1,6 +1,7 @@
-"""python cities/dressing/build.py [--all]     Every piece as a game file, with its bases, its sheets and pieces.json. NIFLY names nifly's folder.
+"""python cities/dressing/build.py [--all] [--no-sheets] [--one-make]     Every piece as a game file, with its bases, its sheets and pieces.json. NIFLY names nifly's folder.
 
-A piece is written when its shape stands at 90 in progress/state.json; --all writes the rest too."""
+A piece is written when its shape stands at 90 in progress/state.json; --all writes the rest too, and so does a
+checkout without that work file, where the kit is finished."""
 import json
 import math
 import sys
@@ -31,8 +32,9 @@ def one(q):
 
 
 def main():
-    state = json.loads((HERE/'progress/state.json').read_text()); every = '--all' in sys.argv
+    f = HERE/'progress/state.json'; every = '--all' in sys.argv or not f.exists(); state = {} if every else json.loads(f.read_text())
     todo = [(w, k) for w in register.load() for k in WORDS if every or state.get(w, {}).get(k, [0])[0] >= 90]
+    if '--one-make' in sys.argv: todo = [q for i, q in enumerate(todo) if i%len(WORDS) == (i//len(WORDS))%len(WORDS)]             # every shape once, the makes in turn
     with Pool(4) as p: R = p.map(one, todo, 6)
     cost = nif.write([r[1] for r in R], FOLDER, LOOKS); d = HERE/'draft'; B = {}
     for n, r, row in R:
@@ -40,6 +42,7 @@ def main():
     (d/'bases.json').write_text(json.dumps(B, indent=1)+'\n')
     (d/'pieces.json').write_text(json.dumps(dict(about='The dressing kit, a row for each piece. Metres; a piece\'s back stands at y = 0 and it looks to -y. tops: flat places as [x0, y0, x1, y1] at height z, with the room over each (head; null where it is open above), what goods may lie there and what fits. use: where a person stands.',
                                              by='cities/dressing', pieces={n: row for n, _, row in R}), separators=(',', ':')).replace('},"ARG', '},\n"ARG')+'\n')
+    if '--no-sheets' in sys.argv: print(len(cost), 'models'); return
     paint.main(); t = d/'Data/textures/Argonia/Dressing'; want = [k for k in LOOKS if not (t/f'{k}.dds').exists() or (t/f'{k}.dds').stat().st_mtime < (paint.OUT/f'{k}_d.png').stat().st_mtime]
     if want: print(dds.pack(paint.OUT, t, want))
     print(len(cost), 'models,', sum(v['triangles'] for v in cost.values()), 'triangles')
