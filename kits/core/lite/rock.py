@@ -9,13 +9,14 @@ a quarryman) are taken from the solid itself, then a thinner takes away every tr
 Character is what tells one country's rock from another's: `worn` rounds the edges (.05 fresh, .35 river worn), `beds` = (spacing, depth,
 tilt), `joints` = [(direction, offset, width, depth)], `rough` = lumps in metres, `moss` = how much of the top is green, `sides` = planes a block; `planes` = a function of the dice
 that gives a block's own planes (directions, distances from its middle) where a stone breaks square.
-The mesh is open underneath, `m.depth` metres below its zero, where the ground hides it. `m.hulls` holds one convex solid a block to collide
+The mesh is open underneath, `m.depth` metres below its zero, where the ground hides it. `m.hulls` holds the convex solids to collide
 with, `m.far` the far model. Its picture is `rock` of kits/core/sheets/stone.py. Look in docs/kits.md, Rocks and cliffs, before you carve new ones.
 Needs scikit-image and fast-simplification. First made for Tsonac (its ten shapes: cities/tsonac/exterior/ts_rocks.py).
 """
 from math import pi
 import numpy as np
 from .mesh import Mesh
+from .collide import follow
 
 SPAN = 4.0                                          # metres across the sheet
 MOSS = np.array((.62, .98, .22))
@@ -46,14 +47,13 @@ def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=
     lo, hi = (C - R * 1.4).min(0), (C + R * 1.4).max(0); lo[2] = max(lo[2], -depth - .25); h = float((hi - lo).max() / grid)
     ax = [np.arange(a - 2 * h, b + 3 * h, h) for a, b in zip(lo, hi)]; P = np.stack(np.meshgrid(*ax, indexing='ij'), -1)
     size = float(R.mean()); Q = P + .10 * size * np.stack([_noise(P, seed * 7 + i, size * 1.7, 2) for i in range(3)], -1)
-    F = None; hulls = []
+    F = None
     for i, (c, r) in enumerate(zip(C, R)):
         D, off = planes(g) if planes else (_dirs(g, sides), g.uniform(.80, 1.06, sides)); k = 1 / max(worn, .02) * 3
         q = (Q - c) / r; v = (q @ D.T - off) * k; top = v.max(-1)
         f = (top + np.log(np.exp(v - top[..., None]).sum(-1))) / k * r.min()
         F = f if F is None else np.minimum(F, f) - .05 * size * np.exp(-np.abs(F - f) / (.10 * size))     # blocks meet in a soft crease
-        # the same planes make the solid to collide with
-        s = _dirs(g, 60); t = (off / np.maximum(s @ D.T, 1e-3)); t[s @ D.T <= 1e-3] = 9; p = c + s * np.minimum(t.min(1), 1.12)[:, None] * r * .97; p[:, 2] = np.maximum(p[:, 2], -depth); hulls.append(p[::2])
+        _dirs(g, 60)                                # dice thrown and not used: without them every rock already made would change its shape
     if beds:
         gap, deep, tilt = beds; n = np.array((np.sin(tilt[0]), np.sin(tilt[1]), 1.)); n /= np.linalg.norm(n)
         t = Q @ n / gap + .55 * _noise(P, seed + 40, size * 1.3, 3); f = t - np.floor(t); keep = np.clip(.35 + 1.5 * _noise(P, seed + 41, size * 1.2, 2), 0, 1)
@@ -73,6 +73,7 @@ def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=
     hole, n = label(F >= 0)
     if n > 1:                                       # nor a bubble inside
         F = np.where((hole > 0) & (hole != np.bincount(hole.ravel())[1:].argmax() + 1), -h, F)
+    hulls = follow(F, ax)                           # the solid to collide with comes from the finished rock: its ledges, splits and sawn faces are in it
     V, T, *_ = marching_cubes(F, 0, spacing=(h,) * 3); V = V + [a[0] for a in ax]
     base = V[T][:, :, 2].max(1) < -depth + 1.2 * h; T = T[~base]
     n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); G = np.stack(np.gradient(gaussian_filter(F, .7), h), -1)

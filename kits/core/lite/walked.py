@@ -311,7 +311,8 @@ def exported(draft):
         if k not in made: made[k] = _model(files[k])
         t, s, roof = made[k]; size = [size]*3 if np.isscalar(size) else size; out.append(stand(k, t, s, (k, *((np.array(at)-O)/U), -turn, None, *size), roof))
     f = d/'heights.json'; g = json.loads(f.read_text()) if f.exists() else {}
-    if (d/'land.npz').exists() and not g: q = np.load(d/'land.npz'); g = dict(z=(q['z']-O[2])/U, x=(q['x']-O[0])/U, y=(q['y']-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
+    land = next((p for p in (d/'land.npz', d/'LAND.npz') if p.exists()), None)
+    if land and not g: q = np.load(land); up = np.argsort(q['y']); g = dict(z=(q['z'][up]-O[2])/U, x=(q['x']-O[0])/U, y=(q['y'][up]-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
     elif {'x0', 'y0', 'step', 'z'} <= set(g): g = dict(z=np.array(g['z'], float), y=g['y0']+np.arange(len(g['z']))*g['step'], x=g['x0']+np.arange(len(g['z'][0]))*g['step'])
     if 'x' in g:
         y, x = np.meshgrid(g['y'], g['x'], indexing='ij'); v = np.stack((x, y, g['z']), -1)
@@ -331,9 +332,9 @@ def _told(where, placed, seeds):
 def main(a):
     """The faults of one city's last export, printed; how many. What could not be walked is said, and an export of which nothing could be is a fault."""
     from pathlib import Path
-    d = Path(a[0]); d = d if (d/'refs.jsonl').exists() or (d/'rooms').is_dir() else Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'; bad = done = 0
+    d = Path(a[0]); d = d if (d/'refs.jsonl').exists() or (d/'refs').is_dir() or (d/'rooms').is_dir() else Path(__file__).resolve().parents[3]/'cities'/a[0]/'draft'; bad = done = 0
     lack = lambda where, gone: gone and print(f'{where}no model of ours for', len(gone), 'kinds of thing placed:', ', '.join(sorted(gone)[:6]))
-    if (d/'refs.jsonl').exists():
+    if (d/'refs.jsonl').exists() or (d/'refs').is_dir():
         placed, seeds, gone = exported(d); lack('', gone)
         if any(len(p['drawn']) for p in placed if p['name'] != 'the ground'): bad += _told('', placed, seeds); done += 1
         else: print('the outside is not walked: none of its models is in this export')

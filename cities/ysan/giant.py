@@ -10,6 +10,7 @@ import numpy as np
 import form
 from form import ball, both, box, less, limb, soft
 from stock import SEA
+from lite import collide       # after stock, which knows where the shared code lies
 
 SHO = np.array([7.3, -3.0, 16.9])       # a shoulder's middle (x mirrored)
 HIP, KNEE, FOOT = np.array([5.3, -.6, 4.3]), np.array([6.6, 9.8, 11.7]), np.array([6.5, 11.4, 1.2])
@@ -286,8 +287,7 @@ def solids(M):
     t, l, a, g = (H[k] for k in H)
     M_ = {k: M[k] for k in H}
     M_["GiantTrunk"].solid((0, -2.85, 3.), (14.0, 7.9, 6.4))
-    t += [bar((0, -2.8, 6), (0, -3.1, 11), (11.0, 7.2), (11.3, 7.0), (0, 1, 0)), bar((0, -3.1, 11), (0, -3.2, 18.4), (11.6, 7.0), (13.4, 6.8), (0, 1, 0)),
-          bar((3.0, -3.2, 17.3), (8.6, -3.2, 17.3), (5.6, 4.4), (5.6, 4.4)), bar((-3.0, -3.2, 16.9), (-8.6, -3.2, 16.9), (5.6, 4.4), (5.6, 4.4)),
+    t += [bar((0, -2.8, 6), (0, -3.1, 11), (11.0, 7.2), (11.3, 7.0), (0, 1, 0)), bar((0, -3.1, 11), (0, -3.4, 18.4), (11.6, 7.0), (12.0, 5.8), (0, 1, 0)),
           bar(SHO, SHO+(1., 2.9, -4.6), (5.4, 5.2), (4.3, 4.2), (0, 1, 0))]
     t.append(bar((1.0, -3.1, 19.6), (7.4, -3.2, 17.4), (5.0, 4.0), (4.4, 3.7)))
     x, y, z, w, e = HOLE
@@ -298,24 +298,28 @@ def solids(M):
     for s in (-1, 1):
         m = np.array([s, 1, 1])
         l += [bar(HIP*m, KNEE*m+(0, -.8 if s < 0 else .6, -.3 if s < 0 else .2), (4.9, 5.0), (4.2, 4.2))]
-        l += within(lambda P, s=s: leg(P, s), (min(s*2.5, s*10.5), 6.6, 1.6), (max(s*2.5, s*10.5), 17, 14.4), 2, (1.6, 2.3, 3., 3.8, 4.8, 6., 7.8, 9.8, 12., 14.4))
+        l += within(lambda P, s=s: leg(P, s), (min(s*2.5, s*10.5), 6.6, 1.6), (max(s*2.5, s*10.5), 14.6, 14.4), 2, (1.6, 2.3, 3., 3.8, 4.8, 6., 7.8, 9.8, 12., 14.4))
         l += within(lambda P, s=s: leg(P, s), (min(s*2, s*12), 7, -1.4), (max(s*2, s*12), 20, 2.4), 1, (7, 9.4, 11.8, 13., 14.6))
         for i in (-1, 0, 1):       # each toe by itself: a foot goes between them
             c = FOOT*m+(i*1.6, 3.4, -.25)
             l += within(lambda P, c=c, i=i: np.minimum(limb(P, c, c+(i*.35, 2.4, -.1), (1.45, 1.9), (1.2, 1.4), .55), limb(P, c+(i*.35, 2.1, .1), c+(i*.6, 4., -.75), (.8, 1.05), (.18, .24), .12)), c-(1.8, 1.2, 1.4), c+(1.8, 4.2, 1.2), 1, (c[1]-.4, c[1]+1.1, c[1]+2.3, c[1]+4.))
-    M_["GiantLegs"].solid((0, 5.2, LAP/2-.6), (8.2, 9.4, LAP+1.2))
+    M_["GiantLegs"].solid((0, 4.95, LAP/2-.6), (8.2, 8.9, LAP+1.2))
     l += [bar((-3.95, 11.0, 13.85), (-5.7, 10.9, 8.0), (3.0, 1.75), (1.2, 1.3), (0, 1, 0)), bar(REST[0], REST[1], (3.2, 3.0), (2.6, 2.0)), bar(REST[1]+(0, -.4, 0), REST[1]+(-.2, 3.4, -.1), (3.0, 1.8), (4.0, 1.4)),
           bar(REST[1]+(-.2, 4.2, .2), REST[1]+(-.2, 4.6, -3.9), (4.8, 1.3), (4.6, .9), (0, 1, 0))]
     M_["GiantLegs"].solid((-6.6, 11.1, 13.4), (4.2, 2.3, 1.1))
     for (p, q, w), low in ((FLIGHTS[1], (4., 9.9)), (FLIGHTS[2], (10.5, 11.))):
         p, q = np.array(p), np.array(q)
         l.append([np.array([v[0]+s*w/2, v[1], z]) for v, z0 in ((p, low[0]), (q, low[1])) for s in (-1, 1) for z in (z0, v[2]-.05)])
-    a += [[np.array([x, y, z]) for y, top in ((5.9, 17.52), (-1.6, 19.12)) for x in (-9.0, -5.5) for z in (top-3.3, top)],
-          bar(ELBOW+(-.2, .6, .0), ELBOW+(WRIST-ELBOW)*.18, (4.0, 3.6), (4.2, 4.), (0, 1, 0))]
+    a += [bar(ELBOW+(-.2, .6, .0), ELBOW+(WRIST-ELBOW)*.18, (4.0, 3.6), (4.2, 4.), (0, 1, 0))]
     a += within(arm, (-16.6, 4.5, .4), (-5, 13.6, 13.6), 2, (.4, 1.8, 3.2, 5.2, 7.4, 9.6, 11.6, 13.6))
+    for rows, lo, hi in ((a, (-10.9, -7.2, 14.2), (-3.4, 6.6, 19.6)), (t, (3.4, -7.2, 14.2), (10.9, .6, 19.6))):       # the shoulders, the finished one with the way along its arm
+        G = [np.arange(u, v, .1) for u, v in zip(lo, hi)]
+        F = whole(np.stack(np.meshgrid(*G, indexing="ij"), -1).reshape(-1, 3)).reshape([len(g) for g in G])
+        for i in range(3):
+            np.moveaxis(F, i, 0)[[0, -1]] = np.maximum(np.moveaxis(F, i, 0)[[0, -1]], .01)
+        rows += collide.follow(F, G, tol=.12, limit=10)
     p, q, w = FLIGHTS[3]
     t.append([np.array([v[0], v[1]+s*w/2, z]) for v in (p, q) for s in (-1, 1) for z in (18., v[2]-.05)])
-    M_["GiantArm"].solid((-6.9, -3., 18.2), (4.2, 2.8, 1.8))
     x, y, _ = PALM
     M_["GiantArm"].solid((x+.2, y, -.2), (8.9, 8.7, 1.8))
     M_["GiantArm"].solid((x-4.6, y, 1.0), (1.4, 9.0, 1.8))

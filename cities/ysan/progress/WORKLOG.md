@@ -70,3 +70,8 @@ The two rooms were measured against `docs/rooms-for-furnishing.md`. The divers' 
 - `main` now has a check of the walk. It found solids in the way at the giant's shins, feet and leaning arm: straight blocks, wider than the curved stone they stood for. They are now cut from the form itself (`giant.within`), so they cannot stand outside it, and each toe has its own.
 - The tent platforms' solid is as deep as their beams, no deeper. The check still lists one, because its rays pass between the boards.
 - No drawn stone changed.
+
+## 25 December, floors nobody can see
+
+- `main`'s new check found solid with nothing drawn at the giant's lap, both feet and both shoulders. The shoulders are now cut from the finished form by the shared `collide.follow`; the lap ends at its stone; the shin's solid stops where the toes begin.
+- `walked.py ysan` finds no such floor. Picture: `solids/giant-foot.jpg`. No drawn stone changed.
