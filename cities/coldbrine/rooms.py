@@ -44,7 +44,10 @@ def vault(M, R, X, Y, wall, high, mat, step=1.15, ribs=TARRED, col=.6):
     for t in (.26, .5, .74):
         for q in ((-1, 1) if t < .74 else (-1, 1)):
             y = q*Y*(1-t)*1.2
-            tube(M, OLD, [np.array([x, y, arch(y, Y, wall, high)-.02]) for x in np.linspace(-X, X, 5)], .045, 6, .5)
+            zs = [arch(v, Y, wall, high) for v in ys]         # under the boards as they really lie, clear of them all along
+            e = (np.interp(y+.05, ys, zs)-np.interp(y-.05, ys, zs))/.10
+            o = np.array([0, e, -1.])/math.hypot(e, 1)*.034
+            tube(M, OLD, [np.array([x, y, np.interp(y, ys, zs)])+o for x in np.linspace(-X, X, 5)], .036, 7, .42 if mat == "reed" else .30)
     return xs
 
 
@@ -91,7 +94,7 @@ def doorway(M, R, door, Y, S=TARRED):
     side, x, w, h = door
     door_frame(M, R, x, side*(Y-.02), -side, w, h, S=S, deep=.26)
     e = [(x-w/2-.2, side*(Y+.20), 0), (x+w/2+.2, side*(Y+.20), 0), (x+w/2+.2, side*(Y+.20), h+.15), (x-w/2-.2, side*(Y+.20), h+.15)]
-    _poly(M, TAR, e, (0, -side, 0), (.01, .01, .01), [(0, .9), (.1, .9), (.1, .95), (0, .95)])
+    _poly(M, TAR, e, (0, -side, 0), (.01, .01, .01), [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)])
 
 
 def earth(M, X, Y, tint, bumps=.02, worn=(), mat=FLOOR):
@@ -139,7 +142,7 @@ def pan(M, R, g, i, x):
     for k in range(4):                                     # what is left of the fuel
         a = R.uniform(-.5, .5)
         yy = y-d/2+.15+k*.62
-        tube(M, OLD, [np.array([x-.33, yy+a*.3, .08]), np.array([x+.30, yy-a*.3, .13])], [.055, .045], 6, .22, cap=True)
+        tube(M, OLD, [np.array([x-.33, yy+a*.3, .08]), np.array([x+.30, yy-a*.3, .13])], [.055, .045], 8, .16, cap=True)
     # the tray
     z0, z1 = top-.30, top
     A = lambda k, z, o=0.: [np.array([x+sx*(w/2-k), y+sy*(d/2-k), z]) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
@@ -179,6 +182,13 @@ def pan(M, R, g, i, x):
         L, ww = R.uniform(.12, .34), R.uniform(.05, .12)
         run = [p-o*.10+[0, 0, .01], p-o*.01+[0, 0, .012], p+o*.012-[0, 0, .05], p-o*.004-[0, 0, L*.6], p-o*.012-[0, 0, L]]       # over the rim and down the iron
         salt.crust(M, run, [(0, 0, 1), o*.5+[0, 0, .8], o, o, o], ww*np.array([.9, 1.1, 1., .7, .38]), [.03, .045, .05, .045, .03], sink=.03, seed=k+i*11)
+    for k in range(4):                                     # and all along the rim it has boiled over, thick here and thin there
+        a, b = up[k], up[(k+1) % 4]
+        T_ = np.linspace(R.uniform(.02, .10), R.uniform(.86, .98), 11)
+        o = np.array([-(b-a)[1], (b-a)[0], 0])/np.linalg.norm(b-a)
+        ww = np.array([R.uniform(.022, .060) for _ in T_])
+        ww[[0, -1]] = .015
+        salt.crust(M, [a+(b-a)*t+o*.028+[0, 0, .001] for t in T_], (0, 0, 1), ww, ww*.55, sink=.012, seed=k+i*17+400)
     M.solid((x, y, (z0+z1)/2), (w+.06, d+.06, .32))
     FIRES.setdefault("PanHouse", []).append(dict(id=f"trench-{i+1}", kind="cook" if i != 4 else "coals", at=[round(x, 3), round(y-.35, 3), .06], width=.95, light=i in (0, 2, 3, 5), fixture="built in", **({} if i in (0, 2, 3, 5) else dict(why="the trench beside it lights the same boards"))))
 
@@ -202,11 +212,16 @@ def pan_house():
             M.solid((x, s*(Y-.13), W/2), (.2, .2, W))
             craft.member(M, (x, s*(Y-.15), W-.75), (x, s*(Y-.75), W+.05), .10, .13, TARRED, "beam1", up=(1, 0, 0), col=.7)
         craft.bent(M, curve([(x, -Y+.05, W+.05), (x, 0, W+.16), (x, Y-.05, W+.05)], 4), .20, .24, TARRED, "beam1", arris=.02, col=.75)
-        for k in range(R.randrange(3, 6)):                  # salt that hangs under them, in short thick teeth
-            y = R.uniform(-1.2, 2.4)
-            L = R.uniform(.08, .30)
-            e = R.uniform(.6, 1.3)
-            tube(M, CRUST, [np.array([x+R.uniform(-.05, .05), y, W+.10]), np.array([x+.01, y, W-.01]), np.array([x, y+.012*e, W-.02-L*.3]), np.array([x, y, W-.02-L*.65]), np.array([x, y, W-.02-L])], [.085*e, .070*e, .042, .026, .005], 6, 1., lumps=.16, u=y)
+        under = lambda y: W+.05+.11*(1-(y/Y)**2)-.125
+        y0 = R.uniform(-1.9, -1.2)
+        for span in (R.uniform(1.3, 1.9), R.uniform(1.2, 1.7)):       # salt that has dried along the belly of the beam, and hangs from it in short thick teeth
+            ys = np.linspace(y0, y0+span, 8)
+            salt.crust(M, [np.array([x+.012*math.sin(q*7), q, under(q)]) for q in ys], (0, 0, -1), .085*np.array([.45, .9, 1.05, .9, 1.1, .95, .8, .4]), .045*np.array([.5, 1., 1.2, .9, 1.2, 1., .8, .5]), sink=.05, seed=int(100+x*10+y0*7))
+            for q in ys[1:-1:2]:
+                y, L, e = q+R.uniform(-.06, .06), R.uniform(.06, .22), R.uniform(.7, 1.2)
+                b = under(y)
+                tube(M, CRUST, [np.array([x, y, b+.03]), np.array([x, y, b-.03]), np.array([x, y+.01*e, b-.05-L*.35]), np.array([x, y, b-.05-L*.7]), np.array([x, y, b-.05-L])], [.080*e, .068*e, .040*e, .023*e, .004], 7, 1., lumps=.16, u=y)
+            y0 += span+R.uniform(.12, .45)
     M.hull([(x, y, z) for x in (-X, X) for y, z in ((-Y, W), (Y, W), (0, W+H), (0, W+H+.2), (-Y, W+.2), (Y, W+.2))]) if False else None
     for i, x in enumerate(PAN["x"]):
         pan(M, R, g, i, x)
@@ -220,7 +235,7 @@ def pan_house():
         M.grid(WALL, G, np.array([[(a*.10+x, z/4.) for a in A] for z in Z]), np.array([.5, .72, .8, .7, .5, .3])[:, None].repeat(13, 1), True)
         M.solid((x, y, 2.2), (1.15, 1.1, 4.4))
         craft.member(M, (x-.36, y-.60, .92), (x+.36, y-.60, .92), .20, .16, WALL_STOCK, "all", col=.8)
-        _poly(M, TAR, [(x-.26, y-.665, .05), (x+.26, y-.665, .05), (x+.26, y-.64, .84), (x-.26, y-.64, .84)], (0, -1, 0), (.012, .011, .010), [(0, .9), (.1, .9), (.1, .95), (0, .95)])
+        _poly(M, TAR, [(x-.26, y-.665, .05), (x+.26, y-.665, .05), (x+.26, y-.64, .84), (x-.26, y-.64, .84)], (0, -1, 0), (.012, .011, .010), [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)])
         lump(M, R, (x-.6, y-.5, 0), .3, .10)
     # the drying shelf along the back wall: slats that slope, white with what has drained
     for a, b in ((-3.5, -.6), (1.0, 3.3)):
@@ -336,6 +351,12 @@ def hut():
             for z in (.45, 1.25, 2.1):
                 craft.turned(M, (x, y, z-.07), (0, 0, 1), [(0, .12), (.04, .155), (.10, .155), (.14, .12)], TARRED, "beam1", 8)
     craft.bent(M, curve([(0, -Y+.05, W), (0, 0, W+.20), (0, Y-.05, W)], 4), .18, .22, TARRED, "beam1", arris=.02, col=.9)
+    for s_ in (-1, 1):
+        if s_ == H_DOOR[0] and abs(H_DOOR[1]) < H_DOOR[2]/2+.25:
+            continue
+        craft.member(M, (0, s_*(Y-.11), 0), (0, s_*(Y-.11), W-.07), .19, .19, TARRED, "beam0", col=.85, arris=.02)
+        craft.member(M, (0, s_*(Y-.18), W-.62), (0, s_*(Y-.62), W-.02), .10, .13, TARRED, "beam1", up=(1, 0, 0), col=.8)
+        M.solid((0, s_*(Y-.11), W/2), (.2, .2, W))
     # his stove: a belly of clay on a slab, its pipe up through the roof
     x, y = STOVE
     ring = [(x+.62*math.cos(t)*(1+.05*math.sin(3*t)), y+.60*math.sin(t)*(1+.05*math.cos(2*t)), .07) for t in np.linspace(0, math.tau, 12)[:-1]]
@@ -344,12 +365,18 @@ def hut():
         a, b = np.array(a), np.array(b)
         q = [a-[0, 0, .08], b-[0, 0, .08], b, a]
         M.quad(WALL, *q, None, .55)
-    prof = [(.30, .06), (.42, .22), (.46, .45), (.42, .70), (.28, .95), (.17, 1.10), (.14, 1.4), (.125, 2.6), (.12, 3.9)]
+    prof = [(.30, .06), (.42, .22), (.46, .45), (.42, .70), (.28, .95), (.17, 1.10), (.14, 1.4), (.125, 2.6), (.12, 4.6)]
     A = np.linspace(0, math.tau, 17)
     G = np.array([[(x+r*(1+.03*math.sin(3*a+h*4))*math.cos(a), y+r*(1+.03*math.sin(2*a+h*3))*math.sin(a), h) for a in A] for r, h in prof])
     G[:, -1] = G[:, 0]
-    clay = np.array((.56, .36, .25))
+    clay = np.array((.36, .245, .18))
     M.grid(FLOOR, G, np.array([[(a*.12, h*.3) for a in A] for r, h in prof]), np.array([.5, .8, 1., 1., .9, .7, .8, .7, .4])[:, None, None]*clay*np.ones((1, 17, 1)), True)
+    zr = arch(y, Y, W, H)                                   # where the pipe goes through the boards: a square of iron, and clay daubed round
+    tilt = (arch(y+.2, Y, W, H)-arch(y-.2, Y, W, H))/.4
+    sq = [(x+u*.27, y+v*.27, zr-.035+tilt*v*.27) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    r_ = RUST.rows["plate"]
+    _poly(M, RUST.mat, sq, (0, 0, -1), .6, [(u*.5, 1-(r_[0]+.01+(r_[1]-r_[0]-.02)*v)) for u, v in ((0, 0), (0, 1), (1, 1), (1, 0))])
+    hoist.ring(M, (x, y, zr-.06), (0, 0, 1), .155, .035, .05, FE, "bar", n=16)
     for z in (.70, 1.10):
         r = float(np.interp(z, [h for _, h in prof], [r for r, _ in prof]))
         hoist.ring(M, (x, y, z), (0, 0, 1), r+.012, .012, .035, RUST, "strap", n=16)
@@ -357,8 +384,13 @@ def hut():
     s = np.array([-d[1], d[0], 0])
     c = np.array([x, y, .36])+d*.462
     e = [c+s*(.155*math.cos(t))+np.array([0, 0, .145*math.sin(t)]) for t in np.linspace(0, math.tau, 13)[:-1]]
-    _poly(M, TAR, e, d, (.02, .014, .01), [(.01, .9)]*12 if False else [(.05+.04*math.cos(t), .92+.02*math.sin(t)) for t in np.linspace(0, math.tau, 13)[:-1]])
-    craft.rope(M, [q+d*.012 for q in (*e, e[0])], .028, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", sides=6, col=(.42, .27, .19), tail=False)
+    _poly(M, TAR, e, d, (.02, .012, .008), [(.05+.0004*math.cos(t), .92+.0004*math.sin(t)) for t in np.linspace(0, math.tau, 13)[:-1]])
+    k_ = [c+d*.004+s*(.125*math.cos(t))+np.array([0, 0, -.045+.062*math.sin(t)*(1. if math.sin(t) < 0 else .45)]) for t in np.linspace(0, math.tau, 11)[:-1]]      # a bank of coals behind the lip
+    _poly(M, PANE, k_, d, (1., .30, .07), [(.02+.01*math.cos(t), .02+.01*math.sin(t)) for t in np.linspace(0, math.tau, 11)[:-1]])
+    for t in range(7):
+        q = c+d*.012+s*R.uniform(-.09, .09)+np.array([0, 0, R.uniform(-.085, -.03)])
+        craft.member(M, q-s*.018, q+s*.018+[0, 0, R.uniform(-.012, .012)], .030, .012, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", col=.05, arris=0.)
+    craft.rope(M, [q+d*.012 for q in (*e, e[0])], .030, craft.Stock(FLOOR, {"rope": (0, .2), "bar": (0, .2)}, 4., "stone"), "bar", sides=8, col=(.15, .10, .075), tail=False)
     M.solid((x, y, .5), (.86, .86, 1.0))
     M.solid((x, y, .035), (1.2, 1.16, .07))
     FIRES.setdefault("Hut", []).append(dict(id="stove", kind="shut", fixture="built in", at=[round(float(v), 3) for v in c], light=False, why="a slit of glow only"))
@@ -376,12 +408,18 @@ def hut():
         craft.pin(M, (x, Y-.05, 1.67), (x, Y-.21, 1.72), .016, O, "end", sides=6, heads=(False, True))
     hoist.hook(M, (-2.15, Y-.10, 1.58), .035, .008, FE, "bar")
     # one crab's shell plate over the bed's head, salt on its edge
-    q = np.array([X-.10, -1.05, 1.72])
-    A = np.linspace(0, math.tau, 19)
-    G = np.array([[q+np.array([-.20*math.cos(k*math.pi/2)-.0, .52*math.sin(k*math.pi/2)*math.cos(a)*(1+.05*math.cos(9*a)), .36*math.sin(k*math.pi/2)*math.sin(a)*(1+.06*math.cos(7*a))]) for a in A] for k in (.02, .4, .75, 1.)])
+    q = np.array([X-.055, -1.05, 1.72])
+    A = np.linspace(0, math.tau, 33)
+    fan = lambda a: 1+.030*math.cos(16*a)+.05*math.cos(2*a)
+    prof = [(.03, .175), (.25, .170), (.50, .148), (.74, .105), (.90, .058), (.985, .026), (1., .008), (.95, -.012)]
+    G = np.array([[q+np.array([-h*(1+(.10*math.cos(16*a)+.05*math.sin(5*a))*min(1, k*1.6)), .50*k*fan(a)*math.cos(a), .35*k*fan(a)*math.sin(a)+(.03*k if math.sin(a) > 0 else 0)]) for a in A] for k, h in prof])
     G[:, -1] = G[:, 0]
     f = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[0] > 0
-    M.grid(FLOOR, G, np.array([[(a*.1, k*.2) for a in A] for k in range(4)]), np.array([1., .85, .7, 1.25])[:, None, None]*np.array((.50, .28, .20))*np.ones((1, 19, 1)), True, flip=bool(f))
+    red = np.array((.30, .125, .075))
+    C = np.array([[red*k*(1+.22*math.cos(16*a))+np.array((.34, .32, .29))*w for a in A] for k, w in ((.75, 0), (.95, 0), (1.05, 0), (.85, .02), (1., .10), (1.1, .45), (1., .55), (.4, .1))])
+    M.grid(FLOOR, G, np.array([[(.5+k*.16*math.cos(a), .5+k*.12*math.sin(a)) for a in A] for k, h in prof]), np.clip(C, 0, 1), True, flip=bool(f))
+    for y in (-.22, .22):
+        craft.pin(M, (X-.01, q[1]+y, q[2]+.27), (X-.17, q[1]+y, q[2]+.31), .016, O, "end", sides=6, heads=(False, True))
     return M
 
 
@@ -421,7 +459,7 @@ def shed():
             for z in (.45, 1.05, 1.68):
                 tube(M, OLD, [np.array([*(p+d*s+o*.085), z+.015*math.sin(s*2.3+z)]) for s in np.linspace(s0+.02, s1-.02, 4)], .028, 5, .65)
                 for s in np.linspace(s0+.3, s1-.3, max(2, round((s1-s0)/.95))):
-                    wind(M, (*(p+d*s+o*.07), z), (*d, 0), .10, .12, 2, .010, ROPE)
+                    wind(M, (*(p+d*s+o*.080), z+.015*math.sin(s*2.3+z)), (*d, 0), .068, .068, 3, .009, ROPE)
         for s in np.linspace(0, L, round(L/2.1)+1)[:-1]:
             if gap and gap[0]-.1 < s < gap[1]+.1:
                 continue
@@ -446,23 +484,23 @@ def shed():
     craft.rope(M, [np.array([-1.45, 0, 1.95]), np.array([-.7, 0, 1.86]), np.array([0, 0, 1.83]), np.array([.7, 0, 1.86]), np.array([1.45, 0, 1.95])], .012, ROPE)
     # old reed under each of the six, trodden to the shape of who lies there, and a sill of split logs at their feet
     for i, (x, y) in enumerate(MATS):
-        for k in range(26):
-            u, v = R.gauss(0, .30), R.uniform(-.98, .98)
-            r = R.uniform(.25, .5)
-            t = R.uniform(-.7, .7)+(math.pi/2 if R.random() < .4 else 0)
-            p, q = np.array([x+u-r*math.cos(t), y+v-r*math.sin(t), .015+.05*R.random()]), np.array([x+u+r*math.cos(t), y+v+r*math.sin(t), .015+.04*R.random()])
-            p[:2], q[:2] = np.clip(p[:2], (x-.60, y-1.03), (x+.60, min(y+1.08, Y-.08))), np.clip(q[:2], (x-.60, y-1.03), (x+.60, min(y+1.08, Y-.08)))
-            n = np.array([-(q-p)[1], (q-p)[0], 0])
-            n = n/max(np.linalg.norm(n), 1e-6)*R.uniform(.05, .10)
-            c = R.uniform(.55, .95)
-            v0 = 1-(a+R.uniform(.01, (b-a)*.6))
-            e = [p-n, q-n, q+n, p+n]
-            uv = [(0, v0-.05), (r, v0-.05), (r, v0), (0, v0)]
-            if np.cross(e[1]-e[0], e[2]-e[0])[2] < 0:
-                e, uv = e[::-1], uv[::-1]
-            M.quad(FIBRE, *e, uv, (c, c*.94, c*.80))
-        bed = [(x+.60*math.copysign(abs(math.cos(t))**.5, math.cos(t)), y+1.04*math.copysign(abs(math.sin(t))**.5, math.sin(t)), .012) for t in np.linspace(0, math.tau, 17)[:-1]]
-        _poly(M, FIBRE, bed, (0, 0, 1), (.46, .42, .33), [(q[1]/2., 1-(a+.01+(b-a-.02)*(q[0]-x+.62)/1.24)) for q in bed])
+        a, b = ROW["thatch"]
+        hx, y0, y1 = R.uniform(.52, .58), y-1.0+R.uniform(0, .08), min(y+1.03, Y-.14)
+        U_, V_ = np.linspace(-1, 1, 11), np.linspace(-1, 1, 13)
+        skew, ph = R.uniform(-.05, .05), R.uniform(0, 6)
+        lie = lambda u, v: .10*(1-abs(u)**5)*(1-abs(v)**9)*(1-.42*math.exp(-(u/.52)**2-((v+.05)/.62)**2))+.05*math.exp(-((v-.82)/.15)**2-(u/.7)**4)
+        rim = lambda u, v: 1+.045*math.sin(v*9+ph)*abs(u)**3
+        G = np.array([[(x+u*hx*rim(u, v)+skew*v, (y0+y1)/2+v*(y1-y0)/2*(1+.02*math.sin(u*7+ph)), .012+lie(u, v)+.006*math.sin(u*9+v*13+ph)*(abs(u) < .9 and abs(v) < .95)) for u in U_] for v in V_])       # a pad of old reed, trodden hollow where one lies, higher at the head
+        th = R.uniform(.62, .85)
+        C = np.array([[th*(1-.35*max(abs(u), abs(v))**6-.18*math.exp(-(u/.5)**2-(v/.6)**2)) for u in U_] for v in V_])[..., None]*np.array((1., .94, .80))
+        M.grid(FIBRE, G, np.array([[(q[1]/2., 1-(a+.01+(b-a-.02)*(u+1)/2)) for u, q in zip(U_, row)] for row in G]), C, True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0))
+        for k in range(30):                                  # loose stalks at its edge, lying as they were laid
+            sd = R.choice((-1, 1))
+            t = math.pi/2+R.gauss(0, .30)
+            c_ = np.array([x+sd*hx*R.uniform(.82, 1.04), R.uniform(y0+.2, y1-.25)])
+            r = R.uniform(.14, .30)
+            e_ = np.array([math.cos(t), math.sin(t)])*r
+            craft.member(M, (*(c_-e_), .016), (*(c_+e_), .022+.02*R.random()), .011, .008, craft.Stock(FIBRE, {"r": (a+.02, a+.03)}, 2., "wood"), "r", col=R.uniform(.6, .95), arris=0.)
     for x0, x1 in ((-4.0, -1.35), (-1.25, 1.35), (1.45, 4.0)):
         tube(M, OLD, [np.array([x0, .21, .055]), np.array([(x0+x1)/2, .20, .07]), np.array([x1, .21, .055])], .07, 7, .75, cap=True)
     # one lamp that is theirs: a lump of salt on the sill by the door, burning whatever drips from the pan-house lamps
@@ -470,7 +508,12 @@ def shed():
     n = len(mine.LAMPS)
     mine.lamp(M, g, (-.35, -Y+.42, .47))
     p = mine.LAMPS.pop()
-    stone(M, (-.35, -Y+.42, .20), (.42, .40, .52), R, .8)
+    A = np.linspace(0, math.tau, 8)                         # it stands on a block of old salt with a flat foot and a flat top
+    k_ = [R.uniform(.90, 1.10) for _ in A[1:]]
+    k_.append(k_[0])
+    G = np.array([[(-.35+r*k_[i]*math.cos(a), -Y+.42+r*k_[i]*math.sin(a), z) for i, a in enumerate(A)] for z, r in ((-.03, .275), (.10, .270), (.34, .245), (.44, .225), (.468, .19))])
+    M.grid(SALT, G, np.array([[(i*.09, z*.4) for i in range(8)] for z in (0, .13, .37, .47, .52)]), np.array([.45, .75, .95, 1.1, 1.15])[:, None, None]*np.array((.46, .42, .39))*np.ones((1, 8, 1)), False)
+    M.poly(SALT, G[-1, :-1], None, (.50, .46, .42))
     M.solid((-.35, -Y+.42, .23), (.42, .40, .47))
     FIRES.setdefault("Shed", []).append(dict(id="lamp", kind="candle", at=[round(float(v), 3) for v in p], light=True, shadow=True, fixture="built in"))
     return M
@@ -529,7 +572,7 @@ def scene(room):
     q = models(room)
     lights = LIGHTS[room]+[dict(at=l["at"], colour=(1., .52, .22) if l["kind"] != "candle" else (1., .62, .30), watts=(200. if l["kind"] != "candle" else 95.), soft=.10, radius=l["radius"]) for l in fire.lights(q["fires"])]
     if room == "Hut":
-        lights.append(dict(at=(1.05, .45, .42), colour=(1., .42, .15), watts=60., soft=.08))
+        lights.append(dict(at=(.72, .40, .40), colour=(1., .42, .15), watts=42., soft=.12))
     return dict(pieces={k: m.merged() for k, m in meshes(room).items()}, placed=placed(room), fires=q["fires"], lights=lights, ambient=AMBIENT[room], views=VIEWS[room], haze=0., exposure=1.0)
 
 

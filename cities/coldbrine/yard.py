@@ -27,7 +27,7 @@ def ground(n, x, y):
 
 def dark(M, a, b, c, d):
     """The blackness of a passage: a face with no light in it."""
-    M.quad(TAR, a, b, c, d, [(0, .9), (.1, .9), (.1, .95), (0, .95)], (.010, .010, .011))
+    M.quad(TAR, a, b, c, d, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.010, .010, .011))
 
 
 # ---- roofs ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -330,6 +330,7 @@ def leaf(w, h, S=T, kind="plank", seed=1):
             q = w-x
         craft.member(M, (x+q/2, 0, .015+R.uniform(0, .012)), (x+q/2, 0, h-.012-R.uniform(0, .012)), q-.006, .048, S, f"board{R.randrange(4)}", up=(0, 1, 0), col=R.uniform(.65, .95), seed=R.randrange(99), arris=.005)
         x += q
+    craft.member(M, (w/2, 0, .02), (w/2, 0, h-.02), w-.03, .012, S, "board0", up=(0, 1, 0), col=.35, arris=0.)      # tongues: no light comes through the joints
     for z in (.32, h-.34):
         craft.member(M, (.03, -.045, z), (w-.03, -.045, z+R.uniform(-.01, .01)), .04, .15, S, "board2", col=.8, arris=.006)
         from lite import ironwork
@@ -540,7 +541,7 @@ def headframe():
     bucket(M, R, b)
     craft.rope(M, [np.array([b[0], 0, z]) for z in (3.25, 2.7, 2.12)], .030, ROPE)
     wind(M, (b[0], 0, 2.22), (0, 0, 1), .085, .085, 5, .012, ROPE)
-    hoist.hook(M, (b[0], 0, 2.05), .065, .014, RUST, "bar")
+    hoist.hook(M, (b[0], 0, 2.16), .075, .016, RUST, "bar")
     # the walls of the cut and what lies round it
     x0, x1, d = land.PIT["w"][0], land.PIT["w"][1], land.PIT["d"]-.55
     zf = land.PIT["z"]-land.YARD["Headframe"][3]
@@ -560,7 +561,7 @@ def headframe():
             for k, r in enumerate(e):
                 p = np.array([ax, ay])+u*t+o*(r+(.05*math.sin(t*3.1+k*2)+.05*math.sin(t*1.3+k) if 2 < k else 0))
                 e_ = g(*p)
-                z = -.30 if k == 0 else h-.03 if k == 1 else h+sag*.5 if k == 2 else h-.02+sag+.010*math.sin(t*4+k*3) if k < 5 else min(h-.05, max(e_+.015, h-.16)) if k == 5 else e_-.22
+                z = -.30 if k == 0 else h-.03 if k == 1 else h+sag*.5 if k == 2 else max(h-.02+sag+.010*math.sin(t*4+k*3), e_+.045) if k < 5 else max(h-.05, e_+.035) if k == 5 else min(h, e_)-.24
                 row.append((*p, z))
             G.append(row)
             C.append([.55, .85, 1., .92, .95, .82, .5])

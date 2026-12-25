@@ -74,7 +74,7 @@ def carved():
     """The whole hollow, remembered."""
     import hashlib
     from pathlib import Path
-    src = Path(__file__).read_text().split("# ---- what stands in it")[0]+Path(salt.__file__).read_text()
+    src = Path(__file__).read_text().split("# ---- what stands "+"in it")[0]+Path(salt.__file__).read_text()
     sig = hashlib.sha1(src.encode()).hexdigest()
     f = HERE/"draft"/"maps"/"mine-rock.pkl"
     if f.exists():
@@ -119,6 +119,9 @@ def carved():
     x0, x1, y0, y1 = ROOM
     way(U, NECK, 1.3, 2.5, .5)
     U.cut(lambda x, y, z: np.maximum(np.maximum(np.maximum(x0-x, x-x1), np.maximum(y0-y, y-y1)), z-.4-np.interp(y, [y0, y0+1.5, 3.5, 5.2, y1], [3.1, 3.9, 4.2, 4.6, 2.6])), lambda x, y: .4+np.interp(y, [4.5, 5.2, 6.4], [0, .35, 1.3])*(1+.3*np.sin(x*1.3)), ((x0-2, y0-2, 0), (x1+2, y1+2, 6.4)), 1., 3, .7)
+    X, Y, Z = np.meshgrid(*U.ax, indexing="ij")            # where the hall's corner came through into the passage there is rock again
+    np.maximum(U.F, (1.-np.sqrt(((X+27.45)/1.05)**2+((Y-4.15)/1.0)**2+((Z-1.7)/1.7)**2))*.9, out=U.F)
+    np.minimum(U.F, np.maximum(np.maximum(np.abs(X-2.2)-1.25-.10*np.sin(Z*3), np.abs(Z-5.5)-1.15-.08*np.sin(X*4)), np.maximum(-16.62-.07*np.sin(X*3+Z*2)-Y, Y+15.)), out=U.F)      # the place dressed back for the lamp on the stair
     V, T, deep, N = U.skin(74000)
     col = salt.colour(V, N, deep)
     q = dict(V=V, T=T, deep=deep, N=N, col=col, F=U.F.astype("f2"), lo=U.lo, h=U.h)
@@ -424,6 +427,16 @@ def sets(M, R, g):
             t += q+.04
 
 
+def seated(spots):
+    """Only the lumps that lie on something: none over the edge of a bench, and each let down to the lowest ground under it."""
+    out = []
+    for x, y, z, s in spots:
+        f = [floor_at(x+a*s*.42, y+b*s*.42, z+.35+.3*s) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7))]
+        if max(f)-min(f) < .5*s+.04:
+            out.append((x, y, min(f)-.01, s))
+    return out
+
+
 def broken(M, g):
     """Salt that has come down: against the walls' feet, on the older shaft's slope, at the working face."""
     U = rock()[1]
@@ -467,7 +480,12 @@ def broken(M, g):
         x, y = g.uniform(x0, x1), y0+abs(g.normal(0, .25))
         if U.at([(x, y, 1.4)])[0] < 0 and x > x0+1.6:
             spots.append((x, y, floor_at(x, y, 1.5)-.02, g.uniform(.1, .38)))
-    salt.cubes(M, spots, g)
+    x, y, a = DOOR                                          # what has come off the rough wall, on the floor at its foot
+    for u in (-1.35, -1.12, -1.5, 1.2, 1.42, 1.6, -1.25, 1.33):
+        p = np.array([x, y])+np.array([-math.sin(a), math.cos(a)])*u-np.array([math.cos(a), math.sin(a)])*g.uniform(.34, .62)
+        if U.at([(*p, 1.2)])[0] < 0:
+            spots.append((*p, floor_at(*p, 1.3)-.02, g.uniform(.12, .28)))
+    salt.cubes(M, seated(spots), g)
 
 
 def squared(M, g, p, yaw):
@@ -516,14 +534,6 @@ def rough_wall(M, R, g):
         if n[:2] @ d*side < 0:
             ring = ring[::-1]
         M.poly(WALL, ring, [(p[:2] @ s/4., p[2]/4.) for p in ring], (.66, .64, .62))
-        spots = []
-        for _ in range(46):
-            u, z = g.uniform(-1.9, 1.9), g.uniform(z0, 3.4)
-            if abs(u) < W/2+.32 and z < z0+H+.45:
-                continue
-            p = q(u, z, side*.25)
-            spots.append((*p, g.uniform(.12, .27)))
-        salt.cubes(M, spots, g, tint=(.60, .57, .53))
     for u in (-W/2-.08, W/2+.08):
         craft.member(M, q(u, z0-.05), q(u, z0+H), .19, .60, TARRED, "beam0", up=(*d, 0), col=.85, arris=.018) if False else craft.member(M, q(u, z0-.05), q(u, z0+H), .60, .19, TARRED, "beam0", up=(*s, 0), col=.85, arris=.018)
     craft.member(M, q(-W/2-.5, z0+H+.12), q(W/2+.5, z0+H+.14), .62, .26, TARRED, "beam1", col=.85, arris=.02)
@@ -581,9 +591,9 @@ def nest(M, g):
     M.grid(CRUST, G, G[..., :2]/3., np.array([.62, .82, .95, .8, .7, .7])[:, None].repeat(25, 1), True, flip=bool(up < 0))
     s = []
     for a in g.uniform(0, 6.28, 90):
-        r = g.normal(2.05, .22)
-        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.12*(.55-.45*math.sin(a-1.1)), g.uniform(.05, .22)))
-    salt.cubes(M, s, g)
+        r = g.normal(1.92, .13)
+        s.append((x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), floor_at(x+.2+r*math.cos(a), y+.4+.86*r*math.sin(a), 1.8)+.18*(.55-.45*math.sin(a-1.1)), g.uniform(.05, .15)))
+    salt.cubes(M, s, g, mat=CRUST, tint=(.88, .86, .83))
 
 
 ENDS = dict(shaft=(16.5, -4.75, 9.0, math.pi/2), older=(-47.3, 33.6, 3.0, math.pi), hole=(-43.9, -.75, .68, math.pi+.3))      # the three ways out: where, and the way one goes
@@ -602,7 +612,7 @@ def ends(M, R):
         e = [p+d*.30-s*(w+.6)-[0, 0, .2], p+d*.30+s*(w+.6)-[0, 0, .2], p+d*.30+s*(w+.6)+[0, 0, h+.7], p+d*.30-s*(w+.6)+[0, 0, h+.7]]
         if np.cross(e[1]-e[0], e[2]-e[0]) @ d > 0:
             e = e[::-1]
-        M.quad(TAR, *e, [(0, .9), (.1, .9), (.1, .95), (0, .95)], (.012, .013, .014))
+        M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.012, .013, .014))
 
 
 def pieces():
@@ -637,7 +647,10 @@ def pieces():
     sets(M, rand("mine sets"), g)
     ends(M, R)
     for p, w in (((-9.9, 7.75, 2.05), (.62, -.55)), ((-18.9, 11.35, 1.95), (.1, 1.)), ((-24., 12.75, 2.0), (-.2, 1.)), ((15.2, -7.4, 10.7), (1., .1)), ((8.6, -16.35, 7.1), (0., 1.)), ((2.4, -15.9, 5.9), (0., 1.)), ((-5.9, -12.9, 4.2), (.2, 1.))):
-        lamp(M, g, p, w)
+        o = unit(np.array([*w, 0.]))                        # up against the rock, wherever it is there
+        c = np.array(p)+o*.5
+        t = min(U.reach(c+[0, 0, h], -o, 2.) for h in (.0, .14, .28))
+        lamp(M, g, c-o*(t-.21), w)
     M = out["MineBroken"] = mesh.Mesh()
     broken(M, g)
     M = out["MineFace"] = mesh.Mesh()

@@ -115,29 +115,32 @@ def hollow():
     salt.heads(M, grown)
     salt.cubes(M, [(POOL[0]+POOL[2]*r*math.cos(a), POOL[1]+POOL[3]*r*math.sin(a), drop(U, POOL[0]+POOL[2]*r*math.cos(a), POOL[1]+POOL[3]*r*math.sin(a), 1.)-.01, g.uniform(.05, .22)) for a, r in zip(g.uniform(0, 6.28, 46), g.normal(1.3, .17, 46))], g, tint=(1., 1., .98))
     # the walls have wept: tongues of crust on the salt, thickest behind the pool
-    for i in range(70):
-        a = g.uniform(math.radians(200), math.radians(330)) if i < 30 else g.uniform(math.radians(60), math.radians(150))
-        z = g.uniform(.9, 2.1)
-        o = np.array([.4, 0., z])
-        d = np.array([math.cos(a), math.sin(a), 0.])
-        t = U.reach(o, d, 7.)
-        if t > 5.5:
+    way = lambda t: np.array([math.cos(t), math.sin(t), 0.])
+    zs = np.arange(2.7, .75, -.06)
+    made = 0
+    for i in range(420):
+        if made > 46:
+            break
+        a = g.uniform(math.radians(205), math.radians(296)) if i % 2 else g.uniform(math.radians(88), math.radians(152))
+        d = way(a)
+        t = np.array([U.reach((.4, 0., z), d, 7.) for z in zs])
+        edge = [k for k in range(1, len(zs)-6) if t[k] < 5.3 and t[k+2]-t[k] > .07 and t[k+1:k+6].min() > t[k]-.02]      # the lip of a ledge, with the rock standing back under it
+        if not edge:
             continue
-        p = o+d*t
-        L = min(z-.1, g.uniform(.4, 1.3))
-        run = []
-        for k in np.linspace(0, 1, 6):                       # where the rock steps back under it, it hangs clear; it never steps back with it
-            q = np.array([.4, 0., z-L*k])
-            t = min(U.reach(q, d, 7.), t+.03)
-            run.append(q+d*t)
-        if np.linalg.norm(np.diff(np.array(run), axis=0)[:, :2], axis=1).max() > .16:
+        k = edge[g.integers(len(edge))]
+        L = min(zs[k]-.15, g.uniform(.12, .62)*(.5+zs[k]/3.4))
+        p = np.array([.4, 0., zs[k]])+d*(t[k]+.05)
+        n = int(L/.06)
+        if (np.interp(np.linspace(zs[k], zs[k]-L, 6), zs[::-1], t[::-1]) < t[k]-.03).any():
             continue
-        r = g.uniform(.030, .075)*np.array([.55, 1.1, 1., .75, .5, .08])   # round all the way, so that it reads from the side as well
-        tube(M, CRUST, [q-d*rr*.35 for q, rr in zip(run, r)], r, 7, (.86, .85, .82), lumps=.16, u=i*.37)
+        r = g.uniform(.020, .050)
+        run = [p+d*.10+[0, 0, .16], p+[0, 0, .02], p-[0, 0, L*.12], p-[0, 0, L*.4], p-[0, 0, L*.72], p-[0, 0, L]]     # out of the rock by a wide root
+        tube(M, CRUST, run, r*np.array([2.4, 2.0, 1.25, .85, .52, .10]), 7, (.86, .85, .82), lumps=.16, u=i*.37)
+        made += 1
     # what the crab has pushed out of its hole, and its marks through it
     salt.cubes(M, [(x, y, drop(U, x, y, 1.6)-.02, .06+abs(g.normal(0, .17))) for x, y in zip(g.normal(-2.6, .5, 60), HOLE[1]+g.choice((-1, 1), 60)*g.normal(1.65, .3, 60)) if U.at([(x, y, .8)])[0] < -.05], g)
     e = [np.array([-5.0, HOLE[1]-1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, -.4]), np.array([-5.0, HOLE[1]+1.9, 3.]), np.array([-5.0, HOLE[1]-1.9, 3.])]
-    M.quad(TAR, *e, [(0, .9), (.1, .9), (.1, .95), (0, .95)], (.010, .010, .011))
+    M.quad(TAR, *e, [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.010, .010, .011))
     # solids: the walls in arcs, the roof, the floor
     B = np.radians(np.arange(38, 324, 26))
     for a, b in zip(B, B[1:]):
@@ -191,7 +194,7 @@ def adit():
                 tube(M, O.mat, [a, (a+b)/2+[0, 0, -.04], b], .065, 6, R.uniform(.6, .9), metres=2., around=.14, cap=True)
     for i, (a, b) in enumerate((((1.75, .35, .02), (1.45, 1.0, 1.75)), ((1.9, -1.55, .05), (1.35, -.55, .32)))):       # boards that once shut it, pulled off
         craft.member(M, a, b, .26, .04, O, f"board{i}", up=(1, 0, .2), col=.85)
-    M.quad(TAR, (-2.7, -1.9, -.3), (-2.7, 1.9, -.3), (-2.7, 1.9, 3.1), (-2.7, -1.9, 3.1), [(0, .9), (.1, .9), (.1, .95), (0, .95)], (.010, .010, .011))
+    M.quad(TAR, (-2.7, -1.9, -.3), (-2.7, 1.9, -.3), (-2.7, 1.9, 3.1), (-2.7, -1.9, 3.1), [(.05, .92), (.0505, .92), (.0505, .9205), (.05, .9205)], (.010, .010, .011))
     spots = []
     for _ in range(80):
         x, s = g.uniform(-.5, 5.2), g.choice((-1, 1))

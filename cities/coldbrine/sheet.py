@@ -42,7 +42,7 @@ def out(C, h, s, metres, kind, depth=1., a=None, g=None):
 def wall():
     c, h, s, m = masonry.stone(masonry.Stone(base=(84, 79, 74), pale=(98, 93, 86), joint=(52, 48, 45), others=(((70, 67, 66), .35), ((92, 83, 72), .25)), grain="quarry_wall", lay="slabs", slabs=210, gap=.018, deep=.030,
                                               proud=.018, tilt=.010, corner=.05, chips=.25, vary=.5, stain=.6, runs=.3, belly=.012, seed=4))
-    white = ease(noise(905, 2, 30, 1.3)+.6*noise(906, 20, 300, .8), .9, 2.1)         # salt that has come through the wall
+    white = ease(noise(905, 2, 30, 1.3)+.28*noise(906, 14, 120, 1.1), .5, 2.7)         # salt that has come through the wall
     return mix(c, A(.50, .48, .45), .7*white), h+.002*white, s, m, None, None
 
 

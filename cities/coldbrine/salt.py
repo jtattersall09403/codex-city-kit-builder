@@ -212,14 +212,14 @@ def cubes(M, spots, g, mat=SALT, tint=None):
     for x, y, z, s in spots:
         Q, T, E = _BROKEN[g.integers(len(_BROKEN))]
         d = s*np.array([1, g.uniform(.55, .95), g.uniform(.42, .78)])*.5
-        a, b, c = g.uniform(0, 6.28), g.uniform(-.28, .28), g.uniform(-.28, .28)
+        a, b, c = g.uniform(0, 6.28), g.uniform(-.11, .11), g.uniform(-.11, .11)
         ca, sa, cb, sb, cc, sc = np.cos(a), np.sin(a), np.cos(b), np.sin(b), np.cos(c), np.sin(c)
         R = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, cb, -sb], [0, sb, cb]]) @ np.array([[cc, 0, sc], [0, 1, 0], [-sc, 0, cc]])
         t = (TINTS[g.choice(6, p=SHARE)] if tint is None else np.asarray(tint))*g.uniform(.8, 1.1)
         P = (Q*d) @ R.T
         n = unit((E/d) @ R.T)
         keep = n[:, 2] > -.72                                # what it lies on is not made
-        P = P+[x, y, z-P[:, 2].min()-.30*d[2]*2]              # a third of it is in the ground
+        P = P+[x, y, z-P[:, 2].min()-.42*d[2]*2]              # two fifths of it are in the ground
         F = P[T[keep]]
         n = n[keep]
         axis = np.abs(n).argmax(1)

@@ -355,22 +355,23 @@ def floor(i):
         put(FLOOR, T, 0., shade(i, T[..., 0], T[..., 1]))
     else:
         Z = floor_z(i, T[..., 0], T[..., 1])
-        wet = np.clip((LEVEL[6]+.05-Z+.03*noise2(T[..., 0]*2.1, T[..., 1]*2.1, 71))/.11, 0, 1)[..., None]**1.3
+        wet = np.clip((LEVEL[6]+.05-Z+.05*noise2(T[..., 0]*2.1, T[..., 1]*2.1, 71))/.26, 0, 1)[..., None]**1.3
         put(CRUST, T, 0., (1-wet)*np.array((1., .995, .98))+wet*np.array((.66, .60, .56)))
     for (x, y, r, a) in holes:                              # a clean pointed pit with the salt pushed up round it, deeper on the side the leg leaned to
         z = float(floor_z(6, x, y))
         d = np.array([math.cos(a), math.sin(a)])
         gm = np.random.default_rng(int(abs(x)*1000+abs(y)*77))
-        R3 = [(ring(x, y, r, a, 1.75), 0.), (ring(x, y, r, a, 1.32), .030), (ring(x, y, r, a, .98), .006), (ring(x-d[0]*r*.5, y-d[1]*r*.5, r, a, .50), -.13)]
-        push = gm.uniform(-.2, 1.5, 8)                       # pushed up here, broken down there: no two alike
-        G = np.array([[(px-c[0]+(gm.normal(0, .014) if n else 0), py-c[1]+(gm.normal(0, .014) if n else 0), (float(floor_z(6, px, py)) if n == 0 else z+h*(push[e] if n < 3 else 1))) for e, (px, py) in enumerate(P)] for n, (P, h) in enumerate(R3)])
+        R3 = [(ring(x, y, r, a, 2.1), 0.), (ring(x, y, r, a, 1.45), .017), (ring(x, y, r, a, 1.08), .010), (ring(x-d[0]*r*.18, y-d[1]*r*.18, r, a, .74), -.055), (ring(x-d[0]*r*.5, y-d[1]*r*.5, r, a, .36), -.125)]
+        push = gm.uniform(.1, 1.5, 8)                        # pushed up here, broken down there: no two alike
+        G = np.array([[(px-c[0]+(gm.normal(0, .009) if n else 0), py-c[1]+(gm.normal(0, .009) if n else 0), (float(floor_z(6, px, py)) if n == 0 else z+h*(push[e] if n < 3 else 1))) for e, (px, py) in enumerate(P)] for n, (P, h) in enumerate(R3)])
         G = np.concatenate([G, G[:, :1]], 1)
-        u = np.stack([G[..., 0]/3., G[..., 1]/3.], -1)
-        M.grid(CRUST, G, u, np.array([1., 1., .8, .42])[:, None].repeat(9, 1), False, flip=False)
-        tip = np.array([x-c[0]-d[0]*r*.9, y-c[1]-d[1]*r*.9, z-.27])
+        out_ = [1., .86, .74, .60, .42]                      # the picture runs down the sides as it lies on the top, so that nothing is drawn out
+        th = np.linspace(0, math.tau, 9)
+        u = np.array([[((x+k*.17*math.cos(q))/3., (y+k*.17*math.sin(q))/3.) for q in th] for k in out_])
+        M.grid(CRUST, G, u, np.array([1., 1.04, .92, .62, .40])[:, None].repeat(9, 1), True, flip=False)
+        tip = np.array([x-c[0]-d[0]*r*.8, y-c[1]-d[1]*r*.8, z-.165])
         for k in range(8):
-            A, B = G[3, k], G[3, k+1]
-            M.tris(CRUST, [A, B, tip], [(0, 0), (.02, 0), (.01, .03)], [[.42]*3, [.42]*3, [.16]*3])
+            M.tris(CRUST, [G[4, k], G[4, k+1], tip], [u[4, k], u[4, k+1], (x/3., y/3.)], [[.40]*3, [.40]*3, [.24]*3])
     # what carries a walker: one flat box a strip
     a = x0
     while a < x1:
