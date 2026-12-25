@@ -10,7 +10,6 @@ Committed: rooms/<cell>.json (the room's record), interior/budgets.json and BUDG
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # four workers, one thread each
 import hashlib, json, math, sys, time
-from functools import lru_cache
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -60,14 +59,13 @@ def shell(c):
     return np.concatenate(out).reshape(-1, 3, 3).astype('f4')
 
 
-@lru_cache
-def furnishings(): return {n: dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)) for n in furniture.MADE for m in [build.merge_sheets(furniture.build(n))]}
+COUNTS = {}          # of each piece of Thorn's own furniture, filled by main before the rooms' workers start, so that none of them builds the furniture again
 
 
 def furniture_model(n):
     """A piece of Thorn's own furniture as a game model. The rooms name it in furnish.json; its place is worked out there."""
     m = build.merge_sheets(furniture.build(n)); m.hulls = furniture.solids(n); q = dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{furniture.model(n)}.nif'), name=furniture.model(n), parts=m.merged(), boxes=[], hulls=m.hulls); Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
-    f = nif.pack(q, f'Argonia\\{SPACE}', LOOKS); return furniture.model(n), ('own', f[0], f[1], sorted(m.parts))
+    f = nif.pack(q, f'Argonia\\{SPACE}', LOOKS); return (furniture.model(n), ('own', f[0], f[1], sorted(m.parts))), (n, dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)))
 
 
 def sights(c, folder):
@@ -97,7 +95,7 @@ def job(k):
     if not link.is_symlink(): link.symlink_to('../Data')          # the intake looks for models inside each room's folder
     sights(c, folder)
     furnishing.job((k, False)); goods.job((k, False))
-    C = furnishings(); held = [r['piece'] for r in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if 'piece' in r]; mine = [C[p] for p in held if p in C]; loose = len(json.loads((ROOMS/f'loose/{k}.json').read_text())['loose'])
+    C = COUNTS; held = [r['piece'] for r in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if 'piece' in r]; mine = [C[p] for p in held if p in C]; loose = len(json.loads((ROOMS/f'loose/{k}.json').read_text())['loose'])
     row = dict(cell=k, rooms=len(c.rooms), area=round(sum(r.poly.area for r in c.rooms)), triangles=sum(n[p]['triangles'] for p in R), draws=sum(n[p]['shapes'] for p in R), things=len(R), models=len(used), sheets=len(S), lights=len(c.lights), reach=int(build.crowd(c)), solids=sum(n[p]['solids'] for p in R), doors=len(c.doors), heaviest=max((n[p]['triangles'], p) for p in used), left_out=sum(len(r.missed) for r in c.rooms), furniture=dict(made=len(mine), held=len(held)-len(mine), loose=loose, triangles=sum(c['triangles'] for c in mine), draws=sum(c['shapes'] for c in mine)))
     for a, b in (('triangles', 'triangles'), ('draws', 'draws')): row[a] += row['furniture'][b]
     row['things'] += len(held)+loose; row['sheets'] = len(S | {s for c in mine for s in c['sheets']})
@@ -109,8 +107,9 @@ def main(want):
     for k in ks:          # a fresh checkout: the committed record is the room as it was furnished, so no room is fitted afresh
         f = OUT/k/'room.fit.json'
         if not f.exists() and (ROOMS/f'{k}.json').exists() and (ROOMS/f'furnish/{k}.json').exists(): f.parent.mkdir(parents=True, exist_ok=True); f.write_text((ROOMS/f'{k}.json').read_text())
+    with Pool(4) as p:          # the furniture once a run: the rooms' workers start after it and find its counts made
+        for model, count in p.map(furniture_model, furniture.MADE, chunksize=1): bank.update([model]); COUNTS.update([count])
     with Pool(4, maxtasksperchild=5) as p:
-        bank.update(p.map(furniture_model, furniture.MADE))
         for k, row, P, F in p.imap_unordered(job, ks):
             rows[k] = row; placed[k] = P
             for n, (sig, blob, cnt, mats) in F.items():
