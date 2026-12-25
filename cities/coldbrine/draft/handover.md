@@ -37,7 +37,7 @@ Each room of `rooms/` has its own frame, in metres.
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside, which is also its heaviest view | 228,588 in 103 draws, 44 once joined | 250,000 and 750 |
+| Outside, which is also its heaviest view | 226,254 in 103 draws, 44 once joined | 250,000 and 750 |
 | The mine | 186,483 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
 | The far models, all of them | 27,167 | a seventh of the near ones |
 
