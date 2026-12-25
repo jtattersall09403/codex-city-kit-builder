@@ -1,4 +1,4 @@
-{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "4458346f72b7", "narrow": [],
+{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the seller, behind a hanging", "serves": [], "must": true, "pose": [2.912, -0.105, 0.0, 3.0861], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1", "back": -0.05}, "why": "the trade's stock, out of a buyer's reach", "owner": "the seller of offerings", "contents": "stock", "lock": 0, "serves": [], "must": true, "pose": [-3.297, 3.847, 0.0, 1.5708], "form": "thorn:FurnitureDresCarvedChest"},
@@ -9,12 +9,12 @@
   {"id": "store-b", "piece": "tall jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "lamp oil", "pose": [3.031, -2.349, 0.0, 4.6569], "form": "ware:OilJar"},
   {"id": "ledge-a", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [0.895, 3.01, 1.35, 5.5746], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "full", "why": "small things in daily use"},
-  {"id": "kept-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "temple oil", "pose": [0.92, -1.063, 0.0, 2.2558], "form": "ware:OilJar"},
+  {"id": "kept-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.9}, "why": "temple oil", "pose": [0.938, -1.056, 0.0, 2.2907], "form": "ware:OilJar"},
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.9}, "why": "oil gets everywhere", "pose": [1.372, -2.089, 0.0, 2.0944], "form": "thorn:FurnitureThornWashstand"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.05}, "why": "filled from the canal each morning", "pose": [2.707, -4.402, 0.0, 2.0944], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0-10", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [3.256, -2.176, 1.25, 4.6569], "form": "thorn:FurnitureDresWallShelf"},
+  {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0-1", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-2.54, 4.769, 1.25, 0.3588], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-d", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the seller of offerings", "amount": "some", "why": "small things in daily use. Here: a garland half tied, a cup of tea gone cold and a letter"},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-1", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-2.566, 4.838, 1.277, 0.3588], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-2.638, 0.724, 1.277, 2.837], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.0", "counter-1"], "faces": "n"}, "why": "warm underfoot", "pose": [-1.193, 1.012, 0.0, 3.1416], "form": "thorn:FurnitureThornRug"},
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.05}, "why": "water for the night", "pose": [-3.271, 1.388, 0.0, 1.5708], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-3.271, 1.956, 0.0, 1.5708], "form": "ware:StoreJar"},
@@ -22,6 +22,6 @@
   {"id": "part-aa", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0-11", "along": 0.824}, "why": "goods a buyer may pick up", "pose": [1.993, 1.84, 0.0, 5.5746], "form": "thorn:FurnitureDresSideboard"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "the seller of offerings", "amount": "some", "why": "goods a buyer may pick up"},
   {"id": "part-ab", "piece": "dres day bed", "role": "seat", "put": {"against": "berth-1-wall", "along": 1.0}, "why": "where the last one up sits", "user": "the seller of offerings", "pose": [-0.662, 3.949, 0.0, 5.5746], "form": "thorn:FurnitureDresDayBed"},
-  {"id": "part-ac", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.008}, "why": "clothes of the whole house, the damp kept out with cedar", "pose": [0.127, -0.444, 0.0, 2.4871], "form": "thorn:FurnitureThornWardrobe"}
+  {"id": "part-ac", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.008}, "why": "clothes of the whole house, the damp kept out with cedar", "pose": [0.086, -0.417, 0.0, 2.4871], "form": "thorn:FurnitureThornWardrobe"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-a", "at": "zone:0.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

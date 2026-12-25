@@ -1,4 +1,4 @@
-{"room": "Canal25Return2", "kind": "home", "whose": "vicecanons", "about": "The night watch's lamp room. Nuleesh fills the lamps at dusk, walks until dawn and sleeps here in the day.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal25Return2", "kind": "home", "whose": "vicecanons", "about": "The night watch's lamp room. Nuleesh fills the lamps at dusk, walks until dawn and sleeps here in the day.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "Nuleesh, by day", "serves": ["homes"], "must": true, "pose": [-3.569, 3.253, 0.0, 6.2832], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.0-4", "along": 0.5}, "why": "the lamp trimmer's bench, in the best light", "user": "Nuleesh", "serves": ["homes"], "must": true, "pose": [2.027, -0.018, 0.0, 5.0414], "form": "thorn:FurnitureReedSmallTable"},
@@ -9,7 +9,7 @@
   {"id": "goods-b", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Nuleesh", "amount": "some", "why": "wicks, shears, a lamp in pieces. Here: a list of lamps and lanes, a crust and some cheese and twine", "serves": ["homes"]},
   {"id": "stock-a", "piece": "tall jar", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "lamp oil", "serves": ["homes"], "pose": [2.282, -0.761, 0.0, 5.0414], "form": "ware:OilJar"},
   {"id": "stock-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.1}, "why": "lamps brought in from the lane", "serves": ["homes"], "pose": [-3.836, -3.135, 0.0, 1.5708], "form": "ware:OpenCrate"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [0.039, 3.992, 0.0, 6.2832], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [0.044, 3.992, 0.0, 6.2832], "form": "ware:SplitLogs"},
   {"id": "seat-c", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "Nuleesh", "pose": [-0.318, 0.026, 0.0, 1.5708], "form": "thorn:FurnitureReedStool"},
   {"id": "seat-d", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "left"}, "why": "one each", "user": "Nuleesh", "pose": [-0.984, 0.983, 0.0, 3.1416], "form": "thorn:FurnitureReedStool"},
   {"id": "goods-c", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "Nuleesh", "amount": "few", "why": "bowls for the next meal. Here: a whistle on a horn peg and a glove black with soot", "serves": ["homes"]},
@@ -26,13 +26,13 @@
   {"id": "press-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.1}, "why": "their good clothes", "pose": [2.66, -4.057, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"},
   {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "s", "in": "zone:0.0", "along": 0.18, "height": 1.55}, "id": "sign-a", "pose": [2.206, -4.145, 1.069, 3.1416], "form": "thorn:FurnitureReedPegs"},
   {"role": "goods", "goods": "kitchen", "owner": "Nuleesh", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "w", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-4.058, 1.903, 1.35, 1.5708]},
-  {"piece": "reed wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "s", "in": "zone:0.0", "along": 1.0, "height": 1.5}, "id": "sign-b", "pose": [-2.902, -4.061, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-e", "role": "goods", "put": {"on": "sign-b"}, "goods": "household", "owner": "Nuleesh", "amount": "some", "why": "the good things, out of reach. Here: wax in a dish, a flask for the cold hour and a feather"},
   {"role": "goods", "goods": "stores", "owner": "Nuleesh", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 1.5, "put": {"against": "w", "in": "zone:0.0", "along": 0.7}, "id": "along-a", "pose": [-3.793, 1.468, 0.0, 1.5708]},
   {"id": "part-aa", "piece": "thorn work bench", "role": "table", "put": {"against": "wall-0.0-4", "along": 0.774}, "why": "the second pair of hands works here", "user": "Nuleesh", "pose": [2.731, -1.855, 0.0, 5.0414], "form": "thorn:FurnitureThornWorkBench"},
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "tools", "owner": "Nuleesh", "amount": "some", "why": "the second pair of hands works here"},
   {"id": "part-ab", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.001}, "why": "water is brought up at night for the morning", "pose": [3.502, -4.003, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ac", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.2}, "why": "water is brought up at night for the morning", "pose": [2.067, -4.005, 0.0, 3.1427], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-ad", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.673}, "why": "the day's receipts", "pose": [-1.371, -4.061, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-ad", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.673}, "why": "the day's receipts", "pose": [-1.371, -4.061, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "sign-by-s", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [3.357, -2.591, 0.972, 5.0414], "form": "thorn:FurnitureReedStar"},
+  {"id": "sign-z0", "piece": "thorn small hanging", "role": "dressing", "why": "keeps the draught off that wall", "put": {"hung": "s", "in": "zone:0.0", "along": 0.95, "height": 1.3}, "pose": [-3.379, -4.245, 0.877, 3.1416], "form": "thorn:FurnitureThornSmallHanging"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

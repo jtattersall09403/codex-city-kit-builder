@@ -1,4 +1,4 @@
-{"room": "Canal04", "kind": "home", "about": "Two old store rooms of the Vaxeel family. The seed rice is here, and one person is trusted to count it.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal04", "kind": "home", "about": "Two old store rooms of the Vaxeel family. The seed rice is here, and one person is trusted to count it.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "spinning-1-wall", "along": "middle"}, "why": "spinning", "user": "the Vaxeel family", "serves": ["homes"], "must": true, "pose": [2.761, -1.068, 3.3, 5.0655], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "bench-a", "side": "left"}, "why": "the work is done sitting", "user": "the Vaxeel family", "must": true, "pose": [2.517, -0.404, 3.3, 3.4947], "form": "thorn:FurnitureReedStool"},

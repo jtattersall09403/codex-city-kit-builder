@@ -1,4 +1,4 @@
-{"room": "Canal06", "kind": "home", "about": "Ruxeel Peeza and Teel-Asha buy and count the city's grain. They bought the old mages' granary cheaply and brought some of its furniture home.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal06", "kind": "home", "about": "Ruxeel Peeza and Teel-Asha buy and count the city's grain. They bought the old mages' granary cheaply and brought some of its furniture home.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "a lodger", "serves": ["homes"], "must": true, "pose": [-3.955, -5.104, 3.3, 0.2709], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-c", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-3"}, "why": "away from the door", "user": "an elder", "serves": ["homes"], "must": true, "pose": [2.517, 0.353, 3.3, 4.8977], "form": "thorn:FurnitureReedStripedBed"},
@@ -98,7 +98,6 @@
   {"id": "goods-part-as", "role": "goods", "put": {"on": "part-as"}, "goods": "kitchen", "owner": "the Peeza household", "amount": "some", "why": "cups, plates and the good jug"},
   {"id": "part-at", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-1.2-5", "along": 0.522}, "why": "what was wet this morning", "pose": [0.77, 0.218, 6.6, 0.1853], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "part-au", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.0-1", "along": 0.14}, "why": "boots come off here", "user": "the Peeza household", "pose": [-4.336, -3.379, 0.0, 1.0715], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-aw", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.763}, "why": "lamp wicks, wax and thread", "pose": [3.241, 2.804, 0.36, 4.9844], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-a", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-7", "along": 0.92}, "why": "kept here because it is dry", "form": "King of the Murkmire.esp:08EADD", "pose": [-1.416, 1.852, 0.36, 1.0715]},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-1.1-2", "along": 0.999}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the Peeza household", "contents": "household", "lock": 0, "must": true, "form": "thorn:FurnitureReedPaintedChest", "pose": [4.156, -3.81, 3.3, 4.8977]},
   {"id": "part-am", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.2-3", "along": 0.39}, "why": "for whoever is ill, near the others", "user": "the Peeza household", "pose": [0.906, -4.883, 6.6, 3.3214], "form": "thorn:FurnitureWatchSettle"},

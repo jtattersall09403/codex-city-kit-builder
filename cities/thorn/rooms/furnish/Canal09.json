@@ -1,4 +1,4 @@
-{"room": "Canal09", "kind": "home", "about": "Weighs-Twice, keeper of the public balance. The true weights are here, and the ones at the balance are not quite the same.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal09", "kind": "home", "about": "Weighs-Twice, keeper of the public balance. The true weights are here, and the ones at the balance are not quite the same.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "Weighs-Twice", "serves": ["homes"], "must": true, "pose": [-2.719, 2.085, 0.0, 0.7535], "form": "thorn:FurnitureReedBed"},
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.0-4", "along": 0.88}, "why": "papers and accounts, with the light on them", "user": "Weighs-Twice", "serves": ["homes"], "must": true, "pose": [-1.617, 3.998, 0.0, 5.8992], "form": "thorn:FurnitureReedSmallTable"},
@@ -14,7 +14,7 @@
   {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.05}, "why": "oil and pickles", "pose": [-5.607, 5.741, 0.0, 5.8617], "form": "ware:OilJar"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-6.125, 5.973, 0.0, 5.8617], "form": "ware:StoreJar"},
   {"id": "pot-a", "piece": "cooking pot", "role": "station", "put": {"on": "light-2", "where": [0.5, 0.2]}, "why": "the evening meal", "user": "Weighs-Twice", "serves": ["homes"], "pose": [-0.223, -0.267, 0.11, 2.3086], "form": "King of the Murkmire.esp:1AD601"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [0.354, -1.876, 0.01, 2.3086], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [0.353, -1.876, 0.01, 2.3086], "form": "ware:SplitLogs"},
   {"id": "seat-c", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "Weighs-Twice", "pose": [2.21, -1.82, 0.01, 5.8992], "form": "thorn:FurnitureReedStool"},
   {"id": "goods-c", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "Weighs-Twice", "amount": "few", "why": "bowls for the next meal. Here: a letter with nobody's name on it and lead lumps in a dish of wax", "serves": ["homes"]},
   {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "bowls and dry food by the fire", "serves": ["homes"], "pose": [3.458, -5.408, 0.01, 2.3086], "form": "thorn:FurnitureReedShelf"},

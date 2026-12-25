@@ -1,4 +1,4 @@
-{"room": "Canal03Return1", "kind": "home", "about": "Skuleez's salt house. Hides come in by boat and are weighed, salted and folded before the smell reaches the palace.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal03Return1", "kind": "home", "about": "Skuleez's salt house. Hides come in by boat and are weighed, salted and folded before the smell reaches the palace.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1", "back": -0.1}, "why": "away from the door", "user": "a salt packer", "serves": ["homes"], "must": true, "pose": [-5.592, -3.453, 3.34, 1.5708], "form": "thorn:FurnitureReedWineBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "against the wall that keeps the day's warmth", "user": "a salt packer", "serves": ["homes"], "must": true, "pose": [-0.883, -0.038, 3.34, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
@@ -21,11 +21,10 @@
   {"id": "stack-d", "piece": "lidded basket", "role": "store", "put": {"at": "stack-a", "side": "back", "faces": "same", "gap": 0.04}, "why": "tails and claws", "pose": [-3.471, 0.655, 0.04, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "store-a", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "salt, sealed with wax", "pose": [-7.246, -1.786, 0.04, 1.1903], "form": "ware:StoreJar"},
   {"id": "store-b", "piece": "store barrel", "role": "container", "put": {"against": "stores-1-wall", "beside": "store-a", "to": "right", "gap": 0.06}, "why": "coarse salt", "owner": "Skuleez", "contents": "food", "lock": 0, "pose": [-6.907, -1.195, 0.04, 1.1903], "form": "ware:OakBarrelStore"},
-  {"id": "store-c", "piece": "wide jar", "role": "store", "put": {"against": "stores-1-wall", "beside": "store-b", "to": "right", "gap": 0.06}, "why": "salt for the ships", "pose": [-6.724, -0.541, 0.04, 1.1903], "form": "ware:StoreJar"},
+  {"id": "store-c", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.002}, "why": "salt for the ships", "form": "ware:StoreJar", "pose": [-0.659, -3.927, 0.04, 3.1416]},
   {"id": "dry-a", "piece": "hanging basket", "role": "dressing", "put": {"over": "hearth-1", "where": [0.2, 0.5]}, "why": "dries in the warmth", "pose": [-0.862, 1.063, 2.14, 0.0], "form": "ware:HungBasket"},
   {"id": "fish-a", "piece": "thorn drying rack", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.3, "faces": "same"}, "why": "fish and eels, smoked over days", "pose": [-0.652, 2.758, 0.04, 4.7124], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.08}, "why": "food for the week", "pose": [-4.604, 4.228, 0.04, 0.0], "form": "ware:OpenCrate"},
-  {"id": "kept-c", "piece": "lidded basket", "role": "store", "put": {"at": "kept-b", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-3.995, 4.228, 0.04, 0.0], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-5.592, -2.461, 3.34, 3.1416], "form": "thorn:FurnitureReedRug"},
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-b", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-1.875, -0.038, 3.34, 4.7124], "form": "thorn:FurnitureReedRug"},
   {"id": "seat-b", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back", "slide": 0.8}, "why": "one each", "user": "Skuleez", "pose": [-4.238, -2.142, 3.34, 0.0], "form": "thorn:FurnitureReedStool"},
@@ -35,7 +34,6 @@
   {"id": "kept-d", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.08}, "why": "clothes for the other season", "pose": [-5.532, 0.698, 3.34, 6.2362], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "sign-a", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-0.1-1", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-0.512, -1.475, 4.654, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat-c", "piece": "reed rug", "role": "dressing", "put": {"middle": "zone:0.1", "faces": "n"}, "why": "warm underfoot", "pose": [-4.154, -1.477, 3.34, 3.1416], "form": "thorn:FurnitureReedRug"},
-  {"id": "jar-a", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.1-3", "along": 0.95}, "why": "water for the night", "pose": [-6.021, 0.467, 3.34, 1.1903], "form": "ware:OilJar"},
   {"id": "store-d", "piece": "store barrel", "role": "container", "put": {"against": "stores-2-wall", "along": 0.15}, "why": "rice", "owner": "Skuleez", "contents": "food", "lock": 0, "pose": [-0.865, 1.756, 3.34, 3.1416], "form": "ware:OakBarrelStore"},
   {"id": "store-e", "piece": "tall jar", "role": "store", "put": {"against": "stores-2-wall", "beside": "store-d", "to": "right", "gap": 0.06}, "why": "cooking oil", "pose": [-1.554, 1.672, 3.34, 3.1416], "form": "ware:OilJar"},
   {"id": "store-f", "piece": "lidded basket", "role": "store", "put": {"against": "stores-2-wall", "beside": "store-e", "to": "right", "gap": 0.06}, "why": "dried fish", "pose": [-2.11, 1.658, 3.34, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
@@ -81,7 +79,6 @@
   {"id": "part-ag", "piece": "thorn coffer", "role": "store", "put": {"against": "own-wall-1", "along": 0.011}, "why": "the day's receipts", "pose": [-6.021, 1.514, 0.04, 1.1903], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ai", "piece": "reed shelf", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.306}, "why": "what is waiting for an answer", "pose": [0.419, -1.795, 0.0, 1.5708], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "papers", "owner": "Skuleez", "amount": "some", "why": "what is waiting for an answer"},
-  {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.642}, "why": "seals, wax and what is signed", "pose": [4.518, 2.152, 0.0, 5.9971], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ak", "piece": "thorn long crate", "role": "store", "put": {"against": "wall-0.1b-1", "along": 0.997}, "why": "tiles in straw", "pose": [-4.825, 3.09, 3.34, 1.1903], "form": "thorn:FurnitureThornLongCrate"},
   {"id": "goods-part-ak", "role": "goods", "put": {"on": "part-ak"}, "goods": "tools", "owner": "Skuleez", "amount": "few", "why": "tiles in straw"},
   {"id": "part-al", "piece": "watch settle", "role": "seat", "put": {"against": "berth-2-wall", "along": 0.016}, "why": "for whoever is ill, near the others", "user": "Skuleez", "pose": [-2.736, 0.648, 3.34, 6.2832], "form": "thorn:FurnitureWatchSettle"},
@@ -96,6 +93,9 @@
   {"id": "part-as", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.697}, "why": "hands first, then the goods", "pose": [-5.122, -3.962, 0.04, 3.1416], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-at", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.0-4", "along": 0.149}, "why": "for whoever is waiting", "user": "Skuleez", "pose": [1.83, 3.031, 0.0, 5.9971], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ah", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.934}, "why": "the day's receipts", "pose": [-5.573, 2.634, 0.04, 1.1903], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-au", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-3", "along": 0.329}, "why": "the noon meal is eaten here", "user": "Skuleez", "pose": [-7.091, -1.788, 3.34, 1.1903], "form": "thorn:FurnitureWatchBench"}
+  {"id": "part-au", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-3", "along": 0.329}, "why": "the noon meal is eaten here", "user": "Skuleez", "pose": [-7.091, -1.788, 3.34, 1.1903], "form": "thorn:FurnitureWatchBench"},
+  {"id": "sign-z0", "piece": "reed star", "role": "dressing", "why": "made by a child of the house", "put": {"hung": "n", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "pose": [-2.865, 4.467, 1.113, 0.0], "form": "thorn:FurnitureReedStar"},
+  {"id": "sign-z1", "piece": "thorn hanging", "role": "dressing", "why": "keeps the damp of that wall off the room", "put": {"hung": "s", "in": "zone:0.0", "along": 0.35, "height": 1.7}, "pose": [-3.976, -4.215, 0.987, 3.1416], "form": "thorn:FurnitureThornHanging"},
+  {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-3", "along": 1.0}, "why": "the day's receipts", "pose": [-6.023, 0.613, 3.34, 1.1903], "form": "thorn:FurnitureThornCoffer"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

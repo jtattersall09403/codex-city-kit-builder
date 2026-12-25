@@ -1,4 +1,4 @@
-{"room": "Canal15", "kind": "home", "about": "Hixu-Tal and Tuleema: one catches fish and the other sells them. The nets have the best room.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal15", "kind": "home", "about": "Hixu-Tal and Tuleema: one catches fish and the other sells them. The nets have the best room.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1", "back": -0.05}, "why": "where the noise of the lane is least", "user": "Hixu-Tal", "serves": ["homes"], "must": true, "pose": [-0.111, -2.513, 0.03, 2.3561], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2", "back": -0.05}, "why": "close enough to hear the others", "user": "Tuleema", "serves": ["homes"], "must": true, "pose": [-2.834, 2.248, 0.03, 4.515], "form": "thorn:FurnitureReedWineBed"},
@@ -8,7 +8,7 @@
   {"id": "rack-a", "piece": "thorn drying rack", "role": "store", "put": {"against": "drying-place-1-wall", "along": "middle"}, "why": "hides and cloth hang here until they are dry", "serves": ["homes"], "must": true, "pose": [3.845, 3.255, 0.0, 0.3508], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "right", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-1.498, -3.902, 0.03, 3.9269], "form": "thorn:FurnitureReedRug"},
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-b", "side": "left", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-4.759, 2.634, 0.03, 6.0858], "form": "thorn:FurnitureReedRug"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "open-hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.892, 0.556, 0.03, 4.5325], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "open-hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.892, 0.555, 0.03, 4.5325], "form": "ware:SplitLogs"},
   {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"fills": "dresser-1", "back": -0.05}, "why": "what the house uses every day", "serves": ["homes"], "pose": [-2.585, -4.649, 0.03, 3.1416], "form": "thorn:FurnitureReedShelf"},
   {"id": "goods-a", "role": "goods", "put": {"on": "shelf-a"}, "goods": "household", "owner": "Hixu-Tal and Tuleema", "amount": "some", "why": "in daily use. Here: a shell full of nails, cord for a torn mesh, and a mug and a peg", "serves": ["homes"]},
   {"id": "store-a", "piece": "wide basket", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "nets", "pose": [-0.936, 2.113, 0.03, 6.0858], "form": "King of the Murkmire.esp:08EADD"},

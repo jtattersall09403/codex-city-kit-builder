@@ -1,4 +1,4 @@
-{"room": "Canal08Return1", "kind": "home", "about": "Ixmal's dye shop. Cloth comes in white, and leaves in the colour the buyer can pay for.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal08Return1", "kind": "home", "about": "Ixmal's dye shop. Cloth comes in white, and leaves in the colour the buyer can pay for.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-1.752, 1.929, 3.3, 4.588], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-c", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-3"}, "why": "away from the door", "user": "an elder", "serves": ["homes"], "must": true, "pose": [4.264, -2.013, 3.3, 3.018], "form": "thorn:FurnitureReedStripedBed"},
@@ -14,7 +14,7 @@
   {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "dye cakes and stirring sticks. Here: a dish of madder root, a glove, green to the wrist and a rivet or two", "serves": ["homes"]},
   {"id": "stock-a", "piece": "tall jar", "role": "store", "put": {"at": "bench-a", "side": "left", "gap": 0.06, "faces": "same"}, "why": "red madder", "serves": ["homes"], "pose": [-2.406, 0.626, 0.0, 4.7124], "form": "ware:OilJar"},
   {"id": "stock-b", "piece": "tall jar", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "indigo", "serves": ["homes"], "pose": [-2.406, -1.464, 0.0, 4.7124], "form": "ware:OilJar"},
-  {"id": "stock-c", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.1}, "why": "alum", "serves": ["homes"], "pose": [0.243, 2.035, 0.0, 4.7124], "form": "ware:StoreJar"},
+  {"id": "stock-c", "piece": "wide jar", "role": "store", "put": {"against": "drying-rail-1-wall", "along": 1.0}, "why": "alum", "serves": ["homes"], "form": "ware:StoreJar", "pose": [0.272, -2.491, 0.0, 4.7124]},
   {"id": "goods-b", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Ixmal", "amount": "some", "why": "cloth is left and fetched here", "serves": ["homes"]},
   {"id": "shelf-a", "piece": "dres drawer shelf", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-1.102, 2.31, 0.0, 6.1589], "form": "thorn:FurnitureDresDrawerShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Ixmal", "amount": "full", "why": "in daily use", "serves": ["homes"]},
@@ -48,7 +48,6 @@
   {"id": "ledge-c", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.1-7", "along": 0.5, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [-5.292, -0.402, 4.53, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-l", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "small things in daily use. Here: a coin or two, a mug and a cracked jar", "serves": ["homes"]},
   {"id": "kept-d", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.92}, "why": "clothes for the other season", "pose": [0.169, -2.949, 3.3, 4.7124], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "kept-e", "piece": "wide jar", "role": "store", "put": {"at": "kept-d", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [0.169, -2.425, 3.3, 4.7124], "form": "ware:StoreJar"},
   {"id": "sign-c", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-shelf-1-wall", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-4.432, 2.786, 4.566, 6.1589], "form": "King of the Murkmire.esp:0C1E5C"},
   {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-2-wall", "along": "middle"}, "why": "what the house uses every day", "serves": ["homes"], "pose": [4.472, 0.614, 3.3, 5.1761], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-m", "role": "goods", "put": {"on": "shelf-b"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "in daily use. Here: a spoon, a candle end and a feather", "serves": ["homes"]},
@@ -59,7 +58,6 @@
   {"id": "ledge-d", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.1b-2", "along": 0.2, "height": 1.4}, "why": "over the bed, for what is wanted at night", "pose": [0.96, -2.283, 4.55, 1.5708], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-o", "role": "goods", "put": {"on": "ledge-d"}, "goods": "household", "owner": "Ixmal", "amount": "some", "why": "small things in daily use. Here: a folded shirt, a hat and a basket of odds and ends", "serves": ["homes"]},
   {"id": "kept-f", "piece": "crate", "role": "store", "put": {"against": "wall-0.1b-7", "along": 0.08}, "why": "clothes for the other season", "pose": [1.624, 2.489, 3.3, 0.4266], "form": "ware:OpenCrate"},
-  {"id": "kept-g", "piece": "lidded basket", "role": "store", "put": {"at": "kept-f", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [2.178, 2.741, 3.3, 0.4266], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.1b", "dresser-2"], "faces": "n"}, "why": "warm underfoot", "pose": [3.68, 0.286, 3.3, 3.1416], "form": "thorn:FurnitureThornRug"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.1b-2", "along": 0.05}, "why": "water for the night", "pose": [1.07, -3.13, 3.3, 1.5708], "form": "ware:OilJar"},
   {"piece": "dres wall shelf", "role": "store", "why": "the good things, out of reach", "put": {"hung": "w", "in": "zone:0.0", "along": 0.1, "height": 1.7}, "id": "sign-d", "pose": [-5.299, -2.698, 1.55, 1.5708], "form": "thorn:FurnitureDresWallShelf"},
@@ -70,6 +68,8 @@
   {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "everything for the pot is cut here"},
   {"id": "part-ae", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0b-6", "along": 0.398}, "why": "tools below, work begun on top", "pose": [3.986, 2.09, 0.0, 5.176], "form": "thorn:FurnitureDresSideboard"},
   {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "tools below, work begun on top"},
-  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-2", "along": 0.001}, "why": "the day's receipts", "pose": [1.134, -3.511, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-2", "along": 0.001}, "why": "the day's receipts", "pose": [1.134, -3.511, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-ab", "piece": "thorn rice bin", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.172}, "why": "saltrice for the house, both lids off to air", "pose": [-1.076, -3.142, 3.3, 3.1416], "form": "thorn:FurnitureThornRiceBin"},
+  {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "chest-1-wall", "along": 0.021}, "why": "the day's receipts", "pose": [0.144, -2.009, 3.3, 4.7124], "form": "thorn:FurnitureThornCoffer"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

@@ -1,4 +1,4 @@
-{"room": "Cardruhn.1", "kind": "home", "whose": "house-cardruhn", "side": "front", "about": "The shipping desk. Everything the house still owns passes over it.", "table": "4458346f72b7", "narrow": [],
+{"room": "Cardruhn.1", "kind": "home", "whose": "house-cardruhn", "side": "front", "about": "The shipping desk. Everything the house still owns passes over it.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-1.0-2", "along": 0.5}, "why": "shipping strongbox, lid free", "owner": "House Cardruhn", "contents": "stock", "lock": 0, "serves": ["cardruhn-house"], "must": true, "pose": [-3.67, -0.003, 0.0, 1.5708], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"against": "wall-1.0-5", "along": 0.5}, "why": "papers and accounts, with the light on them", "user": "House Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [3.434, 1.14, 0.0, 4.6411], "form": "thorn:FurnitureDresDesk"},

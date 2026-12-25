@@ -1,4 +1,4 @@
-{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "4458346f72b7", "narrow": [],
+{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the factors of Tear", "serves": [], "must": true, "pose": [-0.012, 1.46, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "travelling case", "owner": "the factors of Tear", "contents": "clothes", "lock": 0, "serves": [], "must": true, "pose": [-0.131, -0.34, 0.0, 3.4687], "form": "thorn:FurnitureDresCarvedChest"},

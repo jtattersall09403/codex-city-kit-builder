@@ -1,4 +1,4 @@
-{"room": "Canal05", "kind": "home", "about": "Mehz-Ra's house. Her arm is in a sling, so the finds of her last trip are still on the bench.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal05", "kind": "home", "about": "Mehz-Ra's house. Her arm is in a sling, so the finds of her last trip are still on the bench.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "against the wall that keeps the day's warmth", "user": "Mehz-Ra", "serves": ["homes"], "must": true, "pose": [-1.693, -2.41, 0.03, 0.747], "form": "thorn:FurnitureReedBed"},
   {"id": "table-a", "piece": "reed small table", "role": "table", "put": {"fills": "table-1"}, "why": "where the household eats", "user": "Mehz-Ra", "serves": ["homes"], "must": true, "pose": [0.994, 2.268, 0.0, 4.7018], "form": "thorn:FurnitureReedSmallTable"},
@@ -37,7 +37,6 @@
   {"id": "part-af", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.715}, "why": "water is brought up at night for the morning", "pose": [-2.084, -1.075, 0.03, 1.1706], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ag", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-5", "along": 1.0}, "why": "baskets are set down here on the way in", "user": "Mehz-Ra", "pose": [1.009, 6.452, 0.0, 1.1706], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ah", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.22}, "why": "the papers of the house and what was saved", "pose": [-0.84, 2.001, 0.0, 1.1706], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ai", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.742}, "why": "hands are washed before the meal", "pose": [0.703, 5.512, 0.0, 1.1706], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.794}, "why": "lamp wicks, wax and thread", "pose": [1.552, -0.71, 0.03, 0.0], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-ai", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.742}, "why": "hands are washed before the meal", "pose": [0.703, 5.512, 0.0, 1.1706], "form": "thorn:FurnitureThornWashstand"}
  ],
  "left_free": []}

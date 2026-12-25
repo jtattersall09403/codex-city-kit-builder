@@ -1,11 +1,11 @@
-{"room": "Canal19", "kind": "home", "about": "Bralsa Hlerith's showroom. She pays three times the river price for a good pot and asks five.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal19", "kind": "home", "about": "Bralsa Hlerith's showroom. She pays three times the river price for a good pot and asks five.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "tile-painter-station-1-wall", "along": "middle"}, "why": "the tile painter's bench, in the best light", "user": "Bralsa Hlerith", "serves": ["homes"], "must": true, "pose": [-3.406, -3.275, 0.0, 1.5425], "form": "thorn:FurnitureDresSmallTable"},
   {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "some", "why": "glazed ware", "serves": ["homes"]},
   {"id": "goods-b", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Bralsa Hlerith", "amount": "some", "why": "brushes, a tile with its pattern pricked out. Here: a small lamp shaped like a boat, a wreath of blue flowers and a chisel", "serves": ["homes"]},
   {"id": "stock-a", "piece": "wide jar", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.1}, "why": "blue glaze", "serves": ["homes"], "pose": [3.057, -0.036, 0.0, 3.8502], "form": "ware:StoreJar"},
   {"id": "stock-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.1}, "why": "fired tiles", "serves": ["homes"], "pose": [3.151, 4.794, 0.0, 4.8173], "form": "ware:OpenCrate"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.109, 0.032, 0.0, 1.069], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-2.108, 0.033, 0.0, 1.069], "form": "ware:SplitLogs"},
   {"id": "shelf-a", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [0.419, 4.803, 0.0, 1.069], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.88}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-0.246, -2.925, 0.0, 3.8502], "form": "thorn:FurnitureDresDresser"},

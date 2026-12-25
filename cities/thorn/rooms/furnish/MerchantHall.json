@@ -1,4 +1,4 @@
-{"room": "MerchantHall", "kind": "hall", "about": "Brokers' hall: deals made at the tables, money counted upstairs. Whoever has nothing to sell sits by the fire and listens.", "table": "4458346f72b7", "narrow": [],
+{"room": "MerchantHall", "kind": "hall", "about": "Brokers' hall: deals made at the tables, money counted upstairs. Whoever has nothing to sell sits by the fire and listens.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "hall chest", "role": "container", "put": {"fills": "chest-1", "back": -0.05}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "the brokers", "contents": "household", "lock": 0, "must": true, "pose": [-7.883, -5.12, 3.1, 1.5708], "form": "thorn:FurnitureHallChest"},
   {"id": "table-a", "piece": "hall work table", "role": "table", "put": {"middle": "brokers'-table-1", "faces": "s"}, "why": "samples are poured out and priced here", "user": "the brokers", "serves": ["buyers"], "must": true, "pose": [-0.444, 0.995, 0.0, 0.0], "form": "thorn:FurnitureHallWorkTable"},
@@ -26,7 +26,7 @@
   {"id": "table-h", "piece": "hall work table", "role": "table", "put": {"middle": ["zone:0.1", "light-11"], "faces": "s"}, "why": "a bargain is finished sitting down", "user": "the brokers", "pose": [-3.99, -2.628, 3.1, 0.0], "form": "thorn:FurnitureHallWorkTable"},
   {"id": "seat-ag", "piece": "hall chair", "role": "seat", "put": {"at": "table-h", "side": "front", "slide": 0.8}, "why": "one each", "user": "the brokers", "must": true, "pose": [-4.368, -3.288, 3.1, 3.1416], "form": "thorn:FurnitureHallChair"},
   {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the brokers", "amount": "some", "why": "samples are shown", "serves": ["buyers"]},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [3.538, 5.349, 0.0, 0.0291], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [3.539, 5.349, 0.0, 0.0291], "form": "ware:SplitLogs"},
   {"id": "shelf-a", "piece": "dres lattice shelf", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.12}, "why": "the wares a buyer sees first", "serves": ["buyers"], "pose": [5.225, -2.25, 0.0, 3.4162], "form": "thorn:FurnitureDresLatticeShelf"},
   {"id": "goods-b", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "the brokers", "amount": "full", "why": "in daily use", "serves": ["buyers"]},
   {"id": "seat-b", "piece": "hall chair", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "the brokers", "pose": [-0.444, 1.725, 0.0, 0.0], "form": "thorn:FurnitureHallChair"},

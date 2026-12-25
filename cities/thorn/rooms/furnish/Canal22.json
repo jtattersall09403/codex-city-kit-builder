@@ -1,4 +1,4 @@
-{"room": "Canal22", "kind": "home", "about": "Quen-Sulei's room beside the Hearing. A pupil argues one side, and then has to argue the other.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal22", "kind": "home", "about": "Quen-Sulei's room beside the Hearing. A pupil argues one side, and then has to argue the other.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"against": "wall-0.0-6", "along": 0.5}, "why": "papers and accounts, with the light on them", "user": "Quen-Sulei", "serves": ["homes"], "must": true, "pose": [-0.109, 0.89, 0.0, 6.0245], "form": "thorn:FurnitureDresDesk"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Quen-Sulei", "amount": "some", "why": "Quen-Sulei. Here: two mugs, one for each side, a judgement to argue with and a certificate", "serves": ["homes"]},

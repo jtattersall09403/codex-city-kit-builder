@@ -1,4 +1,4 @@
-{"room": "Vicecanons", "kind": "office", "whose": "vicecanons", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "4458346f72b7", "narrow": [],
+{"room": "Vicecanons", "kind": "office", "whose": "vicecanons", "about": "The evidence room and the clerk of the log. What was stolen stays here until somebody proves it is theirs.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "stolen goods; the Vicecanons' clerk has the key", "owner": "the Vicecanons' clerk", "contents": "stolen goods", "lock": 3, "serves": ["stolen-goods"], "must": true, "pose": [-5.173, 1.282, 0.0, 1.2848], "form": "thorn:FurnitureDresStrappedChest"},
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.0-5", "along": 0.5}, "why": "papers and accounts, with the light on them", "user": "the clerk of the log", "serves": ["stolen-goods"], "must": true, "pose": [5.326, -1.429, 0.0, 4.7124], "form": "thorn:FurnitureReedSmallTable"},
@@ -13,12 +13,13 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the Vicecanons' clerk", "amount": "some", "why": "small tools and spare parts. Here: a jug and three cups for the hearing, a land register and a broken hinge"},
   {"piece": "reed wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [2.688, -1.859, 1.33, 3.1416], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-d", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the Vicecanons' clerk", "amount": "some", "why": "last year's papers. Here: a judgement awaiting wax, a water ruling and a petition"},
-  {"piece": "flat basket", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.6}, "id": "sign-c", "pose": [-3.905, -1.876, 1.215, 3.1416], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "part-ab", "piece": "thorn arms rack", "role": "store", "put": {"against": "own-wall-1", "along": 0.031}, "why": "counted at each change of the watch", "pose": [0.797, 0.072, 0.0, 6.0255], "form": "thorn:FurnitureThornArmsRack"},
   {"id": "part-ac", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-6", "along": 0.699}, "why": "for whoever is waiting", "user": "the Vicecanons' clerk", "pose": [2.127, -0.191, 0.0, 6.0254], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-ad", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.015}, "why": "hands first, then the goods", "pose": [-4.75, -1.612, 0.0, 3.3496], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "part-ad", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.015}, "why": "hands first, then the goods", "pose": [-4.761, -1.557, 0.0, 3.3496], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ae", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.646}, "why": "counted at each change of the watch", "pose": [-0.63, -1.647, 0.0, 3.1425], "form": "thorn:FurnitureThornArmsRack"},
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-6", "along": 0.222}, "why": "seals, wax and what is signed", "pose": [-2.7, 1.049, 0.0, 6.0254], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ag", "piece": "thorn washstand", "role": "store", "put": {"against": "desk-1-wall", "along": 0.011}, "why": "hands first, then the goods", "pose": [3.176, -1.72, 0.0, 3.1425], "form": "thorn:FurnitureThornWashstand"}
+  {"id": "part-ag", "piece": "thorn washstand", "role": "store", "put": {"against": "desk-1-wall", "along": 0.011}, "why": "hands first, then the goods", "pose": [3.176, -1.72, 0.0, 3.1425], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "sign-by-s", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-8", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [-5.102, 0.007, 0.972, 2.2655], "form": "thorn:FurnitureReedStar"},
+  {"id": "sign-z0", "piece": "reed wall shelf", "role": "dressing", "why": "kept up out of the wet", "put": {"hung": "s", "in": "zone:0.0", "along": 0.9, "height": 1.3}, "pose": [-3.61, -1.751, 1.13, 3.1773], "form": "thorn:FurnitureReedWallShelf"}
  ],
  "left_free": []}

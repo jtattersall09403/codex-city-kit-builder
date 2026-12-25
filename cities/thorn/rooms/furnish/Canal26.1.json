@@ -1,4 +1,4 @@
-{"room": "Canal26.1", "kind": "home", "about": "The second loom, and the wool. Whoever is learning works here, one floor away from being corrected.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal26.1", "kind": "home", "about": "The second loom, and the wool. Whoever is learning works here, one floor away from being corrected.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1", "back": -0.05}, "why": "the morning light does not reach it", "user": "the apprentice", "serves": ["homes"], "must": true, "pose": [3.495, 3.539, 0.0, 3.1416], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1", "back": -0.05}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "Falura Nethan", "contents": "household", "lock": 0, "must": true, "pose": [-0.042, -3.66, 0.0, 3.3291], "form": "thorn:FurnitureDresCarvedChest"},

@@ -1,7 +1,7 @@
-{"room": "Cardruhn", "kind": "home", "whose": "house-cardruhn", "side": "front", "about": "Ervyn Cardruhn's household: a trading house that is smaller than its name. Good chest, good shrine, plain food.", "table": "4458346f72b7", "narrow": [],
+{"room": "Cardruhn", "kind": "home", "whose": "house-cardruhn", "side": "front", "about": "Ervyn Cardruhn's household: a trading house that is smaller than its name. Good chest, good shrine, plain food.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-0.0-2", "along": 0.12}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "House Cardruhn", "contents": "household", "lock": 0, "must": true, "pose": [1.226, -1.638, 0.0, 2.6012], "form": "thorn:FurnitureDresCarvedChest"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.617, 2.353, 0.0, 0.0216], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [1.622, 2.353, 0.0, 0.0216], "form": "ware:SplitLogs"},
   {"id": "goods-a", "role": "goods", "put": {"on": "ancestor-niche-1"}, "goods": "offerings", "owner": "House Cardruhn", "amount": "few", "why": "ash, a candle, and a book beneath that is not a prayer book; the small second shrine stands to the left. Here: a candle, honey and a lock of flax in a dish", "serves": ["cardruhn-house"]},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.9}, "why": "letters from kin who sold up", "pose": [-2.741, 0.451, 0.0, 2.6012], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.9}, "why": "the good bowl", "pose": [2.577, 2.444, 0.0, 0.0216], "form": "thorn:FurnitureThornWashstand"},
@@ -14,9 +14,8 @@
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "kitchen", "owner": "House Cardruhn", "amount": "some", "why": "the evening meal and the talk after it"},
   {"id": "part-ab", "piece": "dres stool", "role": "seat", "put": {"at": "part-aa", "side": "left"}, "why": "drawn up to the table", "user": "House Cardruhn", "pose": [0.908, 0.311, 0.0, 4.7124], "form": "thorn:FurnitureDresStool"},
   {"id": "part-ac", "piece": "dres stool", "role": "seat", "put": {"at": "part-aa", "side": "right"}, "why": "drawn up to the table", "user": "House Cardruhn", "pose": [2.584, 0.311, 0.0, 1.5708], "form": "thorn:FurnitureDresStool"},
-  {"id": "part-ad", "piece": "thorn cook table", "role": "table", "put": {"against": "wall-0.0-2", "along": 0.745}, "why": "everything for the pot is cut here", "pose": [-1.638, 0.038, 0.0, 2.6012], "form": "thorn:FurnitureThornCookTable"},
-  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "kitchen", "owner": "House Cardruhn", "amount": "some", "why": "everything for the pot is cut here"},
   {"id": "part-ae", "piece": "dres pantry", "role": "store", "put": {"against": "berth-2-wall", "along": 0.613}, "why": "food that has to breathe, behind doors the rats cannot open", "pose": [-2.478, 2.304, 0.0, 0.0216], "form": "thorn:FurnitureDresPantry"},
-  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "House Cardruhn", "amount": "some", "why": "food that has to breathe, behind doors the rats cannot open"}
+  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "House Cardruhn", "amount": "some", "why": "food that has to breathe, behind doors the rats cannot open"},
+  {"id": "part-ad", "piece": "thorn rice bin", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.742}, "why": "a season of rice, bought when it was cheap", "pose": [-1.604, 0.106, 0.0, 2.6012], "form": "thorn:FurnitureThornRiceBin"}
  ],
  "left_free": []}

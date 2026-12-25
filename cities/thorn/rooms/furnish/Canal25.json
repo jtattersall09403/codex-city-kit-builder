@@ -1,4 +1,4 @@
-{"room": "Canal25", "kind": "home", "about": "A Dunmer dealer in old Velothi things. The shop shows little and says there is more; the good pieces are upstairs.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal25", "kind": "home", "about": "A Dunmer dealer in old Velothi things. The shop shows little and says there is more; the good pieces are upstairs.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "buys old Velothi things", "serves": ["homes"], "must": true, "pose": [-2.199, -4.065, 3.3, 1.7197], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "an old marriage chest", "owner": "the dealer in old things", "contents": "household", "lock": 0, "must": true, "pose": [-0.72, 2.174, 3.3, 4.8613], "form": "thorn:FurnitureDresCarvedChest"},
@@ -46,7 +46,6 @@
   {"id": "kept-g", "piece": "lidded basket", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.92}, "why": "food for the week", "pose": [5.188, -2.855, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "cask-a", "piece": "store barrel", "role": "container", "put": {"against": "wall-0.0b-2", "along": 0.3}, "why": "water, carried in each morning", "owner": "the dealer in old things", "contents": "food", "lock": 0, "pose": [0.849, -1.312, 0.0, 1.7976], "form": "ware:OakBarrelStore"},
   {"id": "pot-b", "piece": "cooking pot", "role": "station", "put": {"on": "light-8", "where": [0.5, 0.2]}, "why": "the evening meal", "user": "the dealer in old things", "serves": ["homes"], "pose": [1.74, -3.11, 3.4, 3.2905], "form": "King of the Murkmire.esp:1AD601"},
-  {"id": "wood-b", "piece": "firewood", "role": "store", "put": {"at": "hearth-2", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [3.384, -3.42, 3.3, 3.2905], "form": "ware:SplitLogs"},
   {"id": "seat-i", "piece": "dres stool", "role": "seat", "put": {"at": "table-c", "side": "left", "slide": -0.8}, "why": "one each", "user": "the dealer in old things", "pose": [2.852, 1.374, 3.3, 3.2905], "form": "thorn:FurnitureDresStool"},
   {"id": "seat-j", "piece": "dres stool", "role": "seat", "put": {"at": "table-c", "side": "back", "slide": 0.8}, "why": "one each", "user": "the dealer in old things", "pose": [3.858, 0.178, 3.3, 1.7197], "form": "thorn:FurnitureDresStool"},
   {"id": "goods-j", "role": "goods", "put": {"on": "table-c"}, "goods": "kitchen", "owner": "the dealer in old things", "amount": "few", "why": "fruit and flat bread. Here: herbs in a mug and a sweet cake", "serves": ["homes"]},
@@ -58,7 +57,6 @@
   {"id": "store-g", "piece": "tall jar", "role": "store", "put": {"against": "stores-3-wall", "along": 0}, "why": "cooking oil", "pose": [0.188, 2.644, 3.3, 1.7197], "form": "ware:OilJar"},
   {"id": "store-i", "piece": "wide basket", "role": "store", "put": {"against": "stores-3-wall", "along": 1}, "why": "roots", "pose": [0.003, 3.404, 3.3, 1.7197], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "pegs-b", "piece": "dres pegs", "role": "dressing", "put": {"hung": "pegs-2-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [0.664, -2.563, 4.341, 1.7197], "form": "thorn:FurnitureDresPegs"},
-  {"id": "kept-i", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.1-3", "along": 0.08}, "why": "food for the week", "pose": [5.094, -3.26, 3.3, 3.2905], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "kept-k", "piece": "crate", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.08}, "why": "food for the week", "pose": [0.76, -1.276, 3.3, 1.5708], "form": "ware:OpenCrate"},
   {"id": "kept-l", "piece": "wide basket", "role": "store", "put": {"at": "kept-k", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [0.76, -1.878, 3.3, 1.5708], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "ledge-c", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.1-4", "along": 0.5, "height": 1.4}, "why": "within reach of the cook", "pose": [5.399, 0.868, 4.55, 4.7124], "form": "thorn:FurnitureDresWallShelf"},
@@ -70,7 +68,6 @@
   {"id": "kept-m", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1b-3", "along": 0.9}, "why": "the papers that are true", "pose": [-1.288, 3.373, 3.3, 0.2268], "form": "thorn:FurnitureThornCoffer"},
   {"id": "goods-p", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the dealer in old things", "amount": "some", "why": "false papers and true ones are written here. Here: a volume with a loose cover, a small knife for quills and a mug gone cold", "serves": ["homes"]},
   {"id": "kept-n", "piece": "crate", "role": "store", "put": {"against": "wall-0.1b-4", "along": 0.92}, "why": "not for show", "pose": [-5.064, 1.811, 3.3, 1.5708], "form": "ware:OpenCrate"},
-  {"id": "kept-o", "piece": "lidded basket", "role": "store", "put": {"at": "kept-n", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [-5.064, 1.197, 3.3, 1.5708], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.1b-3", "along": 0.05}, "why": "water for the night", "pose": [-4.795, 2.446, 3.3, 0.1755], "form": "ware:OilJar"},
   {"id": "kit-a", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-0.1b-1", "along": 0.8}, "why": "spare bedding", "owner": "the dealer in old things", "contents": "clothes", "lock": 1, "pose": [-3.839, -4.532, 3.3, 3.2905], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "press-a", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.1b-4", "along": 0.7}, "why": "their good clothes", "pose": [-4.997, 0.129, 3.3, 1.5708], "form": "thorn:FurnitureThornWardrobe"},
@@ -95,9 +92,10 @@
   {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "kitchen", "owner": "the dealer in old things", "amount": "some", "why": "whoever is in eats together"},
   {"id": "part-ac", "piece": "dres stool", "role": "seat", "put": {"at": "part-ab", "side": "left"}, "why": "drawn up to the table", "user": "the dealer in old things", "pose": [1.034, 2.181, 0.0, 4.7124], "form": "thorn:FurnitureDresStool"},
   {"id": "part-ad", "piece": "dres stool", "role": "seat", "put": {"at": "part-ab", "side": "right"}, "why": "drawn up to the table", "user": "the dealer in old things", "pose": [2.71, 2.181, 0.0, 1.5708], "form": "thorn:FurnitureDresStool"},
-  {"id": "part-ae", "piece": "thorn cook table", "role": "table", "put": {"against": "wall-0.1-2", "along": 0.502}, "why": "everything for the pot is cut here", "pose": [0.505, 1.269, 3.3, 1.7197], "form": "thorn:FurnitureThornCookTable"},
-  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "the dealer in old things", "amount": "some", "why": "everything for the pot is cut here"},
   {"id": "ledge-b", "piece": "dres wall shelf", "role": "store", "put": {"hung": "wall-0.0b-4", "along": 0.5, "height": 1.4}, "why": "within reach of the cook", "form": "thorn:FurnitureDresWallShelf", "pose": [5.399, -1.521, 1.25, 4.7124]},
-  {"id": "goods-i", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the dealer in old things", "amount": "some", "why": "small things in daily use. Here: an amber bee, a potsherd with teeth marks, in a dish and a wooden toy", "serves": ["homes"]}
+  {"id": "goods-i", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the dealer in old things", "amount": "some", "why": "small things in daily use. Here: an amber bee, a potsherd with teeth marks, in a dish and a wooden toy", "serves": ["homes"]},
+  {"id": "part-ae", "piece": "thorn cook table", "role": "table", "put": {"against": "wall-0.1-3", "along": 0.011}, "why": "dough at the stone end, fish at the other", "pose": [4.614, -3.15, 3.3, 3.2905], "form": "thorn:FurnitureThornCookTable"},
+  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "the dealer in old things", "amount": "some", "why": "dough at the stone end, fish at the other"},
+  {"id": "part-af", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-0.0b-3", "along": 0.488}, "why": "pickling brine, small beer and oil", "pose": [3.275, -3.53, 0.0, 3.2905], "form": "thorn:FurnitureThornCaskCradle"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

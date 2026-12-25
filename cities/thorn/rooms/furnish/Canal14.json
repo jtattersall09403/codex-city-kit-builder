@@ -1,4 +1,4 @@
-{"room": "Canal14", "kind": "home", "whose": "saltrice-gangs", "about": "The gangs' hall. Stands-To-Noon gives out the day's work at the board, and Jaseen-Lu cooks for whoever turns up.", "table": "4458346f72b7", "narrow": ["1.1 1"],
+{"room": "Canal14", "kind": "home", "whose": "saltrice-gangs", "about": "The gangs' hall. Stands-To-Noon gives out the day's work at the board, and Jaseen-Lu cooks for whoever turns up.", "table": "8464aa6e967f", "narrow": ["1.1 1"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [-3.653, 2.373, 3.31, 5.0475], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "close enough to hear the others", "user": "a saltrice gang and its foreman", "serves": ["homes"], "must": true, "pose": [0.007, 2.363, 3.31, 2.7668], "form": "thorn:FurnitureReedBed"},
@@ -20,7 +20,6 @@
   {"id": "wait-a", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-1", "along": 0.2}, "why": "somewhere to sit down", "user": "whoever comes", "pose": [8.3, -3.844, 0.0, 4.4341], "form": "thorn:FurnitureWatchSettle"},
   {"id": "cask-a", "piece": "store barrel", "role": "container", "put": {"against": "wall-0.0-4", "along": 0.06}, "why": "filled when the boats come", "owner": "Stands-To-Noon", "contents": "food", "lock": 0, "pose": [6.009, -4.717, 0.0, 2.8147], "form": "ware:OakBarrelStore"},
   {"id": "kept-b", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.7}, "why": "kept here because it is dry", "pose": [2.321, -3.449, 0.0, 2.7668], "form": "ware:OpenCrate"},
-  {"id": "kept-c", "piece": "lidded basket", "role": "store", "put": {"at": "kept-b", "side": "left", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [2.892, -3.674, 0.0, 2.7668], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-0.0-2", "along": 0.5, "height": 1.4}, "why": "put down here and never moved", "pose": [4.45, -1.8, 1.23, 6.0049], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-c", "role": "goods", "put": {"on": "ledge-a"}, "goods": "household", "owner": "Stands-To-Noon", "amount": "some", "why": "small things in daily use. Here: a straw hat for each of them, the gang's tally, cut on a stick and a letter", "serves": ["homes"]},
   {"id": "sign-a", "piece": "reed woven panel", "role": "dressing", "put": {"hung": "wall-0.0-3", "along": 0.5, "height": 1.5}, "why": "to cover a bare wall", "pose": [-0.354, -1.459, 0.742, 1.196], "form": "thorn:FurnitureReedWovenPanel"},
@@ -76,12 +75,12 @@
   {"id": "part-ai", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.0b-3", "along": 0.913}, "why": "two can talk here and not be heard", "user": "Stands-To-Noon", "pose": [8.756, -1.907, 0.0, 4.4341], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "kitchen", "owner": "Stands-To-Noon", "amount": "some", "why": "two can talk here and not be heard"},
   {"id": "part-aj", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-1.1-3", "along": 0.562}, "why": "winter blankets", "owner": "Stands-To-Noon", "contents": "household", "lock": 0, "pose": [-0.367, 0.842, 3.31, 4.3376], "form": "thorn:FurnitureReedPaintedChest"},
-  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "pegs-1-wall", "along": 1.0}, "why": "the day's receipts", "pose": [0.675, -0.0, 0.0, 2.8633], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-al", "piece": "thorn sack pile", "role": "store", "put": {"against": "own-wall-1", "along": 1.0}, "why": "meal and beans", "pose": [5.499, -2.545, 0.0, 6.0049], "form": "thorn:FurnitureThornSackPile"},
   {"id": "part-am", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.001}, "why": "the day's receipts", "pose": [4.36, 5.569, 0.0, 5.4978], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-an", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-shelf-2-wall", "along": 1.0}, "why": "water is brought up at night for the morning", "pose": [-8.079, 0.943, 3.31, 2.7668], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ao", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.161}, "why": "the day's receipts", "pose": [5.266, -4.647, 0.0, 2.7668], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ap", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.816}, "why": "hands are washed before the meal", "pose": [-0.978, 3.85, 0.01, 0.3351], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-aq", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.097}, "why": "hands are washed before the meal", "pose": [4.772, 5.131, 0.0, 5.4978], "form": "thorn:FurnitureThornWashstand"}
+  {"id": "part-aq", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.097}, "why": "hands are washed before the meal", "pose": [4.772, 5.131, 0.0, 5.4978], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.565}, "why": "the day's receipts", "pose": [-5.698, -0.051, 3.31, 2.7668], "form": "thorn:FurnitureThornCoffer"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

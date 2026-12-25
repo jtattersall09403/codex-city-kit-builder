@@ -1,4 +1,4 @@
-{"room": "Canal07", "kind": "home", "about": "Vexu and Shalku. Vexu mends kit off duty and has more money than a watchman should.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal07", "kind": "home", "about": "Vexu and Shalku. Vexu mends kit off duty and has more money than a watchman should.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1", "back": 0.1}, "why": "close enough to hear the others", "user": "Vexu and Shalku", "serves": ["homes"], "must": true, "pose": [-5.565, 0.024, 0.3, 3.2999], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2", "back": 0.1}, "why": "the morning light does not reach it", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-1.532, 2.322, 0.3, 1.0537], "form": "thorn:FurnitureReedWineBed"},
@@ -15,12 +15,10 @@
   {"id": "stock-a", "piece": "crate", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "straps and buckles", "serves": ["homes"], "pose": [-6.411, 4.971, 0.3, 1.7291], "form": "ware:OpenCrate"},
   {"id": "stock-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.1}, "why": "rags", "serves": ["homes"], "pose": [-5.815, 5.068, 0.3, 5.7661], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "pot-a", "piece": "cooking pot", "role": "station", "put": {"on": "light-1", "where": [0.5, 0.2]}, "why": "the evening meal", "user": "Vexu and Shalku", "serves": ["homes"], "pose": [-3.288, -2.944, 0.4, 4.1953], "form": "King of the Murkmire.esp:1AD601"},
-  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-3.516, -4.632, 0.3, 4.1953], "form": "ware:SplitLogs"},
+  {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-3.518, -4.636, 0.3, 4.1953], "form": "ware:SplitLogs"},
   {"id": "seat-c", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "Vexu and Shalku", "pose": [-3.87, 0.046, 0.3, 4.1953], "form": "thorn:FurnitureReedStool"},
   {"id": "seat-d", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "left"}, "why": "one each", "user": "Vexu and Shalku", "pose": [-3.764, -1.115, 0.3, 5.7661], "form": "thorn:FurnitureReedStool"},
   {"id": "goods-b", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "Vexu and Shalku", "amount": "few", "why": "fruit and flat bread. Here: a list of the night watch and a coin put on its edge", "serves": ["homes"]},
-  {"id": "shelf-a", "piece": "reed shelf", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.5}, "why": "bowls and dry food by the fire", "serves": ["homes"], "pose": [-4.51, -5.549, 0.3, 3.2522], "form": "thorn:FurnitureReedShelf"},
-  {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "kitchen", "owner": "Vexu and Shalku", "amount": "some", "why": "in daily use. Here: a strap and a mallet, a boot being waxed and a sweet cake", "serves": ["homes"]},
   {"id": "store-a", "piece": "tall jar", "role": "store", "put": {"against": "stores-1-wall", "along": 0}, "why": "cooking oil", "pose": [0.069, 1.623, 0.3, 4.1953], "form": "ware:OilJar"},
   {"id": "store-c", "piece": "wide basket", "role": "store", "put": {"against": "stores-1-wall", "along": 1}, "why": "roots", "pose": [-0.345, 0.751, 0.3, 4.1953], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "board-a", "piece": "reed small table", "role": "table", "put": {"against": "kitchen-bench-1-wall", "along": "middle"}, "why": "fish is cleaned here", "user": "Vexu and Shalku", "pose": [-5.063, -3.471, 0.3, 1.7291], "form": "thorn:FurnitureReedSmallTable"},
@@ -51,7 +49,7 @@
   {"id": "jar-d", "piece": "tall jar", "role": "store", "put": {"against": "wall-1.1-7", "along": 0.05}, "why": "kept cool against the stone", "pose": [-2.286, -4.849, 3.3, 1.0537], "form": "ware:OilJar"},
   {"id": "jar-e", "piece": "wide jar", "role": "store", "put": {"at": "jar-d", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [-2.005, -4.355, 3.3, 1.0537], "form": "ware:StoreJar"},
   {"id": "part-ab", "piece": "watch settle", "role": "seat", "put": {"against": "wall-1.1-2", "along": 0.491}, "why": "a visitor is asked to sit here", "user": "Vexu and Shalku", "pose": [-0.833, -4.998, 3.3, 3.2522], "form": "thorn:FurnitureWatchSettle"},
-  {"id": "part-ac", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-1.1-4", "along": 1.0}, "why": "counted at each change of the watch", "pose": [1.931, -1.885, 3.3, 3.1416], "form": "thorn:FurnitureThornArmsRack"},
+  {"id": "part-ac", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-1.1-4", "along": 1.0}, "why": "counted at each change of the watch", "pose": [1.977, -1.911, 3.3, 3.1416], "form": "thorn:FurnitureThornArmsRack"},
   {"id": "part-ad", "piece": "thorn work bench", "role": "table", "put": {"middle": ["household-niche-1", "wake-1", "berth-2"], "faces": "s"}, "why": "the second pair of hands works here", "user": "Vexu and Shalku", "pose": [-3.704, 2.489, 0.3, 0.0], "form": "thorn:FurnitureThornWorkBench"},
   {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "tools", "owner": "Vexu and Shalku", "amount": "some", "why": "the second pair of hands works here"},
   {"id": "part-ae", "piece": "reed stool", "role": "seat", "put": {"at": "part-ad", "side": "left"}, "why": "drawn up to the table", "user": "Vexu and Shalku", "pose": [-4.841, 2.407, 0.3, 4.7124], "form": "thorn:FurnitureReedStool"},
@@ -65,6 +63,7 @@
   {"id": "part-ak", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-2", "along": 0.355}, "why": "water is brought up at night for the morning", "pose": [-1.293, -0.807, 0.3, 4.1953], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-al", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.139}, "why": "water is brought up at night for the morning", "pose": [-5.143, -4.181, 0.3, 1.7291], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-am", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-7", "along": 0.646}, "why": "lamp wicks, wax and thread", "pose": [-0.275, -1.112, 3.3, 1.0537], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-an", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.782}, "why": "the papers of the house and what was saved", "pose": [-6.314, 2.821, 0.3, 1.7291], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-an", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.782}, "why": "the papers of the house and what was saved", "pose": [-6.314, 2.821, 0.3, 1.7291], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-aa", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.424}, "why": "counted at each change of the watch", "pose": [-4.491, -5.536, 0.3, 3.2522], "form": "thorn:FurnitureThornArmsRack"}
  ],
  "left_free": []}

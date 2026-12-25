@@ -1,4 +1,4 @@
-{"room": "Canal04Return1.2", "kind": "home", "about": "The room of Mehz-Ra's brother. He went down at Kharraluhl in her place. The bed is made and the lamp is full.", "table": "4458346f72b7", "narrow": [],
+{"room": "Canal04Return1.2", "kind": "home", "about": "The room of Mehz-Ra's brother. He went down at Kharraluhl in her place. The bed is made and the lamp is full.", "table": "8464aa6e967f", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "away from the door", "user": "Mehz-Ra's brother", "serves": ["homes"], "must": true, "pose": [-0.798, -1.206, 0.0, 0.7647], "form": "thorn:FurnitureReedBed"},
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "pay from two trips; Mehz-Ra's brother has the key", "owner": "Mehz-Ra's brother", "contents": "money", "lock": 3, "serves": ["homes"], "must": true, "pose": [2.508, -3.803, 0.0, 4.2404], "form": "thorn:FurnitureDresStrappedChest"},
@@ -18,8 +18,8 @@
   {"id": "ledge-a", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "old maps", "pose": [1.048, -3.742, 1.33, 2.3355], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-a"}, "goods": "papers", "owner": "Mehz-Ra's brother", "amount": "some", "why": "old maps. Here: half a pot, cleaned, his other glove and a mug gone cold", "serves": ["homes"]},
   {"id": "kept-a", "piece": "rope coil", "role": "store", "put": {"against": "wall-2.0-3", "along": 0.9}, "why": "the one he did not take", "pose": [2.17, -4.609, 0.0, 4.2404], "form": "ware:RopeCoil"},
-  {"id": "own-a", "piece": "wall map", "role": "dressing", "put": {"hung": "wall-2.0-2", "along": 0.3, "height": 1.75}, "why": "Kharraluhl, drawn from what she told him", "pose": [0.026, -2.707, 1.033, 2.3355], "form": "Journey to Baan Malur.esp:06BBA2"},
-  {"id": "own-b", "piece": "mirror", "role": "dressing", "put": {"hung": "wall-2.0-5", "along": 0.5, "height": 1.75}, "why": "their mother's", "pose": [3.111, 3.613, 1.26, 5.4771], "form": "Journey to Baan Malur.esp:2E4CBE"},
+  {"id": "own-a", "piece": "wall map", "role": "dressing", "put": {"hung": "wall-2.0-5", "along": 0.5, "height": 1.75}, "why": "Kharraluhl, drawn from what she told him", "pose": [3.058, 3.562, 1.033, 5.4771], "form": "Journey to Baan Malur.esp:06BBA2"},
+  {"id": "own-b", "piece": "mirror", "role": "dressing", "put": {"hung": "wall-2.0-2", "along": 0.5, "height": 1.75}, "why": "their mother's", "pose": [-1.098, -1.641, 1.26, 2.3355], "form": "Journey to Baan Malur.esp:2E4CBE"},
   {"role": "goods", "goods": "kitchen", "owner": "Mehz-Ra's brother", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.4, "put": {"against": "e", "in": "zone:2.0", "along": 0.3}, "id": "along-a", "pose": [3.485, -0.317, 0.0, 4.7124]},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.8, 0.8]}, "id": "dry-a", "pose": [2.951, 3.289, 3.258, 0.0], "form": "ware:HungBasket"},
   {"piece": "hanging basket", "role": "dressing", "why": "kept from the mice", "put": {"over": "zone:2.0", "where": [0.2, 0.8]}, "id": "dry-b", "pose": [-2.537, 2.844, 2.074, 0.0], "form": "ware:HungBasket"},
@@ -33,6 +33,8 @@
   {"id": "part-ad", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.877}, "why": "water is brought up at night for the morning", "pose": [0.859, -3.296, 0.0, 2.3355], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ae", "piece": "thorn washstand", "role": "store", "put": {"against": "dresser-1-wall", "along": 0.864}, "why": "water is brought up at night for the morning", "pose": [4.082, 2.216, 0.0, 5.4771], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-4", "along": 0.06}, "why": "the papers of the house and what was saved", "pose": [4.187, 1.568, 0.0, 4.4518], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-ag", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.715}, "why": "lamp wicks, wax and thread", "pose": [-0.026, 4.014, 0.0, 0.465], "form": "thorn:FurnitureThornCoffer"}
+  {"id": "part-ag", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.715}, "why": "lamp wicks, wax and thread", "pose": [-0.026, 4.014, 0.0, 0.465], "form": "thorn:FurnitureThornCoffer"},
+  {"id": "part-ac", "piece": "reed small table", "role": "table", "put": {"against": "wall-2.0-2", "along": 0.675}, "why": "sewing is done here while there is light", "user": "Mehz-Ra's brother", "pose": [-1.871, -0.175, 0.0, 2.3355], "form": "thorn:FurnitureReedSmallTable"},
+  {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "household", "owner": "Mehz-Ra's brother", "amount": "some", "why": "sewing is done here while there is light"}
  ],
  "left_free": []}

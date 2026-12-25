@@ -303,7 +303,7 @@ def clear(k):
     G = Fill(k, False); moved = []; out = []
     for i in [i for i, t in G.fit.L.items() if (G.fit.bars(t) or G.fit.across(t)) and t.t.piece['size'][0] > .45 and not i.startswith('flank')]:
         row = next(q for q in G.f['things'] if q['id'] == i); r = next(r for r in G.rec['rooms'] if abs(r['floor']-G.fit.L[i].lo) < .7 and Polygon(r['outline']).buffer(.2).contains(G.fit.L[i].plan.centroid)); on = [q for q in G.f['things'] if (q.get('put') or {}).get('on') == i]
-        if any('piece' in q for q in on) or any((q.get('put') or {}).get('at') == i for q in G.f['things']): continue
+        if 'piece' not in row or any('piece' in q for q in on) or any((q.get('put') or {}).get('at') == i for q in G.f['things']): continue
         was = G.drop([i]); keep = {a: b for a, b in row.items() if a != 'pose'}
         for put in [] if 'at' in (row.get('put') or {}) else G.walls_of(r, G.P[row['piece']]):
             keep['put'] = put
