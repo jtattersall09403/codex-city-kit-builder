@@ -143,6 +143,7 @@ A third reader saw the nine cured pictures: five were read as basic and four as 
 - **No whole leaf on the lower lake had an under side.** A swimmer looked through it at whoever stood on it. All have one now, below the water line all over; the broad leaf's shows its ribs.
 - **Six boulders in the lake ended one to two metres above its floor, hollow.** They were cut for eyes over the water. Each block has a foot that stands on the floor now.
 - **Cords under the roof ended in open tubes.** They run to a point.
+- **The leaves' under sides shone like lava in the dark.** The models were written at the day's glow, 1.3, while the pictures were drawn at .10. The cavern's models are written at .10 now, and `below.py` and `build.py` read that one number from `stock.DARK`.
 - **`backs.py` looks with a swimmer's eyes too**, under and beside every leaf and all about the lake, and from the beach's ends.
 
 ### The moss of main quest 2 moves below (24 December, asked by the owner)

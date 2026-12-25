@@ -23,6 +23,7 @@ LOOKS = {**{k: dict(sheet=_h+k, gloss=28, spec=.25, solid="wood") for k in (LEAF
          HORN: dict(sheet=_h+HORN, gloss=60, spec=.6, solid="wood"), **{k: dict(sheet=_h+k, gloss=14, spec=.15, glow=.8, solid="cloth") for k in (PETAL, PETAL2)},
          MOSS: dict(sheet=_h+MOSS, gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), ROCK: dict(sheet=_h+ROCK, gloss=50, spec=.55), FLOW: dict(sheet=_h+FLOW, gloss=90, spec=.7), BEACH: dict(sheet=_h+BEACH, gloss=45, spec=.45),
          TIMBER: dict(sheet="Tsonac\\"+TIMBER, gloss=30, spec=.3, solid="wood"), FIBRE: dict(sheet="Tsonac\\"+FIBRE, gloss=16, spec=.2, solid="wood")}
+DARK = {**LOOKS, UNDER: {**LOOKS[UNDER], "glow": .10}}          # the same leaves in the dark of the cavern: at the day's strength their under sides would shine like lava. below.py draws with it, build.py writes it
 WOOD = craft.Stock(TIMBER, {**{f"b{i}": (i/8+.004, (i+1)/8-.004) for i in range(7)}, "end": (.879, .996)}, 2.)
 ROPE = craft.Stock(FIBRE, fibre.rows(), 2.)
 # the horn sheet's rows, from its top: the stalk's skin (its two edges meet), a rib's side, the lip of a rim, a pale vein

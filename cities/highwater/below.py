@@ -74,11 +74,11 @@ def main(out, want):
             raise SystemExit("a view failed")
         return
     from lite.inside import Inside
-    from stock import LOOKS, mesh
+    from stock import DARK, LOOKS, UNDER, mesh
     import models
     skins = {k: (1, (.4, .35, .25), v["gloss"], v["spec"]) for k, v in LOOKS.items()}
     skins["black"] = (1, (.004, .006, .006), 400, .6)
-    S = Inside(skins, HERE/"draft"/"maps", ("HigMoss",), ambient=0., lit="HigUnder", glow=.10)
+    S = Inside(skins, HERE/"draft"/"maps", ("HigMoss",), ambient=0., lit=UNDER, glow=DARK[UNDER]["glow"])
     ambient(S, float(os.environ.get("AMBIENT", "1")))
     P = models.pieces(["cave"])
     for k, at, a in cave.placed():

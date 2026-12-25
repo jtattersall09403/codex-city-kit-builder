@@ -9,7 +9,7 @@ import check
 import far
 import models
 import paint
-from stock import HERE, LOOKS, OWN
+from stock import DARK, HERE, LOOKS, OWN
 from lite import dds, nif
 
 DOOR = {"HoleDark", "CaveDark"}
@@ -26,7 +26,9 @@ def main():
     if over:
         raise SystemExit("not written: over 6,000 triangles and not in BIG: "+", ".join(over))
     d = HERE/"draft"
-    n = nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({"big": True} if k in BIG else {})) for k, m in P.items()], "Argonia", LOOKS)
+    n = {}
+    for dark in (False, True):
+        n |= nif.write([dict(path=d/"Data"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({"big": True} if k in BIG else {})) for k, m in P.items() if k.startswith("Cave") == dark], "Argonia", DARK if dark else LOOKS)
     print(len(n), "models,", sum(v["triangles"] for v in n.values()), "triangles")
     L = far.pieces()
     f = nif.write([dict(path=d/"Data"/"LOD"/"meshes"/"Argonia"/"Highwater"/f"ARGHig{k}_lod_0.nif", name=f"ARGHig{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], "Argonia", LOOKS)
