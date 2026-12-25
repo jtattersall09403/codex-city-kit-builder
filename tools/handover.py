@@ -6,26 +6,33 @@
     python tools/handover.py rows <city> FILE                  # its rows, one JSON object a line, as it wrote them
     python tools/handover.py read <city> <picture's file name> good|basic|broken ["which thing, where, what is missing"]
     python tools/handover.py cured <city> <picture's file name> "what was done" --picture NEW
-    python tools/handover.py meant <city> <picture's file name> "the cord holds the basket, the game's own"
+    python tools/handover.py meant <city> <picture's file name> "brief, 4: the last figure has no face"
     python tools/handover.py check <city or draft folder>      # --rooms where the outside is another branch's to hand over
 
 The list is `cities/<city>/draft/seen.json`. `add` writes down which pieces stand in the picture: every one at least 4 m
 long, within 45 m of the eye and in front of it. `check` then says which big pieces, and which rooms, stand in no picture,
-which picture nobody has read, which one was found basic or broken and is not cured, and whether most now read as good:
-basic is a fault to cure, never a state to leave. `cured --picture NEW` has the new picture read again; `meant` answers a
-finding about a stand-in or a thing meant so, and leaves the reading as it is. Eye and look are in the placings'
+which picture nobody has read, which one is broken, and which was found basic and neither cured nor answered. How many read
+as good is no gate: readers find faults, they do not rule on look. Basic is a fault to cure first; a mark that is left after a
+cure is taste. `cured --picture NEW` has the new picture read again; `meant` answers a finding about a stand-in or a thing
+the brief means so, with the brief's line, and leaves the reading as it is. Broken fails: cure it, or, where what is left is
+real but small, ask for the lead's ruling, written with `left`; no session gives it to itself. Eye and look are in the placings'
 own frame (game units), or in kit metres when --origin gives the world position of the kit's 0, 0.
+`add` takes no picture of a room or a place whose spaces stand bare, and `check` fails while a solved material is laid another
+way (tools/solved.py) or a built space is not furnished (tools/furnished.py). These are working pictures for the reader. The
+ones people are shown are drawn on the game's side, with the game's own pieces in place.
 The reader is a subagent the session starts itself, with the message `reader` prints and nothing else: not the place's name,
 not the brief, not what was hard. Nobody else's verdict is waited for (docs/handover.md).
 """
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GOOD = 2 / 3
+if str(ROOT / 'tools') not in sys.path: sys.path.append(str(ROOT / 'tools'))
+import main_check; main_check.on()                                              # no push to main without its check
 KNOWN = ('docs/images/kits/thorn.jpg', 'docs/images/kits/tsonac.jpg')          # finished work, set unnamed among the rest: they prove the reader's eye
 UNITS, BIG, FAR, WIDE = 70, 4 * 70, 45 * 70, math.cos(math.radians(50))
 
@@ -78,15 +85,35 @@ def faults(draft, inside=False):
     out += [f'room in no picture: {r}' for r in sorted(rooms)]
     for r in rows:
         if not r.get('read'): out.append(f"{r['picture']}: no stranger has read it")
-        elif r['read'] != 'good' and not r.get('meant') and not (r['read'] == 'basic' and r.get('was')): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
-    n = sum(r.get('read') == 'good' or bool(r.get('meant')) for r in rows)
-    if rows and all(r.get('read') for r in rows) and n < GOOD * len(rows):
-        out.append(f'{n} of {len(rows)} pictures read as good, and {math.ceil(GOOD * len(rows))} are needed. Basic is a fault to cure: worst first, its form and its material (docs/handover.md, step 5)')
+        elif r.get('left'): continue
+        elif r['read'] == 'broken' or r['read'] == 'basic' and not r.get('meant') and not r.get('was'): out.append(f"{r['picture']}: {r['read']}: {r.get('says', '')}")
     return out if rows else ['no pictures: seen.json is not there'] + out
 
 
 KIND = {r[0]: r[1:] for r in ([c.strip() for c in l.strip('| \n').split('|')] for l in (ROOT / 'docs/rooms-for-furnishing.md').read_text(encoding='utf-8')
         .partition('## How full a room is')[2].partition('\n## ')[0].splitlines() if l.startswith('|')) if len(r) == 7 and r[0][0] not in 'K-'}
+
+
+def city_of(draft):
+    """The city a draft folder belongs to, or None for one that stands elsewhere."""
+    p = Path(draft).resolve()
+    return p.parent.name if p.name == 'draft' and p.parent.parent.name == 'cities' else None
+
+
+def rules(draft):
+    """The two rules of docs/solved-materials.md and docs/furnish-while-building.md: every surface from the library, every built space furnished."""
+    import furnished, solved
+    city = city_of(draft)
+    return [] if city is None or not (ROOT / 'cities' / city).is_dir() else ['material: ' + b for b in solved.check(city)] + ['bare: ' + b for b in furnished.check(city)]
+
+
+def not_shown(draft, room=None):
+    """Why a picture is not taken yet: the room, or a space outside, stands bare."""
+    import furnished
+    owed = (furnished.owed_of(city_of(draft)) or {}).get('spaces', ())
+    F = [draft / 'rooms' / room] if room else sorted(p.parent for p in draft.glob('outdoors/*/room.json'))
+    read = lambda d: json.loads((d / 'furnish.json').read_text(encoding='utf-8')) if (d / 'furnish.json').is_file() else None
+    return [f'{d.name}: {w}' for d in F if d.name not in owed for w in furnished.bare(read(d))]
 
 
 def costs(city, draft):
@@ -132,11 +159,12 @@ def main(argv):
     p = sub.add_parser('reader'); p.add_argument('city')
     p = sub.add_parser('rows'); p.add_argument('city'); p.add_argument('file', type=Path)
     p = sub.add_parser('meant'); p.add_argument('city'); p.add_argument('name'); p.add_argument('why')
+    p = sub.add_parser('left', help='for the owner\'s side alone: a real but small mark that stays'); p.add_argument('city'); p.add_argument('name'); p.add_argument('ruling')
     p = sub.add_parser('check'); p.add_argument('city')
     p.add_argument('--rooms', action='store_true', help='the rooms alone: the outside is another branch\'s to hand over')
     a = ap.parse_args(argv); draft = folder(a.city); rows = load(draft)
     if a.do == 'check':
-        got = faults(draft, a.rooms)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
+        got = faults(draft, a.rooms)+rules(draft)+([] if a.rooms else costs(a.city, draft)); print('\n'.join(got) or f'{len(rows)} pictures, every big piece and room in one, every one read'); return bool(got)
     if a.do == 'reader':
         print(message(draft) or 'every picture has been read'); return 0
     if a.do == 'rows':
@@ -146,10 +174,11 @@ def main(argv):
             if Path(g['picture']).name in names: strict += g['read'] != 'good'; continue
             r = by.get(Path(g['picture']).name)
             if r is None or g['read'] not in ('good', 'basic', 'broken') or (g['read'] != 'good' and not g.get('says')): ap.error(f'not a row: {g}')
-            r.update(read=g['read'], says=g.get('says', '')); r.pop('meant', None)
+            r.update(read=g['read'], says=g.get('says', '')); r.pop('meant', None); r.pop('left', None)
         if strict == len(names): print('This reader calls two finished cities basic too. Take its findings; start one other reader for the marks.')
         save(draft, rows); print(f"{len(got)} rows; to cure: {sum(g['read'] != 'good' for g in got)}"); return 0
     if a.do == 'add':
+        if bad := not_shown(draft, a.room): print('No picture is taken of a bare space. Furnish it first:\n  ' + '\n  '.join(bad)); return 1
         row = dict(picture=a.picture, what=a.what, **(dict(kind=a.kind) if a.kind else {}))
         if a.room: row['room'] = a.room
         elif a.eye and a.look:
@@ -162,8 +191,12 @@ def main(argv):
         if not hit: ap.error(f'no picture {a.name}')
         if a.do == 'read':
             if a.verdict != 'good' and not a.says: ap.error('say which thing, where, and what is missing')
-            hit[0].update(read=a.verdict, says=a.says); hit[0].pop('meant', None)
+            hit[0].update(read=a.verdict, says=a.says); hit[0].pop('meant', None); hit[0].pop('left', None)
         elif a.do == 'meant': hit[0].update(meant=a.why)
+        elif a.do == 'left':
+            if not re.match(r'lead, \d{4}-\d\d-\d\d: \S.{15,}', a.ruling): ap.error('write "lead, <date>: <why it is small>": it is the lead\'s to give, never a session\'s own')
+            if re.search(r'\b(holes?|inside out|see[- ]through|float\w*|strand\w*|falls? through|blocked)\b', a.ruling, re.I): ap.error('a hole, a side that is missing, a floating piece or one that stops a player is cured, never left')
+            hit[0].update(left=a.ruling)
         else:
             r = hit[0]; r['was'] = r.get('was', []) + [dict(picture=r['picture'], read=r.get('read'), says=r.get('says', ''), cured=a.how)]
             r.update(picture=a.picture or r['picture']); r.pop('read', None); r.pop('says', None)
