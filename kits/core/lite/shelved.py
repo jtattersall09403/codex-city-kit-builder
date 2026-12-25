@@ -17,7 +17,7 @@ import numpy as np
 CLEAR, WIDE, AREA, HIGH = .15, .12, .02, 2.3   # m over a top, m across it, m2 of it, m: over that nobody lays or takes anything
 SKIN = .03                                     # m a solid top may stand off the drawn one
 PITCH, BOARD, THIN = .02, .04, .03             # m: the grid, how thick a board is made, the thinnest slab worth a solid
-GOODS = re.compile(r'(?i)niche|window|light(?!er|house)|shel(f|ves)|sill|ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
+GOODS = re.compile(r'(?i)niche|window|light(?!er|house)|shel(f|ves)|sill|(?<!s)ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
 NEVER = re.compile(r'(?i)stair|step|ramp|rock|cliff|roof|floor|terrace|street|road|deck|vault|lod')
 
 
@@ -188,10 +188,10 @@ def shelved(tris, boxes, hulls=()):
     boxes, hulls = boxes+[b for b in map(_upright, hulls) if b], [h for h in hulls if _upright(h) is None]; new = []
     for b in boxes:                                                       # the room over each top taken out of the box that fills it
         x, y, z, w, d, h, a = b; c, s = np.cos(a), np.sin(a); mine = []; R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]])
-        square = min(abs(s), abs(c)) < 1e-3
+        square = min(abs(s), abs(c)) < .1                                    # a few degrees off is cut as it lies
         for t in (tt if square else tops((T-[x, y, 0]) @ R.T)):
             if square:
-                q = (np.array([[t[0], t[2]], [t[1], t[3]]])-[x, y]) @ R[:2, :2].T; p = (*sorted(q[:, 0]), *sorted(q[:, 1]), t[4], t[5])
+                q = (np.array([(i, j) for i in t[:2] for j in t[2:4]])-[x, y]) @ R[:2, :2].T; p = (q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max(), t[4], t[5])
             else: p = t
             if _meets((-w/2, w/2, -d/2, d/2, z-h/2, z+h/2), p): mine.append(p)
         parts = [(-w/2, w/2, -d/2, d/2, z-h/2, z+h/2)]

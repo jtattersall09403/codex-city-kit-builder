@@ -43,7 +43,7 @@ def test_a_right_piece_and_a_face_shut_inside_are_left_alone():
 
 
 def test_which_pieces():
-    assert shelved.carries(dict(path='a/ArgNicheWorkShelf21.nif')) and shelved.carries(dict(path='DeepBasket.nif')) and not shelved.carries(dict(path='ArgStairStand.nif'))
+    assert shelved.carries(dict(path='a/ArgNicheWorkShelf21.nif')) and shelved.carries(dict(path='DeepBasket.nif')) and not shelved.carries(dict(path='ArgSledge.nif')) and not shelved.carries(dict(path='ArgStairStand.nif'))
     assert not shelved.carries(dict(path='ArgWall.nif')) and shelved.carries(dict(path='ArgWall.nif', goods=True)) and not shelved.carries(dict(path='DeepBasket.nif', goods=False))
 
 
