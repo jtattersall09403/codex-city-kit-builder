@@ -42,7 +42,7 @@ A reader with no brief took the hall for a sunken temple with a dry chamber for 
 The divers' room is roofed, but it stands in the open world with its mouth to the shore, so it is held to the bar of a yard: dressing in at least .058 of a look, and at most .33 of the looks blank. `tools/open_space.py` is the measure, `inside/open.py` runs it here. The drowned hall is a cell of its own and holds no ground under the sky.
 
 - **Before**: .029 to .052 dressed, .32 to .40 blank, by where the grid of people starts. Under the bar.
-- **After**: .21 to .32 dressed, .01 to .12 blank. `inside/drying.py`: cloths behind both beds, kelp drying on three walls, and a cloth, net floats and kelp on cords tied from tooth to tooth. A test proves that nothing hangs in the way in, over the floor or over the steps.
+- **After**: .21 to .32 dressed, 0 to .12 blank. `inside/drying.py`: cloths behind both beds, kelp drying on three walls, and a cloth, net floats and kelp on cords tied from tooth to tooth. A test proves that nothing hangs in the way in, over the floor or over the steps.
 - **Readings**: a reader who knew nothing called both views of the mouth broken, before and after, for dark slits in the palate and a loose slab on the tongue. Those are in the head's own model, the outside's. What it found in the new things is cured since: the cords' turns stood off the teeth, two pegs had no wall, and some kelp was as thin as a hair.
 
 ## Left at 90
