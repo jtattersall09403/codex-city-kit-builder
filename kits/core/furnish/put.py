@@ -22,6 +22,17 @@ STANDS = .36                                           # from an edge to the mid
 ROWS = dict(against=(.5, 1.1), corner=(.5, 1.1), hung=(.16, .7))      # how deep and how tall a run of goods is taken to be
 
 
+def edge_of(d, half):
+    """How far a part's middle is from its edge along d. The spot before a kept wall stands an arm's length off it, however long the wall is: a long
+    wall that runs aslant would else be looked for behind itself."""
+    e = float(np.abs(d) @ half)
+    return 0. if isinstance(half, Kept) and e > 1.49 else e
+
+
+class Kept(np.ndarray):
+    """The reach of a kept wall, told from the reach of a part of the room."""
+
+
 class Unput(ValueError):
     """A thing whose `put` gives no place, with the reason in words."""
 
@@ -251,7 +262,7 @@ class Room:
     def true(self, d, spot, half):
         """The way the wall itself looks, where it runs aslant behind the part's middle (a round lodge, a splayed bay): the nearest side says
         which wall is meant and the wall says how it stands. A wall square to the room gives d back."""
-        c, edge, hs = np.array(spot[:2], float), float(np.abs(d) @ half), np.linspace(.5, 1.7, 7)
+        c, edge, hs = np.array(spot[:2], float), edge_of(d, half), np.linspace(.5, 1.7, 7)
         L = float(np.abs((d[1], d[0])) @ half)
         us = np.arange(-L + .05, L, .1)
         q = self.stands(d, spot, half, np.linspace(.5, 1.7, 5), us)
@@ -312,12 +323,12 @@ class Room:
         L = rows[0]['extent'][0]
         c = np.array([x, y]) - d * .6
         z0 = [p['at'][2] for p in self.parts.values() if not p.get('door') and p['at'][2] < z + .01]
-        return d, np.array([*c, max(z0, default=0.)]), np.abs(np.array([d[1], -d[0]])) * L / 2
+        return d, np.array([*c, max(z0, default=0.)]), (np.abs(np.array([d[1], -d[0]])) * L / 2).view(Kept)
 
     def run(self, d, spot, half, hs):
         """How far the part's wall goes from its middle to its left and to its right: to what is built across it from top to foot."""
         t = np.array([d[1], -d[0]])
-        L, edge = float(np.abs(t) @ half), float(np.abs(d) @ half)
+        L, edge = float(np.abs(t) @ half), edge_of(d, half)
         out = [0., 0.]
         for back in (.15, .3, .5, .8):
             o = np.array([[*(spot[:2] + d * (edge - back)), spot[2] + h] for h in hs])
@@ -329,7 +340,7 @@ class Room:
     def stands(self, d, spot, half, hs, us):
         """How far the wall is at each place along it. What is built before the wall is nearer; where nothing can stand it is none."""
         t = np.array([d[1], -d[0]])
-        edge = float(np.abs(d) @ half)
+        edge = edge_of(d, half)
         near = np.full(len(us), -9.)
         for start in np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6):
             o = np.empty((len(us), len(hs), 3))
@@ -354,7 +365,7 @@ class Room:
                 if (np.abs(near - edge) < .14).mean() > .1:
                     return float(np.median(near[np.abs(near - edge) < .14]))
         own = self.stands(d, spot, half, rungs(1.2, 2.), us)
-        own = own[(own > -1) & (own < float(np.abs(d) @ half) + .6)]
+        own = own[(own > -1) & (own < edge_of(d, half) + .6)]
         return float(np.median(own if len(own) else near))
 
     def clear(self, p, piece, a, z, tall=None):
@@ -396,7 +407,7 @@ class Room:
         free = x0 + x1 - width - .02
         if free < -.02:
             raise Unput(f'the wall is {x0 + x1:.2f} m long there and it is {width:.2f} wide')
-        us, edge = np.arange(-x0 + .01, x1, .03), float(np.abs(d) @ half)
+        us, edge = np.arange(-x0 + .01, x1, .03), edge_of(d, half)
         near = self.stands(d, spot, half, hs, us)
         level = self.face(d, spot, half, us, near)
         want = -x0 + .01 + max(free, 0) * v
@@ -449,14 +460,14 @@ class Room:
             u = self._along(w, d, spot, half, lo, hi, hs, piece)
             q = spot.copy()
             q[:2] += t * (u + (hi - lo) / 2)
-            edge = float(np.abs(d) @ half)
+            edge = edge_of(d, half)
             r, n = self.wall(d, q, lo + hi, hs, np.linspace(max(edge - .9, -min(.3, edge)), max(edge - .1, 0), 6))
             if r is not None:
                 break
             d = n
         else:
             raise Unput('the wall there is not one straight face')
-        if r < back:
+        if r < back and not isinstance(half, Kept):    # a kept wall is seen from an arm's length off it: a bed reaches past that spot into the room
             raise Unput(f'there is {r:.2f} m before the wall there and it is deeper')
         p = spot[:2] + t * u + d * (r - back - AIR - float(w.get('off', 0)))
         return [*p, spot[2], a], None
@@ -499,9 +510,10 @@ class Room:
         o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
         off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
         back = float(w.get('back') or 0)                       # nearer the wall behind it, for the way past its front
-        if not 0 <= back <= .3:
-            raise Unput('`back` is 0 to 0.3 m')
-        return [p['at'][0] - m[0] - look[0] * back, p['at'][1] - m[1] - look[1] * back, p['at'][2] - (off if 0 < off < .08 else 0), a], None
+        slide = float(w.get('slide') or 0)                     # along the wall, off a post or a pier that stands into the spot
+        if not (-.3 <= back <= .3 and -.3 <= slide <= .3):
+            raise Unput('`back` and `slide` are no more than 0.3 m')
+        return [p['at'][0] - m[0] - look[0] * back + t[0] * slide, p['at'][1] - m[1] - look[1] * back + t[1] * slide, p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
         n = w['at']
