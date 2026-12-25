@@ -124,7 +124,7 @@ SALE = {
  'Canal25Return2': ['Lantern01', 'ALPAClutterPottery02+2', 'Lantern01+2', 'GlazedCandles01', 'LeatherStrips', 'Lantern01'],
  'Canal28': ['BlacksmithHammer01', 'IngotIron*2', 'Saw01', 'BasicWoodenBowl01', 'LeatherStrips+2', 'BasicKnife01+2', 'Spigot01', 'BlacksmithTongs01'],
  'Canal08': ['IngotIron*3', 'BlacksmithHammer01', 'RuinsLinenPile01*3', 'Lantern01', 'IngotSteel*2', 'BasicKnife01+2', 'CastIronPotSmall01', 'RuinsLinenPile01*2', 'Saw01', 'SaxhleelArrowBarbed+3', 'BlacksmithTongs01', 'BasicPlate01*3'],
- 'Canal08Return1': ['RuinsLinenPile01*3', 'RuinsLinenPile01*2', 'RuinsLinenPile01'],
+ 'Canal08Return1': ['RuinsLinenPile01', 'BasicWoodenBowl01*2', 'LeatherStrips', 'RuinsLinenPile01', 'GlazedJugSmall01', 'BasicWoodenBowl01>ElvesEar', 'RuinsLinenPile01*2', 'BasicKnife01', 'GlazedCup01+2'],
  'Canal25': ['XanmeerClutterPot01', 'TreasXanmeerUrn03', 'GlazedGoblet01+2', 'Glazed02Urn01', 'XanmeerClutterPot02*2', 'GlazedJugSmall01', 'Lantern01', 'XanmeerNisswoCoin+4', 'XanmeerClutterPotBroken01', 'BasicPlate02*2'],
  'Cardruhn.1': ['GlazedJugSmall01', 'RuinsLinenPile01*2', 'GlazedPlate01*3', 'FoodWineBottle02+2', 'Glazed02Urn01', 'GlazedCup01+3'],
  'ConclaveOne': ['ALPAClutterScrolls01', 'SoulGemPiece002+3', 'BOOK', 'GemGarnet+2', 'ALPAClutterScrolls02', 'SoulGemPiece001+2', 'Pearl+2', 'BOOK'],
@@ -252,6 +252,7 @@ def tops(k, rec, F, world, on):
         t = T[on]; L = sorted(t.piece['tops'], key=lambda q: q['z']); along = turned([1, 0], t.pose[3])
         if t.piece['kind'] in ('container',): L = L[-1:]
         for i, q in enumerate(L): out.append((Polygon(t.world(q['outline'])).buffer(-.012).difference(LineString([t.world([[0, y_]])[0] for y_ in (-.5, .5)]).buffer(.03) if t.row['piece'] == 'dres drawer shelf' and i < len(L)-1 else Polygon()), along, t.pose[2]+q['z'], (L[i+1]['z']-q['z']-.05) if i+1 < len(L) else .55))
+        out = [(f, d, z, min(h, .26) if z-t.pose[2] > 1.7 else h) for f, d, z, h in out]          # on a dresser's head one low thing, clear of the vault
     else:
         q = next(q for q in rec['reserves'] if q['id'] == on); x, y, z, a = q['position']; w, d = q['extent'][:2]; s = .03; X = np.arange(-w/2+s, w/2, s); Y = np.arange(-d/2+s, d/2, s) if on.startswith('altar') else np.arange(s, d+.16, s); G = np.array([[u, v] for v in Y for u in X]); W = turned(G, a)+[x, y]
         up = 1.32 if 'niche' in on or 'shrine' in on else 2.0; h = z+up-world.cast(np.c_[W, np.full(len(W), z+up)], [0, 0, -1]); ok = (h > z+(.7 if on.startswith('altar') else .3)) & (h < z+up-.12)

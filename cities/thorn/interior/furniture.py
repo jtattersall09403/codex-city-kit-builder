@@ -990,7 +990,7 @@ def _(m):
             if G.random() < .06: continue
             def roll(x, y, z, r, tint):
                 T = np.linspace(0, math.tau, 9)[:-1]+.3; round_(m, (x, y, z), (x, d/2-.03, z), r, 8, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
-                for q, e, k in ((r, 0, .74), (r*.62, .001, .52), (r*.32, .002, .10)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
+                for q, e, k in ((r, 0, .72), (r*.45, .001, .16)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
             full = G.random() < .45
             while x < b-.05:
                 r = min(G.uniform(.028, .040), (b-x)/2); tint = np.array((1.0, .90, .70) if G.random() < .8 else (.62, .30, .22))*G.uniform(.62, 1.05); roll(x+r, -d/2+G.uniform(0, .07), z+r, r, tint); x += 2*r+.002; n += 1
@@ -1384,6 +1384,15 @@ def cut(T, a, b):
     return np.array(out).reshape(-1, 3, 3)
 
 
+PARTED = ('thorn cook table', 'thorn work bench')
+HELD = ('thorn timber rack', 'thorn washstand')      # long timbers and a basin: nobody lays a thing on them
+def parted(name, e):
+    """The bands of a piece whose drawn boards lie a little over a band's foot, cut at each board, so that nothing solid stands over it."""
+    from lite import shelved
+    m = build(name); T = np.concatenate([r[0] for rows in m.parts.values() for r in rows]); T = T-[0, 0, T[..., 2].min()]; h = e['size'][2]; Z = sorted({round(t[4]+.004, 3) for t in shelved.tops(T)})
+    B = sorted([b for b in BANDS if b < h-.02 and all(abs(b-z) > .06 for z in Z)]+Z+[h]); return [dict(z=[a, b], outlines=o) for a, b in zip(B, B[1:]) if b-a > .01 for o in [outline(cut(T, a, b)[..., :2])] if o]
+
+
 def solids(name):
     """What stops a body or a cup: blocks over each band's outlines; for shelves the boards, back and ends, so that what lies inside lies free."""
     from shapely.geometry import MultiPoint
@@ -1393,9 +1402,9 @@ def solids(name):
     if e['kind'] == 'shelf' or e['kind'] == 'hung':
         Z = [t['z'] for t in e['tops']]; x0, x1, y0, y1 = x-w/2, x+w/2, y-d/2, y+d/2
         for i, z in enumerate(Z): block(x0, x1, y0, y1, 0. if i == 0 and z > .6 else z-.04, z)
-        if e['kind'] == 'shelf': block(x0, x1, y1-.03, y1, 0, h); block(x0, x0+.03, y0, y1, 0, h); block(x1-.03, x1, y0, y1, 0, h)
+        if e['kind'] == 'shelf': block(x0, x1, y1-.03, y1, 0, h); block(x0, x0+.012, y0, y1, 0, h); block(x1-.012, x1, y0, y1, 0, h)
         return H
-    for l in e['layers']:
+    for l in e['layers'] if name not in PARTED else parted(name, e):
         for o in l['outlines']:
             g = MultiPoint(o).convex_hull
             if g.geom_type != 'Polygon' or g.area < 4e-4: continue

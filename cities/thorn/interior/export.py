@@ -64,7 +64,7 @@ COUNTS = {}          # of each piece of Thorn's own furniture, filled by main be
 
 def furniture_model(n):
     """A piece of Thorn's own furniture as a game model. The rooms name it in furnish.json; its place is worked out there."""
-    m = build.merge_sheets(furniture.build(n)); m.hulls = furniture.solids(n); q = dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{furniture.model(n)}.nif'), name=furniture.model(n), parts=m.merged(), boxes=[], hulls=m.hulls); Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
+    m = build.merge_sheets(furniture.build(n)); m.hulls = furniture.solids(n); q = dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{furniture.model(n)}.nif'), name=furniture.model(n), parts=m.merged(), boxes=[], hulls=m.hulls, **({'goods': False} if n in furniture.HELD else {})); Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     f = nif.pack(q, f'Argonia\\{SPACE}', LOOKS); return (furniture.model(n), ('own', f[0], f[1], sorted(m.parts))), (n, dict(triangles=int(m.count), shapes=len(m.parts), sheets=sorted(m.parts)))
 
 
@@ -83,10 +83,19 @@ def sights(c, folder):
     (folder/'ways.json').write_text(json.dumps(S))
 
 
+CURED = ('Niche_timber', 'Niche_tile', 'Altar_')          # their shelves are cured like any other; what the check still finds is a face shut in the head, or a round step nobody lays a thing on
+def carried(p, g, m):
+    """A fitting's solids for nif.pack, its shelves solid board by board."""
+    hulls = getattr(m, 'hulls', [])
+    if not p.startswith(CURED): return dict(boxes=m.boxes, hulls=hulls)
+    from lite import shelved
+    b, h = shelved.shelved(np.concatenate([np.asarray(P, float).reshape(-1, 3, 3) for P, *_ in g.values()]), m.boxes, hulls); return dict(boxes=b, hulls=h, goods=False)
+
+
 def job(k):
     c = build.make(build.layout.cells()[k]); models = []; prints = {}; used = {q['piece'] for q in c.refs}
     for p in sorted(used):
-        m = c.pieces[p]; g = m.merged(); sig = hashlib.sha1(b''.join(np.round(g[a][0], 3).tobytes()+np.round(g[a][2], 2).tobytes() for a in sorted(g))).hexdigest()[:12]; prints[p] = sig; models.append(dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{name(p)}.nif'), name=name(p), parts=g, boxes=m.boxes, hulls=getattr(m, 'hulls', [])))
+        m = c.pieces[p]; g = m.merged(); sig = hashlib.sha1(b''.join(np.round(g[a][0], 3).tobytes()+np.round(g[a][2], 2).tobytes() for a in sorted(g))).hexdigest()[:12]; prints[p] = sig; models.append(dict(path=str(OUT/f'Data/meshes/Argonia/{SPACE}/{name(p)}.nif'), name=name(p), parts=g, **carried(p, g, m)))
     rec = uses_.put(record(c), k); folder = OUT/k; (folder/'survey').mkdir(parents=True, exist_ok=True); (folder/'Review').mkdir(exist_ok=True)
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     F = {q['name']: nif.pack(q, f'Argonia\\{SPACE}', LOOKS) for q in models}

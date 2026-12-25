@@ -29,9 +29,9 @@
   {"id": "goods-h", "role": "goods", "put": {"on": "sign-a"}, "goods": "tools", "owner": "the Dravels", "amount": "some", "why": "small tools and spare parts. Here: a rivet or two, pegs, freshly cut and tongs"},
   {"piece": "dres wall shelf", "role": "store", "why": "last year's papers", "put": {"hung": "s", "in": "zone:0.0", "along": 0.25, "height": 1.5}, "id": "sign-b", "pose": [3.602, -1.899, 1.35, 3.1416], "form": "thorn:FurnitureDresWallShelf"},
   {"id": "goods-i", "role": "goods", "put": {"on": "sign-b"}, "goods": "papers", "owner": "the Dravels", "amount": "some", "why": "last year's papers. Here: a book held open by a cup, a candle for late work and a mug gone cold"},
-  {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:0.0", "along": 0.25, "height": 1.45}, "id": "sign-c", "pose": [-3.014, 1.492, 0.697, 0.0], "form": "thorn:FurnitureThornHanging"},
+  {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:0.0", "along": 0.25, "height": 1.45}, "id": "sign-c", "pose": [-3.014, 1.474, 0.697, 0.0], "form": "thorn:FurnitureThornHanging"},
   {"piece": "dres pegs", "role": "dressing", "why": "clothes for tomorrow", "put": {"hung": "n", "in": "zone:0.0", "along": 0.06, "height": 1.7}, "id": "sign-e", "pose": [-5.616, 1.679, 1.191, 0.0], "form": "thorn:FurnitureDresPegs"},
-  {"id": "sign-z0", "piece": "thorn hanging", "role": "dressing", "why": "keeps the damp of that wall off the room", "put": {"hung": "s", "in": "zone:0.0", "along": 0.65, "height": 1.5}, "pose": [-2.154, -1.868, 0.747, 3.1416], "form": "thorn:FurnitureThornHanging"},
+  {"id": "sign-z0", "piece": "thorn hanging", "role": "dressing", "why": "keeps the damp of that wall off the room", "put": {"hung": "s", "in": "zone:0.0", "along": 0.65, "height": 1.5}, "pose": [-2.154, -1.85, 0.747, 3.1416], "form": "thorn:FurnitureThornHanging"},
   {"id": "part-aa", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.966}, "why": "clothes of the whole house, the damp kept out with cedar", "pose": [-4.322, -1.659, 0.0, 3.1416], "form": "thorn:FurnitureThornWardrobe"}
  ],
  "left_free": []}

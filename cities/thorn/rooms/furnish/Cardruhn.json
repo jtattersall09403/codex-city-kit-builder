@@ -6,7 +6,7 @@
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.9}, "why": "the good bowl", "pose": [2.577, 2.444, 0.0, 0.0216], "form": "thorn:FurnitureThornWashstand"},
   {"id": "wash-a", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.05}, "why": "filled from the canal each morning", "pose": [-3.37, 1.013, 0.0, 1.5708], "form": "thorn:FurnitureThornWashstand"},
   {"id": "kept-c", "piece": "dunmer urn", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.92}, "why": "one more of the family than the niche has room for", "pose": [-3.214, 2.157, 0.0, 1.5708], "form": "Dragonborn.esm:03A609"},
-  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.25, "height": 1.7}, "why": "brought from the last house", "pose": [0.674, -1.645, 1.277, 2.6012], "form": "thorn:FurnitureThornSmallHanging"},
+  {"id": "sign-a", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0-2", "along": 0.25, "height": 1.7}, "why": "brought from the last house", "pose": [0.678, -1.638, 1.277, 2.6012], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "mat-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": ["zone:0.0", "light-3"], "faces": "s"}, "why": "warm underfoot", "pose": [-1.603, 0.313, 0.0, 0.0], "form": "thorn:FurnitureThornRug"},
   {"role": "goods", "goods": "kitchen", "owner": "House Cardruhn", "amount": "some", "why": "bought by the bunch, hung to keep", "put": {"hung": "n", "in": "zone:0.0", "along": 0.75, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [1.62, 2.631, 1.35, 0.0]},
   {"id": "part-aa", "piece": "dres round table", "role": "table", "put": {"middle": ["hearth-1", "ancestor-niche-1", "ancestor-niche-1"], "faces": "s"}, "why": "the evening meal and the talk after it", "user": "House Cardruhn", "pose": [1.746, 0.311, 0.0, 0.0], "form": "thorn:FurnitureDresRoundTable"},
@@ -14,6 +14,6 @@
   {"id": "part-ab", "piece": "dres stool", "role": "seat", "put": {"at": "part-aa", "side": "left"}, "why": "drawn up to the table", "user": "House Cardruhn", "pose": [0.908, 0.311, 0.0, 4.7124], "form": "thorn:FurnitureDresStool"},
   {"id": "part-ac", "piece": "dres stool", "role": "seat", "put": {"at": "part-aa", "side": "right"}, "why": "drawn up to the table", "user": "House Cardruhn", "pose": [2.584, 0.311, 0.0, 1.5708], "form": "thorn:FurnitureDresStool"},
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"against": "wall-0.0-2", "along": 0.938}, "why": "Ervyn Cardruhn sleeps here", "user": "Ervyn Cardruhn", "serves": ["cardruhn-house"], "must": true, "pose": [-2.275, 0.526, 0.0, 1.0304], "form": "thorn:FurnitureReedStripedBed"},
-  {"id": "sign-w0", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "berth-2-wall", "along": 0.0, "height": 1.6}, "why": "it came with the house and was left where it hung", "pose": [-3.004, 2.558, 0.847, 0.0216], "form": "thorn:FurnitureThornHanging"}
+  {"id": "sign-w0", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "berth-2-wall", "along": 0.0, "height": 1.6}, "why": "it came with the house and was left where it hung", "pose": [-3.004, 2.54, 0.847, 0.0216], "form": "thorn:FurnitureThornHanging"}
  ],
  "left_free": []}

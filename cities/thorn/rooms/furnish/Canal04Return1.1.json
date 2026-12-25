@@ -36,7 +36,7 @@
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "front", "gap": 0.03}, "why": "bare feet in the morning", "pose": [-1.883, 2.73, 6.6, 1.5708], "form": "thorn:FurnitureReedRug"},
   {"id": "ledge-c", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-3.292, 5.307, 7.93, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-g", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "Shalku", "amount": "few", "why": "small things in daily use. Here: a sleeve pinned to its coat and three pegs and a peg with a face", "serves": ["homes"]},
-  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-0.204, -0.584, 7.668, 3.1416], "form": "thorn:FurnitureReedPegs"},
+  {"id": "pegs-a", "piece": "reed pegs", "role": "dressing", "put": {"hung": "pegs-1-wall", "along": "middle", "height": 1.55}, "why": "wet clothes", "pose": [-0.204, -0.587, 7.668, 3.1416], "form": "thorn:FurnitureReedPegs"},
   {"id": "own-b", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-1.2-3", "along": 0.5, "height": 1.75}, "why": "the laundry hand made it", "pose": [2.832, -0.28, 7.922, 4.2487], "form": "thorn:FurnitureReedStar"},
   {"id": "sign-c", "piece": "flat basket", "role": "dressing", "put": {"hung": "wall-1.2-1", "along": 0.5, "height": 1.7}, "why": "brought from the last house", "pose": [-3.372, 2.723, 7.914, 1.5708], "form": "King of the Murkmire.esp:0157E5"},
   {"id": "mat-b", "piece": "reed rug", "role": "dressing", "put": {"middle": ["zone:1.2", "light-8"], "faces": "s"}, "why": "warm underfoot", "pose": [-1.702, 1.288, 6.6, 0.0], "form": "thorn:FurnitureReedRug"},
@@ -78,7 +78,7 @@
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
   {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
   {"id": "goods-part-al", "role": "goods", "put": {"on": "part-al"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
-  {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"against": "wall-1.2b-2", "along": 0.38}, "user": "Oleed-Tan", "must": true, "why": "Oleed-Tan sleeps here, away from the door", "pose": [-0.056, -1.608, 6.6, 4.7124], "form": "thorn:FurnitureReedStripedBed"},
+  {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"against": "wall-1.2b-2", "along": 0.38}, "user": "Oleed-Tan", "must": true, "why": "Oleed-Tan sleeps here, away from the door", "pose": [-0.056, -1.606, 6.6, 4.7124], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-c", "piece": "reed bed", "role": "bed", "put": {"against": "wall-1.2b-4", "along": 0.55}, "user": "Weela-Vei", "must": true, "why": "Weela-Vei sleeps here, away from the door", "pose": [-1.525, -3.932, 6.6, 0.7574], "form": "thorn:FurnitureReedBed"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "work-floor-1", "why": "sheets are folded here"}, {"id": "free-a", "at": "zone:1.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

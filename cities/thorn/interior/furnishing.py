@@ -271,6 +271,20 @@ class Fit:
         if t.t.piece['kind'] in ('hung', 'rug', 'over') or t.t.on is not None or t.hi-t.lo < 1.4 or t.t.piece['kind'] in ('bed', 'seat') or 'drying' in t.t.row['piece']: return False
         return any(t.hi > z0+.3 and t.lo < z1 and LineString([(x0, y0), (x1, y1)]).buffer(1.1, cap_style='flat').intersection(t.plan).area > .2*math.dist((x0, y0), (x1, y1))*.25 for x0, y0, x1, y1, z0, z1 in self.panes())
 
+    def astride(self, t):
+        """The table or chest a drying frame is stood over: its two feet miss it, its cloths and poles do not."""
+        a = 'drying rack' in (t.t.row.get('piece') or '')
+        for j, o in self.L.items():
+            r, q = (t, o) if a else (o, t)
+            if o is t or (not a and 'drying rack' not in (o.t.row.get('piece') or '')) or q.flat or q.t.piece['kind'] in ('hung', 'over') or q.t.on is not None: continue
+            if r.lo-.2 < q.lo < r.lo+1.4 and q.hi > r.lo+.62 and r.plan.convex_hull.intersection(q.plan).area > .01: return j
+        return None
+
+    def framed(self, t):
+        """Whether a hanging lies over the stones of a way through."""
+        if not hasattr(self, 'ways_'): f = WORK/self.rec['shell']/'ways.json'; self.ways_ = json.loads(f.read_text()) if f.exists() else []
+        return any(k == 'way' and z-.3 < t.lo < z+2.3 and LineString([(x0, y0), (x1, y1)]).buffer(.30, cap_style='flat').intersection(t.plan).area > .10*max(.02, t.plan.area) for k, x0, y0, x1, y1, z in self.ways_)
+
     def across(self, t):
         """Whether a thing taller than a table stands into the frame of a way through, or along the parapet of a stairwell."""
         if t.t.piece['kind'] in ('hung', 'rug', 'over') or t.t.on is not None: return False
@@ -333,6 +347,8 @@ class Fit:
             for l in self.rec['lights']:
                 if l['kind'] == 'daylight' and t.lo < l['at'][2]+.3 and t.hi > l['at'][2]-.3 and Polygon(t.plan.envelope.exterior).buffer(.25).intersects(LineString([l['at'][:2], (l['at'][0]+.01, l['at'][1])])): return 'covers a window'
         if kind == 'hung' and self.glass(t): return 'hangs across a window'
+        if kind == 'hung' and self.framed(t): return 'hangs over the stones of a way through'
+        if j := self.astride(t): return f'a drying frame and {j} stand in each other'
         if self.bars(t): return 'stands before a window'
         if self.across(t): return 'stands across a way through'
         for j, o in self.L.items():
