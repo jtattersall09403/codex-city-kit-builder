@@ -32,6 +32,28 @@ def lumps(M, at, n, seed, r=(.03, .07)):
     salt.cubes(M, [(*at(g), g.uniform(*r)) for _ in range(n)], g, mat=CRUST, tint=WHITE)
 
 
+def spill(M, x, y, z, a, b, h, seed, n=11, col=1.):
+    """A thin drift of loose salt, its edge run out unevenly: a by b half across, h at its thickest."""
+    g = np.random.default_rng(seed)
+    A = np.linspace(0, math.tau, n+1)
+    k = 1+g.uniform(-.34, .30, n+1)
+    k[-1] = k[0]
+    o = g.uniform(-.25, .25, 2)
+    G = np.array([[(x+a*(q*kk*math.cos(t)+o[0]*(1-q)), y+b*(q*kk*math.sin(t)+o[1]*(1-q)), z+w*h) for t, kk in zip(A, k)] for q, w in ((1., -.12), (.74, .42), (.42, .86), (.03, 1.))])
+    G[1:3, :-1, 2] += g.uniform(-.16, .16, (2, n))*h
+    G[:, -1] = G[:, 0]
+    M.grid(CRUST, G, G[..., :2]/3.+g.uniform(0, 1, 2), np.array([.66, .84, .97, 1.])[:, None, None]*WHITE*col*np.ones((4, n+1, 1)), True)
+
+
+def swept(M, x0, x1, y, z, n, seed, a=(.05, .17), b=(.022, .05), h=(.010, .030)):
+    """What a broom leaves in a corner or a gutter: drifts of every length with bare wood between them, and crumbs."""
+    g = np.random.default_rng(seed)
+    X = np.linspace(x0, x1, n+1)
+    for i in range(n):
+        spill(M, g.uniform(X[i], X[i+1]), y+g.uniform(-.008, .008), z, g.uniform(*a), g.uniform(*b), g.uniform(*h), seed*31+i, n=8)
+    lumps(M, lambda g: (g.uniform(x0, x1), y+g.uniform(-b[1], b[1])*.8, z+.008), n+2, seed+1, r=(.010, .024))
+
+
 def bin_():
     """Two bays of tarred plank against a wall, their fronts of loose boards dropped between grooved posts: fine salt in one, grey in the other, shovelled down to the third board."""
     M, R = mesh.Mesh(), rand("salt bin")
@@ -55,13 +77,14 @@ def bin_():
     for s in (-1, 1):
         board(M, (s*W/4-(W/4-.10), 0, .035), (s*W/4+(W/4-.10), 0, .035), D-.16, .03, R, S=O, col=.5)
     for s, n, h, c, k in ((-1, .54, .34, 1., 1), (1, .66, .42, np.array((.80, .79, .76)), 2)):
-        f = mound(M, s*W/4, 0, n-.06, W/2-.12, D-.20, h, 60+k, lean=.10, col=c)
+        f = mound(M, s*W/4, 0, n-.06, W/2-.12, D-.20, h, 60+k, lean=(.15, .19)[k-1], col=c)
         g_ = lambda g, s=s, f=f: (lambda px, py: (px, py, f(px, py)))(s*W/4+g.uniform(-.32, .32), g.uniform(-.24, .24))
         lumps(M, g_, 9, 70+k)
-        t = .222+(1 if s < 0 else 2)*.19+.19
-        salt.crust(M, curve([(s*W/4-.32, -D/2+.075, t), (s*W/4-.02, -D/2+.075, t), (s*W/4+.30, -D/2+.075, t)], 4), (0, 0, 1), .032, .022, sink=.01, seed=k)
-    for x in (-W/2+.055, 0, W/2-.055):
-        salt.crust(M, [(x, -D/2-.004, .02), (x, -D/2-.004, .11), (x, -D/2-.004, .20)], (0, -1, 0), [.05, .04, .015], .018, sink=.01, seed=int(x*9)+30)
+    salt.crust(M, [(-W/2+.05, -D/2-.004, .01), (-W/2+.06, -D/2-.004, .13), (-W/2+.055, -D/2-.004, .27)], (0, -1, 0), [.05, .036, .010], .016, sink=.01, seed=21)
+    salt.crust(M, [(.02, -D/2-.004, .01), (.01, -D/2-.004, .05), (0, -D/2-.004, .09)], (0, -1, 0), [.05, .03, .012], .014, sink=.01, seed=22)
+    for x, a, b, h in ((-.62, .20, .05, .030), (.36, .30, .07, .045), (.74, .12, .04, .022)):       # what the shovel dropped before it
+        spill(M, x, -D/2+.01, 0., a, b, h, int(x*50)+90)
+    lumps(M, lambda g: (g.uniform(-.8, .85), -D/2+g.uniform(-.05, .02), .015), 7, 44, r=(.014, .034))
     M.solid((0, 0, .36), (W, D, .72))
     M.solid((0, .16, .84), (W, D-.32, .24))
     M.solid((0, D/2-.055, .60), (W, .11, 1.20))
@@ -97,13 +120,14 @@ def rack():
         for i, x in enumerate(X):
             if (j, i) == (1, 3):
                 continue                                    # one has been taken to the pans to be filled
-            cone(M, x, y, z-.21, 11+j*7+i, full=R.uniform(.7, 1.15))
+            cone(M, x, y, z-.21, 11+j*7+i, full=R.uniform(.25, 1.25))
+            lumps(M, lambda g, x=x: (x+g.uniform(-.13, .13), y+g.uniform(-.13, .13), z+.245), 2, 40+j*7+i, r=(.018, .042))
         for x in (-W/2+.05, W/2-.05):
             wind(M, (x, y-.185, z+.072), (0, 0, 1), .12, .10, 3, .009, ROPE)
         gz = z-.36 if j else .20
         for s in (-1, 1):                                    # the gutter: two planks set as a V, white along the bottom
             board(M, (-W/2+.02, y+s*.060, gz+.055), (W/2-.02, y+s*.060, gz+.040), .15, .024, R, S=T, up=(0, -s*.75, .66), col=.9)
-        salt.crust(M, [(-W/2+.06, y, gz+.012), (-.3, y, gz+.010), (.3, y, gz+.006), (W/2-.03, y, gz)], (0, 0, 1), [.020, .034, .030, .036], .016, sink=.006, seed=j+4)
+        swept(M, -W/2+.24, W/2-.24, y, gz+.004, 4-j, 50+j, b=(.018, .036), h=(.008, .020))
         g = np.random.default_rng(90+j)
         for x in X[:3]:                                      # what hangs under each point
             L = g.uniform(.03, .075)
@@ -145,9 +169,14 @@ def bench():
         for s in (-1, 1):
             board(M, (x-w/2, -.01+s*(d/2-.012), z+h/2), (x+w/2, -.01+s*(d/2-.012), z+h/2), h, .022, R, S=O, up=(0, 1, 0))
             board(M, (x+s*(w/2-.030), -.01-d/2+.024, z+h/2), (x+s*(w/2-.030), -.01+d/2-.024, z+h/2), h-.02, .022, R, S=O, up=(1, 0, 0))
-        q = [(x-w/2+.04, -.01-d/2+.024), (x+w/2-.04, -.01-d/2+.024), (x+w/2-.04, -.01+d/2-.024), (x-w/2+.04, -.01+d/2-.024)]
-        M.poly(CRUST if i != 1 else FLOOR, [(*p, z+(h-.02 if i != 1 else .012)) for p in q], None, WHITE*.95 if i != 1 else (.12, .11, .10))
-    salt.crust(M, [(-W/2+.10, D/2-.055, H+.001), (-.3, D/2-.050, H+.001), (.35, D/2-.052, H+.001), (W/2-.10, D/2-.060, H+.001)], (0, -.3, 1), [.012, .030, .034, .040], .022, sink=.008, seed=5)
+        if i == 1:
+            M.poly(FLOOR, [(px, py, z+.012) for px, py in ((x-w/2+.04, -.01-d/2+.024), (x+w/2-.04, -.01-d/2+.024), (x+w/2-.04, -.01+d/2-.024), (x-w/2+.04, -.01+d/2-.024))], None, (.12, .11, .10))
+            continue
+        f = mound(M, x, -.01, z+h-.075, w-.076, d-.046, (.075, 0, .060)[i], 80+i)
+        lumps(M, lambda g, x=x, f=f: (lambda px, py: (px, py, f(px, py)))(x+g.uniform(-.09, .09), -.01+g.uniform(-.08, .08)), 6, 84+i, r=(.018, .040))
+    swept(M, -W/2+.12, W/2-.12, D/2-.075, H, 6, 5)
+    spill(M, .42, -.02, H, .20, .13, .040, 6)               # and a heap left where the last sack was filled
+    lumps(M, lambda g: (g.uniform(.15, .7), g.uniform(-.2, .14), H+.010), 8, 7, r=(.012, .030))
     for x in (-W/2+.18, W/2-.18):
         salt.crust(M, [(x-.05, -D/2+.055-.055, .005), (x-.02, -D/2+.055-.058, .05), (x+.02, -D/2+.055-.056, .10)], (0, -1, 0), [.05, .036, .012], .014, sink=.012, seed=int(x*7)+13)
     M.solid((0, 0, H-.05), (W, D, .10))
@@ -188,8 +217,14 @@ def tubs():
         top = (.30, .33, .26)[i]
         if i < 2:
             tint = WHITE*(.80 if i == 0 else 1.)
-            G = np.array([[(x+(r-.034)*q*math.cos(a), (r-.034)*q*math.sin(a), z+top+t_*(1+.2*math.sin(2*a+i))) for a in A] for q, t_ in ((1., 0), (.7, .06), (.35, .105), (.02, .115))])
-            M.grid(CRUST, G, G[..., :2]/3.+i*.4, np.array([.78, .95, 1.02, 1.02])[:, None, None]*tint*np.ones((4, n+1, 1)), True)
+            g = np.random.default_rng(17+i)
+            Q = ((1., 0.), (.82, .035), (.58, .080), (.30, .118), (.03, .125))
+            k = 1+np.array([np.zeros(n+1), *(g.uniform(-w, w, n+1) for w in (.30, .22, .16)), np.zeros(n+1)])
+            k[:, -1] = k[:, 0]
+            o = g.uniform(-.05, .05, 2)
+            G = np.array([[(x+(r-.034)*q*math.cos(a)+o[0]*(1-q), (r-.034)*q*math.sin(a)+o[1]*(1-q), z+top+t_*kk) for a, kk in zip(A, row)] for (q, t_), row in zip(Q, k)])
+            M.grid(CRUST, G, G[..., :2]/3.+i*.4, np.array([.70, .88, .96, 1.02, 1.02])[:, None, None]*tint*np.ones((5, n+1, 1)), True)
+            lumps(M, lambda g, x=x, top=top: (lambda q, t: (x+q*math.cos(t), q*math.sin(t), z+top+.115*(1-q/.26)+.008))(g.uniform(.02, .20), g.uniform(0, 6.28)), 7, 33+i, r=(.018, .042))
         else:
             M.poly(FLOOR, [(x+(r-.034)*math.cos(a), (r-.034)*math.sin(a), z+top) for a in A[:-1]], None, (.36, .47, .43))
             for a in (.4, 2.2, 4.5):
@@ -258,8 +293,13 @@ def props():
     for j, Y in enumerate(((-.27, -.09, .10, .275), (-.19, .005, .20), (-.08, .12))):
         for y in Y:
             a, b = R.uniform(-.05, .05), R.uniform(-.012, .012)
-            c = R.uniform(.62, .95)
-            beam(M, (-L/2+a, y+b, z+.082), (L/2+a+R.uniform(-.06, .02), y-b, z+.082), .162, .160, R, S=T if (j, y) in ((0, .10), (1, -.19)) else O, col=c, arris=.014)
+            c, w = R.uniform(.45, 1.05), R.uniform(.128, .160)
+            p, q = np.array((-L/2+a, y+b, z+.082)), np.array((L/2+a+R.uniform(-.06, .02), y-b, z+.082))
+            beam(M, p, q, w, .160, R, S=T if (j, y) in ((0, .10), (1, -.19)) else O, col=c, arris=.014)
+            for e, s in ((p, -1), (q, 1)):                   # sawn ends, paler than the weathered sides, each cut at its own place on the log
+                u, v = R.uniform(0, 1), R.uniform(.36, .50)
+                K = [(-1, -1), (1, -1), (1, 1), (-1, 1)][::s]
+                M.quad(O.mat, *[e+(s*.003, m*(w/2-.016), k*.064) for m, k in K], [(u+m*w*.25, float(O.v('end', v+k*.28))) for m, k in K], R.uniform(1.0, 1.35))
         z += .164
     for y in (-.27, .10):
         for x in (-.7, .66):

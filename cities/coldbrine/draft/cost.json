@@ -1,6 +1,6 @@
 {
 "ARGCbAdit": {
-"triangles": 6769,
+"triangles": 6766,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbOld",
@@ -17,7 +17,7 @@
 "big": true
 },
 "ARGCbCookFire": {
-"triangles": 1937,
+"triangles": 1939,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbOld",
@@ -44,7 +44,7 @@
 "radius": 101.7
 },
 "ARGCbDrainRack": {
-"triangles": 3226,
+"triangles": 3923,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -59,7 +59,7 @@
 "radius": 93.7
 },
 "ARGCbFuelCrib": {
-"triangles": 2716,
+"triangles": 2722,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbOld",
@@ -86,7 +86,7 @@
 "radius": 85.9
 },
 "ARGCbHeadframe": {
-"triangles": 15261,
+"triangles": 15270,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -116,7 +116,7 @@
 "radius": 113.1
 },
 "ARGCbHeapB": {
-"triangles": 578,
+"triangles": 576,
 "sheets": [
 "Coldbrine\\CbCrust"
 ],
@@ -128,7 +128,7 @@
 "radius": 137.3
 },
 "ARGCbHeapC": {
-"triangles": 549,
+"triangles": 547,
 "sheets": [
 "Coldbrine\\CbCrust"
 ],
@@ -152,7 +152,7 @@
 "radius": 117.5
 },
 "ARGCbHollow": {
-"triangles": 19944,
+"triangles": 19939,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFloor",
@@ -169,7 +169,7 @@
 "big": true
 },
 "ARGCbHut": {
-"triangles": 10974,
+"triangles": 10983,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbPane",
@@ -185,7 +185,7 @@
 "big": true
 },
 "ARGCbHutDoor": {
-"triangles": 708,
+"triangles": 710,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbTar"
@@ -733,7 +733,7 @@
 "radius": 234.4
 },
 "ARGCbPackBench": {
-"triangles": 982,
+"triangles": 1934,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFloor",
@@ -741,11 +741,11 @@
 "Coldbrine\\CbTar"
 ],
 "middle": [
--0.1,
+0.2,
 -0.7,
 35.1
 ],
-"radius": 79.4
+"radius": 79.6
 },
 "ARGCbPanFloor1": {
 "triangles": 2194,
@@ -833,7 +833,7 @@
 "big": true
 },
 "ARGCbPanHouse": {
-"triangles": 19618,
+"triangles": 19588,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -850,7 +850,7 @@
 "big": true
 },
 "ARGCbPanHouseDoor": {
-"triangles": 784,
+"triangles": 786,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbTar"
@@ -1005,7 +1005,7 @@
 "big": true
 },
 "ARGCbPanWall2": {
-"triangles": 13209,
+"triangles": 13211,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1021,7 +1021,7 @@
 "big": true
 },
 "ARGCbPanWall3": {
-"triangles": 11552,
+"triangles": 11553,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1037,7 +1037,7 @@
 "big": true
 },
 "ARGCbPanWall4": {
-"triangles": 13369,
+"triangles": 13372,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1053,7 +1053,7 @@
 "big": true
 },
 "ARGCbPanWall5": {
-"triangles": 13445,
+"triangles": 13449,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -1070,7 +1070,7 @@
 "big": true
 },
 "ARGCbPanWall6": {
-"triangles": 11881,
+"triangles": 11880,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1086,7 +1086,7 @@
 "big": true
 },
 "ARGCbPanWall7": {
-"triangles": 13882,
+"triangles": 13884,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1102,7 +1102,7 @@
 "big": true
 },
 "ARGCbPropStack": {
-"triangles": 514,
+"triangles": 551,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1110,14 +1110,14 @@
 "Coldbrine\\CbTar"
 ],
 "middle": [
--1.3,
--0.6,
+0.6,
+-0.7,
 22.5
 ],
-"radius": 76.4
+"radius": 77.3
 },
 "ARGCbSaltBin": {
-"triangles": 1877,
+"triangles": 1964,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1125,11 +1125,11 @@
 "Coldbrine\\CbTar"
 ],
 "middle": [
-0.0,
--0.7,
-45.0
+-0.2,
+-1.8,
+44.8
 ],
-"radius": 88.6
+"radius": 89.2
 },
 "ARGCbSettleVat": {
 "triangles": 1458,
@@ -1235,7 +1235,7 @@
 "radius": 272.3
 },
 "ARGCbTubRow": {
-"triangles": 1116,
+"triangles": 1426,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -1246,12 +1246,12 @@
 "middle": [
 0.0,
 0.1,
-18.8
+18.6
 ],
-"radius": 72.6
+"radius": 72.5
 },
 "ARGCbWell": {
-"triangles": 1773,
+"triangles": 1774,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbOld",
