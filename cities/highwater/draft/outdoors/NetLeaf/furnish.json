@@ -1,4 +1,4 @@
-{"room": "NetLeaf", "kind": "works", "about": "a net drying over a leaf, beside the frogs' pond", "narrow": [], "table": "4458346f72b7",
+{"room": "NetLeaf", "kind": "works", "about": "a net drying over a leaf, beside the frogs' pond", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "basket", "piece": "net basket", "role": "store", "put": {"at": "net", "side": "front", "gap": 0.25}, "user": "Nur-daro", "why": "floats and sinkers, taken off to dry", "pose": [41.134, -4.595, 0.0, 2.6529], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "basket", "side": "right", "gap": 0.45, "faces": "same"}, "user": "Nur-daro", "why": "he mends it here, over the frogs", "pose": [40.285, -4.144, 0.0, 5.7945], "form": "King of the Murkmire.esp:08EAD4"},

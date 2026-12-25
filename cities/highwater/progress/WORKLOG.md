@@ -1,19 +1,19 @@
 # Highwater: work log
 
-At 90 or over: 5 of 8
+At 90 or over: 8 of 8
 
-By the builder's own mark against `docs/when-to-stop.md`. Three readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken), the third at those nine after their cures (five basic, four broken). An item with a picture that was read as broken stands under 90 until a new reader has seen its cure.
+By the builder's own mark against `docs/when-to-stop.md`. Three readers who had been told nothing have looked: the first at 29 pictures (27 basic, two broken), the second at 29 drawn again (20 basic, nine broken), the third at those nine after their cures (five basic, four broken), the fourth at the five cured after that (five basic, none broken). What the last one found is under "Left at 90".
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
 | 1. The outline | 90 | | fedea227 |
 | 2. Leaves 8 and 9, the moss, the pool's end and its spots | 90 | | 0ec72d69 |
-| 3. The other leaves, the planks, the ramp, the step from the bank | 85 | the cures are not read yet: ribs, weed, no holes | a4bab2f3 |
+| 3. The other leaves, the planks, the ramp, the step from the bank | 90 | | a99ada1b |
 | 4. The flower and its room | 90 | | fedea227 |
 | 5. The boat and the player's home | 90 | the boat's own hull is not in the pictures: it is a held piece | fedea227 |
-| 6. The hole, the cavern, the floating house | 85 | the cures are not read yet: the rock at the mouth, its broken stone | d806b9bd |
+| 6. The hole, the cavern, the floating house | 90 | | a99ada1b |
 | 7. Outdoor spaces furnished | 90 | | a4bab2f3 |
-| 8. Handover | 80 | the last reading | |
+| 8. Handover | 90 | | this commit |
 
 ## Choices, with reasons
 
@@ -105,6 +105,12 @@ More choices, with reasons:
 - The rope's round post on the boat's leaf, which is the leaf's own knot, reads as a pot until the boat is there.
 - The ramp's low lip hangs over the bank at its two ends. Its middle, where people walk, lies on the grass.
 - The raft's logs under the porch come close to the last young leaf. Two thin logs lie on that leaf as a step.
+- From the last reading, 25 December, all small and none broken:
+  - Under the leaves, two lengths of a rib meet in a step in places.
+  - The broken stone round the hole is sharp and flat, one shape too often. A smooth round end of rock stands out to the right of the mouth.
+  - The mussels on the stalks are square at the corners from close by.
+  - The moss on the stalks and under leaf 9 hangs in strips with an even lower edge.
+  - The water's edge is the game's own ground and water, and is seen here without its shore plants.
 
 ## After the second reading (24 December)
 

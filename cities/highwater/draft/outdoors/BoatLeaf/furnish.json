@@ -1,4 +1,4 @@
-{"room": "BoatLeaf", "kind": "ring", "about": "a boat moored on a leaf, dry, with a tilt over its stern: nobody has asked for it back", "narrow": [], "table": "4458346f72b7",
+{"room": "BoatLeaf", "kind": "ring", "about": "a boat moored on a leaf, dry, with a tilt over its stern: nobody has asked for it back", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "tilt"}, "user": "the player", "why": "it has filled itself with rain", "pose": [-22.454, -19.197, 0.0, 4.9218], "form": "ware:StoreJar"},
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "side"}, "user": "the player", "why": "empty but for a cork float", "pose": [-19.874, -13.537, 0.0, 3.351], "form": "ware:OpenCrate"},

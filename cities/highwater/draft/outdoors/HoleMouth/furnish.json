@@ -1,4 +1,4 @@
-{"room": "HoleMouth", "kind": "works", "about": "the snail-wound mouth in the bank, and the stake that a basket's line is tied to", "narrow": [], "table": "4458346f72b7",
+{"room": "HoleMouth", "kind": "works", "about": "the snail-wound mouth in the bank, and the stake that a basket's line is tied to", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"at": "line", "side": "left", "gap": 0.12}, "user": "Zee-nassa", "why": "tomorrow's: bread, a jar of oil and a clean shirt", "pose": [12.199, 10.7, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "line", "side": "front", "gap": 0.25}, "user": "Zee-nassa", "why": "what is left of forty metres", "pose": [11.2, 11.435, 0.0, 3.1416], "form": "ware:RopeCoil"},

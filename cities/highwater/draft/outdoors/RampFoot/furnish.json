@@ -1,4 +1,4 @@
-{"room": "RampFoot", "kind": "works", "about": "where the catch is gutted, on the ground, at the foot of the leaning leaf", "narrow": [], "table": "4458346f72b7",
+{"room": "RampFoot", "kind": "works", "about": "where the catch is gutted, on the ground, at the foot of the leaning leaf", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "stone-top", "role": "goods", "put": {"on": "stone"}, "goods": "kitchen", "owner": "Dee-kai", "amount": "few", "why": "a knife and two fish, one of them open"},
   {"id": "catch", "piece": "fish basket", "role": "store", "put": {"at": "stone", "side": "left", "gap": 0.18}, "user": "Dee-kai", "why": "what the night lines brought", "pose": [-37.314, 2.173, 0.0, 3.351], "form": "King of the Murkmire.esp:08EADB"},

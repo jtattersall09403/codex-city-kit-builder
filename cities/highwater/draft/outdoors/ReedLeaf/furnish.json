@@ -1,4 +1,4 @@
-{"room": "ReedLeaf", "kind": "works", "about": "cut reed, tied and put by for mending the mats", "narrow": [], "table": "4458346f72b7",
+{"room": "ReedLeaf", "kind": "works", "about": "cut reed, tied and put by for mending the mats", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "cord", "piece": "rope coil", "role": "store", "put": {"at": "heap", "side": "right", "gap": 0.2}, "user": "Dee-kai", "why": "for tying", "pose": [53.031, -19.186, 0.0, 5.3233], "form": "ware:RopeCoil"},
   {"id": "reed", "piece": "deep basket", "role": "store", "put": {"at": "heap", "side": "left", "gap": 0.2}, "user": "Dee-kai", "why": "short ends, for the smoke", "pose": [51.372, -16.817, 0.0, 5.3233], "form": "ware:DeepBasket"},
