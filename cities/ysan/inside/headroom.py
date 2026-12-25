@@ -59,7 +59,7 @@ def boards():
         w = min(R.uniform(.24, .36), 2.44-x)
         w = 2.44-x if 2.44-x-w < .2 else w
         edge = .22 if x < -2.2 or x+w > 2.2 else 0
-        a, b = -5.06+edge, -.34-edge
+        a, b = -5.06+edge, -.34
         cut = R.uniform(-3.6, -1.8)
         for y0, y1 in ((a, cut-.004), (cut+.004, b)):
             craft.member(M, (x+w/2, y0, DECK-.03), (x+w/2, y1, DECK-.03), w-.012, .06, WOOD, f"b{k % 7}", arris=.008, col=np.array(R.choice([(1., .93, .82), (.86, .84, .80), (.74, .60, .46), (1., .80, .60), (.62, .60, .56)]))*R.uniform(.8, 1.15), seed=k)       # boards of more than one boat
