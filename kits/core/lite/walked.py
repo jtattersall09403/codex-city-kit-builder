@@ -311,8 +311,9 @@ def exported(draft):
         if k not in made: made[k] = _model(files[k])
         t, s, roof = made[k]; size = [size]*3 if np.isscalar(size) else size; out.append(stand(k, t, s, (k, *((np.array(at)-O)/U), -turn, None, *size), roof))
     f = d/'heights.json'; g = json.loads(f.read_text()) if f.exists() else {}
-    if (d/'land.npz').exists() and not g: q = np.load(d/'land.npz'); g = dict(z=(q['z']-O[2])/U, x=(q['x']-O[0])/U, y=(q['y']-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
-    elif {'x0', 'y0', 'step', 'z'} <= set(g): g = dict(z=np.array(g['z'], float), y=g['y0']+np.arange(len(g['z']))*g['step'], x=g['x0']+np.arange(len(g['z'][0]))*g['step'])
+    if (d/'LAND.npz').exists(): q = np.load(d/'LAND.npz'); g = dict(z=(q['z']-O[2])/U, x=(q['x']-O[0])/U, y=(q['y']-O[1])/U)          # the ground as the place has cut it: walked and seen. heights.json is the ground before: it fills every pit and hollow, and what stands in them would never be walked
+    elif (d/'land.npz').exists() and not g: q = np.load(d/'land.npz'); g = dict(z=(q['z']-O[2])/U, x=(q['x']-O[0])/U, y=(q['y']-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
+    elif not isinstance(g.get('z', 0), np.ndarray) and {'x0', 'y0', 'step', 'z'} <= set(g): g = dict(z=np.array(g['z'], float), y=g['y0']+np.arange(len(g['z']))*g['step'], x=g['x0']+np.arange(len(g['z'][0]))*g['step'])
     if 'x' in g:
         y, x = np.meshgrid(g['y'], g['x'], indexing='ij'); v = np.stack((x, y, g['z']), -1)
         a, b, c, e = v[:-1, :-1], v[:-1, 1:], v[1:, 1:], v[1:, :-1]; T = np.concatenate([np.stack(q, 2).reshape(-1, 3, 3) for q in ((a, b, c), (a, c, e))]); out.append(dict(name='the ground', drawn=T[:0] if 'under' in g else T, solid=T, stair=True, earth=True))

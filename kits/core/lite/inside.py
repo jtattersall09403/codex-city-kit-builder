@@ -33,11 +33,18 @@ class Inside(Stage):
     def lamp(self, at, colour=(1., .62, .30), watts=60., radius=.12, shadow=True):
         L = self.b.data.lights.new('lamp', 'POINT'); L.energy = watts; L.color = colour; L.shadow_soft_size = radius; L.use_shadow = shadow; o = self.b.data.objects.new('lamp', L); o.location = at; self.s.collection.objects.link(o)
 
-    def furnish(self, folder):
-        """The furniture and the goods' own places, as `furnish.json` lays them: blocks, for judging fill, sightlines and ways. Never handed on as a picture."""
+    def furnish(self, folder, own=None):
+        """The furniture and the goods' own places, as `furnish.json` lays them: blocks, for judging fill, sightlines and ways. Never handed on as a picture.
+        own: {a piece's word in the table: its Mesh}, what the kit has made itself: that is drawn as it is and not as a block."""
         d = Path(folder); _rule().before_picture(d); from furnish import check; from .mesh import Mesh
         room = check.check(json.loads((d/'room.json').read_text()), json.loads((d/'furnish.json').read_text()), check.read_solids(d/'solids.json'))[1]; m = Mesh(); self.furnished = d
+        real = {i: t for i, t in room.things.items() if t.row.get('piece') in (own or {})}
+        for i, t in real.items():
+            w = t.row['piece']
+            if w not in self.data: self.piece(w, own[w].merged())
+            self.place(w, tuple(float(v) for v in t.pose[:3]), float(t.pose[3]))
         for i, kind, o, a, b in check.shapes(room):
+            if i in real: continue
             o = np.asarray(o, float); o = o[:-1] if np.allclose(o[0], o[-1]) else o; o = o if np.sum(o[:, 0]*np.roll(o[:, 1], -1)-np.roll(o[:, 0], -1)*o[:, 1]) > 0 else o[::-1]; lo, hi = np.column_stack((o, np.full(len(o), a))), np.column_stack((o, np.full(len(o), b)))
             m.poly('_block', hi); [m.quad('_block', lo[k], lo[(k+1) % len(o)], hi[(k+1) % len(o)], hi[k]) for k in range(len(o))]
         if m.count: self.skins['_block'] = (1., (.34, .25, .17), 20, .1); self.piece('_furniture', m.merged()); self.place('_furniture')
