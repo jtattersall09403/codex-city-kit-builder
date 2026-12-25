@@ -28,7 +28,6 @@
   {"id": "kept-f", "piece": "crate", "role": "store", "put": {"against": "wall-0.0b-3", "along": 0.92}, "why": "kept here because it is dry", "pose": [-7.224, 0.699, 0.48, 1.8417], "form": "ware:OpenCrate"},
   {"id": "ledge-c", "piece": "watch wall shelf", "role": "store", "put": {"hung": "wall-0.0b-3", "along": 0.2, "height": 1.4}, "why": "put down here and never moved", "pose": [-6.628, -2.055, 1.721, 1.8417], "form": "thorn:FurnitureWatchWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "Dezhal", "amount": "some", "why": "small things in daily use. Here: a shield strap to be sewn, a bandage, washed and rolled and an amber drop", "serves": ["homes"]},
-  {"id": "pot-b", "piece": "cooking pot", "role": "station", "put": {"on": "light-6", "where": [0.5, 0.2]}, "why": "a pot that is never quite empty", "user": "Dezhal", "serves": ["homes"], "pose": [-3.707, -4.704, 0.1, 2.2794], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "wood-b", "piece": "firewood", "role": "store", "put": {"at": "hearth-2", "side": "left", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-3.178, -6.329, 0.0, 2.2794], "form": "ware:SplitLogs"},
   {"id": "goods-g", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "Dezhal", "amount": "few", "why": "the next meal. Here: a wooden sword and its strap and an egg in a cup", "serves": ["homes"]},
   {"id": "kept-h", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.0-5", "along": 0.9}, "why": "boots, all of them wet", "pose": [7.579, -6.293, 0.0, 5.6636], "form": "King of the Murkmire.esp:08EADD"},
@@ -94,6 +93,5 @@
   {"id": "part-at", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.816}, "why": "lamp wicks, wax and thread", "pose": [-1.861, 6.761, 0.48, 0.1799], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-au", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.986}, "why": "the papers of the house and what was saved", "pose": [-2.326, -7.073, 0.0, 3.1416], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-av", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.1b-7", "along": 0.263}, "why": "baskets are set down here on the way in", "user": "Dezhal", "pose": [-3.049, -3.488, 3.3, 0.5756], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-aj", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.707}, "why": "counted at each change of the watch", "pose": [-2.775, 6.539, 0.48, 0.1799], "form": "thorn:FurnitureThornArmsRack"}
- ],
+  {"id": "part-aj", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.707}, "why": "counted at each change of the watch", "pose": [-2.775, 6.539, 0.48, 0.1799], "form": "thorn:FurnitureThornArmsRack"}],
  "left_free": [{"id": "free-a", "at": "drill-floor-1", "why": "kept clear"}, {"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}
