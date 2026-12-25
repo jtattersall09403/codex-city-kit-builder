@@ -347,18 +347,19 @@
 "big": true
 },
 "ARGYsaHeadBoards": {
-"triangles": 3108,
+"triangles": 8756,
 "sheets": [
 "TsoIn_timber",
+"YsaCloth",
 "YsaFibre",
 "YsaSea"
 ],
 "middle": [
 0.0,
--186.2,
-180.9
+8.0,
+205.9
 ],
-"radius": 281.7
+"radius": 443.1
 },
 "ARGYsaHeadHall": {
 "triangles": 3318,

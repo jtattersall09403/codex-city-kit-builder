@@ -9,6 +9,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
+import drying  # noqa: E402
 import head  # noqa: E402
 from stock import ROPE, SEA, STONE, WOOD, beam, block, craft, mesh, rand, tone  # noqa: E402
 
@@ -68,6 +69,7 @@ def boards():
     for x0, x1, k in ((-2.62, .35, 5), (.36, 2.62, 2)):       # a spar in two lengths under the ends by the mouth: they stood over a black gap
         craft.member(M, (x0, -.36, DECK-.17), (x1, -.36, DECK-.17), .20, .22, WOOD, f"b{k}", arris=.02, col=np.array((.74, .60, .46))*(1. if k == 5 else .86), seed=90+k)
     frame(M, R)
+    drying.hang(M, np.random.default_rng(25))
     M.solid((0, -2.7, DECK-.1), (5., 4.8, .2))
     return M
 
