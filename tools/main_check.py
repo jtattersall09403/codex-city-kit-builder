@@ -11,7 +11,8 @@ import os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = 'cities/dressing/build.py'
-LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|import (register|handover|export|solved|furnished|main_check)\b')
+LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish')
+TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'main_check')}
 WORDS = ('.md', '.jpg', '.png', '.webp')
 
 
@@ -31,7 +32,7 @@ def words_only(names): return bool(names) and all(n.endswith(WORDS) for n in nam
 def living(tree):
     """The tests of what sessions build with today: the light kit, the sheets, the furnishing and the tools. The rest are of finished cities whose
     work files are not in the repository, and do not start in a fresh checkout."""
-    return sorted(str(f.relative_to(tree)) for f in (tree/'tests').glob('test_*.py') if LIVE.search(f.read_text()))
+    return sorted(str(f.relative_to(tree)) for f in (tree/'tests').glob('test_*.py') if f.name in TOOLS or LIVE.search(f.read_text()))
 
 
 def main(sha='HEAD', old=''):
