@@ -74,7 +74,8 @@
       235.0
      ]
     }
-   ]
+   ],
+   "one_way_in": true
   },
   {
    "id": "Mason",
@@ -150,7 +151,8 @@
       537.4
      ]
     }
-   ]
+   ],
+   "one_way_in": true
   },
   {
    "id": "Buyer",
@@ -226,7 +228,8 @@
       207.7
      ]
     }
-   ]
+   ],
+   "one_way_in": true
   },
   {
    "id": "Burner",
@@ -302,7 +305,8 @@
       214.1
      ]
     }
-   ]
+   ],
+   "one_way_in": true
   },
   {
    "id": "Fire",
@@ -683,6 +687,83 @@
      ]
     }
    ]
+  },
+  {
+   "id": "HeadHall",
+   "name": "The Giant's Mouth",
+   "use": "home",
+   "for": "The divers' home, inside the giant's head. You walk in over the tongue. Two pallets lie at the back, a table with the week's finds stands by the jaw, and steps of spare blocks go up to the empty eye and out over the brow.",
+   "holder": "Tsatva-Ru the diver",
+   "ground": 100.8,
+   "outline": [
+    [
+     223327.9,
+     135389.9
+    ],
+    [
+     223810.3,
+     135389.9
+    ],
+    [
+     223810.3,
+     135873.9
+    ],
+    [
+     223327.9,
+     135873.9
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      223799.7,
+      135825.4,
+      100.8
+     ],
+     "from": "the giant's tongue",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       223799.7,
+       135825.4,
+       100.8
+      ],
+      [
+       223583.5,
+       135625.7,
+       100.8
+      ]
+     ],
+     "wide": 1.0,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      223804.2,
+      135820.0,
+      210.0
+     ],
+     "target": [
+      223452.0,
+      135542.8,
+      164.5
+     ]
+    }
+   ],
+   "one_way_in": true
   }
  ]
 }

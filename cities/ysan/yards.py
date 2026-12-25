@@ -409,6 +409,26 @@ def spots(made):
 HALF_BOAT = 2.5+1.3
 
 
+def one_way(n):
+    """A space shut on every side but its front (a tent, the awning in the hand, the giant's mouth) is come into and left by that front:
+    whoever places its furniture walks no way through it, or the counter and the shelf that stand across the back are left out."""
+    return dict(one_way_in=True) if n in TENTS or n == "HeadHall" else {}
+
+
+def mouth():
+    """The room in the giant's head as a space beside the yards: it stands in the open air, so it is furnished with them, from its own room.json."""
+    r = json.loads((D/"rooms"/"HeadHall"/"room.json").read_text())
+    x0, y0, z0 = r["world"]
+    w = lambda p, up=0.: [round(x0+p[0]*U, 1), round(y0+p[1]*U, 1), round(z0+(p[2]+up)*U, 1)]
+    lo, hi = r["zones"][0]["lo"], r["zones"][0]["hi"]
+    at, mid = w(r["arrival"]), w(r["checks"]["middle"])
+    eye, aim = r["views"]["in"][:2]
+    return dict(id="HeadHall", name=r["title"], use="home", **{"for": r["about"]}, holder=r["operator"], ground=round(z0, 1),
+                outline=[w([*p, 0])[:2] for p in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))],
+                ways_in=[dict(at=at, **{"from": "the giant's tongue"}, main=True)], ways=[dict(line=[at, mid], wide=1., **{"for": "people"})],
+                pitches=[], walls=[], edges=[], cover=[], seams=[], outside=True, serves=[], views=[dict(eye=w(eye), target=w(aim))], **one_way("HeadHall"))
+
+
 def main(want):
     made = {n: f() for n, f in MAKE.items() if not want or n in want}
     spaces, old = [], {s["id"]: s for s in json.loads((D/"spaces.json").read_text())["spaces"]}
@@ -424,7 +444,8 @@ def main(want):
         spaces.append(dict(id=n, name=NAMES[n], use="yard", **{"for": q["about"]}, holder=q["of"], ground=round(z0*U, 1),
                            outline=[w(p, 0)[:2] for p in ((zn["lo"][0], zn["lo"][1]), (zn["hi"][0], zn["lo"][1]), (zn["hi"][0], zn["hi"][1]), (zn["lo"][0], zn["hi"][1]))],
                            ways_in=[dict(at=ways[1], **{"from": "the shore"}, main=True)], ways=[dict(line=[ways[1], mid], wide=1.2, **{"for": "people"})],
-                           pitches=[], walls=[], edges=[], cover=[], seams=[], outside=True, serves=[], views=[dict(eye=[*ways[0][:2], ways[0][2]+115], target=[*mid[:2], mid[2]+60])]))
+                           pitches=[], walls=[], edges=[], cover=[], seams=[], outside=True, serves=[], views=[dict(eye=[*ways[0][:2], ways[0][2]+115], target=[*mid[:2], mid[2]+60])],
+                           **one_way(n)))
         f = D/"outdoors"/n
         f.mkdir(parents=True, exist_ok=True)
         room = dict(shell=n, title=NAMES[n], outdoors=True, world=[ANCHOR[0], ANCHOR[1], round(z0*U, 1)], turn=0, operator=q["of"], arrival=q["arrival"],
@@ -435,6 +456,8 @@ def main(want):
         (f/"furnish.json").write_text(json.dumps(dict(room=n, kind=q["kind"], about=q["about"], things=q["things"], left_free=[dict(id="open", at="zone:A", why=q["free"])]), indent=1)+"\n")
         print("==", n)
         check.main([str(f), "--plan", str(D/"maps"/f"{n}.png")])
+    if (D/"rooms"/"HeadHall"/"room.json").exists():
+        spaces.append(mouth())
     (D/"spaces.json").write_text(json.dumps(dict(spaces=spaces), indent=1)+"\n")
     if want:
         return
