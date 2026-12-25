@@ -439,7 +439,7 @@ def headframe():
             for k, r in enumerate(e):
                 p = np.array([ax, ay])+u*t+o*(r+(.05*math.sin(t*3.1+k*2)+.05*math.sin(t*1.3+k) if 2 < k else 0))
                 e_ = g(*p)
-                z = -.30 if k == 0 else h-.03 if k == 1 else h+sag*.5 if k == 2 else max(h-.02+sag+.010*math.sin(t*4+k*3), e_+.045) if k < 5 else max(h-.05, e_+.035) if k == 5 else min(h, e_)-.24
+                z = -.30 if k == 0 else h-.03 if k == 1 else h+sag*.5 if k == 2 else max(h-.02+sag+.010*math.sin(t*4+k*3), e_+.045) if k < 5 else max(h-.05, e_+.035) if k == 5 else min(h, e_)-.60
                 row.append((*p, z))
             G.append(row)
             C.append([.55, .85, 1., .92, .95, .82, .5])
@@ -447,6 +447,11 @@ def headframe():
         up = np.cross(G[1, 3]-G[0, 3], G[0, 4]-G[0, 3])[2]
         run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[n//2], axis=0), axis=1))]
         M.grid(WALL, G, np.array([[((t+ax)/4., (r+ay)/4.) for r in run] for t in np.linspace(0, L, n+1)]), np.array(C), True, flip=bool(up > 0))
+        if o[0] == 0:                                        # its end at the stair's head is a wall down into the earth, which falls away there toward the cut
+            E = G[0 if ax < bx else -1, 1:]
+            F = np.array([E, E*(1, 1, 0)+(0, 0, -.45), E*(1, 1, 0)+(0, 0, -.90)])
+            F[1:, :, 0] -= .03
+            M.grid(WALL, F, np.array([[(q[1]/4., k*.45/4.) for q in E] for k in range(3)]), np.array([.9, .7, .45])[:, None]*np.ones(len(E)), False, flip=bool(np.cross(F[1, 0]-F[0, 0], F[0, 1]-F[0, 0])[0] < 0))
         for i in range(0, n, 3):                             # it spans the gap between the wall and the earth behind it: it carries whoever walks there
             for lo_, hi_ in ((1, 4), (4, 6)):
                 q = G[[i, i, min(i+3, n), min(i+3, n)], [lo_, hi_, hi_, lo_]]

@@ -29,6 +29,9 @@ IN = dict(c20=("PanHouse", "pans", "The boiling pans", "store or works"), c21=("
 SLOW = dict(pool=1, window=1)          # drawn with the dust in the shaft's light
 
 
+MADE = {"c20", "c28", "c29", "c34", "c35", "c37", "c38", "c39"}      # a close look at the kit's own work: the game's pieces are left out and not drawn as blocks
+
+
 def path(city, k):
     v = OUT[city][k].split()[0] if k in OUT[city] else IN[k][1]
     return ROOT/"cities"/city/"progress"/"gallery"/f"{k}-{v.strip('!').replace('_', '-')}{'-night' if v.endswith('!') else ''}.jpg"
@@ -49,8 +52,8 @@ def draw(want):
         out = [r for r in R if not r[4]]
         if out:
             subprocess.run([sys.executable, str(HERE/"look.py"), d, *[r[2] for r in out]], env=env, check=True, stdout=subprocess.DEVNULL)
-        for room in {r[4] for r in R if r[4]}:
-            subprocess.run([sys.executable, str(HERE/"inside_look.py"), d, room, *[r[2] for r in R if r[4] == room]], env=env, check=True, stdout=subprocess.DEVNULL)
+        for room, made in {(r[4], r[1] in MADE) for r in R if r[4]}:
+            subprocess.run([sys.executable, str(HERE/"inside_look.py"), d, room, *[r[2] for r in R if r[4] == room and (r[1] in MADE) == made]], env={**env, "MADE": "1" if made else ""}, check=True, stdout=subprocess.DEVNULL)
         for city, k, v, *_ in R:
             to = path(city, k)
             to.parent.mkdir(parents=True, exist_ok=True)

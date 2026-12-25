@@ -145,7 +145,14 @@ def pan(M, R, g, i, x):
     M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
     gr = rand(f"hearth{i}")                                # what is new here draws its own numbers, so that the rest lies as it lay
     G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .010+h) for a in np.linspace(0, math.tau, 13)] for q, h in ((1., 0.), (.74, .022), (.40, .034), (.01, .036))])
-    M.grid(FLOOR, G, G[..., :2]/4., np.array([.16, .30, .42, .40])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
+    M.grid(FLOOR, G, G[..., :2]/4., np.array([.07, .13, .20, .17])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
+    ge, rk = np.random.default_rng(700+i), rand(f"coal{i}")                      # charcoal and half-burnt ends in it, and flat stones where the stoker kneels
+    for k in range(16):
+        a, q = ge.uniform(0, math.tau), ge.uniform(.15, 1.)**.6
+        s_ = ge.uniform(.018, .048)
+        stone(M, (x+.50*q*math.cos(a), y-.30+.70*q*math.sin(a), .03), (s_*1.5, s_, s_*.8), rk, ge.uniform(.16, .34))
+    for k in range(5):
+        stone(M, (x-.48+k*.24, y-d/2-.10+ge.uniform(-.03, .03), .008), (ge.uniform(.11, .135), ge.uniform(.09, .13), .035), rk, ge.uniform(.32, .5))
     for s in (-1, 1):                                      # each bank ends in stones that turn the corner, not in a cut face
         for r_, z in enumerate(np.arange(.02, top-.42, .17)):
             for e in (-1, 1):
@@ -252,7 +259,7 @@ def pan_house():
         y0 = R.uniform(-1.9, -1.2)
         for span in (R.uniform(1.3, 1.9), R.uniform(1.2, 1.7)):       # salt that has dried along the belly of the beam, and hangs from it in short thick teeth
             ys = np.linspace(y0, y0+span, 8)
-            salt.crust(M, [np.array([x+.012*math.sin(q*7), q, under(q)]) for q in ys], (0, 0, -1), .085*np.array([.45, .9, 1.05, .9, 1.1, .95, .8, .4]), .045*np.array([.5, 1., 1.2, .9, 1.2, 1., .8, .5]), sink=.05, seed=int(100+x*10+y0*7))
+            salt.crust(M, [np.array([x+.012*math.sin(q*7), q, under(q)]) for q in ys], (0, 0, -1), .085*np.array([.30, .75, 1.05, .9, 1.1, .95, .65, .25]), .045*np.array([.12, .7, 1.2, .8, 1.2, 1., .5, .08]), sink=.05, seed=int(100+x*10+y0*7))
             for q in ys[1:-1:2]:
                 y, L, e = q+R.uniform(-.06, .06), R.uniform(.06, .22), R.uniform(.7, 1.2)
                 b = under(y)

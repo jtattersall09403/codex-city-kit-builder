@@ -211,7 +211,7 @@ def rims(M, g):
                 j += 1
             if j-i >= 3:
                 k = np.arange(i, j+1)
-                fade = np.clip(np.minimum(k-i, j-k)/2.+.15, 0, 1) if j-i < n-1 else np.ones(len(k))
+                fade = np.clip(np.minimum(k-i, j-k)/4., .04, 1)**.7 if j-i < n-1 else np.ones(len(k))
                 G = []
                 back = np.full(len(k), .60)                 # how far it may go into the rock: not through to a passage behind
                 for e in np.arange(.72, .05, -.08):
@@ -220,7 +220,7 @@ def rims(M, g):
                 for a, (dr, dz, c) in enumerate(prof):
                     dr = np.minimum(dr, back) if a in (0, 5) else dr
                     rr = q[k]+(dr if a in (0, 1, 5) else -o[k]*fade*(1. if a < 4 else .45))
-                    h = zz[k]+(dz if dz is not None else -drip[k]*(1 if a == 4 else 1.4)-.05)
+                    h = zz[k]+(dz if dz is not None else -drip[k]*(1 if a == 4 else 1.4)-.05)*fade     # each end thins to nothing against the rock
                     G.append(np.stack([rr*np.cos(A[k]), rr*np.sin(A[k]), h], -1))
                 G = np.array(G)
                 UV = np.stack(np.broadcast_arrays((A[k]*9/3.)[None], (np.array([0, .08, .16, .19, .25, .33])[:, None]+z)), -1)
@@ -230,20 +230,20 @@ def rims(M, g):
                 spots = []
                 for _ in range(int((j-i)*.55)):
                     t = g.integers(i, j+1)
-                    rr = q[t]-o[t]*g.uniform(.1, .7)
-                    spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05, g.uniform(.05, .17)))
+                    rr = q[t]-o[t]*fade[t-i]*g.uniform(.1, .7)
+                    spots.append((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+.05*fade[t-i], g.uniform(.05, .17)*max(.4, fade[t-i])))
                 salt.cubes(M, spots, g, tint=(1., 1., .98))
                 grown = []
                 for t in g.integers(i, j+1, int((j-i)*1.6)):            # knobs along its lip, and what has run down from it and set
                     f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
                     rr = q[t]-o[t]*fade[t-i]*g.uniform(.55, 1.)
-                    grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)))
+                    grown.append(((rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]+g.uniform(-.05, .05)), f+[0, 0, .5], g.uniform(.04, .12)*max(.45, fade[t-i])))
                 salt.heads(M, grown, seed=int(z*100)+i)
                 for t in g.integers(i, j+1, int((j-i)*.30)):
                     f = np.array([-math.cos(A[t]), -math.sin(A[t]), 0.])
                     rr = q[t]-o[t]*fade[t-i]*.55
-                    c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08])
-                    L, w = g.uniform(.15, .55), g.uniform(.03, .07)
+                    c = np.array([rr*math.cos(A[t]), rr*math.sin(A[t]), zz[t]-.08*fade[t-i]])
+                    L, w = g.uniform(.15, .55)*max(.3, fade[t-i]), g.uniform(.03, .07)*max(.4, fade[t-i])
                     tube(M, CRUST, [c+[0, 0, .10], c, c-[0, 0, L*.4], c-[0, 0, L]], [w*1.7, w*1.3, w*.8, .006], 6, 1., lumps=.14, u=t*.1)
             i = j+1
 
@@ -325,16 +325,14 @@ def lamp(M, g, p, wall=None):
     q = lambda i, k, zz: np.array([x+A[i % 4][0]*k*(1+.06*math.sin(i*3+x)), y+A[i % 4][1]*k, z+zz])
     for i in range(4):
         rows = [(r*.92, 0.), (r, .05), (r, .19), (r*.82, .25), (r*.50, .25), (r*.42, .13)]
-        for (k0, z0), (k1, z1), cc in zip(rows, rows[1:], (.8, 1., 1.1, 1.2, 1.3)):
-            M.quad(PANE_GLOW, q(i, k0, z0), q(i+1, k0, z0), q(i+1, k1, z1), q(i, k1, z1), [(0, 0), (.1, 0), (.1, .1), (0, .1)], np.clip(c[i % 2]*cc, 0, 1))
+        for n, ((k0, z0), (k1, z1), cc) in enumerate(zip(rows, rows[1:], (.62, .95, 1.25, 1.5, 1.7))):      # white salt that the flame shows amber through, brightest by the lip
+            v = (0, .06, .20, .28, .36, .46)
+            M.quad(CRUST, q(i, k0, z0), q(i+1, k0, z0), q(i+1, k1, z1), q(i, k1, z1), [((i+e)*.30+x, v[n+f]+y) for e, f in ((0, 0), (1, 0), (1, 1), (0, 1))], np.clip(c[i % 2]*cc, 0, 1))
     M.poly(SALT, [q(i, r*.42, .13) for i in range(4)], None, (.16, .10, .06))                # the oil
     craft.member(M, (x+.02, y, z+.12), (x, y, z+.185), .016, .016, FE, "bar", arris=0., col=.25)     # its wick
     for i in range(4):                                      # soot where the flame has licked the lip
         M.quad(SALT, q(i, r*.80, .2515), q(i+1, r*.80, .2515), q(i+1, r*.505, .2525), q(i, r*.505, .2525), [(0, 0), (.1, 0), (.1, .1), (0, .1)], (.34, .22, .14))
     LAMPS.append((x, y, z+.185))
-
-
-PANE_GLOW = SALT
 
 
 def landing(M, R, g):

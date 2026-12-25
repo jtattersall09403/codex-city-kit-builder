@@ -54,7 +54,7 @@
    155,
    -1212,
    -150,
-   553,
+   567,
    -289,
    630
   ]
@@ -88,7 +88,7 @@
   "sig": "STAT",
   "obnd": [
    515,
-   -341,
+   -340,
    -150,
    1305,
    448,
@@ -186,8 +186,8 @@
    -586,
    -730,
    -39,
-   19,
-   -315,
+   16,
+   -318,
    426
   ]
  },
@@ -208,9 +208,9 @@
   "sig": "STAT",
   "obnd": [
    -716,
-   39,
+   37,
    -39,
-   -358,
+   -363,
    620,
    425
   ]
@@ -220,9 +220,9 @@
   "sig": "STAT",
   "obnd": [
    -408,
-   231,
+   227,
    -32,
-   18,
+   17,
    715,
    424
   ]
@@ -247,7 +247,7 @@
    -583,
    -36,
    712,
-   -136,
+   -135,
    428
   ]
  },
@@ -279,7 +279,7 @@
   "model": "Argonia\\Coldbrine\\ARGCbMineCrust9.nif",
   "sig": "STAT",
   "obnd": [
-   334,
+   329,
    190,
    -35,
    695,
@@ -594,7 +594,7 @@
    -630,
    -60,
    -4,
-   533,
+   70,
    260,
    382
   ]
@@ -604,10 +604,10 @@
   "sig": "STAT",
   "obnd": [
    -630,
-   -259,
+   -260,
    -4,
    630,
-   259,
+   123,
    382
   ]
  },
@@ -615,7 +615,19 @@
   "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside5.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   -630,
+   -60,
+   -4,
+   630,
+   259,
+   382
+  ]
+ },
+ "ARGCbPanHouseInside6": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside6.nif",
+  "sig": "STAT",
+  "obnd": [
+   168,
    -260,
    -9,
    632,
@@ -623,11 +635,11 @@
    383
   ]
  },
- "ARGCbPanHouseInside6": {
-  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside6.nif",
+ "ARGCbPanHouseInside7": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside7.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   70,
    -245,
    -4,
    632,

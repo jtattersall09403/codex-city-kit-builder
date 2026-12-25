@@ -896,6 +896,20 @@
    "section": "coldbrine/PanHouse"
   },
   {
+   "id": "coldbrine/5b9db8817ae5f126",
+   "mesh": "ARGCbPanHouseInside7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
    "id": "coldbrine/e8e07e5287b91c19",
    "mesh": "ARGCbPanHouseDoor",
    "type": "DOOR",
@@ -1016,10 +1030,10 @@
   }
  ],
  "cost": {
-  "triangles": 49494,
-  "draws": 80,
-  "placed": 14,
-  "models": 13,
+  "triangles": 53915,
+  "draws": 86,
+  "placed": 15,
+  "models": 14,
   "solids": 80
  }
 }
