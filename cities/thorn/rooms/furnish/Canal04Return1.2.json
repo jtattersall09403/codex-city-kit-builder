@@ -7,7 +7,7 @@
   {"id": "table-a", "piece": "reed work table", "role": "table", "put": {"fills": "table-1"}, "why": "where the household eats", "user": "Mehz-Ra's brother", "serves": ["homes"], "must": true, "pose": [1.073, 0.211, 0.0, 5.4771], "form": "thorn:FurnitureReedWorkTable"},
   {"id": "seat-b", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back", "slide": -0.8}, "why": "one each", "user": "Mehz-Ra's brother", "must": true, "pose": [1.276, 0.961, 0.0, 2.3355], "form": "thorn:FurnitureReedStool"},
   {"id": "mat-a", "piece": "reed rug", "role": "dressing", "put": {"at": "bed-a", "side": "left", "gap": 0.03}, "why": "bare feet in the morning", "pose": [0.56, -2.623, 0.0, 2.3355], "form": "thorn:FurnitureReedRug"},
-  {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Mehz-Ra's brother", "amount": "some", "why": "brushes, a lamp and lockpicks. Here: a lamp, full and trimmed, a letter that begins \"when you are back\" and a broken hinge", "serves": ["homes"]},
+  {"id": "goods-a", "role": "goods", "put": {"on": "bench-a"}, "goods": "tools", "owner": "Mehz-Ra's brother", "amount": "some", "why": "rags, a lamp and lockpicks. Here: a lamp, full and trimmed, a letter that begins \"when you are back\" and a broken hinge", "serves": ["homes"]},
   {"id": "stock-a", "piece": "crate", "role": "store", "put": {"at": "bench-a", "side": "right", "gap": 0.06, "faces": "same"}, "why": "finds not yet cleaned", "serves": ["homes"], "pose": [3.543, 2.504, 0.0, 5.4771], "form": "ware:OpenCrate"},
   {"id": "stock-b", "piece": "tall jar", "role": "store", "put": {"against": "wall-2.0-5", "along": 0.1}, "why": "lamp oil", "serves": ["homes"], "pose": [1.868, 4.457, 0.0, 5.4771], "form": "ware:OilJar"},
   {"id": "seat-c", "piece": "reed stool", "role": "seat", "put": {"at": "table-a", "side": "back"}, "why": "one each", "user": "Mehz-Ra's brother", "pose": [1.554, 0.672, 0.0, 2.3355], "form": "thorn:FurnitureReedStool"},
@@ -35,6 +35,5 @@
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-4", "along": 0.06}, "why": "the papers of the house and what was saved", "pose": [4.187, 1.568, 0.0, 4.4518], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ag", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.715}, "why": "lamp wicks, wax and thread", "pose": [-0.026, 4.014, 0.0, 0.465], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ac", "piece": "reed small table", "role": "table", "put": {"against": "wall-2.0-2", "along": 0.675}, "why": "sewing is done here while there is light", "user": "Mehz-Ra's brother", "pose": [-1.871, -0.175, 0.0, 2.3355], "form": "thorn:FurnitureReedSmallTable"},
-  {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "household", "owner": "Mehz-Ra's brother", "amount": "some", "why": "sewing is done here while there is light. Here: a shell, a bowl of nothing much and a spoon"}
- ],
+  {"id": "goods-part-ac", "role": "goods", "put": {"on": "part-ac"}, "goods": "household", "owner": "Mehz-Ra's brother", "amount": "some", "why": "sewing is done here while there is light. Here: a shell, a bowl of nothing much and a spoon"}],
  "left_free": []}

@@ -70,6 +70,5 @@
   {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "tools below, work begun on top. Here: tongs, gloves and a broken hinge"},
   {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-2", "along": 0.001}, "why": "the day's receipts", "pose": [1.134, -3.511, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ab", "piece": "thorn rice bin", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.172}, "why": "saltrice for the house, both lids off to air", "pose": [-1.076, -3.142, 3.3, 3.1416], "form": "thorn:FurnitureThornRiceBin"},
-  {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "chest-1-wall", "along": 0.021}, "why": "the day's receipts", "pose": [0.144, -2.009, 3.3, 4.7124], "form": "thorn:FurnitureThornCoffer"}
- ],
+  {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-0.1-2", "along": 0.54}, "user": "Marelle Vethan", "must": true, "why": "Marelle Vethan sleeps here, away from the door"}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

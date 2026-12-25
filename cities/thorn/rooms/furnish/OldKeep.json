@@ -91,7 +91,7 @@
   {"id": "part-ag", "piece": "thorn cook table", "role": "table", "put": {"middle": ["chest-1", "idle-1", "petition-bench-1"], "faces": "s"}, "why": "everything for the pot is cut here", "pose": [-0.972, -0.574, 0.0, 0.0], "form": "thorn:FurnitureThornCookTable"},
   {"id": "goods-part-ag", "role": "goods", "put": {"on": "part-ag"}, "goods": "kitchen", "owner": "the watch", "amount": "some", "why": "everything for the pot is cut here. Here: last night's soup, honey in a jar and a crust for the birds"},
   {"id": "part-ai", "piece": "thorn long crate", "role": "store", "put": {"middle": ["zone:0.3", "light-13", "light-14"], "faces": "e"}, "why": "tiles in straw", "pose": [2.486, -2.135, 9.9, 1.5708], "form": "thorn:FurnitureThornLongCrate"},
-  {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "tools", "owner": "the watch", "amount": "few", "why": "tiles in straw. Here: a saw and gloves"},
+  {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "tools", "owner": "the watch", "amount": "few", "why": "bottles in straw. Here: a saw and gloves"},
   {"id": "part-aj", "piece": "watch small table", "role": "table", "put": {"against": "wall-0.1-2", "along": 0.901}, "why": "accounts are written up here in the evening", "user": "the watch", "pose": [-2.541, -2.138, 3.3, 2.615], "form": "thorn:FurnitureWatchSmallTable"},
   {"id": "goods-part-aj", "role": "goods", "put": {"on": "part-aj"}, "goods": "papers", "owner": "the watch", "amount": "some", "why": "accounts are written up here in the evening. Here: a quill, a receipt and a folio tied with cord"},
   {"id": "part-ak", "piece": "thorn arms rack", "role": "store", "put": {"against": "wall-0.1-2", "along": 0.531}, "why": "counted at each change of the watch", "pose": [-0.103, -3.779, 3.3, 2.615], "form": "thorn:FurnitureThornArmsRack"},
@@ -123,6 +123,5 @@
   {"id": "part-be", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.096}, "why": "hands first, then the goods", "pose": [-2.922, 1.615, 0.0, 6.2367], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-bf", "piece": "watch bench", "role": "seat", "put": {"against": "arms-rack-1-wall", "along": 0.021}, "why": "the noon meal is eaten here", "user": "the watch", "pose": [-3.654, -0.872, 9.9, 1.5708], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-bg", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.3-1", "along": 0.777}, "why": "for whoever is waiting", "user": "the watch", "pose": [-3.654, 0.657, 9.9, 1.5708], "form": "thorn:FurnitureWatchBench"},
-  {"id": "part-ah", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-2", "along": 0.002}, "why": "for whoever is waiting", "user": "the watch", "pose": [3.154, -5.771, 3.3, 2.615], "form": "thorn:FurnitureWatchBench"}
- ],
+  {"id": "part-ah", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-2", "along": 0.002}, "why": "for whoever is waiting", "user": "the watch", "pose": [3.154, -5.771, 3.3, 2.615], "form": "thorn:FurnitureWatchBench"}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "guard-post-1", "why": "a guard stands here"}, {"id": "free-c", "at": "lookout-1", "why": "kept clear for its use"}]}

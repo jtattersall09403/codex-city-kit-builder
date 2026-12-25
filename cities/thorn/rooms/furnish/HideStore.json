@@ -6,7 +6,7 @@
   {"id": "rack-b", "piece": "thorn drying rack", "role": "store", "put": {"middle": "drying-rack-1", "faces": "n"}, "why": "hides and cloth hang here until they are dry", "serves": ["tanner"], "must": true, "pose": [-0.414, -0.018, 0.0, 3.1416], "form": "thorn:FurnitureThornDryingRack"},
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"fills": "desk-1", "back": -0.05}, "why": "papers and accounts, with the light on them", "user": "smuggler who buys stolen goods", "serves": ["quay-fence"], "must": true, "pose": [-0.522, 5.0, 3.0, 4.7124], "form": "thorn:FurnitureDresDesk"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "desk-a", "side": "right", "slide": -0.8}, "why": "whoever works here sits to it", "user": "smuggler who buys stolen goods", "must": true, "pose": [-0.414, 4.113, 3.0, 0.0], "form": "thorn:FurnitureReedStool"},
-  {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the hide factor", "amount": "some", "why": "things to be settled across the counter", "serves": ["tanner", "buyers"]},
+  {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "the hide factor", "amount": "some", "why": "crocodile skins to be settled across the counter", "serves": ["tanner", "buyers"]},
   {"id": "stack-a", "piece": "crate", "role": "store", "put": {"middle": "hide-stack-1", "faces": "s"}, "why": "hides, salted and folded", "pose": [0.673, -3.552, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "stack-b", "piece": "crate", "role": "store", "put": {"at": "stack-a", "side": "left", "faces": "same", "gap": 0.04}, "why": "hides for Tear", "pose": [-0.036, -3.552, 0.0, 0.0], "form": "ware:OpenCrate"},
   {"id": "stack-c", "piece": "wide basket", "role": "store", "put": {"at": "stack-a", "side": "right", "faces": "same", "gap": 0.04}, "why": "offcuts", "pose": [1.264, -3.552, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
@@ -82,7 +82,7 @@
   {"id": "part-af", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.001}, "why": "meal and beans", "pose": [-3.274, 5.238, 0.0, 0.0], "form": "thorn:FurnitureThornSackPile"},
   {"id": "part-ai", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-3", "along": 0.304}, "why": "the day's receipts", "pose": [3.529, 3.773, 0.0, 4.7124], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-an", "piece": "thorn long crate", "role": "store", "put": {"middle": ["zone:0.1c", "light-7", "light-7"], "faces": "e"}, "why": "tiles in straw", "pose": [1.044, 4.558, 3.0, 1.5708], "form": "thorn:FurnitureThornLongCrate"},
-  {"id": "goods-part-an", "role": "goods", "put": {"on": "part-an"}, "goods": "tools", "owner": "the hide factor", "amount": "few", "why": "tiles in straw. Here: a mug by the work and a knife"},
+  {"id": "goods-part-an", "role": "goods", "put": {"on": "part-an"}, "goods": "tools", "owner": "the hide factor", "amount": "few", "why": "bottles in straw. Here: a mug by the work and a knife"},
   {"id": "sign-by-n", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.0b-4", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-0.012, 5.685, 1.177, 0.0], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "sign-by-w", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1b-3", "along": 0.7, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-3.723, -2.572, 4.177, 1.5708], "form": "thorn:FurnitureThornSmallHanging"},
   {"id": "jar-g", "piece": "tall jar", "role": "store", "put": {"against": "wall-0.0b-2", "along": 0.05}, "why": "kept cool against the stone", "form": "ware:OilJar", "pose": [3.106, 0.003, 0.0, 3.1416]},
@@ -96,6 +96,5 @@
   {"id": "goods-part-am", "role": "goods", "put": {"on": "part-am"}, "goods": "household", "owner": "the hide factor", "amount": "full", "why": "odd lots, each on its own board. Here: a cracked jar, a saucer of buttons' shell, a flower in a bottle and a jug of water"},
   {"id": "part-ao", "piece": "thorn work bench", "role": "table", "put": {"against": "wall-0.0-3", "along": 0.461}, "why": "the second pair of hands works here", "user": "the hide factor", "pose": [-3.407, -3.294, 0.0, 1.5708], "form": "thorn:FurnitureThornWorkBench"},
   {"id": "goods-part-ao", "role": "goods", "put": {"on": "part-ao"}, "goods": "tools", "owner": "the hide factor", "amount": "some", "why": "the second pair of hands works here. Here: a rivet or two, a mallet and tongs"},
-  {"piece": "hanging lantern", "role": "light", "put": {"over": "part-aa", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [1.217, 1.848, 1.762, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}
- ],
+  {"piece": "hanging lantern", "role": "light", "put": {"over": "part-aa", "where": [0.5, 0.5]}, "why": "lit at dusk by whoever is last in", "id": "lamp-a", "pose": [1.217, 1.848, 1.762, 0.0], "form": "King of the Murkmire.esp:0CC2AD"}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

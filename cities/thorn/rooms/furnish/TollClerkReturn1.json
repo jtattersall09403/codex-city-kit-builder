@@ -6,7 +6,6 @@
   {"id": "seat-b", "piece": "dres chair", "role": "seat", "put": {"at": "desk-b", "side": "left", "slide": -0.8}, "why": "whoever works here sits to it", "user": "the toll clerk", "must": true, "pose": [0.733, 0.644, 0.0, 2.6259], "form": "thorn:FurnitureDresChair"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "the toll clerk", "amount": "some", "why": "the toll clerk. Here: a copyist's candle, a folio waiting for its cover and a permit"},
   {"id": "goods-b", "role": "goods", "put": {"on": "desk-b"}, "goods": "papers", "owner": "the toll clerk", "amount": "some", "why": "the toll clerk. Here: a novel hidden in a report, a letter copied four times and a mug gone cold"},
-  {"id": "pot-a", "piece": "cooking pot", "role": "station", "put": {"on": "light-1", "where": [0.5, 0.2]}, "why": "rice and whatever came out of the canal", "user": "the toll clerk", "serves": [], "pose": [-0.655, -4.36, 0.1, 2.6259], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "shelf-a", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-1-wall", "along": "middle"}, "why": "bowls and dry food by the fire", "serves": [], "pose": [3.495, -0.443, 0.0, 5.2668], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "kitchen", "owner": "the toll clerk", "amount": "few", "why": "in daily use. Here: a bun with inky thumb marks and a blot and a rag"},
   {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-2-wall", "along": "middle"}, "why": "bowls and dry food by the fire", "serves": [], "pose": [2.916, -7.205, 0.0, 2.6259], "form": "thorn:FurnitureDresDresser"},
@@ -50,6 +49,9 @@
   {"piece": "thorn great rug", "role": "dressing", "why": "worn where the chairs are drawn back", "put": {"middle": ["stack-1", "stack-1", "light-6"], "faces": "s"}, "id": "rug-a", "pose": [-4.115, 3.61, 0.14, 0.0], "form": "thorn:FurnitureThornGreatRug"},
   {"role": "goods", "goods": "household", "owner": "the toll clerk", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "w", "in": "zone:1.0", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-6.14, 0.154, 1.49, 1.5708]},
   {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "w", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-c", "pose": [-6.074, 4.872, 1.47, 1.5708], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-j", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the toll clerk", "amount": "some", "why": "put up here and forgotten. Here: a book with its place kept, a shell and a peg"}
- ],
+  {"id": "goods-j", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "the toll clerk", "amount": "some", "why": "put up here and forgotten. Here: a book with its place kept, a shell and a peg"},
+  {"id": "rolls-a", "piece": "dres roll rack", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.45}, "why": "a year of river tolls, rolled and tagged"},
+  {"id": "rolls-b", "piece": "dres roll rack", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.3}, "why": "the years before it"},
+  {"id": "case-a", "piece": "dres bookcase", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.28}, "why": "bound copies, by ship"},
+  {"id": "case-b", "piece": "dres narrow bookcase", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.75}, "why": "blank paper and the stamped forms"}],
  "left_free": []}

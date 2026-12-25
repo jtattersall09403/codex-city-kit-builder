@@ -33,7 +33,6 @@
   {"id": "goods-h", "role": "goods", "put": {"on": "ledge-c"}, "goods": "household", "owner": "Nerile Vedas", "amount": "some", "why": "small things in daily use. Here: yesterday's receipts, a price list for linen by the yard and a cushion", "serves": ["homes"]},
   {"id": "kept-f", "piece": "crate", "role": "store", "put": {"against": "wall-0.1-3", "along": 0.92}, "why": "clothes for the other season", "pose": [0.912, -3.464, 3.3, 3.1416], "form": "ware:OpenCrate"},
   {"id": "sign-c", "piece": "thorn hanging", "role": "dressing", "put": {"hung": "wall-0.1-4", "along": 0.25, "height": 1.5}, "why": "brought from the last house", "pose": [4.126, 0.987, 4.047, 4.7124], "form": "thorn:FurnitureThornHanging"},
-  {"id": "seat-b", "piece": "dres stool", "role": "seat", "put": {"at": "table-a", "side": "right", "slide": -0.8}, "why": "one each", "user": "Nerile Vedas", "pose": [-1.585, 0.276, 3.3, 3.0172], "form": "thorn:FurnitureDresStool"},
   {"id": "goods-i", "role": "goods", "put": {"on": "table-a"}, "goods": "kitchen", "owner": "Nerile Vedas", "amount": "few", "why": "fruit and flat bread. Here: a letter from Tear and milk under a saucer", "serves": ["homes"]},
   {"id": "carpet-a", "piece": "thorn rug", "role": "dressing", "put": {"middle": "table-1", "faces": "e"}, "why": "under the table, to keep the cold of the stone off", "pose": [-1.55, -0.684, 3.3, 1.5708], "form": "thorn:FurnitureThornRug"},
   {"id": "board-b", "piece": "dres small table", "role": "table", "put": {"against": "kitchen-bench-2-wall", "along": "middle"}, "why": "dough and greens", "user": "Nerile Vedas", "pose": [-1.426, 3.134, 3.3, 6.1589], "form": "thorn:FurnitureDresSmallTable"},
@@ -55,6 +54,6 @@
   {"id": "part-ai", "piece": "dres carved chest", "role": "container", "put": {"against": "wall-0.0-5", "along": 0.658}, "why": "what is too small to leave lying", "owner": "Nerile Vedas", "contents": "household", "lock": 0, "pose": [1.747, 3.168, 0.0, 6.1588], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "part-aj", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.1b-4", "along": 0.193}, "why": "hands first, then the goods", "pose": [-3.304, -1.173, 3.3, 1.2925], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-ak", "piece": "dres bench", "role": "seat", "put": {"against": "wall-0.0-3", "along": 0.949}, "why": "the noon meal is eaten here", "user": "Nerile Vedas", "pose": [0.106, -3.782, 0.0, 3.1416], "form": "thorn:FurnitureDresBench"},
-  {"id": "part-al", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.906}, "why": "hands first, then the goods", "pose": [-2.338, 3.166, 0.0, 1.2925], "form": "thorn:FurnitureThornWashstand"}
- ],
+  {"id": "part-al", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.906}, "why": "hands first, then the goods", "pose": [-2.338, 3.166, 0.0, 1.2925], "form": "thorn:FurnitureThornWashstand"},
+  {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"against": "wall-0.1b-2", "along": 0.42}, "why": "Nerile Vedas sleeps here, over the shop", "user": "Nerile Vedas", "serves": ["homes"], "must": true}],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}
