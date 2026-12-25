@@ -1369,6 +1369,34 @@
    "updated": "2026-12-24"
   },
   {
+   "id": "banks-river",
+   "name": "River banks and falls",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "The cut bank of a river's bend: turf hanging over dark silt with a pale band and roots; gravel on the inside, flat ford stones, and a black-ledged fall",
+   "picture": "images/kits/banks-river.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "1acbff2d",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Nha-Enasa",
+    "the Tulmek Washes",
+    "the river gorges"
+   ],
+   "models": [
+    "rocks:ARGRokRiver"
+   ],
+   "pieces": "68: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a point bar in two sizes; a ford; slumped turf; plunge rocks; the fall's lip and face, 27 m wide and 10.4 m high",
+   "cost": "cliff runs, corners and ends 978 to 4,330; caps 623 to 1,289; scree, talus, fallen slab and small loose stones 1,654 to 3,677; outcrops 2,369 to 3,376; boulders 156 to 1,588; slabs 1,134 to 2,232; banks 1,590 to 5,700; banks held up 2,227 to 5,114; ways up 3,607 to 5,724; hollow 4,035; landmark 7,449 triangles; 29 far models of 35 to 800; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRiver, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Cut banks go on the outside of a bend, `PointBar` on the inside, `Ford` where the river runs straight. The fall is a run: any river cliff joins either end. Its water is the place's own. Half a page with pictures: cities/rocks/use/banks-river.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
    "id": "posed-bodies",
    "name": "Posed bodies",
    "kind": "furnishing",
