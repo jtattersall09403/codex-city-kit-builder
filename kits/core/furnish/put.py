@@ -451,8 +451,10 @@ class Room:
     def _against(self, piece, w, key='against', heights=None, d0=None):
         d, spot, half = self._side(w, key)
         d = self.true(d, spot, half)
+        ways = [q['side'] for q in piece.get('enter', [])] if piece['kind'] == 'bed' and w.get('lies') == 'along' else []
+        front = ways[-1 if w.get('head') == 'left' else 0] if ways else piece['front']      # a bed stands with its head to the wall, or lies along it, got into from the room
         for _ in range(3):
-            a = facing(piece['front'], -d)
+            a = facing(front, -d)
             t = np.array([d[1], -d[0]])
             lo, hi = self._extent(piece, a, t)
             back = self._extent(piece, a, d)[1]
