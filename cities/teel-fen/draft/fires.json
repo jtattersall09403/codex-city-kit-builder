@@ -1,0 +1,51 @@
+[
+ {
+  "id": "teel-fen/Egg/lamp",
+  "kind": "lantern",
+  "at": [
+   -77177.6,
+   142551.3,
+   379.4
+  ],
+  "width": 0.12,
+  "light": true,
+  "fixture": "built in"
+ },
+ {
+  "id": "teel-fen/Lip/pot",
+  "kind": "cook",
+  "at": [
+   -77442.0,
+   142518.4,
+   154.0
+  ],
+  "width": 0.9,
+  "light": false,
+  "fixture": "ARGTeelHearth",
+  "why": "embers that glow: the lantern in the egg, 5.0 metres off, is the light here"
+ },
+ {
+  "id": "teel-fen/BodyNorth/lamp",
+  "kind": "lantern",
+  "at": [
+   -89673.0,
+   140352.0,
+   304.5
+  ],
+  "width": 0.12,
+  "light": true,
+  "fixture": "lantern"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   -77178.0,
+   142550.0,
+   482.3
+  ],
+  "light": false,
+  "why": "smoke from the cook's fire finds its way in and goes out at the top",
+  "fixture": "built in",
+  "id": "teel-fen/Egg/smoke"
+ }
+]

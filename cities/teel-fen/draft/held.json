@@ -1,0 +1,147 @@
+[
+ {
+  "op": "ref.add",
+  "space": "exterior",
+  "call": "fault",
+  "ref": {
+   "id": "teel-fen.LAMPEGGPLACE",
+   "base": "King of the Murkmire.esp:0CC2AD",
+   "kind": "clutter",
+   "pos": [
+    -77177.7,
+    142551.4,
+    368.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.24435
+   ],
+   "scale": 1.0,
+   "layer": "place",
+   "flags": [],
+   "seat": {
+    "mode": "free",
+    "dz": 0.0
+   },
+   "why": "a lantern hung from the root that crosses under the smoke hole",
+   "tier": "AGENT_INVENTED"
+  }
+ },
+ {
+  "op": "ref.add",
+  "space": "exterior",
+  "call": "fault",
+  "ref": {
+   "id": "teel-fen.LAMPBODYPLACE",
+   "base": "ArgonianLakeHouse.esl:00000D",
+   "kind": "clutter",
+   "pos": [
+    -89673.0,
+    140352.0,
+    266.6
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "layer": "place",
+   "flags": [],
+   "seat": {
+    "mode": "free",
+    "dz": 0.0
+   },
+   "why": "the light inside the hollow body: a lantern on a rope from the root overhead",
+   "tier": "AGENT_INVENTED"
+  }
+ },
+ {
+  "op": "ref.add",
+  "space": "exterior",
+  "call": "fault",
+  "ref": {
+   "id": "teel-fen.KNAPSACKPLACE",
+   "base": "Dragonborn.esm:039F87",
+   "kind": "container",
+   "pos": [
+    -89627.5,
+    140509.5,
+    140.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    5.88319
+   ],
+   "scale": 1.0,
+   "layer": "place",
+   "flags": [],
+   "seat": {
+    "mode": "free",
+    "dz": 0.0
+   },
+   "why": "a pack leant beside the crate",
+   "tier": "AGENT_INVENTED"
+  }
+ },
+ {
+  "op": "ref.add",
+  "space": "exterior",
+  "call": "fault",
+  "ref": {
+   "id": "teel-fen.MATONEPLACE",
+   "base": "CampNewZainab.esp:000036",
+   "kind": "furniture",
+   "pos": [
+    -89648.5,
+    139540.0,
+    140.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "layer": "place",
+   "flags": [],
+   "seat": {
+    "mode": "free",
+    "dz": 0.0
+   },
+   "why": "a plain cloth sleeping mat",
+   "tier": "AGENT_INVENTED"
+  }
+ },
+ {
+  "op": "ref.add",
+  "space": "exterior",
+  "call": "fault",
+  "ref": {
+   "id": "teel-fen.MATTWOPLACE",
+   "base": "CampNewZainab.esp:000036",
+   "kind": "furniture",
+   "pos": [
+    -89890.0,
+    139736.0,
+    140.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    4.71239
+   ],
+   "scale": 1.0,
+   "layer": "place",
+   "flags": [],
+   "seat": {
+    "mode": "free",
+    "dz": 0.0
+   },
+   "why": "a plain cloth sleeping mat, slept on",
+   "tier": "AGENT_INVENTED"
+  }
+ }
+]

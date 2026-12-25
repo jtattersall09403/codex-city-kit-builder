@@ -1,0 +1,89 @@
+{
+ "shell": "Creek",
+ "title": "The creek's head",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  40.4
+ ],
+ "turn": 0,
+ "operator": "Paa-shei",
+ "arrival": [
+  67.252,
+  2.615,
+  0.0,
+  0.35
+ ],
+ "doors": [
+  {
+   "slot": "the tree",
+   "kind": "way in",
+   "position": [
+    67.252,
+    2.615,
+    0.0,
+    0.35
+   ],
+   "arrival": [
+    67.252,
+    2.615,
+    0.0,
+    0.35
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "rest",
+   "position": [
+    66.6,
+    4.4,
+    0.0,
+    0.35
+   ],
+   "extent": [
+    1.9,
+    0.3,
+    1.1
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    63.77900485533377,
+    1.5790048553337734,
+    0.0
+   ],
+   "hi": [
+    69.42099514466622,
+    7.220995144666228,
+    3.0
+   ],
+   "floor": 19.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Paa-shei",
+   "at": "catch",
+   "side": "front",
+   "does": "spears fish"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

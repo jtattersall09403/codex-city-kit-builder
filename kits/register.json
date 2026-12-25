@@ -346,7 +346,7 @@
    "id": "root-and-sap",
    "name": "Root and Sap (the Root-Roads)",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Living and dead root tunnels, root arches and knots, amber sap",
    "own": [
     "a dungeon that is alive"
@@ -369,12 +369,22 @@
     "outpost-m16-m68",
     "outpost-m23-m80",
     "outpost-m3-m83",
+    "outpost-m6-m66",
     "outpost-m9-m99",
     "tribal-camp-m12-m74"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "updated": "2026-12-24",
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "branch": "build/teel-fen",
+   "folders": [
+    "kits/root-and-sap"
+   ],
+   "parts": [
+    "kits/root-and-sap/grown.py",
+    "kits/root-and-sap/chamber.py",
+    "kits/root-and-sap/sheets.py"
+   ]
   },
   {
    "id": "drowned-xanmeer",
@@ -760,6 +770,46 @@
    "by": "minor places lane",
    "updated": "2026-12-23",
    "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+  },
+  {
+   "kind": "city",
+   "repo": "kits",
+   "by": "Teel-Fen session",
+   "updated": "2026-12-24",
+   "held": [
+    "the Hist, its sap pool, its eggs and nests",
+    "every loose thing a player can take",
+    "the held body in the room of hands"
+   ],
+   "id": "teel-fen",
+   "name": "Teel-Fen",
+   "city": "teel-fen",
+   "state": "in work",
+   "look": "An egg of crossing roots beside a small tree, and from it a ragged line of horned root guards that goes off to a great wooden crocodile on its side, hollow, with no head",
+   "family": [
+    "root-and-sap"
+   ],
+   "branch": "build/teel-fen",
+   "folders": [
+    "cities/teel-fen"
+   ],
+   "places": [
+    "outpost-m13-m65",
+    "outpost-m6-m66"
+   ],
+   "session": "cloud session, pull request 13",
+   "cost": "244,955 triangles, 67 draws outside; 218,587 in the room of hands; the five sheets of its family and none of its own",
+   "own": [
+    "the line of root guards",
+    "the last figure, with and without her face",
+    "the wooden crocodile",
+    "the egg",
+    "the room of hands"
+   ],
+   "owed": [],
+   "models": [
+    "teelfen:"
+   ]
   },
   {
    "kind": "city",
@@ -1219,42 +1269,6 @@
     "every loose thing a player can take"
    ],
    "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
-  },
-  {
-   "id": "teel-fen",
-   "name": "Teel-Fen",
-   "kind": "city",
-   "state": "in work",
-   "look": "A line of crooked figures of living root goes out from a young tree and an egg of root, worse and worse, to a hollow beast by the water",
-   "family": [
-    "root-and-sap"
-   ],
-   "branch": "build/teel-fen",
-   "folders": [
-    "cities/teel-fen"
-   ],
-   "places": [
-    "outpost-m13-m65"
-   ],
-   "models": [
-    "teelfen:"
-   ],
-   "own": [
-    "the figures, the egg and the beast"
-   ],
-   "by": "Teel-Fen cloud session, pull request 13",
-   "repo": "kits",
-   "updated": "2026-12-24",
-   "held": [
-    "every Hist tree: a stand-in here, the held tree in the mod",
-    "every loose thing a player can take"
-   ],
-   "borrows": [
-    {
-     "file": "cities/gideon/interior/furnish.py",
-     "why": "the one furnishing check; it still sits in the city folder it began in"
-    }
-   ]
   },
   {
    "id": "tsonac-rocks",

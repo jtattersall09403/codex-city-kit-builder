@@ -1,0 +1,490 @@
+{
+ "spaces": [
+  {
+   "id": "Egg",
+   "name": "The egg",
+   "use": "yard",
+   "for": "the inside of the egg: three beds round the wall and a fire of nobody's own outside",
+   "holder": "Heem-Jasa",
+   "ground": 151.9,
+   "outline": [
+    [
+     -77364.7,
+     142244.3
+    ],
+    [
+     -76991.3,
+     142244.3
+    ],
+    [
+     -76991.3,
+     142736.7
+    ],
+    [
+     -77364.7,
+     142736.7
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -77249.1,
+      142264.8,
+      151.9
+     ],
+     "from": "the tree",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -77269.4,
+       142183.2,
+       130.7
+      ],
+      [
+       -77249.1,
+       142264.8,
+       151.9
+      ],
+      [
+       -77178.0,
+       142550.0,
+       151.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -77269.4,
+      142183.2,
+      245.7
+     ],
+     "target": [
+      -77178.0,
+      142550.0,
+      211.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Lip",
+   "name": "Under the lip",
+   "use": "yard",
+   "for": "the pot and the tanning rack under the egg's lip",
+   "holder": "Paa-shei",
+   "ground": 151.6,
+   "outline": [
+    [
+     -77729.5,
+     142230.9
+    ],
+    [
+     -77238.5,
+     142230.9
+    ],
+    [
+     -77238.5,
+     142721.9
+    ],
+    [
+     -77729.5,
+     142721.9
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -77686.7,
+      142445.0,
+      151.6
+     ],
+     "from": "the tree",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -77778.6,
+       142391.0,
+       166.5
+      ],
+      [
+       -77686.7,
+       142445.0,
+       151.6
+      ],
+      [
+       -77442.0,
+       142518.4,
+       151.6
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -77778.6,
+      142391.0,
+      281.5
+     ],
+     "target": [
+      -77442.0,
+      142518.4,
+      211.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Kneel",
+   "name": "The kneel",
+   "use": "yard",
+   "for": "the minder's kneel on the west side of the tree, and the low bench beside it",
+   "holder": "Heem-Jasa",
+   "ground": 176.5,
+   "outline": [
+    [
+     -78223.0,
+     141302.0
+    ],
+    [
+     -77827.0,
+     141302.0
+    ],
+    [
+     -77827.0,
+     141698.0
+    ],
+    [
+     -78223.0,
+     141698.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -78172.1,
+      141444.1,
+      176.5
+     ],
+     "from": "the tree",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -78266.8,
+       141434.7,
+       172.0
+      ],
+      [
+       -78172.1,
+       141444.1,
+       176.5
+      ],
+      [
+       -78025.0,
+       141500.0,
+       176.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -78266.8,
+      141434.7,
+      287.0
+     ],
+     "target": [
+      -78025.0,
+      141500.0,
+      236.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Creek",
+   "name": "The creek's head",
+   "use": "yard",
+   "for": "the head of the creek, where the cook leaves the spears",
+   "holder": "Paa-shei",
+   "ground": 40.4,
+   "outline": [
+    [
+     -76535.5,
+     141176.5
+    ],
+    [
+     -76140.5,
+     141176.5
+    ],
+    [
+     -76140.5,
+     141571.5
+    ],
+    [
+     -76535.5,
+     141571.5
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -76292.4,
+      141249.0,
+      40.4
+     ],
+     "from": "the tree",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -76256.4,
+       141150.4,
+       29.7
+      ],
+      [
+       -76292.4,
+       141249.0,
+       40.4
+      ],
+      [
+       -76338.0,
+       141374.0,
+       40.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -76256.4,
+      141150.4,
+      144.7
+     ],
+     "target": [
+      -76338.0,
+      141374.0,
+      100.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BodyNorth",
+   "name": "Inside the body, by the round hole",
+   "use": "yard",
+   "for": "the north end of the hollow body, by the hole where a neck would be",
+   "holder": "the sap-takers",
+   "ground": 140.0,
+   "outline": [
+    [
+     -89820.0,
+     140198.0
+    ],
+    [
+     -89540.0,
+     140198.0
+    ],
+    [
+     -89540.0,
+     140604.0
+    ],
+    [
+     -89820.0,
+     140604.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -89680.0,
+      140583.0,
+      140.0
+     ],
+     "from": "the round hole",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -89680.0,
+       140779.0,
+       138.6
+      ],
+      [
+       -89680.0,
+       140583.0,
+       140.0
+      ],
+      [
+       -89680.0,
+       140401.0,
+       140.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -89680.0,
+      140779.0,
+      253.6
+     ],
+     "target": [
+      -89680.0,
+      140401.0,
+      200.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BodySouth",
+   "name": "Among the legs",
+   "use": "yard",
+   "for": "the south end of the hollow body, in among the legs",
+   "holder": "the sap-takers",
+   "ground": 140.0,
+   "outline": [
+    [
+     -89995.0,
+     139330.0
+    ],
+    [
+     -89589.0,
+     139330.0
+    ],
+    [
+     -89589.0,
+     139806.0
+    ],
+    [
+     -89995.0,
+     139806.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -89995.0,
+      139652.0,
+      140.0
+     ],
+     "from": "the open side between the legs",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -90142.0,
+       139652.0,
+       138.6
+      ],
+      [
+       -89995.0,
+       139652.0,
+       140.0
+      ],
+      [
+       -89792.0,
+       139568.0,
+       140.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -90142.0,
+      139652.0,
+      253.6
+     ],
+     "target": [
+      -89792.0,
+      139568.0,
+      200.0
+     ]
+    }
+   ]
+  }
+ ]
+}

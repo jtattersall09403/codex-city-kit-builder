@@ -1,0 +1,590 @@
+{
+ "ARGTeelFigure01a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure01a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -58,
+   -10,
+   61,
+   62,
+   141
+  ]
+ },
+ "ARGTeelFigure01b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure01b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -57,
+   -11,
+   72,
+   62,
+   188
+  ]
+ },
+ "ARGTeelFigure01c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure01c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -76,
+   -11,
+   60,
+   64,
+   100
+  ]
+ },
+ "ARGTeelFigure02a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure02a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -53,
+   -10,
+   48,
+   47,
+   140
+  ]
+ },
+ "ARGTeelFigure02b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure02b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -45,
+   -10,
+   64,
+   73,
+   132
+  ]
+ },
+ "ARGTeelFigure03a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure03a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -72,
+   -10,
+   68,
+   53,
+   147
+  ]
+ },
+ "ARGTeelFigure03b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure03b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -67,
+   -10,
+   55,
+   67,
+   109
+  ]
+ },
+ "ARGTeelFigure03c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure03c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -81,
+   -10,
+   59,
+   70,
+   175
+  ]
+ },
+ "ARGTeelFigure04a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure04a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -57,
+   -11,
+   59,
+   46,
+   147
+  ]
+ },
+ "ARGTeelFigure04b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure04b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -57,
+   -10,
+   62,
+   43,
+   108
+  ]
+ },
+ "ARGTeelFigure04c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure04c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -57,
+   -11,
+   39,
+   32,
+   150
+  ]
+ },
+ "ARGTeelFigure05a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure05a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -87,
+   -11,
+   64,
+   52,
+   150
+  ]
+ },
+ "ARGTeelFigure05b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure05b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -87,
+   -11,
+   53,
+   45,
+   138
+  ]
+ },
+ "ARGTeelFigure05c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure05c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -77,
+   -10,
+   56,
+   38,
+   131
+  ]
+ },
+ "ARGTeelFigure06a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure06a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -63,
+   -11,
+   60,
+   47,
+   149
+  ]
+ },
+ "ARGTeelFigure06b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure06b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -63,
+   -11,
+   65,
+   52,
+   155
+  ]
+ },
+ "ARGTeelFigure06c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure06c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -63,
+   -10,
+   60,
+   54,
+   139
+  ]
+ },
+ "ARGTeelFigure07a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure07a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -65,
+   -11,
+   61,
+   44,
+   143
+  ]
+ },
+ "ARGTeelFigure07b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure07b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -65,
+   -11,
+   65,
+   54,
+   145
+  ]
+ },
+ "ARGTeelFigure07c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure07c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -65,
+   -11,
+   48,
+   52,
+   135
+  ]
+ },
+ "ARGTeelFigure08a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure08a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -48,
+   -10,
+   47,
+   62,
+   140
+  ]
+ },
+ "ARGTeelFigure08b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure08b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -61,
+   -10,
+   49,
+   49,
+   134
+  ]
+ },
+ "ARGTeelFigure09a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure09a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -68,
+   -10,
+   64,
+   48,
+   113
+  ]
+ },
+ "ARGTeelFigure09b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure09b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
+   -68,
+   -11,
+   52,
+   48,
+   165
+  ]
+ },
+ "ARGTeelFigure09c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure09c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -51,
+   -68,
+   -11,
+   60,
+   55,
+   155
+  ]
+ },
+ "ARGTeelFigure10a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure10a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -79,
+   -88,
+   -11,
+   96,
+   67,
+   171
+  ]
+ },
+ "ARGTeelFigure10b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure10b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -87,
+   -11,
+   79,
+   81,
+   214
+  ]
+ },
+ "ARGTeelFigure11a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure11a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -73,
+   -10,
+   51,
+   39,
+   102
+  ]
+ },
+ "ARGTeelFigure11b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure11b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -64,
+   -10,
+   36,
+   38,
+   91
+  ]
+ },
+ "ARGTeelFigure11c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure11c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -81,
+   -10,
+   47,
+   39,
+   117
+  ]
+ },
+ "ARGTeelFigure12a": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure12a.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -70,
+   -10,
+   42,
+   39,
+   140
+  ]
+ },
+ "ARGTeelFigure12b": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure12b.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -69,
+   -10,
+   46,
+   46,
+   131
+  ]
+ },
+ "ARGTeelFigure12c": {
+  "model": "Argonia\\TeelFen\\ARGTeelFigure12c.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -69,
+   -11,
+   53,
+   45,
+   148
+  ]
+ },
+ "ARGTeelLast": {
+  "model": "Argonia\\TeelFen\\ARGTeelLast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -57,
+   -10,
+   64,
+   56,
+   87
+  ]
+ },
+ "ARGTeelBeast": {
+  "model": "Argonia\\TeelFen\\ARGTeelBeast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -507,
+   -1193,
+   -46,
+   231,
+   893,
+   547
+  ]
+ },
+ "ARGTeelHouse": {
+  "model": "Argonia\\TeelFen\\ARGTeelHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -316,
+   -227,
+   -27,
+   264,
+   278,
+   397
+  ]
+ },
+ "ARGTeelHearth": {
+  "model": "Argonia\\TeelFen\\ARGTeelHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -51,
+   -53,
+   -8,
+   55,
+   53,
+   16
+  ]
+ },
+ "ARGTeelMouth": {
+  "model": "Argonia\\TeelFen\\ARGTeelMouth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -348,
+   -458,
+   -43,
+   348,
+   343,
+   239
+  ]
+ },
+ "ARGTeelGap": {
+  "model": "Argonia\\TeelFen\\ARGTeelGap.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -75,
+   -4,
+   -9,
+   75,
+   70,
+   189
+  ]
+ },
+ "ARGTeelRest": {
+  "model": "Argonia\\TeelFen\\ARGTeelRest.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -10,
+   -22,
+   69,
+   10,
+   91
+  ]
+ },
+ "ARGTeelLastFaced": {
+  "model": "Argonia\\TeelFen\\ARGTeelLastFaced.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -57,
+   -10,
+   64,
+   56,
+   87
+  ]
+ },
+ "ARGTeelHands1": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -176,
+   -13,
+   -25,
+   163,
+   357,
+   209
+  ]
+ },
+ "ARGTeelHands2": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -136,
+   195,
+   -25,
+   244,
+   526,
+   206
+  ]
+ },
+ "ARGTeelHands3": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   448,
+   -25,
+   298,
+   766,
+   207
+  ]
+ },
+ "ARGTeelHands4": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -99,
+   662,
+   -25,
+   280,
+   1032,
+   198
+  ]
+ },
+ "ARGTeelHands5": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   805,
+   -25,
+   123,
+   1148,
+   383
+  ]
+ },
+ "ARGTeelHands6": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -330,
+   1041,
+   -26,
+   -18,
+   1368,
+   200
+  ]
+ },
+ "ARGTeelHands7": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -337,
+   1253,
+   -26,
+   67,
+   1696,
+   198
+  ]
+ },
+ "ARGTeelHands8": {
+  "model": "Argonia\\TeelFen\\ARGTeelHands8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -222,
+   1455,
+   -24,
+   253,
+   1901,
+   228
+  ]
+ }
+}
