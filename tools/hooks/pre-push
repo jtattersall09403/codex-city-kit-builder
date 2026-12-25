@@ -1,0 +1,9 @@
+#!/bin/sh
+# `main` is what every session merges: a commit goes there only once its tests and one place build have passed (tools/main_check.py).
+while read -r _ sha ref old; do
+  [ "$ref" = refs/heads/main ] || continue
+  case "$sha" in *[!0]*) ;; *) echo "main is never deleted" >&2; exit 1;; esac
+  root=$(git rev-parse --show-toplevel)
+  python=python3; [ -x "$root/.venv/bin/python" ] && python="$root/.venv/bin/python"
+  "${KIT_PYTHON:-$python}" "$root/tools/main_check.py" "$sha" "$old" >&2 || exit 1
+done
