@@ -469,8 +469,36 @@
  "faults": [],
  "refs": [
   {
-   "id": "coldbrine/87f2380401232db3",
-   "mesh": "ARGCbShedInside",
+   "id": "coldbrine/68b3e72199690c25",
+   "mesh": "ARGCbShedInside1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Shed"
+  },
+  {
+   "id": "coldbrine/868ee406db9e5109",
+   "mesh": "ARGCbShedInside2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Shed"
+  },
+  {
+   "id": "coldbrine/37f4766c59adc467",
+   "mesh": "ARGCbShedInside3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -498,10 +526,10 @@
   }
  ],
  "cost": {
-  "triangles": 21885,
-  "draws": 8,
-  "placed": 2,
-  "models": 2,
+  "triangles": 18187,
+  "draws": 14,
+  "placed": 4,
+  "models": 4,
   "solids": 10
  }
 }

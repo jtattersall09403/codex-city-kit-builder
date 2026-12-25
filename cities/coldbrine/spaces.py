@@ -56,11 +56,16 @@ def indoors(name, title, about, M, placed, slots, doors, arrival, bounds, zones,
                 lights=[dict(kind="daylight" if not str(q["id"]).startswith(("nine", "lair", "pool")) else "glow", id=q["id"], at=r3(q["at"]), radius=q["radius"], strength=round(q["watts"]/300, 2), colour=list(q["colour"]), shadow=bool(q.get("shadow")), fixture=q["fixture"]) for q in lights],
                 mostLightsAtOneSpot=5, people=list(people), faults=[], refs=refs, cost=dict(triangles=sum(M[k].count for k, *_ in placed), draws=sum(len(M[k].merged()) for k, *_ in placed), placed=len(refs), models=len({k for k, *_ in placed}), solids=len(S)), **(extra or {}))
     d = HERE/"draft"/"rooms"/name
-    furnish = dict(room=name, kind=kind, about=about, things=things, **({"fixed": {"ARGCbPanHouseDoor": "a door on its hinges", "ARGCbPanHouseInside": "six boiling pans riveted over their fire banks"}} if name == "PanHouse" else {}), left_free=[dict(id="open", at="zone:A", why=free), *left])
+    furnish = dict(room=name, kind=kind, about=about, things=things, **({"fixed": {"ARGCbPanHouseDoor": "a door on its hinges", **{"ARGCb"+k: "six boiling pans riveted over their fire banks" for k in M if k != "PanHouseDoor"}}} if name == "PanHouse" else {}), left_free=[dict(id="open", at="zone:A", why=free), *left])
     d.mkdir(parents=True, exist_ok=True)
     T = np.concatenate([np.concatenate([r[0] for rows in M[k].parts.values() for r in rows]).reshape(-1, 3) @ spin(a).T+(x, y, z) for k, x, y, a, z in placed]).reshape(-1, 3, 3).astype("f4")
     np.save(d/"shell.npy", T)
     write(d, room, furnish, S, name)
+
+
+def _whole(room):
+    M = rooms.meshes(room)
+    return M, rooms.placed(room, M)
 
 
 def door(slot, base, partner, p, arr, w, h, says, leaves=1, kind="entry"):
@@ -92,7 +97,7 @@ def pan_house():
               goods("chest-top-1", "chest-1", "household", "a candle, a boot that wants mending", HANDS, "candle|boot"), goods("chest-top-2", "chest-2", "household", "a flute, a dish and a heel of bread", HANDS, "flute|bowl|bread"),
               goods("tools", None, "tools", "buckets, and a shovel white to the grip", HANDS, "bucket|shovel|broom", "some", against="s", along=.92, wide=1.6, **{"in": "zone:A"}), it("sack-n", "tied sack", "store", "ash, for the road", HANDS, at="wood", side="right", gap=.08)]
     held = [hold("rake", "a long-handled rake or hoe, leaning", 3.0, -3.2, 0., math.pi, "skims the pans"), hold("bucket-1", "an iron-bound wooden bucket", 7.4, -1.9, 0., .4, "brine from the shaft"), hold("bucket-2", "an iron-bound wooden bucket", 7.5, -.6, 0., 1.4, "the other of the pair"), hold("skimmer", "a ladle or iron skimmer", -.3, -.95, .90, .3, "on the rim of the third pan")]
-    indoors("PanHouse", "The pan-house", "six iron pans over their fires in one long tarred house, steam in the reed, and two hands asleep over the warm end", rooms.meshes("PanHouse"), rooms.placed("PanHouse"), {"PanHouseDoor": D["slot"]}, [D], D["arrival"],
+    indoors("PanHouse", "The pan-house", "six iron pans over their fires in one long tarred house, steam in the reed, and two hands asleep over the warm end", *_whole("PanHouse"), {"PanHouseDoor": D["slot"]}, [D], D["arrival"],
             ((-X, -Y, -.2), (X, Y, 5.6)), [dict(zone="A", lo=[-X, -Y, 0.], hi=[X, Y, 3.], floor=round(4*X*Y, 1), headroom=2.4), dict(zone="L", lo=[x0, -Y+1.12, z], hi=[x1, Y, 5.], floor=round((x1-x0)*(2*Y-1.12), 1), headroom=2.4)], R, held, q["fires"], rooms.LIGHTS["PanHouse"], rooms.AMBIENT["PanHouse"], rooms.VIEWS["PanHouse"],
             things, "works", OVER, "the stokers' way before the fires, and the rakers' behind", lives=[dict(who=HANDS, use="sleep", at="hands.bed-1"), dict(who=HANDS, use="sleep", at="hands.bed-2")], people=[dict(who=DIG, spot="works.3", does="stirs a boiling pan"), dict(who=DIG, spot="works.4", does="scrapes a pan that has boiled dry")],
             left=[dict(id="wall-"+s, at="zone:A", wall=s, why="the pans, their vents and the drying shelves have the walls: whatever hung there would rot in the steam") for s in "nsew"]+[dict(id="loft-"+s, at="zone:L", wall=s, why="the roof comes down to it") for s in "nsew"],
@@ -112,7 +117,7 @@ def hut():
               it("rug", "woven rug", "dressing", "worn through where he turns round", OVER, middle="zone:A", faces="n"), it("small", "tied sack", "store", "white salt of the last pan: his share", OVER, at="chest", side="left", gap=.12), it("jar", "murk jar", "store", "oil", OVER, at="chest", side="right", gap=.1),
               it("lamp", "paper lantern", "light", "over the bed's foot, so that he can read", OVER, over="zone:A", where=[.56, .30], foot=1.96), it("basket", "lidded basket", "store", "washing", OVER, at="urn", side="left", gap=.12)]
     held = [hold("key", "an iron key, hung on the built hook", -2.15, Y-.13, 1.45, math.pi, "the shed's key, by itself"), hold("coat", "a hung cloak or coat", 1.15, Y-.16, 1.62, math.pi, "on the third peg"), hold("whip", "a coiled rope or strap, hung", 1.75, Y-.16, 1.62, math.pi, "on the fifth peg")]
-    indoors("Hut", "The overseer's hut", "one dry boarded room with a window on the shed's door", rooms.meshes("Hut"), rooms.placed("Hut"), {"HutDoor": D["slot"]}, [D], D["arrival"], ((-X, -Y, -.2), (X, Y, 4.3)),
+    indoors("Hut", "The overseer's hut", "one dry boarded room with a window on the shed's door", *_whole("Hut"), {"HutDoor": D["slot"]}, [D], D["arrival"], ((-X, -Y, -.2), (X, Y, 4.3)),
             [dict(zone="A", lo=[-X, -Y, 0.], hi=[X, Y, 2.6], floor=round(4*X*Y, 1), headroom=2.5)], R, held, q["fires"], rooms.LIGHTS["Hut"], rooms.AMBIENT["Hut"], rooms.VIEWS["Hut"], things, "home", OVER, "between door, desk and bed", lives=[dict(who=OVER, use="sleep", at="overseer.bed")],
             people=[dict(who=OVER, at="board", side="front", does="sits and looks at the shed")], left=[dict(id="wall-"+s, at="zone:A", wall=s, why=w) for s, w in (("w", "the window, and his board under it"), ("n", "the built rail of pegs and the key's hook"), ("e", "the shell plate over the bed, which is the house's own"), ("s", "the built shelf"))],
             gives=dict(who=OVER, before="a locked door", use="home", open="when he is in it", lock="hard", gives=[dict(kind="key", what="the shed's key", new=True, at=["key"]), dict(kind="treasure", what="his chest", new=False, at=["chest"])], why="cities/coldbrine/BRIEF.md", made=""))
@@ -128,7 +133,7 @@ def shed():
               it("sack", "tied sack", "store", "chaff, for whose mat has gone thin", DIG, at="basket", side="left", gap=.1), it("stool", "stool", "seat", "made from a broken crate", DIG, fills="seat"),
               goods("supper", None, "household", "a bucket, and the bowls: they are rinsed and put back by the door", DIG, "bucket|bowl|beaker|bread", "some", against="s", along=.64, wide=.95, **{"in": "zone:A"}), goods("theirs", None, "household", "a rag, a shell, a doll made of straw", DIG, "rag|shell|doll|root", "some", against="s", along=.92, wide=.75, **{"in": "zone:A"}), it("woven", "small hanging", "dressing", "six colours of thread, pulled out of six shirts", DIG, hung="w", height=1.45, along=.35, **{"in": "zone:A"})]
     held = [hold("bucket", "a wooden bucket", -X+1.15, -Y+.32, 0., .2, "the night's"), hold("doll", "a small figure of reed or bone", 3.45, 2.32, .02, math.pi, "at the head of the sixth mat")]
-    indoors("Shed", "The bunk shed", "a reed shed that locks from the outside; six sleep on its floor", rooms.meshes("Shed"), rooms.placed("Shed"), {"ShedDoor": D["slot"]}, [D], D["arrival"], ((-X, -Y, -.2), (X, Y, 3.5)),
+    indoors("Shed", "The bunk shed", "a reed shed that locks from the outside; six sleep on its floor", *_whole("Shed"), {"ShedDoor": D["slot"]}, [D], D["arrival"], ((-X, -Y, -.2), (X, Y, 3.5)),
             [dict(zone="A", lo=[-X, -Y, 0.], hi=[X, Y, 2.2], floor=round(4*X*Y, 1), headroom=2.2)], R, held, q["fires"], rooms.LIGHTS["Shed"], rooms.AMBIENT["Shed"], rooms.VIEWS["Shed"], things, "guard", OVER, "the length of the shed before the mats: they walk up and down here in the wet months",
             lives=[dict(who=DIG, use="sleep", at=f"digger.{i}") for i in range(1, 7)], left=[dict(id="wall-"+s, at="zone:A", wall=s, why="reed and poles: nobody has given them a nail") for s in "nes"],
             gives=dict(who=DIG, before="a bar and a lock on the outside", use="home", open="never", lock="average", gives=[dict(kind="quest", what="six people who can be let out", new=True, at=["door-1"])], why="cities/coldbrine/BRIEF.md", made=""))

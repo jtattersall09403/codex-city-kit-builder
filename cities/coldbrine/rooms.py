@@ -538,17 +538,20 @@ def meshes(room):
     for k, (a, b, c) in models(room)["parts"].items():
         m = out[k] = mesh.Mesh()
         m.parts, m.boxes, m.hulls = a, b, c
+    import cutup
     import mend
-    return mend.mend(out, [(*q, 1.) for q in placed(room)], EYES[room]+[v[0] for k, v in VIEWS[room].items() if k != "plan"], "room-"+room)
+    E = EYES[room]+[v[0] for k, v in VIEWS[room].items() if k != "plan"]
+    return cutup.room(mend.mend(out, [(*q, 1.) for q in placed(room, out)], E, "room-"+room), E, (LEAF[room][0],))
 
 
 # where people stand in each, beside the views
 EYES = dict(PanHouse=[(x, y, 1.65) for x in (-8., -5., -2., 1., 4., 7.) for y in (-2.6, -1.2, 2.6)]+[(-7.8, 0., 4.), (-7.8, 2.4, 4.)], Hut=[(x, y, 1.65) for x in (-2.2, 0., 2.2) for y in (-1.6, 0., 1.5)], Shed=[(x, y, 1.65) for x in (-3.4, 0., 3.4) for y in (-1.8, 0., 1.8)])
 
 
-def placed(room):
+def placed(room, P):
+    """P: the room's models, whole or cut: all but its door stand at its origin."""
     k, (side, x, w, h), Y = LEAF[room]
-    return [(room+"Inside", 0., 0., 0., 0.), (k, x+side*-w/2, side*(Y+.03), 0. if side > 0 else math.pi, 0.)]
+    return [*((n, 0., 0., 0., 0.) for n in P if n != k), (k, x+side*-w/2, side*(Y+.03), 0. if side > 0 else math.pi, 0.)]
 
 
 def scene(room):
@@ -557,7 +560,8 @@ def scene(room):
     lights = LIGHTS[room]+[dict(at=l["at"], colour=(1., .52, .22) if l["kind"] != "candle" else (1., .62, .30), watts=(200. if l["kind"] != "candle" else 95.), soft=.10, radius=l["radius"]) for l in fire.lights(q["fires"])]
     if room == "Hut":
         lights.append(dict(at=(.72, .40, .40), colour=(1., .42, .15), watts=42., soft=.12))
-    return dict(pieces={k: m.merged() for k, m in meshes(room).items()}, placed=placed(room), fires=q["fires"], lights=lights, ambient=AMBIENT[room], views=VIEWS[room], haze=0., exposure=1.0)
+    P = {k: m.merged() for k, m in meshes(room).items()}
+    return dict(pieces=P, placed=placed(room, P), fires=q["fires"], lights=lights, ambient=AMBIENT[room], views=VIEWS[room], haze=0., exposure=1.0)
 
 
 if __name__ == "__main__":

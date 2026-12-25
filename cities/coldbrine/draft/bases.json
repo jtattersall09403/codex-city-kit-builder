@@ -1,50 +1,290 @@
 {
- "ARGCbMinePool": {
-  "model": "Argonia\\Coldbrine\\ARGCbMinePool.nif",
+ "ARGCbMinePool1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -607,
+   -1212,
+   -124,
+   199,
+   -591,
+   508
+  ]
+ },
+ "ARGCbMinePool2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -702,
+   -671,
+   -150,
+   197,
+   -152,
+   697
+  ]
+ },
+ "ARGCbMinePool3": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool3.nif",
   "sig": "STAT",
   "obnd": [
    -1006,
-   -1212,
+   -238,
+   -147,
+   -280,
+   655,
+   669
+  ]
+ },
+ "ARGCbMinePool4": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -378,
+   -264,
    -150,
-   1321,
+   215,
    750,
    952
   ]
  },
- "ARGCbMineGalleries": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries.nif",
+ "ARGCbMinePool5": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool5.nif",
   "sig": "STAT",
   "obnd": [
-   -3368,
-   564,
-   38,
-   -666,
-   2534,
+   155,
+   -1212,
+   -150,
+   553,
+   -289,
+   630
+  ]
+ },
+ "ARGCbMinePool6": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool6.nif",
+  "sig": "STAT",
+  "obnd": [
+   510,
+   -1212,
+   -119,
+   1321,
+   -310,
+   896
+  ]
+ },
+ "ARGCbMinePool7": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool7.nif",
+  "sig": "STAT",
+  "obnd": [
+   142,
+   -352,
+   -150,
+   569,
+   691,
+   863
+  ]
+ },
+ "ARGCbMinePool8": {
+  "model": "Argonia\\Coldbrine\\ARGCbMinePool8.nif",
+  "sig": "STAT",
+  "obnd": [
+   515,
+   -340,
+   -150,
+   1305,
+   458,
+   835
+  ]
+ },
+ "ARGCbMineGalleries1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2927,
+   1243,
+   70,
+   -2166,
+   2150,
    651
   ]
  },
- "ARGCbMineBurrow": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineBurrow.nif",
+ "ARGCbMineGalleries2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3368,
+   2012,
+   150,
+   -2194,
+   2534,
+   634
+  ]
+ },
+ "ARGCbMineGalleries3": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2264,
+   732,
+   39,
+   -1255,
+   2090,
+   472
+  ]
+ },
+ "ARGCbMineGalleries4": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineGalleries4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1384,
+   564,
+   38,
+   -666,
+   1810,
+   329
+  ]
+ },
+ "ARGCbMineBurrow1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBurrow1.nif",
   "sig": "STAT",
   "obnd": [
    -3230,
-   -391,
+   -316,
    25,
-   -632,
+   -1825,
    899,
+   368
+  ]
+ },
+ "ARGCbMineBurrow2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBurrow2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1898,
+   -355,
+   25,
+   -1216,
+   523,
    373
   ]
  },
- "ARGCbMineCrust": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineCrust.nif",
+ "ARGCbMineBurrow3": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBurrow3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1388,
+   -391,
+   28,
+   -632,
+   626,
+   365
+  ]
+ },
+ "ARGCbMineCrust1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -586,
+   -730,
+   -39,
+   19,
+   -315,
+   426
+  ]
+ },
+ "ARGCbMineCrust2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust2.nif",
   "sig": "STAT",
   "obnd": [
    -717,
-   -730,
+   -369,
+   -32,
+   -346,
+   65,
+   424
+  ]
+ },
+ "ARGCbMineCrust3": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -716,
+   39,
    -39,
-   746,
-   719,
+   -358,
+   620,
+   425
+  ]
+ },
+ "ARGCbMineCrust4": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -408,
+   231,
+   -32,
+   18,
+   715,
+   424
+  ]
+ },
+ "ARGCbMineCrust5": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust5.nif",
+  "sig": "STAT",
+  "obnd": [
+   7,
+   -728,
+   -30,
+   435,
+   -447,
+   425
+  ]
+ },
+ "ARGCbMineCrust6": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust6.nif",
+  "sig": "STAT",
+  "obnd": [
+   382,
+   -583,
+   -36,
+   712,
+   -136,
    428
+  ]
+ },
+ "ARGCbMineCrust7": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust7.nif",
+  "sig": "STAT",
+  "obnd": [
+   553,
+   -176,
+   -32,
+   746,
+   231,
+   422
+  ]
+ },
+ "ARGCbMineCrust8": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust8.nif",
+  "sig": "STAT",
+  "obnd": [
+   7,
+   436,
+   -38,
+   379,
+   712,
+   425
+  ]
+ },
+ "ARGCbMineCrust9": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineCrust9.nif",
+  "sig": "STAT",
+  "obnd": [
+   334,
+   187,
+   -35,
+   695,
+   585,
+   424
   ]
  },
  "ARGCbMineStair": {
@@ -83,28 +323,88 @@
    968
   ]
  },
- "ARGCbMineTimber": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineTimber.nif",
+ "ARGCbMineTimber1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3137,
+   -200,
+   31,
+   -1770,
+   1615,
+   286
+  ]
+ },
+ "ARGCbMineTimber2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber2.nif",
   "sig": "STAT",
   "obnd": [
    -3332,
+   1546,
+   57,
+   -2177,
+   2464,
+   424
+  ]
+ },
+ "ARGCbMineTimber3": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1778,
+   749,
+   16,
+   -1159,
+   1300,
+   236
+  ]
+ },
+ "ARGCbMineTimber4": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1355,
+   380,
+   15,
+   -750,
+   1300,
+   226
+  ]
+ },
+ "ARGCbMineTimber5": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineTimber5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -829,
    -1196,
    8,
    1267,
-   2464,
+   642,
    844
   ]
  },
- "ARGCbMineBroken": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineBroken.nif",
+ "ARGCbMineBroken1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBroken1.nif",
   "sig": "STAT",
   "obnd": [
    -3241,
+   1212,
+   62,
+   -2132,
+   2444,
+   287
+  ]
+ },
+ "ARGCbMineBroken2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineBroken2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2147,
    -293,
    17,
    -225,
-   2444,
-   287
+   1716,
+   196
   ]
  },
  "ARGCbMineFace": {
@@ -131,12 +431,24 @@
    308
   ]
  },
- "ARGCbMineNine": {
-  "model": "Argonia\\Coldbrine\\ARGCbMineNine.nif",
+ "ARGCbMineNine1": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineNine1.nif",
   "sig": "STAT",
   "obnd": [
    -1865,
    -294,
+   7,
+   -1409,
+   439,
+   255
+  ]
+ },
+ "ARGCbMineNine2": {
+  "model": "Argonia\\Coldbrine\\ARGCbMineNine2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1608,
+   -292,
    7,
    -1099,
    444,
@@ -167,16 +479,64 @@
    152
   ]
  },
- "ARGCbPanHouseInside": {
-  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside.nif",
+ "ARGCbPanHouseInside1": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside1.nif",
   "sig": "STAT",
   "obnd": [
    -632,
-   -268,
+   -259,
+   -6,
+   -41,
+   260,
+   383
+  ]
+ },
+ "ARGCbPanHouseInside2": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -630,
+   -260,
+   -6,
+   336,
+   260,
+   383
+  ]
+ },
+ "ARGCbPanHouseInside3": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -630,
+   -260,
+   -4,
+   533,
+   259,
+   382
+  ]
+ },
+ "ARGCbPanHouseInside4": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -630,
+   -260,
+   -4,
+   630,
+   259,
+   382
+  ]
+ },
+ "ARGCbPanHouseInside5": {
+  "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside5.nif",
+  "sig": "STAT",
+  "obnd": [
+   315,
+   -259,
    -9,
    632,
-   268,
-   389
+   259,
+   383
   ]
  },
  "ARGCbPanHouseDoor": {
@@ -215,16 +575,40 @@
    157
   ]
  },
- "ARGCbShedInside": {
-  "model": "Argonia\\Coldbrine\\ARGCbShedInside.nif",
+ "ARGCbShedInside1": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedInside1.nif",
   "sig": "STAT",
   "obnd": [
    -294,
-   -201,
+   -190,
+   -8,
+   0,
+   190,
+   250
+  ]
+ },
+ "ARGCbShedInside2": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedInside2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -291,
+   -190,
+   -9,
+   291,
+   190,
+   250
+  ]
+ },
+ "ARGCbShedInside3": {
+  "model": "Argonia\\Coldbrine\\ARGCbShedInside3.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -190,
    -9,
    294,
-   201,
-   256
+   190,
+   250
   ]
  },
  "ARGCbShedDoor": {

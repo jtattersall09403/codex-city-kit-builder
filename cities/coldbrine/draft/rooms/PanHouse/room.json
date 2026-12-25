@@ -613,8 +613,64 @@
  "faults": [],
  "refs": [
   {
-   "id": "coldbrine/fe5fed5bcb669e83",
-   "mesh": "ARGCbPanHouseInside",
+   "id": "coldbrine/a8cb7b6f521b6003",
+   "mesh": "ARGCbPanHouseInside1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/7532b759e0a68fde",
+   "mesh": "ARGCbPanHouseInside2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/208c272317c278c9",
+   "mesh": "ARGCbPanHouseInside3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/39b4b3e84a9bb30f",
+   "mesh": "ARGCbPanHouseInside4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/e7b0385713f64dbc",
+   "mesh": "ARGCbPanHouseInside5",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -642,10 +698,10 @@
   }
  ],
  "cost": {
-  "triangles": 31235,
-  "draws": 11,
-  "placed": 2,
-  "models": 2,
+  "triangles": 27134,
+  "draws": 42,
+  "placed": 6,
+  "models": 6,
   "solids": 59
  }
 }

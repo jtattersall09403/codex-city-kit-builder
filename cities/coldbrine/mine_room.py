@@ -38,7 +38,8 @@ def meshes():
         m.parts, m.boxes, m.hulls = a, b, c
     import mend
     E = [v[0] for k, v in mine.VIEWS.items() if k != "plan"]+[(*p, z+1.65) for *p, z in EYES]
-    return mend.mend(out, [(*q, 1.) for q in mine.standing(out)], E, "mine")
+    import cutup
+    return cutup.room(mend.mend(out, [(*q, 1.) for q in mine.standing(out)], E, "mine"), E, ("GalleryDoor",))
 
 
 # where people stand, beside the views: x, y and the floor

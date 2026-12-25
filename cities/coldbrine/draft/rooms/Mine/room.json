@@ -1213,8 +1213,8 @@
  "faults": [],
  "refs": [
   {
-   "id": "coldbrine/904dab492cdc44c7",
-   "mesh": "ARGCbMinePool",
+   "id": "coldbrine/f2bd45a22985fd4b",
+   "mesh": "ARGCbMinePool1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1227,8 +1227,8 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/290d68f7138c3489",
-   "mesh": "ARGCbMineGalleries",
+   "id": "coldbrine/35476a113fe5401b",
+   "mesh": "ARGCbMinePool2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1241,8 +1241,8 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/66ce3cf13ad2f91e",
-   "mesh": "ARGCbMineBurrow",
+   "id": "coldbrine/a7dada48fe7d9678",
+   "mesh": "ARGCbMinePool3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1255,8 +1255,288 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/cdc56e6374e5420d",
-   "mesh": "ARGCbMineCrust",
+   "id": "coldbrine/57e09b63308a3122",
+   "mesh": "ARGCbMinePool4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/9296c325a505981d",
+   "mesh": "ARGCbMinePool5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/8e8ba384240b5844",
+   "mesh": "ARGCbMinePool6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/c4b0afde6a45c2b4",
+   "mesh": "ARGCbMinePool7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/0cc68fbefb4b54f9",
+   "mesh": "ARGCbMinePool8",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/5ee2dce1a29d45f3",
+   "mesh": "ARGCbMineGalleries1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/05abca94c63430df",
+   "mesh": "ARGCbMineGalleries2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/c1e55ea0ab0cbe37",
+   "mesh": "ARGCbMineGalleries3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/da13dab6a0c10861",
+   "mesh": "ARGCbMineGalleries4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/eb8a316659f9ce92",
+   "mesh": "ARGCbMineBurrow1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/9b83355a97a862ce",
+   "mesh": "ARGCbMineBurrow2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/e45a75db093f4e33",
+   "mesh": "ARGCbMineBurrow3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/261987caaa9382ff",
+   "mesh": "ARGCbMineCrust1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/7be558d5c188ec16",
+   "mesh": "ARGCbMineCrust2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/7c4b1a0b18b01715",
+   "mesh": "ARGCbMineCrust3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/0153f058dfc2d9fa",
+   "mesh": "ARGCbMineCrust4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/6ac3b66951966e10",
+   "mesh": "ARGCbMineCrust5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/01e3c2b7136a1ca9",
+   "mesh": "ARGCbMineCrust6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/55d5b8fe34a3fdee",
+   "mesh": "ARGCbMineCrust7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/65e4a211f90d1da5",
+   "mesh": "ARGCbMineCrust8",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/28f095241bde0118",
+   "mesh": "ARGCbMineCrust9",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1311,8 +1591,8 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/e35d28fc36f242de",
-   "mesh": "ARGCbMineTimber",
+   "id": "coldbrine/0935a0f8d0f01565",
+   "mesh": "ARGCbMineTimber1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1325,8 +1605,78 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/6be2d632eaadf942",
-   "mesh": "ARGCbMineBroken",
+   "id": "coldbrine/375b343ae952e180",
+   "mesh": "ARGCbMineTimber2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/22ea760e03851c50",
+   "mesh": "ARGCbMineTimber3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/e0e1f4864aab9368",
+   "mesh": "ARGCbMineTimber4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/390589bd1eb3db65",
+   "mesh": "ARGCbMineTimber5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/3414cedc615d7da0",
+   "mesh": "ARGCbMineBroken1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/5a4959d5ae9736f7",
+   "mesh": "ARGCbMineBroken2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1367,8 +1717,22 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/58ae9850428654a3",
-   "mesh": "ARGCbMineNine",
+   "id": "coldbrine/e7b86ecc82fcc558",
+   "mesh": "ARGCbMineNine1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/Mine"
+  },
+  {
+   "id": "coldbrine/13a2404384f3903f",
+   "mesh": "ARGCbMineNine2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1452,10 +1816,10 @@
   }
  ],
  "cost": {
-  "triangles": 211162,
-  "draws": 34,
-  "placed": 17,
-  "models": 14,
+  "triangles": 186483,
+  "draws": 90,
+  "placed": 43,
+  "models": 40,
   "solids": 2418
  },
  "water": 0.0,

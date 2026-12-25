@@ -19,9 +19,8 @@ from lite import dds, nif
 
 NAME = dict(coldbrine="Coldbrine", marshgate="Marshgate")
 DOOR = {"Dark", "PanHouseDoor", "HutDoor", "ShedDoor", "GalleryDoor"}
-# whole buildings, whole pans and lengths of the hedge, each one model: over 6,000 triangles and under 40,000
-BIG = {*(f"PanWall{i}" for i in range(1, 8)), "PanFloor7", "PanHouse", "Headframe", "Hut", "Shed", "Hollow", "Adit", "HedgeA", "HedgeB", "HedgeC", "HedgeTip", "HedgeJambW", "HedgeJambE", "House",
-       "PanHouseInside", "ShedInside", "HutInside", "MinePool", "MineGalleries", "MineBurrow", "MineCrust", "MineTimber", "MineBroken"}
+# whole buildings, whole pans and lengths of the hedge, each one model: over 6,000 triangles and under 40,000. A room's inside is cut (cutup.py)
+BIG = {*(f"PanWall{i}" for i in range(1, 8)), "PanFloor7", "PanHouse", "Headframe", "Hut", "Shed", "Hollow", "Adit", "HedgeA", "HedgeB", "HedgeC", "HedgeTip", "HedgeJambW", "HedgeJambE", "House"}
 
 
 def inside():
