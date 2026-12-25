@@ -113,7 +113,7 @@ MUD_FACE = Face(scans=(('brown_mud_03', 1.), ('brown_mud', .5)), ramp=((.036, .0
 # --- the black coast: Hatandros' heads, Skeith ------------------------------------------------------------------------------------
 def coast_tint(P, N, i):
     z = P[..., 2]; n = _noise(P, 51, 2.4, 3); wet = ease((1.35 + .35 * n - z) / .35); weed = wet * ease(.55 + .9 * _noise(P, 52, 1.1, 3)) * ease((1.15 + .3 * n - z) / .3); barn = np.exp(-((z - 1.32 - .25 * n) / .20) ** 2) * ease(.35 + _noise(P, 53, .6, 3)); lic = ease(.05 + 1.1 * _noise(P, 54, 2.2, 3)) * ease((z - 3.) / 2.); up = ease((N[..., 2] - .5) / .3)
-    c = lit(i, .76, .2, .36, .10) + .05 * up; return rgb(c, ((.93, 1.0, .94), 1 + 0 * z), ((.52, .56, .54), .8 * wet), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
+    c = lit(i, .54, .2, .30, .10) + .05 * up; return rgb(c, ((.90, 1.0, .95), 1 + 0 * z), ((.52, .56, .54), .8 * wet), ((.52, .50, .20), .8 * weed), ((1.75, 1.72, 1.58), .55 * barn), ((1.35, 1.22, .74), .40 * lic))
 
 
 def coast_shape(q, L, high):
@@ -130,6 +130,13 @@ def coast_grow(K, name, m, g):
     V, P = m.face; closed = P is V; n = P.shape[1]; hang(m, P, V[..., 2], g, int(np.clip(m.length * 2.2 if hasattr(m, 'length') and not closed else 12, 5, 26)), (.35, 1.15), ('weed', 'weed2'), (.42, .75), closed, col=(.5, .75))
 
 
+def torn(m, a, b, down, cell, col, bow, n, g):
+    """A patch of what hangs on rock: its cell of the sheet, cut to a ragged crown, high in its middle, that begins in the rock."""
+    from sheets.cliff import CELL, ROWS
+    p, q = ROWS['cells']; i = CELL.index(cell); u = np.array((.03, g.uniform(.2, .32), g.uniform(.45, .6), g.uniform(.7, .82), .97)); t = np.array((g.uniform(.35, .6), g.uniform(.1, .25), 0., g.uniform(.08, .28), g.uniform(.35, .6))); uv = lambda j, k: ((i + u[j]) / 8, 1 - (p + (q - p) * (.02 + .96 * k))); at = lambda j, k: a + (b - a) * u[j] + down * k + n * (bow * 4 * k * (1 - k) - .10 * (k == t[j])); N = np.broadcast_to(np.array((*(n[:2] * .8), .6)), (4, 3))
+    for j in range(4): m.quad('cover', at(j, t[j]), at(j + 1, t[j + 1]), at(j + 1, 1.), at(j, 1.), [uv(j, t[j]), uv(j + 1, t[j + 1]), uv(j + 1, 1.), uv(j, 1.)], col, N)
+
+
 def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=None):
     """Weed, moss and creeper on a face, hung from a point of it: three bent pieces, each at its own depth and slant, never one flat picture.
     What grows from earth, a fern on a ledge, is the place's own: a spot in `grows`."""
@@ -141,7 +148,7 @@ def hang(m, P, Z, g, count, band, cells, size, closed=False, col=(.8, 1.), row=N
         if np.cross(y - x, down) @ n < 0: x, y = y, x
         cell = cells[int(g.integers(len(cells)))]; side = y - x
         for i in range(3):
-            f = (1., .72, .60)[i]; o = side * (0, -.34, .30)[i] + n * (.0, .07, .11)[i] * s + np.array((0, 0, (.0, -.10, .06)[i] * s)); mid = (x + y) / 2 + o; tilt = n * (0, .12, -.10)[i] * s; cliff.card(m, mid - side * f / 2 + tilt, mid + side * f / 2 - tilt, down * f * g.uniform(.85, 1.1), cell=cell, col=g.uniform(*col), bow=.10 * s, N=(*(n[:2] * .8), .6))
+            f = (1., .72, .60)[i]; o = side * (0, -.34, .30)[i] + n * (.0, .07, .11)[i] * s + np.array((0, 0, (.0, -.10, .06)[i] * s)); mid = (x + y) / 2 + o; tilt = n * (0, .12, -.10)[i] * s; torn(m, mid - side * f / 2 + tilt, mid + side * f / 2 - tilt, down * f * g.uniform(.85, 1.1), cell, g.uniform(*col), .10 * s, n, g)
 
 
 def ledge_shelf(K, seed, w=9., d=5.5):
@@ -257,7 +264,7 @@ def river_sheet():
 
 # --- the root banks: Murkwood, the Arnesian jungle, Blackwood ---------------------------------------------------------------------
 def root_tint(P, N, i):
-    z = P[..., 2]; n = _noise(P, 71, 2.1, 3); shelf = ease((N[..., 2] - .22 + .45 * n) / .35); drip = ease(.6 * _noise(P * (1, 1, .14), 72, 1.1, 3) + .35) * (N[..., 2] < .5); c = lit(i, .90, .2, .38, .08); return rgb(c, ((.55, .60, .52), .7 * drip), ((.64, .84, .44), .80 * shelf), ((.55, .55, .50), ease((.5 - z) / .6)))
+    z = P[..., 2]; n = _noise(P, 71, 2.1, 3); shelf = ease((N[..., 2] - .22 + .45 * n) / .35); drip = ease(.6 * _noise(P * (1, 1, .14), 72, 1.1, 3) + .35) * (N[..., 2] < .5); c = lit(i, .90, .2, .38, .08); return rgb(c, ((.55, .60, .52), .7 * drip), ((.64, .84, .44), .80 * shelf), ((.40, .42, .36), ease((.55 + .35 * n - z) / .4)))
 
 
 def root_grow(K, name, m, g):
@@ -266,23 +273,45 @@ def root_grow(K, name, m, g):
     if not getattr(m, 'face', None) or name == 'cap': return
     V, P = m.face
     if name in ('outcrop', 'stack'): hang(m, P, V[..., 2], g, 7, (.5, m.high * .8), ('beard', 'moss'), (.4, .8), True); return
-    L = float(np.ptp(V[0, :, 0])); low = min(1., m.high / 5); mouth = L / 2 if name == 'hollow' else 0.; x = g.uniform(.3, 1.6)
-    while x < L - .3:
-        big = g.random() < .55; r = (g.uniform(.24, .38) if big else g.uniform(.11, .19)) * (.14 + .86 * low) * (1.15 if m.high > 6 else 1.)
+    L = float(np.ptp(V[0, :, 0])); low = min(1., m.high / 5); m.lean = L > 12 or m.high > 6 or name == 'hollow'; mouth = L / 2 if name == 'hollow' else 0.; x = g.uniform(.3, 1.6); left = 0
+    while x < L - .3:                               # a tree's roots come over in a cluster, great and small, and then there is bare rock
+        big = left == 0; left = int(g.integers(1, 3 if L > 12 and m.high > 6 else 4)) if big else left - 1; r = (g.uniform(.24, .38) if big else g.uniform(.09, .19)) * (.14 + .86 * low) * (1.15 if m.high > 6 else 1.); tone = g.uniform(.72, 1.)
         if name != 'stair' or not 1.4 < x < L - 1.4:
-            def goal(at, wide):
-                e = at + g.normal(0, wide) * max(m.high, 5. - 1.2 * m.high)      # on a low bank a root runs along more than down
+            def goal(at, wide, least=0.):
+                d = g.normal(0, wide) * max(m.high, 5. - 1.2 * m.high); e = at + (d if abs(d) > least else least * g.choice((-1, 1)))      # on a low bank a root runs along more than down
                 if name == 'hollow' and abs(e - L / 2) < 3.: e = L / 2 + 3. * (1 if e > L / 2 else -1) + g.normal(0, .2)
                 if name == 'stair': e = min(max(e, .2), 1.3) if x < L / 2 else max(min(e, L - .2), L - 1.3)
                 return min(max(e, .1), L - .1)
-            way = root(m, x, None, goal(x, .16), -.35, r, g, shy=mouth)
-            for _ in range(int(g.integers(2, 4)) if big and way else 0):
-                k = int(g.integers(3, max(4, int(len(way) * .7)))); q, z, f, at = way[min(k, len(way) - 1)]; root(m, q, (z, at), goal(q, .26), -.35 if g.random() < .6 else g.uniform(.05, .5) * z, f * g.uniform(.45, .8), g, shy=mouth)
-        x += g.uniform(2.0, 4.8) * (.35 + .65 * low) if big else g.uniform(.6, 2.) * (.35 + .65 * low)
+            way = root(m, x, None, goal(x, .16), -.35, r, g, shy=mouth, tone=tone)
+            if way: shoulder(m, way[3][3], r, g)
+            if way and r > .08: toes(m, way, r, g, tone)
+            for _ in range(int(g.integers(2, 4 - m.lean)) if big and way else 0):
+                k = int(g.integers(4, max(5, int(len(way) * .7)))); q, z, f, at = way[min(k, len(way) - 1)]; root(m, q, (z, at), goal(q, .26, .7), -.35 if g.random() < .6 else g.uniform(.05, .5) * z, f * g.uniform(.4, .62), g, shy=mouth, tone=tone)
+            for _ in range(((4 if big else 1) if not m.lean else 1 * big) if way else 0):      # and threads, that hold in the cracks
+                q, z, f, at = way[int(g.integers(4, len(way)))]; root(m, q, (z, at), goal(q, .12, .5), z - g.uniform(.6, 1.3), min(.045, f * .4), g, shy=mouth, tone=tone * .85)
+        x += g.uniform(.35, .8) * (.45 + .55 * low) if left else g.uniform(2.2, 5.) * (.35 + .65 * low) * ((2.4 if L > 12 else 1.2) if m.high > 6 else 1.)
     hang(m, P, V[..., 2], g, int(3 + L * .7), (.25 * m.high, .92 * m.high), ('beard', 'beard', 'moss'), (.35, .85), False, (.6, .95))
 
 
-def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
+def shoulder(m, at, r, g):
+    """Turf that lies over a root where it leaves the ground: a swelling of the sward, torn at its lower edge."""
+    n = 11; wide = g.uniform(1.6, 2.2); a = np.arange(n) * 2 * pi / n; h = np.array((-.42, .0, .30, .44)); w = np.array((.94, 1.08, .74, .30)); j = 1 + g.normal(0, .12, (4, n)); s = max(r, .07) * 1.6; V = np.stack([np.stack((np.cos(a) * w[k] * j[k] * s * wide, np.sin(a) * w[k] * j[k] * s, np.full(n, h[k] * s) + (g.normal(0, .16, n) * s if k == 0 else 0)), 1) for k in range(4)]); T = []
+    for k in range(3):
+        for i in range(n): q = (i + 1) % n; T += [(k, i), (k, q), (k + 1, q), (k, i), (k + 1, q), (k + 1, i)]
+    P = np.array([V[t] for t in T]).reshape(-1, 3, 3); top = V[3].mean(0) + (0, 0, .1 * s); P = np.concatenate((P, [(V[3, i], V[3, (i + 1) % n], top) for i in range(n)])); N = P / (wide ** 2, 1., .3); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; N += (0, 0, .5); N /= np.linalg.norm(N, axis=-1, keepdims=True); o = np.asarray(at) + (0, .30 * r, 1.05 * r + .03); k = np.clip(.62 + .5 * P[..., 2:] / s, .3, 1.) * np.array(ROOT_.cliff.turf); cliff.lay(m, 'turf', P + o, P[..., 0] + at[0], P[..., 1] - P[..., 2], np.clip(k, .03, 1), N, move=False)
+    for i in range(n):
+        if V[0, i, 1] < -.15 * s: q = (i + 1) % n; x, y = V[1, i] * .97 + o, V[1, q] * .97 + o; d = np.array((0, 0, -g.uniform(.12, .20) - .5 * r)); cliff.card(m, x, y, d, row='fringe', col=g.uniform(.6, .85), slide=float(at[0]) + i * .2, N=(0, -.7, .7))
+
+
+def toes(m, way, r, g, tone):
+    """A root spreads where it goes to ground: three or four toes, that run out and under."""
+    q = [w for w in way if w[1] > .25][-1]; at = np.array(q[3]); f = q[2]; P = m.face[1]; j = int(np.linalg.norm(P[0, :, :2] - at[:2], axis=1).argmin()); a = P[0, min(j + 6, P.shape[1] - 1)] - P[0, max(j - 6, 0)]; o = np.array((a[1], -a[0], 0)); o /= max(np.linalg.norm(o), 1e-9); e = np.array((-o[1], o[0], 0))
+    foot = P[max(0, int(np.abs(P[:, j, 2]).argmin()) - 2):int(np.abs(P[:, j, 2]).argmin()) + 3, max(0, j - 3):j + 4].reshape(-1, 3); far = float((foot @ o).max()) - at @ o
+    for t in np.linspace(-1, 1, 3 if r < .2 or m.lean else 4) + g.uniform(-.2, .2):
+        d = o * cos(t * 1.1) + e * sin(t * 1.1); l = g.uniform(.6, 1.1) * (.35 + 2.2 * r); b = at + o * max(far, 0); X = np.array([at, at * (.5, .5, 1) + b * (.5, .5, 0) + d * l * .15 - (0, 0, at[2] * .55), (*(b + d * l * .5)[:2], .35 * f), (*(b + d * l + e * g.normal(0, .1))[:2], -.22)]); cliff.tube(m, X, np.array((.75, .72, .5, .2)) * f, 5 - m.lean, _bark(X, g, tone * .75), slide=g.uniform(0, 4))
+
+
+def root(m, x, start, end, to, r, g, back=1.3, shy=0., tone=None):
     """One root down a face: from under the turf and over the lip at x, or out of another root at start=(z, point); it feels its way
     along the hollows of the rock to height `to` at `end`. Gives its way as [(x, z, thickness, point)]."""
     from scipy.interpolate import CubicSpline
@@ -293,21 +322,21 @@ def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
     if start is None:
         s = g.uniform(-.15, .15); j0 = col(x + s); k0 = m.lip + int(np.abs(np.linalg.norm(P[m.lip:, j, :2] - P[m.lip, j, :2], axis=1) - back).argmin()); k1 = (m.lip * 2 + k0) // 3; o, far = out(j, m.lip - 2); lip = P[m.lip, j]; pts = [P[k0, j0] - (0, 0, .25 + 1.3 * r), P[k1, col(x + s * .4)] - (0, 0, .20 + 1.2 * r), lip - o * (.35 * r) - (0, 0, .85 * r + .03), lip + o * (far - lip @ o + .22 * r) - (0, 0, 1.5 * r + .12)]; R = [r * .6, r * .9, r * 1.12, r * 1.18]; Q = [x] * 4; H = [top] * 3 + [top - 1.5 * r - .1]
     else: pts, R, Q, H = [start[1]], [r], [x], [top]
-    n = int(np.clip((top - to) / .74, 3, 12)); q = x; dz = (H[-1] - to) / n; f = r
+    n = int(np.clip((top - to) / (.95 if m.lean else .74), 5, 12)); sway = g.normal(0, .30, 2) * min(1.6, .5 + .35 * (top - to)); q = x; dz = (H[-1] - to) / n; f = r
     for i in range(1, n + 1):
-        z = H[3 if start is None else 0] - dz * i; v = i / n; want = x + (end - x) * v; c = q + np.linspace(-.8, .8, 9) * dz; best = []
+        z = H[3 if start is None else 0] - dz * i; v = i / n; want = x + (end - x) * v + sway[0] * np.sin(pi * v) + sway[1] * np.sin(2 * pi * v); c = q + np.linspace(-.8, .8, 9) * dz; best = []
         for u in c:
             if shy and abs(u - shy) < 2.85 and z < 3.6: u = shy + 2.85 * (1 if u > shy else -1)
             a = col(u); k = int(np.abs(V[: m.lip, a, 2] - z).argmin()); o, far = out(a, k); best.append((far - P[k, a] @ o * 0 - (P[0, a] @ o), a, k, o, far, u))
         mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1.05 - .72 * v ** .8) * g.uniform(.88, 1.14); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
     X = np.array(pts); s_ = 4 if start is None else 1; X[s_:-1, :2] = .25 * X[s_ - 1:-2, :2] + .5 * X[s_:-1, :2] + .25 * X[s_ + 1:, :2]; X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]; X[s_:-1, :2] += (.5 * (X[s_ - 1:-2, :2] + X[s_ + 1:, :2]) - X[s_:-1, :2]) * .45
     if to > 0: X[-1] -= o * (r * .9)                  # it goes back into the rock
-    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, _bark(CubicSpline(l, X)(u), g), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), (7 if r > .2 else 6 if r > .11 else 5 if r > .05 else 3) - (m.lean and r > .05), _bark(CubicSpline(l, X)(u), g, tone), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
 
 
-def _bark(X, g):
+def _bark(X, g, tone=None):
     """A living root in a wet wood: dark, darker toward its foot, green where the damp stays on it."""
-    green = ease((_noise(X, int(g.integers(99)), 1.3, 2) + .12) / .3)[:, None] * .75; return np.linspace(.80, .46, len(X))[:, None] * g.uniform(.72, 1.) * (np.array((.92, .84, .74)) * (1 - green) + np.array((.62, .80, .40)) * green)
+    green = ease((_noise(X, int(g.integers(99)), 1.3, 2) + .12) / .3)[:, None] * .75; return np.linspace(.80, .46, len(X))[:, None] * (tone or g.uniform(.72, 1.)) * (np.array((.92, .84, .74)) * (1 - green) + np.array((.62, .80, .40)) * green)
 
 
 def root_arch(K, seed, span=4.6, high=3.4):
@@ -318,11 +347,11 @@ def root_arch(K, seed, span=4.6, high=3.4):
         r = g.uniform(.20, .30) if i < 4 else g.uniform(.07, .15); a = i * 2.4 + g.uniform(-.3, .3); tw = g.uniform(1.5, 4.) * g.choice((-1, 1)); q = (.30 if i < 4 else .46) * (1 + 1.5 * np.abs(np.cos(pi * t)) ** 4); s0, s1 = (0, 1) if i < 5 else sorted((g.uniform(-.0, .3), g.uniform(.6, 1.))); s = s0 + (s1 - s0) * t; c = body(s); b = body(np.clip(s + .02, 0, 1)) - body(np.clip(s - .02, 0, 1)); b /= np.linalg.norm(b, axis=1, keepdims=True); nx = np.stack((-b[:, 2], 0 * t, b[:, 0]), 1); w = a + tw * t; p = c + nx * (np.cos(w) * q)[:, None] + np.array((0, 1., 0)) * (np.sin(w) * q * 1.25)[:, None]
         if s0 == 0: p[0, 2] = -.6
         if s1 == 1 or s1 > .97: p[-1, 2] = -.6
-        cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[1 if s0 == 0 else .4, np.ones(n - 2), 1 if s1 == 1 else .3], 7 if i < 4 else 5, _bark(p, g), slide=g.uniform(0, 4))
+        cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[(1, 1, 1) if s0 == 0 else (.06, .45, .8), np.ones(n - 6), (1, 1, 1) if s1 > .97 else (.8, .45, .06)], 7 if i < 4 else 5, _bark(p, g), slide=g.uniform(0, 4))
     for x in (-1, 1):
         for i in range(5): a = g.uniform(-2.2, 2.2) + (pi if x < 0 else 0); o = np.array((x * (span / 2 + .45), 0, 0)); l = g.uniform(.9, 2.); d = np.array((cos(a), sin(a), 0)); cliff.tube(m, [o + d * .2 + (0, 0, .75), o + d * .5 + (0, 0, .30), o + d * .75 * l + (g.normal(0, .15), g.normal(0, .15), .06), o + d * l * 1.15 - (0, 0, .25)], np.array((.19, .16, .10, .05)) * g.uniform(.7, 1.2), 6, np.linspace(.7, .45, 4), slide=g.uniform(0, 4))
     c = body(np.linspace(.12, .88, 9))
-    for q in c: a = g.uniform(-.5, .5); s = g.uniform(.4, .75); d = np.array((cos(a), sin(a), 0)) * s * .5; y = g.choice((-1, 1)); o = q + (0, y * .5, .1); x, e = (o - d, o + d) if y < 0 else (o + d, o - d); cliff.card(m, x, e, (0, y * .15, -s), cell=('beard', 'moss')[int(g.integers(2))], col=g.uniform(.6, .95), bow=.05, N=(0, y * .8, .6))
+    for q in c: a = g.uniform(-.5, .5); s = g.uniform(.25, .95); d = np.array((cos(a), sin(a), g.uniform(-.3, .3))) * s * .5; y = g.choice((-1, 1)); o = q + (g.normal(0, .25), y * .42, g.uniform(-.1, .2)); x, e = (o - d, o + d) if y < 0 else (o + d, o - d); cliff.card(m, x, e, (0, y * .15, -s), cell=('beard', 'moss')[int(g.integers(2))], col=g.uniform(.6, .95), bow=.05, N=(0, y * .8, .6))
     from scipy.spatial import ConvexHull
     for k in range(8): e = body(np.array((k / 8, k / 8 + .0625, (k + 1) / 8))); p = np.concatenate([e + (x, y, z) for x in (0,) for y in (-.55, .55) for z in (-.45, .45)]); m.hull(p[ConvexHull(p, qhull_options='QJ').vertices])
     m.far = None; m.seat = .6; m.high = high; m.ends = []; return m
@@ -332,14 +361,14 @@ def root_landmark():
     """The Held Rock: a crag of 14 m that the jungle has by the throat; its roots are the stair."""
     C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.4, wide=1.45, climb=10.6, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=5800, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
     for i in range(13):
-        a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.55, 1.); pts, R = [], []; w = g.normal(0, .5)
+        a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.94, 1.); pts, R = [], []; w = g.normal(0, .5)
         while z > -.4:
             j = int(a) % n; near = [int(a + o) % n for o in (-3, 0, 3)]; k = int(np.abs(Z[:, j] - z).argmin()); p = V[max(0, k - 5):k + 6][:, near].reshape(-1, 3); c = V[k, :, :2].mean(0); d = V[k, j, :2] - c; e = np.linalg.norm(d); d = d / e; out = float(((p[:, :2] - c) @ d).max()); pts.append(np.array((*(c + d * (out + .25 * r)), V[k, j, 2]))); R.append(r); r *= .965; z -= g.uniform(.6, .95); w = .6 * w + g.normal(0, .35); a += w * n / 34
         if len(pts) > 3:                            # it comes out of a joint, bends as wood does, thins as it goes, and is gone into the ground
             from scipy.interpolate import CubicSpline
             X = np.array(pts); X[0, :2] -= (X[0, :2] - V[int(np.abs(Z[:, j] - X[0, 2]).argmin()), :, :2].mean(0)) * .30
             for _ in range(2): X[1:-1] = .25 * X[:-2] + .5 * X[1:-1] + .25 * X[2:]
-            l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; u = np.linspace(0, l[-1], len(X) * 2); v = u / l[-1]; Y = CubicSpline(l, X)(u); cliff.tube(m, Y, np.interp(u, l, R) * (.55 + .55 * ease(v / .15)) * (1 - .45 * v), 7, _bark(Y, g), slide=g.uniform(0, 4))
+            l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; u = np.linspace(0, l[-1], len(X) * 2); v = u / l[-1]; Y = CubicSpline(l, X)(u); cliff.tube(m, Y, np.interp(u, l, R) * (.55 + .55 * ease(v / .15)) * (1 - .45 * v) * (1 - .7 * ease((v - .88) / .12)), 7, _bark(Y, g), slide=g.uniform(0, 4))
     hang(m, V, Z, g, 26, (1., m.high * .95), ('beard', 'moss'), (.5, 1.1), True, (.6, .95)); return m
 
 

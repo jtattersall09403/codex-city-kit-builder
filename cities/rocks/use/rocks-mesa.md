@@ -16,11 +16,11 @@ Pale chalk cliffs in tall square joints and flat beds, under a dark hard cap tha
 | cliff runs, corners and ends | 19 | 872 to 4,934 |
 | caps | 6 | 730 to 1,473 |
 | scree, talus, fallen slab and small loose stones | 6 | 1,714 to 3,867 |
-| outcrops | 3 | 1,975 to 3,769 |
+| outcrops | 3 | 1,976 to 3,770 |
 | boulders | 8 | 155 to 1,548 |
-| slabs | 2 | 1,080 to 1,975 |
+| slabs | 2 | 1,092 to 1,975 |
 | banks | 15 | 640 to 2,365 |
-| banks held up | 4 | 2,226 to 5,092 |
+| banks held up | 4 | 2,216 to 5,085 |
 | ways up | 3 | 2,921 to 5,632 |
 | hollow | 1 | 3,634 |
 | landmark | 1 | 5,799 |

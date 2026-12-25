@@ -1,6 +1,6 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 3 of 7.** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 4 of 7.** Brief: `docs/briefs/rocks.md`.
 
 ## Where each item stands
 
@@ -10,7 +10,7 @@
 | banks-mud | 90 | handed over; left at 90: a smooth turf edge, crab holes without depth, the wattle's ends not turned back |
 | rocks-black-coast | 86 | redraw, its reading |
 | banks-river | 90 | handed over; left at 90: a smooth turf edge, the stair's head stands a little proud, the shore has no wet margin |
-| rocks-root-bank | 88 | pushed as it stands; its reading and cures run |
+| rocks-root-bank | 90 | handed over; left at 90: a smooth turf edge between its tufts, corners of the Held Rock too straight, small stones by the water all alike |
 | rocks-red-clay | 85 | redraw, its reading |
 | rocks-ridge | 86 | redraw, its reading |
 

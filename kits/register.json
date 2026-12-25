@@ -1295,7 +1295,7 @@
    "picture": "images/kits/rocks-mesa.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "7eb483e6",
+   "commit": "f9720530",
    "folders": [
     "cities/rocks"
    ],
@@ -1307,7 +1307,7 @@
     "rocks:ARGRokMesa"
    ],
    "pieces": "68: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a second level that stacks on the high run; the leaning pillar, 18.6 m, walked to 11 m",
-   "cost": "cliff runs, corners and ends 872 to 4,934; caps 730 to 1,473; scree, talus, fallen slab and small loose stones 1,714 to 3,867; outcrops 1,975 to 3,769; boulders 155 to 1,548; slabs 1,080 to 1,975; banks 640 to 2,365; banks held up 2,226 to 5,092; ways up 2,921 to 5,632; hollow 3,634; landmark 5,799 triangles; 31 far models of 36 to 377; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 872 to 4,934; caps 730 to 1,473; scree, talus, fallen slab and small loose stones 1,714 to 3,867; outcrops 1,976 to 3,770; boulders 155 to 1,548; slabs 1,092 to 1,975; banks 640 to 2,365; banks held up 2,216 to 5,085; ways up 2,921 to 5,632; hollow 3,634; landmark 5,799 triangles; 31 far models of 36 to 377; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMesa, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the high run, stack `Stack..` pieces on it as often as the cliff is high (10 m each), and lay `Cap..` on the last, 0.2 m down. The cap is another rock: never leave it off the top. Half a page with pictures: cities/rocks/use/rocks-mesa.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1321,7 +1321,7 @@
    "picture": "images/kits/banks-mud.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "7eb483e6",
+   "commit": "f9720530",
    "folders": [
     "cities/rocks"
    ],
@@ -1336,7 +1336,7 @@
     "rocks:ARGRokMud"
    ],
    "pieces": "29: banks of 4 and 8 m by 0.4, 0.8 and 1.5 m with corners, banks held by wattle and logs, steps, ramp and landing; its own: slicks for the tide flat; stranded mangrove roots; a drift line",
-   "cost": "scree, talus, fallen slab and small loose stones 1,734 to 2,142; banks 594 to 5,694; banks held up 2,207 to 5,086; ways up 3,746 to 5,632 triangles; 7 far models of 46 to 151; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "scree, talus, fallen slab and small loose stones 1,734 to 2,142; banks 594 to 5,694; banks held up 2,206 to 5,089; ways up 3,746 to 5,632 triangles; 7 far models of 46 to 151; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMud, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the bank with its ground line at the water. Lay `Slick` and `SlickSmall` before it so that the water covers their edges, and `Drift` along the high-water mark. There is no cliff, cap, scree, boulder, hollow, laid stone or landmark: the mud country has none. Half a page with pictures: cities/rocks/use/banks-mud.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1377,7 +1377,7 @@
    "picture": "images/kits/banks-river.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "f8108a9d",
+   "commit": "f9720530",
    "folders": [
     "cities/rocks"
    ],
@@ -1405,7 +1405,7 @@
    "picture": "images/kits/rocks-root-bank.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "2708be71",
+   "commit": "f9720530",
    "folders": [
     "cities/rocks"
    ],
@@ -1419,7 +1419,7 @@
     "rocks:ARGRokRoot"
    ],
    "pieces": "64: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: an arch of grown roots over a path; the rock in its roots, 14.5 m, walked to 10 m",
-   "cost": "cliff runs, corners and ends 952 to 5,730; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,035 to 2,790; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 683 to 2,314; banks held up 2,155 to 5,099; ways up 3,379 to 5,816; hollow 4,651; landmark 12,475 triangles; 30 far models of 35 to 466; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 2,009 to 5,845; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 1,053 to 4,556; banks held up 2,155 to 5,099; ways up 4,373 to 5,816; hollow 5,681; landmark 13,643 triangles; 30 far models of 35 to 466; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRoot, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The roots belong to the face: put a tree above a run and it looks as if they were its own. For loose boulders in the Arnesian river country take `tsonac-rocks`. Half a page with pictures: cities/rocks/use/rocks-root-bank.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
