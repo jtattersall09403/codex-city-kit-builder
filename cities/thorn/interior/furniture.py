@@ -1326,8 +1326,8 @@ def _(m):
 
 
 # ---------------------------------------------------------------- a house that stands empty, and a house of divers
-def sheeted(m, boxes, w, d, at=(0., 0.), region='linen', col=1., step=.066, seed=1, turns=420, slip=.25, tuck=None):
-    """A cloth w by d let fall over blocks (x0, x1, y0, y1, top) and drawn where it comes to rest: its folds and its corners are those the blocks give it. tuck: the line (y, z) it is first laid along, from its front hem."""
+def sheeted(m, boxes, w, d, at=(0., 0.), region='linen', col=1., step=.066, seed=1, turns=420, slip=.25, tuck=None, bands=()):
+    """A cloth w by d let fall over blocks (x0, x1, y0, y1, top) and drawn where it comes to rest: its folds and its corners are those the blocks give it. tuck: the line (y, z) it is first laid it is first laid along, from its front hem. bands: stripes woven across it, (rows from the front hem, rows wide, cloth, shade)."""
     G = np.random.default_rng(seed); nx, ny = round(w/step)+1, round(d/step)+1; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx)+at[0], np.linspace(-d/2, d/2, ny)+at[1]); P = np.stack([X, Y, np.full(X.shape, max(b[4] for b in boxes)+.05)+G.uniform(0, .012, X.shape)], -1)
     if tuck: T = np.array(tuck, float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; f = np.linspace(0, d, ny)[:, None]; P[..., 1], P[..., 2] = np.interp(f, L, T[:, 0]), np.interp(f, L, T[:, 1])+G.uniform(0, .008, X.shape)
     Q = P.copy(); lx, ly = w/(nx-1), d/(ny-1); B = [np.array(b)+(-.011, .011, -.011, .011, .009) for b in boxes]
@@ -1344,6 +1344,9 @@ def sheeted(m, boxes, w, d, at=(0., 0.), region='linen', col=1., step=.066, seed
         q = P[..., 2] < .012; P[q, 2] = .012; Q[q] = P[q]-(P[q]-Q[q])*.3
     P = np.round(P, 4); N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9); lay(m, P, region, w, d, col); V, U, C, M = m.parts['cloth'][-1]; m.parts['cloth'].append((V[:, ::-1]-M[:, ::-1]*.006, U[:, ::-1], C[:, ::-1]*.7, -M[:, ::-1]))          # its inner face, cut along the same lines
     for E, M in ((P[0], N[0]), (P[-1][::-1], N[-1][::-1]), (P[:, -1], N[:, -1]), (P[::-1, 0], N[::-1, 0])): lay(m, np.stack([E-M*.012, E+M*.004]), region, len(E)*step, .03, np.asarray(col)*.72)          # the hem, twice as thick
+    R = np.arange(len(P)); at_ = lambda A, q: np.stack([np.interp(q, R, A[:, j, k]) for j in range(A.shape[1]) for k in range(3)]).reshape(-1, 3)
+    for q, h, reg, c_ in bands:
+        rows = sorted({q, q+h, *(x for x in R if q+.02 < x < q+h-.02)}); lay(m, np.stack([at_(P, x)+at_(N, x)*.004 for x in rows]), reg, w, h*step, np.asarray(col)*c_)
     return P
 
 
@@ -1352,7 +1355,7 @@ def _(m):
     w = 1.42
     for x in (-w/2+.05, w/2-.05): y_ = x*.93; leg(m, y_, -.17, .38, .030); wood(m, y_-.028, y_+.028, .185, .225, 0, .92); wood(m, y_-.016, y_+.016, -.16, .18, .11, .16)
     wood(m, -w/2+.10, w/2-.10, -.20, -.17, .29, .38, 'jfret')
-    sheeted(m, [(-w/2, w/2, -.25, .24, .43), (-w/2, w/2, .16, .245, 1.06), (-w/2, -w/2+.07, -.24, .24, .66), (w/2-.07, w/2, -.24, .24, .66)], 2.24, 1.96, (.02, 0), seed=3, col=(1.0, .97, .90), tuck=[(-.30, .10), (-.27, .46), (.145, .46), (.145, 1.08), (.262, 1.08), (.275, 0), (.275, -1)])
+    sheeted(m, [(-w/2, w/2, -.25, .24, .43), (-w/2, w/2, .16, .245, 1.06), (-w/2, -w/2+.07, -.24, .24, .66), (w/2-.07, w/2, -.24, .24, .66)], 2.16, 2.016, (.02, 0), seed=3, col=(1.0, .97, .90), tuck=[(-.30, .10), (-.27, .46), (.145, .46), (.145, 1.08), (.262, 1.08), (.275, 0), (.275, -1)], bands=[(1, 1, 'wine', .8), (12, 1, 'wine', .8), (14, 1, 'wine', .8)], step=.072)
 
 
 @piece('thorn sheeted table', 'table under a sheet', 'store', 'any', 'tried the held clothes line and cloth rack for the sheet: their pictures show washing, and nothing held is furniture under a sheet')
@@ -1362,7 +1365,7 @@ def _(m):
         for y in (-.28, .28): leg(m, x, y, .72, .034)
         wood(m, x-.018, x+.018, -.27, .27, .13, .18)
     wood(m, -.57, .57, -.018, .018, .135, .175)
-    sheeted(m, [(-.70, .70, -.40, .40, .78), (-.50, .02, -.24, .20, 1.13), (.16, .56, -.18, .22, .96)], 2.50, 1.85, (-.03, .02), seed=8, col=(.94, .92, .88), step=.070)
+    sheeted(m, [(-.70, .70, -.40, .40, .78), (-.50, .02, -.24, .20, 1.13), (.16, .56, -.18, .22, .96)], 2.50, 1.85, (-.03, .02), 'stripe', seed=8, col=(.80, .77, .72), step=.070)          # an old bed cover did for this one
 
 
 @piece('thorn kick wheel', "potter's wheel", 'store', 'any', "tried the held potter's tool board and spinning wheel: the first is a board of outlines and the second is for yarn; nobody holds a potter's wheel")

@@ -7,7 +7,7 @@
 "texture_mb": 74.3,
 "placements": 15168,
 "doors": 130,
-"solids": 10274,
+"solids": 10276,
 "over": []
 },
 "cells": {
@@ -1055,7 +1055,7 @@
 "cell": "Canal23",
 "rooms": 5,
 "area": 132,
-"triangles": 61056,
+"triangles": 61162,
 "draws": 214,
 "things": 168,
 "models": 29,
@@ -1065,7 +1065,7 @@
 "solids": 216,
 "doors": 2,
 "heaviest": [
-2303,
+2300,
 "Canal23_0_0_Walls"
 ],
 "left_out": 7,
@@ -1185,7 +1185,7 @@
 "cell": "Canal25Return1",
 "rooms": 2,
 "area": 89,
-"triangles": 46963,
+"triangles": 46504,
 "draws": 144,
 "things": 131,
 "models": 13,
@@ -1203,7 +1203,7 @@
 "made": 26,
 "held": 9,
 "loose": 58,
-"triangles": 34362,
+"triangles": 33903,
 "draws": 78
 }
 },
@@ -6181,7 +6181,7 @@
 ]
 },
 "ARGThoInCanal23_0_0_Over": {
-"triangles": 746,
+"triangles": 749,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -6192,7 +6192,7 @@
 ]
 },
 "ARGThoInCanal23_0_0_Stair0": {
-"triangles": 1923,
+"triangles": 1925,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -6205,7 +6205,7 @@
 ]
 },
 "ARGThoInCanal23_0_0_Walls": {
-"triangles": 2303,
+"triangles": 2300,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -6225,7 +6225,7 @@
 ]
 },
 "ARGThoInCanal23_0_1_Guard": {
-"triangles": 676,
+"triangles": 680,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -6234,7 +6234,7 @@
 ]
 },
 "ARGThoInCanal23_0_1_Over": {
-"triangles": 704,
+"triangles": 699,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -6244,7 +6244,7 @@
 ]
 },
 "ARGThoInCanal23_0_1_Stair0": {
-"triangles": 1543,
+"triangles": 1652,
 "shapes": 3,
 "solids": 0,
 "sheets": [
@@ -6254,7 +6254,7 @@
 ]
 },
 "ARGThoInCanal23_0_1_Walls": {
-"triangles": 2041,
+"triangles": 2042,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -6273,7 +6273,7 @@
 ]
 },
 "ARGThoInCanal23_0_2_Guard": {
-"triangles": 685,
+"triangles": 682,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -6312,7 +6312,7 @@
 ]
 },
 "ARGThoInCanal23_1_0_Over": {
-"triangles": 691,
+"triangles": 692,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -6323,7 +6323,7 @@
 ]
 },
 "ARGThoInCanal23_1_0_Stair0": {
-"triangles": 1916,
+"triangles": 1915,
 "shapes": 6,
 "solids": 0,
 "sheets": [
@@ -6336,7 +6336,7 @@
 ]
 },
 "ARGThoInCanal23_1_0_Walls": {
-"triangles": 2244,
+"triangles": 2243,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -6356,7 +6356,7 @@
 ]
 },
 "ARGThoInCanal23_1_1_Guard": {
-"triangles": 1019,
+"triangles": 1018,
 "shapes": 2,
 "solids": 0,
 "sheets": [
@@ -14540,9 +14540,9 @@
 ]
 },
 "FurnitureThornSheetedSettle": {
-"triangles": 4560,
+"triangles": 4101,
 "shapes": 2,
-"solids": 10,
+"solids": 12,
 "sheets": [
 "cloth",
 "joiner"

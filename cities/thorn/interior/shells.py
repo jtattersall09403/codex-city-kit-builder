@@ -571,6 +571,11 @@ def stair(room, st, look=None):
             A, B = (a, zs-.34), (b, zs+n*rise-.34); s0 = 0 if zs-.34 >= base else (base-zs+.34)/rise*g
             if s0 < ln: c, d = p+u*s0, a+u*s0; zz = zs-.34+s0/g*rise; k = TILE['boards']; q4 = [[*c, zz], [*d, zz], [*b, B[1]], [*r, B[1]]]; m.quad(side if stone else 'boards', *(q4 if cw > 0 else q4[::-1]), None, .6)
             if s0 < ln-.3: path(m, 'trim' if stone else 'beam', [[*(d+w*.004), zz+.07], [*(b+w*.004), B[1]+.07]], .16, .035, T('mould') if stone else None, .92, normal=np.array([*w, 0.]))          # the string that carries the flight
+            if q.get('under') and s0 < ln-.3:          # seen from the floor beneath, the flight's underside is framed: a moulding along each edge and a rib every step or three
+                N_ = np.array([*(u*rise), -g])/math.hypot(rise, g); K = lambda q_, s_: np.array([*(q_+u*s_), zs-.34+s_/g*rise])+N_*.004; mt = 'trim' if stone else 'beam'
+                for o_ in (p+w*.07, a-w*.05): path(m, mt, [K(o_, s0), K(o_, ln)], .13, .05, T('mould') if stone else None, .80, normal=N_)
+                k_ = max(1, round((ln-s0)/.78))
+                for i in range(k_+1): s_ = s0+.07+(ln-s0-.14)*i/k_; path(m, mt, [K(p, s_), K(a, s_)], .13, .07, T('plain') if stone else None, .86, normal=N_)
         # parapet or rail on the open side
         t = q.get('parapet', .12)
         if x == 0 and st.open: a, p, zs, ln, n = a+u*g*st.open, p+u*g*st.open, zs+rise*st.open, ln-g*st.open, n-st.open

@@ -6,7 +6,7 @@ os.environ['ONLY_MADE'] = 'goods'
 HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/rooms'; CELL = (800, 450); GAP = 6
 
 
-EYES = {'Canal23': {'0.1': ((-2.05, .75), (.5, -.35)), '1.0': ((3.0, 3.6), (.5, 1.5))}}          # where the most of a room is seen from is not where its trade is: (from, towards)
+EYES = {'Canal23': {'0.1': ((-1.75, -2.45), (.15, .75)), '1.0': ((3.0, 3.6), (.5, 1.5))}}          # where the most of a room is seen from is not where its trade is: (from, towards)
 
 
 def views(c):

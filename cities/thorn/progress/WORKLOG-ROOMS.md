@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: 100 of 105 (5 not yet read)
+At 90 or over: 99 of 105 (6 not yet read)
 
 Furthest behind: every owner's look in the owner's rooms (90); Canal03 (90); Canal04 (90); Canal10 (90); Canal13 (90).
 
@@ -12,13 +12,13 @@ Furthest behind: every owner's look in the owner's rooms (90); Canal03 (90); Can
 - Shells, doors and signs stay as they are. No new people, quests, signs, banners or companions.
 - Nothing Nordic. No plants modelled in pots, no modelled flames, no Hist.
 - A front room never gives its owner away: TwoLanterns, HideStore, Cardruhn (and no bone, body or coffin in Cardruhn).
-- MothCaptain keeps clear floor for two; Canal25Return1 stays empty and for sale.
+- MothCaptain keeps clear floor for two.
 - A made piece has real joinery, is inspected up close and stays within its limits; held pieces first where one of the right hand exists.
 - Our own readers read, by the message tools/handover.py prints and nothing else. Broken and basic are both faults and are cured in form and material, worst first; basic is never left at 90. Enough is: no picture broken, every plainly wrong thing cured, and what remains is meant or taste; how many read good is no gate.
 - Only the new pictures are read again. Marks are the readers', not the builder's. Small faults alone go under 'left at 90'.
 - One clean picture of every room goes over, recorded with tools/handover.py; a picture shown to anyone else draws made pieces only (ONLY_MADE=1).
 - Send what is ready: intake is room by room. Nobody waits for a verdict.
-- The four rooms of Fort Thornmoth (Moth...) belong to the fort's session: not touched, not exported, not handed over from here.
+- The four rooms of Fort Thornmoth (Moth...) belong to the fort's session, which exports them and hands them over. Thorn's record of them stays free of furnishing faults.
 - Rooms under the barest tenth of their kind come first, the bookshop first of all; hand over in batches of about fifteen with the commit named on the pull request.
 - A room keeps inside Skyrim's nine in ten; nothing is left basic to save triangles (docs/cost.md).
 - Fetch before every push, never force, one line on the pull request at each push; the work log is current in the same commit as the work.
@@ -28,8 +28,8 @@ Furthest behind: every owner's look in the owner's rooms (90); Canal03 (90); Can
 
 | Item | Per cent | Missing |
 | --- | --- | --- |
-| Every room at the middle of its kind: floor covered | 92 | 47 of 91 rooms there; measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided' |
-| Every room at the middle of its kind: walls used | 97 | 67 of 91 rooms there; measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided' |
+| Every room at the middle of its kind: floor covered | 93 | 47 of 91 rooms there; measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided' |
+| Every room at the middle of its kind: walls used | 97 | 68 of 91 rooms there; measured by interior/full.py; the rooms under the middle are listed below, with the reason under 'decided' |
 | One clean picture of every room, recorded with tools/handover.py | 95 | a sheet for each of the 87 rooms of this work, every zone of a room once, recorded; the fort's four are its own session's |
 | Every picture read cold, its findings cured and recorded | 92 | each sheet read cold; what was broken or basic cured and drawn anew; the last five read again after their cures: one good, four answered from USES.md and what the preview leaves out |
 | Reed, mat, thatch and glass sheets on the shared recipes | 95 | glass moved to the shared recipe; the two woven sheets kept, with the reason under 'decided' |
@@ -51,7 +51,7 @@ The mark of a room is a reader's, who has no brief and is shown one picture; the
 | Canal13 | room | 90 | The same cone-shaped and orange gourds and small white pieces are repeated on counter, table and rack; the rest of the rack is empty. Wide wall with nothing on it. Left panel, right edge: the jamb of the tiled panel is r... | cured once |
 | Canal19 | room | 90 | Not itself: the only goods to be seen are cups and goblets; there is no food, cloth, tools, sacks, scales or coin on show, and the beds stand in the open shop. Empty: the middle of the floor in the left view is bare ston... | cured once |
 | Canal22 | room | 90 | Left panel, centre: the thin corner strip by the door, with a stepped foot, looks like a cut-out board; it needs the depth of a real pilaster. The same wall cuts into the door arch. Right panel: the fire logs lean outwar... | cured once |
-| Canal25Return1 | room | 90 | Bottom right: a wide stone floor with nothing on it down the long room. Shelves are nearly bare, one with a single cup. Top left: a stone shelf on heavy crossed brackets carries nothing. The shelf boards and the wall rai... | cured once |
+| Canal25Return1 | room | 90 | Above the chimney hood: the hood meets the wall without a collar. Top left: the stack on the shelf is plain slabs. Right of the hearth: the niche is flat and holds two lumps. Bottom left: the ledge on three struts is bar... | cured once |
 | GuildGranary | room | 90 | Top panel: more than half is one bare plaster wall with nothing hung or stacked against it. Top panel, by the arch: the end of the wall shelf overlaps the arch stones. Top panel, floor: small tile pieces shine bright whi... | cured once |
 | TearFactors | room | 90 | Left panel: orange and cream wall bare except for two garlic strings. Right panel, right of the hearth: bare wall over one jar. Left panel, over the door: the top stone of the arch cuts through the cornice, and the joint... | cured once |
 | Vicecanons | room | 90 | Not itself: no weapon, shield, armour, helmet, keys, bed or meal table can be seen; the two dark standing frames along the walls in the left view look like racks but hold nothing. Empty: the long left wall in the left vi... | cured once |
@@ -95,7 +95,6 @@ The mark of a room is a reader's, who has no brief and is shown one picture; the
 | Canal20 | room | 92 | Wall rail, lower right view at the left: the dark rail turns bright white behind the hanging tray, as if it were polished metal; it should stay dark wood. Gable plaster, top view: the grey upper field meets the yellow wa... | cured once |
 | Canal21 | room | 92 | Floating: the bunch of dark herbs at top centre of the left view hangs by its point against the vault, with no cord, hook or beam seen. Lying down though made to hang: a like bundle lies flat on the table in the right vi... | first reading |
 | Canal22.1 | room | 92 | Books, whole room: one book on the table, one or two on top of the cabinet and a few scrolls; the lattice doors show only dark behind them, so the place of learning has almost no books to see. Red stepped band, left abov... | cured once |
-| Canal23 | room | 92 | Top view, middle: the slatted wall rack over the sacks is empty. Top view and middle right: the sack piles are the same smooth pillow laid in the same pose, with no slump, tie or spill. Middle left: the long upper wall b... | cured once |
 | Canal23Stilt | room | 92 | Small: the reed ceiling meets the plank wall in a raw straight line with no wall plate or lashing. Small: the wall lamp sits hard down on the shelf at right, its base touching the board, so the two read as one collided t... | first reading |
 | Canal24 | room | 92 | Basic form: top left view, the two under-stair panels (dark green and dark red) are flat boards with no handle, hinge or latch, so they do not read as doors. Repeated: the woven wall panel shows the same weave and same s... | first reading |
 | Canal24Return1 | room | 92 | Top view, front table: the lower diagonal brace ends in the air under the table top, short of the right leg; it should be let into a leg or rail. Top view, left half: the floor between door and counter is empty and the c... | cured once |
@@ -145,6 +144,7 @@ The mark of a room is a reader's, who has no brief and is shown one picture; the
 | repository tests | part | 95 | 391 files, 1,547 tests, none failing | this commit |
 | what every interior gives the player | part | 95 | none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md) | 23c02b77 |
 | plaster | part | not marked | quiet limewash; no reader marks a sheet by itself | this commit |
+| Canal23 | room | not marked | its new picture is not read yet | cured once |
 | MothArms | room | not marked | its new picture is not read yet |  |
 | MothBarracks | room | not marked | its new picture is not read yet |  |
 | MothBond | room | not marked | its new picture is not read yet |  |
@@ -157,13 +157,12 @@ Floor covered and walls used, each beside the middle of its kind (docs/rooms-for
 | Room | Kind | Floor | Walls | Per cent |
 | --- | --- | --- | --- | --- |
 | MothBond | guard room | 12% of 23% | 46% of 65% | 53% |
-| Canal25Return1 | home | 18% of 28% | 70% of 73% | 64% |
-| Canal23 | home | 19% of 28% | 58% of 73% | 66% |
 | MothArms | general store | 14% of 20% | 54% of 62% | 69% |
 | MothCaptain | guard room | 16% of 23% | 68% of 65% | 70% |
 | TwoLanternsReturn1 | home | 20% of 28% | 71% of 73% | 72% |
 | Canal18 | home | 21% of 28% | 57% of 73% | 74% |
 | Canal04Return1.2 | home | 21% of 28% | 72% of 73% | 74% |
+| Canal23 | home | 21% of 28% | 55% of 73% | 76% |
 | GuildGranary | store or works | 25% of 24% | 46% of 59% | 78% |
 | ResinShop | apothecary | 18% of 23% | 55% of 60% | 78% |
 | Canal21 | home | 22% of 28% | 67% of 73% | 79% |
@@ -182,6 +181,7 @@ Floor covered and walls used, each beside the middle of its kind (docs/rooms-for
 | OldKeep | guard room | 20% of 23% | 58% of 65% | 87% |
 | Canal05 | home | 25% of 28% | 72% of 73% | 88% |
 | Canal01 | store or works | 21% of 24% | 57% of 59% | 88% |
+| Canal25Return1 | home | 25% of 28% | 78% of 73% | 89% |
 | Canal10 | apothecary | 20% of 23% | 68% of 60% | 89% |
 | Canal03 | store or works | 21% of 24% | 60% of 59% | 89% |
 | Canal04Return1.3 | home | 25% of 28% | 65% of 73% | 89% |
@@ -266,7 +266,7 @@ Seen, written down, and not cured now.
 - House uses: the 25 houses with none of the cast in them became a shop, a workroom, a store or a room to let of a person already in the records (USES.md has each reason).
 - House Threeth: Galyn and Shaleen on the street floor, Cuts-Her-Own-Row and Paalu above, as the cast has them.
 - Canal18: a spare key in place of a hireling.
-- Canal25Return1 stays empty and for sale.
+- No room is passed as bare by its use (the lead, 25 December). Canal25Return1 is a house for sale with what such a house still has in it: hearth, bed, cupboard, store racks, crates, a potter's tool board, a vat and a kick wheel, and a settle and a table under dust sheets.
 - The five homes short of a bed got one each; bunks count as two places.
 - A part export puts its own rows into the shared files; the full one is no longer needed for a change to some rooms.
 - Goods in bulk (bales, sacks by the pile, a rice bin) are modelled, because held sacks come one at a time and forty are forty draws. No loose thing is.
@@ -277,10 +277,12 @@ Seen, written down, and not cured now.
 - The palace is held to two limits: its bare shell to the limit of a shell, and the furnished whole to Skyrim's nine in ten (tests/test_thorn_interior.py).
 - interior/full.py measures how full a room is, one row an interior; the second counter (fullness.py, one row a storey) went, so that there is one.
 - A held piece with no fair stand-in is left out of the pictures: such a room is a little barer on its sheet than in the game.
-- Canal23 stands at the barest tenth of a home and not at the middle: its five rooms are of 19 to 28 m2, two flights go through them and every long wall has a window or a door in it.
+- Canal23 stands just over the barest tenth of a home (21 per cent of floor, 55 of walls) and not at the middle: its five rooms are of 19 to 28 m2, two flights go through them and every long wall has a window or a door in it.
 - The hole of a stairwell counts neither as bare floor nor as bare wall in interior/full.py: nothing can stand there.
 - The sheets for our own readers draw the goods of rooms/loose as stand-ins at their measured size: without them the first reader called 14 of 17 rooms basic for bare tops alone, which no player will see. A held piece that would be a block is still left out (progress/rooms/README.md).
-- Canal25Return1 stands at 18 per cent of floor covered: it is empty and for sale, by the lead's ruling, and is not filled to the middle of a home.
+- Made for these two houses, each after a held piece was tried. Sheeted settle: the held corner settle was drawn, and it shows a seat in use and no cloth. Sheeted table: the held clothes line and cloth rack were drawn, and both show cloth on a pole and none over furniture. Kick wheel: the potter's tool board and the spinning wheel were drawn; the board is a wall of tools (it is used, above the wheel) and the spinning wheel is for thread. Wreck timbers: the boat's rib on trestles was drawn, and it shows a new part being made and no broken one. A rack for lines was made and taken out again, because the held rope rail and net rail look right.
+- The strip in SaintRorisReturn1 that was solid with nothing drawn was the check's own mistake: its look began inside a wall. It is cured in kits/core/lite/walked.py, and the room is unchanged.
+- The fort's rooms in Thorn's tests: fort.json is the fort session's own record of its doors, and every room is asked for furnishing faults. The captain's door to the gatehouse is only in the fort's own rooms.
 - Rooms that stay under the middle figure are those where one piece more shuts a way to a bed, a stair or a door (interior/fuller.py --more finds no place), or puts a second of the same thing beside the first. None of this branch's stands under the barest tenth on both measures.
 - No second bed in Canal13, Canal19.1, Canal22.1, Canal08Return1 and Canal04Return1: none has two metres of free wall that leaves the ways open.
 - A person who comes in stands a metre inside the door, or on the nearest floor to it that is clear of the wall's stone foot (build.landing). Doors have not moved.
