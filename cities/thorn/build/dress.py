@@ -14,7 +14,7 @@ from plan import district, rnd
 from lite import faces
 from lite.mesh import Mesh
 
-BOOK = json.loads((Path(__file__).resolve().parents[1]/'dress.json').read_text())
+BOOK = json.loads((Path(__file__).resolve().parents[1]/'dress.json').read_text()); [BOOK['spaces'].pop(k, None) for k in plan.AWAY_SPACES]
 CARTS = {'FortRoad', 'Coldbrine', 'WaterGate', 'GrainBend', 'Market', 'WeighYard', 'SaltCourt', 'TollArch', 'Arrival', 'ShipQuay', 'Bridge', 'WagonRest'}
 
 
@@ -94,12 +94,15 @@ def _box(t):
 def stock(trade, r):
     """What a stall shows, in the stall's own frame: counter at y -1.1 and .81 high, seller behind it, shelf at the back, strings over the counter. Counter and shelf are bare: what lies on them is the game's own, so a player can take it."""
     m = Mesh(); s = lambda: int(r.integers(999)); C = .812; g = 1 if r.random() < .5 else -1; on = lambda q, x, y=-1.1, a=0., k=1.: m.add(q, (g*x, y, C), a, k); at = lambda q, x, y, a=0.: m.add(q, (g*x, y, 0), a)
-    if trade == 'cloth': m.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0))
-    elif trade == 'rope': [m.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; m.add(W.netting(s()), (1.35, -.3, 0))
-    elif trade == 'stone': m.add(_stones(s()), (-.5, .8, 0))
-    else: m.add(W.steps([], 1.9, 3, s()), (-.62, .86, 0))
+    back = Mesh()          # what stands at the seller's back, solid by its own shape
+    if trade == 'cloth': back.add(W.rack('cloth', s(), 1.9, 1.9), (-.6, .95, 0))
+    elif trade == 'rope': [back.add(W.coil(q), (x, .9, 0)) for x, q in ((-1.3, .3), (-.68, .26), (-.05, .3))]; m.add(W.netting(s()), (1.35, -.3, 0))
+    elif trade == 'stone': back.add(_stones(s()), (-.5, .8, 0))
+    else: back.add(W.steps([], 1.9, 3, s()), (-.62, .86, 0))
     [at(q, x, y, a) for q, x, y, a in ((W.sack('rice', .5, .23, s()) if trade not in ('cloth', 'pots', 'relics', 'stone') else W.jar('sea', .8, .27, s()), 1.45, -.45, 0), (W.crate(.6, .46, .4, None, s()), -1.42, -.42, 1.5))]
-    m.hulls, m.boxes = [], []; m.solid((-.62, .86, .42), (1.95, .85, .84)); [m.solid((g*x, -.45, .3), (.5, .5, .6)) for x in (-1.42, 1.45)]; return m, g
+    if trade in ('cloth', 'rope', 'stone'): lo, hi = (np.array(v) for v in Mesh.bounds(back)); m.hulls, m.boxes = [], []; m.solid((*(lo+hi)[:2]/2, hi[2]/2), (*(hi-lo)[:2], hi[2])); hs = m.boxes; m.add(back); m.hulls, m.boxes = [], hs[:1]
+    else: m.hulls, m.boxes = [], []; m.add(back)
+    [m.solid((g*x, -.45, h/2), (.5, .5, h)) for x, h in ((-1.42, .42), (1.45, .5 if trade not in ('cloth', 'pots', 'relics', 'stone') else .8))]; return m, g
 
 
 class Ground:
@@ -133,17 +136,22 @@ RICH = {'Market', 'SaltCourt', 'Coldbrine', 'Cistern', 'GableRow', 'CourtEast', 
 def walls(g, k, C, r, lay, all_):
     """Hang something on the blank stretches of a street's walls: nothing over a door, a window, a break in the lime or another hanging."""
     if k in BARE: return 0
-    kinds = ['carpet', 'carpet', 'drying', 'ropes', 'trays'] if k in RICH else ['ropes', 'trays', 'ladder', 'drying', 'ladder'] if k in ROUGH else ['drying', 'ladder', 'ropes', 'trays', 'carpet']; kinds = ['strands', 'ropes', 'strands', 'ladder', 'ropes'] if k == 'RopeLane' else kinds; done = []; most = max(2, min(7, round(len({(round(P[0]/2), round(P[1]/2)) for P, _ in C})/6)))
+    kinds = ['carpet', 'carpet', 'drying', 'ropes', 'trays'] if k in RICH else ['ropes', 'trays', 'ladder', 'drying', 'ladder'] if k in ROUGH else ['drying', 'ladder', 'ropes', 'trays', 'carpet']; kinds = ['strands', 'ropes', 'strands', 'ladder', 'ropes'] if k == 'RopeLane' else ['hides', 'ropes', 'hides', 'drying', 'hides'] if k == 'HideYard' else kinds; done = []; most = max(2, min(7, round(len({(round(P[0]/2), round(P[1]/2)) for P, _ in C})/6)))
     for P, N in C:
         if len(done) >= most: break
         if any(np.hypot(*(P[:2]-q[:2])) < 4.2 for q in all_): continue
-        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.), strands=(3.2, .72, 1.2))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, 7)); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
+        kind = kinds[len(done) % len(kinds)]; s = int(r.integers(99)); w, h, base = dict(carpet=(1.25, 2.0, 1.15), ropes=(1.1, 1.0, 1.25), drying=(1.6, .75, 1.75), trays=(1.25, 1.4, 1.1), ladder=(.6, 3.4, 0.), strands=(3.2, .72, 1.2), hides=(1.5, 1.2, 1.15))[kind]; u = np.array([-N[1], N[0]]); X, Z = np.meshgrid(np.linspace(-w/2-.34, w/2+.34, 9), np.linspace(max(base-.1, .25), base+h+.1, max(7, round(h/.11)))); O = np.column_stack((P[:2]+u*X.ravel()[:, None]+N*1.3, P[2]+Z.ravel())); t, d = g.hit(O, (-N[0], -N[1], 0))
         if (t < 0).any() or not np.isin(g.mat[t], WALLED).all() or (g.mat[t] == 'worn').mean() > .15: continue
         f = np.polyfit(Z.ravel(), d, 1)          # a battered wall leans away: what hangs on it leans with it
         if np.abs(np.polyval(f, Z.ravel())-d).max() > .05 or not -.02 < f[0] < .35: continue
-        m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s), strands=lambda: W.strands(s))[kind]()
+        m = dict(carpet=lambda: W.carpet(1.05+.05*(s % 5), 1.7+.06*(s % 5), s % 5), ropes=lambda: W.ropes(s), drying=lambda: W.drying(s), trays=lambda: W.trays(s), ladder=lambda: W.ladder(3.1+.1*(s % 4), s), strands=lambda: W.strands(s), hides=lambda: W.hides(s))[kind]()
         for n_, rows in m.parts.items(): m.parts[n_] = [(Q+np.stack([0*Q[..., 0], f[0]*Q[..., 2], 0*Q[..., 0]], -1), U, C_, N_) for Q, U, C_, N_ in rows]
-        at = P[:2]+N*(1.3-np.polyval(f, base)); lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
+        at = P[:2]+N*(1.3-np.polyval(f, base))
+        if kind == 'ladder':          # it stands: both feet on one level, found under the feet and not under the walker
+            F = np.array([[*(at+N*.42+u*x), P[2]+.6] for x in (-.25, .25)]); z = F[:, 2]-g.far(F, (0, 0, -1), 5.)
+            if np.ptp(z) > .04 or abs(z[0]-P[2]) > .5: continue
+            P = np.array([*P[:2], z.min()])
+        lay(k, m, (*at, P[2]+base), math.atan2(N[1], N[0])+math.pi/2); done.append(P); all_.append(P)
     return len(done)
 
 
@@ -206,6 +214,12 @@ def find(g, spots, name, w, dp, hi, poly, clear, near, here, way, free):
     return best
 
 
+def parted(items, most=5600):
+    """Goods that stand together, cut into halves by where they stand until no part is over the limit for one model."""
+    if sum(q[0].count for q in items) <= most or len(items) < 2: return [items]
+    at = np.array([q[1][:2] for q in items], float); items = [items[i] for i in np.argsort(at[:, int(np.ptp(at, 0).argmax())], kind='stable')]; run = np.cumsum([q[0].count for q in items]); n = math.ceil(run[-1]/most); k = int(np.clip(np.searchsorted(run, run[-1]*(n//2)/n), 1, len(items)-1)); return parted(items[:k], most)+parted(items[k:], most)
+
+
 def place(p, height, only=None):
     p.lamps = [(r[0], r[1], r[4], r[3]) for r in p.refs if 'Lamp' in r[0] or r[0] == 'FireBowl']; t0 = time.time(); g = Ground(p, height); d = district(); world = lambda q: list(map(float, q)); area = {}; out = []; count = Counter(); short = Counter(); lvl = lambda x, y: float(plan.street_level(x, y))
     for q in uses.grounds(world, height): area[q['id']] = (Polygon([v[:2] for v in q['outline']]).buffer(0), q['ground']/70)
@@ -220,10 +234,13 @@ def place(p, height, only=None):
     kept += [Point(v['metres'][:2]).buffer(.75 if v['kind'] != 'thing' else 1.1) for v in uses.spots(p, height, world, lambda a: a)]
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
-    import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.buildings()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
-    g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.buildings()) for w in s.get('ways', [])]); sh.prepare(g.swing)
+    import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.city()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
+    for s in uses.grounds(world, height):          # the mouth of a jetty or a gangway belongs to two spaces: 2 m of quay before it stay clear, whoever dresses the quay
+        for w in s['ways']:
+            q, e = np.array(w['line'][0][:2]), np.array(w['line'][1][:2]); kept.append(LineString([q-(e-q)/np.hypot(*(e-q))*2.5, q+(e-q)/np.hypot(*(e-q))*1.5]).buffer(.9, cap_style='flat'))
+    g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.city()) for w in s.get('ways', [])]); sh.prepare(g.swing)
     meshes = {}; hung_ = 0; pegs = []; trod = Counter()
-    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, Mesh()).add(m, at, yaw)
+    def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, []).append((m, at, yaw))
     for k, row in BOOK['spaces'].items():
         if k not in area or (only and k not in only): continue
         r = rnd('dress', k); poly, flat = area[k]; poly = poly if poly.geom_type == 'Polygon' else max(sh.get_parts(poly), key=lambda q: q.area); stalls = [x for x in p.refs if x[0].startswith('Stall') and poly.buffer(1.).contains(Point(x[1][:2]))]; trades = row.get('stalls') or ['general']
@@ -261,11 +278,14 @@ def place(p, height, only=None):
     print('on treads', dict(trod))
     for x in [x for x in p.refs if x[0] == 'PlantPot']: p.refs.remove(x); lay('', Mesh().add(p.pieces['PlantPot'], (0, 0, 0), 0., x[3]), x[1], x[2])          # the pots lie in the patch of goods round them
     print('hung on walls', hung_)
-    for c in sorted(meshes, key=lambda c: meshes[c].count):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
+    size = {c: sum(q[0].count for q in v) for c, v in meshes.items()}
+    for c in sorted(meshes, key=size.get):          # a patch with next to nothing on it joins its neighbour: one draw and one model fewer
         near = [q for q in meshes if q != c and max(abs(q[0]-c[0]), abs(q[1]-c[1])) == 1]
-        if meshes[c].count < 1600 and near: meshes[min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), meshes[q].count))].add(meshes.pop(c))
-    for c, m in meshes.items(): p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm'), m, 'dressing')
-    p.dressing = out; print('dressed', len(out), 'sets', sum(m.count for m in meshes.values()), 'triangles in', len(meshes), 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
+        if size[c] < 1600 and near: n = min(near, key=lambda q: (abs(q[0]-c[0])+abs(q[1]-c[1]), size[q])); meshes[n] += meshes.pop(c); size[n] += size[c]
+    made = 0
+    for c, v in meshes.items():
+        for i, part in enumerate(parted(v)): m = Mesh(); [m.add(*q) for q in part]; made += 1; p.world(f'Dress_{c[0]}_{c[1]}'.replace('-', 'm')+(chr(96+i) if i else ''), m, 'dressing')
+    p.dressing = out; print('dressed', len(out), 'sets', sum(q[0].count for v in meshes.values() for q in v), 'triangles in', made, 'pieces;', 'no room for', sum(short.values()), dict(short), round(time.time()-t0, 1), 's'); return out
 
 
 if __name__ == '__main__':

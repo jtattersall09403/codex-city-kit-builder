@@ -4,41 +4,27 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Built
 
-- 72 buildings in 134 lots, each lot one mesh with its own roof, openings, lamps and roof garden, and one ship. 130 street doors, the ship's door and 2 gate doors, each made for its opening.
-- The curtain with 22 pylons and three gates, the claims stair, the palace, the Velothi shrine court with its bridge and pool, the merchants' hall, the old keep, the cistern and the stele.
+- 69 buildings in 127 lots and one ship to board. 123 street doors, each made for its opening. Neighbours that share a cell and its sheets are one model (`kits/core/lite/join.py`).
+- The curtain with its pylons and three gates, the claims stair, the palace, the Velothi shrine court with its bridge and pool, the merchants' hall, the old keep, the cistern and the stele.
 - The stone market and its low quay, the stilt row, the grain yard, the island with its quays, cranes and houses, and the bridge with stairs down to the stilt deck.
-- Fort Thornmoth on its western rise, the toll road, the south road and the flooded rice beds cut into the land.
-- Walkable collision on every street, stair, deck and bridge. `build/walk.py` reaches 133 of 133 doors from the south gate and every named standing point (`walk.json`). This is a check on the collision geometry, not a walk in the game.
-- Far models for the 218 pieces over 512 units, 64 occlusion planes, 165 lamps of which 35 cast light.
-- What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen to board, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, Llaros Seloth's two lanterns and name board, the field shelter, the toll bar, the fort's jetty, and 65 named points in `draft/spots.json`. `serves` is on every building and open space.
+- The toll road, the south road and the flooded rice beds cut into the land. Fort Thornmoth is made by its own session on `build/fort-thornmoth`; the road to it ends at `fort-road.fort-end` in `draft/spots.json`.
+- What [PROGRAMME.md](PROGRAMME.md) asks of the outside: the Saltrice Queen, the ferry bench, Ervyn Cardruhn's stall, a cook's stall with seats, two lanterns at Llaros Seloth's and no board, the field shelter, the toll bar, and 55 named points in `draft/spots.json`. `serves` is on every building and open space.
+- 58 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods in joined models, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us.
+- Climbers on 63 walls (`kits/core/lite/climber.py`) and 609 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them. The Hist in the pictures is a stand-in and is not among the models.
+- 152 lamps, of which 30 cast light. Six trade signs and six faction banners, all the game's own, as rows with the spot by each door (`build/signs.py`). Thorn itself has no mark.
+- Walkable collision on every street, stair, deck and bridge; far models for 127 pieces; 64 occlusion planes.
 - `draft/`: every record the intake needs, with [handover.md](draft/handover.md). [BUDGET.md](BUDGET.md) holds the counts.
-- Doors told apart by who lives there (temple, merchant, workshop, old Barsaebic, poor, plank), four wall lamps, painted wall feet, rain runs and bare patches, treads of long stones, and Thorn's own harbour crane.
-- Gables of the quay and merchant houses end in a turned gilt spire over painted barge boards. Nothing crossed, nothing Nordic.
-
-- The 61 open spaces dressed (`dress.json`, `build/dress.py`): our own fixed goods (stalls, carts, sacks, casks, crates, bales, large jars, timber, stone) in one draw for each half cell, and the game's own pieces and loose goods as rows in `draft/outdoors/`. Nothing a player could pick up is made by us. Steps, landings and the ways people and carts take are kept clear, so the stair lanes carry flags overhead instead.
-- Climbers and spills of bougainvillea on 62 walls, each built to its wall by `kits/core/lite/climber.py`, and 607 plants for the game's own in `draft/plants.json`, with bare pots, beds and tree rings to hold them (`build/green.py`). `planting.jsonl` is gone; wild trees and reeds are left out.
-- Things hung on bare walls, and pails, brooms, baskets, mats, brushwood and tiles by the doors.
-- Six trade signs and six faction banners, all the game's own pieces, as rows with the spot by each door (`build/signs.py`). Thorn itself has no mark.
-- Window glass and lamp glass are materials of their own, `paneglass` and `lampglass`.
 
 ## Checks
 
-- Models are written by `kits/core/lite/nif.py`, which reads each file back. skyrim-argonia's collision reader opens all of them.
-- Surfaces that face away from the player: 0.13 percent of what is seen from the streets, from 1.5 before the repair step (`build/faces.py`).
-- `tests/test_thorn_light.py` holds the hand-over to `buildings.json`, the land limits and the counts.
-- Every open space was looked at from eye height (`build/tour.py`); the pictures are in `progress/gallery/`.
+- `build/walk.py`: every door and every named point is reached from the south gate, on the collision geometry.
+- Outdoor, plant, register, furnishing and cost checks: 0 faults, inside every limit of docs/cost.md.
+- `draft/seen.json`: every big piece stands in a picture, and every broken row is cured with a new picture or left by the lead. The pictures are in `progress/seen/` and `progress/gallery/`.
+- `build/holes.py`: rays from head height over every open space find nothing but thin seams (see the work log).
 
 ## Remaining
 
-- The lead's reading of the streets beside the game's own, in one sitting.
+- The intake: held ground textures, held plants, the held Hist at its marked spot, water at the marked basins, the signs and banners in `draft/reservations.json`, the navigation mesh, and the far model atlas from the `_lod_0` files.
 - The ship's hold and stern cabin, made by the interior session.
-- The road from the fort's west gate on, made in the world: `fort-road.fort-end` in `draft/spots.json` is where ours ends.
-- The intake: held ground textures, held plants in place of the suggested ones, the held Hist at its marked spot, water at the marked basins, the signs and banners in `draft/reservations.json`, the navigation mesh.
-- The rice in the flooded beds is ours, on the leaf sheet, until someone says otherwise.
 - What was left at 90, line by line: [progress/WORKLOG.md](progress/WORKLOG.md).
-- The heaviest 25 cells hold 698,961 triangles, 1,927 draws and 558 placed things: all inside their aims of 700,000, 2,000 and 1,200. The game's own plants come on top of that.
-
-## Not possible here
-
-- Nothing has been seen in the game: no lighting, weather, far-model switch or frame time. The pictures come from the preview renderer, whose light is not Skyrim's.
-- The far model atlas is made on the play machine from the `_lod_0` files.
+- The pictures come from the preview renderer, whose light is not Skyrim's.

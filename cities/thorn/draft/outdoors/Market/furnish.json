@@ -1,7 +1,7 @@
 {
  "room": "Market",
  "about": "the richest market of the north-east: every front spills onto the paving, and the middle stays open for the crowd",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -189,8 +189,8 @@
    "user": "the stall's own seller",
    "why": "somewhere to sit and wait",
    "pose": [
-    -1.022,
-    8.929,
+    -0.976,
+    8.766,
     0.0,
     1.8454
    ],
@@ -206,10 +206,10 @@
    "user": "the stall's own seller",
    "why": "somewhere to sit and wait",
    "pose": [
-    14.739,
-    -6.964,
+    -0.624,
+    -4.213,
     0.0,
-    3.5682
+    2.9955
    ],
    "form": "King of the Murkmire.esp:08EACA"
   },
@@ -259,10 +259,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    -2.903,
-    -10.058,
-    0.0,
-    3.0172
+    -12.819,
+    7.593,
+    0.12,
+    0.2746
    ],
    "form": "ware:OakBarrelStore"
   },
@@ -304,17 +304,6 @@
    "role": "goods",
    "put": {
     "on": "rugs-4"
-   },
-   "goods": "for sale",
-   "owner": "the stall's own seller",
-   "amount": "some",
-   "why": "laid out on the mat to be looked at"
-  },
-  {
-   "id": "rugs-5-goods",
-   "role": "goods",
-   "put": {
-    "on": "rugs-5"
    },
    "goods": "for sale",
    "owner": "the stall's own seller",

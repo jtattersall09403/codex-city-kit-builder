@@ -1,7 +1,7 @@
 {
  "room": "SmithYard",
  "about": "coal by the forge wall, quench water, iron come in by the bale",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "store-barrel-1",
@@ -16,10 +16,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    -6.389,
-    -0.174,
-    0.002,
-    1.5708
+    -1.606,
+    2.889,
+    0.001,
+    0.0
    ],
    "form": "ware:OakBarrelStore"
   }

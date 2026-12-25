@@ -91,7 +91,7 @@ def keep(o, k, c, h, shine, metres, tone, sat=1., kind=None, depth=1., alpha=Non
 def plaster(o):
     """Limewash painted as a wall by the shared recipe: rain at its top, damp at its foot, old coats, cracks. lime.py lays it."""
     from sheets.plaster import Plaster, plaster as shared
-    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.045, fallen=.003, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
+    c, h, s, m = shared(Plaster(base=(224, 198, 154), under=(204, 174, 130), washes=(((214, 168, 116), .5),), beneathcolour=(186, 164, 130), joint=(128, 108, 80), grain='white_plaster_rough_01', brush=.6, trowel=.6, flaked=.016, fallen=.0, cracks=.4, runs=.5, damp=.5, grime=(110, 92, 66), depth=.8, seed=4))[:4]
     keep(o, 'plaster', c, h, s, m, (.60, .49, .345))
 
 
@@ -266,10 +266,11 @@ def gilt(o):
 def thatch(o):
     """Reed laid in four courses down 2.4 m of roof: every stalk its own, tied in bundles, each course cut to an uneven edge that shades the one below."""
     from sheets.field import noise as fn, ease; from scipy.ndimage import zoom
-    m = 2.4; v = 1-(np.arange(N, dtype='f4')+.5)[:, None]/N*np.ones((1, N), 'f4'); u = np.ones((N, 1), 'f4')*(np.arange(N, dtype='f4')+.5)[None]/N; big, mid = fn(7301, 2, 10, 1.3), fn(7302, 10, 40, 1.)
-    bundle = np.random.default_rng(73).uniform(-1, 1, (4, 27)).astype('f4'); edge = np.floor(v*4+.5).astype(int) % 4; b0 = np.floor(((u+.018*mid) % 1)*27).astype(int) % 27; cut = v*4+.10*bundle[edge, b0]+.05*fn(7303, 60, 300, .4); k = np.floor(cut).astype(int) % 4; t = cut % 1          # t: 0 at a course's cut foot, 1 where the next covers it
-    stalk = fn(7304, 60, 420, .35, stretch=.03).T; hair = fn(7305, 200, 900, .2, stretch=.05).T; tone = bundle[k, b0]; x = ((u+.018*mid)*27) % 1; round_ = np.sin(np.pi*np.clip(x, .02, .98))**.5
-    h = .040*(1-t)+.012*round_+.0045*stalk+.0016*hair; c = np.array([.40, .285, .135], 'f4')*(1+.26*stalk+.10*hair+.16*tone+.12*big)[..., None].clip(.25, 2.); grey = ease(big+.5*mid+.6*(1-t), -.2, 1.6)[..., None]; c = c*(1-.55*grey)+c.mean(-1, keepdims=True)*np.array([1.02, 1., .92], 'f4')*.55*grey
+    m = 2.4; v = 1-(np.arange(N, dtype='f4')+.5)[:, None]/N*np.ones((1, N), 'f4'); u = np.ones((N, 1), 'f4')*(np.arange(N, dtype='f4')+.5)[None]/N; big, mid = fn(7301, 2, 10, 1.3), fn(7302, 1, 6, 1.2)
+    bundle = np.random.default_rng(73).uniform(-1, 1, (4, 27)).astype('f4'); edge = np.floor(v*4+.5).astype(int) % 4; b0 = np.floor(((u+.006*mid) % 1)*27).astype(int) % 27; cut = v*4+.10*bundle[edge, b0]+.05*fn(7303, 60, 300, .4, stretch=60.); k = np.floor(cut).astype(int) % 4; t = cut % 1          # t: 0 at a course's cut foot, 1 where the next covers it
+    stalk = fn(7304, 60, 420, .35, stretch=30.); hair = fn(7305, 200, 900, .2, stretch=20.);          # a stretch over 1 draws noise out down the sheet, the way straw lies
+    tone = bundle[k, b0]; x = ((u+.006*mid)*27) % 1; round_ = np.sin(np.pi*np.clip(x, .02, .98))**.5
+    h = .040*(1-t)+.012*round_+.0045*stalk+.0016*hair; c = np.array([.40, .285, .135], 'f4')*(1+.26*stalk+.10*hair+.16*tone+.12*big)[..., None].clip(.25, 2.); grey = ease(big+.5*mid+.6*(1-t), -.2, 1.6)[..., None]; c = c*(1-.32*grey)+c.mean(-1, keepdims=True)*np.array([1.02, 1., .92], 'f4')*.32*grey
     c = c*(.45+.55*ease(1-t, .02, .22))[..., None]*(.78+.22*round_)[..., None]*(1+.22*(1-ease(t, .0, .10)))[..., None]; keep(o, 'thatch', c, h, .06, m, (.315, .235, .125), kind='wood', depth=.8)
 
 
@@ -455,9 +456,19 @@ def metal(o):
 
 ALL = dict(bond=bond, rock=rock, timber=timber, metal=metal, plaster=plaster, ashlar=ashlar, glyph=glyph, rubble=rubble, trim=trim, tile=tile, glaze=glaze, worn=worn, gilt=gilt, wood=wood, thatch=thatch, weave=weave, flags=flags, setts=setts, cloth=cloth, openings=openings, leaf=leaf, relief=relief, bark=bark, land=land, mud=mud, wares=wares)
 BIG = {'bond', 'rock', 'plaster', 'ashlar', 'glyph', 'rubble', 'flags', 'setts', 'tile', 'worn', 'cloth', 'wares', 'trim', 'openings', 'leaf', 'thatch'}      # 2048: walls, floors, roofs, trim and the two atlases
+def stamp(k):
+    """What a sheet was painted by: its own recipe here and its size. The export compares it, so a sheet older than its recipe never leaves."""
+    import hashlib, inspect; return hashlib.sha1(f"{2048 if k in BIG else 1024}{inspect.getsource(ALL[k])}".encode()).hexdigest()
+
+
+def old(maps, names):
+    """The sheets of `names` in the folder `maps` that today's recipes did not paint."""
+    f = lambda k: Path(maps)/f'{k}.recipe'; return [k for k in names if k in ALL and not (f(k).is_file() and f(k).read_text() == stamp(k))]
+
+
 def one(a):
     global N, yy, xx
-    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); return a[1]
+    N = 2048 if a[1] in BIG else 1024; yy, xx = np.mgrid[0:N, 0:N]/N; ALL[a[1]](Path(a[0])); (Path(a[0])/f'{a[1]}.recipe').write_text(stamp(a[1])); return a[1]
 
 
 if __name__ == '__main__':

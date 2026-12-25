@@ -13,6 +13,8 @@ UNSEEN = {'water', 'land'}      # water is a held surface at the reserved spot; 
 
 
 def textures(used):
+    import paint; late = paint.old(WORK/'maps', sorted({skins.GLASS.get(k, k) for k in used}))
+    if late: raise SystemExit(f"these sheets are older than their recipes, paint them again: python paint.py {WORK/'maps'} {' '.join(late)}")
     n = dds.pack(WORK/'maps', DDS, sorted({skins.GLASS.get(k, k) for k in used})); [f.unlink() for f in DDS.glob('*.dds') if f.name not in n]; return sum(v[2] for v in n.values()), len(n)
 
 
@@ -21,7 +23,7 @@ def write(p, lod, bases):
     for d in (NIFS, LOD): d.mkdir(parents=True, exist_ok=True)
     for key, b in bases.items():
         if b.get('stand_in'): continue
-        m = p.pieces[key[6:]]; parts = {k: v for k, v in m.merged().items() if k not in UNSEEN}; used |= set(parts); rows.append(dict(path=NIFS/f'{key}.nif', name=key, parts=parts, boxes=m.boxes, hulls=m.hulls))
+        m = p.pieces[key[6:]]; parts = {k: v for k, v in m.merged().items() if k not in UNSEEN}; used |= set(parts); rows.append(dict(path=NIFS/f'{key}.nif', name=key, parts=parts, boxes=m.boxes, hulls=m.hulls, **({'goods': False} if key[6:].startswith(('House_', 'Mark_')) else {}), big=key[6:].startswith(('House_', 'Mark_', 'SaltriceQueen'))))          # each a whole building
     for k, m in lod.items(): rows.append(dict(path=LOD/f'ARGTho{k}_lod_0.nif', name=k, far=True, parts={a: b for a, b in m.merged().items() if a not in UNSEEN}))
     keep = {r['path'].name for r in rows}; [f.unlink() for d in (NIFS, LOD) for f in d.glob('ARGTho*.nif') if f.name not in keep]
     n = nif.write(rows, FOLDER, LOOKS); size, made = textures(used); print(len(rows), 'models', sum(v['triangles'] for v in n.values()), 'triangles', len({skins.GLASS.get(k, k) for k in used}), 'sheets', round(size/1e6), 'MB,', made, 'files;', round(time.time()-t, 1), 's'); return n

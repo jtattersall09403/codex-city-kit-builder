@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from lite import faces
 SIGNS = {'WestForge.0.door': ('sign', 'smith'), 'DockTavern.0.door': ('sign', 'inn'), 'ResinShop.1.door': ('sign', 'alchemist'), 'ConclaveOne.0.door': ('sign', 'spell seller'), 'StoneMarket.0.door': ('sign', 'general trader'), 'HideStore.0.door': ('sign', 'hunter'),
-         'MothCaptain.0.door': ('banner', 'Archwardens'), 'Cardruhn.0.door': ('banner', 'House Cardruhn')}
+         'Cardruhn.0.door': ('banner', 'House Cardruhn')}
 SIZES = (.8, 1.5), (.6, 1.1), (.5, .8)         # the largest that fits the wall there
 
 

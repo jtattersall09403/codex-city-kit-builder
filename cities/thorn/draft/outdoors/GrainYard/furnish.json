@@ -1,7 +1,7 @@
 {
  "room": "GrainYard",
  "about": "in and out of the granary",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -79,8 +79,8 @@
    "user": "the grain porters",
    "why": "where the reckoning is done",
    "pose": [
-    5.711,
-    2.362,
+    5.714,
+    -2.818,
     0.0,
     4.7132
    ],
@@ -97,8 +97,8 @@
    "user": "the grain porters",
    "why": "whoever works at the table",
    "pose": [
-    5.029,
-    2.361,
+    5.032,
+    -2.819,
     0.0,
     4.7132
    ],
@@ -129,7 +129,7 @@
    "lock": 0,
    "pose": [
     6.075,
-    9.344,
+    9.859,
     0.0,
     4.7132
    ],

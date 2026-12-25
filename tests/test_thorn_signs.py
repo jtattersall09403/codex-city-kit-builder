@@ -11,9 +11,8 @@ class Signs(unittest.TestCase):
     def test_each_trade_has_its_sign(self): self.assertEqual(sorted(r['trade'] for r in self.rows if r['role'] == 'sign'), ['alchemist', 'general trader', 'hunter', 'inn', 'smith', 'spell seller'])
 
     def test_a_banner_is_a_factions(self):
-        """No town has a mark of its own: only the two houses the authority page allows."""
-        self.assertEqual({r['owner'] for r in self.rows if r['role'] == 'banner'}, {'Archwardens', 'House Cardruhn'})
-        self.assertEqual(sum(r['owner'] == 'Archwardens' for r in self.rows if r['role'] == 'banner'), 5)
+        """No town has a mark of its own: only the house the authority page allows."""
+        self.assertEqual({r['owner'] for r in self.rows if r['role'] == 'banner'}, {'House Cardruhn'})          # the Archwardens' own hang at their fort, a place of its own
 
     def test_the_quiet_house_has_none(self): self.assertFalse([r for r in self.rows if r.get('door', '').startswith('TwoLanterns')])
 

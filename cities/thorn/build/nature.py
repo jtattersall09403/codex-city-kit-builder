@@ -25,9 +25,9 @@ def tube(m, a, b, r0, r1, n, mat, v=0., col=1.):
 def hist(R=22., H=24.):
     """The Hist: buttressed trunk, great level limbs, a broad flat crown and hanging moss."""
     m = Mesh(); r = np.random.default_rng(7); n = 22; A = np.linspace(0, math.tau, n+1); lobes = lambda z: 1+(.42*np.clip(1-z/9, 0, 1)**1.5+.10)*np.cos(A*7+z*.12)+.10*np.cos(A*3+1)
-    zs = np.array([-1.2, .6, 2.2, 4.5, 7.5, 11, 14.5]); rad = np.array([7.2, 5.4, 4.1, 3.2, 2.7, 2.6, 3.0]); P = np.stack([np.stack([q*lobes(z)*np.cos(A), q*lobes(z)*np.sin(A), np.full(n+1, z)], -1) for z, q in zip(zs, rad)]); m.grid('bark', P, np.stack(np.broadcast_arrays(np.linspace(0, 9, n+1)[None], (zs/2.4)[:, None]), -1), np.array([.5, .62, .8, .95, 1, .95, .85])[:, None]*np.ones(n+1), True)
+    zs = np.array([-5.5, .6, 2.2, 4.5, 7.5, 11, 14.5]); rad = np.array([8.6, 5.4, 4.1, 3.2, 2.7, 2.6, 3.0]); P = np.stack([np.stack([q*lobes(z)*np.cos(A), q*lobes(z)*np.sin(A), np.full(n+1, z)], -1) for z, q in zip(zs, rad)]); m.grid('bark', P, np.stack(np.broadcast_arrays(np.linspace(0, 9, n+1)[None], (zs/2.4)[:, None]), -1), np.array([.5, .62, .8, .95, 1, .95, .85])[:, None]*np.ones(n+1), True)
     for k in range(9):          # roots over the bank
-        a = k*math.tau/9+r.uniform(-.2, .2); L = r.uniform(9, 14); w = r.uniform(-.5, .5); pts = [np.array([math.cos(a+w*t)*(3.5+L*t), math.sin(a+w*t)*(3.5+L*t), 2.6*(1-t)**2-.9*t+.35*math.sin(t*7)]) for t in np.linspace(0, 1, 5)]
+        a = k*math.tau/9+r.uniform(-.2, .2); L = r.uniform(9, 14); w = r.uniform(-.5, .5); pts = [np.array([math.cos(a+w*t)*(3.5+L*t), math.sin(a+w*t)*(3.5+L*t), 2.6*(1-t)**2-.9*t-5.*t**3+.35*math.sin(t*7)]) for t in np.linspace(0, 1, 5)]
         for i in range(4): tube(m, pts[i], pts[i+1], 1.05*(1-i*.23), 1.05*(1-(i+1)*.23), 6, 'bark', i*1.5, .8)
     tips = []
     for k in range(8):
@@ -36,8 +36,8 @@ def hist(R=22., H=24.):
         tips += pts[1:]
     for k in range(5): a = k*1.3; tube(m, np.array([math.cos(a)*1.2, math.sin(a)*1.2, 13.5]), np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.9]), 1.1, .4, 6, 'bark', 0, .9); tips.append(np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.88]))
     for t in tips:
-        for _ in range(7): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .8]; card(m, c+[0, 0, -.8], 6.4, 4.6, r.uniform(0, 3.1), r.uniform(-.9, .9), 'bush', r.uniform(.72, 1.))
-        for _ in range(3): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .3]; h = r.uniform(3.5, 6.5); card(m, c+[0, 0, -h], 2., h, r.uniform(0, 3.1), 0., 'ivy', .8)
+        for _ in range(7): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .8]; tube(m, t, c, .16, .05, 3, 'bark', 0, .8); card(m, c+[0, 0, -.8], 6.4, 4.6, r.uniform(0, 3.1), r.uniform(-.9, .9), 'bush', r.uniform(.72, 1.))
+        for _ in range(3): c = t+r.normal(0, 1, 3)*[1.7, 1.7, .3]; h = r.uniform(3.5, 6.5); tube(m, t, c, .16, .06, 3, 'bark', 0, .8); card(m, c+[0, 0, -h], 2., h, r.uniform(0, 3.1), 0., 'ivy', .8)
     m.solid((0, 0, 5), (6, 6, 12)); return m
 
 

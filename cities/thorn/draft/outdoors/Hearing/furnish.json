@@ -1,7 +1,7 @@
 {
  "room": "Hearing",
  "about": "people wait here to be heard; nothing stands where a person is let go",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -112,8 +112,8 @@
    "user": "the Vicecanons",
    "why": "somewhere to sit and wait",
    "pose": [
-    -3.298,
-    2.72,
+    -3.349,
+    2.721,
     -0.0,
     6.2586
    ],
@@ -129,12 +129,58 @@
    "user": "the Vicecanons",
    "why": "somewhere to sit and wait",
    "pose": [
-    -7.048,
-    -3.38,
+    -13.735,
+    0.583,
     -0.0,
-    3.1416
+    1.5284
    ],
    "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "small-table-1",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "small-table-1-spot"
+   },
+   "user": "the Vicecanons",
+   "why": "where the reckoning is done",
+   "pose": [
+    15.006,
+    3.066,
+    -0.001,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "small-table-1-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "small-table-1",
+    "side": "front"
+   },
+   "user": "the Vicecanons",
+   "why": "whoever works at the table",
+   "pose": [
+    15.006,
+    2.384,
+    -0.001,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "small-table-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "small-table-1"
+   },
+   "goods": "papers",
+   "owner": "the Vicecanons",
+   "amount": "some",
+   "why": "the day's counting"
   },
   {
    "id": "rugs-1-goods",

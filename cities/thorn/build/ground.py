@@ -91,6 +91,9 @@ def field(wide=0.):
 def lots(x, y): return G(x, y, .8)
 
 
+FILL = [((-80.4, -51., -78.8, -40.9), 19.19)]          # a gutter .6 m deep at the foot of a house, level with its lane now: it read as a hole beside the paving
+
+
 def G(x, y, wide=0.):
     """Finished street level."""
     x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float))
@@ -102,7 +105,9 @@ def G(x, y, wide=0.):
     ok = (x > r.east[0]) & (x < r.east[-1]) & (y > r.north[-1]) & (y < r.north[0])
     if ok.any(): natural[ok] = r(x[ok], y[ok])
     island = (x > -13)
-    return np.where(inside, out, np.where(island & False, 2.4, natural))
+    out = np.where(inside, out, np.where(island & False, 2.4, natural))
+    for (a, b, c, d), h in FILL: q = (x > a) & (x < c) & (y > b) & (y < d); out = np.where(q, np.maximum(out, h), out)
+    return out
 
 
 if __name__ == '__main__':

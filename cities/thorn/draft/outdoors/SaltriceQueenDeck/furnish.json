@@ -1,7 +1,7 @@
 {
  "room": "SaltriceQueenDeck",
  "about": "deck cargo lashed amidships",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "store-barrel-1",
@@ -16,10 +16,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    7.22,
-    1.071,
-    -0.0,
-    5.8407
+    5.226,
+    -1.871,
+    0.0,
+    3.3847
    ],
    "form": "ware:OakBarrelStore"
   }

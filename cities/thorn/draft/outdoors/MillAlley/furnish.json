@@ -1,7 +1,7 @@
 {
  "room": "MillAlley",
  "about": "the broken stone still leans where it was dropped",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -49,10 +49,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    -1.005,
-    -0.166,
-    0.025,
-    1.3406
+    1.894,
+    2.828,
+    0.016,
+    4.4852
    ],
    "form": "ware:OakBarrelStore"
   }

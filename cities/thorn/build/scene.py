@@ -66,6 +66,8 @@ def land():
         q = np.where(out, z, 99.); n = np.full_like(z, 99.); n[1:] = np.minimum(n[1:], q[:-1]); n[:-1] = np.minimum(n[:-1], q[1:]); n[:, 1:] = np.minimum(n[:, 1:], q[:, :-1]); n[:, :-1] = np.minimum(n[:, :-1], q[:, 1:]); q = np.where(move, np.minimum(z, n+step), z)
         if (q == z).all(): break
         z = q
+    # The hill behind the curtain never leans out through its face: a post of the grid next to one outside stands no higher than the ground out there
+    z = paddies.beside(z, sh.contains_xy(main, X, Y))
     global _rice; _rice, z = paddies.cells(X, Y, z)
     for _ in range(400):          # the game's grid can climb 14.5 m between two points at most; the high side gives way, under the walls
         q = z.copy(); q[1:] = np.minimum(q[1:], z[:-1]+14.2); q[:-1] = np.minimum(q[:-1], z[1:]+14.2); q[:, 1:] = np.minimum(q[:, 1:], z[:, :-1]+14.2); q[:, :-1] = np.minimum(q[:, :-1], z[:, 1:]+14.2)
@@ -81,7 +83,8 @@ def solid(m, l, kind='house'):
     collide.prism(m, l['poly'], l['base']-.6, l['eave'], lean, rows)
 
 
-def rice(): land(); return _rice
+@lru_cache(1)
+def rice(): land(); return paddies.shored(_rice, height)
 
 
 def height(x, y):
@@ -103,7 +106,7 @@ FAR = False          # set by coarse.mode: far cuts squeeze a wall onto one shee
 
 
 def assemble(coarse=False, green=True, shaded=True, dressed=True):
-    p = Place(); t = time.time(); hang = []; B = plan.buildings()
+    p = Place(); t = time.time(); hang = []; B = plan.city()
     for b in B.values():
         for l in b['lots']:
             if b['kind'] in ('house', 'stilt'): m, h = shell.shell(l, coarse); coarse or FAR or l['roof'] != 'flat' or settle.tops(m, l['eave']+.2, l['eave']+.95); coarse or FAR or l['roof'] not in ('gable', 'hip', 'barrel') or settle.tops(m, l['eave']-.5, l['eave']+.6, .10, 6., ('openings', 'gilt')); solid(m, l); p.world('House_'+l['id'].replace('.', '_'), m, l['id']); hang += [dict(q, owner=l['id']) for q in h]
@@ -114,7 +117,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
         p.world('Mark_'+k.replace('.', '_'), m, k); hang += [dict(q, owner=k) for q in h]
     for k, (m, at) in mon.items(): p.piece(k, m); p.put(k, at, .0, 1., 'monument')
     o, h = streets.build(); hang += h; rills(o); own = {k: 'streets' for k in o}
-    for f in (harbour.bridge, harbour.quayside, fort.build): q, h = f(); o |= q; hang += h
+    for f in (harbour.bridge, harbour.quayside): q, h = f(); o |= q; hang += h
     for k, f in (('StoneQuay', harbour.lowquay), ('StiltDeck', harbour.stilts), ('GrainYard', harbour.yard)): o[k], h = f(); hang += h
     q, h = harbour.roads(height); o |= q; hang += h
     if green:
@@ -141,10 +144,10 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
             cloths.append(q_[:2]+n_*1.)
         if k == 'Awning': n = 5 if h['span'] > 4.2 else 3; p.put(f"Awning{h['colour'].title()}{n}", h['at'], h['yaw'], (h['span']/n, 1., 1.), own); continue
         p.put(k, h['at'], h['yaw'], h.get('scale', 1.), own+('|'+h['door'] if h.get('door') else ''))
-    bloom(p, B); street_green(p, B); stalls(p, B); uses.place(p, height)
     for x, s in ((-69.2, 1), (-52.8, 1)): p.put('StairPylon', (x, -55.4, 19.2), 0., 1., 'Hearing')
+    bloom(p, B); street_green(p, B); stalls(p, B); coarse or FAR or free(p); coarse or FAR or fixed(p); uses.place(p, height)
     for a, b in (((-24.6, -30., 32.), (-20.6, -42.4, 25.5)), ((-24.6, -30., 32.), (-33.4, -30.6, 26.)), ((-43.4, -43.4, 32.), (-33.4, -30.6, 26.))):
-        a, b = np.array(a), np.array(b); L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
+        a, b = [np.array([*landmarks.TURRETS.get(q[:2], q[:2]), q[2]]) for q in (a, b)]; L = np.hypot(*(b-a)[:2]); m = Mesh(); props.bunting(m, a-a, b-a); p.piece(f'Bunting{int(L)}', m); p.put(f'Bunting{int(L)}', a, 0., 1., 'shrine')
     lane_flags(p, B)
     p.refs = [x for x in p.refs if not (x[0] in ('PotPalm', 'BloomBush', 'Shrub') and abs(x[1][2]-float(G(*x[1][:2]))) < .4 and np.ptp([float(G(x[1][0]+i, x[1][1]+j)) for i, j in ((-.6, 0), (.6, 0), (0, -.6), (0, .6))]) > .2)]          # nothing grows on a stair
     p.plants, p.wild, p.climbers = [], [], []
@@ -199,9 +202,9 @@ def one_sided(p):
         if not k.startswith('Dress_'): continue
         P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for rows in p.pieces[k].parts.values() for q in rows]); P = P[r.integers(len(P), size=40)]; c, s = np.cos(yaw), np.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at; a = r.uniform(0, 6.283, 40); near += list(np.column_stack((P[:, 0]+1.3*np.cos(a), P[:, 1]+1.3*np.sin(a), P[:, 2]+r.uniform(.5, 1.5, 40))))
     near = np.array(near); U = sh.union_all([shape(v['footprint']) for v in district()['spaces'].values()]).buffer(-.35); near = near[sh.contains_xy(U, *near[:, :2].T)]; near = near[[z > float(plan.street_level(x, y))+.9 for x, y, z in near]]
-    t = time.time(); no = (*skins.CUTOUT, 'land'); p.eyes = backs.outside(backs.world(p.pieces, p.refs, no)[0], [*eyes(), *eyes(2), *near]); p.backs = backs.repair(p.pieces, p.refs, p.eyes, no); print('faces', p.backs, 'then', backs.mend(p.pieces, p.refs, p.eyes, no), round(time.time()-t, 1), 's')
-    from lite import unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=skins.CUTOUT), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
-    [skins.panes(m) for m in p.pieces.values()]; gather(p); return p
+    t = time.time(); no = (*skins.CUTOUT, 'land'); p.eyes = backs.outside(backs.world(p.pieces, p.refs, no)[0], [*eyes(), *eyes(2), *near]); p.backs = backs.repair(p.pieces, p.refs, p.eyes, no); print('faces', p.backs, 'then', backs.mend(p.pieces, p.refs, p.eyes, no), 'given a second side', backs.seal(p.pieces, p.refs, p.eyes, no), round(time.time()-t, 1), 's')
+    from lite import join, unseen; print('faces nobody can see', unseen.drop(p.pieces, p.refs, height, skip=skins.CUTOUT), round(time.time()-t, 1), 's')          # after the turning: until then a face may look the wrong way
+    [skins.panes(m) for m in p.pieces.values()]; join.neighbours(p); gather(p); return p
 
 
 def gather(p, most=45.):
@@ -286,9 +289,42 @@ def stalls(p, B):
             used.append(q); got += 1; p.put('Stall'+['Wine', 'Ochre', 'Rust', 'Indigo', 'Wine'][int(r.integers(5))], (*q, min(h)), math.atan2(f[1], f[0])+math.pi/2, 1., 'stall:'+k)
 
 
+POSTS = np.array([(x, y) for x in (-1.81, 1.81) for y in (-1.45, 1.45)])
+
+
+def fixed(p):
+    """A wall lamp or an awning is screwed to the wall that is there: many walls lean, and a plate set by the plan stood a hand's breadth off its wall."""
+    here = [r for r in p.refs if r[0] in p.pieces and r[0].startswith(('House', 'Mark'))]; S = backs._scene(backs.world(p.pieces, here, ('leaf', 'cloth'))[0]); n = 0
+    for i, r in enumerate(p.refs):
+        up = (-.12, 0., .12) if r[0].startswith('WallLamp') else (.15,) if r[0].startswith('Awning') else ()
+        if not up: continue
+        out = np.array([math.sin(r[2]), -math.cos(r[2]), 0.]); side = np.array([math.cos(r[2]), math.sin(r[2]), 0.]); w = (-.08, .08) if len(up) > 1 else (-1.2, 0., 1.2); O = np.array([np.array(r[1])+out*.6+side*s+[0, 0, z] for z in up for s in w])
+        d = S.run(O.astype('f4'), np.broadcast_to(-out, O.shape).astype('f4'), query='DISTANCE')-.6; d = d[np.abs(d) < .5]
+        if len(d) and abs(d.max()) > .015: n += 1; p.refs[i] = (r[0], tuple(map(float, np.array(r[1])-out*(d.max()+(.01 if len(up) > 1 else .0)))), *r[2:])
+    print('lamps and awnings set to their walls', n)
+
+
+def free(p):
+    """No post of a stall stands in a wall, a parapet, a lamp or the water channel: the stall is moved the least way that sets all four free."""
+    here = [i for i, r in enumerate(p.refs) if r[0] in p.pieces]; T, who = backs.world(p.pieces, [p.refs[i] for i in here], ('land', 'water', 'cloth')); S = backs._scene(T); who = np.array([here[w[0]] for w in who]); rill = np.concatenate(RILL) if RILL else np.full((1, 2), 999.); a = np.arange(8)*math.tau/8; D = np.column_stack((np.cos(a), np.sin(a), 0*a)); moved = 0
+    things = np.array([r[1][:2] for r in p.refs if r[0] in ('LampPost', 'FireBowl', 'Crane', 'Well')])
+    for i, r in enumerate(p.refs):
+        if not r[0].startswith('Stall'): continue
+        c, s = math.cos(r[2]), math.sin(r[2]); R = np.array([[c, -s], [s, c]]); at = np.array(r[1], float); level = lambda W: np.ptp([float(plan.street_level(*w)) for w in W])
+
+        def fits(d):
+            W = POSTS@R.T+R@d+at[:2]; L = (things-at[:2]-R@d)@R if len(things) else np.zeros((0, 2))
+            if ((np.abs(L[:, 0]) < 2.6) & (L[:, 1] > -1.95) & (L[:, 1] < 1.9)).any() or np.hypot(*(rill[:, None]-W[None]).transpose(2, 0, 1)).min() < .42 or level(W) > max(.22, level(POSTS@R.T+at[:2])+.02): return False
+            O = np.array([[*w, at[2]+z] for w in W for z in (.25, .6, 1., 1.5, 2., 2.4)]); O, d_ = np.repeat(O, 8, 0), np.tile(D, (len(O), 1)); o = O-d_*.35; h = S.run(o.astype('f4'), d_.astype('f4')); t = S.run(o.astype('f4'), d_.astype('f4'), query='DISTANCE'); return not ((h >= 0) & (who[np.maximum(h, 0)] != i) & (t < .5)).any()
+        steps_ = sorted(((x, -y) for x in np.arange(-1.2, 1.21, .15) for y in np.arange(-.3, 1.21, .15)), key=lambda v: math.hypot(*v)); d = next((np.array(v) for v in steps_ if fits(np.array(v))), None)
+        if d is None: print('stall not free', r[0], at.round(1).tolist())
+        elif np.hypot(*d) > .01: moved += 1; at[:2] += R@d; p.refs[i] = (r[0], tuple(map(float, at)), *r[2:])
+    print('stalls moved clear', moved)
+
+
 def shrubbery(p, k, q, a):
     p.put(['PalmMid', 'BloomBush', 'Shrub'][k], (*q, 9.), a, .9, 'shrine')
-    if k == 0: p.put('TreeRing', (*q, float(G(*q))+.05), a, .8, 'shrine')          # a palm grows from a ring of earth, never from the flags
+    if k == 0 and np.ptp([float(G(q[0]+math.cos(t), q[1]+math.sin(t))) for t in np.arange(8)*math.pi/4]) < .5: p.put('TreeRing', (*q, float(G(*q))+.05), a, .8, 'shrine')          # a palm grows from a ring of earth, never from the flags
 
 
 def bloom(p, B):

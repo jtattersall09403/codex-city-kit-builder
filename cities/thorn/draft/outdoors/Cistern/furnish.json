@@ -1,7 +1,7 @@
 {
  "room": "Cistern",
  "about": "the carriers' jars wait their turn by the water",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -79,10 +79,10 @@
    "user": "the water carriers",
    "why": "water or oil, by the wall",
    "pose": [
-    -5.123,
-    -2.469,
+    -7.142,
+    -1.206,
     0.0,
-    0.1571
+    1.5982
    ],
    "form": "ware:OilJar"
   }

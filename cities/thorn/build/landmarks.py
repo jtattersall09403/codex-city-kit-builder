@@ -44,7 +44,9 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
     I = inset(T, .4)
     for i in range(n):
         j = (i+1) % n; m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], shell.strip_uv(T, i, 'blue')); m.quad('plaster', [*I[j], z1], [*I[i], z1], [*I[i], top], [*I[j], top], None, .8)
-        q = inset(T, .3)[i]; yaw = math.atan2(*(T[j]-T[i])[::-1]); m.box('plaster', [*q, top-.4], (.9, .9, 1.0), yaw, .97, .88, 'b'); m.box('trim', [*q, top+.6], (.92, .92, .2), yaw, 1., .9, 'b', [(0, .02), (.2, .02), (.2, .11), (0, .11)])
+        q = inset(T, .3)[i]; yaw = math.atan2(*(T[j]-T[i])[::-1]); 
+        if not shell.turns(T, i): continue
+        m.box('plaster', [*q, top-.4], (.9, .9, 1.0), yaw, .97, .88, 'b'); m.box('ashlar', [*q, top-.68], (.5, .5, .29), yaw, .85, 1.8, 't'); m.box('trim', [*q, top+.6], (.92, .92, .2), yaw, 1., .9, 'b', [(0, .02), (.2, .02), (.2, .11), (0, .11)])
     m.poly(deck, np.column_stack((I, np.full(n, z1))), None, .95)
     return T, top
 
@@ -58,8 +60,9 @@ def palace(l):
     P0 = ring(tidy(Polygon(base), .6)); k = max(range(len(P0)), key=lambda i: np.hypot(*(P0[(i+1) % len(P0)]-P0[i]))*(P0[i][1] < -51 and P0[(i+1) % len(P0)][1] < -51)); a, b = P0[k], P0[(k+1) % len(P0)]
     grand(m, P0, 19.2, 24.6, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74))
     grand(m, ring(P[1]), 24.6, 29.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 29.4, 33.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
-    south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2)
+    south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2, sole=False); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2, sole=False)
     m.add(south, (-68.6, -47.4, 24.4)); m.add(up, (-61.0, -41.8, 32.8))
+    m.box('plaster', (-61.0, -41.8, 29.2), (10.8, 6.8, 3.62), 0., .92, 1., 'tb')          # the tower stands on a base of its own from the terrace below: its foot hung over the tier's edge
     # Garden pavilion with a swept wine roof on the second terrace, pots along the parapets.
     for x, y, z in ((-57.6, -49.2, 24.6), (-47.5, -31.0, 24.6), (-55.5, -44.2, 29.4)): hang.append(dict(piece='Pavilion', at=np.array([x, y, z]), yaw=0.))
     rng = plan.rnd('palace', 'green')
@@ -99,7 +102,7 @@ def crown(R, H, cap='glaze', rise=.95, seg=16, tiers=3, spire=1.):
             for j in range(1, 6): m.quad('ashlar', P3(*o[j], .1), P3(*e[j], .1), P3(*e[j+1], .1), P3(*o[j+1], .1), None, .95)
     # Drum of small lights under the cap, gold ring, cap with raised ribs.
     r = .56*R; z = .93*H; oct_(m, 'plaster', r*.92, r*.88, z, H, col=(.8, 1.)); A = np.arange(9)*math.tau/8
-    m.lathe('gilt', (0, 0, H-.04), [(r*.9, 0), (r*1.1, .06), (r*1.1, .2+.02*R), (r*1.0, .28+.02*R)], seg, .95); z = H+.22+.02*R; prof = [(r*1.0, 0), (r*1.04, r*.28), (r*.92, r*.62), (r*.62, r*.92), (r*.22, r*1.08)]; m.lathe('glaze', (0, 0, z), prof, seg, np.array([[.7, .8, .55]]*5)[:, 1])
+    m.lathe('plaster', (0, 0, H-.10-.10*R), [(r*.80, 0), (r*1.04, .08+.10*R)], seg, np.array([.7, .85])); m.lathe('gilt', (0, 0, H-.04), [(r*.9, 0), (r*1.1, .06), (r*1.1, .2+.02*R), (r*1.0, .28+.02*R)], seg, .95); z = H+.22+.02*R; prof = [(r*1.0, 0), (r*1.04, r*.28), (r*.92, r*.62), (r*.62, r*.92), (r*.22, r*1.08)]; m.lathe('glaze', (0, 0, z), prof, seg, np.array([[.7, .8, .55]]*5)[:, 1])
     for P, U, C, N in [m.parts['glaze'].pop()]: m.parts['glaze'].append((P, U, C*np.array([.62, 1.15, .72]), N))
     for i in range(8):
         a = (i+.5)*math.pi/4; e = np.array([-math.sin(a), math.cos(a), 0])*.055*R**.5; q = [np.array([(x+.05)*math.cos(a), (x+.05)*math.sin(a), z+y+.03]) for x, y in prof]
@@ -118,9 +121,26 @@ def dome(R, H, seg=20):
         a = i*math.tau/n; o = np.array([(-w/2, 0), (w/2, 0), (w/2, h*.5), (w*.3, h*.8), (0, h), (-w*.3, h*.8), (-w/2, h*.5)]); r = R*1.01+.03
         m.poly('openings', [(r*math.cos(a)-x*math.sin(a), r*math.sin(a)+x*math.cos(a), H*.14+y) for x, y in o], cell(OPEN['win_amber'], (o-[-w/2, 0])/[w, h]))
     c = [(R*1.02*math.cos(t), R*.86*math.sin(t)) for t in np.linspace(0, math.pi/2-.06, 7)]; m.lathe('gilt', (0, 0, H), c, seg, np.array([.72, .9, 1, 1, 1, 1, 1]))
-    for i in range(10):       # dark vents, as painted
-        a = i*math.tau/10+.3; t = .62; r, z = R*1.03*math.cos(t), H+R*.875*math.sin(t); e = np.array([-math.sin(a), math.cos(a), 0]); f = np.array([math.cos(a)*-.55, math.sin(a)*-.55, .83]); c0 = np.array([r*math.cos(a), r*math.sin(a), z]); m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3][::1], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+    lo, hi = np.array(c[2]), np.array(c[3])
+    for i in range(10):       # dark vents, each flat on the middle of one face of the dome: set on the true curve they stood off its flat faces
+        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); c0 = on((lo+hi)/2)-f*.07+np.cross(e, f)*.015; m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
     z = H+R*.86; m.lathe('gilt', (0, 0, z-.1), [(R*.12, 0), (R*.16, R*.1), (R*.05, R*.22), (R*.09, R*.32), (.02, R*.8)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
+
+
+def seated(P, R, at, edge=.45, most=2.4):
+    """Where a tower stands whole on its roof: the nearest spot whose edge is `edge` metres inside the walls, a little narrower where the house is. Its corners cut the painted bands of the front when it stood nearer."""
+    g = Polygon(P); at = Point(at)
+    for k in np.arange(1., .44, -.05):
+        I = g.buffer(-(R*k+edge))
+        if not I.is_empty:
+            q = sh.get_coordinates(sh.shortest_line(at, I))[1]
+            if np.hypot(q[0]-at.x, q[1]-at.y) <= most: return float(R*k), (float(q[0]), float(q[1]))
+    return float(R*.45), (at.x, at.y)
+
+
+TURRETS = {}
+def turret(m, P, R, H, at, top, seg=12):
+    r, q = seated(P, R, at); TURRETS[at] = q; m.add(crown(r, H, seg=seg), (*q, top))
 
 
 def shrine(name, l):
@@ -129,10 +149,10 @@ def shrine(name, l):
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
     grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
-    if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); m.add(crown(1.9, 5.6, seg=12), (-17.6, -53.4, top))
-    if name == 'SaintRorisReturn1': m.add(crown(5.6, 14.0), (-24.6, -30.0, top)); m.add(crown(2.9, 8.4, seg=12), (-33.4, -30.6, top))
-    if name == 'ConclaveOne': m.add(crown(3.1, 9., seg=14), (-43.4, -43.4, top))
-    if name == 'Votives': m.add(crown(2.2, 6.4, seg=12), (-27.0, -45.0, top)); m.add(crown(1.6, 4.2, seg=12), (-26.4, -63.0, top))
+    if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); turret(m, P, 1.9, 5.6, (-17.6, -53.4), top)
+    if name == 'SaintRorisReturn1': turret(m, P, 5.6, 14., (-24.6, -30.0), top, 16); turret(m, P, 2.9, 8.4, (-33.4, -30.6), top)
+    if name == 'ConclaveOne': turret(m, P, 3.1, 9., (-43.4, -43.4), top, 14)
+    if name == 'Votives': turret(m, P, 2.2, 6.4, (-27.0, -45.0), top); turret(m, P, 1.6, 4.2, (-26.4, -63.0), top)
     c = Polygon(inset(P, 1.3)).buffer(0)
     rng = plan.rnd(name, 'pots')
     for _ in range(60):
@@ -154,7 +174,7 @@ def stonehall(l):
     for g in (-1, 1):
         a, b = (q(-Lh/2, -W/2, 0), q(Lh/2, -W/2, 0)) if g < 0 else (q(Lh/2, W/2, 0), q(-Lh/2, W/2, 0)); F = Face([*a[:2], foot], [*b[:2], foot], [*a[:2], ev], [*b[:2], ev]); holes = []
         for s in np.linspace(2.4, Lh-2.4, 4):
-            o = outline('round', s, 7.0-foot-.4, 1.3, 1.9, 3); holes.append(o); opening(m, F, o, .5, 'glyph', rect=lambda uv: cell(OPEN['win_amber'], uv))
+            o = outline('round', s, 7.0-foot-.4, 1.3, 1.9, 3); holes.append(o); opening(m, F, o, .5, 'glyph', rect=lambda uv: cell(OPEN['win_amber'], uv)); band(m, F, o, .24, .14, 'trim', TRIM['key'][:2], skipbase=False)
         panel(m, F, 'glyph', holes, tint=tc)
         for s in np.linspace(.6, Lh-.6, 5): fin(m, F, s, 1.0, .75, 0, ev-foot-.6, .3, 'glyph')
         k = Lh/4; m.quad('trim', F.at(0, ev-foot-.75, .2), F.at(Lh, ev-foot-.75, .2), F.at(Lh, ev-foot, .2), F.at(0, ev-foot, .2), [(0, .6875), (k, .6875), (k, .875), (0, .875)]); m.quad('trim', F.at(0, ev-foot-.75), F.at(Lh, ev-foot-.75), F.at(Lh, ev-foot-.75, .2), F.at(0, ev-foot-.75, .2), [(0, .69), (k, .69), (k, .7), (0, .7)], .5)
@@ -233,6 +253,7 @@ def gablehall(l):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         dd = math.hypot(x1-x0, y1-y0); A_, B_, C_, D_ = at(s0+x0, y0, out+ov), at(s0+x1, y1, out+ov), at(s0+x1, y1, -back), at(s0+x0, y0, -back); m.quad('tile', B_, A_, D_, C_, [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)] if x0 < 0 else [(0, (run+dd)/k), (0, run/k), ((back+out+ov)/k, run/k), ((back+out+ov)/k, (run+dd)/k)][::1]); run += dd
         va, vb = TRIM['blue'][:2]; m.quad('trim', at(s0+x0, y0-.40, out+ov), at(s0+x1, y1-.40, out+ov), at(s0+x1, y1+.05, out+ov), at(s0+x0, y0+.05, out+ov), [((run-dd)/4, va), (run/4, va), (run/4, vb), ((run-dd)/4, vb)], .95); m.quad('wood', at(s0+x0, y0-.05, -.5), at(s0+x1, y1-.05, -.5), at(s0+x1, y1-.05, out+ov), at(s0+x0, y0-.05, out+ov), None, .5)
+    m.poly(wall, [at(s0+x, y-.06, -back+.25) for x, y in pts]); m.poly(wall, [at(s0+x, y-.06, -back+.25) for x, y in pts[::-1]])          # the range is lower than the cross roof, so its far end is closed too
     m.beam('tile', at(s0, H+rise+.06, out+ov), at(s0, H+rise+.06, -back+1.), .34, .24, .9)
     shell.spire(m, at(s0, H+rise+.1, out+ov-.12), 1.5)
     # Porch: a tiled lean-to on posts with its own small gable over the door.
@@ -301,7 +322,7 @@ def cistern():
         for q, r in zip(p, p[1:]): m.quad('water', q-w, q+w, r+w, r-w, None, 1.); m.quad('water', q+w, q-w, r-w, r+w, None, 1.)
     for a in (math.pi*.5, math.pi*1.05, math.pi*1.95):
         c = np.array([5.1*math.cos(a), 5.1*math.sin(a), -.2]); m.box('glyph', c, (2.3, .75, .52), a+math.pi/2, .9, 1., 'b'); m.box('ashlar', c+[0, 0, .52], (2.5, .9, .16), a+math.pi/2); m.solid(c+[0, 0, .3], (2.4, .85, .7), a+math.pi/2)
-    m.solid((0, 0, .3), (6.6, 6.6, 1.0)); m.solid((0, 0, 2.), (3.2, 3.2, 3.6)); return m
+    [m.hull([(r*math.cos(a), r*math.sin(a), z) for a in A[:-1] for r, z in q]) for q in (((3.52, -.2), (3.52, .8)), ((1.85, .3), (1.8, 2.4)), ((1.4, 2.4), (1.4, 3.72)))]; return m          # solid as it is drawn: eight sided
 
 
 def pool():
@@ -320,6 +341,8 @@ def pool():
             i = g*(w-.27); m.quad('ashlar', *f([(p, o, za+.60), (q, o, zb+.60), (q, o, zb+.74), (p, o, za+.74)]), u(.25, .32), 1.); m.quad('ashlar', *f([(p, o, za+.74), (q, o, zb+.74), (q, i, zb+.74), (p, i, za+.74)]), u(.5, .67), 1.1); m.quad('ashlar', *f([(q, i, zb+.60), (p, i, za+.60), (p, i, za+.74), (q, i, zb+.74)]), u(.25, .32), .9); m.quad('ashlar', *f([(p, i, za+.60), (q, i, zb+.60), (q, o, zb+.60), (p, o, za+.60)]), u(.5, .6), .5)
     for x in (-1, 1):
         for g in (-1, 1): e = (x*(R+1.2), g*w, -.1); m.box('ashlar', e, (.46, .46, 1.38), 0, .95, .94, 'b'); m.box('trim', (e[0], e[1], 1.28), (.54, .54, .16), 0, 1., .9, '', [(0, .57), (.14, .57), (.14, .61), (0, .61)]); m.solid((e[0], e[1], .55), (.46, .46, 1.5))
+    m.hull([(R*math.cos(a), R*math.sin(a), z) for a in A[:-1:2] for z in (-.3, -.02)])          # a floor a hand under the water, and the rim: nobody steps through either
+    for a, b in zip(A[:-1:2], A[2::2]): m.hull([(r*math.cos(q), r*math.sin(q), z) for q in (a, b) for r in (R-.15, R+.45) for z in (-.2, .42)])
     return m
 
 

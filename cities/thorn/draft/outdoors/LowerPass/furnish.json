@@ -1,24 +1,13 @@
 {
  "room": "LowerPass",
  "about": "water for the gate",
- "table": "4458346f72b7",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "crates-1-goods",
    "role": "goods",
    "put": {
     "on": "crates-1"
-   },
-   "goods": "stores",
-   "owner": "the gate watch",
-   "amount": "some",
-   "why": "left on the crate while the rest is carried"
-  },
-  {
-   "id": "crates-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "crates-2"
    },
    "goods": "stores",
    "owner": "the gate watch",
