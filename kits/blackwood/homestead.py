@@ -464,16 +464,16 @@ def firebox(f):
   for s in (-1,1):
    q=[(s*mouth,FRONT,low),(s*inner,Y,low),(s*inner,Y,top),(s*mouth,FRONT,top)];f.face('smoked',q if s>0 else q[::-1])
   return
- # Soot is thickest at the back and low in the corners: the bricks there are black, and those by the mouth and the crown keep some red.
+ # Soot has blacked the back and the cheeks, course by course, up to the crown: the top course alone keeps its red.
  r=random.Random(f.key+' firebox');inside='shadow'
  B('shadow',0,Y-.006,(low+top)/2,2*inner+.02,.012,top-low,.001)
  for j in range(7):
   z=low+.092+j*.18
   cut=[-1,*[(-1+2*(i+(.5 if j%2 else 0))/3) for i in range(1-j%2,3)],1]
-  for a,b in zip(cut,cut[1:]):B('smoked' if j>5 or j==5 and r.random()<.5 else inside,(a+b)/2*inner,Y+.012+r.uniform(0,.006),z,(b-a)*inner-.007,.03,.172,.004)
+  for a,b in zip(cut,cut[1:]):B('smoked' if j>5 else inside,(a+b)/2*inner,Y+.012+r.uniform(0,.006),z,(b-a)*inner-.007,.03,.172,.004)
   for s in (-1,1):
    for a,b in ((0,.5),(.5,1)) if j%2 else ((0,.28),(.28,.78),(.78,1)):
-    m='smoked' if b==1 or j>4 and r.random()<.6 else inside
+    m='smoked' if j>5 else inside
     P=lambda k:(s*(inner+(mouth-inner)*k),Y+(FRONT-Y)*k)
     q=[(*P(b),z-.09),(*P(a),z-.09),(*P(a),z+.09),(*P(b),z+.09)];f.face(m,q if s>0 else q[::-1])
  # A cast plate leans against the back, its rim moulded; soot lies on the hearthstone before it.

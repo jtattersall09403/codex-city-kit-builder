@@ -95,11 +95,11 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 **Built into the rooms, and cured in the kit** (each in the piece's own maker, so every room and city that uses it has it)
 
 - **Ring, `RuctionHall`** (`kits/blackwood/pitworks.py`, new): two-tier plank stands in three of the watchers' bays, where there was a flat bench; a plank step behind the rail in five, so a second row sees; the bell that starts a bout, on the challenger's pier. Which bays is said in `undercroft.json`. The rail, the fighters' hooks and the barred counter were there before; the straw post, the weapon rack and the tally board are held furniture or already made, so none was built in.
-- **Hold, `SaltHold`** (`kits/blackwood/hold.py`): an empty stowage stall aft, past the mast, its posts grooved and its boards lifting out, and a rack slung under the beams with two spare poles lashed to it. A hold asks for them with `stowage` in `holds.json`; no other boat does yet.
+- **Hold, `SaltHold`** (`kits/blackwood/hold.py`): an empty stowage stall aft, past the mast, its posts grooved and its boards lifting out, and a rack slung under the beams with two spare poles lashed to it. A hold asks for them with `stowage` in `holds.json`; no other boat does yet. In every hold the knees are grown ones now, bolted under the beam and down the frame; they were straight sticks that ended in the air. The iron collars of the mast are shut against it.
 - **Forge, `SmithyShop`** (`smithy.py`): the hood is laid brick on a stone kerb, hollow and black inside, with two iron straps. It was one flat-sided block.
 - **Hearths of all the homes** (`homestead.py`): a firebox with a black back, splayed cheeks and an iron plate. The back was clean brick near the face of the arch and read as a doorway bricked up. A folded strip in eight chimney hoods is gone.
 - **Back walls of 27 homes** (`district.py`): the rear bay a stair climbs across is solid inside, and now outside too.
-- **The five houses by the castle** (`shopfloor.py`, `wardrooms.py`): the window sill rests on the fitted desk; it came through it. The arcade's glass stands near the room, leaded, with no brick seen behind it.
+- **The five houses by the castle** (`shopfloor.py`, `wardrooms.py`): the window sill rests on the fitted desk, which is as long as the stone; it came through it. The arcade's glass stands near the room, leaded, with no brick seen behind it.
 - **Hangings of the Lodges** (`reedrooms.py`): the worked lozenges are sewn to the cloth; they floated off it, with one side, and are cut at each crease so none sinks in.
 
 | Built in | Held piece tried first | Why it did not serve |
@@ -114,6 +114,8 @@ They were judged by the shape and size in the held list, which has no pictures.
 
 **Left at 90**
 
+- In `RuctionHall` the plaster strips beside the arches are smooth and flat, and the bays' brick is bare of soot and damp.
+- The rope lashings of the Lodges are flat strips with gaps between the turns, seen close by.
 - In 16 rooms a stretch of wall 2.4 to 5.3 m long is bare at eye height, and the check passes over it: it counts a window on the floor above or below as if it were in that wall. `CouncilSeat`, `HearingHall` and 14 homes; the longest are in `HearingHall` (5.3 m), `Home25` and `Home26` (4.1 m).
 - The forge in `SmithyShop` has no bed of coals.
 - In `RuctionHall` the fighters' rack stands by the foot of the stairs, partly behind the rail from some seats.

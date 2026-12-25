@@ -133,11 +133,19 @@ def rake(f,w,d):
     for y in (.386,d-.226):
         f.box('oak',0,y,6.15+FALL*y-.211,2*w,.217,.225,.012)
 
-def ledge(f,clerk):
+def ledge(f,clerk,*,window=None):
     # Fitted sill desks. The clerk writes at a sloped folio board. The
     # household of the factor has a broader rail with pigeonholes below.
     B=f.box
     width=1.672 if clerk else 1.937
+    # `window`: where the middle of the window's sill lies. The desk is as long as it must be to carry both ends of that stone.
+    if window is not None:
+        near=min(-width/2,window-.80) if window<0 else -width/2;far=max(width/2,window+.80) if window>0 else width/2
+        with f.at((near+far)/2):return ledge_of(f,clerk,far-near,-(near+far)/2+window)
+    return ledge_of(f,clerk,width,0)
+
+def ledge_of(f,clerk,width,folio):
+    B=f.box
     for s in (-1,1):
         x=s*(width/2-.119)
         B('oak',x,.453,.455,.122,.125,.908,.008)
@@ -147,10 +155,10 @@ def ledge(f,clerk):
         t=-.188
         axes=np.array([[1.,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])
         # The folio board butts the sill and falls towards the clerk, its lip past the desk's edge.
-        with f.at(0,.624,.951,axes=axes):
+        with f.at(folio,.624,.951,axes=axes):
             for i in (-1,0,1):B('cedar',.457*i,0,0,.455,.29,.05,.006)
             B('oak',0,.129,.033,1.421,.034,.05,.004)
-        for x in (-.612,.612):B('iron',x,.706,.855,.052,.06,.087,.006)
+        for x in (-.612,.612):B('iron',folio+x,.706,.855,.052,.06,.087,.006)
     else:
         for i in range(-2,3):
             B('cedar',i*.339,.506,.52,.047,.206,.609,.004)
@@ -251,7 +259,7 @@ class Quarters:
             with f.at(x,0,H):
                 if x==self.screen:gallery(f)
                 else:paired(f)
-        with f.at(-self.door+side*.34,-.064):ledge(f,self.clerk)
+        with f.at(-self.door+side*.34,-.064):ledge(f,self.clerk,window=-side*.34)
         shopfloor.deck(f,-w+.07,w-.07,.141,self.line,H)
         for a,b in ((-w+.07,self.start+.904),(self.start+self.run,w-.07)):
             shopfloor.deck(f,*sorted((side*a,side*b)),self.line,d-.02,H)

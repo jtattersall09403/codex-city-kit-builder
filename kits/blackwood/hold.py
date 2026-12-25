@@ -333,6 +333,23 @@ def rack(f,H,xs,y0,y1):
  f.hit((a+b)/2,(y0+y1)/2,z+.05,b-a+.22,y1-y0+.1,.14)
 
 
+def knee(f,x,s,face,top,arm,leg):
+ """A grown knee: one arm bolted up under the beam, one leg down the frame, thick in the bend. It fills the corner and ends on wood at both ends.
+
+ face(z) is how far out the frame's inner side stands; top is the beam's underside."""
+ def at(d,z):return s*(face(z)-d),z
+ rows=[((arm,top+.02),(arm,top-.055)),((arm*.55,top+.02),(arm*.58,top-.105)),((-.03,top+.02),(arm*.33+.02,top-.19)),
+       ((-.03,top-leg*.55),(.075,top-leg*.60)),((-.03,top-leg),(.040,top-leg))]
+ rings=[]
+ for out,inn in rows:
+  (y,z),(v,u)=at(*out),at(*inn);rings.append([(x-.062,y,z),(x+.062,y,z),(x+.062,v,u),(x-.062,v,u)][::s])
+ f.loft('drift',rings,(f.r.random(),f.r.random()))
+ if f.lod:return
+ for d,z in ((arm*.82,top-.055),(arm*.62,top-.09)):
+  y,_=at(d,z);f.beam('iron',(x,y,z-.012),(x,y,z+.03),.034,rounds=6)
+ y,z=at(.05,top-leg*.86);f.beam('iron',(x,y+s*.02,z),(x,y-s*.016,z),.034,rounds=6)
+
+
 def cargo(f,spec):
  fitted=spec.get('fittedSides',False)
  open_rungs=spec.get('openRungs',False)
@@ -467,10 +484,11 @@ def cargo(f,spec):
     if j in (2,4,6):
      y=p(z)[1]
      f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
-   f.beam('drift',(x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125,.011,hit=fitted)
+   knee(f,x,s,lambda t:fw(t)-.079,H-.112,.30 if salt else .45,.42 if salt else .56)
+   if fitted:f.hit_beam((x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125)
    if salt:
-    # The post hangs plumb, so its foot sets how far out it may stand.
-    B('cedar',x,s*(min(w-.142,width(x,1.284)-.058)),1.54,.101,.115,.512,.009)
+    # The post hangs plumb from the knee, so its foot sets how far out it may stand.
+    B('cedar',x,s*(min(w-.142,width(x,1.284)-.058)),(1.284+H-.25)/2,.101,.115,H-.25-1.284,.009)
  for x,t in [(start,-1),(end,1)]:
   f.hit(x,0,H/2,.149,2*width(x,H),H)
   for z,v in zip(heights,heights[1:]):
@@ -489,7 +507,7 @@ def cargo(f,spec):
  f.turn('oak',mast,0,[(-.031,r+.012),(H+.027,r)],12)
  f.hit(mast,0,H/2,2*r,2*r,H)
  for z in (.241,H-.217):
-  f.turn('iron',mast,0,[(z,r+.034),(z+.024,r+.046),(z+.121,r+.043),(z+.128,r+.024)],14)
+  f.turn('iron',mast,0,[(z,r-.012),(z+.001,r+.034),(z+.024,r+.046),(z+.121,r+.043),(z+.128,r+.024),(z+.129,r-.012)],14)          # shrunk on: it shuts against the mast
   if not f.lod:
    for j in range(10):
     with f.at(mast,0,z+.064,j*tau/10):
@@ -509,7 +527,7 @@ def cargo(f,spec):
  # Backplate on the aft face of the mast, held by two shrunk hoops.
  with f.at(mast+r+.277,0,0,pi/2):lamp(f,0,0,1.318)
  for z in (.987,1.673):
-  f.turn('iron',mast,0,[(z,r+.024),(z+.062,r+.023)],13)
+  f.turn('iron',mast,0,[(z,r-.012),(z+.001,r+.024),(z+.061,r+.023),(z+.062,r-.012)],13)
  for s in (-1,1):
   B('cedar',xh,yh+s*.824,H-.021,2.176,.131,.156,.011,hit=open_rungs)
   B('iron',xh,yh+s*.774,H-.05,2.19,.049,.088,.007)

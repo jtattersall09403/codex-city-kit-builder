@@ -21,7 +21,7 @@ class Returns(unittest.TestCase):
             for lod in (0,1):
                 f=Fabric('Woven',lod,profile='game')
                 # The fabric is independent of the supporting rod, tassels and dye.
-                with patch.object(reedrooms,'stick'),patch.object(reedrooms,'lash'),patch.object(reedrooms,'rhomb'),patch.object(f,'turn'):
+                with patch.object(reedrooms,'stick'),patch.object(reedrooms,'lash'),patch.object(reedrooms,'sewn'),patch.object(f,'turn'):
                     reedrooms.banner(f,.13,.16,3.53,.497,1.416,trim)
                 face='madder' if trim=='madder' else 'lozenge'
                 self.assertEqual(set(f.faces),{'straw',face})
