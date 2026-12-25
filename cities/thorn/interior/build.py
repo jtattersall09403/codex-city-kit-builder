@@ -36,6 +36,7 @@ def fabric(c):
     for r in c.rooms:
         over = [x.poly for x in c.rooms if .5 < x.z-r.z-r.h+.5 < 1.6 and x.poly.intersects(r.poly)]
         if over: r.info['above'] = sh.union_all(over)
+    for h in {id(h): h for r in c.rooms for w_ in r.holes for h in w_ if h.kind == 'link' and h.h0+h.t*.85 < max(0., h.data.get('rise', 0))+1.87}.values(): h.w += .2          # a low arch closes at the height of a person's shoulders: it is wider, so that he still goes through
     for r in c.rooms:
         n0 = len(c.solids); look = programme.look(c, r); r.look = look; name = r.id.replace('.', '_'); q = dict(shells.STYLE[r.style], **look)
         ce, top = shells.ceiling(r, look); spring = top
@@ -53,7 +54,7 @@ def fabric(c):
             m, sol = shells.stair(r, st, look); emit(c, f'{name}_Stair{r.stairs.index(st)}', m, o)
             for a, b, p, e, z0, z1 in sol:          # its parapet, as a sloped wall
                 if q['rib'] in ('beam', 'reeds') or math.dist(a, b) < .3: continue
-                w_ = (np.asarray(a)-p)/math.dist(a, p); K = [[*(np.asarray(k_)+w_*y_), zz+h_] for h_ in (0., .86) for k_, zz in ((a, z0), (b, z1)) for y_ in (.05, -.12)]; c.solids.append(np.array(K)-o)
+                w_ = (np.asarray(a)-p)/math.dist(a, p); K = [[*(np.asarray(k_)+w_*y_), zz+h_] for h_ in (0., .86) for k_, zz in ((a, z0), (b, z1)) for y_ in (.05, -q.get('parapet', .12))]; c.solids.append(np.array(K)-o)
             for a, b, p, e, z0, z1 in sol: d0, d1 = (z0-.3, z1-.35) if not st.solid else (st.z0-.05,)*2; c.solids.append(np.array([[*a, z0], [*p, z0], [*b, z1], [*e, z1], [*a, d0], [*p, d0], [*b, d1], [*e, d1]])-o)          # a stair walled in below is solid to the floor
             for x, (t, z, _) in enumerate(st.treads):          # landings, and the open steps at the foot
                 if x < st.open: c.slab(sh.affinity.translate(Polygon(t), -o[0], -o[1]), st.z0-o[2], z-o[2])
@@ -105,6 +106,15 @@ def solid_room(c, r, top, o):
                 s0, h0, s1, h1 = g.bounds; p, q = r.spot(i, s0), r.spot(i, s1); w = -r.inward(i)*.25; k = Polygon([p, q, q+w, p+w]).buffer(0); c.slab(mv(k), z+h0, z+h1)
 
 
+def landing(c, r, a, near, o, body=.32):
+    """Where a person who comes in stands: a metre in, or the nearest place to it where nothing solid of the room is within a body's width."""
+    z = r.z-o[2]; low = [np.asarray(P, float) for P in c.solids]; low = [sh.geometry.MultiPoint(P[:, :2]).convex_hull for P in low if P[:, 2].max() > z+.32 and P[:, 2].min() < z+1.8]
+    free = r.floor.difference(sh.affinity.translate(sh.union_all([g.buffer(body, quad_segs=3) for g in low]), o[0], o[1])).buffer(0); p = Point(a)
+    parts = [g for g in sh.get_parts(free) if g.area > .02 and g.distance(Point(near)) < .5]          # on the door's side of whatever stands there
+    if not parts or any(g.contains(p) for g in parts): return a
+    g = min(parts, key=p.distance); return np.array(sh.shortest_line(g, p).coords[0]) if g.distance(p) > .1 else a
+
+
 def doors(c, r, o):
     """The street door seen from inside: its leaf in the opening, and where a person arrives."""
     for i in range(r.n):
@@ -112,7 +122,7 @@ def doors(c, r, o):
             if h.kind != 'door': continue
             arch = dict(shells.STYLE[r.style], **getattr(r, 'look', {}))['arch']; w, t = round(h.w, 2), round(h.t, 2); kind = 'Great' if w > 1.6 else dict(pointed='Dres', round='Keep').get(arch, 'Plank'); kind = 'Velothi' if r.style == 'velothi' else kind; name = f'Door{kind}{"" if kind != "Great" else arch.title()}_{round(w*100)}x{round(t*100)}'
             if name not in c.pieces: c.pieces[name] = fittings.door(kind, arch, w, t)
-            at = np.append(r.spot(i, h.s, -.26), r.z+h.h0)-o; yaw = r.yaw(i); c.put(name, at, yaw, kind='DOOR', slot=h.ref); a = r.spot(i, h.s, 1.0)
+            at = np.append(r.spot(i, h.s, -.26), r.z+h.h0)-o; yaw = r.yaw(i); c.put(name, at, yaw, kind='DOOR', slot=h.ref); a = landing(c, r, r.spot(i, h.s, 1.0), r.spot(i, h.s, .4), o)
             c.doors.append(dict(slot=h.ref, room=r.id, at=at.round(3).tolist(), yaw=yaw, arrival=[*(np.append(a, r.z)-o).round(3).tolist(), yaw], width=w, height=t))
 
 

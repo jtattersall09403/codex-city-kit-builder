@@ -265,7 +265,11 @@ def look(c, r):
         elif r.style in ('timber', 'reed'):
             t = np.array(q.get('tint', (1., 1., 1.))); q['tint'] = t*np.array([(1., .93, .84), (.86, .92, .84), (1.05, 1., .92), (.88, .8, .74)][n % 4]); q['knee'] = [.55, 1.15, .85, 1.35][n % 4]
         elif q.get('field') == 'lime' or r.style == 'imperial': q['tint'] = np.array(W[SHADE[(base+3*n) % 10]]); q['field'] = 'lime' if n % 3 else q.get('field', 'rubble')
-    return q
+    q.update(CLOSE.get(r.id, {})); return q
+
+
+# Where a way beside a stair or a rail is only as wide as a person, the wall there has no stone foot to stand in it.
+CLOSE = {'Canal06.0.1': dict(out=0.), 'ResinShop.2.0': dict(parapet=.07), 'ResinShop.2.1': dict(out=0., band=None)}
 
 
 QUAY = dict(DockTavern=1, MothBond=1, SaltriceQueen=1, HideStore=2, MerchantHall=5, ThornPalace=3, Vicecanons=3, TearFactors=3, OldKeep=1, Nine=3, WestForge=1)

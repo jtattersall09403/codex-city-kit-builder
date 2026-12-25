@@ -423,6 +423,9 @@ def tries(r, w, tall, off):
             for s in dict.fromkeys([round(v, 2) for v in ((a+b)/2, a+w/2, b-w/2)]): yield i, s, b-a
 
 
+SLIDE = {('Canal04.0.0', 'stove'): .10}          # a fitting that leaves too narrow a way past it goes this far along its wall
+
+
 def put(c, r, F, q, within=None):
     """Stand a fitting against a free wall, or keep that wall and floor for the furnishing. True when it fits."""
     kind = q['fit']; K = KIT.get(kind); W0 = q['w'] or (K[1] if K else 1.5); D = q['d'] or (K[2] if K else .8); G = q['clear'] if q['clear'] is not None else (K[3] if K else .6); T_ = q['tall'] if q['tall'] is not None else (K[4] if K else (q['h'] or 1.) > 1.45); off = q.get('off', 0.)
@@ -431,7 +434,7 @@ def put(c, r, F, q, within=None):
         best = _seek(r, F, q, W, D, G, T_, off, within)
         if best: break
     else: return kind == 'hearth' and q['use'] == 'cook' and put(c, r, F, dict(q, fit='stove', role='hearth'), within)      # a small room cooks on a small hearth
-    _, i, s, foot, key, use = best; at = np.append(r.spot(i, s, off), r.z)-c.origin; yaw = r.yaw(i); F.block.append(foot) if D > .2 else F.keep.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind'); name = None
+    _, i, s, foot, key, use = best; s += SLIDE.get((r.id, kind), 0.); at = np.append(r.spot(i, s, off), r.z)-c.origin; yaw = r.yaw(i); F.block.append(foot) if D > .2 else F.keep.append(foot); F.keys.append(key); r.claim(i, s-W/2-.04, s+W/2+.04, 'fitting' if not off else 'behind'); name = None
     if kind: name = piece(c, r, kind, W); c.put(name, at, yaw)
     mark(c, r, q, r.spot(i, s, off+D/2), yaw, (W, D), name, i, foot, use)
     if q['role'] == 'berth': m = r.spot(i, s, D+.47); c.reserves.append(dict(role='wake', use=None, room=r.id, position=[*(np.append(m, r.z)-c.origin).round(3).tolist(), round(yaw, 4)], extent=[.95, .95, 1.86], fitting=None, note='', wall=i, area=None))

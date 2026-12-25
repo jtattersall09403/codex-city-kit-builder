@@ -183,8 +183,8 @@
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[9.495,436.811,235.2],"yaw":2.10685,"scale":1.0,"section":"Canal02Return1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[70.546,452.357,192.5],"yaw":2.89225,"scale":1.0,"section":"Canal02Return1"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[394.912,13.677,192.5],"yaw":-0.0,"scale":1.0,"section":"Canal02Return1"}
-{"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-73.651,13.677,192.5],"yaw":-0.0,"scale":1.0,"section":"Canal02Return1"}
-{"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-389.582,335.19,192.5],"yaw":2.89225,"scale":1.0,"section":"Canal02Return1"}
+{"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-353.651,13.677,192.5],"yaw":-0.0,"scale":1.0,"section":"Canal02Return1"}
+{"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[3.208,399.093,192.5],"yaw":-1.82014,"scale":1.0,"section":"Canal02Return1"}
 {"mesh":"ARGThoInBasin_dres","type":"STAT","slot":null,"position":[-384.156,317.502,287.0],"yaw":2.89225,"scale":1.0,"section":"Canal02Return1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[-202.994,13.677,453.6],"yaw":-0.0,"scale":1.0,"section":"Canal02Return1"}
 {"mesh":"ARGThoInCorbel_dres","type":"STAT","slot":null,"position":[17.513,216.73,453.6],"yaw":-1.5708,"scale":1.0,"section":"Canal02Return1"}
@@ -313,7 +313,7 @@
 {"mesh":"ARGThoInCanal04_0_1_Over","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal04"}
 {"mesh":"ARGThoInCanal04_0_1_Guard","type":"STAT","slot":null,"position":[0.0,0.0,0.0],"yaw":-0.0,"scale":1.0,"section":"Canal04"}
 {"mesh":"ARGThoInDoorDres_130x250","type":"DOOR","slot":"Canal04.0.door","position":[-67.144,-8.029,0.0],"yaw":0.57443,"scale":1.0,"section":"Canal04"}
-{"mesh":"ARGThoInStove_dres_30","type":"STAT","slot":null,"position":[24.866,-45.901,0.0],"yaw":0.57443,"scale":1.0,"section":"Canal04"}
+{"mesh":"ARGThoInStove_dres_30","type":"STAT","slot":null,"position":[18.989,-42.097,0.0],"yaw":0.57443,"scale":1.0,"section":"Canal04"}
 {"mesh":"ARGThoInOwn_chevron_any_60","type":"STAT","slot":null,"position":[243.963,-106.831,0.0],"yaw":-1.92393,"scale":1.0,"section":"Canal04"}
 {"mesh":"ARGThoInLamp_thorn","type":"STAT","slot":null,"position":[-205.052,161.79,136.5],"yaw":3.1378,"scale":1.0,"section":"Canal04"}
 {"mesh":"ARGThoInCorbelLow_dres","type":"STAT","slot":null,"position":[-74.684,18.531,441.0],"yaw":-0.26835,"scale":1.0,"section":"Canal04"}

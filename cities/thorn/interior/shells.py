@@ -567,7 +567,7 @@ def stair(room, st, look=None):
             if s0 < ln: c, d = p+u*s0, a+u*s0; zz = zs-.34+s0/g*rise; k = TILE['boards']; q4 = [[*c, zz], [*d, zz], [*b, B[1]], [*r, B[1]]]; m.quad(side if stone else 'boards', *(q4 if cw > 0 else q4[::-1]), None, .6)
             if s0 < ln-.3: path(m, 'trim' if stone else 'beam', [[*(d+w*.004), zz+.07], [*(b+w*.004), B[1]+.07]], .16, .035, T('mould') if stone else None, .92, normal=np.array([*w, 0.]))          # the string that carries the flight
         # parapet or rail on the open side
-        t = .12
+        t = q.get('parapet', .12)
         if x == 0 and st.open: a, p, zs, ln, n = a+u*g*st.open, p+u*g*st.open, zs+rise*st.open, ln-g*st.open, n-st.open
         if stone:
             H = .82; lo = np.array([[*(a+w*-t), zs], [*a, zs]]); k0, k1 = (0., ln)
