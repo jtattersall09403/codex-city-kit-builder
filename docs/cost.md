@@ -23,13 +23,13 @@ Gideon was walked in the game at the same spots before and after its streets wer
 
 ## The budget
 
-**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps and leaves as they are:
+**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps (61 in one of its views) and leaves as they are:
 
 | In the heaviest view | Everything placed | Of that, your kit |
 |---|---|---|
 | Draws, once we have joined what stands close together | 1,750 | 750 |
 | Triangles | 1.45 M | 1.0 M |
-| Lit lamps | 40 | 40 |
+| Lit lamps | 60 | 40 |
 | Lamps outdoors that cast shadows | none | none |
 | Layers of leaves, cloth and other cut-out cards over the picture | 90 | |
 | Textures | 330, 2048 at most | 90 |
@@ -42,7 +42,7 @@ Counted on 25 December with everything in them, dressing, lamps and the world's 
 | **Helstrom, the bar** | 1,740 | 0.97 M | 40 | 89 |
 | Tsonac | 1,634 | 1.42 M | 29 | 33 |
 | Ysan | 657 | 0.39 M | 10 | 1 |
-| Gideon, over it in triangles and lamps | 1,619 | 2.34 M | 58 | 3 |
+| Gideon, over it in triangles | 1,619 | 2.34 M | 58 | 3 |
 
 `python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
 
@@ -87,7 +87,7 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 `nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. A few landmarks and whole buildings carry `big=True` in their row to `nif.write`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
 
-**Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 1.0 M.
+**Gideon is the one known exception.** Its kit has 1.6 M triangles in its heaviest view, and 2.34 M with everything placed: 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The excess costs under 0.8 ms a frame by the walk of 23 December. The next walk of the game decides: if Gideon runs slower there than Helstrom and Jal-Veesa, its blocks are cut. Every new city is made inside 1.0 M for its kit and 1.45 M in all.
 
 ## What our side does, so you do not
 
