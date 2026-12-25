@@ -255,7 +255,7 @@ def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True,
     f = C.p(name+'Boards'); g = [(x0, x1, y0, y1)] if not hole else [(x0, hole[0], y0, y1), (hole[0], x1, y0, hole[2]), (hole[0], x1, hole[3], y1), (hole[1], x1, hole[2], hole[3])]
     if hole: [_q(m, 'spar', [V3(a, c, z+.045), V3(a, d, z+.045), V3(b, d, z+.045), V3(b, c, z+.045)], [(0, .1), (1, .1), (1, .12), (0, .12)], .12, [V3(0, 0, -1)]*4) for a, b, c, d in g if b-a > .02 and d-c > .02]          # no light between the boards
     for i, (a, b, c, d) in enumerate(g):
-        if b-a > .05 and d-c > .05: boards(f, (a, c), (1, 0), (0, 1), b-a, d-c, top, .26, .05, .84, seed+i, .008, 0., under=False, pegs=False); C.solid(((a+b)/2, (c+d)/2, top-.16), (b-a+.02, d-c+.02, .32))
+        if b-a > .05 and d-c > .05: boards(f, (a, c), (1, 0), (0, 1), b-a, d-c, top-.008, .26, .05, .84, seed+i, .008, 0., under=False, pegs=False); C.solid(((a+b)/2, (c+d)/2, top-.16), (b-a+.02, d-c+.02, .32))
 
 
 def stair(C, name, x, y, L, z0, z1, w=1.0, dir=1, rail=-1, along='y', treads=None):

@@ -23,10 +23,10 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 | --- | --- | --- |
 | Placements | 209, and 21 dressed things in `draft/outdoors` | 231 in four cells |
 | Models | 84, and 46 far models | 120 |
-| Triangles | 148,733 | 158,723 in all; 63,000 to 73,000 a cell |
+| Triangles | 148,813 | 158,680 in all; 63,000 to 73,000 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
-| Model files in `work/Thornmoth/Data` | 204 in all, far models among them | |
+| Model files | 84 in `work/Thornmoth/Data`, 46 far ones in `work/Thornmoth/LOD` | 120 in `work/Thornmoth/Data`, folder `rooms` |
 | Collision | 316 boxes, 128 hulls | 190 boxes |
 | Lamps | 12 and the forge fire; 8 cast light | 18, one light a fixture |
 | Rooms | | 5 in 4 cells: the captain's house and the room over the gate share `MothCaptain` |
@@ -53,7 +53,7 @@ The wall's outer foot, the yard at 10.29, the outlines, floors and door ids of t
 
 | | Has | May have |
 | --- | --- | --- |
-| Outside, triangles | 148,733 | 150,000 |
+| Outside, triangles | 148,813 | 150,000 |
 | Sheets | 12, four its own (`bond`, `court`, `reed`, `spar`) | 12, six its own |
 | Draws of the fort, once joined | 66 | 200 |
 | Lamps outside | 12, and the forge fire | 12 |
@@ -88,6 +88,8 @@ Small faults, none of them broken:
 
 ## Not checked here
 
-The made models and sheets are on the branch `export/fort-thornmoth`, sent by `python tools/export.py push fort-thornmoth work/Thornmoth/Data`, with the commit they were made at and the hash of each file.
+The made models are on two branches, each with the commit it was made at and the hash of every file: `export/fort-thornmoth` has the outside, its far models (`Data/LOD`) and all sheets; `export/fort-thornmoth-rooms` has the rooms, which use the outside's sheets. Both are sent by `tools/export.py push`.
+
+The wall walk is open all round for a body of .22 m radius, by measure; it is 0.44 m wide at its narrowest.
 
 Nothing has been loaded in the game: collision, the ways of people, doors in both directions, light and frame time are for the intake to see. The pictures are the preview's.
