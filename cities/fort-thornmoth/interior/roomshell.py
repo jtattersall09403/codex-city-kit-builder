@@ -273,7 +273,7 @@ def stair(C, name, x, y, L, z0, z1, w=1.0, dir=1, rail=-1, along='y', treads=Non
 def railing(C, name, pts, z, h=1.0):
     m = C.p(name)
     for a, b in zip(pts, pts[1:]):
-        a, b = V3(*a, z), V3(*b, z); L = np.linalg.norm(b-a); n = max(1, round(L/1.1)); [trunk(m, a+(b-a)*t, a+(b-a)*t+V3(0, 0, h+.05), .045, .04, .9, 6) for t in np.linspace(0, 1, n+1)]; trunk(m, a+V3(0, 0, h-.03), b+V3(0, 0, h-.03), .035, .032, 1., 6); q0, q1 = REED.v('mat', .97), REED.v('mat', .03); e = [a+V3(0, 0, .12), b+V3(0, 0, .12), b+V3(0, 0, .86), a+V3(0, 0, .86)]; twoface(m, e, [(0, q0), (L/2, q0), (L/2, q1), (0, q1)], .9)
+        a, b = V3(*a, z), V3(*b, z); L = np.linalg.norm(b-a); n = max(1, round(L/1.1)); [trunk(m, a+(b-a)*t, a+(b-a)*t+V3(0, 0, h+.05), .045, .04, .9, 6) for t in np.linspace(0, 1, n+1)]; trunk(m, a+V3(0, 0, h-.03), b+V3(0, 0, h-.03), .035, .032, 1., 6); trunk(m, a+V3(0, 0, .11), b+V3(0, 0, .11), .034, .031, .92, 5); q0, q1 = REED.v('mat', .97), REED.v('mat', .03); e = [a+V3(0, 0, .12), b+V3(0, 0, .12), b+V3(0, 0, .86), a+V3(0, 0, .86)]; twoface(m, e, [(0, q0), (L/2, q0), (L/2, q1), (0, q1)], .9)
         c = (a+b)/2+V3(0, 0, h/2); C.solid(c, (L, .09, h), math.atan2(*(b-a)[[1, 0]]))
 
 

@@ -34,7 +34,7 @@
   {"id": "g-records", "role": "goods", "put": {"on": "records"}, "goods": "papers", "owner": "the garrison", "amount": "full", "why": "a book for each year the keepers have held the fort"},
   {"id": "crate-u", "piece": "crate", "role": "store", "put": {"fills": "spot-crate-u"}, "why": "unclaimed cloth", "pose": [-2.72, -2.6, 3.299, 3.1416], "form": "ware:OpenCrate"},
   {"id": "barrel-u", "piece": "store barrel", "role": "store", "put": {"fills": "spot-barrel-u"}, "why": "duck feed", "pose": [-3.42, -2.6, 3.299, 3.1416], "form": "ware:OakBarrelStore"},
-  {"id": "hearth", "piece": "fort hearth", "role": "station", "put": {"fills": "spot-hearth"}, "why": "ink freezes in no year here, but paper rots: the fire is for the books", "user": "Heshka", "pose": [-4.66, -2.592, 3.299, 3.1416], "form": "thornmoth:RoomFortHearth"},
+  {"id": "hearth", "piece": "fort hearth", "role": "station", "put": {"fills": "spot-hearth"}, "why": "ink freezes in no year here, but paper rots: the fire is for the books", "user": "Heshka", "pose": [-4.658, -2.592, 3.299, 3.1416], "form": "thornmoth:RoomFortHearth"},
   {"id": "jar-u", "piece": "tall jar", "role": "store", "put": {"fills": "spot-jar-u"}, "why": "oil for the locks", "pose": [-0.98, 2.45, 3.292, 6.2832], "form": "ware:OilJar"},
   {"id": "rope-u", "piece": "fort rope crate", "role": "store", "put": {"fills": "spot-rope-u"}, "why": "Legion rope for the bells", "pose": [-1.801, 2.575, 3.29, 6.2832], "form": "thornmoth:RoomFortRopeCrate"},
   {"id": "casks", "piece": "fort cask rack", "role": "store", "put": {"fills": "spot-casks"}, "why": "seized brandy in the casks, seized blankets over it, all of it entered", "pose": [-4.85, 2.65, 3.29, 6.2832], "form": "thornmoth:RoomFortCaskRack"},

@@ -19,7 +19,7 @@ def _line(line, step):
     Q = np.column_stack([PchipInterpolator(s, P[:, k])(S) for k in (0, 1)]) if len(P) > 2 else np.column_stack([np.interp(S, s, P[:, k]) for k in (0, 1)]); t = np.gradient(Q, axis=0); t /= np.hypot(*t.T)[:, None]; return s, S, Q, np.column_stack((t[:, 1], -t[:, 0]))
 
 
-def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05, lean=OUT, turf=0, back=0.):
+def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), moss=.8, step=.24, solid=True, dip=.05, lean=OUT, turf=0, back=0., land=None):
     import fast_simplification as fs
     r = np.random.default_rng(seed); s, S, Q, N = _line(line, step); B = np.interp(S, s, brow); F = np.interp(S, s, foot); L = S[-1]; end = np.clip(np.minimum(S/3. if ends[0] else 9., (L-S)/3. if ends[1] else 9.), 0, 1)**.7
     top = float(B.max()); low = float(F.min())-1.1; R = np.arange(0, 1.0001, step/max(top-low, 1.5)); H, X = np.meshgrid(R, S, indexing='ij'); z0 = F-1.1; Zz = z0+(B-z0)*H          # rows follow brow and foot
@@ -33,11 +33,18 @@ def face(m, line, brow, foot, seed=1, tris=1200, bed=.85, deep=.8, ends=(1, 1), 
     V = np.stack([Q[None, :, 0]+N[None, :, 0]*d, Q[None, :, 1]+N[None, :, 1]*d, hgt-np.where(H > .985, .12, 0)], -1); a, b = H.shape; i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
     if back:          # the rock goes on behind its brow to the wall that stands on it
         ex = [np.stack([Q[:, 0]-N[:, 0]*back*t, Q[:, 1]-N[:, 1]*back*t, B-.10+(.10+.45*np.abs(_noise(np.stack([S, S*0+t*3, S*0], -1), seed+21, 2.2, 2)))*(1 if t < 1 else .7)], -1) for t in (.28, .62, 1.)]; V = np.concatenate([V[:-1], np.stack(ex)]); a = len(V); i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
+    if land:          # the rock's own back and its two ends, down into the ground behind them: a crest that ends in the air is a hole seen from the hill
+        sunk = lambda e, x, y: np.stack([x, y, np.minimum(e[:, 2]-.12, land(x, y)-.35)], -1); V[-1 if not back else -3:, :, 2] -= ((1-end)*(B-z0)*.45*(1. if back else 0.)); e = V[-1]; V = np.concatenate([V, sunk(e, e[:, 0]-N[:, 0]*.16, e[:, 1]-N[:, 1]*.16)[None]])
+        V[0, :, 2] = np.minimum(V[0, :, 2], land(V[0, :, 0], V[0, :, 1])-.4)          # and its foot, wherever the ground falls away before it
+        t = np.column_stack((-N[:, 1], N[:, 0])); V = np.concatenate([sunk(V[:, 0], V[:, 0, 0]-.16*t[0, 0], V[:, 0, 1]-.16*t[0, 1])[:, None], V, sunk(V[:, -1], V[:, -1, 0]+.16*t[-1, 0], V[:, -1, 1]+.16*t[-1, 1])[:, None]], 1); N = N[np.r_[0, :len(N), -1]]
+        a, b = V.shape[:2]; i = np.arange(a*b).reshape(a, b); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); T_ = q[:, [0, 2, 1, 0, 3, 2]].reshape(-1, 3)
     v0 = V.reshape(-1, 3); n = np.cross(v0[T_[:, 1]]-v0[T_[:, 0]], v0[T_[:, 2]]-v0[T_[:, 0]]); want = np.repeat(np.repeat(N[None, :-1], a-1, 0).reshape(-1, 2), 2, 0)
     if (n[:, :2]*want).sum() < 0: T_ = T_[:, ::-1]
     v, f = fs.simplify(v0.astype('f4'), T_.astype('i4'), target_count=int(tris), agg=8); v = v.astype(float); skin(m, v, f, seed, moss, top, turf=turf)
     if solid:          # as the thinned rock stands, bay by bay: a block drawn from brow to foot stood out over every bay as a floor nobody sees
-        d = Q[-1]-Q[0]; [m.hull(h) for h in collide.follow(v[f], math.atan2(d[1], d[0]), most=48)]
+        d = Q[-1]-Q[0]; p = v[f]; n = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]; c = p.mean(1)[:, :2]; w = N[np.argmin(((c[:, None]-np.concatenate((Q[:1], Q, Q[-1:]))[None])**2).sum(2), 1)] if land else None
+        if land: p = p[((n[:, :2]*w).sum(1) > .15) | (n[:, 2] > .35)]          # the back and the ends go straight down into the hill: nothing to stand on, and they would use the solids up
+        [m.hull(h) for h in collide.follow(p, math.atan2(d[1], d[0]), most=max(48, round(3*L)))]
 
 
 def skin(m, V, T_, seed, moss, top, mat='rock', turf=0):

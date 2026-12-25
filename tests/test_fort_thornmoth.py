@@ -7,9 +7,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 S = ROOT/'cities/fort-thornmoth'
-sys.path[:0] = [str(ROOT/'kits/core'), str(S/'build'), str(S/'interior')]
+sys.path.insert(0, str(ROOT/'kits/core'))
 import numpy as np
 from furnish import check, put
+
+OURS = [S/'build', S/'interior']; KEPT = {}, []
+
+
+def setUpModule():
+    """Other places have a kit.py and a joinery.py too: ours are the ones meant here, and the others get theirs back."""
+    names = {f.stem for d in OURS for f in d.glob('*.py')}; KEPT[1][:] = sys.path; sys.path[:0] = [str(d) for d in OURS]
+    for k in [k for k in sys.modules if k in names]: KEPT[0][k] = sys.modules.pop(k)
+
+
+def tearDownModule():
+    for k in [k for k in sys.modules if k in {f.stem for d in OURS for f in d.glob('*.py')}]: del sys.modules[k]
+    sys.modules.update(KEPT[0]); sys.path[:] = KEPT[1]
+
 
 read = lambda n: json.loads((S/n).read_text())
 B = read('buildings.json')['buildings']
@@ -65,3 +79,25 @@ class Fort(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_no_rock_ends_in_the_air():
+    """A face is drawn from one side: a crest or an end that stops over the ground is a hole to whoever comes from the hill."""
+    import subprocess, sys
+    code = '''
+import sys, collections; sys.path.insert(0, ".")
+import numpy as np
+from kit import *
+import bluff, hill, rockface, shapely as sh
+p = Place(); bluff.place(p, hill.height, sh.box(0, 0, 1, 1))
+for n, at, yaw, s, own in p.refs:
+    if not n.startswith("Cliff"): continue
+    T = np.concatenate([np.asarray(v[0]).reshape(-1, 3, 3) for v in p.pieces[n].merged().values()])+np.array(at); e = collections.Counter()
+    for t in T.round(2).tolist():
+        for i in range(3): e[frozenset((tuple(t[i]), tuple(t[(i+1) % 3])))] += 1
+    m = np.array([[*np.mean([*k], 0), np.linalg.norm(np.subtract(*k))] for k, c in e.items() if c == 1 and len(k) == 2]); up = m[:, 2]-hill.height(m[:, 0], m[:, 1]) > .1
+    line, brow = bluff.CLIFFS[n[5:]][:2]; s_, S, Q, _ = rockface._line(line, .5); j = np.argmin(((m[:, None, :2]-Q[None])**2).sum(2), 1); up &= m[:, 2] > np.interp(S, s_, bluff.FEET[n[5:]])[j]+1.          # its foot may hang behind the quay's masonry or in the water
+    print(n, round(float(m[up, 3].sum()), 2))
+'''
+    r = subprocess.run([sys.executable, '-c', code], cwd=ROOT/'cities/fort-thornmoth/build', capture_output=True, text=True); assert r.returncode == 0, r.stderr
+    open_ = {k: float(v) for k, v in (l.split() for l in r.stdout.splitlines() if l.startswith('Cliff'))}; assert len(open_) == 10 and not {k: v for k, v in open_.items() if v > 1.}, open_

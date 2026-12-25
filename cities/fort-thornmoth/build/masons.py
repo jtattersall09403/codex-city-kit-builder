@@ -186,19 +186,25 @@ def revet(m, P, z0, top, thick=1.5, cop=True):
         for s, e in zip(K, K[1:]):
             A, B = a+(b-a)*s, a+(b-a)*e; za, zb = ta+(tb-ta)*s, ta+(tb-ta)*e; q = np.array([[*(A+n*.14), z0-2.4], [*(B+n*.14), z0-2.4], [*B, zb], [*A, za]]); tn = weather(z0, None); mid = [(q[0]*(1-k)+q[3]*k, q[1]*(1-k)+q[2]*k) for k in ((2.4+k)/(max(za, zb)-z0+2.4) for k in (.9, 2.))]; R = [(q[0], q[1]), *[v for v in mid if v[0][2] < za-.3 and v[1][2] < zb-.3], (q[3], q[2])]
             for (c0, c1), (d0, d1) in zip(R, R[1:]): v = np.array([c0, c1, d1, d0]); s0 = L*s; m.quad('bond', *v, [((s0 if j in (0, 3) else L*e)/4, x[2]/4) for j, x in enumerate(v)], tn(v))
-            m.quad('ashlar', [*(A+n*.1), za+.16], [*(B+n*.1), zb+.16], [*(B-n*thick), zb+.16], [*(A-n*thick), za+.16], None, .9); m.quad('ashlar', [*(A+n*.1), za-.02], [*(B+n*.1), zb-.02], [*(B+n*.1), zb+.16], [*(A+n*.1), za+.16], None, .95); m.quad('ashlar', [*(A-n*.02), za-.02], [*(B-n*.02), zb-.02], [*(B+n*.1), zb-.02], [*(A+n*.1), za-.02], None, .5); m.quad('bond', [*(B-n*thick), min(za, zb)-1.], [*(A-n*thick), min(za, zb)-1.], [*(A-n*thick), za+.16], [*(B-n*thick), zb+.16], None, .6)
+            m.quad('bond', [*(B-n*thick), min(za, zb)-1.], [*(A-n*thick), min(za, zb)-1.], [*(A-n*thick), za+.16], [*(B-n*thick), zb+.16], None, .6)
+        g_ = np.random.default_rng(int(abs(a.sum()*31+b.sum()*17)) % 9973); C = cuts(L, 3.)/L; wd = thick+.1; o, k = onestone(g_, .4, wd+.18); kv = k[1] if wd < 1. else 1/3; e0 = g_.random(); sl = math.hypot(L, tb-ta)/3; y0 = o[1]-(wd+.18)/2*kv; y1, y2 = y0+.18*kv, y0+(.18+wd)*kv
+        for s, e in zip(C, C[1:]):          # the coping: one course of the sheet's stones laid along the wall's slope, over its edge and its top, so its joints run through both
+            A, B = a+(b-a)*s, a+(b-a)*e; za, zb = ta+(tb-ta)*s, ta+(tb-ta)*e; x0, x1 = e0+sl*s, e0+sl*e
+            m.quad('ashlar', [*(A+n*.1), za+.16], [*(B+n*.1), zb+.16], [*(B-n*thick), zb+.16], [*(A-n*thick), za+.16], [(x0, y1), (x1, y1), (x1, y2), (x0, y2)], .9); m.quad('ashlar', [*(A+n*.1), za-.02], [*(B+n*.1), zb-.02], [*(B+n*.1), zb+.16], [*(A+n*.1), za+.16], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .95); m.quad('ashlar', [*(A-n*.02), za-.02], [*(B-n*.02), zb-.02], [*(B+n*.1), zb-.02], [*(A+n*.1), za-.02], None, .5)
         for q, t, g in ((a, ta, -1), (b, tb, 1)): v = [[*(q+n*.14), z0-2.4], [*(q-n*thick), z0-2.4], [*(q-n*thick), t+.16], [*q, t+.16]]; m.quad('bond', *(v if g > 0 else v[::-1]), None, .75); v = [[*q, t-.02], [*(q+n*.1), t-.02], [*(q+n*.1), t+.16], [*q, t+.16]]; m.quad('ashlar', *(v[::-1] if g > 0 else v), None, .85)
         m.hull([(*(q+n*d), z) for q, t in ((a, ta), (b, tb)) for d in (.1, -thick) for z in (z0-1, t+.16)])
 
 
 def steps(m, c, yaw, w, z1, z0, run, r):
-    """A flight worn in its middle, two stones to a tread. Returns its length."""
-    n = max(1, round((z1-z0)/.205)); h = (z1-z0)/n; u = np.array([math.cos(yaw), math.sin(yaw)]); v = np.array([-u[1], u[0]]); c = np.array(c, float); P = lambda s, t, z: np.array([*(c+u*s+v*t), z]); T_ = [-w/2, r.uniform(-.12, .12)*w, w/2]
+    """A flight worn in its middle, two stones to a tread, each with its lip over the riser. Returns its length."""
+    LIP = .055; r_ = np.random.default_rng(int(abs(z1*97+w*31)) % 9973); n = max(1, round((z1-z0)/.205)); h = (z1-z0)/n; u = np.array([math.cos(yaw), math.sin(yaw)]); v = np.array([-u[1], u[0]]); c = np.array(c, float); P = lambda s, t, z: np.array([*(c+u*s+v*t), z]); T_ = [-w/2, r.uniform(-.12, .12)*w, w/2]
     for i in range(n):
         z = z1-h*(i+1); k = r.uniform(.8, 1.02, 2); T_[1] = r.uniform(-.14, .14)*w
+        o, q = onestone(r_, .4, h); e = r_.random(); m.quad('ashlar', P(i*run, -w/2, z-.03), P(i*run, w/2, z-.03), P(i*run, w/2, z+h-.028), P(i*run, -w/2, z+h-.028), [(e, o[1]-h/2*q[1]), (e+w/3, o[1]-h/2*q[1]), (e+w/3, o[1]+h/2*q[1]), (e, o[1]+h/2*q[1])], .42)          # the riser: the stones of one course, up behind the lip and down behind the tread
         for j in range(2):
-            a, b = T_[j], T_[j+1]; dip = [.0 if abs(t) > w/3 else .025 for t in (a, b)]; U = [(a/3+i*.37, 0), (b/3+i*.37, 0), (b/3+i*.37, run/3), (a/3+i*.37, run/3)]
-            m.quad('ashlar', P(i*run+.03, a, z), P(i*run+.03, b, z), P(i*run, b, z+h-dip[1]), P(i*run, a, z+h-dip[0]), None, .58*k[j]); m.quad('ashlar', P(i*run, a, z-dip[0]), P((i+1)*run+.03, a, z-dip[0]), P((i+1)*run+.03, b, z-dip[1]), P(i*run, b, z-dip[1]), U, k[j]*np.array([1., .98, .90]))
+            a, b = T_[j], T_[j+1]; da, db = [.0 if abs(t) > w/3 else .025 for t in (a, b)]; o, q = onestone(r_, b-a, run); hu, ht = (b-a)/2*q[0], run/2*q[1]; col = k[j]*np.array([1., .98, .90]); ux = lambda lo, hi: [(o[0]-hu, o[1]+lo*ht), (o[0]+hu, o[1]+lo*ht), (o[0]+hu, o[1]+hi*ht), (o[0]-hu, o[1]+hi*ht)]; e = i*run+.03
+            m.quad('ashlar', P(e, a, z+h-LIP-da), P(e, b, z+h-LIP-db), P(e, b, z+h-db), P(e, a, z+h-da), ux(.6, 1), col*.86)          # the lip the feet have worn
+            m.quad('ashlar', P(i*run, a, z-da), P((i+1)*run+.03, a, z-da), P((i+1)*run+.03, b, z-db), P(i*run, b, z-db), [(o[0]-hu, o[1]-ht), (o[0]-hu, o[1]+ht), (o[0]+hu, o[1]+ht), (o[0]+hu, o[1]-ht)], col)
     m.hull([P(s, g*w/2, q) for g in (-1, 1) for s, q in ((0, z1), (0, z1-1.2), (n*run, z0), (n*run, z0-1.2))]); return n*run
 
 

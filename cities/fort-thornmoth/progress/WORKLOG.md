@@ -52,7 +52,7 @@ Checked again before every hand-over; the date of the last check stands at the f
 - [x] Fetch before every push; never force. One line on the pull request at every push, and `[lead]` messages read and acted on.
 - [x] Stop: `docs/when-to-stop.md`, one sitting by a reader who is told nothing; the rest under "left at 90".
 
-Last checked: 25 December 2026, before the hand-over.
+Last checked: 25 December 2026, evening, before the second hand-over.
 
 ## Choices of my own
 
@@ -72,7 +72,7 @@ Last checked: 25 December 2026, before the hand-over.
 
 ## Round of 25 December, evening: solids, doors, built-in pieces
 
-**1. Eight pieces whose solid was broader than what is drawn.** `walked.py fort-thornmoth` on the export of 7a2c6ab3 found the eight named, and a ninth: a foot fell through at the mended tower. Each was cut in section at a quarter, a half and three quarters of its length, solids over drawn faces. Now: 8,713 walked points outside, 0 faults; 1,644 in the four cells, 0 faults.
+**1. Eight pieces whose solid was broader than what is drawn.** `walked.py fort-thornmoth` on the export of 7a2c6ab3 found the eight named, and a ninth: a foot fell through at the mended tower. Each was cut in section at a quarter, a half and three quarters of its length, solids over drawn faces. Now: 8,715 walked points outside, 0 faults; 1,644 in the four cells, 0 faults.
 
 | Piece | Cause | Cure, in its maker |
 | --- | --- | --- |
@@ -82,6 +82,10 @@ Last checked: 25 December 2026, before the hand-over.
 | TowerBroken | a solid of no height, and one hull over many crown stones | `crown.py`: such a solid is skipped, each stone has its own |
 
 The same fault was in the shared code: `kits/core/lite/cliff.py` made broad hulls for every country of rock, and `cities/rocks/parts.py` for its fallen stones. Cured there with `follow` and a test, as a commit of its own on `main` (12935beb). Of about 40 faulty pieces a country a handful is left, in overhangs and hollows: banks-river Run10High, Scree10 and Landmark, black-coast Landmark, red-clay Hollow, a step of StepsBank15. **`export/rocks` was made before this cure.** It is the rocks' own hand-over, so I left it: it wants a rebuild with `cities/rocks/build.py`; no drawn face moved.
+
+**A second fault, under the first.** Drawing the cured toll rock from its road showed what the broad solids had covered: the crest ended in the air, .3 to 1 m over the grass, and behind TollS lay a slit a person falls into. A face is drawn from one side, so from the hill the rock was a hole. `rockface.py` now gives each rock its back and its two ends, down into the ground, and the crests of TollS, ShoreS and ShoreN reach back to the hill (`top` in `bluff.py`); the hill itself is untouched. `backs.py` is the check: it looks from 2 m steps over the open ground for rock seen from behind. Before, CragS 81 m2, TollS 36, CragSW 32, Toll 24, River 18; now under .6 m2 on any, slivers. It saved 1,100 triangles, because `faces.repair` has fewer faces to draw on both sides. The solids leave the buried back out, and a long rock may have more of them (three a metre). The stakes east of the gate had square blocks a foot could stand on from the new crest: they lean and come to a point now, as the poles do.
+
+The walk then found four smaller ones of the same kind: ends of CragNW, CragSW and CragS, and the fallen stones (`rocks.py`), whose solids now come from the shared `collide.follow` too. `bluff.py` levels a lone spike of turf where it stood through a rock. `test_no_rock_ends_in_the_air` holds all of it.
 
 **2. Two tests that left the fort out.** `buildings.py` writes `cities/fort-thornmoth/buildings.json` in Thorn's own form, with all nine outside doors, the captain's from where its leaf hangs. `tests/test_fort_thornmoth.py` asks Thorn's two questions of the fort's own files: every outside door opens on one room, and every room (and yard) is furnished without a fault against today's table. The table the rooms name is checked too, so an older one fails. Nothing in `cities/thorn/` changed: that branch's session has said it takes its own two tests.
 
@@ -98,7 +102,7 @@ The same fault was in the shared code: `kits/core/lite/cliff.py` made broad hull
 
 | Room | Floor covered, before and now (middle of its kind; barest tenth) | Walls used |
 | --- | --- | --- |
-| MothArms | 17, 20 (20; 16) | 48, 53 (62; 46) |
+| MothArms | 17, 22 (20; 16) | 48, 57 (62; 46) |
 | MothBarracks | 28, 29 (24; 21) | 53, 56 (66; 49) |
 | MothBond | 16, 18 (23; 17) | 49, 54 (65; 53) |
 | MothCaptain | 15, 18 (23; 17) | 50, 57 (65; 53) |
@@ -110,13 +114,29 @@ Decisions:
 - **The bench at the west gate** moved south beside the guard's supper barrel, to give the pikes the level ground.
 - **Fewer stones beside the roads** (one draw in six, not one in three): they paid for the chimneys and the yards' pieces.
 
+**4. Strangers' readings.** Six readers, each new, with only the message of `handover.py reader`. The first called 19 of 36 pictures basic or broken; cured from it: the back of each firebox showed a wall post through it, the mantel had an open seam, the loft rail had no lower rail, the oars were flat boards, the firewood was one repeated bundle, the dressed stones had no chips, and the loft of the arms store was bare (a table, a basket, a crate and a mat stand there now).
+
+The second called the oar rack broken for half an arch over it. The arch is the river gate's, at the foot of the stair; from the quay the stair's own parapet stands before it. It is whole from the stair (`seen/gatefoot.jpg`). The oars' blades were also laid by hand, against the rule of solved materials; they are cut from the library's board now.
+
+The third found the river stair itself broken: its treads were laid over the joints of the stone sheet, so black joints ran across them drawn out, and tread and riser were one fold. `masons.steps` now gives each half of a tread one stone and each step a lip over its riser: river stair, water steps, court stair and gate steps alike. The coping in `masons.revet` follows the wall's slope with one course of the sheet's stones, so its joints run over edge and top, and the stair's west wall ends at the gate, with its cap under the brackets it ran into.
+
+The fourth saw water between the treads of the water steps, a drain frame that stood off its opening, and two boulders over the stair wall with grass under them. The risers now run behind the lip and below the tread, the lowest step lies clear under water (it lay in the water's own plane), the frame is closed to the wall and the boulders are bedded. It also read the level courses beside the stair as sheared; that is the steep look down, so the picture is drawn from higher up.
+
+The fifth found nothing broken, but three in a row took the oars for brooms; the blades are flat now, with broad grain and an end limed red, and the sixth names them oars.
+
+Ten pictures still stand as basic: `court`, `mending`, `tollbank`, `tollside`, `tollface`, `tollsface`, `shore`, `MothBond_hearth`, `oars` and `gatefoot`. They are written with their findings in `draft/seen.json`; the main ones are under "Left at 90". They were not taken further: the round was for the solids, the tests and the built-in pieces, and the fort has 280 triangles left for the rest.
+
 ## Studies
 
 Five pictures, 0.307 dollars of 0.50; three pictures left unused. What each asked for and what still falls short is in [the hand-over](../handover.md).
 
 ## Left at 90
 
-- **Cliffs and land**: small triangles of turf show at the foot of the rock; the cut edge of the road is too straight in places.
+- **Cliffs and land**: small triangles of turf show at the foot of the rock; the ledges have knife-straight lips, and the long toll rock has one flat top; the shore has no mud or wet edge; the cut edge of the road is too straight in places.
+- **River gate**: seen from above, its cover tiles are folded strips and its window arches show their corners.
+- **Quay**: the oar rack has no tie rail, and the right half of its yard is open paving.
+- **Yards**: the drying fish are all alike and have no fins; the mender's stones have straight edges and little dust lies round them.
+- **Loft of the bond**: the paper is a flat cut-out and the scrolls repeat.
 - **Quay and shed**: the slip timbers stop just short of the rollers; the mud panels are plain.
 - **Thatch**: the lips of the courses are even, seen close.
 - **Beams**: the adze marks repeat at one step along the longest ties, and the beam beside each stair opening ends in a plain cut.

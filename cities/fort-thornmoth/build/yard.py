@@ -53,11 +53,25 @@ def airing():
     m.solid((0, 0, .6), (3.4, .2, 1.2)); return m
 
 
+def faggots():
+    """Brushwood for the fire bowls: two tied bundles side by side on the ground and a third in the hollow between them."""
+    m = Mesh(); r = np.random.default_rng(2)
+    for y, z, a in ((-.13, .11, .04), (.13, .11, -.05), (.0, .298, .10)):
+        c, s = math.cos(a), math.sin(a)
+        for i in range(8): t, q = i*2.4, .085*math.sqrt(i/7); o = (y+q*math.cos(t), z+q*math.sin(t)); L = r.uniform(.36, .46); p0, p1 = [np.array([g*L*c-o[0]*s, g*L*s+o[0]*c, max(o[1]+r.uniform(-.012, .012), .02)]) for g in (-1, 1)]; wares.pole(m, p0, p1, r.uniform(.018, .027), 'boards', 3, r.uniform(.6, 1.05), r.uniform(0, 3))
+        [wares.pole(m, (g*.20*c-y*s-.012*c, g*.20*s+y*c, z), (g*.20*c-y*s+.012*c, g*.20*s+y*c, z), .112, 'rope', 7) for g in (-1, 1)]
+    m.solid((0, 0, .11), (.86, .46, .22)); m.solid((0, 0, .32), (.86, .2, .2), .10); return m
+
+
 def mending():
     """Tile and river stone for the wall, as the last mason left it: sorted, half used, a hod on top."""
+    import sys; sys.path.append(str(SITE/'interior')); from roomshell import blockstone
     m = Mesh(); r = np.random.default_rng(5)
     heap = ((-.9, .2, 0, .62, .1), (-.2, .25, 0, .7, -.15), (-.55, .2, .36, .6, .3), (-.95, -.5, 0, .5, .5))
-    for x, y, z, w, t in heap: wares.block(m, (x, y, z-.03), (w, .44, .38), t, r.uniform(.85, 1.05), int(r.integers(99)), .02)
+    for x, y, z, w, t in heap: blockstone(m, (x, y, z-.03*(z == 0)), (w, .44, .38), t, 'ashlar', np.array([.96, .92, .84])*r.uniform(.82, 1.02), int(r.integers(99)), e=.035)
+    for i in range(5):          # what the chisel took off lies round them
+        a = r.uniform(0, 6.3); w = r.uniform(.07, .15); blockstone(m, (-.55+.80*math.cos(a), -.08+.62*math.sin(a), -.012), (w, w*.7, w*.55), r.uniform(0, 3), 'ashlar', np.array([1., .96, .88])*r.uniform(.8, 1.), i, e=.02)
+    trunk(m, (-.62, .10, .765), (-.36, .20, .765), .016, .014, .95, 5); m.lathe('spar', (-.33, .21, .735), [(.052, 0), (.062, .05), (.058, .12), (0, .125)], 7, .8)          # his mallet, left on the top stone
     m.hulls, m.boxes = [], []; [m.solid((x, y, z+.16), (w, .44, .38), t) for x, y, z, w, t in heap]          # each thing is solid by itself: one block over the heap stood out over the gaps
     for g, at, t in ((wares.tiles(1), (.75, .25, 0), .1), (wares.tiles(2), (.8, -.5, 0), 1.4), (wares.basket('salt', .24, .28), (.1, -.55, 0), 0.)): lo, hi = g.bounds(); g.hulls, g.boxes = [], []; g.solid((lo+hi)/2, hi-lo-[.06, .06, .02]); m.add(g, at, t)
     return m
@@ -77,7 +91,7 @@ def covered():
 
 
 # piece: how it is made, its breadth and depth
-MADE = dict(CrateShut=(lambda: wares.crate(.8, .6, .5, None, 3), .84, .64), CrateRope=(lambda: wares.crate(.72, .52, .46, None, 5).add(wares.coil(.23, 3), (.02, 0, .48)), .76, .56), Barrel=(lambda: wares.barrel(seed=2), .6, .6), Jar=(lambda: wares.jar('sea', .78, .25, 1, True), .54, .52), Coil=(lambda: wares.coil(), .62, .62), Sacks=(lambda: wares.pile(2, 3), .9, 1.25), Timber=(lambda: wares.timber(2.6, 9, 2), 2.7, .75), Pail=(lambda: wares.pail(1), .36, .36), Faggot=(lambda: wares.faggot(2), 1., .5), HandCart=(lambda: wares.cart(('jar', 'sack'), 1), 1.25, 2.4), Airing=(airing, 3.5, .5), Mending=(mending, 2.5, 1.8), NightCart=(covered, 1.3, 2.4), Netting=(lambda: wares.netting(2), 1.2, .6), Basket=(lambda: wares.basket(None, .27, .34), .62, .6), Rolls=(lambda: wares.rolls(3), .9, .6))
+MADE = dict(CrateShut=(lambda: wares.crate(.8, .6, .5, None, 3), .84, .64), CrateRope=(lambda: wares.crate(.72, .52, .46, None, 5).add(wares.coil(.23, 3), (.02, 0, .48)), .76, .56), Barrel=(lambda: wares.barrel(seed=2), .6, .6), Jar=(lambda: wares.jar('sea', .78, .25, 1, True), .54, .52), Coil=(lambda: wares.coil(), .62, .62), Sacks=(lambda: wares.pile(2, 3), .9, 1.25), Timber=(lambda: wares.timber(2.6, 9, 2), 2.7, .75), Pail=(lambda: wares.pail(1), .36, .36), Faggot=(faggots, 1., .56), HandCart=(lambda: wares.cart(('jar', 'sack'), 1), 1.25, 2.4), Airing=(airing, 3.5, .5), Mending=(mending, 2.5, 1.8), NightCart=(covered, 1.3, 2.4), Netting=(lambda: wares.netting(2), 1.2, .6), Basket=(lambda: wares.basket(None, .27, .34), .62, .6), Rolls=(lambda: wares.rolls(3), .9, .6))
 H = math.pi/2
 # space, piece, x, y, yaw; a second name is what stands on it
 WARES = [('FortYard', 'Mending', -260.6, -41.6, H), ('FortYard', 'Timber', -262.4, -29.6, H), ('FortYard', 'Airing', -258.6, -28.2, .12), ('FortYard', 'Faggot', -252.2, -24.1, 0.),

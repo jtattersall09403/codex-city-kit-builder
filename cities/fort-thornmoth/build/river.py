@@ -31,6 +31,7 @@ def front(m, r):
     for a, b in zip(S, S[1:]):
         for c, d in zip(H, H[1:]): panel(m, f, 'bond', [o], c, d, a, b, tint)
     opening(m, f, o, .7, 'ashlar', 'bond', col=.5, inner=.2); band(m, f, o, .18, .05, 'ashlar', (0, .1), skipbase=False)
+    for i in range(len(o)): j = (i+1) % len(o); m.quad('ashlar', f.at(*o[i], 0), f.at(*o[i], .05), f.at(*o[j], .05), f.at(*o[j], 0), None, .55)          # the frame's inner edge, back to the wall
     q = lambda d, z, y: (x+d, y, z); L = cuts(y1-y0, 1.45)+y0
     for a, b in zip(L, L[1:]):          # coping stones, each its own height by a finger
         t = QUAY+r.uniform(-.004, .022); c = r.uniform(.8, 1.); e = .16+r.uniform(-.02, .02); a_, b_ = a+.008, b-.008; w = c*np.array([.86, .92, .74]); m.quad('ashlar', q(e, t, a_), q(e, t, b_), q(-.62, t, b_), q(-.62, t, a_), None, [w*.92, w*.92, np.full(3, c), np.full(3, c)]); m.quad('ashlar', q(e, QUAY-.26, a_), q(e, QUAY-.26, b_), q(e, t, b_), q(e, t, a_), None, w*.85); m.quad('ashlar', q(0, QUAY-.26, a_), q(0, QUAY-.26, b_), q(e, QUAY-.26, b_), q(e, QUAY-.26, a_), None, .4)
@@ -42,8 +43,8 @@ def front(m, r):
 
 def watersteps(m, r):
     """Steps worn into the river: boats are met here at any height of the water."""
-    x, y, w = -192.72, -13.4, 1.42; n = steps(m, (x, y), -math.pi/2, w, QUAY, -.62, .31, r); x1 = x+w/2; tint = slime()
-    q = [(x1, y-n, -1.8), (x1, y, -1.8), (x1, y, QUAY), (x1, y-n, -.62)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x1, y, -1.8), (x-w/2, y, -1.8), (x-w/2, y, QUAY), (x1, y, QUAY)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x-w/2, y-n, -1.8), (x1, y-n, -1.8), (x1, y-n, -.62), (x-w/2, y-n, -.62)]; m.quad('bond', *q, None, .4)
+    x, y, w = -192.72, -13.4, 1.42; n = steps(m, (x, y), -math.pi/2, w, QUAY, -.70, .31, r); x1 = x+w/2; tint = slime()
+    q = [(x1, y-n, -1.8), (x1, y, -1.8), (x1, y, QUAY), (x1, y-n, -.70)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x1, y, -1.8), (x-w/2, y, -1.8), (x-w/2, y, QUAY), (x1, y, QUAY)]; m.quad('bond', *q, None, tint(np.array(q))); q = [(x-w/2, y-n, -1.8), (x1, y-n, -1.8), (x1, y-n, -.70), (x-w/2, y-n, -.70)]; m.quad('bond', *q, None, .4)
     for i, t in enumerate(m.parts['ashlar'][-1:]): pass
     beam(m, (x1-.10, y+.1, QUAY-.2), (x1-.10, y+.1, QUAY+1.0), .12, .12, .8); beam(m, (x1-.10, y-n-.1, -1.2), (x1-.10, y-n-.1, .55), .12, .12, .55); craft.rope(m, craft.sag((x1-.10, y+.1, QUAY+.86), (x1-.10, y-n-.1, .40), .12, 6), .022, ROPE, sides=3, tail=False)
 
@@ -58,7 +59,7 @@ def terrace(m, r, height):
     for z, e, t in ((QUAY+3.45, .12, .17),): v = [f.at(s, z-QUAY+.9+c, d) for s, c, d in ((0, 0, e), (f.L, 0, e), (f.L, t, e), (0, t, e))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, z-QUAY+.9+t), f.at(0, z-QUAY+.9+t), None, .95); m.quad('ashlar', f.at(0, z-QUAY+.9), f.at(f.L, z-QUAY+.9), v[1], v[0], None, .4)
     q = lambda d, z, y: (-206.4+d, y, z); m.quad('ashlar', q(.1, top, -24.6), q(.1, top, -20.2), q(-.42, top, -20.2), q(-.42, top, -24.6), None, .95); m.quad('ashlar', q(.1, top-.17, -24.6), q(.1, top-.17, -20.2), q(.1, top, -20.2), q(.1, top, -24.6), None, .9); m.quad('bond', q(-.42, STEP-.3, -20.2), q(-.42, STEP-.3, -24.6), q(-.42, top, -24.6), q(-.42, top, -20.2), None, .7)
     m.solid((-206.6, -22.4, (STEP+4.4+top)/2-1.5), (.42, 4.4, top-4.4)); [m.solid((-207.4, y, QUAY+1.5), (2.2, .95, 3.2)) for y in (-24.1, -20.7)]; m.solid((-208.6, -22.4, QUAY+1.4), (.3, 2.6, 3.))
-    revet(m, [(-206.7, -20.2), (-206.7, yb)], QUAY, [STEP+.85, QUAY+.95], .42); revet(m, [(-210.1, -20.1), (-210.1, yb+.1)], QUAY, [STEP+1.15, QUAY+3.6], 1.5)
+    revet(m, [(-206.7, -20.2), (-206.7, yb)], QUAY, [STEP+.85, QUAY+.95], .42); revet(m, [(-210.1, -20.1), (-210.1, -13.25)], QUAY, [STEP+1.15, QUAY+3.3], 1.5)          # it stops at the gate, its cap under the gate's brackets
     revet(m, [(-210.2, -20.05), (tx+.2, -20.45), (HEAD[0], -20.45)], STEP, [STEP+1.2, STEP+1.2, Z+.75], .5); revet(m, [(HEAD[0], -23.55), (tx+.2, -23.55)], STEP, [Z+.75, STEP+1.0], .5); revet(m, [(tx+.2, -24.6), (-206.4, -24.6)], STEP-3, [STEP+.85]*2, .42)
     for p, q_ in (((HEAD[0], -24.6), (HEAD[0], -23.5)), ((HEAD[0], -20.5), (HEAD[0], -19.4)), ((HEAD[0], -19.4), (-223.2, -19.4)), ((-223.2, -24.6), (HEAD[0], -24.6))): revet(m, [p, q_], Z-2, [Z+.8]*2, .4)
     revet(m, [(-206.6, -32.4), (-206.6, -24.7)], QUAY, [QUAY+3.6, QUAY+3.0], 1.5); revet(m, [(-193.9, -32.6), (-200.4, -32.6), (-206.7, -32.6)], QUAY, [QUAY+.75, QUAY+1.9, QUAY+3.4], 1.4); revet(m, [(-210.8, -9.0), (-201.8, -9.0), (-193.9, -9.0)], QUAY, [QUAY+3.2, QUAY+1.9, QUAY+.55], 1.4); revet(m, [(-210.7, -13.4), (-210.7, -9.0)], QUAY, [QUAY+3.6, QUAY+3.2], 1.4)

@@ -22,16 +22,16 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 
 | | Outside | Rooms |
 | --- | --- | --- |
-| Placements | 201, and 24 dressed things in `draft/outdoors` | 241 in four cells |
+| Placements | 201, and 24 dressed things in `draft/outdoors` | 243 in four cells |
 | Models | 85, and 46 far models | 126, among them the pike stand and the oar rack of the yards |
-| Triangles | 148,653, and 712 in the yards' three made racks | 165,870 in the models; 68,361 to 76,139 a cell |
+| Triangles | 148,769, and 952 in the yards' three made racks | 166,189 in the models; 69,211 to 76,183 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
 | Model files | 85 in `work/Thornmoth/Data`, 46 far ones in `work/Thornmoth/LOD` | 126 in `work/Thornmoth/Data`, folder `rooms` |
-| Collision | 323 boxes, 596 hulls, laid under the drawn faces | 190 solids of the shells, and each piece's own |
+| Collision | 305 boxes, 914 hulls, laid under the drawn faces | 190 solids of the shells, and each piece's own |
 | Lamps | 12 and the forge fire; 8 cast light; 4 rows of chimney smoke | 22, one light a fixture; 4 hearths among them |
 | Rooms | | 5 in 4 cells: the captain's house and the room over the gate share `MothCaptain` |
-| Plants | 880 rows for the game's own | |
+| Plants | 885 rows for the game's own | |
 
 Exact figures are in `draft/counts.json` and `draft/rooms/counts.json`.
 
@@ -45,7 +45,7 @@ Exact figures are in `draft/counts.json` and `draft/rooms/counts.json`.
 | Spots with their ids kept but their place changed: `fort-jetty.watchman` (1.4 m along the new jetty), `fort-services.workbench, .shrine, .grindstone` | 4 | `draft/spots.json`. The bench and the stone are at the smithy between the south ranges |
 | Not ours, left with Thorn: `fort-road.city-end`, `fort-road.south-end` | 2 | Thorn's draft |
 | Thorn's own fort (`cities/thorn/build/fort.py`) is replaced whole by this one. Nothing in `cities/thorn/` was changed | | Take Thorn's fort out of its draft when this goes in, or both stand in one place |
-| The land inside the box | 1,741 changed heights | `draft/land.npz`, laid over Thorn's land inside x -292 to -176, y -92 to 24 |
+| The land inside the box | 1,755 changed heights | `draft/land.npz`, laid over Thorn's land inside x -292 to -176, y -92 to 24 |
 | `buildings.json` of the fort's own, in the form of Thorn's, which leaves the fort out | 4 houses, 9 doors | written by `build/buildings.py`; `tests/test_fort_thornmoth.py` holds rooms, doors and furniture to it |
 | A hearth in every house, a chimney over each, racks and stands in rooms and yards | 7 kinds of piece | rows in `furnish.json`; flames and smoke in `fires` |
 | Three garrison banners held | 3 | `draft/reservations.json`; a reed pennant hangs there until the banner is made |
@@ -56,7 +56,7 @@ The wall's outer foot, the yard at 10.29, the outlines, floors and door ids of t
 
 | | Has | May have |
 | --- | --- | --- |
-| Outside, triangles | 149,365 with the yards' made racks | 150,000 |
+| Outside, triangles | 149,721 with the yards' made racks | 150,000 |
 | Sheets | 12, four its own (`bond`, `court`, `reed`, `spar`) | 12, six its own |
 | Draws of the fort, once joined | 66 | 200 |
 | Lamps outside | 12, and the forge fire | 12 |

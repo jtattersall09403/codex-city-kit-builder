@@ -387,14 +387,14 @@ def hearth_(w=1.42, d=.66, j=.24, seed=0, mended=False):
         z = L0
         for k, h in enumerate(((.34, .25, .31), (.27, .36, .27))[sx > 0]): o = g.uniform(-.008, .008); st((sx*(W-j/2)+o, .06+o, z), (j-.01*(k == 1), d-.13, h-.007), s(.66, .64, .60)*(1-.12*k), 'b'); z += h
         st((sx*(W-j/2-.01), .045, L1-.10), (j+.05, d-.09, .10), s(.70, .68, .64), 'b')          # the corbel the lintel sits on
-    B = W-j; soot = [(.16, .15, .14), (.16, .15, .14), (.09, .085, .08), (.09, .085, .08)]; m.quad('bond', (-B, y1-.10, L0), (B, y1-.10, L0), (B, y1-.10, L1+.2), (-B, y1-.10, L1+.2), None, soot)          # the back, black with use
-    for sx in (-1, 1): q = [(sx*B*.995, -.20, L0), (sx*B*.995, y1-.10, L0), (sx*B*.995, y1-.10, L1), (sx*B*.995, -.20, L1)]; m.quad('bond', *(q if sx < 0 else q[::-1]), None, .20)
+    B = W-j; soot = [(.16, .15, .14), (.16, .15, .14), (.09, .085, .08), (.09, .085, .08)]; yb = y1-.16; yf = .06-(d-.13)/2+.03; m.quad('bond', (-B, yb, L0), (B, yb, L0), (B, yb, L1+.2), (-B, yb, L1+.2), None, soot)          # the back, black with use, clear of a wall post behind it
+    for sx in (-1, 1): q = [(sx*(B-.014), yf, L0), (sx*(B-.014), yb, L0), (sx*(B-.014), yb, L1), (sx*(B-.014), yf, L1)]; m.quad('bond', *(q if sx < 0 else q[::-1]), None, .20)
     x = np.linspace(-B*.98, B*.98, 7); y = np.linspace(-d/2+.12, y1-.11, 5); X, Y = np.meshgrid(x, y); Z = L0+.006+.032*np.clip(1-(X/B)**4, 0, 1)*np.clip(1-((Y-.04)/(d*.42))**4, 0, 1)+.006*np.sin(17*X+9*Y); m.grid('rock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*1.4, (.30-.16*np.exp(-((X/.30)**2+((Y-.03)/.16)**2)))[..., None]*np.array([1., .98, .95]))          # ash, darkest where the fire lies
     m.quad('ashlar', (-B, d/2-.10, L1+.004), (B, d/2-.10, L1+.004), (B, -d/2+.05, L1+.004), (-B, -d/2+.05, L1+.004), None, .16)          # the lintel's underside, sooted
     k = -.12*w if mended else .16*w
     for a, b, dz in ((-W-.05, k-.004, 0.), (k+.004, W+.05, -.012)): st(((a+b)/2, .03, L1+dz), (b-a, d-.02, .27), s(.72, .70, .66), 'b')          # the lintel, broken once
-    iron(m, (k-.20, -d/2+.028, L1+.13), (k+.20, -d/2+.028, L1+.12), .055, .012, .9); [nail(m, (k+u, -d/2+.022, L1+.125), (0, -1, 0), .015) for u in (-.16, .16)]
-    st((0, .015, L1+.27), (w+.16, d+.01, .07), s(.80, .78, .73), 'b'); z0, z1, z2 = L1+.34, L1+.74, L1+1.12
+    iron(m, (k-.20, -d/2+.037, L1+.13), (k+.20, -d/2+.037, L1+.12), .055, .018, .9); [nail(m, (k+u, -d/2+.022, L1+.125), (0, -1, 0), .015) for u in (-.16, .16)]
+    st((0, .015, L1+.25), (w+.16, d+.01, .09), s(.80, .78, .73), 'b'); z0, z1, z2 = L1+.34, L1+.74, L1+1.12
     P = [(z0, W-.03, -d/2+.06), (z1, W*.80, -d/2+.20), (z2, W*.62, -d/2+.33)]; tint = (np.array([.80, .74, .66]), np.array([.62, .57, .52]))
     for (a, wa, ya), (b, wb, yb) in zip(P, P[1:]):
         m.quad('bond', (-wa, ya, a), (wa, ya, a), (wb, yb, b), (-wb, yb, b), [(-wa/2, a/2), (wa/2, a/2), (wb/2, b/2), (-wb/2, b/2)], [tint[0], tint[0], tint[1], tint[1]])
@@ -450,14 +450,28 @@ def pikestand_(L=1.0, h=2.1):
     m.solid((0, .04, 1.05), (L, .26, 2.1)); return m
 
 
+def oarblade(m, a, b):
+    """An oar's blade: the library's own board, drawn in where it grows out of the shaft, thick at the root, thin and rounded at the end."""
+    T, W, H = (0, .14, .34, .62, .94, 1.), (.044, .070, .138, .164, .168, .140), (.042, .034, .022, .014, .011, .009); d = b-a; L = np.linalg.norm(d); f = d/L; q = V3(0, 0, 1)-f*f[2]; q /= np.linalg.norm(q); r = np.cross(f, q); one = Mesh(); craft.member(one, a, b, .15, .04, SPAR, 'board1', arris=.0088, up=r)
+
+    def shaped(P):
+        t = (P-a) @ f/L; return a+np.outer(t*L, f)+np.outer((P-a) @ q*np.interp(t, T, W)/.15, q)+np.outer((P-a) @ r*np.interp(t, T, H)/.04, r)
+    for mat, rows in one.parts.items():
+        for P, uv, c, _ in rows:
+            P, uv, c = P.reshape(-1, 3), uv.reshape(-1, 2), c.reshape(-1, 3); t = (P-a) @ f/L; uv = uv.mean(0)+(uv-uv.mean(0))*(.45, .30)          # planed: a few broad lines of grain, not the split board's bristle
+            if len(P) != 6 or np.ptp(t) < .5: m.tris(mat, shaped(P), uv, c*(.9 if t.mean() < .5 else np.array([1.1, .5, .34]))); continue
+            i = [0, 1, 2, 5]; A, B, C, D = P[i]; ua, ub, uc, ud = uv[i]          # a long face, cut at each step of the outline
+            for t0, t1 in zip(T, T[1:]): m.quad(mat, *shaped(np.array([A+(B-A)*t0, A+(B-A)*t1, D+(C-D)*t1, D+(C-D)*t0])), [ua+(ub-ua)*t0, ua+(ub-ua)*t1, ud+(uc-ud)*t1, ud+(uc-ud)*t0], [c[0]*(1.05 if t0 < .3 else np.array([1.30, .60, .40]))]*4)          # the blade's end is limed red, the watch's mark
+
+
 def oarrack_(L=2.1):
     """Two forked posts, three oars and a boat hook laid across them, a coil hung on the end: what the watch boat needs and nobody should have to look for."""
     m = Mesh(); X = L/2-.42
     for sx in (-1, 1):
         trunk(m, V3(sx*X, .04, 0), V3(sx*X, .06, 1.42), .055, .045, .85, 6); craft.member(m, V3(sx*X, .16, .03), V3(sx*X, -.20, .03), .10, .07, SPAR, 'beam0', arris=0, col=.8)
-        for z in (.50, .86, 1.22): trunk(m, V3(sx*X, .05, z), V3(sx*X, -.18, z+.07), .022, .016, .95, 4)
+        for z in (.50, .86, 1.22): trunk(m, V3(sx*X, .05, z-.012), V3(sx*X, -.25, z+.085), .032, .024, 1.1, 4)
     for i, (z, y) in enumerate(((.565, -.09), (.925, -.10), (1.285, -.08))):
-        s = (-1) ** i; trunk(m, V3(-s*(L/2-.02), y, z), V3(s*(L/2-.55), y, z+.01), .021, .024, 1.1, 5); craft.member(m, V3(s*(L/2-.58), y, z+.01), V3(s*L/2, y, z), .15, .022, SPAR, 'board1', arris=0, col=1.05, up=(0, 1, 0))
+        s = (-1) ** i; trunk(m, V3(-s*(L/2-.02), y, z), V3(s*(L/2-.55), y, z+.01), .021, .024, 1.1, 5); oarblade(m, V3(s*(L/2-.62), y, z+.01), V3(s*L/2, y, z))
     trunk(m, V3(-L/2+.1, -.02, 1.33), V3(L/2-.2, -.02, 1.34), .016, .016, .9, 4); iron(m, (L/2-.2, -.02, 1.34), (L/2-.06, -.02, 1.30), .03, .02, .8, 1)
     m.solid((0, -.03, .72), (L, .30, 1.44)); return m
 
