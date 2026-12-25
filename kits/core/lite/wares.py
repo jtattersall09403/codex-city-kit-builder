@@ -112,15 +112,15 @@ def heap(goods, kind, r, h, n=9, col=1., squash=1., square=False, most=44, seed=
     if kind not in goods.heaps: raise ValueError(f'no heap {kind!r} on this sheet: it has {", ".join(goods.heaps)}')
     m, q = Mesh(), np.random.default_rng(seed); a, b, c, d = goods.heaps[kind]; b, d = 1-d, 1-b; rings = 4 if r > .2 else 3; n = 16 if square else n; own = goods.skins.get(kind); out = (lambda t: (np.abs(np.cos(t))**8+np.abs(np.sin(t))**8)**-.125) if square else (lambda t: 1.+0*t)
     A = np.arange(n)*math.tau/n+(0 if square else q.uniform(-.12, .12, n)); lv = np.array([1., .82, .56, .27] if rings == 4 else [1., .74, .38]); up = np.array([0, .45, .80, .97] if rings == 4 else [0, .55, .92]); rag = q.uniform(.96, 1.04, (rings, n)); rag[0] = 1; R = lv[:, None]*rag*out(A); H = up[:, None]+q.uniform(-.045, .045, (rings, n)); X, Y = np.cos(A)*R, np.sin(A)*R
-    P = np.stack([X*r, Y*r*squash, H*h], -1); s = min(r, .23/(1.09 if square else 1.)); ku, kv = s/.55, s/.60; U = np.stack([(a+c)/2+X*(c-a)*ku, (b+d)/2+Y*(d-b)*kv*squash], -1); P, U = np.concatenate([P, P[:, :1]], 1), np.concatenate([U, U[:, :1]], 1); col = col*(.60 if own else 1.); m.grid(goods.mat, P, U, np.array([.62, .88, 1., 1.04])[:rings, None]*np.ones(n+1)*col)
+    P = np.stack([X*r, Y*r*squash, H*h], -1); s = min(r, .23/(1.09 if square else 1.)); ku, kv = s/.55, s/.60; U = np.stack([(a+c)/2+X*(c-a)*ku, (b+d)/2+Y*(d-b)*kv*squash], -1); P, U = np.concatenate([P, P[:, :1]], 1), np.concatenate([U, U[:, :1]], 1); deep = .28 if own else 1.; col = col*deep; m.grid(goods.mat, P, U, np.array([.62, .88, 1., 1.04])[:rings, None]*np.ones(n+1)*col)
     top, mid = np.array([0, 0, h]), np.array([(a+c)/2, (b+d)/2]); m.tris(goods.mat, [[P[-1, i], P[-1, i+1], top] for i in range(n)], [[U[-1, i], U[-1, i+1], mid] for i in range(n)], 1.06*col)
-    if own: _things(m, goods, own, r, squash, h, out, lambda k: np.interp(k, lv[::-1], up[::-1]), most, col/.60, q)
+    if own: _things(m, goods, own, r, squash, h, out, lambda k: np.interp(k, lv[::-1], up[::-1]), most, col/deep, q)
     return m
 
 
 def _things(m, goods, own, r, squash, h, out, rise, most, col, q):
     """The things on a heap: a fruit, an egg or a root of 16 triangles each, or a folded leaf of 8, lying as the slope lies."""
-    u0, u1, tiles, size, long = own; leaf = .3 < long < .4; size, most = (.78*size, 2*most) if leaf else (size, most); level = lambda p: np.hypot(p[0]/r, p[1]/r/squash)/out(np.arctan2(p[1]/squash, p[0])); z = lambda p: rise(level(p))*h; room = 1-min(.35, size*(.55 if leaf else .8)/(r*squash)); area = 3.14*r*r*squash; far = max(1.62*size*(.62 if leaf else math.sqrt(long)), .80*math.sqrt(area/most)*(.8 if leaf else 1)); at = []
+    u0, u1, tiles, size, long = own; leaf = .3 < long < .4; size, most = (.78*size, 2*most) if leaf else (size, most+most//3 if size < .02 else most); level = lambda p: np.hypot(p[0]/r, p[1]/r/squash)/out(np.arctan2(p[1]/squash, p[0])); z = lambda p: rise(level(p))*h; room = 1-min(.35, size*(.55 if leaf else .8)/(r*squash)); area = 3.14*r*r*squash; far = max(1.62*size*(.62 if leaf else math.sqrt(long)), .80*math.sqrt(area/most)*(.8 if leaf else 1)); at = []
     for p in q.uniform(-1.1, 1.1, (3000, 2))*[r, r*squash]:
         if level(p) < room and all((p[0]-x)**2+(p[1]-y)**2 > far*far for x, y in at): at.append(p)
         if len(at) >= most: break
@@ -143,7 +143,7 @@ def basket(fill, fibre, goods, r=.27, h=.34, ears=True, full=1., seed=0):
     m.add(heap(goods, fill, r*.93, (.07+.08*full)*r/.27, n, seed=seed), (0, 0, h*(.66+.20*min(full, 1))))
     if big: craft.rope(m, [(r*1.055*math.cos(a), r*1.055*math.sin(a), h+.030) for a in np.linspace(0, math.tau, n+1)], .019, fibre, 'rope', sides=4, col=1.05, tail=False)          # the rim is plaited over
     if ears and big:
-        for s in (-1, 1): craft.rope(m, [(s*(r*.98), .10, h*.72), *[(s*(r*1.06+.03*math.sin(a)), .10*math.cos(a), h+.005+.11*math.sin(a)) for a in np.linspace(0, math.pi, 7)], (s*(r*.98), -.10, h*.72)], .013, fibre, 'rope', sides=4, col=.9)
+        for s in (-1, 1): craft.rope(m, [(s*(r*.90), .10, h*.70), *[(s*(r*1.06+.03*math.sin(a)), .10*math.cos(a), h+.005+.11*math.sin(a)) for a in np.linspace(0, math.pi, 7)], (s*(r*.90), -.10, h*.70)], .013, fibre, 'rope', sides=4, col=.9)
     m.solid((0, 0, h/2), (r*1.8, r*1.8, h)); return m
 
 
@@ -168,7 +168,7 @@ def sack(fill, goods, h=.62, r=.24, col=1., seed=0):
 
 def _laid(goods, tie, seed, L=.70, r=.19):
     """A full sack lying down along x, flat where it bears, its bottom sewn flat across with a corner at each side, its neck tied and gathered."""
-    m, q = Mesh(), np.random.default_rng(seed); X = _arr([-.545, -.50, -.40, -.16, .10, .27, .36, .40, .45, .50])*L; R = _arr([.96, .98, 1.0, 1.05, 1.02, .80, .42, .24, .36, .46])*r; n = 12; A = np.linspace(0, math.tau, n+1)-math.pi/2; lump = 1+.075*q.uniform(-1, 1, (len(X), n)); lump[:2] = 1; lump[-2:] *= 1+_arr([.14, .24])[:, None]*np.where(np.arange(n) % 2, 1, -1); lump = np.c_[lump, lump[:, :1]]
+    m, q = Mesh(), np.random.default_rng(seed); X = _arr([-.545, -.50, -.40, -.16, .10, .27, .36, .40, .45, .50])*L; R = _arr([.96, .98, 1.0, 1.05, 1.02, .80, .42, .24, .36, .46])*r; n = 12; A = np.linspace(0, math.tau, n+1)-math.pi/2; lump = 1+.075*q.uniform(-1, 1, (len(X), n)); lump[:2] = 1; lump[-2:] *= 1+_arr([.07, .10])[:, None]*np.where(np.arange(n) % 2, 1, -1)*q.uniform(.3, 1.3, n); lump = np.c_[lump, lump[:, :1]]
     y, z = np.cos(A)*1.12, np.sin(A)*.86; z = np.where(z < -.62, -.62+(z+.62)*.15, z); flat = np.where(np.arange(len(X)) == 0, .05, np.where(np.arange(len(X)) == 1, .10, 1.)); axis = np.interp(X/L, [-.545, -.40, .2, .5], [.085, .128, .128, .10]); P = np.stack([np.broadcast_to(X[:, None], lump.shape), y*R[:, None]*lump, np.maximum(axis[:, None]+z*(R*flat)[:, None]*lump, 0)], -1); t = np.r_[0, np.cumsum(np.hypot(np.diff(X), np.diff(R*flat)))]; t = t/t[-1]; shade = np.clip(.62+P[..., 2]*1.9, .45, 1.08)*np.array([1.02, .66, 1, 1, 1, .95, .75, .55, 1., 1.1])[:, None]
     m.grid(goods.mat, P, np.stack(np.broadcast_arrays(np.linspace(.1, .9, n+1)[None]+.02*seed, goods.v('sack', 1-(.03+.94*t))[:, None]), -1), shade, True)
     for e, s in ((0, -1), (len(X)-1, 1)): c = P[e].mean(0)+[s*(.004 if s < 0 else -.03), 0, 0]; ring = P[e]; m.tris(goods.mat, [[ring[i], ring[i+1], c][::s] for i in range(n)], [[(.3+.02*i, float(goods.v('sack', .9 if s < 0 else .1))), (.32+.02*i, float(goods.v('sack', .9 if s < 0 else .1))), (.31+.02*i, float(goods.v('sack', .8 if s < 0 else .15)))][::s] for i in range(n)], .75 if s < 0 else .35)
@@ -203,10 +203,11 @@ def barrel(fill, wood, goods, hoop, row='strap', h=.86, r=.29, seed=0):
     for i in range(n):
         A = np.array([i+.012, i+.988])*math.tau/n; k = t.uniform(.84, 1.10); G = np.stack([P[:, :1]*np.cos(A), P[:, :1]*np.sin(A), np.broadcast_to(P[:, 1:], (5, 2))], -1); N = G*[1, 1, 0]; N /= np.linalg.norm(N, axis=-1, keepdims=True); u, b = t.uniform(0, 1), f'board{int(t.integers(4))}'; v0 = t.uniform(.05, .35); uv = np.stack(np.broadcast_arrays((u+P[:, 1]/wood.metres)[:, None], wood.v(b, _arr([v0, v0+.55]))[None]), -1)
         m.grid(wood.mat, G, uv, np.array([.55, .88, 1., .98, .92])[:, None]*np.ones(2)*k, True)
+        A = np.array([i, i+1])*math.tau/n          # at the rim and inside the staves meet tight, or the goods and the light come through
         I = [(q*math.cos(a), q*math.sin(a), z) for q, z, a in ((rim[0], h, A[0]), (rim[0], h, A[1]), (rim[0]-.030, h-.002, A[1]), (rim[0]-.030, h-.002, A[0]))]; e = [float(wood.v('end', q)) for q in (.3, .42)]; m.quad(wood.mat, *I, [(u, e[0]), (u+.06, e[0]), (u+.06, e[1]), (u, e[1])], 1.05*k)
         B = [(q*math.cos(a), q*math.sin(a), z) for q, z, a in ((rim[0]-.030, h-.002, A[0]), (rim[0]-.030, h-.002, A[1]), (rim[0]-.045, h-.15, A[1]), (rim[0]-.045, h-.15, A[0]))]; m.quad(wood.mat, *B, [(u, uv[0, 0, 1]), (u, uv[0, 1, 1]), (u+.075, uv[0, 1, 1]), (u+.075, uv[0, 0, 1])], [.8*k, .8*k, .35, .35])
     for z in (.10, .27, .73, .90): q = np.interp(z*h, P[:, 1], P[:, 0]); s = (np.interp(z*h+.02, P[:, 1], P[:, 0])-np.interp(z*h-.02, P[:, 1], P[:, 0]))/.04; _turn(m, hoop, row, (0, 0, z*h), [(q-.02*s-.003, -.024), (q-.02*s+.007, -.020), (q+.02*s+.007, .020), (q+.02*s-.003, .024)], n, None, [.7, 1., 1., .8], v=[0, .1, .9, 1.], turn=0.)
-    _turn(m, wood, 'board2', (0, 0, 0), [(P[0, 0]-.010, .004), (P[1, 0]-.010, P[1, 1]), (P[2, 0]-.010, P[2, 1]), (P[3, 0]-.010, P[3, 1]), (rim[0]-.010, h-.012)], n, None, .14, turn=0.)          # the dark behind the joints: a full barrel lets no light through
+    _turn(m, wood, 'board2', (0, 0, 0), [(P[0, 0]-.010, .004), (P[1, 0]-.010, P[1, 1]), (P[2, 0]-.010, P[2, 1]), (P[3, 0]-.010, P[3, 1]), (rim[0]-.006, h-.001)], n, None, .14, turn=0.)          # the dark behind the joints: a full barrel lets no light through
     m.add(heap(goods, fill, rim[0]-.034, .13, 14, most=36, seed=seed), (0, 0, h-.10)); m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
 
 

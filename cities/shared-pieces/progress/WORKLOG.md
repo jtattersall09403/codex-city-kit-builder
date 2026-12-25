@@ -1,27 +1,27 @@
-At 90 or over: 0 of 15
+At 90 or over: 10 of 15
 
 # Work log of the shared pieces
 
 Brief: `docs/briefs/shared-pieces.md`. Branch `build/shared-pieces`. The code is `kits/core/lite/wares.py`, `works.py`, `rooms.py` and
 `kits/core/sheets/goods.py`; the pictures are made by `tools/shared_proof.py`; what to call is in `docs/light-kit.md`, section 5.
 
-| Piece | Taken from | Per cent | What is left |
+| Piece | Taken from | Per cent | Left |
 | --- | --- | --- | --- |
-| cloth | Thorn's awnings, Highwater's stock | 80 | the reading |
-| mat | Highwater, the fort | 80 | the reading |
-| canopy | Thorn's cloth on Tsonac's yard posts | 80 | the reading |
-| screen | the fort's carpentry | 80 | the reading |
-| lantern | Gideon's cage, Thorn's box, Tsonac's gourd, Ysan's bowl | 80 | the reading |
-| basket | Thorn's market | 80 | the reading |
-| jar | Thorn's market | 80 | the reading |
-| sack | Thorn's market | 80 | the reading |
-| crate | Thorn's market | 80 | the reading |
-| barrel | Thorn's market | 80 | the reading |
-| pile | Thorn's market | 80 | the reading |
-| boat | Thorn's loft, the fort's lapped skiff | 80 | the reading |
-| jetty | the fort's river | 80 | the reading |
-| ladder | the fort, Tsonac's rooms | 80 | the reading |
-| stairs | Thorn's rooms, as they stand | 80 | the reading |
+| cloth | Thorn's awnings, Highwater's stock | 90 | the plain tops show no weave: that is the cloth sheet's, not this call's |
+| mat | Highwater, the fort | 90 | hangs flat between its loops |
+| canopy | Thorn's cloth on Tsonac's yard posts | 90 | the feet stand on the paving; a place gives them their pads |
+| screen | the fort's carpentry | 90 | the cane rails are not bound at every crossing |
+| lantern | Gideon's cage, Thorn's box, Tsonac's gourd, Ysan's bowl | 90 | the rings are ten sided |
+| basket | Thorn's market | 85 | the fruit are eight sided with no stalks, and the painted mound shows between them |
+| jar | Thorn's market | 90 | the handles turn in straight pieces |
+| sack | Thorn's market | 85 | the same mound, worst under the salt; the leaves are plain kites; no side seam |
+| crate | Thorn's market | 85 | the same mound; no nail heads on the battens |
+| barrel | Thorn's market | 85 | the same mound; the hoops have no rivet |
+| pile | Thorn's market | 85 | the bottoms are crisp as paper, with no stitched seam |
+| boat | Thorn's loft, the fort's lapped skiff | 90 | no weed at the waterline |
+| jetty | the fort's river | 90 | no nail heads; little weed on the piles |
+| ladder | the fort, Tsonac's rooms | 90 | the rungs are evenly clean |
+| stairs | Thorn's rooms, as they stand | 90 | nothing under the post feet |
 
 ## Decided, and why
 
@@ -37,3 +37,9 @@ Brief: `docs/briefs/shared-pieces.md`. Branch `build/shared-pieces`. The code is
 - **Pictures were made with Python 3.13 and Blender 5.1**, which is what this machine could install; the repository names 3.12 and 4.3. The code uses nothing that is new in them.
 - **The solved library came to main while this was being built, so my own mats, boards and weave went into it.** `cover.mat_over` lays a mat over any outline, `cover.boards_over` boards over any outline, and the woven screen is `cover.wattle` with broken withies; `wares` and `works` call them. The slit at the top of each withy, which let the light through, is shut at its source.
 - **Every function has its row in `kits/core/solved.json`.** I read the fifteen build branches with the new rows: none of them lays pottery, sacking or heaped goods by hand, so no place's check newly fails.
+- **The heaps have real goods on them now.** Thorn's were a picture laid on a dome, and the stranger read them so four times over. Each heap's sheet has six skins beside it, and `wares.heap` stands up to 44 fruit, eggs, roots or 88 leaves on the mound at 16 or 8 triangles each. A grain or a powder is the mound alone. Thorn keeps its own as it is.
+- **`Mesh.grid` can face the other way along the same cuts (`back=True`).** `flip` cuts each panel along its other diagonal, and the two skins of a boat crossed at the stem. Every other caller is as it was.
+- **Two flights of a stair share one post at their turn,** as tall as the higher rail needs. Before, the upper rail ended in the air beside it.
+- **Eight pictures were cured and five of them twice.** The second time was for the barrel, whose joints still let goods through at the rim, and broken is always cured. The other four had the same mound, basket handle or sack neck at fault, so they were drawn with it. The reader finds nothing broken now, and still calls those five basic: they stand at 85. The brief allows no further round, so it stops here. **What would lift them:** a darker picture for the mound, or more goods on it (about 20 triangles each), and a seam row on the sacking.
+- **The barrel's lining was carried up to the rim after its last reading.** A fleck of the goods still showed in a joint; its picture is the one the stranger read.
+- **Tests that fail here fail on `main` too:** the ones that need `uvpack`, `consolidate` or `stock_trace`, and `test_city_libraries` on Thorn's workshop list.
