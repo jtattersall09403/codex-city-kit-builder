@@ -10,7 +10,7 @@
 | banks-mud | 90 | handed over; left at 90: a smooth turf edge, crab holes without depth, the wattle's ends not turned back |
 | rocks-black-coast | 86 | redraw, its reading |
 | banks-river | 90 | handed over; left at 90: a smooth turf edge, the stair's head stands a little proud, the shore has no wet margin |
-| rocks-root-bank | 86 | redraw, its reading |
+| rocks-root-bank | 88 | pushed as it stands; its reading and cures run |
 | rocks-red-clay | 85 | redraw, its reading |
 | rocks-ridge | 86 | redraw, its reading |
 

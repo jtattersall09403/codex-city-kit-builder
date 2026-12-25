@@ -268,17 +268,17 @@ def root_grow(K, name, m, g):
     if name in ('outcrop', 'stack'): hang(m, P, V[..., 2], g, 7, (.5, m.high * .8), ('beard', 'moss'), (.4, .8), True); return
     L = float(np.ptp(V[0, :, 0])); low = min(1., m.high / 5); mouth = L / 2 if name == 'hollow' else 0.; x = g.uniform(.3, 1.6)
     while x < L - .3:
-        big = g.random() < .55; r = (g.uniform(.24, .38) if big else g.uniform(.11, .19)) * (.42 + .58 * low) * (1.15 if m.high > 6 else 1.)
+        big = g.random() < .55; r = (g.uniform(.24, .38) if big else g.uniform(.11, .19)) * (.14 + .86 * low) * (1.15 if m.high > 6 else 1.)
         if name != 'stair' or not 1.4 < x < L - 1.4:
             def goal(at, wide):
-                e = at + g.normal(0, wide) * m.high
+                e = at + g.normal(0, wide) * max(m.high, 5. - 1.2 * m.high)      # on a low bank a root runs along more than down
                 if name == 'hollow' and abs(e - L / 2) < 3.: e = L / 2 + 3. * (1 if e > L / 2 else -1) + g.normal(0, .2)
                 if name == 'stair': e = min(max(e, .2), 1.3) if x < L / 2 else max(min(e, L - .2), L - 1.3)
                 return min(max(e, .1), L - .1)
             way = root(m, x, None, goal(x, .16), -.35, r, g, shy=mouth)
             for _ in range(int(g.integers(2, 4)) if big and way else 0):
                 k = int(g.integers(3, max(4, int(len(way) * .7)))); q, z, f, at = way[min(k, len(way) - 1)]; root(m, q, (z, at), goal(q, .26), -.35 if g.random() < .6 else g.uniform(.05, .5) * z, f * g.uniform(.45, .8), g, shy=mouth)
-        x += g.uniform(2.0, 4.8) * (.55 + .45 * low) if big else g.uniform(.6, 2.) * (.55 + .45 * low)
+        x += g.uniform(2.0, 4.8) * (.35 + .65 * low) if big else g.uniform(.6, 2.) * (.35 + .65 * low)
     hang(m, P, V[..., 2], g, int(3 + L * .7), (.25 * m.high, .92 * m.high), ('beard', 'beard', 'moss'), (.35, .85), False, (.6, .95))
 
 
@@ -291,7 +291,7 @@ def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
     def out(i, k):                                  # its way out there, and how far the rock stands out round it
         a = P[0, min(i + 9, P.shape[1] - 1)] - P[0, max(i - 9, 0)]; o = np.array((a[1], -a[0], 0)); o /= max(np.linalg.norm(o), 1e-9); w = P[max(0, k - 3):k + 4, max(0, i - 2):i + 3].reshape(-1, 3); return o, float((w @ o).max())
     if start is None:
-        s = g.uniform(-.8, .8); j0 = col(x + s); k0 = m.lip + int(np.abs(np.linalg.norm(P[m.lip:, j, :2] - P[m.lip, j, :2], axis=1) - back).argmin()); k1 = (m.lip * 2 + k0) // 3; o, far = out(j, m.lip - 2); lip = P[m.lip, j]; pts = [P[k0, j0] - (0, 0, .15 + r), P[k1, col(x + s * .4)] - (0, 0, .25 * r), lip - (0, 0, .50 * r), lip + o * (far - lip @ o + .30 * r) - (0, 0, 1.15 * r + .1)]; R = [r * .5, r * .8, r, r * 1.05]; Q = [x] * 4; H = [top] * 3 + [top - r]
+        s = g.uniform(-.15, .15); j0 = col(x + s); k0 = m.lip + int(np.abs(np.linalg.norm(P[m.lip:, j, :2] - P[m.lip, j, :2], axis=1) - back).argmin()); k1 = (m.lip * 2 + k0) // 3; o, far = out(j, m.lip - 2); lip = P[m.lip, j]; pts = [P[k0, j0] - (0, 0, .25 + 1.3 * r), P[k1, col(x + s * .4)] - (0, 0, .20 + 1.2 * r), lip - o * (.35 * r) - (0, 0, .85 * r + .03), lip + o * (far - lip @ o + .22 * r) - (0, 0, 1.5 * r + .12)]; R = [r * .6, r * .9, r * 1.12, r * 1.18]; Q = [x] * 4; H = [top] * 3 + [top - 1.5 * r - .1]
     else: pts, R, Q, H = [start[1]], [r], [x], [top]
     n = int(np.clip((top - to) / .74, 3, 12)); q = x; dz = (H[-1] - to) / n; f = r
     for i in range(1, n + 1):
@@ -299,10 +299,15 @@ def root(m, x, start, end, to, r, g, back=1.3, shy=0.):
         for u in c:
             if shy and abs(u - shy) < 2.85 and z < 3.6: u = shy + 2.85 * (1 if u > shy else -1)
             a = col(u); k = int(np.abs(V[: m.lip, a, 2] - z).argmin()); o, far = out(a, k); best.append((far - P[k, a] @ o * 0 - (P[0, a] @ o), a, k, o, far, u))
-        mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1 - .60 * v); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
-    X = np.array(pts); s_ = 4 if start is None else 1; X[s_:-1, :2] = .25 * X[s_ - 1:-2, :2] + .5 * X[s_:-1, :2] + .25 * X[s_ + 1:, :2]; X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]
+        mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1.05 - .72 * v ** .8) * g.uniform(.88, 1.14); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
+    X = np.array(pts); s_ = 4 if start is None else 1; X[s_:-1, :2] = .25 * X[s_ - 1:-2, :2] + .5 * X[s_:-1, :2] + .25 * X[s_ + 1:, :2]; X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]; X[s_:-1, :2] += (.5 * (X[s_ - 1:-2, :2] + X[s_ + 1:, :2]) - X[s_:-1, :2]) * .45
     if to > 0: X[-1] -= o * (r * .9)                  # it goes back into the rock
-    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, np.linspace(.92, .5, len(u)) * g.uniform(.75, 1.05), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), 7 if r > .2 else 6 if r > .11 else 5, _bark(CubicSpline(l, X)(u), g), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+
+
+def _bark(X, g):
+    """A living root in a wet wood: dark, darker toward its foot, green where the damp stays on it."""
+    green = ease((_noise(X, int(g.integers(99)), 1.3, 2) + .12) / .3)[:, None] * .75; return np.linspace(.80, .46, len(X))[:, None] * g.uniform(.72, 1.) * (np.array((.92, .84, .74)) * (1 - green) + np.array((.62, .80, .40)) * green)
 
 
 def root_arch(K, seed, span=4.6, high=3.4):
@@ -313,7 +318,7 @@ def root_arch(K, seed, span=4.6, high=3.4):
         r = g.uniform(.20, .30) if i < 4 else g.uniform(.07, .15); a = i * 2.4 + g.uniform(-.3, .3); tw = g.uniform(1.5, 4.) * g.choice((-1, 1)); q = (.30 if i < 4 else .46) * (1 + 1.5 * np.abs(np.cos(pi * t)) ** 4); s0, s1 = (0, 1) if i < 5 else sorted((g.uniform(-.0, .3), g.uniform(.6, 1.))); s = s0 + (s1 - s0) * t; c = body(s); b = body(np.clip(s + .02, 0, 1)) - body(np.clip(s - .02, 0, 1)); b /= np.linalg.norm(b, axis=1, keepdims=True); nx = np.stack((-b[:, 2], 0 * t, b[:, 0]), 1); w = a + tw * t; p = c + nx * (np.cos(w) * q)[:, None] + np.array((0, 1., 0)) * (np.sin(w) * q * 1.25)[:, None]
         if s0 == 0: p[0, 2] = -.6
         if s1 == 1 or s1 > .97: p[-1, 2] = -.6
-        cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[1 if s0 == 0 else .4, np.ones(n - 2), 1 if s1 == 1 else .3], 7 if i < 4 else 5, (.62 + .3 * np.sin(pi * s)) * g.uniform(.8, 1.05), slide=g.uniform(0, 4))
+        cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[1 if s0 == 0 else .4, np.ones(n - 2), 1 if s1 == 1 else .3], 7 if i < 4 else 5, _bark(p, g), slide=g.uniform(0, 4))
     for x in (-1, 1):
         for i in range(5): a = g.uniform(-2.2, 2.2) + (pi if x < 0 else 0); o = np.array((x * (span / 2 + .45), 0, 0)); l = g.uniform(.9, 2.); d = np.array((cos(a), sin(a), 0)); cliff.tube(m, [o + d * .2 + (0, 0, .75), o + d * .5 + (0, 0, .30), o + d * .75 * l + (g.normal(0, .15), g.normal(0, .15), .06), o + d * l * 1.15 - (0, 0, .25)], np.array((.19, .16, .10, .05)) * g.uniform(.7, 1.2), 6, np.linspace(.7, .45, 4), slide=g.uniform(0, 4))
     c = body(np.linspace(.12, .88, 9))
@@ -330,11 +335,15 @@ def root_landmark():
         a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.55, 1.); pts, R = [], []; w = g.normal(0, .5)
         while z > -.4:
             j = int(a) % n; near = [int(a + o) % n for o in (-3, 0, 3)]; k = int(np.abs(Z[:, j] - z).argmin()); p = V[max(0, k - 5):k + 6][:, near].reshape(-1, 3); c = V[k, :, :2].mean(0); d = V[k, j, :2] - c; e = np.linalg.norm(d); d = d / e; out = float(((p[:, :2] - c) @ d).max()); pts.append(np.array((*(c + d * (out + .25 * r)), V[k, j, 2]))); R.append(r); r *= .965; z -= g.uniform(.6, .95); w = .6 * w + g.normal(0, .35); a += w * n / 34
-        if len(pts) > 2: cliff.tube(m, pts, R, 6, np.linspace(.95, .55, len(pts)), slide=g.uniform(0, 4))
+        if len(pts) > 3:                            # it comes out of a joint, bends as wood does, thins as it goes, and is gone into the ground
+            from scipy.interpolate import CubicSpline
+            X = np.array(pts); X[0, :2] -= (X[0, :2] - V[int(np.abs(Z[:, j] - X[0, 2]).argmin()), :, :2].mean(0)) * .30
+            for _ in range(2): X[1:-1] = .25 * X[:-2] + .5 * X[1:-1] + .25 * X[2:]
+            l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; u = np.linspace(0, l[-1], len(X) * 2); v = u / l[-1]; Y = CubicSpline(l, X)(u); cliff.tube(m, Y, np.interp(u, l, R) * (.55 + .55 * ease(v / .15)) * (1 - .45 * v), 7, _bark(Y, g), slide=g.uniform(0, 4))
     hang(m, V, Z, g, 26, (1., m.high * .95), ('beard', 'moss'), (.5, 1.1), True, (.6, .95)); return m
 
 
-ROOT_ = Kind('rocks-root-bank', 'Root', tint=root_tint, rubble='rubble', grit=(.24, .27, .17), grow=root_grow, fringe=1., talus=dict(worn=.16, sides=8, square=.6), limit=1080,
+ROOT_ = Kind('rocks-root-bank', 'Root', tint=root_tint, rubble='rubble', grit=(.16, .18, .115), grow=root_grow, fringe=1., talus=dict(worn=.16, sides=8, square=.6), limit=1080,
              cliff=Country('root', seed=41, flow=.8, start=0.344, beds=(.5, 1.8), proud=.26, joints=(1.2, 3.6), setback=.42, block=.12, stagger=.6, crack=(.10, .28), seam=(.08, .14), wear=.10, rough=(.07, 1.1), chip=.22, sway=.6, lean=.08, foot=(.8, .8), top=.16, turf=(.46, .62, .42), area=6.5),
              bank=Country('root', seed=42, flow=.8, start=0.344, beds=(.3, .8), proud=.12, joints=(.8, 2.4), setback=.22, block=.06, stagger=.9, crack=(.07, .14), seam=(.06, .07), wear=.11, rough=(.07, .8), chip=.14, sway=.5, lean=.10, foot=(.7, .5), top=.12, turf=(.46, .62, .42)),
              cap=Country('root', seed=43, flow=.8, start=0.344, beds=(.3, .8), proud=.12, joints=(1., 2.6), setback=.24, block=.08, wear=.10, chip=.16, sway=.4, lean=0., foot=(0, 1), top=.12, turf=(.46, .62, .42)), out=.2, extra=dict(RootArch=root_arch))
