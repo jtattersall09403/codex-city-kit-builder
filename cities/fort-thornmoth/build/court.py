@@ -9,7 +9,7 @@ from fittings import *
 from ranges import LOTS
 
 DRILL = (-250., -39.5, -240., -30.5); SHRINE = (-245., -18.6); SMITH = (-245., -50.6); TROUGH = (-233.6, -27.2)
-SPOTS = dict(workbench=(-245.9, -50.9), grindstone=(-244.1, -49.8), shrine=(-245., -19.6))
+SPOTS = dict(workbench=(-245.18, -50.55), grindstone=(-244.6, -47.6), shrine=(-245., -19.6))
 
 
 def floor(m):

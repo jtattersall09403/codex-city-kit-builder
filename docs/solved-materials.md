@@ -30,9 +30,23 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 | ![roof tile](images/materials/recipe-roof.jpg) | **roof tile**<br>Tiles, slates, scales, shingles | `parts.roof(m, plan, z, section, 'tiles')` | `roof.roof` | about 4 triangles a square metre | Thorn, in sheets/roof.py |
 | ![cliff, bank and mud](images/kits/tsonac-rocks.jpg) | **cliff, bank and mud**<br>Rock faces, river banks, boulders, turf edges | `cliff.run(country, seed, 12., 5.)` | `cliff.face` | 60 to 90 triangles a metre of bank | the rocks lane, in lite/cliff.py |
 | ![metal](images/materials/recipe-metal.jpg) | **metal**<br>Iron, bronze, lead, gold leaf: bands, straps, pins, hinges | `craft.hoop(m, at, axis, .20, .24, .09, IRON, 'strap')` | `metal.pair` | 24 triangles a band, 18 a pin's head | Gideon, in sheets/metal.py and lite/ironwork.py |
-| ![cloth](images/materials/recipe-cloth.jpg) | **cloth**<br>Banners, awnings, hangings, hides | `cloth.cloth(cloth.Cloth(...)); lay each cell whole` | `cloth.cloth` | 8 to 30 triangles a cloth | Thorn, in sheets/cloth.py |
+| ![cloth](images/materials/recipe-cloth.jpg) | **cloth**<br>Banners, awnings, hangings, hides | `wares.cloth([bl, br, fr, fl], wares.dyes(look), 'red', sag=.25, hem='swag')` | `cloth.cloth` | 8 to 30 triangles a banner, 550 to 630 an awning with its valance | Thorn, in sheets/cloth.py |
 | ![window glass](images/materials/recipe-glass.jpg) | **window glass**<br>Lit panes behind bars | `glass.four([...])` | `glass.window` | 2 triangles a window | the kits lane, in sheets/glass.py |
 | ![leaves](images/materials/recipe-leaf.jpg) | **leaves**<br>Climbers and hanging green on a wall | `climber.wall(...)` | `leaf.leaf` | 900 to 2,600 triangles a creeper | the kits lane, in lite/climber.py |
+| ![pottery, sacking and heaped goods](images/shared/jar.jpg) | **pottery, sacking and heaped goods**<br>Two glazed wares, a sacking and three heaps (fruit, roots, greens, grain, salt, shell) on one sheet, in your people's clay and pattern | `S = wares.shelf(goods.Goods(...), 'CbGoods')` | `goods.goods` | 1 sheet of 1024 | Thorn, wares.py |
+| ![canopy](images/shared/canopy.jpg) | **canopy**<br>Cloth or matting on four posts of pole, sawn timber or bamboo | `works.canopy(3.2, 2.6, DYES, 'red', W, S, posts='sawn')` | `cloth.cloth` | 1,540 to 2,660 triangles | Thorn and Tsonac |
+| ![screen](images/shared/screen.jpg) | **screen**<br>Canes or weave between poles, light through it, with loose and broken ones | `works.screen(2., 1.75, S, W, 'cane', broken=.08)` | `fibre.sheet` | 810 to 1,660 triangles for 2 m | Fort Thornmoth, carpentry |
+| ![lantern](images/shared/lantern.jpg) | **lantern**<br>A caged lamp on a rope, a bracket or a post, with the row for its flame | `wares.lantern('cage', 'bracket', IRON, GLASS, S)` | `metal.pair` | 420 to 1,070 triangles | Gideon, Thorn, Tsonac and Ysan |
+| ![basket](images/shared/basket.jpg) | **basket**<br>A wicker basket heaped with goods; an empty one is the game's own | `wares.basket('greens', S, GOODS)` | `fibre.sheet` | 570 to 1,100 triangles | Thorn, wares.py |
+| ![jar](images/shared/jar.jpg) | **jar**<br>The people's own store jar, open or lidded | `wares.jar(GOODS, 'ware0', .86, .28)` | `goods.goods` | 320 to 750 triangles | Thorn, wares.py |
+| ![sack](images/shared/sack.jpg) | **sack**<br>An open sack of goods; a tied one is the game's own | `wares.sack('rice', GOODS)` | `goods.goods` | 340 to 1,260 triangles | Thorn, wares.py |
+| ![crate](images/shared/crate.jpg) | **crate**<br>An open crate of goods; a shut one is the game's own | `wares.crate('peach', W, GOODS)` | `wood.timber` | 1,110 to 1,200 triangles | Thorn, wares.py |
+| ![barrel](images/shared/barrel.jpg) | **barrel**<br>An open barrel of goods, hooped with iron or withies; a shut one is the game's own | `wares.barrel('rice', W, GOODS, IRON)` | `wood.timber` | 710 to 1,480 triangles | Thorn, wares.py |
+| ![pile](images/shared/pile.jpg) | **pile**<br>Full sacks stacked in courses | `wares.pile(GOODS, S, rows=3, wide=3)` | `goods.goods` | 820 to 1,910 triangles | Thorn, wares.py |
+| ![boat](images/shared/boat.jpg) | **boat**<br>An open boat with oars, smooth or lapped | `works.boat(5.2, 1.4, .56, W, 'lapped', S)` | `wood.timber` | 1,670 to 1,960 triangles | Thorn's loft, the fort's skiff |
+| ![jetty](images/shared/jetty.jpg) | **jetty**<br>A boarded jetty on piles along any line | `works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)` | `wood.timber` | about 340 triangles a metre | Fort Thornmoth, river.py |
+| ![ladder](images/shared/ladder.jpg) | **ladder**<br>A ladder of poles or bamboo, its rungs bound | `works.ladder(3., W, S)` | `wood.timber` | 290 to 1,340 triangles | the fort and Tsonac's rooms |
+| ![stairs](images/shared/stairs.jpg) | **stairs**<br>A timber stair with rail and landing, planned with headroom over every tread | `works.stairs(rooms.stairs(lower, upper), W)` | `wood.timber` | 560 to 1,000 triangles | Thorn's rooms |
 
 ## Your list
 

@@ -1,7 +1,7 @@
 {
  "room": "FortYard",
  "about": "A Legion yard under other keepers: a drill square worn in the setts, the quartermaster's crates by the arms store, mats airing, and a heap of tile and river stone for a wall that is never quite mended.",
- "table": "4458346f72b7",
+ "table": "8464aa6e967f",
  "things": [
   {
    "id": "armour-bench-1",
@@ -13,10 +13,10 @@
    "user": "the quartermaster",
    "why": "the garrison's armour is mended here, and nobody is shown the rust",
    "pose": [
-    -0.8,
-    -15.9,
+    -0.179,
+    -15.553,
     -0.01,
-    3.1416
+    4.7124
    ],
    "form": "Skyrim.esm:0D932F"
   },
@@ -30,8 +30,8 @@
    "user": "the garrison",
    "why": "edges are kept here",
    "pose": [
-    0.9,
-    -14.8,
+    0.4,
+    -12.6,
     -0.01,
     3.1416
    ],

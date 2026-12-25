@@ -46,8 +46,8 @@ def test_an_old_count_may_fall_and_never_rise():
 
 
 def test_the_list_is_whole_and_the_page_is_made_from_it():
-    from lite import craft, cliff, cover, ironwork, parts
-    here = dict(cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork)
+    from lite import craft, cliff, cover, ironwork, parts, rooms, wares, works
+    here = dict(cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork, rooms=rooms, wares=wares, works=works)
     for k, v in S.LIST['materials'].items():
         assert v['paint'] in S.LIST['painters'] and (S.ROOT / 'docs' / v['picture']).is_file(), k
         for c in v['call']:

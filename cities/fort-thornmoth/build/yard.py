@@ -85,7 +85,7 @@ WARES = [('FortYard', 'Mending', -260.6, -41.6, H), ('FortYard', 'Timber', -262.
          ('FortWest', 'Faggot', -268.3, -30.6, .3), ('FortWest', 'Barrel', -268.2, -39.6, .2),
          ('FortWalk', 'Barrel', -229.2, -53.6, 0.), ('FortWalk', 'CrateShut', -250.4, -53.6, 0.), ('FortWalk', 'Coil', -243.6, -53.7, 0.)]
 # space, the game's piece, x, y, yaw it looks along (sin, -cos), role, user, why
-HELD = [('FortYard', 'armour bench', -245.9, -50.9, math.pi, 'station', 'the quartermaster', "the garrison's armour is mended here, and nobody is shown the rust"), ('FortYard', 'grindstone', -244.1, -49.8, math.pi, 'station', 'the garrison', 'edges are kept here'),
+HELD = [('FortYard', 'armour bench', -245.9, -50.9, math.pi, 'station', 'the quartermaster', "the garrison's armour is mended here, and nobody is shown the rust"), ('FortYard', 'grindstone', -244.6, -47.6, math.pi, 'station', 'the garrison', 'edges are kept here'),
         ('FortYard', 'straw post', -238.2, -37.6, -H, 'store', 'the captain', "the captain's straw man for beginners"), ('FortYard', 'weapon rack', -262.9, -26.6, H, 'store', 'the garrison', 'drill spears, taken up on the way to the square'), ('FortYard', 'shield stand', -238.4, -31.6, 0., 'store', 'the captain', "shields for the captain's pupils"),
         ('FortYard', 'back bench', -262.7, -31.9, H, 'seat', 'the watch', 'the bench in the shade, for whoever is off watch'), ('FortYard', 'store barrel', -257.8, -24.2, 0., 'container', 'the garrison', 'salt fish for the week'), ('FortYard', 'tall jar', -243.6, -24.2, 0., 'store', 'the captain', 'oil for the lamps'), ('FortYard', 'chopping block', -237.6, -43.7, .4, 'station', 'the garrison', 'wood for the brazier is split here'),
         ('FortYard', 'fish frame', -258.6, -43.4, .2, 'store', 'the gaoler', 'eels dry here for the cells and for the ducks'),
@@ -100,7 +100,7 @@ PEOPLE = [('FortYard', 'the captain', (-245.0, -33.2), 0., 'teaches shield to tw
 
 def place(p):
     """Puts the wares, returns the rows of the record: {space: [row]}."""
-    out = {k: [] for k in SPACES}; F = {k: Free(p, k) for k in SPACES}; from furnish.put import table; size = lambda n: (table().get('pieces') or table())[n]['size']; lost = []
+    out = {k: [] for k in SPACES}; F = {k: Free(p, k) for k in SPACES}; from furnish.put import table; size = lambda n: (lambda r: r['size'] if r.get('front', '-y')[1] == 'y' else [r['size'][1], r['size'][0], *r['size'][2:]])((table().get('pieces') or table())[n]); lost = []
     for s, who, at, yaw, does in PEOPLE: F[s].busy = F[s].busy.union(Point(at).buffer(.38)); out[s].append(dict(person=who, at=(*at, F[s].at(*at)), yaw=yaw, does=does))
     for s, n, x, y, a, role, who, why in HELD:
         w, d, h = size(n); q = F[s].fit(x, y, a, w+.06, d+.06)
