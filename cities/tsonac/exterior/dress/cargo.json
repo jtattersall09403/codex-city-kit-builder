@@ -1,7 +1,8 @@
 {"spots": [
   {"id": "yard-offcuts-spot", "at": [45.4, 14.0], "looks": "w", "size": [1.9, 1.4]},
   {"id": "yard-tray-spot", "at": [43.6, 13.45], "looks": "s", "size": [1.2, 0.8]},
-  {"id": "yard-banker-spot", "at": [42.3, 17.6], "looks": "s", "size": [1.9, 1.5]}
+  {"id": "yard-banker-spot", "at": [42.3, 17.6], "looks": "s", "size": [1.9, 1.5]},
+  {"id": "land-dry-spot", "at": [41.2, 7.6], "looks": "s", "size": [2.5, 1.0]}
  ],
  "things": [
   {"id": "land-sledge-1", "piece": "loaded sledge", "role": "store", "put": {"against": "e", "in": "zone:C", "along": 0.62}, "owner": "the carvers", "must": true, "serves": ["stone-landing"], "why": "the last block off the raft"},
@@ -11,6 +12,7 @@
   {"id": "yard-offcuts", "piece": "offcuts", "role": "store", "put": {"fills": "yard-offcuts-spot"}, "owner": "the carvers", "why": "swept up at dusk"},
   {"id": "yard-jar", "piece": "painted urn", "role": "store", "put": {"at": "yard-slabs", "side": "right", "gap": 0.12}, "owner": "the carvers", "why": "water for the grinding"},
   {"id": "yard-tools", "role": "goods", "put": {"on": "yard-banker"}, "goods": "tools", "why": "the carver's mallets and points, by the work", "owner": "the carvers", "amount": "few"},
+  {"id": "land-dry", "piece": "drying rack", "role": "store", "put": {"fills": "land-dry-spot"}, "owner": "the raft hands", "why": "wet cloths and wraps off the last raft, hung in the wind"},
   {"id": "land-coil", "piece": "rope coil", "role": "store", "put": {"at": "land-sledge-2", "side": "left", "slide": -0.8, "gap": 0.1}, "owner": "the raft hands", "why": "the drag rope"},
   {"id": "yard-basket", "piece": "deep basket", "role": "store", "put": {"at": "yard-jar", "side": "right", "slide": 0, "gap": 0.08}, "owner": "the carvers", "why": "wedges and mallets"}
  ],

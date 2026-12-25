@@ -118,7 +118,7 @@ def cost(c):
     for n, x0, y0, x1, y1, *_ in T.STAIRS:
         r = T.m2((x0, y0, x1, y1)); steps['Street_' + n] += (r[2] - r[0]) * (r[3] - r[1])
     for k, m in c.mesh.items():
-        a = m.arrays(); green = len(a.pop('vine', ())) + (len(a.pop('wood', ())) if k == 'Beds' else 0)          # in a bed, wood is stems
+        a = m.arrays(); green = len(a.pop('vine', ())) + (len(a.pop('wood', ())) if k == 'Beds' or k.startswith('GreenBed_') else 0)          # in a bed, wood is stems
         n = sum(map(len, a.values())); area = lambda v, top=False: (lambda w: (np.linalg.norm(w, axis=1) / 2 * ((w[:, 2] > .7 * np.linalg.norm(w, axis=1)) if top else 1)).sum())(np.cross(v[:, 1, :3] - v[:, 0, :3], v[:, 2, :3] - v[:, 0, :3]))
         whole = sum(area(v) for v in a.values()); paved = area(a['flags'], True) if 'flags' in a else 0
         if k in T.BUILD: lim, why = 15000, 'a building'

@@ -71,5 +71,6 @@
 ["check", "files read back by the game-side reader", 100, "", "4b0f54d", "measured"],
 ["check", "ground beside paving", 96, "two ankle-deep dips left", "4b0f54d", "measured"],
 ["check", "far cuts", 95, "not seen in the game", "4b0f54d", "measured"],
-["kit part", "parapet ends and corners", 90, "my mark, before the next stranger looks", "this push", "own"]
+["kit part", "parapet ends and corners", 90, "my mark, before the next stranger looks", "this push", "own"],
+["check", "every street and yard is dressed to the measure (ts_dressed.py)", 100, "", "draft/dressed.json", "measured"]
 ]

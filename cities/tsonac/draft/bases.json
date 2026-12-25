@@ -265,9 +265,9 @@
 "model": "Argonia\\Tsonac\\ARGTsoCarversYard.nif",
 "obnd": [
 -470,
--347,
+-359,
 -83,
-474,
+506,
 313,
 550
 ]
@@ -773,7 +773,7 @@
 "obnd": [
 -564,
 -512,
-3,
+-1,
 563,
 512,
 232
@@ -1219,6 +1219,279 @@
 203,
 192,
 68
+]
+},
+"ARGTsoGreenBedTempleBack1": {
+"edid": "ARGTsoGreenBedTempleBack1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack1.nif",
+"obnd": [
+-30,
+-696,
+-1,
+29,
+696,
+281
+]
+},
+"ARGTsoGreenBedTempleBack2": {
+"edid": "ARGTsoGreenBedTempleBack2",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack2.nif",
+"obnd": [
+-29,
+-311,
+-1,
+29,
+310,
+265
+]
+},
+"ARGTsoGreenBedTempleBack3": {
+"edid": "ARGTsoGreenBedTempleBack3",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack3.nif",
+"obnd": [
+-23,
+-624,
+-1,
+24,
+624,
+26
+]
+},
+"ARGTsoGreenBedTempleBack4": {
+"edid": "ARGTsoGreenBedTempleBack4",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack4.nif",
+"obnd": [
+-23,
+-130,
+-1,
+24,
+131,
+26
+]
+},
+"ARGTsoGreenBedTempleBack5": {
+"edid": "ARGTsoGreenBedTempleBack5",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack5.nif",
+"obnd": [
+-533,
+-28,
+-1,
+533,
+28,
+259
+]
+},
+"ARGTsoGreenBedTempleBack6": {
+"edid": "ARGTsoGreenBedTempleBack6",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedTempleBack6.nif",
+"obnd": [
+-132,
+-27,
+-1,
+132,
+27,
+245
+]
+},
+"ARGTsoGreenBedCouncilWalk1": {
+"edid": "ARGTsoGreenBedCouncilWalk1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedCouncilWalk1.nif",
+"obnd": [
+-330,
+-29,
+-1,
+330,
+28,
+266
+]
+},
+"ARGTsoGreenBedCouncilWalk2": {
+"edid": "ARGTsoGreenBedCouncilWalk2",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedCouncilWalk2.nif",
+"obnd": [
+-335,
+-29,
+-1,
+336,
+29,
+251
+]
+},
+"ARGTsoGreenBedHistSquare1": {
+"edid": "ARGTsoGreenBedHistSquare1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedHistSquare1.nif",
+"obnd": [
+-445,
+-1000,
+-1,
+-303,
+66,
+26
+]
+},
+"ARGTsoGreenBedWaterStair1": {
+"edid": "ARGTsoGreenBedWaterStair1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedWaterStair1.nif",
+"obnd": [
+-496,
+-128,
+-1,
+496,
+127,
+354
+]
+},
+"ARGTsoGreenBedWaterStair2": {
+"edid": "ARGTsoGreenBedWaterStair2",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedWaterStair2.nif",
+"obnd": [
+-59,
+-18,
+-1,
+59,
+18,
+26
+]
+},
+"ARGTsoGreenBedQuayTerrace1": {
+"edid": "ARGTsoGreenBedQuayTerrace1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedQuayTerrace1.nif",
+"obnd": [
+-16,
+-288,
+-1,
+17,
+288,
+26
+]
+},
+"ARGTsoGreenBedWestWay1": {
+"edid": "ARGTsoGreenBedWestWay1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedWestWay1.nif",
+"obnd": [
+-93,
+-743,
+-1,
+220,
+435,
+218
+]
+},
+"ARGTsoGreenBedRoofWalk1": {
+"edid": "ARGTsoGreenBedRoofWalk1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedRoofWalk1.nif",
+"obnd": [
+-515,
+-22,
+-1,
+516,
+22,
+26
+]
+},
+"ARGTsoGreenBedWestWay2": {
+"edid": "ARGTsoGreenBedWestWay2",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedWestWay2.nif",
+"obnd": [
+-20,
+-44,
+-1,
+20,
+44,
+25
+]
+},
+"ARGTsoGreenBedCargo1": {
+"edid": "ARGTsoGreenBedCargo1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedCargo1.nif",
+"obnd": [
+-702,
+-186,
+-1,
+702,
+186,
+223
+]
+},
+"ARGTsoGreenBedQuayStairNorth1": {
+"edid": "ARGTsoGreenBedQuayStairNorth1",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedQuayStairNorth1.nif",
+"obnd": [
+-159,
+-240,
+-1,
+159,
+240,
+218
+]
+},
+"ARGTsoGreenBedHistSquare2": {
+"edid": "ARGTsoGreenBedHistSquare2",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedHistSquare2.nif",
+"obnd": [
+-991,
+-27,
+-1,
+88,
+27,
+237
+]
+},
+"ARGTsoGreenBedHistSquare3": {
+"edid": "ARGTsoGreenBedHistSquare3",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedHistSquare3.nif",
+"obnd": [
+-272,
+-28,
+-1,
+271,
+27,
+244
+]
+},
+"ARGTsoGreenBedHistSquare4": {
+"edid": "ARGTsoGreenBedHistSquare4",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedHistSquare4.nif",
+"obnd": [
+-356,
+-26,
+0,
+357,
+27,
+250
+]
+},
+"ARGTsoGreenBedHistSquare5": {
+"edid": "ARGTsoGreenBedHistSquare5",
+"sig": "STAT",
+"model": "Argonia\\Tsonac\\ARGTsoGreenBedHistSquare5.nif",
+"obnd": [
+-432,
+-84,
+-1,
+433,
+85,
+238
 ]
 },
 "ARGTsoLinkMasonsLane": {

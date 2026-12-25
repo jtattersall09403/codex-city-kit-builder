@@ -70,4 +70,6 @@ def rows(city):
         fill(LOW, .40, 1.25, 600, max(2, int(g.area / 2.6)))
     for q in (k for k in city.reserve if k['kind'] == 'tree'):
         put(random.Random(3), 'root tree', *q['pos'], 'tree', 12.5, 8.4, False)
+    import ts_green
+    ts_green.rows(put)
     return out

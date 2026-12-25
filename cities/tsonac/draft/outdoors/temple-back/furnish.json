@@ -1,5 +1,5 @@
 {
- "from": "e2143593c45947e3cc92faa3411212e5",
+ "from": "894f41c0cb089086517a7e9a91038a75",
  "space": "temple-back",
  "faults": 0,
  "in_refs": [
@@ -258,7 +258,7 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.08
+    "along": 0.56
    },
    "goods": "tools",
    "owner": "the masons",
@@ -266,8 +266,8 @@
    "why": "hammers, a chisel, a coil of rope and the scaffold crew\u2019s jug",
    "wide": 1.2,
    "pose": [
-    -13.759,
-    -14.548,
+    2.981,
+    -14.545,
     -0.0,
     0.0
    ]

@@ -1734,6 +1734,7 @@ def links(city):
 
 import ts_street     # noqa: E402  it builds with the helpers above
 import sleeper_green
+import ts_green
 import ts_rocks
 
 
@@ -1790,6 +1791,7 @@ def city(lod=0):
     ts_street.roads(c)
     ts_street.fixed(c)
     ts_street.signs(c, edge, OPEN)
+    ts_green.beds(c)
     links(c)
     for l in c.lamps:
         if l['kind'] == 'lantern':
@@ -1798,6 +1800,7 @@ def city(lod=0):
     c.rocks = ts_rocks.place(_o, ROADS, land, T.QUAY_EDGE)
     eyes = [(x, y, q[4] + 1.65) for r in T.FLATS.values() for q in r for a in [T.m2(q)] for x in np.arange(a[0] + 1.2, a[2], 3.6) for y in np.arange(a[1] + 1.2, a[3], 3.6)]
     sleeper_green.lay(c, K.GREEN, eyes, BARE)
+    ts_green.climb(c)
     ts_street.banners(c, edge)          # last, so that no spot before them changes its id
     if not lod:
         closed(c)

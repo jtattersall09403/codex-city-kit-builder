@@ -6342,7 +6342,925 @@
 "note": "00GV_ArgonianTotem01"
 },
 {
-"id": "tsonac/41bdc6a898a82d72",
+"id": "tsonac/cc3590fb4c7508d9",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+143826.0,
+513.5
+],
+"extent": [
+0.8,
+3.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/26f08dcbf6979ac7",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+144186.5,
+513.5
+],
+"extent": [
+0.8,
+3.9
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/b32f259c5b3e6a89",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+144571.5,
+513.5
+],
+"extent": [
+0.8,
+4.0
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/359a26299ad02c4a",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+144955.1,
+513.5
+],
+"extent": [
+0.8,
+3.95
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/a1db440f6ed89a21",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+145340.1,
+513.5
+],
+"extent": [
+0.8,
+3.85
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/e8226d2b53f7b7bb",
+"role": "border",
+"building": null,
+"pos": [
+123534.5,
+145699.9,
+513.5
+],
+"extent": [
+0.8,
+3.55
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/1cab69b63da5ec8a",
+"role": "border",
+"building": null,
+"pos": [
+123347.6,
+144032.5,
+513.5
+],
+"extent": [
+0.65,
+3.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/2a7db84856c72bed",
+"role": "border",
+"building": null,
+"pos": [
+123347.6,
+144515.5,
+513.5
+],
+"extent": [
+0.65,
+3.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/c728ee4fd7ad7a94",
+"role": "border",
+"building": null,
+"pos": [
+123347.6,
+145019.5,
+513.5
+],
+"extent": [
+0.65,
+3.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/3b604264d5b5970a",
+"role": "border",
+"building": null,
+"pos": [
+123347.6,
+145516.5,
+513.5
+],
+"extent": [
+0.65,
+3.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/a0120713ad083515",
+"role": "border",
+"building": null,
+"pos": [
+123786.5,
+143588.0,
+513.5
+],
+"extent": [
+3.6,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/b5212b9ba675c16e",
+"role": "border",
+"building": null,
+"pos": [
+124574.0,
+143588.0,
+513.5
+],
+"extent": [
+4.3,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/a067b5f41e78151b",
+"role": "border",
+"building": null,
+"pos": [
+125363.6,
+143588.0,
+513.5
+],
+"extent": [
+3.75,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/94d5c5582dfb5024",
+"role": "border",
+"building": null,
+"pos": [
+123786.5,
+145950.5,
+513.5
+],
+"extent": [
+3.6,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/0721d3491332b182",
+"role": "border",
+"building": null,
+"pos": [
+124168.0,
+145950.5,
+513.5
+],
+"extent": [
+4.3,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/e5230666dbba9653",
+"role": "border",
+"building": null,
+"pos": [
+124978.6,
+145950.5,
+513.5
+],
+"extent": [
+4.35,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/743c6d9cf274e8f3",
+"role": "border",
+"building": null,
+"pos": [
+125363.6,
+145950.5,
+513.5
+],
+"extent": [
+3.75,
+0.7
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/6228cda2cd932b2d",
+"role": "border",
+"building": null,
+"pos": [
+125666.0,
+145219.0,
+513.5
+],
+"extent": [
+2.0,
+2.4
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/ab33992077711963",
+"role": "border",
+"building": null,
+"pos": [
+125666.0,
+144316.0,
+513.5
+],
+"extent": [
+2.0,
+2.2
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "rain off the terraces runs down between the piers, and the temple keeps it in these beds"
+},
+{
+"id": "tsonac/e9c901cd13f430dc",
+"role": "border",
+"building": null,
+"pos": [
+128483.5,
+146094.0,
+385.5
+],
+"extent": [
+2.7,
+0.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the wall drips all day from the square above"
+},
+{
+"id": "tsonac/e8b2b8912756b05d",
+"role": "border",
+"building": null,
+"pos": [
+128574.5,
+145877.0,
+385.5
+],
+"extent": [
+5.3,
+0.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the wall drips all day from the square above"
+},
+{
+"id": "tsonac/e5e01859c8c8df40",
+"role": "border",
+"building": null,
+"pos": [
+128879.0,
+146094.0,
+385.5
+],
+"extent": [
+1.5,
+0.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the wall drips all day from the square above"
+},
+{
+"id": "tsonac/ddd8acc7abc325f6",
+"role": "border",
+"building": null,
+"pos": [
+129321.4,
+146094.0,
+257.5
+],
+"extent": [
+1.65,
+0.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "where the flights meet, to rest the eye on the way up"
+},
+{
+"id": "tsonac/d5ea521378370c77",
+"role": "border",
+"building": null,
+"pos": [
+129321.4,
+145874.9,
+257.5
+],
+"extent": [
+1.65,
+0.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "where the flights meet, to rest the eye on the way up"
+},
+{
+"id": "tsonac/f8838a206c103b6d",
+"role": "border",
+"building": null,
+"pos": [
+129175.1,
+145513.0,
+385.5
+],
+"extent": [
+0.45,
+8.2
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/69f3bd94a3333c7a",
+"role": "border",
+"building": null,
+"pos": [
+125519.0,
+146794.0,
+705.5
+],
+"extent": [
+0.6,
+5.2
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the elders' household planted it, up the side of their own street"
+},
+{
+"id": "tsonac/6e24ac54668411a7",
+"role": "border",
+"building": null,
+"pos": [
+125519.0,
+147676.0,
+897.5
+],
+"extent": [
+0.6,
+3.2
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop"
+},
+{
+"id": "tsonac/90fa94f42db097e6",
+"role": "border",
+"building": null,
+"pos": [
+125907.5,
+147763.5,
+897.5
+],
+"extent": [
+6.9,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/f7851d248213c566",
+"role": "border",
+"building": null,
+"pos": [
+126471.0,
+147763.5,
+897.5
+],
+"extent": [
+6.4,
+0.6
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the drop, planted low so that the view stays"
+},
+{
+"id": "tsonac/4b6b173e0790685a",
+"role": "border",
+"building": null,
+"pos": [
+125249.5,
+146801.0,
+705.5
+],
+"extent": [
+0.6,
+5.4
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the elders' household planted it, up the side of their own street"
+},
+{
+"id": "tsonac/6430fa904f6c147d",
+"role": "border",
+"building": null,
+"pos": [
+125121.4,
+148051.9,
+897.5
+],
+"extent": [
+0.55,
+1.25
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the watch's own, fed from the cistern"
+},
+{
+"id": "tsonac/e28c1e17c07132d6",
+"role": "border",
+"building": null,
+"pos": [
+129215.0,
+146175.9,
+129.5
+],
+"extent": [
+0.5,
+1.75
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "beside the foot of the stair, where its water runs out"
+},
+{
+"id": "tsonac/12e5f9726a75155f",
+"role": "border",
+"building": null,
+"pos": [
+130580.7,
+145999.5,
+129.5
+],
+"extent": [
+0.42,
+3.5
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the edge over the water, where nothing is landed"
+},
+{
+"id": "tsonac/aa2bb24ee0487dbf",
+"role": "border",
+"building": null,
+"pos": [
+129216.4,
+146918.6,
+513.5
+],
+"extent": [
+0.55,
+1.05
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "one each side of the stair head, to be seen from the water"
+},
+{
+"id": "tsonac/1788b8d113145d49",
+"role": "border",
+"building": null,
+"pos": [
+129423.6,
+146918.6,
+513.5
+],
+"extent": [
+0.55,
+1.05
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "one each side of the stair head, to be seen from the water"
+},
+{
+"id": "tsonac/1d81e891c479f18e",
+"role": "border",
+"building": null,
+"pos": [
+129422.2,
+146559.5,
+321.5
+],
+"extent": [
+0.52,
+0.86
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the stair drips here"
+},
+{
+"id": "tsonac/d8ceadbf0edb4e98",
+"role": "border",
+"building": null,
+"pos": [
+129213.6,
+146559.5,
+321.5
+],
+"extent": [
+0.49,
+0.86
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "the stair drips here"
+},
+{
+"id": "tsonac/9324ab79ca772b17",
+"role": "border",
+"building": null,
+"pos": [
+126215.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/6c8ee8905356f4ec",
+"role": "border",
+"building": null,
+"pos": [
+126432.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/d9f1d129b10ea9d4",
+"role": "border",
+"building": null,
+"pos": [
+126663.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/f20af36c068ff9fb",
+"role": "border",
+"building": null,
+"pos": [
+127181.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/ab5fd8a0571bd409",
+"role": "border",
+"building": null,
+"pos": [
+127405.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/bfc4cf3dcefd23ce",
+"role": "border",
+"building": null,
+"pos": [
+127629.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/3c42b8a8cf768dc9",
+"role": "border",
+"building": null,
+"pos": [
+127853.5,
+146206.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/5d1d0bd0415001f8",
+"role": "border",
+"building": null,
+"pos": [
+126156.0,
+144149.4,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/fc4ed9c4edf228a6",
+"role": "border",
+"building": null,
+"pos": [
+126359.0,
+144149.4,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/46e20fb12fa5feaf",
+"role": "border",
+"building": null,
+"pos": [
+126565.5,
+144149.4,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/c88f450ba85c91b5",
+"role": "border",
+"building": null,
+"pos": [
+126779.0,
+144149.4,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/cd383d3791ccafea",
+"role": "border",
+"building": null,
+"pos": [
+126985.5,
+144149.4,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/ae9cfb959856ed58",
+"role": "border",
+"building": null,
+"pos": [
+127468.5,
+144022.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/c1c33f178b9c16ec",
+"role": "border",
+"building": null,
+"pos": [
+127773.0,
+144022.7,
+513.5
+],
+"extent": [
+1.0,
+0.53
+],
+"height": null,
+"yaw": null,
+"bounds": null,
+"note": "whoever keeps the house behind the porch grows it up the pier"
+},
+{
+"id": "tsonac/8d869eed89411582",
 "role": "banner",
 "building": "TreeMindersHall",
 "pos": [
@@ -6360,7 +7278,7 @@
 "note": "ArgoniaBannerSiseiXul; pos is the middle of its rod, under the lintel; height is the longest cloth that clears the paving by 0.75 m"
 },
 {
-"id": "tsonac/e4567b56e3d1c92e",
+"id": "tsonac/c9c04379e7977a5e",
 "role": "banner",
 "building": "TreeMindersHall",
 "pos": [

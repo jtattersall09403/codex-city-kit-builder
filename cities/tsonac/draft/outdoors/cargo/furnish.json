@@ -1,5 +1,5 @@
 {
- "from": "e2143593c45947e33637c70f701617f5",
+ "from": "894f41c0cb08908643755f0d668fa255",
  "space": "cargo",
  "faults": 0,
  "in_refs": [
@@ -7,7 +7,8 @@
   "land-sledge-2",
   "yard-banker",
   "yard-slabs",
-  "yard-offcuts"
+  "yard-offcuts",
+  "land-dry"
  ],
  "things": [
   {
@@ -138,6 +139,23 @@
    "why": "the carver's mallets and points, by the work",
    "owner": "the carvers",
    "amount": "few"
+  },
+  {
+   "id": "land-dry",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "fills": "land-dry-spot"
+   },
+   "owner": "the raft hands",
+   "why": "wet cloths and wraps off the last raft, hung in the wind",
+   "pose": [
+    0.06,
+    -6.11,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
   },
   {
    "id": "land-coil",

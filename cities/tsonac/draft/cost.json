@@ -1,6 +1,6 @@
 {
 "ARGTsoApothecaryStores": {
-"triangles": 11853,
+"triangles": 11801,
 "sheets": [
 "carve",
 "flags",
@@ -20,8 +20,137 @@
 "radius": 627.0,
 "big": true
 },
+"ARGTsoBorderCargo": {
+"triangles": 2521,
+"sheets": [
+"small",
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.1,
+-0.4,
+130.4
+],
+"radius": 792.4
+},
+"ARGTsoBorderCouncilWalk": {
+"triangles": 4046,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.5,
+0.3,
+132.8
+],
+"radius": 927.8
+},
+"ARGTsoBorderHistSquare": {
+"triangles": 5764,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+-0.3,
+-0.0,
+124.9
+],
+"radius": 1612.8
+},
+"ARGTsoBorderQuayStairNorth": {
+"triangles": 258,
+"sheets": [
+"soil",
+"trim",
+"vine"
+],
+"middle": [
+0.2,
+0.1,
+108.5
+],
+"radius": 307.1
+},
+"ARGTsoBorderQuayTerrace": {
+"triangles": 104,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.5,
+-0.2,
+12.7
+],
+"radius": 288.4
+},
+"ARGTsoBorderRoofWalk": {
+"triangles": 175,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.4,
+-0.3,
+12.6
+],
+"radius": 515.8
+},
+"ARGTsoBorderTempleBack": {
+"triangles": 9712,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+-0.5,
+-0.2,
+140.4
+],
+"radius": 1573.9
+},
+"ARGTsoBorderWaterStair": {
+"triangles": 1464,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.3,
+0.4,
+176.8
+],
+"radius": 541.7
+},
+"ARGTsoBorderWestWay": {
+"triangles": 234,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.3,
+-0.3,
+108.7
+],
+"radius": 781.5
+},
 "ARGTsoCaravanHouse": {
-"triangles": 10992,
+"triangles": 11038,
 "sheets": [
 "carve",
 "flags",
@@ -41,8 +170,22 @@
 "radius": 650.2,
 "big": true
 },
+"ARGTsoCargoShades": {
+"triangles": 1888,
+"sheets": [
+"small",
+"trim",
+"wood"
+],
+"middle": [
+-0.5,
+0.0,
+100.0
+],
+"radius": 471.7
+},
 "ARGTsoCartStore": {
-"triangles": 7724,
+"triangles": 7746,
 "sheets": [
 "carve",
 "flags",
@@ -63,7 +206,7 @@
 "big": true
 },
 "ARGTsoCarversHomes": {
-"triangles": 11966,
+"triangles": 11951,
 "sheets": [
 "roof",
 "small",
@@ -95,7 +238,7 @@
 "radius": 690.1
 },
 "ARGTsoCarversYard": {
-"triangles": 10885,
+"triangles": 12789,
 "sheets": [
 "carve",
 "flags",
@@ -108,11 +251,11 @@
 "wood"
 ],
 "middle": [
-2.1,
--16.8,
+17.9,
+-22.7,
 233.1
 ],
-"radius": 656.7,
+"radius": 671.0,
 "big": true
 },
 "ARGTsoCookRow": {
@@ -151,7 +294,7 @@
 "radius": 479.3
 },
 "ARGTsoDreamLodgings": {
-"triangles": 12150,
+"triangles": 12160,
 "sheets": [
 "carve",
 "flags",
@@ -172,7 +315,7 @@
 "big": true
 },
 "ARGTsoElderEast": {
-"triangles": 13357,
+"triangles": 13412,
 "sheets": [
 "carve",
 "flags",
@@ -193,7 +336,7 @@
 "big": true
 },
 "ARGTsoElderWest": {
-"triangles": 10565,
+"triangles": 10574,
 "sheets": [
 "carve",
 "flags",
@@ -214,7 +357,7 @@
 "big": true
 },
 "ARGTsoForge": {
-"triangles": 12440,
+"triangles": 12465,
 "sheets": [
 "carve",
 "flags",
@@ -235,7 +378,7 @@
 "big": true
 },
 "ARGTsoFruitReturn": {
-"triangles": 12096,
+"triangles": 12072,
 "sheets": [
 "carve",
 "flags",
@@ -257,7 +400,7 @@
 "big": true
 },
 "ARGTsoGamMeeshHouse": {
-"triangles": 10260,
+"triangles": 10293,
 "sheets": [
 "carve",
 "flags",
@@ -278,7 +421,7 @@
 "big": true
 },
 "ARGTsoGateThorn": {
-"triangles": 478,
+"triangles": 481,
 "sheets": [
 "carve",
 "trim"
@@ -291,7 +434,7 @@
 "radius": 429.0
 },
 "ARGTsoGateTselan": {
-"triangles": 1238,
+"triangles": 1233,
 "sheets": [
 "carve",
 "trim",
@@ -303,6 +446,304 @@
 335.5
 ],
 "radius": 419.6
+},
+"ARGTsoGreenBedCargo1": {
+"triangles": 632,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.1,
+0.0,
+111.0
+],
+"radius": 733.9
+},
+"ARGTsoGreenBedCouncilWalk1": {
+"triangles": 2182,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.3,
+-0.4,
+132.8
+],
+"radius": 356.5
+},
+"ARGTsoGreenBedCouncilWalk2": {
+"triangles": 1864,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.5,
+0.3,
+125.2
+],
+"radius": 358.6
+},
+"ARGTsoGreenBedHistSquare1": {
+"triangles": 124,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+-373.8,
+-467.1,
+12.6
+],
+"radius": 537.5
+},
+"ARGTsoGreenBedHistSquare2": {
+"triangles": 1564,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+-451.1,
+0.2,
+118.3
+],
+"radius": 552.5
+},
+"ARGTsoGreenBedHistSquare3": {
+"triangles": 1340,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+-0.1,
+-0.3,
+121.6
+],
+"radius": 298.2
+},
+"ARGTsoGreenBedHistSquare4": {
+"triangles": 1728,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.4,
+0.5,
+124.9
+],
+"radius": 378.4
+},
+"ARGTsoGreenBedHistSquare5": {
+"triangles": 1008,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.5,
+0.3,
+118.8
+],
+"radius": 455.7
+},
+"ARGTsoGreenBedQuayStairNorth1": {
+"triangles": 258,
+"sheets": [
+"soil",
+"trim",
+"vine"
+],
+"middle": [
+0.2,
+0.1,
+108.5
+],
+"radius": 307.1
+},
+"ARGTsoGreenBedQuayTerrace1": {
+"triangles": 104,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.5,
+-0.2,
+12.7
+],
+"radius": 288.4
+},
+"ARGTsoGreenBedRoofWalk1": {
+"triangles": 175,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.4,
+-0.3,
+12.6
+],
+"radius": 515.8
+},
+"ARGTsoGreenBedTempleBack1": {
+"triangles": 4206,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+-0.4,
+-0.0,
+140.4
+],
+"radius": 709.9
+},
+"ARGTsoGreenBedTempleBack2": {
+"triangles": 2222,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.3,
+-0.4,
+132.4
+],
+"radius": 338.7
+},
+"ARGTsoGreenBedTempleBack3": {
+"triangles": 186,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.5,
+-0.2,
+12.6
+],
+"radius": 624.2
+},
+"ARGTsoGreenBedTempleBack4": {
+"triangles": 62,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+0.4,
+0.4,
+12.5
+],
+"radius": 132.8
+},
+"ARGTsoGreenBedTempleBack5": {
+"triangles": 2094,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.3,
+0.2,
+129.1
+],
+"radius": 548.8
+},
+"ARGTsoGreenBedTempleBack6": {
+"triangles": 942,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.1,
+0.3,
+122.3
+],
+"radius": 181.8
+},
+"ARGTsoGreenBedWaterStair1": {
+"triangles": 1420,
+"sheets": [
+"soil",
+"trim",
+"vine",
+"wood"
+],
+"middle": [
+0.1,
+-0.5,
+176.8
+],
+"radius": 541.5
+},
+"ARGTsoGreenBedWaterStair2": {
+"triangles": 44,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+-0.1,
+-0.1,
+12.6
+],
+"radius": 62.3
+},
+"ARGTsoGreenBedWestWay1": {
+"triangles": 202,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+63.4,
+-154.0,
+108.7
+],
+"radius": 618.5
+},
+"ARGTsoGreenBedWestWay2": {
+"triangles": 32,
+"sheets": [
+"soil",
+"trim"
+],
+"middle": [
+-0.2,
+0.2,
+12.0
+],
+"radius": 49.5
 },
 "ARGTsoGround23": {
 "triangles": 58,
@@ -320,7 +761,7 @@
 "radius": 371.4
 },
 "ARGTsoGround24": {
-"triangles": 734,
+"triangles": 742,
 "sheets": [
 "flags",
 "trim",
@@ -336,7 +777,7 @@
 "radius": 786.4
 },
 "ARGTsoGround25": {
-"triangles": 621,
+"triangles": 613,
 "sheets": [
 "flags",
 "trim",
@@ -352,7 +793,7 @@
 "radius": 748.4
 },
 "ARGTsoGround26": {
-"triangles": 425,
+"triangles": 426,
 "sheets": [
 "flags",
 "trim",
@@ -368,7 +809,7 @@
 "radius": 721.8
 },
 "ARGTsoGround27": {
-"triangles": 255,
+"triangles": 254,
 "sheets": [
 "soil",
 "trim",
@@ -382,7 +823,7 @@
 "radius": 421.3
 },
 "ARGTsoGround33": {
-"triangles": 112,
+"triangles": 106,
 "sheets": [
 "flags",
 "soil",
@@ -427,7 +868,7 @@
 "radius": 621.1
 },
 "ARGTsoGround37": {
-"triangles": 2605,
+"triangles": 2614,
 "sheets": [
 "carve",
 "flags",
@@ -471,7 +912,7 @@
 "radius": 519.9
 },
 "ARGTsoGround43": {
-"triangles": 337,
+"triangles": 342,
 "sheets": [
 "flags",
 "soil",
@@ -486,7 +927,7 @@
 "radius": 713.6
 },
 "ARGTsoGround44": {
-"triangles": 202,
+"triangles": 212,
 "sheets": [
 "carve",
 "flags",
@@ -496,9 +937,9 @@
 "middle": [
 -0.2,
 0.0,
-117.6
+115.5
 ],
-"radius": 769.6
+"radius": 769.9
 },
 "ARGTsoGround45": {
 "triangles": 185,
@@ -515,7 +956,7 @@
 "radius": 549.9
 },
 "ARGTsoGround46": {
-"triangles": 477,
+"triangles": 478,
 "sheets": [
 "carve",
 "flags",
@@ -532,7 +973,7 @@
 "radius": 780.8
 },
 "ARGTsoGround47": {
-"triangles": 1908,
+"triangles": 1902,
 "sheets": [
 "flags",
 "hide",
@@ -550,7 +991,7 @@
 "radius": 1101.4
 },
 "ARGTsoGround48": {
-"triangles": 1031,
+"triangles": 1022,
 "sheets": [
 "carve",
 "flags",
@@ -567,7 +1008,7 @@
 "radius": 877.5
 },
 "ARGTsoGround49": {
-"triangles": 669,
+"triangles": 667,
 "sheets": [
 "carve",
 "flags",
@@ -583,7 +1024,7 @@
 "radius": 658.2
 },
 "ARGTsoGround53": {
-"triangles": 307,
+"triangles": 316,
 "sheets": [
 "flags",
 "soil",
@@ -599,7 +1040,7 @@
 "radius": 670.4
 },
 "ARGTsoGround54": {
-"triangles": 484,
+"triangles": 489,
 "sheets": [
 "flags",
 "soil",
@@ -628,7 +1069,7 @@
 "radius": 761.1
 },
 "ARGTsoGround56": {
-"triangles": 405,
+"triangles": 395,
 "sheets": [
 "flags",
 "soil",
@@ -644,7 +1085,7 @@
 "radius": 812.3
 },
 "ARGTsoGround57": {
-"triangles": 3831,
+"triangles": 3823,
 "sheets": [
 "flags",
 "hide",
@@ -662,7 +1103,7 @@
 "radius": 927.0
 },
 "ARGTsoGround58": {
-"triangles": 1574,
+"triangles": 1580,
 "sheets": [
 "flags",
 "soil",
@@ -678,7 +1119,7 @@
 "radius": 932.7
 },
 "ARGTsoGround59": {
-"triangles": 15,
+"triangles": 16,
 "sheets": [
 "trim",
 "wall"
@@ -691,7 +1132,7 @@
 "radius": 152.2
 },
 "ARGTsoGround63": {
-"triangles": 1282,
+"triangles": 1276,
 "sheets": [
 "flags",
 "small",
@@ -742,7 +1183,7 @@
 "radius": 773.9
 },
 "ARGTsoGround66": {
-"triangles": 415,
+"triangles": 409,
 "sheets": [
 "flags",
 "soil",
@@ -758,7 +1199,7 @@
 "radius": 773.5
 },
 "ARGTsoGround67": {
-"triangles": 1812,
+"triangles": 1816,
 "sheets": [
 "flags",
 "small",
@@ -776,7 +1217,7 @@
 "radius": 887.1
 },
 "ARGTsoGround68": {
-"triangles": 1713,
+"triangles": 1714,
 "sheets": [
 "flags",
 "soil",
@@ -793,7 +1234,7 @@
 "radius": 923.8
 },
 "ARGTsoGround69": {
-"triangles": 35,
+"triangles": 32,
 "sheets": [
 "trim",
 "wall"
@@ -832,7 +1273,7 @@
 "radius": 570.3
 },
 "ARGTsoGround73": {
-"triangles": 2478,
+"triangles": 2479,
 "sheets": [
 "carve",
 "flags",
@@ -866,7 +1307,7 @@
 "radius": 771.9
 },
 "ARGTsoGround75": {
-"triangles": 3079,
+"triangles": 3083,
 "sheets": [
 "flags",
 "small",
@@ -884,7 +1325,7 @@
 "radius": 774.9
 },
 "ARGTsoGround76": {
-"triangles": 513,
+"triangles": 523,
 "sheets": [
 "flags",
 "soil",
@@ -901,7 +1342,7 @@
 "radius": 731.4
 },
 "ARGTsoGround77": {
-"triangles": 1827,
+"triangles": 1826,
 "sheets": [
 "flags",
 "soil",
@@ -917,7 +1358,7 @@
 "radius": 987.4
 },
 "ARGTsoGround78": {
-"triangles": 1561,
+"triangles": 1557,
 "sheets": [
 "carve",
 "flags",
@@ -962,7 +1403,7 @@
 "radius": 281.3
 },
 "ARGTsoGround83": {
-"triangles": 2427,
+"triangles": 2425,
 "sheets": [
 "flags",
 "small",
@@ -980,7 +1421,7 @@
 "radius": 635.7
 },
 "ARGTsoGround84": {
-"triangles": 4363,
+"triangles": 4367,
 "sheets": [
 "carve",
 "flags",
@@ -999,7 +1440,7 @@
 "radius": 862.6
 },
 "ARGTsoGround85": {
-"triangles": 1981,
+"triangles": 1978,
 "sheets": [
 "carve",
 "flags",
@@ -1017,7 +1458,7 @@
 "radius": 908.2
 },
 "ARGTsoGround86": {
-"triangles": 2631,
+"triangles": 2619,
 "sheets": [
 "carve",
 "flags",
@@ -1034,7 +1475,7 @@
 "radius": 953.4
 },
 "ARGTsoGround87": {
-"triangles": 1586,
+"triangles": 1596,
 "sheets": [
 "flags",
 "hide",
@@ -1052,7 +1493,7 @@
 "radius": 945.8
 },
 "ARGTsoGround88": {
-"triangles": 39,
+"triangles": 40,
 "sheets": [
 "soil",
 "trim",
@@ -1066,7 +1507,7 @@
 "radius": 522.7
 },
 "ARGTsoGround93": {
-"triangles": 333,
+"triangles": 334,
 "sheets": [
 "soil",
 "trim",
@@ -1081,7 +1522,7 @@
 "radius": 471.9
 },
 "ARGTsoGround94": {
-"triangles": 1492,
+"triangles": 1485,
 "sheets": [
 "flags",
 "soil",
@@ -1098,7 +1539,7 @@
 "radius": 718.4
 },
 "ARGTsoGround95": {
-"triangles": 1740,
+"triangles": 1739,
 "sheets": [
 "flags",
 "soil",
@@ -1114,7 +1555,7 @@
 "radius": 755.6
 },
 "ARGTsoGround96": {
-"triangles": 1680,
+"triangles": 1674,
 "sheets": [
 "flags",
 "trim",
@@ -1130,7 +1571,7 @@
 "radius": 900.1
 },
 "ARGTsoGround97": {
-"triangles": 3206,
+"triangles": 3208,
 "sheets": [
 "carve",
 "flags",
@@ -1164,7 +1605,7 @@
 "radius": 331.3
 },
 "ARGTsoHighWatch": {
-"triangles": 9936,
+"triangles": 9962,
 "sheets": [
 "carve",
 "flags",
@@ -1185,7 +1626,7 @@
 "big": true
 },
 "ARGTsoHistRing": {
-"triangles": 1460,
+"triangles": 1459,
 "sheets": [
 "roof",
 "soil",
@@ -1199,7 +1640,7 @@
 "radius": 869.3
 },
 "ARGTsoHuntersHouse": {
-"triangles": 11672,
+"triangles": 11656,
 "sheets": [
 "carve",
 "flags",
@@ -1244,7 +1685,7 @@
 "radius": 116.9
 },
 "ARGTsoLinkMasonsLane": {
-"triangles": 551,
+"triangles": 548,
 "sheets": [
 "roof",
 "small",
@@ -1260,7 +1701,7 @@
 "radius": 239.7
 },
 "ARGTsoLinkWaterStair": {
-"triangles": 690,
+"triangles": 685,
 "sheets": [
 "roof",
 "small",
@@ -1276,7 +1717,7 @@
 "radius": 301.9
 },
 "ARGTsoListeningRoom": {
-"triangles": 9560,
+"triangles": 9552,
 "sheets": [
 "carve",
 "flags",
@@ -1297,7 +1738,7 @@
 "big": true
 },
 "ARGTsoLowWatch": {
-"triangles": 5302,
+"triangles": 5339,
 "sheets": [
 "roof",
 "small",
@@ -1315,7 +1756,7 @@
 "big": true
 },
 "ARGTsoLowerMarket": {
-"triangles": 13871,
+"triangles": 13877,
 "sheets": [
 "carve",
 "flags",
@@ -1336,7 +1777,7 @@
 "big": true
 },
 "ARGTsoMarketHomes": {
-"triangles": 13649,
+"triangles": 13629,
 "sheets": [
 "carve",
 "flags",
@@ -1357,7 +1798,7 @@
 "big": true
 },
 "ARGTsoMasonEast": {
-"triangles": 9352,
+"triangles": 9358,
 "sheets": [
 "roof",
 "small",
@@ -1376,7 +1817,7 @@
 "big": true
 },
 "ARGTsoMasonWest": {
-"triangles": 12357,
+"triangles": 12362,
 "sheets": [
 "carve",
 "flags",
@@ -1410,7 +1851,7 @@
 "radius": 476.0
 },
 "ARGTsoQuarryBunks": {
-"triangles": 11554,
+"triangles": 11569,
 "sheets": [
 "carve",
 "flags",
@@ -1431,7 +1872,7 @@
 "big": true
 },
 "ARGTsoQuarryHouse": {
-"triangles": 14035,
+"triangles": 14064,
 "sheets": [
 "carve",
 "flags",
@@ -1486,7 +1927,7 @@
 "radius": 447.5
 },
 "ARGTsoRaftStore": {
-"triangles": 8964,
+"triangles": 8981,
 "sheets": [
 "carve",
 "flags",
@@ -1627,7 +2068,7 @@
 "radius": 196.3
 },
 "ARGTsoSapSeller": {
-"triangles": 13569,
+"triangles": 13572,
 "sheets": [
 "carve",
 "flags",
@@ -1661,7 +2102,7 @@
 "radius": 317.7
 },
 "ARGTsoSmokeHouse": {
-"triangles": 8667,
+"triangles": 8685,
 "sheets": [
 "hide",
 "roof",
@@ -1681,7 +2122,7 @@
 "big": true
 },
 "ARGTsoTreeMindersHall": {
-"triangles": 14516,
+"triangles": 14458,
 "sheets": [
 "carve",
 "flags",
@@ -1702,7 +2143,7 @@
 "big": true
 },
 "ARGTsoWheelwright": {
-"triangles": 8788,
+"triangles": 8800,
 "sheets": [
 "carve",
 "flags",
@@ -1723,7 +2164,7 @@
 "big": true
 },
 "ARGTsoXanmeerNE": {
-"triangles": 7574,
+"triangles": 7508,
 "sheets": [
 "carve",
 "flags",
@@ -1745,7 +2186,7 @@
 "big": true
 },
 "ARGTsoXanmeerNW": {
-"triangles": 8354,
+"triangles": 8374,
 "sheets": [
 "carve",
 "flags",
@@ -1767,7 +2208,7 @@
 "big": true
 },
 "ARGTsoXanmeerSE": {
-"triangles": 7545,
+"triangles": 7517,
 "sheets": [
 "carve",
 "flags",
@@ -1789,7 +2230,7 @@
 "big": true
 },
 "ARGTsoXanmeerSW": {
-"triangles": 7359,
+"triangles": 7378,
 "sheets": [
 "carve",
 "flags",

@@ -273,7 +273,7 @@ CORE = HERE.parents[2] / 'kits/core/furnish'
 
 def city_state():
     """The code and records the bare city comes from."""
-    skip = ('ts_dress.py', 'ts_yard.py', 'ts_export.py', 'ts_render.py', 'ts_scene.py', 'ts_check.py', 'ts_walk.py', 'ts_table.py')
+    skip = ('ts_dress.py', 'ts_yard.py', 'ts_export.py', 'ts_render.py', 'ts_scene.py', 'ts_check.py', 'ts_walk.py', 'ts_table.py', 'ts_dressed.py')
     src = [p for d in (HERE, HERE.parents[2] / 'kits/arnesian', HERE.parents[2] / 'kits/core') for p in sorted(d.glob('*.py')) if p.name not in skip]
     return digest(*src, DRAFT / 'spaces.json', DRAFT / 'points.json')
 

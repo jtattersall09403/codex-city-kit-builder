@@ -1,0 +1,168 @@
+{
+ "bar": {
+  "street": [
+   0.102,
+   0.28
+  ],
+  "yard": [
+   0.058,
+   0.33
+  ]
+ },
+ "rows": {
+  "hist-square": {
+   "kind": "yard",
+   "dressed": 0.067,
+   "blank": 0.263,
+   "stands": 216,
+   "good": true
+  },
+  "council-walk": {
+   "kind": "street",
+   "dressed": 0.137,
+   "blank": 0.141,
+   "stands": 48,
+   "good": true
+  },
+  "petition-court": {
+   "kind": "yard",
+   "dressed": 0.198,
+   "blank": 0.144,
+   "stands": 12,
+   "good": true
+  },
+  "temple-back": {
+   "kind": "street",
+   "dressed": 0.15,
+   "blank": 0.169,
+   "stands": 67,
+   "good": true
+  },
+  "dream-court": {
+   "kind": "yard",
+   "dressed": 0.092,
+   "blank": 0.068,
+   "stands": 22,
+   "good": true
+  },
+  "west-way": {
+   "kind": "street",
+   "dressed": 0.124,
+   "blank": 0.127,
+   "stands": 39,
+   "good": true
+  },
+  "fountain": {
+   "kind": "yard",
+   "dressed": 0.109,
+   "blank": 0.066,
+   "stands": 18,
+   "good": true
+  },
+  "masons-lane": {
+   "kind": "street",
+   "dressed": 0.189,
+   "blank": 0.129,
+   "stands": 22,
+   "good": true
+  },
+  "breakers-court": {
+   "kind": "yard",
+   "dressed": 0.331,
+   "blank": 0.05,
+   "stands": 20,
+   "good": true
+  },
+  "hearth-court": {
+   "kind": "yard",
+   "dressed": 0.204,
+   "blank": 0.087,
+   "stands": 23,
+   "good": true
+  },
+  "roof-walk 1": {
+   "kind": "street",
+   "dressed": 0.123,
+   "blank": 0.069,
+   "stands": 24,
+   "good": true
+  },
+  "roof-walk 2": {
+   "kind": "street",
+   "dressed": 0.286,
+   "blank": 0.057,
+   "stands": 28,
+   "good": true
+  },
+  "cart-pass": {
+   "kind": "yard",
+   "dressed": 0.213,
+   "blank": 0.032,
+   "stands": 52,
+   "good": true
+  },
+  "quay-stair-north": {
+   "kind": "street",
+   "dressed": 0.112,
+   "blank": 0.103,
+   "stands": 10,
+   "good": true
+  },
+  "water-stair": {
+   "kind": "street",
+   "dressed": 0.108,
+   "blank": 0.107,
+   "stands": 22,
+   "good": true
+  },
+  "quay-terrace": {
+   "kind": "street",
+   "dressed": 0.148,
+   "blank": 0.161,
+   "stands": 5,
+   "good": true
+  },
+  "market-north": {
+   "kind": "yard",
+   "dressed": 0.191,
+   "blank": 0.08,
+   "stands": 35,
+   "good": true
+  },
+  "market": {
+   "kind": "yard",
+   "dressed": 0.27,
+   "blank": 0.061,
+   "stands": 60,
+   "good": true
+  },
+  "bank-walk": {
+   "kind": "street",
+   "dressed": 0.221,
+   "blank": 0.098,
+   "stands": 23,
+   "good": true
+  },
+  "thorn-causeway": {
+   "kind": "street",
+   "dressed": 0.154,
+   "blank": 0.192,
+   "stands": 14,
+   "good": true
+  },
+  "quay": {
+   "kind": "yard",
+   "dressed": 0.109,
+   "blank": 0.125,
+   "stands": 103,
+   "good": true
+  },
+  "cargo": {
+   "kind": "yard",
+   "dressed": 0.077,
+   "blank": 0.187,
+   "stands": 28,
+   "good": true
+  }
+ }
+}
