@@ -1,7 +1,7 @@
 {
  "room": "Arrival",
  "about": "what came off the last boat",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -46,10 +46,10 @@
    "user": "the boatman",
    "why": "a seat out of the way, its back to the wall",
    "pose": [
-    -8.67,
-    3.44,
+    8.093,
+    -3.44,
     0.0,
-    0.0
+    3.1416
    ],
    "form": "King of the Murkmire.esp:08EAC9"
   },
@@ -66,10 +66,10 @@
    "contents": "food",
    "lock": 0,
    "pose": [
-    1.027,
-    -3.389,
+    -8.254,
+    3.389,
     0.0,
-    3.1416
+    0.0
    ],
    "form": "ware:OakBarrelStore"
   },

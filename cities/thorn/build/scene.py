@@ -314,7 +314,7 @@ def free(p):
 
         def fits(d):
             W = POSTS@R.T+R@d+at[:2]; L = (things-at[:2]-R@d)@R if len(things) else np.zeros((0, 2))
-            if ((np.abs(L[:, 0]) < 2.25) & (L[:, 1] > -1.95) & (L[:, 1] < 1.9)).any() or np.hypot(*(rill[:, None]-W[None]).transpose(2, 0, 1)).min() < .42 or level(W) > max(.22, level(POSTS@R.T+at[:2])+.02): return False
+            if ((np.abs(L[:, 0]) < 2.6) & (L[:, 1] > -1.95) & (L[:, 1] < 1.9)).any() or np.hypot(*(rill[:, None]-W[None]).transpose(2, 0, 1)).min() < .42 or level(W) > max(.22, level(POSTS@R.T+at[:2])+.02): return False
             O = np.array([[*w, at[2]+z] for w in W for z in (.25, .6, 1., 1.5, 2., 2.4)]); O, d_ = np.repeat(O, 8, 0), np.tile(D, (len(O), 1)); o = O-d_*.35; h = S.run(o.astype('f4'), d_.astype('f4')); t = S.run(o.astype('f4'), d_.astype('f4'), query='DISTANCE'); return not ((h >= 0) & (who[np.maximum(h, 0)] != i) & (t < .5)).any()
         steps_ = sorted(((x, -y) for x in np.arange(-1.2, 1.21, .15) for y in np.arange(-.3, 1.21, .15)), key=lambda v: math.hypot(*v)); d = next((np.array(v) for v in steps_ if fits(np.array(v))), None)
         if d is None: print('stall not free', r[0], at.round(1).tolist())

@@ -1,7 +1,7 @@
 {
  "room": "ShipQuay",
  "about": "saltrice goes out, everything else comes in",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "stall-1-goods",
@@ -114,6 +114,23 @@
    "why": "the show behind the seller"
   },
   {
+   "id": "fish-frame-1",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "fills": "fish-frame-1-spot"
+   },
+   "user": "the ship masters",
+   "why": "the catch drying",
+   "pose": [
+    -2.571,
+    24.117,
+    0.0,
+    5.3871
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
    "id": "store-barrel-1",
    "piece": "store barrel",
    "role": "container",
@@ -127,8 +144,8 @@
    "lock": 0,
    "pose": [
     -1.669,
-    9.364,
-    0.12,
+    -14.554,
+    0.0,
     1.5708
    ],
    "form": "ware:OakBarrelStore"
@@ -226,28 +243,6 @@
    "role": "goods",
    "put": {
     "on": "crates-1"
-   },
-   "goods": "stores",
-   "owner": "the ship masters",
-   "amount": "some",
-   "why": "left on the crate while the rest is carried"
-  },
-  {
-   "id": "crates-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "crates-2"
-   },
-   "goods": "stores",
-   "owner": "the ship masters",
-   "amount": "some",
-   "why": "left on the crate while the rest is carried"
-  },
-  {
-   "id": "crates-3-goods",
-   "role": "goods",
-   "put": {
-    "on": "crates-3"
    },
    "goods": "stores",
    "owner": "the ship masters",

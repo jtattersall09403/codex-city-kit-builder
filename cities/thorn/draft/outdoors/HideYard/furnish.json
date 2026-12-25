@@ -1,7 +1,7 @@
 {
  "room": "HideYard",
  "about": "tubs, salt and hanging hides",
- "table": "8464aa6e967f",
+ "table": "7f5db1dcb1d9",
  "things": [
   {
    "id": "hide-frame-1",
@@ -13,8 +13,8 @@
    "user": "the tanners",
    "why": "a hide stretched to dry",
    "pose": [
-    -2.969,
-    3.93,
+    -2.97,
+    4.394,
     0.0,
     1.5708
    ],
@@ -31,7 +31,7 @@
    "why": "a hide stretched to dry",
    "pose": [
     -2.97,
-    -1.04,
+    -1.039,
     0.0,
     1.5708
    ],
@@ -47,10 +47,10 @@
    "user": "the tanners",
    "why": "water or oil, by the wall",
    "pose": [
-    5.778,
-    4.714,
+    -3.463,
+    -9.805,
     0.0,
-    3.5297
+    1.5708
    ],
    "form": "ware:OilJar"
   }

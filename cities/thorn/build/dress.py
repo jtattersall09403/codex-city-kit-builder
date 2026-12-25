@@ -232,6 +232,9 @@ def place(p, height, only=None):
     import scene
     kept += [LineString(q).buffer(.6) for q in scene.RILL if len(q) > 1]; F = uses.front(uses.CARD[1])[:2]; kept.append(Point(uses.CARD[0][:2]+F*4.2).buffer(2.7)); taken = []
     import draft; A_ = np.array(draft.ANCHOR)[:2]; lanes = {k_: sh.union_all([LineString([(np.array(v[:2])-A_)/70 for v in w['line']]).buffer(min(w['wide'], 3. if k_ in CARTS else 1.2)/2, cap_style='flat') for w in s.get('ways', [])] or [Polygon()]) for s in draft.spaces(p, plan.city()) for k_ in (s['id'],)}          # the ways people and carts take: nothing stands in one
+    for s in uses.grounds(world, height):          # the mouth of a jetty or a gangway belongs to two spaces: 2 m of quay before it stay clear, whoever dresses the quay
+        for w in s['ways']:
+            q, e = np.array(w['line'][0][:2]), np.array(w['line'][1][:2]); kept.append(LineString([q-(e-q)/np.hypot(*(e-q))*2.5, q+(e-q)/np.hypot(*(e-q))*1.5]).buffer(.9, cap_style='flat'))
     g.swing = sh.union_all([g.swing]+[Point((np.array(w['line'][0][:2])-A_)/70).buffer(1.9) for s in draft.spaces(p, plan.city()) for w in s.get('ways', [])]); sh.prepare(g.swing)
     meshes = {}; hung_ = 0; pegs = []; trod = Counter()
     def lay(k, m, at, yaw): c = tuple(np.floor(np.array(at[:2])/29.257).astype(int)); meshes.setdefault(c, []).append((m, at, yaw))

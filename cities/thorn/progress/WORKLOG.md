@@ -41,12 +41,12 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Quays, piers and landings | 90 | six-sided capped posts, edge beams, stairs with stringers | r48 |
 | Field shelter and gate shed | 90 | straw with a ragged edge, closed behind | r48 |
 | Rice and field water | 90 | round clumps, stubble in the resting fields, grass over the water's edge | r48 |
-| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,226 | r48 |
+| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,186 | r48 |
 | Faces turned away (`faces.seal`) | 92 | every face whose back is seen, near or from 160 m, is laid on both sides | r48 |
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
 | Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket | r48 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | heaviest view 640,000 triangles and 220 joined draws, 21 lights; heaviest 25 squares 776,000 and 1,216 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,216 for 78,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.5 ms saved for 0.07 ms spent, so the triangles stay | r48 |
+| cost, by docs/cost.md | 90 | heaviest view 669,000 triangles and 231 joined draws, 25 lights; heaviest 25 squares 775,000 and 1,186 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,186 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r48 |
 
 ## Made pieces
 
@@ -152,3 +152,4 @@ Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. N
 - The corner of the grain yard's gate tower stands in a small house: footprints are settled.
 - Pots stand in rows along a few lanes.
 - Palms, round trees and the Hist are stand-ins for the game's own.
+- One carpet pattern in five dyes: the sheet is full.

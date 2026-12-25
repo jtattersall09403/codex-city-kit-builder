@@ -160,7 +160,7 @@ def quayside():
     e = LineString(P[[i for i in range(len(P))]+[0]]); L = e.length
     for s in np.arange(2, L, 5.2):
         q = e.interpolate(s); n = np.array([q.x, q.y]); c = np.array(g.centroid.coords[0]); o = (n-c)/np.hypot(*(n-c)); hang_(dict(piece='MooringPost', at=np.array([*(n+o*.55), -3.2]), yaw=s))
-    for x, y in ((56.5, -58), (56.5, -74), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
+    for x, y in ((56.5, -58), (56.5, -75.35), (42., -92), (56.5, -40)): hang_(dict(piece='LampPost', at=np.array([x, y, DECK]), yaw=0.))
     for x, y, c in ((57.6, -79., 'Wine'), (47., -94., 'Ochre'), (57.8, -54., 'Rust'), (57.6, -72.5, 'Indigo'), (57.4, -47., 'Ochre')): hang_(dict(piece='Stall'+c, at=np.array([x, y, DECK]), yaw=1.57))
     return out, hang
 

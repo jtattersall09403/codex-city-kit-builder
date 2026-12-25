@@ -229,7 +229,9 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                     if d and abs(s-d['t']*L) < d['width']/2+1.7: continue
                     o = outline('pointed' if pointed else 'round', s, .45, 1.9, 2.25, 6); holes.append(o)
                     opening(m, f, o, .62, 'ashlar', rect=lambda uv: cell(OPEN['shop'], uv), inner=.55); sill(m, f, s, .47, 2.2, 'wood'); band(m, f, o, .2, .08, 'ashlar', (0, .08), skipbase=False); awn.append(s); continue
-                if not seen: continue
+                if not seen:
+                    if e['faces'] == 'open' and st in ('tile', 'timber') and edge(s, 1.) and reach_up(f, s) < .4 and h > 2.6: shut(m, f, s, 1.3)          # a store's back over the water: shuttered, never a blank side
+                    continue
                 w, t, y0 = (.62, 1.15, 1.45) if pointed else (.85, .95, 1.15)
                 if reach_up(f, s) > y0-.45: continue
             else: w, t, y0 = (.8, 1.55, .85) if pointed else (.95, 1.15, .9)
@@ -346,8 +348,13 @@ def sill(m, f, s, y, w, mat):
     m.quad(mat, f.at(a, y-.12), q[0], q[3], f.at(a, y)); m.quad(mat, q[1], f.at(b, y-.12), f.at(b, y), q[2])
 
 
-def board(m, f, s, y, w, t, swing=1):
-    a, b = s-w/2, s+w/2; oa, ob = (.03, .03+w*.34) if swing > 0 else (.03+w*.34, .03); e = .045          # hung on the window side, standing a little open
+def shut(m, f, s, y, w=1., t=1.05):
+    """A light with both leaves closed: a frame, a sill and two shutters flat on the wall. No glass is lit behind it, so the room inside need not have it."""
+    [board(m, f, s+g*w/4, y, w/2-.01, t, g, 0.) for g in (-1, 1)]; [strip(m, f, s+g*(w/2+.05), y-.02, y+t+.06, .11, .09) for g in (-1, 1)]; rail(m, f, s-w/2-.1, s+w/2+.1, y+t+.06, .13, .10); sill(m, f, s, y, w+.3, 'wood')
+
+
+def board(m, f, s, y, w, t, swing=1, ajar=.34):
+    a, b = s-w/2, s+w/2; oa, ob = (.03, .03+w*ajar) if swing > 0 else (.03+w*ajar, .03); e = .045          # hung on the window side, standing a little open
     p, q, u, v = f.at(a, y, oa+e), f.at(b, y, ob+e), f.at(b, y+t, ob+e), f.at(a, y+t, oa+e); c = OPEN['shutter']; m.quad('openings', p, q, u, v, cell(c, [(0, 0), (1, 0), (1, 1), (0, 1)]))
     P, Q, U, V = f.at(a, y, oa), f.at(b, y, ob), f.at(b, y+t, ob), f.at(a, y+t, oa); m.quad('openings', Q, P, V, U, cell(c, [(1, 0), (0, 0), (0, 1), (1, 1)]), .55); edge = cell(c, [(.03, .1), (.05, .1), (.05, .9), (.03, .9)])
     for k in ((P, p, v, V), (q, Q, U, u), (v, u, U, V), (P, Q, q, p)): m.quad('openings', *k, edge, .7)
