@@ -1,0 +1,2130 @@
+{
+ "scope": "Real SSE NIF writer and independent project decoder; local dry coupon. No game installation, fluid, terrain/final placement, native bindings or structural verification.",
+ "pose": [
+  8.8,
+  -10.2,
+  0.0
+ ],
+ "atlas": {
+  "city.json": "ef685f90d157fffd8df154b25bafd5fb9c2b227b769555204ee087356cbf6246",
+  "city0.bin": "ae74cd5546721bfc7731969a692ddef7ea05026dc6b4279cab0337d720e57053",
+  "city1.bin": "a0c045d918f1a5cda660f4c4e349d2d3208768ec34b66a024a3261b3d1256fba"
+ },
+ "counts": [
+  29444,
+  9186
+ ],
+ "writer": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "decoder": "64f42f460906bedd087c103e4384c4b2d93929ced28d20260f94839e7b84ce6f",
+ "sources": {
+  "market_overflow": "d12aacc0ad45f4210bf359b8134a4645e8eda63b7347d566f2ae221211496dc7",
+  "market_cistern": "6996d4b985238021f0630f57e8bd287ee3197b500f97ad5177ab2fd23a9f1c98",
+  "cistern_court": "91705ac1f1cde0d6b9298487d38d0dade6c146604a1317467aac7c64e9504651",
+  "packcheck": "89ceaf870abe507fbb6e5d28716a9b256cbc19ff54097b257740401763208c57",
+  "export": "7e6c45adb132d226aed35ba15ab94e3db937328f727f2c39d3d5159f46d0e382",
+  "site_export": "dad0b3f134e88685fe0786c85d99e4eb2972ff429b5eb8186a9ef0aaf22424b1"
+ },
+ "keys": {
+  "Runoff": {
+   "localSockets": [
+    [
+     "rill-head",
+     12.0,
+     0.0,
+     -0.032,
+     3.141592653589793
+    ],
+    [
+     "rill-outlet",
+     -6.0,
+     -20.0,
+     -0.066,
+     0.0
+    ],
+    [
+     "overflow-conduit-end",
+     6.478860686186733,
+     -2.9777594926493047,
+     -0.578265898663713,
+     0.0
+    ],
+    [
+     "overflow-collector-outlet",
+     6.275351592812469,
+     -2.46679564958995,
+     -0.69,
+     3.52061947073487
+    ],
+    [
+     "rill-collector-grate",
+     6.386356552834795,
+     -2.745503200349598,
+     -0.024514,
+     0.0
+    ]
+   ],
+   "nearMidSocketsMatch": true,
+   "near": {
+    "sha256": "b0f340aa6922d018b8716031a23a5b0c7c6b047eb659af4bed0a0c14e696a58d",
+    "filename": "ARGGidRunoff_soil_paving.nif",
+    "bytes": 924630,
+    "renderTriangles": 19697,
+    "parts": {
+     "setts": 1065,
+     "patina": 5505,
+     "basalt": 1976,
+     "wet": 628,
+     "oldstone": 2319,
+     "earth": 3224,
+     "wash": 443,
+     "flags": 1474,
+     "splash": 456,
+     "bronze": 152,
+     "iron": 192,
+     "freestone": 2263
+    },
+    "collisionTriangles": 564,
+    "collisionLayers": [
+     1
+    ],
+    "collisionErrorUnits": 6.668195941137399e-05,
+    "errors": {
+     "positionUnits": 0.0,
+     "normalComponent": 0.0039215686274509665,
+     "uvRepeat": 0.0031251907348632812,
+     "rgb": 0,
+     "tangentDotNormalMax": 0.007427912341407217
+    },
+    "shaders": [
+     {
+      "mat": "setts",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 46.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\setts.dds",
+       "textures\\Argonia\\Gideon\\setts_n.dds"
+      ]
+     },
+     {
+      "mat": "patina",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\patina.dds",
+       "textures\\Argonia\\Gideon\\patina_n.dds"
+      ]
+     },
+     {
+      "mat": "basalt",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 15.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.46000000834465027,
+      "textures": [
+       "textures\\Argonia\\Gideon\\basalt.dds",
+       "textures\\Argonia\\Gideon\\basalt_n.dds"
+      ]
+     },
+     {
+      "mat": "wet",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 44.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\wet.dds",
+       "textures\\Argonia\\Gideon\\wet_n.dds"
+      ]
+     },
+     {
+      "mat": "oldstone",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 8.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.33000001311302185,
+      "textures": [
+       "textures\\Argonia\\Gideon\\oldstone.dds",
+       "textures\\Argonia\\Gideon\\oldstone_n.dds"
+      ]
+     },
+     {
+      "mat": "earth",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 5.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.2199999988079071,
+      "textures": [
+       "textures\\Argonia\\Gideon\\earth.dds",
+       "textures\\Argonia\\Gideon\\earth_n.dds"
+      ]
+     },
+     {
+      "mat": "wash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 34.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.7200000286102295,
+      "textures": [
+       "textures\\Argonia\\Gideon\\wash.dds",
+       "textures\\Argonia\\Gideon\\wash_n.dds"
+      ]
+     },
+     {
+      "mat": "flags",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\flags.dds",
+       "textures\\Argonia\\Gideon\\flags_n.dds"
+      ]
+     },
+     {
+      "mat": "splash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 21.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.550000011920929,
+      "textures": [
+       "textures\\Argonia\\Gideon\\splash.dds",
+       "textures\\Argonia\\Gideon\\splash_n.dds"
+      ]
+     },
+     {
+      "mat": "bronze",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 52.0,
+      "specular": [
+       1.0,
+       0.7139999866485596,
+       0.39399999380111694
+      ],
+      "strength": 0.8999999761581421,
+      "textures": [
+       "textures\\Argonia\\Gideon\\bronze.dds",
+       "textures\\Argonia\\Gideon\\bronze_n.dds"
+      ]
+     },
+     {
+      "mat": "iron",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 31.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.7300000190734863,
+      "textures": [
+       "textures\\Argonia\\Gideon\\iron.dds",
+       "textures\\Argonia\\Gideon\\iron_n.dds"
+      ]
+     },
+     {
+      "mat": "freestone",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 10.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.3499999940395355,
+      "textures": [
+       "textures\\Argonia\\Gideon\\freestone.dds",
+       "textures\\Argonia\\Gideon\\freestone_n.dds"
+      ]
+     }
+    ],
+    "preset": "paving",
+    "shapes": 12,
+    "vertices": 24844,
+    "minHalfUVArea2": 1.7210841178894043e-06
+   },
+   "mid": {
+    "sha256": "94b75b57cada391da65ca277da0b0f965631b8bd492d39a31854d3ce9b22b2dc",
+    "filename": "ARGGidRunoff_soil_paving_lod_0.nif",
+    "bytes": 212084,
+    "renderTriangles": 4152,
+    "parts": {
+     "setts": 458,
+     "patina": 456,
+     "basalt": 776,
+     "wet": 320,
+     "earth": 412,
+     "wash": 413,
+     "flags": 925,
+     "splash": 168,
+     "oldstone": 32,
+     "bronze": 48,
+     "iron": 144
+    },
+    "collisionTriangles": 0,
+    "collisionLayers": [],
+    "collisionErrorUnits": 0.0,
+    "errors": {
+     "positionUnits": 0.0,
+     "normalComponent": 0.0039215686274509665,
+     "uvRepeat": 0.0031251907348632812,
+     "rgb": 0,
+     "tangentDotNormalMax": 0.0051826220684352275
+    },
+    "shaders": [
+     {
+      "mat": "setts",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 46.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\setts.dds",
+       "textures\\Argonia\\Gideon\\setts_n.dds"
+      ]
+     },
+     {
+      "mat": "patina",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\patina.dds",
+       "textures\\Argonia\\Gideon\\patina_n.dds"
+      ]
+     },
+     {
+      "mat": "basalt",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 15.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.46000000834465027,
+      "textures": [
+       "textures\\Argonia\\Gideon\\basalt.dds",
+       "textures\\Argonia\\Gideon\\basalt_n.dds"
+      ]
+     },
+     {
+      "mat": "wet",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 44.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\wet.dds",
+       "textures\\Argonia\\Gideon\\wet_n.dds"
+      ]
+     },
+     {
+      "mat": "earth",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 5.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.2199999988079071,
+      "textures": [
+       "textures\\Argonia\\Gideon\\earth.dds",
+       "textures\\Argonia\\Gideon\\earth_n.dds"
+      ]
+     },
+     {
+      "mat": "wash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 34.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.7200000286102295,
+      "textures": [
+       "textures\\Argonia\\Gideon\\wash.dds",
+       "textures\\Argonia\\Gideon\\wash_n.dds"
+      ]
+     },
+     {
+      "mat": "flags",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\flags.dds",
+       "textures\\Argonia\\Gideon\\flags_n.dds"
+      ]
+     },
+     {
+      "mat": "splash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 21.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.550000011920929,
+      "textures": [
+       "textures\\Argonia\\Gideon\\splash.dds",
+       "textures\\Argonia\\Gideon\\splash_n.dds"
+      ]
+     },
+     {
+      "mat": "oldstone",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 8.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.33000001311302185,
+      "textures": [
+       "textures\\Argonia\\Gideon\\oldstone.dds",
+       "textures\\Argonia\\Gideon\\oldstone_n.dds"
+      ]
+     },
+     {
+      "mat": "bronze",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 52.0,
+      "specular": [
+       1.0,
+       0.7139999866485596,
+       0.39399999380111694
+      ],
+      "strength": 0.8999999761581421,
+      "textures": [
+       "textures\\Argonia\\Gideon\\bronze.dds",
+       "textures\\Argonia\\Gideon\\bronze_n.dds"
+      ]
+     },
+     {
+      "mat": "iron",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 31.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.7300000190734863,
+      "textures": [
+       "textures\\Argonia\\Gideon\\iron.dds",
+       "textures\\Argonia\\Gideon\\iron_n.dds"
+      ]
+     }
+    ],
+    "preset": "paving",
+    "shapes": 11,
+    "vertices": 5717,
+    "minHalfUVArea2": 4.172325134277344e-07
+   }
+  },
+  "TsonacCistern": {
+   "localSockets": [
+    [
+     "water-level",
+     0.0,
+     0.0,
+     0.431,
+     0.0
+    ],
+    [
+     "overflow-in",
+     -0.5199999999999998,
+     1.775,
+     0.431,
+     3.141592653589793
+    ],
+    [
+     "overflow-drop",
+     -0.5199999999999998,
+     2.24,
+     0.431,
+     3.141592653589793
+    ],
+    [
+     "overflow-pipe",
+     -0.5199999999999997,
+     2.35,
+     -0.5,
+     3.141592653589793
+    ],
+    [
+     "water-out",
+     0.8916616510762363,
+     -0.8916616510762364,
+     1.023,
+     0.7853981633974483
+    ],
+    [
+     "water-out",
+     -0.8916616510762365,
+     -0.8916616510762362,
+     1.023,
+     -0.7853981633974485
+    ]
+   ],
+   "nearMidSocketsMatch": true,
+   "near": {
+    "sha256": "65cbad19327ca00b83b7fba267ac334f074e7a8a2bea31c548e2d8c9f92169aa",
+    "filename": "ARGGidTsonacCistern_soil_tsonac.nif",
+    "bytes": 625454,
+    "renderTriangles": 9747,
+    "parts": {
+     "splash": 350,
+     "patina": 3551,
+     "basalt": 918,
+     "bronze": 2554,
+     "quarry": 1481,
+     "oldstone": 30,
+     "shadow": 863
+    },
+    "collisionTriangles": 300,
+    "collisionLayers": [
+     1
+    ],
+    "collisionErrorUnits": 7.919508783363725e-06,
+    "errors": {
+     "positionUnits": 0.0,
+     "normalComponent": 0.003921420024890487,
+     "uvRepeat": 0.0002422332763671875,
+     "rgb": 0,
+     "tangentDotNormalMax": 0.008719723183390926
+    },
+    "shaders": [
+     {
+      "mat": "splash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 21.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.550000011920929,
+      "textures": [
+       "textures\\Argonia\\Gideon\\splash.dds",
+       "textures\\Argonia\\Gideon\\splash_n.dds"
+      ]
+     },
+     {
+      "mat": "patina",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\patina.dds",
+       "textures\\Argonia\\Gideon\\patina_n.dds"
+      ]
+     },
+     {
+      "mat": "basalt",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 15.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.46000000834465027,
+      "textures": [
+       "textures\\Argonia\\Gideon\\basalt.dds",
+       "textures\\Argonia\\Gideon\\basalt_n.dds"
+      ]
+     },
+     {
+      "mat": "bronze",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 52.0,
+      "specular": [
+       1.0,
+       0.7139999866485596,
+       0.39399999380111694
+      ],
+      "strength": 0.8999999761581421,
+      "textures": [
+       "textures\\Argonia\\Gideon\\bronze.dds",
+       "textures\\Argonia\\Gideon\\bronze_n.dds"
+      ]
+     },
+     {
+      "mat": "quarry",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 66.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\quarry.dds",
+       "textures\\Argonia\\Gideon\\quarry_n.dds"
+      ]
+     },
+     {
+      "mat": "oldstone",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 8.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.33000001311302185,
+      "textures": [
+       "textures\\Argonia\\Gideon\\oldstone.dds",
+       "textures\\Argonia\\Gideon\\oldstone_n.dds"
+      ]
+     },
+     {
+      "mat": "shadow",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 4.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.12999999523162842,
+      "textures": [
+       "textures\\Argonia\\Gideon\\shadow.dds",
+       "textures\\Argonia\\Gideon\\shadow_n.dds"
+      ]
+     }
+    ],
+    "preset": "tsonac",
+    "shapes": 7,
+    "vertices": 17510,
+    "minHalfUVArea2": 3.337860107421875e-06
+   },
+   "mid": {
+    "sha256": "bddfe26c300a39ff11cb4a763e93adc78a4d45b998b2552ec3864b43fc650729",
+    "filename": "ARGGidTsonacCistern_soil_tsonac_lod_0.nif",
+    "bytes": 313201,
+    "renderTriangles": 5034,
+    "parts": {
+     "splash": 208,
+     "patina": 1440,
+     "basalt": 290,
+     "bronze": 1076,
+     "quarry": 1416,
+     "oldstone": 12,
+     "shadow": 592
+    },
+    "collisionTriangles": 0,
+    "collisionLayers": [],
+    "collisionErrorUnits": 0.0,
+    "errors": {
+     "positionUnits": 0.0,
+     "normalComponent": 0.003920870902491602,
+     "uvRepeat": 0.0002422332763671875,
+     "rgb": 0,
+     "tangentDotNormalMax": 0.008719723183390926
+    },
+    "shaders": [
+     {
+      "mat": "splash",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 21.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.550000011920929,
+      "textures": [
+       "textures\\Argonia\\Gideon\\splash.dds",
+       "textures\\Argonia\\Gideon\\splash_n.dds"
+      ]
+     },
+     {
+      "mat": "patina",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 12.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.4300000071525574,
+      "textures": [
+       "textures\\Argonia\\Gideon\\patina.dds",
+       "textures\\Argonia\\Gideon\\patina_n.dds"
+      ]
+     },
+     {
+      "mat": "basalt",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 15.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.46000000834465027,
+      "textures": [
+       "textures\\Argonia\\Gideon\\basalt.dds",
+       "textures\\Argonia\\Gideon\\basalt_n.dds"
+      ]
+     },
+     {
+      "mat": "bronze",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 52.0,
+      "specular": [
+       1.0,
+       0.7139999866485596,
+       0.39399999380111694
+      ],
+      "strength": 0.8999999761581421,
+      "textures": [
+       "textures\\Argonia\\Gideon\\bronze.dds",
+       "textures\\Argonia\\Gideon\\bronze_n.dds"
+      ]
+     },
+     {
+      "mat": "quarry",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 66.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.8100000023841858,
+      "textures": [
+       "textures\\Argonia\\Gideon\\quarry.dds",
+       "textures\\Argonia\\Gideon\\quarry_n.dds"
+      ]
+     },
+     {
+      "mat": "oldstone",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 8.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.33000001311302185,
+      "textures": [
+       "textures\\Argonia\\Gideon\\oldstone.dds",
+       "textures\\Argonia\\Gideon\\oldstone_n.dds"
+      ]
+     },
+     {
+      "mat": "shadow",
+      "flags": [
+       2147484417,
+       32801
+      ],
+      "gloss": 4.0,
+      "specular": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "strength": 0.12999999523162842,
+      "textures": [
+       "textures\\Argonia\\Gideon\\shadow.dds",
+       "textures\\Argonia\\Gideon\\shadow_n.dds"
+      ]
+     }
+    ],
+    "preset": "tsonac",
+    "shapes": 7,
+    "vertices": 8756,
+    "minHalfUVArea2": 2.8017908334732056e-05
+   }
+  }
+ },
+ "streams": {
+  "near": {
+   "hydraulic": {
+    "mode": "near",
+    "entryBlocked": [],
+    "shaftBlocked": [],
+    "pipeRoutes": [
+     {
+      "across": -0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.08,
+      "blocked": []
+     }
+    ],
+    "tailBlocked": [],
+    "floorDistance_m": [
+     0.05979999899864197,
+     0.05979999899864197
+    ],
+    "roofDistance_m": [
+     0.05979999899864197,
+     0.05979999899864197
+    ],
+    "rillIntakeDownFirstHit_m": [
+     0.7699999809265137,
+     0.7699999809265137,
+     0.7699999809265137
+    ],
+    "triangles": 29444
+   },
+   "jointFit": {
+    "seams": {
+     "shaftExit": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "elbow": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "pitEntry": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     }
+    },
+    "sections": [
+     {
+      "seg": 0,
+      "t": 0.055,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059980787336826324,
+       0.059730954468250275
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05995253846049309,
+       0.05994527041912079
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05992428958415985,
+       0.05991268530488014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059896036982536316,
+       0.059880100190639496
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059867776930332184,
+       0.05984751507639885
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059839531779289246,
+       0.059814926236867905
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059814903885126114,
+       0.05983954295516014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05984749272465706,
+       0.05986779183149338
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059880077838897705,
+       0.05989604443311691
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05991266295313835,
+       0.05992429330945015
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.0599452406167984,
+       0.05995254963636398
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.945,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05997782573103905,
+       0.059980787336826324
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.055,
+      "distances_m": [
+       0.08000044524669647,
+       0.07999932020902634,
+       0.05997951701283455,
+       0.05997931957244873
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.08000002801418304,
+       0.07999977469444275,
+       0.059949398040771484,
+       0.05994889885187149
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.08000002801418304,
+       0.07999977469444275,
+       0.059919293969869614,
+       0.05991848558187485
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.08000000566244125,
+       0.07999975234270096,
+       0.059889182448387146,
+       0.0598880760371685
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999984920024872,
+       0.07999993115663528,
+       0.05985906720161438,
+       0.05985766276717186
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.08000028878450394,
+       0.07999951392412186,
+       0.0598289929330349,
+       0.05982721596956253
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.0800003856420517,
+       0.07999958097934723,
+       0.059827227145433426,
+       0.0598289892077446
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.0800001472234726,
+       0.07999974489212036,
+       0.05985764041543007,
+       0.05985909327864647
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.08000022172927856,
+       0.07999970018863678,
+       0.05988805368542671,
+       0.059889208525419235
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.08000019192695618,
+       0.07999975234270096,
+       0.05991847440600395,
+       0.059919323772192
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.08000016212463379,
+       0.07999981194734573,
+       0.05994889512658119,
+       0.059949424117803574
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.945,
+      "distances_m": [
+       0.08000003546476364,
+       0.07999979704618454,
+       0.05997930467128754,
+       0.05997953936457634
+      ]
+     }
+    ]
+   },
+   "hydraulicPass": true,
+   "jointFitPass": true
+  },
+  "mid": {
+   "hydraulic": {
+    "mode": "mid",
+    "entryBlocked": [],
+    "shaftBlocked": [],
+    "pipeRoutes": [
+     {
+      "across": -0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.08,
+      "blocked": []
+     }
+    ],
+    "tailBlocked": [],
+    "floorDistance_m": [
+     0.05979999899864197,
+     0.05979999899864197
+    ],
+    "roofDistance_m": [
+     0.05979999899864197,
+     0.05979999899864197
+    ],
+    "rillIntakeDownFirstHit_m": [
+     0.7699999809265137,
+     0.7699999809265137,
+     0.7699999809265137
+    ],
+    "triangles": 9186
+   },
+   "jointFit": {
+    "seams": {
+     "shaftExit": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "elbow": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "pitEntry": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     }
+    },
+    "sections": [
+     {
+      "seg": 0,
+      "t": 0.055,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059980787336826324,
+       0.059652164578437805
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.0596436932682991,
+       0.05994527041912079
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05992428958415985,
+       0.05991268530488014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059896036982536316,
+       0.059880100190639496
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059867776930332184,
+       0.05984751507639885
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059839531779289246,
+       0.059814926236867905
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059814903885126114,
+       0.05983954295516014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05984749272465706,
+       0.05986779183149338
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.059880077838897705,
+       0.05989604443311691
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05991266295313835,
+       0.05992429330945015
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.0599452406167984,
+       0.05995254963636398
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.945,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05997782573103905,
+       0.059980787336826324
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.055,
+      "distances_m": [
+       0.08000044524669647,
+       0.07999932020902634,
+       0.05997951701283455,
+       0.05997931957244873
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.08000002801418304,
+       0.07999977469444275,
+       0.059949398040771484,
+       0.05994889885187149
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.08000002801418304,
+       0.07999977469444275,
+       0.059919293969869614,
+       0.05991848558187485
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.08000000566244125,
+       0.07999975234270096,
+       0.059889182448387146,
+       0.0598880760371685
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999984920024872,
+       0.07999993115663528,
+       0.05985906720161438,
+       0.05985766276717186
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.08000028878450394,
+       0.07999951392412186,
+       0.0598289929330349,
+       0.05982721596956253
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.0800003856420517,
+       0.07999958097934723,
+       0.059827227145433426,
+       0.0598289892077446
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.0800001472234726,
+       0.07999974489212036,
+       0.05985764041543007,
+       0.05985909327864647
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.08000022172927856,
+       0.07999970018863678,
+       0.05988805368542671,
+       0.059889208525419235
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.08000019192695618,
+       0.07999975234270096,
+       0.05991847440600395,
+       0.059919323772192
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.08000016212463379,
+       0.07999981194734573,
+       0.05994889512658119,
+       0.059949424117803574
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.945,
+      "distances_m": [
+       0.08000003546476364,
+       0.07999979704618454,
+       0.05997930467128754,
+       0.05997953936457634
+      ]
+     }
+    ]
+   },
+   "hydraulicPass": true,
+   "jointFitPass": true
+  },
+  "collision": {
+   "hydraulic": {
+    "mode": "collision",
+    "entryBlocked": [],
+    "shaftBlocked": [],
+    "pipeRoutes": [
+     {
+      "across": -0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": -0.04,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0,
+      "height": 0.08,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.04,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.06,
+      "blocked": []
+     },
+     {
+      "across": 0.04,
+      "height": 0.08,
+      "blocked": []
+     }
+    ],
+    "tailBlocked": [],
+    "floorDistance_m": [
+     0.05999999865889549,
+     0.05999999865889549
+    ],
+    "roofDistance_m": [
+     0.05999999865889549,
+     0.05999999865889549
+    ],
+    "rillIntakeDownFirstHit_m": [
+     0.029999999329447746,
+     0.029999999329447746,
+     0.029999999329447746
+    ],
+    "triangles": 864
+   },
+   "jointFit": {
+    "seams": {
+     "shaftExit": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "elbow": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     },
+     "pitEntry": {
+      "paths": 81,
+      "segments": 162,
+      "failures": []
+     }
+    },
+    "sections": [
+     {
+      "seg": 0,
+      "t": 0.055,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05971124395728111,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05928647518157959,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05999999865889549,
+       0.060013510286808014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.06000000610947609,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05999999865889549,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.06000000610947609,
+       0.06001349911093712
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.05999999865889549,
+       0.060013510286808014
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.06000000983476639,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.06000000610947609,
+       0.06001350283622742
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.07999992370605469,
+       0.07999992370605469,
+       0.06000000983476639,
+       0.06001349911093712
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.0745936781167984,
+       0.07999992370605469,
+       0.06000000610947609,
+       0.06001349911093712
+      ]
+     },
+     {
+      "seg": 0,
+      "t": 0.945,
+      "distances_m": [
+       0.07844453305006027,
+       0.07999992370605469,
+       0.06000000983476639,
+       0.06001349911093712
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.055,
+      "distances_m": [
+       0.08000025898218155,
+       0.0799996554851532,
+       0.060000013560056686,
+       0.06001351401209831
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.1359090909090909,
+      "distances_m": [
+       0.07999972254037857,
+       0.08000009506940842,
+       0.06000000610947609,
+       0.060013510286808014
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.2168181818181818,
+      "distances_m": [
+       0.07999970018863678,
+       0.07999999821186066,
+       0.05999999865889549,
+       0.06001351401209831
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.29772727272727273,
+      "distances_m": [
+       0.07999968528747559,
+       0.08000000566244125,
+       0.059999991208314896,
+       0.060013510286808014
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.3786363636363636,
+      "distances_m": [
+       0.07999956607818604,
+       0.08000011742115021,
+       0.0599999763071537,
+       0.06001352146267891
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.45954545454545453,
+      "distances_m": [
+       0.07999999076128006,
+       0.07999967783689499,
+       0.06000000610947609,
+       0.06001349538564682
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.5404545454545454,
+      "distances_m": [
+       0.0799999013543129,
+       0.07999962568283081,
+       0.05999999865889549,
+       0.06001349538564682
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.6213636363636363,
+      "distances_m": [
+       0.07999976724386215,
+       0.07999978214502335,
+       0.0599999874830246,
+       0.060013506561517715
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7022727272727273,
+      "distances_m": [
+       0.07999978214502335,
+       0.07999983429908752,
+       0.0599999763071537,
+       0.060013506561517715
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.7831818181818182,
+      "distances_m": [
+       0.07999977469444275,
+       0.07999983429908752,
+       0.0599999725818634,
+       0.060013506561517715
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.8640909090909091,
+      "distances_m": [
+       0.07999970763921738,
+       0.07999992370605469,
+       0.059999965131282806,
+       0.06001351401209831
+      ]
+     },
+     {
+      "seg": 1,
+      "t": 0.945,
+      "distances_m": [
+       0.07999970763921738,
+       0.07999994605779648,
+       0.05999995768070221,
+       0.060013506561517715
+      ]
+     }
+    ]
+   },
+   "hydraulicPass": true,
+   "jointFitPass": true
+  }
+ },
+ "refs": [
+  {
+   "mesh": "ARGGidRunoff_soil_paving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": 1,
+   "section": "Street surfaces"
+  },
+  {
+   "mesh": "ARGGidTsonacCistern_soil_tsonac",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    616.0,
+    -714.0,
+    0
+   ],
+   "yaw": -0.0,
+   "scale": 1,
+   "section": "Tsonac market"
+  }
+ ],
+ "registration": {
+  "refs": [
+   {
+    "mesh": "ARGGidRunoff",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "yaw": 0,
+    "scale": 1,
+    "section": "Street surfaces",
+    "id": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1",
+    "ordinal": 0,
+    "piece": "Runoff",
+    "project_ref_id": null,
+    "cell": [
+     0,
+     0
+    ]
+   },
+   {
+    "mesh": "ARGGidTsonacCistern",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     616.0,
+     -714.0,
+     0.0
+    ],
+    "yaw": -0.0,
+    "scale": 1,
+    "section": "Tsonac market",
+    "id": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1",
+    "ordinal": 1,
+    "piece": "TsonacCistern",
+    "project_ref_id": null,
+    "cell": [
+     0,
+     -1
+    ]
+   }
+  ],
+  "sockets": [
+   {
+    "id": "thorn-overflow-proof/cc1de2bccc34d0b8",
+    "owner": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1/socket/rill-head.1",
+    "label": "rill-head",
+    "position": [
+     840.0,
+     0.0,
+     -2.24
+    ],
+    "yaw": -3.141592653589793
+   },
+   {
+    "id": "thorn-overflow-proof/b96e854c789d4281",
+    "owner": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1/socket/rill-outlet.1",
+    "label": "rill-outlet",
+    "position": [
+     -420.0,
+     -1400.0,
+     -4.62
+    ],
+    "yaw": -0.0
+   },
+   {
+    "id": "thorn-overflow-proof/8d93723b3fc2dd1b",
+    "owner": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1/socket/overflow-conduit-end.1",
+    "label": "overflow-conduit-end",
+    "position": [
+     453.5202480330713,
+     -208.44316448545132,
+     -40.478612906459915
+    ],
+    "yaw": -0.0
+   },
+   {
+    "id": "thorn-overflow-proof/a92d8ee2e983d726",
+    "owner": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1/socket/overflow-collector-outlet.1",
+    "label": "overflow-collector-outlet",
+    "position": [
+     439.2746114968728,
+     -172.6756954712965,
+     -48.3
+    ],
+    "yaw": 2.7625658364447165
+   },
+   {
+    "id": "thorn-overflow-proof/9f0cd764f8da580e",
+    "owner": "thorn-overflow-proof/2af1a3568e58a0f3",
+    "address": "Street surfaces/static/Runoff.1/socket/rill-collector-grate.1",
+    "label": "rill-collector-grate",
+    "position": [
+     447.04495869843566,
+     -192.18522402447186,
+     -1.71598
+    ],
+    "yaw": -0.0
+   },
+   {
+    "id": "thorn-overflow-proof/f3f4ecf626e06700",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/water-level.1",
+    "label": "water-level",
+    "position": [
+     616.0,
+     -714.0,
+     30.169999999999998
+    ],
+    "yaw": -0.0
+   },
+   {
+    "id": "thorn-overflow-proof/d164a0c5480571ef",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/overflow-in.1",
+    "label": "overflow-in",
+    "position": [
+     579.6000000000001,
+     -589.7499999999999,
+     30.169999999999998
+    ],
+    "yaw": -3.141592653589793
+   },
+   {
+    "id": "thorn-overflow-proof/1e9e73bbc2dd7935",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/overflow-drop.1",
+    "label": "overflow-drop",
+    "position": [
+     579.6000000000001,
+     -557.1999999999999,
+     30.169999999999998
+    ],
+    "yaw": -3.141592653589793
+   },
+   {
+    "id": "thorn-overflow-proof/8621da59a5c2c06c",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/overflow-pipe.1",
+    "label": "overflow-pipe",
+    "position": [
+     579.6000000000001,
+     -549.5,
+     -35.0
+    ],
+    "yaw": -3.141592653589793
+   },
+   {
+    "id": "thorn-overflow-proof/4299dbbb4be50588",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/water-out.1",
+    "label": "water-out",
+    "position": [
+     678.4163155753365,
+     -776.4163155753364,
+     71.61
+    ],
+    "yaw": -0.7853981633974483
+   },
+   {
+    "id": "thorn-overflow-proof/5052873c4b80cbf3",
+    "owner": "thorn-overflow-proof/c94388ba5dde8494",
+    "address": "Tsonac market/static/TsonacCistern.1/socket/water-out.2",
+    "label": "water-out",
+    "position": [
+     553.5836844246635,
+     -776.4163155753364,
+     71.61
+    ],
+    "yaw": 0.7853981633974485
+   }
+  ],
+  "NIFSocketsEmbedded": false,
+  "maxPositionError_m": 0.0
+ },
+ "pass": true
+}

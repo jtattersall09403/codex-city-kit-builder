@@ -1,0 +1,32 @@
+material index 7fe73533548aaef6095126c698a4b217aa46ade927cf11555f9c317b9ce1c4bd
+4.0 4.0 0 3393 triangles 5 hulls errors mm {'foot': 0.0, 'post': 5e-05, 'plate': 0.69218, 'knee': 5e-05, 'forward': 6e-05, 'under': 6e-05, 'beam': 0.47092, 'rafter': 0.00011, 'soffit': 0.00012}
+F3.2 3.85 0 2835 triangles 5 hulls errors mm {'foot': 0.0, 'post': 0.00019, 'plate': 1.83226, 'knee': 0.00019, 'forward': 4e-05, 'under': 4e-05, 'beam': 2.4575, 'rafter': 0.00023, 'soffit': 0.00021}
+F.
+======================================================================
+FAIL: test_bays (__main__.ReedEaveTests.test_bays) (width=4.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/eaves/test_reed_eave.py", line 87, in test_bays
+    h0,n0=inspect(w,h,0,pos,angle,meta)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/eaves/test_reed_eave.py", line 76, in inspect
+    assert max(errors.values())<eps,errors
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'foot': 0, 'post': np.float64(4.7683715642676816e-08), 'plate': np.float64(0.0006921751243953445), 'knee': np.float64(4.7683715642676816e-08), 'forward': np.float64(5.7220458593576495e-08), 'under': np.float64(5.7220458593576495e-08), 'beam': np.float64(0.0004709160109706012), 'rafter': np.float64(1.1325694471153724e-07), 'soffit': np.float64(1.1652112164028949e-07)}
+
+======================================================================
+FAIL: test_bays (__main__.ReedEaveTests.test_bays) (width=3.2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/eaves/test_reed_eave.py", line 87, in test_bays
+    h0,n0=inspect(w,h,0,pos,angle,meta)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/eaves/test_reed_eave.py", line 76, in inspect
+    assert max(errors.values())<eps,errors
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'foot': 0, 'post': np.float64(1.9073486345888568e-07), 'plate': np.float64(0.0018322558768772979), 'knee': np.float64(1.9073486345888568e-07), 'forward': np.float64(3.814697269177714e-08), 'under': np.float64(3.814697269177714e-08), 'beam': np.float64(0.0024574975774283025), 'rafter': np.float64(2.274044743622028e-07), 'soffit': np.float64(2.0509603748664063e-07)}
+
+----------------------------------------------------------------------
+Ran 2 tests in 126.889s
+
+FAILED (failures=2)

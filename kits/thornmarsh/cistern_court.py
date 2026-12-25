@@ -46,12 +46,15 @@ def _register(mat, before, vertices):
     vertices[seated,2]=orig[seated,2]
 
 
-def _course(f, run):
+def _course(f, run, grate_station=None):
     # Each outer flag run starts on the matching offset of the bent edge,
     # then runs horizontally to the court boundary. No fan apex or T joints.
     sections=[]
     count=ceil(run.length/(.31 if f.lod else .12))
-    for s in np.linspace(0,run.length,count+1):
+    cuts=np.linspace(0,run.length,count+1)
+    if grate_station is not None:
+        cuts=np.unique(np.r_[cuts,grate_station-.18,grate_station+.18])
+    for s in cuts:
         z=run.invert(s)
         row=[]
         for u,h in ((-.65,0),(-.36,-.012),(-.14,-.016),(-.14,z+.013),
@@ -66,6 +69,8 @@ def _course(f, run):
           'basalt','basalt','patina','setts','flags']
     for (s,a),(t,b) in zip(sections,sections[1:]):
         for j,mat in enumerate(mats):
+            if j==5 and grate_station is not None and abs((s+t)/2-grate_station)<.18:
+                continue
             p=[a[j],b[j],b[j+1],a[j+1]]
             uv=[v[:2] for v in p]
             if j in (3,7):  # carry the stone down the side

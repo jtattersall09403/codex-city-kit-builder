@@ -1,0 +1,182 @@
+{
+  "A1": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/reverse-grey.jpg",
+    "rect": [
+      0.015,
+      0.015,
+      0.31,
+      0.36
+    ],
+    "feature": "Door top and post/woven infill",
+    "note": "Real opening, timber lintel and wicker. Study richer worn end-grain and brace pegs.",
+    "defects": [
+      "Study richer worn end-grain and brace pegs."
+    ],
+    "missing": false
+  },
+  "B1": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/shore-grey.jpg",
+    "rect": [
+      0.27,
+      0.03,
+      0.32,
+      0.37
+    ],
+    "feature": "Window, brace, eave",
+    "note": "Actual discrete grille and raking eave brace. Reference heavier carved crosscut, tighter sheaf ends.",
+    "defects": [
+      "Reference heavier carved crosscut, tighter sheaf ends."
+    ],
+    "missing": false
+  },
+  "C1": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/shore-grey.jpg",
+    "rect": [
+      0.04,
+      0.02,
+      0.34,
+      0.34
+    ],
+    "feature": "Joined frontage eaves",
+    "note": "Actual dense run and repeated frames; near frayed roof, coarse binding.",
+    "defects": [
+      "Actual dense run and repeated frames; near frayed roof, coarse binding."
+    ],
+    "missing": false
+  },
+  "D1": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/northern-grey.jpg",
+    "rect": [
+      0.24,
+      0.04,
+      0.52,
+      0.4
+    ],
+    "feature": "Distant run and skyline",
+    "note": "Actual repeated roof and house front continue to guard turn; distant palace, merchants and sails excluded from detached proof.",
+    "defects": [
+      "Actual repeated roof and house front continue to guard turn; distant palace, merchants and sails excluded from detached proof."
+    ],
+    "missing": false
+  },
+  "A2": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/reverse-grey.jpg",
+    "rect": [
+      0.02,
+      0.36,
+      0.33,
+      0.62
+    ],
+    "feature": "Open doorway and landing",
+    "note": "Actual bore, support floor and open room fixture. Study has furnishing, proper wood threshold; ours inherited stone threshold and open unapproved interior.",
+    "defects": [
+      "Study has furnishing, proper wood threshold; ours inherited stone threshold and open unapproved interior."
+    ],
+    "missing": false
+  },
+  "B2": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/northern-grey.jpg",
+    "rect": [
+      0.015,
+      0.48,
+      0.39,
+      0.47
+    ],
+    "feature": "Window sill and frontage base",
+    "note": "Actual grilles and continuous wall plinth. Study more pronounced woven relief, worn fibres and weather marks.",
+    "defects": [
+      "Study more pronounced woven relief, worn fibres and weather marks."
+    ],
+    "missing": false
+  },
+  "C2": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/reverse-grey.jpg",
+    "rect": [
+      0.27,
+      0.46,
+      0.42,
+      0.5
+    ],
+    "feature": "Wall foot and clear joined boardwalk",
+    "note": "Actual continuous reed frontage foot and plank field with railing shadow. Study finer wall plinth wear and wood grain; actual threshold bright stone.",
+    "defects": [
+      "Study finer wall plinth wear and wood grain; actual threshold bright stone."
+    ],
+    "missing": false
+  },
+  "D2": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/reverse-grey.jpg",
+    "rect": [
+      0.66,
+      0.5,
+      0.33,
+      0.46
+    ],
+    "feature": "Continuous rails and near post",
+    "note": "Actual joined handrail and posts doubled at module joints. Mid collar most disappears, near rope decorative around mortised rails. Reference functionally bound, richer fibre and shore context.",
+    "defects": [
+      "Reference functionally bound, richer fibre and shore context."
+    ],
+    "missing": false
+  },
+  "A3": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/entry-grey.jpg",
+    "rect": [
+      0.02,
+      0.51,
+      0.42,
+      0.46
+    ],
+    "feature": "Basalt shore approach and parapet",
+    "note": "Actual level gate parapet; reference carved block, steps and wet staining. Plan maintains grade 2.4m; steps intentionally absent, carving/dirt unresolved.",
+    "defects": [
+      "Plan maintains grade 2.4m; steps intentionally absent, carving/dirt unresolved."
+    ],
+    "missing": false
+  },
+  "B3": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/entry-grey.jpg",
+    "rect": [
+      0.3,
+      0.43,
+      0.48,
+      0.38
+    ],
+    "feature": "Stone-to-wood transition",
+    "note": "Actual level material boundary; no gap after native correction. Reference steps and richer puddling; no abrupt riser in approved plan.",
+    "defects": [
+      "Reference steps and richer puddling; no abrupt riser in approved plan."
+    ],
+    "missing": false
+  },
+  "C3": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/southbank-grey.jpg",
+    "rect": [
+      0.64,
+      0.58,
+      0.35,
+      0.39
+    ],
+    "feature": "Deck strata and corner bearing",
+    "note": "Actual plank edge, sill and guard pile contact; near and mid physical layers and seams. Reference peg and end-grain detail stronger; stone transition compared in B3.",
+    "defects": [
+      "Reference peg and end-grain detail stronger; stone transition compared in B3."
+    ],
+    "missing": false
+  },
+  "D3": {
+    "image": "/workspace/scratch/73a92b269f6a/buildtmp/stilt-join20/out/bank-grey.jpg",
+    "rect": [
+      0.55,
+      0.48,
+      0.43,
+      0.5
+    ],
+    "feature": "Pile, braces and water-side bearing",
+    "note": "Actual driven posts, stringers and braces to replay bed. Analytic sea without actual ripples, wet strand or dressing.",
+    "defects": [
+      "Analytic sea without actual ripples, wet strand or dressing."
+    ],
+    "missing": false
+  }
+}

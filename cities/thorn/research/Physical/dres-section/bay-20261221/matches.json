@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Left spring and band",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   0.303125,
+   0.3861111111111111
+  ],
+  "note": "Stepped bracket falls at the crop edge. Grey shows a seam slicing the ochre between red strokes.",
+  "missing": false,
+  "defects": [
+   "Check module join and bracket inset."
+  ]
+ },
+ "B1": {
+  "feature": "Niche diamond",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.24270833333333333,
+   0.0,
+   0.3072916666666667,
+   0.3736111111111111
+  ],
+  "note": "Jade and copper read, but grey shows the arch cut by the rib and a straight bar behind the key.",
+  "missing": false,
+  "defects": [
+   "Lower crown and seat wedges below the rib."
+  ]
+ },
+ "C1": {
+  "feature": "Corner rib",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.453125,
+   0.0,
+   0.2947916666666667,
+   0.3763888888888889
+  ],
+  "note": "Soffit falls much lower in frame. Square steps and jade remain visible alongside the second arch.",
+  "missing": false,
+  "defects": [
+   "Measure crown clearance in section."
+  ]
+ },
+ "D1": {
+  "feature": "Window head",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.703125,
+   0.0,
+   0.296875,
+   0.36944444444444446
+  ],
+  "note": "Ring stands above a square oak head. Dark green patches run along the top.",
+  "missing": false,
+  "defects": [
+   "Distinguish maintained stone from damp base."
+  ]
+ },
+ "A2": {
+  "feature": "Madder return",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.0,
+   0.2388888888888889,
+   0.32708333333333334,
+   0.4444444444444444
+  ],
+  "note": "Both curls turn clearly in grey and red. The bisecting hairline is visible through the ochre.",
+  "missing": false,
+  "defects": [
+   "Resolve centre seam and test paint thickness."
+  ]
+ },
+ "B2": {
+  "feature": "Blind recess",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.259375,
+   0.2125,
+   0.303125,
+   0.44722222222222224
+  ],
+  "note": "Plain uprights and burgundy field replace carved jambs and amber wash. Stone lip reads above timber.",
+  "missing": false,
+  "defects": [
+   "Recover amber and fit household wall stock."
+  ]
+ },
+ "C2": {
+  "feature": "Corner junction",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.4375,
+   0.24583333333333332,
+   0.32083333333333336,
+   0.43194444444444446
+  ],
+  "note": "Stone and red turns read clearly. Carved line only appears on the right jamb.",
+  "missing": false,
+  "defects": [
+   "Keep an intentional hierarchy between the two openings."
+  ]
+ },
+ "D2": {
+  "feature": "Window",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.6791666666666667,
+   0.20972222222222223,
+   0.32083333333333336,
+   0.4652777777777778
+  ],
+  "note": "Five uprights and one rail give the right subdivisions but amber reads as solid board.",
+  "missing": false,
+  "defects": [
+   "Unify outer and inner masks and test transmitted light."
+  ]
+ },
+ "A3": {
+  "feature": "Toe strip",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.0,
+   0.5652777777777778,
+   0.36875,
+   0.43472222222222223
+  ],
+  "note": "Red border is continuous. The base has even vertical staining and lacks salt at bedding.",
+  "missing": false,
+  "defects": [
+   "Break the even stain with local tide marks."
+  ]
+ },
+ "B3": {
+  "feature": "Left pedestal",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.27291666666666664,
+   0.5388888888888889,
+   0.29791666666666666,
+   0.46111111111111114
+  ],
+  "note": "Foot and plinth have bearing in grey. Copper and jade wrap both faces. Top edge looks unworn.",
+  "missing": false,
+  "defects": [
+   "Test polished corner wear."
+  ]
+ },
+ "C3": {
+  "feature": "Right foot and flags",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.4239583333333333,
+   0.5263888888888889,
+   0.3416666666666667,
+   0.4736111111111111
+  ],
+  "note": "Support separates cleanly from sill. Pale repair and olive mottling remain abrupt.",
+  "missing": false,
+  "defects": [
+   "Tone down the repair."
+  ]
+ },
+ "D3": {
+  "feature": "Sill base and paving",
+  "image": "game/Bay-0.jpg",
+  "rect": [
+   0.6635416666666667,
+   0.5458333333333333,
+   0.33645833333333336,
+   0.45416666666666666
+  ],
+  "note": "Brackets are legible. Large dark slabs lack the raking sheen and irregular joints.",
+  "missing": false,
+  "defects": [
+   "Check directional light and roughness."
+  ]
+ }
+}

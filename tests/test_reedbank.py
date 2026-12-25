@@ -20,7 +20,7 @@ class TestReedBank(TestCase):
     @classmethod
     def setUpClass(cls):
         base = ROOT/'cities/thorn'
-        cls.plan = json.loads((base/'plan.json').read_text())
+        cls.plan = json.loads((ROOT/'tests/fixtures/thorn-compact.json').read_text())
         cls.land = sh.geometry.shape(json.loads((base/'terrain/coast.json').read_text())['land'])
         cls.field = solve(cls.plan, json.loads((base/'terrain/source.json').read_text()), cls.land)
         cls.lib, cls.scene = cls.make()

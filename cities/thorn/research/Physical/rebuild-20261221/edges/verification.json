@@ -1,0 +1,58 @@
+{
+  "sha256": "06f828eab44de2f7b85c0e2e75845cfe151f11ab578be70c349b9e2f5a25b0ce",
+  "checked": {
+    "parties": {
+      "offsetPairs": 2841,
+      "segments": 22,
+      "lengthM": 283.302122
+    },
+    "fronts": {
+      "offsetPairs": 23195,
+      "segments": 755,
+      "lengthM": 2280.92082
+    },
+    "publicJunctions": {
+      "offsetPairs": 4813,
+      "segments": 242,
+      "lengthM": 467.902796
+    }
+  },
+  "parties": {
+    "taper": {
+      "count": 9,
+      "m": 122.141324,
+      "nominalAreaM2": 800.082295,
+      "proxyAreaM2": 0.0
+    },
+    "flush": {
+      "count": 11,
+      "m": 128.429927,
+      "nominalAreaM2": 703.160615,
+      "proxyAreaM2": 686.960615
+    },
+    "setback": {
+      "count": 2,
+      "m": 32.730871,
+      "nominalAreaM2": 211.956147,
+      "proxyAreaM2": 0.0
+    }
+  },
+  "nominalFrontagesM": 2079.35,
+  "measuredFrontagesM": 2218.12082,
+  "shortByOver1cm": 23,
+  "gradeLengthsM": {
+    "fronts": {
+      "level": 1056.013927,
+      "higher": 884.687489,
+      "lower": 275.339404,
+      "ungraded": 64.88
+    },
+    "publicJunctions": {
+      "level": 369.298644,
+      "higher": 31.418292,
+      "lower": 52.06586,
+      "ungraded": 15.12
+    }
+  },
+  "noLevelEdge": 28
+}

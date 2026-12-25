@@ -1,0 +1,44 @@
+{
+ "triangles": 99129,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "d612617cff65fcbfa152d69ef91fc1c6d3b516bf75ee634f4c5ec31d7b686f66",
+ "mesh": "632fdb66aaf498cc65d5ed2271ce0bd9a7a79c4dc62e17d3de2bd682ba070717",
+ "view": [
+  [
+   -3.5655,
+   -0.513,
+   1.365
+  ],
+  [
+   -1.0055,
+   1.167,
+   1.593
+  ],
+  20
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_SaintRoris",
+ "roomRevision": "2985953cce426e6f68192838bf7d77accd096325d4799a4a5bbabf8df1661458",
+ "viewName": "Rise",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_SaintRoris/atlas/views.json",
+ "viewsSha": "e506bf2c25a41c6e8aa514c26bc29d848e6ce69522ff6345af2f06177e3f35f6",
+ "jpegSha": "25b397fb7a043b658f6078983e4c2a8f9f985ea497bec4db107c04a5937d836e",
+ "materialsRoot": "/workspace/baymaps"
+}

@@ -2,6 +2,8 @@
 
 **A space is finished before the next one is begun.** Built, furnished, dressed, its loose things in place, looked at: then the next row of `order.json`. `python tools/furnished.py check <city>` fails on a space that is built and bare, and so do the export, the viewer of rooms, the hand-over and the check before a push.
 
+An outdoor space is written about the world's own axes: `turn` in its `room.json` is 0, and a thing that stands askew has a turn of its own.
+
 You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in a few seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
 
 All sizes are metres. Left and right on a wall are yours as you look at that wall.
@@ -64,7 +66,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past. `slide`: up to 0.3 along the wall, off a post that stands into the spot | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |

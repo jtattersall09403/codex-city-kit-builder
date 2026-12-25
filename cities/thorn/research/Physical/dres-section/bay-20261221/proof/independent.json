@@ -1,0 +1,205 @@
+{
+ "control": "2a28e9aa0cf825a8439a1b57420a0d87f0c063e8a649c866c0a5c5d00f238b5d",
+ "trial": "c67511b8d66b50f0150d38722a8eca51232452f252a5e1dd4a3e5dfc627850d5",
+ "preserved": [
+  "lights",
+  "reserves",
+  "services",
+  "routes",
+  "checks",
+  "arrival",
+  "slot",
+  "transform",
+  "exteriorPose",
+  "programme"
+ ],
+ "staticOnly": true,
+ "streams": {
+  "0": {
+   "minNonfloorGap": {
+    "min_m": 0.123359,
+    "atLeast_m": null,
+    "pairs": 1442
+   },
+   "standingSweep": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 27,
+     "worst": [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.0206
+    },
+    "centre": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 30,
+     "worst": [
+      0.0,
+      0.0,
+      0.018
+     ],
+     "missing": 0,
+     "floorError": -0.018
+    },
+    "wake": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      3.2,
+      1.32,
+      0.009
+     ],
+     "missing": 0,
+     "floorError": 0.0018
+    }
+   },
+   "exactBounds": [
+    [
+     3.6820950508117676,
+     -2.221038341522217,
+     -0.002152683213353157
+    ],
+    [
+     4.398916244506836,
+     -0.9803920388221741,
+     1.0014123916625977
+    ]
+   ]
+  },
+  "1": {
+   "minNonfloorGap": {
+    "min_m": 0.121035,
+    "atLeast_m": null,
+    "pairs": 767
+   },
+   "standingSweep": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 27,
+     "worst": [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.0206
+    },
+    "centre": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 30,
+     "worst": [
+      0.0,
+      0.0,
+      0.018
+     ],
+     "missing": 0,
+     "floorError": -0.018
+    },
+    "wake": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      3.2,
+      1.32,
+      0.009
+     ],
+     "missing": 0,
+     "floorError": 0.0017
+    }
+   },
+   "exactBounds": [
+    [
+     3.688081979751587,
+     -2.2208290100097656,
+     -0.00215913075953722
+    ],
+    [
+     4.393000602722168,
+     -0.9806637763977051,
+     1.0014123916625977
+    ]
+   ]
+  },
+  "collision": {
+   "minNonfloorGap": {
+    "min_m": 0.12665,
+    "atLeast_m": null,
+    "pairs": 256
+   },
+   "standingSweep": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 27,
+     "worst": [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "centre": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 30,
+     "worst": [
+      0.0,
+      0.0,
+      0.018
+     ],
+     "missing": 0,
+     "floorError": -0.018
+    },
+    "wake": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      3.186,
+      -1.6,
+      0.0114
+     ],
+     "missing": 0,
+     "floorError": -0.0114
+    }
+   },
+   "exactBounds": [
+    [
+     3.694000005722046,
+     -2.2170000076293945,
+     -0.0005875881761312485
+    ],
+    [
+     4.386000156402588,
+     -0.9830000400543213,
+     1.0014123916625977
+    ]
+   ]
+  }
+ },
+ "sweepRadius": 0.45714285714285713,
+ "sweepHeight": 1.8285714285714285,
+ "objectProxies": [
+  "reserves/0/household chest",
+  "reserves/2/single bed"
+ ]
+}

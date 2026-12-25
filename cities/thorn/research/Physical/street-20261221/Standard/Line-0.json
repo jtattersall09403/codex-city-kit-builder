@@ -1,0 +1,114 @@
+{
+  "triangles": 7678,
+  "placed": 4,
+  "culled": 0,
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "view": [
+    [
+      0,
+      -13.8,
+      3.4
+    ],
+    [
+      0,
+      0,
+      1.95
+    ],
+    31
+  ],
+  "width": 1024,
+  "height": 768,
+  "level": 0,
+  "grey": false,
+  "covered": 220578,
+  "reverse": 0,
+  "materials": {
+    "patina": {
+      "pixels": 87768,
+      "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+      "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+    },
+    "basalt": {
+      "pixels": 14865,
+      "colour": "10f38d228fc987dcb891eaea04de2470f6a026eac3cacd737ce226d2db391ee4",
+      "normal": "9a638aaf21945572d235f31aa6bbc34bef52bd6647681e36366af0bdc7ec5b5b"
+    },
+    "fired": {
+      "pixels": 15384,
+      "colour": "5565158dad2ef37e8f41923faa46bc7a2624d8a93b32ac1ed7898cc2c66ce85b",
+      "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+    },
+    "gilt": {
+      "pixels": 3714,
+      "colour": "85536fe000a9c06c702ed4d8dea94afe3944d2242052a5bfe7ccc29bf41efcfe",
+      "normal": "eb77e91663365bc553d791839c648f7c870c1599dbc27ba4c4579c5cf9fae278"
+    },
+    "dresochre": {
+      "pixels": 16744,
+      "colour": "371409aae96b4e0511f0c635a8829a4d4bdff5b59f17184532bbab724f14d8ff",
+      "normal": "f007b95412ce96fa03179370d69ee6bcb7dc72f0c847fbf82b5d75b3f6531da6"
+    },
+    "amber": {
+      "pixels": 422,
+      "colour": "9c0fb6a3aed502be6d14edfac4dd0da619c257b9e7a879e9ffc9bb2669a66d4d",
+      "normal": "ae489ee29ea23f0de50c46128aa0f81c193dd33052ec155e24046b931cb28078"
+    },
+    "oak": {
+      "pixels": 3553,
+      "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+      "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+    },
+    "drift": {
+      "pixels": 9881,
+      "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+      "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+    },
+    "cord": {
+      "pixels": 1818,
+      "colour": "711d7e8546edbfdb6e5d220ff8aa5686c2c166e0eb1ba1705af9bc3b293ee39a",
+      "normal": "d7ce104235de21eff04748f347bb7aeba69e7140d62c8dab5577a9a306aabb0b"
+    },
+    "endgrain": {
+      "pixels": 344,
+      "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+      "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+    },
+    "straw": {
+      "pixels": 175,
+      "colour": "866024684b791dd42f57ed7a34b53d4689226281d2fb25e4ca86466302eb2655",
+      "normal": "47d65560f8150adfa8e7443a9e1880a6a426b1f5abae0fd9cfbbd9855e939a10"
+    },
+    "rush": {
+      "pixels": 13411,
+      "colour": "35480a0d2544516f7befb6b3a17f11fd336b2d1157bbf3bf1e76e3a1b2fb71dd",
+      "normal": "e63c6ba95d94dc19cbb63657ea26f32e7c65c3f7d3da3b65fa8ac9ea8d090e3b"
+    },
+    "ivory": {
+      "pixels": 33710,
+      "colour": "a6c57dd620692394c2a7e109dc0f2faf12ebf7e93b5141ffe9da8f5cf946dfda",
+      "normal": "c12e270859d46bb217ee16ebfab9ebce41adea2f56e37c002d1fb333c876ecf9"
+    },
+    "glaze": {
+      "pixels": 6462,
+      "colour": "4ae3a16c208f03640989bb8daebcfa7938e19cffb5904a2a432ef5ef2d2ac386",
+      "normal": "5fce6eac236aa86ee2366c55330dfb2649eaa96a280bc89149e810ba8a33aa25"
+    },
+    "freestone": {
+      "pixels": 12327,
+      "colour": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+      "normal": "4d82b077faac1251d84cc7498193048a38f028083d268d7997bb6b65b31e3685"
+    }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 3,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "94edb71c7fcdcc7bfdb946b01f22d7e6b5f2907157d3210565e93fa0eb201be6",
+  "sunDirection": [
+    0.4333500266075134,
+    -0.5993138551712036,
+    0.6730755567550659
+  ],
+  "image": "5579b3c98a842fed58c7d7bb70d7f53d269771ccca25a4be7fd40d8bdf1e5697"
+}

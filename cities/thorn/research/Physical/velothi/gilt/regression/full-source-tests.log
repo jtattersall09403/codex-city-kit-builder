@@ -1,0 +1,391 @@
+...E..................................................................................................F..............oak {'texels': 64, 'srgbRMS': 0.0, 'linearRMS': 0.0, 'p95Byte': 0}
+.....EE..................................Curtain walk roofs 1 cover m2 31.55
+.....................................................................................................glaze roughness [0.335 0.335 0.335]
+.basalt roughness [0.673 0.673 0.673]
+basalt roughness [0.658 0.658 0.732]
+...................{'independent': ['Leaf', 'Pave', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 0, 'assemblies': 0, 'before': Counter({'triangles0': 3200, 'triangles1': 3200, 'sockets': 8, 'objects': 1, 'boxes': 1, 'shapes0': 1, 'shapes1': 1}), 'after': Counter({'triangles0': 3200, 'triangles1': 3200, 'sockets': 8, 'shapes0': 4, 'shapes1': 4, 'objects': 1, 'boxes': 1}), 'bytes': 614400}
+..................................gilt roughness [0.468 0.468 0.468]
+gilt roughness [0.448 0.448 0.54 ]
+..............................................................................Coupon covered samples 1200 sky 0 actor 1200 eye 0 unintended 1200
+.Coupon covered samples 1800 sky 0 actor 0 eye 0 unintended 0
+.Run covered samples 128 sky 0 actor 0 eye 0 unintended 0
+.Coupon soil samples 650 sky 650 actor 0 eye 0 unintended 0
+Coupon covered samples 650 sky 650 actor 0 eye 0 unintended 650
+Coupon covered samples 650 sky 650 actor 0 eye 0 unintended 0
+.Shell covered samples 256 sky 0 actor 0 eye 0 unintended 0
+.Coupon covered samples 3000 sky 0 actor 899 eye 0 unintended 899
+.Coupon covered samples 256 sky 0 actor 0 eye 0 unintended 0
+........s....................../workspace/scratch/73a92b269f6a/velothi-regress14/review/macro.py:190: ResourceWarning: unclosed file <_io.TextIOWrapper name='survey/plan.json' mode='r' encoding='UTF-8'>
+  plan=json.load(open('survey/plan.json'));db=sqlite3.connect(':memory:');s=spec(settings)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/73a92b269f6a/velothi-regress14/review/macro.py:191: ResourceWarning: unclosed file <_io.BufferedReader name='survey/index/city.sqlite.gz'>
+  db.deserialize(gzip.decompress(open('survey/index/city.sqlite.gz','rb').read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/73a92b269f6a/velothi-regress14/review/macro.py:250: ResourceWarning: unclosed file <_io.TextIOWrapper name='Review/macro.json' mode='w' encoding='UTF-8'>
+  open(out,'w').write(json.dumps(report,indent=1))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................EEEE........................{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 0, 'assemblies': 0, 'before': Counter({'triangles0': 3296, 'triangles1': 3296, 'objects': 9, 'boxes': 9, 'shapes0': 9, 'shapes1': 9, 'sockets': 8}), 'after': Counter({'triangles0': 3296, 'triangles1': 3296, 'shapes0': 12, 'objects': 9, 'boxes': 9, 'shapes1': 9, 'sockets': 8}), 'bytes': 616704}
+..{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 0, 'assemblies': 0, 'before': Counter({'triangles0': 3296, 'triangles1': 3296, 'objects': 9, 'boxes': 9, 'shapes0': 9, 'shapes1': 9, 'sockets': 8}), 'after': Counter({'triangles0': 3296, 'triangles1': 3296, 'shapes0': 12, 'shapes1': 12, 'objects': 9, 'boxes': 9, 'sockets': 8}), 'bytes': 616704}
+...............pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+.pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+....pack: object LOD 0 models, 0 files read back, triangles {'4': 0, '8': 0}
+pack: readback verified {"positionMaxUnits": 0.0}
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 3, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 0}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 0}), 'bytes': 36864}
+...........................F........Nothing names this place. Check the spelling against place.jsonl.
+Several places match. Choose one id:
+  salt-crypt  Marrow Salt Crypt
+  salt-pan  Marrow Salt Pan
+......................................................................................................................................................................................# Records for Marrow Salt Crypt (`salt-crypt`)
+
+Read from `tmpiygjxb36`. Quote these when fixing rooms, routes, containers and encounters. Reserve space for what they name. Leave IDs, inventories, locks and actors for the project.
+
+## Quest records
+
+* `notes/quests/lines/side.md:3` **3. The Brine Oath** The player enters Marrow Salt Crypt by the flooded stair.
+* `notes/quests/lines/side.md:6` | Place | Thing | | Marrow Salt Crypt | the reliquary |
+
+## Place and region records
+
+* `notes/world/region.md:1` A crypt cut under the pans. <!-- place:salt-crypt -->
+
+## Place tables
+
+### place (1)
+* `{"id": "salt-crypt", "name": "Marrow Salt Crypt"}`
+
+### place_give (1)
+* `{"place_id": "salt-crypt", "detail": "a sealed reliquary"}`
+
+# Records for nowhere (`nowhere`)
+
+Read from `tmp2_nwuemh`. Quote these when fixing rooms, routes, containers and encounters. Reserve space for what they name. Leave IDs, inventories, locks and actors for the project.
+
+## Quest records
+
+No record found.
+
+## Place and region records
+
+No record found.
+
+## Place tables
+
+No table row names this place.
+
+Sightlines changed, flagged, total [0, 1, 2]
+skip door_pairs: no rooms/index.json
+skip route_walk: no survey/outbound.json
+skip seat_reach: no plans/arena.json
+skip curtain_gap: no plans/curtain.json
+skip open_band: no plans/open-yards.json
+skip outfalls: no a gutter with an outfall socket
+skip moorings: no survey/fleet.json
+skip vesselfit: no survey/fleet.json
+...............+ git init /tmp/tmpgvlgld3k/Fresh/work/scratch/test
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /tmp/tmpgvlgld3k/Fresh/work/scratch/test/.git/
++ git fetch --depth 1 file:///tmp/tmpgvlgld3k/Bundle f0967db0f44255ba140ced4416bd11bffb353e39
+From file:///tmp/tmpgvlgld3k/Bundle
+ * branch            f0967db0f44255ba140ced4416bd11bffb353e39 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at f0967db Dependency
+...........................................................s..........EE.EEE..........................................................................................................................................................................................1 paired images
+1 paired images
+1 paired images
+verified oak 0.04
+..verified oak 0.03
+reused oak
+.verified oak 0.03
+.verified oak 0.04
+.................................................................................0 True 214844 1050 0.20912072 0.2333594
+0 False 243040 1050 0.13769668 0.14150017
+1 True 214844 1050 0.2093345 0.23379585
+1 False 243040 1050 0.20736182 0.23112631
+HomeThorn_MothBond [819786, 12612] triangles, 17 clear volumes
+......................................................0 hood triangles 3604 cover, seat, posts, ledger and board minima mm [ 12.89  37.02 141.15   7.19   4.75]
+1 hood triangles 416 cover, seat, posts, ledger and board minima mm [ 10.99  37.08 137.9    6.1    5.8 ]
+0 TmWalk 50 minimum transverse mm 275.07
+0 TmPorch 50 minimum transverse mm 274.33
+0 TmHood 125 minimum transverse mm 157.16
+0 TmDrying 150 minimum transverse mm 205.72
+1 TmWalk 50 minimum transverse mm 263.88
+1 TmPorch 50 minimum transverse mm 262.33
+1 TmHood 125 minimum transverse mm 162.5
+1 TmDrying 150 minimum transverse mm 209.31
+0 [0, 0.005562305450439453, 0.011900663375854492, 0.021512985229492188, 0.051000000000000004, 0.014118194580078125, 0.010465621948242188, 0.014]
+1 [0, 0.006211280822753906, 0.00484919548034668, 0.020728588104248047, 0.056, 0.006005764007568359, 0.01093912124633789, 0.009000000000000001]
+HomeThorn_MothBond [819786, 12612] triangles, 17 clear volumes
+....Baking into /tmp/tmpy4yflvfn/Review/.room-build-imykhaw5
+HomeThorn_Turn [243479, 4656] triangles, 4 clear volumes
+..................First burning 0 {'pier': (0, 35112), 'spring': (0, 4752), 'corbel': (0, 9812), 'arch': (0, 45030), 'crown': (0, 125), 'side': (0, 7254)}
+Nine precinct 0 {'pier': (0, 35112), 'spring': (0, 4752), 'corbel': (0, 9812), 'arch': (0, 45030), 'crown': (0, 125), 'side': (0, 7254)}
+First burning 1 {'pier': (0, 35112), 'spring': (0, 4752), 'corbel': (0, 9812), 'arch': (0, 45030), 'crown': (0, 125), 'side': (0, 7254)}
+Nine precinct 1 {'pier': (0, 35112), 'spring': (0, 4752), 'corbel': (0, 9812), 'arch': (0, 45030), 'crown': (0, 125), 'side': (0, 7254)}
+harbour meshes 18 instances 47 near/far triangles [738113, 30054]
+QueenCabin clear 1.44 4 stations {'collision': [], 'render': []}
+QueenHold clear 0.435 10 stations {'collision': [], 'render': []}
+PacketHold clear 0.375 13 stations {'collision': [], 'render': []}
+.............................................paddy meshes 5 instances 19 near/far triangles [26902, 6792]
+hist meshes 1 instances 1 near/far triangles [12172, 6768]
+render 9 local segments []
+render 919 dry spans 1 islands 10 goals [] uneven returns []
+collision 9 local segments []
+collision 966 dry spans 1 islands 10 goals [] uneven returns []
+..................................
+======================================================================
+ERROR: test_water_gate_regression (test_apron.Landing.test_water_gate_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_apron.py", line 60, in test_water_gate_regression
+    result=json.loads((root/f'research/toll-{rev}.json').read_bytes())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/research/toll-before.json'
+
+======================================================================
+ERROR: test_named_camera (test_compose_preview.Preview.test_named_camera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 73, in test_named_camera
+    self.assertEqual(self.stage()['cameras'],['Existing'])
+                     ^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 41, in stage
+    return preview.stage(self.site,self.plan,self.assets,url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/compose_preview.py", line 110, in stage
+    shutil.copyfile(viewer/file,folder/file)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/site.js'
+
+======================================================================
+ERROR: test_shared_urls_and_transformed_bounds (test_compose_preview.Preview.test_shared_urls_and_transformed_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 44, in test_shared_urls_and_transformed_bounds
+    result=self.stage('../../atlas/')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 41, in stage
+    return preview.stage(self.site,self.plan,self.assets,url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/compose_preview.py", line 110, in stage
+    shutil.copyfile(viewer/file,folder/file)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/site.js'
+
+======================================================================
+ERROR: test_blank_niche (test_motifs.History.test_blank_niche)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_dossier_boundary (test_motifs.History.test_dossier_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_fail_closed (test_motifs.History.test_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_readback (test_motifs.History.test_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_clay_copy_has_no_texture_dependencies (test_standalone.Standalone.test_clay_copy_has_no_texture_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 59, in test_clay_copy_has_no_texture_dependencies
+    staged=viewer.prepare(self.site,self.cache,copy=True,clay=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_local_receipt_survives_rebuild_and_detects_visible_binary_edit (test_standalone.Standalone.test_local_receipt_survives_rebuild_and_detects_visible_binary_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 125, in test_local_receipt_survives_rebuild_and_detects_visible_binary_edit
+    viewer.prepare(self.site,self.cache)
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_review_associations_and_replacement (test_standalone.Standalone.test_review_associations_and_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 92, in test_review_associations_and_replacement
+    result=viewer.prepare(self.site,self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_stages_only_used_assets_and_site (test_standalone.Standalone.test_stages_only_used_assets_and_site)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 44, in test_stages_only_used_assets_and_site
+    result=viewer.prepare(self.site,self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_wrong_revision_missing_capture_and_refusal_to_mix_sites (test_standalone.Standalone.test_wrong_revision_missing_capture_and_refusal_to_mix_sites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 150, in test_wrong_revision_missing_capture_and_refusal_to_mix_sites
+    viewer.prepare(self.site,self.cache)
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+FAIL: test_nested_workshop (test_city_libraries.Libraries.test_nested_workshop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_city_libraries.py", line 39, in test_nested_workshop
+    self.assertEqual(set(city.SITE.glob('workshop/*/*.py')), {
+AssertionError: Items in the first set but not the second:
+PosixPath('/workspace/scratch/73a92b269f6a/velothi-regress14/cities/thorn/workshop/palace/palace_review.py')
+PosixPath('/workspace/scratch/73a92b269f6a/velothi-regress14/cities/thorn/workshop/palace/palace_matches.py')
+
+======================================================================
+FAIL: test_browser_decodes_transit_text (test_publish_bundle.PublishBundle.test_browser_decodes_transit_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_publish_bundle.py", line 143, in test_browser_decodes_transit_text
+    self.assertEqual(done.returncode, 0, done.stderr)
+AssertionError: 1 != 0 : node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_transit_stream.cjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.24.0
+
+
+----------------------------------------------------------------------
+Ran 1248 tests in 452.241s
+
+FAILED (failures=2, errors=12, skipped=2)

@@ -1,0 +1,44 @@
+{
+ "triangles": 139059,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "464b70c7164ba2cc85536c84322e0793878c69df6b6908527c34260e2c934257",
+ "mesh": "bd8716275b32de1d2bcf14b5fbb4740a31c3c53d722495a08285bf054eed1846",
+ "view": [
+  [
+   -6.909,
+   -1.502,
+   1.66
+  ],
+  [
+   7.212,
+   -0.475,
+   1.446
+  ],
+  20
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_ThornPalace",
+ "roomRevision": "06de60291054dacbbd51806d0d8799afd08c853609d8729c7ad3a9fcf45a2991",
+ "viewName": "Entry",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_ThornPalace/atlas/views.json",
+ "viewsSha": "5dbfcf7013493eedd3a4ff6ef36b2272ae2e3490ab505fca9fef79e11b70ecdb",
+ "jpegSha": "6436d830e8f4c5347af1947f1aee9ada45d70122aa0d200e0af43f7e65fb26d3",
+ "materialsRoot": "/workspace/baymaps"
+}

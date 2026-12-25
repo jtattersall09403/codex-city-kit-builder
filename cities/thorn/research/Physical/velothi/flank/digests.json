@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "cities/thorn/concepts/overview.png": "bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39",
+    "cities/thorn/concepts/day-market.png": "52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4",
+    "cities/thorn/blocks/district.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+    "cities/thorn/authority/assignments.json": "e20140821a675272e58d3faa52df59cb098a9049b5f92e3823e9c292b81fd893",
+    "cities/thorn/game.md": "69cdeabd7389579ae47503380e8b494da59cb98bf570434f28ea441194a86d68",
+    "kits/thornmarsh/velothi_crown.py": "c25505f347ad18f9d524c9ac695690cc60d5940b67a51d8ec5e48dcf00dead9d",
+    "cities/thorn/workshop/construction/velothi_review.py": "07bffe30694c2016c53b2e22124b648dea43cd84ca6e45f1d3fc45ffa6b95c60",
+    "cities/thorn/workshop/construction/velothi_export.py": "0552841c6464cb2c9ae63ce6c6514de90adc1b5c4df6c9174c318bd0b74eb97e",
+    "work/Thorn/src/writer.cpp": "6df97cefb27d7475f414cba06683061d41a4de5ba856d0bff462e9040f1c0487",
+    "work/Thorn/materials/index.json": "47cc2e37b7b394fa263c6b160ffd96567bdb236821dde5267e9ada358fd3076b"
+  },
+  "stage": {
+    "flank_export.py": "a0478ad416043c8a4467278b965ba33fd7b22ed8eb497a4f4c290012dbd9ff5b",
+    "flank_matches.py": "2d298c15b5fcfdbc05a83ec9046a12b501442f44cd2ccd639663f007bf6613e4",
+    "flank_measure.py": "112df9de945af2fa6eed81c3d06c4eee110655d42e42e277844f58f50f36089e",
+    "flank_pack.py": "a662dc3e03cc97445a565b071939e66ea8509a9a2f449180c163cd60558dcfbf",
+    "flank_review.py": "dcef738693f81232f77315cbc0e70dd764e9f518c7f15f66a0c553a2a65175b4",
+    "flank_walk.py": "101b550db8456c85181e385cd3004ef04aa518353a60f90a2d9a9a90eb5563d2",
+    "velothi_flank.py": "6a3dfaf85c340b8715b73b91d67564e248eb429857778aeeadab7afc5e703721"
+  },
+  "writerSha": "b387aa0118abc4bced80afeff7ab9553a83864a02853e6634e19c3c5cddc88fd",
+  "baseline": "94d4da3f292682742d9eae45fecd28a0ceeae1abee4747b4131822ba6923f70f",
+  "originalGeneratedPNG": "440b9ec55d249efc99b5ea6383d33dd28a27d6b0fc841220e842fe30e10b831c",
+  "studyJpeg": "d4a5b6903495395e123a8e963a58e97e56000927474ef9b6196bcf1855632f3b",
+  "generation": "Original image synthesized conditioned on current measured actual gold-crown front.jpg, owner-approved overview.png and day-market.png. Preserve geometry/camera and cropped upper cap, pointed entry and vents. Develop low right flank shallow shouldered recessed slate field, physical bevelled warm weathered stone, amber bronze/blue narrow trim, raised diamond and stepped chevrons, no faction/religious symbols/figures. Retain lamp, threshold and altar reserve; no new skyline or plant additions. Ordinary daylight, humidity staining and muted material."
+}

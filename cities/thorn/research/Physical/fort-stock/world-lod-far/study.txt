@@ -1,0 +1,16 @@
+Image-generator LOD8 development study: generated target only, no grade.
+
+Prompt:
+Generate a targeted distant mesh development image for an ORIGINAL fantasy fortified border-city wall kit. Reference 1 is immutable measured actual LOD4 render and controls every silhouette and spatial relationship, camera, orientation, 4:3 frame, exact positions, heights, gate openings, straight wall segments, four corner crowns and two other tall gate crown structures. Match reference 1 camera and empty blue background, daylight, and broad proportions, including the gate and small wooden hoarding at the front and the opening in left wall. Reference 2 is a previous generated study showing design intent, but reference 1 takes authority over its shape and materials. References 3/4 provide distant separate hill fort identity and muted humid lived-in material aesthetic only. Generate an LOD8 study for a simpler distance version of that same fort enclosure geometry. Preserve outer gate holes, open top and interior empty courtyard, thickness, stepped arches and stepped crowns at identical silhouettes as first frame. Broad slightly simplified edge profiles, simpler coherent subdued gray olive weathered ashlar and vertically stained wet black-green foot; dark base bands, discolored surfaces, muted warm wooden weathered hoarding. Broad simple geometry for far game distance, emphasize what must still read from afar. Keep every crenellation and gap present at exactly same position and relative scale. No labels, measurements, people, new roofs, extra slit windows, nonexisting towers, interior structures, terrain, decorative inventions, gate doors, flags or extra crenellations; no invented game assets. Preserve silhouette from exact same elevated camera and use ordinary daylight. No atmospheric haze, stylized lighting, or textured sky. Architecture design study only, not a measured render.
+
+Frozen inputs (order: actual-lod4, prior-study, rain-inlet, day-market):
+25c6911c3f9f52e6ec41bc262684c9286060df5b6fb18c0b9dfd0441a22102b5  frozen/actual-lod4.jpg
+db30f298643d1508e634234548a7b53180e73cb607a42e49e2901cc09b6da430  frozen/prior-study.png
+acd46c6a5293560921f43fe350088b1b6b9297588fc5c41d97cec9c248c90161  frozen/rain-inlet.png
+52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4  frozen/day-market.png
+
+Output digests:
+c085e7df1e8a9e068e98cb5c02f19caaf299b4ba676bf23b525940d6da04e6d5  study/study-original.png
+f2794d1c3c3316bb4d2cd38b374d8572f8075d3a967232bffdadaddfb6459a09  study/study.jpg
+
+Visual inspection: Main enclosure, four corner crowns, gate massings, front timber hoarding, far and left gate apertures retained. Surface greens and staining are more pronounced; arch band is subtly picked out and broader shadow from gate depth is clear. Generated camera composition resembles previous study; it is slightly pulled forward/changed relative to actual LOD4 and includes changed visible crenellation count and smoother arch crown. Keep actual measured crop, side profiles, outer dimensions, apertures and crenellation silhouette as geometry authority. Design intent only, for broad shape and stain presentation. No measured equivalence claimed.

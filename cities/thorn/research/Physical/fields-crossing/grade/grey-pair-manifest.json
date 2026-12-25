@@ -1,0 +1,785 @@
+{
+  "study": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/study-original.png",
+    "sha256": "545e7def98e695b1d26bc6787fa90ae3da4cfd993ecb6e7d91540e4ba65dcd1c",
+    "file": "sources/545e7def98e695b1d26bc6787fa90ae3da4cfd993ecb6e7d91540e4ba65dcd1c.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "3fa3fb15f92cc9f840afb170a156ccab86244a86327216c36157676bf49fdd85"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Left bank and crop edge",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0,
+        0.0,
+        0.26,
+        0.39
+      ],
+      "note": "Bank forms a flat approach shoulder and sloped earth wedge, but fine roots, scattered grass and irregular soil in study absent. Existing crop stock outside this experiment; separate crops review. Grey reveals simplified physical planes and absent small relief. Final contextual planting is restored to the original protected offset, beyond the platform approach.",
+      "defects": [
+        "Rice foliage and fine soil dressing remain in separate stock scope."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0f2dd11b8f108e36e20f3e34358a848f7c73a167c2d20264cf2563234ea8924c"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        312,
+        351
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          312,
+          351
+        ],
+        "sha256": "cd9436f99f0ebcc674d83bc55c39b53905963b7243d33d080cfdac4b047374d2"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "ac6887bf4f055336f1b9da6053bc4c1879ffc1abc6feb2ad273f2c1b131c3c7b"
+      }
+    },
+    "B1": {
+      "feature": "Far half of deck and rear rice edge",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.25,
+        0.06,
+        0.27,
+        0.32
+      ],
+      "note": "Flat broad flags slope only in perspective; measured walking deck is level. Study has richer chipped and repaired stone tops and thinner crop silhouettes. Grey reveals simplified physical planes and absent small relief. Final contextual planting is restored to the original protected offset, beyond the platform approach.",
+      "defects": [
+        "Thin dotted seam on slab upper edge remains; needs separate material/flag cap treatment."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "02cd50916f56bfbe26c1615db95b56fdd59eeb1af19721fd14724c84bb5473d3"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        300,
+        54,
+        624,
+        342
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          324,
+          288
+        ],
+        "sha256": "730bf1ddfdbe146caba611bed52e8f2b96f9dd0667a445e9b3bfb33645b0e30e"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "8e2a7a7bbc99629137e75bd2ee2637b02bf44c92aff582f5ac1d42bfff802c4d"
+      }
+    },
+    "C1": {
+      "feature": "Far half of deck and sky gap",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.5,
+        0.055,
+        0.25,
+        0.33
+      ],
+      "note": "Grade join passes under level deck to farther channel; detached fixture has empty sky. Actual deck tops have shallow physical seams, simpler material detail; far field missing. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Thin dotted seam on slab upper edge remains; needs separate material/flag cap treatment."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3b08b6b7caf41c36280e1cc45f8ba9ba0f03292b771a75ac567aee7e287fb197"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        600,
+        49,
+        900,
+        347
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          300,
+          298
+        ],
+        "sha256": "6606ed514d698fe682812175166e01e403ef11a5a96f4e86011c5dada9a46e24"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "bf5c8646f2b09c029cef36cb549251443e75b1b662b805ec16431a258a3dd1cd"
+      }
+    },
+    "D1": {
+      "feature": "Right bank and cropped rice",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.74,
+        0,
+        0.26,
+        0.41
+      ],
+      "note": "Bank and vegetation read at correct side. Fine paddy edges, thin natural foliage and weathering stronger in study; no crop credit. Grey reveals simplified physical planes and absent small relief. Final contextual planting is restored to the original protected offset, beyond the platform approach.",
+      "defects": [
+        "Rice foliage and fine soil dressing remain in separate stock scope."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "04ff59349a2bb0663066d40efbb7e0d84aee03ac2cf69eea9aef588a2fa0d918"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        888,
+        0,
+        1200,
+        369
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          312,
+          369
+        ],
+        "sha256": "5881f0de4de5430b24a509fa7cb095b7815bef17a28b2b7458cb4a2e577bf55f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "b31a6d9655e750d72d24420d472f02ac42c58d531f581b9ff95a878d55ec7cff"
+      }
+    },
+    "A2": {
+      "feature": "Left reveal, slab end and upstream coping",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.13,
+        0.31,
+        0.25,
+        0.4
+      ],
+      "note": "8 mm projecting end block separates earlier coplanar jamb face. Actual slab is a broad smooth face and texture-only masonry seams instead of study differently sized stone blocks. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "496d0b240e5eea2a791ceb4e770f103bd1eea9f5656899a22608815938744cb2"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        156,
+        279,
+        456,
+        639
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          300,
+          360
+        ],
+        "sha256": "511187c8afdd73e96bb42e0fe5c8681a202d19bc83e0a892b9f96dc84eee98bf"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "8650ec73dd8b2010a4751566e04194c806f308866f25a1b83025ce14de0b1cde"
+      }
+    },
+    "B2": {
+      "feature": "Left jamb and open bore, graded bed",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.27,
+        0.31,
+        0.27,
+        0.4
+      ],
+      "note": "Actual continuous wet-stone invert slopes through connected aperture; native water absent. End-block reveal and jamb courses still much broader than the chipped and damp study forms. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5dbe9a3cfea54d55d75c7d06125030202b78f295b019d1d7cdd516d7066f2b8e"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        324,
+        279,
+        648,
+        639
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          324,
+          360
+        ],
+        "sha256": "cf4002b3ce37100170c3d1f937dfaf6de21b97bdb1c0ed94831660ac4b7a2cfb"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "b3fa72740148e6fbdbe5226e7ad8b9837bf58cceb5b3b212f1880a0b2b02a5e1"
+      }
+    },
+    "C2": {
+      "feature": "Clear bore and right support under flat slab",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.51,
+        0.31,
+        0.27,
+        0.39
+      ],
+      "note": "Actual rectangular aperture, wall inset and upper section correspond. Actual waterline is an authored plane only; no water or submerged shading. Study smaller wearing irregularities. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1037a9b07e589f3f8f1c04ffde668e7192841e87e83a1c8eba57370a7a357ed1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        612,
+        279,
+        936,
+        630
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          324,
+          351
+        ],
+        "sha256": "652b42409718afa44b8969b5113d86fa31fc5bb20b57aadbc7d9153f583aa64f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "b27a6576a041fae6cddd50ba8da147c8b479663a0851122d11d88cb3d0b89216"
+      }
+    },
+    "D2": {
+      "feature": "Right jamb, coping and bank",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.71,
+        0.31,
+        0.27,
+        0.41
+      ],
+      "note": "Actual two projecting end slabs meet inner lining and coping. Study richer stones, moss and worn dirt. Close shade from crop is fixture only. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0f5626101843891730789cd690a5ff8d96e19df007808b003a4d52ae47565de3"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        852,
+        279,
+        1176,
+        648
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          324,
+          369
+        ],
+        "sha256": "72328d873850214fef8b9d2b23c191af3f746aba8491fda54e40aea1d68ca351"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4e6edd0bfad32fd9d05eb5f84a7c214911836b7a0aa168b71e476769dda135bd"
+      }
+    },
+    "A3": {
+      "feature": "Left open channel coping and bank foot",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0,
+        0.57,
+        0.3,
+        0.43
+      ],
+      "note": "Coping and dark side wall still seated continuously above graded invert. Study has softer chipped courses and earth texture. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "468a02cb85f395b3ba4c1b36045f14cedd3cf41ae1fea235d8063f72407d04b8"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        0,
+        513,
+        360,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          360,
+          387
+        ],
+        "sha256": "78cb27ff17017aa24921f28deb897b8b6d0395fdb8d965a5a2b597330a9fb731"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "cf3fd35078a64af59fef91789afb4ebf352f48295eb7ff66cc59009a48083729"
+      }
+    },
+    "B3": {
+      "feature": "Inclined channel invert and left inside wall",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.2,
+        0.61,
+        0.29,
+        0.39
+      ],
+      "note": "Dry physical invert connects without abrupt sill; study shows water over it. Water material and flow are unavailable in this physical fixture; record as missing. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Native flowing water absent; only the physical graded bed is measured."
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c4e41be66abfe2afdd5cfc1656523765c2e963021cb6a30fbd1e54a7993679d1"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        240,
+        549,
+        588,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          348,
+          351
+        ],
+        "sha256": "65304d964e440d42b3486d6785dd47dc07c4d96f1fcdbf0299d3e78e4d22b311"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "1a21690ce3e41c991fc4afdd4d0f8a31b614a9576f83afc5d26e8fce92f616ee"
+      }
+    },
+    "C3": {
+      "feature": "Water surface and right inside edge",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.47,
+        0.59,
+        0.29,
+        0.41
+      ],
+      "note": "Native running water missing. Physical invert and walls present, with exact independent grade/depth samples. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Native flowing water absent; only the physical graded bed is measured."
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "034f0850dddf092cb6239b831cc322ad5332880a57dd3cd55355c018611c2a74"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        564,
+        531,
+        912,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          348,
+          369
+        ],
+        "sha256": "d1abb285e3d7ee7e0c01b35f335daeacc415d5c423c9ba28dd964b3284ccb735"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "c798b5cfe9db70ef8d1ddb44be78aee6054af8f4f4ace2329364f4d08b0d3ba8"
+      }
+    },
+    "D3": {
+      "feature": "Right coping and earth beside ditch",
+      "image": "mouth-grey.jpg",
+      "rect": [
+        0.76,
+        0.53,
+        0.24,
+        0.47
+      ],
+      "note": "Broad damp stone caps and regular seams; reference chipped weathering, planted shoulders and fine grit omitted. The visible bank is a detached provisional terrain coupon. Grey reveals simplified physical planes and absent small relief.",
+      "defects": [
+        "Study has more varied chipped surface relief and richer joint profiles."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d9ecd9c022310b995c1662439c62bde8f843b79466756c25fa1c7af6f41c9fb5"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/field-grade21/publish/cities/thorn/research/Physical/fields-crossing/grade/mouth-grey.jpg",
+        "sha256": "ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b",
+        "file": "sources/ced370267e43dc718c755ba0bf673ad393eb6009c344d560aee2f5d5063b759b.jpeg",
+        "size": [
+          1200,
+          900
+        ]
+      },
+      "actualBox": [
+        912,
+        477,
+        1200,
+        900
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          288,
+          423
+        ],
+        "sha256": "8f35b42478b585a406bbd7e82154e25a554f732b3119bc6ec13113b80cc3c46c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "9b6cca3bf332ab874d635e34327325978a7a46cde5c7fdd6b869ccee7c0037ab"
+      }
+    }
+  },
+  "missing": [
+    "B3",
+    "C3"
+  ],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 10,
+    "missing": 2
+  }
+}

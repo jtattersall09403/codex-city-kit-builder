@@ -25,7 +25,7 @@ def read(path):
 class MarshTree(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.plan=read('cities/thorn/plan.json')
+        cls.plan=read('tests/fixtures/thorn-compact.json')
         source=read('cities/thorn/terrain/source.json')
         cls.land=shape(read('cities/thorn/terrain/coast.json')['land'])
         cls.field=solve(cls.plan,source,cls.land)

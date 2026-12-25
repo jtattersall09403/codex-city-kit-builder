@@ -1,0 +1,541 @@
+{
+  "streams": {
+    "near": {
+      "bore": 713,
+      "blocked": 0,
+      "deck": 4453,
+      "minHeight": 0.44090551137924194,
+      "maxHeight": 0.45275700092315674,
+      "soffitRange": [
+        0.21813565492630005,
+        0.22107043862342834
+      ],
+      "invertRange": [
+        -0.20016945898532867,
+        -0.1989540010690689
+      ],
+      "jambError": 0.012926548719406128,
+      "triangles": 1332
+    },
+    "mid": {
+      "bore": 713,
+      "blocked": 0,
+      "deck": 4453,
+      "minHeight": 0.44742345809936523,
+      "maxHeight": 0.45269715785980225,
+      "soffitRange": [
+        0.21813565492630005,
+        0.22107043862342834
+      ],
+      "invertRange": [
+        -0.20016945898532867,
+        -0.1989540010690689
+      ],
+      "jambError": 0.012926548719406128,
+      "triangles": 624
+    },
+    "collision": {
+      "bore": 713,
+      "blocked": 0,
+      "deck": 4453,
+      "minHeight": 0.44999998807907104,
+      "maxHeight": 0.44999998807907104,
+      "soffitRange": [
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "invertRange": [
+        -0.2199999988079071,
+        -0.2199999988079071
+      ],
+      "jambError": 2.9802322387695312e-08,
+      "triangles": 48
+    }
+  },
+  "counts": [
+    9991,
+    3504
+  ],
+  "source": "561fcd9aeda5187b644c94d4bc0fa429d47d40e732755d88f107f0cd58104b9d",
+  "atlas": {
+    "city.json": "129f673aa58289c6e0c0c6a80bfa89bd9769f7522e66cba63433427bbdc46692",
+    "city1.bin": "5da7b45099ac7d6342eaa52509d69ae065cd0323b32681e365614d7f998807b2",
+    "city0.bin": "933889cc2ca437c101b8c46350b192da1371055e4cbff15d497bd5c26d5a8ffc"
+  },
+  "sockets": [
+    [
+      "water-in",
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      "way-in",
+      -0.9450000000000001,
+      0.0,
+      0.45,
+      -1.5707963267948966
+    ],
+    [
+      "water-out",
+      0.0,
+      1.0,
+      0.0,
+      3.141592653589793
+    ],
+    [
+      "way-out",
+      0.9450000000000001,
+      0.0,
+      0.45,
+      1.5707963267948966
+    ]
+  ],
+  "walking": {
+    "near": {
+      "triangles": 9991,
+      "spans": 8342,
+      "public": {
+        "islands": 5,
+        "arrivalSpans": 7268
+      },
+      "ok": true,
+      "issues": [],
+      "routes": {
+        "arrival": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            -4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ]
+          ],
+          "group": "public",
+          "length": 0.0
+        },
+        "far": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.45
+            ],
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.45
+            ]
+          ],
+          "group": "public",
+          "length": 8.043
+        }
+      },
+      "corridors": {},
+      "direct": {
+        "arrival": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            -4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0006
+        },
+        "far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0002
+        },
+        "route/far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 67,
+          "worst": [
+            1.0,
+            0.0,
+            0.4714
+          ],
+          "missing": 0,
+          "floorError": -0.0227
+        }
+      },
+      "directPaths": {
+        "centre": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            -0.875,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0017
+        },
+        "left": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            1.0,
+            -0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0011
+        },
+        "right": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.875,
+            0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0025
+        }
+      }
+    },
+    "mid": {
+      "triangles": 3504,
+      "spans": 10458,
+      "public": {
+        "islands": 43,
+        "arrivalSpans": 9945
+      },
+      "ok": true,
+      "issues": [],
+      "routes": {
+        "arrival": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            -4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ]
+          ],
+          "group": "public",
+          "length": 0.0
+        },
+        "far": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.45
+            ],
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.45
+            ]
+          ],
+          "group": "public",
+          "length": 8.043
+        }
+      },
+      "corridors": {},
+      "direct": {
+        "arrival": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            -4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0006
+        },
+        "far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0002
+        },
+        "route/far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 67,
+          "worst": [
+            1.0,
+            0.0,
+            0.4714
+          ],
+          "missing": 0,
+          "floorError": -0.0227
+        }
+      },
+      "directPaths": {
+        "centre": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0019
+        },
+        "left": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            1.0,
+            -0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0011
+        },
+        "right": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.875,
+            0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0026
+        }
+      }
+    },
+    "collision": {
+      "triangles": 72,
+      "spans": 3294,
+      "public": {
+        "islands": 1,
+        "arrivalSpans": 3294
+      },
+      "ok": true,
+      "issues": [],
+      "routes": {
+        "arrival": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            -4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ]
+          ],
+          "group": "public",
+          "length": 0.0
+        },
+        "far": {
+          "reached": true,
+          "connected": true,
+          "error": 0.0214,
+          "at": [
+            4.0,
+            0.0,
+            0.4714
+          ],
+          "path": [
+            [
+              -4.0,
+              0.0,
+              0.45
+            ],
+            [
+              -4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.47143
+            ],
+            [
+              4.0,
+              0.0,
+              0.45
+            ]
+          ],
+          "group": "public",
+          "length": 8.043
+        }
+      },
+      "corridors": {},
+      "direct": {
+        "arrival": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            -4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0
+        },
+        "far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 2,
+          "worst": [
+            4.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": 0.0
+        },
+        "route/far": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 67,
+          "worst": [
+            -1.875,
+            0.0,
+            0.4714
+          ],
+          "missing": 0,
+          "floorError": -0.0214
+        }
+      },
+      "directPaths": {
+        "centre": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.0,
+            0.0,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0
+        },
+        "left": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.0,
+            -0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0
+        },
+        "right": {
+          "clear": true,
+          "supported": true,
+          "contacts": [],
+          "stations": 65,
+          "worst": [
+            0.0,
+            0.49,
+            0.45
+          ],
+          "missing": 0,
+          "floorError": -0.0
+        }
+      }
+    }
+  }
+}

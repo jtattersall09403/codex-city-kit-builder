@@ -1,0 +1,114 @@
+{
+  "gameBranch": "f068089da2c99fcd1776626cef20f05d1c55f7cd",
+  "rooms": {
+    "Riana": {
+      "room": "HomeThorn_Riana",
+      "stock": "DresLedgerShelfCompact",
+      "baselineAtlas": {
+        "city.json": "82fd84c5dae3b2966dc090e5ad895a6558eac5647f3f581d70828f81204f48b9",
+        "city0.bin": "c20039eaabc4c84c847e54fef14bbce14e0e1fe7ee4ca06751ea5484153d0323",
+        "city1.bin": "32adaa3717690572b34ba7aba0921ca1aa99c45fd8a91573dcde7e6d88b34f6a"
+      },
+      "sourceAtlas": "82fd84c5dae3b2966dc090e5ad895a6558eac5647f3f581d70828f81204f48b9",
+      "isolatedAtlas": {
+        "city.json": "9e9a43fef43732d0652cd362dadbeb5bb5da0cadbeadaa8fdd3fc2bad39fb65f",
+        "city0.bin": "9e1e1d8adb0bed1e98000511bb7e230d0072a01c89aa78015cbf492ab27e761b",
+        "city1.bin": "26eef42edcfcdce43dd541e1756e89359fa9ec2786b6697337d2e94e763fdd69"
+      },
+      "nativeExportAtlas": {
+        "city.json": "4eb3aa90fb0e09a709263be429fabfb51182125feeb47ab86b2a5fba9606f027",
+        "city0.bin": "9e1e1d8adb0bed1e98000511bb7e230d0072a01c89aa78015cbf492ab27e761b",
+        "city1.bin": "26eef42edcfcdce43dd541e1756e89359fa9ec2786b6697337d2e94e763fdd69"
+      },
+      "localStockEquivalent": true,
+      "roomAtlas": {
+        "city.json": "15da6912cfad099faf094cf9e7297255721a71cb81d80b5da4376941cccd3156",
+        "city0.bin": "4093f23e6b3bd693e15f35605b7abbc403e3a846b345adae4e8c7009083b4e57",
+        "city1.bin": "f524a8e34d6682fe3212118a1fd9d8d3538a75ec177ff77502caef636a6143b9"
+      },
+      "roomRevision": "f9c4f3ed862ee05369d10e94982c513fadc147c9d0b51a014f87705be56e4058",
+      "streams": {
+        "0": {
+          "prefixBytes": 13509696,
+          "appendedBytes": 567360,
+          "completeByteComparison": true,
+          "triangles": 5910
+        },
+        "1": {
+          "prefixBytes": 2575296,
+          "appendedBytes": 231552,
+          "completeByteComparison": true,
+          "triangles": 2412
+        }
+      },
+      "identicalHullCount": 64,
+      "identicalSockets": true,
+      "nativeNear": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023",
+      "nativeMid": "5db6cd931fa904ed480b216798b06314415cbdaa0fa91a772a2bb095065090e2",
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "actualForm": null,
+      "ownerForm": null
+    },
+    "Ulvarys": {
+      "room": "HomeThorn_Ulvarys",
+      "stock": "DresLedgerShelfCompact",
+      "baselineAtlas": {
+        "city.json": "14ed4dfc7632012f34284650363d3fd4d9f94fa9eb0bc287f7eca0ff9ad0318a",
+        "city0.bin": "d8b02f2eff4ab61f791685cb7272f2eb041a1b9380eeeb2958d601381920dd17",
+        "city1.bin": "433d678a673d8d365a77b96218f4f117b99dc8c9253262488d840a34989b6e49"
+      },
+      "sourceAtlas": "14ed4dfc7632012f34284650363d3fd4d9f94fa9eb0bc287f7eca0ff9ad0318a",
+      "isolatedAtlas": {
+        "city.json": "4eb3aa90fb0e09a709263be429fabfb51182125feeb47ab86b2a5fba9606f027",
+        "city0.bin": "9e1e1d8adb0bed1e98000511bb7e230d0072a01c89aa78015cbf492ab27e761b",
+        "city1.bin": "26eef42edcfcdce43dd541e1756e89359fa9ec2786b6697337d2e94e763fdd69"
+      },
+      "nativeExportAtlas": {
+        "city.json": "4eb3aa90fb0e09a709263be429fabfb51182125feeb47ab86b2a5fba9606f027",
+        "city0.bin": "9e1e1d8adb0bed1e98000511bb7e230d0072a01c89aa78015cbf492ab27e761b",
+        "city1.bin": "26eef42edcfcdce43dd541e1756e89359fa9ec2786b6697337d2e94e763fdd69"
+      },
+      "localStockEquivalent": true,
+      "roomAtlas": {
+        "city.json": "2de38d75051f8a1ee6ed2dc78753450e38718b5d03395c35ae19cf7484021bcc",
+        "city0.bin": "102c1e40cfd3fe3f6012d90dce677285d8285cd6af6b5437cb43d0ea2ceb3080",
+        "city1.bin": "ea7a5b0d8c271725fbdfdf077590671ef77285fa5eea95180fe0db2901f174a6"
+      },
+      "roomRevision": "ef9bb0da616a1f952af0d7e0789ffb8cb9b04ece8705f57e547f98f029386d8f",
+      "streams": {
+        "0": {
+          "prefixBytes": 19394496,
+          "appendedBytes": 567360,
+          "completeByteComparison": true,
+          "triangles": 5910
+        },
+        "1": {
+          "prefixBytes": 3577152,
+          "appendedBytes": 231552,
+          "completeByteComparison": true,
+          "triangles": 2412
+        }
+      },
+      "identicalHullCount": 64,
+      "identicalSockets": true,
+      "nativeNear": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023",
+      "nativeMid": "5db6cd931fa904ed480b216798b06314415cbdaa0fa91a772a2bb095065090e2",
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "actualForm": null,
+      "ownerForm": null
+    }
+  },
+  "sourceSHA256": {
+    "dres_ledger_shelf.py": "43a1e81806c4c1ad17f3f67488d5008d74d6d3aa414af7a94cd1e0abcbdd3290",
+    "shelf_trial.py": "999a8c6ff9fc20ec0d4801f9822cbbd177dc3b3f43fab5f385bc8e516a3f7415",
+    "shelf_export.py": "75c1827e91606fb09fc2cfd30675c801dfd302ef52c3286f5b0fab9d4a8e97c3"
+  }
+}

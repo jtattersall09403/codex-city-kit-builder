@@ -57,7 +57,7 @@ def check_surface(n,raw,offset,mat,painted):
  shader=n.i32(offset+92)
  if not 0<=shader<len(n.types) or n.types[shader]!='BSLightingShaderProperty':
   raise ValueError((mat,'invalid lighting shader'))
- card=mat=='leafcards'
+ card=mat in finish.CUTOUTS
  flags=struct.unpack_from('<II',raw,n.offsets[shader]+16)
  expected=0x8001 | (0x20 if painted else 0) | (0x10 if card else 0)
  if flags!=(0x80000301,expected):raise ValueError((mat,'unexpected shader flags',flags))
@@ -100,7 +100,7 @@ def decode(path):
   if painted:assert np.all(v['rgba'][:,3]==255)
   index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*dtype.itemsize)
   assert np.isfinite(v['bx']).all() and np.isfinite(v['uv']).all()
-  if mat=='leafcards':
+  if mat in finish.CUTOUTS:
    # Atlas quarters cannot be translated through a repeat like tiled stock.
    if (v['uv']<0).any() or (v['uv']>1).any():
     raise ValueError((mat,'atlas coordinates outside the sheet'))

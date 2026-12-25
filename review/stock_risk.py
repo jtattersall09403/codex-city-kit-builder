@@ -37,7 +37,7 @@ def trace(groups,count):
     mesh=np.concatenate([v.reshape(-1,3,8)[:,:,:3] for v,_ in groups.values()])
     opaque=np.ones(len(mesh),bool)
     for i,name in enumerate(names):
-        if name=='leafcards':opaque[first[i]:first[i+1]]=False
+        if name in ('leafcards','ricecards'):opaque[first[i]:first[i+1]]=False
     scene=EmbreeScene()
     shape=TriangleMesh(scene,np.ascontiguousarray(mesh[opaque])) if opaque.any() else None
     code,index,side,adj=marks.T

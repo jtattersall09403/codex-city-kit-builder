@@ -1,0 +1,27 @@
+# Canal25 · woven household tally hanging
+
+21 December 2026 · L1-01. A fixed reed panel for tucking tallies under a pair of cords. [Generated study](study.png) conditioned on [the last actual room](../bay-20261221/game/Bay-0.jpg) and both approved city references in study.sha256. A domestic proposal without a particular owner, legible account, pickup or activation.
+
+## Fabrication and fit
+
+The 900 × 520 mm panel has a corrugated skin, closed back, uneven foot and four madder chevrons woven between straw-coloured bands. The lozenge chart follows a diagonal through the teal ground to keep the large stock diamonds off the front. Two plaited cords and two thin ties cross the warp. Three folded straps carry the mat on a 1.04 m turned bronze rod. Two mounting discs key into the receiving plaster. The surface sits forward of the wall, behind the projecting sill, within the existing jambs. The projecting stone lip owns collision. The soft hanging adds none.
+
+The [first test](control/0-False.jpg) buried the left stitch. The first forced cut lost two threads and spread the weave across wide bands. I registered stitch depth in the hanging’s local frame, sank the ends into the hide, retained the thin ties and increased mid sampling. The [second near](standalone/0-False.jpg) and [second mid](standalone/1-False.jpg) show all three crossed stitches. The finer ridges still alias differently between cuts. Final mip behaviour remains open.
+
+Native standalone readback gives 2,084 near and 944 mid triangles across five shapes in each cut, 131,662 and 64,534 bytes. All 19 near and 17 mid disconnected vertex groups connect physically by 32 and 29 triangle contact pairs respectively. Position error is zero in the writer’s units. This verifies the standalone article. Burial in the equipped room can remove hidden surfaces. Check attachments again in that context.
+
+## Window survey
+
+The weather face and reveal now use the same plate and member axes, with timber faces reflected around the glass centre plane. The shutter leaves stay fixed. This option is specific to the WestRim trial. The earlier wall recipe remains available. The daylight scanner admits amber on hosts carrying the matching light datum so that ornamental gables do not create lights by material alone. All four [surveyed openings](window/sockets.json) have a single outside match within 1 mm. All four remain disabled. The centre line strikes oak in each, so check off-centre light distribution, transmittance, shadows and control in game.
+
+## What passed and what failed
+
+The [installed near](game/Bay-0.jpg), [forced mid](game/Bay-1.jpg), [detail](game/Tally-0.jpg), [return](game/Return-0.jpg) and [island](island/Passage-0.jpg) are real mesh diagnostics. Both cuts preserve the mat, end plates and loops. The mid shaft facets, single cord replacing each double binding and wider weave are apparent close up. The return shows the sill below and clear of the hem. The source room has more rounded edges on dressed stone, but the difference is small at the bay lens. The island frees the wall, though the right pedestal stands awkwardly over a pale replacement flag. The unlit pane still looks solid. Opaque diagnostic maps use 2048 maintained lime and ochre, otherwise 512. Emittance, DDS, shadow casting, actual transitions and gameplay remain open.
+
+All twelve native crops were examined side by side against the study in both grey and finish. Recreate with the parent compare.py using tally-20261221 and a new directory. Check pairs.sha256 inside it. The [native fit](native/) measures at least 71.6 mm clearance from the arch to the rib and 278 mm from the mat to the lip. Both mount discs and all three straps engage. Of 27,192 matched rays at each cut 456 near and 386 mid now differ. All are within 2.5 mm of a nominal oak edge. The first layout keeps the ledger under the lip but leaves the cords too far from its writing stance. The [alternate passage](island/) allows direct access behind it and uses exactly the same six NIFs.
+
+This iteration fails the reverse-face check. Return has 48 reverse pixels in each game image and Bay has 12 in each source near image. A subdivided return meets a longer rear edge. Relief shifts that junction, exposing the back. See control/game.json and control/source.json. Try fitting the rear fan to every colour boundary and register shared relief. Require zero reverse pixels, no opens, no inversions in either cut, repeat native attachment and occupied tests, then inspect both lenses again. No grade.
+
+## Reproduction
+
+From work/Thorn with KIT_PROFILE=game run src/dres_workbay.py ROOT --matched in a new directory. Run src/fixed_counter_trial.py --canal25 ROOT/rooms ../../kits/materials ROOT/stock. Repeat in a separate ROOT with KIT_PROFILE=source. Use verify.py --build ROOT to regenerate buffer digests and verify.py without arguments to check the archived cameras and list failures. Use src/thorn_lens.py on ROOT/stock/HomeThorn_Canal25/atlas with views.json at width 960 and AO 6. Run window/pair.py ROOT with the staged sources on PYTHONPATH. For the standalone, run standalone/replay.py DEST MAPS WRITER from the workshop root in game profile with staged sources and dependencies on PYTHONPATH. Check native/README.md for the full NIF replay. The two archived wash parity files document the compatibility run against 33ab6587. Four WestRim tests, the mirrored bar regression and ten daylight tests passed. These are offline results.

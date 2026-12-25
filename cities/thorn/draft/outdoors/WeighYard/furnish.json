@@ -1,0 +1,114 @@
+{
+ "room": "WeighYard",
+ "about": "saltrice waits by the wall to be weighed; the cook feeds the porters",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "kitchen",
+   "owner": "the grain porters",
+   "amount": "full",
+   "why": "what lies ready to hand on the counter: stew bowls, roast fish, cups, bread, a ladle"
+  },
+  {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "kitchen",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "kitchen",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: salt piles, coin purse, scales"
+  },
+  {
+   "id": "stall-3-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-3-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-3-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

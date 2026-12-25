@@ -1,0 +1,170 @@
+{
+ "Ulvarys-ShelfJoints-0-grey.jpg": {
+  "triangles": 207936,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "de75986ab808f43b25b89b493d36ab67f65a8519cdcfe2bbc0da8ed1ed8a71c6",
+   "city0.bin": "102c1e40cfd3fe3f6012d90dce677285d8285cd6af6b5437cb43d0ea2ceb3080"
+  },
+  "mesh": "102c1e40cfd3fe3f6012d90dce677285d8285cd6af6b5437cb43d0ea2ceb3080",
+  "view": [
+   [
+    6.199522972106934,
+    1.0387433338165282,
+    1.211002168059349
+   ],
+   [
+    7.239522972106934,
+    1.7087433338165283,
+    0.8910021680593491
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 0,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "0650920904c0c7e4d5a49dd34d33e48fbeedc1152034454cd0f40ce59d59ddaa",
+  "roomRevision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae"
+ },
+ "Ulvarys-ShelfJoints-1-grey.jpg": {
+  "triangles": 39674,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "de75986ab808f43b25b89b493d36ab67f65a8519cdcfe2bbc0da8ed1ed8a71c6",
+   "city1.bin": "5449bc1652c88a392766dfc98472bce5d0b2b5f32f785e70d56a8216f458c360"
+  },
+  "mesh": "5449bc1652c88a392766dfc98472bce5d0b2b5f32f785e70d56a8216f458c360",
+  "view": [
+   [
+    6.199522972106934,
+    1.0387433338165282,
+    1.211002168059349
+   ],
+   [
+    7.239522972106934,
+    1.7087433338165283,
+    0.8910021680593491
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 1,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "6eae29d53a0ae3ff728f144b728815f3e19360f72d0c261354f560ae84b45adb",
+  "roomRevision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae"
+ },
+ "Ulvarys-LedgerShelf-0-grey.jpg": {
+  "triangles": 207936,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "de75986ab808f43b25b89b493d36ab67f65a8519cdcfe2bbc0da8ed1ed8a71c6",
+   "city0.bin": "102c1e40cfd3fe3f6012d90dce677285d8285cd6af6b5437cb43d0ea2ceb3080"
+  },
+  "mesh": "102c1e40cfd3fe3f6012d90dce677285d8285cd6af6b5437cb43d0ea2ceb3080",
+  "view": [
+   [
+    4.599522972106934,
+    2.268743333816528,
+    1.441002168059349
+   ],
+   [
+    7.269522972106934,
+    1.7087433338165283,
+    1.0910021680593491
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 0,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "51998f6c5c4f0904a48fec31676df4ed261ae77c69f1f8b64c8f42ba6f2da787",
+  "roomRevision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae"
+ },
+ "Riana-LedgerShelf-0-grey.jpg": {
+  "triangles": 146636,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "a670c1a78f7efce7992d7ba6ae4e2ab45398fa5ad5a9e541c4d7bb45edc64022",
+   "city0.bin": "4093f23e6b3bd693e15f35605b7abbc403e3a846b345adae4e8c7009083b4e57"
+  },
+  "mesh": "4093f23e6b3bd693e15f35605b7abbc403e3a846b345adae4e8c7009083b4e57",
+  "view": [
+   [
+    1.399590873718262,
+    2.268767175674438,
+    1.4428358602523803
+   ],
+   [
+    4.069590873718262,
+    1.7087671756744385,
+    1.0928358602523804
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 0,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 0,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "236f2b665be4413978c9190ce1bca571eab90acd6ad89ccfb1d53e09a2fd2925",
+  "roomRevision": "02a9b1b6fb98a1f65168d2996c6245638930290740d74d60e5734f3d1be2f540"
+ }
+}

@@ -1,0 +1,10 @@
+material index 7fe73533548aaef6095126c698a4b217aa46ade927cf11555f9c317b9ce1c4bd
+4.0 4.0 0 3425 triangles 5 hulls errors mm {'foot': 0.0, 'post': 5e-05, 'plate': 5e-05, 'knee': 5e-05, 'forward': 6e-05, 'under': 6e-05, 'beam': 6e-05, 'rafter': 0.00011, 'soffit': 0.00012}
+4.0 4.0 1 1176 triangles 5 hulls errors mm {'foot': 0.0, 'post': 5e-05, 'plate': 5e-05, 'knee': 5e-05, 'forward': 6e-05, 'under': 6e-05, 'beam': 6e-05, 'rafter': 0.00012, 'soffit': 0.00012}
+3.2 3.85 0 2867 triangles 5 hulls errors mm {'foot': 0.0, 'post': 0.00019, 'plate': 0.00019, 'knee': 0.00019, 'forward': 4e-05, 'under': 4e-05, 'beam': 4e-05, 'rafter': 0.00023, 'soffit': 0.00021}
+3.2 3.85 1 968 triangles 5 hulls errors mm {'foot': 0.0, 'post': 0.00019, 'plate': 0.00019, 'knee': 0.00019, 'forward': 4e-05, 'under': 4e-05, 'beam': 4e-05, 'rafter': 0.00022, 'soffit': 0.00021}
+..
+----------------------------------------------------------------------
+Ran 2 tests in 100.982s
+
+OK

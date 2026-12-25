@@ -1,0 +1,38 @@
+{
+ "0": {
+  "before": "43aaf489b4b7d0aada7d582419805608166de24399926f963490907fdc21173d",
+  "after": "b1e7a95b21b38bdabd54b99c72069cdba7820dd391b24699b513b7b639cee93f",
+  "changed": {
+   "cord": {
+    "before": "8e718acc29a5a029194e09e3807c84b85110c9eb82ca748aee479757baaa456a",
+    "after": "8ceacde0b47785632c076570310fcc7aeb4ce72961e9ed9e89ca6d62e88f7520",
+    "oldCount": 753,
+    "newCount": 753
+   },
+   "lozenge": {
+    "before": "7c89d681fd9ab2eb8cd65074e04e4b5a97791331279b0f7aadf54a9c768021d9",
+    "after": "af7a03895b55db9086b4b881f6f24d30dde064cd99117d97298edcabf7461594",
+    "oldCount": 486,
+    "newCount": 486
+   }
+  }
+ },
+ "1": {
+  "before": "4de2b2e8b317efca9a71eab4b7fd5876eb94f55abc401135284075f1f0384f7e",
+  "after": "53bc26849267262809e5d7f30d3067397640aa695189ee9d80f4f31d13cd8277",
+  "changed": {
+   "cord": {
+    "before": "66970f2342f9ddb546080faeb347097f1ca92a5aa82ff89cb4f515f658cc598c",
+    "after": "ee68ade765e73f7b0caae2b1508cf0acfcf99321f4c0b5c928c406c6b4a4ccd8",
+    "oldCount": 392,
+    "newCount": 392
+   },
+   "lozenge": {
+    "before": "94e31514e8ecd8249e78059f0bb0fc25bc9e5df50142db1337edcb821e2b8ffd",
+    "after": "4c61dc27666d6d3d40ba7dcec18a3573cd5bcf44ed4c6e500c86f11d19de86ab",
+    "oldCount": 150,
+    "newCount": 150
+   }
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Return vault and rib",
+  "image": "Control-0.jpg",
+  "rect": [
+   0.48125,
+   0.0,
+   0.365625,
+   0.3819444444444444
+  ],
+  "note": "Grey soffit barely separates from the rib. Dark patches repeat in strips on the return.",
+  "missing": false,
+  "defects": [
+   "Develop a continuous ceiling chart and compare the return."
+  ]
+ },
+ "B1": {
+  "feature": "Left spring above window",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.09375,
+   0.06944444444444445,
+   0.36041666666666666,
+   0.35694444444444445
+  ],
+  "note": "The cap meets a straight rib. The study has a flared support and a fine double painted line.",
+  "missing": false,
+  "defects": [
+   "Flare the capital and check the spring in section."
+  ]
+ },
+ "C1": {
+  "feature": "Door vault and right support",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.38229166666666664,
+   0.08333333333333333,
+   0.3625,
+   0.35833333333333334
+  ],
+  "note": "Plaster seams fan out from the key. The projecting triangular plate masks the arch.",
+  "missing": false,
+  "defects": [
+   "Build the key into a second ring and align the plaster UVs."
+  ]
+ },
+ "D1": {
+  "feature": "Right crown and border",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.653125,
+   0.09027777777777778,
+   0.34270833333333334,
+   0.3541666666666667
+  ],
+  "note": "The wall arc survives. The horizontal border stops short, with no corner return.",
+  "missing": false,
+  "defects": [
+   "Return the painted band and inspect the concealed wall rib."
+  ]
+ },
+ "A2": {
+  "feature": "Return window into the corner",
+  "image": "Control-0.jpg",
+  "rect": [
+   0.6229166666666667,
+   0.25833333333333336,
+   0.3458333333333333,
+   0.3458333333333333
+  ],
+  "note": "The six narrow bays read in grey. A dark diamond pattern remains in the glass. The horizontal band crosses the window head.",
+  "missing": false,
+  "defects": [
+   "Inspect the material and remove the crossing strip."
+  ]
+ },
+ "B2": {
+  "feature": "Left window jamb and panel",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.07708333333333334,
+   0.34444444444444444,
+   0.35104166666666664,
+   0.3625
+  ],
+  "note": "Stepped inlay survives on the pier. Ochre spotting is stronger than the study and the cap ends abruptly.",
+  "missing": false,
+  "defects": [
+   "Localise damp and build up the shoulder."
+  ]
+ },
+ "C2": {
+  "feature": "Entry pull and stepped jamb",
+  "image": "Control-0.jpg",
+  "rect": [
+   0.19479166666666667,
+   0.2388888888888889,
+   0.32395833333333335,
+   0.4875
+  ],
+  "note": "The bronze rings are visible. Compared with the inset study panels, the timber boards are plain and the header is square.",
+  "missing": false,
+  "defects": [
+   "Keep the independent load leaf. Check the projecting stop and native mid handles."
+  ]
+ },
+ "D2": {
+  "feature": "Right light and field",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.6510416666666666,
+   0.34305555555555556,
+   0.32083333333333336,
+   0.3472222222222222
+  ],
+  "note": "Vertical mullions replace the old physical iron crosses. Diamond leading remains visible in the dark quarry texture.",
+  "missing": false,
+  "defects": [
+   "Test actual daylight and an alternative regional pane."
+  ]
+ },
+ "A3": {
+  "feature": "Side wall and paving return",
+  "image": "Control-0.jpg",
+  "rect": [
+   0.590625,
+   0.4597222222222222,
+   0.35,
+   0.3125
+  ],
+  "note": "Grey slabs are regularly spaced and finish streaks continue across many slabs. The perimeter is just visible.",
+  "missing": false,
+  "defects": [
+   "Vary stone orientation and inspect raking reflections."
+  ]
+ },
+ "B3": {
+  "feature": "Left ledge and plinth",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.06875,
+   0.5694444444444444,
+   0.35625,
+   0.36944444444444446
+  ],
+  "note": "The two square brackets meet the ledge. Gaps interrupt the foot course beside the jamb.",
+  "missing": false,
+  "defects": [
+   "Close the base returns and compare stained stone at grade."
+  ]
+ },
+ "C3": {
+  "feature": "Leaf threshold and paving",
+  "image": "Control-0.jpg",
+  "rect": [
+   0.16979166666666667,
+   0.5097222222222222,
+   0.340625,
+   0.4791666666666667
+  ],
+  "note": "The low sill is visible but its pale edge dominates the dark perimeter. Handles and straps vanish in the forced source mid.",
+  "missing": false,
+  "defects": [
+   "Check game profile door, loaded crossing and opening motion."
+  ]
+ },
+ "D3": {
+  "feature": "Right lower corner",
+  "image": "Front-0.jpg",
+  "rect": [
+   0.5916666666666667,
+   0.5597222222222222,
+   0.39895833333333336,
+   0.4305555555555556
+  ],
+  "note": "The return band reads narrow at the corner. Light replacement slabs have abrupt edges without worn joint transitions.",
+  "missing": false,
+  "defects": [
+   "Review the border continuity and repair joints under directional light."
+  ]
+ }
+}

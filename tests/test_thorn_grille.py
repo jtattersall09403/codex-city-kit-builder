@@ -16,7 +16,7 @@ from grille_trial import mask, compare
 
 class PrisonScreens(unittest.TestCase):
     def test_slots_and_rails(self):
-        plot = next(b for b in roomkit.read(ROOT/'cities/thorn/plan.json')['buildings']
+        plot = next(b for b in roomkit.read(ROOT/'tests/fixtures/thorn-compact.json')['buildings']
                     if b['service']=='bond')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

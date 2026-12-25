@@ -143,7 +143,8 @@ def test(tris,p,q,bottom=STEP,top=HEIGHT):
  assert mask.any(1).all()
  # Reuse one valid corner for unused slots in the fixed-size vertex buffer.
  pts[~mask]=np.broadcast_to(pts[np.arange(len(pts)),mask.argmax(1),None],pts.shape)[~mask]
- polys=sh.convex_hull(sh.multipoints(pts))
+ # A hull is of its vertices alone. A line through them holds them in one array, where a multipoint makes an object of each.
+ polys=sh.convex_hull(sh.linestrings(pts))
  distances=sh.distance(polys,ZERO)
  i=int(distances.argmin());distance=float(distances[i])
  if distance>=r-1e-7:return

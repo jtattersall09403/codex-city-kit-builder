@@ -1,0 +1,1598 @@
+{
+ "scope": "Temporary clean joined street. Twelve actual lights on. Offline NIF proof only.",
+ "hashes": {
+  "city.json": "9b5108014671b6bb135fb99b8be93e96f3e3a457c79760c33f80ee067f9a3c61",
+  "city0.bin": "22c1e0e683c70b874be276a5101176ef86ba57e3f68ef3ef7cd2c4969c8882fc",
+  "city1.bin": "f92f36f3d05048cc746da0705a34bedb13877184ed606665c5a76f7fec2e7445"
+ },
+ "writer": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "fixtures": [
+  {
+   "row": 33,
+   "piece": "TilePass",
+   "section": "TileArch",
+   "position": [
+    600.88,
+    -83.79,
+    128.8
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 33,
+   "piece": "TilePass",
+   "section": "TileArch",
+   "position": [
+    1191.12,
+    -83.79,
+    128.8
+   ],
+   "radiusUnits": 416.9,
+   "shadow": true
+  },
+  {
+   "row": 33,
+   "piece": "TilePass",
+   "section": "TileArch",
+   "position": [
+    1191.12,
+    307.79,
+    128.8
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 33,
+   "piece": "TilePass",
+   "section": "TileArch",
+   "position": [
+    600.88,
+    307.79,
+    128.8
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 35,
+   "piece": "CourtEntry",
+   "section": "TileArch",
+   "position": [
+    -67.62,
+    -1338.19,
+    128.8
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 35,
+   "piece": "CourtEntry",
+   "section": "TileArch",
+   "position": [
+    522.62,
+    -1338.19,
+    128.8
+   ],
+   "radiusUnits": 413.2,
+   "shadow": true
+  },
+  {
+   "row": 35,
+   "piece": "CourtEntry",
+   "section": "TileArch",
+   "position": [
+    522.62,
+    -1058.61,
+    128.8
+   ],
+   "radiusUnits": 397.7,
+   "shadow": true
+  },
+  {
+   "row": 35,
+   "piece": "CourtEntry",
+   "section": "TileArch",
+   "position": [
+    -67.62,
+    -1058.61,
+    128.8
+   ],
+   "radiusUnits": 503.6,
+   "shadow": true
+  },
+  {
+   "row": 54,
+   "piece": "Landing",
+   "section": "Dres ascent",
+   "position": [
+    1455.28,
+    2145.58,
+    380.66
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 54,
+   "piece": "Landing",
+   "section": "Dres ascent",
+   "position": [
+    2001.99,
+    1867.87,
+    380.66
+   ],
+   "radiusUnits": 456.3,
+   "shadow": true
+  },
+  {
+   "row": 56,
+   "piece": "Landing",
+   "section": "Dres ascent",
+   "position": [
+    1753.28,
+    2732.23,
+    674.66
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 56,
+   "piece": "Landing",
+   "section": "Dres ascent",
+   "position": [
+    2299.99,
+    2454.52,
+    674.66
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  }
+ ],
+ "carriers": {
+  "maxPositionErrorUnits": 0.0027066375112099195,
+  "sourceToPackedRows": [
+   [
+    33,
+    14
+   ],
+   [
+    35,
+    16
+   ],
+   [
+    54,
+    32
+   ],
+   [
+    56,
+    34
+   ]
+  ]
+ },
+ "decoded": {
+  "modular": {
+   "near": {
+    "collision": 13860,
+    "triangles": 565409,
+    "shapes": 655,
+    "lightHistograms": {
+     "sphere": {
+      "0": 330,
+      "2": 137,
+      "1": 114,
+      "3": 13,
+      "4": 51,
+      "5": 1,
+      "8": 8,
+      "7": 1
+     },
+     "box": {
+      "0": 348,
+      "1": 113,
+      "2": 153,
+      "4": 28,
+      "8": 9,
+      "3": 4
+     },
+     "vertex": {
+      "0": 354,
+      "1": 120,
+      "2": 144,
+      "4": 28,
+      "8": 3,
+      "6": 4,
+      "7": 2
+     }
+    },
+    "overFour": {
+     "sphere": 10,
+     "box": 9,
+     "vertex": 9
+    },
+    "warnings": [
+     {
+      "row": 34,
+      "mesh": "ARGGidThroughFlags",
+      "shape": 15,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        8
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 7,
+      "material": "setts",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 10,
+      "material": "patina",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 13,
+      "material": "basalt",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 16,
+      "material": "wet",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 19,
+      "material": "earth",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 22,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 25,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 28,
+      "material": "oldstone",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 31,
+      "material": "freestone",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     }
+    ]
+   },
+   "distant": {
+    "collision": 0,
+    "triangles": 75584,
+    "shapes": 617,
+    "lightHistograms": {
+     "sphere": {
+      "0": 309,
+      "2": 132,
+      "1": 108,
+      "3": 13,
+      "4": 47,
+      "5": 1,
+      "8": 6,
+      "6": 1
+     },
+     "box": {
+      "0": 327,
+      "1": 108,
+      "2": 146,
+      "4": 27,
+      "8": 6,
+      "7": 1,
+      "3": 2
+     },
+     "vertex": {
+      "0": 335,
+      "1": 111,
+      "2": 137,
+      "4": 27,
+      "8": 3,
+      "6": 3,
+      "7": 1
+     }
+    },
+    "overFour": {
+     "sphere": 8,
+     "box": 7,
+     "vertex": 7
+    },
+    "warnings": [
+     {
+      "row": 34,
+      "mesh": "ARGGidThroughFlags",
+      "shape": 1,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        8
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 1,
+      "material": "setts",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 4,
+      "material": "patina",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 7,
+      "material": "basalt",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 10,
+      "material": "wet",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 13,
+      "material": "earth",
+      "lights": {
+       "sphere": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 16,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 36,
+      "mesh": "ARGGidRunoff",
+      "shape": 19,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "packed": {
+   "near": {
+    "collision": 13860,
+    "triangles": 565409,
+    "shapes": 366,
+    "lightHistograms": {
+     "sphere": {
+      "0": 118,
+      "4": 59,
+      "3": 15,
+      "2": 110,
+      "1": 55,
+      "5": 5,
+      "6": 1,
+      "8": 1,
+      "7": 2
+     },
+     "box": {
+      "0": 131,
+      "2": 129,
+      "1": 53,
+      "4": 47,
+      "3": 6
+     },
+     "vertex": {
+      "0": 133,
+      "2": 125,
+      "1": 59,
+      "4": 45,
+      "3": 4
+     }
+    },
+    "overFour": {
+     "sphere": 9,
+     "box": 0,
+     "vertex": 0
+    },
+    "warnings": [
+     {
+      "row": 15,
+      "mesh": "ARGGidThroughFlags",
+      "shape": 15,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        8
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 16,
+      "material": "setts",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 67,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 70,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 85,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        4,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        4,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 88,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        3,
+        7
+       ],
+       "vertex": [
+        0,
+        3,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 91,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 94,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        1,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        1,
+        6
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 97,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   "distant": {
+    "collision": 0,
+    "triangles": 75584,
+    "shapes": 372,
+    "lightHistograms": {
+     "sphere": {
+      "0": 120,
+      "4": 62,
+      "3": 14,
+      "2": 110,
+      "1": 58,
+      "5": 6,
+      "7": 1,
+      "6": 1
+     },
+     "box": {
+      "0": 134,
+      "2": 129,
+      "1": 57,
+      "4": 49,
+      "3": 3
+     },
+     "vertex": {
+      "0": 138,
+      "2": 123,
+      "1": 62,
+      "4": 45,
+      "3": 4
+     }
+    },
+    "overFour": {
+     "sphere": 8,
+     "box": 0,
+     "vertex": 0
+    },
+    "warnings": [
+     {
+      "row": 15,
+      "mesh": "ARGGidThroughFlags",
+      "shape": 1,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        8
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 10,
+      "material": "setts",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 61,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 64,
+      "material": "wash",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "box": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "vertex": [
+        0,
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 118,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        3
+       ],
+       "vertex": [
+        0,
+        3
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 127,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        4,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        4,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 130,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        0,
+        4,
+        6,
+        7
+       ],
+       "vertex": [
+        0,
+        6,
+        7
+       ]
+      }
+     },
+     {
+      "row": 17,
+      "mesh": "ARGGidRunoff",
+      "shape": 139,
+      "material": "flags",
+      "lights": {
+       "sphere": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+       ],
+       "box": [
+        4,
+        5,
+        6,
+        7
+       ],
+       "vertex": [
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "readback": {
+  "verified": {
+   "socketMaxMetresOrDirection": 8.881784197001252e-16,
+   "collisionMaxUnits": 3.7208199557881017e-05,
+   "positionMaxUnits": 6.103515625e-05,
+   "normalMaxComponent": 0.007843137254901933,
+   "tangentMaxComponent": 0.007843137254902155,
+   "tangentCornersOver04": 0,
+   "bitangentMaxComponent": 0.007843137254902155,
+   "bitangentCornersOver04": 0,
+   "groupedCorners": 789876,
+   "cutTangentMaxComponent": 0.007843137254901933,
+   "cutCorners": 66411,
+   "cutCornersOver04": 0
+  },
+  "before": {
+   "objects": 86,
+   "boxes": 1155,
+   "sockets": 173,
+   "shapes0": 655,
+   "triangles0": 565409,
+   "shapes1": 617,
+   "triangles1": 75584,
+   "referencedMiB0": 11.592350006103516,
+   "bases0": 32,
+   "referencedMiB1": 2.243528366088867,
+   "bases1": 32
+  },
+  "after": {
+   "objects": 47,
+   "boxes": 1155,
+   "sockets": 173,
+   "shapes0": 366,
+   "triangles0": 565409,
+   "shapes1": 372,
+   "triangles1": 75584,
+   "referencedMiB0": 15.938911437988281,
+   "bases0": 27,
+   "referencedMiB1": 3.27040958404541,
+   "bases1": 27
+  },
+  "units": "MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source."
+ },
+ "cameras": {
+  "count": 4,
+  "order": "[median, 95th, most] of [triangles, shapes]",
+  "modular": [
+   [
+    285839.5,
+    509117.14999999997,
+    518900.0
+   ],
+   [
+    336.0,
+    565.1,
+    566.0
+   ]
+  ],
+  "unrepaired": [
+   [
+    300334.5,
+    527800.0,
+    538315.0
+   ],
+   [
+    198.0,
+    333.25,
+    337.0
+   ]
+  ],
+  "packed": [
+   [
+    300334.5,
+    527800.0,
+    538315.0
+   ],
+   [
+    198.0,
+    333.25,
+    337.0
+   ]
+  ],
+  "fewerShapes": 4,
+  "moreShapes": 0,
+  "moreTriangles": 4,
+  "worse": 0,
+  "worst": [],
+  "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+ },
+ "lod": {
+  "note": "Object LOD candidates. Lay LOD/meshes over Data/meshes for the LOD generator run only.",
+  "levels": [
+   {
+    "level": 4,
+    "budget": 9327,
+    "fits": true,
+    "worst": 839,
+    "massing": [
+     [
+      16,
+      4,
+      18
+     ]
+    ]
+   },
+   {
+    "level": 8,
+    "budget": 14263,
+    "fits": true,
+    "worst": 801,
+    "massing": [
+     [
+      12,
+      3,
+      18
+     ]
+    ]
+   }
+  ],
+  "smallUnits": 512,
+  "models": 15,
+  "files": 30,
+  "triangles": {
+   "4": 1009,
+   "8": 943
+  }
+ },
+ "gridCuts": {
+  "cuts": {
+   "Runoff": {
+    "setts": 2,
+    "patina": 2,
+    "basalt": 2,
+    "wet": 2,
+    "earth": 2,
+    "wash": 2,
+    "flags": 3,
+    "oldstone": 2,
+    "freestone": 2
+   }
+  },
+  "cutShapes": 28,
+  "midCuts": {
+   "Runoff": {
+    "setts": 2,
+    "patina": 2,
+    "basalt": 2,
+    "wet": 2,
+    "earth": 2,
+    "wash": 2,
+    "flags": 6
+   }
+  },
+  "midCutShapes": 51
+ }
+}
