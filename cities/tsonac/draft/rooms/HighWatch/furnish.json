@@ -27,9 +27,10 @@
   {"id": "mat-1", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-1", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [1.574, 4.341, 0.0, 1.5708], "form": "ware:RushRug"},
   {"id": "mat-2", "piece": "rush rug", "role": "dressing", "put": {"at": "berth-2", "side": "front", "gap": 0.02}, "why": "by the bed", "pose": [1.144, 1.574, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "mat-t", "piece": "rush rug", "role": "dressing", "put": {"at": "table", "side": "front", "gap": 0.02}, "why": "the floor is always wet", "pose": [6.201, 1.58, 0.0, 3.1416], "form": "ware:RushRug"},
-  {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "table", "where": [0.85, 0.5]}, "why": "smoked fish", "pose": [6.678, 0.558, 2.259, 0.0], "form": "ware:HungBasket"},
+  {"id": "fish", "piece": "hanging basket", "role": "dressing", "put": {"over": "food", "where": [0.5, 0.5]}, "why": "smoked fish", "form": "ware:HungBasket"},
   {"id": "wait", "piece": "bench", "role": "seat", "put": {"against": "s", "in": "zone:A", "along": 0.5}, "why": "people wait their turn at the water", "user": "those who come for water", "pose": [3.855, 0.499, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EACA"},
   {"id": "basket", "piece": "wide basket", "role": "store", "put": {"against": "n", "in": "zone:A", "along": 0.63}, "why": "lost cups", "pose": [5.676, 6.084, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "spears", "piece": "weapon rack", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.12}, "why": "the watch takes its arms from here at the bell", "user": "the watch", "pose": [8.865, 5.254, 0.0, 4.7124], "form": "Valenwood.esp:227525"}
+  {"id": "spears", "piece": "weapon rack", "role": "store", "put": {"against": "e", "in": "zone:A", "along": 0.12}, "why": "the watch takes its arms from here at the bell", "user": "the watch", "pose": [8.865, 5.254, 0.0, 4.7124], "form": "Valenwood.esp:227525"},
+  {"id": "lantern", "piece": "candle lantern", "role": "light", "put": {"over": "table", "where": [0.5, 0.5]}, "why": "the elders give each watch its lantern"}
  ],
  "left_free": [{"id": "rack", "at": "spears", "why": "its arms are fixed on it"}, {"id": "tank-side", "at": "zone:A", "why": "people come with pitchers and queue round the tank"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

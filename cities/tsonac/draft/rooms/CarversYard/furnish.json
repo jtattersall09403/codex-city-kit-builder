@@ -13,6 +13,8 @@
   {"id": "rasps-goods", "role": "goods", "put": {"on": "rasps"}, "goods": "tools", "owner": "the carver family", "amount": "full", "why": "chisels, wax and a mallet"},
   {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "counter-1", "side": "front", "gap": 0.02}, "why": "dropped stone should not break", "pose": [1.463, 1.224, 0.0, 3.1416], "form": "ware:RushRug"},
   {"id": "small", "piece": "hanging basket", "role": "dressing", "put": {"over": "patterns", "where": [0.5, 0.15]}, "why": "packing straw", "pose": [3.257, 2.285, 2.259, 0.0], "form": "ware:HungBasket"},
-  {"id": "water", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "patterns", "to": "right"}, "why": "water, to lay the dust", "pose": [3.298, 1.834, 0.0, 4.7124], "form": "ware:StoreJar"}
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"against": "e", "in": "zone:A", "beside": "patterns", "to": "right"}, "why": "water, to lay the dust", "pose": [3.298, 1.834, 0.0, 4.7124], "form": "ware:StoreJar"},
+  {"id": "offcuts", "piece": "open shelf", "role": "store", "put": {"against": "s", "in": "zone:A", "along": 0.3}, "why": "offcuts and half cut figures, by the size of stone", "user": "the carvers"},
+  {"id": "offcuts-goods", "role": "goods", "put": {"on": "offcuts"}, "goods": "tools", "owner": "the carvers", "amount": "full", "why": "a half cut figure, chisels and wax"}
  ],
  "left_free": [{"id": "floor", "at": "clear-floor", "why": "two people stand here with a carving between them"}, {"id": "bare-Aw", "at": "zone:A", "wall": "w", "why": "its stone shelf and lamp are built into it"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

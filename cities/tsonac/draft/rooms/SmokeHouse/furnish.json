@@ -31,6 +31,8 @@
   {"id": "smoked-2", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.46]}, "why": "river fish on the middle pole, over the fires", "pose": [4.118, 3.364, 1.963, 0.0], "form": "Valenwood.esp:091DC9"},
   {"id": "smoked-3", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.55]}, "why": "river fish on the middle pole, over the fires", "pose": [4.118, 4.023, 1.964, 0.0], "form": "Valenwood.esp:091DC9"},
   {"id": "smoked-4", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.64]}, "why": "river fish on the middle pole, over the fires", "pose": [4.118, 4.681, 1.964, 0.0], "form": "Valenwood.esp:091DC9"},
-  {"id": "smoked-5", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.73]}, "why": "river fish on the middle pole, over the fires", "pose": [4.118, 5.339, 1.965, 0.0], "form": "Valenwood.esp:091DC9"}
+  {"id": "smoked-5", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.73]}, "why": "river fish on the middle pole, over the fires", "pose": [4.118, 5.339, 1.965, 0.0], "form": "Valenwood.esp:091DC9"},
+  {"id": "leaf-shelf", "piece": "open shelf", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.34}, "why": "fish wrapped for the road, by the day it was smoked", "user": "hide workers"},
+  {"id": "leaf-goods", "role": "goods", "put": {"on": "leaf-shelf"}, "goods": "for sale", "owner": "the hunters", "amount": "full", "why": "smoked fish and meat in baskets"}
  ],
  "left_free": [{"id": "turning", "at": "turning-side", "why": "two people turn a hide on its pole here"}, {"id": "unlit-store", "at": "store", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}, {"id": "unlit-store-2", "at": "store 2", "why": "things are fetched from it by a carried lamp; nobody sits or sleeps here"}]}

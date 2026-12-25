@@ -14,7 +14,6 @@
   {"id": "stew", "role": "goods", "put": {"on": "board-2"}, "goods": "kitchen", "owner": "the third household", "amount": "full", "why": "roots, a knife and a pot"},
   {"id": "crocks-1", "role": "goods", "put": {"on": "shelf-1"}, "goods": "kitchen", "owner": "the second household", "amount": "full", "why": "crocks"},
   {"id": "crocks-2", "role": "goods", "put": {"on": "shelf-2"}, "goods": "kitchen", "owner": "the three households", "amount": "full", "why": "crocks and jars"},
-  {"id": "pot", "piece": "cooking pot", "role": "station", "put": {"on": "light-3"}, "why": "anybody may cook at it", "user": "anybody", "must": true, "pose": [1.783, 2.971, 0.03, 0.0], "form": "King of the Murkmire.esp:1AD601"},
   {"id": "counter", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Seetha-Lu", "amount": "full", "why": "soup, bread and pie, hot"},
   {"id": "wood-1", "piece": "firewood", "role": "store", "put": {"against": "w", "in": "zone:A", "beside": "greens", "to": "right"}, "why": "wood is bought together", "pose": [0.348, 2.62, 0.0, 1.5708], "form": "ware:SplitLogs"},
   {"id": "fish-jar", "piece": "wide jar", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.25}, "why": "fish sauce", "pose": [0.283, 1.048, 0.0, 1.5708], "form": "ware:StoreJar"},
