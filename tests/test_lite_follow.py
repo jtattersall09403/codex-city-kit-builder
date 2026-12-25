@@ -21,9 +21,9 @@ def apart(drawn, hulls, pitch=.1):
 def test_a_form_with_a_hollow_is_not_bridged():
     g = [np.arange(-2.2, 2.21, .1)]*3; X, Y, Z = np.meshgrid(*g, indexing='ij'); block = lambda x0, x1, z1: np.max([x0-X, X-x1, abs(Y)-1, -1-Z, Z-z1], 0)
     F = np.minimum(block(-2, -.7, 1.5), np.minimum(block(.7, 2, 1.5), block(-2, 2, -.4)))          # two towers on one foot
-    H = collide.follow(F, g); assert 3 <= len(H) <= 8
+    H = collide.follow_form(F, g); assert 3 <= len(H) <= 8
     for q in H: assert not (q[:, 2].max() > .5 and q[:, 0].min() < -.8 and q[:, 0].max() > .8)
-    assert len(collide.follow(block(-2, 2, 1), g)) == 1          # what is convex stays one
+    assert len(collide.follow_form(block(-2, 2, 1), g)) == 1          # what is convex stays one
 
 
 @pytest.mark.filterwarnings('ignore')

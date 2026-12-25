@@ -16,7 +16,7 @@ Needs scikit-image and fast-simplification. First made for Tsonac (its ten shape
 from math import pi
 import numpy as np
 from .mesh import Mesh
-from .collide import follow
+from .collide import follow_form
 
 SPAN = 4.0                                          # metres across the sheet
 MOSS = np.array((.62, .98, .22))
@@ -73,7 +73,7 @@ def carve(seed, lobes, tris=500, worn=.14, sides=15, beds=None, joints=(), cuts=
     hole, n = label(F >= 0)
     if n > 1:                                       # nor a bubble inside
         F = np.where((hole > 0) & (hole != np.bincount(hole.ravel())[1:].argmax() + 1), -h, F)
-    hulls = follow(F, ax)                           # the solid to collide with comes from the finished rock: its ledges, splits and sawn faces are in it
+    hulls = follow_form(F, ax)                           # the solid to collide with comes from the finished rock: its ledges, splits and sawn faces are in it
     V, T, *_ = marching_cubes(F, 0, spacing=(h,) * 3); V = V + [a[0] for a in ax]
     base = V[T][:, :, 2].max(1) < -depth + 1.2 * h; T = T[~base]
     n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); G = np.stack(np.gradient(gaussian_filter(F, .7), h), -1)
