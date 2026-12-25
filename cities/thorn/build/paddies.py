@@ -55,7 +55,7 @@ def build(rows):
         c = q.centroid; k = (int(c.x//BLOCK), int(c.y//BLOCK)); m = M.setdefault(k, Mesh()); q = sh.orient_polygons(q); P = np.array(q.exterior.coords)[:-1]; t = e.triangulate_float64(P, np.array([len(P)], 'uint32')).reshape(-1, 3).astype(int); Q = np.column_stack((P, np.full(len(P), z)))[t]
         n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])[:, 2] < 0; Q[n] = Q[n][:, ::-1]; m.tris('mud', Q, Q[..., :2]/5., np.ones((*Q.shape[:2], 3)))
         if True:          # a field between crops is not a sheet of empty water: last year's stubble stands in it
-            col, h, gap = dict(bare=(np.array([1.5, 1.15, .75]), .24, 2.3), young=(np.array([.95, 1.25, .75]), .45, 2.05), full=(np.array([.9, 1.1, .7]), .8, 1.5), ripe=(np.array([1.35, 1.2, .7]), .9, 1.5))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
+            col, h, gap = dict(bare=(np.array([1.45, 1.15, .75]), .30, 1.9), young=(np.array([.95, 1.25, .75]), .45, 2.05), full=(np.array([.9, 1.1, .7]), .8, 1.5), ripe=(np.array([1.35, 1.2, .7]), .9, 1.5))[crop]; b = np.array(q.minimum_rotated_rectangle.exterior.coords); u = max((b[1]-b[0], b[2]-b[1]), key=np.linalg.norm); u = u/np.linalg.norm(u); v = np.array([-u[1], u[0]]); o = np.array(c.coords[0]); inner = q.buffer(-1.3)
             for s in np.arange(-20, 20, gap):
                 l = inner & LineString([o+v*s-u*40, o+v*s+u*40])
                 for part in sh.get_parts(l):
@@ -63,7 +63,7 @@ def build(rows):
                     w = np.array(part.coords); a, L = w[0], part.length; f = (w[-1]-w[0])/L; n = max(1, round(L/2.1))
                     n = max(1, round(L/1.15))
                     for i in range(n):          # each a clump of two sheets set across one another, so it has a round foot from every side: single sheets stood in the water as rows of ladders
-                        o_ = a+f*L*(i+.5)/n+v*r.uniform(-.28, .28)+f*r.uniform(-.2, .2); t_ = r.uniform(0, math.pi); hh = h*r.uniform(.8, 1.3); w_ = r.uniform(.30, .46)
+                        o_ = a+f*L*(i+.5)/n+v*r.uniform(-.28, .28)+f*r.uniform(-.2, .2); t_ = r.uniform(0, math.pi); hh = h*r.uniform(.8, 1.3); w_ = r.uniform(.30, .46)*(.32 if crop == 'bare' else 1)
                         for g_ in (t_, t_+r.uniform(1.2, 1.9)): k_ = np.array([math.cos(g_), math.sin(g_)])*w_; s_ = r.uniform(-.16, .16, 2); m.quad('leaf', [*(o_-k_*.8), z-.05], [*(o_+k_*.8), z-.05], [*(o_+k_*1.15+s_), z+hh], [*(o_-k_*1.15+s_), z+hh], tuft(int(r.integers(2))), np.array([.6, .6, 1., 1.])[:, None]*col*r.uniform(.88, 1.08), np.broadcast_to([0, 0, 1.], (4, 3)))
         w = q.exterior; g = np.random.default_rng(int(abs(c.x*7+c.y*3)))          # grass and weed grown out over the water's edge, in clumps: a field's shore is never a ruled line
         for s in np.cumsum(g.choice([.45, .7, 1.1, 2.4], int(w.length/1.1))):

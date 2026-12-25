@@ -20,13 +20,20 @@ class Closed(unittest.TestCase):
             for k, v in had.items():
                 sys.modules.pop(k, None)
                 if v is not None: sys.modules[k] = v
-        cls.closed = staticmethod(m.closed)
+        cls.closed = staticmethod(m.closed); cls.m = m
 
     def test_a_slit_is_paved_and_a_gap_is_left(self):
         slit = self.closed(sh.box(0, 0, 2, 5) | sh.box(2.1, 0, 4, 5), sh.Polygon()); self.assertAlmostEqual(slit.area, 20, 2)
         gap = self.closed(sh.box(0, 0, 2, 5) | sh.box(2.6, 0, 4, 5), sh.Polygon()); self.assertAlmostEqual(gap.area, 17, 2)
 
     def test_never_over_another_paving(self): self.assertAlmostEqual(self.closed(sh.box(0, 0, 2, 5) | sh.box(2.1, 0, 4, 5), sh.box(2, 0, 2.1, 5)).area, 19.5, 2)
+
+    def test_a_retaining_wall_has_sides(self):
+        """The cut end of a bank is closed by a side face, or it stands as a sheet past a house's corner."""
+        import numpy as np
+        self.m.shade(np.zeros((1, 3))); m = self.m.Mesh(); self.m.bank(m, sh.box(-43.9, -58, -41.6, -54.2))
+        P = np.concatenate([r[0] for r in m.parts['ashlar']]); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]+1e-9
+        self.assertGreater(int((np.abs(n[:, 2]) < .01).sum()), 6)
 
 
 class Boats(unittest.TestCase):

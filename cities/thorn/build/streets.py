@@ -130,6 +130,12 @@ def bank(m, g, cell=.5, stairs=None):
                 if len(q) < 3: continue
                 w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
                 m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], np.full((len(P), 3), .92)[t])
+    for p in parts(g):          # the cut ends have a side: seen past a house's corner a wall with none is a loose sheet of stone. What nobody sees is taken out later
+        p = sh.orient_polygons(p); zs = G(*sh.get_coordinates(sh.segmentize(p, .5)).T); foot = float(zs.min())-.3
+        for ring_ in (p.exterior, *p.interiors):
+            q = np.array(sh.segmentize(ring_, .5).coords)[:, :2]; z = np.minimum(G(*q.T), np.array([next((h_ for s_, h_ in slim if s_.buffer(.02).contains(sh.Point(w_))), 999.) for w_ in q]))
+            for u, v, zu, zv in zip(q, q[1:], z, z[1:]):
+                if np.hypot(*(v-u)) > .02 and min(zu, zv) > foot+.6: lo = max(foot, min(zu, zv)-3.); m.quad('ashlar', [*u, lo], [*v, lo], [*v, zv], [*u, zu], None, .8)
     for p in parts(g):
         q = np.array(sh.orient_polygons(p.simplify(.3)).exterior.coords)[:, :2]
         for u, v in zip(q, q[1:]):
@@ -278,7 +284,8 @@ def build():
     pool = sh.Point(-35.1, -54.4).buffer(5.6, quad_segs=6)
     from ground import field
     ours = unary_union([q for gs in groups.values() for q in gs]); shade(np.zeros((1, 3))); lots = unary_union([Polygon(l['poly']) for b in plan.buildings().values() for l in b['lots']]); keep = unary_union([shape(d['spaces'][k]['footprint']) for k in ('ClaimsStair', 'StoneQuay')])
-    left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15])          # slivers no plot or street claims are walled over too
+    left = field()[3].buffer(-3.2).difference(unary_union([ours, lots, shape(d['wall']), keep, pool])); fall = cliffs(ours.difference(pool) & box(-400, -400, -15.5, 0)).difference(grand); fall = unary_union([q for q in parts(fall) if q.area > 1.2]); held = unary_union([fall, left.buffer(.02)]); held = unary_union([q for q in parts(held) if q.area > .15]); fall = unary_union([fall]); held = held | (fall.buffer(.6) & lots)          # a retaining wall runs on into the house it meets: the house leans back from its plot line, and the wall's raw side stood open there
+           # slivers no plot or street claims are walled over too
     # A sliver of fall no wider than a step, between a stair and a wall, is stair: masonry there would leave a hole in the treads.
     thin = unary_union([q for q in parts(fall.difference(fall.buffer(-.45).buffer(.55)).buffer(.01)) if q.area > .01]); flights = []; doors = list(sills()); pads = unary_union([q[0] for q in doors])
     for mat, gs in groups.items():
@@ -286,7 +293,7 @@ def build():
         u = closed(u, unary_union([pool, *[q for k_, v_ in groups.items() if k_ != mat for q in v_]]))
         S_ = steep(u); S_ = unary_union([p for p in parts(S_.buffer(-.4).buffer(1.3).buffer(-.9)) if p.area > 4]) & u; S_ = unary_union([S_, *[p for p in parts(u.difference(S_)) if p.area < 3 and p.buffer(.1).intersects(S_)]]) & u          # no sliver of sloping paving left between a stair and a wall; found for the city whole, so a stair does not break off where two squares meet
         rest = u.difference(S_); S_ = unary_union([S_, *[p for p in parts(rest.difference(rest.buffer(-.26).buffer(.30, join_style=2))) if p.area > .05 and p.buffer(.05).intersection(S_).area > .2*p.area]]) & u          # nor a gutter a foot wide beside the wall, open at its ends
-        S_ = unary_union([p for p in parts(S_) if np.ptp(G(*np.array(p.exterior.coords)[:, :2].T)) > (.36 if p.area > 2 else .55)])          # one lone step in the middle of a yard is a splinter, not a stair
+        S_ = unary_union([p for p in parts(S_) if np.ptp(G(*np.array(p.exterior.coords)[:, :2].T)) > (.36 if p.area > 6 else .55)])          # one lone step in the middle of a yard is a splinter, not a stair
         u, S_ = u.difference(pads), S_.difference(pads)
         for (i, j), g in split_cells(u):
             m = Mesh(); s = S_ & g
