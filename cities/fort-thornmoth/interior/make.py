@@ -56,6 +56,9 @@ class Laid:
 def q_floor(o): return o.t.piece['kind'] not in ('hung', 'over', 'small')
 
 
+FOOT = {}          # how far a small thing's lowest point is over its own nought
+
+
 def furniture(word, bank={}):
     if word not in bank: m = (joinery.MADE[word][0] if word in joinery.MADE else joinery.HELD[word])(); bank[word] = oursheet(m) or m
     return bank[word]
@@ -92,8 +95,10 @@ def draw(names, tag='', size=(1400, 860), spp=40):
             S.piece(w, m.merged()); S.place(w, th.pose[:3], th.pose[3]); tops = sorted([t['z'] for t in th.piece.get('tops', [])]) or [joinery.np.array(m.bounds())[1, 2]]
             for q in L.show.get(i, ()):
                 n_, dx, dy, r, lv = (*q, 0)[:5]; z = tops[lv] if lv < len(tops) else tops[-1]
+                if not th.piece.get('tops'): dx, dy, z = max(-.17, min(.17, dx)), 0., z-.010          # a curved lid bears a thing on its crown alone
                 if n_ not in S.data: S.piece(n_, joinery.oursheet_(loose.SHOW[n_]()).merged())
-                a = th.pose[3]; p = Put.turned([dx, dy], a)+th.pose[:2]; S.place(n_, (*p, th.pose[2]+z+.003), a+r)
+                if n_ not in FOOT: FOOT[n_] = float(joinery.np.array(loose.SHOW[n_]().bounds())[0, 2])
+                z -= FOOT[n_]; a = th.pose[3]; p = Put.turned([dx, dy], a)+th.pose[:2]; S.place(n_, (*p, th.pose[2]+z+.003), a+r)
             if w in ('table candle', 'candle stand'): S.lamp((*th.pose[:2], th.pose[2]+(.17 if w == 'table candle' else 1.5)), (1., .62, .32), 9 if w == 'table candle' else 22, .03)
             for q in L.show.get(i, ()):
                 if q[0] == 'candle': a = th.pose[3]; p = Put.turned([q[1], q[2]], a)+th.pose[:2]; S.lamp((*p, th.pose[2]+tops[(q[4] if len(q) > 4 else 0)]+.20), (1., .62, .32), 9, .03)

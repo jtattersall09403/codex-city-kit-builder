@@ -21,12 +21,12 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 
 | | Outside | Rooms |
 | --- | --- | --- |
-| Placements | 209, and 21 dressed things in `draft/outdoors` | 228 in four cells |
-| Models | 84, and 46 far models | 119 |
-| Triangles | 148,733 | 158,228 in all; 63,000 to 73,000 a cell |
+| Placements | 209, and 21 dressed things in `draft/outdoors` | 231 in four cells |
+| Models | 84, and 46 far models | 120 |
+| Triangles | 148,733 | 158,723 in all; 63,000 to 73,000 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
-| Model files in `work/Thornmoth/Data` | 203 in all, far models among them | |
+| Model files in `work/Thornmoth/Data` | 204 in all, far models among them | |
 | Collision | 316 boxes, 128 hulls | 190 boxes |
 | Lamps | 12 and the forge fire; 8 cast light | 18, one light a fixture |
 | Rooms | | 5 in 4 cells: the captain's house and the room over the gate share `MothCaptain` |
@@ -65,12 +65,12 @@ The wall's outer foot, the yard at 10.29, the outlines, floors and door ids of t
 
 | Study | Build | What still falls short |
 | --- | --- | --- |
-| [From a boat](studies/afar.jpg) | [boat](progress/pictures/boat.jpg) | The hive, the unlike towers, the covered stair, the quay and the shed are there. The crag is lower and broken by turf, where the study has one sheer rock face; the south-east tower is square where the study's is round. The heights are fixed by the brief. The jungle is the game's own plants and is not in these pictures |
-| [Up the jungle road](studies/approach.jpg) | [jungle](progress/pictures/jungle.jpg) | The road is tidy setts where the study has mud, ruts and puddles, and no cart stands on this side. The bank is boulders, with no wattle |
-| [The toll gate](studies/gate.jpg) | [toll](progress/pictures/toll.jpg) | The room over the gate is stone on corbels, not a timber room that leans out. The wall is more even than the study's, with fewer patches and stains |
-| [The arms store](studies/inside.jpg) | [arms store](progress/pictures/MothArms_counter.jpg) | The racks are full, as asked. The daylight in stripes through the reed screen is missing from this view, and the floor is cleaner than the study's |
+| [From a boat](studies/afar.jpg) | [boat](progress/seen/boat.jpg) | The hive, the unlike towers, the covered stair, the quay and the shed are there. The crag is lower and broken by turf, where the study has one sheer rock face; the south-east tower is square where the study's is round. The heights are fixed by the brief. The jungle is the game's own plants and is not in these pictures |
+| [Up the jungle road](studies/approach.jpg) | [jungle](progress/seen/jungle.jpg) | The road is tidy setts where the study has mud, ruts and puddles, and no cart stands on this side. The bank is boulders, with no wattle |
+| [The toll gate](studies/gate.jpg) | [toll](progress/seen/toll.jpg) | The room over the gate is stone on corbels, not a timber room that leans out. The wall is more even than the study's, with fewer patches and stains |
+| [The arms store](studies/inside.jpg) | [arms store](progress/seen/MothArms_counter.jpg) | The racks are full, as asked. The daylight in stripes through the reed screen is missing from this view, and the floor is cleaner than the study's |
 
-Every part has one picture in [progress/pictures](progress/pictures), and what the readers said of each is in `draft/seen.json`.
+Every part has one picture in [progress/seen](progress/seen), and what the readers said of each is in `draft/seen.json`.
 
 ## Left at 90
 
@@ -88,6 +88,6 @@ Small faults, none of them broken:
 
 ## Not checked here
 
-The made models are not on a branch `export/fort-thornmoth` (`tools/export.py`, new on main today): this session's brief gives it one branch. The commands above make them again.
+The made models and sheets are on the branch `export/fort-thornmoth`, sent by `python tools/export.py push fort-thornmoth work/Thornmoth/Data`, with the commit they were made at and the hash of each file.
 
 Nothing has been loaded in the game: collision, the ways of people, doors in both directions, light and frame time are for the intake to see. The pictures are the preview's.

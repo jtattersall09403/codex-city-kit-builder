@@ -1,4 +1,4 @@
-{"room": "MothBond", "kind": "guard", "whose": "the gaoler", "about": "Heshka keeps two cells and a cage. One cell is dry. A duck took the other in the spring, and nobody has had the heart. The cage holds seized moon sugar, and the seal on the third crate has been cut and waxed over.", "narrow": [], "table": "4458346f72b7",
+{"room": "MothBond", "kind": "guard", "whose": "the gaoler", "about": "Heshka keeps two cells and a cage. One cell is dry. A duck took the other in the spring, and nobody has had the heart. The cage holds seized moon sugar, and the seal on the third crate has been cut and waxed over.", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "bed-dry", "piece": "fort bunk", "role": "bed", "put": {"fills": "spot-bed-dry"}, "why": "the dry cell: the blanket is aired on market days", "must": true, "user": "a prisoner", "serves": ["fort-cells"], "pose": [5.559, -2.22, -0.001, 1.5708], "form": "thornmoth:RoomFortBunk"},
   {"id": "pail-dry", "piece": "fort stool", "role": "seat", "put": {"fills": "spot-pail-dry"}, "why": "the one seat", "pose": [4.3, -1.2, -0.004, 1.5708], "form": "thornmoth:RoomFortStool"},
@@ -24,8 +24,8 @@
   {"id": "mat-c", "piece": "fort rush mat", "role": "dressing", "put": {"fills": "spot-mat-c"}, "why": "where the guard of the cage stands", "pose": [-1.8, -0.38, -0.002, 3.1416], "form": "thornmoth:RoomFortRushMat"},
   {"id": "keg-b", "piece": "store barrel", "role": "store", "put": {"fills": "spot-keg-b"}, "why": "brine, sealed, under the stair", "pose": [-6.62, -0.95, -0.005, 1.5708], "form": "ware:OakBarrelStore"},
   {"id": "sack-b", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-b"}, "why": "meal, one corner wet", "pose": [-6.58, -1.6, -0.001, 1.5708], "form": "ware:TiedSack"},
-  {"id": "sack-c", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-c"}, "why": "waits to be weighed", "pose": [-0.84, 1.62, 0.0, 4.7124], "form": "ware:TiedSack"},
-  {"id": "sack-e", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-e"}, "why": "weighed, and found short", "pose": [-0.8, 1.1, 0.0, 4.7124], "form": "ware:TiedSack"},
+  {"id": "sack-c", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-c"}, "why": "waits to be weighed", "pose": [-0.84, -0.08, 0.0, 4.7124], "form": "ware:TiedSack"},
+  {"id": "sack-e", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-e"}, "why": "weighed, and found short", "pose": [-0.82, -0.62, -0.0, 4.7124], "form": "ware:TiedSack"},
   {"id": "sack-d", "piece": "tied sack", "role": "store", "put": {"fills": "spot-sack-d"}, "why": "meal", "pose": [-6.6, -2.2, 0.0, 1.5708], "form": "ware:TiedSack"},
   {"id": "book-desk", "piece": "fort mess table", "role": "table", "put": {"fills": "spot-book-desk"}, "why": "ten years of seizures, being copied fair", "user": "Heshka", "pose": [-2.099, 0.1, 3.3, 3.1416], "form": "thornmoth:RoomFortMessTable"},
   {"id": "g-book-desk", "role": "goods", "put": {"on": "book-desk"}, "goods": "papers", "owner": "Heshka", "amount": "full", "why": "entries for a cart let through untouched, one every few days, always the same house"},

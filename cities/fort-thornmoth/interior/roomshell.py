@@ -157,8 +157,8 @@ def leaf(w=1.2, t=2.2):
     for i in range(k):
         a, b = -w/2+w*i/k+.004, -w/2+w*(i+1)/k-.004; h = min(o(a), o(b)) if abs(a)*abs(b) else t; g = np.random.default_rng(i); z = lambda x: max(o(x), t-w/2+.02); row = BOARDS[i % 4]; va, vb = SPAR.v(row, .1), SPAR.v(row, .9); u = g.uniform(0, 1); c = g.uniform(.75, 1.0); d = .008*(i % 2)
         _q(m, 'spar', [V3(a, -.03-d, 0.02), V3(b, -.03-d, 0.02), V3(b, -.03-d, z(b)), V3(a, -.03-d, z(a))], [(u, va), (u, vb), (u+z(b)/2, vb), (u+z(a)/2, va)], [c*.6, c*.6, c, c], [V3(0, -1, 0)]*4)
-    for h in (.32, 1.12, 1.78): r = min(w/2-.05, math.sqrt(max(0, (w/2)**2-max(0, h+.08-(t-w/2))**2))-.04); craft.member(m, V3(-r, -.065, h), V3(r, -.065, h), .13, .05, SPAR, 'beam0', arris=0, col=.8); [craft.pin(m, V3(x, -.05, h), V3(x, -.105, h), .012, IRON, 'worn', 5, (False, True)) for x in np.linspace(-r+.1, r-.1, 4)]
-    for h in (.52, 1.55): craft.member(m, V3(-w/2+.01, -.045, h), V3(w/2-.30, -.045, h), .055, .016, IRON, 'strap', col=.9)
+    for h in (.32, 1.12, 1.78): r = min(w/2-.05, math.sqrt(max(0, (w/2)**2-max(0, h+.08-(t-w/2))**2))-.04); craft.member(m, V3(-r, -.065, h), V3(r, -.065, h), .05, .13, SPAR, 'beam0', arris=0, col=.8); [craft.pin(m, V3(x, -.05, h), V3(x, -.100, h), .012, IRON, 'worn', 5, (False, True)) for x in np.linspace(-r+.1, r-.1, 4)]
+    for h in (.52, 1.55): forged(m, (-w/2+.01, -.047, h), (w/2-.22, -.047, h), .016, .065, np.array([.17, .16, .16])); [craft.pin(m, V3(x, -.045, h), V3(x, -.064, h), .011, IRON, 'worn', 5, (False, True)) for x in np.linspace(-w/2+.08, w/2-.28, 5)]
     craft.member(m, V3(-w/2-.02, -.12, 1.30), V3(w/2+.02, -.12, 1.27), .09, .07, SPAR, 'beam1', col=.95); [craft.member(m, V3(x, -.05, 1.22), V3(x, -.17, 1.22), .05, .014, IRON, 'strap', col=.8) for x in (-w/2+.12, w/2-.12)]
     A = np.linspace(0, math.tau, 9); tube(m, [V3(.40+.06*math.cos(a), -.075, 1.02+.06*math.sin(a)) for a in A], .009, 'spar', 'edge', 4, .35)
     return m
@@ -236,9 +236,9 @@ def under(m, x0, x1, y0, y1, z, along='x', w=.27, col=.62, seed=0, hole=None):
             row = BOARDS[int(g.integers(4))]; va, vb = SPAR.v(row, .04), SPAR.v(row, .96); u = g.uniform(0, 1); c = col*g.uniform(.72, 1.12); p = [(l0, a), (l1, a), (l1, b), (l0, b)]; dz = g.uniform(0, .010); P = [V3(*(q if along == 'x' else q[::-1]), z+dz) for q in p]; _q(m, 'spar', P, [(u, va), (u+(l1-l0)/2, va), (u+(l1-l0)/2, vb), (u, vb)], c, [V3(0, 0, -1)]*4)
 
 
-def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True, top=UP, seed=0, w=.22, h=.26):
+def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True, top=UP, seed=0, w=.22, h=.26, at=None):
     """Hewn beams on stone corbels, joists let in over them, the boards above; and those boards' upper face for the room over it."""
-    m = C.p(name); n = max(2, round((x1-x0)/every)); X = np.linspace(x0, x1, n+1)[1:-1]; under(m, x0, x1, y0, y1, z+.02, 'x', seed=seed, hole=hole)
+    m = C.p(name); n = max(2, round((x1-x0)/every)); X = np.linspace(x0, x1, n+1)[1:-1] if at is None else at; under(m, x0, x1, y0, y1, z+.02, 'x', seed=seed, hole=hole)
     for i, x in enumerate(X):
         parts = [(y0, y1)]
         if hole and hole[0]-.1 < x < hole[1]+.1: parts = [(y0, hole[2]), (hole[3], y1)]
@@ -253,6 +253,7 @@ def ceiling(C, name, x0, x1, y0, y1, z=2.98, hole=None, every=1.05, corbel=True,
         a, b, c, d = hole
         for p, q in (((a, c), (b, c)), ((a, d), (b, d)), ((a, c), (a, d))): beam(m, V3(*p, z-.09), V3(*q, z-.09), .14, .20, .8)
     f = C.p(name+'Boards'); g = [(x0, x1, y0, y1)] if not hole else [(x0, hole[0], y0, y1), (hole[0], x1, y0, hole[2]), (hole[0], x1, hole[3], y1), (hole[1], x1, hole[2], hole[3])]
+    if hole: [_q(m, 'spar', [V3(a, c, z+.045), V3(a, d, z+.045), V3(b, d, z+.045), V3(b, c, z+.045)], [(0, .1), (1, .1), (1, .12), (0, .12)], .12, [V3(0, 0, -1)]*4) for a, b, c, d in g if b-a > .02 and d-c > .02]          # no light between the boards
     for i, (a, b, c, d) in enumerate(g):
         if b-a > .05 and d-c > .05: boards(f, (a, c), (1, 0), (0, 1), b-a, d-c, top, .26, .05, .84, seed+i, .008, 0., under=False, pegs=False); C.solid(((a+b)/2, (c+d)/2, top-.16), (b-a+.02, d-c+.02, .32))
 
@@ -290,9 +291,7 @@ def rafters(C, name, x0, x1, y0, y1, eave, ridge, every=1.15, trusses=2, seed=0)
         beam(m, V3(x, y0-.05, eave+.02), V3(x, y1+.05, eave+.02), .18, .22, .9, arris=.016); beam(m, V3(x, ym, eave+.12), V3(x, ym, ridge-.18), .15, .15, .9, ends=False)
         for s, ye in ((-1, y0), (1, y1)): beam(m, V3(x, ye-s*.15, eave+.14), V3(x, ym-s*.02, ridge-.26), .14, .16, .85, ends=False); beam(m, V3(x, ym, eave+.32), V3(x, (ym+ye*1.2)/2.2, eave+(ridge-eave)*.50), .10, .10, .85, ends=False)
         c = V3(x, ym, eave+.02); r = .013; W, H = .09+r*.8, .11+r*.8; Q = [(-W, -H), (W, -H), (W, H), (-W, H)]
-        craft.rope(m, [c+V3(q[0], (k+j/4-2.5)*r*2.1, q[1]) for k in range(5) for j, q in enumerate(Q)]+[c+V3(-W, 2.5*r*2.1, -H), c+V3(-W-.01, 2.5*r*2.1, -H-.09)], r, ROPE, sides=5, tail=False)          # five turns of cord about the tie, corner to corner
-        for q in ((-.093, 0, .008, .236), (.093, 0, .008, .236)): m.box('metal', (x+q[0], ym-.5, eave+.02-.118), (q[2], .05, q[3]), 0, .5)
-        for z in (-.114, .114): m.box('metal', (x, ym-.5, eave+.02+z-.004), (.194, .05, .008), 0, .5)
+        craft.rope(m, [c+V3(q[0], (k+j/4-2.5)*r*2.1, q[1]) for k in range(5) for j, q in enumerate(Q)]+[c+V3(-W, 2.5*r*2.1, -H), c+V3(0, 2.5*r*2.1, -H)], r, ROPE, sides=5, tail=False)          # five turns of cord about the tie, corner to corner
 
 
 def gable(C, name, f, eave, ridge, mat, tint):

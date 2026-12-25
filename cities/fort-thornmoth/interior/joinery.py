@@ -367,9 +367,9 @@ def barrel_(seed=0, h=.86, r=.29, n=18):
     m = Mesh(); H = np.array([0, .16, .34, .5, .66, .84, 1.]); R_ = r*np.array([.82, .91, .975, .99, .975, .91, .82]); t = np.random.default_rng(seed+5)
     for i in range(n): A = np.array([i, i+1])*math.tau/n; G = np.stack([R_[:, None]*np.cos(A), R_[:, None]*np.sin(A), np.broadcast_to(H[:, None]*h, (7, 2))], -1); u = t.uniform(0, 3); v = (.345, .965) if i % 2 else (.965, .345); m.grid('wares', G, wares.band('boards', np.linspace(u, u+h*.7, 7)[:, None]*np.ones(2), np.array(v)[None]*np.ones((7, 1))), np.array([.55, .8, .95, 1., 1., .92, .82])[:, None]*np.ones(2)*t.uniform(.84, 1.12), True, False)
     for z in (.10, .27, .73, .90): q = np.interp(z, H, R_)+.006; wares.turn(m, 'iron', (0, 0, z*h), [(q, -.022), (q+.002, .022)], n, 1)
-    wares.turn(m, 'boards', (0, 0, h-.035), [(r*.82, .035), (r*.755, .035), (r*.755, 0)], n, 1, [1.05, .95, .4]); m.poly('wares', np.array([[r*.76*math.cos(a), r*.76*math.sin(a), h-.05] for a in np.arange(n)*math.tau/n]), wares.band('boards', np.full(n, .3), np.full(n, .5)), .22)
-    X = np.linspace(-r*.75, r*.75, 5)
-    for i, (a, b) in enumerate(zip(X+.003, X[1:]-.003)): c = lambda x: math.sqrt(max(0, (r*.755)**2-x*x)); u = t.uniform(0, 3); k = t.uniform(.8, 1.05); m.quad('wares', (a, -c(a), h-.036), (b, -c(b), h-.036), (b, c(b), h-.036), (a, c(a), h-.036), wares.band('boards', np.array([u, u, u+.4, u+.4]), np.array([.35, .95, .95, .35])), k)
+    wares.turn(m, 'boards', (0, 0, h-.035), [(r*.82, .035), (r*.755, .035), (r*.755, -.02)], n, 1, [1.05, .95, .4]); m.poly('wares', np.array([[r*.76*math.cos(a), r*.76*math.sin(a), h-.05] for a in np.arange(n)*math.tau/n]), wares.band('boards', np.full(n, .3), np.full(n, .5)), .22)
+    X = np.linspace(-r*.765, r*.765, 5)
+    for i, (a, b) in enumerate(zip(X+.003, X[1:]-.003)): c = lambda x: math.sqrt(max(0, (r*.775)**2-x*x)); u = t.uniform(0, 3); k = t.uniform(.8, 1.05); m.quad('wares', (a, -c(a), h-.036), (b, -c(b), h-.036), (b, c(b), h-.036), (a, c(a), h-.036), wares.band('boards', np.array([u, u, u+.4, u+.4]), np.array([.35, .95, .95, .35])), k)
     m.solid((0, 0, h/2), (r*1.7, r*1.7, h)); return m
 def sack_(seed=0): return wares.sack(None, .66, .23, seed)
 def pail_(): return wares.pail()
@@ -392,6 +392,7 @@ MADE = {          # word: (model, kind, whose taste, the held piece it takes the
  'fort wall shelf': (lambda: wallshelf_(), 'hung', 'watch', 'wall shelf', 'the held wall shelf is driftwood'),
  'fort hook rail': (lambda: pegs_(), 'hung', 'watch', 'cloak pegs', 'held pegs are Nordic; here the Legion hooks have been made good with bone'),
  'fort hook rail rope': (lambda: pegs_(1.15, ('rope', 'hood', 'rope', 'belt', 'cloak'), 3, RUST), 'hung', 'watch', 'cloak pegs', 'the same rail with other things on it'),
+ 'fort short rail': (lambda: pegs_(.72, ('rope', '', 'belt', '', 'hood'), 2, RUST), 'hung', 'watch', 'cloak pegs', 'the same rail cut to fit between two arches'),
  'issue sword rack': (lambda: swordrack_(), 'store', 'watch', 'weapon rack', 'the held rack is Nordic and holds six; its swords stay behind a locked bar'),
  'issue spear rack': (lambda: spearrack_(), 'store', 'watch', 'weapon rack', 'no held rack takes spears'),
  'shield board': (lambda: shields_(), 'hung', 'watch', 'shield stand', 'the held shield stand is Nordic; these hang chained on bone pins'),

@@ -1,6 +1,8 @@
 # Fort Thornmoth: work log
 
-**Items at 90 or over: 7 of 7.** Begun from `52fcc431` with `origin/main` merged. Pictures of every part: [pictures](pictures). What our side needs: [the hand-over](../handover.md).
+At 90 or over: 6 of 6
+
+(The outside and each of the five rooms.) Begun from `52fcc431` with `origin/main` merged. Pictures of every part: [seen](seen); older stages: [pictures](pictures). What our side needs: [the hand-over](../handover.md).
 
 | # | Item | Per cent | What is missing, small faults only | Commit |
 | --- | --- | --- | --- | --- |
@@ -50,7 +52,7 @@ Checked again before every hand-over; the date of the last check stands at the f
 - [x] Fetch before every push; never force. One line on the pull request at every push, and `[lead]` messages read and acted on.
 - [x] Stop: `docs/when-to-stop.md`, one sitting by a reader who is told nothing; the rest under "left at 90".
 
-Last checked: 24 December 2026, before the hand-over.
+Last checked: 25 December 2026, before the hand-over.
 
 ## Choices of my own
 

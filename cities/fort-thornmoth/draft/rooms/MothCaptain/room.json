@@ -637,6 +637,22 @@
    "note": "dried reed flowers"
   },
   {
+   "id": "spot-box-w",
+   "role": "spot",
+   "position": [
+    0.84,
+    1.72,
+    3.3,
+    -1.5708
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "a child's clothes, outgrown"
+  },
+  {
    "id": "spot-basket-f",
    "role": "spot",
    "position": [
@@ -669,27 +685,27 @@
    "note": "a basin and a jug, filled every morning"
   },
   {
-   "id": "spot-seat-w",
+   "id": "spot-table-w",
    "role": "spot",
    "position": [
     3.05,
-    0.55,
+    0.75,
     3.3,
-    1.5708
+    3.14159
    ],
    "extent": [
-    0.407,
-    0.394,
-    0.46
+    1.143,
+    0.634,
+    0.807
    ],
-   "note": "where mending is done, by the head of the stair"
+   "note": "where mending is done, in the light of both windows"
   },
   {
    "id": "spot-basket-w",
    "role": "spot",
    "position": [
-    3.55,
-    0.3,
+    3.98,
+    0.62,
     3.3,
     1.5708
    ],
@@ -1489,13 +1505,28 @@
    "thing": "box-f"
   },
   {
+   "id": "thornmoth-room-c7a76ad8b43f2e",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.836,
+    1.72,
+    3.299
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "box-w"
+  },
+  {
    "id": "thornmoth-room-ddedac68922e0f",
    "mesh": "ARGFtmRoomFortHanging",
    "type": "STAT",
    "slot": null,
    "position": [
     0.56,
-    -0.347,
+    -0.521,
     3.885
    ],
    "yaw": 1.5708,
@@ -1555,7 +1586,7 @@
    "slot": null,
    "position": [
     0.65,
-    1.277,
+    0.914,
     4.55
    ],
    "yaw": 1.5708,
@@ -1669,6 +1700,21 @@
    "thing": "rail-e"
   },
   {
+   "id": "thornmoth-room-6146f1ded6915c",
+   "mesh": "ARGFtmRoomFortShortRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.577,
+    2.036,
+    4.34
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "rail-f"
+  },
+  {
    "id": "thornmoth-room-ecfe6e0cd52d25",
    "mesh": "ARGFtmRoomFortHookRail",
    "type": "STAT",
@@ -1750,10 +1796,10 @@
    "slot": null,
    "position": [
     3.05,
-    0.55,
+    0.252,
     3.3
    ],
-   "yaw": -1.57079,
+   "yaw": -3.14159,
    "scale": 1.0,
    "section": "MothCaptain",
    "thing": "seat-w"
@@ -2271,6 +2317,21 @@
    "thing": "table-g"
   },
   {
+   "id": "thornmoth-room-47740d1156cb73",
+   "mesh": "ARGFtmRoomFortSideTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.055,
+    0.75,
+    3.3
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothCaptain",
+   "thing": "table-w"
+  },
+  {
    "id": "thornmoth-room-39b532d642473a",
    "mesh": "ARGFtmRoomFortSideTable",
    "type": "STAT",
@@ -2498,16 +2559,25 @@
    {
     "thing": "carving",
     "at": [
-     -0.35,
+     -0.5,
      0
     ],
     "turn": 0,
     "shelf": 0
    },
    {
+    "thing": "books",
+    "at": [
+     -0.22,
+     0
+    ],
+    "turn": 0.2,
+    "shelf": 0
+   },
+   {
     "thing": "shells",
     "at": [
-     0,
+     0.05,
      0
     ],
     "turn": 0,
@@ -2520,6 +2590,17 @@
      0
     ],
     "turn": 1,
+    "shelf": 0
+   }
+  ],
+  "box-w": [
+   {
+    "thing": "cup",
+    "at": [
+     0,
+     0
+    ],
+    "turn": 0,
     "shelf": 0
    }
   ],
@@ -2547,6 +2628,53 @@
     "at": [
      -0.42,
      0.05
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "table-w": [
+   {
+    "thing": "jug",
+    "at": [
+     -0.4,
+     0.1
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "books",
+    "at": [
+     0.36,
+     0.1
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     0.05,
+     0.12
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "knife",
+    "at": [
+     0.1,
+     -0.12
+    ],
+    "turn": 0.5,
+    "shelf": 0
+   },
+   {
+    "thing": "bowl",
+    "at": [
+     -0.14,
+     -0.08
     ],
     "turn": 0,
     "shelf": 0
@@ -2603,10 +2731,10 @@
   ]
  },
  "cost": {
-  "triangles": 66502,
-  "draws": 140,
-  "placed": 63,
-  "models": 46,
+  "triangles": 69244,
+  "draws": 148,
+  "placed": 66,
+  "models": 47,
   "sheets": [
    "ashlar",
    "bond",

@@ -35,7 +35,7 @@
    174,
    -35,
    208,
-   211
+   212
   ]
  },
  "ARGFtmRoomArmsHallBoards": {
@@ -295,7 +295,7 @@
    174,
    -35,
    208,
-   211
+   212
   ]
  },
  "ARGFtmRoomBarracksHallBoards": {
@@ -607,7 +607,7 @@
    174,
    500,
    208,
-   211
+   212
   ]
  },
  "ARGFtmRoomBondHallBoards": {
@@ -945,7 +945,7 @@
    174,
    395,
    208,
-   211
+   212
   ]
  },
  "ARGFtmRoomCaptainHallBoards": {
@@ -1429,6 +1429,19 @@
    132
   ]
  },
+ "ARGFtmRoomFortShortRail": {
+  "edid": "ARGFtmRoomFortShortRail",
+  "sig": "STAT",
+  "model": "Argonia\\Thornmoth\\rooms\\ARGFtmRoomFortShortRail.nif",
+  "obnd": [
+   -26,
+   -9,
+   39,
+   26,
+   4,
+   83
+  ]
+ },
  "ARGFtmRoomFortSideTable": {
   "edid": "ARGFtmRoomFortSideTable",
   "sig": "STAT",
@@ -1529,7 +1542,7 @@
    -12,
    1,
    44,
-   0,
+   -2,
    154
   ]
  },

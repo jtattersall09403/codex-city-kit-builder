@@ -578,7 +578,7 @@
    "role": "spot",
    "position": [
     -0.84,
-    1.62,
+    -0.08,
     0.0,
     1.5708
    ],
@@ -593,8 +593,8 @@
    "id": "spot-sack-e",
    "role": "spot",
    "position": [
-    -0.8,
-    1.1,
+    -0.82,
+    -0.62,
     0.0,
     1.5708
    ],
@@ -2416,8 +2416,8 @@
   ]
  },
  "cost": {
-  "triangles": 72344,
-  "draws": 138,
+  "triangles": 72386,
+  "draws": 137,
   "placed": 60,
   "models": 45,
   "sheets": [

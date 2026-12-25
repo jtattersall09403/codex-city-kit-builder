@@ -1599,14 +1599,14 @@
    "thing": "mat-g"
   },
   {
-   "id": "thornmoth-room-43e048df1af239",
-   "mesh": "ARGFtmRoomFortHookRailRope",
+   "id": "thornmoth-room-c17d6acc54c946",
+   "mesh": "ARGFtmRoomFortShortRail",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.62,
-    0.045,
-    0.81
+    -0.618,
+    0.006,
+    1.04
    ],
    "yaw": -1.57079,
    "scale": 1.0,
@@ -2407,8 +2407,8 @@
   ]
  },
  "cost": {
-  "triangles": 71821,
-  "draws": 139,
+  "triangles": 71369,
+  "draws": 138,
   "placed": 59,
   "models": 39,
   "sheets": [
