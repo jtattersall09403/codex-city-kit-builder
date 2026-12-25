@@ -110,9 +110,18 @@ def read(city, ref=None):
     return spaces, order, functions({f: get(f) for f in names if f.endswith('.py')}) if order else set()
 
 
+def turned(city):
+    """An outdoor space is written about the world's own axes: laid on a turned one, nothing in it could be placed on our side."""
+    out = []
+    for f in sorted((ROOT / 'cities' / city / 'draft/outdoors').glob('*/room.json')):
+        if t := json.loads(f.read_text(encoding='utf-8')).get('turn'):
+            out.append(f"{f.parent.name}: its room.json is turned by {t}. Write an outdoor space about the world's axes: turn 0, and each thing with its own turn")
+    return out
+
+
 def check(city, ref=None):
     o = owed_of(city)
-    return faults(*read(city, ref), (o or {}).get('spaces', ()), o is not None)
+    return faults(*read(city, ref), (o or {}).get('spaces', ()), o is not None) + ([] if ref else turned(city))
 
 
 def caller():

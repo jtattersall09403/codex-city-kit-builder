@@ -2,6 +2,8 @@
 
 **A space is finished before the next one is begun.** Built, furnished, dressed, its loose things in place, looked at: then the next row of `order.json`. `python tools/furnished.py check <city>` fails on a space that is built and bare, and so do the export, the viewer of rooms, the hand-over and the check before a push.
 
+An outdoor space is written about the world's own axes: `turn` in its `room.json` is 0, and a thing that stands askew has a turn of its own.
+
 You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in a few seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
 
 All sizes are metres. Left and right on a wall are yours as you look at that wall.
