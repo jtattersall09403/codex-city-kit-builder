@@ -10,7 +10,7 @@ class Roofs(unittest.TestCase):
     def setUpClass(cls):
         """Thorn's own modules, and the names given back: other kits have a shell.py too."""
         names = [p.stem for p in HERE.glob('*.py')]; old, had = list(sys.path), {k: sys.modules.pop(k, None) for k in names}; sys.path[:0] = [str(HERE), str(ROOT/'kits/core')]
-        try: cls.marks, cls.shell = importlib.import_module('landmarks'), importlib.import_module('shell')
+        try: cls.marks, cls.shell, cls.paint = (importlib.import_module(k) for k in ('landmarks', 'shell', 'paint'))
         finally:
             sys.path[:] = old
             for k, v in had.items():
@@ -33,3 +33,16 @@ class Roofs(unittest.TestCase):
         Q = np.array([(44, -33.2), (53, -33.4), (56, -32), (43, -30.5)], float); B = self.shell.blunt(self.shell.hull(Q)); eave = sh.Polygon(B).buffer(.65, join_style=2)
         self.assertGreater(len(B), 4); self.assertTrue(eave.covers(sh.Polygon(Q))); self.assertLess(max(sh.Polygon(Q).distance(sh.Point(p)) for p in eave.exterior.coords), 1.3)          # 2.3 before the cut
         R = np.array([(0, 0), (9, 0), (9, 5), (0, 5)], float); self.assertEqual(len(self.shell.blunt(R)), 4)
+
+    def test_a_sheet_older_than_its_recipe_is_found(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self.paint.old(t, ['thatch', 'wood']), ['thatch', 'wood'])
+            (Path(t)/'thatch.recipe').write_text(self.paint.stamp('thatch')); (Path(t)/'wood.recipe').write_text('another'); self.assertEqual(self.paint.old(t, ['thatch', 'wood']), ['wood'])
+
+    def test_straw_lies_down_the_slope(self):
+        """Along a stalk the sheet changes far less than across it: the first recipe had it the wrong way round."""
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            self.paint.one((t, 'thatch')); a = np.asarray(Image.open(Path(t)/'thatch.png').convert('L')).astype(float); self.assertGreater(np.abs(np.diff(a, axis=1)).mean(), 2*np.abs(np.diff(a, axis=0)).mean())

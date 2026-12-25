@@ -13,6 +13,8 @@ UNSEEN = {'water', 'land'}      # water is a held surface at the reserved spot; 
 
 
 def textures(used):
+    import paint; late = paint.old(WORK/'maps', sorted({skins.GLASS.get(k, k) for k in used}))
+    if late: raise SystemExit(f"these sheets are older than their recipes, paint them again: python paint.py {WORK/'maps'} {' '.join(late)}")
     n = dds.pack(WORK/'maps', DDS, sorted({skins.GLASS.get(k, k) for k in used})); [f.unlink() for f in DDS.glob('*.dds') if f.name not in n]; return sum(v[2] for v in n.values()), len(n)
 
 
