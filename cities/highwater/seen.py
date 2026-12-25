@@ -8,7 +8,7 @@ import below
 import views
 
 HERE = Path(__file__).resolve().parent
-OUT = dict(steps="35-steps", skin="36-skin", moss_side="37-moss-side", road="02-road", west="03-west", line="04-line", under="06-under", ramp="07-ramp", foot="08-foot", shrine="09-shrine", flower="10-flower", room="12-room", fire="13-fire", boat="14-boat",
+OUT = dict(skin="36-skin", moss_side="37-moss-side", road="02-road", west="03-west", line="04-line", under="06-under", ramp="07-ramp", foot="08-foot", shrine="09-shrine", flower="10-flower", room="12-room", fire="13-fire", boat="14-boat",
            deck5="15-deck", net="16-net", heap="17-reed", nine="18-broken", beard="19-moss", hole_side="20-hole", hole="28-hole-front", bank="29-bank", shells="31-shells", lap8="32-planks", under7="33-under-seven")
 IN = dict(foot="21-foot-of-the-way", leaves="22-leaves", beach="23-beach", throat="24-throat", house="25-house", porch="26-porch", room="27-room", room2="30-room-back", behind="34-broad-leaf")
 

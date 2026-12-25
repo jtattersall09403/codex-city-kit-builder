@@ -154,7 +154,7 @@ Left as it is, with the reason:
 - **In the cavern**: 19 points of the lake's edge and 59 under its overhanging wall, all two metres or more under water. Eight points on one of the small leaves that bear nobody: only the line of leaves to the house does, and a swimmer passes through the others.
 - **Two pictures of this are in `progress/solids/`**, apart from the gallery. Four readers called the ramp's broken and two the notch's. What was right in it is cured. The rest is answered: the brown strip is a petal curled up off the leaf; the logs stand 5 to 9 cm deep in the leaf, measured.
 
-Three pictures of it joined the gallery the same day: the steps (h35), the leaning leaf's skin (h36), the moss from its side (h37). A cold reader called the skin and the moss basic and the steps broken, for a wedge of daylight that is the lily's own cleft.
+Two pictures of it joined the gallery the same day: the leaning leaf's skin (h36) and the moss from its side (h37); the ramp there is h07. Readers call both new ones basic. A third, `progress/solids/steps.jpg`, is kept apart: readers call it broken because the logs look to hang over the leaf. Measured under every log, they stand 1 to 14 cm deep in it along their whole length, so nothing was changed.
 
 ## From under the water (25 December, found by the game's side)
 
