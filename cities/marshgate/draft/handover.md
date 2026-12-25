@@ -34,9 +34,9 @@ Everything stands in one frame with Coldbrine Mine: kit metres become world unit
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside, which is also its heaviest view | 248,737 in 97 draws, 21 once joined | 250,000 and 750 |
+| Outside, which is also its heaviest view | 246,835 in 97 draws, 21 once joined | 250,000 and 750 |
 | A section of the hedge | about 20,000 | 40,000, `big` |
-| The far models, all of them | 18,723 | a seventh of the near ones |
+| The far models, all of them | 18,356 | a seventh of the near ones |
 
 ## What the intake has to do
 
