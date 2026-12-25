@@ -104,5 +104,5 @@ def test_an_outdoor_space_is_written_about_the_worlds_axes(tmp_path):
         d = tmp_path / 'cities/x/draft/outdoors' / name
         d.mkdir(parents=True)
         (d / 'room.json').write_text(json.dumps(dict(turn=turn)))
-    with patch.object(furnished, 'ROOT', tmp_path):
-        assert [r.split(':')[0] for r in furnished.turned('x')] == ['Yard']
+    with patch.object(F, 'ROOT', tmp_path):
+        assert [r.split(':')[0] for r in F.turned('x')] == ['Yard']
