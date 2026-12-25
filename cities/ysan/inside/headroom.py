@@ -59,12 +59,14 @@ def boards():
         w = min(R.uniform(.24, .36), 2.44-x)
         w = 2.44-x if 2.44-x-w < .2 else w
         edge = .22 if x < -2.2 or x+w > 2.2 else 0
-        a, b = -5.06+edge, -.34-edge
+        a, b = -5.06+edge, -.34
         cut = R.uniform(-3.6, -1.8)
         for y0, y1 in ((a, cut-.004), (cut+.004, b)):
             craft.member(M, (x+w/2, y0, DECK-.03), (x+w/2, y1, DECK-.03), w-.012, .06, WOOD, f"b{k % 7}", arris=.008, col=np.array(R.choice([(1., .93, .82), (.86, .84, .80), (.74, .60, .46), (1., .80, .60), (.62, .60, .56)]))*R.uniform(.8, 1.15), seed=k)       # boards of more than one boat
             k += 1
         x += w
+    for x0, x1, k in ((-2.62, .35, 5), (.36, 2.62, 2)):       # a spar in two lengths under the ends by the mouth: they stood over a black gap
+        craft.member(M, (x0, -.36, DECK-.17), (x1, -.36, DECK-.17), .20, .22, WOOD, f"b{k}", arris=.02, col=np.array((.74, .60, .46))*(1. if k == 5 else .86), seed=90+k)
     frame(M, R)
     M.solid((0, -2.7, DECK-.1), (5., 4.8, .2))
     return M
@@ -77,7 +79,7 @@ def steps():
         y1 = y0+GO+.06 if i < N-1 else -.12
         x1 = X[1]+R.uniform(-.05, .05)
         new = i in (1, 4, 5)
-        block(M, (X[0], y0, z-RISE+.004), (x1, y1, z), R, tone(R, .80, .98) if new else R.uniform(1.25, 1.5), wear=.035, show="tse", mat=STONE if new else SEA)
+        block(M, (X[0], y0, z-RISE+.004), (x1, y1, z), R, R.uniform(1.5, 1.7) if new else R.uniform(1.25, 1.5), wear=.035, show="tse", mat=SEA)       # the later ones are only a little cleaner: clean pale stone looked unfinished here
     for y0, y1, z0, z1 in ((Y0+2*GO, -.12, F, F+2*RISE), (Y0+4*GO, -.12, F+2*RISE, F+4*RISE), (Y0+6*GO, -.12, F+4*RISE, F+6*RISE), (Y0+8*GO, -.12, F+6*RISE, F+8*RISE)):       # the body of the pile under them
         y = y0
         while y < y1-.02:

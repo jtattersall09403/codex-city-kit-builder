@@ -347,7 +347,7 @@
 "big": true
 },
 "ARGYsaHeadBoards": {
-"triangles": 3052,
+"triangles": 3108,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre",
@@ -355,10 +355,10 @@
 ],
 "middle": [
 0.0,
--189.0,
-188.6
+-186.2,
+180.9
 ],
-"radius": 276.7
+"radius": 281.7
 },
 "ARGYsaHeadHall": {
 "triangles": 3318,
@@ -389,17 +389,16 @@
 "radius": 281.9
 },
 "ARGYsaHeadSteps": {
-"triangles": 412,
+"triangles": 432,
 "sheets": [
-"YsaSea",
-"YsaStone"
+"YsaSea"
 ],
 "middle": [
--144.0,
+-144.8,
 -118.0,
 164.6
 ],
-"radius": 147.9
+"radius": 147.7
 },
 "ARGYsaHearth": {
 "triangles": 614,
