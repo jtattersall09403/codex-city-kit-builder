@@ -1350,7 +1350,7 @@
    "picture": "images/kits/rocks-black-coast.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "8fc62fa8",
+   "commit": "40a087c0",
    "folders": [
     "cities/rocks"
    ],
@@ -1363,7 +1363,7 @@
     "rocks:ARGRokCoast"
    ],
    "pieces": "67: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a sea arch walked under and over; a cluster of broken pillars; a wave-cut ledge; a shingle beach; the spire, 26 m with a second broken tip, walked to 13 m",
-   "cost": "cliff runs, corners and ends 1,133 to 4,935; caps 553 to 1,290; scree, talus, fallen slab and small loose stones 1,710 to 3,798; outcrops 2,288 to 3,510; boulders 156 to 1,548; slabs 1,085 to 1,975; banks 835 to 2,772; banks held up 2,194 to 5,062; ways up 3,149 to 5,724; hollow 4,282; landmark 10,710 triangles; 33 far models of 35 to 580; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 1,133 to 4,935; caps 553 to 1,290; scree, talus, fallen slab and small loose stones 1,710 to 3,798; outcrops 2,288 to 3,510; boulders 156 to 1,548; slabs 1,085 to 1,975; banks 835 to 2,772; banks held up 2,194 to 5,062; ways up 3,149 to 5,724; hollow 4,282; landmark 10,712 triangles; 33 far models of 35 to 624; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokCoast, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The wet band is painted up to 1 m over the ground line: put that line at low water. `SeaLedge` stands 0.45 m into the water, `Shingle` closes the clefts. Half a page with pictures: cities/rocks/use/rocks-black-coast.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1421,6 +1421,34 @@
    "pieces": "64: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: an arch of grown roots over a path; the rock in its roots, 14.5 m, walked to 10 m",
    "cost": "cliff runs, corners and ends 2,009 to 5,845; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 1,053 to 4,556; banks held up 2,155 to 5,099; ways up 4,373 to 5,816; hollow 5,681; landmark 13,643 triangles; 30 far models of 35 to 466; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRoot, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The roots belong to the face: put a tree above a run and it looks as if they were its own. For loose boulders in the Arnesian river country take `tsonac-rocks`. Half a page with pictures: cities/rocks/use/rocks-root-bank.md",
+   "by": "Rocks cloud session",
+   "updated": "2026-12-24"
+  },
+  {
+   "id": "rocks-red-clay",
+   "name": "Red clay rises",
+   "kind": "rocks",
+   "state": "exported",
+   "look": "Not stone: red-brown clay cut by rain into flutes, gullies and pinnacles, with hard dark bands that stand out as ledges and slumps with their turf still on",
+   "picture": "images/kits/rocks-red-clay.jpg",
+   "repo": "kits",
+   "branch": "build/rocks",
+   "commit": "40a087c0",
+   "folders": [
+    "cities/rocks"
+   ],
+   "first_place": "rocks",
+   "places": [
+    "Okuwun-Rahei",
+    "the clay rises of Hatandros Bight",
+    "the mounds of Nushara Bayou"
+   ],
+   "models": [
+    "rocks:ARGRokClay"
+   ],
+   "pieces": "66: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle and logs, steps and landing, a stair up a cliff, a hollow; its own: slumps; a mound; pinnacles; a clay arch; the great butte, 15 m, walked to 10 m",
+   "cost": "cliff runs, corners and ends 860 to 4,792; caps 652 to 1,408; scree, talus, fallen slab and small loose stones 1,784 to 3,942; outcrops 1,976 to 3,770; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 498 to 1,689; banks held up 2,188 to 5,126; ways up 2,876 to 5,632; hollow 3,700; landmark 5,799 triangles; 33 far models of 36 to 413; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokClay, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Hard bands lie at one height in every piece, so they run on from run to run: keep neighbours on one level. No laid stone: the clay country has none, its banks are shored with wattle and logs. Half a page with pictures: cities/rocks/use/rocks-red-clay.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
   },

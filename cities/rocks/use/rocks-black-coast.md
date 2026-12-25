@@ -23,6 +23,6 @@ Dark grey-green rock broken in upright pillars and ribs, black with weed and bar
 | banks held up | 4 | 2,194 to 5,062 |
 | ways up | 3 | 3,149 to 5,724 |
 | hollow | 1 | 4,282 |
-| landmark | 1 | 10,710 |
+| landmark | 1 | 10,712 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/rocks-black-coast-pair.jpg)

@@ -27,6 +27,7 @@ class Kind:
     rubble: str = 'rubble'                          # the row its scree lies in
     grit: tuple = (1., 1., 1.)                      # and what that is tinted by
     talus: dict = None                              # how its blocks break
+    small: tuple = (1., .22)                        # its small stones: how finely they are cut, how worn, and the metres their sheet covers
     stack: bool = False
     has: tuple = ('cliff', 'cap', 'foot', 'loose', 'bank', 'made', 'way', 'hollow')
     grow: object = None                             # grow(K, name, mesh, g): what lives on a face
@@ -110,7 +111,7 @@ def strew(K, seed, w=3.2, d=1.8, count=22):
     """What lies on the ground near any broken face: small stones, a few the size of a head, most of a fist, each sunk in where it stopped."""
     g = np.random.default_rng(seed); m = Mesh()
     for i in range(count):
-        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((28 + 60 * s)), beds=False, joints=0, worn=.22 if not K.earth else .3, sides=8, flat=g.uniform(.6, .85), long=g.uniform(1., 1.5), tint=K.tint, tile=K.tile, sink=.6, grid=32); grounded(q, .1 * s); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
+        s = .08 * (.42 / .08) ** (g.random() ** 1.9); a, r = g.uniform(0, 6.28), g.random() ** .7; q = boulder(K.cliff if 'cliff' in K.has else K.bank, seed * 13 + i, s, tris=int((28 + 60 * s) * K.small[0]), beds=False, joints=0, worn=K.small[1] if not K.earth else .3, sides=8, flat=g.uniform(.6, .85), long=g.uniform(1., 1.5), tint=K.tint, tile=K.small[2] if len(K.small) > 2 else K.tile, sink=.6, grid=32); grounded(q, .1 * s); put(m, q, (cos(a) * r * w / 2, sin(a) * r * d / 2, -.16 * s), g.uniform(0, 6), hull=False)
     m.far = None; m.seat = .12; m.high = .2; m.ends = []; return m
 
 
@@ -266,13 +267,13 @@ def tread(K, m, g, a, b, deep, z, thick, how, tint):
 
 def cliff_stair(K, seed, high=5., how='stone', wide=1.5):
     """A way up a cliff, cut into it: a landing at the foot, steps along the face, a landing at the top."""
-    g = np.random.default_rng(seed); n = int(np.ceil(high / .26)); rise = (high - .10) / n; go = .40; length = 10. if high <= 5 else 16.; x0 = (length - n * go) / 2
+    g = np.random.default_rng(seed); n = int(np.ceil(high / .26)); rise = (high - .24) / n; go = .40; length = 10. if high <= 5 else 16.; x0 = (length - n * go) / 2
     own = K.shape and K.shape(seed, length, high)
     def slot(s, z, d):
         d = own(s, z, d) if own else d; t = np.clip((s - x0) / go * rise, 0, high) - .16; q = ease((z - t) / .10 + .5) * ease((s - x0 + 1.3) / .5) * ease((length - x0 + 1.4 - s) / .5); return d * (1 - q) + q * (np.minimum(d, .1) * .35 - wide) + (1 - q) * .18
     m = run(K.cliff, seed, length, high, shape=slot, tris=min(940, K.limit), tint=K.tint, cover=K.turfed, back=2.8, limit=1500, tile=K.tile)
     for i in range(n): tread(K, m, g, (x0 + i * go, .02 - g.uniform(0, .05)), (x0 + i * go, wide + .12), 0, 0, 0, 'none', K.tint) if False else _riser(K, m, g, x0 + i * go, go, (i + 1) * rise, rise, wide, how)
-    _riser(K, m, g, x0 + n * go, 1.25, high - .10, rise, wide, how); m.bare = (0., length); m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
+    _riser(K, m, g, x0 + n * go, 1.25, high - .24, rise, wide, how); m.bare = (0., length); m.solid((x0 - .7, wide / 2 - .1, -.2), (1.5, wide + .2, .4)); m.deep = 1.7; return m
 
 
 def _riser(K, m, g, x, go, z, rise, wide, how):
@@ -350,14 +351,14 @@ def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, 
     def shape(a, z, d):
         last = np.zeros_like(z); f0 = np.full_like(z, -9.); f1 = way(a, 0)
         for k in range(turns): f = way(a, k); f = np.where(f > climb - .4, 99, f); last = np.where(z > f - .06, k + 1, last); f0 = np.where(z > f - .06, f, f0); f1 = np.where(z > f - .06, way(a, k + 1), f1)
-        t = np.clip((z - f0) / np.maximum(np.minimum(f1, climb) - f0, .5), 0, 1); w = (wide + .22) * (1 + .07 * np.sin(3 * a + w2) + .05 * np.sin(z * 1.7 + a)); step = np.where(last > 0, -last * (w - out) - out * (1 - ease((t - .28) / .7)), 0)
+        t = np.clip((z - f0) / np.maximum(np.minimum(f1, climb) - f0, .5), 0, 1); w = (wide + .22) * (1 + .07 * np.sin(3 * a + w2) + .05 * np.sin(z * 1.7 + a)); gone_ = last - 1 + np.mod(a - start, 2 * pi) / (2 * pi); step = -gone_ * (w - out) - np.clip(gone_ * 2.5, 0, 1) * out * (1 - ease((t - .28) / .7)) * (last > 0)      # it goes in little by little all the way round, so no wall stands where one round ends and the next begins
         near = np.exp(-((z - f0) / .9) ** 2) * (last > 0); d = d * (1 - (.72 - .42 * ease((z - climb) / 1.5) * (climb < high)) * np.clip(z / high, 0, 1) ** 1.2 * min(1, more.get('taper', .2) * 1.5)); return d * (1 - .75 * near) + step - .9 * ease((z - high + 1.5) / 1.5) ** 1.5
     gone = [(g.uniform(0, 6.28), g.uniform(.45, 1.0), climb + .2 + (high - climb) * g.uniform(.6, 1.1) * k / 9, g.uniform(.30, .85), g.uniform(-.25, .25)) for k in range(9)]; whole = shape
     def shape(a, z, d):                             # corners that have come away: each leaves a shelf and a fresh face, so no edge runs from top to bottom
         d = whole(a, z, d); near = 1. if climb < high else 0.
         for a0, w, z0, deep, tip in gone: x = np.angle(np.exp(1j * (a - a0))); d = d - deep * float(min(half)) * .36 * ease((w - np.abs(x)) / .10) * ease((z - z0 - tip * x * 2) / .18) * near
         return d
-    slim = float(min(half)) * .72; taper = more.get('taper', .35); inner = shape; shape = lambda a, z, d: np.maximum(inner(a, z, d), .8 - 1.18 * slim * (1 - taper * np.clip(z / high, 0, 1) ** 1.4) + .30 * slim * np.tanh(rugged * (d - d.mean(1, keepdims=True)) / (.30 * slim))); m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
+    slim = float(min(half)) * .72; taper = more.get('taper', .35); inner = shape; shape = lambda a, z, d: np.maximum(inner(a, z, d), .8 - 1.18 * slim * (1 - taper * np.clip(z / high, 0, 1) ** 1.4) + ease((z - climb) / 1.8) * .30 * slim * np.tanh(rugged * (d - d.mean(1, keepdims=True)) / (.30 * slim))); m = stand(C, seed, half, high, shape=shape, tint=tint, tris=tris, tile=tile, **more); V = m.face[0]; n = V.shape[1]; lean = np.asarray(more.get('lean', (0, 0)), float)
     from scipy.spatial import ConvexHull
     def hull(P): m.hulls.append(P[ConvexHull(P, qhull_options='QJ').vertices])
     m.hulls = []; side = 14; a = np.arange(n) * 2 * pi / n; mid = lambda z: lean * (max(z, 0) / high) ** 1.2
