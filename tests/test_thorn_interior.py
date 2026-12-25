@@ -39,7 +39,7 @@ class ThornInterior(unittest.TestCase):
 
     def test_rooms_are_as_full_as_such_rooms_are(self):
         sys.path.insert(0, str(S/'interior')); import full          # docs/rooms-for-furnishing.md, "How full a room is"
-        left = {'Canal25Return1', 'Canal23'} | FORT          # empty and for sale; its stairs take the floor; the fort's own session has the last four
+        left = FORT          # the fort's own session has these four; no other room is passed as bare by its use
         got = read('interior/full.json'); self.assertEqual(set(got), set(ROOMS))
         for k, (floor, walls) in got.items():
             _, f, _, w = full.MIDDLE[full.kind(k)]; self.assertTrue(k in left or floor > f-.005 and walls > w-.005, (k, floor, walls))
