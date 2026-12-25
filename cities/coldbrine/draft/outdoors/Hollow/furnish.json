@@ -1,8 +1,8 @@
 {"room": "Hollow", "kind": "ring", "about": "a mouth in the slope under the last pan, a pool of brine with a white rim, and a hole at its back", "narrow": [], "table": "8464aa6e967f",
  "things": [
-  {"id": "bag", "piece": "tied sack", "role": "store", "put": {"fills": "bag"}, "user": "Neeja", "why": "a night's things: whoever waits here has waited before", "pose": [1.9, 2.1, 0.0, 0.0], "form": "ware:TiedSack"},
-  {"id": "jar", "piece": "store barrel", "role": "store", "put": {"at": "bag", "side": "left", "gap": 0.1}, "user": "Neeja", "why": "it came down on the tide, and it is a table now", "pose": [1.18, 2.1, 0.0, 0.0], "form": "ware:OakBarrelStore"},
+  {"id": "bag", "piece": "tied sack", "role": "store", "put": {"fills": "bag"}, "user": "Neeja", "why": "a night's things: whoever waits here has waited before", "pose": [-0.975, -2.659, 0.0, 3.5256], "form": "ware:TiedSack"},
+  {"id": "jar", "piece": "store barrel", "role": "store", "put": {"at": "bag", "side": "left", "gap": 0.1}, "user": "Neeja", "why": "it came down on the tide, and it is a table now", "pose": [-0.307, -2.389, 0.0, 3.5256], "form": "ware:OakBarrelStore"},
   {"id": "jar-top", "role": "goods", "put": {"on": "jar"}, "goods": "household", "owner": "Neeja", "amount": "few", "items": ["Skyrim.esm:065C97", "Skyrim.esm:0B9BE0", "King of the Murkmire.esp:0B7A9B"], "why": "a loaf, a candle for a signal and a shell to drink from"},
-  {"id": "food", "piece": "lidded basket", "role": "store", "put": {"at": "bag", "side": "right", "gap": 0.12}, "user": "Neeja", "why": "bread, for more than one", "pose": [2.507, 2.1, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"}
+  {"id": "food", "piece": "lidded basket", "role": "store", "put": {"at": "bag", "side": "right", "gap": 0.12}, "user": "Neeja", "why": "bread, for more than one", "pose": [-1.538, -2.886, 0.0, 3.5256], "form": "King of the Murkmire.esp:08EADC"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "clear for two metres round whoever waits, and the way in to the hole"}]}

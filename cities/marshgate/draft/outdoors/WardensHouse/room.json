@@ -8,29 +8,29 @@
   147586.1,
   560.0
  ],
- "turn": -0.84881,
+ "turn": 0,
  "operator": "the wardens",
  "arrival": [
-  3.4,
-  6.75,
+  -2.819,
+  7.013,
   0.0,
-  3.1416
+  -2.2928
  ],
  "doors": [
   {
    "slot": "the way in",
    "kind": "way in",
    "position": [
-    3.4,
-    6.75,
+    -2.819,
+    7.013,
     0.0,
-    3.1416
+    -2.2928
    ],
    "arrival": [
-    3.4,
-    6.75,
+    -2.819,
+    7.013,
     0.0,
-    3.1416
+    -2.2928
    ]
   }
  ],
@@ -42,8 +42,8 @@
    "id": "hearth",
    "kind": "cook",
    "at": [
-    -2.9,
-    4.88,
+    -5.579,
+    1.049,
     0.13
    ],
    "width": 0.56,
@@ -55,8 +55,8 @@
    "id": "lamp",
    "kind": "lantern",
    "at": [
-    1.0,
-    3.65,
+    -2.078,
+    3.163,
     1.65
    ],
    "light": true,
@@ -68,10 +68,10 @@
    "role": "berth",
    "id": "bed.1",
    "position": [
-    -3.32,
-    1.8,
+    -3.545,
+    -1.302,
     0.0,
-    0.0
+    0.8488
    ],
    "extent": [
     2.05,
@@ -84,10 +84,10 @@
    "role": "berth",
    "id": "bed.2",
    "position": [
-    -1.14,
-    1.8,
+    -2.104,
+    0.334,
     0.0,
-    0.0
+    0.8488
    ],
    "extent": [
     2.05,
@@ -100,10 +100,10 @@
    "role": "berth",
    "id": "bed.3",
    "position": [
-    1.04,
-    1.8,
+    -0.664,
+    1.97,
     0.0,
-    0.0
+    0.8488
    ],
    "extent": [
     2.05,
@@ -116,10 +116,10 @@
    "role": "berth",
    "id": "bed.4",
    "position": [
-    0.1,
-    5.5,
+    -4.062,
+    3.71,
     0.0,
-    3.1416
+    -2.2928
    ],
    "extent": [
     2.05,
@@ -132,10 +132,10 @@
    "role": "berth",
    "id": "bed.free",
    "position": [
-    3.86,
-    3.6,
+    -0.151,
+    5.276,
     0.0,
-    1.5708
+    2.4196
    ],
    "extent": [
     2.05,
@@ -148,10 +148,10 @@
    "role": "chest",
    "id": "chest",
    "position": [
-    2.68,
-    1.62,
+    0.555,
+    3.082,
     0.0,
-    0.0
+    0.8488
    ],
    "extent": [
     0.78,
@@ -164,10 +164,10 @@
    "role": "hearth",
    "id": "hearth",
    "position": [
-    -2.9,
-    4.9,
+    -5.594,
+    1.062,
     0.0,
-    3.1416
+    -2.2928
    ],
    "extent": [
     1.25,
@@ -180,10 +180,10 @@
    "role": "store",
    "id": "wood",
    "position": [
-    -1.62,
-    5.62,
+    -5.288,
+    2.498,
     0.0,
-    3.1416
+    -2.2928
    ],
    "extent": [
     0.7,
@@ -196,10 +196,10 @@
    "role": "store",
    "id": "larder",
    "position": [
-    -4.05,
-    3.55,
+    -5.341,
+    -0.693,
     0.0,
-    -1.5708
+    -0.722
    ],
    "extent": [
     0.6,
@@ -212,10 +212,10 @@
    "role": "store",
    "id": "jar",
    "position": [
-    2.0,
-    5.62,
+    -2.896,
+    5.215,
     0.0,
-    3.1416
+    -2.2928
    ],
    "extent": [
     0.55,
@@ -229,13 +229,13 @@
   {
    "zone": "A",
    "lo": [
-    -4.5,
-    1.15,
+    -7.589,
+    -2.617,
     0.0
    ],
    "hi": [
-    4.5,
-    6.15,
+    2.111,
+    7.442,
     2.3
    ],
    "floor": 45.0,
@@ -263,11 +263,11 @@
    "id": "pot",
    "want": "an iron cooking pot with a lid, standing",
    "at": [
-    -2.9,
-    4.9,
+    -5.594,
+    1.062,
     0.34
    ],
-   "turn": 0.3,
+   "turn": 1.1488,
    "why": "the stew pot, on the clay",
    "spot": "cook.pot"
   },
@@ -275,44 +275,44 @@
    "id": "lamp",
    "piece": "hanging lantern",
    "at": [
-    1.0,
-    3.65,
+    -2.078,
+    3.163,
     1.35
    ],
-   "turn": 0.4,
+   "turn": 1.2488,
    "why": "tied to the pole over the middle, on a cord: seen from the road at night"
   },
   {
    "id": "spears",
    "want": "three spears, leaning",
    "at": [
-    4.32,
-    5.72,
+    -1.438,
+    7.022,
     0.0
    ],
-   "turn": 2.4,
+   "turn": -3.0344,
    "why": "in the corner by the stair"
   },
   {
    "id": "cloaks",
    "want": "a wet cloak, hung",
    "at": [
-    -1.5,
-    5.98,
+    -5.479,
+    2.826,
     1.75
    ],
-   "turn": 3.1416,
+   "turn": -2.2928,
    "why": "on the post by the fire, drying"
   },
   {
    "id": "cards",
    "want": "bone dice in a bowl",
    "at": [
-    -1.75,
-    3.9,
+    -4.083,
+    1.264,
     0.0
    ],
-   "turn": 0.2,
+   "turn": 1.0488,
    "why": "on the floor by the fire"
   }
  ],

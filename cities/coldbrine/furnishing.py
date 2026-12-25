@@ -1,6 +1,6 @@
 """What every space of both places needs to be furnished by the shared check: the blocks that stand round it, its reserved spots, its rows, and the three files written.
 
-An outdoor space is written in its own metres: z 0 on its floor, turned as it stands, with `world` and `turn` in its record."""
+An outdoor space is written in its own metres: z 0 on its floor; its record is written about the world's axes, with `world` for its middle and each thing's own turn."""
 import contextlib
 import importlib
 import io
@@ -16,6 +16,9 @@ from land import ANCHOR, HERE, U, world
 check = importlib.import_module("furnish.check")
 H = math.pi/2
 PLACE = dict(coldbrine=HERE/"draft", marshgate=HERE.parent/"marshgate"/"draft")
+
+
+r3_ = lambda q: [round(float(v), 3) for v in q]
 
 
 def spin(a):
@@ -116,11 +119,21 @@ class Space:
         x0, y0, x1, y1 = self.zone
         a = [*way[0], round(self.under(*way[0]) if way[0][2:] == () else way[0][2], 3)] if len(way[0]) == 2 else list(way[0])
         arr = [round(float(v), 3) for v in a]+[round(float(way[1]), 4)]
-        room = dict(shell=self.name, title=title, outdoors=True, about=about, world=world(*self.o, self.z), turn=round(-self.a, 5), operator=whose, arrival=arr, doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)],
-                    checks={}, views={}, lights=[], fires=self.fires, reserves=self.res, zones=[dict(zone="A", lo=[x0, y0, 0.], hi=[x1, y1, self.tall], floor=round((x1-x0)*(y1-y0), 1), headroom=min(self.tall, 3.))],
-                    uses=[], serves=list(serves), walls=[], people=self.people, held=self.held, built=dict(by=by))
+        # written about the world's own axes: the game's side places no turned space, so each thing carries its own turn
+        w = lambda p: [round(float(v), 3) for v in (*turn(p[:2], self.a), p[2])]
+        q = lambda b: round(float((b+self.a+math.pi) % math.tau-math.pi), 4)
+        res = [{**r, "position": [*w(r["position"]), q(r["position"][3])]} for r in self.res]
+        held = [{**h, "at": w(h["at"]), "turn": q(h["turn"])} for h in self.held]
+        fires = [{**f, "at": w(f["at"])} for f in self.fires]
+        solids = [(tuple(spin(self.a) @ np.array(c)), s, spin(self.a) @ Q) for c, s, Q in self.solids]
+        C = np.array([turn(p, self.a) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))])
+        lo, hi = C.min(0), C.max(0)
+        way_in = [*w(arr), q(arr[3])]
+        room = dict(shell=self.name, title=title, outdoors=True, about=about, world=world(*self.o, self.z), turn=0, operator=whose, arrival=way_in, doors=[dict(slot="the way in", kind="way in", position=way_in, arrival=way_in)],
+                    checks={}, views={}, lights=[], fires=fires, reserves=res, zones=[dict(zone="A", lo=[*r3_(lo), 0.], hi=[*r3_(hi), self.tall], floor=round((x1-x0)*(y1-y0), 1), headroom=min(self.tall, 3.))],
+                    uses=[], serves=list(serves), walls=[], people=self.people, held=held, built=dict(by=by))
         furnish = dict(room=self.name, kind=kind, about=about, things=things, left_free=[dict(id="open", at="zone:A", why=free), *left])
-        write(PLACE[self.place]/"outdoors"/self.name, room, furnish, self.solids, self.name)
+        write(PLACE[self.place]/"outdoors"/self.name, room, furnish, solids, self.name)
         self.record = dict(title=title, whose=whose, about=about, arr=arr)
         return self
 

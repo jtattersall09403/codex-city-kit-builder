@@ -1,8 +1,8 @@
 {"room": "OlderMouth", "kind": "ring", "about": "a cut in the hill, with bent props and nobody's tools", "narrow": [], "table": "8464aa6e967f",
  "things": [
-  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "stuff"}, "user": "the overseer", "why": "rotten; wedges and a rusted lamp", "pose": [4.2, -0.92, -0.011, 3.1416], "form": "ware:OpenCrate"},
-  {"id": "coil", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.15}, "user": "the overseer", "why": "grey, and it breaks in the hand", "pose": [3.468, -0.92, -0.011, 3.1416], "form": "ware:RopeCoil"},
-  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"at": "coil", "side": "right", "gap": 0.15}, "user": "the overseer", "why": "empty, and white inside", "pose": [2.713, -0.92, -0.011, 3.1416], "form": "ware:OakBarrelStore"},
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "stuff"}, "user": "the overseer", "why": "rotten; wedges and a rusted lamp", "pose": [-4.287, 0.327, -0.011, 0.1396], "form": "ware:OpenCrate"},
+  {"id": "coil", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.15}, "user": "the overseer", "why": "grey, and it breaks in the hand", "pose": [-3.562, 0.429, -0.011, 0.1396], "form": "ware:RopeCoil"},
+  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"at": "coil", "side": "right", "gap": 0.15}, "user": "the overseer", "why": "empty, and white inside", "pose": [-2.814, 0.534, -0.011, 0.1396], "form": "ware:OakBarrelStore"},
   {"id": "cask-top", "role": "goods", "put": {"on": "cask"}, "goods": "tools", "owner": "the overseer", "amount": "few", "items": ["Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:05CAE1", "Skyrim.esm:0B9BE0"], "why": "a chisel, a hammer and a cold candle"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way in"}]}
