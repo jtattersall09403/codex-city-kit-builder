@@ -1,10 +1,10 @@
 # Coldbrine Mine and Marshgate Watch: work log
 
-At 90 or over: 0 of 6
+At 90 or over: 6 of 6
 
 (The six: Coldbrine's outside, its Hut, Mine, PanHouse and Shed, and Marshgate's outside.)
 
-Per cent stands against 90, which is the mark for handing over.
+Per cent stands against 90, which is the mark for handing over. It is my own count. At their last reading the reader called 14 of the 45 pictures good and 31 basic, none broken.
 
 | Item | Per cent | What is missing | Commit |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Small marks that the readers named. None is a hole, a missing side, a floating p
 
 - **The mine:** the walls are patched in squares where two rock pictures meet; rock pictures stretch over the largest facets; track pits read as post holes; the windlass has no crank; heaps of rock carry the crack picture; one stair's treads are hard to read; the crab's ring wall is smooth.
 - **The pans:** the paving's outer edge is straight.
-- **The pan-house:** the drips under the beams repeat.
+- **The pan-house:** the salt under the beams repeats and has a straight upper edge; the salt on the rims is thick and faceted; the rivets are flat; the hearth's bed is smooth with little ash; the chimney's outline is smooth; the vault bends in flats; the floor shows no trodden track.
 - **The yard:** the ground carries no ruts, since the ground is the game's own; the props of the pan-house stand at one spacing.
-- **The hedge:** from afar its top is even; the root arches are one kind; its body shows between the sprays close to.
+- **The hedge:** from afar its top is even; the root arches are one kind, some with a hard bend; no wet band where roots stand in the water; its body shows between the sprays close to.
 - **The wardens' stair:** its far rope runs into the leaves.

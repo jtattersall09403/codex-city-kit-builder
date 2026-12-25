@@ -124,14 +124,22 @@ def pan(M, R, g, i, x):
         c = x+s*(w/2-.13)
         Q = [(c-.20, y-d/2-.05), (c+.20, y-d/2-.02), (c+.19, y+d/2+.06), (c-.19, y+d/2+.02)]
         h = top-.30
+        cap = []
         for k in range(4):
             a, b = Q[k], Q[(k+1) % 4]
             n = max(1, round(math.dist(a, b)/.6))
             G = np.array([[(a[0]+(b[0]-a[0])*t/n+.012*math.sin(t*3+z*9), a[1]+(b[1]-a[1])*t/n, z) for z in (-.05, h*.5, h)] for t in range(n+1)])
+            cap += list(G[:-1, 2])
             nn = np.array([b[1]-a[1], a[0]-b[0], 0])
             f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ nn < 0
             hot = SOOT*2.2 if (k == 1 and s < 0 or k == 3 and s > 0) else np.array((.62, .58, .54))
             M.grid(WALL, G, np.array([[(t*.15+i*.3+k*.2, z/4.) for z in (0, h*.5, h)] for t in range(n+1)]), np.array([.55, .8, 1.])[None, :, None]*hot*np.ones((n+1, 1, 1)), True, flip=bool(f))
+        mid = np.array([c, y, h+.004])                     # its top: the tray lies on the inner half, the rest is seen from above
+        for k, q in enumerate(cap):
+            t = [q, cap[(k+1) % len(cap)], mid]
+            if np.cross(t[1]-t[0], t[2]-t[0])[2] < 0:
+                t = t[::-1]
+            M.tris(WALL, t, [(v[0]/4.+i*.3, v[1]/4.) for v in t], [(.60, .56, .52)]*3)
         M.solid((c, y, h/2), (.40, d+.1, h))
         lump(M, R, (c+R.uniform(-.05, .05), y-d/2-.12, .0), R.uniform(.16, .3), .07)
     M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
