@@ -6,6 +6,7 @@
     cover.shingles(m, lambda u, t: point, W)                    # split shingles on any roof shape
     cover.reed_wall(m, a, b, z0, 2.1, S)    cover.mat(m, a, b, z0, .9, S)    cover.wattle(m, a, b, z0, z1, S, wood)
     cover.boards(m, corner, along, across, 4., 3., z, wood)     cover.moss(m, points, 'Moss')
+    cover.mat_over(m, corners, S, sag=.1, fringe=.14)           cover.boards_over(m, outline, along, z, wood)      # on any outline
 
 Each was the best of what the cities had made (tools/solved.py list). `python tools/solved.py check <city>` fails a kit that lays one of these
 sheet rows by hand. What stays yours: outline, pitch, thickness, course, colours (sheets/fibre.py Fibre), wear (lite/weather.py), what ties it.
@@ -298,8 +299,49 @@ def mat(m, a, b, z0, high, stock, col=1., both=True, lean=0., seed=0, row='mat',
             _sheet(m, stock.mat, [P(s, i/k), P(e, i/k), P(e, (i+1)/k), P(s, (i+1)/k)], [(f+s*L/2, va), (f+e*L/2, va), (f+e*L/2, vb), (f+s*L/2, vb)], c, [*o, 0.], .7 if both else None)
 
 
-def wattle(m, a, b, z0, z1, stock, wood, gap=.32, col=1., seed=0, ragged=.09):
-    """Stakes with split withies passed before one and behind the next, each course the other way about, the top left ragged. About 130 triangles a square metre."""
+def _net(q, S, T):
+    s, t = np.meshgrid(S, T); s, t = s[..., None], t[..., None]; q = np.asarray(q); return (1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])
+
+
+def _skins(m, stock, P, UV, col, thick, under, out=(0, 0, 1), shut=None):
+    """The two faces of one sheet of cloth, `thick` apart. out: the way its upper face looks. shut: the row where they meet, against another sheet."""
+    N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9); up = (N @ np.asarray(out)).mean() >= 0; N = N if up else -N; col = np.broadcast_to(np.asarray(col), (*P.shape[:2], 3))
+    H = np.full((len(P), 1, 1), thick/2); H[[] if shut is None else [shut]] = 0
+    for s, k in ((1, 1.), (-1, under)): Q = P+N*s*H; flip = np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ N[0, 0]*s < 0; m.grid(stock.mat, Q, UV, col*k, True, flip=bool(flip))
+
+
+def _spike(m, a, b, r, stock, g, col):
+    """One loose reed: three sides to a point."""
+    f, x, y = craft.frame(a, b); p = [a+(x*math.cos(t)+y*math.sin(t))*r for t in (0, math.tau/3, 2*math.tau/3)]; h, t = g.random(), g.uniform(.05, .9); uv = [(h, float(stock.v('reed', t))), (h, float(stock.v('reed', t+.04))), (h+.12, float(stock.v('reed', t)))]
+    for i in range(3):
+        q = [p[i], p[(i+1) % 3], b]
+        if np.cross(q[1]-q[0], q[2]-q[0]) @ (q[0]+q[1]-2*a) < 0: q = [q[1], q[0], q[2]]
+        m.tris(stock.mat, q, uv, col)
+
+
+def mat_over(m, outline, stock, sag=0., fringe=.14, hem=True, thick=.034, col=.9, out=None, seed=0):
+    """The mat of `mat` over any four corners or any bent grid, flat, sloped or hung: two skins, a rolled hem of twisted reed round it, and along its last edge the loose reed ends nobody trimmed.
+
+    outline: four corners (top left, top right, bottom right, bottom left), or a grid of points, rows down it. out: which way
+    its better face looks; a hanging takes -y, a floor or an awning up. fringe: how long the loose ends are, 0 for a trimmed mat."""
+    P, g = np.asarray(outline, float), np.random.default_rng(seed)
+    if P.ndim == 2:
+        w, d = np.linalg.norm(P[1]-P[0]), np.linalg.norm(P[3]-P[0]); S, T = np.linspace(0, 1, max(2, round(w/.42))+1), np.linspace(0, 1, max(2, round(d/.42))+1); P = _net(P, S, T); s, t = S[None], T[:, None]; soft = np.sin(np.pi*t)*np.sin(np.pi*s); P[..., 2] -= sag*(4*s*(1-s)*.55*(.3+.7*np.sin(np.pi*t))+.45*np.sin(np.pi*t))
+        way = np.cross(P[-1, 0]-P[0, 0], P[0, -1]-P[0, 0]); way /= np.linalg.norm(way); P += way*(.02*np.sin(5*s+3*t+seed)*soft)[..., None]*(1 if abs(way[2]) < .9 or sag else .3)
+    out = np.asarray(out if out is not None else ((0, 0, 1.) if abs(np.cross(P[-1, 0]-P[0, 0], P[0, -1]-P[0, 0])[2]) > 1e-3 else (0, -1., 0)))
+    wide = stock.tall('mat'); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2).mean(1))]; folds = [k*wide for k in range(1, int(d[-1]/wide)+1) if d[-1]-k*wide > .02]          # where the picture turns back there is a row of points, or it smears
+    at = np.array(sorted([*[q for q in d if all(abs(q-f) > .03 for f in folds) or q in (0, d[-1])], *folds])); P = np.stack([np.stack([np.interp(at, d, P[:, j, k]) for k in range(3)], -1) for j in range(P.shape[1])], 1); n, c = P.shape[0]-1, P.shape[1]-1
+    w = np.concatenate([np.zeros((n+1, 1)), np.cumsum(np.linalg.norm(np.diff(P, axis=1), axis=2), 1)], 1); UV = np.stack([w/stock.metres+g.random(), stock.v('mat', .02+.96*np.abs((np.broadcast_to(at[:, None], w.shape)/wide+1) % 2-1))], -1)
+    i, j = np.mgrid[:n+1, :c+1]; cloud = 1+.10*np.sin(i*1.7+j*2.3+seed)+.06*np.sin(j*4.1-i); _skins(m, stock, P, UV, col*cloud[..., None]*np.ones(3), thick, .70, out)
+    if hem: craft.rope(m, [*P[:, 0], *P[-1, 1:], *P[-2::-1, -1], *P[0, -2::-1]], thick*.80, stock, 'rope', sides=4, col=.8, tail=False)
+    if fringe:
+        down = P[-1]-P[-2]; down /= np.linalg.norm(down, axis=1)[:, None]
+        for _ in range(int(w[-1, -1]/.085)): t = g.uniform(0, c-.001); j = int(t); a = P[-1, j]+(P[-1, j+1]-P[-1, j])*(t-j); q = down[j]+[g.uniform(-.3, .3), g.uniform(-.3, .3), -.35 if abs(down[j][2]) > .2 else 0]; _spike(m, a-down[j]*.03, a+craft.unit(q)*fringe*g.uniform(.35, 1.3), .008, stock, g, g.uniform(.6, 1.))
+
+
+def wattle(m, a, b, z0, z1, stock, wood, gap=.32, col=1., seed=0, ragged=.09, broken=0.):
+    """Stakes with split withies passed before one and behind the next, each course the other way about, the top left ragged.
+    broken: the share of withies snapped off part way. 470 triangles a square metre, 300 with a gap of .42."""
     a, b = np.array(a, float)[:2], np.array(b, float)[:2]
     L = np.hypot(*(b-a))
     u = (b-a)/L
@@ -319,11 +361,15 @@ def wattle(m, a, b, z0, z1, stock, wood, gap=.32, col=1., seed=0, ragged=.09):
         lift = g.uniform(-.008, .008, len(S))
         t0, tone = g.uniform(0, .45), col*np.array((1, .95, .84))*g.uniform(.62, 1.04)
         va, vb = stock.v('bark', t0), stock.v('bark', t0+.5)
-        for i in range(len(S)-1):
+        whole = range(len(S)-1)
+        if broken and g.random() < broken:
+            i = int(g.integers(2, len(S)-2))
+            whole = range(i) if g.random() < .5 else range(i, len(S)-1)
+        for i in whole:
             p, q = ((S[j], way[j]*.034, z+lift[j]) for j in (i, i+1))
             c = [tone*(.72+.28*w) for w in (way[i], way[i+1])]
             for t, w in ((.011, 1), (-.011, -1)):
-                craft._quad(m, stock.mat, [at(p[0], p[1]+t, p[2]), at(q[0], q[1]+t, q[2]), at(q[0], q[1]+t*.3, q[2]+h), at(p[0], p[1]+t*.3, p[2]+h)], [(S[i]/2, va), (S[i+1]/2, va), (S[i+1]/2, vb), (S[i]/2, vb)], [c[0]*.8, c[1]*.8, c[1], c[0]], [np.array([*(o*w), .25])]*4)
+                craft._quad(m, stock.mat, [at(p[0], p[1]+t, p[2]), at(q[0], q[1]+t, q[2]), at(q[0], q[1], q[2]+h), at(p[0], p[1], p[2]+h)], [(S[i]/2, va), (S[i+1]/2, va), (S[i+1]/2, vb), (S[i]/2, vb)], [c[0]*.8, c[1]*.8, c[1], c[0]], [np.array([*(o*w), .25])]*4)
         z += h*.92
         k += 1
 
@@ -355,6 +401,26 @@ def boards(m, corner, along, across, length, width, z, stock, wide=.24, thick=.0
             craft._quad(m, stock.mat, [p-W-H, p+W-H, p+W+H, p-W+H], [(u0, stock.v('end', .3)), (u0+wd/k, stock.v('end', .3)), (u0+wd/k, stock.v('end', .7)), (u0, stock.v('end', .7))], t*.95, [f*s]*4)
         if under:
             craft._quad(m, stock.mat, [a-W-H, b-W-H, b+W-H, a+W-H], [(u0, va), (u0+L, va), (u0+L, vb), (u0, vb)], t*.42, [-q]*4)
+
+
+def boards_over(m, g, u, z, stock, w=.24, thick=.05, col=.92, over=(.0, .07), gap=.013, seed=0, under=True, new=.08):
+    """The boards of `boards` over any shapely outline: split boards laid along u over any outline g (metres, flat), top at z: no two of one width, tone or length, the odd one new, cut to the outline where it is not square to them."""
+    import shapely
+    from shapely.geometry import box
+    r = np.random.default_rng(seed); u = craft.unit(np.r_[u, 0.][:2]); v = np.array([-u[1], u[0]]); R = np.stack([u, v]); q = shapely.transform(g, lambda P: P @ R.T); x0, y0, x1, y1 = q.bounds; n = max(1, round((y1-y0)/w)); c = r.uniform(.78, 1.24, n); c = y0+np.r_[0, np.cumsum(c)]/c.sum()*(y1-y0)
+    for i in range(n):
+        for p in shapely.get_parts(q & box(x0-1, c[i]+gap/2, x1+1, c[i+1]-gap/2)):
+            if p.geom_type != 'Polygon' or p.area < .004: continue
+            a, _, b, _ = p.bounds; square = p.area > .995*(b-a)*(p.bounds[3]-p.bounds[1]); lo, hi = p.bounds[1], p.bounds[3]
+            P = np.asarray([(a-r.uniform(*over), lo), (b+r.uniform(*over), lo), (b, hi), (a, hi)]) if square else np.array(shapely.orient_polygons(p).exterior.coords)[:-1]
+            if square: P[2, 0], P[3, 0] = P[1, 0]+r.uniform(-.004, .004), P[0, 0]+r.uniform(-.004, .004)
+            h = z+r.uniform(-.006, .006); tilt = r.uniform(-.004, .004, 2); H = h+tilt[0]*(P[:, 0]-a)/max(b-a, 1e-6)+tilt[1]*(P[:, 1]-lo)/(hi-lo); T = np.column_stack((P @ R, H)); B = T-[0, 0, thick]; k = col*(r.uniform(.72, 1.03) if r.random() > new else 1.26); row = f'board{int(r.integers(4))}'; u0 = r.random(); k0 = r.uniform(0, max(.001, .94-min(.94, (hi-lo)/stock.tall(row)))); s = min(.94, (hi-lo)/stock.tall(row)); uv = np.column_stack((u0+P[:, 0]/stock.metres, stock.v(row, .03+k0+s*(P[:, 1]-lo)/(hi-lo))))
+            m.poly(stock.mat, T, uv, k)
+            if under: m.poly(stock.mat, B[::-1], uv[::-1], .45*k)
+            for j in range(len(P)):
+                o = (j+1) % len(P); d = P[o]-P[j]; L = math.hypot(*d)
+                if L < 1e-4: continue
+                cut = abs(d[0]) < .5*L; e = [float(stock.v('end' if cut else 'edge', y)) for y in ((.35, .62) if cut else (.1, .5))]; m.quad(stock.mat, B[j], B[o], T[o], T[j], [(u0+P[j, 0]/2, e[0]), (u0+P[j, 0]/2+L/stock.metres, e[0]), (u0+P[j, 0]/2+L/stock.metres, e[1]), (u0+P[j, 0]/2, e[1])], (.95 if cut else .62)*k)
 
 
 def moss(m, points, mat, seed=0, long=(.35, 1.1), wide=(.30, .55), col=1.):
