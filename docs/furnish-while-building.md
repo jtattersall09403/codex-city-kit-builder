@@ -1,5 +1,9 @@
 # Furnish a room while you build it
 
+**A space is finished before the next one is begun.** Built, furnished, dressed, its loose things in place, looked at: then the next row of `order.json`. `python tools/furnished.py check <city>` fails on a space that is built and bare, and so do the export, the viewer of rooms, the hand-over and the check before a push.
+
+An outdoor space is written about the world's own axes: `turn` in its `room.json` is 0, and a thing that stands askew has a turn of its own.
+
 You write `furnish.json` beside `room.json`: the furniture that makes the room what it is, each piece placed by what it stands by. You never write a position. `kits/core/furnish/put.py` works out every position from the room's solids, and `check.py` says in a few seconds what is wrong. skyrim-argonia then works the same positions out again on the drawn triangles, lets each piece down until it touches, proves the room once, lays out the small goods and writes the game's rows. A fault found there comes back to you as one line.
 
 All sizes are metres. Left and right on a wall are yours as you look at that wall.
@@ -62,7 +66,7 @@ A row has exactly one of the eight words in bold.
 | --- | --- | --- |
 | **`against`**: `n`, `e`, `s`, `w`, or the `use` of a wall kept bare | `in`: a part of the room (needed with n, e, s, w). `along`: `left`, `middle`, `right` or a share from 0 to 1. Or `beside`: a piece or part, with `to`: `left` or `right`, and `gap` | Its back to that wall, facing the room, on the part's free length |
 | **`corner`**: `ne`, `nw`, `se`, `sw` | `in`, `back`: which of the two walls is behind it, `gap` | In that corner |
-| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past | On the reserved spot, facing as it does. A bed's way: `berth` |
+| **`fills`**: a reserve's `id` | `head`: `left`, for a bed's head on the left of someone standing at its wall and looking into the room; without it the head is on the right. `back`: up to 0.3, nearer the wall behind it, for the way past. `slide`: up to 0.3 along the wall, off a post that stands into the spot | On the reserved spot, facing as it does. A bed's way: `berth` |
 | **`at`**: a piece, a reserve or `door-1` | `side`: `front`, `back`, `left`, `right`. `gap`. `slide`: -1 to 1 along that side. `faces`: `it`, `away`, `same` | Beside it. A seat faces what it is at unless you say otherwise |
 | **`on`**: a piece with a top, or a reserve with something built on it | `where`: two shares, left to right and front to back. `board`: which shelf, from 0 at the foot. `turn` in degrees | On its top. A cooking pot goes `on` the fire's `light` |
 | **`hung`**: as `against` | the same, and `height`: its middle over the floor | On the wall. It is moved along to where wall is behind all of its back: an arch, a window bay or a corner behind part of it is a fault, so ask for a length that has whole wall |
@@ -89,7 +93,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 
 **Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Pieces of the kind `store` look like stores and do not open.
 
-**Small things.** Do not list loaves, cups or bottles. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
+**Small things.** You choose them. Look them up by name in the list of the game's own loose things, `python tools/furnished.py held [WORD] [--kind food] [--wide .3]`, and put the ids of what lies there in `items`: `"items": ["Skyrim.esm:0B9BDC", "Skyrim.esm:064B2E"]`. The list has each thing's name, kind and true size (`kits/core/furnish/held.json`). A thing that must be there for the story of the room is on it once; a kind of which there are many is on it once and `amount` says how many. You never write a position. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
 
 - `put: {"on": "bench"}` fills a top, every board of a shelf.
 - `put: {"against": "e", "in": "zone:A", "along": 0.2}` with `wide: 1.5` fills a metre and a half of floor along that wall with jars, baskets, sacks and crates.
@@ -103,7 +107,7 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 | `fuel` | the floor |
 | `clothes` | a wall |
 
-**Whose room it is shows in the words of `why`.** The code reads the `why` of each goods row and lays the things it speaks of first, in sight along the top, with fewer of the general kind beside them. "Two knives, a boot and an apple by the lamp" puts those there; "what is left of the week" puts only the general kind. So a room's story is told in plain things: write three or four on each row, others on the next row, and let no two rooms tell the same. `kits/core/furnish/words.json` lists the words: `held` are laid, `none` have no loose piece, and the check says which rows speak of one. Where such a thing makes the room (a carter's collars, a weaver's yarn), make it as a fixed thing: hung, stacked or tied, with `made` and `fixed`.
+**Whose room it is shows in the words of `why`.** The code lays what `items` lists, then reads the `why` of the row and lays the things it speaks of, in sight along the top, with fewer of the general kind beside them. "Two knives, a boot and an apple by the lamp" puts those there; "what is left of the week" puts only the general kind. So a room's story is told in plain things: write three or four on each row, others on the next row, and let no two rooms tell the same. `kits/core/furnish/words.json` lists the words: `held` are laid, `none` have no loose piece, and the check says which rows speak of one. Where such a thing makes the room (a carter's collars, a weaver's yarn), make it as a fixed thing: hung, stacked or tied, with `made` and `fixed`.
 
 **What the code adds, so that you never write it.** Before each who has a seat at a table, a dish and a cup, and food in the middle they share. By each bed, a basket or a box of the sleeper's, a light and a small thing of theirs. Pieces of one word in more than one shape, so that two jars side by side differ, and no two of the same goods side by side on a top.
 
@@ -152,7 +156,7 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 `table.json` holds our own measurements of each piece: its outline between a few heights, drawn one to four centimetres outside the shape, never inside it; its flat tops with the room over each; the side it is used from and where a person stands; a chest's lid. It is written by skyrim-argonia (`python -m tools.places.placing table`) and never by hand. Its `digest` is written into your file, and the check says so when the table has changed since. Ask there for a piece you miss.
 
-`loose.json` gives the size of every held food, ingredient, hide, gem, ingot and piece of clutter a player can take, by kind: how many there are, the middle size, the largest, and each one. Use it to give a stall top, a shelf or a rack its depth and the room over it. A `goods` row still says only the kind and how full.
+`loose.json` gives the size of every held food, ingredient, hide, gem, ingot and piece of clutter a player can take, by kind: how many there are, the middle size, the largest, and each one. Use it to give a stall top, a shelf or a rack its depth and the room over it. A `goods` row says the kind, how full, and in `items` which things.
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
 

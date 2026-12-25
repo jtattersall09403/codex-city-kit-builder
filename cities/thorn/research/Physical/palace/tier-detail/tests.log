@@ -1,0 +1,12 @@
+test_actual_pylon_open_bore (test_palace_tier.PalaceTier.test_actual_pylon_open_bore) ... ok
+test_door_and_occupied_alternate_gallery (test_palace_tier.PalaceTier.test_door_and_occupied_alternate_gallery) ... ok
+test_envelopes_and_budget (test_palace_tier.PalaceTier.test_envelopes_and_budget) ... ok
+test_fanlights_pylon_belts_and_rail_apertures (test_palace_tier.PalaceTier.test_fanlights_pylon_belts_and_rail_apertures) ... ok
+test_floor_deck_and_roof_supported (test_palace_tier.PalaceTier.test_floor_deck_and_roof_supported) ... ok
+test_invalid_envelopes (test_palace_tier.PalaceTier.test_invalid_envelopes) ... ok
+test_side_stair_treads_turn_and_guards (test_palace_tier.PalaceTier.test_side_stair_treads_turn_and_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.662s
+
+OK

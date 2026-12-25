@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:44 UTC** · Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
+**2026-12-21 19:31 UTC** · Eighteen matched camera pairs and NIF readback confirm rear blade collision and corrected lintel grain. Loose ties, shrine seams and daylight through plaster remain open.
 
-![Latest workshop render](../research/Physical/merchant/cistern/water.jpg)
+![Latest workshop render](../research/Physical/street-20261221/Standard/Line-0.jpg)
 
 **Next checks**
 
-- L1-01 · Complete measured merchant west cap, palace ornament and shrine gilt stages; verify Fort stock actual Skyrim readback, Dres fixed reading desk and reusable support anchors. Apply already-tested cistern, sheltered link and roofing variants together in one sample and recheck exact route, light, readback and plan fit. Build lined overflow and gravity feed from the trial cistern into the rill about 7.84m from centre, survey excavation under the graded city and verify openings, contact, paths and runtime handoff; correct full palette, carving and mid switches. Recheck remaining culture families with fresh studies before Level 2.
+- L1-01 · Repair plaster daylight holes and reed bindings. Register shrine relief seams and check both slopes at both widths. Recheck native and camera evidence. Keep overview.png at 440bac5c fixed. Correct the district against it and measure a more distant western hill fort against rain-inlet. Survey 28 frontage conflicts and resolve WestRim section, actual saltrice earthworks and terrace returns. Load the wall fittings and check occupied projection and bearing. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
+[Street 20261221](../research/Physical/street-20261221/README.md) · [attachments.json](../research/Physical/street-20261221/attachments.json) · [Native](../research/Physical/street-20261221/native/README.md) · [Shrine](../research/Physical/street-20261221/shrine/README.md) · [Line-0.jpg](../research/Physical/street-20261221/Standard/Line-0.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,10 +26,10 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/cistern/REPORT.md) | Study | [90%](../research/Physical/L1-01/) |
-| L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
-| L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
-| L1-04 · Export and collision | Pending | — |
+| [L1-01 · Cultural references and scale](../research/Physical/street-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
+| [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
+| [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
 | L1-05 · Harbour and land | Pending | — |
 | L1-06 · Masonry, dressed work and metal | Pending | — |
 
@@ -63,74 +63,74 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
 
-**2026-12-21 14:44 UTC** · 0/22 at target
+**2026-12-21 19:31 UTC** · 0/22 at target
 
-Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
+Eighteen matched camera pairs and NIF readback confirm rear blade collision and corrected lintel grain. Loose ties, shrine seams and daylight through plaster remain open.
 
-[REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
+[Street 20261221](../research/Physical/street-20261221/README.md) · [attachments.json](../research/Physical/street-20261221/attachments.json) · [Native](../research/Physical/street-20261221/native/README.md) · [Shrine](../research/Physical/street-20261221/shrine/README.md) · [Line-0.jpg](../research/Physical/street-20261221/Standard/Line-0.jpg)
 
-**2026-12-21 14:33 UTC** · 0/22 at target
+**2026-12-21 19:24 UTC** · 0/22 at target
 
-Proved the first occupied palace tier and pylon with eleven walking destinations, repaired the sheltered merchant link with actual 51.2mm window clearance and preserved pack checks, and built floor-founded Dres interior jambs plus matched near/mid clay pavement. Three room variants and Gideon default stock regressions pass. Further detailing, western link cap, actual district, furnishings and runtime remain open.
+Tested six wall fittings, shelf volumes and three street families across 23 matched views. All 150 foot probes meet the floor. Rear collision and mid grain need correction. Provisional rooms remain blocked.
 
-[Tier](../research/Physical/palace/tier/README.md) · [receipt.json](../research/Physical/palace/tier/receipt.json) · [attachments.json](../research/Physical/palace/tier/attachments.json) · [review.md](../research/Physical/merchant/sheltered/review.md) · [bearings.json](../research/Physical/merchant/sheltered/bearings.json) · [attachments.json](../research/Physical/merchant/sheltered/attachments.json) · [Dresreveals](../research/Physical/L1-01/Indoor/DresReveals/README.md) · [measurements-assertions.json](../research/Physical/L1-01/Indoor/DresReveals/measurements-assertions.json) · [attachments.json](../research/Physical/L1-01/Indoor/DresReveals/attachments.json) · [main-stair.jpg](../research/Physical/palace/tier/main-stair.jpg)
+[Stock Batches 20261221](../research/Physical/stock-batches-20261221/README.md) · [attachments.json](../research/Physical/stock-batches-20261221/attachments.json) · [Native](../research/Physical/stock-batches-20261221/native/README.md) · [Contacts](../research/Physical/stock-batches-20261221/furnishing/contacts/README.md) · [Walls-0.jpg](../research/Physical/stock-batches-20261221/furnishing/v3/Walls-0.jpg)
 
-**2026-12-21 14:24 UTC** · 0/22 at target
+**2026-12-21 19:12 UTC** · 0/22 at target
 
-Moved StoneMarket beside the eastern stilt deck, authored court and protected existing WaterGate route, retained all mapped roles; exact merchant mesh recheck and plan tests pass. First reusable Velothi crown/drum trial passes near/mid/collision routes and roof probes at three scales; surface finish, deeper carvings, site and runtime still open.
+Retired the compact city. Rebuilt the district model from 17 clean inputs and checked 45 annex seam stations. The isolated fort and 20 proposed field basins are visible. Terrain, street connections and room construction remain open.
 
-[Blocks](../blocks/README.md) · [eastern.png](../blocks/eastern.png) · [matches.json](../blocks/eastern-review/matches.json) · [shore-wide-fit.json](../blocks/alternatives/shore-wide-fit.json) · [Velothi](../research/Physical/velothi/README.md) · [receipt.json](../research/Physical/velothi/receipt.json) · [attachments.json](../research/Physical/velothi/attachments.json) · [front-near.jpg](../research/Physical/velothi/front-near.jpg)
+[Rebuild 20261221](../research/Physical/rebuild-20261221/README.md) · [attachments.json](../research/Physical/rebuild-20261221/attachments.json) · [report.json](../research/Physical/rebuild-20261221/verification/report.json) · [Edges](../research/Physical/rebuild-20261221/edges/README.md) · [regional.png](../research/Physical/rebuild-20261221/regional.png)
 
-**2026-12-21 14:10 UTC** · 0/22 at target
+**2026-12-21 18:53 UTC** · 0/22 at target
 
-Corrected the district and blueprint to the exact owner-selected 440bac5 overview, expanded the palace and waterfront, retained separate hill fort and all named uses; exact widened sample and revised protected contacts pass. Grid-six scoped pack passes readback with unchanged lights and geometry. Skyline, actual terrain joins, nine displaced uses and other cultural/indoor families remain open.
+Surveyed all 52 old rooms, six paired exterior views and 290 stock classes. Changed 27 roof proxies in the expanded plan trial. Resolve the overlapping stilt eaves before use.
 
-[Blocks](../blocks/README.md) · [district.json](../blocks/district.json) · [development-study.txt](../blocks/development-study.txt) · [development-input.png](../blocks/development-input.png) · [district.png](../blocks/district.png) · [massing.png](../blocks/massing.png) · [review.md](../research/Physical/merchant/wide/review.md) · [revised-plan.json](../research/Physical/merchant/wide/revised-plan.json) · [packed-grid6.json](../research/Physical/merchant/wide/packed-grid6.json) · [attachments.json](../research/Physical/merchant/wide/attachments.json) · [street.jpg](../research/Physical/merchant/wide/street.jpg)
+[Sweeps 20261221](../research/Physical/sweeps-20261221/README.md) · [attachments.json](../research/Physical/sweeps-20261221/attachments.json) · [Stock](../research/Physical/sweeps-20261221/stock/README.md) · [Roof](../research/Physical/sweeps-20261221/roof/README.md) · [Market-full.jpg](../research/Physical/sweeps-20261221/city/Market-full.jpg)
 
-**2026-12-21 13:58 UTC** · 0/22 at target
+**2026-12-21 18:42 UTC** · 0/22 at target
 
-Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
+Surveyed 64 city plot entries and traced five visual references. The hanging fits and the pane grids agree except along worn edges. Correct the rear seam while checking the roof profiles and wider stock.
 
-[REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
+[Tally 20261221](../research/Physical/dres-section/tally-20261221/README.md) · [attachments.json](../research/Physical/dres-section/tally-20261221/attachments.json) · [Native](../research/Physical/dres-section/tally-20261221/native/README.md) · [City Identity 20261221](../research/Physical/city-identity-20261221/README.md) · [Bay-0.jpg](../research/Physical/dres-section/tally-20261221/game/Bay-0.jpg)
 
-**2026-12-21 13:50 UTC** · 0/22 at target
+**2026-12-21 18:19 UTC** · 0/22 at target
 
-Joined stepped shops and stair pass both meshes; 12 lights retained. Widened candidate sees the stair and tower across 1.15 m, with 17 stations clear. Terrain, mid materials and actual corrected overview plan remain open.
+A writing counter fits the new Canal25 wall schedule. All 561 writing surface checks pass. Correct the mismatched glazing and fit the wall hanging next.
 
-[Landing](../research/Physical/merchant/landing/README.md) · [views.json](../research/Physical/merchant/landing/views.json) · [packed.json](../research/Physical/merchant/landing/packed.json) · [pairs.json](../research/Physical/merchant/landing/pairs.json) · [back-pairs.json](../research/Physical/merchant/landing/back-pairs.json) · [landing.json](../research/Physical/merchant/landing/landing.json) · [widen.json](../research/Physical/merchant/landing/widen.json) · [setback.json](../research/Physical/merchant/landing/setback.json) · [flags.json](../research/Physical/merchant/landing/flags.json) · [site-inputs.json](../research/Physical/merchant/landing/site-inputs.json) · [street.jpg](../research/Physical/merchant/landing/street.jpg)
+[Bay 20261221](../research/Physical/dres-section/bay-20261221/README.md) · [attachments.json](../research/Physical/dres-section/bay-20261221/attachments.json) · [Workbay](../research/Physical/dres-section/checks/workbay/README.md) · [Wall Use 20261221](../research/Physical/wall-use-20261221/README.md) · [Bay-0.jpg](../research/Physical/dres-section/bay-20261221/game/Bay-0.jpg)
 
-**2026-12-21 13:16 UTC** · 0/22 at target
+**2026-12-21 18:05 UTC** · 0/22 at target
 
-The three eastern shops fit inside the south edge with stepped backs in plan. Verified all 12 fittings on the original street. Five mid-distance paving shapes exceeded four lights. Splitting them cleared the box and vertex tests. Street connections, skyline and runtime checks remain open.
+Canal25 wall relief now fits the room, and 94 paving samples keep their texture positions. The shelf grain follows its boards in both exported cuts. Survey the actual street walls and check the work bay next.
 
-[Lamps](../research/Physical/merchant/lamps/README.md) · [zooms.jpg](../research/Physical/merchant/lamps/zooms.jpg) · [east.json](../research/Physical/merchant/lamps/east.json) · [packed.json](../research/Physical/merchant/return/packed.json) · [before.json](../research/Physical/merchant/lamps/before.json) · [views.json](../research/Physical/merchant/lamps/views.json) · [pairs.json](../research/Physical/merchant/lamps/pairs.json) · [cost.json](../research/Physical/merchant/return/cost.json) · [east.jpg](../research/Physical/merchant/lamps/east.jpg)
+[Stone 20261221](../research/Physical/dres-section/stone-20261221/README.md) · [attachments.json](../research/Physical/dres-section/stone-20261221/attachments.json) · [seat.json](../research/Physical/dres-section/checks/native/seat.json) · [Grain 20261221](../research/Physical/L1-01/Indoor/DresLedgerShelf/grain-20261221/README.md) · [Control-0.jpg](../research/Physical/dres-section/stone-20261221/hook/Control-0.jpg)
 
-**2026-12-21 12:56 UTC** · 0/22 at target
+**2026-12-21 17:45 UTC** · 0/22 at target
 
-Compared 12 close-ups in grey and colour. Restored the five bars on the amber gable at distance. Read back 50 modular Skyrim meshes. The default light assignment fails both cameras. A trial with eight lanterns and four braziers passes the sample plan.
+Canal25 now carries the vault on seated stone ribs. The ceiling fits within 15.5 mm on the central grid. Wall relief still crosses the boundary and the floor shows wall streaks.
 
-[DETAIL.md](../research/Physical/merchant/return/DETAIL.md) · [zooms.jpg](../research/Physical/merchant/return/zooms.jpg) · [cost.json](../research/Physical/merchant/return/cost.json) · [pairs.json](../research/Physical/merchant/return/pairs.json) · [switch.jpg](../research/Physical/merchant/return/switch.jpg) · [detail.json](../research/Physical/merchant/return/detail.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [spout.jpg](../research/Physical/merchant/return/spout.jpg)
+[Fit 20261221](../research/Physical/dres-section/fit-20261221/README.md) · [attachments.json](../research/Physical/dres-section/fit-20261221/attachments.json) · [seat-game.json](../research/Physical/dres-section/checks/seat-game.json) · [Baseline](../research/Physical/dres-section/baseline/README.md) · [game.json](../research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/game.json) · [Control-0.jpg](../research/Physical/dres-section/fit-20261221/game/Control-0.jpg)
 
-**2026-12-21 12:43 UTC** · 0/22 at target
+**2026-12-21 17:21 UTC** · 0/22 at target
 
-Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
+The first Dres vault at Canal25 clears four reserved spaces. The end supports cross the shell by 197 mm and ceiling collision misses by up to 530 mm. Fit both and retest. Riana needs a narrower survey.
 
-[Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)
+[Review 20261221](../research/Physical/dres-section/review-20261221/README.md) · [ceiling-first.json](../research/Physical/dres-section/review-20261221/ceiling-first.json) · [plan-audit.txt](../research/Physical/dres-section/review-20261221/plan-audit.txt) · [attachments.json](../research/Physical/dres-section/review-20261221/attachments.json) · [Control-0-grey.jpg](../research/Physical/dres-section/review-20261221/Control-0-grey.jpg)
 
-**2026-12-21 12:35 UTC** · 0/22 at target
+**2026-12-21 16:41 UTC** · 0/22 at target
 
-Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
+Regional architectural identity requirement, compact shelf exact independent rooms and visual review with contact defect, physical dry-bank quay native seams verified. Dedicated new room construction, decorative embed, full quay and current terrain remain.
 
-[Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)
+[CULTURAL-IDENTITY.md](../CULTURAL-IDENTITY.md) · [Compact](../research/Physical/L1-01/Indoor/DresLedgerShelf/compact/README.md) · [Quay](../research/Physical/quay/README.md) · [join-near.jpg](../research/Physical/quay/join-near.jpg)
 
-**2026-12-21 12:18 UTC** · 0/22 at target
+**2026-12-21 16:26 UTC** · 0/22 at target
 
-Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
+Rice low-cost geometry and distinct native material coexistence proved; fresh room import verified, both skills updated, quay fit measured; actual site and full shelf review remain
 
-[Restart](../research/Physical/restart/README.md) · [Blocks](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
+[REPORT.md](../research/Physical/fields-crossing/rice22/REPORT.md) · [REPORT.md](../research/Physical/fields-crossing/rice-mixed23/REPORT.md) · [Pavingreplay](../research/Physical/L1-01/Indoor/PavingReplay/README.md) · [PLAN.md](../research/Physical/quay-planning/PLAN.md) · [eye.jpg](../research/Physical/fields-crossing/rice22/results/first/eye.jpg)
 
-**2026-12-21 11:30 UTC** · 0/22 at target
+**2026-12-21 16:04 UTC** · 0/22 at target
 
-Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
+Graded field mouth and seam correction verified across all 40 draft placements; crop, real wet terrain and shelf visual review open
 
-[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [Authority](../authority/README.md)
+[Grade](../research/Physical/fields-crossing/grade/README.md) · [summary.json](../research/Physical/fields-crossing/grade/summary.json) · [mouth.jpg](../research/Physical/fields-crossing/grade/mouth.jpg)

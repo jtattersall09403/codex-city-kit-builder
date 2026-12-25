@@ -1,0 +1,10 @@
+test_default_and_independent_atlas_selection (test_ricecards.RiceMaterial.test_default_and_independent_atlas_selection) ... ok
+test_mixed_actual_nif_near_mid_and_legacy (test_ricecards.RiceMaterial.test_mixed_actual_nif_near_mid_and_legacy) ... ok
+test_raw_uv_and_no_collapse (test_ricecards.RiceMaterial.test_raw_uv_and_no_collapse) ... ok
+test_ray_uses_card_specific_alpha (test_ricecards.RiceMaterial.test_ray_uses_card_specific_alpha) ... ok
+test_real_native_coverage_and_distinct_keys (test_ricecards.RiceMaterial.test_real_native_coverage_and_distinct_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.134s
+
+OK

@@ -1,0 +1,48 @@
+{
+ "0": {
+  "mesh": "ARGGidDresTallyMat_soil_interior.nif",
+  "sha256": "a3ab96b5cb22fc923e777419e739effa4f6b2ea9f796bcd3f45a1c858ea37f72",
+  "triangles": 2084,
+  "collisionTriangles": 0,
+  "shapes": 5,
+  "bytes": 131662,
+  "cornerErrorGameUnits": 0.0,
+  "normalComponentError": 0.003921091556549072,
+  "uvRepeatError": 0.0004125833511352539,
+  "boundsMetres": [
+   [
+    -0.5232654809951782,
+    -0.009629609994590282,
+    0.0
+   ],
+   [
+    0.522714376449585,
+    0.08369628340005875,
+    0.6659581661224365
+   ]
+  ]
+ },
+ "1": {
+  "mesh": "ARGGidDresTallyMat_soil_interior_lod_0.nif",
+  "sha256": "3f499a392d023d6ee0e29f64466618c8fc162bcbf0185940feb6dd5d3ff7057f",
+  "triangles": 944,
+  "collisionTriangles": 0,
+  "shapes": 5,
+  "bytes": 64534,
+  "cornerErrorGameUnits": 0.0,
+  "normalComponentError": 0.003920456007415196,
+  "uvRepeatError": 0.0004125833511352539,
+  "boundsMetres": [
+   [
+    -0.5232654809951782,
+    -0.009637081995606422,
+    0.0
+   ],
+   [
+    0.522714376449585,
+    0.08355505019426346,
+    0.6628747582435608
+   ]
+  ]
+ }
+}

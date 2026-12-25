@@ -1,0 +1,1885 @@
+{
+ "script": "af72b4fa184383d2ab3de11dcd94b4231ab36ee01eb19af2d23e4c7b9618b082",
+ "writer": "267e8611e8e84167441eddff398edf13acd65281f280c81d5ac2a879be9ae6c2",
+ "soil": "3baa1d934c0ec50234cc434872a38396475e18929c6c2d89af83122c3b46a0b5",
+ "modules": {
+  "export": "28fb88d064e9470a9aa288e7bc0ff9a3146d219869015cbe755a46cc39108fe3",
+  "packcheck": "b0fd0cabf294b1456380b65389bf25303c36001917c1102fcc83f5ff16ec8822"
+ },
+ "rigs": {
+  "furniture3": {
+   "inputs": {
+    "city.json": "74a0e4d7125b2a8b51070b4266cf2b46aef084dad66cf8fe76ce78f91b489e77",
+    "city0.bin": "42fbc09cd1df0eecf449142c474e485d284df5be56964acb6bc974f8ae32464b",
+    "city1.bin": "01461aba7c9ef6bf585cc124184b244254a133bea417f590946de4fe5a6e80e2"
+   },
+   "pieces": {
+    "DockCupRail": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       -0.5409999999999999,
+       0.0,
+       0.009,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.5409999999999999,
+       0.0,
+       0.009,
+       0.0
+      ],
+      [
+       "peg-tip",
+       -0.38999999999999996,
+       -0.179,
+       0.091,
+       0.0
+      ],
+      [
+       "peg-tip",
+       -0.19499999999999998,
+       -0.179,
+       0.091,
+       0.0
+      ],
+      [
+       "peg-tip",
+       0.0,
+       -0.179,
+       0.091,
+       0.0
+      ],
+      [
+       "peg-tip",
+       0.195,
+       -0.179,
+       0.091,
+       0.0
+      ],
+      [
+       "peg-tip",
+       0.38999999999999996,
+       -0.179,
+       0.091,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidDockCupRail_soil_interior.nif",
+       "sha256": "0db05b51a8a9f2c0290110f8195b58d8911060df15e71e501c92c6d2c3465500",
+       "bytes": 39039,
+       "shapes": 5,
+       "vertices": 1008,
+       "triangles": 787,
+       "materials": {
+        "endgrain": {
+         "triangles": 108,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00392009016929884,
+         "uvRepeatError": 0.00023669004440307617,
+         "coloursEqual": true
+        },
+        "drift": {
+         "triangles": 132,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039211376040589885,
+         "uvRepeatError": 0.00011909008026123047,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 256,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00392008388743692,
+         "uvRepeatError": 2.954155206680298e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 221,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003908123119789053,
+         "uvRepeatError": 0.00016164779663085938,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 70,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917527081919614,
+         "uvRepeatError": 0.00011777877807617188,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.5914415631975446,
+         -0.19792273385184153,
+         -0.07258377075195313
+        ],
+        [
+         0.5880628313337054,
+         0.017526841163635253,
+         0.11416816711425781
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidDockCupRail_soil_interior_lod_0.nif",
+       "sha256": "4bd17efc5101ff5e44d1d27e55ba36b375c65dddbddc7a3519b93e21b9ef9d27",
+       "bytes": 20892,
+       "shapes": 4,
+       "vertices": 540,
+       "triangles": 320,
+       "materials": {
+        "drift": {
+         "triangles": 160,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917505343755123,
+         "uvRepeatError": 7.086992263793945e-05,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 32,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038252360680524067,
+         "uvRepeatError": 2.294778823852539e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 48,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003921461339090326,
+         "uvRepeatError": 0.00014084577560424805,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 80,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920876044853028,
+         "uvRepeatError": 5.120038986206055e-05,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.5914919716971261,
+         -0.19816292354038784,
+         -0.07118361336844307
+        ],
+        [
+         0.5880865369524274,
+         0.017529749870300294,
+         0.11347049985613142
+        ]
+       ]
+      }
+     }
+    },
+    "CanalWrapRail": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       -0.341,
+       0.0,
+       0.009,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.341,
+       0.0,
+       0.009,
+       0.0
+      ],
+      [
+       "peg-tip",
+       -0.19,
+       -0.227,
+       0.225,
+       0.0
+      ],
+      [
+       "peg-tip",
+       0.19,
+       -0.227,
+       0.225,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidCanalWrapRail_soil_interior.nif",
+       "sha256": "51bf23be5f2981d428cad91240213345d2bb36db007ddf11ce586fc249dbadf3",
+       "bytes": 38439,
+       "shapes": 4,
+       "vertices": 969,
+       "triangles": 954,
+       "materials": {
+        "endgrain": {
+         "triangles": 22,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0037646598602627535,
+         "uvRepeatError": 0.0002359151840209961,
+         "coloursEqual": true
+        },
+        "drift": {
+         "triangles": 100,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917815404779756,
+         "uvRepeatError": 0.00011354684829711914,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 256,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039063634825686755,
+         "uvRepeatError": 2.954155206680298e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 576,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039212577483233035,
+         "uvRepeatError": 0.00011926889419555664,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.3913174220493862,
+         -0.24972316196986608,
+         -0.06681770597185407
+        ],
+        [
+         0.39198316846575054,
+         0.017378294467926027,
+         0.2421379361833845
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidCanalWrapRail_soil_interior_lod_0.nif",
+       "sha256": "7d8144a16a4ee814447b99370c41e64f4494d3f46a5eb8bc1c5b4fdcca3be727",
+       "bytes": 15226,
+       "shapes": 3,
+       "vertices": 389,
+       "triangles": 240,
+       "materials": {
+        "drift": {
+         "triangles": 112,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003913351564722944,
+         "uvRepeatError": 0.0001150369644165039,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 32,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038915410741573453,
+         "uvRepeatError": 2.294778823852539e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 96,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039034982522329065,
+         "uvRepeatError": 9.238719940185547e-05,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.39130633217947824,
+         -0.2488907677786691,
+         -0.06741266931806292
+        ],
+        [
+         0.3919903891427176,
+         0.017399672099522184,
+         0.2415412357875279
+        ]
+       ]
+      }
+     }
+    },
+    "KeepBeltRail": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       -0.6619999999999999,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.6619999999999999,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.425,
+       0.0,
+       0.03,
+       0.0
+      ],
+      [
+       "belt-hook",
+       -0.425,
+       -0.124,
+       -0.122,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.14166666666666666,
+       0.0,
+       0.03,
+       0.0
+      ],
+      [
+       "belt-hook",
+       -0.14166666666666666,
+       -0.124,
+       -0.122,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.14166666666666666,
+       0.0,
+       0.03,
+       0.0
+      ],
+      [
+       "belt-hook",
+       0.14166666666666666,
+       -0.124,
+       -0.122,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.425,
+       0.0,
+       0.03,
+       0.0
+      ],
+      [
+       "belt-hook",
+       0.425,
+       -0.124,
+       -0.122,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidKeepBeltRail_soil_interior.nif",
+       "sha256": "989dddaf185b43a7f8fc27758b9dd8163894e23cd6b98893d51424cf4d3e5336",
+       "bytes": 65432,
+       "shapes": 3,
+       "vertices": 1744,
+       "triangles": 1380,
+       "materials": {
+        "oak": {
+         "triangles": 8,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003914691238609436,
+         "uvRepeatError": 0.00022268295288085938,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 4,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0035613866084638346,
+         "uvRepeatError": 0.00024396181106567383,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 1368,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003921623148170239,
+         "uvRepeatError": 0.00012183189392089844,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.7121983119419643,
+         -0.18219282967703684,
+         -0.14154059546334402
+        ],
+        [
+         0.7109049115862165,
+         0.01772331510271345,
+         0.07530898366655622
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidKeepBeltRail_soil_interior_lod_0.nif",
+       "sha256": "1b3fbcfad54f432e6674a3de6ee43ab060469c68977dc606d62957b26304597d",
+       "bytes": 23960,
+       "shapes": 3,
+       "vertices": 640,
+       "triangles": 356,
+       "materials": {
+        "oak": {
+         "triangles": 8,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0037754615341363262,
+         "uvRepeatError": 0.00022268295288085938,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 4,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0036591893303956624,
+         "uvRepeatError": 0.00024396181106567383,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 344,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391203514574201,
+         "uvRepeatError": 0.00011524558067321777,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.7121983119419643,
+         -0.18219282967703684,
+         -0.13867792401994977
+        ],
+        [
+         0.7109049115862165,
+         0.017719995975494385,
+         0.07531775747026716
+        ]
+       ]
+      }
+     }
+    },
+    "HideDryingBar": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       -0.69,
+       0.0,
+       -0.246,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.69,
+       0.0,
+       0.238,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.69,
+       0.0,
+       -0.246,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.69,
+       0.0,
+       0.238,
+       0.0
+      ],
+      [
+       "bar-centre",
+       0.0,
+       -0.278,
+       0.17,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidHideDryingBar_soil_interior.nif",
+       "sha256": "8e8e715c3bacb200d07c447a9199317ebe5844f874c7e8eddcb857b724ab2e79",
+       "bytes": 36715,
+       "shapes": 4,
+       "vertices": 932,
+       "triangles": 864,
+       "materials": {
+        "drift": {
+         "triangles": 68,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038916931980672587,
+         "uvRepeatError": 0.00022751092910766602,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 32,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003871447644105186,
+         "uvRepeatError": 0.00022366642951965332,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 512,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003919667122410764,
+         "uvRepeatError": 3.038346767425537e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 252,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391883499482093,
+         "uvRepeatError": 0.00023740530014038086,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.8496555873325893,
+         -0.3421018055507115,
+         -0.3005288260323661
+        ],
+        [
+         0.8521923065185547,
+         0.01753370421273368,
+         0.30017100742885044
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidHideDryingBar_soil_interior_lod_0.nif",
+       "sha256": "692bb49145585a4a59e20cd3d810b5ba7c7bd3ab2d17f16e616fabfe8de94ab7",
+       "bytes": 16371,
+       "shapes": 4,
+       "vertices": 420,
+       "triangles": 204,
+       "materials": {
+        "drift": {
+         "triangles": 68,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039127755999324165,
+         "uvRepeatError": 0.00022524595260620117,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 24,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003824222321603843,
+         "uvRepeatError": 0.0002244412899017334,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 64,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003899259262663435,
+         "uvRepeatError": 1.5139579772949219e-05,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 48,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039061948655252365,
+         "uvRepeatError": 0.00023740530014038086,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.8494707924979074,
+         -0.33571273258754186,
+         -0.3005288260323661
+        ],
+        [
+         0.8521565573556082,
+         0.01750932080405099,
+         0.30017100742885044
+        ]
+       ]
+      }
+     }
+    },
+    "UlvarysSkid": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       0.0,
+       0.0,
+       -0.365,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.0,
+       0.0,
+       0.365,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.72,
+       0.0,
+       -0.365,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.72,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.72,
+       0.0,
+       0.365,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.72,
+       0.0,
+       -0.365,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.72,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.72,
+       0.0,
+       0.365,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidUlvarysSkid_soil_interior.nif",
+       "sha256": "ff4f0c9bf6ff9760301abab862289d4d852957db17fa30c454b0e76d65b7dc22",
+       "bytes": 53376,
+       "shapes": 4,
+       "vertices": 1347,
+       "triangles": 1428,
+       "materials": {
+        "oak": {
+         "triangles": 24,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039040976435025243,
+         "uvRepeatError": 0.0004316568374633789,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 36,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003908225572576751,
+         "uvRepeatError": 0.00023353099822998047,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 1152,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920414167291941,
+         "uvRepeatError": 5.5909156799316406e-05,
+         "coloursEqual": true
+        },
+        "cedar": {
+         "triangles": 216,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039028886486501824,
+         "uvRepeatError": 0.00020265579223632812,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.9116956983293806,
+         -0.13803975241524832,
+         -0.5416178567068918
+        ],
+        [
+         0.9135879516601563,
+         0.017870421069008963,
+         0.5433053152901786
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidUlvarysSkid_soil_interior_lod_0.nif",
+       "sha256": "0d1c065920ca3678b8567a3535bc2b7b833d313699d839405817a3a8cef82c56",
+       "bytes": 26560,
+       "shapes": 4,
+       "vertices": 698,
+       "triangles": 420,
+       "materials": {
+        "oak": {
+         "triangles": 24,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038465515235621695,
+         "uvRepeatError": 0.0004316568374633789,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 12,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038132558083709966,
+         "uvRepeatError": 0.00022590160369873047,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 144,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039008675837048923,
+         "uvRepeatError": 5.27501106262207e-05,
+         "coloursEqual": true
+        },
+        "cedar": {
+         "triangles": 240,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918213119693759,
+         "uvRepeatError": 0.00022649765014648438,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.9115439823695591,
+         -0.13803302219935826,
+         -0.5416178567068918
+        ],
+        [
+         0.9136739458356585,
+         0.017852824074881417,
+         0.5433053152901786
+        ]
+       ]
+      }
+     }
+    },
+    "GrainRubBoard": {
+     "preset": "interior",
+     "hulls": 0,
+     "sockets": [
+      [
+       "wall-pin",
+       -0.86,
+       0.0,
+       -0.085,
+       0.0
+      ],
+      [
+       "wall-pin",
+       -0.86,
+       0.0,
+       0.085,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.0,
+       0.0,
+       -0.085,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.0,
+       0.0,
+       0.085,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.86,
+       0.0,
+       -0.085,
+       0.0
+      ],
+      [
+       "wall-pin",
+       0.86,
+       0.0,
+       0.085,
+       0.0
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidGrainRubBoard_soil_interior.nif",
+       "sha256": "09b8360dcdffb948a72cc4e7782a852ad36aec4ef4a437d7e884d7654d42aade",
+       "bytes": 41655,
+       "shapes": 4,
+       "vertices": 1062,
+       "triangles": 994,
+       "materials": {
+        "oak": {
+         "triangles": 40,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003893926447513074,
+         "uvRepeatError": 0.00013375282287597656,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 16,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003613662675899576,
+         "uvRepeatError": 0.00021517276763916016,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 128,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003915107408833052,
+         "uvRepeatError": 0.00011670589447021484,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 810,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003921396708955971,
+         "uvRepeatError": 0.00010725855827331543,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.9612658909388951,
+         -0.12744725091116768,
+         -0.2915449959891183
+        ],
+        [
+         0.9638790675571987,
+         0.017952120304107665,
+         0.15454190117972239
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidGrainRubBoard_soil_interior_lod_0.nif",
+       "sha256": "050eb32c40a7b4044e3848d5c4dec9d05cb1126532e004000c2c915b7c54ada5",
+       "bytes": 12627,
+       "shapes": 4,
+       "vertices": 312,
+       "triangles": 156,
+       "materials": {
+        "oak": {
+         "triangles": 8,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003607648656721807,
+         "uvRepeatError": 0.0003813505172729492,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 4,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003515417457503389,
+         "uvRepeatError": 0.00018662214279174805,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 36,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038703719610531095,
+         "uvRepeatError": 0.0001093745231628418,
+         "coloursEqual": true
+        },
+        "bronze": {
+         "triangles": 108,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003921333247540071,
+         "uvRepeatError": 3.126263618469238e-05,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -0.9612629481724331,
+         -0.12739802769252231,
+         -0.29161464146205357
+        ],
+        [
+         0.9636857169015067,
+         0.01791907719203404,
+         0.15437367303030833
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Standard": {
+   "inputs": {
+    "city.json": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+    "city0.bin": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+    "city1.bin": "0c3526f8a9b2dfb87ec7da6dba16992fe82a1f314163a56f52fdf5b43d8f59b5"
+   },
+   "pieces": {
+    "BladeStandard": {
+     "preset": "dres",
+     "hulls": 23,
+     "sockets": [
+      [
+       "blade-seat",
+       -1.355,
+       -0.12,
+       3.82,
+       0.0
+      ],
+      [
+       "blade-seat",
+       1.355,
+       -0.12,
+       3.82,
+       0.0
+      ],
+      [
+       "load",
+       0.0,
+       0.19,
+       0.0,
+       3.141592653589793
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidBladeStandard_soil_dres.nif",
+       "sha256": "7b90646c4a620f3e98350eba30ec22c8896219d0653a373b8dc970c8d2c79bb3",
+       "bytes": 110319,
+       "shapes": 6,
+       "vertices": 2912,
+       "triangles": 1856,
+       "materials": {
+        "basalt": {
+         "triangles": 712,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039211658286113504,
+         "uvRepeatError": 0.00025784969329833984,
+         "coloursEqual": true
+        },
+        "fired": {
+         "triangles": 212,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003912761736504677,
+         "uvRepeatError": 0.00022155046463012695,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 472,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920695587797951,
+         "uvRepeatError": 0.0004296302795410156,
+         "coloursEqual": true
+        },
+        "dresochre": {
+         "triangles": 360,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00392101892794372,
+         "uvRepeatError": 0.0002777576446533203,
+         "coloursEqual": true
+        },
+        "amber": {
+         "triangles": 88,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391942508080434,
+         "uvRepeatError": 0.00014710426330566406,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 12,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003911356787288156,
+         "uvRepeatError": 0.0009711384773254395,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 276,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 0.00011646651144262736,
+       "boundsM": [
+        [
+         -2.0,
+         -0.831582750592913,
+         -0.011854933840887887
+        ],
+        [
+         2.0,
+         0.3599478585379464,
+         4.0
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidBladeStandard_soil_dres_lod_0.nif",
+       "sha256": "d4e320526d8f069dd366117cd20f446da5efea1fef9da015d3393382224c8e14",
+       "bytes": 51904,
+       "shapes": 6,
+       "vertices": 1403,
+       "triangles": 764,
+       "materials": {
+        "basalt": {
+         "triangles": 312,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918728610646127,
+         "uvRepeatError": 0.00025784969329833984,
+         "coloursEqual": true
+        },
+        "fired": {
+         "triangles": 112,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0038707044923320666,
+         "uvRepeatError": 0.0002416372299194336,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 64,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391114610465948,
+         "uvRepeatError": 0.00019693374633789062,
+         "coloursEqual": true
+        },
+        "dresochre": {
+         "triangles": 240,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00392101892794372,
+         "uvRepeatError": 0.0002777576446533203,
+         "coloursEqual": true
+        },
+        "amber": {
+         "triangles": 24,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003913301210562992,
+         "uvRepeatError": 0.00014448165893554688,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 12,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003919695188304928,
+         "uvRepeatError": 0.0009711384773254395,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -2.0,
+         -0.831582750592913,
+         -0.011854933840887887
+        ],
+        [
+         2.0,
+         0.3599478585379464,
+         4.0
+        ]
+       ]
+      }
+     }
+    },
+    "ReedStandard": {
+     "preset": "reed",
+     "hulls": 5,
+     "sockets": [],
+     "native": {
+      "0": {
+       "mesh": "ARGGidReedStandard_soil_reed.nif",
+       "sha256": "e650cae15e3d4ff8266d4bc4286f6b8a6f5df5c282700d5b6147d295d30113b4",
+       "bytes": 181352,
+       "shapes": 5,
+       "vertices": 4938,
+       "triangles": 3358,
+       "materials": {
+        "drift": {
+         "triangles": 304,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003915447508003211,
+         "uvRepeatError": 0.0004584789276123047,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 1960,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00392139565710925,
+         "uvRepeatError": 0.00023448467254638672,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 52,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023055076599121094,
+         "coloursEqual": true
+        },
+        "straw": {
+         "triangles": 256,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918294813118672,
+         "uvRepeatError": 0.00012153387069702148,
+         "coloursEqual": true
+        },
+        "rush": {
+         "triangles": 786,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918358800457877,
+         "uvRepeatError": 0.0003161430358886719,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 60,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 0.00011160562634880577,
+       "boundsM": [
+        [
+         -2.0,
+         -0.809586933680943,
+         0.0
+        ],
+        [
+         2.0,
+         1.35,
+         3.9644173758370536
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidReedStandard_soil_reed_lod_0.nif",
+       "sha256": "3e31b39ed7a449451ee173d04a913a52917214b413c232962b0c511c0fd56503",
+       "bytes": 74917,
+       "shapes": 4,
+       "vertices": 2054,
+       "triangles": 1248,
+       "materials": {
+        "drift": {
+         "triangles": 272,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918712274529668,
+         "uvRepeatError": 0.00045037269592285156,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 640,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039193066896177076,
+         "uvRepeatError": 0.00023448467254638672,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 4,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003904364911253566,
+         "uvRepeatError": 0.00011676549911499023,
+         "coloursEqual": true
+        },
+        "rush": {
+         "triangles": 332,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917646364254068,
+         "uvRepeatError": 0.00037407875061035156,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -2.0,
+         -0.8156459263392857,
+         0.0
+        ],
+        [
+         2.0,
+         1.35,
+         3.9644173758370536
+        ]
+       ]
+      }
+     }
+    },
+    "PortalStandard": {
+     "preset": "street",
+     "hulls": 20,
+     "sockets": [
+      [
+       "left",
+       -2.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "right",
+       2.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "passage",
+       0.0,
+       0.255,
+       0.0,
+       0.0
+      ],
+      [
+       "pool_end",
+       2.65,
+       -1.7,
+       0.0,
+       1.5707963267948966
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidPortalStandard_soil_street.nif",
+       "sha256": "165ceaa425b3097b90d23bee3e4cae0a3755887c0683eba952e0e40d62614553",
+       "bytes": 123757,
+       "shapes": 5,
+       "vertices": 3250,
+       "triangles": 2420,
+       "materials": {
+        "ivory": {
+         "triangles": 552,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 696,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039209283413548235,
+         "uvRepeatError": 0.0002390146255493164,
+         "coloursEqual": true
+        },
+        "glaze": {
+         "triangles": 300,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003919622687593716,
+         "uvRepeatError": 0.0002040863037109375,
+         "coloursEqual": true
+        },
+        "freestone": {
+         "triangles": 708,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391895638268025,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 164,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00022935867309570312,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 240,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 0.00010850744767580665,
+       "boundsM": [
+        [
+         -2.0034824916294642,
+         -1.8649828229631698,
+         0.0
+        ],
+        [
+         2.6527352469308036,
+         0.5129117693219866,
+         4.0
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidPortalStandard_soil_street_lod_0.nif",
+       "sha256": "6958b15deb6b3279f9eb445b0b6de92cc2291a2005995f46e840a6bd8f28bb51",
+       "bytes": 79046,
+       "shapes": 5,
+       "vertices": 2143,
+       "triangles": 1400,
+       "materials": {
+        "ivory": {
+         "triangles": 312,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 296,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918695917316528,
+         "uvRepeatError": 0.0001856982707977295,
+         "coloursEqual": true
+        },
+        "glaze": {
+         "triangles": 180,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039203597414179114,
+         "uvRepeatError": 0.00021284818649291992,
+         "coloursEqual": true
+        },
+        "freestone": {
+         "triangles": 488,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917870920989941,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 124,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00020706653594970703,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -2.0030118669782366,
+         -1.8649828229631698,
+         0.0
+        ],
+        [
+         2.6527352469308036,
+         0.5129117693219866,
+         4.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Narrow34": {
+   "inputs": {
+    "city.json": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+    "city0.bin": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+    "city1.bin": "e6f45a2459534b3dc52cf30c5e0d25004c4c63dca58d5f6b9d409c683cf6e2b6"
+   },
+   "pieces": {
+    "BladeNarrow": {
+     "preset": "dres",
+     "hulls": 23,
+     "sockets": [
+      [
+       "blade-seat",
+       -1.158,
+       -0.12,
+       3.82,
+       0.0
+      ],
+      [
+       "blade-seat",
+       1.158,
+       -0.12,
+       3.82,
+       0.0
+      ],
+      [
+       "load",
+       0.0,
+       0.19,
+       0.0,
+       3.141592653589793
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidBladeNarrow_soil_dres.nif",
+       "sha256": "27482106f1046d0d0001c87d795e12934b5c9bd04e561ae9570b68a42d06dcfb",
+       "bytes": 111119,
+       "shapes": 6,
+       "vertices": 2937,
+       "triangles": 1856,
+       "materials": {
+        "basalt": {
+         "triangles": 712,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918634442722002,
+         "uvRepeatError": 0.00025784969329833984,
+         "coloursEqual": true
+        },
+        "fired": {
+         "triangles": 212,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039177408843649175,
+         "uvRepeatError": 0.0002435445785522461,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 472,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920087823875207,
+         "uvRepeatError": 0.0004296302795410156,
+         "coloursEqual": true
+        },
+        "dresochre": {
+         "triangles": 360,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003921500140545375,
+         "uvRepeatError": 0.0002777576446533203,
+         "coloursEqual": true
+        },
+        "amber": {
+         "triangles": 88,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920197311569673,
+         "uvRepeatError": 0.00014710426330566406,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 12,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039048008720818927,
+         "uvRepeatError": 0.0006709098815917969,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 276,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 0.00011097343601623533,
+       "boundsM": [
+        [
+         -1.6,
+         -0.830494144984654,
+         -0.011647023473467145
+        ],
+        [
+         1.6,
+         0.3600255421229771,
+         4.0
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidBladeNarrow_soil_dres_lod_0.nif",
+       "sha256": "1aa319c704373eeb4f6645b9c614990e71b8160dcf67ac1c0be401f9a26a5ee9",
+       "bytes": 50656,
+       "shapes": 6,
+       "vertices": 1364,
+       "triangles": 764,
+       "materials": {
+        "basalt": {
+         "triangles": 312,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920661903411116,
+         "uvRepeatError": 0.00025784969329833984,
+         "coloursEqual": true
+        },
+        "fired": {
+         "triangles": 112,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003886329711360048,
+         "uvRepeatError": 0.00024271011352539062,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 64,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003911944288833569,
+         "uvRepeatError": 0.00021767616271972656,
+         "coloursEqual": true
+        },
+        "dresochre": {
+         "triangles": 240,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918907155597395,
+         "uvRepeatError": 0.0002777576446533203,
+         "coloursEqual": true
+        },
+        "amber": {
+         "triangles": 24,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917806896428289,
+         "uvRepeatError": 0.0002148151397705078,
+         "coloursEqual": true
+        },
+        "oak": {
+         "triangles": 12,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003914875679594587,
+         "uvRepeatError": 0.0006709098815917969,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -1.6,
+         -0.830494144984654,
+         -0.011647023473467145
+        ],
+        [
+         1.6,
+         0.3600255421229771,
+         4.0
+        ]
+       ]
+      }
+     }
+    },
+    "ReedNarrow": {
+     "preset": "reed",
+     "hulls": 5,
+     "sockets": [],
+     "native": {
+      "0": {
+       "mesh": "ARGGidReedNarrow_soil_reed.nif",
+       "sha256": "7e9b63887f29e031a9c197172265b26e9b3ec39992fe77d993e36b09180f19ea",
+       "bytes": 176624,
+       "shapes": 5,
+       "vertices": 4812,
+       "triangles": 3242,
+       "materials": {
+        "drift": {
+         "triangles": 304,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003916018149431988,
+         "uvRepeatError": 0.0004159212112426758,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 1960,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920384248097708,
+         "uvRepeatError": 0.00023448467254638672,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 52,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023055076599121094,
+         "coloursEqual": true
+        },
+        "straw": {
+         "triangles": 256,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039205735804987984,
+         "uvRepeatError": 0.00012004375457763672,
+         "coloursEqual": true
+        },
+        "rush": {
+         "triangles": 670,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003917895461998722,
+         "uvRepeatError": 0.0003161430358886719,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 60,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 0.00010936576567908958,
+       "boundsM": [
+        [
+         -1.6,
+         -0.8103494916643416,
+         0.0
+        ],
+        [
+         1.6,
+         1.35,
+         3.9649627685546873
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidReedNarrow_soil_reed_lod_0.nif",
+       "sha256": "e811e729ed02c5fbd4adbc7a6cabeb9ed4c8bc452851e9acbdbf964768cbc836",
+       "bytes": 72933,
+       "shapes": 4,
+       "vertices": 2001,
+       "triangles": 1200,
+       "materials": {
+        "drift": {
+         "triangles": 272,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003920613784416105,
+         "uvRepeatError": 0.00045037269592285156,
+         "coloursEqual": true
+        },
+        "cord": {
+         "triangles": 640,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003916316990758895,
+         "uvRepeatError": 0.00023448467254638672,
+         "coloursEqual": true
+        },
+        "endgrain": {
+         "triangles": 4,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0023790306868214373,
+         "uvRepeatError": 0.00011676549911499023,
+         "coloursEqual": true
+        },
+        "rush": {
+         "triangles": 284,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003907721767238526,
+         "uvRepeatError": 0.00037407875061035156,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -1.6,
+         -0.8157156263078962,
+         0.0
+        ],
+        [
+         1.6,
+         1.35,
+         3.964255632672991
+        ]
+       ]
+      }
+     }
+    },
+    "PortalNarrow": {
+     "preset": "street",
+     "hulls": 20,
+     "sockets": [
+      [
+       "left",
+       -1.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "right",
+       1.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "passage",
+       0.0,
+       0.255,
+       0.0,
+       0.0
+      ],
+      [
+       "pool_end",
+       2.65,
+       -1.7,
+       0.0,
+       1.5707963267948966
+      ]
+     ],
+     "native": {
+      "0": {
+       "mesh": "ARGGidPortalNarrow_soil_street.nif",
+       "sha256": "b2290e4b99a633f6518c5aaa7acfd0c85f047ad24ac33bc0932820c3b8720dab",
+       "bytes": 123885,
+       "shapes": 5,
+       "vertices": 3254,
+       "triangles": 2420,
+       "materials": {
+        "ivory": {
+         "triangles": 552,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 696,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391876650791545,
+         "uvRepeatError": 0.0002390146255493164,
+         "coloursEqual": true
+        },
+        "glaze": {
+         "triangles": 300,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918007504129406,
+         "uvRepeatError": 0.0002040863037109375,
+         "coloursEqual": true
+        },
+        "freestone": {
+         "triangles": 708,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003914766714853357,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 164,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00022935867309570312,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 240,
+       "layers": [
+        1
+       ],
+       "hullCornerMaxErrorMM": 9.857676928915179e-05,
+       "boundsM": [
+        [
+         -1.7032642909458706,
+         -1.8658929007393974,
+         0.0
+        ],
+        [
+         2.652264404296875,
+         0.5140991755894252,
+         4.0
+        ]
+       ]
+      },
+      "1": {
+       "mesh": "ARGGidPortalNarrow_soil_street_lod_0.nif",
+       "sha256": "88bc4c7d6424b5ce92dd31a650582292604ec2820b10c371e601e6c0cc0120b1",
+       "bytes": 79174,
+       "shapes": 5,
+       "vertices": 2147,
+       "triangles": 1400,
+       "materials": {
+        "ivory": {
+         "triangles": 312,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "gilt": {
+         "triangles": 296,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.00391957516785979,
+         "uvRepeatError": 0.0001856982707977295,
+         "coloursEqual": true
+        },
+        "glaze": {
+         "triangles": 180,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003918112447539812,
+         "uvRepeatError": 0.00021284818649291992,
+         "coloursEqual": true
+        },
+        "freestone": {
+         "triangles": 488,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.003915212818366598,
+         "uvRepeatError": 0.00023436546325683594,
+         "coloursEqual": true
+        },
+        "patina": {
+         "triangles": 124,
+         "cornerErrorUnits": 0.0,
+         "normalError": 0.0039215686274509665,
+         "uvRepeatError": 0.00020706653594970703,
+         "coloursEqual": true
+        }
+       },
+       "collisionTriangles": 0,
+       "layers": [],
+       "hullCornerMaxErrorMM": null,
+       "boundsM": [
+        [
+         -1.703057098388672,
+         -1.8658929007393974,
+         0.0
+        ],
+        [
+         2.652264404296875,
+         0.5140991755894252,
+         4.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

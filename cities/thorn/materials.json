@@ -1,0 +1,25 @@
+{
+ "note": "Every material and piece family the city needs, read off the coarse whole-city build. One sheet is one texture pair (colour, normal with gloss in alpha).",
+ "materials": {
+  "plaster": "warm lime wash, cracked and rain-stained: Dres, civic, Velothi walls, curtain, gates, palace",
+  "ashlar": "dressed limestone: plinths, arches, quoins, kerbs, sills, quay edges, stairs",
+  "glyph": "dark mossed Tsonac blocks: stone hall, stele, harbour foundations",
+  "rubble": "grey Imperial masonry: old keep quarter, Fort Thornmoth",
+  "trim": "one strip sheet: wine frieze, glyph frieze, key pattern, blue band, gold line, coping, carved fret, bronze",
+  "tile": "red fired barrel tile", "glaze": "blue glazed ribs: barrel roofs and shrine caps", "gilt": "gold leaf: one dome, crests, spires",
+  "wood": "weathered timber: frames, porches, decks, cranes, bridges", "thatch": "reed thatch", "weave": "woven reed walls",
+  "flags": "worn irregular flags: market, courts, hearing apron", "setts": "small setts: lanes and stepped lanes",
+  "cloth": "wine, ochre, indigo, rust with woven borders and fringe (cutout)", "openings": "doors, windows, shutters, shop interiors, frets",
+  "leaf": "bougainvillea, ivy, palm, broad leaf, grass, canopy (cutout)", "relief": "carved serpent, mask, eagle, panels", "bark": "trunks and roots"
+ },
+ "pieces": {
+  "shells": "one per lot: Dres, civic, Velothi (leaning, flat roof), barrel roof, tile and timber (swept gable), Imperial (hip), reed (thatch), stilt",
+  "doors": ["DoorDres", "DoorPlank", "DoorGreat", "DoorBronze", "DoorKeep"],
+  "hung": ["Awning", "WallLamp", "Banner blank", "Bloom drape", "Ivy"], "roof": ["RoofTerrace pergola", "planters", "roof hatch"],
+  "curtain": ["Curtain run", "WallPylon", "GreatGate", "FireBowl"],
+  "civic": ["Palace tiers", "Palace pylon", "winged crest", "ClaimsStair", "Stele", "Cistern", "Shrine tower", "Gold dome", "Stone hall", "Keep", "Gable hall"],
+  "street": ["paving by half cell", "stepped lanes", "stall frame", "well", "rill", "bench", "lamp post", "weigh beam"],
+  "harbour": ["quay wall", "bridge", "stilt deck", "crane", "mooring post", "water stair", "jetty", "coaster", "skiff"],
+  "land": ["field bund", "sluice", "palm", "tree", "Hist"]
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "0": {
+  "mesh": "e153b925c3f8a7002ddad69ae5ada8757e07a0118b762bd967c71b600d4ee637",
+  "materials": {
+   "ochre": {
+    "triangles": 5891,
+    "minAreaMm2": 17.76860847553239,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "patina": {
+    "triangles": 22454,
+    "minAreaMm2": 13.355377238500255,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -1.950073,
+     -1.939726
+    ],
+    "outsideOneMicron": 0
+   },
+   "freestone": {
+    "triangles": 25228,
+    "minAreaMm2": 21.575587558598546,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "oak": {
+    "triangles": 56247,
+    "minAreaMm2": 1.181383153031508,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -38.017559,
+     -37.795258
+    ],
+    "outsideOneMicron": 0
+   },
+   "endgrain": {
+    "triangles": 579,
+    "minAreaMm2": 487.3370408374872,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -45.899677,
+     -45.824003
+    ],
+    "outsideOneMicron": 0
+   },
+   "madder": {
+    "triangles": 8718,
+    "minAreaMm2": 3.7984643997848666,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "quarry": {
+    "triangles": 1764,
+    "minAreaMm2": 0.5226411055215915,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -21.543789,
+     -21.629524
+    ],
+    "outsideOneMicron": 0
+   },
+   "glaze": {
+    "triangles": 1450,
+    "minAreaMm2": 7.698848021386823,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -151.55201,
+     -235.228491
+    ],
+    "outsideOneMicron": 0
+   },
+   "bronze": {
+    "triangles": 2264,
+    "minAreaMm2": 135.26573674907365,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -204.450893,
+     -241.946888
+    ],
+    "outsideOneMicron": 0
+   },
+   "plaster": {
+    "triangles": 2576,
+    "minAreaMm2": 12741.842293488182,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     -60.893965
+    ],
+    "outsideOneMicron": 0
+   },
+   "flags": {
+    "triangles": 1036,
+    "minAreaMm2": 28.773999589677246,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "worn": {
+    "triangles": 4220,
+    "minAreaMm2": 27.284006257169867,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -375.047493,
+     -375.396919
+    ],
+    "outsideOneMicron": 0
+   },
+   "smoked": {
+    "triangles": 652,
+    "minAreaMm2": 20.82316899641419,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -162.719536,
+     -157.185984
+    ],
+    "outsideOneMicron": 0
+   }
+  }
+ },
+ "1": {
+  "mesh": "1cf4058a93a523d97fb52a8983d5542b8d9e4671d0e147811e746f7f303e4ede",
+  "materials": {
+   "ochre": {
+    "triangles": 468,
+    "minAreaMm2": 55899.82197818474,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "patina": {
+    "triangles": 3364,
+    "minAreaMm2": 955.8149797713846,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -1.947212,
+     -1.944017
+    ],
+    "outsideOneMicron": 0
+   },
+   "freestone": {
+    "triangles": 3768,
+    "minAreaMm2": 2815.3868494547382,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "oak": {
+    "triangles": 768,
+    "minAreaMm2": 23565.529698388596,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -40.756989,
+     -40.704918
+    ],
+    "outsideOneMicron": 0
+   },
+   "endgrain": {
+    "triangles": 384,
+    "minAreaMm2": 1322.385198582114,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -40.756989,
+     -40.704918
+    ],
+    "outsideOneMicron": 0
+   },
+   "madder": {
+    "triangles": 2416,
+    "minAreaMm2": 105.13947359085593,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "quarry": {
+    "triangles": 108,
+    "minAreaMm2": 22719.320642559713,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -21.660137,
+     -21.677923
+    ],
+    "outsideOneMicron": 0
+   },
+   "glaze": {
+    "triangles": 624,
+    "minAreaMm2": 540.270794780569,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -151.536751,
+     -235.144806
+    ],
+    "outsideOneMicron": 0
+   },
+   "bronze": {
+    "triangles": 140,
+    "minAreaMm2": 145.14073821637768,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -205.331135,
+     -189.047766
+    ],
+    "outsideOneMicron": 0
+   },
+   "plaster": {
+    "triangles": 196,
+    "minAreaMm2": 25370.331166232863,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     -60.957861
+    ],
+    "outsideOneMicron": 0
+   },
+   "flags": {
+    "triangles": 12,
+    "minAreaMm2": 598596.343377178,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     0.000191,
+     4.8e-05
+    ],
+    "outsideOneMicron": 0
+   },
+   "worn": {
+    "triangles": 1032,
+    "minAreaMm2": 10366.047666059401,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -375.080872,
+     -375.771952
+    ],
+    "outsideOneMicron": 0
+   },
+   "smoked": {
+    "triangles": 48,
+    "minAreaMm2": 5048.745856490838,
+    "collapsed": 0,
+    "reversedNormals": 0,
+    "outsideByAxisMm": [
+     -163.386154,
+     -156.950188
+    ],
+    "outsideOneMicron": 0
+   }
+  }
+ }
+}

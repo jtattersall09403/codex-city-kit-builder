@@ -14,7 +14,8 @@ from math import tau
 
 EXAMPLES={'VelothiBlue':(2.,6.,'blue'),
           'VelothiGold':(2.937755,4.8,'gold'),
-          'VelothiTall':(3.3,9.1,'blue')}
+          'VelothiTall':(3.3,9.1,'blue'),
+          'VelothiGoldTall':(3.3,7.1,'gold')}
 
 def proof(meta=SCALES):
     result={}

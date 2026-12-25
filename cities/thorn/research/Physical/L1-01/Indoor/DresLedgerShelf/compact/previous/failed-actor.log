@@ -1,0 +1,12 @@
+HomeThorn_Ulvarys [7.379522972106933, 2.028743267059326, 0.011080138385295868, -1.5707963267948966] {'backingMin': 0.1316433697938919, 'backingMax': 0.3127814829349518, 'backingRays': 15, 'floorMin': -7.450580596923828e-09, 'floorMax': 0.011080138385295868, 'floorRays': 135}
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf23/source/shelf_trial.py", line 162, in <module>
+    p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--rooms',type=Path,required=True);a=p.parse_args();ROOMS=a.rooms.resolve();run(a.out.resolve())
+                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf23/source/shelf_trial.py", line 153, in run
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelf',.017,[7.1,2.1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf23/source/shelf_trial.py", line 139, in run_one
+    assert c['status']=='clear',c['blocked']
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['reserves/11']

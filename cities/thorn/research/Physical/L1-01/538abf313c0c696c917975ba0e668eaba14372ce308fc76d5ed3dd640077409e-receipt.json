@@ -1,0 +1,210 @@
+{
+  "scope": "Rebuilt current source matched exact earlier published atlases. Read-only old-base inputs. No change to generator or underlying district placement.",
+  "readOnlyInputs": {
+    "atlas/city.json": "565b16fde016000d65d30b1062301e73e978987ac571c9d0833cfae72e80d901",
+    "materials/index.json": "47cc2e37b7b394fa263c6b160ffd96567bdb236821dde5267e9ada358fd3076b",
+    "survey/plan.json": "1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2"
+  },
+  "source": {
+    "kits/thornmarsh/thorn_rooms.py": "791250e5c3bec63fe50f91011d063cec97ffd0acd2815ec6c30b5a70ffcff67b",
+    "kits/blackwood/homestead.py": "3a8ddaf1f9e51cef712e380f0cdb7c34366e241b4026aa6844202c1e7d189c51",
+    "kits/core/roomkit.py": "8cd29294e0c69b55bed3637342f0e249cfc00ee3b9e9faf3f998a924878ed268",
+    "kits/core/fabric.py": "9a7751c69d9880b8b9e374c8ff5c9f83f754b8670b83e164ab918f58b5cd67da"
+  },
+  "priorProof": "da3b11959ee01c7154fa647eb7898257a7c83f71ff347dab4c654452a15217f9",
+  "exactPriorAtlasEquality": {
+    "HomeThorn_Ulvarys": {
+      "city.json": true,
+      "city0.bin": true,
+      "city1.bin": true
+    },
+    "HomeThorn_Riana": {
+      "city.json": true,
+      "city0.bin": true,
+      "city1.bin": true
+    }
+  },
+  "checks": [
+    {
+      "shell": "HomeThorn_Ulvarys",
+      "roomRevision": "c0610e9d4a707f829f9263b7dca7fb74fdc58bba97d7caf59b92022a208dc744",
+      "atlas": {
+        "city.json": "41d58b7199bc94983b9d9468f7f873d6745707cda7e873d0c0ea136e7f74f0eb",
+        "city0.bin": "d8b02f2eff4ab61f791685cb7272f2eb041a1b9380eeeb2958d601381920dd17",
+        "city1.bin": "433d678a673d8d365a77b96218f4f117b99dc8c9253262488d840a34989b6e49"
+      },
+      "probes": 3840,
+      "nearFiredOrSmoked": 3661,
+      "midFiredOrSmoked": 3722,
+      "nearLostToFoundation": 0,
+      "materialSame": 3661,
+      "differentTileMaterial": 0,
+      "materialsNear": {
+        "drift": 88,
+        "fired": 2662,
+        "oak": 60,
+        "patina": 31,
+        "smoked": 999
+      },
+      "materialsMid": {
+        "drift": 88,
+        "endgrain": 4,
+        "fired": 2705,
+        "oak": 1,
+        "patina": 25,
+        "smoked": 1017
+      },
+      "maxHeightDelta_m": 0.00038133934140205383,
+      "maxUVRepeatDelta": 0.0007574558258056641,
+      "uvRepeatMedian": 0.00010492280125617981,
+      "uvRepeat95": 0.00032591819763183594,
+      "clear": true
+    },
+    {
+      "shell": "HomeThorn_Riana",
+      "roomRevision": "920f452e6aa27a12205f2f5188fe8378a26eaf39ba75ba073473b95ebf5bd82b",
+      "atlas": {
+        "city.json": "981236185cc71e113c5e3daa4f5b5d1360dfaf17fdf873caecba1724c3b3596a",
+        "city0.bin": "c20039eaabc4c84c847e54fef14bbce14e0e1fe7ee4ca06751ea5484153d0323",
+        "city1.bin": "32adaa3717690572b34ba7aba0921ca1aa99c45fd8a91573dcde7e6d88b34f6a"
+      },
+      "probes": 2304,
+      "nearFiredOrSmoked": 2264,
+      "midFiredOrSmoked": 2295,
+      "nearLostToFoundation": 0,
+      "materialSame": 2264,
+      "differentTileMaterial": 0,
+      "materialsNear": {
+        "fired": 1745,
+        "oak": 32,
+        "patina": 8,
+        "smoked": 519
+      },
+      "materialsMid": {
+        "fired": 1772,
+        "oak": 1,
+        "patina": 8,
+        "smoked": 523
+      },
+      "maxHeightDelta_m": 0.0003248564898967743,
+      "maxUVRepeatDelta": 0.0005670785903930664,
+      "uvRepeatMedian": 8.720159530639648e-05,
+      "uvRepeat95": 0.0002841949462890625,
+      "clear": true
+    }
+  ],
+  "stale": [
+    {
+      "shell": "HomeThorn_Ulvarys",
+      "roomRevision": "97c3ae7a3fa1eba94643c534f95b0f56eaa78d830ca1bf13492e6d776d89a8f7",
+      "atlas": {
+        "city.json": "6c8b18aca6baeddcbe0530bc0ed3c149096b818df346eb4802e50a9a7ad38087",
+        "city0.bin": "cf47f1bd60f273f478a727483205ac5de4896cda323ebf5bb9619fe5f77abd2f",
+        "city1.bin": "499aece8532eb28cfb020938956606d28d719e8a695c4034770ea35cdb1b4aa5"
+      },
+      "probes": 3840,
+      "nearFiredOrSmoked": 3664,
+      "midFiredOrSmoked": 0,
+      "nearLostToFoundation": 3521,
+      "materialSame": 0,
+      "differentTileMaterial": 0,
+      "materialsNear": {
+        "drift": 88,
+        "fired": 2820,
+        "oak": 56,
+        "patina": 32,
+        "smoked": 844
+      },
+      "materialsMid": {
+        "drift": 88,
+        "endgrain": 11,
+        "flags": 3547,
+        "oak": 141,
+        "ochre": 9,
+        "patina": 28,
+        "splash": 16
+      },
+      "maxHeightDelta_m": null,
+      "maxUVRepeatDelta": null,
+      "uvRepeatMedian": null,
+      "uvRepeat95": null,
+      "clear": false
+    },
+    {
+      "shell": "HomeThorn_Ulvarys",
+      "roomRevision": "d77b866013a27f0909a7776d14ba8c57ca8520ec111e6e271f317c42696d8a21",
+      "atlas": {
+        "city.json": "07695e4c2f9acfb57dcea1b0a740d2c471cc5e88708ae7e34d5e9865e806e0d6",
+        "city0.bin": "76eeb64ffa82c8d53c70f7f2f48fa82e42015c69321c601b45a71b64d1c929ff",
+        "city1.bin": "e27e639a1649c5670a086e802162be8fe3e27927b1c3d0308084167781839c9f"
+      },
+      "probes": 3840,
+      "nearFiredOrSmoked": 3664,
+      "midFiredOrSmoked": 0,
+      "nearLostToFoundation": 3537,
+      "materialSame": 0,
+      "differentTileMaterial": 0,
+      "materialsNear": {
+        "drift": 88,
+        "fired": 2820,
+        "oak": 56,
+        "patina": 32,
+        "smoked": 844
+      },
+      "materialsMid": {
+        "drift": 88,
+        "endgrain": 11,
+        "flags": 3563,
+        "oak": 141,
+        "ochre": 9,
+        "patina": 28
+      },
+      "maxHeightDelta_m": null,
+      "maxUVRepeatDelta": null,
+      "uvRepeatMedian": null,
+      "uvRepeat95": null,
+      "clear": false
+    },
+    {
+      "shell": "HomeThorn_Riana",
+      "roomRevision": "dd98dc81725806c703db4e68c9fa15d1e3a16201c38669d073523d57b173baf8",
+      "atlas": {
+        "city.json": "fb3086dd7b7ca6d2f3ed90ddeeca97f3e566ebf5e1aa7403e2374ad57ee733b2",
+        "city0.bin": "3adfb4157c33811b44e60cf2206ee1c6ab0372c8eea66b1407e6eafd3aa21c94",
+        "city1.bin": "d192f408ed20f3038ecea84b39d1fbd3a78f45999fe136091b64938afa3884e1"
+      },
+      "probes": 2304,
+      "nearFiredOrSmoked": 2251,
+      "midFiredOrSmoked": 0,
+      "nearLostToFoundation": 2156,
+      "materialSame": 0,
+      "differentTileMaterial": 0,
+      "materialsNear": {
+        "fired": 1759,
+        "oak": 45,
+        "patina": 8,
+        "smoked": 492
+      },
+      "materialsMid": {
+        "endgrain": 5,
+        "flags": 2166,
+        "oak": 123,
+        "ochre": 2,
+        "patina": 8
+      },
+      "maxHeightDelta_m": null,
+      "maxUVRepeatDelta": null,
+      "uvRepeatMedian": null,
+      "uvRepeat95": null,
+      "clear": false
+    }
+  ],
+  "stage": {
+    "paving_freshness.py": "1a2b5fb023e5ba3647efb757ac2fe021542fea34d1339d4606d21cb75214a3f5",
+    "rebuild_paving_rooms.py": "e311660fa35f41948fc11257e5452472effb7782b4837b83ec2353129725d898"
+  },
+  "roomChecks": {
+    "occupied.json": "8191183c2f65992b486433a7aaf652e8b9d421485eb7dcffe902112eca049163"
+  },
+  "roomRoot": "buildtmp/paving22/site/Review/room-trial"
+}

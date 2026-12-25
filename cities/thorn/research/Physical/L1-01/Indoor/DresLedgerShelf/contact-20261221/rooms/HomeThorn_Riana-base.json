@@ -1,0 +1,32 @@
+{
+ "shell": "HomeThorn_Riana",
+ "roomRevision": "80553bc96c643a800a9f72402f20438a20296d9a8ee2594e89fe32fc7992d217",
+ "atlas": {
+  "city.json": "82fd84c5dae3b2966dc090e5ad895a6558eac5647f3f581d70828f81204f48b9",
+  "city0.bin": "c20039eaabc4c84c847e54fef14bbce14e0e1fe7ee4ca06751ea5484153d0323",
+  "city1.bin": "32adaa3717690572b34ba7aba0921ca1aa99c45fd8a91573dcde7e6d88b34f6a"
+ },
+ "probes": 2304,
+ "nearFiredOrSmoked": 2264,
+ "midFiredOrSmoked": 2295,
+ "nearLostToFoundation": 0,
+ "materialSame": 2264,
+ "differentTileMaterial": 0,
+ "materialsNear": {
+  "fired": 1745,
+  "oak": 32,
+  "patina": 8,
+  "smoked": 519
+ },
+ "materialsMid": {
+  "fired": 1772,
+  "oak": 1,
+  "patina": 8,
+  "smoked": 523
+ },
+ "maxHeightDelta_m": 0.0003248564898967743,
+ "maxUVRepeatDelta": 0.0005670785903930664,
+ "uvRepeatMedian": 8.720159530639648e-05,
+ "uvRepeat95": 0.0002841949462890625,
+ "clear": true
+}

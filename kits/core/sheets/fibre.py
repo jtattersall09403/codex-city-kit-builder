@@ -1,8 +1,11 @@
 """Rope, cane, matting, reed and thatch for every city, on one sheet: a hut, a basket and a mooring line are one draw.
 
     from sheets import fibre
-    colour, height, shine, metres = fibre.fibre(fibre.Fibre(straw=(176, 146, 92), age=.3))
-    v0, v1 = fibre.rows()['rope']                   # share of the sheet from its TOP
+    colour, height, shine, metres, alpha = fibre.sheet(fibre.Fibre(straw=(176, 146, 92), age=.3))
+    S = fibre.stock('MyFibre')                      # for lite/cover.py (thatch, reed walls, mats, wattle) and lite/craft.py (rope)
+
+`sheet` is `fibre` with the last two fifths of the thatch row cut out as loose ends, which is what makes a thatch's lip ragged: its material
+wants cutout=True in LOOKS. `fibre` alone, without loose ends, is for a kit that has rope and mats and no thatch.
 
 EVERY FIBRE RUNS ALONG U except in the two weaves. Lay U along the rope, down the slope of a roof, up a reed wall.
 The rope's lay is drawn, so a rope needs only six sides: let U advance by its real length and wrap the row round once.
@@ -132,3 +135,39 @@ def fibre(look=Fibre(), n=1024):
         C *= 1 - w[..., None] * np.array((.46, .52, .62), 'f4')
         G = G + .25 * w
     return *develop(C.clip(0, 1), H, G.clip(0, 1), METRES, 'fibre', look.depth), METRES
+
+
+FRINGE = .60                        # the thatch row's share that stays whole; below it, five tufts of loose ends
+
+
+def stock(mat):
+    """The sheet's rows for lite/cover.py and lite/craft.py."""
+    from lite import craft
+    r = rows()
+    a, b = r['thatch']
+    return craft.Stock(mat, {**r, 'thatch': (a, a + (b - a) * (FRINGE - .015)), 'fringe': (a + (b - a) * (FRINGE + .002), b)}, METRES, 'fibre')
+
+
+def sheet(look=Fibre(), n=1024):
+    """fibre(), softened between the stems of its thatch, and its alpha: five tufts of ends, every stem its own length. From Fort Thornmoth."""
+    c, h, s, m = fibre(look, n)
+    c, h, s = np.array(c), np.array(h), np.array(np.broadcast_to(s, h.shape))
+    a, b = (round(v * n) for v in rows()['thatch'])
+    c[a:b] = c[a:b] * .74 + c[a:b].mean((0, 1)) * .26
+    k0, g, al, x = a + round((b - a) * FRINGE), np.random.default_rng(look.seed + 270), np.ones((n, n), 'f4'), np.arange(n // 5)
+    clump = np.convolve(g.normal(size=b - k0 + 64), np.hanning(33) / 16.5, 'same')[:b - k0]
+    for t in range(5):
+        x0, y, cl = t * n // 5, k0, np.roll(clump, 97 * t)
+        while y < b:
+            w = int(g.integers(max(1, 3 * n // 2048), 1 + 9 * n // 2048))
+            long = n * .170 * float(np.clip(.60 + .55 * cl[min(y - k0, b - k0 - 1)] + g.uniform(-.34, .26), .16, 1.))
+            for j in range(w):
+                if y + j < b:
+                    e = abs(j - (w - 1) / 2) / w
+                    al[y + j, x0:x0 + n // 5] = x < long * (1 - .35 * 4 * .55 * e * e)
+                    c[y + j, x0:x0 + n // 5] *= (.80 + .42 * np.clip(x / (n * .12), 0, 1))[:, None] * g.uniform(.94, 1.06)
+            y += w
+            if g.random() < .30:
+                al[y:min(y + int(g.integers(1, 4)), b), x0 + int(n * .012):x0 + n // 5] = 0
+                y += 2
+    return c, h, s, m, al

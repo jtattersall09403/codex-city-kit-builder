@@ -43,6 +43,40 @@ def _arch(z,r,spring,peak):
     return max(0.,r*(1-(max(0.,z-spring)/(peak-spring))**1.82))
 
 
+def _bar(f,m,a,b,w,d,*,cap=True):
+    """Small straight dressed section with exact cut ends and material UV."""
+    basis=f._beam_frame(a,b)
+    if basis is None:return
+    point,L,axes=basis
+    with f.at(*point,axes=axes):
+        f.loft(m,[[(-w/2,-d/2,z),(w/2,-d/2,z),(w/2,d/2,z),(-w/2,d/2,z)] for z in (0.,L)],
+               cap=cap,wrap=False)
+
+
+def _fanlight(f,x,radius,spring,peak,sill,y,d):
+    """Dark glazing in a cut pointed rebate. Spokes lap the cut perimeter."""
+    n=4 if f.lod else 12
+    zs=[sill+(peak-sill)*i/n for i in range(n+1)]
+    right=[(x+_arch(z,radius,spring,peak),z) for z in zs]
+    outline=right+[(2*x-u,z) for u,z in right[-2::-1]]
+    f.slab('shadow',outline,y,d)
+    yy=y-d/2-.015
+    # Lower horizontal bar and six radial members. Each ends in the
+    # real masonry rebate; a dark opaque mesh supplies the closed light.
+    foot=_arch(sill,radius,spring,peak)
+    f.box('oak',x,yy,sill+.022,2*foot,.055,.044,.004)
+    for sign in (-1,1):
+        for t in ((.37,.68) if f.lod else (.24,.49,.76)):
+            z=sill+(peak-sill)*t
+            u=x+sign*_arch(z,radius,spring,peak)
+            _bar(f,'bronze',(x,yy,sill+.024),(u,yy,z),.027,.034)
+    _bar(f,'bronze',(x,yy,sill+.024),(x,yy,peak),.028,.036)
+    if not f.lod:
+        for side in (-1,1):
+            for (u,z),(U,Z) in zip(right,right[1:]):
+                _bar(f,'oak',(x+side*(u-x),yy,z),(x+side*(U-x),yy,Z),.046,.052,cap=False)
+
+
 def _front(f,l,r,x,radius,kind,height):
     spring,peak=profile(height)
     if kind=='arcade':spring-=.56
@@ -77,7 +111,7 @@ def _front(f,l,r,x,radius,kind,height):
                       exposed=not f.lod)
         f.box('patina',(a+b)/2,.071,.625,b-a,.304,.108,.008,drip=not f.lod)
     # Thick returned voussoirs on the measured pointed shoulder.
-    number=10 if not f.lod else 5
+    number=10 if not f.lod else 4
     for sign in (-1,1):
         def pt(t,d):
             return (x+sign*(radius+d)*(1-t**1.82),spring+(peak-spring+d*.66)*t)
@@ -115,13 +149,13 @@ def _front(f,l,r,x,radius,kind,height):
                 if w>leafW+.06:_box(f,'plaster',a,b,.48,WALL,lo,hi)
         f.box('oak',x,y,leafH+.047,1.72,.26,.094,.009,True)
         hh=peak-leafH
-        f.slab('shadow',[(x-.77,leafH),(x+.77,leafH),(x,peak)],y,.105)
+        _fanlight(f,x,radius,spring,peak,leafH,y,.105)
         f.hit(x,y,leafH+hh/2,1.55,.105,hh)
         f.socket('load',x,.70,0)
     elif kind=='window':
         pane(f,x,.493,(sill+spring)/2,2*radius,.073,spring-sill,
              hit=True,visible=1,shift=(.12,.31),bed=.023)
-        f.slab('shadow',[(x-radius,spring),(x+radius,spring),(x,peak)],.48,.074)
+        _fanlight(f,x,radius,spring,peak,spring,.48,.074)
         f.hit(x,.48,(spring+peak)/2,2*radius,.073,peak-spring)
         f.box('patina',x,.17,sill-.06,2*radius+.35,.49,.12,.012,drip=not f.lod)
     else:
@@ -157,18 +191,32 @@ def _rail(f,a,b,height):
     with f.at((a[0]+b[0])/2,(a[1]+b[1])/2,height,a=angle):
         n=max(1,round(L/1.72))
         f.box('oldstone',0,0,.10,L,.34,.2,.012)
-        f.box('oldstone',0,0,.94,L,.39,.22,.012)
+        # Cap stones are bonded over the panel piers. The return is
+        # unchanged, and the mid cut keeps all primary bars and apertures.
+        if f.lod:f.box('oldstone',0,0,.94,L,.39,.22)
+        else:
+            for i in range(n):
+                left=-L/2+i*L/n;right=left+L/n
+                _bar(f,'oldstone',(left+.002,0,.94),(right-.002,0,.94),.22,.39)
         f.box('patina',0,0,.79,L,.31,.11,.009)
         f.hit(0,0,GUARD/2,L,.34,GUARD)
         for j in range(n+1):
-            f.box('oldstone',-L/2+L*j/n,0,.532,.30,.40,1.064,.012)
+            x=-L/2+L*j/n
+            f.box('oldstone',x,0,.532,.30,.40,1.064,.012)
+            # Physical collar on the pier seat and upper cap.
+            if not f.lod:_bar(f,'oldstone',(x,0,.802),(x,0,.878),.32,.40)
         for i in range(n):
-            l=-L/2+L*i/n+.155;r=-L/2+L*(i+1)/n-.155
+            l=-L/2+L*i/n+.15;r=-L/2+L*(i+1)/n-.15
             if r<=l:continue
-            for s in (-1,1):
-                f.beam('oldstone',(l,0,.245 if s>0 else .765),
-                       (r,0,.765 if s>0 else .245),.128,.15,.011)
-            if not f.lod:f.box('bronze',(l+r)/2,-.088,.509,.134,.053,.134,.008)
+            # Two closely joined diamond panels share the intermediate
+            # stone rib, without creating a disconnected floating bar.
+            centers=[l,(l+r)/2,r] if r-l>.65 else [l,r]
+            for a,b in zip(centers,centers[1:]):
+                for sign in (-1,1):
+                    _bar(f,'oldstone',(a,0,.192 if sign>0 else .82),
+                           (b,0,.82 if sign>0 else .192),.082,.15,cap=False)
+                if not f.lod:_bar(f,'bronze',((a+b)/2,-.073,.452),((a+b)/2,-.073,.56),.108,.052)
+            if len(centers)==3 and not f.lod:_bar(f,'oldstone',(centers[1],0,.192),(centers[1],0,.82),.09,.16,cap=False)
 
 
 def _side_stair(f,width,depth,height):
@@ -180,7 +228,18 @@ def _side_stair(f,width,depth,height):
         for s in (-1,1):
             if s<0 and j==n-1:continue # top tread meets the roof
             X=x+s*(STAIR_WIDTH/2-.14)
-            _guard(f,X-.14,X+.14,y,y+STAIR_GOING,hi)
+            if not f.lod:
+                _guard(f,X-.14,X+.14,y,y+STAIR_GOING,hi)
+            else:
+                # Same collision and same full volume. Remove the
+                # coincident internal cap faces beneath the stone coping.
+                A=[(X-.14,y),(X+.14,y),(X+.14,y+STAIR_GOING),(X-.14,y+STAIR_GOING)]
+                f.loft('oldstone',[[(*p,z) for p in A] for z in (hi,hi+.78)],cap=False)
+                f.face('oldstone',[(*p,hi) for p in A[::-1]])
+                f.loft('patina',[[(*p,z) for p in A] for z in (hi+.749,hi+.889)],cap=False)
+                f.face('patina',[(*p,hi+.889) for p in A])
+                f.hit(X,y+STAIR_GOING/2,hi+.39,.28,STAIR_GOING,.78)
+                f.hit(X,y+STAIR_GOING/2,hi+.819,.28,STAIR_GOING,.14)
     _masonry(f,l,r,run,run+landing,-.116,height,'flags',exposed=(1,2,3))
     _rail(f,(r-.17,run),(r-.17,run+landing),height)
     _rail(f,(l,run+landing-.17),(r-.17,run+landing-.17),height)
@@ -253,6 +312,12 @@ def tier(f,width=16.,depth=9.6,height=3.4,*,openings=None,pylon_x=3.65,
             # Fixed capitals and twin carved knee braces join actual wood.
             f.box('oak',x,-1.1,2.69,.33,.34,.19,.018)
             f.box('bronze',x,-1.1,2.54,.245,.246,.038,.006)
+            # Joined cap plate and small raised keyed timber carving.
+            if not f.lod:
+                f.box('oak',x,-1.1,2.79,.37,.37,.076,.005)
+                for u in (-.09,.09):
+                    f.box('shadow',x+u,-1.274,2.69,.104,.027,.088)
+                    f.box('bronze',x+u,-1.292,2.70,.061,.023,.053)
             for sign in (-1,1):
                 f.beam('oak',(x,-1.1,2.41),(x+min(.37,width/2-abs(x)-.045)*sign,-1.1,2.91),.112,.123,.009)
         f.box('oak',0,-1.1,3.,width,.18,.23,.009,True)
@@ -263,6 +328,9 @@ def tier(f,width=16.,depth=9.6,height=3.4,*,openings=None,pylon_x=3.65,
             count=max(2,round(width/(.58 if not f.lod else 1.15)))
             x=-width/2+width*i/count
             f.beam('oak',(x,-1.28,2.91),(x,.21,3.21),.08,.098,.005)
+            if not f.lod:
+                f.box('oak',x,-1.245,2.905,.13,.19,.12,.005)
+                f.box('oak',x,-1.223,2.844,.105,.14,.046,.005)
         f.loft('smoked',[[(-width/2,-1.37,2.94+dz),(width/2,-1.37,2.94+dz),
                           (width/2,.25,3.28+dz),(-width/2,.25,3.28+dz)] for dz in (-.125,0)])
         # Rotated slab axes: the wide dimension must stay across the
@@ -325,6 +393,62 @@ def pylon(f,width=8.6,depth=5.7,height=15.3):
                     for j,x in enumerate((1.28,1.68)):
                         z=body_top-1.40; d=.17-.025*j
                         _skin(f,'shadow',[(sign*(x-d),z),(sign*(x+d),z),(sign*x,z+.34)][::sign],.045,.082)
+    # Horizontal ashlar bands with matched mitres on all four tapered
+    # facades. Each strip is seated against the actual wall plane; the
+    # archivolt cuts each run short, preserving the passage and trim.
+    rails=[(body_top*.40,.40,True),(body_top*.68,.18,False)]
+    def side_plane(f,z,m,a,b,sign):
+        l,r=a,b
+        if r<=l:return
+        f.loft(m,[[(sign*x,y,Z) for x,y in [(outer(Z)-.045,l),(outer(Z)+.04,l),
+              (outer(Z)+.04,r),(outer(Z)-.045,r)]][::sign] for Z in z],wrap=False)
+    for center,h,ornament in rails:
+        lo,hi=center-h/2,center+h/2
+        # At each cut the outer arch lip is taken from its profile.
+        t=max(0.,(lo-spring)/(peak-spring+1.28*.58))
+        wall_start=(base+.58)*(1-t**1.90)+.032
+        ends=[(wall_start,outer(hi)+.035)]
+        for turn,yy in ((0,0),(pi,depth)):
+            with f.at(0,yy,0,a=turn):
+                with f.at(y=pad,axes=axes):
+                    for sign in (-1,1):
+                        a,b=ends[0]
+                        if b-a<=.09:continue
+                        for zl,zh,pro,m in ((lo,hi,.052,'oldstone'),(lo-.064,lo,.087,'ivory'),(hi,hi+.064,.087,'ivory')):
+                            # Constant end short of taper at high course.
+                            end=outer(zh)+.04
+                            _skin(f,m,[(sign*a,zl),(sign*end,zl),
+                                       (sign*end,zh),(sign*a,zh)][::sign],pro,pro+.08)
+                        if ornament:
+                            count=max(1,round((b-a)/.28)); step=(b-a)/count
+                            for i in range(count):
+                                u=a+(i+.5)*step; dx=step*.44
+                                outline=[(sign*(u-dx),center),(sign*u,lo+.023),
+                                         (sign*(u+dx),center),(sign*u,hi-.023)][::sign]
+                                if f.lod:f.face('shadow',[(X,Z*BATTER-.066,Z) for X,Z in outline])
+                                else:_skin(f,'shadow',outline,.066,.031)
+                                # Outer crest on each facing diamond.
+                                if not f.lod:
+                                    _skin(f,'bronze',[(sign*(u-dx*.44),center),(sign*u,center-.057),
+                                         (sign*(u+dx*.44),center),(sign*u,center+.057)][::sign],.078,.018)
+        for sign in (-1,1):
+            a=pad+batter*hi-.04;b=depth-a
+            for zl,zh,m in ((lo,hi,'oldstone'),(lo-.064,lo,'ivory'),(hi,hi+.064,'ivory')):
+                side_plane(f,(zl,zh),m,a,b,sign)
+            if ornament:
+                count=max(1,round((b-a)/.40)); step=(b-a)/count
+                for i in range(count):
+                    y=a+(i+.5)*step; d=step*.36
+                    # Set the diagonal faces on the shared battered
+                    # side surface. Add only 12mm raised relief.
+                    outline=[(y-d,center),(y,lo+.07),(y+d,center),(y,hi-.07)]
+                    if f.lod:f.face('shadow',[(sign*(outer(z)+.051),u,z) for u,z in outline][::sign])
+                    else:f.loft('shadow',[[(sign*(outer(z)+q),u,z) for u,z in outline][::sign]
+                                         for q in (.032,.051)],wrap=False)
+                    if not f.lod:
+                        f.loft('bronze',[[(sign*(outer(z)+q),u,z) for u,z in [
+                            (y-d*.4,center),(y,center-.056),(y+d*.4,center),(y,center+.056)]][::sign]
+                                         for q in (.045,.059)],wrap=False)
     with f.at(0,depth*.5-CROWN_DEPTH*.5,offset):
         _crest(f)
     for yy,sign in ((depth*.5-1.79,-1),(depth*.5+1.79,1)):

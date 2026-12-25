@@ -1,0 +1,492 @@
+{
+  "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+  "scope": "Detached shrine fixture on flat step approach; native activation remains unbound.",
+  "render": {
+    "triangles": 24850,
+    "spans": 45386,
+    "public": {
+      "islands": 3,
+      "arrivalSpans": 44197
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+      "arrival": {
+        "reached": true,
+        "connected": true,
+        "error": 0.023,
+        "at": [
+          0.0,
+          -3.6,
+          -0.3286
+        ],
+        "path": [
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ]
+        ],
+        "group": "public",
+        "length": 0.0
+      },
+      "threshold": {
+        "reached": true,
+        "connected": true,
+        "error": 0.0307,
+        "at": [
+          0.0,
+          -2.7429,
+          0.0143
+        ],
+        "path": [
+          [
+            0.0,
+            -3.62,
+            -0.34
+          ],
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ],
+          [
+            0.0,
+            -3.48571,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.14286,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.08571,
+            0.01429
+          ],
+          [
+            0.0,
+            -2.74286,
+            0.01429
+          ],
+          [
+            0.0,
+            -2.77,
+            0.0
+          ]
+        ],
+        "group": "public",
+        "length": 1.126
+      },
+      "altar stance": {
+        "reached": true,
+        "connected": true,
+        "error": 0.0229,
+        "at": [
+          0.0,
+          0.4571,
+          0.0143
+        ],
+        "path": [
+          [
+            0.0,
+            -3.62,
+            -0.34
+          ],
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ],
+          [
+            0.0,
+            -3.48571,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.14286,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.08571,
+            0.01429
+          ],
+          [
+            0.0,
+            0.45714,
+            0.01429
+          ],
+          [
+            0.0,
+            0.475,
+            0.0
+          ]
+        ],
+        "group": "public",
+        "length": 4.318
+      }
+    },
+    "corridors": {
+      "approach": {
+        "continuous": true,
+        "spans": 1473,
+        "worst": [
+          0.0,
+          -3.405,
+          -0.25
+        ],
+        "offset": 0.0958
+      },
+      "altar": {
+        "continuous": true,
+        "spans": 2366,
+        "worst": [
+          0.0,
+          -2.77,
+          0.0
+        ],
+        "offset": 0.0307
+      }
+    },
+    "direct": {
+      "arrival": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          -3.62,
+          -0.34
+        ],
+        "missing": 0,
+        "floorError": 0.0004
+      },
+      "threshold": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          -2.77,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      },
+      "altar stance": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          0.475,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      },
+      "route/threshold": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 13,
+        "worst": [
+          0.0,
+          -3.4857,
+          -0.1571
+        ],
+        "missing": 0,
+        "floorError": -0.1825
+      },
+      "route/altar stance": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 39,
+        "worst": [
+          0.0,
+          -3.4857,
+          -0.1571
+        ],
+        "missing": 0,
+        "floorError": -0.1825
+      },
+      "line/approach": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 9,
+        "worst": [
+          0.0,
+          -3.085,
+          -0.12
+        ],
+        "missing": 0,
+        "floorError": 0.1001
+      },
+      "line/altar": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 27,
+        "worst": [
+          0.0,
+          0.1006,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      }
+    }
+  },
+  "collision": {
+    "triangles": 4224,
+    "spans": 46020,
+    "public": {
+      "islands": 2,
+      "arrivalSpans": 44343
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+      "arrival": {
+        "reached": true,
+        "connected": true,
+        "error": 0.023,
+        "at": [
+          0.0,
+          -3.6,
+          -0.3286
+        ],
+        "path": [
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ]
+        ],
+        "group": "public",
+        "length": 0.0
+      },
+      "threshold": {
+        "reached": true,
+        "connected": true,
+        "error": 0.0307,
+        "at": [
+          0.0,
+          -2.7429,
+          0.0143
+        ],
+        "path": [
+          [
+            0.0,
+            -3.62,
+            -0.34
+          ],
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ],
+          [
+            0.0,
+            -3.48571,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.14286,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.08571,
+            0.01429
+          ],
+          [
+            0.0,
+            -2.74286,
+            0.01429
+          ],
+          [
+            0.0,
+            -2.77,
+            0.0
+          ]
+        ],
+        "group": "public",
+        "length": 1.126
+      },
+      "altar stance": {
+        "reached": true,
+        "connected": true,
+        "error": 0.0229,
+        "at": [
+          0.0,
+          0.4571,
+          0.0143
+        ],
+        "path": [
+          [
+            0.0,
+            -3.62,
+            -0.34
+          ],
+          [
+            0.0,
+            -3.6,
+            -0.32857
+          ],
+          [
+            0.0,
+            -3.48571,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.14286,
+            -0.15714
+          ],
+          [
+            0.0,
+            -3.08571,
+            0.01429
+          ],
+          [
+            0.0,
+            0.45714,
+            0.01429
+          ],
+          [
+            0.0,
+            0.475,
+            0.0
+          ]
+        ],
+        "group": "public",
+        "length": 4.318
+      }
+    },
+    "corridors": {
+      "approach": {
+        "continuous": true,
+        "spans": 1521,
+        "worst": [
+          0.0,
+          -3.405,
+          -0.25
+        ],
+        "offset": 0.0958
+      },
+      "altar": {
+        "continuous": true,
+        "spans": 2404,
+        "worst": [
+          0.0,
+          -2.77,
+          0.0
+        ],
+        "offset": 0.0307
+      }
+    },
+    "direct": {
+      "arrival": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          -3.62,
+          -0.34
+        ],
+        "missing": 0,
+        "floorError": -0.0
+      },
+      "threshold": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          -2.77,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      },
+      "altar stance": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 2,
+        "worst": [
+          0.0,
+          0.475,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      },
+      "route/threshold": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 13,
+        "worst": [
+          0.0,
+          -3.4857,
+          -0.1571
+        ],
+        "missing": 0,
+        "floorError": -0.1829
+      },
+      "route/altar stance": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 39,
+        "worst": [
+          0.0,
+          -3.4857,
+          -0.1571
+        ],
+        "missing": 0,
+        "floorError": -0.1829
+      },
+      "line/approach": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 9,
+        "worst": [
+          0.0,
+          -3.085,
+          -0.12
+        ],
+        "missing": 0,
+        "floorError": 0.12
+      },
+      "line/altar": {
+        "clear": true,
+        "supported": true,
+        "contacts": [],
+        "stations": 27,
+        "worst": [
+          0.0,
+          -2.0212,
+          0.0
+        ],
+        "missing": 0,
+        "floorError": 0.0
+      }
+    }
+  }
+}

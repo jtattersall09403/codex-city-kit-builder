@@ -148,6 +148,8 @@ def read(tree, folders):
 
 def where(tree, module, near):
     """The file a bare import means: beside the importer first, then the shared core, then a library if only one has it."""
+    if (ROOT / 'kits/core' / module).is_dir():          # `from furnish.put import table` means the shared folder, not some city's own furnish.py
+        return None
     hits = tree.stem.get(module, [])
     for test in (lambda h: str(Path(h).parent) == str(Path(near).parent), lambda h: h.startswith(near.rsplit('/', 1)[0]), lambda h: h.startswith('kits/core/'), lambda h: h.startswith('kits/materials/')):
         for h in hits:
@@ -281,7 +283,8 @@ def page(kits, seen):
          '## What is shared, and how far', '', '| Level | What it covers | Rule |', '| --- | --- | --- |',
          '| a. Code | Mesh, model writer, sheet packer, corner shade, collision, viewer: `kits/core/lite` | Every kit uses it. A second copy fails the check |',
          '| b. Recipes | Timber, stone, plaster, metal, straw and rope, tiles, glass, cloth, leaves: `kits/core/sheets` | Every kit uses them with its own settings, so no two walls match |',
-         '| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Take the method, make your own piece |',
+         '| b. Solved coverings | Thatch, reed walls, mats, wattle, boards, shingles, rope, moss and the rest of [solved materials](solved-materials.md): one call each | Call it first, for every surface. A covering laid by hand fails the check |',
+         '| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |',
          '| d. Family | Parts shared inside one family of kits | Only by the kits of that family |', '| e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |',
          '| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree and every loose thing a player takes is held, never made |', '']
     for kind, title in KINDS.items():
@@ -326,10 +329,15 @@ def save(kits, file=FILE):
 
 
 def rows(kit):
-    """The faults of fire, plants and cost in a kit's export, where this checkout has one (kits/core/lite/fire.py, plants.py, cost.py)."""
-    sys.path.insert(0, str(ROOT / 'kits/core'))
+    """The faults of fire, plants and cost in a kit's export, where this checkout has one (kits/core/lite/fire.py, plants.py, cost.py), of its
+    surfaces (tools/solved.py) and of its spaces (tools/furnished.py)."""
+    sys.path[:0] = [str(ROOT / 'kits/core'), str(ROOT / 'tools')]
+    import furnished
+    import solved
     from lite import cost, fire, plants
     out = []
+    for c in sorted({f.split('/')[1] for f in kit.get('folders', []) if f.startswith('cities/')}):
+        out += [('b', f"{kit['id']}: {b}") for b in solved.check(c)] + [('bare', f"{kit['id']}: {b}") for b in furnished.check(c)]
     for d in sorted({'/'.join(f.split('/')[:2]) for f in kit.get('folders', []) if f.startswith('cities/')}):
         for what, by in (('fire', fire), ('plant', plants)):
             out += [(what, f"{kit['id']}: {space}: {b}") for space, bad in by.export(ROOT / d / 'draft') if (space == 'outside') == ('interior' not in kit['id']) for b in bad]

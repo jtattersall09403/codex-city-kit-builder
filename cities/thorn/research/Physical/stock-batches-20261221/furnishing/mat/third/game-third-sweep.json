@@ -1,0 +1,435 @@
+{
+ "width": 960,
+ "height": 720,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "views": {
+  "Bay": [
+   [
+    1.46,
+    0.25,
+    1.6
+   ],
+   [
+    4.32,
+    -1.91,
+    1.44
+   ],
+   22
+  ],
+  "Tally": [
+   [
+    3.18,
+    -1.6,
+    1.6
+   ],
+   [
+    4.6,
+    -1.6,
+    1.87
+   ],
+   33
+  ],
+  "Return": [
+   [
+    3.32,
+    -2.66,
+    1.55
+   ],
+   [
+    4.62,
+    -1.57,
+    1.83
+   ],
+   28
+  ]
+ },
+ "atlas": "682320e5470df31f811b6e1067c0d8d9b2cb132a9a7a2f134a6da4d1bcb090da",
+ "levels": {
+  "0": {
+   "mesh": "43aaf489b4b7d0aada7d582419805608166de24399926f963490907fdc21173d",
+   "triangles": 33196,
+   "frames": {
+    "Bay": {
+     "covered": 691200,
+     "reverse": 6,
+     "reverseInFloat64": 6,
+     "pixels": [
+      {
+       "pixel": [
+        344,
+        285
+       ],
+       "material": "lozenge",
+       "primitive": 485,
+       "distance": 3.4418280124664307,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 485,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.151759058867911,
+          1.8737883776222537
+         ],
+         "distance": 3.441827940991786
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.633301505929715,
+          -1.1704708317170482,
+          1.8774431180373545
+         ],
+         "distance": 3.4877721438918656
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.665250832953715,
+          -1.184772368331624,
+          1.8802364612595464
+         ],
+         "distance": 3.522887613991925
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      },
+      {
+       "pixel": [
+        344,
+        286
+       ],
+       "material": "lozenge",
+       "primitive": 485,
+       "distance": 3.4413578510284424,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 485,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.1516970482672186,
+          1.8681383133397576
+         ],
+         "distance": 3.4413578815563692
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.633297195646511,
+          -1.1704060640157832,
+          1.8717172632185568
+         ],
+         "distance": 3.487291072956092
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.665249325585185,
+          -1.1847082225816314,
+          1.8744532013006945
+         ],
+         "distance": 3.5224048275043343
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      },
+      {
+       "pixel": [
+        344,
+        287
+       ],
+       "material": "lozenge",
+       "primitive": 485,
+       "distance": 3.44089674949646,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 485,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.1516348405046937,
+          1.8624874887452636
+         ],
+         "distance": 3.4408967393973926
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.633292884852401,
+          -1.1703410964633874,
+          1.8659906534516029
+         ],
+         "distance": 3.4868190390395917
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.665247818192304,
+          -1.1846438750753692,
+          1.8686691685615597
+         ],
+         "distance": 3.5219311687242176
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      },
+      {
+       "pixel": [
+        344,
+        288
+       ],
+       "material": "lozenge",
+       "primitive": 485,
+       "distance": 3.4404449462890625,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 485,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.1515727212803677,
+          1.8568359713869214
+         ],
+         "distance": 3.4404449579929612
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.633288573512287,
+          -1.1702762185575948,
+          1.8602633571890759
+         ],
+         "distance": 3.4863564914633667
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.66524631052586,
+          -1.1845796181298214,
+          1.8628844321618339
+         ],
+         "distance": 3.5214670912868784
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      },
+      {
+       "pixel": [
+        344,
+        289
+       ],
+       "material": "lozenge",
+       "primitive": 485,
+       "distance": 3.44000244140625,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 485,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.1515105982928602,
+          1.8511836995756827
+         ],
+         "distance": 3.440002304778093
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.633284261606967,
+          -1.1702113367564955,
+          1.85453531192307
+         ],
+         "distance": 3.485903194499738
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.6652448026553195,
+          -1.1845153573009424,
+          1.8570989289677808
+         ],
+         "distance": 3.521012357213475
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      },
+      {
+       "pixel": [
+        346,
+        352
+       ],
+       "material": "lozenge",
+       "primitive": 481,
+       "distance": 3.435854434967041,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 481,
+         "front": false,
+         "position": [
+          4.5914998054504395,
+          -1.1597648830872491,
+          1.493381869537326
+         ],
+         "distance": 3.4358543404910247
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 435,
+         "front": true,
+         "position": [
+          4.6330076274323115,
+          -1.1784512232283082,
+          1.4919686529645146
+         ],
+         "distance": 3.481396362179741
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "dresochre",
+         "primitive": 399,
+         "front": true,
+         "position": [
+          4.665137925778431,
+          -1.1929159109681642,
+          1.4908747128842101
+         ],
+         "distance": 3.5166494464004203
+        }
+       ],
+       "spacing": 2.384185791015625e-07
+      }
+     ]
+    },
+    "Tally": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Return": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    }
+   }
+  },
+  "1": {
+   "mesh": "4de2b2e8b317efca9a71eab4b7fd5876eb94f55abc401135284075f1f0384f7e",
+   "triangles": 11970,
+   "frames": {
+    "Bay": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Tally": {
+     "covered": 691200,
+     "reverse": 0,
+     "reverseInFloat64": 0,
+     "pixels": []
+    },
+    "Return": {
+     "covered": 691200,
+     "reverse": 1,
+     "reverseInFloat64": 0,
+     "pixels": [
+      {
+       "pixel": [
+        477,
+        370
+       ],
+       "material": "cord",
+       "primitive": 371,
+       "distance": 1.6523702144622803,
+       "float64": [
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "cord",
+         "primitive": 368,
+         "front": true,
+         "position": [
+          4.568500010477559,
+          -1.605961497174026,
+          1.796124947258564
+         ],
+         "distance": 1.6523702284465431
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "cord",
+         "primitive": 371,
+         "front": false,
+         "position": [
+          4.56850006350534,
+          -1.6059614524056436,
+          1.7961249577122782
+         ],
+         "distance": 1.6523702986279796
+        },
+        {
+         "piece": "HomeThorn_Canal25",
+         "material": "lozenge",
+         "primitive": 65,
+         "front": true,
+         "position": [
+          4.570087925615612,
+          -1.6046209094868165,
+          1.79643798336681
+         ],
+         "distance": 1.6544718091730988
+        }
+       ],
+       "spacing": 1.1920928955078125e-07
+      }
+     ]
+    }
+   }
+  }
+ }
+}

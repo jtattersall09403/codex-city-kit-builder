@@ -16,11 +16,12 @@ register('oak cedar redcedar signpaint doorsheet',.72,.68)
 register('drift greyoak',.86,-.28)
 register('endgrain greycross',.98,.23)
 register('iron bronze',.58,-.5)
+register('gilt',.55,-.32)
 register('freestone ivory ironred malachite',1,.05)
 register('ashlar oldstone',1.13,-.4)
 register('brick',1.08,.81)
 register('basalt',.8,-.33)
-register('ochre plaster',1.15,.46)
+register('ochre plaster dresochre dreslime',1.15,.46)
 register('patina flags worn courtstone',.96,.2)
 register('splash damp wash wet',.83,-.55)
 register('setts',1,.62)
@@ -98,7 +99,7 @@ def rgb(material,xyz,normals,bounds,preset,strength=1.,*,key=None):
  d=config()
  if preset=='clean' or strength==0:return np.ones((len(xyz),3),'f')
  if not 0<=strength<=2:raise ValueError(strength)
- gain,warm=d['materials']['leaf' if material=='leafcards' else material]
+ gain,warm=d['materials']['leaf' if material in ('leafcards','ricecards') else material]
  amount,base,spray,dust,*colour=d['profiles'][preset]
  x,y,z=np.asarray(xyz,'f').T
  nz=np.clip(np.asarray(normals,'f')[:,2],-1.,1.)
@@ -142,8 +143,9 @@ def publish(path='atlas'):
  rooms=folder/'rooms/index.json'
  keys={v['shell'] for v in json.loads(rooms.read_bytes()).values()} if rooms.exists() else set()
  report={k:d[k] for k in ('profiles','materials','default')}
- if 'leafcards' in json.loads((folder/'city.json').read_bytes())['surfaces']:
-  report['materials']={**report['materials'],'leafcards':d['materials']['leaf']}
+ for card in ('leafcards','ricecards'):
+  if card in json.loads((folder/'city.json').read_bytes())['surfaces']:
+   report['materials']={**report['materials'],card:d['materials']['leaf']}
  report.update(skip=d.get('skip',[]),sections={s:resolve(s,'') for s in sorted(sections)},rooms={r:resolve('','',r) for r in sorted(keys)})
  from soil_beds import bed,origin
  for shell in list(keys):

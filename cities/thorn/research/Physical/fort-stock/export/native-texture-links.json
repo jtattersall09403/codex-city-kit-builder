@@ -1,0 +1,202 @@
+{
+  "resolved": 28,
+  "referencedMipBytes": 142606896,
+  "textures": {
+    "textures\\Argonia\\Gideon\\ashlar.dds": {
+      "fileSha256": "2880bc9518f2976dddb3e2f7c388d85e4bc7e386bbb0ed0c35c9c06a4c0961c1",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\ashlar_n.dds": {
+      "fileSha256": "4976a8ef35248b2528e37dfd17bad095cdfddff3cbddf412ac2a6632f7241109",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\splash.dds": {
+      "fileSha256": "6076302c3225637dca31a81ab32cf55afc11522f59034bef73682db1f9b55f46",
+      "format": "BC1",
+      "width": 4096,
+      "levels": 13,
+      "mipBytes": 11184824
+    },
+    "textures\\Argonia\\Gideon\\splash_n.dds": {
+      "fileSha256": "19d465c951af519009a2be072db121fcd76c2507a09fe22b96d0499e6d5fd3e0",
+      "format": "BC3",
+      "width": 4096,
+      "levels": 13,
+      "mipBytes": 22369648
+    },
+    "textures\\Argonia\\Gideon\\patina.dds": {
+      "fileSha256": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\patina_n.dds": {
+      "fileSha256": "1e46ffdf3e0b73da9b11b1e3e7960d946ec400cc655444f8ed59ea759f7e6350",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\freestone.dds": {
+      "fileSha256": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\freestone_n.dds": {
+      "fileSha256": "b6b91a6e24fd2bc1d8be668304fc292cbef2d3a120ea271b1b1a96f8b7fb17c1",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\worn.dds": {
+      "fileSha256": "e695504df9613ce80f46674ad551f5ad6a219f8f66fd6c912119f9469740b960",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\worn_n.dds": {
+      "fileSha256": "e7a9f11514a1e09d3e83bc5d67e45aad5cd2797365840637ac9a2d3f0f00de66",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\shadow.dds": {
+      "fileSha256": "4869eefaeda2733c9d770168f3acd63f0c53470bdc4a4ae14602c7a2cc7814d3",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\shadow_n.dds": {
+      "fileSha256": "017d268230e0dd2ffcbf62aa5837de70615b6fdd24ac03f2f09e849446e54d7b",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\ivory.dds": {
+      "fileSha256": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\ivory_n.dds": {
+      "fileSha256": "012b996387325d68063d02799a7ddd05d4140fb362a4bac108ce034e23933c56",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\oak.dds": {
+      "fileSha256": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\oak_n.dds": {
+      "fileSha256": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\endgrain.dds": {
+      "fileSha256": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\endgrain_n.dds": {
+      "fileSha256": "158b593b37edd7ddf08667534a35bcbc81e55a1a69d88109cc806e5b4471f9b1",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\cedar.dds": {
+      "fileSha256": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\cedar_n.dds": {
+      "fileSha256": "748bffdc70137e8db62f4494ca31acee0150b3b585910feca9511b07bc21620f",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\smoked.dds": {
+      "fileSha256": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\smoked_n.dds": {
+      "fileSha256": "1a30d03471c7ba0e086bb96905a661ac9d8a7b54ee070013a05daba4454adeeb",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\iron.dds": {
+      "fileSha256": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\iron_n.dds": {
+      "fileSha256": "d8ef61a25738b87f378af9ef5c24c821f29a68d47bac5bd4bb929e6e29236937",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\madder.dds": {
+      "fileSha256": "2af4048e3849f62d236a647b7a9d0e181791c42e1b29e4366fdb601f78bcf76a",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\madder_n.dds": {
+      "fileSha256": "c2c21b800962f4ac7f2d6c794904feac60d0c8947acd541d3d624b6ad54ca3c2",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    },
+    "textures\\Argonia\\Gideon\\bronze.dds": {
+      "fileSha256": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+      "format": "BC1",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 2796216
+    },
+    "textures\\Argonia\\Gideon\\bronze_n.dds": {
+      "fileSha256": "c7293aa75ab980157d06219751b1a82f825584bf7ffb72803870642609e2ee19",
+      "format": "BC3",
+      "width": 2048,
+      "levels": 12,
+      "mipBytes": 5592432
+    }
+  }
+}

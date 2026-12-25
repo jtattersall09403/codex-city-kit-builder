@@ -1,0 +1,766 @@
+{
+  "study": {
+    "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/study.jpg",
+    "sha256": "cc57f963098f835a92c29e50555938d4cb07f6b613ac6a5180e462f9d52240e3",
+    "file": "sources/cc57f963098f835a92c29e50555938d4cb07f6b613ac6a5180e462f9d52240e3.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/matches-textured.json",
+    "file": "matches.json",
+    "sha256": "daec7dcf50f4fbfdb6b63458776aee9d75d08cb1a58d3f6519cccdd756ab3eaf"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Far-left background and sliver of left crown",
+      "note": "The study includes only the leftmost crown sliver at lower edge. Candidate retains the crown edge; no subject elsewhere. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.0,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "dd333b8080c6b580e9a8544b8db70dbee3b0c6bbbd50e08d778f1e943866b76c"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "8461eb22329e77f3c4c02b9bdccd7d830ea93f1b984d1d9ca145330861782c6a"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "6e04a6995cf586f2d85c168b0164b31447e45f727f9363cca8442460c242662f"
+      }
+    },
+    "B1": {
+      "feature": "Tower and Watch gate crown edges",
+      "note": "At the bottom edge of this cell the generated tower crenel tops and Watch upper fin meet the sky. Candidate retains the spaced crenels. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.25,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f08b92e36dc6a15fe58893977c6254df7f2e40634d514c477e87e4c6d0881f9b"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        0,
+        800,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "4e93e2d702febf01b3d0e53e306b0b00a4a8cdb626b836e789a4f78f9d239ad6"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "cb615ef371d4c0ce10100fb03fca0185a9daaafe1fa833ef1ac270f195eb00cd"
+      }
+    },
+    "C1": {
+      "feature": "Watch right-side crown edge",
+      "note": "The crown right fin projects into bottom edge of the study tile; same in candidate. Full gap above its deck remains. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.5,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c7ba7d0054284e7becf15b8c590ae1dabfca142fb425a2be3fcad106752a0a65"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "4f1d413f47671bdb8550ff4c969a70716aa6076f6527be81abe1dff30feffe04"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "635a8108fc966dc6bb0779ea18844c29ae52765348f56f69767b7d7182b206dc"
+      }
+    },
+    "D1": {
+      "feature": "Empty background",
+      "note": "Sky only in both study and actual crop. No architecture to grade. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.75,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f004a370f3519efe8b90b9db9f3712fd84c0fbbe77d5acd26570ca5877cc5f0e"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "2783afca940851d34fe382b160047952f8b1a385e818ecd879f62a9c5b715856"
+      }
+    },
+    "A2": {
+      "feature": "MothTower left edge, projecting cornice and wet base ledge",
+      "note": "The candidate retains measured ledges and vertical left profile. Near slit and alternating dressed quoins are omitted at world distance. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [
+        "near-cut trim and slit detail simplified",
+        "world texture coarser than source"
+      ],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.0,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "644d94682d6d4fd81323c5dadbee8479f82383c53619063085ea53a0a0dc7bd9"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        400,
+        400,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "2df1b0c46bfe1a6067a7ac40951993530b0dce781c9c91d023ccd9417c9018de"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "f608d8b553a77dc205d5e13fc944a577d86e423116f032e4e9f7bb43a1ff1a77"
+      }
+    },
+    "B2": {
+      "feature": "MothTower and Watch hoarding",
+      "note": "Left stock stepped crown and shaft reflect measured profile. Candidate restores narrower body, vertical base staining and ledge. Slit detail and alternating quoins remain simplified; horizontal stone course appears greatly coarser. Hoarding projects at correct left side, visible angled roof and lower bracket. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [
+        "near-cut trim and slit detail simplified",
+        "world texture coarser than source"
+      ],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.25,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3ea84d8cc03af1f15b379e27fdc1496ba7207598ffa4cd5b329e0e675b220abd"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        400,
+        800,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "55c266efbfd7a27322ca0273ebcd6ca277108f0fb9880ca86f919d4b931a3f82"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "80c6d15b54701fb5aedc027ef34b5c7cdced375bd2f1922bcb48d9612f93fc71"
+      }
+    },
+    "C2": {
+      "feature": "MothWatch side body, MothBay end profile",
+      "note": "Watch width tapers to the measured side shape, separate fin and open elevated gap preserved, vertical dirt/stone transition at base. MothBay side shoulder and isolated outer battlement match; source decorative courses are simplified and texture size increases at world LOD. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [
+        "near-cut trim and slit detail simplified",
+        "world texture coarser than source"
+      ],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "10f029a15d3e1c5b4f6583ff262377f643496f60750befc3f84b93d9c97c6142"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        400,
+        1200,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "08cf20fef8d5611793aee2be7b16eabb1098983e0c54d52b6ad9325ba427cb9d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "418bdcb784c7e76b642096b8ff164e3ab90230030c9c0c1ee8d9f20b929a8896"
+      }
+    },
+    "D2": {
+      "feature": "Empty right background",
+      "note": "Empty sky beyond the MothBay end silhouette; no built feature. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.75,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d6ae75d388082fbcb7e041586bf3721fa568be97a1ec719d75a39e06c8128a91"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        400,
+        1600,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "b99ffcfe17eb97ed8fb74314323c8449e663e734063538502f25c90e5ee160da"
+      }
+    },
+    "A3": {
+      "feature": "MothTower low left base edge",
+      "note": "Only the lower left splash-band margin crosses the cell top. Candidate preserves measured plinth and vertical base stains. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.0,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "6bdb2200e7503a5f1eb1d1e7d7a855b230a4e8ecdb3a573ef79ea3c1801daf36"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        800,
+        400,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "9fd638308aa1842977259407880bff56a7766ae8adfbc4bd68fb6dfa652477fe"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "ba012cb5d6151466cb001d3bd70d154d34ee8fa125e04e553cc8c53d2dd68bdd"
+      }
+    },
+    "B3": {
+      "feature": "Tower base and Watch base left",
+      "note": "Matching foot projection and plinth margins retained. Candidate dirt direction corrected from prior horizontal streaks; no full-resolution stone joint fidelity claimed. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.25,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "579e3075a9b448fce628bee48429b37f89b14d5e2d6adb53d662abefaabee46d"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        800,
+        800,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d286c86cb047b0bcd7217fb4d8b8d046f5cf426f295b33e30ddeba150d7ee05f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "31630f02af104131aba0e84b25efebc6e36c8074f762e241ab50aab4294b3243"
+      }
+    },
+    "C3": {
+      "feature": "Watch base and MothBay floor-side foot",
+      "note": "Both lower footprints remain distinct and stepped. Candidate continuous splash reduces old material separation seam and side bulge. Bay shadow conceals small vertical texture detail. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.5,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "156b3772a8da2191aa5bcfc5c64f3bf2bfaa92225672953acbb35930e0b3b851"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        800,
+        1200,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "71325d24f38dc1cbea112a37da23a997931386440612598dde561977ed525a71"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "5dc1f2df750e109027002a9abafacc9d81978d1ecf924d0babdea117ae17ab74"
+      }
+    },
+    "D3": {
+      "feature": "Empty lower-right background",
+      "note": "No architecture in study or actual. Textured pass assesses base streak direction and broad material blocks.",
+      "defects": [],
+      "image": "candidate-lod4-end.jpg",
+      "rect": [
+        0.75,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b7eebede3c8d527f67b73ebaa9ecdd029496f7aa076c27bc3d2e690f997d5673"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end.jpg",
+        "sha256": "900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8",
+        "file": "sources/900061db85bb2b13bf41071e965ffa3fffcb0ecce241f133d2e44b8c83dcb8d8.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        800,
+        1600,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "5b330c2064db517c244979e8e6992ecc6d02cebb082e11801b7a8eda860617f4"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

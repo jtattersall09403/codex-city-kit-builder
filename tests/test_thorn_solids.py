@@ -1,0 +1,47 @@
+"""Thorn's solids stand where its stones are drawn: no unseen wall, no floor a foot goes through, no tall block round low goods."""
+import importlib, math, sys, unittest
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[1]; HERE = ROOT/'cities/thorn/build'
+
+
+def tris(m): return np.concatenate([np.asarray(p)[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3, 3) if np.shape(p)[1] == 4 else np.asarray(p) for v in m.merged().values() for p in (np.asarray(v[0]).reshape(-1, *np.shape(v[0])[-2:]),)]).astype('f4')
+
+
+class Solids(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        """Thorn's own modules, and the names given back: other kits have files of the same names."""
+        names = [p.stem for p in HERE.glob('*.py')]; old, had = list(sys.path), {k: sys.modules.pop(k, None) for k in names}; sys.path[:0] = [str(HERE), str(ROOT/'kits/core')]
+        try: cls.marks, cls.dress, cls.streets = (importlib.import_module(k) for k in ('landmarks', 'dress', 'streets')); cls.stair = cls.streets.ascent()[0]
+        finally:
+            sys.path[:] = old
+            for k, v in had.items():
+                sys.modules.pop(k, None)
+                if v is not None: sys.modules[k] = v
+
+    def tops(self, m, P, solid=True):
+        """Height of the first thing under each point, among the solids or among what is drawn."""
+        from lite import collide, faces
+        T = np.concatenate(collide.surface(m.boxes, m.hulls)).astype('f4') if solid else tris(m); P = np.array([[*p, 30.] for p in P], 'f4')
+        d = faces._scene(T).run(P, np.tile(np.array([0, 0, -1], 'f4'), (len(P), 1)), query='DISTANCE'); return np.where(d < 60, 30-d, -99.)
+
+    def test_the_cistern_has_no_unseen_corners(self):
+        m = self.marks.cistern(); P = [(x, y) for x in (-3.1, 3.1) for y in (-3.1, 3.1)]; self.assertTrue((self.tops(m, P) < 0).all()); self.assertAlmostEqual(self.tops(m, [(3.1, 0)])[0], .8, 1)
+
+    def test_the_pool_has_a_floor_and_a_rim(self):
+        m = self.marks.pool(); A = np.arange(.4, 6.2, .7); A = A[np.abs(np.sin(A)*5) > 1.5]
+        z = self.tops(m, [(4*math.cos(a), 4*math.sin(a)) for a in A]); self.assertTrue(((z > -.2) & (z < .12)).all(), z)          # ankle deep in water at .12
+        z = self.tops(m, [(5.75*math.cos(a), 5.75*math.sin(a)) for a in A]); self.assertTrue((np.abs(z-.42) < .05).all(), z)
+
+    def test_a_cheek_of_the_claims_stair_is_no_higher_than_it_is_drawn(self):
+        m = self.stair; P = [(x, y) for x in (-65.5, -56.6) for y in np.arange(-97.6, -66, .7)]; s, d = self.tops(m, P), self.tops(m, P, False); self.assertGreater((d > 0).sum(), 40); self.assertLess((s-d)[d > 0].max(), .12)
+
+    def test_goods_behind_a_stall_are_carried_at_every_step(self):
+        for trade in ('general', 'pots', 'cook'):
+            m, _ = self.dress.stock(trade, np.random.default_rng(3))
+            for i in range(3): self.assertAlmostEqual(self.tops(m, [(-.62, .86-.30+i*.30-.05)])[0], .235+i*.24, 1, trade)
+        m, _ = self.dress.stock('rope', np.random.default_rng(3)); self.assertLess(self.tops(m, [(-.62, .86)])[0], .4)          # coils on the paving: no block as high as a table
+
+
+if __name__ == '__main__': unittest.main()

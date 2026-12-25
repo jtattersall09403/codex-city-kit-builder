@@ -1,0 +1,818 @@
+{
+ "shell": {
+  "VelothiBlue": {
+   "near": {
+    "triangles": 21525,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.002833247184753418,
+    "roofRays": 289,
+    "minRoofCover_m": 6.454835891723633,
+    "bounds_m": [
+     [
+      -1.997970700263977,
+      -2.5316808223724365,
+      -0.34315797686576843
+     ],
+     [
+      1.9986684322357178,
+      2.000631093978882,
+      8.42458438873291
+     ]
+    ]
+   },
+   "mid": {
+    "triangles": 14625,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.002454247474670407,
+    "roofRays": 289,
+    "minRoofCover_m": 6.450558185577393,
+    "bounds_m": [
+     [
+      -1.9978371858596802,
+      -2.531588315963745,
+      -0.34302645921707153
+     ],
+     [
+      1.9986684322357178,
+      2.0005006790161133,
+      8.42458438873291
+     ]
+    ]
+   },
+   "collision": {
+    "triangles": 3360,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 5.960464477539063e-08,
+    "roofRays": 289,
+    "minRoofCover_m": 6.4970703125,
+    "bounds_m": [
+     [
+      -1.9930434571835665,
+      -2.5300000000000002,
+      -0.34
+     ],
+     [
+      1.9930434571835665,
+      1.8455129702552586,
+      7.889584668391617
+     ]
+    ]
+   },
+   "roofDelta": {
+    "nearMidMax_m": 0.015169143676757812,
+    "nearCollisionMedian_m": 0.022518157958984375,
+    "nearCollision95_m": 0.05968694686889649,
+    "nearCollisionMax_m": 0.5349998474121094
+   },
+   "sockets": {
+    "entry": [
+     0.0,
+     -1.99,
+     0.0,
+     0.0
+    ],
+    "heart": [
+     0.0,
+     -0.25,
+     0.0,
+     0.0
+    ],
+    "bearing": [
+     0.0,
+     0.0,
+     6.0,
+     0.0
+    ]
+   }
+  },
+  "VelothiGold": {
+   "near": {
+    "triangles": 22908,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.005162239074707031,
+    "roofRays": 289,
+    "minRoofCover_m": 5.403702735900879,
+    "bounds_m": [
+     [
+      -2.938220262527466,
+      -3.469543218612671,
+      -0.3437119722366333
+     ],
+     [
+      2.9385838508605957,
+      2.9369606971740723,
+      7.7661285400390625
+     ]
+    ]
+   },
+   "mid": {
+    "triangles": 15299,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.0003362035751342807,
+    "roofRays": 289,
+    "minRoofCover_m": 5.398025035858154,
+    "bounds_m": [
+     [
+      -2.938220262527466,
+      -3.4695019721984863,
+      -0.3421827256679535
+     ],
+     [
+      2.938720226287842,
+      2.9369125366210938,
+      7.7661285400390625
+     ]
+    ]
+   },
+   "collision": {
+    "triangles": 4188,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 3.337860107754942e-08,
+    "roofRays": 289,
+    "minRoofCover_m": 5.450455665588379,
+    "bounds_m": [
+     [
+      -2.9275366907791542,
+      -3.4677550000000004,
+      -0.34
+     ],
+     [
+      2.9275366907791542,
+      2.6954141291983476,
+      7.231128486065128
+     ]
+    ]
+   },
+   "roofDelta": {
+    "nearMidMax_m": 0.014534950256347656,
+    "nearCollisionMedian_m": 0.017754554748535156,
+    "nearCollision95_m": 0.05824117660522461,
+    "nearCollisionMax_m": 0.5349998474121094
+   },
+   "sockets": {
+    "entry": [
+     0.0,
+     -2.8433570500000003,
+     0.0,
+     0.0
+    ],
+    "heart": [
+     0.0,
+     -0.25,
+     0.0,
+     0.0
+    ],
+    "bearing": [
+     0.0,
+     0.0,
+     4.8,
+     0.0
+    ]
+   }
+  },
+  "VelothiTall": {
+   "near": {
+    "triangles": 26453,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.0007927083969116178,
+    "roofRays": 289,
+    "minRoofCover_m": 9.85047721862793,
+    "bounds_m": [
+     [
+      -3.2998554706573486,
+      -3.8327746391296387,
+      -0.3427651524543762
+     ],
+     [
+      3.3001580238342285,
+      3.3005220890045166,
+      12.600064277648926
+     ]
+    ]
+   },
+   "mid": {
+    "triangles": 16717,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.0006100797653198209,
+    "roofRays": 289,
+    "minRoofCover_m": 9.843420028686523,
+    "bounds_m": [
+     [
+      -3.3000853061676025,
+      -3.832401752471924,
+      -0.34382951259613037
+     ],
+     [
+      3.3001580238342285,
+      3.3005757331848145,
+      12.600064277648926
+     ]
+    ]
+   },
+   "collision": {
+    "triangles": 6000,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 3.337860107754942e-08,
+    "roofRays": 289,
+    "minRoofCover_m": 9.872278213500977,
+    "bounds_m": [
+     [
+      -3.2885217043528843,
+      -3.83,
+      -0.34
+     ],
+     [
+      3.2885217043528843,
+      3.0249999999999995,
+      12.065064702846168
+     ]
+    ]
+   },
+   "roofDelta": {
+    "nearMidMax_m": 0.014809608459472656,
+    "nearCollisionMedian_m": 0.017934799194335938,
+    "nearCollision95_m": 0.06238269805908203,
+    "nearCollisionMax_m": 0.5349998474121094
+   },
+   "sockets": {
+    "entry": [
+     0.0,
+     -3.173,
+     0.0,
+     0.0
+    ],
+    "heart": [
+     0.0,
+     -0.25,
+     0.0,
+     0.0
+    ],
+    "bearing": [
+     0.0,
+     0.0,
+     9.1,
+     0.0
+    ]
+   }
+  },
+  "VelothiGoldTall": {
+   "near": {
+    "triangles": 25041,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.0010313653945922818,
+    "roofRays": 289,
+    "minRoofCover_m": 7.778142929077148,
+    "bounds_m": [
+     [
+      -3.2988195419311523,
+      -3.8310582637786865,
+      -0.34381917119026184
+     ],
+     [
+      3.300391912460327,
+      3.301424503326416,
+      10.336925506591797
+     ]
+    ]
+   },
+   "mid": {
+    "triangles": 15961,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 0.0006956195831298861,
+    "roofRays": 289,
+    "minRoofCover_m": 7.77176570892334,
+    "bounds_m": [
+     [
+      -3.2987961769104004,
+      -3.8312580585479736,
+      -0.34327173233032227
+     ],
+     [
+      3.3007426261901855,
+      3.301424503326416,
+      10.336925506591797
+     ]
+    ]
+   },
+   "collision": {
+    "triangles": 5328,
+    "clearDoor": true,
+    "clearApproach": true,
+    "routeOffsets_m": [
+     -0.17,
+     0.0,
+     0.17
+    ],
+    "floorRays": 207,
+    "maxFloorError_m": 5.960464477539063e-08,
+    "stepRays": 54,
+    "maxStepError_m": 3.337860107754942e-08,
+    "roofRays": 289,
+    "minRoofCover_m": 7.798386573791504,
+    "bounds_m": [
+     [
+      -3.2885217043528843,
+      -3.83,
+      -0.34
+     ],
+     [
+      3.2885217043528843,
+      3.0249999999999995,
+      9.801925936306779
+     ]
+    ]
+   },
+   "roofDelta": {
+    "nearMidMax_m": 0.014340400695800781,
+    "nearCollisionMedian_m": 0.017014503479003906,
+    "nearCollision95_m": 0.06023979187011719,
+    "nearCollisionMax_m": 0.5349998474121094
+   },
+   "sockets": {
+    "entry": [
+     0.0,
+     -3.173,
+     0.0,
+     0.0
+    ],
+    "heart": [
+     0.0,
+     -0.25,
+     0.0,
+     0.0
+    ],
+    "bearing": [
+     0.0,
+     0.0,
+     7.1,
+     0.0
+    ]
+   }
+  }
+ },
+ "flank": {
+  "VelothiBlue": {
+   "near": {
+    "addedStreamTriangles": 1204,
+    "isolatedTriangles": 1204,
+    "backVertices": 162,
+    "minBackFabricPenetration_m": 0.03965422511100769,
+    "maxPanelRadius_m": 1.860747084553893,
+    "plinthRadius_m": 2.0,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01709848642349243,
+      "maxAddedProjection_m": 0.07782815396785736
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.017082110047340393,
+      "maxAddedProjection_m": 0.07864734530448914
+     }
+    ]
+   },
+   "mid": {
+    "addedStreamTriangles": 1204,
+    "isolatedTriangles": 1204,
+    "backVertices": 162,
+    "minBackFabricPenetration_m": 0.03542932868003845,
+    "maxPanelRadius_m": 1.860747084553893,
+    "plinthRadius_m": 2.0,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.02061706781387329,
+      "maxAddedProjection_m": 0.0816858559846878
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01945410668849945,
+      "maxAddedProjection_m": 0.08129480481147766
+     }
+    ]
+   },
+   "exactCollisionTrianglesUnchanged": 3360,
+   "ratio": 0.6794425087108014,
+   "altar": {
+    "ledgeCentre_m": [
+     0,
+     0.85,
+     0
+    ],
+    "userCentre_m": [
+     0,
+     0.02499999999999991,
+     0
+    ],
+    "nativeActivation": "unbound",
+    "near": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0015160441398620605
+    },
+    "mid": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0017622113227844238
+    },
+    "collision": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0
+    }
+   }
+  },
+  "VelothiGold": {
+   "near": {
+    "addedStreamTriangles": 926,
+    "isolatedTriangles": 926,
+    "backVertices": 116,
+    "minBackFabricPenetration_m": 0.0399385541677475,
+    "maxPanelRadius_m": 2.6613840045862682,
+    "plinthRadius_m": 2.937755,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01813073456287384,
+      "maxAddedProjection_m": 0.07624803483486176
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.017871588468551636,
+      "maxAddedProjection_m": 0.07669182121753693
+     }
+    ]
+   },
+   "mid": {
+    "addedStreamTriangles": 926,
+    "isolatedTriangles": 926,
+    "backVertices": 116,
+    "minBackFabricPenetration_m": 0.03635820746421814,
+    "maxPanelRadius_m": 2.6613840045862682,
+    "plinthRadius_m": 2.937755,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.019696250557899475,
+      "maxAddedProjection_m": 0.07933329045772552
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.017767086625099182,
+      "maxAddedProjection_m": 0.07891565561294556
+     }
+    ]
+   },
+   "exactCollisionTrianglesUnchanged": 4188,
+   "ratio": 0.6678452942203597,
+   "altar": {
+    "ledgeCentre_m": [
+     0,
+     1.3,
+     0
+    ],
+    "userCentre_m": [
+     0,
+     0.47499999999999987,
+     0
+    ],
+    "nativeActivation": "unbound",
+    "near": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0015160441398620605
+    },
+    "mid": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0017622113227844238
+    },
+    "collision": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0
+    }
+   }
+  },
+  "VelothiTall": {
+   "near": {
+    "addedStreamTriangles": 876,
+    "isolatedTriangles": 876,
+    "backVertices": 106,
+    "minBackFabricPenetration_m": 0.04023541510105133,
+    "maxPanelRadius_m": 3.0389041703316697,
+    "plinthRadius_m": 3.3,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.016299039125442505,
+      "maxAddedProjection_m": 0.07721614837646484
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01621633768081665,
+      "maxAddedProjection_m": 0.07845786213874817
+     }
+    ]
+   },
+   "mid": {
+    "addedStreamTriangles": 876,
+    "isolatedTriangles": 876,
+    "backVertices": 106,
+    "minBackFabricPenetration_m": 0.03772592544555664,
+    "maxPanelRadius_m": 3.0389041703316697,
+    "plinthRadius_m": 3.3,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.018633320927619934,
+      "maxAddedProjection_m": 0.08094210922718048
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01808890700340271,
+      "maxAddedProjection_m": 0.08137542009353638
+     }
+    ]
+   },
+   "exactCollisionTrianglesUnchanged": 6000,
+   "ratio": 0.6319510074471705,
+   "altar": {
+    "ledgeCentre_m": [
+     0,
+     1.3,
+     0
+    ],
+    "userCentre_m": [
+     0,
+     0.47499999999999987,
+     0
+    ],
+    "nativeActivation": "unbound",
+    "near": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0015160441398620605
+    },
+    "mid": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0017622113227844238
+    },
+    "collision": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0
+    }
+   }
+  },
+  "VelothiGoldTall": {
+   "near": {
+    "addedStreamTriangles": 876,
+    "isolatedTriangles": 876,
+    "backVertices": 106,
+    "minBackFabricPenetration_m": 0.0393359512090683,
+    "maxPanelRadius_m": 3.017435525303621,
+    "plinthRadius_m": 3.3,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.016777589917182922,
+      "maxAddedProjection_m": 0.07909522950649261
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.018448680639266968,
+      "maxAddedProjection_m": 0.07639934122562408
+     }
+    ]
+   },
+   "mid": {
+    "addedStreamTriangles": 876,
+    "isolatedTriangles": 876,
+    "backVertices": 106,
+    "minBackFabricPenetration_m": 0.03649294376373291,
+    "maxPanelRadius_m": 3.017435525303621,
+    "plinthRadius_m": 3.3,
+    "surface": [
+     {
+      "side": -1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.01845221221446991,
+      "maxAddedProjection_m": 0.08207951486110687
+     },
+     {
+      "side": 1,
+      "surfaceRays": 56,
+      "minAddedProjection_m": 0.018540024757385254,
+      "maxAddedProjection_m": 0.08010637760162354
+     }
+    ]
+   },
+   "exactCollisionTrianglesUnchanged": 5328,
+   "ratio": 0.6373946727367118,
+   "altar": {
+    "ledgeCentre_m": [
+     0,
+     1.3,
+     0
+    ],
+    "userCentre_m": [
+     0,
+     0.47499999999999987,
+     0
+    ],
+    "nativeActivation": "unbound",
+    "near": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0015160441398620605
+    },
+    "mid": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0017622113227844238
+    },
+    "collision": {
+     "unobstructedRoutes": 3,
+     "actorBox_m": [
+      0.9,
+      0.9,
+      1.82
+     ],
+     "bearingRays": 25,
+     "maxTopError_m": 0.0
+    }
+   }
+  }
+ }
+}

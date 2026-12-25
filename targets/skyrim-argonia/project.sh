@@ -5,6 +5,10 @@ export PROJECT_SITE=1 ARGONIA=${ARGONIA:-$root/../project}
 # transfer.sh passes the site namespace (tools/city.py --site). Gideon by default.
 export SITE_NAMESPACE=${SITE_NAMESPACE:-gideon}
 lower=${SITE_NAMESPACE,,}
+if [[ "$lower" == thorn ]] || { [[ -f survey/plan.json ]] && grep -q 'thorn-district-v1' survey/plan.json; }; then
+    echo 'Thorn has no accepted placement set for transfer.' >&2
+    exit 1
+fi
 export PYTHONPATH="$root/../scratch/pkgs:$ARGONIA:$root/src:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1
 tempdir=$(mktemp -d "$root/../scratch/project.XXXXXX")
 mkdir -p "$tempdir"/{atlas,survey,Review}

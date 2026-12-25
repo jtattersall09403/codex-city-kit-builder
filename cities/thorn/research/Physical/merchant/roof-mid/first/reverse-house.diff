@@ -1,0 +1,11 @@
+--- refined/house.py
++++ first/house.py
+@@ -266,7 +266,7 @@
+             elif mid_roll and f.profile=='game':
+                 # Keep the actual roll pitch and lifted eave in the game
+                 # middle cut. Lower tabs seat in unchanged ceramic pans;
+-                # ten exposed triangles per span instead of round tubes.
++                # six exposed triangles per span instead of round tubes.
+                 for j in range(round(width/.32)):
+                     x=-1.6+width*(j+.5)/round(width/.32)
+                     stations=[(x,side*v,z(x,v)+.072)

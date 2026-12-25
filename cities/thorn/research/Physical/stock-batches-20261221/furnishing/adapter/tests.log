@@ -1,0 +1,28 @@
+test_batch_checks_coverage (tools.tests.test_places_kit_surface_batch.KitSurfaceBatch.test_batch_checks_coverage) ... ok
+test_distinct_pieces_require_labelled_native_readback (tools.tests.test_places_kit_surface_batch.KitSurfaceBatch.test_distinct_pieces_require_labelled_native_readback) ... ok
+test_invalid_or_empty_whole_room_inputs_are_refused (tools.tests.test_places_kit_surface_batch.KitSurfaceBatch.test_invalid_or_empty_whole_room_inputs_are_refused) ... ok
+test_stage_one_solve_and_fail_closed (tools.tests.test_places_kit_surface_batch.KitSurfaceBatch.test_stage_one_solve_and_fail_closed)
+Real wrapper and compiler; mock only the absent game machine. ... ok
+test_two_exact_supports_share_asset_and_produce_one_manifest (tools.tests.test_places_kit_surface_batch.KitSurfaceBatch.test_two_exact_supports_share_asset_and_produce_one_manifest) ... ok
+test_actual_stage_refuses_moved_wrong_and_stale_native_at_boundary (tools.tests.test_places_kit_surfaces.KitSurfaces.test_actual_stage_refuses_moved_wrong_and_stale_native_at_boundary)
+Call the real stage wrapper; only the game machine collaborators are mocked. ... ok
+test_native_fixture_binding_is_separate_and_must_match_live_scene (tools.tests.test_places_kit_surfaces.KitSurfaces.test_native_fixture_binding_is_separate_and_must_match_live_scene) ... ok
+test_refuse_before_solver_when_footprint_cannot_fit (tools.tests.test_places_kit_surfaces.KitSurfaces.test_refuse_before_solver_when_footprint_cannot_fit) ... ok
+test_refuse_invalid_or_stale_receipts (tools.tests.test_places_kit_surfaces.KitSurfaces.test_refuse_invalid_or_stale_receipts) ... ok
+test_rotated_support_compiles_existing_relation_and_accepts_solved_pose (tools.tests.test_places_kit_surfaces.KitSurfaces.test_rotated_support_compiles_existing_relation_and_accepts_solved_pose) ... ok
+test_changed_nif_with_unchanged_record_and_geometry (tools.tests.test_places_kit_bindings.KitBindings.test_changed_nif_with_unchanged_record_and_geometry) ... ok
+test_changed_triangle_with_same_bounds (tools.tests.test_places_kit_bindings.KitBindings.test_changed_triangle_with_same_bounds) ... ok
+test_marker_position_and_entry_mask (tools.tests.test_places_kit_bindings.KitBindings.test_marker_position_and_entry_mask) ... ok
+test_refuse_unreadable_and_nonfinite (tools.tests.test_places_kit_bindings.KitBindings.test_refuse_unreadable_and_nonfinite) ... ok
+test_refuse_unselected_missing_or_stale (tools.tests.test_places_kit_bindings.KitBindings.test_refuse_unselected_missing_or_stale) ... ok
+test_shared_model_measured_once_and_original_fields_preserved (tools.tests.test_places_kit_bindings.KitBindings.test_shared_model_measured_once_and_original_fields_preserved) ... ok
+test_bad_authoring_and_measurement_are_refused (tools.tests.test_places_kit_shelf.Shelf.test_bad_authoring_and_measurement_are_refused) ... ok
+test_narrow_and_rotated_shelf (tools.tests.test_places_kit_shelf.Shelf.test_narrow_and_rotated_shelf) ... ok
+test_one_fixture_many_heights_and_one_binding (tools.tests.test_places_kit_shelf.Shelf.test_one_fixture_many_heights_and_one_binding) ... ok
+test_stage_one_solve_for_three_boards (tools.tests.test_places_kit_shelf.Shelf.test_stage_one_solve_for_three_boards) ... ok
+test_actual_layout_kernel (tools.tests.test_places_kit_shelf.ShelfGeometry.test_actual_layout_kernel) ... skipped 'set workshop root and Recast checkout'
+
+----------------------------------------------------------------------
+Ran 21 tests in 6.332s
+
+OK (skipped=1)

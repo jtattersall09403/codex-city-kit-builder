@@ -1,0 +1,95 @@
+{
+ "triangles": 14852,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "7d29600a4bcd24b0bfdbe2157ac0b1f023e5505eb02de0a7c9f7bef48399f98f",
+ "mesh": "eda80a136655fc48ce36befb1b2ba1bdde8dc3d2b9a8377d95fb4f589781ebda",
+ "view": [
+  [
+   3.2000000000000006,
+   0.57,
+   4.87
+  ],
+  [
+   3.2000000000000006,
+   -3.980000000000001,
+   4.5
+  ],
+  20
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 1,
+ "grey": false,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {
+  "wicker": {
+   "pixels": 26934,
+   "colour": "f9ce91a5a806b2baa70ce38a79cb7ed1859db84e5922feec16901eef99059233",
+   "normal": "6831175fa2c09adaab7fa193e3b0b6d4dab8e64bef9424127d5f95f0731a6e4b"
+  },
+  "quarry": {
+   "pixels": 2466,
+   "colour": "2be41113d97e76186489f43c868cf7822261c21a523ed657b06b5dcd22c89fe9",
+   "normal": "7e20040d39bbee440307b6d95eadf0c73922cffd73d67e8ae201e4feccd8c826"
+  },
+  "patina": {
+   "pixels": 642,
+   "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+   "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+  },
+  "oak": {
+   "pixels": 31272,
+   "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+   "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+  },
+  "endgrain": {
+   "pixels": 109,
+   "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+   "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+  },
+  "cedar": {
+   "pixels": 23058,
+   "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+   "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+  },
+  "iron": {
+   "pixels": 1,
+   "colour": "64a681729a72c3ffcb4e4ea38c91a96c75d05806dd9b11f353b20dbcba2d9d0c",
+   "normal": "d356974434b32ede24364be576a35fe8f3b26a006cdde74252da9cb214a1d8f6"
+  },
+  "plaster": {
+   "pixels": 22498,
+   "colour": "ac98b19880b1fb99e6c82b3ae8b529e80fd9ce66f4bbc7820bf0b7e14cda637a",
+   "normal": "c7805d575a8a371623bfc6f3d09fc558344ca85d07c281d8db8b1a0f1f241a21"
+  },
+  "drift": {
+   "pixels": 1714,
+   "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+   "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+  },
+  "smoked": {
+   "pixels": 1898,
+   "colour": "993e316d5056e039663c890d7ec3607fa54413a920d9798e72d3d2c45dfa5ec7",
+   "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+  }
+ },
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_DockTavern",
+ "roomRevision": "76adad85763238eab8b909de3f733662763b77b5d12ce454850b644f7467d31d",
+ "viewName": "Guest",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_DockTavern/atlas/views.json",
+ "viewsSha": "85dc8805e81de560887de74515ef904e5965439e29e40fc794b8c07f7a6dc45e",
+ "jpegSha": "6beda0abfafe41f7c5c69a44f60397362ddeea16acb5f8a0a455a60267f8ecba",
+ "materialsRoot": "/workspace/baymaps"
+}

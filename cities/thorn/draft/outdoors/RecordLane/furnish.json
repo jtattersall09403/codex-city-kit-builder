@@ -1,0 +1,26 @@
+{
+ "room": "RecordLane",
+ "about": "boxes of claims wait for the hoist",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "crates-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crates-1"
+   },
+   "goods": "stores",
+   "owner": "the record keepers",
+   "amount": "some",
+   "why": "left on the crate while the rest is carried"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

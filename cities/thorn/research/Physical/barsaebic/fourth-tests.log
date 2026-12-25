@@ -1,0 +1,17 @@
+F..
+======================================================================
+FAIL: test_joined_alternates (test_barsaebic.BarsaebicFoundation.test_joined_alternates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/barsaebic20/trial/test_barsaebic.py", line 85, in test_joined_alternates
+    assert np.allclose(cast(q,pts,[0,0,-1]),.30,atol=.009)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.614s
+
+FAILED (failures=1)
+near {'triangles': 6132, 'bounds': [[-3.200000047683716, -0.7421877384185791, -0.24249576032161713], [3.200000047683716, 0.7416829466819763, 2.6500000953674316]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 2.375960350036621, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.03915609419345856, 0.07326275110244751], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 3637, 'bounds': [[-3.200000047683716, -0.7423526644706726, -0.24320490658283234], [3.200000047683716, 0.7444819808006287, 2.6500000953674316]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 2.653449773788452, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}
+mid {'triangles': 3528, 'bounds': [[-3.200000047683716, -0.7421676516532898, -0.2426004856824875], [3.200000047683716, 0.74149090051651, 2.6500000953674316]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 2.438232421875, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.03915609419345856, 0.07326275110244751], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 2088, 'bounds': [[-3.200000047683716, -0.7425729036331177, -0.24277813732624054], [3.200000047683716, 0.7444819808006287, 2.6500000953674316]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 2.2916646003723145, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}
+collision {'triangles': 384, 'bounds': [[-3.2, -0.74, -0.24], [3.2, 0.74, 2.6499999999999995]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 1.4901161193847656e-05, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.07255999743938446, 0.07255999743938446], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 48, 'bounds': [[-3.2, -0.74, -0.24], [3.2, 0.74, 2.6499999999999995]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 1.4901161193847656e-05, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}

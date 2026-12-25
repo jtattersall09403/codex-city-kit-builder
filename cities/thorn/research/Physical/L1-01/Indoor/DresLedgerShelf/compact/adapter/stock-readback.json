@@ -1,0 +1,317 @@
+{
+  "scope": "Actual static SSE stock readback bridged to byte-proven appended compact shelf room atlas; no native bindings",
+  "writerSHA256": "f1d0e86c06c65579bc1a982b341986c83372fe2025996d81c720a4b424afb66c",
+  "nativeReceiptSHA256": "d0e6fe75932463c40ef40e5b489a243a9cb574593a4a0837f5965ed20bc8b114",
+  "allExportedSizeFiles": {
+    "DresLedgerShelf": {
+      "0": {
+        "filename": "ARGGidDresLedgerShelf_soil_interior.nif",
+        "sha256": "89308304625500a86c60b45d1ce03eda563bf2d0c8b5a17b14fad22ba0b8783b",
+        "bytes": 456358,
+        "triangles": 6840,
+        "collisionTriangles": 804,
+        "assembledRoomUse": false
+      },
+      "1": {
+        "filename": "ARGGidDresLedgerShelf_soil_interior_lod_0.nif",
+        "sha256": "1bdd03540c3e54748b6c654965440dbdc9895778636d09102195759aca5b2b15",
+        "bytes": 177210,
+        "triangles": 2448,
+        "collisionTriangles": 0,
+        "assembledRoomUse": false
+      }
+    },
+    "DresLedgerShelfNarrow": {
+      "0": {
+        "filename": "ARGGidDresLedgerShelfNarrow_soil_interior.nif",
+        "sha256": "11d81d088396e6116d5ff8686698724f460d75203e3cde7a7c5ac713d565070c",
+        "bytes": 438626,
+        "triangles": 6634,
+        "collisionTriangles": 780,
+        "assembledRoomUse": false
+      },
+      "1": {
+        "filename": "ARGGidDresLedgerShelfNarrow_soil_interior_lod_0.nif",
+        "sha256": "dde19b618d57c6b659c21d9ef1fd18604d8fb8fbc3af786d78a3128a69c84f37",
+        "bytes": 173994,
+        "triangles": 2424,
+        "collisionTriangles": 0,
+        "assembledRoomUse": false
+      }
+    },
+    "DresLedgerShelfCompact": {
+      "0": {
+        "filename": "ARGGidDresLedgerShelfCompact_soil_interior.nif",
+        "sha256": "33f453d2cb65f8b7c7522b6866d13834d93780533e286beb4aaa5114c3c0369b",
+        "bytes": 416380,
+        "triangles": 6277,
+        "collisionTriangles": 768,
+        "assembledRoomUse": true
+      },
+      "1": {
+        "filename": "ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif",
+        "sha256": "ec5b963cf411ba048e8531d3f67e3b1ebcefa3133ed77a6986244f6460b6ba05",
+        "bytes": 172194,
+        "triangles": 2412,
+        "collisionTriangles": 0,
+        "assembledRoomUse": true
+      }
+    }
+  },
+  "meshes": {
+    "HomeThorn_Riana/ARGGidDresLedgerShelfCompact_soil_interior.nif": {
+      "mesh": "8d3b0621afcfced9977331d74f5b8759aba4e8ee7b017d36a933bfbf1c70a8f9",
+      "sha256": "33f453d2cb65f8b7c7522b6866d13834d93780533e286beb4aaa5114c3c0369b",
+      "triangles": 6277,
+      "collisionTriangles": 768,
+      "shapes": 9,
+      "bytes": 416380,
+      "cornerErrorGameUnits": 0.0,
+      "normalComponentError": 0.003921488687103847,
+      "uvRepeatError": 0.0004649162292480469,
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "maxSupportDeltaMetres": 1.1920928955078125e-07,
+      "minClearHeightsMetres": {
+        "ledger-low": 0.3677436411380768,
+        "ledger-middle": 0.38749900460243225,
+        "ledger-high": 0.4223850667476654
+      },
+      "collision": {
+        "supportDeltasMetres": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 1.1920928955078125e-07
+        },
+        "maxSupportDeltaMetres": 1.1920928955078125e-07,
+        "minClearHeightsMetres": {
+          "ledger-low": 0.36900007724761963,
+          "ledger-middle": 0.38899996876716614,
+          "ledger-high": 0.4169999063014984
+        }
+      },
+      "atlas": "fbe6013624f8e6216efec0989be0569e744cb7c14cba124bac10a5f3be750b97",
+      "filename": "ARGGidDresLedgerShelfCompact_soil_interior.nif",
+      "piece": "DresLedgerShelfCompact",
+      "room": "HomeThorn_Riana",
+      "sourceAtlas": "981236185cc71e113c5e3daa4f5b5d1360dfaf17fdf873caecba1724c3b3596a",
+      "roomRevision": "574e9dbe77490fd1069c5fabdeddf9e8a4d389ff91eed30089070dc301ae1dd3",
+      "isolatedAtlas": {
+        "city.json": "e2b403e8d4784c9cea24ca7ec7ef341cca6f23d447b545242b7e53650497dc37",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "nativeExportAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "roomAtlas": {
+        "city.json": "fbe6013624f8e6216efec0989be0569e744cb7c14cba124bac10a5f3be750b97",
+        "city0.bin": "8d3b0621afcfced9977331d74f5b8759aba4e8ee7b017d36a933bfbf1c70a8f9",
+        "city1.bin": "63c446f7796e4bce2e36deb437587438b7ed2807bb3d466ce8bab806033975a8"
+      },
+      "supportDeltasByMode": {
+        "0": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 0.0
+        },
+        "1": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 0.0
+        },
+        "collision": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 1.1920928955078125e-07
+        }
+      },
+      "measuredClearHeightsByMode": {
+        "0": {
+          "ledger-low": 0.3677436411380768,
+          "ledger-middle": 0.38749900460243225,
+          "ledger-high": 0.4223850667476654
+        },
+        "1": {
+          "ledger-low": 0.36768051981925964,
+          "ledger-middle": 0.3875042498111725,
+          "ledger-high": 0.4160912334918976
+        },
+        "collision": {
+          "ledger-low": 0.36900007724761963,
+          "ledger-middle": 0.38899996876716614,
+          "ledger-high": 0.4169999063014984
+        }
+      }
+    },
+    "HomeThorn_Riana/ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif": {
+      "mesh": "63c446f7796e4bce2e36deb437587438b7ed2807bb3d466ce8bab806033975a8",
+      "sha256": "ec5b963cf411ba048e8531d3f67e3b1ebcefa3133ed77a6986244f6460b6ba05",
+      "triangles": 2412,
+      "collisionTriangles": 0,
+      "shapes": 8,
+      "bytes": 172194,
+      "cornerErrorGameUnits": 0.0,
+      "normalComponentError": 0.003920738742070995,
+      "uvRepeatError": 0.000471651554107666,
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 0.0
+      },
+      "maxSupportDeltaMetres": 0.0,
+      "minClearHeightsMetres": {
+        "ledger-low": 0.36768051981925964,
+        "ledger-middle": 0.3875042498111725,
+        "ledger-high": 0.4160912334918976
+      },
+      "atlas": "fbe6013624f8e6216efec0989be0569e744cb7c14cba124bac10a5f3be750b97",
+      "filename": "ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif",
+      "piece": "DresLedgerShelfCompact",
+      "room": "HomeThorn_Riana",
+      "roomRevision": "574e9dbe77490fd1069c5fabdeddf9e8a4d389ff91eed30089070dc301ae1dd3",
+      "isolatedAtlas": {
+        "city.json": "e2b403e8d4784c9cea24ca7ec7ef341cca6f23d447b545242b7e53650497dc37",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "nativeExportAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      }
+    },
+    "HomeThorn_Ulvarys/ARGGidDresLedgerShelfCompact_soil_interior.nif": {
+      "mesh": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+      "sha256": "33f453d2cb65f8b7c7522b6866d13834d93780533e286beb4aaa5114c3c0369b",
+      "triangles": 6277,
+      "collisionTriangles": 768,
+      "shapes": 9,
+      "bytes": 416380,
+      "cornerErrorGameUnits": 0.0,
+      "normalComponentError": 0.003921488687103847,
+      "uvRepeatError": 0.0004649162292480469,
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 1.1920928955078125e-07
+      },
+      "maxSupportDeltaMetres": 1.1920928955078125e-07,
+      "minClearHeightsMetres": {
+        "ledger-low": 0.3677436411380768,
+        "ledger-middle": 0.38749900460243225,
+        "ledger-high": 0.4223850667476654
+      },
+      "collision": {
+        "supportDeltasMetres": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 1.1920928955078125e-07
+        },
+        "maxSupportDeltaMetres": 1.1920928955078125e-07,
+        "minClearHeightsMetres": {
+          "ledger-low": 0.36900007724761963,
+          "ledger-middle": 0.38899996876716614,
+          "ledger-high": 0.4169999063014984
+        }
+      },
+      "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+      "filename": "ARGGidDresLedgerShelfCompact_soil_interior.nif",
+      "piece": "DresLedgerShelfCompact",
+      "room": "HomeThorn_Ulvarys",
+      "sourceAtlas": "41d58b7199bc94983b9d9468f7f873d6745707cda7e873d0c0ea136e7f74f0eb",
+      "roomRevision": "3d43c9cbbac81120e0d5b7c35a3abd4df53138ee5eb3595730dbce0e3c578257",
+      "isolatedAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "nativeExportAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "roomAtlas": {
+        "city.json": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+        "city0.bin": "aebf04d412bab7f35e7a1352702fbf3c6abe05aead141b3966ed97256169ea8a",
+        "city1.bin": "a4a28f1f4500b04e60894cc8933a6d1b7ea337132a5d4b56647b7780bed54a6d"
+      },
+      "supportDeltasByMode": {
+        "0": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 0.0
+        },
+        "1": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 0.0
+        },
+        "collision": {
+          "ledger-low": 0.0,
+          "ledger-middle": 0.0,
+          "ledger-high": 1.1920928955078125e-07
+        }
+      },
+      "measuredClearHeightsByMode": {
+        "0": {
+          "ledger-low": 0.3677436411380768,
+          "ledger-middle": 0.38749900460243225,
+          "ledger-high": 0.4223850667476654
+        },
+        "1": {
+          "ledger-low": 0.36768051981925964,
+          "ledger-middle": 0.3875042498111725,
+          "ledger-high": 0.4160912334918976
+        },
+        "collision": {
+          "ledger-low": 0.36900007724761963,
+          "ledger-middle": 0.38899996876716614,
+          "ledger-high": 0.4169999063014984
+        }
+      }
+    },
+    "HomeThorn_Ulvarys/ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif": {
+      "mesh": "a4a28f1f4500b04e60894cc8933a6d1b7ea337132a5d4b56647b7780bed54a6d",
+      "sha256": "ec5b963cf411ba048e8531d3f67e3b1ebcefa3133ed77a6986244f6460b6ba05",
+      "triangles": 2412,
+      "collisionTriangles": 0,
+      "shapes": 8,
+      "bytes": 172194,
+      "cornerErrorGameUnits": 0.0,
+      "normalComponentError": 0.003920738742070995,
+      "uvRepeatError": 0.000471651554107666,
+      "supportDeltasMetres": {
+        "ledger-low": 0.0,
+        "ledger-middle": 0.0,
+        "ledger-high": 0.0
+      },
+      "maxSupportDeltaMetres": 0.0,
+      "minClearHeightsMetres": {
+        "ledger-low": 0.36768051981925964,
+        "ledger-middle": 0.3875042498111725,
+        "ledger-high": 0.4160912334918976
+      },
+      "atlas": "724ed5de15e4a00e9b177579314d4f5b0a90d45b4a52ac39785d01b4474e6ea6",
+      "filename": "ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif",
+      "piece": "DresLedgerShelfCompact",
+      "room": "HomeThorn_Ulvarys",
+      "roomRevision": "3d43c9cbbac81120e0d5b7c35a3abd4df53138ee5eb3595730dbce0e3c578257",
+      "isolatedAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      },
+      "nativeExportAtlas": {
+        "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+        "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709",
+        "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e"
+      }
+    }
+  }
+}

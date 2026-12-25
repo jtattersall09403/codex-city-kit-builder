@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Left stepped bracket",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.0,
+   0.28125,
+   0.37777777777777777
+  ],
+  "note": "Three offsets and a turquoise tablet stand out over quiet ochre. The high block is plain compared to the inset in the study.",
+  "missing": false,
+  "defects": [
+   "Recess the jade tablet and inspect edge contrast."
+  ]
+ },
+ "B1": {
+  "feature": "Soffit above the arch",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.21875,
+   0.0,
+   0.32916666666666666,
+   0.38472222222222224
+  ],
+  "note": "The grey curve is continuous and the red line follows it. The lime has no local damp edge over the key.",
+  "missing": false,
+  "defects": [
+   "Add a restrained edge bloom only where water can enter."
+  ]
+ },
+ "C1": {
+  "feature": "Centre vault and rib",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.4635416666666667,
+   0.0,
+   0.325,
+   0.39166666666666666
+  ],
+  "note": "The projection remains straight in grey. The diffuse lime is softer and less raked than the study.",
+  "missing": false,
+  "defects": [
+   "Check trowel detail under directional daylight."
+  ]
+ },
+ "D1": {
+  "feature": "Right spring",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.71875,
+   0.0,
+   0.28125,
+   0.39166666666666666
+  ],
+  "note": "The two horizontal ribs are distinct. The faint brown clouding lacks the small tide line in the study.",
+  "missing": false,
+  "defects": [
+   "Check the far spring under ordinary lighting."
+  ]
+ },
+ "A2": {
+  "feature": "Panel foot and hook",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.2708333333333333,
+   0.28958333333333336,
+   0.44305555555555554
+  ],
+  "note": "The pair of narrow hooks turns back with an open end. The previous block edges are gone. A thin visible seam splits the ochre field.",
+  "missing": false,
+  "defects": [
+   "Check initial connection after export and soften the seam."
+  ]
+ },
+ "B2": {
+  "feature": "Door hardware and jamb",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.21458333333333332,
+   0.2763888888888889,
+   0.33541666666666664,
+   0.43472222222222223
+  ],
+  "note": "Straps and pulls align but the planks lose vertical edge definition across their middles.",
+  "missing": false,
+  "defects": [
+   "Review board stops and ring projections."
+  ]
+ },
+ "C2": {
+  "feature": "Corner ledges",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.46770833333333334,
+   0.2833333333333333,
+   0.31979166666666664,
+   0.42777777777777776
+  ],
+  "note": "The sills and brackets read in grey. Blue-black panes and a pale corner patch contrast with the study.",
+  "missing": false,
+  "defects": [
+   "Test window illumination and blend pale stone into bedding."
+  ]
+ },
+ "D2": {
+  "feature": "Right window return",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.7145833333333333,
+   0.2875,
+   0.28541666666666665,
+   0.4166666666666667
+  ],
+  "note": "Both distal hooks read above the stone line in colour but nearly disappear in grey. Glass remains too dark.",
+  "missing": false,
+  "defects": [
+   "Check lit glass and profile the return along the wall."
+  ]
+ },
+ "A3": {
+  "feature": "Left toe course",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.0,
+   0.5708333333333333,
+   0.30625,
+   0.42916666666666664
+  ],
+  "note": "Both blocks are distinct above the dark red border. Their vertical ends and the larger centre joint are clean.",
+  "missing": false,
+  "defects": [
+   "Vary the toe edge and assess deposits in joints."
+  ]
+ },
+ "B3": {
+  "feature": "Threshold",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.20520833333333333,
+   0.575,
+   0.34270833333333334,
+   0.425
+  ],
+  "note": "Straps and sill remain visible above the border. Paving near the door now has dark clouds in place of streaks.",
+  "missing": false,
+  "defects": [
+   "Use a warmer, rubbed finish near the entrance."
+  ]
+ },
+ "C3": {
+  "feature": "Foreground replacement",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.46979166666666666,
+   0.5736111111111111,
+   0.321875,
+   0.4263888888888889
+  ],
+  "note": "The nearest pale repair is flat with no chips and looks freshly laid against the darker stone.",
+  "missing": false,
+  "defects": [
+   "Reduce the lightness step and inspect local edge wear."
+  ]
+ },
+ "D3": {
+  "feature": "Right courses",
+  "image": "Control-0-grey.jpg",
+  "rect": [
+   0.7125,
+   0.5708333333333333,
+   0.2875,
+   0.42916666666666664
+  ],
+  "note": "Grey joints recede in regular straight runs. Dark speckling repeats across several courses without the long aligned drips.",
+  "missing": false,
+  "defects": [
+   "Check the scale of the mottling and compare a lower angle."
+  ]
+ }
+}

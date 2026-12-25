@@ -1,0 +1,43 @@
+{
+  "atlasHashes": true,
+  "counts": true,
+  "checks": true,
+  "contact": true,
+  "roof": true,
+  "bearings": true,
+  "actualArea_m2": true,
+  "combinedArea_m2": true,
+  "reservationDifference_m2": true,
+  "protectedGaps": true,
+  "views": {
+    "water-mid.jpg": true,
+    "street.jpg": true,
+    "upper-grey.jpg": true,
+    "street-grey.jpg": true,
+    "upper.jpg": true,
+    "street-mid.jpg": true,
+    "water-grey.jpg": true,
+    "water.jpg": true,
+    "upper-mid.jpg": true
+  },
+  "packedExact": true,
+  "reservationExact": true,
+  "latestSources": {
+    "market_cistern.py": "6996d4b985238021f0630f57e8bd287ee3197b500f97ad5177ab2fd23a9f1c98",
+    "sheltered_review.py": "9ceb520613bb89be9f8ce1792cc64cefe04cb94d6153aedb00d8a7b071f6399c",
+    "house.py": "3c13067cb9c78b5963d4c32b53de44ac0b7c243e4401503dd2850f2b9b7c9339",
+    "civic_stair.py": "04195881a978dbd5213c5f4fcb4404bf219f3658010e4a42fe784521a6b865b6",
+    "factor_link.py": "9eaae04420724d04dd45f731eb55941843ae8159e8c5248cee7a7be2e64a3f12"
+  },
+  "originalAtlas": {
+    "city.json": "f74559ea43f62169a4e6b12367512e7f27eca95b80589a31aa8ee8da338a4aed",
+    "city0.bin": "ed5d4ad7d62ae610fbe435071c871064a6a66cb2a3257ffbf66b4483e11beb85",
+    "city1.bin": "93f4e3e3250afccb7f110bb616551b1fa096116687762eb5e8274ccd260e103c"
+  },
+  "replayAtlas": {
+    "city.json": "f74559ea43f62169a4e6b12367512e7f27eca95b80589a31aa8ee8da338a4aed",
+    "city0.bin": "ed5d4ad7d62ae610fbe435071c871064a6a66cb2a3257ffbf66b4483e11beb85",
+    "city1.bin": "93f4e3e3250afccb7f110bb616551b1fa096116687762eb5e8274ccd260e103c"
+  },
+  "replayReportHash": "2f394dc1977d802ac990f39213ab549cdf91db5e85d97af6a6a5f97a6ce29296"
+}

@@ -1,0 +1,44 @@
+{
+ "Riana-LedgerShelf-1-grey.jpg": {
+  "triangles": 29238,
+  "placed": 3,
+  "culled": 0,
+  "atlas": {
+   "city.json": "15da6912cfad099faf094cf9e7297255721a71cb81d80b5da4376941cccd3156",
+   "city1.bin": "f524a8e34d6682fe3212118a1fd9d8d3538a75ec177ff77502caef636a6143b9"
+  },
+  "mesh": "f524a8e34d6682fe3212118a1fd9d8d3538a75ec177ff77502caef636a6143b9",
+  "view": [
+   [
+    1.399590873718262,
+    2.268767175674438,
+    1.4428358602523803
+   ],
+   [
+    4.069590873718262,
+    1.7087671756744385,
+    1.0928358602523804
+   ],
+   26
+  ],
+  "width": 1120,
+  "height": 840,
+  "level": 1,
+  "grey": true,
+  "covered": 940800,
+  "reverse": 1,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 6,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "image": "8940e74a8e53d4f9fc96489dd46765669896b092e320d329c3582d89d2e41e2e",
+  "roomRevision": "f9c4f3ed862ee05369d10e94982c513fadc147c9d0b51a014f87705be56e4058"
+ }
+}

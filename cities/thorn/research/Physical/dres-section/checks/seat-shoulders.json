@@ -1,0 +1,408 @@
+{
+ "checker": "ab552c598dc825d8246030f5b68d6475a6b0b977f474eb0779b18a84d2c72be0",
+ "revision": "30034ff7501a01700aa2a168a3fca218bb14e13837107d0097f881e91bd4666a",
+ "scans": {
+  "sourceCollision": {
+   "-4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -43.99991,
+      -43.99991
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      3.076,
+      3.076
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.976856,
+      3.043794
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -99.143609,
+      -32.206252
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "-1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -43.99991,
+      -43.99991
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.99,
+      2.99
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.93,
+      2.963469
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -59.999943,
+      -26.531219
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -43.99991,
+      -43.99991
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.99,
+      2.99
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.93,
+      2.963469
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -59.999943,
+      -26.531219
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -43.99991,
+      -43.99991
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      3.076,
+      3.076
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.976856,
+      3.043794
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -99.143609,
+      -32.206252
+     ]
+    },
+    "positiveOver1mm": 0
+   }
+  },
+  "sourceNear": {
+   "-4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -21.73898,
+      -19.429646
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.978676,
+      3.04811
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "positiveOver1mm": 0
+   },
+   "-1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -21.639008,
+      -19.622143
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.927507,
+      2.969588
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "positiveOver1mm": 0
+   },
+   "1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -21.241777,
+      -18.569894
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.928626,
+      2.969041
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "positiveOver1mm": 0
+   },
+   "4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -20.388808,
+      -18.236194
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.97894,
+      3.048101
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 323,
+     "range": []
+    },
+    "positiveOver1mm": 0
+   }
+  },
+  "sourceMid": {
+   "-4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -29.268622,
+      -19.183941
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      3.074375,
+      3.076868
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.976583,
+      3.044643
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -97.844556,
+      -30.088082
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "-1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -21.26126,
+      -19.091215
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.988837,
+      2.990409
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.930406,
+      2.965205
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -59.483021,
+      -24.268217
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "1.6": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -20.64684,
+      -18.982325
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.9901,
+      2.990792
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.92937,
+      2.964487
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -61.100677,
+      -26.281662
+     ]
+    },
+    "positiveOver1mm": 0
+   },
+   "4.584": {
+    "endGapMm": {
+     "samples": 198,
+     "missed": 0,
+     "range": [
+      -26.998207,
+      -17.01805
+     ]
+    },
+    "ribTopM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      3.075933,
+      3.077651
+     ]
+    },
+    "vaultM": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      2.975241,
+      3.044189
+     ]
+    },
+    "fieldGapMm": {
+     "samples": 323,
+     "missed": 0,
+     "range": [
+      -102.389529,
+      -31.743228
+     ]
+    },
+    "positiveOver1mm": 0
+   }
+  }
+ }
+}
