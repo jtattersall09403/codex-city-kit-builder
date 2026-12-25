@@ -117,6 +117,9 @@ def cliffs(u, over=1.5):
     return unary_union([p for p in P if p.area > .3 and len(inside(p)) and np.ptp(inside(p)) > 1.1]) & u
 
 
+TOE = (-42.3, -58.7, -41., -54.3, 9.05)          # by the ritual pool the wall stands upright between two houses: its battered foot showed past their corners as a leaning slab
+
+
 def bank(m, g, cell=.5, stairs=None):
     """A battered retaining wall over a fall of the hill: coursed stone drawn level, with a coped parapet where people stand above it."""
     k = TILE['ashlar']; e = .2; a, b, c, d = g.bounds; slim = []
@@ -128,7 +131,7 @@ def bank(m, g, cell=.5, stairs=None):
             for p in parts(g & box(x, y, x+cell, y+cell), .004):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
-                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
+                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where((q[:, 0] > TOE[0]) & (q[:, 0] < TOE[2]) & (q[:, 1] > TOE[1]) & (q[:, 1] < TOE[3]), np.minimum(z, TOE[4]), z); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
                 m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], (np.full((len(P), 3), .92)*(shade(P) if np.hypot(*f)/(2*e) >= .6 else np.ones(len(P)))[:, None])[t])          # dark in the corner where it meets a house, or it reads as a slab leaned there
     for p in parts(g):          # the cut ends have a side: seen past a house's corner a wall with none is a loose sheet of stone. What nobody sees is taken out later
         p = sh.orient_polygons(p); zs = G(*sh.get_coordinates(sh.segmentize(p, .5)).T); foot = float(zs.min())-.3

@@ -201,12 +201,12 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
             def turns(a_, b_):
                 """Along a gable, where the slope over it bends: the board turns there and nowhere else, or a slit opens between the two."""
                 t_ = np.linspace(0, 1, 2001); d_ = np.maximum(ed(a_+(b_-a_)*t_[:, None]), 0); c_ = [0., 1., t_[d_.argmax()]]
-                for h_ in bands: s_ = d_-h_; k_ = np.flatnonzero(s_[:-1]*s_[1:] < 0); c_ += list(t_[k_]+(t_[1]-t_[0])*s_[k_]/(s_[k_]-s_[k_+1]))
-                c_ = np.sort(c_); return c_[np.r_[True, np.diff(c_) > .002]] if c_[-1]-c_[-2] > .002 else np.r_[c_[:-1][np.r_[True, np.diff(c_[:-1]) > .002]][:-1], 1.]
+                for h_ in bands: s_ = d_-h_; k_ = np.flatnonzero((s_[:-1] < 0) != (s_[1:] < 0)); c_ += list(t_[k_]+(t_[1]-t_[0])*s_[k_]/(s_[k_]-s_[k_+1]))
+                c_ = np.sort(c_); c_ = c_[np.r_[True, np.diff(c_) > .002]]; return np.r_[c_[c_ < .998], 1.]
             t = turns(a, b); q = a+(b-a)*t[:, None]; zt = up(q, np.maximum(ed(q), 0))
             for u in range(len(t)-1):
                 A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(verge[0] if verge else soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, [(w_/4, v) for w_, v in zip(np.linalg.norm(b-a)*np.array([t[u], t[u+1], t[u+1], t[u]]), (verge[1], verge[1], verge[2], verge[2]))] if verge else None, .9*col)
-            w_ = np.array([(b-a)[1], -(b-a)[0]])/np.hypot(*(b-a)); ins = q-w_*(over*.6+.03); zi = up(ins, np.maximum(ed(ins), 0))          # boards under the overhang, from the verge to the wall: the slope's own underside was there only where some eye had asked for it
+            w_ = np.array([(b-a)[1], -(b-a)[0]])/np.hypot(*(b-a)); ins = q-w_*(over*.6+.40); zi = up(ins, np.maximum(ed(ins), 0))          # boards under the overhang, from the verge to well inside the wall, so no sky shows over its head: the slope's own underside was there only where some eye had asked for it
             for u in range(len(t)-1): m.quad(soffit, [*ins[u], zi[u]-.05], [*ins[u+1], zi[u+1]-.05], [*q[u+1], zt[u+1]-.05], [*q[u], zt[u]-.05], None, .5*col)
             if wall:
                 a0, b0 = p[i], p[j]; t0 = turns(a0, b0); q0 = a0+(b0-a0)*t0[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
