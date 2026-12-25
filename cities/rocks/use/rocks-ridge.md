@@ -2,7 +2,7 @@
 
 Grey rock in thick beds all tipped one way, a steep broken side and a long shelving one, with orange, white and green lichen. For Aunike Ridge, the Valley of Storms, the hills of Aphon Isle.
 
-![The pieces in a row, with a person](../pictures/rocks-ridge-row.jpg)
+![Its pieces together, with a person](../pictures/rocks-ridge-study.jpg)
 ![A stretch of it](../pictures/rocks-ridge-front.jpg)
 ![The same from 200 metres](../pictures/rocks-ridge-far.jpg)
 

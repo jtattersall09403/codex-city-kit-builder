@@ -2,7 +2,7 @@
 
 Dark mossed rock and earth bound by thick roots that pour over the edge, part and braid down the face; moss where water drips. For Murkwood, the Arnesian Jungle, Blackwood.
 
-![The pieces in a row, with a person](../pictures/rocks-root-bank-row.jpg)
+![Its pieces together, with a person](../pictures/rocks-root-bank-study.jpg)
 ![A stretch of it](../pictures/rocks-root-bank-front.jpg)
 ![The same from 200 metres](../pictures/rocks-root-bank-far.jpg)
 
@@ -13,7 +13,7 @@ Dark mossed rock and earth bound by thick roots that pour over the edge, part an
 
 | Pieces | How many | Triangles |
 | --- | --- | --- |
-| cliff runs, corners and ends | 14 | 2,009 to 5,845 |
+| cliff runs, corners and ends | 14 | 2,037 to 5,893 |
 | caps | 6 | 637 to 1,129 |
 | scree, talus, fallen slab and small loose stones | 6 | 1,770 to 3,404 |
 | outcrops | 3 | 2,095 to 2,850 |
@@ -21,8 +21,8 @@ Dark mossed rock and earth bound by thick roots that pour over the edge, part an
 | slabs | 2 | 1,091 to 1,975 |
 | banks | 15 | 1,053 to 4,556 |
 | banks held up | 4 | 2,155 to 5,099 |
-| ways up | 3 | 4,373 to 5,816 |
-| hollow | 1 | 5,681 |
-| landmark | 1 | 13,643 |
+| ways up | 3 | 4,404 to 5,816 |
+| hollow | 1 | 5,729 |
+| landmark | 1 | 14,062 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/rocks-root-bank-pair.jpg)

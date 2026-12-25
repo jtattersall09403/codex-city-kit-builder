@@ -2,7 +2,7 @@
 
 The cut bank of a river's bend: turf hanging over dark silt with a pale band and roots; gravel on the inside, flat ford stones, and a black-ledged fall. For Nha-Enasa, the Tulmek Washes, the river gorges.
 
-![The pieces in a row, with a person](../pictures/banks-river-row.jpg)
+![Its pieces together, with a person](../pictures/banks-river-study.jpg)
 ![A stretch of it](../pictures/banks-river-front.jpg)
 ![The same from 200 metres](../pictures/banks-river-far.jpg)
 
@@ -16,12 +16,12 @@ The cut bank of a river's bend: turf hanging over dark silt with a pale band and
 | cliff runs, corners and ends | 14 | 978 to 4,330 |
 | caps | 6 | 623 to 1,289 |
 | scree, talus, fallen slab and small loose stones | 6 | 1,654 to 3,677 |
-| outcrops | 3 | 2,369 to 3,376 |
+| outcrops | 3 | 2,369 to 3,430 |
 | boulders | 8 | 156 to 1,588 |
-| slabs | 2 | 1,134 to 2,232 |
+| slabs | 2 | 1,142 to 2,232 |
 | banks | 15 | 1,590 to 5,700 |
 | banks held up | 4 | 2,227 to 5,114 |
-| ways up | 3 | 3,607 to 5,724 |
+| ways up | 3 | 3,605 to 5,724 |
 | hollow | 1 | 4,035 |
 | landmark | 1 | 7,449 |
 

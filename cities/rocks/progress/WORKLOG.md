@@ -52,7 +52,7 @@
 | Joins | one end outline, and a lap of 0.5 m behind it | shut at any turn to 20 degrees without a joint piece |
 | Corners | 60 degrees, out and in | with 20 degrees at each end one corner covers 20 to 100 |
 | Arches, pinnacles, sod, root arch | made, though the brief names no such part | the studies show them, and each tells its country at a glance |
-| Landmark | 3,300 to 9,100 triangles, with a ledge wide enough to walk that winds to a lookout at 10 to 13 m | `docs/cost.md` now lets the few great things carry more; the tip above the lookout stays slender, as the studies draw it |
+| Landmark | 5,800 to 14,100 triangles, with a ledge wide enough to walk that winds to a lookout at 10 to 13 m | `docs/cost.md` now lets the few great things carry more; the tip above the lookout stays slender, as the studies draw it |
 | Ways up are walked by a test | `cities/rocks/walk.py` finds floors, headroom and steps over the solids alone; `tests/test_rocks.py` keeps it so | the first solids filled the space over every ledge and half of the steps, which no picture shows |
 | Mesa cap | a second rock, 1.9 m thick, a metre out | the study: the dark cap is what makes the mesa |
 | The ramp | climbs along the bank's face, not into it | it is how feet wear a way, and it needs no cut in the place's own ground |
@@ -62,6 +62,12 @@
 | Pictures of the large pieces | wide views of each stretch, chosen by the code until every large piece stands in one | a sheet of loose pieces on a lawn showed their open backs, which no place shows |
 | One picture on a long face | between its ends a piece moves its sheet along the beds | one mark came again every 8 metres |
 | Shared sheet | turf, rubble, pebbles, hanging turf, ferns and weed, bark, wattle | one more pair for all seven; its colours are neutral and tinted by vertex colour |
+
+## The seven side by side
+
+One light, one eye, the same piece of each where it has one, and no two alike: chalk in square joints, brown mud, black pillars, banded silt, roots over mossed rock, red fluted clay, grey beds tipped one way.
+
+![The seven side by side](../pictures/seven.jpg)
 
 ## Each part, in every country that has it
 

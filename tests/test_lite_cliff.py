@@ -85,6 +85,12 @@ class Cliffs(unittest.TestCase):
             m = Mesh(); cliff.tube(m, X, .1, col=col); c = m.merged()['cover'][2]; self.assertEqual(c.shape[-1], 3)
             if want is not None: self.assertEqual({tuple(k) for k in np.round(np.asarray(c, float).reshape(-1, 3), 2)}, {tuple(k) for k in np.round(np.atleast_2d(want), 2)})
 
+    def test_a_slim_tip_does_not_squeeze_its_sheet(self):
+        m = cliff.stand(self.C, 9, (6, 5), 22., taper=.7, crown=.2, h=.2, tris=2500); P, UV = m.merged()['stone'][:2]; mid = P.mean(1)
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); area = np.linalg.norm(n, axis=1); tip = (mid[:, 2] > 17) & (area > .02); e, f = UV[:, 1] - UV[:, 0], UV[:, 2] - UV[:, 0]
+        wide = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]) * cliff.TILE[0] * cliff.TILE[1] / area      # sheet laid on a square metre of rock
+        self.assertGreater(tip.sum(), 20); self.assertLess(float(np.average(wide[tip], weights=area[tip])), 1.6)
+
 
 if __name__ == '__main__':
     unittest.main()

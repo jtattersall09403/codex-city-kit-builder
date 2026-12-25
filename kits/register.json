@@ -1295,7 +1295,7 @@
    "picture": "images/kits/rocks-mesa.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "f9720530",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1307,7 +1307,7 @@
     "rocks:ARGRokMesa"
    ],
    "pieces": "68: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a second level that stacks on the high run; the leaning pillar, 18.6 m, walked to 11 m",
-   "cost": "cliff runs, corners and ends 872 to 4,934; caps 730 to 1,473; scree, talus, fallen slab and small loose stones 1,714 to 3,867; outcrops 1,976 to 3,770; boulders 155 to 1,548; slabs 1,092 to 1,975; banks 640 to 2,365; banks held up 2,216 to 5,085; ways up 2,921 to 5,632; hollow 3,634; landmark 5,799 triangles; 31 far models of 36 to 377; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 872 to 4,934; caps 730 to 1,473; scree, talus, fallen slab and small loose stones 1,714 to 3,867; outcrops 1,976 to 3,770; boulders 155 to 1,548; slabs 1,092 to 1,975; banks 640 to 2,365; banks held up 2,216 to 5,085; ways up 2,921 to 5,632; hollow 3,634; landmark 5,800 triangles; 31 far models of 36 to 377; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokMesa, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Set the high run, stack `Stack..` pieces on it as often as the cliff is high (10 m each), and lay `Cap..` on the last, 0.2 m down. The cap is another rock: never leave it off the top. Half a page with pictures: cities/rocks/use/rocks-mesa.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1321,7 +1321,7 @@
    "picture": "images/kits/banks-mud.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "f9720530",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1350,7 +1350,7 @@
    "picture": "images/kits/rocks-black-coast.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "40a087c0",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1363,7 +1363,7 @@
     "rocks:ARGRokCoast"
    ],
    "pieces": "67: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a sea arch walked under and over; a cluster of broken pillars; a wave-cut ledge; a shingle beach; the spire, 26 m with a second broken tip, walked to 13 m",
-   "cost": "cliff runs, corners and ends 1,133 to 4,935; caps 553 to 1,290; scree, talus, fallen slab and small loose stones 1,710 to 3,798; outcrops 2,288 to 3,510; boulders 156 to 1,548; slabs 1,085 to 1,975; banks 835 to 2,772; banks held up 2,194 to 5,062; ways up 3,149 to 5,724; hollow 4,282; landmark 10,712 triangles; 33 far models of 35 to 624; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 1,133 to 4,935; caps 553 to 1,290; scree, talus, fallen slab and small loose stones 1,710 to 3,798; outcrops 2,288 to 3,510; boulders 156 to 1,548; slabs 1,085 to 1,975; banks 835 to 2,772; banks held up 2,194 to 5,062; ways up 3,149 to 5,724; hollow 4,282; landmark 10,712 triangles; 33 far models of 35 to 584; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokCoast, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The wet band is painted up to 1 m over the ground line: put that line at low water. `SeaLedge` stands 0.45 m into the water, `Shingle` closes the clefts. Half a page with pictures: cities/rocks/use/rocks-black-coast.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1377,7 +1377,7 @@
    "picture": "images/kits/banks-river.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "f9720530",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1391,7 +1391,7 @@
     "rocks:ARGRokRiver"
    ],
    "pieces": "68: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: a point bar in two sizes; a ford; slumped turf; plunge rocks; the fall's lip and face, 27 m wide and 10.4 m high",
-   "cost": "cliff runs, corners and ends 978 to 4,330; caps 623 to 1,289; scree, talus, fallen slab and small loose stones 1,654 to 3,677; outcrops 2,369 to 3,376; boulders 156 to 1,588; slabs 1,134 to 2,232; banks 1,590 to 5,700; banks held up 2,227 to 5,114; ways up 3,607 to 5,724; hollow 4,035; landmark 7,449 triangles; 29 far models of 35 to 800; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 978 to 4,330; caps 623 to 1,289; scree, talus, fallen slab and small loose stones 1,654 to 3,677; outcrops 2,369 to 3,430; boulders 156 to 1,588; slabs 1,142 to 2,232; banks 1,590 to 5,700; banks held up 2,227 to 5,114; ways up 3,605 to 5,724; hollow 4,035; landmark 7,449 triangles; 29 far models of 35 to 800; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRiver, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). Cut banks go on the outside of a bend, `PointBar` on the inside, `Ford` where the river runs straight. The fall is a run: any river cliff joins either end. Its water is the place's own. Half a page with pictures: cities/rocks/use/banks-river.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1405,7 +1405,7 @@
    "picture": "images/kits/rocks-root-bank.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "8fc62fa8",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1419,7 +1419,7 @@
     "rocks:ARGRokRoot"
    ],
    "pieces": "64: cliff runs of 6, 10 and 16 m by 5 and 10 m high, corners and ends for each, caps, scree, talus, fallen slab, three outcrops, eight boulders of 0.5 to 5 m, two slabs, banks of 4 and 8 m by 0.8, 1.5 and 3 m, banks held by wattle, laid stone and logs, steps and landing, a stair up a cliff, a hollow; its own: an arch of grown roots over a path; the rock in its roots, 14.5 m, walked to 10 m",
-   "cost": "cliff runs, corners and ends 2,009 to 5,845; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 1,053 to 4,556; banks held up 2,155 to 5,099; ways up 4,373 to 5,816; hollow 5,681; landmark 13,643 triangles; 30 far models of 35 to 466; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
+   "cost": "cliff runs, corners and ends 2,037 to 5,893; caps 637 to 1,129; scree, talus, fallen slab and small loose stones 1,770 to 3,404; outcrops 2,095 to 2,850; boulders 156 to 1,548; slabs 1,091 to 1,975; banks 1,053 to 4,556; banks held up 2,155 to 5,099; ways up 4,404 to 5,816; hollow 5,729; landmark 14,062 triangles; 30 far models of 35 to 449; two sheets of 2,048 at most on a piece, one of them shared by all seven kits",
    "take": "Copy the rows of cities/rocks/draft/bases.json that begin ARGRokRoot, build the game files with `python cities/rocks/build.py`, and place by ground line: a piece's zero is the ground before it, `seat` says how much deeper it may go. Set a run's left end where the last one's right end is (`ends`: x, y, turn). The roots belong to the face: put a tree above a run and it looks as if they were its own. For loose boulders in the Arnesian river country take `tsonac-rocks`. Half a page with pictures: cities/rocks/use/rocks-root-bank.md",
    "by": "Rocks cloud session",
    "updated": "2026-12-24"
@@ -1433,7 +1433,7 @@
    "picture": "images/kits/rocks-red-clay.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "40a087c0",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],
@@ -1461,7 +1461,7 @@
    "picture": "images/kits/rocks-ridge.jpg",
    "repo": "kits",
    "branch": "build/rocks",
-   "commit": "ba8c6570",
+   "commit": "72460053",
    "folders": [
     "cities/rocks"
    ],

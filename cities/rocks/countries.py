@@ -170,8 +170,8 @@ def pillars(K, seed):
 
 def coast_landmark():
     """The Grey Tooth: a spire of the black coast, 26 m, with the way the wreckers cut up it."""
-    C = replace(COAST.cliff, setback=.5, chip=.34, beds=(1.1, 3.4), proud=.34, block=.34, stagger=.75, foot=(1.4, 1.6), notch=(), wear=.06, crack=(.10, .34), seam=(.07, .22), sway=.4, slant=.7); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.6, wide=1.6, climb=14., lean=(1.9, -.8), rugged=1.2, seat=2., crown=.30, square=1., h=.13, tris=5800)
-    q = stand(C, 547, (3.2, 2.8), 15.5, sides=5, taper=.55, square=1., crown=.45, tris=2200, seat=2., tint=coast_tint, lean=(1.5, .4)); far = q.far; put(m, q, (8.8, 1.9, 0)); m.far.add(far, (8.8, 1.9, 0)); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
+    C = replace(COAST.cliff, setback=.5, chip=.34, beds=(1.1, 3.4), proud=.34, block=.34, stagger=.75, foot=(1.4, 1.6), notch=(), wear=.06, crack=(.10, .34), seam=(.07, .22), sway=.4, slant=.7); m = pillar(C, 543, (7.9, 6.5), 26., coast_tint, sides=5, taper=.60, out=.6, wide=1.6, climb=14., lean=(1.9, -.8), rugged=1.2, seat=2., crown=.30, peak=3.4, square=1., h=.13, tris=5800)
+    q = stand(C, 547, (3.2, 2.8), 15.5, sides=5, taper=.55, square=1., crown=.45, peak=1.8, tris=2200, seat=2., tint=coast_tint, lean=(1.5, .4)); far = q.far; put(m, q, (8.8, 1.9, 0)); m.far.add(far, (8.8, 1.9, 0)); coast_grow(COAST, 'stack', m, np.random.default_rng(5)); return m
 
 
 COAST = Kind('rocks-black-coast', 'Coast', tint=coast_tint, rubble='pebble', grit=(.15, .165, .158), crag=dict(setback=.5, block=.34, beds=(.7, 2.2), proud=.26, stagger=.6, joints=(.7, 2.), foot=(.35, .6), sway=.3, crack=(.09, .4), seam=(.06, .16), slant=.5, notch=(), wear=.05), grow=coast_grow, shape=coast_shape, out=.12, fringe=.55, limit=1260, talus=dict(worn=.09, sides=6),
@@ -296,10 +296,10 @@ def root_grow(K, name, m, g):
 
 def shoulder(m, at, r, g):
     """Turf that lies over a root where it leaves the ground: a swelling of the sward, torn at its lower edge."""
-    n = 11; wide = g.uniform(1.6, 2.2); a = np.arange(n) * 2 * pi / n; h = np.array((-.42, .0, .30, .44)); w = np.array((.94, 1.08, .74, .30)); j = 1 + g.normal(0, .12, (4, n)); s = max(r, .07) * 1.6; V = np.stack([np.stack((np.cos(a) * w[k] * j[k] * s * wide, np.sin(a) * w[k] * j[k] * s, np.full(n, h[k] * s) + (g.normal(0, .16, n) * s if k == 0 else 0)), 1) for k in range(4)]); T = []
+    n = 11; wide = g.uniform(1.2, 1.6); a = np.arange(n) * 2 * pi / n; h = np.array((-.42, .0, .30, .44)); w = np.array((.94, 1.08, .74, .30)); j = 1 + g.normal(0, .12, (4, n)); s = max(r, .07) * 1.6; V = np.stack([np.stack((np.cos(a) * w[k] * j[k] * s * wide, np.sin(a) * w[k] * j[k] * s, np.full(n, h[k] * s) + (g.normal(0, .16, n) * s if k == 0 else 0)), 1) for k in range(4)]); T = []
     for k in range(3):
         for i in range(n): q = (i + 1) % n; T += [(k, i), (k, q), (k + 1, q), (k, i), (k + 1, q), (k + 1, i)]
-    P = np.array([V[t] for t in T]).reshape(-1, 3, 3); top = V[3].mean(0) + (0, 0, .1 * s); P = np.concatenate((P, [(V[3, i], V[3, (i + 1) % n], top) for i in range(n)])); N = P / (wide ** 2, 1., .3); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; N += (0, 0, .5); N /= np.linalg.norm(N, axis=-1, keepdims=True); o = np.asarray(at) + (0, .30 * r, 1.05 * r + .03); k = np.clip(.62 + .5 * P[..., 2:] / s, .3, 1.) * np.array(ROOT_.cliff.turf); cliff.lay(m, 'turf', P + o, P[..., 0] + at[0], P[..., 1] - P[..., 2], np.clip(k, .03, 1), N, move=False)
+    P = np.array([V[t] for t in T]).reshape(-1, 3, 3); top = V[3].mean(0) + (0, 0, .1 * s); P = np.concatenate((P, [(V[3, i], V[3, (i + 1) % n], top) for i in range(n)])); N = P / (wide ** 2, 1., .3); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; N += (0, 0, .5); N /= np.linalg.norm(N, axis=-1, keepdims=True); o = np.asarray(at) + (0, .22 * r, .86 * r + .03); k = np.clip(.62 + .5 * P[..., 2:] / s, .3, 1.) * np.array(ROOT_.cliff.turf); cliff.lay(m, 'turf', P + o, P[..., 0] + at[0], P[..., 1] - P[..., 2], np.clip(k, .03, 1), N, move=False)
     for i in range(n):
         if V[0, i, 1] < -.15 * s: q = (i + 1) % n; x, y = V[1, i] * .97 + o, V[1, q] * .97 + o; d = np.array((0, 0, -g.uniform(.12, .20) - .5 * r)); cliff.card(m, x, y, d, row='fringe', col=g.uniform(.6, .85), slide=float(at[0]) + i * .2, N=(0, -.7, .7))
 
@@ -332,7 +332,7 @@ def root(m, x, start, end, to, r, g, back=1.3, shy=0., tone=None):
         mean = np.mean([b[0] for b in best]); b = min(best, key=lambda b: 1.5 * (b[0] - mean) + (.35 + 1.2 * v) * abs(b[5] - want) + g.uniform(0, .30)); _, a, k, o, far, q = b; f = r * (1.05 - .72 * v ** .8) * g.uniform(.88, 1.14); p = P[k, a] + o * (far - P[k, a] @ o) * .9 + o * .25 * f; p[2] = z; pts.append(p); R.append(f); Q.append(q); H.append(z)
     X = np.array(pts); s_ = 4 if start is None else 1; X[s_:-1, :2] = .25 * X[s_ - 1:-2, :2] + .5 * X[s_:-1, :2] + .25 * X[s_ + 1:, :2]; X[-2, :2] = .25 * X[-3, :2] + .5 * X[-2, :2] + .25 * X[-1, :2]; X[s_:-1, :2] += (.5 * (X[s_ - 1:-2, :2] + X[s_ + 1:, :2]) - X[s_:-1, :2]) * .45
     if to > 0: X[-1] -= o * (r * .9)                  # it goes back into the rock
-    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), (7 if r > .2 else 6 if r > .11 else 5 if r > .05 else 3) - (m.lean and r > .05), _bark(CubicSpline(l, X)(u), g, tone), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
+    l = np.r_[0, np.cumsum(np.maximum(np.linalg.norm(np.diff(X, axis=0), axis=1), .02))]; u = np.linspace(0, l[-1], int(len(X) * .97) + 1); u = np.unique(np.r_[u, (l[2] + l[3]) / 2, l[3]]) if start is None and r > .2 else u; cliff.tube(m, CubicSpline(l, X)(u), np.interp(u, l, R), (7 if r > .2 else 6 if r > .11 else 5 if r > .05 else 3) - (m.lean and r > .05), _bark(CubicSpline(l, X)(u), g, tone), slide=g.uniform(0, 4)); return list(zip(Q, H, R, X))
 
 
 def _bark(X, g, tone=None):
@@ -343,14 +343,15 @@ def _bark(X, g, tone=None):
 def root_arch(K, seed, span=4.6, high=3.4):
     """Roots that met over a path and grew into one another. A walker goes under them, and over them who can climb."""
     from lite.mesh import Mesh
-    g = np.random.default_rng(seed); m = Mesh(); n = 15; t = np.linspace(0, 1, n); body = lambda t: np.stack((-np.cos(pi * t) * (span / 2 + .45), .30 * np.sin(pi * t * 2 + 1), np.sin(pi * t) ** .75 * high), 1)
+    g = np.random.default_rng(seed); m = Mesh(); n = 15; t = np.linspace(0, 1, n); legs = []; body = lambda t: np.stack((-np.cos(pi * t) * (span / 2 + .45), .30 * np.sin(pi * t * 2 + 1), np.sin(pi * t) ** .75 * high), 1)
     for i in range(11):
         r = g.uniform(.20, .30) if i < 4 else g.uniform(.07, .15); a = i * 2.4 + g.uniform(-.3, .3); tw = g.uniform(1.5, 4.) * g.choice((-1, 1)); q = (.30 if i < 4 else .46) * (1 + 1.5 * np.abs(np.cos(pi * t)) ** 4); s0, s1 = (0, 1) if i < 5 else sorted((g.uniform(-.0, .3), g.uniform(.6, 1.))); s = s0 + (s1 - s0) * t; c = body(s); b = body(np.clip(s + .02, 0, 1)) - body(np.clip(s - .02, 0, 1)); b /= np.linalg.norm(b, axis=1, keepdims=True); nx = np.stack((-b[:, 2], 0 * t, b[:, 0]), 1); w = a + tw * t; p = c + nx * (np.cos(w) * q)[:, None] + np.array((0, 1., 0)) * (np.sin(w) * q * 1.25)[:, None]
         if s0 == 0: p[0, 2] = -.6
         if s1 == 1 or s1 > .97: p[-1, 2] = -.6
+        if i < 5: legs += [(p[0] * (1, 1, 0) + (0, 0, .55), p[2], r), (p[-1] * (1, 1, 0) + (0, 0, .55), p[-3], r)]
         cliff.tube(m, p, r * (1.35 - .5 * np.sin(pi * t)) * np.r_[(1, 1, 1) if s0 == 0 else (.06, .45, .8), np.ones(n - 6), (1, 1, 1) if s1 > .97 else (.8, .45, .06)], 7 if i < 4 else 5, _bark(p, g), slide=g.uniform(0, 4))
-    for x in (-1, 1):
-        for i in range(5): a = g.uniform(-2.2, 2.2) + (pi if x < 0 else 0); o = np.array((x * (span / 2 + .45), 0, 0)); l = g.uniform(.9, 2.); d = np.array((cos(a), sin(a), 0)); cliff.tube(m, [o + d * .2 + (0, 0, .75), o + d * .5 + (0, 0, .30), o + d * .75 * l + (g.normal(0, .15), g.normal(0, .15), .06), o + d * l * 1.15 - (0, 0, .25)], np.array((.19, .16, .10, .05)) * g.uniform(.7, 1.2), 6, np.linspace(.7, .45, 4), slide=g.uniform(0, 4))
+    for o, up, r in legs:                           # each leg spreads its own toes, out of its own side
+        for _ in range(2 if r > .19 else 1): a = g.uniform(-1.5, 1.5) + (pi if o[0] < 0 else 0); d = np.array((cos(a), sin(a), 0)); l = g.uniform(.7, 1.5); X = np.array((o * (1, 1, .9), o * (1, 1, .45) + d * r * 1.1, o * (1, 1, 0) + d * (r + .45 * l) + (0, 0, .05), o * (1, 1, 0) + d * (r + l) - (0, 0, .25))); cliff.tube(m, X, np.array((.8, .62, .40, .15)) * r, 6, _bark(X, g) * .8, slide=g.uniform(0, 4))
     c = body(np.linspace(.12, .88, 9))
     for q in c: a = g.uniform(-.5, .5); s = g.uniform(.25, .95); d = np.array((cos(a), sin(a), g.uniform(-.3, .3))) * s * .5; y = g.choice((-1, 1)); o = q + (g.normal(0, .25), y * .42, g.uniform(-.1, .2)); x, e = (o - d, o + d) if y < 0 else (o + d, o - d); cliff.card(m, x, e, (0, y * .15, -s), cell=('beard', 'moss')[int(g.integers(2))], col=g.uniform(.6, .95), bow=.05, N=(0, y * .8, .6))
     from scipy.spatial import ConvexHull
@@ -361,15 +362,18 @@ def root_arch(K, seed, span=4.6, high=3.4):
 def root_landmark():
     """The Held Rock: a crag of 14 m that the jungle has by the throat; its roots are the stair."""
     C = replace(ROOT_.cliff, setback=.28, chip=.2, foot=(1.2, 1.4), wear=.12); m = pillar(C, 743, (5.6, 4.8), 14.5, root_tint, sides=7, taper=.18, out=.4, wide=1.45, climb=10.6, pitch=4.9, seat=1.6, crown=.06, square=.8, h=.13, tris=5800, cover=True); g = np.random.default_rng(8); V = m.face[0]; n = V.shape[1]; Z = V[..., 2]
-    for i in range(13):
-        a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); z = m.high * g.uniform(.94, 1.); pts, R = [], []; w = g.normal(0, .5)
-        while z > -.4:
-            j = int(a) % n; near = [int(a + o) % n for o in (-3, 0, 3)]; k = int(np.abs(Z[:, j] - z).argmin()); p = V[max(0, k - 5):k + 6][:, near].reshape(-1, 3); c = V[k, :, :2].mean(0); d = V[k, j, :2] - c; e = np.linalg.norm(d); d = d / e; out = float(((p[:, :2] - c) @ d).max()); pts.append(np.array((*(c + d * (out + .25 * r)), V[k, j, 2]))); R.append(r); r *= .965; z -= g.uniform(.6, .95); w = .6 * w + g.normal(0, .35); a += w * n / 34
-        if len(pts) > 3:                            # it comes out of a joint, bends as wood does, thins as it goes, and is gone into the ground
-            from scipy.interpolate import CubicSpline
-            X = np.array(pts); X[0, :2] -= (X[0, :2] - V[int(np.abs(Z[:, j] - X[0, 2]).argmin()), :, :2].mean(0)) * .30
-            for _ in range(2): X[1:-1] = .25 * X[:-2] + .5 * X[1:-1] + .25 * X[2:]
-            l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; u = np.linspace(0, l[-1], len(X) * 2); v = u / l[-1]; Y = CubicSpline(l, X)(u); cliff.tube(m, Y, np.interp(u, l, R) * (.55 + .55 * ease(v / .15)) * (1 - .45 * v) * (1 - .7 * ease((v - .88) / .12)), 7, _bark(Y, g), slide=g.uniform(0, 4))
+    from scipy.interpolate import CubicSpline
+    L = np.linalg.norm(V[:, :, :2] - V[:, :, :2].mean(1, keepdims=True), axis=-1); lip = int(np.argmax(Z.mean(1) > .93 * Z.mean(1).max()))
+    for i in range(13):                             # each comes out from under the turf on its top, goes over the edge and down every step of the rock, touching it, and into the ground
+        a = (i + g.uniform(-.3, .3)) / 13 * n; r = g.uniform(.16, .34); w = g.normal(0, .5); j = int(a) % n; k = lip; pts, R = [], []
+        for f, dz in ((.50, -.55), (.80, .10)): q = lip + int(np.abs(L[lip:, j] - f * L[lip, j]).argmin()); pts.append(V[q, j] + (0, 0, dz * r)); R.append(r)
+        while k > 0 and Z[k, j] > -.35:
+            c = V[k, :, :2].mean(0); d = V[k, j, :2] - c; d /= max(np.linalg.norm(d), 1e-6); near = V[max(0, k - 2):k + 3][:, [(j + o) % n for o in (-2, 0, 2)]].reshape(-1, 3); far = float(((near[:, :2] - c) @ d).max()); pts.append(np.array((*(c + d * (far + .30 * r)), Z[k, j] + .30 * r))); R.append(r); r *= .965; w = .6 * w + g.normal(0, .35); a += w * n / 34; went = 0.
+            while k > 0 and went < .75: k -= 1; went += float(np.linalg.norm(V[k, j] - V[k + 1, j]))
+            j = int(a) % n
+        X = np.array(pts); X[3:-1] = .2 * X[2:-2] + .6 * X[3:-1] + .2 * X[4:]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; u = np.linspace(0, l[-1], int(len(X) * 1.5)); v = u / l[-1]; Y = CubicSpline(l, X)(u); Y[-1, 2] = min(Y[-1, 2], -.35)
+        cliff.tube(m, Y, np.interp(u, l, R) * (1 - .45 * v) * (1 - .4 * ease((v - .9) / .1)), 7, _bark(Y, g), slide=g.uniform(0, 4))
+        for _ in range(2): q = int(g.integers(len(Y) // 3, len(Y) - 3)); s = Y[q]; o = Y[q + 2] - s; e = np.array((-s[1], s[0], 0)) / max(np.linalg.norm(s[:2]), 1e-6) * g.choice((-1, 1)); X = np.array((s, s + .35 * o + .30 * e, s + .8 * o + .55 * e - .25 * r * s / max(np.linalg.norm(s), 1e-6), s + 1.1 * o + .8 * e - s * (.05, .05, 0))); cliff.tube(m, X, np.array((.6, .5, .35, .1)) * r, 4, _bark(X, g), slide=g.uniform(0, 4))
     hang(m, V, Z, g, 26, (1., m.high * .95), ('beard', 'moss'), (.5, 1.1), True, (.6, .95)); return m
 
 

@@ -2,7 +2,7 @@
 
 Pale chalk cliffs in tall square joints and flat beds, under a dark hard cap that stands out over them; white dust and square blocks at the foot, and one leaning pillar. For Chixathe Mesa.
 
-![The pieces in a row, with a person](../pictures/rocks-mesa-row.jpg)
+![Its pieces together, with a person](../pictures/rocks-mesa-study.jpg)
 ![A stretch of it](../pictures/rocks-mesa-front.jpg)
 ![The same from 200 metres](../pictures/rocks-mesa-far.jpg)
 
@@ -23,6 +23,6 @@ Pale chalk cliffs in tall square joints and flat beds, under a dark hard cap tha
 | banks held up | 4 | 2,216 to 5,085 |
 | ways up | 3 | 2,921 to 5,632 |
 | hollow | 1 | 3,634 |
-| landmark | 1 | 5,799 |
+| landmark | 1 | 5,800 |
 
 Its study and the kit's own pieces from the same eye: ![pair](../pictures/rocks-mesa-pair.jpg)

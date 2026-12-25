@@ -2,7 +2,7 @@
 
 Dark grey-green rock broken in upright pillars and ribs, black with weed and barnacles to the tide line and pale with lichen above it; a spire, an arch and grey shingle. For the headlands of Hatandros Bight, Skeith Isle.
 
-![The pieces in a row, with a person](../pictures/rocks-black-coast-row.jpg)
+![Its pieces together, with a person](../pictures/rocks-black-coast-study.jpg)
 ![A stretch of it](../pictures/rocks-black-coast-front.jpg)
 ![The same from 200 metres](../pictures/rocks-black-coast-far.jpg)
 

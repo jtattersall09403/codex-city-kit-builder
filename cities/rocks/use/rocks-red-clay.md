@@ -2,7 +2,7 @@
 
 Not stone: red-brown clay cut by rain into flutes, gullies and pinnacles, with hard dark bands that stand out as ledges and slumps with their turf still on. For Okuwun-Rahei, the clay rises of Hatandros Bight, the mounds of Nushara Bayou.
 
-![The pieces in a row, with a person](../pictures/rocks-red-clay-row.jpg)
+![Its pieces together, with a person](../pictures/rocks-red-clay-study.jpg)
 ![A stretch of it](../pictures/rocks-red-clay-front.jpg)
 ![The same from 200 metres](../pictures/rocks-red-clay-far.jpg)
 

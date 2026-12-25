@@ -2,7 +2,7 @@
 
 Low wet banks of brown and red delta mud: slick at the water, bound by roots at the lip, with crab holes, a drift line and the stranded roots of dead mangroves. For Kotherra Mangroves, Topal Bay, the Althii isles, the bights.
 
-![The pieces in a row, with a person](../pictures/banks-mud-row.jpg)
+![Its pieces together, with a person](../pictures/banks-mud-study.jpg)
 ![A stretch of it](../pictures/banks-mud-bank15.jpg)
 ![The same from 200 metres](../pictures/banks-mud-far.jpg)
 

@@ -47,7 +47,7 @@ def main(which):
 
 {look}. For {', '.join(places)}.
 
-![The pieces in a row, with a person](../pictures/{c}-row.jpg)
+![Its pieces together, with a person](../pictures/{c}-study.jpg)
 ![A stretch of it](../pictures/{front.name})
 ![The same from 200 metres](../pictures/{c}-far.jpg)
 
