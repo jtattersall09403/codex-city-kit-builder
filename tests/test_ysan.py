@@ -26,6 +26,12 @@ class Ysan(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual([i for i in NEEDED if i not in ids], [])
 
+    def test_a_space_with_one_front_says_so(self):
+        """Once the tents did not say it: a refurnishing walked a way through each and left out the counter and the shelf across its back."""
+        S = {s["id"]: s for s in read("spaces.json")["spaces"]}
+        self.assertEqual(sorted(k for k, s in S.items() if s.get("one_way_in")), ["Burner", "Buyer", "HeadHall", "Mason", "Trader"])
+        self.assertTrue(all(len(S[k]["ways_in"]) == 1 for k in S if S[k].get("one_way_in")))
+
     def test_stone_underfoot_through_every_doorway(self):
         """The sill between the passage and the drowned hall was once solid with nothing drawn: a black slot across the way in."""
         sys.path.insert(0, str(HERE/"inside"))
