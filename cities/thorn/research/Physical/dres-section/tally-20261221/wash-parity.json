@@ -1,0 +1,190 @@
+{
+ "base": "33ab6587cc3b688c1060ed5ff6cf45c038dffc73",
+ "sourceSHA256": {
+  "base": {
+   "core/surface_core.py": "e20efed44b1f926d93278d4c7f99e91630078864e79a0589744a2630c1317655",
+   "materials/surfaces.py": "921d07a0402e95503fa30f0a506f13a2ad5b14c5a27920e07ddedcca821f7de9",
+   "materials/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+   "materials/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
+   "materials/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+   "materials/forgeskin.py": "4fdf9f8d2fd138c8fdb143fe1b228ace3a36a7660ddd87776886f157d22af9bc",
+   "materials/gilt.py": "54b1319e72a32604c2c351aa602fd3d49a3884274ce773a59b2c61391065ccd9"
+  },
+  "candidate": {
+   "core/surface_core.py": "e20efed44b1f926d93278d4c7f99e91630078864e79a0589744a2630c1317655",
+   "materials/surfaces.py": "8dbea48d67bbecff1ae0a00f8ff27e74c30001106936c7cf95b4fdfe5b69e259",
+   "materials/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+   "materials/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
+   "materials/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+   "materials/forgeskin.py": "4fdf9f8d2fd138c8fdb143fe1b228ace3a36a7660ddd87776886f157d22af9bc",
+   "materials/gilt.py": "54b1319e72a32604c2c351aa602fd3d49a3884274ce773a59b2c61391065ccd9",
+   "materials/dres_wash.py": "5a43988200ee1310e26a1c43b85b4f1ce206e23df66ef42ea034d07c7021d723"
+  }
+ },
+ "legacyBase": {
+  "recipes": {
+   "freestone": "09d74a219a929d50c73576a6b1d9a69e20c15072284a0a332baef160ae43c263",
+   "ivory": "630d217cc3b6ab30762cd7c1566944daa9506340dd352a7d35f029f19dd6cf18",
+   "basalt": "ec570908ebbd74c3bef9a5baaaa9e3b131c72a98b8ab84ba5e9b31fb01a71f73",
+   "ochre": "1f55c8562d4e2933bbb47b0b885e829bfed5a5a04ed5f363f3debcf799e0605c",
+   "plaster": "f8b42dcfef2332a40c54c3da51f62a3c5907c990b0c36a93289d308411683f3a",
+   "moss": "7224483f43fcc526fea73abf67880100cd3bb66f933c57eba813fd890c8b07bc",
+   "earth": "838059ba79d31a97649c91e9a42ccbc12d9777d5bcda24d37fac4dfb1d837d84",
+   "leaf": "670c4947bc0361079f8e25701878df63d02bd4aabd1a957d72087a135e49b00f",
+   "ashlar": "95656b9ec810ad046bf161a4866b3d29579576bedc44c10305c8b6809847bd56",
+   "brick": "6117c6b2b468d5f860b3184aa4dc361c7eb956e63846f6ea645bda3a03b15d64",
+   "flags": "ff084d4c5ea8e4230385b7d1b6eb25b70d3072025aa734e84f593b7652dcb5b6",
+   "madder": "8659d505f048825f715a94238b7746a70603aa406bda40c2876442304f7ea067",
+   "shadow": "447ebf1e2d36fe8de92d7b3e2d59a442132ef0bf0e491c5ab80ee983b9d2956d",
+   "glaze": "ac080d1a31912707857465e6f2b098bc71a3df953253dd4cfb52a08a514e463f",
+   "amber": "85ffa3524b52b70b12acc3107e1f78319830fd3a0b44f4074a1a7d9d64e6f8bf",
+   "clay": "cdf1443bc63cbb6aa7758c7542d0964803e69cc22b7d6ebc8153a57ae8dd7bb8",
+   "oak": "b50e6fa6668ce364b05f38f3032f1b21bedbaf7b9af5d9dff6b89f34ad6445aa",
+   "cedar": "597ebbfe736ce0feec277898daa5bc87d5589392779e1dcf3d2404090cee60af",
+   "straw": "f98b04dd89b5a58048daac8424647f421f511a4ac38b38450e1000b6b263553e",
+   "iron": "9aa39b69a7927168a46bcf1b79bdc72c46409375001b84ff11f736cb52c774dc",
+   "bronze": "33b2db80b45385b284546b04d2dc7c91ff2096264c6c3f2cb835c152ab9a842c",
+   "gilt": "1c0d8f395f7ef5e833a010c734bab04d463b26f7b92d2fd755c44c8bbdb69483"
+  },
+  "rng": {
+   "bit_generator": "PCG64",
+   "state": {
+    "state": 20810142937934281985085865567417196674,
+    "inc": 141924528095355456562283540185732212407
+   },
+   "has_uint32": 1,
+   "uinteger": 2981663782
+  },
+  "diagnosticPNG": {},
+  "diagnosticMetadata": {}
+ },
+ "Gideon": {
+  "recipes": {
+   "freestone": "09d74a219a929d50c73576a6b1d9a69e20c15072284a0a332baef160ae43c263",
+   "ivory": "630d217cc3b6ab30762cd7c1566944daa9506340dd352a7d35f029f19dd6cf18",
+   "basalt": "ec570908ebbd74c3bef9a5baaaa9e3b131c72a98b8ab84ba5e9b31fb01a71f73",
+   "ochre": "1f55c8562d4e2933bbb47b0b885e829bfed5a5a04ed5f363f3debcf799e0605c",
+   "plaster": "f8b42dcfef2332a40c54c3da51f62a3c5907c990b0c36a93289d308411683f3a",
+   "moss": "7224483f43fcc526fea73abf67880100cd3bb66f933c57eba813fd890c8b07bc",
+   "earth": "838059ba79d31a97649c91e9a42ccbc12d9777d5bcda24d37fac4dfb1d837d84",
+   "leaf": "670c4947bc0361079f8e25701878df63d02bd4aabd1a957d72087a135e49b00f",
+   "ashlar": "95656b9ec810ad046bf161a4866b3d29579576bedc44c10305c8b6809847bd56",
+   "brick": "6117c6b2b468d5f860b3184aa4dc361c7eb956e63846f6ea645bda3a03b15d64",
+   "flags": "ff084d4c5ea8e4230385b7d1b6eb25b70d3072025aa734e84f593b7652dcb5b6",
+   "madder": "8659d505f048825f715a94238b7746a70603aa406bda40c2876442304f7ea067",
+   "shadow": "447ebf1e2d36fe8de92d7b3e2d59a442132ef0bf0e491c5ab80ee983b9d2956d",
+   "glaze": "ac080d1a31912707857465e6f2b098bc71a3df953253dd4cfb52a08a514e463f",
+   "amber": "85ffa3524b52b70b12acc3107e1f78319830fd3a0b44f4074a1a7d9d64e6f8bf",
+   "clay": "cdf1443bc63cbb6aa7758c7542d0964803e69cc22b7d6ebc8153a57ae8dd7bb8",
+   "oak": "b50e6fa6668ce364b05f38f3032f1b21bedbaf7b9af5d9dff6b89f34ad6445aa",
+   "cedar": "597ebbfe736ce0feec277898daa5bc87d5589392779e1dcf3d2404090cee60af",
+   "straw": "f98b04dd89b5a58048daac8424647f421f511a4ac38b38450e1000b6b263553e",
+   "iron": "9aa39b69a7927168a46bcf1b79bdc72c46409375001b84ff11f736cb52c774dc",
+   "bronze": "33b2db80b45385b284546b04d2dc7c91ff2096264c6c3f2cb835c152ab9a842c"
+  },
+  "rng": {
+   "bit_generator": "PCG64",
+   "state": {
+    "state": 20810142937934281985085865567417196674,
+    "inc": 141924528095355456562283540185732212407
+   },
+   "has_uint32": 1,
+   "uinteger": 2981663782
+  },
+  "diagnosticPNG": {},
+  "diagnosticMetadata": {}
+ },
+ "legacy": {
+  "recipes": {
+   "freestone": "09d74a219a929d50c73576a6b1d9a69e20c15072284a0a332baef160ae43c263",
+   "ivory": "630d217cc3b6ab30762cd7c1566944daa9506340dd352a7d35f029f19dd6cf18",
+   "basalt": "ec570908ebbd74c3bef9a5baaaa9e3b131c72a98b8ab84ba5e9b31fb01a71f73",
+   "ochre": "1f55c8562d4e2933bbb47b0b885e829bfed5a5a04ed5f363f3debcf799e0605c",
+   "plaster": "f8b42dcfef2332a40c54c3da51f62a3c5907c990b0c36a93289d308411683f3a",
+   "moss": "7224483f43fcc526fea73abf67880100cd3bb66f933c57eba813fd890c8b07bc",
+   "earth": "838059ba79d31a97649c91e9a42ccbc12d9777d5bcda24d37fac4dfb1d837d84",
+   "leaf": "670c4947bc0361079f8e25701878df63d02bd4aabd1a957d72087a135e49b00f",
+   "ashlar": "95656b9ec810ad046bf161a4866b3d29579576bedc44c10305c8b6809847bd56",
+   "brick": "6117c6b2b468d5f860b3184aa4dc361c7eb956e63846f6ea645bda3a03b15d64",
+   "flags": "ff084d4c5ea8e4230385b7d1b6eb25b70d3072025aa734e84f593b7652dcb5b6",
+   "madder": "8659d505f048825f715a94238b7746a70603aa406bda40c2876442304f7ea067",
+   "shadow": "447ebf1e2d36fe8de92d7b3e2d59a442132ef0bf0e491c5ab80ee983b9d2956d",
+   "glaze": "ac080d1a31912707857465e6f2b098bc71a3df953253dd4cfb52a08a514e463f",
+   "amber": "85ffa3524b52b70b12acc3107e1f78319830fd3a0b44f4074a1a7d9d64e6f8bf",
+   "clay": "cdf1443bc63cbb6aa7758c7542d0964803e69cc22b7d6ebc8153a57ae8dd7bb8",
+   "oak": "b50e6fa6668ce364b05f38f3032f1b21bedbaf7b9af5d9dff6b89f34ad6445aa",
+   "cedar": "597ebbfe736ce0feec277898daa5bc87d5589392779e1dcf3d2404090cee60af",
+   "straw": "f98b04dd89b5a58048daac8424647f421f511a4ac38b38450e1000b6b263553e",
+   "iron": "9aa39b69a7927168a46bcf1b79bdc72c46409375001b84ff11f736cb52c774dc",
+   "bronze": "33b2db80b45385b284546b04d2dc7c91ff2096264c6c3f2cb835c152ab9a842c",
+   "gilt": "1c0d8f395f7ef5e833a010c734bab04d463b26f7b92d2fd755c44c8bbdb69483"
+  },
+  "rng": {
+   "bit_generator": "PCG64",
+   "state": {
+    "state": 20810142937934281985085865567417196674,
+    "inc": 141924528095355456562283540185732212407
+   },
+   "has_uint32": 1,
+   "uinteger": 2981663782
+  },
+  "diagnosticPNG": {},
+  "diagnosticMetadata": {}
+ },
+ "optIn": {
+  "recipes": {
+   "freestone": "09d74a219a929d50c73576a6b1d9a69e20c15072284a0a332baef160ae43c263",
+   "ivory": "630d217cc3b6ab30762cd7c1566944daa9506340dd352a7d35f029f19dd6cf18",
+   "basalt": "ec570908ebbd74c3bef9a5baaaa9e3b131c72a98b8ab84ba5e9b31fb01a71f73",
+   "ochre": "1f55c8562d4e2933bbb47b0b885e829bfed5a5a04ed5f363f3debcf799e0605c",
+   "plaster": "f8b42dcfef2332a40c54c3da51f62a3c5907c990b0c36a93289d308411683f3a",
+   "moss": "7224483f43fcc526fea73abf67880100cd3bb66f933c57eba813fd890c8b07bc",
+   "earth": "838059ba79d31a97649c91e9a42ccbc12d9777d5bcda24d37fac4dfb1d837d84",
+   "leaf": "670c4947bc0361079f8e25701878df63d02bd4aabd1a957d72087a135e49b00f",
+   "ashlar": "95656b9ec810ad046bf161a4866b3d29579576bedc44c10305c8b6809847bd56",
+   "brick": "6117c6b2b468d5f860b3184aa4dc361c7eb956e63846f6ea645bda3a03b15d64",
+   "flags": "ff084d4c5ea8e4230385b7d1b6eb25b70d3072025aa734e84f593b7652dcb5b6",
+   "madder": "8659d505f048825f715a94238b7746a70603aa406bda40c2876442304f7ea067",
+   "shadow": "447ebf1e2d36fe8de92d7b3e2d59a442132ef0bf0e491c5ab80ee983b9d2956d",
+   "glaze": "ac080d1a31912707857465e6f2b098bc71a3df953253dd4cfb52a08a514e463f",
+   "amber": "85ffa3524b52b70b12acc3107e1f78319830fd3a0b44f4074a1a7d9d64e6f8bf",
+   "clay": "cdf1443bc63cbb6aa7758c7542d0964803e69cc22b7d6ebc8153a57ae8dd7bb8",
+   "oak": "b50e6fa6668ce364b05f38f3032f1b21bedbaf7b9af5d9dff6b89f34ad6445aa",
+   "cedar": "597ebbfe736ce0feec277898daa5bc87d5589392779e1dcf3d2404090cee60af",
+   "straw": "f98b04dd89b5a58048daac8424647f421f511a4ac38b38450e1000b6b263553e",
+   "iron": "9aa39b69a7927168a46bcf1b79bdc72c46409375001b84ff11f736cb52c774dc",
+   "bronze": "33b2db80b45385b284546b04d2dc7c91ff2096264c6c3f2cb835c152ab9a842c",
+   "gilt": "1c0d8f395f7ef5e833a010c734bab04d463b26f7b92d2fd755c44c8bbdb69483",
+   "dreslime": "0afc61c3b42a3588b2d42db5d0d4447ba43ff7fe5b90eeddc8dfebe7f782f5dd",
+   "dresochre": "24c1afed6197ffe6d0ffb175ebc0cf860b54465e64207a42cf7a59fb851a8a45"
+  },
+  "rng": {
+   "bit_generator": "PCG64",
+   "state": {
+    "state": 20810142937934281985085865567417196674,
+    "inc": 141924528095355456562283540185732212407
+   },
+   "has_uint32": 1,
+   "uinteger": 2981663782
+  },
+  "diagnosticPNG": {
+   "dreslime.png": "21729e842ad4773fc2c8df45ae0374806eb4395164cea37f6a1d3b26c5c1edd0",
+   "dreslime_n.png": "b0fe7480f7f5c3bb4145153a07318f6f578ab97bbf06e4bed743674de2937e18",
+   "dresochre.png": "9522c26ec7c4097a582e5018fdff7e035e8325beb2e0a4b68794e059249acc09",
+   "dresochre_n.png": "4d824cc3fccbd0ee3aa74edd116ac08b51861122f2f0a4142a001ae923536f5d"
+  },
+  "diagnosticMetadata": {
+   "dreslime": [
+    3.6,
+    38,
+    0.357
+   ],
+   "dresochre": [
+    3.6,
+    38,
+    0.372
+   ]
+  }
+ },
+ "invalidManifestsRejected": 3
+}

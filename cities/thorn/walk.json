@@ -1,0 +1,2039 @@
+{
+ "doors": [
+  {
+   "door": "OldKeepReturn1.0.door",
+   "at": [
+    -120.04,
+    -60.48,
+    5.87
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.17
+   ],
+   "ground": 5.73,
+   "open": true
+  },
+  {
+   "door": "OldKeepReturn1.1.door",
+   "at": [
+    -112.44,
+    -69.81,
+    5.56
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.51
+   ],
+   "ground": 5.43,
+   "open": true
+  },
+  {
+   "door": "OldKeepReturn1.2.door",
+   "at": [
+    -114.51,
+    -79.9,
+    4.21
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.03
+   ],
+   "ground": 4.1,
+   "open": true
+  },
+  {
+   "door": "Nine.0.door",
+   "at": [
+    -108.45,
+    -69.44,
+    5.72
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.06
+   ],
+   "ground": 5.6,
+   "open": true
+  },
+  {
+   "door": "Nine.1.door",
+   "at": [
+    -104.13,
+    -59.1,
+    7.02
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.18
+   ],
+   "ground": 6.89,
+   "open": true
+  },
+  {
+   "door": "NineReturn1.0.door",
+   "at": [
+    -96.27,
+    -75.29,
+    6.98
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.17
+   ],
+   "ground": 6.85,
+   "open": true
+  },
+  {
+   "door": "NineReturn1.1.door",
+   "at": [
+    -95.14,
+    -59.1,
+    8.7
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.2
+   ],
+   "ground": 8.6,
+   "open": true
+  },
+  {
+   "door": "NineReturn1.2.door",
+   "at": [
+    -87.37,
+    -62.32,
+    11.84
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.37
+   ],
+   "ground": 11.73,
+   "open": true
+  },
+  {
+   "door": "Canal26.0.door",
+   "at": [
+    -88.74,
+    -108.47,
+    3.08
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.09
+   ],
+   "ground": 2.97,
+   "open": true
+  },
+  {
+   "door": "Canal26.1.door",
+   "at": [
+    -89.03,
+    -96.16,
+    5.13
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.17
+   ],
+   "ground": 4.97,
+   "open": true
+  },
+  {
+   "door": "TwoLanterns.0.door",
+   "at": [
+    -117.95,
+    -128.51,
+    2.69
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    -0.02
+   ],
+   "ground": 2.71,
+   "open": true
+  },
+  {
+   "door": "TwoLanterns.1.door",
+   "at": [
+    -117.95,
+    -121.35,
+    2.74
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.13
+   ],
+   "ground": 2.62,
+   "open": true
+  },
+  {
+   "door": "TwoLanternsReturn1.0.door",
+   "at": [
+    -98.49,
+    -138.7,
+    2.54
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.42,
+   "open": true
+  },
+  {
+   "door": "TwoLanternsReturn1.1.door",
+   "at": [
+    -96.0,
+    -132.8,
+    2.53
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.41,
+   "open": true
+  },
+  {
+   "door": "TwoLanternsReturn1.2.door",
+   "at": [
+    -103.35,
+    -121.76,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "TollClerk.0.door",
+   "at": [
+    -121.36,
+    -97.95,
+    2.97
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.85,
+   "open": true
+  },
+  {
+   "door": "TollClerk.1.door",
+   "at": [
+    -129.52,
+    -90.63,
+    3.03
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.91,
+   "open": true
+  },
+  {
+   "door": "TollClerkReturn1.0.door",
+   "at": [
+    -109.18,
+    -104.06,
+    2.75
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.09
+   ],
+   "ground": 2.64,
+   "open": true
+  },
+  {
+   "door": "TollClerkReturn1.1.door",
+   "at": [
+    -114.16,
+    -101.24,
+    2.89
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 2.77,
+   "open": true
+  },
+  {
+   "door": "Canal04.0.door",
+   "at": [
+    -107.83,
+    -86.66,
+    2.53
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.09
+   ],
+   "ground": 2.41,
+   "open": true
+  },
+  {
+   "door": "Canal04.1.door",
+   "at": [
+    -99.06,
+    -97.13,
+    4.06
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.09
+   ],
+   "ground": 4.02,
+   "open": true
+  },
+  {
+   "door": "Canal04Return1.0.door",
+   "at": [
+    -96.38,
+    -99.57,
+    4.14
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.09
+   ],
+   "ground": 4.03,
+   "open": true
+  },
+  {
+   "door": "Canal04Return1.1.door",
+   "at": [
+    -92.07,
+    -91.77,
+    5.84
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.06
+   ],
+   "ground": 5.73,
+   "open": true
+  },
+  {
+   "door": "Canal04Return1.2.door",
+   "at": [
+    -94.0,
+    -78.84,
+    7.14
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.09
+   ],
+   "ground": 7.02,
+   "open": true
+  },
+  {
+   "door": "Canal04Return1.3.door",
+   "at": [
+    -86.72,
+    -76.62,
+    9.71
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.27
+   ],
+   "ground": 9.6,
+   "open": true
+  },
+  {
+   "door": "Canal27.0.door",
+   "at": [
+    -75.43,
+    -87.22,
+    6.73
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.07
+   ],
+   "ground": 6.74,
+   "open": true
+  },
+  {
+   "door": "Canal27.1.door",
+   "at": [
+    -83.1,
+    -81.68,
+    8.98
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    -0.04
+   ],
+   "ground": 8.96,
+   "open": true
+  },
+  {
+   "door": "Canal11.0.door",
+   "at": [
+    -81.94,
+    -77.34,
+    10.67
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.06
+   ],
+   "ground": 10.66,
+   "open": true
+  },
+  {
+   "door": "Canal11.1.door",
+   "at": [
+    -71.26,
+    -72.0,
+    15.04
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.38
+   ],
+   "ground": 14.87,
+   "open": true
+  },
+  {
+   "door": "Canal01.0.door",
+   "at": [
+    -143.82,
+    -104.61,
+    2.98
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.86,
+   "open": true
+  },
+  {
+   "door": "Canal01Return1.0.door",
+   "at": [
+    -158.69,
+    -82.53,
+    3.57
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.14
+   ],
+   "ground": 3.45,
+   "open": true
+  },
+  {
+   "door": "Canal01Return1.1.door",
+   "at": [
+    -148.51,
+    -93.43,
+    3.09
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.98,
+   "open": true
+  },
+  {
+   "door": "Canal02.0.door",
+   "at": [
+    -152.79,
+    -60.65,
+    4.13
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 4.01,
+   "open": true
+  },
+  {
+   "door": "Canal02Return1.0.door",
+   "at": [
+    -137.8,
+    -62.47,
+    4.49
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.14
+   ],
+   "ground": 4.37,
+   "open": true
+  },
+  {
+   "door": "Canal02Return1.1.door",
+   "at": [
+    -133.1,
+    -53.39,
+    5.29
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.22
+   ],
+   "ground": 5.15,
+   "open": true
+  },
+  {
+   "door": "Canal25.0.door",
+   "at": [
+    -128.9,
+    -53.08,
+    5.63
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.03
+   ],
+   "ground": 5.52,
+   "open": true
+  },
+  {
+   "door": "Canal25Return1.0.door",
+   "at": [
+    -114.11,
+    -55.35,
+    6.48
+   ],
+   "reached": true,
+   "stand": [
+    0.88,
+    0.1
+   ],
+   "ground": 6.38,
+   "open": true
+  },
+  {
+   "door": "Canal25Return2.0.door",
+   "at": [
+    -100.65,
+    -54.9,
+    7.65
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.08
+   ],
+   "ground": 7.53,
+   "open": true
+  },
+  {
+   "door": "Canal25Return2.1.door",
+   "at": [
+    -92.76,
+    -50.58,
+    11.23
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.42
+   ],
+   "ground": 11.09,
+   "open": true
+  },
+  {
+   "door": "Canal03.0.door",
+   "at": [
+    -122.05,
+    -122.54,
+    2.79
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.1
+   ],
+   "ground": 2.68,
+   "open": true
+  },
+  {
+   "door": "Canal03.1.door",
+   "at": [
+    -122.05,
+    -115.4,
+    2.84
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.1
+   ],
+   "ground": 2.72,
+   "open": true
+  },
+  {
+   "door": "Canal03Return1.0.door",
+   "at": [
+    -139.49,
+    -105.65,
+    2.97
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.85,
+   "open": true
+  },
+  {
+   "door": "Canal03Return1.1.door",
+   "at": [
+    -128.69,
+    -103.09,
+    2.93
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 2.82,
+   "open": true
+  },
+  {
+   "door": "HideStore.0.door",
+   "at": [
+    41.0,
+    -67.9,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal28.0.door",
+   "at": [
+    52.9,
+    -66.35,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal28.1.door",
+   "at": [
+    49.1,
+    -56.3,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal08.0.door",
+   "at": [
+    -72.32,
+    -124.26,
+    2.53
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.41,
+   "open": true
+  },
+  {
+   "door": "Canal08Return1.0.door",
+   "at": [
+    -58.66,
+    -129.5,
+    2.54
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.13
+   ],
+   "ground": 2.42,
+   "open": true
+  },
+  {
+   "door": "Canal05.0.door",
+   "at": [
+    -93.72,
+    -138.71,
+    2.54
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.42,
+   "open": true
+  },
+  {
+   "door": "Canal05Return1.0.door",
+   "at": [
+    -84.59,
+    -148.46,
+    2.62
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.13
+   ],
+   "ground": 2.5,
+   "open": true
+  },
+  {
+   "door": "Canal05Return1.1.door",
+   "at": [
+    -86.85,
+    -139.72,
+    2.55
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.43,
+   "open": true
+  },
+  {
+   "door": "Canal24.0.door",
+   "at": [
+    42.5,
+    -98.3,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal24Return1.0.door",
+   "at": [
+    54.0,
+    -98.3,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal14.0.door",
+   "at": [
+    -81.86,
+    -124.43,
+    2.54
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.42,
+   "open": true
+  },
+  {
+   "door": "Canal14.1.door",
+   "at": [
+    -91.7,
+    -120.56,
+    2.55
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.43,
+   "open": true
+  },
+  {
+   "door": "Canal12.0.door",
+   "at": [
+    -88.26,
+    -49.67,
+    12.69
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.35
+   ],
+   "ground": 12.75,
+   "open": true
+  },
+  {
+   "door": "Canal12.1.door",
+   "at": [
+    -80.1,
+    -47.79,
+    19.18
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.34
+   ],
+   "ground": 19.14,
+   "open": true
+  },
+  {
+   "door": "TearFactors.0.door",
+   "at": [
+    -52.32,
+    -87.0,
+    6.8
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.19
+   ],
+   "ground": 6.76,
+   "open": true
+  },
+  {
+   "door": "TearFactors.1.door",
+   "at": [
+    -55.9,
+    -82.96,
+    10.07
+   ],
+   "reached": true,
+   "stand": [
+    1.5,
+    0.17
+   ],
+   "ground": 9.55,
+   "open": false
+  },
+  {
+   "door": "Canal13.0.door",
+   "at": [
+    -47.5,
+    -76.89,
+    10.29
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.13
+   ],
+   "ground": 10.24,
+   "open": true
+  },
+  {
+   "door": "Canal13.1.door",
+   "at": [
+    -52.34,
+    -72.0,
+    15.03
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.42
+   ],
+   "ground": 14.84,
+   "open": true
+  },
+  {
+   "door": "DockTavern.0.door",
+   "at": [
+    49.2,
+    -89.7,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "DockTavern.1.door",
+   "at": [
+    49.2,
+    -74.5,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "GuildGranary.0.door",
+   "at": [
+    -40.67,
+    -104.4,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 2.41,
+   "open": true
+  },
+  {
+   "door": "GuildGranary.1.door",
+   "at": [
+    -34.2,
+    -88.7,
+    2.65
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.21
+   ],
+   "ground": 2.61,
+   "open": true
+  },
+  {
+   "door": "GuildGranary.2.door",
+   "at": [
+    -44.27,
+    -101.56,
+    2.87
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.11
+   ],
+   "ground": 2.77,
+   "open": true
+  },
+  {
+   "door": "Canal06.0.door",
+   "at": [
+    -156.18,
+    -68.2,
+    4.04
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 3.92,
+   "open": true
+  },
+  {
+   "door": "Canal06.1.door",
+   "at": [
+    -159.47,
+    -78.41,
+    3.68
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.08
+   ],
+   "ground": 3.57,
+   "open": true
+  },
+  {
+   "door": "Canal07.0.door",
+   "at": [
+    -147.56,
+    -70.66,
+    4.03
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.13
+   ],
+   "ground": 3.91,
+   "open": true
+  },
+  {
+   "door": "Canal07.1.door",
+   "at": [
+    -138.66,
+    -75.73,
+    3.73
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.18
+   ],
+   "ground": 3.6,
+   "open": true
+  },
+  {
+   "door": "ResinShop.1.door",
+   "at": [
+    -49.62,
+    -134.71,
+    2.53
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.41,
+   "open": true
+  },
+  {
+   "door": "ResinShop.2.door",
+   "at": [
+    -55.26,
+    -141.27,
+    2.56
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.44,
+   "open": true
+  },
+  {
+   "door": "ResinShopReturn1.0.door",
+   "at": [
+    -44.58,
+    -126.78,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "ResinShopReturn1.1.door",
+   "at": [
+    -33.25,
+    -126.2,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Vicecanons.0.door",
+   "at": [
+    -71.49,
+    -68.0,
+    15.2
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.27
+   ],
+   "ground": 15.27,
+   "open": true
+  },
+  {
+   "door": "Vicecanons.1.door",
+   "at": [
+    -71.54,
+    -60.3,
+    19.25
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.19
+   ],
+   "ground": 19.2,
+   "open": true
+  },
+  {
+   "door": "Canal19.0.door",
+   "at": [
+    -35.56,
+    -79.13,
+    6.73
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 6.62,
+   "open": true
+  },
+  {
+   "door": "Canal19.1.door",
+   "at": [
+    -43.01,
+    -75.07,
+    9.77
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.3
+   ],
+   "ground": 9.7,
+   "open": true
+  },
+  {
+   "door": "Canal09.0.door",
+   "at": [
+    -89.84,
+    -126.55,
+    2.54
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.42,
+   "open": true
+  },
+  {
+   "door": "Canal09.1.door",
+   "at": [
+    -84.57,
+    -136.0,
+    2.55
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.43,
+   "open": true
+  },
+  {
+   "door": "Cardruhn.0.door",
+   "at": [
+    -52.67,
+    -101.25,
+    2.53
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.09
+   ],
+   "ground": 2.43,
+   "open": true
+  },
+  {
+   "door": "Cardruhn.1.door",
+   "at": [
+    -52.1,
+    -91.0,
+    6.65
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.31
+   ],
+   "ground": 6.66,
+   "open": true
+  },
+  {
+   "door": "WestForge.0.door",
+   "at": [
+    -145.54,
+    -89.98,
+    3.1
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.11
+   ],
+   "ground": 2.98,
+   "open": true
+  },
+  {
+   "door": "WestForge.1.door",
+   "at": [
+    -136.84,
+    -87.3,
+    3.11
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.13
+   ],
+   "ground": 2.98,
+   "open": true
+  },
+  {
+   "door": "Canal15.0.door",
+   "at": [
+    -80.07,
+    -148.19,
+    2.64
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.52,
+   "open": true
+  },
+  {
+   "door": "Canal15.1.door",
+   "at": [
+    -68.09,
+    -143.25,
+    2.61
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 2.49,
+   "open": true
+  },
+  {
+   "door": "Canal16.0.door",
+   "at": [
+    -75.56,
+    -136.38,
+    2.56
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.44,
+   "open": true
+  },
+  {
+   "door": "Canal16.1.door",
+   "at": [
+    -61.46,
+    -134.5,
+    2.55
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.43,
+   "open": true
+  },
+  {
+   "door": "Canal17.0.door",
+   "at": [
+    -42.27,
+    -120.34,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal18.0.door",
+   "at": [
+    -18.7,
+    -99.5,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal18.1.door",
+   "at": [
+    -21.85,
+    -107.42,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.88,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal18.2.door",
+   "at": [
+    -26.98,
+    -115.11,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal18.3.door",
+   "at": [
+    -29.67,
+    -123.92,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal23.0.door",
+   "at": [
+    -30.81,
+    -112.56,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal23.1.door",
+   "at": [
+    -26.02,
+    -105.38,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal20.0.door",
+   "at": [
+    40.5,
+    -85.45,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal20.1.door",
+   "at": [
+    40.5,
+    -76.45,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Riana.0.door",
+   "at": [
+    -52.61,
+    -68.0,
+    15.2
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.25
+   ],
+   "ground": 15.26,
+   "open": true
+  },
+  {
+   "door": "Riana.1.door",
+   "at": [
+    -51.91,
+    -60.3,
+    19.23
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.2
+   ],
+   "ground": 19.18,
+   "open": true
+  },
+  {
+   "door": "Canal21.0.door",
+   "at": [
+    -35.9,
+    -63.61,
+    9.12
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.13
+   ],
+   "ground": 9.0,
+   "open": true
+  },
+  {
+   "door": "Canal21.1.door",
+   "at": [
+    -40.68,
+    -59.86,
+    9.13
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    -0.29
+   ],
+   "ground": 9.14,
+   "open": true
+  },
+  {
+   "door": "Canal10.0.door",
+   "at": [
+    -117.08,
+    -107.63,
+    2.8
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.13
+   ],
+   "ground": 2.68,
+   "open": true
+  },
+  {
+   "door": "Canal10.1.door",
+   "at": [
+    -113.37,
+    -113.38,
+    2.64
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.12
+   ],
+   "ground": 2.52,
+   "open": true
+  },
+  {
+   "door": "Canal22.0.door",
+   "at": [
+    -41.44,
+    -52.02,
+    9.15
+   ],
+   "reached": true,
+   "stand": [
+    0.88,
+    -0.22
+   ],
+   "ground": 9.37,
+   "open": true
+  },
+  {
+   "door": "Canal22.1.door",
+   "at": [
+    -48.77,
+    -51.7,
+    19.32
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 19.2,
+   "open": true
+  },
+  {
+   "door": "GatePier.0.door",
+   "at": [
+    -16.89,
+    -88.3,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    1.25,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": false
+  },
+  {
+   "door": "MothBarracks.0.door",
+   "at": [
+    -258.55,
+    -23.3,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothBarracks.1.door",
+   "at": [
+    -250.85,
+    -23.3,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothCaptain.0.door",
+   "at": [
+    -239.9,
+    -23.3,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothCaptain.1.door",
+   "at": [
+    -233.7,
+    -23.3,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothArms.0.door",
+   "at": [
+    -239.9,
+    -46.7,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothArms.1.door",
+   "at": [
+    -233.7,
+    -46.7,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothBond.0.door",
+   "at": [
+    -258.55,
+    -46.7,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "MothBond.1.door",
+   "at": [
+    -250.85,
+    -46.7,
+    10.41
+   ],
+   "reached": true,
+   "stand": [
+    0.62,
+    0.1
+   ],
+   "ground": 10.31,
+   "open": true
+  },
+  {
+   "door": "Canal17Stilt.0.door",
+   "at": [
+    -5.55,
+    -86.95,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal18Stilt.0.door",
+   "at": [
+    -5.55,
+    -80.45,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal23Stilt.0.door",
+   "at": [
+    -5.55,
+    -73.95,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Canal16Stilt.0.door",
+   "at": [
+    -5.55,
+    -67.45,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "SaintRoris.0.door",
+   "at": [
+    -23.01,
+    -40.11,
+    9.96
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.46
+   ],
+   "ground": 9.83,
+   "open": true
+  },
+  {
+   "door": "SaintRorisReturn1.0.door",
+   "at": [
+    -36.73,
+    -28.57,
+    13.81
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.51
+   ],
+   "ground": 13.44,
+   "open": true
+  },
+  {
+   "door": "OldKeep.0.door",
+   "at": [
+    -130.15,
+    -73.24,
+    3.98
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.03
+   ],
+   "ground": 3.9,
+   "open": true
+  },
+  {
+   "door": "OldKeep.1.door",
+   "at": [
+    -134.72,
+    -65.39,
+    4.59
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.11
+   ],
+   "ground": 4.48,
+   "open": true
+  },
+  {
+   "door": "Ulvarys.0.door",
+   "at": [
+    52.9,
+    -46.0,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.0
+   ],
+   "ground": 2.52,
+   "open": true
+  },
+  {
+   "door": "Ulvarys.1.door",
+   "at": [
+    43.7,
+    -36.5,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "Ulvarys.2.door",
+   "at": [
+    48.51,
+    -33.0,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 2.4,
+   "open": true
+  },
+  {
+   "door": "MerchantHall.0.door",
+   "at": [
+    -72.98,
+    -100.71,
+    2.52
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.0
+   ],
+   "ground": 2.52,
+   "open": true
+  },
+  {
+   "door": "ThornPalace.0.door",
+   "at": [
+    -65.87,
+    -51.05,
+    19.2
+   ],
+   "reached": true,
+   "stand": [
+    0.88,
+    -0.0
+   ],
+   "ground": 19.2,
+   "open": true
+  },
+  {
+   "door": "StoneMarket.0.door",
+   "at": [
+    -0.5,
+    -112.2,
+    1.72
+   ],
+   "reached": true,
+   "stand": [
+    1.38,
+    0.12
+   ],
+   "ground": 1.6,
+   "open": false
+  },
+  {
+   "door": "Votives.0.door",
+   "at": [
+    -24.81,
+    -50.26,
+    9.12
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.12
+   ],
+   "ground": 9.0,
+   "open": true
+  },
+  {
+   "door": "ConclaveOne.0.door",
+   "at": [
+    -45.61,
+    -41.11,
+    19.31
+   ],
+   "reached": true,
+   "stand": [
+    0.75,
+    0.61
+   ],
+   "ground": 18.7,
+   "open": true
+  },
+  {
+   "door": "FortE",
+   "at": [
+    -226.2,
+    -35.0,
+    10.31
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.07
+   ],
+   "ground": 10.24,
+   "open": true
+  },
+  {
+   "door": "FortW",
+   "at": [
+    -263.8,
+    -35.0,
+    10.31
+   ],
+   "reached": true,
+   "stand": [
+    0.5,
+    0.07
+   ],
+   "ground": 10.24,
+   "open": true
+  }
+ ],
+ "spaces": {
+  "ClaimsStair": 0.89,
+  "Hearing": 0.78,
+  "Market": 0.87,
+  "Cistern": 0.65,
+  "NineCourt": 0.95,
+  "SmithYard": 0.92,
+  "ShrineCourt": 0.85,
+  "WeighYard": 0.94,
+  "FortRoad": 0.96,
+  "Coldbrine": 0.72,
+  "WaterGate": 0.91,
+  "GrainBend": 0.99,
+  "GableRow": 0.96,
+  "TollArch": 1.0,
+  "BarrackWalk": 1.0,
+  "ForgePass": 1.0,
+  "NineWay": 1.0,
+  "Petitioners": 1.0,
+  "WestRim": 1.0,
+  "RopeLane": 0.98,
+  "StepsWest": 1.0,
+  "CourtWest": 1.0,
+  "Votive": 1.0,
+  "StepsEast": 1.0,
+  "CourtEast": 1.0,
+  "TempleWalk": 0.96,
+  "BlueArcade": 0.99,
+  "RecordLane": 1.0,
+  "SaltCourt": 1.0,
+  "RushWalk": 0.95,
+  "MillAlley": 1.0,
+  "DockLane": 0.99,
+  "DryingLane": 1.0,
+  "Arrival": 0.95,
+  "ShipQuay": 0.89,
+  "HideYard": 0.98,
+  "WestPost": 1.0,
+  "UpperPass": 1.0,
+  "PalaceReturn": 0.99,
+  "CrownLane": 0.85,
+  "EastWalk": 0.55,
+  "LowerRim": 0.98,
+  "PuntLane": 1.0,
+  "YardCut": 1.0,
+  "SaltSteps": 1.0,
+  "WagonRest": 1.0,
+  "OldMill": 0.95,
+  "LowerPass": 0.83,
+  "ReedEnd": 0.98,
+  "DockSteps": 0.98,
+  "Bridge": 1.0,
+  "GrainYard": 0.94,
+  "StoneQuay": 0.53
+ }
+}

@@ -124,7 +124,7 @@ class Inputs:
         if self.finish is None:raise FileNotFoundError(script_path(self.source,'finish.py'))
         stem=dependencies.source_name(name,self.profiles)
         files=[self.file(self.materials/(stem+s+'.png'),s!='_r') for s in ('','_n','_r')]
-        if name=='leafcards':files.append(self.file(self.materials/'leafcards_a.png'))
+        if name in ('leafcards','ricecards'):files.append(self.file(self.materials/(name+'_a.png')))
         if name=='silt':files.append(self.file(self.materials/'earth.png'))
         return digest([(self.room_inputs()[1] if active else self.profiles).get(name),files])
 

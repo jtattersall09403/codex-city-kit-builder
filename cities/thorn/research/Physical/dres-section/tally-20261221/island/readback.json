@@ -1,0 +1,8226 @@
+{
+ "script": "003e8d03ae8d56f9bb6a6031c917b8d397aa999ccc004cd1557063e6e7c57f00",
+ "helpers": "2da3e52125d1ace19686c4435bb39712107eae2922f7ee7d3684ec164ca36517",
+ "writer": "267e8611e8e84167441eddff398edf13acd65281f280c81d5ac2a879be9ae6c2",
+ "bare": "46f0c4474c0a094515a8c02cf5afbb162ae9c44980aefc0442cc71277accc251",
+ "fitted": "88bd42e750604a6b4e061170da50190796adadb2aad47e988e6d47073f1e16bd",
+ "room": "e59dbf72a3544e7872681126a718ff1ab73e1eb0f4fdc39c018bac59dfbc4834",
+ "wallAtlas": "42d578b4b784df4ad107da2b410ac0efaea9f99986908a8c30cece6828f8889c",
+ "placements": [
+  [
+   "HomeThorn_Canal25",
+   0,
+   0,
+   0,
+   0,
+   "Canal25",
+   1,
+   1,
+   1
+  ],
+  [
+   "Leaf",
+   -4.440892098500626e-16,
+   -3.097,
+   0.0,
+   3.141592653589793,
+   "Canal25",
+   1,
+   1,
+   1
+  ],
+  [
+   "DresLedgerCounter",
+   2.88,
+   -1.6,
+   0.010415351688861848,
+   -1.5707963267948966,
+   "Canal25",
+   1,
+   1,
+   1
+  ]
+ ],
+ "sockets": {
+  "HomeThorn_Canal25": [
+   [
+    "arrival",
+    -4.440892098500626e-16,
+    -2.0280000000000005,
+    0.032,
+    0.0
+   ],
+   [
+    "daylight",
+    -3.2,
+    -2.946,
+    1.73,
+    0.0
+   ],
+   [
+    "load",
+    0.0,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   [
+    "daylight",
+    3.2,
+    -2.946,
+    1.73,
+    0.0
+   ],
+   [
+    "daylight",
+    -4.546000000000001,
+    1.600000000000001,
+    1.73,
+    -1.5707963267948968
+   ],
+   [
+    "daylight",
+    -4.546000000000001,
+    -1.5999999999999992,
+    1.73,
+    -1.5707963267948968
+   ],
+   [
+    "reserve-household-chest",
+    -3.2000000000000006,
+    -2.2,
+    0.017,
+    3.141592653589793
+   ],
+   [
+    "reserve-resident-access",
+    -3.2000000000000006,
+    -0.9900000000000002,
+    0.017,
+    3.141592653589793
+   ],
+   [
+    "reserve-single-bed",
+    3.2,
+    2.36,
+    0.0101,
+    0.0
+   ],
+   [
+    "reserve-wake",
+    3.2000000000000006,
+    1.3200000000000003,
+    0.009,
+    0.0
+   ]
+  ],
+  "Leaf": [],
+  "DresLedgerCounter": [
+   [
+    "support-writing-top",
+    0.0,
+    0.0,
+    0.99,
+    0.0
+   ],
+   [
+    "standing-approach",
+    0.0,
+    -0.854,
+    0.0,
+    0.0
+   ],
+   [
+    "stone-foot",
+    -0.385,
+    0.012,
+    0.0,
+    0.0
+   ],
+   [
+    "stone-foot",
+    0.385,
+    0.012,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "scans": {
+  "sourceCollision": {
+   "sha256": "4af5de23c1e5c93d541e8bac79d58fa20bbe5481eadc1d35bb1a7b226a6f4dea",
+   "triangles": 2820,
+   "blocked": [],
+   "contacts": {},
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 2820,
+     "spans": 26116,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11769
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2516,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": -0.0104
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 2844,
+     "spans": 24497,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 10151
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2516,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": -0.0104
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.0101,
+     "median": -0.0101,
+     "p90": -0.0101,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       10.1,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.009,
+     "median": -0.009,
+     "p90": -0.009,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       9.0,
+       9.0
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      -3.3e-05,
+      -3.3e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -1.584645,
+      -1.584634
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.207853,
+      2.269527
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.12,
+      1.12
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.5340001583099365,
+      -2.2170000076293945,
+      -0.0015846481546759605
+     ],
+     [
+      3.2260000705718994,
+      -0.9830000400543213,
+      1.000415325164795
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021995,
+       0.021999
+      ]
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021995,
+       0.021999
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.354
+      ]
+     }
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021989,
+       0.022003
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021992,
+       0.022007
+      ]
+     }
+    }
+   }
+  },
+  "sourceNear": {
+   "sha256": "37045c590049f2def837b51f805950bd86afa5092c54c24e3693030c887d5c39",
+   "triangles": 33190,
+   "blocked": [],
+   "contacts": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 6,
+      "riseMm": 2
+     },
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 39,
+      "riseMm": 3
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 41,
+      "riseMm": 3
+     }
+    ]
+   },
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 33190,
+     "spans": 25712,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11365
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.731742,
+       3.271032
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 33214,
+     "spans": 24168,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 9822
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.724669,
+       3.271032
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.00592,
+     "p90": -0.005078,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.785327,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006601,
+     "median": -0.00626,
+     "p90": -0.005636,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.301849,
+       6.788309
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000315,
+     "median": 0.001046,
+     "p90": 0.001459,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.980344,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001481,
+     "median": 0.001777,
+     "p90": 0.002274,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.571685,
+       -1.280546
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      -4.1e-05,
+      -2.6e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -14.037967,
+      -5.73698
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.210752,
+      2.26915
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.118051,
+      1.120579
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.522095203399658,
+      -2.221038341522217,
+      -0.0031497434247285128
+     ],
+     [
+      3.2389161586761475,
+      -0.9803920388221741,
+      1.000415325164795
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059823,
+       0.150407
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059823,
+       0.06024
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068271,
+       0.022293
+      ]
+     },
+     "exteriorMaterials": [
+      "amber",
+      "bronze",
+      "cedar",
+      "endgrain",
+      "iron",
+      "oak",
+      "ochre",
+      "patina",
+      "shadow",
+      "splash"
+     ],
+     "amberExteriorM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021809,
+       0.022293
+      ]
+     },
+     "cedarExteriorM": {
+      "samples": 945,
+      "missed": 945,
+      "range": []
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059792,
+       0.147242
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059792,
+       0.059857
+      ]
+     },
+     "visibleSamples": 754,
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068271,
+       0.022293
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134669,
+       0.354785
+      ]
+     },
+     "glassHits": 0
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133116,
+       0.13398
+      ]
+     },
+     "glassHits": 0
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133915,
+       0.135053
+      ]
+     },
+     "glassHits": 0
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133807,
+       0.134156
+      ]
+     },
+     "glassHits": 0
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134007,
+       0.13614
+      ]
+     },
+     "glassHits": 0
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059946,
+       0.148443
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059946,
+       0.060077
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068267,
+       0.022298
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059685,
+       0.14885
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059685,
+       0.060256
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068266,
+       0.022298
+      ]
+     }
+    }
+   }
+  },
+  "sourceMid": {
+   "sha256": "054e8da407c43a7ed17a62898238fa2d5ae39fc5ac17651d368ccf3d2a59c884",
+   "triangles": 11964,
+   "blocked": [],
+   "contacts": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 5,
+      "riseMm": 2
+     },
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 31,
+      "riseMm": 3
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 32,
+      "riseMm": 3
+     }
+    ]
+   },
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 11964,
+     "spans": 25690,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11343
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.73191,
+       3.271018
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 11988,
+     "spans": 24149,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 9803
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.72482,
+       3.271018
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.01277,
+     "median": -0.005858,
+     "p90": -0.005131,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.836267,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006582,
+     "median": -0.006241,
+     "p90": -0.005569,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.214279,
+       6.759327
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000414,
+     "median": 0.00111,
+     "p90": 0.001434,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.950016,
+       0.183371
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001487,
+     "median": 0.001781,
+     "p90": 0.002236,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.570024,
+       -1.327681
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      -4.1e-05,
+      -2.6e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -13.956301,
+      -11.737469
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.207117,
+      2.269053
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.117939,
+      1.120735
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.5280821323394775,
+      -2.2208290100097656,
+      -0.0031561909709125757
+     ],
+     [
+      3.2330005168914795,
+      -0.9806637763977051,
+      1.000415325164795
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05982,
+       0.150546
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05982,
+       0.060238
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068341,
+       0.022295
+      ]
+     },
+     "exteriorMaterials": [
+      "amber",
+      "bronze",
+      "cedar",
+      "endgrain",
+      "oak",
+      "ochre",
+      "patina",
+      "shadow",
+      "splash"
+     ],
+     "amberExteriorM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.02181,
+       0.022295
+      ]
+     },
+     "cedarExteriorM": {
+      "samples": 945,
+      "missed": 945,
+      "range": []
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05979,
+       0.147517
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05979,
+       0.059856
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068341,
+       0.022295
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134643,
+       0.354699
+      ]
+     },
+     "glassHits": 0
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133311,
+       0.134004
+      ]
+     },
+     "glassHits": 0
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134037,
+       0.135138
+      ]
+     },
+     "glassHits": 0
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134081,
+       0.134408
+      ]
+     },
+     "glassHits": 0
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134046,
+       0.13598
+      ]
+     },
+     "glassHits": 0
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059945,
+       0.148239
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059945,
+       0.060073
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068343,
+       0.022302
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059689,
+       0.149499
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059689,
+       0.060255
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068337,
+       0.022303
+      ]
+     }
+    }
+   }
+  },
+  "nativeNear": {
+   "sha256": "d26847589903828949e28164b78b391c89e62e0e23b73a764b929648a85910a5",
+   "triangles": 33190,
+   "blocked": [],
+   "contacts": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 6,
+      "riseMm": 2
+     },
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 39,
+      "riseMm": 3
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 41,
+      "riseMm": 3
+     }
+    ]
+   },
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 33190,
+     "spans": 25712,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11365
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.731742,
+       3.271032
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 33214,
+     "spans": 24168,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 9822
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0018
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.2525,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.724669,
+       3.271032
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.00592,
+     "p90": -0.005078,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.785327,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006601,
+     "median": -0.00626,
+     "p90": -0.005636,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.301849,
+       6.788309
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000315,
+     "median": 0.001046,
+     "p90": 0.001459,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.980344,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001481,
+     "median": 0.001777,
+     "p90": 0.002274,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.571685,
+       -1.280546
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      7.8e-05,
+      8.6e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -14.037967,
+      -5.73698
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.210752,
+      2.26915
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.118051,
+      1.120579
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.522095203399658,
+      -2.221038341522217,
+      -0.0031497434247285128
+     ],
+     [
+      3.2389161586761475,
+      -0.9803920388221741,
+      1.0004154443740845
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059823,
+       0.150407
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059823,
+       0.06024
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068271,
+       0.022293
+      ]
+     },
+     "exteriorMaterials": [
+      "amber",
+      "bronze",
+      "cedar",
+      "endgrain",
+      "iron",
+      "oak",
+      "ochre",
+      "patina",
+      "shadow",
+      "splash"
+     ],
+     "amberExteriorM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021809,
+       0.022293
+      ]
+     },
+     "cedarExteriorM": {
+      "samples": 945,
+      "missed": 945,
+      "range": []
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059792,
+       0.147242
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059792,
+       0.059857
+      ]
+     },
+     "visibleSamples": 754,
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068271,
+       0.022293
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134669,
+       0.354785
+      ]
+     },
+     "glassHits": 0
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133116,
+       0.13398
+      ]
+     },
+     "glassHits": 0
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133915,
+       0.135053
+      ]
+     },
+     "glassHits": 0
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133807,
+       0.134156
+      ]
+     },
+     "glassHits": 0
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134007,
+       0.13614
+      ]
+     },
+     "glassHits": 0
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059946,
+       0.148443
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059946,
+       0.060077
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068267,
+       0.022298
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059685,
+       0.14885
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059685,
+       0.060256
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068266,
+       0.022298
+      ]
+     }
+    }
+   }
+  },
+  "nativeMid": {
+   "sha256": "1659f20f47152f9358fe0179b5d6f1935eab26f5ddc9f0190a8bfcfe8a0e6131",
+   "triangles": 11964,
+   "blocked": [],
+   "contacts": {
+    "reserves/2": [
+     {
+      "part": "0/HomeThorn_Canal25/freestone",
+      "intersections": 0,
+      "baseContacts": 5,
+      "riseMm": 2
+     },
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 31,
+      "riseMm": 3
+     }
+    ],
+    "reserves/3": [
+     {
+      "part": "0/HomeThorn_Canal25/worn",
+      "intersections": 0,
+      "baseContacts": 32,
+      "riseMm": 3
+     }
+    ]
+   },
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 11964,
+     "spans": 25690,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11343
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.73191,
+       3.271018
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 11988,
+     "spans": 24149,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 9803
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 998,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2504,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.006
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": 0.0017
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": 0.0007
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.0206
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.72482,
+       3.271018
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.01277,
+     "median": -0.005858,
+     "p90": -0.005131,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       4.836267,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.006582,
+     "median": -0.006241,
+     "p90": -0.005569,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       5.214279,
+       6.759327
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.000414,
+     "median": 0.00111,
+     "p90": 0.001434,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       -1.950016,
+       0.183371
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": 0.001487,
+     "median": 0.001781,
+     "p90": 0.002236,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       -2.570024,
+       -1.327681
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      7.8e-05,
+      9.3e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -13.956301,
+      -11.737469
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.207117,
+      2.269053
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.117939,
+      1.120735
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.5280821323394775,
+      -2.2208290100097656,
+      -0.0031561909709125757
+     ],
+     [
+      3.2330005168914795,
+      -0.9806637763977051,
+      1.0004154443740845
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05982,
+       0.150546
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05982,
+       0.060238
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068341,
+       0.022295
+      ]
+     },
+     "exteriorMaterials": [
+      "amber",
+      "bronze",
+      "cedar",
+      "endgrain",
+      "oak",
+      "ochre",
+      "patina",
+      "shadow",
+      "splash"
+     ],
+     "amberExteriorM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.02181,
+       0.022295
+      ]
+     },
+     "cedarExteriorM": {
+      "samples": 945,
+      "missed": 945,
+      "range": []
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05979,
+       0.147517
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.05979,
+       0.059856
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068341,
+       0.022295
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134643,
+       0.354699
+      ]
+     },
+     "glassHits": 0
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.133311,
+       0.134004
+      ]
+     },
+     "glassHits": 0
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134037,
+       0.135138
+      ]
+     },
+     "glassHits": 0
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134081,
+       0.134408
+      ]
+     },
+     "glassHits": 0
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134046,
+       0.13598
+      ]
+     },
+     "glassHits": 0
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059945,
+       0.148239
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059945,
+       0.060073
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068343,
+       0.022302
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059689,
+       0.149499
+      ]
+     },
+     "glassHits": 945,
+     "glassFaceM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.059689,
+       0.060255
+      ]
+     },
+     "visibleSamples": 728,
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       -0.068337,
+       0.022303
+      ]
+     }
+    }
+   }
+  },
+  "nativeCollision": {
+   "sha256": "36ed6e2bb63a662c82d41e83e9a364c87d0cb43ab2ebe190719bff0bcb46c8f0",
+   "triangles": 2820,
+   "blocked": [],
+   "contacts": {},
+   "routes": {
+    "fixtureOnly": {
+     "triangles": 2820,
+     "spans": 26116,
+     "public": {
+      "islands": 4,
+      "arrivalSpans": 11769
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -3.14286,
+         -1.94286,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.168
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2516,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": -0.0104
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 37,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 55,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 136,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    },
+    "occupied": {
+     "triangles": 2844,
+     "spans": 24497,
+     "public": {
+      "islands": 3,
+      "arrivalSpans": 10151
+     },
+     "ok": true,
+     "issues": [],
+     "routes": {
+      "arrival": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0331,
+       "at": [
+        0.0,
+        -2.0,
+        0.0143
+       ],
+       "path": [
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ]
+       ],
+       "group": "public",
+       "length": 0.0
+      },
+      "centre": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0037,
+       "at": [
+        0.0,
+        0.0,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.01429
+        ],
+        [
+         0.0,
+         0.0,
+         0.018
+        ]
+       ],
+       "group": "public",
+       "length": 2.037
+      },
+      "resident access": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0188,
+       "at": [
+        -3.2,
+        -0.9714,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.48571,
+         -2.0,
+         0.01429
+        ],
+        [
+         -1.6,
+         -1.25714,
+         0.01429
+        ],
+        [
+         -2.11429,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.8,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.97143,
+         0.01429
+        ],
+        [
+         -3.2,
+         -0.99,
+         0.017
+        ]
+       ],
+       "group": "public",
+       "length": 4.234
+      },
+      "wake": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0078,
+       "at": [
+        3.2,
+        1.3143,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -0.85714,
+         0.01429
+        ],
+        [
+         1.65714,
+         -0.85714,
+         0.01429
+        ],
+        [
+         2.05714,
+         -0.22857,
+         0.01429
+        ],
+        [
+         2.34286,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         -0.05714,
+         0.01429
+        ],
+        [
+         2.85714,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.02857,
+         0.01429
+        ],
+        [
+         3.2,
+         1.31429,
+         0.01429
+        ],
+        [
+         3.2,
+         1.32,
+         0.009
+        ]
+       ],
+       "group": "public",
+       "length": 6.148
+      },
+      "probe": {
+       "reached": true,
+       "connected": true,
+       "error": 0.0263,
+       "at": [
+        2.0,
+        -1.6,
+        0.0143
+       ],
+       "path": [
+        [
+         -0.0,
+         -2.028,
+         0.032
+        ],
+        [
+         0.0,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -2.0,
+         0.01429
+        ],
+        [
+         1.54286,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.0,
+         -1.6,
+         0.01429
+        ],
+        [
+         2.026,
+         -1.6,
+         0.01042
+        ]
+       ],
+       "group": "public",
+       "length": 2.459
+      }
+     },
+     "corridors": {
+      "Canal25/entry.1": {
+       "continuous": true,
+       "spans": 1032,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "offset": 0.0331
+      },
+      "desk": {
+       "continuous": true,
+       "spans": 2516,
+       "worst": [
+        0.772,
+        -0.61,
+        0.015
+       ],
+       "offset": 0.034
+      }
+     },
+     "direct": {
+      "arrival": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      },
+      "resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        -3.2,
+        -0.99,
+        0.017
+       ],
+       "missing": 0,
+       "floorError": -0.017
+      },
+      "wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        3.2,
+        1.32,
+        0.009
+       ],
+       "missing": 0,
+       "floorError": -0.009
+      },
+      "probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 2,
+       "worst": [
+        2.026,
+        -1.6,
+        0.0104
+       ],
+       "missing": 0,
+       "floorError": -0.0104
+      },
+      "route/centre": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 19,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/resident access": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 39,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/wake": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 56,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "route/probe": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 24,
+       "worst": [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/Canal25/entry.1": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 5,
+       "worst": [
+        -0.0,
+        -2.3648,
+        0.032
+       ],
+       "missing": 0,
+       "floorError": -0.032
+      },
+      "line/desk": {
+       "clear": true,
+       "supported": true,
+       "contacts": [],
+       "stations": 22,
+       "worst": [
+        0.0,
+        0.0,
+        0.018
+       ],
+       "missing": 0,
+       "floorError": -0.018
+      }
+     },
+     "headroomM": {
+      "samples": 139,
+      "missed": 0,
+      "range": [
+       2.736,
+       3.27
+      ]
+     }
+    }
+   },
+   "support": {
+    "household chest": {
+     "rays": 195,
+     "hits": 195,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 195,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "resident access": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.017,
+     "median": -0.017,
+     "p90": -0.017,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       17.0,
+       17.0
+      ]
+     }
+    },
+    "single bed": {
+     "rays": 247,
+     "hits": 247,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.0101,
+     "median": -0.0101,
+     "p90": -0.0101,
+     "gapMm": {
+      "samples": 247,
+      "missed": 0,
+      "range": [
+       10.1,
+       10.1
+      ]
+     }
+    },
+    "wake": {
+     "rays": 169,
+     "hits": 169,
+     "fraction": 1.0,
+     "cornerFraction": 1.0,
+     "p10": -0.009,
+     "median": -0.009,
+     "p90": -0.009,
+     "gapMm": {
+      "samples": 169,
+      "missed": 0,
+      "range": [
+       9.0,
+       9.0
+      ]
+     }
+    }
+   },
+   "boundary": {
+    "west": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "east": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "south": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "north": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    },
+    "roof": {
+     "maximumMm": 0.0,
+     "overMicrometre": 0
+    }
+   },
+   "counter": {
+    "topM": 1.0004153516888619,
+    "topErrorMm": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      -2.6e-05,
+      -2.6e-05
+     ]
+    },
+    "footGapMm": {
+     "samples": 330,
+     "missed": 0,
+     "range": [
+      -1.584649,
+      -1.584641
+     ]
+    },
+    "footAirSamples": 0,
+    "overheadM": {
+     "samples": 561,
+     "missed": 0,
+     "range": [
+      2.207853,
+      2.269527
+     ]
+    },
+    "shelfBottomM": {
+     "samples": 507,
+     "missed": 0,
+     "range": [
+      1.12,
+      1.12
+     ]
+    },
+    "commonVerticalRays": 0,
+    "shelfGapMm": {
+     "samples": 0,
+     "missed": 0,
+     "range": []
+    },
+    "boundsM": [
+     [
+      2.5339999198913574,
+      -2.2170000076293945,
+      -0.0015846514143049717
+     ],
+     [
+      3.2260000705718994,
+      -0.9830000400543213,
+      1.000415325164795
+     ]
+    ],
+    "nonfloorPrismHits": 0
+   },
+   "apertures": {
+    "0": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021995,
+       0.021999
+      ]
+     }
+    },
+    "2": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      3.2,
+      -3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      3.2,
+      -2.946,
+      1.73,
+      0.0
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021995,
+       0.021999
+      ]
+     }
+    },
+    "3": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.354
+      ]
+     }
+    },
+    "4": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "5": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "6": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "7": {
+     "panel": "TmDresSolid",
+     "localOrigin": [
+      -3.2,
+      3.2,
+      0.0
+     ],
+     "inward": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.134,
+       0.134
+      ]
+     }
+    },
+    "8": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -4.546000000000001,
+      1.600000000000001,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 62,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021989,
+       0.022003
+      ]
+     }
+    },
+    "9": {
+     "panel": "TmDresLight",
+     "localOrigin": [
+      -4.8,
+      -1.6,
+      0.0
+     ],
+     "inward": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "frontM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.06,
+       0.06
+      ]
+     },
+     "socket": [
+      -4.546000000000001,
+      -1.5999999999999992,
+      1.73,
+      -1.5707963267948968
+     ],
+     "previewW": 110,
+     "exteriorFirstM": {
+      "samples": 945,
+      "missed": 0,
+      "range": [
+       0.021992,
+       0.022007
+      ]
+     }
+    }
+   }
+  }
+ },
+ "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+ "native": {
+  "HomeThorn_Canal25Near": {
+   "sha256": "137e34b971d2031983202654e879c7b948f4042fe7372ee900841c915761cd9d",
+   "shapes": 15,
+   "vertices": 57888,
+   "triangles": 28248,
+   "collisionTriangles": 2544,
+   "bytes": 1825342,
+   "materials": {
+    "patina": {
+     "triangles": 6399,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039216255440430725,
+     "minUVArea2": 1.5079975128173828e-05,
+     "maxUVPhaseError": 0.00028133392333984375
+    },
+    "freestone": {
+     "triangles": 9366,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921284700570737,
+     "minUVArea2": 1.3709068298339844e-05,
+     "maxUVPhaseError": 0.0008567571640014648
+    },
+    "oak": {
+     "triangles": 958,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003916371569913979,
+     "minUVArea2": 2.771615982055664e-05,
+     "maxUVPhaseError": 0.00048804283142089844
+    },
+    "endgrain": {
+     "triangles": 140,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003919958841859028,
+     "minUVArea2": 0.0228806734085083,
+     "maxUVPhaseError": 0.00024056434631347656
+    },
+    "madder": {
+     "triangles": 4032,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921349142111952,
+     "minUVArea2": 8.195638656616211e-06,
+     "maxUVPhaseError": 0.0001437664031982422
+    },
+    "amber": {
+     "triangles": 160,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039164399399476135,
+     "minUVArea2": 8.940696716308594e-07,
+     "maxUVPhaseError": 0.0003528594970703125
+    },
+    "glaze": {
+     "triangles": 870,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921465806794089,
+     "minUVArea2": 9.5367431640625e-07,
+     "maxUVPhaseError": 0.0001424551010131836
+    },
+    "bronze": {
+     "triangles": 712,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921228230876039,
+     "minUVArea2": 7.197260856628418e-05,
+     "maxUVPhaseError": 0.0007877349853515625
+    },
+    "cord": {
+     "triangles": 753,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003920216186373837,
+     "minUVArea2": 0.00010818243026733398,
+     "maxUVPhaseError": 0.0004125833511352539
+    },
+    "lozenge": {
+     "triangles": 480,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003919780254364014,
+     "minUVArea2": 9.650056654209038e-05,
+     "maxUVPhaseError": 0.00024187564849853516
+    },
+    "flags": {
+     "triangles": 44,
+     "positionErrorM": 0.0,
+     "normalError": 0.0038954030649334115,
+     "minUVArea2": 1.609325408935547e-05,
+     "maxUVPhaseError": 0.0007061958312988281
+    },
+    "worn": {
+     "triangles": 2580,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921437353074708,
+     "minUVArea2": 2.086162567138672e-05,
+     "maxUVPhaseError": 0.00024402141571044922
+    },
+    "dreslime": {
+     "triangles": 388,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.00392040251086101,
+     "minUVArea2": 0.0020068883895874023,
+     "maxUVPhaseError": 0.0001188516616821289
+    },
+    "dresochre": {
+     "triangles": 1040,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039215686274509665,
+     "minUVArea2": 2.5033950805664062e-06,
+     "maxUVPhaseError": 0.00024390220642089844
+    },
+    "smoked": {
+     "triangles": 326,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003920743090024104,
+     "minUVArea2": 2.5560613721609116e-05,
+     "maxUVPhaseError": 0.0007002353668212891
+    }
+   },
+   "collisionErrorM": 2.4384689442174984e-07,
+   "layers": [
+    1
+   ]
+  },
+  "HomeThorn_Canal25Mid": {
+   "sha256": "fee293a2084d3aa127f984dda4d2a679c69b80038a9e91a76259f359a97e9fe6",
+   "shapes": 15,
+   "vertices": 21208,
+   "triangles": 10388,
+   "collisionTriangles": 0,
+   "bytes": 661863,
+   "materials": {
+    "patina": {
+     "triangles": 2060,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039215686274509665,
+     "minUVArea2": 0.000499427318572998,
+     "maxUVPhaseError": 0.00031244754791259766
+    },
+    "freestone": {
+     "triangles": 2556,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003920559537615276,
+     "minUVArea2": 0.0012564361095428467,
+     "maxUVPhaseError": 0.0009605884552001953
+    },
+    "oak": {
+     "triangles": 336,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003918415879301307,
+     "minUVArea2": 0.05982707440853119,
+     "maxUVPhaseError": 0.00048422813415527344
+    },
+    "endgrain": {
+     "triangles": 168,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.00391989242257651,
+     "minUVArea2": 0.02104353904724121,
+     "maxUVPhaseError": 0.00024241209030151367
+    },
+    "madder": {
+     "triangles": 2224,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921490596656696,
+     "minUVArea2": 0.00022448599338531494,
+     "maxUVPhaseError": 0.00039064884185791016
+    },
+    "amber": {
+     "triangles": 48,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039213754039657545,
+     "minUVArea2": 0.045600682497024536,
+     "maxUVPhaseError": 0.00015616416931152344
+    },
+    "glaze": {
+     "triangles": 400,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921404743156387,
+     "minUVArea2": 0.0010789930820465088,
+     "maxUVPhaseError": 0.00012111663818359375
+    },
+    "bronze": {
+     "triangles": 268,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003921228230876039,
+     "minUVArea2": 0.00021696090698242188,
+     "maxUVPhaseError": 0.001718759536743164
+    },
+    "cord": {
+     "triangles": 392,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003920216186373837,
+     "minUVArea2": 0.00010818243026733398,
+     "maxUVPhaseError": 0.0004125833511352539
+    },
+    "lozenge": {
+     "triangles": 144,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003907872604973273,
+     "minUVArea2": 0.0003217341145500541,
+     "maxUVPhaseError": 0.0002371668815612793
+    },
+    "flags": {
+     "triangles": 12,
+     "positionErrorM": 0.0,
+     "normalError": 0.0039215686274509665,
+     "minUVArea2": 0.30075371265411377,
+     "maxUVPhaseError": 0.00039064884185791016
+    },
+    "worn": {
+     "triangles": 1032,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039198461554798,
+     "minUVArea2": 0.007495880126953125,
+     "maxUVPhaseError": 0.00024271011352539062
+    },
+    "dreslime": {
+     "triangles": 196,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.003920401683334518,
+     "minUVArea2": 0.004013776779174805,
+     "maxUVPhaseError": 0.0001176595687866211
+    },
+    "dresochre": {
+     "triangles": 300,
+     "positionErrorM": 2.384185791015625e-07,
+     "normalError": 0.0039215686274509665,
+     "minUVArea2": 0.0044594407081604,
+     "maxUVPhaseError": 0.00042617321014404297
+    },
+    "smoked": {
+     "triangles": 252,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003916870108714221,
+     "minUVArea2": 7.090717554092407e-05,
+     "maxUVPhaseError": 0.0006911754608154297
+    }
+   },
+   "collisionErrorM": 0.0,
+   "layers": []
+  },
+  "LeafNear": {
+   "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "shapes": 4,
+   "vertices": 2490,
+   "triangles": 2536,
+   "collisionTriangles": 12,
+   "bytes": 87220,
+   "materials": {
+    "oak": {
+     "triangles": 72,
+     "positionErrorM": 1.862645149230957e-09,
+     "normalError": 0.003919446354533562,
+     "minUVArea2": 0.14059066772460938,
+     "maxUVPhaseError": 0.0005087852478027344
+    },
+    "endgrain": {
+     "triangles": 40,
+     "positionErrorM": 1.862645149230957e-09,
+     "normalError": 0.003904629264976478,
+     "minUVArea2": 0.054433345794677734,
+     "maxUVPhaseError": 0.0002243518829345703
+    },
+    "iron": {
+     "triangles": 264,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003920259545831195,
+     "minUVArea2": 8.344650268554688e-05,
+     "maxUVPhaseError": 0.00022268295288085938
+    },
+    "bronze": {
+     "triangles": 2160,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.003921258215810797,
+     "minUVArea2": 1.3709068298339844e-05,
+     "maxUVPhaseError": 0.00024008750915527344
+    }
+   },
+   "collisionErrorM": 8.452748165109543e-08,
+   "layers": [
+    1
+   ]
+  },
+  "LeafMid": {
+   "sha256": "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb",
+   "shapes": 4,
+   "vertices": 1419,
+   "triangles": 876,
+   "collisionTriangles": 0,
+   "bytes": 46689,
+   "materials": {
+    "oak": {
+     "triangles": 92,
+     "positionErrorM": 1.862645149230957e-09,
+     "normalError": 0.003916575488805307,
+     "minUVArea2": 0.14059066772460938,
+     "maxUVPhaseError": 0.0005087852478027344
+    },
+    "endgrain": {
+     "triangles": 40,
+     "positionErrorM": 1.862645149230957e-09,
+     "normalError": 0.003895013359393573,
+     "minUVArea2": 0.054433345794677734,
+     "maxUVPhaseError": 0.0002243518829345703
+    },
+    "iron": {
+     "triangles": 72,
+     "positionErrorM": 1.1920928955078125e-07,
+     "normalError": 0.003918641197063977,
+     "minUVArea2": 0.003483083099126816,
+     "maxUVPhaseError": 0.00017970800399780273
+    },
+    "bronze": {
+     "triangles": 672,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.0039193735115112815,
+     "minUVArea2": 0.00014139380073174834,
+     "maxUVPhaseError": 0.00011301040649414062
+    }
+   },
+   "collisionErrorM": 0.0,
+   "layers": []
+  },
+  "DresLedgerCounterNear": {
+   "sha256": "6de3322cabd9cf4cb509435b60adb6dea7790e4a8c80792749c938cb62044886",
+   "shapes": 7,
+   "vertices": 3937,
+   "triangles": 2406,
+   "collisionTriangles": 264,
+   "bytes": 130910,
+   "materials": {
+    "patina": {
+     "triangles": 303,
+     "positionErrorM": 7.450580596923828e-09,
+     "normalError": 0.003921094945832815,
+     "minUVArea2": 2.682209014892578e-06,
+     "maxUVPhaseError": 0.00012159347534179688
+    },
+    "freestone": {
+     "triangles": 352,
+     "positionErrorM": 2.9802322387695312e-08,
+     "normalError": 0.003921177574232493,
+     "minUVArea2": 2.7418136596679688e-05,
+     "maxUVPhaseError": 0.0002282261848449707
+    },
+    "bronze": {
+     "triangles": 1233,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.003921457131703665,
+     "minUVArea2": 1.4138640835881233e-06,
+     "maxUVPhaseError": 0.00018095970153808594
+    },
+    "glaze": {
+     "triangles": 92,
+     "positionErrorM": 1.4901161193847656e-08,
+     "normalError": 0.003921121183563692,
+     "minUVArea2": 6.556510925292969e-06,
+     "maxUVPhaseError": 0.0001214742660522461
+    },
+    "cedar": {
+     "triangles": 153,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.00390968449121587,
+     "minUVArea2": 6.54458999633789e-05,
+     "maxUVPhaseError": 0.00023937225341796875
+    },
+    "endgrain": {
+     "triangles": 117,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.003909293975997485,
+     "minUVArea2": 0.0010228157043457031,
+     "maxUVPhaseError": 0.00024062395095825195
+    },
+    "oak": {
+     "triangles": 156,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.003909417197984766,
+     "minUVArea2": 0.002018268685787916,
+     "maxUVPhaseError": 0.0003294944763183594
+    }
+   },
+   "collisionErrorM": 3.5947620609620766e-08,
+   "layers": [
+    1
+   ]
+  },
+  "DresLedgerCounterMid": {
+   "sha256": "0ab0b763734745c28b90701dd74e59a816421af7183b7d0fbda636f3c5863244",
+   "shapes": 7,
+   "vertices": 1367,
+   "triangles": 700,
+   "collisionTriangles": 0,
+   "bytes": 45275,
+   "materials": {
+    "patina": {
+     "triangles": 112,
+     "positionErrorM": 7.450580596923828e-09,
+     "normalError": 0.003895252712947439,
+     "minUVArea2": 0.00014901161193847656,
+     "maxUVPhaseError": 8.594989776611328e-05
+    },
+    "freestone": {
+     "triangles": 192,
+     "positionErrorM": 2.9802322387695312e-08,
+     "normalError": 0.003916699979819471,
+     "minUVArea2": 1.823902130126953e-05,
+     "maxUVPhaseError": 0.00023627281188964844
+    },
+    "bronze": {
+     "triangles": 172,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.0038882780381861437,
+     "minUVArea2": 8.58306884765625e-05,
+     "maxUVPhaseError": 0.00018095970153808594
+    },
+    "glaze": {
+     "triangles": 32,
+     "positionErrorM": 1.4901161193847656e-08,
+     "normalError": 0.003915652398969627,
+     "minUVArea2": 0.00021952390670776367,
+     "maxUVPhaseError": 0.0001214742660522461
+    },
+    "cedar": {
+     "triangles": 80,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.0038987267171286533,
+     "minUVArea2": 0.0159119488671422,
+     "maxUVPhaseError": 0.0004863739013671875
+    },
+    "endgrain": {
+     "triangles": 56,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.0038784466205505908,
+     "minUVArea2": 0.013289213180541992,
+     "maxUVPhaseError": 0.00023186206817626953
+    },
+    "oak": {
+     "triangles": 56,
+     "positionErrorM": 5.960464477539063e-08,
+     "normalError": 0.003877463915163304,
+     "minUVArea2": 0.01879289746284485,
+     "maxUVPhaseError": 0.0004444122314453125
+    }
+   },
+   "collisionErrorM": 0.0,
+   "layers": []
+  }
+ }
+}

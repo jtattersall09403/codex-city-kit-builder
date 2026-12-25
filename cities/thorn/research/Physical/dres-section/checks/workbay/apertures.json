@@ -1,0 +1,757 @@
+{
+ "script": "70d47680931b18695f09b0501965cb8f61f0c5246781e4c452380baabdf5d46c",
+ "proof": "b0a5e4b73b043299ba1eeb84e3e5e2e1df95cded21af847cd1c7ffea7ce0e3b1",
+ "results": {
+  "nativeNear": {
+   "nonfloorGap": {
+    "min_m": 0.123359,
+    "atLeast_m": null,
+    "pairs": 1442
+   },
+   "panels": {
+    "0": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      134,
+      135
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5425,
+     "bothClear": 4192,
+     "changed": 2233,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5425,
+      "missed": 0,
+      "range": [
+       0.059822,
+       0.06024
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.15483,
+       0.161087
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.406,
+        -0.372
+       ],
+       [
+        -0.212,
+        -0.176
+       ],
+       [
+        -0.016,
+        0.02
+       ],
+       [
+        0.18,
+        0.214
+       ],
+       [
+        0.372,
+        0.406
+       ]
+      ],
+      "railsM": [
+       [
+        2.126,
+        2.166
+       ]
+      ]
+     }
+    },
+    "2": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      134,
+      135
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5376,
+     "bothClear": 4161,
+     "changed": 2246,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5376,
+      "missed": 0,
+      "range": [
+       0.059792,
+       0.059857
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.15483,
+       0.161088
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.404,
+        -0.37
+       ],
+       [
+        -0.208,
+        -0.174
+       ],
+       [
+        -0.018,
+        0.02
+       ],
+       [
+        0.176,
+        0.212
+       ],
+       [
+        0.368,
+        0.404
+       ]
+      ],
+      "railsM": [
+       [
+        2.124,
+        2.166
+       ]
+      ]
+     }
+    },
+    "3": {
+     "role": "solid"
+    },
+    "4": {
+     "role": "solid"
+    },
+    "5": {
+     "role": "solid"
+    },
+    "6": {
+     "role": "solid"
+    },
+    "7": {
+     "role": "solid"
+    },
+    "8": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      134,
+      135
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5454,
+     "bothClear": 4191,
+     "changed": 2264,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5454,
+      "missed": 0,
+      "range": [
+       0.059946,
+       0.060077
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.154819,
+       0.161087
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.406,
+        -0.372
+       ],
+       [
+        -0.212,
+        -0.176
+       ],
+       [
+        -0.016,
+        0.018
+       ],
+       [
+        0.176,
+        0.212
+       ],
+       [
+        0.37,
+        0.406
+       ]
+      ],
+      "railsM": [
+       [
+        2.124,
+        2.164
+       ]
+      ]
+     }
+    },
+    "9": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      134,
+      135
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5395,
+     "bothClear": 4141,
+     "changed": 2305,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5395,
+      "missed": 0,
+      "range": [
+       0.059683,
+       0.060255
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.154826,
+       0.161088
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.404,
+        -0.372
+       ],
+       [
+        -0.21,
+        -0.176
+       ],
+       [
+        -0.018,
+        0.018
+       ],
+       [
+        0.176,
+        0.212
+       ],
+       [
+        0.37,
+        0.404
+       ]
+      ],
+      "railsM": [
+       [
+        2.126,
+        2.164
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "nativeMid": {
+   "nonfloorGap": {
+    "min_m": 0.121035,
+    "atLeast_m": null,
+    "pairs": 767
+   },
+   "panels": {
+    "0": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      147,
+      147
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5364,
+     "bothClear": 4150,
+     "changed": 2256,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5364,
+      "missed": 0,
+      "range": [
+       0.059819,
+       0.060238
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.160582,
+       0.161272
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.406,
+        -0.37
+       ],
+       [
+        -0.212,
+        -0.176
+       ],
+       [
+        -0.016,
+        0.02
+       ],
+       [
+        0.178,
+        0.214
+       ],
+       [
+        0.37,
+        0.406
+       ]
+      ],
+      "railsM": [
+       [
+        2.126,
+        2.166
+       ]
+      ]
+     }
+    },
+    "2": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      147,
+      147
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5312,
+     "bothClear": 4104,
+     "changed": 2296,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5312,
+      "missed": 0,
+      "range": [
+       0.05979,
+       0.059857
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.160582,
+       0.161273
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.404,
+        -0.368
+       ],
+       [
+        -0.21,
+        -0.172
+       ],
+       [
+        -0.018,
+        0.02
+       ],
+       [
+        0.176,
+        0.212
+       ],
+       [
+        0.368,
+        0.404
+       ]
+      ],
+      "railsM": [
+       [
+        2.124,
+        2.166
+       ]
+      ]
+     }
+    },
+    "3": {
+     "role": "solid"
+    },
+    "4": {
+     "role": "solid"
+    },
+    "5": {
+     "role": "solid"
+    },
+    "6": {
+     "role": "solid"
+    },
+    "7": {
+     "role": "solid"
+    },
+    "8": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      147,
+      147
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5422,
+     "bothClear": 4169,
+     "changed": 2276,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5422,
+      "missed": 0,
+      "range": [
+       0.059944,
+       0.060073
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.160578,
+       0.161276
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.406,
+        -0.372
+       ],
+       [
+        -0.212,
+        -0.176
+       ],
+       [
+        -0.016,
+        0.018
+       ],
+       [
+        0.176,
+        0.21
+       ],
+       [
+        0.37,
+        0.406
+       ]
+      ],
+      "railsM": [
+       [
+        2.124,
+        2.164
+       ]
+      ]
+     }
+    },
+    "9": {
+     "role": "window",
+     "shutterSamplesPerSide": 147,
+     "fixedCedarHits": [
+      147,
+      147
+     ],
+     "maskSamples": 6798,
+     "exteriorClear": 5192,
+     "interiorClear": 5380,
+     "bothClear": 4133,
+     "changed": 2306,
+     "exteriorFirstAtAxis": "oak",
+     "interiorFirstAtAxis": "oak",
+     "insideSetbackM": {
+      "samples": 5380,
+      "missed": 0,
+      "range": [
+       0.059687,
+       0.060255
+      ]
+     },
+     "outsideSetbackM": {
+      "samples": 5192,
+      "missed": 0,
+      "range": [
+       0.160584,
+       0.161277
+      ]
+     },
+     "outside": {
+      "postsM": [
+       [
+        -0.314,
+        -0.264
+       ],
+       [
+        -0.026,
+        0.026
+       ],
+       [
+        0.264,
+        0.314
+       ]
+      ],
+      "railsM": [
+       [
+        1.384,
+        1.454
+       ],
+       [
+        1.954,
+        2.024
+       ]
+      ]
+     },
+     "inside": {
+      "postsM": [
+       [
+        -0.406,
+        -0.372
+       ],
+       [
+        -0.212,
+        -0.176
+       ],
+       [
+        -0.018,
+        0.018
+       ],
+       [
+        0.176,
+        0.212
+       ],
+       [
+        0.37,
+        0.404
+       ]
+      ],
+      "railsM": [
+       [
+        2.124,
+        2.166
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "nativeCollision": {
+   "nonfloorGap": {
+    "min_m": 0.12665,
+    "atLeast_m": null,
+    "pairs": 256
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "units": "Local metres Z. Whole-key rules. Lane origins follow lanes.install with zero offset and a 24 m grid. Review the grade and wet line whenever road or harbour elevations change.",
+  "grids": [
+    [
+      "Lane([EW])([0-9]+)([NS])([0-9]+)",
+      24
+    ]
+  ],
+  "rules": [
+    [
+      "(?:ReedStilt.*|StiltA|StiltB|ReedShoreGate|ReedShoreApron)",
+      -2.4
+    ],
+    [
+      "Reed(?:Door|Wall|Party)",
+      0
+    ],
+    [
+      "Lane[EW][0-9]+[NS][0-9]+|SiltWay[0-9]+|DresFactor|TsonacPorch",
+      0
+    ],
+    [
+      "(High)?Throat|Curtain|GrainCut[0-9]+|Belvedere|Bastion|Moth(Tower|Bay|Return|Watch|East|Water|Bar)|WatchApron|GrainPaving",
+      0
+    ],
+    [
+      "Tm(Dres|Palace|Imperial|Reed)Entry|TmWalk|TmPorch",
+      0
+    ],
+    [
+      "Tm(Dres|Palace|Imperial|Reed)Light|TmFort(Bay|Return)",
+      -0.67
+    ],
+    [
+      "ThornQuay|ThornShoreway|GrainBent",
+      -1.5
+    ],
+    [
+      "Walk|LowStage",
+      -1.02
+    ],
+    [
+      "WatchWherry|PileLight|Coaster|Lighter",
+      0
+    ],
+    [
+      "Tm(Fold|Sheaf|Hip|Hood|Grille|Petition|Sanct|Gaol).*|MothReeds|PairLamp|Painter_.*|Rig|HeadSpar|ThornRig",
+      -100
+    ]
+  ]
+}

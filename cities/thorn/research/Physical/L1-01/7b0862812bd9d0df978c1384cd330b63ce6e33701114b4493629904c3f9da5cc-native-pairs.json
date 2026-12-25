@@ -1,0 +1,1294 @@
+{
+ "near-finish": {
+  "study": {
+   "sha256": "6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a",
+   "file": "sources/6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A3",
+   "C3",
+   "D3"
+  ],
+  "unavailable": [],
+  "counts": {
+   "matched": 9,
+   "missing": 3
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     61,
+     126,
+     364,
+     362
+    ],
+    "feature": "Coping, lip and left coarse masonry",
+    "defects": [
+     "Study chips and moss patches are more irregular; actual silhouette and bedding remain square for butt joins."
+    ],
+    "note": "Full left cap skyline, horizontal bearing lip and part of upper repair.",
+    "image": "eye.jpg",
+    "studyTileSHA256": "552a6187cefae3f8c4599abe0956b730946e443beb93aba0ef4e39bdbbe3d606",
+    "actualTileSHA256": "d973fbd1b558de55f3b1321e24529739bd4af9ff79d834ce26378051121d1567",
+    "zoomSHA256": "7c37e8ee1ef14ed1aa2a77ea3713b133fb259d0b4917f169afd4d40886f94ce4",
+    "sourceSHA256": "322f4a99ebf4e71e6a433da7a1276bb1e22327e8af2d068cff61b77051797e9e"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     313,
+     285,
+     628,
+     479
+    ],
+    "feature": "Top cap and pale rescued moulding",
+    "defects": [
+     "Shallower moulding, hard straight material transitions and reduced surface wear."
+    ],
+    "note": "Actual stepped coping, recessed face and broken older band below.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "5998a49f73da482278863bd06bc52191659a507f39e1f19fa7d40afb5e92c5ac",
+    "actualTileSHA256": "50d19b4579d6b2673d230549c755c0ff064c9805895f841579df7d088fa8cd01",
+    "zoomSHA256": "7578e1d2e53c61dadd45867723a4ee2d5056e35edecd5e5ac36e831525124bc6",
+    "sourceSHA256": "78d5270d25ead35da3e293b1484fc01c0c8efe214ed9e8e33bcb7b302c32d506"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     571,
+     285,
+     863,
+     479
+    ],
+    "feature": "Later rough masonry and renewed bearing course",
+    "defects": [
+     "Fewer coarse chips, broad texture joints more regular."
+    ],
+    "note": "Actual rough upper blocks and continuous load cap; original fragments embedded in later bed.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "f0547ccd37251c7ae7e40c2f79cd75eecc094dec0625426baec2d3cfc3f549e6",
+    "actualTileSHA256": "94e973815a2c8623a331b27c43b6b8a1ee6ec52063ff101e26d8a7fd348086c3",
+    "zoomSHA256": "fedf87cdfe043042a69d81b74337c7ba6965dba3ee2f9037371bfd457e951b38",
+    "sourceSHA256": "78d5270d25ead35da3e293b1484fc01c0c8efe214ed9e8e33bcb7b302c32d506"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     862,
+     294,
+     1064,
+     563
+    ],
+    "feature": "Right coping return and end section",
+    "defects": [
+     "Exposed terminal face lacks complete stepped and pale dressed returns; add dedicated bonded end cap for open ends."
+    ],
+    "note": "Actual square end visible at oblique lens; this is designed for butt joints.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "c968bc957a5c19002c0f9786d8ba95b52c547a6c26f0a00cc3530104768d9e21",
+    "actualTileSHA256": "9025ca5b10cf01b8b57b3ec4e80a539ef73efffbea7dbdc87bd62edfc4a961ee",
+    "zoomSHA256": "f31b20a07fb4c6fac089a9cd345e541f65ec760aa3e8eee5f5304b84480fb456",
+    "sourceSHA256": "78d5270d25ead35da3e293b1484fc01c0c8efe214ed9e8e33bcb7b302c32d506"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     22,
+     163,
+     381,
+     567
+    ],
+    "feature": "Left plinth shoulder and pale fine ashlar",
+    "defects": [
+     "Large even blocks and limited chipped edges; study has more local runoff and varied joints."
+    ],
+    "note": "Actual stepped old foot, alternating lower course heights, and worn upper line.",
+    "image": "rim.jpg",
+    "studyTileSHA256": "d0b4bc92b52d9ed9f9c6b65e8ae582656cd3840dfa442f2172483e8608f9989a",
+    "actualTileSHA256": "8f8ad4f664294a28dccbd8b2323c4df1f0ecf9a786708c8db267c9dcd65701d6",
+    "zoomSHA256": "0471321c17030e1fd99b698bf1ee43cecc9a5f377c082ffe07145e67eee642ea",
+    "sourceSHA256": "ec8befd42a50ca7e3435484fec8f74732eaf939171deb84235173aaf7e07d526"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     280,
+     239,
+     572,
+     593
+    ],
+    "feature": "Left springer, steps and ashlar",
+    "defects": [
+     "Study shows more rounded thick voussoirs and deeply profiled paired line. Actual rings appear narrow in parts."
+    ],
+    "note": "Direct left foot and rising stepped cut-stone arch; actual bore through wall.",
+    "image": "rim.jpg",
+    "studyTileSHA256": "a5fd3258091e209890b238590e4254e76af2722f57ef5cd649310b5ed06c72d7",
+    "actualTileSHA256": "8f74f6741d92a3d4b122b1793894276f56b7174c977a00c87cb874da34b16aa2",
+    "zoomSHA256": "17a622fcfdd1260b13860f23adafeec17b4c89fdc112149d5287196a5739f545",
+    "sourceSHA256": "ec8befd42a50ca7e3435484fec8f74732eaf939171deb84235173aaf7e07d526"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     515,
+     218,
+     796,
+     605
+    ],
+    "feature": "Pointed crown, opening, right springer",
+    "defects": [
+     "Joint score and weathering weak; apex profile less richly curved. Wet sheen and sediment absent."
+    ],
+    "note": "Real bore, visible lined return and seating, actual segmented double-step rim.",
+    "image": "rim.jpg",
+    "studyTileSHA256": "34aa07ee6a498718ce27ea904475a04a5dcf58d9350b1828b011a3aa7aaff0e4",
+    "actualTileSHA256": "7408d207cbc0cb11af7025c638889ad9ef67a9ba96ac4e7a507ef13925f291ed",
+    "zoomSHA256": "1720f10b54c0ff7acfc989746f4260c2646d42bd2c965d4b48204038de562aa2",
+    "sourceSHA256": "ec8befd42a50ca7e3435484fec8f74732eaf939171deb84235173aaf7e07d526"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     806,
+     394,
+     1036,
+     773
+    ],
+    "feature": "Right ashlar end and lower return",
+    "defects": [
+     "Terminal cap profile needs body and pale bond continuing around exposed end. Study is more weathered."
+    ],
+    "note": "Actual pale shoulder and upper coarse rebuild meet square modular end.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "a628b83865426c8f2b5bfc1b50b5bb339e5e7d415b23921238e3bed80b636d26",
+    "actualTileSHA256": "c7bdcd92f206af636cc6d05b20bfce6858f13da1c2f1201825d38e7a4a378fb7",
+    "zoomSHA256": "d02dd2b740314a388aef8e8a8664da083fade5048928aba7aae1914eefd9be6e",
+    "sourceSHA256": "78d5270d25ead35da3e293b1484fc01c0c8efe214ed9e8e33bcb7b302c32d506"
+   },
+   "A3": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     89,
+     512,
+     404,
+     815
+    ],
+    "feature": "Plinth and paving foreground",
+    "defects": [
+     "No quayside water edge in isolated physical trial, study floor has more natural mud and broken edges."
+    ],
+    "note": "Actual authored grade slab and plinth contact; room reserved for placement.",
+    "image": "eye.jpg",
+    "studyTileSHA256": "4ee7ad2f18a94b80d9663582db57b4d7110a4d55607cdaef30d258015438d3a7",
+    "actualTileSHA256": "8a1d8e8a8b1d455bca8d4a67668750526d8b5a098b1a321526481da8d1cf4651",
+    "zoomSHA256": "50eb60ce6c1142d74c3f6a1a60af58328b89b8d295d5c705e76f39a703c6e51d",
+    "sourceSHA256": "322f4a99ebf4e71e6a433da7a1276bb1e22327e8af2d068cff61b77051797e9e"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     280,
+     504,
+     639,
+     824
+    ],
+    "feature": "Invert approach, paving and drain bed",
+    "defects": [
+     "No flowing water or algae; retain as site responsibility."
+    ],
+    "note": "Sloping inset invert reaches grade and clear opening. Actual floor below.",
+    "image": "rim.jpg",
+    "studyTileSHA256": "5d62144777f6beb7ba3ea90343045774fa5fdcb04c0d36e0218c6f430d816abe",
+    "actualTileSHA256": "dd4ef32ecb2ab4f176bc057ae638d7be0af94f019c53d31346e42334d0cb879a",
+    "zoomSHA256": "bcbddceaab21ab4ce551c781179ee9d335048717fffa15796748b0c47ad5d3a4",
+    "sourceSHA256": "ec8befd42a50ca7e3435484fec8f74732eaf939171deb84235173aaf7e07d526"
+   },
+   "C3": {
+    "status": "missing",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     571,
+     504,
+     908,
+     815
+    ],
+    "feature": "Right plinth shoulder, invert and paving",
+    "defects": [
+     "Study water staining and wash deposits exceed actual. Canal water unavailable in stock-only scope."
+    ],
+    "note": "Actual later upper wall rests on foot and grade, clear bore remains.",
+    "image": "rim.jpg",
+    "studyTileSHA256": "71e1511dfe523e6914e6a573085af25193f0d74c990c33abc935f79da79c92a3",
+    "actualTileSHA256": "1e93791645da0303f8e68c5149c54a0beebe3c95b621da76d23aa306c06159b7",
+    "zoomSHA256": "4c06f2bfcb111d46524957bfd5a4f2e6b64755ab67734f1e5e081e179ed90246",
+    "sourceSHA256": "ec8befd42a50ca7e3435484fec8f74732eaf939171deb84235173aaf7e07d526"
+   },
+   "D3": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     772,
+     646,
+     1120,
+     840
+    ],
+    "feature": "End footing and paving with canal context",
+    "defects": [
+     "Canal edge and flowing water missing; no claim of river site or terrain integration."
+    ],
+    "note": "Actual bearing and slab meet at grade; no unplanned floating footing.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "b588df20cf8590d1420150eddab4fd2f569648a1c8cd924ebabe4ebd7606e83d",
+    "actualTileSHA256": "87f3cea0d01a7c853af9552a112e8388c8a2a70be24bd76984528e1de9ad884c",
+    "zoomSHA256": "061a1f0d51f18f280c1851a448825f66e6f76ef8148b21a17b2650838675b027",
+    "sourceSHA256": "78d5270d25ead35da3e293b1484fc01c0c8efe214ed9e8e33bcb7b302c32d506"
+   }
+  }
+ },
+ "near-grey": {
+  "study": {
+   "sha256": "6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a",
+   "file": "sources/6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A3",
+   "C3",
+   "D3"
+  ],
+  "unavailable": [],
+  "counts": {
+   "matched": 9,
+   "missing": 3
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     61,
+     126,
+     364,
+     362
+    ],
+    "feature": "Coping, lip and left coarse masonry",
+    "defects": [
+     "Study chips and moss patches are more irregular; actual silhouette and bedding remain square for butt joins."
+    ],
+    "note": "Full left cap skyline, horizontal bearing lip and part of upper repair.",
+    "image": "eye-grey.jpg",
+    "studyTileSHA256": "552a6187cefae3f8c4599abe0956b730946e443beb93aba0ef4e39bdbbe3d606",
+    "actualTileSHA256": "3bd4f699edad627c04f8e1b27f98551b697fa373a81b827bea3c634e96923d5b",
+    "zoomSHA256": "7d2b13a38bf135d686889005cfae5bf3ac1c1f632a18b61f050ad98ae0d10155",
+    "sourceSHA256": "e8d197743ca97a1683f810baffbd673bc7e3f38b074fa23f7d8ec568e85be4be"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     313,
+     285,
+     628,
+     479
+    ],
+    "feature": "Top cap and pale rescued moulding",
+    "defects": [
+     "Shallower moulding, hard straight material transitions and reduced surface wear."
+    ],
+    "note": "Actual stepped coping, recessed face and broken older band below.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "5998a49f73da482278863bd06bc52191659a507f39e1f19fa7d40afb5e92c5ac",
+    "actualTileSHA256": "c6a3d0500c180ae63f00d1286e8dec96672aed41a9c5e67301656d391f39cf48",
+    "zoomSHA256": "a8dc12004b7210fa3a519acfaf7466b2be2f0d54737e6154ecb13ba8a5e7a977",
+    "sourceSHA256": "046d036b94931c4cad15e0fe1606357c7c80bebf9dba55067bc4d80e94a31646"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     571,
+     285,
+     863,
+     479
+    ],
+    "feature": "Later rough masonry and renewed bearing course",
+    "defects": [
+     "Fewer coarse chips, broad texture joints more regular."
+    ],
+    "note": "Actual rough upper blocks and continuous load cap; original fragments embedded in later bed.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "f0547ccd37251c7ae7e40c2f79cd75eecc094dec0625426baec2d3cfc3f549e6",
+    "actualTileSHA256": "54e51675dbd12ebcd24dd060a6017c7fa0749cd8cbb0cdbc722e24ec51e65da9",
+    "zoomSHA256": "5e4c5b67812fe53de04be79dd6752990e9b88f92221058a8f84784ffb9c5d0ef",
+    "sourceSHA256": "046d036b94931c4cad15e0fe1606357c7c80bebf9dba55067bc4d80e94a31646"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     862,
+     294,
+     1064,
+     563
+    ],
+    "feature": "Right coping return and end section",
+    "defects": [
+     "Exposed terminal face lacks complete stepped and pale dressed returns; add dedicated bonded end cap for open ends."
+    ],
+    "note": "Actual square end visible at oblique lens; this is designed for butt joints.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "c968bc957a5c19002c0f9786d8ba95b52c547a6c26f0a00cc3530104768d9e21",
+    "actualTileSHA256": "5965e165e37561292a313d9fdaf3725ac1a0cee192d180eb86e65cd1c87bab11",
+    "zoomSHA256": "de25412bbd3067065f0e405a9c9e43bc78b364af9dc528c96a6c2d5ec02033c1",
+    "sourceSHA256": "046d036b94931c4cad15e0fe1606357c7c80bebf9dba55067bc4d80e94a31646"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     22,
+     163,
+     381,
+     567
+    ],
+    "feature": "Left plinth shoulder and pale fine ashlar",
+    "defects": [
+     "Large even blocks and limited chipped edges; study has more local runoff and varied joints."
+    ],
+    "note": "Actual stepped old foot, alternating lower course heights, and worn upper line.",
+    "image": "rim-grey.jpg",
+    "studyTileSHA256": "d0b4bc92b52d9ed9f9c6b65e8ae582656cd3840dfa442f2172483e8608f9989a",
+    "actualTileSHA256": "2a7884609d6de5892b85c974daeafd51e5112a0980cab7bfe457580ca4f84a4a",
+    "zoomSHA256": "99f1d3582800440f7f5613b75c15d476bf9ac0659e244a16775d47d829b6e555",
+    "sourceSHA256": "e6f3d130b96423cb25878ad271080d73f78360423c6f164c019f0123760dd570"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     280,
+     239,
+     572,
+     593
+    ],
+    "feature": "Left springer, steps and ashlar",
+    "defects": [
+     "Study shows more rounded thick voussoirs and deeply profiled paired line. Actual rings appear narrow in parts."
+    ],
+    "note": "Direct left foot and rising stepped cut-stone arch; actual bore through wall.",
+    "image": "rim-grey.jpg",
+    "studyTileSHA256": "a5fd3258091e209890b238590e4254e76af2722f57ef5cd649310b5ed06c72d7",
+    "actualTileSHA256": "f501f198cb7d2b2c4fb94e28abc7868d626fad25c6d379e5201e131c224e0216",
+    "zoomSHA256": "f96b283fad489a8b2c795f4f4e54bc21d21b1728d89c908d52e5fc03de8d7dc2",
+    "sourceSHA256": "e6f3d130b96423cb25878ad271080d73f78360423c6f164c019f0123760dd570"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     515,
+     218,
+     796,
+     605
+    ],
+    "feature": "Pointed crown, opening, right springer",
+    "defects": [
+     "Joint score and weathering weak; apex profile less richly curved. Wet sheen and sediment absent."
+    ],
+    "note": "Real bore, visible lined return and seating, actual segmented double-step rim.",
+    "image": "rim-grey.jpg",
+    "studyTileSHA256": "34aa07ee6a498718ce27ea904475a04a5dcf58d9350b1828b011a3aa7aaff0e4",
+    "actualTileSHA256": "273395b8f032995b3809804cc0f17bf6c56a3ab9d4947a642bfb03e860dd76b8",
+    "zoomSHA256": "4c8dd60c7f6be3df0541074a53a39c726a0330a651d885a8511b44a1a8a056bb",
+    "sourceSHA256": "e6f3d130b96423cb25878ad271080d73f78360423c6f164c019f0123760dd570"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     806,
+     394,
+     1036,
+     773
+    ],
+    "feature": "Right ashlar end and lower return",
+    "defects": [
+     "Terminal cap profile needs body and pale bond continuing around exposed end. Study is more weathered."
+    ],
+    "note": "Actual pale shoulder and upper coarse rebuild meet square modular end.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "a628b83865426c8f2b5bfc1b50b5bb339e5e7d415b23921238e3bed80b636d26",
+    "actualTileSHA256": "cd99a581092108f9be34d664ed7914386a2fa81451c6a0480949753b0e399411",
+    "zoomSHA256": "5c4a8b293565cc0b71908788f3c74546efd60bb3b5bfa6cdf3aeb0f66649e46a",
+    "sourceSHA256": "046d036b94931c4cad15e0fe1606357c7c80bebf9dba55067bc4d80e94a31646"
+   },
+   "A3": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     89,
+     512,
+     404,
+     815
+    ],
+    "feature": "Plinth and paving foreground",
+    "defects": [
+     "No quayside water edge in isolated physical trial, study floor has more natural mud and broken edges."
+    ],
+    "note": "Actual authored grade slab and plinth contact; room reserved for placement.",
+    "image": "eye-grey.jpg",
+    "studyTileSHA256": "4ee7ad2f18a94b80d9663582db57b4d7110a4d55607cdaef30d258015438d3a7",
+    "actualTileSHA256": "483578d11f5fb192d1d83acc37b8b39f8edf9353229194e8964d73e05bf9675c",
+    "zoomSHA256": "e6b2a122723e06a962346fbd6e9d0f3963417ed282def4eda3495dd79acf1878",
+    "sourceSHA256": "e8d197743ca97a1683f810baffbd673bc7e3f38b074fa23f7d8ec568e85be4be"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     280,
+     504,
+     639,
+     824
+    ],
+    "feature": "Invert approach, paving and drain bed",
+    "defects": [
+     "No flowing water or algae; retain as site responsibility."
+    ],
+    "note": "Sloping inset invert reaches grade and clear opening. Actual floor below.",
+    "image": "rim-grey.jpg",
+    "studyTileSHA256": "5d62144777f6beb7ba3ea90343045774fa5fdcb04c0d36e0218c6f430d816abe",
+    "actualTileSHA256": "78def6d72e2ed0ef34cb831301eed3c82f17e49e8d4352cce2f76276c8323c3f",
+    "zoomSHA256": "af525db121c034271847c7795ba31f841fb610b0dd989fa5162e16d7c1c0ff89",
+    "sourceSHA256": "e6f3d130b96423cb25878ad271080d73f78360423c6f164c019f0123760dd570"
+   },
+   "C3": {
+    "status": "missing",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     571,
+     504,
+     908,
+     815
+    ],
+    "feature": "Right plinth shoulder, invert and paving",
+    "defects": [
+     "Study water staining and wash deposits exceed actual. Canal water unavailable in stock-only scope."
+    ],
+    "note": "Actual later upper wall rests on foot and grade, clear bore remains.",
+    "image": "rim-grey.jpg",
+    "studyTileSHA256": "71e1511dfe523e6914e6a573085af25193f0d74c990c33abc935f79da79c92a3",
+    "actualTileSHA256": "a8bfa627bf8f73032be009dcf10f7c4e8f8f1626df044075fbf8d573244b5948",
+    "zoomSHA256": "b4b22e1a6932221bcae35c6038bae748d5545d983af2215e3519b7ee7169f516",
+    "sourceSHA256": "e6f3d130b96423cb25878ad271080d73f78360423c6f164c019f0123760dd570"
+   },
+   "D3": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     772,
+     646,
+     1120,
+     840
+    ],
+    "feature": "End footing and paving with canal context",
+    "defects": [
+     "Canal edge and flowing water missing; no claim of river site or terrain integration."
+    ],
+    "note": "Actual bearing and slab meet at grade; no unplanned floating footing.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "b588df20cf8590d1420150eddab4fd2f569648a1c8cd924ebabe4ebd7606e83d",
+    "actualTileSHA256": "685db651a2bb7321626c10402bab642d730bac2bdc65905bae77ce3f523f53e2",
+    "zoomSHA256": "d1c5333631cdda63a3ee0d79e3c9cde9a7fc431d6b2dfcaf8a236931b11eb483",
+    "sourceSHA256": "046d036b94931c4cad15e0fe1606357c7c80bebf9dba55067bc4d80e94a31646"
+   }
+  }
+ },
+ "mid-finish": {
+  "study": {
+   "sha256": "6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a",
+   "file": "sources/6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A3",
+   "C3",
+   "D3"
+  ],
+  "unavailable": [],
+  "counts": {
+   "matched": 9,
+   "missing": 3
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     61,
+     126,
+     364,
+     362
+    ],
+    "feature": "Coping, lip and left coarse masonry",
+    "defects": [
+     "Study chips and moss patches are more irregular; actual silhouette and bedding remain square for butt joins."
+    ],
+    "note": "Full left cap skyline, horizontal bearing lip and part of upper repair.",
+    "image": "eye-mid.jpg",
+    "studyTileSHA256": "552a6187cefae3f8c4599abe0956b730946e443beb93aba0ef4e39bdbbe3d606",
+    "actualTileSHA256": "f7e82d0378cae214a3488c2dec6f0880d0a1b9f97c46c38ec3f1679b26a951f7",
+    "zoomSHA256": "61da007601cddc9ad2a6258efbceabf76d4c2c94bf553ba805cebe3f7c2f9878",
+    "sourceSHA256": "7de7d0db02aaecc0c551b18ac953db3e86ceaa80b130799c6faa74701141c87c"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     313,
+     285,
+     628,
+     479
+    ],
+    "feature": "Top cap and pale rescued moulding",
+    "defects": [
+     "Shallower moulding, hard straight material transitions and reduced surface wear."
+    ],
+    "note": "Actual stepped coping, recessed face and broken older band below.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "5998a49f73da482278863bd06bc52191659a507f39e1f19fa7d40afb5e92c5ac",
+    "actualTileSHA256": "dadd0e484a56410623a8ed664f31b484f06eade285e3a0f0bb5d475f206e8943",
+    "zoomSHA256": "620f652fd4898960f7349061d43d311ec3e671da88a52113e183bc8d442d5db2",
+    "sourceSHA256": "5caa1c5d708b2e6541c6974c360ce071f9dab39afb87655a1200f8417942f059"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     571,
+     285,
+     863,
+     479
+    ],
+    "feature": "Later rough masonry and renewed bearing course",
+    "defects": [
+     "Fewer coarse chips, broad texture joints more regular."
+    ],
+    "note": "Actual rough upper blocks and continuous load cap; original fragments embedded in later bed.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "f0547ccd37251c7ae7e40c2f79cd75eecc094dec0625426baec2d3cfc3f549e6",
+    "actualTileSHA256": "b2f0b2a60094c2b4fd3d2412913f4ab6e11d895089496c30ce8fe8aec47d5d01",
+    "zoomSHA256": "0bf807a72faa5803abf69291287fb8bcbf0fa4a743496a150980c43c204ab0a3",
+    "sourceSHA256": "5caa1c5d708b2e6541c6974c360ce071f9dab39afb87655a1200f8417942f059"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     862,
+     294,
+     1064,
+     563
+    ],
+    "feature": "Right coping return and end section",
+    "defects": [
+     "Exposed terminal face lacks complete stepped and pale dressed returns; add dedicated bonded end cap for open ends."
+    ],
+    "note": "Actual square end visible at oblique lens; this is designed for butt joints.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "c968bc957a5c19002c0f9786d8ba95b52c547a6c26f0a00cc3530104768d9e21",
+    "actualTileSHA256": "146a307b508d7baebbc44b0c5911c32ba7b0c608a08f53bf37f5b97024b39793",
+    "zoomSHA256": "bf1601e4b8d6a87e8c660a69ac393c964296821ad1d301ddf29e333819a995ff",
+    "sourceSHA256": "5caa1c5d708b2e6541c6974c360ce071f9dab39afb87655a1200f8417942f059"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     22,
+     163,
+     381,
+     567
+    ],
+    "feature": "Left plinth shoulder and pale fine ashlar",
+    "defects": [
+     "Large even blocks and limited chipped edges; study has more local runoff and varied joints."
+    ],
+    "note": "Actual stepped old foot, alternating lower course heights, and worn upper line.",
+    "image": "rim-mid.jpg",
+    "studyTileSHA256": "d0b4bc92b52d9ed9f9c6b65e8ae582656cd3840dfa442f2172483e8608f9989a",
+    "actualTileSHA256": "d172e29b38466880b396611feaf4aba80cd41502c14d78d6aae9a56a51e543ee",
+    "zoomSHA256": "ae816d3ede3205d721d7fbc503633e7a1f111079bb310ac8e079795dba800e25",
+    "sourceSHA256": "597dc7c43c0214abb57be69531b5a14a69f8142b6f2f0464c9459749bf52baf7"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     280,
+     239,
+     572,
+     593
+    ],
+    "feature": "Left springer, steps and ashlar",
+    "defects": [
+     "Study shows more rounded thick voussoirs and deeply profiled paired line. Actual rings appear narrow in parts."
+    ],
+    "note": "Direct left foot and rising stepped cut-stone arch; actual bore through wall.",
+    "image": "rim-mid.jpg",
+    "studyTileSHA256": "a5fd3258091e209890b238590e4254e76af2722f57ef5cd649310b5ed06c72d7",
+    "actualTileSHA256": "65392ac5b4a47d9a3748ebfd0ac1e6ad63c12684425141a45124fbea8813a275",
+    "zoomSHA256": "9531c20da256458f4dc8171c8f8e9e9b051102159715afeb55acf2455b198e55",
+    "sourceSHA256": "597dc7c43c0214abb57be69531b5a14a69f8142b6f2f0464c9459749bf52baf7"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     515,
+     218,
+     796,
+     605
+    ],
+    "feature": "Pointed crown, opening, right springer",
+    "defects": [
+     "Joint score and weathering weak; apex profile less richly curved. Wet sheen and sediment absent."
+    ],
+    "note": "Real bore, visible lined return and seating, actual segmented double-step rim.",
+    "image": "rim-mid.jpg",
+    "studyTileSHA256": "34aa07ee6a498718ce27ea904475a04a5dcf58d9350b1828b011a3aa7aaff0e4",
+    "actualTileSHA256": "a53ef70a7cfcd0db951e0d876b9409e89016db1f032cd0d7e8b96d2eaf13bff9",
+    "zoomSHA256": "fffc4056b5fe22b9acddd02b3278b0b1146954b6d837b906ec38a0f7dceafd40",
+    "sourceSHA256": "597dc7c43c0214abb57be69531b5a14a69f8142b6f2f0464c9459749bf52baf7"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     806,
+     394,
+     1036,
+     773
+    ],
+    "feature": "Right ashlar end and lower return",
+    "defects": [
+     "Terminal cap profile needs body and pale bond continuing around exposed end. Study is more weathered."
+    ],
+    "note": "Actual pale shoulder and upper coarse rebuild meet square modular end.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "a628b83865426c8f2b5bfc1b50b5bb339e5e7d415b23921238e3bed80b636d26",
+    "actualTileSHA256": "0a0bea23b0b53a3c385bfb11d6e75e32d75889fea90e6a3370b0e0c0ea01433c",
+    "zoomSHA256": "87c551a992d30bf3054b039ef4740c24c000ab6a8410089b5a8898059e53539d",
+    "sourceSHA256": "5caa1c5d708b2e6541c6974c360ce071f9dab39afb87655a1200f8417942f059"
+   },
+   "A3": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     89,
+     512,
+     404,
+     815
+    ],
+    "feature": "Plinth and paving foreground",
+    "defects": [
+     "No quayside water edge in isolated physical trial, study floor has more natural mud and broken edges."
+    ],
+    "note": "Actual authored grade slab and plinth contact; room reserved for placement.",
+    "image": "eye-mid.jpg",
+    "studyTileSHA256": "4ee7ad2f18a94b80d9663582db57b4d7110a4d55607cdaef30d258015438d3a7",
+    "actualTileSHA256": "c89aa51333323648d4091167d86d3529c33c146657b26ada19af6aa632f40573",
+    "zoomSHA256": "33904a63f3c14b28b87095df73c0905e83ead693f4bdd3fbf277f66fcf8f49ed",
+    "sourceSHA256": "7de7d0db02aaecc0c551b18ac953db3e86ceaa80b130799c6faa74701141c87c"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     280,
+     504,
+     639,
+     824
+    ],
+    "feature": "Invert approach, paving and drain bed",
+    "defects": [
+     "No flowing water or algae; retain as site responsibility."
+    ],
+    "note": "Sloping inset invert reaches grade and clear opening. Actual floor below.",
+    "image": "rim-mid.jpg",
+    "studyTileSHA256": "5d62144777f6beb7ba3ea90343045774fa5fdcb04c0d36e0218c6f430d816abe",
+    "actualTileSHA256": "9033c5eea629df7d38ba583789b13327ad28911d5cc6dd987730257c86bfc5b1",
+    "zoomSHA256": "209c1fecf4b0c07f6e1942ad5bf80ce1a461a8c0b287d26445852d3dff317ac5",
+    "sourceSHA256": "597dc7c43c0214abb57be69531b5a14a69f8142b6f2f0464c9459749bf52baf7"
+   },
+   "C3": {
+    "status": "missing",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     571,
+     504,
+     908,
+     815
+    ],
+    "feature": "Right plinth shoulder, invert and paving",
+    "defects": [
+     "Study water staining and wash deposits exceed actual. Canal water unavailable in stock-only scope."
+    ],
+    "note": "Actual later upper wall rests on foot and grade, clear bore remains.",
+    "image": "rim-mid.jpg",
+    "studyTileSHA256": "71e1511dfe523e6914e6a573085af25193f0d74c990c33abc935f79da79c92a3",
+    "actualTileSHA256": "b1c004e106643620d56ce9e80b967c255bcb4efe6b5ead2bc6a4fefdbaeb3610",
+    "zoomSHA256": "bc823c95048a701ee1964d17bbb5110636057882628cc34bff09e26c80262e70",
+    "sourceSHA256": "597dc7c43c0214abb57be69531b5a14a69f8142b6f2f0464c9459749bf52baf7"
+   },
+   "D3": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     772,
+     646,
+     1120,
+     840
+    ],
+    "feature": "End footing and paving with canal context",
+    "defects": [
+     "Canal edge and flowing water missing; no claim of river site or terrain integration."
+    ],
+    "note": "Actual bearing and slab meet at grade; no unplanned floating footing.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "b588df20cf8590d1420150eddab4fd2f569648a1c8cd924ebabe4ebd7606e83d",
+    "actualTileSHA256": "414cbd962fa33469909fb85f14b16e92eba1809fa07886eb292ee50f225a9e62",
+    "zoomSHA256": "c5969649df623c172d2a47664054c3fc93c65e91fc18b7977d6d9be2b6ea929d",
+    "sourceSHA256": "5caa1c5d708b2e6541c6974c360ce071f9dab39afb87655a1200f8417942f059"
+   }
+  }
+ },
+ "mid-grey": {
+  "study": {
+   "sha256": "6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a",
+   "file": "sources/6569806cc9d9fefa649eb54d12e0e470abe39ea8441ab66df3062c28af44f09a.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A3",
+   "C3",
+   "D3"
+  ],
+  "unavailable": [],
+  "counts": {
+   "matched": 9,
+   "missing": 3
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     61,
+     126,
+     364,
+     362
+    ],
+    "feature": "Coping, lip and left coarse masonry",
+    "defects": [
+     "Study chips and moss patches are more irregular; actual silhouette and bedding remain square for butt joins."
+    ],
+    "note": "Full left cap skyline, horizontal bearing lip and part of upper repair.",
+    "image": "eye-mid-grey.jpg",
+    "studyTileSHA256": "552a6187cefae3f8c4599abe0956b730946e443beb93aba0ef4e39bdbbe3d606",
+    "actualTileSHA256": "cb32649e0aeae8e88fb6e4d5161eb2a428402a93b91622930951885d608da692",
+    "zoomSHA256": "24f1059a2759c7e534b4ac1ca03a9aff45e2a4740db9b6c41444a5022746df39",
+    "sourceSHA256": "b2447cace103c8ea0f49add9257d50862e1d9d07858fcb3f484eb35bbb301dbb"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     313,
+     285,
+     628,
+     479
+    ],
+    "feature": "Top cap and pale rescued moulding",
+    "defects": [
+     "Shallower moulding, hard straight material transitions and reduced surface wear."
+    ],
+    "note": "Actual stepped coping, recessed face and broken older band below.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "5998a49f73da482278863bd06bc52191659a507f39e1f19fa7d40afb5e92c5ac",
+    "actualTileSHA256": "79a775ba8a8beff8bcd3ab0a5a291ccaa2ccc85382bf71657dfdbed2b00bb3d8",
+    "zoomSHA256": "ac133dba49d439433f28fc7fcf194726a6b799b716bfab2ed9d38cb9ac37fa90",
+    "sourceSHA256": "ac58f216128465128b45e2d4eee033bd5cc136a3c9aaefd25e7cd091b03823f9"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     571,
+     285,
+     863,
+     479
+    ],
+    "feature": "Later rough masonry and renewed bearing course",
+    "defects": [
+     "Fewer coarse chips, broad texture joints more regular."
+    ],
+    "note": "Actual rough upper blocks and continuous load cap; original fragments embedded in later bed.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "f0547ccd37251c7ae7e40c2f79cd75eecc094dec0625426baec2d3cfc3f549e6",
+    "actualTileSHA256": "91074a0984b45ca4d73e384b00236d354bf1917072ef0fe5f6c5e96e86e3e30b",
+    "zoomSHA256": "b0138421a5ad1e3a6cc4a79e603ca0d8daeb5845889a57ec02934c5582258836",
+    "sourceSHA256": "ac58f216128465128b45e2d4eee033bd5cc136a3c9aaefd25e7cd091b03823f9"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     862,
+     294,
+     1064,
+     563
+    ],
+    "feature": "Right coping return and end section",
+    "defects": [
+     "Exposed terminal face lacks complete stepped and pale dressed returns; add dedicated bonded end cap for open ends."
+    ],
+    "note": "Actual square end visible at oblique lens; this is designed for butt joints.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "c968bc957a5c19002c0f9786d8ba95b52c547a6c26f0a00cc3530104768d9e21",
+    "actualTileSHA256": "6bb5433b59b7932739ca7b658965de56e6e9eb795d311fa04f59bcc08e851ccc",
+    "zoomSHA256": "b425c37975eba4eae7e3f137bb7a4c264ef3af4cd761b878d8f13aeb7c5b65e1",
+    "sourceSHA256": "ac58f216128465128b45e2d4eee033bd5cc136a3c9aaefd25e7cd091b03823f9"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     22,
+     163,
+     381,
+     567
+    ],
+    "feature": "Left plinth shoulder and pale fine ashlar",
+    "defects": [
+     "Large even blocks and limited chipped edges; study has more local runoff and varied joints."
+    ],
+    "note": "Actual stepped old foot, alternating lower course heights, and worn upper line.",
+    "image": "rim-mid-grey.jpg",
+    "studyTileSHA256": "d0b4bc92b52d9ed9f9c6b65e8ae582656cd3840dfa442f2172483e8608f9989a",
+    "actualTileSHA256": "c8c436328abe268d7c707b9669535f055dd5d831d327d346ce8016f8e665798d",
+    "zoomSHA256": "287db51b01bb5adbd00825c0b345da485bece3c67fded37844f5535ded277db2",
+    "sourceSHA256": "163da45ceb46d9f899064ffe9aa255b94085b8dd76be3c9eeb25fbda93d835fe"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     280,
+     239,
+     572,
+     593
+    ],
+    "feature": "Left springer, steps and ashlar",
+    "defects": [
+     "Study shows more rounded thick voussoirs and deeply profiled paired line. Actual rings appear narrow in parts."
+    ],
+    "note": "Direct left foot and rising stepped cut-stone arch; actual bore through wall.",
+    "image": "rim-mid-grey.jpg",
+    "studyTileSHA256": "a5fd3258091e209890b238590e4254e76af2722f57ef5cd649310b5ed06c72d7",
+    "actualTileSHA256": "fd0843c95ca635be538c8023625b9266c62304abc97e0145c3b0e5c777fc8d80",
+    "zoomSHA256": "7a4fe1cdad54733c5cc9d64064362cee298fefa00c98a930f792d38c24558a37",
+    "sourceSHA256": "163da45ceb46d9f899064ffe9aa255b94085b8dd76be3c9eeb25fbda93d835fe"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     515,
+     218,
+     796,
+     605
+    ],
+    "feature": "Pointed crown, opening, right springer",
+    "defects": [
+     "Joint score and weathering weak; apex profile less richly curved. Wet sheen and sediment absent."
+    ],
+    "note": "Real bore, visible lined return and seating, actual segmented double-step rim.",
+    "image": "rim-mid-grey.jpg",
+    "studyTileSHA256": "34aa07ee6a498718ce27ea904475a04a5dcf58d9350b1828b011a3aa7aaff0e4",
+    "actualTileSHA256": "fd138a1708a178e9c636cbee48d95047384c0c094a4a9e1ccbec674701f9cff6",
+    "zoomSHA256": "da7db48dacc8e2861b7f67aace0a6b6d8e3e37a2a8e9a233d7deae91690c1fe2",
+    "sourceSHA256": "163da45ceb46d9f899064ffe9aa255b94085b8dd76be3c9eeb25fbda93d835fe"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     806,
+     394,
+     1036,
+     773
+    ],
+    "feature": "Right ashlar end and lower return",
+    "defects": [
+     "Terminal cap profile needs body and pale bond continuing around exposed end. Study is more weathered."
+    ],
+    "note": "Actual pale shoulder and upper coarse rebuild meet square modular end.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "a628b83865426c8f2b5bfc1b50b5bb339e5e7d415b23921238e3bed80b636d26",
+    "actualTileSHA256": "e27d28c52e1838ab82d71386409c00ab7da6be001be608be002221dac123f25b",
+    "zoomSHA256": "1e0281ebafada6c1ecf29c340e09a91096c3a3af4b7740f06cee5957d5a8b7de",
+    "sourceSHA256": "ac58f216128465128b45e2d4eee033bd5cc136a3c9aaefd25e7cd091b03823f9"
+   },
+   "A3": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     89,
+     512,
+     404,
+     815
+    ],
+    "feature": "Plinth and paving foreground",
+    "defects": [
+     "No quayside water edge in isolated physical trial, study floor has more natural mud and broken edges."
+    ],
+    "note": "Actual authored grade slab and plinth contact; room reserved for placement.",
+    "image": "eye-mid-grey.jpg",
+    "studyTileSHA256": "4ee7ad2f18a94b80d9663582db57b4d7110a4d55607cdaef30d258015438d3a7",
+    "actualTileSHA256": "b24d24362861f443a419e48e87622d0ac4a7a2dceccdaa7f18b0ae6b710950ef",
+    "zoomSHA256": "b09010a428cf75e4658047752b4cdc085b832d3f32a726739ecdccf53ddbba1e",
+    "sourceSHA256": "b2447cace103c8ea0f49add9257d50862e1d9d07858fcb3f484eb35bbb301dbb"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     280,
+     504,
+     639,
+     824
+    ],
+    "feature": "Invert approach, paving and drain bed",
+    "defects": [
+     "No flowing water or algae; retain as site responsibility."
+    ],
+    "note": "Sloping inset invert reaches grade and clear opening. Actual floor below.",
+    "image": "rim-mid-grey.jpg",
+    "studyTileSHA256": "5d62144777f6beb7ba3ea90343045774fa5fdcb04c0d36e0218c6f430d816abe",
+    "actualTileSHA256": "1b867a3aaf4df9d510c2197b03362d1b79b37257253ce7315eddf00ed9783efd",
+    "zoomSHA256": "c90a018cc39b3ec052bd2ce7718abb5bcb0fd4751ce52f6806489c682a490357",
+    "sourceSHA256": "163da45ceb46d9f899064ffe9aa255b94085b8dd76be3c9eeb25fbda93d835fe"
+   },
+   "C3": {
+    "status": "missing",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     571,
+     504,
+     908,
+     815
+    ],
+    "feature": "Right plinth shoulder, invert and paving",
+    "defects": [
+     "Study water staining and wash deposits exceed actual. Canal water unavailable in stock-only scope."
+    ],
+    "note": "Actual later upper wall rests on foot and grade, clear bore remains.",
+    "image": "rim-mid-grey.jpg",
+    "studyTileSHA256": "71e1511dfe523e6914e6a573085af25193f0d74c990c33abc935f79da79c92a3",
+    "actualTileSHA256": "e986bb86977ecc750484a29841f57547e9528eb0c08f4119bebb0b051b7b1c00",
+    "zoomSHA256": "d3d0c98e6e2e8d0ad5b4408f6f3d5f7c84baee231b98c954ec9722eb9e48c977",
+    "sourceSHA256": "163da45ceb46d9f899064ffe9aa255b94085b8dd76be3c9eeb25fbda93d835fe"
+   },
+   "D3": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     772,
+     646,
+     1120,
+     840
+    ],
+    "feature": "End footing and paving with canal context",
+    "defects": [
+     "Canal edge and flowing water missing; no claim of river site or terrain integration."
+    ],
+    "note": "Actual bearing and slab meet at grade; no unplanned floating footing.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "b588df20cf8590d1420150eddab4fd2f569648a1c8cd924ebabe4ebd7606e83d",
+    "actualTileSHA256": "07265ded8ce5e47bf8b667e6e77b9849473ca555f455336f7cbc0548cc19a865",
+    "zoomSHA256": "ac0636805563ae14c7df1fdc749655f4bee7ced27fecf5edfad8505af666368a",
+    "sourceSHA256": "ac58f216128465128b45e2d4eee033bd5cc136a3c9aaefd25e7cd091b03823f9"
+   }
+  }
+ }
+}

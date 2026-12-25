@@ -195,36 +195,49 @@ def roof(m, poly, z, section, mat, over=.5, gables=(), bands=None, lift=0., thic
         j = (i+1) % n; a, b = o[i], o[j]
         if i in gables:
             # Verge boards and the gable wall under them.
-            t = np.linspace(0, 1, 9); q = a+(b-a)*t[:, None]; use = [x for x in range(n) if x not in gables]
+            use = [x for x in range(n) if x not in gables]
             ed = lambda r: np.min([(r-o[x]) @ np.array([-(o[(x+1) % n]-o[x])[1], (o[(x+1) % n]-o[x])[0]])/np.hypot(*(o[(x+1) % n]-o[x])) for x in use], 0)
-            zt = up(q, np.maximum(ed(q), 0))
-            for u in range(8):
+
+            def turns(a_, b_):
+                """Along a gable, where the slope over it bends: the board turns there and nowhere else, or a slit opens between the two."""
+                t_ = np.linspace(0, 1, 2001); d_ = np.maximum(ed(a_+(b_-a_)*t_[:, None]), 0); c_ = [0., 1., t_[d_.argmax()]]
+                for h_ in bands: s_ = d_-h_; k_ = np.flatnonzero((s_[:-1] < 0) != (s_[1:] < 0)); c_ += list(t_[k_]+(t_[1]-t_[0])*s_[k_]/(s_[k_]-s_[k_+1]))
+                c_ = np.sort(c_); c_ = c_[np.r_[True, np.diff(c_) > .002]]; return np.r_[c_[c_ < .998], 1.]
+            t = turns(a, b); q = a+(b-a)*t[:, None]; zt = up(q, np.maximum(ed(q), 0))
+            for u in range(len(t)-1):
                 A, B = [*q[u], zt[u]+.04], [*q[u+1], zt[u+1]+.04]; m.quad(verge[0] if verge else soffit, [*q[u], zt[u]-thick*1.6], [*q[u+1], zt[u+1]-thick*1.6], B, A, [(w_/4, v) for w_, v in zip(np.linalg.norm(b-a)*np.array([t[u], t[u+1], t[u+1], t[u]]), (verge[1], verge[1], verge[2], verge[2]))] if verge else None, .9*col)
+            w_ = np.array([(b-a)[1], -(b-a)[0]])/np.hypot(*(b-a)); ins = q-w_*(over*.6+.40); zi = up(ins, np.maximum(ed(ins), 0))          # boards under the overhang, from the verge to well inside the wall, so no sky shows over its head: the slope's own underside was there only where some eye had asked for it
+            for u in range(len(t)-1): m.quad(soffit, [*ins[u], zi[u]-.05], [*ins[u+1], zi[u+1]-.05], [*q[u+1], zt[u+1]-.05], [*q[u], zt[u]-.05], None, .5*col)
             if wall:
-                a0, b0 = p[i], p[j]; q0 = a0+(b0-a0)*t[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
+                a0, b0 = p[i], p[j]; t0 = turns(a0, b0); q0 = a0+(b0-a0)*t0[:, None]; z0 = np.maximum(up(q0, np.maximum(ed(q0), 0))-.05, z+.001)
                 P = np.r_[np.column_stack((q0[[0, -1]], [z, z])), np.column_stack((q0[::-1], z0[::-1]))]
                 m.poly(wall, P[np.r_[0, 1, 2:len(P)]])
         else:
             L = np.hypot(*(b-a)); v_ = (b-a)/L; w_ = np.array([v_[1], -v_[0]]); l_ = np.hypot(*(p[j]-p[i]))
             for s in np.arange(tails*.6, l_-.2, tails) if tails else ():
                 q = p[i]+v_*s; m.beam(soffit, [*(q-w_*.05), z+section(over)-thick-.03], [*(q+w_*over*.93), z-thick+.03], .11, .15, .85*col, (.02, .08), True)
-            ts = [0, .5, 1] if lift and L > 3 else [0, 1]
+            if mat == 'thatch':          # the straw hangs over its cut edge in uneven tufts: no roof of reed ends on a ruled line
+                g_ = np.random.default_rng(int(abs(a[0]*13+a[1]*7)*10) % 9973); x_ = np.r_[0, np.cumsum(g_.uniform(.10, .26, int(L/.18)))]; x_ = x_[x_ < L-.05]; x_ = np.r_[x_, L]; Q_ = a+v_*x_[:, None]; Z_ = up(Q_, np.zeros(len(Q_)))
+                for q0, q1, z0_, z1_, x0_, x1_ in zip(Q_, Q_[1:], Z_, Z_[1:], x_, x_[1:]):
+                    f_ = g_.uniform(.15, .85)          # each tuft lies close down the cut edge and hangs past its foot: standing off it, half its height, it threw a black tooth of shade on the straw behind
+                    e_ = q0+(q1-q0)*f_+w_*g_.uniform(.015, .04); h_ = thick+g_.uniform(-.02, .15); m.tris(mat, np.array([[[*(q0-(q1-q0)*.55+w_*.008), z0_+.02], [*e_, (z0_+z1_)/2-h_], [*(q1+(q1-q0)*.55+w_*.008), z1_+.02]]]), np.array([[[x0_/k, 0], [(x0_+(x1_-x0_)*f_)/k, -h_/k], [x1_/k, 0]]]), np.full((1, 3, 3), .92*g_.uniform(.8, 1.08))*np.array([1., .7, 1.])[None, :, None])
+            ts = [0, 1]          # the slope's edge runs straight from corner to corner, so the boards under it do too
             for u, v in zip(ts, ts[1:]):          # the wall's head, up to the underside of the slope
                 qa, qb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v; za, zb = up(np.array([qa, qb]), [over, over])-.03; m.quad(wall or soffit, [*qa, z-.04], [*qb, z-.04], [*qb, zb], [*qa, za], None, .62*col)
             for u, v in zip(ts, ts[1:]):
                 qa, qb = a+(b-a)*u, a+(b-a)*v; za, zb = up(np.array([qa, qb]), [0, 0])
-                m.quad(soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, .8*col)
+                m.quad(mat if mat == 'thatch' else soffit, [*qa, za-thick], [*qb, zb-thick], [*qb, zb], [*qa, za], None, (.72 if mat == 'thatch' else .8)*col)          # straw behind the straw: a dark board showed between the tufts as black teeth
                 pa, pb = p[i]+(p[j]-p[i])*u, p[i]+(p[j]-p[i])*v
                 m.quad(soffit, [*pa, z+section(over)-thick], [*pb, z+section(over)-thick], [*qb, zb-thick], [*qa, za-thick], None, .5*col)
     return z+section(R), R
 
 
-def ridges(poly, gables, over, section, z):
-    """Ridge and hip lines of a roof as 3D segments, for caps."""
+def ridges(poly, gables, over, section, z, bands=None):
+    """Ridge and hip lines of a roof as 3D segments, for caps. Give roof()'s own bands where the section curves, so the cap bends with the slope."""
     p = np.asarray(poly, float); n = len(p); o = inset(p, [-over*(.6 if i in gables else 1) for i in range(n)]); seg = {}
-    for i, q, d in planes(o, gables, (0., 1e3)):
+    for i, q, d in planes(o, gables, bands or (0., 1e3)):
         for a in range(len(q)):
             b = (a+1) % len(q)
             if d[a] < .02 and d[b] < .02: continue
-            key = tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])); seg.setdefault(key, []).append((q[a], d[a], q[b], d[b]))
-    return [([*v[0][0], z+section(v[0][1])], [*v[0][2], z+section(v[0][3])]) for v in seg.values() if len(v) > 1]
+            key = tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])); seg.setdefault(key, []).append((q[a], d[a], q[b], d[b], i))
+    return [([*v[0][0], z+section(v[0][1])], [*v[0][2], z+section(v[0][3])]) for v in seg.values() if len({w[4] for w in v}) > 1]

@@ -250,10 +250,10 @@ def tube(m, path, r, sides=5, col=1., row='bark', slide=0., cap=False, flat=1.):
     X = np.asarray(path, float); r = np.broadcast_to(np.asarray(r, float), len(X)); f = np.gradient(X, axis=0); f /= np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-9); up = np.array((0, 0, 1.)) if abs(f[0, 2]) < .9 else np.array((0, 1., 0)); rows, nor = [], []
     for x, d, q in zip(X, f, r):
         a = np.cross(d, up); a /= max(np.linalg.norm(a), 1e-9); up = np.cross(a, d); t = np.arange(sides + 1) * 2 * pi / sides; n = np.cos(t)[:, None] * a + np.sin(t)[:, None] * up; rows.append(x + q * n * 1.); nor.append(n)
-    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.08 + .84 * np.minimum(np.arange(sides + 1) / (sides // 2), (sides - np.arange(sides + 1)) / (sides - sides // 2)))); C = np.broadcast_to(np.asarray(col, float).reshape(-1, 1) if np.ndim(col) else np.full((len(X), 1), float(col)), (len(X), 1))
+    P, K = np.array(rows), np.array(nor); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))] + slide; p, q = ROWS[row]; V = 1 - (p + (q - p) * (.08 + .84 * np.minimum(np.arange(sides + 1) / (sides // 2), (sides - np.arange(sides + 1)) / (sides - sides // 2)))); C = np.asarray(col, float); C = C if C.ndim == 2 else np.broadcast_to(C.reshape(-1, 1), (len(X), 3))      # one tone, one a point, or a colour a point
     i = np.arange(len(X) * (sides + 1)).reshape(len(X), -1); F = np.concatenate((np.stack((i[:-1, :-1], i[1:, :-1], i[1:, 1:]), -1).reshape(-1, 3), np.stack((i[:-1, :-1], i[1:, 1:], i[:-1, 1:]), -1).reshape(-1, 3)))
     uv = np.stack(np.broadcast_arrays(L[:, None] / COVER, V), -1).reshape(-1, 2); g = P.reshape(-1, 3)[F]; ok = (np.cross(g[:, 1] - g[:, 0], g[:, 2] - g[:, 0]) * K.reshape(-1, 3)[F].mean(1)).sum(-1); F = np.where((ok < 0)[:, None], F[:, ::-1], F)
-    m._put('cover', P.reshape(-1, 3)[F], uv[F], np.repeat(np.broadcast_to(C, (len(X), sides + 1)).reshape(-1, 1), 3, 1)[F], K.reshape(-1, 3)[F])
+    m._put('cover', P.reshape(-1, 3)[F], uv[F], np.repeat(C, sides + 1, 0)[F], K.reshape(-1, 3)[F])
     if cap:                                         # the cut end shows its rings
         cp, cq = ROWS['cells']; u0 = CELL.index('end') / 8
         for e, s in ((0, -1), (len(X) - 1, 1)):
@@ -358,10 +358,10 @@ def _finish(C, Vr, V, F, I, green, tris, tint, cover, length, turn, radius, high
     e = bend(np.array([[0, 0, 0], [length, 0, 0.]]), length, turn, radius); m.ends = [(*e[0, :2].round(4).tolist(), 0.), (*e[1, :2].round(4).tolist(), radians(turn))]; m.face = (V, P); m.up = C.lean * high; m.length = float(length); return m
 
 
-def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=None, limit=900, crown=.35, tint=None, cover=False, square=.5, shape=None, h=None, most=24, tile=None, belly=0.):
+def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=None, limit=900, crown=.35, tint=None, cover=False, square=.5, shape=None, h=None, most=24, tile=None, belly=0., peak=0.):
     """A rock that stands alone, cut from the same beds and joints. half: half its width and depth; taper: how much narrower it is at the top;
     sides: corners of its plan; square: 0 round, 1 straight sided; crown: how far down its top edge is broken away; lean: metres it leans at the top;
-    belly: how far it swells between foot and top."""
+    belly: how far it swells between foot and top; peak: how many metres one side of its top has broken lower than the other."""
     from scipy.ndimage import gaussian_filter
     g = np.random.default_rng(seed + 5); half = np.asarray(half, float); seat = seat if seat is not None else min(1.6, .25 * high + .15); r = float(half.mean()); round_ = 2 * pi * r; h = h or float(np.clip(min(r, high) / 16, .03, .13)); n = int(np.clip(round_ / h, 36, 260)); a = np.arange(n) * 2 * pi / n
     at = np.sort(np.arange(sides) + g.uniform(-.28, .28, sides)) * 2 * pi / sides + g.uniform(0, 6); off = g.uniform(.80, 1.02, sides); plane = (off[:, None] / np.maximum(np.cos(a - at[:, None]), .05)).min(0); plan = np.clip(plane, .6, 1.35) * square + (1 - square)
@@ -382,7 +382,9 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
     ring = lambda R, d: (R * half[0] + d, R * half[1] + d)
     x, y = ring(R, d); rows = [np.stack((np.cos(A) * x, np.sin(A) * y, Z), -1)]; nt = max(4, round(r * .9 / h / 1.4)); t = np.linspace(0, 1, nt)[1:, None]; edge = rows[0][-1]; c0 = edge.mean(0); f = 1 - t
     c = edge[None] * f[..., None] + c0 * (1 - f[..., None]); zc = edge[:, 2] * f + (1 - f) * (float(np.percentile(edge[:, 2], 90)) + crown * .12 * high); c = np.stack((c[..., 0], c[..., 1], zc + np.minimum(1, r) * C.rough[0] * 1.6 * _noise(np.stack((c[..., 0], c[..., 1], 0 * zc), -1), seed + 11, max(.5, r * .7), 3) * np.sin(pi * np.clip(f, 0, 1)) ** .5), -1); rows.append(c)
-    V = np.concatenate(rows); V[nz - 1, :, 2] -= .25 * k * h; V[..., :2] += np.asarray(lean, float) * (np.clip(V[..., 2:3], 0, None) / high) ** 1.2
+    V = np.concatenate(rows); V[nz - 1, :, 2] -= .25 * k * h
+    if peak: w = ease(.5 + .75 * np.cos(a - 1.1 * seed) + .22 * np.sin(5 * a + seed)); w = np.concatenate((np.broadcast_to(w, Z.shape), w * f + w.mean() * (1 - f))); V[..., 2] -= peak * w * ease((V[..., 2] / high - .62) / .38)      # only its upper part: a way up below it stays as it was
+    V[..., :2] += np.asarray(lean, float) * (np.clip(V[..., 2:3], 0, None) / high) ** 1.2
     flat = lambda e: np.concatenate((e, np.zeros(c.shape[:2])))
     I = dict(curve=flat(shades(V, d, max(1, .28 * size / h))), open=flat(opened), tone=flat(tone), top=np.concatenate((0 * Z, 0 * zc + 1)), own=np.ones(V.shape[:2]), over=flat(np.clip(np.maximum.accumulate(x[::-1], 0)[::-1] - x, 0, 1.5)), edge=np.full(V.shape[:2], float(high)), light=np.full(V.shape[:2], .95))
     F = grid(*V.shape[:2], True); T = tris or int(np.clip((round_ * high + 3 * r * r) * C.area, 90, limit)); from scipy.spatial import cKDTree
@@ -394,7 +396,7 @@ def stand(C, seed, half, high, sides=6, taper=.35, lean=(0, 0), seat=None, tris=
     used = np.unique(G); near = cKDTree(X[used])
     def made(count):
         vv, tt = simplify(X, G, count * (.8 if cover else 1)); i = used[near.query(vv)[1]]; info = {k: e.reshape(-1)[i] for k, e in I.items()}; N, u = normals(vv, tt, SHARP); p = vv[tt]
-        uv = boxed(vv, tt, u, T0) + np.array((seed * .37 % 1, seed * .23 % 1)); mid_ = p[..., :2].mean(1); side = (u[:, :2] * mid_).sum(1) / np.maximum(np.linalg.norm(mid_, axis=1), 1e-6) > .66; turn_ = np.arctan2(p[..., 1], p[..., 0]) / (2 * pi); turn_ = turn_ - np.round(turn_ - turn_[:, :1])       # its sides are rolled in the sheet, its flats take it from above
+        uv = boxed(vv, tt, u, T0) + np.array((seed * .37 % 1, seed * .23 % 1)); mid_ = p[..., :2].mean(1); side = (u[:, :2] * mid_).sum(1) / np.maximum(np.linalg.norm(mid_, axis=1), 1e-6) > .66; side &= np.linalg.norm(mid_ - np.asarray(lean, float) * (np.clip(p[..., 2].mean(1), 0, None) / high)[:, None] ** 1.2, axis=1) > .45 * r; turn_ = np.arctan2(p[..., 1], p[..., 0]) / (2 * pi); turn_ = turn_ - np.round(turn_ - turn_[:, :1])       # its sides are rolled in the sheet, its flats take it from above; a slim tip is not rolled, for as many widths as go round its foot would be squeezed to streaks there
         uv[side] = np.stack((turn_ * (reps if round_ > .7 * T0[0] else round_ / T0[0]) + seed * .37 % 1, (p[..., 2] + C.flow * (r * taper * np.clip(p[..., 2] / high, 0, 1) ** 1.4 - C.foot[0] * size * np.exp(-np.maximum(p[..., 2], 0) / max(C.foot[1], .01)))) / T0[1] + seed * .23 % 1), -1)[side]; m = paint(C, vv, tt, N, u, info, tint or _plain, uv, np.zeros(len(tt), bool))
         if cover: turfed(m, C, green[0], green[1], green[2], int(count * .25), lambda v: v, True)
         return m

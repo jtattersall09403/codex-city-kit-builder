@@ -1,0 +1,37 @@
+{
+ "room": "GableRow",
+ "about": "a covered bend of small rich shops, their best outside",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "shelf-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "for sale",
+   "owner": "the shops of the row",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  },
+  {
+   "id": "shelf-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-2"
+   },
+   "goods": "for sale",
+   "owner": "the shops of the row",
+   "amount": "some",
+   "why": "shown on the steps outside the door"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

@@ -1,0 +1,784 @@
+{
+  "study": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/study.png",
+    "sha256": "0c79993b7694b54f395703b19512401247b7b9e0ea4f96158893a0b86558e4cd",
+    "file": "sources/0c79993b7694b54f395703b19512401247b7b9e0ea4f96158893a0b86558e4cd.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "matches": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/compare/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "63f0ec1d2dc391e5c6bb46947573b16fbf1d1f85c5d944a744e4d832aa547b09"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+      "rect": [
+        0.005,
+        0.01,
+        0.33,
+        0.47
+      ],
+      "feature": "Post, fascia and grille head",
+      "note": "Real frame and structural brace. Study has deeper carved beam ends, foliage and square amber lattice. The canopy is cropped.",
+      "defects": [
+        "Real frame and structural brace. Study has deeper carved beam ends, foliage and square amber lattice. The canopy is cropped."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        418,
+        313
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          418,
+          313
+        ],
+        "sha256": "d5b8830a1c059de49800be0e9989ae1fd79a8de1a85b6625eecf0c868bdd380f"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+        "sha256": "35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5",
+        "file": "sources/35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        5,
+        7,
+        352,
+        378
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          347,
+          371
+        ],
+        "sha256": "bd11917631daf9d54b1407e908f94334fab7b04eb2a0fc3fc542e28b615f5c7c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2577,
+          1138
+        ],
+        "sha256": "e1121a7a53f3962a6475a7eb2956716f1b902311c78f13b93f9053ceabb2983a"
+      }
+    },
+    "B1": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/aerial-grey.jpg",
+      "rect": [
+        0.09,
+        0.035,
+        0.48,
+        0.39
+      ],
+      "feature": "Lapped ceramic roof and supported eave",
+      "note": "Actual closed ceramic bed and ridge profile; simpler straight tile rolls, no elaborate round open ends, patching or planted roof.",
+      "defects": [
+        "Actual closed ceramic bed and ridge profile; simpler straight tile rolls, no elaborate round open ends, patching or planted roof."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        418,
+        0,
+        836,
+        313
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          418,
+          313
+        ],
+        "sha256": "7bdff95022c73c894fbfe77158c352df367db6ee6ce27a40b43bf0683f611644"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/aerial-grey.jpg",
+        "sha256": "69b1b283e1c2786356475b0645e85235c9df99c8454278b9aaa4af10475639c9",
+        "file": "sources/69b1b283e1c2786356475b0645e85235c9df99c8454278b9aaa4af10475639c9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        94,
+        27,
+        599,
+        335
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          505,
+          308
+        ],
+        "sha256": "e23a9eaf07c4a4b4a68155460c2e20e568d347d648d125ca2ecd893e8a943754"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2629,
+          1077
+        ],
+        "sha256": "80fa397ab621e675cc26e0b1c457764909a961bd8a1e75eb8093261b98223e21"
+      }
+    },
+    "C1": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/aerial-grey.jpg",
+      "rect": [
+        0.45,
+        0.17,
+        0.53,
+        0.41
+      ],
+      "feature": "Joined roof run and house massing",
+      "note": "Actual adjacent pair separated by a valley and coherent roof height. Palace terraces and rear skyline absent from this sample.",
+      "defects": [
+        "Actual adjacent pair separated by a valley and coherent roof height. Palace terraces and rear skyline absent from this sample."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        836,
+        0,
+        1254,
+        313
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          418,
+          313
+        ],
+        "sha256": "d0d8bccf1184d5fda1509b858d3c639b4ac944a6c526e7570bf87d242bf1da7c"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/aerial-grey.jpg",
+        "sha256": "69b1b283e1c2786356475b0645e85235c9df99c8454278b9aaa4af10475639c9",
+        "file": "sources/69b1b283e1c2786356475b0645e85235c9df99c8454278b9aaa4af10475639c9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        472,
+        133,
+        1029,
+        457
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          557,
+          324
+        ],
+        "sha256": "c592be64f76e27b7ab774dab7087621ce3c679cf6585fec2a1849a892dafcec2"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2629,
+          1110
+        ],
+        "sha256": "280c1fd5c3c6a72e8b4e30031812cdf8bcbb2d682bc8780763b28d614df4d36e"
+      }
+    },
+    "D1": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+      "rect": [
+        0.44,
+        0.01,
+        0.55,
+        0.42
+      ],
+      "feature": "Quay lifting crane and distant skyline",
+      "note": "Actual guard and timber roof at planned side; crane, rigging sweep, ship and distant towers absent.",
+      "defects": [
+        "Actual guard and timber roof at planned side; crane, rigging sweep, ship and distant towers absent."
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1254,
+        0,
+        1672,
+        313
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          418,
+          313
+        ],
+        "sha256": "f39237f0b55f525832e8dcd4721f2695e62391789edac1490a922420b54abb23"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+        "sha256": "6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9",
+        "file": "sources/6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        462,
+        7,
+        1040,
+        339
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          578,
+          332
+        ],
+        "sha256": "2fa24991e7e5c17302636cc9395d16385420701946f3a76e27c79bd7d137d18f"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2629,
+          1134
+        ],
+        "sha256": "468f64f104d1cf886baff24a2eb2fc32937db6bcb0628ec8430ec1ec85c17f72"
+      }
+    },
+    "A2": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+      "rect": [
+        0.01,
+        0.32,
+        0.37,
+        0.57
+      ],
+      "feature": "Stone post foot and wooden grille",
+      "note": "Actual stone collar with green stained masonry and two horizontal bars. Study deeper aged individual blocks, pegs, mouldings and amber lattice; base too small and regular.",
+      "defects": [
+        "Actual stone collar with green stained masonry and two horizontal bars. Study deeper aged individual blocks, pegs, mouldings and amber lattice; base too small and regular."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        313,
+        418,
+        627
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "2dfd9ed369f0a607d28923fde40710f20d4fbabf170fb4e82d15d7db1f0bfad5"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+        "sha256": "35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5",
+        "file": "sources/35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        10,
+        251,
+        399,
+        701
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          389,
+          450
+        ],
+        "sha256": "f1cfae430dcf559c8659a4ed3421f2b47236eb63350703fa7e1737591c16f8bf"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2577,
+          1138
+        ],
+        "sha256": "0a1ac2cfb55572f5d689aa6d4f185ba65234f60154c6b68f82a6a6726d09210c"
+      }
+    },
+    "B2": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/court-grey.jpg",
+      "rect": [
+        0.01,
+        0.18,
+        0.56,
+        0.7
+      ],
+      "feature": "Cargo doorway and actual interior arrival",
+      "note": "Actual cargo bore through the timber wall and unobstructed threshold indoors. Native leaves, cargo, hanging lamp, deeper hardware and working interior not present.",
+      "defects": [
+        "Actual cargo bore through the timber wall and unobstructed threshold indoors. Native leaves, cargo, hanging lamp, deeper hardware and working interior not present."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        418,
+        313,
+        836,
+        627
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "ae49bd205ff1af6d68fe74a4b97cb2ad8f34f1a72936b3a492fa4cfda700459f"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/court-grey.jpg",
+        "sha256": "97f45acf066e3ef9c8c917e98fc8bc786c604112da007f11f68aa531c6f21b7f",
+        "file": "sources/97f45acf066e3ef9c8c917e98fc8bc786c604112da007f11f68aa531c6f21b7f.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        10,
+        141,
+        599,
+        693
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          589,
+          552
+        ],
+        "sha256": "97cafb29e64e424ae344aa0a30cd71a5d6aa83dcd3d2381e22c3049a84f86283"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "6c78d54a5fd8ac133ad69085c66cd78c840849fef73a85d01a3852759f6a8cc9"
+      }
+    },
+    "C2": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/join-grey.jpg",
+      "rect": [
+        0.32,
+        0.1,
+        0.61,
+        0.7
+      ],
+      "feature": "Door, posts and frontage rhythm",
+      "note": "Actual lintel and doorway alternating grille bays. Reference full door, amber glazing, moulded fascia, rope fittings, flower pots, trade goods and shaded recesses remain unresolved.",
+      "defects": [
+        "Actual lintel and doorway alternating grille bays. Reference full door, amber glazing, moulded fascia, rope fittings, flower pots, trade goods and shaded recesses remain unresolved."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        836,
+        313,
+        1254,
+        627
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "217cfa11774b2a6a5a4dce120e2a25e85316bc5e4d27810f0d203f265ae9b5e5"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/join-grey.jpg",
+        "sha256": "d5d5305cded9433892961ddb70695beb11edc7f9052bceaae872fcec40520703",
+        "file": "sources/d5d5305cded9433892961ddb70695beb11edc7f9052bceaae872fcec40520703.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        336,
+        78,
+        977,
+        630
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          641,
+          552
+        ],
+        "sha256": "16f783ea2441baeb8aad65b4b100d166681278fec82cd7abc7e10608c1d3a0c2"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "c5f0d3d22b30460f24a6926a4eb865731207ff7ccf2839378cd57db943c714db"
+      }
+    },
+    "D2": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+      "rect": [
+        0.35,
+        0.21,
+        0.64,
+        0.4
+      ],
+      "feature": "Rail structure and post collars",
+      "note": "Actual continued handrail and wrapped iron straps at physical deck edge. Study richer curved timber ends and bound fitting; working crane and loading cargo absent.",
+      "defects": [
+        "Actual continued handrail and wrapped iron straps at physical deck edge. Study richer curved timber ends and bound fitting; working crane and loading cargo absent."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1254,
+        313,
+        1672,
+        627
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "6d35caded488fcd27748647bf408e3cf4d66e7d359a09ff40640ef61e824213e"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+        "sha256": "6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9",
+        "file": "sources/6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        367,
+        165,
+        1040,
+        481
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          673,
+          316
+        ],
+        "sha256": "b8703bbf1a1f3f32927016c08cd45d0d83a5341a8f30ebdeb25f7d7ee641fca3"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2629,
+          1086
+        ],
+        "sha256": "68687d4b39ab01bc5af206ec5553c286dca713071d18ea308d4e3cb7ad2307ea"
+      }
+    },
+    "A3": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/join-grey.jpg",
+      "rect": [
+        0.01,
+        0.58,
+        0.48,
+        0.41
+      ],
+      "feature": "Wood plank tread and threshold edge",
+      "note": "Continuous boards and staggered joints. Study stronger isolated broken board repairs, varied end-grain and damp grime in seams; our grain repetitive.",
+      "defects": [
+        "Continuous boards and staggered joints. Study stronger isolated broken board repairs, varied end-grain and damp grime in seams; our grain repetitive."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        627,
+        418,
+        941
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "54c92a1be99b5f21f9951ef5842272ff2dc1ff9e72672846477eeb65bbbc460a"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/join-grey.jpg",
+        "sha256": "d5d5305cded9433892961ddb70695beb11edc7f9052bceaae872fcec40520703",
+        "file": "sources/d5d5305cded9433892961ddb70695beb11edc7f9052bceaae872fcec40520703.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        10,
+        456,
+        515,
+        780
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          505,
+          324
+        ],
+        "sha256": "7c955f2456d99e8933f0726eea6440e7ab4befbcbbdc8ddefb8a2f27ce9b3e25"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2629,
+          1110
+        ],
+        "sha256": "9064b518cf0b14f2a4ccfa737f8aca4928290bf82d4fd0d6acd61a9dfb5baa25"
+      }
+    },
+    "B3": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+      "rect": [
+        0.23,
+        0.59,
+        0.73,
+        0.4
+      ],
+      "feature": "Clear working deck and worn grain",
+      "note": "Large walkable deck has measured actual seams and joints. Reference richer localized patch repairs and blended wet wear; actual grain too uniform.",
+      "defects": [
+        "Large walkable deck has measured actual seams and joints. Reference richer localized patch repairs and blended wet wear; actual grain too uniform."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        418,
+        627,
+        836,
+        941
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "6e9bf6190efa4415fc7dcc6ad6c48a0e42e92ee9b3180558420e2a1e0f601872"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/walk-grey.jpg",
+        "sha256": "35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5",
+        "file": "sources/35a6f78bff48ab61c6188bce4a95df11bb81cd168e3f337fc692cb0f241f9ee5.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        241,
+        464,
+        1008,
+        780
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          767,
+          316
+        ],
+        "sha256": "f81de1d142338176403ac66af95ce53209db5d90f65eb1cd212793214edc0ba7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2629,
+          1086
+        ],
+        "sha256": "0702057658bb2bc945a8f8847c03415e22ab47413b2d778dfb293344718899cd"
+      }
+    },
+    "C3": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+      "rect": [
+        0.05,
+        0.43,
+        0.68,
+        0.31
+      ],
+      "feature": "Deck edge, joist depth and bracket",
+      "note": "Actual platform end grain, beam and physically seated braces. Study varied fascia scars, hewn joist ends and peg fastenings; actual ends boxy.",
+      "defects": [
+        "Actual platform end grain, beam and physically seated braces. Study varied fascia scars, hewn joist ends and peg fastenings; actual ends boxy."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        836,
+        627,
+        1254,
+        941
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "08fbce3d11e78b83b6ac6aec2ad5f5c4d4b4663c00f39ba09f85e8a152517e86"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+        "sha256": "6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9",
+        "file": "sources/6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        52,
+        338,
+        767,
+        583
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          715,
+          245
+        ],
+        "sha256": "b3df752657f4ac3c4bb2d51d9b60ab1fbf5b0af42dc4c8fc6b12a206103e35c7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1080
+        ],
+        "sha256": "915d6c4186a169ff1c972128054fc4eb4714e531b55741f76653b02aa5352039"
+      }
+    },
+    "D3": {
+      "image": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+      "rect": [
+        0.14,
+        0.55,
+        0.7,
+        0.44
+      ],
+      "feature": "Driven posts and dry-bank stone heads",
+      "note": "Actual fitted tiered masonry foot and diagonal timber braces carried to surveyed bed. Reference rough varied masonry, algae, wet strand and puddling; replay earth lacks surface water/material detail.",
+      "defects": [
+        "Actual fitted tiered masonry foot and diagonal timber braces carried to surveyed bed. Reference rough varied masonry, algae, wet strand and puddling; replay earth lacks surface water/material detail."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1254,
+        627,
+        1672,
+        941
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          418,
+          314
+        ],
+        "sha256": "10d7e562b36aaf6acacfcce3c56e8f9983dd9335a3202b72047dd90356a84333"
+      },
+      "source": {
+        "path": "/workspace/scratch/73a92b269f6a/buildtmp/quay22/publish/cities/thorn/research/Physical/quay/bank-grey.jpg",
+        "sha256": "6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9",
+        "file": "sources/6cc3958f68312de01eb960767de2584a33cd7175d9463de264c1ee76e20f9fe9.jpeg",
+        "size": [
+          1050,
+          787
+        ]
+      },
+      "actualBox": [
+        147,
+        432,
+        882,
+        780
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          735,
+          348
+        ],
+        "sha256": "6bc645b19c57248bf073a73866c6d1545f00898014e7ec106939287c0badf73e"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "18263b9d8f7314e29cc1be7469ce780663a26487eed295b20c327de3fbb6469f"
+      }
+    }
+  },
+  "missing": [
+    "D1"
+  ],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 11,
+    "missing": 1
+  }
+}

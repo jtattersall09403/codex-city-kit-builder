@@ -7,7 +7,7 @@ import unittest
 from functools import partial
 import numpy as np
 from test_factor_back import streams,cast
-from palace_tier import tier,pylon,stair_dimensions,STAIR_WIDTH,WALL,profile
+from palace_tier import tier,pylon,stair_dimensions,STAIR_WIDTH,WALL,profile,_arch,_rail
 from streets import leaf
 import headroom
 
@@ -97,6 +97,39 @@ class PalaceTier(unittest.TestCase):
             # Physical guard at exposed rear, not just visual lattice.
             q=np.array([[W/2-1.2,D-.57,H],[W/2-1.2,D+.45,H]])
             self.assertTrue(headroom.test(t,*q,bottom=.055))
+
+    def test_fanlights_pylon_belts_and_rail_apertures(self):
+        # Cut head glazing outside the former triangular backing at one
+        # station. Both visible meshes seat the pane in the deep reveal.
+        spring,peak=profile(H)
+        z=2.45;x=-7.2+.66*_arch(z,1.03,spring,peak)
+        for mode in ('near','mid'):
+            distance=cast(self.tier[mode],[[x,-1,z]],[0,1,0])[0]
+            self.assertTrue(1.53<distance<1.61,float(distance))
+        # The side belt is actually cut against the battered face.
+        # A ray to one diamond detects the 50–59mm facing projection;
+        # a control ray above the strip has no raised geometry.
+        body_top=9.57+15.3-11.694;center=body_top*.40
+        taper=(8.6/2-.09-1.99)/body_top
+        batter=(5.7-3.5-.54)/(2*body_top)
+        a=.27+batter*(center+.20)-.04;b=5.7-a
+        y=a+(b-a)/max(1,round((b-a)/.40))*.5
+        for sign in (-1,1):
+            p=np.array([[sign*4.6,y,center],[sign*4.6,y,center+.29]])
+            for mode in ('near','mid'):
+                distance=cast(self.crown[mode],p,[-sign,0,0])
+                projection=4.6-distance-(8.6/2-.09-taper*p[:,2])
+                self.assertTrue(.04<projection[0]<.07,projection)
+                self.assertLess(abs(projection[1]),.006)
+        # The two X panels have real apertures in both visible cuts;
+        # the guard's watertight collision remains continuous.
+        rail=streams(_rail,(-.86,0),(.86,0),0,key='PalaceRail')
+        stations=[[-.355,-1,.506],[.355,-1,.506],[-.60,-1,.506],[.60,-1,.506]]
+        for mode in ('near','mid'):
+            rays=cast(rail[mode],stations,[0,1,0])
+            self.assertTrue(np.all((.88<rays[:2]) & (rays[:2]<.96)),rays)
+            self.assertTrue(np.isinf(rays[2:]).all(),rays)
+        np.testing.assert_allclose(cast(rail['collision'],stations,[0,1,0]),.83,atol=.005)
 
     def test_invalid_envelopes(self):
         from fabric import Fabric

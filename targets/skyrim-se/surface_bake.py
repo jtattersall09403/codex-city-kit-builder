@@ -29,7 +29,7 @@ HERE=Path(__file__).resolve().parent
 MATS=Path('materials')
 CACHE=Path('survey/surface-bake')
 SCHEMA=1
-CUTOUT='leafcards'
+CUTOUTS=('leafcards','ricecards')
 THRESHOLD=128
 NATIVE=(2048,4096)
 
@@ -88,7 +88,7 @@ def _tools(audit):
 def _inputs(key):
     files=[key+'.png',key+'_n.png',key+'_r.png']
     alpha=MATS/(key+'_a.png')
-    if key==CUTOUT:
+    if key in CUTOUTS:
         files.append(alpha.name)
     meta={}
     for name in files:
@@ -187,7 +187,7 @@ def _emit(dds,stage,key,normal):
 
 def _stamp(key,normal,inputs,profile,polish,versions):
     name=key+('_n' if normal else '')+'.dds'
-    code='DXT5' if normal or key==CUTOUT else 'DXT1'
+    code='DXT5' if normal or key in CUTOUTS else 'DXT1'
     deps={n:v for n,v in inputs.items() if (n in (key+'_n.png',key+'_r.png'))==normal}
     recipe={k:v for k,v in versions.items() if k!='finish'}
     if normal:
@@ -220,7 +220,7 @@ def _verify_one(key,finish,versions,directory,staged):
         record=before['maps'][name]
         if record['fingerprint']!=stamp:
             return name+' recipe changed'
-        if key==CUTOUT and not normal and not _cutout_proven(record):
+        if key in CUTOUTS and not normal and not _cutout_proven(record):
             return name+' cutout differs or lacks base-level evidence'
         if not (directory/name).is_file() or _digest(directory/name)!=record['sha256']:
             return name+' missing or changed'
@@ -272,7 +272,7 @@ def _one(key,dds,bc,versions):
     # The two maps stage together. Failed validation leaves published bytes intact.
     with tempfile.TemporaryDirectory(dir=dds.out) as tmp:
         for normal in (False,True):
-            cutout=not normal and key==CUTOUT
+            cutout=not normal and key in CUTOUTS
             name,code,deps,stamp=_stamp(key,normal,inputs,profile,polish,versions)
             dest=dds.out/name
             previous=before.get('maps',{}).get(name,{})
@@ -369,12 +369,11 @@ if __name__=='__main__':
     mode.add_argument('--verify',action='store_true',help='Gate game transfer without writing files')
     args=parser.parse_args()
     keys=args.keys or json.loads((MATS/'index.json').read_bytes())
+    if not args.keys:
+        sys.path.insert(0,str(HERE if (HERE/'leaf_transfer.py').exists() else HERE.parents[1]/'kits/materials'))
+        import leaf_transfer
+        keys=sorted(set(keys)|leaf_transfer.installed_keys())
     if args.verify:
-        if not args.keys:
-            sys.path.insert(0,str(HERE if (HERE/'leaf_transfer.py').exists() else HERE.parents[1]/'kits/materials'))
-            import leaf_transfer
-            if leaf_transfer.installed():
-                keys=sorted(set(keys)|{CUTOUT})
         try:
             print(_encode(verify(keys)).decode())
         except ValueError as error:

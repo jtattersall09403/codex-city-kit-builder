@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/rice-mixed23/source/mixed_proof.py", line 162, in <module>
+    run(q.parse_args())
+  File "/workspace/scratch/73a92b269f6a/buildtmp/rice-mixed23/source/mixed_proof.py", line 130, in run
+    assert h==sha(args.previous/'Data/textures/Argonia/Gideon'/oldname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

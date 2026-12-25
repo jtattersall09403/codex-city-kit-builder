@@ -95,3 +95,14 @@ def test_a_bare_room_is_not_pictured(tmp_path):
     (d / 'rooms/Hut/room.json').write_text('{}')
     assert 'stands bare' in handover.not_shown(d, 'Hut')[0]
     assert handover.main(['add', str(d), '--picture', 'a.jpg', '--room', 'Hut']) == 1
+
+
+def test_an_outdoor_space_is_written_about_the_worlds_axes(tmp_path):
+    import json
+    from unittest.mock import patch
+    for name, turn in (('Yard', -.1), ('Well', -0.0)):
+        d = tmp_path / 'cities/x/draft/outdoors' / name
+        d.mkdir(parents=True)
+        (d / 'room.json').write_text(json.dumps(dict(turn=turn)))
+    with patch.object(F, 'ROOT', tmp_path):
+        assert [r.split(':')[0] for r in F.turned('x')] == ['Yard']

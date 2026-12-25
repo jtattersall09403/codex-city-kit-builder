@@ -1,0 +1,497 @@
+{
+  "nativeCollisionBounds": {
+    "FieldCrossGradeW200C48SP0H121142857": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.026265959773257075,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.7876461144705758e-08,
+      "collisionTriangles": 72
+    },
+    "FieldCrossGradeW200C48SP0H118285714": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.025663794821452424,
+      "aboveDeck": 0,
+      "belowGradeBed": 0,
+      "collisionTriangles": 72
+    },
+    "FieldCrossGradeW200C48SP0H115428571": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.02506043905539057,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.0197986899385114e-10,
+      "collisionTriangles": 72
+    },
+    "FieldCrossGradeW200C48SP0H112571429": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.024455874258332067,
+      "aboveDeck": 0,
+      "belowGradeBed": 0,
+      "collisionTriangles": 72
+    },
+    "FieldCrossGradeW200C48SP0H109714286": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.02385008455099147,
+      "aboveDeck": 0,
+      "belowGradeBed": 4.940453102175724e-09,
+      "collisionTriangles": 72
+    },
+    "FieldCrossGradeW200C48SP0H53000000": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.01162737696828331,
+      "aboveDeck": 0,
+      "belowGradeBed": 3.727846920043021e-10,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW200C48SP0H49666667": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.010899751845154126,
+      "aboveDeck": 0,
+      "belowGradeBed": 3.5103623896581837e-09,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW200C48SP0H46333333": {
+      "outerXOverhang": 1.8190592476763356e-08,
+      "planMouthOverhang": 0.010171440552575461,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.3888259431382721e-08,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW200C85SP0H58125000": {
+      "outerXOverhang": 1.928582782362298e-08,
+      "planMouthOverhang": 0.012744462620693175,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.7660163331711942e-08,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW300C85SN525507097H85364401": {
+      "outerXOverhang": 6.248941364361826e-09,
+      "planMouthOverhang": 0.03545029773515096,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.6319233575590175e-08,
+      "collisionTriangles": 1080
+    },
+    "FieldCrossGradeW180C85SP0H32769231": {
+      "outerXOverhang": 1.928582782362298e-08,
+      "planMouthOverhang": 0.007999654433368142,
+      "aboveDeck": 0,
+      "belowGradeBed": 0,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW200C85SP0H1000000": {
+      "outerXOverhang": 1.928582782362298e-08,
+      "planMouthOverhang": 0.00022003462820174846,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.062917431848831e-08,
+      "collisionTriangles": 48
+    },
+    "FieldCrossGradeW280C85SP0H1400000": {
+      "outerXOverhang": 1.928582782362298e-08,
+      "planMouthOverhang": 0.00022000089189799787,
+      "aboveDeck": 0,
+      "belowGradeBed": 1.0652271176248007e-08,
+      "collisionTriangles": 48
+    }
+  },
+  "wholeMouths": [
+    {
+      "ordinal": 0,
+      "water": 38,
+      "wholeMouthGradeError": 1.4285816973824694e-10,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.42857142857142855,
+        0.7142857142857143
+      ]
+    },
+    {
+      "ordinal": 1,
+      "water": 41,
+      "wholeMouthGradeError": 2.857145631196545e-10,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.42857142857142855,
+        0.7142857142857143
+      ]
+    },
+    {
+      "ordinal": 2,
+      "water": 44,
+      "wholeMouthGradeError": 4.2857184467948173e-10,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.42857142857142855,
+        0.7142857142857143
+      ]
+    },
+    {
+      "ordinal": 3,
+      "water": 47,
+      "wholeMouthGradeError": 4.2857184467948173e-10,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.42857142857142855,
+        0.7142857142857143
+      ]
+    },
+    {
+      "ordinal": 4,
+      "water": 50,
+      "wholeMouthGradeError": 2.857145631196545e-10,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.42857142857142855,
+        0.7142857142857143
+      ]
+    },
+    {
+      "ordinal": 5,
+      "water": 53,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    {
+      "ordinal": 6,
+      "water": 56,
+      "wholeMouthGradeError": 3.33333360913457e-10,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    {
+      "ordinal": 7,
+      "water": 59,
+      "wholeMouthGradeError": 3.33333360913457e-10,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    {
+      "ordinal": 8,
+      "water": 64,
+      "wholeMouthGradeError": 8.881784197001252e-16,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.09375,
+        0.15625
+      ]
+    },
+    {
+      "ordinal": 9,
+      "water": 65,
+      "wholeMouthGradeError": 1.0628697921788444e-10,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.25606073715309974,
+        0.40840080130843914
+      ]
+    },
+    {
+      "ordinal": 10,
+      "water": 66,
+      "wholeMouthGradeError": 2.3076918154174564e-10,
+      "invertDepthError": 5.551115123125783e-17,
+      "segmentFraction": [
+        0.0538461538461537,
+        0.10000000000000014
+      ]
+    },
+    {
+      "ordinal": 11,
+      "water": 69,
+      "wholeMouthGradeError": 8.881784197001252e-16,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.08333333333333333,
+        0.25
+      ]
+    },
+    {
+      "ordinal": 12,
+      "water": 70,
+      "wholeMouthGradeError": 0.0,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 13,
+      "water": 72,
+      "wholeMouthGradeError": 8.881784197001252e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.049999999999999524,
+        0.2833333333333338
+      ]
+    },
+    {
+      "ordinal": 14,
+      "water": 73,
+      "wholeMouthGradeError": 0.0,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 15,
+      "water": 74,
+      "wholeMouthGradeError": 8.881784197001252e-16,
+      "invertDepthError": 7.216449660063518e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 16,
+      "water": 76,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 17,
+      "water": 77,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 18,
+      "water": 78,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.049999999999999524,
+        0.2833333333333338
+      ]
+    },
+    {
+      "ordinal": 19,
+      "water": 79,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 20,
+      "water": 80,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 21,
+      "water": 81,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.049999999999999524,
+        0.2833333333333338
+      ]
+    },
+    {
+      "ordinal": 22,
+      "water": 82,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 23,
+      "water": 83,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 24,
+      "water": 85,
+      "wholeMouthGradeError": 0.0,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.4299999999999997,
+        0.5700000000000003
+      ]
+    },
+    {
+      "ordinal": 25,
+      "water": 86,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 26,
+      "water": 87,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 27,
+      "water": 88,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.75,
+        0.9166666666666666
+      ]
+    },
+    {
+      "ordinal": 28,
+      "water": 89,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 29,
+      "water": 91,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 30,
+      "water": 92,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 31,
+      "water": 93,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.7166666666666662,
+        0.9500000000000005
+      ]
+    },
+    {
+      "ordinal": 32,
+      "water": 94,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 33,
+      "water": 95,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 34,
+      "water": 97,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 35,
+      "water": 98,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.7166666666666662,
+        0.9500000000000005
+      ]
+    },
+    {
+      "ordinal": 36,
+      "water": 99,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 37,
+      "water": 100,
+      "wholeMouthGradeError": 4.440892098500626e-16,
+      "invertDepthError": 2.7755575615628914e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "ordinal": 38,
+      "water": 101,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.5,
+        0.6111111111111112
+      ]
+    },
+    {
+      "ordinal": 39,
+      "water": 103,
+      "wholeMouthGradeError": 2.220446049250313e-16,
+      "invertDepthError": 1.6653345369377348e-16,
+      "segmentFraction": [
+        0.45,
+        0.55
+      ]
+    }
+  ]
+}

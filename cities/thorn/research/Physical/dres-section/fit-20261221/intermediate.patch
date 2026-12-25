@@ -1,0 +1,54 @@
+--- a/kits/thornmarsh/dres_section.py
++++ b/kits/thornmarsh/dres_section.py
+@@ -2 +2 @@
+-from math import pi
++from math import pi, hypot
+@@ -24,0 +25,2 @@
++        B('madder', s*(1.6+r)/2, .137, 1.004, 1.6-r, .015, .043)
++        B('madder', s*(1.6+r)/2, .137, 2.818, 1.6-r, .015, .032)
+@@ -34,4 +36,9 @@
+-        f.slab('freestone', [(-.46,2.36),(.46,2.36),(.16,2.78),(.084,3.05),
+-                             (-.084,3.05),(-.16,2.78)], .208, .154)
+-        for mat, w, y in [('bronze',.161,.285),('glaze',.135,.297)]:
+-            f.slab(mat, [(0,2.61-w),(w,2.61),(0,2.61+w),(-w,2.61)], y,.018)
++        # The outer ring beds on the engaged jambs. A narrower radial
++        # key descends to the lintel instead of covering the arch with a panel.
++        f.arch('freestone',0,.20,2.49,.761,.112,.177,13,.207)
++        f.slab('patina',[(-.192,2.346),(.192,2.346),(.316,2.838),
++                         (.204,2.985),(-.204,2.985),(-.316,2.838)],.197,.205)
++        for mat,w,y in [('freestone',.276,.298),('bronze',.197,.326),
++                        ('patina',.162,.34),('glaze',.14,.353)]:
++            f.slab(mat, [(0,2.64-w),(w,2.64),(0,2.64+w),(-w,2.64)], y,
++                   .042 if mat=='freestone' else .024)
+@@ -54,2 +61,4 @@
+-        x = -W+i*3.2
+-        B('patina', x, 0, 2.875, .21, 2*(D-.09), .23, .009, True, as_course=False)
++        start = -W+i*3.2
++        # Keep the complete end capital inside the party-wall plane.
++        x = max(-W+.216, min(W-.216,start))
++        B('patina', x, 0, 2.875, .21, 2*(D-.09), .23, .009, False, as_course=False)
+@@ -56,0 +66 @@
++        f.hit(x,0,2.863,.274,2*(D-.12),.254)
+@@ -63,0 +74,5 @@
++                def shoulder(z,w,d):
++                    return [(-w,.096,z),(w,.096,z),(w,d,z),(-w,d,z)]
++                f.loft('patina',[shoulder(2.286,.060,.236),
++                                 shoulder(2.469,.088,.294),
++                                 shoulder(2.606,.136,.366)])
+@@ -65 +80 @@
+-        if x>W-.5:
++        if start>W-.5:
+@@ -70 +85 @@
+-            return x+1.6*(1+t), 3.27-.34*t*t
++            return start+1.6*(1+t), 3.27-.34*t*t
+@@ -78 +93,9 @@
+-        f.hit(x+1.6,0,3.335,3.2,2*D,.13)
++        # The flat top closes the haunches. Eight sloping hulls track
++        # the intrados. Offset along each segment normal by half depth.
++        f.hit(start+1.6,0,3.335,3.2,2*D,.13)
++        for j in range(8):
++            a,h = point(j*n//8)
++            b,k = point((j+1)*n//8)
++            scale = .051/hypot(b-a,k-h)
++            dx,dz = (h-k)*scale,(b-a)*scale
++            f.hit_beam((a+dx,0,h+dz),(b+dx,0,k+dz),.102,2*(D-.08))

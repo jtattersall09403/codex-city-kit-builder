@@ -1,0 +1,13 @@
+waiting for /workspace/shelf/first.json
+waiting for /tmp/dres-controls/rooms/HomeThorn_Ulvarys/room.json
+waiting for /tmp/dres-controls/rooms/HomeThorn_Riana/room.json
+Traceback (most recent call last):
+  File "/workspace/shelf/play.py", line 18, in <module>
+    shelf_trial.run(root)
+  File "/workspace/shelf/src/shelf_trial.py", line 168, in run
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelfCompact',.017,[7.1,2.1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shelf/src/shelf_trial.py", line 86, in run_one
+    if not base['clear']:raise ValueError(('stale or inconsistent room floor',base))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('stale or inconsistent room floor', {'shell': 'HomeThorn_Ulvarys', 'roomRevision': '7831879c539902e1ca32c45d09c23e689ca07d2fcbfc4c384d878b36ee033136', 'atlas': {'city.json': 'b7f904c9fff5f078e2f9acd743bdcd03c17321af384e59b9cff71c19aeba63e0', 'city0.bin': '972a38465cee936acd8d0c76c2a41bdc18773a1cde6399e3c7d381132a7c7477', 'city1.bin': '7840f68f584ce410b8f9d3b746d22c160e2efa1653b7ba4cf6bbdb023f3272b5'}, 'probes': 3840, 'nearFiredOrSmoked': 3658, 'midFiredOrSmoked': 3722, 'nearLostToFoundation': 0, 'materialSame': 3657, 'differentTileMaterial': 0, 'materialsNear': {'drift': 88, 'endgrain': 2, 'fired': 2660, 'oak': 64, 'patina': 28, 'smoked': 998}, 'materialsMid': {'drift': 88, 'fired': 2705, 'oak': 1, 'patina': 29, 'smoked': 1017}, 'maxHeightDelta_m': 0.0012252479791641235, 'maxUVRepeatDelta': 0.0016075819730758667, 'uvRepeatMedian': 0.00014328956604003906, 'uvRepeat95': 0.0008643090724945068, 'clear': False})

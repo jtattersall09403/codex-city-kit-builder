@@ -1,0 +1,268 @@
+{
+ "shell": "RushWalk",
+ "title": "RushWalk",
+ "outdoors": true,
+ "world": [
+  207524.5,
+  161175.0,
+  169.4
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the mat weavers",
+ "arrival": [
+  18.984,
+  -1.385,
+  0.027,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Coldbrine",
+   "kind": "way in",
+   "position": [
+    19.981,
+    -1.458,
+    0.027,
+    0.0
+   ],
+   "arrival": [
+    18.984,
+    -1.385,
+    0.027,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltCourt",
+   "kind": "way in",
+   "position": [
+    -15.923,
+    13.356,
+    -0.012,
+    0.0
+   ],
+   "arrival": [
+    -15.157,
+    12.713,
+    -0.012,
+    0.0
+   ]
+  },
+  {
+   "slot": "MillAlley",
+   "kind": "way in",
+   "position": [
+    2.197,
+    -2.991,
+    0.038,
+    0.0
+   ],
+   "arrival": [
+    1.605,
+    -2.185,
+    0.038,
+    0.0
+   ]
+  },
+  {
+   "slot": "LowerPass",
+   "kind": "way in",
+   "position": [
+    -12.106,
+    5.134,
+    -0.006,
+    0.0
+   ],
+   "arrival": [
+    -11.185,
+    4.744,
+    -0.006,
+    0.0
+   ]
+  },
+  {
+   "slot": "ReedEnd",
+   "kind": "way in",
+   "position": [
+    -0.669,
+    -6.298,
+    0.051,
+    0.0
+   ],
+   "arrival": [
+    -0.563,
+    -5.304,
+    0.051,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    2.102,
+    -4.155,
+    0.841,
+    3.9765
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier1",
+   "position": [
+    0.233,
+    -3.299,
+    0.519,
+    3.9765
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.22
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier2",
+   "position": [
+    0.011,
+    -3.098,
+    0.759,
+    3.9765
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    19.866,
+    -2.795,
+    0.829,
+    3.4633
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    16.168,
+    -4.108,
+    0.055,
+    0.3508
+   ],
+   "extent": [
+    1.55,
+    0.78,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "rugs-1",
+   "position": [
+    6.065,
+    -4.397,
+    0.079,
+    2.9442
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "rugs-2",
+   "position": [
+    13.668,
+    -3.183,
+    0.07,
+    3.3895
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "deep-basket-1-spot",
+   "position": [
+    -2.969,
+    -1.184,
+    0.014,
+    2.3086
+   ],
+   "extent": [
+    0.51,
+    0.67,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.79,
+    -7.9,
+    0.0
+   ],
+   "hi": [
+    23.14,
+    14.38,
+    4.0
+   ],
+   "floor": 173.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the mat weavers",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "the mat weavers",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

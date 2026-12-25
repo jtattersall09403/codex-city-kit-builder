@@ -30,7 +30,7 @@ def fixture(b):
 class ThornRooms(unittest.TestCase):
     def setUp(self):
         self.plot=dict(id='Turn',style='reed',w=3,d=2,levels=1,x=5.23,y=-7.21,z=2.12,a=.518)
-        self.jobs=json.loads((ROOT/'cities/thorn/plan.json').read_text())['buildings']
+        self.jobs=json.loads((ROOT/'tests/fixtures/thorn-compact.json').read_text())['buildings']
 
     def test_survey_all(self):
         slots=set()

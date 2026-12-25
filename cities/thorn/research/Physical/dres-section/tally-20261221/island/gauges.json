@@ -1,0 +1,2985 @@
+{
+ "revision": "88bd42e750604a6b4e061170da50190796adadb2aad47e988e6d47073f1e16bd",
+ "reference": [
+  "DresLedgerCounter",
+  2.88,
+  -1.6,
+  0.010415351688861848,
+  -1.5707963267948966,
+  "Canal25",
+  1,
+  1,
+  1
+ ],
+ "radius": 0.45714285714285713,
+ "height": 1.8285714285714285,
+ "route": [
+  [
+   2.026,
+   -1.6,
+   0.010415351688861848
+  ],
+  [
+   2.026,
+   -0.2,
+   0.014
+  ],
+  [
+   3.84,
+   -0.2,
+   0.014
+  ],
+  [
+   3.84,
+   -1.6,
+   0.014
+  ],
+  [
+   3.93,
+   -1.6,
+   0.014
+  ]
+ ],
+ "objects": [
+  "reserves/0/household chest",
+  "reserves/2/single bed"
+ ],
+ "routeLength": 4.704004589172306,
+ "scope": "Local metres. Physical access and distance only. No reach animation, activation, owner, or NPC.",
+ "streams": {
+  "0": {
+   "westEdge": 3.2389161586761475,
+   "eastEdge": 4.444967746734619,
+   "width": 1.2060515880584717,
+   "excessWidth": 0.2917658737727574,
+   "rearBodyMargin": 0.05782488959176185,
+   "reach": {
+    "sill": {
+     "target": [
+      4.445906639099121,
+      -1.6,
+      1.165
+     ],
+     "material": "freestone",
+     "horizontalFromRear": 0.5159066390991209,
+     "straightFrom1p5AboveRear": 0.6228648812275024
+    },
+    "rod": {
+     "target": [
+      4.563693046569824,
+      -1.42,
+      2.12
+     ],
+     "material": "bronze",
+     "horizontalFromRear": 0.6587616240120133,
+     "straightFrom1p5AboveRear": 0.8950993672609457
+    },
+    "lowerCord": {
+     "target": [
+      4.56187105178833,
+      -1.59,
+      1.691
+     ],
+     "material": "cord",
+     "horizontalFromRear": 0.6319501769032827,
+     "straightFrom1p5AboveRear": 0.6562697814832634
+    },
+    "upperCord": {
+     "target": [
+      4.56187105178833,
+      -1.59,
+      1.887
+     ],
+     "material": "cord",
+     "horizontalFromRear": 0.6319501769032827,
+     "straightFrom1p5AboveRear": 0.733818796494128
+    }
+   },
+   "boxGauge": {
+    "samples": 41,
+    "baseAbovePath": 0.025,
+    "extent": [
+     0.916,
+     0.916,
+     1.8
+    ],
+    "blocked": []
+   },
+   "empty": {
+    "triangles": 33190,
+    "spans": 25712,
+    "public": {
+     "islands": 4,
+     "arrivalSpans": 11365
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -3.14286,
+        -1.94286,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.168
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.48571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.71429,
+        -0.22857,
+        0.01429
+       ],
+       [
+        3.82857,
+        -0.51429,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.746
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2253,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.006
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": 0.0018
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": 0.0007
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.003
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 37,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 55,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 61,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       3.84,
+       -0.3167,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   },
+   "occupied": {
+    "triangles": 33214,
+    "spans": 24168,
+    "public": {
+     "islands": 3,
+     "arrivalSpans": 9822
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.48571,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.6,
+        -1.25714,
+        0.01429
+       ],
+       [
+        -2.11429,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.234
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.48571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.71429,
+        -0.22857,
+        0.01429
+       ],
+       [
+        3.82857,
+        -0.51429,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.746
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2253,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.006
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": 0.0018
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": 0.0007
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.003
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 39,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 56,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 61,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       3.84,
+       -0.3167,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   }
+  },
+  "1": {
+   "westEdge": 3.2330005168914795,
+   "eastEdge": 4.445052623748779,
+   "width": 1.2120521068572998,
+   "excessWidth": 0.29776639257158555,
+   "rearBodyMargin": 0.05790976660592201,
+   "reach": {
+    "sill": {
+     "target": [
+      4.445969104766846,
+      -1.6,
+      1.165
+     ],
+     "material": "freestone",
+     "horizontalFromRear": 0.5159691047668455,
+     "straightFrom1p5AboveRear": 0.622916621285626
+    },
+    "rod": {
+     "target": [
+      4.563774108886719,
+      -1.42,
+      2.12
+     ],
+     "material": "bronze",
+     "horizontalFromRear": 0.6588396019481177,
+     "straightFrom1p5AboveRear": 0.8951567578335955
+    },
+    "lowerCord": {
+     "target": [
+      4.563453674316406,
+      -1.59,
+      1.691
+     ],
+     "material": "cord",
+     "horizontalFromRear": 0.6335326017695976,
+     "straightFrom1p5AboveRear": 0.6577937043670724
+    },
+    "upperCord": {
+     "target": [
+      4.561855316162109,
+      -1.59,
+      1.887
+     ],
+     "material": "cord",
+     "horizontalFromRear": 0.6319344432473348,
+     "straightFrom1p5AboveRear": 0.7338052470256117
+    }
+   },
+   "boxGauge": {
+    "samples": 41,
+    "baseAbovePath": 0.025,
+    "extent": [
+     0.916,
+     0.916,
+     1.8
+    ],
+    "blocked": []
+   },
+   "empty": {
+    "triangles": 11964,
+    "spans": 25690,
+    "public": {
+     "islands": 4,
+     "arrivalSpans": 11343
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -3.14286,
+        -1.94286,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.168
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.48571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.71429,
+        -0.22857,
+        0.01429
+       ],
+       [
+        3.82857,
+        -0.51429,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.746
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2253,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.006
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": 0.0017
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": 0.0007
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.0031
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 37,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 55,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 61,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       3.84,
+       -0.3167,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   },
+   "occupied": {
+    "triangles": 11988,
+    "spans": 24149,
+    "public": {
+     "islands": 3,
+     "arrivalSpans": 9803
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.48571,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.6,
+        -1.25714,
+        0.01429
+       ],
+       [
+        -2.11429,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.234
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.48571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.71429,
+        -0.22857,
+        0.01429
+       ],
+       [
+        3.82857,
+        -0.51429,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.746
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2253,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.006
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": 0.0017
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": 0.0007
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.0031
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 39,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 56,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 61,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.0206
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       3.84,
+       -0.3167,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   }
+  },
+  "collision": {
+   "westEdge": 3.2260000705718994,
+   "eastEdge": 4.446000099182129,
+   "width": 1.2200000286102295,
+   "excessWidth": 0.30571431432451524,
+   "rearBodyMargin": 0.05885724203927162,
+   "reach": {
+    "sill": {
+     "target": [
+      4.446000099182129,
+      -1.6,
+      1.165
+     ],
+     "material": "collision",
+     "horizontalFromRear": 0.5160000991821287,
+     "straightFrom1p5AboveRear": 0.6229422945634424
+    }
+   },
+   "boxGauge": {
+    "samples": 41,
+    "baseAbovePath": 0.025,
+    "extent": [
+     0.916,
+     0.916,
+     1.8
+    ],
+    "blocked": []
+   },
+   "empty": {
+    "triangles": 2820,
+    "spans": 26116,
+    "public": {
+     "islands": 4,
+     "arrivalSpans": 11769
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -3.14286,
+        -1.94286,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.168
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.54286,
+        -0.17143,
+        0.01429
+       ],
+       [
+        3.77143,
+        -0.4,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.68
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2322,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.017
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": -0.009
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": -0.0104
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 37,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 55,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 60,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       2.026,
+       -0.2,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   },
+   "occupied": {
+    "triangles": 2844,
+    "spans": 24497,
+    "public": {
+     "islands": 3,
+     "arrivalSpans": 10151
+    },
+    "ok": true,
+    "issues": [],
+    "routes": {
+     "arrival": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0331,
+      "at": [
+       0.0,
+       -2.0,
+       0.0143
+      ],
+      "path": [
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ]
+      ],
+      "group": "public",
+      "length": 0.0
+     },
+     "centre": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0037,
+      "at": [
+       0.0,
+       0.0,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.01429
+       ],
+       [
+        0.0,
+        0.0,
+        0.018
+       ]
+      ],
+      "group": "public",
+      "length": 2.037
+     },
+     "resident access": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0188,
+      "at": [
+       -3.2,
+       -0.9714,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.48571,
+        -2.0,
+        0.01429
+       ],
+       [
+        -1.6,
+        -1.25714,
+        0.01429
+       ],
+       [
+        -2.11429,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.8,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.97143,
+        0.01429
+       ],
+       [
+        -3.2,
+        -0.99,
+        0.017
+       ]
+      ],
+      "group": "public",
+      "length": 4.234
+     },
+     "wake": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0078,
+      "at": [
+       3.2,
+       1.3143,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        1.65714,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.05714,
+        -0.22857,
+        0.01429
+       ],
+       [
+        2.34286,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        -0.05714,
+        0.01429
+       ],
+       [
+        2.85714,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.02857,
+        0.01429
+       ],
+       [
+        3.2,
+        1.31429,
+        0.01429
+       ],
+       [
+        3.2,
+        1.32,
+        0.009
+       ]
+      ],
+      "group": "public",
+      "length": 6.148
+     },
+     "west": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0263,
+      "at": [
+       2.0,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.0,
+        -1.6,
+        0.01429
+       ],
+       [
+        2.026,
+        -1.6,
+        0.01042
+       ]
+      ],
+      "group": "public",
+      "length": 2.459
+     },
+     "rear": {
+      "reached": true,
+      "connected": true,
+      "error": 0.0129,
+      "at": [
+       3.9429,
+       -1.6,
+       0.0143
+      ],
+      "path": [
+       [
+        -0.0,
+        -2.028,
+        0.032
+       ],
+       [
+        0.0,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -2.0,
+        0.01429
+       ],
+       [
+        1.54286,
+        -0.85714,
+        0.01429
+       ],
+       [
+        2.28571,
+        -0.11429,
+        0.01429
+       ],
+       [
+        3.54286,
+        -0.17143,
+        0.01429
+       ],
+       [
+        3.77143,
+        -0.4,
+        0.01429
+       ],
+       [
+        3.82857,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.94286,
+        -1.6,
+        0.01429
+       ],
+       [
+        3.93,
+        -1.6,
+        0.014
+       ]
+      ],
+      "group": "public",
+      "length": 6.68
+     }
+    },
+    "corridors": {
+     "northTurn": {
+      "continuous": true,
+      "spans": 2322,
+      "worst": [
+       3.114,
+       -0.2,
+       0.014
+      ],
+      "offset": 0.0403
+     }
+    },
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       0.0,
+       0.0,
+       0.018
+      ],
+      "missing": 0,
+      "floorError": -0.018
+     },
+     "resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       -3.2,
+       -0.99,
+       0.017
+      ],
+      "missing": 0,
+      "floorError": -0.017
+     },
+     "wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.2,
+       1.32,
+       0.009
+      ],
+      "missing": 0,
+      "floorError": -0.009
+     },
+     "west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       2.026,
+       -1.6,
+       0.0104
+      ],
+      "missing": 0,
+      "floorError": -0.0104
+     },
+     "rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       3.93,
+       -1.6,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     },
+     "route/centre": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 19,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/resident access": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 39,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/wake": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 56,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/west": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 24,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "route/rear": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 60,
+      "worst": [
+       -0.0,
+       -2.028,
+       0.032
+      ],
+      "missing": 0,
+      "floorError": -0.032
+     },
+     "line/northTurn": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       2.026,
+       -0.2,
+       0.014
+      ],
+      "missing": 0,
+      "floorError": -0.014
+     }
+    }
+   }
+  }
+ },
+ "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c"
+}

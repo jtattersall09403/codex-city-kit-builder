@@ -1,0 +1,32 @@
+HomeThorn_Ulvarys [7.379522972106933, 2.028743267059326, 0.013989940285682678, -1.5707963267948966] {'backingMin': 0.16297654807567596, 'backingMax': 0.3127814829349518, 'backingRays': 15, 'floorMin': -7.450580596923828e-09, 'floorMax': 0.013989940285682678, 'floorRays': 135}
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 160, in <module>
+    p=argparse.ArgumentParser();p.add_argument('out',type=Path);run(p.parse_args().out)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 151, in run
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelf',.017,[7.1,2.1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_trial.py", line 80, in run_one
+    item,counts=roomkit.bake(isolated,stock.makers(),[[key,0,0,0,0,host,1,1,1]],roomkit.read(MATS/'index.json'))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/roomkit.py", line 43, in bake
+    return _bake(directory,lib,layout,materials,interior=interior)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/roomkit.py", line 50, in _bake
+    f=Fabric(key,level);lib[key](f)
+                        ^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/buildtmp/shelf21/source/dres_ledger_shelf.py", line 72, in stock
+    B('cedar',s*(inside+.015),.096,1.11,.057,.161,1.75,.006,True,exposed=True)
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/fabric.py", line 99, in box
+    return timber(self,m,x,y,z,w,d,h,b,shift,exposed=exposed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/worked.py", line 333, in timber
+    return _board(f,m,axes,broad,thin,L,radius,s,shift,lean=lean)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/worked.py", line 245, in _board
+    if single:_plane_guide(f,m,first_side)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/worked.py", line 293, in _plane_guide
+    vars(f).setdefault('normal_guides',[]).append(guide)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'append'

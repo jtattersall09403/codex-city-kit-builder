@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf25/source/shelf_export.py", line 62, in <module>
+    run(q.root.resolve(),q.out.resolve(),q.writer.resolve())
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf25/source/shelf_export.py", line 39, in run
+    b=export.bake(key,np.ones(3),lod,'interior')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/targets/skyrim-se/export.py", line 123, in bake
+    color=vertex_rgb(key,m,original[start+first],preset)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/targets/skyrim-se/export.py", line 53, in vertex_rgb
+    soiling=soil_recipe()
+            ^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/targets/skyrim-se/export.py", line 41, in soil_recipe
+    raise FileNotFoundError('Set SOIL_PLAN to an existing soil recipe')
+FileNotFoundError: Set SOIL_PLAN to an existing soil recipe

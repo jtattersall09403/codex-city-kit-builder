@@ -28,10 +28,10 @@ def check(encode=False,game=False):
  fingerprints={}
  index=json.loads(Path('materials/index.json').read_text())
  import leaf_transfer
- if leaf_transfer.installed():index['leafcards']=[1.]
- if 'leafcards' in index:
-  if game:leaf_transfer.validate_dds(Path('Data/textures/Argonia/Gideon'))
-  else:leaf_transfer.mask()
+ index.update({k:[1.] for k in leaf_transfer.installed_keys()})
+ for card in sorted(set(index)&set(finish.CUTOUTS)):
+  if game:leaf_transfer.validate_dds(Path('Data/textures/Argonia/Gideon'),card)
+  else:leaf_transfer.mask(card)
  # Fail before replacing any browser map. Old receipts remain bound to
  # the last successful set, even after a failed candidate preflight.
  for name in index:
@@ -47,11 +47,13 @@ def check(encode=False,game=False):
       if decoded.size!=im.size:raise ValueError((gamefile,im.size))
  shared=check_shared_relief(fingerprints)
  rows=web(index,encode)
- if 'leafcards' in index:
+ cards=set(index)&set(finish.CUTOUTS)
+ if cards:
   target=Path('atlas/response.json')
   if target.exists():
    response=json.loads(target.read_bytes())
-   with leaf_transfer.bindings(True):response['leafcards']=finish.response('leafcards')
+   with leaf_transfer.bindings(cards):
+    for card in sorted(cards):response[card]=finish.response(card)
    target.write_text(json.dumps(response,indent=1))
  Path('Review/normal-sources.json').write_text(json.dumps(dict(normalSHA256=fingerprints,shared=shared),indent=1))
  print(len(rows),'source and web texture pairs verified')
@@ -64,10 +66,10 @@ def web(index,encode):
    k=name+suffix
    target=Path('atlas')/(k+'.webp')
    with Image.open('materials/'+k+'.png') as im:
-    cutout=k=='leafcards'
+    cutout=k in ('leafcards','ricecards')
     if cutout:
      import leaf_transfer
-     alpha=leaf_transfer.mask()
+     alpha=leaf_transfer.mask(k)
      if im.size!=alpha.size:raise ValueError('Leaf alpha dimensions')
      im=im.convert('RGBA')
      im.putalpha(alpha)

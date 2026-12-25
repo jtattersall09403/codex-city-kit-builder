@@ -67,12 +67,15 @@ def capture(root,large=False,only=None):
            'roof':[[1.1,8.6,5.05],[3.8,1.85,6.2],22.],
            'arcade':[[0,-2.7,1.65],[0,3.3,2.0],20.],
            'crest':[[4.9,-7.1,16.8],[4.4,2.85,17.4],37.],
-           'main-stair':[[-1.8,-18.4,-1.325],[-.9,-11.6,1.1],19.]}
+           'main-stair':[[-1.8,-18.4,-1.325],[-.9,-11.6,1.1],19.],
+           'gallery-close':[[-8.3,.94,5.05],[-5.85,2.95,5.57],18.],
+           'lower-left':[[-5.55,-4.30,1.65],[-5.55,1.05,1.65],18.],
+           'lower-right':[[6.45,-4.55,1.65],[6.45,1.05,1.65],18.]}
     out={}
     for k,view in poses.items():
         if only and k!=only:continue
         if not large and k not in ('hearing','side'):continue
-        for lod,grey in ([(0,True),(0,False),(1,False)] if large and k in ('hearing','crest') else [(0,True),(0,False)] if large else [(0,False)]):
+        for lod,grey in ([(0,True),(0,False),(1,False)] if large and k in ('hearing','crest','side','gallery-close') else [(0,True),(0,False)] if large else [(0,False)]):
             name=k+('-mid' if lod else '-grey' if grey else '')+'.jpg'
             pic,meta=thorn_lens.render(root/'atlas',view,1120 if large else 780,lod,grey,MATS,6 if large else 3,26.,soiled=True,sun_direction=(.39,-.74,.88))
             pic.save(HERE/name,quality=89,optimize=True)
@@ -85,7 +88,15 @@ if __name__=='__main__':
     with TemporaryDirectory() as tmp:
         root=Path(tmp);city,counts=build(root)
         print('built',counts,flush=True)
-        if '--stair-only' in sys.argv:
+        if '--lower-only' in sys.argv:
+            result=json.loads((HERE/'receipt.json').read_text())
+            prior=result['hearing.jpg']
+            for name in ('lower-left','lower-right'):
+                more=capture(root,True,name)
+                for v in more.values():
+                    assert v['atlas']==prior['atlas'] and v['mesh']==prior['mesh'],'source changed'
+                result.update(more)
+        elif '--stair-only' in sys.argv:
             result=json.loads((HERE/'receipt.json').read_text())
             prior=result['hearing.jpg']
             more=capture(root,True,'main-stair')

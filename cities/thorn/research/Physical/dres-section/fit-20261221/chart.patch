@@ -1,0 +1,49 @@
+--- a/kits/thornmarsh/dres_section.py
++++ b/kits/thornmarsh/dres_section.py
+@@ -2 +2 @@
+-from math import pi, hypot
++from math import pi, hypot, asinh
+@@ -56,0 +57,30 @@
++def soffit(f, a, h, b, k, depth, origin):
++    """Develop the parabolic underside on one chart across all spans.
++
++    The ordinary planar mapping changes axes on steep faces. Use distance
++    along the spring curve instead, measured from the west wall.
++    """
++    def primitive(t):
++        slope = .425*t
++        return .8*(t*hypot(1,slope)+asinh(slope)/.425)
++
++    def length(x):
++        return round((origin+4.8)/3.2)*2*primitive(1)+primitive((x-origin)/1.6-1)+primitive(1)
++
++    u, v = length(a), length(b)
++    # CCW viewed from below. Each strip shares the same UV at its seam.
++    f.face('plaster', [(a,depth,h),(b,depth,k),(b,-depth,k),(a,-depth,h)],
++           uv=[(u,depth),(v,depth),(v,-depth),(u,-depth)])
++    # Close both ends and the roof. The two spring edges lie in the
++    # masonry. No duplicate vertical interiors between adjacent strips.
++    front = [(a,-depth,h),(b,-depth,k),(b,-depth,3.4),(a,-depth,3.4)]
++    back = [(x,depth,z) for x,_,z in front]
++    f.face('plaster',front)
++    f.face('plaster',back[::-1])
++    f.face('plaster',[front[3],front[2],back[2],back[3]])
++    if a < -4.799:
++        f.face('plaster',[front[0],front[3],back[3],back[0]])
++    if b > 4.799:
++        f.face('plaster',[front[1],back[1],back[2],front[2]])
++
++
+@@ -89 +119 @@
+-            f.slab('plaster', [(a,h),(b,k),(b,3.4),(a,3.4)], 0, 2*(D-.064))
++            soffit(f,a,h,b,k,D-.064,start)
+@@ -98,0 +129,9 @@
++            # Trim only the ends buried in the exterior wall. The back
++            # corners of a tilted collision box extend past its soffit.
++            gradient = (k-h)/(b-a)
++            if a < -W+.04:
++                h += (-W+.04-a)*gradient
++                a = -W+.04
++            if b > W-.04:
++                k -= (b-W+.04)*gradient
++                b = W-.04

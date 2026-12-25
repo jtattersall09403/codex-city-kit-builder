@@ -66,7 +66,7 @@ def assess(plan, datum, raster, info):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plan', type=Path, default=HERE.parent/'plan.json')
+    parser.add_argument('--plan', type=Path, required=True, help='Explicit historical grading input for a regression comparison')
     parser.add_argument('--datum', type=float, required=True)
     parser.add_argument('--pinned', type=Path, help='Directory produced by window.py. Defaults to stored trial.')
     args = parser.parse_args()

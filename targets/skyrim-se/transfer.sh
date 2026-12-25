@@ -4,6 +4,10 @@ export OPENBLAS_NUM_THREADS=1 PYTHONPATH=../scratch/pkgs:../project:${PYTHONPATH
 export SITE_NAMESPACE=${SITE_NAMESPACE:-gideon}
 # pack.py and publish.py read it from the environment. Mesh folder as pack.mesh_folder: gideon -> Argonia/Gideon.
 lower=${SITE_NAMESPACE,,}
+if [[ "$lower" == thorn ]] || { [[ -f survey/plan.json ]] && grep -q 'thorn-district-v1' survey/plan.json; }; then
+    echo 'Thorn has no accepted placement set for transfer.' >&2
+    exit 1
+fi
 folder=Argonia/${lower^}
 python src/surface_bake.py --verify
 p=$(mktemp -d "$PWD"/../scratch/transfer.XXXXXX)

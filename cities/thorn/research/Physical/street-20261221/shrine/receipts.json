@@ -1,0 +1,482 @@
+{
+ "Standard-Line-0-grey.png": {
+  "image": "0ef597cd055e6b810d0f2f60d90328a9799e6e9a020c836af1df2716a6be74ec",
+  "receipt": "d5c996ddc1c834c6bc2566e318d483a31180b6e5c41fbcc32bff86a37ca653a8",
+  "sha256": "a3176719ebf3b98947ace18ca92b9e160dfc7cb9b8ab8f0a255c341f55a294b0",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 220578,
+  "width": 1024,
+  "height": 768
+ },
+ "Standard-Line-0.png": {
+  "image": "5579b3c98a842fed58c7d7bb70d7f53d269771ccca25a4be7fd40d8bdf1e5697",
+  "receipt": "a6544f722df873b1bb4a0de9b741f2f67993205cdf7fdfefc28dc80d8fb5e5d2",
+  "sha256": "f065b5bda2ce043b47ce228f8128b4b3d2d22b3f6ff4b77466627c24a54e20ff",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 220578,
+  "width": 1024,
+  "height": 768
+ },
+ "Standard-Line-1-grey.png": {
+  "image": "319ef17321dd3fe622dace13869641a1d1af98e47b34b25d978f6554272f31b8",
+  "receipt": "5d0f505c425f559112c83ce2a11da6fb91b00006d3002dff8968f89d8dc6e184",
+  "sha256": "1c5dd00eb25e355a943bc7c70ba6dcfed0e55d7b382b64c606ea0538afb61613",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 1,
+  "mesh": "0c3526f8a9b2dfb87ec7da6dba16992fe82a1f314163a56f52fdf5b43d8f59b5",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 220704,
+  "width": 1024,
+  "height": 768
+ },
+ "Standard-Line-1.png": {
+  "image": "e72e51808935f46751b7f98b48d9250597efb16570e295763d685117a14ac5dc",
+  "receipt": "50d048c769f15ffd15fe1907f77f00b71e5af41b878d6295b9de4b50036bfa82",
+  "sha256": "592c169a616bb89fe1d9c76d524300e2aac760cf23a2e660b238d31757dfc141",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 1,
+  "mesh": "0c3526f8a9b2dfb87ec7da6dba16992fe82a1f314163a56f52fdf5b43d8f59b5",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 220704,
+  "width": 1024,
+  "height": 768
+ },
+ "Standard-Back-0-grey.png": {
+  "image": "5a71cbd461f5f24691727cbafb9f0e36352b2c5010f6c0a4582a4a98a4b9115b",
+  "receipt": "fbaea7bf7a8a255c4cb01c0032a78cb4007b59380ebc0e46c59135d9dfd24ad0",
+  "sha256": "109e6b124ffaaffc1e238505ad1c071f33dd3c98199f3d76b218f4a67bd97ce4",
+  "box": [
+   0,
+   130,
+   515,
+   612
+  ],
+  "view": [
+   [
+    4.0,
+    11,
+    4.6
+   ],
+   [
+    0,
+    0,
+    1.9
+   ],
+   21
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 138361,
+  "width": 896,
+  "height": 672
+ },
+ "Standard-Back-0.png": {
+  "image": "0a3c7f8f948bc96c2b6f4c7a57e54c7ce0579dd9a8dc12964e5d0aa1a85898f7",
+  "receipt": "16d82e05b6cead4e6b11cb3801edcdd6cd4f4d33d0545c98294938899ed1ea1b",
+  "sha256": "e9fcd6ce4025813ca785e6796cead006e76622483750de7aa5a914f4de8df34b",
+  "box": [
+   0,
+   130,
+   515,
+   612
+  ],
+  "view": [
+   [
+    4.0,
+    11,
+    4.6
+   ],
+   [
+    0,
+    0,
+    1.9
+   ],
+   21
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 138361,
+  "width": 896,
+  "height": 672
+ },
+ "Standard-PortalStandard-0-grey.png": {
+  "image": "7f2a9b4fd1192e2d21a6dbed58ff03133ca4bd220d9d10610a1b665dd329c5b3",
+  "receipt": "750852a8854c4dfeac5d40f8ac0717cef311a21684af7083551019dbc8ea78a8",
+  "sha256": "8c94df8d87f6e6b4f865e8214b9e637086a670f21f3c9e93ec7f17d2b758ec62",
+  "box": [
+   0,
+   0,
+   896,
+   672
+  ],
+  "view": [
+   [
+    6.45,
+    -6.4,
+    1.59
+   ],
+   [
+    4.9,
+    -0.1,
+    1.975
+   ],
+   34
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 333524,
+  "width": 896,
+  "height": 672
+ },
+ "Standard-PortalStandard-0.png": {
+  "image": "5eca6858e681e24eb48258b26bbc48d6b3914e09208bf63097b3a2f9fb16b7c6",
+  "receipt": "f0a81e143fc5d2e08ca376433d1e5403ce803b6cbd0ef1572f553cf03959a642",
+  "sha256": "9f2df1641874517b1f193a03a2f358f266b78291aef02f9afda71fb4102a1c44",
+  "box": [
+   0,
+   0,
+   896,
+   672
+  ],
+  "view": [
+   [
+    6.45,
+    -6.4,
+    1.59
+   ],
+   [
+    4.9,
+    -0.1,
+    1.975
+   ],
+   34
+  ],
+  "level": 0,
+  "mesh": "01b060cb095a0d6ee53c2f4527a5803c966796e00853995d2b4423215118156d",
+  "atlas": "a221534e9df23b80dbf44afedd549058e5bcce527bbad6ed6119631c8d04280f",
+  "covered": 333524,
+  "width": 896,
+  "height": 672
+ },
+ "Narrow34-Line-0-grey.png": {
+  "image": "d98815e2a9fefaf8b6cf801416ac5472bea2e65ce38ce14a0f26ae1ae2ce52f6",
+  "receipt": "87580af5510d2629a16da1427b759c6de6da38b2c79446a61cee3491f16f2c6d",
+  "sha256": "3ae6d979b9e4459c39f81f28399e42949e5e38200453fb6230875bfd5ed37cd6",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 196503,
+  "width": 1024,
+  "height": 768
+ },
+ "Narrow34-Line-0.png": {
+  "image": "429279907d42548d92625f743d03d3c5bb79834584855469b5666d976b1436c1",
+  "receipt": "3368c68a9e734e0a7f359babd5141544c4c4cbc1f69b5550f9e380129c577f45",
+  "sha256": "aa8c475d41080a6fc11196fd91720f0b9802b85e24bb776243a840e0ef1b8f4e",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 196503,
+  "width": 1024,
+  "height": 768
+ },
+ "Narrow34-Line-1-grey.png": {
+  "image": "995a75c2ac666e606078dde64296f2cc976b83286a66cf850775fb6e0a45b121",
+  "receipt": "4f21829a4a3f7ce4ae860174fd980f90c84747cad5e403a3d494795a2df5d9f0",
+  "sha256": "6a1b760f4630a8b4e0b2d566596d6c7517b5b6ca0e9a40acbd7a3ba16546b168",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 1,
+  "mesh": "e6f45a2459534b3dc52cf30c5e0d25004c4c63dca58d5f6b9d409c683cf6e2b6",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 196634,
+  "width": 1024,
+  "height": 768
+ },
+ "Narrow34-Line-1.png": {
+  "image": "87c3ead315fc6e8e5869e670704c5983899372d2fbbe6ddd9bd7c2d822bd825c",
+  "receipt": "ef38da4e53d1619f4401bfca5c9fa2795394e8d29e69bc5bface7906929ab367",
+  "sha256": "d74cf3e7a123f24a7ad0e37460e5829e8cc51f79410064ad0de4a59fc730f363",
+  "box": [
+   610,
+   205,
+   1024,
+   617
+  ],
+  "view": [
+   [
+    0,
+    -13.8,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.95
+   ],
+   31
+  ],
+  "level": 1,
+  "mesh": "e6f45a2459534b3dc52cf30c5e0d25004c4c63dca58d5f6b9d409c683cf6e2b6",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 196634,
+  "width": 1024,
+  "height": 768
+ },
+ "Narrow34-Back-0-grey.png": {
+  "image": "732e4554e8885d2519a5ba42856fb8ba855af775434d87d2ff7b1e113c522e8d",
+  "receipt": "001b93d101e509b8479524176191f9ed94b918c0b234e719d4fa75e63300ddf4",
+  "sha256": "b0a8250462dba67b62d873444540578b923f2ce86531cc759ee491a194d6b61c",
+  "box": [
+   0,
+   130,
+   515,
+   612
+  ],
+  "view": [
+   [
+    4.0,
+    11,
+    4.6
+   ],
+   [
+    0,
+    0,
+    1.9
+   ],
+   21
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 126822,
+  "width": 896,
+  "height": 672
+ },
+ "Narrow34-Back-0.png": {
+  "image": "ce8d144c8727e8f6ca29de56b41cf9889f470271fc0e053b3936bd0ce723c8d1",
+  "receipt": "43ba51d0539a0b1b62028b9e7e764e2df1ffcced822b669949c60d1a695c86d0",
+  "sha256": "a5cac6650d8c22a071e5151a8ae82c2bdf717d9e98bdbfe641e348bbd209e68f",
+  "box": [
+   0,
+   130,
+   515,
+   612
+  ],
+  "view": [
+   [
+    4.0,
+    11,
+    4.6
+   ],
+   [
+    0,
+    0,
+    1.9
+   ],
+   21
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 126822,
+  "width": 896,
+  "height": 672
+ },
+ "Narrow34-PortalNarrow-0-grey.png": {
+  "image": "37794f1f69698c08efc11bede93f3c8272f2bef154d384fd8cc043573bccbc3b",
+  "receipt": "7af7daf980fa03e43bb717acc4dd472864e1d89981c6ee94f4bc4f04f84b6284",
+  "sha256": "32ed676dd3c752c6ef484c9339f45aceaa850be373770d53c2a3234ae96cf4f5",
+  "box": [
+   0,
+   0,
+   896,
+   672
+  ],
+  "view": [
+   [
+    5.65,
+    -6.4,
+    1.59
+   ],
+   [
+    4.1000000000000005,
+    -0.1,
+    1.975
+   ],
+   34
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 306816,
+  "width": 896,
+  "height": 672
+ },
+ "Narrow34-PortalNarrow-0.png": {
+  "image": "07a094bf0e0f295e8c53e4c336156f6ca011b2ac7b88a1dce9d506a9dca20314",
+  "receipt": "27dda87cf9f0624413048bc003eb9c44ad1b196565d1352c92b0dd22721ee411",
+  "sha256": "5d6dfb817897f45875770e2ac457540caba2e612c5d717261cf3cc767d593cba",
+  "box": [
+   0,
+   0,
+   896,
+   672
+  ],
+  "view": [
+   [
+    5.65,
+    -6.4,
+    1.59
+   ],
+   [
+    4.1000000000000005,
+    -0.1,
+    1.975
+   ],
+   34
+  ],
+  "level": 0,
+  "mesh": "150b2ad5f17ee33e83aa2e053ef7a569e8c3b7b4455edc8d5094b00e2294083f",
+  "atlas": "0457566fb63207d03397e97b7b4eb3f70bb91089932ba18bd5830dfca9dea863",
+  "covered": 306816,
+  "width": 896,
+  "height": 672
+ }
+}

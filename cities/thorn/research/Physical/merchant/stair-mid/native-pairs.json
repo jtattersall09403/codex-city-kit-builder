@@ -1,0 +1,1274 @@
+{
+ "near-finish": {
+  "study": {
+   "sha256": "2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d",
+   "file": "sources/2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     145,
+     347,
+     322,
+     432
+    ],
+    "feature": "Left landing bowl and cheek crown",
+    "defects": [
+     "Reference has sharper carved coping and an aged textured bowl."
+    ],
+    "note": "Both actual cuts retain the bowl and its bearing on the flat landing coping. Study top-left mostly sky; match only built feature.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "f3456855436842276b4d2b0bc643fada0626545f93a3fa72c87f79cde55e95db",
+    "actualTileSHA256": "3f7e434b787c74cec96c4b5b9353986f6d198da6736cbb56b7083bfe470af973",
+    "zoomSHA256": "4bfacc48fc02db802338fa03b5f220c48c769aea587f8583d9f0eab246cfa139",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     285,
+     358,
+     511,
+     483
+    ],
+    "feature": "Upper gallery and parapet against sky",
+    "defects": [
+     "Gallery interior, full placement and detailed material depth remain separate open trial scope."
+    ],
+    "note": "Held palace context, actual earlier reviewed tier stock present unchanged by stair cut. The two-cross rail remains legible.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "0f7fbbd9c41099c4e7dc0016a82abc4f1df1a318b790d279f30b4b7eb146ce23",
+    "actualTileSHA256": "68480b0fa78e90ddc310e72b7bd4c90f0041e9fef538ccd242229b50df2e187f",
+    "zoomSHA256": "531f518d5e67eff12f4192d312b618e52e5e3477cde152a12445298bfb308da8",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     548,
+     143,
+     789,
+     465
+    ],
+    "feature": "Upper pylon beyond stair crown",
+    "defects": [
+     "Actual pylon has additional studied belts; source view is close oblique, not the generated composition."
+    ],
+    "note": "Held palace context retains skyline and pointed bore. The source is refined palace stock, not changed by this stair repair.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "f59fb2267e3d5fdc818513320e908b3c10bd579e33bbc5d7ebe1f6d0d6bdd75b",
+    "actualTileSHA256": "75fda4b10f32609bbcbbbafe36d4c88307fc5e40902876623e15b11b032a721f",
+    "zoomSHA256": "c8800fc3c14edc0dbf602e6de5e7118b6dfe651237b57886ea3b5c2486848a7e",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     902,
+     393,
+     1120,
+     518
+    ],
+    "feature": "Right bronze bowl and sloping cheek crown",
+    "defects": [
+     "Study includes more irregular blocks, and coping top bevel / join depth is richer."
+    ],
+    "note": "Actual right bowl and landing bed with retained stepped cheek.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "5b003102b034710c8fb4de4944b8df5d6b905820e55dec008a411a35ceba0301",
+    "actualTileSHA256": "288316852aec13dbde80ea0a11ad602036bce8f4a7c56c8ad36c312f245f50e5",
+    "zoomSHA256": "e28ad26626d57af1a3a618e4d129a3e2866cbe5b518866ec0f3eb3d6bfa80c74",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     166,
+     264,
+     423,
+     711
+    ],
+    "feature": "Left diagonal cheek courses and rise joins",
+    "defects": [
+     "Reference dark mossy bedding and near rich cheek ornament are denser. Mid cheek joint detail and lower relief simplified."
+    ],
+    "note": "Oblique actual lens makes layered cheek, lip, inner step contact visible. Same cheek dimensions retained.",
+    "image": "oblique.jpg",
+    "studyTileSHA256": "c16d0825a6020aa8ff4b7795e974c6996accbc6a37963ebb97c4cd134dd5d9dd",
+    "actualTileSHA256": "72e636a4e44e85cc1725b071339f7a9652b8a83d2ac088590f12db49625463b9",
+    "zoomSHA256": "b531357c3faa9e13beb55ac77e5459d12e642e40f695bc74893322f417246461",
+    "sourceSHA256": "30677af58ae34fe08612219a3f7837bd1e7108da1353eb4751f2d2e3350b3eb3"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     308,
+     283,
+     560,
+     488
+    ],
+    "feature": "Upper stair field and staggered joints beneath landing",
+    "defects": [
+     "Mid landing surface retains previous flat aggregate stock. Near joints show considerably more variation than mid."
+    ],
+    "note": "Actual repeated steps remain legible in both cuts; upper flight and landing use measured repeat.",
+    "image": "foot.jpg",
+    "studyTileSHA256": "7c96c22f3f4fad5b95e161b540fcdef5f13fe39dabc8622d864c664c476fc21d",
+    "actualTileSHA256": "da6f349301bc04e0ec853169c95188a13785cdecce1cd88449604a1078dccc9c",
+    "zoomSHA256": "eeffe1c5e5301049f2a63bfc27a79dfc82bc74966d32941dd9e741f70a65da57",
+    "sourceSHA256": "fd932e5148818d5343f35145fd615ce97474339be6f6b2492cb0b57558df3658"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     560,
+     283,
+     812,
+     488
+    ],
+    "feature": "Upper-right risers and material transition",
+    "defects": [
+     "Mid darker backing is regular horizontal band; actual stone face relief and variable damp weathering remain reduced."
+    ],
+    "note": "Each horizontal nose and dark recessed band now remains visible in mid.",
+    "image": "foot.jpg",
+    "studyTileSHA256": "c929ef865f1fe051c5c26c685afebf142bbea52c67209f1fee86fb257d825e4f",
+    "actualTileSHA256": "ecca0c1f913edd1fc5276877f0e3bf5f0338175711e4b343f28d7665f22e473c",
+    "zoomSHA256": "b63f181994f4952cf1e7a1c230a265c9f727976a63dd722fff7242b10a0eaf0e",
+    "sourceSHA256": "fd932e5148818d5343f35145fd615ce97474339be6f6b2492cb0b57558df3658"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     721,
+     302,
+     1030,
+     594
+    ],
+    "feature": "Right cheek, coping joints and adjacent treads",
+    "defects": [
+     "Study shows irregular masonry wear and richer stain, cheek micro courses near-only by original design."
+    ],
+    "note": "Actual shadow and stair-to-cheek contact read at same eye point.",
+    "image": "foot.jpg",
+    "studyTileSHA256": "57ca156c8834543271bc7e545c24699c27a2a36498c7476e6cd9b8c48e7ba6ec",
+    "actualTileSHA256": "d74d292b7c5c8923657ec84cc255b19a74b4b7a8cd5fd409d12a709a57d91862",
+    "zoomSHA256": "cde5bb73068e26e9cf1d3d11c7aa381a01b4ebcb400c095db1de021770b23092",
+    "sourceSHA256": "fd932e5148818d5343f35145fd615ce97474339be6f6b2492cb0b57558df3658"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     118,
+     492,
+     446,
+     687
+    ],
+    "feature": "First risers, left stone cheeks and foot pavement",
+    "defects": [
+     "Paving has current kit finish, study stronger irregular wet joints and wear."
+    ],
+    "note": "Actual flight nose contacts original apron and joint recess remains supported.",
+    "image": "foot.jpg",
+    "studyTileSHA256": "649443c866fce5f907292f47a25823a721c55286e6e859b267c95c20d7d0714b",
+    "actualTileSHA256": "8a5ed922211efaa2edfb814d7d6f7a66492b8f46a0cc435b4c82d6854c12ca5b",
+    "zoomSHA256": "e9403a8550909e8e2ba167a3f56312dae6b0816333603eb5679e49a715be7850",
+    "sourceSHA256": "fd932e5148818d5343f35145fd615ce97474339be6f6b2492cb0b57558df3658"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     168,
+     610,
+     560,
+     840
+    ],
+    "feature": "Lower central tread faces, staggered block and nose shadow",
+    "defects": [
+     "Mid uses grouped long aggregate panels and flatter cut faces; no uniform near detail credit. Reference joints more strongly varied."
+    ],
+    "note": "Actual geometry versus fresh study at the closest same functional feature; mid true lip and dark recess preserved.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "26db031d992b474b1b0f62b65621e3374e1369b652c26cb049c99363a310b176",
+    "actualTileSHA256": "a50e4c2844b52805154d5cbd4e37d6ead8ed82f3ceb0efd7a5be87915a93e8db",
+    "zoomSHA256": "7dcd493419e3e874f1681ea726697cec68a01e52d67ab6d17b6772b46395bb73",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     560,
+     610,
+     952,
+     840
+    ],
+    "feature": "Lower right-centre nosing, tread and recessed backing",
+    "defects": [
+     "Mid continuous backing bands have stronger contrast at close inspection than detailed near bevel. Study has rich chipped edges."
+    ],
+    "note": "Measured 19mm design nose projects from dark backing, retained in mid.",
+    "image": "palace.jpg",
+    "studyTileSHA256": "fd71dce4c6d61fbf21fb10d9803627b3c1db71f19ddbc4b69d06e8fa272bd4a4",
+    "actualTileSHA256": "3fbc3296b3cf8372be5b71845e5ebcadd390c1f71f17a3e92b64d645c7c447ed",
+    "zoomSHA256": "fc3c8ae4f2ebbbfd14229e6db8354311d397afa14d1f737dac4ab04e6d06f13f",
+    "sourceSHA256": "206e1cb07ddb81615cb375eead808282df4935cc083d15c4172596e5ebc2f3a6"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     675,
+     492,
+     1002,
+     687
+    ],
+    "feature": "Right first rise, pavement and lower cheek contact",
+    "defects": [
+     "Lower paving and humidity-stained stone detail are still less varied than study; this patch touches mid flight only."
+    ],
+    "note": "Actual apron and first flight connect; full original body clearances preserved.",
+    "image": "foot.jpg",
+    "studyTileSHA256": "eec38531dcbf1c1950c993ad23007ff44c82fd445c8c7f4da41cb6ffe88b828c",
+    "actualTileSHA256": "59cde66f8e59692bf448e217d04be4fb5deffe2d87b8f39c15dfc76001a09b15",
+    "zoomSHA256": "60e632d93615f9474a7c8a0fc56dc858898fb12dfcb92894edcff165257e94c9",
+    "sourceSHA256": "fd932e5148818d5343f35145fd615ce97474339be6f6b2492cb0b57558df3658"
+   }
+  }
+ },
+ "near-grey": {
+  "study": {
+   "sha256": "2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d",
+   "file": "sources/2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     145,
+     347,
+     322,
+     432
+    ],
+    "feature": "Left landing bowl and cheek crown",
+    "defects": [
+     "Reference has sharper carved coping and an aged textured bowl."
+    ],
+    "note": "Both actual cuts retain the bowl and its bearing on the flat landing coping. Study top-left mostly sky; match only built feature.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "f3456855436842276b4d2b0bc643fada0626545f93a3fa72c87f79cde55e95db",
+    "actualTileSHA256": "60d30198ad08f6f76ad94400739593f1a67e042cffa77592568d7f84c88f3984",
+    "zoomSHA256": "63457e9403ada072f14044d4c7acda429c8c2d77fb7e94c67010f76f866e73ef",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     285,
+     358,
+     511,
+     483
+    ],
+    "feature": "Upper gallery and parapet against sky",
+    "defects": [
+     "Gallery interior, full placement and detailed material depth remain separate open trial scope."
+    ],
+    "note": "Held palace context, actual earlier reviewed tier stock present unchanged by stair cut. The two-cross rail remains legible.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "0f7fbbd9c41099c4e7dc0016a82abc4f1df1a318b790d279f30b4b7eb146ce23",
+    "actualTileSHA256": "f09fd86729a04650747fc2c88cb77766558e8cfffa1dd54c58331db2dab970da",
+    "zoomSHA256": "443a62232ce346ae0994bb2f9f8970daaae4e855d0c6153c68f185394d79c5d6",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     548,
+     143,
+     789,
+     465
+    ],
+    "feature": "Upper pylon beyond stair crown",
+    "defects": [
+     "Actual pylon has additional studied belts; source view is close oblique, not the generated composition."
+    ],
+    "note": "Held palace context retains skyline and pointed bore. The source is refined palace stock, not changed by this stair repair.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "f59fb2267e3d5fdc818513320e908b3c10bd579e33bbc5d7ebe1f6d0d6bdd75b",
+    "actualTileSHA256": "cf54deac2d0186764b2c60c5d8eadd0e58def177b2b52b236bd2eb03c30773ae",
+    "zoomSHA256": "cd75b97330ff3baf7bee02b28df2b2adcf5761310f668cfbe7c9a0e625650bff",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     902,
+     393,
+     1120,
+     518
+    ],
+    "feature": "Right bronze bowl and sloping cheek crown",
+    "defects": [
+     "Study includes more irregular blocks, and coping top bevel / join depth is richer."
+    ],
+    "note": "Actual right bowl and landing bed with retained stepped cheek.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "5b003102b034710c8fb4de4944b8df5d6b905820e55dec008a411a35ceba0301",
+    "actualTileSHA256": "02c5e7abcb172bcf60c5fd19494842927d319f14a882d132529e9fcd6c2cf28f",
+    "zoomSHA256": "f3c41808c563c1bfab9cde5334bce1a676a89bf42be6978bc090e62c35251417",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     166,
+     264,
+     423,
+     711
+    ],
+    "feature": "Left diagonal cheek courses and rise joins",
+    "defects": [
+     "Reference dark mossy bedding and near rich cheek ornament are denser. Mid cheek joint detail and lower relief simplified."
+    ],
+    "note": "Oblique actual lens makes layered cheek, lip, inner step contact visible. Same cheek dimensions retained.",
+    "image": "oblique-grey.jpg",
+    "studyTileSHA256": "c16d0825a6020aa8ff4b7795e974c6996accbc6a37963ebb97c4cd134dd5d9dd",
+    "actualTileSHA256": "cf01d63f92a32d44a8200f3be7efd63868ba7c8895e43a6f621555f7fb4530a7",
+    "zoomSHA256": "ec5984175b9a7d7a6a5866495a8c9cfa64856bdccccbd1948d0ca7dfb3927f29",
+    "sourceSHA256": "e4231cb8682012c62411dc05b59c211c91b403538617ed0df739b7e999412175"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     308,
+     283,
+     560,
+     488
+    ],
+    "feature": "Upper stair field and staggered joints beneath landing",
+    "defects": [
+     "Mid landing surface retains previous flat aggregate stock. Near joints show considerably more variation than mid."
+    ],
+    "note": "Actual repeated steps remain legible in both cuts; upper flight and landing use measured repeat.",
+    "image": "foot-grey.jpg",
+    "studyTileSHA256": "7c96c22f3f4fad5b95e161b540fcdef5f13fe39dabc8622d864c664c476fc21d",
+    "actualTileSHA256": "2a584fbcf767b00fb2282a3ccca3f92e842fe9b2e65c15456838b2f90cd5e75b",
+    "zoomSHA256": "81f399cc8228212242811dd59109c826182fe1a03c71e5401610ec201c1d70bf",
+    "sourceSHA256": "7cf7588b77388802c4b8a5a4d2648a489158d1a3cc05548a18c78071e62395c4"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     560,
+     283,
+     812,
+     488
+    ],
+    "feature": "Upper-right risers and material transition",
+    "defects": [
+     "Mid darker backing is regular horizontal band; actual stone face relief and variable damp weathering remain reduced."
+    ],
+    "note": "Each horizontal nose and dark recessed band now remains visible in mid.",
+    "image": "foot-grey.jpg",
+    "studyTileSHA256": "c929ef865f1fe051c5c26c685afebf142bbea52c67209f1fee86fb257d825e4f",
+    "actualTileSHA256": "2ec4e787c305a4b621e947998b67b5177242667652b65c6d1f7ccf5c88ed5eba",
+    "zoomSHA256": "5053f7fab982aa6ad43555b25bb0763d90a8d6639a90eb227a68272aaff446d6",
+    "sourceSHA256": "7cf7588b77388802c4b8a5a4d2648a489158d1a3cc05548a18c78071e62395c4"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     721,
+     302,
+     1030,
+     594
+    ],
+    "feature": "Right cheek, coping joints and adjacent treads",
+    "defects": [
+     "Study shows irregular masonry wear and richer stain, cheek micro courses near-only by original design."
+    ],
+    "note": "Actual shadow and stair-to-cheek contact read at same eye point.",
+    "image": "foot-grey.jpg",
+    "studyTileSHA256": "57ca156c8834543271bc7e545c24699c27a2a36498c7476e6cd9b8c48e7ba6ec",
+    "actualTileSHA256": "265120cb6ab3122c3326ed07f978995259072e462a099e71afa4095f68a07f00",
+    "zoomSHA256": "a945a9d0968baee5320d65bd4beedd53765538439ec18df925d8c3438878fcde",
+    "sourceSHA256": "7cf7588b77388802c4b8a5a4d2648a489158d1a3cc05548a18c78071e62395c4"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     118,
+     492,
+     446,
+     687
+    ],
+    "feature": "First risers, left stone cheeks and foot pavement",
+    "defects": [
+     "Paving has current kit finish, study stronger irregular wet joints and wear."
+    ],
+    "note": "Actual flight nose contacts original apron and joint recess remains supported.",
+    "image": "foot-grey.jpg",
+    "studyTileSHA256": "649443c866fce5f907292f47a25823a721c55286e6e859b267c95c20d7d0714b",
+    "actualTileSHA256": "cb7fcca8cad18d2cc8d327caed7ed1e925a6851987732c641b04239881f76b8f",
+    "zoomSHA256": "05affa6341de1c79a933c53445d7fd337d54051d9f9f6fb071bd1608767647d0",
+    "sourceSHA256": "7cf7588b77388802c4b8a5a4d2648a489158d1a3cc05548a18c78071e62395c4"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     168,
+     610,
+     560,
+     840
+    ],
+    "feature": "Lower central tread faces, staggered block and nose shadow",
+    "defects": [
+     "Mid uses grouped long aggregate panels and flatter cut faces; no uniform near detail credit. Reference joints more strongly varied."
+    ],
+    "note": "Actual geometry versus fresh study at the closest same functional feature; mid true lip and dark recess preserved.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "26db031d992b474b1b0f62b65621e3374e1369b652c26cb049c99363a310b176",
+    "actualTileSHA256": "c5b4b0a13b4336ef40f624a3916ce36a9821a94091d61104747dc150c142ee8c",
+    "zoomSHA256": "bda9c72f31f00805f9836940927297b82bd25353360b585093af6de759f08c67",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     560,
+     610,
+     952,
+     840
+    ],
+    "feature": "Lower right-centre nosing, tread and recessed backing",
+    "defects": [
+     "Mid continuous backing bands have stronger contrast at close inspection than detailed near bevel. Study has rich chipped edges."
+    ],
+    "note": "Measured 19mm design nose projects from dark backing, retained in mid.",
+    "image": "palace-grey.jpg",
+    "studyTileSHA256": "fd71dce4c6d61fbf21fb10d9803627b3c1db71f19ddbc4b69d06e8fa272bd4a4",
+    "actualTileSHA256": "dbf65e4bd77d1c42365354809c4b9e96e527b463fab11bb229f4774c7ce39015",
+    "zoomSHA256": "2c00ef60b28d53905ce9e203c0d4eb1a483c48ce8323828831cb9681523c37c0",
+    "sourceSHA256": "d12efd499feff90d9e4380f8b4f47e5230401f808e5a8bf3852102663bfd9608"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     675,
+     492,
+     1002,
+     687
+    ],
+    "feature": "Right first rise, pavement and lower cheek contact",
+    "defects": [
+     "Lower paving and humidity-stained stone detail are still less varied than study; this patch touches mid flight only."
+    ],
+    "note": "Actual apron and first flight connect; full original body clearances preserved.",
+    "image": "foot-grey.jpg",
+    "studyTileSHA256": "eec38531dcbf1c1950c993ad23007ff44c82fd445c8c7f4da41cb6ffe88b828c",
+    "actualTileSHA256": "9e9d8ce88bff8a29442e79c4434cdefda7abf457be8e814a25274c11bbb99efb",
+    "zoomSHA256": "cad7715bdb4c9e4669c4183a8dc3803db2ff85db783ca06ca454a773c8d64466",
+    "sourceSHA256": "7cf7588b77388802c4b8a5a4d2648a489158d1a3cc05548a18c78071e62395c4"
+   }
+  }
+ },
+ "mid-finish": {
+  "study": {
+   "sha256": "2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d",
+   "file": "sources/2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     145,
+     347,
+     322,
+     432
+    ],
+    "feature": "Left landing bowl and cheek crown",
+    "defects": [
+     "Reference has sharper carved coping and an aged textured bowl."
+    ],
+    "note": "Both actual cuts retain the bowl and its bearing on the flat landing coping. Study top-left mostly sky; match only built feature.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "f3456855436842276b4d2b0bc643fada0626545f93a3fa72c87f79cde55e95db",
+    "actualTileSHA256": "f8d588748efc8195080d70a9973bee9adca4411884b04445991a66b302efe326",
+    "zoomSHA256": "e3f3c672e58c8e4ff1cf73c0a87bd4ea3f8a679f60f75992b89cb32d9b5e5425",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     285,
+     358,
+     511,
+     483
+    ],
+    "feature": "Upper gallery and parapet against sky",
+    "defects": [
+     "Gallery interior, full placement and detailed material depth remain separate open trial scope."
+    ],
+    "note": "Held palace context, actual earlier reviewed tier stock present unchanged by stair cut. The two-cross rail remains legible.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "0f7fbbd9c41099c4e7dc0016a82abc4f1df1a318b790d279f30b4b7eb146ce23",
+    "actualTileSHA256": "922410eb5d2e8e85e89bc2315de4047616c051ac2016ef50e2668ef7f04d997b",
+    "zoomSHA256": "44784267c625552fc16bb309728c83d716801f9f40458c197b3adf6c5c10c159",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     548,
+     143,
+     789,
+     465
+    ],
+    "feature": "Upper pylon beyond stair crown",
+    "defects": [
+     "Actual pylon has additional studied belts; source view is close oblique, not the generated composition."
+    ],
+    "note": "Held palace context retains skyline and pointed bore. The source is refined palace stock, not changed by this stair repair.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "f59fb2267e3d5fdc818513320e908b3c10bd579e33bbc5d7ebe1f6d0d6bdd75b",
+    "actualTileSHA256": "4d754fb768cef57192a6601a346cd33ad7bae6fac7ef7f0c08d92f9dfef4abbe",
+    "zoomSHA256": "f4e114a2dd1ed28450432e078a11fc1a37e33e4803aac612c18882a9c0ee4b01",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     902,
+     393,
+     1120,
+     518
+    ],
+    "feature": "Right bronze bowl and sloping cheek crown",
+    "defects": [
+     "Study includes more irregular blocks, and coping top bevel / join depth is richer."
+    ],
+    "note": "Actual right bowl and landing bed with retained stepped cheek.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "5b003102b034710c8fb4de4944b8df5d6b905820e55dec008a411a35ceba0301",
+    "actualTileSHA256": "5bbecbb8eca40640b8a246f331446f797ee6d143d6a329c04762bb34a668b625",
+    "zoomSHA256": "43cc667a24c5d590f6fd3fbbd81edcf3dfef2a050fe229ba1b864bf8b13f5c10",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     166,
+     264,
+     423,
+     711
+    ],
+    "feature": "Left diagonal cheek courses and rise joins",
+    "defects": [
+     "Reference dark mossy bedding and near rich cheek ornament are denser. Mid cheek joint detail and lower relief simplified."
+    ],
+    "note": "Oblique actual lens makes layered cheek, lip, inner step contact visible. Same cheek dimensions retained.",
+    "image": "oblique-mid.jpg",
+    "studyTileSHA256": "c16d0825a6020aa8ff4b7795e974c6996accbc6a37963ebb97c4cd134dd5d9dd",
+    "actualTileSHA256": "1fbb1adeeb840fc16ea90ed1933e52b2d738721801a11ead647820ac66dcfe7c",
+    "zoomSHA256": "a0a358e4495c6985c987b853a0455d15d56d788414d7693f42ca04ac9a23ebbb",
+    "sourceSHA256": "86a1fa0fcef6e06bfd5b5c08eb028fd17bde36b36378ca6dc43e2ae0151440dd"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     308,
+     283,
+     560,
+     488
+    ],
+    "feature": "Upper stair field and staggered joints beneath landing",
+    "defects": [
+     "Mid landing surface retains previous flat aggregate stock. Near joints show considerably more variation than mid."
+    ],
+    "note": "Actual repeated steps remain legible in both cuts; upper flight and landing use measured repeat.",
+    "image": "foot-mid.jpg",
+    "studyTileSHA256": "7c96c22f3f4fad5b95e161b540fcdef5f13fe39dabc8622d864c664c476fc21d",
+    "actualTileSHA256": "272d157df5f41749f11eded735a160155d4ff3406370d5423c7ce5412344ac92",
+    "zoomSHA256": "e8111998e64f6a46fe20b1812ef0b46f7fd9c3eaa30a5422d6351538893f3d8f",
+    "sourceSHA256": "e4e0cd9da03ef65543f856698728e293691c1a603dd29441b6f903cd232a240b"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     560,
+     283,
+     812,
+     488
+    ],
+    "feature": "Upper-right risers and material transition",
+    "defects": [
+     "Mid darker backing is regular horizontal band; actual stone face relief and variable damp weathering remain reduced."
+    ],
+    "note": "Each horizontal nose and dark recessed band now remains visible in mid.",
+    "image": "foot-mid.jpg",
+    "studyTileSHA256": "c929ef865f1fe051c5c26c685afebf142bbea52c67209f1fee86fb257d825e4f",
+    "actualTileSHA256": "e883d8d1a0c2b0406dcd99cf825b9a48f229a1986ca98b90cac209dbb4433d5e",
+    "zoomSHA256": "c9a9c27a84b12c3b903e028fc7d37068dc65979ac71ccdc7f9e33157afbe17da",
+    "sourceSHA256": "e4e0cd9da03ef65543f856698728e293691c1a603dd29441b6f903cd232a240b"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     721,
+     302,
+     1030,
+     594
+    ],
+    "feature": "Right cheek, coping joints and adjacent treads",
+    "defects": [
+     "Study shows irregular masonry wear and richer stain, cheek micro courses near-only by original design."
+    ],
+    "note": "Actual shadow and stair-to-cheek contact read at same eye point.",
+    "image": "foot-mid.jpg",
+    "studyTileSHA256": "57ca156c8834543271bc7e545c24699c27a2a36498c7476e6cd9b8c48e7ba6ec",
+    "actualTileSHA256": "4869fa2db32598a8968feb732b47b00b2f7be4a27e8981fa1230e5b5df322cf4",
+    "zoomSHA256": "f52dfb652f4f7e19ab0d4872c9989e609eba48300f796128e78090b4e7c5d11c",
+    "sourceSHA256": "e4e0cd9da03ef65543f856698728e293691c1a603dd29441b6f903cd232a240b"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     118,
+     492,
+     446,
+     687
+    ],
+    "feature": "First risers, left stone cheeks and foot pavement",
+    "defects": [
+     "Paving has current kit finish, study stronger irregular wet joints and wear."
+    ],
+    "note": "Actual flight nose contacts original apron and joint recess remains supported.",
+    "image": "foot-mid.jpg",
+    "studyTileSHA256": "649443c866fce5f907292f47a25823a721c55286e6e859b267c95c20d7d0714b",
+    "actualTileSHA256": "6281283b087ef5858cca05d86e3481190bfb504e63245fba443700e0ad82e9e8",
+    "zoomSHA256": "5b4833c42782a0e7e6126119a0f84bd586e39b9a7061272718d870153ce8b10f",
+    "sourceSHA256": "e4e0cd9da03ef65543f856698728e293691c1a603dd29441b6f903cd232a240b"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     168,
+     610,
+     560,
+     840
+    ],
+    "feature": "Lower central tread faces, staggered block and nose shadow",
+    "defects": [
+     "Mid uses grouped long aggregate panels and flatter cut faces; no uniform near detail credit. Reference joints more strongly varied."
+    ],
+    "note": "Actual geometry versus fresh study at the closest same functional feature; mid true lip and dark recess preserved.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "26db031d992b474b1b0f62b65621e3374e1369b652c26cb049c99363a310b176",
+    "actualTileSHA256": "57a1280b53583c3b03d1aef8f3c587afe803c83cb329d2b3f854612ebb70b5f4",
+    "zoomSHA256": "6a5d80f80b809d2f3d351dc3b152b4e3782118e458752463bc7553f57bd6d7df",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     560,
+     610,
+     952,
+     840
+    ],
+    "feature": "Lower right-centre nosing, tread and recessed backing",
+    "defects": [
+     "Mid continuous backing bands have stronger contrast at close inspection than detailed near bevel. Study has rich chipped edges."
+    ],
+    "note": "Measured 19mm design nose projects from dark backing, retained in mid.",
+    "image": "palace-mid.jpg",
+    "studyTileSHA256": "fd71dce4c6d61fbf21fb10d9803627b3c1db71f19ddbc4b69d06e8fa272bd4a4",
+    "actualTileSHA256": "7e5cd5abc627807a0e9d8d4b000c66211051be82675f3908c76f9109ec30115f",
+    "zoomSHA256": "ebf33efbbda5e3a61cfd5f15d79897a49d5d1d56256a702819de8e40489d2102",
+    "sourceSHA256": "d7e71bf6000b322f67af1e879d0f544e77c22feafcc28147dd7b472d436616a0"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     675,
+     492,
+     1002,
+     687
+    ],
+    "feature": "Right first rise, pavement and lower cheek contact",
+    "defects": [
+     "Lower paving and humidity-stained stone detail are still less varied than study; this patch touches mid flight only."
+    ],
+    "note": "Actual apron and first flight connect; full original body clearances preserved.",
+    "image": "foot-mid.jpg",
+    "studyTileSHA256": "eec38531dcbf1c1950c993ad23007ff44c82fd445c8c7f4da41cb6ffe88b828c",
+    "actualTileSHA256": "c59cca19f58ff6b2317ab484f6efe8de7835588c377768a8acfcdc60a7e541d3",
+    "zoomSHA256": "f4c1a1e9355255c810857eaec56f6cdadbdca761d97c878b36410553ad16ea2e",
+    "sourceSHA256": "e4e0cd9da03ef65543f856698728e293691c1a603dd29441b6f903cd232a240b"
+   }
+  }
+ },
+ "mid-grey": {
+  "study": {
+   "sha256": "2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d",
+   "file": "sources/2fa9627dc2c5dde344b5613b5b3ba6c8707d031a9caf3d70d66103946328300d.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     145,
+     347,
+     322,
+     432
+    ],
+    "feature": "Left landing bowl and cheek crown",
+    "defects": [
+     "Reference has sharper carved coping and an aged textured bowl."
+    ],
+    "note": "Both actual cuts retain the bowl and its bearing on the flat landing coping. Study top-left mostly sky; match only built feature.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "f3456855436842276b4d2b0bc643fada0626545f93a3fa72c87f79cde55e95db",
+    "actualTileSHA256": "997b0378ef08b0fefc3c6bd341e99d5744e3fb7e2ac2772e47fd454f582c98ff",
+    "zoomSHA256": "71b0454151d12668a250e32b0c19f6864ca50e4ac7be524dfd138a461ec1a1ee",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     285,
+     358,
+     511,
+     483
+    ],
+    "feature": "Upper gallery and parapet against sky",
+    "defects": [
+     "Gallery interior, full placement and detailed material depth remain separate open trial scope."
+    ],
+    "note": "Held palace context, actual earlier reviewed tier stock present unchanged by stair cut. The two-cross rail remains legible.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "0f7fbbd9c41099c4e7dc0016a82abc4f1df1a318b790d279f30b4b7eb146ce23",
+    "actualTileSHA256": "d42b72e38e8e0b6c190c9720e038c9aec4c68893a6bb424f29ef51e9aafdd77e",
+    "zoomSHA256": "56298da10f864aa4accbb521254b069543718b3fb7f7d0daff211c6fba1091fd",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     548,
+     143,
+     789,
+     465
+    ],
+    "feature": "Upper pylon beyond stair crown",
+    "defects": [
+     "Actual pylon has additional studied belts; source view is close oblique, not the generated composition."
+    ],
+    "note": "Held palace context retains skyline and pointed bore. The source is refined palace stock, not changed by this stair repair.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "f59fb2267e3d5fdc818513320e908b3c10bd579e33bbc5d7ebe1f6d0d6bdd75b",
+    "actualTileSHA256": "097b8812d4ecd2710901089b43a74ae504356e8cb08eef24dd783d1dabd884f2",
+    "zoomSHA256": "ac9d15c7d672fb7845fc60403f107d7e4240a7a0430c5edaa0bbbc375b77e32c",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     902,
+     393,
+     1120,
+     518
+    ],
+    "feature": "Right bronze bowl and sloping cheek crown",
+    "defects": [
+     "Study includes more irregular blocks, and coping top bevel / join depth is richer."
+    ],
+    "note": "Actual right bowl and landing bed with retained stepped cheek.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "5b003102b034710c8fb4de4944b8df5d6b905820e55dec008a411a35ceba0301",
+    "actualTileSHA256": "d40bbf4b716118e962394f9230c76285bde04d3b6ca94c1ba90b45a5dbda0b60",
+    "zoomSHA256": "e54570779a467287e09d0878c5039398effa6ce4972459bc0ff5d7d69d6889de",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     166,
+     264,
+     423,
+     711
+    ],
+    "feature": "Left diagonal cheek courses and rise joins",
+    "defects": [
+     "Reference dark mossy bedding and near rich cheek ornament are denser. Mid cheek joint detail and lower relief simplified."
+    ],
+    "note": "Oblique actual lens makes layered cheek, lip, inner step contact visible. Same cheek dimensions retained.",
+    "image": "oblique-mid-grey.jpg",
+    "studyTileSHA256": "c16d0825a6020aa8ff4b7795e974c6996accbc6a37963ebb97c4cd134dd5d9dd",
+    "actualTileSHA256": "a84bdbb58319398b196e7f12cfe9c7945efe1bb234a80c78db66dda136fe3f18",
+    "zoomSHA256": "84ea92524e80d089bac6d69a935b78437d4f4be8403419438a329102cbe67ebc",
+    "sourceSHA256": "8939b36692e4871499e9ab953d204261e2db6ea498501868aa00cd2df5df7af4"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     308,
+     283,
+     560,
+     488
+    ],
+    "feature": "Upper stair field and staggered joints beneath landing",
+    "defects": [
+     "Mid landing surface retains previous flat aggregate stock. Near joints show considerably more variation than mid."
+    ],
+    "note": "Actual repeated steps remain legible in both cuts; upper flight and landing use measured repeat.",
+    "image": "foot-mid-grey.jpg",
+    "studyTileSHA256": "7c96c22f3f4fad5b95e161b540fcdef5f13fe39dabc8622d864c664c476fc21d",
+    "actualTileSHA256": "86dc5d307ca88828ed218b9b30aa3e149967559fa1cd8bc1969534e07e713f62",
+    "zoomSHA256": "a5443f7c9a1085cfb97b878c52b3a4b2635fa29582570f620060db29c923fa0e",
+    "sourceSHA256": "29e5dbdb5ce0bebcf965613e060a7b7838f1d2504bed1304473f1eb739ef5381"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     560,
+     283,
+     812,
+     488
+    ],
+    "feature": "Upper-right risers and material transition",
+    "defects": [
+     "Mid darker backing is regular horizontal band; actual stone face relief and variable damp weathering remain reduced."
+    ],
+    "note": "Each horizontal nose and dark recessed band now remains visible in mid.",
+    "image": "foot-mid-grey.jpg",
+    "studyTileSHA256": "c929ef865f1fe051c5c26c685afebf142bbea52c67209f1fee86fb257d825e4f",
+    "actualTileSHA256": "0151972d3961cf5b8c901a30bdf80f21794539707dc9a8e6602ae9414893bab2",
+    "zoomSHA256": "e6ec6e4cd284401cad5432be6b5e902a87cede91db88b1713bcd2ef059e80d5b",
+    "sourceSHA256": "29e5dbdb5ce0bebcf965613e060a7b7838f1d2504bed1304473f1eb739ef5381"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     721,
+     302,
+     1030,
+     594
+    ],
+    "feature": "Right cheek, coping joints and adjacent treads",
+    "defects": [
+     "Study shows irregular masonry wear and richer stain, cheek micro courses near-only by original design."
+    ],
+    "note": "Actual shadow and stair-to-cheek contact read at same eye point.",
+    "image": "foot-mid-grey.jpg",
+    "studyTileSHA256": "57ca156c8834543271bc7e545c24699c27a2a36498c7476e6cd9b8c48e7ba6ec",
+    "actualTileSHA256": "443d020779db79b7742efbe10d243063f38d692fbdfbf74b3aa4ecb25cc89507",
+    "zoomSHA256": "c9bd6f16d67c6bc73fe1eeee35199efc301d7c1a88837366ec4f0d17ffb1c7e7",
+    "sourceSHA256": "29e5dbdb5ce0bebcf965613e060a7b7838f1d2504bed1304473f1eb739ef5381"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     118,
+     492,
+     446,
+     687
+    ],
+    "feature": "First risers, left stone cheeks and foot pavement",
+    "defects": [
+     "Paving has current kit finish, study stronger irregular wet joints and wear."
+    ],
+    "note": "Actual flight nose contacts original apron and joint recess remains supported.",
+    "image": "foot-mid-grey.jpg",
+    "studyTileSHA256": "649443c866fce5f907292f47a25823a721c55286e6e859b267c95c20d7d0714b",
+    "actualTileSHA256": "df65bc33b6cd0b6e567b05acc4ba38f0d27d4e16688c7f1abf301aace858602f",
+    "zoomSHA256": "e173c1dd3724b571e3950175e2a9c8ff0fcbb57317d8d387c739f5603a59dc99",
+    "sourceSHA256": "29e5dbdb5ce0bebcf965613e060a7b7838f1d2504bed1304473f1eb739ef5381"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     168,
+     610,
+     560,
+     840
+    ],
+    "feature": "Lower central tread faces, staggered block and nose shadow",
+    "defects": [
+     "Mid uses grouped long aggregate panels and flatter cut faces; no uniform near detail credit. Reference joints more strongly varied."
+    ],
+    "note": "Actual geometry versus fresh study at the closest same functional feature; mid true lip and dark recess preserved.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "26db031d992b474b1b0f62b65621e3374e1369b652c26cb049c99363a310b176",
+    "actualTileSHA256": "c6012c9094614744bf427ac90d389443d135251b82ed948bf2a3d7e6fcfec13b",
+    "zoomSHA256": "4af0c2c6689e3ef9169472f917008ebf47f109df3d8da795c91669ba20178114",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     560,
+     610,
+     952,
+     840
+    ],
+    "feature": "Lower right-centre nosing, tread and recessed backing",
+    "defects": [
+     "Mid continuous backing bands have stronger contrast at close inspection than detailed near bevel. Study has rich chipped edges."
+    ],
+    "note": "Measured 19mm design nose projects from dark backing, retained in mid.",
+    "image": "palace-mid-grey.jpg",
+    "studyTileSHA256": "fd71dce4c6d61fbf21fb10d9803627b3c1db71f19ddbc4b69d06e8fa272bd4a4",
+    "actualTileSHA256": "b2a86d4f73f2ef5952a808d54330d04ae3a433c4f349ac7d9964182e9416738a",
+    "zoomSHA256": "f5368f5ef6627fe4aa087051d04213fa73caffba858b51ebeac1776aacf82737",
+    "sourceSHA256": "ca6400d66020a21ce82e8bb654906417a048833852843357e354b0d2f50f12b4"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     675,
+     492,
+     1002,
+     687
+    ],
+    "feature": "Right first rise, pavement and lower cheek contact",
+    "defects": [
+     "Lower paving and humidity-stained stone detail are still less varied than study; this patch touches mid flight only."
+    ],
+    "note": "Actual apron and first flight connect; full original body clearances preserved.",
+    "image": "foot-mid-grey.jpg",
+    "studyTileSHA256": "eec38531dcbf1c1950c993ad23007ff44c82fd445c8c7f4da41cb6ffe88b828c",
+    "actualTileSHA256": "0a7581a4e0b6e84e8f2a382c156a61aec312c0ccead39d7d8065d24cb23a4406",
+    "zoomSHA256": "1343de95d71792ee4431f6cfd5f6e118b67fb937f173418170f5620b6ad0cbdc",
+    "sourceSHA256": "29e5dbdb5ce0bebcf965613e060a7b7838f1d2504bed1304473f1eb739ef5381"
+   }
+  }
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "shell": "Coldbrine",
+ "title": "Coldbrine",
+ "outdoors": true,
+ "world": [
+  209093.9,
+  161102.9,
+  169.4
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the gate watch",
+ "arrival": [
+  6.11,
+  17.821,
+  -0.02,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "Market",
+   "kind": "way in",
+   "position": [
+    6.434,
+    18.767,
+    -0.02,
+    0.0
+   ],
+   "arrival": [
+    6.11,
+    17.821,
+    -0.02,
+    0.0
+   ]
+  },
+  {
+   "slot": "SaltCourt",
+   "kind": "way in",
+   "position": [
+    3.333,
+    5.937,
+    -0.005,
+    0.0
+   ],
+   "arrival": [
+    2.843,
+    5.065,
+    -0.005,
+    0.0
+   ]
+  },
+  {
+   "slot": "RushWalk",
+   "kind": "way in",
+   "position": [
+    -2.439,
+    -0.428,
+    0.027,
+    0.0
+   ],
+   "arrival": [
+    -1.454,
+    -0.255,
+    0.027,
+    0.0
+   ]
+  },
+  {
+   "slot": "DockLane",
+   "kind": "way in",
+   "position": [
+    10.3,
+    12.597,
+    -0.017,
+    0.0
+   ],
+   "arrival": [
+    9.667,
+    11.823,
+    -0.017,
+    0.0
+   ]
+  },
+  {
+   "slot": "outside the Coldbrine gate",
+   "kind": "way in",
+   "position": [
+    -14.851,
+    -16.809,
+    0.358,
+    0.0
+   ],
+   "arrival": [
+    -14.189,
+    -16.06,
+    0.358,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "stall-1",
+   "position": [
+    10.095,
+    13.161,
+    0.794,
+    2.5252
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier1",
+   "position": [
+    10.723,
+    15.119,
+    0.472,
+    2.5252
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.22
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-1-tier2",
+   "position": [
+    10.896,
+    15.364,
+    0.712,
+    2.5252
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2",
+   "position": [
+    -2.554,
+    -1.765,
+    0.829,
+    3.4633
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2-tier1",
+   "position": [
+    -3.762,
+    -0.101,
+    0.507,
+    3.4633
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.22
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "stall-2-tier2",
+   "position": [
+    -3.857,
+    0.183,
+    0.747,
+    3.4633
+   ],
+   "extent": [
+    1.8,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "stand",
+   "id": "back-bench-1-spot",
+   "position": [
+    6.035,
+    1.139,
+    -0.001,
+    0.9325
+   ],
+   "extent": [
+    1.55,
+    0.78,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    3.893,
+    -1.173,
+    0.009,
+    0.7922
+   ],
+   "extent": [
+    0.73,
+    0.88,
+    1.1
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.59,
+    -16.81,
+    0.0
+   ],
+   "hi": [
+    12.11,
+    19.93,
+    4.0
+   ],
+   "floor": 251.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the gate watch",
+   "at": "stall-1-goods",
+   "side": "back",
+   "does": "cooks and sells"
+  },
+  {
+   "who": "the gate watch",
+   "at": "stall-2-goods",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}

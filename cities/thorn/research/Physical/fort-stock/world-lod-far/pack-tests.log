@@ -1,0 +1,28 @@
+..{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 0, 'assemblies': 0, 'before': Counter({'triangles0': 3296, 'triangles1': 3296, 'objects': 9, 'boxes': 9, 'shapes0': 9, 'shapes1': 9, 'sockets': 8}), 'after': Counter({'triangles0': 3296, 'triangles1': 3296, 'shapes0': 12, 'objects': 9, 'boxes': 9, 'shapes1': 9, 'sockets': 8}), 'bytes': 616704}
+..{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 0, 'assemblies': 0, 'before': Counter({'triangles0': 3296, 'triangles1': 3296, 'objects': 9, 'boxes': 9, 'shapes0': 9, 'shapes1': 9, 'sockets': 8}), 'after': Counter({'triangles0': 3296, 'triangles1': 3296, 'shapes0': 12, 'shapes1': 12, 'objects': 9, 'boxes': 9, 'sockets': 8}), 'bytes': 616704}
+...............pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+.pack: references 16 -> 7, near shapes 16 -> 7, distant shapes 16 -> 7, 5 groups, split {'lights': 0}
+pack: 2 cameras, median shapes 5 -> 3.5, 95th 9.5 -> 6.65, 95th triangles 114 -> 182.4, worse 0
+pack: shapes over 4 lamps 0 at a uniform 512 units (most 0), 0 modular and 0 packed with proposed radii (most 0), 0 lamps shortened, 1 shadow casters
+pack: object LOD4 worst block 0 of 9327 triangles, [planes, depth, kinds] []
+pack: object LOD8 worst block 0 of 14263 triangles, [planes, depth, kinds] []
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 5, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 1}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 1}), 'bytes': 23040}
+....pack: object LOD 0 models, 0 files read back, triangles {'4': 0, '8': 0}
+pack: readback verified {"positionMaxUnits": 0.0}
+{'independent': ['Leaf', 'WallLamp'], 'origin': [0, 0], 'limit': 2000, 'span': 10, 'clusters': 3, 'assemblies': 3, 'before': Counter({'triangles0': 192, 'triangles1': 192, 'objects': 16, 'boxes': 16, 'shapes0': 16, 'shapes1': 16, 'sockets': 0}), 'after': Counter({'triangles0': 192, 'triangles1': 192, 'boxes': 16, 'objects': 7, 'shapes0': 7, 'shapes1': 7, 'sockets': 0}), 'bytes': 36864}
+...
+----------------------------------------------------------------------
+Ran 27 tests in 1.790s
+
+OK

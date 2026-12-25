@@ -1,0 +1,182 @@
+{
+  "A1": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-walk-grey.jpg",
+    "rect": [
+      0.04,
+      0.38,
+      0.38,
+      0.46
+    ],
+    "feature": "Guard posts, two rails and rope",
+    "note": "Guard carries both rail heights; rope stands on post at near cut, thinner profile in mid. Study round rail; ours hewn rectangular beam.",
+    "defects": [
+      "Study round rail; ours hewn rectangular beam."
+    ],
+    "missing": false
+  },
+  "B1": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+    "rect": [
+      0.25,
+      0.11,
+      0.34,
+      0.33
+    ],
+    "feature": "Woven screen, window and guard",
+    "note": "Actual inherited coarse wicker and discrete grille members; finer weave and rail wear in study.",
+    "defects": [
+      "Actual inherited coarse wicker and discrete grille members; finer weave and rail wear in study."
+    ],
+    "missing": false
+  },
+  "C1": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+    "rect": [
+      0.27,
+      0.22,
+      0.2,
+      0.29
+    ],
+    "feature": "Corner post lashing and sill",
+    "note": "Actual two bands on driven guard; study post coincides with corner dwelling, ours guard at outer edge.",
+    "defects": [
+      "Actual two bands on driven guard; study post coincides with corner dwelling, ours guard at outer edge."
+    ],
+    "missing": false
+  },
+  "D1": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+    "rect": [
+      0.58,
+      0.02,
+      0.39,
+      0.41
+    ],
+    "feature": "East wall window and lower plate",
+    "note": "Inherited window and plate preserve clear silhouettes; less crossgrain surface relief, no distant city in detached fixture.",
+    "defects": [
+      "Inherited window and plate preserve clear silhouettes; less crossgrain surface relief, no distant city in detached fixture."
+    ],
+    "missing": false
+  },
+  "A2": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+    "rect": [
+      0.05,
+      0.44,
+      0.24,
+      0.32
+    ],
+    "feature": "Transverse header, pile and braces",
+    "note": "Actual stacked beam, angled brace and deep pile. Study shows more rotated natural beam edges and peg ends.",
+    "defects": [
+      "Study shows more rotated natural beam edges and peg ends."
+    ],
+    "missing": false
+  },
+  "B2": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+    "rect": [
+      0.25,
+      0.4,
+      0.3,
+      0.34
+    ],
+    "feature": "Sill and brace bearing",
+    "note": "Actual solid sill/header layers and bracing; wider cap scarf and more individual timber texture in study.",
+    "defects": [
+      "Actual solid sill/header layers and bracing; wider cap scarf and more individual timber texture in study."
+    ],
+    "missing": false
+  },
+  "C2": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+    "rect": [
+      0.43,
+      0.41,
+      0.3,
+      0.39
+    ],
+    "feature": "Pile-to-joist and peg join",
+    "note": "Actual pile top intersects girder; bolts/peg ends fewer, timber crosscuts need more broken weathered edges.",
+    "defects": [
+      "Actual pile top intersects girder; bolts/peg ends fewer, timber crosscuts need more broken weathered edges."
+    ],
+    "missing": false
+  },
+  "D2": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+    "rect": [
+      0.7,
+      0.43,
+      0.28,
+      0.4
+    ],
+    "feature": "Water-facing structural bracing",
+    "note": "Three visible rear piles and diagonal braces to supported timber. Study detail denser, camera background unresolved.",
+    "defects": [
+      "Study detail denser, camera background unresolved."
+    ],
+    "missing": false
+  },
+  "A3": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-bank-grey.jpg",
+    "rect": [
+      0.015,
+      0.66,
+      0.32,
+      0.33
+    ],
+    "feature": "Exposed shoreline and pile feet",
+    "note": "Replay grid proves bed intersection; mud has less micro-relief and wet detail. No detached shore dressing.",
+    "defects": [
+      "No detached shore dressing."
+    ],
+    "missing": false
+  },
+  "B3": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-contact-grey.jpg",
+    "rect": [
+      0.08,
+      0.49,
+      0.47,
+      0.5
+    ],
+    "feature": "Near pile foot through wet silt",
+    "note": "Continuous grain without green collar; mud grade touches actual pile, study roots are intentionally omitted for driven timber.",
+    "defects": [
+      "Continuous grain without green collar; mud grade touches actual pile, study roots are intentionally omitted for driven timber."
+    ],
+    "missing": false
+  },
+  "C3": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+    "rect": [
+      0.47,
+      0.66,
+      0.32,
+      0.32
+    ],
+    "feature": "Waterline silhouette and pile foot",
+    "note": "Actual analytic water plane and soil absorption. Study has wet sheen and roots; real runtime water not checked.",
+    "defects": [
+      "Study has wet sheen and roots; real runtime water not checked."
+    ],
+    "missing": false
+  },
+  "D3": {
+    "image": "/tmp/reed-stilt-publish17/cities/thorn/research/Physical/reed-stilt/Canal17-water-grey.jpg",
+    "rect": [
+      0.74,
+      0.66,
+      0.25,
+      0.33
+    ],
+    "feature": "Shallow water and adjacent pile feet",
+    "note": "Adjacent pile foot in analytic sea. Native diagonals and exact tide need pinned game sample.",
+    "defects": [
+      "Native diagonals and exact tide need pinned game sample."
+    ],
+    "missing": false
+  }
+}

@@ -1,0 +1,1260 @@
+{
+  "scope": "Dry conditional gravity connector; native water and downstream discharge unbound",
+  "pose": [
+    8.8,
+    -10.2,
+    0.0
+  ],
+  "route": [
+    [
+      8.280000000000001,
+      -7.85
+    ],
+    [
+      8.280000000000001,
+      -7.5
+    ],
+    [
+      6.478860686186733,
+      -2.9777594926493047
+    ]
+  ],
+  "length": 5.217726577580873,
+  "grade": 0.015,
+  "sourceInvert": -0.5,
+  "endInvert": -0.578265898663713,
+  "collectorOutlet": -0.69,
+  "collectorFloor": -0.74,
+  "rillStation": 6.4712958385621295,
+  "rillInvert": -0.039514,
+  "directFailureRise": 0.538751898663713,
+  "maxPipeCrown": -0.33,
+  "requiredDeckCover": 0.3,
+  "sockets": [
+    [
+      "rill-head",
+      12.0,
+      0.0,
+      -0.032,
+      3.141592653589793
+    ],
+    [
+      "rill-outlet",
+      -6.0,
+      -20.0,
+      -0.066,
+      0.0
+    ],
+    [
+      "overflow-conduit-end",
+      6.478860686186733,
+      -2.9777594926493047,
+      -0.578265898663713,
+      0.0
+    ],
+    [
+      "overflow-collector-outlet",
+      6.275351592812469,
+      -2.46679564958995,
+      -0.69,
+      3.52061947073487
+    ],
+    [
+      "rill-collector-grate",
+      6.386356552834795,
+      -2.745503200349598,
+      -0.024514,
+      0.0
+    ],
+    [
+      "water-level",
+      8.8,
+      -10.2,
+      0.431,
+      0.0
+    ],
+    [
+      "overflow-in",
+      8.280000000000001,
+      -8.424999999999999,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-drop",
+      8.280000000000001,
+      -7.959999999999999,
+      0.431,
+      3.141592653589793
+    ],
+    [
+      "overflow-pipe",
+      8.280000000000001,
+      -7.85,
+      -0.5,
+      3.141592653589793
+    ],
+    [
+      "water-out",
+      9.691661651076236,
+      -11.091661651076235,
+      1.023,
+      0.7853981633974483
+    ],
+    [
+      "water-out",
+      7.908338348923764,
+      -11.091661651076235,
+      1.023,
+      -0.7853981633974485
+    ],
+    [
+      "seat",
+      4.819999999999999,
+      -11.899999999999999,
+      0.48,
+      1.97
+    ],
+    [
+      "seat-access",
+      5.621592601386514,
+      -11.561844264572665,
+      0.0,
+      1.97
+    ],
+    [
+      "seat",
+      11.48,
+      -14.11,
+      0.48,
+      -2.63
+    ],
+    [
+      "seat-access",
+      11.054077052060858,
+      -13.351389663648831,
+      0.0,
+      -2.63
+    ]
+  ],
+  "counts": [
+    572401,
+    79234
+  ],
+  "streams": {
+    "near": {
+      "mode": "near",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 572401
+    },
+    "mid": {
+      "mode": "mid",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "roofDistance_m": [
+        0.05979999899864197,
+        0.05979999899864197
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7699999809265137
+      ],
+      "triangles": 79234
+    },
+    "collision": {
+      "mode": "collision",
+      "entryBlocked": [],
+      "shaftBlocked": [],
+      "pipeRoutes": [
+        {
+          "across": -0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": -0.04,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0,
+          "height": 0.08,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.04,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.06,
+          "blocked": []
+        },
+        {
+          "across": 0.04,
+          "height": 0.08,
+          "blocked": []
+        }
+      ],
+      "tailBlocked": [],
+      "floorDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "roofDistance_m": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "rillIntakeDownFirstHit_m": [
+        0.029999999329447746,
+        0.029999999329447746,
+        0.029999999329447746
+      ],
+      "triangles": 14040
+    }
+  },
+  "sources": {
+    "market_overflow.py": "d12aacc0ad45f4210bf359b8134a4645e8eda63b7347d566f2ae221211496dc7",
+    "cistern_court.py": "91705ac1f1cde0d6b9298487d38d0dade6c146604a1317467aac7c64e9504651",
+    "market_cistern.py": "6996d4b985238021f0630f57e8bd287ee3197b500f97ad5177ab2fd23a9f1c98",
+    "probe_overflow.py": "40043f51e89e5e02e9931a0c6cd21dceaedda1dc1ac8702dbf60fa70477bb562"
+  },
+  "atlas": {
+    "city.json": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+    "city0.bin": "41faf11dce5c6124199af36d3f14f53cd1a38d074acda2228a7e2c3ee2243634",
+    "city1.bin": "5fcddaf1c51f7dd7cbfda6a04de12565704ab7eaa2e84ff5a6de0a7d25c27151"
+  },
+  "walking": {
+    "eastFit": {
+      "scope": "Union of actual near and collision triangle projections. Includes intentional end bearings. Exact grade and full city use allocation still required.",
+      "pieces": {
+        "Factor": {
+          "bounds": [
+            -73.8754,
+            -111.9712,
+            -54.7238,
+            -104.9033
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 3.0288,
+          "hardClear": 0.9033,
+          "hardOverlap": {},
+          "lowerSightGap": 7.5837
+        },
+        "Shutter": {
+          "bounds": [
+            -71.1365,
+            -110.7504,
+            -57.2631,
+            -107.1161
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 4.2496,
+          "hardClear": 3.1333,
+          "hardOverlap": {},
+          "lowerSightGap": 9.1879
+        },
+        "FactorBack1": {
+          "bounds": [
+            -60.9593,
+            -113.9067,
+            -53.4494,
+            -107.1663
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 1.0933,
+          "hardClear": 3.1663,
+          "hardOverlap": {},
+          "lowerSightGap": 9.9278
+        },
+        "FactorBack2": {
+          "bounds": [
+            -67.1661,
+            -114.6937,
+            -59.8506,
+            -108.728
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 0.3063,
+          "hardClear": 6.1669,
+          "hardOverlap": {},
+          "lowerSightGap": 9.9572
+        },
+        "FactorBack3": {
+          "bounds": [
+            -73.3747,
+            -114.7055,
+            -66.4481,
+            -110.29
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 0.2945,
+          "hardClear": 10.3803,
+          "hardOverlap": {},
+          "lowerSightGap": 10.0404
+        },
+        "FactorLanding": {
+          "bounds": [
+            -74.1454,
+            -114.7036,
+            -53.4491,
+            -100.6168
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 0.2964,
+          "hardClear": 0.1009,
+          "hardOverlap": {},
+          "lowerSightGap": 2.2189
+        },
+        "FactorLink": {
+          "bounds": [
+            -67.8933,
+            -110.0813,
+            -66.7047,
+            -104.5731
+          ],
+          "insideCity": true,
+          "insideLand": true,
+          "southClear": 4.9187,
+          "hardClear": 4.7056,
+          "hardOverlap": {},
+          "lowerSightGap": 4.3495
+        }
+      },
+      "combined": {
+        "bounds": [
+          -74.1454,
+          -114.7055,
+          -53.4491,
+          -100.6168
+        ],
+        "insideCity": true,
+        "insideLand": true,
+        "southClear": 0.2945,
+        "hardClear": 0.1009,
+        "hardOverlap": {},
+        "lowerSightGap": 2.2189
+      },
+      "plots": {},
+      "spaces": {
+        "Market": 154.55
+      }
+    },
+    "scope": "Fresh baked joined street. Long-range finite rays omit temporary grade/ascent geometry; full local physical triangles used for route and person clearances. Doors open for public access. Four occupied standing proxy volumes. No engine or district approval.",
+    "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+    "stations": {
+      "arrival": [
+        0.85,
+        -18.5,
+        0.0
+      ],
+      "hall": [
+        0,
+        -0.92,
+        0
+      ],
+      "shop": [
+        -7.08,
+        -4.8,
+        0
+      ],
+      "underpass": [
+        12.8,
+        1.6,
+        0
+      ],
+      "landingCourt": [
+        12.8,
+        -3.25,
+        0
+      ],
+      "shopsFoot": [
+        19.453847577293367,
+        7.156921938165304,
+        -1.6148
+      ],
+      "shopsHead": [
+        23.221058083755675,
+        4.981921938165305,
+        0
+      ],
+      "door1": [
+        24.80048094716167,
+        5.917562584220408,
+        0
+      ],
+      "inside1": [
+        26.749038105676657,
+        4.792562584220408,
+        0
+      ],
+      "door2": [
+        21.60048094716167,
+        0.37499999999999983,
+        0
+      ],
+      "inside2": [
+        23.549038105676658,
+        -0.7499999999999997,
+        0
+      ],
+      "door3": [
+        18.40048094716167,
+        -5.167562584220408,
+        0
+      ],
+      "inside3": [
+        20.34903810567666,
+        -6.292562584220407,
+        0
+      ]
+    },
+    "users": {
+      "water-out0": [
+        10.87889393668845,
+        -12.27889393668845,
+        0.0
+      ],
+      "water-out1": [
+        6.7211060633115505,
+        -12.278893936688448,
+        0.0
+      ],
+      "seat-access2": [
+        5.621592601386514,
+        -11.561844264572665,
+        0.0
+      ],
+      "seat-access3": [
+        11.054077052060858,
+        -13.351389663648831,
+        0.0
+      ]
+    },
+    "userYaw": {
+      "water-out0": 0.7853981633974483,
+      "water-out1": -0.7853981633974485,
+      "seat-access2": 1.97,
+      "seat-access3": -2.63
+    },
+    "streams": {
+      "render": {
+        "triangles": 564793,
+        "finiteSight": {
+          "stair": {
+            "rays": 936,
+            "blocked": 0,
+            "terrainMinimum_m": 0.175
+          },
+          "tower": {
+            "rays": 2808,
+            "blocked": 0,
+            "terrainMinimum_m": 1.6
+          }
+        },
+        "userBoxHits": {
+          "water-out0": 0,
+          "water-out1": 0,
+          "seat-access2": 0,
+          "seat-access3": 0
+        },
+        "unoccupied": {
+          "ok": true,
+          "issues": [],
+          "spans": 483015,
+          "routeCount": 17
+        },
+        "occupied": {
+          "ok": true,
+          "issues": [],
+          "spans": 481052,
+          "routeCount": 13
+        },
+        "entranceTwinTracks": {
+          "left": {
+            "clear": true,
+            "supported": true,
+            "contacts": [],
+            "stations": 45,
+            "worst": [
+              0.33,
+              -16.875,
+              0.0
+            ],
+            "missing": 0,
+            "floorError": 0.0
+          },
+          "right": {
+            "clear": true,
+            "supported": true,
+            "contacts": [],
+            "stations": 45,
+            "worst": [
+              1.37,
+              -18.5,
+              0.0
+            ],
+            "missing": 0,
+            "floorError": 0.0
+          }
+        }
+      },
+      "collision": {
+        "triangles": 14004,
+        "finiteSight": {
+          "stair": {
+            "rays": 936,
+            "blocked": 0,
+            "terrainMinimum_m": 0.175
+          },
+          "tower": {
+            "rays": 2808,
+            "blocked": 0,
+            "terrainMinimum_m": 1.6
+          }
+        },
+        "userBoxHits": {
+          "water-out0": 0,
+          "water-out1": 0,
+          "seat-access2": 0,
+          "seat-access3": 0
+        },
+        "unoccupied": {
+          "ok": true,
+          "issues": [],
+          "spans": 478747,
+          "routeCount": 17
+        },
+        "occupied": {
+          "ok": true,
+          "issues": [],
+          "spans": 476756,
+          "routeCount": 13
+        },
+        "entranceTwinTracks": {
+          "left": {
+            "clear": true,
+            "supported": true,
+            "contacts": [],
+            "stations": 45,
+            "worst": [
+              0.33,
+              -18.5,
+              0.0
+            ],
+            "missing": 0,
+            "floorError": 0.0
+          },
+          "right": {
+            "clear": true,
+            "supported": true,
+            "contacts": [],
+            "stations": 45,
+            "worst": [
+              1.37,
+              -18.5,
+              0.0
+            ],
+            "missing": 0,
+            "floorError": 0.0
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "integrated-rear.jpg": {
+      "triangles": 412135,
+      "placed": 58,
+      "culled": 28,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "41faf11dce5c6124199af36d3f14f53cd1a38d074acda2228a7e2c3ee2243634",
+      "soil": {
+        "force": null,
+        "profiles": {
+          "street": 20,
+          "clean": 2,
+          "paving": 2,
+          "tsonac": 3,
+          "dres": 9
+        },
+        "sha256": "47a365a7cdbc5291dab5edf4fe14d15ac28e8d1fbbfaab52799a00c7b765a9eb"
+      },
+      "view": [
+        [
+          5.200000000000001,
+          -5.8999999999999995,
+          2.0
+        ],
+        [
+          8.280000000000001,
+          -8.299999999999999,
+          0.55
+        ],
+        35
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 0,
+      "grey": false,
+      "covered": 870738,
+      "reverse": 1,
+      "materials": {
+        "wet": {
+          "pixels": 59,
+          "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+          "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+        },
+        "earth": {
+          "pixels": 762,
+          "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+          "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        },
+        "wash": {
+          "pixels": 32641,
+          "colour": "3e5c1c9e8e9e8a9b80a8ff688e4a77453d66dacf223fef74cf5ce8c665734c94",
+          "normal": "69db7bc77f39abf0582bf1960524c22025c9333680f65b75d3c2a12417268dcc"
+        },
+        "flags": {
+          "pixels": 391010,
+          "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+          "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+        },
+        "splash": {
+          "pixels": 112595,
+          "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "patina": {
+          "pixels": 178456,
+          "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+          "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+        },
+        "basalt": {
+          "pixels": 42846,
+          "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+          "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+        },
+        "bronze": {
+          "pixels": 6695,
+          "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+          "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+        },
+        "quarry": {
+          "pixels": 21708,
+          "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+          "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+        },
+        "oldstone": {
+          "pixels": 33415,
+          "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "moss": {
+          "pixels": 16193,
+          "colour": "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+          "normal": "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+        },
+        "leaf": {
+          "pixels": 13156,
+          "colour": "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+          "normal": "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+        },
+        "madder": {
+          "pixels": 4291,
+          "colour": "23f6adb4624032740c25b7343fbad428800f710462b34de47b38268410f00611",
+          "normal": "aa618fc8339b50996a36085350f691da1ca938c0a7e14194b02eb4e10397487c"
+        },
+        "amber": {
+          "pixels": 101,
+          "colour": "7125e19cac889d637674dd9af9a95d6b1877755800d8c9319d11ae3c3da1ac60",
+          "normal": "b6f56a05de92d3f845f2198203f13e791c7d4d70b829198e30e676ca3e6579df"
+        },
+        "ochre": {
+          "pixels": 16810,
+          "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+          "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+        }
+      },
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "bcf395d5eed8afcac2b936e5e1326d09dddf1d06c6006b20fb46012d0250dceb"
+    },
+    "integrated-rear-grey.jpg": {
+      "triangles": 412135,
+      "placed": 58,
+      "culled": 28,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "41faf11dce5c6124199af36d3f14f53cd1a38d074acda2228a7e2c3ee2243634",
+      "view": [
+        [
+          5.200000000000001,
+          -5.8999999999999995,
+          2.0
+        ],
+        [
+          8.280000000000001,
+          -8.299999999999999,
+          0.55
+        ],
+        35
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 0,
+      "grey": true,
+      "covered": 870738,
+      "reverse": 1,
+      "materials": {},
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "a16a2eca845e76020c481327064bc6c77471e5e1e116d0e660227279a10aa1bc"
+    },
+    "integrated-rear-mid.jpg": {
+      "triangles": 58242,
+      "placed": 58,
+      "culled": 28,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "5fcddaf1c51f7dd7cbfda6a04de12565704ab7eaa2e84ff5a6de0a7d25c27151",
+      "soil": {
+        "force": null,
+        "profiles": {
+          "street": 20,
+          "clean": 2,
+          "paving": 2,
+          "tsonac": 3,
+          "dres": 9
+        },
+        "sha256": "47a365a7cdbc5291dab5edf4fe14d15ac28e8d1fbbfaab52799a00c7b765a9eb"
+      },
+      "view": [
+        [
+          5.200000000000001,
+          -5.8999999999999995,
+          2.0
+        ],
+        [
+          8.280000000000001,
+          -8.299999999999999,
+          0.55
+        ],
+        35
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 1,
+      "grey": false,
+      "covered": 864433,
+      "reverse": 1,
+      "materials": {
+        "wet": {
+          "pixels": 59,
+          "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+          "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+        },
+        "earth": {
+          "pixels": 814,
+          "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+          "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        },
+        "wash": {
+          "pixels": 33246,
+          "colour": "3e5c1c9e8e9e8a9b80a8ff688e4a77453d66dacf223fef74cf5ce8c665734c94",
+          "normal": "69db7bc77f39abf0582bf1960524c22025c9333680f65b75d3c2a12417268dcc"
+        },
+        "flags": {
+          "pixels": 399882,
+          "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+          "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+        },
+        "splash": {
+          "pixels": 114094,
+          "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "patina": {
+          "pixels": 175855,
+          "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+          "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+        },
+        "basalt": {
+          "pixels": 43015,
+          "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+          "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+        },
+        "bronze": {
+          "pixels": 6637,
+          "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+          "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+        },
+        "quarry": {
+          "pixels": 21603,
+          "colour": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+          "normal": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+        },
+        "oldstone": {
+          "pixels": 33236,
+          "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "moss": {
+          "pixels": 12118,
+          "colour": "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+          "normal": "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+        },
+        "leaf": {
+          "pixels": 4828,
+          "colour": "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+          "normal": "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+        },
+        "madder": {
+          "pixels": 2263,
+          "colour": "23f6adb4624032740c25b7343fbad428800f710462b34de47b38268410f00611",
+          "normal": "aa618fc8339b50996a36085350f691da1ca938c0a7e14194b02eb4e10397487c"
+        },
+        "amber": {
+          "pixels": 36,
+          "colour": "7125e19cac889d637674dd9af9a95d6b1877755800d8c9319d11ae3c3da1ac60",
+          "normal": "b6f56a05de92d3f845f2198203f13e791c7d4d70b829198e30e676ca3e6579df"
+        },
+        "ochre": {
+          "pixels": 16747,
+          "colour": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+          "normal": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+        }
+      },
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "52c5cdb83916bdcb5423b6d33aad4966f8819149dbf83ffda0f13044af0ec710"
+    },
+    "integrated-grate.jpg": {
+      "triangles": 445692,
+      "placed": 68,
+      "culled": 18,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "41faf11dce5c6124199af36d3f14f53cd1a38d074acda2228a7e2c3ee2243634",
+      "soil": {
+        "force": null,
+        "profiles": {
+          "street": 20,
+          "clean": 2,
+          "paving": 2,
+          "tsonac": 3,
+          "dres": 9
+        },
+        "sha256": "47a365a7cdbc5291dab5edf4fe14d15ac28e8d1fbbfaab52799a00c7b765a9eb"
+      },
+      "view": [
+        [
+          5.436356552834795,
+          -3.345503200349598,
+          1.5
+        ],
+        [
+          6.386356552834795,
+          -2.745503200349598,
+          -0.01
+        ],
+        28
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 0,
+      "grey": false,
+      "covered": 940800,
+      "reverse": 0,
+      "materials": {
+        "splash": {
+          "pixels": 5571,
+          "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "setts": {
+          "pixels": 167054,
+          "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+          "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+        },
+        "patina": {
+          "pixels": 108559,
+          "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+          "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+        },
+        "basalt": {
+          "pixels": 39950,
+          "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+          "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+        },
+        "wet": {
+          "pixels": 50615,
+          "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+          "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+        },
+        "oldstone": {
+          "pixels": 52285,
+          "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "earth": {
+          "pixels": 69912,
+          "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+          "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        },
+        "flags": {
+          "pixels": 348545,
+          "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+          "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+        },
+        "bronze": {
+          "pixels": 5846,
+          "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+          "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+        },
+        "iron": {
+          "pixels": 5867,
+          "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+          "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+        },
+        "freestone": {
+          "pixels": 24280,
+          "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+          "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+        },
+        "damp": {
+          "pixels": 189,
+          "colour": "ff93667e0c721535e79d7df99a17e68c058d7bb617790e371aa0b53e157ffb76",
+          "normal": "0f59d06fd4de441c4a5f4e23884e1dc984bafa5527946b89642fa24914f3d2e6"
+        },
+        "oak": {
+          "pixels": 25560,
+          "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+          "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+        },
+        "drift": {
+          "pixels": 36567,
+          "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+          "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+        }
+      },
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "13116b4ea3472bcc479797a9b04ebf717271e986f69ac0ffd22e59ac8d81f5cf"
+    },
+    "integrated-grate-grey.jpg": {
+      "triangles": 445692,
+      "placed": 68,
+      "culled": 18,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "41faf11dce5c6124199af36d3f14f53cd1a38d074acda2228a7e2c3ee2243634",
+      "view": [
+        [
+          5.436356552834795,
+          -3.345503200349598,
+          1.5
+        ],
+        [
+          6.386356552834795,
+          -2.745503200349598,
+          -0.01
+        ],
+        28
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 0,
+      "grey": true,
+      "covered": 940800,
+      "reverse": 0,
+      "materials": {},
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "6e181b57cd79483faa5e420d8b222c29f2492df119789123363717ec253a89df"
+    },
+    "integrated-grate-mid.jpg": {
+      "triangles": 63940,
+      "placed": 68,
+      "culled": 18,
+      "atlas": "a08e47932b3ac3048ca84cc2dfe1fa889c462539b1f594ef2687af434403a1bf",
+      "mesh": "5fcddaf1c51f7dd7cbfda6a04de12565704ab7eaa2e84ff5a6de0a7d25c27151",
+      "soil": {
+        "force": null,
+        "profiles": {
+          "street": 20,
+          "clean": 2,
+          "paving": 2,
+          "tsonac": 3,
+          "dres": 9
+        },
+        "sha256": "47a365a7cdbc5291dab5edf4fe14d15ac28e8d1fbbfaab52799a00c7b765a9eb"
+      },
+      "view": [
+        [
+          5.436356552834795,
+          -3.345503200349598,
+          1.5
+        ],
+        [
+          6.386356552834795,
+          -2.745503200349598,
+          -0.01
+        ],
+        28
+      ],
+      "width": 1120,
+      "height": 840,
+      "level": 1,
+      "grey": false,
+      "covered": 940800,
+      "reverse": 0,
+      "materials": {
+        "splash": {
+          "pixels": 6651,
+          "colour": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "setts": {
+          "pixels": 231384,
+          "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+          "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+        },
+        "patina": {
+          "pixels": 184336,
+          "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+          "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+        },
+        "basalt": {
+          "pixels": 40004,
+          "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+          "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+        },
+        "wet": {
+          "pixels": 50794,
+          "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+          "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+        },
+        "flags": {
+          "pixels": 350079,
+          "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+          "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+        },
+        "oldstone": {
+          "pixels": 1602,
+          "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+          "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+        },
+        "bronze": {
+          "pixels": 6004,
+          "colour": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+          "normal": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+        },
+        "iron": {
+          "pixels": 6423,
+          "colour": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+          "normal": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+        },
+        "damp": {
+          "pixels": 299,
+          "colour": "ff93667e0c721535e79d7df99a17e68c058d7bb617790e371aa0b53e157ffb76",
+          "normal": "0f59d06fd4de441c4a5f4e23884e1dc984bafa5527946b89642fa24914f3d2e6"
+        },
+        "oak": {
+          "pixels": 26864,
+          "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+          "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+        },
+        "drift": {
+          "pixels": 36360,
+          "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+          "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+        }
+      },
+      "missing": [],
+      "opaque": true,
+      "ambientSamples": 5,
+      "frustumPaddingMetres": 10,
+      "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+      "sunDirection": [
+        0.4333500266075134,
+        -0.5993138551712036,
+        0.6730755567550659
+      ],
+      "image": "bfc181afad803bdcbb7cac7459cbf49c210c597bea685549a6bf53a24ab1abcc"
+    }
+  }
+}

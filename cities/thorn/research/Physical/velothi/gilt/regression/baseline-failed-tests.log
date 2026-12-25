@@ -1,0 +1,230 @@
+EEEEEEEEEEEEFF
+======================================================================
+ERROR: test_water_gate_regression (test_apron.Landing.test_water_gate_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_apron.py", line 60, in test_water_gate_regression
+    result=json.loads((root/f'research/toll-{rev}.json').read_bytes())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/research/toll-before.json'
+
+======================================================================
+ERROR: test_named_camera (test_compose_preview.Preview.test_named_camera)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 73, in test_named_camera
+    self.assertEqual(self.stage()['cameras'],['Existing'])
+                     ^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 41, in stage
+    return preview.stage(self.site,self.plan,self.assets,url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/compose_preview.py", line 110, in stage
+    shutil.copyfile(viewer/file,folder/file)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/site.js'
+
+======================================================================
+ERROR: test_shared_urls_and_transformed_bounds (test_compose_preview.Preview.test_shared_urls_and_transformed_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 44, in test_shared_urls_and_transformed_bounds
+    result=self.stage('../../atlas/')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_compose_preview.py", line 41, in stage
+    return preview.stage(self.site,self.plan,self.assets,url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/compose_preview.py", line 110, in stage
+    shutil.copyfile(viewer/file,folder/file)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/site.js'
+
+======================================================================
+ERROR: test_blank_niche (test_motifs.History.test_blank_niche)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_dossier_boundary (test_motifs.History.test_dossier_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_fail_closed (test_motifs.History.test_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_readback (test_motifs.History.test_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_motifs.py", line 21, in setUp
+    self.db=inspect_city.connect(inspect_city.INDEX)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/inspect_city.py", line 6, in connect
+    info=json.loads((index/'summary.json').read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/cities/gideon/index/summary.json'
+
+======================================================================
+ERROR: test_clay_copy_has_no_texture_dependencies (test_standalone.Standalone.test_clay_copy_has_no_texture_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 59, in test_clay_copy_has_no_texture_dependencies
+    staged=viewer.prepare(self.site,self.cache,copy=True,clay=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_local_receipt_survives_rebuild_and_detects_visible_binary_edit (test_standalone.Standalone.test_local_receipt_survives_rebuild_and_detects_visible_binary_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 125, in test_local_receipt_survives_rebuild_and_detects_visible_binary_edit
+    viewer.prepare(self.site,self.cache)
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_review_associations_and_replacement (test_standalone.Standalone.test_review_associations_and_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 92, in test_review_associations_and_replacement
+    result=viewer.prepare(self.site,self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_stages_only_used_assets_and_site (test_standalone.Standalone.test_stages_only_used_assets_and_site)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 44, in test_stages_only_used_assets_and_site
+    result=viewer.prepare(self.site,self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+ERROR: test_wrong_revision_missing_capture_and_refusal_to_mix_sites (test_standalone.Standalone.test_wrong_revision_missing_capture_and_refusal_to_mix_sites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_standalone.py", line 150, in test_wrong_revision_missing_capture_and_refusal_to_mix_sites
+    viewer.prepare(self.site,self.cache)
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tools/standalone.py", line 249, in prepare
+    shutil.copyfile(ROOT/'viewer/standalone'/name,stage/name)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/73a92b269f6a/velothi-regress14/viewer/standalone/index.html'
+
+======================================================================
+FAIL: test_nested_workshop (test_city_libraries.Libraries.test_nested_workshop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_city_libraries.py", line 39, in test_nested_workshop
+    self.assertEqual(set(city.SITE.glob('workshop/*/*.py')), {
+AssertionError: Items in the first set but not the second:
+PosixPath('/workspace/scratch/73a92b269f6a/velothi-regress14/cities/thorn/workshop/palace/palace_review.py')
+PosixPath('/workspace/scratch/73a92b269f6a/velothi-regress14/cities/thorn/workshop/palace/palace_matches.py')
+
+======================================================================
+FAIL: test_browser_decodes_transit_text (test_publish_bundle.PublishBundle.test_browser_decodes_transit_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_publish_bundle.py", line 143, in test_browser_decodes_transit_text
+    self.assertEqual(done.returncode, 0, done.stderr)
+AssertionError: 1 != 0 : node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/scratch/73a92b269f6a/velothi-regress14/tests/test_transit_stream.cjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.24.0
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.491s
+
+FAILED (failures=2, errors=12)
