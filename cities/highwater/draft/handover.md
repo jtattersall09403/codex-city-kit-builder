@@ -40,7 +40,7 @@ Run `plan.py` before `spaces.py`: the second adds the spots of the cavern to `sp
 | The flower | 26,758 | 40,000, `big` |
 | A leaf | 14,366 to 14,690 | 40,000, `big` |
 | The floating house | 17,200 | 40,000, `big` |
-| The cavern with the house | 130,186 | 135,000, its own bound |
+| The cavern with the house | 133,220 | 135,000, its own bound |
 | The cavern's walls | 38,793 | 40,000, `big` |
 | The far models, all of them | 4,632 | a seventh of the near ones |
 | Lights reaching one spot | 3 at most | 6 |

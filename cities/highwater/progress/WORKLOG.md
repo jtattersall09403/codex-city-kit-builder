@@ -138,6 +138,13 @@ A third reader saw the nine cured pictures: five were read as basic and four as 
 
 - **`CaveDrops` and `CaveStalks` are `big` too** (25 December). They are the whole roof's stones and all nine stalks, each one model and one draw; cut up they would only cost more draws. `build.py` stops now at any model over 6,000 triangles that is not in `BIG`.
 
+## From under the water (25 December, found by the game's side)
+
+- **No whole leaf on the lower lake had an under side.** A swimmer looked through it at whoever stood on it. All have one now, below the water line all over; the broad leaf's shows its ribs.
+- **Six boulders in the lake ended one to two metres above its floor, hollow.** They were cut for eyes over the water. Each block has a foot that stands on the floor now.
+- **Cords under the roof ended in open tubes.** They run to a point.
+- **`backs.py` looks with a swimmer's eyes too**, under and beside every leaf and all about the lake, and from the beach's ends.
+
 ### The moss of main quest 2 moves below (24 December, asked by the owner)
 
 - **Asked:** the moss should take a real exploration to find, with a fighting, a speech and a sneaking way; to be settled with the lead (asked on the pull request, comment 8046127304).
