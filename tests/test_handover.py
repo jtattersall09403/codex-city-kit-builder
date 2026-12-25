@@ -1,9 +1,12 @@
 """A hand-over lacks nothing a stranger should have seen: each big piece and room in a picture, each picture read, each fault cured."""
 import json
+import pytest
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import handover as H
+
+FURNISHED = json.dumps(dict(things=[dict(id='bed', role='bed', piece='dunmer bed')], no_loose='nothing would stay in it'))
 
 
 def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
@@ -12,6 +15,7 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
         dict(id='town', key='Hall', section='town', pos=[1000, 0, 0]), dict(id='jar', key='Jar', section='town', pos=[9000, 0, 0]),
         dict(id='fort', key='Hall', section='fort', pos=[90000, 0, 0]))))
     (tmp_path / 'rooms/Cellar').mkdir(parents=True); (tmp_path / 'rooms/Cellar/room.json').write_text('{}')
+    (tmp_path / 'rooms/Cellar/furnish.json').write_text(FURNISHED)
     run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
     assert run('check') and H.faults(tmp_path)[0].startswith('no pictures')
     run('add', '--picture', 'g/a.jpg', '--eye=-500,0,100', '--look', '1000,0,100')
@@ -21,14 +25,21 @@ def test_a_fort_left_out_of_the_pictures_is_caught(tmp_path, monkeypatch):
     assert H.faults(tmp_path) == ['g/b.jpg: basic: the fort wall is one flat colour']
     run('cured', 'b.jpg', 'its stone has joints', '--picture', 'g/b2.jpg'); assert H.faults(tmp_path) == ['g/b2.jpg: no stranger has read it']
     run('read', 'b2.jpg', 'basic', 'the joints are drawn on'); assert run('check')                 # its cost was never counted
-    monkeypatch.setattr(H, 'costs', lambda *a: []); assert not run('check')                        # two in three read as good, and it was cured once
-    run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 2
+    monkeypatch.setattr(H, 'costs', lambda *a: []); assert not run('check')                        # it was cured once: what is left is taste
+    run('read', 'c.jpg', 'broken', 'a chair floats'); assert len(H.faults(tmp_path)) == 1
     run('cured', 'c.jpg', 'set down', '--picture', 'g/c2.jpg'); run('read', 'c2.jpg', 'basic', 'bare walls')
-    assert H.faults(tmp_path)[0].startswith('1 of 3 pictures read as good, and 2 are needed')
+    assert H.faults(tmp_path) == []                                     # one in three reads as good: no gate
+    run('read', 'c2.jpg', 'broken', 'a hole'); run('meant', 'c2.jpg', 'brief, 4: a hole'); assert len(H.faults(tmp_path)) == 1     # broken is cured, never answered
+    with pytest.raises(SystemExit): run('left', 'c2.jpg', 'it is small')                                  # only the lead's ruling, with its date
+    with pytest.raises(SystemExit): run('left', 'c2.jpg', 'lead, 2026-12-24: a small hole at the back')   # and never for a hole
+    run('left', 'c2.jpg', 'lead, 2026-12-24: slivers behind the beams, seen from one spot'); assert H.faults(tmp_path) == []
+    run('read', 'c2.jpg', 'good'); (tmp_path / 'refs.jsonl').open('a').write('\n' + json.dumps(dict(id='gate', key='Hall', section='gate', pos=[-90000, 0, 0])))
+    assert run('check') and not run('check', '--rooms')                 # the outside is another branch's to hand over
 
 
 def test_the_session_reads_its_own_pictures(tmp_path, capsys):
     (tmp_path / 'bases.json').write_text('{}'); (tmp_path / 'rooms/Inn').mkdir(parents=True); (tmp_path / 'rooms/Inn/room.json').write_text('{}')
+    (tmp_path / 'rooms/Inn/furnish.json').write_text(FURNISHED)
     run = lambda *a: H.main([a[0], str(tmp_path), *a[1:]])
     run('add', '--picture', 'g/inn.jpg', '--room', 'Inn', '--kind', 'inn', '--what', 'hard to light'); capsys.readouterr()
     run('reader'); said = capsys.readouterr().out
