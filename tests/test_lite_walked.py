@@ -1,4 +1,4 @@
-"""The two faults no export may carry: a walked surface with no solid, and a bank where people walk. No city's data."""
+"""The faults no export may carry: a walked surface with no solid, a bank where people walk, a solid in clear air, a floor nobody can see. No city's data."""
 import sys,unittest
 from pathlib import Path
 import numpy as np
@@ -14,7 +14,39 @@ def box(x,y,z,X,Y,Z):
 SEED=[(1,1,0)]
 def yard(**k):return dict(name='yard',drawn=level(0,0,10,8,0),solid=box(0,0,-.3,10,8,0),**k)
 
+def doorway(sill,solid,deep=.6):
+    """Two rooms, a wall as thick as `deep` between them, and a doorway 1.4 wide through it: its sill drawn or not, solid or not."""
+    x=10+deep;piers=np.concatenate([box(10,0,0,x,3.3,3),box(10,4.7,0,x,8,3),box(10,3.3,2.3,x,4.7,3)])
+    rows=[yard(),dict(name='wall',drawn=piers,solid=piers),dict(name='hall',drawn=level(x,0,x+8,8,0),solid=box(x,0,-.3,x+8,8,0))]
+    return rows+[dict(name='sill',drawn=level(10,3.3,x,4.7,0) if sill else np.zeros((0,3,3)),solid=box(10,3.3,-.3,x,4.7,0) if solid else np.zeros((0,3,3)))]
+
 class TestWalked(unittest.TestCase):
+    def test_a_doorway_drawn_and_solid_passes(self):
+        for deep in (.3,.6,2.):self.assertEqual(walked.check(doorway(True,True,deep),SEED),[])
+    def test_a_doorway_solid_and_not_drawn_is_a_floor_nobody_can_see(self):
+        """Ysan's drowned hall had one: a black slot across the way in, and the walk said nothing."""
+        for deep in (.3,.6,2.):
+            found=walked.check(doorway(False,True,deep),SEED);self.assertEqual(len(found),1);self.assertIn('a floor nobody can see: sill',found[0])
+        self.assertEqual(walked.check(doorway(False,True)+[dict(name='bolster',drawn=level(10,3.3,10.6,4.7,-.05))],SEED),[])
+    def test_a_doorway_drawn_and_not_solid_is_named_for_its_solid(self):
+        found=walked.check(doorway(True,False,3.),SEED);self.assertEqual(len(found),1);self.assertIn('not solid: sill',found[0])
+    def test_what_is_no_unseen_floor(self):
+        rim=dict(name='rim',drawn=box(4,3,0,6,5,.4),solid=box(3.7,2.7,0,6.3,5.3,.4))                      # a solid a little wider than its stone
+        kerb=dict(name='kerb',drawn=box(0,7.6,0,10,8,.12),solid=box(0,7.6,0,10,8,.2)); under=dict(name='under',drawn=level(0,0,10,8,0),solid=box(0,0,-.3,10,8,-.06))
+        roof=dict(name='roof',drawn=box(0,0,2.6,10,8,3),solid=box(0,0,2.6,10,8,3)); stone=dict(name='stone',drawn=box(0,0,0,3,8,3),solid=box(.1,.1,0,2.9,7.9,3))
+        self.assertEqual(walked.check([yard(),rim,kerb,roof],SEED),[]);self.assertEqual(walked.check([under],SEED),[]);self.assertEqual(walked.check([yard(),stone],[(8,4,0)]),[])
+        slats=np.concatenate([box(10,.6*i,-.1,18,.6*i+.25,0) for i in range(13)])                         # open boards over a floor that is seen between them
+        self.assertEqual(walked.check([yard(),dict(name='slats',drawn=slats,solid=box(10,0,-.1,18,7.45,0)),dict(name='bed',drawn=level(10,0,18,8,-.7),solid=box(10,0,-1,18,8,-.7))],SEED),[])
+    def test_the_games_own_ground_carries_and_a_shelf_of_air_does_not(self):
+        earth=dict(name='the ground',drawn=np.zeros((0,3,3)),solid=level(-5,-5,30,20,-.1),earth=True);pad=dict(name='pad',drawn=np.zeros((0,3,3)),solid=box(10,0,-.3,16,8,0))
+        P=walked.report([yard(),pad],SEED)[0];self.assertEqual([r[0] for r in walked.blind([yard(),pad],P)],['pad']);self.assertEqual(walked.blind([yard(),pad,earth],P),[])
+        shelf=dict(name='shelf',drawn=box(10,0,-3,16,8,-2),solid=box(10,0,-3,16,8,0));self.assertEqual([r[0] for r in walked.blind([yard(),shelf],P)],['shelf'])
+        shut=box(9.9,-1,-1,10.1,9,3);self.assertEqual(walked.blind([yard(),pad,dict(name='wall',drawn=shut,solid=shut)],P),[])          # behind a wall nobody comes to it
+    def test_the_solids_of_a_piece_come_apart(self):
+        """Steps that share corners are still each its own, and a sheet of ground is none."""
+        steps=np.concatenate([box(i,0,0,i+1,2,.2*(i+1)) for i in range(5)]+[level(0,0,9,9,5)])
+        self.assertEqual([len(t) for t in walked.lumps(steps)],[12]*5)
+        self.assertEqual(walked.inside(walked.lumps(steps),np.array([[.5,1,.1],[.5,1,.3],[4.5,1,.9],[8,8,4.9]])).tolist(),[True,False,True,False])
     def test_a_yard_with_its_solid_passes(self):
         self.assertEqual(walked.check([yard()],SEED),[])
     def test_a_yard_without_one_is_named(self):
