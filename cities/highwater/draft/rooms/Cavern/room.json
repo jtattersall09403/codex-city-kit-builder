@@ -1,0 +1,1738 @@
+{
+ "shell": "Cavern",
+ "slot": "highwater/cavern",
+ "title": "Under Highwater",
+ "turn": 0,
+ "about": "The water under the hollow. The throat winds down to a stone beach; black water, nine stalks that come down through the roof, young leaves, and far out one lit window: a house afloat.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "water": 0.0,
+ "water_says": "one level water at z 0, dark and quite calm, clear enough to see the bottom near the beach and round the weed, 4 m deep; the beach stands .5 over it",
+ "ambient": {
+  "up": [
+   0.07,
+   0.108,
+   0.118
+  ],
+  "down": [
+   0.028,
+   0.031,
+   0.034
+  ],
+  "sides": [
+   0.048,
+   0.067,
+   0.075
+  ]
+ },
+ "fog": {
+  "says": "a thin pale steam, more of it far off: the back wall is a shade paler than the near rock",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.45,
+  "colour": [
+   0.35,
+   0.45,
+   0.47
+  ]
+ },
+ "built": {
+  "for": "nobody",
+  "by": "water",
+  "holder": "Sinks-Slowly",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "Sinks-Slowly",
+  "before": "the hole in the bank",
+  "use": "home on the water",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "knowledge",
+    "what": "Sinks-Slowly at her rail",
+    "new": false,
+    "at": [
+     "rail"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the strongbox on the bottom",
+    "new": false,
+    "at": [
+     "strongbox"
+    ]
+   }
+  ],
+  "why": "docs/briefs/highwater.md, where the lake went",
+  "made": ""
+ },
+ "lives": [
+  {
+   "who": "Sinks-Slowly",
+   "use": "berth",
+   "at": "berth"
+  }
+ ],
+ "operator": "Sinks-Slowly",
+ "arrival": [
+  -40.101,
+  7.141,
+  7.342,
+  -4.6879
+ ],
+ "doors": [
+  {
+   "slot": "highwater/cavern/throat",
+   "base": "ARGHigCaveDark",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "highwater/hole",
+   "position": [
+    -38.62,
+    7.452,
+    7.75,
+    -4.6879
+   ],
+   "arrival": [
+    -40.101,
+    7.141,
+    7.342,
+    -4.6879
+   ],
+   "clear": [
+    2.2,
+    2.3
+   ],
+   "says": "out to Highwater"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -45.0,
+   -26.0,
+   -4.5
+  ],
+  "hi": [
+   39.5,
+   25.5,
+   13.5
+  ]
+ },
+ "zones": [
+  {
+   "zone": "B",
+   "lo": [
+    -31.5,
+    -6.0,
+    0.0
+   ],
+   "hi": [
+    -26.5,
+    5.0,
+    4.0
+   ],
+   "floor": 40.0,
+   "headroom": 4.0
+  },
+  {
+   "zone": "H",
+   "lo": [
+    -2.15,
+    1.65,
+    0.44
+   ],
+   "hi": [
+    2.35,
+    5.55,
+    2.74
+   ],
+   "floor": 17.5,
+   "headroom": 2.3
+  },
+  {
+   "zone": "P",
+   "lo": [
+    -4.85,
+    0.85,
+    0.44
+   ],
+   "hi": [
+    -2.25,
+    6.45,
+    2.84
+   ],
+   "floor": 14.0,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "beach": [
+   -28.5,
+   1.0,
+   0.5
+  ],
+  "porch": [
+   -3.6,
+   5.0,
+   0.44
+  ],
+  "room": [
+   0.0,
+   3.9,
+   0.44
+  ]
+ },
+ "routes": {
+  "leaves": [
+   [
+    -27.5,
+    2.0,
+    0.4
+   ],
+   [
+    -25.2,
+    2.3,
+    0.05
+   ],
+   [
+    -22.7,
+    3.25,
+    0.05
+   ],
+   [
+    -19.55,
+    4.45,
+    0.05
+   ],
+   [
+    -16.5,
+    5.6,
+    0.05
+   ],
+   [
+    -13.2,
+    5.45,
+    0.05
+   ],
+   [
+    -9.8,
+    4.7,
+    0.05
+   ],
+   [
+    -6.7,
+    3.9,
+    0.05
+   ],
+   [
+    -4.4,
+    5.0,
+    0.44
+   ],
+   [
+    -2.9,
+    4.1,
+    0.44
+   ],
+   [
+    -0.8,
+    4.0,
+    0.44
+   ]
+  ],
+  "swim": [
+   [
+    -24.5,
+    0.0,
+    0.0
+   ],
+   [
+    -6.2,
+    3.2,
+    0.0
+   ]
+  ],
+  "broad": [
+   [
+    -4.4,
+    5.0,
+    0.44
+   ],
+   [
+    -3.95,
+    6.2,
+    0.44
+   ],
+   [
+    -3.3,
+    8.6,
+    0.05
+   ],
+   [
+    2.2,
+    12.9,
+    0.05
+   ],
+   [
+    1.225,
+    10.452,
+    0.05
+   ]
+  ]
+ },
+ "views": {
+  "swim": [
+   [
+    5.6,
+    9.2,
+    -2.3
+   ],
+   [
+    1.6,
+    13.4,
+    -0.1
+   ],
+   18
+  ],
+  "block": [
+   [
+    6.5,
+    9.5,
+    -1.6
+   ],
+   [
+    3.5,
+    19.6,
+    -2.0
+   ],
+   20
+  ],
+  "foot": [
+   [
+    -31.5,
+    0.0,
+    2.2
+   ],
+   [
+    -3.0,
+    3.0,
+    1.4
+   ],
+   24
+  ],
+  "far": [
+   [
+    25.5,
+    -4.6,
+    1.0
+   ],
+   [
+    -3,
+    3.5,
+    3.0
+   ],
+   22
+  ],
+  "house": [
+   [
+    -9.6,
+    0.2,
+    1.5
+   ],
+   [
+    -1.6,
+    3.6,
+    1.7
+   ],
+   24
+  ],
+  "porch": [
+   [
+    -4.7,
+    5.6,
+    2.05
+   ],
+   [
+    -1.2,
+    2.6,
+    1.5
+   ],
+   20
+  ],
+  "room": [
+   [
+    -1.9,
+    4.3,
+    2.0
+   ],
+   [
+    2.3,
+    2.6,
+    1.3
+   ],
+   15
+  ],
+  "room2": [
+   [
+    2.1,
+    2.2,
+    2.05
+   ],
+   [
+    -2.6,
+    4.4,
+    1.3
+   ],
+   15
+  ],
+  "leaves": [
+   [
+    -26.5,
+    1.8,
+    1.9
+   ],
+   [
+    -12.0,
+    5.4,
+    0.1
+   ],
+   24
+  ],
+  "beach": [
+   [
+    -19.0,
+    -1.0,
+    1.4
+   ],
+   [
+    -31,
+    0.0,
+    1.8
+   ],
+   20
+  ],
+  "throat": [
+   [
+    -31.0,
+    -0.1,
+    2.2
+   ],
+   [
+    -38,
+    0.4,
+    2.0
+   ],
+   16
+  ],
+  "moss": [
+   [
+    -1.0,
+    9.6,
+    1.75
+   ],
+   [
+    2.4,
+    12.2,
+    1.9
+   ],
+   20
+  ],
+  "behind": [
+   [
+    8.2,
+    15.4,
+    1.9
+   ],
+   [
+    0.6,
+    9.5,
+    1.2
+   ],
+   24
+  ],
+  "roof": [
+   [
+    -20,
+    -8.0,
+    0.8
+   ],
+   [
+    2.0,
+    4.0,
+    9.5
+   ],
+   16
+  ]
+ },
+ "uses": [
+  {
+   "use": "sleep",
+   "at": [
+    1.2,
+    2.8,
+    0.44
+   ],
+   "size": [
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "use": "cook",
+   "at": [
+    1.1,
+    4.15,
+    0.44
+   ],
+   "size": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "use": "fish",
+   "at": [
+    -4.05,
+    2.0,
+    0.44
+   ],
+   "size": [
+    1.0,
+    2.0
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "berth",
+   "role": "berth",
+   "position": [
+    1.28,
+    2.16,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "stove",
+   "role": "hearth",
+   "position": [
+    1.93,
+    4.15,
+    0.44,
+    1.5708
+   ],
+   "extent": [
+    1.3,
+    0.8,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "board",
+   "role": "table",
+   "position": [
+    0.02,
+    5.04,
+    0.44,
+    3.1416
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -1.75,
+    2.48,
+    0.44,
+    -1.5708
+   ],
+   "extent": [
+    1.22,
+    0.64,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "under-shelf",
+   "role": "store",
+   "position": [
+    -1.4,
+    5.2,
+    0.44,
+    3.1416
+   ],
+   "extent": [
+    0.55,
+    0.52,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "mending",
+   "role": "seat",
+   "position": [
+    -0.67,
+    2.02,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.52,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "stores",
+   "role": "store",
+   "position": [
+    1.12,
+    5.22,
+    0.44,
+    3.1416
+   ],
+   "extent": [
+    0.96,
+    0.56,
+    1.65
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    2.05,
+    5.16,
+    0.44,
+    1.5708
+   ],
+   "extent": [
+    0.66,
+    0.4,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "shelf",
+   "role": "top",
+   "position": [
+    -1.27,
+    5.42,
+    2.315,
+    3.1416
+   ],
+   "extent": [
+    1.35,
+    0.24,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "aisle",
+   "role": "floor",
+   "position": [
+    0.0,
+    3.35,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "rail",
+   "role": "station",
+   "position": [
+    -4.75,
+    1.9,
+    0.44,
+    -1.5708
+   ],
+   "extent": [
+    2.2,
+    0.3,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "porch-n",
+   "role": "store",
+   "position": [
+    -2.72,
+    5.96,
+    0.44,
+    1.5708
+   ],
+   "extent": [
+    0.8,
+    0.9,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "porch-s",
+   "role": "store",
+   "position": [
+    -2.55,
+    1.2,
+    0.44,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "porch-c",
+   "role": "store",
+   "position": [
+    -3.5,
+    1.18,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "cutter-mat",
+   "role": "berth",
+   "position": [
+    4.55,
+    11.55,
+    0.05,
+    0.9
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "cutter-bundle",
+   "role": "store",
+   "position": [
+    3.35,
+    10.75,
+    0.05,
+    0.9
+   ],
+   "extent": [
+    0.6,
+    0.55,
+    0.7
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "basket",
+   "kind": "thing",
+   "at": [
+    -28.4,
+    -3.6,
+    1.65
+   ],
+   "turn": 0.0,
+   "for": "the daughter's basket on its line, over the beach: the held hung basket, its rim a metre and a half over the stone"
+  },
+  {
+   "id": "strongbox",
+   "kind": "container",
+   "at": [
+    6.2,
+    -1.6,
+    -4.048
+   ],
+   "turn": 0.7,
+   "for": "on the lake's bottom, 4 m down, behind the anchor"
+  },
+  {
+   "id": "fish.a",
+   "kind": "beast",
+   "at": [
+    2.5,
+    -6.0,
+    -2.2
+   ],
+   "turn": 1.2,
+   "for": "a small fish of prey, over the cradle"
+  },
+  {
+   "id": "fish.b",
+   "kind": "beast",
+   "at": [
+    9.5,
+    1.0,
+    -2.4
+   ],
+   "turn": -2.0,
+   "for": "a small fish of prey, by the strongbox"
+  },
+  {
+   "id": "porch.sinks-slowly",
+   "kind": "work",
+   "at": [
+    -4.05,
+    2.0,
+    0.44
+   ],
+   "turn": 1.5708,
+   "for": "Sinks-Slowly at her rail, looking to the beach"
+  },
+  {
+   "id": "bed.sinks-slowly",
+   "kind": "bed",
+   "at": [
+    1.28,
+    2.16,
+    0.44
+   ],
+   "turn": 0.0,
+   "for": "her bed"
+  },
+  {
+   "id": "npc.mn02.moss-cutter",
+   "kind": "person",
+   "at": [
+    3.475,
+    13.133,
+    0.05
+   ],
+   "turn": -0.6981,
+   "for": "main quest 2: the moss-cutter sits here on the broad leaf, looking out over the open water, his back to the stalk"
+  },
+  {
+   "id": "thing.mn02.moss-satchel",
+   "kind": "container",
+   "at": [
+    1.225,
+    10.452,
+    0.05
+   ],
+   "turn": 2.4435,
+   "for": "main quest 2: his satchel with the cut moss in it, the game's own, behind the stalk from where he sits; reached by the leaf's edge from the porch's side"
+  },
+  {
+   "id": "day.4",
+   "kind": "effect",
+   "at": [
+    -21.692,
+    10.239,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 4, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.3",
+   "kind": "effect",
+   "at": [
+    -10.431,
+    14.308,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 3, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.2",
+   "kind": "effect",
+   "at": [
+    2.097,
+    13.3,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 2, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.1",
+   "kind": "effect",
+   "at": [
+    16.396,
+    13.346,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 1, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.5",
+   "kind": "effect",
+   "at": [
+    -19.42,
+    -11.515,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 5, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.6",
+   "kind": "effect",
+   "at": [
+    -8.143,
+    -13.916,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 6, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.7",
+   "kind": "effect",
+   "at": [
+    6.496,
+    -10.193,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 7, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.8",
+   "kind": "effect",
+   "at": [
+    18.07,
+    -8.425,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 8, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "day.9",
+   "kind": "effect",
+   "at": [
+    27.174,
+    2.293,
+    11.6
+   ],
+   "turn": 0.0,
+   "wide": 2.6,
+   "down": 11.6,
+   "for": "a pale shaft of daylight beside the stalk of leaf 9, from the opening in the roof to the water, and slow drips in it"
+  },
+  {
+   "id": "weed-1",
+   "kind": "effect",
+   "at": [
+    -23.2,
+    -3.4,
+    -1.14
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-2",
+   "kind": "effect",
+   "at": [
+    -13.6,
+    1.4,
+    -3.98
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-3",
+   "kind": "effect",
+   "at": [
+    -3.4,
+    -4.6,
+    -3.96
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-4",
+   "kind": "effect",
+   "at": [
+    5.4,
+    -3.6,
+    -4.16
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-5",
+   "kind": "effect",
+   "at": [
+    8.8,
+    0.6,
+    -4.05
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-6",
+   "kind": "effect",
+   "at": [
+    14.6,
+    5.2,
+    -4.24
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-7",
+   "kind": "effect",
+   "at": [
+    -12.2,
+    -8.4,
+    -3.98
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-8",
+   "kind": "effect",
+   "at": [
+    -18.6,
+    7.6,
+    -3.5
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  },
+  {
+   "id": "weed-9",
+   "kind": "effect",
+   "at": [
+    20.4,
+    -1.2,
+    -4.11
+   ],
+   "turn": 0.0,
+   "wide": 1.6,
+   "down": 0.0,
+   "for": "a blue-green glow in the water round the weed; the weed is ours, ARGHigCaveWeed"
+  }
+ ],
+ "held": [
+  {
+   "id": "basket",
+   "base": "ware:HungBasket",
+   "at": [
+    -28.4,
+    -3.6,
+    1.648
+   ],
+   "turn": 0.0,
+   "scale": 1.0,
+   "why": "hung on the line that comes down out of the dark"
+  },
+  {
+   "id": "window-lantern",
+   "base": "King of the Murkmire.esp:0CC2AD",
+   "at": [
+    -1.72,
+    2.525,
+    1.47
+   ],
+   "turn": 1.2,
+   "scale": 1.0,
+   "why": "the lamp in the window, hung inside from the wall's top pole"
+  },
+  {
+   "id": "anchor",
+   "base": "ArgoniaOwn.esp:00C000",
+   "at": [
+    7.6,
+    -2.2,
+    -3.55
+   ],
+   "turn": 2.2,
+   "lean": 1.35,
+   "scale": 0.7,
+   "why": "an anchor on its side in the silt; bounds 2.4 by 1.8 by 2.7 m at full size: seat it on the bottom"
+  },
+  {
+   "id": "strongbox",
+   "base": "Skyrim.esm:09424C",
+   "at": [
+    6.2,
+    -1.6,
+    -4.048
+   ],
+   "turn": 0.7,
+   "scale": 1.0,
+   "why": "the find below"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "window",
+   "kind": "lantern",
+   "at": [
+    -1.72,
+    2.525,
+    1.74
+   ],
+   "light": true,
+   "shadow": true,
+   "fixture": "held: the hanging lantern"
+  },
+  {
+   "id": "stove",
+   "kind": "shut",
+   "at": [
+    1.93,
+    4.15,
+    0.79
+   ],
+   "width": 0.4,
+   "light": true,
+   "light_at": [
+    1.3,
+    4.15,
+    1.14
+   ],
+   "fixture": "held: the wood burner"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "weed-1",
+   "at": [
+    -23.2,
+    -3.4,
+    -0.04
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-2",
+   "at": [
+    -13.6,
+    1.4,
+    -2.88
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-3",
+   "at": [
+    -3.4,
+    -4.6,
+    -2.86
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-4",
+   "at": [
+    5.4,
+    -3.6,
+    -3.06
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-5",
+   "at": [
+    8.8,
+    0.6,
+    -2.95
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-6",
+   "at": [
+    14.6,
+    5.2,
+    -3.14
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-7",
+   "at": [
+    -12.2,
+    -8.4,
+    -2.88
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-8",
+   "at": [
+    -18.6,
+    7.6,
+    -2.4
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "weed-9",
+   "at": [
+    20.4,
+    -1.2,
+    -3.01
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    0.16,
+    0.85,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "weed that lights itself, on the bottom"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-4",
+   "at": [
+    -21.84,
+    9.28,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 4"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-3",
+   "at": [
+    -11.2,
+    13.43,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 3"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-2",
+   "at": [
+    1.49,
+    12.76,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 2"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-1",
+   "at": [
+    16.21,
+    13.44,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 1"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-5",
+   "at": [
+    -19.1,
+    -11.19,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 5"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-6",
+   "at": [
+    -7.81,
+    -14.06,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 6"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-7",
+   "at": [
+    6.84,
+    -11.37,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 7"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-8",
+   "at": [
+    18.05,
+    -8.2,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 8"
+  },
+  {
+   "kind": "glow",
+   "id": "stalk-9",
+   "at": [
+    27.53,
+    3.18,
+    9.6
+   ],
+   "radius": 11.0,
+   "strength": 1.3,
+   "colour": [
+    0.78,
+    0.92,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day that comes in round the stalk of leaf 9"
+  },
+  {
+   "kind": "glow",
+   "id": "day",
+   "at": [
+    -38.0,
+    4.6,
+    6.6
+   ],
+   "radius": 9.0,
+   "strength": 1.0,
+   "colour": [
+    0.72,
+    0.86,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "what is left of the day, down the throat"
+  }
+ ],
+ "mostLightsAtOneSpot": 3,
+ "people": [
+  {
+   "who": "Sinks-Slowly",
+   "spot": "porch.sinks-slowly",
+   "does": "fishes at her rail"
+  },
+  {
+   "who": "Wades-in-Late",
+   "spot": "npc.mn02.moss-cutter",
+   "does": "sits and looks out over the water"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "highwater/7d9fd14d9870b3fe",
+   "mesh": "ARGHigCaveThroat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/23e7d0d52e980671",
+   "mesh": "ARGHigCaveDark",
+   "type": "DOOR",
+   "slot": "highwater/cavern/throat",
+   "position": [
+    -2703.4,
+    521.606,
+    542.5
+   ],
+   "yaw": 4.68787,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/fec3f500cd506f33",
+   "mesh": "ARGHigCavern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/10ee271a288698ae",
+   "mesh": "ARGHigCaveStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/b43e1891e6a8bebb",
+   "mesh": "ARGHigCaveDrops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/49f3dd01588f0e1f",
+   "mesh": "ARGHigCaveWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/e8cefaad187c995b",
+   "mesh": "ARGHigCaveStalks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/cad693390ffccfc5",
+   "mesh": "ARGHigCavePads",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/ea8ae3e8fa158ae2",
+   "mesh": "ARGHigCaveLine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/04666d2be348f780",
+   "mesh": "ARGHigCaveMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/825aa3e6a226d020",
+   "mesh": "ARGHigCaveBoards",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/c56a454a37adb135",
+   "mesh": "ARGHigFloatHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -70.0,
+    252.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/378778058d5acc99",
+   "mesh": "ARGHigCradle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    322.0,
+    -308.0,
+    -302.592
+   ],
+   "yaw": -2.1,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  },
+  {
+   "id": "highwater/9953be76f26faed0",
+   "mesh": "ARGHigFloats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -154.0,
+    -224.0,
+    -285.533
+   ],
+   "yaw": -0.4,
+   "scale": 1.0,
+   "section": "highwater/Cavern"
+  }
+ ],
+ "cost": {
+  "triangles": 133220,
+  "draws": 27,
+  "placed": 14,
+  "models": 14,
+  "solids": 5565
+ }
+}

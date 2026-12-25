@@ -31,10 +31,15 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 do the same, so a face turned about shows as a hole; a preview of your own must too (`Stage.front`). The one check, run on the whole
 city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whose back somebody at `eyes` can see. Set eyes on every
 street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
+A thin sheet with two sides: cut both along the same corner to corner, `a, b, c, d` in front and `a, d, c, b` behind. With `d, c, b, a` behind, a twisted
+sheet crosses itself. Two sides that are both turned about look right in a picture, because the far one shows: only `backs` finds them.
 
 A doorway stands on the foot of its wall, so it is a notch in the wall's outline and never a hole inside it: `parts.panel` cuts both.
 Before a hand-over `lite.leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door'))` must be empty: it lists every leaf that is not
 seen from the step in front of it, with what stands before it.
+- **Rope round a round post takes `sides=`** in `craft.lashing` (8 for a post, 16 for a trunk). Without it the turns are laid for a squared timber and stand off a round one at four corners.
+- **What is scattered on a surface takes its height from that surface's own triangles**, corner by corner. A dead leaf laid flat at one height hovers wherever the surface sinks, and its shadow stands apart from it. Test it: every part of the model is joined to the body or lies within 4 cm of it (`loose` in `cities/highwater/check.py`).
+- **A pale patch in shade may be shine, not colour.** Make the face darker; if it stays pale, give it a sheet with a lower gloss.
 
 ## 2. The sheets
 - The painters and shared sheets live in `kits/core/sheets/` on main. [Materials and methods](materials-and-methods.md) says which one to use for each material and what each city sets for itself. A city paints its own timber, stone and plaster from them, with its own colour, working and age, so no two cities share a wall.

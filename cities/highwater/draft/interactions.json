@@ -1,0 +1,55 @@
+[
+ {
+  "id": "highwater/hole",
+  "slot": "highwater/hole",
+  "building": "the hole",
+  "kind": "entry",
+  "key": "ARGHigHoleDark",
+  "pos": [
+   -111291.0,
+   167297.3,
+   119.0
+  ],
+  "turn": 1.0989,
+  "middle": [
+   -111291.0,
+   167297.3,
+   196.0
+  ],
+  "arrival": [
+   -111189.8,
+   167313.9,
+   131.8
+  ],
+  "facing": 1.0989,
+  "what": "the way down: a dark passage, no leaf",
+  "partner": "highwater/cavern/throat"
+ },
+ {
+  "id": "highwater/cavern/throat",
+  "slot": "highwater/cavern/throat",
+  "building": "the cavern",
+  "kind": "entry",
+  "key": "ARGHigCaveDark",
+  "room": "rooms/Cavern",
+  "pos": [
+   -2703.4,
+   521.6,
+   542.5
+  ],
+  "turn": 4.6879,
+  "middle": [
+   -2703.4,
+   521.6,
+   619.5
+  ],
+  "arrival": [
+   -2807.0,
+   499.9,
+   514.0
+  ],
+  "facing": 4.6879,
+  "what": "the way up: a dark passage, no leaf",
+  "partner": "highwater/hole"
+ }
+]

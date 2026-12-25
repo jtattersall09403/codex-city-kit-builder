@@ -1,0 +1,11 @@
+{"room": "NetLeaf", "kind": "works", "about": "a net drying over a leaf, beside the frogs' pond", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "basket", "piece": "net basket", "role": "store", "put": {"at": "net", "side": "front", "gap": 0.25}, "user": "Nur-daro", "why": "floats and sinkers, taken off to dry", "pose": [41.134, -4.595, 0.0, 2.6529], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "basket", "side": "right", "gap": 0.45, "faces": "same"}, "user": "Nur-daro", "why": "he mends it here, over the frogs", "pose": [40.285, -4.144, 0.0, 5.7945], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "cord", "piece": "rope coil", "role": "store", "put": {"at": "basket", "side": "left", "gap": 0.12}, "user": "Nur-daro", "why": "cord for the mending", "pose": [41.711, -4.902, 0.0, 2.6529], "form": "ware:RopeCoil"},
+  {"id": "bag", "piece": "lidded basket", "role": "store", "put": {"at": "cord", "side": "left", "gap": 0.1}, "user": "Nur-daro", "why": "needles of bone, and his dinner", "pose": [42.22, -5.173, 0.0, 2.6529], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "wet", "piece": "wide jar", "role": "store", "put": {"at": "net", "side": "right", "gap": 0.3}, "user": "Nur-daro", "why": "it stands full: rain", "pose": [38.254, -4.353, 0.0, 2.6529], "form": "ware:StoreJar"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "wet", "side": "front", "gap": 0.1}, "user": "Nur-daro", "why": "net bark, for the dye", "pose": [38.53, -3.835, 0.0, 2.6529], "form": "ware:TiedSack"},
+  {"id": "floats", "piece": "deep basket", "role": "store", "put": {"at": "wet", "side": "back", "gap": 0.12}, "user": "Nur-daro", "why": "corks and gourds that still want a cord", "pose": [37.962, -4.903, 0.0, 2.6529], "form": "ware:DeepBasket"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

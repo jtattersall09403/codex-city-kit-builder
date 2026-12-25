@@ -1,0 +1,9 @@
+{"room": "ReedLeaf", "kind": "works", "about": "cut reed, tied and put by for mending the mats", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "cord", "piece": "rope coil", "role": "store", "put": {"at": "heap", "side": "right", "gap": 0.2}, "user": "Dee-kai", "why": "for tying", "pose": [53.031, -19.186, 0.0, 5.3233], "form": "ware:RopeCoil"},
+  {"id": "reed", "piece": "deep basket", "role": "store", "put": {"at": "heap", "side": "left", "gap": 0.2}, "user": "Dee-kai", "why": "short ends, for the smoke", "pose": [51.372, -16.817, 0.0, 5.3233], "form": "ware:DeepBasket"},
+  {"id": "bag", "piece": "wide basket", "role": "store", "put": {"at": "reed", "side": "front", "gap": 0.1}, "user": "Dee-kai", "why": "hooks for cutting, their handles bound with cord", "pose": [50.907, -17.143, 0.0, 5.3233], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"at": "cord", "side": "front", "gap": 0.12}, "user": "Dee-kai", "why": "water, to keep the reed soft", "pose": [52.528, -19.538, 0.0, 5.3233], "form": "ware:StoreJar"},
+  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"at": "heap", "side": "front", "gap": 0.25}, "user": "Dee-kai", "why": "the one that is being made", "pose": [50.935, -18.886, 0.0, 5.3233], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

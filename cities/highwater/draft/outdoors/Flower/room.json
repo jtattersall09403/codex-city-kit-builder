@@ -1,0 +1,263 @@
+{
+ "shell": "Flower",
+ "title": "The flower",
+ "outdoors": true,
+ "about": "the wardens' home in the dried flower: three mats round its heart, clothes on the stamens, one lamp that shows through the petals",
+ "world": [
+  -112000.0,
+  166185.0,
+  455.0
+ ],
+ "turn": 0,
+ "operator": "Zee-nassa",
+ "arrival": [
+  -47.519,
+  -15.55,
+  0.0,
+  2.2689
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -47.519,
+    -15.55,
+    0.0,
+    2.2689
+   ],
+   "arrival": [
+    -47.519,
+    -15.55,
+    0.0,
+    2.2689
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "lamp",
+   "kind": "lantern",
+   "at": [
+    -50.392,
+    -17.961,
+    2.75
+   ],
+   "light": true,
+   "shadow": true,
+   "fixture": "held: the hanging lantern"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "mat-1",
+   "position": [
+    -48.939,
+    -19.536,
+    0.0,
+    0.6981
+   ],
+   "extent": [
+    2.02,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "mat-2",
+   "position": [
+    -51.855,
+    -19.188,
+    0.0,
+    5.4105
+   ],
+   "extent": [
+    2.02,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "mat-3",
+   "position": [
+    -51.69,
+    -16.257,
+    0.0,
+    3.8397
+   ],
+   "extent": [
+    2.02,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "back",
+   "position": [
+    -50.141,
+    -15.505,
+    0.0,
+    3.2397
+   ],
+   "extent": [
+    1.27,
+    0.68,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "heart",
+   "position": [
+    -50.2,
+    -17.8,
+    0.0,
+    2.2689
+   ],
+   "extent": [
+    0.86,
+    0.86,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "jars",
+   "position": [
+    -47.886,
+    -17.882,
+    0.0,
+    1.2981
+   ],
+   "extent": [
+    0.56,
+    0.54,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bags",
+   "position": [
+    -47.88,
+    -18.621,
+    0.0,
+    0.9981
+   ],
+   "extent": [
+    0.45,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "oils",
+   "position": [
+    -50.513,
+    -19.838,
+    0.0,
+    5.4105
+   ],
+   "extent": [
+    0.34,
+    0.34,
+    0.4
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "hooks",
+   "position": [
+    -52.287,
+    -17.724,
+    0.0,
+    5.4105
+   ],
+   "extent": [
+    0.45,
+    0.45,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "sill",
+   "position": [
+    -49.089,
+    -16.868,
+    0.0,
+    2.2689
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "over",
+   "id": "lamp",
+   "position": [
+    -50.392,
+    -17.961,
+    2.45,
+    2.2689
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -53.863,
+    -21.463,
+    0.0
+   ],
+   "hi": [
+    -46.537,
+    -14.137,
+    5.0
+   ],
+   "floor": 27.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Dee-kai",
+   "at": "heart",
+   "side": "front",
+   "does": "eats"
+  }
+ ],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

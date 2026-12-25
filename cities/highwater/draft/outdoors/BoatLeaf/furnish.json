@@ -1,0 +1,9 @@
+{"room": "BoatLeaf", "kind": "ring", "about": "a boat moored on a leaf, dry, with a tilt over its stern: nobody has asked for it back", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "tilt"}, "user": "the player", "why": "it has filled itself with rain", "pose": [-22.454, -19.197, 0.0, 4.9218], "form": "ware:StoreJar"},
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "side"}, "user": "the player", "why": "empty but for a cork float", "pose": [-19.874, -13.537, 0.0, 3.351], "form": "ware:OpenCrate"},
+  {"id": "coil", "piece": "rope coil", "role": "store", "put": {"at": "crate", "side": "right", "gap": 0.15}, "user": "the player", "why": "the rest of the mooring line, as if the water might come back", "pose": [-20.59, -13.689, 0.0, 3.351], "form": "ware:RopeCoil"},
+  {"id": "reed", "piece": "deep basket", "role": "store", "put": {"at": "jar", "side": "left", "gap": 0.12}, "user": "the player", "why": "reed, for the tilt when it leaks", "pose": [-22.583, -18.59, 0.0, 4.9218], "form": "ware:DeepBasket"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "crate", "side": "front", "gap": 0.9}, "user": "the player", "why": "somebody sat here to look at it", "pose": [-20.161, -12.188, 0.0, 3.351], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way round the boat, and in over its side"}]}

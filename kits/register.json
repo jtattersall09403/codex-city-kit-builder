@@ -1195,9 +1195,13 @@
    "id": "highwater",
    "name": "Highwater",
    "kind": "city",
-   "state": "in work",
-   "look": "A lake's lilies left standing in the air: nine great leaves on stalks, joined by planks, with moss hanging under them and one flower",
-   "family": [],
+   "state": "exported",
+   "look": "Nine giant water lilies standing dry in the air on bent horn stalks, all at one height, with a hut-sized dried flower that glows pink and a boat that sits on a leaf",
+   "family": [
+    "root-and-sap",
+    "wild-deep",
+    "floating"
+   ],
    "branch": "build/highwater",
    "folders": [
     "cities/highwater"
@@ -1209,16 +1213,27 @@
     "highwater:"
    ],
    "own": [
-    "the leaves in the air and the flower"
+    "the giant leaf in three sizes, whole, leaned and broken",
+    "the bent horn stalk",
+    "the dried flower with its room",
+    "the rolled young leaf",
+    "the snail-wound throat",
+    "bedded cave walls with flowstone, pillars and openings for day round what comes through the roof",
+    "weed that glows, and shells that end at an old water level"
    ],
-   "by": "Highwater cloud session, pull request 12",
+   "by": "Highwater outside session",
    "repo": "kits",
    "updated": "2026-12-24",
    "held": [
-    "every Hist tree: a stand-in here, the held tree in the mod",
+    "the boat with its mast",
+    "the shoot of a Hist at the shrine",
+    "the satchel that the picked moss lies in",
     "every loose thing a player can take"
    ],
-   "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
+   "city": "highwater",
+   "session": "cloud session, a pull request of its own",
+   "cost": "244,938 triangles, 118 draws (67 joined) and 12 sheets of its own; flower 26,758; 133,220 triangles in the cavern, 17,200 of them its house",
+   "owed": []
   },
   {
    "id": "teel-fen",

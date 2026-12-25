@@ -1,0 +1,12 @@
+{"room": "FirstLeaf", "kind": "works", "about": "the wardens' fire, their smoke rack and the rim where Nur-daro fishes", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "right", "gap": 0.42, "faces": "it"}, "user": "Zee-nassa", "why": "Zee-nassa's: from it she sees the ramp", "pose": [-41.6, -20.864, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "back", "gap": 0.42, "faces": "it"}, "user": "the wardens", "why": "for whoever has come up", "pose": [-40.136, -19.4, 0.0, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "board", "piece": "small table", "role": "table", "put": {"fills": "board"}, "user": "Dee-kai", "why": "the eels are split on it", "pose": [-41.5, -17.0, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "board-top", "role": "goods", "put": {"on": "board"}, "goods": "kitchen", "owner": "Dee-kai", "amount": "some", "why": "a knife, a dish and two fish to split"},
+  {"id": "wood", "piece": "short firewood", "role": "store", "put": {"at": "board", "side": "right", "gap": 0.15}, "user": "the wardens", "why": "carried up from the bank, so there is never much", "pose": [-40.533, -17.0, 0.0, 0.0], "form": "ware:SplitLogsShort"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"at": "board", "side": "left", "gap": 0.12}, "user": "the wardens", "why": "water beside the fire, always", "pose": [-42.365, -17.0, 0.0, 0.0], "form": "ware:StoreJar"},
+  {"id": "wet", "piece": "deep basket", "role": "store", "put": {"fills": "heap"}, "user": "Nur-daro", "why": "wet leaves for the smoke", "pose": [-43.35, -22.4, 0.0, 4.7124], "form": "ware:DeepBasket"},
+  {"id": "catch", "piece": "fish basket", "role": "store", "put": {"at": "wet", "side": "right", "gap": 0.15}, "user": "Nur-daro", "why": "this morning's eels", "pose": [-43.35, -23.229, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EADB"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way from the planks to the flower"}]}

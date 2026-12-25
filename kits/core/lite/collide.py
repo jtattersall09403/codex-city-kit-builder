@@ -52,6 +52,36 @@ def prism(m, poly, z0, z1, lean=0., doors=()):
             up = ring(max(sh.get_parts(up), key=lambda k: k.area)); m.hull(np.concatenate([np.column_stack((lo, np.full(len(lo), a))), np.column_stack((up, np.full(len(up), b)))]))
 
 
+def tops(P, least=.64, level=1e-6, tol=2e-4):
+    """The faces of a hull that are walked on, as rings of corners against the clock from above: (corners, whether it lies level)."""
+    from scipy.spatial import ConvexHull
+    P = np.unique(np.asarray(P, float), axis=0); H = ConvexHull(P); out, seen = [], []
+    for e in H.equations[H.equations[:, 2] > least]:
+        on = np.nonzero(np.abs(P @ e[:3]+e[3]) < tol)[0]
+        if any(set(on) <= s for s in seen): continue
+        seen.append(set(on)); q = P[on][ConvexHull(P[on][:, :2]).vertices]; out.append((q, np.ptp(q[:, 2]) < level))
+    return out
+
+
+def level_or_three(hulls):
+    """Hulls whose walked faces are level or have three corners. A tilted face with four corners or more is not flat once its corners are rounded in the file, and
+    the game's walking mesh then leaves it out. A gently tilted slab is cut into prisms, one under each triangle of its top; any other solid into tetrahedra about its middle, which fill it exactly."""
+    from scipy.spatial import ConvexHull
+    out = []
+    for h in hulls:
+        P = np.asarray(h, float); T = tops(P)
+        if all(flat or len(q) == 3 for q, flat in T): out.append(h); continue
+        q = T[0][0]; n = np.cross(q[1]-q[0], q[2]-q[0]); n /= np.linalg.norm(n); d = (q[0]-P) @ n; deep = d.max()
+        if len(T) == 1 and n[2] > .87 and np.minimum(d, deep-d).max() < .02*deep+1e-3:
+            for i in range(1, len(q)-1):
+                t = q[[0, i, i+1]]
+                if np.linalg.norm(np.cross(t[1]-t[0], t[2]-t[0])) > 1e-4: out.append(np.concatenate([t, t-n*deep]))
+        else:
+            H = ConvexHull(P); c = P[H.vertices].mean(0)
+            out += [np.vstack([P[t], c]) for t in H.simplices if np.linalg.norm(np.cross(P[t[1]]-P[t[0]], P[t[2]]-P[t[0]])) > 1e-4]
+    return out
+
+
 def surface(boxes, hulls):
     """Triangles of boxes and hulls, for the walk check and pictures."""
     from scipy.spatial import ConvexHull

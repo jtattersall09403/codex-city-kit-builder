@@ -1,0 +1,14 @@
+{"room": "Flower", "kind": "hall", "about": "the wardens' home in the dried flower: three mats round its heart, clothes on the stamens, one lamp that shows through the petals", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "mat-1"}, "user": "Zee-nassa", "must": true, "why": "she sleeps nearest the way in, and wakes first", "pose": [-48.939, -19.536, 0.0, 5.4105], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "mat-2"}, "user": "Nur-daro", "must": true, "why": "in the middle, by right of age", "pose": [-51.855, -19.188, 0.0, 3.8397], "form": "ware:ReedPallet"},
+  {"id": "bed-3", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "mat-3"}, "user": "Dee-kai", "must": true, "why": "the coolest side", "pose": [-51.69, -16.257, 0.0, 2.2689], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "saxhleel log chest", "role": "container", "put": {"fills": "back"}, "owner": "the wardens", "contents": "household", "lock": 0, "why": "nets' cord, dry clothes, and a bowl nobody uses", "pose": [-50.141, -15.505, 0.0, 0.0981], "form": "King of the Murkmire.esp:030A3B"},
+  {"id": "supper", "role": "goods", "put": {"on": "heart"}, "goods": "kitchen", "owner": "the wardens", "amount": "some", "why": "three bowls and a dish of smoked fish on the flower's own heart, which is their table"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"fills": "jars"}, "user": "the wardens", "why": "rain, off the leaves", "pose": [-47.886, -17.882, 0.0, 4.4397], "form": "ware:StoreJar"},
+  {"id": "bag", "piece": "lidded basket", "role": "store", "put": {"fills": "bags"}, "user": "Nur-daro", "why": "hooks, floats and line", "pose": [-47.88, -18.621, 0.0, 4.1397], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "oil", "piece": "murk jar", "role": "store", "put": {"fills": "oils"}, "user": "the wardens", "why": "oil for the lamp, and for a dry skin", "pose": [-50.513, -19.838, 0.0, 2.2689], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "hooks", "piece": "wide basket", "role": "store", "put": {"fills": "hooks"}, "user": "Dee-kai", "why": "what is still to be mended", "pose": [-52.287, -17.724, 0.0, 2.2689], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "sill"}, "user": "the wardens", "why": "for wet feet: they do not all come up dry", "pose": [-49.089, -16.868, 0.0, 5.4105], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way in between the petals"}]}
