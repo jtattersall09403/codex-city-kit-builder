@@ -467,7 +467,7 @@ class Room:
             d = n
         else:
             raise Unput('the wall there is not one straight face')
-        if r < back:
+        if r < back and not isinstance(half, Kept):    # a kept wall is seen from an arm's length off it: a bed reaches past that spot into the room
             raise Unput(f'there is {r:.2f} m before the wall there and it is deeper')
         p = spot[:2] + t * u + d * (r - back - AIR - float(w.get('off', 0)))
         return [*p, spot[2], a], None
