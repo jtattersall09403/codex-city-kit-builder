@@ -8,6 +8,7 @@ from math import atan2, cos, pi, radians, sin
 import numpy as np
 import scene                                        # noqa: F401  (puts kits/core on the path)
 from lite import cliff
+from lite.collide import follow
 from lite.cliff import Country, boulder, card, ease, lay, run, stand, tube
 from lite.mesh import Mesh
 from lite.rock import _noise
@@ -132,7 +133,7 @@ def wetted(m, level=0., wood=(.44, .50, .34), bare=.58):
 
 
 def bank(K, seed, length, high, joined=False, turn=0, bare=None, **more):
-    B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * (21 if K.crag else 13) + 60, 130, 1300 if K.crag else 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, solid=.5, most=20)
+    B = K.bank; g = np.random.default_rng(seed); k = min(1.6, length * .34); a = dict(fall=(0, 0) if joined or turn else (k, k), seat=.7, back=1.8, tris=int(np.clip((length or 3.2) * (high + 1.) * (21 if K.crag else 13) + 60, 130, 1300 if K.crag else 900)), cover=K.turfed, tint=K.bank_tint or K.tint, h=.075 if high < 2 else .09, tile=K.bank_tile, most=20)
     B = replace(B, lean=B.lean, foot=(B.foot[0] * min(1, high / 1.5), B.foot[1] * min(1., high / 1.5)), top=min(B.top * 1.3, .16 * high)); m = run(B, seed, length, high, turn=turn, radius=3., **{**a, **more})
     m.bare = bare
     if K.roots and high > .6: rooted(K, m, g, bare=bare)
@@ -342,7 +343,7 @@ def hollow(K, seed, high=5., wide=5.2, tall=2.9, deep=3.8, length=10.):
     cut = np.random.default_rng(seed + 21).uniform(-1, 1, (23, 23))      # rock comes away in blocks: its roof and back step in and out by whole ones
     def bite(s, z, d):
         d = own(s, z, d) if own else d; x = (s - length / 2 + .35 * np.sin(z * 1.3)) / (wide / 2 * (1 + .08 * np.sin(s * 2.2))); top = tall * np.sqrt(np.clip(1 - np.abs(x) ** 2.4, 0, 1)) * (1 + .10 * _noise(np.stack((s, 0 * s, 0 * s), -1), seed + 3, 1.8, 2) + (0 if K.earth else .07) * cut[22, np.floor(s / .8).astype(int) % 23]); q = ease((top - z) / (.55 if K.earth else .42)) * (np.abs(x) < 1) * (z > -.02); back = deep * ease((1 - np.abs(x)) / .45) * ease((top - z) / (tall * .55)) ** .7 * (1 + (0 if K.earth else .13) * cut[np.floor(z / .62).astype(int) % 23, np.floor(s / 1.15 + .4 * (np.floor(z / .62) % 2)).astype(int) % 23]); return d * (1 - .7 * q) - q * np.maximum(back, 0)
-    m = run(K.cliff, seed, length, high, shape=bite, tris=min(1040, K.limit), tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, solid=.5, most=40); m.deep = deep; return m
+    m = run(K.cliff, seed, length, high, shape=bite, tris=min(1040, K.limit), tint=K.tint, cover=K.turfed, back=deep + 2.2, limit=1500, h=.10, tile=K.tile, most=40); m.deep = deep; return m
 
 
 def pillar(C, seed, half, high, tint, pitch=5.4, wide=1.3, out=.75, start=-1.2, tris=3600, tile=None, climb=None, rugged=0., **more):
@@ -411,7 +412,7 @@ def family(K, only=None):
         add('StackOut', lambda: run(S, s + 34, 0, 10., turn=60, seat=.6, **kw)); add('StackIn', lambda: run(S, s + 35, 0, 10., turn=-60, radius=5., seat=.6, **kw))
     if 'cap' in K.has:
         def cap(q, L, turn=0, fall=(0, 0), **a):
-            g = np.random.default_rng(q); in_ = 0. if K.stack else C.lean * 9.8; m = run(K.cap, q, L, K.thick, turn=turn, radius=5. + in_ if turn < 0 else max(1.2, 4. - in_), fall=fall, seat=0., back=2.8, under=1.5, out=K.out, cover=K.turfed, tint=K.cap_tint or t, solid=.7, h=.08, tris=int(np.clip((L or 5) * 38 * K.limit / 1500, 150, 420)), most=20, tile=K.tile, **a); m.under = 1.5; m.wrap = bool(turn and not K.stack)       # a corner's cap is bent about the corner's own middle, so it meets the straight ones on a face that lies back
+            g = np.random.default_rng(q); in_ = 0. if K.stack else C.lean * 9.8; m = run(K.cap, q, L, K.thick, turn=turn, radius=5. + in_ if turn < 0 else max(1.2, 4. - in_), fall=fall, seat=0., back=2.8, under=1.5, out=K.out, cover=K.turfed, tint=K.cap_tint or t, h=.08, tris=int(np.clip((L or 5) * 38 * K.limit / 1500, 150, 420)), most=20, tile=K.tile, **a); m.under = 1.5; m.wrap = bool(turn and not K.stack)       # a corner's cap is bent about the corner's own middle, so it meets the straight ones on a face that lies back
             if K.turfed and K.fringe: fringe(K, m, g, K.fringe)
             return grown('cap', m, q)
         add('Cap06', lambda: cap(s + 40, 6)); add('Cap10', lambda: cap(s + 41, 10)); add('CapOut', lambda: cap(s + 42, 0, 60)); add('CapIn', lambda: cap(s + 43, 0, -60)); add('CapEndL', lambda: cap(s + 44, 5, fall=(2.4, 0))); add('CapEndR', lambda: cap(s + 45, 5, fall=(0, 2.4)))
@@ -452,4 +453,4 @@ def fallen(K, seed):
         q = boulder(K.cliff, int(g.integers(1e6)), k, tris=int(110 * k * K.limit / 1500), tint=K.tint, tile=K.tile, joints=1, sink=.3, **t); c, s = cos(tip), sin(tip); R = np.array(((1, 0, 0), (0, c, -s), (0, s, c)))
         for mat, rows in q.parts.items(): q.parts[mat] = [(P @ R.T, U, K_, N @ R.T) for P, U, K_, N in rows]
         q.hulls = [h @ R.T for h in q.hulls]; put(m, q, (x, y, z), a)
-    m.far = None; m.seat = .5; m.high = 2.5; m.ends = []; return m
+    m.hulls = follow([q for v in m.parts.values() for a in v for q in a[0]], most=32); m.far = None; m.seat = .5; m.high = 2.5; m.ends = []; return m
