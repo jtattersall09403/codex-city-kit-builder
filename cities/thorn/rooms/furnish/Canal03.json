@@ -78,5 +78,6 @@
   {"id": "part-as", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.886}, "why": "hands first, then the goods", "pose": [7.22, -6.596, 0.0, 4.7124], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-at", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.2-2", "along": 0.085}, "why": "not yet entered in the book", "pose": [6.808, -6.699, 6.6, 2.0989], "form": "thorn:FurnitureThornSackPile"},
   {"id": "sign-by-e", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-shelf-2-wall", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [7.455, -0.879, 4.477, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"}],
+  {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.0-2", "along": 0.391}, "why": "the day's receipts", "pose": [-3.839, 6.094, 0.24, 2.6992], "form": "thorn:FurnitureThornCoffer"}
+ ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

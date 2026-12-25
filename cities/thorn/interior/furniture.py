@@ -686,7 +686,7 @@ def _(m): rug(m, 1.96, 1.0, seed=3)
 # ---------------------------------------------------------------- what hangs on walls
 def hanging(m, w, h, region='hanging', seed=1, rod=True):
     G = np.random.default_rng(seed); X = np.linspace(-w/2, w/2, 7); Z = np.linspace(.07, h-.05, 7); wave = G.uniform(-1, 1, 7); u0, v0, u1, v1 = CLOTH[region]
-    P = np.array([[(x*(1-.012*(6-j)/6), .035-.014*math.sin(i*1.9+seed)*(1-j/6)-.008*wave[i]*(1-j/6), z) for i, x in enumerate(X)] for j, z in enumerate(Z)]); UV = np.array([[(u0+.004+(u1-u0-.008)*i/6, v0+.004+(v1-v0-.008)*j/6) for i in range(7)] for j in range(7)]); m.grid('cloth', P, UV)
+    P = np.array([[(x*(1-.012*(6-j)/6), .035+.024*(1-j/6)-.014*math.sin(i*1.9+seed)*(1-j/6)-.008*wave[i]*(1-j/6), z) for i, x in enumerate(X)] for j, z in enumerate(Z)]); UV = np.array([[(u0+.004+(u1-u0-.008)*i/6, v0+.004+(v1-v0-.008)*j/6) for i in range(7)] for j in range(7)]); m.grid('cloth', P, UV)
     round_(m, (-w/2-.07, .035, h-.03), (w/2+.07, .035, h-.03), .016, 7, 'joiner'); [round_(m, (s*(w/2+.07), .035, h-.03), (s*(w/2+.11), .035, h-.03), .026, 6, 'bronze', r1=.006) for s in (-1, 1)]
     for x in np.linspace(-w/2+.05, w/2-.05, 6): wood(m, x-.022, x+.022, .014, .056, h-.055, h-.006, mat='bronze', c=.004)
     fringe(m, P[0, 0], P[0, -1], .07, 18)
@@ -889,7 +889,7 @@ def bookcase(m, w, seed):
             for row in range(3):
                 for i in range(k-row):
                     if G.random() < .12*row: continue
-                    q = np.array([s0+r*(2*i+1+row), 0, z+r+row*r*1.72]); e = G.uniform(0, .03); tint = np.array([(.86, .74, .55), (.78, .64, .44), (.92, .82, .64)][int(G.integers(3))]); round_(m, q+[0, -d/2+.06+e, 0], q+[0, d/2-.05, 0], r*.96, 7, 'cloth', tint); round_(m, q+[0, -d/2+.052+e, 0], q+[0, -d/2+.06+e, 0], r*.40, 6, 'joiner', .8)
+                    q = np.array([s0+r*(2*i+1+row), 0, z+r+row*r*1.72]); e = G.uniform(0, .03); tint = np.array([(.86, .74, .55), (.78, .64, .44), (.92, .82, .64)][int(G.integers(3))]); round_(m, q+[0, -d/2+.06+e, 0], q+[0, d/2-.05, 0], r*.96, 9, 'cloth', tint); round_(m, q+[0, -d/2+.055+e, 0], q+[0, -d/2+.06+e, 0], r*.66, 9, 'cloth', tint*.55); round_(m, q+[0, -d/2+.050+e, 0], q+[0, -d/2+.055+e, 0], r*.54, 9, 'cloth', tint); round_(m, q+[0, -d/2+.046+e, 0], q+[0, -d/2+.050+e, 0], r*.28, 6, 'joiner', .5)
             if seed % 2: x = s0+2*r*k+.05
             else: end = s0-.05
         if n == other[1]: b = .24; wood(m, x+.01, x+.01+b, -d/2+.06, d/2-.08, z, z+.17, 'jstep', .9); wood(m, x, x+b+.02, -d/2+.05, d/2-.07, z+.17, z+.195, col=.8); x += b+.05
@@ -989,8 +989,8 @@ def _(m):
             a, b, z, H = X[i]+.016, X[i+1]-.016, Z[j], Z[j+1]-Z[j]-.03; x = a; n = 0
             if G.random() < .06: continue
             def roll(x, y, z, r, tint):
-                T = np.linspace(0, math.tau, 7)[:-1]+.3; round_(m, (x, y, z), (x, d/2-.03, z), r, 6, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
-                for q, e, k in ((r, 0, .72), (r*.34, .002, .10)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
+                T = np.linspace(0, math.tau, 9)[:-1]+.3; round_(m, (x, y, z), (x, d/2-.03, z), r, 8, 'cloth', tint, ends=False); u0, v0, _, _ = CLOTH['linen']; U = [(u0+.04+math.cos(t)*.012, v0+.1+math.sin(t)*.012) for t in T]
+                for q, e, k in ((r, 0, .74), (r*.62, .001, .52), (r*.32, .002, .10)): m.poly('cloth', np.array([(x+math.cos(t)*q, y-e, z+math.sin(t)*q) for t in T]), U, tint*k)
             full = G.random() < .45
             while x < b-.05:
                 r = min(G.uniform(.028, .040), (b-x)/2); tint = np.array((1.0, .90, .70) if G.random() < .8 else (.62, .30, .22))*G.uniform(.62, 1.05); roll(x+r, -d/2+G.uniform(0, .07), z+r, r, tint); x += 2*r+.002; n += 1

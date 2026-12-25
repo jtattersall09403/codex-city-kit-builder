@@ -31,5 +31,7 @@
   {"id": "part-ad", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.673}, "why": "the day's receipts", "pose": [-1.371, -4.061, 0.0, 3.1427], "form": "thorn:FurnitureThornCoffer"},
   {"id": "sign-by-s", "piece": "reed star", "role": "dressing", "put": {"hung": "wall-0.0-4", "along": 0.85, "height": 1.4}, "why": "hung where the wall was bare", "pose": [3.357, -2.591, 0.972, 5.0414], "form": "thorn:FurnitureReedStar"},
   {"id": "sign-z0", "piece": "thorn small hanging", "role": "dressing", "why": "keeps the draught off that wall", "put": {"hung": "s", "in": "zone:0.0", "along": 0.95, "height": 1.3}, "pose": [-3.379, -4.245, 0.877, 3.1416], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"against": "wall-0.0-4", "along": 0.79}, "user": "Neervo Dalas", "must": true, "why": "Neervo Dalas sleeps here, away from the door"}],
+  {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"against": "wall-0.0-4", "along": 0.79}, "user": "Neervo Dalas", "must": true, "why": "Neervo Dalas sleeps here, away from the door", "pose": [2.618, -1.935, 0.0, 3.4706], "form": "thorn:FurnitureReedWineBed"},
+  {"id": "part-aa", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.94}, "why": "meal and beans", "pose": [3.088, -3.361, 0.0, 5.0414], "form": "thorn:FurnitureThornSackPile"}
+ ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

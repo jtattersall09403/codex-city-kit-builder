@@ -105,7 +105,7 @@ BENCH = {
 SALE = {
  'Canal16Stilt': ['BasicWoodenPlate01>FoodSalmonCooked', 'CritterPondFish03Ingredient+2', 'JeelSa', 'BasicWoodenBowl01*3', 'SaxhleelFishingKnife', 'BasicWoodenPlate01>FoodSlaughterfishCooked'],
  'Canal17Stilt': ['RuinsLinenPile01*2', 'Basket04', 'LeatherStrips+2', 'BasicKnife01', 'RuinsLinenPile01'],
- 'Canal24Return1': ['ALPAClutterBasket01', 'Basket05 Basket04', 'BasketClosed01', 'ALPAClutterBasket02', 'Wheat+3', 'BasketClosed01+2', 'Basket01'],
+ 'Canal24Return1': ['ALPAClutterBasket02', 'BasicWoodenBowl01*3', 'ALPAClutterBasket02', 'HorseHide', 'ALPAClutterBasket02', 'BasicWoodenBowl01*2', 'BasketClosed01', 'LeatherStrips', 'RuinsLinenPile01'],
  'Canal26': ['RuinsLinenPile01*3', 'RuinsLinenPile01', 'ClothesIron', 'RuinsLinenPile01*2', 'Basket04'],
  'Canal27': ['CureDisease+3', 'RestoreHealth03+2', 'RuinsLinenPile01', 'BasicWoodenBowl01>Garlic', 'ElvesEar', 'RestoreStamina03+2'],
  'NineReturn1': ['BasicWoodenPlate01>FoodBread01B', 'BasicTankard01+3', 'BasicWoodenBowl01*3', 'BasicWoodenPlate01>SaltriceFlatbread', 'BasicTankard01+2'],
@@ -129,7 +129,8 @@ SALE = {
  'Cardruhn.1': ['GlazedJugSmall01', 'RuinsLinenPile01*2', 'GlazedPlate01*3', 'FoodWineBottle02+2', 'Glazed02Urn01', 'GlazedCup01+3'],
  'ConclaveOne': ['ALPAClutterScrolls01', 'SoulGemPiece002+3', 'BOOK', 'GemGarnet+2', 'ALPAClutterScrolls02', 'SoulGemPiece001+2', 'Pearl+2', 'BOOK'],
  'DockTavern': ['BasicTankard01+3', 'FoodWineBottle02+2', 'BasicWoodenPlate01>SaltriceFlatbread', 'JeelSa+2', 'BasicTankard01+4', 'BasicWoodenBowl01*3', 'FoodCheeseWheel02B', 'TeeLel', 'BasicWoodenPlate01>FoodSalmonCooked', 'FoodWineAlto+2'],
- 'GuildGranary': ['BasicWoodenBowl01', 'Wheat'],
+ 'saltrice, loose in the bin': ['BasicWoodenBowl01'],
+ 'GuildGranary': ['PaperRoll', 'BasicTankard01+2', 'BasicWoodenBowl01', 'XanmeerNisswoCoin+4', 'Wheat'],
  'HideStore': ['Leather01*3', 'CrocodilePelt', 'LeatherStrips+2', 'Gold001+4', 'Leather01*2'],
  'MerchantHall': ['RuinsLinenPile01*2', 'BasicWoodenBowl01>SaltPile', 'GlazedJugSmall01', 'GlazedCup01+2', 'Gold001+5', 'BasicWoodenBowl01', 'Pearl+3', 'RuinsLinenPile01', 'IngotIron*2', 'GlazedPlate01*2', 'Leather01*2'],
  'MothArms': ['SaxhleelIronDagger', 'SaxhleelDagger', 'BlacksmithHammer01', 'SaxhleelArrowBarbed+3', 'Leather01*2', 'Inkwell01 Quill01'],
@@ -241,7 +242,7 @@ def rect(at, a, hx, hy, more=0.): return Polygon(turned([[-hx-more, -hy-more], [
 class Top:
     """One level things stand on: where it is free, which way is along it, and how high a thing may be."""
 
-    def __init__(self, free, along, z, head): self.free, self.d, self.z, self.head = free, np.asarray(along, float), z, head; q = np.array(free.minimum_rotated_rectangle.exterior.coords)@np.array([self.d, [-self.d[1], self.d[0]]]).T; self.lo, self.hi = q.min(0), q.max(0)
+    def __init__(self, free, along, z, head): self.free, self.d, self.z, self.head = free, np.asarray(along, float), z, head; q = np.array(free.convex_hull.exterior.coords)@np.array([self.d, [-self.d[1], self.d[0]]]).T; self.lo, self.hi = q.min(0), q.max(0)
 
 
 def tops(k, rec, F, world, on):
@@ -433,8 +434,8 @@ def group(t, free, taken, items, share, r, boards):
         order = np.argsort(np.abs(np.hypot(*(C_-goal).T)-want)+(np.abs(C_[:, 1]-mid[1])*.3 if boards else 0)) if len(C_) else []
         for a in ([base+r.uniform(-.16, .16)+(math.pi if r.random() < .5 else 0), base] if long else [r.uniform(0, 2*math.pi) if hx*hy < .035 and abs(hx-hy) < .03 else base+r.uniform(-.35, .35), base]):
             for i in order[:900]:
-                p = t.d*C_[i, 0]+n*C_[i, 1]; q = rect(p, a, hx*.94, hy*.94)
-                if free.contains(q) and not any(q.intersects(o) for o in taken) and not any(q.intersects(o) for o in mine): best = (p, a, q, C_[i]); break
+                p = t.d*C_[i, 0]+n*C_[i, 1]; k_ = .68 if boards and re.search('Basket0|Bowl|LeatherStrips', e) else .94; q = rect(p, a, hx*.94, hy*.94); in_ = q if k_ > .9 else rect(p, a, hx*k_, hy*k_)          # a round thing may stand a little over a board's edge
+                if free.contains(in_) and not any(q.intersects(o) for o in taken) and not any(q.intersects(o) for o in mine): best = (p, a, q, C_[i]); break
             if best: break
         if not best:
             if first is None: return None

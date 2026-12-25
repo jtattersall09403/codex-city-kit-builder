@@ -81,5 +81,6 @@
   {"id": "part-ao", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0-4", "along": 0.161}, "why": "the day's receipts", "pose": [5.266, -4.647, 0.0, 2.7668], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ap", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.816}, "why": "hands are washed before the meal", "pose": [-0.978, 3.85, 0.01, 0.3351], "form": "thorn:FurnitureThornWashstand"},
   {"id": "part-aq", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.097}, "why": "hands are washed before the meal", "pose": [4.772, 5.131, 0.0, 5.4978], "form": "thorn:FurnitureThornWashstand"},
-  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.565}, "why": "the day's receipts", "pose": [-5.698, -0.051, 3.31, 2.7668], "form": "thorn:FurnitureThornCoffer"}],
+  {"id": "part-ak", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.1-2", "along": 0.565}, "why": "the day's receipts", "pose": [-5.698, -0.051, 3.31, 2.7668], "form": "thorn:FurnitureThornCoffer"}
+ ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

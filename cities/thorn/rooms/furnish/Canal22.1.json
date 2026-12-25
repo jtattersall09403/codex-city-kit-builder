@@ -5,6 +5,6 @@
   {"id": "wood-a", "piece": "firewood", "role": "store", "put": {"at": "hearth-1", "side": "right", "gap": 0.08, "faces": "same"}, "why": "split and dry beside the fire", "pose": [-1.7, -0.117, 0.0, 1.3734], "form": "ware:SplitLogs"},
   {"id": "goods-a", "role": "goods", "put": {"on": "desk-a"}, "goods": "papers", "owner": "Cuts-Her-Own-Row", "amount": "some", "why": "Cuts-Her-Own-Row. Here: a deed closed with wax of two colours, a candle stub and a rolled chart", "serves": ["homes"]},
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.9}, "why": "the Threeth side", "pose": [-1.534, 1.082, 0.0, 1.3734], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.1}, "why": "the Vaxeel side", "pose": [1.706, -1.48, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-1.0-4", "along": 0.67}, "user": "Xeebin", "must": true, "why": "Xeebin sleeps here, away from the door"}],
+  {"id": "kept-b", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.1}, "why": "the Vaxeel side", "pose": [1.706, -1.48, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"}
+ ],
  "left_free": []}

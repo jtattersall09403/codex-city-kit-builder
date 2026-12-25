@@ -45,7 +45,7 @@ def hearth(style, H, grand=False):
     tone = np.array((.66, .68, .72)) if style == 'imperial' else 1.; f = front(-w/2, w/2, d, 0, z1); o = outline(a, w/2, .10, ow, oh, 4) if a != 'trapeze' else np.array([(w/2-ow/2, .1), (w/2+ow/2, .1), (w/2+ow/2-.14, .1+oh), (w/2-ow/2+.14, .1+oh)])
     soot = lambda s, h: np.interp(np.hypot(s-w/2, (h-.6)*.8), [ow*.45, ow*.8], [.45, 1.])[:, None]*np.ones(3)*tone
     zone(m, f, 0, z1, skin, [o], 0., None, soot, corner=0); B(m, skin, -w/2, w/2, 0, d, 0, z1, .85*tone, 'nstb')
-    reveal(m, f, o, .52, 'clay', 0., .06, 'fill', 'clay', None, .13, .035, True, .03)          # soot: the flame shows against it
+    back = 'clay' if style == 'reed' else 'rubble' if slab in ('rubble', 'dressed') and style in ('timber',) else slab; reveal(m, f, o, .52, back, 0., .06, 'fill', back, None, .16, .05, True, .03)          # courses black with soot, and the flame shows against them
     fw = .17*k; v = T('voussoir'); band(m, f, o, fw, .05, 'trim', v, True, .70*(np.mean(tone) if np.ndim(tone) else 1.))          # smoke has darkened the arch
     B(m, slab, -w/2-.12, w/2+.12, d-.02, d+.42, 0, .10, .95*tone, 'sb')
     if strip: B(m, 'trim', -w/2-.07, w/2+.07, 0, d+.09, z1, z1+.27, 1., 'sb', strip); m.quad('trim', [w/2+.07, d+.09, z1], [w/2+.07, 0, z1], [-w/2-.07, 0, z1], [-w/2-.07, d+.09, z1], [(0, T('plain')[0]), (.2, T('plain')[0]), (.2, T('plain')[1]), (0, T('plain')[1])], .5)
@@ -211,7 +211,10 @@ def worktop(style, w):
 
 
 def readingrest(style, w):
-    m = Mesh(); s = tone(style); B(m, body(style) if style in STONE else 'boards', -w/2, w/2, 0, .5, 0, .72, .88*s, 'sbt'); q = [[-w/2-.03, .56, .74], [-w/2-.03, 0, 1.1], [w/2+.03, 0, 1.1], [w/2+.03, .56, .74]]; m.quad('deck', *q[::-1] if False else (q[3], q[2], q[1], q[0]), None, 1.); B(m, 'beam', -w/2-.03, w/2+.03, .52, .58, .70, .80, .95, '')
+    m = Mesh(); s = tone(style); B(m, body(style) if style in STONE else 'boards', -w/2, w/2, 0, .5, 0, .72, .88*s, 'sbt'); q = [[-w/2-.03, .56, .74], [-w/2-.03, 0, 1.1], [w/2+.03, 0, 1.1], [w/2+.03, .56, .74]]; m.quad('deck', *q[::-1] if False else (q[3], q[2], q[1], q[0]), None, 1.); B(m, 'beam', -w/2-.03, w/2+.03, .54, .62, .68, .85, .95, '')
+    on = lambda y: .74+(.56-y)/.56*.36          # a frame round the slope and a rail across it, with the lip in front that keeps a book from sliding off
+    for x0, x1 in ((-w/2-.045, -w/2+.03), (w/2-.03, w/2+.045), *(((-.022, .022),) if w > 1.2 else ())): m.beam('beam', [(x0+x1)/2, .0, on(0)+.012], [(x0+x1)/2, .55, on(.55)+.012], x1-x0, .05, .8)
+    m.beam('beam', [-w/2-.045, .03, on(.03)+.02], [w/2+.045, .03, on(.03)+.02], .07, .07, .85)
     for x, g in ((-w/2, 1), (w/2, -1)): p = [[x, 0, .72], [x, .5, .72], [x, .5, .775], [x, 0, 1.09]]; m.quad(body(style) if style in STONE else 'boards', *(p if g < 0 else p[::-1]), None, .8)
     B(m, 'trim', -w/2-.012, w/2+.012, .0, .515, .34, .60, 1., 'sbt', dict(dres='fret', civic='wine', velothi='mould').get(style, 'carved')); m.boxes.append([0, .27, .45, w, .55, .9, 0.]); return m
 

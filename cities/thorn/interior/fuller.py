@@ -174,8 +174,8 @@ class Fill:
         self.back(was); return None
 
     def walls_of(self, r, p):
-        """The free lengths of every wall of the part that take the piece, first as they are and then as if what only fills a wall were away."""
-        out = [], []; w, deep = p['size'][0]+.03, p['size'][1]+.04; W = [q for q in self.rec['walls'] if q['room'] == r['id']]; n = (self.n+self.seed) % max(len(W), 1)
+        """The free lengths of every wall of the part that take the piece, first as they are and then as if what only fills a wall were away. Nothing tall is stood before what a house has made of its own wall."""
+        out = [], []; w, deep = p['size'][0]+.03, p['size'][1]+.04; W = [q for q in self.rec['walls'] if q['room'] == r['id'] and not (p['size'][2] > 1.15 and q['use'].startswith('own-wall'))]; n = (self.n+self.seed) % max(len(W), 1)
         for q in W[n:]+W[:n]:
             try: d, spot, half = self.fit.room._side({'against': q['use']}, 'against')
             except F.U.Unput: continue

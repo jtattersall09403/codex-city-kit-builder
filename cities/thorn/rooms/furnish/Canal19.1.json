@@ -10,6 +10,6 @@
   {"id": "kept-a", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.9}, "why": "every pattern in the arcade", "pose": [-2.52, 3.088, 0.0, 1.8146], "form": "thorn:FurnitureThornCoffer"},
   {"id": "kept-b", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.9}, "why": "the water in it is pink", "pose": [-0.476, -2.395, 0.0, 4.2352], "form": "thorn:FurnitureThornWashstand"},
   {"id": "kept-c", "piece": "crate", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.08}, "why": "food for the week", "pose": [-1.135, -2.324, 0.0, 1.8146], "form": "ware:OpenCrate"},
-  {"id": "kept-e", "piece": "wide basket", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.08}, "why": "food for the week", "pose": [-2.32, 2.402, 0.0, 1.8146], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-1.0-4", "along": 0.67}, "user": "Bruxa-Lo", "must": true, "why": "Bruxa-Lo sleeps here, away from the door"}],
+  {"id": "kept-e", "piece": "wide basket", "role": "store", "put": {"against": "wall-shelf-1-wall", "along": 0.08}, "why": "food for the week", "pose": [-2.32, 2.402, 0.0, 1.8146], "form": "King of the Murkmire.esp:08EADD"}
+ ],
  "left_free": []}

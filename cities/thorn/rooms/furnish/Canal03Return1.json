@@ -96,5 +96,6 @@
   {"id": "part-au", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-3", "along": 0.329}, "why": "the noon meal is eaten here", "user": "Skuleez", "pose": [-7.091, -1.788, 3.34, 1.1903], "form": "thorn:FurnitureWatchBench"},
   {"id": "sign-z0", "piece": "reed star", "role": "dressing", "why": "made by a child of the house", "put": {"hung": "n", "in": "zone:0.0", "along": 0.5, "height": 1.5}, "pose": [-2.865, 4.467, 1.113, 0.0], "form": "thorn:FurnitureReedStar"},
   {"id": "sign-z1", "piece": "thorn hanging", "role": "dressing", "why": "keeps the damp of that wall off the room", "put": {"hung": "s", "in": "zone:0.0", "along": 0.35, "height": 1.7}, "pose": [-3.976, -4.215, 0.987, 3.1416], "form": "thorn:FurnitureThornHanging"},
-  {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-3", "along": 1.0}, "why": "the day's receipts", "pose": [-6.023, 0.613, 3.34, 1.1903], "form": "thorn:FurnitureThornCoffer"}],
+  {"id": "part-aj", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-3", "along": 1.0}, "why": "the day's receipts", "pose": [-6.023, 0.613, 3.34, 1.1903], "form": "thorn:FurnitureThornCoffer"}
+ ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}

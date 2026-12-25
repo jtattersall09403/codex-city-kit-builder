@@ -36,10 +36,6 @@
   {"id": "store-j", "piece": "tall jar", "role": "store", "put": {"against": "stores-4-wall", "along": 0}, "why": "water", "pose": [-0.741, -5.49, 0.0, 3.8363], "form": "ware:OilJar"},
   {"id": "store-k", "piece": "wide basket", "role": "store", "put": {"against": "stores-4-wall", "beside": "store-j", "to": "right", "gap": 0.06}, "why": "firewood ends", "pose": [-1.116, -5.895, 0.0, 3.8363], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "store-l", "piece": "lidded basket", "role": "store", "put": {"against": "stores-4-wall", "beside": "store-k", "to": "right", "gap": 0.06}, "why": "fishing gear", "pose": [-1.522, -6.192, 0.0, 3.8363], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "stack-a", "piece": "lidded basket", "role": "store", "put": {"middle": "stack-1", "faces": "s"}, "why": "saltrice, sewn and tallied", "pose": [-1.05, -2.55, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "stack-b", "piece": "wide basket", "role": "store", "put": {"at": "stack-a", "side": "left", "faces": "same", "gap": 0.04}, "why": "saltrice", "pose": [-1.532, -2.55, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "stack-c", "piece": "lidded basket", "role": "store", "put": {"at": "stack-a", "side": "right", "faces": "same", "gap": 0.04}, "why": "saltrice", "pose": [-0.556, -2.55, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADC"},
-  {"id": "stack-d", "piece": "wide basket", "role": "store", "put": {"at": "stack-a", "side": "back", "faces": "same", "gap": 0.04}, "why": "an open one, for the tally", "pose": [-1.05, -2.032, 0.0, 0.0], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "ledge-b", "piece": "reed wall shelf", "role": "store", "put": {"hung": "wall-shelf-1-wall", "along": "middle", "height": 1.5}, "why": "small things kept off the floor", "pose": [-3.455, -3.561, 1.33, 1.8886], "form": "thorn:FurnitureReedWallShelf"},
   {"id": "goods-e", "role": "goods", "put": {"on": "ledge-b"}, "goods": "household", "owner": "the lodgers", "amount": "some", "why": "small things in daily use. Here: a jug with the chapel's mark, a pilgrim's boots and a pipe"},
   {"id": "sign-a", "piece": "feather hanging", "role": "dressing", "put": {"hung": "wall-1.0b-2", "along": 0.5, "height": 1.7}, "why": "to cover a bare wall", "pose": [-1.875, 0.644, 1.266, 0.3178], "form": "King of the Murkmire.esp:0C1E5C"},
@@ -129,6 +125,9 @@
   {"id": "part-bf", "piece": "reed small table", "role": "table", "put": {"against": "wall-1.0b-3", "along": 0.672}, "why": "cards and dice, after the lamp should be out", "user": "the lodgers", "pose": [-3.465, -2.368, 0.0, 1.8885], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "goods-part-bf", "role": "goods", "put": {"on": "part-bf"}, "goods": "household", "owner": "the lodgers", "amount": "some", "why": "cards and dice, after the lamp should be out. Here: a folded shirt, a pipe and a mug"},
   {"id": "part-bg", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-2.1-3", "along": 0.484}, "why": "the papers of the house and what was saved", "pose": [3.681, 3.185, 6.44, 5.7315], "form": "thorn:FurnitureThornCoffer"},
-  {"id": "part-aa", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.0b-1", "along": 0.003}, "why": "boots come off here", "user": "the lodgers", "pose": [0.94, 0.811, 0.0, 5.0303], "form": "thorn:FurnitureWatchBench"}
+  {"id": "part-aa", "piece": "watch bench", "role": "seat", "put": {"against": "wall-1.0b-1", "along": 0.003}, "why": "boots come off here", "user": "the lodgers", "pose": [0.94, 0.811, 0.0, 5.0303], "form": "thorn:FurnitureWatchBench"},
+  {"id": "stack-a", "piece": "lidded basket", "role": "store", "put": {"against": "kitchen-bench-1-wall", "along": 0.357}, "why": "saltrice, sewn and tallied", "pose": [-0.202, 3.988, 0.0, 5.0304], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "stack-b", "piece": "wide basket", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.929}, "why": "saltrice", "pose": [-6.45, 6.016, 0.0, 1.8885], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "stack-c", "piece": "lidded basket", "role": "store", "put": {"against": "wall-1.0b-1", "along": 0.714}, "why": "saltrice", "pose": [1.714, -1.833, 0.0, 5.0303], "form": "King of the Murkmire.esp:08EADC"}
  ],
  "left_free": []}

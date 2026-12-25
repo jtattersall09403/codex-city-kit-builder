@@ -22,7 +22,7 @@ STYLE = dict(
     civic=dict(foot=('dressed', (1.05, 1., .93)), knee=.9, out=.08, band=('wine', .36), field='dressed', arch='pointed', frame=('voussoir', .28, .07), floor='flag', border='inlay', upper='redtile', ceil='painted', rib='wine', glow='amber', reveal='dressed', cornice='wine'),
     velothi=dict(foot=('block', (.92, .9, .86)), knee=.42, out=.06, band=('mould', .22), field='block', arch='pointed', frame=('voussoir', .2, .05), floor='paving', border=None, upper='deck', ceil='vault', rib='voussoir', glow='lattice', reveal='block', cornice='mould'),
     tile=dict(foot=('boards', (1, 1, 1)), knee=.86, out=.05, band=('carved', .16), field='lime', arch='rect', frame=('beam', .14, .06), floor='redtile', border='teal', upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice='carved'),
-    timber=dict(tint=(1.45, 1.40, 1.32), foot=('boards', (1.3, 1.24, 1.18)), knee=.95, out=.04, band=None, field='boards', arch='rect', frame=('beam', .13, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice=None),
+    timber=dict(tint=(1.45, 1.40, 1.32), foot=('boards', (.98, .84, .72)), knee=.95, out=.04, band=('carved', .14), field='boards', arch='rect', frame=('beam', .13, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='beam', cornice=None),
     reed=dict(foot=('reeds', (1, 1, 1)), knee=.5, out=.05, band=('lash', .1), field='weave', arch='rect', frame=('reeds', .1, .05), floor='deck', border=None, upper='deck', ceil='beams', rib='reeds', glow='louvre', reveal='beam', cornice=None),
     imperial=dict(foot=('dressed', (.66, .68, .72)), knee=.62, out=.07, band=('plain', .12), field='rubble', arch='round', frame=('voussoir', .26, .05), floor='redtile', border=None, upper='deck', ceil='beams', rib='beam', glow='grille', reveal='rubble', cornice=None),
     tsonac=dict(foot=('basalt', (1, 1, 1)), knee=.55, out=.12, band=('glyph', .5), field='basalt', arch='trapeze', frame=('basalt', .3, .08), floor='basalt', border='teal', upper='basalt', ceil='corbel', rib='teal', glow='louvre', reveal='basalt', cornice='glyph'))
@@ -185,13 +185,16 @@ def floor(room, look=None):
 # ---------------------------------------------------------------------------------------------- ceilings
 def crests(poly, gables=()):
     """Lines where two slopes of a vault or roof meet: (p, d, q, e), each end with its distance from the eave."""
-    seg = {}
-    for i, q, d in planes(poly, gables, (0., 1e3)):
-        for a in range(len(q)):
-            b = (a+1) % len(q)
-            if d[a] < .02 and d[b] < .02: continue
-            seg.setdefault(tuple(sorted([tuple(np.round(q[a], 2)), tuple(np.round(q[b], 2))])), []).append((q[a], d[a], q[b], d[b]))
-    return [v[0] for v in seg.values() if len(v) > 1]
+    out = []; F = [(Polygon(q), q, d) for _, q, d in planes(poly, gables, (0., 1e3)) if len(q) > 2]
+    for x, (A, qa, da) in enumerate(F):          # two slopes meet along the whole length their edges share, however each of them is cut into corners
+        for B, *_ in F[x+1:]:
+            e = A.exterior & B.exterior.buffer(.012); P = [c for g in sh.get_parts(e) for c in getattr(g, 'coords', ())]
+            if len(P) < 2: continue
+            P = np.array(P); i, j = max(((i, j) for i in range(len(P)) for j in range(i)), key=lambda t: math.dist(P[t[0]], P[t[1]])); p, r = P[i], P[j]
+            if math.dist(p, r) < .08: continue
+            K = np.column_stack((qa, np.ones(len(qa)))); k = np.linalg.lstsq(K, np.asarray(da, float), rcond=None)[0]; dp, dr = (max(float(np.dot(k, [*v, 1])), 0.) for v in (p, r))
+            if dp > .02 or dr > .02: out.append((p, dp, r, dr))
+    return out
 
 
 def shell_over(m, mat, poly, z, sec, gables=(), bands=5, col=(.72, 1.), under=True, uv='metres', drop=0.):
@@ -266,6 +269,17 @@ def rib(m, P, w, d, strip, col=1.):
             _q(m, 'trim', *q, [(run[i], y[0]), (run[i], y[1]), (run[i+1], y[1]), (run[i+1], y[0])], [C[i]*k, C[i]*k, C[i+1]*k, C[i+1]*k], away)
 
 
+def boss(m, at, r, strip, n=12):
+    """The keystone that locks the ribs of a vault: a round stone hung a little below them, chamfered, with a button in its middle."""
+    a = np.linspace(0, math.tau, n, endpoint=False); v0, v1 = strip; c = np.asarray(at, float); g = (v1-v0)*.2; row = [(1., .03), (1., -.13), (.80, -.18), (.52, -.165), (.44, -.21), (.0, -.235)]; lit = [.62, .8, .95, .8, 1.]
+    R = [np.column_stack((c[0]+r*k*np.cos(a), c[1]+r*k*np.sin(a), np.full(n, c[2]+h))) for k, h in row]
+    for i, (A, B) in enumerate(zip(R, R[1:])):
+        for j in range(n):
+            k = (j+1) % n; away = np.array([math.cos(a[j]+math.pi/n)*(1. if i < 2 or i == 3 else .2), math.sin(a[j]+math.pi/n)*(1. if i < 2 or i == 3 else .2), -.6 if i else 0.]); u0, u1 = j/n*r*6.3/4, (j+1)/n*r*6.3/4; w0, w1 = v0+g+(v1-v0-2*g)*i/5, v0+g+(v1-v0-2*g)*(i+1)/5
+            if i < 4: _q(m, 'trim', A[j], B[j], B[k], A[k], [(u0, w0), (u0, w1), (u1, w1), (u1, w0)], [lit[i]]*4, away)
+            else: t = np.array([A[j], A[k], B[j]]); t = t if np.cross(t[1]-t[0], t[2]-t[0])[2] < 0 else t[[1, 0, 2]]; N = np.cross(t[1]-t[0], t[2]-t[0]); m.tris('trim', t, np.array([(u0, w0), (u1, w0), (u0, w1)]), np.ones((3, 3)), np.repeat([N/np.linalg.norm(N)], 3, 0))
+
+
 def vault(m, room, q, mat=None, spring=None, ribs=True):
     """Shallow ribbed vault. A stair along one wall keeps a flat strip of its own, parted off by an arch."""
     g = room.poly; z = room.z; H = room.h; sp = spring or H-.62; need = max([h.h0+h.t for w_ in room.holes for h in w_ if h.kind != 'window'] or [0.])
@@ -306,6 +320,9 @@ def vault(m, room, q, mat=None, spring=None, ribs=True):
                     if den > 1e-6: far = min(far, ((c-R_[j]) @ o)/den)
                 if far > .5: t = far*(1-np.cos(np.linspace(0, 1, 6)*math.pi/2)); lines.append(np.column_stack((c+w*t[:, None], z+sp+sec(t)))); room.info.setdefault('springs', []).append((c, w))
         for P in lines: rib(m, P, .22, .12, v, np.linspace(.7, 1, len(P)))
+        ends = [e for P in lines for e in (P[0], P[-1]) if e[2] > z+sp+.12]; done = []
+        for e in ends:          # where ribs run together they are locked by a carved stone, and none of them is seen to end
+            if all(math.dist(e[:2], x[:2]) > .30 for x in done): done.append(e); boss(m, e, .21, v)
         for i in range(n):
             if i in gables or (i-1) % n in gables: continue
             a, b, c = R_[i-1], R_[i], R_[(i+1) % n]; e, f = (a-b)/np.hypot(*(a-b)), (c-b)/np.hypot(*(c-b)); w = e+f; w = w/max(np.hypot(*w), 1e-6)

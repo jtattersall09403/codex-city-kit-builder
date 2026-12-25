@@ -62,5 +62,6 @@
   {"id": "cask-e", "piece": "store barrel", "role": "container", "put": {"against": "wall-2.0-2", "along": 0.7}, "why": "water, carried in each morning", "owner": "Mudreen and the neighbours", "contents": "food", "lock": 0, "form": "ware:OakBarrelStore", "pose": [-0.034, -5.441, 0.0, 4.3255]},
   {"id": "part-am", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-2.0-1", "along": 0.317}, "why": "hands are washed before the meal", "form": "thorn:FurnitureThornWashstand", "pose": [-2.124, -6.846, 0.0, 2.6564]},
   {"id": "part-ab", "piece": "reed painted chest", "role": "container", "put": {"against": "kitchen-bench-3-wall", "along": 1.0}, "why": "table linen", "owner": "Mudreen and the neighbours", "contents": "household", "lock": 0, "pose": [-1.316, -7.165, 0.0, 2.7465], "form": "thorn:FurnitureReedPaintedChest"},
-  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-7", "along": 0.06}, "why": "the oldest one's place after a meal", "user": "Mudreen and the neighbours", "pose": [4.38, 9.539, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"}],
+  {"id": "part-ad", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.0-7", "along": 0.06}, "why": "the oldest one's place after a meal", "user": "Mudreen and the neighbours", "pose": [4.38, 9.539, 0.0, 0.0], "form": "thorn:FurnitureWatchSettle"}
+ ],
  "left_free": []}

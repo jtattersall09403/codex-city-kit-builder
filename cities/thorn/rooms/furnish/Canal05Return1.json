@@ -52,5 +52,6 @@
   {"id": "part-aq", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.1-2", "along": 0.002}, "why": "baskets are set down here on the way in", "user": "Tumbles-In", "pose": [-2.604, -6.081, 3.37, 1.5708], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ar", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-1.0-4", "along": 0.002}, "why": "hands are washed before the meal", "pose": [-2.376, 6.445, 0.0, 5.495], "form": "thorn:FurnitureThornWashstand"},
   {"id": "sign-by-n", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-1", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-0.353, -0.014, 4.547, 0.0], "form": "thorn:FurnitureThornSmallHanging"},
-  {"id": "sign-by-w", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-2", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.623, -3.356, 4.547, 1.5708], "form": "thorn:FurnitureThornSmallHanging"}],
+  {"id": "sign-by-w", "piece": "thorn small hanging", "role": "dressing", "put": {"hung": "wall-0.1-2", "along": 0.5, "height": 1.6}, "why": "hung where the wall was bare", "pose": [-2.623, -3.356, 4.547, 1.5708], "form": "thorn:FurnitureThornSmallHanging"}
+ ],
  "left_free": [{"id": "free-a", "at": "work-floor-1", "why": "kept clear to work on"}]}

@@ -78,7 +78,7 @@
   {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
   {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
   {"id": "goods-part-al", "role": "goods", "put": {"on": "part-al"}, "goods": "for sale", "owner": "Shalku", "amount": "full", "why": "shirts nobody came back for, folded by size"},
-  {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"against": "wall-1.2b-2", "along": 0.38}, "user": "Oleed-Tan", "must": true, "why": "Oleed-Tan sleeps here, away from the door"},
-  {"id": "bed-c", "piece": "reed bed", "role": "bed", "put": {"against": "wall-1.2b-4", "along": 0.55}, "user": "Weela-Vei", "must": true, "why": "Weela-Vei sleeps here, away from the door"}
+  {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"against": "wall-1.2b-2", "along": 0.38}, "user": "Oleed-Tan", "must": true, "why": "Oleed-Tan sleeps here, away from the door", "pose": [-0.056, -1.608, 6.6, 4.7124], "form": "thorn:FurnitureReedStripedBed"},
+  {"id": "bed-c", "piece": "reed bed", "role": "bed", "put": {"against": "wall-1.2b-4", "along": 0.55}, "user": "Weela-Vei", "must": true, "why": "Weela-Vei sleeps here, away from the door", "pose": [-1.525, -3.932, 6.6, 0.7574], "form": "thorn:FurnitureReedBed"}
  ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}, {"id": "free-b", "at": "work-floor-1", "why": "sheets are folded here"}, {"id": "free-a", "at": "zone:1.0", "wall": "w", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

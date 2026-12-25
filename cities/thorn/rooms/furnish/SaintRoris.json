@@ -11,7 +11,7 @@
   {"id": "lamp-c", "piece": "candle stand", "role": "light", "put": {"against": "wall-0.0-9", "along": 0.65}, "why": "a light bought by a family for its dead", "pose": [1.411, 9.304, 0.0, 0.0], "form": "Skyrim.esm:05F222"},
   {"id": "wait-a", "piece": "dres settle", "role": "seat", "put": {"against": "wall-0.0-8", "along": 0.35}, "why": "for those who cannot kneel", "user": "whoever comes", "pose": [4.005, 2.818, 0.0, 4.765], "form": "thorn:FurnitureDresSettle"},
   {"id": "wait-b", "piece": "dres settle", "role": "seat", "put": {"against": "wall-0.0-6", "along": 0.65}, "why": "for those who cannot kneel", "user": "whoever comes", "pose": [2.568, -1.943, 0.0, 1.5263], "form": "thorn:FurnitureDresSettle"},
-  {"id": "jar-a", "piece": "ash urn", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.05}, "why": "ashes the faithful have left with the saint"},
+  {"id": "jar-a", "piece": "dunmer urn", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.05}, "why": "ashes the faithful have left with the saint"},
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [3.659, 9.278, 0.0, 4.765], "form": "ware:StoreJar"},
   {"id": "kept-c", "piece": "crate", "role": "store", "put": {"against": "wall-0.0-8", "along": 0.3}, "why": "kept here because it is dry", "pose": [4.006, 3.881, 0.0, 4.765], "form": "ware:OpenCrate"},
   {"id": "kept-d", "piece": "wide basket", "role": "store", "put": {"at": "kept-c", "side": "right", "gap": 0.05, "faces": "same"}, "why": "beside it, the same", "pose": [4.038, 3.281, 0.0, 4.765], "form": "King of the Murkmire.esp:08EADD"},

@@ -9,8 +9,6 @@
   {"id": "goods-c", "role": "goods", "put": {"on": "shelf-a"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "shelf-b", "piece": "dres dresser", "role": "store", "put": {"against": "wall-0.0-5", "along": 0.88}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-0.246, -2.925, 0.0, 3.8502], "form": "thorn:FurnitureDresDresser"},
   {"id": "goods-d", "role": "goods", "put": {"on": "shelf-b"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
-  {"id": "shelf-c", "piece": "dres dresser", "role": "store", "put": {"against": "dresser-3-wall", "along": "middle"}, "why": "the wares a buyer sees first", "serves": ["homes"], "pose": [-0.432, 3.252, 0.0, 1.069], "form": "thorn:FurnitureDresDresser"},
-  {"id": "goods-e", "role": "goods", "put": {"on": "shelf-c"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "full", "why": "in daily use", "serves": ["homes"]},
   {"id": "stack-a", "piece": "crate", "role": "store", "put": {"middle": "stack-1", "faces": "n"}, "why": "worked stone", "pose": [0.688, 1.437, 0.0, 3.1416], "form": "ware:OpenCrate"},
   {"id": "stack-c", "piece": "crate", "role": "store", "put": {"at": "stack-a", "side": "right", "faces": "same", "gap": 0.04}, "why": "iron from up the coast", "pose": [-0.021, 1.437, 0.0, 3.1416], "form": "ware:OpenCrate"},
   {"id": "stack-d", "piece": "wide basket", "role": "store", "put": {"at": "stack-a", "side": "back", "faces": "same", "gap": 0.04}, "why": "rope", "pose": [0.688, 0.942, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
@@ -23,5 +21,6 @@
   {"role": "goods", "goods": "stores", "owner": "Bralsa Hlerith", "amount": "some", "why": "oil, meal and pickles by the fire", "wide": 0.4, "put": {"against": "w", "in": "zone:0.0", "along": 0.1}, "id": "along-a", "pose": [-3.448, -2.443, 0.0, 1.5708]},
   {"role": "goods", "goods": "fuel", "owner": "Bralsa Hlerith", "amount": "some", "why": "dry wood for a week", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.9}, "id": "along-b", "pose": [3.422, 0.336, 0.0, 4.7124]},
   {"role": "goods", "goods": "kitchen", "owner": "Bralsa Hlerith", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.4, "put": {"against": "e", "in": "zone:0.0", "along": 0.4}, "id": "along-c", "pose": [3.333, 2.525, 0.0, 4.8924]},
-  {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-0.0-5", "along": 0.24}, "user": "Okeel-Shan", "must": true, "why": "Okeel-Shan sleeps here, away from the door"}],
+  {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"against": "wall-0.0-1", "along": 0.786}, "user": "Okeel-Shan", "must": true, "why": "Okeel-Shan sleeps here, away from the door", "pose": [-0.206, 3.104, 0.0, 5.7813], "form": "thorn:FurnitureDresWineBed"}
+ ],
  "left_free": [{"id": "free-a", "at": "counter-1", "why": "whoever buys or asks stands here"}]}
