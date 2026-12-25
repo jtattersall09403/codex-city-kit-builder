@@ -11,12 +11,11 @@
   {"id": "loose-9", "edid": "PaperRoll", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [-2.045, 1.867, 1.679, 0.0962], "owner": "the factors of Tear"},
   {"id": "loose-10", "edid": "Inkwell01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "pose": [-1.627, 1.865, 1.65, 4.4008], "owner": "the factors of Tear"},
   {"id": "loose-11", "edid": "Quill01", "record": "MISC", "on": "sign-b", "goods": "goods-c", "laid": "y", "pose": [-1.387, 1.835, 1.66, 3.2385], "owner": "the factors of Tear"},
-  {"id": "loose-12", "edid": "Shell01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.827, 1.516, 0.84, 5.952], "owner": "the factors of Tear"},
-  {"id": "loose-13", "edid": "FoodWineBottle02A", "record": "ALCH", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.49, 1.516, 0.84, 3.6116], "owner": "the factors of Tear"},
-  {"id": "loose-14", "edid": "Leather01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.272, 1.3, 0.869, 0.0256], "owner": "the factors of Tear"},
-  {"id": "loose-15", "edid": "GlazedGoblet01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.58, 1.667, 0.84, 0.7422], "owner": "the factors of Tear"},
-  {"id": "loose-16", "edid": "GlazedCup01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.73, 1.757, 0.84, 1.3644], "owner": "the factors of Tear"},
-  {"id": "loose-17", "edid": "Book2ReligiousAncestorsandtheDunmer", "record": "BOOK", "on": "bed-a", "pose": [1.293, 1.788, 0.029, 4.6889], "owner": "the factors of Tear"},
-  {"id": "loose-18", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [2.349, 0.55, 0.0, 0.2293], "owner": "the factors of Tear"},
-  {"id": "loose-19", "edid": "GlazedPot02", "record": "MISC", "on": "floor", "pose": [2.388, 1.125, 0.0, 0.8293], "owner": "the factors of Tear"}
+  {"id": "loose-12", "edid": "RuinsLinenPile01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.525, 1.517, 0.94, 4.6758], "owner": "the factors of Tear"},
+  {"id": "loose-13", "edid": "GlazedCandles01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.55, 1.306, 0.84, 4.3118], "owner": "the factors of Tear"},
+  {"id": "loose-14", "edid": "FoodWineAlto", "record": "ALCH", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.31, 1.307, 0.84, 4.7789], "owner": "the factors of Tear"},
+  {"id": "loose-15", "edid": "Leather01", "record": "MISC", "on": "part-ab", "goods": "goods-part-ab", "pose": [-1.301, 1.721, 0.869, 0.0799], "owner": "the factors of Tear"},
+  {"id": "loose-16", "edid": "GlazedJugSmall01", "record": "MISC", "on": "bed-a", "pose": [1.271, 1.668, 0.0, 4.7678], "owner": "the factors of Tear"},
+  {"id": "loose-17", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [2.219, 1.653, 0.0, 3.0575], "owner": "the factors of Tear"},
+  {"id": "loose-18", "edid": "Glazed02Jug01", "record": "MISC", "on": "floor", "pose": [2.264, 1.084, 0.0, 4.9775], "owner": "the factors of Tear"}
  ]}

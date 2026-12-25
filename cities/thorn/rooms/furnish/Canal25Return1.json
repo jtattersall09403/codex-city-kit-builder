@@ -1,4 +1,4 @@
-{"room": "Canal25Return1", "kind": "home", "about": "A house with nobody in it. The steward has the key and a price.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal25Return1", "kind": "home", "about": "A house with nobody in it. The steward has the key and a price.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "where the noise of the lane is least", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-0.712, -3.513, 0.0, 1.7188], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2", "back": -0.1}, "why": "close enough to hear the others", "user": "a child or a parent", "serves": ["homes"], "must": true, "pose": [-4.575, 2.588, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},

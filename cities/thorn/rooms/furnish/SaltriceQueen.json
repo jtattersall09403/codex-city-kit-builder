@@ -1,4 +1,4 @@
-{"room": "SaltriceQueen", "kind": "hold", "whose": "house-cardruhn", "about": "A trading ship at rest. Everything that can move is wedged, tied or in a chest.", "table": "8464aa6e967f", "narrow": [], "wants": ["one large carved stone, old Saxhleel work, lashed for a voyage"],
+{"room": "SaltriceQueen", "kind": "hold", "whose": "house-cardruhn", "about": "A trading ship at rest. Everything that can move is wedged, tied or in a chest.", "table": "7f5db1dcb1d9", "narrow": [], "wants": ["one large carved stone, old Saxhleel work, lashed for a voyage"],
  "things": [
   {"id": "bed-a", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-1", "back": -0.2}, "why": "against the wall that keeps the day's warmth", "user": "three of the Saltrice Queen's crew", "serves": ["saltrice-queen"], "must": true, "pose": [1.67, 0.075, 0.0, 1.5708], "form": "thorn:FurnitureWatchBunk"},
   {"id": "bed-b", "piece": "watch bunk", "role": "bed", "put": {"fills": "berth-2", "slide": -0.1, "back": -0.05}, "why": "away from the door", "user": "the master of the ship", "serves": ["saltrice-queen"], "must": true, "pose": [-2.275, -4.0, 3.1, 0.0], "form": "thorn:FurnitureWatchBunk"},
@@ -58,7 +58,7 @@
   {"piece": "thorn small hanging", "role": "dressing", "why": "hung up when a child hatched", "put": {"hung": "e", "in": "zone:0.1", "along": 0.5, "height": 1.6}, "id": "sign-b", "pose": [2.723, -3.815, 4.277, 4.7124], "form": "thorn:FurnitureThornSmallHanging"},
   {"role": "goods", "goods": "stores", "owner": "the ship", "amount": "some", "why": "what the work is made of", "wide": 0.6, "put": {"against": "n", "in": "zone:0.1b", "along": 0.9}, "id": "along-a", "pose": [-1.01, -5.882, 3.1, 0.0]},
   {"id": "part-ab", "piece": "thorn store rack", "role": "store", "put": {"against": "wall-0.0-1", "along": 0.172}, "why": "what is asked for most often", "pose": [2.409, -4.534, 0.0, 4.7124], "form": "thorn:FurnitureThornStoreRack"},
-  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "the ship", "amount": "full", "why": "what is asked for most often"},
+  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "the ship", "amount": "full", "why": "what is asked for most often. Here: a saucer of buttons' shell, a wooden toy, a hat and a clean rag"},
   {"id": "part-ac", "piece": "thorn sack pile", "role": "store", "put": {"against": "wall-0.0-3", "along": 0.871}, "why": "meal and beans", "form": "thorn:FurnitureThornSackPile", "pose": [-2.258, -1.858, 0.0, 1.5708]},
   {"id": "part-ae", "piece": "watch settle", "role": "seat", "put": {"against": "wall-0.1b-4", "along": 1.0}, "why": "the oldest one's place after a meal", "user": "the ship", "pose": [-2.227, -6.674, 3.1, 1.7046], "form": "thorn:FurnitureWatchSettle"},
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1b-6", "along": 0.074}, "why": "the day's receipts", "pose": [2.484, -6.497, 3.1, 4.5786], "form": "thorn:FurnitureThornCoffer"},
@@ -67,10 +67,10 @@
   {"id": "part-aa", "piece": "thorn bales", "role": "store", "put": {"middle": ["zone:0.0b", "wake-1", "chest-1"], "faces": "e"}, "why": "came last week and not opened yet", "pose": [-0.273, 1.632, 0.0, 1.5708], "form": "thorn:FurnitureThornBales"},
   {"id": "part-ad", "piece": "watch press", "role": "store", "put": {"against": "wall-0.0b-4", "along": 1.0}, "why": "cloaks and the bedding that is spare", "pose": [2.356, 2.645, 0.0, 4.8723], "form": "thorn:FurnitureWatchPress"},
   {"id": "part-ai", "piece": "watch shelf", "role": "store", "put": {"against": "wall-0.0b-8", "along": 0.008}, "why": "a board for each sleeper", "pose": [-2.326, 2.952, 0.0, 1.4109], "form": "thorn:FurnitureWatchShelf"},
-  {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "household", "owner": "the ship", "amount": "some", "why": "a board for each sleeper"},
+  {"id": "goods-part-ai", "role": "goods", "put": {"on": "part-ai"}, "goods": "household", "owner": "the ship", "amount": "some", "why": "a board for each sleeper. Here: a cup with no handle, a jug of water and a small lamp"},
   {"id": "part-aj", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-0.0b-7", "along": 0.111}, "why": "oil below, wine above", "pose": [-1.497, 5.778, 0.0, 1.249], "form": "thorn:FurnitureThornCaskCradle"},
   {"id": "part-ak", "piece": "watch small table", "role": "table", "put": {"against": "wall-0.0b-1", "along": 0.771}, "why": "cards and dice, after the lamp should be out", "user": "the ship", "pose": [-2.33, 1.065, 0.0, 1.5708], "form": "thorn:FurnitureWatchSmallTable"},
-  {"id": "goods-part-ak", "role": "goods", "put": {"on": "part-ak"}, "goods": "household", "owner": "the ship", "amount": "some", "why": "cards and dice, after the lamp should be out"},
+  {"id": "goods-part-ak", "role": "goods", "put": {"on": "part-ak"}, "goods": "household", "owner": "the ship", "amount": "some", "why": "cards and dice, after the lamp should be out. Here: a basket of odds and ends, a bowl of nothing much and a shell"},
   {"id": "part-al", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-4", "along": 0.269}, "why": "the day's receipts", "form": "thorn:FurnitureThornCoffer", "pose": [2.217, 3.966, 0.0, 4.8723]}
  ],
  "left_free": [{"id": "free-a", "at": "carved-stone-1", "why": "the carved stone the story wants is lashed down here"}]}

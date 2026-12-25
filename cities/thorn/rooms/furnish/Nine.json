@@ -1,4 +1,4 @@
-{"room": "Nine", "kind": "temple", "whose": "nine-divines", "about": "A chapel for a faith with one priest and three pews left. It is swept every day.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Nine", "kind": "temple", "whose": "nine-divines", "about": "A chapel for a faith with one priest and three pews left. It is swept every day.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "pew-a", "piece": "dres settle", "role": "seat", "put": {"fills": "pew-1"}, "why": "benches face the altar", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [-1.295, -4.964, 0.0, 0.19], "form": "thorn:FurnitureDresSettle"},
   {"id": "pew-b", "piece": "dres settle", "role": "seat", "put": {"fills": "pew-2"}, "why": "benches face the altar", "user": "worshippers", "serves": ["nine"], "must": true, "pose": [1.651, -4.397, 0.0, 0.19], "form": "thorn:FurnitureDresSettle"},

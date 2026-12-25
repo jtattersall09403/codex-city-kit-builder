@@ -1,4 +1,4 @@
-{"room": "Canal18Stilt", "kind": "home", "about": "Old Tarreth and Sheelith, who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal18Stilt", "kind": "home", "about": "Old Tarreth and Sheelith, who have been here longer than the bridge. Two beds, one fire, and two seats that face each other.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1", "slide": -0.05, "back": -0.05}, "why": "close enough to hear the others", "user": "Old Tarreth", "serves": ["homes"], "must": true, "pose": [0.05, 2.215, 0.0, 4.7124], "form": "thorn:FurnitureReedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2", "back": -0.05}, "why": "the morning light does not reach it", "user": "Sheelith", "serves": ["homes"], "must": true, "pose": [-1.625, -1.71, 0.0, 0.0], "form": "thorn:FurnitureReedWineBed"},

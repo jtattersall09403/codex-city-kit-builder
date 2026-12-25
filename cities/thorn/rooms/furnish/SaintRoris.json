@@ -1,4 +1,4 @@
-{"room": "SaintRoris", "kind": "temple", "whose": "saint-roris", "about": "The shrine. The Dunmer built it; both peoples kneel in it.", "table": "8464aa6e967f", "narrow": [],
+{"room": "SaintRoris", "kind": "temple", "whose": "saint-roris", "about": "The shrine. The Dunmer built it; both peoples kneel in it.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "hall small table", "role": "table", "put": {"against": "wall-0.0-8", "along": 0.12}, "why": "offerings", "user": "the Temple", "serves": ["roris-shrine"], "must": true, "pose": [3.604, 7.121, 0.0, 4.765], "form": "thorn:FurnitureHallSmallTable"},
   {"id": "flank-a", "piece": "candle stand", "role": "light", "put": {"at": "altar-1", "side": "left", "gap": 0.12, "slide": 0.0}, "why": "lit at either hand of the altar", "pose": [3.904, -5.038, 0.0, 4.765], "form": "Skyrim.esm:05F222"},

@@ -1,4 +1,4 @@
-{"room": "Canal16Stilt", "kind": "home", "about": "Setzu catches eels under the floor and Marassa smokes them over it. They sell from the door.", "table": "8464aa6e967f", "narrow": ["0.0 5", "sleep 2", "wake-2"],
+{"room": "Canal16Stilt", "kind": "home", "about": "Setzu catches eels under the floor and Marassa smokes them over it. They sell from the door.", "table": "7f5db1dcb1d9", "narrow": ["0.0 5", "sleep 2", "wake-2"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1", "back": -0.1}, "why": "against the wall that keeps the day's warmth", "user": "Setzu", "serves": ["homes"], "must": true, "pose": [-1.02, -2.265, 0.0, 1.5708], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-b", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-2", "back": -0.1, "slide": -0.05}, "why": "where the noise of the lane is least", "user": "Marassa", "serves": ["homes"], "must": true, "pose": [-0.19, 2.165, 0.0, 4.7124], "form": "thorn:FurnitureReedWineBed"},

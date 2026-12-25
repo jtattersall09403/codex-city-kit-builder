@@ -1,4 +1,4 @@
-{"room": "Canal27.1", "kind": "home", "about": "The upper room of the sick-house, for people who can sit up and complain.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal27.1", "kind": "home", "about": "The upper room of the sick-house, for people who can sit up and complain.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "a sickbed, reached from the side", "user": "the sick", "serves": ["homes"], "must": true, "pose": [5.428, 1.45, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "a sickbed, reached from the side", "user": "the sick", "serves": ["homes"], "must": true, "pose": [-6.432, 1.575, 0.0, 1.5708], "form": "thorn:FurnitureReedStripedBed"},
@@ -19,11 +19,11 @@
   {"piece": "thorn small hanging", "role": "dressing", "why": "woven by someone in the family", "put": {"hung": "n", "in": "zone:1.0", "along": 0.25, "height": 1.6}, "id": "sign-a", "pose": [-3.548, 1.955, 1.177, 0.0], "form": "thorn:FurnitureThornSmallHanging"},
   {"role": "goods", "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:1.0", "along": 0.1, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-5.678, 1.94, 1.35, 0.0]},
   {"piece": "reed wall shelf", "role": "store", "why": "put up here and forgotten", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.5}, "id": "sign-c", "pose": [3.985, 1.874, 1.33, 0.0], "form": "thorn:FurnitureReedWallShelf"},
-  {"id": "goods-d", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "put up here and forgotten. Here: a bowl of broth going cold, a bandage tin and soap in a dish"},
+  {"id": "goods-d", "role": "goods", "put": {"on": "sign-c"}, "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "put up here and forgotten. Here: a flute played badly, a doll, lent and a feather"},
   {"piece": "reed pegs", "role": "dressing", "why": "wet things dry here", "put": {"hung": "n", "in": "zone:1.0", "along": 0.38, "height": 1.55}, "id": "sign-d", "pose": [-1.532, 1.958, 1.069, 0.0], "form": "thorn:FurnitureReedPegs"},
   {"role": "goods", "goods": "fuel", "owner": "Mirise Oren", "amount": "some", "why": "dry wood for a week", "wide": 1.5, "put": {"against": "n", "in": "zone:1.0", "along": 0.7}, "id": "along-a", "pose": [3.22, 1.683, 0.0, 0.0]},
   {"role": "goods", "goods": "kitchen", "owner": "Mirise Oren", "amount": "some", "why": "big pots, and what needs washing", "wide": 0.6, "put": {"against": "e", "in": "zone:1.0", "along": 0.1}, "id": "along-b", "pose": [7.965, 1.405, 0.0, 4.7124]},
   {"id": "part-ab", "piece": "reed long shelf", "role": "store", "put": {"against": "wall-1.0-2", "along": 0.633}, "why": "a board for each sleeper", "pose": [-1.915, -0.826, 0.0, 3.0622], "form": "thorn:FurnitureReedLongShelf"},
-  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "a board for each sleeper"}
+  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "Mirise Oren", "amount": "some", "why": "a board for each sleeper. Here: a bowl of broth going cold, a bandage tin and soap in a dish"}
  ],
  "left_free": [{"id": "free-a", "at": "zone:1.0", "wall": "s", "why": "a stair, a beam or a door leaves nothing on it to hang by"}]}

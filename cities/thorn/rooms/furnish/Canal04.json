@@ -1,4 +1,4 @@
-{"room": "Canal04", "kind": "home", "about": "Two old store rooms of the Vaxeel family. The seed rice is here, and one person is trusted to count it.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal04", "kind": "home", "about": "Two old store rooms of the Vaxeel family. The seed rice is here, and one person is trusted to count it.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "spinning-1-wall", "along": "middle"}, "why": "spinning", "user": "the Vaxeel family", "serves": ["homes"], "must": true, "pose": [2.761, -1.068, 3.3, 5.0655], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "bench-a", "side": "left"}, "why": "the work is done sitting", "user": "the Vaxeel family", "must": true, "pose": [2.517, -0.404, 3.3, 3.4947], "form": "thorn:FurnitureReedStool"},
@@ -15,7 +15,7 @@
   {"role": "goods", "goods": "household", "owner": "the Vaxeel family", "amount": "some", "why": "baskets kept off the damp floor", "put": {"hung": "n", "in": "zone:0.1", "along": 0.25, "height": 1.7}, "wide": 1.2, "id": "wall-a", "pose": [-1.739, 2.204, 4.65, 0.0]},
   {"id": "part-ac", "piece": "thorn cask cradle", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.434}, "why": "oil below, wine above", "pose": [0.461, -0.044, 3.3, 2.5672], "form": "thorn:FurnitureThornCaskCradle"},
   {"id": "part-ad", "piece": "thorn long crate", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.789}, "why": "tiles in straw", "pose": [-1.12, 0.817, 3.3, 2.5672], "form": "thorn:FurnitureThornLongCrate"},
-  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "tools", "owner": "the Vaxeel family", "amount": "few", "why": "tiles in straw"},
+  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "tools", "owner": "the Vaxeel family", "amount": "few", "why": "tiles in straw. Here: a gem out of its ring and a ledger of ditches"},
   {"id": "part-ae", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.283}, "why": "the day's receipts", "pose": [1.215, -0.882, 3.3, 2.5672], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-af", "piece": "watch bench", "role": "seat", "put": {"against": "wall-0.0-1", "along": 0.999}, "why": "for whoever is waiting", "user": "the Vaxeel family", "pose": [-2.37, 1.401, 0.0, 2.5672], "form": "thorn:FurnitureWatchBench"},
   {"id": "part-ag", "piece": "thorn washstand", "role": "store", "put": {"against": "wall-0.1-4", "along": 0.002}, "why": "hands first, then the goods", "pose": [-2.858, 1.982, 3.3, 0.0038], "form": "thorn:FurnitureThornWashstand"},

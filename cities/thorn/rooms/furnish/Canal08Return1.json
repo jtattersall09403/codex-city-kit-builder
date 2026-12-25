@@ -1,4 +1,4 @@
-{"room": "Canal08Return1", "kind": "home", "about": "Ixmal's dye shop. Cloth comes in white, and leaves in the colour the buyer can pay for.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal08Return1", "kind": "home", "about": "Ixmal's dye shop. Cloth comes in white, and leaves in the colour the buyer can pay for.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-b", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "where the noise of the lane is least", "user": "the couple", "serves": ["homes"], "must": true, "pose": [-1.752, 1.929, 3.3, 4.588], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "bed-c", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-3"}, "why": "away from the door", "user": "an elder", "serves": ["homes"], "must": true, "pose": [4.264, -2.013, 3.3, 3.018], "form": "thorn:FurnitureReedStripedBed"},
@@ -65,9 +65,9 @@
   {"role": "goods", "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "strung up to dry where the smoke reaches it", "put": {"hung": "s", "in": "zone:0.1", "along": 0.38, "height": 1.7}, "wide": 0.8, "id": "wall-a", "pose": [-1.876, -3.586, 4.65, 3.1416]},
   {"id": "part-ac", "piece": "dres day bed", "role": "seat", "put": {"against": "wall-0.1b-6", "along": 0.322}, "why": "an hour lying down after the midday meal", "user": "Ixmal", "pose": [3.648, 1.949, 3.3, 5.176], "form": "thorn:FurnitureDresDayBed"},
   {"id": "part-ad", "piece": "thorn cook table", "role": "table", "put": {"against": "wall-0.0b-5", "along": 0.998}, "why": "everything for the pot is cut here", "pose": [4.563, -2.52, 0.0, 4.5888], "form": "thorn:FurnitureThornCookTable"},
-  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "everything for the pot is cut here"},
+  {"id": "goods-part-ad", "role": "goods", "put": {"on": "part-ad"}, "goods": "kitchen", "owner": "Ixmal", "amount": "some", "why": "everything for the pot is cut here. Here: stew for two in one bowl, a flask of wine and salt in a shell"},
   {"id": "part-ae", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-0.0b-6", "along": 0.398}, "why": "tools below, work begun on top", "pose": [3.986, 2.09, 0.0, 5.176], "form": "thorn:FurnitureDresSideboard"},
-  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "tools below, work begun on top"},
+  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "tools", "owner": "Ixmal", "amount": "some", "why": "tools below, work begun on top. Here: tongs, gloves and a broken hinge"},
   {"id": "part-aa", "piece": "thorn coffer", "role": "store", "put": {"against": "wall-0.0b-2", "along": 0.001}, "why": "the day's receipts", "pose": [1.134, -3.511, 0.0, 1.5708], "form": "thorn:FurnitureThornCoffer"},
   {"id": "part-ab", "piece": "thorn rice bin", "role": "store", "put": {"against": "wall-0.1-1", "along": 0.172}, "why": "saltrice for the house, both lids off to air", "pose": [-1.076, -3.142, 3.3, 3.1416], "form": "thorn:FurnitureThornRiceBin"},
   {"id": "part-af", "piece": "thorn coffer", "role": "store", "put": {"against": "chest-1-wall", "along": 0.021}, "why": "the day's receipts", "pose": [0.144, -2.009, 3.3, 4.7124], "form": "thorn:FurnitureThornCoffer"}

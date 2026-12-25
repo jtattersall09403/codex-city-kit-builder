@@ -1,4 +1,4 @@
-{"room": "Canal19", "kind": "home", "about": "Bralsa Hlerith's showroom. She pays three times the river price for a good pot and asks five.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal19", "kind": "home", "about": "Bralsa Hlerith's showroom. She pays three times the river price for a good pot and asks five.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "tile-painter-station-1-wall", "along": "middle"}, "why": "the tile painter's bench, in the best light", "user": "Bralsa Hlerith", "serves": ["homes"], "must": true, "pose": [-3.406, -3.275, 0.0, 1.5425], "form": "thorn:FurnitureDresSmallTable"},
   {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Bralsa Hlerith", "amount": "some", "why": "glazed ware", "serves": ["homes"]},

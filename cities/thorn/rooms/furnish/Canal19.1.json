@@ -1,4 +1,4 @@
-{"room": "Canal19.1", "kind": "home", "about": "The locked room over the showroom. There are patterns on the shelves and a recipe for red in the chest.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal19.1", "kind": "home", "about": "The locked room over the showroom. There are patterns on the shelves and a recipe for red in the chest.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "wall-1.0-1", "along": 0.5}, "why": "Bralsa Hlerith's takings; Bralsa Hlerith has the key", "owner": "Bralsa Hlerith", "contents": "money", "lock": 3, "serves": ["homes"], "must": true, "pose": [1.258, 3.26, 0.0, 0.0], "form": "thorn:FurnitureDresStrappedChest"},
   {"id": "desk-a", "piece": "dres desk", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "patterns and dye", "serves": ["homes"], "must": true, "pose": [1.151, 1.004, 0.0, 4.2352], "form": "thorn:FurnitureDresDesk"},

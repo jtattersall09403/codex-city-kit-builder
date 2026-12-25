@@ -1,4 +1,4 @@
-{"room": "Canal27", "kind": "home", "about": "The sick-house. Mirise Oren stitches cut feet and Savren Dulo boils the water. This month the beds are full of fever.", "table": "8464aa6e967f", "narrow": ["heal 4"],
+{"room": "Canal27", "kind": "home", "about": "The sick-house. Mirise Oren stitches cut feet and Savren Dulo boils the water. This month the beds are full of fever.", "table": "7f5db1dcb1d9", "narrow": ["heal 4"],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "a sickbed, reached from the side", "user": "the sick", "serves": ["homes"], "must": true, "pose": [0.422, 0.583, 0.0, 4.633], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bed-b", "piece": "dres low bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "a sickbed, reached from the side", "user": "the sick", "serves": ["homes"], "must": true, "pose": [5.485, -0.874, 0.0, 1.5939], "form": "thorn:FurnitureDresLowBed"},

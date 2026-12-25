@@ -1,4 +1,4 @@
-{"room": "Canal11.1", "kind": "home", "about": "The floor Hloris Dravel lets. Two beds, a fire that draws and a chest with its own key.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal11.1", "kind": "home", "about": "The floor Hloris Dravel lets. Two beds, a fire that draws and a chest with its own key.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "clothes", "owner": "Hloris Dravel", "contents": "household", "lock": 0, "must": true, "pose": [6.548, -1.435, 0.0, 3.0803], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "table-a", "piece": "dres work table", "role": "table", "put": {"middle": "table-1", "faces": "n"}, "why": "where the household eats", "user": "Hloris Dravel", "serves": ["homes"], "must": true, "pose": [3.212, -0.162, 0.0, 3.1416], "form": "thorn:FurnitureDresWorkTable"},
@@ -23,13 +23,13 @@
   {"id": "jar-b", "piece": "wide jar", "role": "store", "put": {"at": "jar-a", "side": "left", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [2.634, -1.083, 0.0, 3.1663], "form": "ware:StoreJar"},
   {"id": "jar-c", "piece": "tall jar", "role": "store", "put": {"at": "jar-a", "side": "right", "gap": 0.04, "faces": "same"}, "why": "the smaller one, for pouring", "pose": [1.484, -1.111, 0.0, 3.1663], "form": "ware:OilJar"},
   {"id": "part-aa", "piece": "thorn cook table", "role": "table", "put": {"against": "berth-2-wall", "along": 0.021}, "why": "everything for the pot is cut here", "pose": [0.219, -0.959, 0.0, 3.0803], "form": "thorn:FurnitureThornCookTable"},
-  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "everything for the pot is cut here"},
+  {"id": "goods-part-aa", "role": "goods", "put": {"on": "part-aa"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "everything for the pot is cut here. Here: a beaker of sour beer, milk under a saucer and a crock of butter"},
   {"id": "part-ab", "piece": "dres pantry", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.597}, "why": "food that has to breathe, behind doors the rats cannot open", "pose": [-1.272, -0.942, 0.0, 3.0803], "form": "thorn:FurnitureDresPantry"},
-  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "food that has to breathe, behind doors the rats cannot open"},
+  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "food that has to breathe, behind doors the rats cannot open. Here: an egg in a cup, a kettle gone cold and a loaf with the crust off"},
   {"id": "part-ac", "piece": "dres settle", "role": "seat", "put": {"against": "wall-1.0-5", "along": 0.846}, "why": "for whoever has eaten", "user": "Hloris Dravel", "pose": [5.101, 1.522, 0.0, 6.2505], "form": "thorn:FurnitureDresSettle"},
   {"id": "part-ad", "piece": "thorn rice bin", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.092}, "why": "saltrice for the house, both lids off to air", "pose": [5.203, -1.189, 0.0, 3.0803], "form": "thorn:FurnitureThornRiceBin"},
   {"id": "part-ae", "piece": "dres sideboard", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.732}, "why": "the dishes that come out for guests", "pose": [-2.901, -0.833, 0.0, 3.0803], "form": "thorn:FurnitureDresSideboard"},
-  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "the dishes that come out for guests"},
+  {"id": "goods-part-ae", "role": "goods", "put": {"on": "part-ae"}, "goods": "kitchen", "owner": "Hloris Dravel", "amount": "some", "why": "the dishes that come out for guests. Here: two potatoes in their skins, stew for two in one bowl and wheat in a dish"},
   {"id": "part-af", "piece": "thorn drying rack", "role": "store", "put": {"against": "wall-1.0-1", "along": 0.467}, "why": "washing that dries by the fire", "pose": [-4.853, 0.826, 0.0, 0.3217], "form": "thorn:FurnitureThornDryingRack"}
  ],
  "left_free": []}

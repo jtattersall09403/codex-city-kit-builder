@@ -1,4 +1,4 @@
-{"room": "Canal08", "kind": "home", "about": "Nerile Vedas sells iron from up the coast, tools, and cloth by the length. She weighs all three on the same scales.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal08", "kind": "home", "about": "Nerile Vedas sells iron from up the coast, tools, and cloth by the length. She weighs all three on the same scales.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "Nerile Vedas", "contents": "household", "lock": 0, "must": true, "pose": [0.69, -2.456, 3.3, 1.4464], "form": "thorn:FurnitureDresCarvedChest"},
   {"id": "cloth-rack-a", "piece": "cloth rack", "role": "store", "put": {"fills": "cloth-rack-1"}, "why": "cloth rack for the day's work", "serves": ["homes"], "must": true, "pose": [0.731, 3.267, 0.0, 6.1589], "form": "Valenwood.esp:03287C"},

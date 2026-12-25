@@ -3,10 +3,11 @@
   {"id": "loose-1", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-a", "pose": [0.666, 1.279, 1.08, 6.1855], "owner": "Slow-Rain"},
   {"id": "loose-2", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-a", "pose": [0.661, 1.284, 1.251, 6.1065], "owner": "Slow-Rain"},
   {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "counter-1", "goods": "goods-a", "pose": [0.617, 1.665, 0.98, 6.246], "owner": "Slow-Rain"},
-  {"id": "loose-4", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.985, -1.417, 1.63, 3.0345], "owner": "Slow-Rain"},
-  {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [2.065, -1.36, 1.644, 3.0767], "owner": "Slow-Rain"},
-  {"id": "loose-6", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.914, -1.658, 1.63, 3.1374], "owner": "Slow-Rain"},
-  {"id": "loose-7", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.962, -1.871, 1.63, 3.2653], "owner": "Slow-Rain"},
-  {"id": "loose-8", "edid": "GlazedCandles01", "record": "MISC", "on": "bed-a", "pose": [-1.811, 1.555, 0.0, 3.0439], "owner": "Slow-Rain"},
-  {"id": "loose-9", "edid": "ALPAClutterBasket01", "record": "STAT", "on": "floor", "pose": [0.592, 2.457, 0.257, 3.1093], "owner": "Slow-Rain"}
+  {"id": "loose-4", "edid": "BasicKnife01", "record": "MISC", "on": "counter-1", "goods": "goods-a", "pose": [0.798, 1.862, 0.98, 3.1679], "owner": "Slow-Rain"},
+  {"id": "loose-5", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [1.994, -2.125, 1.644, 0.0978], "owner": "Slow-Rain"},
+  {"id": "loose-6", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [1.933, -2.021, 1.63, 3.2574], "owner": "Slow-Rain"},
+  {"id": "loose-7", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-a", "goods": "goods-b", "pose": [2.038, -1.795, 1.63, 0.0436], "owner": "Slow-Rain"},
+  {"id": "loose-8", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "ledge-a", "goods": "goods-b", "pose": [1.967, -1.735, 1.644, 0.1192], "owner": "Slow-Rain"},
+  {"id": "loose-9", "edid": "SaxhleelBoneDagger", "record": "STAT", "on": "bed-a", "pose": [0.051, 2.386, 0.014, 0.0863], "owner": "Slow-Rain"},
+  {"id": "loose-10", "edid": "TreasXanmeerUrn02", "record": "CONT", "on": "floor", "pose": [0.441, 2.459, 0.0, 3.1683], "owner": "Slow-Rain"}
  ]}

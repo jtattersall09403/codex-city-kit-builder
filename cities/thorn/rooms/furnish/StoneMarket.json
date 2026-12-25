@@ -1,4 +1,4 @@
-{"room": "StoneMarket", "kind": "office", "about": "A hall of the old city used as a weigh house. The balance is older than the market and nobody has caught it lying.", "table": "8464aa6e967f", "narrow": [],
+{"room": "StoneMarket", "kind": "office", "about": "A hall of the old city used as a weigh house. The balance is older than the market and nobody has caught it lying.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "stall-a", "piece": "watch work table", "role": "table", "put": {"fills": "pitch-1"}, "why": "a trader who rents this pitch by the day", "user": "a trader", "serves": ["buyers"], "must": true, "pose": [-2.167, 3.527, 0.0, 0.0], "form": "thorn:FurnitureWatchWorkTable"},
   {"id": "stall-b", "piece": "watch work table", "role": "table", "put": {"fills": "pitch-2"}, "why": "a trader who rents this pitch by the day", "user": "a trader", "serves": ["buyers"], "must": true, "pose": [2.163, 3.527, 0.0, 0.0], "form": "thorn:FurnitureWatchWorkTable"},

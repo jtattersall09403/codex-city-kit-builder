@@ -467,10 +467,20 @@ def faults(k):
 def key(k): return hashlib.sha1(b''.join(p.read_bytes() for p in (HERE/'goods.py', HERE/'loose.json', ROOMS/f'furnish/{k}.json', ROOMS/f'{k}.json', ROOMS/f'solids/{k}.json', ROOT/'kits/core/furnish/table.json', own.MADE))).hexdigest()
 
 
+def clear(k, rows):
+    """The rows without those that would stand through another piece of the room: a lamp hung before a shelf, the shelf above."""
+    P = table()['pieces']; T = [Thing(r, P[r['piece']], r['pose']) for r in json.loads((ROOMS/f'furnish/{k}.json').read_text())['things'] if r.get('pose') and r.get('piece')]
+    L = [(t.row['id'], lo, hi, Polygon(o).buffer(-.015)) for t in T if t.piece['kind'] != 'rug' for lo, hi, O in t.layers() for o in O]; out = []
+    for r in rows:
+        c, hx, hy, _, h = small(r['edid']); z = r['pose'][2]+SIZE[r['edid']]['from'][2]; g = rect(np.array(r['pose'][:2])+turned(c, r['pose'][3]), r['pose'][3], hx*.8, hy*.8)
+        if r.get('laid') or not any(i != r['on'] and min(hi, z+h)-max(lo, z) > .03 and o.intersection(g).area > .15*g.area for i, lo, hi, o in L): out.append(r)
+    return out
+
+
 def job(a):
     k, fresh = a; p = ROOMS/f'loose/{k}.json'; done = WORK/k/'loose.key'; h = key(k)
     if not fresh and p.exists() and done.exists() and done.read_text().split('\n')[0] == h: return k, *json.loads(done.read_text().split('\n')[1])
-    rows, out = lay(k); p.parent.mkdir(exist_ok=True); sold = sorted({r['edid'] for r in rows})
+    rows, out = lay(k); rows = clear(k, rows); p.parent.mkdir(exist_ok=True); sold = sorted({r['edid'] for r in rows})
     p.write_text('{'+json.dumps(dict(room=k, about='each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner'))[1:-1]+',\n "loose": [\n'+',\n'.join('  '+json.dumps(r) for r in rows)+'\n ]}\n')
     res = [len(rows), sold, out]; done.write_text(h+'\n'+json.dumps(res)); return k, *res
 

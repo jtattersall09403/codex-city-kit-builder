@@ -1,4 +1,4 @@
-{"room": "Canal04Return1", "kind": "home", "about": "The counter of Shalku's wash-house. Dirty bundles go in, clean ones come out, and what was in the pockets goes in the box.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal04Return1", "kind": "home", "about": "The counter of Shalku's wash-house. Dirty bundles go in, clean ones come out, and what was in the pockets goes in the box.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "chest-a", "piece": "dres strapped chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "lost things; Shalku has the key", "owner": "Shalku", "contents": "evidence", "lock": 3, "serves": ["homes"], "must": true, "pose": [-1.508, 0.627, 0.0, 1.5708], "form": "thorn:FurnitureDresStrappedChest"},
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "laundry-station-1-wall", "along": "middle"}, "why": "the laundry's bench, in the best light", "user": "Shalku", "serves": ["homes"], "must": true, "pose": [-0.186, 2.222, 0.0, 5.4771], "form": "thorn:FurnitureReedSmallTable"},

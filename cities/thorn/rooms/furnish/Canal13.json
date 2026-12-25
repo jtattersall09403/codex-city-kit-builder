@@ -1,4 +1,4 @@
-{"room": "Canal13", "kind": "home", "about": "Nakuma's bead and button shop. Long-Under brings the brass up from the wreck, and Ozi polishes it and sells it.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal13", "kind": "home", "about": "Nakuma's bead and button shop. Long-Under brings the brass up from the wreck, and Ozi polishes it and sells it.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-0.0-4", "along": 0.12}, "why": "the bead stringer's bench, in the best light", "user": "Nakuma", "serves": ["homes"], "must": true, "pose": [2.705, 1.46, 0.0, 4.9574], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "goods-a", "role": "goods", "put": {"on": "counter-1"}, "goods": "for sale", "owner": "Nakuma", "amount": "some", "why": "beads, buttons and shell", "serves": ["homes"]},

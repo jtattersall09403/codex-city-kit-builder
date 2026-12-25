@@ -1,4 +1,4 @@
-{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "8464aa6e967f", "narrow": [],
+{"room": "TearFactors.1", "kind": "home", "about": "A room let whole to two factors of Tear, who trust each other as far as the two chests.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "the factors of Tear", "serves": [], "must": true, "pose": [-0.012, 1.46, 0.0, 4.7124], "form": "thorn:FurnitureDresBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"against": "chest-1-wall", "along": "middle"}, "why": "travelling case", "owner": "the factors of Tear", "contents": "clothes", "lock": 0, "serves": [], "must": true, "pose": [-0.131, -0.34, 0.0, 3.4687], "form": "thorn:FurnitureDresCarvedChest"},
@@ -18,7 +18,7 @@
   {"piece": "thorn hanging", "role": "dressing", "why": "woven for this wall", "put": {"hung": "n", "in": "zone:1.0", "along": 0.75, "height": 1.6}, "id": "sign-c", "pose": [1.814, 1.955, 0.847, 0.0], "form": "thorn:FurnitureThornHanging"},
   {"id": "part-aa", "piece": "thorn wardrobe", "role": "store", "put": {"against": "wall-1.0-3", "along": 0.044}, "why": "clothes of the whole house, the damp kept out with cedar", "pose": [3.217, 0.832, 0.0, 3.4687], "form": "thorn:FurnitureThornWardrobe"},
   {"id": "part-ab", "piece": "dres small table", "role": "table", "put": {"against": "wall-1.0-1", "along": 0.299}, "why": "letters are written here when the house is quiet", "user": "the factors of Tear", "pose": [-1.522, 1.515, 0.0, 0.0], "form": "thorn:FurnitureDresSmallTable"},
-  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "the factors of Tear", "amount": "some", "why": "letters are written here when the house is quiet"},
+  {"id": "goods-part-ab", "role": "goods", "put": {"on": "part-ab"}, "goods": "household", "owner": "the factors of Tear", "amount": "some", "why": "letters are written here when the house is quiet. Here: a fine glove, a pillow of his own and a candle end"},
   {"id": "part-ac", "piece": "thorn screen", "role": "store", "put": {"against": "wall-1.0-1", "along": 1.0}, "why": "put round the bed when there are guests", "pose": [3.325, 1.813, 0.0, 0.0], "form": "thorn:FurnitureThornScreen"}
  ],
  "left_free": []}

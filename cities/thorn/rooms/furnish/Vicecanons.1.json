@@ -1,4 +1,4 @@
-{"room": "Vicecanons.1", "kind": "office", "whose": "vicecanons", "about": "The hearing room. Two benches, equal in height, and the factor between them.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Vicecanons.1", "kind": "office", "whose": "vicecanons", "about": "The hearing room. Two benches, equal in height, and the factor between them.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "desk-a", "piece": "reed small table", "role": "table", "put": {"against": "desk-1-wall", "along": "middle"}, "why": "papers and accounts, with the light on them", "user": "the clerk", "serves": ["vicecanons-hall", "factor-teaches"], "must": true, "pose": [2.731, -1.428, 0.0, 2.8838], "form": "thorn:FurnitureReedSmallTable"},
   {"id": "seat-a", "piece": "reed stool", "role": "seat", "put": {"at": "desk-a", "side": "left", "slide": -0.8}, "why": "whoever works here sits to it", "user": "the clerk", "must": true, "pose": [3.457, -1.447, 0.0, 1.313], "form": "thorn:FurnitureReedStool"},

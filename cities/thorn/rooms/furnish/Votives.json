@@ -1,4 +1,4 @@
-{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Votives", "kind": "shop", "about": "One seller of oil and offerings who sleeps behind the shelves. The stock is mostly for people who are sorry.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "the seller, behind a hanging", "serves": [], "must": true, "pose": [2.912, -0.105, 0.0, 3.0861], "form": "thorn:FurnitureDresWineBed"},
   {"id": "chest-a", "piece": "dres carved chest", "role": "container", "put": {"fills": "chest-1", "back": -0.05}, "why": "the trade's stock, out of a buyer's reach", "owner": "the seller of offerings", "contents": "stock", "lock": 0, "serves": [], "must": true, "pose": [-3.297, 3.847, 0.0, 1.5708], "form": "thorn:FurnitureDresCarvedChest"},

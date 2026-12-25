@@ -1,4 +1,4 @@
-{"room": "Canal21", "kind": "home", "about": "Llandris Omaryn, who prays for a stolen mask. The place where it hung is kept bare.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal21", "kind": "home", "about": "Llandris Omaryn, who prays for a stolen mask. The place where it hung is kept bare.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "the morning light does not reach it", "user": "wants an ancestor mask brought back", "serves": ["homes"], "must": true, "pose": [3.483, -3.257, 0.0, 1.5708], "form": "thorn:FurnitureDresWineBed"},
   {"id": "bench-a", "piece": "dres small table", "role": "table", "put": {"against": "wall-0.0-1", "along": 0.12}, "why": "the candle maker's bench, in the best light", "user": "Llandris Omaryn", "serves": ["homes"], "must": true, "pose": [0.498, -2.954, 0.0, 1.6118], "form": "thorn:FurnitureDresSmallTable"},

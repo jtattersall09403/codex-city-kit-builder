@@ -1,4 +1,4 @@
-{"room": "Canal20", "kind": "home", "about": "Skuleez's hide workshop. A hunter may use the rack by the door, and Skuleez sleeps upstairs with the window open.", "table": "8464aa6e967f", "narrow": [], "wants": ["a tanning rack, usable, for tanning-rack-1"],
+{"room": "Canal20", "kind": "home", "about": "Skuleez's hide workshop. A hunter may use the rack by the door, and Skuleez sleeps upstairs with the window open.", "table": "7f5db1dcb1d9", "narrow": [], "wants": ["a tanning rack, usable, for tanning-rack-1"],
  "things": [
   {"id": "bed-a", "piece": "reed striped bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "Skuleez", "serves": ["homes"], "must": true, "pose": [0.522, 8.182, 3.0, 4.6598], "form": "thorn:FurnitureReedStripedBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"fills": "chest-1"}, "why": "money, papers and the good cloth, where the household sleeps", "owner": "Skuleez", "contents": "household", "lock": 0, "must": true, "pose": [-1.31, 1.8, 3.0, 1.5708], "form": "thorn:FurnitureReedPaintedChest"},

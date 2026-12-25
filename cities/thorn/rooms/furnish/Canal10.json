@@ -1,4 +1,4 @@
-{"room": "Canal10", "kind": "home", "about": "Paalu's herb and seed shop, one room wide. The tubs are on the pass outside and everything cut from them hangs upstairs.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal10", "kind": "home", "about": "Paalu's herb and seed shop, one room wide. The tubs are on the pass outside and everything cut from them hangs upstairs.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed bed", "role": "bed", "put": {"fills": "berth-1", "slide": -0.1, "back": -0.05}, "why": "where the noise of the lane is least", "user": "Paalu, when the rain comes in at night", "serves": ["homes"], "must": true, "pose": [2.777, -2.882, 6.2, 1.0637], "form": "thorn:FurnitureReedBed"},
   {"id": "bench-a", "piece": "reed small table", "role": "table", "put": {"against": "wall-1.0-5", "along": 1.0}, "why": "the herb seller's bench, in the best light", "user": "Paalu", "serves": ["homes"], "must": true, "form": "thorn:FurnitureReedSmallTable", "pose": [1.382, 0.416, 0.0, 5.7717]},

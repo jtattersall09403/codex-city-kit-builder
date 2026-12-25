@@ -16,10 +16,10 @@
   {"id": "loose-14", "edid": "CritterPondFish03Ingredient", "record": "INGR", "on": "sign-b", "goods": "goods-c", "pose": [-2.012, -2.058, 1.63, 3.1497], "owner": "Setzu and Marassa"},
   {"id": "loose-15", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-c", "pose": [-1.978, -1.292, 1.644, 3.115], "owner": "Setzu and Marassa"},
   {"id": "loose-16", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-b", "goods": "goods-c", "pose": [-2.042, -1.322, 1.644, 3.1416], "owner": "Setzu and Marassa"},
-  {"id": "loose-17", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.078, 2.638, 1.073, 0.0], "owner": "Setzu and Marassa"},
-  {"id": "loose-18", "edid": "01fishhanging2", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.409, 2.609, 1.146, 0.0], "owner": "Setzu and Marassa"},
-  {"id": "loose-19", "edid": "HangingElvesEar01", "record": "FLOR", "on": "wall", "goods": "wall-a", "pose": [1.872, 2.495, 1.821, 0.0], "owner": "Setzu and Marassa"},
-  {"id": "loose-20", "edid": "WallBasket04", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.274, 2.681, 1.603, 0.0], "owner": "Setzu and Marassa"},
-  {"id": "loose-21", "edid": "GlazedGoblet01", "record": "MISC", "on": "bed-a", "pose": [-0.319, -1.759, 0.0, 6.2253], "owner": "Setzu"},
-  {"id": "loose-22", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-1.095, 1.458, 0.0, 4.7914], "owner": "Marassa"}
+  {"id": "loose-17", "edid": "HangingFrostMirriam", "record": "FLOR", "on": "wall", "goods": "wall-a", "pose": [1.277, 2.525, 1.895, 0.0], "owner": "Setzu and Marassa"},
+  {"id": "loose-18", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.745, 2.638, 1.081, 0.0], "owner": "Setzu and Marassa"},
+  {"id": "loose-19", "edid": "01fishhanging", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [1.969, 2.638, 1.1, 0.0], "owner": "Setzu and Marassa"},
+  {"id": "loose-20", "edid": "WallBasket01", "record": "STAT", "on": "wall", "goods": "wall-b", "pose": [-1.243, 2.681, 1.614, 0.0], "owner": "Setzu and Marassa"},
+  {"id": "loose-21", "edid": "GlazedCup01", "record": "MISC", "on": "bed-a", "pose": [-0.31, -1.651, 0.0, 6.2522], "owner": "Setzu"},
+  {"id": "loose-22", "edid": "DollTurtle", "record": "MISC", "on": "bed-b", "pose": [-1.059, 1.431, 0.0, 4.7162], "owner": "Marassa"}
  ]}

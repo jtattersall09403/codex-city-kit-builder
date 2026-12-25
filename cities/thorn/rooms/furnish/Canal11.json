@@ -1,4 +1,4 @@
-{"room": "Canal11", "kind": "home", "about": "Hloris and Tedryn Dravel. She lets rooms and asks each guest what their grandmother was called.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal11", "kind": "home", "about": "Hloris and Tedryn Dravel. She lets rooms and asks each guest what their grandmother was called.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "dres bed", "role": "bed", "put": {"fills": "berth-1"}, "why": "close enough to hear the others", "user": "Hloris Dravel", "serves": ["homes"], "must": true, "pose": [3.512, -1.45, 0.0, 1.5708], "form": "thorn:FurnitureDresBed"},
   {"id": "bed-b", "piece": "dres wine bed", "role": "bed", "put": {"fills": "berth-2"}, "why": "the morning light does not reach it", "user": "Tedryn Dravel", "serves": ["homes"], "must": true, "pose": [0.477, 0.914, 0.0, 4.6511], "form": "thorn:FurnitureDresWineBed"},

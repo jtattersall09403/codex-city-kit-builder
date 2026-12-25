@@ -1,4 +1,4 @@
-{"room": "Canal17Stilt", "kind": "home", "about": "Slow-Rain, a mat weaver, alone with a loom that fills the house. The bed is where the loom is not.", "table": "8464aa6e967f", "narrow": [],
+{"room": "Canal17Stilt", "kind": "home", "about": "Slow-Rain, a mat weaver, alone with a loom that fills the house. The bed is where the loom is not.", "table": "7f5db1dcb1d9", "narrow": [],
  "things": [
   {"id": "bed-a", "piece": "reed wine bed", "role": "bed", "put": {"fills": "berth-1", "slide": -0.05}, "why": "where the noise of the lane is least", "user": "Slow-Rain", "serves": ["homes"], "must": true, "pose": [-1.051, 2.279, 0.0, 4.7124], "form": "thorn:FurnitureReedWineBed"},
   {"id": "chest-a", "piece": "reed painted chest", "role": "container", "put": {"against": "wall-0.0-2", "along": 0.5}, "why": "the trade's stock, out of a buyer's reach", "owner": "Slow-Rain", "contents": "stock", "lock": 0, "serves": ["homes"], "must": true, "pose": [-1.798, 0.047, 0.0, 1.5708], "form": "thorn:FurnitureReedPaintedChest"},
