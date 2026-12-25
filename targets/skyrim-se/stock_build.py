@@ -215,7 +215,7 @@ def _readback(path,expected):
         shader=nif.i32(offset+92)
         flags=struct.unpack_from('<I',raw,nif.offsets[shader]+20)[0]
         alpha=nif.i32(offset+96)
-        card=m=='leafcards'
+        card=m in ('leafcards','ricecards')
         if bool(flags&16)!=card or (alpha>=0)!=card:
             raise ValueError((path,m,'unexpected two-sided or cutout flags'))
         if card and (nif.types[alpha]!='NiAlphaProperty' or
@@ -273,7 +273,7 @@ def _registry(site,zone):
         return stock_inventory.registry(site,Path.cwd(),zone)
 
 
-def _run(site,keys,registry,zone,writer,leafcards,selected):
+def _run(site,keys,registry,zone,writer,leafcards,selected,ricecards=False):
     import finish,surface_bake
     chosen,recipes,decisions=selected
     masters=sorted(set(keys).union(*(set(p.keys) for p in recipes)))
@@ -291,6 +291,13 @@ def _run(site,keys,registry,zone,writer,leafcards,selected):
         raise KeyError('Missing stock or projection dependencies '+str(sorted(missing)))
     plan=site/'plans/finishes.json'
     finishes=_read(plan) if plan.exists() else {}
+    if ricecards:
+        # The source constructor may author a full-detail rice card.
+        meta['ricecards']=[1.]
+        finish.profiles['ricecards']=finish.profiles['leaf']
+        import relief,soiling
+        relief.lookup['ricecards']='fibre'
+        soiling.MATERIALS['ricecards']=soiling.MATERIALS['leaf']
     source,master_report=_atlas(Path('master/atlas'),masters,lib,meta,zone,finishes)
     profiles={}
     evidence={}
@@ -317,6 +324,8 @@ def _run(site,keys,registry,zone,writer,leafcards,selected):
             meta.update(leafsheet.bake(Path.cwd()))
         else:
             profiles.pop('leafcards')
+    if 'ricecards' in used and not ricecards:
+        raise ValueError('Stock requested ricecards without explicit ricecards selection')
     if 'silt' in used:
         raise ValueError('Terrain tint has no standalone Skyrim mesh texture')
     links=[]
@@ -324,15 +333,18 @@ def _run(site,keys,registry,zone,writer,leafcards,selected):
     for m in textures_used:
         if m in profiles:
             continue
-        for suffix in ('.png','_n.png','_r.png'):
+        for suffix in ('.png','_n.png','_r.png','_a.png') if m=='ricecards' else ('.png','_n.png','_r.png'):
             target=mats/(m+suffix)
-            target.symlink_to((site/target).resolve(strict=True))
-            links.append(target)
+            if m=='ricecards':
+                shutil.copyfile(site/target,target)
+            else:
+                target.symlink_to((site/target).resolve(strict=True))
+                links.append(target)
     textures=surface_bake.ensure(textures_used,profiles=profiles)
     for link in links:
         link.unlink()
     (mats/'index.json').unlink()
-    _write(mats/'index.json',{k:meta[k] for k in profiles})
+    _write(mats/'index.json',{k:meta[k] for k in (*profiles, *(['ricecards'] if 'ricecards' in used else []))})
     meshes=_meshes(game,game_report,writer)
     totals={level:{field:sum(m[level][field] for m in meshes.values())
                    for field in ('shapes','triangles','collisionTriangles','fileBytes')}
@@ -348,7 +360,7 @@ def _run(site,keys,registry,zone,writer,leafcards,selected):
 
 
 def generate(site,keys,output,*,registry=None,zone='exterior',writer=None,leafcards=True,
-             projections=None,contacts=None,catalogue=()):
+             projections=None,contacts=None,catalogue=(),ricecards=False):
     """Build an isolated clean kit into a new directory outside the source site.
 
     catalogue adds Projection instances to the automatic recipes. Missing
@@ -387,11 +399,12 @@ def generate(site,keys,output,*,registry=None,zone='exterior',writer=None,leafca
         with (chdir(staging),redirect_stdout(sys.stderr),patch.dict(finish.profiles),
               patch.dict(relief.lookup),patch.dict(soiling.MATERIALS)):
             finish.profiles.pop('leafcards',None)
+            finish.profiles.pop('ricecards',None)
             if (site/'plans').is_dir():
                 shutil.copytree(site/'plans','plans')
             else:
                 Path('plans').mkdir()
-            report=_run(site,keys,registry,zone,writer,leafcards,selected)
+            report=_run(site,keys,registry,zone,writer,leafcards,selected,ricecards)
             Path('survey/plan.json').unlink(missing_ok=True)
             shutil.rmtree('plans')
             _write(Path('stock.json'),report)
@@ -408,6 +421,7 @@ if __name__=='__main__':
     cli.add_argument('--zone',choices=('exterior','room'),default='exterior')
     cli.add_argument('--writer',type=Path)
     cli.add_argument('--leafcards',action=argparse.BooleanOptionalAction,default=True,help='Use masked sprigs for foliage by default. Disable to compare opaque geometry.')
+    cli.add_argument('--ricecards',action='store_true',help='Use prepared saltrice-only maps in this pack')
     mode=cli.add_mutually_exclusive_group()
     mode.add_argument('--projection',action='append',choices=('nosing',))
     mode.add_argument('--no-projection',dest='projection',action='store_const',const=[])
@@ -415,6 +429,6 @@ if __name__=='__main__':
                      help='Declare continuous cheeks, bed and back at all intended locations for this stock key')
     arg=cli.parse_args()
     r=generate(arg.site,arg.keys,arg.output,zone=arg.zone,writer=arg.writer,
-               leafcards=arg.leafcards,projections=arg.projection,
+               leafcards=arg.leafcards,projections=arg.projection,ricecards=arg.ricecards,
                contacts={key:STAIR_CONTACTS for key in arg.protected_stair})
     print(_json(dict(path=str(arg.output/'stock.json'),totals=r['totals'],mipBytes=r['textures']['mipBytes'])))

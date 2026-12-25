@@ -1,0 +1,126 @@
+{
+ "plaster": {
+  "sha256": [
+   "ac98b19880b1fb99e6c82b3ae8b529e80fd9ce66f4bbc7820bf0b7e14cda637a",
+   "c7805d575a8a371623bfc6f3d09fc558344ca85d07c281d8db8b1a0f1f241a21"
+  ],
+  "rgb": [
+   180.62,
+   159.36,
+   128.97
+  ],
+  "lumaPercentiles5_50_95": [
+   73.41,
+   172.66,
+   207.58
+  ],
+  "darkUnder70PercentMedian": 15.878,
+  "blurredLumaSD": 22.681,
+  "angleDegrees50_95_99": [
+   3.25,
+   23.06,
+   34.57
+  ],
+  "albedoEdgeOverInterior": [
+   1.083,
+   1.142
+  ],
+  "normalEdgeOverInterior": [
+   1.023,
+   2.835
+  ]
+ },
+ "dreslime": {
+  "sha256": [
+   "21729e842ad4773fc2c8df45ae0374806eb4395164cea37f6a1d3b26c5c1edd0",
+   "b0fe7480f7f5c3bb4145153a07318f6f578ab97bbf06e4bed743674de2937e18"
+  ],
+  "rgb": [
+   205.5,
+   185.72,
+   157.12
+  ],
+  "lumaPercentiles5_50_95": [
+   168.3,
+   188.16,
+   205.23
+  ],
+  "darkUnder70PercentMedian": 0.027,
+  "blurredLumaSD": 5.92,
+  "angleDegrees50_95_99": [
+   0.45,
+   1.01,
+   1.43
+  ],
+  "albedoEdgeOverInterior": [
+   1.017,
+   1.121
+  ],
+  "normalEdgeOverInterior": [
+   1.065,
+   0.977
+  ]
+ },
+ "ochre": {
+  "sha256": [
+   "2666c519b3eca8df06ee8f0dc3b725e669c22b4ba8f87a5b81729287fdd4a4b5",
+   "513700bb7e75b98ec986cca945fdbbb52448738a515968d2093791bcb5bef119"
+  ],
+  "rgb": [
+   160.13,
+   114.21,
+   84.45
+  ],
+  "lumaPercentiles5_50_95": [
+   71.3,
+   126.9,
+   151.38
+  ],
+  "darkUnder70PercentMedian": 10.729,
+  "blurredLumaSD": 11.53,
+  "angleDegrees50_95_99": [
+   3.19,
+   21.83,
+   34.87
+  ],
+  "albedoEdgeOverInterior": [
+   1.029,
+   1.145
+  ],
+  "normalEdgeOverInterior": [
+   0.586,
+   2.246
+  ]
+ },
+ "dresochre": {
+  "sha256": [
+   "9522c26ec7c4097a582e5018fdff7e035e8325beb2e0a4b68794e059249acc09",
+   "4d824cc3fccbd0ee3aa74edd116ac08b51861122f2f0a4142a001ae923536f5d"
+  ],
+  "rgb": [
+   184.19,
+   136.02,
+   91.85
+  ],
+  "lumaPercentiles5_50_95": [
+   128.18,
+   143.17,
+   157.94
+  ],
+  "darkUnder70PercentMedian": 0.026,
+  "blurredLumaSD": 4.869,
+  "angleDegrees50_95_99": [
+   0.45,
+   1.01,
+   1.43
+  ],
+  "albedoEdgeOverInterior": [
+   0.977,
+   0.98
+  ],
+  "normalEdgeOverInterior": [
+   1.042,
+   1.035
+  ]
+ }
+}

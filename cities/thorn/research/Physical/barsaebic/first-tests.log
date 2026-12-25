@@ -1,0 +1,35 @@
+FFF.
+======================================================================
+FAIL: test_joined_alternates (test_barsaebic.BarsaebicFoundation.test_joined_alternates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/barsaebic20/trial/test_barsaebic.py", line 85, in test_joined_alternates
+    assert np.allclose(cast(q,pts,[0,0,-1]),.30,atol=.009)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_real_bore_and_sections (test_barsaebic.BarsaebicFoundation.test_real_bore_and_sections) (mode='near')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/barsaebic20/trial/test_barsaebic.py", line 74, in test_real_bore_and_sections
+    assert a['triangles']<10000 and b['triangles']<6000
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_real_bore_and_sections (test_barsaebic.BarsaebicFoundation.test_real_bore_and_sections) (mode='mid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/buildtmp/barsaebic20/trial/test_barsaebic.py", line 75, in test_real_bore_and_sections
+    if mode=='mid':assert a['triangles']<4000 and b['triangles']<2400
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.219s
+
+FAILED (failures=3)
+near {'triangles': 16501, 'bounds': [[-3.2033956050872803, -0.743450939655304, -0.24249576032161713], [3.2037229537963867, 0.7418390512466431, 2.6531922817230225]], 'topProbes': 867, 'bearingError_mm': 2.679586410522461, 'gradeProbes': 867, 'bedError_mm': 2.375960350036621, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.03915558010339737, 0.07326319813728333], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 11666, 'bounds': [[-3.2025678157806396, -0.743107795715332, -0.24320490658283234], [3.2020177841186523, 0.7444819808006287, 2.6534855365753174]], 'topProbes': 867, 'bearingError_mm': 1.445770263671875, 'gradeProbes': 867, 'bedError_mm': 2.653449773788452, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}
+mid {'triangles': 7956, 'bounds': [[-3.203753709793091, -0.7429235577583313, -0.2426004856824875], [3.2043349742889404, 0.7420147657394409, 2.6532821655273438]], 'topProbes': 867, 'bearingError_mm': 2.763032913208008, 'gradeProbes': 867, 'bedError_mm': 2.4383811950683594, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.03915558010339737, 0.07326319813728333], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 3804, 'bounds': [[-3.202462673187256, -0.7431696653366089, -0.24277813732624054], [3.202916145324707, 0.7444819808006287, 2.653179407119751]], 'topProbes': 867, 'bearingError_mm': 1.8787384033203125, 'gradeProbes': 867, 'bedError_mm': 2.2917537689208984, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}
+collision {'triangles': 384, 'bounds': [[-3.2, -0.74, -0.24], [3.2, 0.74, 2.6499999999999995]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 1.4901161193847656e-05, 'wallClosureRays': 640, 'boreRays': 50, 'invertRange': [0.07255999743938446, 0.07255999743938446], 'routeSweeps': 4, 'drainStopsActor': True} {'triangles': 48, 'bounds': [[-3.2, -0.74, -0.24], [3.2, 0.74, 2.6499999999999995]], 'topProbes': 867, 'bearingError_mm': 0.0, 'gradeProbes': 867, 'bedError_mm': 1.4901161193847656e-05, 'wallClosureRays': 720, 'boreRays': 50, 'invertRange': [], 'routeSweeps': 4, 'drainStopsActor': True}

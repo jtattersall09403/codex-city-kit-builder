@@ -1,0 +1,733 @@
+{
+ "proof": "2cae1b2932d1487165b38783a8625a1dcc297934899709c013dec2d540f13e56",
+ "script": "5e9d54ff8972455f59c2a2c4591e9c18730f9a169970c88908f3dd9362b6dd48",
+ "placed": {
+  "support-writing-top": [
+   [
+    4.04,
+    -1.6,
+    1.0014124119281769
+   ]
+  ],
+  "standing-approach": [
+   [
+    3.186,
+    -1.6,
+    0.01141241192817688
+   ]
+  ],
+  "stone-foot": [
+   [
+    4.052,
+    -1.215,
+    0.01141241192817688
+   ],
+   [
+    4.0520000000000005,
+    -1.985,
+    0.01141241192817688
+   ]
+  ]
+ },
+ "scans": {
+  "nativeNear": {
+   "sills": {
+    "columns": 88,
+    "rays": 10648,
+    "pitchMm": 0.5,
+    "struts": 88,
+    "sills": 88,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 10648,
+     "missed": 0,
+     "range": [
+      0.286529,
+      0.341365
+     ]
+    }
+   },
+   "ribSupports": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.477219,
+       -18.957324
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.979239,
+       3.046483
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.357223,
+       -19.479178
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.930412,
+       2.967367
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.473538,
+       -18.436395
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.929384,
+       2.967291
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -19.415643,
+       -17.71288
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.979075,
+       3.046222
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "seams": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.085144,
+       3.085184
+      ]
+     },
+     "probes": 7140,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.008436,
+       3.011865
+      ]
+     },
+     "probes": 4587,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.010257,
+       3.012394
+      ]
+     },
+     "probes": 4626,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.009181,
+       3.010406
+      ]
+     },
+     "probes": 4574,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.011526,
+       3.012814
+      ]
+     },
+     "probes": 4656,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.083253,
+       3.085895
+      ]
+     },
+     "probes": 7117,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  },
+  "nativeMid": {
+   "sills": {
+    "columns": 88,
+    "rays": 10648,
+    "pitchMm": 0.5,
+    "struts": 88,
+    "sills": 88,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 10648,
+     "missed": 0,
+     "range": [
+      0.286729,
+      0.341399
+     ]
+    }
+   },
+   "ribSupports": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -25.641337,
+       -19.184247
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.074375,
+       3.076868
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976583,
+       3.044643
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -97.844556,
+       -30.088082
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.26126,
+       -19.091215
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.988837,
+       2.990409
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.930406,
+       2.965205
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -59.483021,
+       -24.268217
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -20.64684,
+       -18.982325
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.9901,
+       2.990792
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.92937,
+       2.964487
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -61.100677,
+       -26.281662
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -18.64982,
+       -17.018057
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.075933,
+       3.077651
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.975241,
+       3.044189
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -102.389529,
+       -31.743228
+      ]
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "seams": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084521,
+       3.084584
+      ]
+     },
+     "probes": 7123,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.005556,
+       3.006012
+      ]
+     },
+     "probes": 4442,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.00539,
+       3.007931
+      ]
+     },
+     "probes": 4475,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.004944,
+       3.005286
+      ]
+     },
+     "probes": 4418,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.00558,
+       3.006785
+      ]
+     },
+     "probes": 4445,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.082895,
+       3.085513
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  },
+  "nativeCollision": {
+   "sills": {
+    "columns": 88,
+    "rays": 10648,
+    "pitchMm": 0.5,
+    "struts": 88,
+    "sills": 88,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 10648,
+     "missed": 0,
+     "range": [
+      0.288,
+      0.34
+     ]
+    }
+   },
+   "ribSupports": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.076,
+       3.076
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976856,
+       3.043794
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -99.143744,
+       -32.206297
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.99,
+       2.99
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.93,
+       2.963469
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -60.000181,
+       -26.531398
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.99,
+       2.99
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.93,
+       2.963469
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -60.000181,
+       -26.531406
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.076,
+       3.076
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976856,
+       3.043794
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -99.143758,
+       -32.206312
+      ]
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "seams": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084328,
+       3.084328
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084328,
+       3.084328
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  }
+ }
+}

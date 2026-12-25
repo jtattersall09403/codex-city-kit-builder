@@ -1,0 +1,37 @@
+{
+  "cities/thorn/concepts/overview.png": "bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39",
+  "cities/thorn/concepts/day-market.png": "52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4",
+  "cities/thorn/blocks/district.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+  "cities/thorn/terrain/revision/relief.py": "a65655f51adadaa501f5fd4e26968e8738855c0fb68ca1f43374aae43b57b8dc",
+  "cities/thorn/research/Physical/reed-stilt/study.png": "3390da4fa4d544b6f094f1f730f339891c8e7f84539ceb1e4c594abc0735f84b",
+  "cities/thorn/research/Physical/reed-stilt/Canal17-walk-near.jpg": "4f33e04c0428ad6a103ef3ac2baeef79e374c8253b0d9a89c552f17c23d8cba0",
+  "kits/thornmarsh/reed_stilt.py": "a0f7f39490b2754f391cd35f498c36adb801ac63b81aae265ba4c4d070ad062c",
+  "work/Thorn/materials/index.json": "47cc2e37b7b394fa263c6b160ffd96567bdb236821dde5267e9ada358fd3076b",
+  "post-lap_same_images": {
+    "shore-near.jpg": [
+      "f142908cf23c9550dd134f889796363d53494de5ffc5f1329318f0273889bd15",
+      "f142908cf23c9550dd134f889796363d53494de5ffc5f1329318f0273889bd15"
+    ],
+    "shore-grey.jpg": [
+      "fc1863f388af0224108825c9aae961854061742a18d212c0176495340e032936",
+      "fc1863f388af0224108825c9aae961854061742a18d212c0176495340e032936"
+    ],
+    "shore-mid.jpg": [
+      "0b390638a27796e7632837ff83f5b340b17799a13a8a3d57d12240d824d84a6f",
+      "0b390638a27796e7632837ff83f5b340b17799a13a8a3d57d12240d824d84a6f"
+    ]
+  },
+  "staged_sources": {
+    "stilt_join_review.py": "036424cc25c44cb84faae948e4fa690df55ba816a1e64219e90e2132cf605f50",
+    "stilt_links.py": "b74c50107a893b75f6b9c023a8aad43f2312ccd87bd574a8e3ee62a5cc13b84e",
+    "test_stilt_links.py": "c462c7276d1e196b44822621699520241455474973df671c3818faa1d53ea61a",
+    "stilt_join_native.py": "c39e803388da71c09d0545f8680cf4f0f805c6ace9d6ebcf00ed7493ebd72267",
+    "test_reed_stilt.py": "c3d7798ab85d54a9147a683dbf2a1b0cd3e02e4ef8206c21f3afdb0a488808fd",
+    "compare_stilt_join.py": "53519df2207748affe00b61547c3cbdccc0378d2b636c1bbff8b1e71d32a50c6",
+    "reed_stilt.py": "a0f7f39490b2754f391cd35f498c36adb801ac63b81aae265ba4c4d070ad062c"
+  },
+  "kits/thornmarsh/house.py": "3c13067cb9c78b5963d4c32b53de44ac0b7c243e4401503dd2850f2b9b7c9339",
+  "kits/core/fabric.py": "9a7751c69d9880b8b9e374c8ff5c9f83f754b8670b83e164ab918f58b5cd67da",
+  "kits/blackwood/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+  "kits/core/settled_flags.py": "d5c77e1f149d12d2225ecf8060426ea34c22929397d31e252969ea571e29c8cc"
+}

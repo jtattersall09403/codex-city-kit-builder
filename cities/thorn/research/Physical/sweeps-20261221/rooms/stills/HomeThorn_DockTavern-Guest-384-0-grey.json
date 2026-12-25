@@ -1,0 +1,44 @@
+{
+ "triangles": 95738,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "7d29600a4bcd24b0bfdbe2157ac0b1f023e5505eb02de0a7c9f7bef48399f98f",
+ "mesh": "c2754133d1215da6e78a2b026da8460b7a5357c1b89ced18382a50f435f7273d",
+ "view": [
+  [
+   3.2000000000000006,
+   0.57,
+   4.87
+  ],
+  [
+   3.2000000000000006,
+   -3.980000000000001,
+   4.5
+  ],
+  20
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_DockTavern",
+ "roomRevision": "76adad85763238eab8b909de3f733662763b77b5d12ce454850b644f7467d31d",
+ "viewName": "Guest",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_DockTavern/atlas/views.json",
+ "viewsSha": "85dc8805e81de560887de74515ef904e5965439e29e40fc794b8c07f7a6dc45e",
+ "jpegSha": "aae6ce91e377e419fc9784a23745497221f8d3975c7994f92b01a3aa4f049342",
+ "materialsRoot": "/workspace/baymaps"
+}

@@ -1,0 +1,64 @@
+{
+  "instances": 40,
+  "families": 13,
+  "stockUnchangedSHA256": "561fcd9aeda5187b644c94d4bc0fa429d47d40e732755d88f107f0cd58104b9d",
+  "oldNativeBytes": 820575,
+  "gradeNativeBytes": 2028229,
+  "maximumActualMouthGradeError_m": 4.2857184467948173e-10,
+  "maximumCollisionPlanMouthOverhang_m": 0.03545029773515096,
+  "scope": "Optional grade stock, exact old plan + native receipts; no LAND, native water or runtime.",
+  "nativeWaterBindings": "UNRESOLVED",
+  "stream": {
+    "near": {
+      "bore": 28520,
+      "air": 5400,
+      "depthSamples": 62920,
+      "deck": 178120,
+      "minDepth": 0.1970948725938797,
+      "maxDepth": 0.20266477763652802,
+      "minFreeboard": 0.10446328669786453,
+      "maxMouthError": 0.002929776906967163,
+      "routes": 118,
+      "supports": 19360,
+      "triangles": 57990
+    },
+    "mid": {
+      "bore": 28520,
+      "air": 5400,
+      "depthSamples": 62920,
+      "deck": 178120,
+      "minDepth": 0.1970948725938797,
+      "maxDepth": 0.20266477763652802,
+      "minFreeboard": 0.10446328669786453,
+      "maxMouthError": 0.002929776906967163,
+      "routes": 118,
+      "supports": 19360,
+      "triangles": 25632
+    },
+    "collision": {
+      "bore": 28520,
+      "air": 5400,
+      "depthSamples": 62920,
+      "deck": 178120,
+      "minDepth": 0.19999872148036957,
+      "maxDepth": 0.20000115036964417,
+      "minFreeboard": 0.10249186307191849,
+      "maxMouthError": 4.917383193969727e-07,
+      "routes": 118,
+      "supports": 19360,
+      "triangles": 3072
+    }
+  },
+  "context": {
+    "scope": "Detached actual grade stock with temporary measured banks; no installed terrain.",
+    "directRoutes": 27,
+    "recastPasses": 9,
+    "joinSamples": 36084,
+    "joinMaxError_m": {
+      "wide": 0.003201618790626526,
+      "steep": 0.002725258469581604,
+      "skew": 0.006923198699951172
+    },
+    "initialSkewSeamFailuresPerCut": 14
+  }
+}

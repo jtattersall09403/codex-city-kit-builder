@@ -1,0 +1,170 @@
+{
+ "A1": {
+  "feature": "Eave corner, roof edge, sky",
+  "image": "street.jpg",
+  "rect": [
+   0.0,
+   0.07,
+   0.3,
+   0.38
+  ],
+  "note": "Roof and rafters remain identical; study has a curved clay crown and richly worked soffit.",
+  "defects": [
+   "Roof and rafters remain identical; study has a curved clay crown and richly worked soffit."
+  ]
+ },
+ "B1": {
+  "feature": "Roof ridge and upper cornice",
+  "image": "street.jpg",
+  "rect": [
+   0.17,
+   0.08,
+   0.36,
+   0.35
+  ],
+  "note": "Actual roof crest and rafter pitch maintained; dentil moulding and dense stained stone cornice absent.",
+  "defects": [
+   "Actual roof crest and rafter pitch maintained; dentil moulding and dense stained stone cornice absent."
+  ]
+ },
+ "C1": {
+  "feature": "Rising tiled roof, high jambs and eaves",
+  "image": "street.jpg",
+  "rect": [
+   0.38,
+   0.19,
+   0.34,
+   0.32
+  ],
+  "note": "Hip roof course rhythm is present; study has richer discrete tile laps and moss.",
+  "defects": [
+   "Hip roof course rhythm is present; study has richer discrete tile laps and moss."
+  ]
+ },
+ "D1": {
+  "feature": "Outer roof end, upper pier and sky",
+  "image": "street.jpg",
+  "rect": [
+   0.6,
+   0.29,
+   0.28,
+   0.24
+  ],
+  "note": "Actual roof profile and light aperture remain; edge stonework differs from target.",
+  "defects": [
+   "Actual roof profile and light aperture remain; edge stonework differs from target."
+  ]
+ },
+ "A2": {
+  "feature": "Left return windows and heavy corner masonry",
+  "image": "street.jpg",
+  "rect": [
+   0.0,
+   0.32,
+   0.26,
+   0.44
+  ],
+  "note": "Full quoin rhythm established; outer corner still has uninterrupted dark vertical strip.",
+  "defects": [
+   "Full quoin rhythm established; outer corner still has uninterrupted dark vertical strip."
+  ]
+ },
+ "B2": {
+  "feature": "Upper left window and string course beneath",
+  "image": "street.jpg",
+  "rect": [
+   0.19,
+   0.3,
+   0.25,
+   0.41
+  ],
+  "note": "Actual window has fixed shutters, sill and corbels. Heavy stone fields and pale keyed shoulders now read; shadow too broad and plain.",
+  "defects": [
+   "Actual window has fixed shutters, sill and corbels. Heavy stone fields and pale keyed shoulders now read; shadow too broad and plain."
+  ]
+ },
+ "C2": {
+  "feature": "Upper centre window, lower door arch",
+  "image": "street.jpg",
+  "rect": [
+   0.4,
+   0.38,
+   0.24,
+   0.4
+  ],
+  "note": "Keep actual doorway and joinery. Study adds carved lintel, individual block bevels and richer weathered joint recess.",
+  "defects": [
+   "Keep actual doorway and joinery. Study adds carved lintel, individual block bevels and richer weathered joint recess."
+  ]
+ },
+ "D2": {
+  "feature": "Right upper window, exterior end pier",
+  "image": "street.jpg",
+  "rect": [
+   0.58,
+   0.41,
+   0.17,
+   0.39
+  ],
+  "note": "Original shutter pitch preserved; stone courses and blocks remain more uniform than study.",
+  "defects": [
+   "Original shutter pitch preserved; stone courses and blocks remain more uniform than study."
+  ]
+ },
+ "A3": {
+  "feature": "Low corner, return wall and base",
+  "image": "street.jpg",
+  "rect": [
+   0.0,
+   0.67,
+   0.22,
+   0.33
+  ],
+  "note": "Actual broad splashed plinth and uninterrupted wall base. Study uses individual raised blocks with grime and interspersed moss.",
+  "defects": [
+   "Actual broad splashed plinth and uninterrupted wall base. Study uses individual raised blocks with grime and interspersed moss."
+  ]
+ },
+ "B3": {
+  "feature": "Lower left window, sill and repair zone",
+  "image": "street.jpg",
+  "rect": [
+   0.2,
+   0.65,
+   0.23,
+   0.35
+  ],
+  "note": "Shutter and corbel dimensions preserved. Study has more substantial local masonry repairs; our patch lives at door.",
+  "defects": [
+   "Shutter and corbel dimensions preserved. Study has more substantial local masonry repairs; our patch lives at door."
+  ]
+ },
+ "C3": {
+  "feature": "Door leaf, fanlight jamb, threshold",
+  "image": "street.jpg",
+  "rect": [
+   0.4,
+   0.61,
+   0.24,
+   0.39
+  ],
+  "note": "Load door and bronze pulls retained; small repair beside door. Need finer pale moulding and dirtier threshold.",
+  "defects": [
+   "Load door and bronze pulls retained; small repair beside door. Need finer pale moulding and dirtier threshold."
+  ]
+ },
+ "D3": {
+  "feature": "Lower right window and base end",
+  "image": "street.jpg",
+  "rect": [
+   0.6,
+   0.64,
+   0.11,
+   0.36
+  ],
+  "note": "Original lower right window and base line remain; greater course variation, moss and damp wear still needed.",
+  "defects": [
+   "Original lower right window and base line remain; greater course variation, moss and damp wear still needed."
+  ]
+ }
+}

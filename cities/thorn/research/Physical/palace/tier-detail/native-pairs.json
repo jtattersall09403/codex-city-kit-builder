@@ -1,0 +1,624 @@
+{
+ "finish": {
+  "study": {
+   "sha256": "d7a15efce24b7676e5e8aa1eb14b1aed98501bdd83ee6690245d58a4a37153ea",
+   "file": "sources/d7a15efce24b7676e5e8aa1eb14b1aed98501bdd83ee6690245d58a4a37153ea.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     123,
+     273,
+     364,
+     425
+    ],
+    "feature": "Upper gallery rail left corner and open sky",
+    "defects": [
+     "Study top corner has taller head platform and more variable stone joints. Actual cross sections are thinner."
+    ],
+    "note": "Actual raised terrace rail and masonry post silhouette. Two adjacent crossed panels now joined in each bay; near coping has true cut joints.",
+    "studyTileSHA256": "c7be4c5ebc35c6fa1fffa395b7ec21a0dae0f036a7f31a41d0f8fe78b3fba28c",
+    "actualTileSHA256": "df28c805ebd3124d9d60d077df7432cf3a5e496757b951b317561c3479d7f0b3",
+    "zoomSHA256": "a39408156fc70f294c1c73a61067a9e3be77b3808a6f9b4c831435137d2cae02",
+    "sourceSHA256": "4959dd0cb524879bc8805f61cc287cccaa72dcb0a3c716096965d9a17998b57c"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     274,
+     327,
+     521,
+     446
+    ],
+    "feature": "Upper coping and enclosed gallery silhouette",
+    "defects": [
+     "Study broader cap and stronger chamfers, more open carven slots. Actual rail roof level remains simply capped."
+    ],
+    "note": "Real sky-visible open guard with intervening piers; roof soffit below is seated along the posts.",
+    "studyTileSHA256": "ce2691bf8a637b4cad5a5c3421a72e31a1a140ef9593cf0a93f55cad59e51a6a",
+    "actualTileSHA256": "f3785cc8c72c2d3889ad1cde61d677d14799fd1c290d7155f8d3482a3f8f308a",
+    "zoomSHA256": "36fec676741f879c0757f038b2122002ccc810d9a370d2182a8b527e52eee3f1",
+    "sourceSHA256": "4959dd0cb524879bc8805f61cc287cccaa72dcb0a3c716096965d9a17998b57c"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     229,
+     253,
+     588,
+     750
+    ],
+    "feature": "Left bronze crest vane and cap",
+    "defects": [
+     "Gold bronze still has diffuse weathering only, study catches individual edges more strongly."
+    ],
+    "note": "Exact original stepped bronze crest and cut stone seat; crown remains identical to previous model.",
+    "studyTileSHA256": "f51ffdcc6843f93ef0e439a96510808aff087bcb5387cb2a5eedc7d27878a32e",
+    "actualTileSHA256": "44a227080541822fe56bccb01442d201a71789b6f425a03822b87f4de7bdb577",
+    "zoomSHA256": "fed572beb4c7c2e7fb03255d7b2ac22f3c7085c884c7cdb56b14f2e342598ef0",
+    "sourceSHA256": "232714b662067cc3c559f123188cc5b3660e183f1a2094f8d4a7cf6dfb9ba4f4"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     532,
+     252,
+     902,
+     748
+    ],
+    "feature": "Right crest and keyed crown frieze",
+    "defects": [
+     "Study crown has deeper stepped reglets and angular fret blocks; triangular vents below actual fret band have shallow closed insets, not functioning openings."
+    ],
+    "note": "Original crest and actual stone square fret strip still visible. Top silhouette matches the original architecture at both cuts.",
+    "studyTileSHA256": "d49c1419594a907f700e70461ee32d7e28cbe4017ba440b99cffdfa02a70a474",
+    "actualTileSHA256": "7abf96fdca7b588c86322eebf07e876fbde19f4ff9dd9b4efec7a2377d4d4cd4",
+    "zoomSHA256": "16685e49f484728a8aaaacfc1a69d4da2dfe155bc96e13354288fc99a21840c6",
+    "sourceSHA256": "232714b662067cc3c559f123188cc5b3660e183f1a2094f8d4a7cf6dfb9ba4f4"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     0,
+     50,
+     1042,
+     790
+    ],
+    "feature": "Gallery carved capital, canopy and dark fanlight",
+    "defects": [
+     "Actual canopy roof underside remains a large flat face with only partially visible joist ends; study has thicker corbels.",
+     "Lattice correspondence is separately close in B2, not visible at this sheltered camera."
+    ],
+    "note": "New timber capital and keyed carved insert seated against post, knee braces and the original eave beam. Deep shaded human-height reveal.",
+    "studyTileSHA256": "01eca1009a680e1a65a6745b770794e29fe1bff3a81cfa5a50ef3fa8b804dabf",
+    "actualTileSHA256": "81af52a6c7d92e4eb540da00348165fb40c6216f049e88ab16860e935786f4b0",
+    "zoomSHA256": "1c26cdb8877a44f3b476cc62e48de2b11a28c47ba8909b87cfe149335a711088",
+    "sourceSHA256": "87dc0e0218401c9ad77c231906de521456c8ab2e66e83d1d89421bef5e2c97d0"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     20,
+     12,
+     1075,
+     273
+    ],
+    "feature": "Joined lower lattice, coping, red cornice and masonry",
+    "defects": [
+     "Study rail has interlaced diagonals and narrower openings; actual two-X pattern is sparser. Cornice stain and irregular repair are comparatively uniform."
+    ],
+    "note": "Actual two-X guardwork close and in daylight. Solid posts, cap, two real crossed members and intermediate rib; madder band and splash stand below. Gallery fanlights and capital joinery are examined in A2 and A1.",
+    "studyTileSHA256": "e16f68c0b5e9f80fda5cf56b4533374f3cb9518edfdfb49b7fcafd8890293705",
+    "actualTileSHA256": "4f2cf7ce183ffae0594d7cc89ba5cdf275ecd352f8a5cdb0ed1d1cc7aa049cb0",
+    "zoomSHA256": "8aab88080e148a351fa79f598b5ae578cbdca8040c932416f72ec0c03830f35b",
+    "sourceSHA256": "5fa2e3e8a4f469efb6d52efec8c6120af263d011ec9c491c048f20996a0962ff"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     302,
+     25,
+     930,
+     530
+    ],
+    "feature": "Battered pylon collar and carved shoulder",
+    "defects": [
+     "Study carved crossed interlace is more continuous and heavier. Actual relief uses individual diamonds, plaster field still broad.",
+     "Grey pass gives 19mm of ornament relief on 40mm side facing; study much deeper interlaced sculpture."
+    ],
+    "note": "New connected upper moulding and lower diamond relief follow actual sloped bearing and return around corner; ray measurements confirm relief.",
+    "studyTileSHA256": "12c01d384ede4046c41871132ebed628910cc24f5197022d6a64413cdbe1307f",
+    "actualTileSHA256": "0995fce1f03a7c81124605346875705391259aa6a6e4bb831bc86fbf8dbe48db",
+    "zoomSHA256": "e14643e5bc74b57748ba2fe64e42fd88d2b7d8e19f0ea0110dae24a4966d9fca",
+    "sourceSHA256": "fabeb9502e2c2750dd13b03ff95a27890279515e51daf40d5bec0fc24cacd947"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     268,
+     0,
+     1076,
+     773
+    ],
+    "feature": "Pointed deep pylon bore, outer rib and terrace protection",
+    "defects": [
+     "Study deep arch is shown only in elevation; actual interior has large mottled plaster planes. More carved stone profiles and varied repairs are needed."
+    ],
+    "note": "True fitted crown bore with visible depth, jamb lip, seat and same 5.7m full passage.",
+    "studyTileSHA256": "0bcdc3a000c089cd9927fc7de3d36e86150eec104e78866891fb5d8f18e721f9",
+    "actualTileSHA256": "9f6ef78739b1306c9bbe514fb589c1d11da38e200f1bffc70fdcaf1d0acfe425",
+    "zoomSHA256": "aeda93b01b925b5bd8c0598229b7115ff22f84584004185df568c7522fab6e68",
+    "sourceSHA256": "0e010f7ece79293c2ef37cdacc9177c0a37525e9fd7e393b333f626e8cbec22a"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     26,
+     243,
+     538,
+     794
+    ],
+    "feature": "Lower timber leaf, masonry jambs and radial fanlight",
+    "defects": [
+     "Study has heavier door lintel straps and cut jamb blocks; source is less ornate. Black glazing uses closed opaque plane."
+    ],
+    "note": "Door and stone reveal are physically seated in wall with separate native-sized leaf; bronze fanlight spokes now span actual pointed head.",
+    "studyTileSHA256": "94c8364aba93f23b028f54d106da57f550a8678a09b8c1743058664e2f02ea4a",
+    "actualTileSHA256": "f1057a62a748dc47380b98c852d6be7f7939c5013dd296476b3fadd9b633a93e",
+    "zoomSHA256": "7eb7187a42d504ac1e126da027f2ff98e13c04e391cc4707d1c517ab29208688",
+    "sourceSHA256": "5fa2e3e8a4f469efb6d52efec8c6120af263d011ec9c491c048f20996a0962ff"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     462,
+     243,
+     1012,
+     794
+    ],
+    "feature": "Lower walk-through arcade and supported pavement",
+    "defects": [
+     "Study distinct rough ashlar inner course, larger keys and larger weathered brick loss; actual visible inside is plain textured plaster.",
+     "Look through reveals actual flat plaster lining and a single upper deck soffit; study stronger inner arch stones."
+    ],
+    "note": "True arcade leads to occupied floor; verified both geometry streams. Thick arch ring and stone splash define facade.",
+    "studyTileSHA256": "6643ae342528606e6988b7ec10103bd7cb30368381a81872fa39c6a580af13c7",
+    "actualTileSHA256": "57f0b4c57e139634434dbf344aed67e44fa28858de9f763944b6abde80b58f91",
+    "zoomSHA256": "ff2e734c66f4a46b4bf32f0daf8d0cffc77d43ecceb15b817b8f3a3fe473a742",
+    "sourceSHA256": "5fa2e3e8a4f469efb6d52efec8c6120af263d011ec9c491c048f20996a0962ff"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     70,
+     184,
+     586,
+     765
+    ],
+    "feature": "Quarry-glazed window, fanlight and stained plinth",
+    "defects": [
+     "Study masonry joints and localized broken plaster are sharper; observed minor seam in independent wall spans, sill comparatively square."
+    ],
+    "note": "Actual new bronze radial bars are clearly visible; glass below reuses measured quarry stock and returned sill over wet base courses.",
+    "studyTileSHA256": "ef0137762df43023a1abb7044ede8c5504361b29dbd6c700ff6d0e320915c30b",
+    "actualTileSHA256": "e25f042ecfbd2a8919c411431c7d0457e52318840f18f3e43ad59f949cb797a4",
+    "zoomSHA256": "9d3049887f55f918467f67bea90dbfcbb6212a486d7f8c4e6cd616f432236b75",
+    "sourceSHA256": "23b7ef51fc4ed79cb987c28a0f82e7442f9eb55936408d9988f701c60f5aa77e"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     0,
+     218,
+     1109,
+     815
+    ],
+    "feature": "Right arcade, splash course and street edge",
+    "defects": [
+     "Study flags more irregularly stained, arcade reveal stone more detailed. Site drainage and furnishing not present in this coupon.",
+     "Roof water outlet currently ends at a separate fitting; no vertical drainage network or occupation yet."
+    ],
+    "note": "Actual broad arcade and corner bearing at upper landing, no invented open gap; same lower building construction and connected flag apron.",
+    "studyTileSHA256": "8b49d3f5cf8ad95f0d298a6b17fb16b49e5c7a8e0da11605662f3f802b3689d7",
+    "actualTileSHA256": "d9b8fb356c601d421aec57b9c409d7b3ea76bc6027a2746b827c90df6b18cd1d",
+    "zoomSHA256": "afdda61d20957738519556a75ced82520747ab5df1c36ecb446d0b59156e92a2",
+    "sourceSHA256": "e23587ba689db8e9c7aff99f676f2a46d1b3d4ce1decdbf4e1c382a5a3f824c4"
+   }
+  },
+  "archiveSHA256": "c34dc16b1e9369d8f021a2efe3765842f5866fa091dd0a985087e721a2e47ef1"
+ },
+ "grey": {
+  "study": {
+   "sha256": "d7a15efce24b7676e5e8aa1eb14b1aed98501bdd83ee6690245d58a4a37153ea",
+   "file": "sources/d7a15efce24b7676e5e8aa1eb14b1aed98501bdd83ee6690245d58a4a37153ea.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [],
+  "unavailable": [],
+  "counts": {
+   "matched": 12
+  },
+  "cells": {
+   "A1": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     123,
+     273,
+     364,
+     425
+    ],
+    "feature": "Upper gallery rail left corner and open sky",
+    "defects": [
+     "Study top corner has taller head platform and more variable stone joints. Actual cross sections are thinner."
+    ],
+    "note": "Actual raised terrace rail and masonry post silhouette. Two adjacent crossed panels now joined in each bay; near coping has true cut joints.",
+    "studyTileSHA256": "c7be4c5ebc35c6fa1fffa395b7ec21a0dae0f036a7f31a41d0f8fe78b3fba28c",
+    "actualTileSHA256": "5bd16aaef172f5b9f78da2b15a15617ae8cdc4b4ce82051f6578f9cdd66f9f0e",
+    "zoomSHA256": "e02eedce8162036a163649472d6738fa44578b5677ad2ff7aca774c5486eb88a",
+    "sourceSHA256": "af1012c35499360b50f39767e9ba54ddc5e20b06638251ede12855d393fae449"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     274,
+     327,
+     521,
+     446
+    ],
+    "feature": "Upper coping and enclosed gallery silhouette",
+    "defects": [
+     "Study broader cap and stronger chamfers, more open carven slots. Actual rail roof level remains simply capped."
+    ],
+    "note": "Real sky-visible open guard with intervening piers; roof soffit below is seated along the posts.",
+    "studyTileSHA256": "ce2691bf8a637b4cad5a5c3421a72e31a1a140ef9593cf0a93f55cad59e51a6a",
+    "actualTileSHA256": "2d9773815a79c4480d23f124a3588a79ef0fe001dacb1db4a0082787646587fd",
+    "zoomSHA256": "32dd481e9d6083e6ada105ab1f84089f7cb3e809e7e55888feb2fcad4cc9d1b6",
+    "sourceSHA256": "af1012c35499360b50f39767e9ba54ddc5e20b06638251ede12855d393fae449"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     229,
+     253,
+     588,
+     750
+    ],
+    "feature": "Left bronze crest vane and cap",
+    "defects": [
+     "Gold bronze still has diffuse weathering only, study catches individual edges more strongly."
+    ],
+    "note": "Exact original stepped bronze crest and cut stone seat; crown remains identical to previous model.",
+    "studyTileSHA256": "f51ffdcc6843f93ef0e439a96510808aff087bcb5387cb2a5eedc7d27878a32e",
+    "actualTileSHA256": "d4e432d90130b2fc194376065f5bca67fee9deb6c6eb8a4b71a97c4dfb2cec02",
+    "zoomSHA256": "65e4a36d8769b3ad8b4cc2bdd67b2c3bafe525ef4b2c484c808f2c57e18084da",
+    "sourceSHA256": "d5003e6af1f0c7fff314560e9f7e6f61065750cca5f5e2a1ceec734073fa09da"
+   },
+   "D1": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     532,
+     252,
+     902,
+     748
+    ],
+    "feature": "Right crest and keyed crown frieze",
+    "defects": [
+     "Study crown has deeper stepped reglets and angular fret blocks; triangular vents below actual fret band have shallow closed insets, not functioning openings."
+    ],
+    "note": "Original crest and actual stone square fret strip still visible. Top silhouette matches the original architecture at both cuts.",
+    "studyTileSHA256": "d49c1419594a907f700e70461ee32d7e28cbe4017ba440b99cffdfa02a70a474",
+    "actualTileSHA256": "9199e949e9b461c30b84474d890b08cc8811609afcb8ef21402c5e0a6fd2dfd1",
+    "zoomSHA256": "685f21ea160a5109239d224e8204807b2d5a05c9bf895b99006d54c67260f7fe",
+    "sourceSHA256": "d5003e6af1f0c7fff314560e9f7e6f61065750cca5f5e2a1ceec734073fa09da"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     0,
+     50,
+     1042,
+     790
+    ],
+    "feature": "Gallery carved capital, canopy and dark fanlight",
+    "defects": [
+     "Actual canopy roof underside remains a large flat face with only partially visible joist ends; study has thicker corbels.",
+     "Lattice correspondence is separately close in B2, not visible at this sheltered camera."
+    ],
+    "note": "New timber capital and keyed carved insert seated against post, knee braces and the original eave beam. Deep shaded human-height reveal.",
+    "studyTileSHA256": "01eca1009a680e1a65a6745b770794e29fe1bff3a81cfa5a50ef3fa8b804dabf",
+    "actualTileSHA256": "43c0620ff03586c41695c1d1893e31699f99e74913373790c65b9c3884845d57",
+    "zoomSHA256": "8d937136b986e414964a9e98fbabaad523740c1b33efb51d24e7a8672e2e0dfc",
+    "sourceSHA256": "0e0696604d4d33da400514f7a225e81c2a2f9c853dc5ff189fa2c0900a763fc5"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     20,
+     12,
+     1075,
+     273
+    ],
+    "feature": "Joined lower lattice, coping, red cornice and masonry",
+    "defects": [
+     "Study rail has interlaced diagonals and narrower openings; actual two-X pattern is sparser. Cornice stain and irregular repair are comparatively uniform."
+    ],
+    "note": "Actual two-X guardwork close and in daylight. Solid posts, cap, two real crossed members and intermediate rib; madder band and splash stand below. Gallery fanlights and capital joinery are examined in A2 and A1.",
+    "studyTileSHA256": "e16f68c0b5e9f80fda5cf56b4533374f3cb9518edfdfb49b7fcafd8890293705",
+    "actualTileSHA256": "d742c557e9e60802754387fb2168bede43ff539793caf8cba7ce975bae3fb19e",
+    "zoomSHA256": "34d98f057a58d5fa79d9fd245e66077e7029fd331fd20336aab5acff87fdd1eb",
+    "sourceSHA256": "299745b3fd327dfb1c8c2c4fbb5007ec2713994b29eb44d613c803c9c49a1062"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     302,
+     25,
+     930,
+     530
+    ],
+    "feature": "Battered pylon collar and carved shoulder",
+    "defects": [
+     "Study carved crossed interlace is more continuous and heavier. Actual relief uses individual diamonds, plaster field still broad.",
+     "Grey pass gives 19mm of ornament relief on 40mm side facing; study much deeper interlaced sculpture."
+    ],
+    "note": "New connected upper moulding and lower diamond relief follow actual sloped bearing and return around corner; ray measurements confirm relief.",
+    "studyTileSHA256": "12c01d384ede4046c41871132ebed628910cc24f5197022d6a64413cdbe1307f",
+    "actualTileSHA256": "0f1837552f5b05b8900ff9103131003cad5f8d79dcef4fd2ce0005e9d7dbeef1",
+    "zoomSHA256": "90432af9adcfad45da6b049658bc8fbfb4946e05c1c44a33da6b6853ffe328ad",
+    "sourceSHA256": "10e778c6776e6f20b669a450c7ca9ef120691ca57b4d9cffa66f8246e17e6d42"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     268,
+     0,
+     1076,
+     773
+    ],
+    "feature": "Pointed deep pylon bore, outer rib and terrace protection",
+    "defects": [
+     "Study deep arch is shown only in elevation; actual interior has large mottled plaster planes. More carved stone profiles and varied repairs are needed."
+    ],
+    "note": "True fitted crown bore with visible depth, jamb lip, seat and same 5.7m full passage.",
+    "studyTileSHA256": "0bcdc3a000c089cd9927fc7de3d36e86150eec104e78866891fb5d8f18e721f9",
+    "actualTileSHA256": "075de74d57d5dded5f3deec0bbfd46561ad0f26fb156e8107e736b983d42d104",
+    "zoomSHA256": "d169339ae0c624f6b14bfe208964e39383c56df58b2cc16ae15422d467fa75de",
+    "sourceSHA256": "bec8ceb932292112b4c6e8714823eebf0be78bd0e6cc795e39b4a1eac2d83a66"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     26,
+     243,
+     538,
+     794
+    ],
+    "feature": "Lower timber leaf, masonry jambs and radial fanlight",
+    "defects": [
+     "Study has heavier door lintel straps and cut jamb blocks; source is less ornate. Black glazing uses closed opaque plane."
+    ],
+    "note": "Door and stone reveal are physically seated in wall with separate native-sized leaf; bronze fanlight spokes now span actual pointed head.",
+    "studyTileSHA256": "94c8364aba93f23b028f54d106da57f550a8678a09b8c1743058664e2f02ea4a",
+    "actualTileSHA256": "d392c01e8fcc713cec886053045b402c564ef8522c5a189d7b092fd74ea9544f",
+    "zoomSHA256": "63a4c77f6e534b48b4a58acb629449ef818931dc3235cb78409f38ff06fbb894",
+    "sourceSHA256": "299745b3fd327dfb1c8c2c4fbb5007ec2713994b29eb44d613c803c9c49a1062"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     462,
+     243,
+     1012,
+     794
+    ],
+    "feature": "Lower walk-through arcade and supported pavement",
+    "defects": [
+     "Study distinct rough ashlar inner course, larger keys and larger weathered brick loss; actual visible inside is plain textured plaster.",
+     "Look through reveals actual flat plaster lining and a single upper deck soffit; study stronger inner arch stones."
+    ],
+    "note": "True arcade leads to occupied floor; verified both geometry streams. Thick arch ring and stone splash define facade.",
+    "studyTileSHA256": "6643ae342528606e6988b7ec10103bd7cb30368381a81872fa39c6a580af13c7",
+    "actualTileSHA256": "747f8212ea345745a2ff53ad62604cdd6c61713697594baa2ae925a9bbc5afb8",
+    "zoomSHA256": "d99a3983e8cb01aaf6d46d79584cc0173033770fdd054350dd3fbe719feabba6",
+    "sourceSHA256": "299745b3fd327dfb1c8c2c4fbb5007ec2713994b29eb44d613c803c9c49a1062"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     70,
+     184,
+     586,
+     765
+    ],
+    "feature": "Quarry-glazed window, fanlight and stained plinth",
+    "defects": [
+     "Study masonry joints and localized broken plaster are sharper; observed minor seam in independent wall spans, sill comparatively square."
+    ],
+    "note": "Actual new bronze radial bars are clearly visible; glass below reuses measured quarry stock and returned sill over wet base courses.",
+    "studyTileSHA256": "ef0137762df43023a1abb7044ede8c5504361b29dbd6c700ff6d0e320915c30b",
+    "actualTileSHA256": "dfe5db0508107f86a238d53f3d93441442eb3a5f4ebf883b7f287513b96abcc9",
+    "zoomSHA256": "32965d4a3cbebffd40aafd680cd6e26587202f259f3a28f5c5f753d550c1a525",
+    "sourceSHA256": "3c811fa4b830b9f6024dff882a9e619d9077d2c29a48de81eff7cea04da22d91"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     0,
+     218,
+     1109,
+     815
+    ],
+    "feature": "Right arcade, splash course and street edge",
+    "defects": [
+     "Study flags more irregularly stained, arcade reveal stone more detailed. Site drainage and furnishing not present in this coupon.",
+     "Roof water outlet currently ends at a separate fitting; no vertical drainage network or occupation yet."
+    ],
+    "note": "Actual broad arcade and corner bearing at upper landing, no invented open gap; same lower building construction and connected flag apron.",
+    "studyTileSHA256": "8b49d3f5cf8ad95f0d298a6b17fb16b49e5c7a8e0da11605662f3f802b3689d7",
+    "actualTileSHA256": "45737b128404aab969a2f5e3c3e1a017c2ad96b38d197140d01817e65e1ef1ae",
+    "zoomSHA256": "24ce06a49941c6742a47cf099849d7641ab59d52a8acedf9e93883fdce77508d",
+    "sourceSHA256": "2dfede15333a8b9c85728ea4e000b49a2f5bfbad7fdda3b10f36bb2f137ddd77"
+   }
+  },
+  "archiveSHA256": "33978f6f67189cc26020b1ae889e3f5c0ee1a8f9591459c070d0456c3d157561"
+ }
+}

@@ -1,0 +1,1306 @@
+{
+ "near-finish": {
+  "study": {
+   "sha256": "a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836",
+   "file": "sources/a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A1",
+   "D1"
+  ],
+  "unavailable": [],
+  "counts": {
+   "missing": 2,
+   "matched": 10
+  },
+  "cells": {
+   "A1": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     0,
+     0,
+     392,
+     328
+    ],
+    "feature": "Sky and distant planted border / left flank",
+    "defects": [
+     "No actual distant landscape yet; scope is the stock only."
+    ],
+    "note": "The study cell is predominantly sky with distant vegetation; isolated stock has clear silhouette and empty sky. The contextual background is intentionally absent in this physical trial.",
+    "image": "eye.jpg",
+    "studyTileSHA256": "867fbbd8ec8a69fdec587bb287f224bc2c3bf196febe1bcf896de62c95cb772e",
+    "actualTileSHA256": "748772ee7e4dc43535b81cd305892d73a1ccf0623307a8de96671feeba12ee5b",
+    "zoomSHA256": "220cfdaecb92ae0a246973bc59917293c2aa25de52a820fddb60bba0fd37f14f",
+    "sourceSHA256": "015e88aded3d5a896e7e2a6f8956912f0629d87d8c99aef0bebef734782641d0"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     380,
+     268,
+     605,
+     513
+    ],
+    "feature": "Left corbelled cap, mineral collar and upper shoulder",
+    "defects": [
+     "Study has more individually jointed stone, chips and a distinct tool-relief edge.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "The actual cap sits on the mineral collar and battered shaft. Bronze diamond returns and two courses survive both cuts.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "0e897a38315e0c1a99884b11b322e565be77675669bdd69c31f5c284802492cb",
+    "actualTileSHA256": "2472b507d91f979a31e5000e3c71c97db517054a3ccb720b313b11ca6cee0b7d",
+    "zoomSHA256": "c59260ca34fc40a24ad7abf484b18ca8000cd53ba8f010cd0fe32840b69a511a",
+    "sourceSHA256": "7256645d5dfe983f3ccbbfd3683b86aaa4be95f75df4ce4ba50ba18fae7b4aa2"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     560,
+     268,
+     796,
+     521
+    ],
+    "feature": "Right collar, cap arris and stepped corners",
+    "defects": [
+     "Coarse stone profile and relief depth on the upper cap are still simpler than study.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "Actual side cap and inset mineral row held at the same camera. Geometry retains cut planes, bearing, and undercut crown.",
+    "image": "upper.jpg",
+    "studyTileSHA256": "3426947f621d436804e3bce88f8056b0f674704d2c7dbef8df3f66a260665438",
+    "actualTileSHA256": "28d1dcaed740899d0f66128cd5889556cd578f46f9f1ee9ee7eb22aadde53f2e",
+    "zoomSHA256": "0e2ae44be35cce9b61c612da837daa19e4100509c84b7dfe22aaae3694ca4705",
+    "sourceSHA256": "7256645d5dfe983f3ccbbfd3683b86aaa4be95f75df4ce4ba50ba18fae7b4aa2"
+   },
+   "D1": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     728,
+     0,
+     1120,
+     353
+    ],
+    "feature": "Right skyline and distant context",
+    "defects": [
+     "Actual city backdrop and silhouette context remain unbuilt."
+    ],
+    "note": "Study has distant architecture and vegetation, while this proved stock only has sky; right cap silhouette can be read with adjacent C1.",
+    "image": "eye.jpg",
+    "studyTileSHA256": "b45e7211b171bbedf68a2fe8fdac540e7cc6e0059b24c1d7ddb9ab5da9ff6e08",
+    "actualTileSHA256": "935d3a1f7e7b00ff9303501158dc321091ffbf3dc8446dd7b58c35113fe59a6e",
+    "zoomSHA256": "ed0d0bbcaf9c5d0605c12905d5077f0ce45db097632c4688e6681fdca4fc8087",
+    "sourceSHA256": "015e88aded3d5a896e7e2a6f8956912f0629d87d8c99aef0bebef734782641d0"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     246,
+     344,
+     493,
+     546
+    ],
+    "feature": "Left background and planting edge at shaft foot",
+    "defects": [
+     "Distant street context unavailable; foliage and underplanting coverage are thinner, leaves are more angular."
+    ],
+    "note": "Actual planted soil and curb hold rooted leaves, vines and the masonry border at the same part of the installation.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "2c9651b0ad3ac3a06c964e18d886b6e20590d60fe51c18208a15ef679e914ab8",
+    "actualTileSHA256": "ccf1e5aa5f51960ae5bff4b12b4c088879cd0c7dc35379bbbe709159b99da114",
+    "zoomSHA256": "41b90cb56090e8294c0850510bf83c58c4aef4cb9d50c4f96d670e0277cf6253",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     369,
+     84,
+     594,
+     446
+    ],
+    "feature": "Left trained climb and recessed geometric shaft relief",
+    "defects": [
+     "Botanical grouping, texture/curvature, masonry tool wear and edge breakup remain limited."
+    ],
+    "note": "Actual vine crosses the real battered shaft and preserves buds and upper/lower key bands. Roses are muted red, not study magenta.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "b2b0a1181ce1044ae5a3692a20afc820da99680ac04d510f5e1fcbe302aa45db",
+    "actualTileSHA256": "a6d358f643d99cca331ba297d6b44c4ee17c11b69debf6233cb7e179d9aa847e",
+    "zoomSHA256": "631131c3c92b7190826c7125e01d54bc154980c142d6d584c03c912df1a9dd99",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     526,
+     92,
+     796,
+     437
+    ],
+    "feature": "Central/right shaft corner, bearing and cut meander course",
+    "defects": [
+     "Study keys are thicker rounded sculpted stone and individual block cuts less regular."
+    ],
+    "note": "Continuous diagonal corner, keyed block rows and raised meander read in grey and finish; contact between courses visible.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "96177326b17fb5c8c79b0f6f0f7e026eed6e5df02129cf4cbc6d786b2b686643",
+    "actualTileSHA256": "7b1c92e85c94e502e22b574aa99541a1118edc71be2d3dc2a7ef785e7c9c78c5",
+    "zoomSHA256": "a4eb30048b3a220f6ca301ee2b15ab243d00d7455b2e2caad2eb7910cc835e45",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     683,
+     117,
+     952,
+     446
+    ],
+    "feature": "Right planted border edge and absent contextual distant terrace",
+    "defects": [
+     "Plant groups simpler, lower soil should gain broad mottled litter, humid stains and irregular moss."
+    ],
+    "note": "The reference cell shows the right planting rim in lower-left; actual edge and rooted plant are present (adjacent vine also visible), but no distant terrace is in this isolated trial.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "3517efc327617e561bdb01727e16514b99fb3057da7f3d104cebf0471a4a50d1",
+    "actualTileSHA256": "450fc1ce683babca9feb87705301c4a75cf86eb53258fee2407baf846755f478",
+    "zoomSHA256": "38c8e180b428702303638c6e7c77316831f20dca5d982288017b05cc608ce4e1",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     224,
+     420,
+     471,
+     647
+    ],
+    "feature": "Left curb, footing and pavement",
+    "defects": [
+     "Study stones have thicker bedding and chips; individual coping cuts and wet flags are cleaner here."
+    ],
+    "note": "Octagonal coping sectors meet on stone bearings, and plinth sits on pavement at grade.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "c555330118a9c1d3f328562137353afca6eca61514cedfa0934392601ef18a21",
+    "actualTileSHA256": "1ce83349dcb0a9e6b9e77a4dfa3411132649019e547dfc7de64d975e0a734cc4",
+    "zoomSHA256": "b7162f0089ed583b11a2a36b0f8026a31d8ab6f50d7de87514ce2c69636fe548",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     313,
+     436,
+     628,
+     639
+    ],
+    "feature": "Front-left kneewall carved keys and jade inlay",
+    "defects": [
+     "Study has stronger varied moss and splash, a taller visually dominant basal course, and richer relief.",
+     "At close inspection some mid seams and lower key-stone bedding are stippled; check face adjacency and texture scaling."
+    ],
+    "note": "Actual jade panel has bronze frame; real recessed stone joints and separate raised key stones sit in the knee wall.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "57f32c43adc384be7a817d62a248e6781452ab8af4bdb3671653aefab94f09ed",
+    "actualTileSHA256": "de515d675591ebe5e296e0c6dcf58413a019bf835b285299c4ae0a6a140b89fb",
+    "zoomSHA256": "aaff1198c52e491ecba4f90eac03286f4b9698dfbf47f3d1532f8408e16ddc59",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     548,
+     420,
+     852,
+     656
+    ],
+    "feature": "Front-right kneewall pier, inlay, coping and soil lip",
+    "defects": [
+     "Study mineral face larger and bronze more mottled; current rim top smooth.",
+     "Actual mid key face has simplified corner and exposed shadow line; basal substrate is too regular and bright."
+    ],
+    "note": "Actual bronze return and mineral face physically seat; retained soil level lies below coping.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "3b5a0456f5fa5851e99480a5ab1088f5041a1cf5a8112d5fde65c57c7532ddbe",
+    "actualTileSHA256": "b4b27b97bc5f235784c946c26817e48b0a947cbde25170c07ff3a6ed41aacffa",
+    "zoomSHA256": "bc319c494ebe6037eb4fd8971d732df94325d7e745fd6895a28779f242600e24",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     761,
+     361,
+     975,
+     622
+    ],
+    "feature": "Right wall return, planted lip and pavement",
+    "defects": [
+     "Paving context not placed in city; fewer irregular small shoots and richer base dirt required."
+    ],
+    "note": "Returned coping encloses actual soil, and side mouldings preserve profile and heritage-neutral diamonds.",
+    "image": "bed.jpg",
+    "studyTileSHA256": "7d6fe4bcb5dbd8ead382514813207819acb166bc7aacb3d859690f94d46cee2b",
+    "actualTileSHA256": "a037524078d30099571be04a0c1e94b3d8a79bf2448cad99dc5597954351029e",
+    "zoomSHA256": "b60e29b8ca12677fa7e52db5205225d3fe4b60f7098bf9e313336d130f61e538",
+    "sourceSHA256": "cde6827d03646608a845e0ac30f032c446ec3a7971052362a1a01b5dca1fc1fb"
+   }
+  }
+ },
+ "near-grey": {
+  "study": {
+   "sha256": "a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836",
+   "file": "sources/a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A1",
+   "D1"
+  ],
+  "unavailable": [],
+  "counts": {
+   "missing": 2,
+   "matched": 10
+  },
+  "cells": {
+   "A1": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     0,
+     0,
+     392,
+     328
+    ],
+    "feature": "Sky and distant planted border / left flank",
+    "defects": [
+     "No actual distant landscape yet; scope is the stock only."
+    ],
+    "note": "The study cell is predominantly sky with distant vegetation; isolated stock has clear silhouette and empty sky. The contextual background is intentionally absent in this physical trial.",
+    "image": "eye-grey.jpg",
+    "studyTileSHA256": "867fbbd8ec8a69fdec587bb287f224bc2c3bf196febe1bcf896de62c95cb772e",
+    "actualTileSHA256": "748772ee7e4dc43535b81cd305892d73a1ccf0623307a8de96671feeba12ee5b",
+    "zoomSHA256": "0536c052180e59ef461874c682dca1ac4d5deae1fdd29345e8c55aad05479ea5",
+    "sourceSHA256": "f9b286e58ada25a9adab5c7a6ec689b907cc7959ecd248c79d46bcbe7a4a16de"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     380,
+     268,
+     605,
+     513
+    ],
+    "feature": "Left corbelled cap, mineral collar and upper shoulder",
+    "defects": [
+     "Study has more individually jointed stone, chips and a distinct tool-relief edge.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "The actual cap sits on the mineral collar and battered shaft. Bronze diamond returns and two courses survive both cuts.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "0e897a38315e0c1a99884b11b322e565be77675669bdd69c31f5c284802492cb",
+    "actualTileSHA256": "ad93be825acf8a37f2cc4c63a854b3ca0572ba4c0a8f573ccc42313d73f69fd6",
+    "zoomSHA256": "ad194f3eb0f25e7df75395df656ea651f660a47b8457fc576957ccdae1ae630f",
+    "sourceSHA256": "0484d1f44e07af1b015931941ebbd5da1b6872b255a2d89a3695773af49d2a58"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     560,
+     268,
+     796,
+     521
+    ],
+    "feature": "Right collar, cap arris and stepped corners",
+    "defects": [
+     "Coarse stone profile and relief depth on the upper cap are still simpler than study.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "Actual side cap and inset mineral row held at the same camera. Geometry retains cut planes, bearing, and undercut crown.",
+    "image": "upper-grey.jpg",
+    "studyTileSHA256": "3426947f621d436804e3bce88f8056b0f674704d2c7dbef8df3f66a260665438",
+    "actualTileSHA256": "e5c40367601ae7840bba936f0a5ebfe07f3e43454c21cb9e7d5e87675bf83180",
+    "zoomSHA256": "a4b24b10844f42857e47f48f8077e179441601cda4fa479776e68b48cea6d996",
+    "sourceSHA256": "0484d1f44e07af1b015931941ebbd5da1b6872b255a2d89a3695773af49d2a58"
+   },
+   "D1": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     728,
+     0,
+     1120,
+     353
+    ],
+    "feature": "Right skyline and distant context",
+    "defects": [
+     "Actual city backdrop and silhouette context remain unbuilt."
+    ],
+    "note": "Study has distant architecture and vegetation, while this proved stock only has sky; right cap silhouette can be read with adjacent C1.",
+    "image": "eye-grey.jpg",
+    "studyTileSHA256": "b45e7211b171bbedf68a2fe8fdac540e7cc6e0059b24c1d7ddb9ab5da9ff6e08",
+    "actualTileSHA256": "935d3a1f7e7b00ff9303501158dc321091ffbf3dc8446dd7b58c35113fe59a6e",
+    "zoomSHA256": "d6dc10522da6f3f34bd3ea599a0318d4d3fbc8d21235bba5a4e6a4ea436b6a24",
+    "sourceSHA256": "f9b286e58ada25a9adab5c7a6ec689b907cc7959ecd248c79d46bcbe7a4a16de"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     246,
+     344,
+     493,
+     546
+    ],
+    "feature": "Left background and planting edge at shaft foot",
+    "defects": [
+     "Distant street context unavailable; foliage and underplanting coverage are thinner, leaves are more angular."
+    ],
+    "note": "Actual planted soil and curb hold rooted leaves, vines and the masonry border at the same part of the installation.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "2c9651b0ad3ac3a06c964e18d886b6e20590d60fe51c18208a15ef679e914ab8",
+    "actualTileSHA256": "c71f257277d4186a85a013611ba11c036cbd89414f40f996214afb0e5198b53f",
+    "zoomSHA256": "1dfd530a7d35b7a043ab8ee20f5258dcb459380585055cabb3b5ce112afe6375",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     369,
+     84,
+     594,
+     446
+    ],
+    "feature": "Left trained climb and recessed geometric shaft relief",
+    "defects": [
+     "Botanical grouping, texture/curvature, masonry tool wear and edge breakup remain limited."
+    ],
+    "note": "Actual vine crosses the real battered shaft and preserves buds and upper/lower key bands. Roses are muted red, not study magenta.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "b2b0a1181ce1044ae5a3692a20afc820da99680ac04d510f5e1fcbe302aa45db",
+    "actualTileSHA256": "33f4342f07c93a0ac4b055f0f719031bcc9d390ea8743ef2a56b5249ff66b91e",
+    "zoomSHA256": "ba76ad94ce3c9edf2bc33c97b649f7c56f76f951b3b1c61499dc87a87f2da5da",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     526,
+     92,
+     796,
+     437
+    ],
+    "feature": "Central/right shaft corner, bearing and cut meander course",
+    "defects": [
+     "Study keys are thicker rounded sculpted stone and individual block cuts less regular."
+    ],
+    "note": "Continuous diagonal corner, keyed block rows and raised meander read in grey and finish; contact between courses visible.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "96177326b17fb5c8c79b0f6f0f7e026eed6e5df02129cf4cbc6d786b2b686643",
+    "actualTileSHA256": "5b07df7d9f165d7bc23e1fdc200f19ec852e850b75a308551e0898410e7439d6",
+    "zoomSHA256": "aa514ceedadf092b9b97869f7df8834900a02807684917466340904882cabe90",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     683,
+     117,
+     952,
+     446
+    ],
+    "feature": "Right planted border edge and absent contextual distant terrace",
+    "defects": [
+     "Plant groups simpler, lower soil should gain broad mottled litter, humid stains and irregular moss."
+    ],
+    "note": "The reference cell shows the right planting rim in lower-left; actual edge and rooted plant are present (adjacent vine also visible), but no distant terrace is in this isolated trial.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "3517efc327617e561bdb01727e16514b99fb3057da7f3d104cebf0471a4a50d1",
+    "actualTileSHA256": "eb658d2a193b71b8d43f7a1704a387cdfa61bfeb33f459ffbc8d90ac609a4707",
+    "zoomSHA256": "d0cabaeecb1b5f04637ed0f5f3a23c579e11377a4ab6b0833b6b419bed1047dd",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     224,
+     420,
+     471,
+     647
+    ],
+    "feature": "Left curb, footing and pavement",
+    "defects": [
+     "Study stones have thicker bedding and chips; individual coping cuts and wet flags are cleaner here."
+    ],
+    "note": "Octagonal coping sectors meet on stone bearings, and plinth sits on pavement at grade.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "c555330118a9c1d3f328562137353afca6eca61514cedfa0934392601ef18a21",
+    "actualTileSHA256": "7e1d58fd0325757723007628a278437a097c40460c4db66e8cc7020ce653ad8e",
+    "zoomSHA256": "ae498c4c5ab98f71e22721efb932ebb4454e4fd25cfa87039c6950fbd6b7edbf",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     313,
+     436,
+     628,
+     639
+    ],
+    "feature": "Front-left kneewall carved keys and jade inlay",
+    "defects": [
+     "Study has stronger varied moss and splash, a taller visually dominant basal course, and richer relief.",
+     "At close inspection some mid seams and lower key-stone bedding are stippled; check face adjacency and texture scaling."
+    ],
+    "note": "Actual jade panel has bronze frame; real recessed stone joints and separate raised key stones sit in the knee wall.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "57f32c43adc384be7a817d62a248e6781452ab8af4bdb3671653aefab94f09ed",
+    "actualTileSHA256": "1ba51afb4639a8df267d288fdffc7ce6a7be24ad49a45ef491aaacae02b1bf7a",
+    "zoomSHA256": "7eee9d45dc33a9569eb4f1a81db755b62f5363dd427e0cdf9afa1e9ed5bd6771",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     548,
+     420,
+     852,
+     656
+    ],
+    "feature": "Front-right kneewall pier, inlay, coping and soil lip",
+    "defects": [
+     "Study mineral face larger and bronze more mottled; current rim top smooth.",
+     "Actual mid key face has simplified corner and exposed shadow line; basal substrate is too regular and bright."
+    ],
+    "note": "Actual bronze return and mineral face physically seat; retained soil level lies below coping.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "3b5a0456f5fa5851e99480a5ab1088f5041a1cf5a8112d5fde65c57c7532ddbe",
+    "actualTileSHA256": "43415c307f04b00024d8fe4e19931576f07babde487de205cd6323d2b72c7d6e",
+    "zoomSHA256": "f8b95b7ce055d15a0ff685f636412666642506c91bc502058d5c280698aac3c8",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     761,
+     361,
+     975,
+     622
+    ],
+    "feature": "Right wall return, planted lip and pavement",
+    "defects": [
+     "Paving context not placed in city; fewer irregular small shoots and richer base dirt required."
+    ],
+    "note": "Returned coping encloses actual soil, and side mouldings preserve profile and heritage-neutral diamonds.",
+    "image": "bed-grey.jpg",
+    "studyTileSHA256": "7d6fe4bcb5dbd8ead382514813207819acb166bc7aacb3d859690f94d46cee2b",
+    "actualTileSHA256": "ae5ae95d3c5475a4fe487dff7c93787d416a3d6ff94b41fc7f035983a48bf635",
+    "zoomSHA256": "dba84f210e0695ac11a54f5e1fd83f03ab41694115f822f12967f7783666f3c4",
+    "sourceSHA256": "ed9f21752746f7dc65dcf2dbb2f78f16389bcff12194953c82fb988d63db1aa3"
+   }
+  }
+ },
+ "mid-finish": {
+  "study": {
+   "sha256": "a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836",
+   "file": "sources/a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A1",
+   "D1"
+  ],
+  "unavailable": [],
+  "counts": {
+   "missing": 2,
+   "matched": 10
+  },
+  "cells": {
+   "A1": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     0,
+     0,
+     392,
+     328
+    ],
+    "feature": "Sky and distant planted border / left flank",
+    "defects": [
+     "No actual distant landscape yet; scope is the stock only."
+    ],
+    "note": "The study cell is predominantly sky with distant vegetation; isolated stock has clear silhouette and empty sky. The contextual background is intentionally absent in this physical trial.",
+    "image": "eye-mid.jpg",
+    "studyTileSHA256": "867fbbd8ec8a69fdec587bb287f224bc2c3bf196febe1bcf896de62c95cb772e",
+    "actualTileSHA256": "748772ee7e4dc43535b81cd305892d73a1ccf0623307a8de96671feeba12ee5b",
+    "zoomSHA256": "177e85423c692ee30eb12efe426891c0ff3d684fc4ac7b27fcd544104510a871",
+    "sourceSHA256": "378e95fc4993d33a733aae68deeb8465a2c459481016b6144434b2faed821842"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     380,
+     268,
+     605,
+     513
+    ],
+    "feature": "Left corbelled cap, mineral collar and upper shoulder",
+    "defects": [
+     "Study has more individually jointed stone, chips and a distinct tool-relief edge.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "The actual cap sits on the mineral collar and battered shaft. Bronze diamond returns and two courses survive both cuts.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "0e897a38315e0c1a99884b11b322e565be77675669bdd69c31f5c284802492cb",
+    "actualTileSHA256": "fde29e9dccc0d83eea9b82f6962ef926f86eeca8d934f6bb5cf22b7764699a31",
+    "zoomSHA256": "a5f976e657f6898c0feb6e71eee6b0bd6b2fbc1f2662d0a0ff99f615e6d37ca2",
+    "sourceSHA256": "858aca605fa903c30f8529d98f81d1e6f08dbc73ff487f7bfe4d005a49c8bab8"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     560,
+     268,
+     796,
+     521
+    ],
+    "feature": "Right collar, cap arris and stepped corners",
+    "defects": [
+     "Coarse stone profile and relief depth on the upper cap are still simpler than study.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "Actual side cap and inset mineral row held at the same camera. Geometry retains cut planes, bearing, and undercut crown.",
+    "image": "upper-mid.jpg",
+    "studyTileSHA256": "3426947f621d436804e3bce88f8056b0f674704d2c7dbef8df3f66a260665438",
+    "actualTileSHA256": "5e999d5d4c3268577f748a9886bc71b5f8869f29d842f4349e76bc7074f15b65",
+    "zoomSHA256": "8516312aff4f3e9c56a2b1189b8038aad690bc64a377891fb70c9c4fc086397b",
+    "sourceSHA256": "858aca605fa903c30f8529d98f81d1e6f08dbc73ff487f7bfe4d005a49c8bab8"
+   },
+   "D1": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     728,
+     0,
+     1120,
+     353
+    ],
+    "feature": "Right skyline and distant context",
+    "defects": [
+     "Actual city backdrop and silhouette context remain unbuilt."
+    ],
+    "note": "Study has distant architecture and vegetation, while this proved stock only has sky; right cap silhouette can be read with adjacent C1.",
+    "image": "eye-mid.jpg",
+    "studyTileSHA256": "b45e7211b171bbedf68a2fe8fdac540e7cc6e0059b24c1d7ddb9ab5da9ff6e08",
+    "actualTileSHA256": "935d3a1f7e7b00ff9303501158dc321091ffbf3dc8446dd7b58c35113fe59a6e",
+    "zoomSHA256": "a9199517aaa28bdb588c371bd8fff63e07bc0bdebb3feae6221d64c9c09f1be8",
+    "sourceSHA256": "378e95fc4993d33a733aae68deeb8465a2c459481016b6144434b2faed821842"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     246,
+     344,
+     493,
+     546
+    ],
+    "feature": "Left background and planting edge at shaft foot",
+    "defects": [
+     "Distant street context unavailable; foliage and underplanting coverage are thinner, leaves are more angular."
+    ],
+    "note": "Actual planted soil and curb hold rooted leaves, vines and the masonry border at the same part of the installation.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "2c9651b0ad3ac3a06c964e18d886b6e20590d60fe51c18208a15ef679e914ab8",
+    "actualTileSHA256": "26ebb18cc2a8acd6ce4612fff4463db716f909e8430c1f5b2c03e87900592629",
+    "zoomSHA256": "33489d1831ed688d4e20b54985dd0239f43becfb73ff2466d198d2b85abd6784",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     369,
+     84,
+     594,
+     446
+    ],
+    "feature": "Left trained climb and recessed geometric shaft relief",
+    "defects": [
+     "Botanical grouping, texture/curvature, masonry tool wear and edge breakup remain limited."
+    ],
+    "note": "Actual vine crosses the real battered shaft and preserves buds and upper/lower key bands. Roses are muted red, not study magenta.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "b2b0a1181ce1044ae5a3692a20afc820da99680ac04d510f5e1fcbe302aa45db",
+    "actualTileSHA256": "c380159cd32fbb27f404972aa06bb78357f8f8c84716c25e394b40da897d2605",
+    "zoomSHA256": "baa7dbf63da5f9f548cbccded77ab55cf5311ae07e5d1a56f1cc9a8ee16f37d4",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     526,
+     92,
+     796,
+     437
+    ],
+    "feature": "Central/right shaft corner, bearing and cut meander course",
+    "defects": [
+     "Study keys are thicker rounded sculpted stone and individual block cuts less regular."
+    ],
+    "note": "Continuous diagonal corner, keyed block rows and raised meander read in grey and finish; contact between courses visible.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "96177326b17fb5c8c79b0f6f0f7e026eed6e5df02129cf4cbc6d786b2b686643",
+    "actualTileSHA256": "54e21cf188a7c3d0f2de961e6e33b68086f0affd33b612530549602ef773bd18",
+    "zoomSHA256": "6cfeabb23d5e31dab868897b13146e366ad94b3130a410701d150dfce1d72043",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     683,
+     117,
+     952,
+     446
+    ],
+    "feature": "Right planted border edge and absent contextual distant terrace",
+    "defects": [
+     "Plant groups simpler, lower soil should gain broad mottled litter, humid stains and irregular moss."
+    ],
+    "note": "The reference cell shows the right planting rim in lower-left; actual edge and rooted plant are present (adjacent vine also visible), but no distant terrace is in this isolated trial.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "3517efc327617e561bdb01727e16514b99fb3057da7f3d104cebf0471a4a50d1",
+    "actualTileSHA256": "d7fbd2d341d916113cd210f340b4a082bdbba5da1a16c618a68f6a6c5370f490",
+    "zoomSHA256": "05545eaf1954461e7035121217be6b48ef339bf4a30508ac95158cb58063ec75",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     224,
+     420,
+     471,
+     647
+    ],
+    "feature": "Left curb, footing and pavement",
+    "defects": [
+     "Study stones have thicker bedding and chips; individual coping cuts and wet flags are cleaner here."
+    ],
+    "note": "Octagonal coping sectors meet on stone bearings, and plinth sits on pavement at grade.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "c555330118a9c1d3f328562137353afca6eca61514cedfa0934392601ef18a21",
+    "actualTileSHA256": "19368f135304d0744f7cbafd2802e55f3cacdd24183a61f0f3b7ea1c43a8baf2",
+    "zoomSHA256": "0de7954584bd43bf49528d9ff8d1b1ebee289724525ecf967a00669840058424",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     313,
+     436,
+     628,
+     639
+    ],
+    "feature": "Front-left kneewall carved keys and jade inlay",
+    "defects": [
+     "Study has stronger varied moss and splash, a taller visually dominant basal course, and richer relief.",
+     "At close inspection some mid seams and lower key-stone bedding are stippled; check face adjacency and texture scaling."
+    ],
+    "note": "Actual jade panel has bronze frame; real recessed stone joints and separate raised key stones sit in the knee wall.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "57f32c43adc384be7a817d62a248e6781452ab8af4bdb3671653aefab94f09ed",
+    "actualTileSHA256": "d503bbaba821bc0d5ded31d9ed05e32dae21490be4cfc40e39db412006a64278",
+    "zoomSHA256": "127cbff1fb666517872cc091b19fa5a0bc75b0f24bf1a28bc1634023b6eff05d",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     548,
+     420,
+     852,
+     656
+    ],
+    "feature": "Front-right kneewall pier, inlay, coping and soil lip",
+    "defects": [
+     "Study mineral face larger and bronze more mottled; current rim top smooth.",
+     "Actual mid key face has simplified corner and exposed shadow line; basal substrate is too regular and bright."
+    ],
+    "note": "Actual bronze return and mineral face physically seat; retained soil level lies below coping.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "3b5a0456f5fa5851e99480a5ab1088f5041a1cf5a8112d5fde65c57c7532ddbe",
+    "actualTileSHA256": "f00aadf40b4279a6c684818dd60b4e3d671459ed558128e7deb63b03a3a05347",
+    "zoomSHA256": "7628b41b7300796b0efd0a722916830018f3e41a0d188a84077f6ebe2bb1aef3",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     761,
+     361,
+     975,
+     622
+    ],
+    "feature": "Right wall return, planted lip and pavement",
+    "defects": [
+     "Paving context not placed in city; fewer irregular small shoots and richer base dirt required."
+    ],
+    "note": "Returned coping encloses actual soil, and side mouldings preserve profile and heritage-neutral diamonds.",
+    "image": "bed-mid.jpg",
+    "studyTileSHA256": "7d6fe4bcb5dbd8ead382514813207819acb166bc7aacb3d859690f94d46cee2b",
+    "actualTileSHA256": "08e3681dd18cbe98ba96174bc37b44feea1a9be87eadf8b94268e5e2d2e057d7",
+    "zoomSHA256": "fe0357bfffb7ee04ca9124ce4d32769c710fa56a6eb8ed5fa18a3a5446347af3",
+    "sourceSHA256": "11a069b05680fcd5766b2f81126e176103e524dc556aebcb9dd066b57577c248"
+   }
+  }
+ },
+ "mid-grey": {
+  "study": {
+   "sha256": "a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836",
+   "file": "sources/a8082f25664d43ce2e1ed69cff40f6ffead5f7ec7ab1c6934c36de380e23e836.jpeg",
+   "size": [
+    1448,
+    1086
+   ]
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "missing": [
+   "A1",
+   "D1"
+  ],
+  "unavailable": [],
+  "counts": {
+   "missing": 2,
+   "matched": 10
+  },
+  "cells": {
+   "A1": {
+    "status": "missing",
+    "studyBox": [
+     0,
+     0,
+     362,
+     362
+    ],
+    "actualBox": [
+     0,
+     0,
+     392,
+     328
+    ],
+    "feature": "Sky and distant planted border / left flank",
+    "defects": [
+     "No actual distant landscape yet; scope is the stock only."
+    ],
+    "note": "The study cell is predominantly sky with distant vegetation; isolated stock has clear silhouette and empty sky. The contextual background is intentionally absent in this physical trial.",
+    "image": "eye-mid-grey.jpg",
+    "studyTileSHA256": "867fbbd8ec8a69fdec587bb287f224bc2c3bf196febe1bcf896de62c95cb772e",
+    "actualTileSHA256": "748772ee7e4dc43535b81cd305892d73a1ccf0623307a8de96671feeba12ee5b",
+    "zoomSHA256": "7062643b524372bd4508eeb289710c094ebf03164ea3b66dade5728bb6d9b593",
+    "sourceSHA256": "3113f94994f1c2e23894c71af1ef9fc4ea42fac811246b4d2d558082d2f98315"
+   },
+   "B1": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     0,
+     724,
+     362
+    ],
+    "actualBox": [
+     380,
+     268,
+     605,
+     513
+    ],
+    "feature": "Left corbelled cap, mineral collar and upper shoulder",
+    "defects": [
+     "Study has more individually jointed stone, chips and a distinct tool-relief edge.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "The actual cap sits on the mineral collar and battered shaft. Bronze diamond returns and two courses survive both cuts.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "0e897a38315e0c1a99884b11b322e565be77675669bdd69c31f5c284802492cb",
+    "actualTileSHA256": "010a5a1391f3a32ca8ae0f3a404eff91f0ad5ea400fea3b8364c375d86c5a8eb",
+    "zoomSHA256": "1bfc3a46ffadf337ce9f203634ae377551bdd7391c4120444474a5450cdaaf89",
+    "sourceSHA256": "c18fdea529339bffc26c2d6611426dad3e822b2929f9301fcdb0ad2f9117e4a8"
+   },
+   "C1": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     0,
+     1086,
+     362
+    ],
+    "actualBox": [
+     560,
+     268,
+     796,
+     521
+    ],
+    "feature": "Right collar, cap arris and stepped corners",
+    "defects": [
+     "Coarse stone profile and relief depth on the upper cap are still simpler than study.",
+     "Near and mid cap slab is too uniform in profile, and mineral collar appears shallow at this lens."
+    ],
+    "note": "Actual side cap and inset mineral row held at the same camera. Geometry retains cut planes, bearing, and undercut crown.",
+    "image": "upper-mid-grey.jpg",
+    "studyTileSHA256": "3426947f621d436804e3bce88f8056b0f674704d2c7dbef8df3f66a260665438",
+    "actualTileSHA256": "ed5b922ee8f01a1886d53e20fb877af06cb2c9ec521632446e75d9e6f9aa5434",
+    "zoomSHA256": "25d168a14297d478c35c1eaa80fc7221796254666376f068de740b806573288a",
+    "sourceSHA256": "c18fdea529339bffc26c2d6611426dad3e822b2929f9301fcdb0ad2f9117e4a8"
+   },
+   "D1": {
+    "status": "missing",
+    "studyBox": [
+     1086,
+     0,
+     1448,
+     362
+    ],
+    "actualBox": [
+     728,
+     0,
+     1120,
+     353
+    ],
+    "feature": "Right skyline and distant context",
+    "defects": [
+     "Actual city backdrop and silhouette context remain unbuilt."
+    ],
+    "note": "Study has distant architecture and vegetation, while this proved stock only has sky; right cap silhouette can be read with adjacent C1.",
+    "image": "eye-mid-grey.jpg",
+    "studyTileSHA256": "b45e7211b171bbedf68a2fe8fdac540e7cc6e0059b24c1d7ddb9ab5da9ff6e08",
+    "actualTileSHA256": "935d3a1f7e7b00ff9303501158dc321091ffbf3dc8446dd7b58c35113fe59a6e",
+    "zoomSHA256": "485d1b33947a12436cabf40947368bc33986a38b01cb287579b15087a19cf68e",
+    "sourceSHA256": "3113f94994f1c2e23894c71af1ef9fc4ea42fac811246b4d2d558082d2f98315"
+   },
+   "A2": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     362,
+     362,
+     724
+    ],
+    "actualBox": [
+     246,
+     344,
+     493,
+     546
+    ],
+    "feature": "Left background and planting edge at shaft foot",
+    "defects": [
+     "Distant street context unavailable; foliage and underplanting coverage are thinner, leaves are more angular."
+    ],
+    "note": "Actual planted soil and curb hold rooted leaves, vines and the masonry border at the same part of the installation.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "2c9651b0ad3ac3a06c964e18d886b6e20590d60fe51c18208a15ef679e914ab8",
+    "actualTileSHA256": "4906fd1b9fd76a5b70cea66a97e679641d49556556235c49e84c10f3e122616b",
+    "zoomSHA256": "2180dfff7d6c9213518fac970de1310021b46cb9d14127ba916b3d06b9dc889a",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "B2": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     362,
+     724,
+     724
+    ],
+    "actualBox": [
+     369,
+     84,
+     594,
+     446
+    ],
+    "feature": "Left trained climb and recessed geometric shaft relief",
+    "defects": [
+     "Botanical grouping, texture/curvature, masonry tool wear and edge breakup remain limited."
+    ],
+    "note": "Actual vine crosses the real battered shaft and preserves buds and upper/lower key bands. Roses are muted red, not study magenta.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "b2b0a1181ce1044ae5a3692a20afc820da99680ac04d510f5e1fcbe302aa45db",
+    "actualTileSHA256": "5eecc6f804fd1fc4a03d4de28b2ede169ecd923f6284984a695b0d38df5a612d",
+    "zoomSHA256": "a9d0727309871eac487e7b7d1fb288ae9cb1d6ed07388a57935e5c0b61a5b4a2",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "C2": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     362,
+     1086,
+     724
+    ],
+    "actualBox": [
+     526,
+     92,
+     796,
+     437
+    ],
+    "feature": "Central/right shaft corner, bearing and cut meander course",
+    "defects": [
+     "Study keys are thicker rounded sculpted stone and individual block cuts less regular."
+    ],
+    "note": "Continuous diagonal corner, keyed block rows and raised meander read in grey and finish; contact between courses visible.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "96177326b17fb5c8c79b0f6f0f7e026eed6e5df02129cf4cbc6d786b2b686643",
+    "actualTileSHA256": "c2b5126b0f828f57f873a180b8a1412cb50605ae4121e781aa9bdc487fbafd89",
+    "zoomSHA256": "054d32947875e7271e2f187ca6dedbe1d8278f76481eff3ff4f6301acc3c1b3d",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "D2": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     362,
+     1448,
+     724
+    ],
+    "actualBox": [
+     683,
+     117,
+     952,
+     446
+    ],
+    "feature": "Right planted border edge and absent contextual distant terrace",
+    "defects": [
+     "Plant groups simpler, lower soil should gain broad mottled litter, humid stains and irregular moss."
+    ],
+    "note": "The reference cell shows the right planting rim in lower-left; actual edge and rooted plant are present (adjacent vine also visible), but no distant terrace is in this isolated trial.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "3517efc327617e561bdb01727e16514b99fb3057da7f3d104cebf0471a4a50d1",
+    "actualTileSHA256": "153e62c6b9bc94883294c22dceb9dc11b64cf5a60e239dcd3d7c630782303a13",
+    "zoomSHA256": "acd4f69e99164703a8cdcd1c462c8956a6531d143d51c40d21bf4e69ddbe6966",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "A3": {
+    "status": "matched",
+    "studyBox": [
+     0,
+     724,
+     362,
+     1086
+    ],
+    "actualBox": [
+     224,
+     420,
+     471,
+     647
+    ],
+    "feature": "Left curb, footing and pavement",
+    "defects": [
+     "Study stones have thicker bedding and chips; individual coping cuts and wet flags are cleaner here."
+    ],
+    "note": "Octagonal coping sectors meet on stone bearings, and plinth sits on pavement at grade.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "c555330118a9c1d3f328562137353afca6eca61514cedfa0934392601ef18a21",
+    "actualTileSHA256": "71c5a3ef1596684cc5fd072d9bd6ccacdc91d302b07d15954a868bd39d1e617c",
+    "zoomSHA256": "062e975ddbf03cf644368175efa4060216d1a66919b533f0d83a1778b5b4abc4",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "B3": {
+    "status": "matched",
+    "studyBox": [
+     362,
+     724,
+     724,
+     1086
+    ],
+    "actualBox": [
+     313,
+     436,
+     628,
+     639
+    ],
+    "feature": "Front-left kneewall carved keys and jade inlay",
+    "defects": [
+     "Study has stronger varied moss and splash, a taller visually dominant basal course, and richer relief.",
+     "At close inspection some mid seams and lower key-stone bedding are stippled; check face adjacency and texture scaling."
+    ],
+    "note": "Actual jade panel has bronze frame; real recessed stone joints and separate raised key stones sit in the knee wall.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "57f32c43adc384be7a817d62a248e6781452ab8af4bdb3671653aefab94f09ed",
+    "actualTileSHA256": "55c1c4250de0364c7d61a9bc115b9fa678cd193a953cfa83658aff154406b06a",
+    "zoomSHA256": "7aaf8fd34bc6a44ed2129825bce9fbad71d022f7c6ebf3bb74a628ca584aea2b",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "C3": {
+    "status": "matched",
+    "studyBox": [
+     724,
+     724,
+     1086,
+     1086
+    ],
+    "actualBox": [
+     548,
+     420,
+     852,
+     656
+    ],
+    "feature": "Front-right kneewall pier, inlay, coping and soil lip",
+    "defects": [
+     "Study mineral face larger and bronze more mottled; current rim top smooth.",
+     "Actual mid key face has simplified corner and exposed shadow line; basal substrate is too regular and bright."
+    ],
+    "note": "Actual bronze return and mineral face physically seat; retained soil level lies below coping.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "3b5a0456f5fa5851e99480a5ab1088f5041a1cf5a8112d5fde65c57c7532ddbe",
+    "actualTileSHA256": "1f284c3ce7fdcc9ba618ce757b171a6bf1f738f8f9ac4b8de6983a4b36e893d4",
+    "zoomSHA256": "d2cec9b9ba9c229d6cab24c3d043094082fcde0bddad3568279195c31e10f07b",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   },
+   "D3": {
+    "status": "matched",
+    "studyBox": [
+     1086,
+     724,
+     1448,
+     1086
+    ],
+    "actualBox": [
+     761,
+     361,
+     975,
+     622
+    ],
+    "feature": "Right wall return, planted lip and pavement",
+    "defects": [
+     "Paving context not placed in city; fewer irregular small shoots and richer base dirt required."
+    ],
+    "note": "Returned coping encloses actual soil, and side mouldings preserve profile and heritage-neutral diamonds.",
+    "image": "bed-mid-grey.jpg",
+    "studyTileSHA256": "7d6fe4bcb5dbd8ead382514813207819acb166bc7aacb3d859690f94d46cee2b",
+    "actualTileSHA256": "e4e3b12bb89c9daa0978a1cb0dbd9f55917f0fafcf7140b2f3f02e8ffa0b2686",
+    "zoomSHA256": "c11e283eb439a9f5a60fb5e13dfeed6ce53be17040e5bae5b38e0f26210f8a3e",
+    "sourceSHA256": "4eaab5aa5f94d28041e5df7d27d14075f69b863a70417d5f29687fc994d49505"
+   }
+  }
+ }
+}

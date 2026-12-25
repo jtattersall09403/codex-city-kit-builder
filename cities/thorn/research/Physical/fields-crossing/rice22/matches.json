@@ -1,0 +1,170 @@
+{
+ "A1": {
+  "feature": "Far left rice canopy against sky",
+  "image": "eye.jpg",
+  "rect": [
+   0,
+   0.2,
+   0.255,
+   0.25
+  ],
+  "note": "Far rice now carries multiple continuous bowed golden heads; more sky holes than reference, with repeated symmetric plant profiles.",
+  "defects": [
+   "Reference mature foliage has more natural leaf splay; card shadows and gold highlights are coarse."
+  ]
+ },
+ "B1": {
+  "feature": "Gap at channel mouth and inner crop shoulder",
+  "image": "eye.jpg",
+  "rect": [
+   0.25,
+   0.2,
+   0.28,
+   0.26
+  ],
+  "note": "Fringe retains clear channel, nearly closed crown rows appear where old stock showed isolated bare stalks.",
+  "defects": [
+   "Actual grain hues brighter than study and card clumps still repetitive."
+  ]
+ },
+ "C1": {
+  "feature": "Far rice crowns across centre-right",
+  "image": "eye.jpg",
+  "rect": [
+   0.5,
+   0.2,
+   0.255,
+   0.23
+  ],
+  "note": "Overlapping heads form a continuous band of arched foliage; exact far distribution follows the registered patches.",
+  "defects": [
+   "Dark diagnostic background changes overall visibility; grain silhouettes heavily repeated."
+  ]
+ },
+ "D1": {
+  "feature": "Rice canopy behind actual rail",
+  "image": "eye.jpg",
+  "rect": [
+   0.75,
+   0.2,
+   0.25,
+   0.25
+  ],
+  "note": "Original rail retained and visible. Full crop crown now extends horizontally behind it.",
+  "defects": [
+   "Target canopy more irregular, with gentler green edges."
+  ]
+ },
+ "A2": {
+  "feature": "Crop roots at bare bank shoulder",
+  "image": "eye.jpg",
+  "rect": [
+   0,
+   0.32,
+   0.26,
+   0.42
+  ],
+  "note": "Fuller foreground plant mass and base contacts. Bank is unchanged context.",
+  "defects": [
+   "Target earth is damp brown; actual unchanged earth muted ochre, and grain heads chunky."
+  ]
+ },
+ "B2": {
+  "feature": "Bridge and crop fringe",
+  "image": "eye.jpg",
+  "rect": [
+   0.275,
+   0.34,
+   0.275,
+   0.38
+  ],
+  "note": "Crop kept off bridge and channel. Actual near and far grain profiles remain clear.",
+  "defects": [
+   "New canopy significantly denser. Reference smaller individual seed shapes and more visible leaf bends."
+  ]
+ },
+ "C2": {
+  "feature": "Crossing aperture and bowed seed heads",
+  "image": "eye.jpg",
+  "rect": [
+   0.5,
+   0.36,
+   0.28,
+   0.38
+  ],
+  "note": "Aperture remains open, depth ordering clear; foreground card planes carry long bowed crop profiles.",
+  "defects": [
+   "Repeated tightly arrayed seed clusters create coarse golden pattern."
+  ]
+ },
+ "D2": {
+  "feature": "Channel side and rooted foliage",
+  "image": "eye.jpg",
+  "rect": [
+   0.75,
+   0.36,
+   0.25,
+   0.46
+  ],
+  "note": "Crop roots and real ditch clearance preserved, nearest seed head now full.",
+  "defects": [
+   "Study shows less symmetric spray, more varied green-gold and clear wet bank."
+  ]
+ },
+ "A3": {
+  "feature": "Hanging grains and arched blades at foreground left",
+  "image": "close.jpg",
+  "rect": [
+   0.01,
+   0.02,
+   0.48,
+   0.5
+  ],
+  "note": "Alpha cutout preserves repeated smooth bow, full branch silhouettes. Overlapping near card panels remain visible at close scale.",
+  "defects": [
+   "Grains markedly fuller, now too thick and tightly repeated. Fine veins less natural than study."
+  ]
+ },
+ "B3": {
+  "feature": "Dense stem bundles and downward bowed panicles",
+  "image": "close.jpg",
+  "rect": [
+   0.15,
+   0.28,
+   0.47,
+   0.63
+  ],
+  "note": "Rooted planes support many hanging heads with clear arch silhouettes but flat profile edges.",
+  "defects": [
+   "Lush and mature; repeated scroll-like grain clusters and planar faces visible, scale of kernels too large."
+  ]
+ },
+ "C3": {
+  "feature": "Root bearing in wet soil and curved hanging crop",
+  "image": "close.jpg",
+  "rect": [
+   0.38,
+   0.35,
+   0.43,
+   0.65
+  ],
+  "note": "Multiple true roots and culm heels touch ground. Root-adjacent alpha edges flatter than reference.",
+  "defects": [
+   "Damp roots have dark ochre stems but no authored soil/root litter."
+  ]
+ },
+ "D3": {
+  "feature": "Splayed narrow leaves and overhanging seed branches",
+  "image": "close.jpg",
+  "rect": [
+   0.6,
+   0.33,
+   0.4,
+   0.67
+  ],
+  "note": "Bowed silhouettes and overlapped heads, rear cutout seam and planar blades visible.",
+  "defects": [
+   "Reference finer smooth taper and more irregular slender grains."
+  ]
+ }
+}

@@ -26,6 +26,12 @@ class TestWalked(unittest.TestCase):
     def test_what_nobody_reaches_is_left(self):
         roof=dict(name='roof',drawn=level(0,0,10,8,6)); island=dict(name='island',drawn=level(20,0,30,8,0))
         self.assertEqual(walked.check([yard(),roof,island],SEED),[])
+    def test_a_roof_whose_solid_hangs_lower_than_it_is_drawn_is_named(self):
+        roof=dict(name='roof',drawn=box(0,0,2.2,10,8,3),solid=box(0,0,1.6,10,8,3))
+        P=walked.report([yard(),roof],SEED)[0]
+        self.assertEqual([r[0] for r in walked.low([yard(),roof],P)],['roof']); self.assertTrue(any('hangs' in r for r in walked.check([yard(),roof],SEED)))
+        self.assertEqual(walked.low([yard(),dict(roof,solid=box(0,0,2.2,10,8,3))],P),[])
+        post=dict(name='post',drawn=box(4.9,3.9,0,5.1,4.1,3),solid=box(4.6,3.6,0,5.4,4.4,3)); self.assertEqual(walked.low([yard(),post],P),[])
     def test_a_wall_stops_the_walk(self):
         wall=dict(name='wall',drawn=box(9.9,-1,-1,10.1,9,3),solid=box(9.9,-1,-1,10.1,9,3)); behind=dict(name='behind',drawn=level(10,0,16,8,0))
         self.assertEqual(walked.check([yard(),wall,behind],SEED),[])

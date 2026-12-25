@@ -1,0 +1,77 @@
+{
+ "revision": "88bd42e750604a6b4e061170da50190796adadb2aad47e988e6d47073f1e16bd",
+ "streams": {
+  "0": {
+   "stock": {
+    "samples": 84,
+    "maximumGapMm": -1.9541531801223755,
+    "maximumSinkMm": 14.028299331665039,
+    "positiveGaps": 0,
+    "worstXY": [
+     2.657,
+     -1.215
+    ],
+    "floorAtWorst": -3.725290298461914e-09
+   },
+   "dense": {
+    "samples": 3038,
+    "maximumGapMm": -0.3207884728908539,
+    "maximumSinkMm": 14.109127044677734,
+    "positiveGaps": 0,
+    "worstXY": [
+     3.097625,
+     -1.8350000000000002
+    ],
+    "floorAtWorst": 3.725290298461914e-09
+   }
+  },
+  "1": {
+   "stock": {
+    "samples": 84,
+    "maximumGapMm": -1.6762242317199707,
+    "maximumSinkMm": 13.931296348571777,
+    "positiveGaps": 0,
+    "worstXY": [
+     2.657,
+     -1.165
+    ],
+    "floorAtWorst": -3.725290298461914e-09
+   },
+   "dense": {
+    "samples": 3038,
+    "maximumGapMm": -0.5614124536514282,
+    "maximumSinkMm": 14.02743148803711,
+    "positiveGaps": 0,
+    "worstXY": [
+     3.097625,
+     -1.8350000000000002
+    ],
+    "floorAtWorst": -3.725290298461914e-09
+   }
+  },
+  "collision": {
+   "stock": {
+    "samples": 84,
+    "maximumGapMm": -1.584645390510559,
+    "maximumSinkMm": 1.5846527814865112,
+    "positiveGaps": 0,
+    "worstXY": [
+     2.657,
+     -1.165
+    ],
+    "floorAtWorst": -3.725290298461914e-09
+   },
+   "dense": {
+    "samples": 3038,
+    "maximumGapMm": -1.584645390510559,
+    "maximumSinkMm": 1.5846527814865112,
+    "positiveGaps": 0,
+    "worstXY": [
+     2.657,
+     -1.085
+    ],
+    "floorAtWorst": -3.725290298461914e-09
+   }
+  }
+ }
+}

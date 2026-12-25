@@ -224,6 +224,8 @@ def check_fabrication(city, fabrication):
         check(('fired' if fired else 'clay') in spans and (not fired or 'clay' not in spans),
               'Distant roof material changed', name)
     check(leaf_transfer.enabled(city) == fabrication['exteriorLeafcards'], 'Leaf card selection changed')
+    if 'ricecards' in leaf_transfer.active(city) or 'cutoutMaterials' in fabrication:
+        check(sorted(leaf_transfer.active(city))==fabrication.get('cutoutMaterials'), 'Cutout material selection changed')
 
 
 def mesh_prefix(namespace, shell=None):
@@ -242,7 +244,7 @@ def emit(directory, expected, output, writer, namespace, origin, shell=None, *, 
     models = {}
     textures = set()
     prefix = mesh_prefix(namespace, shell)
-    with leaf_transfer.bindings(leaf_transfer.enabled(city)):
+    with leaf_transfer.bindings(leaf_transfer.active(city)):
         for stem in sorted(used):
             name, scale, preset = variants[stem]
             piece = city['pieces'][name]

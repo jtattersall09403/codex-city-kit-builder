@@ -1,0 +1,685 @@
+{
+  "packedStock": {
+    "independent": [
+      "MothBar"
+    ],
+    "origin": [
+      8192,
+      8192
+    ],
+    "limit": 2000,
+    "span": 10,
+    "clusters": 13,
+    "assemblies": 6,
+    "before": {
+      "objects": 44,
+      "boxes": 433,
+      "sockets": 72,
+      "shapes0": 232,
+      "triangles0": 233959,
+      "shapes1": 228,
+      "triangles1": 24984
+    },
+    "after": {
+      "objects": 26,
+      "boxes": 433,
+      "sockets": 72,
+      "shapes0": 143,
+      "triangles0": 233959,
+      "shapes1": 139,
+      "triangles1": 24984
+    },
+    "bytes": 12035616
+  },
+  "lod": {
+    "note": "Object LOD candidates. Lay LOD/meshes over Data/meshes for the LOD generator run only.",
+    "levels": [
+      {
+        "level": 4,
+        "budget": 9327,
+        "fits": true,
+        "worst": 9055,
+        "massing": [
+          [
+            12,
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "level": 8,
+        "budget": 14263,
+        "fits": true,
+        "worst": 8189,
+        "massing": [
+          [
+            12,
+            2,
+            4
+          ],
+          [
+            12,
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "smallUnits": 512,
+    "models": 9,
+    "files": 18,
+    "triangles": {
+      "4": 4386,
+      "8": 3906
+    },
+    "meshes": [
+      {
+        "mesh": "ARGGidFixed2f867b105a350474",
+        "references": 3,
+        "members": 2,
+        "kept": 2,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidFixed2f867b105a350474_lod_0.nif",
+            "triangles": 400
+          },
+          {
+            "level": 8,
+            "file": "ARGGidFixed2f867b105a350474_lod_1.nif",
+            "triangles": 352
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidFixed73269d9dc39f2326",
+        "references": 3,
+        "members": 3,
+        "kept": 3,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidFixed73269d9dc39f2326_lod_0.nif",
+            "triangles": 600
+          },
+          {
+            "level": 8,
+            "file": "ARGGidFixed73269d9dc39f2326_lod_1.nif",
+            "triangles": 528
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidFixedb0704b43ea2abe02",
+        "references": 2,
+        "members": 2,
+        "kept": 2,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidFixedb0704b43ea2abe02_lod_0.nif",
+            "triangles": 334
+          },
+          {
+            "level": 8,
+            "file": "ARGGidFixedb0704b43ea2abe02_lod_1.nif",
+            "triangles": 318
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidFixedf3277ee1e5442227",
+        "references": 2,
+        "members": 3,
+        "kept": 3,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidFixedf3277ee1e5442227_lod_0.nif",
+            "triangles": 600
+          },
+          {
+            "level": 8,
+            "file": "ARGGidFixedf3277ee1e5442227_lod_1.nif",
+            "triangles": 528
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidFixedfb5128737d2df0db",
+        "references": 2,
+        "members": 2,
+        "kept": 2,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidFixedfb5128737d2df0db_lod_0.nif",
+            "triangles": 334
+          },
+          {
+            "level": 8,
+            "file": "ARGGidFixedfb5128737d2df0db_lod_1.nif",
+            "triangles": 318
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidMothEast",
+        "references": 1,
+        "members": 1,
+        "kept": 1,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidMothEast_lod_0.nif",
+            "triangles": 397
+          },
+          {
+            "level": 8,
+            "file": "ARGGidMothEast_lod_1.nif",
+            "triangles": 357
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidMothTower",
+        "references": 4,
+        "members": 1,
+        "kept": 1,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidMothTower_lod_0.nif",
+            "triangles": 467
+          },
+          {
+            "level": 8,
+            "file": "ARGGidMothTower_lod_1.nif",
+            "triangles": 453
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidMothWatch",
+        "references": 1,
+        "members": 1,
+        "kept": 1,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidMothWatch_lod_0.nif",
+            "triangles": 927
+          },
+          {
+            "level": 8,
+            "file": "ARGGidMothWatch_lod_1.nif",
+            "triangles": 773
+          }
+        ]
+      },
+      {
+        "mesh": "ARGGidMothWater",
+        "references": 1,
+        "members": 1,
+        "kept": 1,
+        "levels": [
+          {
+            "level": 4,
+            "file": "ARGGidMothWater_lod_0.nif",
+            "triangles": 327
+          },
+          {
+            "level": 8,
+            "file": "ARGGidMothWater_lod_1.nif",
+            "triangles": 279
+          }
+        ]
+      }
+    ]
+  },
+  "decoded": {
+    "ARGGidFixed2f867b105a350474_lod_0.nif": {
+      "triangles": 400,
+      "lo": [
+        -280.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        280.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "fce3db64dbdee5f392511b4913c74fdd147edc650641fe8dad25933ff74d71dd",
+      "bytes": 36984
+    },
+    "ARGGidFixed2f867b105a350474_lod_1.nif": {
+      "triangles": 352,
+      "lo": [
+        -280.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        280.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "f5353cecaefcee15e07f68a60f73b23360ead861dbd8bb772eef0a899bb0575c",
+      "bytes": 32664
+    },
+    "ARGGidFixed73269d9dc39f2326_lod_0.nif": {
+      "triangles": 600,
+      "lo": [
+        -420.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        420.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "42e18a3d3e95d3a808e658efc7dea3739583e0fd6e16595af60f73c5896d23a4",
+      "bytes": 54984
+    },
+    "ARGGidFixed73269d9dc39f2326_lod_1.nif": {
+      "triangles": 528,
+      "lo": [
+        -420.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        420.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "9b4b7a8b25889da401629a43d40c692aba986d219396b79fefaa9c5494a09529",
+      "bytes": 48504
+    },
+    "ARGGidFixedb0704b43ea2abe02_lod_0.nif": {
+      "triangles": 334,
+      "lo": [
+        -245.1725311279297,
+        -75.68338775634766,
+        -148.24928283691406
+      ],
+      "hi": [
+        245.12744140625,
+        71.4538345336914,
+        434.1358642578125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "0f06b14f297300d08fbda4d5930f0d50acee8dd6640a43468b5f21223fb27cd0",
+      "bytes": 31044
+    },
+    "ARGGidFixedb0704b43ea2abe02_lod_1.nif": {
+      "triangles": 318,
+      "lo": [
+        -245.1725311279297,
+        -75.68338775634766,
+        -148.24928283691406
+      ],
+      "hi": [
+        245.12744140625,
+        71.4538345336914,
+        434.1358642578125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "eb0a494571637287f7a886e036fd63b9586fee2fdbfa96c981b206ee5f18b98b",
+      "bytes": 29604
+    },
+    "ARGGidFixedf3277ee1e5442227_lod_0.nif": {
+      "triangles": 600,
+      "lo": [
+        -420.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        420.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "55a7ea8913ddebcc2e4bb4cd17d1168ed064976ecc2e0985a65f5d7807f02faa",
+      "bytes": 54984
+    },
+    "ARGGidFixedf3277ee1e5442227_lod_1.nif": {
+      "triangles": 528,
+      "lo": [
+        -420.1916809082031,
+        -75.61585998535156,
+        -148.2957763671875
+      ],
+      "hi": [
+        420.11602783203125,
+        71.46978759765625,
+        434.0027160644531
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "d112d0b981cf3518ec3a050a3d0819270e7f511277821792b5e323f04c452f9f",
+      "bytes": 48504
+    },
+    "ARGGidFixedfb5128737d2df0db_lod_0.nif": {
+      "triangles": 334,
+      "lo": [
+        -245.1725311279297,
+        -75.68338775634766,
+        -148.24928283691406
+      ],
+      "hi": [
+        245.12744140625,
+        71.4538345336914,
+        434.1358642578125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "7eee59b4f70c73d5b77f53dfbbbc59425b3ddbc99c7721a14c6339adf910edcc",
+      "bytes": 31044
+    },
+    "ARGGidFixedfb5128737d2df0db_lod_1.nif": {
+      "triangles": 318,
+      "lo": [
+        -245.1725311279297,
+        -75.68338775634766,
+        -148.24928283691406
+      ],
+      "hi": [
+        245.12744140625,
+        71.4538345336914,
+        434.1358642578125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "06a11f1f3e1590ddab495629dcc1cde67853148be3cef8b5bc4e42150f86f4d2",
+      "bytes": 29604
+    },
+    "ARGGidMothEast_lod_0.nif": {
+      "triangles": 397,
+      "lo": [
+        -423.7062683105469,
+        -94.1171875,
+        -140.14649963378906
+      ],
+      "hi": [
+        423.6678161621094,
+        94.10723114013672,
+        581.4190673828125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "1fbe6c999740baa2e0c443a2e129a507ad2880531f5618e437f9163cba89e842",
+      "bytes": 36714
+    },
+    "ARGGidMothEast_lod_1.nif": {
+      "triangles": 357,
+      "lo": [
+        -423.7062683105469,
+        -94.1171875,
+        -140.14649963378906
+      ],
+      "hi": [
+        423.6678161621094,
+        94.10723114013672,
+        581.4190673828125
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "9118f9014a7ff840e6cde0102ccc3358b6fc437b82951fd814e0885cb5ddaf32",
+      "bytes": 33114
+    },
+    "ARGGidMothTower_lod_0.nif": {
+      "triangles": 467,
+      "lo": [
+        -169.09205627441406,
+        -168.80963134765625,
+        -157.76589965820312
+      ],
+      "hi": [
+        169.05487060546875,
+        168.96002197265625,
+        588.4901733398438
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "ade7c33647d8ab2c541a6b1bde546211d1bd8c890e2b2a9f7b0bec057d8a11bd",
+      "bytes": 43014
+    },
+    "ARGGidMothTower_lod_1.nif": {
+      "triangles": 453,
+      "lo": [
+        -169.09205627441406,
+        -168.80963134765625,
+        -157.76589965820312
+      ],
+      "hi": [
+        169.05487060546875,
+        168.96002197265625,
+        588.4901733398438
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "20377a33eaf74dc82430522c54d96ecd313917d56b75ed66caef9b1dc21b6491",
+      "bytes": 41754
+    },
+    "ARGGidMothWatch_lod_0.nif": {
+      "triangles": 927,
+      "lo": [
+        -423.6820373535156,
+        -235.9893035888672,
+        -140.12496948242188
+      ],
+      "hi": [
+        423.6329345703125,
+        165.52963256835938,
+        650.2877807617188
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "edb0eb932aa832bf7ae22860f0090aa341c16e9b554b2fee7ad2831ecf8fa368",
+      "bytes": 85137
+    },
+    "ARGGidMothWatch_lod_1.nif": {
+      "triangles": 773,
+      "lo": [
+        -423.6820373535156,
+        -235.9893035888672,
+        -140.12496948242188
+      ],
+      "hi": [
+        423.6329345703125,
+        165.52963256835938,
+        650.2877807617188
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "02763e390a4f8b197f0496b3fe06b6cfdc8455d6abff72a16a3cc8bcc9acbf3d",
+      "bytes": 71277
+    },
+    "ARGGidMothWater_lod_0.nif": {
+      "triangles": 327,
+      "lo": [
+        -283.565673828125,
+        -94.08867645263672,
+        -140.07994079589844
+      ],
+      "hi": [
+        283.67694091796875,
+        94.16278076171875,
+        467.2901306152344
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "a91d35b32885e8de32c26aa77ae9395f76f660366aa13709b06df08f1e090633",
+      "bytes": 30414
+    },
+    "ARGGidMothWater_lod_1.nif": {
+      "triangles": 279,
+      "lo": [
+        -283.565673828125,
+        -93.98562622070312,
+        -140.07994079589844
+      ],
+      "hi": [
+        283.67694091796875,
+        94.00223541259766,
+        467.2901306152344
+      ],
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "sha256": "8649a2a82fb175910beb9ad2694dac4bf606dd1a7f8724d9ed96e83ff499fcbb",
+      "bytes": 26094
+    }
+  },
+  "bar": {
+    "modularRow": 40,
+    "packedRow": 23,
+    "mesh": "ARGGidMothBar",
+    "group": [
+      40
+    ],
+    "noWorldReference": true
+  },
+  "levelBudgets": [
+    {
+      "level": 4,
+      "budget": 9327,
+      "fits": true,
+      "worst": 9055,
+      "massing": [
+        [
+          12,
+          3,
+          6
+        ]
+      ],
+      "choice": {
+        "MothBay": [
+          12,
+          3
+        ],
+        "MothEast": [
+          12,
+          3
+        ],
+        "MothReturn": [
+          12,
+          3
+        ],
+        "MothTower": [
+          12,
+          3
+        ],
+        "MothWatch": [
+          12,
+          3
+        ],
+        "MothWater": [
+          12,
+          3
+        ]
+      },
+      "blocks": {
+        "0,0": 9055
+      }
+    },
+    {
+      "level": 8,
+      "budget": 14263,
+      "fits": true,
+      "worst": 8189,
+      "massing": [
+        [
+          12,
+          2,
+          4
+        ],
+        [
+          12,
+          1,
+          2
+        ]
+      ],
+      "choice": {
+        "MothBay": [
+          12,
+          2
+        ],
+        "MothEast": [
+          12,
+          1
+        ],
+        "MothReturn": [
+          12,
+          2
+        ],
+        "MothTower": [
+          12,
+          2
+        ],
+        "MothWatch": [
+          12,
+          1
+        ],
+        "MothWater": [
+          12,
+          2
+        ]
+      },
+      "blocks": {
+        "0,0": 8189
+      }
+    }
+  ]
+}

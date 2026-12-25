@@ -1,0 +1,39 @@
+{
+  "units": "Linear diffuse response at unit strength. Each profile sets surface deposit, foot, runoff, upward dust, then RGB transmission. Lighting stays independent.",
+  "seams": {"SiltWay0": 4.0, "SiltWay1": 4.0},
+  "profiles": {
+    "dres":     [0.24, 0.87, 0.70, 0.13, 0.29, 0.28, 0.21],
+    "tsonac":   [0.32, 0.94, 0.82, 0.11, 0.22, 0.28, 0.21],
+    "street":   [0.32, 0.83, 0.67, 0.19, 0.29, 0.26, 0.19],
+    "fort":     [0.35, 0.79, 0.74, 0.22, 0.26, 0.25, 0.20],
+    "port":     [0.40, 0.97, 0.87, 0.09, 0.19, 0.24, 0.17],
+    "reed":     [0.34, 0.88, 0.66, 0.13, 0.25, 0.27, 0.19],
+    "paving":   [0.39, 0.26, 0.47, 0.31, 0.37, 0.25, 0.17],
+    "cartMud":  [0.54, 0.53, 0.57, 0.43, 0.30, 0.19, 0.12],
+    "runoff":   [0.58, 0.63, 0.81, 0.20, 0.23, 0.24, 0.15],
+    "interior": [0.17, 0.37, 0.05, 0.23, 0.33, 0.30, 0.24]
+  },
+  "materials": {
+    "amber": [0.0, 0.0],
+    "shadow": [0.0, 0.0],
+    "bronze": [0.48, -0.39],
+    "glaze": [0.44, -0.29],
+    "ochre": [1.05, -0.24],
+    "plaster": [1.08, -0.14],
+    "earth": [1.70, 1.0],
+    "setts": [1.12, 0.45],
+    "wash": [0.94, -0.18]
+  },
+  "default": "street",
+  "skip": ["Leaf"],
+  "rules": [
+    ["Street surfaces|Paving", "paving"],
+    ["Tsonac", "tsonac"],
+    ["Dres|Velothi|^(Riana|SaintRoris|ConclaveOne|GuildGranary|Cardruhn(Stall)?|TearFactors|Ulvarys|Canal19|Canal25|ThornPalace)$", "dres"],
+    ["^(Survey|Reed bank|Bank woodland|Field Hist|Way lights)$", "clean"],
+    ["^(Thorn wharf|Saltrice Queen|Thornmoth (jetty|watch boat)|Quay|Inlet|Ferry|Hide quay|Rain gullies|DockTavern|Sluice)$", "port"],
+    ["^(Moth|Thornmoth|Old wall|Rampart|Postern|Gatehouse|Drill pavement|East gate|Block practice|Quartermaster)", "fort"],
+    ["^(Reed|Field[0-9]|Canal[0-9]|WestForge|ResinShop|HideStore|TwoLanterns)", "reed"]
+  ],
+  "roomRules": [[".", "interior"]]
+}

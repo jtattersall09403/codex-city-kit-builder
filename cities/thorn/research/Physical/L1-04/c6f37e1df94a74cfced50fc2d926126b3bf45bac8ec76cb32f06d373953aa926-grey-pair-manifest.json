@@ -1,0 +1,766 @@
+{
+  "study": {
+    "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/study.jpg",
+    "sha256": "cc57f963098f835a92c29e50555938d4cb07f6b613ac6a5180e462f9d52240e3",
+    "file": "sources/cc57f963098f835a92c29e50555938d4cb07f6b613ac6a5180e462f9d52240e3.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "850d3e306685ea6da5d4df67bcc90c15170f12f8f0918fc0403620d42c5eac1f"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Far-left background and sliver of left crown",
+      "note": "The study includes only the leftmost crown sliver at lower edge. Candidate retains the crown edge; no subject elsewhere. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.0,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "dd333b8080c6b580e9a8544b8db70dbee3b0c6bbbd50e08d778f1e943866b76c"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0f9648941e72b951b82c83e7b3599beb120e9729d1a952952f290c61530df2d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "42508c8822a873088673c83c31f0a84184c09f0993e125a0486706f1a692fb24"
+      }
+    },
+    "B1": {
+      "feature": "Tower and Watch gate crown edges",
+      "note": "At the bottom edge of this cell the generated tower crenel tops and Watch upper fin meet the sky. Candidate retains the spaced crenels. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.25,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f08b92e36dc6a15fe58893977c6254df7f2e40634d514c477e87e4c6d0881f9b"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        0,
+        800,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "910620dfb9dafa05d687503b702ce187e24aa5653e0c1176a5fec36d319be706"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "2d4f54e54d9702603071210e3e15f5d71d8ffc125a0cf1a9dfd6651897eb575b"
+      }
+    },
+    "C1": {
+      "feature": "Watch right-side crown edge",
+      "note": "The crown right fin projects into bottom edge of the study tile; same in candidate. Full gap above its deck remains. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.5,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "c7ba7d0054284e7becf15b8c590ae1dabfca142fb425a2be3fcad106752a0a65"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "cff4e1d505d2429aef5e956fce0b588c4363af1bb6f3bbbd486c192819e45028"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "7787866ba3c626af7d271a1881eefb7a534df09ed5e82848d6886a74e12a4954"
+      }
+    },
+    "D1": {
+      "feature": "Empty background",
+      "note": "Sky only in both study and actual crop. No architecture to grade. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.75,
+        0.0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f004a370f3519efe8b90b9db9f3712fd84c0fbbe77d5acd26570ca5877cc5f0e"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "08369b70648e054cd0ac8567613ae2378e23a7a22c21796b1dccee738d693c84"
+      }
+    },
+    "A2": {
+      "feature": "MothTower left edge, projecting cornice and wet base ledge",
+      "note": "The candidate retains measured ledges and vertical left profile. Near slit and alternating dressed quoins are omitted at world distance. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [
+        "near-cut relief simplified",
+        "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+      ],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.0,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "644d94682d6d4fd81323c5dadbee8479f82383c53619063085ea53a0a0dc7bd9"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        400,
+        400,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "54b4a56cc440a054c3a1a48bc4ceb3538b3abec4660541ab6cdc3c1b30fe0689"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "277ed7d12f6531e161236370917110a77bb4507666b6940d6a3396c45a1b8e5e"
+      }
+    },
+    "B2": {
+      "feature": "MothTower and Watch hoarding",
+      "note": "Left stock stepped crown and shaft reflect measured profile. Candidate restores narrower body, vertical base staining and ledge. Slit detail and alternating quoins remain simplified; horizontal stone course appears greatly coarser. Hoarding projects at correct left side, visible angled roof and lower bracket. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [
+        "near-cut relief simplified",
+        "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+      ],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.25,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3ea84d8cc03af1f15b379e27fdc1496ba7207598ffa4cd5b329e0e675b220abd"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        400,
+        800,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "57446d73e40c9360c71ff3421ab8c2960ca2bd2833e26be4cd47a2c3cf78e01d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "cb86c463afbb957c0c5005eb480f3966a44e949851d701949d3056af38068a29"
+      }
+    },
+    "C2": {
+      "feature": "MothWatch side body, MothBay end profile",
+      "note": "Watch width tapers to the measured side shape, separate fin and open elevated gap preserved, vertical dirt/stone transition at base. MothBay side shoulder and isolated outer battlement match; source decorative courses are simplified and texture size increases at world LOD. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [
+        "near-cut relief simplified",
+        "shallow side band breaks retained; a few narrow line artefacts at contour transitions"
+      ],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "10f029a15d3e1c5b4f6583ff262377f643496f60750befc3f84b93d9c97c6142"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        400,
+        1200,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "b65a644ee6f2a9e2b35950103bd7f2bfe08f602c4806269c02ffacf08f0f2eb5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "0be801e1223d94a35f83cf0ca3aca3c25eb9bc026e0053f5a919ea3936765e81"
+      }
+    },
+    "D2": {
+      "feature": "Empty right background",
+      "note": "Empty sky beyond the MothBay end silhouette; no built feature. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.75,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d6ae75d388082fbcb7e041586bf3721fa568be97a1ec719d75a39e06c8128a91"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        400,
+        1600,
+        800
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "7889d5eee84a37d00b6330de68aefcfda0948c778c8883d5bd03be0e7a582ab1"
+      }
+    },
+    "A3": {
+      "feature": "MothTower low left base edge",
+      "note": "Only the lower left splash-band margin crosses the cell top. Candidate preserves measured plinth and vertical base stains. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.0,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "6bdb2200e7503a5f1eb1d1e7d7a855b230a4e8ecdb3a573ef79ea3c1801daf36"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        800,
+        400,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "2dbd27bdd73dce9843c8423132546a28214b3386c13aa1b6815d490f521c350d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "6b0b7b00fbdfc5f26c33788a4aba0453bc90783346049896e403697a49c749ee"
+      }
+    },
+    "B3": {
+      "feature": "Tower base and Watch base left",
+      "note": "Matching foot projection and plinth margins retained. Candidate dirt direction corrected from prior horizontal streaks; no full-resolution stone joint fidelity claimed. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.25,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "579e3075a9b448fce628bee48429b37f89b14d5e2d6adb53d662abefaabee46d"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        800,
+        800,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "db8f2260edb6a25219b21a31e1cdceb1b7b9d1bf164b859d2a5387ce37e5888e"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "28d3362504f0ce77c58d25b62453ea7d6da81ec8e98ed0bc83c495567919471d"
+      }
+    },
+    "C3": {
+      "feature": "Watch base and MothBay floor-side foot",
+      "note": "Both lower footprints remain distinct and stepped. Candidate continuous splash reduces old material separation seam and side bulge. Bay shadow conceals small vertical texture detail. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.5,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "156b3772a8da2191aa5bcfc5c64f3bf2bfaa92225672953acbb35930e0b3b851"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        800,
+        1200,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "deeef4572f79a5fcdd0aff24599992686cd8683a2b95da344d0a75198f3d26c2"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "340c131360b722922f9a713797dd7f04847d2bab0ff684df0feab6b92d5a052e"
+      }
+    },
+    "D3": {
+      "feature": "Empty lower-right background",
+      "note": "No architecture in study or actual. Grey pass assesses physical outer profile and face joins; no weathering credit.",
+      "defects": [],
+      "image": "candidate-lod4-end-grey.jpg",
+      "rect": [
+        0.75,
+        0.6666666666666666,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b7eebede3c8d527f67b73ebaa9ecdd029496f7aa076c27bc3d2e690f997d5673"
+      },
+      "source": {
+        "path": "/tmp/thornfort-side19/publish/cities/thorn/research/Physical/fort-stock/world-lod-side/candidate-lod4-end-grey.jpg",
+        "sha256": "657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94",
+        "file": "sources/657fe662f1f9bea0ba7847386b10526b194287fc44cb2cb04a7aef59e6cdfb94.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        800,
+        1600,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "17156772b36f9debe0e55b8e3f73feedc47e7ea8647bf974077b93bfe765eb9a"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

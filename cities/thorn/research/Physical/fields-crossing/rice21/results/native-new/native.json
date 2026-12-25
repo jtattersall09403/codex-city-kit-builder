@@ -1,0 +1,1254 @@
+{
+ "scope": "Dry noninteractive static crop, exact real NIFs from reviewed opaque mesh and opt-in existing masked leaf atlas. No native harvest refs or engine verification.",
+ "writer": "b387aa0118abc4bced80afeff7ab9553a83864a02853e6634e19c3c5cddc88fd",
+ "decoder": "64f42f460906bedd087c103e4384c4b2d93929ced28d20260f94839e7b84ce6f",
+ "source": "147313ae3fca609a620eb154e685aac3c1d7d976496d5edfe43bc81c0c5320b0",
+ "review": "d40ed2bb9a76bfa3da3033362ab0567a8e196a01e5dfd2454f796fa0a322c822",
+ "variants": {
+  "primary": {
+   "atlas": {
+    "city.json": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+    "city0.bin": "67c3f3988e664c8b0944ea848fdb368cba2ad95a262829f21e2565fbc8b3618f",
+    "city1.bin": "58ef7b5eae5e4312a835f65e14b7a34d0c8e6ec1f12a1fcc5bb27ef636937c4f"
+   },
+   "stock": "Saltrice",
+   "canonical": "Saltrice",
+   "patch": {
+    "nx": 9,
+    "ny": 7,
+    "pitch": 0.55,
+    "reserves": []
+   },
+   "nativeStaticOnly": true,
+   "maskedLeaves": false,
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street.nif",
+      "digest": "905dabd400312882f1685d20580f17cbf4188b7988c84aa6adb438e4e435d38c",
+      "bytes": 2981969,
+      "triangles": 38808,
+      "parts": {
+       "leaf": 9568,
+       "moss": 1896,
+       "rush": 3152,
+       "straw": 24192
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003921591066846641,
+       "uvRepeat": 0.0002269744873046875,
+       "rgb": 0,
+       "tangentDotNormal": 0.008012302960399786
+      },
+      "shaders": [
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "moss",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 5.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.2199999988079071,
+        "textures": [
+         "textures\\Argonia\\Gideon\\moss.dds",
+         "textures\\Argonia\\Gideon\\moss_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 5,
+      "vertices": 85846,
+      "minHalfUVArea2": 8.940696716308594e-06
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.031796786934137344,
+       -0.026103077456355095
+      ],
+      "bounds": [
+       [
+        -2.565732717514038,
+        -2.03450083732605,
+        -0.031796786934137344
+       ],
+       [
+        2.5534095764160156,
+        2.0292227268218994,
+        0.880219042301178
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 38808
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street_lod_0.nif",
+      "digest": "479c3733098a13ee5443f8cd25e297eee2bb7da6ee846b49cb930f27d16d8011",
+      "bytes": 781628,
+      "triangles": 8972,
+      "parts": {
+       "leaf": 3024,
+       "rush": 1140,
+       "straw": 4808
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003921438432207269,
+       "uvRepeat": 0.0002269744873046875,
+       "rgb": 0,
+       "tangentDotNormal": 0.006105344098423671
+      },
+      "shaders": [
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 3,
+      "vertices": 22702,
+      "minHalfUVArea2": 2.883397974073887e-05
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.03183600679039955,
+       -0.025864657014608383
+      ],
+      "bounds": [
+       [
+        -2.565728187561035,
+        -1.9829033613204956,
+        -0.03183600679039955
+       ],
+       [
+        2.553405284881592,
+        1.9805439710617065,
+        0.8802120685577393
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 8972
+     }
+    }
+   }
+  },
+  "alternate": {
+   "atlas": {
+    "city.json": "48f2cd71531857cb31eb2200e9aaab559650b6e39b9d03b158b3e2cc1950d5f3",
+    "city0.bin": "ffae56fd306b0bcba5d9a8af8bae34076f034e0a8511111086d8562b21b5ac3e",
+    "city1.bin": "abc7b7b36aa896c2d0520cd571ca791bd6d6cc75306bda1cd4c4c2cbb9d0b48f"
+   },
+   "stock": "ThornSaltrice",
+   "canonical": "ThornSaltrice",
+   "patch": {
+    "nx": 6,
+    "ny": 5,
+    "pitch": 0.55,
+    "reserves": [
+     [
+      0.0,
+      0.0,
+      0.48
+     ],
+     [
+      0.82,
+      -0.54,
+      0.48
+     ]
+    ]
+   },
+   "nativeStaticOnly": true,
+   "maskedLeaves": false,
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street.nif",
+      "digest": "8f61dd780f4bf534648dff36772eafd77ce0aa8cedf7f654503b0c5f69ed8696",
+      "bytes": 758425,
+      "triangles": 9856,
+      "parts": {
+       "leaf": 2432,
+       "moss": 480,
+       "rush": 800,
+       "straw": 6144
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.0039216787207361214,
+       "uvRepeat": 0.00021409988403320312,
+       "rgb": 0,
+       "tangentDotNormal": 0.008073817762399071
+      },
+      "shaders": [
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "moss",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 5.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.2199999988079071,
+        "textures": [
+         "textures\\Argonia\\Gideon\\moss.dds",
+         "textures\\Argonia\\Gideon\\moss_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 4,
+      "vertices": 21800,
+      "minHalfUVArea2": 9.589828550815582e-06
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.030411580577492714,
+       -0.026592018082737923
+      ],
+      "bounds": [
+       [
+        -1.7309134006500244,
+        -1.508399248123169,
+        -0.030411580577492714
+       ],
+       [
+        1.7500662803649902,
+        1.5101842880249023,
+        0.8659461736679077
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6134462410957565
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.6940302349433553
+       ]
+      ],
+      "triangles": 9856
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street_lod_0.nif",
+      "digest": "6a6080ce12e4f001a8a34291bd32235a5ff1d510cfef179384c49b03d43704dc",
+      "bytes": 203116,
+      "triangles": 2324,
+      "parts": {
+       "leaf": 768,
+       "rush": 300,
+       "straw": 1256
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003920273453581591,
+       "uvRepeat": 0.00021409988403320312,
+       "rgb": 0,
+       "tangentDotNormal": 0.005828527489427027
+      },
+      "shaders": [
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 3,
+      "vertices": 5870,
+      "minHalfUVArea2": 2.9355986043810844e-05
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.030417241156101227,
+       -0.026396440342068672
+      ],
+      "bounds": [
+       [
+        -1.701696515083313,
+        -1.508401870727539,
+        -0.030417241156101227
+       ],
+       [
+        1.7313750982284546,
+        1.51018488407135,
+        0.8659402132034302
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6477592520347029
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8483342717157193
+       ]
+      ],
+      "triangles": 2324
+     }
+    }
+   }
+  },
+  "maskedAlternate": {
+   "atlas": {
+    "city.json": "8e2723d9f55569fd848970d6bf9e79b15fad50c99f6bd676dd266d8428273195",
+    "city0.bin": "a2be55f8484ccd277ba2cfc39a1a40041c97c06711b6d00033fafa3bf45048ce",
+    "city1.bin": "322fe9da5bfb082ad387da053d10065d53b696c585b1d9688f6292ea39f2c648"
+   },
+   "stock": "ThornSaltrice",
+   "canonical": "ThornSaltrice",
+   "patch": {
+    "nx": 6,
+    "ny": 5,
+    "pitch": 0.55,
+    "reserves": [
+     [
+      0.0,
+      0.0,
+      0.48
+     ],
+     [
+      0.82,
+      -0.54,
+      0.48
+     ]
+    ]
+   },
+   "nativeStaticOnly": true,
+   "maskedLeaves": true,
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street.nif",
+      "digest": "b9bd28a542b4763ca8f2ef4375f562ffeda441fda91f429ef93ce9fd4b85b53c",
+      "bytes": 579536,
+      "triangles": 8704,
+      "parts": {
+       "leafcards": 1280,
+       "leaf": 496,
+       "rush": 784,
+       "straw": 6144
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.0039216787207361214,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.006905036524413544
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 4,
+      "vertices": 16424,
+      "minHalfUVArea2": 1.5243887901306152e-05
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.030411580577492714,
+       -0.02640807442367077
+      ],
+      "bounds": [
+       [
+        -1.733127236366272,
+        -1.5104901790618896,
+        -0.030411580577492714
+       ],
+       [
+        1.7510662078857422,
+        1.5080318450927734,
+        0.8659461736679077
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6040898081522437
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.6939760250434535
+       ]
+      ],
+      "triangles": 8704
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street_lod_0.nif",
+      "digest": "7e2a5968ea9bc421bc5ea225b859cc919a96b86bb788e14d081876bac2f6bcfb",
+      "bytes": 178952,
+      "triangles": 2324,
+      "parts": {
+       "leafcards": 384,
+       "leaf": 384,
+       "rush": 300,
+       "straw": 1256
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003920983099469977,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.005828527489427027
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "leaf",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leaf.dds",
+         "textures\\Argonia\\Gideon\\leaf_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       },
+       {
+        "material": "straw",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\straw.dds",
+         "textures\\Argonia\\Gideon\\straw_n.dds"
+        ]
+       }
+      ],
+      "shapes": 4,
+      "vertices": 5102,
+      "minHalfUVArea2": 5.792081356048584e-05
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.030377794057130814,
+       -0.02640807442367077
+      ],
+      "bounds": [
+       [
+        -1.708876609802246,
+        -1.5104901790618896,
+        -0.030377794057130814
+       ],
+       [
+        1.7413915395736694,
+        1.5080318450927734,
+        0.8659402132034302
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6477592520347029
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8361380805816063
+       ]
+      ],
+      "triangles": 2324
+     }
+    }
+   }
+  }
+ },
+ "existingMaskReceipt": {
+  "receipt": "664bcc7b9e27c702df3493b3c6ef3be05789a0367fde79c3cb3231377fe6742f",
+  "alpha": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+  "sheet": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+  "compressedDDS": "215d3abdd7442f87395ed5ce4b1713adb62a6ea1790d3f47842b1c403586eb2d",
+  "identicalAtlas": true,
+  "existingBC3MipDecisionChecks": [
+   {
+    "accepted": 1532018,
+    "gained": 0,
+    "lost": 0,
+    "texels": 4194304,
+    "width": 2048
+   },
+   {
+    "accepted": 383231,
+    "gained": 0,
+    "lost": 0,
+    "texels": 1048576,
+    "width": 1024
+   },
+   {
+    "accepted": 95751,
+    "gained": 0,
+    "lost": 0,
+    "texels": 262144,
+    "width": 512
+   },
+   {
+    "accepted": 23938,
+    "gained": 0,
+    "lost": 0,
+    "texels": 65536,
+    "width": 256
+   },
+   {
+    "accepted": 5994,
+    "gained": 0,
+    "lost": 0,
+    "texels": 16384,
+    "width": 128
+   },
+   {
+    "accepted": 1516,
+    "gained": 0,
+    "lost": 0,
+    "texels": 4096,
+    "width": 64
+   },
+   {
+    "accepted": 385,
+    "gained": 0,
+    "lost": 0,
+    "texels": 1024,
+    "width": 32
+   },
+   {
+    "accepted": 99,
+    "gained": 0,
+    "lost": 0,
+    "texels": 256,
+    "width": 16
+   },
+   {
+    "accepted": 24,
+    "gained": 0,
+    "lost": 0,
+    "texels": 64,
+    "width": 8
+   },
+   {
+    "accepted": 6,
+    "gained": 0,
+    "lost": 0,
+    "texels": 16,
+    "width": 4
+   },
+   {
+    "accepted": 1,
+    "gained": 0,
+    "lost": 0,
+    "texels": 4,
+    "width": 2
+   },
+   {
+    "accepted": 0,
+    "gained": 0,
+    "lost": 0,
+    "texels": 1,
+    "width": 1
+   }
+  ],
+  "note": "Atlas unchanged. Existing per-mip alpha threshold encoding proof reused. No new ultra-low-mip or runtime coverage award."
+ },
+ "views": {
+  "opaque.jpg": {
+   "eye": [
+    1.25,
+    -2.4,
+    1.2
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 46,
+   "width": 800,
+   "height": 600,
+   "ambientSamples": 4,
+   "covered": 54176,
+   "reverse": 26964,
+   "materials": {
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "moss": [
+     "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice",
+     "operator": "curved blades and grain panicles",
+     "pixels": 54176,
+     "reversePixels": 26964,
+     "seenTriangles": 2805,
+     "peakPixels": 694,
+     "peak": [
+      "leaf",
+      1457
+     ],
+     "largestDiscMM": 38.04,
+     "largest": [
+      "leaf",
+      1541
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "image": "7bc15b86c340567b00006cf061ea9a0bc117149fe7bb6c11fbe6abd5fc55ac77"
+  },
+  "opaque-mid.jpg": {
+   "eye": [
+    1.25,
+    -2.4,
+    1.2
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 46,
+   "width": 800,
+   "height": 600,
+   "ambientSamples": 4,
+   "covered": 35492,
+   "reverse": 21715,
+   "materials": {
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice",
+     "operator": "curved blades and grain panicles",
+     "pixels": 35492,
+     "reversePixels": 21715,
+     "seenTriangles": 775,
+     "peakPixels": 1249,
+     "peak": [
+      "leaf",
+      465
+     ],
+     "largestDiscMM": 41.73,
+     "largest": [
+      "leaf",
+      593
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "image": "1a9f5ed43862032265efc09cc9644cd646668714e965b174a31193c65f02b550"
+  },
+  "masked.jpg": {
+   "eye": [
+    1.25,
+    -2.4,
+    1.2
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 46,
+   "width": 800,
+   "height": 600,
+   "ambientSamples": 4,
+   "covered": 52333,
+   "reverse": 25370,
+   "materials": {
+    "leafcards": [
+     "15668f04dca7caa8dd1bb93d6e537e1c596f8169b5ca33c4dc4d97ca01d5b987",
+     "4de7e151daf61e8d007be9c15c40f684bf624a1ca768de3e517de3f4cc9f9284"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice",
+     "operator": "curved blades and grain panicles",
+     "pixels": 52333,
+     "reversePixels": 25370,
+     "seenTriangles": 2744,
+     "peakPixels": 622,
+     "peak": [
+      "leafcards",
+      779
+     ],
+     "largestDiscMM": 23.35,
+     "largest": [
+      "leafcards",
+      195
+     ],
+     "maskedReversePixels": 18713,
+     "opaqueReversePixels": 6657
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 39544,
+   "maskedReverse": 18713,
+   "opaqueReverse": 6657,
+   "alphaSHA256": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+   "cutout": {
+    "primary": {
+     "rays": 480000,
+     "discarded": 16376,
+     "maxDepth": 4,
+     "holes": 13146,
+     "throughToSurface": 4077
+    },
+    "sun": {
+     "rays": 52333,
+     "discarded": 2256,
+     "maxDepth": 3,
+     "holes": 2119,
+     "throughToSurface": 205
+    },
+    "ambient": {
+     "rays": 209332,
+     "discarded": 12920,
+     "maxDepth": 6,
+     "holes": 11647,
+     "throughToSurface": 1908
+    }
+   },
+   "image": "b4b0021b5faefac0b5a63c584d7742c8f025c0818de79112d83fdd4f47108d17"
+  },
+  "masked-mid.jpg": {
+   "eye": [
+    1.25,
+    -2.4,
+    1.2
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 46,
+   "width": 800,
+   "height": 600,
+   "ambientSamples": 4,
+   "covered": 36465,
+   "reverse": 14473,
+   "materials": {
+    "leafcards": [
+     "15668f04dca7caa8dd1bb93d6e537e1c596f8169b5ca33c4dc4d97ca01d5b987",
+     "4de7e151daf61e8d007be9c15c40f684bf624a1ca768de3e517de3f4cc9f9284"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice",
+     "operator": "curved blades and grain panicles",
+     "pixels": 36465,
+     "reversePixels": 14473,
+     "seenTriangles": 893,
+     "peakPixels": 1148,
+     "peak": [
+      "leafcards",
+      233
+     ],
+     "largestDiscMM": 44.38,
+     "largest": [
+      "leafcards",
+      297
+     ],
+     "maskedReversePixels": 10038,
+     "opaqueReversePixels": 4435
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 28074,
+   "maskedReverse": 10038,
+   "opaqueReverse": 4435,
+   "alphaSHA256": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+   "cutout": {
+    "primary": {
+     "rays": 480000,
+     "discarded": 11871,
+     "maxDepth": 4,
+     "holes": 10372,
+     "throughToSurface": 1483
+    },
+    "sun": {
+     "rays": 36465,
+     "discarded": 859,
+     "maxDepth": 2,
+     "holes": 823,
+     "throughToSurface": 38
+    },
+    "ambient": {
+     "rays": 145860,
+     "discarded": 6506,
+     "maxDepth": 4,
+     "holes": 6108,
+     "throughToSurface": 575
+    }
+   },
+   "image": "e6bbfb0838105173466186339190fd6ec648e89233a1c6d8dbecc2782bd82399"
+  }
+ }
+}

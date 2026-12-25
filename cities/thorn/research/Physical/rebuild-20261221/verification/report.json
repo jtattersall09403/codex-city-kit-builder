@@ -1,0 +1,861 @@
+{
+  "groups": {
+    "LAND and water": 78029,
+    "field network": 97131,
+    "curtain, gates and harbour piers": 104691,
+    "four deck annexes": 108728,
+    "detached fort and measured road axes": 110676,
+    "public ground and climb": 116989,
+    "plot/SaintRoris": 119389,
+    "plot/SaintRorisReturn1": 121129,
+    "plot/OldKeep": 121759,
+    "plot/OldKeepReturn1": 122448,
+    "plot/Nine": 123138,
+    "plot/NineReturn1": 123780,
+    "plot/Ulvarys": 126450,
+    "plot/Canal26": 126572,
+    "plot/MerchantHall": 128356,
+    "plot/TwoLanterns": 129547,
+    "plot/TwoLanternsReturn1": 130587,
+    "plot/TollClerk": 131196,
+    "plot/TollClerkReturn1": 131753,
+    "plot/ThornPalace": 135248,
+    "plot/StoneMarket": 136292,
+    "plot/Canal04": 138120,
+    "plot/Canal04Return1": 139900,
+    "plot/Canal27": 140013,
+    "plot/Canal11": 140114,
+    "plot/Canal01": 141276,
+    "plot/Canal01Return1": 143034,
+    "plot/Canal02": 144314,
+    "plot/Canal02Return1": 145610,
+    "plot/Canal25": 146900,
+    "plot/Canal25Return1": 148278,
+    "plot/Canal25Return2": 149654,
+    "plot/Canal03": 151406,
+    "plot/Canal03Return1": 152624,
+    "plot/HideStore": 153724,
+    "plot/Canal28": 154848,
+    "plot/Canal08": 156002,
+    "plot/Canal08Return1": 157394,
+    "plot/Canal05": 158621,
+    "plot/Canal05Return1": 159882,
+    "plot/Canal24": 160797,
+    "plot/Canal24Return1": 161779,
+    "plot/Canal14": 163692,
+    "plot/Canal12": 165299,
+    "plot/TearFactors": 166527,
+    "plot/Canal13": 167727,
+    "plot/DockTavern": 169115,
+    "plot/GuildGranary": 170801,
+    "plot/Canal06": 171923,
+    "plot/Canal07": 172586,
+    "plot/ResinShop": 173910,
+    "plot/ResinShopReturn1": 175238,
+    "plot/Vicecanons": 175366,
+    "plot/Canal19": 176822,
+    "plot/Canal09": 177775,
+    "plot/Cardruhn": 179197,
+    "plot/WestForge": 179760,
+    "plot/Canal15": 181412,
+    "plot/Canal16": 183205,
+    "plot/Canal17": 184538,
+    "plot/Canal18": 187324,
+    "plot/Canal23": 188606,
+    "plot/Votives": 190566,
+    "plot/ConclaveOne": 192607,
+    "plot/Canal20": 193944,
+    "plot/Riana": 194880,
+    "plot/Canal21": 196340,
+    "plot/Canal10": 197210,
+    "plot/Canal22": 198361,
+    "plot/GatePier": 198889,
+    "end plots": 198889,
+    "curtain planting": 208393,
+    "working quay market trees and Hist": 273482
+  },
+  "roof": {
+    "deck-Canal17": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 38.08414782067898,
+      "xorArea": 0.0,
+      "wall": 4.88,
+      "roofCap": 6.800000000000001,
+      "topLimit": 6.800000000000001,
+      "roofTop": 6.800000000000001,
+      "highestDetail": 6.800000000000001
+    },
+    "deck-Canal18": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 37.18000000000001,
+      "xorArea": 0.0,
+      "wall": 4.88,
+      "roofCap": 6.800000000000001,
+      "topLimit": 6.800000000000001,
+      "roofTop": 6.800000000000001,
+      "highestDetail": 6.800000000000001
+    },
+    "deck-Canal23": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 37.18000000000001,
+      "xorArea": 0.0,
+      "wall": 4.88,
+      "roofCap": 6.800000000000001,
+      "topLimit": 6.800000000000001,
+      "roofTop": 6.800000000000001,
+      "highestDetail": 6.800000000000001
+    },
+    "deck-Canal16": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 38.08414782067898,
+      "xorArea": 0.0,
+      "wall": 4.88,
+      "roofCap": 6.800000000000001,
+      "topLimit": 6.800000000000001,
+      "roofTop": 6.800000000000001,
+      "highestDetail": 6.800000000000001
+    },
+    "Ulvarys": {
+      "style": "tile",
+      "ridges": 2,
+      "area": 293.64037185780916,
+      "xorArea": 9.244350107997547e-10,
+      "wall": 9.4,
+      "roofCap": 12.90666666666667,
+      "topLimit": 13.646666666666667,
+      "roofTop": 12.90666666666667,
+      "highestDetail": 12.90666666666667
+    },
+    "MerchantHall": {
+      "style": "tile",
+      "ridges": 2,
+      "area": 178.54420045220857,
+      "xorArea": 0.0,
+      "wall": 12.014800000000001,
+      "roofCap": 16.038800000000005,
+      "topLimit": 16.778800000000004,
+      "roofTop": 16.038800000000005,
+      "highestDetail": 16.778800000000004
+    },
+    "TwoLanterns": {
+      "style": "tile",
+      "ridges": 1,
+      "area": 168.5049305549747,
+      "xorArea": 0.0,
+      "wall": 9.4,
+      "roofCap": 12.750233031472725,
+      "topLimit": 13.490233031472725,
+      "roofTop": 12.750233031472725,
+      "highestDetail": 12.750233031472725
+    },
+    "TwoLanternsReturn1": {
+      "style": "tile",
+      "ridges": 1,
+      "area": 184.8976014584304,
+      "xorArea": 5.0382447008885866e-08,
+      "wall": 8.4,
+      "roofCap": 11.887112524217123,
+      "topLimit": 12.627112524217122,
+      "roofTop": 11.887112524217123,
+      "highestDetail": 11.887112524217123
+    },
+    "Canal01": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 99.92506756651332,
+      "xorArea": 0.0,
+      "wall": 8,
+      "roofCap": 11.661108146652197,
+      "topLimit": 12.401108146652199,
+      "roofTop": 11.661108146652197,
+      "highestDetail": 11.661108146667658
+    },
+    "Canal01Return1": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 160.4161033312042,
+      "xorArea": 8.102183321766716e-08,
+      "wall": 7,
+      "roofCap": 10.14129123589063,
+      "topLimit": 10.881291235890632,
+      "roofTop": 10.14129123589063,
+      "highestDetail": 10.14129123589063
+    },
+    "HideStore": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 97.60000000000002,
+      "xorArea": 0.0,
+      "wall": 7.4,
+      "roofCap": 10.324000000000002,
+      "topLimit": 11.064,
+      "roofTop": 10.324000000000002,
+      "highestDetail": 10.324000000000002
+    },
+    "Canal28": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 103.56000000000006,
+      "xorArea": 0.0,
+      "wall": 6.4,
+      "roofCap": 9.676,
+      "topLimit": 10.416,
+      "roofTop": 9.557000000000002,
+      "highestDetail": 9.557000000075774
+    },
+    "Canal05": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 73.36423139768492,
+      "xorArea": 0.0,
+      "wall": 7.4,
+      "roofCap": 10.642688853659164,
+      "topLimit": 11.382688853659165,
+      "roofTop": 10.027352746951768,
+      "highestDetail": 10.027352746951768
+    },
+    "Canal05Return1": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 77.86430944200274,
+      "xorArea": 2.3402213610652593e-08,
+      "wall": 6.4,
+      "roofCap": 9.59965997620223,
+      "topLimit": 10.219369246070457,
+      "roofTop": 8.98970247917695,
+      "highestDetail": 8.98970247917695
+    },
+    "Canal24": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 80.5,
+      "xorArea": 0.0,
+      "wall": 8.4,
+      "roofCap": 12.16,
+      "topLimit": 12.9,
+      "roofTop": 11.48,
+      "highestDetail": 11.480000000019992
+    },
+    "Canal24Return1": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 72.0,
+      "xorArea": 0.0,
+      "wall": 7.4,
+      "roofCap": 10.280000000000001,
+      "topLimit": 11.02,
+      "roofTop": 10.280000000000001,
+      "highestDetail": 10.280000000065712
+    },
+    "Canal14": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 151.03279847860563,
+      "xorArea": 6.701310054468843e-08,
+      "wall": 7.4,
+      "roofCap": 10.84153213063847,
+      "topLimit": 11.58153213063847,
+      "roofTop": 10.84153213063847,
+      "highestDetail": 10.84153213063847
+    },
+    "DockTavern": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 126.39999999999998,
+      "xorArea": 0.0,
+      "wall": 9.4,
+      "roofCap": 13.116000000000003,
+      "topLimit": 13.856000000000003,
+      "roofTop": 12.48,
+      "highestDetail": 12.480000000000015
+    },
+    "Canal06": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 109.17729616050966,
+      "xorArea": 2.1546539200096175e-07,
+      "wall": 9,
+      "roofCap": 12.683774151148732,
+      "topLimit": 13.423774151148733,
+      "roofTop": 12.683774151148732,
+      "highestDetail": 12.683774151148732
+    },
+    "Canal09": {
+      "style": "tile",
+      "ridges": 1,
+      "area": 93.55689874581329,
+      "xorArea": 9.322100023750437e-08,
+      "wall": 8.4,
+      "roofCap": 12.094173087408254,
+      "topLimit": 12.83417308740825,
+      "roofTop": 12.06116123158882,
+      "highestDetail": 12.06116123158882
+    },
+    "Canal15": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 86.57900556475145,
+      "xorArea": 2.887739300732899e-07,
+      "wall": 6.4,
+      "roofCap": 10.503006450383534,
+      "topLimit": 11.243006450383533,
+      "roofTop": 10.503006450383534,
+      "highestDetail": 10.503006450383534
+    },
+    "Canal16": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 83.45834806570741,
+      "xorArea": 4.544693693532842e-08,
+      "wall": 7.4,
+      "roofCap": 10.605767139013519,
+      "topLimit": 11.345767139013518,
+      "roofTop": 10.605767139013519,
+      "highestDetail": 10.605767139013519
+    },
+    "Canal17": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 80.22987559989791,
+      "xorArea": 2.7830441419009407e-07,
+      "wall": 6.4,
+      "roofCap": 9.32723033872421,
+      "topLimit": 10.06723033872421,
+      "roofTop": 9.32723033872421,
+      "highestDetail": 9.32723033872421
+    },
+    "Canal18": {
+      "style": "reed",
+      "ridges": 1,
+      "area": 157.29584915905843,
+      "xorArea": 3.062799262198297e-07,
+      "wall": 6.4,
+      "roofCap": 10.086738138251775,
+      "topLimit": 10.086738138251775,
+      "roofTop": 10.086738138251775,
+      "highestDetail": 10.086738138437987
+    },
+    "Canal23": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 75.71607941431647,
+      "xorArea": 1.504861992807682e-07,
+      "wall": 8.4,
+      "roofCap": 11.640548110052734,
+      "topLimit": 12.380548110052734,
+      "roofTop": 11.094457170918366,
+      "highestDetail": 11.094457170918366
+    },
+    "Canal20": {
+      "style": "timber",
+      "ridges": 1,
+      "area": 69.16098253699536,
+      "xorArea": 0.0,
+      "wall": 7.4,
+      "roofCap": 9.316323162779712,
+      "topLimit": 9.316323162779712,
+      "roofTop": 8.866782767432248,
+      "highestDetail": 8.866782767522906
+    },
+    "Canal10": {
+      "style": "tile",
+      "ridges": 1,
+      "area": 42.430085418007906,
+      "xorArea": 0.0,
+      "wall": 8.4,
+      "roofCap": 12.64,
+      "topLimit": 13.38,
+      "roofTop": 9.969175627588134,
+      "highestDetail": 9.969175627588134
+    }
+  },
+  "fieldDisplayCutM2": 6748.0,
+  "terrain": {
+    "window": [
+      -364.6899999999998,
+      -309.1742857142859,
+      163.76714285714303,
+      122.36857142857126
+    ],
+    "samples": 68730,
+    "step": 1.8285714285714285,
+    "triangles": 78019,
+    "changedSamples": 4908,
+    "diagonal": "NW-SE",
+    "source": "skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+    "pinned": false,
+    "gridSHA": "4c2975c713a028d01f9ea69d3a9221ef738921c434bb4efd6ebb6b3446249f6c"
+  },
+  "fieldSurvey": {
+    "W1": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 0.09693877551020408
+    },
+    "W2": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 0.49362244897959184
+    },
+    "W3": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 0.5714285714285714
+    },
+    "W4": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 0.6683673469387755
+    },
+    "W5": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 0.9885204081632653
+    },
+    "W6": {
+      "water": 2.45,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "A1": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 0.0349025974025974
+    },
+    "A2": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 0.4383116883116883
+    },
+    "A3": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 0.8376623376623377
+    },
+    "A4": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 0.9699675324675324
+    },
+    "A5": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "A6": {
+      "water": 4.32,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "B2": {
+      "water": 4.58,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "B3": {
+      "water": 4.58,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "B4": {
+      "water": 4.58,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "B5": {
+      "water": 4.58,
+      "fractionTerrainAboveWater": 1.0
+    },
+    "B6": {
+      "water": 4.58,
+      "fractionTerrainAboveWater": 0.7248376623376623
+    },
+    "E4": {
+      "water": 1.93,
+      "fractionTerrainAboveWater": 0.5647321428571429
+    },
+    "E5": {
+      "water": 1.93,
+      "fractionTerrainAboveWater": 0.3601190476190476
+    },
+    "E6": {
+      "water": 1.93,
+      "fractionTerrainAboveWater": 0.9635416666666666
+    }
+  },
+  "annexes": {
+    "independentlyBufferedOverlap": 5.424886924073814,
+    "roofOverlap": 0.0,
+    "joints": [
+      5.720000000000001,
+      5.720000000000001,
+      5.720000000000001
+    ]
+  },
+  "fort": {
+    "centre": [
+      -245,
+      -35
+    ],
+    "datum": 10.285714285714286,
+    "separation": 60.74537019394976,
+    "approachLength": 69.83663171320899
+  },
+  "inputs": {
+    "blocks/district.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+    "blocks/blueprint.json": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+    "blocks/district.py": "3160cdda1d76d59701a0ba710247bfed53a879cccf399a2c7281a90da3f863fa",
+    "blocks/massing.py": "e3bf4dcc2048636e7038a266eb403ea67bdc4b495704b7003189974ce52054b4",
+    "terrain/trial.json": "337241070987879663a5082f48131a7bdf7123ed64a4a17126ddc1fe2b4bd6d0",
+    "terrain/coast.json": "b9ca616921896abed61cebbdc47d796db7c94bb2b74fa4c13a660c277a802dfc",
+    "terrain/source.json": "56b56fb168aae5cc455aeefb9925d99a79990b7a5a1c34a415467c48efe53965",
+    "terrain/grading.py": "d0401855dc97144a64249f0c0163ba9ca70de70e3a070c4b6d4aaefb0a1c493d",
+    "terrain/trial.py": "04963a2464358b31dd94dda91f4a1e9364fa18ae55b8f216aa7d772c3fd95944",
+    "terrain/window.py": "cf4f751555f16c11a951121f4be993c02492addd58fdc2ccf5eae1d358c3eb93",
+    "terrain/revision/relief.py": "a65655f51adadaa501f5fd4e26968e8738855c0fb68ca1f43374aae43b57b8dc",
+    "fields/network.json": "94235d8fffce730d75d54200555d436f0461a43056215bf7de3207a2b611abfd",
+    "concepts/overview.png": "bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39",
+    "concepts/merchants.png": "faa1ee843b5ae73678a33c3892201090002c7fdcca08d578dd5716867caecdf8",
+    "concepts/day-market.png": "52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4",
+    "concepts/harbour.png": "8e58e97f460e72fa8e81d240e8c611e8e9494239fd463c4a0efeb43c5fa436f5",
+    "concepts/rain-inlet.png": "acd46c6a5293560921f43fe350088b1b6b9297588fc5c41d97cec9c248c90161"
+  },
+  "scripts": {
+    "expanded.py": "23e7ca9ec3cc5256b56600ad18c64cb0d2073cdfd45ee6a113df42a386513550",
+    "roof_geometry.py": "5c263e3413bf7bfeeff64fefffd4a9ccb3775314cd5f46b690b27f9c21c87f84"
+  },
+  "mesh": {
+    "triangles": 273482,
+    "positionsSHA": "ace76db3c51eba5bf501bb98caff4250f4310dfaf6cb7aa2543744e754f416b3",
+    "colourSHA": "bb590fde41db348101184155472b87db6b2b681b22201d689441d816a31808f0",
+    "unit": "metres EN up water zero"
+  },
+  "programme": {
+    "schema": "thorn-district-v1",
+    "district": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+    "fort": [
+      -245,
+      -35
+    ],
+    "cityHosts": 48,
+    "publicSpaces": 51,
+    "roomBriefs": {
+      "Canal01": {
+        "parts": [
+          "Canal01",
+          "Canal01Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal02": {
+        "parts": [
+          "Canal02",
+          "Canal02Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal03": {
+        "parts": [
+          "Canal03",
+          "Canal03Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal04": {
+        "parts": [
+          "Canal04",
+          "Canal04Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal05": {
+        "parts": [
+          "Canal05",
+          "Canal05Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal06": {
+        "parts": [
+          "Canal06"
+        ],
+        "status": "new section required"
+      },
+      "Canal07": {
+        "parts": [
+          "Canal07"
+        ],
+        "status": "new section required"
+      },
+      "Canal08": {
+        "parts": [
+          "Canal08",
+          "Canal08Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal09": {
+        "parts": [
+          "Canal09"
+        ],
+        "status": "new section required"
+      },
+      "Canal10": {
+        "parts": [
+          "Canal10"
+        ],
+        "status": "new section required"
+      },
+      "Canal11": {
+        "parts": [
+          "Canal11"
+        ],
+        "status": "new section required"
+      },
+      "Canal12": {
+        "parts": [
+          "Canal12"
+        ],
+        "status": "new section required"
+      },
+      "Canal13": {
+        "parts": [
+          "Canal13"
+        ],
+        "status": "new section required"
+      },
+      "Canal14": {
+        "parts": [
+          "Canal14"
+        ],
+        "status": "new section required"
+      },
+      "Canal15": {
+        "parts": [
+          "Canal15"
+        ],
+        "status": "new section required"
+      },
+      "Canal16": {
+        "parts": [
+          "Canal16"
+        ],
+        "status": "new section required"
+      },
+      "Canal17": {
+        "parts": [
+          "Canal17"
+        ],
+        "status": "new section required"
+      },
+      "Canal18": {
+        "parts": [
+          "Canal18"
+        ],
+        "status": "new section required"
+      },
+      "Canal19": {
+        "parts": [
+          "Canal19"
+        ],
+        "status": "new section required"
+      },
+      "Canal20": {
+        "parts": [
+          "Canal20"
+        ],
+        "status": "new section required"
+      },
+      "Canal21": {
+        "parts": [
+          "Canal21"
+        ],
+        "status": "new section required"
+      },
+      "Canal22": {
+        "parts": [
+          "Canal22"
+        ],
+        "status": "new section required"
+      },
+      "Canal23": {
+        "parts": [
+          "Canal23"
+        ],
+        "status": "new section required"
+      },
+      "Canal24": {
+        "parts": [
+          "Canal24",
+          "Canal24Return1"
+        ],
+        "status": "new section required"
+      },
+      "Canal25": {
+        "parts": [
+          "Canal25",
+          "Canal25Return1",
+          "Canal25Return2"
+        ],
+        "status": "new section required"
+      },
+      "Canal26": {
+        "parts": [
+          "Canal26"
+        ],
+        "status": "new section required"
+      },
+      "Canal27": {
+        "parts": [
+          "Canal27"
+        ],
+        "status": "new section required"
+      },
+      "Canal28": {
+        "parts": [
+          "Canal28"
+        ],
+        "status": "new section required"
+      },
+      "Cardruhn": {
+        "parts": [
+          "Cardruhn"
+        ],
+        "status": "new section required"
+      },
+      "ConclaveOne": {
+        "parts": [
+          "ConclaveOne"
+        ],
+        "status": "new section required"
+      },
+      "DockTavern": {
+        "parts": [
+          "DockTavern"
+        ],
+        "status": "new section required"
+      },
+      "GuildGranary": {
+        "parts": [
+          "GuildGranary"
+        ],
+        "status": "new section required"
+      },
+      "HideStore": {
+        "parts": [
+          "HideStore"
+        ],
+        "status": "new section required"
+      },
+      "MerchantHall": {
+        "parts": [
+          "MerchantHall"
+        ],
+        "status": "new section required"
+      },
+      "MothArms": {
+        "parts": [],
+        "status": "new section required"
+      },
+      "MothBarracks": {
+        "parts": [],
+        "status": "new section required"
+      },
+      "MothBond": {
+        "parts": [],
+        "status": "new section required"
+      },
+      "MothCaptain": {
+        "parts": [],
+        "status": "new section required"
+      },
+      "Nine": {
+        "parts": [
+          "Nine",
+          "NineReturn1"
+        ],
+        "status": "new section required"
+      },
+      "OldKeep": {
+        "parts": [
+          "OldKeep",
+          "OldKeepReturn1"
+        ],
+        "status": "new section required"
+      },
+      "ResinShop": {
+        "parts": [
+          "ResinShop",
+          "ResinShopReturn1"
+        ],
+        "status": "new section required"
+      },
+      "Riana": {
+        "parts": [
+          "Riana"
+        ],
+        "status": "new section required"
+      },
+      "SaintRoris": {
+        "parts": [
+          "SaintRoris",
+          "SaintRorisReturn1"
+        ],
+        "status": "new section required"
+      },
+      "StoneMarket": {
+        "parts": [
+          "StoneMarket"
+        ],
+        "status": "new section required"
+      },
+      "TearFactors": {
+        "parts": [
+          "TearFactors"
+        ],
+        "status": "new section required"
+      },
+      "ThornPalace": {
+        "parts": [
+          "ThornPalace"
+        ],
+        "status": "new section required"
+      },
+      "TollClerk": {
+        "parts": [
+          "TollClerk",
+          "TollClerkReturn1"
+        ],
+        "status": "new section required"
+      },
+      "TwoLanterns": {
+        "parts": [
+          "TwoLanterns",
+          "TwoLanternsReturn1"
+        ],
+        "status": "new section required"
+      },
+      "Ulvarys": {
+        "parts": [
+          "Ulvarys"
+        ],
+        "status": "new section required"
+      },
+      "Vicecanons": {
+        "parts": [
+          "Vicecanons"
+        ],
+        "status": "new section required"
+      },
+      "Votives": {
+        "parts": [
+          "Votives"
+        ],
+        "status": "new section required"
+      },
+      "WestForge": {
+        "parts": [
+          "WestForge"
+        ],
+        "status": "new section required"
+      }
+    },
+    "scope": "L1 survey only. No constructed rooms, collision or game placements."
+  },
+  "driver": "00837b01fff468bf4c925e4f888059dd60840a9f0a1763858299d006b62316da",
+  "views": "1d9fab9d8f61244623695c5e6f4b1d1ce307ac526c39ea28ac4492e0aad07496",
+  "originalRenderScripts": {
+    "expanded.py": "23e7ca9ec3cc5256b56600ad18c64cb0d2073cdfd45ee6a113df42a386513550",
+    "roof_geometry.py": "f731e40dd8c8f58346e978f3fb326077af9a15bd640acc09376dca8026da46b2"
+  },
+  "sourceNote": "Removed empty trailing lines in roof_geometry.py after rendering. Rebuilt. Coordinates, colours, groups, site inputs, roofs and terrain identical."
+}

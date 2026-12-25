@@ -1,0 +1,243 @@
+{
+ "counts": [
+  36340,
+  4050
+ ],
+ "baseline-water-near.jpg": {
+  "triangles": 36340,
+  "placed": 8,
+  "culled": 0,
+  "atlas": "a2fd86a7b4ef0539ed4eb9dca6353e35d935b7629350455dfbcab9bc4d2fa086",
+  "mesh": "45bbe6b780706e029f055fc9ee0074c51d6c0dbd844d0591199965c7cab9eb08",
+  "soil": {
+   "force": null,
+   "profiles": {
+    "street": 4
+   },
+   "sha256": "6e8fa4fad47574a994460d911d125fbbe50ea66562d205fb5d125011ed0b68fc"
+  },
+  "view": [
+   [
+    8,
+    -9,
+    -1.18
+   ],
+   [
+    0,
+    0,
+    0.04
+   ],
+   32.0
+  ],
+  "width": 1000,
+  "height": 750,
+  "level": 0,
+  "grey": false,
+  "covered": 495667,
+  "reverse": 0,
+  "materials": {
+   "endgrain": {
+    "pixels": 7324,
+    "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+    "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+   },
+   "drift": {
+    "pixels": 214879,
+    "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+    "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+   },
+   "cord": {
+    "pixels": 3820,
+    "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+    "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+   },
+   "earth": {
+    "pixels": 202107,
+    "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+    "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+   },
+   "wicker": {
+    "pixels": 64072,
+    "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+    "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+   },
+   "shadow": {
+    "pixels": 3465,
+    "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+    "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+   }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 3,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "diagnosticSeaLevel": -2.4,
+  "sha256": "5c3fe562688f8c6cc5fb5b92e05a21bdcf2e520be0d20e1d17dda5cfc7a977cf"
+ },
+ "baseline-water-grey.jpg": {
+  "triangles": 36340,
+  "placed": 8,
+  "culled": 0,
+  "atlas": "a2fd86a7b4ef0539ed4eb9dca6353e35d935b7629350455dfbcab9bc4d2fa086",
+  "mesh": "45bbe6b780706e029f055fc9ee0074c51d6c0dbd844d0591199965c7cab9eb08",
+  "view": [
+   [
+    8,
+    -9,
+    -1.18
+   ],
+   [
+    0,
+    0,
+    0.04
+   ],
+   32.0
+  ],
+  "width": 1000,
+  "height": 750,
+  "level": 0,
+  "grey": true,
+  "covered": 495667,
+  "reverse": 0,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 3,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "diagnosticSeaLevel": -2.4,
+  "sha256": "1637640c60d838c8f206ffb5250af4be211fd4ad561d0801ed3b9fafe79d3109"
+ },
+ "baseline-walk-near.jpg": {
+  "triangles": 36340,
+  "placed": 8,
+  "culled": 0,
+  "atlas": "a2fd86a7b4ef0539ed4eb9dca6353e35d935b7629350455dfbcab9bc4d2fa086",
+  "mesh": "45bbe6b780706e029f055fc9ee0074c51d6c0dbd844d0591199965c7cab9eb08",
+  "soil": {
+   "force": null,
+   "profiles": {
+    "street": 4
+   },
+   "sha256": "6e8fa4fad47574a994460d911d125fbbe50ea66562d205fb5d125011ed0b68fc"
+  },
+  "view": [
+   [
+    -3,
+    -6,
+    1.65
+   ],
+   [
+    -2.7,
+    2,
+    0.6
+   ],
+   32.0
+  ],
+  "width": 1000,
+  "height": 750,
+  "level": 0,
+  "grey": false,
+  "covered": 471228,
+  "reverse": 0,
+  "materials": {
+   "endgrain": {
+    "pixels": 8996,
+    "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+    "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+   },
+   "drift": {
+    "pixels": 282906,
+    "colour": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+    "normal": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+   },
+   "cord": {
+    "pixels": 12642,
+    "colour": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+    "normal": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+   },
+   "earth": {
+    "pixels": 89143,
+    "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+    "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+   },
+   "wicker": {
+    "pixels": 59574,
+    "colour": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+    "normal": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+   },
+   "freestone": {
+    "pixels": 11613,
+    "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+    "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+   },
+   "shadow": {
+    "pixels": 6354,
+    "colour": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+    "normal": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10"
+   }
+  },
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 3,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "diagnosticSeaLevel": -2.4,
+  "sha256": "d4c0b514dc517fa5c83f16e7ccda88583dcf69d5ae3b9d6b652b50030f09811c"
+ },
+ "baseline-walk-grey.jpg": {
+  "triangles": 36340,
+  "placed": 8,
+  "culled": 0,
+  "atlas": "a2fd86a7b4ef0539ed4eb9dca6353e35d935b7629350455dfbcab9bc4d2fa086",
+  "mesh": "45bbe6b780706e029f055fc9ee0074c51d6c0dbd844d0591199965c7cab9eb08",
+  "view": [
+   [
+    -3,
+    -6,
+    1.65
+   ],
+   [
+    -2.7,
+    2,
+    0.6
+   ],
+   32.0
+  ],
+  "width": 1000,
+  "height": 750,
+  "level": 0,
+  "grey": true,
+  "covered": 471228,
+  "reverse": 0,
+  "materials": {},
+  "missing": [],
+  "opaque": true,
+  "ambientSamples": 3,
+  "frustumPaddingMetres": 20.0,
+  "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+  "sunDirection": [
+   0.32121893763542175,
+   -0.6094923615455627,
+   0.7248017191886902
+  ],
+  "diagnosticSeaLevel": -2.4,
+  "sha256": "746760419ce19ff4cc3e8c1436898fec2bce3fa629fcee66d3412ee353e30788"
+ }
+}

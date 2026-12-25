@@ -1,5 +1,11 @@
 from surface_core import *
 from base_fields import generate
+# Opt in through the site's own recipe manifest. Preserve previous bakes.
+manifest=Path('plans/kit.json')
+recipes=json.loads(manifest.read_text()).get('materialRecipes',[]) if manifest.is_file() else []
+if (not isinstance(recipes,list) or any(k not in ('gilt','dreslime','dresochre') for k in recipes)
+    or len(recipes)!=len(set(recipes))):
+ raise ValueError(f'{manifest}: invalid optional materialRecipes {recipes!r}')
 generate()
 x=u*10+mid*.009
 y=v*7+mid*.008
@@ -17,4 +23,11 @@ for k,c in dict(oak=(96,65,45),cedar=(143,105,69),straw=(175,142,88)).items():
 from forgeskin import recipe as metal
 for k in ('iron','bronze'):
  out(*metal(k,N))
+if 'gilt' in recipes:
+ from gilt import recipe as gilt_sheet
+ out(*gilt_sheet(N))
+for _wash in ('dreslime','dresochre'):
+ if _wash in recipes:
+  from dres_wash import recipe as _interior_wash
+  out(*_interior_wash(_wash,N))
 Path('materials/index.json').write_text(json.dumps(meta,indent=1))

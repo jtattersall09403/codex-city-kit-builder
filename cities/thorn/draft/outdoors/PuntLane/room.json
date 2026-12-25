@@ -1,0 +1,95 @@
+{
+ "shell": "PuntLane",
+ "title": "PuntLane",
+ "outdoors": true,
+ "world": [
+  216333.3,
+  166982.2,
+  168.0
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the boatmen",
+ "arrival": [
+  7.098,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ShipQuay",
+   "kind": "way in",
+   "position": [
+    8.098,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    7.098,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    -4.612,
+    1.389,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.73,
+    0.88,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "cargo-1",
+   "position": [
+    1.588,
+    1.54,
+    0.445,
+    3.1416
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -8.1,
+    -2.0,
+    0.0
+   ],
+   "hi": [
+    8.1,
+    2.0,
+    4.0
+   ],
+   "floor": 64.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": []
+}

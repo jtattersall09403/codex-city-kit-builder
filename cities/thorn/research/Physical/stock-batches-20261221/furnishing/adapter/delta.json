@@ -1,0 +1,101 @@
+{
+  "integrationCommit": "2d8c1e3c69cfefe363b5738b956d042b3c8a214f",
+  "script": "6d562aaf692ac139ad35543c167db6722e9bf80dfb2b36aa7cbacb60ab54db95",
+  "rooms": {
+    "Riana": {
+      "recordsSHA256": [
+        "01c447d69eccb962b022fa48251fd7660554102a5e97b631bc3488bc1c52a8c8",
+        "cfd8c8df1d06abecfcc61207253b32acbab7e82dc5386ad8ce67c6ad328b041d"
+      ],
+      "boards": {
+        "ledger-low": {
+          "datumDeltaMM": [
+            0.0,
+            -2.5200000000000777
+          ],
+          "clearHeightM": [
+            0.36768049001693726,
+            0.3680078685283661
+          ]
+        },
+        "ledger-middle": {
+          "datumDeltaMM": [
+            0.0,
+            -2.5200000000000777
+          ],
+          "clearHeightM": [
+            0.38749900460243225,
+            0.38689684867858887
+          ]
+        },
+        "ledger-high": {
+          "datumDeltaMM": [
+            0.0,
+            3.6000000000000476
+          ],
+          "clearHeightM": [
+            0.41609126329421997,
+            0.5778774619102478
+          ]
+        }
+      },
+      "adversarial": {
+        "staleHandoff": "stale or ambiguous fixed furniture handoff",
+        "staleReadback": "missing/ambiguous near SSE readback for built room",
+        "fresh": "accepted",
+        "simulatedBothMetadataStale": "accepted"
+      }
+    },
+    "Ulvarys": {
+      "recordsSHA256": [
+        "cda7b3e6c5822afbaf3fb3d7b7cc8e7b72f2a898797453553e7a8861347447eb",
+        "18d3f99e75d41dcad43708d825e8c2a97bdebf83046edb14cc742336db93bb1d"
+      ],
+      "boards": {
+        "ledger-low": {
+          "datumDeltaMM": [
+            0.0,
+            -2.5200000000000777
+          ],
+          "clearHeightM": [
+            0.36768049001693726,
+            0.3680078685283661
+          ]
+        },
+        "ledger-middle": {
+          "datumDeltaMM": [
+            0.0,
+            -2.5200000000000777
+          ],
+          "clearHeightM": [
+            0.38749900460243225,
+            0.38689684867858887
+          ]
+        },
+        "ledger-high": {
+          "datumDeltaMM": [
+            0.0,
+            3.6000000000000476
+          ],
+          "clearHeightM": [
+            0.41609126329421997,
+            0.5778774619102478
+          ]
+        }
+      },
+      "adversarial": {
+        "staleHandoff": "stale or ambiguous fixed furniture handoff",
+        "staleReadback": "missing/ambiguous near SSE readback for built room",
+        "fresh": "accepted",
+        "simulatedBothMetadataStale": "accepted"
+      }
+    }
+  },
+  "control": {
+    "actual-supports.json": "32ff716e3c8159ac7e1f7eba189786034b463a6c47455b4afddd70d1ab38ed68",
+    "handoff.json": "2e2f638bbef05b1204b7272d6bc7039319c77f9e77de94e07fa089a4ac14c45f",
+    "stock-readback.json": "9865a342aef00a221192f9a150592f3bf3ed266e3acd02a93b8f239d676132a3",
+    "atlas-provenance.json": "f2174b7722b9f73ef35ad4df290a89171df67adafdcc106af6a8aef122a7e768"
+  },
+  "nativeSizesEqual": true
+}

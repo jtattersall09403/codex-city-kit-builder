@@ -1,0 +1,125 @@
+{
+ "triangles": 202026,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "14ed4dfc7632012f34284650363d3fd4d9f94fa9eb0bc287f7eca0ff9ad0318a",
+ "mesh": "d8b02f2eff4ab61f791685cb7272f2eb041a1b9380eeeb2958d601381920dd17",
+ "view": [
+  [
+   2.76,
+   -3.55,
+   1.48
+  ],
+  [
+   -3.09,
+   -1.66,
+   1.44
+  ],
+  19
+ ],
+ "width": 320,
+ "height": 240,
+ "level": 0,
+ "grey": false,
+ "covered": 76800,
+ "reverse": 0,
+ "materials": {
+  "ochre": {
+   "pixels": 2862,
+   "colour": "2666c519b3eca8df06ee8f0dc3b725e669c22b4ba8f87a5b81729287fdd4a4b5",
+   "normal": "513700bb7e75b98ec986cca945fdbbb52448738a515968d2093791bcb5bef119"
+  },
+  "quarry": {
+   "pixels": 311,
+   "colour": "2be41113d97e76186489f43c868cf7822261c21a523ed657b06b5dcd22c89fe9",
+   "normal": "7e20040d39bbee440307b6d95eadf0c73922cffd73d67e8ae201e4feccd8c826"
+  },
+  "patina": {
+   "pixels": 2428,
+   "colour": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+   "normal": "320b34c6f17552f6e928a19dddf561174e60a8810d4d3e2aa04cfb4ca624766a"
+  },
+  "oak": {
+   "pixels": 40419,
+   "colour": "82aa88b04724a6b0ee115243ee6a0b8a41b29037d5bb720e477b5a821b983f38",
+   "normal": "f5e88c59b79da0b3f0bfcb30abed9d95db88014956f83598b9cbc382a8762ad0"
+  },
+  "endgrain": {
+   "pixels": 1560,
+   "colour": "322d3ae1b1f15fcb93bddea307a05843f76d1b88cb039ff05b178b01f36c51bb",
+   "normal": "c4cd152b42a115a19b4b1ec9304579b1391e59cedd3668120aefc85878da0991"
+  },
+  "iron": {
+   "pixels": 2093,
+   "colour": "64a681729a72c3ffcb4e4ea38c91a96c75d05806dd9b11f353b20dbcba2d9d0c",
+   "normal": "d356974434b32ede24364be576a35fe8f3b26a006cdde74252da9cb214a1d8f6"
+  },
+  "cedar": {
+   "pixels": 575,
+   "colour": "020fbd62a95c493be179de84782afa62d8a54ec24e4ee5c880786f99b7f5e32a",
+   "normal": "b343a4dce2e10f500f0efecea121d633aa057b6d62b202943631f54c48347de5"
+  },
+  "flags": {
+   "pixels": 164,
+   "colour": "69e97070beba285ee626c2fb16d384af9edb2e8a2fb53f8be8f8654afaa1c282",
+   "normal": "9b0f30a4bdce82360d603760d8d0983859972d9109b4cf0e3cb2bb600d40e8db"
+  },
+  "smoked": {
+   "pixels": 2367,
+   "colour": "993e316d5056e039663c890d7ec3607fa54413a920d9798e72d3d2c45dfa5ec7",
+   "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+  },
+  "bronze": {
+   "pixels": 195,
+   "colour": "5144a4bcecebea934e1620b5849312d82af1da8c478311eefb1aeeecd0a2c3f9",
+   "normal": "02b38f5f494c7bfb2eb3372080e008d7902c7afab1fcffdd89d84bd5b1fb241d"
+  },
+  "plaster": {
+   "pixels": 384,
+   "colour": "ac98b19880b1fb99e6c82b3ae8b529e80fd9ce66f4bbc7820bf0b7e14cda637a",
+   "normal": "c7805d575a8a371623bfc6f3d09fc558344ca85d07c281d8db8b1a0f1f241a21"
+  },
+  "drift": {
+   "pixels": 4412,
+   "colour": "9c1310aa9025678139d17509acc894703376e64bff85e69c3563725e4a94a56a",
+   "normal": "989e8bbc583f1aae0d66791ec4aab5140e1354335c4e85607815a5b5432b67ab"
+  },
+  "wicker": {
+   "pixels": 6326,
+   "colour": "f9ce91a5a806b2baa70ce38a79cb7ed1859db84e5922feec16901eef99059233",
+   "normal": "6831175fa2c09adaab7fa193e3b0b6d4dab8e64bef9424127d5f95f0731a6e4b"
+  },
+  "freestone": {
+   "pixels": 2259,
+   "colour": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+   "normal": "4d82b077faac1251d84cc7498193048a38f028083d268d7997bb6b65b31e3685"
+  },
+  "glaze": {
+   "pixels": 46,
+   "colour": "4ae3a16c208f03640989bb8daebcfa7938e19cffb5904a2a432ef5ef2d2ac386",
+   "normal": "5fce6eac236aa86ee2366c55330dfb2649eaa96a280bc89149e810ba8a33aa25"
+  },
+  "fired": {
+   "pixels": 10399,
+   "colour": "5565158dad2ef37e8f41923faa46bc7a2624d8a93b32ac1ed7898cc2c66ce85b",
+   "normal": "cb0eae57ec3559cd0bd56eae9ae9ccca8295484ca02289ce0a49e1a9bc6b7511"
+  }
+ },
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 4,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_Ulvarys",
+ "roomRevision": "c53cbdf2435b6331d92265374a8fde50919bdc3e908676a5e204677eb606def4",
+ "viewName": "Stacks",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_Ulvarys/atlas/views.json",
+ "viewsSha": "bcb2bdeaceeda0f8d438f34a3682adf0037934a8062828bba002d78fbeed9e1f",
+ "jpegSha": "d4d62770baeab3f7f83ef330240d4506a483aa0691e9d96ae38e68d07e00223c",
+ "materialsRoot": "/workspace/baymaps"
+}

@@ -1,0 +1,147 @@
+{
+ "room": "GrainYard",
+ "about": "in and out of the granary",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "stall-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-1-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-1-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-1-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "what lies ready to hand on the counter: saltrice, wickwheat, flour sacks, bread"
+  },
+  {
+   "id": "stall-2-tier1-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier1"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "stall-2-tier2-goods",
+   "role": "goods",
+   "put": {
+    "on": "stall-2-tier2"
+   },
+   "goods": "for sale",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the show behind the seller"
+  },
+  {
+   "id": "small-table-1",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "small-table-1-spot"
+   },
+   "user": "the grain porters",
+   "why": "where the reckoning is done",
+   "pose": [
+    5.714,
+    -2.818,
+    0.0,
+    4.7132
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "small-table-1-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "small-table-1",
+    "side": "front"
+   },
+   "user": "the grain porters",
+   "why": "whoever works at the table",
+   "pose": [
+    5.032,
+    -2.819,
+    0.0,
+    4.7132
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "small-table-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "small-table-1"
+   },
+   "goods": "papers",
+   "owner": "the grain porters",
+   "amount": "some",
+   "why": "the day's counting"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the grain porters",
+   "why": "what they use through the day, kept by them",
+   "owner": "the grain porters",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    6.075,
+    9.859,
+    0.0,
+    4.7132
+   ],
+   "form": "ware:OakBarrelStore"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "people cross here"
+  }
+ ],
+ "narrow": []
+}

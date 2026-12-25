@@ -1,0 +1,26 @@
+{
+ "0": {
+  "mesh": "ce69bcbab9c83088d4abd341f632abcb9aa6954b0410ff9aa26bbb84bab54fdf",
+  "downwardFaces": 96,
+  "uniqueXYZ": 98,
+  "jumpsOver001": 0,
+  "worstCycles": 0.0,
+  "location_m": [
+   4.799391269683838,
+   3.134423017501831,
+   2.9311420917510986
+  ]
+ },
+ "1": {
+  "mesh": "ac4df374649ca3789e1109398d78747784de71a0718bd01e93d4692f05b3c498",
+  "downwardFaces": 48,
+  "uniqueXYZ": 50,
+  "jumpsOver001": 0,
+  "worstCycles": 0.0,
+  "location_m": [
+   4.799391269683838,
+   3.134423017501831,
+   2.9311420917510986
+  ]
+ }
+}

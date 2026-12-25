@@ -28,7 +28,7 @@ import watchfort
 class Yard(unittest.TestCase):
     @patch.dict(os.environ,KIT_PROFILE='game')
     def test_access(self):
-        plan=json.loads((ROOT/'cities/thorn/plan.json').read_text())
+        plan=json.loads((ROOT/'tests/fixtures/thorn-compact.json').read_text())
         cx,cy=plan['fort']['x'],plan['fort']['y']
         lib,rows={},[]
         def put(k,x,y,z=0,a=0,section=''):

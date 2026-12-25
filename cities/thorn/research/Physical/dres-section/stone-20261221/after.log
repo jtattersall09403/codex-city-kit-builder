@@ -1,0 +1,224 @@
+{
+ "patina": {
+  "sha256": "7f8da55e26865514636d30cd754e1bd73c7e709ad481716d4ea4db45cfe60adc",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   17.910098045219044,
+   15.146383300449044
+  ],
+  "horizontalOverVertical": 1.1824669751153112
+ },
+ "freestone": {
+  "sha256": "9cb48c0393923b9b49910b164d9468328a6173efd912b877458a7c18a5cc3bd5",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   14.366824908291777,
+   14.53359718762133
+  ],
+  "horizontalOverVertical": 0.988525051494368
+ },
+ "worn": {
+  "sha256": "c4d899246493762da1781a13b824e8678405327f05a8b73c1d6ee0831e6aee4c",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   19.272533271847674,
+   19.350539143502214
+  ],
+  "horizontalOverVertical": 0.9959688011235215
+ },
+ "plaster": {
+  "sha256": "ac98b19880b1fb99e6c82b3ae8b529e80fd9ce66f4bbc7820bf0b7e14cda637a",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   46.63497336416381,
+   44.803644730820906
+  ],
+  "horizontalOverVertical": 1.0408745459068225
+ },
+ "ochre": {
+  "sha256": "2666c519b3eca8df06ee8f0dc3b725e669c22b4ba8f87a5b81729287fdd4a4b5",
+  "size": 512,
+  "pixelLag": 16,
+  "rmsHorizontalVertical": [
+   29.96937689379935,
+   27.912006960352286
+  ],
+  "horizontalOverVertical": 1.0737091365866116
+ }
+}
+/tmp/stone-source 0 {
+ "mesh": "a82187a718b05f3c1e99abda47247f53ab315bf6b1402f2be2cbd7c2303c80c9",
+ "atlas": "15a840cbe63b16b7b07e9243d2618385ee32234e1568723e2cf838822b787ede",
+ "freestone": {
+  "count": 48,
+  "area_m2": 4.215307663299752,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.00823824281848,
+   1.023530836754119,
+   1.025083862301388
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.956024576596201,
+   2.035274169600755
+  ],
+  "xyProjectionResidualMm95Max": [
+   1358.5964096707585,
+   1361.7353411996871
+  ]
+ },
+ "worn": {
+  "count": 500,
+  "area_m2": 43.16582515187602,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0090231699588355,
+   1.0196253003151892,
+   1.0282099529218698
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.6582425707110722,
+   1.7371683283056163
+  ],
+  "xyProjectionResidualMm95Max": [
+   1022.6617127481197,
+   1101.9549515087897
+  ]
+ }
+}
+/tmp/stone-source 1 {
+ "mesh": "b7a0a85c0a72ff458ec987208306ea6a0f71c6ee1f308d819273dc575ed55e34",
+ "atlas": "15a840cbe63b16b7b07e9243d2618385ee32234e1568723e2cf838822b787ede",
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.360048201740275,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058054199734618,
+   1.010223682622851,
+   1.01039136778258
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9860003583187187,
+   2.0170034231041156
+  ],
+  "xyProjectionResidualMm95Max": [
+   1358.7555408235614,
+   1361.7268031346089
+  ]
+ },
+ "worn": {
+  "count": 172,
+  "area_m2": 44.677966551731764,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058784626363542,
+   1.0104807798179782,
+   1.0177844291110774
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.6834164485188492,
+   1.7258417912880735
+  ],
+  "xyProjectionResidualMm95Max": [
+   1024.4484628458356,
+   1101.3418216894254
+  ]
+ }
+}
+freestone samples 8 over .005 0 min,median,max cycles [0.00019107 0.00070194 0.00125504]
+worn samples 86 over .005 0 min,median,max cycles [4.67805232e-05 7.59622605e-04 2.22030936e-03]
+/tmp/stone-game 0 {
+ "mesh": "53b97d6e3bb3ef16822341b638d1125c39e9b0b162c8c9e6d524eb16b30a4b12",
+ "atlas": "deb6421fa00297bb8223d7a226c5bded509c01a47042a9baaf15695d793d1694",
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.215611964879621,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0059278495002557,
+   1.0103535712018763,
+   1.0105200893656272
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9858461148439985,
+   2.0160799967966843
+  ],
+  "xyProjectionResidualMm95Max": [
+   1358.8704735275605,
+   1361.7353411996871
+  ]
+ },
+ "worn": {
+  "count": 172,
+  "area_m2": 43.166399563274894,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0060589834241638,
+   1.0114446256587086,
+   1.0182059190523385
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.6844133765127407,
+   1.725745972726808
+  ],
+  "xyProjectionResidualMm95Max": [
+   1024.6937494487502,
+   1101.9549515087897
+  ]
+ }
+}
+/tmp/stone-game 1 {
+ "mesh": "09a1edae446316fdd1817627fef8ac95a82bc4e82cce3ac03ec34433922f92a7",
+ "atlas": "deb6421fa00297bb8223d7a226c5bded509c01a47042a9baaf15695d793d1694",
+ "freestone": {
+  "count": 16,
+  "area_m2": 4.360048201740275,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058054199734618,
+   1.010223682622851,
+   1.01039136778258
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.9860003583187187,
+   2.0170034231041156
+  ],
+  "xyProjectionResidualMm95Max": [
+   1358.7555408235614,
+   1361.7268031346089
+  ]
+ },
+ "worn": {
+  "count": 172,
+  "area_m2": 44.677966551731764,
+  "degenerate": 0,
+  "ratioMedian95Max": [
+   1.0058784626363542,
+   1.0104807798179782,
+   1.0177844291110774
+  ],
+  "areaOver105_pct": 0.0,
+  "metresPerRepeatMinMax": [
+   1.6834164485188492,
+   1.7258417912880735
+  ],
+  "xyProjectionResidualMm95Max": [
+   1024.4484628458356,
+   1101.3418216894254
+  ]
+ }
+}
+freestone samples 8 over .005 0 min,median,max cycles [7.34210924e-05 1.49292966e-04 2.32079816e-04]
+worn samples 86 over .005 0 min,median,max cycles [1.03672880e-05 1.57350130e-04 4.19585298e-04]

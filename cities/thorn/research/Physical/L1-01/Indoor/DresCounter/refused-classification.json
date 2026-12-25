@@ -1,0 +1,144 @@
+{
+ "root": "trial2",
+ "revision": "033e4b486195374c4535540e5df77a9a7a4a26bf97a33594207bd5631624c2e5",
+ "name": "Riana",
+ "slots": [
+  {
+   "id": "reserves/0",
+   "role": "reader access",
+   "position": [
+    -3.2000000000000006,
+    -2.5900000000000007,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/1",
+   "role": "records chest",
+   "position": [
+    3.2000000000000006,
+    -3.8600000000000008,
+    0.017,
+    0.0
+   ],
+   "extent": [
+    1.49,
+    0.89,
+    1.14
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/2",
+   "role": "visitor access",
+   "position": [
+    3.2000000000000006,
+    -2.770000000000001,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/3",
+   "role": "private container",
+   "position": [
+    -3.2000000000000006,
+    -3.9750000000000005,
+    3.409,
+    0.0
+   ],
+   "extent": [
+    1.33,
+    0.74,
+    1.06
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/4",
+   "role": "archive access",
+   "position": [
+    -3.2000000000000006,
+    -2.880000000000001,
+    3.409,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/5",
+   "role": "counter reading edge",
+   "position": [
+    -3.2,
+    -3.0260000000000002,
+    0.014186598360538483,
+    6.283185307179586
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  }
+ ],
+ "pairs": [
+  {
+   "ids": [
+    "reserves/0",
+    "reserves/5"
+   ],
+   "overlap": 0.48,
+   "advisory": false
+  }
+ ],
+ "streams": {
+  "collision": {},
+  "render": {
+   "reserves/5": [
+    {
+     "part": "0/HomeThorn_Riana/fired",
+     "intersections": 0,
+     "baseContacts": 12,
+     "riseMm": 2
+    }
+   ]
+  }
+ },
+ "status": "blocked",
+ "blocked": [
+  "reserves/0",
+  "reserves/5"
+ ],
+ "advisory": []
+}

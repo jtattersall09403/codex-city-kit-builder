@@ -1,0 +1,371 @@
+{
+ "shell": "HomeThorn_Canal25",
+ "transform": [
+  -4.440892098500626e-16,
+  -3.097,
+  0.0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -4.440892098500626e-16,
+  -2.0280000000000005,
+  0.032,
+  0
+ ],
+ "triangles": [
+  145609,
+  13340
+ ],
+ "lights": [
+  {
+   "position": [
+    -3.2,
+    -2.946,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -2.946,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    -1.6000000000000003,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    4.546000000000001,
+    1.5999999999999999,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    2.9459999999999997,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.6078094702881027e-16,
+    2.946,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    2.9460000000000006,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    1.600000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -1.5999999999999992,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  }
+ ],
+ "atlas": {
+  "city.json": "b391aa190883c4986d4cd538d7937a2d9c96390d61b567f2d9297ee9de2d2008",
+  "city0.bin": "e153b925c3f8a7002ddad69ae5ada8757e07a0118b762bd967c71b600d4ee637",
+  "city1.bin": "1cf4058a93a523d97fb52a8983d5542b8d9e4671d0e147811e746f7f303e4ede"
+ },
+ "room": "d761d485bf7aeae0172e2401d3e6696e52bade778594bce632603babf4feb823",
+ "camera": [
+  [
+   2.45,
+   0.12,
+   1.6
+  ],
+  [
+   -1.45,
+   -3.05,
+   1.52
+  ],
+  19
+ ],
+ "measures": {
+  "0": {
+   "16x12": {
+    "hits": {
+     "HomeThorn_Canal25/plaster": 36,
+     "HomeThorn_Canal25/ochre": 39,
+     "HomeThorn_Canal25/madder": 3,
+     "HomeThorn_Canal25/patina": 30,
+     "HomeThorn_Canal25/freestone": 20,
+     "HomeThorn_Canal25/worn": 40,
+     "HomeThorn_Canal25/smoked": 2,
+     "HomeThorn_Canal25/oak": 10,
+     "Leaf/oak": 7,
+     "HomeThorn_Canal25/glaze": 1,
+     "Leaf/iron": 2,
+     "HomeThorn_Canal25/quarry": 2
+    },
+    "escaped": 0,
+    "nearest_m": 2.270348072052002,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "40x30": {
+    "hits": {
+     "HomeThorn_Canal25/plaster": 224,
+     "HomeThorn_Canal25/ochre": 225,
+     "HomeThorn_Canal25/madder": 13,
+     "HomeThorn_Canal25/freestone": 166,
+     "HomeThorn_Canal25/patina": 186,
+     "HomeThorn_Canal25/smoked": 16,
+     "HomeThorn_Canal25/worn": 242,
+     "HomeThorn_Canal25/bronze": 5,
+     "HomeThorn_Canal25/glaze": 4,
+     "HomeThorn_Canal25/oak": 40,
+     "Leaf/oak": 62,
+     "Leaf/iron": 9,
+     "Leaf/bronze": 1,
+     "HomeThorn_Canal25/quarry": 6,
+     "HomeThorn_Canal25/flags": 1
+    },
+    "escaped": 0,
+    "nearest_m": 2.151545763015747,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "floor_z_m": [
+    0.01055,
+    0.01127,
+    -0.0,
+    0.01101
+   ],
+   "ceiling_z_m": [
+    3.19447,
+    2.73641,
+    3.27221,
+    2.7362
+   ]
+  },
+  "1": {
+   "16x12": {
+    "hits": {
+     "HomeThorn_Canal25/plaster": 36,
+     "HomeThorn_Canal25/ochre": 39,
+     "HomeThorn_Canal25/madder": 3,
+     "HomeThorn_Canal25/patina": 28,
+     "HomeThorn_Canal25/freestone": 22,
+     "HomeThorn_Canal25/worn": 40,
+     "HomeThorn_Canal25/smoked": 2,
+     "HomeThorn_Canal25/oak": 10,
+     "Leaf/oak": 9,
+     "HomeThorn_Canal25/glaze": 1,
+     "HomeThorn_Canal25/quarry": 2
+    },
+    "escaped": 0,
+    "nearest_m": 2.2731072902679443,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "40x30": {
+    "hits": {
+     "HomeThorn_Canal25/plaster": 224,
+     "HomeThorn_Canal25/ochre": 225,
+     "HomeThorn_Canal25/madder": 13,
+     "HomeThorn_Canal25/freestone": 169,
+     "HomeThorn_Canal25/patina": 184,
+     "HomeThorn_Canal25/smoked": 16,
+     "HomeThorn_Canal25/worn": 242,
+     "HomeThorn_Canal25/bronze": 5,
+     "HomeThorn_Canal25/glaze": 4,
+     "HomeThorn_Canal25/oak": 41,
+     "Leaf/oak": 70,
+     "HomeThorn_Canal25/quarry": 6,
+     "HomeThorn_Canal25/flags": 1
+    },
+    "escaped": 0,
+    "nearest_m": 2.154062032699585,
+    "within_400mm": 0,
+    "reverse": 0
+   },
+   "floor_z_m": [
+    0.01154,
+    0.01149,
+    -0.0,
+    0.01103
+   ],
+   "ceiling_z_m": [
+    3.19227,
+    2.73591,
+    3.27095,
+    2.73551
+   ]
+  },
+  "collision": {
+   "floor_z_m": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "ceiling_z_m": [
+    3.19297,
+    2.736,
+    3.27,
+    2.736
+   ]
+  }
+ },
+ "layout": [
+  [
+   "HomeThorn_Canal25",
+   0,
+   0,
+   0,
+   0,
+   "Canal25",
+   1,
+   1,
+   1
+  ],
+  [
+   "Leaf",
+   -4.440892098500626e-16,
+   -3.097,
+   0.0,
+   3.141592653589793,
+   "Canal25",
+   1,
+   1,
+   1
+  ]
+ ]
+}

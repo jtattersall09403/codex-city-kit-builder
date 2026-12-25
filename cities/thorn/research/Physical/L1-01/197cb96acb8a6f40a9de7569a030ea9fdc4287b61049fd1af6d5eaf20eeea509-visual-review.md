@@ -1,0 +1,20 @@
+# Rice closed-mask candidate: visual review — 21 Dec 2026
+
+All twelve reference cells and each corresponding native enlarged actual crop opened individually in both finish and grey views. `compact-pairs` preserves verified manifests and file hashes; `match.py` recreates the pairs from the published full camera frames and the previous generated study. Generated study pixels supply the intended botanical detail. Actual panels are alpha-aware ray-traced triangle/atlas renders of the constructed stock, not image composites.
+
+| Cell | Grey geometry and coverage | Finished detail, visual gaps |
+|---|---|---|
+| A1 | Far crop tops now have continuous arches; repeated tall droops and very little separated leaf-tip silhouette remain. | The stock is substantially fuller than the opaque control. Grain too saturated/golden and each arc too similar to the next. |
+| B1 | Inner shoulder and channel mouth remain open behind the rows. Dense rooted bases now separate from the ramp. | Leaves overlap within each tuft; head repetition and stiffer profiles differ from the varied reference. |
+| C1 | A near-continuous crop crown has replaced isolated short sprays. Crowns are repetitive and the silhouette is noisy from subpixel cutout silhouettes. | Warm grain heads visually dominate the green blades; more varied inclinations and quieter grain tone needed. |
+| D1 | Actual rail profile, contacts and crop set-back visible; rail unaffected. | Rice appears behind the rail. Timber is the unchanged context. |
+| A2 | Roots reach the soil. Bare bank contour is intentionally retained and the crop preserves the traverse; lower blades need greater angular diversity. | Darker damp mottled soil and a softer interface are owed in actual environment stock. |
+| B2 | Clear continuous deck, bare shoulder and true crop envelopes; approach contours unchanged. | Paving preserved; grain clusters coarse and heavy in foreground. Reference leaves arc further individually. |
+| C2 | True recessed aperture with open approach. Foreground panicles obscure some of the mouth from this eye camera. | Wheat-like bulky grain silhouette; support, drainage and aperture remain unchanged. |
+| D2 | Crop rooted next to unaffected paved ditch wall and bank. No card fills channel. | Plain soil and relatively tight leaf bundle; insufficient fine irregular splayed leaf silhouettes. |
+| A3 | Continuous leaves and head shapes, with distinct cutouts; tight crossings and planar facets remain evident under neutral grey. | Thick paired grain silhouettes and fewer free, variably oriented leaves; texture seams/noisy sampling and side-on card edges visible at close range. |
+| B3 | Individual grain profiles visible with gaps; several crossing card directions visibly compress the projected stem width. | Grain is too large and repetitive, with thick rachis. Thin fine reference branch structure still missing. |
+| C3 | Short heel strips and leaf bases meet the substrate; close cutout occlusion is discontinuous at grazing angles. | The roots remain physically anchored; exact dark wet soil/rhizome detail from reference absent. |
+| D3 | Close crop and lower blade silhouettes present. Root bundle shows a flat side-on edge; no actual foreground ditch wall in this close crop. | Alternate curved lower-blade shape and mature head present; missing adjacent ditch wall context in this view, which is covered at eye camera in cells C2/D2. Narrower grains, finer separated stems, and fewer uniform repeated arch profiles owed. |
+
+Full near, forced-mid, held reverse/oblique, alternate reserve-constrained stock, and the same-camera opaque control opened. The forced-mid frame keeps the canopy distribution; small crease normal changes and repeated side profiles remain. Alternate reserve is visible between clumps; alternate diagnostic scene has no ground, so physical contact must be read from the measurement receipt. Neutral dark diagnostic background and no texture mip filtering are properties of the renderer, so this evidence cannot establish runtime distant coverage. Far silhouette/coverage and actual engine cutover are outstanding. No grade awarded.

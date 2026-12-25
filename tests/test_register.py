@@ -1,8 +1,12 @@
 """The register of kits: whole, and able to see a copy, a borrowed piece and a missing row in code it has never met."""
+import importlib.util
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-import register as R
+# Loaded by path under its own name: targets/skyrim-argonia has a register.py too, and other tests import that one.
+_at = importlib.util.spec_from_file_location('kits_register', Path(__file__).resolve().parents[1] / 'tools/register.py')
+R = importlib.util.module_from_spec(_at)
+sys.modules['kits_register'] = R
+_at.loader.exec_module(R)
 
 ROW = dict(kind='city', state='in work', look='x', by='x', updated='2026-12-23', own=['its tower'])
 A = ROW | dict(id='a', name='A', folders=['cities/a'])

@@ -1,0 +1,156 @@
+At 90 or over: 1 of 1
+
+# Thorn, outside: work log
+
+<!-- count -->
+**At 90 or over: 109. Under 90: 0. Not looked at since the last change: 0.** Furthest behind: Bale (90), Baskets (90), Bridge (90).
+<!-- /count -->
+
+The per cent is my own estimate against the 90 level, not a mark. Every space, wall side and outlying thing was drawn in one clean picture, 76 in all, and read by fresh readers who had no brief; what they found broken was cured and drawn again. The lead read every row that was not good and settled which are owed and which are small marks that stay (`left` rows in `draft/seen.json`). Fort Thornmoth and its three spaces are the work of `build/fort-thornmoth` and have no row here.
+
+## Open faults and jobs
+
+| Item | Per cent | Missing to reach 90 | Commit |
+|---|---|---|---|
+| Plants, trees and climbers | 90 | 71 climbers by the shared recipe; plants from earth are rows for the game's own, seen here as stand-ins | r48 |
+| Stilt row's thatch | 90 |  | r48 |
+| Shared recipes still to take | 90 | leaf and rubble now shared; the lean cut on `main` is not used: Thorn is under its aim without it | r48 |
+| Goods that found no room | 90 | looked at close: Votive, TempleWalk and Petitioners carry pots, jars, climbers and stalls; what found no room was left out | r48 |
+| StoneQuay walking | 92 | measured: the great wall and the market hall stand in the rest of it | r48 |
+| Outdoor furnishing check | 95 | 0 faults; one table in the weigh yard left out, nobody could sit at it | r48 |
+| Closed is closed (`build/holes.py`) | 94 | slits closed in Crown Lane's steps, a retaining bank, tiled eaves, ridge caps and under ten stepped roofs; guards in `test_lite_roof.py` and `test_thorn_streets.py` | r48 |
+| Wall tops | 90 | great wall, towers, parapets and tiled roofs all drawn a few centimetres out of true | r48 |
+| Trade signs and faction banners | 92 | six held signs and six held banners as rows in `draft/reservations.json`; the painted cloths on walls carry no emblem | r48 |
+
+## Kit parts
+
+| Item | Per cent | Missing to reach 90 | Commit |
+|---|---|---|---|
+| Lime walls | 90 | the same few broken shapes come back: more would need another sheet, and 24 is the limit | r48 |
+| Great wall and towers | 90 |  | r48 |
+| Paving | 91 |  | r48 |
+| Doors | 90 | the plank door is plain, as a poor house's is | r48 |
+| Windows and lattices | 90 | pane is flat amber by day in the preview; how it glows is set in the game | r48 |
+| Roofs, tile and glazed | 91 |  | r48 |
+| Domes and gilt | 90 |  | r48 |
+| Cranes and well | 91 | crane 3,204 triangles, from 3,738 | r48 |
+| Saltrice Queen | 90 | boards plain close up | r48 |
+| Window and lamp glass as their own materials | 92 |  | r48 |
+| Saltrice Queen, small boat, moored ship | 90 | hull, deck, stem and stern closed; shrouds made fast; knobs seated on the masts | r48 |
+| Stilt huts | 90 | four different huts, a window beside each door, nets, coils, casks, trays and baskets along the wall | r48 |
+| Quays, piers and landings | 90 | six-sided capped posts, edge beams, stairs with stringers | r48 |
+| Field shelter and gate shed | 90 | straw with a ragged edge, closed behind | r48 |
+| Rice and field water | 90 | round clumps, stubble in the resting fields, grass over the water's edge | r48 |
+| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,186 | r48 |
+| Faces turned away (`faces.seal`) | 92 | every face whose back is seen, near or from 160 m, is laid on both sides | r48 |
+| Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
+| Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket | r48 |
+| Budgets | 96 | nothing over a limit | r48 |
+| cost, by docs/cost.md | 90 | heaviest view 669,000 triangles and 231 joined draws, 25 lights; heaviest 25 squares 775,000 and 1,186 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,186 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r48 |
+
+## Made pieces
+
+Every piece was drawn close from the front, the side and the back this round, and looked at. Cured from that: open rolled mats, a fallen jar with no foot, a pail with no staves, rope coils and nets.
+
+| Item | Per cent | Missing to reach 90 | Commit |
+|---|---|---|---|
+| Stall | 90 | braces and rails | r48 |
+| Display steps | 90 | no pegs: same reason as the crates | r48 |
+| Hand cart | 90 | wheel rims face outward | r48 |
+| Cloth rack | 91 | cloths face outward, have a fringe, and no lining shows through | r48 |
+| Sacks, open and tied | 90 |  | r48 |
+| Bale | 90 | cross ropes face outward | r48 |
+| Crates | 90 | boards, battens and corner posts | r48 |
+| Casks | 91 | inner rim faces outward | r48 |
+| Big jars | 91 |  | r48 |
+| Baskets | 90 | handles thin: thicker ones would pass the aim | r48 |
+| Rolled nets | 90 | more sides and a loose end | r48 |
+| Rope coil | 90 | rounder, its loose end closed | r48 |
+| Rug | 90 | pattern plain at 1 m: the sheet is full at 2048 | r48 |
+| Stacked timber | 90 | end grain and bark on the logs | r48 |
+| Millstone | 90 |  | r48 |
+| Stone blocks | 90 |  | r48 |
+| Wall hangings: carpet, rope, trays, herbs, ladder | 90 | rope rings fourteen-sided, herbs face outward; one carpet pattern in five dyes, since a second would need room on a full sheet | r48 |
+| Pail, broom, basket nest, mat rolls, brushwood, tiles, fallen jar | 90 |  | r48 |
+| Plant pot | 90 |  | r48 |
+| Stone bench and ferry bench | 90 |  | r48 |
+| Lamp post and wall lamps | 90 |  | r48 |
+
+## Spaces
+
+| Item | Per cent | Missing to reach 90 | Commit |
+|---|---|---|---|
+| ClaimsStair | 90 |  | r48 |
+| Hearing | 90 | middle open, for the crowd | r48 |
+| Market | 90 | middle open | r48 |
+| Cistern | 92 |  | r48 |
+| NineCourt | 90 |  | r48 |
+| SmithYard | 90 | canopy, forge gear and stalls built; the smith's loose goods are the game's own rows | r48 |
+| ShrineCourt | 90 |  | r48 |
+| WeighYard | 92 |  | r48 |
+| FortRoad | 90 |  | r48 |
+| Coldbrine | 90 |  | r48 |
+| WaterGate | 90 |  | r48 |
+| GrainBend | 91 |  | r48 |
+| GableRow | 91 |  | r48 |
+| TollArch | 91 |  | r48 |
+| BarrackWalk | 91 |  | r48 |
+| ForgePass | 90 | a cart, coal and casks round the well | r48 |
+| NineWay | 90 |  | r48 |
+| Petitioners | 90 |  | r48 |
+| WestRim | 90 | the game's own front bench, split logs, household wash, nets on a rack are rows for the intake | r48 |
+| RopeLane | 90 | three new ropes stretched along the wall, coils and nets below | r48 |
+| StepsWest | 90 | the game's own wall bench are rows for the intake | r48 |
+| CourtWest | 90 |  | r48 |
+| Votive | 90 |  | r48 |
+| StepsEast | 90 |  | r48 |
+| CourtEast | 92 |  | r48 |
+| TempleWalk | 90 |  | r48 |
+| BlueArcade | 92 |  | r48 |
+| RecordLane | 90 |  | r48 |
+| SaltCourt | 90 | the game's own clerk's table, spice bales, counted goods are rows for the intake | r48 |
+| RushWalk | 90 | the game's own basket work, wall bench are rows for the intake | r48 |
+| MillAlley | 90 | the game's own barrow are rows for the intake | r48 |
+| DockLane | 92 |  | r48 |
+| DryingLane | 90 | the game's own herb racks are rows for the intake | r48 |
+| Arrival | 91 |  | r48 |
+| ShipQuay | 91 |  | r48 |
+| HideYard | 90 | the game's own hide frame, barrow are rows for the intake | r48 |
+| WestPost | 90 | the game's own wall bench are rows for the intake | r48 |
+| UpperPass | 90 |  | r48 |
+| PalaceReturn | 90 |  | r48 |
+| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design | r48 |
+| EastWalk | 90 |  | r48 |
+| LowerRim | 91 |  | r48 |
+| PuntLane | 90 | the game's own traps and rope are rows for the intake | r48 |
+| YardCut | 90 | the game's own household wash, water cask are rows for the intake | r48 |
+| SaltSteps | 90 |  | r48 |
+| WagonRest | 90 | the game's own feed, carter's things are rows for the intake | r48 |
+| OldMill | 90 | the game's own barrow, grain sacks are rows for the intake | r48 |
+| LowerPass | 90 |  | r48 |
+| ReedEnd | 90 | the game's own barrow are rows for the intake | r48 |
+| DockSteps | 90 |  | r48 |
+| Bridge | 90 | the game's own traps and rope are rows for the intake | r48 |
+| GrainYard | 92 |  | r48 |
+| StoneQuay | 90 | the game's own cargo, sawing, cart stood by, wood store are rows for the intake | r48 |
+| QuestBerth | 90 | the game's own cargo are rows for the intake | r48 |
+| SaltriceQueenDeck | 90 |  | r48 |
+| PublicBerth | 90 | the game's own traps and rope are rows for the intake | r48 |
+| field-hist | 90 | a stand-in; the game's own Hist takes its place | r48 |
+| FieldShelter | 90 | the game's own barrow are rows for the intake | r48 |
+
+## Left at 90
+
+Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. No hole, no missing side, nothing in the air and no blocked way is among them.
+
+- Flat flames in the hanging bowls: a stand-in, since the flame is the game's own effect.
+- Stall tables that look bare in our pictures: their goods are rows of the game's own.
+- Straight thatch lines seen from afar, and one weave on every reed wall.
+- The same few plaster marks come back on long walls: another sheet would pass 24.
+- Slabs on the grass beside the south road; blank arches in the great wall.
+- The leaning retaining wall between two houses at the ritual pool shows its slope.
+- The corner of the grain yard's gate tower stands in a small house: footprints are settled.
+- Pots stand in rows along a few lanes.
+- Palms, round trees and the Hist are stand-ins for the game's own.
+- One carpet pattern in five dyes: the sheet is full.
+- `python kits/core/lite/walked.py thorn`: ten findings are left of 27, all on parapet tops (solid a little above the stone, so nobody steps over) and on plinth ledges over half a metre high, where nobody can stand.

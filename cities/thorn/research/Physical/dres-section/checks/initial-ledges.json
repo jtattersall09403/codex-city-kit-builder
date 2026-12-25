@@ -1,0 +1,58 @@
+{
+ "checker": "4a3ed87c82b3aafdbdc6854d39f8228b3c305674310923a62feb31b032ed68c8",
+ "revision": "7e71df0ce41cc57d9576cb67897b7ebf452a55a7d6fa3061a3051c11782eda45",
+ "burial": "97d6fd04b0b8e62d8be19351da8ec56c95d25760cf7ac2e3c1147a61982fda8e",
+ "scans": {
+  "sourceCollision": {
+   "columns": 198,
+   "rays": 23958,
+   "pitchMm": 0.5,
+   "struts": 198,
+   "sills": 198,
+   "unsupported": 0,
+   "firstFailure": [],
+   "frontProjectionM": {
+    "samples": 23958,
+    "missed": 0,
+    "range": [
+     0.288,
+     0.34
+    ]
+   }
+  },
+  "sourceNear": {
+   "columns": 198,
+   "rays": 23958,
+   "pitchMm": 0.5,
+   "struts": 198,
+   "sills": 198,
+   "unsupported": 0,
+   "firstFailure": [],
+   "frontProjectionM": {
+    "samples": 23958,
+    "missed": 0,
+    "range": [
+     0.285053,
+     0.341709
+    ]
+   }
+  },
+  "sourceMid": {
+   "columns": 198,
+   "rays": 23958,
+   "pitchMm": 0.5,
+   "struts": 198,
+   "sills": 198,
+   "unsupported": 0,
+   "firstFailure": [],
+   "frontProjectionM": {
+    "samples": 23958,
+    "missed": 0,
+    "range": [
+     0.284757,
+     0.342486
+    ]
+   }
+  }
+ }
+}

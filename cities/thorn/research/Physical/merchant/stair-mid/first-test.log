@@ -1,0 +1,16 @@
+test_each_mid_tread_has_real_nose_recess_and_material_course (__main__.CivicStairMid.test_each_mid_tread_has_real_nose_recess_and_material_course) ... FAIL
+test_near_mid_collision_sockets_agree (__main__.CivicStairMid.test_near_mid_collision_sockets_agree) ... ok
+test_rotated_alt_assembly_landings_and_all_treads (__main__.CivicStairMid.test_rotated_alt_assembly_landings_and_all_treads) ... ok
+
+======================================================================
+FAIL: test_each_mid_tread_has_real_nose_recess_and_material_course (__main__.CivicStairMid.test_each_mid_tread_has_real_nose_recess_and_material_course)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/thorn-stair17/trial/test_civic_stair_mid.py", line 28, in test_each_mid_tread_has_real_nose_recess_and_material_course
+    self.assertLess(float(abs(cast(mid,pts(.026),(0,1,0))-.101).max()),.001)
+AssertionError: 0.0029107704758644104 not less than 0.001
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.316s
+
+FAILED (failures=1)

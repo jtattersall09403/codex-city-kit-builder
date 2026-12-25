@@ -1,0 +1,500 @@
+{
+  "gameBranch": "f068089da2c99fcd1776626cef20f05d1c55f7cd",
+  "gameBlobs": {
+    "tools/places/kit_surfaces.py": "21b259f19859b815ed5585d4cf5f4c5e67559e10",
+    "tools/places/layout.py": "84bd41f6e0f0e1084249bea0d934e57d7de5c72f",
+    "tools/places/layout_kit.py": "a1b3b17013a5af3b1680e0ffee0f630b1493f654",
+    "tools/tests/test_places_kit_shelf.py": "58b94dc8a2c4e75eec4b4b5ca13540c506574885"
+  },
+  "boards": {
+    "Riana": {
+      "ledger-low": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "02a9b1b6fb98a1f65168d2996c6245638930290740d74d60e5734f3d1be2f540",
+        "top": 0.3528358602523804,
+        "clear": 0.36768049001693726,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "ledger-middle": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "02a9b1b6fb98a1f65168d2996c6245638930290740d74d60e5734f3d1be2f540",
+        "top": 0.8728358602523804,
+        "clear": 0.38749900460243225,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "ledger-high": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "02a9b1b6fb98a1f65168d2996c6245638930290740d74d60e5734f3d1be2f540",
+        "top": 1.4128358602523803,
+        "clear": 0.41609126329421997,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "refusals": {
+        "oversize": "item won't fit over surface",
+        "unknownBoard": "unknown support",
+        "nativeDigestPlane": "missing/invalid per-board native readback",
+        "wrongRoomReceipt": "missing/ambiguous near SSE readback for built room",
+        "wrongBoardOutput": "ledger-low-trial: returned pose left reviewed support"
+      }
+    },
+    "Ulvarys": {
+      "ledger-low": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae",
+        "top": 0.3510021680593491,
+        "clear": 0.36768049001693726,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "ledger-middle": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae",
+        "top": 0.871002168059349,
+        "clear": 0.38749900460243225,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "ledger-high": {
+        "piece": "DresLedgerShelfCompact",
+        "revision": "4028672970526850d0763068a23c43b858c3580cf6944bf657772b031fd864ae",
+        "top": 1.411002168059349,
+        "clear": 0.41609126329421997,
+        "datum": "check:trial ledger shelf access",
+        "nifSha256": "f520e94258bb8308c31a382654bbbcf0a17cf0a689430d2e16930b50e78cd023"
+      },
+      "refusals": {
+        "oversize": "item won't fit over surface",
+        "unknownBoard": "unknown support",
+        "nativeDigestPlane": "missing/invalid per-board native readback",
+        "wrongRoomReceipt": "missing/ambiguous near SSE readback for built room",
+        "wrongBoardOutput": "ledger-low-trial: returned pose left reviewed support"
+      }
+    }
+  },
+  "requests": {
+    "Riana": {
+      "request": {
+        "place": "thorn",
+        "room": "HomeThorn_Riana",
+        "scope": "unbound synthetic trial goods on actual measured shelf",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          },
+          "vial": {
+            "type": "MISC",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          }
+        },
+        "supports": [
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-low",
+            "things": [
+              {
+                "id": "ledger-low-trial",
+                "asset": "book",
+                "polygon": 0,
+                "where": [
+                  0.43,
+                  0.48
+                ],
+                "turn_own": 10.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          },
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-middle",
+            "things": [
+              {
+                "id": "ledger-middle-trial",
+                "asset": "vial",
+                "polygon": 0,
+                "where": [
+                  0.43,
+                  0.48
+                ],
+                "turn_own": 10.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          },
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-high",
+            "things": [
+              {
+                "id": "ledger-high-trial",
+                "asset": "book",
+                "polygon": 0,
+                "where": [
+                  0.6,
+                  0.48
+                ],
+                "turn_own": -7.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          }
+        ]
+      },
+      "compiled": {
+        "schema": 1,
+        "place": "thorn",
+        "scope": "unbound synthetic trial goods on actual measured shelf",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          },
+          "vial": {
+            "type": "MISC",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          }
+        },
+        "spaces": {
+          "HomeThorn_Riana": {
+            "things": [
+              {
+                "id": "ledger-low-trial",
+                "asset": "book",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  0.04760000000000009
+                ],
+                "height": 0.33715437197685244,
+                "support_z_m": 0.3528358602523804,
+                "turn": -80.0
+              },
+              {
+                "id": "ledger-middle-trial",
+                "asset": "vial",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  0.04760000000000009
+                ],
+                "height": 0.8571543719768524,
+                "support_z_m": 0.8728358602523804,
+                "turn": -80.0
+              },
+              {
+                "id": "ledger-high-trial",
+                "asset": "book",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  -0.06800000000000006
+                ],
+                "height": 1.3971543719768524,
+                "support_z_m": 1.4128358602523803,
+                "turn": -97.0
+              }
+            ]
+          }
+        }
+      },
+      "audit": {
+        "DresLedgerShelfCompact-1:ledger-low": {
+          "ledger-low-trial": {
+            "polygon": 0,
+            "where": [
+              0.43,
+              0.48
+            ],
+            "xy": [
+              4.186550873718262,
+              1.7563671756744386
+            ],
+            "angle": -1.3962634015954636,
+            "size": [
+              0.20000000298023224,
+              0.11999999731779099,
+              0.04500000178813934
+            ]
+          }
+        },
+        "DresLedgerShelfCompact-1:ledger-middle": {
+          "ledger-middle-trial": {
+            "polygon": 0,
+            "where": [
+              0.43,
+              0.48
+            ],
+            "xy": [
+              4.186550873718262,
+              1.7563671756744386
+            ],
+            "angle": -1.3962634015954636,
+            "size": [
+              0.164000004529953,
+              0.164000004529953,
+              0.3400000035762787
+            ]
+          }
+        },
+        "DresLedgerShelfCompact-1:ledger-high": {
+          "ledger-high-trial": {
+            "polygon": 0,
+            "where": [
+              0.6,
+              0.48
+            ],
+            "xy": [
+              4.186550873718262,
+              1.6407671756744384
+            ],
+            "angle": -1.6929693744344996,
+            "size": [
+              0.20000000298023224,
+              0.11999999731779099,
+              0.04500000178813934
+            ]
+          }
+        }
+      }
+    },
+    "Ulvarys": {
+      "request": {
+        "place": "thorn",
+        "room": "HomeThorn_Ulvarys",
+        "scope": "unbound synthetic trial goods on actual measured shelf",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          },
+          "vial": {
+            "type": "MISC",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          }
+        },
+        "supports": [
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-low",
+            "things": [
+              {
+                "id": "ledger-low-trial",
+                "asset": "book",
+                "polygon": 0,
+                "where": [
+                  0.43,
+                  0.48
+                ],
+                "turn_own": 10.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          },
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-middle",
+            "things": [
+              {
+                "id": "ledger-middle-trial",
+                "asset": "vial",
+                "polygon": 0,
+                "where": [
+                  0.43,
+                  0.48
+                ],
+                "turn_own": 10.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          },
+          {
+            "fixture": "DresLedgerShelfCompact-1",
+            "surface": "ledger-high",
+            "things": [
+              {
+                "id": "ledger-high-trial",
+                "asset": "book",
+                "polygon": 0,
+                "where": [
+                  0.6,
+                  0.48
+                ],
+                "turn_own": -7.0,
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test"
+              }
+            ]
+          }
+        ]
+      },
+      "compiled": {
+        "schema": 1,
+        "place": "thorn",
+        "scope": "unbound synthetic trial goods on actual measured shelf",
+        "assets": {
+          "book": {
+            "type": "BOOK",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          },
+          "vial": {
+            "type": "MISC",
+            "use": "take",
+            "words": [
+              "synthetic geometry only"
+            ]
+          }
+        },
+        "spaces": {
+          "HomeThorn_Ulvarys": {
+            "things": [
+              {
+                "id": "ledger-low-trial",
+                "asset": "book",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  0.04760000000000009
+                ],
+                "height": 0.3349492757916451,
+                "support_z_m": 0.3510021680593491,
+                "turn": -80.0
+              },
+              {
+                "id": "ledger-middle-trial",
+                "asset": "vial",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  0.04760000000000009
+                ],
+                "height": 0.854949275791645,
+                "support_z_m": 0.871002168059349,
+                "turn": -80.0
+              },
+              {
+                "id": "ledger-high-trial",
+                "asset": "book",
+                "owner": "synthetic only: unresolved native custody",
+                "why": "actual board bearing and measured-fit test",
+                "on": "room",
+                "near": "check:trial ledger shelf access",
+                "d": [
+                  0.7469599999999996,
+                  -0.06800000000000006
+                ],
+                "height": 1.394949275791645,
+                "support_z_m": 1.411002168059349,
+                "turn": -97.0
+              }
+            ]
+          }
+        }
+      },
+      "audit": {
+        "DresLedgerShelfCompact-1:ledger-low": {
+          "ledger-low-trial": {
+            "polygon": 0,
+            "where": [
+              0.43,
+              0.48
+            ],
+            "xy": [
+              7.386482972106934,
+              1.7563433338165284
+            ],
+            "angle": -1.3962634015954636,
+            "size": [
+              0.20000000298023224,
+              0.11999999731779099,
+              0.04500000178813934
+            ]
+          }
+        },
+        "DresLedgerShelfCompact-1:ledger-middle": {
+          "ledger-middle-trial": {
+            "polygon": 0,
+            "where": [
+              0.43,
+              0.48
+            ],
+            "xy": [
+              7.386482972106934,
+              1.7563433338165284
+            ],
+            "angle": -1.3962634015954636,
+            "size": [
+              0.164000004529953,
+              0.164000004529953,
+              0.3400000035762787
+            ]
+          }
+        },
+        "DresLedgerShelfCompact-1:ledger-high": {
+          "ledger-high-trial": {
+            "polygon": 0,
+            "where": [
+              0.6,
+              0.48
+            ],
+            "xy": [
+              7.386482972106934,
+              1.6407433338165283
+            ],
+            "angle": -1.6929693744344996,
+            "size": [
+              0.20000000298023224,
+              0.11999999731779099,
+              0.04500000178813934
+            ]
+          }
+        }
+      }
+    }
+  },
+  "source": "actual assembled shelf room measurements and real static NIF readback; synthetic goods native choices absent"
+}

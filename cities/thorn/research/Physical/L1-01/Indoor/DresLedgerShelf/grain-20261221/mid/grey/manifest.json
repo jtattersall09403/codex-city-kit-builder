@@ -1,0 +1,757 @@
+{
+  "study": {
+    "path": "/workspace/shelf/grain/study.png",
+    "sha256": "5e4f7df2044ee694536729df31b0e3b79f82ae52a9590b5015bb98fc23f938bb",
+    "file": "sources/5e4f7df2044ee694536729df31b0e3b79f82ae52a9590b5015bb98fc23f938bb.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/workspace/shelf/grain/mid/grey.json",
+    "file": "matches.json",
+    "sha256": "d59b5b337114bd1dd510d6203bca8108546a3d5adb657305183bc75e28024174"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Bronze strip on the left window return and dark leaded quarry pane",
+      "rect": [
+        0.0,
+        0.0,
+        0.26607142857142857,
+        0.36666666666666664
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "224cc3a31a0832cea70b97c978ec29969fcc53e5c85bfb1ee4ee1cc9f7dd69f6"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        298,
+        308
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          298,
+          308
+        ],
+        "sha256": "284f7781812db844445cfc8711a78b15881d8d42450cfbeff3dd944e0f23dab1"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "7e800404246c4d6792922db6f4e60988b2ad93889ee6f0ef7c44c01b81d822e8"
+      }
+    },
+    "B1": {
+      "feature": "Left peg pair and the stepped bearing under the high apron",
+      "rect": [
+        0.22767857142857142,
+        0.004761904761904762,
+        0.275,
+        0.31547619047619047
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "30ab2a0bd4011cc4dc5c6d575d7bb710bc8d7c3e02dab3ac47b7c36386d0d48c"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        255,
+        4,
+        563,
+        269
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          308,
+          265
+        ],
+        "sha256": "80b1ffce32121c9f92a22363f23bd69dd5bf48bd5a963e9b19eb991850a9ee2f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "515d7a9cf83ae0651fae3b55d031442bacd93bad13fd08c303791b7da1a4bcfb"
+      }
+    },
+    "C1": {
+      "feature": "Stepped bronze crossing, upper right peg pair and bearing",
+      "rect": [
+        0.44107142857142856,
+        0.004761904761904762,
+        0.3053571428571429,
+        0.275
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1413a152bd6fcb54028ec9f93646c41982c31c8625b0078ac4ed181604406b65"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        494,
+        4,
+        836,
+        235
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          342,
+          231
+        ],
+        "sha256": "226ecffd6a61a978c3b823c2c309eb5843a14285877f904ddd0dd186a9ac3c1b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "608462d3cb807937a07912dca03c21e5dd4e7b840bea1b33e5819988020ef89c"
+      }
+    },
+    "D1": {
+      "feature": "Right high pier and its stepped vertical trim",
+      "rect": [
+        0.6955357142857143,
+        0.0,
+        0.3044642857142857,
+        0.3404761904761905
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a77bd936acf237ae0d77971dbe9b585741726b410bf0c017a5a6cfa2936f4ed7"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        779,
+        0,
+        1120,
+        286
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          341,
+          286
+        ],
+        "sha256": "56ecd42c8901a06e35172a0b03e3857ad8eedae3e24816150cf8739b0e530b07"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6f349b244e97b7e4d5a9af20e3b3a1a5cde7db0b8297690888a9410201e7eb1c"
+      }
+    },
+    "A2": {
+      "feature": "Window sill shoulder and inset jade",
+      "rect": [
+        0.0,
+        0.25833333333333336,
+        0.2857142857142857,
+        0.4023809523809524
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b2d25c7f54c64e2ee7ce30320e974fe2fcd917204c3ceda2ef9061d8d056d092"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        217,
+        320,
+        555
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          320,
+          338
+        ],
+        "sha256": "b1545968ad5070022d399c70752d7c0dd5e370e64bdd27ae1eb355baa26995c1"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "8b114f405c2aabcc43c28a48ffb562b67bcf7e0cb4839bb7923ec91b19e982d3"
+      }
+    },
+    "B2": {
+      "feature": "Mid peg pair, left stone return and apron underside",
+      "rect": [
+        0.22410714285714287,
+        0.305952380952381,
+        0.2767857142857143,
+        0.34404761904761905
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cc8a4af5f2fafe8efbc39cbaa252dd54e268dfa272ecfc68f07b76f6ba728151"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        251,
+        257,
+        561,
+        546
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          310,
+          289
+        ],
+        "sha256": "792fb6d1add1b0fb101fa8a2fd3f88290ce1fc4800970d909df122e391009d9c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4c76820fbbdd72191129389e061f53b476407544895ca3228a474b9cc0575418"
+      }
+    },
+    "C2": {
+      "feature": "Back seam, mid shelf rim, peg pair and right bracket",
+      "rect": [
+        0.4330357142857143,
+        0.28809523809523807,
+        0.31339285714285714,
+        0.3952380952380952
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "05168eec953d2489f6f12f4d742edb446c7df431362dad60a9495078e76ad368"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        485,
+        242,
+        836,
+        574
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          351,
+          332
+        ],
+        "sha256": "d40977230d0a5c12874c6195a3e0022be14e3c7beec382defceceb4fb81a9060"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6a0e92058162aeb2f7b843b82bfe642703c3c443e8a7b4b434bd7b1d2cc4d94d"
+      }
+    },
+    "D2": {
+      "feature": "Right pier jade and course junction",
+      "rect": [
+        0.6883928571428571,
+        0.2785714285714286,
+        0.31160714285714286,
+        0.4095238095238095
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "06ce477d0e928357fb537786a107b8f13ed19bc62a567cd00afda5f2a1a20de9"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        771,
+        234,
+        1120,
+        578
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          349,
+          344
+        ],
+        "sha256": "14e52ad2133333efabafc8742d69edf2b568ad997943011b94bc78eba7478940"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f23d5f5bab32479d37d33991f219d552bc9bff6fa1eb7cda299c090911e587d4"
+      }
+    },
+    "A3": {
+      "feature": "Stained wall base, window corbel and floor bond",
+      "rect": [
+        0.0,
+        0.5916666666666667,
+        0.29464285714285715,
+        0.4083333333333333
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "168110c3fec4ccde7000ba9e2005ef3f29f4ca234e186d0b4351234212041bd7"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        497,
+        330,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          330,
+          343
+        ],
+        "sha256": "f3b6478eaeba67fd63b8a7c7fca2fb1cf6c49534dcb7cc343d83bfd2434382d9"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "23f3cb3aa5cfc927bfd4aeb44ed09ed2bce774ea4046813b95b1d5e719e15457"
+      }
+    },
+    "B3": {
+      "feature": "Left lower bronze turn, end pegs and bearing",
+      "rect": [
+        0.23392857142857143,
+        0.5976190476190476,
+        0.27232142857142855,
+        0.4023809523809524
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "149aaeed56754f03d5e0f7f2e13a94c1140dbab7e7e8cfe870294b0540865097"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        262,
+        502,
+        567,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          305,
+          338
+        ],
+        "sha256": "b8747fd8da0a5ca2ab0c69c3ab6ca253660fc6a9b9d4523dc04680a4540b6ac0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4a5893f3254491b7e56ae386a1e3160dc9017b524ca539363d11d572c853578e"
+      }
+    },
+    "C3": {
+      "feature": "Low plank deck, centre plaque and base band",
+      "rect": [
+        0.41696428571428573,
+        0.6130952380952381,
+        0.2955357142857143,
+        0.3869047619047619
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d50a360e5a802f886b6bcde0eef2fda4652476f5772c6812d627d35c51abd9c0"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        467,
+        515,
+        798,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          331,
+          325
+        ],
+        "sha256": "de855b00830a759b28013fe0215a0ea8555c6ac5b3a051605b4dc2f76595c5cd"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f5f0acf2d78b377e629b32bda62d1304f77a97018cc9c77756e926b4ec4778d8"
+      }
+    },
+    "D3": {
+      "feature": "Lower projecting bronze key on right pier, wall and skirting behind",
+      "rect": [
+        0.6589285714285714,
+        0.5714285714285714,
+        0.3410714285714286,
+        0.42857142857142855
+      ],
+      "note": "Inspect the fibre direction, shelf joinery and spatial context in the accompanying review.",
+      "image": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+      "missing": false,
+      "unavailable": false,
+      "defects": [],
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "3a53e39fda8f8dcbbf922ee9c97a21905708ecd5334c3fc5a5d83ee52a08bc43"
+      },
+      "source": {
+        "path": "/workspace/shelf/grain/frames/Ulvarys-ShelfJoints-1-grey.jpg",
+        "sha256": "5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b",
+        "file": "sources/5e67299076f4d5e208860775614e68c2d8284cd7d17570e460715f76e6324c1b.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        738,
+        480,
+        1120,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          382,
+          360
+        ],
+        "sha256": "a3f58ac8e8b18fbf4bc16daef33591cfc800fe4f4a771b06169ed9745d1b7596"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2361,
+          1138
+        ],
+        "sha256": "f8971076c7351a32f8cd9fc3ce1e034374726aa130f4cca894427fa670cfef38"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}
