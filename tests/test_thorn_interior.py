@@ -7,7 +7,7 @@ from pathlib import Path
 S = Path(__file__).resolve().parents[1]/'cities/thorn'
 read = lambda n: json.loads((S/n).read_text())
 B = read('buildings.json')['buildings']; ROOMS = {p.stem: json.loads(p.read_text()) for p in (S/'rooms').glob('*.json')}; COST = read('interior/budgets.json')
-FORT = {'MothArms', 'MothBarracks', 'MothBond', 'MothCaptain'}          # the fort is left out of buildings.json: its own session has its doors and what stands in its rooms
+MOTH = read('interior/fort.json'); FORT = {r for _, r in MOTH['inside']}          # the fort is not in buildings.json: this is its own session's record of its doors
 PLACED = [json.loads(v) for v in (S/'draft/rooms/placements.jsonl').read_text().splitlines()]
 
 
@@ -25,7 +25,14 @@ def loose(k):
 
 class ThornInterior(unittest.TestCase):
     def test_every_outside_door_opens_on_one_room(self):
-        want = Counter(d['id'] for b in B if b['player_can_enter'] for l in b['lots'] for d in l['doors']); have = Counter(d['outside'] for d in read('draft/rooms/doors.json') if d['room'] not in FORT); self.assertEqual(want, have)
+        want = Counter(d['id'] for b in B if b['player_can_enter'] for l in b['lots'] for d in l['doors'])+Counter(set(MOTH['outside'])-set(MOTH['only_in_the_fort'])); D = read('draft/rooms/doors.json'); self.assertEqual(want, Counter(d['outside'] for d in D))
+        self.assertEqual({(d['outside'], d['room']) for d in D if d['room'] in FORT}, {(d, r) for d, r in MOTH['inside'] if d not in MOTH['only_in_the_fort']})
+
+    def test_the_forts_doors_are_as_the_fort_has_them(self):
+        F = S.parent/'fort-thornmoth/draft'
+        if not (F/'rooms/interactions.json').exists(): self.skipTest('the fort is not in this tree: fort.json is its record at the commit it names')
+        entry = lambda p: [q for q in json.loads((F/p).read_text()) if q['kind'] == 'entry']
+        self.assertEqual(sorted(q['slot'] for q in entry('interactions.json')), MOTH['outside']); self.assertEqual(sorted([q['slot'], q['room']] for q in entry('rooms/interactions.json')), MOTH['inside'])
 
     def test_records_match_the_build(self):
         self.assertEqual(set(ROOMS), set(COST['cells'])); self.assertEqual(set(ROOMS), {p['section'] for p in PLACED}); self.assertEqual({d['room'] for d in read('draft/rooms/doors.json')}, set(ROOMS))
@@ -67,7 +74,7 @@ class ThornInterior(unittest.TestCase):
             if n.split()[-1] in ('stool', 'bench') and e['kind'] == 'seat': self.assertLess(e['size'][2]-e['sit']['z'], .04, f'{n}: its top stands above where people sit')
 
     def test_every_room_is_furnished_without_a_fault(self):
-        with Pool(4) as p: R = p.map(furnished, sorted(set(ROOMS)-FORT), chunksize=1)
+        with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
         self.assertEqual([r for r in R if r[1]], [])
 
     def test_every_loose_thing_lies_on_something(self):

@@ -1,0 +1,55 @@
+{
+ "about": "The street doors of Fort Thornmoth's four rooms and the room each opens on, copied from its own session's record (cities/fort-thornmoth/draft/interactions.json and draft/rooms/interactions.json at 61d15756). The captain's door to the gatehouse was cut by that session in its own rooms, which are the ones the game takes: Thorn's record of the room has no such door.",
+ "outside": [
+  "MothArms.0.door",
+  "MothArms.1.door",
+  "MothBarracks.0.door",
+  "MothBarracks.1.door",
+  "MothBond.0.door",
+  "MothBond.1.door",
+  "MothCaptain.0.door",
+  "MothCaptain.1.door",
+  "MothCaptain.gate.door"
+ ],
+ "inside": [
+  [
+   "MothArms.0.door",
+   "MothArms"
+  ],
+  [
+   "MothArms.1.door",
+   "MothArms"
+  ],
+  [
+   "MothBarracks.0.door",
+   "MothBarracks"
+  ],
+  [
+   "MothBarracks.1.door",
+   "MothBarracks"
+  ],
+  [
+   "MothBond.0.door",
+   "MothBond"
+  ],
+  [
+   "MothBond.1.door",
+   "MothBond"
+  ],
+  [
+   "MothCaptain.0.door",
+   "MothCaptain"
+  ],
+  [
+   "MothCaptain.1.door",
+   "MothCaptain"
+  ],
+  [
+   "MothCaptain.gate.door",
+   "MothCaptain"
+  ]
+ ],
+ "only_in_the_fort": [
+  "MothCaptain.gate.door"
+ ]
+}
