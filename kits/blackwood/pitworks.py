@@ -101,7 +101,7 @@ def odds(f,width=1.5,height=1.02):
  r=f.r
  def chalk(a,b,w=.007):
   (x,z),(u,v)=a,b;L=math.hypot(u-x,v-z);p,q=(v-z)/L*w/2,-(u-x)/L*w/2          # a stroke lies on the slate: seen only from the room
-  f.face('ivory',[(x+p,.0345,z+q),(x-p,.0345,z-q),(u-p,.0345,v-q),(u+p,.0345,v+q)])
+  f.face('ivory',[(x+p,.0385,z+q),(x-p,.0385,z-q),(u-p,.0385,v-q),(u+p,.0385,v+q)])
  for i in (-1,0,1):chalk((i*width*.23,-.45*height),(i*width*.23,.41*height),.006)
  chalk((-.46*width,.33*height),(.46*width,.33*height),.006)
  for c in range(4):

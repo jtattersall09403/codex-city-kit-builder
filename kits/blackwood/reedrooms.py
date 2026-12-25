@@ -61,19 +61,36 @@ def rhomb(f,x,y,z,w,h,ink='straw',fill='madder',*,layer=.004):
  for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
   a=w*pct/2;b=h*pct/2;t=y+layer*j
   f.face(mat,[(x-a,t,z),(x,t,z+b),(x+a,t,z),(x,t,z-b)])
-def sewn(f,x,z,w,h,folds,cloth,ink='straw',fill='madder',*,layer=.0015):
- """rhomb() on a folded cloth: `folds` are where it bends, from side to side, and `cloth(x,z)` is how far out it hangs there."""
+def sewn(f,x,z,w,h,folds,cloth,ink='straw',fill='madder',*,layer=.0025,creases=()):
+ """rhomb() on a folded cloth: `folds` are where it bends, from side to side, and `cloth(x,z)` is how far out it hangs there.
+ A piece laid across a crease would sink into the cloth, so it is cut on every line of `creases`, each ((x,z),(x,z))."""
  if f.lod:return
+ def parted(ring):
+  got=[ring]
+  for (x0,z0),(x1,z1) in creases:
+   if x1<=min(q[0] for q in ring)+1.e-6 or x0>=max(q[0] for q in ring)-1.e-6:continue
+   side=lambda q:(x1-x0)*(q[1]-z0)-(z1-z0)*(q[0]-x0)
+   out=[]
+   for part in got:
+    for way in (1,-1):
+     keep=[]
+     for a,b in zip(part,part[1:]+part[:1]):
+      u,v=way*side(a),way*side(b)
+      if u>=-1.e-9:keep.append(a)
+      if u*v<-1.e-15:t=u/(u-v);keep.append((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])))
+     if len(keep)>2 and abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(keep,keep[1:]+keep[:1])))>1.e-8:out.append(keep)
+   got=out
+  return got
  for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
   a=w*pct/2;b=h*pct/2
   cut=sorted({x-a,x,x+a,*(k for k in folds if x-a<k<x+a)})
   for l,r in zip(cut,cut[1:]):
    if r-l<1.e-6:continue
    low,high=(b*(1-abs(q-x)/a) for q in (l,r))
-   ring=[(X,cloth(X,Z)+layer*(j+1),Z) for X,Z in ((l,z-low),(l,z+low),(r,z+high),(r,z-high))]
+   ring=[(l,z-low),(l,z+low),(r,z+high),(r,z-high)]
    if low<1.e-6:ring=[ring[0],*ring[2:]]
    if high<1.e-6:ring=ring[:3]
-   f.face(mat,ring)
+   for part in parted(ring):f.face(mat,[(X,cloth(X,Z)+layer*(j+1),Z) for X,Z in part])
 def _selvedge(f,L):
  # The weft is nipped in a continuous bound reed at each free side.
  # Oval rather than round, to gather both the inset and raised courses.
@@ -140,7 +157,8 @@ def banner(f,x,y,top,w,h,trim):
   (yl,zl),(yr,zr)=((.057+.017*cos(q*9/w),h-.738*abs(q)) for q in (l,r))
   # Its two triangles share the line from the left of the rail to the right of the hem.
   d=top-Z;return y+(d*yr/zr if d<=zr*s else yl*(d-zr*s)/zl+yr*s)
- for i in range(2):sewn(f,x,top-h*(.241+.383*i),w*.892,h*.356,folds,cloth,'cord','madder')
+ creases=[((folds[j],top),(folds[j+1],top-h+.738*w*abs((j+1)/n-.5))) for j in range(n)]
+ for i in range(2):sewn(f,x,top-h*(.241+.383*i),w*.892,h*.356,folds,cloth,'cord','madder',creases=creases)
 def panel(f,L,H,trim,vent=False,rise=0,stone=False,*,free_ends=False,mitred=False):
  # Woven panel normal points into +Y. The inner skin sits at Y=0.
  half=L*.5+.027
