@@ -53,6 +53,11 @@ class Solids(unittest.TestCase):
                 A, B = np.linalg.norm(np.cross(a, b), axis=1)/2, abs(u[:, 0]*w[:, 1]-u[:, 1]*w[:, 0])/2*self.streets.TILE['ashlar']**2; bad += A[(B < .35*A) & (A > .02)].sum()
         self.assertLess(bad, 1.)
 
+    def test_nothing_stands_on_the_pools_water(self):
+        import json
+        rows = [b for s in json.loads((ROOT/'cities/thorn/draft/dressing.json').read_text())['spaces'] for b in s['built']]; self.assertGreater(len(rows), 200)
+        self.assertEqual([b['id'] for b in rows if math.dist(b['at'][:2], (-35.1*70+213176.3, -54.4*70+170762.2)) < 6.*70], [])          # its floor is solid, and is no paving
+
     def test_a_cheek_of_the_claims_stair_is_no_higher_than_it_is_drawn(self):
         m = self.stair; P = [(x, y) for x in (-65.5, -56.6) for y in np.arange(-97.6, -66, .7)]; s, d = self.tops(m, P), self.tops(m, P, False); self.assertGreater((d > 0).sum(), 40); self.assertLess((s-d)[d > 0].max(), .12)
 
