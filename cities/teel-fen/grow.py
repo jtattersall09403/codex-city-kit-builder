@@ -161,7 +161,7 @@ def main():
             j = np.round(np.arctan2(dx[on], dy[on])/(math.tau/36)).astype(int) % 36
             poor = np.zeros(36)
             poor[a[b == m]] = 1
-            want[box][on] += (poor+np.roll(poor, 1)+np.roll(poor, -1))[j]/np.maximum(d[on], 3.)
+            want[box][on] += (poor+np.roll(poor, 1)+np.roll(poor, -1))[j]/np.maximum(d[on], 4.5)
         want *= free > .42
         if rows:
             old = np.array([p["xy"] for p in rows])
@@ -175,23 +175,23 @@ def main():
         c = np.unravel_index(np.argmax(want*g.uniform(.9, 1.1, want.shape)), want.shape)
         cx, cy, z = X[c[1]], Y[c[0]], Z[c]
         what, (lo, hi) = kind(z, drift, high[c], solid[c])
-        n, a0, long = g.integers(3, 9), g.uniform(0, math.pi), g.uniform(.8, 1.9)
+        n, a0, long = g.integers(3, 9), g.uniform(0, math.pi), g.uniform(.8, 1.5)
         main, among = what, [q for q in ("fern", "shrub", "leafy") if q != what]
         new = []
         for t in range(n*14):
             if len(new) == n:
                 break
-            u, w = g.normal(0, 1.1*long), g.normal(0, .75)
+            u, w = g.normal(0, 1.1*long), g.normal(0, 1.05)
             x, y = cx+u*math.cos(a0)-w*math.sin(a0), cy+u*math.sin(a0)+w*math.cos(a0)
             jx, jy = int(round((x-X[0])/STEP)), int(round((y-Y[0])/STEP))
             if not (0 <= jx < len(X) and 0 <= jy < len(Y)):
                 continue
             what = main if g.random() < .62 else among[int(g.random() < .4)]
-            if solid[jy, jx] < .9 and high[jy, jx] < .7:          # at a figure's foot there is only fern
+            if solid[jy, jx] < 1.3:          # at the foot of what is built there is only fern
                 what = "fern"
             tall = min(high[jy, jx]*g.uniform(.72, 1.), (hi-(hi-lo)*min(1, math.hypot(u, w)/2.2))*g.uniform(.58, 1.1))
             K = plants.KINDS[what]
-            tall = max(tall, K["least"])
+            tall = min(max(tall, K["least"]), K["most"])
             r = K["spread"]*tall/2*.8
             if tall > high[jy, jx] or free[jy, jx] < max(.25, r*.8) or any(math.hypot(x-p["xy"][0], y-p["xy"][1]) < .42*(r+p["r"]) for p in rows[-600:]+new):
                 continue

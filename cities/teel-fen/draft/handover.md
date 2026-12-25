@@ -27,7 +27,7 @@ The made models stand on the branch `export/teel-fen`, with the commit they were
 | Placements in the room of hands | 8, and the gap |
 | Models | 49, and 3 far models (crocodile, egg, mouth of the slump) |
 | Sheets | 5 pairs, in `Argonia/RootAndSap`: one at 2048, three at 1024 (the hanging moss is a cut-out, drawn from both sides), one at 512 with a glow |
-| Plants | 647 rows in `plants.json` |
+| Plants | 622 rows in `plants.json` |
 | Doors | 1 with its partner: `teel-fen/slump` and `teel-fen/hands/gap`. Neither has a leaf |
 | Rooms | 1: `RoomOfHands` |
 | Furnished outdoor spaces | 6: the egg, its lip, the mat by the tree, the creek, the north and south ends of the crocodile |
@@ -57,7 +57,7 @@ The made models stand on the branch `export/teel-fen`, with the commit they were
 - The lantern in the egg is the one light there; the hearth is a `fires.json` row with `light: false` and only glows.
 - The light from above in the room of hands is a `daylight` row with the foot of its beam; the beam itself is the game's own piece.
 - Two more lights there have rows in `room.json`: `gap`, the daylight that comes in with a person, and `amber`. Without `gap` the hands by the way in are hard to see.
-- The plants of `plants.json`, 647 of them: ferns, broad leaf and bushes in groups along the walks. Each foot is on the marsh's own earth. The ferns and leaves in the
+- The plants of `plants.json`, 622 of them: ferns, broad leaf and bushes in groups along the walks. Each foot is on the marsh's own earth. The ferns and leaves in the
   pictures are drawn for the pictures alone, by `shown.py`; the game puts its own there.
 - The world's road passes the slump. Its line is known here at one point only, so nothing grows within 4.6 metres of that line for 30 metres. If the road bends more than that, take
   out the plants that stand on it.

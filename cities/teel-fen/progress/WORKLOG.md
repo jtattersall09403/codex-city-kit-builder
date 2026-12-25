@@ -20,22 +20,22 @@ Asked for on 25 December: every street and outdoor space at least as full, from 
 
 | Where | Dressed: before, now, at least | Blank looks: before, now, at most |
 |---|---|---|
-| walk.line 1 of 4 | 0, **10.9**, 10.2 | 98, **8**, 28 |
-| walk.line 2 of 4 | 0, **10.8**, 10.2 | 100, **11**, 28 |
-| walk.line 3 of 4 | 0, **10.6**, 10.2 | 100, **12**, 28 |
-| walk.line 4 of 4 | 0, **10.7**, 10.2 | 100, **8**, 28 |
-| walk.minder | 0, **11.5**, 10.2 | 51, **13**, 28 |
-| way.south-east 1 of 2 | 0, **11.3**, 10.2 | 98, **11**, 28 |
-| way.south-east 2 of 2 | 0, **10.5**, 10.2 | 100, **14**, 28 |
-| way.slump | 0, **10.7**, 10.2 | 100, **23**, 28 |
-| arrive.road | 0, **11.8**, 10.2 | 60, **15**, 28 |
-| Egg | 0, **7.3**, 5.8 | 75, **22**, 33 |
-| Lip | 0, **8.6**, 5.8 | 56, **28**, 33 |
-| Kneel | 0, **8.6**, 5.8 | 50, **10**, 33 |
-| Creek | 0, **9.7**, 5.8 | 85, **20**, 33 |
-| BodyNorth | 0, **14.8**, 5.8 | 79, **9**, 33 |
-| BodySouth | 0, **7.7**, 5.8 | 69, **23**, 33 |
-| Tree | 0, **6.0**, 5.8 | 73, **14**, 33 |
+| walk.line 1 of 4 | 0, **10.6**, 10.2 | 98, **12**, 28 |
+| walk.line 2 of 4 | 0, **10.8**, 10.2 | 100, **10**, 28 |
+| walk.line 3 of 4 | 0, **10.7**, 10.2 | 100, **9**, 28 |
+| walk.line 4 of 4 | 0, **10.8**, 10.2 | 100, **10**, 28 |
+| walk.minder | 0, **11.4**, 10.2 | 51, **13**, 28 |
+| way.south-east 1 of 2 | 0, **11.4**, 10.2 | 98, **8**, 28 |
+| way.south-east 2 of 2 | 0, **11.9**, 10.2 | 100, **10**, 28 |
+| way.slump | 0, **10.7**, 10.2 | 100, **24**, 28 |
+| arrive.road | 0, **11.4**, 10.2 | 60, **15**, 28 |
+| Egg | 0, **7.1**, 5.8 | 75, **26**, 33 |
+| Lip | 0, **8.4**, 5.8 | 56, **26**, 33 |
+| Kneel | 0, **11.1**, 5.8 | 50, **7**, 33 |
+| Creek | 0, **6.9**, 5.8 | 85, **29**, 33 |
+| BodyNorth | 0, **14.9**, 5.8 | 79, **7**, 33 |
+| BodySouth | 0, **6.0**, 5.8 | 69, **29**, 33 |
+| Tree | 0, **7.9**, 5.8 | 73, **13**, 33 |
 
 | Decision | Reason |
 |---|---|
@@ -46,7 +46,22 @@ Asked for on 25 December: every street and outdoor space at least as full, from 
 | Nothing grows in the line of sight from `vision`, `arrive.road`, `bow.sedge` and `stand.sealed-scar` | each of those spots is there for its view |
 | Moss hangs inside the crocodile: the library's own hanging moss, on the wall and never over the walk | no plant grows from the floor in there; the root hair drawn first read as dark cards |
 | Every thing that stands on the ground is set at the lowest real ground under its feet | a flat floor left a basket 39 centimetres over the creek's bank |
+| The bare ground beyond the groups is left bare | it is the marsh's own, and the game puts its reeds and grass there |
 | The takers' crates stand between the ribs | a free place found first from the real triangles |
+
+### Two cold readings of the pictures, before and now
+
+Each time a reader who was told nothing found the new picture of every pair the fuller one.
+
+| What they found | What was done |
+|---|---|
+| Each group is one plant, like a bed in a nursery | most of a group is one plant and the rest others, of unlike heights |
+| Groups strung out in single file along the walk | groups are rounder and stand further from its edge |
+| A bush against a figure's legs | only fern grows within 1.3 metres of anything built |
+| Crates in the way inside the crocodile | set back between the ribs |
+| Dark square cards on the crocodile's inside wall, seen before the reading | the library's hanging moss, its heads in the wall |
+| A drying rack alone in the clearing by the tree, a frame alone at the creek | nothing: the ready-made mat, bowls and baskets beside them cannot be drawn here |
+| Flat ground, one grass, no trees far off | nothing: that is the marsh, which is not ours to dress |
 
 ## One look by a reader who had no brief
 
