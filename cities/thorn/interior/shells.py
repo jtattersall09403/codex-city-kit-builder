@@ -80,6 +80,7 @@ def walls(room, top=None, look=None):
         if H-ch-k-hb > .6:          # the bead ends in a stop above the wall's foot and one under its cornice
             for y0, y1 in ((z+k+hb-.01, z+k+hb+.10), (z+H-ch-.09, z+H-ch+.01)): path(m, 'beam' if wood else 'trim', [[*(b+c_*.012), y0], [*(b+c_*.012), y1]], .20, .075, None if wood else T('plain'), 1., normal=np.array([*c_, 0.]))
         o_ = q['out']+(.025 if hb else 0); path(m, 'beam' if wood else 'trim', [[*(b+c_*(o_*.75-.01)), z], [*(b+c_*(o_*.75-.01)), z+k+hb+.06]], .22, .055, None if wood else T('plain'), .95, normal=np.array([*c_, 0.]))          # it stands on a foot of its own, down to the floor
+        path(m, 'beam' if wood else 'trim', [[*(b+c_*(o_*.75-.01)), z], [*(b+c_*(o_*.75-.01)), z+.13]], .28, .085, None if wood else T('plain'), .9, normal=np.array([*c_, 0.]))          # and a plinth under it
         S = [(0., k, q['foot'][0], q['out'], None, np.asarray(q['foot'][1])*.9)]
         if hb: S.append((k, k+hb, 'trim', q['out']+.025, T(q['band'][0]), .95))
         for h0, h1, mat, o, st, c in S:
@@ -307,7 +308,8 @@ def vault(m, room, q, mat=None, spring=None, ribs=True):
         for P in lines: rib(m, P, .22, .12, v, np.linspace(.7, 1, len(P)))
         for i in range(n):
             if i in gables or (i-1) % n in gables: continue
-            a, b, c = R_[i-1], R_[i], R_[(i+1) % n]; e, f = (a-b)/np.hypot(*(a-b)), (c-b)/np.hypot(*(c-b)); w = e+f; w = w/max(np.hypot(*w), 1e-6); room.info.setdefault('springs', []).append((b, w))
+            a, b, c = R_[i-1], R_[i], R_[(i+1) % n]; e, f = (a-b)/np.hypot(*(a-b)), (c-b)/np.hypot(*(c-b)); w = e+f; w = w/max(np.hypot(*w), 1e-6)
+            if any(math.dist(e_[:2], b) < .5 for P in lines for e_ in (P[0], P[-1])): room.info.setdefault('springs', []).append((b, w))          # a stone only where a rib comes down
     room.info['spring'] = sp
     if hole is not None:
         flat(m, q['field'], hole-up.buffer(-.0), z+H, False, None, .75 if False else None, room.ring[0])
@@ -481,6 +483,22 @@ def ceiling(room, look=None):
 
 # ---------------------------------------------------------------------------------------------- stairs
 BLIND = ((.17, .34, .32), (.46, .15, .10))
+def press(m, f, o, col):
+    """A cupboard door in a stair's side: five painted boards with open joints, two iron straps on their nails, a ring to pull it by."""
+    from shapely.geometry import box; g = Polygon(o); x0, y0, x1, y1 = g.bounds; n = max(3, round((x1-x0)/.13)); w = (x1-x0)/n; col = np.array(col)
+    m.poly('beam', f.at(o[:, 0], o[:, 1], .004), o/2, .16)
+    for i in range(n):
+        b = g & box(x0+i*w+.005, y0+.008, x0+(i+1)*w-.005, y1)
+        if b.is_empty or b.geom_type != 'Polygon': continue
+        p = np.array(b.exterior.coords)[:-1]; p = p if b.exterior.is_ccw else p[::-1]; k = (.86, 1.06, .94, 1.12, .9)[i % 5]; d = .022+.004*(i*2 % 3); m.poly('deck', f.at(p[:, 0], p[:, 1], d), p/2+[.23*i, .37*i], np.interp(p[:, 1], [y0, y0+.35], [.72, 1.])[:, None]*(col*3.2+.16)*k)
+        for q, r in zip(p, np.roll(p, -1, 0)): m.quad('deck', f.at(*q, d), f.at(*r, d), f.at(*r, 0), f.at(*q, 0), None, col*k)
+    for y in (y0+.17*(y1-y0), y0+.62*(y1-y0)):
+        c = g & box(x0-1, y, x1+1, y+.05); a, _, b, _ = c.bounds; b = a+(b-a)*.84; Q = [f.at(a+.006, y, .034), f.at(b, y+.012, .034), f.at(b, y+.038, .034), f.at(a+.006, y+.05, .034)]; m.quad('bronze', *Q, None, .55)
+        for q, r in zip(Q, Q[1:]+Q[:1]): out = f.at(0, 0, 0)-f.at(0, 0, .014); m.quad('bronze', r, q, q+out, r+out, None, .4)
+    c = [x1-.10, y0+.44*(y1-y0)]; A = np.linspace(0, 2*np.pi, 9)
+    for p, q in zip(A, A[1:]): m.quad('bronze', *[f.at(c[0]+r*math.cos(t), c[1]+r*math.sin(t), h) for r, t, h in ((.024, p, .034), (.036, p, .034), (.036, q, .034), (.024, q, .034))], None, .7)
+
+
 def flank(m, P, u, w, ln, z, zs, slope, q, side):
     """The closed side of a stair, else one blank wall: a row of blind arches that climb with the steps, set back in shade, over a plain foot."""
     h = lambda s: zs-z+s*slope; s0 = max(.25, (1.2-(zs-z))/slope); n = int((ln-.12-s0)/.86)
@@ -489,7 +507,7 @@ def flank(m, P, u, w, ln, z, zs, slope, q, side):
     for i in range(n):
         c = ln-.12-.86*(i+.5); t = h(c-.31)-.16-.30; t = min(t, 1.9)
         if t < .80: continue
-        o = outline('rect' if wood else q['arch'] if q['arch'] in ('round', 'pointed') else 'rect', at(c), .30, .62, t, 4); m.poly(side, f.at(o[:, 0], o[:, 1], .006), o/k, np.interp(o[:, 1], [.3, .3+t], [1., .8])[:, None]*np.array(BLIND[i % 2]))          # painted within, so it is not taken for a door that was filled in
+        o = outline('rect' if wood else q['arch'] if q['arch'] in ('round', 'pointed') else 'rect', at(c), .30, .62, t, 4); press(m, f, o, BLIND[i % 2])          # the cupboard under the stair
         band(m, f, o, .085, .035, 'beam' if wood else 'trim', (0., .05) if wood else T('voussoir'), False)
     L = [f.at(x, y, d) for x, y, d in ((0, .0, .03), (ln, .0, .03), (ln, .2, .03), (0, .2, .03))]; mat = 'beam' if wood else 'trim'; v = (0., .1) if wood else T('mould'); m.quad(mat, *L, [(0, v[0]), (ln/4, v[0]), (ln/4, v[1]), (0, v[1])], .85); m.quad(mat, L[3], L[2], f.at(ln, .2, 0), f.at(0, .2, 0), [(0, v[1]-.01), (ln/4, v[1]-.01), (ln/4, v[1]), (0, v[1])], .95)
 

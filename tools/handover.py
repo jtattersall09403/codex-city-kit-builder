@@ -112,7 +112,14 @@ def not_shown(draft, room=None):
     import furnished
     owed = (furnished.owed_of(city_of(draft)) or {}).get('spaces', ())
     F = [draft / 'rooms' / room] if room else sorted(p.parent for p in draft.glob('outdoors/*/room.json'))
-    read = lambda d: json.loads((d / 'furnish.json').read_text(encoding='utf-8')) if (d / 'furnish.json').is_file() else None
+
+    def read(d):
+        kept = draft.parent / 'rooms/furnish' / f'{d.name}.json'          # a city that keeps its rooms' records together, one file each, and what lies there in rooms/loose
+        if (d / 'furnish.json').is_file() or d.parent.name != 'rooms' or not kept.is_file():
+            return json.loads((d / 'furnish.json').read_text(encoding='utf-8')) if (d / 'furnish.json').is_file() else None
+        f, laid = json.loads(kept.read_text(encoding='utf-8')), kept.parent.parent / 'loose' / kept.name
+        n = len(json.loads(laid.read_text(encoding='utf-8'))['loose']) if laid.is_file() else 0          # each by its editor id and its place, checked by the city's own code
+        return dict(f, things=[r for r in f['things'] if r.get('role') != 'goods'], no_loose=f'{n} things laid by id in rooms/loose' if n else f.get('no_loose', ''))
     return [f'{d.name}: {w}' for d in F if d.name not in owed for w in furnished.bare(read(d))]
 
 

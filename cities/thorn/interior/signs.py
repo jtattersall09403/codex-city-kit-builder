@@ -73,7 +73,7 @@ def battens(st, w, h=2.1):
     return m
 
 
-def vents(st, w=1.6, z=1.9, rows=3):
+def vents(st, w=1.6, z=1.4, rows=3):
     """Clay blocks set at a slant: air comes through, sight does not."""
     m = Mesh(); n = round(w/.27); h = .2
     B(m, 'clay', -w/2-.05, w/2+.05, 0, .012, z-.03, z+rows*h+.03, .2, 's')

@@ -312,7 +312,7 @@ def carcass(m, w, d, z0, z1, t=.03, back=True, col=1.):
 
 def crown(m, w, d, z, stone_=True, strip='jfret'):
     """A cornice of three steps with a carved band."""
-    wood(m, -w/2-.005, w/2+.005, -d/2-.008, d/2, z, z+.065, strip, skip='bn'); wood(m, -w/2-.022, w/2+.022, -d/2-.026, d/2, z+.065, z+.088, skip='n'); wood(m, -w/2-.04, w/2+.04, -d/2-.044, d/2, z+.088, z+.118, skip='n')
+    wood(m, -w/2-.005, w/2+.005, -d/2-.008, d/2, z, z+.065, strip, skip='n'); wood(m, -w/2-.022, w/2+.022, -d/2-.026, d/2, z+.065, z+.088, skip='n'); wood(m, -w/2-.04, w/2+.04, -d/2-.044, d/2, z+.088, z+.118, skip='n')
 
 
 def plinth(m, w, d, h=.09):
@@ -1068,7 +1068,7 @@ def _(m):
 TON = 'nothing held is goods in bulk: held sacks and crates come one at a time, and forty of them are forty draws'
 def bale(m, c, w, d, h, yaw=0., col=1.):
     """Goods pressed into matting and roped twice: it swells between the ropes."""
-    R = np.array([[math.cos(yaw), math.sin(yaw), 0], [-math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]]); c = np.asarray(c, float); X = np.array([-1, -.74, -.46, 0, .46, .74, 1]); S = np.array([0, .8, .2, 1, .2, .8, 0])*.045; T = np.array([-1, -.45, .45, 1]); B = 1-T**2; u0, v0, u1, v1 = PLAIT
+    R = np.array([[math.cos(yaw), math.sin(yaw), 0], [-math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]]); c = np.asarray(c, float); X = np.array([-1, -.74, -.46, 0, .46, .74, 1]); S = np.array([-.5, .7, -.25, 1, -.25, .7, -.5])*.062; T = np.array([-1, -.45, .45, 1]); B = 1-T**2; u0, v0, u1, v1 = PLAIT
     def put(P, UV, k=1.): m.grid('weave', P@R+c, UV, np.asarray(col)*k)
     ease = lambda s, t: 1-.05*s**4*t**4
     for ax, side in ((1, -1), (1, 1), (2, 1), (2, -1)):          # the four long faces
@@ -1199,7 +1199,7 @@ def _(m):
 def _(m):
     w = 1.2
     for i in (-1, 1): [round_(m, (i*w/2, j*.26, 0), (i*(w/2-.06), -j*.05, 1.62), .022, 6, r1=.018) for j in (-1, 1)]; lash(m, (i*(w/2-.055), 0, 1.48), (0, 0, 1), .045, .08)
-    round_(m, (-w/2-.04, 0, 1.50), (w/2+.04, 0, 1.50), .020, 7); round_(m, (-w/2+.03, 0, .98), (w/2-.03, 0, .98), .015, 6)
+    round_(m, (-w/2-.04, 0, 1.50), (w/2+.04, 0, 1.50), .020, 7); round_(m, (-w/2+.03, 0, .74), (w/2-.03, 0, .74), .015, 6)          # under the hems, never through them
     for x, u, c, L in ((-.27, .30, 'ochre', .62), (.12, .20, 'linen', .50)): hang_over(m, x, u, 1.524, L, c)          # two lengths of washed cloth; fish and hides are the game's, hung by a goods row
 
 # ---------------------------------------------------------------- the big working things of a full room (docs/rooms-for-furnishing.md, "How full a room is")

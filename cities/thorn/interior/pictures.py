@@ -7,24 +7,30 @@ HERE = Path(__file__).resolve().parent; OUT = HERE.parent/'progress/rooms'; CELL
 
 
 def views(c):
-    """One eye a room, chosen in the room as it is furnished: where the most of its furniture is seen from at least 1.5 m off, with depth behind it."""
-    import numpy as np, build, furnishing, dressed
+    """One eye a room, chosen in the room as it is furnished: where the most of its furniture is seen from at least 1.5 m off, with depth behind it, and
+    the most different things of its life among them. A house of one or two rooms shows its largest a second time, from where what the first left out is seen."""
+    import json, numpy as np, build, furnishing, dressed, goods
     from embreex import rtcore_scene as rs
     from embreex.mesh_construction import TriangleMesh
     from shapely.geometry import Point
     own = np.concatenate([np.asarray(m[0], 'f4').reshape(-1, 3, 3) for m in dressed.mesh(c.id).merged().values()]); shell = np.load(HERE.parents[2]/f'work/Thorn/Interiors/{c.id}/shell.npy').reshape(-1, 3, 3).astype('f4'); T = np.concatenate([own, shell]); scene = rs.EmbreeScene(); TriangleMesh(scene, T)
     o = np.array(c.origin[:2]); out = {}; U, V = np.meshgrid(np.linspace(-.95, .95, 21), np.linspace(-.60, .30, 10)); V = V.ravel(); U = U.ravel()
+    KIND = goods.table()['pieces']; T_ = [q for q in json.loads((HERE.parent/f'rooms/furnish/{c.id}.json').read_text())['things'] if q.get('pose') and 'piece' in q and KIND[q['piece']]['kind'] != 'rug']; at = np.array([q['pose'][:3] for q in T_] or [[1e6]*3]); wide = np.array([max(KIND[q['piece']]['size'][:2])/2+.15 for q in T_] or [1.]); names = [q['piece'] for q in T_] or ['']
+    def seen(e, D, q, ok):
+        """The kinds of furniture that at least three of the rays meet."""
+        P = (e+D*q[:, None])[ok]; d = np.hypot(P[:, None, 0]-at[None, :, 0], P[:, None, 1]-at[None, :, 1])/wide+(P[:, None, 2] < at[None, :, 2]-.1)*9; i = d.argmin(1)[d.min(1) < 1] if len(P) else np.zeros(0, int); return {names[j] for j, k in zip(*np.unique(i, return_counts=True)) if k > 2}
     for r in sorted(c.rooms, key=lambda r: -r.floor.area):          # the largest room first: it gets the large picture
-        z = r.z-c.origin[2]; g = r.floor.buffer(-.45); g = r.floor.buffer(-.2) if g.is_empty else g; x0, y0, x1, y1 = g.bounds; step = max(.45, (g.area/60)**.5); P = [(x, y) for x in np.arange(x0, x1+.01, step) for y in np.arange(y0, y1+.01, step) if g.contains(Point(x, y))] or [g.representative_point().coords[0]]; best = None
+        z = r.z-c.origin[2]; g = r.floor.buffer(-.45); g = r.floor.buffer(-.2) if g.is_empty else g; x0, y0, x1, y1 = g.bounds; step = max(.45, (g.area/60)**.5); P = [(x, y) for x in np.arange(x0, x1+.01, step) for y in np.arange(y0, y1+.01, step) if g.contains(Point(x, y))] or [g.representative_point().coords[0]]; best = None; ALL = []
         for p in P:
             e = np.array([*(np.array(p)-o), z+1.62])
             if 0 <= scene.run(e[None].astype('f4'), np.array([[0, 0, -1.]], 'f4'), query='DISTANCE')[0] < 1.4: continue          # standing in a bed or a table
             for a in np.linspace(0, 2*np.pi, 16, endpoint=False):
                 f = np.array([np.cos(a), np.sin(a), 0]); s = np.array([np.sin(a), -np.cos(a), 0]); D = f+U[:, None]*s+V[:, None]*[0, 0, 1.]; q = scene.run(np.broadcast_to(e, D.shape).astype('f4'), D.astype('f4'), query='DISTANCE'); n = scene.run(np.broadcast_to(e, D.shape).astype('f4'), D.astype('f4'), query='INTERSECT'); q = np.where(n < 0, 0, q); near = q < 1.6
-                m = np.mean(np.minimum(q, 7))/7+1.6*np.mean((n >= 0) & (n < len(own)) & ~near & (q < 9))-2.5*near.mean()
-                if best is None or m > best[0]: best = m, e, a
+                ok = (n >= 0) & (n < len(own)) & ~near & (q < 9); S = seen(e, D, q, ok); m = np.mean(np.minimum(q, 7))/7+1.6*np.mean(ok)-2.5*near.mean()-1.2*np.mean(q < 2.3); ALL.append((m, e, a, S)); m += .07*len(S)
+                if best is None or m > best[0]: best = m, e, a, S
         if best is None: v = build.eyes(c); k = build.key_(r); out[k+'a'] = v.get(k+'c', v[k+'a']); continue
-        _, e, a = best; out[build.key_(r)+'a'] = (list(e), [e[0]+5*np.cos(a), e[1]+5*np.sin(a), z+1.32], 18)
+        _, e, a, S = best; look = lambda e, a: (list(e), [e[0]+5*np.cos(a), e[1]+5*np.sin(a), z+1.32], 18); out[build.key_(r)+'a'] = look(e, a)
+        if len(c.rooms) < 3 and len(out) == 1: _, e2, a2, _ = max(ALL, key=lambda q: q[0]+.10*len(q[3]-S)-.6*max(0, np.cos(q[2]-a)-.3)); out[build.key_(r)+'b'] = look(e2, a2)
     return out
 
 

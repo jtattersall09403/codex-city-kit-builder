@@ -2,12 +2,12 @@
 "totals": {
 "cells": 91,
 "rooms": 256,
-"models": 1258,
+"models": 1259,
 "textures": 38,
 "texture_mb": 74.3,
-"placements": 15326,
+"placements": 15285,
 "doors": 130,
-"solids": 9551,
+"solids": 9809,
 "over": []
 },
 "cells": {
@@ -2121,26 +2121,26 @@
 "cell": "ThornPalace",
 "rooms": 6,
 "area": 1087,
-"triangles": 261325,
-"draws": 796,
-"things": 1055,
-"models": 40,
+"triangles": 257501,
+"draws": 788,
+"things": 1014,
+"models": 41,
 "sheets": 12,
 "lights": 39,
 "reach": 4,
-"solids": 156,
+"solids": 414,
 "doors": 1,
 "heaviest": [
-4217,
-"ThornPalace_0_0_Over_w3"
+3699,
+"ThornPalace_0_1_Walls_B"
 ],
 "left_out": 0,
 "furniture": {
-"made": 258,
-"held": 70,
-"loose": 631,
-"triangles": 199332,
-"draws": 549
+"made": 249,
+"held": 68,
+"loose": 600,
+"triangles": 193973,
+"draws": 533
 }
 },
 "TollClerk": {
@@ -10718,7 +10718,7 @@
 "ARGThoInOwn_channels_any_600": {
 "triangles": 605,
 "shapes": 2,
-"solids": 0,
+"solids": 1,
 "sheets": [
 "dressed",
 "trim"
@@ -12173,7 +12173,7 @@
 "ARGThoInThornPalace_0_0_Floor": {
 "triangles": 955,
 "shapes": 4,
-"solids": 26,
+"solids": 69,
 "sheets": [
 "dressed",
 "lime",
@@ -12181,8 +12181,19 @@
 "trim"
 ]
 },
+"ARGThoInThornPalace_0_0_Over_B_w3": {
+"triangles": 2250,
+"shapes": 4,
+"solids": 0,
+"sheets": [
+"beam",
+"boards",
+"dressed",
+"trim"
+]
+},
 "ARGThoInThornPalace_0_0_Over_w3": {
-"triangles": 4217,
+"triangles": 2315,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12193,16 +12204,17 @@
 ]
 },
 "ARGThoInThornPalace_0_0_Stair0": {
-"triangles": 2071,
-"shapes": 2,
+"triangles": 2103,
+"shapes": 3,
 "solids": 0,
 "sheets": [
 "dressed",
+"lime",
 "trim"
 ]
 },
 "ARGThoInThornPalace_0_0_Walls": {
-"triangles": 2979,
+"triangles": 3054,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12213,7 +12225,7 @@
 ]
 },
 "ARGThoInThornPalace_0_0_Walls_B": {
-"triangles": 2952,
+"triangles": 3087,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12226,22 +12238,23 @@
 "ARGThoInThornPalace_0_1_Floor": {
 "triangles": 91,
 "shapes": 1,
-"solids": 37,
+"solids": 107,
 "sheets": [
 "redtile"
 ]
 },
 "ARGThoInThornPalace_0_1_Guard": {
-"triangles": 1096,
-"shapes": 2,
+"triangles": 1366,
+"shapes": 3,
 "solids": 0,
 "sheets": [
 "dressed",
+"lime",
 "trim"
 ]
 },
 "ARGThoInThornPalace_0_1_Over_B_w3": {
-"triangles": 2217,
+"triangles": 2258,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12252,7 +12265,7 @@
 ]
 },
 "ARGThoInThornPalace_0_1_Over_w3": {
-"triangles": 2211,
+"triangles": 2246,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12263,16 +12276,17 @@
 ]
 },
 "ARGThoInThornPalace_0_1_Stair0": {
-"triangles": 1494,
-"shapes": 2,
+"triangles": 1483,
+"shapes": 3,
 "solids": 0,
 "sheets": [
 "dressed",
+"lime",
 "trim"
 ]
 },
 "ARGThoInThornPalace_0_1_Walls": {
-"triangles": 3435,
+"triangles": 3510,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12283,7 +12297,7 @@
 ]
 },
 "ARGThoInThornPalace_0_1_Walls_B": {
-"triangles": 3526,
+"triangles": 3699,
 "shapes": 4,
 "solids": 0,
 "sheets": [
@@ -12296,17 +12310,18 @@
 "ARGThoInThornPalace_0_2_Floor": {
 "triangles": 75,
 "shapes": 1,
-"solids": 25,
+"solids": 66,
 "sheets": [
 "redtile"
 ]
 },
 "ARGThoInThornPalace_0_2_Guard": {
-"triangles": 399,
-"shapes": 2,
+"triangles": 499,
+"shapes": 3,
 "solids": 0,
 "sheets": [
 "dressed",
+"lime",
 "trim"
 ]
 },
@@ -12322,7 +12337,7 @@
 ]
 },
 "ARGThoInThornPalace_0_2_Walls": {
-"triangles": 2070,
+"triangles": 2244,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -12336,7 +12351,7 @@
 "ARGThoInThornPalace_0_2b_Floor": {
 "triangles": 10,
 "shapes": 1,
-"solids": 9,
+"solids": 38,
 "sheets": [
 "redtile"
 ]
@@ -12353,7 +12368,7 @@
 ]
 },
 "ARGThoInThornPalace_0_2b_Walls": {
-"triangles": 2736,
+"triangles": 2735,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -12367,7 +12382,7 @@
 "ARGThoInThornPalace_0_2c_Floor": {
 "triangles": 25,
 "shapes": 1,
-"solids": 19,
+"solids": 57,
 "sheets": [
 "redtile"
 ]
@@ -12384,7 +12399,7 @@
 ]
 },
 "ARGThoInThornPalace_0_2c_Walls": {
-"triangles": 1693,
+"triangles": 1781,
 "shapes": 5,
 "solids": 0,
 "sheets": [
@@ -12398,7 +12413,7 @@
 "ARGThoInThornPalace_0_2d_Floor": {
 "triangles": 10,
 "shapes": 1,
-"solids": 12,
+"solids": 48,
 "sheets": [
 "redtile"
 ]
@@ -12415,7 +12430,7 @@
 ]
 },
 "ARGThoInThornPalace_0_2d_Walls": {
-"triangles": 2866,
+"triangles": 2867,
 "shapes": 5,
 "solids": 0,
 "sheets": [

@@ -26,7 +26,7 @@ def stand_in(n, p):
         for i in range(k): a = G.uniform(0, 6.28); q = r*G.uniform(.25, .9); z = top*G.uniform(.0, .45); b = np.array([q*np.cos(a), q*np.sin(a), z]); t = np.array([0, 0, top*.88]); s = np.array([-np.sin(a), np.cos(a), 0])*.022; mid = t*.35+b*.65; [m.quad('reeds', *(P if f > 0 else P[::-1]), None, np.array(col)*G.uniform(.7, 1.1)) for f in (1, -1) for P in [[t, mid-s, b, mid+s]]]
     if n in ('drying elves ear', 'drying frost mirriam'): leaves((.42, .52, .24) if 'elves' in n else (.52, .60, .34))
     elif n == 'hanging lantern': W.round_(m, (0, 0, h*.75), (0, 0, h), .008, 5, 'bronze'); m.lathe('bronze', (0, 0, 0), [(.02, .0), (.05, .03), (.12, .06), (.12, .08)], 6, smooth=False); m.lathe('lampglass', (0, 0, 0), [(.10, .08), (.10, .36)], 6, smooth=False); m.lathe('bronze', (0, 0, 0), [(.13, .36), (.13, .39), (.05, .50), (.02, .56), (0, .58)], 6, smooth=False); [W.round_(m, (.105*np.cos(a), .105*np.sin(a), .07), (.105*np.cos(a), .105*np.sin(a), .37), .008, 4, 'bronze', ends=False) for a in np.arange(6)*np.pi/3]
-    elif n == 'hanging basket': W.woven(m, (0, 0, 0), [(.05, 0), (.14, .05), (r*.95, .20), (r*.9, .26)], 12); W.coil(m, (0, 0, 0), r*.9, .26, .012); [W.round_(m, (r*.9*np.cos(a), r*.9*np.sin(a), .26), (0, 0, h), .004, 3, 'cloth', ends=False) for a in np.arange(3)*2.09]
+    elif n == 'hanging basket': W.woven(m, (0, 0, 0), [(.05, 0), (.14, .05), (r*.95, .20), (r*.9, .26)], 12); W.coil(m, (0, 0, 0), r*.9, .26, .012); [W.round_(m, (r*.9*np.cos(a), r*.9*np.sin(a), .26), (0, 0, h), .008, 4, 'cloth', ends=False) for a in np.arange(3)*2.09]
     elif n == 'cooking pot': m.lathe('bronze', (0, 0, 0), [(0, .0), (r*.6, .01), (r*.97, .09), (r*.95, .17), (r*.8, .20), (r*.88, .225), (r*.8, .22), (r*.75, .1), (0, .06)], 14)
     elif n in ('still', 'alchemy set'):
         if n == 'alchemy set': W.wood(m, -w/2, w/2, -d/2, d/2, 0, .03)
@@ -111,6 +111,20 @@ def round_form(prof, mat, c, hx, hy, h, n=14):
     return q
 
 
+def folded(q, L, w, h, n=3):
+    """Cloth folded and laid by: each piece turned over twice, round at the fold, its leaves apart at the open side, no two quite square to each other."""
+    import furniture as W
+    G = np.random.default_rng(int(L*1e3)); t = h/n; A = np.linspace(np.pi/2, -np.pi/2, 6); X = np.linspace(-1, 1, 6)
+    for i in range(n):
+        c = ('linen', 'ochre', 'wine')[(i+int(L*50)) % 3]; r = t*.47; l, b, dx, dy = L*G.uniform(.88, .97), w*G.uniform(.88, .97), G.uniform(-.03, .03)*L, G.uniform(-.03, .03)*w
+        prof = np.array([(b, r*1.8), (b*.4, r*2.05), (-b*.4, r*2.), *[(-b+r-r*np.cos(a), r+r*np.sin(a)) for a in A], (0, 0), (b, .1*r)]); sag = 1-.06*X**4
+        lay = np.array([[(x*l+dx, y+dy, i*t+z*s) for x, s in zip(X, sag)] for y, z in prof]); W.lay(q, lay, c, 2*l, 4*b+3*r, .95, flip=True)
+        for s in (-1, 1):          # the ends: leaf on leaf, with the dark between them
+            for k in range(3): z0, z1 = i*t+r*(.08+.66*k), i*t+r*(.52+.66*k); E_ = np.array([[(s*l*.998+dx, y+dy, z) for y in (-b+r*.6, 0, b)] for z in (z0, z1)]); W.lay(q, E_, c, 2*b, .02, .72, flip=s < 0)
+            E_ = np.array([[(s*l*.985+dx, y+dy, z) for y in (-b+r*.5, 0, b)] for z in (i*t, i*t+r*1.95)]); W.lay(q, E_, c, 2*b, .02, .22, flip=s < 0)
+        E_ = np.array([[(x*l+dx, b*.99+dy, z) for x in (-1, 0, 1)] for z in (i*t, i*t+r*1.8)]); W.lay(q, E_, c, 2*l, .02, .3, flip=True)
+
+
 def small_form(n, hx, hy, h):
     """A loose thing about its own middle, from its foot."""
     import re, furniture as W
@@ -126,7 +140,7 @@ def small_form(n, hx, hy, h):
         if re.search(word, n): return round_form(prof, mat, c, hx, hy, h)
     q = Mesh()
     if n.startswith('Book'): c = [(.30, .06, .05), (.07, .14, .13), (.26, .16, .06), (.12, .09, .06)][sum(map(ord, n)) % 4]; q.box('lime', (0, 0, 0), (2*L, 2*w, h*.16), 0, c); q.box('lime', (.004, 0, h*.16), (2*L-.02, 2*w-.02, h*.68), 0, (.85, .76, .58)); q.box('lime', (0, 0, h*.84), (2*L, 2*w, h*.16), 0, c); q.box('lime', (0, -w+.004, 0), (2*L, .010, h), 0, c)
-    elif 'Linen' in n: [W.cushion(q, (0, 0, i*h/3), 2*L, 2*w, h/3*1.15, ('linen', 'ochre', 'linen')[i], 5, 4, seed=i+1) for i in range(3)]
+    elif 'Linen' in n: folded(q, L, w, h)
     elif 'Leather' in n or 'Pelt' in n: W.cushion(q, (0, 0, 0), 2*L, 2*w, h, 'linen', 5, 4, seed=3, col=(.42, .25, .14) if 'Leather' in n else (.28, .32, .18))
     elif 'PaperRoll' in n or 'Scrolls' in n: K = [(0, 0)] if 'Roll' in n else [(-.8, 0), (0, 0), (.8, 0), (-.4, 1), (.4, 1)]; r = h/2 if 'Roll' in n else h/3.6; [W.round_(q, (-L*.95, a*r*2.4, r+b*r*1.75), (L*.95, a*r*2.4+.01, r+b*r*1.75), r, 12, 'lime', (.80, .70, .50)) for a, b in K]; [W.round_(q, (-L*.08, a*r*2.4, r+b*r*1.75), (L*.08, a*r*2.4+.002, r+b*r*1.75), r*1.05, 12, 'lime', (.30, .08, .06), ends=False) for a, b in K]; [W.round_(q, (s_*L*.94, a*r*2.4, r+b*r*1.75), (s_*L*.955, a*r*2.4+.002, r+b*r*1.75), r*.45, 8, 'lime', (.45, .36, .24)) for a, b in K for s_ in (-1, 1)]
     elif 'Firewood' in n: k = 3 if 'Pile' in n else 1; r = h/(2*k); [W.round_(q, (-L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), (L*.95, (j-(k-i-1)/2)*2*r, r+i*1.8*r), r, 7) for i in range(k) for j in range(k-i)]

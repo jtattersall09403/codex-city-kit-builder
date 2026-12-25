@@ -2,7 +2,7 @@
 
 Written by `export.py` from the files it made. Skyrim's middle interior, furniture included: 266,763 triangles, 916 draws, 418 things, 13 lights. Nine in ten are under 1,351,043, 3,612, 1,486 and 44. Triangles, draws and things here count Thorn's own furniture; of pieces the game or a mod holds, only the number of things.
 
-91 interiors. 256 rooms. 1258 models. 15326 placements. 130 door pairs. 38 textures, 74.3 MB.
+91 interiors. 256 rooms. 1259 models. 15285 placements. 130 door pairs. 38 textures, 74.3 MB.
 
 Over budget: nothing.
 
@@ -89,7 +89,7 @@ Over budget: nothing.
 | StoneMarket | 1 | 96 | 14,484 | 68 | 211 | 10 | 10 | 8 | 2 | 38 | 1,406 |
 | TearFactors | 1 | 26 | 14,175 | 49 | 40 | 9 | 11 | 5 | 4 | 54 | 1,842 |
 | TearFactors.1 | 1 | 23 | 13,560 | 47 | 49 | 8 | 11 | 3 | 3 | 45 | 1,756 |
-| ThornPalace | 6 | 1087 | 261,325 | 796 | 1055 | 40 | 12 | 39 | 4 | 156 | 4,217 |
+| ThornPalace | 6 | 1087 | 257,501 | 788 | 1014 | 41 | 12 | 39 | 4 | 414 | 3,699 |
 | TollClerk | 4 | 180 | 61,306 | 204 | 270 | 23 | 13 | 17 | 4 | 168 | 2,456 |
 | TollClerkReturn1 | 2 | 109 | 26,886 | 91 | 154 | 11 | 12 | 11 | 4 | 115 | 2,554 |
 | TwoLanterns | 9 | 354 | 126,703 | 387 | 525 | 41 | 11 | 19 | 4 | 347 | 1,803 |
