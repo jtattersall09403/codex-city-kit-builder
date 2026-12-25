@@ -1111,7 +1111,7 @@
    "id": "light-8",
    "role": "light",
    "position": [
-    -1.052,
+    -5.052,
     0.395,
     2.67,
     0.0
@@ -1128,10 +1128,10 @@
    "id": "light-9",
    "role": "light",
    "position": [
-    -5.516,
-    4.595,
+    -0.148,
+    5.652,
     2.67,
-    -2.8923
+    1.82019
    ],
    "extent": [
     0.2,
@@ -2393,23 +2393,6 @@
   },
   {
    "at": [
-    -1.124,
-    4.667,
-    5.752
-   ],
-   "colour": [
-    1.0,
-    0.93,
-    0.84
-   ],
-   "watts": 17.3,
-   "radius": 3.24,
-   "kind": "daylight",
-   "room": "Canal02Return1.1.1",
-   "size": 0.45
-  },
-  {
-   "at": [
     1.952,
     5.45,
     5.752
@@ -2420,7 +2403,7 @@
     0.84
    ],
    "watts": 19.5,
-   "radius": 4.0,
+   "radius": 2.75,
    "kind": "daylight",
    "room": "Canal02Return1.1.1b",
    "size": 0.45
@@ -2437,7 +2420,7 @@
     0.84
    ],
    "watts": 19.5,
-   "radius": 3.6,
+   "radius": 2.91,
    "kind": "daylight",
    "room": "Canal02Return1.1.1b",
    "size": 0.45
@@ -2474,8 +2457,7 @@
    ],
    "fixture": "ARGThoInLamp_thorn",
    "room": "Canal02Return1.0.0",
-   "light": false,
-   "why": "4 other lights reach here already"
+   "light": true
   },
   {
    "id": "lantern-2",
@@ -2487,8 +2469,7 @@
    ],
    "fixture": "ARGThoInLamp_thorn",
    "room": "Canal02Return1.0.0",
-   "light": false,
-   "why": "4 other lights reach here already"
+   "light": true
   },
   {
    "id": "lantern-3",
@@ -2542,7 +2523,7 @@
    "id": "lantern-7",
    "kind": "lantern",
    "at": [
-    -1.052,
+    -5.052,
     0.395,
     2.67
    ],
@@ -2554,8 +2535,8 @@
    "id": "lantern-8",
    "kind": "lantern",
    "at": [
-    -5.516,
-    4.595,
+    -0.148,
+    5.652,
     2.67
    ],
    "fixture": "ARGThoInLamp_thorn",
