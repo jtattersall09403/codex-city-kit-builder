@@ -1,11 +1,11 @@
 #!/bin/sh
 # Export only what differs between this checkout and a built city, into a folder of its own.
 #   tools/change.sh work/Gideon work/change/<name> [PIECE,PIECE*...]
-# The built city's stage is copied, this checkout's code laid over it, and tools/changed.py run there.
+# The built city's stage is copied (what a link points to, never the link, or the run would write over the built city), this checkout's code laid over it, and tools/changed.py run there.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd); built=$(cd "$1" && pwd); to=$2; shift 2
 mkdir -p "$to/atlas" "$to/Data" "$to/Review"; to=$(cd "$to" && pwd)
-cp -r "$built/src" "$built/survey" "$built/plans" "$built/sources.json" "$to/"; ln -sfn "$built/materials" "$to/materials"
+cp -rL "$built/src" "$built/survey" "$built/plans" "$built/sources.json" "$to/"; ln -sfn "$built/materials" "$to/materials"
 python3 - "$root" "$to" "${CITY_SITE:-$root/cities/gideon}" <<'P'
 import json,shutil,sys
 from pathlib import Path
