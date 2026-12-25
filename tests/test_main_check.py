@@ -27,3 +27,8 @@ def test_the_writers_own_check_runs_where_nifly_is_not():
     """`allowed` stands before the compiled writer, so its faults show on every machine."""
     with patch('solved.before_export') as a, patch('furnished.before_export') as b: nif.allowed([], {})
     assert a.called and b.called
+
+
+def test_a_push_behind_main_stops_before_the_build():
+    first = main_check.git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
+    assert main_check.main(first, "HEAD") == 1

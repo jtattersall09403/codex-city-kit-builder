@@ -37,6 +37,8 @@ def living(tree):
 
 def main(sha='HEAD', old=''):
     names = git('diff', '--name-only', old, sha).stdout.split('\n')[:-1] if old.strip('0') else []
+    if old.strip('0') and git('merge-base', '--is-ancestor', old, sha).returncode:
+        print('main: it has moved on: git fetch, git merge origin/main, push again'); return 1
     if words_only(names): print('main: words and pictures alone, nothing to run'); return 0
     ny = Path(os.environ.get('NIFLY') or ROOT/'work/scratch/nifly')
     if not (ny/'build/libnifly.a').exists():
