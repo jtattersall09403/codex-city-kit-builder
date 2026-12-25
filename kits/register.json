@@ -1158,8 +1158,8 @@
    "id": "ysan",
    "name": "Ysan",
    "kind": "city",
-   "state": "in work",
-   "look": "A stone giant lying on the shore with a landing round it: his head and hand are rooms, a last arch and its scaffold stand over him",
+   "state": "exported",
+   "look": "A headless stone giant, seated and half built again on a beach, its head beside a dead straight pale jetty, a lime kiln and square piles of cut blocks",
    "family": [
     "xanmeer-stone"
    ],
@@ -1175,13 +1175,20 @@
     "ysan:ARGYsa"
    ],
    "own": [
-    "the giant, his head and his hand"
+    "the seated giant in block courses",
+    "the giant's head with its hall",
+    "the scaffold and ramps",
+    "the last arch and its slab",
+    "the lid of the seat",
+    "the drowned hall with its sleepers",
+    "the eight carved bands",
+    "the awning tied from finger to thumb"
    ],
    "by": "Ysan cloud sessions, pull requests 10 and 11",
    "repo": "kits",
    "updated": "2026-12-24",
    "held": [
-    "every Hist tree: a stand-in here, the held tree in the mod",
+    "the woven reed tents",
     "every loose thing a player can take"
    ],
    "borrows": [
@@ -1189,7 +1196,9 @@
      "file": "cities/gideon/interior/furnish.py",
      "why": "the one furnishing check; it still sits in the city folder it began in"
     }
-   ]
+   ],
+   "cost": "174,002 triangles in the heaviest view, 32 draws once joined, 7 sheets of its own, rooms included",
+   "owed": []
   },
   {
    "id": "highwater",

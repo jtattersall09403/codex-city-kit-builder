@@ -1,0 +1,15 @@
+{"room": "Mason", "kind": "home", "about": "the mason's tent in the giant's lap, out of the wind, with the whole shore below it", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-e"}, "user": "the mason", "must": true, "why": "the one with stone dust in it", "pose": [-56.865, -20.507, 0.0, 1.4835], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "saxhleel log chest", "role": "container", "put": {"fills": "back"}, "owner": "the mason", "contents": "household", "lock": 0, "why": "work clothes, and a coat for the top of the neck", "pose": [-57.748, -21.649, 0.0, 1.4835], "form": "King of the Murkmire.esp:030A3B"},
+  {"id": "table", "piece": "saxhleel small table", "role": "table", "put": {"fills": "foot"}, "user": "the mason", "why": "he eats up here when the wind is right", "pose": [-55.166, -20.594, 0.0, 6.1959], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the mason", "amount": "few", "why": "bread, an apple and a cup"},
+  {"id": "tools", "piece": "crate", "role": "store", "put": {"fills": "store"}, "user": "the mason", "why": "wedges and chisels, blunt ones", "pose": [-54.327, -23.855, 0.0, 4.6251], "form": "ware:OpenCrate"},
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"at": "chest", "side": "left", "gap": 0.1}, "user": "the mason", "why": "rain water", "pose": [-57.834, -22.628, 0.0, 1.4835], "form": "ware:StoreJar"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"at": "tools", "side": "back", "gap": 0.1}, "user": "the mason", "why": "for whoever works above", "pose": [-53.761, -23.905, 0.0, 4.6251], "form": "ware:RopeCoil"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "jar", "side": "left", "gap": 0.08}, "user": "the mason", "why": "meal", "pose": [-57.886, -23.225, 0.0, 1.4835], "form": "ware:TiedSack"},
+  {"id": "oil", "piece": "murk jar", "role": "store", "put": {"at": "jar", "side": "front", "gap": 0.08}, "user": "the mason", "why": "oil for the lamp", "pose": [-57.342, -22.671, 0.0, 1.4835], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the mason", "why": "the stone is cold", "pose": [-56.403, -21.766, 0.0, 6.1959], "form": "ware:RushRug"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "watch"}, "user": "the mason", "why": "the lookout: from here both roads and the jetty are in sight", "pose": [-52.9, -20.166, 0.0, 1.4835], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the tent's open front"}]}

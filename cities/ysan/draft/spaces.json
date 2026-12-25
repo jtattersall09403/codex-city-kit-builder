@@ -1,0 +1,688 @@
+{
+ "spaces": [
+  {
+   "id": "Trader",
+   "name": "The stone-seller's tent",
+   "use": "yard",
+   "for": "the stone-seller's shop under her awning in the palm of the giant's hand: her goods stand on the open side, she sleeps behind them",
+   "holder": "the stone-seller",
+   "ground": 175.0,
+   "outline": [
+    [
+     220630.0,
+     134186.5
+    ],
+    [
+     221130.5,
+     134186.5
+    ],
+    [
+     221130.5,
+     134687.1
+    ],
+    [
+     220630.0,
+     134687.1
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      221094.4,
+      134555.1,
+      175.0
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       221094.4,
+       134555.1,
+       175.0
+      ],
+      [
+       220810.5,
+       134442.9,
+       175.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      221276.8,
+      134472.4,
+      252.2
+     ],
+     "target": [
+      220810.5,
+      134442.9,
+      235.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Mason",
+   "name": "The mason's tent",
+   "use": "yard",
+   "for": "the mason's tent in the giant's lap, out of the wind, with the whole shore below it",
+   "holder": "the mason",
+   "ground": 477.4,
+   "outline": [
+    [
+     220232.7,
+     132938.9
+    ],
+    [
+     220733.2,
+     132938.9
+    ],
+    [
+     220733.2,
+     133439.4
+    ],
+    [
+     220232.7,
+     133439.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220681.6,
+      133129.7,
+      477.4
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220681.6,
+       133129.7,
+       477.4
+      ],
+      [
+       220413.2,
+       133195.3,
+       477.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220755.8,
+      133095.0,
+      592.4
+     ],
+     "target": [
+      220413.2,
+      133195.3,
+      537.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Buyer",
+   "name": "The Thorn buyer's lodging",
+   "use": "yard",
+   "for": "the lodging of a buyer from Thorn who wants the giant's head and has been refused it",
+   "holder": "the Thorn buyer",
+   "ground": 147.7,
+   "outline": [
+    [
+     218162.9,
+     136418.4
+    ],
+    [
+     218624.9,
+     136418.4
+    ],
+    [
+     218624.9,
+     136880.4
+    ],
+    [
+     218162.9,
+     136880.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      218596.9,
+      136649.4,
+      147.7
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       218596.9,
+       136649.4,
+       147.7
+      ],
+      [
+       218323.9,
+       136649.4,
+       147.7
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      218722.9,
+      136649.4,
+      221.1
+     ],
+     "target": [
+      218323.9,
+      136649.4,
+      207.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Burner",
+   "name": "The lime-burner's tent",
+   "use": "yard",
+   "for": "the lime-burner's tent, with a second bed made up for any traveller who needs it",
+   "holder": "the lime-burner",
+   "ground": 154.1,
+   "outline": [
+    [
+     220731.9,
+     136404.4
+    ],
+    [
+     221193.9,
+     136404.4
+    ],
+    [
+     221193.9,
+     136866.4
+    ],
+    [
+     220731.9,
+     136866.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220962.9,
+      136432.4,
+      154.1
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220962.9,
+       136432.4,
+       154.1
+      ],
+      [
+       220962.9,
+       136705.4,
+       154.1
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220962.9,
+      136306.4,
+      284.2
+     ],
+     "target": [
+      220962.9,
+      136705.4,
+      214.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Fire",
+   "name": "The cook fire",
+   "use": "yard",
+   "for": "the cook fire of the landing, in the open ground between the hand, the kiln and the head",
+   "holder": "everyone at Ysan",
+   "ground": 138.4,
+   "outline": [
+    [
+     222166.9,
+     134647.4
+    ],
+    [
+     222670.9,
+     134647.4
+    ],
+    [
+     222670.9,
+     135235.4
+    ],
+    [
+     222166.9,
+     135235.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      222432.9,
+      134689.4,
+      138.4
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       222432.9,
+       134689.4,
+       138.4
+      ],
+      [
+       222418.9,
+       134941.4,
+       138.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      222418.9,
+      134591.4,
+      167.8
+     ],
+     "target": [
+      222418.9,
+      134941.4,
+      198.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Shed",
+   "name": "The loading shed",
+   "use": "yard",
+   "for": "the loading shed: goods wait in it for a boat, and its keeper sleeps in it",
+   "holder": "the shed's keeper",
+   "ground": 128.0,
+   "outline": [
+    [
+     221893.9,
+     135802.4
+    ],
+    [
+     222299.9,
+     135802.4
+    ],
+    [
+     222299.9,
+     136096.4
+    ],
+    [
+     221893.9,
+     136096.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      222033.9,
+      135809.4,
+      128.0
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       222033.9,
+       135809.4,
+       128.0
+      ],
+      [
+       222096.9,
+       135949.4,
+       128.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      222033.9,
+      135669.4,
+      267.1
+     ],
+     "target": [
+      222096.9,
+      135949.4,
+      188.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Bench",
+   "name": "The mason's bench",
+   "use": "yard",
+   "for": "the mason's bench at the foot of the arm that is not there yet",
+   "holder": "the mason",
+   "ground": 99.8,
+   "outline": [
+    [
+     220256.7,
+     131877.5
+    ],
+    [
+     220747.6,
+     131877.5
+    ],
+    [
+     220747.6,
+     132368.4
+    ],
+    [
+     220256.7,
+     132368.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      220323.3,
+      132156.8,
+      99.8
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       220323.3,
+       132156.8,
+       99.8
+      ],
+      [
+       220502.1,
+       132122.9,
+       99.8
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      220199.5,
+      132180.3,
+      194.5
+     ],
+     "target": [
+      220502.1,
+      132122.9,
+      159.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Jetty",
+   "name": "The jetty",
+   "use": "yard",
+   "for": "the jetty: what the last boat left, and the diver's things by the rail of cords",
+   "holder": "the boatman",
+   "ground": 87.5,
+   "outline": [
+    [
+     224973.9,
+     134857.4
+    ],
+    [
+     226093.9,
+     134857.4
+    ],
+    [
+     226093.9,
+     135179.4
+    ],
+    [
+     224973.9,
+     135179.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      224980.9,
+      134976.4,
+      87.5
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       224980.9,
+       134976.4,
+       87.5
+      ],
+      [
+       225743.9,
+       135018.4,
+       87.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      224483.9,
+      135018.4,
+      202.5
+     ],
+     "target": [
+      225743.9,
+      135018.4,
+      147.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Lane",
+   "name": "The lane of piles",
+   "use": "yard",
+   "for": "the lane between the piles, where each new block from the sea is set with others of its size",
+   "holder": "the mason",
+   "ground": 120.6,
+   "outline": [
+    [
+     219485.9,
+     136439.4
+    ],
+    [
+     219849.9,
+     136439.4
+    ],
+    [
+     219849.9,
+     136803.4
+    ],
+    [
+     219485.9,
+     136803.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      219667.9,
+      136467.4,
+      120.6
+     ],
+     "from": "the shore",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       219667.9,
+       136467.4,
+       120.6
+      ],
+      [
+       219667.9,
+       136621.4,
+       120.6
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      219667.9,
+      136369.4,
+      236.2
+     ],
+     "target": [
+      219667.9,
+      136621.4,
+      180.6
+     ]
+    }
+   ]
+  }
+ ]
+}

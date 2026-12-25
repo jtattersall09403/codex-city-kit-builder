@@ -1,0 +1,182 @@
+{
+ "ARGYsaHallPassage": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallPassage.nif",
+  "sig": "STAT",
+  "obnd": [
+   -980,
+   -277,
+   -242,
+   95,
+   4,
+   98
+  ]
+ },
+ "ARGYsaHallNave": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallNave.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1983,
+   -522,
+   -77,
+   -976,
+   158,
+   532
+  ]
+ },
+ "ARGYsaHallCell": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallCell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1582,
+   154,
+   -53,
+   -1386,
+   441,
+   158
+  ]
+ },
+ "ARGYsaHallChamber": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallChamber.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3030,
+   -448,
+   -88,
+   -1960,
+   84,
+   445
+  ]
+ },
+ "ARGYsaHallSleeperA": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallSleeperA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -36,
+   -3,
+   37,
+   52,
+   120
+  ]
+ },
+ "ARGYsaHallSleeperB": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallSleeperB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -36,
+   -3,
+   37,
+   52,
+   122
+  ]
+ },
+ "ARGYsaHallSleeperC": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallSleeperC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -36,
+   -3,
+   36,
+   52,
+   118
+  ]
+ },
+ "ARGYsaHallLintel1": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallLintel1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -44,
+   0,
+   81,
+   5,
+   38
+  ]
+ },
+ "ARGYsaHallLintel2": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallLintel2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -44,
+   0,
+   81,
+   3,
+   38
+  ]
+ },
+ "ARGYsaHallLintel3": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallLintel3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -44,
+   0,
+   81,
+   4,
+   38
+  ]
+ },
+ "ARGYsaHallBlock": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -79,
+   -79,
+   0,
+   79,
+   79,
+   87
+  ]
+ },
+ "ARGYsaHallEyeBlock": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallEyeBlock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -65,
+   0,
+   66,
+   65,
+   71
+  ]
+ },
+ "ARGYsaHallLid": {
+  "model": "Argonia\\Tsonac\\ARGYsaHallLid.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -44,
+   -44,
+   -5,
+   44,
+   44,
+   12
+  ]
+ },
+ "ARGYsaHeadBoards": {
+  "model": "Argonia\\Tsonac\\ARGYsaHeadBoards.nif",
+  "sig": "STAT",
+  "obnd": [
+   -189,
+   -355,
+   72,
+   189,
+   -23,
+   306
+  ]
+ },
+ "ARGYsaHeadSteps": {
+  "model": "Argonia\\Tsonac\\ARGYsaHeadSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -175,
+   -228,
+   70,
+   -113,
+   -8,
+   259
+  ]
+ }
+}

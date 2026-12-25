@@ -1,0 +1,206 @@
+{
+ "from": "7c3a456c5462ff774e386511d09dc250",
+ "space": "council-walk",
+ "faults": 0,
+ "in_refs": [
+  "walk-herbs-1",
+  "walk-herbs-2",
+  "walk-offering",
+  "walk-ledge"
+ ],
+ "things": [
+  {
+   "id": "walk-herbs-1",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "owner": "the elders",
+   "why": "the elders' kitchens cut from it",
+   "pose": [
+    9.74,
+    2.346,
+    -0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "walk-herbs-2",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.35
+   },
+   "owner": "the elders",
+   "why": "the elders' kitchens cut from it",
+   "pose": [
+    2.086,
+    -2.32,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "walk-offering",
+   "piece": "offering stone",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "petitioners leave something before they climb",
+   "pose": [
+    0.509,
+    -2.096,
+    -0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardOfferingStone"
+  },
+  {
+   "id": "walk-gifts",
+   "role": "goods",
+   "put": {
+    "on": "walk-offering"
+   },
+   "goods": "offerings",
+   "owner": "the council",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BCC"
+   ],
+   "why": "a cup and a shell"
+  },
+  {
+   "id": "walk-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "at": "built bench 1",
+    "side": "left",
+    "gap": 0.25,
+    "faces": "same"
+   },
+   "owner": "the council",
+   "why": "water for people who wait",
+   "pose": [
+    3.153,
+    2.1,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "walk-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "walk-ledge",
+    "where": [
+     0.3,
+     0.5
+    ]
+   },
+   "owner": "the council",
+   "why": "drinking water",
+   "pose": [
+    2.916,
+    2.1,
+    0.31,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "walk-chime",
+   "piece": "wind chimes",
+   "role": "dressing",
+   "put": {
+    "over": "walk-ledge",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "owner": "the council",
+   "why": "it is rung for each petitioner",
+   "pose": [
+    3.078,
+    2.249,
+    1.803,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:198D13"
+  },
+  {
+   "id": "walk-urn",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "at": "built bench 1",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the council",
+   "why": "what is given is kept in it till night",
+   "pose": [
+    7.218,
+    2.1,
+    0.0,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "walk-basket",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "at": "walk-herbs-2",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the elders",
+   "why": "cuttings",
+   "pose": [
+    3.454,
+    -2.32,
+    -0.0,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "walk-bench",
+   "role": "goods",
+   "put": {
+    "on": "built bench 1"
+   },
+   "goods": "household",
+   "owner": "a petitioner",
+   "amount": "few",
+   "why": "a letter and a cup left on the seat"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "procession",
+   "at": "zone:A",
+   "why": "the council walks out this way together, so the middle stays bare"
+  }
+ ],
+ "awaiting": [],
+ "table": "4458346f72b7"
+}

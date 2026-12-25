@@ -1,0 +1,500 @@
+{
+"status": "at most 45, the largest that hold: upright, inside closed stone, every level and rising line tested against the built walls",
+"planes": [
+{
+"inside": "Xanmeer",
+"at": [
+124457.0,
+144768.0,
+880.0
+],
+"wide": 1869,
+"high": 256,
+"along": "y"
+},
+{
+"inside": "Xanmeer",
+"at": [
+124585.0,
+144768.0,
+1129.0
+],
+"wide": 1536,
+"high": 242,
+"along": "y"
+},
+{
+"inside": "CarversHomes",
+"at": [
+123817.0,
+143008.0,
+624.0
+],
+"wide": 982,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "MasonWest",
+"at": [
+126441.0,
+146640.0,
+624.0
+],
+"wide": 854,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "QuarryHouse",
+"at": [
+126121.0,
+147536.0,
+816.0
+],
+"wide": 854,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "SmokeHouse",
+"at": [
+130089.0,
+147744.0,
+683.5
+],
+"wide": 598,
+"high": 431,
+"along": "x"
+},
+{
+"inside": "DreamLodgings",
+"at": [
+124873.0,
+142944.0,
+624.0
+],
+"wide": 790,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "QuarryBunks",
+"at": [
+126089.0,
+148384.0,
+1008.0
+],
+"wide": 790,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "Forge",
+"at": [
+127513.0,
+146752.0,
+639.7
+],
+"wide": 694,
+"high": 343,
+"along": "x"
+},
+{
+"inside": "TreeMindersHall",
+"at": [
+126489.0,
+143680.0,
+638.0
+],
+"wide": 694,
+"high": 340,
+"along": "x"
+},
+{
+"inside": "SmokeHouse",
+"at": [
+130089.0,
+147744.0,
+683.5
+],
+"wide": 534,
+"high": 431,
+"along": "y"
+},
+{
+"inside": "ElderWest",
+"at": [
+123689.0,
+146656.0,
+624.0
+],
+"wide": 726,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "FruitReturn",
+"at": [
+127977.0,
+142768.0,
+496.0
+],
+"wide": 726,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "SapSeller",
+"at": [
+129625.0,
+144000.0,
+240.0
+],
+"wide": 726,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "QuayHouse",
+"at": [
+128537.0,
+145584.0,
+496.0
+],
+"wide": 694,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "ElderEast",
+"at": [
+124809.0,
+146656.0,
+624.0
+],
+"wide": 662,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "HighWatch",
+"at": [
+124745.0,
+147904.0,
+1008.0
+],
+"wide": 662,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "ListeningRoom",
+"at": [
+127465.0,
+143648.0,
+624.0
+],
+"wide": 598,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "MasonEast",
+"at": [
+127593.0,
+147456.0,
+816.0
+],
+"wide": 598,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "HuntersHouse",
+"at": [
+127977.0,
+148352.0,
+1008.0
+],
+"wide": 598,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "HuntersHouse",
+"at": [
+127977.0,
+148352.0,
+1008.0
+],
+"wide": 598,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "LowerMarket",
+"at": [
+127996.2,
+144000.0,
+513.5
+],
+"wide": 534,
+"high": 347,
+"along": "y"
+},
+{
+"inside": "SapSeller",
+"at": [
+129625.0,
+144000.0,
+240.0
+],
+"wide": 566,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "CarversHomes",
+"at": [
+123817.0,
+143008.0,
+624.0
+],
+"wide": 534,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "CartStore",
+"at": [
+129353.0,
+147776.0,
+624.0
+],
+"wide": 534,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "ApothecaryStores",
+"at": [
+129673.0,
+143040.0,
+496.0
+],
+"wide": 534,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "TreeMindersHall",
+"at": [
+126489.0,
+143680.0,
+638.0
+],
+"wide": 470,
+"high": 340,
+"along": "y"
+},
+{
+"inside": "QuayHouse",
+"at": [
+128537.0,
+145584.0,
+496.0
+],
+"wide": 502,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "HighWatch",
+"at": [
+124745.0,
+147904.0,
+1008.0
+],
+"wide": 470,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "MasonEast",
+"at": [
+127593.0,
+147456.0,
+816.0
+],
+"wide": 470,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "GamMeeshHouse",
+"at": [
+128297.0,
+147520.0,
+816.0
+],
+"wide": 470,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "MasonWest",
+"at": [
+126441.0,
+146640.0,
+624.0
+],
+"wide": 438,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "ListeningRoom",
+"at": [
+127465.0,
+143648.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "DreamLodgings",
+"at": [
+124873.0,
+142944.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "ElderWest",
+"at": [
+123689.0,
+146656.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "ElderEast",
+"at": [
+124809.0,
+146656.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "Wheelwright",
+"at": [
+130761.0,
+147792.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "RaftStore",
+"at": [
+130953.0,
+147104.0,
+624.0
+],
+"wide": 406,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "LowWatch",
+"at": [
+129225.0,
+142560.0,
+496.0
+],
+"wide": 406,
+"high": 312,
+"along": "x"
+},
+{
+"inside": "GamMeeshHouse",
+"at": [
+128297.0,
+147520.0,
+816.0
+],
+"wide": 342,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "CartStore",
+"at": [
+129353.0,
+147776.0,
+624.0
+],
+"wide": 342,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "ApothecaryStores",
+"at": [
+129673.0,
+143040.0,
+496.0
+],
+"wide": 342,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "QuarryHouse",
+"at": [
+126121.0,
+147536.0,
+816.0
+],
+"wide": 310,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "Wheelwright",
+"at": [
+130761.0,
+147792.0,
+624.0
+],
+"wide": 310,
+"high": 312,
+"along": "y"
+},
+{
+"inside": "FruitReturn",
+"at": [
+127977.0,
+142768.0,
+496.0
+],
+"wide": 310,
+"high": 312,
+"along": "y"
+}
+]
+}

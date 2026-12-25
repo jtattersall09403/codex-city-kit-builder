@@ -1,0 +1,201 @@
+{
+ "shell": "Mason",
+ "title": "The mason's tent",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  477.4
+ ],
+ "turn": 0,
+ "operator": "the mason",
+ "arrival": [
+  -52.819,
+  -22.682,
+  0.0,
+  1.4835
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    -52.819,
+    -22.682,
+    0.0,
+    1.4835
+   ],
+   "arrival": [
+    -52.819,
+    -22.682,
+    0.0,
+    1.4835
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth-e",
+   "position": [
+    -56.865,
+    -20.507,
+    0.0,
+    3.0543
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "back",
+   "position": [
+    -57.748,
+    -21.649,
+    0.0,
+    4.6251
+   ],
+   "extent": [
+    1.2,
+    0.65,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "wares",
+   "position": [
+    -52.946,
+    -20.111,
+    0.0,
+    1.4835
+   ],
+   "extent": [
+    1.7,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store",
+   "position": [
+    -54.327,
+    -23.855,
+    0.0,
+    1.4835
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    1.7
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "aisle",
+   "position": [
+    -56.403,
+    -21.766,
+    0.0,
+    3.0543
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "foot",
+   "position": [
+    -55.166,
+    -20.594,
+    0.0,
+    3.0543
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk",
+   "position": [
+    -57.009,
+    -22.95,
+    0.0,
+    -0.0873
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "watch",
+   "position": [
+    -52.9,
+    -20.166,
+    0.0,
+    1.4835
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -59.2310198674028,
+    -25.406829337001014,
+    0.0
+   ],
+   "hi": [
+    -52.08090695786273,
+    -18.25671642746095,
+    3.6
+   ],
+   "floor": 43.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the mason",
+   "at": "stool",
+   "side": "front",
+   "does": "sits and looks out"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

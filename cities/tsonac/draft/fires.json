@@ -1,0 +1,1690 @@
+[
+{
+"id": "tsonac/d703814ef544c9dd",
+"kind": "lantern",
+"at": [
+126885.7,
+143399.5,
+637.4
+],
+"light": true,
+"fixture": "built in",
+"building": "TreeMindersHall"
+},
+{
+"id": "tsonac/a0395d9344e33a27",
+"kind": "lantern",
+"at": [
+126929.5,
+143541.3,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "TreeMindersHall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/7643957e216e16bc",
+"kind": "lantern",
+"at": [
+126929.5,
+144010.7,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "TreeMindersHall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/435906fd097fac21",
+"kind": "lantern",
+"at": [
+126905.0,
+144040.5,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "TreeMindersHall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/dd1a9318ad202266",
+"kind": "lantern",
+"at": [
+126457.0,
+144040.5,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "TreeMindersHall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/164ea51df61af4cf",
+"kind": "lantern",
+"at": [
+126610.7,
+143960.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "TreeMindersHall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/bec70214b4556f73",
+"kind": "lantern",
+"at": [
+127384.9,
+143399.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "ListeningRoom",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/edfbd55aad98686e",
+"kind": "lantern",
+"at": [
+127625.0,
+143912.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ListeningRoom",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/3d795fe3288ee5ba",
+"kind": "lantern",
+"at": [
+127305.0,
+143912.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ListeningRoom",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/74ffb686157eb154",
+"kind": "lantern",
+"at": [
+125329.5,
+142864.0,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "DreamLodgings"
+},
+{
+"id": "tsonac/9be8a6bcb3c80fae",
+"kind": "lantern",
+"at": [
+125329.5,
+143152.0,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "DreamLodgings",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/7a3cdae5bf4f2303",
+"kind": "lantern",
+"at": [
+125297.0,
+143208.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "DreamLodgings",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/03b8e9f9ee5ec377",
+"kind": "lantern",
+"at": [
+124817.0,
+143208.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "DreamLodgings",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/6573f82f64cee984",
+"kind": "lantern",
+"at": [
+124863.5,
+143192.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "DreamLodgings",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/52825eeb9067ce7c",
+"kind": "lantern",
+"at": [
+123999.5,
+143320.5,
+637.4
+],
+"light": true,
+"fixture": "built in",
+"building": "CarversHomes"
+},
+{
+"id": "tsonac/c7420a2fccb5fa9b",
+"kind": "lantern",
+"at": [
+123487.5,
+143320.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversHomes",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d1e59b4cf61b8c87",
+"kind": "lantern",
+"at": [
+127073.0,
+143016.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "MarketHomes",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/59ef269dadd555d6",
+"kind": "lantern",
+"at": [
+126529.0,
+143016.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "MarketHomes",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/cf331b2f46c16199",
+"kind": "lantern",
+"at": [
+126866.7,
+143000.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "MarketHomes",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/1ab33d3c417ab505",
+"kind": "lantern",
+"at": [
+126316.3,
+143000.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "MarketHomes",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d9a87b264aee5de0",
+"kind": "lantern",
+"at": [
+123433.0,
+146391.5,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "ElderWest"
+},
+{
+"id": "tsonac/97e378bd55ecae26",
+"kind": "lantern",
+"at": [
+123945.0,
+146391.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ElderWest",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/11f903062f45c44a",
+"kind": "lantern",
+"at": [
+124097.5,
+146582.3,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "ElderWest",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/c039ecfe521e3302",
+"kind": "lantern",
+"at": [
+124574.4,
+146391.5,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "ElderEast"
+},
+{
+"id": "tsonac/5b4f3191af484e8a",
+"kind": "lantern",
+"at": [
+125043.7,
+146391.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ElderEast",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/6a41beb5060232cc",
+"kind": "lantern",
+"at": [
+124432.5,
+146435.3,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "ElderEast",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/461a084fa47947aa",
+"kind": "lantern",
+"at": [
+124510.3,
+147607.5,
+1042.9
+],
+"light": true,
+"fixture": "built in",
+"building": "HighWatch"
+},
+{
+"id": "tsonac/56c78fc3cfdf9d77",
+"kind": "lantern",
+"at": [
+124979.6,
+147607.5,
+1042.9
+],
+"light": false,
+"fixture": "built in",
+"building": "HighWatch",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/6df0a421d9938f6a",
+"kind": "lantern",
+"at": [
+125121.5,
+147849.5,
+1021.4
+],
+"light": false,
+"fixture": "built in",
+"building": "HighWatch",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/a7cc4b79b3f24d7a",
+"kind": "lantern",
+"at": [
+126105.0,
+146327.5,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "MasonWest"
+},
+{
+"id": "tsonac/3c615ef02af2e6bc",
+"kind": "lantern",
+"at": [
+126553.0,
+146327.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "MasonWest",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/439845f72c755499",
+"kind": "lantern",
+"at": [
+126913.5,
+146441.5,
+712.0
+],
+"light": false,
+"fixture": "built in",
+"building": "MasonWest",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/51bc492d0dd4830e",
+"kind": "lantern",
+"at": [
+127265.0,
+146327.5,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Forge",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/beb35273a9ad7852",
+"kind": "lantern",
+"at": [
+127745.0,
+146327.5,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Forge",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d358b38f15ed31c5",
+"kind": "lantern",
+"at": [
+128017.5,
+146400.0,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Forge",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/6c19393b54c1a206",
+"kind": "lantern",
+"at": [
+128017.5,
+146720.0,
+672.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Forge",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/cd943ce554fefebf",
+"kind": "forge",
+"at": [
+127657.0,
+146577.1,
+559.0
+],
+"light": true,
+"fixture": "built in",
+"building": "Forge",
+"width": 1.0,
+"light_at": [
+127657.0,
+146530.9,
+587.7
+]
+},
+{
+"id": "tsonac/f61773e2e3a7ddc5",
+"kind": "lantern",
+"at": [
+125801.0,
+147287.5,
+850.9
+],
+"light": true,
+"fixture": "built in",
+"building": "QuarryHouse"
+},
+{
+"id": "tsonac/9460ec721d43f7bf",
+"kind": "lantern",
+"at": [
+126313.0,
+147287.5,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/ec9f5c3695de7cfe",
+"kind": "lantern",
+"at": [
+126258.5,
+147335.5,
+829.4
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d66c03e51d7a2517",
+"kind": "lantern",
+"at": [
+126609.5,
+147328.0,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/31f23c1bbbf1ba12",
+"kind": "lantern",
+"at": [
+126609.5,
+147584.0,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/91711d34cf74568c",
+"kind": "lantern",
+"at": [
+127525.7,
+147175.5,
+829.4
+],
+"light": false,
+"fixture": "built in",
+"building": "MasonEast",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/70fc85fb51d3de4c",
+"kind": "lantern",
+"at": [
+128147.6,
+147287.5,
+850.9
+],
+"light": true,
+"fixture": "built in",
+"building": "GamMeeshHouse"
+},
+{
+"id": "tsonac/f0e31261d7f1477b",
+"kind": "lantern",
+"at": [
+128574.4,
+147287.5,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "GamMeeshHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e6b55e2e5d35208c",
+"kind": "lantern",
+"at": [
+128434.5,
+147303.5,
+829.4
+],
+"light": false,
+"fixture": "built in",
+"building": "GamMeeshHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/da35f4279b420f48",
+"kind": "lantern",
+"at": [
+128593.5,
+147328.0,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "GamMeeshHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/7e97f6436aa85583",
+"kind": "lantern",
+"at": [
+128593.5,
+147584.0,
+850.9
+],
+"light": false,
+"fixture": "built in",
+"building": "GamMeeshHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/8b06390c322dc8d5",
+"kind": "lantern",
+"at": [
+125811.7,
+148119.5,
+1042.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryBunks",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/39e3971509a7cf63",
+"kind": "lantern",
+"at": [
+126366.4,
+148119.5,
+1042.9
+],
+"light": true,
+"fixture": "built in",
+"building": "QuarryBunks"
+},
+{
+"id": "tsonac/c67820350457ff13",
+"kind": "lantern",
+"at": [
+126162.5,
+148135.5,
+1021.4
+],
+"light": false,
+"fixture": "built in",
+"building": "QuarryBunks",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/dc9634e9aecda717",
+"kind": "lantern",
+"at": [
+126745.0,
+148119.5,
+1042.9
+],
+"light": false,
+"fixture": "built in",
+"building": "CookRow",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/59568bdbc07621b6",
+"kind": "lantern",
+"at": [
+127193.0,
+148119.5,
+1042.9
+],
+"light": false,
+"fixture": "built in",
+"building": "CookRow",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/48721ced59057dce",
+"kind": "lantern",
+"at": [
+127154.5,
+148167.5,
+1021.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CookRow",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/b2f28571623f61b8",
+"kind": "lantern",
+"at": [
+127922.5,
+148007.5,
+1021.4
+],
+"light": false,
+"fixture": "built in",
+"building": "HuntersHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/141de262fff1d410",
+"kind": "lantern",
+"at": [
+128337.5,
+148192.0,
+1042.9
+],
+"light": true,
+"fixture": "built in",
+"building": "HuntersHouse"
+},
+{
+"id": "tsonac/76daf8bcfcb473fe",
+"kind": "lantern",
+"at": [
+128337.5,
+148512.0,
+1042.9
+],
+"light": false,
+"fixture": "built in",
+"building": "HuntersHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/103288ec1914de8d",
+"kind": "lantern",
+"at": [
+129209.0,
+147543.5,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "CartStore"
+},
+{
+"id": "tsonac/9456137f2cef2fd4",
+"kind": "lantern",
+"at": [
+129497.0,
+147543.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "CartStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/5969d016f36084cf",
+"kind": "lantern",
+"at": [
+129420.1,
+147559.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CartStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/7ffafd09c4103475",
+"kind": "lantern",
+"at": [
+130021.7,
+147431.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "SmokeHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/b0df96e616e7d909",
+"kind": "lantern",
+"at": [
+130681.0,
+147543.5,
+658.9
+],
+"light": true,
+"fixture": "built in",
+"building": "Wheelwright"
+},
+{
+"id": "tsonac/dddf17082cea003f",
+"kind": "lantern",
+"at": [
+130969.0,
+147543.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Wheelwright",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/9c00081ef7872242",
+"kind": "lantern",
+"at": [
+131045.7,
+147591.5,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "Wheelwright",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e157729cd7154489",
+"kind": "lantern",
+"at": [
+131025.5,
+147584.0,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Wheelwright",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/7ab2837e6104933b",
+"kind": "lantern",
+"at": [
+131025.5,
+147840.0,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "Wheelwright",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/cfa4d6a6e6f0a625",
+"kind": "lantern",
+"at": [
+130905.0,
+146839.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "RaftStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/ec0570f948e576d4",
+"kind": "lantern",
+"at": [
+131129.0,
+146839.5,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "RaftStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/5b1734e8394b0162",
+"kind": "lantern",
+"at": [
+131153.5,
+146896.0,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "RaftStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/cffd49c11e9d4fd7",
+"kind": "lantern",
+"at": [
+131153.5,
+147184.0,
+658.9
+],
+"light": false,
+"fixture": "built in",
+"building": "RaftStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/9d5c3807b1e22e6d",
+"kind": "lantern",
+"at": [
+130768.5,
+146972.9,
+637.4
+],
+"light": false,
+"fixture": "built in",
+"building": "RaftStore",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/8f1135966461993d",
+"kind": "lantern",
+"at": [
+129651.7,
+146327.5,
+354.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversYard",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/91e92d1296f01b9c",
+"kind": "lantern",
+"at": [
+130206.3,
+146327.5,
+354.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversYard",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e97f07dc2d51ce75",
+"kind": "lantern",
+"at": [
+130257.5,
+146384.0,
+354.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversYard",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/ad05396a9d18c4ba",
+"kind": "lantern",
+"at": [
+130257.5,
+146672.0,
+354.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversYard",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/efb97ac51902e386",
+"kind": "lantern",
+"at": [
+129844.7,
+146569.5,
+301.4
+],
+"light": false,
+"fixture": "built in",
+"building": "CarversYard",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/01cd5014d6b3bde5",
+"kind": "hearth",
+"at": [
+129961.0,
+146762.7,
+223.0
+],
+"light": true,
+"fixture": "built in",
+"building": "CarversYard",
+"width": 1.0,
+"light_at": [
+129961.0,
+146716.5,
+251.7
+]
+},
+{
+"id": "tsonac/2b4b1dadcae6db91",
+"kind": "lantern",
+"at": [
+128626.5,
+146087.5,
+509.4
+],
+"light": true,
+"fixture": "built in",
+"building": "CaravanHouse"
+},
+{
+"id": "tsonac/87a19a56c4f67f97",
+"kind": "lantern",
+"at": [
+129041.5,
+146224.0,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "CaravanHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e3fce3b54577036d",
+"kind": "lantern",
+"at": [
+129041.5,
+146448.0,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "CaravanHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/985ee9dae18f0b8f",
+"kind": "lantern",
+"at": [
+128281.0,
+145239.5,
+530.9
+],
+"light": true,
+"fixture": "built in",
+"building": "QuayHouse"
+},
+{
+"id": "tsonac/1554e4034f04db21",
+"kind": "lantern",
+"at": [
+128729.0,
+145239.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuayHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d7f1d39f7fa5955e",
+"kind": "lantern",
+"at": [
+128524.1,
+145287.5,
+509.4
+],
+"light": false,
+"fixture": "built in",
+"building": "QuayHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d55b803179748137",
+"kind": "lantern",
+"at": [
+128977.5,
+145269.3,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuayHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/00b03500d058ac8b",
+"kind": "lantern",
+"at": [
+128977.5,
+145738.7,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "QuayHouse",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/eb169c1b320ea5f3",
+"kind": "lantern",
+"at": [
+127987.7,
+143575.5,
+548.4
+],
+"light": true,
+"fixture": "built in",
+"building": "LowerMarket"
+},
+{
+"id": "tsonac/01d5139f19349db2",
+"kind": "lantern",
+"at": [
+128542.3,
+143575.5,
+548.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowerMarket",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/3aee16a2d9f69631",
+"kind": "lantern",
+"at": [
+128593.5,
+143616.0,
+548.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowerMarket",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/1ac9a85982a8c4f0",
+"kind": "lantern",
+"at": [
+128593.5,
+144128.0,
+548.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowerMarket",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/14316f72efbf1f76",
+"kind": "lantern",
+"at": [
+128542.3,
+144424.5,
+548.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowerMarket",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/41053f337a29d2f4",
+"kind": "lantern",
+"at": [
+127987.7,
+144424.5,
+548.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowerMarket",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/203209e9279a7f39",
+"kind": "lantern",
+"at": [
+127705.0,
+142551.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/0f70937864d1e0cb",
+"kind": "lantern",
+"at": [
+128153.0,
+142551.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/3e55a80bc16fa9e3",
+"kind": "lantern",
+"at": [
+128401.5,
+142570.7,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e88a22005c8092df",
+"kind": "lantern",
+"at": [
+128401.5,
+142997.3,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/49714cf0bebf01dd",
+"kind": "lantern",
+"at": [
+128377.0,
+143016.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/afea2068178bdba1",
+"kind": "lantern",
+"at": [
+127929.0,
+143016.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/62cf451ff0796d29",
+"kind": "lantern",
+"at": [
+128159.5,
+142968.5,
+509.4
+],
+"light": false,
+"fixture": "built in",
+"building": "FruitReturn",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/067b47430b5f2e62",
+"kind": "lantern",
+"at": [
+128976.5,
+142486.5,
+509.4
+],
+"light": false,
+"fixture": "built in",
+"building": "LowWatch",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d6ea611d4661ad5d",
+"kind": "lantern",
+"at": [
+130001.5,
+142976.0,
+530.9
+],
+"light": true,
+"fixture": "built in",
+"building": "ApothecaryStores"
+},
+{
+"id": "tsonac/0d5464807a9c79cf",
+"kind": "lantern",
+"at": [
+130001.5,
+143232.0,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ApothecaryStores",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/dcfd539bcaf1cc41",
+"kind": "lantern",
+"at": [
+129971.7,
+143272.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ApothecaryStores",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/292917c17bb0c584",
+"kind": "lantern",
+"at": [
+129502.4,
+143272.5,
+530.9
+],
+"light": false,
+"fixture": "built in",
+"building": "ApothecaryStores",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/8fce67db5ff3e5bb",
+"kind": "lantern",
+"at": [
+129554.7,
+143256.5,
+509.4
+],
+"light": false,
+"fixture": "built in",
+"building": "ApothecaryStores",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d4cd6bc18607651d",
+"kind": "lantern",
+"at": [
+130001.5,
+143744.0,
+274.9
+],
+"light": false,
+"fixture": "built in",
+"building": "SapSeller",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/8881ab1cbdb566a0",
+"kind": "lantern",
+"at": [
+130001.5,
+144256.0,
+274.9
+],
+"light": false,
+"fixture": "built in",
+"building": "SapSeller",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/8c77010d625af0d6",
+"kind": "lantern",
+"at": [
+129733.9,
+144408.5,
+253.4
+],
+"light": false,
+"fixture": "built in",
+"building": "SapSeller",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/b5888ecf2f62c5a6",
+"kind": "brazier",
+"at": [
+125843.2,
+144420.6,
+641.6
+],
+"light": true,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68
+},
+{
+"id": "tsonac/97d2f6883105a53a",
+"kind": "brazier",
+"at": [
+125843.2,
+145115.4,
+641.6
+],
+"light": false,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/d25519ebebe793fe",
+"kind": "brazier",
+"at": [
+124113.6,
+144376.0,
+1345.5
+],
+"light": true,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68
+},
+{
+"id": "tsonac/d6a762321b39e8e9",
+"kind": "brazier",
+"at": [
+124617.6,
+145160.0,
+1345.5
+],
+"light": true,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68
+},
+{
+"id": "tsonac/efe0e07653ffdd9e",
+"kind": "brazier",
+"at": [
+124617.6,
+144376.0,
+1345.5
+],
+"light": false,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e30d4efee20e61be",
+"kind": "brazier",
+"at": [
+124113.6,
+145160.0,
+1345.5
+],
+"light": false,
+"fixture": "built in",
+"building": "Xanmeer",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/15801935f296b9fd",
+"kind": "brazier",
+"at": [
+125231.4,
+148742.4,
+1153.5
+],
+"light": true,
+"fixture": "built in",
+"building": "street",
+"width": 0.68
+},
+{
+"id": "tsonac/c3cbb210cfdae95a",
+"kind": "brazier",
+"at": [
+125538.6,
+148742.4,
+1153.5
+],
+"light": false,
+"fixture": "built in",
+"building": "street",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/01f4522e85aeb899",
+"kind": "brazier",
+"at": [
+128610.6,
+142604.8,
+449.5
+],
+"light": true,
+"fixture": "built in",
+"building": "street",
+"width": 0.68
+},
+{
+"id": "tsonac/65df6e7c770a62aa",
+"kind": "brazier",
+"at": [
+128943.4,
+142604.8,
+449.5
+],
+"light": false,
+"fixture": "built in",
+"building": "street",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/f1e0078542241e8c",
+"kind": "brazier",
+"at": [
+125698.6,
+144627.2,
+577.6
+],
+"light": false,
+"fixture": "built in",
+"building": "street",
+"width": 0.68,
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/affda89ffb152164",
+"kind": "brazier",
+"at": [
+125698.6,
+145318.4,
+577.6
+],
+"light": true,
+"fixture": "built in",
+"building": "street",
+"width": 0.68
+},
+{
+"id": "tsonac/89f5a50e7881c495",
+"kind": "brazier",
+"at": [
+130217.0,
+144460.8,
+193.6
+],
+"light": true,
+"fixture": "built in",
+"building": "street",
+"width": 0.68
+},
+{
+"id": "tsonac/f28dc4054e0d8469",
+"kind": "brazier",
+"at": [
+130217.0,
+145241.6,
+193.6
+],
+"light": true,
+"fixture": "built in",
+"building": "street",
+"width": 0.68
+},
+{
+"id": "tsonac/3cf0358e0e0155ae",
+"kind": "lantern",
+"at": [
+129102.1,
+143388.9,
+508.0
+],
+"light": true,
+"fixture": "built in",
+"building": "stall"
+},
+{
+"id": "tsonac/821c44cb569f84eb",
+"kind": "lantern",
+"at": [
+129102.1,
+143683.3,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/639e497a21ac0900",
+"kind": "lantern",
+"at": [
+129102.1,
+143977.7,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/5c1d984f3ca8ab13",
+"kind": "lantern",
+"at": [
+128524.1,
+145003.5,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/e236584b322d0f89",
+"kind": "lantern",
+"at": [
+128920.9,
+145003.5,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/2e221db0792137b8",
+"kind": "lantern",
+"at": [
+127916.3,
+143239.7,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/0e8b887d956fea8e",
+"kind": "lantern",
+"at": [
+128249.1,
+143239.7,
+508.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/eaefe5e1cc9eae5d",
+"kind": "lantern",
+"at": [
+127660.3,
+147009.3,
+828.0
+],
+"light": false,
+"fixture": "built in",
+"building": "stall",
+"why": "a lit neighbour within 13 m lights this spot"
+},
+{
+"id": "tsonac/57ea7b2adc24a0a9",
+"kind": "cook",
+"at": [
+129109.8,
+144215.9,
+378.5
+],
+"light": true,
+"fixture": "built in",
+"building": null,
+"width": 0.6
+}
+]

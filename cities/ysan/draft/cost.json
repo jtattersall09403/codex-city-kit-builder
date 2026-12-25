@@ -1,0 +1,774 @@
+{
+"ARGYsaArchDoor": {
+"triangles": 238,
+"sheets": [
+"YsaSea"
+],
+"middle": [
+41.5,
+-1.9,
+60.2
+],
+"radius": 74.1
+},
+"ARGYsaBanker": {
+"triangles": 840,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+8.6,
+-7.0,
+25.5
+],
+"radius": 117.2
+},
+"ARGYsaChips": {
+"triangles": 607,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+-7.3,
+-4.1,
+3.2
+],
+"radius": 209.6
+},
+"ARGYsaFallenA": {
+"triangles": 1811,
+"sheets": [
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-934.6,
+364.0,
+14.6
+],
+"radius": 1147.3
+},
+"ARGYsaFallenB": {
+"triangles": 1407,
+"sheets": [
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+235.1,
+260.8,
+-3.1
+],
+"radius": 1132.1
+},
+"ARGYsaGiantArm": {
+"triangles": 19316,
+"sheets": [
+"YsaBand",
+"YsaScale",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-1048.8,
+317.2,
+654.7
+],
+"radius": 1300.6,
+"big": true
+},
+"ARGYsaGiantLegs": {
+"triangles": 26109,
+"sheets": [
+"TsoIn_rubble",
+"YsaBand",
+"YsaScale",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+269.2,
+202.6,
+748.8
+],
+"radius": 1667.1,
+"big": true
+},
+"ARGYsaGiantTail": {
+"triangles": 3284,
+"sheets": [
+"YsaScale",
+"YsaSea"
+],
+"middle": [
+487.5,
+-436.0,
+175.8
+],
+"radius": 919.4
+},
+"ARGYsaGiantTrunk": {
+"triangles": 15586,
+"sheets": [
+"TsoIn_rubble",
+"YsaScale",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+9.6,
+-124.2,
+851.3
+],
+"radius": 1295.6,
+"big": true
+},
+"ARGYsaHallBlock": {
+"triangles": 148,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+0.0,
+0.0,
+43.4
+],
+"radius": 119.1
+},
+"ARGYsaHallCell": {
+"triangles": 902,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+-1484.0,
+297.3,
+52.3
+],
+"radius": 202.6
+},
+"ARGYsaHallChamber": {
+"triangles": 14942,
+"sheets": [
+"YsaBand",
+"YsaDeep",
+"YsaStone"
+],
+"middle": [
+-2495.0,
+-182.0,
+178.7
+],
+"radius": 653.9
+},
+"ARGYsaHallEyeBlock": {
+"triangles": 690,
+"sheets": [
+"YsaBand",
+"YsaDeep"
+],
+"middle": [
+0.0,
+0.0,
+35.4
+],
+"radius": 98.0
+},
+"ARGYsaHallLid": {
+"triangles": 126,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+0.0,
+0.0,
+3.2
+],
+"radius": 62.4
+},
+"ARGYsaHallLintel1": {
+"triangles": 256,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+0.0,
+-19.6,
+18.9
+],
+"radius": 86.0
+},
+"ARGYsaHallLintel2": {
+"triangles": 304,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+0.0,
+-20.3,
+18.9
+],
+"radius": 85.9
+},
+"ARGYsaHallLintel3": {
+"triangles": 272,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+0.0,
+-19.7,
+18.9
+],
+"radius": 86.0
+},
+"ARGYsaHallNave": {
+"triangles": 11000,
+"sheets": [
+"YsaBand",
+"YsaDeep",
+"YsaFibre",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-1479.5,
+-182.0,
+227.7
+],
+"radius": 678.7
+},
+"ARGYsaHallPassage": {
+"triangles": 3486,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+-442.9,
+-136.5,
+-71.9
+],
+"radius": 580.3
+},
+"ARGYsaHallSleeperA": {
+"triangles": 2189,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+-0.1,
+8.0,
+58.1
+],
+"radius": 83.1
+},
+"ARGYsaHallSleeperB": {
+"triangles": 2183,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+0.0,
+7.8,
+59.4
+],
+"radius": 84.0
+},
+"ARGYsaHallSleeperC": {
+"triangles": 2203,
+"sheets": [
+"YsaDeep"
+],
+"middle": [
+-0.3,
+7.9,
+57.5
+],
+"radius": 82.7
+},
+"ARGYsaHandShop": {
+"triangles": 5804,
+"sheets": [
+"TsoIn_timber",
+"YsaCloth",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+-1366.2,
+647.4,
+170.5
+],
+"radius": 563.4
+},
+"ARGYsaHaulGiant": {
+"triangles": 5870,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+-922.6,
+-1529.7,
+-20.9
+],
+"radius": 1900.3
+},
+"ARGYsaHaulShore": {
+"triangles": 5281,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+-2042.7,
+285.0,
+43.1
+],
+"radius": 2092.5
+},
+"ARGYsaHead": {
+"triangles": 23776,
+"sheets": [
+"TsoIn_rubble",
+"YsaBand",
+"YsaScale",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-0.6,
+-14.5,
+301.1
+],
+"radius": 747.7,
+"big": true
+},
+"ARGYsaHeadBoards": {
+"triangles": 3052,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea"
+],
+"middle": [
+0.0,
+-189.0,
+188.6
+],
+"radius": 276.7
+},
+"ARGYsaHeadHall": {
+"triangles": 3318,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"glow"
+],
+"middle": [
+-2.2,
+-137.6,
+250.5
+],
+"radius": 384.4
+},
+"ARGYsaHeadLife": {
+"triangles": 2076,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre"
+],
+"middle": [
+17.5,
+292.2,
+166.0
+],
+"radius": 281.9
+},
+"ARGYsaHeadSteps": {
+"triangles": 412,
+"sheets": [
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-144.0,
+-118.0,
+164.6
+],
+"radius": 147.9
+},
+"ARGYsaHearth": {
+"triangles": 614,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+0.0,
+0.0,
+33.3
+],
+"radius": 116.0
+},
+"ARGYsaJettyEnd": {
+"triangles": 4220,
+"sheets": [
+"TsoIn_paving",
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"YsaStone",
+"glow"
+],
+"middle": [
+282.4,
+0.0,
+-49.0
+],
+"radius": 485.6
+},
+"ARGYsaJettyHoist": {
+"triangles": 2636,
+"sheets": [
+"TsoIn_paving",
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+350.0,
+39.2,
+247.8
+],
+"radius": 762.0
+},
+"ARGYsaJettyRoot": {
+"triangles": 1214,
+"sheets": [
+"TsoIn_paving",
+"TsoIn_rubble",
+"TsoIn_slab",
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+350.0,
+-0.2,
+-116.6
+],
+"radius": 488.6
+},
+"ARGYsaJettySteps": {
+"triangles": 1894,
+"sheets": [
+"TsoIn_paving",
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+350.0,
+-28.9,
+-116.6
+],
+"radius": 502.1
+},
+"ARGYsaKiln": {
+"triangles": 3819,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+-32.7,
+-20.6,
+241.0
+],
+"radius": 492.7
+},
+"ARGYsaLevers": {
+"triangles": 528,
+"sheets": [
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+14.6,
+30.6,
+12.2
+],
+"radius": 136.5
+},
+"ARGYsaLime": {
+"triangles": 448,
+"sheets": [
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+2.9,
+19.1,
+21.0
+],
+"radius": 74.5
+},
+"ARGYsaLintel": {
+"triangles": 682,
+"sheets": [
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+16.8,
+0.0,
+37.1
+],
+"radius": 151.5
+},
+"ARGYsaLitter": {
+"triangles": 4741,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+433.3,
+21.8,
+94.8
+],
+"radius": 1724.1
+},
+"ARGYsaOddA": {
+"triangles": 215,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+52.2,
+13.5,
+47.7
+],
+"radius": 130.4
+},
+"ARGYsaOddB": {
+"triangles": 144,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+10.6,
+44.0,
+14.1
+],
+"radius": 90.2
+},
+"ARGYsaPileGreat": {
+"triangles": 2295,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-0.3,
+-2.9,
+239.5
+],
+"radius": 450.8
+},
+"ARGYsaPileLow": {
+"triangles": 1409,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+-0.7,
+2.4,
+82.4
+],
+"radius": 372.5
+},
+"ARGYsaPileMiddle": {
+"triangles": 2650,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+1.7,
+-1.1,
+189.1
+],
+"radius": 420.6
+},
+"ARGYsaPileSmall": {
+"triangles": 4102,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+5.3,
+-0.3,
+216.4
+],
+"radius": 434.7
+},
+"ARGYsaPileStair": {
+"triangles": 4812,
+"sheets": [
+"TsoIn_rubble",
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+36.7,
+-36.0,
+168.8
+],
+"radius": 454.1
+},
+"ARGYsaPlatform": {
+"triangles": 1022,
+"sheets": [
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+0.0,
+-18.4,
+-11.6
+],
+"radius": 354.7
+},
+"ARGYsaRaised": {
+"triangles": 772,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre",
+"YsaSea"
+],
+"middle": [
+78.9,
+0.0,
+54.4
+],
+"radius": 176.9
+},
+"ARGYsaScaffold": {
+"triangles": 5134,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone"
+],
+"middle": [
+787.7,
+216.9,
+517.6
+],
+"radius": 980.3
+},
+"ARGYsaSeatLid": {
+"triangles": 58,
+"sheets": [
+"YsaSea"
+],
+"middle": [
+0.0,
+0.0,
+6.3
+],
+"radius": 62.8
+},
+"ARGYsaShed": {
+"triangles": 3142,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre",
+"YsaStone",
+"glow"
+],
+"middle": [
+-0.6,
+0.1,
+146.7
+],
+"radius": 354.2
+},
+"ARGYsaSplit": {
+"triangles": 483,
+"sheets": [
+"TsoIn_timber",
+"YsaStone"
+],
+"middle": [
+1.1,
+2.4,
+34.2
+],
+"radius": 119.3
+},
+"ARGYsaSpoil": {
+"triangles": 927,
+"sheets": [
+"YsaStone"
+],
+"middle": [
+1.3,
+0.2,
+23.5
+],
+"radius": 172.0
+},
+"ARGYsaTimbers": {
+"triangles": 1208,
+"sheets": [
+"TsoIn_timber",
+"YsaFibre"
+],
+"middle": [
+-2.9,
+-1.5,
+66.2
+],
+"radius": 319.8
+},
+"ARGYsaTongue": {
+"triangles": 1158,
+"sheets": [
+"YsaSea",
+"YsaStone"
+],
+"middle": [
+2.7,
+482.6,
+-45.2
+],
+"radius": 373.4
+}
+}

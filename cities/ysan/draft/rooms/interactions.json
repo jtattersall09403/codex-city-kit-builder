@@ -1,0 +1,51 @@
+[
+ {
+  "slot": "ysan/hall/slab",
+  "sig": "DOOR",
+  "base": "ARGYsaArchDoor",
+  "building": "the drowned hall",
+  "role": "way out",
+  "kind": "entry",
+  "partner": "ysan/last-arch",
+  "locks": false,
+  "starts": "shut",
+  "hinge": "its west side",
+  "room": "rooms/DrownedHall",
+  "position": [
+   -42.0,
+   9.1,
+   -73.5
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   0.0,
+   -87.5,
+   -73.5
+  ]
+ },
+ {
+  "slot": "ysan/hall/shaft",
+  "sig": "DOOR",
+  "base": "ARGYsaHallLid",
+  "building": "the drowned hall",
+  "role": "way out",
+  "kind": "trap",
+  "partner": "ysan/seat-lid",
+  "locks": false,
+  "starts": "shut",
+  "hinge": "lifted off",
+  "room": "rooms/DrownedHall",
+  "position": [
+   -2982.0,
+   -182.0,
+   381.5
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   -2982.0,
+   -182.0,
+   231.0
+  ],
+  "opens": "from below only"
+ }
+]

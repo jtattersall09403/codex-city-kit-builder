@@ -1,0 +1,393 @@
+[
+ {
+  "id": "arrive.road",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   217168.9,
+   135697.4,
+   112.0
+  ],
+  "turn": 1.8,
+  "metres": [
+   -103.0,
+   14.0,
+   1.6
+  ],
+  "for": "the road from the north-west, where the giant is first seen whole"
+ },
+ {
+  "id": "arrive.jetty",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   224245.9,
+   135018.4,
+   87.5
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -1.9,
+   4.3,
+   1.25
+  ],
+  "for": "the jetty's shore end, clear for 2 metres round: main quest 7, the arrival on the jetty"
+ },
+ {
+  "id": "jetty.end",
+  "need": "ysan",
+  "kind": "marker",
+  "at": [
+   226443.9,
+   135042.9,
+   87.5
+  ],
+  "turn": 1.5708,
+  "metres": [
+   29.5,
+   4.65,
+   1.25
+  ],
+  "for": "the outer end of the jetty, clear for 2 metres round: main quest 7's marker"
+ },
+ {
+  "id": "diver.cords",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   226268.9,
+   134923.9,
+   87.5
+  ],
+  "turn": -1.5708,
+  "metres": [
+   27.0,
+   2.95,
+   1.25
+  ],
+  "for": "Tsatva-Ru stands here by the cords, facing the shore, day and night while main quest 7 runs"
+ },
+ {
+  "id": "diver.cords.sit",
+  "need": "ysan",
+  "kind": "sit",
+  "at": [
+   226293.4,
+   135147.9,
+   118.3
+  ],
+  "turn": 3.1416,
+  "metres": [
+   27.35,
+   6.15,
+   1.69
+  ],
+  "for": "the bench across from the cords: a second place, to sit"
+ },
+ {
+  "id": "cords",
+  "need": "ysan",
+  "kind": "thing",
+  "at": [
+   226464.9,
+   134870.0,
+   182.7
+  ],
+  "turn": 3.1416,
+  "metres": [
+   29.8,
+   2.18,
+   2.61
+  ],
+  "for": "the rail, 3.4 metres long, hung with knotted cords for sailors lost at sea"
+ },
+ {
+  "id": "buyer.jetty",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   225351.9,
+   134955.4,
+   87.5
+  ],
+  "turn": -1.5708,
+  "metres": [
+   13.9,
+   3.4,
+   1.25
+  ],
+  "for": "half way along the jetty, by the water steps: a buyer takes a cargo"
+ },
+ {
+  "id": "keeper.shed",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   222061.9,
+   135886.4,
+   128.0
+  ],
+  "turn": 3.1416,
+  "metres": [
+   -33.1,
+   16.7,
+   1.828
+  ],
+  "for": "the keeper Oleeta stands here"
+ },
+ {
+  "id": "keeper.mat",
+  "need": "ysan",
+  "kind": "bed",
+  "at": [
+   222002.4,
+   136022.9,
+   128.0
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -33.95,
+   18.65,
+   1.828
+  ],
+  "for": "the keeper's mat"
+ },
+ {
+  "id": "keeper.chest",
+  "need": "ysan",
+  "kind": "container",
+  "at": [
+   221880.5,
+   136022.9,
+   128.0
+  ],
+  "turn": -0.0,
+  "metres": [
+   -35.692,
+   18.65,
+   1.828
+  ],
+  "for": "the keeper's chest"
+ },
+ {
+  "id": "berth.a",
+  "need": "ysan",
+  "kind": "berth",
+  "at": [
+   225113.9,
+   134752.4,
+   0.0
+  ],
+  "turn": 1.5708,
+  "metres": [
+   10.5,
+   0.5,
+   0.0
+  ],
+  "for": "a boat lies here along the south side: 7 metres of clear water, two mooring posts"
+ },
+ {
+  "id": "berth.b",
+  "need": "ysan",
+  "kind": "berth",
+  "at": [
+   225113.9,
+   135284.4,
+   0.0
+  ],
+  "turn": 1.5708,
+  "metres": [
+   10.5,
+   8.1,
+   0.0
+  ],
+  "for": "a boat lies here along the north side: 7 metres of clear water, two mooring posts"
+ },
+ {
+  "id": "steps.water",
+  "need": "ysan",
+  "kind": "swim",
+  "at": [
+   225295.9,
+   134794.4,
+   -28.0
+  ],
+  "turn": -1.5708,
+  "metres": [
+   13.1,
+   1.1,
+   -0.4
+  ],
+  "for": "a swimmer climbs out here, up the water steps"
+ },
+ {
+  "id": "smugglers.chest",
+  "need": "ysan",
+  "kind": "container",
+  "at": [
+   224585.4,
+   134902.9,
+   8.4
+  ],
+  "turn": 3.1416,
+  "metres": [
+   2.95,
+   2.65,
+   0.12
+  ],
+  "for": "the locked chest in the hollow of the jetty's south side"
+ },
+ {
+  "id": "work.stone-seller",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   220988.1,
+   134385.2,
+   175.0
+  ],
+  "turn": 1.6581,
+  "metres": [
+   -48.439,
+   -4.746,
+   2.5
+  ],
+  "for": "the stone-seller behind her counter"
+ },
+ {
+  "id": "work.mason",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   220409.3,
+   132140.5,
+   99.8
+  ],
+  "turn": 1.7581,
+  "metres": [
+   -56.709,
+   -36.812,
+   1.426
+  ],
+  "for": "the mason at his bench"
+ },
+ {
+  "id": "work.lime-burner",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   222670.9,
+   135466.4,
+   134.4
+  ],
+  "turn": 0.0,
+  "metres": [
+   -24.4,
+   10.7,
+   1.919
+  ],
+  "for": "the lime-burner before the kiln's mouth"
+ },
+ {
+  "id": "work.boatman",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   224917.9,
+   134913.4,
+   87.5
+  ],
+  "turn": 1.5708,
+  "metres": [
+   7.7,
+   2.8,
+   1.25
+  ],
+  "for": "the boatman at the head of the water steps"
+ },
+ {
+  "id": "work.buyer",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   218498.9,
+   136768.4,
+   147.7
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -84.0,
+   29.3,
+   2.11
+  ],
+  "for": "the Thorn buyer behind the table"
+ },
+ {
+  "id": "lookout",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   220788.4,
+   133306.5,
+   477.4
+  ],
+  "turn": 1.6581,
+  "metres": [
+   -51.293,
+   -20.156,
+   6.82
+  ],
+  "for": "the lookout at the edge of the giant's lap"
+ },
+ {
+  "id": "neck.view",
+  "need": "ysan",
+  "kind": "stand",
+  "at": [
+   219990.0,
+   133256.9,
+   1582.0
+  ],
+  "turn": 1.6581,
+  "metres": [
+   -62.698,
+   -20.864,
+   22.6
+  ],
+  "for": "the open neck: the view over the bight"
+ },
+ {
+  "id": "neck.find",
+  "need": "ysan",
+  "kind": "thing",
+  "at": [
+   220098.1,
+   133166.6,
+   1611.4
+  ],
+  "turn": -1.4835,
+  "metres": [
+   -61.155,
+   -22.154,
+   23.02
+  ],
+  "for": "the hidden shelf in the neck: a small find"
+ },
+ {
+  "id": "seat.lid",
+  "need": "ysan",
+  "kind": "door",
+  "at": [
+   219606.0,
+   133606.7,
+   149.8
+  ],
+  "turn": 1.6581,
+  "metres": [
+   -68.184,
+   -15.867,
+   2.14
+  ],
+  "for": "the lid of the shaft, the dry way out of the drowned hall"
+ }
+]

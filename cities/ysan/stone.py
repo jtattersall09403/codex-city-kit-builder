@@ -1,0 +1,486 @@
+"""How the giant's and the head's stones look: which came back from the sea, which are new cut, and where the hide is carved."""
+import math
+
+import numpy as np
+
+import form
+import giant
+import head
+from works import lamp
+from bands import row
+from stock import RUBBLE, BAND, SCALE, SEA, STONE, block, mesh, rand, tone as plain
+
+LEVELS = [-1.4, .02, 1.3, 2.55, 3.8, 5.02, 6.3, 7.55, 8.8, 10.1, 11.4, 12.7, 13.95, 15.2, 16.4, 17.6, 18.8, 19.95, 21.1, 22.0, 23.2, 24.9]
+HEADS = [-1.2, .12, 1.0, 2.0, 2.98, 3.95, 4.93, 5.9, 6.85, 7.8, 8.6, 10.]
+OLD = np.array([.92, .90, .84])
+
+
+def noise(P, k=1., s=0.):
+    x, y, z = np.asarray(P, float).T*k
+    return (np.sin(.71*x+1.13*z+s)+np.sin(.93*y-.57*z+1.7*s)+np.sin(.37*x-.61*y+.83*z+2.3+s))/3
+
+
+# the hide's rows run along a limb and lap towards its end: zone -> (from, to, which way is up, reach round it)
+ZONES = dict(back=((0, -3, 22), (0, -3, 0), (0, -1, 0)), thighL=((-5.3, -.6, 4.3), (-6.6, 9.8, 11.7), (0, 0, 1)), thighR=((5.3, -.6, 4.3), (6.6, 9.8, 11.7), (0, 0, 1)),
+             shinL=((-6.6, 10.6, 13), (-6.5, 11.4, 0), (0, 1, 0)), shinR=((6.6, 10.6, 13), (6.5, 11.4, 0), (0, 1, 0)),
+             upper=(giant.SHO*(-1, 1, 1), giant.ELBOW, (0, 0, 1)), fore=(giant.ELBOW, giant.WRIST, (0, 1, 0)), stump=(giant.SHO, giant.SHO+(1., 2.9, -4.6), (0, 1, 0)), rest=(*giant.REST, (0, 0, 1)))
+
+
+SIZE = dict(back=1.2, thighL=1.1, thighR=1.1, shinL=1.1, shinR=1.1, upper=1.1, fore=1.0, stump=1.1, rest=1.0)       # one size of scale on every limb, so that they read as one body and the stair and its plinth as masonry
+
+
+def hide(zone, R=2.55):
+    """uv(points, normals) round an axis: across the rows, and along them."""
+    a, b, up = (np.asarray(v, float) for v in ZONES[zone])
+    f = form.unit(b-a)
+    s = form.unit(np.cross(f, up))
+    q = np.cross(s, f)
+
+    def uv(P, N):
+        d = P-a
+        t = np.arctan2(d @ s, d @ q)
+        return np.stack([t*R/4, -(d @ f)/4], 1)/SIZE.get(zone, 1.)
+    return uv
+
+
+def tail_line(n=6):
+    """The tail's middle line, rounded, so that the hide runs on round a bend and is never drawn out into stripes."""
+    Q = np.array(giant.TAIL)[:, :3]
+    Q = np.vstack([2*Q[0]-Q[1], Q, 2*Q[-1]-Q[-2]])
+    t = np.arange(n)[:, None]/n
+    P = [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3) for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:])]
+    return np.vstack([*P, Q[-2]])
+
+
+def tail_uv(P, N):
+    pts = tail_line()
+    f = form.unit(np.gradient(pts, axis=0))
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    d = np.linalg.norm(P[:, None]-pts[None], axis=2)
+    w = 1/(d+.02)**6       # shared among the nearest points of the line
+    w /= w.sum(1, keepdims=True)
+    along = ((run+((P[:, None]-pts[None])*f).sum(2).clip(-1., 1.))*w).sum(1)
+    c, g = w @ pts, form.unit(w @ f)
+    s = form.unit(np.cross(g, [0, 0, 1.]))
+    a = np.arctan2(((P-c)*s).sum(1), P[:, 2]-c[:, 2]*.6)
+    a = a[0]+(a-a[0]+math.pi) % math.tau-math.pi       # one stone never straddles the seam
+    return np.stack([a*1.4/4*1.6, -along/4], 1)
+
+
+def part(c):
+    c = c[None]
+    d = dict(trunk=np.minimum(giant.trunk(c), giant.nape(c)), rest=giant.rest(c), legL=giant.leg(c, -1), legR=giant.leg(c, 1), arm=giant.arm(c), hand=giant.hand(c), stump=giant.stump(c), tail=giant.tail(c), spine=giant.spines(c), lap=np.minimum(giant.lap(c), giant.stairs(c)))
+    if c[0, 2] > 17.6 and d["lap"][0] < .3:
+        return "trunk"
+    return min(d, key=lambda k: d[k][0])
+
+
+def weed(z):
+    """How the sea has left old stone: furred and dark to a height, then drying."""
+    return np.interp(z, [-1, 1.2, 5.5, 12, 22], [.62, .72, .86, .97, 1.])
+
+
+def tone(ch, new, z):
+    g = ch.uniform(.80, 1.)
+    if new:
+        return np.array([1., ch.uniform(.965, 1.), ch.uniform(.90, .98)])*g*.98
+    k = weed(z)
+    return OLD*g*np.array([k, k**.72, k**1.05])
+
+
+def rain(P, N):
+    """Rain on old stone: dark runs down its walls, thinner pale ones of lime between them, straight down whatever way a stone lies; the tops greener."""
+    x, y, z = np.asarray(P, float).T
+    u = x*.8+y*.7
+    w = np.sin(2.3*u)+np.sin(4.7*u+1.3)
+    far = .5+.5*np.sin(.42*z+1.7*np.sin(.6*u))
+    side = np.clip(1.2-1.6*np.abs(N[:, 2]), 0, 1)
+    k = 1-.62*np.clip(w-.2, 0, 1)*(.35+.65*far)*side+.75*np.clip(-w-.6, 0, 1)*(1.1-far)*side
+    top = np.clip(1.6*N[:, 2]-.7, 0, 1)*np.interp(z, [0, 12, 22], [1., .8, .3])
+    return k[:, None]*(1-top[:, None]*np.array([.24, .06, .30]))
+
+
+def new_giant(c, ch):
+    """The mending: scattered low down, more of it high up and by the unfinished side, in drifts."""
+    x, y, z = c
+    p = np.interp(z, [0, 6, 13, 19, 22], [.05, .12, .24, .44, .62])+.30*max(0, noise(c[None], .55)[0])+(.22 if x > 5 and z > 10 else 0)
+    return ch.random() < p*(.35+1.5*max(0, noise(c[None], .9, 2.)[0]+.35))
+
+
+def giant_paint(k, site, c, n, ch):
+    q = part(c)
+    new = new_giant(c, ch)
+    col = tone(ch, new, c[2])
+    look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=ch.uniform(.035, .10) if new and q not in ("lap", "hand") and n[2] < .5 else .01*new, part=q)       # a mended stone is left standing proud, to be dressed when all are in
+    if q == "lap":       # the stair and its plinth: smooth squared stone, paler and warmer than the hide
+        look["col"] = np.array([1., .93, .78])*ch.uniform(.78, .92)*(1. if new else 1.1)
+    zone = None
+    if q == "trunk" and not new and n[1] > .35 and 4.5 < c[2] < 19.5 and abs(c[0]) < 5.6:       # the belly's plates were always the pale stone: they part the body from the knees before it
+        look.update(mat=STONE, col=np.array([.90, .83, .62])*ch.uniform(.70, .84))
+    if q == "trunk" and n[1] < .15 and c[1] < -2.2 and c[2] < 18.4 and abs(n[2]) < .7:
+        zone = "back"
+    elif q in ("legL", "legR"):
+        s = -1 if q == "legL" else 1
+        if c[2] > 4.6 and c[1] < 8.6 and (n[0]*s > .35 or n[2] > .55) and abs(c[0]) > 4.6:
+            zone = "thigh"+q[-1]
+        elif c[1] >= 8.6 and c[2] > 3.2 and (n[1] > .3 or n[0]*s > .5):
+            zone = "shin"+q[-1]
+    elif q == "arm":
+        if c[1] < 7.0 and c[2] > 13 and (n[2] > .2 or n[0] < -.4):
+            zone = "upper"
+        elif c[2] < 13.4:
+            zone = "fore"
+    elif q == "rest" and n[2] > -.6:
+        zone = "rest"
+    elif q == "stump" and (n[0] > .3 or n[2] > .5 or n[1] < -.4):
+        zone = "stump"
+    if q == "hand" and c[2] > 1.0 and (n[:2] @ (np.array(giant.PALM[:2])-c[:2]) < 0 or n[2] > .6):       # hide on the backs of the fingers, bare stone on the palm's side
+        def uv(P, N):
+            u = P[:, 1] if abs(n[0]) > abs(n[1]) else P[:, 0]
+            return np.stack([u, P[:, 2]+(P[:, 1]*.6 if n[2] > .6 else 0)], 1)/2.1
+        look.update(mat=SCALE, uv=uv)
+    elif q == "tail" and (n[2] > -.1):
+        look.update(mat=SCALE, uv=tail_uv)
+    elif zone:
+        look.update(mat=SCALE, uv=hide(zone))
+    if look["mat"] == SCALE:
+        look["col"] = col if new else col*np.array([.60, .61, .54])
+        look["out"] = look["out"]*.6 if new else 0.
+    return look
+
+
+def new_head(c, ch):
+    if .8 < c[1] < 7.6 and 2.2 < c[2] < 3.9 and abs(c[0]) < 2.2:       # the carved roof of the mouth is the old one
+        return False
+    return ch.random() < .10+.35*max(0, noise(c[None], .8, 4.)[0])
+
+
+def head_paint(k, site, c, n, ch):
+    p = c[None]
+    new = new_head(c, ch)
+    col = tone(ch, new, c[2]*1.6)
+    look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
+    side = 1 if c[0] >= 0 else -1
+    if c[1] < -7.4 and head.bony(p)[0] > .15:       # the break: each stone stands out or back as it tore, pale where it is fresh
+        look.update(out=ch.uniform(-.08, .22), col=col*ch.uniform(.85, 1.35))
+    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and c[1] > -7.9 and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
+        def uv(P, N):
+            u = P[:, 0] if abs(n[1]) > .6 else P[:, 1] if abs(n[2]) < .6 else P[:, 0]
+            v = P[:, 1] if abs(n[2]) >= .6 else P[:, 2]+P[:, 1]*(.25 if abs(n[1]) <= .6 else 0)
+            return np.stack([u, v], 1)/float(np.interp(c[1], [-4, 1, 7.5], [3.6, 2.8, 1.6]))       # great scales on the neck's side, small ones to the lips
+        look.update(mat=SCALE, col=(col if new else col*np.array([.60, .61, .54])), out=0., uv=uv)
+    return look
+
+
+def giant_pieces(faces=3500):
+    out = {k: mesh.Mesh() for k in ("GiantTrunk", "GiantLegs", "GiantArm", "GiantTail")}
+    where = dict(trunk="GiantTrunk", spine="GiantTrunk", stump="GiantTrunk", lap="GiantLegs", rest="GiantLegs", legL="GiantLegs", legR="GiantLegs", arm="GiantArm", hand="GiantArm", tail="GiantTail")
+    note = {}
+
+    class Split:
+        def tris(self, mat, *a):
+            out[self.to].tris(mat, *a)
+    M = Split()
+
+    def paint(k, site, c, n, ch):
+        q = giant_paint(k, site, c, n, ch)
+        M.to = where[q["part"]]
+        return q
+    hid = lambda k, c, n, ch: c[2] < -.5 or (c[2] < .1 and n[2] < -.6) or (n[2] > .45 and giant.NECK-.34 < c[2] < giant.NECK+.25 and abs(c[0]) < 4.2 and giant.nape(c[None])[0] > .06)       # the top of the neck is laid by itself: giant.rim
+    form.built(M, giant.whole, (-15.6, -14, -1.4), (19.5, 19, 25.2), .27, LEVELS, faces=faces, length=2.0, seed=7, paint=paint, note=note, flat_within=.13, drop=hid)
+    form.built(M, giant.fist, (-26, 1.5, -1.4), (-9.2, 17, 8), .17, LEVELS, faces=1900, length=1.75, seed=8, paint=paint, flat_within=.08, drop=lambda k, c, n, ch: hid(k, c, n, ch) or (n[2] > .8 and 3.7 < c[2] < 3.9 and c[0] > -14))
+    # the dark skin behind the joints lies close under the stones, or the sky shows past their edges; the hand's own is finer, for the fingers
+    B = np.concatenate([form.skin(lambda P: giant.mass(P)+.17, (-15.6, -14, -1.4), (19.5, 19, 25.2), .27, 2050),
+                        form.skin(lambda P: giant.fist(P)+.11, (-26, 1.5, -1.4), (-9.2, 17, 8), .15, 850)])
+    for name, on in (("GiantTrunk", lambda c: (c[:, 1] < 2.0) & (abs(c[:, 0]) < 10.5) & (c[:, 2] > 4)), ("GiantArm", lambda c: c[:, 0] < -9.2)):
+        T = B[on(B.mean(1))]
+        out[name].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    T = B[~((B.mean(1)[:, 1] < 2.0) & (abs(B.mean(1)[:, 0]) < 10.5) & (B.mean(1)[:, 2] > 4)) & (B.mean(1)[:, 0] >= -9.2)]
+    out["GiantLegs"].tris(SEA, T, mesh.planar(T.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    for m in out.values():
+        m.shade(rain)
+    E, W = giant.ELBOW, giant.WRIST       # the carved rings: one on the finished arm, one under each knee, each with a stone or two gone
+    ring(out["GiantArm"], giant.arm, E+(W-E)*.60, E+(W-E)*.53, 1, 0, (1., .97, .86), gone=(3,))
+    for s in (-1, 1):
+        at = lambda z, s=s: np.array([s*6.55, giant.KNEE[1]+.75, z])
+        ring(out["GiantLegs"], lambda P, s=s: giant.leg(P, s), at(9.0), at(10.0), 1, 4, (1., .97, .86), gone=(2, 9) if s > 0 else (6,), wide=3.4)
+    R = rand("ysan giant's steps")
+    giant.steps(out["GiantLegs"], R, block, plain)
+    giant.rim(out["GiantTrunk"], R, plain)
+    giant.toothing(out["GiantTrunk"], R, block, plain)
+    giant.solids(out)
+    giant.palm_steps(out["GiantArm"], R, block, plain)
+    giant.lid(out["GiantTrunk"], R, block, plain)
+    print("giant", note, {k: m.count for k, m in out.items()})
+    return out
+
+
+def head_solids(M, I):
+    """The jaw and the hall's floor, its walls, its roof, the upper jaw, the spines."""
+    F = head.FLOOR
+    I.solid((0, -2.6, F-.6), (6.4, 6.6, 1.2))
+    M.hull([(x, y, z) for y, w in ((.6, 5.6), (7.9, 3.4)) for x in (-w/2, w/2) for z in (-.8, F+.11)])
+    M.solid((0, -6.2, 4.), (6.8, 1.9, 8.))
+    M.solid((3.05, -2.7, 2.2), (1.1, 5.2, 4.6))
+    M.solid((-3.05, -2.9, 2.2), (1.1, 4.8, 4.6))
+    M.solid((3.0, -2.7, 5.9), (1.4, 5.2, 3.6))
+    M.solid((-3.0, -3.6, 5.9), (1.4, 3.4, 3.6))
+    M.solid((0, -2.7, 6.2), (5.4, 5.4, 3.2))
+    for s in (-1, 1):
+        M.hull([(s*x, y, z) for x in (1.75, 3.0) for y in (-.4, .95) for z in (F-.1, 3.6)])
+    M.hull([(x, y, z) for y, w, z0, z1 in ((.4, 5.6, 3.66, 7.5), (3.0, 4.6, 3.32, 6.5), (8.3, 3.3, 3.70, 5.9)) for x in (-w/2, w/2) for z in (z0, z1)])
+    for x, y, z, h in head.SPINES:
+        for s in (-1, 1):
+            if x or s > 0:
+                M.solid((s*x*1.05, y-h/2+.3, z), (1., h, 1.))
+
+
+def teeth(M):
+    """Carved teeth: each with a swollen root in the gum, a curve back towards the throat, and a length and lean of its own; five are broken, two of them to a stump."""
+    R = np.random.default_rng(11)
+    for k, (a, b, w) in enumerate(head.fangs()):
+        a, b = np.array(a), np.array(b)
+        L = np.linalg.norm(b-a)
+        left = {4: .52, 9: .78, 12: .42, 17: .66, 21: .74}.get(k, 1.)
+        L *= R.uniform(.90, 1.02) if left == 1. else 1.
+        w *= R.uniform(.86, 1.12)
+        f = form.unit(form.unit(b-a)+[R.uniform(-.07, .07), R.uniform(-.09, .09), 0])
+        x = form.unit(np.cross(np.cross(f, [0, -1., 0]), f))
+        y = np.cross(f, x)
+        bow, spin = R.uniform(.13, .25)*L, R.uniform(0, 1)
+        at = lambda t: a+f*L*t+x*(bow*(t*t-.25*t))
+        T = [(0, 1.22), (.30, 1.0), (.62, .70), (.86, .36)]
+        if left < 1:
+            T = [(t, r) for t, r in T if t < left-.08]+[(left, float(np.interp(left, [t for t, _ in T], [r for _, r in T])))]
+        n = 6
+        i = np.arange(n+1)
+        q = (i+spin)*math.tau/n
+        G = np.array([at(t)+w*r*(x*np.cos(q)[:, None]*1.08+y*np.sin(q)[:, None]*.90) for t, r in T])
+        if left < 1:       # snapped off: a slanting, uneven end
+            G[-1] += f*(np.cos(q-1.)*w*.45+np.where(i % n % 2, .05, -.04))[:, None]
+        new = k in (3, 14)       # two were cut again by the masons, pale and sharp
+        col = np.array([1., .97, .90]) if new else np.array([.95, .88, .74])*R.uniform(.58, .95)
+        if not new:       # the gum: a worn collar of old stone, thick and uneven, out of which the tooth grows
+            g = np.arange(9)
+            qg = g*math.tau/8
+            lump = 1+.10*np.sin(3*qg+k)
+            rows_ = [(-.12, 1.20), (.02, 1.62), (.12, 1.56), (.19, 1.12)]
+            H = np.array([at(t)+w*r*(x*np.cos(qg)[:, None]+y*np.sin(qg)[:, None])*lump[:, None]+f*(.04*np.sin(2*qg+k))[:, None] for t, r in rows_])
+            o = np.cross(H[1, 1]-H[1, 0], H[2, 0]-H[1, 0]) @ (H[1, 0]-a) > 0
+            M.grid(SEA, H, np.stack(np.broadcast_arrays((qg*w*1.5/4)[None]+k*.2, np.array([0, .3, .45, .7])[:, None]/4), -1), np.array([.5, .95, 1., .5])[:, None, None]*np.ones(H.shape), flip=not o)
+        dark = np.array([np.interp(t, [0, .22, .45, 1.], [.42, .74, .95, 1.06]) for t, _ in T])
+        UV = np.stack(np.broadcast_arrays((q*w/4)[None]+k*.13, (np.array([t for t, _ in T])*L/4)[:, None]), -1)
+        out = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-a) > 0
+        M.grid(STONE, G, UV, dark[:, None, None]*np.broadcast_to(col, G.shape), flip=not out)
+        end = at(left)-(f*.05 if left < 1 else 0)
+        P = np.stack([G[-1, :-1], G[-1, 1:], np.broadcast_to(end, (n, 3))], 1)
+        P = P if out else P[:, ::-1]
+        M.tris(STONE, P, mesh.planar(P.reshape(-1, 3), STONE, f), np.minimum(col*1.08, 1))
+
+
+def horns(M):
+    """Rows of short horns set along either brow, down the crown and behind the jaw: blunt pegs of old stone, no two alike, one here and there gone."""
+    R = np.random.default_rng(29)
+    T = np.arange(0, 5, .02)
+    rows_ = [[(s*x, y, 0) for x, y in zip(np.linspace(2.35, 2.75, 7), np.linspace(-2.6, 2.3, 7))] for s in (-1, 1)]
+    rows_ += [[(s*.95, y, 1) for y in np.linspace(-5.2, .2, 6)] for s in (-1, 1)]
+    for r_ in rows_:
+        for i, (x, y, k) in enumerate(r_):
+            if R.random() < .12:
+                continue
+            o = np.array([x, y, 9.4])
+            In = head.whole(o-T[:, None]*(0, 0, 1.)) < 0
+            if not In.any() or T[In.argmax()] > 3.6:
+                continue
+            p = o-(0, 0, T[In.argmax()])
+            s = np.sign(x)
+            f = form.unit(np.array([s*(.35 if k == 0 else .12), -.75, 1.])+R.uniform(-.12, .12, 3))
+            h, w = R.uniform(.42, .72)*(1. if k == 0 else 1.2), R.uniform(.20, .28)
+            a = form.unit(np.cross(f, [1., 0, 0]))
+            b = np.cross(f, a)
+            q = np.linspace(0, math.tau, 7)+R.uniform(0, 1)
+            snapped = R.random() < .25
+            G = np.array([p+f*h*t+np.array([0, -.16*t*t, 0])+w*m*(a*np.cos(q)[:, None]+b*np.sin(q)[:, None]) for t, m in ((-.25, 1.35), (.12, 1.25), (.5, .85), (.72 if snapped else 1., .62 if snapped else .22))])
+            c = np.array([1., .95, .82])*R.uniform(.7, 1.05)
+            out = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ (G[1, 0]-p) > 0
+            M.grid(SEA, G, np.stack(np.broadcast_arrays((q*w/4)[None]+i*.17, np.array([0, .3, .6, 1.])[:, None]*h/4), -1), np.array([.55, .9, 1., 1.1])[:, None, None]*np.broadcast_to(c, G.shape), flip=not out)
+            e = G[-1, :-1]
+            M.poly(SEA, e if np.cross(e[1]-e[0], e[2]-e[0]) @ f > 0 else e[::-1], None, np.minimum(c*1.15, 1))
+
+
+def palate(M):
+    """The roof of the mouth is carved: seven arched folds from side to side, bowed back towards the throat, each let into the stones above it."""
+    def roof(x, y):
+        Z = np.arange(2.2, 4.6, .02)
+        on = head.whole(np.stack([Z*0+x, Z*0+y, Z], 1)) < 0
+        return Z[on.argmax()] if on.any() else 3.6
+    R = np.random.default_rng(5)
+    for k, y in enumerate((1.75, 2.55, 3.35, 4.15, 4.95, 5.75, 6.5)):
+        wide = 1.98-.20*k
+        X = wide*np.array([-1, -.68, -.34, 0, .34, .68, 1.])
+        Y = y-.42*(1-(X/wide)**2)+R.normal(0, .02, 7)
+        deep = np.array([.02, .13, .17, .19, .17, .13, .02])*R.uniform(.9, 1.1)
+        Z = np.array([roof(a, b) for a, b in zip(X, Y)])
+        G = np.array([np.stack([X, Y+d, Z-deep*h+.05*(h == 0)], 1) for d, h in ((-.21, 0), (-.10, .85), (.06, 1.), (.20, 0))])
+        UV = np.stack(np.broadcast_arrays(X[None]/3, np.array([0, .16, .32, .5])[:, None]/3+k*.21), -1)
+        M.grid(SEA, G, UV, np.broadcast_to(np.array([.55, .95, 1., .55])[:, None, None]*np.array([.86, .80, .70])*R.uniform(.72, .86), G.shape), flip=True)
+
+
+def carving(M):
+    """What the carvers drew on the head: a rolled lip round either jaw, a ring round each nostril and each eye, laid stone by stone on the form itself."""
+    R = np.random.default_rng(23)
+    T = np.arange(0, 6, .02)
+
+    def out(o, f, on=head.whole):
+        """Where the form ends along a line from inside it, and its slope there."""
+        f = form.unit(np.asarray(f, float))
+        In = on(np.asarray(o)+T[:, None]*f) < 0
+        k = len(T)-1-In[::-1].argmax()
+        return np.asarray(o)+f*T[k] if In.any() else None
+
+    def band(P, up, prof, every, col, k_=None):
+        """prof: (up the band, out of the stone) points, laid along P; a joint after each `every` spans, now and then a stone gone."""
+        ok = [i for i, p in enumerate(P) if p is not None]
+        up = np.asarray(up, float)[ok] if np.ndim(up) > 1 else np.asarray(up, float)
+        P = np.asarray([P[i] for i in ok])
+        N = form.unit(np.array([form.grad(head.whole, p[None])[0] for p in P]))
+        run0 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        for a in range(0, len(P)-1, every):
+            if R.random() < (.10 if k_ is None else .06):
+                continue
+            i = np.arange(a, min(a+every, len(P)-1)+1)
+            g, sink = np.linspace(0, 1, len(i)), R.uniform(-.03, .025)
+            along = form.unit(P[i[-1]]-P[i[0]])
+            Q = P[i]+along*(.03*(1-2*g))[:, None]
+            U = up[i] if np.ndim(up) > 1 else np.broadcast_to(up, Q.shape)
+            G = np.array([Q+U*u+N[i]*(o+sink*(o > 0)) for u, o in prof])
+            C = np.array([.62 if o <= 0 else .82+.2*min(o/.2, 1) for _, o in prof])[:, None, None]*np.asarray(col)*R.uniform(.80, 1.02)*np.ones(G.shape)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
+            h = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(prof), axis=0), axis=1))]
+            UV = np.stack(np.broadcast_arrays(run[None]/4+R.random(), h[:, None]/4), -1)
+            if k_ is not None:       # one of the carved bands runs along it, from stone to stone
+                far_ = run0[i[0]]+run
+                w = np.array([u for u, _ in prof])
+                UV = row(k_, far_[None], ((w-w.min())/(w.max()-w.min()))[:, None])
+            right = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (N[i[0]]+U[0]*np.sign(prof[1][0]-prof[0][0])*-.5) > 0
+            M.grid(SEA if k_ is None else BAND, G, UV, np.minimum(C*(1. if k_ is None else 1.25), 1), flip=not right)
+            for k, s in ((0, 1), (-1, -1)):
+                E = G[:, k]
+                M.poly(SEA, E if (np.cross(E[1]-E[0], E[2]-E[0]) @ along < 0) == (s > 0) else E[::-1], None, np.asarray(col)*.55)
+    old = np.array([1., .95, .82])
+    lip = lambda z: [out((0, y, z(y)), (1, 0, 0)) for y in np.linspace(1.5, 7.2, 10)]+[out((0, 7.0, z(8.)), (math.cos(a), math.sin(a), 0)) for a in np.linspace(.2, math.pi/2, 6)]
+    roll = [(-.16, -.05), (-.13, .13), (-.02, .20), (.12, .15), (.17, .05), (.24, .10), (.32, .07), (.35, -.05)]
+    for z, turn in ((lambda y: 3.58+.045*y, 1), (lambda y: .80, -1)):
+        L = lip(z)
+        L = [p for p in L if p is not None]
+        L += [p*(-1, 1, 1) for p in L[-2::-1]]
+        band(L, np.array([0, 0, 1.*turn]), roll, 3, old)
+        if turn > 0:       # over the lip runs a carved band of stepped spirals, round the snout from cheek to cheek
+            up = [None if p is None else out((0, p[1]*.96, p[2]+.72), (p[0], .3*max(p[1]-6.4, 0)+1e-3, 0)) for p in L]
+            band(up, np.array([0, 0, 1.]), [(-.31, -.06), (-.29, .07), (.29, .07), (.31, -.06)], 3, old, 0)
+    for s in (-1, 1):
+        c = np.array([s*1.15, 7.0, 5.15])       # the nostrils
+        f = form.unit(np.array([s*.35, 1., .30]))
+        a = form.unit(np.cross([0, 0, 1.], f))
+        b = np.cross(f, a)
+        q = np.linspace(0, math.tau, 13)
+        P = [out(c+(a*math.cos(t)*.56+b*math.sin(t)*.46), f) for t in q]
+        band(P, a*np.cos(q)[:, None]+b*np.sin(q)[:, None], [(-.10, -.06), (-.05, .12), (.05, .13), (.14, -.05)], 4, old)
+        q = np.linspace(-.9, math.pi+.9, 15)       # the eye's rim, open below
+        P = [out((s*1.6, head.EYE[1]+.1+1.62*math.cos(t), head.EYE[2]+1.52*math.sin(t)), (s, 0, 0)) for t in q]
+        band(P, np.stack([q*0, np.cos(q), np.sin(q)], 1), [(-.12, -.10), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.08)], 2, old)
+
+
+def ring(M, form_, a, b, half, k, col, n=26, gone=(), proud=.07, wide=4.2):
+    """A carved band laid round a limb, stone by stone, on the form itself. a, b: its foot and head on the limb's middle line."""
+    R = np.random.default_rng(k+31)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = form.unit(b-a)
+    s = form.unit(np.cross(f, [0, 1., .01]))
+    q = np.cross(f, s)
+    T = np.arange(.6, wide, .02)
+
+    def edge(o, d):
+        In = form_(o+T[:, None]*d) < 0
+        return T[In.argmin()] if not In.all() else None
+    A = np.linspace(0, math.tau, n+1)
+    D = np.cos(A)[:, None]*s+np.sin(A)[:, None]*q
+    H = np.linalg.norm(b-a)
+    rows = [np.array([(edge(a+f*H*t, d) or 0) for d in D]) for t in (0, .5, 1.)]
+    r = np.max(rows, 0)
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(D*r[:, None], axis=0), axis=1))]
+    size = H/.5
+    for i in range(0, n, 2):
+        if i//2 in gone or min(row_[i:i+3].min() for row_ in rows) <= 0:
+            continue
+        j = np.arange(i, i+3)
+        p = proud+R.uniform(-.025, .025)
+        g = np.array([.02, 0, -.02])
+        G = np.array([a+f*H*t+(D[j]+D[j[::-1]]*0)*(np.array([rows[0][j], rows[1][j], rows[2][j]])[m]+o)[:, None]+np.cross(f, D[j])*g[:, None] for t, o, m in ((0, -.10, 0), (.03, p, 0), (.5, p, 1), (.97, p, 2), (1., -.10, 2))])
+        UV = row(k, run[j][None]/size, np.array([0, .03, .5, .97, 1.])[:, None])
+        c = np.array([.5, 1., 1., 1., .6])[:, None, None]*np.asarray(col)*R.uniform(.85, 1.)
+        out = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ D[i] > 0
+        M.grid(BAND, G, UV, np.minimum(c*np.ones(G.shape), 1), flip=not out)
+
+
+def head_piece(faces=1900):
+    M, I, F = mesh.Mesh(), mesh.Mesh(), head.FLOOR
+    note = {}
+
+    class Split:       # the hall inside is a model of its own
+        def tris(self, mat, *a):
+            self.to.tris(mat, *a)
+    S = Split()
+    S.to = M
+
+    def paint(k, site, c, n, ch):
+        S.to = I if min(head.hall(c[None])[0], head.climb(c[None])[0]) < .25 else M
+        q = head_paint(k, site, c, n, ch)
+        if S.to is I:       # dry, handled stone, a shade paler; the new blocks as browned by lamp smoke as the old
+            q["mat"], q["col"], q["uv"], q["out"] = SEA, np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else 1.15 if q["mat"] == STONE else 1.25)*(1. if c[2] < 4.3 else 1.3), 1), None, ch.uniform(-.03, .04)
+        return q
+    form.built(S, head.whole, (-6, -9.9, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
+               drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6) or (c[1] < -7.4 and head.bony(c[None])[0] > .15 and ch.random() < (.62 if n[1] < -.6 else .34)))
+    B = form.skin(lambda P: head.whole(P)+.17, (-6, -9.9, -1), (6, 10.2, 9.6), .2, 900)
+    torn = (B[:, :, 1].mean(1) < -6.6)       # the packing of rubble and lime behind the stones, open to the day at the break
+    M.tris(SEA, B[~torn], mesh.planar(B[~torn].reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    M.tris(RUBBLE, B[torn], mesh.planar(B[torn].reshape(-1, 3), RUBBLE, np.array([0, 1., 0])), .62)
+    thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
+    B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    lip = lambda P: np.maximum(head.whole(P)+.075, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
+    B = form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 420)
+    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    teeth(M)
+    palate(M)
+    carving(M)
+    horns(M)
+    for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
+        q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
+        I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)
+    lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47))
+    head_solids(M, I)
+    # the eye: rings round a slit
+    c, r = head.EYE+(-.15, .1, 0), 1.17
+    look_ = form.unit(np.array([1., .32, .02]))
+    a = form.unit(np.cross([0, 0, 1.], look_))
+    b = np.cross(look_, a)
+    prof = [(1.62, 1.), (1.05, 1.), (.80, 1.), (.77, .955), (.70, .955), (.67, 1.), (.40, 1.005)]
+    n = 16
+    G = np.array([[c+r*k*(look_*math.cos(t)+(a*math.cos(q)+b*math.sin(q))*math.sin(t)) for q in np.linspace(0, math.tau, n+1)] for t, k in prof])
+    UV = np.stack(np.broadcast_arrays(np.linspace(0, 2, n+1)[None], np.array([t for t, _ in prof])[:, None]*.3), -1)
+    C = np.array([.55, .92, .98, .60, .60, .98, 1.])[:, None]*np.ones(n+1)
+    M.grid(STONE, G, UV, C*.98, flip=False)
+    t0, m0 = prof[-1][0], c+look_*r*1.0
+    ring = G[-1][:-1]
+    slit = [c+look_*r*.93+b*math.sin(t)*r*.34+a*math.cos(t)*r*.09 for t in np.linspace(0, math.tau, n+1)[:-1]]
+    lip = [v+look_*r*.075 for v in slit]
+    for i in range(n):
+        j = (i+1) % n
+        for q, k in (([ring[i], ring[j], lip[j], lip[i]], 1.), ([lip[i], lip[j], slit[j], slit[i]], .45)):
+            if np.cross(q[1]-q[0], q[2]-q[0]) @ look_ < 0 and k == 1.:
+                q = q[::-1]
+            M.quad(STONE, *q, None, k)
+    M.poly(STONE, slit, None, .16)
+    print("head", note, M.count, I.count)
+    return dict(Head=M, HeadHall=I)

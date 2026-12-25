@@ -1,0 +1,745 @@
+{
+ "from": "7c3a456c5462ff77de0766c2805006ac",
+ "space": "market",
+ "faults": 0,
+ "in_refs": [
+  "cloth-rack",
+  "cook",
+  "eat-table",
+  "eat-seat-1",
+  "eat-seat-2",
+  "basket-mats",
+  "pot-ledge",
+  "general-table"
+ ],
+ "things": [
+  {
+   "id": "cloth-rack",
+   "piece": "cloth rack",
+   "role": "store",
+   "put": {
+    "fills": "cloth-rack-spot"
+   },
+   "owner": "the cloth seller",
+   "must": true,
+   "serves": [
+    "market"
+   ],
+   "why": "dyed lengths where everyone from the Thorn road passes them",
+   "pose": [
+    3.83,
+    2.06,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardClothRack"
+  },
+  {
+   "id": "cloth-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-cloth"
+   },
+   "goods": "for sale",
+   "owner": "the cloth seller",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:08666B",
+    "King of the Murkmire.esp:08666C",
+    "King of the Murkmire.esp:086671",
+    "King of the Murkmire.esp:086672",
+    "King of the Murkmire.esp:0AD638",
+    "Skyrim.esm:034CD6"
+   ],
+   "why": "folded lengths and a few made tunics"
+  },
+  {
+   "id": "cloth-basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "counter-cloth",
+    "side": "left",
+    "slide": 0.9,
+    "gap": 0.1
+   },
+   "owner": "the cloth seller",
+   "why": "thread and offcuts",
+   "pose": [
+    9.457,
+    -3.355,
+    0.0,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "tool-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-tools"
+   },
+   "goods": "for sale",
+   "owner": "the tool seller",
+   "amount": "full",
+   "items": [
+    "Black Marsh weapons 2K.esp:000D66",
+    "Black Marsh weapons 2K.esp:000D6A",
+    "King of the Murkmire.esp:57AA3C",
+    "King of the Murkmire.esp:57AA3D"
+   ],
+   "why": "stone axes, a spear, knives of bone"
+  },
+  {
+   "id": "cook",
+   "piece": "cook stone",
+   "role": "station",
+   "put": {
+    "at": "counter-cooked",
+    "side": "left",
+    "gap": 0.25,
+    "faces": "same"
+   },
+   "user": "the cook",
+   "must": true,
+   "serves": [
+    "market"
+   ],
+   "why": "the midday meal is cooked where people can smell it",
+   "pose": [
+    9.417,
+    5.83,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardCookStone"
+  },
+  {
+   "id": "cook-wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "at": "cook",
+    "side": "back",
+    "slide": -0.95,
+    "gap": 0.08
+   },
+   "owner": "the cook",
+   "why": "the day's wood, dry under the wall",
+   "pose": [
+    10.208,
+    6.143,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "cook-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "cook",
+    "side": "back",
+    "slide": 0.8,
+    "gap": 0.08
+   },
+   "owner": "the cook",
+   "why": "water for the pots",
+   "pose": [
+    10.231,
+    5.364,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cook-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-cooked"
+   },
+   "goods": "for sale",
+   "owner": "the cook",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:005C43",
+    "King of the Murkmire.esp:005C40",
+    "King of the Murkmire.esp:005C41",
+    "King of the Murkmire.esp:0FD88B",
+    "King of the Murkmire.esp:0FD893",
+    "King of the Murkmire.esp:0FD897",
+    "King of the Murkmire.esp:0009B4"
+   ],
+   "why": "bowls of soup and noodles, flat bread, skewered frog"
+  },
+  {
+   "id": "eat-table",
+   "piece": "low stone table",
+   "role": "table",
+   "put": {
+    "fills": "eat-table-spot"
+   },
+   "must": true,
+   "serves": [
+    "market"
+   ],
+   "why": "whoever buys a bowl eats it here",
+   "pose": [
+    4.33,
+    8.56,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardLowStoneTable"
+  },
+  {
+   "id": "eat-seat-1",
+   "piece": "stone seat",
+   "role": "seat",
+   "put": {
+    "at": "eat-table",
+    "side": "right",
+    "gap": 0.05
+   },
+   "why": "a place at the table",
+   "pose": [
+    4.33,
+    9.365,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeat"
+  },
+  {
+   "id": "eat-seat-2",
+   "piece": "stone seat, ochre",
+   "role": "seat",
+   "put": {
+    "at": "eat-table",
+    "side": "left",
+    "gap": 0.05
+   },
+   "why": "a place at the table",
+   "pose": [
+    4.33,
+    7.755,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatOchre"
+  },
+  {
+   "id": "eat-goods",
+   "role": "goods",
+   "put": {
+    "on": "eat-table"
+   },
+   "goods": "household",
+   "owner": "the cook",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:005C43",
+    "Skyrim.esm:0B9BCC"
+   ],
+   "why": "an empty bowl and half a flat bread"
+  },
+  {
+   "id": "basket-mats",
+   "piece": "rolled mats",
+   "role": "store",
+   "put": {
+    "at": "counter-baskets",
+    "side": "right",
+    "gap": 0.15,
+    "faces": "same"
+   },
+   "owner": "the basket weaver",
+   "serves": [
+    "market"
+   ],
+   "why": "woven mats by the roll",
+   "pose": [
+    -8.695,
+    -8.316,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardRolledMats"
+  },
+  {
+   "id": "basket-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-baskets"
+   },
+   "goods": "for sale",
+   "owner": "the basket weaver",
+   "amount": "full",
+   "why": "baskets one in another, coils of rope"
+  },
+  {
+   "id": "basket-wide",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "counter-baskets",
+    "side": "left",
+    "gap": 0.12
+   },
+   "owner": "the basket weaver",
+   "why": "the big ones stand on the ground",
+   "pose": [
+    -5.086,
+    -8.316,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "pot-jar-1",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "at": "counter-pots",
+    "side": "left",
+    "gap": 0.14
+   },
+   "owner": "the potter",
+   "serves": [
+    "market"
+   ],
+   "why": "too tall for the counter",
+   "pose": [
+    -0.15,
+    -8.316,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "pot-jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "pot-jar-1",
+    "side": "left",
+    "gap": 0.05
+   },
+   "owner": "the potter",
+   "why": "too tall for the counter",
+   "pose": [
+    0.536,
+    -8.316,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "pot-ledge",
+   "piece": "jar ledge",
+   "role": "store",
+   "put": {
+    "fills": "pot-ledge-spot"
+   },
+   "owner": "the potter",
+   "why": "the best jars, off the wet paving",
+   "pose": [
+    -0.57,
+    -4.99,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardJarLedge"
+  },
+  {
+   "id": "pot-ledge-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "on": "pot-ledge",
+    "where": [
+     0.1,
+     0.5
+    ]
+   },
+   "owner": "the potter",
+   "why": "one of the best jars",
+   "pose": [
+    -1.044,
+    -4.99,
+    0.31,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "pot-ledge-jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "on": "pot-ledge",
+    "where": [
+     0.52,
+     0.5
+    ],
+    "turn": 40
+   },
+   "owner": "the potter",
+   "why": "one of the best jars",
+   "pose": [
+    -0.542,
+    -4.99,
+    0.31,
+    0.6981
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "pot-ledge-jar-3",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "on": "pot-ledge",
+    "where": [
+     0.9,
+     0.5
+    ]
+   },
+   "owner": "the potter",
+   "why": "straw for packing them",
+   "pose": [
+    -0.074,
+    -4.989,
+    0.31,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "pot-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-pots"
+   },
+   "goods": "for sale",
+   "owner": "the potter",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BD2"
+   ],
+   "why": "glazed bowls and pots"
+  },
+  {
+   "id": "general-table",
+   "piece": "trade table",
+   "role": "table",
+   "put": {
+    "fills": "general-table-spot"
+   },
+   "owner": "the general trader",
+   "serves": [
+    "market"
+   ],
+   "why": "goods brought out from the Lower Market each morning",
+   "pose": [
+    -5.57,
+    7.66,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardTradeTable"
+  },
+  {
+   "id": "general-goods",
+   "role": "goods",
+   "put": {
+    "on": "general-table"
+   },
+   "goods": "for sale",
+   "owner": "the general trader",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "King of the Murkmire.esp:0A3267",
+    "King of the Murkmire.esp:0A3268",
+    "King of the Murkmire.esp:19DFC9",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "charms, a flute, dolls"
+  },
+  {
+   "id": "general-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:LowerMarket",
+    "along": 0.3
+   },
+   "owner": "the general trader",
+   "why": "what came up on the last raft",
+   "pose": [
+    -7.99,
+    -3.174,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "general-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "beside": "general-crate",
+    "to": "right",
+    "gap": 0.1,
+    "against": "w",
+    "in": "zone:LowerMarket"
+   },
+   "owner": "the general trader",
+   "contents": "stock",
+   "lock": 0,
+   "why": "salted fish",
+   "pose": [
+    -7.869,
+    -2.382,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cloth-hang-2",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "over": "counter-cloth",
+    "where": [
+     0.88,
+     0.35
+    ]
+   },
+   "owner": "the cloth seller",
+   "why": "a pattern to show what can be ordered",
+   "pose": [
+    9.406,
+    -5.352,
+    1.565,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
+  },
+  {
+   "id": "cooked-hang-2",
+   "piece": "drying frost mirriam",
+   "role": "dressing",
+   "put": {
+    "over": "counter-cooked",
+    "where": [
+     0.6,
+     0.5
+    ]
+   },
+   "owner": "the cook",
+   "why": "the cook's herbs",
+   "pose": [
+    9.255,
+    3.223,
+    1.477,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "baskets-hang-1",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "counter-baskets",
+    "where": [
+     0.15,
+     0.4
+    ]
+   },
+   "owner": "the basket weaver",
+   "why": "sold with its rope",
+   "pose": [
+    -7.688,
+    -8.195,
+    1.069,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "baskets-hang-2",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "counter-baskets",
+    "where": [
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "the basket weaver",
+   "why": "sold with its rope",
+   "pose": [
+    -6.845,
+    -8.248,
+    1.61,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "baskets-hang-3",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "counter-baskets",
+    "where": [
+     0.85,
+     0.4
+    ]
+   },
+   "owner": "the basket weaver",
+   "why": "sold with its rope",
+   "pose": [
+    -5.832,
+    -8.335,
+    1.544,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "scales",
+   "piece": "hanging scales",
+   "role": "dressing",
+   "put": {
+    "over": "counter-pots",
+    "where": [
+     0.8,
+     0.4
+    ]
+   },
+   "owner": "the potter",
+   "why": "oil is sold by weight as well as by the jar",
+   "pose": [
+    -1.169,
+    -8.376,
+    1.763,
+    0.0
+   ],
+   "form": "ware:HungScales"
+  },
+  {
+   "id": "tool-stone",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "at": "cloth-rack",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the tool seller",
+   "why": "an edge put back on while you wait",
+   "pose": [
+    3.83,
+    0.49,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "tool-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "counter-tools",
+    "side": "left",
+    "slide": 0.8,
+    "gap": 0.1
+   },
+   "owner": "the tool seller",
+   "why": "hafts waiting for heads",
+   "pose": [
+    9.461,
+    0.865,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "basket-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "basket-wide",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the basket weaver",
+   "why": "a different weave from the wide one",
+   "pose": [
+    -5.086,
+    -8.864,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "general-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "general-table",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the general trader",
+   "why": "salt",
+   "pose": [
+    -6.838,
+    7.66,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "cook-side",
+   "role": "goods",
+   "put": {
+    "on": "pot-ledge"
+   },
+   "goods": "for sale",
+   "owner": "the potter",
+   "amount": "few",
+   "why": "cups set down between the big jars"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "road",
+   "at": "zone:A",
+   "why": "the middle of the market is the road from Thorn; carts and buyers need all of it"
+  }
+ ],
+ "awaiting": [],
+ "table": "4458346f72b7"
+}

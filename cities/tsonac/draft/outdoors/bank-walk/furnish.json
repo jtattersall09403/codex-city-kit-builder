@@ -1,0 +1,210 @@
+{
+ "from": "7c3a456c5462ff777456747c8c47d72f",
+ "space": "bank-walk",
+ "faults": 0,
+ "in_refs": [
+  "bank-reeds",
+  "bank-mats",
+  "bank-herbs",
+  "bank-dry"
+ ],
+ "things": [
+  {
+   "id": "bank-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "against": "ApothecaryStores 1",
+    "along": "left"
+   },
+   "owner": "the sap-seller",
+   "why": "jars packed for the raft",
+   "pose": [
+    -1.871,
+    -5.702,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "bank-jar",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "beside": "bank-crate",
+    "to": "right",
+    "gap": 0.1,
+    "against": "ApothecaryStores 1"
+   },
+   "owner": "the sap-seller",
+   "why": "sap, settling",
+   "pose": [
+    -2.684,
+    -5.456,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "bank-reeds",
+   "piece": "reed sheaves",
+   "role": "store",
+   "put": {
+    "fills": "bank-reeds-spot"
+   },
+   "owner": "the fishers",
+   "why": "cut below the bank and left to dry",
+   "pose": [
+    7.96,
+    -3.36,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardReedSheaves"
+  },
+  {
+   "id": "bank-mats",
+   "piece": "rolled mats",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "owner": "the fishers",
+   "why": "for the rafts",
+   "pose": [
+    -6.828,
+    -3.578,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardRolledMats"
+  },
+  {
+   "id": "bank-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "fills": "bank-herbs-spot"
+   },
+   "owner": "the sap-seller",
+   "why": "the sap-seller's own plants",
+   "pose": [
+    -5.54,
+    -0.86,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "bank-dry",
+   "piece": "drying rack",
+   "role": "store",
+   "put": {
+    "fills": "bank-dry-spot"
+   },
+   "owner": "the fishers",
+   "why": "fishers' clothes",
+   "pose": [
+    -0.64,
+    -0.96,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardDryingRack"
+  },
+  {
+   "id": "bank-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "bank-crate",
+    "side": "left",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fishers",
+   "why": "nets to be mended",
+   "pose": [
+    -1.169,
+    -5.702,
+    0.0,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "bank-coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "bank-crate",
+    "side": "front",
+    "slide": 0,
+    "gap": 0.06
+   },
+   "owner": "the fishers",
+   "why": "a mended line",
+   "pose": [
+    -1.871,
+    -5.172,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bank-fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "bank-jar",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fishers",
+   "why": "the evening catch",
+   "pose": [
+    -3.578,
+    -5.456,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "bank-floor",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "goods": "stores",
+   "owner": "the fishers",
+   "amount": "some",
+   "why": "rope, a bucket and a crab or two off the boats",
+   "wide": 1.2,
+   "pose": [
+    4.27,
+    -3.861,
+    0.0,
+    3.1416
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way down to the quay"
+  }
+ ],
+ "awaiting": [],
+ "table": "4458346f72b7"
+}

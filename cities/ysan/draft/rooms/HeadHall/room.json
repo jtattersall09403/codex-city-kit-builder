@@ -1,0 +1,436 @@
+{
+ "shell": "HeadHall",
+ "slot": "HeadHall",
+ "title": "The Giant's Mouth",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  100.8
+ ],
+ "turn": 0,
+ "about": "The divers' home, inside the giant's head. You walk in over the tongue. Two pallets lie at the back, a table with the week's finds stands by the jaw, and steps of spare blocks go up to the empty eye and out over the brow.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "for": "the giant's head",
+  "by": "Saxhleel",
+  "holder": "Tsatva-Ru the diver",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "Tsatva-Ru the diver",
+  "before": "the giant's head",
+  "use": "home, open to anyone who walks in",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "knowledge",
+    "what": "the diver tells what lies under the last arch",
+    "new": false,
+    "at": [
+     "board"
+    ]
+   },
+   {
+    "kind": "way",
+    "what": "up the steps and out through the empty eye onto the brow",
+    "new": true,
+    "at": [
+     "steps"
+    ]
+   }
+  ],
+  "why": "docs/briefs/ysan.md, the head",
+  "made": ""
+ },
+ "lives": [
+  {
+   "who": "Tsatva-Ru the diver",
+   "use": "berth",
+   "at": "berth-1"
+  },
+  {
+   "who": "the boatman",
+   "use": "berth",
+   "at": "berth-2"
+  }
+ ],
+ "operator": "Tsatva-Ru the diver",
+ "arrival": [
+  -8.274,
+  15.828,
+  0.0,
+  2.2689
+ ],
+ "doors": [
+  {
+   "slot": "the mouth",
+   "kind": "way in",
+   "position": [
+    -8.274,
+    15.828,
+    0.0,
+    2.2689
+   ],
+   "arrival": [
+    -8.274,
+    15.828,
+    0.0,
+    2.2689
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -15.014,
+   9.607,
+   0.0
+  ],
+  "hi": [
+   -8.123,
+   16.522,
+   3.5
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -15.014,
+    9.607,
+    0.0
+   ],
+   "hi": [
+    -8.123,
+    16.522,
+    3.5
+   ],
+   "floor": 24.0,
+   "headroom": 3.4
+  }
+ ],
+ "checks": {
+  "middle": [
+   -11.363,
+   12.976,
+   0.0
+  ],
+  "steps-foot": [
+   -13.591,
+   14.043,
+   0.0
+  ]
+ },
+ "routes": {
+  "eye": [
+   [
+    -13.499,
+    14.121,
+    0.0
+   ],
+   [
+    -11.277,
+    15.985,
+    2.61
+   ],
+   [
+    -11.108,
+    17.106,
+    3.04
+   ]
+  ]
+ },
+ "views": {
+  "in": [
+   [
+    -8.21,
+    15.752,
+    1.56
+   ],
+   [
+    -13.241,
+    11.791,
+    0.91
+   ],
+   15
+  ],
+  "back": [
+   [
+    -13.449,
+    12.661,
+    1.51
+   ],
+   [
+    -7.965,
+    15.305,
+    1.11
+   ],
+   15
+  ],
+  "steps": [
+   [
+    -11.459,
+    11.067,
+    1.51
+   ],
+   [
+    -11.631,
+    16.406,
+    2.31
+   ],
+   16
+  ],
+  "table": [
+   [
+    -12.171,
+    13.472,
+    1.51
+   ],
+   [
+    -8.916,
+    12.549,
+    0.61
+   ],
+   19
+  ]
+ },
+ "uses": [
+  {
+   "use": "sleep",
+   "at": [
+    -12.332,
+    11.641,
+    0.0
+   ],
+   "size": [
+    1.8,
+    4.4
+   ]
+  },
+  {
+   "use": "eat",
+   "at": [
+    -9.455,
+    12.88,
+    0.0
+   ],
+   "size": [
+    1.8,
+    1.8
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    -10.807,
+    11.223,
+    0.0,
+    0.6981
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "berth-2",
+   "role": "berth",
+   "position": [
+    -13.68,
+    12.532,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "back",
+   "role": "chest",
+   "position": [
+    -12.73,
+    11.306,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    1.2,
+    0.65,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "board",
+   "role": "table",
+   "position": [
+    -9.029,
+    12.715,
+    0.0,
+    0.6981
+   ],
+   "extent": [
+    1.4,
+    0.95,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "jars",
+   "role": "store",
+   "position": [
+    -11.959,
+    10.387,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    0.75,
+    0.6,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "steps",
+   "role": "way",
+   "position": [
+    -12.139,
+    15.301,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    0.9,
+    3.2,
+    3.0
+   ],
+   "built": true
+  },
+  {
+   "id": "aisle",
+   "role": "floor",
+   "position": [
+    -11.319,
+    13.078,
+    0.0,
+    0.6981
+   ],
+   "extent": [
+    2.0,
+    1.02,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "foot",
+   "role": "store",
+   "position": [
+    -10.714,
+    15.282,
+    0.0,
+    2.2689
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "oils",
+   "role": "store",
+   "position": [
+    -12.38,
+    10.687,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    0.32,
+    0.32,
+    0.4
+   ],
+   "built": false
+  },
+  {
+   "id": "floats",
+   "role": "store",
+   "position": [
+    -11.772,
+    14.63,
+    0.0,
+    -2.4435
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "line",
+   "role": "store",
+   "position": [
+    -11.312,
+    15.015,
+    0.0,
+    -2.4435
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.3
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hall-lamp",
+   "kind": "lantern",
+   "at": [
+    -11.185,
+    13.386,
+    2.79
+   ],
+   "light": true,
+   "fixture": "HeadHall",
+   "same_as": "the row of ARGYsaHeadHall in draft/fires.json: one lamp, written once in the game"
+  }
+ ],
+ "lights": [],
+ "mostLightsAtOneSpot": 1,
+ "people": [
+  {
+   "who": "Tsatva-Ru the diver",
+   "at": "board-1",
+   "side": "front",
+   "does": "sorts what she brought up"
+  }
+ ],
+ "faults": [],
+ "cost": {
+  "triangles": 6783,
+  "solids": 88
+ }
+}

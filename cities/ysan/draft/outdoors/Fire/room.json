@@ -1,0 +1,89 @@
+{
+ "shell": "Fire",
+ "title": "The cook fire",
+ "outdoors": true,
+ "world": [
+  224378.9,
+  134717.4,
+  138.4
+ ],
+ "turn": 0,
+ "operator": "everyone at Ysan",
+ "arrival": [
+  -27.8,
+  -0.4,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the shore",
+   "kind": "way in",
+   "position": [
+    -27.8,
+    -0.4,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -27.8,
+    -0.4,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "hearth",
+   "id": "fire",
+   "position": [
+    -28.0,
+    3.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.5,
+    1.6,
+    0.2
+   ],
+   "built": true
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -31.6,
+    -1.0,
+    0.0
+   ],
+   "hi": [
+    -24.4,
+    7.4,
+    4.0
+   ],
+   "floor": 60.5,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "everyone at Ysan",
+   "at": "seat-1",
+   "side": "front",
+   "does": "eat, four at a time"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

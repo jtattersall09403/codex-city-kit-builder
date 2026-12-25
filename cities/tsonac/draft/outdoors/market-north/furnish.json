@@ -1,0 +1,354 @@
+{
+ "from": "7c3a456c5462ff774dad80754a5ad7ad",
+ "space": "market-north",
+ "faults": 0,
+ "in_refs": [
+  "fruit-steps",
+  "noon-seat-1",
+  "noon-herbs"
+ ],
+ "things": [
+  {
+   "id": "fruit-steps",
+   "piece": "goods steps, ochre",
+   "role": "store",
+   "put": {
+    "fills": "fruit-steps-spot"
+   },
+   "owner": "the fruit seller",
+   "must": true,
+   "serves": [
+    "market"
+   ],
+   "why": "fruit piled low where a child can reach it",
+   "pose": [
+    -1.03,
+    1.93,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardGoodsStepsOchre"
+  },
+  {
+   "id": "fruit-low",
+   "role": "goods",
+   "put": {
+    "on": "fruit-steps"
+   },
+   "goods": "for sale",
+   "owner": "the fruit seller",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:064B3F",
+    "Skyrim.esm:064B40",
+    "Skyrim.esm:0669A5",
+    "Skyrim.esm:034D22"
+   ],
+   "why": "roots, leeks and cabbages"
+  },
+  {
+   "id": "fruit-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-fruit"
+   },
+   "goods": "for sale",
+   "owner": "the fruit seller",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:1C6F52",
+    "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "Here There Be Monsters - Curse of Cipactli.esp:632A8E"
+   ],
+   "why": "marsh fruit and leaf"
+  },
+  {
+   "id": "fruit-basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "fruit-steps",
+    "side": "right",
+    "gap": 0.08
+   },
+   "owner": "the fruit seller",
+   "why": "what is not yet sorted",
+   "pose": [
+    -0.081,
+    1.93,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "fish-goods",
+   "role": "goods",
+   "put": {
+    "on": "counter-fish"
+   },
+   "goods": "for sale",
+   "owner": "the fish seller",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "Skyrim.esm:0F5ECA",
+    "Skyrim.esm:0F5ECB",
+    "King of the Murkmire.esp:0FD891"
+   ],
+   "why": "the night's catch laid on leaves"
+  },
+  {
+   "id": "fish-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "at": "counter-fish",
+    "side": "right",
+    "gap": 0.12
+   },
+   "owner": "the fish seller",
+   "contents": "stock",
+   "lock": 0,
+   "serves": [
+    "market"
+   ],
+   "why": "brine",
+   "pose": [
+    3.647,
+    2.651,
+    0.0,
+    6.2832
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "fish-basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "counter-fish",
+    "side": "back",
+    "slide": 0.9,
+    "gap": 0.1
+   },
+   "owner": "the fish seller",
+   "why": "eels, still wet",
+   "pose": [
+    2.653,
+    3.444,
+    0.0,
+    6.2832
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "noon-seat-1",
+   "piece": "stone seat, red",
+   "role": "seat",
+   "put": {
+    "fills": "noon-seat-1-spot"
+   },
+   "why": "out of the way, facing the stalls",
+   "pose": [
+    -4.43,
+    -3.87,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardStoneSeatRed"
+  },
+  {
+   "id": "noon-herbs",
+   "piece": "herb trough",
+   "role": "store",
+   "put": {
+    "fills": "noon-herbs-spot"
+   },
+   "owner": "the innkeeper",
+   "why": "the Quay House kitchen cuts from it",
+   "pose": [
+    -2.43,
+    -3.97,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:ARGTsoYardHerbTrough"
+  },
+  {
+   "id": "fruit-hang-1",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fruit",
+    "where": [
+     0.2,
+     0.4
+    ]
+   },
+   "owner": "the fruit seller",
+   "why": "the soft fruit",
+   "pose": [
+    -4.5,
+    2.591,
+    1.511,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "fruit-hang-2",
+   "piece": "drying elves ear",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fruit",
+    "where": [
+     0.55,
+     0.4
+    ]
+   },
+   "owner": "the fruit seller",
+   "why": "sold by the bunch",
+   "pose": [
+    -3.443,
+    2.49,
+    1.228,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "fruit-hang-3",
+   "piece": "drying frost mirriam",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fruit",
+    "where": [
+     0.85,
+     0.4
+    ]
+   },
+   "owner": "the fruit seller",
+   "why": "sold by the bunch",
+   "pose": [
+    -2.747,
+    2.473,
+    0.983,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "fish-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "fish-barrel",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fish seller",
+   "why": "the morning net, still wet",
+   "pose": [
+    3.647,
+    3.372,
+    0.0,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "fish-hang",
+   "piece": "hanging fish",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fish",
+    "where": [
+     0.2,
+     0.4
+    ]
+   },
+   "owner": "the fish seller",
+   "why": "the best of the catch where people see it",
+   "pose": [
+    1.169,
+    2.591,
+    1.369,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "fish-scales",
+   "piece": "hanging scales",
+   "role": "dressing",
+   "put": {
+    "over": "counter-fish",
+    "where": [
+     0.75,
+     0.4
+    ]
+   },
+   "owner": "the fish seller",
+   "why": "fish is sold by weight",
+   "pose": [
+    2.84,
+    2.565,
+    1.498,
+    0.0
+   ],
+   "form": "ware:HungScales"
+  },
+  {
+   "id": "fruit-deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "fruit-basket",
+    "side": "right",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fruit seller",
+   "why": "fruit not yet set out",
+   "pose": [
+    0.46,
+    1.93,
+    0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "fruit-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "fruit-basket",
+    "side": "back",
+    "slide": 0,
+    "gap": 0.08
+   },
+   "owner": "the fruit seller",
+   "why": "nuts",
+   "pose": [
+    -0.081,
+    2.462,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "crossing",
+   "at": "zone:A",
+   "why": "four ways cross here"
+  }
+ ],
+ "awaiting": [],
+ "table": "4458346f72b7"
+}

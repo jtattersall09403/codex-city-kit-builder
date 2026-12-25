@@ -1,0 +1,17 @@
+{"room": "Burner", "kind": "home", "about": "the lime-burner's tent, with a second bed made up for any traveller who needs it", "narrow": [], "table": "4458346f72b7",
+ "things": [
+  {"id": "bed-1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-w"}, "user": "the lime-burner", "must": true, "why": "he sleeps when the kiln lets him", "pose": [-50.18, 28.72, 0.0, 3.1416], "form": "ware:ReedPallet"},
+  {"id": "bed-2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-e"}, "user": "free", "must": true, "why": "a spare bed for whoever comes down the road", "pose": [-47.42, 28.72, 0.0, 0.0], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "saxhleel log chest", "role": "container", "put": {"fills": "back"}, "owner": "the lime-burner", "contents": "household", "lock": 0, "why": "nothing in it worth a lock", "pose": [-48.8, 29.65, 0.0, 0.0], "form": "King of the Murkmire.esp:030A3B"},
+  {"id": "table", "piece": "saxhleel small table", "role": "table", "put": {"fills": "foot"}, "user": "the lime-burner", "why": "his supper is eaten here, standing up", "pose": [-50.25, 27.02, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "table-top", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the lime-burner", "amount": "few", "why": "bread, a bowl and a jug of water for his throat"},
+  {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wares"}, "user": "the lime-burner", "why": "split for the kiln", "pose": [-46.85, 24.85, 0.0, 3.1416], "form": "ware:SplitLogs"},
+  {"id": "wood-2", "piece": "short firewood", "role": "store", "put": {"at": "wood", "side": "right", "gap": 0.12}, "user": "the lime-burner", "why": "kindling", "pose": [-47.829, 24.85, 0.0, 3.1416], "form": "ware:SplitLogsShort"},
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "store"}, "user": "the lime-burner", "why": "water, for burns", "pose": [-51.15, 25.1, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "jar-2", "piece": "murk jar", "role": "store", "put": {"at": "jar", "side": "right", "gap": 0.1}, "user": "the lime-burner", "why": "oil for his hands", "pose": [-51.665, 25.1, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "basket", "piece": "wide basket", "role": "store", "put": {"at": "jar", "side": "left", "gap": 0.12}, "user": "the lime-burner", "why": "charcoal", "pose": [-50.556, 25.1, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "basket", "side": "left", "gap": 0.1}, "user": "the lime-burner", "why": "meal", "pose": [-49.977, 25.1, 0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "tools", "piece": "deep basket", "role": "store", "put": {"at": "wood", "side": "left", "gap": 0.12}, "user": "the lime-burner", "why": "a rake and a shovel for the ash", "pose": [-45.962, 24.85, 0.0, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "rug", "piece": "rush rug", "role": "dressing", "put": {"fills": "aisle"}, "user": "the lime-burner", "why": "white with lime", "pose": [-48.8, 28.15, 0.0, 4.7124], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the tent's open front"}]}
