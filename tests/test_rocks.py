@@ -9,7 +9,9 @@ sys.path[:0] = [str(ROOT / 'cities/rocks'), str(ROOT / 'kits/core')]
 DRAFT = ROOT / 'cities/rocks/draft'
 try:
     import fast_simplification, scipy, skimage  # noqa: F401, E401
+    import numpy as np
     import kit
+    import parts
     import walk
 except ImportError:
     kit = None
@@ -23,6 +25,12 @@ class Ways(unittest.TestCase):
             for k, m in kit.pieces(c, [k for k in walk.UP if k in kit.names(c)]).items():
                 want = lookout.get(c) if k == 'Landmark' else m.high - .35      # the river's fall is gone up from the land behind it
                 if want: self.assertGreaterEqual(walk.reach(m)[0], want, f'{c} {k}')
+
+    def test_a_worn_way_has_no_ruled_edge(self):
+        """Seen from the water a way up the mud bank ended in one straight ridge: its edge now goes up and down with wear."""
+        P = np.concatenate([q[0].reshape(-1, 3) for rows in parts.bank_way(kit.countries.KINDS['banks-mud'], 151, 1.5, 'ramp').parts.values() for q in rows]); x = np.arange(2.2, 5.4, .4)
+        top = [P[(abs(P[:, 0] - u) < .24) & (P[:, 1] > -.1) & (P[:, 1] < .6) & (P[:, 2] < (u - 1.5) / 3.3 + .35), 2].max() for u in x]
+        self.assertGreater(np.std(top - np.polyval(np.polyfit(x, top, 1), x)), .05)
 
 
 class Draft(unittest.TestCase):
