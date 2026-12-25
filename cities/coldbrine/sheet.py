@@ -71,11 +71,12 @@ def floor(seed=51):
     crack = (1-ease(p, 0., .045))*ease(big+.9*mid, .2, 1.5)
     k, i, m = net(seed+9, 150, .002)
     grain = k*np.random.default_rng(seed).uniform(0, 1, m)[i]
-    skin = ease(noise(seed+7, 3, 60, 1.2)+.5*noise(seed+8, 60, 500, .4), .3, 1.9)      # where the salt lies thicker
-    h = .004*big+.0025*mid+.0004*fine-.003*crack+.0022*grain*(.35+skin)+.003*skin
-    C = A(.52, .50, .48)*np.ones((N, N, 1), "f4")*(1+.10*mid+.05*fine+.09*big)[..., None]
+    skin = ease(noise(seed+7, 2, 26, 1.7)+.10*noise(seed+8, 60, 500, .4), .3, 1.9)      # where the salt lies thicker
+    soft = noise(seed+5, 4, 40, 1.6)                                               # silt settles smooth: fine grain made it look like felt
+    h = .004*big+.0016*soft+.0002*fine-.003*crack+.0007*grain*(.35+skin)+.003*skin
+    C = A(.52, .50, .48)*np.ones((N, N, 1), "f4")*(1+.035*soft+.012*fine+.07*big)[..., None]
     C = mix(C, A(.34, .32, .30), .35*crack)
-    C = mix(C, A(.78, .77, .75), .50*skin*(.55+.45*grain))
+    C = mix(C, A(.78, .77, .75), .50*skin*(.88+.12*grain))
     return out(C, h, .26+.2*skin+.3*ease(fine, 1.5, 2.5), 4., "plaster", .3)
 
 

@@ -103,7 +103,8 @@ def wall(i):
         tone.append([.42, .72, .92, .96, .9, .7, .55])
         hulls.append(([(p+m*(-(w/2+lean))), (p+m*(w/2+.12))], zb-.3, zt))
         # the salt: from the water's edge up the inner face, over the top, and as far across as it has crept; in places right over and down the outside
-        full = np.array([(w/2+.12, LEVEL[i]-DEEP-.16 if i < 6 else LEVEL[i]-.16), (w/2+.05, zt-.09), (w/2-.05, zt+.005), (0., zt+.012), (-(w/2-.02), zt-.012), (-(w/2+.07), zt-.12), (-(w/2+lean*.75), max(zb+.02, zt-.62))])
+        foot = 0. if notch or mend else float(np.clip(.26+.30*float(noise1(same*1.15, i*7+11))+.16*float(noise1(same*3.7, i*7+12)), .05, .75))       # it runs out over the pan's floor in tongues: salt grows from the water up, and no shadow lies under it
+        full = np.array([(w/2+.12+foot, (LEVEL[i]-DEEP if i < 6 else LEVEL[i])-(.16 if not foot else .045)), (w/2+.05, zt-.09), (w/2-.05, zt+.005), (0., zt+.012), (-(w/2-.02), zt-.012), (-(w/2+.07), zt-.12), (-(w/2+lean*.75), max(zb+.02, zt-.62))])
         for f, h in ((1, 5), (2, 4), (3, 3), (4, 2), (5, 1)):   # it lies on the stones as they are
             full[f] += (j[h], j[h]*.35)
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(full, axis=0).T))]
@@ -124,8 +125,8 @@ def wall(i):
         N = np.gradient(q2, axis=0)
         N = np.stack([-N[:, 1], N[:, 0]], -1)/np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
         N = np.where((N[:, 1:] < -.3), -N, N)
-        thick = max(.034, .056+.030*float(noise1(same*1.7, i*7+8))+.030*float(noise1(same*4.3, i*7+4)))*np.array([.2, 1., 1.25, 1.2, 1., .85, .75, .55, .0])
-        edge = np.exp(-((rr-run[1])/.13)**2)*max(.02, .10+.11*float(noise1(same*1.35, i*7+9))+.10*float(noise1(same*3.9, i*7+10)))*(0 if notch else 1)          # the lip that hangs over the water
+        thick = max(.022, .054+.044*float(noise1(same*1.7, i*7+8))+.036*float(noise1(same*4.3, i*7+4)))*np.array([.2, 1., 1.25, 1.2, 1., .85, .75, .55, .0])
+        edge = np.exp(-((rr-run[1])/.13)**2)*max(.0, .03+.07*float(noise1(same*1.35, i*7+9))+.06*float(noise1(same*3.9, i*7+10)))*(0 if notch else 1)          # the lip that hangs over the water
         bump = .022*np.sin(np.arange(9)*2.1+q*7.3+2*math.sin(q*2.9))*np.array([0, 1, 1, 1, 1, 1, 1, .6, 0])
         q2 = q2+N*(thick+bump+gr.uniform(-.010, .022, 9)*np.array([0, 1, 1, 1, 1, 1, 1, 1, 0]))[:, None]+np.stack([edge*.45, -edge*.6], -1)
         q2[-1] -= N[-1]*.012

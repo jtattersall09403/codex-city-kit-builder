@@ -86,7 +86,8 @@ def tube(M, mat, path, r, sides=7, col=1., around=None, metres=None, flat=None, 
     UV = np.stack(np.broadcast_arrays(u+np.linspace(0, around, sides+1)[None], (L/k)[:, None]+u*.7), -1)
     if mat in (OLD, TAR):                                   # timber's grain runs along the sheet: along the pole, and round it within one row
         a, b = T.rows["beam0" if len(P) % 2 else "beam1"]
-        h = np.abs(np.linspace(-1, 1, sides+1))
+        half = sides//2                                     # out over the row and back; no face may begin and end on one line of it, or that line is smeared across
+        h = np.r_[np.linspace(0, 1, half+1), np.linspace(1, 0, sides-half+1)[1:]]
         UV = np.stack(np.broadcast_arrays((L/k)[:, None]+u*.7+float(P[0] @ (.37, .53, .11)) % 1, 1-(a+.004+(b-a-.008)*h)[None]), -1)
     C = np.asarray(col, float)
     if C.ndim == 1 and len(C) == len(P):

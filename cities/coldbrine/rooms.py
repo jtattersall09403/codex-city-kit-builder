@@ -135,6 +135,14 @@ def pan(M, R, g, i, x):
         M.solid((c, y, h/2), (.40, d+.1, h))
         lump(M, R, (c+R.uniform(-.05, .05), y-d/2-.12, .0), R.uniform(.16, .3), .07)
     M.poly(FLOOR, [(x-w/2+.3, y-d/2-.1, .012), (x+w/2-.3, y-d/2-.1, .012), (x+w/2-.3, y+d/2+.1, .012), (x-w/2+.3, y+d/2+.1, .012)], None, SOOT)
+    gr = rand(f"hearth{i}")                                # what is new here draws its own numbers, so that the rest lies as it lay
+    G = np.array([[(x+.52*q*(1+.12*math.sin(3*a+i))*math.cos(a), y-.30+.72*q*(1+.10*math.sin(2*a+i*2))*math.sin(a), .010+h) for a in np.linspace(0, math.tau, 13)] for q, h in ((1., 0.), (.74, .022), (.40, .034), (.01, .036))])
+    M.grid(FLOOR, G, G[..., :2]/4., np.array([.16, .30, .42, .40])[:, None, None]*np.array((1., .96, .92))*np.ones((4, 13, 1)), True)          # the ash of many nights
+    for s in (-1, 1):                                      # each bank ends in stones that turn the corner, not in a cut face
+        for r_, z in enumerate(np.arange(.02, top-.42, .17)):
+            for e in (-1, 1):
+                off = .10*e*(1 if r_ % 2 else .8)
+                stone(M, (x+s*(w/2-.13)+off, y-d/2-.02-gr.uniform(0, .03), z+.05), (gr.uniform(.115, .14), gr.uniform(.09, .12), gr.uniform(.115, .14)), gr, .58*gr.uniform(.75, 1.15))
     for k in range(4):                                     # what is left of the fuel
         a = R.uniform(-.5, .5)
         yy = y-d/2+.15+k*.62
@@ -159,10 +167,29 @@ def pan(M, R, g, i, x):
     full = (.20, .17, .10, .23, .14, .19)[i]
     col = [(.34, .52, .47), (.62, .66, .60), (.97, .95, .92), (.26, .42, .39), (.93, .90, .86), (.50, .58, .54)][i]
     rim_ = .035+.095*(z1-(z0+.05+full+.05))/(z1-z0-.05)-.004        # as far in as the iron slopes at that height: it meets the iron all round
-    G = np.array([[(x+u*(w/2-rim_), y+v*(d/2-rim_), z0+.05+full+(.045*max(0, math.sin(u*5+i)*math.sin(v*6+i*2)) if i in (2, 4) else 0)+(.05 if max(abs(u), abs(v)) > .98 else 0)) for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
-    edge = np.array([[1. if max(abs(u), abs(v)) > .7 else 0. for v in np.linspace(-1, 1, 9)] for u in np.linspace(-1, 1, 8)])
-    c = np.asarray(col)*(1-edge[..., None])+edge[..., None]
-    M.grid(CRUST if i in (2, 4) else FLOOR, G, G[..., :2]/3., np.clip(c, 0, 1), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    z_ = z0+.05+full
+    dry = i in (2, 4)
+    boil = lambda u, v: (.045*max(0, math.sin(u*5+i)*math.sin(v*6+i*2)) if dry else .010*math.sin(u*9+i)*math.sin(v*11+i*2)+.006*math.sin(u*17+v*13))
+    nu, nv = (8, 9) if dry else (14, 18)
+    us, vs = np.linspace(-1, 1, nu), np.linspace(-1, 1, nv)
+    G = np.array([[(x+u*(w/2-rim_), y+v*(d/2-rim_), z_+boil(u, v)*(max(abs(u), abs(v)) < .97)+(.05 if dry and max(abs(u), abs(v)) > .98 else 0)) for v in vs] for u in us])
+    if dry:
+        c = np.array([[1. if max(abs(u), abs(v)) > .7 else 0. for v in vs] for u in us])
+    else:                                                  # deep in the middle, and paler where it has dried up the iron
+        c = np.array([[np.clip((max(abs(u), abs(v))-.72)/.28, 0, 1)**1.5 for v in vs] for u in us])
+    c = np.asarray(col)*(1-c[..., None])*(1. if dry else np.array([[.80+.20*math.sin(u*3+v*4+i)**2 for v in vs] for u in us])[..., None])+c[..., None]*(1. if dry else .9)
+    M.grid(CRUST if dry else FLOOR, G, G[..., :2]/(3. if dry else 14.), np.clip(c, 0, 1), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    if not dry:                                            # salt that has begun to skin over: rafts of it, thick by the iron and small in the middle
+        for k in range(15):
+            a = math.tau*k/15+gr.uniform(-.15, .15)
+            far = 1. if k % 3 else gr.uniform(.35, .65)
+            u, v = (np.clip(1.35*f(a), -1, 1)*(.88 if far == 1 else far) for f in (math.cos, math.sin))
+            size, p = (gr.uniform(.12, .24) if far == 1 else gr.uniform(.05, .11)), gr.uniform(0, 6)
+            n = 13
+            ring = [(np.clip(x+u*(w/2-rim_)+size*(1+.22*math.sin(2*t+p)+.16*math.sin(5*t+p*2)+gr.uniform(-.09, .09))*math.cos(t), x-w/2+rim_, x+w/2-rim_), np.clip(y+v*(d/2-rim_)+size*1.3*(1+.20*math.sin(3*t+p)+gr.uniform(-.09, .09))*math.sin(t), y-d/2+rim_, y+d/2-rim_)) for t in np.linspace(0, math.tau, n+1)[:-1]]
+            mid = np.mean(ring, 0)
+            Q = np.array([[(*(mid+(np.array(q)-mid)*r), z_+h) for q in (*ring, ring[0])] for r, h in ((1., .004), (.86, .024), (.45, .030), (.01, .027))])
+            M.grid(CRUST, Q, Q[..., :2]/3.+k*.37, np.array([.80, .96, 1., .98])[:, None].repeat(n+1, 1), True)
     tongues = []
     for k in range(9):                                     # tongues down the outside
         s = R.choice((-1, 1))

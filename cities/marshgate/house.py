@@ -335,6 +335,11 @@ def house():
             xs2.append(s*(4.35+t**1.1+.35*abs(s)**3*(1-t))*.985)
             hi.append(zt+(ze-zt)*t**.86+.02)
         cover.mat_over(M, [[(x, y+o*.065, z) for x, z in zip(xs2, h)] for h in (hi, [min(EAVE-.34, v-.05) for v in hi])], ROPE, fringe=0, hem=False, col=.6, out=(0, o, 0), seed=int(9+o))
+    Rb = rand("batten")
+    for x in (X0+.0, X1-.0):                                 # a pole laced over the joint of the wall's mats and the gable's
+        pole(M, (x, Y0+.12, EAVE-.02), (x, Y1-.12, EAVE-.02), .045, Rb, bow=0.)
+        for y in np.linspace(Y0+.6, Y1-.6, 5):
+            craft.turns(M, (x, y, EAVE-.02), (0, 1, 0), .12, .12, 2, .010, ROPE)
     # what the roof does over the sleepers: a solid so that nothing falls through
     for s in (-1, 1):
         M.hull([(x, yc+s*y, z) for x in (-5, 5) for y, z in ((.05, 14.), (3.4, EAVE-.35), (3.4, EAVE-.15), (.05, 14.3))])

@@ -176,6 +176,52 @@ def card(M, top, side, down, w, h, N, cell, col, mirror=False, bow=0.):
         M.quad(LEAF, *q, uv, col, [nn]*4)
 
 
+def bough(M, P, r, sides=6, col=1., first=True, last=False, **k):
+    """A tube whose free ends round off and sink into what they grow from: none ever shows a sawn mouth."""
+    P = np.asarray(P, float)
+    r = np.array(np.broadcast_to(np.asarray(r, float), len(P)))
+    c = np.asarray(col, float)
+    c = np.broadcast_to(c, len(P)) if c.ndim == 0 else c
+    for on, i, j, put in ((first, 0, 1, lambda a, b: np.concatenate([b[None], a])), (last, -1, -2, lambda a, b: np.concatenate([a, b[None]]))):
+        if on:
+            e = P[i]+unit(P[i]-P[j])*r[i]*.7
+            P, c, r = put(P, e), put(c, c[i]*.8), put(r, np.asarray(r[i]*.12))
+    tube(M, BARK, P, r, sides, c, **k)
+
+
+def even(P, n):
+    """n points of a fine curve, set close where it turns and wide where it runs straight: a knee bends round and costs no more."""
+    d = np.diff(P, axis=0)
+    L = np.linalg.norm(d, axis=1)
+    u = d/L[:, None]
+    turn = np.r_[0, np.arccos(np.clip((u[1:]*u[:-1]).sum(1), -1, 1)), 0]
+    w = np.r_[0, np.cumsum(L/L.sum()*1.3+(turn[1:]+turn[:-1])/2/max(turn.sum(), 1e-6))]
+    i = np.unique(np.searchsorted(w, np.linspace(0, w[-1], n)).clip(0, len(P)-1))
+    return P[i], (np.r_[0, np.cumsum(L)]/L.sum())[i]
+
+
+def flat_leaves(M):
+    """The body's picture is laid straight on from the side wherever a face has been drawn out along it."""
+    for r, (P, UV, C, N) in enumerate(M.parts[MASS]):
+        P, UV = np.asarray(P), np.array(UV)
+        e, t = P[:, 1:]-P[:, :1], UV[:, 1:]-UV[:, :1]
+        n = np.cross(e[:, 0], e[:, 1])
+        A = np.linalg.norm(n, axis=1)
+        x = unit(e[:, 0]+1e-9)
+        y = np.cross(unit(n+1e-12), x)
+        E = np.stack([np.stack([(e[:, k]*x).sum(1), (e[:, k]*y).sum(1)], -1) for k in (0, 1)], 1)
+        ok = A > 1e-5
+        J = np.zeros((len(P), 2, 2))
+        J[ok] = np.linalg.solve(E[ok]+0., t[ok])
+        s = np.linalg.svd(J, compute_uv=False)
+        bad = ok & ((s[:, 0] > 2.*s[:, 1]) | (s[:, 0] > .75) | (s[:, 1] < .17))
+        ax = np.abs(n).argmax(1)
+        for a, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+            f = bad & (ax == a)
+            UV[f] = np.stack([P[f][..., i], P[f][..., j]], -1)/3.
+        M.parts[MASS][r] = (P, UV, C, N)
+
+
 def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, n=3, bow=None):
     """A prop root: out of the trunk at a, up over its knee and down to b, thinning a little, and thick again where it goes in. Its foot is buried."""
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -183,18 +229,17 @@ def leg(M, a, b, knee, r, R, sides=6, fork=True, col=1., foot=None, solid=True, 
     k = knee
     w = np.array([-d[1], d[0], 0])*R.uniform(-.10, .10) if bow is None else np.array([bow, 0, 0])
     pts = [a, a+[d[0]*.22, d[1]*.22, k], a+[d[0]*.55, d[1]*.55, k*.72]+w, a+np.array([d[0]*.84, d[1]*.84, 0])+[0, 0, d[2]*.45+k*.2]+w*.6, b+[0, 0, .25], b-[0, 0, .35]]
-    P = curve(pts, n)
-    t = np.linspace(0, 1, len(P))
+    P, t = even(np.array(curve(pts, 10)), 5*n+1)
     rr = r*np.interp(t, [0, .15, .55, .85, 1], [1.25, 1., .80, .78, 1.75])*(1+.07*np.sin(t*23+R.random()*6))
     z = P[:, 2]
     c = col*np.interp(z, [-.4, .15, .55, 1.2, 3.4], [.42, .50, .95, .85, .72])[:, None]*np.where((z > .1)[:, None] & (z < .5)[:, None], (.82, 1., .62), (1., 1., 1.))
-    tube(M, BARK, P, rr, sides, c, u=R.random(), lumps=.10)
+    bough(M, P, rr, sides, c, u=R.random(), lumps=.10)
     if fork and R.random() < .75:                            # a second foot from the bend
         i = int(len(P)*R.uniform(.42, .62))
         p = P[i]
         e = b+[R.uniform(-.75, .75), R.uniform(-.55, .55), 0]
         q = curve([p, p+(e-p)*[.55, .55, .12]+[0, 0, .10], e+[0, 0, .3], e-[0, 0, .3]], 2)
-        tube(M, BARK, q, rr[i]*np.linspace(.72, .58, len(q)), 4, col*.8, u=R.random(), lumps=.08)
+        bough(M, q, rr[i]*np.linspace(.72, .58, len(q)), 4, col*.8, u=R.random(), lumps=.08)
     if solid:
         i = len(P)//2
         for s, e in ((0, i), (i, len(P)-1)):
@@ -294,12 +339,12 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=2):
             if clear(x, s):                                  # the first root of all, straight under the trunk: it carries it
                 b = R.uniform(-.35, .35)
                 P = np.array([(x, u, z+.35), (x+b*.2, u+s*.02, z-.35), (x+b*.7, u-s*.06, 1.5), (x+b, u-s*.03, .5), (x+b*1.1, u, -.5)])
-                tube(M, BARK, P, np.array([.20, .25, .17, .17, .24])*R.uniform(.85, 1.1), 6, [.8, .85, .9, .6, .45], u=R.random(), lumps=.12)
+                bough(M, P, np.array([.20, .25, .17, .17, .24])*R.uniform(.85, 1.1), 6, np.array([.8, .85, .9, .6, .45]), u=R.random(), lumps=.12)
             for q in range(2):                               # down into the water
                 bx = x+(q-.5)*R.uniform(1.0, 2.2)
                 if not clear(bx, s):
                     bx = way[0]+math.copysign(R.uniform(1.15, 1.4), bx-way[0])
-                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.30, .75), R.uniform(.12, .19), R, 6, n=3, bow=R.uniform(-.55, .55))
+                P, rr = leg(M, (x+(q-.5)*.3, u-s*.1, z+R.uniform(-.35, .1)), (bx, s*R.uniform(1.68, 1.95), -1.1), R.uniform(.30, .75), R.uniform(.12, .19), R, 6, n=2, bow=R.uniform(-.55, .55))
                 mussels(M, P, rr, R)
                 if q == 0 and R.random() < .72:
                     i = int(np.argmin(np.abs(P[:, 2]-R.uniform(.85, 1.35))))
@@ -311,7 +356,7 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=2):
         h = R.uniform(3.2, 3.75)
         P = curve([(x, u1, z1+.05), (x+.2*(x2-x), s*2.0, h-.15), (x+.5*(x2-x), 0, h+.12), (x+.8*(x2-x), -s*1.9, h-.35), (x2, u2, z2+.05)], 4)
         t = np.linspace(0, 1, len(P))
-        tube(M, BARK, P, R.uniform(.17, .25)*np.interp(t, [0, .5, 1], [1.25, .82, 1.15]), 7, 1., u=R.random(), lumps=.12)
+        bough(M, P, R.uniform(.17, .25)*np.interp(t, [0, .5, 1], [1.25, .82, 1.15]), 7, 1., last=True, u=R.random(), lumps=.12)
         if q == 1:                                           # a ring on its chain, at head height over a boat, and the bark grown over its staple
             i = int(np.argmin(np.abs(P[:, 1]-R.choice((-1, 1))*R.uniform(1.0, 1.5))))
             shackle(M, P[i]-[0, 0, .12], (math.copysign(1, R.random()-.5), 0, 0), R, chain=R.choice((7, 9, 10)))
@@ -319,7 +364,7 @@ def roots(M, seed, xs=(1.35, 4.2, 7.1), way=None, cross=5, outer=(3, 4), n=2):
             i = R.randint(5, 10)
             e = np.array([P[i, 0]+R.uniform(-1.1, 1.1), R.choice((-1, 1))*1.75, -1.1])
             q2 = curve([P[i], (P[i]+e)/2+[0, .35*np.sign(e[1]), .9], e+[0, 0, 1.2], e], 4)
-            tube(M, BARK, q2, np.linspace(.085, .055, len(q2)), 5, .85, u=R.random())
+            bough(M, q2, np.linspace(.085, .055, len(q2)), 5, .85, u=R.random())
     for q in range(9):                                       # new roots that hang and have not yet reached the water
         x, y = R.uniform(.3, SL-.3), R.uniform(-1.5, 1.5)
         L = R.uniform(.5, 1.6)
@@ -392,6 +437,7 @@ def section(seed, way=None, swell=0., n=1060):
     P, _ = crown(M, seed, swell)
     leaves(M, P, seed, n)
     roots(M, seed, way=way)
+    flat_leaves(M)
     return M
 
 
@@ -416,7 +462,8 @@ def tip(seed=41):
         for q in range(4):
             leg(M, (1.9, s*3.1, 3.+.1*q), (-1.7+q*.7, s*(2.7+q*.95), 1.0), .5+.12*q, .19, R)
     P = curve([(1.7, 3.2, 2.9), (.7, 1.8, 3.9), (.1, 0, 4.25), (.6, -1.8, 3.8), (1.6, -3.2, 2.9)], 6)
-    tube(M, BARK, P, .20, 8, .8, lumps=.12)
+    bough(M, P, .20, 8, .8, last=True, lumps=.12)
+    flat_leaves(M)
     return M
 
 
@@ -479,6 +526,7 @@ def jamb(seed, mirror=False, hole=None):
         e = math.floor(R.random()*8)/8
         v = 1-.9375
         M.poly(OLD, [b+[0, r*math.cos(t), r*math.sin(t)] for t in A], [(e+.0625+.05*math.cos(t), v+.05*math.sin(t)) for t in A], R.uniform(.7, 1.))
+    flat_leaves(M)
     if mirror:
         flip(M)
     return M
@@ -535,6 +583,7 @@ def lintel(seed=61):
     for y in (-5.6, -3.4, -1.3, .3):                         # living boughs trained straight across
         P2 = curve([(-.9, y+.2, 7.5), (1., y-.1, 7.72), (3., y+.15, 7.70), (4.9, y-.1, 7.5)], 4)
         tube(M, BARK, P2, .17, 7, .7, u=R.random(), lumps=.1)
+    flat_leaves(M)
     return M
 
 
