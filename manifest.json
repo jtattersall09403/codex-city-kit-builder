@@ -1,5 +1,5 @@
 {
- "made_at": "dc566cd9787f53d320511b29aafed4b9fc5dacf1",
+ "made_at": "8f77cb66d26ca36b2ed19f9552ba906a81897c28",
  "files": {
   "LOD/meshes/Argonia/Thorn/ARGThoBridge_0_lod_0.nif": {
    "bytes": 11129,
@@ -1519,11 +1519,11 @@
   },
   "textures/Argonia/Thorn/ashlar.dds": {
    "bytes": 2796344,
-   "sha256": "901069700f99300bb0033c0defae1b2cf6f244c94eac04ff9ed6a201f35239be"
+   "sha256": "558c01f5596e2c7429c9cd0036aca14c76c5fad4edd55dd6ad11a580d38012d2"
   },
   "textures/Argonia/Thorn/ashlar_n.dds": {
    "bytes": 5592560,
-   "sha256": "3ed1c6808cf69faf3271a985e88bab0f346b041f8de9f9ddbc179643bac55808"
+   "sha256": "63ec59f2e48536eef9f052bf8e122a43641a3e282a737bdfc6cb2630461359ac"
   },
   "textures/Argonia/Thorn/bark.dds": {
    "bytes": 699192,
@@ -1531,7 +1531,7 @@
   },
   "textures/Argonia/Thorn/bark_n.dds": {
    "bytes": 1398256,
-   "sha256": "e55fff1c333b38cf1de5c8f1128c3c509dd44eec251a69079f693e122858a0eb"
+   "sha256": "9e8e4c18d73851f160ed6582e62d5140e7b17748996cc12de0f2dd60d39fe49b"
   },
   "textures/Argonia/Thorn/cloth.dds": {
    "bytes": 5592560,
@@ -1543,11 +1543,11 @@
   },
   "textures/Argonia/Thorn/flags.dds": {
    "bytes": 2796344,
-   "sha256": "9b121ff0e10225e93b583ce9ee103a65eefbeb5cd9c0408fcb722d519c4822cb"
+   "sha256": "e0261747a72f74bd076fdf201b12e254d5b49dd74f9835398f12cd8b8737f174"
   },
   "textures/Argonia/Thorn/flags_n.dds": {
    "bytes": 5592560,
-   "sha256": "5562bb61e274b00831e930e1b6bb226227e60b0d36d0b68a9b76504b9d0e59cb"
+   "sha256": "5485c22b6be60df257ed88a086922189b748b5c31d2d5321a1d26be6f4deaddd"
   },
   "textures/Argonia/Thorn/gilt.dds": {
    "bytes": 699192,
@@ -1567,11 +1567,11 @@
   },
   "textures/Argonia/Thorn/glyph.dds": {
    "bytes": 2796344,
-   "sha256": "4212d8874077891cb2dff15a46008ecce2f930ac36d4fd1344b8c7b69549c58b"
+   "sha256": "3bd1f92ccdcde91235e4813c284c9799b6072111db5b50c11e8848ca7d433fc7"
   },
   "textures/Argonia/Thorn/glyph_n.dds": {
    "bytes": 5592560,
-   "sha256": "8831f834e4dbb346613786cdb99a887f5e01762a22a1a77b5ae09cd1df23b1b6"
+   "sha256": "67a636afbe4e5053e16583a73d465615acfe5e0d322c7ea1038f469c8b5b409f"
   },
   "textures/Argonia/Thorn/leaf.dds": {
    "bytes": 5592560,
@@ -1635,43 +1635,43 @@
   },
   "textures/Argonia/Thorn/setts.dds": {
    "bytes": 2796344,
-   "sha256": "f8471dabcac694c40d8835923041e2decbe8cf74713e451c981a8a9e3e00bb2f"
+   "sha256": "a9353bde6236bec974e3d24802e1ba126d7a9d46e64db3ae3e22bf34b2e1a04c"
   },
   "textures/Argonia/Thorn/setts_n.dds": {
    "bytes": 5592560,
-   "sha256": "6bfcccdd0bd5f57504be31d9aed622c43f12b056acc4c631ba463f089a6cfcb5"
+   "sha256": "d32769d14d7c27be69955c448c90280e664751a02db5aedde7d6c4af72697005"
   },
   "textures/Argonia/Thorn/thatch.dds": {
-   "bytes": 699192,
-   "sha256": "23b2abe4690ab3bfdef911241383c13426d657c29aeb0b509abe2c58bc13e4a9"
+   "bytes": 2796344,
+   "sha256": "54fe7210739755a48f8b0ffd50fe6651998029c3c64aa2d6c7fb81b19279571c"
   },
   "textures/Argonia/Thorn/thatch_n.dds": {
-   "bytes": 1398256,
-   "sha256": "5080749d91082708a82562fe81ee945d1f53f2b4dc6cc53d40c916ef5d48128d"
+   "bytes": 5592560,
+   "sha256": "7ba152071e7320b2c4c577fbe28f1aea423af6050963c740c1451efd22753ebe"
   },
   "textures/Argonia/Thorn/tile.dds": {
    "bytes": 2796344,
-   "sha256": "82877aad8c661d4055fccf111a23862ba45a87616d9eb42aad2ca2a89577cde4"
+   "sha256": "b480b88e585c32abe6b0e51caa27f3e417070b7fce3ac11278521895fe0f9461"
   },
   "textures/Argonia/Thorn/tile_n.dds": {
    "bytes": 5592560,
-   "sha256": "2535762c1b0c100de01312c155ee0f7614c0c817e5ebc7742298201710a69f3d"
+   "sha256": "05f9bf984fd0321de27bfa57391ab33f4b181066e6d2f42ebded3b940663f728"
   },
   "textures/Argonia/Thorn/timber.dds": {
    "bytes": 699192,
-   "sha256": "c844825c55fcc1c1270e2d6e051332e283d2e00bb00ee203947397794afadc51"
+   "sha256": "2bbfb9526941b362ab3d2345bc22139c35b64c19fd8c5a830a01d0449e0b2ab8"
   },
   "textures/Argonia/Thorn/timber_n.dds": {
    "bytes": 1398256,
-   "sha256": "ca5be210fed692acd56c4c4aa2fccc753dab0e7cb7bbe8cec690f139a1a59a84"
+   "sha256": "81dcd8f1646e63f52abdf6859d339424da2dee14fe5415484a937d4e814322ff"
   },
   "textures/Argonia/Thorn/trim.dds": {
    "bytes": 2796344,
-   "sha256": "3215832ba0082b312ead8032211899131e2215131594e586dcc8448437d55e1a"
+   "sha256": "92642a1cd89365a8ede637d3d6d7c8b601067bc0828d03cd7e12d92dd1daac63"
   },
   "textures/Argonia/Thorn/trim_n.dds": {
    "bytes": 5592560,
-   "sha256": "6a6f16c7565ce712714b2b3003970653ba8146f4d5db9f0f97da3e15e7b468cb"
+   "sha256": "ff215cccbbd29ae7f7fa565ebb43c7584bb38b8f5f1193ef72d804a17ee39497"
   },
   "textures/Argonia/Thorn/wares.dds": {
    "bytes": 2796344,
@@ -1691,11 +1691,11 @@
   },
   "textures/Argonia/Thorn/wood.dds": {
    "bytes": 699192,
-   "sha256": "16a42bedbfd20c6aac0750cc6d6d91c6d8ef5327d34c234e6f5482584e4c4143"
+   "sha256": "4b6215c2a1c50696cca07857814a45356453fb08cc1c2ba3650df63e37ea48d0"
   },
   "textures/Argonia/Thorn/wood_n.dds": {
    "bytes": 1398256,
-   "sha256": "171fbbfdebd9028c5598ce13d94a26f8dc6d6e07e2289753310cd4791ed25d7c"
+   "sha256": "975ddd9d5ddd575ad7042dbfe5afae6d32a6104d347bb635e99a46ebb7b8b5a7"
   },
   "textures/Argonia/Thorn/worn.dds": {
    "bytes": 5592560,
