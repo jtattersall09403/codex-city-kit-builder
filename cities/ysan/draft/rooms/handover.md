@@ -6,10 +6,10 @@
 | Rooms | 2: `DrownedHall`, an interior; `HeadHall`, open to the outdoors, no door |
 | Models | 15 (`bases.json`): 13 of the hall, 2 of the head, its board floor and its steps (`outdoors.jsonl`). The slab is the outside's `ARGYsaArchDoor` |
 | Placements | 23 in the hall, 2 outdoors |
-| Triangles | stair and passage 3,634; sleepers' hall 6,970; side cell 902; upper chamber 4,423; the head's room 4,674, its shell included |
+| Triangles | stair and passage 3,724; sleepers' hall 38,252 with its figures; side cell 902; upper chamber 15,758; the head's room 6,859, its shell included |
 | Sheets | 1 pair of our own, `YsaDeep`, 2048 |
 | Doors | 2 (`interactions.json`): the slab, partner `ysan/last-arch`; the shaft's lid, partner `ysan/seat-lid`, opens from below only |
-| Boxes | 257 solids in the hall, 90 in the head |
+| Boxes | 257 solids in the hall, 88 in the head |
 | Lights | 3 in the hall, all daylight down a shaft; 1 lamp in the head, the same row as in the outside's `fires.json`. Never more than 2 at one spot |
 | Furniture check | 0 faults in both rooms |
 

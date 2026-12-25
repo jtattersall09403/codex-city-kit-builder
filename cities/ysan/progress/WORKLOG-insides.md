@@ -30,6 +30,13 @@ A reader with no brief took the hall for a sunken temple with a dry chamber for 
 - **The head's shell**, as cured in the outside's files, was then checked from inside: no gap shows but the mouth and the eye (rays cast from seven views). The climb to the eye has steps of 0.3 m and at least 2.15 m of headroom.
 - The basket and the rope stood where the steps go: they stand beside them now. The second bed is nearer the wall, clear of the steps' foot.
 
+## The one check of 25 December
+
+- Both of the head's pictures had been drawn bare. They are drawn with their furniture now, by its measured outlines.
+- **Cured**: two pale steps among the dark ones; the board floor ended over a black gap at the mouth, and lies on a spar now; the loose things on the table are chosen by id (two cups, a cooked fish, a bone flute, opened oysters, a shell, raw amber); the drowned hall says why nothing loose lies in it.
+- **Tried and dropped**: a second small table by a bed. No place in the room is free for it.
+- **Readings**: two readers. The first called both finished cities less than good, so only its findings were taken. The second called the view out broken, for the open eye and the open mouth, and the view in basic, for the stand-in furniture and a gap that is closed since. The brief asks for both openings, and rays from five standing points find no other daylight. The lead is asked to rule on y36.
+
 ## Left at 90
 
 - The figures' arms meet the chest in hard corners, and the lower jaw is a plain bar, seen from arm's length.
