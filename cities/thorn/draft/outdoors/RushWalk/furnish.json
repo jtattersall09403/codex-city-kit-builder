@@ -55,7 +55,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the mat weavers",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    16.168,
+    -4.108,
+    0.055,
+    3.4924
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   },
   {
    "id": "rugs-1-goods",
@@ -87,7 +94,14 @@
     "fills": "deep-basket-1-spot"
    },
    "user": "the mat weavers",
-   "why": "the day's picking, set down by the wall"
+   "why": "the day's picking, set down by the wall",
+   "pose": [
+    -2.969,
+    -1.184,
+    0.014,
+    5.4502
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [
@@ -96,5 +110,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

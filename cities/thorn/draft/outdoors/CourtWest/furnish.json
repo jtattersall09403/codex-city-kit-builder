@@ -11,7 +11,14 @@
     "fills": "back-bench-1-spot"
    },
    "user": "the Vicecanons",
-   "why": "a seat out of the way, its back to the wall"
+   "why": "a seat out of the way, its back to the wall",
+   "pose": [
+    -3.177,
+    1.287,
+    0.0,
+    0.0009
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
   }
  ],
  "left_free": [
@@ -20,5 +27,6 @@
    "at": "zone:A",
    "why": "visitors stand here"
   }
- ]
+ ],
+ "narrow": []
 }
