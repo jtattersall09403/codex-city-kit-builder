@@ -18,7 +18,7 @@ COATS={
  # Limewash the colour of river sand, brushed on; the ochre it was painted before shows at the edges of each loss.
  'plaster':Plaster(base=(218,190,144),under=(164,126,88),washes=(((182,132,88),.5),),brush=1.1,trowel=.28,drift=.13,flaked=.04,fallen=.005,mends=.02,cracks=.35,depth=1.3,grain='white_plaster_rough_01',seed=31,**BRICK),
  # Red ochre in lime, floated on and older: more of it is gone, down to the brick here and there.
- 'ochre':Plaster(base=(180,122,86),under=(136,94,66),washes=(((150,92,62),.5),),brush=.7,trowel=.07,drift=.12,flaked=.05,fallen=.006,mends=.02,cracks=.4,depth=1.3,grain='grey_plaster_03',seed=47,**BRICK)}
+ 'ochre':Plaster(base=(180,122,86),under=(136,94,66),washes=(((150,92,62),.5),),brush=.15,trowel=.03,drift=.12,flaked=.022,fallen=.003,mends=.02,cracks=.4,depth=1.3,grain='grey_plaster_03',seed=47,**BRICK)}
 SCALE=3.6
 def srgb(a):return np.where(a<=.0031308,a*12.92,1.055*np.maximum(a,1e-9)**(1/2.4)-.055)
 def lay(key,meta,root=Path('.')):

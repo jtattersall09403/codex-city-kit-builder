@@ -1,4 +1,4 @@
-{"room": "HomeDyer", "kind": "home", "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", "use": "shop", "open": "8-18", "gives": "a clothier: dyed shirts, gowns, hoods and cloaks", "narrow": [], "table": "4458346f72b7",
+{"room": "HomeDyer", "kind": "home", "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", "use": "shop", "open": "8-18", "gives": "a clothier: dyed shirts, gowns, hoods and cloaks", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "pot-frame", "piece": "pot frame", "role": "store", "put": {"middle": "fire", "faces": "e"}, "why": "the pot hangs from its hooks", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "made:gideon:GidFurnPotFrame"},
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "user": "Dyes-Her-Hands", "serves": ["room-homedyer"], "must": true, "why": "food, and marked so", "pose": [-4.06, -0.0, 0.606, 1.5708], "form": "Skyrim.esm:1010B3"},

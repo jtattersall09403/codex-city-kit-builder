@@ -49,6 +49,12 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 
 **The temples' lattice.** The iron lattice in `Vesting`, `Retreat` and the 22 windows of `Dibellaseum` stood clear of the window, with its bars ending in the air. It now sits in the opening, a hand in front of the casement, and every bar ends in jamb, sill or head (`kits/blackwood/sanctuary.py`).
 
+**The cellar's stair.** The cheeks beside the steps in `WatchCellar` were a row of stepped blocks; each side now has raking kerbs with a cap (`kits/blackwood/southcellar.py`). The timber braces foot in the wall, and none stands over the way through.
+
+**The red plaster.** Readers took it for leather: seen at a slant, its brush strokes lit up as folds. It is brushed thin now, with half as many fallen patches (`kits/materials/plasterwork.py`, for the whole city).
+
+**The armour bench** is worked from its long side, as the shared table now says. In `SmithyShop` it stands with its back to the partition and is worked from the aisle. In `HomeCompany` the firewood came to the fire and the sealed boxes went to the far wall; in `Home41` the stool changed sides of its table.
+
 **Left at 90**
 
 - In 16 rooms a stretch of wall 2.4 to 5.3 m long is bare at eye height, and the check passes over it: it counts a window on the floor above or below as if it were in that wall. `CouncilSeat`, `HearingHall` and 14 homes; the longest are in `HearingHall` (5.3 m), `Home25` and `Home26` (4.1 m).
@@ -58,5 +64,7 @@ Some homes are still under the barest tenth of Skyrim's (19 % of the floor). A s
 - `Custody` has its arms upstairs only; no wall by the desk is wide enough for a rack.
 - The Company's banner belongs in `HomeCompany` and is hung by the game side.
 - `WatchCellar` is furnished against the solid shapes of its shell, and drawn as the kit builds it, without its hatch.
-- Fallen plaster is the same few dark patches over every wall of the homes, with no broken edge. They are painted in `kits/materials/plasterwork.py`, for the whole city.
+- Fallen plaster is the same few patches over every wall of the homes, with no broken edge. They are painted in `kits/materials/plasterwork.py`, for the whole city.
+- `HomeCompany`'s long counter is bare in the picture and the wall under its barred window is empty.
+- `Custody` looks empty in its picture: the bunk, a cupboard and little else are in view.
 - The gold lily behind the shrine in `Dibellaseum` is a flat shape on the wall.

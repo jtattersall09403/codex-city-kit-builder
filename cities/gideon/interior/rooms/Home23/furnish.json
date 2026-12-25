@@ -1,4 +1,4 @@
-{"room": "Home23", "kind": "home", "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", "use": "home", "open": "-", "gives": "a way on: a dead courier's last letter, which tells where his strongbox stands", "narrow": [], "table": "4458346f72b7",
+{"room": "Home23", "kind": "home", "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.", "use": "home", "open": "-", "gives": "a way on: a dead courier's last letter, which tells where his strongbox stands", "narrow": [], "table": "8464aa6e967f",
  "things": [
   {"id": "pot-frame", "piece": "pot frame", "role": "store", "put": {"middle": "fire", "faces": "e"}, "why": "the pot hangs from its hooks", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "made:gideon:GidFurnPotFrame"},
   {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "why": "cold; he eats on the road", "pose": [-4.06, -0.0, 0.606, 1.5708], "form": "Skyrim.esm:1010B3"},
