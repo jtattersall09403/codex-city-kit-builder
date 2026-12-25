@@ -1,6 +1,6 @@
 # Thorn inside: work log
 
-At 90 or over: 99 of 105 (6 not yet read)
+At 90 or over: 100 of 105 (5 not yet read)
 
 Furthest behind: every owner's look in the owner's rooms (90); Canal03 (90); Canal04 (90); Canal10 (90); Canal13 (90).
 
@@ -51,6 +51,7 @@ The mark of a room is a reader's, who has no brief and is shown one picture; the
 | Canal13 | room | 90 | The same cone-shaped and orange gourds and small white pieces are repeated on counter, table and rack; the rest of the rack is empty. Wide wall with nothing on it. Left panel, right edge: the jamb of the tiled panel is r... | cured once |
 | Canal19 | room | 90 | Not itself: the only goods to be seen are cups and goblets; there is no food, cloth, tools, sacks, scales or coin on show, and the beds stand in the open shop. Empty: the middle of the floor in the left view is bare ston... | cured once |
 | Canal22 | room | 90 | Left panel, centre: the thin corner strip by the door, with a stepped foot, looks like a cut-out board; it needs the depth of a real pilaster. The same wall cuts into the door arch. Right panel: the fire logs lean outwar... | cured once |
+| Canal23 | room | 90 | Round goods are smooth, folded stacks flat, one jar is repeated. Top: the lantern hangs across a narrow window; the door under the stair has no handle; the wall rack is empty. Middle right: the work bench is dark and has... | cured once |
 | Canal25Return1 | room | 90 | Above the chimney hood: the hood meets the wall without a collar. Top left: the stack on the shelf is plain slabs. Right of the hearth: the niche is flat and holds two lumps. Bottom left: the ledge on three struts is bar... | cured once |
 | GuildGranary | room | 90 | Top panel: more than half is one bare plaster wall with nothing hung or stacked against it. Top panel, by the arch: the end of the wall shelf overlaps the arch stones. Top panel, floor: small tile pieces shine bright whi... | cured once |
 | TearFactors | room | 90 | Left panel: orange and cream wall bare except for two garlic strings. Right panel, right of the hearth: bare wall over one jar. Left panel, over the door: the top stone of the arch cuts through the cornice, and the joint... | cured once |
@@ -144,7 +145,6 @@ The mark of a room is a reader's, who has no brief and is shown one picture; the
 | repository tests | part | 95 | 391 files, 1,547 tests, none failing | this commit |
 | what every interior gives the player | part | 95 | none; 91 of 91 give something to use, 24 changed use, homes 22 per cent, 50 of 72 buildings open by day (USES.md) | 23c02b77 |
 | plaster | part | not marked | quiet limewash; no reader marks a sheet by itself | this commit |
-| Canal23 | room | not marked | its new picture is not read yet | cured once |
 | MothArms | room | not marked | its new picture is not read yet |  |
 | MothBarracks | room | not marked | its new picture is not read yet |  |
 | MothBond | room | not marked | its new picture is not read yet |  |
@@ -281,6 +281,7 @@ Seen, written down, and not cured now.
 - The hole of a stairwell counts neither as bare floor nor as bare wall in interior/full.py: nothing can stand there.
 - The sheets for our own readers draw the goods of rooms/loose as stand-ins at their measured size: without them the first reader called 14 of 17 rooms basic for bare tops alone, which no player will see. A held piece that would be a block is still left out (progress/rooms/README.md).
 - Made for these two houses, each after a held piece was tried. Sheeted settle: the held corner settle was drawn, and it shows a seat in use and no cloth. Sheeted table: the held clothes line and cloth rack were drawn, and both show cloth on a pole and none over furniture. Kick wheel: the potter's tool board and the spinning wheel were drawn; the board is a wall of tools (it is used, above the wheel) and the spinning wheel is for thread. Wreck timbers: the boat's rib on trestles was drawn, and it shows a new part being made and no broken one. A rack for lines was made and taken out again, because the held rope rail and net rail look right.
+- Canal23's stair has a framed underside (the 'under' look in shells.stair). Its work room is drawn from the side of the stair, after two readers took the view from below for a hanging slab; measured, it ends on a quarter landing that two walls and the lower flight carry.
 - The strip in SaintRorisReturn1 that was solid with nothing drawn was the check's own mistake: its look began inside a wall. It is cured in kits/core/lite/walked.py, and the room is unchanged.
 - The fort's rooms in Thorn's tests: fort.json is the fort session's own record of its doors, and every room is asked for furnishing faults. The captain's door to the gatehouse is only in the fort's own rooms.
 - Rooms that stay under the middle figure are those where one piece more shuts a way to a bed, a stair or a door (interior/fuller.py --more finds no place), or puts a second of the same thing beside the first. None of this branch's stands under the barest tenth on both measures.
