@@ -1,0 +1,106 @@
+[
+ {
+  "mesh": "ARGThoInCanal26_1_0_Walls_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInCanal26_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInCanal26_1_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal26.1.door",
+  "position": [
+   -131.321,
+   15.4,
+   0.0
+  ],
+  "yaw": 2.05918,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInOwn_lining_any_200",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   281.4,
+   50.357,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   79.151,
+   310.003,
+   136.5
+  ],
+  "yaw": 3.05845,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -248.149,
+   -326.917,
+   136.5
+  ],
+  "yaw": -0.18754,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   281.4,
+   -184.143,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal26.1"
+ }
+]

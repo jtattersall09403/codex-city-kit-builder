@@ -1,0 +1,275 @@
+[
+ {
+  "mesh": "ARGThoInCanal21_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCanal21_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCanal21_0_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCanal21_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCanal21_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCanal21_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "Canal21.0.door",
+  "position": [
+   218.879,
+   -43.188,
+   0.0
+  ],
+  "yaw": -2.83792,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "Canal21.1.door",
+  "position": [
+   -123.52,
+   209.142,
+   0.7
+  ],
+  "yaw": -2.13705,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -1.386,
+   -233.605,
+   136.5
+  ],
+  "yaw": 1.52983,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInHearth_velothi_31_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -181.15,
+   -254.576,
+   0.7
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInOwn_cups_any_130",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -249.381,
+   201.72,
+   0.7
+  ],
+  "yaw": 1.75444,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -181.341,
+   -254.576,
+   179.9
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -30.811,
+   -199.404,
+   179.9
+  ],
+  "yaw": -1.61176,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -282.503,
+   23.392,
+   179.9
+  ],
+  "yaw": 1.75444,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -320.852,
+   -183.077,
+   179.9
+  ],
+  "yaw": 1.75444,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -334.132,
+   -254.576,
+   179.9
+  ],
+  "yaw": 0.87722,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -28.55,
+   -254.576,
+   179.9
+  ],
+  "yaw": -0.80588,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -40.834,
+   45.145,
+   179.9
+  ],
+  "yaw": -1.8744,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -179.82,
+   263.781,
+   179.9
+  ],
+  "yaw": -2.73802,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -240.093,
+   251.727,
+   179.9
+  ],
+  "yaw": 2.34932,
+  "scale": 1.0,
+  "section": "Canal21"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -261.269,
+   137.715,
+   137.2
+  ],
+  "yaw": 1.75444,
+  "scale": 1.0,
+  "section": "Canal21"
+ }
+]

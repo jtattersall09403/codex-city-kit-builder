@@ -1,0 +1,457 @@
+[
+ {
+  "mesh": "ARGThoInResinShopReturn1_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInResinShopReturn1_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInResinShopReturn1_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInResinShopReturn1_1_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInResinShopReturn1_1_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInResinShopReturn1_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "ResinShopReturn1.0.door",
+  "position": [
+   -365.91,
+   36.994,
+   0.0
+  ],
+  "yaw": 2.65164,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "ResinShopReturn1.1.door",
+  "position": [
+   417.306,
+   80.533,
+   0.0
+  ],
+  "yaw": -2.03444,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -483.792,
+   -349.124,
+   179.2
+  ],
+  "yaw": -0.01357,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -273.811,
+   -346.275,
+   179.2
+  ],
+  "yaw": -0.01357,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -63.831,
+   -343.426,
+   179.2
+  ],
+  "yaw": -0.01357,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -54.046,
+   -250.902,
+   179.2
+  ],
+  "yaw": -2.06075,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -533.069,
+   -286.253,
+   179.2
+  ],
+  "yaw": 1.80566,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -548.323,
+   -350.0,
+   179.2
+  ],
+  "yaw": 0.89605,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -5.124,
+   -342.629,
+   179.2
+  ],
+  "yaw": -1.03716,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -234.086,
+   86.674,
+   179.2
+  ],
+  "yaw": -2.84615,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -474.518,
+   -41.557,
+   179.2
+  ],
+  "yaw": 2.22865,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -152.111,
+   -344.624,
+   136.5
+  ],
+  "yaw": -0.01357,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -443.636,
+   -25.086,
+   136.5
+  ],
+  "yaw": 2.65164,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_battens_any_220_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -8.33,
+   -277.118,
+   0.0
+  ],
+  "yaw": 1.08084,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   319.597,
+   235.255,
+   0.0
+  ],
+  "yaw": -2.03444,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   167.827,
+   -350.0,
+   179.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   477.043,
+   -79.637,
+   179.2
+  ],
+  "yaw": -2.03444,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   43.058,
+   234.484,
+   179.2
+  ],
+  "yaw": 2.65164,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -142.237,
+   135.66,
+   179.2
+  ],
+  "yaw": 2.65164,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -183.434,
+   51.203,
+   179.2
+  ],
+  "yaw": 1.08084,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   30.54,
+   -350.0,
+   179.2
+  ],
+  "yaw": 0.54042,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   379.639,
+   -350.0,
+   179.2
+  ],
+  "yaw": -0.34116,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   545.033,
+   -215.618,
+   179.2
+  ],
+  "yaw": -1.35838,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   261.682,
+   351.083,
+   179.2
+  ],
+  "yaw": -2.833,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -209.38,
+   99.85,
+   179.2
+  ],
+  "yaw": 1.86624,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -51.813,
+   -195.588,
+   136.5
+  ],
+  "yaw": 1.08084,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   277.335,
+   319.778,
+   136.5
+  ],
+  "yaw": -2.03444,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   527.774,
+   -181.101,
+   136.5
+  ],
+  "yaw": -2.03444,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -30.262,
+   195.38,
+   136.5
+  ],
+  "yaw": 2.65164,
+  "scale": 1.0,
+  "section": "ResinShopReturn1"
+ }
+]

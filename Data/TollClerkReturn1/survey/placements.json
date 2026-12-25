@@ -1,0 +1,340 @@
+[
+ {
+  "mesh": "ARGThoInTollClerkReturn1_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInTollClerkReturn1_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInTollClerkReturn1_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInTollClerkReturn1_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInTollClerkReturn1_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInTollClerkReturn1_1_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_130x250",
+  "type": "DOOR",
+  "slot": "TollClerkReturn1.0.door",
+  "position": [
+   19.097,
+   -446.237,
+   0.0
+  ],
+  "yaw": 0.51571,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_130x250",
+  "type": "DOOR",
+  "slot": "TollClerkReturn1.1.door",
+  "position": [
+   -329.75,
+   -248.484,
+   9.8
+  ],
+  "yaw": 0.51571,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_battens_any_240_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -145.912,
+   -228.781,
+   0.0
+  ],
+  "yaw": 2.0865,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInHearth_dres_30_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -81.595,
+   -368.236,
+   0.0
+  ],
+  "yaw": 0.51571,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   398.631,
+   -237.087,
+   179.2
+  ],
+  "yaw": -2.12514,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   288.09,
+   -58.535,
+   179.2
+  ],
+  "yaw": -2.12514,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   50.87,
+   118.351,
+   179.2
+  ],
+  "yaw": 2.0865,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -156.254,
+   -247.025,
+   179.2
+  ],
+  "yaw": 2.0865,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   165.592,
+   -508.361,
+   179.2
+  ],
+  "yaw": 0.51571,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   240.545,
+   -550.85,
+   179.2
+  ],
+  "yaw": 0.0963,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   410.205,
+   -494.039,
+   179.2
+  ],
+  "yaw": -0.89712,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   430.718,
+   -288.914,
+   179.2
+  ],
+  "yaw": -1.79813,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   111.913,
+   226.035,
+   179.2
+  ],
+  "yaw": 3.12227,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -190.098,
+   -306.728,
+   179.2
+  ],
+  "yaw": 1.30111,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   89.519,
+   186.53,
+   136.5
+  ],
+  "yaw": 2.0865,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   424.449,
+   -351.602,
+   136.5
+  ],
+  "yaw": -1.47113,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   307.203,
+   -89.406,
+   136.5
+  ],
+  "yaw": -2.12514,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -437.5,
+   -131.482,
+   146.3
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -398.131,
+   535.412,
+   146.3
+  ],
+  "yaw": -2.60875,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   55.469,
+   183.243,
+   146.3
+  ],
+  "yaw": -1.05509,
+  "scale": 1.0,
+  "section": "TollClerkReturn1"
+ }
+]

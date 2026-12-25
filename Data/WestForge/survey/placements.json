@@ -1,0 +1,379 @@
+[
+ {
+  "mesh": "ARGThoInWestForge_0_0_Stair0_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_0_Walls_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_0_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_1_Stair0_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_1_Walls_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_1_Floor_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_1_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_1_Guard_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_2_Walls_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_2_Floor_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_2_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_0_2_Guard_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInWestForge_1_0_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "WestForge.0.door",
+  "position": [
+   -309.94,
+   -32.561,
+   0.0
+  ],
+  "yaw": 0.59985,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "WestForge.1.door",
+  "position": [
+   298.547,
+   154.042,
+   0.7
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInCounter_imperial_140_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -176.718,
+   -21.06,
+   0.0
+  ],
+  "yaw": 0.59985,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInOwn_pegs_any_130_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -130.478,
+   -133.249,
+   0.0
+  ],
+  "yaw": 0.59985,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -186.524,
+   -94.918,
+   136.5
+  ],
+  "yaw": 0.59985,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -496.093,
+   234.396,
+   136.5
+  ],
+  "yaw": 3.03094,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInStove_imperial_30",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -33.922,
+   81.77,
+   231.0
+  ],
+  "yaw": -1.35141,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -518.721,
+   173.339,
+   367.5
+  ],
+  "yaw": 1.48014,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInBench_imperial_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -408.059,
+   73.36,
+   462.0
+  ],
+  "yaw": 0.59971,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -512.113,
+   177.193,
+   598.5
+  ],
+  "yaw": 1.48014,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInForge_imperial_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   440.766,
+   -61.528,
+   0.7
+  ],
+  "yaw": -1.14931,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -56.534,
+   -148.293,
+   137.2
+  ],
+  "yaw": 1.79018,
+  "scale": 1.0,
+  "section": "WestForge"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   125.822,
+   135.842,
+   137.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "WestForge"
+ }
+]

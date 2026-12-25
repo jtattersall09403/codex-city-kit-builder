@@ -1,0 +1,145 @@
+[
+ {
+  "mesh": "ARGThoInCanal27_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInCanal27_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInCanal27_1_0_Over_w4",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Canal27.1.door",
+  "position": [
+   -573.676,
+   48.468,
+   0.0
+  ],
+  "yaw": 1.83275,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInHearth_civic_32_w4",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   583.24,
+   2.1,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInOwn_backrest_civic_180_w4",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -511.603,
+   -51.75,
+   0.0
+  ],
+  "yaw": 0.07936,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInBasin_civic",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   486.346,
+   143.5,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInBench_civic_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   213.408,
+   -109.406,
+   0.0
+  ],
+  "yaw": 0.07936,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -494.354,
+   143.5,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -9.887,
+   -91.649,
+   136.5
+  ],
+  "yaw": 0.07936,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   233.646,
+   143.5,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal27.1"
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "mesh": "ARGThoInStoneMarket_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInStoneMarket_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInStoneMarket_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInDoorGreatTrapeze_220x300",
+  "type": "DOOR",
+  "slot": "StoneMarket.0.door",
+  "position": [
+   426.104,
+   0.0,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInBalance",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   16.46,
+   -8.527,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInOwn_wave_any_310",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -407.904,
+   0.196,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInCounter_tsonac_300_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   297.304,
+   -211.904,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInBench_tsonac_280",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -303.996,
+   -288.904,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInBench_tsonac_280",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -7.196,
+   -288.904,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInPilaster_tsonac_430",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -382.704,
+   288.904,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInPilaster_tsonac_430",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   382.704,
+   288.904,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInPilaster_tsonac_430",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -407.904,
+   -263.704,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInPilaster_tsonac_430",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   149.352,
+   -288.904,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInPilaster_tsonac_430",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -170.352,
+   -288.904,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -372.904,
+   288.904,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   372.904,
+   -288.904,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   243.096,
+   288.904,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -187.096,
+   -288.904,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -64.904,
+   288.904,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   120.904,
+   -288.904,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "StoneMarket"
+ }
+]

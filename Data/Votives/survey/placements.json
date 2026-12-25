@@ -1,0 +1,106 @@
+[
+ {
+  "mesh": "ARGThoInVotives_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInVotives_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInVotives_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "Votives.0.door",
+  "position": [
+   112.326,
+   -255.626,
+   0.0
+  ],
+  "yaw": 1.0472,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInCounter_velothi_200_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -188.076,
+   142.597,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInOwn_oilpans_any_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -166.748,
+   350.147,
+   0.0
+  ],
+  "yaw": 2.78282,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -254.576,
+   101.997,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Votives"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   228.346,
+   -334.739,
+   136.5
+  ],
+  "yaw": -1.5153,
+  "scale": 1.0,
+  "section": "Votives"
+ }
+]

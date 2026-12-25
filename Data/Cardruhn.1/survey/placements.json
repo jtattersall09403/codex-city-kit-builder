@@ -1,0 +1,236 @@
+[
+ {
+  "mesh": "ARGThoInCardruhn_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCardruhn_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCardruhn_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Cardruhn.1.door",
+  "position": [
+   -42.0,
+   210.112,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCounter_dres_200_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -31.381,
+   -121.119,
+   0.0
+  ],
+  "yaw": -0.02163,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInOwn_pins_any_140_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -282.912,
+   137.324,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInBench_dres_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   247.837,
+   -90.48,
+   0.0
+  ],
+  "yaw": -1.31019,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -207.563,
+   -191.446,
+   179.2
+  ],
+  "yaw": -0.02163,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   2.388,
+   -186.905,
+   179.2
+  ],
+  "yaw": -0.02163,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   208.358,
+   191.912,
+   179.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_dres_255",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -211.642,
+   191.912,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -282.912,
+   -193.076,
+   179.2
+  ],
+  "yaw": 0.77458,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   223.398,
+   -182.124,
+   179.2
+  ],
+  "yaw": -0.66591,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   263.709,
+   -30.96,
+   179.2
+  ],
+  "yaw": -1.40484,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   279.628,
+   191.912,
+   179.2
+  ],
+  "yaw": -2.32054,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -282.912,
+   191.912,
+   179.2
+  ],
+  "yaw": 2.35619,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -247.912,
+   191.912,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   188.406,
+   -182.881,
+   136.5
+  ],
+  "yaw": -0.02163,
+  "scale": 1.0,
+  "section": "Cardruhn.1"
+ }
+]

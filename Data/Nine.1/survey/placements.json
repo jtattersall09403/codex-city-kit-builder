@@ -1,0 +1,145 @@
+[
+ {
+  "mesh": "ARGThoInNine_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInNine_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInNine_1_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "Nine.1.door",
+  "position": [
+   -8.863,
+   539.042,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInHearth_imperial_46_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   325.5,
+   447.342,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   275.365,
+   -485.942,
+   136.5
+  ],
+  "yaw": 1.03094,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -300.333,
+   474.771,
+   136.5
+  ],
+  "yaw": 1.03094,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   16.301,
+   -53.621,
+   136.5
+  ],
+  "yaw": 1.03094,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   325.5,
+   121.842,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -142.016,
+   210.575,
+   136.5
+  ],
+  "yaw": 1.03094,
+  "scale": 1.0,
+  "section": "Nine.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   325.5,
+   -186.158,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Nine.1"
+ }
+]

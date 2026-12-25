@@ -1,0 +1,158 @@
+[
+ {
+  "mesh": "ARGThoInRiana_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInRiana_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInRiana_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Riana.1.door",
+  "position": [
+   5.986,
+   196.112,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInRest_dres_180_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   95.429,
+   38.853,
+   0.0
+  ],
+  "yaw": -0.57175,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInBench_dres_130",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -133.563,
+   -108.491,
+   0.0
+  ],
+  "yaw": -0.57175,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   188.807,
+   98.936,
+   179.2
+  ],
+  "yaw": -0.57175,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -236.993,
+   -175.042,
+   179.2
+  ],
+  "yaw": -0.03611,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   244.362,
+   134.682,
+   179.2
+  ],
+  "yaw": -0.9887,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   251.567,
+   177.912,
+   179.2
+  ],
+  "yaw": -2.27362,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -247.912,
+   177.912,
+   179.2
+  ],
+  "yaw": 2.35619,
+  "scale": 1.0,
+  "section": "Riana.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -212.912,
+   177.912,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Riana.1"
+ }
+]

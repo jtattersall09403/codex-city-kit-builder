@@ -1,0 +1,223 @@
+[
+ {
+  "mesh": "ARGThoInConclaveOne_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInConclaveOne_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInConclaveOne_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "ConclaveOne.0.door",
+  "position": [
+   -228.516,
+   218.669,
+   0.0
+  ],
+  "yaw": 2.92292,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -49.974,
+   43.463,
+   0.0
+  ],
+  "yaw": -3.05626,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -13.987,
+   -69.906,
+   0.0
+  ],
+  "yaw": 2.44153,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   91.622,
+   -124.623,
+   0.0
+  ],
+  "yaw": 1.65613,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   204.991,
+   -88.637,
+   0.0
+  ],
+  "yaw": 0.87073,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   259.708,
+   16.972,
+   0.0
+  ],
+  "yaw": 0.08533,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   223.722,
+   130.341,
+   0.0
+  ],
+  "yaw": -0.70007,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   118.113,
+   185.059,
+   0.0
+  ],
+  "yaw": -1.48546,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInColumn_velothi_205",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   4.744,
+   149.073,
+   0.0
+  ],
+  "yaw": -2.27086,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInCounter_velothi_200_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   381.729,
+   -40.706,
+   0.0
+  ],
+  "yaw": -1.95139,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInOwn_radial_any_220_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   393.478,
+   -204.759,
+   0.0
+  ],
+  "yaw": -0.41655,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -299.513,
+   184.248,
+   136.5
+  ],
+  "yaw": 2.92292,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   471.576,
+   -121.248,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   17.406,
+   -117.862,
+   136.5
+  ],
+  "yaw": 0.22748,
+  "scale": 1.0,
+  "section": "ConclaveOne"
+ }
+]

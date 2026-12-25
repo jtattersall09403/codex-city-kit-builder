@@ -1,0 +1,210 @@
+[
+ {
+  "mesh": "ARGThoInCanal04Return1_2_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCanal04Return1_2_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCanal04Return1_2_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Canal04Return1.2.door",
+  "position": [
+   -100.038,
+   273.78,
+   0.0
+  ],
+  "yaw": 2.6766,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInHearth_dres_46_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -276.016,
+   86.251,
+   0.0
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInOwn_wave_any_180",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -182.486,
+   -11.238,
+   0.0
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInNiche_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   288.83,
+   18.461,
+   0.0
+  ],
+  "yaw": -1.31019,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -206.386,
+   13.674,
+   210.0
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   137.212,
+   343.318,
+   210.0
+  ],
+  "yaw": -2.33547,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -85.666,
+   -112.156,
+   210.0
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   257.931,
+   217.489,
+   210.0
+  ],
+  "yaw": -2.33547,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   35.054,
+   -237.985,
+   210.0
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   284.18,
+   1.024,
+   210.0
+  ],
+  "yaw": -2.33547,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   131.543,
+   -338.558,
+   136.5
+  ],
+  "yaw": 0.80612,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   314.622,
+   115.181,
+   136.5
+  ],
+  "yaw": -1.31019,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   79.585,
+   343.532,
+   136.5
+  ],
+  "yaw": 2.6766,
+  "scale": 1.0,
+  "section": "Canal04Return1.2"
+ }
+]

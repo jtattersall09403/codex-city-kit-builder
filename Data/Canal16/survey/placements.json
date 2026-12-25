@@ -1,0 +1,197 @@
+[
+ {
+  "mesh": "ARGThoInCanal16_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInCanal16_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInCanal16_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInCanal16_1_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInCanal16_1_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInCanal16_1_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal16.0.door",
+  "position": [
+   -596.15,
+   26.766,
+   0.7
+  ],
+  "yaw": 1.79802,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal16.1.door",
+  "position": [
+   409.042,
+   172.474,
+   0.0
+  ],
+  "yaw": -3.14079,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInFirepit_reed_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -289.969,
+   -15.903,
+   0.7
+  ],
+  "yaw": 0.2147,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInOwn_frame_any_180_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -197.722,
+   -200.364,
+   0.7
+  ],
+  "yaw": -0.35798,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInBench_reed_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -526.008,
+   -258.549,
+   0.7
+  ],
+  "yaw": 0.1974,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -630.363,
+   -202.0,
+   133.7
+  ],
+  "yaw": 1.79802,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   46.379,
+   119.744,
+   133.7
+  ],
+  "yaw": -1.46833,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -486.974,
+   265.081,
+   133.7
+  ],
+  "yaw": -2.74263,
+  "scale": 1.0,
+  "section": "Canal16"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   113.104,
+   154.51,
+   133.0
+  ],
+  "yaw": -3.14079,
+  "scale": 1.0,
+  "section": "Canal16"
+ }
+]

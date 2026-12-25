@@ -1,0 +1,158 @@
+[
+ {
+  "mesh": "ARGThoInCanal19_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCanal19_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCanal19_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Canal19.1.door",
+  "position": [
+   -162.27,
+   3.686,
+   0.0
+  ],
+  "yaw": 1.32696,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInHearth_dres_30",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -14.217,
+   254.912,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInBench_dres_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   158.416,
+   152.936,
+   0.0
+  ],
+  "yaw": -1.09362,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   2.562,
+   254.912,
+   179.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -184.365,
+   167.883,
+   179.2
+  ],
+  "yaw": 1.32696,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -54.534,
+   -258.938,
+   179.2
+  ],
+  "yaw": -0.48529,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   211.141,
+   254.912,
+   179.2
+  ],
+  "yaw": -2.11761,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -206.017,
+   254.912,
+   179.2
+  ],
+  "yaw": 2.23428,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -87.378,
+   -221.957,
+   136.5
+  ],
+  "yaw": 1.32696,
+  "scale": 1.0,
+  "section": "Canal19.1"
+ }
+]

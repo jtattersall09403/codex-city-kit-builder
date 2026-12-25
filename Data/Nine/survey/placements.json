@@ -1,0 +1,405 @@
+[
+ {
+  "mesh": "ARGThoInNine_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInNine_0_0_Walls_B",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInNine_0_0_Walls_C",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInNine_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInNine_0_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "Nine.0.door",
+  "position": [
+   -255.234,
+   3.957,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInAltar_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   162.59,
+   -602.053,
+   0.0
+  ],
+  "yaw": -0.46365,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   201.721,
+   -544.139,
+   140.0
+  ],
+  "yaw": -0.46365,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   92.78,
+   -598.609,
+   140.0
+  ],
+  "yaw": -0.46365,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInShrine_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -202.037,
+   538.715,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInShrine_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -108.486,
+   382.599,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInShrine_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -14.935,
+   226.483,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInShrine_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   78.616,
+   70.367,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInShrine_nine",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   172.167,
+   -85.749,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInBasin_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -254.228,
+   95.112,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -144.151,
+   -477.352,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -184.097,
+   -269.61,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -291.747,
+   290.232,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -331.693,
+   497.975,
+   0.0
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   354.802,
+   -505.947,
+   0.0
+  ],
+  "yaw": -0.46365,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -30.449,
+   -698.572,
+   0.0
+  ],
+  "yaw": -0.46365,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -291.63,
+   688.226,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   255.052,
+   -224.066,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInPilaster_imperial_960",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   364.389,
+   -406.525,
+   0.0
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -337.433,
+   709.842,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -222.373,
+   -70.553,
+   136.5
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -296.393,
+   314.395,
+   136.5
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   245.929,
+   -208.841,
+   136.5
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -169.501,
+   -345.516,
+   136.5
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -106.055,
+   -675.472,
+   136.5
+  ],
+  "yaw": 1.38083,
+  "scale": 1.0,
+  "section": "Nine"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   361.068,
+   -400.983,
+   136.5
+  ],
+  "yaw": -2.11066,
+  "scale": 1.0,
+  "section": "Nine"
+ }
+]

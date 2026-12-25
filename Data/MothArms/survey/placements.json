@@ -1,0 +1,288 @@
+[
+ {
+  "mesh": "ARGThoInMothArms_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_0_0_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_0_Stair0_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_0_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_1_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_1_Floor_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_1_Over_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInMothArms_1_1_Guard_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "MothArms.0.door",
+  "position": [
+   -217.0,
+   224.042,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "MothArms.1.door",
+  "position": [
+   217.0,
+   224.042,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInCounter_imperial_240_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -214.9,
+   -139.342,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -359.842,
+   205.842,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -70.0,
+   -205.842,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInOwn_battens_any_140_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   193.242,
+   -205.842,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInStove_imperial_30",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   394.842,
+   160.342,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   35.0,
+   -170.842,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   394.842,
+   -165.158,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   154.0,
+   198.912,
+   367.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "MothArms"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   72.912,
+   -198.912,
+   367.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MothArms"
+ }
+]

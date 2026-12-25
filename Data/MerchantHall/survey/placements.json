@@ -1,0 +1,548 @@
+[
+ {
+  "mesh": "ARGThoInMerchantHall_0_0_Stair0_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_0_Walls_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_0_Over_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_1_Walls_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_1_Floor_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_1_Over_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInMerchantHall_0_1_Guard_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInDoorGreatRect_220x268",
+  "type": "DOOR",
+  "slot": "MerchantHall.0.door",
+  "position": [
+   109.343,
+   -270.567,
+   0.0
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -377.888,
+   -36.654,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -121.33,
+   -29.196,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   135.229,
+   -21.738,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   408.092,
+   3.001,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   383.488,
+   271.199,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   126.93,
+   263.741,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -129.629,
+   256.283,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInPier_tile_280_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -402.492,
+   231.544,
+   0.0
+  ],
+  "yaw": -0.02906,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInCounter_tile_340_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -498.4,
+   -119.7,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInOwn_discs_any_360",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   2.556,
+   395.359,
+   0.0
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_240_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   494.756,
+   -143.092,
+   0.0
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_240_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   322.574,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInHearth_tile_28_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   357.306,
+   405.671,
+   0.0
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -529.568,
+   -406.0,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.474,
+   383.643,
+   136.5
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   223.897,
+   -219.39,
+   136.5
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -575.4,
+   -7.0,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -153.418,
+   -325.676,
+   136.5
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   -70.826,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -148.58,
+   390.965,
+   136.5
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   209.174,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   159.29,
+   399.915,
+   136.5
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInOwn_frame_any_240_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   150.374,
+   217.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_240_w5",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   494.756,
+   -143.092,
+   217.0
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -575.4,
+   -371.0,
+   353.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   377.174,
+   353.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -288.521,
+   386.897,
+   353.5
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   169.995,
+   -234.574,
+   353.5
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   581.0,
+   -70.826,
+   353.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   131.301,
+   399.102,
+   353.5
+  ],
+  "yaw": 3.11253,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -180.369,
+   -333.268,
+   353.5
+  ],
+  "yaw": -0.27458,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -575.4,
+   -35.0,
+   353.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -575.4,
+   273.0,
+   353.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "MerchantHall"
+ }
+]

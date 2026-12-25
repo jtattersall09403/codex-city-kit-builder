@@ -1,0 +1,184 @@
+[
+ {
+  "mesh": "ARGThoInRiana_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInRiana_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInRiana_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Riana.0.door",
+  "position": [
+   -35.431,
+   -217.112,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInRest_dres_180_w1",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -54.304,
+   16.708,
+   0.0
+  ],
+  "yaw": 2.56984,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInBench_dres_130",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   185.496,
+   -148.513,
+   0.0
+  ],
+  "yaw": -1.40565,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   204.333,
+   -35.496,
+   179.2
+  ],
+  "yaw": -1.40565,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   152.495,
+   149.771,
+   179.2
+  ],
+  "yaw": 2.56984,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -24.106,
+   36.139,
+   179.2
+  ],
+  "yaw": 2.56984,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -240.912,
+   -198.912,
+   179.2
+  ],
+  "yaw": 0.7854,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   177.097,
+   -198.912,
+   179.2
+  ],
+  "yaw": -0.70282,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   241.08,
+   184.987,
+   179.2
+  ],
+  "yaw": -1.98257,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -240.912,
+   -103.363,
+   179.2
+  ],
+  "yaw": 2.07032,
+  "scale": 1.0,
+  "section": "Riana"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -140.838,
+   -38.972,
+   136.5
+  ],
+  "yaw": 2.56984,
+  "scale": 1.0,
+  "section": "Riana"
+ }
+]

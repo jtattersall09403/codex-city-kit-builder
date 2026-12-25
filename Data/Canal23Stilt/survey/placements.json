@@ -1,0 +1,93 @@
+[
+ {
+  "mesh": "ARGThoInCanal23Stilt_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInCanal23Stilt_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInCanal23Stilt_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal23Stilt.0.door",
+  "position": [
+   168.7,
+   3.5,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInOwn_ledge_reed_140_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -150.5,
+   144.2,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInFirepit_reed_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -16.406,
+   3.5,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   115.5,
+   -191.8,
+   133.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal23Stilt"
+ }
+]

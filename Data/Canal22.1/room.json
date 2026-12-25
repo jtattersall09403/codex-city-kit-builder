@@ -1,0 +1,545 @@
+{
+ "shell": "Canal22.1",
+ "building": "Canal22",
+ "slot": "Canal22.1.door",
+ "arrival": [
+  -0.172,
+  -0.842,
+  0.0,
+  -0.0
+ ],
+ "doors": [
+  {
+   "slot": "Canal22.1.door",
+   "room": "Canal22.1.0",
+   "position": [
+    -0.172,
+    -2.102,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.172,
+    -0.842,
+    0.0,
+    -0.0
+   ],
+   "width": 1.3,
+   "height": 2.5
+  }
+ ],
+ "origin": [
+  -48.6,
+  -49.7,
+  19.32
+ ],
+ "built": {
+  "for": "a teaching room beside the Hearing, and over it a locked room for papers",
+  "by": "Dunmer",
+  "lives": "Dunmer",
+  "holder": "Quen-Sulei; Cuts-Her-Own-Row",
+  "sleeps": 0
+ },
+ "serves": [
+  "homes"
+ ],
+ "rooms": [
+  {
+   "id": "Canal22.1.0",
+   "serves": [
+    "homes"
+   ],
+   "floor": 0.0,
+   "headroom": 2.56,
+   "height": 3.0,
+   "outline": [
+    [
+     -1.665,
+     1.838
+    ],
+    [
+     -2.401,
+     -1.842
+    ],
+    [
+     2.416,
+     -1.842
+    ],
+    [
+     2.416,
+     0.758
+    ]
+   ],
+   "area": 14.2,
+   "left_out": []
+  }
+ ],
+ "uses": [
+  {
+   "use": "write",
+   "at": [
+    1.341,
+    -0.054,
+    0.0
+   ],
+   "size": [
+    0.95,
+    0.95
+   ],
+   "room": "Canal22.1.0",
+   "role": "dresser",
+   "reserve": "dresser-1",
+   "turn": 2.88289,
+   "wall": 3,
+   "note": "claims"
+  },
+  {
+   "use": "cook",
+   "at": [
+    -1.48,
+    -1.31,
+    0.0
+   ],
+   "size": [
+    1.82,
+    1.33
+   ],
+   "room": "Canal22.1.0",
+   "role": "hearth",
+   "reserve": "hearth-1",
+   "turn": -1.7682,
+   "wall": 0
+  },
+  {
+   "use": "write 3",
+   "at": [
+    1.636,
+    -0.559,
+    0.0
+   ],
+   "size": [
+    0.95,
+    0.95
+   ],
+   "room": "Canal22.1.0",
+   "role": "desk",
+   "reserve": "desk-1",
+   "turn": 0.0,
+   "wall": 1,
+   "note": "Cuts-Her-Own-Row"
+  },
+  {
+   "use": "keep",
+   "at": [
+    0.07,
+    0.156,
+    0.0
+   ],
+   "size": [
+    0.95,
+    0.95
+   ],
+   "room": "Canal22.1.0",
+   "role": "chest",
+   "reserve": "chest-1",
+   "turn": -1.7682,
+   "wall": 0,
+   "note": "evidence"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "1.0",
+   "lo": [
+    -2.401,
+    -1.842,
+    0.0
+   ],
+   "hi": [
+    2.416,
+    1.838,
+    3.0
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "dresser-1",
+   "role": "dresser",
+   "position": [
+    1.527,
+    0.648,
+    0.0,
+    2.88291
+   ],
+   "extent": [
+    1.4,
+    0.5,
+    2.05
+   ],
+   "room": "Canal22.1.0",
+   "note": "claims"
+  },
+  {
+   "id": "hearth-1",
+   "role": "hearth",
+   "position": [
+    -1.931,
+    -1.273,
+    0.0,
+    -1.7682
+   ],
+   "extent": [
+    1.14,
+    0.7,
+    2.0
+   ],
+   "room": "Canal22.1.0",
+   "built": "ARGThoInStove_dres_30"
+  },
+  {
+   "id": "light-1",
+   "role": "light",
+   "position": [
+    -1.901,
+    -1.279,
+    0.35,
+    -1.7682
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.3
+   ],
+   "room": "Canal22.1.0",
+   "built": "ARGThoInStove_dres_30",
+   "note": "the fire: a pot stands here"
+  },
+  {
+   "id": "desk-1",
+   "role": "desk",
+   "position": [
+    1.636,
+    -1.397,
+    0.0,
+    1e-05
+   ],
+   "extent": [
+    1.4,
+    0.7,
+    1.9
+   ],
+   "room": "Canal22.1.0",
+   "note": "Cuts-Her-Own-Row"
+  },
+  {
+   "id": "chest-1",
+   "role": "chest",
+   "position": [
+    0.272,
+    0.916,
+    0.0,
+    2.88291
+   ],
+   "extent": [
+    1.2,
+    0.6,
+    1.3
+   ],
+   "room": "Canal22.1.0",
+   "note": "evidence"
+  },
+  {
+   "id": "light-2",
+   "role": "light",
+   "position": [
+    -1.636,
+    0.963,
+    1.87,
+    -1.7682
+   ],
+   "extent": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "room": "Canal22.1.0",
+   "built": "ARGThoInLamp_thorn"
+  }
+ ],
+ "walls": [
+  {
+   "use": "dresser-1-wall",
+   "room": "Canal22.1.0",
+   "position": [
+    -0.975,
+    1.397,
+    0.0,
+    -0.25871
+   ],
+   "extent": [
+    1.4,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "wall-shelf-1-wall",
+   "room": "Canal22.1.0",
+   "position": [
+    1.567,
+    0.802,
+    0.0,
+    -0.25871
+   ],
+   "extent": [
+    1.66,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "desk-1-wall",
+   "room": "Canal22.1.0",
+   "position": [
+    1.636,
+    -1.492,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    1.4,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "chest-1-wall",
+   "room": "Canal22.1.0",
+   "position": [
+    -1.738,
+    -0.057,
+    0.0,
+    1.37339
+   ],
+   "extent": [
+    1.2,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "wall-1.0-1",
+   "room": "Canal22.1.0",
+   "position": [
+    -2.033,
+    -0.002,
+    0.0,
+    1.3734
+   ],
+   "extent": [
+    3.753,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "wall-1.0-2",
+   "room": "Canal22.1.0",
+   "position": [
+    0.007,
+    -1.842,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    4.817,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "wall-1.0-3",
+   "room": "Canal22.1.0",
+   "position": [
+    2.416,
+    -0.542,
+    0.0,
+    -1.57062
+   ],
+   "extent": [
+    2.6,
+    0.1,
+    2.0
+   ]
+  },
+  {
+   "use": "wall-1.0-4",
+   "room": "Canal22.1.0",
+   "position": [
+    0.375,
+    1.298,
+    0.0,
+    -0.2587
+   ],
+   "extent": [
+    4.221,
+    0.1,
+    2.0
+   ]
+  }
+ ],
+ "checks": {
+  "1.0 1": [
+   -0.172,
+   -1.092,
+   0.0
+  ],
+  "1.0 4": [
+   -1.097,
+   -1.44,
+   0.0
+  ],
+  "1.0 6": [
+   -0.954,
+   -0.214,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "1.0c": [
+   [
+    1.866,
+    -0.892,
+    1.62
+   ],
+   [
+    -1.931,
+    -1.273,
+    1.3
+   ],
+   18
+  ],
+  "1.0a": [
+   [
+    -1.28,
+    0.96,
+    1.62
+   ],
+   [
+    2.256,
+    -2.575,
+    1.4
+   ],
+   16
+  ],
+  "1.0b": [
+   [
+    1.866,
+    -0.892,
+    1.62
+   ],
+   [
+    -2.964,
+    0.402,
+    1.4
+   ],
+   16
+  ]
+ },
+ "lights": [
+  {
+   "at": [
+    1.466,
+    -0.562,
+    1.76
+   ],
+   "colour": [
+    1.0,
+    0.93,
+    0.84
+   ],
+   "watts": 7.0,
+   "radius": 4.0,
+   "kind": "daylight",
+   "room": "Canal22.1.0",
+   "size": 0.45
+  },
+  {
+   "at": [
+    -1.107,
+    -0.214,
+    1.84
+   ],
+   "colour": [
+    1.0,
+    0.93,
+    0.84
+   ],
+   "watts": 5.9,
+   "radius": 4.0,
+   "kind": "daylight",
+   "room": "Canal22.1.0",
+   "size": 0.45
+  }
+ ],
+ "fires": [
+  {
+   "id": "cook-1",
+   "kind": "cook",
+   "at": [
+    -1.945,
+    -1.27,
+    0.15
+   ],
+   "fixture": "ARGThoInStove_dres_30",
+   "room": "Canal22.1.0",
+   "width": 0.55,
+   "light": true,
+   "light_at": [
+    -1.568,
+    -1.345,
+    0.5
+   ]
+  },
+  {
+   "id": "lantern-1",
+   "kind": "lantern",
+   "at": [
+    -1.636,
+    0.963,
+    1.87
+   ],
+   "fixture": "ARGThoInLamp_thorn",
+   "room": "Canal22.1.0",
+   "light": true
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.401,
+   -1.842,
+   0.0
+  ],
+  "hi": [
+   2.416,
+   1.838,
+   3.0
+  ]
+ },
+ "notes": [],
+ "gives": [
+  {
+   "kind": "treasure",
+   "detail": "the Threeth and Vaxeel papers, and what each family left with them, behind an Adept lock"
+  }
+ ],
+ "purpose": {
+  "name": "The Case Room",
+  "use": "locked room for the papers of cases not yet settled",
+  "who": "Cuts-Her-Own-Row",
+  "door": "locked",
+  "errand": "the field case can be read here before it is judged"
+ }
+}

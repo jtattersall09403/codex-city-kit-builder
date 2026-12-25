@@ -1,0 +1,158 @@
+[
+ {
+  "mesh": "ARGThoInCardruhn_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInCardruhn_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInCardruhn_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Cardruhn.0.door",
+  "position": [
+   -49.048,
+   -97.979,
+   0.0
+  ],
+  "yaw": 0.54042,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInHearth_dres_46_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   2.039,
+   190.324,
+   0.0
+  ],
+  "yaw": 3.11997,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInNiche_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   196.235,
+   -52.269,
+   0.0
+  ],
+  "yaw": -1.31019,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInPilaster_dres_300",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   46.177,
+   -133.889,
+   0.0
+  ],
+  "yaw": 0.54042,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -135.703,
+   187.345,
+   210.0
+  ],
+  "yaw": 2.6264,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   197.91,
+   -45.986,
+   210.0
+  ],
+  "yaw": -0.51519,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   63.363,
+   191.651,
+   210.0
+  ],
+  "yaw": 2.6264,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   126.762,
+   -182.24,
+   136.5
+  ],
+  "yaw": 0.54042,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -233.385,
+   33.848,
+   136.5
+  ],
+  "yaw": 0.54042,
+  "scale": 1.0,
+  "section": "Cardruhn"
+ }
+]

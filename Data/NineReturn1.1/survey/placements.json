@@ -1,0 +1,587 @@
+[
+ {
+  "mesh": "ARGThoInNineReturn1_1_0_Stair0_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0b_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0b_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_0b_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1_Walls_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1_Floor_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1_Guard_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1c_Walls_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1c_Floor_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1c_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1b_Walls_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1b_Floor_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_1_1b_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_0_Stair0_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_1_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_1_Floor_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_1_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNineReturn1_2_1_Guard_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "NineReturn1.1.door",
+  "position": [
+   -303.452,
+   511.042,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInDoorKeep_120x220",
+  "type": "DOOR",
+  "slot": "NineReturn1.2.door",
+  "position": [
+   240.178,
+   285.951,
+   219.8
+  ],
+  "yaw": -2.58994,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInHearth_imperial_30_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -154.792,
+   65.534,
+   0.0
+  ],
+  "yaw": -0.31776,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInBasin_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -256.531,
+   32.072,
+   0.0
+  ],
+  "yaw": -0.31776,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInBench_imperial_100",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   45.339,
+   173.973,
+   0.0
+  ],
+  "yaw": -1.88874,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -488.169,
+   464.34,
+   136.5
+  ],
+  "yaw": 1.25304,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -100.939,
+   474.499,
+   136.5
+  ],
+  "yaw": -2.58994,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   73.75,
+   87.646,
+   136.5
+  ],
+  "yaw": -1.88874,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -183.105,
+   -463.185,
+   136.5
+  ],
+  "yaw": 1.25304,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -253.744,
+   -139.192,
+   367.5
+  ],
+  "yaw": -0.31795,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInBench_imperial_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -205.098,
+   182.018,
+   231.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInNiche_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -34.518,
+   -67.042,
+   231.0
+  ],
+  "yaw": -0.31795,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -170.098,
+   485.912,
+   367.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -205.098,
+   -88.182,
+   367.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   151.119,
+   -147.438,
+   367.5
+  ],
+  "yaw": -1.88874,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInBench_imperial_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   136.228,
+   328.55,
+   219.8
+  ],
+  "yaw": -2.58994,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   272.53,
+   -145.75,
+   356.3
+  ],
+  "yaw": -0.68736,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   57.535,
+   376.976,
+   356.3
+  ],
+  "yaw": -2.58994,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   439.609,
+   0.357,
+   587.3
+  ],
+  "yaw": -0.68726,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_imperial",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   20.13,
+   340.135,
+   587.3
+  ],
+  "yaw": 1.25285,
+  "scale": 1.0,
+  "section": "NineReturn1.1"
+ }
+]

@@ -1,0 +1,1081 @@
+[
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0c_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0c_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0c_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0b_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0b_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0b_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0d_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0d_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInSaintRorisReturn1_0_0d_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorVelothi_130x250",
+  "type": "DOOR",
+  "slot": "SaintRorisReturn1.0.door",
+  "position": [
+   -700.801,
+   84.806,
+   0.0
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInHearth_velothi_31_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   1.247,
+   182.984,
+   0.0
+  ],
+  "yaw": -1.55691,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_oilpans_any_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -1.134,
+   11.5,
+   0.0
+  ],
+  "yaw": -1.55691,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -674.852,
+   249.686,
+   0.0
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -627.029,
+   -41.349,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBasin_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -144.075,
+   -48.056,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   1.182,
+   178.25,
+   179.2
+  ],
+  "yaw": -1.55691,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_255",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -148.75,
+   403.984,
+   0.0
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -358.101,
+   387.483,
+   179.2
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_255",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -567.451,
+   370.983,
+   0.0
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -677.241,
+   198.731,
+   179.2
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -555.135,
+   -42.347,
+   179.2
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -135.176,
+   -48.18,
+   179.2
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -1.989,
+   -50.03,
+   179.2
+  ],
+  "yaw": -0.77151,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   4.484,
+   416.061,
+   179.2
+  ],
+  "yaw": -2.38858,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -669.544,
+   362.936,
+   179.2
+  ],
+  "yaw": 2.34029,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -688.455,
+   -40.496,
+   179.2
+  ],
+  "yaw": 0.81576,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -678.949,
+   162.282,
+   136.5
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -411.344,
+   383.287,
+   136.5
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -428.948,
+   -44.1,
+   136.5
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -160.124,
+   403.087,
+   136.5
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_ledge_velothi_200_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -697.253,
+   -228.19,
+   0.0
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBasin_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -43.138,
+   -64.86,
+   0.0
+  ],
+  "yaw": -3.1277,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -138.329,
+   -63.538,
+   0.0
+  ],
+  "yaw": -3.1277,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -142.285,
+   -63.483,
+   173.6
+  ],
+  "yaw": -3.1277,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -562.245,
+   -57.65,
+   173.6
+  ],
+  "yaw": -3.1277,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -697.998,
+   -244.1,
+   173.6
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -567.787,
+   -456.687,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -357.807,
+   -459.603,
+   173.6
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -147.828,
+   -462.519,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -7.745,
+   -464.465,
+   173.6
+  ],
+  "yaw": -0.77151,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -2.203,
+   -65.428,
+   173.6
+  ],
+  "yaw": -2.34231,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -689.176,
+   -55.887,
+   173.6
+  ],
+  "yaw": 2.38656,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -707.872,
+   -454.741,
+   173.6
+  ],
+  "yaw": 0.81576,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -2.689,
+   -100.425,
+   136.5
+  ],
+  "yaw": -1.55691,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -706.233,
+   -419.779,
+   136.5
+  ],
+  "yaw": 1.61764,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -266.72,
+   -460.868,
+   136.5
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_discs_any_260",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   357.814,
+   -469.542,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   688.64,
+   -72.445,
+   0.0
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   695.978,
+   -226.551,
+   173.6
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   347.449,
+   -27.022,
+   0.0
+  ],
+  "yaw": 3.09401,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   137.686,
+   -37.011,
+   173.6
+  ],
+  "yaw": 3.09401,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   144.587,
+   -466.581,
+   173.6
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   354.567,
+   -469.497,
+   173.6
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   564.546,
+   -472.413,
+   0.0
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   707.781,
+   -474.403,
+   173.6
+  ],
+  "yaw": -0.80225,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   685.71,
+   -10.914,
+   173.6
+  ],
+  "yaw": -2.40378,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   13.511,
+   -42.924,
+   173.6
+  ],
+  "yaw": 2.33935,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   7.653,
+   -464.679,
+   173.6
+  ],
+  "yaw": 0.79929,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   692.702,
+   -157.748,
+   136.5
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   56.843,
+   -465.362,
+   136.5
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   244.25,
+   -31.936,
+   136.5
+  ],
+  "yaw": 3.09401,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   476.803,
+   -471.195,
+   136.5
+  ],
+  "yaw": 0.01389,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInHearth_velothi_31_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   16.817,
+   195.082,
+   0.0
+  ],
+  "yaw": 1.58468,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInNiche_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   15.339,
+   88.693,
+   0.0
+  ],
+  "yaw": 1.58468,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_velothi_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   416.971,
+   448.573,
+   0.0
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   150.6,
+   -20.978,
+   173.6
+  ],
+  "yaw": -0.04758,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   360.362,
+   -10.99,
+   173.6
+  ],
+  "yaw": -0.04758,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   673.967,
+   235.688,
+   173.6
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   541.233,
+   458.367,
+   0.0
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInPilaster_velothi_250",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   331.883,
+   441.866,
+   0.0
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   122.532,
+   425.366,
+   173.6
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   17.23,
+   224.843,
+   173.6
+  ],
+  "yaw": 1.58468,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   13.725,
+   -27.496,
+   173.6
+  ],
+  "yaw": 0.76855,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   684.977,
+   4.468,
+   173.6
+  ],
+  "yaw": -0.83298,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   662.906,
+   467.957,
+   173.6
+  ],
+  "yaw": -2.41931,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInCorbel_velothi",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   19.903,
+   417.277,
+   173.6
+  ],
+  "yaw": 2.32381,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   665.903,
+   405.028,
+   136.5
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   454.239,
+   -6.519,
+   136.5
+  ],
+  "yaw": -0.04758,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   306.016,
+   439.827,
+   136.5
+  ],
+  "yaw": 3.06294,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   677.889,
+   153.313,
+   136.5
+  ],
+  "yaw": -1.61838,
+  "scale": 1.0,
+  "section": "SaintRorisReturn1"
+ }
+]

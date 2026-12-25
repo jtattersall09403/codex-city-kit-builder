@@ -1,0 +1,834 @@
+[
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0b_Stair0_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0b_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0b_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_0b_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1_Stair0_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1_Guard_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1b_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1b_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_1b_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2_Guard_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2b_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2b_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_1_2b_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_0_Stair0_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_1_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_1_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_1_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInTwoLanternsReturn1_2_1_Guard_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "TwoLanternsReturn1.0.door",
+  "position": [
+   185.907,
+   -515.181,
+   1.4
+  ],
+  "yaw": -1.17056,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "TwoLanternsReturn1.1.door",
+  "position": [
+   360.567,
+   -102.349,
+   0.7
+  ],
+  "yaw": -1.17056,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "TwoLanternsReturn1.2.door",
+  "position": [
+   -161.36,
+   685.708,
+   0.0
+  ],
+  "yaw": -2.85388,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   45.301,
+   -713.323,
+   137.9
+  ],
+  "yaw": 0.6288,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -365.4,
+   -274.707,
+   137.9
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInOwn_lining_any_220",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   207.069,
+   241.879,
+   0.7
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   74.069,
+   241.879,
+   137.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   291.899,
+   -217.945,
+   137.2
+  ],
+  "yaw": -1.17056,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -151.331,
+   -246.707,
+   137.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -365.4,
+   241.879,
+   137.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   112.788,
+   13.679,
+   217.7
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInNiche_tile_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   72.8,
+   241.879,
+   217.7
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   77.788,
+   -246.707,
+   354.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.4,
+   208.293,
+   354.2
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -370.212,
+   -246.707,
+   354.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   163.188,
+   241.879,
+   354.2
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   366.191,
+   -42.347,
+   571.2
+  ],
+  "yaw": -1.17056,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -371.269,
+   -246.707,
+   571.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInNiche_tile_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.4,
+   47.986,
+   434.7
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   346.819,
+   143.927,
+   434.7
+  ],
+  "yaw": -2.09887,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.4,
+   96.286,
+   571.2
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   351.343,
+   5.286,
+   571.2
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInHearth_tile_28_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   64.111,
+   269.879,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInBasin_tile",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -17.801,
+   624.245,
+   0.0
+  ],
+  "yaw": -2.85388,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInBench_tile_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.4,
+   573.679,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -366.839,
+   727.534,
+   136.5
+  ],
+  "yaw": -2.85388,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -360.089,
+   269.879,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -71.499,
+   640.135,
+   136.5
+  ],
+  "yaw": -2.85388,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -400.4,
+   556.879,
+   353.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   227.911,
+   269.879,
+   353.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   9.048,
+   616.3,
+   353.5
+  ],
+  "yaw": -2.85388,
+  "scale": 1.0,
+  "section": "TwoLanternsReturn1"
+ }
+]

@@ -1,0 +1,314 @@
+[
+ {
+  "mesh": "ARGThoInCanal20_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_0_Stair0_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_1_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_1_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_1_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCanal20_1_1_Guard_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal20.0.door",
+  "position": [
+   135.8,
+   -318.5,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal20.1.door",
+  "position": [
+   135.8,
+   311.5,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInHearth_timber_43_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -112.0,
+   -314.3,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInOwn_slats_any_180_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   49.0,
+   -614.6,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInCounter_timber_140_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -45.5,
+   -130.9,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   117.6,
+   -49.0,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -57.4,
+   -614.6,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -112.0,
+   133.0,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   62.758,
+   604.634,
+   136.5
+  ],
+  "yaw": -3.08901,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInBasin_timber",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   2.8,
+   14.0,
+   210.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInBench_timber_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   117.6,
+   482.048,
+   210.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -112.0,
+   49.0,
+   346.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal20"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   62.758,
+   604.634,
+   346.5
+  ],
+  "yaw": -3.08901,
+  "scale": 1.0,
+  "section": "Canal20"
+ }
+]

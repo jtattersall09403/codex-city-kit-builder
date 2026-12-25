@@ -1,0 +1,145 @@
+[
+ {
+  "mesh": "ARGThoInVicecanons_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInVicecanons_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInVicecanons_1_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Vicecanons.1.door",
+  "position": [
+   32.143,
+   209.44,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInCounter_civic_240_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.744,
+   -86.373,
+   0.0
+  ],
+  "yaw": 0.25776,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInOwn_board_any_150_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   387.24,
+   -78.26,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInBench_civic_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -368.982,
+   74.773,
+   0.0
+  ],
+  "yaw": 1.85685,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInBench_civic_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   327.675,
+   -172.558,
+   0.0
+  ],
+  "yaw": 0.25776,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -344.885,
+   156.703,
+   136.5
+  ],
+  "yaw": 1.85685,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   387.24,
+   -151.76,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   120.273,
+   191.24,
+   136.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Vicecanons.1"
+ }
+]

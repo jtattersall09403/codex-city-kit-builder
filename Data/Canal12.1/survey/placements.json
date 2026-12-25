@@ -1,0 +1,145 @@
+[
+ {
+  "mesh": "ARGThoInCanal12_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInCanal12_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInCanal12_1_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Canal12.1.door",
+  "position": [
+   188.44,
+   224.766,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInHearth_civic_32_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.311,
+   591.04,
+   0.0
+  ],
+  "yaw": 2.9005,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInOwn_wave_any_260",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   170.24,
+   14.722,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInNiche_civic",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -128.198,
+   168.963,
+   0.0
+  ],
+  "yaw": 1.46228,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -50.34,
+   -545.709,
+   136.5
+  ],
+  "yaw": 1.46228,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   170.24,
+   121.822,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -89.762,
+   -183.85,
+   136.5
+  ],
+  "yaw": 1.46228,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -123.119,
+   122.339,
+   136.5
+  ],
+  "yaw": 1.46228,
+  "scale": 1.0,
+  "section": "Canal12.1"
+ }
+]

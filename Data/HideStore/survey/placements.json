@@ -1,0 +1,405 @@
+[
+ {
+  "mesh": "ARGThoInHideStore_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0b_Stair0_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0b_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0b_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_0b_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1_Guard_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1c_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1c_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1c_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1b_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1b_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInHideStore_0_1b_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "HideStore.0.door",
+  "position": [
+   0.0,
+   -422.8,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInCounter_timber_200_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -29.4,
+   -104.16,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   264.32,
+   -72.66,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -266.0,
+   -369.6,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInOwn_battens_any_300_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   264.32,
+   88.2,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInBasin_timber",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -0.7,
+   404.6,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -266.0,
+   12.74,
+   136.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   264.32,
+   369.6,
+   136.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   201.32,
+   -22.26,
+   136.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -43.54,
+   -52.22,
+   346.5
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   41.86,
+   404.6,
+   346.5
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInOwn_battens_any_220_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   264.32,
+   -150.22,
+   210.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   264.32,
+   -242.62,
+   346.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -266.0,
+   -369.6,
+   346.5
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "HideStore"
+ }
+]

@@ -1,0 +1,366 @@
+[
+ {
+  "mesh": "ARGThoInGuildGranary_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_0_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_1_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_1_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_1_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_2_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_2_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInGuildGranary_2_0_Over",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "GuildGranary.0.door",
+  "position": [
+   -154.916,
+   -714.765,
+   0.0
+  ],
+  "yaw": -0.45786,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "GuildGranary.1.door",
+  "position": [
+   301.362,
+   372.382,
+   9.1
+  ],
+  "yaw": 0.00923,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "GuildGranary.2.door",
+  "position": [
+   -393.833,
+   -525.367,
+   24.5
+  ],
+  "yaw": 1.84236,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCounter_dres_110",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -104.844,
+   -595.665,
+   0.0
+  ],
+  "yaw": -0.45786,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -241.844,
+   -737.312,
+   136.5
+  ],
+  "yaw": -0.45786,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInBins_dres_220",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   453.58,
+   471.233,
+   9.1
+  ],
+  "yaw": -1.68791,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInPilaster_dres_260",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   435.449,
+   625.346,
+   9.1
+  ],
+  "yaw": -1.68791,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   245.106,
+   634.269,
+   189.7
+  ],
+  "yaw": 1.96488,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   463.244,
+   389.088,
+   189.7
+  ],
+  "yaw": -0.83934,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   411.868,
+   825.787,
+   189.7
+  ],
+  "yaw": -2.22801,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   286.705,
+   734.305,
+   189.7
+  ],
+  "yaw": 2.19987,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInCorbel_dres",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   144.374,
+   392.032,
+   189.7
+  ],
+  "yaw": 0.98706,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   222.319,
+   579.471,
+   145.6
+  ],
+  "yaw": 1.96488,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInBins_dres_220",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -81.088,
+   171.388,
+   24.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInOwn_slats_any_260",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   88.924,
+   574.848,
+   24.5
+  ],
+  "yaw": 2.6554,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInBins_dres_180",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -81.088,
+   8.288,
+   24.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInBins_dres_140",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -81.088,
+   301.588,
+   24.5
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -415.082,
+   -822.681,
+   161.0
+  ],
+  "yaw": -0.45786,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -23.713,
+   515.319,
+   161.0
+  ],
+  "yaw": 2.6554,
+  "scale": 1.0,
+  "section": "GuildGranary"
+ }
+]

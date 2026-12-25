@@ -1,0 +1,106 @@
+[
+ {
+  "mesh": "ARGThoInCanal04Return1_0_0_Walls",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInCanal04Return1_0_0_Floor",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInCanal04Return1_0_0_Over_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInDoorDres_130x250",
+  "type": "DOOR",
+  "slot": "Canal04Return1.0.door",
+  "position": [
+   -28.01,
+   -261.099,
+   0.0
+  ],
+  "yaw": -0.942,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInHearth_dres_30_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -132.3,
+   -70.721,
+   0.0
+  ],
+  "yaw": 1.5708,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInCounter_dres_160_w3",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   17.548,
+   -38.753,
+   0.0
+  ],
+  "yaw": -1.10715,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInOwn_discs_any_160",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   93.712,
+   96.977,
+   0.0
+  ],
+  "yaw": -2.33547,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -86.564,
+   284.883,
+   136.5
+  ],
+  "yaw": -2.33547,
+  "scale": 1.0,
+  "section": "Canal04Return1"
+ }
+]

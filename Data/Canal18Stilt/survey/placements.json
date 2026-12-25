@@ -1,0 +1,106 @@
+[
+ {
+  "mesh": "ARGThoInCanal18Stilt_0_0_Walls_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInCanal18Stilt_0_0_Floor_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInCanal18Stilt_0_0_Over_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInDoorPlank_120x220",
+  "type": "DOOR",
+  "slot": "Canal18Stilt.0.door",
+  "position": [
+   168.7,
+   -3.5,
+   0.0
+  ],
+  "yaw": -1.5708,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInFirepit_reed_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -17.063,
+   -3.5,
+   0.0
+  ],
+  "yaw": -3.14159,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInOwn_pegs_any_140_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   95.9,
+   -198.8,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInBench_reed_160_w2",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   -13.3,
+   -198.8,
+   0.0
+  ],
+  "yaw": -0.0,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ },
+ {
+  "mesh": "ARGThoInLamp_thorn",
+  "type": "STAT",
+  "slot": null,
+  "position": [
+   108.5,
+   191.8,
+   133.0
+  ],
+  "yaw": 3.14159,
+  "scale": 1.0,
+  "section": "Canal18Stilt"
+ }
+]
