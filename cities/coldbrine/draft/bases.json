@@ -88,10 +88,10 @@
   "sig": "STAT",
   "obnd": [
    515,
-   -340,
+   -341,
    -150,
    1305,
-   458,
+   448,
    835
   ]
  },
@@ -280,7 +280,7 @@
   "sig": "STAT",
   "obnd": [
    334,
-   187,
+   190,
    -35,
    695,
    585,
@@ -479,6 +479,90 @@
    152
   ]
  },
+ "ARGCbSaltBin": {
+  "model": "Argonia\\Coldbrine\\ARGCbSaltBin.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -32,
+   0,
+   70,
+   30,
+   90
+  ]
+ },
+ "ARGCbDrainRack": {
+  "model": "Argonia\\Coldbrine\\ARGCbDrainRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -30,
+   -1,
+   69,
+   28,
+   114
+  ]
+ },
+ "ARGCbPackBench": {
+  "model": "Argonia\\Coldbrine\\ARGCbPackBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -26,
+   -2,
+   66,
+   25,
+   73
+  ]
+ },
+ "ARGCbTubRow": {
+  "model": "Argonia\\Coldbrine\\ARGCbTubRow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -20,
+   0,
+   68,
+   21,
+   38
+  ]
+ },
+ "ARGCbFuelCrib": {
+  "model": "Argonia\\Coldbrine\\ARGCbFuelCrib.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -22,
+   -1,
+   49,
+   21,
+   87
+  ]
+ },
+ "ARGCbSettleVat": {
+  "model": "Argonia\\Coldbrine\\ARGCbSettleVat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -48,
+   0,
+   39,
+   39,
+   70
+  ]
+ },
+ "ARGCbPropStack": {
+  "model": "Argonia\\Coldbrine\\ARGCbPropStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -27,
+   0,
+   67,
+   26,
+   46
+  ]
+ },
  "ARGCbPanHouseInside1": {
   "model": "Argonia\\Coldbrine\\ARGCbPanHouseInside1.nif",
   "sig": "STAT",
@@ -486,8 +570,8 @@
    -632,
    -259,
    -6,
-   -175,
-   260,
+   -28,
+   259,
    383
   ]
  },

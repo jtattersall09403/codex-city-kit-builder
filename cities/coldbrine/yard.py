@@ -447,6 +447,10 @@ def headframe():
         up = np.cross(G[1, 3]-G[0, 3], G[0, 4]-G[0, 3])[2]
         run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[n//2], axis=0), axis=1))]
         M.grid(WALL, G, np.array([[((t+ax)/4., (r+ay)/4.) for r in run] for t in np.linspace(0, L, n+1)]), np.array(C), True, flip=bool(up > 0))
+        for i in range(0, n, 3):                             # it spans the gap between the wall and the earth behind it: it carries whoever walks there
+            for lo_, hi_ in ((1, 4), (4, 6)):
+                q = G[[i, i, min(i+3, n), min(i+3, n)], [lo_, hi_, hi_, lo_]]
+                M.hull([p-[0, 0, dz] for p in q for dz in (0., .22)])
     # the stair: broad cut steps, worn in the middle, and boards on the last of them
     n = 9
     zs = np.linspace(0, zf, n+1)
@@ -477,7 +481,8 @@ def headframe():
     M.solid(((px+.40+x1)/2, 0, .065), (x1-px-.40, 2*d+.6, .075))
     M.solid(((x1-2.2)/2, 0, zf-.15), (x1+2.2, 2*d, .30))          # the floor of the cut
     M.solid((px, 0, .25), (.30, 3.2, .28))
-    M.solid((sx, 0, .3), (1.7, 1.7, .5))
+    for u, v, w, d_ in ((0, -.8, 1.7, .14), (0, .8, 1.7, .14), (-.8, 0, .14, 1.46), (.8, 0, .14, 1.46)):       # the coaming, as high as it is drawn; in it the deck's own solid lies a hand over the dark
+        M.solid((sx+u, v, .17), (w, d_, .34))
     M.solid((low[0], 0, .66), (.3, 1.4, 1.05))
     # a rail along the cut, on the side people pass
     for s in (-1, 1):

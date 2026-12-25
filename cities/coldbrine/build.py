@@ -8,6 +8,7 @@ from PIL import Image
 
 import check
 import far
+import joinery
 import mine_room
 import models
 import paint
@@ -25,7 +26,7 @@ BIG = {*(f"PanWall{i}" for i in range(1, 8)), "PanFloor7", "PanHouse", "Headfram
 
 def inside():
     """The models that stand in rooms alone."""
-    out = dict(mine_room.meshes())
+    out = {**mine_room.meshes(), **joinery.pieces()}
     for n in ("PanHouse", "Hut", "Shed"):
         for k, m in rooms.meshes(n).items():
             out.setdefault(k, m)

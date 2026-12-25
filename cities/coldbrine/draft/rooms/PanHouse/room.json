@@ -329,6 +329,166 @@
    "built": false
   },
   {
+   "id": "rack",
+   "role": "store",
+   "position": [
+    0.075,
+    -2.985,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.84,
+    1.7
+   ],
+   "built": false
+  },
+  {
+   "id": "bench",
+   "role": "station",
+   "position": [
+    2.275,
+    -3.02,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.95,
+    0.74,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "bin",
+   "role": "store",
+   "position": [
+    8.5,
+    1.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.02,
+    0.9,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "vat",
+   "role": "store",
+   "position": [
+    8.28,
+    2.86,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.14,
+    1.26,
+    1.05
+   ],
+   "built": false
+  },
+  {
+   "id": "tubs",
+   "role": "store",
+   "position": [
+    -2.18,
+    3.06,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.96,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "tubs-2",
+   "role": "store",
+   "position": [
+    2.27,
+    3.06,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.96,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "crib",
+   "role": "store",
+   "position": [
+    0.2,
+    3.08,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.42,
+    0.64,
+    1.3
+   ],
+   "built": false
+  },
+  {
+   "id": "table",
+   "role": "table",
+   "position": [
+    -6.3,
+    -2.94,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "built": false
+  },
+  {
+   "id": "cart",
+   "role": "store",
+   "position": [
+    4.15,
+    -3.08,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.5,
+    0.5,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "casks",
+   "role": "store",
+   "position": [
+    -8.68,
+    -2.22,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.2,
+    0.5,
+    0.8
+   ],
+   "built": false
+  },
+  {
    "id": "chest-1",
    "role": "chest",
    "position": [
@@ -428,8 +588,8 @@
    "id": "rake",
    "want": "a long-handled rake or hoe, leaning",
    "at": [
-    3.0,
-    -3.2,
+    7.55,
+    -3.25,
     0.0
    ],
    "turn": 3.1416,
@@ -709,13 +869,118 @@
    "yaw": -3.14159,
    "scale": 1.0,
    "section": "coldbrine/PanHouse"
+  },
+  {
+   "id": "coldbrine/e2313e02374d0379",
+   "mesh": "ARGCbDrainRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.25,
+    -210.14,
+    -1.05
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "rack"
+  },
+  {
+   "id": "coldbrine/f8df6fe127b35892",
+   "mesh": "ARGCbPackBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    159.11,
+    -212.1,
+    -0.84
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "bench"
+  },
+  {
+   "id": "coldbrine/b44fcd58a27abbb4",
+   "mesh": "ARGCbSaltBin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    595.7,
+    77.0,
+    -1.05
+   ],
+   "yaw": -4.7124,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "bin"
+  },
+  {
+   "id": "coldbrine/9623bc6f078b7571",
+   "mesh": "ARGCbSettleVat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    579.6,
+    204.61,
+    -1.05
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "vat"
+  },
+  {
+   "id": "coldbrine/6a38cbae1abd4521",
+   "mesh": "ARGCbTubRow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -152.6,
+    214.06,
+    -0.91
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "tubs"
+  },
+  {
+   "id": "coldbrine/c71b2dc8ade45b70",
+   "mesh": "ARGCbTubRow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    158.9,
+    214.06,
+    -1.26
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "tubs-2"
+  },
+  {
+   "id": "coldbrine/0ed20baae9774f2e",
+   "mesh": "ARGCbFuelCrib",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    14.0,
+    216.23,
+    -0.91
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "coldbrine/PanHouse",
+   "thing": "crib"
   }
  ],
  "cost": {
-  "triangles": 34692,
-  "draws": 50,
-  "placed": 7,
-  "models": 7,
-  "solids": 59
+  "triangles": 47114,
+  "draws": 80,
+  "placed": 14,
+  "models": 13,
+  "solids": 80
  }
 }

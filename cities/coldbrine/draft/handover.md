@@ -10,7 +10,7 @@ Each room of `rooms/` has its own frame, in metres.
 
 | Command | What it does | Time |
 |---|---|---|
-| `python cities/coldbrine/spaces.py` | placements, doors, fires, water, plants, held pieces, spots, ground, rooms, for both places; checks the furniture | 15 s |
+| `python cities/coldbrine/joinery.py`, then `spaces.py` | placements, doors, fires, water, plants, held pieces, spots, ground, rooms, for both places; checks the furniture | 15 s |
 | `python cities/coldbrine/check.py` | walks from the road to every goal, headroom, the ten metres round the hedge, budgets | 15 s |
 | `python cities/coldbrine/backs.py` | every face whose back a walker can see | 60 s |
 | `python cities/coldbrine/build.py` | models, far models, bases, sheets and the count, to `draft/Data` (git ignores it), both places | 80 s |
@@ -21,15 +21,15 @@ Each room of `rooms/` has its own frame, in metres.
 
 | Thing | Count |
 |---|---|
-| Placements outside | 49 |
-| Models | 82 with the rooms' own (each room's inside is cut in parts of at most 6,000 triangles, all placed at the room's origin), and 20 far models |
+| Placements outside | 52 |
+| Models | 89 with the rooms' own (each room's inside is cut in parts of at most 6,000 triangles, all placed at the room's origin), and 20 far models |
 | Own sheets | 11, among them `CbPans`, the seven tints for the pans' far floors |
 | Doors | 13 rows: six pairs and the walled gallery's own door. Pan-house, hut and shed have a leaf; the main shaft, the older shaft and the crab's hole are dark passages |
 | Rooms | 4: `PanHouse`, `Hut`, `Shed`, `Mine` |
 | Outdoor spaces | 9 |
 | Outdoor frames | each is written about the world's axes, `turn` 0; each askew thing has its own turn |
 | Spots | 25 |
-| Held pieces outside | 15 |
+| Held pieces outside | 13 |
 | Fires outside | 4, three of them smoke alone |
 | Water | 9: seven pans, the hollow's pool, the mine's pool |
 
@@ -37,13 +37,14 @@ Each room of `rooms/` has its own frame, in metres.
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside, which is also its heaviest view | 228,588 in 103 draws, 44 once joined | 250,000 and 750 |
-| The mine | 186,483 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
-| The far models, all of them | 27,167 | a seventh of the near ones |
+| Outside, which is also its heaviest view | 230,580 in 115 draws, 46 once joined | 250,000 and 750 |
+| The mine | 189,964 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
+| The far models, all of them | 26,830 | a seventh of the near ones |
 
 ## What the intake has to do
 
-- **`held.json` and each room's `furnish.json`** say every held piece. None is modelled or drawn here, so the pictures show the rooms without their beds and goods.
+- **`held.json` and each room's `furnish.json`** say every held piece. None is modelled here: the pictures show plain blocks where they go.
+- **Seven pieces of furniture are the kit's own** (`coldbrine:SaltBin` and the rest, from `joinery.py`). They are models in the export and stand among the refs of their room or yard. Where such a ref has `thing`, it is the row of that id in `furnish.json`: set it down once.
 - **`water.json`**: the pans are flat, still and clear, a few centimetres deep. Their colour lies in the floor under the water and not in the water.
 - **The hollow's pool** wants the game's own water, green and clear.
 - **The shed** is locked and barred on the outside. Its bar is part of the door's model.

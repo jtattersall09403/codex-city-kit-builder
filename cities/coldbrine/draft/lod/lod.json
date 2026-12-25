@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanWall1.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanWall1_lod_0.nif",
-  "triangles": 2315
+  "triangles": 2312
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanFloor1.nif",
@@ -12,7 +12,7 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanWall2.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanWall2_lod_0.nif",
-  "triangles": 1818
+  "triangles": 1815
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanFloor2.nif",
@@ -22,7 +22,7 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanWall3.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanWall3_lod_0.nif",
-  "triangles": 1541
+  "triangles": 1538
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanFloor3.nif",
@@ -42,7 +42,7 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanWall5.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanWall5_lod_0.nif",
-  "triangles": 1790
+  "triangles": 1791
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanFloor5.nif",
@@ -62,7 +62,7 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanWall7.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanWall7_lod_0.nif",
-  "triangles": 1851
+  "triangles": 1849
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanFloor7.nif",
@@ -72,17 +72,17 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbPanHouse.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbPanHouse_lod_0.nif",
-  "triangles": 2669
+  "triangles": 2671
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbHeadframe.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbHeadframe_lod_0.nif",
-  "triangles": 2146
+  "triangles": 2085
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbHut.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbHut_lod_0.nif",
-  "triangles": 1040
+  "triangles": 1038
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbShed.nif",
@@ -92,11 +92,11 @@
  {
   "model": "Argonia\\Coldbrine\\ARGCbHollow.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbHollow_lod_0.nif",
-  "triangles": 2635
+  "triangles": 2514
  },
  {
   "model": "Argonia\\Coldbrine\\ARGCbAdit.nif",
   "lod": "Argonia\\Coldbrine\\ARGCbAdit_lod_0.nif",
-  "triangles": 1028
+  "triangles": 883
  }
 ]

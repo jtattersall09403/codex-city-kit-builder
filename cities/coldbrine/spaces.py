@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 import inside
+import joinery
 import land
 import mine
 import mine_room
@@ -61,6 +62,10 @@ def indoors(name, title, about, M, placed, slots, doors, arrival, bounds, zones,
     T = np.concatenate([np.concatenate([r[0] for rows in M[k].parts.values() for r in rows]).reshape(-1, 3) @ spin(a).T+(x, y, z) for k, x, y, a, z in placed]).reshape(-1, 3, 3).astype("f4")
     np.save(d/"shell.npy", T)
     write(d, room, furnish, S, name)
+    own = [(t["id"], joinery.MADE[t["piece"]][1], joinery.model(t["piece"]), t["pose"]) for t in json.loads((d/"furnish.json").read_text())["things"] if t.get("piece") in joinery.MADE and t.get("pose")]
+    room["refs"] += [{**ref(name, k, p[0], p[1], p[3], p[2]), "thing": i} for i, k, _, p in own]        # what the kit has made stands where the furnishing row puts it
+    room["cost"] = {k: v+sum(q) for (k, v), q in zip(room["cost"].items(), ([m.count for _, _, m, _ in own], [len(m.merged()) for _, _, m, _ in own], [1 for _ in own], [1 for _ in {k for _, k, *_ in own}], [len(m.boxes)+len(m.hulls) for _, _, m, _ in own]))}
+    (d/"room.json").write_text(json.dumps(room, indent=1)+"\n")
 
 
 def _whole(room):
@@ -84,7 +89,9 @@ def pan_house():
     D = in_out("PanHouse")
     q = rooms.models("PanHouse")
     x0, x1, z = rooms.LOFT
-    R = [*bed_spot("PanHouse"), res("bags", "store", 5.78, 2.95, math.pi, (1.6, .7, 1.1)), res("under", "store", -8.3, 1.6, -H, (1.7, .8, 1.2)), res("under-2", "store", -8.45, -.6, -H, (1.2, .7, 1.2)), res("wood", "store", -6.55, 2.95, math.pi, (1.1, .6, .8)), res("wood-2", "store", 2.6, 3.0, math.pi, (1.1, .6, .8)) if False else res("wood-2", "store", -6.55, -.2, 0., (.7, .5, .6)),
+    R = [*bed_spot("PanHouse"), res("bags", "store", 5.78, 2.95, math.pi, (1.6, .7, 1.1)), res("under", "store", -8.3, 1.6, -H, (1.7, .8, 1.2)), res("under-2", "store", -8.45, -.6, -H, (1.2, .7, 1.2)), res("wood", "store", -6.55, 2.95, math.pi, (1.1, .6, .8)), res("wood-2", "store", -6.55, -.2, 0., (.7, .5, .6)),
+         res("rack", "store", .075, -2.985, 0., (2.05, .84, 1.7)), res("bench", "station", 2.275, -3.02, 0., (1.95, .74, 1.1)), res("bin", "store", 8.50, 1.10, H, (2.02, .90, 1.3)), res("vat", "store", 8.28, 2.86, math.pi, (1.14, 1.26, 1.05)),
+         res("tubs", "store", -2.18, 3.06, math.pi, (1.96, .60, .6)), res("tubs-2", "store", 2.27, 3.06, math.pi, (1.96, .60, .6)), res("crib", "store", .20, 3.08, math.pi, (1.42, .64, 1.3)), res("table", "table", -6.30, -2.94, 0., (.95, .95, .95)), res("cart", "store", 4.15, -3.08, 0., (1.5, .5, .8)), res("casks", "store", -8.68, -2.22, -H, (1.2, .5, .8)),
          res("chest-1", "chest", -6.75, 2.72, math.pi, (.8, .55, .6), z), res("chest-2", "chest", -6.12, .35, H, (.8, .55, .6), z), res("trough", "station", 8.15, -1.2, H, (2.4, .68, .5), built=True)]
     things = [pallet("bed-1", HANDS, "nearest the stair: this one gets up to feed the fires", "hands.bed-1"), pallet("bed-2", HANDS, "over the warm end", "hands.bed-2"),
               box("chest-1", "small chest", "household", 0, "a clean shirt, a knife, wages in a sock", HANDS, fills="chest-1"), box("chest-2", "small chest", "household", 1, "the other's, and it is locked against the first", HANDS, fills="chest-2"),
@@ -95,12 +102,17 @@ def pan_house():
               it("pegs", "cloak pegs", "dressing", "two coats stiff with salt", HANDS, hung="w", height=1.35, along=.5, **{"in": "zone:L"}), it("rug", "rush rug", "dressing", "from home", HANDS, at="bed-1", side="front", gap=.12), it("loft-basket", "lidded basket", "store", "bread and dried fish, off the floor for the rats", HANDS, at="chest-2", side="left", gap=.1),
               goods("cask-top", "cask", "stores", "a heap of the fine salt, and the ladle that it is tasted from", OVER, "salt|ladle"), goods("cask-top-3", "cask-3", "household", "bread and a cup: whoever has the fires eats standing", HANDS, "bread|beaker|bowl"),
               goods("chest-top-1", "chest-1", "household", "a candle, a boot that wants mending", HANDS, "candle|boot"), goods("chest-top-2", "chest-2", "household", "a flute, a dish and a heel of bread", HANDS, "flute|bowl|bread"),
-              goods("tools", None, "tools", "buckets, and a shovel white to the grip", HANDS, "bucket|shovel|broom", "some", against="s", along=.92, wide=1.6, **{"in": "zone:A"}), it("sack-n", "tied sack", "store", "ash, for the road", HANDS, at="wood", side="right", gap=.08)]
-    held = [hold("rake", "a long-handled rake or hoe, leaning", 3.0, -3.2, 0., math.pi, "skims the pans"), hold("bucket-1", "an iron-bound wooden bucket", 7.4, -1.9, 0., .4, "brine from the shaft"), hold("bucket-2", "an iron-bound wooden bucket", 7.5, -.6, 0., 1.4, "the other of the pair"), hold("skimmer", "a ladle or iron skimmer", -.3, -.95, .90, .3, "on the rim of the third pan")]
+              it("rack", "coldbrine draining rack", "store", "wet salt from the pans hangs here two days in cones of cane, and the bitter water runs off along the gutters", OVER, fills="rack"),
+              it("bench", "coldbrine packing bench", "table", "dry salt is pressed in moulds and sacked here, by the door and the light of it", OVER, fills="bench"), goods("bench-top", "bench", "tools", "a mallet to knock the moulds out, a bowl to fill sacks with and a block that broke", HANDS, "hammer|bowl|salt|rag", "some"),
+              it("bin", "coldbrine salt bin", "store", "what is dry waits loose for the bench: grey on one side, fine on the other", OVER, fills="bin"), it("vat", "coldbrine settling vat", "store", "brine from the trough stands a day here and drops its mud before it is boiled", OVER, fills="vat"),
+              it("tubs", "coldbrine tub row", "store", "under the drying shelf: what falls from it falls in salt", HANDS, fills="tubs"), it("tubs-2", "coldbrine tub row", "store", "the same, by the east pans", HANDS, fills="tubs-2"), it("crib", "coldbrine fuel crib", "store", "one night's mangrove for six fires, dry between the two stacks", HANDS, fills="crib"),
+              it("table", "small table", "table", "where the two eat, under their own floor and out of the steam", HANDS, fills="table"), it("seat", "stool", "seat", "the other one sits on the stair", HANDS, at="table", side="right", gap=.06), goods("table-top", "table", "household", "two bowls, bread, and a cup with salt in the bottom of it", HANDS, "bowl|bread|beaker|candle", "some"),
+              it("cart", "handcart on its legs", "store", "takes sacks from the bench to the yard", HANDS, fills="cart"), it("casks", "stack of small casks", "store", "headed and marked: the cart takes these", OVER, fills="casks"), goods("tools", None, "tools", "buckets, and a shovel white to the grip", HANDS, "bucket|shovel|broom", "some", against="s", along=1., wide=1.0, **{"in": "zone:A"}), it("sack-n", "tied sack", "store", "ash, for the road", HANDS, at="wood", side="right", gap=.08)]
+    held = [hold("rake", "a long-handled rake or hoe, leaning", 7.55, -3.25, 0., math.pi, "skims the pans"), hold("bucket-1", "an iron-bound wooden bucket", 7.4, -1.9, 0., .4, "brine from the shaft"), hold("bucket-2", "an iron-bound wooden bucket", 7.5, -.6, 0., 1.4, "the other of the pair"), hold("skimmer", "a ladle or iron skimmer", -.3, -.95, .90, .3, "on the rim of the third pan")]
     indoors("PanHouse", "The pan-house", "six iron pans over their fires in one long tarred house, steam in the reed, and two hands asleep over the warm end", *_whole("PanHouse"), {"PanHouseDoor": D["slot"]}, [D], D["arrival"],
             ((-X, -Y, -.2), (X, Y, 5.6)), [dict(zone="A", lo=[-X, -Y, 0.], hi=[X, Y, 3.], floor=round(4*X*Y, 1), headroom=2.4), dict(zone="L", lo=[x0, -Y+1.12, z], hi=[x1, Y, 5.], floor=round((x1-x0)*(2*Y-1.12), 1), headroom=2.4)], R, held, q["fires"], rooms.LIGHTS["PanHouse"], rooms.AMBIENT["PanHouse"], rooms.VIEWS["PanHouse"],
             things, "works", OVER, "the stokers' way before the fires, and the rakers' behind", lives=[dict(who=HANDS, use="sleep", at="hands.bed-1"), dict(who=HANDS, use="sleep", at="hands.bed-2")], people=[dict(who=DIG, spot="works.3", does="stirs a boiling pan"), dict(who=DIG, spot="works.4", does="scrapes a pan that has boiled dry")],
-            left=[dict(id="wall-"+s, at="zone:A", wall=s, why="the pans, their vents and the drying shelves have the walls: whatever hung there would rot in the steam") for s in "nsew"]+[dict(id="loft-"+s, at="zone:L", wall=s, why="the roof comes down to it") for s in "nsew"],
+            left=[dict(id="wall-"+s, at="zone:A", wall=s, why=w) for s, w in (("n", "the built drying shelves over the tubs, the crib and the two stacks have its length"), ("s", "the rack, the bench, the stair and the door have it"), ("e", "the bin and the vat"), ("w", "casks for the road, under the loft"))]+[dict(id="loft-"+s, at="zone:L", wall=s, why="the roof comes down to it") for s in "nsew"],
             gives=dict(who=HANDS, before="a warm door at night", use="work", open="by day", lock="none", gives=[dict(kind="treasure", what="the second hand's locked chest", new=False, at=["chest-2"]), dict(kind="goods", what="fine salt", new=False, at=["cask"])], why="cities/coldbrine/BRIEF.md", made=""))
 
 
@@ -162,15 +174,15 @@ def the_mine():
         best = min(((float((np.abs((h := np.array([f(*(turn(q, a)+(x+dx_, y+dy_)), z) for q in w]))-np.median(h)) > .024).mean())+.4*float(np.ptp(h))+.02*math.hypot(dx_, dy_), dx_, dy_, float(np.median(h))) for dx_ in np.arange(-reach, reach+.01, .2) for dy_ in np.arange(-reach, reach+.01, .2)))
         return res(i, role, x+best[1], y+best[2], a, size, best[3], **k)
     cx, cy = mine.WORK
-    R = [g("chest", "chest", *inside.ROWS["gallery.chest"][2][:2], H, (1.15, .65, .7)), g("landing", "store", -8.2, 1.4, -H, (1.4, .6, .8)), g("bench", "store", cx-1.9, cy-1.6, 0., (1.5, .6, .8), 1.8), g("seat", "seat", cx-.2, cy-2.3, 0., (.6, .6, .5), 1.8, .4),
-         g("cart", "store", cx+.7, cy-1.9, .2, (1.2, .7, .8), 1.8),
-         g("cask", "store", -8.1, -1.6, -H, (.8, .8, 1.), 2.), g("face-cask", "store", -17.5, 21.6, -H, (.6, .6, 1.), 1.8, 0.), g("bend", "store", -22.2, 14.3, math.pi, (.6, .6, 1.), 2.2, 0.), g("bend-2", "store", -13.2, 8.2, H, (.6, .6, .8), 2.2, 0.), g("older", "store", -30.6, 19.0, 0., (.6, .6, .8), 3., 0.), g("nook", "store", -22.8, 3.6, math.pi, (.8, .8, 1.), 1.8, .6)]
+    R = [g("chest", "chest", *inside.ROWS["gallery.chest"][2][:2], H, (1.15, .65, .7)), g("landing", "store", -8.2, 1.4, -H, (1.4, .6, .8)), g("bench", "store", cx+1.5, cy-1.2, H, (1.2, .6, .8), 1.8, .4), g("seat", "seat", cx+.1, cy-3.2, 0., (.6, .6, .5), 1.8, .4),
+         g("cask", "store", -8.1, -1.6, -H, (.8, .8, 1.), 2.), g("face-cask", "store", -15.1, 19.3, H, (.6, .6, 1.), 1.8, .2), g("bend", "store", -22.2, 14.3, math.pi, (.6, .6, 1.), 2.2, 0.), g("bend-2", "store", -13.2, 8.2, H, (.6, .6, .8), 2.2, 0.), g("older", "store", -30.6, 19.0, 0., (.6, .6, .8), 3., 0.), g("bin", "store", -8.12, 3.05, -H, (2.02, .90, 1.3), 2., 0.), g("work", "station", -17.38, 20.3, -1.77, (1.95, .74, 1.1), 1.8, 0.), g("props", "store", -20.4, 12.75, .1, (2.0, .8, .7), 2.2, .6), g("nook", "store", -22.8, 3.6, math.pi, (.8, .8, 1.), 1.8, .6)]
     things = [box("chest", "household chest", "treasure", 4, "sealed with salt and with a lock. No key is known", "nobody", fills="chest"), it("crate", "crate", "store", "hooks and spare staves for the buckets", DIG, fills="landing"), it("coil", "rope coil", "store", "what is left of the last rope", DIG, at="crate", side="left", gap=.1),
-              it("sacks", "tied sack", "store", "cut salt, broken small", DIG, fills="bench"), it("sacks-2", "tied sack", "store", "the same", DIG, at="sacks", side="left", gap=.06), it("stool", "stool", "seat", "a block would do. Somebody carried this down", DIG, fills="seat"), it("basket", "deep basket", "store", "salt goes up in it on a back", DIG, fills="cart"), it("jar", "murk jar", "store", "sweet water, let down for those who work here", DIG, at="stool", side="right", gap=.15),
+              it("sacks", "tied sack", "store", "cut salt, broken small", DIG, fills="bench"), it("sacks-2", "tied sack", "store", "the same", DIG, at="sacks", side="left", gap=.06), it("stool", "stool", "seat", "a block would do. Somebody carried this down", DIG, fills="seat"), it("basket", "deep basket", "store", "salt goes up in it on a back", DIG, at="work", side="left", gap=.12), it("jar", "murk jar", "store", "sweet water, let down for those who work here", DIG, at="work", side="right", gap=.12),
               goods("chest-top", "chest", "household", "coins laid out in a row on the lid, and a tooth: somebody paid to be let by", "nobody", "coin|teeth|candle", "some"),
               it("cask", "store barrel", "store", "lamp oil, let down on the rope", OVER, fills="cask"), goods("cask-top", "cask", "tools", "a lantern, a hammer and a cup, left where the next one down will find them", DIG, "lantern|hammer|beaker"),
               it("face-cask", "store barrel", "store", "fine crystals, kept apart from the rest", DIG, fills="face-cask"), goods("face-top", "face-cask", "tools", "a chisel, a hammer, half a loaf", DIG, "chisel|hammer|bread|salt", "some"),
-              it("bend", "store barrel", "store", "nails and wedges for the props, gone to rust", DIG, fills="bend"), goods("bend-top", "bend", "tools", "a saw, a nail or two and a burnt-out candle", DIG, "nail|candle|bowl"), it("bend-crate", "crate", "store", "broken small and never sent up", DIG, at="bend", side="left", gap=.2), it("bend-sack", "tied sack", "store", "cut salt", DIG, at="bend", side="right", gap=.1),
+              it("bin", "coldbrine salt bin", "store", "cut salt waits here for the bucket: it goes up when the overseer whistles", OVER, fills="bin"), it("work", "coldbrine packing bench", "table", "blocks are squared on it, so that nobody carries up what will be thrown away", DIG, fills="work"), goods("work-top", "work", "tools", "a hammer, two chisels, a candle burnt to its foot", DIG, "hammer|chisel|candle|salt", "some"),
+              it("props", "coldbrine prop stack", "store", "squared timber for the roof of the bend, and nobody has been given the time to set it", OVER, fills="props"), it("bend", "store barrel", "store", "nails and wedges for the props, gone to rust", DIG, fills="bend"), goods("bend-top", "bend", "tools", "a saw, a nail or two and a burnt-out candle", DIG, "nail|candle|bowl"), it("bend-crate", "crate", "store", "broken small and never sent up", DIG, at="bend", side="left", gap=.2), it("bend-sack", "tied sack", "store", "cut salt", DIG, at="bend", side="right", gap=.1),
               it("bend-2", "deep basket", "store", "somebody set it down to rest and did not come back for it", DIG, fills="bend-2"), it("bend-3", "tied sack", "store", "salt, set hard as a stone", DIG, at="bend-2", side="right", gap=.12),
               it("older", "crate", "store", "from the older shaft's time: the lid has burst", DIG, fills="older"), it("older-2", "rope coil", "store", "it breaks in the hand", DIG, at="older", side="left", gap=.12),
               it("nook", "store barrel", "store", "what nine people had to drink, and it is dry", "nobody", fills="nook"), goods("nook-top", "nook", "household", "a bowl, a cup and a flute: they were not yet done with the evening", "nobody", "bowl|beaker|saxhleel bone flute", "some")]
@@ -184,7 +196,7 @@ def the_mine():
     views = mine.VIEWS
     indoors("Mine", "Coldbrine Mine", "a cut stair down to a black pool under a shaft of day, and galleries in clear grey salt", M, placed, {"GalleryDoor": "coldbrine/mine/gallery"}, D, D[0]["arrival"], ((-48.5, -18.6, -2.7), (19.6, 37., 13.6)), zones, R, held, mine_room.fires(), mine_room.DAY, mine_room.AMBIENT, views,
             things, "ring", OVER, "the ledge by the water, and the way from the stair to the galleries", people=[dict(who=DIG, spot="works.5", does="fills buckets under the shaft"), dict(who=DIG, spot="works.6", does="cuts salt")],
-            left=[dict(id="gallery", at="zone:N", why="nine lie here; eight metres by eight are kept open, because they get up"), dict(id="lair", at="zone:C", why="the crab turns round in it"), dict(id="face", at="zone:F", why="room to swing a pick")]+[dict(id=f"wall-{n}{s_}", at=f"zone:{n}", wall=s_, why="cut salt: nothing is hung on it") for n in "AFNC" for s_ in "nesw"],
+            left=[dict(id="gallery", at="zone:N", why="nine lie here; eight metres by eight are kept open, because they get up"), dict(id="lair", at="zone:C", why="the crab turns round in it"), dict(id="face", at="zone:F", why="room to swing a pick")]+[dict(id=f"wall-{n}{s_}", at=f"zone:{n}", wall=s_, why="cut rock salt, no wood in it to take a peg: what stands here stands on the floor") for n in "AFNC" for s_ in "nesw"],
             gives=dict(who="nobody", before="a stair that anybody may go down", use="works", open="always", lock="none", gives=[dict(kind="treasure", what="the sealed chest", new=True, at=["chest"]), dict(kind="ore", what="iron in two places", new=False, at=["ore-1", "ore-2"])], why="cities/coldbrine/BRIEF.md", made=""),
             extra=dict(water=0., water_says="one level water at z 0 in the round chamber, black and quite calm, 2 metres deep; its bed is ours. It stands at -9.8 to 9.8 in x and y", fog=dict(says="a thin damp haze that shows the shaft of day over the pool", near=6., far=45., most=.35, colour=[.30, .36, .40])))
 
@@ -193,6 +205,14 @@ ROOMS = dict(PanHouse=pan_house, Hut=hut, Shed=shed, Mine=the_mine)
 
 
 # ---------------------------------------------------------------- out of doors
+def built(S, i):
+    """The kit's own piece that stands in this yard, as part of what is built there: its place is joinery.OUT's."""
+    k = joinery.OUT[S.name][0]
+    x, y, a, z = next(r for r in joinery.site() if r[0] == k)[1:5]
+    lo, hi = next(joinery.model(w) for w, r in joinery.MADE.items() if r[1] == k).bounds()
+    S.spot(i, "store", *S.inn(x, y), a-S.a, [round(float(v), 2) for v in hi-lo], z-S.z, built=True)
+
+
 def by_fire():
     (x, y), a, z = site("coldbrine", "CookFire")
     S = Space("coldbrine", "CookFire", x, y, a, z, (-2.9, -2.6, 2.9, 2.6), 3.)
@@ -221,32 +241,35 @@ def white_pan():
     S.hold("shovel", "a wooden shovel", *p(-23.6, 9.0), .5, "beside the barrow", .03)
     S.spot("bags", "store", *p(-20.6, 9.6), 0., (1.6, .7, 1.))
     things = [it("basket", "deep basket", "store", "raked salt, to be carried up to dry", DIG, fills="bags"), it("basket-2", "wide basket", "store", "the same", DIG, at="basket", side="right", gap=.15), it("basket-3", "deep basket", "store", "the same, and it leaks", DIG, at="basket", side="left", gap=.2), it("cask", "store barrel", "store", "water to drink, with the whole pan white round it", DIG, at="basket-3", side="left", gap=.2), goods("cask-top", "cask", "household", "a cup, and bread wrapped in a rag", DIG, "beaker|bread|rag")]
+    built(S, "tubs")
     S.people.append(dict(who=DIG, spot="works.1", does="rakes"))
-    return S.write("The white pan", DIG, "the last pan, dry and white, raked into rows of heaps; a crab has crossed it", things, ((7.5, -3.6, 0.), -1.2), "ring", "the crab's track and the rows between the heaps")
+    return S.write("The white pan", DIG, "the last pan, dry and white, raked into rows of heaps; a crab has crossed it. A row of tubs takes what is raked", things, ((7.5, -3.6, 0.), -1.2), "ring", "the crab's track and the rows between the heaps")
 
 
 def carts():
     """The ground before the pan-house door: what is ready for the road."""
     (x, y), a, z = site("coldbrine", "PanHouse")
-    S = Space("coldbrine", "PanYard", *(turn((9.2, -7.7), a)+(x, y)), a, None, (-3.0, -1.8, 3.0, 2.0), 3.)
+    S = Space("coldbrine", "PanYard", *(turn((9.2, -7.7), a)+(x, y)), a, None, (-3.0, -1.8, 3.0, 4.1), 3.)
+    built(S, "crib")
     S.spot("load", "store", -.7, .5, 0., (1.5, .8, 1.1), S.under(-.7, .5))
     S.spot("bags", "store", 1.7, .7, 0., (1.6, .8, 1.), S.under(1.7, .7))
     things = [it("cask", "store barrel", "store", "white salt, headed up for the road", OVER, fills="load"), goods("cask-top", "cask", "tools", "a hammer and nails for the last lid, and a lump of salt to show a buyer", OVER, "hammer|nail|salt"), it("cask-2", "crate", "store", "lamps' oil, come in by the same cart", OVER, at="cask", side="left", gap=.08), it("bag", "tied sack", "store", "grey salt", OVER, fills="bags"), it("bag-2", "tied sack", "store", "grey salt", OVER, at="bag", side="right", gap=.07), it("bag-3", "tied sack", "store", "grey salt, and one has burst", OVER, at="bag", side="left", gap=.09)]
     S.hold("barrow", "a wheelbarrow, empty, tipped on its nose", 2.4, -1.4, 2.2, "put by")
-    return S.write("Before the pan-house", OVER, "casks and sacks that wait for the cart", things, ((-2.4, -1.7), .3), "ring", "the way in to the pan-house, and room for a cart to turn")
+    return S.write("Before the pan-house", OVER, "casks and sacks that wait for the cart, and a crib of mangrove under the eave", things, ((-2.4, -1.7), .3), "ring", "the way in to the pan-house, and room for a cart to turn")
 
 
 def shaft_head():
     (x, y), a, z = site("coldbrine", "Headframe")
     q = turn((-3.8, 6.9), a)+(x, y)
-    S = Space("coldbrine", "ShaftHead", *q, a, None, (-2.4, -1.4, 2.6, 1.6), 3.)
+    S = Space("coldbrine", "ShaftHead", *q, a, None, (-2.4, -1.4, 2.6, 2.2), 3.)
+    built(S, "props")
     S.level("jar", "store", 1.7, .9, math.pi, (.7, .7, 1.), .6)
     S.spot("ropes", "store", -.6, .5, math.pi, (1.6, .7, .8), S.under(-.6, .5))
     things = [it("crate", "crate", "store", "shackle pins, wedges, a mallet", OVER, fills="ropes"), it("coil", "rope coil", "store", "new rope, and nobody has yet dared to hang it", OVER, at="crate", side="right", gap=.12), it("basket", "deep basket", "store", "empty: the next one down takes it", DIG, at="crate", side="left", gap=.15), it("jar", "store barrel", "store", "water, for the overseer", OVER, fills="jar"), goods("jar-top", "jar", "household", "his cup, and a lantern for whoever goes down", OVER, "beaker|lantern")]
     S.hold("bucket-1", "an iron-bound wooden bucket", 1.6, -.5, .3, "brine, on its way to the first pan")
     S.hold("bucket-2", "an iron-bound wooden bucket", 2.0, -.2, 1.9, "the other of the pair")
     S.people.append(dict(who=OVER, spot="npc.overseer", does="stands and is seen to stand"))
-    return S.write("The head of the shaft", OVER, "ropes and buckets by the headframe", things, ((-2., -1.1), .4), "ring", "the way round the pit")
+    return S.write("The head of the shaft", OVER, "ropes and buckets by the headframe, and pit timber that has not gone down yet", things, ((-2., -1.1), .4), "ring", "the way round the pit")
 
 
 def shed_front():
@@ -272,7 +295,7 @@ def hollow():
     S = Space("coldbrine", "Hollow", *h["at"], h["turn"], h["floor"], (-3., -3., 4.6, 3.), 3.)
     n = S.inn(h["at"][0]+1.2, h["at"][1]-2.3)
     del n
-    S.spot("bag", "store", 1.9, 2.1, math.pi, (.8, .6, .7), S.under(1.9, 2.1))
+    S.spot("bag", "store", 1.5, 2.0, math.pi, (.8, .6, .7), S.under(1.5, 2.0))
     things = [it("bag", "tied sack", "store", "a night's things: whoever waits here has waited before", NEE, fills="bag"), it("jar", "store barrel", "store", "it came down on the tide, and it is a table now", NEE, at="bag", side="left", gap=.1), goods("jar-top", "jar", "household", "a loaf, a candle for a signal and a shell to drink from", NEE, "food bread a|candle|shell"), it("food", "lidded basket", "store", "bread, for more than one", NEE, at="bag", side="right", gap=.12)]
     S.hold("shell", "a broken mudcrab shell", 4.6, -1.9, .8, "cast, and rolled out of the way")
     S.people.append(dict(who=NEE, spot="npc.neeja", does="waits"))

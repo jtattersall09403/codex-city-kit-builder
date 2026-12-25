@@ -1,6 +1,6 @@
 {
 "ARGCbAdit": {
-"triangles": 7928,
+"triangles": 6769,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbOld",
@@ -32,7 +32,7 @@
 "radius": 223.7
 },
 "ARGCbDark": {
-"triangles": 3,
+"triangles": 2,
 "sheets": [
 "Coldbrine\\CbTar"
 ],
@@ -42,6 +42,35 @@
 77.0
 ],
 "radius": 101.7
+},
+"ARGCbDrainRack": {
+"triangles": 3226,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbFibre",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+0.0,
+-1.2,
+56.7
+],
+"radius": 93.7
+},
+"ARGCbFuelCrib": {
+"triangles": 2716,
+"sheets": [
+"Coldbrine\\CbFibre",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+0.0,
+-0.7,
+43.4
+],
+"radius": 68.2
 },
 "ARGCbGalleryDoor": {
 "triangles": 733,
@@ -57,7 +86,7 @@
 "radius": 85.9
 },
 "ARGCbHeadframe": {
-"triangles": 15411,
+"triangles": 15261,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -75,7 +104,7 @@
 "big": true
 },
 "ARGCbHeapA": {
-"triangles": 571,
+"triangles": 570,
 "sheets": [
 "Coldbrine\\CbCrust"
 ],
@@ -93,13 +122,13 @@
 ],
 "middle": [
 6.9,
--2.6,
+-2.7,
 22.0
 ],
 "radius": 137.3
 },
 "ARGCbHeapC": {
-"triangles": 548,
+"triangles": 549,
 "sheets": [
 "Coldbrine\\CbCrust"
 ],
@@ -111,7 +140,7 @@
 "radius": 105.2
 },
 "ARGCbHeapD": {
-"triangles": 563,
+"triangles": 564,
 "sheets": [
 "Coldbrine\\CbCrust"
 ],
@@ -123,7 +152,7 @@
 "radius": 117.5
 },
 "ARGCbHollow": {
-"triangles": 20892,
+"triangles": 19944,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFloor",
@@ -140,7 +169,7 @@
 "big": true
 },
 "ARGCbHut": {
-"triangles": 11024,
+"triangles": 10974,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbPane",
@@ -156,7 +185,7 @@
 "big": true
 },
 "ARGCbHutDoor": {
-"triangles": 706,
+"triangles": 708,
 "sheets": [
 "Coldbrine\\CbIron",
 "Coldbrine\\CbTar"
@@ -169,7 +198,7 @@
 "radius": 87.6
 },
 "ARGCbHutInside": {
-"triangles": 5503,
+"triangles": 5536,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbIron",
@@ -211,7 +240,7 @@
 "radius": 1392.2
 },
 "ARGCbMineBurrow1": {
-"triangles": 4697,
+"triangles": 4698,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -224,7 +253,7 @@
 "radius": 943.7
 },
 "ARGCbMineBurrow2": {
-"triangles": 4697,
+"triangles": 4698,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -237,7 +266,7 @@
 "radius": 581.4
 },
 "ARGCbMineBurrow3": {
-"triangles": 4697,
+"triangles": 4698,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -250,7 +279,7 @@
 "radius": 654.9
 },
 "ARGCbMineCrust1": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -263,7 +292,7 @@
 "radius": 433.6
 },
 "ARGCbMineCrust2": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -276,7 +305,7 @@
 "radius": 364.1
 },
 "ARGCbMineCrust3": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -289,20 +318,20 @@
 "radius": 412.0
 },
 "ARGCbMineCrust4": {
-"triangles": 5917,
+"triangles": 5916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
 ],
 "middle": [
 -194.8,
-473.3,
+473.2,
 195.8
 ],
-"radius": 394.1
+"radius": 394.2
 },
 "ARGCbMineCrust5": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -315,7 +344,7 @@
 "radius": 341.8
 },
 "ARGCbMineCrust6": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -328,7 +357,7 @@
 "radius": 360.7
 },
 "ARGCbMineCrust7": {
-"triangles": 5916,
+"triangles": 5915,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -341,7 +370,7 @@
 "radius": 319.0
 },
 "ARGCbMineCrust8": {
-"triangles": 5917,
+"triangles": 5916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
@@ -354,17 +383,17 @@
 "radius": 326.6
 },
 "ARGCbMineCrust9": {
-"triangles": 5917,
+"triangles": 5916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbSalt"
 ],
 "middle": [
 514.8,
-386.0,
+387.4,
 194.8
 ],
-"radius": 352.5
+"radius": 351.6
 },
 "ARGCbMineFace": {
 "triangles": 958,
@@ -380,7 +409,7 @@
 "radius": 191.1
 },
 "ARGCbMineGalleries1": {
-"triangles": 5387,
+"triangles": 5389,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -393,7 +422,7 @@
 "radius": 658.2
 },
 "ARGCbMineGalleries2": {
-"triangles": 5388,
+"triangles": 5389,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -406,7 +435,7 @@
 "radius": 685.7
 },
 "ARGCbMineGalleries3": {
-"triangles": 5387,
+"triangles": 5389,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -419,7 +448,7 @@
 "radius": 872.0
 },
 "ARGCbMineGalleries4": {
-"triangles": 5388,
+"triangles": 5389,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -432,7 +461,7 @@
 "radius": 732.8
 },
 "ARGCbMineLanding": {
-"triangles": 5914,
+"triangles": 5916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -460,7 +489,7 @@
 "radius": 236.7
 },
 "ARGCbMineNine1": {
-"triangles": 3775,
+"triangles": 3774,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbOld",
@@ -488,7 +517,7 @@
 "radius": 463.5
 },
 "ARGCbMinePool1": {
-"triangles": 5369,
+"triangles": 5382,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -501,7 +530,7 @@
 "radius": 597.6
 },
 "ARGCbMinePool2": {
-"triangles": 5369,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -514,7 +543,7 @@
 "radius": 669.0
 },
 "ARGCbMinePool3": {
-"triangles": 5369,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -527,7 +556,7 @@
 "radius": 704.8
 },
 "ARGCbMinePool4": {
-"triangles": 5370,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -540,7 +569,7 @@
 "radius": 804.5
 },
 "ARGCbMinePool5": {
-"triangles": 5369,
+"triangles": 5382,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -553,7 +582,7 @@
 "radius": 635.5
 },
 "ARGCbMinePool6": {
-"triangles": 5370,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -566,7 +595,7 @@
 "radius": 789.9
 },
 "ARGCbMinePool7": {
-"triangles": 5369,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
@@ -579,20 +608,20 @@
 "radius": 756.9
 },
 "ARGCbMinePool8": {
-"triangles": 5370,
+"triangles": 5383,
 "sheets": [
 "Coldbrine\\CbFloor",
 "Coldbrine\\CbSalt"
 ],
 "middle": [
 910.1,
-59.3,
+53.3,
 342.5
 ],
-"radius": 745.9
+"radius": 743.6
 },
 "ARGCbMineShaft": {
-"triangles": 1902,
+"triangles": 1910,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -607,7 +636,7 @@
 "radius": 405.2
 },
 "ARGCbMineStair": {
-"triangles": 2607,
+"triangles": 2608,
 "sheets": [
 "Coldbrine\\CbSalt"
 ],
@@ -619,7 +648,7 @@
 "radius": 1078.2
 },
 "ARGCbMineTimber1": {
-"triangles": 4915,
+"triangles": 4916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbOld",
@@ -633,7 +662,7 @@
 "radius": 1142.4
 },
 "ARGCbMineTimber2": {
-"triangles": 4915,
+"triangles": 4916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbOld",
@@ -647,7 +676,7 @@
 "radius": 759.6
 },
 "ARGCbMineTimber3": {
-"triangles": 4915,
+"triangles": 4916,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -675,7 +704,7 @@
 "radius": 560.0
 },
 "ARGCbMineTimber5": {
-"triangles": 4916,
+"triangles": 4917,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -702,6 +731,21 @@
 156.8
 ],
 "radius": 234.4
+},
+"ARGCbPackBench": {
+"triangles": 982,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbFloor",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+-0.1,
+-0.7,
+35.1
+],
+"radius": 79.4
 },
 "ARGCbPanFloor1": {
 "triangles": 2194,
@@ -752,7 +796,7 @@
 "radius": 1709.5
 },
 "ARGCbPanFloor5": {
-"triangles": 2374,
+"triangles": 2372,
 "sheets": [
 "Coldbrine\\CbFloor"
 ],
@@ -764,7 +808,7 @@
 "radius": 1651.6
 },
 "ARGCbPanFloor6": {
-"triangles": 1854,
+"triangles": 1853,
 "sheets": [
 "Coldbrine\\CbFloor"
 ],
@@ -789,7 +833,7 @@
 "big": true
 },
 "ARGCbPanHouse": {
-"triangles": 19603,
+"triangles": 19618,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -819,7 +863,7 @@
 "radius": 89.2
 },
 "ARGCbPanHouseInside1": {
-"triangles": 5651,
+"triangles": 5657,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -831,14 +875,14 @@
 "Coldbrine\\CbWall"
 ],
 "middle": [
--403.2,
-0.1,
+-329.7,
+-0.0,
 188.5
 ],
-"radius": 396.0
+"radius": 442.4
 },
 "ARGCbPanHouseInside2": {
-"triangles": 5651,
+"triangles": 5657,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -857,7 +901,7 @@
 "radius": 554.2
 },
 "ARGCbPanHouseInside3": {
-"triangles": 5652,
+"triangles": 5658,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -876,7 +920,7 @@
 "radius": 632.5
 },
 "ARGCbPanHouseInside4": {
-"triangles": 5651,
+"triangles": 5657,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -895,7 +939,7 @@
 "radius": 707.9
 },
 "ARGCbPanHouseInside5": {
-"triangles": 5651,
+"triangles": 5657,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -914,7 +958,7 @@
 "radius": 448.7
 },
 "ARGCbPanHouseInside6": {
-"triangles": 5652,
+"triangles": 5658,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -945,7 +989,7 @@
 "radius": 3862.3
 },
 "ARGCbPanWall1": {
-"triangles": 16926,
+"triangles": 16913,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -961,7 +1005,7 @@
 "big": true
 },
 "ARGCbPanWall2": {
-"triangles": 13224,
+"triangles": 13209,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -977,7 +1021,7 @@
 "big": true
 },
 "ARGCbPanWall3": {
-"triangles": 11563,
+"triangles": 11552,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -993,7 +1037,7 @@
 "big": true
 },
 "ARGCbPanWall4": {
-"triangles": 13379,
+"triangles": 13369,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1009,7 +1053,7 @@
 "big": true
 },
 "ARGCbPanWall5": {
-"triangles": 13451,
+"triangles": 13445,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbFibre",
@@ -1026,7 +1070,7 @@
 "big": true
 },
 "ARGCbPanWall6": {
-"triangles": 11886,
+"triangles": 11881,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1042,7 +1086,7 @@
 "big": true
 },
 "ARGCbPanWall7": {
-"triangles": 13889,
+"triangles": 13882,
 "sheets": [
 "Coldbrine\\CbCrust",
 "Coldbrine\\CbIron",
@@ -1057,8 +1101,54 @@
 "radius": 1493.4,
 "big": true
 },
+"ARGCbPropStack": {
+"triangles": 514,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbIron",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+-1.3,
+-0.6,
+22.5
+],
+"radius": 76.4
+},
+"ARGCbSaltBin": {
+"triangles": 1877,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbIron",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+0.0,
+-0.7,
+45.0
+],
+"radius": 88.6
+},
+"ARGCbSettleVat": {
+"triangles": 1458,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbFloor",
+"Coldbrine\\CbIron",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+0.0,
+-4.4,
+34.8
+],
+"radius": 67.5
+},
 "ARGCbShed": {
-"triangles": 15298,
+"triangles": 15305,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbIron",
@@ -1100,7 +1190,7 @@
 "radius": 86.1
 },
 "ARGCbShedInside1": {
-"triangles": 5884,
+"triangles": 5878,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbFloor",
@@ -1114,7 +1204,7 @@
 "radius": 271.8
 },
 "ARGCbShedInside2": {
-"triangles": 5884,
+"triangles": 5879,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbFloor",
@@ -1131,7 +1221,7 @@
 "radius": 370.0
 },
 "ARGCbShedInside3": {
-"triangles": 5884,
+"triangles": 5879,
 "sheets": [
 "Coldbrine\\CbFibre",
 "Coldbrine\\CbFloor",
@@ -1143,6 +1233,22 @@
 120.7
 ],
 "radius": 272.3
+},
+"ARGCbTubRow": {
+"triangles": 1116,
+"sheets": [
+"Coldbrine\\CbCrust",
+"Coldbrine\\CbFibre",
+"Coldbrine\\CbFloor",
+"Coldbrine\\CbOld",
+"Coldbrine\\CbTar"
+],
+"middle": [
+0.0,
+0.1,
+18.8
+],
+"radius": 72.6
 },
 "ARGCbWell": {
 "triangles": 1773,

@@ -1,4 +1,4 @@
-{"room": "PanYard", "kind": "ring", "about": "casks and sacks that wait for the cart", "narrow": [], "table": "7f5db1dcb1d9",
+{"room": "PanYard", "kind": "ring", "about": "casks and sacks that wait for the cart, and a crib of mangrove under the eave", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "cask", "piece": "store barrel", "role": "store", "put": {"fills": "load"}, "user": "the overseer", "why": "white salt, headed up for the road", "pose": [-0.748, 0.424, 0.012, 3.2463], "form": "ware:OakBarrelStore"},
   {"id": "cask-top", "role": "goods", "put": {"on": "cask"}, "goods": "tools", "owner": "the overseer", "amount": "few", "items": ["Skyrim.esm:05CAE1", "HearthFires.esm:00300F", "Skyrim.esm:074A19"], "why": "a hammer and nails for the last lid, and a lump of salt to show a buyer"},
