@@ -103,7 +103,7 @@
 "radius": 2116.4
 },
 "ARGHigCavePads": {
-"triangles": 34232,
+"triangles": 36248,
 "sheets": [
 "Highwater\\HigHorn",
 "Highwater\\HigLeaf",
@@ -131,16 +131,16 @@
 "big": true
 },
 "ARGHigCaveStones": {
-"triangles": 8816,
+"triangles": 9834,
 "sheets": [
 "Highwater\\HigRock"
 ],
 "middle": [
-16.6,
-30.4,
--17.4
+15.9,
+41.9,
+-81.7
 ],
-"radius": 2741.5,
+"radius": 2753.5,
 "big": true
 },
 "ARGHigCaveThroat": {

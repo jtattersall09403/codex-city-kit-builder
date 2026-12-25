@@ -205,7 +205,10 @@ def stones():
     M, R = mesh.Mesh(), rand("highwater cavern")
     for i, (x, y, z, r, t) in enumerate(SHORE):
         big = max(r) > 1.45
-        S = rock.carve(60+i, [((0, 0, r[2]*.15), r), ((r[0]*.95, r[1]*.45, -.1), (r[0]*.62, r[1]*.66, r[2]*.62)), ((-r[0]*.8, -r[1]*.75, -.15), (r[0]*.45, r[1]*.5, r[2]*.45))], tris=430 if big else 330, worn=.13, sides=11, beds=(.42, .16, (.05, .09)), joints=[((1., .3, .1), .1, .05, .16)], rough=.05, moss=0., depth=.6, grid=64, name="fallen", mat=ROCK)
+        k = np.linspace(0, math.tau, 13)[:-1]              # a block stands on the floor, wherever that lies under it: a swimmer sees its foot
+        foot = max(.6, z-min(float(bed(x+max(r)*f*math.cos(a), y+max(r)*f*math.sin(a))) for a in k for f in (.5, 1.1))+.3)
+        under = [((0, 0, -foot*.60), (r[0]*1.10, r[1]*1.12, foot*.64))] if foot > .9 else []
+        S = rock.carve(60+i, [((0, 0, r[2]*.15), r), ((r[0]*.95, r[1]*.45, -.1), (r[0]*.62, r[1]*.66, r[2]*.62)), ((-r[0]*.8, -r[1]*.75, -.15), (r[0]*.45, r[1]*.5, r[2]*.45)), *under], tris=600 if foot > 1.8 else 430 if big else 330, worn=.13, sides=11, beds=(.42, .16, (.05, .09)), joints=[((1., .3, .1), .1, .05, .16)], rough=.05, moss=0., depth=foot if under else .6, grid=64, name="fallen", mat=ROCK)
         M.add(S, (x, y, z), t, tint=.80 if z > -.6 else .72)
     # broken stone at the walls' foot, thick by the wall and thin away from it, none on the way
     spots = []
@@ -361,7 +364,7 @@ def roots(M, n, c, q, R):
         p, r = at(10.6)
         L, d = R.uniform(1.6, 4.6), R.uniform(.25, .9)
         P = leaf.curve([p+o*r*.6+Z3*.6, p+o*(r+d)+Z3*.1, p+o*(r+d*1.2)-Z3*L*.5, p+o*(r+d*R.uniform(.9, 1.5))-Z3*L], 8)
-        leaf.stem(M, P, .055*np.linspace(1.5, .25, 8), R, 4, np.linspace(.75, 1., 8)[:, None]*np.array([.86, .80, .62]), flutes=2)
+        leaf.stem(M, P, .055*np.r_[np.linspace(1.5, .40, 7), .03], R, 4, np.linspace(.75, 1., 8)[:, None]*np.array([.86, .80, .62]), flutes=2)
 
 
 Z3 = np.array([0, 0, 1.])
@@ -437,6 +440,7 @@ def pad(M, x, y, d, how, R):
     if how == "flat" and R.random() < .4:                            # an old one, gone brown, the water already over part of it
         tint = np.array([1., .62, .36])*R.uniform(.5, .8)
         P[..., 2] -= .05*(1+np.cos(A-a0-2.))*f
+        low[:-1, :, 2] = np.minimum(low[:-1, :, 2], P[:-1, :, 2]-.04)
     K = 12 if walk else 10
     sheet, slip = R.randrange(4)/4, R.random()
     UV = np.stack([sheet+t*K/4, slip+f*r/4*1.5], -1)
@@ -450,11 +454,18 @@ def pad(M, x, y, d, how, R):
     M.grid(HORN, rim[3:5], np.stack(np.broadcast_arrays(L[None]/3, np.array([a, b])[:, None]), -1), .95, True, flip=True)
     wet = np.array([1.05, .95, .80, .45])[:, None, None]*np.ones((4, n+1, 3))
     M.grid(UNDER, rim[4:], np.stack(np.broadcast_arrays(L[None]/3+slip, np.array([0, .03, .09, .17])[:, None]), -1), np.clip(wet, 0, 1), True, flip=True)
-    if fold:
-        lo = move(low)
-        M.grid(UNDER, lo, np.stack([f*r*np.cos(A)/3, f*r*np.sin(A)/3], -1)+slip, .9, True)
+    # the under side: every leaf has one, for he swims beneath them. The broad one's ribs stand out, thick by the stalk
+    rows = slice(None) if fold or broad else [0, 4, 7]
+    if not fold:
+        low[:-1, :, 2] = np.minimum(low[:-1, :, 2], -.05)               # under the water all over, or the surface would show through it in patches like a mirror
+    tone = .9
+    if broad:
+        thick = np.clip(1-1.6*ribs, 0, 1)*np.clip(f*6, 0, 1)*np.interp(f, [.16, .95, 1.], [1., .35, 0.])
+        low = low-Z3*(.24*thick)[..., None]
+        tone = (.92-.42*thick)[..., None]*np.ones(3)
+    M.grid(UNDER, move(low)[rows], (np.stack([f*r*np.cos(A)/3, f*r*np.sin(A)/3], -1)+slip)[rows], tone, True)
     for b in (0, -1):                                                # the cut edges of the notch, a finger thick
-        E = np.stack([move(P)[2:, b], move(np.concatenate([P[2:-1, b]-Z3*.10, (P[-1, b]-Z3*.13)[None]]))])
+        E = np.stack([move(P)[1:, b], move(np.concatenate([P[1:-1, b]-Z3*.10, (P[-1, b]-Z3*.13)[None]]))])
         M.grid(HORN, E, np.stack(np.broadcast_arrays(np.linspace(0, r/3, E.shape[1])[None], np.array([.21, .28])[:, None]), -1), .8, True, flip=b == 0)
     if walk:
         k = np.linspace(0, math.tau, 13)[:-1]

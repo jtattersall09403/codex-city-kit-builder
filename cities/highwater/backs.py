@@ -50,6 +50,17 @@ def main():
                 E.append((*p, max(plan.ground(*p), -.8)+1.65))
     n = look([(k, x, y, a, z) for k, x, y, a, z, _ in plan.site()], E, "outside:", ground=plan.land())
     E = [v[0] for k, v in below.VIEWS.items() if k not in ("plan", "roof")]
+    dry = len(E)
+    for x, y, d, how in cave.PADS:                          # a swimmer: under each leaf and beside it, looking up
+        E += [p for p in ((x, y+.3, -1.3), (x+d*.8, y, -.9)) if p[2] > float(cave.bed(*p[:2]))+.4]
+    for x in range(-24, 27, 6):                             # and about the lake, near its floor, and with his head out
+        for y in range(-15, 16, 6):
+            if math.hypot(x, y) < .8*float(cave.edge(math.atan2(y, x))) and all(math.hypot(x-p[0], y-p[1]) > 2.5 for p in cave.PILLARS):
+                E += [(x, y, z) for z in (max(float(cave.bed(x, y))+.5, -3.), .36) if z > float(cave.bed(x, y))+.4]
+    E = [e for e in E if all(math.hypot(e[0]-x, e[1]-y) > 1.5*max(r) for x, y, _, r, _ in cave.SHORE)]       # none stands inside a block
+    for x, y in ((-30.5, 5.), (-29.5, 7.5), (-28., -5.), (-26., 4.)):       # and who walks the beach to its ends
+        E.append((x, y, float(cave.bed(x, y))+1.65))
+    print(dry, "dry eyes and", len(E)-dry, "of a swimmer and on the beach")
     n += look([(k, at[0], at[1], a, at[2]) for k, at, a in cave.placed()], E, "below:")
     print("FAULTS: "+"; ".join(n) if n else "no faults")
     return n
