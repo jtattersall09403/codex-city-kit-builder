@@ -1,0 +1,379 @@
+{
+ "shell": "Gideon outdoors, giovesse-ward",
+ "world": [
+  -233809.7,
+  5030.4,
+  1250.2
+ ],
+ "turn": 0,
+ "arrival": [
+  -3.6,
+  -4.1,
+  0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "id": "from the castle stair",
+   "position": [
+    -2.8,
+    -4.1,
+    0.0,
+    1.5708
+   ],
+   "arrival": [
+    -3.6,
+    -4.1,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "from the ward\u2019s east side",
+   "position": [
+    4.9,
+    -2.8,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    5.7,
+    -2.8,
+    0.0,
+    -1.5708
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -16.0,
+    -5.4,
+    0.0
+   ],
+   "hi": [
+    -2.9,
+    -2.7,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -16.8,
+    -2.7,
+    0.0
+   ],
+   "hi": [
+    -6.2,
+    6.1,
+    3.0
+   ]
+  },
+  {
+   "zone": "C",
+   "lo": [
+    4.8,
+    -6.1,
+    0.0
+   ],
+   "hi": [
+    16.8,
+    0.7,
+    3.0
+   ]
+  },
+  {
+   "zone": "D",
+   "lo": [
+    -2.3,
+    1.2,
+    0.0
+   ],
+   "hi": [
+    3.9,
+    3.6,
+    3.0
+   ]
+  },
+  {
+   "zone": "E",
+   "lo": [
+    -6.2,
+    1.1,
+    0.0
+   ],
+   "hi": [
+    -2.3,
+    2.0,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -19.8,
+   -9.1,
+   -0.5
+  ],
+  "hi": [
+   19.8,
+   9.1,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "ghost watching",
+   "at": [
+    -9.3,
+    1.1,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "use": "digging",
+   "at": [
+    10.8,
+    -4.1,
+    0.0
+   ],
+   "size": [
+    1.4,
+    1.0
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "desk",
+   "role": "spot",
+   "position": [
+    -10.5,
+    1.1,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "heap",
+   "role": "spot",
+   "position": [
+    10.8,
+    -5.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.6,
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "id": "bowl",
+   "role": "spot",
+   "position": [
+    -12.6,
+    -2.0,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.1,
+    1.1,
+    2.0
+   ]
+  },
+  {
+   "id": "kit",
+   "role": "spot",
+   "position": [
+    -11.36,
+    2.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "id": "roof",
+   "role": "spot",
+   "position": [
+    -10.75,
+    1.1,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    3.95,
+    3.25,
+    2.0
+   ]
+  },
+  {
+   "id": "sledge",
+   "role": "spot",
+   "position": [
+    8.2,
+    -4.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.4,
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "id": "pile",
+   "role": "spot",
+   "position": [
+    14.8,
+    -4.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.9,
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "id": "seat",
+   "role": "spot",
+   "position": [
+    -1.8,
+    3.3,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "west wall",
+   "position": [
+    -16.7,
+    -1.9,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    3.6,
+    0.1,
+    2.4
+   ],
+   "belongs": "nobody"
+  },
+  {
+   "use": "south wall",
+   "position": [
+    -11.7,
+    -7.15,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    5.0,
+    0.1,
+    2.4
+   ],
+   "belongs": "nobody"
+  }
+ ],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "ghost watching",
+  "digging"
+ ],
+ "views": {
+  "1": [
+   [
+    -3.2,
+    -3.9,
+    1.74
+   ],
+   [
+    -12.2,
+    1.2,
+    0.74
+   ],
+   24
+  ],
+  "2": [
+   [
+    5.8,
+    -0.7,
+    1.74
+   ],
+   [
+    12.8,
+    -5.8,
+    0.54
+   ],
+   24
+  ],
+  "3": [
+   [
+    0.8,
+    1.3,
+    1.74
+   ],
+   [
+    0.8,
+    6.2,
+    1.14
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "watching the hatch, and digging out dressed stone",
+  "by": "a ghost hunter who watches the hatch by day, and a widow who digs the walls"
+ },
+ "people": [
+  {
+   "who": "Gratian Muro",
+   "at": "watch-stool",
+   "side": "front",
+   "does": "writing down what he hears under the hatch",
+   "when": "day",
+   "serves": [
+    "ghost watching"
+   ]
+  },
+  {
+   "who": "Meeka-Sul",
+   "at": "stone-basket",
+   "side": "front",
+   "does": "digging dressed stone out of the fall",
+   "when": "afternoon",
+   "serves": [
+    "digging"
+   ]
+  }
+ ]
+}

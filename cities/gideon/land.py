@@ -1,7 +1,7 @@
 """Survey, graded roadbeds and a disposable height-field for composition."""
 from fabric import *
 import register
-from scipy.ndimage import gaussian_filter,distance_transform_edt,map_coordinates
+from scipy.ndimage import minimum_filter,gaussian_filter,distance_transform_edt,map_coordinates
 import shapely as sh
 from PIL import Image,ImageDraw
 from landform import transplant,curtain_support,hold_foot
@@ -31,6 +31,9 @@ def geometry():
  roads['North Rise'][5]=[22,32,11.3]
  # Reach the plateau before the ramp starts to share a tread with the inner return.
  roads['North Rise'][3:4]=[[39,11,9.967],[36,18.5,11.3]]
+ # Two streets part at one height. The rise stays level until its pavement is clear of Blackwood Way's and then
+ # climbs evenly; begun at the fork itself, one pavement stood 0.8 m over the other where they met.
+ roads['North Rise'][1:2]=[[33.27,-27.25,2.6],[39,-21,4.12]]
  roads['Castle Road'][3:5]=[[57,20,2.6],[42,34,2.6],[42,40,2.6],[48,46,2.6]]
  roads['Quayside'][-1]=[42,40,2.6]
  # The map's northern trace supplies just the gate departure. One approach
@@ -87,10 +90,10 @@ def outbound(ground):
  roads['Watch track']=done['Watch Track']['stations']
 def cheek():
  # The run of North Rise whose west shoulder is retained above the level yard.
- return roads['North Rise'][:3]
+ return roads['North Rise'][:4]
 def rising():
  # The same run with the climb to the plateau. Its east shoulder is retained from the foot to the terrace wall.
- return roads['North Rise'][:5]
+ return roads['North Rise'][:6]
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
@@ -129,6 +132,9 @@ def field(pads,retaining=(),*,support=None,foot=None):
  shoreline=np.minimum(shoreline,np.where((x<-77)&(y>-41)&(y<33),x+79.,999))
  # wet edges and two sinuous mud ridges just above the tidal datum
  shoreline=np.minimum(shoreline,np.where((x<-80)&(x>-176)&(y>-52)&(y<77),-7.,999))
+ # West of the town the dug harbour ends on open marsh. Its floor rises there over about twelve metres, as a bank does, not as a cut face.
+ out=np.minimum(np.hypot(np.maximum(-176-x,0),np.maximum(np.maximum(y-77,-52-y),0)),np.maximum(np.maximum(y-33,-41-y),0))
+ shoreline=np.minimum(shoreline,np.where(x<-110,-7+out*(1+.12*np.sin(x*.21+y*.17))+.6*detail+np.maximum(x+116,0)*2,999))
  for cx,cy,rx,ry in [(-155,47,6,23),(-139,10,4,16),(-126,50,2,6),(-162,1,3,8)]:
   d=np.hypot((x-cx+2*np.sin(y*.19))/rx,(y-cy)/ry)
   shoreline=np.maximum(shoreline,1.37-d**2*1.8+detail*.54)
@@ -261,11 +267,29 @@ def field(pads,retaining=(),*,support=None,foot=None):
  # Its paved corner against the south tower reaches a metre past the shoulder for the first 3 m.
  a,b=np.array(roads['Blackwood Way'][-2:]);ways.append(([a.tolist(),(a+(b-a)*3/math.dist(a[:2],b[:2])).tolist()],7.7))
  for line,w in ways:z=roadway.bed(x,y,z,line,w)
+ # The streets inside the walls are laid on the level of the nearest one. Yard paving stands .047 over this
+ # ground, so the ground keeps a hand below every carriageway and footway; the great stair has its own bed.
+ inner=np.minimum.reduce([dist(x,y,p,q)[0] for p,q in zip(flight,flight[1:])])>4.2
+ # The natural bank stands higher than the yards along the east and south wall. It stops under the masonry: smoothed
+ # across the wall's axis it came through the inner face as a ramp of paving, worst by the Coach Gate.
+ if foot is not None:z=np.where((beyond<.3)&(beyond>-5)&(md>1.6)&~bridge,np.minimum(z,2.456+.021*detail),z)
+ street=(city>-.6)&inner&~bridge
+ z=np.where((md<1.6)&street,np.minimum(z,height-.125),z)
+ # At a fork the paving runs straight from one level to the other: under it the lower one of a pace round rules.
+ z=np.where((md<.9)&street,np.minimum(z,minimum_filter(np.where(md<1.6,height,99.),5)-.125),z)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
  np.save('survey/height.npy',z.astype('f'))
- def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
+ def survey(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
+ def sample(x,y):
+  # The half-metre survey cannot turn up a wall face .55 m out from the parapet's line: the bank began to climb in front of it
+  # and stood through the stone in points. The first hand inside the masonry keeps the level outside.
+  h=survey(x,y);X,Y=np.broadcast_arrays(np.asarray(x,float),np.asarray(y,float))
+  for u,v,_,a,length in retaining:
+   dx,dy=X-u,Y-v;out=dx*sin(a)-dy*cos(a);m=(abs(dx*cos(a)+dy*sin(a))<length/2+.06)&(out>.24)&(out<.85)
+   if m.any():h=np.where(m,np.minimum(h,survey(X+(.85-out)*sin(a),Y-(.85-out)*cos(a))),h)
+  return h
  sample.seats=retaining
  sample.foot=foot
  sample.routes=ways

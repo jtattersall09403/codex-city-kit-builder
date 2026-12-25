@@ -74,6 +74,13 @@ def finial(f, *, diameter=.746, height=.787, wear=1., phase=0.):
         f.turn('smoked',0,0,size([(.19,.133),(.234,.172),(.292,.177),(.32,.119),
                                  (.454,.187),(.531,.177),(.621,.117),(.762,.034)]),18)
         return
+    if getattr(f,'lean',False):
+        # On a roof seventeen metres up: the skirt and the bud, their outline kept.
+        from polish import rolled_normals
+        for m,rows,n in (('bronze',[(-.144,.369),(.03,.348),(.247,.167)],8),('smoked',[(.2,.172),(.334,.128),(.47,.185),(.6,.138),(.77,.03)],6)):
+            rings=[[(r*np.cos(tau*i/n),r*np.sin(tau*i/n),z) for i in range(n)] for z,r in size(rows)]
+            rolled_normals(f,m,rings);f.loft(m,rings,cap=False)
+        return
     def turn(material,profile,n,taper,start,error=None):
         scaled=size(profile)
         if H!=W:

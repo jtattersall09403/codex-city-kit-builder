@@ -15,11 +15,11 @@ def _reed(f,m,path,r,n=5,*,loop=False,guide=(0,0,1)):
     path=np.asarray(path)
     if f.profile=='game' and np.max(r)<.03:n=min(n,4)
     if f.lean:
-        n=min(n,4 if np.max(r)<.05 else 5)
-        if loop and len(path)>24:path=path[::ceil(len(path)/36)]
+        n=min(n,3 if np.max(r)<.04 else 4 if np.max(r)<.05 else 5)          # a cord on a roof: three sides
+        if loop and len(path)>24:path=path[::ceil(len(path)/(36 if np.ptp(path[:,0])>5 else 20))]
         elif not loop and np.isscalar(r) and len(path)>2:
             from fabric import lean_path
-            path=lean_path(path,max(.012,.6*r))
+            path=lean_path(path,max(.03,.6*r))
     radii=[r]*len(path) if np.isscalar(r) else r
     rings=[]
     for j,p in enumerate(path):
@@ -255,7 +255,7 @@ def round_thatch(f,home=True):
         for j in range(12):
             a=tau*j/12
             for s in ((1,) if f.lean else (-1,1)):
-                path=[_pt(a+t*.118/r,r+s*t*.114,z+.106*(1-t*t)) for t in (-1,-.62,0,.62,1)]
+                path=[_pt(a+t*.118/r,r+s*t*.114,z+.106*(1-t*t)) for t in ((-1,0,1) if f.lean else (-1,-.62,0,.62,1))]
                 _reed(f,'cord',path,.028,5)
 
 

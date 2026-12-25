@@ -31,6 +31,7 @@ def _raised(f,make,pitch,seat):
  for faces in f.faces.values():
   for xyz,_,_ in faces:
    xyz[:,2]+=np.maximum(xyz[:,2]-seat,0)*(pitch-1)
+ f.stock=[]          # the blocks no longer stand where they were noted
 
 def _wall(f,width,height,depth):
  """Structural scarp. Hold the face plane and break the coping independently."""
