@@ -27,6 +27,7 @@ Each room of `rooms/` has its own frame, in metres.
 | Doors | 13 rows: six pairs and the walled gallery's own door. Pan-house, hut and shed have a leaf; the main shaft, the older shaft and the crab's hole are dark passages |
 | Rooms | 4: `PanHouse`, `Hut`, `Shed`, `Mine` |
 | Outdoor spaces | 9 |
+| Outdoor frames | each is written about the world's axes, `turn` 0; each askew thing has its own turn |
 | Spots | 25 |
 | Held pieces outside | 15 |
 | Fires outside | 4, three of them smoke alone |
@@ -36,9 +37,9 @@ Each room of `rooms/` has its own frame, in metres.
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside, which is also its heaviest view | 229,367 in 103 draws, 44 once joined | 250,000 and 750 |
+| Outside, which is also its heaviest view | 229,270 in 103 draws, 44 once joined | 250,000 and 750 |
 | The mine | 210,912 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
-| The far models, all of them | 28,096 | a seventh of the near ones |
+| The far models, all of them | 27,316 | a seventh of the near ones |
 
 ## What the intake has to do
 

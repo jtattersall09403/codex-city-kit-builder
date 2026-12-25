@@ -24,6 +24,7 @@ Everything stands in one frame with Coldbrine Mine: kit metres become world unit
 | Own sheets | 3: bark, leaf, the body of leaf. Timber, iron, fibre and stone are Coldbrine's |
 | Doors | none |
 | Outdoor spaces | 3: `WardensHouse`, `BarFoot`, `Channel` |
+| Outdoor frames | each is written about the world's axes, `turn` 0; each askew thing has its own turn |
 | Spots | 11 |
 | Held pieces | 24 |
 | Fires | 3: the basket, the hearth, the lamp. The hearth has no light of its own |
@@ -33,9 +34,9 @@ Everything stands in one frame with Coldbrine Mine: kit metres become world unit
 
 | Part | Triangles | Limit |
 |---|---|---|
-| Outside, which is also its heaviest view | 246,291 in 93 draws, 21 once joined | 250,000 and 750 |
+| Outside, which is also its heaviest view | 249,727 in 97 draws, 21 once joined | 250,000 and 750 |
 | A section of the hedge | about 20,000 | 40,000, `big` |
-| The far models, all of them | 18,551 | a seventh of the near ones |
+| The far models, all of them | 18,898 | a seventh of the near ones |
 
 ## What the intake has to do
 
