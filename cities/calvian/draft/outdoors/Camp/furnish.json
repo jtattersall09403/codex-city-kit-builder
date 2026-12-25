@@ -1,17 +1,198 @@
-{"room": "Camp", "about": "where the band eats and three of them sleep, out of the wind behind the west wall", "narrow": [], "table": "4458346f72b7",
+{
+ "room": "Camp",
+ "about": "where the band eats and three of them sleep, out of the wind behind the west wall",
  "things": [
-  {"id": "pallet-1", "piece": "sleeping pallet", "role": "bed", "put": {"against": "w", "in": "zone:A", "along": 0.16}, "user": "the scavengers", "must": true, "why": "the first of the band sleeps against the wall", "pose": [-14.857, -3.386, 0.0, 3.1416], "form": "ware:ReedPallet"},
-  {"id": "pallet-2", "piece": "sleeping pallet", "role": "bed", "put": {"against": "w", "in": "zone:A", "along": 0.54}, "user": "the scavengers", "must": true, "why": "the second sleeps beside the breach, away from the smoke", "pose": [-14.857, -0.607, 0.0, 3.1416], "form": "ware:ReedPallet"},
-  {"id": "board", "piece": "saxhleel small table", "role": "table", "put": {"at": "pallet-1", "side": "left", "gap": 0.25, "faces": "same"}, "user": "the scavengers", "why": "picked up on the way, and the only table they have", "pose": [-14.857, -4.945, 0.0, 1.5708], "form": "King of the Murkmire.esp:0259F7"},
-  {"id": "board-top", "role": "goods", "put": {"on": "board"}, "goods": "tools", "owner": "the scavengers", "amount": "few", "why": "a hammer and a pair of tongs for prising metal out of the walls"},
-  {"id": "seat-1", "piece": "bench", "role": "seat", "put": {"at": "fire", "side": "left", "gap": 0.75, "faces": "it"}, "user": "the scavengers", "why": "whoever is awake sits here", "pose": [-6.708, -1.0, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EACA"},
-  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"at": "fire", "side": "back", "gap": 0.8, "faces": "it"}, "user": "the scavengers", "why": "the cook's place", "pose": [-8.6, -2.794, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "wood", "piece": "firewood", "role": "store", "put": {"at": "fire", "side": "right", "gap": 1.3}, "user": "the scavengers", "why": "split wood kept near the fire and off the wet ground", "pose": [-11.174, -1.0, 0.0, 3.1416], "form": "ware:SplitLogs"},
-  {"id": "block", "piece": "chopping block", "role": "station", "put": {"at": "wood", "side": "right", "gap": 0.7}, "user": "the scavengers", "why": "where the wood is split", "pose": [-12.787, -1.0, 0.0, 3.1416], "form": "Skyrim.esm:02F590"},
-  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"at": "pallet-2", "side": "right", "gap": 0.35, "faces": "same"}, "owner": "the scavengers", "contents": "food", "lock": 0, "why": "the food they share", "pose": [-14.857, 1.134, 0.0, 1.5708], "form": "ware:OakBarrelStore"},
-  {"id": "barrel-top", "role": "goods", "put": {"on": "barrel"}, "goods": "kitchen", "owner": "the scavengers", "amount": "few", "why": "a loaf, a cup and a knife"},
-  {"id": "sacks", "piece": "sack", "role": "store", "put": {"at": "block", "side": "back", "gap": 0.4}, "user": "the scavengers", "why": "scrap metal, sorted, ready to carry off", "pose": [-12.787, -2.2, 0.0, 3.1416], "form": "Skyrim.esm:10E886"},
-  {"id": "crate-1", "piece": "crate", "role": "store", "put": {"at": "wood", "side": "back", "gap": 0.5}, "user": "the scavengers", "why": "scrap metal that has not been sorted", "pose": [-11.174, -1.981, 0.0, 3.1416], "form": "ware:OpenCrate"},
-  {"id": "frame", "piece": "hide frame", "role": "store", "put": {"at": "fire", "side": "front", "gap": 2.0}, "user": "the scavengers", "why": "a hackwing hide, stretched while the meat cooks", "pose": [-8.6, 2.513, 0.0, 3.1416], "form": "Black Marsh.esm:1DE970"}
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "user": "the scavengers",
+   "must": true,
+   "why": "the first of the band sleeps against the wall"
+  },
+  {
+   "id": "pallet-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.54
+   },
+   "user": "the scavengers",
+   "must": true,
+   "why": "the second sleeps beside the breach, away from the smoke"
+  },
+  {
+   "id": "board",
+   "piece": "saxhleel small table",
+   "role": "table",
+   "put": {
+    "at": "seat-1",
+    "side": "right",
+    "gap": 0.25,
+    "faces": "same"
+   },
+   "user": "the scavengers",
+   "why": "picked up on the way, and the only table they have"
+  },
+  {
+   "id": "board-top",
+   "role": "goods",
+   "put": {
+    "on": "board"
+   },
+   "goods": "tools",
+   "owner": "the scavengers",
+   "amount": "few",
+   "why": "a hammer and a pair of tongs for prising metal out of the walls"
+  },
+  {
+   "id": "seat-1",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "at": "fire",
+    "side": "left",
+    "gap": 0.75,
+    "faces": "it"
+   },
+   "user": "the scavengers",
+   "why": "whoever is awake sits here"
+  },
+  {
+   "id": "seat-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "fire",
+    "side": "back",
+    "gap": 0.8,
+    "faces": "it"
+   },
+   "user": "the scavengers",
+   "why": "the cook's place"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "at": "fire",
+    "side": "right",
+    "gap": 1.3
+   },
+   "user": "the scavengers",
+   "why": "split wood kept near the fire and off the wet ground"
+  },
+  {
+   "id": "block",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "at": "wood",
+    "side": "right",
+    "gap": 0.7
+   },
+   "user": "the scavengers",
+   "why": "where the wood is split"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "at": "crate-1",
+    "side": "back",
+    "gap": 0.3
+   },
+   "owner": "the scavengers",
+   "contents": "food",
+   "lock": 0,
+   "why": "the food they share"
+  },
+  {
+   "id": "barrel-top",
+   "role": "goods",
+   "put": {
+    "on": "barrel"
+   },
+   "goods": "kitchen",
+   "owner": "the scavengers",
+   "amount": "few",
+   "why": "a loaf, a cup and a knife"
+  },
+  {
+   "id": "sacks",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "at": "block",
+    "side": "back",
+    "gap": 0.4
+   },
+   "user": "the scavengers",
+   "why": "scrap metal, sorted, ready to carry off"
+  },
+  {
+   "id": "crate-1",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "wood",
+    "side": "back",
+    "gap": 0.5
+   },
+   "user": "the scavengers",
+   "why": "scrap metal that has not been sorted"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "sacks",
+    "side": "back",
+    "gap": 0.25
+   },
+   "user": "the scavengers",
+   "why": "for lowering what they prise loose"
+  },
+  {
+   "id": "water",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "seat-2",
+    "side": "right",
+    "gap": 0.35
+   },
+   "user": "the scavengers",
+   "why": "the cook's water, carried up from the draw"
+  },
+  {
+   "id": "frame",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "at": "fire",
+    "side": "front",
+    "gap": 2.0
+   },
+   "user": "the scavengers",
+   "why": "a hackwing hide, stretched while the meat cooks"
+  }
  ],
- "left_free": [{"id": "open", "at": "zone:A", "why": "the way through and the ground they fight on"}]}
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the way through and the ground they fight on"
+  }
+ ]
+}
