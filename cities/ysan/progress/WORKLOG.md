@@ -74,4 +74,4 @@ The two rooms were measured against `docs/rooms-for-furnishing.md`. The divers' 
 ## 25 December, floors nobody can see
 
 - `main`'s new check found solid with nothing drawn at the giant's lap, both feet and both shoulders. The shoulders are now cut from the finished form by the shared `collide.follow`; the lap ends at its stone; the shin's solid stops where the toes begin.
-- `walked.py ysan` finds no such floor. Picture: `solids/giant-foot.jpg`. No drawn stone changed.
+- `walked.py ysan` finds no such floor. Pictures: y38 to y40 in the gallery. No drawn stone changed.
