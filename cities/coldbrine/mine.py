@@ -615,12 +615,35 @@ def ends(M, R):
 THROW = dict(state=dict(state=142289973066397282095750656655833066317, inc=141594020766391051164819261345714058667), has_uint32=1, uinteger=2178997413)      # the throw of the rubble that was looked at and found good; the crust has dice of its own
 
 
+def dulled(V, T, rounds=3):
+    """The rock without the thin blades that cutting it down to few facets leaves: where two sides of a point look away from each other, the point goes back among its neighbours."""
+    key, idv = np.unique(V.round(3), axis=0, return_inverse=True)
+    idv = idv.reshape(-1)
+    P, F = np.zeros((len(key), 3)), idv[T]
+    P[idv] = V
+    e = np.concatenate((F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]))
+    for _ in range(rounds):
+        u = unit(np.cross(P[F[:, 1]]-P[F[:, 0]], P[F[:, 2]]-P[F[:, 0]]))
+        s, c = np.zeros_like(P), np.zeros(len(P))
+        for k in range(3):
+            np.add.at(s, F[:, k], u)
+            np.add.at(c, F[:, k], 1)
+        thin = np.linalg.norm(s, axis=1)/np.maximum(c, 1) < .45
+        w, m = np.zeros_like(P), np.zeros(len(P))
+        for a, b in ((0, 1), (1, 0)):
+            np.add.at(w, e[:, a], P[e[:, b]])
+            np.add.at(m, e[:, a], 1)
+        P = np.where(thin[:, None], .35*P+.65*w/np.maximum(m, 1)[:, None], P)
+    return P[idv]
+
+
 def pieces():
     """{piece: Mesh}, all in the mine's own metres."""
     q, U = rock()
     out = {}
     LAMPS.clear()
     V, T, col = q["V"], q["T"], q["col"]
+    V = dulled(V, T)
     m = V[T].mean(1)
     side = (m[:, 0]-(-10.6))*np.cos(.72)*1.+(m[:, 1]-6.6)*-np.sin(.72)*1. > 0
     pool = np.where(m[:, 1] > 2., side, m[:, 0] > -12.)
@@ -645,12 +668,16 @@ def pieces():
     for _ in range(4):                                      # the edge of the floor runs clean: no flap of rock lies on it, and no tooth of floor stands in the rock
         w = np.bincount(np.r_[pa, pb], np.r_[floor_[pb], floor_[pa]], len(T))
         floor_ = (floor_ & (w > 1)) | (~floor_ & (w > 1) & lie & (m[:, 2] < level+.16) & (d_[:, 0] < .8))
+    both = floor_[pa] & floor_[pb]                          # what that has cut loose, or left touching at a corner, is rock again
+    joined = connected_components(coo_matrix((np.ones(both.sum()), (pa[both], pb[both])), shape=(len(T), len(T))), directed=False)[1]
+    floor_ &= np.bincount(joined, np.linalg.norm(fn, axis=1)/2*floor_)[joined] > 4.
     for a, b in zip(STAIR, STAIR[1:]):                          # and none beside the steps, which are cut from the rock
         d, L = np.subtract(b, a)[:2], math.dist(a[:2], b[:2])
         if abs(b[2]-a[2]) > .5:
             t = ((m[:, :2]-a[:2])@d)/L**2
             floor_ &= ~((t > -.03) & (t < 1.03) & (np.abs((m[:, 0]-a[0])*d[1]-(m[:, 1]-a[1])*d[0])/L < 3.) & (np.abs(m[:, 2]-a[2]-t*(b[2]-a[2])) < 1.8))
-    cut = floor_[pa] != floor_[pb]
+    lower = np.where(floor_[pa], m[pb, 2]-m[pa, 2], m[pa, 2]-m[pb, 2]) < .02
+    cut = (floor_[pa] != floor_[pb]) & ~lower               # not where the floor breaks off over the pool
     ends_ = side[order[pair[cut]]]                          # where floor meets rock
     where = np.zeros((idv.max()+1, 3))
     where[idv] = V
@@ -717,7 +744,7 @@ def standing(names):
 
 
 VIEWS = dict(pool=((-7.6, -3.6, 2.15), (3.2, 1.6, 2.6), 16), window=((-4.0, -9.1, 4.65), (-.7, 0, 1.9), 18), stair=((9.6, -13.6, 7.2), (15.8, -8.6, 9.6), 18), stair2=((6.8, -15.0, 7.3), (-3, -14, 3.6), 18), ledge=((-7.6, 3.0, 2.1), (2, -3.2, 2.2), 16),
-             gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-29.5, 7.8, 2.0), (-33.2, 3.4, 1.0), 15),
+             gallery=((-9.3, 5.35, 1.75), (-17.5, 12., 1.55), 18), face=((-18.8, 19.2, 2.2), (-14.8, 22.8, 1.5), 16), older=((-33.4, 23.6, 2.9), (-37.4, 30.4, 3.6), 15), older2=((-39.2, 31.4, 4.7), (-34., 24.6, 2.2), 15), lair=((-31.3, 8.0, 2.0), (-32.5, 3.4, .8), 15),
              burrow=((-43., -.4, 2.2), (-34, 3.6, 1.6), 18), wall=((-30.4, 3.2, 1.9), (-26.6, 1.8, 1.6), 17), nine=((-25.7, .9, 2.0), (-17., 1.6, 1.3), 15), chest=((-19.5, -.8, 2.1), (-25.8, 3.6, 1.2), 15),
              bin=((-6.0, .9, 2.15), (-8.4, 3.3, .9), 16), bench=((-15.4, 21.9, 2.3), (-17.8, 19.9, 1.), 16), props=((-17.2, 11.6, 2.2), (-20.6, 13.1, .8), 16), plan=((-15, 9, 75), (-15, 9.01, 0), 24))
 

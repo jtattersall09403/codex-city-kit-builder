@@ -358,14 +358,14 @@
   ],
   "lair": [
    [
-    -29.5,
-    7.8,
+    -31.3,
+    8.0,
     2.0
    ],
    [
-    -33.2,
+    -32.5,
     3.4,
-    1.0
+    0.8
    ],
    15
   ],
@@ -1732,20 +1732,6 @@
    "section": "coldbrine/Mine"
   },
   {
-   "id": "coldbrine/c402ca5a687e2df5",
-   "mesh": "ARGCbMineBroken4",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": -0.0,
-   "scale": 1.0,
-   "section": "coldbrine/Mine"
-  },
-  {
    "id": "coldbrine/3a8935da594d6a20",
    "mesh": "ARGCbMineFace",
    "type": "STAT",
@@ -1918,10 +1904,10 @@
   }
  ],
  "cost": {
-  "triangles": 184408,
-  "draws": 95,
-  "placed": 45,
-  "models": 42,
+  "triangles": 176530,
+  "draws": 94,
+  "placed": 44,
+  "models": 41,
   "solids": 2429
  },
  "water": 0.0,

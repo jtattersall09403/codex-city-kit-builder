@@ -50,6 +50,8 @@ None: 0 pictures, 0.00 dollars, both places.
 - **No squares in the rock salt.** The sheet `CbSalt` stamped 2,600 square steps, each a fifth lighter or darker than its neighbours, so every wall looked pasted together from scraps. A step now shows by its edge alone, and is half the size. This was the cause of what four readers had named "patches in squares".
 - **The picture on the mine's rock breaks along an edge of the rock** (`calm` in `salt.lay`), since a facet asks its neighbours which side the picture comes from.
 - **The edge of the mine's floor runs clean.** Single facets of rock lay on the floor like flaps, and teeth of floor stood in the rock. A facet now goes with its neighbours.
+- **No thin blades in the mine's rock** (`dulled`). Cutting it down to few facets left fins that hung from the wall like loose boards; such points go back among their neighbours.
+- **The view of the crab's lair stands further west,** so that it shows the ring, both ways in and the walled door.
 - **Crumbled rock lies along the foot of the mine's walls,** where the floor meets them. Every reader had missed it.
 - **Loose stones lie a tenth of their size deeper.** They were set by the floor as it was cut, and the drawn floor lies a little under that.
 - **The stack of props has its bearers near its ends,** and the barrow boards stop short of it.

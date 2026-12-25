@@ -22,7 +22,7 @@ Each room of `rooms/` has its own frame, in metres.
 | Thing | Count |
 |---|---|
 | Placements outside | 52 |
-| Models | 89 with the rooms' own (each room's inside is cut in parts of at most 6,000 triangles, all placed at the room's origin), and 20 far models |
+| Models | 88 with the rooms' own (each room's inside is cut in parts of at most 6,000 triangles, all placed at the room's origin), and 20 far models |
 | Own sheets | 11, among them `CbPans`, the seven tints for the pans' far floors |
 | Doors | 13 rows: six pairs and the walled gallery's own door. Pan-house, hut and shed have a leaf; the main shaft, the older shaft and the crab's hole are dark passages |
 | Rooms | 4: `PanHouse`, `Hut`, `Shed`, `Mine` |
@@ -38,7 +38,7 @@ Each room of `rooms/` has its own frame, in metres.
 | Part | Triangles | Limit |
 |---|---|---|
 | Outside, which is also its heaviest view | 230,973 in 115 draws, 46 once joined | 250,000 and 750 |
-| The mine | 184,427 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
+| The mine | 176,546 | `docs/cost.md` sets none for a room; its great halls never stand in one view |
 | The far models, all of them | 26,862 | a seventh of the near ones |
 
 ## What the intake has to do
