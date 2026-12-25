@@ -63,14 +63,16 @@ def broken():
     m = Mesh(); r = np.random.default_rng(44); z0 = Z+6.5; t = shaft2(m, 2, z0, .5, r, ((.5, Z+2.8),), open_=True); H = [1.7, .2, .7, 2.4]; i = inset(t, 1.0)
     for k in range(4):          # the crown, high at one corner, its inside the settlers' never saw
         j = (k+1) % 4; a, b = t[k], t[j]; S = np.linspace(0, 1, 7); h = H[k]+(H[j]-H[k])*S+np.r_[0, r.uniform(-.42, .42, 5), 0]; h = np.maximum(h, .05); o_, n_ = a+(b-a)*S[:, None], i[k]+(i[j]-i[k])*S[:, None]; L = np.hypot(*(b-a))/6
+        door = dict(DOORS[2]).get(k); fo = Face([*a, z0], [*b, z0], [*a, z0+3], [*b, z0+3]); fi = Face([*i[j], z0], [*i[k], z0], [*i[j], z0+3], [*i[k], z0+3]); sd = None if door is None else float((np.array(door)-a)@(b-a))/(6*L)          # the walk's own door stands higher than the break: its stones go over its head
+        over_ = lambda x: sd is not None and x*L < sd+.8 and (x+1)*L > sd-.8; top = lambda x: max(z0+max(h[x], h[x+1])-(.12 if x % 2 else 0), WALK+2.5 if over_(x) else 0)
         for x in range(6):          # stone by stone: the break steps, it does not slope
-            z1 = z0+max(h[x], h[x+1])-(.12 if x % 2 else 0); P0, P1, Q0, Q1 = o_[x], o_[x+1], n_[x], n_[x+1]; m.quad('bond', [*P0, z0], [*P1, z0], [*P1, z1], [*P0, z1], [(x*L/4, z0/4), ((x+1)*L/4, z0/4), ((x+1)*L/4, z1/4), (x*L/4, z1/4)], .92); m.quad('rubble', [*P0, z1], [*P1, z1], [*Q1, z1], [*Q0, z1], None, .95); m.quad('rubble', [*Q1, z0], [*Q0, z0], [*Q0, z1], [*Q1, z1], None, .6)
+            z1 = top(x); P0, P1, Q0, Q1 = o_[x], o_[x+1], n_[x], n_[x+1]; (m.quad('bond', [*P0, z0], [*P1, z0], [*P1, z1], [*P0, z1], [(x*L/4, z0/4), ((x+1)*L/4, z0/4), ((x+1)*L/4, z1/4), (x*L/4, z1/4)], .92)) if not over_(x) else panel(m, fo, 'bond', [outline('round', sd, WALK-z0, .98, 2.05, 2)], 0, z1-z0, x*L, (x+1)*L, lambda V: np.full((len(V), 3), .92)); m.quad('rubble', [*P0, z1], [*P1, z1], [*Q1, z1], [*Q0, z1], None, .95); (m.quad('rubble', [*Q1, z0], [*Q0, z0], [*Q0, z1], [*Q1, z1], None, .6)) if not over_(x) else panel(m, fi, 'rubble', [outline('round', float((np.array(door)-i[j])@(a-b))/(6*L), WALK-z0, .98, 2.05, 2)], 0, z1-z0, *(np.array([5-x, 6-x])*fi.L/6), lambda V: np.full((len(V), 3), .6))
             for e, g in ((x, -1), (x+1, 1)):
-                zn = z0 if not 0 <= x+g < 6 else z0+max(h[x+g], h[x+g+1])-(.12 if (x+g) % 2 else 0)
+                zn = z0 if not 0 <= x+g < 6 else top(x+g)
                 if zn < z1-.03: q = [[*o_[e], zn], [*n_[e], zn], [*n_[e], z1], [*o_[e], z1]]; m.quad('rubble', *(q if g > 0 else q[::-1]), None, .75)
     I = inset(t, 1.05); z = z0+1.0; boards(m, I[0], (1, 0), (0, 1), I[1][0]-I[0][0], 1.75, z, .28, .07, .9, 5); trunk(m, (*I[0]+[0, 1.7], z-.16) if False else (I[0][0], I[0][1]+1.7, z-.15), (I[1][0], I[0][1]+1.7, z-.15), .08, .08, .8); m.solid(((I[0][0]+I[1][0])/2, I[0][1]+.88, z-.05), (I[1][0]-I[0][0], 1.75, .14)); import wares
     g = wares.ladder(2.4, 3); m.add(g, (I[1][0]-1.05, I[0][1]+2.05, WALK), math.pi)
-    f = Face((I[0][0], I[3][1]-.2, WALK), (I[0][0], I[0][1]+.2, WALK), (I[0][0], I[3][1]-.2, WALK+3), (I[0][0], I[0][1]+.2, WALK+3)); s = f.L*.32; q = f.at([s-.24, s+.24, s+.24, s-.24], [.62, .62, .98, .98], .10); m.quad('ashlar', *q, None, 1.05); m.beam('ashlar', f.at(s-.28, .56, .06), f.at(s+.28, .56, .06), .13, .09, .9, ends=True)          # the shelf stone: one block a finger proud, and room for something on it
+    f = Face((I[0][0], I[3][1]-.2, WALK), (I[0][0], I[0][1]+.2, WALK), (I[0][0], I[3][1]-.2, WALK+3), (I[0][0], I[0][1]+.2, WALK+3)); s = f.L*.80; q = f.at([s-.24, s+.24, s+.24, s-.24], [.62, .62, .98, .98], .10); m.quad('ashlar', *q, None, 1.05); m.beam('ashlar', f.at(s-.28, .56, .06), f.at(s+.28, .56, .06), .13, .09, .9, ends=True)          # the shelf stone: one block a finger proud, and room for something on it
     return m
 
 
