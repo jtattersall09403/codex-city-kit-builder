@@ -87,7 +87,7 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 `nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. A few landmarks and whole buildings carry `big=True` in their row to `nif.write`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
 
-**Gideon's own limit is 1.6 M triangles in its heaviest view.** That is what is left when every row above is met. 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The plan stays as it is; every other city works to 1.0 M.
+**Gideon is the one known exception.** Its kit has 1.6 M triangles in its heaviest view, and 2.34 M with everything placed: 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The excess costs under 0.8 ms a frame by the walk of 23 December. The next walk of the game decides: if Gideon runs slower there than Helstrom and Jal-Veesa, its blocks are cut. Every new city is made inside 1.0 M for its kit and 1.45 M in all.
 
 ## What our side does, so you do not
 
