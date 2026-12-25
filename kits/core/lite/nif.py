@@ -18,8 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
-try: from . import cost
-except ImportError: import cost
+try: from . import cost, shelved
+except ImportError: import cost, shelved
 
 U = 70.                          # game units a metre
 HK = 70/69.99125                 # Havok units a metre: one Havok unit is 69.99125 game units
@@ -54,6 +54,24 @@ def hull(points):
     return np.column_stack((V, np.zeros(len(V)))).astype('<f4'), E.astype('<f4')
 
 
+def standing(q):
+    """A model's solids as they are written: a piece goods lie on is solid at each top drawn on it (shelved.py), or the export stops."""
+    boxes, hulls = q.get('boxes', ()), q.get('hulls', ())
+    if not shelved.carries(q): return boxes, hulls
+    T = np.concatenate([np.asarray(P, float).reshape(-1, 3, 3) for P, *_ in q['parts'].values()]); boxes, hulls = shelved.shelved(T, boxes, hulls)
+    if bad := shelved.fallen(T, boxes, hulls): raise ValueError(f"{Path(q['path']).stem}: goods laid on it would fall in the game: nothing solid carries its top at {', '.join(f'{z} m {at}' for z, at, *_ in bad[:4])}. Give it boxes of its own there, or q['goods'] = False where nobody can lay a thing")
+    return boxes, hulls
+
+
+def solids(kind, boxes, hulls):
+    """The writer's bytes for each solid."""
+    S = []
+    for x, y, z, w, d, h, a in boxes:
+        c, s = math.cos(a), math.sin(a); S.append(struct.pack('<II15f', 0, kind, x*HK, y*HK, z*HK, w*HK, d*HK, h*HK, c, -s, 0, s, c, 0, 0, 0, 1))
+    for h in hulls: V, E = hull(h); S.append(struct.pack('<IIII', 1, kind, len(V), len(E))+V.tobytes()+E.tobytes())
+    return S
+
+
 def pack(q, folder, looks):
     """One model as the writer's bytes. Returns (bytes, counts)."""
     G = []; tris = verts = 0; stuff = {}; far = bool(q.get('far'))
@@ -65,10 +83,7 @@ def pack(q, folder, looks):
             i, r = np.unique(t[a:b], return_inverse=True); r = r.reshape(-1, 3).astype('<u2'); flag = bool(L.get('cutout'))+2*bool(L.get('two') or L.get('cutout'))+4*bool(L.get('glow') and not far)+8*far; env = L.get('env') if not far else None
             if env and L.get('glow'): raise ValueError(f'{mat}: a shape has a reflection map or a glow, not both')
             G.append(_s(mat+(f'_{k}' if k else ''))+_s(f"textures\\{folder}\\{L.get('sheet', mat)}")+struct.pack('<I6f', flag+16*bool(env), L.get('gloss', 30.), L.get('spec', .3), *L.get('tint', (1., 1., 1.)), L.get('glow', 0.) or 0.)+(_s(f'textures\\cubemaps\\{env[0]}.dds')+struct.pack('<f', env[1]) if env else b'')+struct.pack('<II', len(i), len(r))+p[i].tobytes()+uv[i].tobytes()+n[i].tobytes()+c[i].tobytes()+r.tobytes()); tris += len(r); verts += len(i); a = b; k += 1
-    kind = SOLID[max(stuff, key=stuff.get) if stuff else 'stone']; S = []
-    for x, y, z, w, d, h, a in q.get('boxes', ()):
-        c, s = math.cos(a), math.sin(a); S.append(struct.pack('<II15f', 0, kind, x*HK, y*HK, z*HK, w*HK, d*HK, h*HK, c, -s, 0, s, c, 0, 0, 0, 1))
-    for h in q.get('hulls', ()): V, E = hull(h); S.append(struct.pack('<IIII', 1, kind, len(V), len(E))+V.tobytes()+E.tobytes())
+    kind = SOLID[max(stuff, key=stuff.get) if stuff else 'stone']; S = solids(kind, *standing(q))
     return _s(str(q['path']))+_s(q.get('name', Path(q['path']).stem))+struct.pack('<I', len(G))+b''.join(G)+struct.pack('<I', len(S))+b''.join(S), dict(triangles=tris, corners=verts, shapes=len(G), solids=len(S))
 
 
@@ -78,6 +93,28 @@ def allowed(models, looks):
     if t not in sys.path: sys.path.append(t)
     import furnished, solved
     solved.before_export(models, looks); furnished.before_export(models)
+
+
+def seen(path):
+    """A finished model: (its drawn triangles, boxes, hulls, Havok's surface number), in metres."""
+    p = subprocess.run([str(writer()), 'seen'], input=struct.pack('<I', 1)+_s(str(path)), capture_output=True)
+    if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
+    b = p.stdout; n, = struct.unpack_from('<I', b); T = np.frombuffer(b, '<f4', 3*n, 4).reshape(-1, 3, 3)/U; at = 4+12*n; k, = struct.unpack_from('<I', b, at); at += 4; boxes, hulls, kind = [], [], SOLID['stone']
+    for i in range(k):
+        sort, mat = struct.unpack_from('<II', b, at); at += 8; kind = mat if not i else kind
+        if sort: m, = struct.unpack_from('<I', b, at); hulls.append(np.frombuffer(b, '<f4', 3*m, at+4).reshape(-1, 3)/HK); at += 4+12*m; continue
+        v = np.frombuffer(b, '<f4', 15, at).astype(float); at += 60; R = v[6:].reshape(3, 3); c, z = v[:3]/HK, v[3:6]/HK
+        if abs(R[2, 2]-1) < 1e-4: boxes.append([*c, *z, math.atan2(R[1, 0], R[0, 0])])
+        else: hulls.append(np.array([(i, j, k) for i in (-.5, .5) for j in (-.5, .5) for k in (-.5, .5)])*z @ R.T+c)
+    return T, boxes, hulls, kind
+
+
+def resolid(models):
+    """Finished files given other solids, the drawn blocks untouched: [dict(path=, to=, solid=a surface's number, boxes=, hulls=)]."""
+    R = []
+    for q in models: S = solids(q['solid'], q.get('boxes', ()), q.get('hulls', ())); Path(q['to']).parent.mkdir(parents=True, exist_ok=True); R.append(_s(str(q['path']))+_s(str(q['to']))+struct.pack('<I', len(S))+b''.join(S))
+    p = subprocess.run([str(writer()), 'solids'], input=struct.pack('<I', len(R))+b''.join(R), capture_output=True)
+    if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
 
 
 def write(models, folder, looks, jobs=4):
