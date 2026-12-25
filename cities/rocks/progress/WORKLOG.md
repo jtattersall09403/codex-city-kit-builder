@@ -1,6 +1,6 @@
 # Work log: rocks, cliffs and banks of Black Marsh
 
-**At 90 or over: 2 of 7.** Brief: `docs/briefs/rocks.md`.
+**At 90 or over: 3 of 7.** Brief: `docs/briefs/rocks.md`.
 
 ## Where each item stands
 
@@ -9,7 +9,7 @@
 | rocks-mesa | 90 | handed over; left at 90: outcrops a little soft, a stair's side plain, no damp line at the foot of its banks |
 | banks-mud | 90 | handed over; left at 90: a smooth turf edge, crab holes without depth, the wattle's ends not turned back |
 | rocks-black-coast | 86 | redraw, its reading |
-| banks-river | 86 | redraw, its reading |
+| banks-river | 90 | handed over; left at 90: a smooth turf edge, the stair's head stands a little proud, the shore has no wet margin |
 | rocks-root-bank | 86 | redraw, its reading |
 | rocks-red-clay | 85 | redraw, its reading |
 | rocks-ridge | 86 | redraw, its reading |
@@ -57,7 +57,7 @@
 | Mesa cap | a second rock, 1.9 m thick, a metre out | the study: the dark cap is what makes the mesa |
 | The ramp | climbs along the bank's face, not into it | it is how feet wear a way, and it needs no cut in the place's own ground |
 | Two grounds on one sheet | the river's soil and its black stone share one pair | one pair a country |
-| White strips in the river's pictures | stand in for the fall's water, never exported | water is not ours |
+| The fall is drawn dry | no stand-in for its water | water is not ours, and a stranger took the strips for a broken piece |
 | Studies | seven taken from the lead, 0.357 dollars; this session has no Fal tools and asked for none | `cities/rocks/studies` |
 | Pictures of the large pieces | wide views of each stretch, chosen by the code until every large piece stands in one | a sheet of loose pieces on a lawn showed their open backs, which no place shows |
 | One picture on a long face | between its ends a piece moves its sheet along the beds | one mark came again every 8 metres |

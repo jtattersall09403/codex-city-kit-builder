@@ -214,8 +214,8 @@ def held(K, seed, what, length, high):
     """A bank held up by people. what: wattle, logs or stone."""
     g = np.random.default_rng(seed); m = Mesh()
     if what == 'stone':                             # laid dry: the country's own stone, picked for size, leaned into the hill
-        C = replace(K.cliff, beds=(.20, .40), proud=.02, joints=(.30, .85), stagger=1., setback=.0, block=.055, tilt=.05, crack=(.030, .10), seam=(.026, .10), wear=.03, rough=(.018, .5), warp=.05, slant=.06, chip=.05, sway=.05, lean=.12, foot=(.05, .3), notch=(), flute=0, dip=0, hard=(), top=.05, seed=K.cliff.seed + 70)
-        m = run(C, seed, length, high, seat=.5, back=1.7, tris=int(170 * length * high ** .7 / 1.6), h=.045, cover=K.turfed, tint=K.tint, most=16, ends=(True, True), tile=K.tile); cheeks(K, m, seed, length, high)
+        C = replace(K.cliff, beds=(.20, .40), proud=.05, joints=(.30, .85), stagger=1., setback=.0, block=.10, tilt=.05, crack=(.045, .16), seam=(.040, .15), wear=.035, rough=(.018, .5), warp=.05, slant=.06, chip=.05, sway=.05, lean=.12, foot=(.05, .3), notch=(), flute=0, dip=0, hard=(), top=.05, seed=K.cliff.seed + 70)
+        m = run(C, seed, length, high, seat=.5, back=1.7, tris=int(170 * length * high ** .7 / 1.6), h=.045, cover=K.turfed, tint=lambda V, N, i: np.clip(K.tint(V, N, i) * (.74 + .22 * np.clip(i['tone'], -1, 1))[..., None], 0, 1), most=16, ends=(True, True), tile=K.tile); cheeks(K, m, seed, length, high)
         return _held(m, g, high, length)
     if what == 'wattle':                            # rods drawn in and out of the stakes, every other one the other way
         at = np.cumsum(np.r_[.16, .50 * g.uniform(.85, 1.2, int(length / .4))]); at = at[at < length - .08]; row = .060; n = int((high + .12) / row); mids = np.r_[0., np.sort(np.r_[at, (at[1:] + at[:-1]) / 2]), length]
