@@ -7,7 +7,8 @@ nearly every street, and each material there was a draw of its own.
 
 The sheet is cut in upright strips, one for each material, the grain up the sheet. It repeats up and down and never sideways.
 A strip as wide as its material's own repeat keeps every board where it was: a face that crosses the repeat is cut there. A
-narrower strip carries metal, which looks the same whichever way it lies: each face is turned lengthwise and slid into it.
+narrower strip carries metal, which looks the same whichever way it lies: the faces that hang
+together (a knob, a ring) are turned lengthwise and slid into it as one, so that no seam is drawn across them.
 Nothing of a door's shape, place or turn changes. Glass keeps its own sheet, because it is lit from behind.
 """
 from pathlib import Path
@@ -61,6 +62,15 @@ def _room(t, left, width, least=.002):
     q[k] = low[k, None]+(q[k]-low[k, None])*grow[:, None]; q[k, :, 0] -= np.maximum(q[k, :, 0].max(1)-left-width, 0)[:, None]
 
 
+def _whole(t):
+    """For each triangle, the lowest and highest place on the picture of all the faces that hang together with it."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    i = np.unique(np.round(t[:, :, [0, 1, 2, 6, 7]].reshape(-1, 5), 4), axis=0, return_inverse=True)[1].reshape(-1, 3); n = i.max()+1
+    g = connected_components(coo_matrix((np.ones(2*len(i)), (i[:, [0, 1]].ravel(), i[:, [1, 2]].ravel())), (n, n)), False)[1][i[:, 0]]
+    low, high = np.full((g.max()+1, 2), np.inf), np.full((g.max()+1, 2), -np.inf); np.minimum.at(low, g, t[:, :, 6:8].min(1)); np.maximum.at(high, g, t[:, :, 6:8].max(1)); return low[g], high[g]
+
+
 def fits(m, v, scale):
     """Whether a material's faces go into its strip with few cuts."""
     t = np.asarray(v, float).reshape(-1, 3, 8); size = np.ptp(t[:, :, 6:8], axis=1)
@@ -86,12 +96,13 @@ def join(out, meta):
         elif m in PLAIN:
             t[:, :, 6:8] -= t[:, :, 6:8].min(1)[:, None]; t[:, :, 6:8] *= np.minimum(1, .9*STRIPS[m]/scale/np.maximum(np.ptp(t[:, :, 6:8], axis=1).max(1), 1e-9))[:, None, None]; u = t[:, :, 6]*scale/STRIPS[m]
         else:
-            size = np.ptp(t[:, :, 6:8], axis=1); turn = (size[:, 0] > size[:, 1]) & (m != 'cedar')
-            t[turn, :, 6:8] = np.stack([-t[turn, :, 7], t[turn, :, 6]], 2); w = STRIPS[m]/scale
-            if m in METAL and (np.ptp(t[:, :, 6], axis=1) > w).any():                       # a plate wider than the strip is cut across it
+            w = STRIPS[m]/scale; low, high = _whole(t); size = high-low; whole = (size.min(1) if m in METAL else size[:, 0]) <= w; own = np.ptp(t[:, :, 6:8], axis=1); size = np.where(whole[:, None], size, own)
+            turn = (size[:, 0] > size[:, 1]) & (m != 'cedar'); t[turn, :, 6:8] = np.stack([-t[turn, :, 7], t[turn, :, 6]], 2)
+            left_, wide = np.where(turn, -high[:, 1], low[:, 0]), np.where(turn, size[:, 1], size[:, 0]); together = t[whole], left_[whole], wide[whole]; t = t[~whole]
+            if m in METAL and len(t) and (np.ptp(t[:, :, 6], axis=1) > w).any():                       # a plate wider than the strip is cut across it
                 t[:, :, 6] -= t[:, :, 6].min(1)[:, None]
                 for k in range(1, int(np.ceil(t[:, :, 6].max()/w))): t = _cut(t, k*w)
-            low = t[:, :, 6].min(1); room = w-np.ptp(t[:, :, 6], axis=1)
+            low = np.concatenate([together[1], t[:, :, 6].min(1)]); room = w-np.concatenate([together[2], np.ptp(t[:, :, 6], axis=1)]); t = np.concatenate([together[0], t])
             if (room < -1e-6).any(): raise ValueError(f'{m}: a face {np.ptp(t[:, :, 6], axis=1).max()*scale:.3f} m wide, its strip is {STRIPS[m]}')
             t[:, :, 6] += (low % np.maximum(room, 1e-6)-low)[:, None]; u = t[:, :, 6]/w
         t[:, :, 6] = left+np.clip(u, 0, 1)*width; t[:, :, 7] /= repeats(m, scale); _room(t, left, width); rows.append(t.reshape(-1, 8))

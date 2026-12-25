@@ -30,4 +30,11 @@ class DoorSheet(unittest.TestCase):
         at=doorsheet.places()
         for m,k in (('iron',t[:,0,2]<2),('shadow',t[:,0,2]>=2)):
             a,w=at[m];self.assertGreaterEqual(t[k][:,:,6].min(),a-1e-6);self.assertLessEqual(t[k][:,:,6].max(),a+w+1e-6)
+    def test_faces_that_hang_together_stay_together(self):
+        # A knob's face: a fan round one point. On the sheet it is still one round picture.
+        a=np.linspace(0,2*np.pi,9);rim=np.column_stack((np.cos(a),np.sin(a)))*.03;rows=[]
+        for i in range(8):
+            for x,y in ((0,0),rim[i],rim[i+1]):rows.append([x,0,y,0,-1,0,x+.4,y+.7])
+        for m in ('bronze','iron'):
+            t=doorsheet.join({m:np.array(rows,'f4')},{m:[1.,40,.5]})['doorsheet'].reshape(-1,3,8);self.assertLess(np.ptp(t[:,0,6:8],axis=0).max(),1e-5)
 if __name__=='__main__':unittest.main()
