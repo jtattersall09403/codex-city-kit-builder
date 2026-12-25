@@ -287,9 +287,12 @@ def _side_hit(f,width,p,q,z,u,s):
   f.hit(0,s*.035,0,2*half[0]+.026,2*half[1]+.086,2*half[2]+.036)
 
 def stall(f,width,H,x0,x1,y):
- """A stowage stall against the north side: grooved posts from floor to beam, with pound boards dropped in between them.
+ """A stowage stall against the ship's side, to the north, or to the south where y is less than nothing: grooved posts from floor to beam, with pound boards dropped in between them.
 
  The ends run out to the ship's side, cut to its slope. The front boards stop low, so a sack is lifted over and not up."""
+ if y<0:
+  with f.at(a=pi):stall(f,lambda x,z:width(-x,z),H,-x1,-x0,-y)
+  return
  B=f.box;t=.042
  for x in (x0,x1):
   s=1 if x==x0 else -1

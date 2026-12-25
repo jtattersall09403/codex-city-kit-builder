@@ -307,16 +307,14 @@ def hall(f,plan=PLAN):
    if j:
     corner(f,w,j in (1,4,7,10))
     if role in ['challenger','novice']:bench(f,w,True)
-    if role in ['rail','crowd']:
+    # The plan says which bays have a stand in place of the bench, and which a step at the rail: the others are kept for tables.
+    if j in plan.get('stands',()):
      with f.at(0,-w,0):pitworks.stand(f)
-    if role in ['rail','crowd','buyers']:
+    elif role in ['rail','crowd']:bench(f,w,False)
+    if j in plan.get('steps',()):
      with f.at(0,-r-.53,0):pitworks.standing_step(f,2*r*K-.86)
-    if role in ['challenger','novice']:
-     with f.at(1.3 if role=='novice' else -1.3,-r-1.27,0):pitworks.pell(f)
    if role=='challenger':
     with f.at(-r*K+.164,-r+.36,1.95):pitworks.bell(f)
-   if j==5:
-    with f.at(0,-w+.05,1.86):pitworks.odds(f)
    if j in (2,3,4,7,8,9):
     with f.at(a=pi/12):partition(f,r,w)
    if j in (1,3,6,9,11):

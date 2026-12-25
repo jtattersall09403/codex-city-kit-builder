@@ -47,7 +47,7 @@ class BuiltIn(unittest.TestCase):
     def test_pit_gear_costs_little(self):
         import json
         meta = json.loads((ROOT/'kits/materials/scales.json').read_text())
-        for make, extra in ((pitworks.stand, ()), (pitworks.standing_step, (2.6,)), (pitworks.pell, ()), (pitworks.bell, ()), (pitworks.odds, ())):
+        for make, extra in ((pitworks.stand, ()), (pitworks.standing_step, (2.6,)), (pitworks.bell, ())):
             f = Fabric('RuctionHall', 0, profile='game'); make(f, *extra); n = sum(len(v)//3 for v in f.pack(meta).values())
             self.assertTrue(200 < n < 2500, (make.__name__, n))
 
