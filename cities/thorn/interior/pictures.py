@@ -78,6 +78,7 @@ def record(ks):
 
 if __name__ == '__main__':
     ks = [a for a in sys.argv[1:] if a[0] != '-'] or [p.stem for p in sorted((HERE.parent/'rooms').glob('*.json')) if not p.stem.startswith('Moth')]
+    if '--record' not in sys.argv: import palette; palette.build()
     if '--record' in sys.argv: record(ks)
     elif len(ks) == 1: one(ks[0])
     else:

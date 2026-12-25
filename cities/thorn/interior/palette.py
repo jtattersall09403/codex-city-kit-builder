@@ -385,16 +385,26 @@ def lampglass():
     return glass('lampglass', (1., .93, .82))
 
 
+def recipe(k):
+    """All that a sheet is drawn from: its own maker, the makers it calls, and the shared recipes under kits/core/sheets."""
+    G = globals(); src = lambda *f: ''.join(inspect.getsource(G[x]) for x in f); core = lambda *f: ''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in f)
+    s = src('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo')+str(STRIPS)+src(k)
+    if k in ('boards', 'beam', 'joiner'): s += src('timber', 'grain', 'pale')+core('wood')+(src('beam') if k == 'joiner' else '')
+    if k in ('glass', 'lampglass'): s += src('glass')+core('field', 'glass')
+    if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze'): s += src('timber')+core('field', dict(rubble='stone', lime='plaster', dressed='masonry', basalt='masonry', bronze='metal')[k])
+    return s
+
+
 def build(names=None, force=False):
-    MAPS.mkdir(parents=True, exist_ok=True); G = globals(); names = names or list(SKINS)
-    need = sorted({a for k in names for a in SOURCE[k].split()})
-    with ThreadPoolExecutor(6) as p: list(p.map(fetch, need))
-    shared = ''.join(inspect.getsource(G[f]) for f in ('recolour', 'noise', 'slopes', 'even', 'save', 'wash', 'courses', 'key', 'photo'))+str(STRIPS); todo = []
+    """Every sheet whose recipe has changed since it was drawn here is drawn again. The export and the pictures begin with this."""
+    MAPS.mkdir(parents=True, exist_ok=True); names = names or list(SKINS); todo = []
     for k in names:
-        h = hashlib.sha1((shared+inspect.getsource(G[k])+(inspect.getsource(timber)+inspect.getsource(grain)+inspect.getsource(pale)+(Path(__file__).resolve().parents[3]/'kits/core/sheets/wood.py').read_text() if k in ('boards', 'beam') else inspect.getsource(glass)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', 'glass')) if k in ('glass', 'lampglass') else inspect.getsource(timber)+''.join((Path(__file__).resolve().parents[3]/f'kits/core/sheets/{x}.py').read_text() for x in ('field', dict(rubble='stone', lime='masonry', dressed='masonry', basalt='masonry', bronze='metal')[k])) if k in ('lime', 'rubble', 'dressed', 'basalt', 'bronze') else '')).encode()).hexdigest(); p = MAPS/(k+'.key')
+        h = hashlib.sha1(recipe(k).encode()).hexdigest(); p = MAPS/(k+'.key')
         if force or not p.exists() or p.read_text() != h: todo.append((k, h))
-    from multiprocessing import Pool
-    with Pool(3) as p: p.map(_one, todo)
+    if todo:
+        with ThreadPoolExecutor(6) as p: list(p.map(fetch, sorted({a for k, _ in todo for a in SOURCE[k].split()})))
+        from multiprocessing import Pool
+        with Pool(3) as p: p.map(_one, todo)
     return [k for k, _ in todo]
 
 

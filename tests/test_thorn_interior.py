@@ -77,6 +77,13 @@ class ThornInterior(unittest.TestCase):
         with Pool(4) as p: R = p.map(furnished, sorted(ROOMS), chunksize=1)
         self.assertEqual([r for r in R if r[1]], [])
 
+    def test_a_sheet_is_drawn_again_when_what_it_is_drawn_from_changes(self):
+        sys.path[:0] = [str(S/'interior')]; import inspect, re, palette, export; made = {k: inspect.getsource(getattr(palette, k)) for k in palette.SKINS}; core = S.parents[1]/'kits/core/sheets'
+        for k, s in made.items():
+            uses = set(re.findall(r'from sheets import (\w+)', s)) | ({'wood'} if '= timber()' in s or '= beam()' in s else set())
+            for part in uses: self.assertIn((core/f'{part}.py').read_text(), palette.recipe(k), (k, part))
+        self.assertIn('palette.build()', inspect.getsource(export.main))          # or a container's old sheets go over the new ones
+
     def test_every_loose_thing_lies_on_something(self):
         with Pool(4) as p: self.assertEqual([r for r in p.map(loose, sorted(ROOMS)) if r[1]], [])
 

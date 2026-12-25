@@ -116,7 +116,7 @@ def job(k):
 
 
 def main(want):
-    t = time.time(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
+    t = time.time(); palette.build(); ks = want or list(build.layout.cells()); rows = {}; bank = {}; clash = []; placed = {}
     for k in ks:          # a fresh checkout: the committed record is the room as it was furnished, so no room is fitted afresh
         f = OUT/k/'room.fit.json'
         if not f.exists() and (ROOMS/f'{k}.json').exists() and (ROOMS/f'furnish/{k}.json').exists(): f.parent.mkdir(parents=True, exist_ok=True); f.write_text((ROOMS/f'{k}.json').read_text())
