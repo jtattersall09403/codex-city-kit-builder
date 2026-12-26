@@ -56,11 +56,14 @@ def lash(f,x,y,z,r,turns=3,axis=2):
      return (a*sin(t),a*cos(t),sign*d*t*1.21)
     strand(f,[edge(k*.468) for k in range(-2,3)],d*.542,sides=3)
 def rhomb(f,x,y,z,w,h,ink='straw',fill='madder',*,layer=.004):
- # Four nested bands in the plane of the weave. Positive Y faces the room.
+ # Two rings of thread and their ground, side by side in one plane. Positive Y faces the room.
+ # Laid over each other a millimetre apart, the ground came through the thread.
  if f.lod:return
- for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
-  a=w*pct/2;b=h*pct/2;t=y+layer*j
-  f.face(mat,[(x-a,t,z),(x,t,z+b),(x+a,t,z),(x,t,z-b)])
+ t=y+max(.002,layer);ring=lambda pct:[(x-w*pct/2,t,z),(x,t,z+h*pct/2),(x+w*pct/2,t,z),(x,t,z-h*pct/2)]
+ for out,into,mat in ((1,.861,ink),(.861,.473,fill),(.473,.322,ink)):
+  a,b=ring(out),ring(into)
+  for i in range(4):j=(i+1)%4;f.face(mat,[a[i],a[j],b[j],b[i]])
+ f.face(fill,ring(.322))
 def sewn(f,x,z,w,h,folds,cloth,ink='straw',fill='madder',*,layer=.0025,creases=()):
  """rhomb() on a folded cloth: `folds` are where it bends, from side to side, and `cloth(x,z)` is how far out it hangs there.
  A piece laid across a crease would sink into the cloth, so it is cut on every line of `creases`, each ((x,z),(x,z))."""

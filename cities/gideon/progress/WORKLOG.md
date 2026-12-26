@@ -12,6 +12,7 @@ Written by `furnish.py --worklog` from the rooms themselves. Every loose thing i
 | Bedding | every bed used is a held piece that brings its own; nothing is laid on it |
 | What it gives the player | every room gives something; what, where and why is in WHAT-EACH-BUILDING-IS-FOR.md. A lock is what our row says: it is set when the room is taken in |
 | Cost, by docs/cost.md | 47 made models, 192 to 3360 triangles, on six shared sheets, no bake but corner shade in the vertex colours; 4 are over 2,500 (the casks, the candle frame, the drawer cabinet). One light to a fixture; no spot is reached by more than six |
+| Cost of the shells | the 62 rooms draw 65,000 triangles at the middle, their doors and parts with them, and the council mansion 456,000; from the master they drew 530,000 and 4.1 million. Each room is in ROOM-COST.md |
 
 | Ruling we work to | How the rooms meet it |
 |---|---|

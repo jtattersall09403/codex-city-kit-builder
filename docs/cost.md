@@ -100,11 +100,12 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 | How far the seen faces move, 995 points in 1,000 | | under 0.5 cm, a reed lodge's 1 cm | under 1.7 cm, a reed lodge's 2.4 cm |
 
 - **A room takes the game cut.** It is seen and furnished from a step away, so its faces must stay true. A reed lodge cut lean lost wall that its furniture leans on.
-- **Lean is for the pieces of a room that is still over**, and only for those measured to move little: `roomkit.LEAN`. They are the mansion's ceilings, lamps, plain walls, floor stones, flues and spans, and the gaol. Outdoors, where nobody stands so near, `district.py` cuts everything lean but the doors.
+- **Lean is for the pieces of a room that is still over**, and only for those measured to move little: `roomkit.LEAN`. They are the mansion's ceilings, lamps, plain walls, flues and spans, and the gaol. Its floor stones were lean until a reader, shown both without being told which was which, missed their pale joints: a floor is seen close, so it keeps its bevels. Outdoors, where nobody stands so near, `district.py` cuts everything lean but the doors.
 - `roomkit.light_cut()` asks for this. `roomset.py` calls it by itself, for trials and exports alike, and `cities/gideon/interior/draw.py` draws what it gives. A new tool that builds rooms calls it before its first piece.
 - `KIT_PROFILE=source` gives the master for editing. `export.py` refuses to make game files of it.
-- **Small pieces are joined.** `roomkit.joined` makes one block of what stands in a bay and storey, with every face and solid where it was: the mansion went from 1,678 draws to 544. Skyrim's room shells have 292 at the middle and 1,085 at nine in ten.
+- **Small pieces are joined.** `roomkit.joined` makes one block of what stands in a bay and storey, with every face and solid where it was: the mansion went from 1,678 draws to 539. Skyrim's room shells have 292 at the middle and 1,085 at nine in ten.
 - The bar is Skyrim's 246 rooms, furniture included: 177,000 triangles at the middle, 200,000 to 500,000 for a palace. Furniture is about 37,000 of a home, so its shell stays under 140,000. `roomset.py --export` names a room over 177,000 and stops at 500,000 (`kits/core/lite/limits.json`, `room`).
+- Flat things of two colours are cut side by side in one plane, not stacked a millimetre apart: the lower one comes through.
 - Before a new cut of a room is handed over, compare its solids and sockets with the old one's, and measure how far the faces seen from its routes have moved.
 
 ## What our side does, so you do not

@@ -39,7 +39,7 @@ def lights(op,city):
 
 DOORS=('Leaf','Hatch','Casement')          # taken in as they are: a door leaf, a hatch and a window that is its own piece are never cut lean
 # The pieces of the two rooms that would still be over Skyrim's figure, each measured to stay within 2 cm (docs/cost.md).
-LEAN=('Custody','CouncilSoffit','CouncilBowl','CouncilWallW','CouncilWallS','CouncilStone','CouncilFlue','CouncilSpan')
+LEAN=('Custody','CouncilSoffit','CouncilBowl','CouncilWallW','CouncilWallS','CouncilFlue','CouncilSpan')
 def light_cut(lean=LEAN):
  """Build rooms as the game gets them: in the game profile (docs/cost.md, "A room's shell").
 
