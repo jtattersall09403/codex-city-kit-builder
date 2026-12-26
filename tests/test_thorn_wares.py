@@ -24,6 +24,11 @@ class Outward(unittest.TestCase):
         a = -g.uniform(.15, 3., n) if front else g.uniform(0, 6.28, n); o = c+np.stack([np.cos(a)*(R+.5), np.sin(a)*(R+.5), g.uniform(-.1, .9, n)*R], 1); d = g.uniform(lo, hi, (n, 3))-o; h = S.run(o.astype('f4'), d.astype('f4')); d, h = d[h >= 0], h[h >= 0]
         N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); back = (N[h]*d).sum(1) > 0; seen = np.bincount(part[h], minlength=len(rows)); return max((np.bincount(part[h][back], minlength=len(rows))/np.maximum(seen, 1))[seen > 150])
 
+    def test_a_hank_hangs_from_its_peg_and_lies_on_the_wall(self):
+        """Two readers took the round hoops on the palace wall for rings stuck on it."""
+        P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for rows in self.W.ropes().parts.values() for q in rows]); one = P[P[:, 0] < 0]; top, foot = one[one[:, 2] > one[:, 2].max()-.12], one[one[:, 2] < one[:, 2].min()+.3]
+        self.assertLess(np.ptp(top[:, 0]), .6*np.ptp(foot[:, 0])); self.assertGreater(P[:, 1].max(), -.01)
+
     def test_nothing_is_inside_out(self):
         W = self.W
         for m in (W.hung(1), W.rack('cloth'), W.bale(), W.cart(), W.crate(), W.barrel(), W.coil(), W.sack(), W.steps([]), W.timber(), W.jar()): self.assertLess(self.backs(m, False), .7)

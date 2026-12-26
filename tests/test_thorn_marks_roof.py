@@ -19,7 +19,7 @@ class Roofs(unittest.TestCase):
 
     def test_a_vent_lies_on_the_dome(self):
         from lite import faces
-        m = self.marks.dome(4.9, 3.4); T = m.merged(); g = np.asarray(T['gilt'][0]).reshape(-1, 3, 3); v = np.asarray(T['trim'][0]).reshape(-1, 3, 3); v = v[v[:, :, 2].min(1) > 4.2]
+        m = self.marks.dome(4.9, 3.4); T = m.merged(); g = np.asarray(T['gilt'][0]).reshape(-1, 3, 3); v = np.asarray(T['trim+'][0]).reshape(-1, 3, 3)          # the dark way in; its gilt lip stands round it
         self.assertGreater(len(v), 20); n = np.cross(v[:, 1]-v[:, 0], v[:, 2]-v[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]; self.assertTrue((n[:, 2] > 0).all())
         q = v.reshape(-1, 3); N = np.repeat(n, 3, 0); d = faces._scene(g.astype('f4')).run((q+N*.5).astype('f4'), (-N).astype('f4'), query='DISTANCE')-.5
         self.assertGreater(d.min(), .004); self.assertLess(d.max(), .04)

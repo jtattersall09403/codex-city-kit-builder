@@ -108,7 +108,7 @@ def stock(trade, r):
 class Ground:
     """The place as drawn, asked by rays."""
     def __init__(self, p, height):
-        import scene; T, who = faces.world(p.pieces, p.refs, ()); self.mat = np.array([k for _, k in who]+['land']*len(scene.landmesh().merged()['land'][0])); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
+        import scene; T, who = faces.world(p.pieces, p.refs, ()); self.mat = np.array([k.rstrip('-') for _, k in who]+['land']*len(scene.landmesh().merged()['land'][0])); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
 
     def solid(self, p):
         """What stops a body, as outlines with a foot and a top: it can stand wider than what is drawn."""
@@ -225,7 +225,7 @@ def place(p, height, only=None):
     for q in uses.grounds(world, height): area[q['id']] = (Polygon([v[:2] for v in q['outline']]).buffer(0), q['ground']/70)
     for k, s in d['spaces'].items(): area[k] = (shape(s['footprint']), None)
     g.swing = sh.union_all([Point(x[1][:2]).buffer(1.5) for x in p.refs if '|' in x[4]])          # and, below, each way in from the next street
-    kept = []                                                                                    # what stays clear, as shapes
+    kept = [Point(-35.1, -54.4).buffer(6.2)]                                                     # what stays clear, as shapes: first the ritual pool, whose solid floor lies a hand under its water and is no paving
     for n, at, yaw, sc, own in p.refs:
         q = np.array(at[:2]); f = np.array([math.sin(yaw), -math.cos(yaw)])
         if '|' in own: kept.append(LineString([q, q+f*1.5]).buffer(.75, cap_style='flat'))

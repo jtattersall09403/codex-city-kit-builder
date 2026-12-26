@@ -123,7 +123,13 @@ def dome(R, H, seg=20):
     c = [(R*1.02*math.cos(t), R*.86*math.sin(t)) for t in np.linspace(0, math.pi/2-.06, 7)]; m.lathe('gilt', (0, 0, H), c, seg, np.array([.72, .9, 1, 1, 1, 1, 1]))
     lo, hi = np.array(c[2]), np.array(c[3])
     for i in range(10):       # dark vents, each flat on the middle of one face of the dome: set on the true curve they stood off its flat faces
-        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); c0 = on((lo+hi)/2)-f*.07+np.cross(e, f)*.015; m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); u = np.cross(e, f); c0 = on((lo+hi)/2)-f*.07
+        out = [(-.30, -.38), (.30, -.38), (.30, .12), (0, .56), (-.30, .12)]; q = lambda k, d, s_=1.: c0+e*out[k][0]*s_+f*((out[k][1]-.02)*s_+.02)+u*d
+        m.poly('trim-', [c0+e*x+f*y+u*.015 for x, y in ((.22, -.3), (.22, .1), (0, .45), (-.22, .1), (-.22, -.3))], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+        m.poly('trim+', [q(k, .02, .72) for k in range(5)], [(.0, .95), (.02, .95), (.03, .97), (.04, .99), (.05, .97)], .42)          # the dark way in, sunk behind a gilt lip that throws a shadow over it
+        for k in range(5):
+            l = (k+1) % 5; w_ = math.dist(out[k], out[l])/2
+            for A_, B_, C_, D_, c_ in ((q(k, -.04), q(l, -.04), q(l, .15), q(k, .15), .9), (q(k, .15), q(l, .15), q(l, .17, .74), q(k, .17, .74), 1.1), (q(k, .17, .74), q(l, .17, .74), q(l, .02, .72), q(k, .02, .72), .5)): m.quad('gilt+', A_, B_, C_, D_, [(0, .1), (w_, .1), (w_, .17), (0, .17)], c_)
     z = H+R*.86; m.lathe('gilt', (0, 0, z-.1), [(R*.12, 0), (R*.16, R*.1), (R*.05, R*.22), (R*.09, R*.32), (.02, R*.8)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
 
 
@@ -341,6 +347,7 @@ def pool():
             i = g*(w-.27); m.quad('ashlar', *f([(p, o, za+.60), (q, o, zb+.60), (q, o, zb+.74), (p, o, za+.74)]), u(.25, .32), 1.); m.quad('ashlar', *f([(p, o, za+.74), (q, o, zb+.74), (q, i, zb+.74), (p, i, za+.74)]), u(.5, .67), 1.1); m.quad('ashlar', *f([(q, i, zb+.60), (p, i, za+.60), (p, i, za+.74), (q, i, zb+.74)]), u(.25, .32), .9); m.quad('ashlar', *f([(p, i, za+.60), (q, i, zb+.60), (q, o, zb+.60), (p, o, za+.60)]), u(.5, .6), .5)
     for x in (-1, 1):
         for g in (-1, 1): e = (x*(R+1.2), g*w, -.1); m.box('ashlar', e, (.46, .46, 1.38), 0, .95, .94, 'b'); m.box('trim', (e[0], e[1], 1.28), (.54, .54, .16), 0, 1., .9, '', [(0, .57), (.14, .57), (.14, .61), (0, .61)]); m.solid((e[0], e[1], .55), (.46, .46, 1.5))
+    m.box('ashlar', (-6.86, -2.5, -.1), (.94, 2.5, .48), 0, .95, .9, 'b'); m.box('ashlar', (-6.83, -2.5, .38), (1.06, 2.6, .12), 0, 1.05, 1.); m.solid((-6.83, -2.5, .2), (1.06, 2.6, .6))          # a stone seat at the wall's foot, where the hill stands higher than the flags
     m.hull([(R*math.cos(a), R*math.sin(a), z) for a in A[:-1:2] for z in (-.3, -.02)])          # a floor a hand under the water, and the rim: nobody steps through either
     for a, b in zip(A[:-1:2], A[2::2]): m.hull([(r*math.cos(q), r*math.sin(q), z) for q in (a, b) for r in (R-.15, R+.45) for z in (-.2, .42)])
     return m

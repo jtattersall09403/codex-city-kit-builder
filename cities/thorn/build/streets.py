@@ -94,8 +94,8 @@ def steps(m, g, mat='setts', rise=RISE, z=G):
                 for u in np.flatnonzero(low & ((Zo < top+.2*rise) | shut)):          # every edge but the one under the next tread; leaning walls stand clear of a step, so it closes there too
                     foot = min(top-rise, Zo[u])-.12; deep = foot if k % 6 == 3 and not shut[u] else foot-rise; dim = max(.80-.38*(top-deep)/(top-foot), .08)          # one step deeper than the tread before it, which may have been too thin to lay
                     L = np.hypot(*(e[u]-q[u]))/4; a_, b_ = ((q[u]-flat.mean(0)) @ ax)/4+k*.377 % 1, COPE+.03; L *= 1 if (e[u]-q[u]) @ ax > 0 else -1; tile = k % 6 == 3 and not shut[u]; b0, b1 = (skins.TRIM['blue'][1]-.008-.109*(top-foot)/rise, skins.TRIM['blue'][1]-.008) if tile else (b_+.044-.044*(top-deep)/(top-foot), b_+.044); a_, L = (a_*2.4, L*2.4) if tile else (a_, L); m.quad('trim', [*q[u], deep], [*e[u], deep], [*e[u], top], [*q[u], top], [(a_, b0), (a_+L, b0), (a_+L, b1), (a_, b1)], ([.42, .42, .78, .78] if tile else [dim, dim, .58, .58]) if not shut[u] else [dim, dim, .80, .80])          # every sixth riser is faced with the city's blue tile, so a long stair has its count
-                    if not shut[u]:          # the tread's worn lip stands a little proud of its riser
-                        v = (u+1) % len(q); w_ = COPE+.004; A_, B_, C_, D_ = [*q[u], top], [*e[u], top], [*(e[u]+nose[v]), top-.018], [*(q[u]+nose[u]), top-.018]; m.quad('trim', D_, C_, B_, A_, [(a_, w_), (a_+L, w_), (a_+L, w_+.010), (a_, w_+.010)], 1.); m.quad('trim', [*q[u], top-.085], [*e[u], top-.085], C_, D_, [(a_, w_+.012), (a_+L, w_+.012), (a_+L, w_+.034), (a_, w_+.034)], [.40, .40, .82, .82])
+                    if not shut[u] or Zo[u] < top+.2*rise:          # the tread's worn lip stands a little proud of its riser, and runs on beside a leaning wall: without it the ends of the steps read as a ragged board
+                        v = (u+1) % len(q); lip = 'trim' if not shut[u] else 'trim+'; w_ = COPE+.004; A_, B_, C_, D_ = [*q[u], top], [*e[u], top], [*(e[u]+nose[v]), top-.018], [*(q[u]+nose[u]), top-.018]; m.quad(lip, D_, C_, B_, A_, [(a_, w_), (a_+L, w_), (a_+L, w_+.010), (a_, w_+.010)], 1.); m.quad(lip, [*q[u], top-.085], [*e[u], top-.085], C_, D_, [(a_, w_+.012), (a_+L, w_+.012), (a_+L, w_+.034), (a_, w_+.034)], [.40, .40, .82, .82])
 
 
 def halved(m):
@@ -131,12 +131,14 @@ def bank(m, g, cell=.5, stairs=None):
             for p in parts(g & box(x, y, x+cell, y+cell), .004):
                 p = sh.orient_polygons(p); q = np.array(p.exterior.coords)[:-1, :2]; o = np.array([p.centroid.x, p.centroid.y]); f = np.array([float(G(o[0]+e, o[1])-G(o[0]-e, o[1])), float(G(o[0], o[1]+e)-G(o[0], o[1]-e))])
                 if len(q) < 3: continue
-                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T); z = np.where((q[:, 0] > TOE[0]) & (q[:, 0] < TOE[2]) & (q[:, 1] > TOE[1]) & (q[:, 1] < TOE[3]), np.minimum(z, TOE[4]), z); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
-                m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], (np.full((len(P), 3), .92)*(shade(P) if np.hypot(*f)/(2*e) >= .6 else np.ones(len(P)))[:, None])[t])          # dark in the corner where it meets a house, or it reads as a slab leaned there
+                w = round(math.atan2(f[1], f[0])/(math.pi/4))*math.pi/4; z = G(*q.T)-.02; z = np.where((q[:, 0] > TOE[0]) & (q[:, 0] < TOE[2]) & (q[:, 1] > TOE[1]) & (q[:, 1] < TOE[3]), np.minimum(z, TOE[4]), z); z = np.where(sh.distance(stairs, sh.points(q)) < .55, np.floor(z/RISE)*RISE-.03, z) if stairs is not None else z; z = np.minimum(z, next((h_ for s_, h_ in slim if s_.contains(p.representative_point())), 999.)); t = tri2([q]); P = np.column_stack((q, z)); T = P[t]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); t = np.where((n[:, 2] < 0)[:, None], t[:, ::-1], t)
+                n = (n*np.where(n[:, 2:] < 0, -1, 1)).sum(0)
+                if np.hypot(*n[:2]) > np.linalg.norm(n)*.5 and abs(n[:2] @ [math.cos(w), math.sin(w)]) < .7*np.hypot(*n[:2]): w = round(math.atan2(-n[1], -n[0])/(math.pi/4))*math.pi/4          # cut back, a facet may look another way than the hill falls: its courses go by its own face, or they smear
+                m.tris('ashlar', P[t], ((q if np.hypot(*f)/(2*e) < .6 or np.hypot(*n[:2]) < .35*np.linalg.norm(n) else np.column_stack((q @ [-math.sin(w), math.cos(w)], z)))/k)[t], (np.full((len(P), 3), .92)*(shade(P) if np.hypot(*f)/(2*e) >= .6 else np.ones(len(P)))[:, None])[t])          # dark in the corner where it meets a house, or it reads as a slab leaned there
     for p in parts(g):          # the cut ends have a side: seen past a house's corner a wall with none is a loose sheet of stone. What nobody sees is taken out later
         p = sh.orient_polygons(p); zs = G(*sh.get_coordinates(sh.segmentize(p, .5)).T); foot = float(zs.min())-.3
         for ring_ in (p.exterior, *p.interiors):
-            q = np.array(sh.segmentize(ring_, .5).coords)[:, :2]; z = np.minimum(G(*q.T), np.array([next((h_ for s_, h_ in slim if s_.buffer(.02).contains(sh.Point(w_))), 999.) for w_ in q]))
+            q = np.array(sh.segmentize(ring_, .5).coords)[:, :2]; z = np.minimum(G(*q.T)-.02, np.array([next((h_ for s_, h_ in slim if s_.buffer(.02).contains(sh.Point(w_))), 999.) for w_ in q]))
             for u, v, zu, zv in zip(q, q[1:], z, z[1:]):
                 if np.hypot(*(v-u)) > .02 and min(zu, zv) > foot+.6: lo = max(foot, min(zu, zv)-3.); m.quad('ashlar', [*u, lo], [*v, lo], [*v, zv], [*u, zu], None, .8)
     for p in parts(g):
@@ -157,7 +159,7 @@ def rail(m, a, b, n, za, zb, h=.85, t=.3):
     m.quad('ashlar', P(b, 0, zb-.3), P(a, 0, za-.3), P(a, 0, za+h-.12), P(b, 0, zb+h-.12), None, .9); uv = [(0, c0), (L, c0), (L, c1), (0, c1)]
     m.quad('trim', P(a, t+.06, za+h), P(b, t+.06, zb+h), P(b, -.06, zb+h), P(a, -.06, za+h), uv); [m.quad('trim', *q, [(0, c0), (L, c0), (L, c0+.03), (0, c0+.03)], .85) for q in ((P(a, t+.06, za+h-.12), P(b, t+.06, zb+h-.12), P(b, t+.06, zb+h), P(a, t+.06, za+h)), (P(b, -.06, zb+h-.12), P(a, -.06, za+h-.12), P(a, -.06, za+h), P(b, -.06, zb+h)))]
     for q, z, g in ((a, za, 1), (b, zb, -1)): r = [P(q, 0, z-.3), P(q, t, z-.3), P(q, t, z+h-.02), P(q, 0, z+h-.02)]; m.quad('ashlar', *(r if g > 0 else r[::-1]), None, .8)
-    m.hull([P(q, d, z+e) for q, z in ((a, za), (b, zb)) for d in (0, t) for e in (-.3, h+.3)])
+    m.hull([P(q, d, z+e) for q, z in ((a, za), (b, zb)) for d in (0, t) for e in (-.3, h)])
 
 
 def newel(m, q, n, z, h=1.02, w=.44):

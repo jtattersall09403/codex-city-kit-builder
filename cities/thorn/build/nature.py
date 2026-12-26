@@ -22,18 +22,27 @@ def tube(m, a, b, r0, r1, n, mat, v=0., col=1.):
     m.grid(mat, np.stack([a+C*r0, b+C*r1]), np.stack(np.broadcast_arrays(np.linspace(0, max(1, round(math.tau*r0/2)), n+1)[None], np.array([v, v+L/2])[:, None]), -1), col, True)
 
 
+def limb(m, path, rad, n=8, v=0., col=1., knots=0., seed=0, mat='bark'):
+    """A root or a bough in one skin along its points, thickness at each: rings share their edges, so no joint opens at a bend. `knots` swells it unevenly, as wood grows."""
+    X = np.asarray(path, float); rad = np.asarray(rad, float); f = np.gradient(X, axis=0); f /= np.linalg.norm(f, axis=1, keepdims=True); up = np.array([0, 0, 1.]) if abs(f[0, 2]) < .8 else np.array([0, 1., 0]); A = np.linspace(0, math.tau, n+1); P = []
+    for i, (x, d, q) in enumerate(zip(X, f, rad)):
+        a = np.cross(d, up); a /= np.linalg.norm(a); up = np.cross(a, d); w = q*(1+knots*(.6*np.cos(2*A+seed+i*.5)+.4*np.cos(3*A+seed*2-i*.4))); P.append(x+w[:, None]*(np.cos(A)[:, None]*a-np.sin(A)[:, None]*up))
+    L = v+np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]/2.4; col = np.asarray(col, float); m.grid(mat, np.array(P), np.stack(np.broadcast_arrays(np.linspace(0, max(1, round(math.tau*rad.max()/2)), n+1)[None], L[:, None]), -1), np.broadcast_to(col.reshape(-1, 1), (len(X), n+1)), True)
+
+
 def hist(R=22., H=24.):
     """The Hist: buttressed trunk, great level limbs, a broad flat crown and hanging moss."""
-    m = Mesh(); r = np.random.default_rng(7); n = 22; A = np.linspace(0, math.tau, n+1); lobes = lambda z: 1+(.42*np.clip(1-z/9, 0, 1)**1.5+.10)*np.cos(A*7+z*.12)+.10*np.cos(A*3+1)
+    m = Mesh(); r = np.random.default_rng(7); swell = np.random.default_rng(8); n = 22; A = np.linspace(0, math.tau, n+1); lobes = lambda z: 1+(.42*np.clip(1-z/9, 0, 1)**1.5+.10)*np.cos(A*7+z*.12)+.10*np.cos(A*3+1)
     zs = np.array([-5.5, .6, 2.2, 4.5, 7.5, 11, 14.5]); rad = np.array([8.6, 5.4, 4.1, 3.2, 2.7, 2.6, 3.0]); P = np.stack([np.stack([q*lobes(z)*np.cos(A), q*lobes(z)*np.sin(A), np.full(n+1, z)], -1) for z, q in zip(zs, rad)]); m.grid('bark', P, np.stack(np.broadcast_arrays(np.linspace(0, 9, n+1)[None], (zs/2.4)[:, None]), -1), np.array([.5, .62, .8, .95, 1, .95, .85])[:, None]*np.ones(n+1), True)
     for k in range(9):          # roots over the bank
-        a = k*math.tau/9+r.uniform(-.2, .2); L = r.uniform(9, 14); w = r.uniform(-.5, .5); pts = [np.array([math.cos(a+w*t)*(3.5+L*t), math.sin(a+w*t)*(3.5+L*t), 2.6*(1-t)**2-.9*t-5.*t**3+.35*math.sin(t*7)]) for t in np.linspace(0, 1, 5)]
-        for i in range(4): tube(m, pts[i], pts[i+1], 1.05*(1-i*.23), 1.05*(1-(i+1)*.23), 6, 'bark', i*1.5, .8)
+        a = k*math.tau/9+r.uniform(-.2, .2); L = r.uniform(9, 14); w = r.uniform(-.5, .5); T = np.linspace(0, 1, 7); g = T*L          # each leaves the flank of the trunk high and broad, runs over the bank and goes under
+        limb(m, [(math.cos(a+w*t)*(2.6+q), math.sin(a+w*t)*(2.6+q), 3.1*(1-t)**2.2-.9*t-5.*t**3+.30*math.sin(t*9+k)*min(1, 3*t)) for t, q in zip(T, g)], (1.45*(1-T)**1.25+.16)*swell.uniform(.85, 1.15), 7, k*.7, .62+.30*np.minimum(1, 2.2*T)*(1-.5*T), .16, k, 'bark+'); pts = [np.array([math.cos(a+w*t)*(3.5+L*t), math.sin(a+w*t)*(3.5+L*t), 2.6*(1-t)**2-.9*t-5.*t**3+.35*math.sin(t*7)]) for t in np.linspace(0, 1, 5)]
+        for i in range(4): tube(m, pts[i], pts[i+1], 1.05*(1-i*.23), 1.05*(1-(i+1)*.23), 6, 'bark-', i*1.5, .8)
     tips = []
     for k in range(8):
-        a = k*math.tau/8+r.uniform(-.25, .25); L = R*r.uniform(.72, .95); z1 = H*r.uniform(.66, .84); pts = [np.array([math.cos(a)*L*t, math.sin(a)*L*t, 12.5+(z1-12.5)*(t**.6)+1.3*math.sin(t*5+k)*.4]) for t in (0.06, .35, .68, 1.)]
-        for i in range(3): tube(m, pts[i], pts[i+1], 1.35*(1-i*.3), 1.35*(1-(i+1)*.3), 6, 'bark', i*3, .9)
-        tips += pts[1:]
+        a = k*math.tau/8+r.uniform(-.25, .25); L = R*r.uniform(.72, .95); z1 = H*r.uniform(.66, .84); pts = [np.array([math.cos(a)*L*t, math.sin(a)*L*t, 12.5+(z1-12.5)*(t**.6)+1.3*math.sin(t*5+k)*.4]) for t in (0.06, .2, .35, .68, 1.)]
+        limb(m, pts, 1.35*(1-.9*np.array([.06, .2, .35, .68, 1.])), 6, k*.6, .9, .10, k, 'bark+'); pts = [pts[0], *pts[2:]]; tips += pts[1:]
+        for i in range(3): tube(m, pts[i], pts[i+1], 1.35*(1-i*.3), 1.35*(1-(i+1)*.3), 6, 'bark-', i*3, .9)
     for k in range(5): a = k*1.3; tube(m, np.array([math.cos(a)*1.2, math.sin(a)*1.2, 13.5]), np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.9]), 1.1, .4, 6, 'bark', 0, .9); tips.append(np.array([math.cos(a)*5.5, math.sin(a)*5.5, H*.88]))
     for t in tips:
         for _ in range(7): c = t+r.normal(0, 1, 3)*[2.6, 2.6, .8]; tube(m, t, c, .16, .05, 3, 'bark', 0, .8); card(m, c+[0, 0, -.8], 6.4, 4.6, r.uniform(0, 3.1), r.uniform(-.9, .9), 'bush', r.uniform(.72, 1.))

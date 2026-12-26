@@ -22,7 +22,7 @@ def world(pieces, refs, skip):
     T = []; who = []
     for i, r in enumerate(refs):
         for k, rows in pieces[r[0]].parts.items():
-            if k not in skip: T += [_put(q[0], r) for q in rows]; who += [(i, k)]*sum(len(q[0]) for q in rows)
+            if k not in skip and not k.endswith('+'): T += [_put(q[0], r) for q in rows]; who += [(i, k)]*sum(len(q[0]) for q in rows)
     return np.concatenate(T), who
 
 

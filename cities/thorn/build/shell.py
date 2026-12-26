@@ -62,6 +62,16 @@ def doorway(m, f, d, s, kind, st):
     return o
 
 
+def leaner(m, f, s, w, base, h0, h1, tip, ground, col=1.):
+    """A lime pier against a wall, finished as a mason leaves one: a stone foot with a sloped top, and a stone head that throws the rain off. The stone is fitted after the goods are set down (`scene.fitted`)."""
+    fin(m, f, s, w, base, h0, h1, tip, col=col); at = lambda y: (y-h0)/(h1-h0); half = lambda y: w/2+(w*.36-w/2)*at(y); out = lambda y: base+(tip-base)*at(y)
+    def block(rings, tones):          # rings: (half width, how far out, height), from the foot up
+        R = [[f.at(s-a, y, -.02), f.at(s-a, y, o), f.at(s+a, y, o), f.at(s+a, y, -.02)] for a, o, y in rings]
+        for p, q, t in zip(R, R[1:], tones): [m.quad('ashlar+', p[i], p[i+1], q[i+1], q[i], None, t) for i in range(3)]
+    y = min(max(ground+.42, h0+.5), h1-.9); block([(half(h0)+.07, out(h0)+.07, h0), (half(y)+.07, out(y)+.07, y), (half(y+.09)-.01, out(y+.09)-.01, y+.09)], (.8, 1.05))
+    a, o = half(h1)+.055, tip+.075; block([(half(h1-.10)-.01, out(h1-.10)-.01, h1-.10), (a, o, h1-.03), (a, o, h1+.10), (a-.03, 0., h1+.34)], (.6, 1., 1.1))
+
+
 def lintel(m, f, s, y, w, t, out, mat, face=None, strip=None):
     a, b = s-w/2, s+w/2; q = [f.at(x, h, out) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]; k = [f.at(x, h) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]
     m.quad(face or mat, *q, [(s % 1, strip[0]), (s % 1+w/4, strip[0]), (s % 1+w/4, strip[1]), (s % 1, strip[1])] if strip else [(0, 0), (w/2, 0), (w/2, .12), (0, .12)], 1.)
@@ -150,6 +160,11 @@ def tinter(l, r):
     return f, c
 
 
+def footed(l, street=None):
+    """The stone course round a house's foot: its outline, a hand before the wall on every open side, and its top. What is drawn and what is solid both ask here."""
+    street = [beside(l, e) is None for e in l['edges']] if street is None else street; return inset(np.array(l['poly']), [-.14 if s else 0 for s in street]), l['floor']+(.55 if l['style'] != 'reed' else .12)
+
+
 def shell(l, coarse=False):
     m = Mesh(); hang = []; r = rnd(l['id'], 'shell'); P = np.array(l['poly']); n = len(P); st = l['style']; flat = l['roof'] == 'flat'
     wall, foot = ('bond', 'bond') if l['id'].startswith('Moth') else (WALL[st], FOOT[st]); z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
@@ -166,7 +181,7 @@ def shell(l, coarse=False):
     run = 0
     for f in faces: f.u0 = run; f.holes = []; run += f.L
     # Foot: a battered stone course from below grade to knee height, broken at doors.
-    knee = z0+(.55 if st != 'reed' else .12); O = inset(P, [-.14 if s else 0 for s in street]); Q = inset(P, [lean*(knee-z0) if s else 0 for s in street])
+    O, knee = footed(l, street); Q = inset(P, [lean*(knee-z0) if s else 0 for s in street])
     door = {d['edge']: d for d in l['doors']}
     for i, f in enumerate(faces):
         if not street[i]: continue
@@ -271,7 +286,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if all(o[:, 1].max() < y-.05 or o[:, 1].min() > y+.4 for o in holes): m.quad('trim', *q, [(0, a_), (L/4, a_), (L/4, b_), (0, b_)], .92)
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
-            fins.append(s); fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour); g = rnd(l['id'], 'fin', f'{s:.1f}'); h_ = [f.at(s-.31, l['base']-l['floor']-.5, .42), f.at(s+.31, l['base']-l['floor']-.5, .42), f.at(s+.22, f.H-1.35, .12), f.at(s-.22, f.H-1.35, .12)]; y = g.uniform(.22, .55)
+            fins.append(s); leaner(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, .12, reach_up(f, s), col=np.array([.62, .62, 1, 1])[:, None]*colour); g = rnd(l['id'], 'fin', f'{s:.1f}'); h_ = [f.at(s-.31, l['base']-l['floor']-.5, .42), f.at(s+.31, l['base']-l['floor']-.5, .42), f.at(s+.22, f.H-1.35, .12), f.at(s-.22, f.H-1.35, .12)]; y = g.uniform(.22, .55)
             if g.random() < .6: scab(m, h_, 0, 1, y, min(.95, y+g.uniform(.9, 1.3)/(f.H-l['base']+l['floor'])), ('blob2', 'blob3')[int(g.integers(2))], bool(g.random() < .5))
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
@@ -440,7 +455,9 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     if kind in ('gable', 'hip'):
         for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
             if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9, ends=True)
-        for i in gables: finial(m, Q, i, gables, over, sec, top, st)
+        for i in gables:
+            finial(m, Q, i, gables, over, sec, top, st)
+            if kind == 'gable' and st in ('tile', 'timber'): framed(m, Q, i, gables, over, sec, top)
     if kind == 'barrel':          # a glazed ridge between two spires
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
@@ -469,6 +486,26 @@ def eaves(Q, T):
         p = p.buffer(-.02, join_style=2).buffer(.02, join_style=2)          # not the hair-thin strip where wall and outline are one
         for t in sh.get_parts(sh.constrained_delaunay_triangles(p)): q = np.array(sh.orient_polygons(t).exterior.coords)[:3, :2]; out.append(q)
     return out
+
+
+def under(Q, i, gables, over, sec):
+    """How high the roof stands over gable i at each distance along it, by the roof's own rule (`lite.parts.roof`)."""
+    n = len(Q); o = inset(np.asarray(Q, float), [-over*(.6 if k in gables else 1) for k in range(n)]); E = [(o[k], o[(k+1) % n]-o[k]) for k in range(n) if k not in gables]; a = np.array(Q[i]); u = np.array(Q[(i+1) % n])-a; u = u/np.hypot(*u)
+    return lambda s: float(sec(max(0., min((a+u*s-p) @ [-e[1], e[0]]/np.hypot(*e) for p, e in E))))
+
+
+def framed(m, Q, i, gables, over, sec, top):
+    """The timber frame goes on up into a gable: studs to the rafters, a collar across them, a brace each side of the king post. Bare, a wide gable is one blank sheet over the lane."""
+    a, b = Q[i], Q[(i+1) % len(Q)]; L = float(np.hypot(*(b-a))); roof_ = under(Q, i, gables, over, sec); X = np.linspace(0, L, 121); H = np.array([roof_(x) for x in X])-.30; peak, c = H.max(), float(X[H > H.max()-.01].mean())
+    if L < 3. or peak < 1.: return
+    f = Face([*a, top], [*b, top], [*a, top+1], [*b, top+1]); y = peak*.52; low = lambda s: min(roof_(s-.12), roof_(s+.12))-.30; use = X[H > y-.14]; rail(m, f, use[0], use[-1], y, .18, .08)
+    for g in (-1, 1):
+        room = c if g < 0 else L-c; n = max(1, round(room/2.1)); w = room/n
+        for k in range(0 if g > 0 else 1, n):
+            s = c+g*k*w
+            if low(s) > .5: strip(m, f, s, 0, low(s), .2)
+        p, q = f.at(c+g*min(w, room-.4), .1, .045), f.at(c+g*.12, y-.1, .045)
+        if np.linalg.norm(p-q) > .8 and roof_(c+g*min(w, room-.4)) > .4: m.beam('wood', p, q, .09, .17, .85, up=f.out)
 
 
 def finial(m, Q, i, gables, over, sec, top, st):
