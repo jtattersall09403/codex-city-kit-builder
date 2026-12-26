@@ -114,3 +114,14 @@ def test_a_towers_room_is_solid_where_its_wall_is_drawn():
         for b in m.boxes:
             if abs(b[4]-1.) < 1e-6 and b[2]-b[5]/2 < crown.WALK+.01 and b[2]+b[5]/2 > crown.WALK+1:
                 far = np.abs(np.array(b[:2])-c).max(); assert abs(far-.5-seen) < .12, (fn.__name__, round(far-.5, 2), round(seen, 2))
+
+
+def test_the_old_stems_leave_the_wall_walk_open():
+    """A stem on the parapet left 40 cm of the 1.2 m walk: whoever follows the wall round could not pass."""
+    import crown, mending, hill
+    from kit import SIDES, T
+    R = mending.roots(lambda x, y: float(hill.height(x, y)))
+    for k, side, *_ in mending.HOSTS:
+        a, _, n, _ = SIDES[side]; P = np.concatenate([np.asarray(q[0], float).reshape(-1, 3) for kk, v in R[k].parts.items() if kk != 'leaf' for q in v])
+        d = -(P[:, :2]-a[:2])@n; k_ = (P[:, 2] > crown.WALK+.3) & (P[:, 2] < crown.WALK+1.8) & (d < T+.1)
+        assert not k_.any() or T+.12-d[k_].max() > 1., (k, round(d[k_].max(), 2))

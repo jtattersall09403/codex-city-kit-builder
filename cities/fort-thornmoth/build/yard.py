@@ -100,7 +100,7 @@ WARES = [('FortYard', 'Mending', -260.6, -41.6, H), ('FortYard', 'Timber', -262.
          ('FortToll', 'CrateShut', -218.6, -29.7, .2), ('FortToll', 'Barrel', -217.7, -29.6, 0.), ('FortToll', 'Basket', -217.0, -30.4, 0.), ('FortToll', 'Sacks', -222.6, -39.9, .4), ('FortToll', 'NightCart', -219.4, -40.0, 2.5),
          ('FortJetty', 'CrateRope', -205.6, -28.4, .1), ('FortJetty', 'Coil', -194.6, -26.6, .4), ('FortJetty', 'Netting', -204.9, -11.0, H), ('FortJetty', 'Barrel', -205.6, -30.2, .4), ('FortJetty', 'Pail', -195.2, -19.3, 1.),
          ('FortWest', 'Faggot', -268.3, -30.6, .3), ('FortWest', 'Barrel', -268.2, -39.6, .2),
-         ('FortWalk', 'Barrel', -248.4, -54.2, 0.), ('FortWalk', 'CrateShut', -250.4, -53.6, 0.), ('FortWalk', 'Coil', -243.6, -53.7, 0.)]
+         ('FortWalk', 'Barrel', -225.3, -54.7, 0.), ('FortWalk', 'CrateShut', -264.65, -54.8, 0.), ('FortWalk', 'Coil', -243.6, -53.7, 0.)]
 # space, the game's piece, x, y, yaw it looks along (sin, -cos), role, user, why
 HELD = [('FortYard', 'armour bench', -245.9, -50.9, math.pi, 'station', 'the quartermaster', "the garrison's armour is mended here, and nobody is shown the rust"), ('FortYard', 'grindstone', -244.6, -47.6, math.pi, 'station', 'the garrison', 'edges are kept here'),
         ('FortYard', 'straw post', -238.2, -37.6, -H, 'store', 'the captain', "the captain's straw man for beginners"), ('FortYard', 'weapon rack', -262.9, -26.6, H, 'store', 'the garrison', 'drill spears, taken up on the way to the square'), ('FortYard', 'shield stand', -238.4, -31.6, 0., 'store', 'the captain', "shields for the captain's pupils"),

@@ -39,17 +39,6 @@
     1.5708
    ],
    "form": "ware:OakBarrelStore"
-  },
-  {
-   "id": "crateshut-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "crateshut-1"
-   },
-   "goods": "kitchen",
-   "owner": "the watch",
-   "amount": "few",
-   "why": "bread and a cup, for the long turn"
   }
  ],
  "left_free": [

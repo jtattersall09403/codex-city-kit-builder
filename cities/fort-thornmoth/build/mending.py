@@ -216,7 +216,7 @@ def strangler(m, a, u, n, lean, s0, s1, top, lie, seed, count=11, thick=.20, spr
             P.append(V3(*q2, t+r*.35)); R.append(r); gone += np.hypot(*(q2-q)); q = q2; zl = t
         P.append(P[-1]+V3(*(o*.4), -.25)); R.append(.012); tone = np.clip(np.interp(np.arange(len(P)), [0, len(P)*.5, len(P)-1], [1.18, 1.05, .72]), 0, 2)*g.uniform(.86, 1.1); C_ = tone[:, None]*np.array([1.02, 1.0, .90]); tube(m, P, R, 'spar', BOARDS[int(g.integers(4))], 5 if r0 > .15 else 4, C_, vary=.16, gen=g); return P, R
     for i in range(count):
-        s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -behind); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -.28), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
+        s = s0+(s1-s0)*(i+g.uniform(.1, .9))/count; r = thick*g.uniform(.45, 1.15)*(1.3 if i in (count//3, 2*count//3) else 1.); ds = (s-mid)/max(s1-s0, .1)*spread*.5; back = on(s*.75+mid*.25, top+.10, -behind); first = [back+[0, 0, -.35], back+[0, 0, .15], on(s*.9+mid*.1, top+.22, -min(.28, behind)), on(s, top+.05, r*.8)]; P, R = run(s, top, r, first, ds)
         if r > thick*.8:
             j = int(len(P)*g.uniform(.25, .45)); q = P[j]; run((q[:2]-a)@u, q[2], r*.55, [q-V3(0, 0, -.1)], ds+g.choice([-.9, .9]))
         if inner is not None and i % 3 == 0:          # and some go down on the court's side
@@ -247,11 +247,14 @@ def bole(m, c, z, h, r, seed, shy=None, down=None):
 HOSTS = [('RootsEast', 1, 25.2, 28.4, 7, 1.5), ('RootsWest', 3, 31.0, 35.0, 8, 2.0), ('RootsNorth', 2, 24.2, 28.6, 9, 1.7), ('RootsSouth', 0, 4.6, 8.2, 10, 1.7)]
 
 
+OUT = dict(RootsEast=.42, RootsWest=.2, RootsSouth=.2)          # how far out from the wall's foot each old stem stands
+
+
 def roots(lie):
     """{piece: mesh}: where the wall would have fallen without it."""
     out = {}
     for k, side, s0, s1, seed, sp in HOSTS:
-        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 7 if k == 'RootsNorth' else 6, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None, behind=.38 if k in ('RootsWest', 'RootsSouth') else .75); c = a+u*(s0+s1)/2-n*.12          # on the parapet, so the walk stays open
+        a, u, n, _ = SIDES[side]; m = Mesh(); top = Z+6.3 if k != 'RootsNorth' else Z+4.4; top = Z+5.6 if k == 'RootsSouth' else top; strangler(m, a, u, n, LEAN, s0, s1, top, lie, seed, 7 if k == 'RootsNorth' else 6, .19, sp, 8. if k != 'RootsEast' else 5., inner=Z if k == 'RootsNorth' else None, behind=.75 if k == 'RootsNorth' else -.1); c = a+u*(s0+s1)/2+n*OUT.get(k, 0.)          # out over the parapet: the walk is 1.2 m and a body needs .6 of it
         if k != 'RootsNorth': bole(m, c, top-.4, 1.6, .42, seed+50, shy={'RootsWest': (1., 0)}.get(k, (0, 1.)), down=(np.asarray(u, float), np.asarray(n, float), lie))
         from rampart import LOOK, climber; h = top+.5-FOOT; q = lambda s, d, z: V3(*(a+u*s+n*(d-LEAN*(z-FOOT))), z); climber.spill(m, Face(q(s0-.8, .30, FOOT), q(s1+.8, .30, FOOT), q(s0-.8, .30, top+.5), q(s1+.8, .30, top+.5)), .1, s1-s0+1.5, LOOK, drop=1.5, holes=[], over=.12, seed=seed+3)
         out[k] = m

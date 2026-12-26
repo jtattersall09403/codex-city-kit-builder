@@ -797,10 +797,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsEast.nif",
   "obnd": [
-   -264,
+   -245,
    -477,
    0,
-   263,
+   245,
    477,
    794
   ]
@@ -824,11 +824,11 @@
   "model": "Argonia\\Thornmoth\\ARGFtmRootsSouth.nif",
   "obnd": [
    -433,
-   -329,
+   -324,
    0,
    433,
-   330,
-   905
+   324,
+   895
   ]
  },
  "ARGFtmRootsTower": {
@@ -849,12 +849,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmRootsWest.nif",
   "obnd": [
-   -307,
+   -298,
    -796,
    -1,
-   307,
+   299,
    796,
-   1003
+   972
   ]
  },
  "ARGFtmToll": {
