@@ -1257,6 +1257,31 @@
    ]
   },
   {
+   "id": "thornmoth-rocks",
+   "name": "Thornmoth river bluff rock",
+   "kind": "rocks",
+   "state": "in work",
+   "look": "Grey-green bedded outcrops that break out of a turf hill, with worn tops, split ledges and moss; fallen blocks, slabs, boulders and heaps to lie under them; one leaning marker stone",
+   "picture": "images/kits/thornmoth-rocks.jpg",
+   "repo": "kits",
+   "branch": "build/fort-thornmoth",
+   "folders": [
+    "cities/fort-thornmoth/build/rocks.py"
+   ],
+   "first_place": "fort-thornmoth",
+   "places": [
+    "fort-thornmoth"
+   ],
+   "models": [
+    "thornmoth:ARGFtmFallen"
+   ],
+   "pieces": "7: outcrop (6.6 m long), ledge (5 m), block, slab, boulder, heap, marker stone",
+   "cost": "61 to 249 triangles a rock, one shape each, all on the fort's `rock` sheet",
+   "take": "In a kit: the seven shapes are the lines of `stones()` in rocks.py, by `carve` in kits/core/lite/rock.py with the seeds and beds given there. Every carved face is kept, so a piece may be turned and sunk any way. They are drawn up to 1.3 times their size.",
+   "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
+   "updated": "2026-12-24"
+  },
+  {
    "id": "tsonac-rocks",
    "name": "Tsonac river and hill rock",
    "kind": "rocks",
@@ -1505,7 +1530,7 @@
    "id": "fort-thornmoth",
    "name": "Fort Thornmoth",
    "kind": "city",
-   "state": "planned",
+   "state": "in work",
    "look": "A broken crown of four unlike tiled towers over battlements on a river bluff, mended in reed by the Argonians who hold it",
    "family": [
     "imperial-frontier"
@@ -1521,7 +1546,11 @@
     "thornmoth:ARGFtm"
    ],
    "own": [
-    "the bluff, the tiled wall stone, the four towers and the river stair"
+    "the bluff's outcrops and the river stair",
+    "the four towers, one broken and roofed as a reed hive",
+    "the covered wall walk on struts",
+    "the low vault on red ribs, mended with poles and reed",
+    "the Legion furniture cut down and laced with reed"
    ],
    "held": [
     "every Hist tree",
@@ -1529,7 +1558,39 @@
    ],
    "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
    "repo": "kits",
-   "updated": "2026-12-24"
+   "cost": "147,997 triangles outside in 85 models and 12 sheets, 46 far models; 69,211 to 76,183 triangles in each of the four rooms",
+   "updated": "2026-12-25",
+   "borrows": [
+    {
+     "file": "cities/thorn/build/coarse.py",
+     "why": "the far cut, the same as the city it stands beside"
+    },
+    {
+     "file": "cities/thorn/build/green.py",
+     "why": "Thorn's plant rows"
+    },
+    {
+     "file": "cities/thorn/build/paint.py",
+     "why": "its sheet painters"
+    },
+    {
+     "file": "cities/thorn/build/plan.py",
+     "why": "the ranges' outlines and door ids, which stand still"
+    },
+    {
+     "file": "cities/thorn/build/props.py",
+     "why": "far stand-ins of the same city"
+    },
+    {
+     "file": "cities/thorn/build/skins.py",
+     "why": "one set of sheets for both, so that crossing the river loads no new ones"
+    },
+    {
+     "file": "cities/thorn/build/wares.py",
+     "why": "barrels, jars and sacks of the same makers"
+    }
+   ],
+   "cost": "148,733 triangles, 66 draws and 12 sheets in the heaviest 25 cells; four room shells (five rooms), no sheet more"
   },
   {
    "id": "dressing",

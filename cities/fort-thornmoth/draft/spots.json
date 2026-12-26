@@ -1,0 +1,308 @@
+[
+ {
+  "id": "fort-road.fort-end",
+  "need": "fort-road",
+  "kind": "road",
+  "at": [
+   194521.3,
+   168312.2,
+   716.02
+  ],
+  "turn": 4.71239,
+  "for": "our paving ends at the fort west gate: the road from the world joins here",
+  "metres": [
+   -266.5,
+   -35.0,
+   10.23
+  ]
+ },
+ {
+  "id": "fort-toll.guard",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   197972.3,
+   168480.2,
+   720.3
+  ],
+  "turn": 2.35619,
+  "for": "the toll guard, by day and, another one, by night",
+  "metres": [
+   -217.2,
+   -32.6,
+   10.29
+  ]
+ },
+ {
+  "id": "fort-toll.cart",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   198098.3,
+   167990.2,
+   720.3
+  ],
+  "turn": 5.49779,
+  "for": "a cart stops here",
+  "metres": [
+   -215.4,
+   -39.6,
+   10.29
+  ]
+ },
+ {
+  "id": "fort-toll.gate",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   197580.3,
+   168039.2,
+   720.3
+  ],
+  "turn": 1.5708,
+  "for": "the second guard, by the gate",
+  "metres": [
+   -222.8,
+   -38.9,
+   10.29
+  ]
+ },
+ {
+  "id": "fort-toll.night-cart",
+  "need": "fort-toll",
+  "kind": "stand",
+  "at": [
+   197818.3,
+   168144.2,
+   720.3
+  ],
+  "turn": 4.81206,
+  "for": "new: one covered cart is let through from here at night, and nobody looks in it",
+  "metres": [
+   -219.4,
+   -37.4,
+   10.29
+  ]
+ },
+ {
+  "id": "fort-jetty.watchman",
+  "need": "fort-jetty",
+  "kind": "stand",
+  "at": [
+   200548.3,
+   169222.2,
+   105.0
+  ],
+  "turn": 1.5708,
+  "for": "the watch boat hand",
+  "metres": [
+   -180.4,
+   -22.0,
+   1.5
+  ]
+ },
+ {
+  "id": "fort-jetty.mooring",
+  "need": "fort-jetty",
+  "kind": "mooring",
+  "at": [
+   200471.3,
+   169390.2,
+   0.0
+  ],
+  "turn": 1.5708,
+  "for": "the watch boat",
+  "metres": [
+   -181.5,
+   -19.6,
+   0.0
+  ]
+ },
+ {
+  "id": "fort-jetty.door",
+  "need": "fort-jetty",
+  "kind": "stand",
+  "at": [
+   197538.3,
+   169222.2,
+   720.3
+  ],
+  "turn": 1.5708,
+  "for": "outside the river gate",
+  "metres": [
+   -223.4,
+   -22.0,
+   10.29
+  ]
+ },
+ {
+  "id": "fort-services.workbench",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   196013.7,
+   167223.7,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "armour workbench",
+  "metres": [
+   -245.18,
+   -50.55,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-services.shrine",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   196026.3,
+   169390.2,
+   732.9
+  ],
+  "turn": 3.14159,
+  "for": "small Imperial shrine",
+  "metres": [
+   -245.0,
+   -19.6,
+   10.47
+  ]
+ },
+ {
+  "id": "fort-services.grindstone",
+  "need": "fort-services",
+  "kind": "thing",
+  "at": [
+   196054.3,
+   167430.2,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "grindstone",
+  "metres": [
+   -244.6,
+   -47.6,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-garrison.captain",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   196026.3,
+   168438.2,
+   722.4
+  ],
+  "turn": 3.14159,
+  "for": "teaches shield on the drill square by day",
+  "metres": [
+   -245.0,
+   -33.2,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-garrison.pupil",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   195928.3,
+   168270.2,
+   722.4
+  ],
+  "turn": 0.0,
+  "for": "learns",
+  "metres": [
+   -246.4,
+   -35.6,
+   10.32
+  ]
+ },
+ {
+  "id": "fort-garrison.west-night",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   194374.3,
+   168130.2,
+   702.45
+  ],
+  "turn": 4.71239,
+  "for": "the night guard at the older gate",
+  "metres": [
+   -268.6,
+   -37.6,
+   10.03
+  ]
+ },
+ {
+  "id": "fort-garrison.lookout",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   197356.3,
+   169509.2,
+   1246.7
+  ],
+  "turn": 2.03444,
+  "for": "the lookout at the door of the reed hive on the broken tower",
+  "metres": [
+   -226.0,
+   -17.9,
+   17.81
+  ]
+ },
+ {
+  "id": "fort-garrison.shelf",
+  "need": "fort-garrison",
+  "kind": "thing",
+  "at": [
+   197174.3,
+   169670.2,
+   1127.7
+  ],
+  "turn": 1.5708,
+  "for": "new: behind the stone that stands proud, room for one small thing",
+  "metres": [
+   -228.6,
+   -15.6,
+   16.11
+  ]
+ },
+ {
+  "id": "fort-garrison.walk",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   196334.3,
+   166954.2,
+   1085.7
+  ],
+  "turn": 3.14159,
+  "for": "a soldier leans on the parapet",
+  "metres": [
+   -240.6,
+   -54.4,
+   15.51
+  ]
+ },
+ {
+  "id": "fort-garrison.bell",
+  "need": "fort-garrison",
+  "kind": "stand",
+  "at": [
+   197391.3,
+   169677.2,
+   1680.7
+  ],
+  "turn": 0.7854,
+  "for": "the watch, by its bell",
+  "metres": [
+   -225.5,
+   -15.5,
+   24.01
+  ]
+ }
+]

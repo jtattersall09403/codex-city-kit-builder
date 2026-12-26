@@ -1,0 +1,2479 @@
+{
+ "shell": "MothBarracks",
+ "building": "MothBarracks",
+ "slot": "MothBarracks.1.door",
+ "arrival": [
+  3.85,
+  -1.941,
+  0.0,
+  -0.0
+ ],
+ "doors": [
+  {
+   "slot": "MothBarracks.1.door",
+   "room": "MothBarracks.1.0",
+   "position": [
+    3.85,
+    -3.201,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    3.85,
+    -1.941,
+    0.0,
+    -0.0
+   ],
+   "width": 1.2,
+   "height": 2.2
+  },
+  {
+   "slot": "MothBarracks.0.door",
+   "room": "MothBarracks.0.0",
+   "position": [
+    -3.85,
+    -3.201,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    -3.85,
+    -1.941,
+    0.0,
+    -0.0
+   ],
+   "width": 1.2,
+   "height": 2.2
+  }
+ ],
+ "origin": [
+  -254.7,
+  -20.1,
+  10.41
+ ],
+ "built": {
+  "for": "the Legion watch of the fort",
+  "by": "Imperial",
+  "lives": "mixed",
+  "holder": "the watch",
+  "sleeps": 9
+ },
+ "serves": [
+  "fort-garrison"
+ ],
+ "rooms": [
+  {
+   "id": "MothBarracks.1.0",
+   "serves": [
+    "fort-garrison"
+   ],
+   "floor": 0.0,
+   "headroom": 3.24,
+   "height": 3.24,
+   "outline": [
+    [
+     0.5,
+     -2.941
+    ],
+    [
+     7.141,
+     -2.941
+    ],
+    [
+     7.141,
+     2.941
+    ],
+    [
+     0.5,
+     2.941
+    ]
+   ],
+   "area": 39.1,
+   "left_out": []
+  },
+  {
+   "id": "MothBarracks.0.0",
+   "serves": [
+    "fort-garrison"
+   ],
+   "floor": 0.0,
+   "headroom": 3.0,
+   "height": 3.0,
+   "outline": [
+    [
+     -7.141,
+     -2.941
+    ],
+    [
+     -0.5,
+     -2.941
+    ],
+    [
+     -0.5,
+     2.941
+    ],
+    [
+     -7.141,
+     2.941
+    ]
+   ],
+   "area": 39.1,
+   "left_out": []
+  },
+  {
+   "id": "MothBarracks.0.1",
+   "serves": [
+    "fort-garrison"
+   ],
+   "floor": 3.3,
+   "headroom": 3.6,
+   "height": 3.6,
+   "outline": [
+    [
+     -7.141,
+     -2.941
+    ],
+    [
+     -0.5,
+     -2.941
+    ],
+    [
+     -0.5,
+     2.941
+    ],
+    [
+     -7.141,
+     2.941
+    ]
+   ],
+   "area": 39.1,
+   "left_out": []
+  }
+ ],
+ "uses": [
+  {
+   "use": "eat",
+   "at": [
+    3.6,
+    -0.15,
+    0.0
+   ],
+   "size": [
+    3.0,
+    2.2
+   ],
+   "room": "MothBarracks.1.0"
+  },
+  {
+   "use": "enter",
+   "at": [
+    3.85,
+    -1.95,
+    0.0
+   ],
+   "size": [
+    1.4,
+    1.2
+   ],
+   "room": "MothBarracks.1.0"
+  },
+  {
+   "use": "guest",
+   "at": [
+    5.6,
+    1.5,
+    0.0
+   ],
+   "size": [
+    2.0,
+    0.8
+   ],
+   "room": "MothBarracks.1.0"
+  },
+  {
+   "use": "sleep",
+   "at": [
+    -3.7,
+    -0.3,
+    0.0
+   ],
+   "size": [
+    3.0,
+    0.5
+   ],
+   "room": "MothBarracks.0.0"
+  },
+  {
+   "use": "kit",
+   "at": [
+    -3.4,
+    -1.4,
+    0.0
+   ],
+   "size": [
+    3.0,
+    1.4
+   ],
+   "room": "MothBarracks.0.0"
+  },
+  {
+   "use": "sleep up",
+   "at": [
+    -3.0,
+    0.0,
+    3.3
+   ],
+   "size": [
+    4.0,
+    0.9
+   ],
+   "room": "MothBarracks.0.1"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "1.0",
+   "lo": [
+    0.5,
+    -2.941,
+    0.0
+   ],
+   "hi": [
+    7.141,
+    2.941,
+    3.24
+   ]
+  },
+  {
+   "zone": "0.0",
+   "lo": [
+    -7.141,
+    -2.941,
+    0.0
+   ],
+   "hi": [
+    -0.5,
+    2.941,
+    3.0
+   ]
+  },
+  {
+   "zone": "0.1",
+   "lo": [
+    -7.141,
+    -2.941,
+    3.3
+   ],
+   "hi": [
+    -0.5,
+    2.941,
+    6.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "spot-table",
+   "role": "spot",
+   "position": [
+    3.55,
+    0.02,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    2.428,
+    0.874,
+    0.827
+   ],
+   "note": "the watch eats here, one half at a time"
+  },
+  {
+   "id": "spot-hearth",
+   "role": "spot",
+   "position": [
+    1.73,
+    2.61,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    1.382,
+    0.673,
+    2.24
+   ],
+   "note": "where the watch dries itself: the bench nearest it is never empty"
+  },
+  {
+   "id": "spot-swords",
+   "role": "spot",
+   "position": [
+    3.33,
+    2.62,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    1.81,
+    0.31,
+    1.92
+   ],
+   "note": "the watch's own swords, one out: somebody is at the gate"
+  },
+  {
+   "id": "spot-spears",
+   "role": "spot",
+   "position": [
+    5.3,
+    -2.7,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.349,
+    0.359,
+    2.221
+   ],
+   "note": "spears for the walk, by the door"
+  },
+  {
+   "id": "spot-food",
+   "role": "spot",
+   "position": [
+    6.86,
+    -1.35,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.549,
+    0.471,
+    1.88
+   ],
+   "note": "bowls, bread and salt"
+  },
+  {
+   "id": "spot-barrel",
+   "role": "spot",
+   "position": [
+    6.62,
+    0.78,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.713,
+    0.702,
+    0.985
+   ],
+   "note": "small beer"
+  },
+  {
+   "id": "spot-jar",
+   "role": "spot",
+   "position": [
+    1.3,
+    -2.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.04
+   ],
+   "note": "water from the cistern"
+  },
+  {
+   "id": "spot-guest",
+   "role": "berth",
+   "position": [
+    5.66,
+    2.24,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "the lent bed: a visitor may sleep here once the captain says so"
+  },
+  {
+   "id": "spot-screen",
+   "role": "spot",
+   "position": [
+    4.44,
+    1.96,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.761,
+    0.316,
+    1.79
+   ],
+   "note": "so that a stranger has a wall"
+  },
+  {
+   "id": "spot-mat-g",
+   "role": "spot",
+   "position": [
+    5.6,
+    1.35,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    2.021,
+    0.996,
+    0.1
+   ],
+   "note": "beside the lent bed"
+  },
+  {
+   "id": "spot-bed-gaius",
+   "role": "berth",
+   "position": [
+    -1.36,
+    1.7,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Gaius-Tee sleeps"
+  },
+  {
+   "id": "spot-box-gaius",
+   "role": "spot",
+   "position": [
+    -1.36,
+    0.3,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Gaius-Tee's: a tally cord and a bag of small coin that is counted twice"
+  },
+  {
+   "id": "spot-bed-ozrik",
+   "role": "berth",
+   "position": [
+    -3.22,
+    1.7,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Ozrik-Jei sleeps"
+  },
+  {
+   "id": "spot-box-ozrik",
+   "role": "spot",
+   "position": [
+    -3.22,
+    0.3,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Ozrik-Jei's: salt samples in twists, each from a different boat"
+  },
+  {
+   "id": "spot-bed-marcella",
+   "role": "berth",
+   "position": [
+    -5.3,
+    1.7,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Marcella Neeth sleeps"
+  },
+  {
+   "id": "spot-box-marcella",
+   "role": "spot",
+   "position": [
+    -5.3,
+    0.3,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Marcella Neeth's: a grandparent's Legion helmet, oiled"
+  },
+  {
+   "id": "spot-bed-ulu",
+   "role": "berth",
+   "position": [
+    -1.02,
+    1.72,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Ulu-Meesh sleeps"
+  },
+  {
+   "id": "spot-box-ulu",
+   "role": "spot",
+   "position": [
+    -2.135,
+    2.6,
+    3.3,
+    3.14159
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Ulu-Meesh's: fish hooks and a line, and a book nobody has seen read"
+  },
+  {
+   "id": "spot-bed-senka",
+   "role": "berth",
+   "position": [
+    -1.02,
+    -1.72,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Senka-Vor sleeps"
+  },
+  {
+   "id": "spot-box-senka",
+   "role": "spot",
+   "position": [
+    -2.135,
+    -2.6,
+    3.3,
+    0.0
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Senka-Vor's: letters from Thorn, tied and never answered"
+  },
+  {
+   "id": "spot-bed-kaz",
+   "role": "berth",
+   "position": [
+    -3.25,
+    1.72,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Kaz-Deeh sleeps"
+  },
+  {
+   "id": "spot-box-kaz",
+   "role": "spot",
+   "position": [
+    -4.365,
+    2.6,
+    3.3,
+    3.14159
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "Kaz-Deeh's: a carving of the hive tower, half done, and the knife"
+  },
+  {
+   "id": "spot-bed-wanan",
+   "role": "berth",
+   "position": [
+    -3.25,
+    -1.72,
+    3.3,
+    1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where the night watch sleeps"
+  },
+  {
+   "id": "spot-box-wanan",
+   "role": "spot",
+   "position": [
+    -4.365,
+    -2.6,
+    3.3,
+    0.0
+   ],
+   "extent": [
+    0.727,
+    0.53,
+    0.529
+   ],
+   "note": "the night watch's: an eye cloth and a jug: whoever has the night sleeps by day"
+  },
+  {
+   "id": "spot-bed-pip",
+   "role": "berth",
+   "position": [
+    -5.48,
+    1.72,
+    3.3,
+    -1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Pip-Tzar sleeps"
+  },
+  {
+   "id": "spot-bed-heshka",
+   "role": "berth",
+   "position": [
+    -5.48,
+    -1.72,
+    3.3,
+    -1.5708
+   ],
+   "extent": [
+    2.133,
+    1.0,
+    1.01
+   ],
+   "note": "where Heshka sleeps"
+  },
+  {
+   "id": "spot-kit",
+   "role": "spot",
+   "position": [
+    -2.1,
+    -2.45,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.746,
+    0.917,
+    1.07
+   ],
+   "note": "boots greased and straps mended, under the window"
+  },
+  {
+   "id": "spot-cross",
+   "role": "spot",
+   "position": [
+    -5.55,
+    -2.62,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.569,
+    0.405,
+    1.708
+   ],
+   "note": "the coat of whoever is on next"
+  },
+  {
+   "id": "spot-keg-h",
+   "role": "spot",
+   "position": [
+    -6.66,
+    2.25,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.43,
+    0.486,
+    0.535
+   ],
+   "note": "candle ends, under the stair"
+  },
+  {
+   "id": "spot-wash-h",
+   "role": "spot",
+   "position": [
+    -6.58,
+    1.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.43,
+    0.442,
+    0.268
+   ],
+   "note": "shirts to be boiled"
+  },
+  {
+   "id": "spot-sack-h",
+   "role": "spot",
+   "position": [
+    -6.62,
+    0.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.666
+   ],
+   "note": "straw for the ticks"
+  },
+  {
+   "id": "spot-mat-1",
+   "role": "spot",
+   "position": [
+    -4.0,
+    -0.65,
+    0.0,
+    3.14159
+   ],
+   "extent": [
+    2.021,
+    0.996,
+    0.1
+   ],
+   "note": "bare feet and cold flags"
+  },
+  {
+   "id": "spot-mat-2",
+   "role": "spot",
+   "position": [
+    -2.8,
+    0.0,
+    3.3,
+    3.14159
+   ],
+   "extent": [
+    2.021,
+    0.996,
+    0.1
+   ],
+   "note": "down the middle of the loft"
+  }
+ ],
+ "walls": [],
+ "checks": {
+  "eat": [
+   3.6,
+   -0.15,
+   0.0
+  ],
+  "enter": [
+   3.85,
+   -1.95,
+   0.0
+  ],
+  "guest": [
+   5.6,
+   1.5,
+   0.0
+  ],
+  "sleep": [
+   -3.7,
+   -0.3,
+   0.0
+  ],
+  "kit": [
+   -3.4,
+   -1.4,
+   0.0
+  ],
+  "sleep up": [
+   -3.0,
+   0.0,
+   3.3
+  ]
+ },
+ "routes": {
+  "Stair": [
+   [
+    -6.611,
+    -2.08,
+    0.0
+   ],
+   [
+    -6.611,
+    -1.58,
+    0.0
+   ],
+   [
+    -6.611,
+    0.17,
+    1.65
+   ],
+   [
+    -6.611,
+    1.92,
+    3.3
+   ],
+   [
+    -6.611,
+    2.37,
+    3.3
+   ]
+  ]
+ },
+ "views": {
+  "mess": [
+   [
+    1.1,
+    -2.35,
+    1.62
+   ],
+   [
+    5.0,
+    1.5,
+    1.0
+   ],
+   17
+  ],
+  "hall": [
+   [
+    -1.7,
+    -2.35,
+    1.62
+   ],
+   [
+    -4.6,
+    2.2,
+    0.9
+   ],
+   17
+  ],
+  "loft": [
+   [
+    -5.55,
+    0.15,
+    4.92
+   ],
+   [
+    -1.0,
+    -0.15,
+    4.05
+   ],
+   16
+  ]
+ },
+ "lights": [
+  {
+   "at": [
+    1.606,
+    -3.341,
+    1.793
+   ],
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "watts": 26.0,
+   "radius": 3.2,
+   "kind": "daylight",
+   "room": "MothBarracks.1.0",
+   "size": 0.3
+  },
+  {
+   "at": [
+    6.094,
+    -3.341,
+    1.793
+   ],
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "watts": 26.0,
+   "radius": 3.2,
+   "kind": "daylight",
+   "room": "MothBarracks.1.0",
+   "size": 0.3
+  },
+  {
+   "at": [
+    -6.094,
+    -3.341,
+    1.792
+   ],
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "watts": 26.0,
+   "radius": 3.2,
+   "kind": "daylight",
+   "room": "MothBarracks.0.0",
+   "size": 0.3
+  },
+  {
+   "at": [
+    -1.606,
+    -3.341,
+    1.792
+   ],
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "watts": 26.0,
+   "radius": 3.2,
+   "kind": "daylight",
+   "room": "MothBarracks.0.0",
+   "size": 0.3
+  },
+  {
+   "at": [
+    -6.0,
+    -3.241,
+    4.707
+   ],
+   "colour": [
+    0.78,
+    0.9,
+    1.0
+   ],
+   "watts": 26.0,
+   "radius": 3.2,
+   "kind": "daylight",
+   "room": "MothBarracks.0.1",
+   "size": 0.3
+  }
+ ],
+ "fires": [
+  {
+   "id": "lantern-1",
+   "kind": "lantern",
+   "at": [
+    3.82,
+    -1.47,
+    2.16
+   ],
+   "fixture": "Lamps",
+   "room": "1.0",
+   "light": true
+  },
+  {
+   "id": "lantern-2",
+   "kind": "lantern",
+   "at": [
+    3.82,
+    1.47,
+    2.22
+   ],
+   "fixture": "Lamps",
+   "room": "1.0",
+   "light": true
+  },
+  {
+   "id": "lantern-3",
+   "kind": "lantern",
+   "at": [
+    -3.0,
+    -0.3,
+    2.14
+   ],
+   "fixture": "Lamps",
+   "room": "0.0",
+   "light": true
+  },
+  {
+   "id": "lantern-4",
+   "kind": "lantern",
+   "at": [
+    -3.3,
+    0.0,
+    5.3
+   ],
+   "fixture": "Lamps",
+   "room": "0.1",
+   "light": true
+  },
+  {
+   "id": "fire-hearth",
+   "kind": "hearth",
+   "at": [
+    1.73,
+    2.59,
+    0.255
+   ],
+   "width": 0.86,
+   "light": true,
+   "light_at": [
+    1.73,
+    1.99,
+    0.62
+   ],
+   "shadow": true,
+   "fixture": "ARGFtmRoomFortNarrowHearth",
+   "room": "1.0"
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    1.606,
+    -2.941,
+    1.725
+   ],
+   "size": [
+    1.27,
+    1.71
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    6.094,
+    -2.941,
+    1.725
+   ],
+   "size": [
+    1.27,
+    1.71
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -6.094,
+    -2.941,
+    1.725
+   ],
+   "size": [
+    1.27,
+    1.71
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -1.606,
+    -2.941,
+    1.725
+   ],
+   "size": [
+    1.27,
+    1.71
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -6.0,
+    -2.941,
+    4.645
+   ],
+   "size": [
+    1.22,
+    1.61
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -1.7,
+    -2.941,
+    4.645
+   ],
+   "size": [
+    1.22,
+    1.61
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.141,
+   -2.941,
+   0.0
+  ],
+  "hi": [
+   7.141,
+   2.941,
+   6.9
+  ]
+ },
+ "notes": [],
+ "gives": [
+  {
+   "kind": "bed",
+   "detail": "the lent bed behind the screen, once the captain trusts the player"
+  },
+  {
+   "kind": "food",
+   "detail": "what is left on the table"
+  },
+  {
+   "kind": "rumour",
+   "detail": "what stands beside each bed says who sleeps there and who writes to them"
+  }
+ ],
+ "purpose": {
+  "name": "Fort Barracks",
+  "use": "barracks",
+  "who": "the watch",
+  "door": "open to the garrison; to a visitor by leave",
+  "errand": ""
+ },
+ "turns": "counter-clockwise seen from above, radians, metres; a turned thing looks along its own +y as furnish.json says",
+ "refs": [
+  {
+   "id": "thornmoth-room-cf2697aa6c71d0",
+   "mesh": "ARGFtmRoomLeaf",
+   "type": "DOOR",
+   "slot": "MothBarracks.0.door",
+   "position": [
+    -3.85,
+    -3.271,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-312fa2b40b034d",
+   "mesh": "ARGFtmRoomLeaf",
+   "type": "DOOR",
+   "slot": "MothBarracks.1.door",
+   "position": [
+    3.85,
+    -3.271,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-97f20b920dbb25",
+   "mesh": "ARGFtmRoomFortBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.36,
+    1.709,
+    -0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-gaius"
+  },
+  {
+   "id": "thornmoth-room-50c054d39d8d28",
+   "mesh": "ARGFtmRoomFortBunkRust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.48,
+    -1.729,
+    3.29
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-heshka"
+  },
+  {
+   "id": "thornmoth-room-2e7a202fe50704",
+   "mesh": "ARGFtmRoomFortBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.25,
+    1.729,
+    3.293
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-kaz"
+  },
+  {
+   "id": "thornmoth-room-ecc88cf224cc51",
+   "mesh": "ARGFtmRoomFortBunkRust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.3,
+    1.709,
+    -0.008
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-marcella"
+  },
+  {
+   "id": "thornmoth-room-a0cda6f6384c39",
+   "mesh": "ARGFtmRoomFortBunkRust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.22,
+    1.709,
+    -0.002
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-ozrik"
+  },
+  {
+   "id": "thornmoth-room-84faf1225a972f",
+   "mesh": "ARGFtmRoomFortBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.48,
+    1.711,
+    3.293
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-pip"
+  },
+  {
+   "id": "thornmoth-room-86f1729c1dbebb",
+   "mesh": "ARGFtmRoomFortBunkRust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.02,
+    -1.711,
+    3.29
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-senka"
+  },
+  {
+   "id": "thornmoth-room-7cd1ba80adcc2d",
+   "mesh": "ARGFtmRoomFortBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.02,
+    1.729,
+    3.293
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-ulu"
+  },
+  {
+   "id": "thornmoth-room-3f1168c070d2f0",
+   "mesh": "ARGFtmRoomFortBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.25,
+    -1.711,
+    3.29
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bed-wanan"
+  },
+  {
+   "id": "thornmoth-room-a37f891772745e",
+   "mesh": "ARGFtmRoomFortBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.545,
+    -0.558,
+    -0.003
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bench-a"
+  },
+  {
+   "id": "thornmoth-room-83a146c91b5bad",
+   "mesh": "ARGFtmRoomFortBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.555,
+    0.668,
+    -0.003
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "bench-b"
+  },
+  {
+   "id": "thornmoth-room-4669272fdd4dd3",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.36,
+    0.304,
+    -0.004
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-gaius"
+  },
+  {
+   "id": "thornmoth-room-c7ad65dd727ed7",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.365,
+    2.604,
+    3.295
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-kaz"
+  },
+  {
+   "id": "thornmoth-room-0732eb474ceff7",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.3,
+    0.304,
+    -0.001
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-marcella"
+  },
+  {
+   "id": "thornmoth-room-13967e7a417f58",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.22,
+    0.304,
+    0.0
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-ozrik"
+  },
+  {
+   "id": "thornmoth-room-c8892e512d59f8",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.135,
+    -2.604,
+    3.29
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-senka"
+  },
+  {
+   "id": "thornmoth-room-a864a1b54204ec",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.135,
+    2.604,
+    3.295
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-ulu"
+  },
+  {
+   "id": "thornmoth-room-72c76aeb0975b4",
+   "mesh": "ARGFtmRoomFortLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.365,
+    -2.604,
+    3.29
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "box-wanan"
+  },
+  {
+   "id": "thornmoth-room-00068429561b3c",
+   "mesh": "ARGFtmRoomFortHanging",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.56,
+    -0.0,
+    3.885
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "cloth"
+  },
+  {
+   "id": "thornmoth-room-a5663257bcf607",
+   "mesh": "ARGFtmRoomFortHanging",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -7.081,
+    0.051,
+    3.885
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "cloth-w"
+  },
+  {
+   "id": "thornmoth-room-e28a613eba5064",
+   "mesh": "ARGFtmRoomFortArmourCross",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.55,
+    -2.62,
+    -0.001
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "cross"
+  },
+  {
+   "id": "thornmoth-room-d1f433a5067e2e",
+   "mesh": "ARGFtmRoomFortShelves",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.876,
+    -1.357,
+    0.0
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "food"
+  },
+  {
+   "id": "thornmoth-room-b3da16de9001e9",
+   "mesh": "ARGFtmRoomFortBunkBone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.651,
+    2.24,
+    -0.001
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "guest"
+  },
+  {
+   "id": "thornmoth-room-e036c03d92ef12",
+   "mesh": "ARGFtmRoomFortNarrowHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    2.617,
+    -0.003
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "hearth"
+  },
+  {
+   "id": "thornmoth-room-296e3f75eeb721",
+   "mesh": "ARGFtmRoomFortWorkbench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.103,
+    -2.552,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "kit"
+  },
+  {
+   "id": "thornmoth-room-b8b5756bdc55b5",
+   "mesh": "ARGFtmRoomFortWallShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.693,
+    -2.752,
+    4.599
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "ledge-heshka"
+  },
+  {
+   "id": "thornmoth-room-3107fdee5496ed",
+   "mesh": "ARGFtmRoomFortWallShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.248,
+    2.791,
+    4.599
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "ledge-pip"
+  },
+  {
+   "id": "thornmoth-room-203e053792aca0",
+   "mesh": "ARGFtmRoomFortRushMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0,
+    -0.65,
+    -0.006
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "mat-1"
+  },
+  {
+   "id": "thornmoth-room-5f3642a035e164",
+   "mesh": "ARGFtmRoomFortRushMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.8,
+    0.0,
+    3.286
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "mat-2"
+  },
+  {
+   "id": "thornmoth-room-db5f59f32de3e9",
+   "mesh": "ARGFtmRoomFortRushMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.6,
+    1.35,
+    0.0
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "mat-g"
+  },
+  {
+   "id": "thornmoth-room-c17d6acc54c946",
+   "mesh": "ARGFtmRoomFortShortRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.618,
+    0.006,
+    1.04
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "rail-hall"
+  },
+  {
+   "id": "thornmoth-room-0ed2ab95bed90d",
+   "mesh": "ARGFtmRoomFortHookRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -7.064,
+    -1.422,
+    4.11
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "rail-w"
+  },
+  {
+   "id": "thornmoth-room-e8344a56bd7e3b",
+   "mesh": "ARGFtmRoomFortReedScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.435,
+    1.96,
+    0.0
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "screen"
+  },
+  {
+   "id": "thornmoth-room-4c0d69cfe72b02",
+   "mesh": "ARGFtmRoomFortWallShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.991,
+    0.998,
+    1.2
+   ],
+   "yaw": -1.57079,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "shelf-g"
+  },
+  {
+   "id": "thornmoth-room-0d8ad9a9cc81f3",
+   "mesh": "ARGFtmRoomBarracksArches",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-4a151713a9f61a",
+   "mesh": "ARGFtmRoomBarracksDoors",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-681438e28989c2",
+   "mesh": "ARGFtmRoomBarracksHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-77ae07c7b49502",
+   "mesh": "ARGFtmRoomBarracksHallBoards",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-a68b25e406cd62",
+   "mesh": "ARGFtmRoomBarracksHallFloor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-5742ea264f0439",
+   "mesh": "ARGFtmRoomBarracksHallWalls",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-b4a7b1d75c479a",
+   "mesh": "ARGFtmRoomBarracksHallWindows",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-f5e49f8e453a84",
+   "mesh": "ARGFtmRoomBarracksLamps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-fb2c1820d80073",
+   "mesh": "ARGFtmRoomBarracksLoftWalls",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-6fd8febe6f34f2",
+   "mesh": "ARGFtmRoomBarracksLoftWindows",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-2044e60ba0bfaf",
+   "mesh": "ARGFtmRoomBarracksMending",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-44ed356fe681fb",
+   "mesh": "ARGFtmRoomBarracksRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-15052b6b9e1bfb",
+   "mesh": "ARGFtmRoomBarracksRoof",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-348c350a37574a",
+   "mesh": "ARGFtmRoomBarracksStair",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-ed7e7d34aebe21",
+   "mesh": "ARGFtmRoomBarracksVaultFloor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-e1164db3881e08",
+   "mesh": "ARGFtmRoomBarracksVaultPiers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-4222f0b48e758e",
+   "mesh": "ARGFtmRoomBarracksVaultRibs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-83ecc77e58223f",
+   "mesh": "ARGFtmRoomBarracksVaultWalls",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-4bd5102e178b48",
+   "mesh": "ARGFtmRoomBarracksVaultWeb",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-cb38ca0b39a98e",
+   "mesh": "ARGFtmRoomBarracksVaultWindows",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks"
+  },
+  {
+   "id": "thornmoth-room-82fee6f1cc6d85",
+   "mesh": "ARGFtmRoomShieldBoard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.821,
+    2.849,
+    1.371
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "shields"
+  },
+  {
+   "id": "thornmoth-room-b0093350540177",
+   "mesh": "ARGFtmRoomIssueSpearRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.3,
+    -2.701,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "spears"
+  },
+  {
+   "id": "thornmoth-room-39c6b1d6187acd",
+   "mesh": "ARGFtmRoomIssueSwordRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.33,
+    2.625,
+    0.0
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "swords"
+  },
+  {
+   "id": "thornmoth-room-7e33b577d089a1",
+   "mesh": "ARGFtmRoomFortMessTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.549,
+    0.02,
+    -0.003
+   ],
+   "yaw": 1e-05,
+   "scale": 1.0,
+   "section": "MothBarracks",
+   "thing": "table"
+  }
+ ],
+ "faults": [],
+ "show": {
+  "table": [
+   {
+    "thing": "bowl",
+    "at": [
+     -0.85,
+     -0.16
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "bowl",
+    "at": [
+     -0.3,
+     0.2
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "bowl",
+    "at": [
+     0.55,
+     -0.2
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "cup",
+    "at": [
+     -0.55,
+     -0.05
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "cup",
+    "at": [
+     0.3,
+     0.2
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "jug",
+    "at": [
+     0.02,
+     0.02
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "bread",
+    "at": [
+     -0.12,
+     -0.2
+    ],
+    "turn": 0.5,
+    "shelf": 0
+   },
+   {
+    "thing": "fish",
+    "at": [
+     0.86,
+     0.1
+    ],
+    "turn": 0.4,
+    "shelf": 0
+   },
+   {
+    "thing": "candle",
+    "at": [
+     0.28,
+     -0.03
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "knife",
+    "at": [
+     0.1,
+     -0.26
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   }
+  ],
+  "food": [
+   {
+    "thing": "bowl",
+    "at": [
+     -0.5,
+     0
+    ],
+    "turn": 0,
+    "shelf": 2
+   },
+   {
+    "thing": "bowl",
+    "at": [
+     -0.2,
+     0
+    ],
+    "turn": 0,
+    "shelf": 2
+   },
+   {
+    "thing": "jug",
+    "at": [
+     0.2,
+     0
+    ],
+    "turn": 0,
+    "shelf": 2
+   },
+   {
+    "thing": "jug",
+    "at": [
+     0.5,
+     0
+    ],
+    "turn": 1,
+    "shelf": 2
+   },
+   {
+    "thing": "bread",
+    "at": [
+     -0.4,
+     0
+    ],
+    "turn": 0.2,
+    "shelf": 1
+   },
+   {
+    "thing": "bread",
+    "at": [
+     0,
+     0
+    ],
+    "turn": 0.6,
+    "shelf": 1
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     0.45,
+     0
+    ],
+    "turn": 0,
+    "shelf": 1
+   },
+   {
+    "thing": "cup",
+    "at": [
+     -0.4,
+     0
+    ],
+    "turn": 0,
+    "shelf": 3
+   },
+   {
+    "thing": "cup",
+    "at": [
+     -0.2,
+     0
+    ],
+    "turn": 0,
+    "shelf": 3
+   },
+   {
+    "thing": "cup",
+    "at": [
+     0.1,
+     0
+    ],
+    "turn": 0,
+    "shelf": 3
+   }
+  ],
+  "shelf-g": [
+   {
+    "thing": "cup",
+    "at": [
+     -0.3,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "candle",
+    "at": [
+     0.1,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "box-gaius": [
+   {
+    "thing": "scales",
+    "at": [
+     -0.1,
+     0
+    ],
+    "turn": 0.2,
+    "shelf": 0
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     0.2,
+     0.04
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "box-ozrik": [
+   {
+    "thing": "openpouch",
+    "at": [
+     -0.12,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     0.16,
+     0.03
+    ],
+    "turn": 1,
+    "shelf": 0
+   }
+  ],
+  "box-marcella": [
+   {
+    "thing": "helm",
+    "at": [
+     0,
+     0
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   }
+  ],
+  "box-ulu": [
+   {
+    "thing": "books",
+    "at": [
+     0.1,
+     0
+    ],
+    "turn": 0.2,
+    "shelf": 0
+   },
+   {
+    "thing": "shells",
+    "at": [
+     -0.2,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "box-senka": [
+   {
+    "thing": "scrolls",
+    "at": [
+     -0.05,
+     0
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   },
+   {
+    "thing": "candle",
+    "at": [
+     0.24,
+     0.08
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "box-kaz": [
+   {
+    "thing": "carving",
+    "at": [
+     -0.1,
+     0
+    ],
+    "turn": 0.4,
+    "shelf": 0
+   },
+   {
+    "thing": "knife",
+    "at": [
+     0.15,
+     0.05
+    ],
+    "turn": 0.5,
+    "shelf": 0
+   }
+  ],
+  "box-wanan": [
+   {
+    "thing": "jug",
+    "at": [
+     0.1,
+     0.02
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "cup",
+    "at": [
+     -0.12,
+     0.04
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "ledge-pip": [
+   {
+    "thing": "boots",
+    "at": [
+     0,
+     0
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "ledge-heshka": [
+   {
+    "thing": "bread",
+    "at": [
+     0,
+     0
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   },
+   {
+    "thing": "bowl",
+    "at": [
+     0.24,
+     0.03
+    ],
+    "turn": 0,
+    "shelf": 0
+   }
+  ],
+  "kit": [
+   {
+    "thing": "boots",
+    "at": [
+     -0.5,
+     0
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   },
+   {
+    "thing": "knife",
+    "at": [
+     0.1,
+     -0.1
+    ],
+    "turn": 0.4,
+    "shelf": 0
+   },
+   {
+    "thing": "pouch",
+    "at": [
+     0.4,
+     0.1
+    ],
+    "turn": 0,
+    "shelf": 0
+   },
+   {
+    "thing": "helm",
+    "at": [
+     0.65,
+     0.1
+    ],
+    "turn": 0.3,
+    "shelf": 0
+   }
+  ]
+ },
+ "cost": {
+  "triangles": 72811,
+  "draws": 142,
+  "placed": 60,
+  "models": 40,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "court",
+   "metal",
+   "openings",
+   "reed",
+   "rock",
+   "rubble",
+   "spar",
+   "wares"
+  ],
+  "solids": 41,
+  "lamps": 5
+ }
+}

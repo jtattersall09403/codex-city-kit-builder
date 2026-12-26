@@ -1,0 +1,222 @@
+[
+ {
+  "id": "thornmoth-3ba78276ed5621",
+  "kind": "brazier",
+  "at": [
+   194395.3,
+   168032.2,
+   783.3
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "fort",
+  "light": true
+ },
+ {
+  "id": "thornmoth-9d285c00ac4a2e",
+  "kind": "brazier",
+  "at": [
+   194395.3,
+   168592.2,
+   783.3
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "fort",
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
+ },
+ {
+  "id": "thornmoth-594cf18a798910",
+  "kind": "brazier",
+  "at": [
+   197657.3,
+   168032.2,
+   783.3
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "fort",
+  "light": true
+ },
+ {
+  "id": "thornmoth-d036c8775e1f7b",
+  "kind": "brazier",
+  "at": [
+   197657.3,
+   168452.2,
+   783.3
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "fort",
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
+ },
+ {
+  "id": "thornmoth-537aed48f70d9b",
+  "kind": "brazier",
+  "at": [
+   197888.3,
+   169348.2,
+   783.3
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "river",
+  "light": true
+ },
+ {
+  "id": "thornmoth-4b41bc338eb440",
+  "kind": "brazier",
+  "at": [
+   198805.3,
+   169684.2,
+   165.9
+  ],
+  "width": 0.72,
+  "fixture": "ARGFtmBrazier",
+  "belongs": "river",
+  "light": true
+ },
+ {
+  "id": "thornmoth-d398896a094467",
+  "kind": "lantern",
+  "at": [
+   199529.8,
+   169320.2,
+   293.21
+  ],
+  "fixture": "ARGFtmLampPost",
+  "belongs": "river",
+  "light": true
+ },
+ {
+  "id": "thornmoth-4db5042e9cec2f",
+  "kind": "lantern",
+  "at": [
+   194999.4,
+   167534.53,
+   875.35
+  ],
+  "fixture": "ARGFtmWallLampBox",
+  "belongs": "MothBond.0",
+  "light": true
+ },
+ {
+  "id": "thornmoth-62644e01fb5605",
+  "kind": "smoke",
+  "at": [
+   195021.1,
+   167067.6,
+   1312.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
+  "id": "thornmoth-0509084ef7d3cf",
+  "kind": "lantern",
+  "at": [
+   195156.2,
+   169089.87,
+   875.35
+  ],
+  "fixture": "ARGFtmWallLampBox",
+  "belongs": "MothBarracks.0",
+  "light": true
+ },
+ {
+  "id": "thornmoth-38f66a96518459",
+  "kind": "smoke",
+  "at": [
+   195468.4,
+   169556.8,
+   1081.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
+  "id": "thornmoth-ab10f72bf4113d",
+  "kind": "forge",
+  "at": [
+   196088.6,
+   167080.2,
+   783.3
+  ],
+  "width": 0.62,
+  "fixture": "ARGFtmCourtWorks",
+  "belongs": "fort",
+  "light": true
+ },
+ {
+  "id": "thornmoth-2aa0e290d724f8",
+  "kind": "lantern",
+  "at": [
+   196461.7,
+   169089.87,
+   875.35
+  ],
+  "fixture": "ARGFtmWallLampBox",
+  "belongs": "MothCaptain.0",
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
+ },
+ {
+  "id": "thornmoth-c3e30b67e213be",
+  "kind": "smoke",
+  "at": [
+   196533.8,
+   169355.2,
+   1211.0
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
+  "id": "thornmoth-d402fe667e631a",
+  "kind": "lantern",
+  "at": [
+   196738.9,
+   167534.53,
+   875.35
+  ],
+  "fixture": "ARGFtmWallLampBox",
+  "belongs": "MothArms.1",
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
+ },
+ {
+  "id": "thornmoth-df16fd95f5dfbe",
+  "kind": "smoke",
+  "at": [
+   196817.3,
+   167067.6,
+   1312.5
+  ],
+  "fixture": "ARGFtmFlue",
+  "belongs": "fort",
+  "light": false,
+  "why": "the smoke of a hearth in the room below"
+ },
+ {
+  "id": "thornmoth-a03c0d9d2298cd",
+  "kind": "lantern",
+  "at": [
+   196895.7,
+   169089.87,
+   875.35
+  ],
+  "fixture": "ARGFtmWallLampBox",
+  "belongs": "MothCaptain.1",
+  "light": false,
+  "why": "a light stands near, or four already reach a wall beside it; it glows"
+ }
+]
