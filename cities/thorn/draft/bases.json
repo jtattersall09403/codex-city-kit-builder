@@ -1564,12 +1564,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m2_m5a.nif",
   "obnd": [
-   -703,
-   -552,
+   -690,
+   -563,
    -1,
-   702,
-   553,
-   540
+   690,
+   564,
+   539
   ]
  },
  "ARGThoDress_m2_m5b": {
@@ -1655,10 +1655,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m5.nif",
   "obnd": [
-   -498,
+   -556,
    -510,
    0,
-   499,
+   556,
    477,
    522
   ]
@@ -1669,10 +1669,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m5a.nif",
   "obnd": [
    -471,
-   -447,
+   -464,
    0,
    677,
-   448,
+   464,
    174
   ]
  },
@@ -1708,10 +1708,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m6.nif",
   "obnd": [
    -909,
-   -742,
+   -734,
    -1,
    910,
-   742,
+   734,
    521
   ]
  },
@@ -1733,10 +1733,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m4_m3.nif",
   "obnd": [
-   -911,
+   -909,
    -401,
    -1,
-   911,
+   910,
    398,
    997
   ]
@@ -1877,10 +1877,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m5_m3.nif",
   "obnd": [
    -1009,
-   -558,
+   -532,
    -1,
    1008,
-   558,
+   532,
    276
   ]
  },
@@ -1890,11 +1890,11 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m5_m3a.nif",
   "obnd": [
    -1010,
-   -494,
-   -1,
+   -516,
+   0,
    1010,
-   494,
-   384
+   515,
+   389
   ]
  },
  "ARGThoDress_m5_m4": {
@@ -2529,7 +2529,7 @@
    -548,
    -339,
    0,
-   548,
+   549,
    370,
    125
   ]

@@ -47,7 +47,14 @@
    "why": "what they use through the day, kept by them",
    "owner": "the millers",
    "contents": "food",
-   "lock": 0
+   "lock": 0,
+   "pose": [
+    1.894,
+    2.828,
+    0.016,
+    4.4852
+   ],
+   "form": "ware:OakBarrelStore"
   }
  ],
  "left_free": [
@@ -56,5 +63,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }

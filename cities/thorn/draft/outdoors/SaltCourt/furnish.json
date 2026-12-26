@@ -33,7 +33,14 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the salt traders",
-   "why": "water or oil, by the wall"
+   "why": "water or oil, by the wall",
+   "pose": [
+    -19.695,
+    7.428,
+    -0.02,
+    6.0645
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -42,5 +49,6 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ]
+ ],
+ "narrow": []
 }
