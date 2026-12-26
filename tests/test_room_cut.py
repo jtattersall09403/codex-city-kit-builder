@@ -22,14 +22,14 @@ def built(shell, profile=None):
 class RoomCut(unittest.TestCase):
     def test_a_home_is_light_unless_the_master_is_asked_for_and_nothing_solid_moves(self):
         shell = sorted(r['shell'] for r in homestead.rooms().values())[0]; (a, light), (b, master) = built(shell), built(shell, 'source')
-        self.assertLess(light, 60000); self.assertGreater(master, 4*light)
+        self.assertLess(light, 140000); self.assertGreater(master, 4*light)
         flat = lambda f: json.dumps([f.hulls, f.sockets], default=lambda x: np.asarray(x, float).round(6).tolist()); self.assertEqual(flat(a), flat(b))
 
     def test_a_door_is_not_cut(self):
         old = Fabric.__dict__['LEAN']
         try:
             with patch.dict(os.environ, KIT_PROFILE='game'):
-                roomkit.light_cut(); self.assertTrue(Fabric('HomeUpperGateEelSeller').lean); self.assertFalse(any(Fabric(k).lean for k in roomkit.DOORS))
+                roomkit.light_cut(); self.assertTrue(Fabric('CouncilSoffit').lean); self.assertFalse(any(Fabric(k).lean for k in (*roomkit.DOORS, 'Home25', 'CouncilDrum')))
         finally: Fabric.LEAN = old
 
     def test_the_export_refuses_a_master(self):
