@@ -4,6 +4,7 @@ HandShop is in the giant's own metres, HeadLife in the head's. Everything is tie
 import math
 
 import numpy as np
+from scipy.spatial import ConvexHull
 
 import form
 import giant
@@ -206,22 +207,42 @@ def headlife():
     x0, folds = ends[0][0]+.05, 7       # the library's mat, a width to each fold, gathered to one side
     X = x0+np.r_[0, np.cumsum([.15, .13, .19, .14, .20, .16, .17])]
     Y = y0+np.array([.02, .17, -.13, .15, -.16, .12, -.10, .06])
-    for i in range(folds):
-        cover.mat(M, (X[i], Y[i]), (X[i+1], Y[i+1]), F+.10+.05*math.sin(i*2.1), z0-F-.17, ROPE, col=np.array([1.15, 1., .72])*(.70+.24*(i % 2)), lean=0., seed=i, sag=.035*(-1)**i)
+    t = np.linspace(0, folds, 4*folds+1)       # it hangs in round folds, drawn in where the cord goes round it, its foot uneven and frayed
+    bx, by = np.interp(t, np.arange(folds+1), X), y0+np.interp(t, np.arange(folds+1), Y-y0)
+    by = y0+(np.convolve(np.pad(by-y0, 2, "edge"), np.array([1, 2, 3, 2, 1])/9, "valid"))*1.35
+    H = np.array([z0-.09, z0-.45, F+1.62, F+1.30, F+1.12, F+.92, F+.55, F+.16])
+    pull = np.array([1., 1., .90, .74, .70, .78, .95, 1.04])
+    mid = np.array([bx.mean()-.10, y0])
+    G = np.array([np.stack([mid[0]+.10*(1-k)+(bx-mid[0])*k, mid[1]+(by-mid[1])*(k if h > F+.3 else 1.12), h+.035*np.sin(t*1.3+2)*(h < F+.3)-.03*np.abs(np.sin(t*math.pi/2))*(h > z0-.2)], -1) for h, k in zip(H, pull)])
+    cover.mat_over(M, G, ROPE, fringe=.10, col=np.array([1.05, .92, .68])*.86, out=(0, -1., 0), seed=3)
     for x, y in list(zip(X, Y))[::2]:
         craft.turns(M, (x, y0, z0), (1, 0, 0), .10, .12, 1, .012, ROPE)
         craft.rope(M, [np.array([x, y0, z0-.05]), np.array([x, (y+y0)/2, z0-.12])], .010, ROPE, sides=3, tail=False)
     for k in (0, .05):       # tied back with a cord that goes round the folds and to a peg in the wall
-        ring = [np.array([(X[0]+X[-1])/2+(X[-1]-X[0]+.07)/2*np.sign(math.cos(a))*abs(math.cos(a))**.4, y0+.02+.235*np.sign(math.sin(a))*abs(math.sin(a))**.4, F+1.15+k-.08*math.cos(a)]) for a in np.linspace(0, math.tau, 13)]
+        h = F+1.15+k       # laid on the folds as they are drawn in there
+        w = (bx-mid[0])*.705+mid[0]+.03
+        ring = [np.array([(w[0]+w[-1])/2+(w[-1]-w[0]+.09)/2*np.sign(math.cos(a))*abs(math.cos(a))**.5, y0+(np.abs(by-y0).max()*.72+.035)*np.sign(math.sin(a))*abs(math.sin(a))**.5, h-.03*math.cos(a)]) for a in np.linspace(0, math.tau, 17)]
         craft.rope(M, ring, .016, ROPE, sides=4, tail=False)
     # diving cords and floats, hung to dry on the teeth
     up = sorted([(r, t, w) for r, t, w in head.fangs() if r[0] > 0 and r[2] > 2. and r[1] < 7.6], key=lambda q: q[0][1])
     A = [np.array(r)*.62+np.array(t)*.38 for r, t, _ in up]
+    import stone
+    T = mesh.Mesh()
+    stone.teeth(T)
+    T = np.concatenate([q[0] for q in T.merged().values()]).reshape(-1, 3, 3)
     for i in range(1, len(A)-1):
         s = R.uniform(.25, .5)
         p, q = A[i]+(.0, 0, 0), A[i+1]+(.0, 0, 0)
         w = up[i][2]*1.95
-        craft.turns(M, A[i], np.array(up[i][1])-np.array(up[i][0]), w, w, 3, .016, ROPE)
+        for k in range(3):       # three turns of cord, laid on the tooth's own outline at that height
+            z = A[i][2]+.03*(k-1)
+            cut = [e[a]+(e[b]-e[a])*((z-e[a][2])/(e[b][2]-e[a][2])) for e in T for a, b in ((0, 1), (1, 2), (2, 0)) if (e[a][2]-z)*(e[b][2]-z) < 0]
+            cut = np.array([q for q in cut if np.hypot(*(q-A[i])[:2]) < .62])[:, :2]
+            mid = (cut.min(0)+cut.max(0))/2
+            hull = cut[ConvexHull(cut).vertices]
+            at_ = np.concatenate([hull+(np.roll(hull, -1, 0)-hull)*f for f in (.12, .5, .88)]).reshape(3, -1, 2).transpose(1, 0, 2).reshape(-1, 2)
+            at_ += (at_-mid)/np.linalg.norm(at_-mid, axis=1)[:, None]*.018
+            craft.rope(M, [np.array([*q, z]) for q in (*at_, at_[0])], .016, ROPE, sides=4, tail=False)
         L = craft.sag(p+(.24, 0, 0), q+(.24, 0, 0), s, 8)
         craft.rope(M, L, .015, ROPE, sides=4, tail=False)
         for k in (3, 5) if i % 2 else (4,):       # floats: gourds, tarred at the neck

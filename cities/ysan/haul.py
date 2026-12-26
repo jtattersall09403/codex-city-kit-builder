@@ -12,7 +12,7 @@ import plan
 from stock import FIBRE, ROPE, RUBBLE, SEA, STONE, WOOD, beam, block, craft, mesh, rand, spin, tone
 
 GAUGE = .56                # half the way between the rails
-ROUTES = dict(HaulShore=[(-6.6, 4.4), (-15, 5.2), (-23, 7.0), (-30, 8.6), (-37, 9.2), (-46, 10.2), (-55, 11.6), (-65, 12.6)],
+ROUTES = dict(HaulShore=[(-3.3, 4.3), (-8.6, 4.55), (-15, 5.2), (-23, 7.0), (-30, 8.6), (-37, 9.2), (-46, 10.2), (-55, 11.6), (-65, 12.6)],
               HaulGiant=[(-65, 12.6), (-74, 11.4), (-82, 9.6), (-87.6, 5.6), (-89.6, -1.5), (-89.4, -11), (-86.6, -20.5), (-81.5, -27.4), (-74.6, -31.6)])
 # piece, x, y, turn, what it is: laid beside the haulway and the work it serves
 LAID = [("Spoil", -80.2, -20.6, .4, "spoil by the mason's bench"), ("Spoil", -51.6, 22.4, 2.2, "spoil between the piles"), ("Spoil", -88.0, 21.4, 4.1, "spoil where the road comes in"),

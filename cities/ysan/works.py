@@ -571,20 +571,25 @@ def lamp(M, R, at):
 def platform():
     """The short platform a tent stands on: cypress boards on eight stub posts, one step at its south side."""
     M, R = mesh.Mesh(), rand("ysan platform")
-    X, Y, T = 3.35, 3.4, .42
+    X, Y, T, FOOT = 3.35, 3.4, .42, 3.4       # driven deep: at the shore the bank falls 2.5 m under its outer corner
     for x in (-3.1, -1.05, 1.05, 3.1):
         for y in (-3.1, 0, 3.1):
-            craft.turned(M, (x, y, -.75), (0, 0, 1), [(0, .13), (T+.62, .12)], WOOD, "b5", sides=7, col=.7, cap=False)
+            craft.turned(M, (x, y, -FOOT), (0, 0, 1), [(0, .14), (T+FOOT-.13, .12)], WOOD, "b5", sides=7, col=.7, cap=False)
     for y in (-3.1, 0, 3.1):
         beam(M, (-X, y, T-.13), (X, y, T-.13), .14, .16, R)
     x = -X
     while x < X-.02:
         w = min(R.uniform(.22, .34), X-x)
         e = R.uniform(0, .10)
-        beam(M, (x+w/2, -Y-e, T-.025), (x+w/2, Y+R.uniform(0, .1), T-.025), w-.014, .05, R, arris=.006)
+        beam(M, (x+w/2, -Y-e, T-.025), (x+w/2, Y+R.uniform(0, .1), T-.025), w-.016, .05, R, col=R.uniform(.78, 1.12), arris=.008)
         x += w
+    q = [(-X, -Y, T-.047), (X, -Y, T-.047), (X, Y, T-.047), (-X, Y, T-.047)]       # the sand and dirt that has packed the joints from below: they show, and nothing is seen through them
+    M.quad(STONE, *q, None, .12)
+    M.quad(STONE, *q[::-1], None, .25)
     block(M, (-.8, -Y-.62, -.3), (.8, -Y-.12, .20), R, tone(R, .80), show="nsewt")
-    M.solid((0, 0, T-.11), (2*X, 2*Y, .22))       # as deep as its beams: the sand falls away under it and a walker goes there
+    M.solid((0, 0, T-.03), (2*X, 2*Y, .06))       # the boards, and under them each beam by itself: the sand falls away there and a walker goes in between
+    for y in (-3.1, 0, 3.1):
+        M.solid((0, y, T-.13), (2*X, .14, .16))
     M.solid((0, -Y-.37, -.05), (1.6, .5, .5))
     M.shade(lambda P, N: np.where(P[:, 2] < T-.06, np.interp(P[:, 2], [-.1, T-.06], [.45, .7]), 1.))
     return M

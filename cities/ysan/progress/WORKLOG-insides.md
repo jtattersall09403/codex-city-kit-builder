@@ -45,6 +45,21 @@ The divers' room is roofed, but it stands in the open world with its mouth to th
 - **After**: .21 to .32 dressed, 0 to .12 blank. `inside/drying.py`: cloths behind both beds, kelp drying on three walls, and a cloth, net floats and kelp on cords tied from tooth to tooth. A test proves that nothing hangs in the way in, over the floor or over the steps.
 - **Readings**: a reader who knew nothing called both views of the mouth broken, before and after, for dark slits in the palate and a loose slab on the tongue. Those are in the head's own model, the outside's. What it found in the new things is cured since: the cords' turns stood off the teeth, two pegs had no wall, and some kelp was as thin as a hair.
 
+## The head's slits and slivers, 26 December
+
+The head's own model, the haulway and the platform were given to this side for these faults.
+
+- **The slits in the roof of the mouth** were no way out to the sky: rays from 42 standing points found no daylight through the stone, in the old model either. They were the near-black backing of the joints, up to 1.2% of what a player sees. `stone.lining` now lays stone 5 cm behind every face that looks into the mouth, the room or the eye. `tests/test_ysan_mouth.py` fails on the old model and passes on this one.
+- **The slivers above the stair** were daylight: six specks beside the open eye in y41, where the wall ended in torn edges, and one sunlit stone seen through a gap in the wall. `stone.rim` lays a kerb of worn stones round the eye inside, and `stone.brow` lays one where it comes out through the hide. None is left.
+- **The roof's folds** are of two or three stones each, butted with a small step. A first try with open joints was read as black slits again.
+- **The floor** has no fresh pale slab among the dark ones.
+- **The mat** at the throat is one hanging in round folds, drawn in where its cord goes round it. It was seven flat strips.
+- **The cords on the teeth** (`life.headlife`) were square rings wider than the teeth. They follow each tooth's own outline.
+- **The haulway** begins on the pier's paving. It ended two metres short.
+- **The platform's solids** are its boards and its three beams, no more. Its posts go 3.4 m down: the outer one ended in the air over the water.
+- **The walk** (`walked.py ysan`): no faults, for the first time.
+- **Readings**: four readers who knew nothing, one after each round of cures, each shown only the pictures that had changed. The last to see the mouth (y43, y45, y46) called all three basic, with no slit or daylight. The last to see the eye found no sliver or gap either. It calls y41 basic and still calls y47 and y48 broken, for what shows outside through the eye: scales of the hide cut off in straight lines, and the angular edge of the brow. That is the head's old outside, and the brief asks for an open eye.
+
 ## Left at 90
 
 - The figures' arms meet the chest in hard corners, and the lower jaw is a plain bar, seen from arm's length.

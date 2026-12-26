@@ -157,7 +157,7 @@ def new_head(c, ch):
 
 def head_paint(k, site, c, n, ch):
     p = c[None]
-    new = new_head(c, ch)
+    new = new_head(c, ch) and not (n[2] > .5 and c[2] < 1.4 and head.room(p)[0] < .3)       # no fresh stone in the mouth's floor: one pale slab among the dark ones looked dropped there
     col = tone(ch, new, c[2]*1.6)
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
     side = 1 if c[0] >= 0 else -1
@@ -308,6 +308,17 @@ def horns(M):
             M.poly(SEA, e if np.cross(e[1]-e[0], e[2]-e[0]) @ f > 0 else e[::-1], None, np.minimum(c*1.15, 1))
 
 
+LINE = .05                                    # how far behind the stones' faces the lining lies: just past the depth of a joint
+
+
+
+def lining(M, B):
+    """Stone behind the stones: each face papered square to itself, a shade darker than what stands before it."""
+    for q in B:
+        n = np.cross(q[1]-q[0], q[2]-q[0])
+        M.tris(SEA, q[None], mesh.planar(q, SEA, n/(np.linalg.norm(n)+1e-12)), np.array([.62, .64, .55]))
+
+
 def palate(M):
     """The roof of the mouth is carved: seven arched folds from side to side, bowed back towards the throat, each let into the stones above it."""
     def roof(x, y):
@@ -323,7 +334,106 @@ def palate(M):
         Z = np.array([roof(a, b) for a, b in zip(X, Y)])
         G = np.array([np.stack([X, Y+d, Z-deep*h+.05*(h == 0)], 1) for d, h in ((-.21, 0), (-.10, .85), (.06, 1.), (.20, 0))])
         UV = np.stack(np.broadcast_arrays(X[None]/3, np.array([0, .16, .32, .5])[:, None]/3+k*.21), -1)
-        M.grid(SEA, G, UV, np.broadcast_to(np.array([.55, .95, 1., .55])[:, None, None]*np.array([.86, .80, .70])*R.uniform(.72, .86), G.shape), flip=True)
+        hue = np.array([.55, .95, 1., .55])[:, None, None]*np.array([.86, .80, .70])
+        cuts = sorted(R.choice([1, 2, 3, 4, 5], 2 if k < 5 else 1, replace=False))       # each fold is of two or three stones, cut across at the joints
+        for a, b in zip([0, *cuts], [*cuts, 6]):
+            q = G[:, a:b+1].copy()
+            q[1:3, :, 2] += R.uniform(-.02, .02)       # butted: the joint is a small step, with no gap to look into
+            u = UV[:, a:b+1]+R.random(2)*.6
+            tone_ = R.uniform(.70, .90)
+            M.grid(SEA, q, u, np.broadcast_to(hue*tone_, q.shape), flip=True)
+            for e, on in ((q[:, 0], a > 0), (q[:, -1], b < 6)):       # and the joint's two sides
+                if on:
+                    up = e+(0, 0, .06)
+                    for w in (0, 1, 2):
+                        f = [e[w], e[w+1], up[w+1], up[w]]
+                        M.quad(SEA, *f, None, .55); M.quad(SEA, *f[::-1], None, .55)
+
+
+
+def rim(M):
+    """A worn kerb of stones round the empty eye, where it breaks through the wall of the room: the torn edges of the wall end behind it."""
+    from skimage.measure import find_contours
+    x, h = -2.63, .04
+    Y, Z = np.arange(-2.2, 2.4, h), np.arange(3.2, 7., h)
+    g = np.stack(np.meshgrid(Y, Z, indexing="ij"), -1)
+    C = max(find_contours(head.socket(np.concatenate([np.full(g.shape[:2]+(1,), x), g], -1).reshape(-1, 3)).reshape(g.shape[:2]), 0.), key=len)*h+(Y[0], Z[0])
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+    n = round(s[-1]/.11)
+    C = np.stack([np.interp(np.linspace(0, s[-1], n+1), s, C[:, k]) for k in (0, 1)], 1)
+    t = np.roll(C[:-1], -1, 0)-np.roll(C[:-1], 1, 0)
+    o = np.stack([t[:, 1], -t[:, 0]], 1)/np.linalg.norm(t, axis=1)[:, None]
+    o *= np.sign((o*(C[:-1]-C.mean(0))).sum(1))[:, None]       # away from the hole
+    C, o, s = C, np.vstack([o, o[:1]]), np.linspace(0, s[-1], n+1)
+    R, i = np.random.default_rng(8), 0
+    while i < n:
+        j = min(n, i+int(R.integers(3, 6)))
+        j = n if n-j < 2 else j
+        c, w = C[i:j+1], o[i:j+1]
+        if (head.whole(np.column_stack([np.full(j-i+1, x), c+w*.12])) < -.02).all() and ((c[:, 0] < -.15) | (c[:, 1] < 4.12)).all() and c[:, 1].max() < 6.1:       # the room's side and the sill, where there is wall behind it
+            a, b = 0, 0       # evenly dressed: an end that stood out would catch the light against the sky
+            prof = [(-.02, .40), (.045+a, .33), (.075+a, .15), (.070+a, -.035+b), (.035+a, -.070+b), (-.26, -.060+b), (-.30, .02), (-.30, .20)]       # out from the wall and well over its torn edge; the stones butt
+            G = np.array([np.column_stack([np.full(len(c), x+u), c+w*v]) for u, v in prof])
+            D = np.array([np.column_stack([np.full(len(c), x+u), c+w*v]) for u, v in ((-.03, .42), (.03, .33), (.035, -.052), (-.27, -.052), (-.28, .24))])       # its bed of the same stone runs on behind the joints
+            D[:, 0] += (D[:, 0]-D[:, 1])*.2
+            D[:, -1] += (D[:, -1]-D[:, -2])*.2
+            f = np.cross(D[2, 1]-D[2, 0], D[3, 0]-D[2, 0]) @ np.array([0, *-w[0]])
+            M.grid(SEA, D, np.stack(np.broadcast_arrays(s[i:j+1][None]/4, np.array([0, .1, .5, .8, 1.1])[:, None]/4), -1), np.broadcast_to(np.array([.42, .41, .35]), D.shape), flip=bool(f < 0))
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array([p.mean(0) for p in G]), axis=0), axis=1))]
+            UV = np.stack(np.broadcast_arrays(s[i:j+1][None]/4+R.random(), run[:, None]/4+R.random()), -1)
+            f = np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0])
+            tone_ = np.array([.86, .82, .70])*R.uniform(.72, .98)
+            M.grid(SEA, G, UV, np.array([.5, .8, .97, 1., 1., .9, .7, .5])[:, None, None]*np.broadcast_to(tone_, G.shape), flip=f[0] < 0)
+            for e, k in ((G[:, 0], 1), (G[:, -1], -1)):
+                M.poly(SEA, e[::k], None, tone_*.6)
+                M.poly(SEA, e[::-k], None, tone_*.6)
+        i = j
+
+
+
+def brow(M):
+    """The same kerb round the empty eye from outside, where its hole comes out through the hide: the shell has the thickness of its stones there."""
+    A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
+    u = form.unit(B-A)
+    x = form.unit(np.cross([0, 0, 1.], u))
+    y = np.cross(u, x)
+    n = 56
+    q = np.arange(n)*math.tau/n
+    D = x*np.cos(q)[:, None]+y*np.sin(q)[:, None]
+    S, r_ = np.arange(.6, 4.6, .03), np.arange(.3, 2., .01)
+    edge = []
+    for d in D:       # out along the hole's own side to where the head ends
+        P = A+u*S[:, None, None]+d*r_[None, :, None]
+        k = (head.socket(P.reshape(-1, 3)).reshape(P.shape[:2]) > 0).argmax(1)
+        P = P[np.arange(len(S)), k]
+        on = np.flatnonzero(head.solid(P) < 0)
+        edge.append((S[on[-1]], r_[k[on[-1]]]) if len(on) else (np.nan, np.nan))
+    edge = np.array(edge)
+    assert np.isfinite(edge).all(), "the eye's hole does not come out of the head"
+    w = np.array([1, 2, 3, 2, 1])/9
+    edge = np.stack([np.convolve(np.r_[e[-2:], e, e[:2]], w, "valid") for e in edge.T], 1)
+    at = lambda s, r: A+u*s[:, None]+D*r[:, None]
+    s0, r0 = edge.T
+    far = at(s0, r0+.34)       # the flange lies on the hide
+    for _ in range(4):
+        far = far-np.array([form.grad(head.solid, p[None])[0] for p in far])*np.clip(head.solid(far)+.03, -.3, .3)[:, None]
+    mid = at(s0, r0+.17)
+    for _ in range(4):
+        mid = mid-np.array([form.grad(head.solid, p[None])[0] for p in mid])*np.clip(head.solid(mid)-.075, -.3, .3)[:, None]
+    G = np.array([far, mid, at(s0+.07, r0+.03), at(s0+.02, r0-.06), at(s0-.34, r0-.05), at(s0-.40, r0+.04)])
+    G = np.concatenate([G, G[:, :1]], 1)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[2], axis=0), axis=1))]
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G.mean(1), axis=0), axis=1))]
+    R, i = np.random.default_rng(9), 0
+    while i < n:
+        j = min(n, i+int(R.integers(3, 6)))
+        j = n if n-j < 2 else j
+        g = G[:, i:j+1]
+        f = np.cross(g[2, 1]-g[2, 0], g[3, 0]-g[2, 0]) @ (u-D[i])
+        UV = np.stack(np.broadcast_arrays(s[i:j+1][None]/4+R.random(), run[:, None]/4+R.random()), -1)
+        dark = np.array([.5, .95, 1., 1., .9, .6])[:, None]*np.where((np.arange(j-i+1) % (j-i)) == 0, .62, 1.)       # dark in the joints
+        M.grid(SEA, g, UV, dark[..., None]*np.array([.90, .88, .76])*R.uniform(.74, 1.), flip=bool(f < 0))
+        i = j
 
 
 def carving(M):
@@ -446,13 +556,19 @@ def head_piece(faces=1900):
     M.tris(SEA, B[~torn], mesh.planar(B[~torn].reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
     M.tris(RUBBLE, B[torn], mesh.planar(B[torn].reshape(-1, 3), RUBBLE, np.array([0, 1., 0])), .62)
     thin = lambda P: np.maximum(head.whole(P)+.085, form.box(np.abs(P*[1, 0, 0])+P*[0, 1, 1], (2.75, .1, 2.6), (2.3, 3.6, 3.5), .05))       # the jaw's pillars and the walls beside them are too thin for that skin
-    B = form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420)
-    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
-    lip = lambda P: np.maximum(head.whole(P)+.075, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
-    B = form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 420)
-    M.tris(SEA, B, mesh.planar(B.reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
+    lining(M, form.skin(thin, (-4.2, -2., .6), (4.2, 2.2, 4.6), .11, 420))
+    lip = lambda P: np.maximum(head.whole(P)+LINE, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
+    lining(M, form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 700))
+    # close behind every stone that faces a hollow, its own stone again: where two do not meet there is a shallow joint, never a black slit or the sky
+    inner = lambda P: np.minimum(head.room(P), head.socket(P))
+    B = form.skin(lambda P: np.maximum(head.whole(P)+LINE, inner(P)-.32), (-4.8, -5.6, .5), (3.6, 9., 6.4), .11, 2600)
+    c = B.mean(1)
+    B = B[(np.abs(head.whole(c)+LINE) < .06) & (inner(c) < .25)]
+    lining(M, B)
     teeth(M)
     palate(M)
+    rim(M)
+    brow(M)
     carving(M)
     horns(M)
     for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
