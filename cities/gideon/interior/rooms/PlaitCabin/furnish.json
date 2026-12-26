@@ -10,6 +10,6 @@
   {"id": "net-1", "piece": "hanging basket", "role": "dressing", "put": {"over": "gear side", "where": [0.5, 0.8], "foot": 1.95}, "why": "food, out of the bilge water", "pose": [0.787, 2.439, 1.95, 0.0], "form": "ware:HungBasket"},
   {"id": "net-2", "piece": "hanging basket", "role": "dressing", "put": {"over": "basket side", "where": [0.5, 0.75], "foot": 1.95}, "why": "a sleeping child's things", "pose": [-0.787, 2.432, 1.95, 0.0], "form": "ware:HungBasket"},
   {"id": "own-hanging-fish", "piece": "hanging fish", "role": "dressing", "why": "one a day", "put": {"over": "sleeping end", "where": [0.5, 0.5]}, "pose": [0.0, 2.6, 2.767, 0.0], "form": "Valenwood.esp:091DC9"},
-  {"id": "pearls", "role": "goods", "put": {"in": "basket side", "against": "w", "along": 0.5}, "goods": "household", "wide": 0.5, "owner": "the Tide-Born family", "amount": "some", "why": "river pearls and shells, and one red stone the river gave", "items": ["Skyrim.esm:0854FE", "Skyrim.esm:085500", "Skyrim.esm:063B45"]}
+  {"id": "pearls", "role": "goods", "put": {"in": "basket side", "against": "w", "along": 0.5}, "goods": "household", "wide": 0.5, "owner": "the Tide-Born family", "amount": "some", "why": "river pearls and shells", "items": ["Skyrim.esm:0854FE", "Skyrim.esm:085500"]}
  ],
  "left_free": [{"id": "sitting", "at": "zone:A", "why": "they carry everything ashore at each stop, and the bare middle is where all of them sit"}]}

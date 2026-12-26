@@ -7,7 +7,9 @@
   {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 0.95}, "pose": [-2.015, 1.166, 0.384, 0.0], "form": "made:gideon:GidFurnRushWallMat"},
   {"id": "own-candle-lantern", "piece": "candle lantern", "role": "dressing", "why": "to read by", "put": {"over": "books", "where": [0.5, 0.5]}, "pose": [2.2, 0.1, 2.628, 0.0], "form": "Skyrim.esm:02D847"},
   {"id": "own-votive-stand", "piece": "night table", "role": "container", "why": "Dibella's own corner; her robes and her letters from Leyawiin locked under it", "put": {"in": "zone:A", "against": "e", "along": 0.3}, "owner": "Calvia Ennodius", "contents": "valuables", "lock": 2, "must": true},
-  {"id": "dibella-shrine", "piece": "goddess shrine", "role": "dressing", "put": {"on": "own-votive-stand", "where": [0.5, 0.5]}, "why": "the small shrine she prays at"},
-  {"id": "shrine-candle", "piece": "table candle", "role": "light", "put": {"on": "own-votive-stand", "where": [0.12, 0.3]}, "why": "lit when she wakes"}
+  {"id": "dibella-shrine", "piece": "goddess shrine", "role": "dressing", "put": {"on": "book-shelf", "where": [0.25, 0.5]}, "why": "the small shrine she prays at"},
+  {"id": "shrine-candle", "piece": "table candle", "role": "light", "put": {"on": "book-shelf", "where": [0.06, 0.5]}, "why": "lit when she wakes"},
+  {"id": "book-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "books", "against": "n", "along": 0.8}, "why": "ten of the eleven"},
+  {"id": "book-shelf-holds", "role": "goods", "put": {"on": "book-shelf"}, "goods": "papers", "owner": "Calvia Ennodius", "amount": "full", "why": "books, a candle"}
  ],
  "left_free": []}

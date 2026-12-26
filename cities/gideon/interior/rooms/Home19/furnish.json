@@ -55,7 +55,7 @@
   {"id": "eating-dresser-holds", "role": "goods", "put": {"on": "eating-dresser"}, "goods": "kitchen", "owner": "Ysolde Marrec", "amount": "full", "why": "plates, cups, a jug, bread"},
   {"id": "laundry-table", "piece": "work table", "role": "table", "put": {"middle": "laundry leavings", "faces": "s", "by": [0.3, -0.2]}, "why": "the old folding table, under flowers now"},
   {"id": "laundry-table-holds", "role": "goods", "put": {"on": "laundry-table"}, "goods": "household", "owner": "Ysolde Marrec", "amount": "full", "why": "flowers, linen, a jug, soap"},
-  {"id": "book-table", "piece": "round table", "role": "table", "put": {"middle": "borrowed books", "faces": "s"}, "why": "a book open and three waiting"},
+  {"id": "book-table", "piece": "round table", "role": "table", "put": {"middle": "borrowed books", "faces": "s", "by": [0.6, -0.6]}, "why": "a book open and three waiting"},
   {"id": "book-table-holds", "role": "goods", "put": {"on": "book-table"}, "goods": "papers", "owner": "Ysolde Marrec", "amount": "full", "why": "books, a candle, a cup"},
   {"id": "book-armchair", "piece": "armchair", "role": "seat", "put": {"at": "book-table", "side": "right"}, "why": "where she reads aloud"},
   {"id": "wash-table", "piece": "narrow table", "role": "table", "put": {"in": "wash trough", "against": "s", "along": 0.1}, "why": "flowers from people who heard her"},

@@ -13,11 +13,16 @@
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "candles, a garland for the altar", "owner": "the temple of Dibella"},
   {"id": "own-hanging-scales", "piece": "hanging scales", "role": "dressing", "why": "to weigh out the incense", "put": {"over": "vestments", "where": [0.5, 0.5]}, "pose": [-1.875, 0.68, 2.635, 0.0], "form": "ware:HungScales"},
   {"id": "own-candle-lantern", "piece": "candle lantern", "role": "dressing", "why": "lit before the first service", "put": {"over": "vestments", "where": [0.5, 0.15]}, "pose": [-1.878, 0.385, 2.522, 0.0], "form": "Skyrim.esm:02D847"},
-  {"id": "dibella-shrine", "piece": "goddess shrine", "role": "dressing", "put": {"on": "linen-press-dresser", "where": [0.5, 0.5]}, "why": "the shrine a priestess dresses before"},
-  {"id": "shrine-candle", "piece": "table candle", "role": "light", "put": {"on": "linen-press-dresser", "where": [0.1, 0.5]}, "why": "one candle"},
+  {"id": "dibella-shrine", "piece": "goddess shrine", "role": "dressing", "put": {"on": "shrine-table", "where": [0.5, 0.6]}, "why": "the shrine a priestess dresses before"},
+  {"id": "shrine-candle", "piece": "table candle", "role": "light", "put": {"on": "shrine-table", "where": [0.12, 0.5]}, "why": "one candle"},
   {"id": "bread-crate", "piece": "crate", "role": "store", "put": {"in": "stores with bread", "against": "s", "along": 0.7}, "why": "what the bread came in"},
   {"id": "low-shelf-goods", "role": "goods", "put": {"on": "low shelf"}, "goods": "household", "owner": "the temple of Dibella", "amount": "full", "why": "linen for the altar, folded"},
   {"id": "middle-shelf-goods", "role": "goods", "put": {"on": "middle shelf"}, "goods": "household", "owner": "the temple of Dibella", "amount": "full", "why": "bowls and a silver cup, wiped dry"},
-  {"id": "high-shelf-goods", "role": "goods", "put": {"on": "high shelf"}, "goods": "papers", "owner": "the temple of Dibella", "amount": "some", "why": "hymn books, one for each feast"}
+  {"id": "high-shelf-goods", "role": "goods", "put": {"on": "high shelf"}, "goods": "papers", "owner": "the temple of Dibella", "amount": "some", "why": "hymn books, one for each feast"},
+  {"id": "shrine-table", "piece": "offering table", "role": "table", "put": {"in": "changing side", "against": "n", "along": 0.9}, "why": "whoever dresses here stops at it first"},
+  {"id": "shrine-table-holds", "role": "goods", "put": {"on": "shrine-table"}, "goods": "offerings", "owner": "the temple of Dibella", "amount": "full", "why": "flowers, honey"},
+  {"id": "shrine-candle-2", "piece": "table candle", "role": "light", "put": {"on": "shrine-table", "where": [0.88, 0.5]}, "why": "and the other"},
+  {"id": "linen-shelf", "piece": "open shelf", "role": "store", "put": {"in": "vestments", "against": "n", "along": 0.5}, "why": "linen, folded and counted"},
+  {"id": "linen-shelf-holds", "role": "goods", "put": {"on": "linen-shelf"}, "goods": "household", "owner": "the temple of Dibella", "amount": "full", "why": "linen, robes, soap, candles"}
  ],
  "left_free": []}

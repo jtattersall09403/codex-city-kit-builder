@@ -71,7 +71,7 @@
   {"id": "coffee-stool", "piece": "stool", "role": "seat", "put": {"at": "coffee-side-end-table", "side": "front"}, "why": "where he drinks it"},
   {"id": "eating-table-seat-2", "piece": "rush chair", "role": "seat", "put": {"at": "eating-table-square-table", "side": "back"}, "why": "for a pupil who stays to eat"},
   {"id": "armour-bench", "piece": "work table", "role": "table", "put": {"in": "zone:B", "against": "n", "along": 0.75}, "why": "where he oils and straps his gear"},
-  {"id": "armour-bench-holds", "role": "goods", "put": {"on": "armour-bench"}, "goods": "tools", "owner": "Hamid al-Tarik", "amount": "full", "why": "a strap, a dagger"},
+  {"id": "armour-bench-holds", "role": "goods", "put": {"on": "armour-bench"}, "goods": "tools", "owner": "Hamid al-Tarik", "amount": "full", "why": "an oil flask, a strap, a dagger"},
   {"id": "armour-bench-stool", "piece": "stool", "role": "seat", "put": {"at": "armour-bench", "side": "front"}, "why": "a seat at the bench"},
   {"id": "practice-weapon-rack", "piece": "weapon rack", "role": "store", "put": {"in": "zone:B", "against": "n", "along": 0.6}, "why": "wooden swords for pupils"},
   {"id": "practice-post-2", "piece": "straw post", "role": "store", "put": {"in": "zone:B", "against": "e", "along": 0.6}, "why": "a second mark, for a pupil"},

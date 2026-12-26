@@ -40,7 +40,7 @@
   {"id": "finished-shelf-holds", "role": "goods", "put": {"on": "finished-shelf"}, "goods": "for sale", "owner": "Dips-the-Wick", "amount": "full", "why": "candles, a lantern, wax"},
   {"id": "tallow-shelf", "piece": "long shelf", "role": "store", "put": {"in": "tallow and wick", "against": "n", "along": 0.2}, "why": "tallow in jars"},
   {"id": "tallow-shelf-holds", "role": "goods", "put": {"on": "tallow-shelf"}, "goods": "stores", "owner": "Dips-the-Wick", "amount": "full", "why": "jars, wax, a ladle, cord"},
-  {"id": "loft-table", "piece": "work table", "role": "table", "put": {"middle": ["empty loft", "own things"], "faces": "n"}, "why": "where the feast candles are painted"},
+  {"id": "loft-table", "piece": "work table", "role": "table", "put": {"middle": ["empty loft", "own things"], "faces": "n", "by": [0.2, 0.2]}, "why": "where the feast candles are painted"},
   {"id": "loft-table-holds", "role": "goods", "put": {"on": "loft-table"}, "goods": "household", "owner": "Dips-the-Wick", "amount": "full", "why": "candles, a pot, a feather, a cup"},
   {"id": "loft-table-stool", "piece": "stool", "role": "seat", "put": {"at": "loft-table", "side": "front"}, "why": "his seat at the painting"},
   {"id": "loft-wardrobe", "piece": "wardrobe", "role": "container", "put": {"in": "zone:B", "against": "w", "along": 0.95}, "owner": "Dips-the-Wick", "contents": "household", "lock": 0, "why": "one good coat in a cupboard made for ten"},

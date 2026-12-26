@@ -37,6 +37,15 @@
   {"id": "loft-rack", "piece": "cloth rack", "role": "store", "put": {"in": "drying loft", "against": "e", "along": 0.5}, "why": "cloth in the draught"},
   {"id": "root-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:B", "against": "s", "along": 0.4}, "why": "madder, weld, oak gall"},
   {"id": "root-shelf-holds", "role": "goods", "put": {"on": "root-shelf"}, "goods": "stores", "owner": "Dyes-Her-Hands", "amount": "full", "why": "roots, bark, jars, flowers"},
-  {"id": "more-cloth-rack", "piece": "cloth rack", "role": "store", "why": "yesterday's red", "put": {"in": "zone:A", "against": "n", "along": 0.96}, "pose": [3.911, 1.013, 0.0, 0.0], "form": "Valenwood.esp:03287C"}
+  {"id": "more-cloth-rack", "piece": "cloth rack", "role": "store", "why": "yesterday's red", "put": {"in": "zone:A", "against": "n", "along": 0.96}, "pose": [3.911, 1.013, 0.0, 0.0], "form": "Valenwood.esp:03287C"},
+  {"id": "wet-table", "piece": "narrow table", "role": "table", "put": {"in": "linen to dye", "against": "s", "along": 0.3}, "why": "white linen, waiting"},
+  {"id": "wet-table-holds", "role": "goods", "put": {"on": "wet-table"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, gowns, shirts"},
+  {"id": "vat-barrel", "piece": "store barrel", "role": "container", "put": {"in": "vat side", "against": "s", "along": 0.6}, "owner": "Dyes-Her-Hands", "contents": "household", "lock": 0, "why": "rinsing water"},
+  {"id": "loft-table", "piece": "work table", "role": "table", "put": {"middle": "drying loft", "faces": "n", "by": [-0.6, -0.6]}, "why": "cloth is wrung and folded on it"},
+  {"id": "loft-table-holds", "role": "goods", "put": {"on": "loft-table"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, cloth, a bucket, soap"},
+  {"id": "sample-table", "piece": "narrow table", "role": "table", "put": {"in": "colour samples", "against": "s", "along": 0.5}, "why": "a scrap of every red she has made"},
+  {"id": "sample-table-holds", "role": "goods", "put": {"on": "sample-table"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, a book, feathers, jars"},
+  {"id": "bed-shelf", "piece": "dresser", "role": "container", "put": {"in": "zone:B", "against": "s", "along": 0.95}, "owner": "Dyes-Her-Hands", "contents": "household", "lock": 0, "why": "clothes, not one of them red"},
+  {"id": "bed-shelf-holds", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, a cup, a candle"}
  ],
  "left_free": []}

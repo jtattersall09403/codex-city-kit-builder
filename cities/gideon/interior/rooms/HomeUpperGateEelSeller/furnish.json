@@ -38,7 +38,15 @@
   {"id": "own-peg-shelf-holds", "role": "goods", "put": {"on": "own-peg-shelf"}, "goods": "household", "amount": "some", "why": "two books and a cup", "owner": "Neetra-Ussa"},
   {"id": "own-small-cutting-slab", "piece": "small cutting slab", "role": "table", "why": "he skins them here", "user": "Neetra-Ussa", "put": {"in": "zone:A", "against": "s", "along": 0.75}, "pose": [-4.184, 0.719, 0.012, 3.1416], "form": "made:gideon:GidFurnSmallCuttingSlab"},
   {"id": "own-small-cutting-slab-holds", "role": "goods", "put": {"on": "own-small-cutting-slab"}, "goods": "tools", "amount": "few", "why": "a knife", "owner": "Neetra-Ussa"},
-  {"id": "sell-shelf", "piece": "narrow shop shelves", "role": "store", "put": {"in": "selling baskets", "against": "e", "along": 0.5}, "why": "what goes on her back in the morning"},
-  {"id": "sell-shelf-holds", "role": "goods", "put": {"on": "sell-shelf"}, "goods": "for sale", "owner": "Neetra-Ussa", "amount": "full", "why": "fish, a basket, a knife"}
+  {"id": "sell-shelf", "piece": "rough open shelf", "role": "store", "put": {"in": "selling baskets", "against": "e", "along": 0.5}, "why": "what goes on her back in the morning"},
+  {"id": "sell-shelf-holds", "role": "goods", "put": {"on": "sell-shelf"}, "goods": "for sale", "owner": "Neetra-Ussa", "amount": "full", "why": "fish, a basket, a knife"},
+  {"id": "tub-basket", "piece": "fish basket", "role": "store", "put": {"in": "zone:A", "against": "w", "along": 0.2}, "why": "eels, alive"},
+  {"id": "trap-basket", "piece": "net basket", "role": "store", "put": {"in": "trap mending", "against": "s", "along": 0.3}, "why": "a trap with its throat out"},
+  {"id": "trap-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.25}, "why": "hooks, cord, a stub of candle"},
+  {"id": "trap-shelf-holds", "role": "goods", "put": {"on": "trap-shelf"}, "goods": "tools", "owner": "Neetra-Ussa", "amount": "full", "why": "cord, a knife, a candle, a bucket"},
+  {"id": "second-cot", "piece": "cot", "role": "bed", "put": {"in": "second bed", "against": "s", "along": 0.3}, "why": "the second bed"},
+  {"id": "oilskin-chest", "piece": "crate", "role": "store", "put": {"in": "oilskins", "against": "s", "along": 0.5}, "why": "oilskins, stiff with salt"},
+  {"id": "twine-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:B", "against": "e", "along": 0.6}, "why": "twine, and a child's shoe"},
+  {"id": "twine-shelf-holds", "role": "goods", "put": {"on": "twine-shelf"}, "goods": "stores", "owner": "Neetra-Ussa", "amount": "full", "why": "twine, rope, shoes, a jar"}
  ],
  "left_free": []}
