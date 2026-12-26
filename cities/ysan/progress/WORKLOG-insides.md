@@ -49,7 +49,7 @@ The divers' room is roofed, but it stands in the open world with its mouth to th
 
 The head's own model, the haulway and the platform were given to this side for these faults.
 
-- **The slits in the roof of the mouth** were no way out to the sky: rays from 42 standing points found no daylight through the stone, in the old model either. They were the near-black backing of the joints, up to 1.2% of what a player sees. `stone.lining` now lays stone 5 cm behind every face that looks into the mouth, the room or the eye. `tests/test_ysan_mouth.py` fails on the old model and passes on this one.
+- **The slits in the roof of the mouth** were no way out to the sky: rays from 21 standing points found no daylight through the stone, in the old model either. They were the near-black backing of the joints, up to 1.2% of what a player sees. `stone.lining` now lays stone 5 cm behind every face that looks into the mouth, the room or the eye. `tests/test_ysan_mouth.py` fails on the old model and passes on this one.
 - **The slivers above the stair** were daylight: six specks beside the open eye in y41, where the wall ended in torn edges, and one sunlit stone seen through a gap in the wall. `stone.rim` lays a kerb of worn stones round the eye inside, and `stone.brow` lays one where it comes out through the hide. None is left.
 - **The roof's folds** are of two or three stones each, butted with a small step. A first try with open joints was read as black slits again.
 - **The floor** has no fresh pale slab among the dark ones.
