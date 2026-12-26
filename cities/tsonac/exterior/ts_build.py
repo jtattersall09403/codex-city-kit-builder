@@ -130,7 +130,7 @@ class City:
 
     def new(self, name):
         self.mesh[name] = Mesh(name, self.lod)
-        self.mesh[name].thrift = 0 if name in T.BUILD else .03 if name == 'Xanmeer' else .036          # a house is inside its limit as it is; streets, docks and the pyramid pay by the metre
+        self.mesh[name].thrift = .036          # chamfers this small are the normal map's, on a house as on a street and the pyramid: 437,740 triangles were 335,345 so
         return self.mesh[name]
 
 
