@@ -192,7 +192,10 @@ def pin(m, a, b, r, stock, row, sides=6, heads=(True, True), head=1.6, col=1.):
 
 
 def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
-    """A turned or cast piece: profile is (distance along the axis, radius), in order. Bosses, wheels, drums, collars."""
+    """A turned or cast piece: profile is (distance along the axis, radius), in order. Bosses, wheels, drums, collars, and round poles.
+
+    A wooden piece longer than two widths was cut along its grain: the grain runs up it, at its own size, and its ends show their
+    rings. A shorter one is a slice or a rim, and the picture runs round it."""
     at = np.asarray(at, float)
     f, x, y = frame(at, at + np.asarray(axis, float))
     A = np.linspace(0, math.tau, sides, endpoint=False)
@@ -200,6 +203,24 @@ def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
     run = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     big = P[:, 1].max()
     rings = [[at + f * z + (x * math.cos(t) + y * math.sin(t)) * r for t in A] for z, r in P]
+    if stock.kind == 'wood' and np.ptp(P[:, 0]) > 4 * big:
+        g = _chance(5, at)
+        lay = min(1., math.pi * big / stock.tall(row))       # out to the far side and back within the row, so that it meets itself
+        half = sides // 2
+        t = g.random() * (1 - lay) + lay * np.r_[np.linspace(0, 1, half + 1), np.linspace(1, 0, sides - half + 1)[1:]]
+        u0 = g.random()
+        R = np.array(rings)
+        R = np.concatenate([R, R[:, :1]], 1)
+        m.grid(stock.mat, R, np.stack(np.broadcast_arrays((u0 + run / stock.metres)[:, None], stock.v(row, t)[None]), -1), col, True, flip=True)
+        end = 'end' if 'end' in stock.rows else row
+        size = stock.tall(end) / stock.metres
+        for i, n in ((0, -f), (-1, f)) if cap else ():
+            ring = rings[i][::-1] if n is f else rings[i]
+            c = math.floor(g.random() / size) * size + size / 2
+            uv = [(c + size * .48 * math.cos(q), float(stock.v(end, .5 + .48 * math.sin(q)))) for q in A]
+            for j in range(1, sides - 1):
+                m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [uv[0], uv[j], uv[j + 1]], col)
+        return
     # The picture runs round the piece along U, and across it in V within the row.
     us = np.linspace(0, max(1, round(math.tau * big / stock.metres * 4)) / 4, sides + 1)
     vs = stock.v(row, (run / max(run[-1], 0 if row in stock.whole else stock.tall(row))).clip(0, 1))
