@@ -6,7 +6,7 @@ metres, the floor (or, hung, its lowest point) at 0, its front to -y.
 
     python cities/gideon/interior/furniture.py                writes kits/core/furnish/made/gideon.json, the words a room's rows use
     python cities/gideon/interior/furniture.py --show OUT.jpg [word ...]      draws them
-    python cities/gideon/interior/furniture.py --export DIR   writes the models and their sheets for the taking-in (needs the kit's nif writer)
+    python cities/gideon/interior/furniture.py --export DIR [word ...]   writes the models and their sheets for the taking-in (needs the kit's nif writer)
 """
 import hashlib, json, math, sys
 from pathlib import Path
@@ -306,14 +306,27 @@ def _(m):
     craft.pin(m, (0, .034, 1.128), (0, .004, 1.128), .008, IRON, 'worn', 6, (False, True))
 
 
+LIES = .020                                             # a floor's boards and slates stand up to 16 mm over the height people walk at: a rug lies over them
+
+
+def turned(m, part, row, up, left):
+    """The edge of a floor cloth, turned down to the floor from the points `row`, with the cloth's own colour there."""
+    row = np.asarray(row, float)
+    foot = row * (1, 1, 0) + (0, 0, .001)
+    m.grid(part, np.stack((row, foot)) if left else np.stack((foot, row)), np.stack((up, up)), 1.)
+
+
 def floor_cloth(m, w, d, cell, seed=0):
-    """A woven rug: two lengths sewn at the middle, each with its border and its fringe at the free end. It lies nearly flat."""
+    """A woven rug: two lengths sewn at the middle, each with its border and its fringe at the free end. It lies nearly flat, its sides turned down."""
     x = np.linspace(-w / 2, w / 2, 7)
     for s in (-1, 1):
         t = np.linspace(0, 1, 9)
-        wave = lambda a, b: .008 + .0035 * math.sin(a * 7 + seed) * math.sin(b * 5 + seed * 1.7) * (b > .02)
-        wool(m, [[(-s * a + .006 * math.sin(b * 9 + seed), s * b * d / 2, wave(a, b)) for a in x] for b in t], cell)
+        wave = lambda a, b: LIES + .0035 * math.sin(a * 7 + seed) * math.sin(b * 5 + seed * 1.7) * (b > .02) - .003 * (b > .99)
+        P = np.array([[(-s * a + .006 * math.sin(b * 9 + seed), s * b * d / 2, wave(a, b)) for a in x] for b in t])
+        U = wool(m, P, cell)
         m.parts['cloth'][-1] = up(m.parts['cloth'][-1])
+        for e in (0, -1):
+            turned(m, 'cloth', P[:, e], U[:, e], (s > 0) == (e == 0))
 
 
 def up(row):
@@ -339,10 +352,15 @@ def _(m): floor_cloth(m, .88, 1.80, 'ochre', 4)
 def _(m):
     for k in range(3):
         y = -.90 + .60 * k
-        weave(m, [[(a + .006 * (k % 2), y + b, .010 + .003 * math.sin(a * 9 + b * 7 + k)) for a in np.linspace(-.44, .44, 7)] for b in np.linspace(0, .60, 5)])
+        P = np.array([[(a + .006 * (k % 2), y + b, LIES + .003 * math.sin(a * 9 + b * 7 + k)) for a in np.linspace(-.44, .44, 7)] for b in np.linspace(0, .60, 5)])
+        U = weave(m, P)
         m.parts['fibre'][-1] = up(m.parts['fibre'][-1])
+        for e in (0, -1):
+            turned(m, 'fibre', P[:, e], U[:, e], e == -1)
+            if k == (0 if e == 0 else 2):
+                turned(m, 'fibre', P[e], U[e], e == 0)
     for y in (-.90, -.30, .30, .90):
-        craft.rope(m, [(a, y, .012) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
+        craft.rope(m, [(a, y, LIES + .002) for a in np.linspace(-.44, .445, 6)], .008, ROPE, sides=4)
 
 
 POT = .456                                              # the foot of a hung pot over its hearth: .606 over the room's floor less the hearth's .15, where Skyrim's pots hang and their cook's feet are on the floor (134 pots: within -.11 and .04 m)
@@ -1311,12 +1329,12 @@ def show(out, names=None, cols=4, cell=(2.1, 2.0), px=520, lens=55):
 SOLID = dict(metal='metal', cloth='cloth', fibre='cloth', slab='stone')
 
 
-def export(folder):
-    """The models and their sheets as the game reads them."""
+def export(folder, names=None):
+    """The models and their sheets as the game reads them: every piece, or the ones named."""
     from lite import dds, nif
     J.draw()
     folder, held, rows, used = Path(folder), json.loads(OUT.read_text())['pieces'], [], set()
-    for n in PIECES:
+    for n in names or PIECES:
         m = build(n)
         used |= set(m.merged())
         # what is walked into: each outline of the measured table, stood up over its own height
@@ -1335,7 +1353,7 @@ if __name__ == '__main__':
     if a[:1] == ['--show']:
         show(a[1], [n for n in PIECES if any(w in n for w in a[2:])] if a[2:] else None)
     elif a[:1] == ['--export']:
-        export(a[1])
+        export(a[1], [n for n in PIECES if any(w in n for w in a[2:])] if a[2:] else None)
     elif a[:1] == ['--backs']:
         for n in PIECES:
             b, T = backs(n)

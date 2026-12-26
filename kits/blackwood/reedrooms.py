@@ -55,23 +55,28 @@ def lash(f,x,y,z,r,turns=3,axis=2):
      a=r+d*(.598-.91*(t/.936)**4)
      return (a*sin(t),a*cos(t),sign*d*t*1.21)
     strand(f,[edge(k*.468) for k in range(-2,3)],d*.542,sides=3)
-def rhomb(f,x,y,z,w,h,ink='straw',fill='madder',*,layer=.004):
- # Two rings of thread and their ground, side by side in one plane. Positive Y faces the room.
- # Laid over each other a millimetre apart, the ground came through the thread.
- if f.lod:return
- t=y+max(.002,layer);ring=lambda pct:[(x-w*pct/2,t,z),(x,t,z+h*pct/2),(x+w*pct/2,t,z),(x,t,z-h*pct/2)]
+# The relief moves a big face and the small ones sewn on it up to 4 mm apart, so whatever is laid on cloth stands this far off it.
+PROUD=.006
+def rings(x,z,w,h,ink,fill):
+ """A woven diamond as (cloth, outline in x and z): two rings of thread and their ground, side by side.
+ Laid over each other a millimetre apart, the ground came through the thread."""
+ ring=lambda pct:[(x-w*pct/2,z),(x,z+h*pct/2),(x+w*pct/2,z),(x,z-h*pct/2)]
  for out,into,mat in ((1,.861,ink),(.861,.473,fill),(.473,.322,ink)):
   a,b=ring(out),ring(into)
-  for i in range(4):j=(i+1)%4;f.face(mat,[a[i],a[j],b[j],b[i]])
- f.face(fill,ring(.322))
+  for i in range(4):j=(i+1)%4;yield mat,[a[i],a[j],b[j],b[i]]
+ yield fill,ring(.322)
+def rhomb(f,x,y,z,w,h,ink='straw',fill='madder',*,layer=.004):
+ # One plane over the weave. Positive Y faces the room.
+ if f.lod:return
+ for mat,piece in rings(x,z,w,h,ink,fill):f.face(mat,[(X,y+max(PROUD,layer),Z) for X,Z in piece])
 def sewn(f,x,z,w,h,folds,cloth,ink='straw',fill='madder',*,layer=.0025,creases=()):
  """rhomb() on a folded cloth: `folds` are where it bends, from side to side, and `cloth(x,z)` is how far out it hangs there.
  A piece laid across a crease would sink into the cloth, so it is cut on every line of `creases`, each ((x,z),(x,z))."""
  if f.lod:return
  def parted(ring):
   got=[ring]
-  for (x0,z0),(x1,z1) in creases:
-   if x1<=min(q[0] for q in ring)+1.e-6 or x0>=max(q[0] for q in ring)-1.e-6:continue
+  for (x0,z0),(x1,z1) in (*creases,*(((k,z+h),(k,z-h)) for k in folds)):
+   if max(x0,x1)<=min(q[0] for q in ring)+1.e-6 or min(x0,x1)>=max(q[0] for q in ring)-1.e-6:continue
    side=lambda q:(x1-x0)*(q[1]-z0)-(z1-z0)*(q[0]-x0)
    out=[]
    for part in got:
@@ -84,16 +89,9 @@ def sewn(f,x,z,w,h,folds,cloth,ink='straw',fill='madder',*,layer=.0025,creases=(
      if len(keep)>2 and abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(keep,keep[1:]+keep[:1])))>1.e-8:out.append(keep)
    got=out
   return got
- for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
-  a=w*pct/2;b=h*pct/2
-  cut=sorted({x-a,x,x+a,*(k for k in folds if x-a<k<x+a)})
-  for l,r in zip(cut,cut[1:]):
-   if r-l<1.e-6:continue
-   low,high=(b*(1-abs(q-x)/a) for q in (l,r))
-   ring=[(l,z-low),(l,z+low),(r,z+high),(r,z-high)]
-   if low<1.e-6:ring=[ring[0],*ring[2:]]
-   if high<1.e-6:ring=ring[:3]
-   for part in parted(ring):f.face(mat,[(X,cloth(X,Z)+layer*(j+1),Z) for X,Z in part])
+ # The same two rings and ground as rhomb(), in one skin over the cloth, each piece cut where the cloth folds.
+ for mat,piece in rings(x,z,w,h,ink,fill):
+  for part in parted(piece):f.face(mat,[(X,cloth(X,Z)+max(PROUD,layer),Z) for X,Z in part])
 def _selvedge(f,L):
  # The weft is nipped in a continuous bound reed at each free side.
  # Oval rather than round, to gather both the inset and raised courses.

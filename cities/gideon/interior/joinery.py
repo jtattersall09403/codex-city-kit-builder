@@ -280,6 +280,7 @@ def weave(m, P, row='mat', col=1.):
     v = 1 - np.linspace(a, min(b, a + np.linalg.norm(P[-1, 0] - P[0, 0]) / fibre.METRES), P.shape[0])
     U = np.stack(np.broadcast_arrays(u[None], v[:, None]), -1)
     m.grid('fibre', P, U, col)
+    return U
 
 
 def wool(m, P, cell, col=1., at=0.):
@@ -289,6 +290,7 @@ def wool(m, P, cell, col=1., at=0.):
     e = .004
     U = np.stack(np.broadcast_arrays(np.linspace(at, at + np.linalg.norm(P[0, -1] - P[0, 0]) / cloth.METRES, P.shape[1])[None], 1 - np.linspace(v0 + e, v1, P.shape[0])[:, None]), -1)
     m.grid('cloth', P, U, col, flip=True)
+    return U
 
 
 if __name__ == '__main__':

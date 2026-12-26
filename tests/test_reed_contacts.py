@@ -58,7 +58,7 @@ class ReedContacts(unittest.TestCase):
         for kind,w,d,z in (('tray',1.06,1.12,.35),('fireback',1.392,1.161,.229)):
             f=Fabric('Lodge3',profile='game')
             reedrooms.hearth(f,kind,w,d,z,{'span':[5.084,4.138,1.93]})
-            # Each rhomb is two rings of thread, eight pieces, all in one plane 3 mm off one physical trapezoid.
+            # Each rhomb is two rings of thread, eight pieces, all in one plane 7 mm off one physical trapezoid.
             lo=1.668 if kind=='fireback' else 2.169
             lower=[p for p,q,s in f.faces['umber'] if abs(p[:,2].min()-lo)<1.e-6 and abs(p[:,2].max()-(lo+.212))<1.e-6]
             self.assertEqual(len(lower),12)
@@ -66,7 +66,7 @@ class ReedContacts(unittest.TestCase):
             self.assertEqual(len(thread),12*8)
             for k,field in enumerate(lower):
                 norm=np.cross(field[1]-field[0],field[2]-field[1])
-                for piece in thread[8*k:8*k+8]:np.testing.assert_allclose((piece-field[0])@(norm/np.linalg.norm(norm)),.003,atol=1.e-7)
+                for piece in thread[8*k:8*k+8]:np.testing.assert_allclose((piece-field[0])@(norm/np.linalg.norm(norm)),.001+reedrooms.PROUD,atol=1.e-7)
 
 if __name__=='__main__':
     unittest.main()
