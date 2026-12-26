@@ -743,6 +743,11 @@ def head_piece(faces=1900):
     c = B.mean(1)
     B = B[(np.abs(head.whole(c)+LINE) < .06) & (inner(c) < .25)]
     lining(M, B)
+    # and under the crown: seen level, from the scaffold or the giant's knee, the sky stood in the joints along the back
+    B = form.skin(lambda P: np.maximum(head.whole(P)+LINE, 5.3-P[:, 2]), (-3.2, -6.7, 5.), (3.2, 9.2, 9.4), .13, 1100)
+    c, n = B.mean(1), np.cross(B[:, 1]-B[:, 0], B[:, 2]-B[:, 0])
+    B = B[(np.abs(head.whole(c)+LINE) < .06) & (n[:, 2] > .15*np.linalg.norm(n, axis=1))]
+    lining(M, B)
     teeth(M)
     palate(M)
     rim(M)
@@ -778,7 +783,7 @@ def head_piece(faces=1900):
                 q = q[::-1]
             M.quad(STONE, *q, None, k)
     M.poly(STONE, slit, None, .16)
-    unstretched(M)
-    unstretched(I)
+    unstretched(M, 1.9)
+    unstretched(I, 1.9)
     print("head", note, M.count, I.count)
     return dict(Head=M, HeadHall=I)
