@@ -4,7 +4,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 
 ## Built
 
-- 69 buildings in 127 lots and one ship to board. 123 street doors, each made for its opening. Neighbours that share a cell and its sheets are one model (`kits/core/lite/join.py`).
+- 72 buildings in 134 lots, and one ship to board. 123 street doors, each made for its opening. Neighbours that share a cell and its sheets are one model (`kits/core/lite/join.py`).
 - The curtain with its pylons and three gates, the claims stair, the palace, the Velothi shrine court with its bridge and pool, the merchants' hall, the old keep, the cistern and the stele.
 - The stone market and its low quay, the stilt row, the grain yard, the island with its quays, cranes and houses, and the bridge with stairs down to the stilt deck.
 - The toll road, the south road and the flooded rice beds cut into the land. Fort Thornmoth is made by its own session on `build/fort-thornmoth`; the road to it ends at `fort-road.fort-end` in `draft/spots.json`.
