@@ -93,6 +93,16 @@ class Ysan(unittest.TestCase):
         self.assertTrue(form.even(T, T[..., :2]))
         self.assertFalse(form.even(T, T[..., :2]*(1, .05)))
 
+    def test_a_rope_round_a_stone_lies_on_it(self):
+        """The slings of the drawn stone once stood off its top and turned square corners in the air, and read as rods."""
+        from stock import mesh, strap
+        M = mesh.Mesh()
+        strap(M, (0, 0, 0), .96, 1.05, 2, .022)
+        P = np.concatenate([v[0].reshape(-1, 3) for v in M.merged().values()])
+        off = np.maximum(abs(P[:, 1])-.48, abs(P[:, 2])-.525)
+        self.assertLess(off.max(), .022*1.8)
+        self.assertGreater(np.hypot(.48-abs(P[:, 1]), .525-abs(P[:, 2])).min(), .02)       # it bends over the arris, and turns no square corner
+
     def test_two_doors_with_partners(self):
         doors = read("interactions.json")
         self.assertEqual({d["id"]: d["partner"] for d in doors}, {"ysan/last-arch": "ysan/hall/slab", "ysan/seat-lid": "ysan/hall/shaft"})

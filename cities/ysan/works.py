@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from stock import SEA, FIBRE, PAVE, ROPE, RUBBLE, SLAB, STONE, WET, WOOD, beam, block, craft, mesh, rand, spin, tone
+from stock import SEA, FIBRE, PAVE, ROPE, RUBBLE, SLAB, STONE, WET, WOOD, beam, block, craft, mesh, rand, spin, strap, tone
 
 DECK, HALF, BATTER, BED = 1.25, 2.5, .10, -5.4       # over the water; half its width; the sides' lean; the foot of the stone
 HOLLOW = (6.6, 8.3, .12, 1.02, 1.25)                  # the hollow in the root's south side: x0, x1, floor, head, depth
@@ -173,7 +173,7 @@ def hoist():
     block(M, (c-.55, -2.35, DECK-.02), (c+.55, -1.45, DECK+.42), R, tone(R, .74))
     M.solid((c, -1.9, DECK+.2), (1.1, .9, .44))
     craft.rope(M, craft.sag(head+(0, -.1, .1), anchor+(0, 0, .3), .12, 14), .028, ROPE, sides=5)
-    craft.turns(M, anchor+(0, 0, .02), (1, 0, 0), .92, .46, 5, .026, ROPE)
+    strap(M, anchor+(0, 0, .02), .90, .44, 3, .026, worn=.035)
     # block and fall, and the stone that is going aboard
     z = DECK+2.05
     beam(M, head+(0, .02, -.30), head+(0, .02, -.72), .20, .13, R)
@@ -184,7 +184,7 @@ def hoist():
     for dx in (-.38, .38):
         for dy in (-.45, .45):
             craft.rope(M, [np.array([c, 3.77, z+1.05]), np.array([c+dx, 3.77+dy, z+.01])], .020, ROPE, sides=5, tail=False)
-        craft.turns(M, (c+dx, 3.77, z-.31), (1, 0, 0), .90, .66, 2, .022, ROPE)
+        strap(M, (c+dx, 3.77, z-.31), .86, .62, 2, .022, worn=.035)
     M.solid((c, 3.77, z-.31), (1.28, .86, .62))
     craft.rope(M, [head+(-.12, -.1, -.5), np.array([c-1.65, 1.75, DECK+1.1]), np.array([c-1.8, 1.55, DECK+.95])], .022, ROPE, sides=5)
     for dz in (0, .045, .09):       # the fall's tail, coiled on the deck

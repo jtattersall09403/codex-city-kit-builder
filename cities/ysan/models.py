@@ -15,6 +15,8 @@ from stock import HERE, mesh
 FILES = dict(giant=("form", "giant", "stone", "stock", "bands"), head=("form", "head", "stone", "stock", "bands", "works"), works=("works", "stock"), stacks=("stacks", "stock"), rig=("rig", "giant", "stock"), haul=("haul", "plan", "stock"), life=("life", "form", "giant", "head", "stock"), foot=("foot", "stacks", "plan", "form", "giant", "stone", "haul", "stock"))
 MAKE = dict(giant=stone.giant_pieces, head=stone.head_piece, works=works.pieces, stacks=stacks.pieces, rig=rig.pieces, haul=haul.pieces, life=life.pieces, foot=foot.pieces)
 
+SHARED = b"".join(p.read_bytes() for p in sorted((HERE.parents[1]/"kits"/"core"/"lite").glob("*.py")) if p.stem in ("craft", "mesh", "works"))       # a change of the shared makers remakes them too
+
 
 def pieces(want=None):
     d = HERE/"draft"/"maps"
@@ -23,7 +25,7 @@ def pieces(want=None):
     for k, files in FILES.items():
         if want and k not in want:
             continue
-        sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in files)+(HERE/"draft"/"heights.json").read_bytes()*(k in ("haul", "foot"))+repr(mesh.TILE).encode()).hexdigest()[:12]
+        sig = hashlib.sha1(b"".join((HERE/f"{f}.py").read_bytes() for f in files)+SHARED+(HERE/"draft"/"heights.json").read_bytes()*(k in ("haul", "foot"))+repr(mesh.TILE).encode()).hexdigest()[:12]
         f = d/f"{k}.pkl"
         old = pickle.loads(f.read_bytes()) if f.exists() else (None, None)
         if old[0] != sig:

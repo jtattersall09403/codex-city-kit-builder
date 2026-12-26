@@ -377,17 +377,17 @@
 "radius": 384.4
 },
 "ARGYsaHeadLife": {
-"triangles": 5041,
+"triangles": 5477,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre"
 ],
 "middle": [
-15.1,
-294.3,
-164.3
+-32.6,
+228.6,
+251.7
 ],
-"radius": 279.6
+"radius": 390.6
 },
 "ARGYsaHeadSteps": {
 "triangles": 432,
@@ -435,7 +435,7 @@
 "radius": 485.6
 },
 "ARGYsaJettyHoist": {
-"triangles": 2636,
+"triangles": 3052,
 "sheets": [
 "TsoIn_paving",
 "TsoIn_rubble",
@@ -445,10 +445,10 @@
 ],
 "middle": [
 350.0,
-39.2,
+39.0,
 247.8
 ],
-"radius": 762.0
+"radius": 761.9
 },
 "ARGYsaJettyRoot": {
 "triangles": 1214,
@@ -680,7 +680,7 @@
 "radius": 176.7
 },
 "ARGYsaScaffold": {
-"triangles": 5134,
+"triangles": 5390,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre",

@@ -195,6 +195,35 @@ def handshop():
     return M
 
 
+def hatch(M, R):
+    """The divers' way out through the empty eye is made like a doorway: two posts, a lintel and a sill of drift timber wedged in the hole, and its mat rolled up under the lintel."""
+    A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
+    u = form.unit(B-A)
+    side = form.unit(np.cross([0, 0, 1.], u))
+    c = A+u*1.72
+    wall = lambda o, d: on(lambda P: -head.socket(P), o, d, 3.)
+    ends = [wall(c, side*k) for k in (-1, 1)]
+    post = [e-side*k*.075 for e, k in zip(ends, (-1, 1))]
+    low, top = [wall(p, (0, 0, -1.)) for p in post], [wall(p, (0, 0, 1.)) for p in post]
+    head_ = min(t[2] for t in top)-.10
+    foot_ = max(q[2] for q in low)
+    for q, k in zip(low, (0, 1)):
+        craft.turned(M, q-(0, 0, .05), (0, 0, 1), [(0, .068), (head_-q[2]+.05, .056)], WOOD, f"b{k+1}", sides=7, col=.82)
+        craft.turns(M, (*q[:2], head_), (0, 0, 1), .15, .15, 3, .015, ROPE)
+    a, b = (np.array([*e[:2], head_])+side*k*.10 for e, k in zip(ends, (-1, 1)))
+    craft.turned(M, a, b-a, [(0, .062), (float(np.linalg.norm(b-a)), .054)], WOOD, "b4", sides=7, col=.86)
+    a, b = (np.array([*e[:2], foot_+.02])+side*k*.08 for e, k in zip(ends, (-1, 1)))
+    beam(M, a, b, .24, .09, R, col=.80, arris=.014)
+    a, b = (np.array([*q[:2], head_-.155])-side*k*.10 for q, k in zip(low, (-1, 1)))
+    craft.rope(M, [a+(b-a)*t for t in (0, .33, .66, 1)], .085, ROPE, "thatch", sides=8, col=.80)
+    n = np.cross(form.unit(b-a), [0, 0, 1.])
+    for t in (.18, .5, .82):       # tied up to the lintel: each cord goes round the two of them, drawn tight
+        c = a+(b-a)*t
+        w = np.array([(q*math.cos(k), z+q*math.sin(k)) for q, z in ((.092, 0), (.066, .155)) for k in np.linspace(0, math.tau, 9)[:-1]])
+        w = w[ConvexHull(w).vertices]
+        craft.rope(M, [c+n*y+(0, 0, z) for y, z in (*w, w[0])], .011, ROPE, sides=3, tail=False)
+
+
 def headlife():
     """At the head's lip and throat. The mat is drawn aside as they leave it by day."""
     M, R = mesh.Mesh(), rand("ysan head life")
@@ -223,6 +252,7 @@ def headlife():
         w = (bx-mid[0])*.705+mid[0]+.03
         ring = [np.array([(w[0]+w[-1])/2+(w[-1]-w[0]+.09)/2*np.sign(math.cos(a))*abs(math.cos(a))**.5, y0+(np.abs(by-y0).max()*.72+.035)*np.sign(math.sin(a))*abs(math.sin(a))**.5, h-.03*math.cos(a)]) for a in np.linspace(0, math.tau, 17)]
         craft.rope(M, ring, .016, ROPE, sides=4, tail=False)
+    hatch(M, R)
     # diving cords and floats, hung to dry on the teeth
     up = sorted([(r, t, w) for r, t, w in head.fangs() if r[0] > 0 and r[2] > 2. and r[1] < 7.6], key=lambda q: q[0][1])
     A = [np.array(r)*.62+np.array(t)*.38 for r, t, _ in up]

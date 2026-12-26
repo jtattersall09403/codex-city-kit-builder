@@ -29,6 +29,17 @@ PALE = np.array([1., .985, .95])
 WET = np.array([.50, .52, .42])
 
 
+def strap(M, at, w, h, n, r, worn=.07, col=1.):
+    """n turns of rope drawn tight round a squared stone, along x: the rope lies on each face and bends over the worn arris. at: the middle of the stone where
+    the rope goes, w and h: the stone's own width (y) and height (z). `craft.turns` is a stiff square sleeve: round a stone it stands off the arrises."""
+    a, b, k = w/2+r*.7, h/2+r*.7, worn
+    C = [(-a+k, b), (a-k, b), (a, b-k), (a, -b+k), (a-k, -b), (-a+k, -b), (-a, -b+k), (-a, b-k)]
+    for i in range(n):
+        x = (i-(n-1)/2)*r*2.05
+        ring = [np.asarray(at, float)+(x, y, z) for y, z in (*C, C[0])]
+        craft.rope(M, ring, r, ROPE, sides=5, col=col, tail=False)
+
+
 def block(M, lo, hi, R, col=1., wear=.022, show="nsewt", turn=None, mat=STONE, chip=0.):
     """A squared stone between two corners, its shown arrises worn off. show: the sides a walker can see (n s e w t b). chip: the chance that a corner is broken off."""
     lo, hi = np.array(lo, float), np.array(hi, float)

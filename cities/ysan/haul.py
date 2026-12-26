@@ -201,7 +201,7 @@ def raised():
         out = p/np.linalg.norm(p)
         L, w = R.uniform(.16, .42), R.uniform(.02, .04)
         va, vb = ROPE.v("reed", 0), ROPE.v("reed", .3)
-        g = np.array([.42, .52, .22])*R.uniform(.5, 1.)
+        g = np.array([.70, .86, .36])*R.uniform(.8, 1.3)
         a, c = b+out*.006, b+out*R.uniform(.012, .022)-(0, 0, L)       # it lies wet against the stone
         for P in ([a-q*w*.5, a+q*w*.5, a+(c-a)*.35+q*w, a+(c-a)*.35-q*w], [a+(c-a)*.35-q*w, a+(c-a)*.35+q*w, c+q*w*.15, c-q*w*.15]):
             M.quad(FIBRE, *P, [(0, va), (0, vb), (L/2, vb), (L/2, va)], g)

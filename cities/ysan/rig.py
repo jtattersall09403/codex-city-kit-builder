@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 import giant
-from stock import FIBRE, ROPE, WOOD, beam, block, craft, mesh, rand, tone  # noqa: F401
+from stock import FIBRE, ROPE, WOOD, beam, block, craft, mesh, rand, strap, tone  # noqa: F401
 
 X0, X1, X2, Y0, Y1 = 9.7, 11.15, 13.7, -6.6, 3.6
 LIFT = (5.0, 10.2)
@@ -120,7 +120,7 @@ def scaffold():
     block(M, s-(.55, .5, .45), s+(.55, .5, .45), R, tone(R, .9, 1.), show="nsewtb")
     M.solid(s, (1.1, 1., .9))
     for dx in (-.4, .4):
-        craft.turns(M, s+(dx, 0, 0), (0, 0, 1) if False else (1, 0, 0), 1.04, .94, 2, .022, ROPE)
+        strap(M, s+(dx, 0, 0), 1., .9, 2, .022, worn=.035)
         craft.rope(M, [top_+(0, 0, -.05), s+(dx, 0, .47)], .022, ROPE, sides=5, tail=False)
     del e
     return M
