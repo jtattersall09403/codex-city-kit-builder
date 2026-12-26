@@ -26,7 +26,7 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 
 | Item | Per cent | Missing to reach 90 | Commit |
 |---|---|---|---|
-| Lime walls | 90 | the same few broken shapes come back: more would need another sheet, and 24 is the limit | r48 |
+| Lime walls | 90 | the same few broken shapes come back: more would need another sheet, and 24 is the limit; no dark wedge runs up from a buried corner; every pier has a stone head and foot | r53 |
 | Great wall and towers | 90 |  | r48 |
 | Paving | 91 |  | r48 |
 | Doors | 90 | the plank door is plain, as a poor house's is | r48 |
@@ -41,12 +41,12 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Quays, piers and landings | 90 | six-sided capped posts, edge beams, stairs with stringers | r48 |
 | Field shelter and gate shed | 90 | straw with a ragged edge, closed behind | r48 |
 | Rice and field water | 90 | round clumps, stubble in the resting fields, grass over the water's edge | r48 |
-| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,183 | r48 |
+| Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,225 | r53 |
 | Faces turned away (`faces.seal`) | 92 | every face whose back is seen, near or from 160 m, is laid on both sides | r48 |
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
 | Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket; the bowl of a lamp and of a fire has an inside | r52 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | heaviest view 646,000 triangles and 234 joined draws, 25 lights; heaviest 25 squares 779,000 and 1,219 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,183 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r52 |
+| cost, by docs/cost.md | 90 | heaviest view 672,000 triangles and 242 joined draws, 25 lights; heaviest 25 squares 784,000 and 1,225 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,225 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.5 ms saved for 0.06 ms spent, so the triangles stay | r53 |
 
 ## Made pieces
 
@@ -70,7 +70,7 @@ Every piece was drawn close from the front, the side and the back this round, an
 | Stacked timber | 90 | end grain and bark on the logs | r48 |
 | Millstone | 90 |  | r48 |
 | Stone blocks | 90 |  | r48 |
-| Wall hangings: carpet, rope, trays, herbs, ladder | 90 | rope rings fourteen-sided, herbs face outward; one carpet pattern in five dyes, since a second would need room on a full sheet | r48 |
+| Wall hangings: carpet, rope, trays, herbs, ladder | 90 | rope rings fourteen-sided, herbs face outward; one carpet pattern in five dyes, since a second would need room on a full sheet; the hanks are long, bound and hang from their pegs | r53 |
 | Pail, broom, basket nest, mat rolls, brushwood, tiles, fallen jar | 90 |  | r48 |
 | Plant pot | 90 |  | r48 |
 | Stone bench and ferry bench | 90 |  | r48 |
@@ -99,7 +99,7 @@ Every piece was drawn close from the front, the side and the back this round, an
 | NineWay | 90 |  | r48 |
 | Petitioners | 90 |  | r48 |
 | WestRim | 90 | the game's own front bench, split logs, household wash, nets on a rack are rows for the intake | r48 |
-| RopeLane | 90 | three new ropes stretched along the wall, coils and nets below | r48 |
+| RopeLane | 90 | three new ropes stretched along the wall, coils and nets below; a reader still calls it plain: more goods are the game project's to set | r53 |
 | StepsWest | 90 | the game's own wall bench are rows for the intake | r48 |
 | CourtWest | 90 |  | r48 |
 | Votive | 90 |  | r48 |
@@ -117,14 +117,14 @@ Every piece was drawn close from the front, the side and the back this round, an
 | ShipQuay | 91 |  | r48 |
 | HideYard | 90 | the game's own hide frame, barrow are rows for the intake | r48 |
 | WestPost | 90 | the game's own wall bench are rows for the intake | r48 |
-| UpperPass | 90 |  | r48 |
+| UpperPass | 90 | piers finished | r53 |
 | PalaceReturn | 90 |  | r48 |
-| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design; every step ends in its lip | r52 |
+| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design; every step ends in its lip; no dark wedge on the tower; two readers still call it plain: the lane is a stair, its goods are the game project's to set | r53 |
 | EastWalk | 90 |  | r48 |
 | LowerRim | 91 |  | r48 |
 | PuntLane | 90 | the game's own traps and rope are rows for the intake | r48 |
 | YardCut | 90 | the game's own household wash, water cask are rows for the intake | r48 |
-| SaltSteps | 90 |  | r48 |
+| SaltSteps | 90 | piers finished | r53 |
 | WagonRest | 90 | the game's own feed, carter's things are rows for the intake | r48 |
 | OldMill | 90 | the game's own barrow, grain sacks are rows for the intake | r48 |
 | LowerPass | 90 |  | r48 |
@@ -145,6 +145,8 @@ Every one of the 57 city spaces and 27 wall, field, quay and ship views was draw
 
 The finer shapes are fitted after the goods are set down (`scene.fitted`), so no set of goods moved: `draft/dressing.json` and every `furnish.json` are the same to the byte as in the export of 2d736e6e.
 
+Then strangers read the pictures of the pieces that had changed. Three more faults came of it, cured everywhere at once: dark wedges on walls whose corners are buried under a stair (`lite/shade.py`, `risen`), rope that hung as round hoops (`wares.py`, `ropes`), and piers that were bare boxes (`shell.py`, `leaner`). Two pictures were still marked basic after their cure, Crown Lane and Rope Lane, by readers who marked both finished reference cities basic too; their marks are in `draft/seen.json` as they gave them.
+
 ## Left at 90
 
 Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. No hole, no missing side, nothing in the air and no blocked way is among them.
@@ -159,4 +161,4 @@ Small marks the lead's ruling leaves, picture by picture in `draft/seen.json`. N
 - Pots stand in rows along a few lanes.
 - Palms, round trees and the Hist are stand-ins for the game's own.
 - One carpet pattern in five dyes: the sheet is full.
-- `python kits/core/lite/walked.py thorn`: five findings are left of 27, all on the battered feet of houses, 20 cm wide and over half a metre high. Nobody can stand on one, and a solid for each wall would be some hundreds more blocks.
+- `python kits/core/lite/walked.py thorn`: five findings are left of 27, looked at again in the last build, all on the battered feet of houses, 20 cm wide and over half a metre high. Nobody can stand on one, and a solid for each wall would be some hundreds more blocks.
