@@ -1,5 +1,5 @@
 {
- "made_at": "8ea12debf2dd08cb31ea1c1d12658a025fa1fed6",
+ "made_at": "53dcf1d5d317acf79a18605ca1fdb0f53fbff59f",
  "files": {
   "LOD/meshes/Argonia/Thornmoth/ARGFtmBoatShed_lod_0.nif": {
    "bytes": 58060,
@@ -10,16 +10,16 @@
    "sha256": "b97fc9971218d0824d9e96e624b2fe56922292975b7499c00dad2c5b5e036360"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffCragN_lod_0.nif": {
-   "bytes": 16734,
-   "sha256": "c9c1533585074548a64f1b594517a98e5d5f5fe5ffb9b99ff4ac6f3a0ab3dbb3"
+   "bytes": 16644,
+   "sha256": "bf6de0feee244b522984f8e36cf52ee42a0307f5b9fda4433815b9b1e7283ebf"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffCragSW_lod_0.nif": {
    "bytes": 15875,
    "sha256": "ca093524ec07f4d033f0b0ded0274ae0be887820ce9f042c5a0ef635468bb27a"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffCragS_lod_0.nif": {
-   "bytes": 15958,
-   "sha256": "3d7a3536ce70a1b98ffec8eded4bdb524f732025a8b50f3dbb7db8334c29dfce"
+   "bytes": 16048,
+   "sha256": "a2f9296fa13d00c926a6f045cee591e9a0999dd57e96cd689e96d9cd1758fa04"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffShoreN_lod_0.nif": {
    "bytes": 8365,
@@ -34,8 +34,8 @@
    "sha256": "cdfb310ad379abcc5215ca337b731ff5b91bbe7cdb15f466e76537cd4b391356"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffTollS_lod_0.nif": {
-   "bytes": 11284,
-   "sha256": "016fb74fa284245160af347f749dfc2f12eed8b1ad0e77665040a9d2bf239cce"
+   "bytes": 11194,
+   "sha256": "168ba1f0093f9058fe7487b905eee1389e69d1692b13abd1afbd50ad89c72817"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmCliffToll_lod_0.nif": {
    "bytes": 14123,
@@ -134,12 +134,12 @@
    "sha256": "4d3c85716d656b210bf132de2db91799c15fe6f203ba5b027b6fc0dec7ce0db9"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmRootsSouth_lod_0.nif": {
-   "bytes": 2894,
-   "sha256": "4c89c8cc0ba4ac36bc9c35d0e9c74e0d090ec02866fe715b7a3d8c9f28952ee1"
+   "bytes": 2082,
+   "sha256": "18b4ffd58cb81f57e7e131fa59176f2d9db07e6620a05d7367a025b00d80116b"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmRootsWest_lod_0.nif": {
-   "bytes": 2827,
-   "sha256": "8aedcc7fa80af7ade4c0756117e1d84136c1feefd9ed90e4014f2de66cf7a6a4"
+   "bytes": 3145,
+   "sha256": "9290875c97e442354774923afa1370fddbfb3a9529022cf34867f3767304941c"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmToll_lod_0.nif": {
    "bytes": 77787,
@@ -154,16 +154,16 @@
    "sha256": "6373f89375233967edbe75380c2670ab9bf8ba9a40cb7c6c03d6e33696bc84e5"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmTowerLegion_lod_0.nif": {
-   "bytes": 33737,
-   "sha256": "2221b1ffb0c9b5c7164af133e1186ae2c3b4d6d96fcff1a89b6794df90b1997e"
+   "bytes": 33681,
+   "sha256": "b1b2f3cf204f1f8a158279dae03cd3b21c238aec830d2b79e19e8ac4d8ca9047"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmTowerSignal_lod_0.nif": {
    "bytes": 9427,
    "sha256": "0e3241f525bce887bbc95a0fd093ee23f0ba7a90f2a62c8848194f22400ce048"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmTowerWatch_lod_0.nif": {
-   "bytes": 38476,
-   "sha256": "9bf71db090949143aa890982bc6505b7494892a7119c13a620cd31810e6f73d0"
+   "bytes": 38420,
+   "sha256": "49e4c3032b34cdb9846f6b1698d811458ca811019cb44cc4ba4ced829c849b5b"
   },
   "LOD/meshes/Argonia/Thornmoth/ARGFtmWalkWorks_lod_0.nif": {
    "bytes": 34137,
@@ -446,24 +446,24 @@
    "sha256": "61857705c09104eef796d7ffc44bd3a5a7e5d3355fef32edf34ff70935c3ee6e"
   },
   "meshes/Argonia/Thornmoth/ARGFtmRootsEast.nif": {
-   "bytes": 113815,
-   "sha256": "114a1ed57c878ff53000c4a5691ad73b01dbca85e9d8c6193776bdf1ad008488"
+   "bytes": 114895,
+   "sha256": "f581fbbbe49cb3b862245da2c7cbfa985adf6ab4f988884aa75ceb9f03d4ce03"
   },
   "meshes/Argonia/Thornmoth/ARGFtmRootsNorth.nif": {
    "bytes": 91324,
    "sha256": "21ecaddc9633f1c42041175fb28e659fe1360b0b8e7c36b12971514b5ea551be"
   },
   "meshes/Argonia/Thornmoth/ARGFtmRootsSouth.nif": {
-   "bytes": 114652,
-   "sha256": "946bddfe381376408344ab619e64605d686413ae446816c8c5ecc293e6d90d4c"
+   "bytes": 113706,
+   "sha256": "f3ee154d2ae90e7ba6b21bbbf50bf992605a3cdbc3eed1c5d4347c709a72b467"
   },
   "meshes/Argonia/Thornmoth/ARGFtmRootsTower.nif": {
    "bytes": 100672,
    "sha256": "3ecd187ed3eb687aad0afd06efc465cff4aa137ffffa29eb5211f56b09e6cc49"
   },
   "meshes/Argonia/Thornmoth/ARGFtmRootsWest.nif": {
-   "bytes": 128901,
-   "sha256": "7e95495c463915c20a29655f9314b5da0806440c44845cdff1d05dfa4291610e"
+   "bytes": 131797,
+   "sha256": "948e8624c39e3a7549b5dc489cab2b6f046affd2283b07a5906e4b664702d48a"
   },
   "meshes/Argonia/Thornmoth/ARGFtmSacks.nif": {
    "bytes": 19057,
