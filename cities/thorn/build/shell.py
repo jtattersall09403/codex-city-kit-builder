@@ -450,7 +450,9 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     if kind in ('gable', 'hip'):
         for a, b in ridges(Q, gables, over, sec, top, (0., R*.4, R*.75, R+1) if kind == 'gable' else None):
             if math.dist(a, b) > .3: m.beam('tile', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .3, .2, .9, ends=True)
-        for i in gables: finial(m, Q, i, gables, over, sec, top, st)
+        for i in gables:
+            finial(m, Q, i, gables, over, sec, top, st)
+            if kind == 'gable' and st in ('tile', 'timber'): framed(m, Q, i, gables, over, sec, top)
     if kind == 'barrel':          # a glazed ridge between two spires
         for a, b in ridges(Q, gables, over, sec, top):
             if math.dist(a, b) > .6: m.beam('trim', np.add(a, (0, 0, .05)), np.add(b, (0, 0, .05)), .26, .2, 1., TRIM['gold'][:2])
@@ -479,6 +481,26 @@ def eaves(Q, T):
         p = p.buffer(-.02, join_style=2).buffer(.02, join_style=2)          # not the hair-thin strip where wall and outline are one
         for t in sh.get_parts(sh.constrained_delaunay_triangles(p)): q = np.array(sh.orient_polygons(t).exterior.coords)[:3, :2]; out.append(q)
     return out
+
+
+def under(Q, i, gables, over, sec):
+    """How high the roof stands over gable i at each distance along it, by the roof's own rule (`lite.parts.roof`)."""
+    n = len(Q); o = inset(np.asarray(Q, float), [-over*(.6 if k in gables else 1) for k in range(n)]); E = [(o[k], o[(k+1) % n]-o[k]) for k in range(n) if k not in gables]; a = np.array(Q[i]); u = np.array(Q[(i+1) % n])-a; u = u/np.hypot(*u)
+    return lambda s: float(sec(max(0., min((a+u*s-p) @ [-e[1], e[0]]/np.hypot(*e) for p, e in E))))
+
+
+def framed(m, Q, i, gables, over, sec, top):
+    """The timber frame goes on up into a gable: studs to the rafters, a collar across them, a brace each side of the king post. Bare, a wide gable is one blank sheet over the lane."""
+    a, b = Q[i], Q[(i+1) % len(Q)]; L = float(np.hypot(*(b-a))); roof_ = under(Q, i, gables, over, sec); X = np.linspace(0, L, 121); H = np.array([roof_(x) for x in X])-.30; peak, c = H.max(), float(X[H > H.max()-.01].mean())
+    if L < 3. or peak < 1.: return
+    f = Face([*a, top], [*b, top], [*a, top+1], [*b, top+1]); y = peak*.52; low = lambda s: min(roof_(s-.12), roof_(s+.12))-.30; use = X[H > y-.14]; rail(m, f, use[0], use[-1], y, .18, .08)
+    for g in (-1, 1):
+        room = c if g < 0 else L-c; n = max(1, round(room/2.1)); w = room/n
+        for k in range(0 if g > 0 else 1, n):
+            s = c+g*k*w
+            if low(s) > .5: strip(m, f, s, 0, low(s), .2)
+        p, q = f.at(c+g*min(w, room-.4), .1, .045), f.at(c+g*.12, y-.1, .045)
+        if np.linalg.norm(p-q) > .8 and roof_(c+g*min(w, room-.4)) > .4: m.beam('wood', p, q, .09, .17, .85, up=f.out)
 
 
 def finial(m, Q, i, gables, over, sec, top, st):

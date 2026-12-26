@@ -23,6 +23,11 @@ def outside(p, n):
     import scene; q = np.array([p+n*o for o in (.5, 2.2)]); return float(max(scene.height(*q.T).min(), .4))
 
 
+def banked(p, n, u):
+    """The highest the ground stands against or just before a blind arch."""
+    import scene; q = np.array([p+n*o+u*x for o in (.1, .8, 1.6) for x in (-1.9, 0, 1.9)]); return float(scene.height(*q.T).max())
+
+
 def runs():
     """Stretches of wall between towers, with their crest and feet."""
     P = line(); out = []
@@ -85,7 +90,7 @@ def run(r, coarse=False):
     ground = max(outside(a+(b-a)*t, n) for t in (.2, .5, .8)); y0 = max(1.0, ground-f0+.3)
     for j in range(bays):
         s = L/2+(j-(bays-1)/2)*6.2
-        if (r['i']+j) % 2 == 0 and H-y0 > 7:
+        if (r['i']+j) % 2 == 0 and H-y0 > 7 and banked(a+(b-a)*(s/L), n, (b-a)/L) < f0+y0+.05:          # a blocked arch with its foot under the bank reads as sunk
             o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[3.6/TILE['ashlar'], 4.4/TILE['ashlar']], backmat='ashlar', inner=.6, col=.72); band(m, F, o, .35, .1, 'ashlar', (0, .12))
         else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0); piers.append(s+1.6)
     walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
@@ -183,15 +188,14 @@ def ring(m, F, a, b):
 
 
 def crest(span):
-    """Gilded wings: the palace's and gates' finial. Three stepped feathers each side of a pierced head."""
-    m = Mesh(); s = span/2; t = .16*max(1, span/5)
-    m.box('gilt', (0, 0, 0), (s*.34, t*2.2, s*.34), 0, 1., .7, 'b'); m.box('gilt', (0, 0, s*.34), (s*.2, t*1.6, s*.26), 0, 1., .5, 'b')
+    """Gilded wings: the palace's and gates' finial. Four feathers each side of a turned head, each a blade with a ridge down it, thin at its edges, swept up to a rounded tip."""
+    m = Mesh(); s = span/2; t = .16*max(1, span/5); m.lathe('gilt', (0, 0, -.04*s), [(.20*s, 0), (.21*s, .07*s), (.13*s, .13*s), (.17*s, .28*s), (.14*s, .42*s), (.05*s, .54*s), (.0, .74*s)], 8)
+    T = np.array([0, .3, .6, .82, 1.]); wide = np.array([.62, 1., .92, .66, .10])
     for g in (-1, 1):
-        for k, (x0, x1, z0, z1, h) in enumerate([(.1, 1., .30, .58, .17), (.1, .8, .16, .36, .14), (.1, .58, .04, .16, .12)]):
-            q = np.array([(x0, z0), (x1*.72, z0+(z1-z0)*.45), (x1, z1), (x1*.95, z1+h), (x1*.66, z0+(z1-z0)*.45+h*1.05), (x0, z0+h)])*s
-            fr = [np.array([g*x, -t/2, z]) for x, z in q]; bk = [p+[0, t, 0] for p in fr]
-            fr_, bk_ = (fr, bk[::-1]) if g > 0 else (fr[::-1], bk); m.poly('gilt', fr_); m.poly('gilt', bk_)
-            for i in range(6): j = (i+1) % 6; m.quad('gilt', *( (bk[i], bk[j], fr[j], fr[i]) if g < 0 else (fr[i], fr[j], bk[j], bk[i]) )) if False else m.quad('gilt', *((fr[j], fr[i], bk[i], bk[j]) if g > 0 else (fr[i], fr[j], bk[j], bk[i])))
+        for x1, z0, z1, b, y in ((1., .27, .74, .095, 0.), (.86, .19, .50, .085, .30), (.70, .11, .30, .075, -.30), (.52, .04, .14, .065, 0.)):
+            C = np.stack([(.06+(x1-.06)*T), z0+(z1-z0)*T**1.9], 1)*s; d = np.gradient(C, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); n = np.stack([-d[:, 1], d[:, 0]], 1); h = (b*wide*s)[:, None]; th = t*.62*(1-.55*T)
+            up, lo, mid = C+n*h, C-n*h, C+n*h*.15; P = np.array([[(g*up[i, 0], y*t, up[i, 1]), (g*mid[i, 0], y*t-th[i], mid[i, 1]), (g*lo[i, 0], y*t, lo[i, 1]), (g*mid[i, 0], y*t+th[i], mid[i, 1]), (g*up[i, 0], y*t, up[i, 1])] for i in range(5)])
+            m.grid('gilt', P, np.stack(np.broadcast_arrays(np.linspace(0, .5, 5)[None], (C[:, 0]/2)[:, None]), -1), np.array([1.1, .92, .6, .8, 1.1])[None]*np.ones((5, 1)), False, g > 0)
     return m
 
 
