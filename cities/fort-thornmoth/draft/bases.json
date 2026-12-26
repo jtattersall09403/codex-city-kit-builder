@@ -238,12 +238,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmHouse_MothArms_0.nif",
   "obnd": [
-   -271,
+   -253,
    -281,
    0,
-   270,
+   253,
    281,
-   431
+   420
   ]
  },
  "ARGFtmDoor": {
@@ -329,10 +329,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmHouse_MothBond_1.nif",
   "obnd": [
-   -323,
+   -306,
    -281,
    0,
-   323,
+   305,
    281,
    437
   ]
@@ -862,11 +862,11 @@
   "sig": "STAT",
   "model": "Argonia\\Thornmoth\\ARGFtmToll.nif",
   "obnd": [
-   -1704,
-   -905,
+   -1697,
+   -927,
    -1,
-   1704,
-   904,
+   1697,
+   927,
    743
   ]
  },

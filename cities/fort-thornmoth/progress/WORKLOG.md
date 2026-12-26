@@ -126,18 +126,20 @@ The fifth found nothing broken, but three in a row took the oars for brooms; the
 
 Ten pictures still stand as basic: `court`, `mending`, `tollbank`, `tollside`, `tollface`, `tollsface`, `shore`, `MothBond_hearth`, `oars` and `gatefoot`. They are written with their findings in `draft/seen.json`; the main ones are under "Left at 90". They were not taken further: the round was for the solids, the tests and the built-in pieces, and the fort has 280 triangles left for the rest.
 
-**5. Reported at the end, not taken up.** Another session sent ten more faults, seen on the export of 7a2c6ab3. The order for this round was the three points above "and nothing more", so they are listed for the owner to give out. None has been checked on the present models.
+**5. The ten faults read on the export of 7a2c6ab3, settled on 25 December.** Each was tested on the drawn triangles of the built scene (edges through faces, and rays from where a person stands) before and after.
 
-1. Toll: the roofs of the booth and the notice board run through each other; the north brazier stands in the booth, the hanging mat cuts its bowl; roots of `RootsEast` run through both roofs.
-2. `GateWest`, west wall, `GateEast`: sky through slits between the facing stones beside the arch.
-3. `MusterRoof`: posts and lashings come through the thatch.
-4. The forge: corners of both neighbours' roofs stab into its roof.
-5. `WalkWorks`: the middle strut hangs into the gate's opening; the handrail runs past its last post.
-6. `CourtWorks`: the hitching rail's bars run half their length past the last post.
-7. `GateWest`'s vault and jambs, the forge's side walls: the stone's picture is smeared.
-8. Door and window surrounds round the yard stand off the wall and leave slits.
-9. `Brazier`: the far side of the bowl may not be drawn.
-10. The niche in the north range may be open to the wall behind it and under its sill.
+| Fault | What it was | Now |
+| --- | --- | --- |
+| Toll: the two roofs meet, roots in both | not so: 0 crossings, the roofs are half a metre apart | as it was |
+| Toll: the north bowl in the booth | true | the booth stands 0.9 m north, the bowl 1 m nearer the gate, clear of booth, gate and root: 0 crossings |
+| Gate and wall: sky through slits | true: a walled-up hole ended on the line of its wall, and a surround stood 4 to 10 cm off it | the filling laps the wall by 4 cm (`fill`), and an opening's reveal begins at its surround's face (`opening`, `proud`): 0 of 41,766 rays |
+| Muster roof: posts through the thatch | true | lower post heads, narrower lashings, a thicker first course: 0 of 688 parts bare |
+| Forge: the neighbours' roofs in its roof | true | its roof ends on its posts (`leanto`, `verge`) and the two eaves stop short there: 0 crossings |
+| Walk: struts in the air and in the gate's opening | true | each springs from the face of the wall or gatehouse, none over the opening |
+| Hitching rail: no first post | true, in every `rail` | the first post stands |
+| Smeared stone in the gate and the forge | not so: no stone face is drawn out more than two to one | as it was |
+| The bowl's far side not drawn | not so: the bowl is closed | as it was |
+| The niche open behind | not so: 0 of 7,520 rays | as it was |
 
 ## Studies
 

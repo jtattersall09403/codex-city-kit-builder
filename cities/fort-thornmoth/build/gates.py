@@ -76,10 +76,10 @@ def east():
     for k in range(4):          # the captain's room over the road: low, shuttered in reed, one window lit toward the city
         a_, b_ = s_[k], s_[(k+1) % 4]; F = Face([*a_, z0], [*b_, z0], [*a_, z1], [*b_, z1]); hs = []; tn = weather(z0-9, z1); at = {0: (.13, .33, .5, .67, .87), 1: (.5,), 2: (.2, .5, .8), 3: ()}[k]
         for i, x in enumerate(at):
-            lit = k == 0 and i == 1; o_ = outline('round', F.L*x, .85, .9, 1.4, 2); hs.append(o_); opening(m, F, o_, .3, 'ashlar', rect=lambda uv, l=lit: cell(OPEN['win_grille'], uv)); lit or unlit(m); band(m, F, o_, .17, .05, 'ashlar', (0, .08))
+            lit = k == 0 and i == 1; o_ = outline('round', F.L*x, .85, .9, 1.4, 2); hs.append(o_); opening(m, F, o_, .3, 'ashlar', rect=lambda uv, l=lit: cell(OPEN['win_grille'], uv), proud=.05); lit or unlit(m); band(m, F, o_, .17, .05, 'ashlar', (0, .08))
             if not lit and (k, i) in ((0, 0), (0, 3), (2, 1)): tilt(m, F, F.L*x, .85)
         if k == 3:          # the small door from the wall walk
-            s = float((P(-w-.3, -1.24, 0)[:2]-a_)@((b_-a_)/F.L)); o_ = outline('round', s, 0., .98, 2.02, 4); hs.append(o_); opening(m, F, o_, .3, 'ashlar', back=False); band(m, F, o_, .2, .06, 'ashlar', (0, .1)); q_ = F.at([s-.5, s+.5, s+.5, s-.5], .012, [.05, .05, -.35, -.35]); m.quad('ashlar', *q_, None, .7); DOOR.append((F.at(s, 0, -.12), F.yaw())); o2 = outline('round', F.L-1.0, .95, .7, 1.2, 2); hs.append(o2); opening(m, F, o2, .3, 'ashlar', rect=lambda uv: cell(OPEN['dark'], uv)); band(m, F, o2, .15, .05, 'ashlar', (0, .08))
+            s = float((P(-w-.3, -1.24, 0)[:2]-a_)@((b_-a_)/F.L)); o_ = outline('round', s, 0., .98, 2.02, 4); hs.append(o_); opening(m, F, o_, .3, 'ashlar', back=False, proud=.06); band(m, F, o_, .2, .06, 'ashlar', (0, .1)); q_ = F.at([s-.5, s+.5, s+.5, s-.5], .012, [.05, .05, -.35, -.35]); m.quad('ashlar', *q_, None, .7); DOOR.append((F.at(s, 0, -.12), F.yaw())); o2 = outline('round', F.L-1.0, .95, .7, 1.2, 2); hs.append(o2); opening(m, F, o2, .3, 'ashlar', rect=lambda uv: cell(OPEN['dark'], uv), proud=.05); band(m, F, o2, .15, .05, 'ashlar', (0, .08))
         skin(m, F, hs, tn, step=5, rows=()); quoins(m, F, (0, 1), 0, F.H, r); corbels(m, F, z0, (s-.9, s+.9) if k == 3 else None)
         if k != 3: v = [F.at(x, .60+j, .08) for x, j in ((-.08, 0), (F.L+.08, 0), (F.L+.08, .16), (-.08, .16))]; m.quad('ashlar', *v, None, .95)
     m.poly('ashlar', np.column_stack((s_[::-1], np.full(4, z0))), None, .4); cap(m, s_, z1, .85, .56); m.solid(P(0, (OUT+IN_)/2+.0, z0+1.4), (2*w+.55, OUT-IN_+.55, 2.7), SIDES[1][3])
@@ -127,9 +127,9 @@ def toll():
         trunk(m, [*(q0-o*.15), z+h], [*(q1-o*.15), z+h], .022, .022, 1.1, 5)
         for j in range(5): s = .24+.34*j+.04*((i+j) % 2); l = .22+.05*((j*3+i) % 4); a_ = np.array([*(q0+v*s-o*.17), z+h]); craft.rope(m, [a_, a_-[0, 0, l*.5], a_-[0, 0, l]], .011, ROPE, sides=3, tail=False); trunk(m, a_-[0, 0, l-.02], a_-[0, 0, l+.07], .016, .009, 2.4, 4, cap=False)
     quad = np.array([q0-v*.3+o*.35, q1+v*.3+o*.35, q1+v*.3-o*.6, q0-v*.3-o*.6]); quad = quad if turn2(quad[1]-quad[0], quad[2]-quad[0]) > 0 else quad[::-1]; thatched(m, quad, z+2.12, lambda x: x*.7, .12, (), .5, .5, .10, seed=3, hips=False)
-    A = np.array([-222.35, -31.2]); z = height(*A)+.0; X = [(-223.0, -32.4), (-223.0, -29.8), (-221.3, -29.8), (-221.3, -32.4)]          # the guard's shelter against the gate's pier
+    A = np.array([-222.35, -30.3]); z = height(*A)+.0; X = [(-223.0, -31.5), (-223.0, -28.9), (-221.3, -28.9), (-221.3, -31.5)]          # the guard's shelter against the gate's pier
     for x, y_ in X: trunk(m, (x, y_, z-.4), (x, y_, z+2.35), .085, .075, .85, bend=.02); m.solid((x, y_, z+1.), (.2, .2, 2.4)); bind(m, (x, y_, z+2.12), (0, 0, 1), .2, 4, .018)
-    canes(m, X[1], X[2], z-.1, 2.0, seed=5); matting(m, X[2], (-221.3, -30.9), z+.55, 1.3, seed=5); thatched(m, np.array([X[0], X[3], X[2], X[1]]), z+2.25, lambda x: 1.35*math.sin(min(x/1.3, 1)*1.4), .42, (), .5, .5, .13, seed=9); boards(m, (-222.95, -30.35), (1, 0), (0, 1), 1.55, .42, z+.5, .2, .06, .9, 4); [trunk(m, (x, -30.14, z-.2), (x, -30.14, z+.45), .06, .06, .8, 5) for x in (-222.6, -221.75)]; m.solid((-222.15, -30.14, z+.25), (1.5, .4, .55))
+    canes(m, X[1], X[2], z-.1, 2.0, seed=5); matting(m, X[2], (-221.3, -30.0), z+.55, 1.3, seed=5); thatched(m, np.array([X[0], X[3], X[2], X[1]]), z+2.25, lambda x: 1.35*math.sin(min(x/1.3, 1)*1.4), .2, (), .5, .5, .13, seed=9); boards(m, (-222.95, -29.45), (1, 0), (0, 1), 1.55, .42, z+.5, .2, .06, .9, 4); [trunk(m, (x, -29.24, z-.2), (x, -29.24, z+.45), .06, .06, .8, 5) for x in (-222.6, -221.75)]; m.solid((-222.15, -29.24, z+.25), (1.5, .4, .55))
     return m
 
 

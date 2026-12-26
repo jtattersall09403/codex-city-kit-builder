@@ -17,7 +17,7 @@ def assemble(shaded=True, dressed=True):
     p.piece('Flue', fittings.flue()); [p.put('Flue', q, yaw, 1., 'fort') for q, yaw in FLUES]
     [p.world('GateLeaves'+k, gates.LEAVES[i], 'FortThornmoth|Fort'+k) for i, k in ((1, 'E'), (3, 'W'))]
     at, yaw = gates.DOOR[0]; p.put('Door', at, yaw, (.82, 1., .91), 'MothCaptain|MothCaptain.gate.door')
-    for i in (1, 3): a, u, n, y = SIDES[i]; [p.put('Brazier', (*(a+u*(20+g*4.0)+n*3.3), Z-.02), 0., 1., 'fort') for g in (-1, 1)]
+    for i in (1, 3): a, u, n, y = SIDES[i]; [p.put('Brazier', (*(a+u*(20+(2.0 if (i, g) == (1, 1) else g*4.0))+n*3.3), Z-.02), 0., 1., 'fort') for g in (-1, 1)]          # the toll's north bowl stands clear of the guard's thatch and of the root beside it
     o, h = river.build(hill.height); [p.world(k, m, 'river') for k, m in o.items()]; [p.put(*q, 'river') for q in h]
     clear = sh.union_all([bluff.QUAYS.buffer(1.2), sh.box(-219, -25.5, -205.8, -13), sh.LineString(bluff.ROAD).buffer(3.4), sh.LineString(bluff.TOLL).buffer(3.4), sh.box(X0-1, Y0-1, X1+1, Y1+1), sh.box(-196, -31.5, -187, -26.5), sh.box(-194, -24, -177, -20)]); bluff.place(p, hill.height, clear)
     import outworks, mending; outworks.build(p); p.world('CoveredWay', mending.reedway(), 'river'); lie = mending.Lie(np.concatenate(bluff.ROCKS), hill.height); [p.world(k, m, 'fort') for k, m in mending.roots(lie).items()]

@@ -7,6 +7,7 @@ from masons import *
 from fittings import *
 from lite import climber
 
+IN_GATE = -T-.5                                                           # the gatehouse's inner face, out from the wall's outer foot (gates.IN_)
 IN, H = .62, 6.3                                                         # the battlement's inner face from the outer foot; its head over the yard
 LOOK = climber.Look(cells=skins.LEAVES, leaf='leaf', stem='spar', flower=.05, size=1.24, full=.60, fine=False)
 
@@ -71,7 +72,8 @@ def link(m, side, s0, s1, d0, d1, z=WALK, rails=(1,), post=True, seed=0, drop=0.
     a, u, n, y = SIDES[side]; P = P_(side); boards(m, P(s0, d0, 0), u, -n, s1-s0, d1-d0, z, .28, .07, .92, seed); N = max(2, round((s1-s0)/2.6)+1)
     for s in np.linspace(s0+.25, s1-.25, N):
         trunk(m, P(s, d0-.25, z-.16), P(s, d1+.22, z-.16), .085, .08, .8)
-        if post: trunk(m, P(s, d1-1.25, z-1.45), P(s, d1-.03, z-.2), .065, .06, .75, 5, cap=False)
+        face = -IN_GATE if abs(s-20) < 4.4 else T          # the gatehouse stands further in than the wall
+        if post and abs(s-20) > 1.7+.35: trunk(m, P(s, face-.06, z-.3-(d1-face)), P(s, d1-.03, z-.2), .065, .06, .75, 5, cap=False)
     if 1 in rails: rail(m, [P(s0+.05, d1-.06, z), P(s1-.05, d1-.06, z)], .95, 2.2)
     m.solid(P((s0+s1)/2, (d0+d1)/2, z-.06), (s1-s0, d1-d0, .14), y); m.solid(P((s0+s1)/2, d1-.03, z+.5), (s1-s0, .08, 1.), y)
 

@@ -60,7 +60,7 @@ def shrine(m):
 
 def smith(m):
     """Between the bond house and the arms store: a tiled roof on river poles where the garrison's armour is mended."""
-    x0, x1 = -246.75, -243.25; a = np.array([x0, Y0+T]); leanto(m, a, np.array([1., 0]), np.array([0, 1.]), .1, x1-x0-.1, 5.0, Z, 4.1, 2.75, 'tile', 3); canes(m, (x0+.25, -52.6), (x0+.25, -49.4), Z, 1.9, seed=8); beam(m, (x0+.6, -53.05, Z+1.55), (x1-.6, -53.05, Z+1.55), .1, .14, .85); [m.lathe('metal', (x, -52.97, Z+1.42), [(.02, 0), (.02, .1)], 4, .7) for x in np.linspace(x0+.9, x1-.9, 5)]
+    x0, x1 = -246.75, -243.25; a = np.array([x0, Y0+T]); leanto(m, a, np.array([1., 0]), np.array([0, 1.]), .1, x1-x0-.1, 5.0, Z, 4.1, 2.75, 'tile', 3, verge=0.); canes(m, (x0+.25, -52.6), (x0+.25, -49.4), Z, 1.9, seed=8); beam(m, (x0+.6, -53.05, Z+1.55), (x1-.6, -53.05, Z+1.55), .1, .14, .85); [m.lathe('metal', (x, -52.97, Z+1.42), [(.02, 0), (.02, .1)], 4, .7) for x in np.linspace(x0+.9, x1-.9, 5)]
     import wares; y = -52.55; boards(m, (x0+.35, y-.36, 0), (1, 0), (0, 1), 1.75, .72, Z+.86, .24, .09, .95, 6); [beam(m, (x0+.35+a, y+b, Z), (x0+.35+a, y+b, Z+.78), .13, .13, .8) for a in (.12, 1.63) for b in (-.24, .24)]; boards(m, (x0+.42, y-.28, 0), (1, 0), (0, 1), 1.6, .56, Z+.26, .28, .05, .7, 8); m.solid((x0+1.22, y, Z+.45), (1.75, .72, .9))          # the mender's own bench, its shelf, what hangs over it
     m.add(wares.basket('salt', .22, .26), (x0+.8, y, Z+.28)); m.add(wares.coil(.2, 3), (x0+1.6, y, Z+.28)); [m.beam('metal', (x0+.6+i*.22, y-.1, Z+.90), (x0+.66+i*.22, y+.22-.05*i, Z+.90), .035, .03, .75) for i in range(4)]
     for i, x in enumerate(np.linspace(x0+.55, x0+1.95, 5)):          # tongs, hammers, a half-drawn blade

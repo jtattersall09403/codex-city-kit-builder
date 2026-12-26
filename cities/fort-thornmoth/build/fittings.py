@@ -30,9 +30,9 @@ def screen(m, a, b, z0, h0, h1=None, frame=True, col=1., post=.055, both=True, l
 def rail(m, pts, h=.95, every=2.):
     """A guard rail of river poles bound with rope."""
     P = np.array(pts, float)
-    for a, b in zip(P, P[1:]):
+    for i, (a, b) in enumerate(zip(P, P[1:])):
         n = max(1, round(np.linalg.norm(b-a)/every)); Q = a+(b-a)*np.linspace(0, 1, n+1)[:, None]
-        for q in Q[(0 if a is P[0] else 1):]: trunk(m, q-[0, 0, .2], q+[0, 0, h+.10], .05, .045, .85); bind(m, q+[0, 0, h], (0, 0, 1), .11, 3, .016)
+        for q in Q[(0 if i == 0 else 1):]: trunk(m, q-[0, 0, .2], q+[0, 0, h+.10], .05, .045, .85); bind(m, q+[0, 0, h], (0, 0, 1), .11, 3, .016)
         for z in (h, h*.52): trunk(m, a+[0, 0, z], b+[0, 0, z], .036, .032, .9, 5, bend=0)
 
 

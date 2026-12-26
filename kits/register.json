@@ -1558,7 +1558,8 @@
    ],
    "by": "Fort Thornmoth cloud session (docs/briefs/fort-thornmoth.md)",
    "repo": "kits",
-   "updated": "2026-12-24",
+   "cost": "147,997 triangles outside in 85 models and 12 sheets, 46 far models; 69,211 to 76,183 triangles in each of the four rooms",
+   "updated": "2026-12-25",
    "borrows": [
     {
      "file": "cities/thorn/build/coarse.py",

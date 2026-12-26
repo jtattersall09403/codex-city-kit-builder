@@ -24,7 +24,7 @@ Models and sheets go to `work/Thornmoth/Data`, in `Argonia\Thornmoth`, named `AR
 | --- | --- | --- |
 | Placements | 201, and 24 dressed things in `draft/outdoors` | 243 in four cells |
 | Models | 85, and 46 far models | 126, among them the pike stand and the oar rack of the yards |
-| Triangles | 148,769, and 952 in the yards' three made racks | 166,189 in the models; 69,211 to 76,183 a cell |
+| Triangles | 147,997, and 952 in the yards' three made racks | 166,189 in the models; 69,211 to 76,183 a cell |
 | Texture files | 25 for 12 sheets | none of their own: all are the outside's sheets |
 | Doors | 11: 9 entries and 2 gates that stand open | 12: the 9 entries' other sides and 3 iron gates |
 | Model files | 85 in `work/Thornmoth/Data`, 46 far ones in `work/Thornmoth/LOD` | 126 in `work/Thornmoth/Data`, folder `rooms` |

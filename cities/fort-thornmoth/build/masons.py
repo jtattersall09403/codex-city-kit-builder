@@ -56,6 +56,8 @@ def patch(f, s, y, w, t, r):
 
 
 def fill(m, f, o, tint, mat='rubble'):
+    """The stone in a walled-up hole, laid just proud and 4 cm over the wall round it: no light comes through the seam."""
+    o = np.array(sh.geometry.polygon.orient(Polygon(o).buffer(.04, join_style='mitre')).exterior.coords)[:-1]
     P = f.at(o[:, 0], o[:, 1], .02); m.poly(mat, P, f.uv(o[:, 0], o[:, 1], mat)+.37, tint(P)*np.array([1.25, 1.12, .95]))
 
 
@@ -117,7 +119,7 @@ def storey(m, q, z0, z1, r, arches=3, lit=(1,), w=.85, t=1.45):
     for k in range(4):
         a, b = q[k], q[(k+1) % 4]; f = Face([*a, z0], [*b, z0], [*a, z1], [*b, z1]); hs = []; tint = weather(z0-9, z1)
         for i in range(arches):
-            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'win_lattice'], uv)); band(m, f, o, .16, .045, 'ashlar', (0, .08))
+            o = outline('round', f.L*(i+.5)/arches+(0 if arches > 1 else 0), .72, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv, i=i: cell(OPEN['win_grille' if i in lit else 'win_lattice'], uv), proud=.045); band(m, f, o, .16, .045, 'ashlar', (0, .08))
         panel(m, f, 'bond', hs, tint=tint); quoins(m, f, (0, 1), 0, f.H, r)
         for h, e in ((-.02, .16), (.52, .07)): v = [f.at(x, h+c, d) for x, c, d in ((-e, 0, e), (f.L+e, 0, e), (f.L+e, .15, e), (-e, .15, e))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, h+.15), f.at(0, h+.15), None, .95); m.quad('ashlar', f.at(0, h), f.at(f.L, h), v[1], v[0], None, .45)
         n = f.out[:2]; y = f.yaw(); K = max(4, round(f.L/.95))
@@ -131,7 +133,7 @@ def shaft(m, c, h, top, taper, r, slits=(), foot=FOOT, mat='bond', lit=()):
     for k in range(4):
         f = Face([*q[k], foot], [*q[(k+1) % 4], foot], [*t[k], top], [*t[(k+1) % 4], top]); hs = []
         for i, (s, z) in enumerate(slits):
-            glow = (k, i) in lit; o = outline('round', f.L*s, z-foot, .8, 1.5, 3) if glow else slit(f.L*s, z-foot); hs.append(o); opening(m, f, o, .34, 'ashlar', rect=lambda uv, g=glow: cell(OPEN['win_grille' if g else 'dark'], uv)); band(m, f, o, .15, .04, 'ashlar', (0, .08), skipbase=False)
+            glow = (k, i) in lit; o = outline('round', f.L*s, z-foot, .8, 1.5, 3) if glow else slit(f.L*s, z-foot); hs.append(o); opening(m, f, o, .34, 'ashlar', rect=lambda uv, g=glow: cell(OPEN['win_grille' if g else 'dark'], uv), proud=.04); band(m, f, o, .15, .04, 'ashlar', (0, .08), skipbase=False)
         p = [patch(f, f.L*r.uniform(.3, .7), r.uniform(4.4, 5.6), r.uniform(1.2, 2.), r.uniform(.8, 1.4), r)] if r.random() < .6 and not any(z < Z+3.4 for _, z in slits) else []
         skin(m, f, hs+p, tint, mat, 3.4, (3.5, 4.5, 6., 9., 12.)); [fill(m, f, x, tint) for x in p]; quoins(m, f, (0, 1), 3., f.H, r)
     m.solid((*c, (foot+top)/2), (2*h-taper, 2*h-taper, top-foot)); return t
@@ -223,11 +225,11 @@ def gallery(m, a, u, n, s0, s1, H):
         for i in range(8): q_ = [P(s, E[i], w+2.0), P(s, E[i+1], w+2.0), P(s, E[i+1], w+2.05+hz[i+1]), P(s, E[i], w+2.05+hz[i])]; uv = [(E[i]/2, rv(0)), (E[i+1]/2, rv(0)), (E[i+1]/2, rv(hz[i+1])), (E[i]/2, rv(hz[i]))]; [m.quad('reed', *q_[::o], uv[::o], .8) for o in (1, -1)]
 
 
-def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
-    """A roof on river poles against a wall; n points away from the wall."""
+def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0, verge=.3):
+    """A roof on river poles against a wall; n points away from the wall. verge: how far it runs past its end posts' line."""
     P = lambda s, e, h: np.array([*(a+u*s+n*e), z+h]); L = s1-s0; N = max(2, round(L/2.6)+1); y = math.atan2(u[1], u[0])
     if mat == 'tile':
-        k = TILE[mat]; r_ = math.hypot(d+.4, hi-lo); q = [P(s0-.3, d+.4, lo-.1), P(s1+.3, d+.4, lo-.1), P(s1+.3, 0, hi), P(s0-.3, 0, hi)]; q = q if np.cross(q[1]-q[0], q[3]-q[0])[2] > 0 else [q[1], q[0], q[3], q[2]]; m.quad(mat, *q, [(0, 0), ((L+.6)/k, 0), ((L+.6)/k, r_/k), (0, r_/k)], [.72, .72, 1., 1.]); under = [v-[0, 0, .14] for v in q]; m.quad('wood', *under[::-1], None, .45)
+        k = TILE[mat]; r_ = math.hypot(d+.4, hi-lo); q = [P(s0-verge, d+.4, lo-.1), P(s1+verge, d+.4, lo-.1), P(s1+verge, 0, hi), P(s0-verge, 0, hi)]; q = q if np.cross(q[1]-q[0], q[3]-q[0])[2] > 0 else [q[1], q[0], q[3], q[2]]; m.quad(mat, *q, [(0, 0), ((L+2*verge)/k, 0), ((L+2*verge)/k, r_/k), (0, r_/k)], [.72, .72, 1., 1.]); under = [v-[0, 0, .14] for v in q]; m.quad('wood', *under[::-1], None, .45)
         for i, j in ((0, 1), (1, 2), (3, 0)): m.quad('spar', under[i], under[j], q[j], q[i], None, .8)
     for s in np.linspace(s0+.1, s1-.1, N):
         m.box('ashlar', P(s, d, -.1), (.42, .42, .34), y, .85, .85, 'b'); trunk(m, P(s, d, .2), P(s, d, lo-.02), .10, .09, .9, bend=.02); beam(m, P(s, 0, hi-.32), P(s, d+.3, lo-.18), .11, .14, .75); bind(m, P(s, d, lo-.22), (0, 0, 1), .22, 4, .018); m.solid(P(s, d, lo/2), (.25, .25, lo), 0.)
@@ -235,9 +237,9 @@ def leanto(m, a, u, n, s0, s1, d, z, hi, lo, mat='tile', seed=0):
         if s0-.05 < s+g*.62 < s1+.05: beam(m, P(s, d, lo-.80), P(s+g*.62, d, lo-.17), .085, .085, .78)
     if N == 2: [m.box('ashlar', P(s, d, lo-.52), (.36, .34, .36), y, .85, 1.12, '') for s in (s0-.12, s1+.12)]
     if mat == 'tile':          # the round cover tiles, seen from below as a row of ends past the eave; the two outermost run up the verge
-        dn = P(0, d+.4, lo-.1)-P(0, 0, hi); up = np.cross(np.array([*u, 0.]), dn/np.linalg.norm(dn)); up *= np.sign(up[2]); W = np.array([*u, 0.]); n_ = max(2, round((L+.6)/.26)); g = np.random.default_rng(seed)
+        dn = P(0, d+.4, lo-.1)-P(0, 0, hi); up = np.cross(np.array([*u, 0.]), dn/np.linalg.norm(dn)); up *= np.sign(up[2]); W = np.array([*u, 0.]); n_ = max(2, round((L+2*verge)/.26)); g = np.random.default_rng(seed)
         for i in range(n_+1):
-            s = s0-.3+(L+.6)*i/n_; e1 = d+.47+g.uniform(-.015, .02); e0 = 0. if i in (0, n_) else d-.55; at = lambda e: P(s, e, hi)+[0, 0, dn[2]*e/(d+.4)]; A = np.linspace(0, math.pi, 5); R = .085; ring = lambda e, k=1.: [at(e)+W*math.cos(t)*R*k+up*(math.sin(t)*R*k-.01) for t in A]; c = g.uniform(.72, 1.0); Lh = (e1-e0)/TILE[mat]
+            s = s0-verge+(L+2*verge)*i/n_; e1 = d+.47+g.uniform(-.015, .02); e0 = 0. if i in (0, n_) else d-.55; at = lambda e: P(s, e, hi)+[0, 0, dn[2]*e/(d+.4)]; A = np.linspace(0, math.pi, 5); R = .085; ring = lambda e, k=1.: [at(e)+W*math.cos(t)*R*k+up*(math.sin(t)*R*k-.01) for t in A]; c = g.uniform(.72, 1.0); Lh = (e1-e0)/TILE[mat]
             m.grid(mat, np.array([ring(e0), ring(e1)]), np.array([[(.02+.10*j/4, v) for j in range(5)] for v in (0, Lh)]), c, True, float(np.cross(ring(e1)[2]-ring(e0)[2], ring(e0)[3]-ring(e0)[2])@up) > 0); lip, hole = ring(e1), ring(e1, .74)
             for j in range(4): f = [lip[j], lip[j+1], hole[j+1], hole[j]]; f = f if np.cross(f[1]-f[0], f[2]-f[1])@dn > 0 else f[::-1]; m.quad(mat, *f, [(.02, .02), (.06, .02), (.06, .04), (.02, .04)], c*.9)
             f = np.array(hole); f = f if np.cross(f[1]-f[0], f[2]-f[1])@dn > 0 else f[::-1]; m.poly(mat, f, np.array([(.05+.02*math.cos(t), .05+.02*math.sin(t)) for t in A]), .22)

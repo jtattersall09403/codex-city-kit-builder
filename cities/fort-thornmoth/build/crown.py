@@ -16,10 +16,10 @@ def shaft2(m, k0, top, taper, r, slits=(), lit=(), rough=None, open_=False, crow
     for k in range(4):
         a, b = q[k], q[(k+1) % 4]; f = Face([*a, FOOT], [*b, FOOT], [*t[k], top], [*t[(k+1) % 4], top]); e = (b-a)/np.hypot(*(b-a)); hs = []; g = Face([*I[(k+1) % 4], WALK], [*I[k], WALK], [*I[(k+1) % 4], zc], [*I[k], zc]); gh = []
         if k in D:
-            s = float((np.array(D[k])-a)@e); d = outline('round', s, WALK-FOOT, .98, 2.05, 2); hs.append(d); opening(m, f, d, 1.03, 'ashlar', back=False, col=.8, inner=.6); band(m, f, d, .2, .05, 'ashlar', (0, .1)); si = float((np.array(D[k])-I[(k+1) % 4])@-e); gh.append(outline('round', si, 0., .98, 2.05, 2)); P = f.at([s-.55, s+.55, s+.55, s-.55], WALK-FOOT, [.02, .02, -1.05, -1.05]); m.quad('ashlar', *P, None, .8)
+            s = float((np.array(D[k])-a)@e); d = outline('round', s, WALK-FOOT, .98, 2.05, 2); hs.append(d); opening(m, f, d, 1.03, 'ashlar', back=False, col=.8, inner=.6, proud=.05); band(m, f, d, .2, .05, 'ashlar', (0, .1)); si = float((np.array(D[k])-I[(k+1) % 4])@-e); gh.append(outline('round', si, 0., .98, 2.05, 2)); P = f.at([s-.55, s+.55, s+.55, s-.55], WALK-FOOT, [.02, .02, -1.05, -1.05]); m.quad('ashlar', *P, None, .8)
         for i, (sf, z) in enumerate(slits):
             if k in D and abs(z-WALK-1) < 2.6: continue
-            glow = (k, i) in lit; o = outline('round', f.L*sf, z-FOOT, .8, 1.5, 2) if glow else slit(f.L*sf, z-FOOT); hs.append(o); opening(m, f, o, .34, 'ashlar', rect=lambda uv, w=glow: cell(OPEN['win_grille' if w else 'dark'], uv)); band(m, f, o, .15, .04, 'ashlar', (0, .08), skipbase=False)
+            glow = (k, i) in lit; o = outline('round', f.L*sf, z-FOOT, .8, 1.5, 2) if glow else slit(f.L*sf, z-FOOT); hs.append(o); opening(m, f, o, .34, 'ashlar', rect=lambda uv, w=glow: cell(OPEN['win_grille' if w else 'dark'], uv), proud=.04); band(m, f, o, .15, .04, 'ashlar', (0, .08), skipbase=False)
         if k not in D and not open_: o = slit(g.L/2, .9, .3, 1.1); gh.append(o); opening(m, g, o, .4, 'ashlar', rect=lambda uv: cell(OPEN['win_lattice'], uv))
         p = [patch(f, f.L*r.uniform(.35, .65), r.uniform(4.8, 5.6), r.uniform(1.8, 2.8), r.uniform(1.4, 2.2), r)] if k not in D and r.random() < .75 and not any(z < Z+3.4 for _, z in slits) else []; cutz = f.H if rough is None else rough-FOOT; H = [0, 3.5, *[h for h in (4.6, 7.5, 11., 14.5) if h < cutz-.6], cutz]; S = cuts(f.L, 3.4)
         for u0, u1 in zip(S, S[1:]):

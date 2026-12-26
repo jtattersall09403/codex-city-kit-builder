@@ -24,7 +24,7 @@ def one(l, r):
         if back and not two: z0 = e-.9
         f = Face([*a, z0], [*c, z0], [*a, e], [*c, e]); tn = weather(b, e); h = lambda z: z-z0; hs = []; hu = []
         if court:
-            s = f.L/2; d = outline('round', s, h(l['floor']), 1.2, 2.2, 4); hs.append(d); opening(m, f, d, .32, 'ashlar', back=False, col=.8); band(m, f, d, .30, .07, 'ashlar', (0, .13)); door = (f.at(s, h(l['floor']), -.16), f.yaw(), l['id'], l['doors'][0]['id']); m.box('ashlar', [*f.at(s, 0, .22)[:2], b-.2], (1.75, .62, l['floor']-b+.2), f.yaw(), .8, .9, 'b'); m.quad('ashlar', *f.at([s-.6, s+.6, s+.6, s-.6], h(l['floor'])+.004, [.0, .0, -.4, -.4]), None, .62)
+            s = f.L/2; d = outline('round', s, h(l['floor']), 1.2, 2.2, 4); hs.append(d); opening(m, f, d, .32, 'ashlar', back=False, col=.8, proud=.07); band(m, f, d, .30, .07, 'ashlar', (0, .13)); door = (f.at(s, h(l['floor']), -.16), f.yaw(), l['id'], l['doors'][0]['id']); m.box('ashlar', [*f.at(s, 0, .22)[:2], b-.2], (1.75, .62, l['floor']-b+.2), f.yaw(), .8, .9, 'b'); m.quad('ashlar', *f.at([s-.6, s+.6, s+.6, s-.6], h(l['floor'])+.004, [.0, .0, -.4, -.4]), None, .62)
             for i, x in enumerate(S['win']): window(m, f, f.L*x, h(l['floor']+1.05), i in S['lit'], i in S['shut'], S.get('bars'), hs)
             if two: [window(m, f, f.L*x, h(z1+.75), i in S['lit'], i in S['shut'] and i != 0, False, hu, .8, 1.3) for i, x in enumerate(S['up'])]
         elif two and not back and not party: window(m, f, f.L*.45, h(z1+.8), False, False, False, hu, .7, 1.2)
@@ -45,7 +45,9 @@ def one(l, r):
             if hi != 'mud' and not party: v = [f.at(x, h0+j, .07) for x, j in ((-.06, -.08), (f.L+.06, -.08), (f.L+.06, .1), (-.06, .1))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, h0+.1), f.at(0, h0+.1), None, .9)
         if mat == 'bond' and not party and not back: quoins(m, f, (0, 1), max(0, h(b)), min(low, f.H), r)
         elif not back and not party: quoins(m, f, (0,) if (k+1) % 4 else (1,), max(0, h(b)), min(low, f.H), r)
-    over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over-.12); sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
+    over = .62; Q = q.copy(); wall = 1 if l['poly'][0][1] > -30 else -1; yb = max(q[:, 1]) if wall > 0 else min(q[:, 1]); Q[np.abs(Q[:, 1]-yb) < .01, 1] -= wall*(over-.12)
+    if l['id'] in ('MothBond.1', 'MothArms.0'): g = 1 if q[:, 0].mean() < -245 else -1; xb = (g*q[:, 0]).max()*g; Q[np.abs(Q[:, 0]-xb) < .01, 0] -= g*(over-.12)          # the eave is cut back where the smith's roof stands between the two houses
+    sec = lambda d: d*.60; top, R = roof(m, Q, e, sec, 'tile', over, (), (0., 9.), 0., tails=1.75, thick=.16, soffit='spar', col=r.uniform(.88, 1.02))
     rolls(m, Q, e, sec, over, col=.95)
     for a, c in ridges(Q, (), over, sec, e):
         if math.dist(a, c) > .3: bedded(m, a, c)
@@ -69,7 +71,7 @@ def coat(m, f, holes, h0, h1, tn):
 
 
 def window(m, f, s, y, lit, shut, bars, hs, w=.85, t=1.35):
-    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille'], uv)); lit or bars or unlit(m); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
+    o = outline('round', s, y, w, t, 2); hs.append(o); opening(m, f, o, .3, 'ashlar', rect=lambda uv: cell(OPEN['win_grille'], uv), proud=.05); lit or bars or unlit(m); band(m, f, o, .16, .05, 'ashlar', (0, .08)); c = f.at(s, y, .05); m.box('ashlar', [*c[:2], c[2]-.13], (w+.42, .3, .13), f.yaw(), .9, .9)
     if bars: [m.beam('metal', f.at(x, y, -.06), f.at(x, y+t-.05-.3*abs(x-s)/w, -.06), .035, .035, .6) for x in np.linspace(s-w/2+.12, s+w/2-.12, 4)]
     if shut: tilt(m, f, s, y, w+.12, t-.02)
 

@@ -30,7 +30,7 @@ def front(m, r):
     S = cuts(f.L, 2.9); H = [0, 2.3, 2.75, 3.25, f.H]
     for a, b in zip(S, S[1:]):
         for c, d in zip(H, H[1:]): panel(m, f, 'bond', [o], c, d, a, b, tint)
-    opening(m, f, o, .7, 'ashlar', 'bond', col=.5, inner=.2); band(m, f, o, .18, .05, 'ashlar', (0, .1), skipbase=False)
+    opening(m, f, o, .7, 'ashlar', 'bond', col=.5, inner=.2, proud=.05); band(m, f, o, .18, .05, 'ashlar', (0, .1), skipbase=False)
     for i in range(len(o)): j = (i+1) % len(o); m.quad('ashlar', f.at(*o[i], 0), f.at(*o[i], .05), f.at(*o[j], .05), f.at(*o[j], 0), None, .55)          # the frame's inner edge, back to the wall
     q = lambda d, z, y: (x+d, y, z); L = cuts(y1-y0, 1.45)+y0
     for a, b in zip(L, L[1:]):          # coping stones, each its own height by a finger
@@ -54,7 +54,7 @@ def terrace(m, r, height):
     old = lambda P: (.92+.10*noise(P*1.3, 5))[..., None]*np.array([1., .99, .92]); pave(m, box(-223.4, -24.6, HEAD[0], -19.4), Z-.02, 'ashlar', old); a = steps(m, HEAD, 0., 2.5, Z-.02, STEP, .345, r); tx = HEAD[0]+a
     pave(m, box(tx-.05, -24.6, -206.4, -20.2), STEP, 'ashlar', old); b = steps(m, (-208.4, -20.25), math.pi/2, 2.5, STEP, QUAY, .325, r); yb = -20.25+b
     # the great wall under the landing: a vault in it, a string course, piers capped with tile
-    top = STEP+.85; f = Face((-206.26, -24.6, QUAY-.9), (-206.26, -20.2, QUAY-.9), (-206.4, -24.6, top), (-206.4, -20.2, top)); o = outline('round', 2.2, .9, 2.5, 2.75, 6); tint = weather(QUAY, top); skin(m, f, [o], tint, step=2.2, rows=(.9, 2.4, 3.9)); band(m, f, o, .42, .10, 'ashlar', (0, .13)); opening(m, f, o, 2.1, 'bond', 'rubble', col=.72, inner=.34)
+    top = STEP+.85; f = Face((-206.26, -24.6, QUAY-.9), (-206.26, -20.2, QUAY-.9), (-206.4, -24.6, top), (-206.4, -20.2, top)); o = outline('round', 2.2, .9, 2.5, 2.75, 6); tint = weather(QUAY, top); skin(m, f, [o], tint, step=2.2, rows=(.9, 2.4, 3.9)); band(m, f, o, .42, .10, 'ashlar', (0, .13)); opening(m, f, o, 2.1, 'bond', 'rubble', col=.72, inner=.34, proud=.10)
     q = [(-206.4-2.1, -23.65, QUAY+.02), (-206.4+.1, -23.65, QUAY+.02), (-206.4+.1, -21.15, QUAY+.02), (-206.4-2.1, -21.15, QUAY+.02)]; m.quad('court', *q, None, [.45, .8, .8, .45])
     for z, e, t in ((QUAY+3.45, .12, .17),): v = [f.at(s, z-QUAY+.9+c, d) for s, c, d in ((0, 0, e), (f.L, 0, e), (f.L, t, e), (0, t, e))]; m.quad('ashlar', *v, None, .95); m.quad('ashlar', v[3], v[2], f.at(f.L, z-QUAY+.9+t), f.at(0, z-QUAY+.9+t), None, .95); m.quad('ashlar', f.at(0, z-QUAY+.9), f.at(f.L, z-QUAY+.9), v[1], v[0], None, .4)
     q = lambda d, z, y: (-206.4+d, y, z); m.quad('ashlar', q(.1, top, -24.6), q(.1, top, -20.2), q(-.42, top, -20.2), q(-.42, top, -24.6), None, .95); m.quad('ashlar', q(.1, top-.17, -24.6), q(.1, top-.17, -20.2), q(.1, top, -20.2), q(.1, top, -24.6), None, .9); m.quad('bond', q(-.42, STEP-.3, -20.2), q(-.42, STEP-.3, -24.6), q(-.42, top, -24.6), q(-.42, top, -20.2), None, .7)
