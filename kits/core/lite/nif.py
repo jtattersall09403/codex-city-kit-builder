@@ -88,7 +88,9 @@ def pack(q, folder, looks):
 
 
 def allowed(models, looks):
-    """Stops an export while a solved material is made another way (tools/solved.py) or a built space stands bare (tools/furnished.py)."""
+    """Stops an export while a model costs more than its kind may (cost.py), a solved material is made another way (tools/solved.py) or a
+    built space stands bare (tools/furnished.py)."""
+    cost.before_export(models, looks)
     t = str(HERE.parents[2]/'tools')
     if t not in sys.path: sys.path.append(t)
     import furnished, solved

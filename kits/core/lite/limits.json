@@ -1,8 +1,19 @@
 {
- "view": {"triangles": 1000000, "draws": 750, "sheets": 90, "lights": 40},
- "square": {"triangles": 1000000, "loose": 1500, "lights": 40},
+ "view": {"triangles": 529000, "built": 404000, "ware": 125000, "plant": 162000, "draws": 750, "sheets": 90, "lights": 40},
+ "square": {"triangles": 979674, "loose": 1500, "lights": 40},
  "model": {"triangles": 6000, "sheets": 9},
  "building": {"triangles": 40000, "sheets": 15},
+ "room": {"triangles": 40000, "sheets": 15},
+ "hall": {"triangles": 190000, "sheets": 30},
+ "furniture": {"triangles": 4932, "sheets": 7},
+ "ware": {"triangles": 2228, "sheets": 4},
+ "plant": {"triangles": 1794, "sheets": 2},
+ "rock": {"triangles": 3968, "sheets": 4},
+ "tree": {"triangles": 3269, "sheets": 5},
  "lamp_gap": 8.4,
- "places": {"gideon": {"view": {"triangles": 1600000, "draws": 2000, "lights": 109}, "square": {"triangles": 1600000, "loose": 20000, "lights": 109}}}
+ "places": {
+  "gideon": {"view": {"triangles": 1600000, "built": 1600000, "draws": 2000, "lights": 109}, "square": {"triangles": 1600000, "loose": 20000, "lights": 109}},
+  "thorn": {"view": {"triangles": 674587, "built": 674587}},
+  "tsonac": {"view": {"triangles": 596845, "built": 596845}}
+ }
 }

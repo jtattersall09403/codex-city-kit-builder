@@ -6,7 +6,8 @@
 <name> is the city, or city-rooms for a batch of rooms made elsewhere; folder is cities/<name>/draft/Data unless given.
 `push` puts the folder on the branch export/<name>, on top of what stood there, with manifest.json: the commit it was
 made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records;
-the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files. The branch is never merged.
+the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files, and an
+export over the cost of docs/cost.md: a model over its kind, or the place over what a view may hold. The branch is never merged.
 """
 from __future__ import annotations
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
@@ -41,9 +42,19 @@ def branch(url: str, name: str, at: Path) -> bool:
     git(at, 'reset', '-q', '--hard', 'FETCH_HEAD'); return True
 
 
+def dear(name: str, folder: Path) -> list:
+    """What the export breaks of docs/cost.md, counted from the cost.json the shared nif.write left beside it."""
+    d = folder.parent
+    if not (d/'cost.json').is_file(): return [f'no cost.json in {d}: export with the shared nif.write of main, which counts each model']
+    sys.path.append(str(ROOT/'kits/core')); from lite import cost
+    if (d/'refs.jsonl').is_file() or (d/'refs').is_dir(): return cost.faults(name, d)
+    P = json.loads((d/'cost.json').read_text()); return cost.models(P, None, {k for k, r in P.items() if r.get('big')})
+
+
 def push(name: str, folder: Path, root: Path = ROOT) -> str:
     if git(root, 'status', '--porcelain', '--untracked-files=no'): raise SystemExit('uncommitted work: commit it, build, then push the export')
     made, got = git(root, 'rev-parse', 'HEAD'), files(folder)
+    if bad := dear(name, folder): raise SystemExit('Over the cost, nothing is sent (docs/cost.md):\n' + '\n'.join(bad))
     with tempfile.TemporaryDirectory() as t:
         at = Path(t); branch(git(root, 'remote', 'get-url', 'origin'), name, at)
         for k in ('user.name', 'user.email'): git(at, 'config', k, git(root, 'config', k, ok=True) or 'kit builder')

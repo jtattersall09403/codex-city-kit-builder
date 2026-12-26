@@ -12,8 +12,11 @@ bounding ball meets the picture, walls in between or not. `square` is all that s
 ground (SQUARE units a side), which is what the game has loaded at full detail at once. Our side joins what stands in one block of
 BLOCK units and wears one sheet into one draw: `draws` is counted after that, `loose` before.
 
-Every limit in LIMITS was measured on Skyrim's own files or in the game: docs/cost.md says which. `nif.write` writes cost.json
-beside the export's bases.json by itself, so an export is always counted as it was made.
+Every limit in LIMITS was measured on Skyrim's own files or in the game: docs/cost.md says which. `nif.write` stops before it writes
+a model over the limit of its kind (`before_export`), and writes cost.json beside the export's bases.json by itself, so an export is
+always counted as it was made. `tools/export.py push` sends no place over its view (`faults`). A model's kind is `kind` in its row to
+nif.write, one of KINDS; `big=True` is a building; one with neither is a piece of a kit. LIMITS['places'] are the three cities made
+before the view's limit was Skyrim's own: each figure is what stands there today, it only falls, and no place is added.
 """
 import json, sys
 from collections import Counter, defaultdict
@@ -22,6 +25,15 @@ import numpy as np
 
 SQUARE = 4096.; BLOCK = 2800.; U = 70.
 LIMITS = json.loads((Path(__file__).parent/'limits.json').read_text())
+KINDS = dict(model='built', building='built', room='built', hall='built', rock='built', furniture='ware', ware='ware', plant='plant', tree='plant')
+SAID = dict(built='triangles of buildings and ground', ware='triangles of furniture and wares', plant='triangles of plants')
+
+
+def kind(q):
+    """The kind of a model: of its row to nif.write, or of its row in cost.json."""
+    k = q.get('kind') or ('building' if q.get('big') else 'model')
+    if k not in KINDS: raise ValueError(f"{q.get('name') or q.get('path')}: no kind {k!r}, one of {', '.join(KINDS)}")
+    return k
 
 
 def size(m):
@@ -43,11 +55,12 @@ def scene(pieces, refs, lights=(), eyes=()):
     if not R: return dict(view=None, square=None, unknown=dict(lost), models={}, lamp_gap=None)
     t = np.array([r[2] for r in R], float); g = np.array([r[3] for r in R], float); m = np.array([S[r[0]][2] for r in R])*g[:, None]; P = np.array([r[1] for r in R], float)
     C = P+np.column_stack((m[:, 0]*np.cos(t)-m[:, 1]*np.sin(t), m[:, 0]*np.sin(t)+m[:, 1]*np.cos(t), m[:, 2])); B = np.array([S[r[0]][3] for r in R])*g; T = np.array([S[r[0]][0] for r in R])
+    sort = np.array([KINDS[kind(pieces[r[0]])] if isinstance(pieces[r[0]], dict) else 'built' for r in R])
     names = {s: i for i, s in enumerate(sorted({s for k, _, _, _ in R for s in S[k][1]}))}; rows, blk = [], np.floor(P[:, :2]/BLOCK).astype(int)
     for i, r in enumerate(R): rows += [(i, blk[i, 0], blk[i, 1], names[s]) for s in S[r[0]][1]]
     rows = np.array(rows); _, joined = np.unique(rows[:, 1:], axis=0, return_inverse=True); joined = joined.ravel(); L = np.array(lights, float).reshape(-1, 3); sq, lq = np.floor(P[:, :2]/SQUARE), np.floor(L[:, :2]/SQUARE)
     def count(k, lit):
-        q = k[rows[:, 0]]; return dict(triangles=int(T[k].sum()), draws=len(np.unique(joined[q])), loose=int(q.sum()), sheets=len(np.unique(rows[q, 3])), lights=int(lit.sum()), placed=int(k.sum()))
+        q = k[rows[:, 0]]; return dict(triangles=int(T[k].sum()), draws=len(np.unique(joined[q])), loose=int(q.sum()), sheets=len(np.unique(rows[q, 3])), **{w: int(T[k & (sort == w)].sum()) for w in SAID}, lights=int(lit.sum()), placed=int(k.sum()))
     best = None; stand = [*np.array(eyes, float).reshape(-1, 3), *(C[::max(1, len(C)//80)]*[1, 1, 0]+np.column_stack((np.zeros((len(C), 2)), P[:, 2]))[::max(1, len(C)//80)])]
     for e in stand:
         e = e+[0, 0, 120]; ball = np.vstack((C, L)); near = (np.abs(np.vstack((sq, lq))-np.floor(e[:2]/SQUARE)) <= 2).all(1)
@@ -64,20 +77,21 @@ def over(c, limits=None):
     """What stands over the limits of a whole place, as plain sentences; empty when it is inside them."""
     out = []
     for w, said in (('view', 'the heaviest view'), ('square', 'the heaviest 25 squares')):
-        L = LIMITS.get(w, {}) | (limits or {}).get(w, {}); out += [f"{c[w][q]:,} {q} in {said}, limit {n:,}" for q, n in L.items() if c[w] and c[w][q] > n]
+        L = LIMITS.get(w, {}) | (limits or {}).get(w, {}); out += [f"{c[w][q]:,} {SAID.get(q, q)} in {said}, limit {n:,}" for q, n in L.items() if c[w] and c[w][q] > n]
+    if out and c['view']: out.append(f"{len(c['models'])} models stand in that view: {LIMITS['view']['triangles']//len(c['models']):,} triangles each, evenly shared")
     if out: out.append('most of the view: '+', '.join(f'{k} {n:,} ({m} x {t:,})' for k, (n, m, t) in list(c['models'].items())[:8]))
     if c['lamp_gap'] is not None and c['lamp_gap'] < LIMITS['lamp_gap']: out.append(f"two lamps stand {c['lamp_gap']} m apart, nearest allowed {LIMITS['lamp_gap']} m")
     return out
 
 
 def models(pieces, only=None, big=()):
-    """Models over the limit for one model. `big` lists the place's few landmarks and whole buildings."""
+    """Models over the limit for one of their kind. `big` lists the place's few landmarks and whole buildings."""
     out = []
     for k, m in pieces.items():
         if only and k not in only: continue
-        t, s = size(m)[:2]; L = LIMITS['building' if k in big else 'model']
-        if t > L['triangles']: out.append(f"{k}: {t:,} triangles, limit {L['triangles']:,}")
-        if len(s) > L['sheets']: out.append(f"{k}: {len(s)} sheets, limit {L['sheets']}")
+        t, s = size(m)[:2]; w = kind(m) if isinstance(m, dict) and m.get('kind') else 'building' if k in big else 'model'; L = LIMITS[w]
+        if t > L['triangles']: out.append(f"{k}: {t:,} triangles, limit of a {w} {L['triangles']:,}")
+        if len(s) > L['sheets']: out.append(f"{k}: {len(s)} sheets, limit of a {w} {L['sheets']}")
     return out
 
 
@@ -102,13 +116,23 @@ def ball(parts):
     return dict(middle=((lo+hi)/2).round(1).tolist(), radius=round(float(np.linalg.norm(hi-lo)/2), 1))
 
 
+def before_export(rows, looks):
+    """Called by nif.write before it writes anything: a model over the limit of its kind stops the export, said by its name. Far models pass."""
+    bad = []
+    for q in rows:
+        if q.get('far'): continue
+        k = q.get('name') or Path(q['path']).stem; t = sum(np.asarray(p[0]).size//9 for p in q['parts'].values()); s = {looks.get(m, {}).get('sheet', m) for m in q['parts']}; w = kind(q)
+        bad += models({k: dict(triangles=t, sheets=sorted(s), middle=[0, 0, 0], radius=0, kind=w)})
+    if bad: raise SystemExit('Over the cost of its kind, nothing is written (docs/cost.md):\n'+'\n'.join(bad)+"\nMake it lighter by the methods of docs/cost.md. A whole building, a room's shell or a hall says so in its row: kind='building', 'room', 'hall'.")
+
+
 def note(models, counts, looks):
     """Called by nif.write: the cost of each model it wrote, merged into cost.json beside bases.json."""
     F = defaultdict(dict)
     for q in models:
         p = Path(q['path'])
         if q.get('far') or 'Data' not in p.parts: continue
-        F[Path(*p.parts[:p.parts.index('Data')])/'cost.json'][p.stem] = dict(triangles=counts[p.stem]['triangles'], sheets=sorted({looks.get(m, {}).get('sheet', m) for m in q['parts']}), **ball(q['parts']), **({'big': True} if q.get('big') else {}))
+        F[Path(*p.parts[:p.parts.index('Data')])/'cost.json'][p.stem] = dict(triangles=counts[p.stem]['triangles'], sheets=sorted({looks.get(m, {}).get('sheet', m) for m in q['parts']}), **ball(q['parts']), **({'big': True} if q.get('big') else {}), **({'kind': q['kind']} if q.get('kind') else {}))
     for f, new in F.items():
         old = json.loads(f.read_text()) if f.exists() else {}; old.update(new); f.write_text(json.dumps(dict(sorted(old.items())), indent=0)+'\n')
 

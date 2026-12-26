@@ -23,38 +23,54 @@ Gideon was walked in the game at the same spots before and after its streets wer
 
 ## The budget
 
-**Every place runs as well as the two best places we have walked: Jal-Veesa and Helstrom, at 60 frames a second.** Measured there with the frame cap off: 12.4 ms a frame in the middle of a walk through Jal-Veesa, 15.4 through Helstrom, where 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the thread that pays for draws was 85 to 88 in 100 busy and the graphics card 67 to 68. So the budget is that view with the room left over, and Helstrom's lamps (61 in one of its views) and leaves as they are:
+**The target is the frame rate of our two best places, Jal-Veesa and Helstrom.** What a session can count without the game is what stands in one view, and the limit is the smaller of two measures: what Skyrim's own artists put in the heaviest view of each of the five walled cities (Solitude, Whiterun, Markarth, Riften, Windhelm; everything in it but grass and people), and what those two places of ours leave room for at 60 frames a second.
 
-| In the heaviest view | Everything placed | Of that, your kit |
-|---|---|---|
-| Draws, once we have joined what stands close together | 1,750 | 750 |
-| Triangles | 1.45 M | 1.0 M |
-| Lit lamps | 60 | 40 |
-| Lamps outdoors that cast shadows | none | none |
-| Layers of leaves, cloth and other cut-out cards over the picture | 90 | |
-| Textures | 330, 2048 at most | 90 |
+| In the heaviest view | Skyrim's five cities | A place of ours, all in it | Of that, your kit |
+|---|---|---|---|
+| Triangles | 543,595 to 920,295 | 920,295 | 529,000 |
+| of these, buildings, walls, paving and rock | 180,000 to 404,000 | | 404,000 |
+| of these, furniture, wares and other dressing | 32,000 to 125,000 | | 125,000 |
+| of these, plants | 70,000 to 162,000 | | 162,000, climbers alone |
+| Draws, once we have joined what stands close together | 2,099 to 2,890 | 1,750, the room our two leave | 750 |
+| Textures | 280 to 364 | 330, the same; 2048 at most | 90 |
+| Lit lamps | 20 to 34 | 60, as Helstrom has | 40 |
+| Lamps outdoors that cast shadows | none | none | none |
 
-Counted on 25 December with everything in them, dressing, lamps and the world's own plants included, as our side builds them:
+**No model is written over the limit of its kind.** `nif.write` counts each one before it writes anything and stops the export with its name. The kind stands in the model's row, `kind='ware'`; a row that says none is a piece of a kit, and `big=True` is a building.
 
-| Place | Draws | Triangles | Lamps | Layers |
-|---|---|---|---|---|
-| **Jal-Veesa, the bar** | 1,516 | 1.00 M | 12 | 7 |
-| **Helstrom, the bar** | 1,740 | 0.97 M | 40 | 89 |
-| Tsonac | 1,634 | 1.42 M | 29 | 33 |
-| Ysan | 657 | 0.39 M | 10 | 1 |
-| Gideon, over it in triangles | 1,619 | 2.34 M | 58 | 3 |
+| Kind | Triangles at most | Sheets at most | Skyrim's own |
+|---|---|---|---|
+| piece of a kit (no kind) | 6,000 | 9 | middle 284 to 1,583 by set, nine in ten under 1,571 to 8,608 |
+| `building` | 40,000 | 15 | middle 5,091, nine in ten under 15,285, the most 39,493 |
+| `room`, a home's shell | 40,000 | 15 | middle 39,389 |
+| `hall`, the shell of a hall or palace | 190,000 | 30 | nine in ten under 190,874 |
+| `furniture` | 4,932 | 7 | nine in ten, middle 826 |
+| `ware`: goods, clutter, gear | 2,228 | 4 | nine in ten, middle 516 |
+| `plant` | 1,794 | 2 | nine in ten, middle 257 |
+| `rock` | 3,968 | 4 | nine in ten, middle 1,260 |
+| `tree` | 3,269 | 5 | nine in ten, middle 498 |
 
-`python tools/handover.py check <city>` fails while an export is over the budget, so that a place is inside it when it is handed over and never cut afterwards.
+Three gates count it for you, and no hand-over passes over them: `nif.write` (each model), `python tools/export.py push` (each model and the whole view) and `python tools/handover.py check <city>`.
 
-**A small place has room to spare, and spends it on its looks.** A hamlet, a landing or a camp stands alone in its view: up to 250,000 triangles outside and 12 sheets of its own cost it less than a quarter of a millisecond. Its few great things (a giant, a flower, a house, a cave's walls) carry `big` and may take up to 40,000 each, as Skyrim's own largest buildings do. A smaller figure in an older brief gives way to this. A thing that reads as basic is never left so to save triangles.
+**Three cities were made before this limit**, when the kit's share of a view was 1,000,000: Gideon (1,600,000), Thorn (674,587) and Tsonac (596,845). Their own figures stand under `places` in `kits/core/lite/limits.json`. They only fall, and no place is added there.
+
+**A small place has room to spare, and spends it on its looks.** A hamlet, a landing or a camp stands alone in its view: up to 250,000 triangles outside and 12 sheets of its own. Its few great things (a giant, a flower, a house, a cave's walls) carry `big` and may take up to 40,000 each, as Skyrim's own largest buildings do. A smaller figure in an older brief gives way to this. A thing that reads as basic is never left so to save triangles.
+
+## Before the first model: share the view out
+
+1. On the massing plan, stand at each way in, each square and each long street, and count the buildings in the widest look. `cost.py` says the number too once anything is placed.
+2. Divide 404,000 by that number. That is what a building has, its walls, roof, trim, openings and the paving at its foot together: 40 buildings in one look are 10,000 each. Skyrim's own middle building is 5,091.
+3. Give the few that make the outline more, and take it from those that stand behind them. Write each building's figure beside it in `order.json`.
+4. Where the share comes out under 5,000, change the plan and not the modelling: turn a street, close a view with a gate or a wall, or let a row of houses be one building.
+5. Do the same with the 125,000 for wares over the stalls, yards and quays in that look.
 
 ## What you do while modelling
 
 | | Skyrim | Gideon now | Your rule |
 |---|---|---|---|
-| Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 1.0 M for the kit |
+| Triangles, whole city, heaviest 25 cells | 0.91 to 0.98 M, everything in it | 4.97 M, kit alone | 0.98 M, and 529,000 in one view |
 | Draws, the same | 2,778 to 3,477 | 914, kit alone | 1,500 for the kit before we join it, 750 after |
-| One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | 5,000 to 15,000; a landmark 40,000 |
+| One building from outside | 5,091 at the middle, 39,493 at most | up to 610,083, one roof | its share of the view (above), 5,000 to 15,000; a landmark 40,000 |
 | One kit piece | 284 to 1,583 | 9,740 at the middle | 300 to 1,500, never over 6,000 |
 | Paving, for each m2 seen from above | 1.0 in Solitude, 3.3 in Whiterun; its steps 7.8 | 18.1 | 4; steps 8 |
 | City wall, for each metre of its run | 52 to 60, towers and caps in it | 432 | 60 |
@@ -85,14 +101,12 @@ python kits/core/lite/cost.py <city> <model> <model>     # these models only
 python kits/core/lite/cost.py <city>                     # the heaviest view and the heaviest 25 squares, and what makes them
 ```
 
-`nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. A few landmarks and whole buildings carry `big=True` in their row to `nif.write`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
-
-**Gideon is the one known exception.** Its kit has 1.6 M triangles in its heaviest view, and 2.34 M with everything placed: 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The excess costs under 0.8 ms a frame by the walk of 23 December. The next walk of the game decides: if Gideon runs slower there than Helstrom and Jal-Veesa, its blocks are cut. Every new city is made inside 1.0 M for its kit and 1.45 M in all.
+`nif.write` writes the numbers it reads (`draft/cost.json`) with every export. In memory, before any export: `cost.report(cost.scene(pieces, refs, lights, eyes))`. The limits are in `kits/core/lite/limits.json`. `python tools/register.py check <kit> --here` runs it too.
 
 ## What our side does, so you do not
 
 - Joins every fixed piece in 40 m of ground into one model, and the fixed dressing of each 20 m of ground into another. Keep your pieces small and separate, with stable ids. Doors, fires, plants that sway, things a player takes and lamps are never joined: each is a draw or more of its own, so a door leaf is one sheet, or two with its iron.
-- Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. This rescues a heavy model at some risk; a right-sized model passes through unchanged.
+- Cuts each piece to the nearest place a walker can see it from, then proves by a million sight lines that no hole opened. A kit made to its budget passes through unchanged: this is no plan for a heavy one.
 - Halves textures over 2048, chooses which lamps carry a light, sets their strength by the hour, and places occlusion planes and the far landscape.
 - Makes the walking mesh from your collision.
 
