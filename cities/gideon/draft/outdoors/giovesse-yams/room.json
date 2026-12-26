@@ -1,0 +1,183 @@
+{
+ "shell": "Gideon outdoors, giovesse-yams",
+ "world": [
+  -232969.7,
+  4029.4,
+  915.6
+ ],
+ "turn": 0,
+ "arrival": [
+  -3.9,
+  -2.8,
+  0.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "id": "from the castle stair",
+   "position": [
+    -4.7,
+    -2.8,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -3.9,
+    -2.8,
+    0.0,
+    -1.5708
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.8,
+    -3.4,
+    0.0
+   ],
+   "hi": [
+    4.8,
+    0.4,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    2.5,
+    0.4,
+    0.0
+   ],
+   "hi": [
+    3.8,
+    3.4,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.8,
+   -6.4,
+   -0.5
+  ],
+  "hi": [
+   7.8,
+   6.4,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "yams",
+   "at": [
+    0.4,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.0,
+    0.8
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "rest",
+   "role": "spot",
+   "position": [
+    -2.2,
+    0.0,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.4,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "id": "tools",
+   "role": "spot",
+   "position": [
+    3.2,
+    2.2,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.4,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "sacks",
+   "role": "spot",
+   "position": [
+    1.2,
+    -0.1,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    2.0
+   ]
+  }
+ ],
+ "walls": [],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "yams"
+ ],
+ "views": {
+  "1": [
+   [
+    -4.6,
+    -3.2,
+    1.72
+   ],
+   [
+    1.3,
+    1.5,
+    0.72
+   ],
+   24
+  ],
+  "2": [
+   [
+    4.4,
+    -3.0,
+    1.72
+   ],
+   [
+    -1.2,
+    1.5,
+    0.62
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "growing yams, with the tools and sacks beside the bed",
+  "by": "a Lukiul widow who grows yams; poor"
+ },
+ "people": [
+  {
+   "who": "Meeka-Sul",
+   "at": "dug-basket",
+   "side": "front",
+   "does": "lifting yams",
+   "when": "afternoon",
+   "serves": [
+    "yams"
+   ]
+  }
+ ]
+}

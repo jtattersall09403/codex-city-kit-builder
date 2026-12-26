@@ -10,6 +10,36 @@ def heading(p,q):return atan2(q[1]-p[1],q[0]-p[0])
 def point(x,y,a,u,v):
  i,j=around(u,v,a);return x+i,y+j
 
+# The level street above the head of North Rise, from the terrace wall's last pier to the fork.
+HEAD=[[31.14,6.95,11.3],[31.46,12.4,11.3],[31.0,14.6,11.3],[30.7,16.8,11.3]]
+def rise_walk(f):
+ """Level flags from that street's kerb to the back of its wall. The two streets' shoulders meet there in one slope."""
+ import roadway
+ q,n=roadway.along(np.array(HEAD),np.linspace(0,roadway.chain(np.array(HEAD))[-1],8));half=width('North Rise')/2;z=11.3+.09
+ edge=[np.c_[q[:,:2]+o*side*n,np.full(len(q),z)] for side in (_east(q,n),) for o in (half+.1,half+roadway.SHOULDER+.02)]
+ for a,b,c,d in zip(edge[0],edge[1],edge[1][1:],edge[0][1:]):
+  ring=[a,b,c,d];up=np.cross(b-a,d-a)[2]>0;f.face('wash',ring if up else ring[::-1])
+  m=(a+b+c+d)/4;run=d-a
+  with f.at(m[0],m[1],z,atan2(run[1],run[0])):f.hit(0,0,-.1,np.linalg.norm(run)+.05,np.linalg.norm(b-a),.2)
+FACE=35.42;FOOT=-5.02                       # the terrace's own wall in x; where the street's retaining wall takes over in y
+def rise_ledge(f,line):
+ """The climb's footway carried across to the terrace wall. A slot 0.4 to 2.5 m wide and 6 m deep lay open between them."""
+ import roadway
+ p=np.asarray(line,float);s=np.linspace(0,roadway.chain(p)[-1],400);q,n=roadway.along(p,s);half=width('North Rise')/2+roadway.SHOULDER
+ e=min((q[:,:2]+o*half*n for o in (1,-1)),key=lambda v:v[:,0].mean());z=q[:,2]+.092+.016*roadway.SHOULDER
+ k=(e[:,1]>FOOT-1)&(e[:,1]<8)&(e[:,0]>FACE)&(e[:,0]<40);o=np.argsort(e[k,1]);y=np.r_[FOOT,-4.5,-4,-3.5,np.linspace(-3,7.05,7)]
+ x,z=(np.interp(y,e[k,1][o],v[k][o]) for v in (e[:,0]+.07,z-.006))   # tucked under the footway's edge
+ z[:4]=np.array([7.013,7.103,7.203,7.425])-.006;x[1:3]+=.02      # the street eases onto the level here: heights measured on its paving
+ end=x[0];x[0]+=.3             # under the corner where the street's own wall turns in
+ for i in range(len(y)-1):
+  a,b=(x[i],y[i],z[i]),(x[i+1],y[i+1],z[i+1]);c,d=(FACE,y[i+1],z[i+1]),(FACE,y[i],z[i])
+  f.face('wash',[a,b,c,d]);m=np.mean([a,b,c,d],axis=0);w=(x[i]+x[i+1])/2-FACE;run=np.subtract(b,a);t=atan2(run[2],run[1])
+  with f.at(*m,axes=np.array([[1,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])):f.hit(0,0,-.15,w+.06,np.hypot(run[1],run[2])+.04,.3)
+ # The low end stands on a wall of its own with the same coping as the street's.
+ w=end-FACE;m=(end+FACE)/2;top=z[0]+.134;foot=2.1
+ f.box('splash',m,FOOT-.2,(top-.13+foot)/2,w,.5,top-.13-foot,0);f.box('patina',m,FOOT-.21,top-.075,w+.04,.6,.15,.02)
+ f.hit(m,FOOT-.21,(top+foot)/2,w,.56,top-foot)
+def _east(q,n):return 1 if n[0][0]>0 else -1
 def build(lib,put):
  install(lib)
  import arena_blocks,backing,quaywork,streetcraft
@@ -36,6 +66,8 @@ def build(lib,put):
  blocks.register(lib)
  runs=json.loads((Path(__file__).parents[1]/'plans/streets.json').read_text())
  joined=blocks.plots(runs)
+ import homestead
+ stairs=homestead.dark()          # the bays a flight climbs over inside: solid outside too
  def house(name,x,y,a,n=3,d=2,storeys=2,m='brick',upper='plaster',z=2.6,door=True,chim=True):
   group=name
   slot=43 if name=='Weaver' else 44 if name=='Dyer' else len(homes)
@@ -69,6 +101,7 @@ def build(lib,put):
      if name=='Dibellaseum' and side==0 and not lvl and i in [0,4]:k='ochresolid'
      if not entry and name in ['Jail','Company'] and not lvl:k='Grille'
      if side==2 and backing.covered(name,n-1-i,lvl):k=(m if not lvl else upper)+'solid'
+     if side==2 and (lvl,i) in stairs.get(name,()):k=(m if not lvl else upper)+'solid'
      if side in adjacent or arena_blocks.party(name,side,i,lvl):k='Party'
      if wing and side==0 and not entry:k='ochresolid'
      if man and not wing and side==0 and not entry and 3<=i<=7:k='Paired'
@@ -233,7 +266,7 @@ def build(lib,put):
  # east from its foot to the plateau, where the terrace wall takes over.
  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
  # No wall may stand in another carriageway or shoulder where two routes meet.
- retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,skip=[sh.LineString(np.array(rising()[2:])[:,:2]).buffer(12,single_sided=True)]),
+ retain={'North Rise':dict(stations=rising(),crossings=(),least=.3,close=.05,clear=0,piece=.9,skip=[sh.LineString(np.array(rising()[3:])[:,:2]).buffer(12,single_sided=True)]),
          **{k:{} for k in outbound},'Castle Road':dict(stations=roads['Castle Road'][4:])}
  # The walls wait for the streets, which take the span cut.
  works=roadway.install(lib,put,crossings,sample,width=width,span_width=span_width,network=roads,retain=retain,later=True)
@@ -266,9 +299,16 @@ def build(lib,put):
  # Carry the Toll Lane pavement to the gate tower and west return of the
  # factor's house. The yard beyond falls back to the surveyed lower setts.
  toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
- lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
+ edges=json.loads(Path('plans/road-edges.json').read_text())
+ lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound,open_under=edges['open'],walled=edges['walled'])
  # The cheek wall first, then each outbound shoulder that stands above its sampled bank.
  works['retain']()
+ # The terrace wall stops at its last pier, two paces short of where the climb meets the level street. The street's
+ # edge stands on a wall of its own from there to the fork, where an earth bank ran down between the two pavements.
+ head,rows,_=roadway.revet(HEAD,width('North Rise'),sample,least=.2)
+ lib.update(head)
+ for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
+ lib['RiseWalk']=rise_walk;put('RiseWalk',0,0,0,0,'Road walls')
  walls={k:works['walls'][k] for k in (*outbound,'Castle Road')}
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.
  routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}
@@ -285,9 +325,35 @@ def build(lib,put):
  import promenade
  promenade.register(lib)
  promenade.west(at)
+ # What the people of the castle and the Watch built in their yards. outdoors.py works out where each stands.
+ import yardwares
+ yardwares.register(lib)
+ for made in ('outdoors-made','market-stalls'):
+  for key,x,y,z,yaw,section in json.loads(Path(f'plans/{made}.json').read_text()):put(key,x,y,z,yaw,section)
  public_space.finalise(scene or (),rect,sample,roads,width)
  if scene is not None:
+  import edging
+  lib['RiseLedge']=lambda f,line=rising():rise_ledge(f,line);put('RiseLedge',0,0,0,0,'Road walls')
+  edging.install(lib,put,[r for r in scene if r[0][:5] in ('LaneE','LaneW','YardE','YardW')],ends=[roads[k][0][:2] for k in ('Bath approach','Forge approach','Common entry')])
+ if scene is not None:
+  import drumwear,ivygrowth,lodgewares,potware
+  lodgewares.install(lib,put,[r[1:5] for r in scene if r[0]=='Saxhleel'])
+  potware.install(lib,put);drumwear.install(lib,put)
+  ivygrowth.install(lib,put,scene)
+  # The wall is walked all the way round, through every tower and over every gate.
+  import towerwalk;towerwalk.install(lib,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
+ # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms do not pass here: roomkit.light_cut chooses their cut.
+ roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
+ if roofing.SLENDER:
+  from fabric import Fabric
+  # Every piece at Skyrim's cost but the doors, which stay as they were taken in.
+  Fabric.LEAN=staticmethod(lambda k:not any(w in k for w in ('Leaf','entry','Portal','Gate','Hatch','Casement','Cheek')))
+  Fabric.AROUND=staticmethod(lambda key:key.endswith('entry'))
+  Fabric.EASED=staticmethod(lambda key:key.startswith(('Ogive','Barred','Keep','Ruin','Delta','Ducal','UrnPier')))         # the castle's ruins: worn blocks
+  if scene is not None:
+   import coats;coats.install(lib,scene)
+  import dressing;dressing.install(lib)
  print('Buildings',len(homes),flush=True)

@@ -10,4 +10,14 @@
 {"position":[11.10668687171082,-0.252152346650526,1.73],"color":[0.98,0.885,0.734],"watts":110,"size":1.11,"sizeY":1.386,"direction":[-0.49148082003613613,0.870888399013678,-0.35]},
 {"position":[14.327702205044154,1.5656089866828076,1.73],"color":[0.79,0.872,1],"watts":62,"size":1.11,"sizeY":1.386,"direction":[-0.49148082003613613,0.870888399013678,-0.35]}],"doors":[{"slot":"Tenement 14/entry.1","base":"Leaf","kind":"entry","position":[1.5999999999999996,-3.097,0.0,3.141592653589793],"arrival":[1.5999999999999996,-2.0280000000000005,0.032,0]}],"reserves":[{"role":"berth","position":[-4.707000000000001,2.415,0.018,0],"extent":[2.053,0.858,1.249],"id":"single-bed","was":"single bed","built":false},
 {"role":"wake","position":[-4.707000000000001,1.436,0.018,0],"extent":[0.921,0.921,1.86],"id":"wake","was":"wake","built":false},
-{"role":"harness idle","position":[-0.53,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"harness-idle","was":"harness idle","built":false}],"zones":[{"zone":"A","lo":[-6.21,-3.23,0.0],"hi":[15.79,6.57,3.2],"floor":116.4,"headroom":3.2}],"uses":[],"serves":["room-home14"],"walls":[]}
+{"role":"harness idle","position":[-0.53,-1.7690000000000001,0.021,3.141592653589793],"extent":[0.773,0.731,1.841],"id":"harness-idle","was":"harness idle","built":false}],"zones":[{"zone":"A","lo":[-6.21,-3.23,0.0],"hi":[15.79,6.57,3.2],"floor":116.4,"headroom":3.2}],"uses":[{"use":"cook side","at":[-3.6,-0.2,0.0],"size":[1.5,1.8]},
+{"use":"eating table","at":[-0.8,-0.4,0.0],"size":[2.6,2.6]},
+{"use":"harness bench","at":[-3.2,-2.1,0.0],"size":[2.4,1.5]},
+{"use":"boots and cloaks","at":[2.8,-2.2,0.0],"size":[2.6,1.5]},
+{"use":"parcels to deliver","at":[2.6,2.2,0.0],"size":[3.0,1.5]},
+{"use":"road gear","at":[3.9,0.0,0.0],"size":[1.4,2.8]},
+{"use":"bed side","at":[-4.6,2.1,0.0],"size":[2.6,1.8]},
+{"use":"hay and wheels","at":[10.6,0.6,0.0],"size":[3.0,1.8]},
+{"use":"tack wall","at":[8.8,2.9,0.0],"size":[2.4,1.6]},
+{"use":"fire","at":[-5.66,-0.16,0.15],"size":[0.8,0.86]},
+{"use":"ledge","at":[-1.59,-2.73,0.0],"size":[2.0,0.65]}],"serves":["room-home14"],"walls":[],"fires":[{"id":"hearth","kind":"hearth","at":[-5.66,-0.16,0.15],"width":0.86,"light":true,"light_at":[-4.91,-0.16,0.8],"shadow":true,"fixture":"built in"}]}

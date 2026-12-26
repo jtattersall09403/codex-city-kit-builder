@@ -86,6 +86,21 @@ class House:
   return dict(services=self.spec.get('services',[]),exposure=.065 if self.levels>1 else .31,shell=self.shell,exterior=self.name,door='Leaf',transform=self.entry,arrival=self.arrival,
               views=self.views,reserves=self.reserves,checks=self.checks,routes=self.routes,
               parts=[['Casement',*self.gallery]] if self.gallery else [])
+ def crossed(self,j,l):
+  """Whether the flight of storey j climbs over the glass of rear bay l: that bay is built blind, whatever the wall schedule says.
+  Asked for by the city (`plain_stair`): Thorn's homes, on the same frame, keep their light there."""
+  if not getattr(self,'plain_stair',False) or j+1>=self.levels:return False
+  x=((self.n-1)/2-l)*3.2;run=self.flight[1]
+  if x+.58<=self.left or x-.58>=self.right:return False
+  low,high=(max(0,min(1,(x+s*.58-self.left)/run))*H for s in (-1,1))
+  return high>1.01 and low-.35<2.45
+ def blind(self,f,c,mat,bayof):
+  """A plain bay in place of a glazed one. The glazed bay's share of the wear is still drawn from the stream, so no other part of the house changes."""
+  own=f.r;ghost=type(f)(f.key,f.lod);ghost.r=own
+  bay(ghost,c,mat,rank=self.spec['rank'],wooden_sill_brackets=getattr(self,'wooden_sill_brackets',True))
+  f.r=type(own)(f'{f.key} blind {bayof}')
+  try:bay(f,'S',mat,rank=self.spec['rank'])
+  finally:f.r=own
  def build(self,f):
   B=f.box;W,D=self.W,self.D
   f.socket('arrival',*self.arrival)
@@ -104,6 +119,7 @@ class House:
       for l,c in enumerate(m):
        with f.at((l-(len(m)-1)/2)*3.2,0):
         if i==2 and getattr(self,'rear',None) and self.rear(f,j,l,c,mat):continue
+        if i==2 and c in 'WG' and self.crossed(j,l):self.blind(f,c,mat,(j,l));continue
         bay(f,c,mat,rank=self.spec['rank'],brace=i==0,
             wooden_sill_brackets=getattr(self,'wooden_sill_brackets',True))
     for x in np.arange(-W+3.2,W-.1,3.2):
@@ -340,7 +356,13 @@ def stair(f,n,run,depth,top,*,open_guard=False):
  B('oak',run/2,-.056,H-.164,run+.192,.137,.271,.008,hit=open_guard)
 
 def houses():
- for k,spec in site_plan('homestead.json').items():yield House(k,spec)
+ for k,spec in site_plan('homestead.json').items():
+  h=House(k,spec);h.plain_stair=True
+  yield h
+def dark():
+ """The rear bays built blind because a stair climbs over them, as (storey, bay) by exterior name. The street side builds
+ the same bays solid, so no window shows from outside that is a plain wall within."""
+ return {h.name:{(j,l) for j,storey in enumerate(h.spec['walls']) for l,c in enumerate(storey[2]) if c in 'WG' and h.crossed(j,l)} for h in houses()}
 def register(lib):
  for h in houses():lib[h.shell]=h.build
 def rooms():return {h.name:h.room() for h in houses()}
@@ -393,11 +415,80 @@ def paving(f,W,D,m,*,stable_mid=False):
     if f.lod:tile_face(tile,x,y,p-.007,p-.007,z+.022)
     else:settled_flags.fitted(f,tile,(i,j),x,y,z,p-.007,p-.007,.044,.007)
 
+def hood(f,run,cross):
+ """The hood that carries the smoke from the mantel to the shaft: brick, inside the outline of its four rings.
+
+ A lip stands on the mantel, the courses over the fire are black with soot, and a moulded band turns each bend.
+ """
+ rings=np.array([(0,.727,.287,.404,1.796),(cross*.23,.51,.273,.474,2.341),(cross*.523,.308,.258,run*.47,2.701),(cross,.261,.245,run,3.275)])
+ def ring(z,inset=0.):
+  """Four corners at a height, that much inside the outline at the front and at both sides. The back is in the wall."""
+  t,w,d,c=(float(np.interp(z,rings[:,4],rings[:,i])) for i in range(4));w-=inset
+  return np.array([(-t-w,c-d,z),(-t+w,c-d,z),(-t+w,c+d-inset,z),(-t-w,c+d-inset,z)])
+ if f.lod:return f.loft('brick',[ring(z) for z in rings[:,4]])
+ r=random.Random(f.key+' hood');S=(2,3,1)          # from outside, a side's left corner: the front, the left side, the right side
+ def brick(m,side,a,b,z0,z1,out,back):
+  """One brick on one side of the hood, from a to b along it, its face following the slope."""
+  def at(e,z,inset):R=ring(z,inset);i=S[side];return R[i]+(R[(i+1)%4]-R[i])*e
+  A,B,C,D=at(a,z0,out),at(b,z0,out),at(b,z1,out),at(a,z1,out);i,j,k,l=at(a,z0,back),at(b,z0,back),at(b,z1,back),at(a,z1,back);s=(r.random(),r.random())
+  for q in ((A,B,C,D),(i,A,D,l),(B,j,k,C),(i,j,B,A),(D,C,k,l)):f.face(m,q,s)
+ wide=lambda side,z:float(np.linalg.norm(np.subtract(*(ring(z)[(S[side]+i)%4] for i in (0,1)))))
+ def band(z,h,lean=.026):f.loft('patina',[ring(z,lean),ring(z+.3*h,0),ring(z+.72*h,0),ring(z+h,lean)],cap=False,wrap=False)
+ LIP,PITCH,JOINT=1.89,.0775,.008;BRICK=.022;BED=BRICK+.009;DEEP=.07;SOOTY,PLAIN=4,2
+ BEND=LIP+PITCH*(SOOTY+PLAIN)
+ f.loft('patina',[ring(z,BED) for z in (LIP-.03,2.341,BEND+.03)],cap=False,wrap=False)          # the mortar the bricks lie in
+ band(1.822,LIP-1.822,.034);band(BEND-.012,.088,.03);band(2.701-.036,.076,.03);band(3.19,.082,.03)
+ for k in range(SOOTY+PLAIN):
+  # Seven stretchers across the front, in bond, and three back along each side: black over the fire, then the brick's own red.
+  z=LIP+k*PITCH;top=z+PITCH-JOINT;bed=BRICK+r.uniform(-.002,.002);stock='smoked' if k<SOOTY else None
+  for side,m in ((0,7),(1,3),(2,3)):
+   cut=[0,*[(i+.5*(k%2))/m+r.uniform(-.008,.008) for i in range(1-k%2,m)],1]
+   for a,b in zip(cut,cut[1:]):
+    e=JOINT/2/wide(side,z);m_=stock or ('smoked' if k==SOOTY and r.random()<.45 else 'fired');brick(m_,side,a+(e if a else 0),b-(e if b<1 else 0),z,top,bed+(r.uniform(0,.005) if 0<a and b<1 else 0),DEEP)
+ # From the first bend to the shaft the flue is laid in the shaft's own bond.
+ f.loft('brick',[ring(z,BRICK) for z in (BEND+.03,2.701,3.275)],cap=False,wrap=False)
+ # Where it leans out over the room it hangs from the joists: a strap round it, and a flat bar up from each side.
+ z=2.94;f.loft('iron',[ring(z-.03,.02),ring(z-.03,.006),ring(z+.03,.006),ring(z+.03,.02)],cap=False,wrap=False)
+ for i in (0,1,2,3):
+  x,y,_=ring(z)[i]*.88+ring(z).mean(0)*.12;f.beam('iron',(x+(.05 if i in (1,2) else -.05),y,z-.02),(x+(.05 if i in (1,2) else -.05),y,3.36),.034,.011)
+
+def firebox(f):
+ """The box behind the arch: black back and splayed cheeks, set as deep as the wall allows, an iron plate where the fire leans.
+
+ Its back stood near the arch's own face in clean brick, and from across the room it read as a doorway bricked up."""
+ B=f.box;Y=.255;FRONT=.46;          # studs of the wall stand .21 out behind it, and a window's sill .28
+ low,top=.15,1.42;inner,mouth=.352,.4855
+ B('brick',0,.19,.764,1.251,.11,1.237)
+ if f.lod:
+  f.face('smoked',[(inner,Y,low),(-inner,Y,low),(-inner,Y,top),(inner,Y,top)])
+  for s in (-1,1):
+   q=[(s*mouth,FRONT,low),(s*inner,Y,low),(s*inner,Y,top),(s*mouth,FRONT,top)];f.face('smoked',q if s>0 else q[::-1])
+  return
+ # Soot has blacked the back and the cheeks, course by course, up to the crown: the top course alone keeps its red.
+ r=random.Random(f.key+' firebox');inside='shadow'
+ B('shadow',0,Y-.006,(low+top)/2,2*inner+.02,.012,top-low,.001)
+ for j in range(7):
+  z=low+.092+j*.18
+  cut=[-1,*[(-1+2*(i+(.5 if j%2 else 0))/3) for i in range(1-j%2,3)],1]
+  for a,b in zip(cut,cut[1:]):B('smoked' if j>5 else inside,(a+b)/2*inner,Y+.012+r.uniform(0,.006),z,(b-a)*inner-.007,.03,.172,.004)
+  for s in (-1,1):
+   for a,b in ((0,.5),(.5,1)) if j%2 else ((0,.28),(.28,.78),(.78,1)):
+    m='smoked' if j>5 else inside
+    P=lambda k:(s*(inner+(mouth-inner)*k),Y+(FRONT-Y)*k)
+    q=[(*P(b),z-.09),(*P(a),z-.09),(*P(a),z+.09),(*P(b),z+.09)];f.face(m,q if s>0 else q[::-1])
+ # A cast plate leans against the back, its rim moulded; soot lies on the hearthstone before it.
+ with f.at(0,Y+.056,.158,axes=np.array([[1,0,0],[0,1,-.07],[0,.07,1.]])):
+  B('iron',0,0,.29,.50,.022,.58,.004)
+  for s in (-1,1):B('iron',s*.238,.014,.29,.03,.02,.58,.005)
+  for z in (.015,.565):B('iron',0,.014,z,.50,.02,.03,.005)
+  f.loft('iron',[[(u*k,y,.30+v*k) for u,v in ((0,-.15),(.11,0),(0,.15),(-.11,0))] for y,k in ((.010,1),(.022,.72))][::-1],cap=False,wrap=False);f.face('iron',[(u*.72,.022,.30+v*.72) for u,v in ((0,-.15),(.11,0),(0,.15),(-.11,0))][::-1])
+ B('shadow',0,.45,.1535,.74,.34,.005)
+
 def hearth(f,run,cross,levels,bread):
  # Wall-frame +Y faces into the room. Cross is measured towards local -X.
  B=f.box
  B('basalt',0,.459,.078,1.658,.902,.148,.014,True)
- B('brick',0,.223,.764,1.251,.123,1.237)
+ firebox(f)
  for s in (-1,1):
   for i in range(5):
    B('fired',s*.61,.425,.244+.187*i,.251,.494,.184,.008)
@@ -411,19 +502,16 @@ def hearth(f,run,cross,levels,bread):
   B('patina',s*.61,.414,1.41,.221,.381,.531,.008)
   B('iron',s*.61,.711,1.748,.062,.044,.176,.005)
  # Carry smoke in a corbelled chase to the actual surveyed chimney.
- f.loft('ochre',[[(-cross*t+a*w,v*depth+centre,z) for a,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                  for t,w,depth,centre,z in [(0,.727,.287,.404,1.796),(.23,.51,.273,.474,2.341),(.523,.308,.258,run*.47,2.701),(1,.261,.245,run,3.275)]])
+ hood(f,run,cross)
  B('brick',-cross,run,(levels*H+3.214)/2,.488,.491,levels*H-3.214,.01,True)
  for i in range(1,levels):
   B('patina',-cross,run,H*i+.141,.577,.572,.288,.012)
+  if f.lod:continue
+  # Upstairs the shaft stands in a moulded foot on the boards, and goes out through a collar under the joists.
+  for z,w,h in ((.306,.541,.043),(.337,.513,.021),(H-.379,.513,.023),(H-.345,.545,.045),(H-.308,.574,.03)):B('patina',-cross,run,H*i+z,w,w,h,.008)
  if bread:
   for s in (-1,1):B('iron',s*.437,.646,1.067,.073,.073,.235,.008)
   f.socket('oven',0,.985,.025)
- if not f.lod:
-  for j in range(7):
-   pieces=4 if j%2 else 3
-   for a in range(pieces):
-    B('smoked' if j>3 else 'fired',((a+.5)/pieces-.5)*.972,.294,.224+j*.178,.972/pieces-.006,.032,.17,.004)
 
 def vent(f,x,y,*,levels=2):
  # The narrow smoke room draws through a clay-lined rear exhaust into the loft.

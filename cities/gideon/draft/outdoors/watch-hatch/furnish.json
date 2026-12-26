@@ -1,0 +1,92 @@
+{
+ "room": "watch-hatch",
+ "kind": "works",
+ "things": [
+  {
+   "id": "hide-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "south"
+   },
+   "must": true,
+   "serves": [
+    "hiding"
+   ],
+   "why": "empty, and meant to look it",
+   "pose": [
+    1.0,
+    -0.8,
+    0.45,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "hide-crate-2",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "hide-crate",
+    "side": "right",
+    "gap": 0.05,
+    "faces": "same"
+   },
+   "why": "rotten at one end",
+   "pose": [
+    1.719,
+    -0.8,
+    0.45,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "hide-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "hide-crate-2",
+    "side": "right",
+    "gap": 0.06
+   },
+   "why": "an old net stuffed in",
+   "pose": [
+    2.4,
+    -0.8,
+    0.45,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "hide-fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "hide-net",
+    "side": "right",
+    "gap": 0.05
+   },
+   "why": "it stinks enough to keep a stranger off",
+   "pose": [
+    3.172,
+    -0.8,
+    0.45,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "path",
+   "at": "zone:A",
+   "why": "the trodden way to the hatch"
+  }
+ ],
+ "narrow": [],
+ "table": "5933a06595dd",
+ "faults": 0,
+ "in_refs": []
+}

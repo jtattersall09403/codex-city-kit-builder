@@ -1,0 +1,177 @@
+{
+ "room": "watch-terrace",
+ "kind": "works",
+ "things": [
+  {
+   "id": "fire",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "fills": "fire"
+   },
+   "must": true,
+   "serves": [
+    "meals"
+   ],
+   "why": "the walls hide it from the water",
+   "pose": [
+    -4.4,
+    2.5,
+    0.14,
+    1.5708
+   ],
+   "form": "Skyrim.esm:05F227"
+  },
+  {
+   "id": "fire-seat",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "fire",
+    "side": "right",
+    "gap": 0.45
+   },
+   "must": true,
+   "why": "one stool",
+   "pose": [
+    -4.4,
+    3.778,
+    0.14,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "fire-seat-2",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "at": "fire",
+    "side": "left",
+    "gap": 0.4
+   },
+   "why": "and a crate for the other man",
+   "pose": [
+    -4.4,
+    1.184,
+    0.14,
+    1.5708
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "fire-wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "wood"
+   },
+   "why": "broken crates and driftwood",
+   "pose": [
+    -4.15,
+    0.45,
+    0.14,
+    1.5708
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "cargo-pile",
+   "piece": "covered cargo",
+   "role": "dressing",
+   "put": {
+    "fills": "cargo"
+   },
+   "owner": "the smugglers",
+   "must": true,
+   "why": "two crates and a cask under mats, waiting for dark, when they go down the hatch",
+   "pose": [
+    3.697,
+    -0.906,
+    -0.003,
+    4.7124
+   ],
+   "form": "ours:YardCoveredCargo"
+  },
+  {
+   "id": "cargo-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "at": "cargo-pile",
+    "side": "right",
+    "gap": 0.1,
+    "faces": "same"
+   },
+   "owner": "the smugglers",
+   "contents": "stock",
+   "lock": 0,
+   "why": "brandy",
+   "pose": [
+    3.6,
+    -2.846,
+    -0.003,
+    4.7124
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "cargo-sack",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "at": "cargo-barrel",
+    "side": "right",
+    "gap": 0.08,
+    "faces": "same"
+   },
+   "why": "salt",
+   "pose": [
+    3.6,
+    -3.563,
+    -0.003,
+    4.7124
+   ],
+   "form": "Skyrim.esm:10E886"
+  },
+  {
+   "id": "cargo-line",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "cargo-pile",
+    "side": "front",
+    "gap": 0.12
+   },
+   "why": "for the hatch",
+   "pose": [
+    2.386,
+    -1.0,
+    -0.003,
+    4.7124
+   ],
+   "form": "ware:RopeCoil"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "arms",
+   "at": "zone:B",
+   "serves": [
+    "arms"
+   ],
+   "why": "they carry their arms; nothing is left lying where the watch might find it"
+  },
+  {
+   "id": "door",
+   "at": "zone:B",
+   "why": "the only way in"
+  }
+ ],
+ "narrow": [],
+ "table": "5933a06595dd",
+ "faults": 0,
+ "in_refs": [
+  "cargo-pile"
+ ]
+}

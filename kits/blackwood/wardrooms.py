@@ -55,6 +55,18 @@ def gallery(f):
     for z in (.667,2.225):B('oak',0,.346,z,1.55,.317,.144,.011)
     f.socket('daylight',0,.474,1.444)
 
+def leads(f,x,base,head,*,half=.38,y=.302,wide=.19,high=.236):
+    """Diamond leading over one light: two families of straight cames, each cut where it meets the frame or the arch."""
+    from metalstock import square
+    for slope in (-1,1):
+        for k in range(-3,12):
+            # Walk the line across the light and keep the run that lies under the arch.
+            d=np.linspace(-half,half,77);z=base+k*high+slope*d*high/wide
+            inside=(z>=base)&(z<=[head(q)-.006 for q in d])
+            if inside.sum()<3:continue
+            i=np.flatnonzero(inside)
+            square(f,'iron',(x+d[i[0]],y,z[i[0]]),(x+d[i[-1]],y,z[i[-1]]),.01)
+
 def paired(f):
     B=f.box
     base=.63;spring=1.795;rise=.472
@@ -64,13 +76,14 @@ def paired(f):
         B('ochre',x,.19,1.4485,w,.38,1.637,hit=True)
     for x in (-.509,.509):
         arc=crown(f,'ochre',x,spring,.38,rise)
-        f.slab('quarry',[(x-.38,base),(x+.38,base),*arc],.183,.046)
-        f.hit(x,.184,1.4485,.76,.046,1.637)
+        # The glass stands near the room's own face of the wall, leaded: from along the wall it is glass that is seen, not the reveal behind the arch.
+        f.slab('quarry',[(x-.38,base),(x+.38,base),*arc],.274,.046)
+        f.hit(x,.275,1.4485,.76,.046,1.637)
         f.socket('daylight',x,.462,1.4485)
-        for d in (-.186,0,.186):
-            top=spring+rise*(1-(d/.38)**2)**.5
-            B('iron',x+d,.258,(top+base)*.5,.028,.052,top-base,.004)
-        for z in (base+.346,base+.712,spring):B('oak',x,.251,z,.76,.072,.043,.004)
+        head=lambda d:spring+rise*max(0,1-(d/.38)**2)**.5
+        B('iron',x,.318,(head(0)+base)*.5,.028,.04,head(0)-base,.004)
+        for z in (base+.346,base+.712,spring):B('oak',x,.314,z,.76,.052,.043,.004)
+        if not f.lod:leads(f,x,base,head)
     for x in (-.967,0,.967):
         f.turn('freestone',x,.387,[(.613,.094),(.687,.098),(.731,.071),(.79,.067),
                (1.61,.059),(1.673,.075),(1.702,.104),(1.76,.096),(1.783,.113)],16)
@@ -120,11 +133,19 @@ def rake(f,w,d):
     for y in (.386,d-.226):
         f.box('oak',0,y,6.15+FALL*y-.211,2*w,.217,.225,.012)
 
-def ledge(f,clerk):
+def ledge(f,clerk,*,window=None):
     # Fitted sill desks. The clerk writes at a sloped folio board. The
     # household of the factor has a broader rail with pigeonholes below.
     B=f.box
     width=1.672 if clerk else 1.937
+    # `window`: where the middle of the window's sill lies. The desk is as long as it must be to carry both ends of that stone.
+    if window is not None:
+        near=min(-width/2,window-.80) if window<0 else -width/2;far=max(width/2,window+.80) if window>0 else width/2
+        with f.at((near+far)/2):return ledge_of(f,clerk,far-near,-(near+far)/2+window)
+    return ledge_of(f,clerk,width,0)
+
+def ledge_of(f,clerk,width,folio):
+    B=f.box
     for s in (-1,1):
         x=s*(width/2-.119)
         B('oak',x,.453,.455,.122,.125,.908,.008)
@@ -133,10 +154,11 @@ def ledge(f,clerk):
     if clerk:
         t=-.188
         axes=np.array([[1.,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])
-        with f.at(0,.529,.954,axes=axes):
-            for i in (-1,0,1):B('cedar',.457*i,0,0,.455,.38,.058,.006)
-            B('oak',0,.174,.037,1.421,.034,.05,.004)
-        for x in (-.612,.612):B('iron',x,.668,.859,.052,.114,.087,.006)
+        # The folio board butts the sill and falls towards the clerk, its lip past the desk's edge.
+        with f.at(folio,.624,.951,axes=axes):
+            for i in (-1,0,1):B('cedar',.457*i,0,0,.455,.29,.05,.006)
+            B('oak',0,.129,.033,1.421,.034,.05,.004)
+        for x in (-.612,.612):B('iron',folio+x,.706,.855,.052,.06,.087,.006)
     else:
         for i in range(-2,3):
             B('cedar',i*.339,.506,.52,.047,.206,.609,.004)
@@ -233,11 +255,11 @@ class Quarters:
         for x in (-w*.5,w*.5):
             with f.at(x,0):
                 if x==self.door:door(f,'ochre' if self.clerk else 'plaster')
-                else:shopfloor.bay(f,'W','ochre' if self.clerk else 'plaster')
+                else:shopfloor.bay(f,'W','ochre' if self.clerk else 'plaster',board=True)
             with f.at(x,0,H):
                 if x==self.screen:gallery(f)
                 else:paired(f)
-        with f.at(-self.door+side*.34,-.064):ledge(f,self.clerk)
+        with f.at(-self.door+side*.34,-.064):ledge(f,self.clerk,window=-side*.34)
         shopfloor.deck(f,-w+.07,w-.07,.141,self.line,H)
         for a,b in ((-w+.07,self.start+.904),(self.start+self.run,w-.07)):
             shopfloor.deck(f,*sorted((side*a,side*b)),self.line,d-.02,H)

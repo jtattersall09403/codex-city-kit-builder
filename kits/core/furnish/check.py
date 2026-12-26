@@ -5,7 +5,8 @@ caller that has the room in hand; `write_solids` makes solids.json from rows of 
 
 It proves with outlines, which are drawn one to four centimetres outside the pieces. The real shapes are proved once more in skyrim-argonia.
 """
-import json, re, sys, time
+import json
+import math, re, sys, time
 from math import cos, sin
 from pathlib import Path
 import numpy as np
@@ -32,6 +33,7 @@ STEP, CLEAR = .857, .61                               # a door's walk-through po
 LEAF = 1.48                                            # how wide a door's leaf is with its frame: nobody gets onto a thing or opens one where it would swing
 SKIN = .025                                            # outlines are drawn outside: this deep a crossing is a touch
 MOST = 6                                               # lights reaching one spot, the room's own and the furnishing's
+HIDES = .06                                             # the most of a hung thing's face that another may hang before
 REACH = 3.7                                            # how far a hung or standing lantern lights
 BLANK = 2.4                                            # a wall longer than this with nothing on it at eye height is what a stranger calls blank
 ROLES = ('bed', 'seat', 'table', 'station', 'container', 'store', 'light', 'dressing', 'goods')
@@ -55,6 +57,29 @@ def write_room(folder, room):
 
 def read_solids(path):
     return [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads(Path(path).read_text())]
+
+
+def read_record(folder):
+    """room.json, with the windows of windows.json beside it where the room itself does not say where its glass is."""
+    r = json.loads((Path(folder) / 'room.json').read_text(encoding='utf-8'))
+    w = Path(folder) / 'windows.json'
+    return dict(r, windows=json.loads(w.read_text(encoding='utf-8'))) if 'windows' not in r and w.is_file() else r
+
+
+def before(a, b):
+    """The share of the smaller one's face that two hung things on one wall hide of each other."""
+    d, e = a.t.way(a.t.piece['front']), b.t.way(b.t.piece['front'])
+    if a.lo > b.hi or b.lo > a.hi or float(d @ e) < .97:
+        return 0.
+    s, q = np.array([-d[1], d[0]]), []
+    for l in (a, b):
+        p = np.concatenate([o for _, _, outs in l.t.layers() for o in outs])
+        q.append(((p @ s).min(), (p @ s).max(), (p @ d).min(), (p @ d).max(), l.lo, l.hi))
+    f, g = q
+    if abs(f[2] - g[2]) > .25:                             # another wall behind it
+        return 0.
+    wide, high = min(f[1], g[1]) - max(f[0], g[0]), min(f[5], g[5]) - max(f[4], g[4])
+    return 0. if min(wide, high) < .04 else wide * high / min((x[1] - x[0]) * (x[5] - x[4]) for x in q)
 
 
 def cells(poly, step=.05):
@@ -391,7 +416,7 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         x, y = (f.get('light_at') or f['at'])[:2]      # a flame in a niche wants the air before it too
         way = LineString([c, (x, y)]).buffer(r) if c.distance(Point(x, y)) > .01 else c.buffer(r)
         for i, t in L.items():
-            if t.t.piece['kind'] in ('station', 'hearth') or (t.t.on or '').startswith('light'):
+            if t.t.piece['kind'] in ('station', 'hearth') or t.t.piece.get('in_fire') or (t.t.on or '').startswith('light'):
                 continue
             if any(b > z - .02 and a < z + (.55 if f['kind'] == 'candle' else 1.1) and p.intersects(way) for a, b, p in t.layers):
                 say(i, f"it is in the flame of {f['id']}")
@@ -419,11 +444,12 @@ def check(record, furnish, solids, pieces=None, drawn=None):
         for i, t in L.items():
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
-    filled = {r['put'].get('fills') for r in rows if r.get('put')}
+    filled = {r['put'].get('fills') or r['put'].get('berth') for r in rows if r.get('put')}
     spots = {'the room': (arrive[0], .45), **{f'door {n + 2}': (a, .45) for n, a in enumerate(arrive[1:])},
              **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
-             **{u['use']: (u['at'], max(min(u['size']) / 2, .6)) for u in record.get('uses') or []}}
+             **{u['use']: (u['at'], max(min(u['size']) / 2, .9 if any(math.dist(u['at'][:2], f['at'][:2]) < .3 for f in record.get('fires') or []) else .6))      # a fire is stood before, not in
+                for u in record.get('uses') or []}}
     sat = [t for t in L.values() if t.t.piece['kind'] == 'seat']                 # where a seat stands is come to as a seat, below
     held = [np.array(q['position'][:2]) for q in record.get('reserves') or []]       # a check that is itself a reserve's spot, with the seat now on it
     stations = {q.get('id') for q in record.get('reserves') or [] if q['role'].endswith('station')}
@@ -512,8 +538,13 @@ def check(record, furnish, solids, pieces=None, drawn=None):
             for w in (record.get('windows') or []) if t.t.piece['kind'] == 'hung' else []:      # the whole opening, where the room says how big it is
                 c, h = np.array(w['at']), np.array(w['size']) / 2
                 u = np.array([np.cos(w['yaw']), np.sin(w['yaw'])]) * (h[0] - .04)
-                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(.25, cap_style='flat')) and (i, 'it covers a window') not in faults:
+                if t.lo < c[2] + h[1] - .04 and t.hi > c[2] - h[1] + .04 and t.plan.intersects(LineString([c[:2] - u, c[:2] + u]).buffer(w.get('deep', .25), cap_style='flat')) and (i, 'it covers a window') not in faults:
                     say(i, 'it covers a window')
+    up = [(i, t) for i, t in L.items() if 'hung' in t.t.row['put']]
+    for n, (i, t) in enumerate(up):
+        for j, o in up[:n]:
+            if before(t, o) > HIDES:
+                say(i, f'it hangs before {j}')
     lit = [np.array([*t.t.middle(), t.lo + .3]) for t in L.values() if t.t.piece.get('light')]
     for u in record.get('uses') or []:
         p = np.array(u['at'], float) + (0, 0, 1.)
@@ -531,10 +562,14 @@ def check(record, furnish, solids, pieces=None, drawn=None):
     for n in record.get('serves') or []:
         if n not in served:
             say(n, 'no thing serves this need of the programme')
-    beds = {r['put'].get('fills'): r for r in rows if r.get('put') and r.get('role') == 'bed'}
+    beds = {r['put'].get('fills') or r['put'].get('berth'): r for r in rows if r.get('put') and r.get('role') == 'bed'}
     for q in record.get('reserves') or []:
         if q['role'] in ('berth', 'watch bunk') and not q.get('built') and q['id'] not in beds:
             say(q['id'], f"no bed fills it{', and ' + str(q['sleeper']) + ' sleeps there' if q.get('sleeper') else ''}")
+        elif q['id'] in beds and 'berth' in beds[q['id']]['put'] and beds[q['id']]['id'] in room.things:
+            t = room.things[beds[q['id']]['id']]           # it stands by another wall of the same bay than the drawn spot
+            if abs(t.pose[2] - q['position'][2]) > .3 or np.linalg.norm(t.middle() - np.array(q['position'][:2])) > 1.6:
+                say(t.row['id'], f"it is not where '{q['id']}' was meant: within 1.6 m of it on the same floor")
     bare = [i for i, t in room.things.items() if t.piece['tops'] and t.piece['kind'] in ('table', 'shelf') and not any(
         (r.get('put') or {}).get('on') == i for r in rows) and i not in {q.get('at') for q in furnish.get('left_free') or []}]
     for i in bare:
@@ -657,7 +692,7 @@ def shapes(room):
 def main(argv):
     t0 = time.time()
     d = Path(argv[0])
-    record, furnish = json.loads((d / 'room.json').read_text()), json.loads((d / 'furnish.json').read_text())
+    record, furnish = read_record(d), json.loads((d / 'furnish.json').read_text())
     shell = d / 'shell.npy'
     faults, room = check(record, furnish, read_solids(d / 'solids.json'), drawn=np.load(shell) if shell.exists() else None)
     furnish['table'] = table()['digest']

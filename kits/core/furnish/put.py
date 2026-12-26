@@ -504,15 +504,15 @@ class Room:
         a = facing(ways[-1 if w.get('head') == 'left' else 0], look)
         t = np.array([look[1], -look[0]])
         W, D = sum(self._extent(piece, a, t)), sum(self._extent(piece, a, look))
-        if W > e[0] + .12 or D > e[1] + .12:
+        if W > e[0] + .2 or D > e[1] + .2:            # the check finds what it then runs into
             raise Unput(f"it is {W:.2f} by {D:.2f} m and the spot is {e[0]:.2f} by {e[1]:.2f}")
         m = turned(piece['middle'], a)
         o = np.array([[*(p['at'][:2] + t * u * W / 2 + look * v * D / 2), p['at'][2] + .25] for u in (-.8, -.4, 0, .4, .8) for v in (-.8, 0, .8)])
         off = float(np.median(self.world.cast(o, [0, 0, -1]))) - .25      # a spot drawn a mat's thickness over its floor: the piece stands on the floor
         back = float(w.get('back') or 0)                       # nearer the wall behind it, for the way past its front
         slide = float(w.get('slide') or 0)                     # along the wall, off a post or a pier that stands into the spot
-        if not (-.3 <= back <= .3 and -.3 <= slide <= .3):
-            raise Unput('`back` and `slide` are no more than 0.3 m')
+        if not (-.3 <= back <= .3 and -.6 <= slide <= .6):
+            raise Unput('`back` is no more than 0.3 m and `slide` of a reserved spot no more than 0.6')
         return [p['at'][0] - m[0] - look[0] * back + t[0] * slide, p['at'][1] - m[1] - look[1] * back + t[1] * slide, p['at'][2] - (off if 0 < off < .08 else 0), a], None
 
     def _at(self, piece, w):
@@ -655,7 +655,10 @@ class Room:
             raise Unput('`faces` is n, e, s or w')
         a = facing(piece['front'], SIDE[s])
         m = turned(piece['middle'], a)
-        return [*(c[:2] - m), q[0][2], a], None
+        by = np.array(w.get('by', (0, 0)), float)              # a step to the east and north of it, for a table a way must pass
+        if np.abs(by).max() > 1:
+            raise Unput('`by` is a step of 1 m at most')
+        return [*(c[:2] + by - m), q[0][2], a], None
 
 
 def needs(row):

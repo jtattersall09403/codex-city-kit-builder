@@ -1,0 +1,2222 @@
+{
+ "room": "RuctionHall",
+ "whose": "ruction-ring",
+ "kind": "ring",
+ "about": "The Ruction Ring. The floor is bare sand and stays so. Round it are benches worn by the same backs, a table where the odds are chalked, and at each fighter's side a stool, a bucket and a heap of torn linen. The fixer's screen is at the far end, where a man can be seen to walk to it.",
+ "use": "fighting hall",
+ "open": "14-4",
+ "gives": "a quest: the fights; Drusus Faleria buys stolen goods; his locked goods",
+ "narrow": [],
+ "table": "4458346f72b7",
+ "things": [
+  {
+   "id": "west-corner-stool-chair",
+   "piece": "panel chair",
+   "role": "seat",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.57
+   },
+   "user": "the challenger",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "between rounds",
+   "pose": [
+    -10.971,
+    2.004,
+    0.0,
+    4.7124
+   ],
+   "form": "made:gideon:GidFurnPanelChair"
+  },
+  {
+   "id": "west-corner-stool-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:B",
+    "height": 1.55,
+    "hung": "w",
+    "along": 0.57
+   },
+   "goods": "household",
+   "wide": 0.5,
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "water",
+   "pose": [
+    -11.167,
+    0.352,
+    1.2,
+    1.5708
+   ]
+  },
+  {
+   "id": "west-bandages-end-table",
+   "piece": "night table",
+   "role": "container",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.36
+   },
+   "owner": "Drusus Faleria",
+   "lock": 0,
+   "contents": "household",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "for bandages, a bottle, a bowl gone pink",
+   "pose": [
+    -10.973,
+    -2.089,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0C2A06"
+  },
+  {
+   "id": "west-bandages-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-bandages-end-table"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "bandages, a bottle, a bowl gone pink"
+  },
+  {
+   "id": "east-corner-stool-chair",
+   "piece": "panel chair",
+   "role": "seat",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.36
+   },
+   "user": "Khajiit-Who-Strikes",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "between rounds",
+   "pose": [
+    10.971,
+    1.987,
+    0.0,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnPanelChair"
+  },
+  {
+   "id": "east-corner-stool-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:B",
+    "height": 1.55,
+    "hung": "e",
+    "along": 0.36
+   },
+   "goods": "household",
+   "wide": 0.5,
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "water",
+   "pose": [
+    11.167,
+    0.682,
+    1.2,
+    4.7124
+   ]
+  },
+  {
+   "id": "watchers-southwest-goods",
+   "role": "goods",
+   "put": {
+    "in": "watchers southwest",
+    "height": 1.55,
+    "hung": "s",
+    "along": 0.5
+   },
+   "goods": "household",
+   "wide": 1.0,
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "cups, dropped",
+   "pose": [
+    -6.083,
+    -9.382,
+    1.2,
+    2.618
+   ]
+  },
+  {
+   "id": "betting-table-square-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "betting-table-square-table"
+   },
+   "goods": "papers",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "the betting ledger, coin, a skull with a name on it, a tankard"
+  },
+  {
+   "id": "betting-table-table-candle",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "betting-table-square-table",
+    "where": [
+     0.88,
+     0.8
+    ]
+   },
+   "why": "he watches hands by it",
+   "pose": [
+    4.976,
+    7.267,
+    0.9,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "fixers-counter-high-stool",
+   "piece": "turned stool",
+   "role": "seat",
+   "put": {
+    "in": "fixer's counter",
+    "against": "n",
+    "along": 0.75
+   },
+   "user": "Drusus Faleria",
+   "why": "behind his screen",
+   "pose": [
+    0.446,
+    11.069,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnTurnedStool"
+  },
+  {
+   "id": "quay-cargo-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "in": "fixer's counter",
+    "against": "s",
+    "along": 0.95
+   },
+   "why": "silk, by the smell of camphor",
+   "pose": [
+    -0.68,
+    9.712,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "drink-barrels-goods",
+   "role": "goods",
+   "put": {
+    "in": "drink barrels",
+    "height": 1.55,
+    "hung": "w",
+    "along": 0.5
+   },
+   "goods": "kitchen",
+   "wide": 1.0,
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "cups",
+   "pose": [
+    -9.122,
+    -6.533,
+    1.2,
+    2.0944
+   ]
+  },
+  {
+   "id": "wall-goods-1",
+   "role": "goods",
+   "goods": "tools",
+   "amount": "full",
+   "wide": 0.6,
+   "owner": "Drusus Faleria",
+   "why": "a champion's",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    11.167,
+    -0.02,
+    1.25,
+    4.7124
+   ]
+  },
+  {
+   "id": "wall-goods-3",
+   "role": "goods",
+   "goods": "tools",
+   "amount": "full",
+   "wide": 0.8,
+   "owner": "Drusus Faleria",
+   "why": "the ones that settled it",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    -11.167,
+    0.0,
+    1.25,
+    1.5708
+   ]
+  },
+  {
+   "id": "wall-small-hanging-5",
+   "piece": "rush wall mat",
+   "role": "dressing",
+   "why": "plaited rush against the damp",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.55,
+    "height": 1.05
+   },
+   "pose": [
+    -1.858,
+    -11.0,
+    0.484,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRushWallMat"
+  },
+  {
+   "id": "wall-goods-9",
+   "role": "goods",
+   "goods": "tools",
+   "amount": "full",
+   "wide": 0.6,
+   "owner": "Drusus Faleria",
+   "why": "split in two",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.9,
+    "height": 1.6
+   }
+  },
+  {
+   "id": "watchers-northwest-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "watchers northwest",
+    "hung": "n",
+    "along": 0.5
+   },
+   "pose": [
+    -6.074,
+    9.369,
+    1.44,
+    0.5236
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "drink-barrels-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "drink barrels",
+    "hung": "s",
+    "along": 0.5
+   },
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "own-lashed-casks",
+   "piece": "lashed casks",
+   "role": "store",
+   "why": "two casks nobody asks about",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.25
+   },
+   "pose": [
+    -1.999,
+    10.541,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnLashedCasks"
+  },
+  {
+   "id": "own-tally-board",
+   "piece": "tally board",
+   "role": "dressing",
+   "why": "who owes and how much",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.12,
+    "height": 1.05
+   },
+   "pose": [
+    -2.278,
+    11.207,
+    0.625,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnTallyBoard"
+  },
+  {
+   "id": "own-panelled-screen",
+   "piece": "panelled screen",
+   "role": "dressing",
+   "why": "deals are done behind it",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0
+   },
+   "pose": [
+    2.753,
+    -10.817,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnPanelledScreen"
+  },
+  {
+   "id": "own-weapon-rack",
+   "piece": "weapon rack",
+   "role": "dressing",
+   "why": "what the fighters may choose from, blade for blade the same",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0.7
+   },
+   "pose": [
+    -1.939,
+    -10.869,
+    0.0,
+    3.1416
+   ],
+   "form": "Valenwood.esp:227525"
+  },
+  {
+   "id": "more-work-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "more-work-table"
+   },
+   "goods": "household",
+   "amount": "some",
+   "why": "bandages, a bowl, rags",
+   "owner": "Drusus Faleria"
+  },
+  {
+   "id": "more-work-table-2-holds",
+   "role": "goods",
+   "put": {
+    "on": "more-work-table-2"
+   },
+   "goods": "household",
+   "amount": "some",
+   "why": "bandages, a bucket, a knife",
+   "owner": "Drusus Faleria"
+  },
+  {
+   "id": "table-northwest-holds",
+   "role": "goods",
+   "put": {
+    "on": "table-northwest"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "a roast, tankards, bread, a jug, fruit"
+  },
+  {
+   "id": "table-southwest-holds",
+   "role": "goods",
+   "put": {
+    "on": "table-southwest"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "tankards, bread, a jug, bowls, fish"
+  },
+  {
+   "id": "table-north-holds",
+   "role": "goods",
+   "put": {
+    "on": "table-north"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "tankards, dice, coins, bread"
+  },
+  {
+   "id": "lack-5",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "e",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "a fight that was before anyone here was born"
+  },
+  {
+   "id": "lack-12",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "w",
+    "along": 0.05,
+    "height": 1.6
+   },
+   "why": "the fighters leave their cloaks here"
+  },
+  {
+   "id": "ledger-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "ledger-shelf"
+   },
+   "goods": "papers",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "ledgers, a candle, a skull"
+  },
+  {
+   "id": "own-cloth-nw",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "watchers northwest",
+    "along": 0.7,
+    "height": 1.7
+   },
+   "why": "the first champion, and the man he beat",
+   "must": false
+  },
+  {
+   "id": "own-cloth-ne",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "betting table",
+    "along": 0.8,
+    "height": 1.7
+   },
+   "why": "two serpents with one tail",
+   "must": false
+  },
+  {
+   "id": "odds-map",
+   "piece": "wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "betting table",
+    "along": 0.2,
+    "height": 1.7
+   },
+   "why": "where each fighter came from, a pin to a man",
+   "must": false
+  },
+  {
+   "id": "se-cloth",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southeast",
+    "along": 0.4,
+    "height": 1.7
+   },
+   "why": "a ship's sail with a fist painted on it",
+   "must": false
+  },
+  {
+   "id": "se-pegs",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southeast",
+    "along": 0.9,
+    "height": 1.6
+   },
+   "why": "wet cloaks",
+   "must": false
+  },
+  {
+   "id": "sw-cloth",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southwest",
+    "along": 0.8,
+    "height": 1.7
+   },
+   "why": "the ring as it was when pilgrims washed in it",
+   "must": false
+  },
+  {
+   "id": "sw-pegs",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southwest",
+    "along": 0.2,
+    "height": 1.6
+   },
+   "why": "wet cloaks",
+   "must": false
+  },
+  {
+   "id": "bar-cups",
+   "piece": "cup rack",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "drink barrels",
+    "along": 0.1,
+    "height": 1.6
+   },
+   "why": "a cup each, counted at the end of the night",
+   "must": false
+  },
+  {
+   "id": "bar-shelf",
+   "piece": "wall shelf",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "drink barrels",
+    "along": 0.95,
+    "height": 1.5
+   },
+   "why": "the good bottles",
+   "must": false
+  },
+  {
+   "id": "bar-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "bar-shelf"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "full",
+   "why": "bottles, cups, a jug"
+  },
+  {
+   "id": "east-cloth",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "east slops",
+    "along": 0.9,
+    "height": 1.7
+   },
+   "why": "nobody will say who is under it",
+   "must": false
+  },
+  {
+   "id": "bale-5",
+   "piece": "hay bale",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "watchers southeast",
+    "along": 0.5
+   },
+   "why": "straw for the pit when it rains in"
+  },
+  {
+   "id": "bale-6",
+   "piece": "hay bale",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "watchers northwest",
+    "along": 0.5
+   },
+   "why": "straw for the pit when it rains in"
+  },
+  {
+   "id": "betting-table-square-table",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "betting table",
+     "locked goods"
+    ],
+    "faces": "s",
+    "by": [
+     0.4,
+     0.05
+    ]
+   },
+   "user": "Drusus Faleria",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "the odds are chalked on it and rubbed out"
+  },
+  {
+   "id": "betting-table-seat",
+   "piece": "panel chair",
+   "role": "seat",
+   "put": {
+    "at": "betting-table-square-table",
+    "side": "back"
+   },
+   "user": "the bookmaker",
+   "must": true,
+   "why": "back to the pillar"
+  },
+  {
+   "id": "watchers-southeast-long-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "east corner stool",
+    "faces": "w",
+    "by": [
+     -0.4,
+     0.3
+    ]
+   },
+   "user": "regulars",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "a seat at the watchers southeast"
+  },
+  {
+   "id": "watchers-northwest-long-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "west corner stool",
+    "faces": "e",
+    "by": [
+     0.4,
+     0.3
+    ]
+   },
+   "user": "people who owe money",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": true,
+   "why": "a seat at the watchers northwest"
+  },
+  {
+   "id": "drink-barrels-store-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southwest",
+     "drink barrels"
+    ],
+    "faces": "n",
+    "by": [
+     0.0,
+     -0.15
+    ]
+   },
+   "owner": "Drusus Faleria",
+   "lock": 0,
+   "contents": "food",
+   "why": "ale"
+  },
+  {
+   "id": "drink-barrels-store-barrel-2",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": "watchers southwest",
+    "faces": "n",
+    "by": [
+     0.1,
+     0.0
+    ]
+   },
+   "owner": "Drusus Faleria",
+   "lock": 0,
+   "contents": "food",
+   "why": "the other ale"
+  },
+  {
+   "id": "locked-goods-household-chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "middle": "betting table",
+    "faces": "s",
+    "by": [
+     0.3,
+     0.4
+    ]
+   },
+   "owner": "Drusus Faleria",
+   "lock": 5,
+   "contents": "household",
+   "serves": [
+    "room-ructionhall"
+   ],
+   "must": false,
+   "why": "what is not for sale to just anyone; Drusus Faleria has the key"
+  },
+  {
+   "id": "seat-bale",
+   "piece": "hay bale",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers southeast",
+     "watchers southeast",
+     "watchers southwest"
+    ],
+    "faces": "n",
+    "by": [
+     0.9,
+     -1.0
+    ]
+   },
+   "why": "those who cannot get a bench stand on it"
+  },
+  {
+   "id": "table-north",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "betting table",
+     "fixer's counter"
+    ],
+    "faces": "s",
+    "by": [
+     0.3,
+     -0.1
+    ]
+   },
+   "why": "a game goes on here whether there is a fight or not"
+  },
+  {
+   "id": "table-northwest",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "watchers northwest",
+     "fixer's counter"
+    ],
+    "faces": "s",
+    "by": [
+     0.3,
+     -0.2
+    ]
+   },
+   "why": "the champion's table, and a stranger is told so"
+  },
+  {
+   "id": "table-southwest",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southeast"
+    ],
+    "faces": "n",
+    "by": [
+     -0.7,
+     -0.8
+    ]
+   },
+   "why": "the crowd eats here before the first fight"
+  },
+  {
+   "id": "ring-table-1",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "watchers northwest"
+    ],
+    "faces": "n",
+    "by": [
+     -0.13,
+     0.17
+    ]
+   },
+   "why": "for the men who stand all night"
+  },
+  {
+   "id": "ring-table-1-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-1"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-2",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "east corner stool",
+     "watchers southeast"
+    ],
+    "faces": "n",
+    "by": [
+     -0.77,
+     -0.1
+    ]
+   },
+   "why": "their elbows on it, the pit under their noses"
+  },
+  {
+   "id": "ring-table-2-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-2"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-3",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "east slops",
+     "east slops",
+     "locked goods"
+    ],
+    "faces": "e",
+    "by": [
+     0.17,
+     -0.47
+    ]
+   },
+   "why": "cups go down on it when the shouting starts"
+  },
+  {
+   "id": "ring-table-3-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-3"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-4",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west bandages",
+     "west bandages",
+     "quay cargo"
+    ],
+    "faces": "s",
+    "by": [
+     0.13,
+     -0.47
+    ]
+   },
+   "why": "where the odds are argued"
+  },
+  {
+   "id": "ring-table-4-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-4"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-5",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west corner stool",
+     "locked goods"
+    ],
+    "faces": "n",
+    "by": [
+     -0.1,
+     0.25
+    ]
+   },
+   "why": "a price that takes a while is settled here"
+  },
+  {
+   "id": "ring-table-5-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-5"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-6",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "quay cargo"
+    ],
+    "faces": "n",
+    "by": [
+     -0.2,
+     0.35
+    ]
+   },
+   "why": "they came to talk and not to watch"
+  },
+  {
+   "id": "ring-table-6-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-6"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-7",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "watchers southeast"
+    ],
+    "faces": "s",
+    "by": [
+     -0.33,
+     0.43
+    ]
+   },
+   "why": "for whoever lost, and is drinking on it"
+  },
+  {
+   "id": "ring-table-7-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-7"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "ring-table-8",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "watchers southeast",
+     "watchers southeast",
+     "watchers southeast",
+     "watchers southeast",
+     "betting table"
+    ],
+    "faces": "e",
+    "by": [
+     -0.3,
+     -0.74
+    ]
+   },
+   "why": "for whoever won, and is paying"
+  },
+  {
+   "id": "ring-table-8-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-8"
+   },
+   "goods": "kitchen",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "more-work-table",
+   "piece": "work table",
+   "role": "table",
+   "why": "he was put back together on it",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southwest",
+     "watchers northwest"
+    ],
+    "faces": "s",
+    "by": [
+     0.1,
+     -0.68
+    ]
+   }
+  },
+  {
+   "id": "more-work-table-2",
+   "piece": "work table",
+   "role": "table",
+   "why": "and so was she",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "watchers southeast"
+    ],
+    "faces": "s",
+    "by": [
+     -0.7,
+     -0.2
+    ]
+   }
+  },
+  {
+   "id": "ledger-shelf",
+   "piece": "mid shelf",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers southeast",
+     "watchers southeast",
+     "east slops"
+    ],
+    "faces": "w",
+    "by": [
+     0.77,
+     -0.77
+    ]
+   },
+   "why": "nine years of who beat whom, and at what odds",
+   "must": false
+  },
+  {
+   "id": "own-casks-2",
+   "piece": "lashed casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers northwest",
+     "watchers northwest",
+     "fixer's counter"
+    ],
+    "faces": "n",
+    "by": [
+     0.0,
+     0.13
+    ]
+   },
+   "why": "casks nobody asks about"
+  },
+  {
+   "id": "own-casks-3",
+   "piece": "lashed casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "drink barrels",
+     "drink barrels",
+     "quay cargo"
+    ],
+    "faces": "e",
+    "by": [
+     0.08,
+     -0.18
+    ]
+   },
+   "why": "casks nobody asks about"
+  },
+  {
+   "id": "ale-stand-2",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "middle": "watchers southwest",
+    "faces": "e",
+    "by": [
+     0.9,
+     -0.6
+    ]
+   },
+   "why": "the ale for this side of the ring"
+  },
+  {
+   "id": "shield-row",
+   "piece": "shield stand",
+   "role": "dressing",
+   "put": {
+    "middle": [
+     "watchers northwest",
+     "watchers northwest",
+     "watchers northwest",
+     "drink barrels"
+    ],
+    "faces": "e",
+    "by": [
+     0.0,
+     -0.05
+    ]
+   },
+   "why": "shields for hire, all dented",
+   "must": false
+  },
+  {
+   "id": "crowd-bench",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "east slops",
+     "locked goods"
+    ],
+    "faces": "e",
+    "by": [
+     0.6,
+     -0.35
+    ]
+   },
+   "why": "people who do not like the wind from the pit"
+  },
+  {
+   "id": "crowd-chest",
+   "piece": "bench locker",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "east slops"
+    ],
+    "faces": "s",
+    "by": [
+     0.37,
+     -0.67
+    ]
+   },
+   "why": "gloves and wraps, damp"
+  },
+  {
+   "id": "nw-casks",
+   "piece": "small casks",
+   "role": "dressing",
+   "put": {
+    "middle": [
+     "east slops",
+     "east slops",
+     "watchers southeast"
+    ],
+    "faces": "n",
+    "by": [
+     0.43,
+     -0.23
+    ]
+   },
+   "why": "spirits, for the winner and the wound",
+   "must": false
+  },
+  {
+   "id": "se-casks",
+   "piece": "small casks",
+   "role": "dressing",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "east corner stool",
+     "betting table"
+    ],
+    "faces": "n",
+    "by": [
+     0.43,
+     0.3
+    ]
+   },
+   "why": "ale for the dock crews' side",
+   "must": false
+  },
+  {
+   "id": "casks-6",
+   "piece": "small casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "west corner stool",
+     "west corner stool",
+     "watchers northwest"
+    ],
+    "faces": "n",
+    "by": [
+     -0.43,
+     0.23
+    ]
+   },
+   "why": "spirits, for the winner and the wound"
+  },
+  {
+   "id": "casks-7",
+   "piece": "small casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "west bandages"
+    ],
+    "faces": "n",
+    "by": [
+     -0.1,
+     0.17
+    ]
+   },
+   "why": "spirits, for the winner and the wound"
+  },
+  {
+   "id": "quay-cart",
+   "piece": "handcart on its legs",
+   "role": "store",
+   "put": {
+    "middle": "betting table",
+    "faces": "n",
+    "by": [
+     0.4,
+     1.0
+    ]
+   },
+   "why": "it comes in full after dark"
+  },
+  {
+   "id": "ale-3",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "east slops",
+     "east slops",
+     "east slops",
+     "east slops",
+     "watchers southeast"
+    ],
+    "faces": "e",
+    "by": [
+     0.42,
+     0.22
+    ]
+   },
+   "why": "ale for this side of the ring"
+  },
+  {
+   "id": "firewood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "middle": [
+     "locked goods",
+     "locked goods",
+     "locked goods",
+     "west bandages"
+    ],
+    "faces": "n",
+    "by": [
+     0.35,
+     0.22
+    ]
+   },
+   "why": "for the brazier"
+  },
+  {
+   "id": "own-casks-4",
+   "piece": "lashed casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "west bandages",
+     "quay cargo"
+    ],
+    "faces": "e",
+    "by": [
+     -0.6,
+     -0.45
+    ]
+   },
+   "why": "casks nobody asks about"
+  },
+  {
+   "id": "gear-stand",
+   "piece": "armour stand",
+   "role": "dressing",
+   "put": {
+    "middle": [
+     "east slops",
+     "east slops",
+     "customers"
+    ],
+    "faces": "e",
+    "by": [
+     0.23,
+     -0.1
+    ]
+   },
+   "why": "the challenger picks from it",
+   "must": false
+  },
+  {
+   "id": "west-armour-stand",
+   "piece": "armour stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "east slops",
+     "east slops",
+     "east slops",
+     "east slops",
+     "watchers northwest"
+    ],
+    "faces": "e",
+    "by": [
+     -0.02,
+     -0.46
+    ]
+   },
+   "why": "a dead champion's harness"
+  },
+  {
+   "id": "ring-table-9",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "fixer's counter"
+    ],
+    "faces": "n",
+    "by": [
+     -0.3,
+     -0.4
+    ]
+   },
+   "why": "for the men who stand all night"
+  },
+  {
+   "id": "ring-table-9-holds",
+   "role": "goods",
+   "put": {
+    "on": "ring-table-9"
+   },
+   "goods": "household",
+   "owner": "Drusus Faleria",
+   "amount": "some",
+   "why": "tankards, a jug, bread"
+  },
+  {
+   "id": "post-1",
+   "piece": "straw post",
+   "role": "store",
+   "put": {
+    "middle": [
+     "quay cargo",
+     "quay cargo",
+     "quay cargo",
+     "east slops"
+    ],
+    "faces": "n",
+    "by": [
+     0.35,
+     0.22
+    ]
+   },
+   "why": "the next pair warm their arms on it"
+  },
+  {
+   "id": "post-2",
+   "piece": "straw post",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers northwest",
+     "locked goods"
+    ],
+    "faces": "n",
+    "by": [
+     0.2,
+     -0.35
+    ]
+   },
+   "why": "the next pair warm their arms on it"
+  },
+  {
+   "id": "barrel-3",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "east slops"
+    ],
+    "faces": "n",
+    "by": [
+     0.2,
+     -0.3
+    ]
+   },
+   "why": "ale",
+   "owner": "Drusus Faleria",
+   "lock": 0,
+   "contents": "food"
+  },
+  {
+   "id": "barrel-4",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": [
+     "west corner stool",
+     "west bandages"
+    ],
+    "faces": "n",
+    "by": [
+     -0.2,
+     -0.3
+    ]
+   },
+   "why": "ale",
+   "owner": "Drusus Faleria",
+   "lock": 0,
+   "contents": "food"
+  },
+  {
+   "id": "ale-4",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "quay cargo",
+     "quay cargo",
+     "west bandages"
+    ],
+    "faces": "e",
+    "by": [
+     0.27,
+     0.27
+    ]
+   },
+   "why": "ale for this side of the ring"
+  },
+  {
+   "id": "ale-5",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "east corner stool",
+     "east corner stool",
+     "east corner stool",
+     "watchers northwest"
+    ],
+    "faces": "e",
+    "by": [
+     -0.05,
+     0.1
+    ]
+   },
+   "why": "ale for this side of the ring"
+  },
+  {
+   "id": "sacks-5",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers southeast",
+     "watchers southeast",
+     "watchers southwest"
+    ],
+    "faces": "e",
+    "by": [
+     -0.8,
+     -0.5
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "sacks-6",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "watchers southeast"
+    ],
+    "faces": "e",
+    "by": [
+     0.67,
+     0.23
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "crates-1",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "middle": [
+     "west corner stool",
+     "west corner stool",
+     "customers"
+    ],
+    "faces": "e",
+    "by": [
+     -0.13,
+     -0.27
+    ]
+   },
+   "why": "off the evening boat"
+  },
+  {
+   "id": "crates-2",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "middle": [
+     "customers",
+     "customers",
+     "customers",
+     "customers",
+     "east corner stool"
+    ],
+    "faces": "n",
+    "by": [
+     -0.1,
+     -0.08
+    ]
+   },
+   "why": "off the evening boat"
+  },
+  {
+   "id": "crates-3",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "middle": [
+     "west bandages",
+     "watchers northwest"
+    ],
+    "faces": "n",
+    "by": [
+     0.8,
+     -0.4
+    ]
+   },
+   "why": "off the evening boat"
+  },
+  {
+   "id": "sacks-1",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "fixer's counter",
+     "fixer's counter",
+     "fixer's counter",
+     "fixer's counter",
+     "east corner stool"
+    ],
+    "faces": "e",
+    "by": [
+     -0.1,
+     -0.08
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "sacks-2",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "customers",
+     "customers",
+     "locked goods"
+    ],
+    "faces": "e",
+    "by": [
+     0.13,
+     -0.17
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "sacks-3",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers northwest",
+     "quay cargo"
+    ],
+    "faces": "n",
+    "by": [
+     -0.4,
+     0.85
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "sacks-4",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": "locked goods",
+    "faces": "e",
+    "by": [
+     0.0,
+     0.1
+    ]
+   },
+   "why": "cabbages and dried fish for the men who work the ring"
+  },
+  {
+   "id": "casks-5",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "east slops",
+     "watchers southeast"
+    ],
+    "faces": "n",
+    "by": [
+     0.5,
+     -0.5
+    ]
+   },
+   "why": "spirits, for the winner and the wound"
+  },
+  {
+   "id": "casks-8",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "drink barrels"
+    ],
+    "faces": "n",
+    "by": [
+     -0.77,
+     -0.63
+    ]
+   },
+   "why": "spirits, for the winner and the wound"
+  },
+  {
+   "id": "own-cloth-n",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "locked goods",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "a barge under a red moon",
+   "must": false
+  },
+  {
+   "id": "own-rail-n",
+   "piece": "wide rail for tokens and cords",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "quay cargo",
+    "along": 0.4,
+    "height": 1.6
+   },
+   "why": "a cord for each bet not yet paid",
+   "must": false
+  },
+  {
+   "id": "own-cloth-w",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.2,
+    "height": 1.7
+   },
+   "why": "two men and one knife",
+   "must": false
+  },
+  {
+   "id": "own-feathers-s",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.2,
+    "height": 1.8
+   },
+   "why": "luck, for whoever touches it on the way in",
+   "must": false
+  },
+  {
+   "id": "own-cloth-ne2",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "betting table",
+    "along": 0.05,
+    "height": 1.7
+   },
+   "why": "the night the roof came in",
+   "must": false
+  },
+  {
+   "id": "own-cloth-sw",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southwest",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a champion nobody remembers beating",
+   "must": false
+  },
+  {
+   "id": "more-basket-a",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "middle": "quay cargo",
+    "faces": "e",
+    "by": [
+     -0.4,
+     0.3
+    ]
+   },
+   "why": "bread for the crowd, a cloth over it"
+  },
+  {
+   "id": "more-basket-b",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "middle": [
+     "quay cargo",
+     "quay cargo",
+     "quay cargo",
+     "watchers northwest"
+    ],
+    "faces": "n",
+    "by": [
+     -0.4,
+     0.52
+    ]
+   },
+   "why": "bread for the crowd, a cloth over it"
+  },
+  {
+   "id": "sacks-7",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "watchers southwest",
+     "watchers southwest",
+     "watchers southeast"
+    ],
+    "faces": "e",
+    "by": [
+     0.5,
+     -0.5
+    ]
+   },
+   "why": "vegetables and dried fish, bought off a boat"
+  },
+  {
+   "id": "sacks-8",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "middle": [
+     "fixer's counter",
+     "fixer's counter",
+     "betting table"
+    ],
+    "faces": "n",
+    "by": [
+     0.2,
+     -0.17
+    ]
+   },
+   "why": "vegetables and dried fish, bought off a boat"
+  },
+  {
+   "id": "casks-9",
+   "piece": "small casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "fixer's counter",
+     "locked goods"
+    ],
+    "faces": "n",
+    "by": [
+     0.5,
+     0.35
+    ]
+   },
+   "why": "the cheap ale"
+  },
+  {
+   "id": "casks-10",
+   "piece": "small casks",
+   "role": "store",
+   "put": {
+    "middle": "east slops",
+    "faces": "e",
+    "by": [
+     0.4,
+     0.5
+    ]
+   },
+   "why": "the cheap ale"
+  },
+  {
+   "id": "casks-11",
+   "piece": "lashed casks",
+   "role": "store",
+   "put": {
+    "middle": [
+     "drink barrels",
+     "drink barrels",
+     "watchers southwest"
+    ],
+    "faces": "n",
+    "by": [
+     -0.33,
+     -0.37
+    ]
+   },
+   "why": "the cheap ale"
+  },
+  {
+   "id": "own-hung-1",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.7
+   },
+   "why": "the first bout under a roof, sewn by somebody who was there"
+  },
+  {
+   "id": "own-hung-2",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.65,
+    "height": 1.7
+   },
+   "why": "a hide-red cloth for the days when there is blood"
+  },
+  {
+   "id": "own-hung-3",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.0,
+    "height": 1.7
+   },
+   "why": "two snakes and a cudgel: the old crew's sign"
+  },
+  {
+   "id": "own-hung-4",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.45,
+    "height": 1.7
+   },
+   "why": "it hides the crack the flood left"
+  },
+  {
+   "id": "own-hung-5",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "watchers southeast",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "the wards that send fighters, each with a pin in it"
+  },
+  {
+   "id": "own-hung-6",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.35,
+    "height": 1.6
+   },
+   "why": "the champion of three seasons ago"
+  },
+  {
+   "id": "own-hung-7",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "who holds which corner, drawn for strangers"
+  },
+  {
+   "id": "own-hung-8",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.35,
+    "height": 1.6
+   },
+   "why": "a fighter who never came back for his picture"
+  },
+  {
+   "id": "own-hung-9",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "the way out when the watch comes"
+  },
+  {
+   "id": "own-hung-10",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.0,
+    "height": 1.6
+   },
+   "why": "the season's bouts, scored on a plan of the ring"
+  },
+  {
+   "id": "own-hung-11",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.55,
+    "height": 1.6
+   },
+   "why": "a woman with a broken nose, and proud of it"
+  },
+  {
+   "id": "own-hung-12",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.35,
+    "height": 1.6
+   },
+   "why": "where each crew stands on a big night"
+  },
+  {
+   "id": "own-hung-13",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "the owner's grandfather in this same pit"
+  },
+  {
+   "id": "own-hung-14",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.0,
+    "height": 1.6
+   },
+   "why": "the river towns that owe him money"
+  },
+  {
+   "id": "own-hung-15",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.35,
+    "height": 1.6
+   },
+   "why": "a dog that won more than most men"
+  },
+  {
+   "id": "own-hung-16",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.75,
+    "height": 1.6
+   },
+   "why": "the tunnels under the quay, or so he says"
+  },
+  {
+   "id": "own-hung-17",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.9,
+    "height": 1.6
+   },
+   "why": "nobody will say who this was"
+  },
+  {
+   "id": "own-hung-18",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.7,
+    "height": 1.6
+   },
+   "why": "the yard as it was before the roof"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "own-weapon-rack-full",
+   "at": "own-weapon-rack",
+   "why": "its weapons are fixed to it"
+  },
+  {
+   "id": "sand",
+   "at": "zone:A",
+   "why": "the fighting floor: nothing stands or hangs there"
+  }
+ ]
+}

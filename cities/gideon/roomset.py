@@ -20,7 +20,9 @@ from boats import hatch
 from joinery import casement
 
 ROOT=Path(__file__).resolve().parents[1]
-from roomkit import read, write, check, valid, lights, bake, _bake, seat, exterior, enclosure
+from roomkit import read, write, check, valid, lights, bake, _bake, seat, exterior, enclosure, light_cut
+
+ROOM=read(next(p for p in (ROOT/'src/lite/limits.json',ROOT.parent/'kits/core/lite/limits.json') if p.is_file()))['room']
 
 VIEWS={
  'Shopfloor':{
@@ -97,6 +99,7 @@ def rooms(source=None,lib=None,only=None):
  return jobs
 
 def run(output,game=None,only=None):
+ light=light_cut();check(light or not game,'a game export is never cut from the master: unset KIT_PROFILE=source')
  output=output.resolve()
  if game:
   game=game.resolve()
@@ -136,6 +139,10 @@ def run(output,game=None,only=None):
   for lamp in record['lights']:
    check(len(lamp['position'])==len(lamp['color'])==3 and lamp['watts']>0 and lamp['size']>0,shell,'invalid lamp')
    if 'direction' in lamp:check(len(lamp['direction'])==3 and np.linalg.norm(lamp['direction'])>0 and lamp['sizeY']>0,shell,'invalid window light')
+  if game:
+   # Skyrim's rooms: 177,000 at the middle with their furniture, a palace 200,000 to 500,000 (docs/cost.md).
+   check(counts[0]<=ROOM['hall'],shell,'draws more than a palace of Skyrim does',counts[0])
+   if counts[0]>ROOM['triangles']:print(shell,'draws',counts[0],'triangles, more than the middle room of Skyrim: right for a hall or a temple only',flush=True)
   record.update(triangles=counts,boxes=sum(len(city['pieces'][row[0]]['hulls']) for row in layout))
   digest=hashlib.sha256()
   for filename in ('city.json','city0.bin','city1.bin'):

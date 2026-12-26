@@ -43,6 +43,8 @@ def curtain(f,gate=False,trim=0):
     B('freestone',x,sign*1.197,7.06,.42,.48,.15,.018)
  for z,h,d in ([] if gate else [(6.57,.125,2.32),(7.21,.22,2.79),(7.363,.105,2.86)]):
   B('freestone',0,0,z,w,d,h,.02)
+ # The walk is solid as far as it is drawn, out to the edge of its cornice.
+ if not gate:f.hit(0,0,7.3155,w,2.86,.2)
  if not gate:B('oldstone',0,-1.061,7.697,w,.58,.61,hit=True)
  if not gate:B('freestone',0,-1.061,8.03,w,.69,.12,.021)
  if gate:
@@ -93,7 +95,17 @@ def garland(f,width=2.6,height=2):
   if cards:hanging(f,path,0.014,i,broad=False)
   else:vine(f,path,0.014)
 
+from functools import partial
 from carving import banner as flag,relief,spout,repairs,tablet
+def bracket(f,m,x,y,z,w,d,h):
+ """A corbel high on a wall, seen from below: its face, its two cheeks and its bed."""
+ a,b=x-w/2,x+w/2;p,q=y-d/2,y+d/2;l,t=z-h/2,z+h/2;s=(f.r.random(),f.r.random())
+ for r in ([(a,p,l),(b,p,l),(b,p,t),(a,p,t)],[(a,q,l),(a,p,l),(a,p,t),(a,q,t)],[(b,p,l),(b,q,l),(b,q,t),(b,p,t)],[(a,q,l),(b,q,l),(b,p,l),(a,p,l)]):f.face(m,r,s)
+def post(f,m,x,y,profile,n):
+ """A turned post between two blocks: its sides only, the ends are inside the stone."""
+ from polish import rolled_normals
+ rings=[[(x+r*cos((i+.5)*tau/n),y+r*sin((i+.5)*tau/n),z) for i in range(n)] for z,r in profile]
+ rolled_normals(f,m,rings);f.loft(m,rings,(f.r.random(),f.r.random()),cap=False)
 def overhead(f,x,y,z,r,t,d,n,rise,back=False):
  """An arch ten metres up, seen from below: its face and the underside of its ring, and its back where the sky shows through."""
  a=[pi*j/n for j in range(n+1)];row=lambda r,h,y:[(x-r*cos(q),y,z+h*sin(q)) for q in a];i,o=row(r,rise,0),row(r+t,rise+t,0);p,q=y-d/2,y+d/2;s=(f.r.random(),f.r.random())
@@ -102,21 +114,31 @@ def overhead(f,x,y,z,r,t,d,n,rise,back=False):
   k=j+1;f.face('patina',[on(i[j],p),on(i[k],p),on(o[k],p),on(o[j],p)],s,[(t,tau_[j]),(t,tau_[k]),(0,tau_[k]),(0,tau_[j])])
   f.face('patina',[on(i[j],q),on(i[k],q),on(i[k],p),on(i[j],p)],s)
   if back:f.face('patina',[on(o[j],q),on(o[k],q),on(i[k],q),on(i[j],q)],s)
-def tower(f,roof=True,*,design=None):
+def tower(f,roof=True,*,design=None,walk=None):
  # Nobody stands within 10 m of the shaft's courses and corbels above the door: a 2 cm edge there is under a pixel or two.
  B=f.box;f.plain_above=4.2
- for z,h,w,m in [(-1.55,5.2,5.64,'splash'),(1.12,.24,5.63,'freestone'),(1.36,.25,5.44,'freestone'),(5.97,9.04,5.03,'oldstone'),(8.96,.15,5.25,'freestone'),(10.18,.37,5.69,'freestone'),(10.46,.21,5.94,'ivory'),(10.92,.75,5.64,'oldstone'),(11.37,.16,5.81,'freestone')]:
-  B(m,0,0,z,w,w,h,.025,h>.7)
+ rows=[(-1.55,5.2,5.64,'splash'),(1.12,.24,5.63,'freestone'),(1.36,.25,5.44,'freestone'),(5.97,9.04,5.03,'oldstone'),(8.96,.15,5.25,'freestone'),(10.18,.37,5.69,'freestone'),(10.46,.21,5.94,'ivory'),(10.92,.75,5.64,'oldstone'),(11.37,.16,5.81,'freestone')]
+ # A far tower is the solid one: its doors are a pixel wide there.
+ if f.lod:walk=None
+ if walk:walk.shell(f,rows)
+ else:
+  for z,h,w,m in rows:B(m,0,0,z,w,w,h,.025,h>.7)
  for j in range(4):
   with f.at(a=j*pi/2):
    if not f.lod:
     if j%2==0:tablet(f,design)
     if j==0:repairs(f)
-    with f.at(-1.83,-2.64,8.86):spout(f)
+    if not (walk and walk.room and j in walk.dry):
+     with f.at(-1.83,-2.64,8.86):spout(f)
+    if f.lean:
+     # Four courses, each to its own depth: their fronts and the ledges between, the ends are inside the corner stones.
+     outs=[2.53+.05+.023*f.r.random() for _ in range(4)];s=(f.r.random(),f.r.random());cut=[]
+     for row,o in enumerate(outs):cut+=[(o,1.4775+.381*row),(o,1.8585+.381*row)]
+     for (o,l),(p,t) in zip([(2.5,cut[0][1])]+cut,cut+[(2.5,cut[-1][1])]):f.face('patina',[(-2.36,-o,l),(2.36,-o,l),(2.36,-p,t),(-2.36,-p,t)],s)
     for row in range(4):
      if f.lean:
       # One course, and on it each stone's own face.
-      out=.066+.026*f.r.random();z=1.665+.381*row;B('patina',0,-2.53,z,4.71,2*out,.375)
+      out=outs[row]-2.53;z=1.665+.381*row
       for idx in range(5):
        a=(idx-2)*.944;y=-2.53-out-.002;f.face('patina',[(a-.468,y,z-.186),(a+.468,y,z-.186),(a+.468,y,z+.186),(a-.468,y,z+.186)],(f.r.random(),f.r.random()))
       continue
@@ -124,38 +146,63 @@ def tower(f,roof=True,*,design=None):
       B('patina',(idx-2)*.944,-2.53,1.665+.381*row,.938,.132+f.r.uniform(.0,.052),.375,.013)
    for k in range(7):
     x=(k-3)*.75
-    B('freestone',x,-2.57,9.73,.39,.47,.69,.022)
-    B('freestone',x,-2.65,9.921,.505,.52,.252,.02)
-    if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,4,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
+    cut=partial(bracket,f) if f.lean else B
+    cut('freestone',x,-2.57,9.73,.39,.47,.69,**({} if f.lean else dict(b=.022)))
+    cut('freestone',x,-2.65,9.921,.505,.52,.252,**({} if f.lean else dict(b=.02)))
+    if k<6:overhead(f,x+.375,-2.651,9.787,.229,.124,.475,3,.21) if f.lean else f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
    for k in range(12):
+    if f.lean and k%2==0:
+     # The narrow stones: four sides, the bed and the top are covered by the wide ones.
+     a,b,p,q,l,t=1.964,2.584,-2.606,-1.996,1.525+k*.63,2.155+k*.63;s=(f.r.random(),f.r.random());ring=[(a,p),(b,p),(b,q),(a,q)]
+     for (x,y),(u,v) in zip(ring,ring[1:]+ring[:1]):f.face('freestone',[(x,y,l),(u,v,l),(u,v,t),(x,y,t)],s)
+     continue
     B('freestone',2.274,-2.301,1.84+k*.63,.62+.16*(k%2),.61,.619,.024)
    for x in ((-1.2,1.2) if j%2==0 else ()):
-    for z in (4.44,7.28):
-     B('shadow',x,-2.523,z,.184,.044,1.22)
-     for s in (1,-1):B('freestone',x+s*.16,-2.538,z,.143,.18,1.25,.009)
+    for z in ((4.44,) if walk and walk.room else (4.44,7.28)):
+     if f.lean:f.face('shadow',[(x-.092,-2.545,z-.61),(x+.092,-2.545,z-.61),(x+.092,-2.545,z+.61),(x-.092,-2.545,z+.61)])
+     else:B('shadow',x,-2.523,z,.184,.044,1.22)
+     for s in (1,-1):
+      if f.lean:
+       # A jamb: its front and its two sides.
+       a,b=x+s*.16-.0715,x+s*.16+.0715;u=(f.r.random(),f.r.random());run=[(a,-2.5),(a,-2.628),(b,-2.628),(b,-2.5)]
+       for (p,q),(c,d) in zip(run,run[1:]):f.face('freestone',[(p,q,z-.625),(c,d,z-.625),(c,d,z+.625),(p,q,z+.625)],u)
+      else:B('freestone',x+s*.16,-2.538,z,.143,.18,1.25,.009)
      B('freestone',x,-2.55,z+.68,.54,.19,.16,.017)
      B('freestone',x,-2.55,z-.67,.59,.26,.14,.017)
    if roof:
+    wide=bool(walk and j in walk.open)                                     # two bays thrown into one, toward the arch of a gate
+    if wide:walk.sill(f,j)
     for x in (-2.46,-1.23,0,1.23):
+     if wide and x==0:continue
      if x==-2.46:B('oldstone',x,-2.46,12.54,.493,.493,2.274,.014)
      else:
-      f.turn('patina',x,-2.46,[(11.41,.242),(11.6,.23),(11.74,.142),(13.17,.134),(13.46,.234)] if f.lean else [(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],8 if f.lean else 12)
+      if f.lean:post(f,'patina',x,-2.46,[(11.45,.24),(11.74,.142),(13.17,.134),(13.46,.234)],5)
+      else:f.turn('patina',x,-2.46, [(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],12)
       B('freestone',x,-2.46,13.476,.505,.532,.177,.014)
-     if f.lean:overhead(f,x+.615,-2.46,13.558,.41,.18,.427,6,.464,back=True)
+     if wide and x==-1.23:
+      if f.lean:overhead(f,0,-2.46,13.558,1.025,.18,.427,9,.464,back=True)
+      else:f.arch('patina',0,-2.46,13.558,1.025,.18,.427,13,rise=.464)
+      continue
+     if f.lean:overhead(f,x+.615,-2.46,13.558,.41,.18,.427,5,.464,back=True)
      else:f.arch('patina',x+.615,-2.46,13.558,.41,.18,.427,9,rise=.464)
      if not f.lod and not f.lean:f.arch('freestone',x+.615,-2.61,13.558,.417,.066,.214,9,rise=.464)
     B('oldstone',0,-2.46,14.154,5.417,.44,.323,.012)
-    B('patina',0,-2.53,14.358,5.696,.548,.159,.012)
+    B('patina',0,-2.53,14.358,5.696,.548,.159,0 if f.lean else .012)
     B('oak',0,-2.53,14.52,5.77,.523,.184,.014)
    else:
+    if walk and j in walk.open:walk.sill(f,j)
     for x in (-2.4,-1.2,0,1.2):
+     if walk and j in walk.open and x==0:continue
      B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
  if not roof:
   # The fighting floor, and the parapet round it.
-  f.hit(0,0,11.35,5.6,5.6,.2)
+  if not (walk and walk.room):f.hit(0,0,11.35,5.6,5.6,.2)
   for a in range(4):
-   with f.at(a=a*pi/2):f.hit(0,-2.4,11.99,5.6,.74,1.15)
+   with f.at(a=a*pi/2):
+    if walk and a in walk.open:
+     for e in (-1,1):f.hit(e*1.81,-2.4,11.99,1.98,.74,1.15)
+    else:f.hit(0,-2.4,11.99,5.6,.74,1.15)
  if roof:
   hip(f,6.30,6.30,14.69,2.46,.13,'umber',lined=True)
   # Weather the termination over all four half-round caps. A seated

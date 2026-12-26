@@ -6,4 +6,8 @@
 {"position":[0.536,-0.026,2.341],"color":[1,0.807,0.573],"watts":37,"size":0.477}],"doors":[{"slot":"Cloister -1/entry.1","base":"Leaf","kind":"entry","position":[1.6,-1.497,0,3.141592653589793],"arrival":[1.6,-0.17900000000000005,0.036,0]}],"reserves":[{"role":"berth","position":[-1.458,0.481,0.026,0.0],"extent":[2.069,0.876,1.065],"id":"single-bed","was":"singleBed","built":false},
 {"role":"singleBedAccess","position":[-1.332,-0.458,0.027,0.0],"extent":[0.922,0.922,1.862],"id":"single-bed-access","was":"singleBedAccess","built":false},
 {"role":"prayerIdle","position":[0.897,-0.119,0,3.141592653589793],"extent":[0.724,0.722,1.896],"id":"prayer-idle","was":"prayerIdle","built":false},
-{"role":"prayerIdleAccess","position":[0.897,-0.119,0,3.141592653589793],"extent":[0.922,0.922,1.862],"id":"prayer-idle-access","was":"prayerIdleAccess","built":false}],"zones":[{"zone":"A","lo":[-2.73,-1.41,0.0],"hi":[2.77,1.19,3.25],"floor":11.9,"headroom":3.25}],"uses":[],"serves":["room-retreat"],"walls":[]}
+{"role":"prayerIdleAccess","position":[0.897,-0.119,0,3.141592653589793],"extent":[0.922,0.922,1.862],"id":"prayer-idle-access","was":"prayerIdleAccess","built":false}],"zones":[{"zone":"A","lo":[-2.73,-1.41,0.0],"hi":[2.77,1.19,3.25],"floor":11.9,"headroom":3.25}],"uses":[{"use":"bed side","at":[-1.4,0.1,0.0],"size":[2.2,1.5]},
+{"use":"prayer bench","at":[1.0,0.1,0.0],"size":[1.4,1.2]},
+{"use":"books","at":[2.2,0.1,0.0],"size":[1.0,1.6]},
+{"use":"own chest","at":[-2.1,-1.0,0.0],"size":[1.2,0.8]},
+{"use":"writing sill","at":[0.8,-1.0,0.0],"size":[1.8,0.8]}],"serves":["room-retreat"],"walls":[]}

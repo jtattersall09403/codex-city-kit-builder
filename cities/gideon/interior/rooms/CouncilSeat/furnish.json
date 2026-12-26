@@ -1,0 +1,5239 @@
+{
+ "room": "CouncilSeat",
+ "whose": "gideon-council",
+ "kind": "hall",
+ "about": "The mansion where nobody lives any more. Five good chairs on the far side of a floor with nothing on it: a petitioner has the whole star to cross. The wings are where the work is done, west for paper and east for people, and a governor's fine furniture has been put to use in all of them.",
+ "use": "hall",
+ "open": "8-18",
+ "gives": "a trainer: Cassius Nerva, Speech; the Speaker's locked letters",
+ "narrow": [],
+ "table": "4458346f72b7",
+ "without": {
+  "weapon": "nobody comes armed into the council"
+ },
+ "things": [
+  {
+   "id": "speakers-chair-armchair",
+   "piece": "armchair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "Speaker's chair",
+    "along": 0.5
+   },
+   "user": "Aurelia Hul-Keeth",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "in the middle",
+   "pose": [
+    0.001,
+    3.938,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:06B691"
+  },
+  {
+   "id": "councillors-west-seats-fine-chair",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "councillors' west seats",
+    "along": 0.0
+   },
+   "user": "a councillor",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "a seat at the councillors' west seats",
+   "pose": [
+    -4.072,
+    4.091,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "councillors-west-seats-fine-chair-2",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "councillors' west seats",
+    "along": 1.0
+   },
+   "user": "a councillor",
+   "why": "a seat at the councillors' west seats",
+   "pose": [
+    -2.182,
+    4.091,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "councillors-east-seats-fine-chair",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "councillors' east seats",
+    "along": 0.0
+   },
+   "user": "a councillor",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "a seat at the councillors' east seats",
+   "pose": [
+    2.198,
+    4.091,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "councillors-east-seats-fine-chair-2",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "councillors' east seats",
+    "along": 1.0
+   },
+   "user": "a councillor",
+   "why": "a seat at the councillors' east seats",
+   "pose": [
+    4.072,
+    4.091,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "clerks-desk-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "in": "clerk's desk",
+    "against": "n",
+    "along": 0.5
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for the minutes, an inkwell, two quills, a candle burnt low",
+   "pose": [
+    5.709,
+    3.951,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "clerks-desk-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "clerks-desk-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "the minutes, an inkwell, two quills, a candle burnt low"
+  },
+  {
+   "id": "clerks-desk-seat",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "clerks-desk-desk",
+    "side": "front"
+   },
+   "user": "the council's clerk",
+   "must": true,
+   "why": "a place at the clerk's desk",
+   "pose": [
+    5.709,
+    3.202,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "clerks-desk-table-candle",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "clerks-desk-desk",
+    "where": [
+     0.88,
+     0.8
+    ]
+   },
+   "why": "steady",
+   "pose": [
+    6.134,
+    4.178,
+    0.907,
+    0.0
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "west-public-benches-long-bench",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "west public benches",
+    "along": 0.5
+   },
+   "user": "the public",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "a seat at the west public benches",
+   "pose": [
+    -3.599,
+    -4.126,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "east-public-benches-long-bench",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "east public benches",
+    "along": 0.5
+   },
+   "user": "the public",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "a seat at the east public benches",
+   "pose": [
+    3.601,
+    -4.126,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "west-public-benches-small-hanging",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "in": "west cloaks",
+    "hung": "s",
+    "along": 0.0,
+    "height": 1.6
+   },
+   "why": "the order of speaking",
+   "pose": [
+    -12.115,
+    -4.606,
+    1.05,
+    3.1416
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "merchant-councillors-table-end-table",
+   "piece": "end table",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "merchant councillor's table",
+    "along": 0.0
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for a contract used for teaching, a ledger, a few coins",
+   "pose": [
+    -7.459,
+    0.432,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:024CA6"
+  },
+  {
+   "id": "merchant-councillors-table-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "merchant-councillors-table-end-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "a contract used for teaching, a ledger, a few coins"
+  },
+  {
+   "id": "merchant-councillors-table-fine-chair",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "against": "w",
+    "in": "councillors' west seats",
+    "along": 1.0
+   },
+   "user": "Cassius Nerva",
+   "why": "on the days he teaches",
+   "pose": [
+    -16.891,
+    2.998,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "west-cloaks-cloak-pegs",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "in": "west cloaks",
+    "height": 1.5,
+    "hung": "n",
+    "along": 0.5
+   },
+   "why": "councillors' cloaks",
+   "pose": [
+    -11.405,
+    4.29,
+    0.915,
+    0.0
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "west-cloaks-mirror",
+   "piece": "mirror",
+   "role": "dressing",
+   "put": {
+    "in": "west cloaks",
+    "height": 1.6,
+    "hung": "n",
+    "along": 1
+   },
+   "why": "to go in looking right",
+   "pose": [
+    -10.188,
+    4.358,
+    1.11,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:2E4CBE"
+  },
+  {
+   "id": "west-cloaks-goods",
+   "role": "goods",
+   "put": {
+    "in": "west shelves",
+    "height": 1.6,
+    "hung": "s",
+    "along": 0.5
+   },
+   "goods": "clothes",
+   "wide": 1.6,
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "robes of office"
+  },
+  {
+   "id": "west-shelves-fine-bookcase",
+   "piece": "fine bookcase",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "west shelves",
+    "along": 0.0
+   },
+   "why": "for the city's acts",
+   "pose": [
+    -16.682,
+    1.291,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02136E"
+  },
+  {
+   "id": "west-shelves-fine-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-shelves-fine-bookcase"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "the city's acts"
+  },
+  {
+   "id": "west-shelves-low-shelf",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "in": "west shelves",
+    "against": "n",
+    "along": 0.5
+   },
+   "why": "for petitions",
+   "pose": [
+    -15.6,
+    4.001,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0CE786"
+  },
+  {
+   "id": "west-shelves-low-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-shelves-low-shelf"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "petitions"
+  },
+  {
+   "id": "dispatch-desk-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": "dispatch desk",
+    "faces": "e",
+    "by": [
+     0.4,
+     0
+    ]
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for letters going out, sealing wax",
+   "pose": [
+    -12.6,
+    -8.4,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "dispatch-desk-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "dispatch-desk-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "letters going out, sealing wax"
+  },
+  {
+   "id": "dispatch-desk-seat",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "dispatch-desk-desk",
+    "side": "front"
+   },
+   "user": "a messenger",
+   "must": true,
+   "why": "writing where he is told",
+   "pose": [
+    -11.851,
+    -8.4,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "dispatch-desk-table-candle",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "dispatch-desk-desk",
+    "where": [
+     0.88,
+     0.8
+    ]
+   },
+   "why": "bright",
+   "pose": [
+    -12.827,
+    -7.975,
+    0.907,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "copy-room-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "in": "copy room",
+    "against": "s",
+    "along": 0.5
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for a petition in three copies",
+   "pose": [
+    -13.002,
+    -13.551,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "copy-room-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "copy-room-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "a petition in three copies"
+  },
+  {
+   "id": "copy-room-desk-2",
+   "piece": "night table",
+   "role": "container",
+   "put": {
+    "in": "copy room",
+    "against": "s",
+    "along": 0
+   },
+   "why": "for a petition in one",
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "pose": [
+    -11.888,
+    -13.736,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0C2A06"
+  },
+  {
+   "id": "copy-room-desk-2-holds",
+   "role": "goods",
+   "put": {
+    "on": "copy-room-desk-2"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "a petition in one"
+  },
+  {
+   "id": "copy-room-chair",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "in": "copy room",
+    "against": "s",
+    "along": 1
+   },
+   "user": "a copyist",
+   "why": "a seat at the copy room",
+   "pose": [
+    -14.262,
+    -13.726,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "copy-room-chair-2",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "in": "dispatch desk",
+    "against": "n",
+    "along": 0.05
+   },
+   "user": "a copyist",
+   "why": "a seat at the copy room",
+   "pose": [
+    -13.313,
+    -7.859,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "paper-store-bookcase",
+   "piece": "bookcase",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "paper store",
+    "along": 0.0
+   },
+   "why": "for clean paper, by size",
+   "pose": [
+    -16.801,
+    -10.709,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02E6CD"
+  },
+  {
+   "id": "paper-store-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "paper-store-bookcase"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "clean paper, by size"
+  },
+  {
+   "id": "paper-store-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "against": "w",
+    "along": 0.29
+   },
+   "goods": "stores",
+   "wide": 3.5,
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "paper in bales",
+   "pose": [
+    -16.96,
+    -7.826,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "ushers-chair",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "middle": "ushers",
+    "faces": "n",
+    "by": [
+     0.4,
+     -0.4
+    ]
+   },
+   "user": "an usher",
+   "why": "a seat at the ushers",
+   "pose": [
+    13.4,
+    -8.766,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "visitors-waiting-long-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "visitors waiting",
+    "along": 0.0
+   },
+   "user": "visitors",
+   "why": "on cushions",
+   "pose": [
+    13.484,
+    -13.779,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "visitors-waiting-long-bench-2",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "in": "visitors waiting",
+    "against": "s",
+    "along": 1
+   },
+   "user": "visitors",
+   "why": "longer",
+   "pose": [
+    11.538,
+    -13.726,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "visitors-waiting-woven-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "visitors waiting"
+   },
+   "why": "a governor's",
+   "pose": [
+    13.0,
+    -12.4,
+    0.0,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "visitors-waiting-end-table",
+   "piece": "end table",
+   "role": "container",
+   "put": {
+    "in": "ushers",
+    "against": "e",
+    "along": 0.5
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "why": "for a dish of apples nobody dares touch",
+   "pose": [
+    16.803,
+    -8.4,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:024CA6"
+  },
+  {
+   "id": "visitors-waiting-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "visitors-waiting-end-table"
+   },
+   "goods": "household",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "a dish of apples nobody dares touch"
+  },
+  {
+   "id": "east-cabinet-fine-cupboard",
+   "piece": "fine cupboard",
+   "role": "container",
+   "put": {
+    "against": "e",
+    "in": "east cabinet",
+    "along": 0.5
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "why": "for the governor's plate",
+   "pose": [
+    16.799,
+    1.8,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021364"
+  },
+  {
+   "id": "east-cabinet-fine-cupboard-holds",
+   "role": "goods",
+   "put": {
+    "on": "east-cabinet-fine-cupboard"
+   },
+   "goods": "household",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "the governor's plate"
+  },
+  {
+   "id": "east-cabinet-painting",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "east cabinet",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "the last governor",
+   "pose": [
+    17.181,
+    1.8,
+    1.263,
+    4.7124
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "gifts-to-the-city-low-shelf",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "gifts to the city",
+    "along": 0.0
+   },
+   "why": "for a gold paddle, a stone frog, a ship in amber",
+   "pose": [
+    10.891,
+    4.001,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0CE786"
+  },
+  {
+   "id": "gifts-to-the-city-low-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "gifts-to-the-city-low-shelf"
+   },
+   "goods": "offerings",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a gold paddle, a stone frog, a ship in amber"
+  },
+  {
+   "id": "gifts-to-the-city-goods",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "gifts to the city",
+    "along": 1.0
+   },
+   "goods": "household",
+   "wide": 1.0,
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "gifts too large for a shelf",
+   "pose": [
+    12.39,
+    4.16,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tea-things-fine-cupboard",
+   "piece": "fine cupboard",
+   "role": "container",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.93
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "why": "for cups for forty",
+   "pose": [
+    16.799,
+    -11.737,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021364"
+  },
+  {
+   "id": "tea-things-fine-cupboard-holds",
+   "role": "goods",
+   "put": {
+    "on": "tea-things-fine-cupboard"
+   },
+   "goods": "kitchen",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "cups for forty"
+  },
+  {
+   "id": "tea-things-goods",
+   "role": "goods",
+   "put": {
+    "in": "tea things",
+    "against": "e",
+    "along": 0.5
+   },
+   "goods": "kitchen",
+   "wide": 1.6,
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "urns",
+   "pose": [
+    16.96,
+    -10.0,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "council-table-long-table",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": "council table",
+    "faces": "n",
+    "by": [
+     0,
+     -0.4
+    ]
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for papers at every place, a jug, cups for water",
+   "pose": [
+    0.0,
+    1.4,
+    4.1,
+    3.1416
+   ],
+   "form": "Skyrim.esm:024CB9"
+  },
+  {
+   "id": "council-table-long-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "council-table-long-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "papers at every place, a jug, cups for water"
+  },
+  {
+   "id": "council-table-seat-2",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "back",
+    "slide": -0.6
+   },
+   "user": "a councillor",
+   "must": true,
+   "why": "a place at the council table",
+   "pose": [
+    0.744,
+    0.253,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "council-table-seat-3",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "back",
+    "slide": 0.6
+   },
+   "user": "a councillor",
+   "must": true,
+   "why": "a place at the council table",
+   "pose": [
+    -0.744,
+    0.253,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "council-table-seat-4",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "left",
+    "slide": 0
+   },
+   "user": "a councillor",
+   "must": true,
+   "why": "a place at the council table",
+   "pose": [
+    1.922,
+    1.4,
+    4.1,
+    1.5708
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "council-table-seat-5",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "right",
+    "slide": 0
+   },
+   "user": "a councillor",
+   "must": true,
+   "why": "a place at the council table",
+   "pose": [
+    -1.927,
+    1.4,
+    4.1,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "council-table-seat-6",
+   "piece": "turned stool",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "back",
+    "slide": 0,
+    "faces": "away",
+    "gap": 0.02
+   },
+   "user": "a councillor",
+   "must": true,
+   "why": "a place at the council table",
+   "pose": [
+    0.0,
+    0.424,
+    4.1,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnTurnedStool"
+  },
+  {
+   "id": "council-table-seat-7",
+   "piece": "turned stool",
+   "role": "seat",
+   "put": {
+    "at": "council-table-long-table",
+    "side": "left",
+    "slide": -1,
+    "faces": "away",
+    "gap": 0.02
+   },
+   "user": "Aurelia Hul-Keeth",
+   "must": true,
+   "why": "at the head",
+   "pose": [
+    1.751,
+    1.989,
+    4.1,
+    4.7124
+   ],
+   "form": "made:gideon:GidFurnTurnedStool"
+  },
+  {
+   "id": "council-clerk-end-table",
+   "piece": "night table",
+   "role": "container",
+   "put": {
+    "middle": "council clerk"
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "why": "for a pen, notes in a quick hand",
+   "pose": [
+    -5.9,
+    1.8,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:0C2A06"
+  },
+  {
+   "id": "council-clerk-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "council-clerk-end-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "a pen, notes in a quick hand"
+  },
+  {
+   "id": "council-clerk-chair",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "against": "w",
+    "in": "council table",
+    "along": 1.0
+   },
+   "user": "the clerk",
+   "why": "apart",
+   "pose": [
+    -16.926,
+    2.862,
+    4.1,
+    4.7124
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "gallery-south-long-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "gallery south",
+    "faces": "n",
+    "by": [
+     0,
+     -0.35
+    ]
+   },
+   "user": "people who may listen but not speak",
+   "why": "a seat at the gallery south",
+   "pose": [
+    -4.4,
+    -3.25,
+    4.1,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "minute-room-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "minute room",
+    "along": 0.0
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for minutes, fair and foul",
+   "pose": [
+    -14.441,
+    3.951,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "minute-room-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "minute-room-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "minutes, fair and foul"
+  },
+  {
+   "id": "minute-room-chair",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "minute room",
+    "along": 1.0
+   },
+   "user": "a clerk",
+   "why": "a seat at the minute room",
+   "pose": [
+    -11.938,
+    4.126,
+    4.1,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRushChair"
+  },
+  {
+   "id": "minute-room-woven-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "minute room"
+   },
+   "why": "a governor's bedroom carpet",
+   "pose": [
+    -13.4,
+    2.6,
+    4.1,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "minute-books-fine-bookcase",
+   "piece": "fine bookcase",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.71
+   },
+   "why": "for minutes since the first sitting",
+   "pose": [
+    -16.801,
+    -1.343,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02136E"
+  },
+  {
+   "id": "minute-books-fine-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "minute-books-fine-bookcase"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "minutes since the first sitting"
+  },
+  {
+   "id": "minute-books-low-shelf",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.86
+   },
+   "why": "for this year's",
+   "pose": [
+    -16.682,
+    1.126,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0CE786"
+  },
+  {
+   "id": "minute-books-low-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "minute-books-low-shelf"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "this year's"
+  },
+  {
+   "id": "private-letters-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": "private letters"
+   },
+   "why": "for letters that are not in the minutes",
+   "pose": [
+    -13.2,
+    -10.4,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "private-letters-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "private-letters-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "letters that are not in the minutes"
+  },
+  {
+   "id": "private-letters-seat",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "private-letters-desk",
+    "side": "front"
+   },
+   "user": "whoever has the key that week",
+   "must": true,
+   "why": "a place at the private letters",
+   "pose": [
+    -13.2,
+    -11.152,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "private-letters-fine-chest",
+   "piece": "fine chest",
+   "role": "container",
+   "put": {
+    "middle": "private letters",
+    "faces": "n",
+    "by": [
+     0.8,
+     0.8
+    ]
+   },
+   "owner": "the civic council",
+   "lock": 4,
+   "contents": "household",
+   "why": "more of them; the Speaker has the key",
+   "pose": [
+    -12.4,
+    -9.6,
+    4.1,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0D8831"
+  },
+  {
+   "id": "west-loft-shelves-bookcase",
+   "piece": "bookcase",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.29
+   },
+   "why": "for maps, surveys",
+   "pose": [
+    -16.801,
+    -8.257,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02E6CD"
+  },
+  {
+   "id": "west-loft-shelves-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-loft-shelves-bookcase"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "maps, surveys"
+  },
+  {
+   "id": "west-loft-shelves-bookcase-2",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.14
+   },
+   "why": "for taxes",
+   "pose": [
+    -16.801,
+    -10.726,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0CE786"
+  },
+  {
+   "id": "west-loft-shelves-bookcase-2-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-loft-shelves-bookcase-2"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "taxes"
+  },
+  {
+   "id": "receiving-room-fine-round-table",
+   "piece": "fine round table",
+   "role": "table",
+   "put": {
+    "middle": "receiving room"
+   },
+   "user": "the civic council",
+   "serves": [
+    "room-councilseat"
+   ],
+   "must": true,
+   "why": "for wine, small cakes, a bowl of flowers",
+   "pose": [
+    13.0,
+    -10.4,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:02136B"
+  },
+  {
+   "id": "receiving-room-fine-round-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "receiving-room-fine-round-table"
+   },
+   "goods": "household",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "wine, small cakes, a bowl of flowers"
+  },
+  {
+   "id": "receiving-room-seat",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "receiving-room-fine-round-table",
+    "side": "front"
+   },
+   "user": "an envoy",
+   "must": true,
+   "why": "a place at the receiving room",
+   "pose": [
+    13.0,
+    -11.282,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "receiving-room-seat-2",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "receiving-room-fine-round-table",
+    "side": "back"
+   },
+   "user": "the Speaker",
+   "must": true,
+   "why": "a place at the receiving room",
+   "pose": [
+    13.0,
+    -9.448,
+    4.1,
+    3.1416
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "receiving-room-seat-3",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "receiving-room-fine-round-table",
+    "side": "left"
+   },
+   "user": "an interpreter",
+   "must": true,
+   "why": "a place at the receiving room",
+   "pose": [
+    12.048,
+    -10.4,
+    4.1,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "receiving-room-woven-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "receiving room"
+   },
+   "why": "the best in the city",
+   "pose": [
+    13.0,
+    -10.4,
+    4.1,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "wine-table-fine-cupboard",
+   "piece": "fine cupboard",
+   "role": "container",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.64
+   },
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "why": "for wine, a jug, silver goblets and one cup that does not match",
+   "pose": [
+    16.799,
+    -7.102,
+    4.08,
+    4.7124
+   ],
+   "form": "Skyrim.esm:021364"
+  },
+  {
+   "id": "wine-table-fine-cupboard-holds",
+   "role": "goods",
+   "put": {
+    "on": "wine-table-fine-cupboard"
+   },
+   "goods": "household",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "wine, a jug, silver goblets and one cup that does not match"
+  },
+  {
+   "id": "governors-old-study-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "governor's old study",
+    "along": 0.0
+   },
+   "why": "for a globe, a dry inkwell",
+   "pose": [
+    12.559,
+    3.951,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "governors-old-study-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "governors-old-study-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "few",
+   "why": "a globe, a dry inkwell"
+  },
+  {
+   "id": "governors-old-study-seat",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "governors-old-study-desk",
+    "side": "front"
+   },
+   "user": "nobody",
+   "must": true,
+   "why": "but it is dusted",
+   "pose": [
+    12.559,
+    3.199,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:021375"
+  },
+  {
+   "id": "governors-old-study-fine-bookcase",
+   "piece": "fine bookcase",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "governor's old study",
+    "along": 1.0
+   },
+   "why": "for the governor's own books",
+   "pose": [
+    14.309,
+    4.001,
+    4.1,
+    0.0
+   ],
+   "form": "Skyrim.esm:02136E"
+  },
+  {
+   "id": "governors-old-study-fine-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "governors-old-study-fine-bookcase"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "the governor's own books"
+  },
+  {
+   "id": "governors-old-study-woven-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "governor's old study"
+   },
+   "why": "red",
+   "pose": [
+    13.6,
+    2.4,
+    4.1,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "portrait-wall-painting",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "height": 1.6,
+    "hung": "e",
+    "along": 0.14
+   },
+   "why": "a governor",
+   "pose": [
+    17.181,
+    1.471,
+    5.343,
+    4.7124
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "portrait-wall-painting-2",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "height": 1.6,
+    "hung": "e",
+    "along": 0.29
+   },
+   "why": "a governor, sterner",
+   "pose": [
+    17.181,
+    -1.14,
+    5.343,
+    4.7124
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "portrait-wall-small-rug",
+   "piece": "rush floor mat",
+   "role": "dressing",
+   "put": {
+    "middle": "portrait wall"
+   },
+   "why": "under them",
+   "pose": [
+    16.397,
+    -0.2,
+    4.1,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnRushFloorMat"
+  },
+  {
+   "id": "wall-tapestry-1",
+   "piece": "tapestry",
+   "role": "dressing",
+   "why": "the city's founding",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.3,
+    "height": 1.55
+   },
+   "pose": [
+    17.191,
+    -1.345,
+    0.519,
+    4.7124
+   ],
+   "form": "Journey to Baan Malur.esp:230F4C"
+  },
+  {
+   "id": "wall-tapestry-3",
+   "piece": "roll rack",
+   "role": "dressing",
+   "why": "the acts of the city, tied by the year",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.3,
+    "height": 1.55
+   },
+   "pose": [
+    -17.092,
+    -8.134,
+    1.09,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnRollRack"
+  },
+  {
+   "id": "wall-tapestry-5",
+   "piece": "roll rack",
+   "role": "dressing",
+   "why": "petitions granted",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.7,
+    "height": 1.55
+   },
+   "pose": [
+    -17.092,
+    -1.306,
+    1.09,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnRollRack"
+  },
+  {
+   "id": "wall-tapestry-7",
+   "piece": "tapestry",
+   "role": "dressing",
+   "why": "a market",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.2,
+    "height": 1.55
+   },
+   "pose": [
+    -17.191,
+    -9.783,
+    0.519,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F4C"
+  },
+  {
+   "id": "wall-painting-11",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "a governor's horse",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.7,
+    "height": 1.6
+   },
+   "pose": [
+    17.181,
+    -8.171,
+    1.263,
+    4.7124
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "wall-painting-13",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "Gideon from the water",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    -17.062,
+    -4.72,
+    1.263,
+    1.5708
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "wall-painting-15",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "the council of 4E 100",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.6
+   },
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "wall-wall-map-17",
+   "piece": "wall map",
+   "role": "dressing",
+   "why": "Black Marsh, with most of it blank",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.6
+   },
+   "pose": [
+    -6.07,
+    4.36,
+    4.963,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:06BBA2"
+  },
+  {
+   "id": "wall-mirror-19",
+   "piece": "mirror",
+   "role": "dressing",
+   "why": "gilt",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.2,
+    "height": 1.6
+   },
+   "pose": [
+    -4.26,
+    4.358,
+    1.11,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:2E4CBE"
+  },
+  {
+   "id": "wall-mirror-21",
+   "piece": "mirror",
+   "role": "dressing",
+   "why": "gilt, its pair",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.6
+   },
+   "pose": [
+    4.23,
+    4.358,
+    1.11,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:2E4CBE"
+  },
+  {
+   "id": "wall-tapestry-23",
+   "piece": "tapestry",
+   "role": "dressing",
+   "why": "gold and black",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.55
+   },
+   "pose": [
+    -17.191,
+    -8.204,
+    4.599,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F4C"
+  },
+  {
+   "id": "wall-tapestry-25",
+   "piece": "tapestry",
+   "role": "dressing",
+   "why": "a treaty being signed",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.7,
+    "height": 1.55
+   },
+   "pose": [
+    -17.191,
+    -1.396,
+    4.599,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F4C"
+  },
+  {
+   "id": "wall-small-hanging-27",
+   "piece": "small hanging",
+   "role": "dressing",
+   "why": "the council's oath",
+   "put": {
+    "in": "minute room",
+    "hung": "n",
+    "along": 0.25,
+    "height": 1.6
+   },
+   "pose": [
+    -14.043,
+    4.35,
+    5.149,
+    0.0
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "wall-small-hanging-29",
+   "piece": "striped wall cloth",
+   "role": "dressing",
+   "why": "sailcloth stripes, cheap off the quay",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.7,
+    "height": 1.05
+   },
+   "pose": [
+    17.155,
+    -8.302,
+    4.632,
+    4.7124
+   ],
+   "form": "made:gideon:GidFurnStripedWallCloth"
+  },
+  {
+   "id": "wall-painting-31",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "a still sea",
+   "put": {
+    "in": "zone:B",
+    "hung": "w",
+    "along": 0.39,
+    "height": 1.6
+   },
+   "pose": [
+    -17.181,
+    -6.714,
+    5.343,
+    1.5708
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "more-papers",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "papers in boxes, this year's petitions",
+   "wide": 3.1,
+   "owner": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.43
+   },
+   "pose": [
+    16.841,
+    -3.662,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "more-papers-2",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "papers in boxes, last year's",
+   "wide": 2.6,
+   "owner": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "against": "w",
+    "along": 0.5
+   },
+   "pose": [
+    -16.841,
+    -4.724,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "more-lamp",
+   "role": "goods",
+   "goods": "stores",
+   "amount": "full",
+   "why": "candles and a spare lantern",
+   "wide": 1.8,
+   "owner": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "against": "w",
+    "along": 0.64
+   },
+   "pose": [
+    -16.96,
+    -2.418,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "more-spare",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "spare chairs' cushions",
+   "wide": 3.0,
+   "owner": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "height": 1.55,
+    "hung": "e",
+    "along": 1
+   },
+   "pose": [
+    17.13,
+    -12.36,
+    1.2,
+    4.7124
+   ]
+  },
+  {
+   "id": "more-deed",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "deed boxes",
+   "wide": 1.2,
+   "owner": "the civic council",
+   "put": {
+    "in": "merchant councillor's table",
+    "against": "n",
+    "along": 0.5
+   },
+   "pose": [
+    -6.6,
+    4.16,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "more-a",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "a governor's trunks",
+   "wide": 1.2,
+   "owner": "the civic council",
+   "put": {
+    "in": "merchant councillor's table",
+    "against": "e",
+    "along": 0.5
+   }
+  },
+  {
+   "id": "more-wine",
+   "role": "goods",
+   "goods": "stores",
+   "amount": "full",
+   "why": "wine",
+   "wide": 1.2,
+   "owner": "the civic council",
+   "put": {
+    "in": "merchant councillor's table",
+    "against": "s",
+    "along": 0.5
+   },
+   "pose": [
+    -6.6,
+    -4.16,
+    0.0,
+    3.1416
+   ]
+  },
+  {
+   "id": "more-feast",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "feast plates and jugs",
+   "wide": 2.2,
+   "owner": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.62
+   },
+   "pose": [
+    16.96,
+    -6.653,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "more-surveys",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "surveys, rolled in jars",
+   "wide": 1.0,
+   "owner": "the civic council",
+   "put": {
+    "in": "merchant councillor's table",
+    "height": 1.55,
+    "hung": "w",
+    "along": 0.5
+   },
+   "pose": [
+    -7.786,
+    0.71,
+    1.2,
+    1.5708
+   ]
+  },
+  {
+   "id": "more-tax",
+   "role": "goods",
+   "goods": "household",
+   "amount": "full",
+   "why": "tax rolls in chests",
+   "wide": 1.2,
+   "owner": "the civic council",
+   "put": {
+    "in": "west cloaks",
+    "against": "n",
+    "along": 0.95
+   },
+   "pose": [
+    -10.599,
+    4.16,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "councillors-west-seats-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "councillors' west seats",
+    "hung": "n",
+    "along": 0.95
+   },
+   "pose": [
+    -1.992,
+    4.314,
+    1.44,
+    0.0
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "west-public-benches-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "west public benches",
+    "hung": "e",
+    "along": 0.95
+   },
+   "pose": [
+    17.114,
+    -3.178,
+    1.44,
+    4.7124
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "east-public-benches-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "east public benches",
+    "hung": "e",
+    "along": 0.95
+   },
+   "pose": [
+    17.114,
+    -3.178,
+    1.44,
+    4.7124
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "minute-books-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "minute books",
+    "hung": "w",
+    "along": 0.95
+   },
+   "pose": [
+    -17.114,
+    0.857,
+    5.539,
+    1.5708
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "portrait-wall-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "portrait wall",
+    "hung": "e",
+    "along": 0.05
+   },
+   "pose": [
+    17.114,
+    0.855,
+    5.539,
+    4.7124
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "wall-painting-43",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "grapes and a dead heron",
+   "put": {
+    "hung": "s",
+    "in": "wine table",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    16.4,
+    -13.981,
+    5.362,
+    3.1416
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "wall-painting-44",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "the first surveyor",
+   "put": {
+    "hung": "s",
+    "in": "west loft shelves",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    -16.4,
+    -13.981,
+    5.362,
+    3.1416
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "gallery-south-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "gallery south",
+    "hung": "s",
+    "along": 0.5
+   },
+   "pose": [
+    -4.401,
+    -4.314,
+    5.539,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "wall-small-hanging-41",
+   "piece": "ochre wall cloth",
+   "role": "dressing",
+   "why": "a gift from a marsh neighbour",
+   "put": {
+    "hung": "s",
+    "in": "receiving room",
+    "along": 0,
+    "height": 1.05
+   },
+   "pose": [
+    13.08,
+    -14.231,
+    4.642,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnOchreWallCloth"
+  },
+  {
+   "id": "wall-small-hanging-42",
+   "piece": "rush wall mat",
+   "role": "dressing",
+   "why": "plaited rush against the damp",
+   "put": {
+    "hung": "s",
+    "in": "private letters",
+    "along": 1,
+    "height": 1.05
+   },
+   "pose": [
+    -13.065,
+    -14.244,
+    4.584,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRushWallMat"
+  },
+  {
+   "id": "own-panelled-settle",
+   "piece": "panelled settle",
+   "role": "seat",
+   "why": "for petitioners",
+   "user": "whoever waits",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.25
+   },
+   "pose": [
+    16.85,
+    -0.591,
+    0.0,
+    4.7124
+   ],
+   "form": "made:gideon:GidFurnPanelledSettle"
+  },
+  {
+   "id": "own-clerk-s-high-desk",
+   "piece": "clerk's high desk",
+   "role": "table",
+   "why": "the minutes are taken here",
+   "user": "the civic council",
+   "put": {
+    "in": "zone:A",
+    "against": "n",
+    "along": 1
+   },
+   "pose": [
+    7.138,
+    4.099,
+    0.0,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnClerksHighDesk"
+  },
+  {
+   "id": "own-clerk-s-high-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "own-clerk-s-high-desk"
+   },
+   "goods": "papers",
+   "amount": "few",
+   "why": "papers and a quill",
+   "owner": "the civic council"
+  },
+  {
+   "id": "own-pigeonhole-case",
+   "piece": "pigeonhole case",
+   "role": "store",
+   "why": "minutes, year by year",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.38
+   },
+   "pose": [
+    -2.842,
+    4.204,
+    4.08,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnPigeonholeCase"
+  },
+  {
+   "id": "own-pigeonhole-case-holds",
+   "role": "goods",
+   "put": {
+    "on": "own-pigeonhole-case"
+   },
+   "goods": "papers",
+   "amount": "some",
+   "why": "rolls of paper",
+   "owner": "the civic council"
+  },
+  {
+   "id": "west-public-front-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "west public benches",
+    "faces": "n",
+    "by": [
+     -0.4,
+     0.6
+    ]
+   },
+   "why": "the petitioners' bench"
+  },
+  {
+   "id": "east-public-front-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "east public benches",
+    "faces": "n",
+    "by": [
+     0.4,
+     0.6
+    ]
+   },
+   "why": "the witnesses' bench"
+  },
+  {
+   "id": "west-sorting-table",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "dispatch desk",
+     "west shelves"
+    ],
+    "faces": "w"
+   },
+   "why": "the petitions are sorted here, one heap to a street"
+  },
+  {
+   "id": "west-sorting-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-sorting-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "letters, rolls, a candle, an inkwell"
+  },
+  {
+   "id": "west-sorting-chair-1",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "west-sorting-table",
+    "side": "front",
+    "slide": -0.5
+   },
+   "why": "a seat at the sorting"
+  },
+  {
+   "id": "west-sorting-chair-2",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "west-sorting-table",
+    "side": "front",
+    "slide": 0.5
+   },
+   "why": "a seat at the sorting"
+  },
+  {
+   "id": "west-sorting-chair-3",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "west-sorting-table",
+    "side": "back",
+    "slide": 0
+   },
+   "why": "a seat at the sorting"
+  },
+  {
+   "id": "west-roll-case-3",
+   "piece": "bookcase",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "against": "w",
+    "along": 0.42
+   },
+   "why": "the land book and its copies"
+  },
+  {
+   "id": "west-roll-case-3-holds",
+   "role": "goods",
+   "put": {
+    "on": "west-roll-case-3"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "ledgers, books"
+  },
+  {
+   "id": "cloaks-bench",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "in": "west cloaks",
+    "against": "n",
+    "along": 0.1
+   },
+   "why": "councillors change their boots"
+  },
+  {
+   "id": "east-waiting-table",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "ushers",
+     "east cabinet"
+    ],
+    "faces": "e"
+   },
+   "why": "visitors are given wine at it, and left to wait"
+  },
+  {
+   "id": "east-waiting-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "east-waiting-table"
+   },
+   "goods": "kitchen",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a jug, cups, fruit, bread, a candle"
+  },
+  {
+   "id": "east-waiting-chair-1",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "east-waiting-table",
+    "side": "front",
+    "slide": -0.5
+   },
+   "why": "a visitor's seat"
+  },
+  {
+   "id": "east-waiting-chair-2",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "east-waiting-table",
+    "side": "front",
+    "slide": 0.5
+   },
+   "why": "a visitor's seat"
+  },
+  {
+   "id": "east-waiting-chair-3",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "east-waiting-table",
+    "side": "back",
+    "slide": -0.5
+   },
+   "why": "a visitor's seat"
+  },
+  {
+   "id": "east-waiting-chair-4",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "east-waiting-table",
+    "side": "back",
+    "slide": 0.5
+   },
+   "why": "a visitor's seat"
+  },
+  {
+   "id": "ushers-settle",
+   "piece": "panelled settle",
+   "role": "seat",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.8
+   },
+   "why": "the porters sit here"
+  },
+  {
+   "id": "east-brazier",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "middle": [
+     "visitors waiting",
+     "ushers"
+    ],
+    "faces": "n",
+    "by": [
+     0.98,
+     0.0
+    ]
+   },
+   "why": "for those kept waiting"
+  },
+  {
+   "id": "council-clerk-desk",
+   "piece": "clerk's high desk",
+   "role": "table",
+   "put": {
+    "in": "council clerk",
+    "against": "n",
+    "along": 0.5
+   },
+   "why": "he writes standing"
+  },
+  {
+   "id": "council-clerk-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "council-clerk-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a ledger, ink"
+  },
+  {
+   "id": "gallery-south-bench-2",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "gallery south",
+    "faces": "n",
+    "by": [
+     0.0,
+     0.6
+    ]
+   },
+   "why": "the public's bench, first row"
+  },
+  {
+   "id": "receiving-brazier",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "middle": "receiving room",
+    "faces": "n",
+    "by": [
+     0.69,
+     0.69
+    ]
+   },
+   "why": "the wing has no hearth"
+  },
+  {
+   "id": "study-chest",
+   "piece": "fine chest",
+   "role": "container",
+   "put": {
+    "in": "governor's old study",
+    "against": "e",
+    "along": 0.2
+   },
+   "owner": "the civic council",
+   "contents": "household",
+   "lock": 0,
+   "why": "plate wrapped in cloth"
+  },
+  {
+   "id": "wine-chest",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "in": "wine table",
+    "against": "e",
+    "along": 0.9
+   },
+   "why": "wine for guests"
+  },
+  {
+   "id": "wine-chest-holds",
+   "role": "goods",
+   "put": {
+    "on": "wine-chest"
+   },
+   "goods": "kitchen",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "bottles, a jug, cups"
+  },
+  {
+   "id": "more-round-table",
+   "piece": "round table",
+   "role": "table",
+   "why": "they are kept waiting and given something to read",
+   "put": {
+    "middle": "visitors waiting",
+    "faces": "n",
+    "by": [
+     -0.45,
+     0
+    ]
+   },
+   "pose": [
+    12.55,
+    -12.4,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02EC1F"
+  },
+  {
+   "id": "more-round-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "more-round-table"
+   },
+   "goods": "papers",
+   "amount": "some",
+   "why": "petitions, a certificate",
+   "owner": "the civic council"
+  },
+  {
+   "id": "more-round-table-seat",
+   "piece": "panel chair",
+   "role": "seat",
+   "put": {
+    "at": "more-round-table",
+    "side": "front"
+   },
+   "user": "whoever sits there",
+   "why": "drawn up to it",
+   "pose": [
+    12.55,
+    -11.588,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnPanelChair"
+  },
+  {
+   "id": "more-round-table-seat-2",
+   "piece": "panel chair",
+   "role": "seat",
+   "put": {
+    "at": "more-round-table",
+    "side": "left"
+   },
+   "user": "whoever sits there",
+   "why": "drawn up to it",
+   "pose": [
+    13.432,
+    -12.4,
+    0.0,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnPanelChair"
+  },
+  {
+   "id": "more-fine-cupboard",
+   "piece": "fine cupboard",
+   "role": "container",
+   "why": "cups for a governor's visit",
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "put": {
+    "in": "east cabinet",
+    "against": "n",
+    "along": 0.5
+   },
+   "pose": [
+    15.6,
+    3.999,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:021364"
+  },
+  {
+   "id": "more-fine-bookcase",
+   "piece": "fine bookcase",
+   "role": "store",
+   "why": "minutes, a shelf to a year",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.58
+   },
+   "pose": [
+    -16.801,
+    -3.483,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02136E"
+  },
+  {
+   "id": "more-fine-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "more-fine-bookcase"
+   },
+   "goods": "papers",
+   "amount": "some",
+   "why": "ledgers, reports",
+   "owner": "the civic council"
+  },
+  {
+   "id": "more-bookcase",
+   "piece": "bookcase",
+   "role": "store",
+   "why": "surveys nobody has asked for since the war",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.0
+   },
+   "pose": [
+    -16.801,
+    -13.031,
+    4.08,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02E6CD"
+  },
+  {
+   "id": "more-bookcase-holds",
+   "role": "goods",
+   "put": {
+    "on": "more-bookcase"
+   },
+   "goods": "papers",
+   "amount": "some",
+   "why": "surveys, maps, scrolls",
+   "owner": "the civic council"
+  },
+  {
+   "id": "more-dresser",
+   "piece": "dresser",
+   "role": "container",
+   "why": "the plate that came with the house",
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "household",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 1.0
+   },
+   "pose": [
+    16.803,
+    -13.034,
+    4.08,
+    4.7124
+   ],
+   "form": "Skyrim.esm:024CA5"
+  },
+  {
+   "id": "speakers-rug",
+   "piece": "red floor rug",
+   "role": "dressing",
+   "put": {
+    "middle": "petitioner's place",
+    "faces": "n"
+   },
+   "why": "where a petitioner stops to speak",
+   "pose": [
+    0.0,
+    1.9,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRedFloorRug"
+  },
+  {
+   "id": "door-rug",
+   "piece": "red floor rug",
+   "role": "dressing",
+   "put": {
+    "middle": [
+     "west public benches",
+     "east public benches"
+    ],
+    "faces": "n",
+    "by": [
+     0.0,
+     0.4
+    ]
+   },
+   "why": "the way in to the star",
+   "pose": [
+    0.0,
+    -2.9,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRedFloorRug"
+  },
+  {
+   "id": "west-second-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "west petition floor",
+    "faces": "n"
+   },
+   "why": "a second row for the petitioners",
+   "pose": [
+    -3.0,
+    -1.25,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "east-second-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "east petition floor",
+    "faces": "n"
+   },
+   "why": "a second row for the witnesses",
+   "pose": [
+    3.4,
+    -1.25,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "east-third-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "east petition floor, back",
+    "faces": "n"
+   },
+   "why": "a third row for the witnesses",
+   "pose": [
+    3.4,
+    -0.1,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "merchant-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "merchant councillor's table",
+    "faces": "e",
+    "by": [
+     0.2,
+     0.0
+    ]
+   },
+   "why": "the Company's own carpet",
+   "pose": [
+    -6.4,
+    0.8,
+    0.0,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "door-candle-stand-west",
+   "piece": "candle stand",
+   "role": "dressing",
+   "put": {
+    "middle": "west petition floor",
+    "faces": "n",
+    "by": [
+     -1.0,
+     1.0
+    ]
+   },
+   "why": "lit at every sitting",
+   "pose": [
+    -4.0,
+    -0.25,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05F222"
+  },
+  {
+   "id": "door-candle-stand-east",
+   "piece": "candle stand",
+   "role": "dressing",
+   "put": {
+    "middle": "east petition floor",
+    "faces": "n",
+    "by": [
+     1.0,
+     -0.6
+    ]
+   },
+   "why": "lit at every sitting",
+   "pose": [
+    4.4,
+    -1.85,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05F222"
+  },
+  {
+   "id": "ushers-rug",
+   "piece": "ochre floor rug",
+   "role": "dressing",
+   "put": {
+    "middle": "ushers",
+    "faces": "n",
+    "by": [
+     0.0,
+     -0.9
+    ]
+   },
+   "why": "where a visitor waits to be called",
+   "pose": [
+    13.0,
+    -9.3,
+    0.0,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnOchreFloorRug"
+  },
+  {
+   "id": "gifts-rug",
+   "piece": "red floor rug",
+   "role": "dressing",
+   "put": {
+    "middle": "gifts floor",
+    "faces": "e"
+   },
+   "why": "before the gifts",
+   "pose": [
+    11.4,
+    1.6,
+    0.0,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnRedFloorRug"
+  },
+  {
+   "id": "gallery-rug",
+   "piece": "ochre floor rug",
+   "role": "dressing",
+   "put": {
+    "middle": "gallery south",
+    "faces": "e",
+    "by": [
+     0.0,
+     0.2
+    ]
+   },
+   "why": "the public's side of the rail",
+   "pose": [
+    -4.4,
+    -2.7,
+    4.1,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnOchreFloorRug"
+  },
+  {
+   "id": "council-candle-west",
+   "piece": "candle stand",
+   "role": "dressing",
+   "put": {
+    "middle": "council west end",
+    "faces": "n"
+   },
+   "why": "for a late sitting",
+   "pose": [
+    -3.2,
+    2.3,
+    4.08,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05F222"
+  },
+  {
+   "id": "council-candle-east",
+   "piece": "candle stand",
+   "role": "dressing",
+   "put": {
+    "middle": "council east end",
+    "faces": "n"
+   },
+   "why": "for a late sitting",
+   "pose": [
+    3.2,
+    2.3,
+    4.08,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05F222"
+  },
+  {
+   "id": "gallery-north-bench",
+   "piece": "long bench",
+   "role": "seat",
+   "put": {
+    "middle": "gallery south, east",
+    "faces": "n"
+   },
+   "why": "the public's bench, the other side of the stair head",
+   "pose": [
+    4.4,
+    -2.9,
+    4.08,
+    3.1416
+   ],
+   "form": "Skyrim.esm:02E6CF"
+  },
+  {
+   "id": "gallery-east-rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "gallery south, east",
+    "faces": "e",
+    "by": [
+     0,
+     0.9
+    ]
+   },
+   "why": "the public's side of the rail",
+   "pose": [
+    4.4,
+    -2.0,
+    4.08,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "copy-table",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "copy room",
+     "dispatch desk"
+    ],
+    "faces": "s"
+   },
+   "why": "three copyists work at it by day"
+  },
+  {
+   "id": "copy-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "copy-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "paper, ink, quills, a knife, a candle"
+  },
+  {
+   "id": "copy-table-chair-1",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "at": "copy-table",
+    "side": "front",
+    "slide": -0.6,
+    "gap": 0.3
+   },
+   "why": "a copyist's seat"
+  },
+  {
+   "id": "copy-table-chair-2",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "at": "copy-table",
+    "side": "front",
+    "slide": 0.5,
+    "gap": 0.3
+   },
+   "why": "a copyist's seat"
+  },
+  {
+   "id": "copy-table-chair-3",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "at": "copy-table",
+    "side": "back",
+    "slide": 0
+   },
+   "why": "a copyist's seat"
+  },
+  {
+   "id": "ushers-desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": "ushers",
+    "faces": "s",
+    "by": [
+     -0.4,
+     0.2
+    ]
+   },
+   "why": "the visitors' book is signed here"
+  },
+  {
+   "id": "ushers-desk-holds",
+   "role": "goods",
+   "put": {
+    "on": "ushers-desk"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a book, an inkwell, a candle"
+  },
+  {
+   "id": "minute-room-table",
+   "piece": "fine square table",
+   "role": "table",
+   "put": {
+    "middle": "minute room",
+    "faces": "s",
+    "by": [
+     0.86,
+     -0.48
+    ]
+   },
+   "why": "proofs spread to dry"
+  },
+  {
+   "id": "minute-room-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "minute-room-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "paper, ink"
+  },
+  {
+   "id": "council-sideboard",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "in": "council table",
+    "against": "n",
+    "along": 0.2
+   },
+   "why": "water, wine and the bell"
+  },
+  {
+   "id": "council-sideboard-holds",
+   "role": "goods",
+   "put": {
+    "on": "council-sideboard"
+   },
+   "goods": "kitchen",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a jug, cups, a bowl"
+  },
+  {
+   "id": "study-table",
+   "piece": "fine round table",
+   "role": "table",
+   "put": {
+    "middle": "governor's old study",
+    "faces": "n",
+    "by": [
+     0.6,
+     -0.6
+    ]
+   },
+   "why": "a map of the river, held down with cups"
+  },
+  {
+   "id": "study-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "study-table"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "full",
+   "why": "a map, cups, a candle"
+  },
+  {
+   "id": "lack-4",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.5,
+    "height": 1.65
+   },
+   "why": "the roads that Gideon answers for"
+  },
+  {
+   "id": "lack-6",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "w",
+    "along": 0.2,
+    "height": 1.6
+   },
+   "why": "for those who come in wet"
+  },
+  {
+   "id": "lack-7",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.8,
+    "height": 1.6
+   },
+   "why": "for those who come in wet"
+  },
+  {
+   "id": "lack-9",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.65,
+    "height": 1.65
+   },
+   "why": "it covers a crack"
+  },
+  {
+   "id": "lack-12",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "w",
+    "along": 0.95,
+    "height": 1.65
+   },
+   "why": "from the tribes south of the wall"
+  },
+  {
+   "id": "own-chart-paper",
+   "piece": "sea chart",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "paper store",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the coast, as the tax office knows it",
+   "must": false
+  },
+  {
+   "id": "own-cloth-loft",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "west loft shelves",
+    "along": 0.8,
+    "height": 1.7
+   },
+   "why": "moths have had one corner",
+   "must": false
+  },
+  {
+   "id": "fill-6",
+   "piece": "crate",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.05
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-7",
+   "piece": "wall candle",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-8",
+   "piece": "wall candle",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-9",
+   "piece": "small wall map",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-11",
+   "piece": "mirror",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.2,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-12",
+   "piece": "painting",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-14",
+   "piece": "wall candle",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.8,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-15",
+   "piece": "painting",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.35,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-17",
+   "piece": "mirror",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.05,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-19",
+   "piece": "mirror",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.95,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-20",
+   "piece": "wall candle",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.95,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-30",
+   "piece": "wall candle",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.05,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-32",
+   "piece": "small wall map",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.95,
+    "height": 1.5
+   },
+   "fill": true
+  },
+  {
+   "id": "fill-33",
+   "piece": "scroll chest",
+   "role": "store",
+   "why": "what such a household has more of",
+   "put": {
+    "against": "e",
+    "in": "zone:B",
+    "along": 0.5
+   },
+   "fill": true
+  },
+  {
+   "id": "open-106",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "councillors' east seats",
+     "tea things"
+    ],
+    "faces": "n",
+    "by": [
+     0.1,
+     -0.25
+    ]
+   },
+   "why": "the rolls of a whole street are laid out along it on tax day"
+  },
+  {
+   "id": "open-106-chair",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "open-106",
+    "side": "front"
+   },
+   "why": "for whoever is writing"
+  },
+  {
+   "id": "open-106-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-106"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-108",
+   "piece": "fine square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "councillors' west seats",
+     "tea things"
+    ],
+    "faces": "n",
+    "by": [
+     0.4,
+     -0.15
+    ]
+   },
+   "why": "a witness signs here with the clerk looking on"
+  },
+  {
+   "id": "open-108-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-108"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-109",
+   "piece": "fine square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "councillors' east seats",
+     "paper store"
+    ],
+    "faces": "n",
+    "by": [
+     -0.4,
+     -0.15
+    ]
+   },
+   "why": "the governor played cards at it; the council counts votes"
+  },
+  {
+   "id": "open-109-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-109"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-113",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "east council bench",
+     "east council bench",
+     "ushers"
+    ],
+    "faces": "n",
+    "by": [
+     0.23,
+     0.17
+    ]
+   },
+   "why": "whoever is next waits on it"
+  },
+  {
+   "id": "open-114",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "east public benches",
+     "east cabinet"
+    ],
+    "faces": "s",
+    "by": [
+     -0.3,
+     -0.45
+    ]
+   },
+   "why": "a witness is told to sit here and not to speak"
+  },
+  {
+   "id": "open-115",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "gifts floor",
+     "gifts floor",
+     "gifts floor",
+     "gifts floor",
+     "visitors waiting"
+    ],
+    "faces": "n",
+    "by": [
+     -0.02,
+     0.0
+    ]
+   },
+   "why": "for the runners, between errands"
+  },
+  {
+   "id": "open-116",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "middle": [
+     "copy room",
+     "copy room",
+     "copy room",
+     "copy room",
+     "visitors waiting"
+    ],
+    "faces": "n",
+    "by": [
+     -0.9,
+     -0.26
+    ]
+   },
+   "why": "spoiled sheets, to be scraped and used again"
+  },
+  {
+   "id": "open-117",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "middle": [
+     "visitors waiting",
+     "visitors waiting",
+     "visitors waiting",
+     "visitors waiting",
+     "copy room"
+    ],
+    "faces": "n",
+    "by": [
+     0.9,
+     -0.14
+    ]
+   },
+   "why": "rolls to go back to the shelves"
+  },
+  {
+   "id": "open-118",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": [
+     "gifts floor",
+     "gifts floor",
+     "visitors waiting"
+    ],
+    "faces": "n",
+    "by": [
+     -0.23,
+     -0.13
+    ]
+   },
+   "why": "water for the clerks",
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "stores"
+  },
+  {
+   "id": "open-119",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "middle": [
+     "west cloaks",
+     "dispatch desk"
+    ],
+    "faces": "n",
+    "by": [
+     0.5,
+     -0.6
+    ]
+   },
+   "why": "lamp oil, drawn off a jug at a time",
+   "owner": "the civic council",
+   "lock": 0,
+   "contents": "stores"
+  },
+  {
+   "id": "open-123",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "middle": [
+     "clerk's desk",
+     "visitors waiting"
+    ],
+    "faces": "n",
+    "by": [
+     -0.2,
+     0.0
+    ]
+   },
+   "why": "it came up the river for a wedding that was called off"
+  },
+  {
+   "id": "open-124",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "gifts floor",
+     "gifts floor",
+     "east petition floor, back"
+    ],
+    "faces": "n",
+    "by": [
+     -0.03,
+     -0.03
+    ]
+   },
+   "why": "a petition is read through once here before it goes in"
+  },
+  {
+   "id": "open-124-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-124"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-125",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west public benches",
+     "west shelves"
+    ],
+    "faces": "e",
+    "by": [
+     -0.2,
+     -0.25
+    ]
+   },
+   "why": "three councillors agree here what they will say in the hall"
+  },
+  {
+   "id": "open-125-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-125"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-126",
+   "piece": "wicker settle",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "west cloaks",
+     "west cloaks",
+     "west cloaks",
+     "copy room"
+    ],
+    "faces": "s",
+    "by": [
+     0.5,
+     -0.45
+    ]
+   },
+   "why": "for those who came a long way"
+  },
+  {
+   "id": "open-130",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": [
+     "east cabinet",
+     "east petition floor, back"
+    ],
+    "faces": "e",
+    "by": [
+     0.3,
+     0.25
+    ]
+   },
+   "why": "names are taken down here"
+  },
+  {
+   "id": "open-130-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-130"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-132",
+   "piece": "chart table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west council bench",
+     "west council bench",
+     "dispatch desk"
+    ],
+    "faces": "n",
+    "by": [
+     0.07,
+     0.17
+    ]
+   },
+   "why": "the river as it ran ten years ago"
+  },
+  {
+   "id": "open-132-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-132"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-136",
+   "piece": "candle stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "tea things",
+     "east petition floor, back"
+    ],
+    "faces": "n",
+    "by": [
+     0.3,
+     0.15
+    ]
+   },
+   "why": "the hall is dark by four in the wet months"
+  },
+  {
+   "id": "open-137",
+   "piece": "candle stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "visitors waiting",
+     "gifts to the city"
+    ],
+    "faces": "n",
+    "by": [
+     -0.4,
+     0.4
+    ]
+   },
+   "why": "so the clerk can go on writing"
+  },
+  {
+   "id": "open-139",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "receiving room",
+     "governor's old study"
+    ],
+    "faces": "n",
+    "by": [
+     0.6,
+     0.4
+    ]
+   },
+   "why": "the map of the drains is unrolled here, with cups on its corners"
+  },
+  {
+   "id": "open-139-chair",
+   "piece": "fine chair",
+   "role": "seat",
+   "put": {
+    "at": "open-139",
+    "side": "front"
+   },
+   "why": "for whoever is writing"
+  },
+  {
+   "id": "open-139-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-139"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-140",
+   "piece": "fine square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "council clerk",
+     "west loft shelves"
+    ],
+    "faces": "n",
+    "by": [
+     0.25,
+     0.4
+    ]
+   },
+   "why": "seals are pressed here and left to cool"
+  },
+  {
+   "id": "open-140-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-140"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-142",
+   "piece": "fine square table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west loft shelves",
+     "west loft shelves",
+     "council table"
+    ],
+    "faces": "e",
+    "by": [
+     0.03,
+     0.2
+    ]
+   },
+   "why": "the answers go out from here in three languages"
+  },
+  {
+   "id": "open-142-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-142"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-144",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "west loft shelves",
+     "west loft shelves",
+     "west loft shelves",
+     "west loft shelves",
+     "council west end"
+    ],
+    "faces": "w",
+    "by": [
+     -0.14,
+     -0.18
+    ]
+   },
+   "why": "an old man waits here every tenth day"
+  },
+  {
+   "id": "open-145",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "gallery south, east",
+     "gallery south, east",
+     "council west end"
+    ],
+    "faces": "n",
+    "by": [
+     -0.07,
+     -0.03
+    ]
+   },
+   "why": "whoever is next waits on it"
+  },
+  {
+   "id": "open-148",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": [
+     "wine table",
+     "council east end"
+    ],
+    "faces": "e",
+    "by": [
+     0.9,
+     0.1
+    ]
+   },
+   "why": "a letter for someone who cannot write"
+  },
+  {
+   "id": "open-148-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-148"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-149",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": [
+     "minute books",
+     "minute books",
+     "minute books",
+     "gallery south"
+    ],
+    "faces": "n",
+    "by": [
+     -0.0,
+     -0.23
+    ]
+   },
+   "why": "the night clerk's"
+  },
+  {
+   "id": "open-149-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-149"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-150",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "middle": [
+     "wine table",
+     "wine table",
+     "council table"
+    ],
+    "faces": "e",
+    "by": [
+     -0.23,
+     0.13
+    ]
+   },
+   "why": "complaints about water, all of them"
+  },
+  {
+   "id": "open-150-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-150"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-151",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "west loft shelves",
+     "west loft shelves",
+     "council clerk"
+    ],
+    "faces": "w",
+    "by": [
+     -0.5,
+     0.3
+    ]
+   },
+   "why": "visitors are given something to drink at it"
+  },
+  {
+   "id": "open-151-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-151"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-152",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "wine table",
+     "council west end"
+    ],
+    "faces": "n",
+    "by": [
+     0.6,
+     0.2
+    ]
+   },
+   "why": "the ones who will not sit together stand round it"
+  },
+  {
+   "id": "open-152-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-152"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-153",
+   "piece": "wicker settle",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "gallery south, east",
+     "gallery south, east",
+     "minute room"
+    ],
+    "faces": "s",
+    "by": [
+     0.03,
+     -0.03
+    ]
+   },
+   "why": "letters are read on it, by the light"
+  },
+  {
+   "id": "open-154",
+   "piece": "wicker settle",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "council table",
+     "council table",
+     "council table",
+     "private letters"
+    ],
+    "faces": "n",
+    "by": [
+     0.0,
+     0.15
+    ]
+   },
+   "why": "two can talk here and not be heard from the chairs"
+  },
+  {
+   "id": "open-155",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "middle": [
+     "minute books",
+     "minute books",
+     "minute books",
+     "gallery south, east"
+    ],
+    "faces": "s",
+    "by": [
+     -0.5,
+     -0.32
+    ]
+   },
+   "why": "the year's minutes, in order"
+  },
+  {
+   "id": "open-156",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "middle": [
+     "minute books",
+     "minute books",
+     "gallery south, east"
+    ],
+    "faces": "s",
+    "by": [
+     -0.23,
+     -0.1
+    ]
+   },
+   "why": "older minutes, less in order"
+  },
+  {
+   "id": "open-158",
+   "piece": "chart table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "gallery south, east",
+     "gallery south, east",
+     "council east end"
+    ],
+    "faces": "n",
+    "by": [
+     -0.3,
+     -0.03
+    ]
+   },
+   "why": "a plan nobody has signed yet"
+  },
+  {
+   "id": "open-158-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-158"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-159",
+   "piece": "chart table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "council east end",
+     "council east end",
+     "council east end",
+     "receiving room"
+    ],
+    "faces": "n",
+    "by": [
+     -0.55,
+     -0.32
+    ]
+   },
+   "why": "the roads out, with the bad bridges marked"
+  },
+  {
+   "id": "open-159-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-159"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-162",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "middle": [
+     "gallery south, east",
+     "gallery south, east",
+     "gallery south, east",
+     "wine table"
+    ],
+    "faces": "e",
+    "by": [
+     0.1,
+     0.35
+    ]
+   },
+   "why": "sealing wax and string"
+  },
+  {
+   "id": "open-163",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "middle": [
+     "council table",
+     "receiving room"
+    ],
+    "faces": "e",
+    "by": [
+     0.5,
+     0.1
+    ]
+   },
+   "why": "blotting sand"
+  },
+  {
+   "id": "open-164",
+   "piece": "low bookrest table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "council table",
+     "wine table"
+    ],
+    "faces": "e",
+    "by": [
+     0.4,
+     0.55
+    ]
+   },
+   "why": "the city's charter lies open on it"
+  },
+  {
+   "id": "open-164-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-164"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-165",
+   "piece": "low bookrest table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "council table",
+     "west loft shelves"
+    ],
+    "faces": "w",
+    "by": [
+     -0.4,
+     0.6
+    ]
+   },
+   "why": "a book of precedents, much thumbed"
+  },
+  {
+   "id": "open-165-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-165"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-166",
+   "piece": "low bookrest table",
+   "role": "table",
+   "put": {
+    "middle": [
+     "minute room",
+     "wine table"
+    ],
+    "faces": "n",
+    "by": [
+     -0.4,
+     0.25
+    ]
+   },
+   "why": "the roll of those who may vote"
+  },
+  {
+   "id": "open-166-holds",
+   "role": "goods",
+   "put": {
+    "on": "open-166"
+   },
+   "goods": "papers",
+   "owner": "the civic council",
+   "amount": "some",
+   "why": "what the day left on it"
+  },
+  {
+   "id": "open-167",
+   "piece": "candle stand",
+   "role": "store",
+   "put": {
+    "middle": [
+     "minute books",
+     "minute books",
+     "minute books",
+     "gallery south, east"
+    ],
+    "faces": "n",
+    "by": [
+     0.6,
+     0.57
+    ]
+   },
+   "why": "the hall is dark by four in the wet months"
+  },
+  {
+   "id": "open-169",
+   "piece": "wicker armchair",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "west loft shelves",
+     "west loft shelves",
+     "west loft shelves",
+     "council table"
+    ],
+    "faces": "s",
+    "by": [
+     0.1,
+     0.15
+    ]
+   },
+   "why": "the governor's wife sat here, they say"
+  },
+  {
+   "id": "open-170",
+   "piece": "wicker armchair",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "gallery south",
+     "gallery south",
+     "council clerk"
+    ],
+    "faces": "n",
+    "by": [
+     0.2,
+     0.23
+    ]
+   },
+   "why": "taken by whoever comes first"
+  },
+  {
+   "id": "open-171",
+   "piece": "wicker armchair",
+   "role": "seat",
+   "put": {
+    "middle": [
+     "council west end",
+     "council west end",
+     "council west end",
+     "private letters"
+    ],
+    "faces": "n",
+    "by": [
+     0.0,
+     -0.22
+    ]
+   },
+   "why": "turned to the gallery rail, to hear the hall"
+  },
+  {
+   "id": "cloth-3",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "west cloaks",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a hunt nobody here ever rode in"
+  },
+  {
+   "id": "cloth-4",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "west shelves",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the river trade, barge by barge"
+  },
+  {
+   "id": "cloth-6",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "ushers",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a treaty being signed"
+  },
+  {
+   "id": "cloth-8",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "ushers",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "woven here, after he had gone"
+  },
+  {
+   "id": "cloth-10",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "east cabinet",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a saint of the Imperials"
+  },
+  {
+   "id": "cloth-11",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "gifts to the city",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "boats under a Hist"
+  },
+  {
+   "id": "cloth-12",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "tea things",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a market day"
+  },
+  {
+   "id": "cloth-14",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "minute room",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the city's arms, as the Empire drew them"
+  },
+  {
+   "id": "cloth-15",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "private letters",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a flood, and the people on the roofs"
+  },
+  {
+   "id": "cloth-16",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "receiving room",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the founding, with too many heroes"
+  },
+  {
+   "id": "cloth-17",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "governor's old study",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a hunt nobody here ever rode in"
+  },
+  {
+   "id": "cloth-18",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "governor's old study",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the river trade, barge by barge"
+  },
+  {
+   "id": "cloth-19",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.25,
+    "height": 1.7
+   },
+   "why": "a gift from Stormhold, hung where it can be seen"
+  },
+  {
+   "id": "cloth-20",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a treaty being signed"
+  },
+  {
+   "id": "cloth-21",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.0,
+    "height": 1.7
+   },
+   "why": "the old governor's garden"
+  },
+  {
+   "id": "cloth-22",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.55,
+    "height": 1.7
+   },
+   "why": "woven here, after he had gone"
+  },
+  {
+   "id": "cloth-23",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.4,
+    "height": 1.7
+   },
+   "why": "the eight wards, each with its bird"
+  },
+  {
+   "id": "cloth-24",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.25,
+    "height": 1.7
+   },
+   "why": "a saint of the Imperials"
+  },
+  {
+   "id": "cloth-25",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.55,
+    "height": 1.7
+   },
+   "why": "boats under a Hist"
+  },
+  {
+   "id": "cloth-26",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.65,
+    "height": 1.7
+   },
+   "why": "a market day"
+  },
+  {
+   "id": "cloth-27",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.25,
+    "height": 1.7
+   },
+   "why": "a feast that is still argued over"
+  },
+  {
+   "id": "cloth-28",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.4,
+    "height": 1.7
+   },
+   "why": "the city's arms, as the Empire drew them"
+  },
+  {
+   "id": "cloth-29",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "a flood, and the people on the roofs"
+  },
+  {
+   "id": "cloth-30",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "clerk's desk",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the mansion when it was new"
+  },
+  {
+   "id": "cloth-32",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "west shelves",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "woven by a petitioner"
+  },
+  {
+   "id": "cloth-33",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "dispatch desk",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the road to Stormhold"
+  },
+  {
+   "id": "cloth-34",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "dispatch desk",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the first Speaker"
+  },
+  {
+   "id": "cloth-35",
+   "piece": "mirror",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "copy room",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "it throws the lamp back into the room"
+  },
+  {
+   "id": "cloth-36",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "paper store",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a ward's token"
+  },
+  {
+   "id": "cloth-37",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "paper store",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the north bank, surveyed"
+  },
+  {
+   "id": "cloth-38",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "ushers",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a councillor long dead"
+  },
+  {
+   "id": "cloth-40",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "council table",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "a guild gave it"
+  },
+  {
+   "id": "cloth-41",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "council table",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the drains"
+  },
+  {
+   "id": "cloth-42",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "gallery south",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the mansion when it was new"
+  },
+  {
+   "id": "cloth-43",
+   "piece": "mirror",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "gallery south",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "for a clerk to put his collar straight"
+  },
+  {
+   "id": "cloth-44",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "minute books",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "woven by a petitioner"
+  },
+  {
+   "id": "cloth-45",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "minute books",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the road to Stormhold"
+  },
+  {
+   "id": "cloth-46",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "private letters",
+    "along": 0.5,
+    "height": 1.7
+   },
+   "why": "the first Speaker"
+  },
+  {
+   "id": "cloth-b1",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.0,
+    "height": 1.7
+   },
+   "why": "the wards' own mark, eight threads"
+  },
+  {
+   "id": "cloth-b2",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.1,
+    "height": 1.7
+   },
+   "why": "the ferry, before the bridge"
+  },
+  {
+   "id": "cloth-b3",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.95,
+    "height": 1.7
+   },
+   "why": "a clerk's daughter wove it"
+  },
+  {
+   "id": "cloth-b4",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.0,
+    "height": 1.7
+   },
+   "why": "the mansion's first owner, face to the wall for a year"
+  },
+  {
+   "id": "cloth-b5",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "reeds and herons"
+  },
+  {
+   "id": "cloth-b6",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.45,
+    "height": 1.7
+   },
+   "why": "from the people of the south bank"
+  },
+  {
+   "id": "cloth-b7",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "a name nobody can read any more"
+  },
+  {
+   "id": "cloth-b8",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 1.0,
+    "height": 1.7
+   },
+   "why": "the hall, on the day it opened"
+  },
+  {
+   "id": "cloth-b9",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.0,
+    "height": 1.7
+   },
+   "why": "two hands and a rope"
+  },
+  {
+   "id": "cloth-b10",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.7
+   },
+   "why": "it was meant for another room"
+  },
+  {
+   "id": "cloth-b11",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.85,
+    "height": 1.7
+   },
+   "why": "a barge with one oar"
+  },
+  {
+   "id": "cloth-b12",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.95,
+    "height": 1.7
+   },
+   "why": "given in place of a fine"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stair-wall",
+   "at": "zone:B",
+   "wall": "s",
+   "why": "the stairs come up before the bare lengths of this wall, so nobody can stand there to hang anything"
+  },
+  {
+   "id": "star",
+   "at": "zone:A",
+   "wall": "middle",
+   "why": "the public floor: petitioners and their witnesses stand on the star, before the chairs"
+  }
+ ]
+}

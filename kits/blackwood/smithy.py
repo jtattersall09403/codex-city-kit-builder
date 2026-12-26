@@ -75,19 +75,48 @@ def hood(f,fx,fy):
    B('iron' if z>1 else 'patina',s*1.144,.171,z,.323,.781,.113,.01)
   B('basalt',s*1.144,-.047,2.05,.376,1.202,.129,.017)
   f.beam('iron',(s*1.147,-.168,1.76),(s*1.147,-.967,2.103),.083,.079,.006)
- B('shadow',0,-.276,2.161,2.578,1.637,.116,.012)
- def ring(w,d,z,t=0):
-  return [(u*w+t*fx,v*d-.263+t*(fy+.263),z) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
- f.loft('brick',[ring(1.331,.84,2.109),ring(1.304,.821,2.293),ring(.53,.429,3.192,.84),ring(.399,.361,3.426,1)])
- B('brick',fx,fy,3.414,.747,.694,.174,.01)
- for w,d,z,t in [(1.35,.861,2.149,0),(1.314,.837,2.279,0),(.577,.458,3.165,.818)]:
-  f.loft('iron',[ring(w,d,z-.044,t),ring(w,d,z+.042,t)])
-  if not f.lod:
-   for x in np.linspace(-w+.093,w-.093,round(w*6)):
-    a=x+t*fx;b=-d-.263+t*(fy+.263)
-    stud(f,'bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8,compact=True)
+ canopy(f,fx,fy)
  for x in (-1.015,-.87,-.725):hoop(f,x,-1.127,2.116,.054,.013)
  f.socket('flue',fx,fy,3.78)
+RINGS=((0,1.331,.84,2.109),(0,1.304,.821,2.293),(.84,.53,.429,3.192),(1,.399,.361,3.426))
+def canopy(f,fx,fy):
+ """The hood over the forge: laid brick on a stone kerb, hollow and black within, from the piers to the flue.
+
+ The kerb has a real thickness, so from the anvil the smith looks up past its edge into the throat. The courses lie
+ to the slope and are black over the fire; two iron straps with bronze heads hold them, and a collar takes the flue.
+ """
+ table=np.array(RINGS)
+ def ring(z,inset=0.):
+  t,w,d=(float(np.interp(z,table[:,3],table[:,i])) for i in range(3));w-=inset;d-=inset
+  return [(u*w+t*fx,v*d-.263+t*(fy+.263),z) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+ if f.lod:return f.loft('brick',[ring(z) for z in table[:,3]])
+ r=random.Random(f.key+' canopy')
+ wide=lambda k,z:math.dist(ring(z)[k-1],ring(z)[k])
+ BRICK=.026;BED=BRICK+.011;PITCH=.104;JOINT=.01;FOOT=2.235;TOP=3.166;N=int((TOP-FOOT)/PITCH);PITCH=(TOP-FOOT)/N
+ # The kerb the courses stand on: moulded outside, and thick enough to be seen from below.
+ f.loft('basalt',[ring(z,i) for z,i in ((2.097,.185),(2.097,.012),(2.112,-.014),(2.171,-.03),(2.199,-.026),(2.222,.004),(2.238,BED))],cap=False,wrap=False)
+ # The throat: one black skin, seen from within.
+ f.loft('smoked',[ring(z,i)[::-1] for z,i in ((2.096,.185),(2.3,.165),(3.12,.09))],cap=False,wrap=False);f.face('shadow',ring(3.12,.09)[::-1])
+ f.loft('patina',[ring(z,BED) for z in (FOOT-.01,2.293,TOP+.03)],cap=False,wrap=False)          # the mortar
+ for k in range(N):
+  z=FOOT+k*PITCH;top=z+PITCH-JOINT
+  for side in (0,1,2):          # left, front and right of one who stands before it; the back leans away from the wall, where nobody comes
+   L=wide((side)%4,z+PITCH/2);n=max(2,round(L/.27));cut=[0,*[(i+.5*(k%2))/n+r.uniform(-.006,.006) for i in range(1-k%2,n)],1]
+   for a,b in zip(cut,cut[1:]):
+    e=JOINT/2/L;a+=e*(a>0);b-=e*(b<1);proud=r.uniform(0,.006)*(a>0)*(b<1);shift=(r.random(),r.random())
+    def at(q,h,i):R=ring(h,i);p,s=np.array(R[side-1]),np.array(R[side]);return p+(s-p)*q
+    A,B,C,D=at(a,z,BRICK-proud),at(b,z,BRICK-proud),at(b,top,BRICK-proud),at(a,top,BRICK-proud);i,j,m,l=at(a,z,BED+.004),at(b,z,BED+.004),at(b,top,BED+.004),at(a,top,BED+.004)
+    stock='smoked' if k<2 or k<4 and r.random()<.55-.2*(k-2) else 'fired'
+    for q in ((A,B,C,D),(i,A,D,l),(B,j,m,C),(i,j,B,A),(D,C,m,l)):f.face(stock,q,shift)
+ # Two straps lie on the courses, and a stone collar takes the flue.
+ for z,h in ((2.41,.074),(3.05,.066)):
+  f.loft('iron',[ring(z,.02),ring(z,.008),ring(z+h,.008),ring(z+h,.02)],cap=False,wrap=False)
+  w=float(np.interp(z,table[:,3],table[:,1]));c=np.array(ring(z+h/2,.008))
+  for x in np.linspace(.09,.91,max(3,round(w*5))):
+   p=c[0]+(c[1]-c[0])*x;stud(f,'bronze',(p[0],p[1]+.015,p[2]),(p[0],p[1]-.019,p[2]),.036,rounds=8,compact=True)
+ f.loft('basalt',[ring(z,i) for z,i in ((TOP-.012,BED),(TOP-.012,-.012),(TOP+.02,-.03),(TOP+.062,-.03),(TOP+.086,.0))],cap=False,wrap=False)
+ f.loft('brick',[ring(TOP+.06,.012),ring(3.426,0)],cap=False,wrap=False)
+ for z,o,h in ((3.36,.03,.05),(3.42,.05,.06)):B=f.box;B('basalt',fx,fy,z,.8+o,.724+o,h,.01)
 def hook_rail(f,x0,x1,y,z=1.72):
  # Fixed oak rail with wrought hooks at reach height, under a bracketed shelf.
  # Hung tools and stock stay separate objects.

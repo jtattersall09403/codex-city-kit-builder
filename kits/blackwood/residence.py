@@ -14,6 +14,7 @@ from fabric import *
 from functools import partial
 from copy import deepcopy
 from tribunal import guard
+import roomkit
 
 PLAN=site_plan('residence.json')
 P=3.2
@@ -417,6 +418,7 @@ def register(lib,plan=PLAN):
  for k,v in fixed.items():lib['Council'+k]=v
  for c in 'WPSD':lib['CouncilWall'+c]=partial(casement,mode=c)
  lib['CouncilSeat']=partial(framework,p=allocate(plan))
+ for k,rows in blocks(plan)[1].items():lib[k]=roomkit.block(rows,lib)
 
 def allocate(plan):
  p=deepcopy(plan)
@@ -426,8 +428,12 @@ def allocate(plan):
    if key not in keep:pt[0]*=-1
  return p
 
+def blocks(plan=PLAN):
+ """The mansion's three hundred pieces, joined by bay and storey: drawn one by one they cost more than Skyrim's palaces."""
+ return roomkit.joined('Council',layout(allocate(plan))[0],Z)
+
 def rooms(plan=PLAN):
- p=allocate(plan);parts,lamps=layout(p);lines=routes()
+ p=allocate(plan);_,lamps=layout(p);parts=blocks(plan)[0];lines=routes()
  if p['hand']==-1:
   for k in ['merchant','minute']:
    for pt in lines[k]:pt[0]*=-1

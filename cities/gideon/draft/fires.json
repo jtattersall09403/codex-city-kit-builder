@@ -1,0 +1,60 @@
+[
+ {
+  "id": "giovesse-common-fire-bowl",
+  "kind": "brazier",
+  "at": [
+   -234411.7,
+   3644.4,
+   961.0
+  ],
+  "width": 0.8,
+  "light": true,
+  "fixture": "Skyrim.esm:05F227"
+ },
+ {
+  "id": "giovesse-ward-watch-candle",
+  "kind": "candle",
+  "at": [
+   -234556.9,
+   5091.4,
+   1328.4
+  ],
+  "light": true,
+  "fixture": "Skyrim.esm:0C56C4"
+ },
+ {
+  "id": "giovesse-ward-old-bowl",
+  "kind": "brazier",
+  "at": [
+   -234691.7,
+   4890.4,
+   1275.4
+  ],
+  "width": 0.8,
+  "light": true,
+  "fixture": "Skyrim.esm:05F227"
+ },
+ {
+  "id": "watch-terrace-fire",
+  "kind": "brazier",
+  "at": [
+   -231462.5,
+   -13982.7,
+   526.4
+  ],
+  "width": 0.8,
+  "light": true,
+  "fixture": "Skyrim.esm:05F227"
+ },
+ {
+  "id": "watch-lantern-lead-candle",
+  "kind": "candle",
+  "at": [
+   -231506.5,
+   -13867.9,
+   1084.8
+  ],
+  "light": true,
+  "fixture": "Skyrim.esm:0C56C4"
+ }
+]

@@ -8,8 +8,8 @@ from pathlib import Path
 from fabric import site_plan
 import wardrooms
 
-def quarters():
- survey=Path(__file__).resolve().parents[1]/'survey/wallhomes.json'
+def quarters(survey=None):
+ survey=Path(survey or Path(__file__).resolve().parents[1]/'survey/wallhomes.json')
  if not survey.is_file():return []
  fits={f['host']:f for f in json.loads(survey.read_text())['fits']}
  out=[]
@@ -19,8 +19,8 @@ def quarters():
   out.append(q)
  return out
 
-def register(lib):
- for q in quarters():lib[q.shell]=q.build
+def register(lib,survey=None):
+ for q in quarters(survey):lib[q.shell]=q.build
 
 def rooms():
  return {q.name:q.room() for q in quarters()}

@@ -89,6 +89,25 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 **Gideon is the one known exception.** Its kit has 1.6 M triangles in its heaviest view, and 2.34 M with everything placed: 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The excess costs under 0.8 ms a frame by the walk of 23 December. The next walk of the game decides: if Gideon runs slower there than Helstrom and Jal-Veesa, its blocks are cut. Every new city is made inside 1.0 M for its kit and 1.45 M in all.
 
+## A room's shell
+
+**A room is built from the game cut, never from the master.** `kits/core/fabric.py` holds every piece at three costs. The master has each board's bevels, grain steps and nail heads as triangles, for editing. The game cut leaves those to the normal map. The lean cut also straightens slight bends and gives round things fewer sides. All three have the same solids, sockets, floors, walls and openings.
+
+| | From the master | The game cut | The lean cut |
+|---|---|---|---|
+| A home (`Home25`), its shell | 1,140,018 | 99,191 | 39,951 |
+| The council mansion, its shell and all its parts | 4,123,205 | 998,207 | 268,888 |
+| How far the seen faces move, 995 points in 1,000 | | under 0.5 cm, a reed lodge's 1 cm | under 1.7 cm, a reed lodge's 2.4 cm |
+
+- **A room takes the game cut.** It is seen and furnished from a step away, so its faces must stay true. A reed lodge cut lean lost wall that its furniture leans on.
+- **Lean is for the pieces of a room that is still over**, and only for those measured to move little: `roomkit.LEAN`. They are the mansion's ceilings, lamps, plain walls, flues and spans, and the gaol. Its floor stones were lean until a reader, shown both without being told which was which, missed their pale joints: a floor is seen close, so it keeps its bevels. Outdoors, where nobody stands so near, `district.py` cuts everything lean but the doors.
+- `roomkit.light_cut()` asks for this. `roomset.py` calls it by itself, for trials and exports alike, and `cities/gideon/interior/draw.py` draws what it gives. A new tool that builds rooms calls it before its first piece.
+- `KIT_PROFILE=source` gives the master for editing. `export.py` refuses to make game files of it.
+- **Small pieces are joined.** `roomkit.joined` makes one block of what stands in a bay and storey, with every face and solid where it was: the mansion went from 1,678 draws to 539. Skyrim's room shells have 292 at the middle and 1,085 at nine in ten.
+- The bar is Skyrim's 246 rooms, furniture included: 177,000 triangles at the middle, 200,000 to 500,000 for a palace. Furniture is about 37,000 of a home, so its shell stays under 140,000. `roomset.py --export` names a room over 177,000 and stops at 500,000 (`kits/core/lite/limits.json`, `room`).
+- Flat things of two colours are cut side by side in one plane, not stacked a millimetre apart, and that plane stands 6 mm off what it lies on. The relief step bends a big face and a small one up to 4 mm apart, and the lower one comes through.
+- Before a new cut of a room is handed over, compare its solids and sockets with the old one's, and measure how far the faces seen from its routes have moved.
+
 ## What our side does, so you do not
 
 - Joins every fixed piece in 40 m of ground into one model, and the fixed dressing of each 20 m of ground into another. Keep your pieces small and separate, with stable ids. Doors, fires, plants that sway, things a player takes and lamps are never joined: each is a draw or more of its own, so a door leaf is one sheet, or two with its iron.

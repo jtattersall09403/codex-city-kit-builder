@@ -49,6 +49,7 @@ class Eye:
         folder = Path(folder)
         self.record = json.loads((folder / 'room.json').read_text())
         t, m, names = opened(folder)
+        self.own = len(t)                              # the building's own faces: drawn from the front alone, as the game draws them
         c = np.array([FLAT.get(n, (.55, .52, .47)) for n in names])[m]
         f = folder / 'furnish.json'
         if f.exists():
@@ -65,8 +66,19 @@ class Eye:
         h = self.s.run(np.ascontiguousarray(o, 'f4'), np.ascontiguousarray(d, 'f4'), output=1)
         return np.where(h['geomID'] >= 0, h['primID'], -1), h['tfar']
 
-    def shade(self, o, d):
+    def seen(self, o, d):
+        """The first face each ray meets from its front: a building face turned about is a hole, and what is behind it shows."""
         i, far = self.hit(o, d)
+        for _ in range(12):
+            back = np.flatnonzero((i >= 0) & (i < self.own) & ((self.n[i] * d).sum(1) > 0))
+            if not len(back):
+                break
+            j, q = self.hit(o[back] + d[back] * (far[back, None] + .002), d[back])
+            i[back], far[back] = j, far[back] + .002 + q
+        return i, far
+
+    def shade(self, o, d):
+        i, far = self.seen(o, d)
         ok = i >= 0
         n = self.n[i] * -np.sign((self.n[i] * d).sum(1, keepdims=True))
         p = o + d * far[:, None] + n * .01

@@ -18,7 +18,11 @@ out=Path(os.environ.get("MESH_OUT","Data/meshes/Argonia/Gideon"))
 writer=Path(os.environ.get('NIF_WRITER',Path(__file__).resolve().parents[2]/'scratch/nifwrite'))
 @lru_cache(maxsize=1)
 def model_data():
- return json.loads(Path('atlas/city.json').read_bytes())
+ city=json.loads(Path('atlas/city.json').read_bytes())
+ # The master carries ten times the triangles of the game cut and looks no better. It went into the game once because nothing said so.
+ if city.get('profile')=='source' and os.environ.get('EXPORT_MASTER')!='1':
+  raise ValueError('This was built from the heavy master. Build again with KIT_PROFILE=game (docs/cost.md), or set EXPORT_MASTER=1 for a copy to edit')
+ return city
 @lru_cache(maxsize=2)
 def source(level):
  return np.memmap(f'atlas/city{level}.bin',mode='r',dtype='<f4').reshape(-1,8)

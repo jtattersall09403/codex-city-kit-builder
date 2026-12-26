@@ -1,0 +1,15 @@
+{"room": "Retreat", "whose": "nine-divines", "kind": "home", "about": "A cell with a narrow bed, a bench, eleven books and a chest. The one thing in it that is not needed is a flower in a cup, and it is today's.", "use": "home", "open": "-", "gives": "a Restoration skill book among her eleven; her letters, locked", "narrow": [], "table": "8464aa6e967f",
+ "things": [
+  {"id": "single-bed-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"fills": "single-bed"}, "user": "Calvia Ennodius", "serves": ["room-retreat"], "must": true, "why": "narrow, one blanket", "pose": [-1.458, 0.481, 0.0, 4.7124], "form": "ware:NarrowBed"},
+  {"id": "bed-side-small-rug", "piece": "ochre floor rug", "role": "dressing", "put": {"middle": "bed side"}, "why": "a square of felt", "pose": [-1.4, 0.1, 0.0, 0.0], "form": "made:gideon:GidFurnOchreFloorRug"},
+  {"id": "prayer-bench-long-bench", "piece": "rush chair", "role": "seat", "put": {"in": "zone:A", "against": "n", "along": 0.43}, "user": "Calvia Ennodius", "serves": ["room-retreat"], "must": true, "why": "kneeling more than sitting", "pose": [-0.033, 0.754, 0.0, 3.1416], "form": "made:gideon:GidFurnRushChair"},
+  {"id": "prayer-bench-small-hanging", "piece": "small hanging", "role": "dressing", "put": {"in": "zone:A", "height": 1.75, "hung": "s", "along": 0.43}, "why": "a lily, badly drawn, by a child", "pose": [0.435, -0.978, 1.2, 3.1416], "form": "ware:WallCloth"},
+  {"id": "own-rush-wall-mat", "piece": "rush wall mat", "role": "dressing", "why": "it keeps the damp off", "put": {"in": "zone:A", "hung": "n", "along": 0, "height": 0.95}, "pose": [-2.015, 1.166, 0.384, 0.0], "form": "made:gideon:GidFurnRushWallMat"},
+  {"id": "own-candle-lantern", "piece": "candle lantern", "role": "dressing", "why": "to read by", "put": {"over": "books", "where": [0.5, 0.5]}, "pose": [2.2, 0.1, 2.628, 0.0], "form": "Skyrim.esm:02D847"},
+  {"id": "own-votive-stand", "piece": "night table", "role": "container", "why": "Dibella's own corner; her robes and her letters from Leyawiin locked under it", "put": {"in": "zone:A", "against": "e", "along": 0.3}, "owner": "Calvia Ennodius", "contents": "valuables", "lock": 2, "must": true},
+  {"id": "dibella-shrine", "piece": "goddess shrine", "role": "dressing", "put": {"on": "book-shelf", "where": [0.25, 0.5]}, "why": "the small shrine she prays at"},
+  {"id": "shrine-candle", "piece": "table candle", "role": "light", "put": {"on": "book-shelf", "where": [0.06, 0.5]}, "why": "lit when she wakes"},
+  {"id": "book-shelf", "piece": "small low shelf", "role": "store", "put": {"in": "books", "against": "n", "along": 0.8}, "why": "ten of the eleven"},
+  {"id": "book-shelf-holds", "role": "goods", "put": {"on": "book-shelf"}, "goods": "papers", "owner": "Calvia Ennodius", "amount": "full", "why": "books, a candle"}
+ ],
+ "left_free": []}

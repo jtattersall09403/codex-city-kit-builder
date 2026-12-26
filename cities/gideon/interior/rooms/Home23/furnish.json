@@ -1,0 +1,877 @@
+{
+ "room": "Home23",
+ "kind": "home",
+ "about": "A courier who is hardly here. Downstairs is boots, cloak, a map and a door he can reach quickly; the letters are upstairs in a chest, sorted by road.",
+ "use": "home",
+ "open": "-",
+ "gives": "a way on: a dead courier's last letter, which tells where his strongbox stands",
+ "narrow": [],
+ "table": "8464aa6e967f",
+ "things": [
+  {
+   "id": "pot-frame",
+   "piece": "pot frame",
+   "role": "store",
+   "put": {
+    "middle": "fire",
+    "faces": "e"
+   },
+   "why": "the pot hangs from its hooks",
+   "pose": [
+    -4.06,
+    0.0,
+    0.15,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnPotFrame"
+  },
+  {
+   "id": "fire-iron-cooking-pot",
+   "piece": "iron cooking pot",
+   "role": "station",
+   "put": {
+    "on": "pot-frame"
+   },
+   "why": "cold; he eats on the road",
+   "pose": [
+    -4.06,
+    -0.0,
+    0.606,
+    1.5708
+   ],
+   "form": "Skyrim.esm:1010B3"
+  },
+  {
+   "id": "cook-side-short-firewood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "in": "cook side",
+    "against": "n",
+    "along": 0.5
+   },
+   "why": "a week's dust on it",
+   "pose": [
+    -3.5,
+    1.192,
+    0.0,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "eating-table-square-table",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "in": "zone:A",
+    "against": "n",
+    "along": 0.71
+   },
+   "user": "Faendir",
+   "serves": [
+    "room-home23"
+   ],
+   "must": true,
+   "why": "nothing on it is older than yesterday",
+   "pose": [
+    2.324,
+    0.65,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:02F239"
+  },
+  {
+   "id": "eating-table-square-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "eating-table-square-table"
+   },
+   "goods": "kitchen",
+   "owner": "Faendir",
+   "amount": "few",
+   "why": "travel bread, an apple"
+  },
+  {
+   "id": "eating-table-seat",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "eating-table-square-table",
+    "side": "right",
+    "slide": -1
+   },
+   "user": "Faendir",
+   "must": true,
+   "why": "seldom",
+   "pose": [
+    3.353,
+    0.99,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "boots-and-cloak-cloak-pegs",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "in": "zone:A",
+    "height": 1.5,
+    "hung": "s",
+    "along": 0.29
+   },
+   "serves": [
+    "room-home23"
+   ],
+   "must": true,
+   "why": "a cloak he can take without stopping",
+   "pose": [
+    1.726,
+    -1.258,
+    0.915,
+    3.1416
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "boots-and-cloak-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "height": 1.5,
+    "hung": "s",
+    "along": 0.64
+   },
+   "goods": "clothes",
+   "wide": 0.8,
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "a second coat, wet",
+   "pose": [
+    -1.153,
+    -1.298,
+    1.15,
+    3.1416
+   ]
+  },
+  {
+   "id": "boots-and-cloak-goods-2",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "against": "n",
+    "along": 0.5
+   },
+   "goods": "household",
+   "wide": 1.0,
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "two pairs of boots, toes to the door",
+   "pose": [
+    1.146,
+    1.128,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "road-map-wall-map",
+   "piece": "wall map",
+   "role": "dressing",
+   "put": {
+    "in": "zone:A",
+    "height": 1.6,
+    "hung": "e",
+    "along": 0.0
+   },
+   "serves": [
+    "room-home23"
+   ],
+   "must": true,
+   "why": "every road he runs, with days marked on it",
+   "pose": [
+    4.598,
+    0.322,
+    0.883,
+    4.7124
+   ],
+   "form": "Journey to Baan Malur.esp:06BBA2"
+  },
+  {
+   "id": "road-map-low-shelf",
+   "piece": "peg shelf",
+   "role": "store",
+   "put": {
+    "in": "eating table",
+    "along": 0.5,
+    "hung": "n",
+    "height": 1.35
+   },
+   "why": "dry food in measured bags",
+   "pose": [
+    1.8,
+    1.262,
+    1.22,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnPegShelf"
+  },
+  {
+   "id": "road-map-low-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "road-map-low-shelf"
+   },
+   "goods": "stores",
+   "owner": "Faendir",
+   "amount": "some",
+   "why": "travel bread, dried fruit, water skins"
+  },
+  {
+   "id": "packing-bench-long-bench",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "in": "packing bench",
+    "against": "e",
+    "along": 0.5
+   },
+   "user": "Faendir",
+   "why": "he laces his boots here",
+   "pose": [
+    4.303,
+    -0.702,
+    0.0,
+    1.5708
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "packing-bench-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.0
+   },
+   "goods": "stores",
+   "wide": 1.2,
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "a pack ready to go",
+   "pose": [
+    4.358,
+    0.71,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "ledge-goods",
+   "role": "goods",
+   "put": {
+    "on": "ledge"
+   },
+   "goods": "tools",
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "wax, a knife, a strap being mended"
+  },
+  {
+   "id": "bow-and-quiver-goods",
+   "role": "goods",
+   "put": {
+    "in": "bow and quiver",
+    "height": 1.6,
+    "hung": "n",
+    "along": 0.75
+   },
+   "goods": "tools",
+   "wide": 0.6,
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "left by the last tenant; he does not use one",
+   "pose": [
+    4.13,
+    1.313,
+    1.25,
+    0.0
+   ]
+  },
+  {
+   "id": "bed-narrow-bed",
+   "piece": "narrow bed",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.0,
+    "berth": "bed"
+   },
+   "user": "Faendir",
+   "serves": [
+    "room-home23"
+   ],
+   "must": true,
+   "why": "made tight, not slept in this week",
+   "pose": [
+    -4.157,
+    -0.295,
+    3.4,
+    3.1416
+   ],
+   "form": "ware:NarrowBed"
+  },
+  {
+   "id": "bed-side-small-rug",
+   "piece": "rush floor mat",
+   "role": "dressing",
+   "put": {
+    "middle": "bed side",
+    "faces": "e"
+   },
+   "why": "the only soft thing here",
+   "pose": [
+    -3.6,
+    -0.403,
+    3.4,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnRushFloorMat"
+  },
+  {
+   "id": "own-things-small-chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "in": "own things",
+    "against": "e",
+    "along": 0.5
+   },
+   "owner": "Faendir",
+   "lock": 0,
+   "contents": "household",
+   "why": "little enough to carry",
+   "pose": [
+    4.351,
+    -0.95,
+    3.4,
+    4.7124
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "own-things-small-hanging",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "height": 1.6,
+    "hung": "s",
+    "along": 0.71
+   },
+   "why": "a leaf, from home",
+   "pose": [
+    -1.738,
+    -1.318,
+    4.45,
+    3.1416
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "letters-by-road-mid-shelf",
+   "piece": "peg shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "height": 1.35,
+    "hung": "n",
+    "along": 0.29
+   },
+   "why": "a shelf to a road",
+   "pose": [
+    -1.67,
+    1.262,
+    4.62,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnPegShelf"
+  },
+  {
+   "id": "letters-by-road-mid-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "letters-by-road-mid-shelf"
+   },
+   "goods": "papers",
+   "owner": "Faendir",
+   "amount": "some",
+   "why": "letters in bundles"
+  },
+  {
+   "id": "letters-by-road-end-table",
+   "piece": "night table",
+   "role": "container",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.36
+   },
+   "owner": "Faendir",
+   "lock": 0,
+   "contents": "household",
+   "why": "the ones for tomorrow",
+   "pose": [
+    4.238,
+    0.262,
+    3.4,
+    4.7124
+   ],
+   "form": "Skyrim.esm:0C2A06"
+  },
+  {
+   "id": "letters-by-road-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "letters-by-road-end-table"
+   },
+   "goods": "papers",
+   "owner": "Faendir",
+   "amount": "some",
+   "why": "a bundle tied in red"
+  },
+  {
+   "id": "lost-letters-goods",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "lost letters",
+    "along": 0.5
+   },
+   "goods": "household",
+   "wide": 1.0,
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "a sack of letters for people who have gone",
+   "pose": [
+    3.4,
+    1.058,
+    3.4,
+    0.0
+   ]
+  },
+  {
+   "id": "lost-letters-wall-shelf",
+   "piece": "peg shelf",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "height": 1.35,
+    "hung": "n",
+    "along": 0.71
+   },
+   "why": "the ones he still means to try",
+   "pose": [
+    1.71,
+    1.262,
+    4.62,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnPegShelf"
+  },
+  {
+   "id": "lost-letters-wall-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "lost-letters-wall-shelf"
+   },
+   "goods": "papers",
+   "owner": "Faendir",
+   "amount": "some",
+   "why": "old letters"
+  },
+  {
+   "id": "letter-chest-wall-candle",
+   "piece": "wall candle",
+   "role": "light",
+   "put": {
+    "in": "letter chest",
+    "height": 1.75,
+    "hung": "s",
+    "along": 0
+   },
+   "why": "he sorts at night",
+   "pose": [
+    4.472,
+    -1.362,
+    4.84,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "wall-wall-map-1",
+   "piece": "wall map",
+   "role": "dressing",
+   "why": "the coast",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "pose": [
+    -4.598,
+    -0.02,
+    4.283,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:06BBA2"
+  },
+  {
+   "id": "wall-cloak-pegs-3",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "why": "a spare strap and a lantern",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.4,
+    "height": 1.5
+   },
+   "pose": [
+    -1.634,
+    1.258,
+    0.915,
+    0.0
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "wall-painting-5",
+   "piece": "painting",
+   "role": "dressing",
+   "why": "a white tree, left by the last tenant",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.6
+   },
+   "pose": [
+    1.651,
+    -1.349,
+    4.662,
+    3.1416
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "own-letter-rack",
+   "piece": "letter rack",
+   "role": "dressing",
+   "why": "letters, a hole to a name",
+   "put": {
+    "in": "cook side",
+    "hung": "n",
+    "along": 1.0,
+    "height": 1.2
+   },
+   "pose": [
+    -3.416,
+    1.317,
+    0.881,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnLetterRack"
+  },
+  {
+   "id": "own-letter-rack-holds",
+   "role": "goods",
+   "put": {
+    "on": "own-letter-rack"
+   },
+   "goods": "papers",
+   "amount": "some",
+   "why": "papers",
+   "owner": "Faendir"
+  },
+  {
+   "id": "own-tally-board",
+   "piece": "tally board",
+   "role": "dressing",
+   "why": "roads ridden this month",
+   "put": {
+    "in": "zone:A",
+    "hung": "s",
+    "along": 0.75,
+    "height": 1.05
+   },
+   "pose": [
+    -2.046,
+    -1.338,
+    0.625,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnTallyBoard"
+  },
+  {
+   "id": "letters-table",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "in": "letters by road",
+    "against": "s",
+    "along": 0.5
+   },
+   "why": "letters in heaps, a heap to a road"
+  },
+  {
+   "id": "letters-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "letters-table"
+   },
+   "goods": "papers",
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "letters, a map, a candle, ink"
+  },
+  {
+   "id": "lost-chest",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "in": "lost letters",
+    "against": "n",
+    "along": 0.8
+   },
+   "why": "parcels with no such street"
+  },
+  {
+   "id": "bag-stack",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "middle": "own things",
+    "faces": "n",
+    "by": [
+     -0.21,
+     -0.27
+    ]
+   },
+   "why": "letters nobody would sign for"
+  },
+  {
+   "id": "lack-0",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "middle": "road map",
+    "faces": "e",
+    "by": [
+     0.65,
+     -0.02
+    ]
+   },
+   "why": "washing, on its way out"
+  },
+  {
+   "id": "lack-1",
+   "piece": "drying elves ear",
+   "role": "dressing",
+   "put": {
+    "over": "fire",
+    "where": [
+     0.1,
+     0.9
+    ]
+   },
+   "why": "hung to dry over the warm end of the room"
+  },
+  {
+   "id": "lack-2",
+   "piece": "narrow wall shelf",
+   "role": "dressing",
+   "put": {
+    "in": "zone:A",
+    "hung": "s",
+    "along": 0.5,
+    "height": 1.5
+   },
+   "why": "oil and salt"
+  },
+  {
+   "id": "lack-2-holds",
+   "role": "goods",
+   "put": {
+    "on": "lack-2"
+   },
+   "goods": "kitchen",
+   "owner": "Faendir",
+   "amount": "full",
+   "why": "oil, salt, a jar"
+  },
+  {
+   "id": "lack-3",
+   "piece": "tapestry",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.5,
+    "height": 1.4
+   },
+   "why": "her mother worked it"
+  },
+  {
+   "id": "lack-4",
+   "piece": "plate rail",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "e",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "why": "the good dishes"
+  },
+  {
+   "id": "lack-5",
+   "piece": "shelf of folded cloth",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "s",
+    "along": 0.5,
+    "height": 1.5
+   },
+   "why": "blankets for the wet months"
+  },
+  {
+   "id": "lack-6",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "in": "zone:A",
+    "hung": "s",
+    "along": 0.05,
+    "height": 1.65
+   },
+   "why": "from the last festival"
+  },
+  {
+   "id": "lack-7",
+   "piece": "broom, bucket and basket on a board",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "n",
+    "along": 0.2,
+    "height": 1.3
+   },
+   "why": "what the floor is cleaned with"
+  },
+  {
+   "id": "lack-8",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "hung": "s",
+    "along": 0.05,
+    "height": 1.65
+   },
+   "why": "bought from a man who was leaving town"
+  },
+  {
+   "id": "lack-9",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "in": "zone:A",
+    "hung": "s",
+    "along": 0.95,
+    "height": 1.6
+   },
+   "why": "for the shallows by the wall"
+  },
+  {
+   "id": "lack-11",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "w",
+    "along": 0.88
+   },
+   "why": "lamp oil"
+  },
+  {
+   "id": "lack-13",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "middle": "own things",
+    "faces": "n",
+    "by": [
+     0.85,
+     -0.27
+    ]
+   },
+   "why": "what came with them when they moved here"
+  },
+  {
+   "id": "lack-15",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.135
+   },
+   "why": "ale, and vinegar for the wounds"
+  },
+  {
+   "id": "lack-17",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.12
+   },
+   "why": "oil, bought once a year"
+  },
+  {
+   "id": "lack-19",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "middle": "own things",
+    "faces": "n",
+    "by": [
+     -0.21,
+     0.18
+    ]
+   },
+   "why": "pickled in the wet season"
+  },
+  {
+   "id": "lack-21",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0.34
+   },
+   "why": "kindling"
+  }
+ ],
+ "left_free": []
+}

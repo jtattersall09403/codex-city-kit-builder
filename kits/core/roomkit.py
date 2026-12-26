@@ -1,5 +1,5 @@
 """Portable room and atlas construction. Placements and surveys are provided by callers."""
-import math, re, json
+import math, os, re, json
 from pathlib import Path
 import numpy as np
 from fabric import Fabric, frame
@@ -37,6 +37,55 @@ def lights(op,city):
   lamp([0,1.27 if cabin else 0,1.525],[.77,.86,1],54,.735)
  return lights
 
+DOORS=('Leaf','Hatch','Casement')          # taken in as they are: a door leaf, a hatch and a window that is its own piece are never cut lean
+# The pieces of the two rooms that would still be over Skyrim's figure, each measured to stay within 2 cm (docs/cost.md).
+LEAN=('Custody','CouncilSoffit','CouncilBowl','CouncilWallW','CouncilWallS','CouncilFlue','CouncilSpan')
+def light_cut(lean=LEAN):
+ """Build rooms as the game gets them: in the game profile (docs/cost.md, "A room's shell").
+
+ The heavy master is for editing only. Fabric falls back to it when no profile is named, so whoever builds rooms calls this first.
+ A room is seen and furnished from a step away, so its faces stay within half a centimetre of the master's. The lean cut lets them move
+ up to two: it is for the pieces named in `lean`, never a door.
+ KIT_PROFILE=source, said out loud, keeps the master; export.py then refuses it."""
+ if os.environ.setdefault('KIT_PROFILE','game')=='source':return False
+ Fabric.LEAN=staticmethod(lambda key:key in lean and key not in DOORS);return True
+
+def fired(f):
+ """Interior clay cuts are individual solids, never a corrugated roof field."""
+ for old,new in (('clay','fired'),('umber','smoked')):
+  if old in f.faces:f.faces[new].extend(f.faces.pop(old))
+
+def block(rows,lib):
+ """One piece made of many, each built and packed as itself and set where it stood: the same faces, solids and sockets in a draw a material."""
+ def make(f):
+  made={}
+  for key in dict.fromkeys(r[0] for r in rows):
+   g=Fabric(key,f.lod,profile=f.profile);lib[key](g);fired(g);made[key]=g,{}
+  for key,x,y,z,a in rows:
+   g,_=made[key];Q=frame(a);o=np.array([x,y,z],float)
+   for c0,c1,c2,w,d,h,*R in g.hulls:f.hulls.append([*(Q@[c0,c1,c2]+o),w,d,h,*(Q@np.reshape(R,(3,3))).flatten()])
+   for tag,u,v,t,b in g.sockets:f.sockets.append([tag,*(Q@[u,v,t]+o),b+a])
+  def pack(meta,**how):
+   out={}
+   for key,x,y,z,a in rows:
+    g,packed=made[key]
+    if not packed:packed.update(g.pack(meta,**how))
+    Q=frame(a).T
+    for m,v in packed.items():
+     v=np.asarray(v,'<f4').reshape(-1,8).copy();v[:,:3]=v[:,:3]@Q+(x,y,z);v[:,3:6]=v[:,3:6]@Q;out.setdefault(m,[]).append(v)
+   f.reduction={};return {m:np.concatenate(v).astype('<f4') for m,v in out.items()}
+  f.pack=pack
+ return make
+
+def joined(name,parts,storey,bay=6.4,keep=DOORS):
+ """A room of many small pieces, as fewer: (its new parts, {block: the rows in it}). Pieces join with those of their own bay and storey, so
+ a block stays small enough to be left out of view and reached by few lamps. Doors, hatches and windows stay their own."""
+ own=[p for p in parts if p[0] in keep];cells={}
+ for p in parts:
+  if p[0] not in keep:cells.setdefault((int(p[3]>=storey-.01),round(p[1]/bay),round(p[2]/bay)),[]).append(p)
+ blocks={f'{name}Block{i+1:02}':cells[c] for i,c in enumerate(sorted(cells))}
+ return [*own,*([k,0,0,0,0] for k in blocks)],blocks
+
 def bake(directory,lib,layout,meta,*,interior=True):
  import leaf_transfer
  with leaf_transfer.construction(meta) as materials:
@@ -48,11 +97,9 @@ def _bake(directory,lib,layout,meta,*,interior=True):
   with (atlas/f'city{level}.bin').open('wb') as out:
    for key in dict.fromkeys(r[0] for r in layout):
     f=Fabric(key,level);lib[key](f)
-    # Interior clay cuts are individual solids, never a corrugated roof field.
-    for old,new in (('clay','fired'),('umber','smoked')) if interior else ():
-     if old in f.faces:
-      if new not in meta:raise ValueError('Run src/kiln.py before rooms')
-      f.faces[new].extend(f.faces.pop(old))
+    if interior:
+     if {'clay','umber'}&set(f.faces) and not {'fired','smoked'}<=set(meta):raise ValueError('Run src/kiln.py before rooms')
+     fired(f)
     info=pieces.setdefault(key,dict(hulls=f.hulls,sockets=f.sockets))
     parts=info[str(level)]=[]
     for m,v in f.pack(meta,seal=interior and key.startswith("Home")).items():
@@ -63,7 +110,7 @@ def _bake(directory,lib,layout,meta,*,interior=True):
     if not (level and key in ('Ivy','Creeper')):check(parts,key,'missing geometry at level',level)
   counts.append(sum(n//3 for k,*_ in layout for m,i,n in pieces[k][str(level)]))
  import finish
- model=dict(pieces=pieces,layout=layout,surfaces=finish.surfaces(meta,sorted(used)))
+ model=dict(profile=os.getenv('KIT_PROFILE','source'),pieces=pieces,layout=layout,surfaces=finish.surfaces(meta,sorted(used)))
  write(directory/'burial.json',reduction)
  write(atlas/'city.json',model)
  return model,counts

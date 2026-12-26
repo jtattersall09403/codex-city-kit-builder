@@ -3,6 +3,7 @@
  "square": {"triangles": 1000000, "loose": 1500, "lights": 40},
  "model": {"triangles": 6000, "sheets": 9},
  "building": {"triangles": 40000, "sheets": 15},
+ "room": {"triangles": 177000, "hall": 500000},
  "lamp_gap": 8.4,
  "places": {"gideon": {"view": {"triangles": 1600000, "draws": 2000, "lights": 109}, "square": {"triangles": 1600000, "loose": 20000, "lights": 109}}}
 }

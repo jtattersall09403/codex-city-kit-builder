@@ -131,9 +131,46 @@ def opened(folder):
     return s['v'].astype('f4')[s['f']] * GRID, s['m'], s['names'].tolist()
 
 
+def windows(folder):
+    """Where the room's glass is, for the check that nothing is hung over it: [{at, size [wide, high], yaw}], from its drawn panes."""
+    t, m, names = opened(folder)
+    t = t[np.isin(np.array(names)[m], ['quarry', 'glaze'])]
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    long = np.linalg.norm(n, axis=1)
+    n, t = n / np.maximum(long, 1e-9)[:, None], t[long > 2e-3]
+    n, out = n[long > 2e-3], []
+    yaw = np.round(np.round(np.arctan2(n[:, 0], -n[:, 1]) / (np.pi / 36)) % 36 * np.pi / 36, 4)
+    for a in np.unique(yaw[np.abs(n[:, 2]) < .3]):
+        q, u = t[(yaw == a) & (np.abs(n[:, 2]) < .3)], np.array([np.cos(a), np.sin(a)])
+        w = np.array([-u[1], u[0]])
+        while len(q):                                      # one opening at a time: every pane within a hand of it
+            lo = hi = None
+            take = np.zeros(len(q), bool)
+            take[0] = True
+            while True:
+                p = q[take].reshape(-1, 3)
+                p = np.column_stack((p[:, :2] @ u, p[:, :2] @ w, p[:, 2]))
+                lo, hi = p.min(0) - .15, p.max(0) + .15
+                c = q.mean(1)
+                k = np.column_stack((c[:, :2] @ u, c[:, :2] @ w, c[:, 2]))
+                more = take | ((k > lo) & (k < hi)).all(1)
+                if (more == take).all():
+                    break
+                take = more
+            lo, hi = lo + .15, hi - .15
+            if min((hi - lo)[[0, 2]]) > .45:
+                c = (lo + hi) / 2
+                out.append(dict(at=[round(float(v), 3) for v in (*(u * c[0] + w * c[1]), c[2])], size=[round(float(hi[0] - lo[0]), 3), round(float(hi[2] - lo[2]), 3)], yaw=round(float(a), 4), deep=.5))
+            q = q[~take]
+    return out
+
+
 if __name__ == '__main__':
     if sys.argv[1] == '--open':
         for d in sys.argv[2:]:
             np.save(Path(d) / 'shell.npy', opened(d)[0])
+    elif sys.argv[1] == '--windows':
+        for d in sys.argv[2:]:
+            (Path(d) / 'windows.json').write_text('[' + ',\n '.join(json.dumps(w) for w in windows(d)) + ']\n')
     else:
         pack(sys.argv[1], sys.argv[2], set(sys.argv[3:]))

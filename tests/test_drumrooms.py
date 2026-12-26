@@ -34,7 +34,8 @@ class ArenaHomes(unittest.TestCase):
             inner=Fabric(h.shell,1)
             h.build(inner)
             self.assertTrue(np.allclose(entries,[v[1:4]for v in inner.sockets if v[0]=='pass']))
-            self.assertEqual(sum(v[0]=='daylight' for v in inner.sockets),sum(row.count('W') for storey in h.spec['walls'] for row in storey))
+            self.assertEqual(sum(v[0]=='daylight' for v in inner.sockets),sum(row.count('W') for storey in h.spec['walls'] for row in storey)
+                -sum(c in 'WG' and h.crossed(j,l) for j,storey in enumerate(h.spec['walls']) for l,c in enumerate(storey[2])))       # none where the stair climbs
     def test_vault(self):
         c=dr.schedule()['Tenement 24']
         angle=site_plan('undercroft.json')['bearing']['arenaSector']*math.pi/18

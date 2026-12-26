@@ -1,0 +1,336 @@
+{
+ "room": "giovesse-common",
+ "kind": "works",
+ "things": [
+  {
+   "id": "wash-bench",
+   "piece": "narrow table",
+   "role": "table",
+   "put": {
+    "fills": "wash"
+   },
+   "user": "Meeka-Sul",
+   "must": true,
+   "serves": [
+    "washing"
+   ],
+   "why": "yams and herbs are scrubbed beside the spout",
+   "pose": [
+    -6.33,
+    -0.85,
+    -0.002,
+    1.5708
+   ],
+   "form": "Skyrim.esm:0CE783"
+  },
+  {
+   "id": "wash-yams",
+   "role": "goods",
+   "put": {
+    "on": "wash-bench"
+   },
+   "goods": "for sale",
+   "amount": "some",
+   "owner": "Meeka-Sul",
+   "why": "the morning\u2019s yams, laid out wet"
+  },
+  {
+   "id": "wash-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "wash-bench",
+    "side": "left",
+    "gap": 0.08
+   },
+   "why": "earth-brown yams straight from the bed",
+   "pose": [
+    -6.33,
+    -2.334,
+    -0.002,
+    1.5708
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "wash-tub",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "wash-basket",
+    "side": "left",
+    "gap": 0.05
+   },
+   "why": "clean ones go in here",
+   "pose": [
+    -6.33,
+    -2.845,
+    -0.002,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "eels",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "fills": "fish-frame"
+   },
+   "owner": "Meeka-Sul",
+   "must": true,
+   "serves": [
+    "eels"
+   ],
+   "why": "eels split and hung before they go to the Castle Gate",
+   "pose": [
+    -3.43,
+    -1.85,
+    -0.013,
+    1.5708
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
+   "id": "eel-basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "catch"
+   },
+   "why": "last night\u2019s catch",
+   "pose": [
+    -4.78,
+    -4.05,
+    -0.004,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "eel-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "eel-basket",
+    "side": "left",
+    "gap": 0.08
+   },
+   "why": "the net, wrung and stuffed in wet",
+   "pose": [
+    -3.978,
+    -4.05,
+    -0.004,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "fire-bowl",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "fills": "fire"
+   },
+   "must": true,
+   "serves": [
+    "evening fire"
+   ],
+   "why": "an iron bowl dug out of the ward, lit when the light goes",
+   "pose": [
+    1.42,
+    -2.25,
+    -0.001,
+    3.1416
+   ],
+   "form": "Skyrim.esm:05F227"
+  },
+  {
+   "id": "fire-bench",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "at": "fire-bowl",
+    "side": "right",
+    "gap": 0.7
+   },
+   "must": true,
+   "why": "two can sit with their backs to the road",
+   "pose": [
+    -0.178,
+    -2.25,
+    -0.001,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "fire-stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "fire-bowl",
+    "side": "back",
+    "gap": 0.6
+   },
+   "why": "the lodger\u2019s place",
+   "pose": [
+    1.42,
+    -3.678,
+    -0.001,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "fire-wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "fire-bench",
+    "side": "left",
+    "gap": 0.12,
+    "faces": "same"
+   },
+   "why": "root wood and old lath",
+   "pose": [
+    -0.178,
+    -3.483,
+    -0.001,
+    1.5708
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "block",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "fills": "trim"
+   },
+   "user": "Meeka-Sul",
+   "must": true,
+   "serves": [
+    "salvage"
+   ],
+   "why": "stone is trimmed and iron knocked loose on it",
+   "pose": [
+    4.32,
+    -3.25,
+    -0.004,
+    0.0
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "iron-crate",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "at": "block",
+    "side": "right",
+    "gap": 0.15,
+    "faces": "same"
+   },
+   "why": "clamps, hinges and nails, by weight",
+   "pose": [
+    5.217,
+    -3.25,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "iron-sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "iron-crate",
+    "side": "right",
+    "gap": 0.06,
+    "faces": "same"
+   },
+   "why": "broken iron ready for Gideon\u2019s smith",
+   "pose": [
+    5.897,
+    -3.25,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "salvage-tools",
+   "role": "goods",
+   "put": {
+    "on": "iron-crate"
+   },
+   "goods": "tools",
+   "amount": "few",
+   "owner": "Meeka-Sul",
+   "why": "hammer, bar and tongs"
+  },
+  {
+   "id": "nook-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "nook"
+   },
+   "why": "dry store behind the shelter",
+   "pose": [
+    6.02,
+    4.55,
+    -0.01,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "nook-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "nook-crate",
+    "side": "left",
+    "gap": 0.1
+   },
+   "why": "rain from the thatch",
+   "pose": [
+    5.328,
+    4.55,
+    -0.01,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wait-bench",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "wait"
+   },
+   "why": "whoever wants the ruin\u2019s keys waits here",
+   "pose": [
+    0.57,
+    1.2,
+    -0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "middle",
+   "at": "zone:A",
+   "why": "the one way in for all three huts, and where a handcart turns"
+  }
+ ],
+ "narrow": [],
+ "table": "5933a06595dd",
+ "faults": 0,
+ "in_refs": []
+}

@@ -422,6 +422,11 @@ def scroll(f,m,points,width,rounds=0):
 def diamond(f,m,x,y,z,profile):
  # Peen the four edges of a square shank without rounding the diamond.
  # Each struck face still runs parallel to the original cutting line.
+ if getattr(f,'lean',False):
+  # A peened pin is a hand's width of light on a grate: four faces to a point.
+  w=max(p[0] for p in profile);top=z+profile[-1][1]+.002;ring=[(x+w*cos(i*pi/2),y+w*sin(i*pi/2),z) for i in range(4)]
+  for i in range(4):f.face(m,[ring[i-1],ring[i],(x,y,top)])
+  return
  rings=[]
  for w,h in profile:
   d=0 if f.lod else min(.00112,.134*w)
@@ -461,6 +466,11 @@ def nail(f,m,x,y,z0,z1,r0,r1,a=0.):
  """A nail head at game cost: five sides and a flat top on one chart, closed below where it sits in the wood."""
  ring=lambda r,z:[(x+r*cos(i*tau/5+a),y+r*sin(i*tau/5+a),z) for i in range(5)]
  low,top=ring(r0,z0),ring(r1,z1);X,Y,Z=f.org+f.R@[x,y,z0];seed=13.13*X-29.73*Y+17.68*Z
+ if getattr(f,'lean',False):
+  # A few pixels of light on a board: four faces to a point.
+  q=[(x+r0*cos(i*pi/2+a),y+r0*sin(i*pi/2+a),z0) for i in range(4)]
+  for i in range(4):f.face(m,[q[i-1],q[i],(x,y,z1)])
+  return
  shift=(.5+.414*sin(seed*1.31),.5+.414*cos(seed*1.57));reach=r1+np.hypot(r0-r1,z1-z0)
  flat=lambda r:[(r*cos(i*tau/5+a),r*sin(i*tau/5+a)) for i in range(5)]
  u,v=flat(reach),flat(r1)
@@ -513,6 +523,7 @@ def stud(f,m,a,b,w,rounds=8,*,compact=False):
  if getattr(f,'lean',False):
   p,h,axes=f._beam_frame(a,b);n=5 if w<.045 else 7 if w<.09 else 9
   with f.at(*p,axes=axes):
+   if w<.045:return nail(f,m,0,0,0,h,w/2,.4*w,pi/4)
    ring=lambda r,t:[(r*cos(i*tau/n),r*sin(i*tau/n),t) for i in range(n)];rows=[ring(w/2,0),ring(w/2,h*.6),ring(w*.36,h)][:3] if n>5 else [ring(w/2,0),ring(w*.4,h)]
    f.loft(m,rows,cap=False,wrap=False);f.face(m,rows[-1])
   return

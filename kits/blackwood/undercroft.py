@@ -2,6 +2,7 @@
 from fabric import *
 from footway import stone
 from fittings import lantern
+import pitworks
 PLAN=site_plan('undercroft.json')
 K=math.tan(pi/12)
 def rooms(plan=PLAN):
@@ -305,7 +306,15 @@ def hall(f,plan=PLAN):
    arcade(f,r,w,role,z)
    if j:
     corner(f,w,j in (1,4,7,10))
-    if role in ['challenger','novice','rail','crowd']:bench(f,w,role in ['challenger','novice'])
+    if role in ['challenger','novice']:bench(f,w,True)
+    # The plan says which bays have a stand in place of the bench, and which a step at the rail: the others are kept for tables.
+    if j in plan.get('stands',()):
+     with f.at(0,-w,0):pitworks.stand(f)
+    elif role in ['rail','crowd']:bench(f,w,False)
+    if j in plan.get('steps',()):
+     with f.at(0,-r-.53,0):pitworks.standing_step(f,2*r*K-.86)
+   if role=='challenger':
+    with f.at(-r*K+.164,-r+.36,1.95):pitworks.bell(f)
    if j in (2,3,4,7,8,9):
     with f.at(a=pi/12):partition(f,r,w)
    if j in (1,3,6,9,11):

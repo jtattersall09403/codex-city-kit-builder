@@ -81,13 +81,14 @@ def wall(f,k,level):
     if abs(i)<2:
      with f.at(a=pi):f.arch('bronze',-x-.105,-.393,2.136,.097,.023,.026,7,.214,False)
   else:
+   # Set in the reveal, a hand before the casement: every end is let into jamb, sill or head.
+   rise=1/.702
    for j in range(-3,4):
     for s in (-1,1):
-     def end(u):
-      X=max(-.568,min(.568,j*.302+s*u*.488))
-      return (X,.371,1.739+(X-j*.302)/(.702*s))
-     a,b=end(-1),end(1)
-     if abs(a[0]-b[0])>.021:f.beam('iron',a,b,.013)
+     o=j*.302
+     u=sorted(o+s*(z-1.739)/rise for z in (1.02,2.42))
+     a,b=max(-.565,u[0]),min(.565,u[1])
+     if b-a>.021:f.beam('iron',*((x,.158,1.739+s*(x-o)*rise) for x in (a,b)),.013)
 def envelope(f,h):
  nx,ny=h['size'];W=nx*1.6;D=ny*1.6;n=len(h['walls']);B=f.box
  for j,walls in enumerate(h['walls']):
