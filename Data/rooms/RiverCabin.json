@@ -1,0 +1,325 @@
+{
+ "exterior": "Soulrest coaster",
+ "shell": "RiverCabin",
+ "kind": "barrel",
+ "width": 2.674,
+ "length": 3.49,
+ "bays": 3,
+ "door": "Leaf",
+ "transform": [
+  0,
+  -0.036,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  0,
+  1.06,
+  0.03,
+  0
+ ],
+ "reserve": [
+  {
+   "use": "captain berth",
+   "centre": [
+    -0.814,
+    2.04,
+    0.0121
+   ],
+   "size": [
+    0.66,
+    2.063,
+    0.76
+   ]
+  },
+  {
+   "use": "chart bench",
+   "centre": [
+    0.814,
+    2.445,
+    0.003
+   ],
+   "size": [
+    0.601,
+    1.23,
+    0.835
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    0,
+    0.608
+   ],
+   [
+    0,
+    1.06
+   ],
+   [
+    0,
+    2.363
+   ]
+  ]
+ ],
+ "exposure": 0.85,
+ "views": {
+  "Trader": [
+   [
+    0.024,
+    0.362,
+    1.314
+   ],
+   [
+    0.062,
+    3.182,
+    1.388
+   ],
+   19
+  ],
+  "TraderDoor": [
+   [
+    0.245,
+    3.166,
+    1.415
+   ],
+   [
+    0,
+    0.127,
+    1.474
+   ],
+   18
+  ]
+ },
+ "slot": "Soulrest coaster/entry.1",
+ "exteriorOrdinal": 3177,
+ "exteriorPose": [
+  -95.68499999999999,
+  -6.512,
+  1.39,
+  -1.5707963267948966
+ ],
+ "galleries": [],
+ "name": "Soulrest cabin",
+ "operator": "hold",
+ "brief": null,
+ "bearing": {
+  "adjusted": 1,
+  "review": [],
+  "entries": {
+   "reserve/0": {
+    "role": "captain berth",
+    "before": [
+     -0.814,
+     2.04,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 12,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.004602,
+      "median": -0.00288,
+      "p90": -0.001264,
+      "medianGap": 0.01198
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.003,
+      "median": -0.003,
+      "p90": -0.003
+     }
+    },
+    "status": "fitted",
+    "after": [
+     -0.814,
+     2.04,
+     0.0121,
+     0.0
+    ],
+    "sockets": [],
+    "delta": [
+     0.0,
+     0.0,
+     0.0091
+    ]
+   },
+   "reserve/1": {
+    "role": "chart bench",
+    "before": [
+     0.814,
+     2.445,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.075593,
+      "median": -0.002929,
+      "p90": -0.002083,
+      "medianGap": 0.002929
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.003,
+      "median": -0.003,
+      "p90": -0.003
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.03598,
+   "Trader": 0.326,
+   "TraderDoor": 0.09707
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -1.092,
+    0.6418333333333334,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    -1.092,
+    1.7515000000000003,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    -1.092,
+    2.861166666666667,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    1.092,
+    0.6418333333333334,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    1.092,
+    1.7515000000000003,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    1.092,
+    2.861166666666667,
+    1.299
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0.0,
+    3.196,
+    1.378
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0,
+    1.27,
+    1.525
+   ],
+   "color": [
+    0.77,
+    0.86,
+    1
+   ],
+   "watts": 54,
+   "size": 0.735
+  }
+ ],
+ "triangles": [
+  31979,
+  6406
+ ],
+ "boxes": 9,
+ "revision": "cbd88908d8af1bdb2d0d68b5b1d2833159b69a4a5768b1bff60db6ac239016c4"
+}

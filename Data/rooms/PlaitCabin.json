@@ -1,0 +1,297 @@
+{
+ "exterior": "Tide-Born visitor",
+ "shell": "PlaitCabin",
+ "kind": "woven",
+ "width": 2.744,
+ "length": 3.55,
+ "bays": 2,
+ "door": "Leaf",
+ "transform": [
+  0,
+  -0.099,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  0,
+  1.11,
+  0.03,
+  0
+ ],
+ "reserve": [
+  {
+   "use": "sleeping mat",
+   "centre": [
+    -0.816,
+    2.04,
+    0.0121
+   ],
+   "size": [
+    0.655,
+    2.061,
+    0.258
+   ]
+  },
+  {
+   "use": "dry locker",
+   "centre": [
+    0.827,
+    2.358,
+    0.003
+   ],
+   "size": [
+    0.624,
+    0.984,
+    1.02
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    0,
+    0.608
+   ],
+   [
+    0,
+    1.11
+   ],
+   [
+    0,
+    2.423
+   ]
+  ]
+ ],
+ "exposure": 0.85,
+ "views": {
+  "Visitor": [
+   [
+    0.064,
+    0.349,
+    1.444
+   ],
+   [
+    -0.014,
+    3.291,
+    1.658
+   ],
+   17
+  ],
+  "VisitorDoor": [
+   [
+    0.255,
+    3.125,
+    1.439
+   ],
+   [
+    0,
+    0.144,
+    1.536
+   ],
+   18
+  ]
+ },
+ "slot": "Tide-Born visitor/entry.1",
+ "exteriorOrdinal": 3193,
+ "exteriorPose": [
+  -99.823,
+  11.59,
+  0.913,
+  -1.5707963267948966
+ ],
+ "galleries": [],
+ "name": "Tide-Born cabin",
+ "operator": "hold",
+ "brief": null,
+ "bearing": {
+  "adjusted": 1,
+  "review": [],
+  "entries": {
+   "reserve/0": {
+    "role": "sleeping mat",
+    "before": [
+     -0.816,
+     2.04,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 12,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.004321,
+      "median": -0.003248,
+      "p90": -0.002105,
+      "medianGap": 0.012348
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.003,
+      "median": -0.003,
+      "p90": -0.003
+     }
+    },
+    "status": "fitted",
+    "after": [
+     -0.816,
+     2.04,
+     0.0121,
+     0.0
+    ],
+    "sockets": [],
+    "delta": [
+     0.0,
+     0.0,
+     0.0091
+    ]
+   },
+   "reserve/1": {
+    "role": "dry locker",
+    "before": [
+     0.827,
+     2.358,
+     0.003,
+     0.0
+    ],
+    "riseMm": {
+     "render": 3,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.076949,
+      "median": -0.002984,
+      "p90": 0.000875,
+      "medianGap": 0.002984
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.003,
+      "median": -0.003,
+      "p90": -0.003
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 0.93716,
+   "Visitor": 0.41584,
+   "VisitorDoor": 0.15905
+  }
+ },
+ "lights": [
+  {
+   "position": [
+    -1.0830000000000002,
+    0.8875,
+    1.158
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    -1.0830000000000002,
+    2.6624999999999996,
+    1.158
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    1.0830000000000002,
+    0.8875,
+    1.158
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    1.0830000000000002,
+    2.6624999999999996,
+    1.158
+   ],
+   "color": [
+    0.75,
+    0.85,
+    1
+   ],
+   "watts": 7,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0.0,
+    3.256,
+    1.378
+   ],
+   "color": [
+    1,
+    0.53,
+    0.252
+   ],
+   "watts": 56,
+   "size": 0.26
+  },
+  {
+   "position": [
+    0,
+    1.27,
+    1.525
+   ],
+   "color": [
+    0.77,
+    0.86,
+    1
+   ],
+   "watts": 54,
+   "size": 0.735
+  }
+ ],
+ "triangles": [
+  22964,
+  3990
+ ],
+ "boxes": 9,
+ "revision": "8bb0ae08ff3fb9ac76aba7ff89452952a56527d329fa1273ffb3a6bdf0de463c"
+}

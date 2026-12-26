@@ -1,0 +1,1022 @@
+{
+ "Archive": {
+  "triangles_from_master": 370360,
+  "triangles": 59786,
+  "draws": 119,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.05,
+   "95_in_100_under": 0.27,
+   "995_in_1000_under": 0.56
+  },
+  "models": {
+   "ARGGidArchive.nif": "3a94ef161ec5255bdafd87e8a84909b5a6f34e6c87cb87bbd73db13c0b3f1790",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidTribunalD.nif": "cb75cc89c0b370e7199a1741915e2fc55ca9442d9978f133e47a8f9e90b82c18",
+   "ARGGidTribunalLamp.nif": "a201084a49a0c498c8dbc95bb8c69b06ff94ae88d9c3c72eccac0ba4c55b1ec5",
+   "ARGGidTribunalRoof.nif": "036c0c8e7bf84aeb0dabe78db2a620e40a2845126ae57943cad89553b10d8c1b",
+   "ARGGidTribunalS.nif": "c0bfc21309b33b4497410122821623b3998be0856bf4a5661dbae5b32caef8d4",
+   "ARGGidTribunalW.nif": "a6de89ca26846e18e803588091cc16380a27cbb0fa9f4bf50a3b82eb9df9a58f"
+  }
+ },
+ "CoastHold": {
+  "triangles_from_master": 373487,
+  "triangles": 61560,
+  "draws": 14,
+  "sheets": 16,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.33,
+   "995_in_1000_under": 0.89
+  },
+  "models": {
+   "ARGGidCoastHold.nif": "54d9f1ed01914b646533ac5850f08516d19e570fcb89f81dbbb2130993f217d8",
+   "ARGGidHatch.nif": "1cef1a97cb78b082bb1c6c84aeb55778d8e4cd12d4f785034bcc5f87a4b01a14"
+  }
+ },
+ "Custody": {
+  "triangles_from_master": 685058,
+  "triangles": 60774,
+  "draws": 158,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.11,
+   "95_in_100_under": 0.76,
+   "995_in_1000_under": 1.68
+  },
+  "models": {
+   "ARGGidCustody.nif": "8a334a1637783a77d2fbe593e6cf9aaf60ea53277e0b4efbf37da5d4fafb4927",
+   "ARGGidCustodyD.nif": "a5d86934aba3086665ee5befc0c8dafd4177f02563d69e16a018443b9562477d",
+   "ARGGidCustodyG.nif": "7c1a3ec4d2105f7e64c593f14c099d52453e7f767ebd93f9f167d885cde1f6e0",
+   "ARGGidCustodyS.nif": "6bbaa88f8630d71ba7296e7cd3b0f6ff82264300469764a1f98e0fa6551b1dce",
+   "ARGGidCustodyW.nif": "bd3477ed620835e986444ef92b35578884ae964896760c672c3ff54c63b05f93",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HearingHall": {
+  "triangles_from_master": 1714065,
+  "triangles": 263091,
+  "draws": 683,
+  "sheets": 40,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.61
+  },
+  "models": {
+   "ARGGidHearingHall.nif": "01e1c563db89498b59cadc88c55098a85045213400fd3bb7adf7a22d5b7e791e",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidTribunalArc.nif": "22b10fd8b872f28ea8b306163757e872797dfc9c159207e759307d7707d95a19",
+   "ARGGidTribunalD.nif": "cb75cc89c0b370e7199a1741915e2fc55ca9442d9978f133e47a8f9e90b82c18",
+   "ARGGidTribunalPendant.nif": "6968a5595563ea289b4465b58511c0841094347b852a0eae4c67ca07fe048109",
+   "ARGGidTribunalPier.nif": "551f0e3b0ee73cf85f732a8ad97b4c821b25de0657e36598ee399c01b1ed8c26",
+   "ARGGidTribunalRail.nif": "482ba574890131feacca80f9236256ffe1e8d29f37504d633f657ed988ead21e",
+   "ARGGidTribunalRoof.nif": "036c0c8e7bf84aeb0dabe78db2a620e40a2845126ae57943cad89553b10d8c1b",
+   "ARGGidTribunalS.nif": "c0bfc21309b33b4497410122821623b3998be0856bf4a5661dbae5b32caef8d4",
+   "ARGGidTribunalW.nif": "a6de89ca26846e18e803588091cc16380a27cbb0fa9f4bf50a3b82eb9df9a58f"
+  }
+ },
+ "Home15": {
+  "triangles_from_master": 551071,
+  "triangles": 57254,
+  "draws": 24,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.78
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome15.nif": "2b9536922fac0c20cd149db78ac596ec5d96a0f4080afd03e54eecbb958b136e",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home17": {
+  "triangles_from_master": 876574,
+  "triangles": 89281,
+  "draws": 26,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.67
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome17.nif": "5dcfea493faa5230a0377c30f1b441df296a700e42df9a4df9eeb71e31fb3a7c",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home19": {
+  "triangles_from_master": 652544,
+  "triangles": 64894,
+  "draws": 24,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.67
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome19.nif": "1867bbff93f99d159076e9b80aa8a8cf65b777fd39a29cfdc98e3dceb23af79d",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home21": {
+  "triangles_from_master": 665047,
+  "triangles": 71726,
+  "draws": 20,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.7
+  },
+  "models": {
+   "ARGGidHome21.nif": "58860ebb19eaf048f042991d70aa17c6b037286aad2fdf22c1f98589e4a2a7b4",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home23": {
+  "triangles_from_master": 533535,
+  "triangles": 59482,
+  "draws": 20,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.8
+  },
+  "models": {
+   "ARGGidHome23.nif": "96e386e02af8ac51da8d45cce134e12a09a1d804b02181ee16590a37806443cd",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home25": {
+  "triangles_from_master": 1168490,
+  "triangles": 103562,
+  "draws": 28,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.7
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome25.nif": "112749bce88c0e44ead3f26d1ca1c2fcaaa22b006d82ccefba413b5f3163cf08",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home27": {
+  "triangles_from_master": 881588,
+  "triangles": 79665,
+  "draws": 27,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.69
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome27.nif": "c840d13a6d5b89f9bab4e9335f8042c8ee9685d3f6e0ffbacf32b7e06ebc2df2",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home29": {
+  "triangles_from_master": 386045,
+  "triangles": 43732,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.72
+  },
+  "models": {
+   "ARGGidHome29.nif": "57ad90b853611d3e2d62e52e31ad0c102355bcb4f4263616d5416d1b2e1e9dec",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home31": {
+  "triangles_from_master": 532126,
+  "triangles": 58789,
+  "draws": 26,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.75
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome31.nif": "17342cd4adec6213f0975ea7806e9fce682c15a99770709510f1a7aa58572ce8",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home33": {
+  "triangles_from_master": 653015,
+  "triangles": 70057,
+  "draws": 24,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.65
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome33.nif": "ae6c3b47bba9d6fb81174099d761fe191a22a753631521ade754fb5fa2738582",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home35": {
+  "triangles_from_master": 937213,
+  "triangles": 97458,
+  "draws": 22,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.74
+  },
+  "models": {
+   "ARGGidHome35.nif": "9ea44330450da4b9aeef70422fbacae8e187dbffe6093e2e1a0f5427920da995",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home37": {
+  "triangles_from_master": 527958,
+  "triangles": 57669,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.33,
+   "995_in_1000_under": 0.72
+  },
+  "models": {
+   "ARGGidHome37.nif": "a130955a57be8b1ff39c340542cc9aeeea8981ec4a10d389b00784d0cb164e9d",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home39": {
+  "triangles_from_master": 102497,
+  "triangles": 17569,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.07,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.58
+  },
+  "models": {
+   "ARGGidHome39.nif": "af25e607aa740e3b407c75d41d24266bbb7cdef7e319b0db22397ee9bf39ba85",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home41": {
+  "triangles_from_master": 532052,
+  "triangles": 60479,
+  "draws": 20,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.76
+  },
+  "models": {
+   "ARGGidHome41.nif": "86b7fbd87e72eb7f639b4116043e25136b8cee56650a32913bc8b74de3c63821",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeCastleBankTallyHouse": {
+  "triangles_from_master": 374377,
+  "triangles": 44556,
+  "draws": 17,
+  "sheets": 28,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.33,
+   "995_in_1000_under": 0.58
+  },
+  "models": {
+   "ARGGidHomeCastleBankTallyHouse.nif": "945a12594c9dacc7ac60eb3199dc12a44927231e5a009c067004865a5eeccc75",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeCompany": {
+  "triangles_from_master": 791723,
+  "triangles": 94474,
+  "draws": 30,
+  "sheets": 38,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.71
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHomeCompany.nif": "477fb60804d2814625d1c0ce8e1f9922bead0a1735b15b0c3f0d5115e7539ef7",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeHerbalist": {
+  "triangles_from_master": 882865,
+  "triangles": 111568,
+  "draws": 28,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.71
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHomeHerbalist.nif": "5f76a44f1bddaa09f5314c3b1e2504430b1704cda1545afd1d7fd00f85c70d03",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeUpperGateHerbDryer": {
+  "triangles_from_master": 376179,
+  "triangles": 43566,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.61
+  },
+  "models": {
+   "ARGGidHomeUpperGateHerbDryer.nif": "259b480be04fc9acb8fdd2528b0c3cbcb828ac8343bcc601b60fd1f14ad3d939",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Lodge1": {
+  "triangles_from_master": 315558,
+  "triangles": 67148,
+  "draws": 17,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 1.04
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge1.nif": "136b59c0e9011faa06f30535261e8c3350c9da76829d41d8b656c6e8e0456de7"
+  }
+ },
+ "Lodge3": {
+  "triangles_from_master": 326244,
+  "triangles": 71260,
+  "draws": 15,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 1.04
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge3.nif": "0e755cacda1e2c2499d8db0e16b54333ef316d10d402ed2a9973212913726ae1"
+  }
+ },
+ "Lodge5": {
+  "triangles_from_master": 324158,
+  "triangles": 71784,
+  "draws": 21,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 1.08
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge5.nif": "36863c6eb9d3bb66513e58af9076253733d9f1cb3b52a5613f5c7fe7fc8f7d73"
+  }
+ },
+ "Lodge7": {
+  "triangles_from_master": 320045,
+  "triangles": 69123,
+  "draws": 15,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 1.05
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge7.nif": "b8b77007c293d635d260ef2409a88922fbea0c7bb7f049ec061627025c9b4a91"
+  }
+ },
+ "Lodge9": {
+  "triangles_from_master": 321926,
+  "triangles": 69047,
+  "draws": 16,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 1.03
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge9.nif": "2b4bfdd4c3278ff31748e28b3e8ee8a2ac5a72c5a8de647f499f27de49c19831"
+  }
+ },
+ "Retreat": {
+  "triangles_from_master": 220908,
+  "triangles": 27818,
+  "draws": 19,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.79
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidRetreat.nif": "42a6c04e34b3ba7725fa89ad4cddc242c684cdb01a72fd820dfa14f408f57ed3"
+  }
+ },
+ "RuctionHall": {
+  "triangles_from_master": 729765,
+  "triangles": 149681,
+  "draws": 29,
+  "sheets": 42,
+  "seen_surface_moved_cm": {
+   "half_under": 0.06,
+   "95_in_100_under": 0.29,
+   "995_in_1000_under": 0.51
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidRuctionHall.nif": "40e9ff8a92825dae7a9a6da28e1675616d1a14bd9fa50913d39beb6152927535"
+  }
+ },
+ "Shopfloor": {
+  "triangles_from_master": 878138,
+  "triangles": 107694,
+  "draws": 24,
+  "sheets": 36,
+  "seen_surface_moved_cm": {
+   "half_under": 0.11,
+   "95_in_100_under": 0.39,
+   "995_in_1000_under": 0.69
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidShopfloor.nif": "23b2a2bf1323cbdad01ee22be11fe00a9b98b525af0826c22f52da2fe2f1e632"
+  }
+ },
+ "Vesting": {
+  "triangles_from_master": 234342,
+  "triangles": 27950,
+  "draws": 19,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.73
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidVesting.nif": "9f87af3bc13c9895a8059b953171d4e4a88702f6df67ee4484eb7c273521086f"
+  }
+ },
+ "BathInn": {
+  "triangles_from_master": 1073751,
+  "triangles": 135589,
+  "draws": 37,
+  "sheets": 48,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.76
+  },
+  "models": {
+   "ARGGidBathInn.nif": "d766801f65dbf73aaa95ac32766da989ae09c46a50257a1a56b71a353ccb92fd",
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "CouncilSeat": {
+  "triangles_from_master": 4123205,
+  "triangles": 455865,
+  "draws": 539,
+  "sheets": 36,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.41,
+   "995_in_1000_under": 1.45
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidCasement_81840ef6b.nif": "88df4fb353bdcda3643df695190fd6152c7463333a6a43407464625de0b70960",
+   "ARGGidCouncilBlock01.nif": "aaa3f98f33e2566a8085afc921186b756fc4f153f19083c7697cd41b4ccba7d4",
+   "ARGGidCouncilBlock02.nif": "7881310c6ff7d628b990caf93cb84c4d0805d8c9a658c51e8a111b56d1a2cb99",
+   "ARGGidCouncilBlock03.nif": "1c09ec6642f83dde9da77599cf4254d32a528fed645bf42a0e3226910e671935",
+   "ARGGidCouncilBlock04.nif": "01775b6e6fdf9580836dd6594514224df7a379d826d424e789b9a83f824cad00",
+   "ARGGidCouncilBlock05.nif": "1beabbbb3be855956255d01937dbea1e10e2abbd2d81643a82faf1dedc266ee8",
+   "ARGGidCouncilBlock06.nif": "aeaa6cfd663ba0b492f8b9dd2ad3b077d9805c60224a9b5409f2081d960d189e",
+   "ARGGidCouncilBlock07.nif": "98a9f0b3511cc1ce35e2e7721c75e904be0486154941a1b78ac374a5aa757b24",
+   "ARGGidCouncilBlock08.nif": "09409f88e44a16bd5fab089654dda16908eda1d1a122f801197c198e179e43c5",
+   "ARGGidCouncilBlock09.nif": "257c6c7f573f5ff0f43b69718b2b355e5c06a6fee1999952545aafb4ffedf606",
+   "ARGGidCouncilBlock10.nif": "a927ef04630b2619b810987d3d13c05c6828751e5bb8f9a6efd6698eef1d47fa",
+   "ARGGidCouncilBlock11.nif": "5853ef39c372b24746e146ed9243d13c2ebd5deffed3dacd097bddb682a94650",
+   "ARGGidCouncilBlock12.nif": "8f81f5252500290d31a685923efe2ad09c833cac011685c41198d2487ea4ff63",
+   "ARGGidCouncilBlock13.nif": "05bab3e2c1a520d97f1738569ed97e1aaa9439a18671d1455c306c05fb84a752",
+   "ARGGidCouncilBlock14.nif": "8e59214f56f829c6b0ec1949248b0b7898699d2b73277a7f37227bd578f847a5",
+   "ARGGidCouncilBlock15.nif": "57c6745f44c7eb52451f321f8523fc9873ccc397a06335d98b334bb6055c735c",
+   "ARGGidCouncilBlock16.nif": "10bbbd4c572b8007866b6a0c75c2fdbf3214e0285aedb21671b9895560ae03c7",
+   "ARGGidCouncilBlock17.nif": "12ce8e4f59ace9ae4d072a6d215a5b71459824b30edd0cf08d503db447823004",
+   "ARGGidCouncilBlock18.nif": "6317d562d3a96e53e52166b5e90831e56083bb4bd1a5e1c50126aa4bfdde4565",
+   "ARGGidCouncilBlock19.nif": "8d23b18b0ff4e29b6cb4f25e597bf600c95c4c4277d8695a57a5fedaf0b057c3",
+   "ARGGidCouncilBlock20.nif": "1cad8b26824c92bc3c22618cdfc9732eb848d19ba14fd6c3537772ea0b82635e",
+   "ARGGidCouncilBlock21.nif": "526b0d1ca1b6cab96e31bb990f44d9bd37dd5f3b3d096606590965863b080765",
+   "ARGGidCouncilBlock22.nif": "25e4e0fa5df140703b19a49bb43e8458cbeef9197e3e80a344bc6e49107a0464",
+   "ARGGidCouncilBlock23.nif": "dfdebd297e53bdba3dcb4c44dc4feb3f22250bb9e7ab7d83fecf106034bbaaf0",
+   "ARGGidCouncilBlock24.nif": "afcb4fe500900030480ec30fcd5b54d4e1250883d55382119158553ed0a0553e",
+   "ARGGidCouncilBlock25.nif": "16b9a06ebda022b7dd60e07053f0bceb52174bbaf87778219451dc13c78f7af6",
+   "ARGGidCouncilBlock26.nif": "ad2f606225769bca006435c906c18cf4b57698d95674b2e766af3f8a2f01daf5",
+   "ARGGidCouncilBlock27.nif": "5308cf56b1d184435e19cd46f5a260607925219a34e6b71f0d61d9252ee09394",
+   "ARGGidCouncilBlock28.nif": "7cb03975107db53abc6d05b24b3efa205215650840de7c6ac61cab7a84a96e71",
+   "ARGGidCouncilBlock29.nif": "46c7aac4373dd5616fffb1f7119cdfa52077b8fd0d91448dc8a99bc4e538de37",
+   "ARGGidCouncilBlock30.nif": "e94017fa0a8f9266e3284e90285e895ab2cf75f5cb443c7d75c44faf04770e15",
+   "ARGGidCouncilBlock31.nif": "9c224138adf8dad3fad4645af0fb26f275391e095f91f916f438c1ece54f9d9c",
+   "ARGGidCouncilBlock32.nif": "6de8a2109ab62500b26c07bf244c02beb529985e8261271db14946f2e3ae1ea6",
+   "ARGGidCouncilBlock33.nif": "507876d7a73760e827399f99103251da0e4362bf1a95a7d912d14f1eaad3ff34",
+   "ARGGidCouncilBlock34.nif": "b196a24cb6e2dafd5ce4d98dd26ad377693aaf6e9572f947c4d9385e377e96fc",
+   "ARGGidCouncilBlock35.nif": "6797243c4d21f9e8a63b56ba8a57a8690c590f661364d13f9c05934c8ac41658",
+   "ARGGidCouncilBlock36.nif": "2beadd30bbe8903da9582da3e955e523273e2169c219ccdaafbd8124e1e6e40f",
+   "ARGGidCouncilBlock37.nif": "fb8f0a5af4c86b79da46d2a306b4480c007a567677472109c3ce768f7aba8a8a",
+   "ARGGidCouncilBlock38.nif": "631b0483788bf490d4c1ef63c3cb458ca007a0b9d97637e20daa3182ec79eac2",
+   "ARGGidCouncilBlock39.nif": "a5fd1b950a0cf2aab43534d693f70fcfa7f78706026b9ba3db388ae28a30891a",
+   "ARGGidCouncilBlock40.nif": "3e1a29be3b74b94a0e639771c1942887dd0eea949e540d32ca0d0c16d0a741cb",
+   "ARGGidCouncilBlock41.nif": "42f9161d7eb243825763d8874873745ef932bfb3e853503d5323943486801c56",
+   "ARGGidCouncilBlock42.nif": "7e8cb875433e34ad46fc2afd093f1c432789d1acd21675ca5d2cdf1ee8b94075",
+   "ARGGidCouncilBlock43.nif": "ffa32fed51b2f86dd1dc1c4a19a57cf543ab05260ad1466b235dc533c19a0c51",
+   "ARGGidCouncilBlock44.nif": "bf96b67dc57f5acafb5498fc66d22ecbcd0b2049c5f323c7e98c545be4b31bc2",
+   "ARGGidCouncilBlock45.nif": "488dfb8d375903b6fa2cc3c82790e09d89cd8ffd77bf39d0211a862de9a353cb",
+   "ARGGidCouncilBlock46.nif": "4878c2ffa1e83a42f4595602c734d01c3cbb9e5b213a786af96aea4252126c37",
+   "ARGGidCouncilBlock47.nif": "d48a7c849023d1a5f64c5edd7e4c807abd9cfeb302d62d23f433f603847982ce",
+   "ARGGidCouncilBlock48.nif": "74c52aa097f5777be13990be7711f7f176423de6adf4187a52a21a0134aa8309",
+   "ARGGidCouncilBlock49.nif": "fecb8f1385729a695f59ef84f0825d65ee22f8fb80247d0909a004eaa07d4bf8",
+   "ARGGidCouncilBlock50.nif": "b476a4183ec98c3e07236c1db6d1bee55a94588605e93f8affc97b1a5b228e4d",
+   "ARGGidCouncilBlock51.nif": "5c9292c6a01bb83b64d9fbc8c9793663362c581b925836228ad7abef0525b621",
+   "ARGGidCouncilBlock52.nif": "9d254e998e0ba3069ae071cc3026d4b133daf8802b6f7b72df63f5e9a9732a11",
+   "ARGGidCouncilSeat.nif": "e25e5352ada74c08f7db485134748df8c42c3fbf42cc5f61785453cab22dc927",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLeaf_81840ef6b.nif": "52d2a2c7e5741126e58d273a4402af4ebddac35bc449ae8e823193d8a1eab00f"
+  }
+ },
+ "Dibellaseum": {
+  "triangles_from_master": 1898091,
+  "triangles": 210844,
+  "draws": 29,
+  "sheets": 40,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.41,
+   "995_in_1000_under": 0.81
+  },
+  "models": {
+   "ARGGidDibellaseum.nif": "df67febf92c266e908065d2e773ddb20e8d801a762a4bbf5387c5acea7ad93db",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home14": {
+  "triangles_from_master": 415655,
+  "triangles": 60260,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.05,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.67
+  },
+  "models": {
+   "ARGGidHome14.nif": "fc7f753aff07cd75faf78f274d2ec32a5e3fc15b404a119f3fadb5212f26e3b3",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home16": {
+  "triangles_from_master": 640653,
+  "triangles": 71393,
+  "draws": 26,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.72
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome16.nif": "6c2b5780c6cc9cd54738fa5af5028d8e9740f6d6fc1b01c2dc388847536eb7d8",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home18": {
+  "triangles_from_master": 800689,
+  "triangles": 78586,
+  "draws": 21,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.4,
+   "995_in_1000_under": 0.69
+  },
+  "models": {
+   "ARGGidHome18.nif": "ea44a2db2f80042f2a920716fc89d937e17173d88e18fc175bf976781a5b5b69",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home20": {
+  "triangles_from_master": 851851,
+  "triangles": 82742,
+  "draws": 27,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.7
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome20.nif": "bea9a9dd9ba8fcbb7ffed8ce4448fd6b5ff4ac7762c67e7492219b172de32a70",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home22": {
+  "triangles_from_master": 147576,
+  "triangles": 27313,
+  "draws": 17,
+  "sheets": 28,
+  "seen_surface_moved_cm": {
+   "half_under": 0.07,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.62
+  },
+  "models": {
+   "ARGGidHome22.nif": "acc1b7c88bc37e59305928cc28f3266a8ca8fc0daa8e92fd291d25628503a5bf",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home24": {
+  "triangles_from_master": 388171,
+  "triangles": 41418,
+  "draws": 19,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.73
+  },
+  "models": {
+   "ARGGidHome24.nif": "69923968c4591da407387f2cc8a09b3a0dac4a3f9a27bb56fb4c134c547762ef",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home26": {
+  "triangles_from_master": 657700,
+  "triangles": 69424,
+  "draws": 19,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.69
+  },
+  "models": {
+   "ARGGidHome26.nif": "2c58f1c748c93ce6e1a2275370c7a010c53fb75bdbd8b4d5820bc9cdc64fa273",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home28": {
+  "triangles_from_master": 800593,
+  "triangles": 79203,
+  "draws": 21,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.67
+  },
+  "models": {
+   "ARGGidHome28.nif": "2b24577b6addeeae08e2e00a4b26c40d1c51dc2b140a878181af5523b32555d4",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home30": {
+  "triangles_from_master": 547994,
+  "triangles": 57166,
+  "draws": 26,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.74
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome30.nif": "04ce1a36a678e8fdab38344dcaa62073ebee8b2722982c3d75fd5a4f5222ce54",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home32": {
+  "triangles_from_master": 645629,
+  "triangles": 63053,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.68
+  },
+  "models": {
+   "ARGGidHome32.nif": "4eb94ac94e450ff383c92ba5cc7f46161f50c9f4bd9999407eec0f37fa814c27",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home34": {
+  "triangles_from_master": 649225,
+  "triangles": 63480,
+  "draws": 26,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.11,
+   "95_in_100_under": 0.39,
+   "995_in_1000_under": 0.67
+  },
+  "models": {
+   "ARGGidCasement.nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+   "ARGGidHome34.nif": "b7ab9f8246268288b2f6b30b89a560de0b7c87f76649b7e511599c0d864cab83",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home36": {
+  "triangles_from_master": 524272,
+  "triangles": 63283,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.35,
+   "995_in_1000_under": 0.77
+  },
+  "models": {
+   "ARGGidHome36.nif": "e49fe0fe12733d9d41ef8bc3490747cb3feba9426a0156d4c345f3223f9ad293",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home38": {
+  "triangles_from_master": 538141,
+  "triangles": 58471,
+  "draws": 19,
+  "sheets": 32,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.81
+  },
+  "models": {
+   "ARGGidHome38.nif": "89423cb542fcd0bcd4b38021669400b0cb7edd42f42d47266dfe48a322c56980",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Home40": {
+  "triangles_from_master": 136602,
+  "triangles": 21420,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.07,
+   "95_in_100_under": 0.32,
+   "995_in_1000_under": 0.63
+  },
+  "models": {
+   "ARGGidHome40.nif": "3221c46fc7542a56c506f0e2c88754a46a594a4f1d64848cc2d4a807878420e6",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeCastleBankFactors": {
+  "triangles_from_master": 374479,
+  "triangles": 43382,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.65
+  },
+  "models": {
+   "ARGGidHomeCastleBankFactors.nif": "78740810ab5930fd9d2e9f3faee5f04329b5fa647d96b142c3981c4142334a06",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeCastleGateTollHouse": {
+  "triangles_from_master": 478623,
+  "triangles": 54466,
+  "draws": 17,
+  "sheets": 28,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 0.65
+  },
+  "models": {
+   "ARGGidHomeCastleGateTollHouse.nif": "c023dd8c99b6be2b670d8a840d0cec581c31ba914a993eb043da2fe6e7d5239e",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeDyer": {
+  "triangles_from_master": 571871,
+  "triangles": 65010,
+  "draws": 21,
+  "sheets": 34,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.86
+  },
+  "models": {
+   "ARGGidHomeDyer.nif": "8a292eee6b08e75ecba1ffeeda7ecf3af8306b5a12ef2403e7e469ddeb4bff82",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeUpperGateEelSeller": {
+  "triangles_from_master": 381719,
+  "triangles": 43791,
+  "draws": 18,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.31,
+   "995_in_1000_under": 0.61
+  },
+  "models": {
+   "ARGGidHomeUpperGateEelSeller.nif": "018d4797fa34bfd1f933e91871ed904f362816b341bda77fdc4c566408abd7c3",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "HomeWeaver": {
+  "triangles_from_master": 544817,
+  "triangles": 63027,
+  "draws": 19,
+  "sheets": 30,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.77
+  },
+  "models": {
+   "ARGGidHomeWeaver.nif": "0f19496fcf0f4acbfa1afd1beca0d4b33799ba60f860f5f06d8fbc2081ddc282",
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  }
+ },
+ "Lodge2": {
+  "triangles_from_master": 329859,
+  "triangles": 71844,
+  "draws": 17,
+  "sheets": 28,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 1.07
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge2.nif": "d3a7d9f942de31687b9647a4a446a050e8015c89b412bc3050613a20a5f78c81"
+  }
+ },
+ "Lodge4": {
+  "triangles_from_master": 319084,
+  "triangles": 67818,
+  "draws": 15,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.34,
+   "995_in_1000_under": 1.05
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge4.nif": "4a9068542dc6da6141ffbec6124a53d9be7bb2b3b4cee61030bb6253302b8ba4"
+  }
+ },
+ "Lodge6": {
+  "triangles_from_master": 330177,
+  "triangles": 70767,
+  "draws": 15,
+  "sheets": 24,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 1.04
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge6.nif": "c44bbc41dbf38ccb37fe60ff6238f3d74c31c22cfce25dc0fda81ff0c6d7de9e"
+  }
+ },
+ "Lodge8": {
+  "triangles_from_master": 315168,
+  "triangles": 68829,
+  "draws": 17,
+  "sheets": 28,
+  "seen_surface_moved_cm": {
+   "half_under": 0.09,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 1.09
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidLodge8.nif": "a18289f3df1deda5ce6469c19b35373e881d04dff51ad70681e0092e5f22a456"
+  }
+ },
+ "PlaitCabin": {
+  "triangles_from_master": 156519,
+  "triangles": 22964,
+  "draws": 14,
+  "sheets": 20,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.39,
+   "995_in_1000_under": 0.79
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidPlaitCabin.nif": "b76bed565954a22d264da975c6d2b46d530f0eae6a683e6fbc708ad9b4ce6739"
+  }
+ },
+ "RiverCabin": {
+  "triangles_from_master": 184413,
+  "triangles": 31979,
+  "draws": 14,
+  "sheets": 18,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 0.75
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidRiverCabin.nif": "99c84c6549865c11938ceea9f02864a3c218533b221dc989a9999c16d1ca77a1"
+  }
+ },
+ "SaltHold": {
+  "triangles_from_master": 321399,
+  "triangles": 61180,
+  "draws": 15,
+  "sheets": 18,
+  "seen_surface_moved_cm": {
+   "half_under": 0.1,
+   "95_in_100_under": 0.37,
+   "995_in_1000_under": 0.71
+  },
+  "models": {
+   "ARGGidHatch.nif": "1cef1a97cb78b082bb1c6c84aeb55778d8e4cd12d4f785034bcc5f87a4b01a14",
+   "ARGGidSaltHold.nif": "2dea095be9d4924d5aa094b607f65fad6df43f62eb03cbe9b0ebd736f9202186"
+  }
+ },
+ "SmithyShop": {
+  "triangles_from_master": 500782,
+  "triangles": 64902,
+  "draws": 22,
+  "sheets": 36,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.38,
+   "995_in_1000_under": 1.06
+  },
+  "models": {
+   "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "ARGGidSmithyShop.nif": "a6ba5197050edcf520e95d17f643ab7e16820718239d1e7be11963b60911dbdc"
+  }
+ },
+ "WatchCellar": {
+  "triangles_from_master": 305134,
+  "triangles": 147119,
+  "draws": 86,
+  "sheets": 40,
+  "seen_surface_moved_cm": {
+   "half_under": 0.08,
+   "95_in_100_under": 0.36,
+   "995_in_1000_under": 0.66
+  },
+  "models": {
+   "ARGGidHatch.nif": "1cef1a97cb78b082bb1c6c84aeb55778d8e4cd12d4f785034bcc5f87a4b01a14",
+   "ARGGidWatchCellar.nif": "067917c03b392d8f06049de38da65a990731f62179522ad60dd29a6b5ac92d3d",
+   "ARGGidWatchCrossing.nif": "9bb247c64cde3d898e3e6af8f5f47dd122d8bf6cae57aea60526920bf1462d1f",
+   "ARGGidWatchDescent.nif": "e9be106b6c8e6bb044eb535f0f6ca39a3ffc78526f9e02f71b4536f129736169",
+   "ARGGidWatchStrongroom.nif": "f542c79ba00c4457eb7df2b76f34f4b0ee40d560f3d53a27be5a19323fd6fa2b",
+   "ARGGidWatchToll.nif": "1f7ec5421fc4d9f7e1a4165fd2826728c579024f15217ee9da331c8ccfd1f2a9"
+  }
+ }
+}

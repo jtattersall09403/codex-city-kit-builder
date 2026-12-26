@@ -1,6 +1,38 @@
 {
- "made_at": "9a9db92270154632817df3339fe79807a9c8aa76",
+ "made_at": "00b7972975108ca182e6455e901927eb343e2fd6",
  "files": {
+  "meshes/Argonia/Gideon/ARGGidArchive.nif": {
+   "bytes": 918381,
+   "sha256": "3a94ef161ec5255bdafd87e8a84909b5a6f34e6c87cb87bbd73db13c0b3f1790"
+  },
+  "meshes/Argonia/Gideon/ARGGidArchive_lod_0.nif": {
+   "bytes": 359828,
+   "sha256": "6fa8cce01c823a057ac756eab102a656004b745f43c935d71fa819cb38d5719a"
+  },
+  "meshes/Argonia/Gideon/ARGGidBathInn.nif": {
+   "bytes": 6709110,
+   "sha256": "d766801f65dbf73aaa95ac32766da989ae09c46a50257a1a56b71a353ccb92fd"
+  },
+  "meshes/Argonia/Gideon/ARGGidBathInn_lod_0.nif": {
+   "bytes": 1186812,
+   "sha256": "e07592f9f3ebed487fdc1732bb600e84c912df9cc7f1f4b2bc9bab659e05a45d"
+  },
+  "meshes/Argonia/Gideon/ARGGidCasement.nif": {
+   "bytes": 96645,
+   "sha256": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2"
+  },
+  "meshes/Argonia/Gideon/ARGGidCasement_81840ef6b.nif": {
+   "bytes": 96645,
+   "sha256": "88df4fb353bdcda3643df695190fd6152c7463333a6a43407464625de0b70960"
+  },
+  "meshes/Argonia/Gideon/ARGGidCasement_81840ef6b_lod_0.nif": {
+   "bytes": 15040,
+   "sha256": "b8c24786b1e139a604d76d25a13bcd5e19d5499a3945f50a5719cff90f828c58"
+  },
+  "meshes/Argonia/Gideon/ARGGidCasement_lod_0.nif": {
+   "bytes": 15040,
+   "sha256": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d"
+  },
   "meshes/Argonia/Gideon/ARGGidCoastHold.nif": {
    "bytes": 2661960,
    "sha256": "54d9f1ed01914b646533ac5850f08516d19e570fcb89f81dbbb2130993f217d8"
@@ -8,6 +40,494 @@
   "meshes/Argonia/Gideon/ARGGidCoastHold_lod_0.nif": {
    "bytes": 1143028,
    "sha256": "c695269d13e42f9c0a9bfa22a267d59cb880541272fa4c0ee2e66f376e5e3736"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock01.nif": {
+   "bytes": 84242,
+   "sha256": "aaa3f98f33e2566a8085afc921186b756fc4f153f19083c7697cd41b4ccba7d4"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock01_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "ed7e7ddb284086259317481e81c3c10fbc41926a59f53c1346fe33b1f32db4a0"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock02.nif": {
+   "bytes": 132298,
+   "sha256": "7881310c6ff7d628b990caf93cb84c4d0805d8c9a658c51e8a111b56d1a2cb99"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock02_lod_0.nif": {
+   "bytes": 39764,
+   "sha256": "48de605ce0eef6feebcbd537028256b2dd2703764877bf33523769980e00f9fa"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock03.nif": {
+   "bytes": 132298,
+   "sha256": "1c09ec6642f83dde9da77599cf4254d32a528fed645bf42a0e3226910e671935"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock03_lod_0.nif": {
+   "bytes": 39764,
+   "sha256": "a06a505681183299c44c41c77590897b70a3db51f3add0c39db6d00366e903b4"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock04.nif": {
+   "bytes": 84242,
+   "sha256": "01775b6e6fdf9580836dd6594514224df7a379d826d424e789b9a83f824cad00"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock04_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "bd46e91832c83d9da2cd3549c6e7a87acd5f7ad8ba24cd96fe8c625f48a32cfa"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock05.nif": {
+   "bytes": 575240,
+   "sha256": "1beabbbb3be855956255d01937dbea1e10e2abbd2d81643a82faf1dedc266ee8"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock05_lod_0.nif": {
+   "bytes": 158379,
+   "sha256": "975e4ee656f586a04eafcab56781c821dfcc67ab0364976cee83feb80f984bd5"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock06.nif": {
+   "bytes": 950768,
+   "sha256": "aeaa6cfd663ba0b492f8b9dd2ad3b077d9805c60224a9b5409f2081d960d189e"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock06_lod_0.nif": {
+   "bytes": 442627,
+   "sha256": "8f0c470478c0789a39489d6620421f81c747a7d62c8c04c0059e6393a776e802"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock07.nif": {
+   "bytes": 565911,
+   "sha256": "98a9f0b3511cc1ce35e2e7721c75e904be0486154941a1b78ac374a5aa757b24"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock07_lod_0.nif": {
+   "bytes": 276748,
+   "sha256": "80e036dab6f019280deec9296cb79f7ec2bddd84778004e615d3b0395378839a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock08.nif": {
+   "bytes": 212214,
+   "sha256": "09409f88e44a16bd5fab089654dda16908eda1d1a122f801197c198e179e43c5"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock08_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "7d3b0b72d878d89c0385c6cd8d46b97868370b6b95b4c0c6a26f3b85371bf441"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock09.nif": {
+   "bytes": 50924,
+   "sha256": "257c6c7f573f5ff0f43b69718b2b355e5c06a6fee1999952545aafb4ffedf606"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock09_lod_0.nif": {
+   "bytes": 12773,
+   "sha256": "d3791f086e0880e23a6725b83742b00270f7252d8a60eacb494c84ba1ccd8b4c"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock10.nif": {
+   "bytes": 866706,
+   "sha256": "a927ef04630b2619b810987d3d13c05c6828751e5bb8f9a6efd6698eef1d47fa"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock10_lod_0.nif": {
+   "bytes": 242707,
+   "sha256": "bb07649ef780301f4f59393b50cb19a910e266cda3d6e77a21a0889011614603"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock11.nif": {
+   "bytes": 537510,
+   "sha256": "5853ef39c372b24746e146ed9243d13c2ebd5deffed3dacd097bddb682a94650"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock11_lod_0.nif": {
+   "bytes": 244891,
+   "sha256": "63cc2a224bdaa43a754541222146ead282858026f5e6a085cbedde977cefa307"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock12.nif": {
+   "bytes": 298898,
+   "sha256": "8f81f5252500290d31a685923efe2ad09c833cac011685c41198d2487ea4ff63"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock12_lod_0.nif": {
+   "bytes": 83827,
+   "sha256": "453be029748576e68446f3ec48320fe65bf1485b02d337458159e3587bed8a19"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock13.nif": {
+   "bytes": 999062,
+   "sha256": "05bab3e2c1a520d97f1738569ed97e1aaa9439a18671d1455c306c05fb84a752"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock13_lod_0.nif": {
+   "bytes": 211291,
+   "sha256": "02cf55fe0f6c50bda7bcc6608b9c8bc36c5db77a2094767d8168299a11a4b494"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock14.nif": {
+   "bytes": 552820,
+   "sha256": "8e59214f56f829c6b0ec1949248b0b7898699d2b73277a7f37227bd578f847a5"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock14_lod_0.nif": {
+   "bytes": 184848,
+   "sha256": "71a6eb7ca221fbd604c0216224839d612932d301eeca393a652660ae85df893d"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock15.nif": {
+   "bytes": 918475,
+   "sha256": "57c6745f44c7eb52451f321f8523fc9873ccc397a06335d98b334bb6055c735c"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock15_lod_0.nif": {
+   "bytes": 382596,
+   "sha256": "3b3fa4aee51ccf49793d99d0978d31c171036f87f67151c43150979d172a5edd"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock16.nif": {
+   "bytes": 84242,
+   "sha256": "10bbbd4c572b8007866b6a0c75c2fdbf3214e0285aedb21671b9895560ae03c7"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock16_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "dc440dfb3b89dbd4ab23f76eecf09be5cf31eea4c5db1dcda10d2a345267b772"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock17.nif": {
+   "bytes": 834846,
+   "sha256": "12ce8e4f59ace9ae4d072a6d215a5b71459824b30edd0cf08d503db447823004"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock17_lod_0.nif": {
+   "bytes": 228603,
+   "sha256": "49c85e4923b46c79ae6c6bdb70c443af567ae9aa627a7a2d19276919aac888d6"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock18.nif": {
+   "bytes": 537510,
+   "sha256": "6317d562d3a96e53e52166b5e90831e56083bb4bd1a5e1c50126aa4bfdde4565"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock18_lod_0.nif": {
+   "bytes": 244891,
+   "sha256": "23225df137d960814ae884e34a6d0f7004eb5ef2b0cfce4e45d91f22cfd7592d"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock19.nif": {
+   "bytes": 378814,
+   "sha256": "8d23b18b0ff4e29b6cb4f25e597bf600c95c4c4277d8695a57a5fedaf0b057c3"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock19_lod_0.nif": {
+   "bytes": 109003,
+   "sha256": "72141fd420baf75cd5b84cf1ce5ef2f3abe3be0ce5096f1cc45f52626b022640"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock20.nif": {
+   "bytes": 575240,
+   "sha256": "1cad8b26824c92bc3c22618cdfc9732eb848d19ba14fd6c3537772ea0b82635e"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock20_lod_0.nif": {
+   "bytes": 158379,
+   "sha256": "b96f6dfcc3cf3a134999d840ebece1f38a181a3665da175bfe8d6c6e71a94842"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock21.nif": {
+   "bytes": 950768,
+   "sha256": "526b0d1ca1b6cab96e31bb990f44d9bd37dd5f3b3d096606590965863b080765"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock21_lod_0.nif": {
+   "bytes": 442627,
+   "sha256": "1fd3ca0631ec75bb289d19285529298979c67f755a5b37e6573004876e225c29"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock22.nif": {
+   "bytes": 565911,
+   "sha256": "25e4e0fa5df140703b19a49bb43e8458cbeef9197e3e80a344bc6e49107a0464"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock22_lod_0.nif": {
+   "bytes": 276748,
+   "sha256": "907316c89825a6855cfb4dc1fdd402899f50df77b24ad7ae931efc8dd790c6bc"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock23.nif": {
+   "bytes": 212214,
+   "sha256": "dfdebd297e53bdba3dcb4c44dc4feb3f22250bb9e7ab7d83fecf106034bbaaf0"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock23_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "c7360c4181f83050a22e2b0339783d42efb1b45944f0dbb2e6e84f4c89c28f44"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock24.nif": {
+   "bytes": 50924,
+   "sha256": "afcb4fe500900030480ec30fcd5b54d4e1250883d55382119158553ed0a0553e"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock24_lod_0.nif": {
+   "bytes": 12773,
+   "sha256": "18e15fa678094d1003ed72117928ba73d4619a2eb185223789e93a9b7a129afb"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock25.nif": {
+   "bytes": 212214,
+   "sha256": "16b9a06ebda022b7dd60e07053f0bceb52174bbaf87778219451dc13c78f7af6"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock25_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "d717d942679c5190e8cbf73b365a71b5b0a05874febdaa2b034abd174b99043a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock26.nif": {
+   "bytes": 164158,
+   "sha256": "ad2f606225769bca006435c906c18cf4b57698d95674b2e766af3f8a2f01daf5"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock26_lod_0.nif": {
+   "bytes": 53868,
+   "sha256": "49de0ad75bfafaa536235eb5eb103e63c25ddfc4f086a82a36d8ccc2eb2b5b75"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock27.nif": {
+   "bytes": 84242,
+   "sha256": "5308cf56b1d184435e19cd46f5a260607925219a34e6b71f0d61d9252ee09394"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock27_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "058900f919967c9d434eef6b39bf3ca95c2e166dcfc668db650fdbb84e278335"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock28.nif": {
+   "bytes": 132298,
+   "sha256": "7cb03975107db53abc6d05b24b3efa205215650840de7c6ac61cab7a84a96e71"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock28_lod_0.nif": {
+   "bytes": 39764,
+   "sha256": "1495f0bda05d26596ce2ae5ee16c88390d0bb6667d92c87712bf2a762679ecb3"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock29.nif": {
+   "bytes": 164158,
+   "sha256": "46c7aac4373dd5616fffb1f7119cdfa52077b8fd0d91448dc8a99bc4e538de37"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock29_lod_0.nif": {
+   "bytes": 53868,
+   "sha256": "9ae7033b06bac96c7dd42d13da7a348e35f2cb00c61eb0911835cb11abb30d94"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock30.nif": {
+   "bytes": 50924,
+   "sha256": "e94017fa0a8f9266e3284e90285e895ab2cf75f5cb443c7d75c44faf04770e15"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock30_lod_0.nif": {
+   "bytes": 12773,
+   "sha256": "46b57e156a93cf4d592becccab5e7300ea921a85599d1983a065c4fb079433df"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock31.nif": {
+   "bytes": 431903,
+   "sha256": "9c224138adf8dad3fad4645af0fb26f275391e095f91f916f438c1ece54f9d9c"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock31_lod_0.nif": {
+   "bytes": 160036,
+   "sha256": "3fbad98f2d348e54ba098e6c08f63afd0da6591b1479047579f6509ceb57a415"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock32.nif": {
+   "bytes": 658967,
+   "sha256": "6de8a2109ab62500b26c07bf244c02beb529985e8261271db14946f2e3ae1ea6"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock32_lod_0.nif": {
+   "bytes": 237785,
+   "sha256": "4c4448bdcbaf6fd8008b34c2e304652364ec37a0eed133b0944f283c8993dd99"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock33.nif": {
+   "bytes": 945063,
+   "sha256": "507876d7a73760e827399f99103251da0e4362bf1a95a7d912d14f1eaad3ff34"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock33_lod_0.nif": {
+   "bytes": 373948,
+   "sha256": "16b701ca8940c19ed85e9f378bb221f4de13e9d7bdc2ae47befc398b4a85e385"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock34.nif": {
+   "bytes": 212214,
+   "sha256": "b196a24cb6e2dafd5ce4d98dd26ad377693aaf6e9572f947c4d9385e377e96fc"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock34_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "f4e78e593043f899632e563ae258d5ee5bf6de34ae8099bc0de8219fa442540b"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock35.nif": {
+   "bytes": 84242,
+   "sha256": "6797243c4d21f9e8a63b56ba8a57a8690c590f661364d13f9c05934c8ac41658"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock35_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "410e239f633660d2c3aedfe46016a88c065cb9c77d2519cb758f4d664823837f"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock36.nif": {
+   "bytes": 834846,
+   "sha256": "2beadd30bbe8903da9582da3e955e523273e2169c219ccdaafbd8124e1e6e40f"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock36_lod_0.nif": {
+   "bytes": 228603,
+   "sha256": "8f5253c0521386393e735b0b31bfa242b58e0f4e0ff2786447e808ac399c1512"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock37.nif": {
+   "bytes": 663894,
+   "sha256": "fb8f0a5af4c86b79da46d2a306b4480c007a567677472109c3ce768f7aba8a8a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock37_lod_0.nif": {
+   "bytes": 277291,
+   "sha256": "6cec76613c44ffda4eb4e9db2aa096dc26ede3acd7d582adbc03258ee2c5e61b"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock38.nif": {
+   "bytes": 777290,
+   "sha256": "631b0483788bf490d4c1ef63c3cb458ca007a0b9d97637e20daa3182ec79eac2"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock38_lod_0.nif": {
+   "bytes": 320135,
+   "sha256": "e6d5c68c1576033498e70ebba122d6c52bb3bb148baf6d41d216f3cb4bbd166e"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock39.nif": {
+   "bytes": 999062,
+   "sha256": "a5fd1b950a0cf2aab43534d693f70fcfa7f78706026b9ba3db388ae28a30891a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock39_lod_0.nif": {
+   "bytes": 211291,
+   "sha256": "7637e3ef17ce7c3f76586ce6b71ba4fa42c144df94907a6dced48237d4ea5842"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock40.nif": {
+   "bytes": 932695,
+   "sha256": "3e1a29be3b74b94a0e639771c1942887dd0eea949e540d32ca0d0c16d0a741cb"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock40_lod_0.nif": {
+   "bytes": 282771,
+   "sha256": "b48ce8041b20a1c58cca8c120be86fe2742281d5034128a824fea23994f7fa44"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock41.nif": {
+   "bytes": 439358,
+   "sha256": "42f9161d7eb243825763d8874873745ef932bfb3e853503d5323943486801c56"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock41_lod_0.nif": {
+   "bytes": 145563,
+   "sha256": "78449758c12e96722d2a23fbd5c789cf18d2eac28bc0e8982c5c6793828d1261"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock42.nif": {
+   "bytes": 84242,
+   "sha256": "7e8cb875433e34ad46fc2afd093f1c432789d1acd21675ca5d2cdf1ee8b94075"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock42_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "4883b03ede1edcfb65664329b9d28a9837613441ab29f3a055186822a224d0be"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock43.nif": {
+   "bytes": 834846,
+   "sha256": "ffa32fed51b2f86dd1dc1c4a19a57cf543ab05260ad1466b235dc533c19a0c51"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock43_lod_0.nif": {
+   "bytes": 228603,
+   "sha256": "2815edcc13cc836511914b04de86f1eb52b16e1cdb60236351b221d15ac474db"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock44.nif": {
+   "bytes": 663894,
+   "sha256": "bf96b67dc57f5acafb5498fc66d22ecbcd0b2049c5f323c7e98c545be4b31bc2"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock44_lod_0.nif": {
+   "bytes": 277291,
+   "sha256": "117f9ca9bc96ea1231de7eca2ec71f666cb5d75c9fecb7c5c5620912400bae5a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock45.nif": {
+   "bytes": 346954,
+   "sha256": "488dfb8d375903b6fa2cc3c82790e09d89cd8ffd77bf39d0211a862de9a353cb"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock45_lod_0.nif": {
+   "bytes": 94899,
+   "sha256": "e5d2737841d51ff323c1ee97652e9d84b5adc8834516dd090852100f5e1b9c8c"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock46.nif": {
+   "bytes": 431903,
+   "sha256": "4878c2ffa1e83a42f4595602c734d01c3cbb9e5b213a786af96aea4252126c37"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock46_lod_0.nif": {
+   "bytes": 160036,
+   "sha256": "95134029a09cbae39be8de1d9ff47957b3a4946b3409fe450bbb7726a4e3b624"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock47.nif": {
+   "bytes": 658967,
+   "sha256": "d48a7c849023d1a5f64c5edd7e4c807abd9cfeb302d62d23f433f603847982ce"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock47_lod_0.nif": {
+   "bytes": 237785,
+   "sha256": "d299fdd99dc0d65019c71872588344963f125a09274e61dda1d1d6551214dfae"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock48.nif": {
+   "bytes": 945063,
+   "sha256": "74c52aa097f5777be13990be7711f7f176423de6adf4187a52a21a0134aa8309"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock48_lod_0.nif": {
+   "bytes": 373948,
+   "sha256": "17862ab661a8a96dfa3f414bee31dbaf987c2e5a948ceb75b3ce30c974e1710e"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock49.nif": {
+   "bytes": 212214,
+   "sha256": "fecb8f1385729a695f59ef84f0825d65ee22f8fb80247d0909a004eaa07d4bf8"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock49_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "08a7a00b7811745bacd02b6bf44690aee2dd44bf66392b1fe5f3be22cb58408c"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock50.nif": {
+   "bytes": 84242,
+   "sha256": "b476a4183ec98c3e07236c1db6d1bee55a94588605e93f8affc97b1a5b228e4d"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock50_lod_0.nif": {
+   "bytes": 28692,
+   "sha256": "716b959abe20c4a9131ce467a937c89cc524bdb6930aa5ccbe81ac578de65630"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock51.nif": {
+   "bytes": 212214,
+   "sha256": "5c9292c6a01bb83b64d9fbc8c9793663362c581b925836228ad7abef0525b621"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock51_lod_0.nif": {
+   "bytes": 64940,
+   "sha256": "1188761f78293bbccbe68e0bb23c2ef8c016dedbe54f8b07623a56c51c5347b9"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock52.nif": {
+   "bytes": 132298,
+   "sha256": "9d254e998e0ba3069ae071cc3026d4b133daf8802b6f7b72df63f5e9a9732a11"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilBlock52_lod_0.nif": {
+   "bytes": 39764,
+   "sha256": "33b7e23e2b560badcba5b35f4543ba0218cbbdd5376dc611c28bd40bff98479f"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilSeat.nif": {
+   "bytes": 326956,
+   "sha256": "e25e5352ada74c08f7db485134748df8c42c3fbf42cc5f61785453cab22dc927"
+  },
+  "meshes/Argonia/Gideon/ARGGidCouncilSeat_lod_0.nif": {
+   "bytes": 35457,
+   "sha256": "0c821feb76d356519efec12ee06d8e42d29923ee5ab41c2a550f6784944540c5"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustody.nif": {
+   "bytes": 2014219,
+   "sha256": "8a334a1637783a77d2fbe593e6cf9aaf60ea53277e0b4efbf37da5d4fafb4927"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyD.nif": {
+   "bytes": 64756,
+   "sha256": "a5d86934aba3086665ee5befc0c8dafd4177f02563d69e16a018443b9562477d"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyD_lod_0.nif": {
+   "bytes": 21222,
+   "sha256": "8e07c0cb10344c3a9c724bc4c450d53cf14ad04224ace90e26064b129272e17a"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyG.nif": {
+   "bytes": 72868,
+   "sha256": "7c1a3ec4d2105f7e64c593f14c099d52453e7f767ebd93f9f167d885cde1f6e0"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyG_lod_0.nif": {
+   "bytes": 28617,
+   "sha256": "330b77f840066457076168551ea69c0b7bd8d9ae6c6a9888ab814eb7ccb1db94"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyS.nif": {
+   "bytes": 28002,
+   "sha256": "6bbaa88f8630d71ba7296e7cd3b0f6ff82264300469764a1f98e0fa6551b1dce"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyS_lod_0.nif": {
+   "bytes": 8851,
+   "sha256": "ed7fffee23e4638576a4a761eea68e713b4af93a1bb70a9c571188a258bc1f92"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyW.nif": {
+   "bytes": 99002,
+   "sha256": "bd3477ed620835e986444ef92b35578884ae964896760c672c3ff54c63b05f93"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustodyW_lod_0.nif": {
+   "bytes": 27241,
+   "sha256": "d8c2ed724678afc9f301425e62b99c77ff28a5e63eb685589b2b1a2540959449"
+  },
+  "meshes/Argonia/Gideon/ARGGidCustody_lod_0.nif": {
+   "bytes": 818034,
+   "sha256": "7ebd2cd0bcc7acde8109ae6d748c9bcc3c1ddc3c14f8e502444ac38195a0b1b5"
+  },
+  "meshes/Argonia/Gideon/ARGGidDibellaseum.nif": {
+   "bytes": 11945909,
+   "sha256": "df67febf92c266e908065d2e773ddb20e8d801a762a4bbf5387c5acea7ad93db"
+  },
+  "meshes/Argonia/Gideon/ARGGidDibellaseum_lod_0.nif": {
+   "bytes": 3788911,
+   "sha256": "3319833d184415fbb9dc4e66b7e1e1d53538c20f944878022aceee67bf7aeed6"
+  },
+  "meshes/Argonia/Gideon/ARGGidHatch.nif": {
+   "bytes": 99256,
+   "sha256": "1cef1a97cb78b082bb1c6c84aeb55778d8e4cd12d4f785034bcc5f87a4b01a14"
+  },
+  "meshes/Argonia/Gideon/ARGGidHatch_lod_0.nif": {
+   "bytes": 45613,
+   "sha256": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576"
+  },
+  "meshes/Argonia/Gideon/ARGGidHearingHall.nif": {
+   "bytes": 1133825,
+   "sha256": "01e1c563db89498b59cadc88c55098a85045213400fd3bb7adf7a22d5b7e791e"
+  },
+  "meshes/Argonia/Gideon/ARGGidHearingHall_lod_0.nif": {
+   "bytes": 339074,
+   "sha256": "e5a46cad74357acdb33ebc6590063962232095e3178e03781ded96bb9b6903b1"
   },
   "meshes/Argonia/Gideon/ARGGidHome14.nif": {
    "bytes": 3552196,
@@ -89,6 +609,14 @@
    "bytes": 601595,
    "sha256": "726ee6527b100ee72ec7b291efb42184a8be2c62c997ecafc269d2fda5e1fda5"
   },
+  "meshes/Argonia/Gideon/ARGGidHome24.nif": {
+   "bytes": 1962614,
+   "sha256": "69923968c4591da407387f2cc8a09b3a0dac4a3f9a27bb56fb4c134c547762ef"
+  },
+  "meshes/Argonia/Gideon/ARGGidHome24_lod_0.nif": {
+   "bytes": 457504,
+   "sha256": "490b28c83be09b5d73ffe00c1c934d88edbd5b669f90873d394d80642a47bc10"
+  },
   "meshes/Argonia/Gideon/ARGGidHome25.nif": {
    "bytes": 5511362,
    "sha256": "112749bce88c0e44ead3f26d1ca1c2fcaaa22b006d82ccefba413b5f3163cf08"
@@ -120,6 +648,14 @@
   "meshes/Argonia/Gideon/ARGGidHome28_lod_0.nif": {
    "bytes": 855735,
    "sha256": "a423f1be8cdf63404ac366d45dcc74e837815d447f2e67549c10b260df742bac"
+  },
+  "meshes/Argonia/Gideon/ARGGidHome29.nif": {
+   "bytes": 2129894,
+   "sha256": "57ad90b853611d3e2d62e52e31ad0c102355bcb4f4263616d5416d1b2e1e9dec"
+  },
+  "meshes/Argonia/Gideon/ARGGidHome29_lod_0.nif": {
+   "bytes": 456107,
+   "sha256": "8e8b6e87b77471e054190a72b45bf5ef2e25408c2931b18ead82997c114f7019"
   },
   "meshes/Argonia/Gideon/ARGGidHome30.nif": {
    "bytes": 2851717,
@@ -289,77 +825,117 @@
    "bytes": 660935,
    "sha256": "1c599a7f31fd0801bfbb0a981a1924e53181102f068c89f050754297c166206c"
   },
+  "meshes/Argonia/Gideon/ARGGidLeaf.nif": {
+   "bytes": 87220,
+   "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+  },
+  "meshes/Argonia/Gideon/ARGGidLeaf_81840ef6b.nif": {
+   "bytes": 87220,
+   "sha256": "52d2a2c7e5741126e58d273a4402af4ebddac35bc449ae8e823193d8a1eab00f"
+  },
+  "meshes/Argonia/Gideon/ARGGidLeaf_81840ef6b_lod_0.nif": {
+   "bytes": 7409,
+   "sha256": "35bd69e382575510244c584c3e3b206b6bcef9cad3fc02feb888c235db66d05c"
+  },
+  "meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": {
+   "bytes": 7409,
+   "sha256": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+  },
   "meshes/Argonia/Gideon/ARGGidLodge1.nif": {
-   "bytes": 3114754,
-   "sha256": "1ce5716d8a86b6fa7bac9e304dac782a3ff62e4d81f74834cf4029f4889c482f"
+   "bytes": 3139854,
+   "sha256": "136b59c0e9011faa06f30535261e8c3350c9da76829d41d8b656c6e8e0456de7"
   },
   "meshes/Argonia/Gideon/ARGGidLodge1_lod_0.nif": {
    "bytes": 410603,
    "sha256": "1267315a2d2828355773952a8336e8b1d735a6d78abf03292e1ca4526e0f534c"
   },
   "meshes/Argonia/Gideon/ARGGidLodge2.nif": {
-   "bytes": 3338426,
-   "sha256": "390615943fc4e1b8083f6ee3d21ec56d4e735cb876ac66ad6b6085aa3e937fb7"
+   "bytes": 3359730,
+   "sha256": "d3a7d9f942de31687b9647a4a446a050e8015c89b412bc3050613a20a5f78c81"
   },
   "meshes/Argonia/Gideon/ARGGidLodge2_lod_0.nif": {
    "bytes": 461991,
    "sha256": "d60b7b0d5450cf1727ab0b0c9fb934dc39b82e48a6540cfe245df6cb9b6e3a28"
   },
   "meshes/Argonia/Gideon/ARGGidLodge3.nif": {
-   "bytes": 3340751,
-   "sha256": "7a78f950e15aeed11631a80ff13dd8f91b2b4498b093d322f06690ea6a965d5c"
+   "bytes": 3363903,
+   "sha256": "0e755cacda1e2c2499d8db0e16b54333ef316d10d402ed2a9973212913726ae1"
   },
   "meshes/Argonia/Gideon/ARGGidLodge3_lod_0.nif": {
    "bytes": 443962,
    "sha256": "4a1c996f32bd33a6a8f2d29aa035de8b491d52823c4249e9a07a258fc7c9341b"
   },
   "meshes/Argonia/Gideon/ARGGidLodge4.nif": {
-   "bytes": 3147575,
-   "sha256": "ec14f077766d4e2df9aa409ef1b7cf3a6866ab61a8127d09a7fbdb966ae1c262"
+   "bytes": 3170615,
+   "sha256": "4a9068542dc6da6141ffbec6124a53d9be7bb2b3b4cee61030bb6253302b8ba4"
   },
   "meshes/Argonia/Gideon/ARGGidLodge4_lod_0.nif": {
    "bytes": 401650,
    "sha256": "bc2ff5581831a499b1eeb973f13536881ef3a2d08d00bc5ba31633aa5858285d"
   },
   "meshes/Argonia/Gideon/ARGGidLodge5.nif": {
-   "bytes": 3302485,
-   "sha256": "35fefb410f42e724022fcf0c1e76bbea0decfb46fa9a4e77a9ed482149693b87"
+   "bytes": 3329095,
+   "sha256": "36863c6eb9d3bb66513e58af9076253733d9f1cb3b52a5613f5c7fe7fc8f7d73"
   },
   "meshes/Argonia/Gideon/ARGGidLodge5_lod_0.nif": {
    "bytes": 474016,
    "sha256": "dfecc5804f6395ac88b3b53b4de62b6b0b38a124f10bf783d6dd42d9d72f8dd7"
   },
   "meshes/Argonia/Gideon/ARGGidLodge6.nif": {
-   "bytes": 3290393,
-   "sha256": "6535f4beaf0464ab75f4c49828ae3d871878c0bbfb5e8a26f39e01b483ee636e"
+   "bytes": 3313433,
+   "sha256": "c44bbc41dbf38ccb37fe60ff6238f3d74c31c22cfce25dc0fda81ff0c6d7de9e"
   },
   "meshes/Argonia/Gideon/ARGGidLodge6_lod_0.nif": {
    "bytes": 450913,
    "sha256": "f6fa76fed6a0aa49d123537856e6e544292912fb78b215e06bcc20a2a5cb30cb"
   },
   "meshes/Argonia/Gideon/ARGGidLodge7.nif": {
-   "bytes": 3217645,
-   "sha256": "e3510e47dad074f3975a2db23f603eb702bd75362f88897f1ea9681515d397bc"
+   "bytes": 3240797,
+   "sha256": "b8b77007c293d635d260ef2409a88922fbea0c7bb7f049ec061627025c9b4a91"
   },
   "meshes/Argonia/Gideon/ARGGidLodge7_lod_0.nif": {
    "bytes": 429762,
    "sha256": "d7853db077af2654854b730f6c76c7796576fcc3fe60f234785eb714327dd3e2"
   },
   "meshes/Argonia/Gideon/ARGGidLodge8.nif": {
-   "bytes": 3184884,
-   "sha256": "98c36ec45304dd6f5f8e14edc94cf9ea3b90acc02e84c5881da3726210893e78"
+   "bytes": 3206188,
+   "sha256": "a18289f3df1deda5ce6469c19b35373e881d04dff51ad70681e0092e5f22a456"
   },
   "meshes/Argonia/Gideon/ARGGidLodge8_lod_0.nif": {
    "bytes": 413583,
    "sha256": "3c483b95a15808fe81f69098a9a509a1673da2f342163abd779bc0ecfcea94f2"
   },
   "meshes/Argonia/Gideon/ARGGidLodge9.nif": {
-   "bytes": 3203600,
-   "sha256": "ccd4abc4af5984e032cfbe2ada09371dd93d020a8b2f2afafdfea942d3e13592"
+   "bytes": 3226808,
+   "sha256": "2b4bfdd4c3278ff31748e28b3e8ee8a2ac5a72c5a8de647f499f27de49c19831"
   },
   "meshes/Argonia/Gideon/ARGGidLodge9_lod_0.nif": {
    "bytes": 426883,
    "sha256": "2c02286973df73e27f047a801237ca40afe488b08977db9982d3c5d77a35cc83"
+  },
+  "meshes/Argonia/Gideon/ARGGidPlaitCabin.nif": {
+   "bytes": 972590,
+   "sha256": "b76bed565954a22d264da975c6d2b46d530f0eae6a683e6fbc708ad9b4ce6739"
+  },
+  "meshes/Argonia/Gideon/ARGGidPlaitCabin_lod_0.nif": {
+   "bytes": 274935,
+   "sha256": "a7c8d0dcebe756f2bac839f5e6aa75b5d49d233a52dd7a8c6d405e913fb696ef"
+  },
+  "meshes/Argonia/Gideon/ARGGidRetreat.nif": {
+   "bytes": 1484952,
+   "sha256": "42a6c04e34b3ba7725fa89ad4cddc242c684cdb01a72fd820dfa14f408f57ed3"
+  },
+  "meshes/Argonia/Gideon/ARGGidRetreat_lod_0.nif": {
+   "bytes": 442282,
+   "sha256": "69019decf87a985aada13d4d3844f7521e66a71848f122737378f016f368bc54"
+  },
+  "meshes/Argonia/Gideon/ARGGidRiverCabin.nif": {
+   "bytes": 1511024,
+   "sha256": "99c84c6549865c11938ceea9f02864a3c218533b221dc989a9999c16d1ca77a1"
+  },
+  "meshes/Argonia/Gideon/ARGGidRiverCabin_lod_0.nif": {
+   "bytes": 430852,
+   "sha256": "aff97ebd04133f0a16828eb50f0a6b1f0d636a55bfb2aa37e98d73d5a2f8124b"
   },
   "meshes/Argonia/Gideon/ARGGidRuctionHall.nif": {
    "bytes": 8073426,
@@ -377,6 +953,14 @@
    "bytes": 1081973,
    "sha256": "dbf1104c7cab7efe69d5880473a2ca4e1f3eb124fe610732cf881bdf74d7fdff"
   },
+  "meshes/Argonia/Gideon/ARGGidShopfloor.nif": {
+   "bytes": 5719893,
+   "sha256": "23b2a2bf1323cbdad01ee22be11fe00a9b98b525af0826c22f52da2fe2f1e632"
+  },
+  "meshes/Argonia/Gideon/ARGGidShopfloor_lod_0.nif": {
+   "bytes": 927522,
+   "sha256": "a653733d6e25c24ce0a62ec8793e7373f755bc682f53d02be702f511fb6af0c9"
+  },
   "meshes/Argonia/Gideon/ARGGidSmithyShop.nif": {
    "bytes": 3177086,
    "sha256": "a6ba5197050edcf520e95d17f643ab7e16820718239d1e7be11963b60911dbdc"
@@ -384,6 +968,126 @@
   "meshes/Argonia/Gideon/ARGGidSmithyShop_lod_0.nif": {
    "bytes": 591116,
    "sha256": "006ea49fecba17f5e497abc39001852711f4de2a47c8bd2daf297be66ad4cdbb"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalArc.nif": {
+   "bytes": 80959,
+   "sha256": "22b10fd8b872f28ea8b306163757e872797dfc9c159207e759307d7707d95a19"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalArc_lod_0.nif": {
+   "bytes": 23512,
+   "sha256": "b4b87bc0dd64ffb5b2f48d995487a7e3b26a082bf5c831d0993c614021413e1b"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalD.nif": {
+   "bytes": 64822,
+   "sha256": "cb75cc89c0b370e7199a1741915e2fc55ca9442d9978f133e47a8f9e90b82c18"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalD_lod_0.nif": {
+   "bytes": 21222,
+   "sha256": "839763872fe90a92c2ffbfcef1b410c4f3950efbbf09712246263d45afa0aead"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalLamp.nif": {
+   "bytes": 167049,
+   "sha256": "a201084a49a0c498c8dbc95bb8c69b06ff94ae88d9c3c72eccac0ba4c55b1ec5"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalLamp_lod_0.nif": {
+   "bytes": 27941,
+   "sha256": "31ade9ff3f41c1f748e1d6c6efcd00df983affa77ca1915e78203c3f00d56ab7"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalPendant.nif": {
+   "bytes": 317304,
+   "sha256": "6968a5595563ea289b4465b58511c0841094347b852a0eae4c67ca07fe048109"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalPendant_lod_0.nif": {
+   "bytes": 71350,
+   "sha256": "5ded6add7dd969ede762097b354a7561c9364040899e5582c04af885a452d83d"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalPier.nif": {
+   "bytes": 35206,
+   "sha256": "551f0e3b0ee73cf85f732a8ad97b4c821b25de0657e36598ee399c01b1ed8c26"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalPier_lod_0.nif": {
+   "bytes": 11443,
+   "sha256": "36f1e1444382476dda86175aff96899761708b7654d2a73f17d9e492380f4b88"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalRail.nif": {
+   "bytes": 102201,
+   "sha256": "482ba574890131feacca80f9236256ffe1e8d29f37504d633f657ed988ead21e"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalRail_lod_0.nif": {
+   "bytes": 34632,
+   "sha256": "89bf55b48db650ca21eb314f201e06abc39e2809dcfd3996dea4c9eb4ccaa2fa"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalRoof.nif": {
+   "bytes": 153668,
+   "sha256": "036c0c8e7bf84aeb0dabe78db2a620e40a2845126ae57943cad89553b10d8c1b"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalRoof_lod_0.nif": {
+   "bytes": 42688,
+   "sha256": "3ea6d8f77281038a5af5a93a46118858a55fa718d9d7dba7035079cb689ec252"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalS.nif": {
+   "bytes": 27298,
+   "sha256": "c0bfc21309b33b4497410122821623b3998be0856bf4a5661dbae5b32caef8d4"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalS_lod_0.nif": {
+   "bytes": 8627,
+   "sha256": "bf61abf091da6ded5e62220d36d64eab939c466e58bf387d03aa84c6c45eea48"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalW.nif": {
+   "bytes": 98080,
+   "sha256": "a6de89ca26846e18e803588091cc16380a27cbb0fa9f4bf50a3b82eb9df9a58f"
+  },
+  "meshes/Argonia/Gideon/ARGGidTribunalW_lod_0.nif": {
+   "bytes": 27801,
+   "sha256": "70383de87e31bd68d6f03286375d6afd33591cf433ce0b2d0f36eeb416512d64"
+  },
+  "meshes/Argonia/Gideon/ARGGidVesting.nif": {
+   "bytes": 1498376,
+   "sha256": "9f87af3bc13c9895a8059b953171d4e4a88702f6df67ee4484eb7c273521086f"
+  },
+  "meshes/Argonia/Gideon/ARGGidVesting_lod_0.nif": {
+   "bytes": 489386,
+   "sha256": "f904193a7e542bde736355cc1d44232ad40635fc65bc8a7a9dbac050c0972261"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchCellar.nif": {
+   "bytes": 636993,
+   "sha256": "067917c03b392d8f06049de38da65a990731f62179522ad60dd29a6b5ac92d3d"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchCellar_lod_0.nif": {
+   "bytes": 140945,
+   "sha256": "7f0d648f8dbe6c2a7e7c430e74075e59e043fb1c3d5eb932dfb26a9483c11871"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchCrossing.nif": {
+   "bytes": 1617617,
+   "sha256": "9bb247c64cde3d898e3e6af8f5f47dd122d8bf6cae57aea60526920bf1462d1f"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchCrossing_lod_0.nif": {
+   "bytes": 309507,
+   "sha256": "59d50e7eed15abe1623866c3ff1d0e3e58c20ff27a4ae177c42c1597976caaa6"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchDescent.nif": {
+   "bytes": 973367,
+   "sha256": "e9be106b6c8e6bb044eb535f0f6ca39a3ffc78526f9e02f71b4536f129736169"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchDescent_lod_0.nif": {
+   "bytes": 239886,
+   "sha256": "714fb70418ec78e19fcf64bfb37533c6150508a023d13d8e496edf5758169ead"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchStrongroom.nif": {
+   "bytes": 1860782,
+   "sha256": "f542c79ba00c4457eb7df2b76f34f4b0ee40d560f3d53a27be5a19323fd6fa2b"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchStrongroom_lod_0.nif": {
+   "bytes": 352125,
+   "sha256": "1f32131c34b829e56e0e26ab372287cc719143a4da16ef64bbadbae0b2875036"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchToll.nif": {
+   "bytes": 1572907,
+   "sha256": "1f7ec5421fc4d9f7e1a4165fd2826728c579024f15217ee9da331c8ccfd1f2a9"
+  },
+  "meshes/Argonia/Gideon/ARGGidWatchToll_lod_0.nif": {
+   "bytes": 297579,
+   "sha256": "ea8af2d2cbca445f4b12962a69b73d15990075d9bf24303eb83c03ac44412ef5"
   },
   "meshes/Argonia/Gideon/GidFurnBakeryCounter.nif": {
    "bytes": 84508,
@@ -573,201 +1277,261 @@
    "bytes": 80687,
    "sha256": "cd734df371ca1a1d20f5ca8afee89c789e650ac9c915d46e34346c4038bb5726"
   },
+  "rooms/Archive.json": {
+   "bytes": 9000,
+   "sha256": "a9814f94e67a2daf944c28a21152363627e093b71b287280fcd0c3cab2897138"
+  },
+  "rooms/BathInn.json": {
+   "bytes": 21306,
+   "sha256": "f2aa983dddff9261de41aae87fa03068dffc9035feffe085cf5cbdc808fe89a6"
+  },
   "rooms/CoastHold.json": {
    "bytes": 3584,
-   "sha256": "65c8fc546d1d7251d23572596c8becf4fdddbc6838b837808253f876ce93dd34"
+   "sha256": "1f4ba60a3b58184ab24b3840d9f90275f21c7129af81954562af9607eb7b07fc"
+  },
+  "rooms/CouncilSeat.json": {
+   "bytes": 47949,
+   "sha256": "88cf0ebcee9296d4eec8faf589003847c353e897a12acb0900321d9e54de7c41"
+  },
+  "rooms/Custody.json": {
+   "bytes": 22314,
+   "sha256": "3fe1b481d5e1ffa28b810d362cae0f0610cd7407e117f0baba8b60da86eb385f"
+  },
+  "rooms/Dibellaseum.json": {
+   "bytes": 23708,
+   "sha256": "26b770f83f2bc1e2fc5e46fa0e3d2f4c95d30a5f4beea2ed10362a609bd451c2"
+  },
+  "rooms/HearingHall.json": {
+   "bytes": 34660,
+   "sha256": "30dc4af37acf32f1f6731d63aea0b3ad6531c220556387124991d22a78fc2bf4"
   },
   "rooms/Home14.json": {
    "bytes": 6811,
-   "sha256": "b757b6ea66e962463fc613ab46ee513a16b778983f07140016d05f0d64de503e"
+   "sha256": "fd04c0b356ece88d8813e70e4cc9ec4dad20c79f6e7bdd6597e400220b565c09"
   },
   "rooms/Home15.json": {
    "bytes": 7938,
-   "sha256": "7be06d148e40fc0b2fc2d10db589e03b463bb654a824ea102c8fd6ade7aa247f"
+   "sha256": "739fd12befa48567dc0d06666a899a6a581566f338a66148cd35d25fd11e0ba1"
   },
   "rooms/Home16.json": {
    "bytes": 9146,
-   "sha256": "ab0c7d5bcac7d425972ffa4700727bf07aa01fba2839c08314014f2511b09243"
+   "sha256": "04fc39f04a73f6d149b6b53019eb74130a8184e68ff586468a337deba3f76451"
   },
   "rooms/Home17.json": {
    "bytes": 9386,
-   "sha256": "ef4ca5d135e49743f17d5948b9a2405b0a7a9b69e55836f28f69ac76d0e4323e"
+   "sha256": "39f2959a428e357e1532f69ae15fac6c1b3b1105727956726332a7d89196c441"
   },
   "rooms/Home18.json": {
    "bytes": 9539,
-   "sha256": "315271db05675d200945959e26c503522cb00d456c7de74e095d25bf0fe23ea9"
+   "sha256": "926b3ba9f7774243af4db745bfa2cd5205df769e95b1698e8e1e656c8da58549"
   },
   "rooms/Home19.json": {
    "bytes": 8339,
-   "sha256": "9381491f3da6c81f87a89a6d1eb452207b60e54c7a22e2d8a865a4538e400254"
+   "sha256": "252bbbab33cac73f31b7d416e5acd871ddb827cb64ebac5437916adba7d47783"
   },
   "rooms/Home20.json": {
    "bytes": 9753,
-   "sha256": "f990cd2317a48ddbaa348c7090cb741d97aa982614af04269c776b1bc270e8fa"
+   "sha256": "d9a343106e36da64a40db45809c9ed58a69136710cddcbb8ea508a3599fff85e"
   },
   "rooms/Home21.json": {
    "bytes": 8407,
-   "sha256": "78436dbdc2000e019be673561d75a7fa8ec5e859b1475847e751d91d9ab4d77e"
+   "sha256": "8aecd649e52879ff7f882e0d2c74288fd253c98ee1acfafcd93f3a00df00cb15"
   },
   "rooms/Home22.json": {
    "bytes": 5092,
-   "sha256": "f7dbfad15148820250eff9a162a68b577b52edd75abf86736c38b7ba7c358bd1"
+   "sha256": "8965368c2557c997a3c95e93f6f940b643e2dc64148cfdb7613ea822f8c3d818"
   },
   "rooms/Home23.json": {
    "bytes": 7221,
-   "sha256": "0418be08975ffccd5d53c3e12c9649d2f84d1f07bf69b101ab04893dfe2c5f42"
+   "sha256": "2ce75eddb75758c628380f28e1c20c6ab480e0abc302fc2b591a47bfe66250e2"
+  },
+  "rooms/Home24.json": {
+   "bytes": 5676,
+   "sha256": "93bb4e5083129c3ffe44007b92e9d7f34583f5964f333a382dfc44557f95697d"
   },
   "rooms/Home25.json": {
    "bytes": 10950,
-   "sha256": "c91c2390a6d06774f248bfee654653dac3508424976d7b144fa15cceea024030"
+   "sha256": "508b385a7ccfdd12f829a35f2d4ae52b696b59fb928291c57c30da48009b7db9"
   },
   "rooms/Home26.json": {
    "bytes": 8445,
-   "sha256": "ba382d1cba98117fb71e4d2c3bdca9594fb856bca6636d6f8ae16581f0f59bdf"
+   "sha256": "60078f3170c20f2297b1c9cf5c864719cf38c10387ce0fed66157a35c590ceb6"
   },
   "rooms/Home27.json": {
    "bytes": 9986,
-   "sha256": "2e1e497c3e1529b6217c73e181c77df6c23bc764d23ebc4f47fff6522edf045e"
+   "sha256": "6e79abce94944bd8da7f0fb48c25cda9d2767f9ab57635b2b5820b45fff9b683"
   },
   "rooms/Home28.json": {
    "bytes": 9550,
-   "sha256": "b05901c6508871cb80f3e2a2176d3ca85533522b3994934ea4146b84b3ea8ab9"
+   "sha256": "070a8b21dc2ddcd0cc8a804355dcb0b99a4f6a24fa237aa94b2b7712dfb9160a"
+  },
+  "rooms/Home29.json": {
+   "bytes": 5750,
+   "sha256": "61223611733c4efc6a640ba1998fa089d61b1e0fe6a6cd29ffea8911e4e3b229"
   },
   "rooms/Home30.json": {
    "bytes": 7882,
-   "sha256": "baafb8bda0b5dc15c936e645c36cd857fba41c648b7dcfd02ad05db2041d2658"
+   "sha256": "6c65fe9c95c9614e3528e48f07c4bfa77dd4016779df1167abf60aec58bfd441"
   },
   "rooms/Home31.json": {
    "bytes": 8057,
-   "sha256": "5c6201f25473ba52b16a201549a7239bc1eab0a7080eacab16007d59f64f51b5"
+   "sha256": "2b8c63331f085188ec0d26ab199dfd0a3cce3ae893dc27969a018ae85838086e"
   },
   "rooms/Home32.json": {
    "bytes": 7140,
-   "sha256": "c293785abcc740fe6490bcc5293b290438ebcdbcea63a686c31bb8702970d97e"
+   "sha256": "c4b99ff1498efa4f21904639a52aae9edbe3776ad0048b4834161fb6d58cbb2c"
   },
   "rooms/Home33.json": {
    "bytes": 8387,
-   "sha256": "8f0c0e41edbb1f955da79172651e2ddcccc52254a67a5ae6eafc4ed385ac839c"
+   "sha256": "813b70be957ac8148411094d4c6e43bbb516fcddb58983eb8f1f14e592ed599a"
   },
   "rooms/Home34.json": {
    "bytes": 8334,
-   "sha256": "9a26b02511da68566ce7222b23967f2126e907fed6eeeb887e29a1caa10826cc"
+   "sha256": "2ac658f6ed30adbf198dfee1093c3caccd795ee608aea2902eb23ef51b9860a8"
   },
   "rooms/Home35.json": {
    "bytes": 10026,
-   "sha256": "c29ec193caa2014df811685b21e815e3a5da0a06cc1b77c5ef334da8914445f0"
+   "sha256": "797b731ba5aa1873e21bab002e30c9fad1f24daf53bcfc84b0923ddae3adb7b2"
   },
   "rooms/Home36.json": {
    "bytes": 7633,
-   "sha256": "1f4cb8bac49dc038e121ecd185add8db10eaebb21c700c8fc5917f1a0a6321e1"
+   "sha256": "b9bc5116a0cb698af4bc7e0b0b0206abce3b3036151eadb050288ed7c11e82ce"
   },
   "rooms/Home37.json": {
    "bytes": 7950,
-   "sha256": "03096c8b257cb53f8fb0f9103b497fa723148c503c81ca22698cf00cfa2cc5d6"
+   "sha256": "ba1839c681c2d79041d17901a52d48a53a55e80416e161014689ff97157fd013"
   },
   "rooms/Home38.json": {
    "bytes": 7466,
-   "sha256": "0796375356960ae8e858de72dfe4cd256e323bda38a5bb98b808c6aa509c1f9d"
+   "sha256": "71cfc884e9c603b52f0b4137154d625655af04c2eb054b7e581973360af2acc8"
   },
   "rooms/Home39.json": {
    "bytes": 3662,
-   "sha256": "c7a3aba64d4b7373dbcc7933165703ef927bd31487d803625e53e5ada2801589"
+   "sha256": "f09b99e582c1b932d4055ddc0a774ca271446d2c7b69291e345b6bcbf7dbfbcf"
   },
   "rooms/Home40.json": {
    "bytes": 4879,
-   "sha256": "db412f96c22aa065249b62594d7309b832ede83207322198533321b3f6670013"
+   "sha256": "277770659e2ca2903c49b18a0ffc9e75b76044842e97c348b541773427137875"
   },
   "rooms/Home41.json": {
    "bytes": 7212,
-   "sha256": "fd32cbabdc4d252eed0dc19bbc0608b70df705de156028b3a94fc11242ff0143"
+   "sha256": "4a4da6109322b7af189a63584b47605604b12452612e608392a4ead873d13270"
   },
   "rooms/HomeCastleBankFactors.json": {
    "bytes": 7030,
-   "sha256": "d601ae6d0875a2d80e8196aecd37a3e30d30bc0b3647f5b6d0d412bbe6fec080"
+   "sha256": "c8d5843fc50c36e26f8856af6368cf9ce3777196b3159538e3aa3e138cfb8a62"
   },
   "rooms/HomeCastleBankTallyHouse.json": {
    "bytes": 7032,
-   "sha256": "533f8911b025e2351b6db54bdc56487e6fe171f192040c92dec23457897a3cc7"
+   "sha256": "22cd111a124ee4b0a4cf14559beb37c7504a5e485186611d8ac66aadf0fb34e4"
   },
   "rooms/HomeCastleGateTollHouse.json": {
    "bytes": 8863,
-   "sha256": "bdb113b271315a5e885fc24a56e23bd9dac141a4851f7c0475b3ca44b03f130c"
+   "sha256": "99f2eba5f4fd188198dfe0db6903c50643b7b59e5cb32c87023dc8efc2ad93c1"
   },
   "rooms/HomeCompany.json": {
    "bytes": 14006,
-   "sha256": "77457706ccdf35c2807bed83d47166082385502c07da5deee55ab56e2cb2fe65"
+   "sha256": "7029fdfa0ff0a0b910ebd83d19bf712aacaf31c23e1cd5808acbfb085353c6bb"
   },
   "rooms/HomeDyer.json": {
    "bytes": 9650,
-   "sha256": "cde9d8cd3d39e5a82fc0538d9a75337967f24adf75ac8783b74a6bd1ec4f3066"
+   "sha256": "6bccf7d88f258abb2bd9643d9ab721745dd875ecf7a857595c90470d552117ad"
   },
   "rooms/HomeHerbalist.json": {
    "bytes": 14897,
-   "sha256": "c7bb10c2ca404ff2eefcdd4e27a1336f195acae2020ddc934977e2513459f93d"
+   "sha256": "e7c8e5fd9168d1e676b797278e9b2ef3cfe7e0cf0907015e67ad77d41c8dfa55"
   },
   "rooms/HomeUpperGateEelSeller.json": {
    "bytes": 6990,
-   "sha256": "65320748f2d9e7553040d59271c5047ee336e2d33b6a1873175b7b4870ad6d20"
+   "sha256": "2cbfba4ecd06565b717843c65b94677c59e18178c123926f7e0904598b1be061"
   },
   "rooms/HomeUpperGateHerbDryer.json": {
    "bytes": 7023,
-   "sha256": "8178e7d5db523f48f58bfd70425da39201f9b735132f7bc635d85ca49dcd638f"
+   "sha256": "97da35ca3576c7cae4c1d7139836e3ad98a1efb59c51e245d71fbef280cd8acf"
   },
   "rooms/HomeWeaver.json": {
    "bytes": 9021,
-   "sha256": "e879d3ea3ec6023a7ee534b1ee0de3d448e1c92d02bb95fe9199eede202eadaa"
+   "sha256": "6282de606eb2208187b96ccd61b01c81cdff88f9f993c1406ba60a47cbef857a"
   },
   "rooms/Lodge1.json": {
    "bytes": 8059,
-   "sha256": "43262ecf8df669566ae4a6eda2eacb19b51f8f721412d8f6d06d5d570e2e878a"
+   "sha256": "4ce795946aa32e3ed7acde1ab3192e98a941b66c4a995eeb5fd15b9f21fee62d"
   },
   "rooms/Lodge2.json": {
    "bytes": 6303,
-   "sha256": "c9dcf53c71c509d9aaea02ff935094d9e86b2868f5cac6722d5b87b9ba82eb37"
+   "sha256": "f20b44f1493021cd415e226ea80ca67fd81549f21aa4b4615e5500560b915562"
   },
   "rooms/Lodge3.json": {
    "bytes": 6387,
-   "sha256": "b2861446a06933385ceb61e5472b3fb7994b30d7ca75fc9653081179d50c921d"
+   "sha256": "8a5ae917fe4f7aefa7e4e2626fd3bab8c2994e4f988e132d9c00769d9554b441"
   },
   "rooms/Lodge4.json": {
    "bytes": 8106,
-   "sha256": "6ced75647dbdc3c732827f21bdfde7996f59de5e16467ed369d39eb34c2de31b"
+   "sha256": "2d590b041c89c929816b27a3f9f168b41a127c3dec1b60fa24d94db4cec101f3"
   },
   "rooms/Lodge5.json": {
    "bytes": 8192,
-   "sha256": "4d8bf3c9e7eea4e94fd5b0cbfd5ec7c3f59a0992e064e136c7fa20f9bc660996"
+   "sha256": "bd4cdb92ebc8ca3301d31090b1ce732866b031eb4c1796b634104c9a45541e1c"
   },
   "rooms/Lodge6.json": {
    "bytes": 8063,
-   "sha256": "a574e42549f5e7fcb32266e607792a18735477739922b3c071678ccac0c8a2df"
+   "sha256": "92d2d6e33ed0bc4d2624c8ca6f6238a912f37a44a7f2476727170c21f926e556"
   },
   "rooms/Lodge7.json": {
    "bytes": 6383,
-   "sha256": "1ba23e94644178ac5e67bd4014ecf48f0d0968d45063a4a4c645ee4cf2250b10"
+   "sha256": "b452205f223789bae62e43b48a947eb11c4fbb9f7176cf36453d2508dbb18853"
   },
   "rooms/Lodge8.json": {
    "bytes": 8109,
-   "sha256": "3f468dfd5186ca76213edc6aa0640d5883e1c60e25d0d87a91fa36c5dc2d3bdb"
+   "sha256": "7ede170ef266a2eb732f1d9875c32aa84823c122270d4293e3dfcb208d35b634"
   },
   "rooms/Lodge9.json": {
    "bytes": 6362,
-   "sha256": "b5f198f1c63e639d721b9dac6651ccb2089026cb68f34b47b82a57f03c36078d"
+   "sha256": "6e8463d29c7e40cd629f3d3a93950183d6e6b0c49053852cf4fcaee589b533cc"
+  },
+  "rooms/PlaitCabin.json": {
+   "bytes": 3879,
+   "sha256": "5d6923955a8d39809784899bc6ef45eb17d8b2495e91593c6ddbd99aebd4c6db"
+  },
+  "rooms/Retreat.json": {
+   "bytes": 5643,
+   "sha256": "77748f2055a8af19eccdcf07396d46043cea4dd4bda7142d209181dd96ddcf40"
+  },
+  "rooms/RiverCabin.json": {
+   "bytes": 4161,
+   "sha256": "61f7c59c641da8cea0f6ec27b996d590281e1df64b53e42360cf119328c03c4c"
   },
   "rooms/RuctionHall.json": {
    "bytes": 20265,
-   "sha256": "082711971f9b71e5aa7b6e3a256f3fed79acc7d555afb4ee1c3709c2a67b89a1"
+   "sha256": "20cc13752878fb0722fe35d565c0503c40bf41e2c42eda83083b8b738789da46"
   },
   "rooms/SaltHold.json": {
    "bytes": 3087,
-   "sha256": "4040fdc516ff94075b3ff735d4c6844cb19d23476fe20d02c7b876e1d7adacbe"
+   "sha256": "866fc5a4111fd87e27f9458f46222fb60956a68ef26995f95d9ee661acecbbbb"
+  },
+  "rooms/Shopfloor.json": {
+   "bytes": 8959,
+   "sha256": "840de04bce1921286cb328499a6895788f63576466eebe220a0ab87c6ccb0cea"
   },
   "rooms/SmithyShop.json": {
    "bytes": 8680,
-   "sha256": "ede04e0e99f38b601814e5195aaa2363064dd0add1e8f8b82ae2ad7eb47ebefa"
+   "sha256": "183e12a200cefb855bcc14c49ad2714eee99f909445d881233f70f955af38542"
+  },
+  "rooms/Vesting.json": {
+   "bytes": 5884,
+   "sha256": "e9716d6c3d4310caa30a87e273772a0f1d0fd7da87cabf895efeefc60d8f0c28"
+  },
+  "rooms/WatchCellar.json": {
+   "bytes": 11531,
+   "sha256": "9a4c99d752aceb6e8e1badf0cf659d28e76c5c01122635dcfcbc9a99df421dbe"
   },
   "rooms/back-walls.json": {
    "bytes": 4505,
    "sha256": "a5c573c3a1732a3772b2599ac9463fe6c340b705df857f4fa81d4fbcc1eba466"
+  },
+  "rooms/room-cost.json": {
+   "bytes": 34848,
+   "sha256": "4e1eb66292b9cdb0d60d6eb9e03dd5da2d462ae3ff4d90fd118ad8cb60c167aa"
   },
   "textures/Argonia/Gideon/furn_cloth.dds": {
    "bytes": 1398256,

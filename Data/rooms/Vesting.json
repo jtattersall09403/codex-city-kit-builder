@@ -1,0 +1,408 @@
+{
+ "shell": "Vesting",
+ "exterior": "Cloister 1",
+ "door": "Leaf",
+ "transform": [
+  -1.6,
+  -1.497,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -1.6,
+  -0.17900000000000005,
+  0.036,
+  0
+ ],
+ "checks": {
+  "wash": [
+   -1.334,
+   0.031,
+   0
+  ],
+  "grille": [
+   0.177,
+   -0.319,
+   0
+  ],
+  "linenContainer": [
+   1.27,
+   -0.364,
+   0.027
+  ],
+  "changingIdle": [
+   1.402,
+   0.57,
+   0.028
+  ]
+ },
+ "reserves": [
+  {
+   "role": "linenContainer",
+   "position": [
+    2.321,
+    -0.342,
+    0.026,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.102,
+    0.663,
+    0.937
+   ]
+  },
+  {
+   "role": "linenContainerAccess",
+   "position": [
+    1.27,
+    -0.364,
+    0.027,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "changingIdle",
+   "position": [
+    1.402,
+    0.57,
+    0.028,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.591,
+    0.504,
+    1.894
+   ]
+  },
+  {
+   "role": "changingIdleAccess",
+   "position": [
+    1.402,
+    0.57,
+    0.028,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "position": [
+    -1.5999999999999999,
+    0.9830000000000003,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 84,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -1.6,
+    0.959,
+    1.763
+   ],
+   "color": [
+    1,
+    0.902,
+    0.758
+   ],
+   "watts": 31,
+   "size": 0.828,
+   "direction": [
+    0,
+    1,
+    0.028
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    1.193,
+    0.446,
+    2.194
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 51,
+   "size": 0.198
+  },
+  {
+   "position": [
+    1.493,
+    -0.904,
+    1.813
+   ],
+   "color": [
+    0.908,
+    0.843,
+    0.726
+   ],
+   "watts": 37,
+   "size": 0.644,
+   "direction": [
+    0,
+    1,
+    -0.277
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -0.536,
+    -0.026,
+    2.341
+   ],
+   "color": [
+    1,
+    0.807,
+    0.573
+   ],
+   "watts": 37,
+   "size": 0.477
+  }
+ ],
+ "views": {
+  "Press": [
+   [
+    -2.531,
+    -0.047,
+    1.544
+   ],
+   [
+    2.445,
+    -0.031,
+    1.375
+   ],
+   20
+  ],
+  "Return": [
+   [
+    1.169,
+    0.083,
+    1.551
+   ],
+   [
+    -1.914,
+    -0.553,
+    1.343
+   ],
+   19
+  ],
+  "Wash": [
+   [
+    0.551,
+    -0.582,
+    1.528
+   ],
+   [
+    -1.677,
+    0.892,
+    1.195
+   ],
+   18
+  ]
+ },
+ "exposure": -0.392,
+ "slot": "Cloister 1/entry.1",
+ "exteriorOrdinal": 757,
+ "exteriorPose": [
+  -58.6,
+  -2.0970000000000004,
+  2.664,
+  0.0
+ ],
+ "galleries": [],
+ "name": "Cloister 1",
+ "operator": "sanctuary",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "linenContainer",
+    "before": [
+     2.321,
+     -0.342,
+     0.026,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.024626,
+      "median": -0.024528,
+      "p90": -0.008857,
+      "medianGap": 0.024528
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0255,
+      "median": -0.0255,
+      "p90": -0.0255
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/1": {
+    "role": "linenContainerAccess",
+    "before": [
+     1.27,
+     -0.364,
+     0.027,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.025619,
+      "median": -0.025505,
+      "p90": -0.010089,
+      "medianGap": 0.025505
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0265,
+      "median": -0.0265,
+      "p90": -0.0265
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/2": {
+    "role": "changingIdle",
+    "before": [
+     1.402,
+     0.57,
+     0.028,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.026538,
+      "median": -0.026464,
+      "p90": -0.009638,
+      "medianGap": 0.026464
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0275,
+      "median": -0.0275,
+      "p90": -0.0275
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/3": {
+    "role": "changingIdleAccess",
+    "before": [
+     1.402,
+     0.57,
+     0.028,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.026569,
+      "median": -0.026492,
+      "p90": -0.012596,
+      "medianGap": 0.026492
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0275,
+      "median": -0.0275,
+      "p90": -0.0275
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.12834,
+   "Press": 0.28726,
+   "Return": 0.79568,
+   "Wash": 0.63803
+  }
+ },
+ "triangles": [
+  27950,
+  6920
+ ],
+ "boxes": 27,
+ "revision": "7fc13d20973f5a7a14109d5f0957cf9f1e9719f26231d8085ad15cd4dfe01b8f"
+}

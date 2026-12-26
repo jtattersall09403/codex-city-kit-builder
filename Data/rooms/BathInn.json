@@ -1,0 +1,1499 @@
+{
+ "exterior": "Bathhouse",
+ "shell": "BathInn",
+ "door": "Leaf",
+ "transform": [
+  1.5999999999999996,
+  -3.097,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  1.5999999999999996,
+  -1.965,
+  0.041,
+  0
+ ],
+ "parts": [
+  [
+   "Casement",
+   -4.800000000000001,
+   -3.097,
+   3.4,
+   3.141592653589793
+  ]
+ ],
+ "checks": {
+  "innkeeper": [
+   0.423,
+   2.093,
+   0
+  ],
+  "customer": [
+   0.443,
+   0.342,
+   0
+  ],
+  "cook": [
+   -1.344,
+   0.871,
+   0
+  ],
+  "bather": [
+   -1.639,
+   -1.234,
+   0
+  ],
+  "attendant": [
+   -0.396,
+   -1.279,
+   0
+  ],
+  "pool": [
+   -3.176,
+   1.244,
+   0
+  ],
+  "rinse": [
+   -3.176,
+   -1.258,
+   0
+  ],
+  "boiler": [
+   -4.824,
+   0,
+   0
+  ],
+  "stair": [
+   1.8820000000000001,
+   0.603,
+   0
+  ],
+  "turn": [
+   5.426,
+   1.282,
+   1.7
+  ],
+  "landing": [
+   1.8040000000000003,
+   1.948,
+   3.4
+  ],
+  "guest": [
+   -1.614,
+   0.951,
+   3.4
+  ],
+  "host": [
+   -4.819,
+   0.951,
+   3.4
+  ],
+  "gallery": [
+   -4.800000000000001,
+   -1.963,
+   3.4
+  ],
+  "linen": [
+   4.349,
+   -1.419,
+   3.4
+  ],
+  "dining": [
+   2.8880000000000003,
+   -1.261,
+   0
+  ]
+ },
+ "reserves": [
+  {
+   "role": "till",
+   "position": [
+    0.42,
+    1.296,
+    1.034,
+    0
+   ],
+   "extent": [
+    0.651,
+    0.362,
+    0.461
+   ]
+  },
+  {
+   "role": "guest-bed",
+   "position": [
+    -2.574,
+    1.589,
+    3.411,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.068,
+    0.916,
+    1.142
+   ]
+  },
+  {
+   "role": "host-bed",
+   "position": [
+    -4.837,
+    2.017,
+    3.411,
+    0
+   ],
+   "extent": [
+    2.075,
+    1.033,
+    1.092
+   ]
+  },
+  {
+   "role": "changing-bench",
+   "position": [
+    -1.407,
+    -2.078,
+    0.014,
+    0
+   ],
+   "extent": [
+    1.637,
+    0.484,
+    0.835
+   ]
+  },
+  {
+   "role": "clothing-container",
+   "position": [
+    -0.064,
+    -2.218,
+    0.012,
+    0
+   ],
+   "extent": [
+    0.611,
+    0.531,
+    0.894
+   ]
+  },
+  {
+   "role": "linen-storage",
+   "position": [
+    5.604,
+    -1.417,
+    3.417,
+    0
+   ],
+   "extent": [
+    0.723,
+    1.286,
+    1.649
+   ]
+  },
+  {
+   "role": "cooking-pot",
+   "position": [
+    -1.342,
+    1.795,
+    0.141,
+    0
+   ],
+   "extent": [
+    0.654,
+    0.489,
+    0.724
+   ]
+  },
+  {
+   "role": "dining-table",
+   "position": [
+    4.618,
+    -1.374,
+    0.012,
+    0
+   ],
+   "extent": [
+    1.47,
+    0.662,
+    0.82
+   ]
+  },
+  {
+   "role": "chair",
+   "position": [
+    3.6240000000000006,
+    -1.374,
+    0.012,
+    0
+   ],
+   "extent": [
+    0.467,
+    0.522,
+    1.214
+   ]
+  },
+  {
+   "role": "chair",
+   "position": [
+    5.612,
+    -1.374,
+    0.012,
+    0
+   ],
+   "extent": [
+    0.467,
+    0.522,
+    1.214
+   ]
+  },
+  {
+   "role": "innkeeper-access",
+   "position": [
+    0.423,
+    2.093,
+    0.015,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "customer-access",
+   "position": [
+    0.443,
+    0.342,
+    0.015,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "cook-access",
+   "position": [
+    -1.344,
+    0.871,
+    0.015,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "bather-access",
+   "position": [
+    -1.639,
+    -1.234,
+    0.015,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "attendant-access",
+   "position": [
+    -0.396,
+    -1.279,
+    0.015,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "guest-access",
+   "position": [
+    -1.614,
+    0.951,
+    3.415,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "host-access",
+   "position": [
+    -4.819,
+    0.951,
+    3.415,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  },
+  {
+   "role": "linen-access",
+   "position": [
+    4.349,
+    -1.419,
+    3.415,
+    0
+   ],
+   "extent": [
+    0.921,
+    0.921,
+    1.859
+   ]
+  }
+ ],
+ "exposure": 0.242,
+ "lights": [
+  {
+   "position": [
+    0.346,
+    -0.511,
+    2.138
+   ],
+   "color": [
+    1,
+    0.532,
+    0.227
+   ],
+   "watts": 79,
+   "size": 0.262
+  },
+  {
+   "position": [
+    -3.616,
+    -0.764,
+    5.420999999999999
+   ],
+   "color": [
+    1,
+    0.532,
+    0.227
+   ],
+   "watts": 79,
+   "size": 0.262
+  },
+  {
+   "position": [
+    1.277,
+    -1.339,
+    5.3709999999999996
+   ],
+   "color": [
+    1,
+    0.532,
+    0.227
+   ],
+   "watts": 79,
+   "size": 0.262
+  },
+  {
+   "position": [
+    -1.312,
+    1.818,
+    0.48
+   ],
+   "color": [
+    1,
+    0.321,
+    0.072
+   ],
+   "watts": 55,
+   "size": 0.187
+  },
+  {
+   "position": [
+    -2.139,
+    0.708,
+    2.376
+   ],
+   "color": [
+    1,
+    0.784,
+    0.564
+   ],
+   "watts": 14,
+   "size": 0.765,
+   "sizeY": 0.724,
+   "direction": [
+    0.41,
+    1,
+    0.203
+   ]
+  },
+  {
+   "position": [
+    -4.800000000000001,
+    -2.612,
+    1.765
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 111,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -4.800000000000001,
+    2.612,
+    1.765
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 111,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -1.6000000000000005,
+    -2.612,
+    1.765
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    1.5999999999999996,
+    2.612,
+    1.765
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    4.800000000000001,
+    -2.612,
+    1.765
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    4.800000000000001,
+    2.612,
+    1.765
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -4.800000000000001,
+    -2.612,
+    5.165
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 111,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -4.800000000000001,
+    2.612,
+    5.165
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 111,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -1.6000000000000005,
+    -2.612,
+    5.165
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -1.6000000000000005,
+    2.612,
+    5.165
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    1.5999999999999996,
+    -2.612,
+    5.165
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    4.800000000000001,
+    -2.612,
+    5.165
+   ],
+   "color": [
+    1,
+    0.809,
+    0.579
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    4.800000000000001,
+    2.612,
+    5.165
+   ],
+   "color": [
+    0.64,
+    0.862,
+    1
+   ],
+   "watts": 82,
+   "size": 1.03,
+   "sizeY": 1.352,
+   "direction": [
+    0.106,
+    -1,
+    -0.297
+   ]
+  },
+  {
+   "position": [
+    -4.257,
+    0.13,
+    2.518
+   ],
+   "color": [
+    0.811,
+    0.891,
+    1
+   ],
+   "watts": 25,
+   "size": 0.611
+  }
+ ],
+ "views": {
+  "BathPools": [
+   [
+    -3.678,
+    -2.462,
+    1.47
+   ],
+   [
+    -4.626,
+    1.251,
+    1.119
+   ],
+   16
+  ],
+  "BathReturn": [
+   [
+    -3.261,
+    2.228,
+    1.456
+   ],
+   [
+    -5.023,
+    -1.139,
+    1.105
+   ],
+   17
+  ],
+  "Fountain": [
+   [
+    -3.231,
+    -0.13,
+    1.368
+   ],
+   [
+    -5.825,
+    1.243,
+    0.876
+   ],
+   24
+  ],
+  "Service": [
+   [
+    1.5999999999999996,
+    -2.468,
+    1.617
+   ],
+   [
+    -0.353,
+    1.493,
+    1.258
+   ],
+   19
+  ],
+  "Turn": [
+   [
+    0.068,
+    -1.972,
+    1.572
+   ],
+   [
+    3.3160000000000003,
+    0.972,
+    1.762
+   ],
+   19
+  ],
+  "Gallery": [
+   [
+    1.8820000000000001,
+    -1.899,
+    4.981
+   ],
+   [
+    -4.287,
+    -0.389,
+    4.798
+   ],
+   19
+  ],
+  "Guest": [
+   [
+    -1.643,
+    -0.812,
+    4.879
+   ],
+   [
+    -1.543,
+    2.228,
+    4.637
+   ],
+   22
+  ]
+ },
+ "slot": "Bathhouse/entry.1",
+ "exteriorOrdinal": 790,
+ "exteriorPose": [
+  -43.641637942777564,
+  26.88047013757319,
+  2.959,
+  3.7873644768276953
+ ],
+ "galleries": [
+  {
+   "slot": "Bathhouse/gallery.1",
+   "ordinal": 2,
+   "transform": [
+    -4.800000000000001,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "exteriorOrdinal": 785,
+   "exteriorPose": [
+    -38.53037067847489,
+    30.7320862857463,
+    6.359,
+    3.7873644768276953
+   ]
+  }
+ ],
+ "name": "Bathhouse",
+ "operator": "baths",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "till",
+    "before": [
+     0.42,
+     1.296,
+     1.034,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.009563,
+      "median": -0.007872,
+      "p90": -0.006512,
+      "medianGap": 0.007872
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.006,
+      "median": -0.006,
+      "p90": -0.006
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "guest-bed",
+    "before": [
+     -2.574,
+     1.589,
+     3.411,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014485,
+      "median": -0.012159,
+      "p90": -0.011548,
+      "medianGap": 0.012159
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0115,
+      "median": -0.0105,
+      "p90": -0.0105
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/2": {
+    "role": "host-bed",
+    "before": [
+     -4.837,
+     2.017,
+     3.411,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.011379,
+      "median": -0.010475,
+      "p90": -0.009572,
+      "medianGap": 0.010475
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0105,
+      "median": -0.0105,
+      "p90": -0.0105
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/3": {
+    "role": "changing-bench",
+    "before": [
+     -1.407,
+     -2.078,
+     0.014,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.029579,
+      "median": -0.01033,
+      "p90": -0.006429,
+      "medianGap": 0.01033
+     },
+     "collision": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014,
+      "median": -0.014,
+      "p90": -0.014
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/4": {
+    "role": "clothing-container",
+    "before": [
+     -0.064,
+     -2.218,
+     0.012,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014739,
+      "median": -0.012251,
+      "p90": -0.006697,
+      "medianGap": 0.012251
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.012,
+      "median": -0.012,
+      "p90": -0.012
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/5": {
+    "role": "linen-storage",
+    "before": [
+     5.604,
+     -1.417,
+     3.417,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.067704,
+      "median": -0.01884,
+      "p90": -0.017578,
+      "medianGap": 0.01884
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0175,
+      "median": -0.0175,
+      "p90": -0.0175
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/6": {
+    "role": "cooking-pot",
+    "before": [
+     -1.342,
+     1.795,
+     0.141,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015985,
+      "median": -0.015768,
+      "p90": -0.015539,
+      "medianGap": 0.015768
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014,
+      "median": -0.014,
+      "p90": -0.014
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/7": {
+    "role": "dining-table",
+    "before": [
+     4.618,
+     -1.374,
+     0.012,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.014022,
+      "median": -0.009632,
+      "p90": -0.007049,
+      "medianGap": 0.009632
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.012,
+      "median": -0.012,
+      "p90": -0.012
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/8": {
+    "role": "chair",
+    "before": [
+     3.6240000000000006,
+     -1.374,
+     0.012,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.016486,
+      "median": -0.008112,
+      "p90": -0.006628,
+      "medianGap": 0.008112
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.012,
+      "median": -0.012,
+      "p90": -0.012
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/9": {
+    "role": "chair",
+    "before": [
+     5.612,
+     -1.374,
+     0.012,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.028076,
+      "median": -0.010713,
+      "p90": -0.005601,
+      "medianGap": 0.010713
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.012,
+      "median": -0.012,
+      "p90": -0.012
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/10": {
+    "role": "innkeeper-access",
+    "before": [
+     0.423,
+     2.093,
+     0.015,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.012665,
+      "median": -0.010715,
+      "p90": -0.008808,
+      "medianGap": 0.010715
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015,
+      "median": -0.015,
+      "p90": -0.015
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/11": {
+    "role": "customer-access",
+    "before": [
+     0.443,
+     0.342,
+     0.015,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015411,
+      "median": -0.01325,
+      "p90": -0.008022,
+      "medianGap": 0.01325
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015,
+      "median": -0.015,
+      "p90": -0.015
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/12": {
+    "role": "cook-access",
+    "before": [
+     -1.344,
+     0.871,
+     0.015,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.018196,
+      "median": -0.016003,
+      "p90": -0.009458,
+      "medianGap": 0.016003
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015,
+      "median": -0.015,
+      "p90": -0.015
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/13": {
+    "role": "bather-access",
+    "before": [
+     -1.639,
+     -1.234,
+     0.015,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.018419,
+      "median": -0.01453,
+      "p90": -0.011104,
+      "medianGap": 0.01453
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015,
+      "median": -0.015,
+      "p90": -0.015
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/14": {
+    "role": "attendant-access",
+    "before": [
+     -0.396,
+     -1.279,
+     0.015,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015872,
+      "median": -0.012758,
+      "p90": -0.008073,
+      "medianGap": 0.012758
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015,
+      "median": -0.015,
+      "p90": -0.015
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/15": {
+    "role": "guest-access",
+    "before": [
+     -1.614,
+     0.951,
+     3.415,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.020594,
+      "median": -0.018038,
+      "p90": -0.016661,
+      "medianGap": 0.018038
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0155,
+      "median": -0.0155,
+      "p90": -0.0155
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/16": {
+    "role": "host-access",
+    "before": [
+     -4.819,
+     0.951,
+     3.415,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015404,
+      "median": -0.014973,
+      "p90": -0.014542,
+      "medianGap": 0.014973
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0145,
+      "median": -0.0145,
+      "p90": -0.0145
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/17": {
+    "role": "linen-access",
+    "before": [
+     4.349,
+     -1.419,
+     3.415,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.066133,
+      "median": -0.018468,
+      "p90": -0.016035,
+      "medianGap": 0.018468
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0155,
+      "median": -0.0155,
+      "p90": -0.0155
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.07466,
+   "BathPools": 0.35814,
+   "BathReturn": 0.48548,
+   "Fountain": 0.9994,
+   "Service": 0.59231,
+   "Turn": 0.74271,
+   "Gallery": 0.80593,
+   "Guest": 1.28219
+  }
+ },
+ "triangles": [
+  135589,
+  16804
+ ],
+ "boxes": 150,
+ "revision": "68f29886e9a1f0cf656f66d32d589e758cae8898a12921d551057e5ab06a2a8c"
+}

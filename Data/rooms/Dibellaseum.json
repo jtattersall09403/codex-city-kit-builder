@@ -1,0 +1,1735 @@
+{
+ "shell": "Dibellaseum",
+ "exterior": "Dibellaseum",
+ "door": "Leaf",
+ "transform": [
+  0.0,
+  -4.697000000000001,
+  0,
+  3.141592653589793
+ ],
+ "arrival": [
+  0.0,
+  -3.501000000000001,
+  0.036,
+  0
+ ],
+ "checks": {
+  "waiting": [
+   1.74,
+   0.421,
+   0
+  ],
+  "customer": [
+   -2.021,
+   -0.136,
+   0
+  ],
+  "pupil": [
+   -5.744,
+   2.408,
+   0
+  ],
+  "study": [
+   -6.774,
+   1.457,
+   0
+  ],
+  "foot": [
+   2.442,
+   0.555,
+   0
+  ],
+  "turn": [
+   6.386,
+   1.561,
+   1.7
+  ],
+  "loft": [
+   2.427,
+   2.567,
+   3.4
+  ],
+  "gallery": [
+   0,
+   -3.467,
+   3.4
+  ],
+  "vesper": [
+   -4.688,
+   -2.819,
+   3.4
+  ],
+  "communion": [
+   -2.408,
+   2.968,
+   3.4
+  ],
+  "DibellaShrine": [
+   0,
+   1.549,
+   0.226
+  ],
+  "tomeContainer": [
+   -5.642,
+   -1.846,
+   0
+  ],
+  "spellIdle": [
+   -4.091,
+   -0.052,
+   0
+  ],
+  "restorationIdle": [
+   -4.569,
+   1.904,
+   0
+  ],
+  "choirSeat1": [
+   -1.24,
+   2.403,
+   3.404
+  ],
+  "choirSeat2": [
+   0.18,
+   2.403,
+   3.405
+  ],
+  "musicIdle": [
+   1.75,
+   2.986,
+   3.404
+  ],
+  "privatePrayer": [
+   -5.223,
+   2.515,
+   3.404
+  ]
+ },
+ "reserves": [
+  {
+   "role": "DibellaShrine",
+   "position": [
+    0,
+    2.622,
+    0.235,
+    0.0
+   ],
+   "extent": [
+    1.304,
+    0.774,
+    1.843
+   ]
+  },
+  {
+   "role": "DibellaShrineAccess",
+   "position": [
+    0,
+    1.549,
+    0.226,
+    0.0
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "tomeContainer",
+   "position": [
+    -6.594,
+    -1.882,
+    0,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.27,
+    0.707,
+    1.344
+   ]
+  },
+  {
+   "role": "tomeContainerAccess",
+   "position": [
+    -5.642,
+    -1.846,
+    0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "spellIdle",
+   "position": [
+    -4.091,
+    -0.052,
+    0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.591,
+    0.627,
+    1.88
+   ]
+  },
+  {
+   "role": "spellIdleAccess",
+   "position": [
+    -4.091,
+    -0.052,
+    0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "restorationIdle",
+   "position": [
+    -4.569,
+    1.904,
+    0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.736,
+    0.664,
+    1.881
+   ]
+  },
+  {
+   "role": "restorationIdleAccess",
+   "position": [
+    -4.569,
+    1.904,
+    0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "choirSeat1",
+   "position": [
+    -1.24,
+    3.27,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.627,
+    0.557,
+    1.163
+   ]
+  },
+  {
+   "role": "choirSeat1Access",
+   "position": [
+    -1.24,
+    2.403,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "choirSeat2",
+   "position": [
+    0.18,
+    3.27,
+    3.405,
+    0.0
+   ],
+   "extent": [
+    0.627,
+    0.557,
+    1.163
+   ]
+  },
+  {
+   "role": "choirSeat2Access",
+   "position": [
+    0.18,
+    2.403,
+    3.405,
+    0.0
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "musicIdle",
+   "position": [
+    1.75,
+    2.986,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.694,
+    1.881
+   ]
+  },
+  {
+   "role": "musicIdleAccess",
+   "position": [
+    1.75,
+    2.986,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  },
+  {
+   "role": "privatePrayer",
+   "position": [
+    -5.223,
+    2.515,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.805,
+    0.79,
+    1.91
+   ]
+  },
+  {
+   "role": "privatePrayerAccess",
+   "position": [
+    -5.223,
+    2.515,
+    3.404,
+    0.0
+   ],
+   "extent": [
+    0.922,
+    0.922,
+    1.862
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "position": [
+    -3.2,
+    -4.183000000000001,
+    1.793
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    3.2,
+    -4.183000000000001,
+    1.793
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    7.383,
+    -4.520783659052454e-16,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    7.383,
+    3.1999999999999997,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    6.400000000000001,
+    4.183,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    3.2000000000000006,
+    4.183000000000001,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.183000000000001,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -6.3999999999999995,
+    4.183000000000002,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -7.382999999999999,
+    3.2000000000000015,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    1.0,
+    -1.8369701987210297e-16,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -7.383000000000001,
+    -3.199999999999999,
+    1.793
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    1.0,
+    -1.8369701987210297e-16,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -6.4,
+    -4.183000000000001,
+    5.193
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -3.2,
+    -4.183000000000001,
+    5.193
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    0.0,
+    -4.183000000000001,
+    5.193
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    3.2,
+    -4.183000000000001,
+    5.193
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    6.4,
+    -4.183000000000001,
+    5.193
+   ],
+   "color": [
+    1,
+    0.846,
+    0.663
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    7.383,
+    -3.2000000000000006,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    7.383,
+    -4.520783659052454e-16,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.0,
+    6.123233995736766e-17,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    6.400000000000001,
+    4.183,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    5.122697560833379e-16,
+    4.183000000000001,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -3.1999999999999997,
+    4.183000000000001,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    -1.2246467991473532e-16,
+    -1.0,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -7.383,
+    1.3562350977157361e-15,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    1.0,
+    -1.8369701987210297e-16,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -7.383000000000001,
+    -3.199999999999999,
+    5.193
+   ],
+   "color": [
+    0.796,
+    0.882,
+    1
+   ],
+   "watts": 99,
+   "size": 0.987,
+   "direction": [
+    1.0,
+    -1.8369701987210297e-16,
+    -0.292
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -1.718,
+    1.194,
+    1.784
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 48,
+   "size": 0.198
+  },
+  {
+   "position": [
+    -1.968,
+    3.831,
+    5.193
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 67,
+   "size": 0.198
+  },
+  {
+   "position": [
+    -2.223,
+    -3.858,
+    2.074
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 47,
+   "size": 0.198
+  },
+  {
+   "position": [
+    -6.983,
+    2.211,
+    2.187
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 52,
+   "size": 0.198
+  },
+  {
+   "position": [
+    1.718,
+    1.194,
+    1.784
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 48,
+   "size": 0.198
+  },
+  {
+   "position": [
+    1.968,
+    3.831,
+    5.193
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 67,
+   "size": 0.198
+  },
+  {
+   "position": [
+    2.223,
+    -3.858,
+    2.074
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 47,
+   "size": 0.198
+  },
+  {
+   "position": [
+    6.983,
+    2.211,
+    2.187
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 52,
+   "size": 0.198
+  },
+  {
+   "position": [
+    0,
+    4.128,
+    5.138
+   ],
+   "color": [
+    0.874,
+    0.933,
+    1
+   ],
+   "watts": 47,
+   "size": 0.774,
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -3.2,
+    4.128,
+    5.138
+   ],
+   "color": [
+    0.874,
+    0.933,
+    1
+   ],
+   "watts": 47,
+   "size": 0.774,
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    6.4,
+    4.128,
+    5.138
+   ],
+   "color": [
+    0.874,
+    0.933,
+    1
+   ],
+   "watts": 47,
+   "size": 0.774,
+   "direction": [
+    0,
+    1,
+    0
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    0,
+    -0.386,
+    4.836
+   ],
+   "color": [
+    1,
+    0.781,
+    0.536
+   ],
+   "watts": 276,
+   "size": 1.341
+  },
+  {
+   "position": [
+    0,
+    0.907,
+    2.235
+   ],
+   "color": [
+    1,
+    0.794,
+    0.574
+   ],
+   "watts": 57,
+   "size": 1.145,
+   "direction": [
+    0,
+    1,
+    -0.172
+   ],
+   "sizeY": 1.422
+  },
+  {
+   "position": [
+    -5.721,
+    -0.175,
+    0.692
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 25,
+   "size": 0.198
+  },
+  {
+   "position": [
+    -5.552,
+    2.187,
+    5.462
+   ],
+   "color": [
+    1,
+    0.519,
+    0.219
+   ],
+   "watts": 55,
+   "size": 0.198
+  }
+ ],
+ "views": {
+  "Nave": [
+   [
+    0,
+    -4.028,
+    1.576
+   ],
+   [
+    0,
+    2.706,
+    1.942
+   ],
+   17.5
+  ],
+  "Blessing": [
+   [
+    0.826,
+    -1.457,
+    1.639
+   ],
+   [
+    0,
+    2.528,
+    1.541
+   ],
+   23
+  ],
+  "Merchant": [
+   [
+    -0.722,
+    -1.879,
+    1.613
+   ],
+   [
+    -3.755,
+    0.103,
+    1.31
+   ],
+   22
+  ],
+  "Study": [
+   [
+    -6.862,
+    3.381,
+    1.574
+   ],
+   [
+    -5.443,
+    0.161,
+    1.562
+   ],
+   19
+  ],
+  "Stair": [
+   [
+    1.243,
+    -0.284,
+    1.593
+   ],
+   [
+    5.513,
+    0.674,
+    1.827
+   ],
+   19
+  ],
+  "Choir": [
+   [
+    -1.486,
+    3.638,
+    5.043
+   ],
+   [
+    0,
+    -2.694,
+    2.262
+   ],
+   18
+  ],
+  "Newel": [
+   [
+    0.548,
+    3.338,
+    5.036
+   ],
+   [
+    3.261,
+    -0.351,
+    4.053
+   ],
+   23
+  ],
+  "Oratory": [
+   [
+    -4.579,
+    1.363,
+    4.918
+   ],
+   [
+    -5.931,
+    3.941,
+    4.837
+   ],
+   19
+  ],
+  "Return": [
+   [
+    -1.121,
+    0.811,
+    1.586
+   ],
+   [
+    0,
+    -4.513,
+    1.662
+   ],
+   19
+  ]
+ },
+ "exposure": -0.054,
+ "slot": "Dibellaseum/entry.1",
+ "exteriorOrdinal": 688,
+ "exteriorPose": [
+  -60.303,
+  -7.0,
+  2.6,
+  1.5707963267948966
+ ],
+ "galleries": [],
+ "name": "Dibellaseum",
+ "operator": "sanctuary",
+ "brief": null,
+ "bearing": {
+  "adjusted": 0,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "DibellaShrine",
+    "before": [
+     0.0,
+     2.622,
+     0.235,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.015842,
+      "median": -0.015557,
+      "p90": -0.015084,
+      "medianGap": 0.015557
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0265,
+      "median": -0.0265,
+      "p90": -0.0265
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "DibellaShrineAccess",
+    "before": [
+     0.0,
+     1.549,
+     0.226,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.007506,
+      "median": -0.006346,
+      "p90": -0.005656,
+      "medianGap": 0.006346
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0175,
+      "median": -0.0175,
+      "p90": -0.0175
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/2": {
+    "role": "tomeContainer",
+    "before": [
+     -6.594,
+     -1.882,
+     0.0,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001529,
+      "median": 0.001582,
+      "p90": 0.001624,
+      "medianGap": -0.001582
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/3": {
+    "role": "tomeContainerAccess",
+    "before": [
+     -5.642,
+     -1.846,
+     0.0,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001382,
+      "median": 0.001435,
+      "p90": 0.001512,
+      "medianGap": -0.001435
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/4": {
+    "role": "spellIdle",
+    "before": [
+     -4.091,
+     -0.052,
+     0.0,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.018054,
+      "median": 0.001519,
+      "p90": 0.001547,
+      "medianGap": -0.001519
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/5": {
+    "role": "spellIdleAccess",
+    "before": [
+     -4.091,
+     -0.052,
+     0.0,
+     1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001485,
+      "median": 0.001517,
+      "p90": 0.001547,
+      "medianGap": -0.001517
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/6": {
+    "role": "restorationIdle",
+    "before": [
+     -4.569,
+     1.904,
+     0.0,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001501,
+      "median": 0.001552,
+      "p90": 0.001583,
+      "medianGap": -0.001552
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/7": {
+    "role": "restorationIdleAccess",
+    "before": [
+     -4.569,
+     1.904,
+     0.0,
+     -1.5707963267948966
+    ],
+    "riseMm": {
+     "render": 2,
+     "collision": 1
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.00148,
+      "median": 0.001545,
+      "p90": 0.00158,
+      "medianGap": -0.001545
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.0005,
+      "median": 0.0005,
+      "p90": 0.0005
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/8": {
+    "role": "choirSeat1",
+    "before": [
+     -1.24,
+     3.27,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.007334,
+      "median": -0.005936,
+      "p90": -0.004789,
+      "medianGap": 0.005936
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/9": {
+    "role": "choirSeat1Access",
+    "before": [
+     -1.24,
+     2.403,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.054537,
+      "median": -0.005923,
+      "p90": -0.004544,
+      "medianGap": 0.005923
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/10": {
+    "role": "choirSeat2",
+    "before": [
+     0.18,
+     3.27,
+     3.405,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.056568,
+      "median": -0.007618,
+      "p90": -0.005964,
+      "medianGap": 0.007618
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0055,
+      "median": -0.0055,
+      "p90": -0.0055
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/11": {
+    "role": "choirSeat2Access",
+    "before": [
+     0.18,
+     2.403,
+     3.405,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.019746,
+      "median": -0.006879,
+      "p90": -0.005324,
+      "medianGap": 0.006879
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0055,
+      "median": -0.0055,
+      "p90": -0.0055
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/12": {
+    "role": "musicIdle",
+    "before": [
+     1.75,
+     2.986,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.008501,
+      "median": -0.007006,
+      "p90": -0.005035,
+      "medianGap": 0.007006
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/13": {
+    "role": "musicIdleAccess",
+    "before": [
+     1.75,
+     2.986,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.056348,
+      "median": -0.007683,
+      "p90": -0.005018,
+      "medianGap": 0.007683
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "reason": "uneven or isolated finish",
+    "status": "check bearing"
+   },
+   "reserves/14": {
+    "role": "privatePrayer",
+    "before": [
+     -5.223,
+     2.515,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.007184,
+      "median": -0.005648,
+      "p90": -0.004192,
+      "medianGap": 0.005648
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/15": {
+    "role": "privatePrayerAccess",
+    "before": [
+     -5.223,
+     2.515,
+     3.404,
+     0.0
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.007227,
+      "median": -0.005663,
+      "p90": -0.003776,
+      "medianGap": 0.005663
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.0045,
+      "median": -0.0045,
+      "p90": -0.0045
+     }
+    },
+    "status": "as drawn"
+   }
+  },
+  "baseMm": 3
+ },
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.11059,
+   "Nave": 0.63677,
+   "Blessing": 1.61446,
+   "Merchant": 1.58885,
+   "Study": 0.78866,
+   "Stair": 1.56921,
+   "Choir": 0.50479,
+   "Newel": 0.99116,
+   "Oratory": 0.36259,
+   "Return": 0.7306
+  }
+ },
+ "triangles": [
+  210844,
+  53656
+ ],
+ "boxes": 201,
+ "revision": "fe15c7274e9059bb9192d19ed3061a2ddc44d45122b4d9d14ba95ba767a93450"
+}
