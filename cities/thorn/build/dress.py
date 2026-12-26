@@ -108,7 +108,7 @@ def stock(trade, r):
 class Ground:
     """The place as drawn, asked by rays."""
     def __init__(self, p, height):
-        import scene; T, who = faces.world(p.pieces, p.refs, ()); self.mat = np.array([k for _, k in who]+['land']*len(scene.landmesh().merged()['land'][0])); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
+        import scene; T, who = faces.world(p.pieces, p.refs, ()); self.mat = np.array([k.rstrip('-') for _, k in who]+['land']*len(scene.landmesh().merged()['land'][0])); T = np.concatenate([T, scene.landmesh().merged()['land'][0]]); self.solid(p); self.S = faces._scene(T); self.N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); self.N /= np.linalg.norm(self.N, axis=1)[:, None]+1e-9
 
     def solid(self, p):
         """What stops a body, as outlines with a foot and a top: it can stand wider than what is drawn."""

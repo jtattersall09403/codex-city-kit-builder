@@ -160,6 +160,11 @@ def tinter(l, r):
     return f, c
 
 
+def footed(l, street=None):
+    """The stone course round a house's foot: its outline, a hand before the wall on every open side, and its top. What is drawn and what is solid both ask here."""
+    street = [beside(l, e) is None for e in l['edges']] if street is None else street; return inset(np.array(l['poly']), [-.14 if s else 0 for s in street]), l['floor']+(.55 if l['style'] != 'reed' else .12)
+
+
 def shell(l, coarse=False):
     m = Mesh(); hang = []; r = rnd(l['id'], 'shell'); P = np.array(l['poly']); n = len(P); st = l['style']; flat = l['roof'] == 'flat'
     wall, foot = ('bond', 'bond') if l['id'].startswith('Moth') else (WALL[st], FOOT[st]); z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
@@ -176,7 +181,7 @@ def shell(l, coarse=False):
     run = 0
     for f in faces: f.u0 = run; f.holes = []; run += f.L
     # Foot: a battered stone course from below grade to knee height, broken at doors.
-    knee = z0+(.55 if st != 'reed' else .12); O = inset(P, [-.14 if s else 0 for s in street]); Q = inset(P, [lean*(knee-z0) if s else 0 for s in street])
+    O, knee = footed(l, street); Q = inset(P, [lean*(knee-z0) if s else 0 for s in street])
     door = {d['edge']: d for d in l['doors']}
     for i, f in enumerate(faces):
         if not street[i]: continue

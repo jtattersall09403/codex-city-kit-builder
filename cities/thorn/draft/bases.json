@@ -672,7 +672,7 @@
    0,
    524,
    370,
-   1028
+   1027
   ]
  },
  "ARGThoDoorGreat_340_390": {
@@ -698,7 +698,7 @@
    -1,
    1248,
    986,
-   2727
+   2726
   ]
  },
  "ARGThoPavilion": {
@@ -1058,10 +1058,10 @@
   "model": "Argonia\\Thorn\\ARGThoCurtain20a.nif",
   "obnd": [
    -857,
-   -300,
+   -326,
    -28,
    621,
-   225,
+   199,
    1165
   ]
  },
@@ -1564,12 +1564,12 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m2_m5a.nif",
   "obnd": [
-   -690,
-   -563,
+   -703,
+   -552,
    -1,
-   690,
-   564,
-   539
+   702,
+   553,
+   540
   ]
  },
  "ARGThoDress_m2_m5b": {
@@ -1655,10 +1655,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m5.nif",
   "obnd": [
-   -556,
+   -498,
    -510,
    0,
-   556,
+   499,
    477,
    522
   ]
@@ -1669,10 +1669,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m5a.nif",
   "obnd": [
    -471,
-   -464,
+   -447,
    0,
    677,
-   464,
+   448,
    174
   ]
  },
@@ -1708,10 +1708,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m3_m6.nif",
   "obnd": [
    -909,
-   -734,
+   -742,
    -1,
    910,
-   734,
+   742,
    521
   ]
  },
@@ -1733,10 +1733,10 @@
   "sig": "STAT",
   "model": "Argonia\\Thorn\\ARGThoDress_m4_m3.nif",
   "obnd": [
-   -909,
+   -911,
    -401,
    -1,
-   910,
+   911,
    398,
    997
   ]
@@ -1877,10 +1877,10 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m5_m3.nif",
   "obnd": [
    -1009,
-   -532,
+   -558,
    -1,
    1008,
-   532,
+   558,
    276
   ]
  },
@@ -1890,11 +1890,11 @@
   "model": "Argonia\\Thorn\\ARGThoDress_m5_m3a.nif",
   "obnd": [
    -1010,
-   -516,
-   0,
+   -494,
+   -1,
    1010,
-   515,
-   389
+   494,
+   384
   ]
  },
  "ARGThoDress_m5_m4": {
@@ -2489,10 +2489,10 @@
   "obnd": [
    -1246,
    -3623,
-   -1,
+   1,
    1246,
    3623,
-   167
+   126
   ]
  },
  "ARGThoStiltDeck": {
@@ -2527,10 +2527,10 @@
   "model": "Argonia\\Thorn\\ARGThoTollRoad.nif",
   "obnd": [
    -548,
-   -402,
+   -339,
    0,
-   549,
-   402,
+   548,
+   370,
    125
   ]
  },

@@ -143,14 +143,7 @@
     "fills": "tall-jar-1-spot"
    },
    "user": "the stone market",
-   "why": "water or oil, by the wall",
-   "pose": [
-    7.552,
-    12.913,
-    0.0,
-    0.0
-   ],
-   "form": "ware:OilJar"
+   "why": "water or oil, by the wall"
   }
  ],
  "left_free": [
@@ -159,6 +152,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }

@@ -14,9 +14,10 @@ CUBES = dict(Bronze_e=((41, 35, 31), (82, 63, 37), (100, 86, 65)), ShinyDull_e=(
 
 def stand_apart(P, near=.002):
     """A sheet doubled back to back lies in one place twice, and a ray that passes the one misses the other: the sheet shows as a
-    hole, which the game's own drawing does not do. Each of the two stands a millimetre proud of the place; nothing else moves."""
+    hole, which the game's own drawing does not do. Each of the two stands a millimetre proud of the place; nothing else moves.
+    The corners are summed in one order whichever way a triangle runs, or the last digit of the sum parts the two at the edge of a cell."""
     P = np.asarray(P, float).reshape(-1, 3, 3); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-12
-    up = np.take_along_axis(n, np.abs(n).argmax(1)[:, None], 1)[:, 0] > 0; _, k = np.unique(np.rint(P.mean(1)/near).astype(int), axis=0, return_inverse=True); k = k.ravel()
+    up = np.take_along_axis(n, np.abs(n).argmax(1)[:, None], 1)[:, 0] > 0; _, k = np.unique(np.rint(np.sort(P, 1).sum(1)/3/near).astype(int), axis=0, return_inverse=True); k = k.ravel()
     two = (np.bincount(k, up) > 0) & (np.bincount(k, ~up) > 0)
     return (P+.001*(n*two[k][:, None])[:, None]).astype('f4')
 

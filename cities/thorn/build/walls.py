@@ -86,18 +86,25 @@ def run(r, coarse=False):
     m = Mesh(); a, b, n, L = r['a'], r['b'], r['n'], r['L']; f0, top = r['foot'], r['crest']; H = top-f0; lean = .10*min(H, 14); k = TILE['trim']
     F = Face([*a, f0], [*b, f0], [*(a-n*lean*.8), top], [*(b-n*lean*.8), top]); tint = lambda P: np.interp(P[:, 2], [f0, f0+1.2, f0+3.5, top-1, top], [.5, .62, .93, 1, .9])[:, None]*np.array([1, .96, .88])
     # Blind arches: a recessed arcade every nine metres.
-    holes = []; piers = []; bays = int((L-5)/6.2)
+    bays = int((L-5)/6.2)
     ground = max(outside(a+(b-a)*t, n) for t in (.2, .5, .8)); y0 = max(1.0, ground-f0+.3)
-    for j in range(bays):
-        s = L/2+(j-(bays-1)/2)*6.2
-        if (r['i']+j) % 2 == 0 and H-y0 > 7 and banked(a+(b-a)*(s/L), n, (b-a)/L) < f0+y0+.05:          # a blocked arch with its foot under the bank reads as sunk
-            o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[3.6/TILE['ashlar'], 4.4/TILE['ashlar']], backmat='ashlar', inner=.6, col=.72); band(m, F, o, .35, .1, 'ashlar', (0, .12))
-        else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0); piers.append(s+1.6)
-    walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
-    base = y0+.95; cuts = sorted((float(o[:, 0].min())-.36, float(o[:, 0].max())+.36) for o in holes); at = 0.
-    for a_, b_ in [*cuts, (L, L)]: a_-at > .5 and skirt(m, F, at, a_, base); at = b_
-    high = H-y0 > 13; high and course(m, F, y0+.56*(H-y0))
-    if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), base+.10, 1.3)
+
+    def front(m, dry):
+        holes = []; piers = []
+        for j in range(bays):
+            s = L/2+(j-(bays-1)/2)*6.2
+            if (r['i']+j) % 2 == 0 and H-y0 > 7 and not (dry and banked(a+(b-a)*(s/L), n, (b-a)/L) >= f0+y0+.05):          # a blocked arch with its foot under the bank reads as sunk
+                o = outline('round', s, y0, 3.6, 4.4, 4); holes.append(o); opening(m, F, o, .8, 'ashlar', rect=lambda uv: uv*[3.6/TILE['ashlar'], 4.4/TILE['ashlar']], backmat='ashlar', inner=.6, col=.72); band(m, F, o, .35, .1, 'ashlar', (0, .12))
+            else: pier(m, F, s+1.6, 1.3, 1.0, H-1.75, y0); piers.append(s+1.6)
+        walled(m, F, 'plaster', holes, tint=tint, foot=y0-.35)
+        base = y0+.95; cuts = sorted((float(o[:, 0].min())-.36, float(o[:, 0].max())+.36) for o in holes); at = 0.
+        for a_, b_ in [*cuts, (L, L)]: a_-at > .5 and skirt(m, F, at, a_, base); at = b_
+        high = H-y0 > 13; high and course(m, F, y0+.56*(H-y0))
+        if not coarse: fallen(m, F, holes, tint, ('run', r['i'], f'{L:.0f}'), base+.10, 1.3)
+        return holes, piers
+    new, was = Mesh(), Mesh(); holes, piers = front(new, True); old, _ = front(was, False)          # the goods along the wall were set down with every arch open to the ground (scene.fitted)
+    if len(old) == len(holes): m.add(new)
+    else: [m.parts.setdefault(k_+e, []).extend(rows) for q, e in ((was, '-'), (new, '+')) for k_, rows in q.parts.items()]
     A, B = a-n*lean*.8, b-n*lean*.8; ia, ib = a-n*THICK, b-n*THICK; walk = top-1.15
     def bar(p, q, z0, z1, d, st):
         o = n*d; v0, v1 = TRIM[st][:2]; u = L/k; m.quad('trim', [*(p+o), z0], [*(q+o), z0], [*(q+o), z1], [*(p+o), z1], [(0, v0), (u, v0), (u, v1), (0, v1)]); m.quad('trim', [*(p+o), z1], [*(q+o), z1], [*q, z1], [*p, z1], [(0, v1-.02), (u, v1-.02), (u, v1), (0, v1)]); m.quad('trim', [*p, z0], [*q, z0], [*(q+o), z0], [*(p+o), z0], [(0, v0), (u, v0), (u, v0+.02), (0, v0+.02)], .5)

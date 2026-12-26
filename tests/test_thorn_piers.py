@@ -33,13 +33,35 @@ class Piers(unittest.TestCase):
 
     def test_road_stones_touch_the_paving(self):
         """Alone on the grass a metre out they read as dropped slabs: three readers named them."""
-        src = (ROOT/'cities/thorn/build/harbour.py').read_text(); self.assertIn('w*.37+min(q.exponential(.26), .24)', src)
+        src = (ROOT/'cities/thorn/build/harbour.py').read_text(); self.assertIn("('setts+', w*.37+min(out_, .24))", src)
 
     def test_a_gable_is_framed_to_its_rafters_and_no_higher(self):
         """The back of the merchants' hall was one blank sheet over a lane; a skewed gable must not have a post through its roof."""
         for Q in ([(0, 0), (8, 0), (8, 6), (0, 6)], [(0, 0), (9, 1.5), (8, 7), (0, 6)]):
             Q = np.array(Q, float); sec = lambda d: .8*d; m = self.Mesh(); self.shell.framed(m, Q, 0, (0, 2), .65, sec, 5.); P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in m.parts['wood']]); roof = self.shell.under(Q, 0, (0, 2), .65, sec); a, u = Q[0], (Q[1]-Q[0])/np.hypot(*(Q[1]-Q[0])); s = (P[:, :2]-a) @ u
             self.assertGreater(P[:, 2].max(), 6.5); self.assertTrue(all(z < 5+roof(x)-.03 for x, z in zip(s, P[:, 2])))
+
+    def test_the_solid_of_a_house_starts_from_its_foot(self):
+        """A toe went into the stone course of every house: the solid stood a hand behind what is drawn, and the walk's check named five."""
+        import subprocess          # apart: scene brings the whole city's modules with it, and other kits have their like
+        r = subprocess.run([sys.executable, '-c', FEET], cwd=ROOT/'cities/thorn/build', env={**__import__('os').environ, 'PYTHONPATH': f"{ROOT/'cities/thorn/build'}:{ROOT/'kits/core'}"}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:]); n, bare = r.stdout.split(maxsplit=1); self.assertGreater(int(n), 150); self.assertEqual(bare.strip(), '[]')
+
+
+FEET = """
+import numpy as np, plan, scene, shell
+from lite.mesh import Mesh
+from scipy.spatial import ConvexHull
+n = 0; bare = []
+for l in [l for b in plan.buildings().values() for l in b['lots']]:
+    m = Mesh(); scene.solid(m, l); O, knee = shell.footed(l); H = [ConvexHull(np.asarray(h), qhull_options='QJ').equations for h in m.hulls]
+    for i, e in enumerate(l['edges']):
+        a, b = O[i], O[(i+1) % len(O)]; L = np.hypot(*(b-a))
+        if L < 1 or shell.beside(l, e) is not None or any(d['edge'] == i for d in l['doors']): continue
+        out = np.array([(b-a)[1], -(b-a)[0]])/L; p = np.array([*((a+b)/2-out*.03), l['base']-.5]); n += 1
+        if not any((q[:, :3]@p+q[:, 3] < .02).all() for q in H): bare.append(l['id'])
+print(n, bare)
+"""
 
 
 if __name__ == '__main__': unittest.main()

@@ -187,14 +187,7 @@
     "fills": "bench-1-spot"
    },
    "user": "the stall's own seller",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -0.976,
-    8.766,
-    0.0,
-    1.8454
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "bench-2",
@@ -204,14 +197,7 @@
     "fills": "bench-2-spot"
    },
    "user": "the stall's own seller",
-   "why": "somewhere to sit and wait",
-   "pose": [
-    -12.723,
-    -6.439,
-    0.0,
-    2.3562
-   ],
-   "form": "King of the Murkmire.esp:08EACA"
+   "why": "somewhere to sit and wait"
   },
   {
    "id": "shelf-1-goods",
@@ -257,14 +243,7 @@
    "why": "what they use through the day, kept by them",
    "owner": "the stall's own seller",
    "contents": "food",
-   "lock": 0,
-   "pose": [
-    -11.943,
-    7.84,
-    0.12,
-    0.2746
-   ],
-   "form": "ware:OakBarrelStore"
+   "lock": 0
   },
   {
    "id": "rugs-1-goods",
@@ -317,6 +296,5 @@
    "at": "zone:A",
    "why": "people cross here"
   }
- ],
- "narrow": []
+ ]
 }
