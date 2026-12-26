@@ -482,6 +482,8 @@ def check(record, furnish, solids, pieces=None, drawn=None):
                     low = z + .3 - np.median(world.cast(np.column_stack((xs, np.full(len(xs), z + .3))), [0, 0, -1]))
                     if o.on and not base and z - 1. < low < z:      # a pot in a hearth, a thing on a ledge: used from the floor before it
                         pass
+                    elif k['kind'] == 'bed' and 'fills' in (o.row.get('put') or {}) and z - .5 < low < z:      # a berth built up off the floor: he climbs in from below it
+                        pass
                     elif abs(low - z) > .15:
                         by = f'the floor there is {abs(z - low):.2f} m {"lower" if low < z else "higher"}'
                     elif not floors.stepped([*xy, z]):
