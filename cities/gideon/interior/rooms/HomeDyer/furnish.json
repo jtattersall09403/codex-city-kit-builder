@@ -1,51 +1,853 @@
-{"room": "HomeDyer", "kind": "home", "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.", "use": "shop", "open": "8-18", "gives": "a clothier: dyed shirts, gowns, hoods and cloaks", "narrow": [], "table": "8464aa6e967f",
+{
+ "room": "HomeDyer",
+ "kind": "home",
+ "about": "A dyer, red to the elbow. The vat and its drain fill the east end, madder and weld are kept dry upstairs, and wet cloth hangs the length of the far loft.",
+ "use": "shop",
+ "open": "8-18",
+ "gives": "a clothier: dyed shirts, gowns, hoods and cloaks",
+ "narrow": [],
+ "table": "8464aa6e967f",
  "things": [
-  {"id": "pot-frame", "piece": "pot frame", "role": "store", "put": {"middle": "fire", "faces": "e"}, "why": "the pot hangs from its hooks", "pose": [-4.06, 0.0, 0.15, 1.5708], "form": "made:gideon:GidFurnPotFrame"},
-  {"id": "fire-iron-cooking-pot", "piece": "iron cooking pot", "role": "station", "put": {"on": "pot-frame"}, "user": "Dyes-Her-Hands", "serves": ["room-homedyer"], "must": true, "why": "food, and marked so", "pose": [-4.06, -0.0, 0.606, 1.5708], "form": "Skyrim.esm:1010B3"},
-  {"id": "cook-side-short-firewood", "piece": "short firewood", "role": "store", "put": {"in": "cook side", "against": "n", "along": 0.5}, "why": "a good deal goes under the vat", "pose": [-3.5, 1.192, 0.0, 0.0], "form": "ware:SplitLogsShort"},
-  {"id": "wet-cloth-goods", "role": "goods", "put": {"in": "zone:A", "height": 1.6, "hung": "n", "along": 0.71}, "goods": "clothes", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "red, dripping", "pose": [1.738, 1.298, 1.25, 0.0]},
-  {"id": "wet-cloth-goods-2", "role": "goods", "put": {"in": "eating table", "height": 1.6, "hung": "s", "along": 0.5}, "goods": "clothes", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "a second time through", "pose": [1.8, -1.298, 1.25, 3.1416]},
-  {"id": "vat-side-small-low-shelf", "piece": "cloth counter", "role": "store", "put": {"middle": "eating table", "faces": "e", "by": [-0.4, 0]}, "serves": ["room-homedyer"], "must": true, "why": "what is dry and dyed, for sale", "pose": [1.4, 0.6, 0.0, 1.5708], "form": "made:gideon:GidFurnClothCounter"},
-  {"id": "vat-side-small-low-shelf-holds", "role": "goods", "put": {"on": "vat-side-small-low-shelf"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "full", "why": "shirts and gowns folded by colour, a hood on top, gloves"},
-  {"id": "vat-side-goods", "role": "goods", "put": {"in": "zone:A", "against": "e", "along": 0.71}, "goods": "household", "wide": 0.5, "owner": "Dyes-Her-Hands", "amount": "full", "why": "for the drain", "pose": [4.358, -0.508, 0.0, 4.7124]},
-  {"id": "vat-side-goods-2", "role": "goods", "put": {"in": "zone:A", "height": 1.5, "hung": "e", "along": 0.79}, "goods": "tools", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "paddles, each a colour", "pose": [4.577, -0.557, 1.15, 4.7124]},
-  {"id": "berth-narrow-bed", "piece": "narrow bed", "role": "bed", "put": {"against": "w", "in": "zone:B", "along": 0.0, "berth": "berth"}, "user": "Dyes-Her-Hands", "serves": ["room-homedyer"], "must": true, "why": "red finger marks on the post", "pose": [-4.157, -0.295, 3.4, 3.1416], "form": "ware:NarrowBed"},
-  {"id": "bed-side-small-rug", "piece": "rush floor mat", "role": "dressing", "put": {"middle": "bed side", "faces": "e"}, "why": "her first good red", "pose": [-3.6, -0.403, 3.4, 1.5708], "form": "made:gideon:GidFurnRushFloorMat"},
-  {"id": "own-things-household-chest", "piece": "small chest", "role": "container", "put": {"in": "zone:B", "against": "e", "along": 0.86}, "owner": "Dyes-Her-Hands", "lock": 0, "contents": "household", "why": "clothes, none of them white", "pose": [6.881, -0.377, 3.4, 4.7124], "form": "ware:OakChestSmallStore"},
-  {"id": "own-things-cloak-pegs", "piece": "rush wall mat", "role": "dressing", "put": {"in": "zone:B", "height": 1.05, "hung": "s", "along": 0.79}, "why": "plaited rush against the damp", "pose": [-1.882, -1.336, 3.884, 3.1416], "form": "made:gideon:GidFurnRushWallMat"},
-  {"id": "colour-samples-end-table", "piece": "end table", "role": "container", "put": {"in": "zone:B", "against": "e", "along": 0.43}, "owner": "Dyes-Her-Hands", "lock": 0, "contents": "household", "serves": ["room-homedyer"], "must": true, "why": "for bowls of colour in order, light to dark", "pose": [6.731, 0.589, 3.4, 4.7124], "form": "Skyrim.esm:024CA6"},
-  {"id": "colour-samples-end-table-holds", "role": "goods", "put": {"on": "colour-samples-end-table"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "some", "why": "bowls of colour in order, light to dark"},
-  {"id": "colour-samples-goods", "role": "goods", "put": {"in": "colour samples", "height": 1.6, "hung": "s", "along": 1}, "goods": "for sale", "wide": 0.6, "owner": "Dyes-Her-Hands", "amount": "full", "why": "skeins, light to dark", "pose": [-0.99, -1.368, 4.65, 3.1416]},
-  {"id": "mordant-jars-mid-shelf", "piece": "peg shelf", "role": "store", "put": {"in": "zone:B", "height": 1.35, "hung": "n", "along": 0.64}, "why": "out of reach of anyone's children", "pose": [1.896, 1.262, 4.62, 0.0], "form": "made:gideon:GidFurnPegShelf"},
-  {"id": "mordant-jars-mid-shelf-holds", "role": "goods", "put": {"on": "mordant-jars-mid-shelf"}, "goods": "stores", "owner": "Dyes-Her-Hands", "amount": "some", "why": "jars of alum and iron, sealed"},
-  {"id": "mordant-jars-tall-jar", "piece": "tall jar", "role": "store", "put": {"in": "zone:B", "against": "n", "along": 0.57}, "why": "stale, on purpose", "pose": [2.481, 1.049, 3.4, 6.2463], "form": "ware:OilJar"},
-  {"id": "madder-and-weld-goods", "role": "goods", "put": {"in": "zone:B", "against": "e", "along": 0.0}, "goods": "stores", "wide": 0.6, "owner": "Dyes-Her-Hands", "amount": "full", "why": "roots and yellow stalks, dry", "pose": [6.888, 1.37, 3.4, 4.7124]},
-  {"id": "madder-and-weld-wide-jar", "piece": "wide jar", "role": "store", "put": {"in": "madder and weld", "against": "s", "along": 0}, "why": "ground", "pose": [4.223, -1.15, 3.4, 3.1416], "form": "ware:StoreJar"},
-  {"id": "drying-loft-goods", "role": "goods", "put": {"in": "drying loft", "height": 1.6, "hung": "e", "along": 0.5}, "goods": "clothes", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "red", "pose": [7.098, 0.3, 4.65, 4.7124]},
-  {"id": "drying-loft-goods-2", "role": "goods", "put": {"in": "zone:B", "height": 1.6, "hung": "w", "along": 0.36}, "goods": "clothes", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "yellow", "pose": [-4.578, -0.237, 4.65, 1.5708]},
-  {"id": "drying-loft-goods-3", "role": "goods", "put": {"in": "zone:B", "height": 1.6, "hung": "w", "along": 1.0}, "goods": "clothes", "wide": 1.0, "owner": "Dyes-Her-Hands", "amount": "full", "why": "a mistake, and rather good", "pose": [-4.578, 0.89, 4.65, 1.5708]},
-  {"id": "drying-loft-goods-4", "role": "goods", "put": {"in": "drying loft", "against": "n", "along": 0.75}, "goods": "household", "wide": 1.2, "owner": "Dyes-Her-Hands", "amount": "full", "why": "pegs and poles", "pose": [5.97, 1.278, 3.4, 0.3821]},
-  {"id": "wall-tapestry-1", "piece": "tapestry", "role": "dressing", "why": "every red she can make", "put": {"hung": "n", "in": "zone:B", "along": 0.4, "height": 1.55}, "pose": [-0.29, 1.429, 3.919, 0.0], "form": "Journey to Baan Malur.esp:230F4C"},
-  {"id": "wall-small-hanging-3", "piece": "red wall cloth", "role": "dressing", "why": "town wool, its border faded where the sun reaches it", "put": {"hung": "s", "in": "zone:A", "along": 0.7, "height": 1.05}, "pose": [-1.643, -1.323, 0.532, 3.1416], "form": "made:gideon:GidFurnRedWallCloth"},
-  {"id": "wall-goods-5", "role": "goods", "goods": "tools", "amount": "full", "wide": 1.0, "owner": "Dyes-Her-Hands", "why": "tongs", "put": {"hung": "n", "in": "zone:A", "along": 0.4, "height": 1.5}, "pose": [-1.31, 1.298, 1.15, 0.0]},
-  {"id": "wall-small-hanging-7", "piece": "striped wall cloth", "role": "dressing", "why": "over a crack in the plaster", "put": {"hung": "s", "in": "zone:B", "along": 0.5, "height": 1.05}, "pose": [1.273, -1.323, 3.952, 3.1416], "form": "made:gideon:GidFurnStripedWallCloth"},
-  {"id": "mordant-jars-lamp", "role": "light", "why": "so that this place can be used after dark", "piece": "wall candle", "put": {"height": 1.75, "in": "mordant jars", "hung": "n", "along": 0.95}, "pose": [4.377, 1.358, 4.84, 0.0], "form": "Skyrim.esm:05D6E4"},
-  {"id": "own-dye-vat", "piece": "dye vat", "role": "station", "why": "the red vat, a length half wrung over its bar", "user": "Dyes-Her-Hands", "put": {"in": "zone:B", "against": "n", "along": 0.88}, "pose": [4.12, 1.004, 3.4, 0.0], "form": "made:gideon:GidFurnDyeVat"},
-  {"id": "sale-rack", "piece": "cloth rack", "role": "store", "put": {"in": "wet cloth", "against": "e", "along": 0.8}, "why": "what was fetched out this morning"},
-  {"id": "sale-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:A", "against": "s", "along": 0.1}, "why": "hoods and shirts, by colour"},
-  {"id": "sale-shelf-holds", "role": "goods", "put": {"on": "sale-shelf"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "full", "why": "shirts, hats, robes, gloves"},
-  {"id": "loft-rack", "piece": "cloth rack", "role": "store", "put": {"in": "drying loft", "against": "e", "along": 0.5}, "why": "cloth in the draught"},
-  {"id": "root-shelf", "piece": "open shelf", "role": "store", "put": {"in": "zone:B", "against": "s", "along": 0.4}, "why": "madder, weld, oak gall"},
-  {"id": "root-shelf-holds", "role": "goods", "put": {"on": "root-shelf"}, "goods": "stores", "owner": "Dyes-Her-Hands", "amount": "full", "why": "roots, bark, jars, flowers"},
-  {"id": "more-cloth-rack", "piece": "cloth rack", "role": "store", "why": "yesterday's red", "put": {"in": "zone:A", "against": "n", "along": 0.96}, "pose": [3.911, 1.013, 0.0, 0.0], "form": "Valenwood.esp:03287C"},
-  {"id": "wet-table", "piece": "narrow table", "role": "table", "put": {"in": "linen to dye", "against": "s", "along": 0.3}, "why": "white linen, waiting"},
-  {"id": "wet-table-holds", "role": "goods", "put": {"on": "wet-table"}, "goods": "for sale", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, gowns, shirts"},
-  {"id": "vat-barrel", "piece": "store barrel", "role": "container", "put": {"in": "vat side", "against": "s", "along": 0.6}, "owner": "Dyes-Her-Hands", "contents": "household", "lock": 0, "why": "rinsing water"},
-  {"id": "loft-table", "piece": "work table", "role": "table", "put": {"middle": "drying loft", "faces": "n", "by": [-0.6, -0.6]}, "why": "cloth is wrung and folded on it"},
-  {"id": "loft-table-holds", "role": "goods", "put": {"on": "loft-table"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, cloth, a bucket, soap"},
-  {"id": "sample-table", "piece": "narrow table", "role": "table", "put": {"in": "colour samples", "against": "s", "along": 0.5}, "why": "a scrap of every red she has made"},
-  {"id": "sample-table-holds", "role": "goods", "put": {"on": "sample-table"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, a book, feathers, jars"},
-  {"id": "bed-shelf", "piece": "dresser", "role": "container", "put": {"in": "zone:B", "against": "s", "along": 0.95}, "owner": "Dyes-Her-Hands", "contents": "household", "lock": 0, "why": "clothes, not one of them red"},
-  {"id": "bed-shelf-holds", "role": "goods", "put": {"on": "bed-shelf"}, "goods": "household", "owner": "Dyes-Her-Hands", "amount": "full", "why": "linen, a cup, a candle"}
+  {
+   "id": "pot-frame",
+   "piece": "pot frame",
+   "role": "store",
+   "put": {
+    "middle": "fire",
+    "faces": "e"
+   },
+   "why": "the pot hangs from its hooks",
+   "pose": [
+    -4.06,
+    0.0,
+    0.15,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnPotFrame"
+  },
+  {
+   "id": "fire-iron-cooking-pot",
+   "piece": "iron cooking pot",
+   "role": "station",
+   "put": {
+    "on": "pot-frame"
+   },
+   "user": "Dyes-Her-Hands",
+   "serves": [
+    "room-homedyer"
+   ],
+   "must": true,
+   "why": "food, and marked so",
+   "pose": [
+    -4.06,
+    -0.0,
+    0.606,
+    1.5708
+   ],
+   "form": "Skyrim.esm:1010B3"
+  },
+  {
+   "id": "cook-side-short-firewood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "in": "cook side",
+    "against": "n",
+    "along": 0.5
+   },
+   "why": "a good deal goes under the vat",
+   "pose": [
+    -3.5,
+    1.192,
+    0.0,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "wet-cloth-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "height": 1.6,
+    "hung": "n",
+    "along": 0.71
+   },
+   "goods": "clothes",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "red, dripping",
+   "pose": [
+    1.738,
+    1.298,
+    1.25,
+    0.0
+   ]
+  },
+  {
+   "id": "wet-cloth-goods-2",
+   "role": "goods",
+   "put": {
+    "in": "eating table",
+    "height": 1.6,
+    "hung": "s",
+    "along": 0.5
+   },
+   "goods": "clothes",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "a second time through",
+   "pose": [
+    1.8,
+    -1.298,
+    1.25,
+    3.1416
+   ]
+  },
+  {
+   "id": "vat-side-small-low-shelf",
+   "piece": "cloth counter",
+   "role": "store",
+   "put": {
+    "middle": "eating table",
+    "faces": "e",
+    "by": [
+     -0.4,
+     0
+    ]
+   },
+   "serves": [
+    "room-homedyer"
+   ],
+   "must": true,
+   "why": "what is dry and dyed, for sale",
+   "pose": [
+    1.4,
+    0.6,
+    0.0,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnClothCounter"
+  },
+  {
+   "id": "vat-side-small-low-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "vat-side-small-low-shelf"
+   },
+   "goods": "for sale",
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "shirts and gowns folded by colour, a hood on top, gloves"
+  },
+  {
+   "id": "vat-side-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.71
+   },
+   "goods": "household",
+   "wide": 0.5,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "for the drain",
+   "pose": [
+    4.358,
+    -0.508,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "vat-side-goods-2",
+   "role": "goods",
+   "put": {
+    "in": "zone:A",
+    "height": 1.5,
+    "hung": "e",
+    "along": 0.79
+   },
+   "goods": "tools",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "paddles, each a colour",
+   "pose": [
+    4.577,
+    -0.557,
+    1.15,
+    4.7124
+   ]
+  },
+  {
+   "id": "berth-narrow-bed",
+   "piece": "narrow bed",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.0,
+    "berth": "berth"
+   },
+   "user": "Dyes-Her-Hands",
+   "serves": [
+    "room-homedyer"
+   ],
+   "must": true,
+   "why": "red finger marks on the post",
+   "pose": [
+    -4.157,
+    -0.295,
+    3.4,
+    3.1416
+   ],
+   "form": "ware:NarrowBed"
+  },
+  {
+   "id": "bed-side-small-rug",
+   "piece": "rush floor mat",
+   "role": "dressing",
+   "put": {
+    "middle": "bed side",
+    "faces": "e"
+   },
+   "why": "her first good red",
+   "pose": [
+    -3.6,
+    -0.403,
+    3.4,
+    1.5708
+   ],
+   "form": "made:gideon:GidFurnRushFloorMat"
+  },
+  {
+   "id": "own-things-household-chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.86
+   },
+   "owner": "Dyes-Her-Hands",
+   "lock": 0,
+   "contents": "household",
+   "why": "clothes, none of them white",
+   "pose": [
+    6.881,
+    -0.377,
+    3.4,
+    4.7124
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "own-things-cloak-pegs",
+   "piece": "rush wall mat",
+   "role": "dressing",
+   "put": {
+    "in": "zone:B",
+    "height": 1.05,
+    "hung": "s",
+    "along": 0.79
+   },
+   "why": "plaited rush against the damp",
+   "pose": [
+    -1.882,
+    -1.336,
+    3.884,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRushWallMat"
+  },
+  {
+   "id": "colour-samples-end-table",
+   "piece": "end table",
+   "role": "container",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.43
+   },
+   "owner": "Dyes-Her-Hands",
+   "lock": 0,
+   "contents": "household",
+   "serves": [
+    "room-homedyer"
+   ],
+   "must": true,
+   "why": "for bowls of colour in order, light to dark",
+   "pose": [
+    6.731,
+    0.589,
+    3.4,
+    4.7124
+   ],
+   "form": "Skyrim.esm:024CA6"
+  },
+  {
+   "id": "colour-samples-end-table-holds",
+   "role": "goods",
+   "put": {
+    "on": "colour-samples-end-table"
+   },
+   "goods": "for sale",
+   "owner": "Dyes-Her-Hands",
+   "amount": "some",
+   "why": "bowls of colour in order, light to dark"
+  },
+  {
+   "id": "colour-samples-goods",
+   "role": "goods",
+   "put": {
+    "in": "colour samples",
+    "height": 1.6,
+    "hung": "s",
+    "along": 1
+   },
+   "goods": "for sale",
+   "wide": 0.6,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "skeins, light to dark",
+   "pose": [
+    -0.99,
+    -1.368,
+    4.65,
+    3.1416
+   ]
+  },
+  {
+   "id": "mordant-jars-mid-shelf",
+   "piece": "peg shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "height": 1.35,
+    "hung": "n",
+    "along": 0.64
+   },
+   "why": "out of reach of anyone's children",
+   "pose": [
+    1.896,
+    1.262,
+    4.62,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnPegShelf"
+  },
+  {
+   "id": "mordant-jars-mid-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "mordant-jars-mid-shelf"
+   },
+   "goods": "stores",
+   "owner": "Dyes-Her-Hands",
+   "amount": "some",
+   "why": "jars of alum and iron, sealed"
+  },
+  {
+   "id": "mordant-jars-tall-jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.57
+   },
+   "why": "stale, on purpose",
+   "pose": [
+    2.481,
+    1.049,
+    3.4,
+    6.2463
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "madder-and-weld-goods",
+   "role": "goods",
+   "put": {
+    "in": "zone:B",
+    "against": "e",
+    "along": 0.0
+   },
+   "goods": "stores",
+   "wide": 0.6,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "roots and yellow stalks, dry",
+   "pose": [
+    6.888,
+    1.37,
+    3.4,
+    4.7124
+   ]
+  },
+  {
+   "id": "madder-and-weld-wide-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "in": "madder and weld",
+    "against": "s",
+    "along": 0
+   },
+   "why": "ground",
+   "pose": [
+    4.223,
+    -1.15,
+    3.4,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "drying-loft-goods",
+   "role": "goods",
+   "put": {
+    "in": "drying loft",
+    "height": 1.6,
+    "hung": "e",
+    "along": 0.5
+   },
+   "goods": "clothes",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "red",
+   "pose": [
+    7.098,
+    0.3,
+    4.65,
+    4.7124
+   ]
+  },
+  {
+   "id": "drying-loft-goods-2",
+   "role": "goods",
+   "put": {
+    "in": "zone:B",
+    "height": 1.6,
+    "hung": "w",
+    "along": 0.36
+   },
+   "goods": "clothes",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "yellow",
+   "pose": [
+    -4.578,
+    -0.237,
+    4.65,
+    1.5708
+   ]
+  },
+  {
+   "id": "drying-loft-goods-3",
+   "role": "goods",
+   "put": {
+    "in": "zone:B",
+    "height": 1.6,
+    "hung": "w",
+    "along": 1.0
+   },
+   "goods": "clothes",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "a mistake, and rather good",
+   "pose": [
+    -4.578,
+    0.89,
+    4.65,
+    1.5708
+   ]
+  },
+  {
+   "id": "drying-loft-goods-4",
+   "role": "goods",
+   "put": {
+    "in": "drying loft",
+    "against": "n",
+    "along": 0.75
+   },
+   "goods": "household",
+   "wide": 1.2,
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "pegs and poles",
+   "pose": [
+    5.97,
+    1.278,
+    3.4,
+    0.3821
+   ]
+  },
+  {
+   "id": "wall-tapestry-1",
+   "piece": "tapestry",
+   "role": "dressing",
+   "why": "every red she can make",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.4,
+    "height": 1.55
+   },
+   "pose": [
+    -0.29,
+    1.429,
+    3.919,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F4C"
+  },
+  {
+   "id": "wall-small-hanging-3",
+   "piece": "red wall cloth",
+   "role": "dressing",
+   "why": "town wool, its border faded where the sun reaches it",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.7,
+    "height": 1.05
+   },
+   "pose": [
+    -1.643,
+    -1.323,
+    0.532,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnRedWallCloth"
+  },
+  {
+   "id": "wall-goods-5",
+   "role": "goods",
+   "goods": "tools",
+   "amount": "full",
+   "wide": 1.0,
+   "owner": "Dyes-Her-Hands",
+   "why": "tongs",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.4,
+    "height": 1.5
+   },
+   "pose": [
+    -1.31,
+    1.298,
+    1.15,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-small-hanging-7",
+   "piece": "striped wall cloth",
+   "role": "dressing",
+   "why": "over a crack in the plaster",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.5,
+    "height": 1.05
+   },
+   "pose": [
+    1.273,
+    -1.323,
+    3.952,
+    3.1416
+   ],
+   "form": "made:gideon:GidFurnStripedWallCloth"
+  },
+  {
+   "id": "mordant-jars-lamp",
+   "role": "light",
+   "why": "so that this place can be used after dark",
+   "piece": "wall candle",
+   "put": {
+    "height": 1.75,
+    "in": "mordant jars",
+    "hung": "n",
+    "along": 0.95
+   },
+   "pose": [
+    4.377,
+    1.358,
+    4.84,
+    0.0
+   ],
+   "form": "Skyrim.esm:05D6E4"
+  },
+  {
+   "id": "own-dye-vat",
+   "piece": "dye vat",
+   "role": "station",
+   "why": "the red vat, a length half wrung over its bar",
+   "user": "Dyes-Her-Hands",
+   "put": {
+    "in": "zone:B",
+    "against": "n",
+    "along": 0.88
+   },
+   "pose": [
+    4.12,
+    1.004,
+    3.4,
+    0.0
+   ],
+   "form": "made:gideon:GidFurnDyeVat"
+  },
+  {
+   "id": "sale-rack",
+   "piece": "cloth rack",
+   "role": "store",
+   "put": {
+    "in": "wet cloth",
+    "against": "e",
+    "along": 0.8
+   },
+   "why": "what was fetched out this morning"
+  },
+  {
+   "id": "sale-shelf",
+   "piece": "open shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "against": "s",
+    "along": 0.1
+   },
+   "why": "hoods and shirts, by colour"
+  },
+  {
+   "id": "sale-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "sale-shelf"
+   },
+   "goods": "for sale",
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "shirts, hats, robes, gloves"
+  },
+  {
+   "id": "loft-rack",
+   "piece": "cloth rack",
+   "role": "store",
+   "put": {
+    "in": "drying loft",
+    "against": "e",
+    "along": 0.5
+   },
+   "why": "cloth in the draught"
+  },
+  {
+   "id": "root-shelf",
+   "piece": "open shelf",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0.4
+   },
+   "why": "madder, weld, oak gall"
+  },
+  {
+   "id": "root-shelf-holds",
+   "role": "goods",
+   "put": {
+    "on": "root-shelf"
+   },
+   "goods": "stores",
+   "owner": "Dyes-Her-Hands",
+   "amount": "full",
+   "why": "roots, bark, jars, flowers"
+  },
+  {
+   "id": "more-cloth-rack",
+   "piece": "cloth rack",
+   "role": "store",
+   "why": "yesterday's red",
+   "put": {
+    "in": "zone:A",
+    "against": "n",
+    "along": 0.96
+   },
+   "pose": [
+    3.911,
+    1.013,
+    0.0,
+    0.0
+   ],
+   "form": "Valenwood.esp:03287C"
+  },
+  {
+   "id": "vat-barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "in": "vat side",
+    "against": "s",
+    "along": 0.6
+   },
+   "owner": "Dyes-Her-Hands",
+   "contents": "household",
+   "lock": 0,
+   "why": "rinsing water"
+  },
+  {
+   "id": "work-table",
+   "piece": "work table",
+   "role": "store",
+   "put": {
+    "in": "linen to dye",
+    "against": "s",
+    "along": 0.5
+   },
+   "why": "linen laid out and marked before it is dyed"
+  },
+  {
+   "id": "work-stool",
+   "piece": "turned stool",
+   "role": "seat",
+   "put": {
+    "at": "work-table",
+    "side": "front"
+   },
+   "why": "she sits to mark the linen"
+  },
+  {
+   "id": "linen-basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "against": "s",
+    "along": 0.35
+   },
+   "why": "linen brought in to be dyed"
+  },
+  {
+   "id": "ash-barrel",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.1
+   },
+   "why": "ash water for the vat"
+  },
+  {
+   "id": "alum-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "against": "e",
+    "along": 0.9
+   },
+   "why": "alum in lumps, from the coast"
+  },
+  {
+   "id": "supper-table",
+   "piece": "small table",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0.22
+   },
+   "why": "she eats upstairs, off the wet floor"
+  },
+  {
+   "id": "supper-stool",
+   "piece": "rush chair",
+   "role": "seat",
+   "put": {
+    "at": "supper-table",
+    "side": "front"
+   },
+   "why": "her own seat"
+  },
+  {
+   "id": "folded-cloth",
+   "piece": "shelf of folded cloth",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "against": "s",
+    "along": 0.62
+   },
+   "why": "finished cloth waiting to be fetched"
+  },
+  {
+   "id": "root-crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "in": "drying loft",
+    "against": "s",
+    "along": 0.5
+   },
+   "why": "madder root, dry"
+  },
+  {
+   "id": "root-basket",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "in": "drying loft",
+    "against": "n",
+    "along": 0.4
+   },
+   "why": "weld, cut last week"
+  },
+  {
+   "id": "drying-weld",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "in": "drying loft",
+    "hung": "e",
+    "along": 0.8,
+    "height": 1.7
+   },
+   "why": "hung to dry out of the steam"
+  },
+  {
+   "id": "drying-weld-2",
+   "piece": "drying frost mirriam",
+   "role": "store",
+   "put": {
+    "in": "zone:B",
+    "hung": "s",
+    "along": 0.9,
+    "height": 1.7
+   },
+   "why": "hung to dry out of the steam"
+  },
+  {
+   "id": "price-board",
+   "piece": "price board",
+   "role": "store",
+   "put": {
+    "in": "zone:A",
+    "hung": "s",
+    "along": 0.45,
+    "height": 1.5
+   },
+   "why": "what each colour costs"
+  }
  ],
- "left_free": []}
+ "left_free": []
+}
