@@ -101,3 +101,16 @@ for n, at, yaw, s, own in p.refs:
 '''
     r = subprocess.run([sys.executable, '-c', code], cwd=ROOT/'cities/fort-thornmoth/build', capture_output=True, text=True); assert r.returncode == 0, r.stderr
     open_ = {k: float(v) for k, v in (l.split() for l in r.stdout.splitlines() if l.startswith('Cliff'))}; assert len(open_) == 10 and not {k: v for k, v in open_.items() if v > 1.}, open_
+
+
+def test_a_towers_room_is_solid_where_its_wall_is_drawn():
+    """The walls lean in and their solids did not: on the wall walk a body went half a metre into the stone of each tower's room."""
+    import crown
+    for fn, k in ((crown.legion, 0), (crown.watch, 1), (crown.broken, 2), (crown.signal, 3)):
+        m = fn(); T = np.concatenate([np.asarray(q[0], float).reshape(-1, 3, 3) for v in m.parts.values() for q in v]); z = T[:, :, 2]
+        n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); a = np.linalg.norm(n, axis=1)/2; c = crown.AT[k]
+        low = (z.min(1) < crown.WALK+.2) & (z.max(1) > crown.WALK+.5) & (z.max(1) < crown.WALK+2.7) & (a > .2) & (np.abs(n[:, 2]) < .02*a*2)
+        d = np.abs(T[low].mean(1)[:, :2]-c).max(1); seen = d[d < 2.4].min()          # the room's drawn wall, from the tower's middle
+        for b in m.boxes:
+            if abs(b[4]-1.) < 1e-6 and b[2]-b[5]/2 < crown.WALK+.01 and b[2]+b[5]/2 > crown.WALK+1:
+                far = np.abs(np.array(b[:2])-c).max(); assert abs(far-.5-seen) < .12, (fn.__name__, round(far-.5, 2), round(seen, 2))

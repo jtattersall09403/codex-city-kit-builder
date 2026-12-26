@@ -26,9 +26,9 @@ def shaft2(m, k0, top, taper, r, slits=(), lit=(), rough=None, open_=False, crow
             for h0, h1 in zip(H, H[1:]): panel(m, f, 'bond', hs+p, h0, h1, u0, u1, tint)
             if rough is not None: panel(m, f, 'rubble', hs, cutz, f.H, u0, u1, lambda V: tint(V)*np.array([1.2, 1.1, .95]))
         [fill(m, f, x, tint) for x in p]; quoins(m, f, (0, 1), 3., cutz if rough is not None else f.H, r); panel(m, g, 'bond', gh, tint=lambda V: np.full((len(V), 3), .62))
-        L = 2*hw
-        for x0, x1, z0, z1 in (((0, s-.49, WALK, zc), (s+.49, f.L, WALK, zc), (s-.49, s+.49, WALK+2.0, zc)) if k in D else ((0, f.L, WALK, zc),)):
-            if x1-x0 > .05 and z1-z0 > .05: mid = f.at((x0+x1)/2, 0)[:2]-f.out[:2]*(.5+LEAN); m.solid((*mid, (z0+z1)/2), (x1-x0, 1.0, z1-z0), math.atan2(e[1], e[0]))
+        o0, o1 = f.L/2-hw, f.L/2+hw          # as wide, and as far in, as the leaning wall is drawn at the walk: the room's solid is its seen wall
+        for x0, x1, z0, z1 in (((o0, s-.49, WALK, zc), (s+.49, o1, WALK, zc), (s-.49, s+.49, WALK+2.0, zc)) if k in D else ((o0, o1, WALK, zc),)):
+            if x1-x0 > .05 and z1-z0 > .05: mid = f.at((x0+x1)/2, 0)[:2]-f.out[:2]*(HALF-hw+.5); m.solid((*mid, (z0+z1)/2), (x1-x0, 1.0, z1-z0), math.atan2(e[1], e[0]))
     m.poly('ashlar', np.column_stack((I, np.full(4, WALK))), None, .78); m.solid((*c, (FOOT+WALK)/2), (2*hw+.2, 2*hw+.2, WALK-FOOT))
     if not open_: m.quad('spar', *[(*I[i], zc) for i in (3, 2, 1, 0)], [(0, 0), (2.2, 0), (2.2, .24), (0, .24)], .5); m.solid((*c, (zc+top)/2), (2*hw, 2*hw, top-zc))
     return t
