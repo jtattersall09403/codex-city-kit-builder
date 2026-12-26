@@ -1,0 +1,417 @@
+{
+ "made_at": "196cbeb1ddb3d1d7ff2f7211c1171fee324f42c7",
+ "files": {
+  "LOD/meshes/Argonia/Highwater/ARGHigBoatBed_lod_0.nif": {
+   "bytes": 7467,
+   "sha256": "540f96c51fa839e99eec69b5f14b18ac77d4e230dac37426be829e373c524697"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigCane_lod_0.nif": {
+   "bytes": 1144,
+   "sha256": "82137638d7eab2c20b3a333cd15d14dcdbcfa618b63b0be3ae50aa9d6ec40ddb"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigFlower_lod_0.nif": {
+   "bytes": 41613,
+   "sha256": "80e033724ceba5babed5ca12257631bccbec85e4c25533b136508e594b49f6f6"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigHole_lod_0.nif": {
+   "bytes": 4971,
+   "sha256": "b08d9e40ed3bd4e4836e17f55c0d15130f5949102ece86b97f0bade6526e8ee2"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf1_lod_0.nif": {
+   "bytes": 24526,
+   "sha256": "c0b4b02e7e88e67566662d0d706e4ec1d357e20135402fc757a36621eb845f06"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf2_lod_0.nif": {
+   "bytes": 23486,
+   "sha256": "68f6fe478812ba4701b6cfe75498f909baef7852af8e70c0164527bcf5a2a079"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf3_lod_0.nif": {
+   "bytes": 24222,
+   "sha256": "2155f6a3eebbdf7a52c9ce34ae786d2c471b3779f04db27521c59a15c06b3048"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf4_lod_0.nif": {
+   "bytes": 25962,
+   "sha256": "d2fc27c52efdfc1ead1b080e365972d460579b6000603617b8c066657432f8c7"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf5_lod_0.nif": {
+   "bytes": 25394,
+   "sha256": "f632b037df98810f9de4363f623ee91771867ac213ac05a972c09a72595cda39"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf6_lod_0.nif": {
+   "bytes": 24086,
+   "sha256": "c23e8c86893f0238f0531041630e06df7051fd4f382dcf49a12702d18028c756"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf7_lod_0.nif": {
+   "bytes": 26010,
+   "sha256": "ab3a0371cdefbb9e450847b9cf01600ebc57f4aa1bc11d94e57bca58396ae83f"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf8_lod_0.nif": {
+   "bytes": 25538,
+   "sha256": "873004a7dacbae7889a393376a7559d6c8d1f6a33fdf0c1f4c731455e67a4dc3"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigLeaf9_lod_0.nif": {
+   "bytes": 23042,
+   "sha256": "0a330b077c544b0c707396c918683d9a9ef5451a470a057d6bc6e605b4b7cc3b"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigMoss9_lod_0.nif": {
+   "bytes": 12088,
+   "sha256": "d969e99b8f43036d6d8c1f3930370179a5908a6ac34808855da182a8dd3a9586"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk1_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "40e3a2bcaec74dfb8637d45b4f48099b4e150b79b1e94e9efe3c2d5655e732f6"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk2_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "185672fafab7c65ed3f1b29f96d4df9946384074a4fb321e219a67430ca605db"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk3_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "fa8e3b7d0615f573ca2c0581db627979a869a6b1bd6a0ea28992e8befe270917"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk4_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "9e4eb0e31c8143591b935d5885b2bc5cdc02c58f5f1207b39b16731ae66fcdb3"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk5_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "96f1cb6517b69e9dc5db37f82c616cf911a22570aa452b707aeb1af1d1f0a6d9"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk6_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "32d57149af316a7ac64a64e445bd7bbd0332d172e3f268b8b96efaa8248dda41"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk7_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "c66b86e78614a706a63bb9e9b7218f02af4a3426b686222e70fcaba8b28fccdf"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk8_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "4c2e2be1863199541c26c0f39746cec440be0c529318d168c70fe12fe778f52e"
+  },
+  "LOD/meshes/Argonia/Highwater/ARGHigStalk9_lod_0.nif": {
+   "bytes": 3617,
+   "sha256": "2887a2296d57b255b276c85dc09f68477e3a7c29fe769a11c119a0411e9e6ecc"
+  },
+  "meshes/Argonia/Highwater/ARGHigBoatBed.nif": {
+   "bytes": 296675,
+   "sha256": "1be47183afe77a540c1c492b2a0c2cc8baa51df59413afcb5c6311fd1456ea7e"
+  },
+  "meshes/Argonia/Highwater/ARGHigBundles.nif": {
+   "bytes": 114538,
+   "sha256": "19f71ae2fba6aeddefae8a54bc163b6a9f34a48da06691bf592017f513b2fcaf"
+  },
+  "meshes/Argonia/Highwater/ARGHigCane.nif": {
+   "bytes": 10934,
+   "sha256": "0a169f036c261b09d7cfb57221a8662fde4f735e37f4941525bcff2a352b8e90"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveBoards.nif": {
+   "bytes": 52493,
+   "sha256": "7a8baa9377bc9f666efe6d6ebc76f9fc463ea90cb9c9297c6fe295436e9a116d"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveDark.nif": {
+   "bytes": 1360,
+   "sha256": "d90f5ce79017afa9063d1e25dd92f3b1c2440b6858032b1a47125f094ad1ce6f"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveDrops.nif": {
+   "bytes": 294854,
+   "sha256": "5be10b485fcc7fa62101552321be1df52346229810f27c8596adeb0942d4e840"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveLine.nif": {
+   "bytes": 2514,
+   "sha256": "e53dae1a62d4b325935c8d105862130d6cae05f296f35afb045967c594e9ea91"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveMoss.nif": {
+   "bytes": 131740,
+   "sha256": "8c0dbecf08fc05284856e9409ad9eea24100a8de7b58f69b5703d570242c79b8"
+  },
+  "meshes/Argonia/Highwater/ARGHigCavePads.nif": {
+   "bytes": 977752,
+   "sha256": "4557803ee308ace7a2497973a34b757f0cc8539319edea7fc483cc252b7f8344"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveStalks.nif": {
+   "bytes": 291934,
+   "sha256": "78bf3142bb6eb70e6827a1a01ca9c0e4a705f57a70b67a51a4a3061802fb70cd"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveStones.nif": {
+   "bytes": 820528,
+   "sha256": "6955f55c846d28d84698518e8a95ab34fbe1193f49013963b31273c1ec3f2efd"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveThroat.nif": {
+   "bytes": 320496,
+   "sha256": "74bb8dedf16681791a701665b5bdb224b3d9bc689d2699d2f550669d00523093"
+  },
+  "meshes/Argonia/Highwater/ARGHigCaveWeed.nif": {
+   "bytes": 66189,
+   "sha256": "e43d8f492bb05b026d243f1407d7a9b003e1cd9e672566a057bdd0ea7cd9daa1"
+  },
+  "meshes/Argonia/Highwater/ARGHigCavern.nif": {
+   "bytes": 2130285,
+   "sha256": "0886578bd3e4a803e355f9ab727dddfe2b1a7d07558e5feac3bc32fe8836f411"
+  },
+  "meshes/Argonia/Highwater/ARGHigCradle.nif": {
+   "bytes": 16996,
+   "sha256": "a6b8ca7d22e826f9d06f6559732d529e78b8e5c0b49d5abca8d34cce949059a9"
+  },
+  "meshes/Argonia/Highwater/ARGHigFireside.nif": {
+   "bytes": 42696,
+   "sha256": "1fb63aac9c2137af922d5753d93c5bc2940010e270e189fcc05eded52afe459f"
+  },
+  "meshes/Argonia/Highwater/ARGHigFloatHouse.nif": {
+   "bytes": 585299,
+   "sha256": "f54c24358e54e41a05a365031b75e0a79404e5f37f1d3bd616b0bdd034868468"
+  },
+  "meshes/Argonia/Highwater/ARGHigFloats.nif": {
+   "bytes": 13991,
+   "sha256": "f0d2122f1fa150dab0b40cdb9e0ea9730f7a8e8961266bf9984c4add8c22f898"
+  },
+  "meshes/Argonia/Highwater/ARGHigFlower.nif": {
+   "bytes": 922177,
+   "sha256": "dc170960c1b9b3a6fde607307f0629359f7364e9e41bad5c36f88e3f3996356d"
+  },
+  "meshes/Argonia/Highwater/ARGHigGutting.nif": {
+   "bytes": 15011,
+   "sha256": "4a4e7fb67055c44084c005a6a9a9f89d8a88282fbe1ca58e4fe5636e9ff07135"
+  },
+  "meshes/Argonia/Highwater/ARGHigHole.nif": {
+   "bytes": 745454,
+   "sha256": "743e3c6038582acd7fc9a0ef94589467738cdc34b8a7b43865e9f35564503399"
+  },
+  "meshes/Argonia/Highwater/ARGHigHoleDark.nif": {
+   "bytes": 1360,
+   "sha256": "65e568ceaf6089ffe0f05e964a0210a61fe2290c7e202ac0fdae12094cf49201"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf1.nif": {
+   "bytes": 461835,
+   "sha256": "1163f3576b54850dc588a5f66f485088d417d6b100145a5aa699e82f7c4a01c5"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf2.nif": {
+   "bytes": 455487,
+   "sha256": "79efb9341f0087643947e05bd7ce063cb69913def7403214e415e801f631e6d5"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf3.nif": {
+   "bytes": 462269,
+   "sha256": "873b829ab5acb487ce1d122daa849391ffa9aee000d4318febc87e70ce792e58"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf4.nif": {
+   "bytes": 490207,
+   "sha256": "b5c36083232f5c15f189012a13540f5f8694eb0e726ccb88f22882d81c37fa85"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf5.nif": {
+   "bytes": 478069,
+   "sha256": "731269c36f29c6cd3e49645336832b77b69dde55671781497b07ec1b3ed80806"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf6.nif": {
+   "bytes": 477889,
+   "sha256": "4bca8b58f1c00c77a94862077902a692abea36db840a9884d4b2525d5eebb3e0"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf7.nif": {
+   "bytes": 478709,
+   "sha256": "a387941f1b6eb29da5e66bcbc93e9fc98d491a2599c5dc2ff5fe15e840b6ff91"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf8.nif": {
+   "bytes": 478803,
+   "sha256": "af6c32a56736634538bbef071af002c510364e172e0a53c66824ce42a8d58478"
+  },
+  "meshes/Argonia/Highwater/ARGHigLeaf9.nif": {
+   "bytes": 457299,
+   "sha256": "b0f8c0b6bbd62e7e44bf8a34b51e0d42e68dc5555b58daa2533ae3a9fbfd47c7"
+  },
+  "meshes/Argonia/Highwater/ARGHigMoss9.nif": {
+   "bytes": 104823,
+   "sha256": "ba9d28efb2ff93be36f72f61da1f3790a670e8559b2033221b50e5600890a858"
+  },
+  "meshes/Argonia/Highwater/ARGHigNetStand.nif": {
+   "bytes": 41709,
+   "sha256": "74a212c34866d7c34f31395cb98861bc4714c3146f63089316a3ea9ebb70a9ed"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks12.nif": {
+   "bytes": 77569,
+   "sha256": "37d891815f9d4eac88e28dfd4da142eaaf082098c6f5fc0f7602bc4bd6d53983"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks23.nif": {
+   "bytes": 77569,
+   "sha256": "43d90fed4d910b03fea8661e865a39a2939ffc818a219a7bf9b29464ee50d6ed"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks45.nif": {
+   "bytes": 83889,
+   "sha256": "cddca6b5dd5430c4f60eb9633138d4ffa82293bd238376958e7169459a9bc02f"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks56.nif": {
+   "bytes": 83889,
+   "sha256": "219325ed9ad3ac9341c1e3a318b38dfa22dcd53d0e39677af1e0d8b7161e9a57"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks67.nif": {
+   "bytes": 80729,
+   "sha256": "0bebb2e85b75e9a7ce9b35a2f100df0b039fc303dcadb016721e524d6054503c"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks78.nif": {
+   "bytes": 80729,
+   "sha256": "03cbbabecef0fae6213ad2d4e3fea6f9c8edc8ea36da08f64a6f7a3faaa96dbb"
+  },
+  "meshes/Argonia/Highwater/ARGHigPlanks89.nif": {
+   "bytes": 77569,
+   "sha256": "1a85605a662433d5d28a345dddc38db5e61daa57d23842e5144f57f35fa08f37"
+  },
+  "meshes/Argonia/Highwater/ARGHigShrinePost.nif": {
+   "bytes": 157938,
+   "sha256": "e150ac4adb2d11485d2bd87f406cb436dc47803b7f34e12a4b66bb280bfea81c"
+  },
+  "meshes/Argonia/Highwater/ARGHigSmokeRack.nif": {
+   "bytes": 108597,
+   "sha256": "c2bd16a1527d24c4f4e3e62fdca84a8f481522b21332e4ef05bef5c79dd55329"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk1.nif": {
+   "bytes": 104159,
+   "sha256": "dd269a4332757cddbead9fcecd701744c52c627f2f69289e14a57092ec8ae3cc"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk2.nif": {
+   "bytes": 117141,
+   "sha256": "e27f01d1add40cc56cee45bf6d20705d473b72eb6897fbc02efd75f3fc29ec0f"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk3.nif": {
+   "bytes": 104189,
+   "sha256": "c24b104e4c63ba64d75b0fb1993d3d5b921cda0102f2dc495d6e71383b5abb4e"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk4.nif": {
+   "bytes": 85187,
+   "sha256": "88d15738ef9b3d32e139100c6908840e176a146680c53df240338bef7495ad96"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk5.nif": {
+   "bytes": 92897,
+   "sha256": "a2659929b25189818f7ea36d3e9c5efe7839dbb702b23a44e0bb828432f321b4"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk6.nif": {
+   "bytes": 109097,
+   "sha256": "1e51a717c056944bcc9384a8b0020bc9ee2403fef9273efa1fa7dc4dd164079e"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk7.nif": {
+   "bytes": 94557,
+   "sha256": "8cce6c6dc02372f2d2fb913df5a52341ef91407fdf370e772bef43fde656c05d"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk8.nif": {
+   "bytes": 101917,
+   "sha256": "3b962cc915c0d7518f4bfc2a665938b338bcfc7ea55199fad1de747e7f53dce4"
+  },
+  "meshes/Argonia/Highwater/ARGHigStalk9.nif": {
+   "bytes": 119847,
+   "sha256": "e17d676e40599ef1d68e0276dd5f9151fd9254e15ec4d77491dcad862143fdd0"
+  },
+  "meshes/Argonia/Highwater/ARGHigTreads2.nif": {
+   "bytes": 181192,
+   "sha256": "2dcb94fb40361c0d7cb2bd0edc8d16f410ded9823071329f19876c6ed207ba35"
+  },
+  "meshes/Argonia/Highwater/ARGHigTreads9.nif": {
+   "bytes": 68708,
+   "sha256": "1cdb19d4460c3acb26f3fa544b131b10bc829983b50e15da766a3ccad69d9b95"
+  },
+  "textures/Argonia/Highwater/HigFlow.dds": {
+   "bytes": 2796344,
+   "sha256": "ced44a6caa01fb39a64ffa5a8cc832876959f2704db33d8c40e4166b9c0d5651"
+  },
+  "textures/Argonia/Highwater/HigFlow_n.dds": {
+   "bytes": 5592560,
+   "sha256": "d0c34dde361191cf7f7ec0462faf971f31d4f0d89772dcb226c5db06a403c3c4"
+  },
+  "textures/Argonia/Highwater/HigHorn.dds": {
+   "bytes": 2796344,
+   "sha256": "cebecef5c767d04eed7d69b31544cb6a5f8baceb4b42d07a1e7a74014be515fa"
+  },
+  "textures/Argonia/Highwater/HigHorn_n.dds": {
+   "bytes": 5592560,
+   "sha256": "ab5f240ea2ea11bbfe7676af6ce2c173a621de864301ba2c7a31a6666796e60e"
+  },
+  "textures/Argonia/Highwater/HigLeaf.dds": {
+   "bytes": 2796344,
+   "sha256": "ce45a6f69839ad15f0ffc13687415176b2f319747f56a3335118973a51535d20"
+  },
+  "textures/Argonia/Highwater/HigLeafB.dds": {
+   "bytes": 2796344,
+   "sha256": "86c709218cd7c506be91b04b680b9bd42fd6ae5d5085ac15060fa459a4001b71"
+  },
+  "textures/Argonia/Highwater/HigLeafB_n.dds": {
+   "bytes": 5592560,
+   "sha256": "c5c09d54b97e418da6b3e885f804ad6c7a78c92cfb9b4ad62cb85d1c56316720"
+  },
+  "textures/Argonia/Highwater/HigLeaf_n.dds": {
+   "bytes": 5592560,
+   "sha256": "aa2cb4bbdaa9c458df2b83d430ae7777483ff2c24516975e1589e684f606c040"
+  },
+  "textures/Argonia/Highwater/HigMoss.dds": {
+   "bytes": 5592560,
+   "sha256": "00c4edabd00baf64505c62b2e17ad5d1d5b9ce51473ae32c9115196caec6987c"
+  },
+  "textures/Argonia/Highwater/HigMoss_n.dds": {
+   "bytes": 5592560,
+   "sha256": "343447b3b5706ec4c0f17f1e35e7e439245cd35fd5c42ab9d78a096408dbafc2"
+  },
+  "textures/Argonia/Highwater/HigPetal.dds": {
+   "bytes": 2796344,
+   "sha256": "d1fdbae3bfb69cedbaeefdac4aa4b27fc46ad577941f1e8e2f2d51d56b69179a"
+  },
+  "textures/Argonia/Highwater/HigPetalB.dds": {
+   "bytes": 2796344,
+   "sha256": "95567604f7149d637ae9b9c81b96523995fefb6205cb17e26ade33b6cf283490"
+  },
+  "textures/Argonia/Highwater/HigPetalB_g.dds": {
+   "bytes": 2796344,
+   "sha256": "afd69077a965ada1f55db5cf18965c44cdbcc92ec4b54968a45d09efc751df9c"
+  },
+  "textures/Argonia/Highwater/HigPetalB_n.dds": {
+   "bytes": 5592560,
+   "sha256": "65f3fb3ab759472b455d41cbb85ee41b0cd1d99220f97193f90b75390dbc397c"
+  },
+  "textures/Argonia/Highwater/HigPetal_g.dds": {
+   "bytes": 2796344,
+   "sha256": "6448029d1aad84b744524d43abae53cdd45a10a0a9c21887103be355ce0a2b89"
+  },
+  "textures/Argonia/Highwater/HigPetal_n.dds": {
+   "bytes": 5592560,
+   "sha256": "ad8dd15cb2af24aae6844fbe013b80e1d894993a66d574bc338f368828d9f390"
+  },
+  "textures/Argonia/Highwater/HigRim.dds": {
+   "bytes": 2796344,
+   "sha256": "07532defd3b52c3b22d1ef0f74758c7617276341f0c7f65689511ae8c1be49ea"
+  },
+  "textures/Argonia/Highwater/HigRim_n.dds": {
+   "bytes": 5592560,
+   "sha256": "7337ac3b3812aaa0b4473bbb451837ecf32c792d8072d7edc5159b8ede54fb51"
+  },
+  "textures/Argonia/Highwater/HigRock.dds": {
+   "bytes": 2796344,
+   "sha256": "bb604f2af5bfe446dc7a610ab216422d6ac476109f7a69711d5634ca1bd7f26b"
+  },
+  "textures/Argonia/Highwater/HigRock_n.dds": {
+   "bytes": 5592560,
+   "sha256": "f40328a6ff01e3af25275870c47f50f4e9eadf2d7619c348fa71f88114fa1a7b"
+  },
+  "textures/Argonia/Highwater/HigShingle.dds": {
+   "bytes": 2796344,
+   "sha256": "de484b988b1f78275ca1be531324a23eb87a0eed00d4f25badeb5e30351917f3"
+  },
+  "textures/Argonia/Highwater/HigShingle_n.dds": {
+   "bytes": 5592560,
+   "sha256": "5a36c53017b90462132dfc4df606aa3f5e801b718411c4c7cb9e8c7ca9da1b90"
+  },
+  "textures/Argonia/Highwater/HigSkirt.dds": {
+   "bytes": 2796344,
+   "sha256": "fad8bbad80b63c1f98c3a4bd1512b96b6cf2ffefc94a649c5a831567481f4d6d"
+  },
+  "textures/Argonia/Highwater/HigSkirt_n.dds": {
+   "bytes": 5592560,
+   "sha256": "4ecc45c6b38cd67aaa9273e349b1bb0068227cd9276d5a23908fbae68b69f2f8"
+  },
+  "textures/Argonia/Highwater/HigUnder.dds": {
+   "bytes": 2796344,
+   "sha256": "7fe1a515436a81b4aa5bdf895dcf341d6d8fdb56e74059b42179437a99849d4c"
+  },
+  "textures/Argonia/Highwater/HigUnder_g.dds": {
+   "bytes": 2796344,
+   "sha256": "e6b6b8bc5232f59b11f18ea228bf487297c30fbdea8ce2357a42d4aea42e9aa1"
+  },
+  "textures/Argonia/Highwater/HigUnder_n.dds": {
+   "bytes": 5592560,
+   "sha256": "8d350990a488cae5ffdcf7bc4bcb1b87794f48901f362de3aeeb874864c22c4a"
+  }
+ }
+}
