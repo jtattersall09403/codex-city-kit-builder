@@ -287,11 +287,14 @@ def carpet(w=1.2, h=1.9, seed=0):
 
 
 def ropes(seed=0):
-    """Two coils of rope on pegs, one below the other's shoulder."""
-    m = Mesh(); A = np.linspace(0, math.tau, 15); O = np.stack([np.sin(A), 0*A, np.cos(A)*1.15-.10*np.cos(2*A)], -1)          # a hank hangs a little longer than it is wide
-    for x, z, r in ((-.27, .62, .23), (.30, .50, .28)):
-        peg(m, x, z+r*1.02, .2); q = np.array([(.040, -.015), (.026, -.088), (0, -.058), (-.026, -.088), (-.040, -.015)])          # two turns side by side, their backs to the wall
-        G = O[:, None]*(r+q[None, :, :1])+np.array([x, 0, z])+q[None, :, 1:]*np.array([0, 1., 0]); m.grid('wares', G, band('rope', A[:, None]*r, np.array([.05, .5, .95, .5, .05])[None]), np.array([.75, 1.08, .55, 1.0, .5])[None]*np.ones((15, 1)), True, False)
+    """Two hanks of rope on pegs, one below the other's shoulder: each hangs long and narrow from its peg, bound below it by turns of its own end, which is left loose."""
+    m = Mesh(); D = np.array([(1.12, 0), (1.03, .15), (.82, .18), (.62, .135), (.34, .30), (.02, .52), (-.38, .66), (-.76, .56), (-1.0, .30), (-1.09, 0)]); O = np.array([(w, 0, h) for h, w in D]+[(-w, 0, h) for h, w in D[-2::-1]]); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=1))]; n = len(O)          # its weight opens it at the foot; the binding draws it in
+    turns = np.array([(.052, -.006), (.036, -.092), (.004, -.052), (-.028, -.092), (-.044, -.006)]); out = np.gradient(O[:, [0, 2]], axis=0); out = np.stack([-out[:, 1], out[:, 0]], 1); out[[0, -1]] = 0, 1; out /= np.linalg.norm(out, axis=1, keepdims=True)          # it closes over the peg
+    for x, z, r in ((-.27, .62, .27), (.30, .50, .32)):
+        peg(m, x, z+r*1.02, .2); e = turns[None]; G = np.stack([x+r*O[:, :1]+out[:, :1]*e[..., 0], np.broadcast_to(e[..., 1], (n, 5)), z+r*O[:, 2:]+out[:, 1:]*e[..., 0]], -1)
+        m.grid('wares', G, band('rope', run[:, None]*r, np.array([.05, .5, .95, .5, .05])[None]), np.array([.75, 1.08, .55, 1.0, .5])[None]*np.ones((n, 1)), True, False)
+        b = z+r*.62; w = .135*r+.056; B = np.linspace(0, math.pi, 5); R = np.array([[(x-w*np.cos(t), -.004-.114*np.sin(t)**.6, b+h+.006*np.cos(t)) for t in B] for h in (-.045, -.015, .015, .045)]); m.grid('wares', R, band('rope', (B*w)[None], np.array([.05, .95, .05, .95])[:, None]), np.array([.7, 1.05, .8, .95])[:, None]*np.ones((1, 5)), True, False)
+        P = np.array([(x+w*.5, -.107, b-.03), (x+w*.95, -.116, b-.15), (x+w*.6, -.106, b-r*1.0)]); [pole(m, a, c, .015, 'rope', 3, .95) for a, c in zip(P, P[1:])]
     return m
 
 

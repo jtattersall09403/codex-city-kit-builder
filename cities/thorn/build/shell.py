@@ -62,6 +62,16 @@ def doorway(m, f, d, s, kind, st):
     return o
 
 
+def leaner(m, f, s, w, base, h0, h1, tip, ground, col=1.):
+    """A lime pier against a wall, finished as a mason leaves one: a stone foot with a sloped top, and a stone head that throws the rain off. The stone is fitted after the goods are set down (`scene.fitted`)."""
+    fin(m, f, s, w, base, h0, h1, tip, col=col); at = lambda y: (y-h0)/(h1-h0); half = lambda y: w/2+(w*.36-w/2)*at(y); out = lambda y: base+(tip-base)*at(y)
+    def block(rings, tones):          # rings: (half width, how far out, height), from the foot up
+        R = [[f.at(s-a, y, -.02), f.at(s-a, y, o), f.at(s+a, y, o), f.at(s+a, y, -.02)] for a, o, y in rings]
+        for p, q, t in zip(R, R[1:], tones): [m.quad('ashlar+', p[i], p[i+1], q[i+1], q[i], None, t) for i in range(3)]
+    y = min(max(ground+.42, h0+.5), h1-.9); block([(half(h0)+.07, out(h0)+.07, h0), (half(y)+.07, out(y)+.07, y), (half(y+.09)-.01, out(y+.09)-.01, y+.09)], (.8, 1.05))
+    a, o = half(h1)+.055, tip+.075; block([(half(h1-.10)-.01, out(h1-.10)-.01, h1-.10), (a, o, h1-.03), (a, o, h1+.10), (a-.03, 0., h1+.34)], (.6, 1., 1.1))
+
+
 def lintel(m, f, s, y, w, t, out, mat, face=None, strip=None):
     a, b = s-w/2, s+w/2; q = [f.at(x, h, out) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]; k = [f.at(x, h) for x, h in ((a, y), (b, y), (b, y+t), (a, y+t))]
     m.quad(face or mat, *q, [(s % 1, strip[0]), (s % 1+w/4, strip[0]), (s % 1+w/4, strip[1]), (s % 1, strip[1])] if strip else [(0, 0), (w/2, 0), (w/2, .12), (0, .12)], 1.)
@@ -271,7 +281,7 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
             if all(o[:, 1].max() < y-.05 or o[:, 1].min() > y+.4 for o in holes): m.quad('trim', *q, [(0, a_), (L/4, a_), (L/4, b_), (0, b_)], .92)
         for s in gaps:
             if (d and abs(s-d['t']*L) < d['width']/2+.75) or r.random() < .25: continue
-            fins.append(s); fin(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, col=np.array([.62, .62, 1, 1])[:, None]*colour); g = rnd(l['id'], 'fin', f'{s:.1f}'); h_ = [f.at(s-.31, l['base']-l['floor']-.5, .42), f.at(s+.31, l['base']-l['floor']-.5, .42), f.at(s+.22, f.H-1.35, .12), f.at(s-.22, f.H-1.35, .12)]; y = g.uniform(.22, .55)
+            fins.append(s); leaner(m, f, s, .62, .42, l['base']-l['floor']-.5, f.H-1.35, .12, reach_up(f, s), col=np.array([.62, .62, 1, 1])[:, None]*colour); g = rnd(l['id'], 'fin', f'{s:.1f}'); h_ = [f.at(s-.31, l['base']-l['floor']-.5, .42), f.at(s+.31, l['base']-l['floor']-.5, .42), f.at(s+.22, f.H-1.35, .12), f.at(s-.22, f.H-1.35, .12)]; y = g.uniform(.22, .55)
             if g.random() < .6: scab(m, h_, 0, 1, y, min(.95, y+g.uniform(.9, 1.3)/(f.H-l['base']+l['floor'])), ('blob2', 'blob3')[int(g.integers(2))], bool(g.random() < .5))
     if pointed and L > 3 and sum(map(ord, l['id'])) % 3:          # floor beams come through the wall
         for y in [h*(q+1)-.05 for q in range(l['storeys']-1)]+[f.H-(1.25 if l['roof'] == 'flat' else .5)]:
