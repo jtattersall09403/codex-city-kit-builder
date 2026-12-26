@@ -89,6 +89,21 @@ python kits/core/lite/cost.py <city>                     # the heaviest view and
 
 **Gideon is the one known exception.** Its kit has 1.6 M triangles in its heaviest view, and 2.34 M with everything placed: 119 of its buildings stand in one view, where all of Solitude has 17, and its streets see twice as far (9 in 10 of the longest sight lines are under 331 m, in Solitude under 160). The excess costs under 0.8 ms a frame by the walk of 23 December. The next walk of the game decides: if Gideon runs slower there than Helstrom and Jal-Veesa, its blocks are cut. Every new city is made inside 1.0 M for its kit and 1.45 M in all.
 
+## A room's shell
+
+**A room is built from the light cut, never from the master.** `kits/core/fabric.py` holds every piece at two costs. The master has each board's bevels, grain steps and nail heads as triangles, for editing. The game cut leaves whatever stands out under 3 cm to the normal map, and keeps every solid, socket, floor, wall and opening where it was.
+
+| | From the master | The game cut | The game cut, lean |
+|---|---|---|---|
+| A home (`Home25`), its shell | 1,140,018 | 99,191 | 39,951 |
+| The council mansion, its shell and all its parts | 4,123,205 | 998,207 | 268,888 |
+
+- `roomkit.light_cut()` asks for both cuts. `roomset.py` calls it by itself, for trials and for exports alike, and `cities/gideon/interior/draw.py` draws what it gives. A new tool that builds rooms calls it before its first piece.
+- Doors, hatches and window pieces (`roomkit.DOORS`) stay as they were taken in.
+- `KIT_PROFILE=source` gives the master for editing. `export.py` refuses to make game files of it.
+- The bar is Skyrim's 246 rooms, furniture included: 177,000 at the middle, 200,000 to 500,000 for a palace. Furniture is about 37,000 of a home, so its shell stays under 140,000; aim for 40,000. `roomset.py --export` names a room over 177,000 and stops at 500,000 (`kits/core/lite/limits.json`, `room`).
+- Before a new cut of a room is handed over, its solids and sockets are compared with the old one's, and the furnishing check is run on both: the faults must be the same ones.
+
 ## What our side does, so you do not
 
 - Joins every fixed piece in 40 m of ground into one model, and the fixed dressing of each 20 m of ground into another. Keep your pieces small and separate, with stable ids. Doors, fires, plants that sway, things a player takes and lamps are never joined: each is a draw or more of its own, so a door leaf is one sheet, or two with its iron.

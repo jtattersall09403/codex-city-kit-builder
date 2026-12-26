@@ -1,5 +1,5 @@
 """Portable room and atlas construction. Placements and surveys are provided by callers."""
-import math, re, json
+import math, os, re, json
 from pathlib import Path
 import numpy as np
 from fabric import Fabric, frame
@@ -37,6 +37,15 @@ def lights(op,city):
   lamp([0,1.27 if cabin else 0,1.525],[.77,.86,1],54,.735)
  return lights
 
+DOORS=('Leaf','Hatch','Casement')          # taken in as they are: a door leaf, a hatch and a window that is its own piece are never cut lean
+def light_cut(doors=DOORS):
+ """Build rooms as the game gets them: the game profile, and every piece but a door cut lean (docs/cost.md, "A room's shell").
+
+ The heavy master is for editing only. Fabric falls back to it when no profile is named, so whoever builds rooms calls this first.
+ KIT_PROFILE=source, said out loud, keeps the master; export.py then refuses it."""
+ if os.environ.setdefault('KIT_PROFILE','game')=='source':return False
+ Fabric.LEAN=staticmethod(lambda key:key not in doors);return True
+
 def bake(directory,lib,layout,meta,*,interior=True):
  import leaf_transfer
  with leaf_transfer.construction(meta) as materials:
@@ -63,7 +72,7 @@ def _bake(directory,lib,layout,meta,*,interior=True):
     if not (level and key in ('Ivy','Creeper')):check(parts,key,'missing geometry at level',level)
   counts.append(sum(n//3 for k,*_ in layout for m,i,n in pieces[k][str(level)]))
  import finish
- model=dict(pieces=pieces,layout=layout,surfaces=finish.surfaces(meta,sorted(used)))
+ model=dict(profile=os.getenv('KIT_PROFILE','source'),pieces=pieces,layout=layout,surfaces=finish.surfaces(meta,sorted(used)))
  write(directory/'burial.json',reduction)
  write(atlas/'city.json',model)
  return model,counts

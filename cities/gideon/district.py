@@ -344,7 +344,7 @@ def build(lib,put):
   import towerwalk;towerwalk.install(lib,scene)
   lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
- # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms never pass here with it.
+ # The outside is exported with KIT_PROFILE=game (docs/cost.md). The rooms do not pass here: roomkit.light_cut asks the same of them.
  roofing.SLENDER=os.environ.get('KIT_PROFILE')=='game'
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  if roofing.SLENDER:

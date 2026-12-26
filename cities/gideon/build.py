@@ -81,7 +81,7 @@ def _bake(meta,web=None):
  import finish
  # Include logical carrier finishes for the district and linked rooms.
  meta.update(finish.surfaces(meta,[m for m in finish.STAINS if finish.substrate(m) in meta]))
- (root/'city.json').write_text(json.dumps(dict(pieces=index,layout=scene,surfaces=meta),separators=(',',':')))
+ (root/'city.json').write_text(json.dumps(dict(profile=os.getenv('KIT_PROFILE','source'),pieces=index,layout=scene,surfaces=meta),separators=(',',':')))
  if web is not None:web.publish()
  print(len(scene),'instances',sum(r[1]*r[4] for r in rows),'near tris')
 if __name__=='__main__':

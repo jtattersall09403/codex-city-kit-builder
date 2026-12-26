@@ -153,6 +153,8 @@ def built(name):
     import re
     from fabric import Fabric
     from base_stock import lib as stock
+    import roomkit
+    roomkit.light_cut()                                        # drawn as the game gets it; KIT_PROFILE=source draws the master
     lib, rec, parts = dict(stock), json.loads((HERE / 'rooms' / name / 'room.json').read_text()), []
     for p in sorted((ROOT / 'kits/blackwood').glob('*.py')):
         if re.search(r'^def register\(', p.read_text(encoding='utf-8'), re.M):
