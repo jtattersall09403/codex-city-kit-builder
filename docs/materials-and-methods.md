@@ -159,7 +159,7 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 
 ## Lessons that cost somebody time
 
-* **Wood grain runs along the member.** Up a post, along a beam, along a board. Wrapping boards round a post is the first thing an eye rejects. In `wood.py` the grain always runs along U.
+* **Wood grain runs along the member.** Up a post, along a beam, along a board. Wrapping boards round a post is the first thing an eye rejects. In `wood.py` the grain always runs along U. `craft.turned` does it for a round pole too: a wooden piece longer than two widths takes its grain up its length and its rings on its ends. A wheel or a collar takes the picture round it.
 * **Cut ends need their own picture.** Side grain on the end of a beam looks like cardboard. Use the `end` row.
 * **Green runs down in the game's normal maps.** Measured on 271 of Skyrim's own: 242 run down, 23 up, and 6 could not be told. Blender wants the opposite. A sheet packed the wrong way is lit from below and every joint stands out like a ridge. `dds.pack` now measures which way your folder was painted and turns it for you. It stops if a folder mixes the two.
 * **Rain runs go down the wall.** In `field.noise`, a `stretch` above 1 draws marks up and down, and one below 1 draws them sideways. Look at the sheet on an upright wall before you trust it.

@@ -138,3 +138,28 @@ def test_working_gear_faces_outward():
         assert (np.sum(n * N.mean(1), 1) > -1e-12).all()
         c = T.mean((0, 1))
         assert np.einsum('ij,ij->i', T[:, 0] - c, np.cross(T[:, 1] - c, T[:, 2] - c)).sum() > 0
+
+
+@pytest.mark.parametrize('sides', [4, 5, 6, 7, 10])
+def test_the_grain_runs_up_a_round_pole_at_its_own_size(sides):
+    m = Mesh()
+    craft.turned(m, (0, 0, 0), (0, 0, 1), [(0, .1), (9.5, .08)], W, 'beam0', sides=sides)
+    for P, UV, _, _ in m.parts['wood']:
+        for p, uv in zip(P, UV):
+            if np.ptp(p[:, 2]) < 1:       # an end: its rings, from the end row
+                assert (1-uv[:, 1] >= .875).all()
+                continue
+            i, j = np.argsort(p[:, 2])[[0, -1]]
+            assert abs(uv[i, 0]-uv[j, 0])*2 == pytest.approx(9.5, rel=.01)
+            q = sorted(range(3), key=lambda k: p[k, 2])
+            a, b = (q[0], q[1]) if p[q[1], 2] < 1 else (q[1], q[2])       # the side of the ring
+            across = abs(uv[a, 1]-uv[b, 1])*2/np.linalg.norm(p[a]-p[b])
+            assert .5 < across < 1.8, across
+
+
+def test_the_picture_runs_round_a_wheel():
+    m = Mesh()
+    craft.turned(m, (0, 0, 0), (0, 0, 1), [(0, .4), (.1, .4)], W, 'beam0', sides=10)
+    P, UV = (np.concatenate([r[k] for r in m.parts['wood']]) for k in (0, 1))
+    side = np.ptp(P[:, :, 2], axis=1) > .05
+    assert np.ptp(UV[side][..., 0]) > 1
