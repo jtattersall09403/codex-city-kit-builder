@@ -46,7 +46,7 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof; gables framed to the rafters; the gilt wings are carved feathers | r54 |
 | Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket; the bowl of a lamp and of a fire has an inside | r52 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | heaviest view 674,000 triangles and 242 joined draws, 25 lights; heaviest 25 squares 787,000 and 1,225 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,225 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.5 ms saved for 0.06 ms spent, so the triangles stay | r54 |
+| cost, by docs/cost.md | 90 | heaviest view 675,000 triangles and 242 joined draws, 25 lights; heaviest 25 squares 789,000 and 1,227 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,225 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.5 ms saved for 0.06 ms spent, so the triangles stay; the same views drawn apart and joined show no difference (`gallery/r55-joined-before-after.jpg`) | r55 |
 
 ## Made pieces
 
@@ -100,9 +100,9 @@ Every piece was drawn close from the front, the side and the back this round, an
 | Petitioners | 90 |  | r48 |
 | WestRim | 90 | the game's own front bench, split logs, household wash, nets on a rack are rows for the intake | r48 |
 | RopeLane | 90 | three new ropes stretched along the wall, coils and nets below; a reader still calls it plain: more goods are the game project's to set | r53 |
-| StepsWest | 90 | the hall above it has its timber frame; the game's own wall bench are rows for the intake | r54 |
+| StepsWest | 92 | the merchants' hall has its timber frame and shuttered hatches along the lane; the game's own wall bench is a row for the intake | r55 |
 | CourtWest | 90 |  | r48 |
-| Votive | 90 |  | r48 |
+| Votive | 91 | House Cardruhn's walls carry their cut marks and painted band under the parapet; the end wall's window stands just outside the picture | r55 |
 | StepsEast | 90 |  | r48 |
 | CourtEast | 92 |  | r48 |
 | TempleWalk | 90 |  | r48 |
@@ -119,7 +119,7 @@ Every piece was drawn close from the front, the side and the back this round, an
 | WestPost | 90 | the game's own wall bench are rows for the intake | r48 |
 | UpperPass | 90 | piers finished | r53 |
 | PalaceReturn | 90 |  | r48 |
-| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design; every step ends in its lip; no dark wedge on the tower; two readers still call it plain: the lane is a stair, its goods are the game project's to set | r53 |
+| CrownLane | 92 | the palace's and the Conclave's walls wear to their stone at the foot, along the stair, at the corners and in patches; the cut marks under their parapets show; its goods are the game project's to set | r55 |
 | EastWalk | 90 |  | r48 |
 | LowerRim | 91 |  | r48 |
 | PuntLane | 90 | the game's own traps and rope are rows for the intake | r48 |
@@ -154,6 +154,12 @@ All 84 views were drawn from that build and looked at, and three strangers read 
 The walk's five findings on the feet of houses are cured at their root. A wall's solid now starts from the stone course drawn before it, on every open side of all 134 lots, for 13 more blocks in the whole city; the two sills it still named lie inside solid walls, where nobody can stand, and the check no longer asks about them. No set of goods moved in either round.
 
 All 84 views were then drawn once more from the finished build and read by two new strangers. They marked 61 good, 21 basic and 2 broken. Neither of the two is: the huts' roof that covers the water gate stands 36 m before it, and the leaves in the sky are a tree cut by the picture's edge. In East Lane the hanging box is the crane's counterweight, and crane and awning do not touch. Rope Lane, Forge Pass, Petitioners and Temple Walk were read as good. What was called basic is open field, water, bank and quay, where the game's own plants and goods go, and two lanes, Votive and Crown Lane, for plain walls. The game project dresses the streets, so nothing was added there.
+
+Two of the basic marks were for shape, not goods, so they were cured. The second band under every parapet was inside its leaning wall; it now leans with it, on every house and great building. The palace and the shrines wear to their stone as the houses do. No set of goods moved. The pictures are marked r55.
+
+All 84 views were drawn again and read by two more strangers: 67 good, 16 basic, 1 broken. The broken one is a boat's sail seen over the bridge's parapet, its hull behind the stone. Inside the city only two of the 57 spaces were still called basic: West Steps for a blank hall wall, which now has hatches, and Hide Yard for its deep shade at that hour. The other 14 are open field, water, bank, quay and the great wall from outside, where the game's own ground, plants and water go; those are not models of this kit.
+
+The bared stone beside stairs was then laid level instead of slanted, and bared corners closed. A last stranger read the 12 views that had changed most: 8 good, 4 basic for taste (beam ends that stand out of a wall, a light awning, bunting, deep shade), none broken. Crown Lane, Votive, West Steps and Temple Walk were read as good.
 
 ## Left at 90
 

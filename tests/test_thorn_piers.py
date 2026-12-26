@@ -19,6 +19,31 @@ class Piers(unittest.TestCase):
             for k in ('shell', 'skins', 'lime', 'plan', 'wares'): sys.modules.pop(k, None)
             sys.modules.update(had)
 
+    def test_a_band_under_the_top_of_a_leaning_wall_stands_before_it(self):
+        m = self.Mesh(); T = np.array([(0., 0.), (6., 0.), (6., 6.), (0., 6.)]); self.shell.frieze(m, T, 10., .78, .50, .035, (0., .1), None, .08)
+        self.assertEqual(set(m.parts), {'trim+', 'trim-'})
+        self.shell.frieze(self.Mesh(), T, 10., .78, .50, .035, (0., .1), [False]*4, .08)          # a house with no open side has none
+        P = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in m.parts['trim+']]); front = P[np.abs(P[:, 0]-3) < 3.2]; front = front[front[:, 1] < 1]; wall = -.08*(10-front[:, 2])
+        np.testing.assert_allclose(wall-front[:, 1], .035, atol=1e-6)
+
+    def test_a_great_wall_wears_to_its_stone_along_the_stair(self):
+        code = """
+import numpy as np, plan, landmarks
+l = [x for b in plan.buildings().values() for x in b['lots'] if x['id'] == 'ConclaveOne.0'][0]; m, _ = landmarks.shrine('ConclaveOne', l); P = np.concatenate([q[0] for q in m.parts['worn+']]); low = P[P[:, :, 2].argmin(1) == 0][:, 0]
+z = np.array([float(plan.street_level(*p[:2])) for p in low]); assert np.ptp(low[:, 2]) > 3, np.ptp(low[:, 2]); assert (np.abs(low[:, 2]-z) < .5).sum() > 12, np.sort(np.abs(low[:, 2]-z))[:20]
+"""
+        import os, subprocess
+        r = subprocess.run([sys.executable, '-c', code], cwd=ROOT/'cities/thorn/build', env={**os.environ, 'PYTHONPATH': f".:{ROOT/'kits/core'}"}, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr[-900:])
+
+    def test_a_hall_with_its_back_to_a_high_lane_is_not_blank(self):
+        code = """
+import numpy as np, plan, shell
+l = plan.buildings()['MerchantHall']['lots'][0]; m, _ = shell.shell(l); P = np.concatenate([q[0].reshape(-1, 3) for k, v in m.parts.items() if k[-1] == '+' for q in v]); P = P[(P[:, 1] > -91.5) & (P[:, 2] > l['floor']+4.6)]
+assert len(np.unique(np.round(P[:, 0]/3.3))) >= 5, len(P); assert P[:, 2].min() > float(plan.street_level(-75., -90.5))+.5
+"""
+        import os, subprocess
+        r = subprocess.run([sys.executable, '-c', code], cwd=ROOT/'cities/thorn/build', env={**os.environ, 'PYTHONPATH': f".:{ROOT/'kits/core'}"}, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr[-900:])
+
     def test_a_pier_has_a_head_and_a_foot(self):
         class Wall:
             def at(self, s, h, o=0.): return np.array([s, -o, h])

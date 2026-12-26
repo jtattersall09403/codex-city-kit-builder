@@ -8,6 +8,7 @@ import math
 import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, Point
+import signs
 import skins
 from skins import OPEN, TRIM, RELIEF, WORN, cell
 from lite.mesh import Mesh, Face, inset, TILE
@@ -89,9 +90,9 @@ def aged(m, l, f, wall, holes, tint, sills, h0=0.):
     if f.L > .9: fallen(m, l, f, holes, tint, r, h0)
 
 
-def flake(m, f, k, s, y, w, t, holes, tint, flip=False, u0=0., out=.011):
-    """One piece of the `worn` sheet laid on a wall: its middle foot at (s, y), cut round every opening."""
-    a, b, c, d = WORN[k]; run = k in ('foot', 'head'); room = sh.box(s-w/2, y, s+w/2, y+t).intersection(sh.box(0, 0, f.L, f.H))
+def flake(m, f, k, s, y, w, t, holes, tint, flip=False, u0=0., out=.011, end=0.):
+    """One piece of the `worn` sheet laid on a wall: its middle foot at (s, y), cut round every opening. end: how far past the wall's end it may go, to meet its like round a corner."""
+    a, b, c, d = WORN[k]; run = k in ('foot', 'head'); room = sh.box(s-w/2-end, y, s+w/2+end, y+t).intersection(sh.box(-end, 0, f.L+end, f.H))
     for o in holes:
         q = Polygon(o)
         if q.intersects(room): x0, y0, x1, y1 = q.bounds; room = room.difference(sh.box(x0-.02, y0-.02, x1+.02, y1+.02))
@@ -100,7 +101,7 @@ def flake(m, f, k, s, y, w, t, holes, tint, flip=False, u0=0., out=.011):
         for x0, x1 in zip(*(lambda X: (X[:-1], X[1:]))(np.unique(np.r_[np.array(g.exterior.coords)[:, 0]]))):          # upright slices keep every piece four sided
             for q in sh.get_parts(g.intersection(sh.box(x0, -1, x1, f.H+1))):
                 if q.geom_type != 'Polygon' or q.area < .004: continue
-                _, y0, _, y1 = q.bounds; X = np.array([x0, x1, x1, x0]); Y = np.array([y0, y0, y1, y1]); p = (X-(s-w/2))/w; p = 1-p if flip else p; U = u0+X/4 if run else a+(c-a)*p; P = f.at(X, Y, out)
+                _, y0, _, y1 = q.bounds; X = np.array([x0, x1, x1, x0]); Y = np.array([y0, y0, y1, y1]); p = np.clip((X-(s-w/2))/w, 0, 1); p = 1-p if flip else p; U = u0+X/4 if run else a+(c-a)*p; P = f.at(X, Y, out)
                 m.quad('worn', *P, np.stack([U, b+(d-b)*(Y-y)/t], -1), np.array(tint(P))**.6*[1.12, 1.10, 1.04])
 
 
@@ -160,6 +161,16 @@ def tinter(l, r):
     return f, c
 
 
+def leaning(l):
+    """How far a lot's street walls stand back a metre up."""
+    return LEAN if l['style'] in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else .03 if l['style'] == 'imperial' else 0.
+
+
+def frieze(m, T, top, z0, z1, out, strip, street, lean, new=False, caps=False):
+    """A painted band under a leaning wall's top, which leans with it. The goods were set down against the band as it was, buried in the wall, so it takes its place after them (scene.fitted). new: a band that was not there."""
+    for mark, how in (('+', (lean, top)), *(() if new else (('-', None),))): q = Mesh(); ringstrip(q, T, top-z0, top-z1, out, 'trim', strip, street, top=caps, under=caps, lean=how); m.parts.setdefault('trim'+mark, []).extend(q.parts.get('trim', []))
+
+
 def footed(l, street=None):
     """The stone course round a house's foot: its outline, a hand before the wall on every open side, and its top. What is drawn and what is solid both ask here."""
     street = [beside(l, e) is None for e in l['edges']] if street is None else street; return inset(np.array(l['poly']), [-.14 if s else 0 for s in street]), l['floor']+(.55 if l['style'] != 'reed' else .12)
@@ -168,7 +179,7 @@ def footed(l, street=None):
 def shell(l, coarse=False):
     m = Mesh(); hang = []; r = rnd(l['id'], 'shell'); P = np.array(l['poly']); n = len(P); st = l['style']; flat = l['roof'] == 'flat'
     wall, foot = ('bond', 'bond') if l['id'].startswith('Moth') else (WALL[st], FOOT[st]); z0, base = l['floor'], l['base']-.6; eave = l['eave']; top = top_of(l); H = top-z0
-    lean = LEAN if st in ('dres', 'civic', 'velothi') and l['roof'] != 'barrel' else (.03 if st == 'imperial' else 0.)
+    lean = leaning(l)
     side = [beside(l, e) for e in l['edges']]; street = [s is None for s in side]
     tint, colour = tinter(l, r)
     top_in = [lean*H if s else 0. for s in street]; T = tuck(P, top_in)
@@ -251,7 +262,9 @@ def front(m, l, f, e, d, wall, tint, colour, r, hang, i):
                 if reach_up(f, s) > y0-.45: continue
             else: w, t, y0 = (.8, 1.55, .85) if pointed else (.95, 1.15, .9)
             if not edge(s, w) or y+y0+t > f.H-.5: continue
-            if fl and y+y0-reach_up(f, s) < 1.: continue          # an upper floor may stand at the level of a lane behind
+            if fl and y+y0-reach_up(f, s) < 1.:          # an upper floor may stand at the level of a lane behind: a shuttered hatch above the lane, where the wall is high enough, so that no side is blank
+                if st in ('tile', 'timber') and fl == l['storeys']-1 and f.H-reach_up(f, s) > 1.95: hatch = Mesh(); shut(hatch, f, s, reach_up(f, s)+.95, .9, .72); [m.parts.setdefault(k_+'+', []).extend(v_) for k_, v_ in hatch.parts.items()]
+                continue
             if st == 'reed': o = outline('rect', s, y+y0, .9, .75)
             elif st == 'timber': o = outline('rect', s, y+y0, w, t)
             elif st in ('tile', 'imperial'): o = outline('round', s, y+y0, w*(.8 if st == 'imperial' else 1), t, 4)
@@ -424,7 +437,7 @@ def ends(Q):
 
 def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
     """Roof of a lot."""
-    kind = l['roof']; n = len(T); st = l['style']
+    kind = l['roof']; n = len(T); st = l['style']; lean = leaning(l)
     if kind == 'flat':
         deck = top-.95; I = tuck(T, .34); r2 = sum(map(ord, l['id'])) % 5 < 2
         for i in range(n):
@@ -433,7 +446,8 @@ def cover(m, l, T, top, r, colour, street, coarse=False, hang=None, faces=None):
         m.poly('ashlar', np.column_stack((I, np.full(n, deck))), None, np.array([[1., .74, .60], [.98, .86, .72], [1., .66, .54]][sum(map(ord, l['id'])) % 3]))
         if not coarse:
             a, b = TRIM['wine'][:2]; ringstrip(m, T, top-.42, top-.04, .07, 'trim', (a, b), street)
-            if st != 'dres' or r.random() < .5: ringstrip(m, T, top-.78, top-.50, .035, 'trim', TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, top=False, under=False)
+            if st != 'dres' or r.random() < .5: frieze(m, T, top, .78, .50, .035, TRIM['glyphs'][:2] if r.random() < .5 else TRIM['blue'][:2], street, lean)
+            elif signs.SIGNS.get(l['id'].split('.')[0]+'.0.door', ('',))[0] == 'banner': frieze(m, T, top, .78, .50, .035, TRIM['glyphs'][:2], street, lean, True)          # a house with a banner of its own always has its marks cut under the parapet
             for i in range(n):          # corner posts
                 if (street[i] or street[i-1]) and turns(T, i):
                     q = inset(T, .22)[i]; yaw = math.atan2(*(T[(i+1) % n]-T[i])[::-1]); m.box('plaster', [*q, top-.5], (.72, .72, .95), yaw, colour, .9, 'b'); m.box('ashlar', [*q, top-.74], (.40, .40, .25), yaw, .85, 1.8, 't'); m.box('trim', [*q, top+.45], (.74, .74, .16), yaw, 1., .92, '', [(0, .02), (.18, .02), (.18, .11), (0, .11)])

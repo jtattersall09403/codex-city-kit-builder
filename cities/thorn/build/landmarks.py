@@ -17,10 +17,10 @@ from ground import district, G
 CREAM = np.array([1, .96, .88])
 
 
-def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=None, skip=(), bands=('wine', 'blue'), parapet=1.0, back='win_amber', fins=True, tint=CREAM, deck='flags', hang=None):
+def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=None, skip=(), bands=('wine', 'blue'), parapet=1.0, back='win_amber', fins=True, tint=CREAM, deck='flags', hang=None, street=None):
     """A great terrace: leaning wall, rhythm of pointed recesses between fins, painted parapet, open deck."""
     P = np.asarray(poly, float); n = len(P); top = z1+parapet; body = Polygon(P); foot = z0-.5 if foot is None else foot; H = top-foot; T = inset(P, lean*H)
-    tc = lambda Q: np.interp(Q[:, 2], [foot, foot+.8, foot+3, top-1, top], [.55, .68, .95, 1, .9])[:, None]*tint
+    tc = lambda Q: np.interp(Q[:, 2], [foot, foot+.8, foot+3, top-1, top], [.55, .68, .95, 1, .9])[:, None]*tint; W = []
     for i in range(n):
         j = (i+1) % n; F = Face([*P[i], foot], [*P[j], foot], [*T[i], top], [*T[j], top]); holes = []; L = F.L; base = z0-foot
         if i not in skip and L > 3.4:
@@ -36,11 +36,15 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
                 if isdoor and hang is not None: hang.append(dict(piece='DoorGreat', at=F.at(s, base, -.45), yaw=F.yaw(), door=door[2], scale=[2.2, 1, 3.]))
             if fins:
                 for s in [(a+b)/2 for a, b in zip(mids, mids[1:])]: fin(m, F, s, .95, .8, 0, H-1.6, .12, col=np.array([.62, .62, 1, 1]))
-        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), foot=base-.1, tint=tc, sills=[(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4])
+        walled(m, F, 'plaster', holes, (.9, 1.6, 3., H-1.), foot=base-.1, tint=tc, sills=[(o[:, 0].min()-.2, o[:, 0].max()+.2, o[:, 1].min()-.24, 1.6) for o in holes if o[:, 1].min() > base+.4]); F.holes = holes; W.append(F)
+    if street:          # its name, where it stands on a street
+        old = Mesh()
+        for i, F in enumerate(W): years(old, F, street, i, F.holes, tc, H-.95, W[(i+1) % n] if shell.turns(T, (i+1) % n) and min(F.L, W[(i+1) % n].L) > 1.4 else None)
+        m.parts.setdefault('worn+', []).extend(old.parts['worn'])          # after the goods are down (scene.fitted): the marks move none
     dd = []
     if door: i = door[0]; a, b = P[i], P[(i+1) % n]; u = (b-a)/np.hypot(*(b-a)); dd = [(a+(b-a)*door[1], (u[1], -u[0]), 2.6, z0, 3.5, 1.2)]
     collide.prism(m, P, foot, z1, lean, dd)
-    ringstrip(m, T, top-.42, top-.02, .1, 'trim', TRIM[bands[0]][:2]); ringstrip(m, T, top-.92, top-.55, .05, 'trim', TRIM[bands[1]][:2])
+    ringstrip(m, T, top-.42, top-.02, .1, 'trim', TRIM[bands[0]][:2]); shell.frieze(m, T, top, .92, .55, .05, TRIM[bands[1]][:2], None, lean, caps=True)
     I = inset(T, .4)
     for i in range(n):
         j = (i+1) % n; m.quad('trim', [*T[i], top], [*T[j], top], [*I[j], top], [*I[i], top], shell.strip_uv(T, i, 'blue')); m.quad('plaster', [*I[j], z1], [*I[i], z1], [*I[i], top], [*I[j], top], None, .8)
@@ -51,6 +55,44 @@ def grand(m, poly, z0, z1, lean=.09, foot=None, bay=4.6, arch=(2.4, .72), door=N
     return T, top
 
 
+def street(F, s):
+    """How high the street stands against a leaning wall at s, above its foot: asked again where the wall itself is at that height, for a stair falls away from the wall's foot."""
+    y = 0.
+    for _ in range(4): y = float(np.clip(plan.street_level(*F.at(s, y, .12)[:2])-F.bl[2], 0, F.H))
+    return y
+
+
+def years(m, F, name, i, holes, tint, top, turn=None):
+    """The years on a great wall, as on a house: the lime gone in patches, under the parapet, and at the foot down to its stone, which climbs with the stair beside it.
+    turn: the next face, where the corner between them stands free."""
+    r = plan.rnd(name, 'years', str(i)); H = F.H; up = lambda s: street(F, s); X = [q for o in holes for q in (o[:, 0].min()-.02, o[:, 0].max()+.02)]; t = r.uniform(1.1, 1.5); u0 = r.random()
+    S = np.unique(np.clip(np.r_[np.linspace(0, F.L, max(2, int(F.L/.5)+1)), X], 0, F.L)); a, b, c, d = skins.WORN['foot']; n = 0; stair = np.ptp([up(q) for q in S]) > .3
+    for s0, s1 in zip(S[:-1], S[1:]):
+        y0, y1 = up(s0)-.04, up(s1)-.04; k = [o for o in holes if o[:, 0].min()-.03 < (s0+s1)/2 < o[:, 0].max()+.03]; h = min([t, H-1.1-max(y0, y1), *(o[:, 1].min()-.3-max(y0, y1) for o in k)])
+        if s1-s0 < .02 or h < .15: continue
+        if stair:          # beside a stair a mason's courses stay level: pieces side by side, each sunk behind the steps, and none slanted with them
+            if k or s1-s0 < .2: continue
+            n += 1; z = r.uniform(1.15, 1.45); q = min(max(s0, .88*z-.4), F.L-.88*z+.4)
+            if h > .8: shell.flake(m, F, 'blob1', q, max(0., min(y0, y1)-.62*z+abs(y1-y0)), 1.76*z, 1.08*z, holes, tint, bool(n % 2), out=.011+.003*(n % 3))
+            continue
+        P = F.at(np.array([s0, s1, s1, s0]), np.array([y0, y1, y1+h, y0+h]), .011); m.quad('worn', *P, [(u0+s0/4, b), (u0+s1/4, b), (u0+s1/4, b+(d-b)*h/t), (u0+s0/4, b+(d-b)*h/t)], np.array(tint(P))**.6*[1.12, 1.10, 1.04])
+    if F.L > 2.5: w = r.uniform(.32, .5); shell.flake(m, F, 'head', F.L/2, top-w, F.L, w, holes, tint, u0=r.random())
+    taken = sh.union_all([Polygon(o).buffer(.3) for o in holes]) if holes else Polygon()
+    for _ in range(int(F.L/3.2)):
+        for _ in range(8):
+            j = int(r.integers(1, 5)); w, h = ((1.76, 1.08), (.96, 1.4), (.76, .68), (.76, .68))[j-1]; z = r.uniform(.9, 1.5); w, h = w*z, h*z
+            if F.L < w+.4: continue
+            s = r.uniform(w/2+.15, F.L-w/2-.15); lo = max(up(s-w/2), up(s+w/2))+.5
+            if top-.5-h < lo: continue
+            y = r.uniform(lo, min(top-.5-h, lo+4.5)); g = sh.box(s-w/2, y, s+w/2, y+h)
+            if g.intersection(taken).area > .05*g.area: continue
+            taken = taken | g.buffer(.4); shell.flake(m, F, f'blob{j}', s, y, w, h, holes, tint, bool(r.random() < .5)); break
+    if turn is None: return
+    y = max(up(F.L), street(turn, 0.))+r.uniform(.2, .9); h = min(r.uniform(1.6, 2.6), top-.6-y)
+    if h > .9:
+        for f, s, q in ((F, 1, holes), (turn, 0, turn.holes)): w = min(r.uniform(.9, 1.3), f.L*.5); shell.flake(m, f, f'corner{int(r.integers(1, 3))}', f.L-w/2 if s else w/2, y, w, h, q, tint, bool(s), out=.021, end=.021)
+
+
 def palace(l):
     m = Mesh(); hang = []; tiers = district()['composition']['palace']['tiers']; P = [tidy(shape(t['footprint']), .6) for t in tiers]; ring = lambda p: np.array(sh.orient_polygons(p).exterior.coords)[:-1]
     # Broad garden terraces: each tier stands well back from the one below.
@@ -58,7 +100,7 @@ def palace(l):
     d = l['doors'][0]; base = np.array(l['poly']); e = l['edges'][d['edge']]
     # The door sits under the south pylon, on the apron.
     P0 = ring(tidy(Polygon(base), .6)); k = max(range(len(P0)), key=lambda i: np.hypot(*(P0[(i+1) % len(P0)]-P0[i]))*(P0[i][1] < -51 and P0[(i+1) % len(P0)][1] < -51)); a, b = P0[k], P0[(k+1) % len(P0)]
-    grand(m, P0, 19.2, 24.6, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74))
+    grand(m, P0, 19.2, 24.6, foot=l['base']-1., door=(k, (e_at(e, d['t'])[0]-a[0])/(b[0]-a[0]), d['id']), hang=hang, bay=4.4, arch=(2.2, .74), street='ThornPalace')
     grand(m, ring(P[1]), 24.6, 29.4, bay=4.2, arch=(2.0, .72)); grand(m, ring(P[2]), 29.4, 33.0, bay=3.8, arch=(1.6, .7), bands=('wine', 'glyphs'))
     south = pylon(11.8, 7.2, 19.0, .60, .6, arch=(3.4, 7.0), wings=True, cap=1.2, sole=False); up = pylon(10.8, 6.8, 17.0, .60, .6, arch=(3.4, 7.6), through=True, wings=True, cap=1.2, sole=False)
     m.add(south, (-68.6, -47.4, 24.4)); m.add(up, (-61.0, -41.8, 32.8))
@@ -154,7 +196,7 @@ def shrine(name, l):
     k = min(range(len(P)), key=lambda i: Polygon([P[i], P[(i+1) % len(P)], P[(i+1) % len(P)]+.001]).distance(Point(q))); a, b = P[k], P[(k+1) % len(P)]; t = float((q-a) @ (b-a)/((b-a) @ (b-a)))
     h = {'SaintRoris': 4.6, 'SaintRorisReturn1': 5.4, 'ConclaveOne': 4.8, 'Votives': 4.2}[name]; low = min(e['ground'][0] for e in l['edges'])
     top = max(z0+h, max(e['ground'][1] for e in l['edges'])+1.2) if name == 'ConclaveOne' else z0+h
-    grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice')
+    grand(m, P, z0, top, .02 if name == 'Votives' else .07, foot=low-.8, bay=3.4, arch=(1.6, .62 if top-z0 < 6 else .35), door=(k, float(np.clip(t, .2, .8)), d['id']), bands=('blue', 'glyphs'), fins=False, hang=hang, back='win_lattice', street=name)
     if name == 'SaintRoris': m.add(dome(4.9, 3.4), (-20.6, -42.4, top)); turret(m, P, 1.9, 5.6, (-17.6, -53.4), top)
     if name == 'SaintRorisReturn1': turret(m, P, 5.6, 14., (-24.6, -30.0), top, 16); turret(m, P, 2.9, 8.4, (-33.4, -30.6), top)
     if name == 'ConclaveOne': turret(m, P, 3.1, 9., (-43.4, -43.4), top, 14)
