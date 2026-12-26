@@ -557,9 +557,10 @@ def shed():
     return M
 
 
-def lamp(M, R, at):
+def lamp(M, R, at, up=0.):
+    """up: how far its cord goes on above the point, into the ceiling it hangs from."""
     x, y, z = at
-    craft.rope(M, [np.array([x, y, z]), np.array([x, y, z-.38])], .010, ROPE, sides=4, tail=False)
+    craft.rope(M, [np.array([x, y, z+up]), np.array([x, y, z-.38])], .010, ROPE, sides=4, tail=False)
     craft.turned(M, (x, y, z-.42), (0, 0, 1), [(0, .13), (.03, .10), (.07, .03)], WOOD, "b4", sides=8)
     craft.turned(M, (x, y, z-.76), (0, 0, 1), [(0, .09), (.03, .12), (.05, .12)], WOOD, "b4", sides=8)
     M.lathe("glow", (x, y, z-.71), [(.085, 0), (.105, .14), (.085, .29)], n=8, col=1., wraps=1, vscale=1.)

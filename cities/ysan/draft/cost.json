@@ -330,7 +330,7 @@
 "radius": 2204.2
 },
 "ARGYsaHead": {
-"triangles": 26705,
+"triangles": 30209,
 "sheets": [
 "TsoIn_rubble",
 "YsaBand",
@@ -666,7 +666,7 @@
 "radius": 376.9
 },
 "ARGYsaRaised": {
-"triangles": 772,
+"triangles": 1148,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre",
@@ -675,9 +675,9 @@
 "middle": [
 78.9,
 0.0,
-54.4
+53.9
 ],
-"radius": 176.9
+"radius": 176.7
 },
 "ARGYsaScaffold": {
 "triangles": 5134,

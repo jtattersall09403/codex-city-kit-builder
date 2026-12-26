@@ -68,3 +68,14 @@ The head's own model, the haulway and the platform were given to this side for t
 - Wide dark joints between the floor stones of the upper chamber and at the side cell's threshold.
 - The opening over the empty block is burnt out to white in our pictures.
 - The wall stones in the head's room are dark between the lamp and the mouth.
+
+## What is seen through the open eye, 26 December
+
+- **Cut scales:** the hide ran into the eye's hollow and was sliced there. The way through is now lined with courses of squared stone (`stone.passage`), from the room's edge to the kerb outside. The hide ends at that kerb.
+- **Stretched stone:** `stone.unstretched` papers again every face whose picture is drawn out, square to itself, on the head and on the seated giant. From the 46 standing points outdoors .1% of the view was stretched stone; .01% is left, most of it carved bands and rubble.
+- **Faces seen from behind:** the carved ring round the empty eye was an open shell. It is solid now.
+- **y49's left edge:** the camera stood 44 cm inside the head's stone. It stands on the ground now.
+- **The room's lantern:** its cord ended 6 cm under the ceiling. It goes into it now.
+- **The raised block:** its ropes were square rings that stood clear of it and its weed hung in the air. Both lie on the stone.
+- **Guards:** `tests/test_ysan_mouth.py` measures hide, stripes and backs from the stair and the eye, the ropes' distance from the block, and that no picture is taken from inside the head. The first two fail on the old models, the last on the old camera.
+- **Readings:** three, each by a reader who knew nothing. The last still marks y47, y48, y49 and y51 broken and y41 basic. It names no cut hide. It calls the stone in y47 and y51 smeared; measured, no face there is drawn out by more than three to one.

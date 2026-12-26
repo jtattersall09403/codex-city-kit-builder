@@ -175,22 +175,35 @@ def raised():
     sledge(M, R)
     z0, h = .42, .96
     block(M, (-.86, -.48, z0), (.84, .48, z0+h), R, np.array([.86, .90, .80]), wear=.07, mat=SEA, chip=.9)
-    for x in (-.45, .40):
-        craft.turns(M, (x, 0, z0+h/2-.08), (1, 0, 0), 1.0, h+.22, 2, .022, ROPE)
+    from scipy.spatial import ConvexHull
+    T = np.concatenate([np.asarray(q[0]).reshape(-1, 3, 3) for q in M.parts[SEA]])
+    for x in (-.45, .40):       # two turns, tight round the stone's own outline and under the runners
+        for v in (x-.023, x+.023):
+            cut = [a+(b-a)*(v-a[0])/(b[0]-a[0]) for t in T for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])) if (a[0]-v)*(b[0]-v) < 0]
+            P = np.array([p[1:] for p in cut]+[(s*.475, z) for s in (-1, 1) for z in (.155, .325)])
+            P = P[ConvexHull(P).vertices]
+            m_ = P.mean(0)
+            keep = [P[0]]
+            for p in P[1:]:
+                if np.linalg.norm(p-keep[-1]) > .05: keep.append(p)
+            P = np.array(keep)
+            P = P+(P-m_)/np.linalg.norm(P-m_, axis=1)[:, None]*.026
+            P = np.vstack([P, P[:1]])
+            craft.rope(M, np.column_stack([np.full(len(P), v), P]), .022, ROPE, sides=5, tail=False)
     for i in range(30):       # weed hanging from its upper edges, already drying
         s = R.choice((-1, 1))
         if R.random() < .75:
-            x, p, q = R.uniform(-.82, .8), np.array([0, s*.485, 0]), np.array([1., 0, 0])
-            b = np.array([x, 0, z0+h-R.uniform(0, .5)])+p
+            x, p, q = R.uniform(-.68, .66), np.array([0, s*.480, 0]), np.array([1., 0, 0])
+            b = np.array([x, 0, z0+h-R.uniform(.13, .45)])+p
         else:
-            b, q = np.array([s*.855, R.uniform(-.44, .44), z0+h-R.uniform(0, .4)]), np.array([0, 1., 0])
+            b, q = np.array([-.01+s*.85, R.uniform(-.32, .32), z0+h-R.uniform(.14, .4)]), np.array([0, 1., 0])
             p = np.array([s, 0, 0])
         out = p/np.linalg.norm(p)
-        L, w = R.uniform(.16, .5), R.uniform(.025, .05)
+        L, w = R.uniform(.16, .42), R.uniform(.02, .04)
         va, vb = ROPE.v("reed", 0), ROPE.v("reed", .3)
         g = np.array([.42, .52, .22])*R.uniform(.5, 1.)
-        a, c = b+out*.02, b+out*R.uniform(.03, .07)-(0, 0, L)
-        for P in ([a-q*w, a+q*w, c+q*w*.3, c-q*w*.3],):
+        a, c = b+out*.006, b+out*R.uniform(.012, .022)-(0, 0, L)       # it lies wet against the stone
+        for P in ([a-q*w*.5, a+q*w*.5, a+(c-a)*.35+q*w, a+(c-a)*.35-q*w], [a+(c-a)*.35-q*w, a+(c-a)*.35+q*w, c+q*w*.15, c-q*w*.15]):
             M.quad(FIBRE, *P, [(0, va), (0, vb), (L/2, vb), (L/2, va)], g)
             M.quad(FIBRE, *P[::-1], [(L/2, va), (L/2, vb), (0, vb), (0, va)], g*.8)
     craft.rope(M, [np.array([1.6, -.4, .36]), np.array([2.1, -.1, .14]), np.array([2.9, .1, .20]), np.array([3.5, -.05, .20])], .024, ROPE, sides=5)

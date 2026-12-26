@@ -155,15 +155,45 @@ def new_head(c, ch):
     return ch.random() < .10+.35*max(0, noise(c[None], .8, 4.)[0])
 
 
+def hollow(P):
+    """The empty eye's hole and the hollow round it: plain dressed stone, so that the hide outside ends whole at the kerb and is not sliced on the way in."""
+    bed = head.ball(P*[-1, 1, 1], head.EYE+(.75, .1, 0), (2.7, 2.9, 2.7))
+    return (P[:, 0] < -.4) & (np.minimum(head.socket(P), bed-.06) < .36)
+
+
+def unstretched(m, most=2.2):
+    """Every face whose picture is drawn out or squeezed to nothing is papered again square to itself, at the sheet's own size."""
+    for mat, rows in m.parts.items():
+        if mat not in (SEA, STONE, SCALE, RUBBLE):
+            continue
+        for i, (P, UV, *rest) in enumerate(rows):
+            T, U = np.asarray(P, float).reshape(-1, 3, 3), np.array(UV, float).reshape(-1, 3, 2)
+            a, b = T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]
+            n = np.cross(a, b)
+            big = np.linalg.norm(n, axis=1)
+            x = a/np.maximum(np.linalg.norm(a, axis=1), 1e-9)[:, None]
+            y = np.cross(n/np.maximum(big, 1e-12)[:, None], x)
+            E = np.stack([np.stack([(a*x).sum(1), (a*y).sum(1)], 1), np.stack([(b*x).sum(1), (b*y).sum(1)], 1)], 1)
+            J = np.linalg.pinv(E) @ np.stack([U[:, 1]-U[:, 0], U[:, 2]-U[:, 0]], 1)
+            k = np.linalg.svd(J, compute_uv=False)
+            for j in np.flatnonzero((k[:, 0] > most*np.maximum(k[:, 1], 1e-9)) & (big > 2e-4)):
+                U[j] = mesh.planar(T[j], mat, n[j]/big[j])+(U[j].mean(0)-mesh.planar(T[j], mat, n[j]/big[j]).mean(0))
+            C_, N = rest       # and a corner whose shading leans far off its own face is brought back, or the face lies black in full light
+            N = np.array(N, float).reshape(-1, 3, 3)
+            f = (n/np.maximum(big, 1e-12)[:, None])[:, None]
+            N = np.where((N*f).sum(2, keepdims=True) < .7, form.unit(f+N*.5), N)
+            rows[i] = (P, U.reshape(np.shape(UV)).astype(np.asarray(UV).dtype), C_, N.reshape(np.shape(rest[1])).astype(np.asarray(rest[1]).dtype))
+
+
 def head_paint(k, site, c, n, ch):
     p = c[None]
-    new = new_head(c, ch) and not (n[2] > .5 and c[2] < 1.4 and head.room(p)[0] < .3)       # no fresh stone in the mouth's floor: one pale slab among the dark ones looked dropped there
+    new = new_head(c, ch) and not (n[2] > .5 and c[2] < 1.4 and head.room(p)[0] < .3) and not hollow(p)[0]       # no fresh stone in the mouth's floor or in the empty eye: one pale slab among the dark ones looked dropped there
     col = tone(ch, new, c[2]*1.6)
     look = dict(mat=STONE if new else SEA, col=col*(1. if new else 1.12), out=.01 if new else 0.)
     side = 1 if c[0] >= 0 else -1
     if c[1] < -7.4 and head.bony(p)[0] > .15:       # the break: each stone stands out or back as it tore, pale where it is fresh
         look.update(out=ch.uniform(-.08, .22), col=col*ch.uniform(.85, 1.35))
-    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and c[1] > -7.9 and head.room(p)[0] > .4 and head.bony(p)[0] > .12:       # the hide of the skull and cheeks, lapping back and down
+    if (c[1] < .2 or (c[1] < 7.9 and c[2] > 4.25)) and c[1] > -7.9 and head.room(p)[0] > .4 and head.bony(p)[0] > .12 and not hollow(p)[0]:       # the hide of the skull and cheeks, lapping back and down
         def uv(P, N):
             u = P[:, 0] if abs(n[1]) > .6 else P[:, 1] if abs(n[2]) < .6 else P[:, 0]
             v = P[:, 1] if abs(n[2]) >= .6 else P[:, 2]+P[:, 1]*(.25 if abs(n[1]) <= .6 else 0)
@@ -211,6 +241,8 @@ def giant_pieces(faces=3500):
     giant.solids(out)
     giant.palm_steps(out["GiantArm"], R, block, plain)
     giant.lid(out["GiantTrunk"], R, block, plain)
+    for m in out.values():
+        unstretched(m, 3.)
     print("giant", note, {k: m.count for k, m in out.items()})
     return out
 
@@ -391,6 +423,152 @@ def rim(M):
 
 
 
+
+def mouldings(M):
+    """Where the eye's passage opens into the room on the side the rim does not reach: a rounded nosing of stones over the bare edge."""
+    A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
+    u = form.unit(B-A)
+    x = form.unit(np.cross([0, 0, 1.], u))
+    y = np.cross(u, x)
+    n = 72
+    S, r_ = np.arange(-.9, 3., .02), np.arange(.2, 1.9, .01)
+    C, O = [], []
+    for q in np.arange(n)*math.tau/n:
+        d = x*math.cos(q)+y*math.sin(q)
+        P = A+u*S[:, None, None]+d*r_[None, :, None]
+        k = head.socket(P.reshape(-1, 3)).reshape(P.shape[:2]) > 0
+        e = k.argmax(1)
+        P = P[np.arange(len(S)), e]
+        wall = k.any(1) & (e > 5) & (head.room(P) > .02) & (head.solid(P) < -.1)
+        i = wall.argmax() if wall.any() else 0
+        if i and (P[i][0] > -2.56):
+            C.append(P[i]); O.append(d)
+        else:
+            C.append(None); O.append(d)
+    runs, at = [], [i for i in range(n) if C[i] is not None]
+    start = next((i for i in range(n) if C[i] is None), 0)
+    run = []
+    for k in range(n+1):
+        i = (start+k) % n
+        if k < n and C[i] is not None and (not run or np.linalg.norm(C[i]-C[run[-1]]) < .45):
+            run.append(i)
+        else:
+            if len(run) > 3: runs.append(run)
+            run = [i] if k < n and C[i] is not None else []
+    R = np.random.default_rng(12)
+    for run in runs:
+        c = np.array([C[i] for i in run])
+        for _ in range(5):
+            c[1:-1] = (c[:-2]+2*c[1:-1]+c[2:])/4
+        a = np.array([form.grad(head.socket, p[None]-0*p)[0] for p in c])       # into the stone from the passage
+        b = np.array([form.grad(head.room, p[None])[0] for p in c])             # into the stone from the room
+        a, b = (v/np.linalg.norm(v, axis=1)[:, None] for v in (a, b))
+        m = form.unit(-(a+b))
+        # over the passage's wall, round the edge, over the room's wall
+        along = lambda g, h: (h-(h*g).sum(1)[:, None]*g)/np.maximum(np.linalg.norm(h-(h*g).sum(1)[:, None]*g, axis=1), 1e-6)[:, None]
+        p1, p2 = along(a, b), along(b, a)
+        G = np.array([c+p1*.17+a*.10, c+p1*.14-a*.065, c+p1*.06-a*.078, c+m*.070, c+p2*.06-b*.065, c+p2*.13-b*.050, c+p2*.16+b*.10])       # narrow, so that it turns the corners without folding
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
+        w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G.mean(1), axis=0), axis=1))]
+        i, last = 0, len(c)-1
+        while i < last:
+            j = i+1
+            while j < last and s[j]-s[i] < R.uniform(.36, .6): j += 1
+            j = last if last-j < 2 else j
+            g = G[:, i:j+1]
+            f = sum(np.cross(g[k, q+1]-g[k, q], g[k+1, q]-g[k, q]) @ m[i+q] for k in range(1, 5) for q in range(j-i))
+            dark = np.array([.5, .85, .95, 1., .95, .85, .5])[:, None]*np.where(np.isin(np.arange(j-i+1), (0, j-i)), .66, 1.)
+            UV = np.stack(np.broadcast_arrays(s[i:j+1][None]/4+R.random(), w[:, None]/4+R.random()), -1)
+            stone = mesh.Mesh()
+            stone.grid(SEA, g, UV, dark[..., None]*np.array([.88, .85, .74])*R.uniform(.74, .98), flip=bool(f < 0))
+            for P, U, C_, N in stone.parts[SEA]:       # where the edge turns sharply a cell folds over: it is turned to face out, or it shows black
+                P, U, C_, N = (np.array(v, float).reshape(-1, 3, np.shape(v)[-1]) for v in (P, U, C_, N))
+                n_ = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])
+                near = np.linalg.norm(P.mean(1)[:, None]-c[None], axis=2).argmin(1)
+                b_ = (n_*m[near]).sum(1) < 0
+                for v in (P, U, C_, N): v[b_] = v[b_][:, ::-1]
+                N[b_] *= -1
+                M.tris(SEA, P, U, C_, N)
+            i = j
+        print("nosing", len(c), "points", c[0].round(2), c[-1].round(2))
+
+
+
+BED = lambda P: head.ball(P*[-1, 1, 1], head.EYE+(.75, .1, 0), (2.7, 2.9, 2.7))
+
+
+def passage(M):
+    """The way through the empty eye, from the room to the hide: courses of squared stones that follow its hollow, as a mason would line it."""
+    A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
+    u = form.unit(B-A)
+    x = form.unit(np.cross([0, 0, 1.], u))
+    y = np.cross(u, x)
+    n = 84
+    q = np.arange(n)*math.tau/n+.03
+    D = x*np.cos(q)[:, None]+y*np.sin(q)[:, None]
+    S, r_ = np.arange(-.6, 4.4, .04), np.arange(.3, 2.2, .01)
+    away = np.zeros((n, len(S)))
+    first, last = np.zeros(n), np.zeros(n)
+    for i, d in enumerate(D):
+        P = A+u*S[:, None, None]+d*r_[None, :, None]
+        F = P.reshape(-1, 3)
+        k = (np.minimum(head.socket(F), BED(F)) > 0).reshape(P.shape[:2])
+        k[:, -1] = True
+        e = k.argmax(1)
+        away[i] = r_[e]
+        W = P[np.arange(len(S)), e]
+        inside = np.flatnonzero((head.room(W) < .03) & (S < 2.2))
+        first[i] = S[inside[-1]]+.05 if len(inside) else S[np.flatnonzero(e > 0)[0]]+.10
+        last[i] = S[np.flatnonzero(head.solid(W) < 0)[-1]]-.10
+    ring_ = lambda v, w: np.convolve(np.r_[v[-len(w)//2:], v, v[:len(w)//2+1]], w/w.sum(), "same")[len(w)//2+len(w) % 2:][:n]
+    w = np.array([1., 2, 1])
+    first, last = ring_(first, w), ring_(last, w)
+    away = np.stack([ring_(v, np.array([1., 2, 3, 2, 1])) for v in away.T], 1)
+    at = lambda i, s, o: A+u*s+D[i % n]*(np.interp(s, S, away[i % n])-o)
+    R = np.random.default_rng(31)
+    step, rows, joint = 7, 0, .012
+    deep = np.linspace(first.min(), last.max(), round((last.max()-first.min())/.52)+1)       # courses square to the way through
+    for c, (s0, s1) in enumerate(zip(deep[:-1], deep[1:])):
+        for j in range(0, n, step):
+            ii = np.arange(j, j+step+1)+(c % 2)*(step//2)
+            lo, hi = np.maximum(s0, first[ii % n]), np.minimum(s1, last[ii % n])
+            on = np.flatnonzero(hi-lo > .02)       # what of the stone lies on the wall; its cut end goes under the moulding
+            if len(on) < 2:
+                continue
+            on = np.arange(on[0], on[-1]+1)
+            ii, lo, hi = ii[on], lo[on], np.maximum(hi[on], lo[on]+.02)
+            o = R.uniform(.045, .062)
+            top = np.array([[at(i, a+(b-a)*t, o) for i, a, b in zip(ii, lo, hi)] for t in (0, 1)])
+            back = np.array([D[i % n] for i in ii])
+            face = np.array(top)
+            face[:, 0] += (top[:, 1]-top[:, 0])*min(joint/max(np.linalg.norm(top[:, 1]-top[:, 0], axis=1).mean(), .02), .4)
+            face[:, -1] += (top[:, -2]-top[:, -1])*min(joint/max(np.linalg.norm(top[:, -1]-top[:, -2], axis=1).mean(), .02), .4)
+            deepness = np.linalg.norm(top[1]-top[0], axis=1)[:, None]
+            v = (top[1]-top[0])/np.maximum(deepness, 1e-6)
+            e = np.minimum(joint, deepness*.3)
+            face[0] += v*e
+            face[1] -= v*e
+            col = np.array([.90, .88, .77])*R.uniform(.74, 1.)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(face.mean(0), axis=0), axis=1))]
+            off = R.random(2)
+            UV = np.stack([np.broadcast_to(run/4, (2, len(run))), np.stack([lo*0, deepness[:, 0]])/4], -1)+off
+            f = np.cross(face[0, 1]-face[0, 0], face[1, 0]-face[0, 0]) @ -back[0] < 0
+            M.grid(SEA, face, UV, np.broadcast_to(col, face.shape), flip=bool(f))
+            loop = np.vstack([face[0], face[1][::-1]])       # its worn edge, down into the joint
+            low = np.vstack([top[0]+back*.035, (top[1]+back*.035)[::-1]])
+            loop, low = np.vstack([loop, loop[:1]]), np.vstack([low, low[:1]])
+            t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(loop, axis=0), axis=1))]/4
+            M.grid(SEA, np.array([loop, low]), np.stack(np.broadcast_arrays(t[None]+off[0], np.array([0, .01])[:, None]+off[1]), -1), np.array([.8, .35])[:, None, None]*np.broadcast_to(col, (2, len(loop), 3)), flip=not f)
+            rows += 1
+    print("passage", rows, "stones in", len(deep)-1, "courses")
+
+
+def lined(c):
+    """The stones of the head's own shell that passage() stands before: left out."""
+    p = c[None]
+    return p[0, 0] < -.4 and min(head.socket(p)[0], BED(p)[0]) < .10 and head.room(p)[0] > .45 and head.solid(p)[0] < -.45
+
+
 def brow(M):
     """The same kerb round the empty eye from outside, where its hole comes out through the hide: the shell has the thickness of its stones there."""
     A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
@@ -498,7 +676,7 @@ def carving(M):
         band(P, a*np.cos(q)[:, None]+b*np.sin(q)[:, None], [(-.10, -.06), (-.05, .12), (.05, .13), (.14, -.05)], 4, old)
         q = np.linspace(-.9, math.pi+.9, 15)       # the eye's rim, open below
         P = [out((s*1.6, head.EYE[1]+.1+1.62*math.cos(t), head.EYE[2]+1.52*math.sin(t)), (s, 0, 0)) for t in q]
-        band(P, np.stack([q*0, np.cos(q), np.sin(q)], 1), [(-.12, -.10), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.08)], 2, old)
+        band(P, np.stack([q*0, np.cos(q), np.sin(q)], 1), [(-.12, -.10), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.08)] if s > 0 else [(-.12, -.38), (-.08, .16), (.08, .20), (.12, .07), (.24, .11), (.30, -.38), (-.12, -.38)], 2, old)       # round the empty eye it is seen from behind as well: whole stones, let into the head
 
 
 def ring(M, form_, a, b, half, k, col, n=26, gone=(), proud=.07, wide=4.2):
@@ -550,7 +728,7 @@ def head_piece(faces=1900):
             q["mat"], q["col"], q["uv"], q["out"] = SEA, np.minimum(q["col"]*(1.7 if q["mat"] == SCALE else 1.15 if q["mat"] == STONE else 1.25)*(1. if c[2] < 4.3 else 1.3), 1), None, ch.uniform(-.03, .04)
         return q
     form.built(S, head.whole, (-6, -9.9, -1), (6, 10.2, 9.6), .14, HEADS, faces=faces, length=1.42, seed=5, paint=paint, note=note, edge=.045, sink=.045, flat_within=.06,
-               drop=lambda k, c, n, ch: c[2] < -.25 or (c[2] < .2 and n[2] < -.6) or (c[1] < -7.4 and head.bony(c[None])[0] > .15 and ch.random() < (.62 if n[1] < -.6 else .34)))
+               drop=lambda k, c, n, ch: lined(c) or c[2] < -.25 or (c[2] < .2 and n[2] < -.6) or (c[1] < -7.4 and head.bony(c[None])[0] > .15 and ch.random() < (.62 if n[1] < -.6 else .34)))
     B = form.skin(lambda P: head.whole(P)+.17, (-6, -9.9, -1), (6, 10.2, 9.6), .2, 900)
     torn = (B[:, :, 1].mean(1) < -6.6)       # the packing of rubble and lime behind the stones, open to the day at the break
     M.tris(SEA, B[~torn], mesh.planar(B[~torn].reshape(-1, 3), SEA, np.array([0, 1., 0])), .14)
@@ -560,21 +738,23 @@ def head_piece(faces=1900):
     lip = lambda P: np.maximum(head.whole(P)+LINE, form.box(P, (0, 5.1, 3.1), (8.4, 7.2, 1.9), .05))       # and the lip, where the roof of the mouth meets the snout
     lining(M, form.skin(lip, (-4.2, 1.2, 2.), (4.2, 9., 4.3), .11, 700))
     # close behind every stone that faces a hollow, its own stone again: where two do not meet there is a shallow joint, never a black slit or the sky
-    inner = lambda P: np.minimum(head.room(P), head.socket(P))
-    B = form.skin(lambda P: np.maximum(head.whole(P)+LINE, inner(P)-.32), (-4.8, -5.6, .5), (3.6, 9., 6.4), .11, 2600)
+    inner = lambda P: np.min([head.room(P), head.socket(P), head.ball(P*[-1, 1, 1], head.EYE+(.75, .1, 0), (2.9, 3.1, 2.9))], 0)
+    B = form.skin(lambda P: np.maximum(head.whole(P)+LINE, inner(P)-.32), (-5.4, -5.6, .5), (3.6, 9., 8.2), .11, 3600)
     c = B.mean(1)
     B = B[(np.abs(head.whole(c)+LINE) < .06) & (inner(c) < .25)]
     lining(M, B)
     teeth(M)
     palate(M)
     rim(M)
+    mouldings(M)
+    passage(M)
     brow(M)
     carving(M)
     horns(M)
     for s, y1 in ((1, -.5), (-1, -1.8)):       # inside the long walls, so that no crossing of joints lets the day in
         q = [(s*2.82, y, z) for y, z in ((-5.2, F-.2), (y1, F-.2), (y1, 3.5), (-5.2, 3.5))]
         I.quad(SEA, *(q if s < 0 else q[::-1]), None, .10)
-    lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47))
+    lamp(I, rand("ysan hall lamp"), (0, -2.2, head.FLOOR+3.47), up=.10)       # the ceiling is 6 cm above: the cord goes into it
     head_solids(M, I)
     # the eye: rings round a slit
     c, r = head.EYE+(-.15, .1, 0), 1.17
@@ -598,5 +778,7 @@ def head_piece(faces=1900):
                 q = q[::-1]
             M.quad(STONE, *q, None, k)
     M.poly(STONE, slit, None, .16)
+    unstretched(M)
+    unstretched(I)
     print("head", note, M.count, I.count)
     return dict(Head=M, HeadHall=I)
