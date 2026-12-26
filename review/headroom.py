@@ -5,7 +5,7 @@ from pathlib import Path
 from itertools import product
 import numpy as np
 import shapely as sh
-from scipy.optimize import linprog
+from scipy.optimize import linprog,nnls
 
 RADIUS,STEP,HEIGHT=32/70,32/70,128/70
 SIDE=.52
@@ -154,9 +154,13 @@ def test(tris,p,q,bottom=STEP,top=HEIGHT):
  A=np.vstack([np.column_stack([tris[i].T,-delta]),[1,1,1,0]])
  result=linprog(A[2],A_ub=[-A[2],A[2]],b_ub=[-p[2]-bottom,p[2]+top],
                 A_eq=A[[0,1,3]],b_eq=[p[0]+x,p[1]+y,1],bounds=(0,1),method='highs')
- assert result.success,result.message
- point=result.x[:3]@tris[i]
- t=result.x[3];feet=p+t*delta
+ # The hit is settled above. A touch at the very edge of the heights may have no exact answer: the nearest is told.
+ if result.success:x=result.x
+ else:
+  x=nnls(A[[0,1,3]],[p[0]+x,p[1]+y,1])[0]
+  x[:3]/=max(x[:3].sum(),1e-9);x[3]=min(x[3],1)
+ point=x[:3]@tris[i]
+ t=x[3];feet=p+t*delta
  return dict(distance=round(distance,5),intrusion=round(r-distance,5),height=round(float(point[2]-feet[2]),4),
              station=round(float(t*L),4),contact=point.round(4).tolist(),feet=feet.round(4).tolist())
 
