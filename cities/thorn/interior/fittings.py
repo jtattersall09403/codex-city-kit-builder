@@ -66,7 +66,8 @@ def hearth(style, H, grand=False):
     for a, b in (((-.31, .29, .163), (.31, .275, .163)), ((-.13, .20, .272), (-.37, .75, .160)), ((.13, .20, .272), (.37, .74, .160))):          # one log lies at the back of the bed, two rest on it and on the bed in front; the middle is the flame's
         f = np.subtract(b, a); side = np.cross(f/np.linalg.norm(f), (0, 0, 1.)); [m.beam('beam', list(a), list(b), .076, .076, c, ends=True, up=tuple(u)) for u, c in (((0, 0, 1.), .40), (side+(0, 0, 1.), .33))]
     m.poly('clay', [[-.45*k, .2, .13], [.45*k, .2, .13], [.45*k, d+.12, .11], [-.45*k, d+.12, .11]], None, .16)
-    m.boxes += [[0, d/2, H/2, w, d, H, 0.], [0, d+.2, .05, w+.2, .42, .1, 0.]]; return m
+    top = .10+oh; jw = (w-ow)/2          # solid where it is built: two jambs, the back, the breast over the mouth and the stone; the mouth is open, so a pot on its frame stands over the logs
+    m.boxes += [[s_*(ow+jw)/2, d/2, top/2, jw, d, top, 0.] for s_ in (-1, 1)]+[[0, (d-.52)/2, top/2, ow, d-.52, top, 0.], [0, d/2, (top+H)/2, w, d, H-top, 0.], [0, d+.2, .05, w+.2, .42, .1, 0.]]; return m
 
 
 def firepit(style):
