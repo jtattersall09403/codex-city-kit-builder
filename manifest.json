@@ -1,5 +1,5 @@
 {
- "made_at": "e8eb8cd513a5475980266fbfb4e07d3bd4c5ceb6",
+ "made_at": "69a025a0a8e8cbbf6790206e70249983cbc85f74",
  "files": {
   "LOD/meshes/Argonia/Tsonac/ARGYsaFallenA_lod_0.nif": {
    "bytes": 207,
@@ -34,8 +34,8 @@
    "sha256": "9664ac9e800a0dd71c80b2e09485bd982481d943de4092473d36250b5dd61871"
   },
   "LOD/meshes/Argonia/Tsonac/ARGYsaHaulShore_lod_0.nif": {
-   "bytes": 29917,
-   "sha256": "9d7bf27616c8f1d2ab4b979f95f08dca9b29d0eb0aebc4f45ebd86e617292c8f"
+   "bytes": 30909,
+   "sha256": "bb5ac06b6ec72bfe92703bbc3a8265e0604f45a6b32e69413e8fbbf23f995474"
   },
   "LOD/meshes/Argonia/Tsonac/ARGYsaHead_lod_0.nif": {
    "bytes": 94174,
@@ -86,8 +86,8 @@
    "sha256": "b0fe76aecf12b0b5ee8a5ddf55d396fa10817c0fe8913f506e085c21992d1eb2"
   },
   "LOD/meshes/Argonia/Tsonac/ARGYsaPlatform_lod_0.nif": {
-   "bytes": 16276,
-   "sha256": "cc57b133d133f43f0c285c417cdca427516b8d92c1345079d76597dbea44e693"
+   "bytes": 23592,
+   "sha256": "3416d0c3bfe042cffc60c313346ee16cb4ac0098be14c1c6a425d32575770d0f"
   },
   "LOD/meshes/Argonia/Tsonac/ARGYsaScaffold_lod_0.nif": {
    "bytes": 62652,
@@ -198,24 +198,24 @@
    "sha256": "cb3301cc7dba209db7a904dee22f58dadeb547421519c9f94a6f306d7ea8d6c7"
   },
   "meshes/Argonia/Tsonac/ARGYsaHaulShore.nif": {
-   "bytes": 300185,
-   "sha256": "4e178afa71b82fb22b213a1b6fe08f2441618d084b46d9c27504259a52b5d646"
+   "bytes": 304055,
+   "sha256": "6310b685471e37dcdf5379f67d8ad59fb6a978da19b45a61ad8da1ad9f1dd020"
   },
   "meshes/Argonia/Tsonac/ARGYsaHead.nif": {
-   "bytes": 1073794,
-   "sha256": "1e0f2e284bb1e01eff80b2ef54b6855aa54e79ab60468f15337f959a3b02e816"
+   "bytes": 1245704,
+   "sha256": "a439787e92bd16789f605e7d9e8cc1a5dcb3599e8fcd27a6d3932823dae6b237"
   },
   "meshes/Argonia/Tsonac/ARGYsaHeadBoards.nif": {
    "bytes": 351129,
    "sha256": "f077a0ea03955eebda211b0576e8bdf2e7125e4bdcb33d98d78fc56ef91d1699"
   },
   "meshes/Argonia/Tsonac/ARGYsaHeadHall.nif": {
-   "bytes": 156241,
-   "sha256": "4ee91509d5c7bf2cf7667962d9c46bfb6f57aa8cc3f333e83ed40710dd3c7302"
+   "bytes": 156209,
+   "sha256": "045d8c61f29ec970d508d93be42d32b897b505e2fe5f5d363c5fe5d982f3a32a"
   },
   "meshes/Argonia/Tsonac/ARGYsaHeadLife.nif": {
-   "bytes": 68958,
-   "sha256": "460aa66aa1b64777a2b0dbaf6bc0d9594fa7f684db07c4c3f466dd38b9d0e557"
+   "bytes": 129084,
+   "sha256": "fb48377fc339db66c0f20a6cfd0f1356e8b2c9a525d844a8088d190054be7449"
   },
   "meshes/Argonia/Tsonac/ARGYsaHeadSteps.nif": {
    "bytes": 33354,
@@ -290,8 +290,8 @@
    "sha256": "9c7aad6d870534d7c406ec784ab594910aa81e255560e1560d5a2c48828f8282"
   },
   "meshes/Argonia/Tsonac/ARGYsaPlatform.nif": {
-   "bytes": 61497,
-   "sha256": "1ae1ee7ed4b91113a0fc99adf6f378a7b90aeb90428396434946270d5a16d873"
+   "bytes": 60481,
+   "sha256": "c36a713e4fb261a0895cb7e1157153564f131000a6b942403d8b287a8b503fa0"
   },
   "meshes/Argonia/Tsonac/ARGYsaRaised.nif": {
    "bytes": 38301,
