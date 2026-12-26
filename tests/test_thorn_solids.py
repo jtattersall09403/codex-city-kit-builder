@@ -13,7 +13,7 @@ class Solids(unittest.TestCase):
     def setUpClass(cls):
         """Thorn's own modules, and the names given back: other kits have files of the same names."""
         names = [p.stem for p in HERE.glob('*.py')]; old, had = list(sys.path), {k: sys.modules.pop(k, None) for k in names}; sys.path[:0] = [str(HERE), str(ROOT/'kits/core')]
-        try: cls.marks, cls.dress, cls.streets = (importlib.import_module(k) for k in ('landmarks', 'dress', 'streets')); cls.stair = cls.streets.ascent()[0]; cls.paved = [m for k, m in cls.streets.build()[0].items() if k.startswith('Pave')]; cls.wares, cls.bridge = importlib.import_module('wares'), importlib.import_module('harbour').bridge()[0]
+        try: cls.marks, cls.dress, cls.streets = (importlib.import_module(k) for k in ('landmarks', 'dress', 'streets')); cls.stair = cls.streets.ascent()[0]; cls.paved = [m for k, m in cls.streets.build()[0].items() if k.startswith('Pave')]; cls.nature, cls.wares, cls.scene, cls.bridge = importlib.import_module('nature'), importlib.import_module('wares'), importlib.import_module('scene'), importlib.import_module('harbour').bridge()[0]
         finally:
             sys.path[:] = old
             for k, v in had.items():
@@ -57,6 +57,26 @@ class Solids(unittest.TestCase):
         import json
         rows = [b for s in json.loads((ROOT/'cities/thorn/draft/dressing.json').read_text())['spaces'] for b in s['built']]; self.assertGreater(len(rows), 200)
         self.assertEqual([b['id'] for b in rows if math.dist(b['at'][:2], (-35.1*70+213176.3, -54.4*70+170762.2)) < 6.*70], [])          # its floor is solid, and is no paving
+
+    def test_a_root_is_one_skin(self):
+        """Pieces of root set end to end opened black notches at each bend: every edge but the two end rings is shared."""
+        from collections import Counter
+        nature = self.nature; m = type(self.wares.cart())(); nature.limb(m, [(0, 0, 2), (2, 0, 2.2), (4, 1, 1), (6, 3, -1)], [1., .8, .5, .2], 7, knots=.15)
+        P = np.asarray(m.merged()['bark'][0]); P = np.round(np.asarray([t for q in P for t in ((q,) if len(q) == 3 else (q[[0, 1, 2]], q[[0, 2, 3]]))]), 3)
+        E = Counter(tuple(sorted((tuple(t[i]), tuple(t[(i+1) % 3])))) for t in P for i in range(3)); self.assertEqual(sum(v == 1 for v in E.values()), 14); C = P.mean((0, 1)); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); first = np.abs(P.mean(1)[:, 0]) < 1.4
+        self.assertGreater(((n*(P.mean(1)-[1, 0, 2.1])).sum(1)[first] > 0).mean(), .9)          # and looks outward
+
+    def test_finer_shapes_move_no_goods(self):
+        """A finer step once shifted 35 sets of goods in eight spaces: what is fitted afterwards is unseen by whatever looks for free ground, and leaves no part of an odd name behind."""
+        scene = self.scene; from lite import faces
+        m = type(self.wares.cart())(); q = lambda k, z: m.quad(k, (0, 0, z), (1, 0, z), (1, 1, z), (0, 1, z)); [q(k, z) for k, z in (('trim', 0), ('trim-', 1), ('trim+', 2))]; seen = lambda: sorted({float(t[0, 2]) for t in faces.world({'a': m}, [('a', (0, 0, 0), 0., 1., '')], ())[0]})
+        self.assertEqual(seen(), [0, 1]); scene.fitted(m); self.assertEqual(seen(), [0, 2]); self.assertEqual(list(m.parts), ['trim'])
+
+    def test_what_a_basket_holds_stays_inside_it(self):
+        for r, h in ((.3, .4), (.27, .34), (.2, .26)):
+            for seed in range(6):
+                q = self.wares.basket('salt', r, h, False, seed).merged(); P = np.asarray(q['wares'][0]).reshape(-1, 3); W = np.asarray(q['wicker'][0]).reshape(-1, 3) if 'wicker' in q else P[:0]
+                low = P[(P[:, 2] > h*.7) & (P[:, 2] < h*.95)]; self.assertLess(np.hypot(*low[:, :2].T).max(), r*(.91 if r > .22 else .83), (r, seed))
 
     def test_a_cheek_of_the_claims_stair_is_no_higher_than_it_is_drawn(self):
         m = self.stair; P = [(x, y) for x in (-65.5, -56.6) for y in np.arange(-97.6, -66, .7)]; s, d = self.tops(m, P), self.tops(m, P, False); self.assertGreater((d > 0).sum(), 40); self.assertLess((s-d)[d > 0].max(), .12)

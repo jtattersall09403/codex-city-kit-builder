@@ -123,7 +123,13 @@ def dome(R, H, seg=20):
     c = [(R*1.02*math.cos(t), R*.86*math.sin(t)) for t in np.linspace(0, math.pi/2-.06, 7)]; m.lathe('gilt', (0, 0, H), c, seg, np.array([.72, .9, 1, 1, 1, 1, 1]))
     lo, hi = np.array(c[2]), np.array(c[3])
     for i in range(10):       # dark vents, each flat on the middle of one face of the dome: set on the true curve they stood off its flat faces
-        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); c0 = on((lo+hi)/2)-f*.07+np.cross(e, f)*.015; m.poly('trim', [c0+e*.22-f*.3, c0+e*.22+f*.1, c0+f*.45, c0-e*.22+f*.1, c0-e*.22-f*.3], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+        a = (2*i+.5)*math.tau/seg; e = np.array([-math.sin(a), math.cos(a), 0]); on = lambda q: np.array([q[0]*math.cos(math.pi/seg)*math.cos(a), q[0]*math.cos(math.pi/seg)*math.sin(a), H+q[1]]); f = on(hi)-on(lo); f /= np.linalg.norm(f); u = np.cross(e, f); c0 = on((lo+hi)/2)-f*.07
+        out = [(-.30, -.38), (.30, -.38), (.30, .12), (0, .56), (-.30, .12)]; q = lambda k, d, s_=1.: c0+e*out[k][0]*s_+f*((out[k][1]-.02)*s_+.02)+u*d
+        m.poly('trim-', [c0+e*x+f*y+u*.015 for x, y in ((.22, -.3), (.22, .1), (0, .45), (-.22, .1), (-.22, -.3))], [(.0, .95), (.02, .95), (.03, .99), (.04, .95), (.05, .95)], .6)
+        m.poly('trim+', [q(k, .02, .72) for k in range(5)], [(.0, .95), (.02, .95), (.03, .97), (.04, .99), (.05, .97)], .42)          # the dark way in, sunk behind a gilt lip that throws a shadow over it
+        for k in range(5):
+            l = (k+1) % 5; w_ = math.dist(out[k], out[l])/2
+            for A_, B_, C_, D_, c_ in ((q(k, -.04), q(l, -.04), q(l, .15), q(k, .15), .9), (q(k, .15), q(l, .15), q(l, .17, .74), q(k, .17, .74), 1.1), (q(k, .17, .74), q(l, .17, .74), q(l, .02, .72), q(k, .02, .72), .5)): m.quad('gilt+', A_, B_, C_, D_, [(0, .1), (w_, .1), (w_, .17), (0, .17)], c_)
     z = H+R*.86; m.lathe('gilt', (0, 0, z-.1), [(R*.12, 0), (R*.16, R*.1), (R*.05, R*.22), (R*.09, R*.32), (.02, R*.8)], 6); m.solid((0, 0, H/2), (R*1.5, R*1.5, H)); return m
 
 

@@ -20,6 +20,7 @@ The exterior is built whole by the light kit in `build/`, on its own ground, to 
 - `build/walk.py`: every door and every named point is reached from the south gate, on the collision geometry.
 - Outdoor, plant, register, furnishing and cost checks: 0 faults, inside every limit of docs/cost.md.
 - `draft/seen.json`: every big piece stands in a picture, and every broken row is cured with a new picture or left by the lead. The pictures are in `progress/seen/` and `progress/gallery/`.
+- Every space, wall side and made piece was drawn and looked at again after the first delivery; what that found is in the work log, cured.
 - `build/holes.py`: rays from head height over every open space find nothing but thin seams (see the work log).
 
 ## Remaining

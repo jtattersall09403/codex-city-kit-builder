@@ -48,7 +48,7 @@ def basket(fill=None, r=.27, h=.34, ears=True, seed=0, heaped=1.):
     m = Mesh(); n = 10
     if r > .22: turn(m, 'wicker', (0, 0, 0), [(r*.72, 0), (r*.92, h*.45), (r, h), (r*1.09, h+.012), (r*1.05, h+.045), (r*.94, h+.03), (r*.90, h*.72)], n, 2, [.55, .85, .8, 1.05, 1.2, .85, .4], u0=seed*.3, v=[0, .4, .82, .88, .96, 1., .6])
     else: turn(m, 'wicker', (0, 0, 0), [(r*.72, 0), (r, h), (r*.93, h+.01)] if fill else [(r*.72, 0), (r, h), (r*.93, h+.01), (r*.7, .03)], n, 2, [.55, 1.05, .9, .4][:3 if fill else 4], u0=seed*.3, v=[0, .9, 1., .4][:3 if fill else 4])
-    if fill: heap(m, fill, (0, 0, h*.80), r*.93, (.10+.10*heaped)*r/.27, 8, seed=seed)
+    if fill: heap(m, fill, (0, 0, h*.80), r*(.84 if r > .22 else .77), (.10+.10*heaped)*r/.27, 8, seed=seed)
     if ears:
         for g in (-1, 1): A = np.linspace(0, math.pi, 5); Q = [np.array([g*(r*1.02+.02*math.sin(a)), .09*math.cos(a), h-.02+.10*math.sin(a)]) for a in A[::2]]; [pole(m, a, b, .014, 'rope', 3) for a, b in zip(Q, Q[1:])]
     m.solid((0, 0, h/2), (r*1.8, r*1.8, h)); return m

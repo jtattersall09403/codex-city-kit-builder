@@ -155,6 +155,7 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
     p.hang = hang; miss = sorted({x[0] for x in p.refs}-set(p.pieces)); p.refs = [x for x in p.refs if x[0] in p.pieces]
     if miss: print('MISSING', miss)
     if dressed and green and not coarse: import dress; dress.place(p, height)
+    [fitted(m) for m in p.pieces.values()]
     [lime.settle(m, FAR) for m in p.pieces.values()]
     print('shaded', shade.place(p.pieces, p.refs, [landmesh().merged()['land'][0]], skip=('leaf', 'cloth', 'water', 'openings', 'gilt', 'land'), store=SITE.parents[1]/'work/Thorn/shade.pkl'), 'corners', round(time.time()-t, 1), 's') if shaded else None
     for k, m in p.pieces.items():          # a corner of paving is never black: the game darkens it once more itself
@@ -163,6 +164,15 @@ def assemble(coarse=False, green=True, shaded=True, dressed=True):
                 if n in m.parts: m.parts[n] = [(P, U, C*np.maximum(1, (.30+.40*C.mean(-1, keepdims=True))/np.maximum(C.mean(-1, keepdims=True), .05)), N) for P, U, C, N in m.parts[n]]
     merge(p, B)
     print('assembled', len(p.pieces), 'pieces', len(p.refs), 'refs', sum(p.pieces[r[0]].count for r in p.refs), 'triangles', round(time.time()-t, 1), 's'); return p
+
+
+def fitted(m):
+    """The shapes that are put on after the goods are set down. A part named `trim+` is not there for whatever looks for free ground, and one named
+    `trim-` is there only for that: a step or a root can be drawn finer without one jar in a street being moved."""
+    for k in [k for k in m.parts if k[-1] in '+-']:
+        rows = m.parts.pop(k)
+        if k[-1] == '+': m.parts.setdefault(k[:-1], []).extend(rows)
+    return m
 
 
 HOUSEHOLD = ('Pot', 'Bloom', 'Ivy', 'Shrub', 'Palm', 'Tree', 'Cypress', 'Pergola', 'Awning', 'Planter', 'WallLamp', 'HangLamp')

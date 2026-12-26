@@ -12,13 +12,13 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 
 | Item | Per cent | Missing to reach 90 | Commit |
 |---|---|---|---|
-| Plants, trees and climbers | 90 | 71 climbers by the shared recipe; plants from earth are rows for the game's own, seen here as stand-ins | r48 |
+| Plants, trees and climbers | 90 | 71 climbers by the shared recipe; plants from earth are rows for the game's own, seen here as stand-ins; the stand-in tree's roots and boughs are one skin, with no notch at a bend | r52 |
 | Stilt row's thatch | 90 |  | r48 |
 | Shared recipes still to take | 90 | leaf and rubble now shared; the lean cut on `main` is not used: Thorn is under its aim without it | r48 |
 | Goods that found no room | 90 | looked at close: Votive, TempleWalk and Petitioners carry pots, jars, climbers and stalls; what found no room was left out | r48 |
 | StoneQuay walking | 92 | measured: the great wall and the market hall stand in the rest of it | r48 |
 | Outdoor furnishing check | 95 | 0 faults; one table in the weigh yard left out, nobody could sit at it | r48 |
-| Closed is closed (`build/holes.py`) | 94 | slits closed in Crown Lane's steps, a retaining bank, tiled eaves, ridge caps and under ten stepped roofs; guards in `test_lite_roof.py` and `test_thorn_streets.py` | r48 |
+| Closed is closed (`build/holes.py`) | 94 | slits closed in Crown Lane's steps, a retaining bank, tiled eaves, ridge caps and under ten stepped roofs; guards in `test_lite_roof.py` and `test_thorn_streets.py`; the worn lip runs on beside a leaning wall, so Crown Lane's steps no longer end ragged | r52 |
 | Wall tops | 90 | great wall, towers, parapets and tiled roofs all drawn a few centimetres out of true | r48 |
 | Trade signs and faction banners | 92 | six held signs and six held banners as rows in `draft/reservations.json`; the painted cloths on walls carry no emblem | r48 |
 
@@ -32,7 +32,7 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Doors | 90 | the plank door is plain, as a poor house's is | r48 |
 | Windows and lattices | 90 | pane is flat amber by day in the preview; how it glows is set in the game | r48 |
 | Roofs, tile and glazed | 91 |  | r48 |
-| Domes and gilt | 90 |  | r48 |
+| Domes and gilt | 90 | the ten flat dark vents are sunk openings with a gilt lip | r52 |
 | Cranes and well | 91 | crane 3,204 triangles, from 3,738 | r48 |
 | Saltrice Queen | 90 | boards plain close up | r48 |
 | Window and lamp glass as their own materials | 92 |  | r48 |
@@ -44,9 +44,9 @@ The per cent is my own estimate against the 90 level, not a mark. Every space, w
 | Joined models | 92 | neighbours that share a cell and its sheets are one model: draws from 1,927 to 1,183 | r48 |
 | Faces turned away (`faces.seal`) | 92 | every face whose back is seen, near or from 160 m, is laid on both sides | r48 |
 | Gables, turrets and palace crowns | 90 | boards under every overhang; every crown stands inside its roof | r48 |
-| Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket | r48 |
+| Lamps and awnings on leaning walls | 91 | 117 set by a ray at the height of the bracket; the bowl of a lamp and of a fire has an inside | r52 |
 | Budgets | 96 | nothing over a limit | r48 |
-| cost, by docs/cost.md | 90 | heaviest view 667,000 triangles and 231 joined draws, 25 lights; heaviest 25 squares 773,000 and 1,183 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,183 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r48 |
+| cost, by docs/cost.md | 90 | heaviest view 646,000 triangles and 234 joined draws, 25 lights; heaviest 25 squares 779,000 and 1,219 loose draws, 30 lights. Line 5 asked for 700,000: the city began this work at 1,927 draws, and joining neighbours took it to 1,183 for 76,000 more triangles. By the costs measured on the play machine (3.6 ms a thousand draws, 0.85 ms a million triangles, docs/cost.md) that is 2.7 ms saved for 0.06 ms spent, so the triangles stay | r52 |
 
 ## Made pieces
 
@@ -63,7 +63,7 @@ Every piece was drawn close from the front, the side and the back this round, an
 | Crates | 90 | boards, battens and corner posts | r48 |
 | Casks | 91 | inner rim faces outward | r48 |
 | Big jars | 91 |  | r48 |
-| Baskets | 90 | handles thin: thicker ones would pass the aim | r48 |
+| Baskets | 90 | handles thin: thicker ones would pass the aim; a heap no longer comes through the side | r52 |
 | Rolled nets | 90 | more sides and a loose end | r48 |
 | Rope coil | 90 | rounder, its loose end closed | r48 |
 | Rug | 90 | pattern plain at 1 m: the sheet is full at 2048 | r48 |
@@ -119,7 +119,7 @@ Every piece was drawn close from the front, the side and the back this round, an
 | WestPost | 90 | the game's own wall bench are rows for the intake | r48 |
 | UpperPass | 90 |  | r48 |
 | PalaceReturn | 90 |  | r48 |
-| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design | r48 |
+| CrownLane | 90 | the walls beside the stair are the Conclave's own and plain by design; every step ends in its lip | r52 |
 | EastWalk | 90 |  | r48 |
 | LowerRim | 91 |  | r48 |
 | PuntLane | 90 | the game's own traps and rope are rows for the intake | r48 |
@@ -138,6 +138,12 @@ Every piece was drawn close from the front, the side and the back this round, an
 | PublicBerth | 90 | the game's own traps and rope are rows for the intake | r48 |
 | field-hist | 90 | a stand-in; the game's own Hist takes its place | r48 |
 | FieldShelter | 90 | the game's own barrow are rows for the intake | r48 |
+
+## The round after the delivery
+
+Every one of the 57 city spaces and 27 wall, field, quay and ship views was drawn again from the delivered build and looked at, and 88 pictures were read by three readers with no brief. Nothing hung in the air, stood open or blocked a way. The made pieces were drawn from the front, the side and the back (`gallery/r52-pieces-*.jpg`). Six faults came of it, all cured: open bends in the tree's roots, flat vents on the domes, ragged step ends in Crown Lane, a lamp bowl and a fire bowl with no inside, and goods that came through the side of a basket.
+
+The finer shapes are fitted after the goods are set down (`scene.fitted`), so no set of goods moved: `draft/dressing.json` and every `furnish.json` are the same to the byte as in the export of 2d736e6e.
 
 ## Left at 90
 
