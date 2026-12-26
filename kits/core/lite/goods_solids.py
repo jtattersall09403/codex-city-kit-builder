@@ -63,6 +63,10 @@ def one(a):
         was = shelved.fallen(T, B, H)
         if not was: return f.stem, None, ''
         b, h = shelved.shelved(T, B, H); left = shelved.fallen(T, b, h)
+        while left:                                                       # a solid that is no upright box and fills the room over a board goes: the boards bear, and stop a walker
+            over = [i for i, q in enumerate(h) if any(o > u and shelved.held((*at, z, 1.), [], [q])[1] > .05 for z, at, u, o in left)]
+            if not over: break
+            b, h = shelved.shelved(T, b, [q for i, q in enumerate(h) if i not in over]); left = shelved.fallen(T, b, h)
     except ValueError as e: return f.stem, None, str(e)
     if not dry: nif.resolid([dict(path=f, to=to, solid=kind, boxes=b, hulls=h)])
     return f.stem, (len(B)+len(H), len(b)+len(h), len(was)), '; '.join(f'{z} m {at}' for z, at, *_ in left)
