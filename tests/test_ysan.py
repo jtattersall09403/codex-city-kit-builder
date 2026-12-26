@@ -103,6 +103,17 @@ class Ysan(unittest.TestCase):
         self.assertLess(off.max(), .022*1.8)
         self.assertGreater(np.hypot(.48-abs(P[:, 1]), .525-abs(P[:, 2])).min(), .02)       # it bends over the arris, and turns no square corner
 
+    def test_the_raised_stone_rests_on_its_sledge(self):
+        """Its two outer bearers once stood past its ends: it lay on the middle one alone and seemed to hang."""
+        import haul
+        import inspect
+        import re
+        src = inspect.getsource(haul)
+        bars = [float(v) for v in re.search(r"for x in \((-[.\d]+), 0, ([.\d]+)\):.*under the load", src).groups()]
+        lo, hi = (float(v) for v in re.search(r"block\(M, \((-[.\d]+), -.48, z0\), \(([.\d]+),", src).groups())
+        self.assertGreater(bars[0]-.075, lo)
+        self.assertLess(bars[1]+.075, hi)
+
     def test_two_doors_with_partners(self):
         doors = read("interactions.json")
         self.assertEqual({d["id"]: d["partner"] for d in doors}, {"ysan/last-arch": "ysan/hall/slab", "ysan/seat-lid": "ysan/hall/shaft"})

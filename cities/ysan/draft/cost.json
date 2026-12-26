@@ -347,7 +347,7 @@
 "big": true
 },
 "ARGYsaHeadBoards": {
-"triangles": 8756,
+"triangles": 8980,
 "sheets": [
 "TsoIn_timber",
 "YsaCloth",
@@ -377,7 +377,7 @@
 "radius": 384.4
 },
 "ARGYsaHeadLife": {
-"triangles": 5477,
+"triangles": 5864,
 "sheets": [
 "TsoIn_timber",
 "YsaFibre"
@@ -385,9 +385,9 @@
 "middle": [
 -32.6,
 228.6,
-251.7
+252.2
 ],
-"radius": 390.6
+"radius": 390.8
 },
 "ARGYsaHeadSteps": {
 "triangles": 432,

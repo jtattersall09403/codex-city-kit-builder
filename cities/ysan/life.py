@@ -196,7 +196,7 @@ def handshop():
 
 
 def hatch(M, R):
-    """The divers' way out through the empty eye is made like a doorway: two posts, a lintel and a sill of drift timber wedged in the hole, and its mat rolled up under the lintel."""
+    """The divers' way out through the empty eye is made like a doorway: two posts, a lintel and a sill of drift timber wedged in the hole, and a mat half let down."""
     A, B = np.array([-1.3, -.5, 4.55]), np.array([-4.6, 1., 6.])
     u = form.unit(B-A)
     side = form.unit(np.cross([0, 0, 1.], u))
@@ -214,14 +214,17 @@ def hatch(M, R):
     craft.turned(M, a, b-a, [(0, .062), (float(np.linalg.norm(b-a)), .054)], WOOD, "b4", sides=7, col=.86)
     a, b = (np.array([*e[:2], foot_+.02])+side*k*.08 for e, k in zip(ends, (-1, 1)))
     beam(M, a, b, .24, .09, R, col=.80, arris=.014)
-    a, b = (np.array([*q[:2], head_-.155])-side*k*.10 for q, k in zip(low, (-1, 1)))
-    craft.rope(M, [a+(b-a)*t for t in (0, .33, .66, 1)], .085, ROPE, "thatch", sides=8, col=.80)
+    a, b = (np.array([*q[:2], head_-.03])-side*k*.09 for q, k in zip(low, (-1, 1)))       # a mat hung from the lintel, let down to a man's chest against the spray
+    out = np.cross(side, [0, 0, 1.])
+    out *= np.sign(out @ -u)       # its better face to the room
+    S, H = np.linspace(0, 1, 7), np.array([0, .25, .5, .74, .92])
+    G = np.array([[a+(b-a)*t-(0, 0, h)+out*(.066+.028*math.sin(9*t+1)*h/.9+.05*h*h) for t in S] for h in H])
+    cover.mat_over(M, G, ROPE, fringe=.12, col=np.array([1.05, .92, .68])*.86, out=out, seed=5)
     n = np.cross(form.unit(b-a), [0, 0, 1.])
-    for t in (.18, .5, .82):       # tied up to the lintel: each cord goes round the two of them, drawn tight
-        c = a+(b-a)*t
-        w = np.array([(q*math.cos(k), z+q*math.sin(k)) for q, z in ((.092, 0), (.066, .155)) for k in np.linspace(0, math.tau, 9)[:-1]])
-        w = w[ConvexHull(w).vertices]
-        craft.rope(M, [c+n*y+(0, 0, z) for y, z in (*w, w[0])], .011, ROPE, sides=3, tail=False)
+    for t in (.06, .28, .5, .72, .94):       # laced over the lintel
+        c = np.array([*(a+(b-a)*t)[:2], head_])
+        w = [(.080*math.cos(k), .080*math.sin(k)) for k in np.linspace(0, math.tau, 9)]
+        craft.rope(M, [c+n*y+(0, 0, z) for y, z in w], .011, ROPE, sides=3, tail=False)
 
 
 def headlife():

@@ -62,6 +62,7 @@ def kelp(M, R, a, b, out, long=(.5, .95), step=.085, pegs=True):
     way /= np.linalg.norm(way)
     va, vb = ROPE.v("bark", 0), ROPE.v("bark", 1.)
     s = .06
+    craft.rope(M, [at(t)-UP*.075+out*.048 for t in np.linspace(.01, .99, 8)], .011, ROPE, sides=4, tail=False, col=.95)       # and a second cord drawn over them, so that the draught takes none
     while s < W-.05:
         p, L, w = at(s/W), R.uniform(*long), R.uniform(.042, .066)
         hue = np.minimum(np.array([(.80, .90, .42), (.86, .70, .36), (.66, .80, .36), (1., .80, .44)][R.integers(4)])*R.uniform(.95, 1.25), 1.)

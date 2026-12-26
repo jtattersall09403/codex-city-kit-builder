@@ -163,7 +163,7 @@ def sledge(M, R, z=.24):
     for y in (-.40, .40):
         beam(M, (-1.25, y, z), (1.25, y, z), .15, .17, R)
         beam(M, (1.25, y, z), (1.62, y, z+.13), .14, .15, R)
-    for x in (-.95, 0, .95):
+    for x in (-.66, 0, .66):       # under the load, whose ends stand past them
         beam(M, (x, -.54, z+.13), (x, .54, z+.13), .15, .09, R)
         for y in (-.40, .40):
             craft.turns(M, (x, y, z+.06), (0, 1, 0), .19, .25, 3, .013, ROPE)
