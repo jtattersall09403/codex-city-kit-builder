@@ -64,3 +64,8 @@ def test_its_rim_goes_back_into_the_wall(slab):
 def test_a_sheet_of_its_own_lies_at_its_own_scale(slab):
     name, P, UV, _ = laid(slab, tall=8., tile=("bark", 2.))
     assert name == "bark" and np.isclose(np.ptp(UV[:, 1]), 4)
+
+
+def test_what_is_cut_off_keeps_the_scale_of_the_whole(slab):
+    _, P, _, _ = laid(slab, tall=8., below=.3)
+    assert np.isclose(P[:, 2].max(), 2.) and np.isclose(np.ptp(P[:, 0]), 8.)
