@@ -80,8 +80,8 @@ def models():
         m.shade(lambda P, N: np.where(np.hypot(P[:, 0], P[:, 1]) < 3.36, .40, 1.))          # under its roof it is dim
         return K.bench(m, 3.27, 30, 150, seed=4)
     piece("OpenHouse", openhouse, big=True)
-    piece("DoorReed", lambda: K.leaf(1.15, 2.13, "hide", 2))
-    piece("DoorReedS", lambda: K.leaf(1.05, 2.03, "hide", 3))
+    piece("DoorFlap", lambda: K.leaf(1.15, 2.13, "hide", 2))
+    piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
     piece("Drowned", lambda: K.drum(3.3, 2.7, holes=[dict(a=-90, w=1.05, h=2.1), dict(a=100, w=.42, h=.6, z=1.3)], top=K.broken(4, 2.7, 1.5, 200, 290), seed=54, wet=2.0, moss=.6).add(K.bench(K.disc(Mesh(), 3.4, .02, seed=3), 3.25, 20, 150)).add(G.hearth(cold=True)), big=True)
     piece("Quay", lambda: quay())
     piece("QuaySteps", lambda: K.steps(9, 2.4, .22, .34, seed=9, moss=.6))
@@ -204,7 +204,7 @@ def build():
         S.put("Quay", 0, 0, LEVEL-3.02, a*D, "the round quay")
     S.put("Quay", 0, 0, LEVEL-3.02, 90*D, "the round quay")
     S.put("QuaySteps", 0, 0+RQ-9*.34-.1, LEVEL-9*.22, 0, "steps into the pool") if False else S.put("QuaySteps", (RQ-3.1)*math.cos(80*D), (RQ-3.1)*math.sin(80*D), LEVEL-9*.22+.01, 80*D-math.pi/2, "steps into the pool")
-    for (n, r, a, q), key, leaf in zip(HOMES, ("ShopHouse", "GuestHouse", "SmallHouse", "SmallHouse", "SmallHouse"), ("DoorReed", "DoorReed", "DoorReedS", "DoorReedS", "DoorReedS")):
+    for (n, r, a, q), key, leaf in zip(HOMES, ("ShopHouse", "GuestHouse", "SmallHouse", "SmallHouse", "SmallHouse"), ("DoorFlap", "DoorFlap", "DoorFlapS", "DoorFlapS", "DoorFlapS")):
         x, y, yaw = q*math.cos(a*D), q*math.sin(a*D), a*D-math.pi/2+(.0 if n != "Small" else .15)
         S.put(key, x, y, LEVEL, yaw, "a mended house")
         w = 1.15 if n != "Small" else 1.05
@@ -247,7 +247,7 @@ def build():
     S.put("Stall", 12.6*math.cos(112*D)*1.42, 12.6*math.sin(112*D)*1.42-.4, LEVEL, 112*D-math.pi/2+.3, "a bead-seller's stall")
     S.put("Forge", -19.6, 11.9, LEVEL, 2.2, "the smith's forge"); S.put("Moulds", -21.4, 14.2, LEVEL+.02, .6, "moulds for new tubes")
     S.fire("forge", "forge", (-19.6, 11.9, LEVEL+.80), .8, "Forge", what="the relic-smith's fire")
-    for i, (x, y, a) in enumerate(((-9.6, 14.4, 2.2), (1.6, 17.6, 1.4), (12.6, 11.2, .8), (-16.4, 5.4, 2.8), (16.8, 4.6, .3))):
+    for i, (x, y, a) in enumerate(((-9.6, 14.4, 2.2), (1.6, 17.6, 1.4), (12.6, 11.2, .8), (-16.4, 5.4, 2.8), (17.6, 2.7, .0))):
         S.put("LampPost", x, y, LEVEL, a, "a lamp")
         S.fire(f"lamp{i}", "candle", (x+.6*math.cos(a), y+.6*math.sin(a), LEVEL+2.77-.50), None, "LampPost", what="an oil lamp")
     for i, t in enumerate((ta, tb)):
@@ -316,30 +316,30 @@ def shop(S):
     R = Space(S, "RelicSmith", "The relic-smith's shop", "a limed round room where old Kothringi arms are mended, hung and sold, with the smith's bed behind a mat", "works", "the relic-smith", by="Chime-Keepers", ambient=.075, tall=3.2)
     R.put("ShopIn"); R.put("ShopRoof"); piece("ShopDress", shopdress, big=True); R.put("ShopDress"); R.lights.append(dict(id="roof", kind="glow", at=[0, 0, 3.0], radius=6.5, strength=.55, colour=[1., .78, .50], shadow=False, fixture="lamplight thrown back by the reed"))
     piece("Counter", lambda: counter()); piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("WorkBench", lambda: G.workbench(1.9)); piece("Screen", lambda: works.screen(2.2, 1.9, NEW, TIMBER, "weave", broken=.03)); piece("HatchRim", hatch); piece("CurShelf", lambda: G.curved_shelf(4.5, -17, 17, (.9, 1.4)))
-    R.door("shop/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorReed", partner="pool/shop/out")
+    R.door("shop/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorFlap", partner="pool/shop/out")
     R.put("Counter", .35, -.55, 0, 0, "the counter"); R.spot("counter", "top", .35, -.55, .94, math.pi, (2.5, .55, .8), True)
-    R.round("RackS", 4.42, 160, 0); R.by_wall("blades", "weapon rack", "store", 4.42, 16, "restored blades and harpoons, racked for a buyer to try"); R.goods("onrack", "blades", "for sale", "a blade and a shield he has cleaned", "kothringi heavy shield|iron dagger", "few"); R.put("CurShelf", 0, 0, 0, 52*D)
+    R.round("RackS", 4.42, 160, 0); R.by_wall("blades", "weapon rack", "store", 4.42, 16, "restored blades and harpoons, racked for a buyer to try"); R.goods("onrack", "blades", "for sale", "blades and shields he has cleaned", "kothringi heavy shield|iron dagger|kothringi wheel shield|iron dagger", "full"); R.put("CurShelf", 0, 0, 0, 52*D)
     R.spot("shelfA", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), .90, 52*D+math.pi/2, (2.2, .30, .44), True); R.spot("shelfB", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), 1.40, 52*D+math.pi/2, (2.2, .30, .44), True)
     R.round("WorkBench", 4.30, 91, 0, "his bench"); R.spot("bench", "top", 0, 3.93, .88, math.pi, (1.7, .6, .8), True)
     R.put("Screen", -2.55, .75, 0, 1.05, "a screen of reed before the bed")
     for i, a in ((1, 160),):
         R.spot(f"rackf{i}", "top", 4.22*math.cos(a*D), 4.22*math.sin(a*D), .10, a*D+math.pi/2, (1.5, .26, 1.3), True)
-        R.goods(f"arms{i}", f"rackf{i}", "for sale", "restored shields, stood on their rims" if i == 0 else "corroded blades still to be cleaned, and a wheel shield", "kothringi wheel shield|kothringi heavy shield|kothringi bone shield" if i == 0 else "corroded sword blade|kothringi wheel shield|corroded sword hilt", "some")
+        R.goods(f"arms{i}", f"rackf{i}", "for sale", "restored shields, stood on their rims" if i == 0 else "corroded blades still to be cleaned, and a wheel shield", "kothringi wheel shield|kothringi heavy shield|kothringi bone shield" if i == 0 else "corroded sword blade|kothringi wheel shield|corroded sword hilt|kothringi heavy shield|corroded sword blade", "full")
     R.put("HatchRim", 2.3, -2.55, 0, .5, "the way down to the wet cellar")
     R.door("shop/hatch", 2.3, -2.55, 0, 150, .9, .9, "WetCellar", "down to the wet cellar", kind="trap", partner="pool/cellar/up")
     R.by_wall("bed", "sleeping pallet", "bed", 4.4, 196, "behind the screen, out of the customers' sight", user="the relic-smith", must=True) if False else R.stand("bed", "sleeping pallet", "bed", -3.15, -.75, 20, "behind the screen, out of the customers' sight", user="the relic-smith", must=True)
     R.by_wall("chest", "household chest", "container", 4.4, 128, "the takings and the best pieces", owner="the relic-smith", contents="stock", lock=4, must=True)
     R.stand("stool", "stool", "seat", .2, .55, -90, "behind the counter", user="the relic-smith"); R.stand("stool2", "stool", "seat", -.2, 2.8, 90, "at the bench", user="the apprentice"); R.stand("rug", "woven rug", "dressing", -.1, -2.35, 90, "red, for the shop's front")
-    for i, (p, a, why) in enumerate((("tall jar", 224, "oil for the blades"), ("wide jar", 236, "sand to scour with"), ("crate", -4, "ingots of tin and copper"), ("wicker basket", 73, "rags"), ("tied sack", 111, "charcoal"), ("murk jar", 248, "wax"))):
+    for i, (p, a, why) in enumerate((("tall jar", 224, "oil for the blades"), ("wide jar", 236, "sand to scour with"), ("crate", -4, "ingots of tin and copper"), ("wicker basket", 73, "rags"), ("tied sack", 111, "charcoal"), ("murk jar", 248, "wax"), ("wicker basket", 210, "blades still to be cleaned"), ("small lidded basket", 218, "beads by colour"))):
         R.by_wall(f"st{i}", p, "store", 4.42, a, why)
     R.stand("lamp", "saxhleel lantern", "light", 9, 9, 0, "x") if False else None
     piece("LampR", lambda: T.lamp(4, .9)[0]); R.put("LampR", .3, -.6, 3.3); R.put("LampR", -.2, 3.0, 3.35); R.put("LampR", -3.1, -.5, 3.0)
     for i, (x, y, z) in enumerate(((.3, -.6, 3.3), (-.2, 3.0, 3.35), (-3.1, -.5, 3.0))):
         R.fires.append(dict(id=f"l{i}", kind="lantern" if i < 2 else "candle", fixture="ARGKoLampR", at=[x, y, z-.85], light=True, why="a copper bowl of oil"))
     R.lights += [dict(id="win", kind="daylight", at=[4.2*math.cos(-38*D), 4.2*math.sin(-38*D), 1.7], radius=6., strength=1., colour=[1., .84, .62], shadow=True, fixture="the shop's open window"), dict(id="win2", kind="daylight", at=[0, 4.2, 1.8], radius=3.5, strength=.5, colour=[.85, .92, 1.], shadow=False, fixture="the window")]
-    R.goods("sale", "counter", "for sale", "a burial mask, a dagger, an axe and a silver ring on a cloth", "kothringi burial mask|iron dagger|axe|silver garnet ring|bowl|coin", "full")
-    R.goods("tools", "bench", "tools", "hammer, tongs, a chisel and a half-cleaned mask", "hammer|tong|chisel|kothringi burial mask|bowl|nail|candle", "full")
-    R.goods("lower", "shelfA", "for sale", "ingots of silver and corundum, pots of wax", "crock|pot|ingot silver|bowl|glazed pot|ingot corundum", "full"); R.goods("upper", "shelfB", "for sale", "glazed bowls and pots from the drowned houses, a mask between them", "glazed pot|glazed bowl|kothringi burial mask|bottle|crock|ewer", "full")
+    R.goods("sale", "counter", "for sale", "burial masks, daggers, an axe and rings on a cloth, a bowl for the coin", "kothringi burial mask|iron dagger|axe|silver garnet ring|kothringi burial mask|bowl|iron dagger|coin|silver jeweled necklace|candle", "full")
+    R.goods("tools", "bench", "tools", "hammer, tongs, a chisel and a half-cleaned mask", "hammer|tong|chisel|kothringi burial mask|bowl|nail|candle|hammer|ingot silver|crock", "full")
+    R.goods("lower", "shelfA", "for sale", "ingots of silver and corundum, pots of wax", "crock|pot|ingot silver|bowl|glazed pot|ingot corundum|crock|ingot silver|bowl|pot", "full"); R.goods("upper", "shelfB", "for sale", "glazed bowls and pots from the drowned houses, a mask between them", "glazed pot|glazed bowl|kothringi burial mask|bottle|crock|ewer|glazed pot|glazed bowl|bottle|beaker", "full")
     R.gives = [dict(kind="service", what="buys and sells restored Kothringi arms; teaches smithing"), dict(kind="treasure", what="the locked chest")]
     R.people = [dict(who="the relic-smith", at="counter", side="back", does="sells")]
     R.left += [dict(id="front", at="zone:A", why="room for customers before the counter")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="racks, shelves and windows fill it") for q in "nesw"]
@@ -384,13 +384,13 @@ def cellar(S):
     R.water = [-3.6, -3.6, 3.6, 3.6, .62]
     R.door("cellar/up", 1.5, -2.05, .78, 140, .9, 2., "RelicSmith", "up to the shop", kind="trap", partner="pool/shop/hatch")
     R.arrival = [.75, -1.35, .78, .9]
-    for i, (p, x, y, a, why) in enumerate((("tall jar", 2.25, .95, 200, "sap-wine"), ("tall jar", -.5, -2.55, 90, "oil"), ("wide jar", -1.05, -2.35, 80, "pickled eel"), ("wide jar", 1.7, 1.45, 210, "rice"), ("store barrel", -2.1, -1.35, 30, "ale"), ("fish basket", .75, .75, 180, "to lift the eels"), ("crate", .15, -2.5, 90, "Kothringi pots, found down here"))):
+    for i, (p, x, y, a, why) in enumerate((("tall jar", 2.25, .95, 200, "sap-wine"), ("tall jar", -.5, -2.55, 90, "oil"), ("wide jar", -1.05, -2.35, 80, "pickled eel"), ("wide jar", 1.7, 1.45, 210, "rice"), ("store barrel", -2.1, -1.35, 30, "ale"), ("fish basket", .75, .75, 180, "to lift the eels"), ("crate", .15, -2.5, 90, "Kothringi pots, found down here"), ("murk jar", 2.45, .35, 190, "honey"), ("murk jar", 2.05, .45, 200, "honey"), ("rope coil", -1.75, -.45, 0, "for the pen"), ("fish basket", -2.45, -.6, 20, "for the small ones"))):
         R.stand(f"c{i}", p, "container" if p == "store barrel" else "store", x, y, a, why, z=.78, **(dict(owner="the relic-smith", contents="food", lock=0) if p == "store barrel" else {}))
     R.stand("chest", "strongbox", "container", 1.0, 1.5, 200, "what he does not show the customers", z=.78, owner="the relic-smith", contents="treasure", lock=4)
     for i, a in enumerate((40, 100, 160)):
         R.spot(f"n{i}", "top", 3.55*math.cos(a*D), 3.55*math.sin(a*D), (.45, .45, .3)[i], a*D+math.pi/2, (.75, .4, .8), True)
     R.spot("shelf", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), .95, -20*D+math.pi/2, (2.2, .28, .40), True); R.spot("shelf2", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), 1.4, -20*D+math.pi/2, (2.2, .28, .40), True)
-    R.goods("n0", "n0", "stores", "glazed pots, sealed", "glazed pot|crock|crock", "some"); R.goods("n1", "n1", "stores", "a skull the finders put back, with a candle", "skull|candle", "few"); R.goods("jars", "shelf", "stores", "crocks and bottles in a row", "crock|bottle|glazed pot|crock", "full"); R.goods("jars2", "shelf2", "stores", "honey, wine and salt", "honey|bottle|crock", "some")
+    R.goods("n0", "n0", "stores", "glazed pots, sealed", "glazed pot|crock|crock", "some"); R.goods("n1", "n1", "stores", "a skull the finders put back, with a candle", "skull|candle", "few"); R.goods("jars", "shelf", "stores", "crocks and bottles in a row", "crock|bottle|glazed pot|crock|bottle|glazed pot|crock|bottle", "full"); R.goods("jars2", "shelf2", "stores", "honey, wine and salt", "honey|bottle|crock|honey|bottle|crock", "full")
     R.fires.append(dict(id="l", kind="candle", fixture="ARGKoLampR", at=[.4, -.6, 2.15], light=True, why="a copper bowl of oil")); R.put("LampR", .4, -.6, 3.0)
     R.lights += [dict(id="door", kind="glow", at=[-.45, 2.6, .8], radius=3.6, strength=.7, colour=[.50, .92, .80], shadow=False, fixture="day through the drowned door"), dict(id="hatch", kind="daylight", at=[1.5, -1.9, 2.9], radius=4., strength=.8, colour=[1., .85, .62], shadow=True, fixture="the open hatch"), dict(id="water", kind="glow", at=[-1.4, 1.2, .5], radius=3., strength=.4, colour=[.3, .75, .7], shadow=False, fixture="the water")]
     R.gives = [dict(kind="treasure", what="the hidden strongbox"), dict(kind="goods", what="eels and wine")]
@@ -421,7 +421,7 @@ def guest(S):
     inner("Guest", 4.5, GUEST, 52, 3.9, [(-78, -40, 2.06, 2.42, 26, 6)])
     R = Space(S, "GuestHouse", "The guest-house", "a round room of mats and red cloth round one fire, where a traveller gets eel stew, sap-wine and a bed", "inn", "the guest-house keeper", by="Chime-Keepers", ambient=.075, tall=3.2)
     R.put("GuestIn"); R.put("GuestRoof"); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("BenchG", lambda: K.bench(Mesh(), 4.46, 96, 150, seed=9)); piece("ShelfG", lambda: G.curved_shelf(4.5, -13, 13, (.9, 1.4)))
-    R.door("guest/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorReed", partner="pool/guest/out")
+    R.door("guest/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorFlap", partner="pool/guest/out")
     R.put("HearthG", 0, .1, 0, .5); R.put("BenchG"); R.put("ShelfG", 0, 0, 0, 20*D)
     R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthG", at=[0, .1, .12], width=.62, light=True, why="stew all day"))
     R.it("pot", "cooking pot", "station", "eel stew", user="the guest-house keeper", on="hearth") if False else None
@@ -457,7 +457,7 @@ def neighbour(S):
     R = Space(S, "NeighbourHouse", "A rope-weaver's house", "one limed round room with its fire in the middle, where a weaver of metal rope lives", "home", "the rope-weaver", by="Chime-Keepers", ambient=.075, tall=2.9)
     R.put("SmallIn"); R.put("SmallRoof"); piece("WeaverDress", weaverdress, big=True); R.put("WeaverDress"); R.lights.append(dict(id="roof", kind="glow", at=[0, 0, 2.7], radius=5., strength=.5, colour=[1., .74, .46], shadow=False, fixture="firelight thrown back by the reed"))
     piece("HearthS", lambda: G.hearth(.5, 9, True)); R.put("HearthS", 0, .2, 0, .8); piece("ShelfN", lambda: G.curved_shelf(3.3, -17, 17, (.95, 1.42))); R.put("ShelfN", 0, 0, 0, 90*D)
-    R.door("neighbour/in", 0, -3.6, 0, 90, 1.05, 2.03, "pool", "out to the lane", leaf="DoorReedS", partner="pool/neighbour/out")
+    R.door("neighbour/in", 0, -3.6, 0, 90, 1.05, 2.03, "pool", "out to the lane", leaf="DoorFlapS", partner="pool/neighbour/out")
     rows, tops = F.dress("home", "chime-keepers", SEED)
     F.stand_round(R, rows, 3.3, [(-90, 30), (90, 20)], SEED, "the rope-weaver", (0, .2))
     for j, z in enumerate((.95, 1.42)):
@@ -518,7 +518,6 @@ def cellardress():
     m, g = Mesh(), np.random.default_rng(5)
     lampwires(m, ((.4, -.6, 3.0),), lambda x, y: K.under_corbel(3.3, 1.6, 1.9, x, y))
     around(m, X.pegs(1.3, 4, 8, .2), 3.22, 215, 2.05)
-    L_.hanging(m, [(x, y, K.under_corbel(3.3, 1.6, 1.9, x, y)) for x, y in ((-1.6, 1.8), (.6, 2.2), (-2.0, -.6))], (.4, 1.1), .025, 4, 4)
     f = lambda s, z: np.stack([3.78*np.cos(100*D-s/3.78), 3.78*np.sin(100*D-s/3.78), z], -1)
     X.lattice(m, lambda s, z: f(s, z)*[.93, .93, 1], .92, 1.0, 0., .42, 3)
     X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water

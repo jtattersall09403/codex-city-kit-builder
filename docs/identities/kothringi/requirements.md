@@ -29,7 +29,7 @@ Two peoples: the **Kothringi**, dead since 2E 560, whose places are ruins, tombs
 | Round quay and causeway in steps into water | 4 | Toklea, Khariton, Boatbuilders' Slip, Korydon | none | works.jetty | stone.terrace, stone.steps | The Chime-Keepers' pool |
 | Half-drowned and drowned house | 4 | Toklea, Nemeon, Creel Ford, Orestheia | none | weather.apply | stone.drum with a waterline | The Chime-Keepers' pool |
 | Leaning pillar, plain and with a stair winding up it | 2 | Korydon, Toklea | none | masonry.stone | stone.pillar | The Chime-Keepers' pool |
-| Column in any height with an eye for a rope | 5 | Kyrenos, Orestheia, Eurydike, Leafstone Shrine, Toklea | none | masonry.stone | stone.column | The hill of chimes, The gallery and the cairn hall |
+| Column in any height with an eye for a rope | 5 | Kyrenos, Orestheia, Eurydike, Leafstone Shrine, Toklea | none | masonry.stone | stone.column | The gallery and the cairn hall |
 | Deck hung on metal rope, level and sloping | 3 | Korydon, Tydeos, Nacydes | none | cover.boards | metal.deck | The Chime-Keepers' pool |
 | Foot-bridge of metal rope and plank over a gap | 4 | Shard Hills, Korydon, Toklea, Ropewalk | none | cover.boards | metal.deck | The Chime-Keepers' pool |
 | Reed mending: cap, screen and patch on an old wall | 7 | Toklea, Korydon, Oeneas, Myroleon, Nacydes, Tydeos, Nemeon | reed fences | cover.reed_wall, cover.mat | stone.mend | The Chime-Keepers' pool, The street in the seam |
@@ -48,33 +48,33 @@ Two peoples: the **Kothringi**, dead since 2E 560, whose places are ruins, tombs
 | Fallen stretch of vault with rubble | 8 | Orestheia, Ropewalk, Moonstone Hill, Eurydike, Ring Cairn, Kharaxos, Khariton, Boatbuilders' Slip | none | lite/rock | deep.fall | The gallery and the cairn hall, The street in the seam |
 | Flooded run and water's edge | 9 | Orestheia, Toklea, Kharaxos, Khariton, Boatbuilders' Slip, Knocking Gate, Ropewalk, Oeneas, Bucalos | none | none needed | a gallery with a water line | The gallery and the cairn hall, The Chime-Keepers' pool |
 | Statue of moonstone, half out of the rock and finished | 4 | Moonstone Hill, Orestheia, Quarry of Faces, Eurydike | none | none | carve.figure | The gallery and the cairn hall |
-| Carved face | 3 | Quarry of Faces, Eurydike, Orestheia | none | none | carve.face | The gallery and the cairn hall |
+| Carved face | 3 | Quarry of Faces, Eurydike, Orestheia | none | none | carve.face, carve.face_stone | The gallery and the cairn hall |
 | Moonstone and copper veins in a wall | 5 | Moonstone Hill, Nacydes, Khariton, Oeneas, Kharaxos | ore the game holds | lite/cliff | deep.vein | The street in the seam, The gallery and the cairn hall |
 | House front that closes a gap in rock, any width | 6 | Nacydes, Tydeos, Quarry of Faces, Boatbuilders' Slip, Shard Hills, Four Smokes | none | masonry.stone | stone.front | The street in the seam |
 | Kiln or oven, domed, with a door | 5 | Shard Hills, Myroleon, Toklea, Oeneas, Nacydes | none | masonry.stone | stone.kiln | The street in the seam |
 | Open casting forge with its floor of moulds | 6 | Nacydes, Korydon, Oeneas, Toklea, Tydeos, Orestheia | anvil, smith's tool board | metal.pair | gear.forge, gear.moulds | The street in the seam |
 | Casting pit with a great bell over it | 3 | Orestheia, Korydon, Oeneas | none | metal.pair | metal.bell, stone.pit | The street in the seam |
-| Leaning hoist with a hook and drum | 4 | Aunike Crown, Nacydes, Moonstone Hill, Orestheia | none | lite/hoist | metal.hoist | The street in the seam |
+| Leaning hoist with a hook and drum | 4 | Aunike Crown, Nacydes, Moonstone Hill, Orestheia | none | lite/hoist | gear.hoist | The gallery and the cairn hall |
 | Crooked pit prop and lintel | 3 | Nacydes, Khariton, Kharaxos | none | craft.member | gear.prop | The street in the seam |
 | Mine gallery in ore rock | 5 | Nacydes, Khariton, Kharaxos, Moonstone Hill, Hide Masts | none | lite/cliff | deep.gallery with a rock skin | The street in the seam |
 | Clay wall printed with palms, whole and broken | 2 | Nacydes, Knocking Gate | none | plaster.plaster | deep.claywall | The street in the seam |
-| Bank of potsherds or slag against a wall | 3 | Shard Hills, Oeneas, Nacydes | none | lite/rock | deep.bank | The street in the seam |
+| Bank of potsherds or slag against a wall | 3 | Shard Hills, Oeneas, Nacydes | none | lite/rock | base.heap in slag or shards | The street in the seam |
 | Frame of chimes that a tune is played on | 3 | Orestheia, Kyrenos, Nacydes | none | metal.pair | metal.frame | The hill of chimes, The gallery and the cairn hall |
 | Door of chimes, bronze gate and barred wicket | 4 | Orestheia, Aunike Crown, Knocking Gate, Eurydike | none | metal.pair | metal.gate | The hill of chimes, The gallery and the cairn hall |
 | Shelf for jars and grave gifts | 6 | Leafstone Shrine, Toklea, Myroleon, Quarry of Faces, Knocking Gate, Korydon | jars, urns | masonry.stone | gear.shelf | The Chime-Keepers' pool, The gallery and the cairn hall |
-| Workshop bench of the bead-setter, the relic-smith, the healer | 6 | Korydon, Toklea, Myroleon, Nacydes, Tydeos, Oeneas | work table, tool boards | craft.member | gear.bench | The Chime-Keepers' pool, The street in the seam |
+| Workshop bench of the bead-setter, the relic-smith, the healer | 6 | Korydon, Toklea, Myroleon, Nacydes, Tydeos, Oeneas | work table, tool boards | craft.member | gear.workbench | The Chime-Keepers' pool, The street in the seam |
 | Kothringi arms and armour on racks and pegs | 6 | Orestheia, Toklea, Eurydike, Aunike Crown, Ropewalk, Tydeos | weapon rack, held arms | craft.member | gear.rack | The hall of raised swords, The Chime-Keepers' pool |
 | Hearth in the middle of a floor with its pot | 11 | Orestheia, Toklea, Oeneas, Creel Ford, Knocking Gate, Myroleon, Four Smokes, Tydeos, Nacydes, Korydon, Nemeon | iron cooking pot | masonry.stone | gear.hearth | The hill of chimes, The Chime-Keepers' pool, The street in the seam |
 | Lamp: a copper bowl on metal rope, and a niche lamp | 8 | Korydon, Toklea, Nacydes, Myroleon, Orestheia, Knocking Gate, Ropewalk, Four Smokes | lanterns | wares.lantern | metal.lamp | The Chime-Keepers' pool, The hall of raised swords, The street in the seam, The gallery and the cairn hall |
 | Eel pen, jar cellar and wet cellar under a house | 3 | Toklea, Nemeon, Myroleon | jars, fish baskets | works.screen | rooms.round_room with a water line | The Chime-Keepers' pool |
 | Boat at a quay | 5 | Toklea, Nemeon, Korydon, Bucalos, Khariton | none | works.boat | the library's boat | The Chime-Keepers' pool |
 | Tents and packs of those who camp in a ruin | 6 | Orestheia, Moonstone Hill, Bucalos, Eurydike, Leafstone Shrine, Shard Hills | bedrolls, the game's tents | works.canopy | furnish.json | The hill of chimes |
-| Rope hook wall and long rope floor | 2 | Ropewalk, Boatbuilders' Slip | rope coils | craft.pin | gear.hooks | not shown |
+| Rope hook wall and long rope floor | 2 | Ropewalk, Boatbuilders' Slip | rope coils | craft.pin | dress.pegs | The Chime-Keepers' pool |
 | Vault with a boat slip in it | 2 | Boatbuilders' Slip, Khariton | none | masonry.stone | deep.gallery, stone.steps | not shown |
 | Ship's hull ashore | 4 | Khariton, Boatbuilders' Slip, Hide Masts, Nemeon | none | the wreck-timber lane | nothing: it is theirs | not shown |
-| Eye-window gallery behind faces | 1 | Quarry of Faces | none | masonry.stone | deep.gallery with openings, carve.face | The gallery and the cairn hall |
+| Eye-window gallery behind faces | 1 | Quarry of Faces | none | masonry.stone | deep.gallery with openings, carve.face | not shown |
 
-The scenes cover 62 of 65 parts (95 in 100), which answer 341 of the 349 calls the places make (97 in 100).
+The scenes cover 62 of 65 parts (95 in 100), which answer 342 of the 349 calls the places make (97 in 100).
 
 Left for the place, because one place alone asks for it:
 

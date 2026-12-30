@@ -315,7 +315,13 @@
     "cities/show-kothringi"
    ],
    "branch": "kits/id-kothringi",
-   "repo": "kits"
+   "repo": "kits",
+   "family": [
+    "kothringi-deep"
+   ],
+   "parts": [
+    "kits/kothringi-stone/"
+   ]
   },
   {
    "id": "lilmothiit-den",
@@ -444,7 +450,13 @@
     "cities/show-kothringi"
    ],
    "branch": "kits/id-kothringi",
-   "repo": "kits"
+   "repo": "kits",
+   "family": [
+    "kothringi-stone"
+   ],
+   "parts": [
+    "kits/kothringi-deep/"
+   ]
   },
   {
    "id": "imperial-workings",

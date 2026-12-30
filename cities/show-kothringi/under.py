@@ -30,6 +30,11 @@ def ground(x, y):
     return .7+n*flat+np.where(np.abs(x) < 5, hill*np.where(y > 2.6, 1, front*0), hill)
 
 
+def stubs():
+    """Where candle stubs stand along the gallery: never where a grave's slab was thrown down."""
+    return [s if all(abs(s-o) > 1.5 for o, _ in OPEN) else s+1.7 for s in (2.2, 6.4, 12.4, 16.0, 21.0, 26.2, 31.4, 35.0, 39.0)]
+
+
 OPEN = []                                                  # the graves that robbers have opened: (metres along the way, height)
 
 
@@ -85,6 +90,8 @@ def models():
     piece("Bank", bank, big=True)
     piece("PathMouth", lambda: K.way([(-7, -34), (-4.5, -22), (-1.2, -12), (0, -5), (0, 1.2)], 2.3, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 6, ragged=.6))
     piece("Hoist", lambda: G.hoist(5.6, 2.6, 2, 3.4))
+    piece("FaceStone", lambda: V.face_stone(2.3, "long", .40, 3)); piece("FaceStone2", lambda: V.face_stone(1.9, "beard", .60, 5))
+    piece("Column", lambda: K.column(3.6, .36, 3)); piece("ColumnBroken", lambda: K.column(3.4, .36, 6, broken_=.5))
     piece("Menhir0", lambda: K.menhir(3.4, 1.05, .6, 2, (-.12, .1), "tri0"))
     piece("Menhir3", lambda: K.menhir(2.5, 1.05, .6, 5, (.24, .1), "wave0"))
     piece("StepsMouth", lambda: K.steps(4, 2.6, .16, .4, seed=6, cheeks=False))
@@ -149,8 +156,6 @@ def front():
     K.disc_cut(m, (0, -1.12, 3.45), (0, -1, 0), .9, "hand")
     f = L.Face((-4.2, -.62, 0), (4.2, -.62, 0), (-4.2, -.62, 4.0), (4.2, -.62, 4.0))
     f.at = (lambda at: lambda s, h, d=0.: at(s, np.asarray(h)-np.floor(np.abs(np.asarray(s, float)-4.2)/.7)*.42*(np.asarray(h) > 2.6), d+.48*(1-((np.asarray(s, float)-4.2)/4.2)**2)))(f.at)
-    for i, s in enumerate((.9, 2.5, 3.9, 5.6, 7.3)):
-        L.over(m, f, s, (2.6, 1.7, .9, 2.2, 3.0)[i], (.12, .10, .09, .13, .11)[i], 20+i, back=1.4)
     L.climber.climb(m, f, 1.0, L.LOOK, high=2.9, wide=1.7, seed=4)
     L.climber.climb(m, f, 7.4, L.LOOK, high=2.4, wide=1.5, seed=9)
     L.climber.spill(m, f, 5.0, 7.6, L.LOOK, drop=1.1, seed=12)
@@ -195,19 +200,6 @@ def bank():
         stones(m, [cuboid((x, y, h(x, y)-.18), (g.uniform(.4, .8), .5, g.uniform(.3, .5)), g.uniform(-.4, .4))], ROCK, .8*np.array([.9, 1., .75]), .08, .04, g)
     for i, (x0, w) in enumerate(((-4.8, 3.4), (-1.7, 3.4), (1.5, 3.5))):
         L.climber.spill(m, Brow(x0, w), .1, w-.1, L.LOOK, drop=2.4, seed=i+90, back=.6)
-    for x0, y0, x1 in ((-6.5, 8.4, -4.4), (-6.5, 8.4, -7.8), (-6.5, 8.4, -10.4), (-1.6, 12.0, -2.2), (9.4, 13.0, 6.2), (9.4, 13.0, 9.9), (-6.5, 8.4, -3.0), (4.0, 9.0, 4.6)):
-        n = 9
-        P = []
-        for i in range(n):
-            t = i/(n-1)
-            x, y = x0+(x1-x0)*t**1.2+.35*math.sin(t*9+x1), y0+(1.6-y0)*t
-            if abs(x) < 4.3 and y < 3.0:
-                break
-            P.append(np.array([x, y, h(x, y)+.06*(1-t)+.03*math.sin(i*2.)]))
-        if len(P) > 3:
-            L.limb(m, P, .20, .03, int(abs(x1)*7), 7)
-            q = P[len(P)//2]
-            L.limb(m, [q, *[np.array([q[0]+s*.5*k, q[1]-.55*k, h(q[0]+s*.5*k, q[1]-.55*k)+.03]) for k in (1, 2, 3) for s in ((1 if x1 > x0 else -1),)]], .09, .02, 3, 5)
     return m
 
 
@@ -216,8 +208,8 @@ def caverndress():
     m, g = Mesh(), np.random.default_rng(6)
     X.day(m, lambda s, z: np.stack([s, z-1.6, 10.0+0*s], -1), 3.4, 3.2)
     A = np.linspace(0, math.tau, 8)[:-1]
-    L.hanging(m, [(1.1*math.cos(a), 1.1*math.sin(a), 8.5) for a in A], (1.2, 3.4), .05, 3, 3)
-    L.hanging(m, [(5.2*math.cos(a+.3), 5.2*math.sin(a+.3), 7.2) for a in A[::2]], (.8, 2.2), .04, 9, 3)
+    L.hanging(m, [(1.1*math.cos(a), 1.1*math.sin(a), 9.5) for a in A], (1.2, 3.4), .05, 3, 3)
+    L.hanging(m, [(5.2*math.cos(a+.3), 5.2*math.sin(a+.3), 8.6) for a in A[::2]], (.8, 2.2), .04, 9, 3)
     W_ = T.span((-8.2, 3.4, 4.6), (7.6, 4.6, 4.8), 1.0, 22)
     T.wire(m, W_, .02)
     for i in range(2, 21, 2):
@@ -241,6 +233,8 @@ def build():
     S.put("Hoist", 4.6, 11.6, None, .5, "the hoist that let the dead down")
     S.put("Menhir0", -4.8, -1.4, None, .4, "a standing stone"); S.put("Menhir3", 5.2, -2.2, None, -.5, "a standing stone"); S.put("Menhir3", -8.4, -1.2, None, 1.2, "a standing stone")
     S.put("Cairn3", -8.4, -4.4, None, .8, "an opened cairn"); S.put("Cairn4", 8.6, .6, None, -.6, "an opened cairn"); S.put("Cairn1", 9.6, 7.6, None, 0, "a cairn on the slope")
+    S.put("Column", -2.5, -7.4, None, .3, "a column for a cable"); S.put("ColumnBroken", 2.1, -8.6, None, 1.1, "a column, snapped")
+    S.put("FaceStone", -6.6, .1, None, .35, "a face cut in a standing block"); S.put("FaceStone2", 7.2, -2.6, None, -.55, "a face cut in a standing block")
     S.put("Rubble", 3.9, 1.0, None, .3, "fallen stones")
     S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
     clear = [(-.5, y, 1.9) for y in range(-30, 3, 2)]+[(-15.5, 1.5, 3), (15, -6, 3), (2.6, -5.2, 2.5), (-3.5, -15.5, 3)]
@@ -323,7 +317,7 @@ def gallery(S):
         R.spot(f"open{i}", "top", *q, p[2]+z, math.atan2(-n[1], -n[0])-math.pi/2, (1.5, .6, .5), True)
         R.goods(f"bones{i}", f"open{i}", "offerings", ("a skull, a mask and beads", "a skull and a bowl", "a flute, a skull and a jug")[i % 3], ("skull|kothringi burial mask|gem garnet|gem amethyst", "skull|glazed bowl|bowl|gem sapphire", "saxhleel bone flute|skull|ewer")[i % 3], "some")
     w = Mesh()
-    for i, s in enumerate((2.2, 6.4, 12.4, 16.0, 21.0, 26.2, 31.4, 35.0, 40.0)):
+    for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
         X.wax(w, (*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16)
@@ -337,7 +331,7 @@ def gallery(S):
     for i, s in enumerate((9.0, 19.5, 30.0, 38.0)):
         p, y = PATH.frame(s)
         L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .018, i, 3)
-    for i, s in enumerate((2.2, 6.4, 12.4, 16.0, 21.0, 26.2, 31.4, 35.0, 40.0)):
+    for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
         R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16, few=2)
@@ -347,8 +341,8 @@ def gallery(S):
     p, y = PATH.frame(1.6)
     q, _ = PATH.frame(8.6)
     R.view("coming in", p+[0, 0, 1.7], q+[0, 0, 1.4], 18)
-    p, y = PATH.frame(16.9)
-    q, y2 = PATH.frame(21.2)
+    p, y = PATH.frame(14.9)
+    q, y2 = PATH.frame(19.6)
     q = q+[-.25*math.sin(y2), .25*math.cos(y2), 0]
     R.view("half way down", p+[.80*math.sin(y), -.80*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
     a = WINDOWS[2]*D

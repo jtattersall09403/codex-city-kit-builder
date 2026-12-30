@@ -30,7 +30,7 @@
  "doors": [
   {
    "slot": "show-kothringi/seam/house/in",
-   "base": "ARGKoDoorReedS",
+   "base": "ARGKoDoorFlapS",
    "kind": "entry",
    "leaves": 1,
    "partner": "show-kothringi/seam/house/out",
@@ -588,8 +588,8 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/12-DoorReedS",
-   "mesh": "ARGKoDoorReedS",
+   "id": "show-kothringi/FounderHouse/12-DoorFlapS",
+   "mesh": "ARGKoDoorFlapS",
    "type": "DOOR",
    "slot": "show-kothringi/seam/house/in",
    "position": [

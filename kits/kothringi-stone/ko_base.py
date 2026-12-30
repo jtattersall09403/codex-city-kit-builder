@@ -297,7 +297,7 @@ def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, 
         d /= np.linalg.norm(d)
         return np.array([d[1], -d[0]])
     for i, (a, b) in enumerate(zip(E, E[1:])):
-        a, b = a+.006, b-.006
+        a, b = a-.003, b+.003
         w = wide*(1.22 if i % 2 else .86)*g.uniform(.92, 1.08)*(1.12 if key and i == n//2 else 1.)
         p, r = at(a), at(b)
         na, nb = way(a), way(b)

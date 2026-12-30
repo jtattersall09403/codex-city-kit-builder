@@ -71,7 +71,7 @@ def _hewn(P, c, r, seed, n=34):
         best = np.maximum(best, v)
     A = np.cross(D, [.3, .2, 1.])
     A /= np.linalg.norm(A, axis=1)[:, None]
-    return best*min(r)+.007*np.sin((P*A[at]).sum(-1)*95)
+    return best*min(r)+.0045*np.sin((P*A[at]).sum(-1)*80+3*wave(P, .35, seed))*(.5+.5*wave(P, .5, seed+9))
 
 
 def _hand(P, h, to, s):
@@ -123,7 +123,7 @@ def _body(P, pose, seated=False, drum=False, book=False, head=True):
 
 
 POSES = dict(
-    reaching=dict(l=(-.42, -.40, 1.42), r=(.30, -.52, 1.20), turn=.3, hair="long"), praying=dict(l=(-.03, -.34, 1.22), r=(.03, -.34, 1.22), nod=.25, hair="bun"),
+    reaching=dict(l=(-.42, -.40, 1.42), r=(.40, -.36, 1.52), turn=.3, hair="long"), praying=dict(l=(-.03, -.34, 1.22), r=(.03, -.34, 1.22), nod=.25, hair="bun"),
     drummer=dict(l=(-.15, -.36, 1.17), r=(.14, -.36, 1.17), nod=.2, hair="long", beard=True), mason=dict(l=(-.16, -.42, 1.12), r=(.34, -.20, 1.50), turn=-.25, hair=None, beard=True),
     singer=dict(l=(-.12, -.26, 1.05), r=(.12, -.20, 1.30), nod=-.28, hair="bun"), listening=dict(l=(-.15, -.10, 1.60), r=(.10, -.28, 1.02), turn=.45, hair="long"),
     reader=dict(l=(-.13, -.30, .73), r=(.13, -.30, .73), nod=.38, hair="bun"), sleeper=dict(l=(-.05, -.185, 1.13), r=(.05, -.20, 1.05), nod=-.12, hair="long", to=(0, -.05, -1.)))
@@ -204,6 +204,18 @@ def face(kind="long", wear=.2, size=1.1, tris=1500, seed=0, mat=STONE):
     return m
 
 
+def face_stone(h=2.3, kind="long", wear=.45, seed=0):
+    """A standing block of living rock with one face cut in it, looking to -y: what stands at a tomb's way or lines a quarry's wall. Its foot is z = 0."""
+    from ko_base import ROCK, STONE, cuboid, stones, tone
+    import ko_stone as K
+    m, g = Mesh(), np.random.default_rng(seed)
+    w = h*.56
+    stones(m, [cuboid((0, .30, -.3), (w, .74, h*.62+.3), 0, top=.97), cuboid((.02, .32, h*.60), (w*.93, .66, h*.40), .02, top=.78)], STONE, tone(g, 2, .84, .94), .09, .03, g)
+    m.add(face(kind, wear, h*.52, 1700, seed), (0, -.03, h*.56))
+    m.hull([(x, y, z) for x in (-w/2, w/2) for y in (-.12, .66) for z in (0, h)])
+    return m
+
+
 def effigy(L=1.95, tris=6400, wear=.08, seed=0, mat=STONE):
     """A knight asleep on a coffin's lid, along x with the head at -x, hands on the hilt of a sword that lies down the body: cut from the lid's own stone, .30 high. Its bed is z = 0."""
     from ko_base import cuboid, stones
@@ -215,6 +227,6 @@ def effigy(L=1.95, tris=6400, wear=.08, seed=0, mat=STONE):
         P, N, O = P[keep], N[keep], O[keep]
         R = np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]])              # she stood looking to -y: now looks up, head to -x
         Q = P @ R.T*k
-        _lay(m, Q+[L/2-.03, 0, .10], N @ R.T, mat, 1., .97, O)
-    stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.20, 0, -.01), (.46, .52, .13), 0)], mat, .95, .012, .003)
+        _lay(m, Q+[L/2-.03, 0, .10+(.055 if up else 0.)], N @ R.T, mat, 1., .97, O)
+    stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.19, 0, -.01), (.36, .56, .10), 0)], mat, .95, .012, .003)
     return m

@@ -26,7 +26,7 @@
  "doors": [
   {
    "slot": "show-kothringi/pool/neighbour/in",
-   "base": "ARGKoDoorReedS",
+   "base": "ARGKoDoorFlapS",
    "kind": "entry",
    "leaves": 1,
    "partner": "show-kothringi/pool/neighbour/out",
@@ -679,8 +679,8 @@
    "section": "show-kothringi/NeighbourHouse"
   },
   {
-   "id": "show-kothringi/NeighbourHouse/15-DoorReedS",
-   "mesh": "ARGKoDoorReedS",
+   "id": "show-kothringi/NeighbourHouse/15-DoorFlapS",
+   "mesh": "ARGKoDoorFlapS",
    "type": "DOOR",
    "slot": "show-kothringi/pool/neighbour/in",
    "position": [

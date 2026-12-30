@@ -82,7 +82,7 @@
   "slot": "show-kothringi/pool/shop/out",
   "building": "ShopHouse",
   "kind": "entry",
-  "key": "ARGKoDoorReed",
+  "key": "ARGKoDoorFlap",
   "pos": [
    -722.3,
    14924.5,
@@ -108,7 +108,7 @@
   "slot": "show-kothringi/pool/guest/out",
   "building": "GuestHouse",
   "kind": "entry",
-  "key": "ARGKoDoorReed",
+  "key": "ARGKoDoorFlap",
   "pos": [
    482.9,
    15084.6,
@@ -134,7 +134,7 @@
   "slot": "show-kothringi/pool/neighbour/out",
   "building": "SmallHouse",
   "kind": "entry",
-  "key": "ARGKoDoorReedS",
+  "key": "ARGKoDoorFlapS",
   "pos": [
    -180.5,
    15558.1,
@@ -186,7 +186,7 @@
   "slot": "show-kothringi/seam/house/out",
   "building": "FrontLow",
   "kind": "entry",
-  "key": "ARGKoDoorReedS",
+  "key": "ARGKoDoorFlapS",
   "pos": [
    13412.0,
    14010.5,

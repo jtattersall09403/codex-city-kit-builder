@@ -35,7 +35,8 @@
   ],
   "fixture": "ARGKoHung1",
   "what": "a lamp in a hung house's window",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/pool/hung2",
@@ -108,14 +109,15 @@
   ],
   "fixture": "ARGKoLampPost",
   "what": "an oil lamp",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/pool/lamp4",
   "kind": "candle",
   "at": [
-   1216.1,
-   14334.4,
+   1274.0,
+   14189.0,
    239.4
   ],
   "fixture": "ARGKoLampPost",
@@ -132,7 +134,8 @@
   ],
   "fixture": "ARGKoPillarTop",
   "what": "a lamp under the sunshade",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/pool/top1",
@@ -144,7 +147,8 @@
   ],
   "fixture": "ARGKoPillarTop",
   "what": "a lamp under the sunshade",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/knights/camp",
@@ -196,7 +200,8 @@
   ],
   "fixture": "ARGKoChimney5",
   "what": "the kilns' smoke",
-  "light": true
+  "light": false,
+  "why": "it only smokes"
  },
  {
   "id": "show-kothringi/seam/smoke1",
@@ -208,7 +213,8 @@
   ],
   "fixture": "ARGKoChimney3",
   "what": "the kilns' smoke",
-  "light": true
+  "light": false,
+  "why": "it only smokes"
  },
  {
   "id": "show-kothringi/seam/lamp0",
@@ -220,7 +226,8 @@
   ],
   "fixture": "ARGKoLampR",
   "what": "a lamp by a door",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/seam/lamp1",
@@ -232,18 +239,20 @@
   ],
   "fixture": "ARGKoLampR",
   "what": "a lamp by a door",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  },
  {
   "id": "show-kothringi/seam/lamp2",
   "kind": "candle",
   "at": [
-   14126.0,
-   13956.6,
-   423.5
+   13944.0,
+   13912.5,
+   416.5
   ],
-  "fixture": "ARGKoLampR",
+  "fixture": "ARGKoLampA",
   "what": "a lamp by a door",
-  "light": true
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
  }
 ]

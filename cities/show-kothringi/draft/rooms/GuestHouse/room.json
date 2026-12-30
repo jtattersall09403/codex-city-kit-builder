@@ -30,7 +30,7 @@
  "doors": [
   {
    "slot": "show-kothringi/pool/guest/in",
-   "base": "ARGKoDoorReed",
+   "base": "ARGKoDoorFlap",
    "kind": "entry",
    "leaves": 1,
    "partner": "show-kothringi/pool/guest/out",
@@ -629,8 +629,8 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/2-DoorReed",
-   "mesh": "ARGKoDoorReed",
+   "id": "show-kothringi/GuestHouse/2-DoorFlap",
+   "mesh": "ARGKoDoorFlap",
    "type": "DOOR",
    "slot": "show-kothringi/pool/guest/in",
    "position": [

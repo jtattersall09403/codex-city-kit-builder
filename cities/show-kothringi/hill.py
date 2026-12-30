@@ -94,7 +94,11 @@ def models():
     piece("Tower9", lambda: tower(12.5, .9, 4, 1.7, 6), big=True)
     piece("TowerSnapped", lambda: K.tower(12.5, 1., state="snapped", seed=3))
     piece("TowerFallen", lambda: K.fallen_tower(13., 1., seed=3))
-    piece("HallWall", lambda: K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35), big=True)
+    def hallwall():
+        m = K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35)
+        m.shade(lambda P, N: np.where((np.hypot(P[:, 0], P[:, 1]) < 7.62) & (P[:, 2] < 3.6), .40, 1.))          # under a roof it is dim, so its door reads as a way in
+        return m
+    piece("HallWall", hallwall, big=True)
     piece("HallDome", lambda: K.dome(9.1, 3.5, 6.2, gone=HGONE, seed=9, thick=.16, course=.7), big=True)
     piece("HallFloor", drum_floor)
     for i in range(3):
@@ -232,7 +236,7 @@ def build():
     S.doors.append(dict(id="deep", slot="hill/deep/out", building="HallWall", key="ChimeDoor", to="ChimeGallery", at=[0, 9.15, TOP+.05], turn=0., arrival=[0, 7.9, TOP+.05], w=1.7, h=2.6))
     S.views = {
         "from the causeway": ((-5.2, -55, 2.7), (1.5, -8, 9.4), 25), "at the gate": ((1.6, -40.5, 3.2), (-1.5, -20, 6.2), 24), "on the lower street": ((3.2, -22.6, 6.0), (-13, -14.6, 6.4), 20),
-        "up the high steps": ((17.6, -19.2, 5.9), (2, -1, 10.), 24), "the ring and the hall": ((8.8, -11.6, 8.3), (-1.5, 1, 9.4), 20), "from the air": ((42, -44, 30), (0, 0, 6), 30), "from the north": ((-24, 42, 5), (0, 4, 9), 26)}
+        "up the high steps": ((17.6, -19.2, 5.9), (2, -1, 10.), 24), "the ring and the hall": ((8.8, -11.6, 8.3), (-1.5, 1, 9.4), 20), "from the air": ((30, -31, 25), (-2, 2, 5), 24), "from the north": ((-24, 42, 5), (0, 4, 9), 26)}
     hall(S)
     house(S)
     out(S)

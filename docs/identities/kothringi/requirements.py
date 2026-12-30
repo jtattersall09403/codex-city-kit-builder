@@ -25,7 +25,7 @@ Round-headed gate in a wall, open, barred or walled up|Or Kn Eu Au|none|masonry.
 Round quay and causeway in steps into water|To Ki Bo Ko|none|works.jetty|stone.terrace, stone.steps|pool
 Half-drowned and drowned house|To Ne Cr Or|none|weather.apply|stone.drum with a waterline|pool
 Leaning pillar, plain and with a stair winding up it|Ko To|none|masonry.stone|stone.pillar|pool
-Column in any height with an eye for a rope|Ky Or Eu Le To|none|masonry.stone|stone.column|hill deep
+Column in any height with an eye for a rope|Ky Or Eu Le To|none|masonry.stone|stone.column|deep
 Deck hung on metal rope, level and sloping|Ko Ty Na|none|cover.boards|metal.deck|pool
 Foot-bridge of metal rope and plank over a gap|Sh Ko To Rw|none|cover.boards|metal.deck|pool
 Reed mending: cap, screen and patch on an old wall|To Ko Oe My Na Ty Ne|reed fences|cover.reed_wall, cover.mat|stone.mend|pool seam
@@ -44,35 +44,35 @@ Joint where fieldstone meets white Ayleid wall or black Argonian stone|Or Sh Eu|
 Fallen stretch of vault with rubble|Or Rw Mo Eu Ri Kh Ki Bo|none|lite/rock|deep.fall|deep seam
 Flooded run and water's edge|Or To Kh Ki Bo Kn Rw Oe Bu|none|none needed|a gallery with a water line|deep pool
 Statue of moonstone, half out of the rock and finished|Mo Or Qu Eu|none|none|carve.figure|deep
-Carved face|Qu Eu Or|none|none|carve.face|deep
+Carved face|Qu Eu Or|none|none|carve.face, carve.face_stone|deep
 Moonstone and copper veins in a wall|Mo Na Ki Oe Kh|ore the game holds|lite/cliff|deep.vein|seam deep
 House front that closes a gap in rock, any width|Na Ty Qu Bo Sh Fo|none|masonry.stone|stone.front|seam
 Kiln or oven, domed, with a door|Sh My To Oe Na|none|masonry.stone|stone.kiln|seam
 Open casting forge with its floor of moulds|Na Ko Oe To Ty Or|anvil, smith's tool board|metal.pair|gear.forge, gear.moulds|seam
 Casting pit with a great bell over it|Or Ko Oe|none|metal.pair|metal.bell, stone.pit|seam
-Leaning hoist with a hook and drum|Au Na Mo Or|none|lite/hoist|metal.hoist|seam
+Leaning hoist with a hook and drum|Au Na Mo Or|none|lite/hoist|gear.hoist|deep
 Crooked pit prop and lintel|Na Ki Kh|none|craft.member|gear.prop|seam
 Mine gallery in ore rock|Na Ki Kh Mo Hi|none|lite/cliff|deep.gallery with a rock skin|seam
 Clay wall printed with palms, whole and broken|Na Kn|none|plaster.plaster|deep.claywall|seam
-Bank of potsherds or slag against a wall|Sh Oe Na|none|lite/rock|deep.bank|seam
+Bank of potsherds or slag against a wall|Sh Oe Na|none|lite/rock|base.heap in slag or shards|seam
 Frame of chimes that a tune is played on|Or Ky Na|none|metal.pair|metal.frame|hill deep
 Door of chimes, bronze gate and barred wicket|Or Au Kn Eu|none|metal.pair|metal.gate|hill deep
 Shelf for jars and grave gifts|Le To My Qu Kn Ko|jars, urns|masonry.stone|gear.shelf|pool deep
-Workshop bench of the bead-setter, the relic-smith, the healer|Ko To My Na Ty Oe|work table, tool boards|craft.member|gear.bench|pool seam
+Workshop bench of the bead-setter, the relic-smith, the healer|Ko To My Na Ty Oe|work table, tool boards|craft.member|gear.workbench|pool seam
 Kothringi arms and armour on racks and pegs|Or To Eu Au Rw Ty|weapon rack, held arms|craft.member|gear.rack|knights pool
 Hearth in the middle of a floor with its pot|Or To Oe Cr Kn My Fo Ty Na Ko Ne|iron cooking pot|masonry.stone|gear.hearth|hill pool seam
 Lamp: a copper bowl on metal rope, and a niche lamp|Ko To Na My Or Kn Rw Fo|lanterns|wares.lantern|metal.lamp|pool knights seam deep
 Eel pen, jar cellar and wet cellar under a house|To Ne My|jars, fish baskets|works.screen|rooms.round_room with a water line|pool
 Boat at a quay|To Ne Ko Bu Ki|none|works.boat|the library's boat|pool
 Tents and packs of those who camp in a ruin|Or Mo Bu Eu Le Sh|bedrolls, the game's tents|works.canopy|furnish.json|hill
-Rope hook wall and long rope floor|Rw Bo|rope coils|craft.pin|gear.hooks|
+Rope hook wall and long rope floor|Rw Bo|rope coils|craft.pin|dress.pegs|pool
 Vault with a boat slip in it|Bo Ki|none|masonry.stone|deep.gallery, stone.steps|
 Ship's hull ashore|Ki Bo Hi Ne||the wreck-timber lane||
 Planted copper gutter and spout|My||||
 Glazed shard cone|Sh||||
 Stair of harpoons|Ty||||
 Silver-blue horn on a stand|Or||||
-Eye-window gallery behind faces|Qu|none|masonry.stone|deep.gallery with openings, carve.face|deep
+Eye-window gallery behind faces|Qu|none|masonry.stone|deep.gallery with openings, carve.face|
 """.strip().split('\n')
 ALONE = ('Planted', 'Glazed', 'Stair of harpoons', 'Silver-blue')
 def main():

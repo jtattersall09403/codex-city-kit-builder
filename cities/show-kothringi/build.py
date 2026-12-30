@@ -55,7 +55,11 @@ def records(S):
             rows.append(dict(id=f"{CITY}/{s.name}/{r['key']}-{i}", key=key_of(r["key"]), section=f"{CITY}/{s.name}", pos=w(s, r["at"]), turn=round(-r["yaw"], 4), scale=r["scale"], what=r["what"]))
         for d in s.doors:
             doors.append(dict(id=f"{CITY}/{d['slot']}", slot=f"{CITY}/{d['slot']}", building=d["building"], kind="entry", key=key_of(d["key"]), pos=w(s, d["at"]), turn=round(-d["turn"], 4), middle=w(s, [*d["at"][:2], d["at"][2]+d["h"]/2]), arrival=w(s, d["arrival"]), facing=round(-d["turn"], 4), what=f"the way into {d['to']}", partner=next((f"{CITY}/{q['slot']}" for q in S_ROOMS[d["to"]].doors if q["partner"] == d["slot"]), None) if d["to"] in S_ROOMS else None))
-        fires += [{**f, "id": f"{CITY}/{f['id']}", "at": w(s, f["at"]), "light": True} for f in s.fires]
+        lit = []                                             # the game needs 8.4 m between two lights outdoors: the greater fire of a pair gives it, and the lesser burns without one
+        for f in sorted(s.fires, key=lambda f: ("forge", "camp", "cook", "hearth", "torch", "candle", "smoke").index(f["kind"]) if f["kind"] in ("forge", "camp", "cook", "hearth", "torch", "candle", "smoke") else 3):
+            if f["kind"] != "smoke" and all(math.dist(f["at"], q["at"]) >= 8.45 for q in lit):
+                lit.append(f)
+        fires += [{**f, "id": f"{CITY}/{f['id']}", "at": w(s, f["at"]), "light": any(f is q for q in lit), **({} if any(f is q for q in lit) else {"why": "it only smokes" if f["kind"] == "smoke" else "a greater fire within 8.4 metres lights the spot"})} for f in s.fires]
         plants += [{**p, "id": f"{CITY}/{p['id']}", "at": w(s, p["at"]), "tall": round(p["tall"], 2)} for p in s.plants]
         for R in s.spaces.values():
             x0, y0, x1, y1 = R.zone
@@ -77,7 +81,7 @@ def records(S):
         k = np.clip((95-d)/20, 0, 1)
         Z = Z*(1-k)+s._g(X-s.o[0], Y-s.o[1])*k
         W = np.maximum(W, k)
-    np.savez_compressed(DRAFT/"land.npz", height=Z.astype("f4")*U, weight=W.astype("f4"), x=X[0]*U, y=Y[:, 0]*U)
+    np.savez_compressed(DRAFT/"land.npz", z=Z.astype("f4")*U, height=Z.astype("f4")*U, weight=W.astype("f4"), x=X[0]*U, y=Y[:, 0]*U)
     J = dict(kit="kothringi", scenes=[])
     M = json.loads((site_.HERE/"scenes.said.json").read_text())
     for s in S:
@@ -155,7 +159,7 @@ def sheets():
         print(dds.pack(maps, t, want, {k: min(Image.open(maps/f"{k}_d.png").width, 1024 if k in SMALL else 2048) for k in want}, 3))
 
 
-DOORS = {"DoorPlank", "DoorReed", "DoorReedS", "DoorOld", "TombDoor", "ChimeDoor"}
+DOORS = {"DoorPlank", "DoorFlap", "DoorFlapS", "DoorOld", "TombDoor", "ChimeDoor"}
 NOGOODS = {"BarracksDress", "Ledge", "WayYard"}          # names in which a word for a shelf stands, and nothing is laid on them
 
 if __name__ == "__main__":

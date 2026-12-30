@@ -157,8 +157,8 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             E2 = np.linspace(0, V, n+1)
             for a, b in zip(E2, E2[1:]):
                 w2 = stout*g.uniform(.9, 1.12)
-                lo = [f(s+u, v, .10) for u, v in ((-w2, a+.008), (w2, a+.008), (w2, b-.008), (-w2, b-.008))]
-                hi = [f(s+u, v, -out*g.uniform(.85, 1.12)) for u, v in ((-w2, a+.008), (w2, a+.008), (w2, b-.008), (-w2, b-.008))]
+                lo = [f(s+u, v, .10) for u, v in ((-w2, a-.004), (w2, a-.004), (w2, b+.004), (-w2, b+.004))]
+                hi = [f(s+u, v, -out*g.uniform(.85, 1.12)) for u, v in ((-w2, a-.004), (w2, a-.004), (w2, b+.004), (-w2, b+.004))]
                 C.append(lo+hi)
         stones(m, C, STONE, tone(g, len(C), .74, .98), .025, .008, g, skip=(0,))
     if sill:
@@ -188,8 +188,12 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         nn = np.array([-math.sin(yaw), math.cos(yaw), 0])*(1 if side == "l" else -1)
         face = p+nn*(R-.02)
         if kind == "grave":
-            stones(m, [cuboid(face+nn*q.get("sink", .17 if side == "l" else .05)+[0, 0, q.get("z", 0.)-.02], (q["w"]+.10, .12, q["h"]+.02), yaw)], STONE, .9*np.array([1, .99, .95]), .03, .012, g)
-            K.disc_cut(m, face+nn*(q.get("sink", .17 if side == "l" else .05)-.07)+[0, 0, q.get("z", 0.)+q["h"]*.52], -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
+            d0, z0, z1 = q.get("sink", .10), q.get("z", 0.)-.015, q.get("z", 0.)+q["h"]+.015      # the slab lies in its opening as the opening lies: along the way's own slope
+            v = (lambda z: z) if side == "l" else (lambda z: V-z)
+            at4 = [(q["s"]+u*(q["w"]/2+.03), v(z)) for u, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
+            stones(m, [[f(a, b, d0+.10) for a, b in at4]+[f(a, b, d0) for a, b in at4]], STONE, .9*np.array([1, .99, .95]), .03, .008, g)
+            mid = np.asarray(f(q["s"], v((z0+z1)/2), d0-.018)).reshape(3)
+            K.disc_cut(m, mid, -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
         if kind == "opened":
             stones(m, [cuboid(face-nn*.42+[0, 0, -.02], (q["w"]*.62, .72, .11), yaw+g.uniform(-.3, .3)), cuboid(face-nn*.5+np.array([math.cos(yaw), math.sin(yaw), 0])*q["w"]*.5, (q["w"]*.4, .5, .11), yaw+g.uniform(.3, .9))], STONE, None, .03, .02, g)
     for s0, s1 in fallen:

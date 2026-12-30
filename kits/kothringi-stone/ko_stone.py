@@ -746,20 +746,20 @@ def bead(m, C, r, kinds, out=None):
     m.tris(BEAD, P.reshape(-1, 3, 3), np.broadcast_to(uv, (n, 24, 3, 2)).reshape(-1, 3, 2), 1., np.broadcast_to(T[None], P.shape).reshape(-1, 3, 3))
 
 
-def setting(m, P, N, r):
-    """The collar of old copper that holds a bead in a wall: a sloped ring round each, without which glass seems to hang in the air before the stone."""
+def setting(m, P, N, r, seed=3):
+    """The stone that holds a bead in a wall: a small pale cobble let into the face, the glass sunk in its middle. A bead set straight on a wall seems to hang in the air before it."""
     P, N = np.asarray(P, float).reshape(-1, 3), np.asarray(N, float).reshape(-1, 3)
+    if not len(P):
+        return
+    g = np.random.default_rng(seed+len(P))
     N = N/np.linalg.norm(N, axis=1)[:, None]
-    X = np.cross(N, np.where(np.abs(N[:, 2:]) < .9, [[0, 0, 1.]], [[1., 0, 0]]))
+    X = np.cross(np.where(np.abs(N[:, 2:]) < .9, [[0, 0, 1.]], [[0, 1., 0]]), N)
     X /= np.linalg.norm(X, axis=1)[:, None]
     Y = np.cross(N, X)
-    r = np.broadcast_to(np.asarray(r, float), len(P))[:, None]
-    A = np.linspace(0, math.tau, 8)
-    ring = lambda k, o: np.stack([P+(X*math.cos(a)+Y*math.sin(a))*r*k+N*r*o for a in A], 1)
-    a, b = ring(1.55, -.35), ring(1.02, .62)
-    T = np.concatenate([np.stack([a[:, :-1], a[:, 1:], b[:, 1:]], 2), np.stack([a[:, :-1], b[:, 1:], b[:, :-1]], 2)], 1).reshape(-1, 3, 3)
-    v = COPPER.v("plate", .5)
-    m.tris(COPPER.mat, T, np.broadcast_to(np.array([[.1, v], [.13, v], [.13, v+.01]]), (len(T), 3, 2)), np.array([.62, .60, .50]))
+    r = np.broadcast_to(np.asarray(r, float), len(P))
+    w, h = (r*g.uniform(4.2, 6.4, len(P)))[:, None], (r*g.uniform(3.4, 4.6, len(P)))[:, None]
+    C = np.stack([P+X*u*w/2*k+Y*v*h/2*k+N*d for k, d in ((1., -.05), (.9, r[:, None]*.35)) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1)
+    stones(m, C, STONE, tone(g, len(P), .82, 1.04), .022, .004, g, skip=(0,))
 
 
 def under(r, z, rise, x, y):
@@ -808,16 +808,18 @@ def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
                 continue
             q2 = q-size*.28
             c = (q2*ex*math.cos(a), q2*math.sin(a), h*t-.06)
-            C.append(cuboid(c, (size*g.uniform(.8, 1.1), math.tau*q*(1+ex)/2/k*g.uniform(.9, 1.08), h/n*g.uniform(1.0, 1.25)), math.atan2(math.sin(a), math.cos(a)/ex), top=.9))
+            deep_ = size*g.uniform(.8, 1.1)
+            C.append(cuboid(c, (deep_, math.tau*q*(1+ex)/2/k*g.uniform(.9, 1.08), h/n*g.uniform(1.0, 1.25)), math.atan2(math.sin(a), math.cos(a)/ex), top=.9))
             if g.random() < glass/(n*k):
-                B.append(((q+.052)*ex*math.cos(a+.5*math.tau/k), (q+.052)*math.sin(a+.5*math.tau/k), h*t+g.uniform(.0, .12)))
+                o_ = q2+deep_*.47
+                B.append((o_*ex*math.cos(a), o_*math.sin(a), h*t-.06+h/n*g.uniform(.45, .7)))
     C.append(cuboid((0, 0, h-.12), (size*.9, size*.7, .22), g.uniform(0, 3), top=.8))
     stones(m, C, STONE, tone(g, len(C), .66, .98), .06, .025, g, skip=(0, 5))
     A = np.linspace(0, math.tau, 13)
     P = np.array([[(r*prof(t)*.80*ex*math.cos(a), r*prof(t)*.80*math.sin(a), h*t) for a in A] for t in np.linspace(0, .96, 6)])
     m.grid(STONE, P, P[..., :2]/4, .22)
     if B:                                                    # beads pressed into the joints
-        bead(m, B, g.uniform(.022, .042, len(B)), g.integers(0, 4, len(B)))
+        bead(m, B, g.uniform(.024, .040, len(B)), g.integers(0, 4, len(B)))
     m.hull([(q*ex*r*math.cos(a), q*r*math.sin(a), z) for q, z in ((1., 0), (prof(.5), h*.5), (prof(.95)*.8, h)) for a in A[:-1:2]])
     if opened:
         heap(m, (0, -r-.4, 0), .9, .3, 16, g, (.2, .45))

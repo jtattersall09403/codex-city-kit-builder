@@ -35,6 +35,9 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
         q = [(.0, 0), (.10, .010), (.155, .055), (.178, .12), (.163, .185), (.140, .208), (.155, .226)]
         m.lathe("KoMetal", (0, 0, .60), q, 14, .82 if not cold else .7)
+        m.lathe("KoMetal", (0, 0, .60), [(.0, .012), (.095, .02), (.148, .06), (.170, .12), (.156, .185), (.133, .208), (.150, .226)], 14, .40)
+        P_, U_, C_, N_ = m.parts["KoMetal"][-1]
+        m.parts["KoMetal"][-1] = (P_[:, ::-1], U_[:, ::-1], C_[:, ::-1], -N_[:, ::-1])          # its inside
         m.lathe("KoMetal", (0, 0, .605), [(.0, .15), (.16, .155)], 14, .22 if cold else .36)
         A_ = np.linspace(0, math.pi, 8)
         craft.rope(m, [(.155*math.cos(t), 0, .81+.22*math.sin(t)) for t in A_], .010, T.WIRE, sides=4, tail=False)
@@ -145,14 +148,16 @@ def workbench(w=1.9, d=.74, seed=0, vice=True):
     return m
 
 
-def forge(seed=0):
-    """An open casting forge: a horseshoe of fieldstone, waist high, with a bed for the fire at (0, 0, .78), .9 wide, a hood of old copper over it on two posts, and a quench trough."""
+def forge(seed=0, top=3.5):
+    """An open casting forge: a horseshoe of fieldstone, waist high, with a bed for the fire at (0, 0, .78), .9 wide, a hood of old copper over it on two posts, its flue run up to `top`, and a quench trough."""
     m, g = Mesh(), np.random.default_rng(seed)
     m.add(K.drum(.62, .86, .42, a0=-40, a1=220, seed=seed, moss=.05, foot=False, cap=True, batter=.03))
+    ends = [cuboid((.80*math.cos(a), .10*0+.80*math.sin(a), -.05), (.50, .24, .97), a, top=.96) for a in (math.radians(-40), math.radians(220))]
+    stones(m, ends, STONE, .84, .035, .015, g)               # a dressed stone closes each end of the ring
     K.disc(m, .66, .76, CLAY, seed=seed, tint=lambda P, s, v: .10+.05*wave(P, .3, seed))
     stones(m, [cuboid((0, -.62, -.05), (1.15, .42, .74), 0)], STONE, .72, .045, .02, g)
     A = np.linspace(-.15, math.pi+.15, 10)
-    P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, 3.5))])
+    P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, top))])
     v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
     U = np.array([[(i*.16, v0+(v1-v0)*j/3) for i in range(10)] for j in range(4)])
     m.grid("KoMetal", P, U, (.92, 1., .94))
@@ -172,7 +177,7 @@ def moulds(n=9, wide=3.2, seed=0):
     for i in range(n):
         x, y = -wide/2+wide*(i % 5+.5)/5+g.uniform(-.08, .08), (i//5)*1.0+g.uniform(-.1, .1)
         L, r, yaw = g.uniform(.6, 1.), g.uniform(.10, .15), math.pi/2+g.uniform(-.2, .2)
-        op = g.random() < .5
+        op = False                                           # each is bound shut on its casting: a bar lying in an open one would look like a thing to take
         A = np.linspace(0, math.pi, 7)
         d, q = np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([-math.sin(yaw), math.cos(yaw), 0])
         c = np.array([x, y, 0.])
@@ -201,7 +206,9 @@ def prop(h, w, seed=0, chimes=True):
         m.solid((s*w/2, 0, h/2), (.24, .22, h))
     craft.member(m, (-w/2-.35, 0, h+.09), (w/2+.3, .03, h+.09+g.uniform(-.06, .06)), .24, .20, TIMBER, "beam1", arris=.03, seed=seed)
     for s in (-1, 1):
-        craft.turns(m, (s*w/2, 0, h+.0), (1, 0, 0), .26, .34, 3, .016, OLD)
+        for q in (-.15, .15):                                # round the lintel on both sides of the post, and round the post's head under it: a lashing goes round wood, never through it
+            craft.turns(m, (s*w/2+q, .01, h+.09), (1, 0, 0), .225, .265, 3, .013, OLD)
+        craft.turns(m, (s*w/2, 0, h-.11), (0, 0, 1), .235, .215, 4, .013, OLD)
     if chimes:
         for i in range(3):
             T.tube(m, (w*(-.22+.22*i), -.04, h-.02), .42+.13*((i*2+seed) % 3), .026, seed+i)

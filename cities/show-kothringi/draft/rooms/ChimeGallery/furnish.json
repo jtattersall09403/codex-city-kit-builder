@@ -5,7 +5,7 @@
   {"id": "g2", "piece": "small crate", "role": "store", "put": {"fills": "g2"}, "why": "a robber's own share, hidden from the others", "pose": [-0.105, -6.469, -3.151, 3.1253], "form": "ArgoniaOwn.esp:0F70BF"},
   {"id": "g3", "piece": "tied sack", "role": "store", "put": {"fills": "g3"}, "why": "chimes cut down for their copper", "pose": [4.209, -2.156, -4.366, 1.0973], "form": "ware:TiedSack"},
   {"id": "g4", "piece": "rope coil", "role": "store", "put": {"fills": "g4"}, "why": "enough to reach the shaft's foot", "pose": [5.128, 3.819, -5.582, 5.3525], "form": "ware:RopeCoil"},
-  {"id": "g5", "piece": "painted urn", "role": "store", "put": {"fills": "g5"}, "why": "a singer's ashes", "pose": [-1.791, 5.985, -6.914, 0.2908], "form": "ArgonianLakeHouse.esl:000004"},
+  {"id": "g5", "piece": "painted urn", "role": "store", "put": {"fills": "g5"}, "why": "a singer's ashes", "pose": [-1.685, 5.879, -6.914, 0.2908], "form": "ArgonianLakeHouse.esl:000004"},
   {"id": "g6", "piece": "rope coil", "role": "store", "put": {"fills": "g6"}, "why": "left when they ran", "pose": [-2.783, -3.841, -2.484, 5.6562], "form": "ware:RopeCoil"},
   {"id": "g7", "piece": "wide jar", "role": "store", "put": {"fills": "g7"}, "why": "water", "pose": [-3.272, 3.458, -7.424, 3.8993], "form": "ware:StoreJar"},
   {"id": "gift0", "role": "goods", "put": {"on": "niche0"}, "goods": "offerings", "owner": "the dead", "amount": "few", "items": ["Skyrim.esm:0319E4", "King of the Murkmire.esp:098ECC", "Skyrim.esm:063B45"], "why": "a skull, a bone flute and a garnet"},

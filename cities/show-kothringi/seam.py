@@ -148,9 +148,9 @@ def models():
     piece("Awnings", awnings, big=True)
     piece("FrontLow", lambda: housefront(*LEDGES[0], 3, -.9, 1.5), big=True)
     piece("FrontHigh", lambda: housefront(*LEDGES[2], 6, 1.1, -1.4), big=True)
-    piece("DoorReedS", lambda: K.leaf(1.05, 2.03, "hide", 3))
+    piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
     piece("Ledge", ledge, big=True)
-    piece("Forge", lambda: G.forge(3)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("Kiln2", lambda: K.kiln(.9, 5))
+    piece("Forge", lambda: G.forge(3, GAP+.35)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("KilnCold", lambda: K.kiln(.9, 5))
     piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
     piece("Props", lambda: props(), big=True); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
     piece("Slag", slag); piece("WayYard", lambda: K.way([(-8.5, -34), (-6.5, -24), (-1.2, -17.5), (.4, -12), (-3.2, -7.2), (-8.6, -4.4)], 2.4, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 8, ragged=.7)); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))
@@ -189,6 +189,15 @@ def awnings():
             craft.member(m, (q, -1.92, z-.05), (q, -1.95, z+2.34), .06, .06, TIMBER, "beam0", arris=.01)
             craft.member(m, (q, -.1, z+2.80), (q, -2.0, z+2.32), .05, .05, TIMBER, "beam1", arris=.008)
     DR.hang(m, DR.herbs(1.3, 6, 3, .4), (LEDGES[1][0]+1.9, -.4, LEDGES[1][1]+2.5))
+    return m
+
+
+def lamparm():
+    """A lamp on an arm of iron let into the wall behind it: hung at the origin, the wall .75 back."""
+    m = T.lamp(4, .9)[0]
+    craft.member(m, (0, .85, .06), (0, -.06, .06), .035, .045, IRON, "bar", arris=0)
+    craft.member(m, (0, .80, -.42), (0, .16, .04), .03, .035, IRON, "bar", arris=0)
+    T.wire(m, [(0, 0, 0), (0, 0, .08)], .014)
     return m
 
 
@@ -276,22 +285,23 @@ def build():
         S.put(k, x, .25, BASE+z, 0, "a house front")
         slot = "seam/house/out" if to else None
         if to:
-            S.put("DoorReedS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
-            S.doors.append(dict(id="house", slot=slot, building=k, key="DoorReedS", to=to, at=[x+dx, .15, BASE+z+.02], turn=0., arrival=[x+dx, -1.3, BASE+z+.02], w=1.05, h=2.03))
+            S.put("DoorFlapS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
+            S.doors.append(dict(id="house", slot=slot, building=k, key="DoorFlapS", to=to, at=[x+dx, .15, BASE+z+.02], turn=0., arrival=[x+dx, -1.3, BASE+z+.02], w=1.05, h=2.03))
     x, z, w = LEDGES[1]
     S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.5, 1.0, BASE+z+.04, .1, "clay moulds")
     S.fire("forge", "forge", (x+.3, 1.7, BASE+z+.82), .85, "Forge", what="the casting fire")
     S.put("PropDoor", -13., -.55, BASE, 0, "the mine's mouth")
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
     S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
-    S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("Kiln2", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
+    S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("KilnCold", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
     S.fire("kiln", "cook", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
     for i, q in enumerate(((-1.4, -12.6, 5.3), (-7.9, -10.2, 3.5))):
         S.fire(f"smoke{i}", "smoke", (q[0], q[1], BASE+q[2]), None, ("Chimney5", "Chimney3")[i], what="the kilns' smoke")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
-    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]+2.4, -.62, LEDGES[1][1]+2.5))):
-        piece("LampR", lambda: T.lamp(4, .9)[0])
-        S.put("LampR", px, py, BASE+pz+.1, 0, "a lamp"); S.fire(f"lamp{i}", "candle", (px, py, BASE+pz-.75), None, "LampR", what="a lamp by a door")
+    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]-.2, -1.25, LEDGES[1][1]+2.40))):
+        k = "LampR" if i < 2 else "LampA"
+        piece("LampR", lamparm); piece("LampA", lambda: T.lamp(4, .9)[0])
+        S.put(k, px, py, BASE+pz+.1, 0, "a lamp"); S.fire(f"lamp{i}", "candle", (px, py, BASE+pz-.75), None, k, what="a lamp by a door")
     S.views = {"from the turf": ((-7, -25, 2.6), (1, 0, 5.6), 24), "the casting yard": ((10.4, -16.2, 2.6), (0, -7.6, 2.5), 24), "up the street": ((-10.6, -4.6, 3.0), (1.5, -.6, 5.2), 22), "at the forge": ((-3.6, -2.0, BASE+3.4+1.7), (.9, 2.2, BASE+3.4+1.0), 20), "the chimes": ((7.2, -12.4, 2.5), (13, -7, 2.5), 26), "from the air": ((-24, -24, 19), (0, -3, 4.5), 30), "the mine's mouth": ((-9.6, -6.4, 2.5), (-13.2, 0, 2.0), 26)}
     clear = [(0, -7.5, 9.0), (-7, -25, 3), (-13, -3, 3.), (12.2, -8.2, 3), (7.4, -6.6, 3)]
     S.put("WayYard", 0, 0, 0, 0, "the old paving of the yard")
@@ -375,7 +385,7 @@ def house(S):
     piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("ShelfS2", lambda: G.shelf(1.9, (.9, 1.38))); piece("WorkBench", lambda: G.workbench(1.9)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("PropIn", lambda: G.prop(2.35, 2.6, 4))
     R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.07, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
     R.put("RockRoom"); piece("FounderDress", founderdress, big=True); R.put("FounderDress"); R.lights.append(dict(id="roof", kind="glow", at=[.3, 2.6, 2.0], radius=4.5, strength=.45, colour=[1., .72, .42], shadow=False, fixture="firelight thrown back by the rock")); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
-    R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorReedS", partner="seam/house/out")
+    R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorFlapS", partner="seam/house/out")
     R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.72, 0, 0, "shelves")
     R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 3.45, 0, math.pi/2, "his bench")
     piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
@@ -386,7 +396,7 @@ def house(S):
     R.spot("bunktop", "top", 2.14, 1.6, .50, math.pi/2, (1.9, .8, 1.), True)
     for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -.35, 3.75, 0, "his nephew's", dict(user="the nephew")), ("small chest", "container", -2.15, 2.05, 0, "silver for the chimes, and his master's marks", dict(owner="the chime-founder", contents="household", lock=2, must=True)), ("stool", "seat", -1.45, 3.4, 0, "at the bench", dict(user="the chime-founder")), ("stool", "seat", -.15, 1.9, 60, "by the fire", dict(user="the nephew")), ("wide jar", "store", -2.2, .65, 0, "rice", {}), ("tall jar", "store", 1.95, .62, 90, "water", {}), ("wicker basket", "store", 1.9, 3.0, 180, "beads", {}), ("tied sack", "store", 1.2, .72, 90, "charcoal", {}), ("rush rug", "dressing", -.8, 1.5, 90, "red and yellow", {}))):
         R.stand(f"h{i}", p, r, x, y, a, why, **k)
-    R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl|tong|wax|candle", "full"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish|pot|ewer|beaker", "full"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book|glazed bowl", "some"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
+    R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl|tong|wax|candle|crock|ingot silver", "full"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish|pot|ewer|beaker|bowl|crock", "full"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book|glazed bowl|bottle|crock", "full"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
     R.gives = [dict(kind="service", what="teaches smithing at the forge"), dict(kind="treasure", what="his chest")]
     R.left += [dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, hung and shelved where it is flat") for q in "nesw"]
     R.view("from the door", (-.7, .5, 1.7), (.4, 4.2, 1.1), 15); R.view("from the back", (-1.0, 4.3, 1.75), (1.3, .6, 1.0), 15)
@@ -452,17 +462,18 @@ def mine(S):
         R.stand(f"m{i}", pc, role, *c, math.degrees(math.atan2(-n[1], -n[0])), why, **k)
     R.stand("chest", "household chest", "container", float(p[0])+3.6, float(p[1])-1.0, 160, "the miners' own: silver ingots, gems and their axes", owner="the dead miners", contents="treasure", lock=3, must=True)
     R.goods("tools", "chest", "tools", "a pick, a shovel and an axe left on the lid", "axe|shovel|hammer", "few")
-    for i, (P, s, k) in enumerate(((A, 2.9, "candle"), (A, 8.4, "candle"), (B2, 5.2, "candle"), (A, 19.4, "candle"), (A, 13.2, "candle"), (B2, 1.8, "candle"))):
+    for i, (P, s, k) in enumerate(((A, 2.9, "candle"), (A, 8.4, "candle"), (B2, 5.2, "candle"), (A, 19.4, "candle"), (A, 15.2, "candle"), (B2, 1.8, "candle"))):
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
         c = q[:2]+n*(1.18 if k == "torch" else .9)
         R.fires.append(dict(id=f"t{i}", kind=k, fixture="built in", at=[*map(float, c), 1.12], **({"out": [float(-n[0]), float(-n[1])]} if k == "torch" else {}), light=True, why="the founder's own" if i < 3 else "for those behind the wall"))
     w, g_ = Mesh(), np.random.default_rng(17)
-    for i, (P, s) in enumerate(((A, 2.9), (A, 8.4), (B2, 5.2), (A, 19.4), (A, 13.2), (B2, 1.8))):                    # each lamp has a shelf of rock let into the wall
+    for i, (P, s) in enumerate(((A, 2.9), (A, 8.4), (B2, 5.2), (A, 19.4), (A, 15.2), (B2, 1.8))):                    # each lamp has a shelf of rock let into the wall
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
         c = q[:2]+n*1.16
         stones(w, [cuboid((*c, .98), (.5, .42, .12), y)], ROCK, .8, .05, .02)
+        stones(w, [cuboid((*(c+n*.10), .52), (.36, .40, .47), y, top=1.35)], ROCK, .66, .05, .03)          # and what bears it
         w.lathe(CLAY, (*(q[:2]+n*1.02), 1.09), [(.0, 0), (.06, .005), (.095, .03), (.10, .045)], 9, .55)
     for P, a, b in ((A, 1.2, 11.), (A, 13, 21.5), (B2, 1., B2.L-.6)):                                                 # rock fallen from the walls along both feet
         for k in range(round((b-a)*3.2)):
@@ -471,8 +482,7 @@ def mine(S):
             sd = g_.choice((-1, 1))
             n = np.array([-math.sin(y), math.cos(y)])*sd*g_.uniform(1.02, 1.34)
             r = g_.uniform(.10, .30)
-            ore = g_.random() < .22
-            stones(w, [cuboid((*(q[:2]+n), -.06), (r*1.4, r, r*.8), g_.uniform(0, 3), lean=(g_.uniform(-.05, .05), 0), top=.8)], ROCK, np.array([.34, .78, .60]) if ore else g_.uniform(.55, .85), .05, .03, g_)
+            stones(w, [cuboid((*(q[:2]+n), -.06), (r*1.4, r, r*.8), g_.uniform(0, 3), lean=(g_.uniform(-.05, .05), 0), top=.8)], ROCK, g_.uniform(.55, .85), .05, .03, g_)
     for i, s in enumerate((5.6, 16.6)):
         q, y = A.frame(s)
         L_.hanging(w, [q+[0, 0, 2.55]], (.3, .8), .022, i, 4)
@@ -490,8 +500,8 @@ def mineroof():
     """The rock over the place where two galleries meet: it closes what their two vaults leave open."""
     m = Mesh()
     X, Y = np.meshgrid(np.linspace(-3.2, 10., 12), np.linspace(6., 19., 12))
-    Z = 3.0-.020*((X-2.4)**2+(Y-11.9)**2)*0+.16*wave(np.stack([X, Y, 0*X], -1), 1.6, 3)
-    m.grid(ROCK, np.stack([X, Y, Z], -1), np.stack([X/6, Y/6], -1), .40, back=True)
+    Z = 2.9-.020*((X-2.4)**2+(Y-11.9)**2)*0+.16*wave(np.stack([X, Y, 0*X], -1), 1.6, 3)
+    m.grid(ROCK, np.stack([X, Y, Z], -1), np.stack([X/3, Y/3], -1), .74, back=True)
     return m
 
 

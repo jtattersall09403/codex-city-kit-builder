@@ -11,7 +11,7 @@ import ko_gear as G
 import ko_green as L_
 import ko_metal as T
 import ko_stone as K
-from ko_base import COPPER, FIELD, IRON, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, skin, stones, tone, wave
+from ko_base import COPPER, FIELD, IRON, MOON, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, skin, stones, tone, wave
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
 STEP, HALF, H = 5.2, 5.4, 10.5
@@ -121,7 +121,7 @@ def models():
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
     piece("TombDome", lambda: K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
     piece("TombDoor", lambda: tombdoor())
-    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0), (0, 0, .87)), big=True)
+    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0, tris=7600, mat=MOON), (0, 0, .87)), big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
     piece("Cairn4", lambda: K.cairn(1.7, "hive", 4, 26, True, .46))
     piece("ShelfC2", lambda: G.curved_shelf(2.9, -32, 32, (.8, 1.3)))
@@ -189,7 +189,6 @@ def barracksdress():
     """What time has let in and what the sick were given: roots through the vault, blankets on the bunks, cold lamps, leaves of wax, tallies cut in the wall."""
     m, g = Mesh(), np.random.default_rng(4)
     top = lambda x: WALL+math.sqrt((W/2)**2-x*x)+.10
-    L_.hanging(m, [(x, y, top(x)) for x, y in ((-1.2, 6.2), (.9, 6.6), (.2, 12.4), (-1.6, 11.8))], (.6, 1.9), .035, 7, 4)
     for s in (-1, 1):
         for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
             if (s, j) in ((-1, 2), (1, 3)):
@@ -234,8 +233,13 @@ def bar():
 def tombdoor():
     """A slab of stone on a pivot, a keystone's socket in it."""
     m = Mesh()
-    stones(m, [cuboid((.585, 0, 0), (1.15, .16, 2.0), 0, top=.94)], STONE, .95, .02, .004)
-    K.disc_cut(m, (.585, -.095, 1.35), (0, -1, 0), .62, "tri1")
+    stones(m, [cuboid((.595, 0, 0), (1.19, .16, 2.02), 0, top=.985)], STONE, .95, .02, .004)
+    for s in (-1, 1):
+        K.disc_cut(m, (.6, s*.09, 1.32), (0, s, 0), .62, "tri1")
+        stones(m, [cuboid((.6, s*.085, z), (1.0, .05, .10), 0) for z in (.10, 1.80)]+[cuboid((x, s*.085, .20), (.10, .05, 1.60), 0) for x in (.13, 1.07)], STONE, .86, .015, .003)
+        A = np.linspace(0, math.tau, 13)
+        T.wire(m, [(1.0-.0+.085*math.sin(a), s*.135, .86-.085*math.cos(a)) for a in A], .014)
+        T.wire(m, [(1.0, s*.08, .955), (1.0, s*.16, .955)], .022)
     m.solid((.585, 0, 1.), (1.15, .18, 2.))
     return m
 
@@ -297,12 +301,12 @@ def barracks(S):
             if (s, j) in ((-1, 2), (1, 3)):
                 R.put("Rack", s*(W/2-.05), y+.4, 0, s*math.pi/2+math.pi*0+(0 if s < 0 else 0)+0, "a rack on the wall") if False else R.put("Rack", s*(W/2-.03), y+.4, 0, -math.pi/2 if s > 0 else math.pi/2, "a rack on the wall")
                 R.spot(f"rack{i}", "top", s*(W/2-.20), y+.4, .10, math.pi/2 if s > 0 else -math.pi/2, (1.5, .26, 1.2), True)
-                R.goods(f"arms{i}", f"rack{i}", "tools", "their shields and their masks, stood where they left them", "kothringi wheel shield|kothringi heavy shield|kothringi headdress" if s > 0 else "kothringi heavy shield|corroded sword blade|kothringi wheel shield", "few")
+                R.goods(f"arms{i}", f"rack{i}", "tools", "their shields and their masks, stood where they left them", "kothringi wheel shield|kothringi heavy shield|kothringi headdress" if s > 0 else "kothringi heavy shield|corroded sword blade|kothringi wheel shield|corroded sword blade", "some")
             else:
                 R.put(f"Bunk{(i+j) % 3}", s*(W/2-.03), y, 0, -math.pi/2 if s > 0 else math.pi/2, "a knight's bunk")
                 R.spot(f"bunk{i}", "top", s*(W/2-.51), y, .50, math.pi/2 if s > 0 else -math.pi/2, (1.9, .8, 1.), True)
-                if j % 2 == 0:
-                    R.goods(f"b{i}", f"bunk{i}", "household", ("a skull and a cloak drawn up", "a burial mask laid on a folded cloak", "a skull and a silver necklace")[i % 3], ("skull|cloak", "kothringi burial mask|cloak", "skull|silver jeweled necklace")[i % 3], "few")
+                if True:
+                    R.goods(f"b{i}", f"bunk{i}", "household", ("a skull, a cloak drawn up and the owner's shield", "a burial mask laid on a folded cloak, a bowl beside it", "a skull, a silver necklace and a cloak")[i % 3], ("skull|cloak|kothringi wheel shield", "kothringi burial mask|cloak|bowl", "skull|silver jeweled necklace|cloak")[i % 3], "some")
             i += 1
     for k, (y, why, p) in enumerate(((4.1, "a sick-bed carried in when the bunks were full", "sleeping pallet"), (7.2, "a sick-bed", "sleeping pallet"), (11.2, "a sick-bed", "sleeping pallet"))):
         R.stand(f"sick{k}", p, "bed", (-.35, .35, -.3)[k], y, 90 if k % 2 else -90, why, user="a sick knight")
@@ -311,7 +315,7 @@ def barracks(S):
     R.stand("water", "store barrel", "container", -2.3, 12.0, 0, "the last of the water", owner="the dead knights", contents="food", lock=0)
     R.stand("chest", "household chest", "container", 2.35, 11.75, 180, "the company's pay and a letter to their captain", owner="the dead knights", contents="household", lock=3, must=True)
     R.stand("sack", "tied sack", "store", -2.3, .7, 0, "clean linen, never used"); R.stand("jar2", "wide jar", "store", 1.6, L-.7, -90, "lamp oil"); R.stand("urn", "painted urn", "store", -1.6, L-.65, -90, "the captain's horn stood in it once"); R.stand("jar", "tall jar", "store", 2.35, .55, 180, "medicine, dried"); R.stand("table", "small table", "table", 1.9, 3.3, 180, "where the sick were bled")
-    R.goods("physic", "table", "kitchen", "bottles, a bowl and a mortar", "bottle|bowl|mortar|candle|beaker|glazed pot", "full")
+    R.goods("physic", "table", "kitchen", "bottles, a bowl and a mortar", "bottle|bowl|mortar|candle|beaker|glazed pot|bottle|bowl", "full")
     R.lights += [dict(id=f"w{s}{j}", kind="daylight", at=[s*2.75, y, 1.6], radius=4.2, strength=.75 if s > 0 else .4, colour=[.86, .92, 1.] if s < 0 else [1., .86, .66], shadow=s > 0, fixture="a window slit") for s in (-1, 1) for j, y in enumerate((3.2, 8.0, 12.8))]
     R.fires += [dict(id="c", kind="candle", fixture="held", at=[1.9, 3.3, .95], light=True, why="the diggers left it")]
     R.gives = [dict(kind="treasure", what="Kothringi shields and masks on the racks, and the pay chest")]
@@ -325,9 +329,9 @@ def tomb(S):
     piece("LampWire2", lambda: (lambda m: (T.wire(m, [(0, 0, 0), (0, 0, .62)], .010, sides=4), m)[1])(Mesh())); R.put("LampWire2", 0, .1, 3.55, 0, "the lamp's wire"); R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
     for i, q in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
-        R.flames(q, 6, i+20, .18, few=2)
+        if q[1] < 0:                                         # the two behind the coffin have burnt out
+            R.flames(q, 6, i+20, .18, few=2)
     R.lights.append(dict(id="wax", kind="glow", at=[0, -.6, .55], radius=3.2, strength=.7, colour=[1., .66, .34], shadow=False, fixture="the candles on the coffin's step"))
-    R.fires += [dict(id=f"c{i}", kind="candle", fixture="held", at=[x, y, .06], light=False, why="set down by the coffin's corner") for i, (x, y) in enumerate(((1.35, -.5), (-1.35, -.4)))]
     R.door("tomb/in", 0, -3.15, 0, 90, 1.2, 2.05, "Barracks", "back to the barracks", leaf="TombDoor", partner="knights/tomb/door")
     R.spot("lid", "top", 0, .55, .88, 0, (1.7, .7, .6), True); R.spot("shelf", "top", 0, 2.70, .80, math.pi, (2.2, .28, .44), True); R.spot("shelf2", "top", 0, 2.70, 1.30, math.pi, (2.2, .28, .44), True)
     R.goods("arms", "lid", "offerings", "his shield, his mask and a silver necklace", "silver jeweled necklace|coin", "few")

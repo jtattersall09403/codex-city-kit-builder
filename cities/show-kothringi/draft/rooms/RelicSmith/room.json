@@ -30,7 +30,7 @@
  "doors": [
   {
    "slot": "show-kothringi/pool/shop/in",
-   "base": "ARGKoDoorReed",
+   "base": "ARGKoDoorFlap",
    "kind": "entry",
    "leaves": 1,
    "partner": "show-kothringi/pool/shop/out",
@@ -431,6 +431,38 @@
     0.369
    ],
    "built": false
+  },
+  {
+   "role": "store",
+   "id": "st6",
+   "position": [
+    -3.411,
+    -1.969,
+    0.0,
+    -1.0472
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st7",
+   "position": [
+    -3.318,
+    -2.592,
+    0.0,
+    -0.9076
+   ],
+   "extent": [
+    0.354,
+    0.34199999999999997,
+    0.307
+   ],
+   "built": false
   }
  ],
  "fires": [
@@ -671,8 +703,8 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/8-DoorReed",
-   "mesh": "ARGKoDoorReed",
+   "id": "show-kothringi/RelicSmith/8-DoorFlap",
+   "mesh": "ARGKoDoorFlap",
    "type": "DOOR",
    "slot": "show-kothringi/pool/shop/in",
    "position": [

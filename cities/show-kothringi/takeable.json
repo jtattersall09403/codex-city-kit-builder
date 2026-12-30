@@ -1,0 +1,918 @@
+[
+{
+"picture": "hill-1.jpg",
+"where": "hill",
+"thing": "orange flowers on the low bushes left and right of the paved path",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-2.jpg",
+"where": "hill",
+"thing": "yellow blossoms on the vines of the gate arch, right side and left side",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-3.jpg",
+"where": "hill",
+"thing": "large pale bone lying on the stone table, left foreground",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "hill-3.jpg",
+"where": "hill",
+"thing": "brown ladle or paddle with a thin handle lying in front of the bone on the stone table",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "hill-3.jpg",
+"where": "hill",
+"thing": "small red bowl beyond the stone table, near the house door",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-4.jpg",
+"where": "hill",
+"none": true
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "bunches of drying herbs hanging from the rack at upper left",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "orange jug with a handle on the middle shelf, left",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "green corked bottle on the middle shelf, left of the three",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "green corked bottle on the middle shelf, middle",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "green corked bottle on the middle shelf, right",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "dark dish on the lower shelf, behind the pot frame",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "small round basket or bowl on the lower shelf",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "small orange cup on the lower shelf, right",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "small red pot on top of the carved stone block, left",
+"item": "Skyrim.esm:0318FA"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "mug on the back of the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "handled mug at the front of the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "flat red plate on the round table",
+"item": "ArgonianLakeHouse.esl:000009"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "dark bowl with a flatbread in it on the table's left",
+"item": "Skyrim.esm:065C97"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "bread loaf on the table behind the bowl",
+"item": "Skyrim.esm:065C97"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "upturned tan bowl or cap on the bench at far left",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "stack of flat brown folders or books on the left bench, nearer",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "second stack of flat brown folders or books on the left bench, farther",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "large pale bone on the right bench",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "hill-5.jpg",
+"where": "HillHouse",
+"thing": "small brown lump behind the bone on the right bench",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "mug on the left of the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "mug on the right of the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "dark bowl of food at the back of the round table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "flat red plate on the round table",
+"item": "ArgonianLakeHouse.esl:000009"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "upturned tan bowl or cap on the right bench",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "stack of flat brown folders or books on the right bench, nearer the bowl",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "hill-6.jpg",
+"where": "HillHouse",
+"thing": "second stack of flat brown folders or books on the right bench",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "hill-7.jpg",
+"where": "hill",
+"thing": "pale bone lying on the stone table at the top of the steps",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "hill-7.jpg",
+"where": "hill",
+"thing": "small red bowl by the stone table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "hill-7.jpg",
+"where": "hill",
+"thing": "orange flowers on the bush at lower right",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-7.jpg",
+"where": "hill",
+"thing": "yellow blossoms on the vines on the terrace wall, left",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-8.jpg",
+"where": "hill",
+"thing": "orange flowers on the bush beside the round house, left of centre",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-8.jpg",
+"where": "hill",
+"thing": "orange flowers on the bush at the lower left below the path",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "hill-8.jpg",
+"where": "hill",
+"thing": "yellow blossoms on the vines on top of the right wall",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-1.jpg",
+"where": "deep",
+"thing": "orange flowers on the bushes at both sides of the gate and by the right standing stone",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-1.jpg",
+"where": "deep",
+"thing": "yellow blossoms on the vines over the gate",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-1.jpg",
+"where": "deep",
+"thing": "small round woven coil on the ground right of the tall basket",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "deep-2.jpg",
+"where": "deep",
+"thing": "orange flowers on the bushes left of the gate and right of the tall basket",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-2.jpg",
+"where": "deep",
+"thing": "yellow blossoms on the vines over the gate",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-2.jpg",
+"where": "deep",
+"thing": "coil of rope on the ground at lower right",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "deep-3.jpg",
+"where": "deep",
+"thing": "coil of rope on the ground right of the near standing stone, by the tall basket",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "deep-3.jpg",
+"where": "deep",
+"thing": "orange flowers on the low bush at the bottom edge",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-3.jpg",
+"where": "deep",
+"thing": "yellow blossoms on the vines around the gate",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-4.jpg",
+"where": "deep",
+"thing": "orange flowers on the bush between the standing stones",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-4.jpg",
+"where": "deep",
+"thing": "yellow blossoms on the vines by the gate and up the bank at left",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "deep-5.jpg",
+"where": "ChimeGallery",
+"thing": "loose blue and red beads lying in the open grave niche on the right",
+"item": "Skyrim.esm:063B45"
+},
+{
+"picture": "deep-5.jpg",
+"where": "ChimeGallery",
+"thing": "small brown bowl or pot in the open grave niche on the right",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "deep-6.jpg",
+"where": "CairnHall",
+"none": true
+},
+{
+"picture": "deep-7.jpg",
+"where": "ChimeGallery",
+"thing": "two orange jugs with handles in the far open niche",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "deep-7.jpg",
+"where": "ChimeGallery",
+"thing": "small flat things (folded stack and small pieces) beside the jugs in the far niche",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "deep-8.jpg",
+"where": "CairnHall",
+"none": true
+},
+{
+"picture": "pool-1.jpg",
+"where": "pool",
+"none": true
+},
+{
+"picture": "pool-2.jpg",
+"where": "pool",
+"thing": "green bunch (hanging herbs or bananas) on a cord under the porch of the near house",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-2.jpg",
+"where": "pool",
+"thing": "yellow blossom on the vine at lower right",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "pool-3.jpg",
+"where": "pool",
+"none": true
+},
+{
+"picture": "pool-4.jpg",
+"where": "pool",
+"thing": "flowers on the small flowering plant by the far house door, right of centre",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "bunches of drying herbs hanging from the rack under the roof, left of centre",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "four green rings (coils) hanging on pegs on the back wall",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "orange jug on the upper shelf",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "green bottle on the upper shelf, left",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "green bottle on the upper shelf, middle",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "green bottle on the upper shelf, right",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "bronze ingot or bar on the lower shelf, left",
+"item": "Skyrim.esm:05ACE3"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "bronze ingot or bar on the lower shelf, middle",
+"item": "Skyrim.esm:05ACE3"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "bronze ingot or bar on the lower shelf, right",
+"item": "Skyrim.esm:05ACE3"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "domed cap or helmet on the small back table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "dark bowl on the small back table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "small flat piece on the small back table beside the dome",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "domed bronze helmet on the workbench",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "wooden shaft or haft lying on the workbench",
+"item": "Skyrim.esm:05CAE1"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "small bronze-bladed tool on the workbench, left end",
+"item": "Skyrim.esm:05CAE1"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "small bronze-bladed tool on the workbench, right end",
+"item": "Skyrim.esm:05CAE1"
+},
+{
+"picture": "pool-5.jpg",
+"where": "RelicSmith",
+"thing": "spears standing in the rack on the right wall",
+"fixed": "fixed as the game keeps it: arms on their rack belong to the rack, wood burns on the fire"
+},
+{
+"picture": "pool-6.jpg",
+"where": "WetCellar",
+"thing": "brown rope coil hanging on the peg rail at left",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "pool-6.jpg",
+"where": "WetCellar",
+"thing": "green rope coil hanging on the peg rail at left",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "bunches of drying herbs on the rack at upper left",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "bunches of drying herbs on the middle rack",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "bunches of drying herbs on the right rack",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "two round orange fruits or small pots on the round table",
+"item": "Skyrim.esm:064B2E"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "small dark cup on the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "bread loaf on the round table",
+"item": "King of the Murkmire.esp:005C43"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "mug on the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "red bowl or plate with a cup in it on the round table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "small wooden dish on the stone bench left of the table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "grey bottle on the upper shelf, right wall",
+"item": "Skyrim.esm:0F2012"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "green bottle on the upper shelf, right wall",
+"item": "Skyrim.esm:0F2012"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "brown bottle on the upper shelf, right wall",
+"item": "Skyrim.esm:0F2012"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "orange jug on the lower shelf, left",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "orange jug on the lower shelf, middle",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "pool-7.jpg",
+"where": "GuestHouse",
+"thing": "orange jug on the lower shelf, right",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "bunches of drying herbs hanging from the rack, upper centre",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "bunch of drying herbs hanging at the top right edge",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "five green rope coils hanging on the peg rail at right",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "brown bottle on the upper shelf, left",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "green bottle on the upper shelf, right",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "small dish on the upper shelf between the bottles",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "small orange jugs standing under the upper shelf",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "small orange things on the lower shelf",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "pale bone on the small table",
+"item": "King of the Murkmire.esp:098ECC"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "long-handled brush or tool on the small table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "red disc on the small table",
+"item": "Skyrim.esm:063B45"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "purple disc on the small table",
+"item": "Skyrim.esm:063B45"
+},
+{
+"picture": "pool-8.jpg",
+"where": "NeighbourHouse",
+"thing": "small red pot on the floor by the table",
+"item": "Skyrim.esm:0318FA"
+},
+{
+"picture": "knights-1.jpg",
+"where": "knights",
+"thing": "stack of firewood on the paving at the right of the camp fire",
+"fixed": "fixed as the game keeps it: arms on their rack belong to the rack, wood burns on the fire"
+},
+{
+"picture": "knights-1.jpg",
+"where": "knights",
+"thing": "orange flowers on the bush behind the left pillars",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "knights-2.jpg",
+"where": "knights",
+"thing": "corked bottle standing on the wooden chest by the camp fire",
+"item": "Skyrim.esm:034C5E"
+},
+{
+"picture": "knights-2.jpg",
+"where": "knights",
+"thing": "orange and red flowers on the bushes along the left side of the way",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "knights-3.jpg",
+"where": "knights",
+"thing": "orange flowers on the bush right of the barracks door",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "knights-4.jpg",
+"where": "knights",
+"none": true
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "clay mug on the small table",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "bronze bowl or pot with a handle on the small table",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "four small grey cups on the left window sill",
+"fixed": "candle stubs and beads grown fast to the stone in their own wax"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "pile of pale round things (loaves or eggs) on the stone chest at the far right",
+"fixed": "candle stubs and beads grown fast to the stone in their own wax"
+},
+{
+"picture": "knights-6.jpg",
+"where": "CaptainsTomb",
+"none": true
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "cuirass on the armour stand at right",
+"fixed": "the armour stand is bare in the game: the preview draws it dressed"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "helmet on top of the armour stand at right",
+"fixed": "the armour stand is bare in the game: the preview draws it dressed"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "domed helmet lying on the left stone bed",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "brown leather strap or hide on the left stone bed",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "small brown bit on the left stone bed",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "dark gear lying on the second stone bed on the left",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "pot with a handle on the small table at the far left",
+"item": "Skyrim.esm:0B9BD2"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "small grey cups on the left window sill",
+"fixed": "candle stubs and beads grown fast to the stone in their own wax"
+},
+{
+"picture": "knights-7.jpg",
+"where": "Barracks",
+"thing": "red striped cloth over the end of the right stone bed",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "cuirass on the armour stand, left of the aisle",
+"fixed": "the armour stand is bare in the game: the preview draws it dressed"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "helmet or cap on top of the armour stand, left of the aisle",
+"fixed": "the armour stand is bare in the game: the preview draws it dressed"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "brown hide or gear lying on the left stone bed",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-5.jpg",
+"where": "Barracks",
+"thing": "red cloth on the far left stone bed",
+"fixed": "a blanket rotted on to the bunk's reed: bedding, as the game's own beds have it"
+},
+{
+"picture": "knights-8.jpg",
+"where": "CaptainsTomb",
+"thing": "small brown objects on the coffin lid, partly tucked under the stone effigy",
+"fixed": "candle stubs and beads grown fast to the stone in their own wax"
+},
+{
+"picture": "seam-1.jpg",
+"where": "seam",
+"none": true
+},
+{
+"picture": "seam-2.jpg",
+"where": "seam",
+"thing": "small dark pot or cup on the counter of the far stall, right of the stairs",
+"item": "Skyrim.esm:013982"
+},
+{
+"picture": "seam-2.jpg",
+"where": "seam",
+"thing": "orange flowers on the bush right of the stairs",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "seam-3.jpg",
+"where": "seam",
+"thing": "bunch of drying leaves hanging from the rack at upper right",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "seam-4.jpg",
+"where": "seam",
+"thing": "long brown pieces (stock or tools) lying on the stall counter at right",
+"item": "Skyrim.esm:02F2F4"
+},
+{
+"picture": "seam-4.jpg",
+"where": "seam",
+"thing": "dark block or box standing on the stall counter at right",
+"item": "Skyrim.esm:013982"
+},
+{
+"picture": "seam-4.jpg",
+"where": "seam",
+"thing": "orange flowers at the right end of the stall",
+"fixed": "a growing plant: the game puts its own there, and its record says whether it is picked"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "orange jug on the lower shelf behind the curtain",
+"item": "Skyrim.esm:0C5348"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "small orange cup on the lower shelf",
+"item": "Skyrim.esm:0319E3"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "small red piece on the lower shelf",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "dish on the upper shelf",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "bowl of food on the workbench at left",
+"item": "Skyrim.esm:03199A"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "bronze ingot or bar on the workbench",
+"item": "Skyrim.esm:05ACE3"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "thin metal tools or tongs on the workbench",
+"item": "Skyrim.esm:05CAE1"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "stack of folded green things on the stone bench at right",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "bunch of drying herbs hanging at the top, left of centre",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "seam-5.jpg",
+"where": "FounderHouse",
+"thing": "bunch of drying herbs hanging at the top right corner",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "seam-6.jpg",
+"where": "Mine",
+"thing": "coil of rope on the floor at left of the passage",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+},
+{
+"picture": "seam-7.jpg",
+"where": "FounderHouse",
+"thing": "stack of folded green things on the stone bench behind the hearth",
+"item": "Skyrim.esm:10CFE4"
+},
+{
+"picture": "seam-7.jpg",
+"where": "FounderHouse",
+"thing": "bunch of drying herbs hanging behind the bells",
+"item": "kothringi-stone:hung-herbs"
+},
+{
+"picture": "seam-8.jpg",
+"where": "Mine",
+"thing": "coil of rope on the floor by the left post of the timber frame",
+"fixed": "rope or wire that is a tool of the room: hung on its peg, or the game's own heavy coil, too big to carry"
+}
+]
