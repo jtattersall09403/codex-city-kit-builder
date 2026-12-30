@@ -71,3 +71,16 @@ His words: "Looks like we're out of Fal credit so no more generating for this se
 - A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
 - Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
 - Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
+
+## Send your shared code now (20:27 UTC)
+
+kits/core/lite/carving.py is still only on your branch. If it is new or better than main's, send it now: `python3 tools/shared.py send "what" kits/core/lite/carving.py` with its test.
+
+## Finish, then hand over (20:32 UTC, 30 December)
+
+The owner's budget is nearly used, and the other Claude lanes are wrapping up. You go on because you are nearest: 3 of 12 pass, half stand at 92 or more. Be done by 21:30 UTC.
+
+1. Work only on what is nearest to 95: `stair-street`, `LampRooms`, `CarverShop`, `idol-pit`, `ElderHouse` (its furnishing), `QuarryCave`. Read each once more after its cure. Leave `drowned-temple`, `IdolHall`, `WaterHall` and `middle-street` as they stand, with their next cures written down.
+2. **Push the export now**, before the next cure, and again at the end: `python tools/export.py push show-xanmeer`. The owner's review page is made from it.
+3. Then `docs/identities/xanmeer/handover.md` written whole (it says now that the lane is done, which is not so): a table of every scene and room with first and last scores, how to build, draw and read, what is left by scene and square with the cure you would try and what failed. Shared code sent, lessons, register rows and `spent.json` true.
+4. Last comment starting `Handed over at <time>`, or `Finished: nothing owed` if everything passes. Then stop.
