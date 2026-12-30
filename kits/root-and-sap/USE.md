@@ -12,8 +12,13 @@ Living and dead roots, trunks as thick as a house, the road inside a root, Hist 
 | A room in a trunk | `cell.Cell(a, floors, windows=, stair=)`, `cell.leaf()` | half its width, its storeys, which of the eight sides have a light |
 | Sap | `sap.pool`, `sap.drips`, `sap.run`, `sap.glaze`, `sap.taps` | drips look for the wood over them: give the model that holds the roof |
 | Furniture cut from the wood | `grown_furniture`: `shelf`, `bench`, `stump`, `bunk`, `nest` | the wall's face and the way it looks; each gives its reserve |
-| What is hung and what lies about | `hang.py`: `charms`, `mobile`, `hammock`, `netbag`, `hanks`, `sheaf`, `zigzag`, `rolled`, `trap`, `hat`, `shavings`, `litter`, `creepers`, `hair`, `green` | two points, or one; colours by the name of a dye |
+| What is hung and what lies about | `hang.py`: `charms`, `mobile`, `hammock`, `netbag`, `hanks`, `sheaf`, `zigzag`, `rolled`, `trap`, `tray`, `shavings`, `litter`, `creepers`, `hair`, `green` | two points, or one; colours by the name of a dye |
+| What people work at, and what stands about it | `trade.py`: `bench`, `cased`, `tools`, `staves`, `creel`, `mat`, `loom`, `stretched`, `firebowl`, `blanks`, `stone` | the wall's face or a point on the floor, the way it looks, its size; `bench`, `cased` and `loom` give reserves for goods and seats |
+| Herbs, gourds and roots to be taken where they hang | `herbs.models()`, stood by `hang.leave(M, key, point)`; `items.json` says what each yields | the hook |
+| Moss, damp and bruising | `hang.mossy(M, low=, sides=)`, `hang.stained(M, mats)`: a colour of the corners, no triangle | how high from the ground, how far down the flanks |
 | A room furnished | `dress.Dress(people, seed).group(name, ...)` from `furnish.json` | the wall, the zone, who |
+
+**What makes a room of theirs read as lived in** is the built fittings, more than anything hung: a bench with its vice and its blanks under it, a board of tools over it, a creel of staves in the gap beside it, a mat before it, a heap where the work fell. Lay those five first, at the wall the door looks at, then goods on every top. Keep them in a model of their own (`TrunkHallFit`), so that the shell can be taken without them.
 
 **How they join.** Every end of the road is one ring, 3.5 m wide and 3.05 m high, so any length follows any other. A trunk, a deck and a room are cut in eighths (45 degrees) at half widths of 2.4, 3.6 and 4.8 m, one storey 3.2 m. Climbs stay under 32 degrees. State is a tint and never a second model.
 

@@ -58,7 +58,7 @@ def outside():
         p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
         rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
         rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .10], 7, rk.HEART, .45, tip=True)
-    hang.mossy(M, 1., seed=5)
+    hang.mossy(M, 1., seed=5, sides=.50, tint=(.50, .80, .26))
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
@@ -130,7 +130,7 @@ def outside():
     trade.blanks(F, (-4.2, -9.1, G(-4.2, -9.1)), (1, .5, 0), (4, 3, 2), .9, .12, 10)
     trade.stretched(F, (3.4, -5.6, G(3.4, -5.6)+.1), (-.5, -.85, 0), .9, 1.3, 7, lean=-.15)
     P.put("ShapingWork", 0, 0, 0, 0, "the shapers' bench, their staves, creels and wood", F, True)
-    P.put("Canoe", -1.6, -10.4, G(-1.6, -10.4)-.08, .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
+    P.put("Canoe", -.9, -9.3, G(-.9, -9.3)-.04, .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
     P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):

@@ -404,14 +404,14 @@ def drift(P, seed=1):
     return np.clip(.5+.42*v, 0, 1)
 
 
-def mossy(M, amount=.9, mats=(STRAND,), low=None, seed=1, tint=(.56, .86, .30), foot=1.6):
-    """Moss as a colour of the bark itself, thick on what looks up and, with low=, on every side near that height: cards alone lie on it like leaves that fell. No triangle is added."""
+def mossy(M, amount=.9, mats=(STRAND,), low=None, seed=1, tint=(.56, .86, .30), foot=1.6, sides=.05):
+    """Moss as a colour of the bark itself, thick on what looks up and, with low=, on every side near that height; sides: how far it hangs down over the flanks. Cards alone lie on it like leaves that fell. No triangle is added."""
     t = np.array(tint)
     for k in mats:
         rows = M.parts.get(k, [])
         for i, (P, U, C, N) in enumerate(rows):
             P, N = np.asarray(P), np.asarray(N)
-            u = np.clip(N[..., 2]*1.25+.05, 0, 1)
+            u = np.clip(N[..., 2]*1.25+sides, 0, 1)
             if low is not None:
                 u = np.maximum(u*np.clip(1.2-(P[..., 2]-low)/9, .25, 1), .95*np.exp(-np.clip(P[..., 2]-low, 0, None)/foot))
             u = np.clip(u*amount*(.25+1.15*drift(P, seed)), 0, .96)[..., None]

@@ -5,6 +5,7 @@
 
 Each room runs in a process of its own. build.py makes the same room again for the hand-over.
 """
+import importlib
 import json
 import math
 import subprocess
@@ -27,7 +28,7 @@ def one(name, views):
     from lite import nif, shade
     import rootkit as rk
     sys.path.insert(0, str(ROOT/"viewer/explorer"))
-    import pack
+    pack = importlib.import_module("pack")          # the explorer's, viewer/explorer/pack.py
     t = time.time()
     r = getattr(rooms, name)().write()
     build.WORK.mkdir(parents=True, exist_ok=True)
@@ -56,7 +57,7 @@ def one(name, views):
 def scene(name, views):
     """An outdoor scene as build.py last wrote it, only the views asked for."""
     sys.path.insert(0, str(ROOT/"viewer/explorer"))
-    import pack
+    pack = importlib.import_module("pack")          # the explorer's, viewer/explorer/pack.py
     S = next(s for s in json.loads((HERE/"scenes.json").read_text())["scenes"] if s["id"] == name)
     V = [v for v in S["views"] if not v.get("room")]
     V = [V[i] for i in views] if views else V

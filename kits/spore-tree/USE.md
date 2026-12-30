@@ -6,12 +6,12 @@ Rooms sawn in a living fungus. It takes its trunk, its rooms and its passages fr
 |---|---|---|
 | Stem, in any height | `t = fungus.stem(r, h, seed)`, then `t.door`, `t.window`, `t.gap`, `t.build()` | as for any trunk |
 | Cap, with gills and a torn veil | `fungus.cap(mesh, t.axis(z), R, h)` | how wide, how much it sags |
-| Bracket: a step, a landing, a lamp | `fungus.shelf(mesh, at, angle, wide, deep, lit=)` | the point on the bark; its foot grows to fit |
+| Bracket: a step, a landing, a lamp | `fungus.shelf(mesh, at, angle, wide, deep, lit=)` | the point on the bark; its foot grows to fit, with leaves of gill under it |
 | Stair of brackets | `decks.winder(t, z0, z1, kind="shelf", shelf=fungus.shelf)` | |
 | Sawn room | `cell.Cell(a, floors, flesh=True)` | |
 | White hall | `road.chamber(..., STRAND set to FLESH)` with `fungus.ceiling(mesh, r, high)`: see `gill_hall` in `cities/show-root-canopy/rooms.py` | the hall's own r and height |
 | Doorway grown shut, whole or sawn | `fungus.shut(w, h, open)` | |
-| Glowing caps, threads over a floor | `fungus.bed(mesh, spots)`, `fungus.threads(mesh, spots)` | (x, y, z, how wide the drift) |
+| Glowing caps, threads over a floor | `fungus.bed(mesh, spots)`, `fungus.threads(mesh, spots)`, `fungus.twigs(mesh, spots)` | (x, y, z, how wide the drift) |
 
 **Six outlines they make.** Three caps of three heights on one island (Three Caps). A crowd of ragged black caps lower than the trees, with `rk` tints of the cap (Blackdrift). One cap alone on a cut stem. Brackets up the rotten heart of a tree (Cutbank Camp). A fallen stem in rounds on a shore. A white hall with no tree over it, met from a cave.
 

@@ -99,7 +99,7 @@ def outside():
     hang.billets(F, (10.4, -7.4, G(10.4, -7.4)), (.4, 1, 0), (3, 2), .7, .07, 9)
     for x, y, a_ in ((13.4, -1.6, 2.6), (14.4, -1.2, 2.3)):
         trade.stretched(F, (x, y, G(x, y)+.1), (math.cos(a_+S*1.4), math.sin(a_+S*1.4), 0), .9, 1.35, int(x), lean=-.18)
-    trade.staves(F, (2.8, -2.7, G(2.8, -2.7)-.03), .5, 1.3, 1.7, 6, 14)
+    trade.staves(F, (15.0, 1.6, G(15.0, 1.6)-.03), 1.9, 1.3, 1.7, 6, 14)
     P.put("GatherYard", 0, 0, 0, 0, "the gatherers' bench, creels, split wood and skins to dry", F, True)
     for i, (x, y, a_, l_) in enumerate(((-6.4, -2.6, .3, 3.4), (-3.4, -5.0, 2.7, 2.6))):          # logs that came down with the bank
         M_ = mesh.Mesh()

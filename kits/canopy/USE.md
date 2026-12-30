@@ -4,7 +4,7 @@ What stands, hangs and crosses in the crowns of trees. It takes its trunks from 
 
 | Piece | Call | You say |
 |---|---|---|
-| Boughs, leaves, moss, ivy | `crown.boughs`, `crown.leaves(kind="flat" or "hang")`, `crown.moss`, `crown.beards`, `crown.climb` | each limb as (angle, height, length, rise) |
+| Boughs, leaves, moss, ivy | `crown.boughs`, `crown.leaves(kind="flat" or "hang")`, `crown.moss`, `crown.beards`, `crown.climb`, `crown.mossed`, `crown.vines` | each limb as (angle, height, length, rise) |
 | Ring deck, straight deck, rope bridge, stair round a trunk, notched log, prop | `decks.ring`, `decks.span`, `decks.bridge(cut=)`, `decks.winder(kind="plank", "root" or "shelf")`, `decks.notched`, `decks.prop` | heights, which eighths, where a rail is left open |
 | Hung room | `b = hung.Basket(r, h, long, hides=, wick=)`; `b.outside(rope=)`, `b.inside()` | how large, how long, which panels are hide, the colour of its withies: one family's brown, another's green |
 | The same on the ground | `b.outside(rope=None)` inside `roots.cage` | |

@@ -4,7 +4,6 @@ import math
 import numpy as np
 
 from place import Place, rk
-import crown
 import decks
 import fungus
 import hang
@@ -38,7 +37,6 @@ def outside():
             t.window(k*rk.EIGHTH-.35+S if k*rk.EIGHTH-.35+S < math.pi-.2 else k*rk.EIGHTH-.35+S-2*math.pi, UP+l*3.2+1.12, .74, .90)
     t.build()
     M = t.M
-    crown.mossed(M, t, 80, -.1, 6., 9, (.70, .80, .42))
     fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
     hang.stained(M, (rk.FLESH,), .85, 3, low=.3)
     hang.mossy(M, .7, (rk.FLESH,), low=.3, seed=4, foot=1.1)
@@ -62,7 +60,7 @@ def outside():
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
         q.build()
-        crown.mossed(q.M, q, 40, -.1, 3.5, seed, (.70, .80, .42))
+        hang.mossy(q.M, .7, (rk.FLESH,), low=0., seed=seed, foot=.9)
         fungus.cap(q.M, q.axis(h*.95), R, hh, seed, 44, r*.8, sag=1., folds=44)
         for i in range(5):
             b, z = i*1.9+seed, 1.6+i*.95
@@ -91,9 +89,9 @@ def outside():
     import trunk
     b, _ = trunk.lay(q.M, (0, 0, .30), 2.5, .02)
     M.add(b)
-    P.put("Fallen", 3.2, -10.6, None, 0, "a stem that was knocked down, half sunk", M)
+    P.put("Fallen", 2.6, -10.9, None, 0, "a stem that was knocked down, half sunk", M)
     F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
-    A_, r_ = roots.great(F, [(5.6, -7.0, .62), (7.6, -5.4, .80), (9.8, -3.8, .55), (11.8, -2.4, -.3)], [.62, .58, .48, .34], rk.DEAD, sides=14, plies=2, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
+    A_, r_ = roots.great(F, [(4.8, -9.4, .42), (7.2, -8.8, .62), (9.8, -7.6, .30), (12.0, -6.4, -.5)], [.62, .58, .48, .34], rk.DEAD, sides=14, plies=2, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
     hang.green(F, A_, r_, 70, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
     for k_, (a_, l_) in enumerate(((.6, 1.6), (-.4, 1.2), (1.5, 1.0))):
         p_ = A_[len(A_)*(k_+1)//4]
