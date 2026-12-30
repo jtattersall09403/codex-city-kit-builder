@@ -339,8 +339,14 @@
     "lilmothiit-ruin-m6-m97"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "repo": "kits",
+   "branch": "kits/id-lilmothiit",
+   "folders": [
+    "kits/lilmothiit-den",
+    "cities/show-lilmothiit"
+   ]
   },
   {
    "id": "root-and-sap",

@@ -8,11 +8,11 @@ Written on 30 December 2026 for a session of the same kind that has the Fal tool
 - **The kit**, `kits/lilmothiit-den/`: `den_form.py` (chambers, runs, niches, ledges, the snap rule), `den_turf.py` (domes, leaf roofs, ridges), `den_fit.py` (mouths, doors, charms, kites, paintings, hearths, beds, shelves, jars), `den_lake.py` (the lake people's stilt houses, decks, half-dome fronts, stone doors), `den_wild.py` (pit lips, backbone, plates, bamboo, shored door), `den_stock.py` (sheets, looks, skins), `den_paint.py` (20 sheets).
 - **Library**: `kits/core/sheets/wild.py` (shell, glowing mould, big leaves, bone) with rows and pictures in `solved.json`. `tools/solved.py` now also reads a kit folder that the city's code uses. `craft.bind` and `craft.turns` take a colour as well as a number.
 - **Five scenes**, in `cities/show-lilmothiit/`, outsides, rooms and outdoor spaces built and furnished: `s_den.py` (den village, warren), `s_kites.py` (kite hall), `s_shell.py` (shell pits), `s_lake.py` (Blackrose landing, tavern, half shop), `s_mould.py` (mould halls, backbone passage). Marked for review: den, kites, lake.
-- **Export**: 165 models, about 345,000 triangles, inside the limits by `cost.py` (heaviest view 67,908 triangles, 31 draws joined). `register.py check --here`, `solved.py check` and `furnished.py check` pass.
+- **Export**: 165 models, about 345,000 triangles, inside the limits by `cost.py` (heaviest view 67,908 triangles, 31 draws joined). `solved.py check` and `furnished.py check` pass. `register.py check --here` does not: its lines are at the foot of this page.
 
 ## Half done, in this order
 
-1. **The explorer** (`python tools/explore.py show-lilmothiit --all --pictures --walk`). It packs with no complaint. The first walk was still running when this was written: den-village gave 14 faults over 4 doors and kite-hall 3 over 2. The messages print only at the very end of the run, so I have not read one. Shell, lake and mould were not reached.
+1. **The explorer** (`python tools/explore.py show-lilmothiit --all --pictures --walk`). It packs with no complaint. The walk's counts: den-village: 4 doors walked, 14 faults; kite-hall: 2 doors walked, 3 faults; shell-pits: 4 doors walked, 14 faults; lake-tavern: 6 doors walked, 3 faults; mould-halls: 4 doors walked, 4 faults. Its messages are at the foot of this page, and none is cured.
    In its picture of the hearth the two passage mouths (`RunElder`, and `RunCrawl` behind `FalseWall`) are black. My own renders show both, and `room.json` and `bases.json` agree about them. Cause not found. The den's pool also reads as a flat pale sheet there.
 2. **Furnish check lines still open** (run `build.py records`): Warren `jar-4` goes into `crate`; DenField and KiteLee `stool`, nobody can sit; KiteLee `chest`, no room to stand; LakeTavern `shelf-back` and `burner`, no room to stand.
 3. **Looks I would still cure**: lime rooms show round holes in a regular pattern (`den_paint.lime`); the school and the sickroom are bare in the middle; the bone hill's turf is smooth; the shell scene's far bank has not been looked at since its picture was laid level.
@@ -46,3 +46,23 @@ python look.py OUT den "from the path"   # a scene outside;  look.py OUT den:War
 - `room.json` wants `water` as one level for the whole room. Dry floors must lie above it (the bone hall is at 0.46 for that).
 - `nif.write` is called with `goods=False` for every model, so the export does not test whether goods would fall off a shelf. Shelves have a solid from `Chamber.niche`; nobody has checked each one.
 - A round room is furnished by reserves (`Room.stand`), not by walls n, e, s, w; each zone's walls are in `left_free` with that reason, so the blank-wall check says nothing about these rooms.
+
+## What the checks said last
+
+The register's check:
+
+```
+fire: lilmothiit-den: outside: show-lilmothiit/scholar-fire: a bed 0.6 m wide; a hearth is 0.85 to 2.35 (this width suits brazier, cook, forge, coals)
+fire: lilmothiit-den: outside: ARGLmLampPole1 at [-945.0, 14070.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
+fire: lilmothiit-den: outside: ARGLmLampPole2 at [-1330.0, 15120.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
+fire: lilmothiit-den: outside: ARGLmLampPole4 at [1470.0, 14420.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
+plant: lilmothiit-den: outside: show-lilmothiit/plant-4: 0.64 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
+plant: lilmothiit-den: outside: show-lilmothiit/plant-94: 0.61 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
+plant: lilmothiit-den: outside: show-lilmothiit/plant-233: 0.64 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
+```
+
+The explorer's walk (its messages had not been printed when I ended: run it again):
+
+```
+
+```
