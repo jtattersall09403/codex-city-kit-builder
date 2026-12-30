@@ -1,7 +1,7 @@
 """What is bent, woven or cut round, from the shared fibre, timber and goods sheets: for surfaces that no flat call reaches.
 
     from lite import strand
-    strand.wand(m, points, .02, FIBRE, 'cane')                a withy, a pole or a rope along any line, thick or thin along it
+    strand.wand(m, points, .02, FIBRE, 'bark')                a withy, a pole or a rope along any line, thick or thin along it
     strand.weave(m, P, N, FIBRE, along)                       matting over any grid of points: the wall of a basket room, a bed's lattice
     strand.overhead(m, P, N, FIBRE)                           thatch as it is seen from inside, over any roof's grid
     strand.leaf(m, w, h, WOOD, FIBRE_or_None)                 a round-headed door of split boards, its hinge on the z axis
@@ -52,7 +52,8 @@ def frames(P):
     return A, np.cross(T, A)
 
 
-def wand(m, P, r, stock, row='cane', sides=5, col=1.):
+def wand(m, P, r, stock, row='bark', sides=5, col=1.):
+    """A rod along P. row: 'bark' for a withy, a cane or a pole, 'rope' for cord. The row `cane` is woven chair caning: round a rod it reads as plaited hose."""
     P = np.asarray(P, float)
     R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(r)), np.atleast_1d(r).astype(float))
     A, B = frames(P)
