@@ -245,6 +245,22 @@
    "built": false
   },
   {
+   "id": "at-g5",
+   "role": "store",
+   "position": [
+    -4.485,
+    -0.872,
+    0.555,
+    3.0216
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
    "id": "at-g6",
    "role": "store",
    "position": [
@@ -360,31 +376,15 @@
    "id": "at-af10",
    "role": "store",
    "position": [
-    5.75,
-    -1.35,
+    -1.65,
+    4.15,
     0.01,
-    -1.9635
+    -0.3927
    ],
    "extent": [
     0.5,
     0.434,
     0.666
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af11",
-   "role": "store",
-   "position": [
-    -4.15,
-    -2.65,
-    0.01,
-    2.7489
-   ],
-   "extent": [
-    0.473,
-    0.447,
-    0.145
    ],
    "built": false
   }

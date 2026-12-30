@@ -1,0 +1,15 @@
+[
+ {
+  "id": "hung-fish",
+  "name": "smoked fish on a cord",
+  "kind": "harvest",
+  "model": "ARGWtHungFish",
+  "size": [
+   0.18,
+   0.18,
+   0.7
+  ],
+  "gives": "Skyrim.esm:064B3C",
+  "why": "hanging fish (Valenwood.esp:091DC9) is a fixed model that nobody can harvest, and none of Skyrim's seven hanging plants is a fish"
+ }
+]

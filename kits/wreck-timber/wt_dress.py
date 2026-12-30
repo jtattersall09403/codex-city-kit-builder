@@ -67,6 +67,12 @@ def curtain(P, a, b, drop=1.6, row=None, open=0., seed=0, up=0., folds=.24, deep
 
     if rings:
         for s in np.arange(.06, w, waves): c = a+u*s; q = [c+(n*math.cos(t)+Z*math.sin(t))*.040-Z*.012 for t in np.linspace(0, math.tau, 8)]; craft.rope(m, q, .007, P.fibre, sides=4, tail=False)
+    if solid and drop > 2:          # a sail that is a wall has been mended: patches of other cloth, sewn on both faces, and a rope along its foot
+        o = P.patch if row != P.patch else 'canvas'; W_ = np.asarray(W)
+        for q in range(3):
+            i0 = int(g.integers(2, max(3, k-15))); r0 = int(g.integers(1, 4)); sub = W_[r0:r0+2, i0:i0+int(g.integers(10, 15))]
+            if sub.shape[1] > 2: [grid_cloth(m, sub+n*e*.014, o, .52 if row == 'tarred' else .80, g.random(), .35, flip=True) for e in (-1, 1)]
+        craft.rope(m, [p-Z*.01 for p in W_[-1][::3]], .014, P.fibre, sides=4, tail=False)
     if solid: c = (a+u*w/2)-Z*drop/2; m.solid(c, (w, .10, drop), math.atan2(u[1], u[0]))
     return m
 
@@ -120,6 +126,17 @@ def pegs(P, l=1.5, what=('coil', 'net', 'floats', 'lead'), h=1.75, seed=0):
     return m
 
 
+def hung_fish(P, n=4, seed=0):
+    """Split fish smoked on a cord, its zero at the hook: harvested where it hangs (items.json)."""
+    m = Mesh(); g = np.random.default_rng(seed); craft.rope(m, [(0, 0, 0), (0, 0, -.34), (0, 0, -.62)], .008, P.fibre, sides=4, tail=False)
+    for i in range(n):
+        f = Mesh(); a = i*2.4+g.uniform(-.3, .3); u = arr(math.cos(a), math.sin(a), 0); v = arr(-u[1], u[0], 0); l = g.uniform(.26, .34); c = arr(0, 0, -.20-.12*i)+u*.03
+        loft(f, D, [c, c-Z*l*.12+u*.012, c-Z*l*.38+u*.025, c-Z*l*.70+u*.018, c-Z*l*.86+u*.008], [.012, .034, .046, .026, .009], [.010, .017, .020, .012, .005], u, 8, 'canvas', [.75, .9, 1., .9, .7])
+        for w in (-1, 1): T = [c-Z*l*.84+u*.008, c-Z*l*1.02+v*w*.045, c-Z*l*.95]; f.tris(D.mat, [*T, *T[::-1]], [(.1, float(D.v('canvas', .4)))]*6, .8)
+        tone = np.array((.52, .40, .27))*g.uniform(.8, 1.1); f.shade(lambda P_, N_: np.ones((len(P_), 3))*tone); m.add(f); craft.turned(m, c-Z*.005, u, [(0, .014), (.012, .010)], P.fibre, 'rope', 5)
+    return m
+
+
 def panels(m, L, P, x0, x1, z0, z1, off=.115, tint=(.86, .40, .32), sides=(-1, 1), skip=()):
     """Framed panels between her ribs from z0 to z1 over the keel: a painted field in a moulded frame, bent to her side."""
     for i in range(math.ceil(x0/hull.STEP), math.floor(x1/hull.STEP)):
@@ -158,7 +175,7 @@ def keg_counter(P, l=2.0, w=.66, h=1.0, name=None, seed=0):
     for i in range(4): plank(m, (-l/2, -(i+.5)*w/4+.02, h-.028), (l/2, -(i+.5)*w/4+.02, h-.028), w/4+.008, .056, O, seed=i+seed, col=1.)
     for x in (-l/2+.10, l/2-.10): craft.member(m, (x, .03, h+.002), (x, -w-.01, h+.002), .075, .010, P.metal, 'strap', arris=.002); timber(m, (x, .0, h-.085), (x, -w+.02, h-.085), .09, .06, P.trim, seed=2)
     if name is not None:
-        nw = min(1.7, l*.78); nameboard(m, name, (0, -w-.03, h*.60), (1, 0, 0), Z, (0, -1, 0), nw)
+        nw = min(1.7, l*.78); plank(m, (-nw/2-.05, -w+.0, h*.60), (nw/2+.05, -w+.0, h*.60), .045, nw*.125+.06, P.trim, seed=5); nameboard(m, name, (0, -w-.03, h*.60), (1, 0, 0), Z, (0, -1, 0), nw)
         for s in (-1, 1): craft.chain(m, [(s*nw*.42, -w-.035, h*.60+nw*.055), (s*nw*.42, -w-.005, h-.06)], P.metal, 'bar', .05, .006)
     m.solid((0, -w/2, h-.03), (l, w+.03, .06)); m.solid((0, -w/2, hk/2), (l-.1, .5, hk)); return m
 
@@ -252,10 +269,10 @@ def wrack(ground, xs, seed=0, w=.9, stuff=1.):
         L = np.linalg.norm(b-a); u = (b-a)/L; v = arr(-u[1], u[0])
         for _ in range(int(L*4.5*stuff)):          # heaps of strap weed, brown and wet, thrown one over another
             c = a+u*g.uniform(0, L)+v*g.normal(0, w*.26); big = g.uniform(.14, .34); tone = np.array(((.24, .15, .08), (.17, .16, .07), (.13, .10, .06))[int(g.integers(3))])
-            for _ in range(int(9+26*big)):
-                t = math.atan2(u[1], u[0])*(g.random() < .5)+g.uniform(0, 6.28); q = c+v*g.normal(0, big*.5)+u*g.normal(0, big*.8); ln = g.uniform(.18, .5); bend = g.normal(0, 1.6); wd = g.uniform(.016, .036); hh = .5*big*math.exp(-((q-c) @ (q-c))/(big*big))*g.uniform(.3, 1); line = [q]
-                for k in range(3): t += bend/3; line.append(line[-1]+arr(math.cos(t), math.sin(t))*ln/3)
-                ribbon(m, [(*p, ground(*p)+.012+hh*(1-k/3)**.8+.012*g.random()) for k, p in enumerate(line)], wd, (0, 0, 1), tone*g.uniform(.6, 1.25), g.random(), both=False)
+            for _ in range(int(8+21*big)):
+                t = math.atan2(u[1], u[0])*(g.random() < .5)+g.uniform(0, 6.28); q = c+v*g.normal(0, big*.5)+u*g.normal(0, big*.8); ln = g.uniform(.18, .5); bend = g.normal(0, 1.6); wd = g.uniform(.016, .036); hh = .32*big*math.exp(-((q-c) @ (q-c))/(big*big))*g.uniform(.3, 1); line = [q]
+                for k in range(5): t += bend/5+g.normal(0, .35); line.append(line[-1]+arr(math.cos(t), math.sin(t))*ln/5)
+                ribbon(m, [(*p, ground(*p)+.012+hh*(1-k/5)**.8+.012*g.random()) for k, p in enumerate(line)], wd, (0, 0, 1), tone*g.uniform(.6, 1.25), g.random(), both=False)
         for _ in range(int(L*1.6*stuff)):
             c = a+u*g.uniform(0, L)+v*g.normal(0, w*.4); t = g.uniform(0, 6.28); l = g.uniform(.25, .9); d = arr(math.cos(t), math.sin(t))*l; e = c+d; craft.bent(m, [(*c, ground(*c)+.02), (*(c+d*.5+v*.04), ground(*(c+d*.5))+.05), (*e, ground(*e)+.02)], .03, .028, SALTW, 'edge', arris=0, taper=.4, col=g.uniform(.6, 1.1))
     return m

@@ -321,6 +321,8 @@ def hung(P, L=None, z=2.6, posts=True, ties=(-.62, .62), wide=None, sail=True, s
             for dx in (-.10, .10):          # a sling right round her, over the keel and under both rails, made fast to the beam
                 Qs = np.linspace(.99, .06, 7); over = [arr(x+dx, -k*(abs(L.skin(x+dx, float(L.z(x, q)), 1, .03)[1])), z+top-float(L.z(x, q))) for k, R_ in ((1, Qs), (-1, Qs[::-1])) for q in R_]; mid = arr(x+dx, 0, z+top+.10); over = over[:7]+[mid]+over[7:]; craft.rope(m, over+[arr(x+dx, over[-1][1]*.94, z-.05), arr(x+dx, 0, z-.09), arr(x+dx, over[0][1]*.94, z-.05), over[0]], .022, P.fibre, sides=5, tail=False); craft.rope(m, [mid, arr(x+dx*.6, .03, t-.14)], .024, P.fibre, sides=5, tail=False)
             craft.turns(m, arr(x, 0, t-.25), (0, 1, 0), .13, .13, 4, .02, P.fibre)
+            for s in (-1, 1):          # and a doubled hanger each side, from the beam straight down to an iron on her rail
+                y_ = s*(float(L.half(x, L.deck(x)))+.13); a_ = arr(x, y_, z+.12); [craft.rope(m, [a_+arr(d_, 0, 0), arr(x+d_, y_, t-.20)], .034, P.fibre, sides=6, tail=False) for d_ in (-.045, .045)]; craft.turns(m, arr(x, y_, t-.25), (0, 1, 0), .15, .15, 4, .03, P.fibre); craft.member(m, a_+arr(0, .02*s, .10), a_+arr(0, -.07*s, -.16), .14, .03, P.metal, 'strap', arris=.004); craft.turns(m, a_+arr(0, 0, .16), Z, .11, .06, 3, .022, P.fibre)
     for s in walls: x = L.H*.60; y = s*(L.B/2-.02); from wt_dress import curtain; m.add(curtain(P, (-x, y, z+.10), (x, y, z+.10), z-.10, P.sail if s < 0 else P.patch, 0, seed+s, folds=.40, deep=.085, lean=.30*s if False else -.30*s, solid=True))
     return m
 
@@ -491,7 +493,7 @@ def weedy(m, pts, seed=0, long=(.3, .9)):
     g = np.random.default_rng(seed+77)
     for p in pts:
         if g.random() < .12: continue
-        c = np.asarray(p, float); big = g.uniform(.5, 1.15); tone = np.array(((.09, .12, .05), (.095, .09, .045), (.14, .115, .05))[int(g.integers(3))]); side = arr(0, 1. if c[1] > 0 else -1., .25)
+        c = np.asarray(p, float); big = g.choice((.4, .7, 1., 1.5))*g.uniform(.8, 1.1); tone = np.array(((.055, .085, .035), (.07, .075, .035), (.09, .085, .04))[int(g.integers(3))]); side = arr(0, 1. if c[1] > 0 else -1., .25)
         for _ in range(int(g.integers(9, 17)*big)+3):
             q = c+arr(g.normal(0, .085*big), g.normal(0, .010), g.normal(0, .035)); ln = g.uniform(*long)*big*g.uniform(.35, 1.); dx, ph = g.normal(0, .05), g.uniform(0, 6.28)
             ribbon(m, [q+arr(dx*t+.018*math.sin(ph+t*5), .008*math.sin(ph+t*4), -ln*t) for t in (0, .33, .68, 1.)], g.uniform(.018, .046), side, tone*g.uniform(.6, 1.3), g.random())

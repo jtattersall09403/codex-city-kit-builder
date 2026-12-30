@@ -215,7 +215,7 @@ class Room:
         refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=r3(at), yaw=round(yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
         L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
         if o: rec.update(outdoors=True, world=o[0].world((o[1], o[2], o[3]))); [rec.pop(k, None) for k in ('refs', 'slot')]
-        (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left), indent=1)+'\n')
+        (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left, **({'fixed': {PRE+'HungFish': 'harvested where it hangs: kind harvest in kits/wreck-timber/items.json'}} if any(q[0] == 'HungFish' for q in s.models) else {})), indent=1)+'\n')
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             try: check.main([str(f), '--plan', str(DRAFT/'maps'/f'plan-{s.name}.png')])

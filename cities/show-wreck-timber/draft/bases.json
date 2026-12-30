@@ -339,23 +339,23 @@
   "model": "Argonia\\WreckTimber\\ARGWtWrack00.nif",
   "sig": "STAT",
   "obnd": [
-   -313,
-   -81,
+   -336,
+   -75,
    -20,
-   292,
-   88,
-   20
+   301,
+   86,
+   21
   ]
  },
  "ARGWtWrack01": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack01.nif",
   "sig": "STAT",
   "obnd": [
-   -290,
-   -102,
-   -6,
-   327,
-   120,
+   -311,
+   -118,
+   -2,
+   292,
+   119,
    31
   ]
  },
@@ -363,48 +363,48 @@
   "model": "Argonia\\WreckTimber\\ARGWtWrack02.nif",
   "sig": "STAT",
   "obnd": [
-   -314,
-   -122,
-   -24,
-   328,
-   155,
-   22
+   -319,
+   -131,
+   -22,
+   322,
+   125,
+   20
   ]
  },
  "ARGWtWrack03": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack03.nif",
   "sig": "STAT",
   "obnd": [
-   -276,
-   -83,
-   -17,
-   331,
-   106,
-   21
+   -301,
+   -100,
+   -19,
+   295,
+   105,
+   16
   ]
  },
  "ARGWtWrack04": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack04.nif",
   "sig": "STAT",
   "obnd": [
-   -300,
-   -85,
-   -7,
-   309,
-   76,
-   12
+   -323,
+   -72,
+   -6,
+   313,
+   99,
+   10
   ]
  },
  "ARGWtWrack05": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack05.nif",
   "sig": "STAT",
   "obnd": [
-   -323,
-   -108,
+   -300,
+   -118,
    -5,
-   302,
-   125,
-   10
+   307,
+   107,
+   8
   ]
  },
  "ARGWtLimb": {
@@ -635,6 +635,18 @@
    33
   ]
  },
+ "ARGWtHungFish": {
+  "model": "Argonia\\WreckTimber\\ARGWtHungFish.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -6,
+   -63,
+   6,
+   6,
+   0
+  ]
+ },
  "ARGWtLoftLadder": {
   "model": "Argonia\\WreckTimber\\ARGWtLoftLadder.nif",
   "sig": "STAT",
@@ -749,7 +761,7 @@
   "obnd": [
    -215,
    -161,
-   48,
+   14,
    195,
    161,
    308
@@ -771,12 +783,12 @@
   "model": "Argonia\\WreckTimber\\ARGWtCaskPegs.nif",
   "sig": "STAT",
   "obnd": [
-   -99,
+   -213,
    -149,
    97,
    200,
    149,
-   169
+   291
   ]
  },
  "ARGWtCaskLamp": {
@@ -809,7 +821,7 @@
   "obnd": [
    -1168,
    -348,
-   -20,
+   -23,
    134,
    348,
    534
@@ -821,7 +833,7 @@
   "obnd": [
    -8,
    -363,
-   -20,
+   -29,
    1213,
    363,
    581
@@ -1071,12 +1083,12 @@
   "model": "Argonia\\WreckTimber\\ARGWtWrack10.nif",
   "sig": "STAT",
   "obnd": [
-   -252,
-   -86,
-   -3,
-   226,
-   111,
-   14
+   -249,
+   -87,
+   -4,
+   242,
+   91,
+   9
   ]
  },
  "ARGWtBerthPots": {
@@ -1649,7 +1661,7 @@
   "obnd": [
    -493,
    333,
-   80,
+   78,
    82,
    696,
    543
@@ -1661,9 +1673,9 @@
   "obnd": [
    -134,
    303,
-   79,
+   78,
    500,
-   659,
+   660,
    543
   ]
  },
@@ -1960,83 +1972,83 @@
   "sig": "STAT",
   "obnd": [
    -321,
-   -86,
-   -3,
-   315,
-   85,
-   14
+   -96,
+   -4,
+   300,
+   70,
+   8
   ]
  },
  "ARGWtWrack21": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack21.nif",
   "sig": "STAT",
   "obnd": [
-   -319,
-   -95,
-   -6,
-   325,
-   111,
-   11
+   -305,
+   -112,
+   -8,
+   310,
+   113,
+   7
   ]
  },
  "ARGWtWrack22": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack22.nif",
   "sig": "STAT",
   "obnd": [
-   -290,
-   -99,
-   -11,
-   315,
-   89,
-   16
+   -323,
+   -83,
+   -10,
+   310,
+   83,
+   19
   ]
  },
  "ARGWtWrack23": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack23.nif",
   "sig": "STAT",
   "obnd": [
-   -323,
-   -96,
-   -18,
-   303,
-   111,
-   13
+   -300,
+   -120,
+   -17,
+   274,
+   87,
+   12
   ]
  },
  "ARGWtWrack24": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack24.nif",
   "sig": "STAT",
   "obnd": [
-   -305,
-   -108,
-   -7,
-   332,
+   -321,
+   -101,
+   -6,
+   289,
    111,
-   15
+   17
   ]
  },
  "ARGWtWrack25": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack25.nif",
   "sig": "STAT",
   "obnd": [
-   -312,
-   -95,
-   -3,
-   323,
-   103,
-   16
+   -309,
+   -89,
+   -1,
+   298,
+   87,
+   10
   ]
  },
  "ARGWtWrack26": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack26.nif",
   "sig": "STAT",
   "obnd": [
-   -163,
-   -94,
-   -7,
-   178,
-   80,
-   13
+   -159,
+   -66,
+   -5,
+   165,
+   68,
+   7
   ]
  },
  "ARGWtCampPot": {
@@ -2680,7 +2692,7 @@
   "sig": "STAT",
   "obnd": [
    -1225,
-   -306,
+   -311,
    -244,
    940,
    361,
@@ -2811,9 +2823,9 @@
   "model": "Argonia\\WreckTimber\\ARGWtWreckRigging.nif",
   "sig": "STAT",
   "obnd": [
-   -1123,
-   23,
-   304,
+   -1121,
+   22,
+   305,
    709,
    816,
    1011
@@ -2919,72 +2931,72 @@
   "model": "Argonia\\WreckTimber\\ARGWtWrack40.nif",
   "sig": "STAT",
   "obnd": [
-   -302,
-   -205,
+   -314,
+   -207,
    -35,
-   305,
-   269,
-   22
+   310,
+   231,
+   17
   ]
  },
  "ARGWtWrack41": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack41.nif",
   "sig": "STAT",
   "obnd": [
-   -316,
-   -114,
-   -31,
-   327,
-   175,
-   15
+   -302,
+   -145,
+   -43,
+   325,
+   151,
+   18
   ]
  },
  "ARGWtWrack42": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack42.nif",
   "sig": "STAT",
   "obnd": [
-   -121,
-   -122,
-   -28,
-   105,
+   -113,
+   -115,
+   -21,
    125,
-   31
+   89,
+   17
   ]
  },
  "ARGWtWrack43": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack43.nif",
   "sig": "STAT",
   "obnd": [
-   -335,
-   -139,
-   -85,
-   321,
-   209,
-   23
+   -313,
+   -138,
+   -95,
+   307,
+   178,
+   20
   ]
  },
  "ARGWtWrack44": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack44.nif",
   "sig": "STAT",
   "obnd": [
-   -237,
-   -164,
-   -85,
-   273,
-   233,
-   29
+   -251,
+   -148,
+   -68,
+   236,
+   210,
+   30
   ]
  },
  "ARGWtWrack45": {
   "model": "Argonia\\WreckTimber\\ARGWtWrack45.nif",
   "sig": "STAT",
   "obnd": [
-   -103,
+   -98,
    -67,
    -6,
-   106,
-   73,
-   16
+   120,
+   47,
+   9
   ]
  },
  "ARGWtWreckLimb": {
@@ -3159,12 +3171,12 @@
   "model": "Argonia\\WreckTimber\\ARGWtDunnage5.nif",
   "sig": "STAT",
   "obnd": [
-   -19,
-   -21,
+   -22,
+   -25,
    103,
-   19,
    22,
-   126
+   25,
+   127
   ]
  },
  "ARGWtDunnage6": {

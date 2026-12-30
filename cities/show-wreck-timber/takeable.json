@@ -1,0 +1,958 @@
+[
+ {
+  "picture": "broken-ship-1c.jpg",
+  "where": "broken-ship",
+  "none": true
+ },
+ {
+  "picture": "broken-ship-2c.jpg",
+  "where": "broken-ship",
+  "none": true
+ },
+ {
+  "picture": "broken-ship-3c.jpg",
+  "where": "broken-ship",
+  "none": true
+ },
+ {
+  "picture": "broken-ship-4c.jpg",
+  "where": "broken-ship",
+  "thing": "two small jugs on the little stand by the campfire, far right",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "broken-ship-4c.jpg",
+  "where": "broken-ship",
+  "thing": "small red pot on the ground left of the campfire, far right",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "broken-ship-5c.jpg",
+  "where": "broken-ship",
+  "none": true
+ },
+ {
+  "picture": "broken-ship-6c.jpg",
+  "where": "BrokenHold",
+  "none": true
+ },
+ {
+  "picture": "broken-ship-7c.jpg",
+  "where": "BrokenHold",
+  "thing": "long spear or boat hook along the hull wall, bottom right",
+  "fixed": "a hull plank jammed against her ribs, part of the wreck"
+ },
+ {
+  "picture": "broken-ship-8c.jpg",
+  "where": "BrokenHold",
+  "thing": "small coil of rope on the low crate left of the stairs, bottom",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "freebooters-berth-1c.jpg",
+  "where": "freebooters-berth",
+  "none": true
+ },
+ {
+  "picture": "freebooters-berth-2c.jpg",
+  "where": "freebooters-berth",
+  "none": true
+ },
+ {
+  "picture": "freebooters-berth-3c.jpg",
+  "where": "freebooters-berth",
+  "thing": "small coil of rope on the ground in front of the hut's deck",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "freebooters-berth-4c.jpg",
+  "where": "freebooters-berth",
+  "none": true
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "large green jug on the near table, left",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "bread loaf on the near table, left of the green jug",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "second bread loaf on the near table, right of the green jug",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "wooden bowl on the near table, middle",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "second wooden bowl at the left edge of the near table",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "coil of rope hanging on the left wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "bundle of sticks or small logs on the floor beside the stove",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "small bottle at the left end of the middle table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "small round cheese on the middle table",
+  "item": "Skyrim.esm:064B31"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "tan jug on the middle table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "thin bottle behind the tan jug on the middle table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "white jug on the middle table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "block of cheese on the middle table, right",
+  "item": "Skyrim.esm:064B31"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "jugs and bottles on the back counter behind the middle table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "bread on the back counter",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "jugs and bottles on the wall shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-5c.jpg",
+  "where": "ShipHall",
+  "thing": "bread rolls on the top shelf",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "blue-grey jug on the bar, right",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "tan jug on the bar beside the blue-grey jug",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "small thin bottle on the bar",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "bread loaf on the bar",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "green jug on the bar, near right",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "large tan jug at the right edge of the bar",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "round cheese on the far table",
+  "item": "Skyrim.esm:064B31"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "bottles on the far table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "tan jug on the far table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "bowls and bread on the table further back",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "small jug on the floor by the little keg, right of the far table",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "freebooters-berth-6c.jpg",
+  "where": "ShipHall",
+  "thing": "coils of rope hanging on the right wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "round loaves or buns on the dark chest, left",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "tall clay vase-jug at the back of the chest, left",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "small clay cup or pot by the candle, left",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "lit candle on the left side",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "two rolls of cloth or paper on the table",
+  "item": "Skyrim.esm:03C9FE"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "small pot on the table beside the lantern",
+  "item": "Skyrim.esm:04C3C6"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "small round ball and small item on the table right of the lantern",
+  "item": "King of the Murkmire.esp:19DFC8"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "candles on the table by the windows",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "basket of sticks or tools on the crates",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "pewter dish on the upper right shelf",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "blue jug on the upper right shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "tan jugs on the upper right shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "tan jug on the lower right shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "rolled cloth bundle on the lower right shelf",
+  "item": "Skyrim.esm:03C9FE"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "flat book or slip on the lower right shelf, left end",
+  "item": "King of the Murkmire.esp:0F26BF"
+ },
+ {
+  "picture": "freebooters-berth-7c.jpg",
+  "where": "ShipHall",
+  "thing": "candle on the lower right shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "spears or harpoons in the rack at the left",
+  "fixed": "changed: the rack is gone; blades of the room are goods rows"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "bunch of carrots on the near sack",
+  "item": "Skyrim.esm:034D22"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "second bunch of carrots on the far sacks",
+  "item": "Skyrim.esm:034D22"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "dark bowl on the sacks",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "small coil of rope on the floor beside the chest",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "pewter dishes on the right-hand shelves",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "pale blue jug on the right-hand shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "yellow jar on the right-hand shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "green and tan jugs low on the right-hand shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "jugs on the far-right shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "pale jug at the bottom edge, right",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "candle on the back shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "freebooters-berth-8c.jpg",
+  "where": "ShipHall",
+  "thing": "two small white items on the back shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-1c.jpg",
+  "where": "hung-boats",
+  "thing": "jug on the table under the hung boat",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-1c.jpg",
+  "where": "hung-boats",
+  "thing": "small bowl on that table",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "jug at the left end of the table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "dark bowl on the table",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "lit candle on the table",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "tan jug on the table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "orange bowl on the table",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "small bowl on the ground by the left stool",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "basket of sticks or tools on the crate, right",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "second basket of sticks at the right edge",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "small coil of rope on the ground behind the bed",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "hung-boats-2c.jpg",
+  "where": "hung-boats",
+  "thing": "coil of rope beside the large basket, right",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "hung-boats-3c.jpg",
+  "where": "hung-boats",
+  "thing": "red fruit or goods in the open barrels, left",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "hung-boats-3c.jpg",
+  "where": "hung-boats",
+  "thing": "small coil of rope beside the fish traps, right",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "hung-boats-4c.jpg",
+  "where": "hung-boats",
+  "none": true
+ },
+ {
+  "picture": "hung-boats-5c.jpg",
+  "where": "hung-boats",
+  "thing": "lit candle on the table under the boat",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "hung-boats-5c.jpg",
+  "where": "hung-boats",
+  "thing": "jugs on the table under the boat",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-5c.jpg",
+  "where": "hung-boats",
+  "thing": "small coil of rope on the ground right of the campfire",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "hung-boats-6c.jpg",
+  "where": "HulkHold",
+  "thing": "coil of rope hanging on the left wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "hung-boats-6c.jpg",
+  "where": "HulkHold",
+  "thing": "candle on the left end of the table",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "hung-boats-6c.jpg",
+  "where": "HulkHold",
+  "thing": "tan jug on the table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-6c.jpg",
+  "where": "HulkHold",
+  "thing": "second candle on the table",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "hung-boats-6c.jpg",
+  "where": "HulkHold",
+  "thing": "dark bottles at the right end of the table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "tall wooden cups on the top right shelf",
+  "item": "Skyrim.esm:034C5E"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "jugs on the middle right shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "small tan bottle on the middle right shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "bread on the lower right shelf",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "two wooden bowls on the lower right shelf",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "round cheese on the lower right shelf",
+  "item": "Skyrim.esm:064B31"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "dark dish on the lower right shelf",
+  "item": "Skyrim.esm:0D8E3F"
+ },
+ {
+  "picture": "hung-boats-7c.jpg",
+  "where": "HulkHold",
+  "thing": "coil of rope on the floor by the barrel",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "keel-beach-1c.jpg",
+  "where": "keel-beach",
+  "thing": "small clay pot under the upturned small boat, right",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "keel-beach-2c.jpg",
+  "where": "keel-beach",
+  "thing": "bowl on the crates by the awning",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-2c.jpg",
+  "where": "keel-beach",
+  "thing": "small red items on the crate beside the bowl",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-2c.jpg",
+  "where": "keel-beach",
+  "thing": "small coil of rope on the ground, bottom right",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "keel-beach-3c.jpg",
+  "where": "keel-beach",
+  "none": true
+ },
+ {
+  "picture": "keel-beach-4c.jpg",
+  "where": "keel-beach",
+  "none": true
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "wooden bowl on the table",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "two bread rolls on the table",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "red and orange bits of food on the table",
+  "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "metal cups on the table",
+  "item": "Skyrim.esm:0B9BCC"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "dark bowl at the far end of the table",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "mallet or tool on the chest, left",
+  "item": "Skyrim.esm:05CAE1"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "small jug on the far left shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "bread or loaves on the near left top shelf",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "pale jug on the lower near shelf, left edge",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "bread stick or food on the lower near shelf",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "coil of rope hanging on the right wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "keel-beach-5c.jpg",
+  "where": "KeelHouse",
+  "thing": "bunch of dried herbs hanging on the right rib",
+  "item": "Skyrim.esm:034D2D"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "dark bowl on the near end of the table",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "metal cups on the table",
+  "item": "Skyrim.esm:0B9BCC"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "bread rolls on the table",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "wooden bowl at the far end of the table",
+  "item": "Skyrim.esm:03199A"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "orange food pieces on the table",
+  "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "mallet and tools on the chest, bottom right",
+  "item": "Skyrim.esm:05CAE1"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "large tan jug on the upper near shelf, right",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "cloth bundles on the near right shelf",
+  "item": "Skyrim.esm:034CD6"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "bread on the middle shelves, right",
+  "item": "Skyrim.esm:065C98"
+ },
+ {
+  "picture": "keel-beach-6c.jpg",
+  "where": "KeelHouse",
+  "thing": "bunch of dried herbs hanging by the back line",
+  "item": "Skyrim.esm:034D2D"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "tan bottle on the upper left shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "pale jug at the left edge of the upper shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "candle on the left shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "small white pots or pouches on the back shelf",
+  "item": "Skyrim.esm:034CD6"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "small red item on the back shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "candle on the back shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "small lantern on the back shelf",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "lantern on the barrel table",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "rolled cloth bundle on the barrel table",
+  "item": "Skyrim.esm:034CD6"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "two coils of rope hanging on the right wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "keel-beach-7c.jpg",
+  "where": "CaskShop",
+  "thing": "clay pot on the floor, bottom right",
+  "fixed": "a store jar or cask that stands on the floor, held furniture too big for a bag"
+ },
+ {
+  "picture": "sawn-street-1c.jpg",
+  "where": "sawn-street",
+  "none": true
+ },
+ {
+  "picture": "sawn-street-2c.jpg",
+  "where": "sawn-street",
+  "none": true
+ },
+ {
+  "picture": "sawn-street-3c.jpg",
+  "where": "sawn-street",
+  "none": true
+ },
+ {
+  "picture": "sawn-street-4c.jpg",
+  "where": "sawn-street",
+  "none": true
+ },
+ {
+  "picture": "sawn-street-5c.jpg",
+  "where": "sawn-street",
+  "none": true
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "small lantern on the counter",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "small lantern on the right-hand shelf",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "small white bottle and pot on the back shelves",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "coiled rope hoops hanging by the window",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "two small coils of rope on the floor, right",
+  "fixed": "changed: no small loose coil is laid any more; what is left is ship's cable as thick as an arm, too heavy to carry"
+ },
+ {
+  "picture": "sawn-street-6c.jpg",
+  "where": "SawnStore",
+  "thing": "basket of sticks or tools on the crates",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "sawn-street-7c.jpg",
+  "where": "SawnStore",
+  "thing": "pale jug on the small table by the window",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "sawn-street-7c.jpg",
+  "where": "SawnStore",
+  "thing": "round cheese on the small table",
+  "item": "Skyrim.esm:064B31"
+ },
+ {
+  "picture": "sawn-street-7c.jpg",
+  "where": "SawnStore",
+  "thing": "candles on the shelf below, far left",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "sawn-street-8c.jpg",
+  "where": "SternHouse",
+  "thing": "lit candle on the table",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "sawn-street-8c.jpg",
+  "where": "SternHouse",
+  "thing": "small pale bits on the table",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "sawn-street-8c.jpg",
+  "where": "SternHouse",
+  "thing": "small white stacked item on the back bench",
+  "item": "_ResourcePack.esl:0000EC"
+ },
+ {
+  "picture": "sawn-street-8c.jpg",
+  "where": "SternHouse",
+  "thing": "basket of thin sticks or needles on the floor, left",
+  "fixed": "a standing store the size of a stool, too big to carry"
+ },
+ {
+  "picture": "sawn-street-8c.jpg",
+  "where": "SternHouse",
+  "thing": "coil of rope hanging on the left wall",
+  "fixed": "hung on its peg as gear, part of the room as rope and nets may be"
+ },
+ {
+  "picture": "",
+  "where": "KeelHouse",
+  "thing": "smoked fish on a cord under the beam",
+  "item": "wreck-timber:hung-fish"
+ },
+ {
+  "picture": "",
+  "where": "ShipHall",
+  "thing": "smoked fish on a cord under the beam",
+  "item": "wreck-timber:hung-fish"
+ }
+]

@@ -1,6 +1,6 @@
 [
  {
-  "picture": "cities/show-wreck-timber/pictures/keel-beach-1c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/keel-beach-1d.jpg",
   "what": "The keel beach: from the jetty",
   "kind": "settlement",
   "saw": [
@@ -37,11 +37,17 @@
     "read": "basic",
     "says": "Fishing village of upturned boat hulls behind a jetty, nets hung to dry. Sand, lower left and centre: the weed or litter is flat hard-edged green cut-outs, no thickness or clumping, where wrack would be heaped and wet at a tide line. Waterline: sand meets water in a straight clean edge with no foam, stones or wet band.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/keel-beach-1c.jpg",
+    "read": "broken",
+    "says": "A fishing hamlet of upturned boat hulls with nets on poles. The upturned hull at the left hangs in the air with nothing seen carrying it: its ropes stop short of the beam. The lower edge of the big net breaks up into loose dots instead of cord.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/keel-beach-2c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/keel-beach-2d.jpg",
   "what": "The keel beach: at the door",
   "kind": "settlement",
   "saw": [
@@ -71,6 +77,12 @@
     "read": "good",
     "says": "Door side of an upturned-hull house with baskets, oars, jars and awnings.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/keel-beach-2c.jpg",
+    "read": "broken",
+    "says": "A boat-hull fishing hamlet. The far-left hull hangs in the air with no rope or post to the beams. A round float at top right is loose from its net. The oars are flat rectangular boards on sticks with no shaped blade or grip. The nets shimmer into dots instead of cord.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
@@ -99,7 +111,9 @@
     "says": "A house made from a great cask, named Salt Sister. Small faults: the float line's end hangs in air just above the cask front; the door's upper hinge strap reads as a white smear; the net heap in the foreground is a smooth mound with a flat mesh laid over it.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A house made from a great cask, the Salt Sister, on a fishing beach. Small fault: three floats by the net heap are stacked upright in one pose."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/keel-beach-4c.jpg",
@@ -140,7 +154,9 @@
     "says": "Upturned-hull house named Grey Egret, seen from inland. Stern, right of the hull: a tall slab of near-black planks stands across the windows with no pintles, edge wear or visible hanging, reading as stray boards; a finished stern has a shaped rudder on iron hinges below the windows. Hull side: a long unbroken plank wall with only small square windows stuck on, no rubbing strakes, ribs or patches.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A house under an upturned hull, the Grey Egret, hung with nets. Small fault: the nets break into dots."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/keel-beach-5c.jpg",
@@ -160,7 +176,9 @@
     "says": "Living and sleeping quarters inside an upturned hull. Right wall: a white basket floats beside the window with no hook or cord. Stove, far right: a plain box whose fire is four flat white bars, no door, hinges or glow.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A boatkeeper's home inside a hull. Small faults: the stovepipe texture is streaked and a lantern crowds the pipe."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/keel-beach-6c.jpg",
@@ -180,10 +198,12 @@
     "says": "Family quarters in a hull, with bunks, table, stove and loft. Foreground right: the shelf unit's back is a stretched, streaked noise picture, not planks. Same shelf: the cloth rolls are faceted blobs with no wound edges or folds.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A home inside a hull with a loft. Small faults: the hung paddles and fish are flat ovals and the sacks are faceted."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/keel-beach-7c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/keel-beach-7d.jpg",
   "what": "The keel beach: from the shop door",
   "kind": "shop",
   "room": "CaskShop",
@@ -198,6 +218,12 @@
     "picture": "cities/show-wreck-timber/pictures/keel-beach-7b.jpg",
     "read": "broken",
     "says": "A one-person sleeping cabin inside a cask; nothing shows it is a shop (no goods for sale, no selling counter, no tools of a trade). Left of the bed: the curtain's foot cuts into the floor in a ragged edge. Bed: a smooth white pill shape with no blanket, pillow or frame detail. Side walls: the wall wood is stretched and smeared.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/keel-beach-7c.jpg",
+    "read": "broken",
+    "says": "Looks like a bunk room, not a shop: nothing is laid out for sale or served from a counter. The SENCHAL ROSE flat strip spans two barrels with its middle in the air. The hoop ribs stop short above the floor and carry nothing.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -232,10 +258,12 @@
     "says": "A beached ship made into a berth or tavern, with a boardwalk and rowboats.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A beached ship turned into an inn on a jetty. Small fault: the name plate overhangs its left edge and a letter is cut off."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-2c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-2d.jpg",
   "what": "The freebooters' berth: at the opened side",
   "kind": "settlement",
   "saw": [
@@ -268,6 +296,12 @@
     "read": "broken",
     "says": "The ship's entrance side with door, awning and stair. Above the door: the name board sits behind and through the awning, its lettering cut off. Line across the top: the hanging cloths are flat stiff rectangles that stop short of the line, floating below it.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/freebooters-berth-2c.jpg",
+    "read": "broken",
+    "says": "The beached-ship inn and its jetty. The rowboat at lower left hovers above the water with its whole keel showing and no waterline.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
@@ -293,7 +327,9 @@
     "says": "An open drinking shelter with casks and a bar named Second Tide. Roof cloth: smooth flat sheets with no stitching, lashing or sag. Bar front: the name is half hidden behind the wall panel and post. Foreground: the rope coil is a perfect stack of rings, like a hose.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "An open drinking shed of hoops and thatch with casks and a counter. Small fault: the rope coil in the foreground is a ribbed hose with sliced-off ends, with no twisted strands."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/freebooters-berth-4c.jpg",
@@ -330,7 +366,9 @@
     "says": "The ship seen from the bow with its boardwalk and the shelter behind. Right of the bow: a long pale thin pole runs from mid-hull down through the walkway and rail with no fixing or purpose.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A grounded ship used as an inn, with jetty, moored boats and the drinking shed behind."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/freebooters-berth-5c.jpg",
@@ -350,7 +388,9 @@
     "says": "The ship's common room, a tavern with tables, bottles and bunks. Ceiling centre: the big sailcloth canopy floats with no rope, ring or nail holding its ends. Floor right of the middle table: a pale flat oval reads as a painted disc or hole.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "An inn common room in a ship's hull, where people eat, drink and sleep in bunks. Small faults: the hung canopy is a smooth flat tan sheet with no seam or hem, and a flat tan wedge hangs right of the mast."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/freebooters-berth-6c.jpg",
@@ -370,10 +410,12 @@
     "says": "Tavern hold with a mast, bar, stair and a small cabin front. Ceiling: both cloth canopies (tan and red striped) hang in mid-air with no ties to beams or mast. Right foreground: the bottles are giant, smooth two-tone shapes with no glass, label or wear. Ship-name boards are stuck on the inner walls in a stack.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "An inn common room with a bar, private cabin and stair. Small faults: the foreground jugs are flat two-tone shapes with no glaze or wear, the back stair has no handrail, and a hard-edged pale disc lies on the floor."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-7c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-7d.jpg",
   "what": "The freebooters' berth: the captain's cabin",
   "kind": "inn",
   "room": "ShipHall",
@@ -389,11 +431,17 @@
     "read": "basic",
     "says": "A cabin under the stern windows with a work table, bed and stores. Chest top, left foreground: the loaves or bundles are smooth white discs with no crust or cloth. Floor right: the rugs are flat pale rectangles with no weave edge, fringe or thickness. Table: the rolls are plain white cylinders. Much of the middle and right floor and the lower walls are bare.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/freebooters-berth-7c.jpg",
+    "read": "broken",
+    "says": "An upper room of the inn, partly store and partly sleeping space, with its use unclear. The white sack at the table's right corner floats in mid-air. The angled brace on the right goes through the shelf boards. A hard-edged pale patch is pasted across the ceiling planks. The rugs are flat sheets with no thickness, weave or fringe.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-8c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/freebooters-berth-8d.jpg",
   "what": "The freebooters' berth: the fence",
   "kind": "inn",
   "room": "ShipHall",
@@ -408,6 +456,12 @@
     "picture": "cities/show-wreck-timber/pictures/freebooters-berth-8b.jpg",
     "read": "basic",
     "says": "A storeroom in the ship. Shelving on both sides and at the back stands empty. A chair, sack rack, basket, crate and lid are dropped singly across the middle floor with no stacking or use. Left: the spear rack stands free on the floor, not fixed to the wall.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/freebooters-berth-8c.jpg",
+    "read": "broken",
+    "says": "A hold used as a storeroom. The curved hull ribs and braces run through the shelving at both sides. A thin stray line runs across the tips of the rods in the left rack. The chair and boxes stand loose in the middle of the floor facing nothing.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -448,10 +502,12 @@
     "says": "A camp under boat hulls slung between rocks, with fire and jetty. Sand in the foreground: flat hard-edged green leaf cut-outs lie like decals. Curtain walls under the hull: flat striped or brown sheets of regular ribs with no hem, rings or folds.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A camp under boats hung between rock pillars, with fire, stores and a walkway. Small fault: the striped hangings are flat sheets with a bare bottom edge."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/hung-boats-2c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/hung-boats-2d.jpg",
   "what": "The hung boats: under the largest boat",
   "kind": "settlement",
   "saw": [
@@ -476,11 +532,17 @@
     "read": "basic",
     "says": "Open sleeping and store space under a slung hull. Back wall: the cloth is a row of identical stiff ribbed slats ending in a straight edge, not fabric. Fire in the foreground: a single smooth flame tongue. Bed: a flat pad with smooth slabs for bedding, no blanket. Grass tufts grow through the lived-in floor.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/hung-boats-2c.jpg",
+    "read": "broken",
+    "says": "A sleeping and storage camp under a hung boat. The fire has no logs or hearth and its flame rises through a stool. A dashed white line hangs in the air beyond the fire. The brown back curtain is one flat colour with no hem, weave or wear, and the pale hammock is a smooth untextured sheet.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/hung-boats-3c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/hung-boats-3d.jpg",
   "what": "The hung boats: the smoking fire",
   "kind": "settlement",
   "saw": [
@@ -500,6 +562,12 @@
     "picture": "cities/show-wreck-timber/pictures/hung-boats-3b.jpg",
     "read": "basic",
     "says": "A fire shelter under a slung hull. Back: the screen is one flat smooth brown sheet with no seams, hem or hanging points. Hull, right end: short bits of rope lie on the planks, joined to nothing. Floor: little to sit or sleep on.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/hung-boats-3c.jpg",
+    "read": "basic",
+    "says": "A cooking camp under a hung boat. The hull has no beam, sling or joint holding it to the posts, and the rope pair on its right side ties to nothing above. The back wall is one plain tan curtain with no rail, ties, hem or weave. The grass tufts are flat-based cards.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -531,7 +599,9 @@
     "says": "A moored ship with an arched awning, reached by a plank jetty. Jetty end: the walkway runs straight into the solid hull with no door, gate or step. Hull: it rests on top of the water, with its curved bottom showing and no wet line. Waterline and hull sides: the weed is flat green triangles. Bow chain: huge flat octagon links.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "A moored houseboat reached by a plank jetty. Small fault: the jetty runs into the blank side of the hull with no gangway or door."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/hung-boats-5c.jpg",
@@ -569,7 +639,9 @@
     "says": "Camp living under boat hulls slung between rocks and posts. The two patches on the main hull (top centre) are flat grey rectangles with no nails, frame or thickness. The back wall and side screens are rows of identical rounded stripes with no rail, hem, sag or cloth weave. The plank walkway with rope rail (bottom centre) lies on dry ground and crosses nothing.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Camp of upturned boats hung between rocks as shelters, with a fire and stores. Two small dark rectangles on the central hull read as flat patches with no frame."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/hung-boats-6c.jpg",
@@ -589,7 +661,9 @@
     "says": "Sleeping and store cabin inside a hull. The small orange sling hanging by the lantern (top right of centre) is too small to hold anything and reads as no known object. The cream sacks are smooth single-tone shapes with no weave or creases.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Living quarters in a ship's hold with bunks, table and stores. A hard-edged pale square of light lies on the floor in the middle of the room."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/hung-boats-7c.jpg",
@@ -609,7 +683,9 @@
     "says": "Ship's hold used as a store with a barred cell at the far end. The middle of the bar wall, behind the ladder, is an opening with no gate, hinges or lock. The sign on the far wall is largely hidden by the ladder and rope.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Ship's store hold with a barred cage at the far end. Cups on the top right shelf are identical smooth tan cylinders in a row."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/sawn-street-1c.jpg",
@@ -637,7 +713,9 @@
     "says": "Street between the halves of sawn ships made into houses. The hanging weed on every rail is the same flat jagged green card, repeated in clumps; a finished one would be varied, ragged growth that wraps the timber. The long poles leaning on the left hull are bare sticks with no blade, hook or grip, so they are no recognisable tool.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Yard between sawn ship halves made into houses, with timber and stores. Oars leaning at left are flat square-edged slats."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/sawn-street-2c.jpg",
@@ -665,10 +743,12 @@
     "says": "House made from a sawn ship's stern, with a door and awning. The weed hanging from the rails, clearest on the near right hull, is flat hard-edged cards that stand off the wood. The cut end wall is one flat plane of the same vertical boards with no corner posts or wear at the foot.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "House made from a sawn ship's end, with door, awning and yard goods. Hanging weed is flat pointed blade cut-outs."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/sawn-street-3c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/sawn-street-3d.jpg",
   "what": "The sawn street: the forge in the bow",
   "kind": "settlement",
   "saw": [
@@ -686,6 +766,12 @@
     "picture": "cities/show-wreck-timber/pictures/sawn-street-3b.jpg",
     "read": "broken",
     "says": "Open cookshop or forge, Second Tide, in half a hull. The black hood's flue (centre) stops square below the roof and goes through nothing, with no bracket holding it, so the hood hangs in air. Two small ragged gaps in the inner hull wall left of the hood show daylight.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/sawn-street-3c.jpg",
+    "read": "basic",
+    "says": "Open forge or hearth in a sawn hull. The hood and flue over the fire, centre, are flat black shapes with no seam, rivet or soot; a finished one has jointed metal plates and a lip. The thing on the A-frame left of the fire is a smooth blurred tan disc with no grain, axle or binding.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -717,7 +803,9 @@
     "says": "Stern of the Salt Sister propped up as a building. The weed is flat repeated cards under both ledges. The barnacles (lower middle) are loose grey dots sprinkled on the planks. The two curved edge timbers do not join at the bottom point; they butt with a step and gap.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Ship's stern named Salt Sister, propped on posts as a building."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/sawn-street-5c.jpg",
@@ -741,10 +829,12 @@
     "says": "Hull house on stocks with a capstan and a net. The house front is one flat wall of identical boards with no frame timbers, sill or roof edge above, broken only by a flush door and one small window. The entry steps are thin slats with no rail or solid footing.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Cabin made from a boat section on stilts, with capstan and net in front."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/sawn-street-6c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/sawn-street-6d.jpg",
   "what": "The sawn street: the salvage store",
   "kind": "shop",
   "room": "SawnStore",
@@ -760,11 +850,17 @@
     "read": "good",
     "says": "Chandlery or salvage shop with a counter and loft, inside a hull. The rope handrail poles of the left ladder end in air above it.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/sawn-street-6c.jpg",
+    "read": "broken",
+    "says": "Chandler's or salvage shop in a hull. The carved wading bird's neck, centre right, comes up through the closed woven lid of a basket, one thing passing through another.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/sawn-street-7c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/sawn-street-7d.jpg",
   "what": "The sawn street: above the store",
   "kind": "shop",
   "room": "SawnStore",
@@ -779,6 +875,12 @@
     "picture": "cities/show-wreck-timber/pictures/sawn-street-7b.jpg",
     "read": "broken",
     "says": "Loft room above the shop, with a curtain, table and stool. The small angled wooden pegs around the windows (right of centre) hang in a column with no upright or board joining them to the wall, so they float.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/sawn-street-7c.jpg",
+    "read": "basic",
+    "says": "A loft with curtain, stool and side table; nothing says it is a shop or what is sold. No goods, counter or shelves; the right plank wall beside the windows and the ceiling are bare, and the floor holds only two baskets, a stool and a table.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -801,10 +903,12 @@
     "says": "Family cabin with bunks, table and net gear. The striped sling hung from the ceiling is too small to sleep in and reads as no clear object. The stove at the left edge has flat pale patches with no door or handle detail.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Home in a ship's hold with bunks, nets and table. The stove at the left edge is flat tan blocks and square bars with no metal or stone surface. The rug is a flat grid sheet with a hard pale square on it."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/broken-ship-1c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/broken-ship-1d.jpg",
   "what": "The broken ship: from the beach",
   "kind": "settlement",
   "saw": [
@@ -831,11 +935,17 @@
     "read": "basic",
     "says": "Wrecked ship on a sand bar with a gangway up to the bow. The weed on the hull is identical flat green cards in rows, and the litter on the sand is flat ragged leaf shapes. The broken planks end in the same sawtooth cut over and over, with no splinter or thickness.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/broken-ship-1c.jpg",
+    "read": "broken",
+    "says": "Wrecked ship on a sandbank with a ramp up to the bow. The rope coil on the sand, lower right, floats clear of the ground with its shadow detached beneath it.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/broken-ship-2c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/broken-ship-2d.jpg",
   "what": "The broken ship: her ribs",
   "kind": "settlement",
   "saw": [
@@ -861,6 +971,12 @@
     "picture": "cities/show-wreck-timber/pictures/broken-ship-2b.jpg",
     "read": "broken",
     "says": "Side of the wreck with its ribs exposed. The barnacles are small white cubes scattered off the hull, several hanging in the open gap with nothing behind them. The weed is the same flat card repeated along the rails.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/broken-ship-2c.jpg",
+    "read": "basic",
+    "says": "Side of the wrecked hull. The weed hanging from the planks is flat yellow pointed cut-outs, the same tuft repeated along the hull; a finished one has soft, varied, wet-looking strands.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -893,7 +1009,9 @@
     "says": "Bow of the wreck with a gangway and figurehead. The figurehead is a smooth post-like body with block arms and no face, hair or carving, and the bowsprit runs straight into its chest. The rock under the bow is one faceted lump with no bedding in the sand.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Bow of a wreck with figurehead and boarding ramp."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/broken-ship-4c.jpg",
@@ -925,7 +1043,9 @@
     "says": "Stern of the beached wreck with a gangway and campfire beyond. The eight stern windows are flat black squares with no glazing bars, broken glass or depth. The raised side panels on top of the stern are thin bare boards standing with no posts or rail.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Stern of the wreck lying half in the water."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/broken-ship-5c.jpg",
@@ -958,7 +1078,9 @@
     "says": "Breached side of the wreck above the shore. The plank breaks are the same zigzag cut repeated, the weed is identical flat cards in a row, and the barnacles are small pale chips dotted on the planks. A finished wreck would have splintered ends of differing length and rot.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Holed side of the wreck on the bank, ribs showing."
  },
  {
   "picture": "cities/show-wreck-timber/pictures/broken-ship-6c.jpg",
@@ -978,10 +1100,12 @@
     "says": "Smashed hold with fallen beams and cargo. The holes in the floor (bottom centre) are flat black shapes with straight-edged sand triangles in them, like missing faces. The upper left breach shows a smeared green-black streak. The sand heap has a straight polygon edge and lies as a sheet on the deck; the weed on it is flat torn cut-outs. Two ropes overhead end in air.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Wrecked hold with fallen beams and spilled cargo. The sand spill at left is a thin sheet with a hard jagged edge, and its grass is flat blades."
  },
  {
-  "picture": "cities/show-wreck-timber/pictures/broken-ship-7c.jpg",
+  "picture": "cities/show-wreck-timber/pictures/broken-ship-7d.jpg",
   "what": "The broken ship: the drowned end",
   "kind": "hold",
   "room": "BrokenHold",
@@ -996,6 +1120,12 @@
     "picture": "cities/show-wreck-timber/pictures/broken-ship-7b.jpg",
     "read": "broken",
     "says": "Flooded stern hold. The growth on the sand heap (lower left) is flat near-black smeared cards that read as a texture fault, with thin sticks poking through. The dark weed tabs on the ribs stand off the wood. The window openings are blank white panes, most with no frame bars or broken glass.",
+    "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
+   },
+   {
+    "picture": "cities/show-wreck-timber/pictures/broken-ship-7c.jpg",
+    "read": "basic",
+    "says": "Flooded hold of the wreck with floating casks. The dead brush on the sand heap, lower left, is flat straight black strips crossed over each other; a finished one has branching twigs with thickness and bark.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
   ]
@@ -1018,6 +1148,8 @@
     "says": "Wreck's inner hold with stairs up to a landing and hatch. The hull breaches are flat star-shaped cut-outs with razor points and no plank thickness or splinters. The hatch at the top of the ladder is a flat black bar-shaped patch. The sand heap (bottom right) has a hard polygon edge, with flat ragged leaf decals on it. The long rope overhead is tied to nothing at its ends.",
     "cured": "made again against its study: docs/identities/wreck-timber/worklog.md"
    }
-  ]
+  ],
+  "read": "good",
+  "says": "Hold of the wreck with stairs and ladder up to the deck. Grass on the sand at lower right is flat strips."
  }
 ]

@@ -8,15 +8,15 @@
   {"id": "y5", "piece": "stack of small casks", "role": "store", "put": {"fills": "at-y5"}, "user": "the wreck-cutters", "why": "pitch", "pose": [-2.2, -5.6, -0.0, 1.5708], "form": "ArgoniaOwn.esp:0F70B5"},
   {"id": "y6", "piece": "rope and net on a post", "role": "store", "put": {"fills": "at-y6"}, "user": "the wreck-cutters", "why": "for sale", "pose": [2.4, 6.0, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70D9"},
   {"id": "y7", "piece": "short street bench", "role": "seat", "put": {"fills": "at-y7"}, "user": "the wreck-cutters", "why": "customers of the smith wait here", "pose": [2.3, -2.6, -0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70E9"},
-  {"id": "y8", "piece": "rope coil", "role": "store", "put": {"fills": "at-y8"}, "user": "the wreck-cutters", "why": "a tow line", "pose": [1.9, 4.9, -0.0, 6.2832], "form": "ware:RopeCoil"},
+  {"id": "y8", "piece": "deep basket", "role": "store", "put": {"fills": "at-y8"}, "user": "the wreck-cutters", "why": "a tow line", "pose": [1.9, 4.9, -0.0, 6.2832], "form": "ware:DeepBasket"},
   {"id": "board", "piece": "work table", "role": "table", "put": {"fills": "at-board"}, "user": "the wreck-cutters", "why": "what is for sale today", "pose": [-1.55, 5.75, -0.0, 6.2832], "form": "King of the Murkmire.esp:08EAC7"},
   {"id": "board-goods", "role": "goods", "put": {"on": "board"}, "goods": "for sale", "owner": "the wreck-cutters", "amount": "some", "items": ["Skyrim.esm:0318EC", "Skyrim.esm:02F2F4", "Skyrim.esm:05CAE1", "HearthFires.esm:00303F"], "why": "lamps and boarding axes off a wreck"},
   {"id": "stone", "piece": "grindstone", "role": "station", "put": {"fills": "at-stone"}, "user": "the wreck-cutters", "why": "the smith's wheel, by the forge", "pose": [1.6, 0.9, -0.0, 4.7124], "form": "Skyrim.esm:06E9C2"},
   {"id": "af00", "piece": "tied sack", "role": "store", "put": {"fills": "at-af00"}, "user": "the wreck-cutters", "why": "meal", "pose": [-1.95, -6.75, -0.0, 5.1051], "form": "ware:TiedSack"},
   {"id": "af01", "piece": "crate", "role": "store", "put": {"fills": "at-af01"}, "user": "the wreck-cutters", "why": "not yet opened", "pose": [2.85, -4.85, -0.0, 0.3927], "form": "ware:OpenCrate"},
   {"id": "af02", "piece": "small crate", "role": "store", "put": {"fills": "at-af02"}, "user": "the wreck-cutters", "why": "odds from a wreck", "pose": [1.25, -4.45, -0.0, 1.1781], "form": "ArgoniaOwn.esp:0F70BF"},
-  {"id": "af03", "piece": "rope coil", "role": "store", "put": {"fills": "at-af03"}, "user": "the wreck-cutters", "why": "a spare line", "pose": [2.25, 3.05, -0.0, 2.7489], "form": "ware:RopeCoil"},
+  {"id": "af03", "piece": "small crate", "role": "store", "put": {"fills": "at-af03"}, "user": "the wreck-cutters", "why": "a spare line", "pose": [2.25, 1.85, -0.0, 0.3927], "form": "ArgoniaOwn.esp:0F70BF"},
   {"id": "af04", "piece": "stack of crates", "role": "store", "put": {"fills": "at-af04"}, "user": "the wreck-cutters", "why": "cargo", "pose": [-2.75, 1.55, -0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70C0"},
-  {"id": "af05", "piece": "murk jar", "role": "store", "put": {"fills": "at-af05"}, "user": "the wreck-cutters", "why": "lamp oil", "pose": [2.35, 1.95, -0.0, 1.1781], "form": "King of the Murkmire.esp:0A3261"}
+  {"id": "af05", "piece": "murk jar", "role": "store", "put": {"fills": "at-af05"}, "user": "the wreck-cutters", "why": "lamp oil", "pose": [-2.05, -0.25, -0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

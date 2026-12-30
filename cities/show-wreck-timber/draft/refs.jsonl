@@ -69,8 +69,8 @@
 {"id": "freebooters-berth/17-ShipStair", "key": "ARGWtShipStair", "section": "freebooters-berth", "pos": [12743.5, -388.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "the stair up to her deck"}
 {"id": "freebooters-berth/18-StairHead", "key": "ARGWtStairHead", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the landing at the head of the stair"}
 {"id": "freebooters-berth/19-RibHouse", "key": "ARGWtRibHouse", "section": "freebooters-berth", "pos": [13020.0, 1330.0, 133.0], "turn": 0.12, "scale": 1.0, "what": "a stripped hull roofed with sails, where crews drink in the open"}
-{"id": "freebooters-berth/20-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [11970.0, -714.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a crew boat alongside"}
-{"id": "freebooters-berth/21-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [13055.0, -700.0, 0.0], "turn": -3.0, "scale": 1.0, "what": "Berthed"}
+{"id": "freebooters-berth/20-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [11970.0, -714.0, -7.0], "turn": -0.1, "scale": 1.0, "what": "a crew boat alongside"}
+{"id": "freebooters-berth/21-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [13055.0, -700.0, -7.0], "turn": -3.0, "scale": 1.0, "what": "Berthed"}
 {"id": "freebooters-berth/22-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [11655.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
 {"id": "freebooters-berth/23-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [12278.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
 {"id": "freebooters-berth/24-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [12852.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
@@ -199,7 +199,7 @@
 {"id": "broken-ship/24-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
 {"id": "broken-ship/25-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
 {"id": "broken-ship/26-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
-{"id": "broken-ship/27-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 62.0], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
+{"id": "broken-ship/27-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 45.5], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
 {"id": "broken-ship/28-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
 {"id": "broken-ship/29-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}
 {"id": "broken-ship/30-Wrack40", "key": "ARGWtWrack40", "section": "broken-ship", "pos": [50120.0, -32.2, 30.2], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
