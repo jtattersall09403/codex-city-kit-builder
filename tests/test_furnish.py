@@ -181,7 +181,7 @@ class Furnish(unittest.TestCase):
         self.assertEqual(fullness(room)[1:], (30., 45.))
 
     def test_a_bed_is_got_into_from_the_floor_it_stands_on(self):
-        """A bed on a plinth nobody can step onto is refused, and one on a dais with a step up to it is not."""
+        """A bed on a plinth too high to climb is refused, one on a berth is climbed into from the floor below it, and one on a dais with a step up to it is not."""
         from furnish.check import check
         def said(*more, bed=(2.5, 3.2, .46, 0)):
             solids = [((3, 3, -.1), (8, 8, .2), I), *((m, s, I) for m, s in more)]
@@ -189,7 +189,8 @@ class Furnish(unittest.TestCase):
                      reserves=[dict(id='berth', role='berth', position=list(bed), extent=[2.1, .95, 1.3])])
             faults = check(r, dict(things=[dict(id='bed', role='bed', piece='sleeping pallet', put=dict(fills='berth'), why='x')], left_free=[]), solids)[0]
             return [w for i, w in faults if i == 'bed']
-        self.assertTrue(any('0.46 m lower' in w for w in said(((2.5, 3.2, .23), (2.1, .95, .46)))))
+        self.assertTrue(any('0.62 m lower' in w for w in said(((2.5, 3.2, .31), (2.1, .95, .62)), bed=(2.5, 3.2, .62, 0))))
+        self.assertEqual(said(((2.5, 3.2, .23), (2.1, .95, .46))), [])
         dais = ((2.5, 3.2, .23), (6, 3, .46))
         self.assertTrue(any('nobody steps' in w for w in said(dais)))
         self.assertEqual(said(dais, ((2.5, 1.5, .115), (1.5, .4, .23))), [])
