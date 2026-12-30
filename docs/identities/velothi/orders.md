@@ -48,3 +48,14 @@ Read against its study, picture by picture. The rooms join, the doors work, the 
 The lead wrote that no study has a verdict. That was wrong: `studies.json` has a row for each, and all 17 say `equal`. The fault is that they are far too kind. The list above stands. Set the 15 rows it speaks of back to `short`.
 
 **The builder never gives the verdict.** A fresh reader does, who is shown the pair and asked only: "Which of the two is richer in form, depth, detail, material, wear, growth and things made for the place, and where?" `equal` is written when it cannot say which, or says yours. What the reader said goes in `says`, not what you built.
+
+## 30 December 2026, 18:00 UTC: how a render is judged, from now on
+
+The owner, today: the judging "should be done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." He asks that it always happens. So:
+
+1. `git fetch && git merge origin/main`. It brings `tools/closeup.py` and "Hold your render against it" in `docs/studies.md`: read that section.
+2. For every scene and room, a fresh reader holds your newest render (2560 pixels wide, closer ones for what is far off) against its study with that tool: the whole, then each of the study's twelve squares beside the same thing in yours. Start several readers at once.
+3. The tool writes the verdict. A row you or an earlier reader wrote as `equal` without it no longer counts, and `handover.py check` says so. What stands is not made again: only what a square shows to be poorer is cured.
+4. Cure by what comes up most often across the squares, in the shared parts first, so one cure lifts many. Then read those pairs again.
+
+**Books**, where any of your rooms or scenes has them. The owner: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." Choose real ones by title from `kits/core/furnish/books.jsonl` for that room and its people, and lay them by `goods` rows. The README's "What a player can take" has the rule. Books are never a building material: no wall, hill or ceiling of them.
