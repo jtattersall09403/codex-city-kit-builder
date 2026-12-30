@@ -39,9 +39,9 @@ def build():
     for i in range(9):          # the fence of burnt stakes along the water
         a, b = -8.+3.2*i, -8.+3.2*(i+1)
         if i != 3:
-            s.put(f"Burnt{i}", lambda a=a, b=b, i=i: bone.stakes([(x, y, g(x, y)) for x, y in ((b, -15.2+.5*math.sin(b*.5)), ((a+b)/2, -15.2+.5*math.sin((a+b)*.25)), (a, -15.2+.5*math.sin(a*.5)))], 1.8, BURNER, seed=i, burnt=True, bones=0, every=.34), (0, 0, 0), 0, f"burnt stakes {i}")
+            s.put(f"Burnt{i}", lambda a=a, b=b, i=i: burnt.pales([(x, y, g(x, y)) for x, y in ((b, -15.2+.5*math.sin(b*.5)), ((a+b)/2, -15.2+.5*math.sin((a+b)*.25)), (a, -15.2+.5*math.sin(a*.5)))], 1.8, seed=i, every=.34), (0, 0, 0), 0, f"burnt stakes {i}")
     s.put("JettyB", lambda: works.jetty([(0, 0), (0, -5.6)], 1.8, DARK, REED, z=.75, start=False, foot=-2.2), (3.2, -14.6, 0), 0, "the landing")
-    s.put("CanoeB", lambda: water.boat(4.8, 1.1, .44, DARK, "smooth", seats=2, seed=8, deep=.10), (5.0, -18.6, -.06), 1.5, "a canoe")
+    s.put("CanoeB", lambda: water.boat(4.8, 1.15, .50, WOOD, "lapped", seats=2, seed=8, deep=.12), (5.0, -18.6, -.02), 1.5, "a canoe")
     for i, (x, y) in enumerate(((-1.6, -7.4), (-.4, -8.0), (.8, -7.2))):
         s.put(f"GraveB{i}", lambda i=i: bone.totem((2.2, 2.7, 1.9)[i], .15, BURNER, "stake", i+2, paint=False), (x, y, g(x, y)), i, f"a burnt grave-post {i}")
     s.put("LampB", lambda: gear.lamp(BURNER, "post"), (4.7, -13.6, g(4.7, -13.6)), 0, "lamp at the landing")

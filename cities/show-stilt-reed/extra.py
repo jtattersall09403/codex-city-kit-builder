@@ -27,6 +27,30 @@ def weir(s, g):
         s.put(f"Y_Growth{i % 3}", lambda i=i: riverside.growth(.150, i), (x, y, 0), i*1.1, f"weed and shell on a pile of the landing {i}")
     for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
         s.put(f"Y_GrowthP{i % 3}", lambda i=i: riverside.growth(.125, i+5, .30, 40), (x, y, 0), i*.9, f"weed and shell on a leg {i}")
+    ties = lambda r, n, rope, z: base.many([lambda m: craft.bind(m, (0, 0, z), Z, r, n, REED, rope, sides=9)])
+    for i, (x, y) in enumerate([(sx, sy) for sy in (-10.6, -13.15) for sx in (-8.25, -6.15)]):          # rope made fast round the piles, turn on turn
+        s.put(f"Y_PileTie{i % 2}", lambda i=i: ties(.151, (10, 13)[i % 2], .021, 1.46), (x, y, 0), i*1.3, f"rope round a pile of the landing {i}")
+    for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
+        s.put(f"Y_LegTie{i % 2}", lambda i=i: ties(.141, (8, 11)[i % 2], .020, 1.40), (x, y, 0), i*1.3, f"rope round a leg {i}")
+    # traps the river sees: lying on the deck's edge, and hung over its side to drain
+    for i, (x, z, a) in enumerate(((-6.35, 2.36, .2), (-5.75, 2.30, -.3), (-5.12, 2.38, .1))):
+        def hung(i=i):
+            m = Mesh()
+            t = Mesh()
+            t.add(riverside.creel((.52, .46, .56)[i], (.20, .18, .21)[i], i+20, .62), (0, 0, 0))
+            m.add(t, (0, -.24, -.86-.02*i))
+            for q in (-1, 1):
+                craft.rope(m, [V(q*.10, -.24, -.34), V(q*.04, -.13, -.10), V(q*.02, -.02, .03), V(q*.02, .07, -.03)], .010, REED, sides=4, tail=False)
+            return m
+        s.put(f"Y_TrapHung{i}", hung, (x, -6.66, z+.62), a*.2, f"an eel trap hung over the rail {i}")
+    # what they need by the door of the high house
+    s.put("Y_PostTools", lambda: hang.tools(.8, 12, ("mallet", "adze", "awl")), (.72, .94, 4.6+1.72), 0, "tools on the high house's wall")
+    s.put("Y_PostHank", lambda: base.many([lambda m: [fit.rope_hank(m, V(0, -.05, 0), .15, .60, 7, .016, 1., 2), fit.rope_hank(m, V(.42, -.05, -.06), .12, .48, 6, .013, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
+    s.put("Y_PostTrap", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.58, .48)[k], (.21, .18)[k], k+30, .62), (.46*k, 0, 0)) for k in range(2)]), (.25, .62, 4.6), .2, "creels against the wall")
+    for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-8.9, -9.3, .22), (-5.3, -9.7, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
+        s.plant("lily", (x, y, .045), h, "it drifts in and stays among the piles", i*1.7)
+    for i, (x, y, h) in enumerate(((13.9, -5.4, 2.0), (14.6, -4.2, 2.4), (15.0, -5.6, 1.8), (-13.2, -6.6, 2.2), (-13.9, -7.4, 1.8), (-12.9, -7.8, 2.0))):
+        s.plant("reed", (x, y, g(x, y)-.05), h, "the river's edge", i*1.3)
     s.put("Y_CreelA", lambda: riverside.creel(.62, .22, 1), (-6.45, -2.25, 2.2), 0, "a creel on the deck")
     s.put("Y_CreelB", lambda: base.many([lambda m, k=k: m.add(water.trap(.8, .19, k+3, 0), ((0, .06, .03)[k], (0, .40, .20)[k], (0, 0, .33)[k]), .1*k) for k in range(3)]), (-8.0, -6.15, 2.2), .1, "eel traps in a heap")
     s.put("Y_CreelA", None, (-5.05, -6.2, 2.2), 1.7, "another by it")
@@ -297,9 +321,22 @@ def gallery(s, g):
         s.put("Y_SticksB", lambda: riverside.sticks(13, 1.05, .11, 5), (x, y, g(x, y)-.02), i*1.4, f"split props for the fire {i}")
     for i, (x, y) in enumerate(((2.15, -20.0), (4.25, -20.0))):
         s.put("Y_GrowthB", lambda: riverside.growth(.150, 3, .26), (x, y, 0), i*2., f"weed and shell on the landing's piles {i}")
-    s.put("Y_WatchFire", lambda: burnt.firebox(), (B*2.5, .1, F+3*U+.80), 0, "the watch's fire, in its box")
+    s.put("Y_WatchFire", lambda: burnt.firebasket(1.15, .40), (B*2.5+.75, -.35, F+3*U+2.62), 0, "the watch's fire, in a basket under the roof")
     for i, x in enumerate((B*1.2, B*2.5, B*3.8)):
         s.put("Y_LampTop", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, .3, F+3*U-.42), 0, f"a lamp in the third gallery {i}")
+
+    # the water's edge: rushes that stand in clumps on their own mud, sticks the flood left, pads on the still water
+    spots = ((-6.3, -16.4), (-4.4, -17.3), (-1.2, -16.8), (1.1, -17.9), (.9, -15.9), (6.6, -16.5), (8.2, -17.6), (10.6, -16.6), (12.9, -17.4), (15.2, -16.5), (17.3, -17.0))
+    for i, (x, y) in enumerate(spots):
+        s.put(f"Y_Tussock{i % 3}", lambda i=i: riverside.tussock((1.15, .9, 1.3)[i % 3], i), (x, y, max(g(x, y), -.12)), i*2.1, f"a tussock at the water {i}")
+        for k in range(3):
+            a = i*1.9+k*2.1
+            s.plant("reed", (x+.22*math.cos(a), y+.22*math.sin(a), max(g(x, y), -.12)+.03), (1.75, 1.35, 2.1)[(i+k) % 3], "rushes at the water's edge", a)
+    for i, (x, y, h) in enumerate(((-3.0, -18.4, .30), (-5.6, -18.2, .26), (-.3, -19.0, .24), (9.6, -18.8, .30), (11.6, -18.6, .26), (7.4, -19.2, .22), (13.8, -19.0, .28))):
+        s.plant("lily", (x, y, .045), h, "pads on the still water", i*1.7)
+    for i, (x, y, a) in enumerate(((-2.6, -18.0, .5), (-6.4, -17.6, 2.2), (10.2, -17.9, 2.7), (12.4, -18.3, .3))):
+        s.put(f"Y_DriftW{i % 2}", lambda i=i: riverside.driftwood(2.3, 20+i, .045), (x, y, .0), a, f"a drowned branch {i}")
+    s.put("Y_Chimney", lambda: burnt.chimney(6.6, 1.05), (B*5+.3+2.95, -4.2, g(15., -4.2)), .06, "the forge's chimney, of the mine's own brick", kind="building")
 
     def lit():          # a reed blind with a fire behind it: somebody is at home
         m = Mesh()
@@ -333,8 +370,8 @@ def gallery(s, g):
     s.put("Y_WatchLegs", lambda: frame.piles([(B*2.5+x, .1+y) for x in (-2.2, 2.2) for y in (-1.3, 1.3)], F+3*U-.1, BURNER, -9., top=F+3*U+.55, brace=False, r=.10), (0, 0, 0), 0, "its legs")
     s.put("Y_Watch", lambda: house.shelter(4.0, 2.5, 2.1, BURNER, "flare", 33, 1.1), (B*2.5, .15, F+3*U+.80), 0, "the watch, under a roof of tarred reed", kind="building")
     s.put("Y_WatchLamp", lambda: gear.lamp(BURNER, "rope", drop=.35), (B*2.5, .1, F+3*U+2.9), 0, "the watch's lamp")
-    s.put("Y_LadA", lambda: works.ladder(U, DARK, REED, past=.8), (B*3.3, -1.75, F+U), 0, "a ladder up the street's face")
-    s.put("Y_LadB", lambda: works.ladder(U+.8, DARK, REED, past=.8), (B*2.5+1.6, -1.75, F+2*U), 0, "the watch's ladder")
+    s.put("Y_LadA", lambda: works.ladder(U, WOOD, REED, past=.8), (B*3.3, -1.75, F+U), 0, "a ladder up the street's face")
+    s.put("Y_LadB", lambda: works.ladder(U+.8, WOOD, REED, past=.8), (B*2.5+1.6, -1.75, F+2*U), 0, "the watch's ladder")
     s.put("Y_ClothA", lambda: hang.hanging(.9, 1.7, "blood", 1.9, 30), (B*1., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery")
     s.put("Y_ClothB", lambda: hang.hanging(.9, 1.7, "blood", 1.6, 31), (B*4., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery, east")
 
@@ -363,4 +400,4 @@ def gallery(s, g):
 
     s.put("Y_Peat", lambda: burnt.embers(2.2, 1.4, .55, 4), (-6.6, -6.0, g(-6.6, -6.0)), .5, "the ground still burns here")
     s.light("gallery/peat", (-6.6, -6.0, g(-6.6, -6.0)+.7), (1., .42, .14), 6., 1.2, "peat that has burned since the rising")
-    s.put("Y_ChainF", lambda: base.many([lambda m: craft.chain(m, [V(-2.+4*t, 0, 1.35-.5*4*t*(1-t)) for t in np.linspace(0, 1, 13)], hang.IRON, "bar", .12, .016, col=.7)]), (-3.2, -15.45, g(-3.2, -15.2)), 0, "chain along the stakes")
+    s.put("Y_ChainF", lambda: base.many([lambda m: craft.chain(m, [V(-2.+4*t, 0, 1.35-.5*4*t*(1-t)) for t in np.linspace(0, 1, 13)], hang.IRON, "bar", .26, .026, col=.9)]), (-3.2, -15.45, g(-3.2, -15.2)), 0, "chain along the stakes")

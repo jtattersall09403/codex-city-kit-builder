@@ -21,8 +21,8 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `gear.py` | hammock, sling bed, bunk, hearth, counter, tables, seats, rails for spears, pegs and nets, benches, lamps |
 | `old.py` | the drowned villa, columns, the quay's vaulted bay, quay, water stair, lamp stone, bench, vault |
 | `ship.py` | hull house, hull roof, hull wall, mast, slip, capstan |
-| `burnt.py` | leaning props, gallery, woven hurdle panels, shaft casing, fire basket, fire box, headframe with its wheel and chain, peat on fire |
-| `riverside.py` | what a river house works with: creels, a stone fire ring, a clay fire basin, a pulley, floats, a drying tray, harpoons, hooks, a tub, sticks, driftwood, weed and shell on a pile |
+| `burnt.py` | leaning props, gallery, woven hurdle panels, shaft casing, fire basket, fire box, chimney, a line of charred pales, headframe with its wheel and chain, peat on fire |
+| `riverside.py` | what a river house works with: creels, a stone fire ring, a clay fire basin, a pulley, floats, a drying tray, harpoons, hooks, a tub, sticks, driftwood, a tussock of last year's reed, caked mud at a water hole, weed and shell on a pile, a goods shelf (`store`, with the height of each board in `store_levels`) |
 | `hang.py` | what dresses a room and is fixed there: hung coils, net bags, gaffs, a tool lath, shelves, curtains, hangings, blankets, a stove with its pipe, a niche and a bust, a mosaic floor, painted hide faces, dipped hands, strung charms, a hoist, scorched clay; and the hung fish, herbs, bulbs and gourds that a player harvests |
 | `mason.py` | dressed blocks, a course of bars, an arch of wedge stones on one radius with its joint behind, brick laid one by one where the render has fallen, a torn coat of render; `rock` a stone rounded by the water with its true normals, `footing` a stump of wall in level courses that break joint, `weed` the fronds at its tide line |
 | `sculpt.py` | carved heads, a bust and a standing figure from distance fields, a fluted urn: `fine=` sets the triangles, `tide=` the line where the water stood |
@@ -33,7 +33,7 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 
 A line or a rack with food or herbs on it keeps them apart in `mesh.hung`. `Site.put` hangs each one as a model of its own with its `item`; a place that lays the mesh another way has to do the same.
 
-Walls of `house.House(wall=...)` also come as `matband` (a mat with dyed bands) and `charred` (split burnt timber, sheet `SrChar`, with scorched mats between the boards). A reed wall is woven withy (`cover.withy`, sheet `SrWattle`); `wet=(z, h)` greens the part of it the water reaches. An inside window has its reed blind before it, not quite down, and the hour outside under it: `House(sky='day')` or `'dusk'`, sheet `SrDay`. The roof from below is bundles on lashed laths (`cover.soffit`).
+Walls of `house.House(wall=...)` also come as `matband` (a mat with dyed bands) and `charred` (split burnt timber, sheet `SrChar`, with scorched mats between the boards). A reed wall is woven withy (`cover.withy`, sheet `SrWattle`); `wet=(z, h)` greens the part of it the water reaches. An inside window has its reed blind before it, not quite down, and the hour outside under it: `House(sky='day')` or `'dusk'`, sheet `SrDay`. The roof from below is bundles on lashed laths (`cover.soffit`), or boards (`cover.sarking`). Two poles that cross are tied by `house.cross`, rope round both; a round wattle that is seen near to is `water.withies`.
 
 `sets.lay(room, 'cook', RIVER, seed=4, hearth='hearth')` lays one group; `rooms` in `furnish.json` says which groups each kind of room takes. Run `kits/core/furnish/check.py` on the room afterwards.
 

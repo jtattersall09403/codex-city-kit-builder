@@ -50,6 +50,23 @@ class D:
         c, s_ = math.cos(yaw), math.sin(yaw)
         self.lay("on-"+key.lower(), (at[0]+s_*deep/2, at[1]-c*deep/2, at[2]+.02), yaw, w-.06, deep-.02, kind, items, why)
 
+    def store(self, key, at, yaw, why, rows, w=1.1, d=.36, h=1.62, seed=0, who=RIVER):
+        """A rack of shelves on a wall with the house's things on it. rows: from the lowest shelf up, each (kind, items)."""
+        self(key, lambda: riverside.store(w, d, h, len(rows), seed, who), at, yaw, "a rack: "+why)
+        c, s_ = math.cos(yaw), math.sin(yaw)
+        for i, (z, row) in enumerate(zip(riverside.store_levels(h, len(rows)), rows)):
+            self.lay(f"on-{key.lower()}-{i+1}", (at[0]+s_*d/2, at[1]-c*d/2, at[2]+z), yaw, w-.10, d-.06, row[0], row[1], why)
+
+    def hank(self, key, at, yaw, r=.12, long=.5, n=6, t=.013, col=1., seed=0, what="a line made up on its peg"):
+        """Rope made up and hung on a peg of its own."""
+        def make():
+            m = Mesh()
+            fit.rope_hank(m, V(0, -.055, 0), r, long, n, t, col, seed)
+            craft.pin(m, V(0, .02, -.005), V(0, -.13, .02), .014, WOOD, "beam0", heads=(False, True), head=1.15)
+            craft.turned(m, V(0, .01, -.005), (0, -1, .17), [(0, .016), (.13, .013), (.14, .004)], WOOD, "beam0", sides=7, col=.8)
+            return m
+        self(key, make, at, yaw, what)
+
     def ring(self, a, r):
         """A spot on a round wall at a bearing in degrees, and the turn of a thing with its back to it."""
         t = math.radians(a)
@@ -66,18 +83,23 @@ def WeirHouse(r):
     d("PoolLine", lambda: hang.line(2.2, ["float", "shell", "float"], 13, 35, False, .2), (-2.86, -3.2, -.55), W, "floats on the wall")
     d.over("BagA", lambda: hang.netbag(.19, .55, .8, 1), 2.3, -.2, 2.05, 0, .1, "a bag of floats")
     d.over("BagB", lambda: hang.netbag(.16, .48, .6, 2), -2.0, .9, 2.0, 0, .1, "a bag of floats")
-    d("CoilD", lambda: hang.hung_coil(.20, 6, .015, .9, 8), (-2.90, .92, 1.66), W, "a wet line")
-    d("CoilE", lambda: hang.hung_coil(.16, 5, .012, 1.1, 9), (-2.90, 1.36, 1.60), W, "a mending line")
+    d.hank("CoilD", (-2.90, .92, 1.78), W, .15, .62, 6, .015, .9, 8, "a wet line")
+    d.hank("CoilE", (-2.90, 1.28, 1.70), W, .12, .48, 6, .011, 1.1, 9, "a mending line")
     d.over("FishA", lambda: hang.line(1.15, "fish", 9, 1), -.05, 1.15, 2.72, .1, .9, "split fish in the smoke")
     d.over("FishB", lambda: hang.line(1.0, "fish", 8, 2), .45, 1.95, 2.80, -.05, .8, "more of the same")
     d("Pot", lambda: hang.cauldron(.21, .34), (.25, 1.5, 1.14), .6, "the pot on its chain")
     d("NetFrame", lambda: hang.frame_net(1.4, 1.35, 3), (-2.02, 3.80, 0), math.pi/4, "a net that is being mended")
     d.shelf("ShelfN", 1.5, 3, RIVER, (.0, 4.70, 1.45), N, "her pots", ['ewer', 'King of the Murkmire.esp:9849CB', 'bottle#3', 'beaker#2', 'beaker#3'], 'household')
     d.shelf("ShelfNE", 1.25, 8, RIVER, (2.02, 3.82, 1.50), -math.pi/4, "bowls", ['beaker', 'beaker#2', 'bottle', 'ewer'], 'household')
-    d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .44), 0, "her blanket")
-    d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .44), E, "his and his wife's blanket")
+    d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .50), 0, "her blanket")
+    d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .50), E, "his and his wife's blanket")
     d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
-    d("MatHearth", lambda: gear.matfloor(2.0, 1.25, 2, RIVER), (-.80, .25, 0), -.04, "a mat by the fire")
+    # round the water hole: what wet feet bring up, caked and trodden, and plain reed mats laid in it to stand on
+    d("MatMud", lambda: riverside.mudpatch(1.25, 2.55, 3, .030, (-.5, .1)), (-1.18, .60, 0), .05, "mud trodden up from the pool")
+    d("MatMudS", lambda: riverside.mudpatch(1.5, .80, 6, .024, (.1, .5)), (-2.0, -.93, 0), .1, "mud at the ladder's head")
+    d("MatHole", lambda: gear.matfloor(1.55, .80, 21, RIVER, row="cane"), (-1.12, 1.12, .024), P2+.06, "a reed mat at the water hole")
+    d("MatHoleS", lambda: gear.matfloor(1.25, .72, 22, RIVER, row="cane"), (-1.02, -.52, .022), P2-.16, "another, half in the mud")
+    d("MatHearth", lambda: gear.matfloor(1.35, .85, 2, RIVER), (-.12, .42, 0), -.04, "a mat by the fire")
     d("MatBed", lambda: gear.matfloor(1.6, .85, 5, RIVER), (.1, 3.28, 0), .03, "a mat by her bed")
     d("LampChain", lambda: base.many([lambda m: craft.chain(m, [V(0, 0, 0), V(0, 0, under(weir.WEIR, .9, -1.1)-2.60)], hang.IRON, "bar", .07, .010, col=.7)]), (.9, -1.1, 2.725), 0, "the lantern's chain")
     d("Traps", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.60, .72)[k], (.19, .22)[k], k), (0, .50*k, 0)) for k in range(2)]), (-2.55, 2.45, 0), 0, "eel creels")
@@ -85,12 +107,14 @@ def WeirHouse(r):
     d("FloatHeap", lambda: riverside.floatheap(12, 3), (2.25, -3.05, 0), .3, "floats off a net")
     d("FloatLine", lambda: riverside.floats([(-.75, 0, .10), (0, -.03, -.12), (.75, 0, .08)], 9, .058, 2), (-2.88, -3.45, 1.95), W, "cork wheels on their line")
     d("Floats", lambda: hang.line(1.1, ["float", "float", "gourd"], 9, 4, False, .10), (2.02, -3.80, 1.62), -3*math.pi/4, "floats on a line")
-    d("CoilA", lambda: hang.hung_coil(.17, 5, .013, 1., 1), (-2.90, -2.72, 1.55), W, "a hauling line")
-    d("CoilB", lambda: hang.hung_coil(.13, 6, .009, (.55, .95, .80), 2), (-2.90, 2.35, 1.62), W, "metal rope of the Kothringi")
+    d.hank("CoilA", (-2.90, -2.72, 1.70), W, .14, .56, 6, .014, 1., 1, "a hauling line")
+    d.hank("CoilB", (-2.90, 2.50, 1.72), W, .10, .42, 6, .009, (.55, .95, .80), 2, "metal rope of the Kothringi")
     d("Oars", lambda: hang.oars(3, 2.15, 1), (-2.05, -3.78, 0), 3*math.pi/4, "two oars and a gaff")
     d("Chime", lambda: water.chimes(.55, 5, 3, (.10, .24)), (2.88, -1.52, 1.76), P2, "chimes in the window")
-    d.over("Herbs", lambda: hang.line(.9, "herb", 6, 5), 1.35, -.55, 2.42, P2, .7, "herbs for the pot")
+    d.over("Herbs", lambda: hang.line(.9, "herb", 6, 5), -1.35, -1.55, 2.42, P2, .7, "herbs for the pot")
     d("Hang", lambda: hang.hanging(.55, .95, "sail", (1.1, .72, .40), 1), (-2.90, 1.98, 1.95), W, "a cloth in the family's ochre")
+    d.store("Store", (2.86, .10, 0), E, "what they sell, and what they keep", [("household", ["basket", "bucket"]), ("for sale", ["ripper eel scales", "argonia mullet", "lizard tooth", "swamp ray meat cooked"]), ("household", ["ewer", "beaker", "bottle", "bowl"]), ("household", ["bottle#3", "King of the Murkmire.esp:9849CB", "beaker#2", "leather strips"])], seed=3)
+    d("Baskets", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.40, .30)[k], (.20, .17)[k], k+11, .80), ((0, .42)[k], (0, -.03)[k], 0)) for k in range(2)]), (1.36, 3.86, 0), -.9, "two open baskets by the bed")
     d.lamp("LampN", RIVER, (-.95, 3.05, 2.95), .55)
     for f in r.rec["fires"]:          # six lights are the most the game shows at one spot: the pool has the lane's daylight
         f["light"] = f["light"] and f["id"] != "pool-lamp"
@@ -99,16 +123,16 @@ def WeirHouse(r):
 
 def PostHouse(r):
     d = D(r, weir.POST)
-    d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.25, -.80, 0), .08, "a mat for cold feet")
-    d("Gaffs", lambda: riverside.harpoons(4, .9, 2.0, 2), (1.76, -1.16, 0), E, "gaffs and eel spears, tied in the rail")
+    d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.66, -.14, 0), P2+.06, "a mat for cold feet")
+    d("BlankHam", lambda: hang.blanket(1.25, .52, "indigo", .72, .13, 1.1, 12, far=.10), (.12, 1.45, .555), 0, "a blanket left in the net bed")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
     d.over("Fish", lambda: hang.line(.75, "fish", 7, 3), .85, 1.72, 2.05, 0, .6, "a string of fish")
     d("Gourds", lambda: riverside.floats([(-.55, 0, .12), (-.1, -.02, -.02), (.55, 0, .16)], 8, .062, 6), (1.71, .90, 2.10), E, "cork wheels on their line")
-    d("Coil", lambda: hang.hung_coil(.20, 7, .015, 1., 4), (1.72, 1.16, 1.42), E, "a line")
+    d.hank("Coil", (1.74, 1.12, 1.50), E, .16, .58, 7, .016, 1., 4)
     d.shelf("ShelfE", .74, 5, RIVER, (1.75, 1.36, 1.66), E, "all they want within reach", ["lizard tooth", "leather strips", "resin", "beaker"], "tools", .24)
     d("Hooks", lambda: riverside.hooks(.34, 2, 1), (1.74, 1.52, 1.44), E, "hooks for the big ones")
-    d("Coil2", lambda: hang.hung_coil(.12, 5, .010, (.55, .95, .80), 5), (-1.72, 1.10, 1.70), W, "metal rope")
+    d.hank("Coil2", (-1.74, 1.10, 1.78), W, .10, .44, 6, .010, (.55, .95, .80), 5, "metal rope")
 
     def gate():
         m = Mesh()
@@ -623,8 +647,8 @@ def BurntRoom(r):
     d("Tools", lambda: hang.tools(1.0, 2, ("tongs", "mallet", "tongs", "awl", "adze")), (2.32, .72, 1.95), E, "the splitter's tools")
     d.lay("knives", (-2.12, -.10, 0), W, .8, .4, "for sale", ["Skyrim.esm:0139A6", "obsidian"], "a knife of black glass, and the stone it came from")
     d.lay("offerings", (-1.05, 1.18, 0), 0., .7, .3, "household", ["beaker", "teeth"], "a cup and a tooth for the mine")
-    d.lay("chest-top", (-.32, -1.44, .52), math.pi, .6, .3, "household", ["bowl", "beaker#2", "obsidian"], "a bowl, a cup and a piece of black glass")
-    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .44), math.pi, "a rust-red blanket")
+    d.lay("chest-top", (-.32, -1.42, .425), math.pi, .6, .3, "household", ["bowl", "beaker#2", "obsidian"], "a bowl, a cup and a piece of black glass")
+    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .50), math.pi, "a rust-red blanket")
     d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'King of the Murkmire.esp:A98EB6', 'King of the Murkmire.esp:9849B9', 'beaker#2', 'bottle#3'], 'household')
 
     def shrine():
@@ -646,11 +670,21 @@ def BurntRoom(r):
             craft.rope(m, [V(x+.012*math.sin(3*a), .100*math.cos(a), .10+.100*math.sin(a)) for a in np.linspace(0, 2*math.pi, 11)], .015, hang.IRON, "bar", sides=5, tail=False, col=.7)
             craft.chain(m, [V(x, -.09, .08), V(x+.01, -.10, -.32)], hang.IRON, "bar", .085, .013, col=.8)
         return m
-    d.over("Chain", chain, 0, -.72, 2.42, 0, 3.6, "a rail and a chain out of the mine")
+    d.over("Chain", chain, 0, -.72, 2.30, 0, 3.6, "a rail and a chain out of the mine")
 
-    def block():
+    def block():          # a round off a burnt tree: bark on it, its top cut to and fro, a flake left standing in it
         m = Mesh()
-        craft.turned(m, (0, 0, 0), Z, [(0, .19), (.18, .18), (.20, .16)], WOOD, "beam0", sides=11, col=.9)
+        g = np.random.default_rng(6)
+        A = np.linspace(0, math.tau, 15)
+        rr = .185*(1+g.uniform(-.05, .06, 15))
+        rr[-1] = rr[0]
+        G = np.array([[V(r_*k*math.cos(a), r_*k*math.sin(a), z) for a, r_ in zip(A, rr)] for z, k in ((0, 1.04), (.09, .98), (.168, 1.), (.182, .95))])
+        m.grid(WOOD.mat, G, np.stack([G[..., 2]/WOOD.metres+.3, np.broadcast_to(np.asarray(WOOD.v("beam0", np.linspace(.02, .98, 15))), G.shape[:2])], -1), np.array([.45, .62, .75, 1.])[:, None, None]*np.array([1., .86, .70])*np.where(np.arange(15) % 2, 1., .7)[None, :, None], True)
+        craft.turned(m, (0, 0, .180), Z, [(0, .178), (.002, .165)], WOOD, "end", sides=14, col=(1., .84, .64))
+        for t, x in ((.3, -.03), (1.5, .04), (2.3, .0), (.9, .06)):          # the cuts
+            u = V(math.cos(t), math.sin(t), 0)
+            craft.member(m, V(x, x*.6, .1815)-u*.09, V(x, x*.6, .1815)+u*.09, .007, .004, DARK, "beam0", arris=0, col=.3)
+        beasts.cutout(m, [V(-.05, .02, .17), V(.035, .0, .17), V(.05, .01, .25), V(.01, .03, .33), V(-.045, .03, .27)], [.2, .5, .8, .5, .3], BEAST, "black", (.7, .7, .85), .012)
         q = chance("chips")
         for k in range(26):
             p = V(q.uniform(-.55, .45), q.uniform(-.22, .22), .012 if abs(q.random()) else 0)
@@ -658,6 +692,7 @@ def BurntRoom(r):
             beasts.cutout(m, [p, p+V(s*math.cos(a), s*math.sin(a), .008), p+V(s*math.cos(a+1.3), s*math.sin(a+1.3), .014)], [.2, .4, .7], BEAST, "black", (.5, .5, .6), .002)
         return m
     d("Block", block, (1.95, 1.12, .84), .4, "the splitting block, and chips")
+    d.lay("bench-end", (1.98, .36, .84), E, .42, .44, "for sale", ["obsidian", "blade", "charcoal"], "flakes sorted by size, and the blade they go on")
     d("Mat", lambda: gear.matfloor(1.6, .9, 14, BURNER), (.35, -.25, 0), .05, "a mat")
     d("Sticks", lambda: riverside.sticks(12, .95, .06, 3), (-.88, -1.63, 0), 0, "split props tied for the fire")
     d("Tub", lambda: riverside.tub(.25, .32, 5), (-2.02, -.42, 0), .4, "the quenching tub")

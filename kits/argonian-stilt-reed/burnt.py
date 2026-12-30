@@ -141,14 +141,14 @@ def casing(high=5.2, r=1.5, who=BURNER, seed=0, doors=((0, -math.pi/2),), inside
     m.add(f.spiral(.18, high, r-.34, who, turn=high/2.9, seed=seed, start=doors[0][1]+.4, prop=False))
     if hood:
         S = lambda u, t: V(math.cos(2*math.pi*u)*(r+.45)*(1-t)+.001, math.sin(2*math.pi*u)*(r+.45)*(1-t), high-.15+1.5*t+.35*t*t)
-        cover.shingles(m, S, DARK, course=.42, wide=.34, col=CHAR*1.8, out=lambda u, t: V(math.cos(2*math.pi*u), math.sin(2*math.pi*u), 1.))
+        cover.shingles(m, S, WOOD, course=.40, wide=.27, thick=.048, col=np.array([.62, .50, .42]), seed=seed, out=lambda u, t: V(math.cos(2*math.pi*u), math.sin(2*math.pi*u), 1.))
     return m
 
 
 def firebasket(drop=2.2, r=.42, seed=0):
     """An iron basket of fire on a chain; z = 0 is what it hangs from."""
     m = Mesh()
-    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.55)], IRON, "bar", .12, .016)
+    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.55)], IRON, "bar", .17, .026, col=1.)
     for i in range(8):
         a = i*math.pi/4
         d = V(math.cos(a), math.sin(a), 0)
@@ -159,6 +159,92 @@ def firebasket(drop=2.2, r=.42, seed=0):
         craft.rope(m, [V(r*k*math.cos(a), r*k*math.sin(a), -drop-z) for a in np.linspace(0, 2*math.pi, 13)], .016, IRON, "bar", sides=5, tail=False)
     craft.turned(m, (0, 0, -drop-.34), Z, [(0, r*.5), (.10, r*.68)], DARK, "end", sides=10, col=.5)
     m.fires = [dict(kind="brazier", at=[0, 0, -drop-.18], width=r*1.3, light=True, fixture="the fire basket")]
+    return m
+
+
+def pales(line, high=1.8, seed=0, every=.34, lean=.14, rails=(.45, 1.15)):
+    """A hedge of poles burnt hard and pointed, along points on the ground (x, y, z), its heads leaning out to the left of the line: each split and cracked by the fire, its point hewn in three cuts that
+    show the wood, tied to two rails in the round; now and then one props the rest. About 90 triangles a pale and 32 a tie."""
+    m = Mesh()
+    P = [V(*p) if len(p) == 3 else V(*p, 0) for p in line]
+    g = np.random.default_rng([21, abs(int(seed))])
+    d = np.r_[0, np.cumsum([np.linalg.norm(b-a) for a, b in zip(P, P[1:])])]
+    at = lambda s: V(*[np.interp(s, d, [p[k] for p in P]) for k in range(3)])
+    way = lambda s: unit(at(min(s+.2, d[-1]))-at(max(s-.2, 0)))
+    S = []
+    s = .1
+    while s < d[-1]:
+        S.append(s)
+        s += every*g.uniform(.8, 1.25)
+
+    def pale(a, b, r, k):
+        f = unit(b-a)
+        x = unit(np.cross(f, V(.3, 1., .1)))
+        y = np.cross(f, x)
+        n = 8
+        A = np.linspace(0, 2*math.pi, n+1)
+        L = np.linalg.norm(b-a)
+        T = np.array([0, .34, .68, 1.])
+        wob = g.uniform(-.25, .25, (4, 2))*r
+        lump = 1+g.uniform(-.13, .10, (4, n+1))
+        lump[:, ::2] *= .90          # cracked along its length
+        lump[:, -1] = lump[:, 0]
+        G = np.array([[a+(b-a)*t+x*w[0]+y*w[1]+(x*math.cos(q)+y*math.sin(q))*r*(1-.14*t)*e for q, e in zip(A, row)] for t, w, row in zip(T, wob, lump)])
+        v = np.asarray(BLACK.v(f"beam{k % 2}", np.linspace(.04, .96, n+1)))
+        u0 = g.random()
+        tone = np.where(np.arange(n+1) % 2 == 0, .62, 1.)*g.uniform(.75, 1.1)
+        m.grid(BLACK.mat, G, np.array([[(u0+t*L/BLACK.metres, q) for q in v] for t in T]), tone[None, :, None]*np.array([.6, .9, 1., .95])[:, None, None]*np.ones((4, n+1, 3)), True)
+        tip = b+f*g.uniform(.20, .36)+x*g.uniform(-.02, .02)
+        E = G[-1]
+        for j in range(n):          # hewn: every other cut goes through the char
+            c = np.array([1., .74, .50])*g.uniform(.50, .85) if (j+k) % 4 == 0 else np.array([.5, .42, .36])*g.uniform(.6, 1.)
+            m.tris(WOOD.mat if (j+k) % 4 == 0 else BLACK.mat, [E[j], E[j+1], tip], [(u0, v[j]), (u0, v[j+1]), (u0+.14, (v[j]+v[j+1])/2)], c)
+    at_z = {}
+    for k, s in enumerate(S):
+        p, u = at(s), way(s)
+        o = V(-u[1], u[0], 0)
+        h = high*g.uniform(.78, 1.18)
+        tip = p+Z*h+o*h*lean*g.uniform(.5, 1.4)+u*g.uniform(-.08, .08)
+        r = g.uniform(.048, .070)
+        pale(p-Z*.4, p+(tip-p)*.84, r, k)
+        at_z[k] = (p, (tip-p)/h, r, u, o)
+        if k % 4 == 1:
+            pale(p-o*.35-Z*.25, p+o*.62+Z*.80+u*g.uniform(-.2, .2), .042, k+77)
+    for i, z in enumerate(rails):
+        off = lambda k: at_z[k][0]+at_z[k][1]*z-at_z[k][4]*(at_z[k][2]+.030)
+        for a in range(0, len(S)-1, 3):          # rails in lengths, lapped at a pale
+            b = min(a+3, len(S)-1)
+            works.pole(m, off(a)-at_z[a][3]*.12, off(b)+at_z[b][3]*.12+Z*g.uniform(-.04, .04), .030, BLACK, seed=a+i*7, sides=6, col=.95, taper=.9)
+        for k in range(len(S)):
+            if (k+i) % 2 == 0:
+                p, w, r, u, o = at_z[k]
+                craft.wrap(m, p+w*z-o*(.030), unit(u*(1 if k % 4 else -1)+Z*.9), 2*r+.02, 2*r+.075, 1, REED, .020, up=o, col=.85, seed=k)
+    n = max(1, round(d[-1]/1.7))
+    for a, b in zip(np.linspace(0, d[-1], n+1), np.linspace(0, d[-1], n+1)[1:]):
+        u = unit(at(b)-at(a))
+        m.solid((at(a)+at(b))/2+Z*high/2, (np.linalg.norm(at(b)-at(a)), .3, high), math.atan2(u[1], u[0]))
+    return m
+
+
+def chimney(high=5.6, w=.95, seed=0):
+    """A stack of the mine's own brick on z = 0, stepped in at the shoulder, two courses standing out under its head, iron straps, soot down its sides, a clay pot on it."""
+    m = Mesh()
+    B = "SrBrick"
+    h1 = high*.42
+    for z0, z1, k, c in ((-.6, h1, 1., .62), (h1, h1+.12, 1.07, .72), (h1+.12, high-.42, .74, .60), (high-.42, high-.33, .82, .55), (high-.33, high-.20, .92, .60), (high-.20, high-.02, .80, .42)):
+        m.box(B, (0, 0, z0), (w*k, w*k, z1-z0), col=np.array([1., .94, .90])*c)
+    for z in (h1*.55, h1+(high-h1)*.45):
+        q = w*(1. if z < h1 else .74)
+        craft.hoop(m, (0, 0, z), Z, q, q, .07, IRON, "strap", col=.8)
+    craft.turned(m, (0, 0, high-.04), Z, [(0, .24), (.26, .19), (.30, .22), (.34, .21), (.33, .15), (.12, .14)], craft.Stock("SrClay", dict(all=(.05, .30)), 4., "stone"), "all", sides=12, col=(.42, .30, .25), cap=False)
+    g = np.random.default_rng([4, abs(int(seed))])
+    for i in range(9):          # bricks that stand a finger proud, and gaps where one has gone
+        a, z = int(g.integers(4))*math.pi/2, g.uniform(.3, high-.6)
+        q = w*(1. if z < h1-.1 else .74)
+        c, s = math.cos(a), math.sin(a)
+        t = g.uniform(-.36, .36)*q
+        m.box(B, (c*q/2-s*t, s*q/2+c*t, z-.04), (.05 if abs(c) > .5 else .22, .22 if abs(c) > .5 else .05, .075), col=np.array([1., .92, .86])*g.uniform(.45, .85))
+    m.solid((0, 0, high/2), (w, w, high))
     return m
 
 
@@ -193,6 +279,19 @@ def headframe(high=6.0, w=2.6, seed=0):
         prop(m, V(-.7, s*.35, high), V(.7, s*.35, high), .24, seed+s+5)
     prop(m, V(0, -.6, high+.16), V(0, .6, high+.16), .20, seed+9)
     from lite import hoist  # noqa: F401
+    for s in (-1, 1):          # every joint of the legs seized with rope, and bolted through an iron plate
+        for q in (-1, 1):
+            foot, head = V(q*w/2, s*w/2, -.2), V(q*.5, s*.35, high)
+            f = unit(head-foot)
+            for z in (.36, .70):
+                p = foot+(head-foot)*((high*z+.2)/(high+.2))
+                for e in (V(1, 0, 0), V(0, 1, 0)):
+                    craft.wrap(m, p, unit(f*(1 if e[0] else -1)+e*q), .30, .30, 2, REED, .024, up=np.cross(f, e), col=.85, seed=int(z*9)+q)
+            for e in (V(0, s, 0),):
+                p = foot+(head-foot)*.955+e*.135
+                craft.member(m, p-f*.24, p+f*.24, .17, .014, IRON, "plate", up=e, arris=0, col=.85)
+                for t in (-.15, 0, .15):
+                    craft.turned(m, p+f*t+e*.006, e, [(0, .030), (.020, .028), (.028, .012)], IRON, "bar", sides=6, col=1.1)
     c = V(0, 0, high+.62)          # the wheel: two iron-shod rims, spokes and a nave, and the chain that runs over it down to the basket
     for y in (-.09, .09):
         craft.rope(m, [c+V(.56*math.cos(a), y, .56*math.sin(a)) for a in np.linspace(0, 2*math.pi, 17)], .045, DARK, "beam0", sides=5, tail=False, col=.8)
@@ -202,7 +301,7 @@ def headframe(high=6.0, w=2.6, seed=0):
         a = k*math.pi/3
         for y in (-.09, .09):
             craft.member(m, c+V(.10*math.cos(a), y, .10*math.sin(a)), c+V(.54*math.cos(a), y, .54*math.sin(a)), .07, .045, DARK, "beam1", arris=0, col=.75, up=(0, 1, 0))
-    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.30, 0, high-.25)], IRON, "bar", .12, .016, col=.8)
+    craft.chain(m, [c+V(.54*math.cos(a), 0, .54*math.sin(a)) for a in np.linspace(math.pi, 0, 9)]+[c+V(.54, 0, -.5), V(.30, 0, high-.25)], IRON, "bar", .17, .026, col=1.)
     craft.pin(m, V(0, -.3, high+.62), V(0, .3, high+.62), .04, IRON, "bar")
     for s in (-1, 1):
         prop(m, V(-.3, s*.24, high+.1), V(0, s*.24, high+.68), .12, 3)

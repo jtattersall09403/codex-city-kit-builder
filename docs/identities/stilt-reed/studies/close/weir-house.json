@@ -7,13 +7,13 @@
   "weir-right.jpg"
  ],
  "renders_sha": [
-  "8fd5e3bf767ef6a695f1aedb069397ce466d4d7d6adf22bb7c2bb231b02fddbe",
-  "3f300e109a2e92249e36edd4daf375e40b6f011ec039024db2dff381599ecfa8",
-  "7d969929b30620a53cd2747222129b7762219592175acefdc21ab1bdea9f5ae1"
+  "220c5411ead0638ce9651e28000b2bdda9dd5cf98390364355af43366ab95f4b",
+  "5471d38f315292dae22abdc10b48e1cda4802ddad4e80ebfc9b37135e21fa1f2",
+  "5faf3f60378fcbe41468fa3ba637aac7c3147393c02e3734d64d6ae6c189df8d"
  ],
  "whole": {
-  "says": "ours short of relief in pen and under-hut weave, wear and growth at the waterline, deck goods; boat floats in air",
-  "score": 75
+  "says": "close in form; short in wear and growth on piles and walls, weave relief, rope bindings and goods on the decks",
+  "score": 86
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "game trees only",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "there": "nothing",
+   "says": "not counted: the game's own trees",
    "score": null
   },
   {
@@ -30,8 +30,8 @@
    "shows": "game trees; a finial tip",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "there": "nothing",
+   "says": "not counted: the game's own trees; the finial tip is held in A3",
    "score": null
   },
   {
@@ -44,74 +44,74 @@
     4.0
    ],
    "render": 1,
-   "there": "same tower roof and finial",
-   "says": "study richer: ragged straw fringe and depth between tiers; ours tier edges more even",
-   "score": 90
+   "there": "tiered thatch roof and finial",
+   "says": "near equal; fringe edges break into pale speckled dots",
+   "score": 93
   },
   {
    "square": "A4",
    "shows": "game tree with hanging moss; a finial tip",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "there": "nothing",
+   "says": "not counted: the game's own trees; the finial tip is in B4",
    "score": null
   },
   {
    "square": "B1",
    "shows": "drying rack of gourd traps, rope-bound posts, creel trap, stair, crate",
    "ours": [
-    2.3,
-    3.0,
-    5.5,
-    8.4
+    0.4,
+    2,
+    5.6,
+    9
    ],
    "render": 2,
-   "there": "rack, traps, piles, creel, stair, crate",
-   "says": "study richer: tight rope bands on piles, rounder trap bodies; ours piles are flat streaked texture",
-   "score": 80
+   "there": "jetty deck, piles, creel traps, drying racks, stair, crate",
+   "says": "study richer: rope bindings round the posts and reed growth at the deck foot; ours posts mostly bare streaked cylinders, hung traps small and dark",
+   "score": 85
   },
   {
    "square": "B2",
    "shows": "hut: thatch tiers, barrel, pot, wicker traps, woven pen walls under deck",
    "ours": [
-    5.0,
+    4.6,
     1.6,
-    9.4,
-    8.6
+    9.6,
+    8.7
    ],
    "render": 2,
-   "there": "hut, barrel, pots, deck, pen wall",
-   "says": "study much richer: woven relief under deck (ours flat smooth boards), wicker traps stacked on deck (ours none), shaggy thatch with depth (ours thin flat slats)",
-   "score": 60
+   "there": "hut with tiered thatch, deck goods, pen walls",
+   "says": "study richer: woven pen walls with real relief vs flat horizontal bands; fewer wicker traps on deck (one against four or five)",
+   "score": 83
   },
   {
    "square": "B3",
    "shows": "tower: cabin, stair, railed deck, braces, wicker pens, rope lashings",
    "ours": [
-    0.6,
+    0,
     1.7,
     4.6,
-    9.0
+    9
    ],
    "render": 3,
-   "there": "tower, stair, deck, braces, pens",
-   "says": "study richer: woven pen relief, things on cabin wall and pots on deck; ours cabin wall bare, pen flat",
-   "score": 75
+   "there": "tower cabin, stair, railed deck, braces, pens",
+   "says": "study richer: hung tools and pots on the cabin deck; ours cabin wall bare panels, rail cloth a flat blank sheet, pen weave flatter",
+   "score": 85
   },
   {
    "square": "B4",
    "shows": "open pavilion: thatch, strung net, hammock, towel on rail, pot, pen wall",
    "ours": [
-    5.6,
-    2.0,
+    5.2,
+    2,
     10,
-    8.6
+    8.8
    ],
    "render": 3,
-   "there": "pavilion, net, hammock, washing, pot",
-   "says": "study richer: bold net, ragged thatch; ours net faint, pen wall flat",
-   "score": 80
+   "there": "pavilion with net, hammock, rail cloths, pen wall",
+   "says": "near equal; hammock and goods under the roof read thin",
+   "score": 90
   },
   {
    "square": "C1",
@@ -124,8 +124,8 @@
    ],
    "render": 1,
    "there": "jetty, piles, rope ties, two boats",
-   "says": "ours boat hangs in the air, whole hull and stem above the water; no moss or barnacles at pile feet",
-   "score": 55
+   "says": "study richer: piles mossed and barnacled with rope ties; ours nearly clean, boat sits on top of the water with no waterline",
+   "score": 80
   },
   {
    "square": "C2",
@@ -137,23 +137,23 @@
     8.8
    ],
    "render": 1,
-   "there": "boat, floats, pile",
-   "says": "boat hovers clear of the water; floats as good",
-   "score": 65
+   "there": "boat, float cluster, pile",
+   "says": "near; boat shows no draught and looks hovering",
+   "score": 88
   },
   {
    "square": "C3",
    "shows": "woven pen wall, braced piles, weed at pile foot",
    "ours": [
-    2.0,
-    6.6,
-    5.0,
-    9.4
+    0,
+    6.2,
+    5,
+    9.6
    ],
    "render": 3,
-   "there": "braced piles and pen wall",
-   "says": "study richer: weave relief and growth at pile foot; ours pen is a flat printed grid",
-   "score": 75
+   "there": "pen wall, braced piles",
+   "says": "near; no weed or growth at the pile feet, weave flatter",
+   "score": 88
   },
   {
    "square": "C4",
@@ -165,10 +165,10 @@
     10
    ],
    "render": 3,
-   "there": "pen wall, floats",
-   "says": "study richer: deeper weave; ours flat (water, plants, debris not counted)",
-   "score": 75
+   "there": "pen wall, floats, pile",
+   "says": "near; pen weave flatter, piles without growth",
+   "score": 90
   }
  ],
- "whole_sha": "0677b525b590bd717b2f3097bd8debc275f4d2d6dad3e1374fb0aab2af292175"
+ "whole_sha": "ad3222e294d423b62b76a2cceb1756cd7efe79991c4519497b614f34b981add1"
 }

@@ -1,5 +1,5 @@
 {
- "leave": "cobwebs",
+ "leave": "cobwebs. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, murk jar, small chest, small wide basket, stool); loose items (beaker, bucket, kettle, leather strips, lizard tooth, resin).",
  "study_sha": "7c746a9a083cf89bc76926df9478ab1d397c55fd8972ba161993b6285d866b3b",
  "renders": [
   "PostHouse.jpg",
@@ -7,13 +7,13 @@
   "PostHouse-right.jpg"
  ],
  "renders_sha": [
-  "beeef4289425fd5501b5a06e67196522147ff59b6c09673064d6085a6992610d",
-  "4c17f25b77612f99511cbd7d0d3d6240511266376e00bb5713b23e7d316189cb",
-  "9baa393383c5d9ed0329fc18d2f29f095bc74bc0efeaed926e7455eea94a9782"
+  "36eb64461e93c7529181247f4468e242b139c1de12ca90897ef4918118842c02",
+  "04b2d09baeab4e771f517a5c8311f0916593a7d97f24924ae5b22d2c3bf0d02a",
+  "09f05cf716225fcf7b4340790f4b6268a729475d60e149017b9cb8c73e34e738"
  ],
  "whole": {
-  "says": "ours short: flat thatch and wall weave with loose broken poles, floor slot not cut, plain orange board behind blinds, unsupported lantern, few things on the walls",
-  "score": 60
+  "says": "well made and close; thatch reads as thin strips, gaff rack is weak, blinds flat, hammock and floor less lived in",
+  "score": 85
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "wall, posts, window head, roof",
-   "says": "study richer: tight woven withies with depth and deep thatch; ours flat cloth-like weave behind loose poles with broken snapped ends, thatch smeared flat",
-   "score": 55
+   "there": "woven wall, posts, window head, rafters, thatch",
+   "says": "near; thatch is a thin see-through sheet with fringed edge, lashings flat clips, blind head a blank beige box",
+   "score": 82
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, rafters, pulley, window",
-   "says": "study much richer: shaggy thatch, iron-strapped pulley with sheave; ours flat streaks with sawtooth strips, pulley a plain flat disc, big lantern cuts in",
-   "score": 45
+   "there": "thatch, rafters, pulley, tooth string, window",
+   "says": "study richer: deep bundled thatch vs comb-like strips, rope lashings vs flat crosses, pulley a flat disc with a strap",
+   "score": 72
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "rafters, fish, hangings",
-   "says": "study richer: thatch and lashed rafters, float string; ours a huge plain lantern tube with nothing holding it fills the corner, roof flat with sawtooth strips",
-   "score": 45
+   "there": "thatch, fish rack, woven ball, shelf with cup, reed bunch",
+   "says": "study richer: thatch depth and lashings; floats on a line and rope coil not here; reed bunch is flat strips",
+   "score": 74
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof, wall, window head, gaff",
-   "says": "study much richer in thatch depth and wall weave; ours blurred roof and flat mat",
-   "score": 50
+   "there": "thatch, wall, window head, one bare hook",
+   "says": "study richer: three barbed iron heads vs one bent bare rod; thatch thinner",
+   "score": 74
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.8
    ],
    "render": 1,
-   "there": "window, sill, wall",
-   "says": "study richer: fine blind rolled part up, lashed; ours thick slats shut over a plain orange board, wall poles broken and floating off the mat",
-   "score": 55
+   "there": "window with blind, sill, posts",
+   "says": "study richer: blind has rolled rod with rope loops and slat relief; ours flat slats with a blank roll",
+   "score": 82
   },
   {
    "square": "B2",
@@ -96,23 +96,23 @@
     6.4
    ],
    "render": 1,
-   "there": "hammock, window, fish",
-   "says": "ours hammock is a rich weave but stiff and empty, study has knotted net and folded blanket; wall flat",
-   "score": 70
+   "there": "woven hammock, window, fish, post",
+   "says": "near equal in make; hammock bare, no blanket in it, so less lived in",
+   "score": 86
   },
   {
    "square": "B3",
    "shows": "hammock end, two creels, shelf, hooks, rope coil, chime",
    "ours": [
-    1.8,
-    1.0,
-    7.6,
-    7.6
+    2.2,
+    0.8,
+    7,
+    8
    ],
    "render": 3,
-   "there": "hammock end, baskets, rope, window",
-   "says": "study richer: two open-lattice creels, shelf with lamp and hooks, fat rope coil; ours one creel stack on its side, no shelf, wall flat mat with smeared poles",
-   "score": 60
+   "there": "hammock end, two creels, shelf, rope ring, chime",
+   "says": "near equal; hooks and hanging tackle block missing, rope coil is a stiff ring, shelf barer",
+   "score": 87
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     8.2
    ],
    "render": 1,
-   "there": "window and gaff rack",
-   "says": "study richer: several bound gaffs with iron barbed heads; ours one hook head and bare poles, orange board behind blind",
-   "score": 60
+   "there": "window with blind, chime, rack with two shafts and a hook pole",
+   "says": "study richer: five shafts with barbed heads and bindings; ours two or three poles, heads mostly absent",
+   "score": 70
   },
   {
    "square": "C1",
@@ -138,37 +138,37 @@
     10
    ],
    "render": 1,
-   "there": "sill, wall, chest, jar",
-   "says": "study richer: tight wicker wall, rope handles; ours poles broken and crossing loose over flat mat, flat dark handles",
-   "score": 60
+   "there": "sill, woven wall, chest, jar",
+   "says": "equal in weave, wood grain, edges and the chest beside it",
+   "score": 95
   },
   {
    "square": "C2",
    "shows": "chest, jar, small basket, stool, mat, floor hatch",
    "ours": [
     1.8,
-    6.2,
+    6,
     5.8,
-    9.6
+    10
    ],
    "render": 1,
-   "there": "chest, jar, basket, stool, floor hatch",
-   "says": "ours floor slot is not cut: the planks run on through the frame, which only lies on the floor, with the stool standing over it; no mat here",
-   "score": 55
+   "there": "chest, jar, basket, stool, barred hatch",
+   "says": "near; mat is not under the stool, lies at the frame edge, floor reads emptier",
+   "score": 88
   },
   {
    "square": "C3",
    "shows": "stool, mat, floor boards, wall foot",
    "ours": [
-    4.2,
+    4,
     6.6,
-    8.0,
+    8,
     10
    ],
    "render": 1,
-   "there": "stool, floor, mat",
-   "says": "study richer: fringed mat under the stool; ours mat plain-edged, slot fault as C2",
-   "score": 75
+   "there": "stool, hatch, boards, corner of mat",
+   "says": "near; mat mostly out of the place where it furnishes the floor",
+   "score": 90
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "rack foot and shafts",
-   "says": "near equal; wall behind flatter",
-   "score": 85
+   "there": "rack foot with blocks and shafts",
+   "says": "near; fewer shafts, several blocks hold nothing",
+   "score": 90
   }
  ],
- "whole_sha": "04b4157ede36deec2d9330b3e070ac6f653db877c53d9912d6dbd3c3fcff8387"
+ "whole_sha": "26368e97256bc459fcf34ae3ffe796dfb6cc44494b833ba70f8a676f9a9f18e6"
 }

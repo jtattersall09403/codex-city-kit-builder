@@ -56,8 +56,8 @@
    },
    "why": "one bowl each",
    "pose": [
-    -1.831,
-    0.358,
+    -1.821,
+    0.328,
     0.0,
     1.571
    ],
@@ -75,8 +75,8 @@
    "why": "his",
    "user": "the glass-splitter",
    "pose": [
-    -1.069,
-    0.358,
+    -1.059,
+    0.328,
     0.0,
     1.571
    ],
@@ -94,7 +94,7 @@
    "why": "water: a hot flake goes in it",
    "pose": [
     1.387,
-    1.481,
+    1.48,
     0.0,
     0.0
    ],
@@ -134,7 +134,7 @@
    "why": "tongs and wedges",
    "pose": [
     2.158,
-    0.922,
+    1.132,
     1.242,
     4.712
    ],
@@ -171,7 +171,7 @@
    "why": "a cord for each who went down",
    "pose": [
     1.48,
-    -1.658,
+    -1.66,
     1.375,
     3.142
    ],
@@ -293,6 +293,22 @@
     "Skyrim.esm:0F2014"
    ],
    "why": "clay cups"
+  },
+  {
+   "id": "bench-end-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench-end"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:033760"
+   ],
+   "why": "flakes sorted by size, and the blade they go on"
   }
  ],
  "left_free": [

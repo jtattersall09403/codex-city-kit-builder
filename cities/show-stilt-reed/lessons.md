@@ -28,3 +28,7 @@
 | One pane behind a blind showed orange by day | A sheet of its own for the hour outside (`SrDay`); the lit pane stays for windows with a fire behind them |
 | New models did not come, and the old ones were drawn again | `place.py` writes nothing while `tools/solved.py check` finds a fault: run that first |
 | Rafters set closer together moved every hung lamp to the next one, and a seventh light reached a fire | What hangs is tied to the nearest pole: after a change of a roof's frame run `rooms.py` for every house that has it |
+| A tie laid flat on two crossed poles read as a clip | `craft.wrap` both ways over the crossing (`house.cross`), fewest turns where nobody comes near |
+| A raft of small cards for reed at a yard's foot filled the heaviest squares | A tussock with a few stalks, and the game's reed rooted in it |
+| Shelves held as one piece with its goods could be neither emptied nor filled | `riverside.store` empty, goods rows at `store_levels` |
+| A held mat set at the water's own height showed only its flower | What floats lies 0.045 m over the water line |

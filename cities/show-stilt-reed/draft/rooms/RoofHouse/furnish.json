@@ -17,19 +17,16 @@
   "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 8, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 6, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHousePegRail": "dressing, part of the building: sounding lines, and the leads that take them down 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 7, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBoat": "dressing, part of the building: the boat the hatchling is making 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseWood": "dressing, part of the building: split wood for the stove 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseIrons": "dressing, part of the building: her shovel and tongs 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 15, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 16, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 17, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 18, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 19, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 18, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -143,7 +140,7 @@
    "why": "it is seen from the bar",
    "pose": [
     -0.619,
-    -0.38,
+    -0.11,
     1.95,
     0.0
    ],
@@ -157,17 +154,14 @@
    },
    "goods": "kitchen",
    "owner": "the pilot",
-   "amount": "full",
+   "amount": "some",
    "items": [
     "ArgonianLakeHouse.esl:000009",
     "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
     "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:10D666",
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:0AEBF4",
-    "Skyrim.esm:05CAE1"
+    "Skyrim.esm:10D666"
    ],
-   "why": "snapper, a gourd, one beaker, and what she was mending with"
+   "why": "snapper, a gourd and one beaker"
   },
   {
    "id": "votive",
@@ -245,22 +239,6 @@
    "why": "her jars"
   },
   {
-   "id": "sill-n-goods",
-   "role": "goods",
-   "put": {
-    "on": "sill-n"
-   },
-   "goods": "household",
-   "owner": "the pilot",
-   "amount": "full",
-   "items": [
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:098620",
-    "Skyrim.esm:03199A"
-   ],
-   "why": "pots of earth on the sill over her bed"
-  },
-  {
    "id": "egg-goods",
    "role": "goods",
    "put": {
@@ -270,7 +248,7 @@
    "owner": "the pilot",
    "amount": "some",
    "items": [
-    "Skyrim.esm:023D6F"
+    "Skyrim.esm:023D77"
    ],
    "why": "an egg that did not hatch"
   }

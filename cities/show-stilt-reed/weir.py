@@ -96,8 +96,8 @@ def build():
     s.put("Stair12", lambda: frame.stair(1.2, who=W), (-7.2, -8.0, 1.0), math.pi/2, "stair to the landing")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-6.0, -12.9, 1.0), 0, "mooring post")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-8.4, -10.4, 1.0), 1, "mooring post, west")
-    s.put("Canoe", lambda: water.boat(5.2, 1.15, .46, W.wood, "smooth", seats=2, deep=.11), (-5.3, -11.2, -.06), -1.5, "the gar-hunter's boat")
-    s.put("Canoe2", lambda: water.boat(4.4, 1.05, .42, W.wood, "lapped", seats=2, seed=3, deep=.09), (-9.4, -12.4, -.06), -1.9, "the ferryman's boat")
+    s.put("Canoe", lambda: water.boat(5.2, 1.15, .46, W.wood, "lapped", seats=2, deep=.14), (-5.3, -11.2, -.02), -1.5, "the gar-hunter's boat")
+    s.put("Canoe2", lambda: water.boat(4.4, 1.05, .42, W.wood, "lapped", seats=2, seed=3, deep=.13), (-9.4, -12.4, -.02), -1.9, "the ferryman's boat")
     for i, (x, y, a) in enumerate(((-7.6, -10.6, 1.4), (-6.8, -11.6, 1.8))):
         s.put("Trap", lambda: water.trap(), (x, y, 1.0), a, f"an eel trap {i}")
     s.put("Trap2", lambda: water.trap(1.5, .3, 2, 0), (-14.2, 2.3, -.1), .1, "an eel trap in the weir")

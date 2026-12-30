@@ -28,7 +28,7 @@
 "radius": 162.1
 },
 "ARGSrdBasket": {
-"triangles": 1628,
+"triangles": 1292,
 "sheets": [
 "SrDark",
 "SrMetal"
@@ -36,9 +36,9 @@
 "middle": [
 -0.0,
 0.0,
--103.4
+-103.1
 ],
-"radius": 116.5
+"radius": 116.7
 },
 "ARGSrdBayEnd": {
 "triangles": 4302,
@@ -307,124 +307,125 @@
 "radius": 90.6
 },
 "ARGSrdBurnt0": {
-"triangles": 1112,
+"triangles": 1168,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
--448.4,
--1084.9,
-67.8
+-439.3,
+-1085.3,
+69.7
 ],
-"radius": 154.1
+"radius": 146.6
 },
 "ARGSrdBurnt1": {
-"triangles": 1034,
+"triangles": 1312,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
--219.9,
--1112.7,
-68.0
+-220.1,
+-1110.4,
+65.7
 ],
-"radius": 152.0
+"radius": 150.2
 },
 "ARGSrdBurnt2": {
-"triangles": 1192,
+"triangles": 1312,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-1.8,
--1086.3,
-66.6
+2.9,
+-1079.0,
+68.6
 ],
-"radius": 157.9
+"radius": 155.0
 },
 "ARGSrdBurnt4": {
-"triangles": 1112,
+"triangles": 1312,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-447.5,
--1091.0,
-67.2
+449.1,
+-1078.4,
+70.8
 ],
-"radius": 155.1
+"radius": 156.5
 },
 "ARGSrdBurnt5": {
-"triangles": 1044,
+"triangles": 1168,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-677.9,
--1113.9,
-67.8
+679.8,
+-1109.6,
+66.5
 ],
-"radius": 150.8
+"radius": 145.9
 },
 "ARGSrdBurnt6": {
-"triangles": 1212,
+"triangles": 1312,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-897.2,
--1083.1,
-74.3
+893.7,
+-1080.4,
+72.1
 ],
-"radius": 162.3
+"radius": 158.9
 },
 "ARGSrdBurnt7": {
-"triangles": 954,
+"triangles": 1168,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-1126.3,
--1053.5,
-82.6
+1122.2,
+-1052.7,
+79.5
 ],
-"radius": 149.0
+"radius": 148.2
 },
 "ARGSrdBurnt8": {
-"triangles": 1112,
+"triangles": 1168,
 "sheets": [
-"SrDark",
+"SrChar",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-1343.4,
--1095.2,
-69.2
+1348.8,
+-1090.5,
+70.1
 ],
-"radius": 156.2
+"radius": 150.3
 },
 "ARGSrdBurntHouse": {
-"triangles": 6848,
+"triangles": 6720,
 "sheets": [
 "SrChar",
 "SrDark",
 "SrGlass",
-"SrReed"
+"SrReed",
+"SrWattle"
 ],
 "middle": [
 -0.0,
@@ -435,9 +436,24 @@
 "big": true
 },
 "ARGSrdCanoe": {
-"triangles": 2062,
+"triangles": 2254,
 "sheets": [
 "SrReed",
+"SrWhite",
+"SrWood"
+],
+"middle": [
+0.0,
+0.0,
+7.8
+],
+"radius": 193.9
+},
+"ARGSrdCanoe2": {
+"triangles": 2204,
+"sheets": [
+"SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -445,26 +461,14 @@
 0.0,
 6.7
 ],
-"radius": 194.0
-},
-"ARGSrdCanoe2": {
-"triangles": 1988,
-"sheets": [
-"SrReed",
-"SrWood"
-],
-"middle": [
-0.0,
-0.0,
-9.5
-],
 "radius": 165.9
 },
 "ARGSrdCanoe3": {
-"triangles": 1992,
+"triangles": 2204,
 "sheets": [
 "SrDark",
-"SrReed"
+"SrReed",
+"SrWhite"
 ],
 "middle": [
 0.0,
@@ -474,17 +478,18 @@
 "radius": 186.7
 },
 "ARGSrdCanoeB": {
-"triangles": 2058,
+"triangles": 2252,
 "sheets": [
-"SrDark",
-"SrReed"
+"SrReed",
+"SrWhite",
+"SrWood"
 ],
 "middle": [
 0.0,
 0.0,
-6.9
+11.0
 ],
-"radius": 180.0
+"radius": 180.8
 },
 "ARGSrdCapstan": {
 "triangles": 2304,
@@ -514,19 +519,20 @@
 "radius": 96.3
 },
 "ARGSrdCasing": {
-"triangles": 3319,
+"triangles": 3611,
 "sheets": [
 "SrChar",
 "SrDark",
 "SrMetal",
-"SrReed"
+"SrReed",
+"SrWood"
 ],
 "middle": [
 0.3,
--0.5,
+-0.2,
 234.8
 ],
-"radius": 344.1,
+"radius": 345.0,
 "big": true
 },
 "ARGSrdCellarLid": {
@@ -745,17 +751,18 @@
 "radius": 58.5
 },
 "ARGSrdDBurntRoomBlock": {
-"triangles": 114,
+"triangles": 242,
 "sheets": [
 "SrBeast",
+"SrDark",
 "SrWood"
 ],
 "middle": [
 -3.3,
 -0.6,
-7.0
+11.6
 ],
-"radius": 37.9
+"radius": 39.1
 },
 "ARGSrdDBurntRoomChain": {
 "triangles": 4144,
@@ -778,9 +785,9 @@
 "middle": [
 0.1,
 0.0,
-25.4
+29.6
 ],
-"radius": 128.9
+"radius": 129.8
 },
 "ARGSrdDBurntRoomHerbs": {
 "triangles": 36,
@@ -885,20 +892,6 @@
 ],
 "radius": 47.9
 },
-"ARGSrdDBurntRoomSticks": {
-"triangles": 648,
-"sheets": [
-"SrChar",
-"SrReed",
-"SrWood"
-],
-"middle": [
--0.1,
-0.4,
-32.2
-],
-"radius": 33.8
-},
 "ARGSrdDBurntRoomTools": {
 "triangles": 466,
 "sheets": [
@@ -914,18 +907,17 @@
 "radius": 39.8
 },
 "ARGSrdDBurntRoomTub": {
-"triangles": 416,
+"triangles": 952,
 "sheets": [
-"SrClay",
 "SrDark",
 "SrMetal"
 ],
 "middle": [
-0.0,
+-0.1,
 0.0,
 14.3
 ],
-"radius": 29.8
+"radius": 28.7
 },
 "ARGSrdDClayCellarBowl": {
 "triangles": 152,
@@ -991,7 +983,7 @@
 "radius": 7.9
 },
 "ARGSrdDClayCellarMoulds": {
-"triangles": 5390,
+"triangles": 5346,
 "sheets": [
 "SrBeast",
 "SrDark",
@@ -1018,40 +1010,43 @@
 "radius": 16.2
 },
 "ARGSrdDClayCellarRoots0": {
-"triangles": 3274,
+"triangles": 2326,
 "sheets": [
+"SrClay",
 "SrWood"
 ],
 "middle": [
-4.8,
--10.0,
--26.0
+-5.8,
+1.0,
+-29.4
 ],
-"radius": 51.8
+"radius": 49.3
 },
 "ARGSrdDClayCellarRoots1": {
-"triangles": 4654,
+"triangles": 2939,
 "sheets": [
+"SrClay",
 "SrWood"
 ],
 "middle": [
--2.2,
-8.7,
--25.2
+5.9,
+-4.4,
+-28.8
 ],
-"radius": 57.2
+"radius": 53.8
 },
 "ARGSrdDClayCellarRoots2": {
-"triangles": 2520,
+"triangles": 1080,
 "sheets": [
+"SrClay",
 "SrWood"
 ],
 "middle": [
--0.7,
-1.9,
--16.5
+-12.0,
+6.1,
+-23.8
 ],
-"radius": 45.8
+"radius": 38.6
 },
 "ARGSrdDClayCellarRootsA": {
 "triangles": 1704,
@@ -2482,6 +2477,18 @@
 ],
 "radius": 34.2
 },
+"ARGSrdDPostHouseBlankHam": {
+"triangles": 2540,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-12.5,
+0.1,
+0.1
+],
+"radius": 45.0
+},
 "ARGSrdDPostHouseBlanket": {
 "triangles": 144,
 "sheets": [
@@ -2509,30 +2516,30 @@
 "radius": 24.3
 },
 "ARGSrdDPostHouseCoil": {
-"triangles": 1264,
+"triangles": 1180,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
-0.1,
--4.4,
--17.1
+-0.4,
+-5.0,
+-19.9
 ],
-"radius": 23.0
+"radius": 25.1
 },
 "ARGSrdDPostHouseCoil2": {
-"triangles": 984,
+"triangles": 1040,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
-0.1,
--4.6,
--9.6
+-0.4,
+-4.5,
+-14.6
 ],
-"radius": 14.5
+"radius": 18.9
 },
 "ARGSrdDPostHouseFish": {
 "triangles": 36,
@@ -2559,7 +2566,7 @@
 "radius": 29.7
 },
 "ARGSrdDPostHouseGaffs": {
-"triangles": 1460,
+"triangles": 2816,
 "sheets": [
 "SrMetal",
 "SrReed",
@@ -2568,12 +2575,12 @@
 "middle": [
 0.0,
 -8.4,
-68.4
+70.7
 ],
-"radius": 72.7
+"radius": 79.5
 },
 "ARGSrdDPostHouseGate": {
-"triangles": 716,
+"triangles": 972,
 "sheets": [
 "SrMetal",
 "SrReed",
@@ -2581,23 +2588,23 @@
 ],
 "middle": [
 3.5,
-9.0,
-132.4
+7.8,
+132.5
 ],
-"radius": 71.8
+"radius": 72.1
 },
 "ARGSrdDPostHouseGourds": {
-"triangles": 848,
+"triangles": 324,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--0.0,
--1.2,
-3.0
+0.0,
+-0.1,
+-11.1
 ],
-"radius": 39.9
+"radius": 34.0
 },
 "ARGSrdDPostHouseHerb": {
 "triangles": 26,
@@ -2624,18 +2631,18 @@
 "radius": 35.7
 },
 "ARGSrdDPostHouseHooks": {
-"triangles": 120,
+"triangles": 656,
 "sheets": [
 "SrMetal",
 "SrReed",
 "SrWood"
 ],
 "middle": [
-0.0,
--2.3,
--10.2
+0.4,
+-3.0,
+-10.5
 ],
-"radius": 17.0
+"radius": 17.8
 },
 "ARGSrdDPostHouseMatFloor": {
 "triangles": 768,
@@ -2648,18 +2655,6 @@
 1.7
 ],
 "radius": 56.0
-},
-"ARGSrdDPostHouseShelfE": {
-"triangles": 140,
-"sheets": [
-"SrWood"
-],
-"middle": [
-0.0,
--8.2,
--7.7
-],
-"radius": 28.8
 },
 "ARGSrdDPostHouseShelfW": {
 "triangles": 140,
@@ -2674,16 +2669,17 @@
 "radius": 32.9
 },
 "ARGSrdDPostHouseSlot": {
-"triangles": 488,
+"triangles": 498,
 "sheets": [
+"SrGlass",
 "SrWood"
 ],
 "middle": [
 0.0,
 0.0,
--53.4
+-54.7
 ],
-"radius": 73.2
+"radius": 104.9
 },
 "ARGSrdDPostHouseSpears": {
 "triangles": 582,
@@ -2713,16 +2709,16 @@
 "radius": 32.8
 },
 "ARGSrdDPostHouseTrapsB": {
-"triangles": 1944,
+"triangles": 320,
 "sheets": [
 "SrReed"
 ],
 "middle": [
-1.4,
--15.7,
-20.0
+-0.7,
+0.0,
+27.3
 ],
-"radius": 37.8
+"radius": 39.7
 },
 "ARGSrdDRoofHouseBagR": {
 "triangles": 1416,
@@ -3333,28 +3329,28 @@
 "radius": 46.8
 },
 "ARGSrdDSkullRoomMatA": {
-"triangles": 3696,
+"triangles": 2692,
 "sheets": [
 "SrReed"
 ],
 "middle": [
 -0.4,
--0.0,
+0.0,
 0.9
 ],
-"radius": 74.2
+"radius": 72.8
 },
 "ARGSrdDSkullRoomMatB": {
-"triangles": 2966,
+"triangles": 2208,
 "sheets": [
 "SrReed"
 ],
 "middle": [
 -0.8,
-0.1,
+0.0,
 0.9
 ],
-"radius": 64.7
+"radius": 63.2
 },
 "ARGSrdDSkullRoomRidge": {
 "triangles": 2760,
@@ -4168,7 +4164,7 @@
 "radius": 41.6
 },
 "ARGSrdDVaultCatch": {
-"triangles": 5682,
+"triangles": 5158,
 "sheets": [
 "SrBeast",
 "SrMetal",
@@ -4178,7 +4174,7 @@
 "middle": [
 -0.0,
 0.0,
-28.2
+28.3
 ],
 "radius": 79.5
 },
@@ -4390,6 +4386,18 @@
 ],
 "radius": 26.5
 },
+"ARGSrdDWeirHouseBaskets": {
+"triangles": 1944,
+"sheets": [
+"SrReed"
+],
+"middle": [
+13.7,
+-0.0,
+14.4
+],
+"radius": 35.2
+},
 "ARGSrdDWeirHouseBlankN": {
 "triangles": 2736,
 "sheets": [
@@ -4429,56 +4437,56 @@
 "radius": 29.6
 },
 "ARGSrdDWeirHouseCoilA": {
-"triangles": 984,
+"triangles": 1040,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--0.1,
--4.5,
--14.3
+-0.4,
+-4.9,
+-19.2
 ],
-"radius": 19.7
+"radius": 23.8
 },
 "ARGSrdDWeirHouseCoilB": {
-"triangles": 1124,
+"triangles": 1040,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--0.1,
--4.6,
--10.5
+-0.4,
+-4.5,
+-14.0
 ],
-"radius": 15.7
+"radius": 18.3
 },
 "ARGSrdDWeirHouseCoilD": {
-"triangles": 1124,
+"triangles": 1040,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--0.0,
--4.4,
--17.1
+-0.5,
+-5.1,
+-21.1
 ],
-"radius": 22.6
+"radius": 25.7
 },
 "ARGSrdDWeirHouseCoilE": {
-"triangles": 984,
+"triangles": 1040,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
--0.2,
--4.6,
--13.3
+-0.4,
+-4.5,
+-16.2
 ],
-"radius": 18.7
+"radius": 20.6
 },
 "ARGSrdDWeirHouseFishA": {
 "triangles": 36,
@@ -4527,32 +4535,6 @@
 16.1
 ],
 "radius": 32.7
-},
-"ARGSrdDWeirHouseFloatHeap": {
-"triangles": 1170,
-"sheets": [
-"SrReed",
-"SrWood"
-],
-"middle": [
--0.0,
-0.8,
-6.1
-],
-"radius": 29.3
-},
-"ARGSrdDWeirHouseFloatLine": {
-"triangles": 952,
-"sheets": [
-"SrReed",
-"SrWood"
-],
-"middle": [
--0.0,
--1.7,
--2.4
-],
-"radius": 53.8
 },
 "ARGSrdDWeirHouseFloats": {
 "triangles": 600,
@@ -4604,18 +4586,6 @@
 ],
 "radius": 33.3
 },
-"ARGSrdDWeirHouseLampChain": {
-"triangles": 432,
-"sheets": [
-"SrMetal"
-],
-"middle": [
-0.0,
-0.0,
-16.9
-],
-"radius": 17.8
-},
 "ARGSrdDWeirHouseLampN": {
 "triangles": 800,
 "sheets": [
@@ -4655,16 +4625,64 @@
 "radius": 80.9
 },
 "ARGSrdDWeirHouseMatHearth": {
-"triangles": 1234,
+"triangles": 824,
 "sheets": [
 "SrReed"
 ],
 "middle": [
--0.1,
+0.1,
 0.0,
 1.6
 ],
-"radius": 89.6
+"radius": 63.0
+},
+"ARGSrdDWeirHouseMatHole": {
+"triangles": 864,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.3,
+-0.0,
+1.6
+],
+"radius": 68.3
+},
+"ARGSrdDWeirHouseMatHoleS": {
+"triangles": 752,
+"sheets": [
+"SrReed"
+],
+"middle": [
+0.1,
+0.0,
+1.6
+],
+"radius": 58.0
+},
+"ARGSrdDWeirHouseMatMud": {
+"triangles": 600,
+"sheets": [
+"SrClay"
+],
+"middle": [
+0.9,
+2.8,
+1.0
+],
+"radius": 108.4
+},
+"ARGSrdDWeirHouseMatMudS": {
+"triangles": 600,
+"sheets": [
+"SrClay"
+],
+"middle": [
+-3.6,
+0.2,
+0.8
+],
+"radius": 70.7
 },
 "ARGSrdDWeirHouseNetFrame": {
 "triangles": 1404,
@@ -4807,42 +4825,30 @@
 ],
 "radius": 45.9
 },
-"ARGSrdDWeirHouseTraps": {
-"triangles": 1944,
-"sheets": [
-"SrReed"
-],
-"middle": [
--0.0,
-18.5,
-25.6
-],
-"radius": 44.6
-},
-"ARGSrdDWeirHouseTray": {
-"triangles": 526,
+"ARGSrdDWeirHouseStore": {
+"triangles": 1644,
 "sheets": [
 "SrReed",
 "SrWood"
 ],
 "middle": [
-0.0,
-0.0,
--29.7
+0.2,
+-13.3,
+60.9
 ],
-"radius": 38.2
+"radius": 77.8
 },
-"ARGSrdDWeirHouseTrayCords": {
-"triangles": 12,
+"ARGSrdDWeirHouseTraps": {
+"triangles": 640,
 "sheets": [
 "SrReed"
 ],
 "middle": [
-0.1,
-0.0,
-15.6
+-1.4,
+0.6,
+43.4
 ],
-"radius": 23.8
+"radius": 51.4
 },
 "ARGSrdDeck24": {
 "triangles": 468,
@@ -5126,12 +5132,10 @@
 "radius": 40.9
 },
 "ARGSrdGal0": {
-"triangles": 2414,
+"triangles": 1818,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5145,7 +5149,6 @@
 "ARGSrdGal1": {
 "triangles": 2128,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
 "SrWood"
@@ -5159,12 +5162,10 @@
 "big": true
 },
 "ARGSrdGal2": {
-"triangles": 3267,
+"triangles": 2420,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5176,12 +5177,10 @@
 "big": true
 },
 "ARGSrdGal3": {
-"triangles": 2881,
+"triangles": 1994,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5195,7 +5194,6 @@
 "ARGSrdGal4": {
 "triangles": 1754,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
 "SrWood"
@@ -5209,12 +5207,10 @@
 "big": true
 },
 "ARGSrdGalT0": {
-"triangles": 2502,
+"triangles": 1946,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5226,12 +5222,10 @@
 "big": true
 },
 "ARGSrdGalT1": {
-"triangles": 2516,
+"triangles": 1946,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5243,12 +5237,10 @@
 "big": true
 },
 "ARGSrdGalT2": {
-"triangles": 1365,
+"triangles": 1088,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5260,12 +5252,10 @@
 "big": true
 },
 "ARGSrdGalTurn": {
-"triangles": 2644,
+"triangles": 2090,
 "sheets": [
-"SrChar",
 "SrDark",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -5418,11 +5408,12 @@
 "radius": 71.2
 },
 "ARGSrdHeadframe": {
-"triangles": 2628,
+"triangles": 3636,
 "sheets": [
 "SrChar",
 "SrDark",
 "SrMetal",
+"SrReed",
 "SrWood"
 ],
 "middle": [
@@ -5449,21 +5440,19 @@
 "radius": 82.3
 },
 "ARGSrdHearthBurnt": {
-"triangles": 2083,
+"triangles": 3364,
 "sheets": [
-"SrChar",
 "SrClay",
 "SrDark",
 "SrGlass",
-"SrMetal",
-"SrWhite"
+"SrMetal"
 ],
 "middle": [
-0.0,
--0.3,
-44.0
+0.2,
+-0.5,
+42.9
 ],
-"radius": 68.3
+"radius": 66.5
 },
 "ARGSrdHearthHall": {
 "triangles": 4108,
@@ -5483,22 +5472,20 @@
 "radius": 211.7
 },
 "ARGSrdHearthIn": {
-"triangles": 2309,
+"triangles": 3474,
 "sheets": [
-"SrChar",
 "SrClay",
 "SrDark",
 "SrGlass",
 "SrMetal",
-"SrWhite",
 "SrWood"
 ],
 "middle": [
 0.0,
--0.3,
-42.7
+0.0,
+42.9
 ],
-"radius": 74.3
+"radius": 71.2
 },
 "ARGSrdHearthOut": {
 "triangles": 1648,
@@ -6092,7 +6079,7 @@
 "radius": 149.0
 },
 "ARGSrdInBurnt": {
-"triangles": 12030,
+"triangles": 16534,
 "sheets": [
 "SrChar",
 "SrDark",
@@ -6104,19 +6091,18 @@
 "middle": [
 0.0,
 0.0,
-140.0
+140.2
 ],
-"radius": 290.2,
+"radius": 272.9,
 "kind": "room"
 },
 "ARGSrdInCellar": {
-"triangles": 24686,
+"triangles": 20750,
 "sheets": [
 "SrBeast",
 "SrClay",
 "SrGlass",
-"SrReed",
-"SrWood"
+"SrReed"
 ],
 "middle": [
 0.0,
@@ -6127,7 +6113,7 @@
 "kind": "room"
 },
 "ARGSrdInHall": {
-"triangles": 32622,
+"triangles": 39826,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6139,13 +6125,13 @@
 "middle": [
 0.0,
 0.0,
-253.2
+253.3
 ],
-"radius": 530.1,
+"radius": 516.2,
 "kind": "room"
 },
 "ARGSrdInHigh": {
-"triangles": 10088,
+"triangles": 10564,
 "sheets": [
 "SrBeast",
 "SrDark",
@@ -6192,7 +6178,7 @@
 "kind": "room"
 },
 "ARGSrdInLow": {
-"triangles": 10096,
+"triangles": 10572,
 "sheets": [
 "SrBeast",
 "SrDark",
@@ -6209,7 +6195,7 @@
 "kind": "room"
 },
 "ARGSrdInPool": {
-"triangles": 12464,
+"triangles": 13128,
 "sheets": [
 "SrClay",
 "SrReed",
@@ -6225,7 +6211,7 @@
 "kind": "room"
 },
 "ARGSrdInPost": {
-"triangles": 16076,
+"triangles": 23246,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6237,13 +6223,13 @@
 "middle": [
 0.0,
 0.0,
-171.2
+171.3
 ],
-"radius": 293.1,
+"radius": 283.9,
 "kind": "room"
 },
 "ARGSrdInRoof": {
-"triangles": 17586,
+"triangles": 27722,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6257,11 +6243,11 @@
 0.0,
 186.1
 ],
-"radius": 337.9,
+"radius": 324.4,
 "kind": "room"
 },
 "ARGSrdInRose": {
-"triangles": 18720,
+"triangles": 30212,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6274,24 +6260,24 @@
 "middle": [
 0.0,
 0.0,
-296.2
+296.3
 ],
-"radius": 409.8,
+"radius": 401.1,
 "kind": "room"
 },
 "ARGSrdInSkull": {
-"triangles": 39513,
+"triangles": 36960,
 "sheets": [
 "SrReed",
 "SrSkull",
 "SrWood"
 ],
 "middle": [
--51.8,
+-59.2,
 0.4,
-125.6
+129.0
 ],
-"radius": 299.3,
+"radius": 295.9,
 "kind": "room"
 },
 "ARGSrdInSkullFloor": {
@@ -6324,7 +6310,7 @@
 "kind": "room"
 },
 "ARGSrdInWeir": {
-"triangles": 27668,
+"triangles": 39254,
 "sheets": [
 "SrBeast",
 "SrDay",
@@ -6335,10 +6321,10 @@
 ],
 "middle": [
 0.0,
--0.0,
+0.0,
 116.9
 ],
-"radius": 442.3,
+"radius": 433.0,
 "kind": "room"
 },
 "ARGSrdInWet": {
@@ -6359,16 +6345,16 @@
 "kind": "room"
 },
 "ARGSrdJaw": {
-"triangles": 4456,
+"triangles": 4428,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
--10.7,
--0.9,
+-9.6,
+0.0,
 22.2
 ],
-"radius": 292.6
+"radius": 290.5
 },
 "ARGSrdJetty": {
 "triangles": 2272,
@@ -6945,9 +6931,10 @@
 "radius": 203.6
 },
 "ARGSrdLighter": {
-"triangles": 2022,
+"triangles": 2190,
 "sheets": [
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -7068,21 +7055,21 @@
 "radius": 265.8
 },
 "ARGSrdMaze0": {
-"triangles": 900,
+"triangles": 924,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
-382.0,
+382.2,
 -85.5,
 -86.2
 ],
 "radius": 194.1
 },
 "ARGSrdMaze1": {
-"triangles": 1004,
+"triangles": 1076,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7096,21 +7083,21 @@
 "radius": 196.0
 },
 "ARGSrdMaze10": {
-"triangles": 1892,
+"triangles": 2396,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
--115.7,
-2.7,
+-115.9,
+2.8,
 -43.8
 ],
 "radius": 219.1
 },
 "ARGSrdMaze2": {
-"triangles": 1096,
+"triangles": 1240,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7124,7 +7111,7 @@
 "radius": 199.3
 },
 "ARGSrdMaze3": {
-"triangles": 1236,
+"triangles": 1380,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7138,35 +7125,35 @@
 "radius": 202.2
 },
 "ARGSrdMaze4": {
-"triangles": 1332,
+"triangles": 1596,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
--283.1,
+-283.3,
 117.0,
 -67.3
 ],
-"radius": 206.9
+"radius": 207.0
 },
 "ARGSrdMaze5": {
-"triangles": 1524,
+"triangles": 1788,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
--250.8,
+-251.0,
 -127.3,
 -66.0
 ],
-"radius": 208.0
+"radius": 208.1
 },
 "ARGSrdMaze6": {
-"triangles": 1604,
+"triangles": 1916,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7174,27 +7161,27 @@
 ],
 "middle": [
 -46.3,
--261.8,
+-262.1,
 -61.1
 ],
 "radius": 210.9
 },
 "ARGSrdMaze7": {
-"triangles": 1652,
+"triangles": 2012,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
-164.9,
+165.1,
 -154.6,
 -57.6
 ],
-"radius": 213.3
+"radius": 213.4
 },
 "ARGSrdMaze8": {
-"triangles": 1760,
+"triangles": 2120,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7208,7 +7195,7 @@
 "radius": 216.9
 },
 "ARGSrdMaze9": {
-"triangles": 1796,
+"triangles": 2252,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -7216,7 +7203,7 @@
 ],
 "middle": [
 -9.7,
-160.9,
+161.0,
 -48.2
 ],
 "radius": 218.4
@@ -7453,12 +7440,11 @@
 "big": true
 },
 "ARGSrdPostHouse": {
-"triangles": 7692,
+"triangles": 12428,
 "sheets": [
 "SrGlass",
 "SrMetal",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -7680,174 +7666,174 @@
 "radius": 73.1
 },
 "ARGSrdRailRiver": {
-"triangles": 282,
+"triangles": 3372,
 "sheets": [
-"SrBeast",
+"SrMetal",
 "SrReed",
 "SrWood"
 ],
 "middle": [
 0.0,
--9.0,
-56.7
+-9.6,
+71.3
 ],
-"radius": 71.0
+"radius": 86.7
 },
 "ARGSrdRib0E": {
-"triangles": 528,
+"triangles": 736,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 128.1,
--1.3,
+0.2,
 151.9
 ],
-"radius": 263.6
+"radius": 263.3
 },
 "ARGSrdRib0W": {
-"triangles": 672,
+"triangles": 992,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -128.1,
--1.3,
-152.2
+0.5,
+154.4
 ],
-"radius": 263.8
+"radius": 265.3
 },
 "ARGSrdRib1E": {
-"triangles": 692,
+"triangles": 1012,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 150.9,
--1.3,
-185.8
+0.5,
+188.5
 ],
-"radius": 304.1
+"radius": 306.1
 },
 "ARGSrdRib1W": {
-"triangles": 692,
+"triangles": 1012,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -151.0,
--1.3,
-186.1
+0.3,
+188.3
 ],
-"radius": 304.5
+"radius": 306.0
 },
 "ARGSrdRib2E": {
-"triangles": 712,
+"triangles": 1032,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 157.9,
--1.3,
+-0.4,
 197.0
 ],
-"radius": 317.2
+"radius": 316.9
 },
 "ARGSrdRib2W": {
-"triangles": 568,
+"triangles": 776,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -158.4,
--1.3,
+0.1,
 197.4
 ],
-"radius": 317.9
+"radius": 317.6
 },
 "ARGSrdRib3E": {
-"triangles": 568,
+"triangles": 776,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 158.8,
--1.3,
+0.5,
 197.2
 ],
-"radius": 318.1
+"radius": 317.9
 },
 "ARGSrdRib3W": {
-"triangles": 712,
+"triangles": 1032,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -158.3,
--1.3,
+0.7,
 197.5
 ],
-"radius": 317.9
+"radius": 317.7
 },
 "ARGSrdRib4E": {
-"triangles": 692,
+"triangles": 1012,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 145.7,
--1.3,
-178.8
+-0.7,
+181.8
 ],
-"radius": 295.4
+"radius": 297.7
 },
 "ARGSrdRib4W": {
-"triangles": 692,
+"triangles": 1012,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -146.2,
--1.3,
-179.3
+0.2,
+181.6
 ],
-"radius": 296.2
+"radius": 298.0
 },
 "ARGSrdRib5E": {
-"triangles": 672,
+"triangles": 992,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 127.7,
--1.3,
-152.4
+0.4,
+154.6
 ],
-"radius": 263.7
+"radius": 265.2
 },
 "ARGSrdRib5W": {
-"triangles": 528,
+"triangles": 736,
 "sheets": [
 "SrReed",
 "SrSkull"
 ],
 "middle": [
 -127.4,
--1.3,
+-0.9,
 152.4
 ],
-"radius": 263.3
+"radius": 263.0
 },
 "ARGSrdRingProps": {
 "triangles": 264,
@@ -8012,16 +7998,16 @@
 "radius": 43.2
 },
 "ARGSrdSeatBone": {
-"triangles": 2189,
+"triangles": 1092,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
--0.0,
-0.2,
-15.5
+-0.4,
+-0.5,
+15.4
 ],
-"radius": 31.5
+"radius": 34.8
 },
 "ARGSrdSeatJoint": {
 "triangles": 688,
@@ -8072,21 +8058,21 @@
 "radius": 59.0
 },
 "ARGSrdSeatYard": {
-"triangles": 622,
+"triangles": 520,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
 -0.3,
-0.1,
-15.5
+0.3,
+15.4
 ],
-"radius": 31.4
+"radius": 33.3
 },
 "ARGSrdShaftRim": {
 "triangles": 1248,
 "sheets": [
-"SrChar"
+"SrDark"
 ],
 "middle": [
 0.0,
@@ -8187,9 +8173,10 @@
 "radius": 201.8
 },
 "ARGSrdSkiff": {
-"triangles": 1992,
+"triangles": 2182,
 "sheets": [
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -8200,9 +8187,10 @@
 "radius": 182.0
 },
 "ARGSrdSkiff2": {
-"triangles": 1960,
+"triangles": 2172,
 "sheets": [
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -8213,10 +8201,11 @@
 "radius": 161.0
 },
 "ARGSrdSkiff3": {
-"triangles": 2140,
+"triangles": 2330,
 "sheets": [
 "SrDark",
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -8227,10 +8216,11 @@
 "radius": 177.1
 },
 "ARGSrdSkiff4": {
-"triangles": 2122,
+"triangles": 2314,
 "sheets": [
 "SrDark",
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -8241,10 +8231,10 @@
 "radius": 155.6
 },
 "ARGSrdSkull": {
-"triangles": 34378,
+"triangles": 34178,
 "sheets": [
 "SrBeast",
-"SrLit",
+"SrGlass",
 "SrReed",
 "SrSkull"
 ],
@@ -8334,9 +8324,10 @@
 "radius": 343.5
 },
 "ARGSrdSlipBoat": {
-"triangles": 2000,
+"triangles": 2176,
 "sheets": [
 "SrReed",
+"SrWhite",
 "SrWood"
 ],
 "middle": [
@@ -8361,7 +8352,7 @@
 "radius": 137.0
 },
 "ARGSrdSpears0": {
-"triangles": 1969,
+"triangles": 1716,
 "sheets": [
 "SrBeast",
 "SrCloth",
@@ -8370,14 +8361,14 @@
 "SrReed"
 ],
 "middle": [
-990.9,
-861.4,
-131.1
+990.2,
+866.0,
+132.0
 ],
-"radius": 267.3
+"radius": 266.4
 },
 "ARGSrdSpears1": {
-"triangles": 2233,
+"triangles": 2579,
 "sheets": [
 "SrBeast",
 "SrCloth",
@@ -8386,11 +8377,11 @@
 "SrReed"
 ],
 "middle": [
-720.3,
-501.7,
-102.0
+719.2,
+504.5,
+101.8
 ],
-"radius": 304.0
+"radius": 302.3
 },
 "ARGSrdSpears2": {
 "triangles": 2157,
@@ -8402,14 +8393,14 @@
 "SrReed"
 ],
 "middle": [
-705.1,
--13.9,
+702.4,
+-8.7,
 86.0
 ],
-"radius": 299.6
+"radius": 294.5
 },
 "ARGSrdSpears3": {
-"triangles": 1888,
+"triangles": 1753,
 "sheets": [
 "SrBeast",
 "SrCloth",
@@ -8418,47 +8409,47 @@
 "SrReed"
 ],
 "middle": [
-949.5,
--396.7,
-114.5
+962.9,
+-398.1,
+115.3
 ],
-"radius": 272.7
+"radius": 283.0
 },
 "ARGSrdSpine0": {
-"triangles": 1459,
+"triangles": 1390,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-187.7,
-0.2,
-44.1
+189.0,
+-0.2,
+38.5
 ],
-"radius": 215.4
+"radius": 211.4
 },
 "ARGSrdSpine1": {
-"triangles": 1451,
+"triangles": 1390,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-187.9,
+189.0,
 -0.2,
-44.7
+38.1
 ],
-"radius": 215.6
+"radius": 211.6
 },
 "ARGSrdSpine2": {
-"triangles": 1460,
+"triangles": 1390,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-186.8,
--0.1,
-44.1
+189.0,
+-0.2,
+38.1
 ],
-"radius": 215.7
+"radius": 211.6
 },
 "ARGSrdStair12": {
 "triangles": 544,
@@ -8782,40 +8773,40 @@
 "radius": 69.7
 },
 "ARGSrdTail0": {
-"triangles": 581,
+"triangles": 556,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-84.4,
-1.3,
-43.8
+84.0,
+-0.3,
+39.1
 ],
-"radius": 119.9
+"radius": 116.4
 },
 "ARGSrdTail1": {
-"triangles": 580,
+"triangles": 556,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-84.5,
-0.4,
-43.2
+84.0,
+-0.8,
+39.4
 ],
-"radius": 112.6
+"radius": 110.6
 },
 "ARGSrdTail2": {
-"triangles": 584,
+"triangles": 556,
 "sheets": [
 "SrSkull"
 ],
 "middle": [
-84.2,
-0.1,
-43.2
+84.0,
+-0.6,
+40.2
 ],
-"radius": 106.8
+"radius": 104.8
 },
 "ARGSrdTotem0": {
 "triangles": 2068,
@@ -8990,7 +8981,7 @@
 "radius": 156.0
 },
 "ARGSrdTrophyIn": {
-"triangles": 5830,
+"triangles": 5840,
 "sheets": [
 "SrBeast",
 "SrDark",
@@ -9000,9 +8991,9 @@
 "middle": [
 0.0,
 -0.6,
-68.8
+69.3
 ],
-"radius": 124.4
+"radius": 124.8
 },
 "ARGSrdVilla": {
 "triangles": 11434,
@@ -9158,7 +9149,7 @@
 "radius": 329.0
 },
 "ARGSrdWeir0": {
-"triangles": 1356,
+"triangles": 1620,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -9172,7 +9163,7 @@
 "radius": 200.2
 },
 "ARGSrdWeir1": {
-"triangles": 1380,
+"triangles": 1620,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -9180,27 +9171,27 @@
 ],
 "middle": [
 -838.3,
-119.1,
+119.0,
 -69.2
 ],
 "radius": 201.2
 },
 "ARGSrdWeir2": {
-"triangles": 1852,
+"triangles": 2188,
 "sheets": [
 "SrReed",
 "SrWattle",
 "SrWood"
 ],
 "middle": [
-672.0,
--13.5,
+672.1,
+-13.6,
 -69.3
 ],
 "radius": 240.8
 },
 "ARGSrdWeir3": {
-"triangles": 1912,
+"triangles": 2248,
 "sheets": [
 "SrReed",
 "SrWattle",
@@ -9208,18 +9199,17 @@
 ],
 "middle": [
 1050.0,
-41.3,
+41.4,
 -70.2
 ],
 "radius": 251.3
 },
 "ARGSrdWeirHouse": {
-"triangles": 13170,
+"triangles": 21614,
 "sheets": [
 "SrGlass",
 "SrMetal",
 "SrReed",
-"SrWattle",
 "SrWood"
 ],
 "middle": [
@@ -9231,7 +9221,7 @@
 "big": true
 },
 "ARGSrdWeirPool": {
-"triangles": 11984,
+"triangles": 12544,
 "sheets": [
 "SrClay",
 "SrReed",
@@ -9487,16 +9477,16 @@
 "radius": 77.3
 },
 "ARGSrdY_ChainF": {
-"triangles": 2256,
+"triangles": 1056,
 "sheets": [
 "SrMetal"
 ],
 "middle": [
+-0.0,
 0.0,
-0.0,
-75.8
+76.0
 ],
-"radius": 142.6
+"radius": 144.5
 },
 "ARGSrdY_ChimeMaze": {
 "triangles": 330,
@@ -9511,6 +9501,21 @@
 -13.1
 ],
 "radius": 167.3
+},
+"ARGSrdY_Chimney": {
+"triangles": 348,
+"sheets": [
+"SrBrick",
+"SrClay",
+"SrMetal"
+],
+"middle": [
+0.0,
+0.0,
+220.5
+],
+"radius": 268.8,
+"big": true
 },
 "ARGSrdY_ClothA": {
 "triangles": 1712,
@@ -9598,53 +9603,53 @@
 ],
 "radius": 33.5
 },
-"ARGSrdY_CreelA": {
-"triangles": 972,
-"sheets": [
-"SrReed"
-],
-"middle": [
--0.0,
-0.0,
-22.1
-],
-"radius": 31.9
-},
-"ARGSrdY_CreelB": {
-"triangles": 960,
-"sheets": [
-"SrReed"
-],
-"middle": [
-1.5,
-13.0,
-24.8
-],
-"radius": 51.0
-},
 "ARGSrdY_Drift": {
-"triangles": 488,
+"triangles": 354,
 "sheets": [
 "SrWood"
 ],
 "middle": [
-3.5,
--8.0,
-7.8
+23.2,
+11.2,
+9.9
 ],
-"radius": 75.8
+"radius": 97.4
 },
 "ARGSrdY_DriftB": {
-"triangles": 488,
+"triangles": 372,
 "sheets": [
 "SrWood"
 ],
 "middle": [
--11.7,
-6.4,
-7.8
+-6.8,
+-3.7,
+7.9
 ],
-"radius": 88.1
+"radius": 89.0
+},
+"ARGSrdY_DriftW0": {
+"triangles": 354,
+"sheets": [
+"SrWood"
+],
+"middle": [
+-10.9,
+12.7,
+11.3
+],
+"radius": 93.8
+},
+"ARGSrdY_DriftW1": {
+"triangles": 354,
+"sheets": [
+"SrWood"
+],
+"middle": [
+-4.6,
+-12.7,
+9.6
+],
+"radius": 86.1
 },
 "ARGSrdY_EaveA": {
 "triangles": 1088,
@@ -9709,19 +9714,6 @@
 -62.5
 ],
 "radius": 84.9
-},
-"ARGSrdY_FloatHeap": {
-"triangles": 1170,
-"sheets": [
-"SrReed",
-"SrWood"
-],
-"middle": [
--0.7,
-0.4,
-6.1
-],
-"radius": 28.4
 },
 "ARGSrdY_FloatMend": {
 "triangles": 968,
@@ -9799,95 +9791,95 @@
 "radius": 193.8
 },
 "ARGSrdY_Growth0": {
-"triangles": 1272,
+"triangles": 876,
 "sheets": [
 "SrReed",
 "SrWhite"
 ],
 "middle": [
-0.1,
+0.4,
 -0.2,
-5.6
+7.1
 ],
-"radius": 23.8
+"radius": 36.5
 },
 "ARGSrdY_Growth1": {
-"triangles": 1272,
+"triangles": 876,
 "sheets": [
 "SrReed",
 "SrWhite"
 ],
 "middle": [
 0.0,
+0.2,
+7.2
+],
+"radius": 36.8
+},
+"ARGSrdY_Growth2": {
+"triangles": 876,
+"sheets": [
+"SrReed",
+"SrWhite"
+],
+"middle": [
+0.3,
+0.1,
+6.6
+],
+"radius": 36.0
+},
+"ARGSrdY_GrowthB": {
+"triangles": 876,
+"sheets": [
+"SrReed",
+"SrWhite"
+],
+"middle": [
+-0.0,
+-0.1,
+2.4
+],
+"radius": 32.7
+},
+"ARGSrdY_GrowthP0": {
+"triangles": 676,
+"sheets": [
+"SrReed",
+"SrWhite"
+],
+"middle": [
+-0.3,
 -0.0,
 5.0
 ],
-"radius": 24.1
-},
-"ARGSrdY_Growth2": {
-"triangles": 1272,
-"sheets": [
-"SrReed",
-"SrWhite"
-],
-"middle": [
-0.5,
-0.1,
-7.8
-],
-"radius": 22.1
-},
-"ARGSrdY_GrowthB": {
-"triangles": 1272,
-"sheets": [
-"SrReed",
-"SrWhite"
-],
-"middle": [
--0.0,
--0.3,
-0.0
-],
-"radius": 23.4
-},
-"ARGSrdY_GrowthP0": {
-"triangles": 964,
-"sheets": [
-"SrReed",
-"SrWhite"
-],
-"middle": [
--0.3,
--0.4,
-5.9
-],
-"radius": 19.6
+"radius": 33.4
 },
 "ARGSrdY_GrowthP1": {
-"triangles": 964,
-"sheets": [
-"SrReed",
-"SrWhite"
-],
-"middle": [
-0.3,
-0.3,
-3.9
-],
-"radius": 21.1
-},
-"ARGSrdY_GrowthP2": {
-"triangles": 964,
+"triangles": 676,
 "sheets": [
 "SrReed",
 "SrWhite"
 ],
 "middle": [
 0.0,
-0.1,
-3.2
+0.2,
+5.5
 ],
-"radius": 21.7
+"radius": 33.8
+},
+"ARGSrdY_GrowthP2": {
+"triangles": 676,
+"sheets": [
+"SrReed",
+"SrWhite"
+],
+"middle": [
+0.1,
+0.3,
+5.1
+],
+"radius": 33.6
 },
 "ARGSrdY_HangRose": {
 "triangles": 184,
@@ -10036,8 +10028,8 @@
 "ARGSrdY_LadA": {
 "triangles": 1058,
 "sheets": [
-"SrDark",
-"SrReed"
+"SrReed",
+"SrWood"
 ],
 "middle": [
 -0.0,
@@ -10049,8 +10041,8 @@
 "ARGSrdY_LadB": {
 "triangles": 1294,
 "sheets": [
-"SrDark",
-"SrReed"
+"SrReed",
+"SrWood"
 ],
 "middle": [
 -0.0,
@@ -10099,6 +10091,30 @@
 -30.9
 ],
 "radius": 45.7
+},
+"ARGSrdY_LegTie0": {
+"triangles": 288,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.0,
+0.4,
+98.0
+],
+"radius": 20.7
+},
+"ARGSrdY_LegTie1": {
+"triangles": 396,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.0,
+0.4,
+98.0
+],
+"radius": 23.3
 },
 "ARGSrdY_Lit": {
 "triangles": 422,
@@ -10262,7 +10278,7 @@
 "radius": 490.8
 },
 "ARGSrdY_Moulds": {
-"triangles": 1982,
+"triangles": 1870,
 "sheets": [
 "SrBeast",
 "SrDark",
@@ -10599,6 +10615,30 @@
 ],
 "radius": 246.7
 },
+"ARGSrdY_PileTie0": {
+"triangles": 360,
+"sheets": [
+"SrReed"
+],
+"middle": [
+0.0,
+0.4,
+102.2
+],
+"radius": 23.7
+},
+"ARGSrdY_PileTie1": {
+"triangles": 468,
+"sheets": [
+"SrReed"
+],
+"middle": [
+0.0,
+0.4,
+102.2
+],
+"radius": 26.7
+},
 "ARGSrdY_Pipe": {
 "triangles": 1622,
 "sheets": [
@@ -10635,6 +10675,44 @@
 ],
 "radius": 90.5
 },
+"ARGSrdY_PostHank": {
+"triangles": 2108,
+"sheets": [
+"SrReed"
+],
+"middle": [
+13.4,
+-4.7,
+-21.1
+],
+"radius": 32.7
+},
+"ARGSrdY_PostTools": {
+"triangles": 254,
+"sheets": [
+"SrBeast",
+"SrMetal",
+"SrWood"
+],
+"middle": [
+0.0,
+-4.0,
+-13.8
+],
+"radius": 33.0
+},
+"ARGSrdY_PostTrap": {
+"triangles": 1944,
+"sheets": [
+"SrReed"
+],
+"middle": [
+15.1,
+0.0,
+20.7
+],
+"radius": 40.1
+},
 "ARGSrdY_Pot0": {
 "triangles": 156,
 "sheets": [
@@ -10670,19 +10748,6 @@
 4.4
 ],
 "radius": 16.1
-},
-"ARGSrdY_RackFire": {
-"triangles": 648,
-"sheets": [
-"SrDark",
-"SrReed"
-],
-"middle": [
-0.0,
-0.0,
-57.7
-],
-"radius": 110.6
 },
 "ARGSrdY_RackN": {
 "triangles": 704,
@@ -10883,7 +10948,7 @@
 "radius": 60.0
 },
 "ARGSrdY_SpearsRow": {
-"triangles": 923,
+"triangles": 805,
 "sheets": [
 "SrBeast",
 "SrCloth",
@@ -10892,11 +10957,11 @@
 "SrReed"
 ],
 "middle": [
--8.6,
-17.7,
-72.5
+-4.4,
+16.7,
+61.5
 ],
-"radius": 133.3
+"radius": 128.3
 },
 "ARGSrdY_StairHigh": {
 "triangles": 792,
@@ -10958,20 +11023,6 @@
 74.9
 ],
 "radius": 171.0
-},
-"ARGSrdY_SticksB": {
-"triangles": 684,
-"sheets": [
-"SrChar",
-"SrReed",
-"SrWood"
-],
-"middle": [
-0.7,
-1.1,
-36.2
-],
-"radius": 40.3
 },
 "ARGSrdY_Strakes": {
 "triangles": 308,
@@ -11227,6 +11278,42 @@
 ],
 "radius": 71.2
 },
+"ARGSrdY_TrapHung0": {
+"triangles": 1020,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.0,
+-13.2,
+-28.8
+],
+"radius": 39.4
+},
+"ARGSrdY_TrapHung1": {
+"triangles": 1020,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.0,
+-12.5,
+-29.5
+],
+"radius": 39.1
+},
+"ARGSrdY_TrapHung2": {
+"triangles": 1020,
+"sheets": [
+"SrReed"
+],
+"middle": [
+-0.0,
+-13.5,
+-30.2
+],
+"radius": 40.9
+},
 "ARGSrdY_Traps": {
 "triangles": 960,
 "sheets": [
@@ -11238,19 +11325,6 @@
 50.0
 ],
 "radius": 67.9
-},
-"ARGSrdY_Tray": {
-"triangles": 576,
-"sheets": [
-"SrReed",
-"SrWood"
-],
-"middle": [
-0.0,
-0.0,
--31.1
-],
-"radius": 41.1
 },
 "ARGSrdY_Treads": {
 "triangles": 120,
@@ -11265,18 +11339,56 @@
 "radius": 155.6
 },
 "ARGSrdY_TubB": {
-"triangles": 416,
+"triangles": 952,
 "sheets": [
-"SrClay",
 "SrDark",
 "SrMetal"
 ],
 "middle": [
-0.0,
+-0.1,
 0.0,
 19.2
 ],
-"radius": 40.1
+"radius": 38.9
+},
+"ARGSrdY_Tussock0": {
+"triangles": 372,
+"sheets": [
+"SrClay",
+"SrReed"
+],
+"middle": [
+1.3,
+-1.8,
+13.4
+],
+"radius": 74.3
+},
+"ARGSrdY_Tussock1": {
+"triangles": 372,
+"sheets": [
+"SrClay",
+"SrReed"
+],
+"middle": [
+1.4,
+0.1,
+14.1
+],
+"radius": 64.2
+},
+"ARGSrdY_Tussock2": {
+"triangles": 372,
+"sheets": [
+"SrClay",
+"SrReed"
+],
+"middle": [
+1.5,
+-2.8,
+14.2
+],
+"radius": 72.7
 },
 "ARGSrdY_Vent": {
 "triangles": 313,
@@ -11417,19 +11529,17 @@
 "radius": 209.7
 },
 "ARGSrdY_WatchFire": {
-"triangles": 926,
+"triangles": 764,
 "sheets": [
-"SrChar",
-"SrClay",
 "SrDark",
-"SrGlass"
+"SrMetal"
 ],
 "middle": [
+-0.0,
 0.0,
-0.0,
-13.3
+-52.2
 ],
-"radius": 71.9
+"radius": 68.1
 },
 "ARGSrdY_WatchLamp": {
 "triangles": 684,
