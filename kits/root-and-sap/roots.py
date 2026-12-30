@@ -75,9 +75,10 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
             continue
         i = np.arange(a, b+1)
         tt = t+w[i]+.18*np.sin(s[i]*.9+j)
-        p = P[i]+(A[i]*np.cos(tt)[:, None]+B[i]*np.sin(tt)[:, None])*(rad(i, tt)+.02)[:, None]
         rr = r[i].mean()*g.uniform(.12, .22)
-        tube(M, p, [rr*.6, rr, rr*.5], 7, STRAND, state*col*g.uniform(.8, 1.05), tip=False)
+        sink = np.interp(np.arange(len(i)), [0, 2, len(i)-3, len(i)-1], [rr*1.3, 0, 0, rr*1.3])          # it comes out of the wood and goes back into it: cut off on top, it reads as a plank nailed on
+        p = P[i]+(A[i]*np.cos(tt)[:, None]+B[i]*np.sin(tt)[:, None])*(rad(i, tt)+.02-sink)[:, None]
+        tube(M, spline(p, 2*len(p)-1), [rr*.45, rr*.9, rr, rr*.8, rr*.35], 8, STRAND, state*col*g.uniform(.8, 1.05), tip=False)
     if solid:
         for i in range(0, n-1, 2):
             j = min(i+2, n-1)

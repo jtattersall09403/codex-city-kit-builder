@@ -1534,7 +1534,7 @@
 "radius": 27.8
 },
 "ARGRcnKnot": {
-"triangles": 39661,
+"triangles": 38504,
 "sheets": [
 "RooMud",
 "RooSap",
@@ -1543,13 +1543,13 @@
 "middle": [
 -24.5,
 -32.5,
-266.5
+268.0
 ],
-"radius": 816.4,
+"radius": 815.8,
 "big": true
 },
 "ARGRcnKnotFit": {
-"triangles": 20485,
+"triangles": 21393,
 "sheets": [
 "RooFibre",
 "RooLeaf",
@@ -1558,11 +1558,11 @@
 "RooStrand"
 ],
 "middle": [
--441.9,
+-442.8,
 2258.0,
 -18.4
 ],
-"radius": 697.7,
+"radius": 697.1,
 "big": true
 },
 "ARGRcnKnotHair": {
@@ -1578,6 +1578,34 @@
 -32.1
 ],
 "radius": 730.7,
+"big": true
+},
+"ARGRcnKnotMoss": {
+"triangles": 38880,
+"sheets": [
+"SpoFlesh"
+],
+"middle": [
+-433.3,
+2251.4,
+-248.7
+],
+"radius": 605.9,
+"big": true
+},
+"ARGRcnKnotSap": {
+"triangles": 8321,
+"sheets": [
+"RooMud",
+"RooSap",
+"RooStrand"
+],
+"middle": [
+-437.1,
+2279.9,
+24.7
+],
+"radius": 720.3,
 "big": true
 },
 "ARGRcnLamp": {
@@ -1608,7 +1636,7 @@
 "radius": 87.7
 },
 "ARGRcnLedgeSteps": {
-"triangles": 1436,
+"triangles": 1724,
 "sheets": [
 "RooHeart",
 "RooStrand"

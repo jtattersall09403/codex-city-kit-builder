@@ -99,14 +99,14 @@ class Basket:
         lo, hi = [z for z in Z if z > .24*s.h-BAND*.5], [z for z in Z if z < .80*s.h+BAND*.5]
         n = 2*math.pi/s.ribs
         for k in s.hides:
-            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/.055))          # and the seam down its middle, where two skins were joined
-            o_ = np.where(np.arange(len(z)) % 2, .034, -.034)/s.r
-            rk.wand(M, s.at(A[0]+(k+.5)*n+.02*np.sin(z*3+k)+o_, z, np.full(len(z), .044 if inside else .014)*(-1 if inside else 1)), .0060, row="rope", sides=3, col=np.array([.36, .25, .15]))
+            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/.036))          # and the seam down its middle, where two skins were joined
+            o_ = np.where(np.arange(len(z)) % 2, .021, -.021)/s.r
+            rk.wand(M, s.at(A[0]+(k+.5)*n+.02*np.sin(z*3+k)+o_, z, np.full(len(z), .044 if inside else .014)*(-1 if inside else 1)), .0060, row="rope", sides=4, col=np.array([.80, .56, .34]))
             for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):
                 m = int((hi[-1]-lo[0])/.075)
                 z = np.linspace(lo[0]+.03, hi[-1]-.03, m)
                 w = np.where(np.arange(m) % 2, .012, .085)/s.r
-                rk.wand(M, s.at(a+d*w, z, np.where(np.arange(m) % 2, .066, .042 if inside else .012)*(-1 if inside else 1)), .0085, row="rope", sides=3, col=np.array([.46, .32, .19]))
+                rk.wand(M, s.at(a+d*w, z, np.where(np.arange(m) % 2, .066, .042 if inside else .012)*(-1 if inside else 1)), .0085, row="rope", sides=4, col=np.array([.86, .62, .38]))
 
     def withies(s, M, A, inside, door, dh, step=.066):
         """The weave itself: every withy a bent rod that goes before one stake and behind the next, none quite level, of its own thickness and age."""

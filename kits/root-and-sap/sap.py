@@ -49,7 +49,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[0, :, :2] = 1.6*unit(P-c)
     N[1, :, :2] = .9*unit(P-c)
     N[2, :, :2] = .35*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([.22, .30, .40, .44, .46, .47, .47])[:, None], n, 1)[..., None], 3, -1)
+    c_ = np.repeat(np.repeat(np.array([.46, .38, .27, .22, .19, .17, .16])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 

@@ -235,7 +235,7 @@ def sap(N=1024, metres=1.2, seed=95):
     s = (N, N)
     deep, veil = noise(seed, 1, 7, 1.5, shape=s), noise(seed+1, 2, 26, 1.4, stretch=.6, shape=s)
     swirl = np.sin(6*noise(seed+2, 1, 6, 1.8, shape=s)+3*veil)
-    k = np.clip(.55+.18*deep+.14*swirl+.10*veil, 0, 1)
+    k = np.clip(.50+.17*deep+.05*swirl+.07*veil, 0, 1)
     g = np.random.default_rng(seed)
     B, D = np.zeros(s, "f4"), np.zeros(s, "f4")
     for i in range(260):
@@ -248,10 +248,10 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(44, 16, 3), lin(148, 84, 10), k**1.4)
-    C = mix(mix(C, lin(206, 144, 40), B*.55), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(196, 116, 12), k**1.8)*(.16+.60*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
-    h = (.0018*swirl+.0022*B+.0012*veil).astype("f4")
+    C = mix(lin(38, 13, 2), lin(134, 76, 6), k**1.4)
+    C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
+    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**1.8)*(.14+.50*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 

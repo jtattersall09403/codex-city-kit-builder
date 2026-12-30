@@ -405,20 +405,22 @@ def root_road():
     for i in range(3):
         a = i*2.1+.9
         roots.great(M, [(2.3*math.cos(a), 2.3*math.sin(a), -.6), (1.5*math.cos(a+.5), 1.5*math.sin(a+.5), 2.2), (1.4*math.cos(a+1.2), 1.4*math.sin(a+1.2), 4.8), (2.1*math.cos(a+1.8), 2.1*math.sin(a+1.8), 8.2)], [.95, .60, .55, 1.15], rk.LIVE*np.array([.82, .70, .54]), plies=4, twist=.95, seed=i, strands=9, sides=26, n=26, moss=.3)
-    sap.pool(M, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
-    sap.pool(M, sap.blob(-2.6, 3.7, .9, 5), .035)
+    SM = mesh.Mesh()          # the sap, and what creeps over the wall: a model of their own
+    sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
+    sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .035)
     sap.drips(M, [(.8, -1.0, 4.4), (-1.0, .6, 4.4), (2.2, 2.0, 4.0), (3.4, -1.6, 4.5), (3.9, -2.6, 4.5), (-2.6, 3.6, 4.0), (-1.9, 2.6, 4.2)], 2, 1.9, .085)
-    stuck = sap.glaze(M, H.skin, 1.55, 2.25, .03, .42, H.inward, .55, 3)
-    sap.glaze(M, H.skin, -.35, .30, .04, .36, H.inward, .45, 6)
+    stuck = sap.glaze(SM, H.skin, 1.55, 2.25, .03, .42, H.inward, .55, 3)
+    sap.glaze(SM, H.skin, -.35, .30, .04, .36, H.inward, .45, 6)
     W_ = clear_of(ka, .40)          # what creeps over the wall goes round the ways, never over them
-    hang.creepers(M, lambda u, v: (H.skin(W_(u), .10+v*.8), H.inward(W_(u), .10+v*.8)), 30, 21, (.02, .08), rk.LIVE*np.array([.62, .54, .44]), 1., .9, .2)
+    hang.creepers(SM, lambda u, v: (H.skin(W_(u), .10+v*.8), H.inward(W_(u), .10+v*.8)), 30, 21, (.02, .08), rk.LIVE*np.array([.62, .54, .44]), 1., .9, .2)
     Q.append(("Knot", M, kn))
+    r.deco["KnotSap"] = mesh.Mesh().add(SM, tuple(kn), 0.)
     F = r.deco["KnotFit"] = mesh.Mesh()
     G_ = mesh.Mesh()          # moss where the sap's warmth keeps the wood wet, on the roots of the braid and over the floor
     for i in range(3):
         a = i*2.1+.9
         hang.green(G_, [(2.3*math.cos(a), 2.3*math.sin(a), -.6), (1.5*math.cos(a+.5), 1.5*math.sin(a+.5), 2.2), (1.4*math.cos(a+1.2), 1.4*math.sin(a+1.2), 4.8)], [1.0, .66, .6], 44, 30+i, .55, ("mat", "mat", "mat", "trails"), 1.5, (.80, .86, .46), k0=1, k1=3)
-    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), .9, 12) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
+    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), 1.3, 34) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
     HR = r.deco["KnotHair"] = mesh.Mesh()
     hr = mesh.Mesh()
     g7 = rk.rng(77)
@@ -447,13 +449,23 @@ def root_road():
         s_ = rk.unit(np.cross((0, 0, 1.), o_))
         t_ = g8.uniform(.4, .95)
         rk.card(hr, p_+o_*.05-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.74, .82, .42))*g8.uniform(.6, 1.05), bend=.05, out=o_)
+    MS = mesh.Mesh()          # moss over the floor, thick at the feet of the roots and in the lee of the wall, worn through where one walks
+    for i in range(530):
+        q_, b_ = 6.0*math.sqrt(g8.random()), g8.uniform(0, 6.28)
+        x_, y_ = q_*math.cos(b_), q_*math.sin(b_)
+        foot = min(math.hypot(x_-2.3*math.cos(k*2.1+.9), y_-2.3*math.sin(k*2.1+.9)) for k in range(3))
+        if math.hypot(x_-3.6, y_+2.2) < 2.0 or math.hypot(x_+2.6, y_-3.7) < 1.2 or g8.random() > math.exp(-((foot-1.)/1.1)**2)+math.exp(-((6.2-q_)/1.3)**2)+.12:
+            continue
+        for k in range(2):
+            hang.tuft(MS, (x_+g8.normal(0, .12), y_+g8.normal(0, .12), .012), g8.uniform(.05, .11), 5, g8, (.40, .50, .19), spread=1.7, w=.030)
+    r.deco["KnotMoss"] = mesh.Mesh().add(MS, tuple(kn), 0.)
     HR.add(hr, tuple(kn), 0.)
     hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 80, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
     for i, (t, w_) in enumerate(((2.15, 1.8),)):          # the gatherers' screens still stand
         p, e_ = np.array([4.7*math.cos(t), 4.7*math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
         hang.zigzag(G_, p-e_*w_/2, p+e_*w_/2, .10, 1.72, ("straw", "brown", "straw", "brown"), .07, 7, 3+i)
         r.sol.append(axis_box((*(kn[:2]+p), kn[2]+.9), (w_, .16, 1.8), t+S))
-    for i, (x, y) in enumerate(((1.75, -2.35), (-1.55, 2.75), (2.85, 1.0), (4.9, -3.7))):          # cups set where it falls
+    for i, (x, y) in enumerate(((1.75, -2.35), (-.35, -2.85), (2.85, 1.0), (4.9, -3.7))):          # cups set where it falls
         r.stand(f"cup-{i}", held("bowl")[0], "a bowl set where the sap falls", np.array([x, y, .04])+kn, i*1.3, "the gatherers' own, to be taken")
     for i, (x, y, r_) in enumerate(((2.3, -3.6, .42), (1.4, -4.6, .30), (4.9, -.9, .36), (-.6, -3.9, .34), (-3.9, -1.6, .38), (.2, 4.9, .34), (3.3, 3.6, .30))):          # where it has dripped and gathered, a pool in every hollow of the floor
         sap.pool(G_, sap.blob(x, y, r_, 20+i, 1.5, i*.9), .02)
@@ -514,7 +526,7 @@ def root_road():
     for i, (u, v, name, want) in enumerate(((.30, .42, "iron dagger", "a dagger set fast in the sap"), (.55, .60, "basket", "a gatherer's basket set fast in the sap"), (.72, .38, "skull", "a skull behind the sap"), (.45, .25, "lantern", "a lantern that went under"))):
         r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, -.05)+kn, i*1.2, "things set fast in the wall of sap")
     r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.05, -.95, 1.35])+kn, .8, "what the leader came for")
-    for i, (p, rad, st) in enumerate((((3.6, -2.2, 1.9), 7.0, .80), ((-2.6, 3.7, 1.7), 5.0, .6), ((-2.0, 3.0, 2.6), 5.0, .45), ((3.6, 1.2, 2.4), 5.5, .4), ((.2, -.2, 5.6), 6.0, .55))):
+    for i, (p, rad, st) in enumerate((((2.9, -1.4, 3.2), 8.0, .95), ((-2.4, 3.2, 3.0), 6.5, .75), ((-2.0, 3.0, 2.6), 5.0, .45), ((3.6, 1.2, 2.4), 5.5, .4), ((.2, -.2, 5.6), 6.0, .55))):
         r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .72, .36], st*.85, "light in the sap itself")
     sap.pool(f.M, sap.blob(.9, -1.0, .55, 8), .03)
     r.glow("fork", fc+(.9, -1., 1.9), 6.0, [1., .64, .28], .6, "a pool at the fork")
