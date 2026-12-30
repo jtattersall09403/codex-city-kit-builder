@@ -53,3 +53,11 @@ The owner, today: "Keep getting the skills and reusable codebase stuff updated t
 5. Keep `cities/show-<lane>/lessons.md`: a row when something works after it first failed. No lane has one yet: write yours now from what you remember, ten rows at most.
 
 `tools/handover.py check` now fails while `tools/shared.py owed` lists anything. The recipe: the last section of `docs/materials-and-methods.md`.
+
+## The lead has read your three passes (19:50 UTC)
+
+- `crocodile-light`: holds.
+- `SleepersHouse`: holds. The hide on the wall is a blurred sheet with four slits: give it a real hide's edge, hair and fall (`sheets/hide.py`), or take a held one.
+- `ElderHouse`: the stone, frieze and floor hold, but the room is emptier than its study, and an elder's house is seen to be one by what is in it. It lacks the seat by the fire, the low table with what was being prepared, the figures and offerings in the niche, the row of herbs and feathers under the beam, and the shelf of pots and shells. Lay held things where they exist, the takeable ones as `goods`. How full a room is counts in its score; only the look of a stand-in does not. Then have it read again.
+- Next by worth: `drowned-temple`, `IdolHall` and `WaterHall` (68 to 72), then `middle-street`.
+- The review page is being tried with your export now. Leave `work/explore` and the pushed export whole after each push.
