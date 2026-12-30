@@ -1,0 +1,187 @@
+{
+ "leave": "the hanging trade sign: the owner adds signs himself",
+ "study_sha": "921599968209ebafdd3f245aa020e62b969447076cc8454b14ed966af8726c4b",
+ "renders": [
+  "sawn-street-1.jpg",
+  "sawn-street-3.jpg"
+ ],
+ "renders_sha": [
+  "84e2c5328baa95ca5ccde3c2ddb91b3f0351be6c4c351da5e7efc8e44d4da2f3",
+  "e9621fb1c9e1abab72317abb0db1149f43e0daf46d0586dc8055f5b0982e1637"
+ ],
+ "whole": {
+  "says": "study richer: deep wavy planks, leafy ivy and fern on wales, muddy rutted street with grass, tool-filled yard; ours flat ruled planking, bare sand, sparse props",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plank top wall with rail cap, hanging ivy, moss tufts",
+   "ours": [
+    0,
+    0,
+    2.2,
+    3.3
+   ],
+   "render": 1,
+   "there": "plank wall, rail, hanging blade tufts",
+   "says": "planks flat ruled boards with uniform dots, no depth; growth is flat blade strips, not leafy ivy; no moss",
+   "score": 68
+  },
+  {
+   "square": "A2",
+   "shows": "plank wall corner post, side wall, ivy, moss",
+   "ours": [
+    2,
+    0,
+    4.6,
+    3.3
+   ],
+   "render": 1,
+   "there": "corner post, side wall, hanging blades",
+   "says": "same flat planking; growth is a comb of blades; no moss or fern",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "hull edge post and gallery overhang (tree not counted)",
+   "ours": [
+    6.3,
+    1,
+    7.7,
+    3.6
+   ],
+   "render": 1,
+   "there": "post, gallery with sign, hull edge",
+   "says": "gallery and post well built, close to study; planks a little flatter",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "top wall with vines, hung cloth patch, patch planks",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "top wall, rail, blade tufts, shore head",
+   "says": "flat planking; no hung cloth or patch planks, blade tufts repeat",
+   "score": 63
+  },
+  {
+   "square": "B1",
+   "shows": "square ports with propped lids, wales, hung cloth, patches",
+   "ours": [
+    0,
+    3.3,
+    2.7,
+    6.3
+   ],
+   "render": 1,
+   "there": "two lidded windows, oars, wale",
+   "says": "lids good; planking flat, no patches or hung cloth, window a flat amber card, little weathering",
+   "score": 68
+  },
+  {
+   "square": "B2",
+   "shows": "fern on wale, hull corner, door, windows, awning, lamp, steps",
+   "ours": [
+    2.3,
+    3,
+    5,
+    6.8
+   ],
+   "render": 1,
+   "there": "corner, side windows, awning, lamp, shore",
+   "says": "side face, windows and lamp close; no fern or moss on wale, planks flat",
+   "score": 78
+  },
+  {
+   "square": "B3",
+   "shows": "cut hull bay with hung tools, anvil, bellows, grindstone",
+   "ours": [
+    2.6,
+    2.4,
+    6,
+    7.4
+   ],
+   "render": 2,
+   "there": "open hull bay with forge, hood, fire, bench, barrel",
+   "says": "rich in form and depth; no wall-hung tools or anvil seen, bench thin",
+   "score": 85
+  },
+  {
+   "square": "B4",
+   "shows": "curved hull planking, wale, two shores",
+   "ours": [
+    7.3,
+    3.5,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "lower hull, wale, hanging tufts, shore poles",
+   "says": "hull falls to a dark featureless surface with no plank relief or wear; shores are round poles without squared foot blocks",
+   "score": 58
+  },
+  {
+   "square": "C1",
+   "shows": "work bench with tools, plank stack, grass, fern",
+   "ours": [
+    0,
+    6.8,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "plank bench, plank stack on bearers, bare sand",
+   "says": "stack built well; bench top empty of tools; bare flat ground with no grass at the pieces",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "stacked crates, barrel, planks, wheel ruts",
+   "ours": [
+    5,
+    6.8,
+    7.9,
+    9.6
+   ],
+   "render": 2,
+   "there": "crates, two barrels, rope coil",
+   "says": "barrels have printed speckle skin and no staves; crates thin; flat sand without ruts",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "rope coil, trestle bench with tools, tub, grindstone, ruts",
+   "ours": [
+    3.3,
+    6.8,
+    6.6,
+    9.4
+   ],
+   "render": 1,
+   "there": "two trestles, rope coil, jars",
+   "says": "rope coil looks a ribbed hose; trestles bare of tools, no tub or grindstone here; flat ground",
+   "score": 62
+  },
+  {
+   "square": "C4",
+   "shows": "shores, planted tub, ferns at the hull",
+   "ours": [
+    7.6,
+    6,
+    10,
+    9.4
+   ],
+   "render": 1,
+   "there": "two round shores, barrel, sand",
+   "says": "shores bare poles on flat sand; no planted tub, little growth at hull foot",
+   "score": 45
+  }
+ ],
+ "whole_sha": "d7616005aed3815c6894862a073207e6bd7489ab381c69b60b1e7db41df8623b"
+}

@@ -4,7 +4,7 @@ who live by boats. Every call returns a Mesh in metres; `sideshelf` returns its 
 A room's own numbers come from `back(x, h)`: how far the lining stands from her middle line at x and at the height h over the floor.
 """
 from wt_parts import *  # noqa: F401,F403
-from wt_parts import BR, D, F, FE, G, GD, N, O, NET, WEED, SALTW, TARW, arr, Z, timber, plank, loft
+from wt_parts import BR, D, F, FE, G, GD, GL, N, O, NET, WEED, SALTW, TARW, arr, Z, timber, plank, loft
 import math
 import numpy as np
 
@@ -62,7 +62,7 @@ def curtain(P, a, b, drop=1.6, row=None, open=0., seed=0, up=0., folds=.24, deep
         if up: q = e+u*s*.04; craft.rope(m, [q-Z*.03, q+Z*up], .012, P.fibre, sides=4, tail=False); craft.turns(m, q, u, .06, .06, 3, .011, P.fibre); eye(m, q+Z*(up+.09), (0, 0, -1), s=.8)
         else: timber(m, e+u*s*.03-n*.0-Z*.07, e+u*s*.03+Z*.07, .06, .07, P.trim, seed=2, arris=.006)
     # no two folds alike; a turned hem, its stitching a dark line
-    w = L*(1-open)-.06; k = max(6, round(w/.055)); S = np.linspace(.03, .03+w, k+1); waves = folds*(1-.45*open); v = S+waves*(.34*np.sin(S*2.3+seed)+.16*np.sin(S*5.9+3*seed)); f = deep*(1+.5*open)*(.62+.38*np.sin(S*1.7+2*seed))*(np.sin(v*math.tau/waves+seed)+.34*np.sin(v*math.tau/waves*.47+2*seed)); T_ = np.r_[0, .03, .22, .45, .68, 1-.10/drop, 1-.075/drop, 1]; foot = .025*np.sin(S*7+seed)+g.normal(0, .006, k+1); W = np.array([[a+u*(s+.02*math.sin(t*3+s*5))+n*(q*(.45+.65*t)+lean*t)-Z*(.055+.022*abs(math.sin(s*math.pi/waves))*(1-t)+t*(drop+(e if t == 1 else 0))) for s, q, e in zip(S, f, foot)] for t in T_])
+    w = L*(1-open)-.06; k = max(6, round(w/.055)); S = np.linspace(.03, .03+w, k+1); waves = folds*(1-.45*open); v = S+waves*(.55*np.sin(S*2.3+seed)+.30*np.sin(S*5.1+3*seed)); f = deep*(1+.5*open)*(.62+.38*np.sin(S*1.7+2*seed))*(np.sin(v*math.tau/waves+seed)+.34*np.sin(v*math.tau/waves*.47+2*seed)); T_ = np.r_[0, .03, .22, .45, .68, 1-.10/drop, 1-.075/drop, 1]; foot = .025*np.sin(S*7+seed)+g.normal(0, .006, k+1); W = np.array([[a+u*(s+.02*math.sin(t*3+s*5))+n*(q*(.45+.65*t)+lean*t)-Z*(.055+.022*abs(math.sin(s*math.pi/waves))*(1-t)+t*(drop+(e if t == 1 else 0))) for s, q, e in zip(S, f, foot)] for t in T_])
     wear = 1-(.0 if not solid else 1.)*np.clip(.16*np.sin(S[None]*1.9+3*T_[:, None]+seed)*np.sin(S[None]*.7-seed)+.30*np.clip(T_[:, None]-.62, 0, 1)*(1+.5*np.sin(S[None]*3.3)), 0, .5)          # rain at the head, mud at the foot
     grid_cloth(m, W, row, wear*(np.clip(.86+2.6*f, .55, 1.04))[None]*np.array([.70, .96, 1, 1, .97, .90, .58, .92])[:, None], g.random(), 1. if row in ('red', 'canvas', 'tarred') else 1., flip=True)
 
@@ -178,9 +178,17 @@ def grating(P, l=1.5, w=1.1):
     return m
 
 
+def staves(m, prof, st, n=14, seed=0):
+    """A cooper's work: n staves on end, the grain running up each, a dark joint between, no two of one tone."""
+    g = np.random.default_rng(seed+31); H = arr(*[q[0] for q in prof]); R_ = arr(*[q[1] for q in prof])
+    for i in range(n):
+        a, b = i*math.tau/n, (i+1)*math.tau/n; w = (b-a)*.13; A = ((a, .985), (a+w, 1.), (b-w, 1.), (b, .985)); u0, row, t = g.random(), f'board{int(g.integers(4))}', g.uniform(.66, .98); W = [[(r*k*math.cos(q), r*k*math.sin(q), h) for h, r in zip(H, R_)] for q, k in A]
+        m.grid(st.mat, W, np.stack(np.broadcast_arrays((u0+H/st.metres)[None], st.v(row, arr(.10, .25, .75, .90))[:, None]), -1), t*arr(.38, .95, 1., .42)[:, None]*np.ones((4, len(H))), True, flip=True)
+
+
 def keg(P, h=.72, r=.27, lying=False, seed=0, tap=False):
     """A small cask of ship's oak in iron hoops, standing on its head, or lying along x with its bilge on z = 0."""
-    m = Mesh(); q = Mesh(); prof = [(0, r*.84), (h*.12, r*.90), (h*.3, r*.98), (h*.5, r), (h*.7, r*.98), (h*.88, r*.90), (h, r*.84)]; craft.turned(q, (0, 0, 0), Z, prof, O, f'board{seed % 4}', 14, col=.82, cap=False); R = lambda z: np.interp(z, *zip(*prof))
+    m = Mesh(); q = Mesh(); prof = [(0, r*.84), (h*.12, r*.90), (h*.3, r*.98), (h*.5, r), (h*.7, r*.98), (h*.88, r*.90), (h, r*.84)]; staves(q, prof, O, 14, seed); R = lambda z: np.interp(z, *zip(*prof))
     for z in (.045*h, .27*h, .73*h, .955*h): craft.turned(q, (0, 0, z-.014), Z, [(0, R(z)+.001), (.003, R(z)+.007), (.025, R(z)+.007), (.028, R(z)+.001)], P.metal, 'strap', 14, cap=False)
     for z, s in ((h-.035, 1), (.035, -1)): A = np.linspace(0, math.tau, 13)[:-1]; pts = [(r*.82*math.cos(a), r*.82*math.sin(a), z) for a in A]; m2 = [(.2+p[0]/2, float(O.v('beam1', .5+p[1]/(2*r)*.9))) for p in pts]; q.poly(O.mat, pts if s > 0 else pts[::-1], m2 if s > 0 else m2[::-1], .72)
     if tap: craft.turned(q, (r*.0, .10, h-.03), Z, [(0, .02), (.08, .018), (.09, .028), (.12, .02)], O, 'edge', 6)
@@ -242,6 +250,33 @@ def barnacles(m, at, seed=0, n=260, size=(.009, .026), clump=.085):
     return m
 
 
+def growth(m, at, seed=0, n=40, big=.16):
+    """The mat that the sea leaves on a hull: short weed pressed to the planks, dense at its middle, shell among it. at(g) -> (point, normal)."""
+    g = np.random.default_rng(seed+5)
+    for i in range(n):
+        c, nr = at(g); c, nr = np.asarray(c, float), craft.unit(np.asarray(nr, float)); u = craft.unit(np.cross(nr, Z)); v = np.cross(nr, u); v = v if v[2] > 0 else -v; s = big*g.uniform(.6, 1.6); tone = np.array(((.075, .10, .045), (.10, .10, .05), (.06, .075, .04))[int(g.integers(3))])
+        for _ in range(int(9+80*s)):
+            p = c+u*g.normal(0, s)+v*g.normal(0, s*.45); d = -v*g.uniform(.6, 1.)+u*g.normal(0, .55); l = g.uniform(.05, .17); ribbon(m, [p+nr*.004, p+d*l*.5+nr*g.uniform(.012, .030), p+d*l+nr*.008], g.uniform(.016, .034), nr, tone*g.uniform(.6, 1.4), g.random(), both=False)
+    barnacles(m, at, seed+1, n*14, (.008, .022), .07); return m
+
+
+def hangcoil(m, p, n, P, r=.26, seed=0):
+    """A coil of line hung over a pin on her side at p, n out of the planks."""
+    g = np.random.default_rng(seed); p, n = np.asarray(p, float), craft.unit(np.asarray(n, float)); u = craft.unit(np.cross(Z, n)); craft.turned(m, p-n*.03, n, [(0, .028), (.16, .022), (.17, .032), (.20, .026)], P.trim, 'beam1', 7)
+    for k in range(5): e = 1+.09*g.normal(); A = np.linspace(0, math.tau, 13); craft.rope(m, [p+n*(.05+.024*k)+u*r*.62*e*math.sin(a)+Z*(-r*1.35*e*(1-math.cos(a))+.02) for a in A], .017, P.fibre, sides=5, tail=False)
+    craft.turns(m, p+n*.10-Z*r*.6, Z, .17, .12, 4, .015, P.fibre)
+
+
+def bale(P, w=.95, d=.6, h=.5, row='tarred', seed=0):
+    """A bale of hides or cloth corded for the hold, too big for one back: slumped, creased, its cords biting in."""
+    m = Mesh(); g = np.random.default_rng(seed); nx, na = 13, 17; A = np.linspace(0, math.tau, na); X = np.linspace(-1, 1, nx); sq = lambda q: math.copysign(abs(q)**.45, q); cord = np.array([min(abs(x-q) for q in (-.5, .5)) for x in X]); rows_ = []
+    for x, c in zip(X, cord): k = (1-abs(x)**7*.30)*(1-.10*math.exp(-(c/.07)**2)); rows_.append([(x*w/2, sq(math.cos(a))*d/2*k*(1+.035*math.sin(3*a+x*4+seed)), h/2+sq(math.sin(a))*h/2*k*(1+.05*math.sin(5*a-x*6+seed)*(math.sin(a) > -.5))) for a in A])
+    grid_cloth(m, np.transpose(np.array(rows_), (1, 0, 2)), row, (.80+.16*np.sin(A*5+seed))[:, None]*(.72+.28*np.clip(cord/.12, 0, 1))[None], g.random(), 1.6, flip=False)
+    for e, i in ((-1, 0), (1, nx-1)): Q = np.array(rows_[i])[:-1]; Q = Q if e > 0 else Q[::-1]; m.poly(D.mat, Q, [(.2+p[1]/3, float(D.v(row, .5+p[2]*.2-.1))) for p in Q], .72)
+    for q in (-.5, .5): i = int(np.argmin(np.abs(X-q))); craft.rope(m, [np.array(p)*[1, 1.012, 1.012] for p in rows_[i]], .013, P.fibre, sides=5, tail=False)
+    craft.rope(m, [(-w*.49, -d*.0, h*.99), (-w*.2, .02, h*1.0), (w*.2, -.02, h*1.0), (w*.49, 0, h*.99)], .013, P.fibre, sides=5, tail=False); m.solid((0, 0, h/2), (w, d, h)); return m
+
+
 def patch(m, L, P, x, q, side, w=1.1, rows=3, seed=0, wood=None):
     """Planks nailed over a hole: unlike lengths, a pin in every corner."""
     g = np.random.default_rng(seed); st = wood or (O if P.hull is TARW else TARW); step = .245/(L.D+L.B*.38)
@@ -286,10 +321,10 @@ def wrack(ground, xs, seed=0, w=.9, stuff=1.):
     m = Mesh(); g = np.random.default_rng(seed); P_ = [np.asarray(p, float) for p in xs]
     for a, b in zip(P_, P_[1:]):
         L = np.linalg.norm(b-a); u = (b-a)/L; v = arr(-u[1], u[0])
-        for _ in range(int(L*4.5*stuff)):          # heaps of strap weed, brown and wet, thrown one over another
+        for _ in range(int(L*5.2*stuff)):          # heaps of strap weed, brown and wet, thrown one over another
             c = a+u*g.uniform(0, L)+v*g.normal(0, w*.26); big = g.uniform(.14, .34); tone = np.array(((.24, .15, .08), (.17, .16, .07), (.13, .10, .06))[int(g.integers(3))])
             for _ in range(int(8+21*big)):
-                t = math.atan2(u[1], u[0])*(g.random() < .5)+g.uniform(0, 6.28); q = c+v*g.normal(0, big*.5)+u*g.normal(0, big*.8); ln = g.uniform(.18, .5); bend = g.normal(0, 1.6); wd = g.uniform(.016, .036); hh = .32*big*math.exp(-((q-c) @ (q-c))/(big*big))*g.uniform(.3, 1); line = [q]
+                t = math.atan2(u[1], u[0])*(g.random() < .5)+g.uniform(0, 6.28); q = c+v*g.normal(0, big*.5)+u*g.normal(0, big*.8); ln = g.uniform(.18, .5); bend = g.normal(0, 1.6); wd = g.uniform(.016, .036); hh = .55*big*math.exp(-((q-c) @ (q-c))/(big*big))*g.uniform(.3, 1); line = [q]
                 for k in range(5): t += bend/5+g.normal(0, .35); line.append(line[-1]+arr(math.cos(t), math.sin(t))*ln/5)
                 ribbon(m, [(*p, ground(*p)+.012+hh*(1-k/5)**.8+.012*g.random()) for k, p in enumerate(line)], wd, (0, 0, 1), tone*g.uniform(.6, 1.25), g.random(), both=False)
         for _ in range(int(L*1.6*stuff)):
@@ -298,10 +333,14 @@ def wrack(ground, xs, seed=0, w=.9, stuff=1.):
 
 
 def branch(seed=0, l=2.6, r=.11):
-    """A driftwood limb, forked, half sunk: along x."""
-    m = Mesh(); g = np.random.default_rng(seed); C = craft.smooth_path([(-l/2, 0, -.02), (-l*.2, g.uniform(-.2, .2), .16), (l*.15, g.uniform(-.2, .3), .10), (l/2, g.uniform(-.3, .3), .28)], .3); craft.bent(m, C, r*2, r*1.8, SALTW, 'beam0', arris=r*.6, taper=.35, col=1.05)
-    for f, s in ((.45, 1), (.7, -1)): a = np.asarray(C[int(f*len(C))]); craft.bent(m, [a, a+arr(.35, s*.3, .22), a+arr(.75, s*.42, .30)], r, r*.9, SALTW, 'beam1', arris=r*.3, taper=.3, col=1.)
-    m.hull([p+arr(0, q, w) for p in C[::3] for q in (-r, r) for w in (-r, r)]); return m
+    """A driftwood limb, bark gone, forked and knotted, half sunk: along x."""
+    m = Mesh(); g = np.random.default_rng(seed)
+    def limb(A, r0, r1, k):
+        C = np.array(craft.smooth_path(A, .14)); t = np.linspace(0, 1, len(C)); C[1:-1] += g.normal(0, r0*.10, (len(C)-2, 3)); W = (r0+(r1-r0)*t)*(1+.12*np.sin(t*17+k)+.10*g.normal(size=len(C))); W[-1] = r1*.3; loft(m, SALTW, C, W, W*g.uniform(.8, 1.), (0, 0, 1), 8, 'beam0', np.clip(1.02+.16*np.sin(t*11+k), .7, 1.15)); return C
+    C = limb([(-l/2, 0, -.05), (-l*.25, g.uniform(-.25, .25), .12), (l*.15, g.uniform(-.25, .3), .10), (l*.5, g.uniform(-.35, .35), .30)], r, r*.38, 0)
+    for i, (f, s) in enumerate(((.38, 1), (.58, -1), (.76, 1))): a = C[int(f*(len(C)-1))]; q = g.uniform(.5, 1.); limb([a, a+arr(.22, s*.22, .16)*q, a+arr(.50, s*.40, .22+.1*g.random())*q, a+arr(.80, s*.46, .20)*q], r*.45, r*.10, i+1)
+    for f in g.uniform(.1, .8, 4): a = C[int(f*(len(C)-1))]; u = craft.unit(arr(g.normal(0, .3), g.choice((-1, 1)), g.uniform(.2, 1.))); craft.turned(m, a+u*r*.5, u, [(0, r*.42), (r*.6, r*.26), (r*1.1, r*.18), (r*1.25, r*.04)], SALTW, 'end', 6)
+    m.hull([p+arr(0, q, w) for p in C[::4] for q in (-r, r) for w in (-r, r)]); return m
 
 
 def sawhorse(P, l=1.0, h=.72):
@@ -312,5 +351,5 @@ def sawhorse(P, l=1.0, h=.72):
 
 def tub(P, r=.34, h=.38, fill=None, seed=0):
     """Half a cask: a wash tub, a quench tub or, filled with earth, a bed for a fern. fill: a colour or None."""
-    m = Mesh(); craft.turned(m, (0, 0, 0), Z, [(0, r*.86), (h*.5, r*.95), (h, r)], O, f'board{seed % 4}', 14, col=.8, cap=False); craft.turned(m, (0, 0, h), (0, 0, -1), [(0, r), (.002, r-.03), (h*.4, r-.05)], O, 'edge', 14, col=.6, cap=False); [craft.turned(m, (0, 0, z), Z, [(0, r*.86+z/h*r*.14+.002), (.004, r*.87+z/h*r*.14+.008), (.036, r*.87+z/h*r*.14+.008), (.04, r*.87+z/h*r*.14+.002)], P.metal, 'strap', 14, cap=False) for z in (.05, h-.10)]
+    m = Mesh(); staves(m, [(0, r*.86), (h*.5, r*.95), (h, r)], O, 14, seed); craft.turned(m, (0, 0, h), (0, 0, -1), [(0, r), (.002, r-.03), (h*.4, r-.05)], O, 'edge', 14, col=.6, cap=False); [craft.turned(m, (0, 0, z), Z, [(0, r*.86+z/h*r*.14+.002), (.004, r*.87+z/h*r*.14+.008), (.036, r*.87+z/h*r*.14+.008), (.04, r*.87+z/h*r*.14+.002)], P.metal, 'strap', 14, cap=False) for z in (.05, h-.10)]
     A = np.arange(12)*math.tau/12; c = fill if fill is not None else (.10, .12, .11); m.poly(O.mat, [((r-.045)*math.cos(a), (r-.045)*math.sin(a), h*.78) for a in A], [(.1+.1*math.cos(a), float(O.v('edge', .5))) for a in A], np.array(c)); m.solid((0, 0, h/2), (2*r, 2*r, h)); return m

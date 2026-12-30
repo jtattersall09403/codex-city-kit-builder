@@ -1,0 +1,172 @@
+{
+ "leave": "the second half of the street is left as built, so that boats can lie along it",
+ "study_sha": "20746d002c97ba2e3805ed3f7fb1bf1653d3c76d444543ee3299ccd7321adcb6",
+ "renders": [
+  "freebooters-berth-1.jpg",
+  "freebooters-berth-2.jpg"
+ ],
+ "renders_sha": [
+  "0175b48d531bda25f367763f571c88b324ab95fd1cf3894c28127d7ae3938422",
+  "24bba055cd848a89b74298a0ac561a353372a0abc2ab40d02f4f393e3270cbe2"
+ ],
+ "whole": {
+  "says": "Same ship, jetty and boats; study richer: carving in relief, red strake, hull fittings, growth, cargo on the jetty; our hull side is a dark flat wall over a bare pale bank",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "carved stern crest with painted scrolls and shells, turned pegs, stern lantern, name board",
+   "ours": [
+    1,
+    0,
+    2.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "crest with shells, small scroll hooks, pegs, lantern, name board",
+   "says": "study richer: deep interlaced carving; ours small flat hooks and flat fans on plain planks, name board clipped by shadow",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "upper hull planking with rail cap, shrouds with ratlines, deadeyes and channel, ropes",
+   "ours": [
+    2.6,
+    0,
+    5,
+    3.6
+   ],
+   "render": 1,
+   "there": "dark hull side, striped sail, one shroud ladder",
+   "says": "study richer: rail cap, deadeyes, channel, many ropes; ours a flat dark plank wall",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "mast with coopered top, yards with furled sails, stays and ratlines",
+   "ours": [
+    4.4,
+    0,
+    6.4,
+    3.8
+   ],
+   "render": 1,
+   "there": "mast, coopered top, yard with rolled sail, shrouds",
+   "says": "study richer: full furled sails with folds and more rigging; ours a thin striped roll",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "sky only",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "sky only, not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "lit stern windows with carved posts, turned balustrade gallery",
+   "ours": [
+    1.1,
+    3.6,
+    2.9,
+    6.6
+   ],
+   "render": 1,
+   "there": "stern windows, railed gallery on brackets",
+   "says": "study richer: carved posts, glazing bars with warm depth, turned balusters; ours flat white panes, plain surrounds",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "hull side with red strake, netted fenders on ropes, port lids, lantern post, shore braces, wicker traps, weed",
+   "ours": [
+    3,
+    3.6,
+    5.6,
+    7
+   ],
+   "render": 1,
+   "there": "hull side with lit ports, two small fenders, braces, lantern post, cask",
+   "says": "study richer: red strake, big netted fenders, rope coils, port lids, traps and weed; ours near black and bare",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "red awning over lit door, stair up the hull, washing line, rails, casks, lantern post",
+   "ours": [
+    3,
+    3,
+    9,
+    7.8
+   ],
+   "render": 2,
+   "there": "striped awning, lit door and windows, stair, rails, sign",
+   "says": "study richer: washing, casks, rope coils and open stair tower; ours door and awning well made, little clutter",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "far trees and water",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "far trees and water, not counted",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "jetty corner: individual planks, braced piles, rope rail, crate and sack, mud under",
+   "ours": [
+    0,
+    6.3,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "jetty corner with planks, braced posts, rope rail",
+   "says": "nearly as well made; no crate or sack, mud bank plain",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "jetty walk: worn planks, joists, pegged braces, rope rail, weed on hull",
+   "ours": [
+    2.5,
+    6,
+    5,
+    9.3
+   ],
+   "render": 1,
+   "there": "jetty walk, posts, rope, two casks",
+   "says": "nearly as well made; study has more plank wear and growth on posts and hull",
+   "score": 82
+  },
+  {
+   "square": "C3",
+   "shows": "clinker rowing boats with ribs and thwarts, barnacled pile, mud bank with debris, jetty piles",
+   "ours": [
+    5,
+    6,
+    8,
+    8.8
+   ],
+   "render": 1,
+   "there": "two boats, piles, chain, bank",
+   "says": "study richer: ribs and thwarts, barnacles, mud with debris; ours boats thin inside, bank smooth",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "water only, edge of a boat",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "water only, not counted",
+   "score": null
+  }
+ ],
+ "whole_sha": "4d7a8c9cff37fc6dd0ad0a78c3c39683b0967b9f9b15faa56fdb92948779a89a"
+}

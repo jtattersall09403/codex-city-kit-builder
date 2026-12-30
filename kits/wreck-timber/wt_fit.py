@@ -6,7 +6,7 @@ Tried first and left: the held bunks and tables of Skyrim and the mods are farm 
 """
 from wt_parts import *  # noqa: F401,F403
 from wt_dress import *  # noqa: F401,F403
-from wt_parts import BR, D, F, FE, G, GD, N, O, NET, SALTW, TARW, arr, Z, timber, plank
+from wt_parts import BR, D, F, FE, G, GD, GL, N, O, NET, SALTW, TARW, arr, Z, timber, plank
 import math
 import numpy as np
 
@@ -56,7 +56,7 @@ def stove(P, pipe=2.6, s=1.):
     R = [(-X, c[1]-Y, t+.10), (X, c[1]-Y, t+.10), (X, c[1]+Y, t+.10), (-X, c[1]+Y, t+.10)]
     for p, q in zip(R, R[1:]+R[:1]): craft.member(b, p, q, .016, .02, I, 'worn', arris=.003)
     craft.turned(b, (X*.45, c[1]+Y*.25, t), Z, [(0, .11), (.05, .10), (pipe*.45, .085), (pipe*.45+.01, .10), (pipe*.45+.05, .10), (pipe*.45+.06, .085), (pipe-t, .085)], I, 'plate', 9, cap=False)
-    b.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array([.62, .50, .44]) if len(P_) else 1.) if False else [rows.__setitem__(i, (V, U, C*np.array([.60, .47, .40]), N_)) for k_, rows in b.parts.items() if k_ == I.mat for i, (V, U, C, N_) in enumerate(rows)]          # fired and rusted
+    b.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array([.62, .50, .44]) if len(P_) else 1.) if False else [rows.__setitem__(i, (V, U, C*np.array([.50, .43, .39]), N_)) for k_, rows in b.parts.items() if k_ == I.mat for i, (V, U, C, N_) in enumerate(rows)]          # fired and rusted
     m.add(b); m.solid(c, (w, d, h+.1)); m.solid((0, -.35*s, .03), (1.24*s, .9*s, .06)); return m
 
 

@@ -1,0 +1,187 @@
+{
+ "leave": "the length of the ramp; ours is steeper and ends at her rail",
+ "study_sha": "4dc546b0a1d59bdeea606c5a0cd606d4f396aebb22cedf8de27c3484b9b526d6",
+ "renders": [
+  "broken-ship-1.jpg",
+  "broken-ship-2.jpg"
+ ],
+ "renders_sha": [
+  "be60ef7d36ab0736844e6176c7eadb48f55a82074cd448144d7902de3377f9c1",
+  "e2d4b480d3beceb9d9f4727605d4f95935b956c4bc422477b47d7735445956fc"
+ ],
+ "whole": {
+  "says": "Hull form, breaks, staging and rocks hold up; study richer: weathering, rust, weed mats and barnacles, textured sand; our hull is uniform brown with stuck-on grass blades",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky, tip of a yard with a rag and shrouds",
+   "ours": [
+    2.2,
+    1.8,
+    3.2,
+    3.9
+   ],
+   "render": 1,
+   "there": "mast, intact striped sail, shrouds",
+   "says": "study richer: ragged cloth and frayed lines; ours a flat clean sail",
+   "score": 80
+  },
+  {
+   "square": "A2",
+   "shows": "mast, yard with torn mossy rags, shrouds with ratlines, weed on a stay",
+   "ours": [
+    2,
+    1.1,
+    5.4,
+    3.9
+   ],
+   "render": 1,
+   "there": "mast, sail, shrouds, stay, broken planks",
+   "says": "study richer: torn rags, moss on the stay; ours clean and flat",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "weathered rail and strakes with ports and rust stains, gangway posts and ropes",
+   "ours": [
+    5,
+    1.4,
+    7.4,
+    4
+   ],
+   "render": 1,
+   "there": "broken strakes, rail, braced gangway",
+   "says": "study a little richer: rust stains and silvered grain; ours timber is uniform",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "bow with carved figurehead, rail, broken planks, gangway",
+   "ours": [
+    7,
+    0,
+    9.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "bow, figurehead, rail, gangway",
+   "says": "study a little richer: bleached wear; figurehead and rail nearly as good",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "stern with carved window bay, hanging crate, weed and rust; far beach",
+   "ours": [
+    1.5,
+    3.6,
+    3.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "plain stern with two port lids, channel, weed strips",
+   "says": "study richer: carved window bay, hanging crate, thick weed and rust; ours flat plank wall, black jagged cuts",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "broken planking with holes and bare ribs, weed and barnacle crust, litter",
+   "ours": [
+    2.8,
+    2.6,
+    5.4,
+    6.4
+   ],
+   "render": 1,
+   "there": "broken planking and ribs with weed strips",
+   "says": "study richer: port frames, rust, weed mats and barnacle crust, litter; ours flat brown",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "hull bottom with thick weed and barnacles on rippled sand, ribs",
+   "ours": [
+    2.8,
+    2,
+    8,
+    8
+   ],
+   "render": 2,
+   "there": "broken hull on smooth sand with grass-blade weed",
+   "says": "study much richer: barnacle and moss crust, hanging mats, rippled sand; ours flat paper blades on clean planks",
+   "score": 45
+  },
+  {
+   "square": "B4",
+   "shows": "grey rock under the bow, gangway posts",
+   "ours": [
+    7.4,
+    4,
+    9.8,
+    7
+   ],
+   "render": 1,
+   "there": "grey rocks, braced gangway legs",
+   "says": "study hardly richer: rocks as good; hull above them barer",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "water with a few sunk timbers",
+   "ours": [
+    1,
+    6.8,
+    3,
+    8
+   ],
+   "render": 1,
+   "there": "sunk timbers and a keg through milky water",
+   "says": "study a little richer: ours timbers are plain angular bars",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "broken timbers, stones, anchor and litter on wet bank",
+   "ours": [
+    2.7,
+    6.4,
+    5,
+    7.8
+   ],
+   "render": 1,
+   "there": "broken frame, keg, dry weed",
+   "says": "study richer: anchor, stones, wet edge; ours frame flat-sided and bank smooth",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "bent driftwood rib, rope coils, sunk wicker trap, textured sand",
+   "ours": [
+    6,
+    6.8,
+    7.4,
+    8.2
+   ],
+   "render": 1,
+   "there": "bent extruded beam, planks, keg",
+   "says": "study richer: grained twisted driftwood, rope coil, wicker trap; ours a jointed square bar",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "rope coils, bowl, rock, post feet, rippled mud",
+   "ours": [
+    7,
+    7,
+    9.8,
+    10
+   ],
+   "render": 1,
+   "there": "trap, beam, small rope coil, grass cards, twigs",
+   "says": "study richer: long rope coils, bowl, rippled mud; ours sand smooth, grass and twigs flat cards",
+   "score": 65
+  }
+ ],
+ "whole_sha": "e491b4b087d67e70d583bb3073f38ccc6ba4d207ac92dab5da9d459d2211f9b4"
+}

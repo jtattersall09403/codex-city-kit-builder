@@ -1,0 +1,187 @@
+{
+ "leave": "the stone-like stove pipe collar",
+ "study_sha": "03fa03c5ae3b2a0713875dc1b654b95a27601a1a61fb4a8dfeab61132277b6a6",
+ "renders": [
+  "keel-beach-5.jpg",
+  "keel-beach-6.jpg"
+ ],
+ "renders_sha": [
+  "45b41d65f6cbc3aa212de80c358edf85b8db62b6f98181782e42b21341e9a93f",
+  "338b88551dc5204d2142dc9b52c91059a3ccae91ed3e43fc29d3210dcbb68fbc"
+ ],
+ "whole": {
+  "says": "Same vault and layout, well ribbed and hung; short in bare floor, thin goods on the shelves, stiff bunk and curtain, flat panes and light that bleaches the timber",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "planked vault with deep adzed ribs in facets, a bowl and jug on the top shelf",
+   "ours": [
+    0.5,
+    0,
+    3.8,
+    3.3
+   ],
+   "render": 1,
+   "there": "faceted ribs and planked vault",
+   "says": "study's ribs are darker, adzed and deeper; ours are smooth pale bars with streaked grain, nearly as deep",
+   "score": 82
+  },
+  {
+   "square": "A2",
+   "shows": "ceiling planks, stringers and ribs, a knotted net on a pole with floats, iron lantern on chain, two small windows",
+   "ours": [
+    3,
+    0,
+    6.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "ribs, stringers, net with floats, lantern, one end window",
+   "says": "close in form; net is a flat even grid without the gathered bag, timbers lack hewn faces",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "net, cork floats, hanging fish and herb bunches under ribbed planking",
+   "ours": [
+    4,
+    0,
+    7.2,
+    4.5
+   ],
+   "render": 1,
+   "there": "net, ribs, planking, lantern, hanging strings",
+   "says": "study richer: heavy cork floats, gathered net and fine fish; ours floats missing and hangings are flat faceted shapes",
+   "score": 68
+  },
+  {
+   "square": "A4",
+   "shows": "rib and planked wall, big iron lamp with flame behind glass, riveted stove pipe, herb bunch",
+   "ours": [
+    7,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "rib, planking, big lamp, pipe",
+   "says": "study richer: lit flame in glass and rusty riveted pipe; ours blank cream panes and a smooth glossy pipe",
+   "score": 74
+  },
+  {
+   "square": "B1",
+   "shows": "full shelves on brackets: glazed pots, woven baskets, bowls, rolled cloth, a tall shelf unit",
+   "ours": [
+    0,
+    1.8,
+    2.8,
+    6.5
+   ],
+   "render": 1,
+   "there": "near shelf rack and far shelf unit",
+   "says": "study far richer: braced shelves full of sorted goods; ours bare planks with stretched grain and a few blob shapes",
+   "score": 48
+  },
+  {
+   "square": "B2",
+   "shows": "end wall with three leaded windows, herbs on a line, barrels, bales, crates, loft bed and ladder, laid table",
+   "ours": [
+    2.8,
+    3.5,
+    6.5,
+    7
+   ],
+   "render": 1,
+   "there": "end wall windows, table, bunks, sacks",
+   "says": "study richer: barrels, bales, crates, loft and ladder, leaded green glass; ours mostly bare wall, flat white panes",
+   "score": 60
+  },
+  {
+   "square": "B3",
+   "shows": "bunks with pillows and blankets, gathered curtain on a ringed pole, window, hung basket, candle and bread",
+   "ours": [
+    4.9,
+    3.9,
+    7.6,
+    7
+   ],
+   "render": 1,
+   "there": "bunk frame with stiff curtain",
+   "says": "study richer: blankets, pillows, tied gathered curtain, window, basket; ours box bunks of plain boards, curtain a row of straight flutes",
+   "score": 62
+  },
+  {
+   "square": "B4",
+   "shows": "planked wall between hewn ribs, rusty pipe, stove top with pans and kettle",
+   "ours": [
+    7.2,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "planked wall, ribs, peg board, stove rail, pipe",
+   "says": "wall and ribs as full as study's with more hung things; pipe smooth and shiny, no kettle or pans",
+   "score": 80
+  },
+  {
+   "square": "C1",
+   "shows": "low shelf with folded blankets, parcels tied with cord, a jar, a fringed woven rug on worn boards",
+   "ours": [
+    0,
+    5.5,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "shelf rack with big pots, chest, floor",
+   "says": "study richer: folded cloth, tied parcels, fringed rug; ours coarse faceted pots, plain rails, no rug",
+   "score": 52
+  },
+  {
+   "square": "C2",
+   "shows": "fringed rugs, two turned stools, heavy table leg, worn floor",
+   "ours": [
+    2.8,
+    6,
+    5.5,
+    10
+   ],
+   "render": 1,
+   "there": "table, two stools, floor",
+   "says": "stools thin sticks under a slab, no rugs; table comparable but slighter",
+   "score": 64
+  },
+  {
+   "square": "C3",
+   "shows": "pegged trestle table, chest with cloth, sack, jar, rugs",
+   "ours": [
+    4.5,
+    5.8,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "table end, bare floor, two jars",
+   "says": "study richer: rugs, chest with cloth, sacks; ours a wide empty floor",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "cast iron stove with door, hinges, latch and feet, stacked split logs, two jars",
+   "ours": [
+    7.2,
+    6,
+    10,
+    9.5
+   ],
+   "render": 1,
+   "there": "stove with door and feet on a plinth, two jars",
+   "says": "study richer: black iron with latch and hinges, pans, kettle, stacked logs; ours reads as hammered foil, no logs or kettle",
+   "score": 62
+  }
+ ],
+ "whole_sha": "51b83876672243e82c84951ba7a455b5f15c72f1ffbd023abf83111a3bf8ca13"
+}

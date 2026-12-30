@@ -1,0 +1,187 @@
+{
+ "leave": "the glowing wall at the end",
+ "study_sha": "1c770e1c095a531f403db28d86e4043ec728f4dde0ea8fd530847bec1d3bc0ea",
+ "renders": [
+  "broken-ship-6.jpg",
+  "broken-ship-8.jpg"
+ ],
+ "renders_sha": [
+  "9e7919b6768829e58420c20d6c7ea85eb218807f00a3da0514a142113971c7d9",
+  "39591ffa5ac4c1c8264c86647c0d7cbbacf5f80086ad4d5f8b9e697f03ef49c9"
+ ],
+ "whole": {
+  "says": "study richer: broken deck over water, shafts and one lamp, sacks, jars, rope, weed and shells; ours intact floor, flat white slots for holes, only casks and crates",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "ribs and planking with lost planks, hung weed, ring and hammock end",
+   "ours": [
+    0,
+    0,
+    2.9,
+    3.3
+   ],
+   "render": 1,
+   "there": "ribs, planking, slot openings, fallen beam, blades",
+   "says": "lost-plank slots are clean flat white bands with straight or spike edges; hung weed scant, no ring",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "torn sling (hammock) on its eyes, lantern, rope, weed",
+   "ours": [
+    7.2,
+    0.7,
+    9.3,
+    5.6
+   ],
+   "render": 2,
+   "there": "hung net with floats on rope",
+   "says": "thin open mesh with white cord, no torn cloth, iron eyes or sag; far plainer than the sling",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "rope swags and hung weed on the bulkhead",
+   "ours": [
+    3.4,
+    0,
+    7.4,
+    3.3
+   ],
+   "render": 1,
+   "there": "bare smooth rope swags and drops",
+   "says": "clean pale new ropes with knob ends, no chain weight or hung weed",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "knee and ribs, rope swags, side planking",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "knee, side planking, net, white gap",
+   "says": "knee and timbers equal; gap edges flat white, ragged hole lacks splinter",
+   "score": 80
+  },
+  {
+   "square": "B1",
+   "shows": "curved ribs on planking, sand edge, weed",
+   "ours": [
+    0,
+    3.3,
+    2.8,
+    6.6
+   ],
+   "render": 1,
+   "there": "ribs on planking, cask, pale blades",
+   "says": "ribs and planks smoother, under heavy shadow; weed is flat tan strips",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "crossed fallen beams over sacks, crates, barrels, jars, rope",
+   "ours": [
+    2.7,
+    3.8,
+    5.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "crossed beams over crates",
+   "says": "beams good though flat-ended with no splinter; no sacks, jars or rope coil beneath",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "beams over barrels, crates, sacks",
+   "ours": [
+    5,
+    4.6,
+    8.2,
+    8
+   ],
+   "render": 1,
+   "there": "casks, crates in a pile",
+   "says": "well filled but only casks and crates; cask skin printed speckle, no sacks or cloth",
+   "score": 72
+  },
+  {
+   "square": "B4",
+   "shows": "ribs on side planking with a ragged hole",
+   "ours": [
+    7.8,
+    3,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "ribs on planking, gap, blade tuft",
+   "says": "ribs good; planks ruled with white seam lines, no ragged hole with splinters",
+   "score": 72
+  },
+  {
+   "square": "C1",
+   "shows": "rippled sand with weed and shells",
+   "ours": [
+    0,
+    6.2,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "rippled sand, flat blade strips, net",
+   "says": "ripples good; weed is flat angular strips, no shells or pebbles",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "broken deck planks over water, sand and weed",
+   "ours": [
+    2.4,
+    6.6,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "intact deck, net, round floats, plank",
+   "says": "no broken deck or splintered ends; floats read as faceted stones; net is a flat lattice",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "barrel on chocks, sack, planks",
+   "ours": [
+    6,
+    7,
+    8.2,
+    9.6
+   ],
+   "render": 1,
+   "there": "lying casks, broken boards",
+   "says": "cask skin printed, no staves in relief; boards square-cut; no chocks or sack",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "rib feet on deck planks",
+   "ours": [
+    7.8,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "rib on deck, crate, cask top",
+   "says": "ribs and deck close; only one rib foot, less depth and wear",
+   "score": 82
+  }
+ ],
+ "whole_sha": "ec310cc4acda481ede40e6057b8018cf9b86c604b01b10364ae3ddd893a99ed6"
+}

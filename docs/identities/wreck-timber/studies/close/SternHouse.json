@@ -1,0 +1,185 @@
+{
+ "leave": "the wooden shutters inside",
+ "study_sha": "94de7a719ffbf30fdf826b3a997dab2db140fc4ea4f6e669e58fde4daadd47da",
+ "renders": [
+  "sawn-street-8.jpg"
+ ],
+ "renders_sha": [
+  "90447e86241f57bd268d1b1eec537d3340c3a95b7509c77a8cb4f73cba4ad7b5"
+ ],
+ "whole": {
+  "says": "hull shape, ribs, nets and lantern carry it; study far richer in goods (stove corner, baskets, shelves, curtain) and dark worn timber; ours bare, over-bright, flat white panes, faceted leaves and floats",
+  "score": 62
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "floats on rope with net, post, knee brace, plank wall, pot and twine",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.8
+   ],
+   "render": 1,
+   "there": "net, plain rope, post, knee brace, plank wall",
+   "says": "study richer: wound floats on the rope, pots and twine on shelf, deeper grain; ours timber good, net edge bare",
+   "score": 72
+  },
+  {
+   "square": "A2",
+   "shows": "cargo net with floats overhead, beams, chain lantern, hanging cords, shelf pots",
+   "ours": [
+    2.4,
+    0,
+    5.2,
+    4.2
+   ],
+   "render": 1,
+   "there": "net, lantern, beams, second hanging net",
+   "says": "net as good; study has floats, loose cords, heavier lantern; ours lantern panes a flat cream card",
+   "score": 76
+  },
+  {
+   "square": "A3",
+   "shows": "deck beam, plank ceiling, net edge, loose cords, curtain rod",
+   "ours": [
+    4.4,
+    0,
+    7.0,
+    3.2
+   ],
+   "render": 1,
+   "there": "net, beam, stacked faceted floats, pale cloth strip, herbs",
+   "says": "study richer: hewn beam, curtain on rod and rings, cords; ours white stiff untextured cloth, faceted float stack",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "knee brace, post, beam, shelf with pots, plank wall",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "brace and post behind a bunch of flat leaves",
+   "says": "study richer: hewn timber, pots on shelf; ours leaves flat card polygons hiding the joint",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "shuttered port in frame on rib, shelf, hanging herbs, rope coil",
+   "ours": [
+    0,
+    3.0,
+    2.4,
+    6.8
+   ],
+   "render": 1,
+   "there": "port frame on rib, plank wall, a side board (shutters inside not counted)",
+   "says": "frame and rib near; study richer: shelf, herbs, rope coil, plank relief; ours bare wall, flat panes",
+   "score": 68
+  },
+  {
+   "square": "B2",
+   "shows": "ribs, hanging trinkets, hammock, chest, baskets, bench with cushion and net, lantern, window",
+   "ours": [
+    2.4,
+    3.2,
+    4.9,
+    7.0
+   ],
+   "render": 1,
+   "there": "open rack with a few pots under a net, chest, bench, lantern",
+   "says": "study richer: hung trinkets, garlic, hammock, baskets, coiled rope, cushion, net, iron-bound chest; ours sparse, thin rack",
+   "score": 48
+  },
+  {
+   "square": "B3",
+   "shows": "two leaded windows, bench with coils and cushions, bunks, striped curtain, table goods",
+   "ours": [
+    4.9,
+    3.3,
+    7.7,
+    7.0
+   ],
+   "render": 1,
+   "there": "windows, plank bench, basket, bunks, table with candles",
+   "says": "study richer: full striped curtain, coils, cushions, nets, leaded round panes, table goods; ours bench bare, curtain a thin strip, panes flat white",
+   "score": 52
+  },
+  {
+   "square": "B4",
+   "shows": "shuttered port on rib, shelf, gloves, herbs",
+   "ours": [
+    7.6,
+    2.8,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "port frame on rib, planking",
+   "says": "study richer: shelf on brackets, gloves, herbs; ours bare, glossy streaks, flat pane",
+   "score": 64
+  },
+  {
+   "square": "C1",
+   "shows": "iron stove, stacked split logs, pan, kettle, basket",
+   "ours": [
+    0,
+    6.4,
+    2.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "blocky stove, pot, sack, plank floor",
+   "says": "study far richer: iron stove with hinges and legs, log stack, kettle, pan, basket; ours stove a tan box, no logs or kettle",
+   "score": 35
+  },
+  {
+   "square": "C2",
+   "shows": "wicker baskets of goods, chest, fringed woven mat, plank floor",
+   "ours": [
+    2.4,
+    6.4,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "flat mat, basket with sticks, chest, sack",
+   "says": "study richer: woven mat with thick fringe, three full baskets; ours mat a flat grid with a pale square patch, sack smooth",
+   "score": 48
+  },
+  {
+   "square": "C3",
+   "shows": "round stool and plank table with twine and knife",
+   "ours": [
+    5.3,
+    6.0,
+    8.0,
+    9.7
+   ],
+   "render": 1,
+   "there": "table and stool with candles",
+   "says": "table and stool sound; study richer: chunky worn legs, rungs, twine, knife, bowl; ours thin, grey, top nearly bare",
+   "score": 70
+  },
+  {
+   "square": "C4",
+   "shows": "curved rib and planking by table leg",
+   "ours": [
+    7.6,
+    6.0,
+    10,
+    9.6
+   ],
+   "render": 1,
+   "there": "curved rib, planking, table leg",
+   "says": "near equal; study has more grain relief and colour",
+   "score": 85
+  }
+ ],
+ "whole_sha": "637cd9c7ae573766617360be8209f023e99f72fa946a60ad6d04c0da5573be5e"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the iron cage lamp over the table",
+ "study_sha": "788652ff69e5315050140ee31374c4c73d175e78dc6804a2f44b9dc07d28bbd8",
+ "renders": [
+  "freebooters-berth-5.jpg",
+  "freebooters-berth-6.jpg"
+ ],
+ "renders_sha": [
+  "c3be714df791960a0684cc575a5f2d9a06f4d72cf6aab0ea959c03ea9cab3d0a",
+  "d5405430c247ccc413e4a7c787a1c4b95bf3958187dda344a66621a07dbf52a9"
+ ],
+ "whole": {
+  "says": "study richer: warm pools from candle lanterns, striped bunk curtains, hung nets and end-wall fittings, crowded tables; ours plain end wall, paper-bright lamps, sparse ware",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plank side, deck beam, carved knee with bolt, stove pipe",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.3
+   ],
+   "render": 1,
+   "there": "planks, beam, knee, pipe, hung herbs",
+   "says": "equal build; ours grain is streaky and red-banded, knee lacks bolt and clean edge",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "iron lantern with candle on chain, sail canopy",
+   "ours": [
+    2.6,
+    0,
+    5,
+    3.3
+   ],
+   "render": 1,
+   "there": "hung lantern with milk-white panes, sail",
+   "says": "lantern panes are flat glowing cards with stuck dashes, no candle or glass; sail smooth with no weave or rope hem",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "sail canopy roped, deckhead, hung iron cages (cage lamp left out)",
+   "ours": [
+    5,
+    0,
+    7.4,
+    3.3
+   ],
+   "render": 1,
+   "there": "smooth sail, striped awning, hung strip, rope lamp (cage lamp not counted)",
+   "says": "sail and awning are flat untextured sheets, pale blocky strip and block; no rope hem, skylight or hung frame",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "name boards on plank front, knees",
+   "ours": [
+    7.3,
+    0.8,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "name boards on plank front, knees",
+   "says": "boards and lettering equal; planks brighter, a little flatter",
+   "score": 92
+  },
+  {
+   "square": "B1",
+   "shows": "curved rib, planks, iron stove and pipe, cask",
+   "ours": [
+    0,
+    3.3,
+    2.8,
+    7.2
+   ],
+   "render": 1,
+   "there": "rib, planks, coil, net, cask, stove and pipe",
+   "says": "stove and pipe close; stove less detailed and hazed by a glow; planks streaked",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "shelves of jars, table full of ware and candles, casks",
+   "ours": [
+    2.8,
+    3.8,
+    5.4,
+    7
+   ],
+   "render": 1,
+   "there": "shelves of bottles, two tables, kegs",
+   "says": "shelf and table thinner; ware is a few repeated smooth bottles, no candles, mugs or chairs",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "end wall with bunks and striped curtains, nets, hung things, map, casks",
+   "ours": [
+    5.6,
+    3.5,
+    7.7,
+    7
+   ],
+   "render": 1,
+   "there": "bunks with red curtain strips, baskets, pegs, name board",
+   "says": "end wall nearly bare and dark: no nets, figurehead, chart, rack or casks; curtains are thin flat strips, no bedding drawn",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "plank door with iron straps, lattice window",
+   "ours": [
+    7.6,
+    3.2,
+    10,
+    8.2
+   ],
+   "render": 1,
+   "there": "door and frame with paper window",
+   "says": "frames good; door has no iron straps or studs, lattice coarse 3 by 4 flat white with no depth",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "plank table with tankards, bread, bottle",
+   "ours": [
+    0,
+    6.6,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "painted plank table with bread and bowls",
+   "says": "table built with less edge wear and thickness; streaky texture; loose ware not counted",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "table leg, stools, strewn floor, mat",
+   "ours": [
+    2.5,
+    6.4,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "table leg, stools, boards",
+   "says": "stools spindly and dark, no strewn litter or mat here, floor flat",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "floor grating, mat, chair, floor planks",
+   "ours": [
+    4.6,
+    6.4,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "grating, mat, floor",
+   "says": "grating as good or better; mat flat pale with no fringe; no straw litter",
+   "score": 87
+  },
+  {
+   "square": "C4",
+   "shows": "barrel, stool, window sill",
+   "ours": [
+    7.5,
+    7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "sill shelf, plank front, plain crate",
+   "says": "no barrel and no stool where study has them; sill and frame built well",
+   "score": 45
+  }
+ ],
+ "whole_sha": "92d3117e3214c0a7957e5a06463e00a3336e83604337af1e347292cd689f8cc1"
+}

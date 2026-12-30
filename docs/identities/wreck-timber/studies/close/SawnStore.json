@@ -1,0 +1,185 @@
+{
+ "leave": "the ship's wheel on the wall",
+ "study_sha": "dae738e9ec497d0c71b02a25138806d87dcd1d8eb15ddcab800c4a50d37a84c3",
+ "renders": [
+  "sawn-street-6.jpg"
+ ],
+ "renders_sha": [
+  "45dcd32c3fb5930002e16f4fc7cb5dec5744e308284ed00534e772cc4a59093b"
+ ],
+ "whole": {
+  "says": "Loft, mast and counter stand close; the shop is thin: empty shelves and floor goods that are closed boxes and baskets, white lamp panes",
+  "score": 67
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "boarded loft wall, turned baluster, heavy loft edge beam",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "boarded loft wall, posts, edge beam, coil and nets",
+   "says": "as full as the study or more; beam texture shows a tiled block pattern",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "turned balusters, rail, stacked crates, sail roll, plank ceiling",
+   "ours": [
+    2,
+    0,
+    5,
+    3.4
+   ],
+   "render": 1,
+   "there": "rail posts, chest, floats, lantern, baskets, planks",
+   "says": "close; posts are plain rough sticks against turned balusters, chest is a grey lump with stretched skin",
+   "score": 82
+  },
+  {
+   "square": "A3",
+   "shows": "mast with rope wrap, loft rail, net with round floats under ceiling",
+   "ours": [
+    4.6,
+    0,
+    7.6,
+    3.4
+   ],
+   "render": 1,
+   "there": "mast with rope wrap, rail, net, curtain",
+   "says": "mast and wrap as good; net is a flat grid with no floats, balusters plain",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "net, row of brass lamps on a line, big lantern top on rope, worn planks",
+   "ours": [
+    7,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "net, row of hung lanterns, planks",
+   "says": "study richer: warm brass lamps with shaped bodies and lit glass; ours blank white panes with painted dashes, grey shells",
+   "score": 72
+  },
+  {
+   "square": "B1",
+   "shows": "ladder, coil on a peg, leaded window, spears",
+   "ours": [
+    0,
+    3,
+    3,
+    6.6
+   ],
+   "render": 1,
+   "there": "two ladders, window, rope rings",
+   "says": "ladder as good; study has a real hanging coil and patterned leaded glass, ours stiff polygon loops and flat pane",
+   "score": 82
+  },
+  {
+   "square": "B2",
+   "shows": "post with lashed axes, coils, shelf of small goods, counter, name boards",
+   "ours": [
+    2.6,
+    3.2,
+    5.4,
+    7
+   ],
+   "render": 1,
+   "there": "post with rope wrap, counter, name boards, peg rail, lantern",
+   "says": "study richer: axes, coils, stocked shelf, tools on counter; ours bare peg rail and clear counter",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "mast with iron band, lantern, full shelves of jars, name board",
+   "ours": [
+    5,
+    3.6,
+    7.4,
+    7
+   ],
+   "render": 1,
+   "there": "mast with band, lantern, rack with two pots",
+   "says": "study far fuller: two shelf units of jars; ours nearly empty rails; band has no rivets",
+   "score": 66
+  },
+  {
+   "square": "B4",
+   "shows": "big lantern, ship's wheel, oars, shelves of jars, blocks and bottles, coil",
+   "ours": [
+    7.4,
+    3,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "frame, empty shelf rails, a lamp",
+   "says": "study far richer: oars, coil, full shelves of jars and blocks; ours empty rails",
+   "score": 42
+  },
+  {
+   "square": "C1",
+   "shows": "crate of pewter in straw, barrel of spears, coiled rope, ladder foot",
+   "ours": [
+    0,
+    6.5,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "big pale cask on its side, basket, ladder foot",
+   "says": "study richer: plank crate with straw and pewter, barrel, coiled rope; ours a pale cask with rope-striped hoops and stretched grain",
+   "score": 48
+  },
+  {
+   "square": "C2",
+   "shows": "box of iron hooks, pulley blocks, rope, anchor, worn boards",
+   "ours": [
+    2.8,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "jars, crate, two lidded baskets",
+   "says": "study richer: iron hooks, pulley blocks, anchor, rope; ours closed plain things, faceted jars",
+   "score": 54
+  },
+  {
+   "square": "C3",
+   "shows": "stacked crates of bottles, carved heron, anchor, rope coil, basket, rug",
+   "ours": [
+    5.4,
+    5.3,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "roped grey crates, carved heron",
+   "says": "study richer: open crates with contents, carved feather detail, anchor, coils, rug; ours closed boxes and a smoother heron",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "baskets of goods, rope coil, barrel of tools, shelf with blocks, rug",
+   "ours": [
+    7.4,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "two lidded baskets, one small crate, bare floor",
+   "says": "study far richer: rope coil, open baskets of goods, barrel of tools, rug",
+   "score": 40
+  }
+ ],
+ "whole_sha": "676c2536028f84ca48d04403f0d58504a9dddba650621b416c7e03d73e822a0a"
+}

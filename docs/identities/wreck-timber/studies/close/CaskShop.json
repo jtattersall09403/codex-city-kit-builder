@@ -1,0 +1,185 @@
+{
+ "leave": "the scales and the open book on the counter: loose things are the game's own",
+ "study_sha": "04ac685cd68a5a682587f83b050e91fa30a967e1c166f419c0616fdad64bf86e",
+ "renders": [
+  "keel-beach-7.jpg"
+ ],
+ "renders_sha": [
+  "7422cb89e17a56be118b2f9ba62f0d72f0d0ae38c2e88220fc26fb6d7dd1cb93"
+ ],
+ "whole": {
+  "says": "study richer: deep gouged timber, rusted riveted hoops, dense goods, bed and crates, curtain, mat; ours grey flat grain, thin frames, much bare wall and floor, blown pale end",
+  "score": 48
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "two glazed jars on a bracketed shelf, riveted iron hoop, hanging lantern on ring",
+   "ours": [
+    0,
+    0,
+    2.3,
+    4
+   ],
+   "render": 1,
+   "there": "shelf frame, pale bottles, two hoop arcs, floats; no lantern",
+   "says": "study richer: modelled brackets, glazed jars, riveted rusty hoop, ringed lantern; ours thin smooth hoops and untapered bottles",
+   "score": 50
+  },
+  {
+   "square": "A2",
+   "shows": "knotted net and rope coil on pegs, chain-hung lit lantern, planked end with curved rim and rail",
+   "ours": [
+    2.9,
+    0,
+    5.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "chain lantern, hanging fish, round end wall, name board",
+   "says": "lantern is good; study richer: net with knots, rope coil, curved rim, rail, deep grain; ours end wall flat with no rim",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "fish and dried meat on peg rail, rope coil, sacks and jars on shelf, iron hoop",
+   "ours": [
+    7.0,
+    2.6,
+    8.8,
+    5.6
+   ],
+   "render": 1,
+   "there": "two rope coils, net with floats, peg rail, hoops",
+   "says": "study richer: fish, meat, sacks, jars, shelf; ours repeats one stiff coil, net a flat lattice",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "peg rail with gloves and candle bundle on pitted planks, riveted hoop",
+   "ours": [
+    7.5,
+    1.4,
+    9.8,
+    4.4
+   ],
+   "render": 1,
+   "there": "peg rail with rope coil, planked wall, hoop",
+   "says": "study richer: gouged plank relief, rusted hoop, pegs with gloves and candles; ours flat printed grain, grey",
+   "score": 48
+  },
+  {
+   "square": "B1",
+   "shows": "bracketed shelves with folded cloth, labelled bottles, tied candles; net bag and fish on pegs",
+   "ours": [
+    0,
+    2.2,
+    2.4,
+    6.2
+   ],
+   "render": 1,
+   "there": "open shelf frame, bottles, one candle, floats and net",
+   "says": "study richer: folded cloth, labelled bottles, candle bundle, bracketed boards, fish, bag net; ours sparse bare frame",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "bed with pillow and blanket, stacked braced crates, chest, porthole, bread, keg",
+   "ours": [
+    3.3,
+    3.2,
+    6.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "open shelf unit with few plain bottles, two candles, flat end wall, sliver of low tub",
+   "says": "study far richer: bed, braced crates, chest, porthole, rail timber; ours one thin shelf unit and bare wall",
+   "score": 28
+  },
+  {
+   "square": "B3",
+   "shows": "counter on casks, three stocked shelves, checked curtain, lantern",
+   "ours": [
+    5.3,
+    3.2,
+    7.5,
+    6.4
+   ],
+   "render": 1,
+   "there": "counter on casks with cups, jug, scroll-like block, shelf rack",
+   "says": "study richer: bracketed shelves full of baskets, bread, bottles, curtain, keg; ours sparse rack and a shapeless cream block; no curtain",
+   "score": 45
+  },
+  {
+   "square": "B4",
+   "shows": "bare pitted hull planking with riveted iron hoop",
+   "ours": [
+    7.6,
+    4.4,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "planked hull with hoop",
+   "says": "study richer: gouges, seams, iron with rivets; ours flatter, hoop thin",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "dark planking, riveted hoop, corded sacking parcel",
+   "ours": [
+    0,
+    6.6,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "planking, hoop, shelf legs, basket",
+   "says": "study richer: relief and colour in planks, tied parcel; ours dark, shelf frame crosses the hoop",
+   "score": 52
+  },
+  {
+   "square": "C2",
+   "shows": "tied sack, iron-bound chest, fringed woven mat on plank floor",
+   "ours": [
+    2.6,
+    6.8,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "bare plank floor, hoop foot",
+   "says": "study richer: mat with fringe, sack, iron-bound chest; ours bare boards",
+   "score": 38
+  },
+  {
+   "square": "C3",
+   "shows": "two staved casks with iron hoops and hung name board, mat, floor",
+   "ours": [
+    5.1,
+    6.0,
+    7.3,
+    8.7
+   ],
+   "render": 1,
+   "there": "two casks, sign on chains, floor, pot",
+   "says": "sign matches in quality; casks read as bark or wicker with no staves or bulge, faceted; study staves, hoops, depth",
+   "score": 50
+  },
+  {
+   "square": "C4",
+   "shows": "pitted dark planking with seams and knots",
+   "ours": [
+    7.6,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "dark plank floor and wall, hoop end, shelf post",
+   "says": "study richer in gouge relief and colour; ours flat and murky",
+   "score": 62
+  }
+ ],
+ "whole_sha": "34a8e0b0e5944f6da8d948d6c1d8a217685f1f73e44d8f56fe86bab2ccd7de73"
+}

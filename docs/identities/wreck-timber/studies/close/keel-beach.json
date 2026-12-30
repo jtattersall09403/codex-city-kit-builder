@@ -1,0 +1,187 @@
+{
+ "leave": "the pale sky; the drying rack of split fish is the game's own piece",
+ "study_sha": "026aaea441c0c7ac793dc81834a046b9589fe51014b7abddc43928bf107fbc1f",
+ "renders": [
+  "keel-beach-1.jpg",
+  "keel-beach-2.jpg"
+ ],
+ "renders_sha": [
+  "3858d78f30a027425dba90cbe1fb77d74188e7da7cfd1611b01fa0155e4c2445",
+  "282b7e07cbfdd20b1316dc722873980b83b0289368ff32f0814fcb4febbedd49"
+ ],
+ "whole": {
+  "says": "study richer: deep plank relief and worn blue band, crowded dressed yard, dark tide wrack and trees close behind; ours flat hull, bare sand, thin litter",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "net corner tied to banded pole, floats, sagging fold, hung shells",
+   "ours": [
+    0.3,
+    0.8,
+    2.8,
+    3.2
+   ],
+   "render": 1,
+   "there": "post, lashing, floats, net sag",
+   "says": "study has knotted bunched sag and hung shells; ours thin stippled mesh, no hung things",
+   "score": 78
+  },
+  {
+   "square": "A2",
+   "shows": "net sheet with floats, hung strings",
+   "ours": [
+    2.5,
+    0.4,
+    5,
+    3
+   ],
+   "render": 1,
+   "there": "net sheet with floats",
+   "says": "mesh breaks into dots and dashes, no strings hung",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "tall banded mast through dense net, stays",
+   "ours": [
+    5.2,
+    0,
+    7.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "mast through net",
+   "says": "mesh fainter and dotted; mast and lashings on a par",
+   "score": 85
+  },
+  {
+   "square": "A4",
+   "shows": "net corner to right pole, hung floats, sag",
+   "ours": [
+    7.4,
+    1,
+    9.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "post, floats, bare ropes",
+   "says": "net fades out before the corner, leaving loose lines; no bag, sag or hung floats",
+   "score": 65
+  },
+  {
+   "square": "B1",
+   "shows": "hauled keel on props, gallows post, fish rack, barrel, basket, pots",
+   "ours": [
+    0,
+    3.3,
+    2.7,
+    6.6
+   ],
+   "render": 1,
+   "there": "hauled keel, gallows, barrel, pots, basket (fish rack not counted)",
+   "says": "planks flatter, no patches of weed or net heaps, small boat dim and plain",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "keel hull with blue band, canvas stall, goods, stove pipe",
+   "ours": [
+    2.6,
+    3.6,
+    5.1,
+    6.4
+   ],
+   "render": 1,
+   "there": "hull, canopy stall, baskets, shaggy post",
+   "says": "hull is flat print-like planking with stuck-on patches; stall has nearly no goods; post is a furry shape where study has a turned stove pipe",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "door with hood and lamp, lit window, casks, crates, stern",
+   "ours": [
+    5,
+    4,
+    7.6,
+    6.4
+   ],
+   "render": 1,
+   "there": "door with hood and lamp, window, oars, basket, barrel",
+   "says": "door and hardware good; hull relief and blue paint weaker, window dark, fewer casks and crates",
+   "score": 76
+  },
+  {
+   "square": "B4",
+   "shows": "upturned boat shelter with basket, barrel house with door",
+   "ours": [
+    7.4,
+    4.6,
+    10,
+    6.7
+   ],
+   "render": 1,
+   "there": "upturned boat shelter and barrel house",
+   "says": "boat shelter nearly equal; no basket or growth; barrel front flat with no rim depth or roof row",
+   "score": 78
+  },
+  {
+   "square": "C1",
+   "shows": "tide wrack of weed and sticks, water edge",
+   "ours": [
+    0,
+    6.4,
+    2.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "thin curled wrack strips, a forked stick",
+   "says": "wrack is flat scattered ribbons, not heaped dark matted weed and twigs",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "wrack heap, bollard posts with rope",
+   "ours": [
+    2.4,
+    6.4,
+    5,
+    9.6
+   ],
+   "render": 1,
+   "there": "ribbon wrack, posts with rope",
+   "says": "no heaps, shells or pebbles; posts on a par",
+   "score": 62
+  },
+  {
+   "square": "C3",
+   "shows": "plank jetty with posts and ropes",
+   "ours": [
+    4.6,
+    6,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "plank jetty, posts, ropes",
+   "says": "very close: planks, nails, ropes all built; ends slightly more regular",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "rope-bound bollards, driftwood tangle",
+   "ours": [
+    7.2,
+    7.2,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "three bound bollards",
+   "says": "posts and grain good; rope coils are saw-toothed rings, no driftwood behind",
+   "score": 84
+  }
+ ],
+ "whole_sha": "e5d47994a83c04220ab9b1552e87b20f506f7bbc07cfdb2a7c3b2f3e8bea3ac6"
+}

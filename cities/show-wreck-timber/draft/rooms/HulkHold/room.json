@@ -271,22 +271,6 @@
    "built": false
   },
   {
-   "id": "at-g1",
-   "role": "store",
-   "position": [
-    -2.5,
-    -1.8,
-    0.55,
-    0.0
-   ],
-   "extent": [
-    1.113,
-    0.36,
-    0.71
-   ],
-   "built": false
-  },
-  {
    "id": "at-g2",
    "role": "store",
    "position": [
@@ -399,22 +383,6 @@
    "built": false
   },
   {
-   "id": "at-af02",
-   "role": "store",
-   "position": [
-    -1.65,
-    -1.75,
-    0.55,
-    0.0
-   ],
-   "extent": [
-    0.5,
-    0.434,
-    0.666
-   ],
-   "built": false
-  },
-  {
    "id": "at-af03",
    "role": "store",
    "position": [
@@ -450,10 +418,10 @@
    "id": "at-af05",
    "role": "store",
    "position": [
-    2.35,
-    1.75,
+    1.15,
+    -1.25,
     0.55,
-    -3.1416
+    0.0
    ],
    "extent": [
     0.41,
@@ -482,8 +450,8 @@
    "id": "at-af07",
    "role": "store",
    "position": [
-    1.45,
-    -1.25,
+    1.75,
+    -0.95,
     0.55,
     0.0
    ],
@@ -498,7 +466,7 @@
    "id": "at-af08",
    "role": "store",
    "position": [
-    -1.05,
+    -0.95,
     -1.15,
     0.55,
     -3.1416
@@ -527,34 +495,34 @@
    "built": false
   },
   {
-   "id": "at-af011",
+   "id": "at-af010",
    "role": "store",
    "position": [
+    0.45,
     -0.45,
-    -1.15,
     0.55,
-    -2.3562
+    1.9635
    ],
    "extent": [
-    0.302,
-    0.285,
-    0.161
+    0.55,
+    0.552,
+    0.46
    ],
    "built": false
   },
   {
-   "id": "at-af012",
+   "id": "at-af011",
    "role": "store",
    "position": [
-    -6.45,
+    -6.55,
     0.45,
     0.55,
     -3.1416
    ],
    "extent": [
-    0.39,
-    0.293,
-    0.3
+    0.302,
+    0.285,
+    0.161
    ],
    "built": false
   },
@@ -578,10 +546,10 @@
    "id": "at-af014",
    "role": "store",
    "position": [
-    0.85,
-    -1.35,
+    -0.35,
+    -1.25,
     0.55,
-    0.0
+    -1.5708
    ],
    "extent": [
     0.304,
@@ -591,29 +559,13 @@
    "built": false
   },
   {
-   "id": "at-af015",
-   "role": "store",
-   "position": [
-    0.25,
-    -0.65,
-    0.55,
-    -1.5708
-   ],
-   "extent": [
-    0.5,
-    0.434,
-    0.666
-   ],
-   "built": false
-  },
-  {
    "id": "at-af016",
    "role": "store",
    "position": [
-    0.95,
-    -0.85,
+    1.15,
+    -0.65,
     0.55,
-    -2.7489
+    -1.5708
    ],
    "extent": [
     0.496,
@@ -626,10 +578,10 @@
    "id": "at-af017",
    "role": "store",
    "position": [
-    2.35,
+    1.85,
     0.75,
     0.55,
-    0.3927
+    -3.1416
    ],
    "extent": [
     0.302,
@@ -639,39 +591,23 @@
    "built": false
   },
   {
-   "id": "at-af018",
+   "id": "at-af10",
    "role": "store",
    "position": [
-    0.45,
-    -0.05,
+    -2.25,
+    -1.15,
     0.55,
-    2.7489
+    0.0
    ],
    "extent": [
-    0.39,
-    0.293,
-    0.3
+    1.113,
+    0.36,
+    0.71
    ],
    "built": false
   },
   {
-   "id": "at-cf020",
-   "role": "store",
-   "position": [
-    3.25,
-    1.55,
-    0.55,
-    -3.1416
-   ],
-   "extent": [
-    0.5,
-    0.434,
-    0.666
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af12",
+   "id": "at-af11",
    "role": "store",
    "position": [
     -2.65,
@@ -683,6 +619,22 @@
     1.113,
     0.36,
     0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af13",
+   "role": "store",
+   "position": [
+    0.25,
+    1.75,
+    0.55,
+    -3.1416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
    ],
    "built": false
   }
@@ -902,7 +854,35 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/9-HulkLarder",
+   "id": "hung-boats/HulkHold/9-HulkBale0",
+   "mesh": "ARGWtHulkBale0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.95,
+    -1.75,
+    0.55
+   ],
+   "yaw": 0.12,
+   "scale": 1.0,
+   "section": "hung-boats/HulkHold"
+  },
+  {
+   "id": "hung-boats/HulkHold/10-HulkBale1",
+   "mesh": "ARGWtHulkBale1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.85,
+    -1.72,
+    1.05
+   ],
+   "yaw": -0.1,
+   "scale": 1.0,
+   "section": "hung-boats/HulkHold"
+  },
+  {
+   "id": "hung-boats/HulkHold/11-HulkLarder",
    "mesh": "ARGWtHulkLarder",
    "type": "STAT",
    "slot": null,
@@ -916,7 +896,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/10-HungFish",
+   "id": "hung-boats/HulkHold/12-HungFish",
    "mesh": "ARGWtHungFish",
    "type": "STAT",
    "slot": null,
@@ -930,7 +910,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/11-HungGarlic",
+   "id": "hung-boats/HulkHold/13-HungGarlic",
    "mesh": "ARGWtHungGarlic",
    "type": "STAT",
    "slot": null,
@@ -944,7 +924,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/12-HungLeaf",
+   "id": "hung-boats/HulkHold/14-HungLeaf",
    "mesh": "ARGWtHungLeaf",
    "type": "STAT",
    "slot": null,
@@ -958,7 +938,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/13-HungFish",
+   "id": "hung-boats/HulkHold/15-HungFish",
    "mesh": "ARGWtHungFish",
    "type": "STAT",
    "slot": null,
@@ -972,7 +952,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/14-HungGarlic",
+   "id": "hung-boats/HulkHold/16-HungGarlic",
    "mesh": "ARGWtHungGarlic",
    "type": "STAT",
    "slot": null,
@@ -986,7 +966,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/15-HungFish",
+   "id": "hung-boats/HulkHold/17-HungFish",
    "mesh": "ARGWtHungFish",
    "type": "STAT",
    "slot": null,
@@ -1000,7 +980,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/16-HulkHammock2",
+   "id": "hung-boats/HulkHold/18-HulkHammock2",
    "mesh": "ARGWtHulkHammock2",
    "type": "STAT",
    "slot": null,
@@ -1014,7 +994,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/17-HulkPegs2",
+   "id": "hung-boats/HulkHold/19-HulkPegs2",
    "mesh": "ARGWtHulkPegs2",
    "type": "STAT",
    "slot": null,
@@ -1028,7 +1008,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/18-HulkLamp",
+   "id": "hung-boats/HulkHold/20-HulkLamp",
    "mesh": "ARGWtHulkLamp",
    "type": "STAT",
    "slot": null,
@@ -1042,7 +1022,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/19-HulkLamp",
+   "id": "hung-boats/HulkHold/21-HulkLamp",
    "mesh": "ARGWtHulkLamp",
    "type": "STAT",
    "slot": null,
@@ -1056,7 +1036,7 @@
    "section": "hung-boats/HulkHold"
   },
   {
-   "id": "hung-boats/HulkHold/20-HulkLamp",
+   "id": "hung-boats/HulkHold/22-HulkLamp",
    "mesh": "ARGWtHulkLamp",
    "type": "STAT",
    "slot": null,

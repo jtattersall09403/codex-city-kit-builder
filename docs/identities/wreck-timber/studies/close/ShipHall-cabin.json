@@ -1,0 +1,185 @@
+{
+ "leave": "the swords flat on the wall: they stand in the rack",
+ "study_sha": "45c44108cfe0a9c12fbed0d25690d62fffe2db39a38463ae6a46ff109867bd6b",
+ "renders": [
+  "freebooters-berth-7.jpg"
+ ],
+ "renders_sha": [
+  "68d06c4f477e7e4240fdf9366fdc61c365f0dc9240639d4cf742d08edfce94d3"
+ ],
+ "whole": {
+  "says": "Ceiling, beams and floor hold up; the furnishing is far thinner: empty shelves, plain box chests, flat mat, stiff curtains, white panes",
+  "score": 62
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark plank ceiling and great beam with a riveted iron strap",
+   "ours": [
+    0,
+    0,
+    3.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "plank ceiling, great beam, iron strap",
+   "says": "close in grain and seams; beam shows a checkered block pattern and the strap has one small stud",
+   "score": 88
+  },
+  {
+   "square": "A2",
+   "shows": "broad grained ceiling planks with open seams over a beam",
+   "ours": [
+    2.8,
+    0,
+    5.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "plank ceiling over beam with strap",
+   "says": "as rich in planks; paler and flatter lit, beam end grain busy",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling planks with seams and grain, beam and strap",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "plank ceiling with a large hard-edged pale wedge of light",
+   "says": "study richer: even warm boards; ours has a hard-edged milky patch across the planks that reads as a fault",
+   "score": 68
+  },
+  {
+   "square": "A4",
+   "shows": "ceiling planks with seams and grain",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "plank ceiling with seams",
+   "says": "as rich in grain and depth",
+   "score": 94
+  },
+  {
+   "square": "B1",
+   "shows": "hewn posts, curved knees, red weathered planking, iron straps, a crate",
+   "ours": [
+    0,
+    3.2,
+    2.8,
+    6.5
+   ],
+   "render": 1,
+   "there": "posts, knees, red planking, jar and candle",
+   "says": "nearly as deep; red weathering patchier and flat, straps thin, no crate",
+   "score": 82
+  },
+  {
+   "square": "B2",
+   "shows": "stern lights between turned columns, red curtain, cushioned window seat, crate with cloth, candle and goblet on table",
+   "ours": [
+    2.6,
+    3.8,
+    5.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "four stern windows, curtains, plain bench, hung floats, a pole",
+   "says": "study far richer: turned columns, cushions, deep folded curtain; ours bare bench, flat panes, stiff slab curtains, a stray pole with a cup",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "chart table with iron lantern on chain, candles, papers, red curtain to a box bed, carved shrine",
+   "ours": [
+    4.8,
+    3.8,
+    7,
+    6.8
+   ],
+   "render": 1,
+   "there": "chart table, lantern, two rolls, striped curtain, bed frame",
+   "says": "study richer: folded curtain, carved shrine, many small things; ours paper rolls like kitchen rolls, flat box lantern, flat curtain",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "two boards of books, bottles, jars, helm and scrolls, swords, iron-bound chest, carved cupboard",
+   "ours": [
+    7.7,
+    3.8,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "bare shelf rails with two jars and two bolsters, red panels",
+   "says": "study far richer: full boards of books and prizes, rack, chest; ours thin empty rails",
+   "score": 42
+  },
+  {
+   "square": "C1",
+   "shows": "iron-bound sea chest with rope handle, second chests, plank shelves",
+   "ours": [
+    0,
+    6,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "plank shelves, a tall plain cabinet with loose pale cushions on top",
+   "says": "study far richer: iron-bound chest with rope handle; ours a featureless box with a noisy lumpy skin and blob goods",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "wide worn floor boards with lamp light, table legs",
+   "ours": [
+    2.8,
+    6.5,
+    5.5,
+    10
+   ],
+   "render": 1,
+   "there": "dark floor boards, turned table legs, stacked small crates",
+   "says": "floor as good in boards, a little murkier and more uniform",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "turned stool on a patterned woven carpet",
+   "ours": [
+    5.2,
+    6.5,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "stool on a flat tan mat with diamonds",
+   "says": "study richer: woven patterned carpet; ours a flat decal-like sheet with faint shapes",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "iron-bound chest, carved panelled cupboard, carpet edge, boards",
+   "ours": [
+    7.8,
+    6,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "floor and a plain pale box with a bent iron rod",
+   "says": "study far richer: iron-bound chest and carved cupboard; ours blank plank box and a loose hooked rod",
+   "score": 38
+  }
+ ],
+ "whole_sha": "270e0b8e6c7d1774a960f2f99ad167b4fd2d8790c2bfdd6a5e7b84a60c1ce4b4"
+}

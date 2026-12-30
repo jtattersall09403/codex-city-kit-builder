@@ -7,7 +7,7 @@ import math
 import numpy as np
 from shapely.geometry import Point, Polygon, box
 from wt_stock import *  # noqa: F401,F403
-from wt_stock import BR, D, F, G, GD, FE, N, O, WEED, NET, S as SALTW, T as TARW
+from wt_stock import BR, D, F, G, GD, GL, FE, N, O, WEED, NET, S as SALTW, T as TARW
 from lite import cover, craft, hull, wares, works
 from lite.hull import Hole, Lines, pose
 from lite.mesh import Mesh
@@ -48,7 +48,7 @@ def painted(m, L, P, wales=(.52, .74)):
     """A hull's paint, worn: pitch below the lower wale, her people's colour between the wales, bare above."""
     for rows in m.parts.get(P.hull.mat, []), :
         for i, (V, U, C, N_) in enumerate(rows):
-            x, y, z = V[..., 0], np.abs(V[..., 1]), V[..., 2]; a, b = (L.z(np.clip(x, -L.H, L.H), q) for q in wales); worn = .55+.45*np.sin(x*2.1+z*7)*np.sin(x*.7-z*3.1); k = ((z > a) & (z < b))[..., None]*np.clip(worn, .15, .95)[..., None]; C = C*np.where((z < a)[..., None], P.pitch, 1.); rows[i] = (V, U, np.clip(C*(1-k)+C*k*np.array(P.paint), 0, 1), N_)
+            x, y, z = V[..., 0], np.abs(V[..., 1]), V[..., 2]; a, b = (L.z(np.clip(x, -L.H, L.H), q) for q in wales); worn = .55+.45*np.sin(x*2.1+z*7)*np.sin(x*.7-z*3.1); k = ((z > a) & (z < b))[..., None]*np.clip(worn, .45, .97)[..., None]; C = C*np.where((z < a)[..., None], P.pitch, 1.); rows[i] = (V, U, np.clip(C*(1-k)+C*k*np.array(P.paint), 0, 1), N_)
     return m
 
 
@@ -185,7 +185,7 @@ def stern(L, P, lights=((-1, .42), (0, .42), (1, .42)), rows=((.62, .95),), lamp
 
 def sternlamp(P, s=1.):
     """A great lantern on a forged stalk: (Mesh, fires), its foot at 0."""
-    m = Mesh(); craft.turned(m, (0, 0, -.15), Z, [(0, .05), (.15, .05), (.20, .08), (.24, .035), (.15+.52*s, .028), (.15+.56*s, .05*s), (.15+.62*s+.01, .10*s)], P.metal, 'bar', 8); l, f = wares.lantern('cage', 'rope', P.metal, G, None, s=1.5*s, drop=0.); lo, hi = l.bounds(); m.add(l, (0, 0, .62*s-lo[2])); return m, [dict(q, at=[q['at'][0], q['at'][1], q['at'][2]+.62*s-lo[2]]) for q in f]
+    m = Mesh(); craft.turned(m, (0, 0, -.15), Z, [(0, .05), (.15, .05), (.20, .08), (.24, .035), (.15+.52*s, .028), (.15+.56*s, .05*s), (.15+.62*s+.01, .10*s)], P.metal, 'bar', 8); l, f = wares.lantern('cage', 'rope', P.metal, GL, None, s=1.5*s, drop=0.); lo, hi = l.bounds(); m.add(l, (0, 0, .62*s-lo[2])); return m, [dict(q, at=[q['at'][0], q['at'][1], q['at'][2]+.62*s-lo[2]]) for q in f]
 
 
 def fan(m, P, c, n, r):
@@ -221,10 +221,10 @@ def yard(P, w, z, mr=.18, sail='furled', drop=3., seed=0, tilt=0.):
     for s in (-1, 1): works.pole(m, c, c+u*s*w/2, .11, P.trim, taper=.55, seed=seed+s, caps=(False, True))
     craft.turns(m, (mr*.5+.02, 0, z), Z, mr+.36, .30, 5, .018, P.fibre)
     if sail == 'furled':
-        S = np.linspace(-.92, .92, 23)*w/2; R = np.array([.20*(1-.35*abs(s/w*2)**3)*(1 if i % 3 else .66)*g.uniform(.92, 1.08) for i, s in enumerate(S)]); W = np.array([[c+u*s+arr(-.02+q*math.cos(a), 0, -.17+q*.8*math.sin(a)) for a in A] for s, q in zip(S, R)]); uv = np.stack(np.broadcast_arrays((S/D.metres)[:, None], D.v(P.sail, np.linspace(.06, .9, 9))[None]), -1); m.grid(D.mat, W, uv, np.where(np.arange(23) % 3 == 0, .72, 1.)[:, None]*np.ones(9), True, flip=True)
+        S = np.linspace(-.92, .92, 23)*w/2; R = np.array([.29*(1-.35*abs(s/w*2)**3)*(1 if i % 3 else .66)*g.uniform(.92, 1.08) for i, s in enumerate(S)]); W = np.array([[c+u*s+arr(-.02+q*math.cos(a), 0, -.17+q*.8*math.sin(a)) for a in A] for s, q in zip(S, R)]); uv = np.stack(np.broadcast_arrays((S/D.metres)[:, None], D.v(P.sail, np.linspace(.06, .9, 9))[None]), -1); m.grid(D.mat, W, uv, np.where(np.arange(23) % 3 == 0, .72, 1.)[:, None]*np.ones(9), True, flip=True)
         for i in range(0, 23, 3): craft.turns(m, c+u*S[i]+arr(-.01, 0, -.08), u, .28, .42, 1, .012, P.fibre)
     elif sail:
-        S = np.linspace(-.9, .9, 15)*w/2; Tt = np.linspace(0, 1, 8); W = np.array([[c+u*s*(1-.06*t)+arr(-.05+.45*math.sin(math.pi*t*.8)*(1-(s/w*2)**2), 0, -.10-t*drop*(1-.16*(s/w*2)**2)-(g.uniform(0, .5) if t == 1 else 0)) for s in S] for t in Tt]); uv = np.stack(np.broadcast_arrays((S/D.metres)[None], D.v(P.sail, .05+.88*np.abs((Tt*drop/.95) % 2-1))[:, None]), -1); m.grid(D.mat, W, uv, (1-.15*np.abs(np.sin(S*2.4)))[None]*np.ones((8, 1)), True)
+        S = np.linspace(-.9, .9, 29)*w/2; rag = np.clip(np.where(g.random(29) < .45, g.uniform(.22, .7, 29), g.uniform(.7, 1.05, 29)), .2, 1.05); Tt = np.linspace(0, 1, 8); W = np.array([[c+u*s*(1-.06*t)+arr(-.05+.45*math.sin(math.pi*t*.8)*(1-(s/w*2)**2), 0, -.10-t*drop*rag[i]*(1-.16*(s/w*2)**2)) for i, s in enumerate(S)] for t in Tt]); uv = np.stack(np.broadcast_arrays((S/D.metres)[None], D.v(P.sail, .05+.88*np.abs((Tt*drop/.95) % 2-1))[:, None]), -1); m.grid(D.mat, W, uv, (1-.15*np.abs(np.sin(S*2.4)))[None]*np.ones((8, 1)), True)
     return m
 
 
@@ -450,8 +450,8 @@ def cable_coil(P, r=.7, turns=4, layers=3, th=.055):
     g = np.random.default_rng(int(r*100)+turns); lp = None          # faked down by hand: every ring a little off the last, the end left loose on the ground
     for k in range(layers):
         n = 18*turns; t = np.linspace(0, turns, n); q = r-(r*.62)*t/turns if k % 2 == 0 else r*.38+(r*.62)*t/turns; ph = g.uniform(0, 6.28, 3); off = g.normal(0, r*.045, 2); lp = [(off[0]+a*(1+.05*math.sin(2*b*math.tau+ph[0])+.035*math.sin(b*2.3+ph[1]))*math.cos(b*math.tau+ph[2]), off[1]+a*(1+.05*math.sin(3*b*math.tau+ph[1])+.035*math.sin(b*2.9))*math.sin(b*math.tau+ph[2]), th*.95+k*th*1.75+th*.35*(1+math.sin(b*4.1+ph[0]))*min(1, k)) for a, b in zip(q, t)]
-        craft.rope(m, lp, th, P.fibre, sides=5, col=.95-.06*(layers-k-1))
-    A_ = np.array(lp); A_ = A_ if np.linalg.norm(A_[-1][:2]) > np.linalg.norm(A_[0][:2]) else A_[::-1]; e, d = A_[-1], craft.unit((A_[-1]-A_[-3])*[1, 1, 0]); o = craft.unit(e*[1, 1, 0]); q = lambda f, s_, z: e*[1, 1, 0]+d*r*f+o*r*s_+Z*z; craft.rope(m, craft.smooth_path([e, q(.30, .03, e[2]*.8), q(.70, .16, th*.9), q(1.05, .42, th*.8), q(1.25, .80, th*.8)], .10), th, P.fibre, sides=5)
+        craft.rope(m, lp, th, P.fibre, sides=8 if layers < 4 else 6, col=.95-.06*(layers-k-1))
+    A_ = np.array(lp); A_ = A_ if np.linalg.norm(A_[-1][:2]) > np.linalg.norm(A_[0][:2]) else A_[::-1]; e, d = A_[-1], craft.unit((A_[-1]-A_[-3])*[1, 1, 0]); o = craft.unit(e*[1, 1, 0]); q = lambda f, s_, z: e*[1, 1, 0]+d*r*f+o*r*s_+Z*z; craft.rope(m, craft.smooth_path([e, q(.30, .03, e[2]*.8), q(.70, .16, th*.9), q(1.05, .42, th*.8), q(1.25, .80, th*.8)], .10), th, P.fibre, sides=8)
     m.solid((0, 0, layers*th*.9), (1.5*r, 1.5*r, layers*th*1.8)); return m
 
 
@@ -484,7 +484,7 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
         a0, a1 = i*math.tau/staves-.0005, (i+1)*math.tau/staves+.0005; row, u0, t = f'board{i % 4}', g.random(), g.uniform(.72, 1.06)*P.tone; am = (a0+a1)/2
         for off, inn in ((0, False), (-.09, True)):
             if inn != only_in: continue
-            Pp = np.array([[(x, (R(x)+off)*math.cos(a), c+(R(x)+off)*math.sin(a)) for x in X] for a in (a0, a1)]); uv = np.stack(np.broadcast_arrays((u0+X/k)[None], W.v(row, arr(.04, .96))[:, None]), -1); m.grid(W.mat, Pp, uv, t*np.array([.62, 1.])[:, None]*np.ones((2, 9)), True, back=not inn)
+            w_ = (a1-a0)*.16; A4 = ((a0, .016), (a0+w_, 0.), (a1-w_, 0.), (a1, .016)); Pp = np.array([[(x, (R(x)+off-(d_ if not inn else -d_))*math.cos(a), c+(R(x)+off-(d_ if not inn else -d_))*math.sin(a)) for x in X] for a, d_ in A4]); uv = np.stack(np.broadcast_arrays((u0+X/k)[None], W.v(row, arr(.04, .18, .82, .96))[:, None]), -1); m.grid(W.mat, Pp, uv, t*np.array([.30, .86, 1., .34])[:, None]*np.ones((4, 9)), True, back=not inn)
     if not only_in:
         for x in (-l/2+.10, -l/2+.75, -l*.17, l*.17, l/2-.75, l/2-.10): q = R(x); craft.turned(m, (x-.07, 0, c), (1, 0, 0), [(0, q+.004), (.01, q+.022), (.13, q+.022), (.14, q+.004)], P.metal, 'strap', staves, cap=False)
         for s in (-1, 1):

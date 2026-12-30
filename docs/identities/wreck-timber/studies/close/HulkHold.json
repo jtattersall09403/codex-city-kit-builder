@@ -1,0 +1,187 @@
+{
+ "leave": "the puddle: a wet floor is a decal of the game's side",
+ "study_sha": "1474446f1e79b8c7fd2056a10aac5812929acdb9985ad5e5fd784f9a06755dec",
+ "renders": [
+  "hung-boats-6.jpg",
+  "hung-boats-7.jpg"
+ ],
+ "renders_sha": [
+  "cd462944789ab6681df0b6c779ef2e7483517538234667f7b9236031f386c483",
+  "b946b7973d74ab42eacc2ccad05ca74c88eab8093636ee6bc26aa920d0216f3e"
+ ],
+ "whole": {
+  "says": "Timber shell as rich as the study; furnishing thinner: no coats, cutlass rack, barrel, chests or roped bales by the cloth, hammock and sacks smooth, curtain ribbed, pale pieces stand out",
+  "score": 75
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "ladder top: thick worn posts and treads, rope, knee brace behind",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3
+   ],
+   "render": 1,
+   "there": "ladder, treads, rope, beam with iron straps, knee",
+   "says": "study hardly richer: ours as well made, only brighter and grainier",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "deck beams, plank ceiling, carline and knee with rope",
+   "ours": [
+    2.6,
+    0,
+    5.2,
+    2.8
+   ],
+   "render": 1,
+   "there": "deck beams and lapped planks",
+   "says": "study a little richer: ours as well made, but texture streaks and a stair-stepped bright patch on one beam",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "lapped ceiling planks, beam, lantern hanger, iron strap of the curtain rod",
+   "ours": [
+    5,
+    0,
+    7.6,
+    3
+   ],
+   "render": 1,
+   "there": "lapped ceiling, beam, hanger rope, rod end",
+   "says": "study a little richer: ours as well made, but the same stepped patch on the upper beam",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "curtain rod with rings on a chain, striped woven curtain top",
+   "ours": [
+    6.2,
+    1,
+    9.9,
+    4
+   ],
+   "render": 1,
+   "there": "rod with rope rings, curtain top, straps",
+   "says": "study a little richer: rod and hanging as good, but cloth top flat-cut and stiff",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "ladder treads before a rib and a hung net",
+   "ours": [
+    0,
+    3,
+    3,
+    6.6
+   ],
+   "render": 1,
+   "there": "ladder treads, rib, rope coil on a peg board",
+   "says": "study hardly richer: ladder, treads and rib equal; only a hung net against our rope coil",
+   "score": 95
+  },
+  {
+   "square": "B2",
+   "shows": "ribs, hung coats, net, lantern, bunks, hammock, laid table with bench and stool",
+   "ours": [
+    2.6,
+    2.6,
+    5.3,
+    7.6
+   ],
+   "render": 1,
+   "there": "table with flasks and candles, bunks, hung food, stool",
+   "says": "study richer: coats, net, bedding, mugs and plates, solid table; ours bunks bare, table spindly",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "lantern, hammock, ports, cutlass rack, chest, cupboard, boots, kegs",
+   "ours": [
+    4.9,
+    2.8,
+    6.3,
+    6.4
+   ],
+   "render": 1,
+   "there": "lantern, flat striped hammock, ports, plain wall, one chest",
+   "says": "study much richer: cutlass rack, cupboard, boots, kegs, netted hammock",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "woven striped curtain with folds and stitched patches",
+   "ours": [
+    6.2,
+    2.6,
+    9.4,
+    9.3
+   ],
+   "render": 1,
+   "there": "striped curtain with a pale crate before it",
+   "says": "study richer: woven cloth, stitched patches, deep folds; ours regular ribbed pleats like plastic",
+   "score": 60
+  },
+  {
+   "square": "C1",
+   "shows": "ladder foot, coopered hooped barrel and chest of drawers behind",
+   "ours": [
+    0,
+    6,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "ladder foot, a smooth pale jar, stacked small kegs",
+   "says": "study richer: large hooped barrel and drawer chest; ours jar is a featureless blob",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "plank floor, chest of drawers, keg, stool, puddle (left out)",
+   "ours": [
+    3,
+    6.3,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "planks with nail heads, two jars, table legs",
+   "says": "study richer: floor as good, but it has drawer chest and keg; a pale square patch on our floor",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "roped leather-wrapped bales stacked",
+   "ours": [
+    6.5,
+    7.7,
+    7.7,
+    10
+   ],
+   "render": 1,
+   "there": "two drum crates with rope-twill hoops",
+   "says": "study richer: creased leather bales tied with cord; ours faceted and striped, reads as a toy keg",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "tied burlap sack and bound bales",
+   "ours": [
+    5.2,
+    6.2,
+    6.8,
+    9.6
+   ],
+   "render": 2,
+   "there": "smooth pale sacks, lidded basket, crate",
+   "says": "study richer: coarse burlap with folds and a gathered neck; ours smooth like pottery",
+   "score": 60
+  }
+ ],
+ "whole_sha": "060b0f6d53767070232d1c2108913919cd02d2c537c00208329e2a5e206cdd43"
+}

@@ -1,0 +1,177 @@
+{
+ "leave": "the rope that crosses her keel twice at one place",
+ "study_sha": "ce59a00970b798d845a220c30b3c9bdf3d31a924293cb6cb0220a0ca3e4b5465",
+ "renders": [
+  "hung-boats-1.jpg",
+  "hung-boats-2.jpg"
+ ],
+ "renders_sha": [
+  "3c6a58e2f4025573885e104ee0838cd469edceb9d311995b618b8c453d0f76d1",
+  "27c38846e631bf98d023a3a1057f7d610c37a471f7d789758b8c956c351cb9b9"
+ ],
+ "whole": {
+  "says": "composition and jetty, skiff, rocks hold up; study richer in hull strakes and colour, camp goods, nets and clutter; ours hull dark and flat, camp bare, ground flat",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free-standing tree with hanging moss against dusk sky",
+   "ours": null,
+   "render": 1,
+   "there": "nothing built",
+   "says": "not counted: free-standing tree and far foliage",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "top and end of hung hull with lashed ropes and patch; tree canopy behind",
+   "ours": [
+    2.7,
+    2.3,
+    5.0,
+    4.0
+   ],
+   "render": 1,
+   "there": "hull top under a beam, two ropes, a flat patch",
+   "says": "study richer: clear strakes, rim, lashed patch; ours dark smeared planking, ropes stiff tubes, lashings ribbed cylinders, patch a flat quad",
+   "score": 58
+  },
+  {
+   "square": "A3",
+   "shows": "sliver of hull top with rope, palm, sky",
+   "ours": [
+    5.0,
+    2.6,
+    6.6,
+    4.0
+   ],
+   "render": 1,
+   "there": "hull end, beam on rock, ropes, patch",
+   "says": "study shows only a sliver; ours strakes faint, hull end thin and jagged, ribbed-cylinder lashings, rope as bent pipe",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "tree canopy and sky only",
+   "ours": null,
+   "render": 1,
+   "there": "nothing built",
+   "says": "not counted: tree and sky",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "second hung boat on timber gallows with lantern, striped cloth, rocks, barrel, fish traps",
+   "ours": [
+    0,
+    3.6,
+    2.0,
+    6.6
+   ],
+   "render": 1,
+   "there": "hung boat on gallows, striped cloth, rocks, ropes",
+   "says": "study richer: lantern, barrel, fish traps and nets, stores behind, stronger strakes; ours empty under the boat",
+   "score": 68
+  },
+  {
+   "square": "B2",
+   "shows": "main hung hull with plank patches, rope and block, striped curtain, drying rack, sacks, jars, crates",
+   "ours": [
+    2.6,
+    3.0,
+    5.5,
+    6.6
+   ],
+   "render": 1,
+   "there": "main hull, striped curtain, rack, table, jars",
+   "says": "study far richer: strong coloured strakes with patches, rope through block, fish on rack, crates, sacks, barrels; ours flat dark hull, small sparse goods, floating dark squares on curtain",
+   "score": 58
+  },
+  {
+   "square": "B3",
+   "shows": "hull end, rope knot, open tent with stools and crates, campfire, nets, rock pillar, post lantern, jetty posts",
+   "ours": [
+    4.8,
+    3.2,
+    7.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "hull end, fire, rock, lantern, posts, small pots",
+   "says": "study richer: nets on posts, stools and crates, coiled rope, rope knot, drape; ours bare ground round fire",
+   "score": 68
+  },
+  {
+   "square": "B4",
+   "shows": "mangroves and water; rope rail on posts in front",
+   "ours": [
+    8.0,
+    5.8,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "rope rail on lashed posts, deck",
+   "says": "the built rail matches in rope and lashing; mangroves and water not counted",
+   "score": 92
+  },
+  {
+   "square": "C1",
+   "shows": "grass, weed, rippled sand, iron anchor",
+   "ours": [
+    0.8,
+    5.8,
+    3.2,
+    8.2
+   ],
+   "render": 1,
+   "there": "iron anchor with wood stock, trap, grass",
+   "says": "anchor as well made; flat-faced slightly, arm end plain",
+   "score": 85
+  },
+  {
+   "square": "C2",
+   "shows": "planked rowing skiff with thwarts on rippled sand",
+   "ours": [
+    3.2,
+    6.2,
+    4.7,
+    8.5
+   ],
+   "render": 1,
+   "there": "planked skiff with ribs and thwarts",
+   "says": "ours as rich or richer",
+   "score": 100
+  },
+  {
+   "square": "C3",
+   "shows": "plank jetty on posts, coiled rope, rippled sand",
+   "ours": [
+    5.8,
+    5.8,
+    7.8,
+    8.6
+   ],
+   "render": 1,
+   "there": "plank jetty, posts, braces, rope rail",
+   "says": "ours as rich: braces, lashings, planks",
+   "score": 98
+  },
+  {
+   "square": "C4",
+   "shows": "jetty deck, posts, braces, rope rail; shore water",
+   "ours": [
+    7.4,
+    6.0,
+    10,
+    9.0
+   ],
+   "render": 1,
+   "there": "jetty deck, posts, braces, rail",
+   "says": "ours as rich",
+   "score": 98
+  }
+ ],
+ "whole_sha": "898cd358828262155fbf61a641b6fe5f75e671842a438355b97db382c4b87a75"
+}
