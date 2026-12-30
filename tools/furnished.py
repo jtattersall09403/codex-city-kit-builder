@@ -40,9 +40,9 @@ def held():
 def takeable():
     """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, the real books by title, and the kits' own new items."""
     ids = set(held())
-    for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
+    for x in [y for n in ('measures', 'books') for y in (ROOT / f'kits/core/furnish/{n}.jsonl').read_text(encoding='utf-8').splitlines()]:          # and every book by its title
         r = json.loads(x)
-        if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
+        if r.get('kind', 'book') in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
             ids.add(r['id'])
     from loose import HANGS, books
     ids |= HANGS | books()
@@ -84,7 +84,7 @@ def functions(texts):
 
 def faults(spaces, order, made, owed=(), older=False, known=None):
     """spaces: {name: furnish.json's contents or None} of what is in the draft. order: the rows of order.json. made: functions()."""
-    known, out = held() if known is None else known, []
+    known, out = takeable() if known is None else known, []
     if not older and spaces and not order:
         out.append('no order.json: list every space in the order you build them, each with `made_by`')
     listed = {r.get('space'): r for r in order}

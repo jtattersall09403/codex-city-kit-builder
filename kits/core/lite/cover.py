@@ -51,7 +51,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
 
     surface(u, t): the roof's face as a point; u 0 to 1 along it, t 0 at the eave to 1 at the ridge. It may curve both ways and narrow to a point.
     out: roughly which way is up and out, a vector or a function of (u, t). fine: every sheaf rounded, for a roof within 4 m of an eye.
-    under: what is seen from below, dark reed on its battens. tint(point): a colour or a number, for soot, a new patch, a wet side.
+    under: what is seen from below, dark reed on its battens, or the name of another row (`thatch`, for a room open to its roof). tint(point): a colour or a number, for soot, a new patch, a wet side.
     About 25 triangles a square metre; 45 with fine."""
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
@@ -107,7 +107,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
                 fringe(m, A+lo+lift*.35, B+lo+lift*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
         if under:
             k = max(1, round(wide/1.4))
-            V = stock.v('reed', .03), stock.v('reed', .97)
+            V = [stock.v(under if isinstance(under, str) else 'reed', q) for q in (.03, .97)]
             for j in range(k):
                 q = [S(u, d)-normal(u, max(d, .01))*.05 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
                 _sheet(m, stock.mat, q, [(0, V[0]), (La, V[0]), (La, V[1]), (0, V[1])], .46*col, -normal((j+.5)/k, (d0+d1)/2))
@@ -299,6 +299,21 @@ def mat(m, a, b, z0, high, stock, col=1., both=True, lean=0., seed=0, row='mat',
             _sheet(m, stock.mat, [P(s, i/k), P(e, i/k), P(e, (i+1)/k), P(s, (i+1)/k)], [(f+s*L/2, va), (f+e*L/2, va), (f+e*L/2, vb), (f+s*L/2, vb)], c, [*o, 0.], .7 if both else None)
 
 
+def patterned(m, a, b, z0, z1, stock, dyes, step=.075, n=6, seed=1):
+    """A mat woven of dyed splints in a zigzag, upright between a and b (x, y) from z0 to z1: `dyes` are its colours in the order they climb, `step` one splint,
+    n how many splints a zigzag runs before it turns. Both faces. Gives the way its front looks. (Root-canopy lane: the Sedge-Wardens' screens.)"""
+    g = np.random.default_rng(seed); a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]; L = float(np.linalg.norm(b-a)); f = np.append((b-a)/L, 0); o = np.array([f[1], -f[0], 0])
+    nu, nv = max(4, round(L/step)), max(4, round((z1-z0)/step)); u, v = np.arange(nu+1)*L/nu, np.linspace(z0, z1, nv+1); i, j = np.meshgrid(np.arange(nu), np.arange(nv))
+    C = np.array(dyes, float)[(j+np.abs(i % (2*n)-n)) % (2*len(dyes))//2]*g.uniform(.82, 1.1, i.shape)[..., None]
+    X = lambda p, q: np.append(a, 0)+f*u[p][..., None]+np.array([0, 0, 1.])*v[q][..., None]+o*(.02*np.sin(u[p]*4)*np.sin((v[q]-z0)*3))[..., None]
+    P = np.stack([X(i, j), X(i+1, j), X(i+1, j+1), X(i, j+1)], -2).reshape(-1, 4, 3); v1, v0 = (1-q for q in stock.rows['mat']); w = min(step/stock.metres, (v1-v0)/6); k = (j % 4)*w
+    U = np.stack([np.stack([u[i], u[i+1], u[i+1], u[i]], -1)/stock.metres, v0+.006+np.stack([k, k, k+w, k+w], -1)], -1).reshape(-1, 4, 2); C = np.repeat(C.reshape(-1, 1, 3), 4, 1)
+    for s in (1, -1):
+        t = [0, 1, 2, 0, 2, 3] if s > 0 else [0, 2, 1, 0, 3, 2]
+        m.tris(stock.mat, (P+o*s*.006)[:, t].reshape(-1, 3, 3), U[:, t].reshape(-1, 3, 2), C[:, t].reshape(-1, 3, 3).clip(0, 1), np.broadcast_to(o*s, (len(P)*2, 3, 3)))
+    return o
+
+
 def _net(q, S, T):
     s, t = np.meshgrid(S, T); s, t = s[..., None], t[..., None]; q = np.asarray(q); return (1-t)*((1-s)*q[0]+s*q[1])+t*((1-s)*q[3]+s*q[2])
 
@@ -436,3 +451,142 @@ def moss(m, points, mat, seed=0, long=(.35, 1.1), wide=(.30, .55), col=1.):
             sway = np.array([*g.uniform(-.05, .05, 2), 0])*L
             n = [-d[1], d[0], 0]
             craft._quad(m, mat, [p-d, p+d, p+d+sway-[0, 0, L], p-d+sway-[0, 0, L]], [(u, v-.004), (u+.242, v-.004), (u+.242, v-.488), (u, v-.488)], c, [n]*4)
+
+
+# ---------------------------------------------------------------- bent-pole houses: bundled reed, one skin on any curve, shell scales
+def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None):
+    """Reed bound into a pole along any path: an arch, a raft's edge, a rail, a mast. It swells between its ties and is drawn in under each.
+    r: one radius or one a point. brush: loose ends spread at the start, at the end. taper: what is left of r at the end. over: only this arc of its
+    round is made, (from, to) in turns with 0 up, for what lies half in something. About 14 triangles a tie and side, and 32 a tie for its rope."""
+    P = np.asarray(path, float)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    g = np.random.default_rng(seed+31)
+    N = max(1, round(L[-1]/tie))*2
+    s = np.linspace(0, L[-1], N+1)
+    C = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1)
+    R = np.interp(s, L, np.broadcast_to(np.asarray(r, float), len(P)))*np.linspace(1, taper, N+1)
+    R = R*np.array([pinch if i % 2 else 1.+g.uniform(-.03, .05) for i in range(N+1)])
+    way = np.array([unit(C[min(i+1, N)]-C[max(i-1, 0)]) for i in range(N+1)])
+    up = np.array([0, 0, 1.]) if abs(way[0][2]) < .9 else np.array([1., 0, 0])
+    A = np.linspace(0, math.tau, sides+1) if over is None else np.linspace(over[0], over[1], sides+1)*math.tau
+    va, vb = stock.v(row, .03), stock.v(row, .97)
+    V = np.array([va+(vb-va)*(1-abs(2*(j % 6)/6-1)) for j in range(sides+1)]) if over is None else np.linspace(va, vb, sides+1)
+    X, F = [], []
+    for c, w, q in zip(C, way, R):
+        up = unit(up-w*(up @ w))
+        x = np.cross(w, up)
+        F.append((x, up))
+        X.append(c+(up[None]*np.cos(A)[:, None]+x[None]*np.sin(A)[:, None])*q)
+    tone = np.asarray(col, float)*np.ones(3)
+    C3 = np.array([[tone*(.62 if i % 2 else 1.)*(.80+.24*math.cos(a)) for a in A] for i in range(N+1)])
+    u0 = g.random()
+    X = np.array(X)
+    flip = np.cross(X[1, 0]-X[0, 0], X[0, 1]-X[0, 0]) @ (X[0, 0]-C[0]) > 0
+    m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
+    if rope and over is None:
+        for i in range(1, N, 2):
+            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=min(sides, 6), col=.9)
+    for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
+        ring = X[k][:sides]
+        tip = C[k]+way[k]*sg*R[k]*.4
+        for j in range(sides if over is None else 0):
+            q, uv = [tip, ring[j], ring[(j+1) % sides]], [(0, (va+vb)/2), (.05, va), (.05, vb)]
+            ok = np.cross(q[1]-q[0], q[2]-q[0]) @ (way[k]*sg) > 0
+            m.tris(stock.mat, q if ok else q[::-1], uv if ok else uv[::-1], .5*tone)
+            if on:
+                n = unit(ring[j]-C[k])
+                fringe(m, ring[j], ring[(j+1) % sides], unit(way[k]*sg+n*.22), .30+R[k], n, stock, .86*tone, g)
+    return C, R
+
+
+def skin(m, surface, stock, row, out, wide=.8, high=None, col=1., along='u', seed=0, both=False, off=0., metres=None):
+    """One skin of a row of the sheet on any curved face: hide over ribs, woven mat, the reed lining seen from inside.
+
+    surface(u, t), out: as in `thatch`; the face looks along out. along: the way the strands run, 'u' or 't'. col: a number, a colour or a function
+    of (u, t). wide: metres to a facet along u. high: metres to a facet up t, or the row's own width where the strands run along u, so that the
+    picture turns back at a row of points. both: the other side too. About 2/(wide*high) triangles a square metre."""
+    S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
+    way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
+    tint = col if callable(col) else (lambda u, t: col)
+    T = np.linspace(0, 1, 41)
+    U = np.linspace(0, 1, 25)
+    up = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.mean([[S(u, t) for t in T] for u in (.2, .5, .8)], 0), axis=0), axis=1))]
+    ac = np.r_[0, np.cumsum(np.max([np.linalg.norm(np.diff([S(u, t) for u in U], axis=0), axis=1) for t in (.02, .35, .7)], 0))]
+    tall = stock.tall(row) if metres is None else metres
+    nt = max(1, round(up[-1]/(tall if along == 'u' else high or 1.)))
+    if along == 'u' and high:
+        nt *= max(1, round(tall/high))
+    nu = max(1, round(ac[-1]/(tall if along == 't' else wide)))
+    if along == 't' and wide < tall:
+        nu *= max(1, round(tall/wide))
+    ts, us = np.interp(np.linspace(0, up[-1], nt+1), up, T), np.interp(np.linspace(0, ac[-1], nu+1), ac, U)
+    g = np.random.default_rng(seed+77)
+    va, vb, f = stock.v(row, .03), stock.v(row, .97), g.random()
+    N = np.array([[unit(way(u, t)) for u in us] for t in ts])
+    P = np.array([[S(u, t) for u in us] for t in ts])+N*off
+    if along == 'u':
+        k = max(1, round(tall/(up[-1]/nt)))
+        w = [abs((i/k+1) % 2-1) for i in range(nt+1)]
+        UV = np.array([[(f+a/stock.metres, va+(vb-va)*q) for a in np.interp(us, U, ac)] for q in w])
+    else:
+        k = max(1, round(tall/(ac[-1]/nu)))
+        w = [abs((i/k+1) % 2-1) for i in range(nu+1)]
+        UV = np.array([[(f+b/stock.metres, va+(vb-va)*q) for q in w] for b in np.interp(ts, T, up)])
+    C = np.array([[np.asarray(tint(u, t), float)*np.ones(3)*(1+.06*math.sin(9*u+seed)*math.sin(7*t+1)) for u in us] for t in ts])
+    n = np.cross(P[0, min(1, nu)]-P[0, 0], P[min(1, nt), 0]-P[0, 0]) if nt else np.zeros(3)
+    if np.linalg.norm(n) < 1e-9:
+        n = np.cross(P[nt//2, 1]-P[nt//2, 0], P[nt//2+(nt > 1), 0]-P[nt//2-(nt//2 > 0), 0])
+    i, j = nt//2, nu//2
+    d = np.cross(P[i, min(j+1, nu)]-P[i, max(j-1, 0)], P[min(i+1, nt), j]-P[max(i-1, 0), j]) @ N[i, j]
+    m.grid(stock.mat, P, UV, C, True, flip=bool(d < 0))
+    if both:
+        m.grid(stock.mat, P-N*.012, UV, C*.62, True, flip=bool(d < 0), back=True)
+
+
+def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, out=(0, 0, 1), lift=.05, under=None):
+    """Shells laid as scales, lapping, on any curved face: each a fan of six, bellied, its rim off the one below. surface and out as in `thatch`.
+    row: a row of the sheet holding `cells` shells side by side, hinge up. under: the tone of the bed they lie in, or None. About 90 triangles a
+    square metre at .4: for a small dome or a door, or give a larger size to what is far."""
+    S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
+    way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
+    g, T, U = np.random.default_rng(seed+13), np.linspace(0, 1, 61), np.linspace(0, 1, 49)
+    up = np.r_[0, np.cumsum(np.linalg.norm(np.diff([S(.5, t) for t in T], axis=0), axis=1))]
+    K = max(2, round(up[-1]/(size*.62)))
+    va, vb = stock.v(row, .02), stock.v(row, .98)
+    for c in range(K):
+        s0 = up[-1]*c/K
+        t0 = float(np.interp(s0, up, T))
+        run = np.r_[0, np.cumsum(np.linalg.norm(np.diff([S(u, t0) for u in U], axis=0), axis=1))]
+        n = int(run[-1]/(size*.88))
+        if n < 2:
+            continue
+        for i in range(n):
+            s = (i+(.5 if c % 2 else 0.)+g.uniform(-.08, .08))*run[-1]/n
+            u = float(np.interp(s % run[-1], run, U))
+            k = size*g.uniform(.88, 1.14)
+            a, o = S(u, t0), unit(way(u, t0))
+            top = S(u, float(np.interp(min(up[-1], s0+k*.9), up, T)))
+            y = unit(top-a)
+            x = unit(np.cross(y, o))
+            o = unit(np.cross(x, y))
+            turn = g.uniform(-.10, .10)
+            x, y = x*math.cos(turn)+y*math.sin(turn), y*math.cos(turn)-x*math.sin(turn)
+            h = lift*g.uniform(.8, 1.5)
+            hinge = a+y*k*.80+o*.012
+            rim = [(-.50, .42), (-.44, .16), (-.22, .02), (0., -.03), (.22, .02), (.44, .16), (.50, .42)]
+            mid = a+y*k*.30+o*(h+.045*k/.4)
+            R = [a+x*q*k+y*r*k+o*h*(1.-.35*abs(q)) for q, r in rim]
+            q0 = int(g.integers(cells))
+            uv = lambda q, r: ((q0+.5+q*.94)/cells, va+(vb-va)*(1-(r+.05)/.90))
+            tone = np.asarray(col, float)*np.ones(3)*g.uniform(.74, 1.06)
+            E = [hinge-x*.13*k, *R, hinge+x*.13*k]
+            W = [uv(-.13, .80), *[uv(*p) for p in rim], uv(.13, .80)]
+            for j in range(len(E)):
+                p, q, w1, w2 = E[j], E[(j+1) % len(E)], W[j], W[(j+1) % len(E)]
+                tri, w, sh = [mid, p, q], [uv(0, .30), w1, w2], [1., .72 if j in (0, 8) else .92, .72 if j in (7, 8) else .92]
+                if np.cross(p-mid, q-mid) @ o < 0:
+                    tri, w, sh = [mid, q, p], [w[0], w[2], w[1]], [sh[0], sh[2], sh[1]]
+                nn = [unit(o+(v-mid)*1.1) for v in tri]
+                m.tris(stock.mat, tri, w, np.array(sh)[:, None]*tone, nn)
+    if under is not None:
+        skin(m, surface, stock, row, out, wide=.9, high=.6, col=under, off=-.01)

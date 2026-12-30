@@ -112,7 +112,7 @@ class Mesh:
         P = np.stack([c[0]+r[:, None]*np.cos(A), c[1]+r[:, None]*np.sin(A)*squash, np.broadcast_to(c[2]+z[:, None], (len(r), n+1))], -1)
         run = np.r_[0, np.cumsum(np.hypot(np.diff(r), np.diff(z)))]
         wrap = wraps or max(1, round((a1-a0)*R/k)); UV = np.stack(np.broadcast_arrays(np.linspace(0, wrap, n+1)[None], (run/(vscale or k))[:, None]), -1)
-        C = col if np.ndim(col) == 0 else np.repeat(np.asarray(col)[:, None], n+1, 1)
+        C = col if np.ndim(col) == 0 else np.broadcast_to(col, (len(r), n+1, 3)) if np.shape(col) == (3,) and len(r) != 3 else np.repeat(np.asarray(col)[:, None], n+1, 1)
         self.grid(mat, P, UV, C, smooth)
 
     def add(self, other, at=(0, 0, 0), yaw=0., scale=1., tint=1.):
