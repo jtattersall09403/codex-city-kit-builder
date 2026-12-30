@@ -282,6 +282,21 @@
      "lens": 13
     },
     {
+     "name": "The guards' hut",
+     "room": "HutHigh",
+     "eye": [
+      0.0,
+      -1.9,
+      1.7
+     ],
+     "look": [
+      0.2,
+      1.4,
+      0.8
+     ],
+     "lens": 13
+    },
+    {
      "name": "The clay cellar",
      "room": "ClayCellar",
      "eye": [
@@ -636,6 +651,21 @@
       -0.4,
       -3.6,
       -2.9
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The pilot's house on the roof",
+     "room": "RoofHouse",
+     "eye": [
+      -1.2,
+      -1.7,
+      1.7
+     ],
+     "look": [
+      0.5,
+      1.4,
+      0.9
      ],
      "lens": 14
     },

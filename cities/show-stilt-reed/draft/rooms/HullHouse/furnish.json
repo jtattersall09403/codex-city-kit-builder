@@ -4,7 +4,23 @@
  "about": "The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
  "whose": "the haulers' family",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley stove, bricked in again 1, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 2, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseNetA": "dressing, part of the building: a net full of nothing 3, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 4, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 5, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 6, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 7, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 8, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable 10, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilB": "dressing, part of the building: a cable she is splicing 11, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseFid": "dressing, part of the building: a fid and a mallet 12, tied, sewn or pegged where it is",
+  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 13, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 14, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBoat": "dressing, part of the building: mitts and floats 15, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "pallet",
@@ -22,23 +38,6 @@
     4.712
    ],
    "form": "ware:ReedPallet"
-  },
-  {
-   "id": "burner",
-   "piece": "wood burner",
-   "role": "station",
-   "put": {
-    "fills": "h-2"
-   },
-   "why": "the ship's own galley stove",
-   "user": "her mother",
-   "pose": [
-    -1.1,
-    1.7,
-    0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:1AD5CF"
   },
   {
    "id": "wood",
@@ -202,27 +201,6 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:0A3261"
-  },
-  {
-   "id": "fishes",
-   "piece": "hanging basket",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.36,
-     0.6
-    ],
-    "foot": 1.95
-   },
-   "why": "bread, out of the rats' reach",
-   "pose": [
-    -1.169,
-    0.539,
-    1.95,
-    0.0
-   ],
-   "form": "ware:HungBasket"
   },
   {
    "id": "meal",

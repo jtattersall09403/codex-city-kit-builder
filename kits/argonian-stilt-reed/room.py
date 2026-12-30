@@ -149,10 +149,13 @@ class Room:
         self.rec["bounds"] = dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist())
         self.rec["refs"] = [dict(id=f"stilt-reed/{hashlib.sha1((self.id+r['what']+str(i)).encode()).hexdigest()[:16]}", mesh=prefix+r["key"], type="DOOR" if r.get("slot") else "STAT", slot=r.get("slot"), position=[round(v, 4) for v in r["at"]], yaw=round(r["yaw"], 6), scale=r["scale"], section=f"show-stilt-reed/{self.id}", what=r["what"]) for i, r in enumerate(self.site.refs)]
         self.fur["fixed"] = {prefix+r["key"]: "hung in its doorway from the lintel, on cords that go through the frame" for r in self.site.refs if r["key"].startswith("LeafHide") or r["key"] == "LeafSkull"}
+        self.fur["fixed"].update({prefix+r["key"]: f"dressing, part of the building: {r['what'].split(': ')[-1]}, tied, sewn or pegged where it is" for r in self.site.refs if r.get("dressing")})
         S = solids(self.site)
         check.write_solids(d/"solids.json", S)
         T = []
         for r in self.site.refs:
+            if r.get("dressing") == "lies":          # a blanket or a mat lies over what is held: it is no floor and no wall to it
+                continue
             c, s = math.cos(r["yaw"]), math.sin(r["yaw"])
             R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]])
             T += [(np.asarray(v[0], float).reshape(-1, 3) @ R*r["scale"]+r["at"]) for v in self.site.made[r["key"]].merged().values()]

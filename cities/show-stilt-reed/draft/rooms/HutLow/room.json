@@ -285,6 +285,24 @@
    ],
    "shadow": false,
    "fixture": "the window"
+  },
+  {
+   "kind": "glow",
+   "id": "spark",
+   "at": [
+    0.5,
+    1.8,
+    0.35
+   ],
+   "radius": 1.7,
+   "strength": 0.8,
+   "colour": [
+    0.45,
+    0.68,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "struck bone in a jar"
   }
  ],
  "fires": [
@@ -497,6 +515,441 @@
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
    "what": "HutLow: rail"
+  },
+  {
+   "id": "stilt-reed/e0f821a12a38b336",
+   "mesh": "ARGSrdDHutLowLine0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": -1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: teeth and joints on a cord 1"
+  },
+  {
+   "id": "stilt-reed/43bc0ff824056747",
+   "mesh": "ARGSrdDHutLowLine0Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": -1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 2"
+  },
+  {
+   "id": "stilt-reed/6069b1e222d695bd",
+   "mesh": "ARGSrdDHutLowLine1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": 1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: teeth and joints on a cord 3"
+  },
+  {
+   "id": "stilt-reed/f308d505fb3b0202",
+   "mesh": "ARGSrdDHutLowLine1Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": 1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 4"
+  },
+  {
+   "id": "stilt-reed/b0925fc32f25d2b1",
+   "mesh": "ARGSrdDHutLowLine2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": -0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: teeth and joints on a cord 5"
+  },
+  {
+   "id": "stilt-reed/f125181ad99767cf",
+   "mesh": "ARGSrdDHutLowLine2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": -0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 6"
+  },
+  {
+   "id": "stilt-reed/517b04c0d1b7dd04",
+   "mesh": "ARGSrdDHutLowLine3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": 0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: teeth and joints on a cord 7"
+  },
+  {
+   "id": "stilt-reed/18b9d405cd4713b6",
+   "mesh": "ARGSrdDHutLowLine3Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": 0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 8"
+  },
+  {
+   "id": "stilt-reed/6f7a5a794abf31d1",
+   "mesh": "ARGSrdDHutLowFeather0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": -0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: hackwing feathers, one bunch for each storm 9"
+  },
+  {
+   "id": "stilt-reed/f3f35b4a488f6cf2",
+   "mesh": "ARGSrdDHutLowFeather0Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": -0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 10"
+  },
+  {
+   "id": "stilt-reed/d9927d5e0c3be373",
+   "mesh": "ARGSrdDHutLowFeather1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": 0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: hackwing feathers, one bunch for each storm 11"
+  },
+  {
+   "id": "stilt-reed/c37e5110432d1427",
+   "mesh": "ARGSrdDHutLowFeather1Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": 0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 12"
+  },
+  {
+   "id": "stilt-reed/558b785da8a2d732",
+   "mesh": "ARGSrdDHutLowFeather2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    -1.0,
+    2.75
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: hackwing feathers, one bunch for each storm 13"
+  },
+  {
+   "id": "stilt-reed/b48654e1c9b97125",
+   "mesh": "ARGSrdDHutLowFeather2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    -1.0,
+    2.75
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: its cords 14"
+  },
+  {
+   "id": "stilt-reed/ec6ec07e5040d1d4",
+   "mesh": "ARGSrdDHutLowCoat0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.9178,
+    2.2716,
+    1.72
+   ],
+   "yaw": 0.383972,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a rubber coat for sale 15"
+  },
+  {
+   "id": "stilt-reed/b653f265e953a9d7",
+   "mesh": "ARGSrdDHutLowCoat1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.225,
+    2.1218,
+    1.72
+   ],
+   "yaw": 0.523599,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a rubber coat for sale 16"
+  },
+  {
+   "id": "stilt-reed/64948dc8df8bfd50",
+   "mesh": "ARGSrdDHutLowCoat2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.5084,
+    1.9306,
+    1.72
+   ],
+   "yaw": 0.663225,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a rubber coat for sale 17"
+  },
+  {
+   "id": "stilt-reed/f8d4b7903c7b4096",
+   "mesh": "ARGSrdDHutLowBoots0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.8316,
+    2.0583,
+    0.0
+   ],
+   "yaw": 0.383972,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: rubber boots for sale 18"
+  },
+  {
+   "id": "stilt-reed/f11ae162b920750b",
+   "mesh": "ARGSrdDHutLowBoots1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.0763,
+    1.9417,
+    0.0
+   ],
+   "yaw": 0.506145,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: rubber boots for sale 19"
+  },
+  {
+   "id": "stilt-reed/34eed10c310ef278",
+   "mesh": "ARGSrdDHutLowBoots2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.3049,
+    1.796,
+    0.0
+   ],
+   "yaw": 0.628319,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: rubber boots for sale 20"
+  },
+  {
+   "id": "stilt-reed/2b39dcd7f16c85f3",
+   "mesh": "ARGSrdDHutLowBoots3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.514,
+    1.6236,
+    0.0
+   ],
+   "yaw": 0.750492,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: rubber boots for sale 21"
+  },
+  {
+   "id": "stilt-reed/036bd0ef77c2a29c",
+   "mesh": "ARGSrdDHutLowGloves",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    2.37,
+    1.42
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: gloves for sale 22"
+  },
+  {
+   "id": "stilt-reed/01bf5a8dec9fc899",
+   "mesh": "ARGSrdDHutLowMask",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2718,
+    2.0353,
+    1.55
+   ],
+   "yaw": -0.558505,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: the face that keeps the storm out 23"
+  },
+  {
+   "id": "stilt-reed/cc28961e4de34bdf",
+   "mesh": "ARGSrdDHutLowMask2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.2825,
+    -0.7416,
+    1.62
+   ],
+   "yaw": 1.884956,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: her mother's face 24"
+  },
+  {
+   "id": "stilt-reed/b40ecbda729fedc2",
+   "mesh": "ARGSrdDHutLowSap",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.66,
+    -0.42,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: warm sap in a dish 25"
+  },
+  {
+   "id": "stilt-reed/890851cad5642b48",
+   "mesh": "ARGSrdDHutLowSlabs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.62,
+    1.95,
+    0.0
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: sheets of rubber 26"
+  },
+  {
+   "id": "stilt-reed/bd85855e89ed72c2",
+   "mesh": "ARGSrdDHutLowHide",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.3,
+    0.0
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a mat for whoever has come to buy 27"
+  },
+  {
+   "id": "stilt-reed/454d2a6ef49c9abc",
+   "mesh": "ARGSrdDHutLowBlanket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    -0.38,
+    0.5
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: a blanket for the guest 28"
+  },
+  {
+   "id": "stilt-reed/6927d5b238863060",
+   "mesh": "ARGSrdDHutLowSpark",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.5,
+    1.95,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutLow",
+   "what": "HutLow: splinters of a struck bone in a jar: they hold the charge for years 29"
   }
  ]
 }

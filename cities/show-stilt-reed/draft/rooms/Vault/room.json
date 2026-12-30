@@ -181,6 +181,24 @@
    ],
    "shadow": false,
    "fixture": "light that has come in along the water"
+  },
+  {
+   "kind": "glow",
+   "id": "hatchlight",
+   "at": [
+    -1.4,
+    2.1,
+    -0.45
+   ],
+   "radius": 3.4,
+   "strength": 1.9,
+   "colour": [
+    0.34,
+    0.86,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the harbour's light, up through the hatch"
   }
  ],
  "fires": [],
@@ -278,7 +296,7 @@
  ],
  "bounds": {
   "lo": [
-   -2.129,
+   -2.3,
    -4.287,
    -4.4
   ],
@@ -378,6 +396,156 @@
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: rack-u"
+  },
+  {
+   "id": "stilt-reed/f1c8d3c52eb17e19",
+   "mesh": "ARGSrdDVaultHoist",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.0,
+    1.0,
+    2.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the hoist over the hatch 1"
+  },
+  {
+   "id": "stilt-reed/28e3c68d87c84687",
+   "mesh": "ARGSrdDVaultChain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.03,
+    -0.62,
+    1.62
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a sling for the hoist 2"
+  },
+  {
+   "id": "stilt-reed/16d23f1a14db9d96",
+   "mesh": "ARGSrdDVaultCoils",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.03,
+    -0.95,
+    1.62
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a line 3"
+  },
+  {
+   "id": "stilt-reed/f3e42caa42feb732",
+   "mesh": "ARGSrdDVaultTally",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -1.62,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: what has come up, in fives 4"
+  },
+  {
+   "id": "stilt-reed/b6064c1c4c91e348",
+   "mesh": "ARGSrdDVaultBaleA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.66,
+    -3.55,
+    0.0
+   ],
+   "yaw": 0.08,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: raw cloth 5"
+  },
+  {
+   "id": "stilt-reed/d8c063c7cd9a9663",
+   "mesh": "ARGSrdDVaultBaleB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.68,
+    -3.5,
+    0.47
+   ],
+   "yaw": -0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: raw cloth 6"
+  },
+  {
+   "id": "stilt-reed/2e21836aab8ace56",
+   "mesh": "ARGSrdDVaultCatch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.72,
+    -3.05,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: live shell in a wet net 7"
+  },
+  {
+   "id": "stilt-reed/9f5de80ac4e94ed3",
+   "mesh": "ARGSrdDVaultCoilF",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.95,
+    -2.35,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a cable 8"
+  },
+  {
+   "id": "stilt-reed/159ea4eeae3b9f4d",
+   "mesh": "ARGSrdDVaultArms",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    2.6,
+    0.42
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: blades off three ships, made fast until they are paid for 9"
+  },
+  {
+   "id": "stilt-reed/e858c1518ec6cba3",
+   "mesh": "ARGSrdDVaultMossA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.5,
+    -0.42
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: weed under the floor 10"
   }
  ]
 }

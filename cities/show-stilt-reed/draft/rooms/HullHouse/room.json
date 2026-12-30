@@ -297,6 +297,24 @@
    ],
    "shadow": false,
    "fixture": "a seam that has opened"
+  },
+  {
+   "kind": "daylight",
+   "id": "port",
+   "at": [
+    4.3,
+    0,
+    1.35
+   ],
+   "radius": 3.2,
+   "strength": 1.2,
+   "colour": [
+    0.75,
+    0.82,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the round light in the bow"
   }
  ],
  "fires": [],
@@ -340,7 +358,7 @@
   },
   {
    "who": "her mother",
-   "at": "burner",
+   "at": "h-3",
    "side": "front",
    "does": "stirs"
   }
@@ -497,6 +515,231 @@
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: net-bed"
+  },
+  {
+   "id": "stilt-reed/c86129926c134f9e",
+   "mesh": "ARGSrdDHullHouseStove",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    1.78,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: the ship's galley stove, bricked in again 1"
+  },
+  {
+   "id": "stilt-reed/559e17487be074ce",
+   "mesh": "ARGSrdDHullHouseWash",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.62,
+    1.3,
+    2.1
+   ],
+   "yaw": 0.02,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: washing over the stove's warmth 2"
+  },
+  {
+   "id": "stilt-reed/8dcf264109eb5e85",
+   "mesh": "ARGSrdDHullHouseNetA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.75,
+    2.6
+   ],
+   "yaw": 0.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a net full of nothing 3"
+  },
+  {
+   "id": "stilt-reed/4cd68442523efe0c",
+   "mesh": "ARGSrdDHullHouseOnions",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.95,
+    -0.55,
+    2.62
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: onions and fish, out of the rats' reach 4"
+  },
+  {
+   "id": "stilt-reed/f892c746d25794e6",
+   "mesh": "ARGSrdDHullHouseCurtain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.92,
+    1.32,
+    1.95
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: sailcloth between the berth and the bow 5"
+  },
+  {
+   "id": "stilt-reed/d5162e5073c20ba1",
+   "mesh": "ARGSrdDHullHouseCurtain2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.92,
+    -1.3,
+    1.95
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: the same 6"
+  },
+  {
+   "id": "stilt-reed/d11d8cbfb1e92349",
+   "mesh": "ARGSrdDHullHouseBlank",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6,
+    1.72,
+    0.44
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: the hauler's blanket 7"
+  },
+  {
+   "id": "stilt-reed/41c4d72d47c60dfb",
+   "mesh": "ARGSrdDHullHouseMatA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6,
+    1.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a mat 8"
+  },
+  {
+   "id": "stilt-reed/0d466cd415c9ea38",
+   "mesh": "ARGSrdDHullHouseMatB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    -0.95,
+    0.0
+   ],
+   "yaw": 0.04,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a mat 9"
+  },
+  {
+   "id": "stilt-reed/8f2f72ecceabccb0",
+   "mesh": "ARGSrdDHullHouseCoilA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.35,
+    -1.05,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: hauling cable 10"
+  },
+  {
+   "id": "stilt-reed/5548bab347dcd376",
+   "mesh": "ARGSrdDHullHouseCoilB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.25,
+    0.02,
+    0.77
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a cable she is splicing 11"
+  },
+  {
+   "id": "stilt-reed/b1c9c6cb253c32f0",
+   "mesh": "ARGSrdDHullHouseFid",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.95,
+    0.18,
+    0.77
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a fid and a mallet 12"
+  },
+  {
+   "id": "stilt-reed/f1e42d71d8fae29e",
+   "mesh": "ARGSrdDHullHousePort",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.72,
+    0.0,
+    1.32
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a round light from her stern 13"
+  },
+  {
+   "id": "stilt-reed/a4884054b48b390c",
+   "mesh": "ARGSrdDHullHouseLady",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.3,
+    -0.55,
+    0.0
+   ],
+   "yaw": 2.641593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: her figurehead, brought in out of the rain 14"
+  },
+  {
+   "id": "stilt-reed/7cefc569c08c8084",
+   "mesh": "ARGSrdDHullHouseBoat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.1,
+    -1.35,
+    2.0
+   ],
+   "yaw": 0.15,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: mitts and floats 15"
   }
  ]
 }

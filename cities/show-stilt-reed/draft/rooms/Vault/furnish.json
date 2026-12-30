@@ -4,7 +4,18 @@
  "about": "Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
  "whose": "the factor",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDVaultHoist": "dressing, part of the building: the hoist over the hatch 1, tied, sewn or pegged where it is",
+  "ARGSrdDVaultChain": "dressing, part of the building: a sling for the hoist 2, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoils": "dressing, part of the building: a line 3, tied, sewn or pegged where it is",
+  "ARGSrdDVaultTally": "dressing, part of the building: what has come up, in fives 4, tied, sewn or pegged where it is",
+  "ARGSrdDVaultBaleA": "dressing, part of the building: raw cloth 5, tied, sewn or pegged where it is",
+  "ARGSrdDVaultBaleB": "dressing, part of the building: raw cloth 6, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCatch": "dressing, part of the building: live shell in a wet net 7, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 8, tied, sewn or pegged where it is",
+  "ARGSrdDVaultArms": "dressing, part of the building: blades off three ships, made fast until they are paid for 9, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 10, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "desk",
@@ -148,7 +159,7 @@
    "why": "for the hoist",
    "pose": [
     1.998,
-    -0.363,
+    0.097,
     1.249,
     4.712
    ],

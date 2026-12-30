@@ -4,7 +4,21 @@
  "about": "A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
  "whose": "the pilot",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 1, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 2, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBlanket": "dressing, part of the building: a striped blanket 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBoat": "dressing, part of the building: a boat her father carved 5, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a broken pot with something growing in it 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseOars": "dressing, part of the building: her oars 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoat": "dressing, part of the building: oilskins 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoat2": "dressing, part of the building: a coat 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseGlass": "dressing, part of the building: a brass glass, screwed down 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 15, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "bed",
@@ -13,36 +27,18 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.5
+    "along": 0.58
    },
    "why": "her own bed",
    "user": "the pilot",
    "must": true,
    "pose": [
-    -0.006,
+    0.145,
     1.533,
     0.0,
     4.712
    ],
    "form": "King of the Murkmire.esp:0259DB"
-  },
-  {
-   "id": "cradle",
-   "piece": "small lidded basket",
-   "role": "store",
-   "put": {
-    "against": "w",
-    "in": "zone:A",
-    "along": 0.74
-   },
-   "why": "the hatchling's bed, for the next month or so",
-   "pose": [
-    -2.205,
-    1.02,
-    0.0,
-    1.571
-   ],
-   "form": "ArgoniaOwn.esp:0F70D1"
   },
   {
    "id": "table",
@@ -88,37 +84,19 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.38
+    "along": 0.52
    },
    "why": "clothes, a brass glass and a pilot's licence",
    "contents": "household",
    "owner": "the pilot",
    "lock": 1,
    "pose": [
-    -2.059,
-    -0.407,
+    -2.053,
+    0.069,
     0.0,
     1.571
    ],
    "form": "ware:OakChestStore"
-  },
-  {
-   "id": "burner",
-   "piece": "wood burner",
-   "role": "station",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.97
-   },
-   "why": "it is iron: no fire is let on to a roof any other way",
-   "pose": [
-    1.93,
-    -1.519,
-    0.0,
-    4.712
-   ],
-   "form": "King of the Murkmire.esp:1AD5CF"
   },
   {
    "id": "jar",
@@ -131,7 +109,7 @@
    },
    "why": "sweet water, carried up",
    "pose": [
-    -2.086,
+    -2.081,
     -1.777,
     0.0,
     1.571
@@ -153,49 +131,11 @@
    "why": "it is seen from the bar",
    "pose": [
     -0.619,
-    -0.32,
+    -0.35,
     1.95,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "map",
-   "piece": "small wall map",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.52,
-    "height": 1.6
-   },
-   "why": "soundings, corrected every year",
-   "pose": [
-    -0.073,
-    -2.284,
-    1.261,
-    3.142
-   ],
-   "form": "ArgoniaOwn.esp:0F70F5"
-  },
-  {
-   "id": "panel",
-   "piece": "flat basket",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.3,
-    "height": 1.75
-   },
-   "why": "her mother's",
-   "pose": [
-    -2.25,
-    -0.903,
-    1.365,
-    1.571
-   ],
-   "form": "King of the Murkmire.esp:0157E5"
   },
   {
    "id": "rug",
@@ -235,9 +175,9 @@
    "id": "votive",
    "role": "goods",
    "put": {
-    "against": "n",
+    "against": "w",
     "in": "zone:A",
-    "along": 0.06
+    "along": 0.36
    },
    "goods": "household",
    "owner": "the pilot",
@@ -250,10 +190,10 @@
    "why": "a votive bowl with a shell in it, and a doll",
    "wide": 0.6,
    "pose": [
-    -1.751,
-    2.104,
+    -2.1,
+    -1.78,
     0.0,
-    0.0
+    1.5708
    ]
   }
  ],

@@ -4,7 +4,22 @@
  "about": "A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
  "whose": "the antiquary",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 1, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 2, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHelm": "dressing, part of the building: a centurion's helmet out of the canal 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseStatue": "dressing, part of the building: a small ancestor with barnacles 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 5, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseAmphora": "dressing, part of the building: wine that has been under water for a hundred years 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseTray": "dressing, part of the building: rings on red cloth, made fast 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 14, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "shelves",
@@ -18,7 +33,7 @@
    "why": "what the water gave back",
    "pose": [
     -0.551,
-    2.409,
+    2.401,
     0.0,
     0.0
    ],
@@ -36,7 +51,7 @@
    "why": "ledgers: who lost what, and where it lay",
    "pose": [
     -1.783,
-    -0.148,
+    1.232,
     0.0,
     1.571
    ],
@@ -53,7 +68,7 @@
    },
    "why": "a centurion's, less one plate",
    "pose": [
-    1.788,
+    1.771,
     -1.726,
     0.0,
     4.712
@@ -131,8 +146,8 @@
    },
    "why": "somebody's grandmother: nobody has asked for her",
    "pose": [
-    1.939,
-    -0.322,
+    1.864,
+    2.048,
     1.212,
     4.712
    ],
@@ -230,7 +245,7 @@
    "why": "silvered in Gideon",
    "pose": [
     0.778,
-    2.516,
+    2.488,
     3.86,
     0.0
    ],
@@ -288,7 +303,7 @@
    "why": "over the desk and the bed",
    "pose": [
     -0.451,
-    -0.66,
+    -0.9,
     4.55,
     0.0
    ],

@@ -5,38 +5,51 @@
  "whose": "the Hutan-Tzel",
  "narrow": [],
  "fixed": {
-  "ARGSrdLeafHideLow": "hung in its doorway from the lintel, on cords that go through the frame"
+  "ARGSrdLeafHideLow": "hung in its doorway from the lintel, on cords that go through the frame",
+  "ARGSrdDHutLowLine0": "dressing, part of the building: teeth and joints on a cord 1, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine0Cords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine1": "dressing, part of the building: teeth and joints on a cord 3, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine1Cords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine2": "dressing, part of the building: teeth and joints on a cord 5, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine2Cords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine3": "dressing, part of the building: teeth and joints on a cord 7, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine3Cords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather0": "dressing, part of the building: hackwing feathers, one bunch for each storm 9, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather0Cords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather1": "dressing, part of the building: hackwing feathers, one bunch for each storm 11, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather1Cords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather2": "dressing, part of the building: hackwing feathers, one bunch for each storm 13, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather2Cords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCoat0": "dressing, part of the building: a rubber coat for sale 15, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCoat1": "dressing, part of the building: a rubber coat for sale 16, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCoat2": "dressing, part of the building: a rubber coat for sale 17, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBoots0": "dressing, part of the building: rubber boots for sale 18, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBoots1": "dressing, part of the building: rubber boots for sale 19, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBoots2": "dressing, part of the building: rubber boots for sale 20, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBoots3": "dressing, part of the building: rubber boots for sale 21, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowGloves": "dressing, part of the building: gloves for sale 22, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out 23, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face 24, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSap": "dressing, part of the building: warm sap in a dish 25, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSlabs": "dressing, part of the building: sheets of rubber 26, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowHide": "dressing, part of the building: a mat for whoever has come to buy 27, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBlanket": "dressing, part of the building: a blanket for the guest 28, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 29, tied, sewn or pegged where it is"
  },
  "things": [
-  {
-   "id": "jar",
-   "piece": "murk jar",
-   "role": "store",
-   "put": {
-    "fills": "nook-1"
-   },
-   "why": "rain, caught off the roof",
-   "pose": [
-    1.15,
-    1.75,
-    -0.003,
-    5.542
-   ],
-   "form": "King of the Murkmire.esp:0A3261"
-  },
   {
    "id": "basket",
    "piece": "lidded basket",
    "role": "store",
    "put": {
-    "fills": "nook-2"
+    "fills": "nook-1"
    },
    "why": "smoked meat",
    "pose": [
-    -1.15,
-    1.7,
-    -0.001,
-    0.742
+    1.15,
+    1.75,
+    -0.003,
+    5.542
    ],
    "form": "King of the Murkmire.esp:08EADC"
   },
@@ -55,46 +68,6 @@
     4.242
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "mat",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "at": "fire",
-    "side": "front",
-    "gap": 0.12,
-    "slide": 0.45
-   },
-   "why": "to sit on when the seats are taken",
-   "pose": [
-    -0.0,
-    -0.839,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
-   "id": "bones",
-   "piece": "wind chimes",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.5,
-     0.3
-    ],
-    "foot": 1.95
-   },
-   "why": "it shivers before a storm does",
-   "pose": [
-    -0.15,
-    -0.689,
-    1.95,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:198D13"
   },
   {
    "id": "sorter",

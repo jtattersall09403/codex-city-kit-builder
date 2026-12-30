@@ -29,7 +29,7 @@ dump = lambda f, o: (D/f).write_text(json.dumps(o, indent=1, default=float)+"\n"
 def gather():
     """Every site by name, with where its metres lie, and one table of models."""
     sites = {k: (yards.site(k), np.array([*o, 0.])) for k, (_, o) in yards.SCENES.items()}
-    R = {k: f() for k, f in rooms.ALL.items()}
+    R = {k: rooms.made(k) for k in rooms.ALL}
     made, meta, uses, clash = {}, {}, {}, []
     for name, s in [*((k, s) for k, (s, _) in sites.items()), *((k, r.site) for k, r in R.items())]:
         for k, m in s.made.items():
@@ -140,8 +140,13 @@ def main(argv):
     shaded(sites, R, made, uses)
     print(f"shaded, {time.time()-t:.0f} s")
     big = {k for k in made if meta[k] == "building"}
-    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"kind": "room"} if meta[k] == "room" else {})) for k, m in made.items()]
-    n = nif.write(q, FOLDER, LOOKS)
+    q = [dict(path=D/"Data"/"meshes"/"Argonia"/SUB/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big, **({"goods": False} if any(k.startswith("D"+n) for n in rooms.ALL) or k[:2] == "Y_" else {}), **({"kind": "room"} if meta[k] == "room" else {})) for k, m in made.items()]
+    quick, seen = "--quick" in argv, D/"maps"/"written.json"          # --quick: only what has changed since, and no far cuts: for the loop of a scene, never for the hand-over
+    sig = {r["path"].stem: hashlib.md5(b"".join(np.asarray(a, "f4").tobytes() for k in sorted(r["parts"]) for a in r["parts"][k])+repr((sorted(r["parts"]), len(r["boxes"]), len(r["hulls"]))).encode()).hexdigest() for r in q}
+    had = json.loads(seen.read_text()) if quick and seen.exists() else {}
+    q = [r for r in q if had.get(r["path"].stem) != sig[r["path"].stem] or not r["path"].exists()]
+    n = nif.write(q, FOLDER, LOOKS) if q else {}
+    seen.write_text(json.dumps(sig))
     print(f"{len(n)} models written, {time.time()-t:.0f} s")
     B = {}
     slots = {r["key"] for s, _ in sites.values() for r in s.refs if r.get("slot")}
@@ -150,15 +155,22 @@ def main(argv):
         B[PRE+k] = dict(model=rf"Argonia\{SUB}\{PRE}{k}.nif", sig="DOOR" if k in slots else "STAT", obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
     dump("bases.json", B)
     out = {r["key"] for s, _ in sites.values() for r in s.refs}
+    if quick:
+        return sheets(t)
     L = {k: far(m) for k, m in made.items() if k in out and max(np.subtract(*m.bounds()[::-1])) > 512/70}
     nif.write([dict(path=D/"Data"/"LOD"/"meshes"/"Argonia"/SUB/f"{PRE}{k}_lod_0.nif", name=f"{PRE}{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], FOLDER, LOOKS)
     (D/"lod").mkdir(exist_ok=True)
     dump("lod/lod.json", [dict(model=B[PRE+k]["model"], lod=rf"Argonia\{SUB}\{PRE}{k}_lod_0.nif", triangles=m.count) for k, m in L.items()])
+    print(f"{len(L)} far cuts")
+    sheets(t)
+
+
+def sheets(t):
     tex = D/"Data"/"textures"/"Argonia"/SUB
     old = [k for k in PAINT if not (tex/f"{k}.dds").exists() or (tex/f"{k}.dds").stat().st_mtime < (D/"maps"/f"{k}_d.png").stat().st_mtime]
     if old:
         print(dds.pack(D/"maps", tex, old, {k: SIZE.get(k, 1024) for k in old}, 1))
-    print(f"{len(L)} far cuts, {len(old)} sheets packed, {time.time()-t:.0f} s")
+    print(f"{len(old)} sheets packed, {time.time()-t:.0f} s")
 
 
 if __name__ == "__main__":

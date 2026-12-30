@@ -371,6 +371,201 @@
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: bench"
+  },
+  {
+   "id": "stilt-reed/0c45da05222662fc",
+   "mesh": "ARGSrdDBurntRoomBlanket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.15,
+    -1.25,
+    0.44
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a rust-red blanket 1"
+  },
+  {
+   "id": "stilt-reed/e191340f0e0eb5d4",
+   "mesh": "ARGSrdDBurntRoomShelfS",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.62,
+    -1.74,
+    1.5
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: clay cups 2"
+  },
+  {
+   "id": "stilt-reed/cdc3ded6a746b6df",
+   "mesh": "ARGSrdDBurntRoomPoints",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.32,
+    0.72,
+    1.98
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: arrowheads of black glass sewn to a red cloth 3"
+  },
+  {
+   "id": "stilt-reed/c9dbf5693cb317e8",
+   "mesh": "ARGSrdDBurntRoomKnives",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.32,
+    -0.18,
+    1.72
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: knives of black glass, made fast 4"
+  },
+  {
+   "id": "stilt-reed/696c88f88c12773a",
+   "mesh": "ARGSrdDBurntRoomShrine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a burnt stake, for the mine they came out of 5"
+  },
+  {
+   "id": "stilt-reed/23f534e4caa8f983",
+   "mesh": "ARGSrdDBurntRoomApron",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.55,
+    -1.74,
+    1.7
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a leather apron 6"
+  },
+  {
+   "id": "stilt-reed/e2d283de8d94baa6",
+   "mesh": "ARGSrdDBurntRoomChain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.95,
+    2.52
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a rail and a chain out of the mine 7"
+  },
+  {
+   "id": "stilt-reed/56d479a52eb171bd",
+   "mesh": "ARGSrdDBurntRoomChainCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.95,
+    2.52
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 8"
+  },
+  {
+   "id": "stilt-reed/b1b25bf3462adb94",
+   "mesh": "ARGSrdDBurntRoomBlock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.95,
+    1.12,
+    0.84
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the splitting block, its hammer, and chips 9"
+  },
+  {
+   "id": "stilt-reed/9d95ef85e72d0dad",
+   "mesh": "ARGSrdDBurntRoomMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.35,
+    -0.25,
+    0.0
+   ],
+   "yaw": 0.05,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a mat 10"
+  },
+  {
+   "id": "stilt-reed/238323db9ccc8f49",
+   "mesh": "ARGSrdDBurntRoomHerbs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.15,
+    2.25
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 11"
+  },
+  {
+   "id": "stilt-reed/2689b7c37d6eea55",
+   "mesh": "ARGSrdDBurntRoomHerbsCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.15,
+    2.25
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 12"
+  },
+  {
+   "id": "stilt-reed/4f34b03058088c29",
+   "mesh": "ARGSrdDBurntRoomOre",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    -1.15,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: black glass warming in the coals 13"
   }
  ]
 }

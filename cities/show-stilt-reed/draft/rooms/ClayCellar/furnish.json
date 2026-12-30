@@ -4,7 +4,23 @@
  "about": "A round room of baked clay where the bone posts end. The tribe cured rubber in its warmth. Nobody stays long.",
  "whose": "the Hutan-Tzel",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDClayCellarScorch0": "dressing, part of the building: where the lightning went into the clay 1, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarSparks0": "dressing, part of the building: blue fire on the bone 2, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarScorch1": "dressing, part of the building: where the lightning went into the clay 3, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarSparks1": "dressing, part of the building: blue fire on the bone 4, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarScorch2": "dressing, part of the building: where the lightning went into the clay 5, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarSparks2": "dressing, part of the building: blue fire on the bone 6, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRootsA": "dressing, part of the building: roots through the roof 7, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRootsB": "dressing, part of the building: roots through the roof 8, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarMoulds": "dressing, part of the building: hands and feet of wood, dipped and hung to dry 9, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarSlabs": "dressing, part of the building: sheets of rubber 10, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarBowl": "dressing, part of the building: sap to dip in 11, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarBowl2": "dressing, part of the building: soot for the black ones 12, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarLamp": "dressing, part of the building: a clay lamp 13, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarWet": "dressing, part of the building: a puddle, and what lives in it 14, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarBroken": "dressing, part of the building: a jar that nobody swept up 15, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "jar-1",
@@ -125,8 +141,8 @@
    "why": "a skull, a bucket and snail slime",
    "wide": 0.8,
    "pose": [
-    0.865,
-    1.976,
+    0.869,
+    1.973,
     0.0,
     6.2264
    ]

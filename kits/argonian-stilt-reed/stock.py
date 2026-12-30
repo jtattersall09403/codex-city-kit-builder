@@ -50,13 +50,13 @@ PAINT = {
                                                        flaked=.12, fallen=.03, cracks=.6, runs=.7, damp=.9, moss=.55, mosscolour=(74, 92, 50), seed=12)), 4.),
     "SrClay": (lambda: plaster.plaster(plaster.Plaster(base=(150, 108, 76), under=(122, 88, 62), beneath="mud", beneathcolour=(112, 80, 56), grain="clay_plaster", trowel=.9, flaked=.05, fallen=.01, cracks=.9, damp=.5, moss=.15, seed=13)), 4.),
     "SrWhite": (white, 4.),
-    "SrBrick": (lambda: masonry.stone(masonry.Stone(base=(142, 76, 56), pale=(172, 102, 74), joint=(128, 116, 96), others=(((110, 60, 50), .3), ((160, 104, 80), .15)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.6, tool="none", moss=.25, runs=.5, vary=.8,
+    "SrBrick": (lambda: masonry.stone(masonry.Stone(base=(118, 76, 60), pale=(148, 104, 82), joint=(134, 124, 104), others=(((92, 62, 54), .3), ((132, 100, 82), .22), ((126, 82, 58), .15)), grain="rock_01", high=(.075, .085), long=(.21, .25), chips=.6, tool="none", moss=.25, runs=.5, vary=.8,
                                                     deep=.012, corner=.008, gap=.010, crooked=.004, belly=.003, stain=.7, seed=15)), 4.),
     "SrTile": (lambda: roof.roof(roof.Roof(base=(156, 82, 56), others=(((126, 66, 50), .35), ((176, 116, 84), .18)), moss=.5, broken=.25, askew=.6, grime=.7, seed=16)), None),
     "SrMetal": (lambda: metal.pair(metal.Metal(rust=.45, seed=17), metal.Metal(base=(74, 50, 34), bright=(168, 120, 84), skin=(48, 38, 30), green=.75, dents=.4, seed=18)), None),
     "SrGoods": (lambda: goods.goods(WARES), 1.),
     "SrCloth": (lambda: cloth.cloth(CLOTHS), 4.),
-    "SrGlass": (lambda: glass.window(glass.Window(pattern="slat", panes=(6, 3), tints=(((206, 160, 92), 1.),), lead=(84, 66, 44), clear=.2, even=.8, dirt=.5, seed=19)), 1.),
+    "SrGlass": (lambda: glass.window(glass.Window(pattern="slat", panes=(1, 17), tints=(((206, 160, 92), .6), ((186, 132, 74), .4)), lead=(118, 90, 56), clear=.15, even=.75, dirt=.7, seed=19)), 1.),
 }
 SIZE = {"SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
 LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),

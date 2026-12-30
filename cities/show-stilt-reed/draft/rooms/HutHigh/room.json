@@ -493,6 +493,441 @@
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: rail"
+  },
+  {
+   "id": "stilt-reed/8f58240b0026af4d",
+   "mesh": "ARGSrdDHutHighLine0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": -1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: teeth and joints on a cord 1"
+  },
+  {
+   "id": "stilt-reed/fbb2e9971b91b3a6",
+   "mesh": "ARGSrdDHutHighLine0Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": -1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 2"
+  },
+  {
+   "id": "stilt-reed/65169dd2f614dbaf",
+   "mesh": "ARGSrdDHutHighLine1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": 1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: teeth and joints on a cord 3"
+  },
+  {
+   "id": "stilt-reed/5fdddd433fe3766e",
+   "mesh": "ARGSrdDHutHighLine1Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4565,
+    0.5301,
+    2.42
+   ],
+   "yaw": 1.22173,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 4"
+  },
+  {
+   "id": "stilt-reed/e58dec1c55a99a6b",
+   "mesh": "ARGSrdDHutHighLine2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": -0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: teeth and joints on a cord 5"
+  },
+  {
+   "id": "stilt-reed/22e8a5ff0ae786b7",
+   "mesh": "ARGSrdDHutHighLine2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": -0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 6"
+  },
+  {
+   "id": "stilt-reed/768ffed051dfc1b4",
+   "mesh": "ARGSrdDHutHighLine3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": 0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: teeth and joints on a cord 7"
+  },
+  {
+   "id": "stilt-reed/ffc05489d6fb6158",
+   "mesh": "ARGSrdDHutHighLine3Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.889,
+    1.2697,
+    2.5
+   ],
+   "yaw": 0.610865,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 8"
+  },
+  {
+   "id": "stilt-reed/2334a635b7f940f0",
+   "mesh": "ARGSrdDHutHighFeather0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": -0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: hackwing feathers, one bunch for each storm 9"
+  },
+  {
+   "id": "stilt-reed/020e3b3510e35b1a",
+   "mesh": "ARGSrdDHutHighFeather0Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": -0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 10"
+  },
+  {
+   "id": "stilt-reed/1ed7fd587959a247",
+   "mesh": "ARGSrdDHutHighFeather1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": 0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: hackwing feathers, one bunch for each storm 11"
+  },
+  {
+   "id": "stilt-reed/1324e5391dcf4e13",
+   "mesh": "ARGSrdDHutHighFeather1Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2588,
+    0.9659,
+    2.75
+   ],
+   "yaw": 0.261799,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 12"
+  },
+  {
+   "id": "stilt-reed/a00695087b42ce8f",
+   "mesh": "ARGSrdDHutHighFeather2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    -1.0,
+    2.75
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: hackwing feathers, one bunch for each storm 13"
+  },
+  {
+   "id": "stilt-reed/b2d693a992d8de69",
+   "mesh": "ARGSrdDHutHighFeather2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    -1.0,
+    2.75
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: its cords 14"
+  },
+  {
+   "id": "stilt-reed/33a6f9a2b414146a",
+   "mesh": "ARGSrdDHutHighSpears",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    2.4,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: the guards' spears 15"
+  },
+  {
+   "id": "stilt-reed/4c363b0577f0f44f",
+   "mesh": "ARGSrdDHutHighShield0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.1408,
+    2.1456,
+    1.72
+   ],
+   "yaw": -0.488692,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a hide shield with a face on it 16"
+  },
+  {
+   "id": "stilt-reed/dd9ae53ef5db28bc",
+   "mesh": "ARGSrdDHutHighShield1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.1032,
+    2.1651,
+    0.98
+   ],
+   "yaw": -0.471239,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a hide shield with a face on it 17"
+  },
+  {
+   "id": "stilt-reed/ce868e9da9b9cff5",
+   "mesh": "ARGSrdDHutHighShield2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.1408,
+    2.1456,
+    1.66
+   ],
+   "yaw": 0.488692,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a hide shield with a face on it 18"
+  },
+  {
+   "id": "stilt-reed/04a812e1a3435b17",
+   "mesh": "ARGSrdDHutHighDrum",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.98,
+    1.78,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: the drum that wakes the lower hut 19"
+  },
+  {
+   "id": "stilt-reed/d3300e3d2c698b13",
+   "mesh": "ARGSrdDHutHighGame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.78,
+    -0.42,
+    0.0
+   ],
+   "yaw": 0.5,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a game of bone men, left in the middle 20"
+  },
+  {
+   "id": "stilt-reed/2decfc76a9efedd6",
+   "mesh": "ARGSrdDHutHighBags0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2578,
+    0.3173,
+    1.72
+   ],
+   "yaw": -1.43117,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 21"
+  },
+  {
+   "id": "stilt-reed/689a7a7f8ce3f94b",
+   "mesh": "ARGSrdDHutHighBags1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.2578,
+    0.3173,
+    1.72
+   ],
+   "yaw": 1.43117,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 22"
+  },
+  {
+   "id": "stilt-reed/f8285a1efb4e5911",
+   "mesh": "ARGSrdDHutHighBlankA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    0.35,
+    0.47
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a blanket 23"
+  },
+  {
+   "id": "stilt-reed/8c2c9d35855b3536",
+   "mesh": "ARGSrdDHutHighBlankB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.75,
+    -0.35,
+    0.5
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a blanket, folded 24"
+  },
+  {
+   "id": "stilt-reed/c244ecaca7afb334",
+   "mesh": "ARGSrdDHutHighBow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.22,
+    2.1131,
+    0.3
+   ],
+   "yaw": 0.523599,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a willow bow 25"
+  },
+  {
+   "id": "stilt-reed/c0d7b7d02e9889ea",
+   "mesh": "ARGSrdDHutHighBow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6726,
+    2.3455,
+    0.3
+   ],
+   "yaw": -0.279253,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a willow bow 26"
+  },
+  {
+   "id": "stilt-reed/22e2661987f9baed",
+   "mesh": "ARGSrdDHutHighStake",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    1.0,
+    0.0
+   ],
+   "yaw": -0.6,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a stake he is carving, and the shavings 27"
+  },
+  {
+   "id": "stilt-reed/59f9e82707e43751",
+   "mesh": "ARGSrdDHutHighSnails",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    -1.18,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: snails 28"
+  },
+  {
+   "id": "stilt-reed/12e43fad4cc33813",
+   "mesh": "ARGSrdDHutHighMat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1,
+    -1.72,
+    0.0
+   ],
+   "yaw": 0.05,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: a mat at the door 29"
   }
  ]
 }

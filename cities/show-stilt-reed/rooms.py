@@ -5,6 +5,8 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 from room import Room
 
+import dress
+import hang
 import gallery
 import harbour
 import spike
@@ -70,7 +72,6 @@ def WeirHouse():
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "over the table, where the mending is done")
     r.held("herbs", "drying frost mirriam", "dressing", O(.32, .72), "for the pot")
     r.held("star", "woven star", "dressing", H("w", .80, 1.55), "she wove it the year her son was hatched")
-    r.held("fish", "hanging fish", "dressing", O(.45, .62), "the best of the week, in the smoke")
     r.held("basket", "fish basket", "store", W("w", .06), "the morning's catch goes in it")
     r.held("rope", "rope coil", "store", A("basket", "front", .12), "a line for the trap")
     r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker"], "rice, eel and a beaker for each")
@@ -142,12 +143,9 @@ def hut(id, h, slot, key, title, about, high):
     r.reserve("nook-1", "store", (1.15, 1.75, 0), 2.4, (.5, .5, 1.))
     r.reserve("nook-2", "store", (-1.15, 1.70, 0), -2.4, (.8, .62, 1.))
     r.reserve("nook-3", "store", (-1.35, -1.55, 0), -.7, (1.2, .65, 1.))
-    r.held("jar", "murk jar", "store", dict(fills="nook-1"), "rain, caught off the roof")
-    r.held("basket", "lidded basket", "store", dict(fills="nook-3" if high else "nook-2"), "smoked meat")
+    r.held("basket", "lidded basket", "store", dict(fills="nook-3" if high else "nook-1"), "smoked meat")
     r.reserve("nook-4", "store", (1.75, -1.25, 0), 1.1, (.5, .5, 1.))
     r.held("offcuts", "small wide basket", "store", dict(fills="nook-4"), "feathers, one for each storm they have lived through")
-    r.held("mat", "rush rug", "dressing", A("fire", "front", .12, slide=.45), "to sit on when the seats are taken")
-    r.held("bones", "wind chimes", "dressing", O(.5, .30, foot=1.95), "it shivers before a storm does")
     if not high:
         r.held("sorter", "deep basket", "store", dict(fills="nook-3"), "gloves, sorted by the hand")
         r.goods("work", dict(on="table"), "for sale", ["resin", "wamasu scales", "gwar hide", "saxhleel bone flute"], "rubber sap, scales to be sewn and a hide", amount="some")
@@ -231,8 +229,8 @@ def ClayCellar():
     r.held("sack", "tied sack", "store", dict(fills="c-5"), "clay dust for the rollers")
     r.goods("tray", dict(on="trays"), "tools", ["resin", "resin#2", "resin#3", "bone meal"], "sap rolled thin, and bone meal")
     r.goods("lost", W("n", .5), "stores", ["skull", "bucket", "snail slime ingredient"], "a skull, a bucket and snail slime", wide=.8)
-    r.glow("arc", (1.45, .8, 1.3), (.45, .66, 1.), 4.5, 1.2, "blue sparks that creep down the bone")
-    r.glow("arc-2", (-1.25, .95, .9), (.45, .66, 1.), 4., .9, "blue sparks that creep down the bone")
+    r.glow("arc", (.95, .45, 1.15), (.45, .66, 1.), 3.6, .75, "blue sparks that creep down the bone")
+    r.glow("arc-2", (-.75, .55, 1.0), (.45, .66, 1.), 3.2, .55, "blue sparks that creep down the bone")
     r.free("cellar-walls", "zone:A", "a wall of clay that sweats: nothing would hang on it", wall="n")
     r.free("cellar-w", "zone:A", "the same", wall="w")
     r.free("cellar-e", "zone:A", "the same", wall="e")
@@ -262,7 +260,7 @@ def SkullRoom():
     r.door("spike/skull", (-L*.42+.04, 0, 0), -math.pi/2, "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5))
     r.zone("A", (-3.35, -1.75, 0), (1.2, 1.75, 2.6))
     for s in (-1, 1):
-        r.rec["lights"].append(dict(kind="daylight", id=f"eye-{s}", at=[-.7, s*1.7, 1.75], radius=4., strength=.8, colour=[1., .78, .50], shadow=False, fixture="the skin over the socket"))
+        r.rec["lights"].append(dict(kind="daylight", id=f"eye-{s}", at=[-.7, s*1.7, 1.75], radius=4., strength=.8, colour=[1., .42, .22], shadow=False, fixture="the skin over the socket"))
     for i, (x, y, a, w, d) in enumerate(((.62, -1.22, 0, .75, .55), (.75, -1.15, .3, .8, .5), (.78, -.05, math.pi/2, .1, .1), (-2.45, .75, 0, .9, .9))):
         r.reserve(f"s-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA), (-.75, 1.62, 0), 0, (2.1, .95, .5))
@@ -336,7 +334,7 @@ def StiltHall():
     r.windows(h)
     r.rec["lights"] = [l for l in r.rec["lights"] if l["id"] in ("window-1", "window-3")]
     r.built("hearth", "hearth", "HearthHall", lambda: gear.hearth(1.6, 1.3, COAST, hood=5.4, seed=6), (.2, .7, 0), 0, (1.6, 1.3, 1.2), use="cook")
-    r.built("counter", "top", "CounterHall", lambda: gear.counter(3.0, .7, COAST, 1, "reed"), (1.5, 2.7, 0), 0, (3.0, .7, .95))
+    r.built("counter", "top", "CounterHall", lambda: gear.counter(3.0, .7, COAST, 1, "shell"), (1.5, 2.7, 0), 0, (3.0, .7, .95))
     r.built("berth-1", "berth", "BunkHall", lambda: gear.bunk(2.1, .95, 2, COAST, 4), (-3.0, -.95, 0), math.pi/2, (2.1, .95, .28), lie=.28)
     r.built("berth-2", "berth", "BunkHall", None, (-3.0, -3.25, 0), math.pi/2, (2.1, .95, .28), lie=.28)
     r.built("ledge", "top", "FenceBox", lambda: gear.counter(1.5, .6, OUTLAW, 7, "plank", .85), (-1.9, -4.0, -3.3), math.pi, (1.5, .6, .85))
@@ -357,7 +355,6 @@ def StiltHall():
     r.held("net", "rope coils on a rail", "dressing", H("e", .46, 1.5), "a diver's lines, left for a debt")
     r.held("map", "small wall map", "dressing", H("s", .22, 1.6), "the streets below, as somebody remembers them")
     r.held("hang", "small hanging", "dressing", H("n", .20, 1.7), "the weaver of Karketa paid with it")
-    r.held("rug", "woven rug", "dressing", A("hearth", "front", .1), "red, and wet more often than not")
     r.held("fish", "drying elves ear", "dressing", O(.60, .78, foot=2.0), "for the stew")
     r.held("lid", "strongbox", "store", dict(on="ledge", where=[.75, .5]), "the fence's own box")
     r.held("sacks", "tied sack", "store", W("s", .47, "L"), "what came in last night")
@@ -476,19 +473,16 @@ def RoofHouse():
     leaves(r, h, 0, "harbour/roof", "LeafMat", lambda: leaf(ARCHON, 1.1))
     r.zone("A", (-2.3, -2.3, 0), (2.3, 2.3, 2.9))
     r.windows(h)
-    r.held("bed", "saxhleel bed", "bed", W("n", .50), "her own bed", user="the pilot", must=True)
-    r.held("cradle", "small lidded basket", "store", W("w", .74), "the hatchling's bed, for the next month or so")
+    r.held("bed", "saxhleel bed", "bed", W("n", .58), "her own bed", user="the pilot", must=True)
     r.held("table", "round table", "table", W("e", .55), "by the window that looks on the harbour")
     r.held("stool-1", "stool", "seat", A("table", "front", .06), "hers", user="the pilot")
-    r.held("chest", "household chest", "container", W("w", .38), "clothes, a brass glass and a pilot's licence", contents="household", owner="the pilot", lock=1)
-    r.held("burner", "wood burner", "station", W("e", .97), "it is iron: no fire is let on to a roof any other way")
+    r.held("chest", "household chest", "container", W("w", .52), "clothes, a brass glass and a pilot's licence", contents="household", owner="the pilot", lock=1)
+    r.built("burner", "hearth", "StoveRoof", lambda: hang.stove(.85, .58, .70, 3.1, (0, -.15), 3), (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
     r.held("jar", "tall jar", "store", W("w", .06), "sweet water, carried up")
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
-    r.held("map", "small wall map", "dressing", H("s", .52, 1.6), "soundings, corrected every year")
-    r.held("panel", "flat basket", "dressing", H("w", .30, 1.75), "her mother's")
     r.held("rug", "round rug", "dressing", dict(middle="zone:A", faces="s"), "the floor is cold over brick")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd"], "snapper, a gourd and one beaker")
-    r.goods("votive", W("n", .06), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.6)
+    r.goods("votive", W("w", .36), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.6)
     r.free("roof-s", "zone:A", "the door and her other window", wall="s")
     r.free("roof-w", "zone:A", "two windows' worth of harbour", wall="w")
     r.view("door", (-.9, -2.05, 1.7), (.4, 1.7, .9), 14)
@@ -499,7 +493,7 @@ def RoofHouse():
 def HullHouse():
     K = {**harbour.HULL}
     r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=.95, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
-             people=[dict(who="the hauler", at="table", side="front", does="splices a cable"), dict(who="her mother", at="burner", side="front", does="stirs")], gives=[dict(kind="trade", what="draughts for carrying more and tiring less"), dict(kind="treasure", what="the ship's own strongbox, in the bow, never opened")])
+             people=[dict(who="the hauler", at="table", side="front", does="splices a cable"), dict(who="her mother", at="h-3", side="front", does="stirs")], gives=[dict(kind="trade", what="draughts for carrying more and tiring less"), dict(kind="treasure", what="the ship's own strongbox, in the bow, never opened")])
     l = K["l"]
     x0 = l*(K["cut"]-.5)
 
@@ -527,7 +521,6 @@ def HullHouse():
     r.built("table", "top", "TableShip", lambda: gear.table(1.6, .8, who=SOUL, kind="hatch"), (-.6, -.05, 0), 0, (1.6, .8, .76), use="eat")
     r.built("net-bed", "berth", "HamShip", lambda: gear.hammock(2.5, .8, SOUL, seed=4), (3.3, -.65, 0), .05, (2.6, .9, 1.7))
     r.held("pallet", "sleeping pallet", "bed", dict(fills="h-1"), "the grandmother's, by the warm end", user="her mother")
-    r.held("burner", "wood burner", "station", dict(fills="h-2"), "the ship's own galley stove", user="her mother")
     r.held("wood", "short firewood", "store", dict(fills="h-3"), "her upper works, a plank at a time")
     r.held("chest", "household chest", "container", dict(fills="h-4"), "a mate's sea-chest", contents="household", owner="the haulers' family", lock=1, must=True)
     r.held("stool", "stool", "seat", A("table", "back", .1), "for the guest", user="a guest")
@@ -537,7 +530,6 @@ def HullHouse():
     r.held("rib", "strongbox", "store", dict(on="h-6"), "the ship's own: nobody has the key")
     r.held("crates", "crate", "store", dict(fills="h-7"), "sheaves and pins")
     r.held("jars", "murk jar", "store", dict(fills="h-8"), "tar")
-    r.held("fishes", "hanging basket", "dressing", O(.36, .60, foot=1.95), "bread, out of the rats' reach")
     r.goods("meal", dict(on="table"), "kitchen", ["bread", "food salmon cooked", "bowl", "ale"], "bread, salmon and ale")
     r.goods("draught", dict(on="h-6"), "for sale", ["bottle", "bottle#3", "root"], "bottles of the haulers' draught and the root it is made from")
     r.goods("salvage", dict(on="h-6"), "stores", ["nail", "hinge", "hammer", "saw"], "nails, hinges and a hammer")
@@ -584,12 +576,18 @@ def BurntRoom():
 ALL = dict(WeirHouse=WeirHouse, PostHouse=PostHouse, HutLow=HutLow, HutHigh=HutHigh, ClayCellar=ClayCellar, SkullRoom=SkullRoom, StiltHall=StiltHall, RoseHouse=RoseHouse, Vault=Vault, RoofHouse=RoofHouse, HullHouse=HullHouse, BurntRoom=BurntRoom)
 
 
+def made(k):
+    r = ALL[k]()
+    dress.ROOMS[k](r)
+    return r
+
+
 def main(argv):
     look = "--look" in argv
     want = [a for a in argv if not a.startswith("--")] or list(ALL)
     bad = 0
     for k in want:
-        r = ALL[k]()
+        r = made(k)
         faults, (n, lo, hi) = r.write(HERE/"draft"/"rooms", "ARGSrd")
         print(f"{k}: {n} pieces ({lo:.0f} to {hi:.0f}), {len(faults)} faults, {r.site.triangles()} triangles")
         for f in faults:

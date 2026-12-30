@@ -135,8 +135,29 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             if not inside:
                 works.pole(m, p+o*.03-Z*.05, p+o*.03+Z*(high+.02), .030, who.wood, seed=i+seed, sides=5, col=.85, caps=(False, False))
             works.pole(m, p-o*.03-Z*.02, p-o*.03+Z*high, .026, who.wood, seed=i+seed+7, sides=4, col=.7, caps=(False, False))
+        rods = max(1, round(high/(.15 if inside else .21)))
+        for k in range(rods):          # the weave stands out: each withy goes before one stake and behind the next
+            t = (k+.5)/rods
+            q = [V(*(a+u*L*i/(2*n)), z0+high*t+.012*math.sin(i*1.7+k+seed))+o*(-1 if inside else 1)*(.030+.030*math.cos(math.pi*(i/2+k))) for i in range(2*n+1)]
+            craft.rope(m, q, .021+.005*((k*7+seed) % 3), REED, "bark", sides=3, tail=False, col=np.asarray(who.tint)*wash*(.62+.16*((k*5+seed) % 4)))
         for t in (.02, .5, .98) if high > 1 else (.02, .98):
             craft.rope(m, [V(*(a+u*L*q), z0+high*t)+o*(.045+.02*(i % 2)) for i, q in enumerate(np.linspace(0, 1, max(3, 2*n+1)))], .024, REED, "bark", sides=4, tail=False, col=.8)
+    elif wall == "matband":          # plain cane with two woven bands along it, each between two withies
+        for z1, z2, r_ in ((0., .86, "cane"), (.86, .98, "mat"), (.98, 1.24, "cane"), (1.24, 1.60, "mat"), (1.60, 1.86, "cane"), (1.86, 1.98, "mat"), (1.98, 9., "cane")):
+            lo, hi = max(z0, z1), min(z0+high, z2)
+            if hi-lo > .02:
+                cover.mat(m, a, b, lo, hi-lo, REED, col=np.asarray(who.tint)*wash*(1.15 if r_ == "cane" else .95), seed=seed, row=r_)
+                if z2 < 9 and hi == z2:
+                    for d in (o*.03, -o*.03):
+                        works.pole(m, V(*(a), hi)+d, V(*(b), hi)+d, .013, who.wood, sides=4, col=.8, caps=(False, False), taper=1.)
+    elif wall == "charred":          # burnt props side by side, and reed between them where there were not enough
+        n = max(1, round(L/.52))
+        for k in range(n):
+            p, q = a+u*L*k/n, a+u*L*(k+1)/n
+            if (k+seed) % 2 or n == 1:
+                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*.8, ragged=.02, wide=.26)
+            else:
+                cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*1.25, seed=seed+k, ragged=0., ties=(.12, .5, .88))
     elif wall == "plank":
         planks(m, a, b, z0, high, who.wood, seed, col=wash, ragged=ragged or .02)
     elif wall in SKINS:
@@ -294,7 +315,7 @@ def roof(m, h, z, inside=False, seed=0):
     base = z-f0(h.over)+.03
     sec = (lambda d: f0(d)) if not inside else (lambda d: f0(d+h.over-over))
     tone = lambda q: 1.-.34*float(np.clip((q[2]-(base+f0(D0)*.80))/(f0(D0)*.25+.01), 0, 1))*h.smoke
-    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72 if not inside else 1.4, sheaf=.6 if not inside else 1.2, tint=tone, wood=None)
+    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72 if not inside else 1.4, sheaf=.6 if not inside else 1.2, tint=tone, wood=None, under="thatch" if inside else True)
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
         gable(m, h, z, base, f0, inside)
@@ -308,22 +329,67 @@ def roof(m, h, z, inside=False, seed=0):
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
             L = np.hypot(*(b-a))
-            for s in ([0.] if n > 5 else [0., *np.arange(1.2, L-.6, 1.2)/L]):
+            if i in G:
+                continue
+            fan = []
+            for s in [*(np.linspace(0, 1, max(1, round(L/.95))+1))]:
                 q = V(*(a+(b-a)*s), z)
                 k = min(K, key=lambda k: np.hypot(*(k-q)[:2]))
-                if s and len(K) > 1 and abs(np.dot(unit((K[1]-K[0])[:2]), unit(b-a))) > .7:          # a common rafter meets the ridge square
+                if 0 < s < 1 and len(K) > 1 and abs(np.dot(unit((K[1]-K[0])[:2]), unit(b-a))) > .7:          # a common rafter meets the ridge square
                     d = unit(K[1]-K[0])
                     k = K[0]+d*np.clip((q-K[0]) @ d, 0, np.linalg.norm(K[1]-K[0]))
-                path = [q+(k-q)*t for t in np.linspace(0, 1, 5)]
+                path = [q+(k-q)*t for t in np.linspace(0, 1, 6)]
                 for w in path[1:-1]:
                     dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
                     w[2] = base+f0(h.over+dd*(D0-h.over))-.09
                 path[0] = q-Z*.04
-                for w0, w1 in zip(path, path[1:]):
-                    works.pole(m, w0, w1, .042, who.wood, seed=i, sides=5, col=.72, taper=1., caps=(False, False))
+                fan.append(path)
+                if s < 1:
+                    for w0, w1 in zip(path, path[1:]):
+                        works.pole(m, w0, w1, .046 if not s else .034, who.wood, seed=i, sides=5, col=.72, taper=1., caps=(False, False))
+            for t, r_ in ((1, .026), (2, .024), (3, .022), (4, .020)):          # the withies tied across them, each a hand under the thatch
+                line = [f[t]-Z*.035 for f in fan]
+                line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)
+                if np.linalg.norm(line[-1]-line[0]) < .25:
+                    continue
+                for w0, w1 in zip(line, line[1:]):
+                    works.pole(m, w0, w1, r_, who.wood, seed=i+t, sides=4, col=.80 if t < 3 else .55, taper=1., caps=(False, False))
+                if t < 3:
+                    for f in fan[1:-1]:
+                        craft.turns(m, f[t]-Z*.012, unit(b-a).tolist()+[0], .085, .10, 2, .010, REED, col=.9)
         if len(K) > 1:
             works.pole(m, K[0]-unit(K[1]-K[0])*.2, K[1]+unit(K[1]-K[0])*.2, .07, who.wood, sides=7, col=.7)
     return peak
+
+
+def under(h, x, y):
+    """How high the underside of a house's roof is over a spot of its floor, less the poles: what hangs is tied here."""
+    z = h.floors*h.high
+    G = tuple(h.gables)
+    p = np.asarray(h.plan, float)
+    if h.roof == "flat":
+        return z-.2
+    if h.roof == "tent":
+        c = p.mean(0)
+        r = np.hypot(*(p-c).T).max()
+        return z+r*.95*h.pitch*(1-min(1, math.dist((x, y), c)/r))-.22
+    D0 = parts.reach(parts.inset(p, [-(.55 if i in G else h.over) for i in range(len(p))]), G)
+    f0 = section(h.roof, D0, h.pitch)
+    return z-f0(h.over)+.03+f0(_side(h, np.array([x, y])))-.20
+
+
+def free(h, i, floor=0, z0=1., z1=1.5, ends=.14):
+    """The stretches of a wall with no door or window between two heights: [(a, b)] as points, as inside() runs them."""
+    a, b = h.edge(i)
+    L = np.hypot(*(b-a))
+    u = (b-a)/L
+    busy = sorted((o.at-o.wide/2-.16, o.at+o.wide/2+.16) for o in h.openings if o.edge % len(h.plan) == i % len(h.plan) and o.floor == floor and (0 if isinstance(o, Door) else o.sill)-.10 < z1 and (0 if isinstance(o, Door) else o.sill)+o.high+.12 > z0)
+    out, at = [], ends
+    for s, e in [*busy, (L-ends, L)]:
+        if s-at > .12:
+            out.append((a+u*at, a+u*s))
+        at = max(at, e)
+    return out
 
 
 def _side(h, q):
@@ -413,6 +479,9 @@ def posts(m, h, z0, z1, inside, seed=0):
             if not s:
                 for t in (z0+.28, z1-.30):
                     craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
+                if h.who.trim == "spike" and h.who.dark:          # rings of white paint, in threes
+                    for t, r_ in ((z0+.60, .034), (z0+.67, .018), (z0+.72, .010), (z1-.62, .034), (z1-.69, .018), (z1-.74, .010)):
+                        craft.turned(m, q+Z*(t-r_), Z, [(0, .101), (2*r_, .101)], BEAST, "bone", sides=8, col=1.25, cap=False)
         d = o*.02
         for z, r in ((z0+.02, .075), (z1-.02, .070)):
             if z < z0+.1 and any(isinstance(q, Door) for q in h.openings if q.edge % n == i and abs(q.floor*h.high-z0) < .1):

@@ -4,7 +4,29 @@
  "about": "One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.",
  "whose": "the weir-keepers",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 1, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 3, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePot": "dressing, part of the building: the pot on its chain 5, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseNetFrame": "dressing, part of the building: a net that is being mended 6, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfN": "dressing, part of the building: her pots 7, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: bowls 8, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankN": "dressing, part of the building: her blanket 9, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 10, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatDoor": "dressing, part of the building: a mat by the door 11, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 12, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel traps 13, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 14, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 15, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 16, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 17, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 18, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 19, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 20, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 21, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "chest",
@@ -21,7 +43,7 @@
    "lock": 2,
    "must": true,
    "pose": [
-    -2.634,
+    -2.602,
     -1.296,
     0.0,
     1.571
@@ -59,7 +81,7 @@
    "owner": "the weir-keepers",
    "contents": "stores",
    "pose": [
-    2.591,
+    2.552,
     -2.501,
     0.0,
     4.712
@@ -77,7 +99,7 @@
    },
    "why": "fish oil for the lamp",
    "pose": [
-    2.591,
+    2.552,
     -1.786,
     0.0,
     4.712
@@ -116,8 +138,8 @@
    },
    "why": "over the table, where the mending is done",
    "pose": [
-    1.016,
-    -1.1,
+    0.982,
+    -0.98,
     1.95,
     0.0
    ],
@@ -138,7 +160,7 @@
    "why": "for the pot",
    "pose": [
     -1.358,
-    2.067,
+    2.004,
     1.95,
     0.0
    ],
@@ -156,33 +178,12 @@
    },
    "why": "she wove it the year her son was hatched",
    "pose": [
-    -2.87,
-    2.059,
+    -2.768,
+    1.817,
     1.214,
     1.571
    ],
    "form": "King of the Murkmire.esp:0C1E68"
-  },
-  {
-   "id": "fish",
-   "piece": "hanging fish",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.45,
-     0.62
-    ],
-    "foot": 1.95
-   },
-   "why": "the best of the week, in the smoke",
-   "pose": [
-    -0.346,
-    1.128,
-    1.95,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
   },
   {
    "id": "basket",

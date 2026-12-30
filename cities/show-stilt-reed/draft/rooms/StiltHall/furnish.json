@@ -4,7 +4,36 @@
  "about": "A tavern laid on the walls of a drowned villa. A stair behind the counter goes down into the villa's own room, where the water comes to the waist and thieves keep their goods on the dry ledge.",
  "whose": "the tavern-keeper",
  "narrow": [],
- "fixed": {},
+ "fixed": {
+  "ARGSrdDStiltHallBand": "dressing, part of the building: a band of shells round the hall 1, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallNetA": "dressing, part of the building: a net with its glass floats 2, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallNetACords": "dressing, part of the building: its cords 3, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallNetB": "dressing, part of the building: a net with its glass floats 4, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallNetBCords": "dressing, part of the building: its cords 5, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFish": "dressing, part of the building: fish and onions 6, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFishCords": "dressing, part of the building: its cords 7, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerbs": "dressing, part of the building: herbs over the counter 8, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerbsCords": "dressing, part of the building: its cords 9, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallPot": "dressing, part of the building: the stew 10, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainL0": "dressing, part of the building: a curtain for whoever sleeps 11, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainU0": "dressing, part of the building: a curtain for whoever sleeps above 12, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankL0": "dressing, part of the building: a blanket 13, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankU0": "dressing, part of the building: blankets 14, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainL1": "dressing, part of the building: a curtain for whoever sleeps 15, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainU1": "dressing, part of the building: a curtain for whoever sleeps above 16, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankL1": "dressing, part of the building: a blanket 17, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankU1": "dressing, part of the building: blankets 18, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallStatue": "dressing, part of the building: somebody's ancestor, with hats on 19, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCloak": "dressing, part of the building: a coat on the ancestor 20, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallMosaic": "dressing, part of the building: a piece of a villa's floor 21, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangN": "dressing, part of the building: rose cloth of the coast 22, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangE": "dressing, part of the building: blue cloth of the coast 23, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangE2": "dressing, part of the building: a cloth given for a debt 24, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallShelfE": "dressing, part of the building: gourds and jugs 25, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallMugs": "dressing, part of the building: cups 26, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCoil": "dressing, part of the building: a diver's line 27, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCandles": "dressing, part of the building: candles in a dish 28, tied, sewn or pegged where it is"
+ },
  "things": [
   {
    "id": "table-1",
@@ -128,8 +157,8 @@
    },
    "why": "bottles and dishes, behind the counter",
    "pose": [
-    0.691,
-    4.468,
+    0.332,
+    4.533,
     0.0,
     0.0
    ],
@@ -241,8 +270,8 @@
    },
    "why": "over the divers",
    "pose": [
-    0.009,
-    -2.023,
+    0.198,
+    -1.903,
     2.05,
     0.0
    ],
@@ -262,7 +291,7 @@
    },
    "why": "over the counter",
    "pose": [
-    1.751,
+    1.312,
     2.94,
     2.05,
     0.0
@@ -284,7 +313,7 @@
    "why": "by the bunks",
    "pose": [
     -1.931,
-    -1.85,
+    -2.12,
     2.0,
     0.0
    ],
@@ -302,8 +331,8 @@
    },
    "why": "a diver's lines, left for a debt",
    "pose": [
-    3.407,
-    0.33,
+    3.428,
+    3.788,
     1.299,
     4.712
    ],
@@ -341,29 +370,11 @@
    "why": "the weaver of Karketa paid with it",
    "pose": [
     -2.485,
-    4.638,
+    4.633,
     1.149,
     0.0
    ],
    "form": "ware:WallCloth"
-  },
-  {
-   "id": "rug",
-   "piece": "woven rug",
-   "role": "dressing",
-   "put": {
-    "at": "hearth",
-    "side": "front",
-    "gap": 0.1
-   },
-   "why": "red, and wet more often than not",
-   "pose": [
-    0.2,
-    -1.089,
-    0.0,
-    0.0
-   ],
-   "form": "Journey to Baan Malur.esp:230F44"
   },
   {
    "id": "fish",
@@ -379,7 +390,7 @@
    },
    "why": "for the stew",
    "pose": [
-    0.523,
+    0.797,
     2.789,
     2.0,
     0.0

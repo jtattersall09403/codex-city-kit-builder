@@ -2,7 +2,7 @@
 import base  # noqa: F401
 from base import *  # noqa: F403
 
-BURNT = House(BURNER, square(4.8, 3.6), [Door(2, 2.4), Win(0, 1.4), Win(1, 1.8)], roof="flare", over=.55, pitch=.75, high=2.35, wall="plank", wash=(1.05, .98, .92), seed=41)
+BURNT = House(BURNER, square(4.8, 3.6), [Door(2, 2.4), Win(0, 1.4), Win(1, 1.8)], roof="flare", over=.55, pitch=.75, high=2.35, wall="charred", wash=(1.05, .98, .92), seed=41)
 B, U = burnt.BAY, burnt.UP
 Y0 = 0.
 
