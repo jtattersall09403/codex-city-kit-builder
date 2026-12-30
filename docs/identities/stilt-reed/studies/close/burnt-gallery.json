@@ -1,0 +1,179 @@
+{
+ "leave": "smoke in the sky",
+ "study_sha": "81b11bba8885d9b9b7b2802f44f60040ff1dfbad4f2fb857ede57cf46e9d1399",
+ "renders": [
+  "gallery.jpg",
+  "gallery-left.jpg",
+  "gallery-right.jpg"
+ ],
+ "renders_sha": [
+  "6a3a51d94d65f1bc6814efb94fdc7e9f9263b1371858b2d66ae33ed5c0ba3212",
+  "0bde747058eada6cef32ed458661b172c1ebce882bfff2cec4184d18095ccd9c",
+  "b522e5dec54a4c9e6db4efae9703d89c743180f94c0d02d979b1fd7c291391dc"
+ ],
+ "whole": {
+  "says": "tower, derrick, silo, palisade and jetty nearly all there; ours is flatter in the timber and wall panels, the yard is emptier, reeds are stick lines",
+  "score": 88
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky and tree crowns only",
+   "ours": null,
+   "render": 1,
+   "there": "not paired",
+   "says": "sky and free-standing trees only, not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "shingled silo roof, top of the watch tower with lit opening (smoke not counted)",
+   "ours": [
+    2.2,
+    0.5,
+    6.0,
+    4.2
+   ],
+   "render": 1,
+   "there": "thatched lookout on posts, silo cap, banners, lit lattice",
+   "says": "near as rich; the lookout holds only a dim lamp where the study has a fire in its walled box, and the silo cap shows no shingles",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "tower lookout with fire, derrick head with wheel, chain and fire basket",
+   "ours": [
+    4.2,
+    0.6,
+    8.0,
+    4.4
+   ],
+   "render": 1,
+   "there": "lookout and derrick head with wheel and fire basket",
+   "says": "derrick near as rich but no chain shows from the wheel to the basket and the wheel is a dark lump without spokes",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "sky, a tree and a sliver of a beam",
+   "ours": null,
+   "render": 1,
+   "there": "not paired",
+   "says": "sky and free-standing trees only, not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "lashed sharpened palisade before jungle, silo edge (trees not counted)",
+   "ours": [
+    0.0,
+    5.2,
+    3.6,
+    9.5
+   ],
+   "render": 2,
+   "there": "palisade with chain and rails",
+   "says": "study a little richer: rounded barked stakes with rope lashings; ours are thin flat blades with plain tips",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "plank silo with iron hoops and shingle cap, carved posts, tower with woven lattice screens, lit windows, hearth, jar, palisade",
+   "ours": [
+    4.4,
+    1.5,
+    10.0,
+    8.2
+   ],
+   "render": 2,
+   "there": "plank silo, carved posts, open tower with reed and lattice panels, washing, hearth, jar",
+   "says": "study richer in the walls: woven panels in courses, weathered silo planks and hoops, shingled cap; ours has smooth flat reed sheets and a smooth silo",
+   "score": 86
+  },
+  {
+   "square": "B3",
+   "shows": "tower wall with ladders, derrick legs, fire basket, hanging bowl lamp on post, barrel, brick chimney, palisade",
+   "ours": [
+    0.0,
+    1.0,
+    4.6,
+    9.0
+   ],
+   "render": 3,
+   "there": "tower, ladder, derrick legs, both lamps, jar, palisade",
+   "says": "study richer: brick chimney, barrel and pots and clutter at the foot; ours yard bare of goods, panels flat",
+   "score": 87
+  },
+  {
+   "square": "B4",
+   "shows": "derrick side galleries, plank wall, sharpened palisade, jungle",
+   "ours": [
+    4.4,
+    2.0,
+    10.0,
+    9.5
+   ],
+   "render": 3,
+   "there": "derrick galleries, plank wall, palisade",
+   "says": "galleries as rich; stakes flatter and thinner, less wear",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "palisade foot, reeds, driftwood and lily pads at the water",
+   "ours": [
+    0.0,
+    5.8,
+    3.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "palisade foot and reeds at the water",
+   "says": "stakes near as good; reeds are bare kinked straight lines and no driftwood lies at the foot",
+   "score": 82
+  },
+  {
+   "square": "C2",
+   "shows": "jetty post with rope lashing, deck end, palisade, reeds",
+   "ours": [
+    3.0,
+    6.0,
+    5.8,
+    9.4
+   ],
+   "render": 1,
+   "there": "jetty post with rope cross, deck, palisade",
+   "says": "study a little richer: rough barked post and plank ends with gaps; ours smooth dark posts",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "plank jetty with lashed posts and a clinker rowboat, reeds",
+   "ours": [
+    4.3,
+    6.6,
+    7.6,
+    9.5
+   ],
+   "render": 1,
+   "there": "plank jetty and rowboat",
+   "says": "study richer: clear strakes, gunwale and worn wood on the boat, separate deck planks; ours are dark and smooth",
+   "score": 85
+  },
+  {
+   "square": "C4",
+   "shows": "palisade foot, reeds, fallen sticks, lilies, water",
+   "ours": [
+    7.0,
+    6.2,
+    10.0,
+    9.2
+   ],
+   "render": 1,
+   "there": "palisade foot and reeds",
+   "says": "stakes near as rich; no fallen sticks at the foot",
+   "score": 92
+  }
+ ],
+ "whole_sha": "3e2c53250af1656d855f9c0f5110a6d3c2cf25d1ca1232f2a709c6dd487f53dd"
+}

@@ -1,0 +1,174 @@
+{
+ "leave": "the jungle's height and moss: the game's own trees",
+ "study_sha": "56957db3c0be02733628cfd9a4b1e49aeb7131afd936bd90d997820dc0a149ec",
+ "renders": [
+  "weir.jpg",
+  "weir-left.jpg",
+  "weir-right.jpg"
+ ],
+ "renders_sha": [
+  "8fd5e3bf767ef6a695f1aedb069397ce466d4d7d6adf22bb7c2bb231b02fddbe",
+  "3f300e109a2e92249e36edd4daf375e40b6f011ec039024db2dff381599ecfa8",
+  "7d969929b30620a53cd2747222129b7762219592175acefdc21ab1bdea9f5ae1"
+ ],
+ "whole": {
+  "says": "ours short of relief in pen and under-hut weave, wear and growth at the waterline, deck goods; boat floats in air",
+  "score": 75
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "game trees only",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "game trees; a finial tip",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "tower thatch roof, layered tiers, turned finial with horns",
+   "ours": [
+    5.2,
+    1.6,
+    7.1,
+    4.0
+   ],
+   "render": 1,
+   "there": "same tower roof and finial",
+   "says": "study richer: ragged straw fringe and depth between tiers; ours tier edges more even",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "game tree with hanging moss; a finial tip",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "not counted: game trees, only a finial tip of a roof judged elsewhere",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "drying rack of gourd traps, rope-bound posts, creel trap, stair, crate",
+   "ours": [
+    2.3,
+    3.0,
+    5.5,
+    8.4
+   ],
+   "render": 2,
+   "there": "rack, traps, piles, creel, stair, crate",
+   "says": "study richer: tight rope bands on piles, rounder trap bodies; ours piles are flat streaked texture",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "hut: thatch tiers, barrel, pot, wicker traps, woven pen walls under deck",
+   "ours": [
+    5.0,
+    1.6,
+    9.4,
+    8.6
+   ],
+   "render": 2,
+   "there": "hut, barrel, pots, deck, pen wall",
+   "says": "study much richer: woven relief under deck (ours flat smooth boards), wicker traps stacked on deck (ours none), shaggy thatch with depth (ours thin flat slats)",
+   "score": 60
+  },
+  {
+   "square": "B3",
+   "shows": "tower: cabin, stair, railed deck, braces, wicker pens, rope lashings",
+   "ours": [
+    0.6,
+    1.7,
+    4.6,
+    9.0
+   ],
+   "render": 3,
+   "there": "tower, stair, deck, braces, pens",
+   "says": "study richer: woven pen relief, things on cabin wall and pots on deck; ours cabin wall bare, pen flat",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "open pavilion: thatch, strung net, hammock, towel on rail, pot, pen wall",
+   "ours": [
+    5.6,
+    2.0,
+    10,
+    8.6
+   ],
+   "render": 3,
+   "there": "pavilion, net, hammock, washing, pot",
+   "says": "study richer: bold net, ragged thatch; ours net faint, pen wall flat",
+   "score": 80
+  },
+  {
+   "square": "C1",
+   "shows": "jetty, mossy barnacled piles with rope ties, two boats, weed",
+   "ours": [
+    0,
+    6.2,
+    3.2,
+    8.8
+   ],
+   "render": 1,
+   "there": "jetty, piles, rope ties, two boats",
+   "says": "ours boat hangs in the air, whole hull and stem above the water; no moss or barnacles at pile feet",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "boat, floats, water plants, pile",
+   "ours": [
+    1.7,
+    6.6,
+    4.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "boat, floats, pile",
+   "says": "boat hovers clear of the water; floats as good",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "woven pen wall, braced piles, weed at pile foot",
+   "ours": [
+    2.0,
+    6.6,
+    5.0,
+    9.4
+   ],
+   "render": 3,
+   "there": "braced piles and pen wall",
+   "says": "study richer: weave relief and growth at pile foot; ours pen is a flat printed grid",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "pen wall, floats, water hyacinth, reeds, floating sticks",
+   "ours": [
+    5.4,
+    7.0,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "pen wall, floats",
+   "says": "study richer: deeper weave; ours flat (water, plants, debris not counted)",
+   "score": 75
+  }
+ ],
+ "whole_sha": "0677b525b590bd717b2f3097bd8debc275f4d2d6dad3e1374fb0aab2af292175"
+}

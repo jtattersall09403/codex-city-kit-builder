@@ -1,0 +1,184 @@
+{
+ "leave": "the oil lamp",
+ "study_sha": "bcfc5b2170f7a99aea21b2e095db1cd91cd18d0e7e2f0ac66842f67848279943",
+ "renders": [
+  "RoofHouse.jpg",
+  "RoofHouse-left.jpg",
+  "RoofHouse-right.jpg"
+ ],
+ "renders_sha": [
+  "abeda4d8f8c6aef21c1f05d9008c01f51659eb8d9361efb78e1fbcb5f1f72189",
+  "019d9a7e961184aa82ed0d32b69ee1d1b05ae4c632961094686f50c18416fa5b",
+  "0c862fe96a09fb97d5454ba063bb4eabc4133a7f8062758065b41168e52b3a63"
+ ],
+ "whole": {
+  "says": "Ours is emptier and simpler: bed cover and floor mat are flat untextured-looking slabs filling the lower half, the thatch is a flat picture, the hanging lamp is a crude box, no cradle, chest, wood pile, kettle or ropes on pegs",
+  "score": 62
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Roof corner: reed thatch in coursed bundles, dark hip rafters and purlins lashed with rope, rope-wrapped corner post, woven wall",
+   "ours": [
+    0.4,
+    0,
+    3.2,
+    3
+   ],
+   "render": 1,
+   "there": "Hip corner, rafters, post with rope wrap, woven wall",
+   "says": "Theirs richer: ours thatch is a flat streaked picture with no stalk relief, no lashings on the poles; the purlin fringe looks like broken combs or ladder slats",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "Thatch between lashed poles with stray straws, wall plate, patched stained wicker, window head (the lamp is left out)",
+   "ours": [
+    3,
+    0,
+    6,
+    3.4
+   ],
+   "render": 1,
+   "there": "Flat thatch panels, purlins, wall plate",
+   "says": "Theirs richer: no stalks in relief, no cords or lashings, straight comb-like slat fringes under the purlins, no patch or wear on the wall",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "Hip of the roof, many rafters and purlins with rope lashings and hanging cord, corner post, chart and pots below",
+   "ours": [
+    5,
+    0,
+    8,
+    3.2
+   ],
+   "render": 1,
+   "there": "Thatch, purlins, hung strings and the big hanging lamp",
+   "says": "Theirs richer in roof: flat thatch, no rope lashings; ours hanging lamp is a plain low-poly box with a blank yellow panel that fills the square",
+   "score": 50
+  },
+  {
+   "square": "A4",
+   "shows": "Ragged thatch with depth, lashed rafters, heavy wall plate and stud, woven wall",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "Thatch panels, rafters, wall plate, door head",
+   "says": "Theirs richer: blurred streak thatch with no depth or ragged straw, lashings nearly none; wall weave finer and flatter; a black gap over the door head",
+   "score": 60
+  },
+  {
+   "square": "B1",
+   "shows": "Wall corner: deep wicker weave with red patterned bands, leaning post, open chest with folded cloth",
+   "ours": [
+    2,
+    0.5,
+    3.8,
+    6
+   ],
+   "render": 2,
+   "there": "Banded wall corner, post, shelf, rope ring, headboard",
+   "says": "Weave bands nearly as good but flatter, less relief and no wear; no chest with cloth",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "Window with slat blind and three potted plants; plank bed with a striped, draped woven blanket",
+   "ours": [
+    2,
+    4.6,
+    5.5,
+    10
+   ],
+   "render": 2,
+   "there": "Bed with headboard, pillow, flat cover",
+   "says": "Theirs richer: ours blanket is a flat single-colour slab with a stiff board-like sheet fold, no stripes, folds or drape; mattress is a hard box",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "Shelf of pots, plank headboard and pillow, chart, peg rail with rope coils and sinkers, laid table",
+   "ours": [
+    1.8,
+    0.2,
+    5.5,
+    7.2
+   ],
+   "render": 2,
+   "there": "Shelf with jugs, hung hide with painted lines, rope ring, headboard",
+   "says": "Theirs richer: hide with a few black strokes against a detailed chart; one bare ring against coils on a peg rail with sinkers; jugs plain",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "Window with blind, model boat, table with mugs, plates and tools, brick stove and riveted pipe",
+   "ours": [
+    0,
+    1.8,
+    4.2,
+    6
+   ],
+   "render": 3,
+   "there": "Slat blind window, three potted plants, table with mugs and mats, shelf",
+   "says": "Window and blind as good. Table ware is flat discs and pads, no tools; no model boat; plants are thin leaf cards",
+   "score": 80
+  },
+  {
+   "square": "C1",
+   "shows": "Reed egg basket lined with moss and strung with shells, clay bowl with hatchling egg, chest of cloth, a chair back",
+   "ours": null,
+   "render": 1,
+   "there": "Ours has no egg basket, egg bowl or chest",
+   "says": "Theirs has a woven egg basket with moss and shell string, a bowl with a hatchling egg and a cloth chest; ours has none of them",
+   "score": 0
+  },
+  {
+   "square": "C2",
+   "shows": "Bed leg and the blanket hanging in folds, egg bowl, woven patterned floor mat on worn boards",
+   "ours": [
+    2.8,
+    6,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "Plain orange mat with green squares, bed side",
+   "says": "Theirs much richer: ours mat is a flat sheet with stick-on squares, no weave; blanket side a smooth shapeless skirt; no egg bowl",
+   "score": 30
+  },
+  {
+   "square": "C3",
+   "shows": "Woven diamond floor mat, three-legged stool with cut-log seat, table foot",
+   "ours": [
+    4.2,
+    6,
+    7.2,
+    10
+   ],
+   "render": 1,
+   "there": "Plain orange mat, stool",
+   "says": "Stool as good; mat has no weave, pattern or edge thickness and reads as a placeholder",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "Brick stove with iron doors and hob, kettle, shovel and tongs, split firewood, kindling",
+   "ours": [
+    3.4,
+    4.6,
+    5.6,
+    7.4
+   ],
+   "render": 3,
+   "there": "Brick stove with grate and stone top",
+   "says": "Brickwork good; no kettle, tools, firewood or iron door detail; embers are glowing hexagon blocks",
+   "score": 65
+  }
+ ],
+ "whole_sha": "5f36ab4a37c0d49fcd4faa01b3e7e8320ef2eb3dd810446776bc444f0c7cb398"
+}

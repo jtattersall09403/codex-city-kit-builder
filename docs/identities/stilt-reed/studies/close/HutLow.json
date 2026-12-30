@@ -1,0 +1,189 @@
+{
+ "leave": "coats and boots: no clothes are modelled",
+ "study_sha": "7cc48a1a569cf7bd78f5d4acd2ad2299099f95a6cb08afe32771b663ad8268d4",
+ "renders": [
+  "HutLow.jpg",
+  "HutLow-left.jpg",
+  "HutLow-right.jpg"
+ ],
+ "renders_sha": [
+  "00b434fba3b087f359b79f07a9adcf6f63ebd47a8eb041e638acc0620171715a",
+  "973bc00587fd60a10476fb4e9d777a3ab4add3531a6c1ad11797b820e56d8722",
+  "9c43de7a7eec53db1ecd2c6678d5b93ad052b07ef6f53afd710277ed50a932f6"
+ ],
+ "whole": {
+  "says": "same room and layout, well built shell; loose things few, blocky and flat",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "rafter and ring pole with painted chevrons, rope binding, stitched scale hide, window head",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "posts, pole, rope, scale wall, tooth string, peg rail",
+   "says": "near equal; poles lack the painted chevrons and the stitched seam flaps are fainter",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "posts and pole, dark feather bundle, vertebra and tooth strings",
+   "ours": [
+    2.6,
+    0,
+    5,
+    3.2
+   ],
+   "render": 1,
+   "there": "bone and tooth strings, flat blade feathers",
+   "says": "study richer: feathers are full barbed bundles, ours flat cards; skulls and bones are faceted blanks; poles unpainted",
+   "score": 68
+  },
+  {
+   "square": "A3",
+   "shows": "feather and fang charms, posts, carved mask top, cords",
+   "ours": [
+    4.6,
+    0,
+    7.2,
+    4
+   ],
+   "render": 1,
+   "there": "blade cards, bones, horned skull",
+   "says": "charms and feathers cruder, mask is a smooth blank against a carved painted one",
+   "score": 62
+  },
+  {
+   "square": "A4",
+   "shows": "rafter joint, painted pole, rope, stitched hide",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter joint, rope, tooth string",
+   "says": "near; no paint bands, seam stitching weaker",
+   "score": 87
+  },
+  {
+   "square": "B1",
+   "shows": "stitched scale wall, painted post, window, bench end",
+   "ours": [
+    0,
+    0.8,
+    3.8,
+    7
+   ],
+   "render": 2,
+   "there": "wall, post, window, tool rail",
+   "says": "wall and post comparable; post paint is plain bars, seam stitches faint",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "tool table full of goods, two lidded baskets, stool; coats and boots left out",
+   "ours": [
+    2,
+    4,
+    8.5,
+    9.5
+   ],
+   "render": 2,
+   "there": "bench with a tub and a brush, two small cups, hides",
+   "says": "study far fuller: table covered in tools and pieces, two lidded baskets, stool; ours bare bench and a faceted tub",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "carved mask, hung cords, glove rail, pot, glowing jar, stool, laced cot",
+   "ours": [
+    3,
+    0.8,
+    7.8,
+    8
+   ],
+   "render": 3,
+   "there": "skull mask, basket, spike dish, laced cot",
+   "says": "mask blank, no hung cords, pot or jar by the wall; cot hide is a flat plank-like sheet",
+   "score": 62
+  },
+  {
+   "square": "B4",
+   "shows": "window, painted post, stitched wall, cot edge",
+   "ours": [
+    6.5,
+    0.5,
+    10,
+    7
+   ],
+   "render": 3,
+   "there": "post, wall, window",
+   "says": "comparable; post thinner and less shaped",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "plank floor, stump block, table leg",
+   "ours": [
+    0,
+    6.4,
+    3.2,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor, table leg, turtle-like stool",
+   "says": "floor equal; stool is a smeared low-poly shell against a grained split stump",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "hearth with stones and embers, bone stool, spotted hide rug",
+   "ours": [
+    2.5,
+    6.3,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "clay hearth with faceted stones, bare floor",
+   "says": "stones and rim faceted, embers are a white glare; bone stool and spotted rug missing",
+   "score": 50
+  },
+  {
+   "square": "C3",
+   "shows": "hearth, bowl of paste, bone stool, cot rail",
+   "ours": [
+    4.8,
+    6.4,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, faceted drum cushion",
+   "says": "bowl of paste and bone stool missing; drum is a plain ten-sided block",
+   "score": 40
+  },
+  {
+   "square": "C4",
+   "shows": "cot end with rope lashings and rolled hide",
+   "ours": [
+    6,
+    6,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "cot with zigzag cord, octagonal bolster",
+   "says": "study richer: wrapped joints, lashed end, coiled roll; ours flat orange sheet, faceted log bolster, rock-like post caps",
+   "score": 45
+  }
+ ],
+ "whole_sha": "2b1ad9f0ea5ee2fd4a1569fd503657e609ad6b3ce885b7fd2e63d830927d7be6"
+}

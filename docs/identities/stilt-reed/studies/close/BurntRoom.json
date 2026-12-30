@@ -1,0 +1,189 @@
+{
+ "leave": "an oil lamp on the shelf",
+ "study_sha": "823d96905888ab030cac7fb27ff1ff094a5a1d188acb000d9f66f661670c1165",
+ "renders": [
+  "BurntRoom.jpg",
+  "BurntRoom-left.jpg",
+  "BurntRoom-right.jpg"
+ ],
+ "renders_sha": [
+  "8773de87c8b5792ff269f0feffb43e38876d92183c5a96c738521b4a47739557",
+  "f24603840ed526fe3f26d82e2b26f592a1420fb353112e034574dc862032e9be",
+  "286adab77a002b83cb945842b2630b5ce93f5b4d11c04e8010aeaa61b84ff734"
+ ],
+ "whole": {
+  "says": "layout equal; study walls and rafters are cracked char and the benches full of tools; ours scale-patterned boards, smeared thatch, thin poles, bare surfaces",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "charred rafters, scorched boards, reed screen, top of slatted window",
+   "ours": [
+    0,
+    0,
+    3,
+    3
+   ],
+   "render": 1,
+   "there": "drying rack with cards and striped pods over hex-scaled boards, window head",
+   "says": "study has cracked char boards and layered rafters; ours boards are a scale pattern, rack items flat slivers and faceted pods",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "iron-rimmed lamp drum, heavy chain, rafters, posts, reed panels",
+   "ours": [
+    2.8,
+    0,
+    5.4,
+    3
+   ],
+   "render": 1,
+   "there": "paper lamp drum on a plain disc, thin roof poles, hex boards",
+   "says": "study has iron rim with depth, torn paper, chain and fine reed panels; ours smooth flat disc, no chain, stretched roof texture",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "chains slung from a round beam, charred planks, window head",
+   "ours": [
+    5,
+    0,
+    8,
+    3.3
+   ],
+   "render": 1,
+   "there": "thin poles, stretched brown thatch, hex-scaled boards over window",
+   "says": "study has heavy charred beams and slung chains; ours thin smooth poles, smeared thatch, no chain, no char",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "converging charred rafters, post with rope lashing, reed wall",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "poles, smeared thatch, hex boards, rope collar",
+   "says": "study has joined charred rafters and plank soffit; ours thin poles, gaps in slat strips, reptile-scale boards",
+   "score": 50
+  },
+  {
+   "square": "B1",
+   "shows": "slatted shutter with ropes, bench with stump, hammer, bone, many small tools",
+   "ours": [
+    0,
+    2.3,
+    3,
+    7
+   ],
+   "render": 1,
+   "there": "slatted blind, bench with a dark drum, sack, two nails",
+   "says": "study bench has hammer, stump, bone, many tools; ours nearly bare, drum a featureless block",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "bed with pillow and wool blanket, shelf with cups and lamp, hung apron",
+   "ours": [
+    2.6,
+    2.4,
+    5.5,
+    7
+   ],
+   "render": 1,
+   "there": "bed with flat slab covers, shelf with two cups and bottle",
+   "says": "study blanket has weave and folds, lamp and hung apron; ours stiff plank-like covers in wood grain, faceted red sheet, no apron",
+   "score": 60
+  },
+  {
+   "square": "B3",
+   "shows": "tied stick bundle, small pots and tools on a banded chest, shutter, crane posts",
+   "ours": [
+    5.3,
+    2.4,
+    7.8,
+    7
+   ],
+   "render": 1,
+   "there": "plain chest, shutter, crane post, hex boards",
+   "says": "study has tied stick bundle, pots and tools on the chest, apron; ours chest top bare",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "crane bar with hooks, forked post, deeply charred split planks, basket",
+   "ours": [
+    7.4,
+    2.5,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "crane, forked post, hex-scaled boards",
+   "says": "study planks deeply split and charred with grain; ours scale pattern reads as hide or reptile skin, not burnt wood",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "bench legs and stretcher over dark planks",
+   "ours": [
+    0,
+    6.5,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "bench legs, stretcher, reed skirt, dark floor",
+   "says": "neither much richer: same legs and planks",
+   "score": 95
+  },
+  {
+   "square": "C2",
+   "shows": "plank floor with gaps and grain",
+   "ours": [
+    2.8,
+    6.8,
+    5.8,
+    10
+   ],
+   "render": 1,
+   "there": "patterned rug on planks",
+   "says": "rug is well made, planks equal; neither richer",
+   "score": 100
+  },
+  {
+   "square": "C3",
+   "shows": "fire basin with red embers and stones, stool, planks",
+   "ours": [
+    5.8,
+    6.2,
+    8.4,
+    10
+   ],
+   "render": 1,
+   "there": "fire basin with faceted pale stones, stool, planks",
+   "says": "basin and stool equal; study embers and rounded dark stones richer, ours stones angular, no ember bed",
+   "score": 82
+  },
+  {
+   "square": "C4",
+   "shows": "slat table with tools and bowl, stave tub, leaning sticks",
+   "ours": [
+    7.2,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "slat table with bowl, stool, sticks",
+   "says": "study has stave tub, hammer and tools on table; ours no tub, table top holds only bowls",
+   "score": 65
+  }
+ ],
+ "whole_sha": "ede96bcca706453e9b4591dcfcf6504839338ae1818923825a5a0fa800df0d9e"
+}

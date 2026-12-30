@@ -1,0 +1,189 @@
+{
+ "leave": "spears, a bow and a quiver as part of the room",
+ "study_sha": "2e5fc80271363e570c6289d3cc1676e1de3bcd94bd56d4873d2771f85690b184",
+ "renders": [
+  "HutHigh.jpg",
+  "HutHigh-left.jpg",
+  "HutHigh-right.jpg"
+ ],
+ "renders_sha": [
+  "ee2c64af23112212e403efb669dfb7b07ec4c3707e2cff3dc97f3da7e9e5889d",
+  "ad5c6b0a2592eca01073b3711e4c6e26c61497c592f2fdeffd7b62d4ac9640fa",
+  "03fb13c7e9287570bcd5694a88b1b1526d9a90d1439570973422065781093911"
+ ],
+ "whole": {
+  "says": "same room and layout, walls and frame close; loose goods sparse and low-poly, cots flat",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "rafters, pole, rope binding, hide cells with stitches, hung stick with cords and teeth",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "posts, rope, hide cells, tooth string, hanging rail",
+   "says": "near; teeth are flat blades and no corded hanging stick",
+   "score": 87
+  },
+  {
+   "square": "A2",
+   "shows": "posts, tooth string, spear heads, stitched wall",
+   "ours": [
+    2.6,
+    0,
+    5.2,
+    3.8
+   ],
+   "render": 1,
+   "there": "bone string, blade cards, painted shield, spears",
+   "says": "study teeth are curved and varied; ours faceted bones and flat feather cards read crude",
+   "score": 78
+  },
+  {
+   "square": "A3",
+   "shows": "skull string, posts, wall",
+   "ours": [
+    4.8,
+    0,
+    7.3,
+    3.8
+   ],
+   "render": 1,
+   "there": "bone string, skull blanks, pots",
+   "says": "study skulls are true bird skulls with sockets; ours are faceted blobs with two holes",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "rafter joint, rope binding, window lintel, stick with cords",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter joint, rope, pole rail",
+   "says": "near; wall panel shows a hard seam line at the window",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "window, post, hung leather pouches, cot head",
+   "ours": [
+    0,
+    0,
+    3,
+    7
+   ],
+   "render": 2,
+   "there": "window, post, rail of pots, straw tufts and a skull blank",
+   "says": "study pouches are rounded leather; ours flat straw tufts and faceted pots; no throw on cot; wall panel seam",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "cot with roll and throw, lidded basket, bowls with food, spear rack, painted shield; bow left out",
+   "ours": [
+    2.8,
+    2.5,
+    8.5,
+    7.5
+   ],
+   "render": 2,
+   "there": "cot with bolster, plain chest, pole rack",
+   "says": "basket, bowls of food and cot cloth missing; poles end in bare hooks, no heads; chest is a plain block",
+   "score": 52
+  },
+  {
+   "square": "B3",
+   "shows": "two painted shields, hide drum, carved stake and shavings, cot with rumpled cloth; bow and quiver left out",
+   "ours": [
+    2.5,
+    0.5,
+    8.5,
+    9
+   ],
+   "render": 3,
+   "there": "painted shields, carved stake, chips, cot with zigzag cloth",
+   "says": "no drum; cloth is a flat faceted checker sheet; shield paint is blurred; shavings are flat triangles",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "window with hide flap, post, stitched wall, hung rolls",
+   "ours": [
+    7,
+    0.5,
+    10,
+    6.5
+   ],
+   "render": 3,
+   "there": "slat window, hung pots and tufts, post",
+   "says": "comparable wall and post; no hide flap or hung rolls, wall panels split by straight seams",
+   "score": 75
+  },
+  {
+   "square": "C1",
+   "shows": "cot with folded blanket, wrapped joint, bowl of nuts",
+   "ours": [
+    0,
+    5.8,
+    3.4,
+    10
+   ],
+   "render": 1,
+   "there": "cot with bare flat hide, game mat",
+   "says": "folded blanket and bowl of nuts missing; cot sheet flat orange with no weave or sag",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "game board with bone pieces on woven mat, hearth with stones and embers",
+   "ours": [
+    2.2,
+    6.2,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "striped mat with pegs, hearth",
+   "says": "hearth stones faceted with white glare for embers; pieces are plain pegs; second woven mat missing",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "hearth, shavings, hung water skin, box under cot, woven mat",
+   "ours": [
+    4.8,
+    6.2,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, stake, chips, bare floor",
+   "says": "water skin, box under cot and mat missing",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "cot end with rolled blanket, lashed joints",
+   "ours": [
+    6.5,
+    6,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "cot end with faceted bolster",
+   "says": "bolster a ten-sided log against rolled cloth; lashings are stiff pale slats; knob joints low-poly",
+   "score": 55
+  }
+ ],
+ "whole_sha": "03ac3edc1761d9c7a06e3aebbb690750ec3063572c8601cfadf047cc8ca09ca5"
+}

@@ -1,0 +1,189 @@
+{
+ "leave": "still water drawn on the floor: the water lane has it",
+ "study_sha": "c68e9f08ad6782b52eed38109876488fe18e62a627181c23c51f2e98c0f674f1",
+ "renders": [
+  "ClayCellar.jpg",
+  "ClayCellar-left.jpg",
+  "ClayCellar-right.jpg"
+ ],
+ "renders_sha": [
+  "90fe3009a22755e2fa70c9d224d603e113d57159229266b0d40ce666d746ee7d",
+  "603aa4748024ae9d188d6595aff9a107fa1e668dc178dee5a498cc9d9633371f",
+  "45b6a4a546281e6bf8197a006162933ad0bd74f1dae0bd7401af77f31da100e3"
+ ],
+ "whole": {
+  "says": "same room and fullness; ours has floating ceiling roots, plainer dipped hands, a candle flame with no candle",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plaster ceiling with streaked, damp grain and a curved lumpy clay-covered rib",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3
+   ],
+   "render": 1,
+   "there": "cracked plaster ceiling and the curved clay rib",
+   "says": "study richer: streaked damp grain and a second log course; ours a flat printed crack map",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "ceiling crown, dry root mats and thin roots over the post heads",
+   "ours": [
+    2.5,
+    0.5,
+    5,
+    3.5
+   ],
+   "render": 1,
+   "there": "ceiling, crooked dark sticks, post heads",
+   "says": "study has root mats where roots break through and posts meeting them; ours is thin sticks hanging loose in air, no mats, posts end free below the ceiling",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling with root mats and crooked roots breaking through",
+   "ours": [
+    5.5,
+    0,
+    8,
+    3
+   ],
+   "render": 1,
+   "there": "many dark sticks over a ceiling",
+   "says": "ours roots float detached from the ceiling with no root mat or broken clay; flat blade-like",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "thick bent clay rib on the ceiling, crooked roots",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.2
+   ],
+   "render": 1,
+   "there": "clay rib and hanging sticks",
+   "says": "rib equal; sticks float, one a loose stub; less damp streaking",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "rack of dipped hands on wooden boards, grain pots, stone slab on the bench",
+   "ours": [
+    0,
+    1.8,
+    4.2,
+    7.2
+   ],
+   "render": 2,
+   "there": "hands on stick cuffs hung from a rail, grain pots",
+   "says": "study hands are flat dipped skins with glaze and speckle on wooden boards; ours are bare block fingers, one tone, no dip coat or boards",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "roped double post, sack, strapped chest, candle",
+   "ours": [
+    3.6,
+    3.5,
+    7,
+    8.2
+   ],
+   "render": 2,
+   "there": "roped post, sack, chest, flame on the table",
+   "says": "same things; ours candle flame hangs in air with no candle or dish; rope rings are polygonal",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "two roped posts, stave tub, log wall",
+   "ours": [
+    1.8,
+    1.8,
+    6.2,
+    8.6
+   ],
+   "render": 3,
+   "there": "two roped posts and tub",
+   "says": "rope rings more faceted and toothed, less twist",
+   "score": 92
+  },
+  {
+   "square": "B4",
+   "shows": "clay-daubed log courses, cracked, and a big jar mouth",
+   "ours": [
+    6.8,
+    3,
+    10,
+    7.6
+   ],
+   "render": 3,
+   "there": "log courses and jar mouth",
+   "says": "neither richer: same depth of log courses, cracks and jar material",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "bench underside and leg, cracked clay floor",
+   "ours": [
+    0,
+    6.5,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "bench leg and cracked floor",
+   "says": "neither richer: same leg, plank grain and cracked floor",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "cracked, lumpy clay floor with damp stains and post base roots",
+   "ours": [
+    2.5,
+    6.6,
+    5.5,
+    10
+   ],
+   "render": 1,
+   "there": "cracked clay floor",
+   "says": "neither richer in floor relief and cracks; the water is not counted",
+   "score": 96
+  },
+  {
+   "square": "C3",
+   "shows": "toppled painted pot, post foot mound, cracked floor",
+   "ours": [
+    5.8,
+    6.4,
+    8,
+    9
+   ],
+   "render": 1,
+   "there": "toppled banded pot, post foot",
+   "says": "neither richer: same painted pot and post foot",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "two large banded storage jars on the floor",
+   "ours": [
+    8,
+    5.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "two banded jars",
+   "says": "neither richer: same form, banding and grain on both jars",
+   "score": 100
+  }
+ ],
+ "whole_sha": "441e7948250ef205157237bb504b0526449d9eed7374d54da8142eee4ba1b0e1"
+}

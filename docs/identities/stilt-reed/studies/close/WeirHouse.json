@@ -1,0 +1,189 @@
+{
+ "leave": "the wicker heap in the way of the door",
+ "study_sha": "188e47a3ae3f30b60e62eee99aa56b6357e9238c5493d57c65e8c0d0198e81cb",
+ "renders": [
+  "WeirHouse.jpg",
+  "WeirHouse-left.jpg",
+  "WeirHouse-right.jpg"
+ ],
+ "renders_sha": [
+  "34b9c8d2e3cd27cd76850868eb72eaf0a085035e6e2e6ef78ac4d62cc93e5c42",
+  "7e7f2b199a625eacf688dc20f073f5c083feb64731432bf85d70df66e696c56e",
+  "91106f58a5a9f3691b9b6e3ee3b162794ca66c2da104be9dbc8f7587a9bf54d6"
+ ],
+ "whole": {
+  "says": "ours short: flat smeared thatch, broken bed throws and fire ring, bare shelves, no floor grime, unsupported hangings",
+  "score": 60
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "pole rafters with lashings, reed panels, wall plate",
+   "ours": [
+    0,
+    0,
+    3.0,
+    3.2
+   ],
+   "render": 1,
+   "there": "roof, rafters, panels",
+   "says": "study much richer: thick lashed rafters and deep reed stalks; ours thin poles, no lashings, smeared flat streaks, ragged sawtooth strips along the battens",
+   "score": 45
+  },
+  {
+   "square": "A2",
+   "shows": "rafters, hung reed tray, two bunches of smoked fish on cords",
+   "ours": [
+    2.5,
+    0,
+    5.3,
+    3.4
+   ],
+   "render": 1,
+   "there": "roof, hung fish",
+   "says": "study richer: deep thatch, lashings, silver and red fish on cords, reed tray; ours flat streaks, one fish shape, no tray",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "iron lantern on chain, fish, lashed rafters",
+   "ours": [
+    5.0,
+    0,
+    7.4,
+    3.4
+   ],
+   "render": 1,
+   "there": "lantern and roof",
+   "says": "ours lantern hangs from nothing (no chain), no flame behind the pane; sawtooth fragments along battens; roof smeared",
+   "score": 50
+  },
+  {
+   "square": "A4",
+   "shows": "lashed rafters over rough twig thatch",
+   "ours": [
+    7.0,
+    0,
+    10,
+    3.2
+   ],
+   "render": 1,
+   "there": "roof",
+   "says": "study much richer: rough twig thatch with depth and rope lashings; ours flat blurred stripes and broken strips",
+   "score": 40
+  },
+  {
+   "square": "B1",
+   "shows": "window with blind part up and weighted cords, hung lines on pegs, woven mat, net frame",
+   "ours": [
+    0,
+    1.2,
+    4.0,
+    6.6
+   ],
+   "render": 2,
+   "there": "window, ropes, mat, traps",
+   "says": "study richer: blind half up with cords, many hung lines, woven stick wall; ours two rope coils hang over the window unsupported, wall rails smeared",
+   "score": 60
+  },
+  {
+   "square": "B2",
+   "shows": "net on frame, shelf of pots, bed with throw, mats, stone fire ring with cauldron and smoke",
+   "ours": [
+    3.3,
+    2.6,
+    8.6,
+    8.0
+   ],
+   "render": 2,
+   "there": "net, shelf, bed, fire",
+   "says": "ours bed throw is a block of faceted cubes and the fire ring a smooth inflated sack instead of stones; no smoke; shelves sparse; no floor mat by the bed",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "baskets, bed, shelf unit full of pots, laid table with food and cord, net screen",
+   "ours": [
+    2.7,
+    2.0,
+    7.0,
+    8.0
+   ],
+   "render": 3,
+   "there": "bed, shelves, table",
+   "says": "study richer: shelf unit full of pots (ours thin and empty), food and cord on table, stacked baskets (ours none); ours bed throw faceted blocks",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "window with blind and cords, net, basket of sticks, jar, barrel",
+   "ours": [
+    5.8,
+    1.8,
+    10,
+    9.2
+   ],
+   "render": 3,
+   "there": "window, net, jar, barrel",
+   "says": "study richer: deep sill, fine blind part up with cords; ours blind shut with stiff rods hung in front, barrel smeared",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "lidded chest with handles, basket, mat, floor hatch, caked mud",
+   "ours": [
+    0,
+    6.2,
+    3.1,
+    10
+   ],
+   "render": 1,
+   "there": "chest, basket, floor",
+   "says": "study richer: caked mud and reed mat by the chest; ours clean boards, basket weave smeared",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "wet mud on boards, reed mats, hatch with green water",
+   "ours": [
+    1.6,
+    6.2,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "floor, mats, hatch",
+   "says": "study richer: wet mud over the boards, reed mats; ours boards clean, one crisp rug",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "benches and half-log table on worn boards",
+   "ours": [
+    4.6,
+    6.0,
+    7.8,
+    9.2
+   ],
+   "render": 1,
+   "there": "benches and table",
+   "says": "near equal; study has deeper cracks and worn edges",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "bench, jar, barrel, net floats on a line, creels",
+   "ours": [
+    7.5,
+    6.0,
+    10,
+    9.5
+   ],
+   "render": 1,
+   "there": "bench, jar, barrel",
+   "says": "study richer: string of net floats (ours none), coopered staves; jar casts no contact shadow and reads as hovering (creel heap left out on purpose)",
+   "score": 65
+  }
+ ],
+ "whole_sha": "5c7f5174f164a2bd176cadbca5bc71fc64cad43243036cb313ef95cd82b90d41"
+}

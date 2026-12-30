@@ -1,0 +1,189 @@
+{
+ "leave": "the carved front of the counter: theirs is of shell",
+ "study_sha": "e146f90b6c013c741e74b13f4e26ff253a0c4f3e0de17374cd932eb47ce25b61",
+ "renders": [
+  "StiltHall.jpg",
+  "StiltHall-left.jpg",
+  "StiltHall-right.jpg"
+ ],
+ "renders_sha": [
+  "d4519b9599f70dd12d2c953bba25c1727a28a334de4c214d5fbbab1edade327b",
+  "1fd3d37520f10e2dd5c0f940f7e13cd1f152094e8c3815111fd9ca56c3d08e83",
+  "24f70bd1b3b7afadb0b6c11742dc60b51a899485327ab0b6dbcbcf906c69f14b"
+ ],
+ "whole": {
+  "says": "layout and fullness close; short in bunks, roof and wall material, hung goods, food and candles, lantern paper",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "big paper lantern, netting, hung fish, herbs, carved post, thatch roof frame",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.0
+   ],
+   "render": 1,
+   "there": "lantern, netting, red fish string, thatch",
+   "says": "lantern paper is a flat olive-yellow panel with no veining or glow and no hanging loop; no grey fish or herb bunches; carved post out of frame",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "knotted nets, glass floats, chains, hood",
+   "ours": [
+    2.2,
+    0,
+    5.0,
+    3.3
+   ],
+   "render": 1,
+   "there": "red fish string, nets, striped lamp balls, basket trap, hood",
+   "says": "floats are striped glowing balls, not knotted glass; nets are loose ropes; no herbs; fish are flat red blobs",
+   "score": 60
+  },
+  {
+   "square": "A3",
+   "shows": "lantern, hung fish, herbs, float, rafters",
+   "ours": [
+    4.8,
+    0,
+    7.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "lantern, red fish, chimes, net, striped ball",
+   "says": "flat lantern paper; no herb sprigs or silver fish; hung things are thin and toy-like",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "glass float, herb bunch, thatch, shell frieze, woven wall",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.6
+   ],
+   "render": 1,
+   "there": "thatch panels, net ropes, white disc frieze, slat wall",
+   "says": "roof is a smeared streak texture with no straw ends; frieze is sparse white discs, not a bed of shells in weave; no herb bunch; plain slat wall",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "bunk beds with bedding, patterned curtains, blind",
+   "ours": [
+    0,
+    3.0,
+    2.7,
+    7.2
+   ],
+   "render": 1,
+   "there": "bunk frame with stiff red and dark slabs, green mat",
+   "says": "curtains are rigid flat slabs like planks or rolls, no folds or rod; upper bunk has no mattress, pillow or blanket; no blind",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "carved statue, rope rail, stacked wood, barrels seat, tall jar, cauldron",
+   "ours": [
+    2.6,
+    3.5,
+    5.4,
+    7.2
+   ],
+   "render": 1,
+   "there": "statue, stacked wood, barrels, jar, cauldron",
+   "says": "statue is a smooth mint figure with no drapery detail or ropes; rope rail at stair is missing rope; cauldron faceted",
+   "score": 78
+  },
+  {
+   "square": "B3",
+   "shows": "carved counter, shelves of jars, blind, rope coils on pegs, cupboard",
+   "ours": [
+    0,
+    2.6,
+    5.6,
+    8.0
+   ],
+   "render": 3,
+   "there": "counter, jars, hangings, cauldron",
+   "says": "counter front not counted; jars smooth and untextured, fewer small ones; no candles, no basket; cupboard out of crop",
+   "score": 78
+  },
+  {
+   "square": "B4",
+   "shows": "woven wall with shell frieze, sideboard with food, candles, baskets, jugs",
+   "ours": [
+    5.2,
+    1.6,
+    10,
+    8.5
+   ],
+   "render": 3,
+   "there": "sideboard with few foods, two bottles, rolls on table, hanging",
+   "says": "no candles, no baskets, few foods; pale blank cloth rolls; wall plain slats instead of weave; frieze sparse",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "bunk foot with curtains, plank floor, stair",
+   "ours": [
+    0,
+    6.5,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "rigid slabs, mat, plank floor",
+   "says": "floor equal; bunk bedding and curtains far poorer",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "stool, mosaic floor, planks",
+   "ours": [
+    2.6,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "stool, square tile mat, planks",
+   "says": "stool and floor equal; mosaic is a square grid with dark broken edges, poorer than fitted pebbles; no crab",
+   "score": 85
+  },
+  {
+   "square": "C3",
+   "shows": "table foot, stools, mosaic",
+   "ours": [
+    4.7,
+    6.2,
+    7.4,
+    10
+   ],
+   "render": 1,
+   "there": "table, stools, tile mat",
+   "says": "near equal; table top has blotchy white patches; no crabs or shells",
+   "score": 85
+  },
+  {
+   "square": "C4",
+   "shows": "trestle table, stool, baskets beneath",
+   "ours": [
+    7.2,
+    6.2,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "trestle, stool, floor",
+   "says": "no baskets or goods beneath; table top ruled stripes",
+   "score": 85
+  }
+ ],
+ "whole_sha": "04be18e570e41a8a6f0ec5be9bc96c376fe2bc0a092ab30dc8de8b0c7b4baecb"
+}

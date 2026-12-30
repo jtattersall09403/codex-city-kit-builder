@@ -1,0 +1,189 @@
+{
+ "leave": "blood on the walls, armour in a heap",
+ "study_sha": "a3c1970e252b460f6e43a1df17d7437f2fbf4c4aa0cdd3ddfe7443fb7caaa63a",
+ "renders": [
+  "SkullRoom.jpg",
+  "SkullRoom-left.jpg",
+  "SkullRoom-right.jpg"
+ ],
+ "renders_sha": [
+  "b568eef79da4e6509a063b35b63f5a7136477871277f946e7ad8c2fa0dd4f6df",
+  "7ecb0ec3e4b6d4732182704757f4057c6b83e4c1dc9671e2b05028fc2e4c4281",
+  "470e4d4ce429b6fa29fbc9c2b57e2e7b49504b871b4c52dfb66978e3fc2d6e07"
+ ],
+ "whole": {
+  "says": "study much deeper: sculpted bone and rock, folded laced hides, trophies, clutter, worn cloth; ours flat smooth panels and faceted props",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "hide stretched and gathered in folds, big stitched seams with raised thongs",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3
+   ],
+   "render": 1,
+   "there": "flat smooth hide panel, a few rope lines, a printed stitch band",
+   "says": "study far richer: gathered folds, pull tension, raised lacing; ours flat with rope lying on top",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "bone and clay ceiling, hide corner, pegs, stitches",
+   "ours": [
+    2,
+    0,
+    4.6,
+    3.5
+   ],
+   "render": 1,
+   "there": "hide edges with rope zigzag, smooth tan ceiling, frame knob, a floating pale triangle",
+   "says": "study has sculpted bone and clay with depth and cracks; ours a flat smooth surface; stray pale triangle floats on the hide",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "great vertebrae spine wound with rope, bone ribs into the ceiling",
+   "ours": [
+    4,
+    0,
+    6.8,
+    3
+   ],
+   "render": 1,
+   "there": "stacked faceted plates with flat spikes, a tooth garland",
+   "says": "study vertebrae are modelled bone with rope wound and ribs; ours reads as a stack of polygon plates with blade cones",
+   "score": 30
+  },
+  {
+   "square": "A4",
+   "shows": "stitched hides with lacing",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "smooth orange hides with rope edge",
+   "says": "study has pierced lacing, sinew, mottling and folds; ours flat, twisted rope floating off the edge",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "lower wall of weathered log under the laced hide edge",
+   "ours": [
+    0,
+    3.2,
+    2.8,
+    6.8
+   ],
+   "render": 1,
+   "there": "flat hide, rope zigzag, plain tan band",
+   "says": "study lower wall is a grained, adzed log; ours a flat untextured-looking skirt with no depth (blood left out)",
+   "score": 45
+  },
+  {
+   "square": "B2",
+   "shows": "bed head with bolster, lashed posts, rough wall, fire basin with embers, hanging trophies",
+   "ours": [
+    2.3,
+    3.8,
+    5.6,
+    7.2
+   ],
+   "render": 1,
+   "there": "bed with stripped blanket, honeycomb mat wall, fire basin, bones",
+   "says": "study wall is rough sculpted rock-clay and embers glow; ours wall flat, honeycomb tiles repeated, basin stones smooth balls with no embers",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "hung shield, helms, mask and trophies, banded chest, table full of food and vessels",
+   "ours": [
+    4.4,
+    2.8,
+    8.2,
+    7
+   ],
+   "render": 1,
+   "there": "bone and skull mobile, chest, table with loaves and jars",
+   "says": "study trophies (shield, helms, mask) and table clutter are far denser with metal detail; ours skulls are faceted blobs, leaf blades flat cards, few plain vessels",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "laced hide patch, stitched seam, log wall below",
+   "ours": [
+    6.2,
+    0.5,
+    9.4,
+    6.5
+   ],
+   "render": 3,
+   "there": "flat orange hide, rope lines",
+   "says": "study has laced patch, seam, stains, log below with relief; ours nearly bare panel",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "bed foot with lashed knobbed posts, hide base and torn red blanket",
+   "ours": [
+    0,
+    6.5,
+    3.6,
+    10
+   ],
+   "render": 1,
+   "there": "bed foot, smooth quilt of flat facets",
+   "says": "study has worn hide, ragged cloth folds and turned knobs with lashing; ours blanket is a stiff faceted slab with hard zigzag, knobs angular, lashing flat tabs",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "frayed woven mats on plank floor, blanket edge",
+   "ours": [
+    2,
+    6.6,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "one woven runner on planks",
+   "says": "study mats have frayed fibre edges and there are two; ours crisp clean edge, printed pattern; planks equal",
+   "score": 78
+  },
+  {
+   "square": "C3",
+   "shows": "vertebra stool on woven mats, table trestle",
+   "ours": [
+    5.2,
+    6.3,
+    7.5,
+    9
+   ],
+   "render": 1,
+   "there": "pale stool of cone and four tusks, bare planks",
+   "says": "study vertebra is sculpted bone with hollows and wear over two mats; ours smooth faceted lumps, no mats under",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "trestle table end with cup and coins, roped legs, log sill",
+   "ours": [
+    6.8,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "table end, log sill, green gem, basket",
+   "says": "study cup, coins, meat and roped legs; ours table end nearly bare, lashing flat discs, smooth log",
+   "score": 70
+  }
+ ],
+ "whole_sha": "dca6c7b3a11347f536c24d95e3a461fe552a322c95f6b843898205e18e32198a"
+}

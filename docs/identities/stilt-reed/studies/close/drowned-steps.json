@@ -1,0 +1,179 @@
+{
+ "leave": "glowing shapes under the water",
+ "study_sha": "041bc7f8a82cb99e247c5621bf7ba72b17ac5b30dd9b8be7d398e1ec853dc97e",
+ "renders": [
+  "steps.jpg",
+  "steps-left.jpg",
+  "steps-right.jpg"
+ ],
+ "renders_sha": [
+  "7227d4c38734371a3eaf13c462e9476352a1e248baa2d1f7c50dff527889f1ff",
+  "6f28c48cbc9e70ef7334ac33c71e120dd7f3f4ec581775b0698bf1fb353e290d",
+  "8d67e9ef1595ae478dd03246994aca8aa005ebe3f800af8839f37f5725c321da"
+ ],
+ "whole": {
+  "says": "same composition and nearly as full; ours short in wood material (green-grey posts), the brick ruin, sunken foundations, floating specks and statue-like figures in the water",
+  "score": 75
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky, sliver of tower eave",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: sky",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "tower thatch roof, finials, shuttered window, second thatch cone",
+   "ours": [
+    2.2,
+    1.4,
+    5.0,
+    4.2
+   ],
+   "render": 1,
+   "there": "tower thatch, finials, shutters, second cone",
+   "says": "equal; ours thatch slightly paler and more uniform",
+   "score": 95
+  },
+  {
+   "square": "A3",
+   "shows": "thatch cone with finial",
+   "ours": [
+    4.3,
+    1.8,
+    5.8,
+    4.0
+   ],
+   "render": 1,
+   "there": "tiered thatch cone with finial",
+   "says": "study thatch is shaggier with soft straw ends; ours tiers are sharp-edged and regular",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "sky and far tree tops",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: sky and trees",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "deck corner with big clay jars, netting, stilts (tree and far bank not counted)",
+   "ours": [
+    4.0,
+    3.0,
+    5.2,
+    8.4
+   ],
+   "render": 2,
+   "there": "one jar, small pot, deck rail, posts",
+   "says": "study has several big jars, hanging netting and more cross bracing; ours deck end is thinner and the post stump is flat green",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "tower, stilted deck with braces, lamp, lit hut wall and door, brick ruin with arch",
+   "ours": [
+    4.4,
+    2.0,
+    8.8,
+    9.0
+   ],
+   "render": 2,
+   "there": "stilted deck, braces, lit hut, ruin core of flat plaster slabs and a few bricks",
+   "says": "study ruin is layered red brick with arch, round vent and broken top; ours is a smooth pale slab with cut-out holes and pasted brick patches; posts grey-green with a repeated grid texture, not brown wood",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "deck with hanging cloths, pots, carved post, stair, stone column, ruined wall",
+   "ours": [
+    0,
+    2.2,
+    4.8,
+    9.8
+   ],
+   "render": 3,
+   "there": "deck, cloths, carved post, stair, column, ruin",
+   "says": "wood is grey-green with repeating texture; potted plant and pot on deck weaker; ruined wall behind lacks brick and openings",
+   "score": 78
+  },
+  {
+   "square": "B4",
+   "shows": "market stall with awning, woven counter, baskets, drying rack, pink ruin",
+   "ours": [
+    4.6,
+    5.0,
+    9.8,
+    8.4
+   ],
+   "render": 3,
+   "there": "stall, woven counter, awning, drying rack, lanterns",
+   "says": "near equal; drying rack sparser, pink ruin behind it a flatter mound",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "water, post stump, sunken stones",
+   "ours": [
+    0,
+    6.0,
+    3.0,
+    9.5
+   ],
+   "render": 1,
+   "there": "flat green post stumps and a carved figure in water",
+   "says": "study post is weathered brown wood with barnacle line; ours turquoise, plain cylinders; flat white diamonds float on the water",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "sunken stone foundation walls with slabs and rubble, post stumps",
+   "ours": [
+    2.2,
+    6.0,
+    5.8,
+    9.8
+   ],
+   "render": 1,
+   "there": "two plain green stumps over open water",
+   "says": "sunken foundation walls, slabs and rubble are not visible anywhere in our three views",
+   "score": 10
+  },
+  {
+   "square": "C3",
+   "shows": "moored rowing boat with ropes, stone column, sunken stones",
+   "ours": [
+    5.2,
+    5.5,
+    7.5,
+    8.2
+   ],
+   "render": 1,
+   "there": "boat and column",
+   "says": "boat sits waterlogged, green, no mooring ropes; column good form but green; no sunken stones",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "plank steps into water, long boat, rocks",
+   "ours": [
+    6.3,
+    7.6,
+    9.9,
+    9.8
+   ],
+   "render": 3,
+   "there": "plank steps and boat edge",
+   "says": "steps are thin flat boards with weak treads and repeated texture; boat barely in frame; no rocks; small gold balls float over the steps",
+   "score": 72
+  }
+ ],
+ "whole_sha": "b7ded3cef5503f6aa8cafee78ae3814a8a9a10ebf2f73131c72fba51a61f1d26"
+}
