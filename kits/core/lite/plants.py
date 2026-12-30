@@ -82,6 +82,24 @@ def faults(plants, models=(), unit=1.):
     return out+[f'{key}: {n} placed of a plant the kit modelled: write each as a row, and take the model out' for key, n in seen.items()]
 
 
+def unfounded(plants, T, give=.12):
+    """The rows with nothing under their foot: [(id, how far down the first thing is, None where there is nothing)]. T [n,3,3]: every drawn triangle of the space, its ground too, in the
+    unit of `at`; give: how far a foot may stand over what bears it, in the same unit."""
+    try: from .walked import _drop, _scene
+    except ImportError: from walked import _drop, _scene
+    P = np.array([p['at'] for p in plants], float).reshape(-1, 3); d = _drop(_scene(np.asarray(T)), P+[0, 0, give], 1e6)[0]-give
+    return [(p.get('id'), float(h) if np.isfinite(h) else None) for p, h in zip(plants, d) if h > give]
+
+
+def roofed(T, least=.004):
+    """roofed(T)(x, y, z, clear=.12): whether anything built lies over a spot of ground, so that no reed comes up through a deck, a boat or a stair. T [n,3,3]: what is built, without
+    the ground and its plants, in metres. Ask it of each root before the row is written."""
+    try: from .walked import _scene
+    except ImportError: from walked import _scene
+    T = np.asarray(T, float); S = _scene(T[np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1)/2 > least]); a = np.arange(8)*math.pi/4; R = np.vstack(([0, 0], .3*np.column_stack((np.cos(a), np.sin(a)))))
+    return lambda x, y, z, clear=.12: bool((S.run(np.column_stack((R+[x, y], np.full(len(R), z+clear))).astype('f4'), np.tile(np.array([0, 0, 1], 'f4'), (len(R), 1))) >= 0).any())
+
+
 def _json(p, empty=()): return json.loads(p.read_text()) if p.exists() else empty
 
 
