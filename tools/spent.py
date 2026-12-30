@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What this cloud session has cost so far, at list price, against what its lane may spend.
+"""What this lane has cost so far, at list price, against what it may spend: this session, and those before it (before.json).
 
     python tools/spent.py <lane>            prints it, and writes docs/identities/<lane>/spent.json for the lead to add up
     python tools/spent.py                   every lane's last figure
@@ -93,7 +93,8 @@ def main(argv):
         print(f"NO TRANSCRIPT under {cfg}/projects: say so in your work log and count your turns instead")
         return 2
     odd = [m for m in by if m not in PRICES]
-    d, at = round(total(by), 2), share[lane]
+    old = os.path.join(base, lane, "before.json")  # what the lane's earlier sessions cost: {"usd": dollars}
+    d, at = round(total(by) + (json.load(open(old))["usd"] if os.path.exists(old) else 0), 2), share[lane]
     os.makedirs(os.path.join(base, lane), exist_ok=True)
     json.dump({"usd": d, "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "unpriced": odd}, open(os.path.join(base, lane, "spent.json"), "w"))
     print(f"{lane}: {d:.2f} dollars of {at['most']}; wrap up from {at['wrap']}." + (f" No price for {odd}." if odd else ""))
