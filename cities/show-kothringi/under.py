@@ -55,8 +55,10 @@ def models():
             if kk == "opened":
                 OPEN.append((s, z))
     n = 5
+    free = [v for v in np.arange(.5, PATH.L-.5, .02) if all(abs(v-q["s"]) > q["w"]/2+.16 for q in holes)]
+    cuts = [0., *(float(min(free, key=lambda v: abs(v-PATH.L*j/n))) for j in range(1, n)), PATH.L]      # a joint goes where nothing is cut in either wall, or half of an opening is walled up by the next length
     for j in range(n):                                    # five lengths, each its own model, so that what is behind the walker is not drawn
-        s0, s1 = PATH.L*j/n, PATH.L*(j+1)/n
+        s0, s1 = cuts[j], cuts[j+1]
         part = Q.Part(PATH, s0, s1)
         piece(f"Gallery{j}", lambda part=part, s0=s0, s1=s1, j=j: Q.gallery(part, W, WALL, [dict(q, s=q["s"]-s0) for q in holes if s0+.0 <= q["s"] < s1], rib=2.2, seed=3, moss=.10, grain=1.4, stout=.20, out=.26, sill=('r', .27), ends=(j == 0, True))[0], big=True)
     top = [dict(a=a % 360, w=1.25, h=1.85, z=10.+PATH.at(at(a))[0][2]+.46, day=False) for a in WINDOWS]
@@ -391,10 +393,9 @@ def gallery(S):
     q, _ = PATH.frame(8.6)
     R.view("coming in", p+[0, 0, 1.7], q+[0, 0, 1.4], 18)
     p, y = PATH.frame(15.1)
-    p = p+[.55*math.sin(y), -.55*math.cos(y), 0]
     q, y2 = PATH.frame(18.9)
     q = q+[-.75*math.sin(y2), .75*math.cos(y2), 0]
-    R.view("half way down", p+[.80*math.sin(y), -.80*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
+    R.view("half way down", p+[.42*math.sin(y), -.42*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
     a = WINDOWS[2]*D
     z = float(PATH.at(at(WINDOWS[2]))[0][2])
     R.view("out of a window into the shaft", (3.3*math.cos(a), 3.3*math.sin(a), z+1.5), (-2.4*math.cos(a), -2.4*math.sin(a), z-1.4), 15)
