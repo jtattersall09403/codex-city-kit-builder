@@ -250,18 +250,18 @@ def _weather(P, tide=0., top=None, soot=.80):
     return np.clip(c, 0, 1)
 
 
-def buttress(m, x, y, low, high, w=.82, d=.44, ring=False, seed=0):
+def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0):
     """A pier against a wall's face at y, its middle at x: a foot of white stone in courses with a splay, a shaft of brick with stone let into its corners, and a weathered cap."""
     R = chance(("buttress", seed, round(x, 1)))
-    m.box(WHITE, (x, y-.31, low), (w+.16, .62, -.45-low), col=(.50, .60, .46))
+    m.box(WHITE, (x, y-.33, low), (w+.16, .66, -.45-low), col=(.50, .60, .46))
     for k in range(3):
         z = -.45+.34*k
         c = lambda P: _weather(P, .1)
         if k % 2:
-            mason.stone(m, (x, y-.30, z), (w+.18, .62, .34), 0, 0, STONE, c, seed*9+k, .02)
+            mason.stone(m, (x, y-.32, z), (w+.18, .66, .34), 0, 0, STONE, c, seed*9+k, .02)
         else:
             for s in (-1, 1):
-                mason.stone(m, (x+s*(w+.18)/4, y-.30, z), ((w+.18)/2-.012, .62, .34), 0, 0, STONE, c, seed*9+k*3+s, .02)
+                mason.stone(m, (x+s*(w+.18)/4, y-.32, z), ((w+.18)/2-.012, .66, .34), 0, 0, STONE, c, seed*9+k*3+s, .02)
     z0, z1 = .57, high
     m.box(BRICK, (x, y-d/2+.02, z0), (w-.03, d, z1-z0), col=.88)
     n = max(2, round((z1-z0)/.80))
@@ -276,9 +276,9 @@ def buttress(m, x, y, low, high, w=.82, d=.44, ring=False, seed=0):
     P = [V(x-w/2-.02, f, z1+.12), V(x+w/2+.02, f, z1+.12), V(x+w/2+.02, b, z1+.46), V(x-w/2-.02, b, z1+.46)]          # its cap leans back into the wall
     mason.block(m, P, [V(p[0], p[1]+.02, z1+.10) for p in P], STONE, .02, .92, seed)
     if ring:
-        mason.stone(m, (x, y-d-.005, .98), (.26, .06, .26), 0, 0, STONE, .82, seed+3, .03)
-        craft.rope(m, [V(x+.13*math.sin(a), y-d-.07-.02*math.cos(a), 1.0+.13*math.cos(a)) for a in np.linspace(0, 2*math.pi, 13)], .019, IRON, "bar", sides=6, tail=False, col=.75)
-        craft.pin(m, V(x, y-d+.02, 1.14), V(x, y-d-.09, 1.14), .026, IRON, "bar")
+        mason.stone(m, (x, y-d-.005, 2.42), (.30, .06, .30), 0, 0, STONE, .82, seed+3, .03)
+        craft.rope(m, [V(x+.15*math.sin(a), y-d-.07-.02*math.cos(a), 2.43+.15*math.cos(a)) for a in np.linspace(0, 2*math.pi, 13)], .024, IRON, "bar", sides=6, tail=False, col=.75)
+        craft.pin(m, V(x, y-d+.02, 2.59), V(x, y-d-.10, 2.59), .032, IRON, "bar")
     m.solid((x, y-d/2, (low+high)/2), (w, d, high-low))
 
 
@@ -496,7 +496,10 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
                 m.poly(BRICK, Q, None, .62)
             z = ring[k][1]
             m.quad(BRICK, V(x, y3, z), V(x, y2, z), V(x, y2, floor), V(x, y3, floor), None, .62)
-            m.quad(BRICK, V(-w/2, y2, spr), V(-w/2, y3, spr), V(-w/2, y3, floor), V(-w/2, y2, floor), None, .62)
+            wet = np.array([.34, .38, .33])          # wet, and some of its bricks stand out
+            m.quad(BRICK, V(-w/2, y2, spr), V(-w/2, y3, spr), V(-w/2, y3, floor), V(-w/2, y2, floor), None, wet)
+            R3 = chance(("well", seed))
+            mason.laid(m, (-w/2, y3), (-w/2, y2), spr, floor-.21, keep=lambda s, h: R3.random() < .5, bed=False, seed=seed, col=wet*1.7)
         for y in ribs:          # ribs of white stone
             for (a, b), (c, e) in zip(ring, ring[1:]):
                 if open_(min(a, c), y) and max(b, e) > spr:
@@ -534,7 +537,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
             craft.member(m, V(-w/2, y, floor-.20), V(w/2, y, floor-.20), .16, .26, WOOD, "beam0", col=.7, seed=int(y*5))
     c = np.array(shapely.box(*hatch).exterior.coords)
     for a, b in zip(c, c[1:]):
-        craft.member(m, V(*a, floor-.09), V(*b, floor-.09), .10, .22, WOOD, "beam1", col=.9)
+        craft.member(m, V(*a, floor-.09), V(*b, floor-.09), .10, .22, WOOD, "beam1", col=np.array([.62, .54, .46]))
 
     def end(y, ring, z0, door=None, arch_=None, tide=-9, out=1):
         g = Polygon([(x, z) for x, z in ring])

@@ -162,14 +162,16 @@ def hoist():
     """A beam out over the quay from two posts on the roof's edge, a wheel at its end, its rope down to a sling and back to a windlass."""
     m = Mesh()
     for x in (-.5, .5):
-        craft.member(m, (x, .5, 0), (x, .5, 2.0), .18, .18, WOOD, "beam0", seed=int(x*4))
-        craft.member(m, (x, 1.7, 0), (x, .55, 1.5), .13, .13, WOOD, "beam1")
+        craft.member(m, (x, .5, 0), (x, .5, 2.0), .26, .26, WOOD, "beam0", seed=int(x*4))
+        craft.member(m, (x, 1.7, 0), (x, .55, 1.5), .19, .20, WOOD, "beam1")
         m.solid((x, .5, 1.), (.2, .2, 2.))
-    craft.member(m, (0, 2.0, 1.86), (0, -2.0, 2.36), .22, .26, WOOD, "beam0", col=.95)
-    craft.member(m, (-.7, .5, 2.02), (.7, .5, 2.02), .20, .18, WOOD, "beam1")
-    craft.member(m, (0, .5, .9), (0, -1.2, 2.10), .12, .14, WOOD, "beam1")
-    c = V(0, -1.85, 2.02)
-    craft.turned(m, c-V(.05, 0, 0), (1, 0, 0), [(0, .17), (.02, .18), (.04, .14), (.06, .14), (.08, .18), (.10, .17)], WOOD, "beam0", sides=12)
+    craft.member(m, (0, 2.0, 1.86), (0, -2.0, 2.36), .30, .34, WOOD, "beam0", col=.95)
+    craft.member(m, (-.8, .5, 2.02), (.8, .5, 2.02), .28, .24, WOOD, "beam1")
+    craft.member(m, (0, .5, .9), (0, -1.2, 2.10), .20, .22, WOOD, "beam1")
+    for y in (-1.6, -.6, 1.4):          # shod in iron
+        craft.hoop(m, (0, y, 1.86+(2.0-y)*.125), (0, -4., .5), .31, .35, .08, IRON, "strap", col=(1., .74, .56))
+    c = V(0, -1.85, 1.98)
+    craft.turned(m, c-V(.05, 0, 0), (1, 0, 0), [(0, .23), (.02, .24), (.04, .19), (.06, .19), (.08, .24), (.10, .23)], WOOD, "beam0", sides=12)
     craft.pin(m, c-V(.12, 0, 0), c+V(.12, 0, 0), .025, IRON, "bar")
     craft.turned(m, (-.42, .5, .85), (1, 0, 0), [(0, .09), (.84, .09)], WOOD, "beam1", sides=10)
     for i in range(6):

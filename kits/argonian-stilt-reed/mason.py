@@ -9,10 +9,11 @@ import shapely
 from shapely.geometry import Polygon
 
 from stock import *  # noqa: F403
-from stock import BRICK, CLAY, PLASTER, WHITE, Mesh, V, Z, chance, craft, math, mesh, np, unit
+from stock import BRICK, CLAY, PLASTER, WHITE, WOOD, Mesh, V, Z, chance, craft, math, mesh, np, unit
 
 # where each sheet is whole, with no joint and no crack painted in it: (v0, v1) from its top, and the metres it covers
 STONE = craft.Stock(WHITE, dict(all=(.008, .118)), 4., "stone")
+CALM = [(.13, .46, .150, .285), (.355, .52, .785, .875), (.75, .99, .785, .870), (.67, .85, .555, .635), (.11, .245, .655, .765), (.245, .40, .31, .43)]          # and where that sheet is dressed stone with a fine grain: (u0, u1, v0, v1), v from its top
 CLAYS = craft.Stock(CLAY, dict(all=(.25, .37)), 4., "stone")
 COAT = craft.Stock(PLASTER, dict(all=(.30, .40)), 4., "stone")
 RED = [np.array(c) for c in ((.82, .60, .56), (.96, .74, .68), (.66, .47, .48), (.52, .42, .46), (1., .84, .80), (.78, .54, .46))]          # over the clay's brown: the brick sheet's own tones
@@ -22,6 +23,15 @@ def tone(col, P):
     P = np.asarray(P, float).reshape(-1, 3)
     c = np.asarray(col(P) if callable(col) else col, float)
     return np.broadcast_to(c if c.ndim else np.full(3, float(c)), P.shape) if c.ndim < 2 else c
+
+
+def calm(R, w, h, metres=4.):
+    """Where on the stone's sheet a face w long and h high lies with a fine even grain: its middle (u, v), and the scale that makes it fit."""
+    c = [(a, b, p, q) for a, b, p, q in CALM if (b-a)*metres > w and (q-p)*metres > h] or [CALM[0]]
+    a, b, p, q = c[R.randrange(len(c))]
+    k = min(1., .98*(b-a)*metres/max(w, 1e-6), .98*(q-p)*metres/max(h, 1e-6))
+    du, dv = (b-a)/2-k*w/2/metres, (q-p)/2-k*h/2/metres
+    return (a+b)/2+R.uniform(-du, du), 1-(p+q)/2+R.uniform(-dv, dv), k
 
 
 def block(m, front, back, stock=STONE, e=.014, col=1., seed=0, sides=(1, 1, 1, 1)):
@@ -42,7 +52,10 @@ def block(m, front, back, stock=STONE, e=.014, col=1., seed=0, sides=(1, 1, 1, 1
     room = max(0., (b-a)*stock.metres-2*half)
     k = min(1., (b-a)*stock.metres/max(2*half, 1e-6))
     u0, v0 = R.random(), 1-(a+(half*k+R.random()*room)/stock.metres)
-    uv = lambda P, d=0.: np.stack([u0+((P-c) @ long+d)/stock.metres, v0+((P-c) @ up)*k/stock.metres], -1)
+    if stock is STONE:
+        u0, v0, k = calm(R, 2*np.abs((np.r_[F, B]-c) @ long).max(), 2*half)
+    ku = k if stock is STONE else 1.
+    uv = lambda P, d=0.: np.stack([u0+((P-c) @ long+d)*ku/stock.metres, v0+((P-c) @ up)*k/stock.metres], -1)
     m.quad(stock.mat, *I, uv(I), tone(col, I), [n]*4)
     for i in range(4):
         j = (i+1) % 4
@@ -51,6 +64,12 @@ def block(m, front, back, stock=STONE, e=.014, col=1., seed=0, sides=(1, 1, 1, 1
         m.quad(stock.mat, *q, uv(q), tone(col, q)*1.03, [s, s, n, n])
         if sides[i]:
             q = np.array([B[i], B[j], O[j], O[i]])
+            if stock is STONE:
+                e_ = unit(F[j]-F[i])
+                qc = q.mean(0)
+                us, vs, ks = calm(R, 2*np.abs((q-qc) @ e_).max(), 2*np.abs((q-qc) @ n).max())
+                m.quad(stock.mat, *q, np.stack([us+((q-qc) @ e_)*ks/stock.metres, vs+((q-qc) @ n)*ks/stock.metres], -1), tone(col, q)*.86, [way[i], way[i], s, s])
+                continue
             t = np.stack([u0+.31*i+((q-c) @ unit(F[j]-F[i]))/stock.metres, 1-(a+.004+np.clip(((q-c) @ -n)/stock.metres, 0, b-a-.008))], -1)
             m.quad(stock.mat, *q, t, tone(col, q)*.86, [way[i], way[i], s, s])
 
@@ -181,26 +200,97 @@ def stone(m, at, size, yaw=0., tilt=0., stock=STONE, col=1., seed=0, rough=.16):
     block(m, top, low, stock, min(size)*.20, (lambda p, k=R.uniform(.84, 1.04): tone(col, p)*k), seed)
 
 
-def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, course=.34):
-    """The stump of a wall of cut stone along points (x, y): courses from z0 up to a head that breaks off between z0 and z1, its stones lying on each other a little out of true. Two stones thick."""
+def rock(m, at, size, yaw=0., tilt=(0., 0.), col=1., seed=0, n=3, round_=5., rough=.10, stock=STONE):
+    """A stone the water has had for an age: a cut block or a boulder with every edge gone round and hollows in it, its light smooth over it. round_: 2 a cobble, 9 still a block.
+    12 n^2 triangles. at: the middle of its foot."""
+    R = chance(("rock", seed))
+    S = np.linspace(-1, 1, n+1)
+    h = np.asarray(size, float)/2
+    K = [(np.array([R.gauss(0, 1) for _ in range(3)])*1.5, R.uniform(0, 6.3), R.uniform(.4, 1.)) for _ in range(5)]
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    M = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1.]])
+
+    def skin(q):
+        q = np.asarray(q, float)
+        d = q/(np.abs(q)**round_).sum(-1, keepdims=True)**(1/round_)
+        k = 1+rough*sum(a*np.sin(d @ f+p) for f, p, a in K)/2.2
+        x = d*k[..., None]*h
+        x[..., 2] += x[..., 0]*tilt[0]+x[..., 1]*tilt[1]+h[2]
+        return x @ M.T+np.asarray(at, float)
+
+    c = np.asarray(at, float)+Z*h[2]
+    shade = R.uniform(.86, 1.04)
+    for ax in range(3):
+        for s in (-1, 1):
+            if ax == 2 and s < 0:
+                continue
+            i, j = [k for k in range(3) if k != ax]
+            Q = np.zeros((n+1, n+1, 3))
+            Q[..., ax] = s
+            Q[..., i], Q[..., j] = np.meshgrid(S, S)
+            P = skin(Q)
+            r_ = Q/(np.abs(Q)**round_).sum(-1, keepdims=True)**(1/round_)
+            g = np.sign(r_)*np.abs(r_)**(round_-1)/h          # the solid's own normal, so that no seam shows where two faces of the net meet
+            g = g @ M.T
+            g /= np.maximum(np.linalg.norm(g, axis=-1), 1e-9)[..., None]
+            u0, v0, k_ = calm(R, 2*h[i]*1.1, 2*h[j]*1.1, stock.metres)
+            uv = np.stack([u0+Q[..., 0 if i == 0 else 1]*h[i]*k_/stock.metres, v0+Q[..., 2 if j == 2 else 1]*h[j]*k_/stock.metres], -1)
+            C = tone(col, P.reshape(-1, 3)).reshape(P.shape)*shade*(.78+.22*np.clip(g[..., 2:]+.6, 0, 1))
+            for a in range(n):
+                for b in range(n):
+                    q = [(a, b), (a, b+1), (a+1, b+1), (a+1, b)]
+                    p = np.array([P[z] for z in q])
+                    if np.cross(p[1]-p[0], p[2]-p[0]) @ (p.mean(0)-c) < 0:
+                        q = q[::-1]
+                    m.quad(stock.mat, *[P[z] for z in q], [uv[z] for z in q], np.array([C[z] for z in q]), [g[z] for z in q])
+
+
+def weed(m, a, b, z, n=24, long=.35, seed=0, out=(0, -1, 0), col=(.34, .46, .20), wood=None):
+    """Bladder weed that hangs from a stone's edge where the tide leaves it: fronds from a to b at height z, 6 triangles each."""
+    R = chance(("weed", seed))
+    a, b, o = V(*a[:2], z), V(*b[:2], z), unit(out)
+    u = unit(b-a)
+    mat = wood or WOOD
+    for _ in range(n):
+        p = a+(b-a)*R.random()+o*R.uniform(.004, .03)+Z*R.uniform(-.05, .03)
+        L, w, s = long*R.uniform(.4, 1.), R.uniform(.014, .034), R.uniform(-.10, .10)
+        P = [p-o*.07+Z*.012, p+Z*.004+o*.014, p+u*s*.4+o*R.uniform(.02, .06)-Z*L*.5, p+u*s+o*R.uniform(.01, .05)-Z*L]
+        W = (w*.7, w, w*1.25, w*.3)
+        c = np.array(col)*R.uniform(.55, 1.15)*np.array([R.uniform(.9, 1.5), 1., 1.])
+        G = np.array([[q-u*k, q+u*k] for q, k in zip(P, W)])
+        v = [float(mat.v("beam0", .3)), float(mat.v("beam0", .5))]
+        m.grid(mat.mat, G, np.array([[(.2+i*.05, v[0]), (.2+i*.05, v[1])] for i in range(4)]), c, True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ o < 0))
+
+
+def footing(line, z0, z1, wide=.55, stock=STONE, col=1., seed=0, gone=.12, course=.30, water=None):
+    """The stump of a wall of cut stone along points (x, y), in level courses that break joint: whole up to its second course, then broken down in steps from its corners, a stone here and there
+    pushed off its bed. Two stones thick. water: the height the tide stands at; weed hangs from the course that is over it."""
     m = Mesh()
     R = chance(("footing", seed))
-    at = 0.
-    for a, b in zip(line, line[1:]):
+    n = max(2, round((z1-z0)/course))
+    for i, (a, b) in enumerate(zip(line, line[1:])):
         a, b = V(*a, 0), V(*b, 0)
         L = np.linalg.norm(b-a)
         u = (b-a)/L
-        yaw = math.atan2(u[1], u[0])
-        n = max(1, round((z1-z0)/course))
-        for j in range(n):
-            s = -R.uniform(0, .4)
-            while s < L:
-                w = R.uniform(.55, 1.05)
-                top = .5+.5*math.sin((at+s)*1.1+seed)*math.cos((at+s)*.47+seed*2)
-                if (j == 0 or j/n < top) and R.random() > gone:
-                    p = a+u*(s+w/2)+np.cross(Z, u)*R.uniform(-.05, .05)
-                    stone(m, (*p[:2], z0+j*course), (w-.02, wide*R.uniform(.86, 1.05), course*.99), yaw+R.uniform(-.05, .05), R.uniform(-.03, .03), stock, col, seed*100+j*37+int((at+s)*10), .06)
-                s += w
-        at += L
+        yaw, o = math.atan2(u[1], u[0]), np.cross(Z, u)
         m.solid((*((a+b)/2)[:2], (z0+z1)/2), (L, wide, z1-z0), yaw)
+        lo, hi = (wide/2 if i else -wide/2), L+(wide/2 if i < len(line)-2 else 0)          # one leg runs through the corner, the next butts on it
+        for j in range(n):
+            s = lo-(.34 if j % 2 else 0)
+            while s < hi-.05:
+                w = R.uniform(.62, .98)
+                p, q = max(lo, s), min(hi, s+w)
+                q = hi if hi-q < .22 else q
+                s = q if q == hi else s+w
+                near = min(abs(p-lo) if i else 9, abs(hi-q) if i < len(line)-2 else 9)/max(L, .1)          # how far from a corner
+                stand = 2+(n-2)*max(0., 1-1.7*near)*(1+.3*math.sin(p*2.1+seed))+.9*math.sin(p*1.3+seed*2.)*math.cos(p*.6+seed)
+                if q-p < .12 or j > 1 and (j+1 > stand+.5 or R.random() < gone) or j == 1 and R.random() < gone*.4:
+                    continue
+                loose = j > 0 and R.random() < .16
+                x = a+u*(p+q)/2+o*(R.uniform(-.018, .018)+(R.choice((-1, 1))*R.uniform(.05, .13) if loose else 0))
+                rock(m, (*x[:2], z0+j*course-(.004 if j else 0)), (q-p-.008, wide*R.uniform(.95, 1.02), course*1.01), yaw+(R.uniform(-.09, .09) if loose else R.uniform(-.012, .012)), (R.uniform(-.05, .05) if loose else 0, 0), col, seed*100+j*37+int(p*20)+i*1000, 3, 11., .028, stock)
+                if water is not None and z0+j*course < water+.10 < z0+(j+1)*course:          # weed on the stones the tide reaches, none where a stone is gone
+                    for side in (-1, 1):
+                        e = o*side*wide/2
+                        weed(m, a+u*(p+.03)+e, a+u*(q-.03)+e, water+.12, max(3, round((q-p)*12)), .42, seed*7+side+i*3+int(p*20), o*side)
     return m

@@ -3,11 +3,15 @@ closest where there is most to see. So a face has eyes, lips and a brow, and eve
 
     sculpt.head(m, at, yaw, k)            # a head on its neck, its chin about .10 k over `at`, looking to -y
     sculpt.bust(m, at)                    # a Roman's head and draped shoulders on a turned foot
-    sculpt.figure(m, high, seed)          # a robed figure, one arm lost"""
+    sculpt.figure(m, high, seed)          # a robed figure, one arm lost
+    sculpt.urn(m, at, h, seed)            # a fluted garden urn, its lip broken"""
 from stock import *  # noqa: F403
-from stock import WHITE, Mesh, V, Z, chance, craft, math, np
+from stock import PLASTER, WHITE, Mesh, V, Z, chance, craft, math, np
 
 ROWS = craft.Stock(WHITE, dict(all=(.02, .11)), 4., "stone")
+GRAIN = (.14, .45, .155, .28)          # where the sheet is fine and even: a carved thing that is seen across a street
+SMOOTH = (.585, .735, .450, .598)          # and a face that is seen from a step away is cut in the plaster's sheet, which has no pits: MARBLE takes its rose out
+MARBLE = np.array([.66, .88, .96])
 PALE = np.array([.90, .90, .82])
 
 
@@ -65,9 +69,9 @@ def face(P, laurel=False, old=.5):
     d = melt(d, rod(s, (0, -.0925, .0660), (.0210, -.0800, .0705), .0078, .0036), .004)
     d = dig(d, rod(s, (0, -.1010, .0738), (.0275, -.0835, .0735), .0024), .002)
     d = dig(d, rod(s, (.019, -.096, .096), (.037, -.078, .076), .0016*(1+old)), .008)          # a line from nose to mouth
-    d = melt(d, ball(s, (.076, .012, .126), (.010, .020, .031)), .006)          # ear
+    d = melt(d, ball(s, (.0745, .014, .128), (.008, .017, .028)), .008)          # ear
     d = dig(d, ball(s, (.088, .006, .128), (.009, .010, .019)), .005)
-    d = melt(d, rod(P, (0, .012, .09), (0, .018, -.10), .053, .060), .030)          # neck
+    d = melt(d, rod(P, (0, .024, .09), (0, .020, -.10), .044, .057), .016)          # neck
     a, z = np.arctan2(P[..., 0], -P[..., 1]), P[..., 2]          # his hair, in locks combed forward
     line = .188+.010*np.cos(a*3)-np.clip((np.abs(a)-1.05)/.5, 0, 1)*.070-np.clip((np.abs(a)-1.9)/.6, 0, 1)*.045
     on = np.clip((z-line)/.010, 0, 1)
@@ -80,21 +84,21 @@ def face(P, laurel=False, old=.5):
     return d
 
 
-def _skin(m, G, at, yaw, k, col, hollow, wrap=True, stock=ROWS):
+def _skin(m, G, at, yaw, k, col, hollow, near=False, stock=ROWS):
     """The net as a smooth skin, darker where it is hollow: hollow holds a share 0..1 for each point."""
     c, s = math.cos(yaw), math.sin(yaw)
     Q = np.stack([c*G[..., 0]-s*G[..., 1], s*G[..., 0]+c*G[..., 1], G[..., 2]], -1)*k+np.asarray(at, float)
     n, w = G.shape[:2]
-    a, b = stock.rows["all"]
-    room = (b-a)*stock.metres
     U = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=-1).mean(1))]
     A = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=1), axis=-1).mean(0))]
-    f = np.abs(((A/room) % 2)-1)
-    uv = np.stack(np.broadcast_arrays((U/stock.metres+.37)[:, None], np.asarray(stock.v("all", .04+.92*f))[None]), -1)
+    fold = lambda s, room: (1-np.abs(((s/room) % 2)-1))*room          # there and back over the fine grain, never off it
+    u0, u1, v0, v1 = SMOOTH if near else GRAIN
+    col = np.asarray(col)*(MARBLE if near else 1.)
+    uv = np.stack(np.broadcast_arrays((u0+fold(U, (u1-u0)*4)/4)[:, None], (1-v0-fold(A, (v1-v0)*4)/4)[None]), -1)
     C = np.clip(np.asarray(col)*(1-hollow)[..., None], 0, 1)
     o = Q[n//2].mean(0)
     p = np.cross(Q[n//2, 1]-Q[n//2, 0], Q[n//2+1, 0]-Q[n//2, 0]) @ (Q[n//2, 0]-o)
-    m.grid(stock.mat, Q, uv, C, True, flip=bool(p < 0))
+    m.grid(PLASTER if near else stock.mat, Q, uv, C, True, flip=bool(p < 0))
 
 
 def _hollow(f, G, O, r=.012):
@@ -108,7 +112,7 @@ def _hollow(f, G, O, r=.012):
     return np.clip((r-f(G+N*r))/r*1.5+(2*r-f(G+N*2*r))/r*.45, 0, .55)
 
 
-def head(m, at=(0, 0, 0), yaw=0., k=1., fine=1., col=PALE, laurel=False, low=-.09):
+def head(m, at=(0, 0, 0), yaw=0., k=1., fine=1., col=PALE, laurel=False, low=-.09, near=False):
     """fine 1 is for one seen from a step away (about 3,600 triangles); .5 for one in a street."""
     na, nz = int(56*fine), int(34*fine)
     q = np.linspace(-1, 1, na+1)
@@ -131,7 +135,7 @@ def head(m, at=(0, 0, 0), yaw=0., k=1., fine=1., col=PALE, laurel=False, low=-.0
         rows.append((O, D))
     O, D = (np.array([r[i] for r in rows]) for i in (0, 1))
     G = let_down(f, O, D, .24)
-    _skin(m, G, at, yaw, k, col, _hollow(f, G, O), stock=ROWS)
+    _skin(m, G, at, yaw, k, col, _hollow(f, G, O), near)
     return m
 
 
@@ -159,9 +163,9 @@ def bust(m, at=(0, 0, 0), k=1., fine=1., col=PALE):
     G = O+(G-O)*(.30+.70*cut)[:, None, None]
     G[-1] = O[-1]+(G[-1]-O[-1])*.6          # shut on the neck
     foot = V(*at)
-    _skin(m, G, foot+Z*.405*k, 0, k, col, _hollow(f, G, O)*(cut > .6)[:, None], stock=ROWS)
-    head(m, foot+Z*.405*k, .22, k, fine, col)
-    craft.turned(m, foot, Z, [(0, .098*k), (.022*k, .100*k), (.030*k, .088*k), (.040*k, .060*k), (.052*k, .050*k), (.066*k, .056*k), (.076*k, .070*k), (.086*k, .062*k)], ROWS, "all", sides=20, col=col*.95)
+    _skin(m, G, foot+Z*.405*k, 0, k, col, _hollow(f, G, O)*(cut > .6)[:, None], True)
+    head(m, foot+Z*.368*k, .22, k, fine, col, near=True)
+    craft.turned(m, foot, Z, [(0, .098*k), (.022*k, .100*k), (.030*k, .088*k), (.040*k, .060*k), (.052*k, .050*k), (.066*k, .056*k), (.076*k, .070*k), (.086*k, .062*k)], craft.Stock(PLASTER, dict(all=(.45, .60)), 4., "stone"), "all", sides=20, col=col*MARBLE*.95)
     return m
 
 
@@ -205,7 +209,31 @@ def figure(m, high=1.75, seed=0, fine=.7, col=PALE, tide=None):
     z = G[..., 2:3]*k
     slime = np.clip((wet+.12+.10*np.sin(G[..., :1]*22+p)-z)/.22, 0, 1) if tide else np.zeros_like(z)
     c = c*(1-slime*np.array([.52, .42, .60]))
-    _skin(m, G, (0, 0, 0), 0., k, c, _hollow(f, G, O, .035), stock=ROWS)
-    head(m, V(.030*math.sin(1.47*2.2+.4)*k, 0, 1.475*k), tilt, k*1.10, fine, col, laurel=seed % 2 == 0)
+    _skin(m, G, (0, 0, 0), 0., k, c, _hollow(f, G, O, .035), high < 1.4)
+    head(m, V(.030*math.sin(1.47*2.2+.4)*k, 0, 1.475*k), tilt, k*1.10, fine, col, laurel=seed % 2 == 0, near=high < 1.4)
     craft.member(m, (-.27*k, .01, .02), (.27*k, .01, .02), .50*k, .09, craft.Stock(WHITE, dict(all=(.008, .118)), 4., "stone"), "all", arris=.012, col=np.asarray(col)*(.6 if tide else .9))
+    return m
+
+
+def urn(m, at=(0, 0, 0), h=.8, seed=0, col=PALE):
+    """A garden urn of white stone on its square foot: a fluted belly, a band of beads, a wide lip with a piece broken out of it. z = 0 its foot. About 1,800 triangles."""
+    n = 42
+    A = np.linspace(0, math.tau, n+1)
+    # height, radius, how deep the lobes are; a height said twice is a sharp step
+    L = [(.10, .150, 0), (.16, .105, 0), (.20, .075, 0), (.25, .082, 0), (.27, .110, 0), (.285, .105, .2), (.33, .185, 1), (.42, .262, 1), (.52, .292, 1), (.585, .284, .5), (.60, .268, 0), (.62, .284, -.6), (.65, .284, -.6), (.67, .262, 0), (.76, .232, 0), (.90, .275, 0), (.935, .325, 0), (.955, .330, 0), (.97, .312, 0), (.955, .27, 0), (.72, .19, 0), (.70, .02, 0)]
+    G, K = np.zeros((len(L), n+1, 3)), np.zeros((len(L), n+1))
+    broke = np.clip(1-np.abs((A-2.2-seed+math.pi) % math.tau-math.pi)/.42, 0, 1)**.4          # where the lip is gone
+    for j, (z, r, f) in enumerate(L):
+        lobe = np.abs(np.sin(A*7))**.6 if f > 0 else np.abs(np.sin(A*10.5))
+        q = r-(.020*f*(1-lobe) if f > 0 else .010*f*(1-lobe))
+        zz = np.full(n+1, z)
+        if j > 14:
+            zz = zz-np.clip(z-.835, 0, 1)*broke*(.8+.25*np.sin(A*17))
+        G[j] = np.stack([q*np.cos(A), q*np.sin(A), zz], -1)
+        K[j] = np.clip((.38*(1-lobe)*f if f > 0 else .0)+(.5 if j > 18 else 0)+(.22 if j in (2, 5, 10, 13) else 0), 0, .7)
+    G[:, -1] = G[:, 0]
+    G = G[:, ::-1]
+    _skin(m, G, at, seed*.7, h, col, K[:, ::-1], True)
+    from mason import rock
+    rock(m, V(*at), (.34*h, .34*h, .105*h), seed*.7, (0, 0), np.asarray(col)*.95, seed, 2, 14., .01)
     return m

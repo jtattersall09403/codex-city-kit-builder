@@ -22,9 +22,9 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `ship.py` | hull house, hull roof, hull wall, mast, slip, capstan |
 | `burnt.py` | leaning props, gallery, plank panels, shaft casing, fire basket, headframe, peat on fire |
 | `hang.py` | what dresses a room and is fixed there: hung coils, net bags, gaffs, a tool lath, shelves, curtains, hangings, blankets, a stove with its pipe, a niche and a bust, a mosaic floor, painted hide faces, dipped hands, strung charms, a hoist, scorched clay; and the hung fish, herbs, bulbs and gourds that a player harvests |
-| `mason.py` | dressed blocks, a course of bars, an arch of wedge stones on one radius with its joint behind, brick laid one by one where the render has fallen, a torn coat of render, a rough footing |
-| `sculpt.py` | carved heads, a bust and a standing figure from distance fields: `fine=` sets the triangles, `tide=` the line where the water stood |
-| `fit.py` | riveted pipe and collar, a brick stove, a niche, a hoist, stuffed pads, carpets flat and rolled, heaped and spread netting with corks, shells, a catch, jars, packed crates, knee braces, rope hanks, lashed cases, a furled sail |
+| `mason.py` | dressed blocks, a course of bars, an arch of wedge stones on one radius with its joint behind, brick laid one by one where the render has fallen, a torn coat of render; `rock` a stone rounded by the water with its true normals, `footing` a stump of wall in level courses that break joint, `weed` the fronds at its tide line |
+| `sculpt.py` | carved heads, a bust and a standing figure from distance fields, a fluted urn: `fine=` sets the triangles, `tide=` the line where the water stood |
+| `fit.py` | riveted pipe and collar, a brick stove, an open ship's hearth with its kettle and irons, iron pots, a strapped chest, a niche, a hoist, stuffed pads, carpets flat and rolled, heaped and spread netting with corks, shells, a catch, jars, packed crates, knee braces, rope hanks, lashed cases, a furled sail |
 | `items.json` | the kit's own five items: four hung bunches and the sheet of raw rubber |
 | `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
 | `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |
