@@ -119,7 +119,11 @@ def models():
     piece("Bunk0", lambda: G.bunk(seed=0)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("Bunk2", lambda: G.bunk(seed=2, head=-1))
     piece("Rack", lambda: G.rack(1.7))
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
-    piece("TombDome", lambda: K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
+    def tombdome():
+        m = K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4))
+        K.bead_on(m, (FIELD,), 130, 4, (.020, .034), lambda P, N: (P[:, 2] > 2.55) & (P[:, 2] < 4.) & ((N[:, :2]*P[:, :2]).sum(1) < 0) & (np.abs((P[:, 2]*2.6) % 1-.5) < .22), .16)      # glass in rings, like a night sky
+        return m
+    piece("TombDome", tombdome, big=True)
     piece("TombDoor", lambda: tombdoor())
     piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0, tris=7600, mat=MOON), (0, 0, .87)), big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
@@ -160,14 +164,6 @@ def ends():
 def tombdress():
     """Glass in the rings of the dome like a night sky, the kings' black stone low on one side, a ring cut in the floor, wax on the step."""
     m, g = Mesh(), np.random.default_rng(8)
-    n = 90
-    a, t = g.uniform(0, math.tau, n), g.uniform(.05, .92, n)
-    r = 2.9*np.sqrt(np.maximum(0, 1-((.15+.85*t)*.985)**2.1))-.05
-    q = g.uniform(.014, .030, n)
-    P = np.stack([(r+.03)*np.cos(a), (r+.03)*np.sin(a), 2.5+1.6*t], 1)
-    N = np.stack([-np.cos(a), -np.sin(a), -.9*t], 1)
-    K.setting(m, P, N, q)
-    K.bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.35, q, g.integers(0, 4, n))
     C = []
     for row, (z, h) in enumerate(((0, .62), (.63, .52))):
         for i in range(5-row):
@@ -200,6 +196,11 @@ def barracksdress():
         T.wire(m, [(0, y, 3.9), (0, y, 4.78)], .010, sides=3)
     for i, (x, y, z) in enumerate(((-2.7, 3.2, .98), (2.7, 8.0, .98), (-2.3, 9.0, .03), (2.2, 5.9, .03))):
         X.wax(m, (x, y, z), 5, i+3, .12)
+    for s in (-1, 1):                                        # the last straw of the bunks, and what has been trodden off them
+        for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
+            if (s, j) not in ((-1, 2), (1, 3)):
+                X.straw(m, (s*(W/2-.51), y, .50), .8, 1.8, 130, j+7*s+20)
+                X.straw(m, (s*(W/2-1.25), y, .02), .8, 2.0, 60, j+7*s+60)
     for i in range(23):                                     # days, cut in fives beside the door
         x = -1.9+.055*(i % 5)+.42*(i//5 % 3)
         m.beam(STONE, (x, .30, 1.45-.32*(i//15)), (x+.01, .30, 1.65-.32*(i//15)), .014, .012, .30)
@@ -265,7 +266,7 @@ def build():
     S.put("Bar", 2.6, BY-1.0, 1.02, .35, "the bar that shut them in")
     S.doors.append(dict(id="barracks", slot="knights/barracks/out", building="KnightsFront", key="DoorOld", to="Barracks", at=[0, BY+.1, .88], turn=0., arrival=[0, BY-1.7, .92], w=1.5, h=2.5))
     S.put("Rubble", -4.3, BY-.2, None, .3, "stones that Gideon's builders left")
-    S.views = {"from the road": ((-10.5, -27, 2.5), (.5, 0, 5.4), 26), "under the swords": ((.9, -14.6, 2.6), (-.2, 12, 4.6), 22), "from the side": ((23, -8, 3.2), (0, 2, 5), 26), "the barracks' front": ((-3.3, 4.2, 2.6), (.5, 13.5, 3.7), 22), "from the air": ((-26, -24, 22), (0, 2, 4), 28), "from behind": ((13, 36, 4), (0, 12, 5), 26)}
+    S.views = {"from the road": ((-10.5, -27, 2.5), (.5, 0, 5.4), 26), "under the swords": ((.3, -14.7, 2.6), (-.2, 12, 4.6), 22), "from the side": ((23, -8, 3.2), (0, 2, 5), 26), "the barracks' front": ((-3.3, 4.2, 2.6), (.5, 13.5, 3.7), 22), "from the air": ((-26, -24, 22), (0, 2, 4), 28), "from behind": ((13, 36, 4), (0, 12, 5), 26)}
     clear = [(0, y, 3.2) for y in range(-34, 14, 2)]+[(23, -8, 3), (13, 36, 3), (-26, -24, 7), (0, 21, 5.6), (0, 27, 5.6)]
     S.grow(FOOT, [(s*(HALF+dx), y0+i*STEP+dy) for i in range(N) for s in (-1, 1) for dx, dy in ((1.35, .5), (.4, -1.15), (-1.2, .9), (1.0, 1.5))], 3, [(0, y, 2.9) for y in range(-12, 14)])
     S.grow(FOOT, [(s*(4.4+.4*(i % 2)), BY+1.2+1.5*i) for i in range(10) for s in (-1, 1)]+[(s*(2.4+.7*i), BY-1.0) for i in range(4) for s in (-1, 1)], 4)
@@ -306,7 +307,7 @@ def barracks(S):
                 R.put(f"Bunk{(i+j) % 3}", s*(W/2-.03), y, 0, -math.pi/2 if s > 0 else math.pi/2, "a knight's bunk")
                 R.spot(f"bunk{i}", "top", s*(W/2-.51), y, .50, math.pi/2 if s > 0 else -math.pi/2, (1.9, .8, 1.), True)
                 if True:
-                    R.goods(f"b{i}", f"bunk{i}", "household", ("a skull, a cloak drawn up and the owner's shield", "a burial mask laid on a folded cloak, a bowl beside it", "a skull, a silver necklace and a cloak")[i % 3], ("skull|cloak|kothringi wheel shield", "kothringi burial mask|cloak|bowl", "skull|silver jeweled necklace|cloak")[i % 3], "some")
+                    R.goods(f"b{i}", f"bunk{i}", "household", ("a skull, a cloak drawn up and the owner's shield", "a burial mask laid on a folded cloak, a bowl beside it", "a skull, a silver necklace and a cloak")[i % 3], ("skull|cloak|kothringi wheel shield|kothringi headdress", "kothringi burial mask|cloak|bowl", "skull|silver jeweled necklace|cloak")[i % 3], "some")
             i += 1
     for k, (y, why, p) in enumerate(((4.1, "a sick-bed carried in when the bunks were full", "sleeping pallet"), (7.2, "a sick-bed", "sleeping pallet"), (11.2, "a sick-bed", "sleeping pallet"))):
         R.stand(f"sick{k}", p, "bed", (-.35, .35, -.3)[k], y, 90 if k % 2 else -90, why, user="a sick knight")

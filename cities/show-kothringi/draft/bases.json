@@ -3,7 +3,7 @@
   "model": "Argonia\\Kothringi\\ARGKoRuin0.nif",
   "sig": "STAT",
   "obnd": [
-   -318,
+   -319,
    -318,
    -29,
    318,
@@ -27,7 +27,7 @@
   "model": "Argonia\\Kothringi\\ARGKoRuin1.nif",
   "sig": "STAT",
   "obnd": [
-   -297,
+   -300,
    -318,
    -22,
    295,
@@ -76,10 +76,10 @@
   "sig": "STAT",
   "obnd": [
    -322,
-   -321,
+   -322,
    -23,
-   321,
-   321,
+   322,
+   322,
    471
   ]
  },
@@ -159,10 +159,10 @@
   "model": "Argonia\\Kothringi\\ARGKoHallDome.nif",
   "sig": "STAT",
   "obnd": [
-   -657,
-   -657,
-   210,
-   644,
+   -658,
+   -656,
+   211,
+   656,
    632,
    671
   ]
@@ -177,6 +177,18 @@
    522,
    522,
    2
+  ]
+ },
+ "ARGKoHallHide": {
+  "model": "Argonia\\Kothringi\\ARGKoHallHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -10,
+   -194,
+   77,
+   6,
+   5
   ]
  },
  "ARGKoTerrace15g0": {
@@ -680,7 +692,7 @@
    -6,
    52,
    54,
-   19
+   23
   ]
  },
  "ARGKoHouseIn": {
@@ -700,11 +712,11 @@
   "sig": "STAT",
   "obnd": [
    -322,
-   -321,
+   -322,
    151,
-   321,
-   321,
-   409
+   322,
+   322,
+   410
   ]
  },
  "ARGKoHouseDress": {
@@ -772,7 +784,7 @@
   "sig": "STAT",
   "obnd": [
    -499,
-   5,
+   13,
    -113,
    11,
    490,
@@ -867,10 +879,10 @@
   "model": "Argonia\\Kothringi\\ARGKoChimeRail.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
+   -70,
    -4,
    -44,
-   48,
+   70,
    4,
    30
   ]
@@ -939,9 +951,9 @@
   "model": "Argonia\\Kothringi\\ARGKoCairn0.nif",
   "sig": "STAT",
   "obnd": [
-   -118,
    -121,
-   -6,
+   -122,
+   -7,
    120,
    120,
    225
@@ -952,10 +964,10 @@
   "sig": "STAT",
   "obnd": [
    -110,
-   -109,
+   -110,
    -6,
-   111,
-   111,
+   110,
+   110,
    183
   ]
  },
@@ -963,24 +975,24 @@
   "model": "Argonia\\Kothringi\\ARGKoCairn2.nif",
   "sig": "STAT",
   "obnd": [
-   -72,
-   -71,
+   -70,
+   -70,
    -6,
-   70,
-   70,
-   198
+   72,
+   71,
+   197
   ]
  },
  "ARGKoCairn3": {
   "model": "Argonia\\Kothringi\\ARGKoCairn3.nif",
   "sig": "STAT",
   "obnd": [
-   -118,
-   -159,
-   -12,
-   117,
-   63,
-   141
+   -108,
+   -145,
+   -6,
+   105,
+   64,
+   142
   ]
  },
  "ARGKoCairn4": {
@@ -988,10 +1000,10 @@
   "sig": "STAT",
   "obnd": [
    -69,
-   -146,
-   -9,
-   78,
-   68,
+   -153,
+   -8,
+   69,
+   69,
    127
   ]
  },
@@ -1002,7 +1014,7 @@
    -739,
    -746,
    -1,
-   731,
+   730,
    749,
    636
   ]
@@ -1167,12 +1179,12 @@
   "model": "Argonia\\Kothringi\\ARGKoStrings2.nif",
   "sig": "STAT",
   "obnd": [
-   -60,
+   -68,
    -2,
    -157,
-   60,
+   68,
    2,
-   1
+   5
   ]
  },
  "ARGKoFront": {
@@ -1193,7 +1205,7 @@
   "obnd": [
    -1138,
    69,
-   7,
+   42,
    1165,
    437,
    452
@@ -1271,6 +1283,18 @@
    251
   ]
  },
+ "ARGKoMouthDress": {
+  "model": "Argonia\\Kothringi\\ARGKoMouthDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -133,
+   9,
+   37,
+   145,
+   94,
+   60
+  ]
+ },
  "ARGKoSlab7": {
   "model": "Argonia\\Kothringi\\ARGKoSlab7.nif",
   "sig": "STAT",
@@ -1335,7 +1359,7 @@
   "model": "Argonia\\Kothringi\\ARGKoShopHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -406,
+   -407,
    -475,
    -26,
    405,
@@ -1347,7 +1371,7 @@
   "model": "Argonia\\Kothringi\\ARGKoGuestHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -406,
+   -407,
    -475,
    -27,
    405,
@@ -1359,7 +1383,7 @@
   "model": "Argonia\\Kothringi\\ARGKoSmallHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -322,
+   -323,
    -391,
    -23,
    322,
@@ -1371,7 +1395,7 @@
   "model": "Argonia\\Kothringi\\ARGKoOpenHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -322,
+   -323,
    -322,
    -15,
    322,
@@ -1455,7 +1479,7 @@
   "model": "Argonia\\Kothringi\\ARGKoPillarTop.nif",
   "sig": "STAT",
   "obnd": [
-   -140,
+   -141,
    -141,
    -64,
    140,
@@ -1482,8 +1506,8 @@
    -75,
    -61,
    -5,
-   137,
-   79,
+   136,
+   82,
    249
   ]
  },
@@ -1575,7 +1599,7 @@
   "model": "Argonia\\Kothringi\\ARGKoHung0.nif",
   "sig": "STAT",
   "obnd": [
-   -144,
+   -145,
    -145,
    -186,
    145,
@@ -1587,7 +1611,7 @@
   "model": "Argonia\\Kothringi\\ARGKoHung1.nif",
   "sig": "STAT",
   "obnd": [
-   -160,
+   -161,
    -159,
    -200,
    159,
@@ -1599,7 +1623,7 @@
   "model": "Argonia\\Kothringi\\ARGKoHung2.nif",
   "sig": "STAT",
   "obnd": [
-   -138,
+   -139,
    -140,
    -179,
    139,
@@ -1703,6 +1727,30 @@
    210
   ]
  },
+ "ARGKoSunkRing": {
+  "model": "Argonia\\Kothringi\\ARGKoSunkRing.nif",
+  "sig": "STAT",
+  "obnd": [
+   -229,
+   -223,
+   -16,
+   229,
+   228,
+   155
+  ]
+ },
+ "ARGKoMooring": {
+  "model": "Argonia\\Kothringi\\ARGKoMooring.nif",
+  "sig": "STAT",
+  "obnd": [
+   -683,
+   -697,
+   -183,
+   725,
+   -199,
+   95
+  ]
+ },
  "ARGKoShopIn": {
   "model": "Argonia\\Kothringi\\ARGKoShopIn.nif",
   "sig": "STAT",
@@ -1719,12 +1767,12 @@
   "model": "Argonia\\Kothringi\\ARGKoShopRoof.nif",
   "sig": "STAT",
   "obnd": [
+   -407,
    -406,
-   -406,
-   142,
+   143,
    405,
    405,
-   444
+   445
   ]
  },
  "ARGKoShopDress": {
@@ -1732,7 +1780,7 @@
   "sig": "STAT",
   "obnd": [
    -303,
-   -288,
+   -292,
    19,
    309,
    312,
@@ -1887,7 +1935,7 @@
   "model": "Argonia\\Kothringi\\ARGKoCellarDress.nif",
   "sig": "STAT",
   "obnd": [
-   -207,
+   -214,
    -164,
    23,
    211,
@@ -1911,7 +1959,7 @@
   "model": "Argonia\\Kothringi\\ARGKoGuestRoof.nif",
   "sig": "STAT",
   "obnd": [
-   -406,
+   -407,
    -405,
    144,
    405,
@@ -1983,7 +2031,7 @@
   "model": "Argonia\\Kothringi\\ARGKoSmallRoof.nif",
   "sig": "STAT",
   "obnd": [
-   -322,
+   -323,
    -322,
    143,
    322,
@@ -1996,10 +2044,10 @@
   "sig": "STAT",
   "obnd": [
    -220,
-   -182,
-   35,
+   -189,
+   0,
    228,
-   173,
+   194,
    355
   ]
  },
@@ -2043,7 +2091,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
   "sig": "STAT",
   "obnd": [
-   -123,
+   -142,
    -74,
    -36,
    408,
@@ -2055,7 +2103,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
   "sig": "STAT",
   "obnd": [
-   -123,
+   -142,
    -72,
    -36,
    408,
@@ -2067,10 +2115,10 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeBroken.nif",
   "sig": "STAT",
   "obnd": [
-   -123,
+   -142,
    -73,
    -36,
-   147,
+   162,
    64,
    510
   ]
@@ -2091,10 +2139,10 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeTip.nif",
   "sig": "STAT",
   "obnd": [
-   -90,
+   -98,
    -36,
    -7,
-   99,
+   102,
    415,
    49
   ]
@@ -2271,12 +2319,12 @@
   "model": "Argonia\\Kothringi\\ARGKoTombDress.nif",
   "sig": "STAT",
   "obnd": [
-   -201,
-   -202,
+   -127,
+   -109,
    -13,
    221,
    199,
-   282
+   177
   ]
  },
  "ARGKoBarracksDress": {
@@ -2285,9 +2333,9 @@
   "obnd": [
    -200,
    20,
-   2,
-   195,
-   1003,
+   0,
+   196,
+   1022,
    335
   ]
  },
@@ -2396,7 +2444,7 @@
    -36,
    701,
    67,
-   511
+   521
   ]
  },
  "ARGKoKiln": {
@@ -2404,7 +2452,7 @@
   "sig": "STAT",
   "obnd": [
    -124,
-   -118,
+   -119,
    -15,
    124,
    123,
@@ -2416,7 +2464,7 @@
   "sig": "STAT",
   "obnd": [
    -99,
-   -93,
+   -94,
    -15,
    95,
    97,
@@ -2465,7 +2513,7 @@
   "obnd": [
    -142,
    -146,
-   -6,
+   -9,
    175,
    149,
    242
@@ -2477,7 +2525,7 @@
   "obnd": [
    -95,
    -23,
-   -5,
+   -8,
    93,
    22,
    189
@@ -2543,16 +2591,16 @@
    79
   ]
  },
- "ARGKoLampA": {
-  "model": "Argonia\\Kothringi\\ARGKoLampA.nif",
+ "ARGKoLampArm": {
+  "model": "Argonia\\Kothringi\\ARGKoLampArm.nif",
   "sig": "STAT",
   "obnd": [
    -15,
    -15,
    -63,
    15,
-   15,
-   1
+   60,
+   6
   ]
  },
  "ARGKoRockRoom": {
@@ -2597,7 +2645,7 @@
   "obnd": [
    -116,
    -22,
-   -5,
+   -9,
    114,
    23,
    182
@@ -2607,9 +2655,9 @@
   "model": "Argonia\\Kothringi\\ARGKoFounderDress.nif",
   "sig": "STAT",
   "obnd": [
-   -146,
+   -187,
    -16,
-   10,
+   1,
    172,
    260,
    197
@@ -2633,7 +2681,7 @@
   "obnd": [
    -547,
    803,
-   -6,
+   -3,
    147,
    1537,
    198
@@ -2691,11 +2739,11 @@
   "model": "Argonia\\Kothringi\\ARGKoGrave.nif",
   "sig": "STAT",
   "obnd": [
-   -69,
-   -40,
+   -60,
+   -38,
    -6,
-   66,
-   40,
+   62,
+   38,
    85
   ]
  },
@@ -2705,7 +2753,7 @@
   "obnd": [
    -92,
    -22,
-   -5,
+   -8,
    89,
    23,
    166
@@ -2717,7 +2765,7 @@
   "obnd": [
    -93,
    -23,
-   -5,
+   -8,
    90,
    23,
    165
@@ -2756,7 +2804,7 @@
    -7,
    718,
    1489,
-   189
+   80
   ]
  }
 }

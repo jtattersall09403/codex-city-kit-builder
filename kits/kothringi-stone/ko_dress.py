@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from ko_base import CLAY, CLOTH, COPPER, DAY, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, Mesh, cord, craft, tone, wave  # noqa: F401
+from ko_base import CLAY, CLOTH, COPPER, DAY, IRON, LAMP, LEAF, NEW, OLD, REED, STONE, TIMBER, Mesh, cord, craft, cuboid, stones, tone, wave  # noqa: F401
 from ko_paint import CLOTH_LOOK, GREEN
 import ko_metal as T
 from lite import cover, wares
@@ -206,3 +206,58 @@ def wax(m, at, n=5, seed=0, spread=.22):
         m.lathe(CLAY, p, [(r*2.1, 0), (r*1.3, .012), (r, .02), (r*.95, h), (r*.4, h-.006)], 7, .95)
         out.append(p+[0, 0, h+.004])
     return out
+
+
+def hanks(a, b, n=6, seed=0, L=.62):
+    """Hanks of cord and of fibre hung to dry over a line from a to b, each bound at its neck."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    P = T.span(a, b, .10, 20)
+    craft.rope(m, P, .012, NEW, sides=4, tail=False)
+    d = (P[-1]-P[0])/np.linalg.norm(P[-1]-P[0])
+    for i in range(n):
+        c, k = P[2+round(16*(i+.5)/n)], L*g.uniform(.7, 1.1)
+        for q in range(7):
+            u, v = g.uniform(-.045, .045), g.uniform(-.03, .03)
+            e = np.array([-d[1], d[0], 0])
+            craft.rope(m, [c+d*u*.4+[0, 0, .012], c+d*u*.5+e*v*.6-[0, 0, .16], c+d*u*1.4+e*v*1.4-[0, 0, k*.6], c+d*u*1.1+e*v-[0, 0, k*g.uniform(.9, 1.05)]], .013, OLD if i % 3 == 0 else NEW, sides=4, col=(.92, .82, .62) if i % 2 else .9, tail=False)
+        cord(m, c-[0, 0, .15], (0, 0, 1), .085, .07, 4, .008)
+    return m
+
+
+def creel(L=.95, r=.17, seed=0):
+    """A long fish trap of withies: its mouth at the origin, its tail hanging down."""
+    m = Mesh()
+    f = lambda t: r*(1.05-.35*t if t < .7 else .805-2.4*(t-.7))
+    for i in range(12):
+        a = i*math.tau/12
+        craft.rope(m, [(f(t)*math.cos(a+.5*t), f(t)*math.sin(a+.5*t), -L*t) for t in (0, .2, .45, .7, .9, 1.)], .008, OLD if i % 3 else NEW, sides=3, tail=False)
+    for t in (.01, .15, .3, .45, .6, .75, .88):
+        craft.rope(m, [(f(t)*math.cos(a), f(t)*math.sin(a), -L*t) for a in np.linspace(0, math.tau, 13)], .009, NEW, sides=3, tail=False)
+    craft.rope(m, [(r, 0, 0), (0, 0, .26), (-r, 0, 0)], .008, NEW, sides=3, tail=False)
+    return m
+
+
+def net(w=1.3, h=1.1, seed=0, sag=.16):
+    """A net hung on a wall (y = 0) from two pegs at its upper corners, bellied and gathered, with stone sinkers along its foot."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    P = lambda u, v: np.array([(-w/2+w*u)*(1-.30*v), -.05-.10*v*math.sin(u*math.pi)-.02*math.sin(u*17+v*5), -h*v-sag*math.sin(u*math.pi)*(1-v*.5)])
+    n, k = 11, 8
+    for i in range(n+1):
+        for s_ in (-1, 1):
+            craft.rope(m, [P(min(max((i+s_*j*.75)/n, 0), 1), j/k) for j in range(k+1)], .005, OLD, sides=3, tail=False)
+    for v in (0, 1):
+        craft.rope(m, [P(u, v) for u in np.linspace(0, 1, 13)], .011, NEW, sides=4, tail=False)
+    for u in np.linspace(.08, .92, 7):
+        stones(m, [cuboid(P(u, 1)-[0, 0, .05], (.05, .05, .07), g.uniform(0, 3))], STONE, .8, .015, .004)
+    for s_ in (0, 1):
+        craft.member(m, P(s_, 0)*[1, 0, 1]+[0, .03, 0], P(s_, 0)+[0, -.05, .03], .028, .028, TIMBER, "beam0", arris=.003)
+    return m
+
+
+def straw(m, at, w, l, n=70, seed=0, yaw=0.):
+    """Loose straw or rushes strewn over a bunk or a floor: w by l metres, thin and crossed."""
+    g, c, s_ = np.random.default_rng(seed), math.cos(yaw), math.sin(yaw)
+    for i in range(n):
+        x, y, a, k = g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(0, math.pi), g.uniform(.05, .13)
+        p, d = np.array([at[0]+c*x-s_*y, at[1]+s_*x+c*y, at[2]+g.uniform(.006, .028)]), np.array([math.cos(a)*k, math.sin(a)*k, g.uniform(0, .012)])
+        craft.rope(m, [p-d, p+d], .0045, NEW, sides=3, col=g.uniform(.6, 1.), tail=False)

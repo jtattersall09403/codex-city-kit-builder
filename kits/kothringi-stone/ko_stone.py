@@ -267,7 +267,7 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
         n = max(1, round((b-a)/130))
         for j in range(n):
             for k, (p, q) in enumerate(T):
-                lay((a+(b-a)*j/n)*D, (a+(b-a)*(j+1)/n)*D, p, q, stock, 20*i+5*j+k)
+                lay((a+(b-a)*j/n-1.3*(b-a < 359))*D, (a+(b-a)*(j+1)/n+1.3*(b-a < 359))*D, p, q, stock, 20*i+5*j+k, .012*((i+j) % 2))      # each length laps the next, so no step runs up the roof
     for i, (a, b, p, q) in enumerate(patch):
         lay(a*D, b*D, p, q, NEW, 90+i, .10)
     if poles:
@@ -528,6 +528,23 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
         disc_cut(m, p+M @ np.array([0, s*(thick*.66+.035), .02]), (0, s, 0), wide*.62, "tri1", up=tuple(d))
         for q in (-1, 1):
             disc_cut(m, p+M @ np.array([q*wide*.60, s*(thick*.66+.02), -.03]), (0, s, 0), wide*.34, "spiral", up=tuple(d))
+    G2 = [cuboid((s*wide*1.06, 0, -.10), (.34, thick*1.02, .34), 0, top=.72) for s in (-1, 1)]
+    stones(m, [c @ M.T+p for c in G2], STONE, tone(g, 2, .84, .98), .11, .012, g)      # each end of the guard is closed by a knob
+    fil, T_ = [], np.linspace(guard+.07, min(upto, .93)-.02, max(3, round(h*(upto-guard)/1.1)))
+    for a_, b_ in zip(T_, T_[1:]):                           # two raised bands up each face, as a sword has beside its spine
+        for u_ in (-1, 1):
+            for v_ in (-1, 1):
+                q = []
+                for d_ in (-.02, .055):
+                    for t, x_ in ((a_, -1), (b_, -1), (b_, 1), (a_, 1)):
+                        p_, e_ = S(t), S(t+.01)-S(t-.01)
+                        e_ /= np.linalg.norm(e_)
+                        o_ = np.array([e_[2], 0, -e_[0]])
+                        w_, k_ = wide*(1-.93*((t-guard)/(1-guard))**1.7), thick*(1-.72*t)
+                        x0 = u_*w_*.25+x_*.045
+                        q.append(p_+o_*x0+np.array([0, v_*(k_*(.5-.37*abs(x0)/(w_/2))+d_), 0]))
+                fil.append(q)
+    stones(m, fil, STONE, tone(g, len(fil), .84, 1.), .018, .003, g, skip=(0,))
     if upto == 1.:
         for t in (.46, .66, .84):
             q = S(t)
@@ -774,21 +791,54 @@ def under_corbel(r, z, rise, x, y):
     return z+rise*min(1., (1-k*k)**(1/2.1)/.985)
 
 
+def bead_on(m, mats, n, seed=0, r=(.022, .040), where=None, apart=.13):
+    """n beads pressed into what is already built of `mats`: each sits on a real face, so none hangs before a hollow. where(C, N) -> which places may have one."""
+    g, T = np.random.default_rng(seed), []
+    for k in mats:
+        T += [np.asarray(P, float).reshape(-1, 3, 3) for P, *_ in m.parts.get(k, ())]
+    T = np.concatenate(T)
+    N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
+    A = np.linalg.norm(N, axis=1)
+    N = N/np.maximum(A, 1e-12)[:, None]
+    k = g.choice(len(T), n*14, p=np.where(A > .003, A, 0)/np.where(A > .003, A, 0).sum())
+    w = g.dirichlet((2.5, 2.5, 2.5), len(k))
+    P, N = (T[k]*w[..., None]).sum(1), N[k]
+    if where is not None:
+        on = where(P, N)
+        P, N = P[on], N[on]
+    got = []
+    for i in range(len(P)):
+        if len(got) == n:
+            break
+        if all(np.abs(P[i]-P[q]).max() > apart for q in got):
+            got.append(i)
+    if got:
+        q = g.uniform(*r, len(got))
+        bead(m, P[got]+N[got]*q[:, None]*.25, q, g.integers(0, 4, len(got)))
+
+
 def beads(m, f, s0, s1, z0, z1, n, seed=0, r=(.022, .05), depth=.012, on=None):
-    """n beads set in a face f(s, z, d), scattered in drifts with one line of them near the top."""
+    """About n beads set in a face f(s, z, d) as the Kothringi drew with them: threefold spirals, one colour to an arm, along the wall."""
     g = np.random.default_rng(seed)
-    s, z = g.uniform(s0, s1, n), z0+(z1-z0)*g.beta(1.6, 1.3, n)
-    line = np.arange(n) < n//3
-    s[line], z[line] = np.linspace(s0, s1, max(1, line.sum())), z1-.05+.05*np.sin(np.linspace(0, (s1-s0)*1.8, max(1, line.sum())))
+    R = min(.46, (z1-z0)*.46)
+    k = max(1, min(round(n/28), int((s1-s0)/(R*2.1)) or 1))
+    S, Z, K_ = [], [], []
+    for i in range(k):
+        cs, cz, turn_ = s0+(s1-s0)*(i+.5)/k, (z0+z1)/2+(.18*(z1-z0-2*R)*(-1)**i if k > 1 else 0), g.uniform(0, 2)
+        S.append([cs]), Z.append([cz]), K_.append([3])
+        for q in range(3):
+            t = np.linspace(.20, 1, 9)
+            a = turn_+q*math.tau/3+t*2.9
+            S.append(cs+R*t*np.cos(a)), Z.append(cz+R*t*np.sin(a)), K_.append(np.full(9, q))
+    s, z, c = np.concatenate(S), np.concatenate(Z), np.concatenate(K_)
     if on is not None:
-        k = sh.contains_xy(on, s, z)
-        s, z, n = s[k], z[k], int(k.sum())
-    if not n:
+        o = sh.contains_xy(on, s, z)
+        s, z, c = s[o], z[o], c[o]
+    if not len(s):
         return
-    q, P = g.uniform(*r, n)*.72, np.asarray(f(s, z, .004))
+    q, P = g.uniform(r[0], (r[0]+r[1])/2, len(s))*.85, np.asarray(f(s, z, .004))
     N = np.asarray(f(s, z, .10))-P
-    setting(m, P, N, q)
-    bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.35, q, g.integers(0, 4, n))
+    bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.30, q, c)
 
 
 def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
@@ -797,7 +847,7 @@ def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
     r = r or h*dict(hive=.52, cone=.60, tower=.34, boat=.42)[shape]
     prof = dict(hive=lambda t: math.sqrt(max(0, 1-t**2.2)), cone=lambda t: 1-.86*t, tower=lambda t: 1-.32*t-.5*max(0, t-.85)/.15, boat=lambda t: math.sqrt(max(0, 1-t**1.8)))[shape]
     ex = 1.9 if shape == "boat" else 1.
-    n, C, B = max(4, round(h/(size*.6))), [], []
+    n, C = max(4, round(h/(size*.6))), []
     for i in range(n):
         t = i/n
         q = r*prof(t+.3/n)
@@ -808,18 +858,14 @@ def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
                 continue
             q2 = q-size*.28
             c = (q2*ex*math.cos(a), q2*math.sin(a), h*t-.06)
-            deep_ = size*g.uniform(.8, 1.1)
-            C.append(cuboid(c, (deep_, math.tau*q*(1+ex)/2/k*g.uniform(.9, 1.08), h/n*g.uniform(1.0, 1.25)), math.atan2(math.sin(a), math.cos(a)/ex), top=.9))
-            if g.random() < glass/(n*k):
-                o_ = q2+deep_*.47
-                B.append((o_*ex*math.cos(a), o_*math.sin(a), h*t-.06+h/n*g.uniform(.45, .7)))
+            C.append(cuboid(c, (size*g.uniform(.8, 1.1), math.tau*q*(1+ex)/2/k*g.uniform(.9, 1.08), h/n*g.uniform(1.0, 1.25)), math.atan2(math.sin(a), math.cos(a)/ex), top=.9))
     C.append(cuboid((0, 0, h-.12), (size*.9, size*.7, .22), g.uniform(0, 3), top=.8))
     stones(m, C, STONE, tone(g, len(C), .66, .98), .06, .025, g, skip=(0, 5))
+    if glass:                                                # beads pressed into the stones that look outward
+        bead_on(m, (STONE,), glass, seed, (.024, .038), lambda P, N: (N[:, :2]*P[:, :2]).sum(1) > .55*np.hypot(P[:, 0], P[:, 1]))
     A = np.linspace(0, math.tau, 13)
     P = np.array([[(r*prof(t)*.80*ex*math.cos(a), r*prof(t)*.80*math.sin(a), h*t) for a in A] for t in np.linspace(0, .96, 6)])
     m.grid(STONE, P, P[..., :2]/4, .22)
-    if B:                                                    # beads pressed into the joints
-        bead(m, B, g.uniform(.024, .040, len(B)), g.integers(0, 4, len(B)))
     m.hull([(q*ex*r*math.cos(a), q*r*math.sin(a), z) for q, z in ((1., 0), (prof(.5), h*.5), (prof(.95)*.8, h)) for a in A[:-1:2]])
     if opened:
         heap(m, (0, -r-.4, 0), .9, .3, 16, g, (.2, .45))
@@ -830,6 +876,7 @@ def kiln(r=1.25, seed=0, lit=False):
     """A domed kiln with a stoke hole toward -y and a vent: for pots, beads or bread by its size."""
     m = drum(r-.1, .75, .45, holes=[dict(a=-90, w=.62, h=.66)], seed=seed, side="both", cap=False, moss=.1, batter=.02)
     m.add(corbel(r-.1, .75, r*1.05, 9, eye=.16, thick=.45, seed=seed, seg=20, mat=CLAY))
+    surround(m, lambda x, z, d=0.: np.stack(np.broadcast_arrays(np.asarray(x, float), -math.sqrt(max((r+.35)**2-.09, .1))-np.asarray(d, float), np.asarray(z, float)), -1), arch(0, 0, .62, .66, 8), .22, .10, .22, .24, col=.78)
     P_ = m.parts[CLAY]
     m.parts[CLAY] = [(P, U, np.clip(np.asarray(C)*np.array([.74, .54, .40]), 0, 1), N) for P, U, C, N in P_]
     m.shade(lambda P, N: 1-.6*np.clip(1-np.hypot(P[:, 0], P[:, 1]+r+.25)/1., 0, 1))

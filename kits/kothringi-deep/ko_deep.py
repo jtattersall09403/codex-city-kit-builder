@@ -8,7 +8,7 @@ import math
 import numpy as np
 from shapely.geometry import Polygon, box
 
-from ko_base import (BEAD, CLAY, COPPER, FIELD, IRON, MOON, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, reveal, skin, stones, surround, tone, wave)  # noqa: F401
+from ko_base import (BEAD, CLAY, COPPER, FIELD, IRON, MOON, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, reveal, skin, stick, stones, surround, tone, wave)  # noqa: F401
 import ko_stone as K
 
 SECTION = dict(crawl=(1.3, 1.0), run=(2.4, 1.5), broad=(3.6, 1.8), hall=(5.4, 2.0))        # width, height of the straight wall: the vault above is half a circle
@@ -118,9 +118,12 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if wet is not None:
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
-    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], proud=.85 if mat == FIELD else 0, seed=seed, grain=grain)
+    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain)
+    if mat == FIELD:                                         # stones stand proud of the two walls; none out of the vault, where it would seem to fall
+        for v0, v1 in ((0., wall), (V-wall, V)):
+            stick(m, region & box(0, v0, path.L, v1), f, .85, False, shade, seed)
     # the floor
-    fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 3))[..., None]], -1))(*path.at(s))
+    fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 1.2))[..., None]], -1))(*path.at(s))
     skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)))
     n = max(1, math.ceil(path.L/1.5))
     E = np.linspace(0, path.L, n+1)
@@ -177,7 +180,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         fb = lambda s, v, dp=dp: f(s, v, dp)
         reveal(m, mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, min(.34, .16+q["w"]*.14), .06, .12, .38, g=g)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.20, .05, .12, .24) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
@@ -195,13 +198,16 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             mid = np.asarray(f(q["s"], v((z0+z1)/2), d0-.018)).reshape(3)
             K.disc_cut(m, mid, -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
         if kind == "opened":
-            stones(m, [cuboid(face-nn*.42+[0, 0, -.02], (q["w"]*.62, .72, .11), yaw+g.uniform(-.3, .3)), cuboid(face-nn*.5+np.array([math.cos(yaw), math.sin(yaw), 0])*q["w"]*.5, (q["w"]*.4, .5, .11), yaw+g.uniform(.3, .9))], STONE, None, .03, .02, g)
+            t_ = np.array([math.cos(yaw), math.sin(yaw), 0])      # its slab lies along the wall's foot, broken in two, with what broke off it
+            stones(m, [cuboid(face-nn*.33-t_*q["w"]*.21+[0, 0, -.02], (q["w"]*.52, .46, .10), yaw), cuboid(face-nn*.35+t_*q["w"]*.27+[0, 0, -.02], (q["w"]*.38, .44, .10), yaw+.05)], STONE, None, .025, .012, g)
+            stones(m, [cuboid(face-nn*g.uniform(.2, .75)+t_*g.uniform(-.8, .8)*q["w"]*.6+[0, 0, -.03], tuple(g.uniform(.05, .13, 3)), g.uniform(0, 3)) for _ in range(9)], STONE, None, .02, .012, g)
     for s0, s1 in fallen:
         c, yaw = path.frame((s0+s1)/2)
         heap(m, c, R*1.05, .8, 34, g, (.2, .7))
         # the hollow the fall has left overhead, its rim tucked behind the vault that still stands
         P = np.array([[f(s, v, .03+(1.25+.3*wave(np.array([s, v, 0.]), .8, seed+3))*(math.sin(math.pi*i/6)*math.sin(math.pi*j/8))**.6) for j, v in enumerate(np.linspace(wall*.75, V-wall*.75, 9))] for i, s in enumerate(np.linspace(s0-.45, s1+.45, 7))])
         m.grid(ROCK, P, np.stack(np.broadcast_arrays(np.linspace(0, .5, 7)[:, None], np.linspace(0, .7, 9)[None]), -1), .55, flip=False)
+        m.grid(ROCK, P, np.stack(np.broadcast_arrays(np.linspace(0, .5, 7)[:, None], np.linspace(0, .7, 9)[None]), -1), .55, back=True)
     return m, at
 
 
@@ -255,8 +261,7 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)
     if beads:
-        F_ = K.flatten(lambda s, v, d=0.: f(s, v, -np.asarray(d)), np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))])
-        K.beads(m, F_, .5, math.tau*r-.5, 1.0, 3.4, beads, seed, r=(.03, .07), depth=.02)
+        K.bead_on(m, (mat,), beads, seed, (.026, .048), lambda P, N: (P[:, 2] > 1.) & (P[:, 2] < 3.7) & (wave(P, 1.5, seed+9) > .12), .2)      # in drifts, as stars lie
     for a in np.linspace(0, math.tau, 25)[:-1]:
         b = a+math.tau/24
         am = math.degrees((a+b)/2)

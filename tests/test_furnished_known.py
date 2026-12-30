@@ -12,3 +12,9 @@ def test_faults_and_bare_know_the_same_things():
     order = [dict(space='Room', made_by='x.py:room')]
     assert not [w for w in furnished.bare(room) if outside in w]
     assert not [w for w in furnished.faults({'Room': room}, order, {}) if outside in w]
+
+
+def test_a_book_chosen_by_its_title_may_be_laid():
+    import json
+    first = json.loads((furnished.ROOT/'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines()[0])
+    assert first['id'] in furnished.takeable()

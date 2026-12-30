@@ -98,6 +98,19 @@ def models():
     piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
 
 
+WAX = ((-1.55, 1.05), (1.45, 1.10), (-1.15, .55), (1.75, .35))
+
+
+def mouthdress():
+    """What is left before the tomb's gate: stubs of candles run together on flat stones."""
+    m, g = Mesh(), np.random.default_rng(3)
+    for i, (x, y) in enumerate(WAX):
+        z = float(ground(np.array([x]), np.array([y]))[0])
+        stones(m, [cuboid((x, y, z-.16), (.62, .40, .18), g.uniform(-.3, .3))], STONE, .85, .03, .01, g)
+        X.wax(m, (x, y, z+.02), 7, i+60, .16)
+    return m
+
+
 def slab(w):
     m = Mesh()
     stones(m, [cuboid((0, 0, -.40), (w, w, .40), 0)], STONE, .9, .025, .004)
@@ -118,6 +131,8 @@ def behind():
 def rail():
     """Nine chimes on a bar hung across the vault, its foot over a walker's head."""
     q = T.rail(1.35, (.28, .50), 9, 3, False)
+    from ko_base import TIMBER, craft
+    craft.member(q, (-1.0, 0, .035), (1.0, 0, .035), .075, .085, TIMBER, "beam1", arris=.008)      # the bar runs into the stone on both sides
     for s in (-.6, .6):
         T.wire(q, [(s, 0, .06), (s*.7, 0, .42)], .012, sides=4)
     return q
@@ -179,9 +194,21 @@ def bank():
             x, y = self.x0+s, 1.5+3.5*up/self.H
             return np.stack([x, y-d*.7, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.7], -1)
     for i, (x0, w) in enumerate(((-16., 3.6), (-12.8, 3.8), (-9.4, 3.2), (-6.9, 2.9), (4.0, 3.1), (6.8, 3.4), (9.9, 3.6), (13.2, 3.2))):
-        L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(3.2, 2.4, 3.6, 3.0)[i % 4], seed=i+50, back=.6)
-        for j in range(2):
-            L.climber.climb(m, Slope(x0, w), w*(.3+.4*j), L.LOOK, high=3.6-.5*j, wide=2.3, seed=i*2+j+70)
+        L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(1.3, .8, 1.7, 1.0)[i % 4], seed=i+50, back=.6)
+        if i % 2:
+            L.climber.climb(m, Slope(x0, w), w*.4, L.LOOK, high=2.2, wide=1.8, seed=i*2+70)
+    for i, (x, y, r) in enumerate(((-5.2, 2.2, .55), (-7.9, 3.5, .8), (-8.4, 2.0, .5), (-11.2, 3.4, .9), (-10.9, 2.0, .6), (-14.4, 3.0, .9), (5.4, 2.4, .6), (8.2, 3.6, .9), (8.0, 2.0, .45), (11.2, 3.5, 1.0), (11.0, 2.2, .6), (14.6, 3.4, .9), (-6.0, 4.4, .6), (6.4, 4.5, .7), (-9.6, 4.8, .7), (10.2, 4.8, .7))):
+        b = K.boulder(r, i+23, .8)                           # rock of every size breaks out of the slope, moss on its back
+        b.shade(lambda P, N: np.where(N[:, 2:] > .35, np.array([.62, .80, .42]), .9))
+        m.add(b, (x, y, h(x, y)-r*.45), g.uniform(0, 6))
+    for i, x in enumerate((-13.6, -11.9, -8.9, -6.5, -5.1, 4.9, 6.2, 9.0, 12.2, 14.2)):          # the great roots of the trees on the brow, hugging the slope, each forking as it goes
+        for q in range(3):
+            P, u = [], x
+            for t in np.linspace(0, 1, 9):
+                u = x+(q-1)*.95*t**1.4+.16*math.sin(t*9+i+q*2)
+                y = 5.3-(3.6-.5*q)*t
+                P.append((u, y, h(u, y)+.05*(1-t)))
+            L.limb(m, P, .17-.03*q, .03, i*3+q, 7, (.80, .70, .54))
     class Brow(Slope):                                       # over the wall's head, from the brow down to its coping
         def at(self, s, up, d=0.):
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
@@ -239,6 +266,10 @@ def build():
     S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
     clear = [(-.5, y, 1.9) for y in range(-30, 3, 2)]+[(-15.5, 1.5, 3), (15, -6, 3), (2.6, -5.2, 2.5), (-3.5, -15.5, 3)]
     S.put("PathMouth", 0, 0, 0, 0, "the old path")
+    piece("MouthDress", mouthdress); S.put("MouthDress", 0, 0, 0, 0, "wax and bowls left before the gate")
+    for i, (x, y) in enumerate(WAX):
+        for j, p in enumerate(X.wax(Mesh(), (x, y, S.g(x, y)+.02), 7, i+60, .16)[:3]):
+            S.fires.append(dict(id=f"deep/wax{i}{j}", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], width=.035, high=.085, what="a light left for the dead"))
     S.grow(FOOT, [(x+.4*(i % 3), y) for i, (x, y) in enumerate([(s*(2.2+.55*j), 1.35-.10*j) for s in (-1, 1) for j in range(6)]+[(-4.8, -2.1), (5.2, -2.9), (-6.4, 2.6), (8.4, -.4), (-8.4, -5.2), (-7.3, -3.7), (4.3, .1)])], 5, clear)
     S.grow(LOW, [(x, y) for x in np.arange(-15, 16, 1.7) for y in np.arange(4.2, 20, 2.1) if abs(x-4.6) > 2.6 or abs(y-11) > 3], 6, clear)
     S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, 1.05) for y in np.arange(1.7, 6.6, 1.0) if abs(x) > 4.7 or y > 4.6], 16, clear[:-4])
@@ -259,7 +290,7 @@ def mouth(S):
     for i, (p, x, y, a, why) in enumerate((("rope coil", 2.5, 1.7, 0, "for the hoist"), ("crate", -2.4, 2.3, -60, "torches and oil"), ("tall jar", -3.1, 1.6, 0, "water"), ("wicker basket", 1.8, 2.6, 0, "beads, prised out"), ("tied sack", -1.7, 2.7, -90, "grave silver"))):
         Y.stand(f"s{i}", p, "store", x, y, a, why)
     Y.stand("chest", "small chest", "container", 2.6, .2, 150, "the watcher's own things", owner="the robbers", contents="household", lock=1)
-    Y.goods("gifts", "chest", "offerings", "a candle and a purple flower on the lid", "candle|mountain flower purple", "few")
+    Y.goods("gifts", "chest", "offerings", "candles, bowls and purple flowers on the lid", "candle|mountain flower purple|bowl|glazed bowl|mountain flower purple|candle", "full")
     Y.left += [dict(id="way", at="zone:A", why="the way to the gate")]
 
 
@@ -315,7 +346,7 @@ def gallery(S):
         n = np.array([math.sin(y), -math.cos(y)])
         q = p[:2]+n*(W/2+.36)
         R.spot(f"open{i}", "top", *q, p[2]+z, math.atan2(-n[1], -n[0])-math.pi/2, (1.5, .6, .5), True)
-        R.goods(f"bones{i}", f"open{i}", "offerings", ("a skull, a mask and beads", "a skull and a bowl", "a flute, a skull and a jug")[i % 3], ("skull|kothringi burial mask|gem garnet|gem amethyst", "skull|glazed bowl|bowl|gem sapphire", "saxhleel bone flute|skull|ewer")[i % 3], "some")
+        R.goods(f"bones{i}", f"open{i}", "offerings", ("a skull, a mask and beads", "a skull and a bowl", "a flute, a skull and a jug")[i % 3], ("skull|kothringi burial mask|gem garnet|gem amethyst|glazed bowl|candle", "skull|glazed bowl|bowl|gem sapphire|candle|saxhleel bone flute", "saxhleel bone flute|skull|ewer|glazed bowl|book: Rhymes and Chimes")[i % 3], "full")
     w = Mesh()
     for i, s in enumerate(stubs()):
         p, y = PATH.frame(s)

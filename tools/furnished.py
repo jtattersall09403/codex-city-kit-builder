@@ -38,12 +38,13 @@ def held():
 
 
 def takeable():
-    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, and the kits' own new items."""
+    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, every book by its title, and the kits' own new items."""
     ids = set(held())
     for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
         r = json.loads(x)
         if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
             ids.add(r['id'])
+    ids |= {json.loads(x)['id'] for x in (ROOT / 'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()}
     from loose import HANGS
     ids |= HANGS
     for f in (ROOT / 'kits').glob('*/items.json'):

@@ -14,6 +14,185 @@
   "light": true
  },
  {
+  "id": "show-kothringi/deep/wax00",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13879.7,
+   71.9,
+   53.1
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/deep/wax01",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13877.2,
+   78.3,
+   59.6
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax02",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13889.5,
+   77.8,
+   57.5
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax10",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14095.1,
+   72.2,
+   55.8
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax11",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14081.5,
+   79.9,
+   54.1
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax12",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14095.2,
+   89.5,
+   56.8
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax20",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13908.0,
+   31.9,
+   58.2
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax21",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13909.2,
+   37.2,
+   56.4
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax22",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   13904.3,
+   29.3,
+   58.6
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax30",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14130.5,
+   34.9,
+   54.2
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax31",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14136.3,
+   29.3,
+   55.4
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
+  "id": "show-kothringi/deep/wax32",
+  "kind": "candle",
+  "fixture": "built in",
+  "at": [
+   14136.1,
+   35.3,
+   56.2
+  ],
+  "width": 0.035,
+  "high": 0.085,
+  "what": "a light left for the dead",
+  "light": false,
+  "why": "a greater fire within 8.4 metres lights the spot"
+ },
+ {
   "id": "show-kothringi/pool/hung0",
   "kind": "candle",
   "at": [
@@ -220,39 +399,24 @@
   "id": "show-kothringi/seam/lamp0",
   "kind": "candle",
   "at": [
-   13496.0,
+   13352.5,
    13956.6,
-   210.0
+   203.0
   ],
-  "fixture": "ARGKoLampR",
+  "fixture": "ARGKoLampArm",
   "what": "a lamp by a door",
-  "light": false,
-  "why": "a greater fire within 8.4 metres lights the spot"
+  "light": true
  },
  {
   "id": "show-kothringi/seam/lamp1",
   "kind": "candle",
   "at": [
-   14455.0,
+   14609.0,
    13956.6,
-   616.0
+   609.0
   ],
-  "fixture": "ARGKoLampR",
+  "fixture": "ARGKoLampArm",
   "what": "a lamp by a door",
-  "light": false,
-  "why": "a greater fire within 8.4 metres lights the spot"
- },
- {
-  "id": "show-kothringi/seam/lamp2",
-  "kind": "candle",
-  "at": [
-   13944.0,
-   13912.5,
-   416.5
-  ],
-  "fixture": "ARGKoLampA",
-  "what": "a lamp by a door",
-  "light": false,
-  "why": "a greater fire within 8.4 metres lights the spot"
+  "light": true
  }
 ]

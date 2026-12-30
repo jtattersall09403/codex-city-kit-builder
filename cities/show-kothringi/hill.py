@@ -21,7 +21,7 @@ R1, R2, RG = 14.6, 26., 34.                        # the upper terrace's edge, t
 DOOR = dict(w=1.05, h=2.1)
 HOUSE = [dict(a=-90, **DOOR), dict(a=-20, w=.42, h=.60, z=1.30), dict(a=200, w=.42, h=.60, z=1.30)]
 HALL = [dict(a=-90, w=2.0, h=3.0), *[dict(a=a, w=.55, h=.9, z=1.9) for a in (-40, 0, 40, 140, 180, 220)], dict(a=90, w=1.7, h=2.6)]
-HGONE = [(0, 360, .70, 1.), (-10, 118, .0, 1.), (118, 175, .34, 1.), (-52, -10, .52, 1.)]
+HGONE = [(a, a+12, float(np.clip(q+.10*math.sin(a*1.7), 0, .8)) if q > .05 else 0., 1.) for a in range(-180, 180, 12) for q in [float(np.interp(a, (-180, -120, -84, -50, -14, 0, 110, 150, 180), (.62, .66, .50, .44, .18, 0, 0, .42, .62)))]]      # it fell in from the north-east: the hole's edge is ragged, its poles stand
 
 
 def ground(x, y):
@@ -101,6 +101,7 @@ def models():
     piece("HallWall", hallwall, big=True)
     piece("HallDome", lambda: K.dome(9.1, 3.5, 6.2, gone=HGONE, seed=9, thick=.16, course=.7), big=True)
     piece("HallFloor", drum_floor)
+    piece("HallHide", lambda: X.drape(1.95, 2.75, "hide", 4, 9, .46))
     for i in range(3):
         piece(f"Terrace15g{i}", lambda i=i: overgrown(K.terrace(R1, TOP-MID+.1, 0, 15, seed=10+i, moss=.6), R1, TOP-MID+.1, i, 70+i))
     piece("Terrace15", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=1))
@@ -215,6 +216,7 @@ def build():
     for i in range(6):
         S.put(f"Wire{i}", 0, 0, 0, 0, "metal rope between the towers")
     S.put("HallWall", 0, 1.2, TOP, 0, "the royal hall")
+    S.put("HallHide", 0, 1.2-7.85, TOP+2.82, 0, "a hide hung in the hall's door by those who camp there")
     S.put("HallDome", 0, 1.2, TOP, 0, "its broken dome")
     S.put("HallFloor", 0, 1.2, TOP+.06, 0, "its sounding floor")
     for i in range(14):
@@ -293,9 +295,9 @@ def house(S):
             R.stand("rug", p, "dressing", .2, -.75, 90, why)
         else:
             R.by_wall(f"jar{j}", p, "store", 3.3, a, why)
-    R.goods("supper", "table", "household", "bowls, spoons and a loaf gone hard, set for three", "bowl|bowl|beaker|dish|ladle|food bread a", "full")
-    R.goods("high", "shelf1", "household", "glazed bowls and a skull somebody set among them", "glazed bowl|glazed pot|skull|bottle|crock|ewer", "full")
-    R.goods("low", "shelf0", "household", "a drum, a bone flute and clay pots", "drum|saxhleel bone flute|crock|pot|bowl|beaker", "full")
+    R.goods("supper", "table", "household", "bowls, spoons and a loaf gone hard, set for three", "bowl|bowl|beaker|dish|ladle|food bread a|beaker|bowl|candle", "full")
+    R.goods("high", "shelf1", "household", "glazed bowls and a skull somebody set among them", "glazed bowl|glazed pot|skull|bottle|crock|ewer|glazed pot|glazed bowl|bottle|kothringi burial mask|crock", "full")
+    R.goods("low", "shelf0", "household", "a drum, a bone flute and clay pots", "drum|saxhleel bone flute|crock|pot|bowl|beaker|pot|crock|bowl|dish|pot", "full")
     R.goods("left", "bunk0", "household", "bones and a silver necklace where she lay", "skull|gold necklace|cloak", "some")
     R.goods("right", "bunk1", "household", "a cloak folded for a pillow, a burial mask on it", "cloak|kothringi burial mask|cushion", "some")
     R.goods("bench", "benchtop", "tools", "beads half strung, and the maker's knife", "gem garnet|gem amethyst|iron dagger", "few")

@@ -32,7 +32,9 @@ PIECES, META, SCENES = {}, {}, {}
 
 
 def held(name):
-    """The id of a held loose thing by its name, the game's own first."""
+    """The id of a held loose thing by its name, the game's own first. "book: TITLE" is that book."""
+    if name.startswith("book: "):
+        return next(r["id"] for r in map(json.loads, (HERE.parents[1]/"kits/core/furnish/books.jsonl").open(encoding="utf-8")) if r["title"].lower() == name[6:].lower())
     got = [k for k, v in HELD.items() if v["name"].lower() == name.lower()] or [r["id"] for r in MEASURES if r["name"].lower() == name.lower() and r["kind"] not in ("fixed", "container", "furniture")]
     if not got:
         raise KeyError(f"nothing held is called {name}")

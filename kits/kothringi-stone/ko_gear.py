@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from ko_base import (CLAY, COPPER, FIELD, IRON, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
+from ko_base import (CLAY, COPPER, FIELD, IRON, LAMP, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
 import ko_metal as T
 import ko_stone as K
 from lite import cover
@@ -21,11 +21,14 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     A = np.linspace(0, math.tau, 13)
     P = np.array([[(q*math.cos(a), q*math.sin(a), z+.02*wave(np.array([q*math.cos(a), q*math.sin(a), 0.]), .2, seed)) for a in A] for q, z in ((r*.92, .04), (r*.5, .08), (0., .10))])
     m.grid(CLAY, P, P[..., :2]/4, .10 if not cold else .32)
-    if not cold:                                             # what burns: four billets laid to one middle, charred at their ends
-        for i in range(5):
-            a = i*math.tau/5+.4*g.random()
-            d = np.array([math.cos(a), math.sin(a), 0])
-            craft.member(m, d*.05+[0, 0, .19+.03*(i % 2)], d*r*.78+[0, 0, .11], .095, .085, TIMBER, "beam0", arris=.02, seed=i, col=.34)
+    if not cold:                                             # what burns: round billets laid to one middle, charred to their hearts, on a bed of coals
+        import ko_green
+        for i in range(7):
+            a = i*math.tau/7+.4*g.random()
+            d, e = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+            ko_green.limb(m, [d*.03+[0, 0, .20+.035*(i % 3)], d*r*.42+e*.02*(i % 2)+[0, 0, .16+.02*(i % 3)], d*r*g.uniform(.72, .86)+[0, 0, .11]], .052, .040, i+seed, 7, (.36, .30, .25))
+        heap(m, (0, 0, .07), r*.66, .07, 34, g, (.05, .11), mat=CLAY, bevel=.02, col=(.17, .13, .12))
+        stones(m, [cuboid((r*.5*q*math.cos(b), r*.5*q*math.sin(b), .10), tuple(g.uniform(.05, .09, 3)), b) for q, b in zip(g.uniform(.1, 1, 12), g.uniform(0, 6.3, 12))], LAMP, (1., .50, .20), .012, .008, g)
     else:                                                    # what went out five hundred years ago: ends of billets in a heap of ash
         for i in range(4):
             a = i*1.7+g.random()
@@ -160,7 +163,11 @@ def forge(seed=0, top=3.5):
     P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, top))])
     v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
     U = np.array([[(i*.16, v0+(v1-v0)*j/3) for i in range(10)] for j in range(4)])
-    m.grid("KoMetal", P, U, (.92, 1., .94))
+    m.grid("KoMetal", P, U, (.66, .60, .50))
+    for q, z in ((1.025, 1.74), (.705, 2.06), (.305, 2.63), (.25, top-.5)):               # hoops where its sheets lap, and the rivets that hold them
+        L_ = [np.array([q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a) if z < 3 else 0)]) for a in np.linspace(-.15, math.pi+.15, 14)]
+        T.wire(m, L_, .020, col=(.62, .56, .46))
+        stones(m, [cuboid(p*[1.01, 1.01, 1]+[0, 0, -.055], (.034, .034, .034), 0) for p in L_], IRON.mat, .8, .012, .001, g)
     m.grid("KoMetal", P*[.97, .97, 1], U, .5, back=True)
     for s in (-1, 1):
         craft.member(m, (s*.98, .05, .8), (s*.98, .05, 1.78), .07, .07, IRON, "bar", arris=.006)
@@ -178,16 +185,17 @@ def moulds(n=9, wide=3.2, seed=0):
         x, y = -wide/2+wide*(i % 5+.5)/5+g.uniform(-.08, .08), (i//5)*1.0+g.uniform(-.1, .1)
         L, r, yaw = g.uniform(.6, 1.), g.uniform(.10, .15), math.pi/2+g.uniform(-.2, .2)
         op = False                                           # each is bound shut on its casting: a bar lying in an open one would look like a thing to take
-        A = np.linspace(0, math.pi, 7)
+        A = np.linspace(-.35, math.pi+.35, 9)
         d, q = np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([-math.sin(yaw), math.cos(yaw), 0])
         c = np.array([x, y, 0.])
         c0 = np.array([.80, .60, .46])*g.uniform(.7, 1.)
         P = np.array([[c+d*s*L/2+q*r*math.cos(a)+[0, 0, r*(.35+math.sin(a)*(.35 if op else 1.))] for a in A] for s in (-1, -.94, .94, 1)])
         P[[0, 3]] = P[[0, 3]]*.0+(c+d*np.array([-1, 1])[:, None]*L/2)[:, None]+(P[[0, 3]]-(c+d*np.array([-1, 1])[:, None]*L/2)[:, None])*.82
-        m.grid(CLAY, P, np.stack(np.broadcast_arrays(np.arange(7)*.02, np.arange(4)[:, None]*.08), -1)[..., ::-1], c0)
+        m.grid(CLAY, P, np.stack(np.broadcast_arrays(np.arange(9)*.02, np.arange(4)[:, None]*.08), -1)[..., ::-1], c0)
         for s, k in ((-1, 0), (1, 3)):
             pts = list(P[k])
-            m.poly(CLAY, pts if s > 0 else pts[::-1], None, c0*.6)
+            m.poly(CLAY, pts, None, c0*.6)
+            m.poly(CLAY, pts[::-1], None, c0*.6)
         for s in (-1, 1):
             m.quad(CLAY, *([c+q*s*r-d*L/2, c+q*s*r+d*L/2, c+q*s*r+d*L/2+[0, 0, r*.36], c+q*s*r-d*L/2+[0, 0, r*.36]] if s < 0 else [c+q*s*r+d*L/2, c+q*s*r-d*L/2, c+q*s*r-d*L/2+[0, 0, r*.36], c+q*s*r+d*L/2+[0, 0, r*.36]]), None, c0*.8)
         if op:
@@ -201,7 +209,7 @@ def prop(h, w, seed=0, chimes=True):
     for s in (-1, 1):
         P = [np.array([s*w/2+g.uniform(-.08, .08)*(0 < t < 1), g.uniform(-.06, .06), h*t-.05*(t == 0)]) for t in (0, .35, .7, 1.)]
         for a, b in zip(P, P[1:]):
-            craft.member(m, a, b, .21, .19, TIMBER, "beam0", arris=.03, seed=seed)
+            craft.member(m, a-(b-a)*.06, b+(b-a)*.06*(b[2] < h-.1), .21, .19, TIMBER, "beam0", arris=.03, seed=seed)
         stones(m, [cuboid((s*w/2, 0, -.06), (.5, .46, .14), g.uniform(0, 1))], STONE, .8, .035, .015, g)
         m.solid((s*w/2, 0, h/2), (.24, .22, h))
     craft.member(m, (-w/2-.35, 0, h+.09), (w/2+.3, .03, h+.09+g.uniform(-.06, .06)), .24, .20, TIMBER, "beam1", arris=.03, seed=seed)

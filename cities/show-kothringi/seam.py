@@ -150,7 +150,7 @@ def models():
     piece("FrontHigh", lambda: housefront(*LEDGES[2], 6, 1.1, -1.4), big=True)
     piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
     piece("Ledge", ledge, big=True)
-    piece("Forge", lambda: G.forge(3, GAP+.35)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("KilnCold", lambda: K.kiln(.9, 5))
+    piece("Forge", lambda: G.forge(3, GAP+1.0)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("KilnCold", lambda: K.kiln(.9, 5))
     piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
     piece("Props", lambda: props(), big=True); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
     piece("Slag", slag); piece("WayYard", lambda: K.way([(-8.5, -34), (-6.5, -24), (-1.2, -17.5), (.4, -12), (-3.2, -7.2), (-8.6, -4.4)], 2.4, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 8, ragged=.7)); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))
@@ -228,6 +228,9 @@ def ledge():
         L = n*.33
         x1 = xb-(wb+1.4)/2+.15
         m.add(st, (x1-L+.0, -2.55, za), -math.pi/2+math.pi*0) if False else m.add(st, (x1-L, -2.75, za), -math.pi/2)
+        for q in np.linspace(.15, L-.15, 5):                  # a rail of wire up the open side
+            craft.member(m, (x1-L+q, -3.30, za+q/L*(zb-za)+.05), (x1-L+q, -3.30, za+q/L*(zb-za)+1.15), .05, .05, IRON, "bar", arris=0)
+        T.wire(m, [(x1-L+.15, -3.30, za+1.12), (x1-L/2, -3.30, (za+zb)/2+1.08), (x1-.15, -3.30, zb+1.12)], .020)
         w = K.wall(L, 1, .6, seed=n, moss=.2, cap=False, side="out", top=lambda s, L=L, za=za, zb=zb: np.maximum(.3, za-.15+(np.asarray(s)+L/2)/L*(zb-za)))
         m.add(w, (x1-L/2, -3.30, 0))
         m.solid((x1-L-.7, -2.4, za-.13), (1.6, 2.2, .28))
@@ -298,9 +301,9 @@ def build():
     for i, q in enumerate(((-1.4, -12.6, 5.3), (-7.9, -10.2, 3.5))):
         S.fire(f"smoke{i}", "smoke", (q[0], q[1], BASE+q[2]), None, ("Chimney5", "Chimney3")[i], what="the kilns' smoke")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
-    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]-.2, -1.25, LEDGES[1][1]+2.40))):
-        k = "LampR" if i < 2 else "LampA"
-        piece("LampR", lamparm); piece("LampA", lambda: T.lamp(4, .9)[0])
+    for i, (px, py, pz) in enumerate(((LEDGES[0][0]-1.75, -.62, LEDGES[0][1]+2.25), (LEDGES[2][0]+2.1, -.62, LEDGES[2][1]+2.25))):          # one beside each door, clear of the forge's own light
+        k = "LampArm" if i < 2 else "LampA"
+        piece("LampArm", lamparm); piece("LampA", lambda: T.lamp(4, .9)[0])
         S.put(k, px, py, BASE+pz+.1, 0, "a lamp"); S.fire(f"lamp{i}", "candle", (px, py, BASE+pz-.75), None, k, what="a lamp by a door")
     S.views = {"from the turf": ((-7, -25, 2.6), (1, 0, 5.6), 24), "the casting yard": ((10.4, -16.2, 2.6), (0, -7.6, 2.5), 24), "up the street": ((-10.6, -4.6, 3.0), (1.5, -.6, 5.2), 22), "at the forge": ((-3.6, -2.0, BASE+3.4+1.7), (.9, 2.2, BASE+3.4+1.0), 20), "the chimes": ((7.2, -12.4, 2.5), (13, -7, 2.5), 26), "from the air": ((-24, -24, 19), (0, -3, 4.5), 30), "the mine's mouth": ((-9.6, -6.4, 2.5), (-13.2, 0, 2.0), 26)}
     clear = [(0, -7.5, 9.0), (-7, -25, 3), (-13, -3, 3.), (12.2, -8.2, 3), (7.4, -6.6, 3)]
@@ -391,12 +394,12 @@ def house(S):
     piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
     R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.45, .88, -math.pi/2, (1.7, .6, .8), True)
     R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.62, light=True, why="supper"))
-    R.put("LampR", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
+    R.put("LampArm", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
     R.lights.append(dict(id="win", kind="daylight", at=[1.5, .35, 1.6], radius=4.5, strength=.8, colour=[1., .72, .48], shadow=True, fixture="the window"))
     R.spot("bunktop", "top", 2.14, 1.6, .50, math.pi/2, (1.9, .8, 1.), True)
     for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -.35, 3.75, 0, "his nephew's", dict(user="the nephew")), ("small chest", "container", -2.15, 2.05, 0, "silver for the chimes, and his master's marks", dict(owner="the chime-founder", contents="household", lock=2, must=True)), ("stool", "seat", -1.45, 3.4, 0, "at the bench", dict(user="the chime-founder")), ("stool", "seat", -.15, 1.9, 60, "by the fire", dict(user="the nephew")), ("wide jar", "store", -2.2, .65, 0, "rice", {}), ("tall jar", "store", 1.95, .62, 90, "water", {}), ("wicker basket", "store", 1.9, 3.0, 180, "beads", {}), ("tied sack", "store", 1.2, .72, 90, "charcoal", {}), ("rush rug", "dressing", -.8, 1.5, 90, "red and yellow", {}))):
         R.stand(f"h{i}", p, r, x, y, a, why, **k)
-    R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl|tong|wax|candle|crock|ingot silver", "full"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish|pot|ewer|beaker|bowl|crock", "full"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book|glazed bowl|bottle|crock", "full"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
+    R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl|tong|wax|candle|crock|ingot silver", "full"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish|pot|ewer|beaker|bowl|crock", "full"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book: Chimes of Silver|book: Songs of the Stone-Nest People|glazed bowl|bottle|crock", "full"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
     R.gives = [dict(kind="service", what="teaches smithing at the forge"), dict(kind="treasure", what="his chest")]
     R.left += [dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, hung and shelved where it is flat") for q in "nesw"]
     R.view("from the door", (-.7, .5, 1.7), (.4, 4.2, 1.1), 15); R.view("from the back", (-1.0, 4.3, 1.75), (1.3, .6, 1.0), 15)
@@ -412,6 +415,12 @@ def founderdress():
     for i in range(6):
         T.wire(m, [(.55+.13*i, 3.50, 2.35), (.55+.13*i, 3.50, 2.16-.0*i)], .005, sides=3)
         T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .022, i+3)
+    DR.straw(m, (-.6, 2.4, .02), 1.4, .8, 60, 3)
+    for i in range(7):                                       # and a row of small ones over the bench
+        x, y, z = -2.55, .2+.24*i, 2.0-.06*(i % 3)
+        T.wire(m, [(x, y, 2.42), (x, y, z)], .006, sides=3)
+        m.add(T.bell(.055+.008*i, clapper=False), (x, y, z))
+    craft.member(m, (-2.55, .05, 2.43), (-2.55, 1.8, 2.43), .05, .05, TIMBER, "beam0", arris=.008)
     for i in range(5):                                       # bells he has cast this month, hung by their crowns from the prop's lintel to be heard
         x, z = -1.35+.24*i, 1.86-.05*(i % 2)
         T.wire(m, [(x, 3.42, 2.36), (x, 3.42, z)], .007, sides=3)
@@ -483,9 +492,6 @@ def mine(S):
             n = np.array([-math.sin(y), math.cos(y)])*sd*g_.uniform(1.02, 1.34)
             r = g_.uniform(.10, .30)
             stones(w, [cuboid((*(q[:2]+n), -.06), (r*1.4, r, r*.8), g_.uniform(0, 3), lean=(g_.uniform(-.05, .05), 0), top=.8)], ROCK, g_.uniform(.55, .85), .05, .03, g_)
-    for i, s in enumerate((5.6, 16.6)):
-        q, y = A.frame(s)
-        L_.hanging(w, [q+[0, 0, 2.55]], (.3, .8), .022, i, 4)
     q, y = A.frame(6.0)
     piece("MineDress", w, big=True); R.put("MineDress")
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]

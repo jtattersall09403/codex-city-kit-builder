@@ -126,7 +126,8 @@ def curtain(w, h, n=None, seed=0, torn=0.):
     """A curtain of bead strings hung from a wire along x, the wire at z = 0. torn: the share of strings that have lost their lower half."""
     m, g = Mesh(), np.random.default_rng(seed)
     n = n or max(3, round(w/.16))
-    wire(m, [(-w/2, 0, 0), (0, 0, -.03), (w/2, 0, 0)], .014)
+    craft.member(m, (-w/2-.12, 0, .035), (w/2+.12, 0, .035), .05, .05, TIMBER, "beam0", arris=.008)
+    wire(m, [(-w/2, 0, .005), (0, 0, -.01), (w/2, 0, .005)], .014)
     for i in range(n):
         x = -w/2+w*(i+.5)/n
         k = h*g.uniform(.86, 1.)*(g.uniform(.25, .6) if g.random() < torn else 1.)
