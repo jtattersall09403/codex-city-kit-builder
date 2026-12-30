@@ -75,7 +75,7 @@ def towers():
 
 s.info=dict(title="The sea tombs",peoples=["velothi"],review=True,radius=59,start=(0,-43,1.63,0),
             line="Each lord built beyond his father’s grave. His door meets the last roof. The last lord never closed the crown.",
-            stands_for=["bala-karag","ald-sethan","virtluush"],covers=[r[0] for r in requirements.R if len(r)>1 and "sea" in r[3].split()])
+            stands_for=["bala-karag","velothi-ruin-28-m82","virtluush"],covers=[r[0] for r in requirements.R if len(r)>1 and "sea" in r[3].split()])
 s.hour="dusk"
 s.hours={"from the water":"day","the catchers":"day"}
 s.views={"from the water":((34,1,2.2),(0,12,10),21),"the catchers":((-.65,-19.7,3.29),(-4.1,-14.7,2.65),16),
