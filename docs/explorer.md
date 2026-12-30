@@ -1,6 +1,6 @@
 # The explorer: your review scenes, walked in a browser
 
-`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to eight pictures. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
+`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to twelve pictures, in the order of its `views`. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
 
 ```
 python tools/explore.py show-<lane> --pictures --walk      # pack, draw, open every door both ways: about a minute a scene
@@ -9,7 +9,7 @@ python tools/explore.py show-<lane> --drawn --pictures     # draw again without 
 python -m http.server                                      # then open viewer/explorer/try.html?at=/work/explore/show-<lane>/weir-house/
 ```
 
-It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed.
+It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed. The first view is the scene's picture on the owner's page, so put the one that shows most of it first, and of the rest those he should see before the thirteenth. Pictures with the game's own furniture are drawn on our side from the views that have a `room`, three a room: give each room at least two.
 
 ## What it reads
 
@@ -23,6 +23,8 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 | `draft/fires.json`, `lights.json`, and `fires`, `lights`, `windows` of a room | All the light. A light row with `strength` gives it as a number about 1; one of the kind `daylight` goes down with the sun |
 | `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
 | `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist`. The land's `height` is rows of y, then x, on a grid of one metre: on a wider one a bank fills the mouth of a tunnel, and pokes through a wall cut into it. Trees and ferns round a scene that belong to the show and not to the kit are rows of `plants.json` marked `"setting": true` |
+
+The ground is packed on the grid you give: one metre, or a bank fills the mouth of a tunnel in it. Each row of a room's `refs` has `mesh`, `position` and `yaw`, or the room is drawn empty.
 
 More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
 
