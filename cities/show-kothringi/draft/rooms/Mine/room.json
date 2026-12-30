@@ -1,0 +1,644 @@
+{
+ "shell": "Mine",
+ "slot": "show-kothringi/Mine",
+ "scene": "seam",
+ "title": "The old mine",
+ "about": "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the dead miners",
+ "built": {
+  "by": "Kothringi",
+  "holder": "the dead miners"
+ },
+ "gives": [
+  {
+   "kind": "goods",
+   "what": "copper and tin to dig"
+  },
+  {
+   "kind": "treasure",
+   "what": "the miners' chest behind the clay wall"
+  }
+ ],
+ "arrival": [
+  0.0,
+  1.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "seam/mine/in",
+   "base": "ARGKoDark",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "seam/mine/out",
+   "to": "seam",
+   "position": [
+    0.0,
+    -0.05,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.7,
+    2.3
+   ],
+   "says": "out to the casting yard"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -8.276,
+   -0.2,
+   -0.418
+  ],
+  "hi": [
+   19.574,
+   21.91,
+   3.2
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.5,
+    0.5,
+    0.0
+   ],
+   "hi": [
+    14.0,
+    22.0,
+    2.6
+   ],
+   "floor": 360.6,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "coming in": [
+   [
+    0.1,
+    0.8,
+    1.7
+   ],
+   [
+    0.3,
+    9.0,
+    1.2
+   ],
+   18
+  ],
+  "where it forks": [
+   [
+    0.9,
+    8.6,
+    1.7
+   ],
+   [
+    2.2,
+    13.5,
+    1.2
+   ],
+   15
+  ],
+  "the clay wall": [
+   [
+    10.399999999999997,
+    15.7,
+    1.65
+   ],
+   [
+    14.0,
+    15.5,
+    1.25
+   ],
+   22
+  ],
+  "behind the wall": [
+   [
+    14.7,
+    15.6,
+    1.6
+   ],
+   [
+    18.4,
+    15.4,
+    0.7
+   ],
+   16
+  ],
+  "the working face": [
+   [
+    0.045777961653670984,
+    13.577677865690086,
+    1.7
+   ],
+   [
+    -6.5,
+    21.0,
+    1.1
+   ],
+   18
+  ]
+ },
+ "reserves": [
+  {
+   "role": "store",
+   "id": "m0",
+   "position": [
+    -0.867,
+    2.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m1",
+   "position": [
+    -0.777,
+    6.522,
+    0.0,
+    -1.7166
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m2",
+   "position": [
+    1.97,
+    8.988,
+    0.0,
+    1.1078
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "m3",
+   "position": [
+    0.79,
+    6.112,
+    0.0,
+    1.4551
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m4",
+   "position": [
+    -1.935,
+    14.011,
+    0.0,
+    -0.6949
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m5",
+   "position": [
+    -3.614,
+    15.912,
+    0.0,
+    -0.8727
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m6",
+   "position": [
+    3.718,
+    11.71,
+    0.0,
+    0.7108
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "m7",
+   "position": [
+    9.007,
+    14.564,
+    0.0,
+    1.7279
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "chest",
+   "position": [
+    17.6,
+    14.5,
+    0.0,
+    1.2217
+   ],
+   "extent": [
+    1.155,
+    0.654,
+    0.625
+   ],
+   "built": false
+  }
+ ],
+ "fires": [
+  {
+   "id": "t0",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    -1.18,
+    3.2,
+    1.65
+   ],
+   "light": true,
+   "why": "the founder's own"
+  },
+  {
+   "id": "t1",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    2.685224084945346,
+    9.732077985537702,
+    1.65
+   ],
+   "light": true,
+   "why": "the founder's own"
+  },
+  {
+   "id": "t2",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    -3.8530270428662905,
+    15.432121467043393,
+    1.65
+   ],
+   "light": true,
+   "why": "the founder's own"
+  },
+  {
+   "id": "t3",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    8.536128474293758,
+    14.466396896033189,
+    0.06
+   ],
+   "light": true,
+   "why": "for those behind the wall"
+  }
+ ],
+ "lights": [
+  {
+   "id": "day",
+   "kind": "daylight",
+   "at": [
+    0,
+    0.9,
+    1.7
+   ],
+   "radius": 5.0,
+   "strength": 0.8,
+   "colour": [
+    1.0,
+    0.75,
+    0.52
+   ],
+   "shadow": true,
+   "fixture": "the mine's mouth"
+  },
+  {
+   "id": "behind",
+   "kind": "glow",
+   "at": [
+    16.6,
+    15.5,
+    2.2
+   ],
+   "radius": 4.0,
+   "strength": 0.6,
+   "colour": [
+    0.55,
+    0.85,
+    0.75
+   ],
+   "shadow": false,
+   "fixture": "fungus on the graves"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.045,
+  "colour": [
+   0.86,
+   0.95,
+   1.0
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/Mine/0-MineA",
+   "mesh": "ARGKoMineA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/1-MineB",
+   "mesh": "ARGKoMineB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/2-MineMouth",
+   "mesh": "ARGKoMineMouth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "yaw": 3.1416,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/3-MineEnd",
+   "mesh": "ARGKoMineEnd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    16.35,
+    15.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/4-ClayWall",
+   "mesh": "ARGKoClayWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.75,
+    15.5,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/5-MineFace",
+   "mesh": "ARGKoMineFace",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.5,
+    21.0,
+    0.0
+   ],
+   "yaw": 0.6288,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/6-PropM2",
+   "mesh": "ARGKoPropM2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/7-PropM",
+   "mesh": "ARGKoPropM",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "yaw": -0.0038,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/8-PropM2",
+   "mesh": "ARGKoPropM2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.359,
+    7.561,
+    0.0
+   ],
+   "yaw": -0.3267,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/9-PropM",
+   "mesh": "ARGKoPropM",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.975,
+    12.938,
+    0.0
+   ],
+   "yaw": -0.9849,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/10-PropM2",
+   "mesh": "ARGKoPropM2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.943,
+    15.241,
+    0.0
+   ],
+   "yaw": -1.2635,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/11-PropM",
+   "mesh": "ARGKoPropM",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.273,
+    13.819,
+    0.0
+   ],
+   "yaw": 0.9189,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/12-PropM",
+   "mesh": "ARGKoPropM",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.815,
+    17.308,
+    0.0
+   ],
+   "yaw": 0.643,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/13-OreVein",
+   "mesh": "ARGKoOreVein",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.72,
+    5.174,
+    0.95
+   ],
+   "yaw": -1.5861,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/14-OreVein",
+   "mesh": "ARGKoOreVein",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.211,
+    17.197,
+    0.95
+   ],
+   "yaw": 0.0616,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/15-OreVein",
+   "mesh": "ARGKoOreVein",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.186,
+    16.817,
+    0.95
+   ],
+   "yaw": -0.7969,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/16-Grave",
+   "mesh": "ARGKoGrave",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    17.1,
+    16.4,
+    0.0
+   ],
+   "yaw": 0.6,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  }
+ ]
+}

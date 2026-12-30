@@ -1,0 +1,19 @@
+{"room": "RoyalHall", "kind": "ring", "whose": "the robbers", "about": "a great round hall over a hollow, half its dome fallen in, with five robbers camped before a door of chimes", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "bed0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed0"}, "user": "a robber", "why": "a robber sleeps with their feet to the fire", "pose": [-3.6, -1.4, 0.0, 3.4907], "form": "ware:ReedPallet"},
+  {"id": "bed1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed1"}, "user": "a robber", "why": "a robber sleeps with their feet to the fire", "pose": [-3.7, 1.4, 0.0, 2.7925], "form": "ware:ReedPallet"},
+  {"id": "bed2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed2"}, "user": "a robber", "why": "a robber sleeps with their feet to the fire", "pose": [3.7, -1.0, 0.0, 5.9341], "form": "ware:ReedPallet"},
+  {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "chest"}, "must": true, "owner": "the robbers", "contents": "loot", "lock": 2, "why": "what they have found so far, under the leader's eye", "pose": [2.3, 5.2, 0.0, 5.9341], "form": "ware:OakChestStore"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"fills": "table"}, "why": "carried up from a house to lay the finds on", "pose": [1.9, -3.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool"}, "why": "by the fire", "pose": [1.5, 2.6, 0.0, 2.618], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "stool2", "piece": "stool", "role": "seat", "put": {"fills": "stool2"}, "why": "by the fire", "pose": [-1.5, 2.5, 0.0, 3.6652], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "crate1", "piece": "crate", "role": "store", "put": {"fills": "crate1"}, "why": "food for a week", "pose": [-5.1, 3.4, 0.0, 1.0472], "form": "ware:OpenCrate"},
+  {"id": "crate2", "piece": "crate", "role": "store", "put": {"fills": "crate2"}, "why": "lamp oil and rope", "pose": [5.4, 1.4, 0.0, 4.7124], "form": "ware:OpenCrate"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack"}, "why": "bronze, tied up to carry", "pose": [4.7, 3.2, 0.0, 5.236], "form": "ware:TiedSack"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar"}, "why": "water from the well below", "pose": [-5.4, 2.4, 0.0, 1.5708], "form": "ware:OilJar"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "rope"}, "why": "for the shaft beyond the door", "pose": [4.6, -3.6, 0.0, 4.0143], "form": "ware:RopeCoil"},
+  {"id": "wood", "piece": "short firewood", "role": "store", "put": {"fills": "wood"}, "why": "roof poles, broken up to burn", "pose": [-2.6, -4.9, 0.0, 2.618], "form": "ware:SplitLogsShort"},
+  {"id": "finds", "role": "goods", "put": {"on": "table"}, "goods": "offerings", "owner": "the robbers", "amount": "some", "items": ["Here There Be Monsters - Curse of Cipactli.esp:5A996D", "Skyrim.esm:05ACE3", "Skyrim.esm:01397E", "King of the Murkmire.esp:19DFC8"], "why": "a burial mask, a silver bar and a dagger, laid out to be valued"},
+  {"id": "supper", "role": "goods", "put": {"on": "chest"}, "goods": "kitchen", "owner": "the robbers", "amount": "few", "items": ["Skyrim.esm:065C97", "Skyrim.esm:034C5E", "Skyrim.esm:03199A"], "why": "bread, ale and a bowl"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the floor sounds underfoot: a clear way from the door to the fire and on to the door of chimes"}]}

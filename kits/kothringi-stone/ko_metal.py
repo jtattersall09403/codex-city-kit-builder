@@ -1,0 +1,228 @@
+"""Metal of the Kothringi: rope of twisted wire, chimes, bells, bead strings, decks that hang, lamps, and doors that sound."""
+import math
+
+import numpy as np
+
+from ko_base import BEAD, COPPER, IRON, METAL, NEW, STONE, TIMBER, Mesh, craft, cuboid, stones, turn  # noqa: F401
+from lite import cover
+
+LENGTHS = (.35, .55, .8, 1.15, 1.6, 2.2)            # a chime's six lengths
+WIRE = craft.Stock(METAL, {"rope": COPPER.rows["plate"]}, 2.)
+
+
+def span(a, b, sag=.0, n=10):
+    """Points of a rope from a to b, its middle `sag` metres low."""
+    a, b, t = np.asarray(a, float), np.asarray(b, float), np.linspace(0, 1, n+1)[:, None]
+    return a+(b-a)*t-[0, 0, 1]*(4*sag*t*(1-t))
+
+
+def wire(m, path, r=.02, col=(.86, .92, .84), sides=5, strands=False):
+    """Metal rope along a path: bright-edged, green in its lay. strands: a second one wound round it, for a cable seen close."""
+    P = np.asarray(path, float)
+    craft.rope(m, P, r, WIRE, sides=sides, col=col, tail=False)
+    if strands:
+        d = np.gradient(P, axis=0)
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        s = np.arange(0, L[-1], r*5)
+        Q = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1)
+        T = np.stack([np.interp(s, L, d[:, i]) for i in range(3)], 1)
+        x = np.cross(T, [0, .3, 1.])
+        x /= np.linalg.norm(x, axis=1)[:, None]
+        y = np.cross(T, x)
+        w = s/(r*20)*math.tau
+        craft.rope(m, Q+(x*np.cos(w)[:, None]+y*np.sin(w)[:, None])*r*.7, r*.62, WIRE, sides=4, col=(1., .98, .84), tail=False)
+
+
+def tie(m, at, axis, r, n=4, rope=.02):
+    """Turns of wire round a post or a pillar where a cable is made fast."""
+    at, f = np.asarray(at, float), np.asarray(axis, float)/np.linalg.norm(axis)
+    x = np.cross(f, (.3, .1, 1.) if abs(f[2]) < .9 else (1., 0, 0))
+    x /= np.linalg.norm(x)
+    y = np.cross(f, x)
+    A = np.linspace(0, n*math.tau, n*12+1)
+    wire(m, [at+f*(a/math.tau-n/2)*rope*2.1+(x*math.cos(a)+y*math.sin(a))*(r+rope*.6) for a in A], rope)
+
+
+def tube(m, at, L, r=.028, seed=0, sides=8, tip=0.):
+    """One chime hanging from `at`: a copper tube, its foot cut slant, its mouth dark."""
+    A = np.linspace(0, math.tau, sides+1)
+    at = np.asarray(at, float)
+    top, bot = at-[0, 0, .10], at-[0, 0, .10+L]+[tip*L, 0, 0]
+    P = np.stack([np.stack([c[0]+r*np.cos(A), c[1]+r*np.sin(A), c[2]+(np.cos(A)*r*.7 if c is bot else 0*A)], -1) for c in (bot, (top+bot)/2, top)])
+    v0, v1 = COPPER.v("plate", .05), COPPER.v("plate", .95)
+    U = np.stack([np.stack([np.full(sides+1, u*L/2+seed*.37), v0+(v1-v0)*((np.arange(sides+1)/sides*.6+seed*.21) % 1)], -1) for u in (0, .5, 1)])
+    c = .82+.18*((seed*37) % 7)/6
+    m.grid(METAL, P, U, np.clip(np.array([.86, 1., .94])*c, 0, 1))
+    m.poly(METAL, P[2, :-1], [(.1, v0)]*sides, .7)
+    m.poly(METAL, P[0, :-1][::-1]+[0, 0, .012], [(.1, v0)]*sides, .10)
+    m.beam(METAL, at, top, .008, .008, .8, (v0, v0+.01))
+
+
+def cluster(n=5, L=1.1, r=.17, seed=0):
+    """A ring of chimes on one hook, with a stone clapper and its wind-tail."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    v = COPPER.v("strap", .5)
+    A = np.linspace(0, math.tau, 11)
+    ring = np.array([(r*math.cos(a), r*math.sin(a), -.34) for a in A])
+    craft.rope(m, ring, .014, WIRE, sides=4, tail=False)
+    for a in (0, math.tau/3, 2*math.tau/3):
+        m.beam(METAL, (0, 0, .03), (r*math.cos(a), r*math.sin(a), -.34), .010, .010, .8, (v, v+.01))
+    for i in range(n):
+        a = i*math.tau/n+.3
+        tube(m, (r*math.cos(a), r*math.sin(a), -.34), L*(.62+.38*i/max(n-1, 1))*g.uniform(.94, 1.05), .030+.008*g.random(), seed*5+i, tip=g.uniform(-.02, .02))
+    m.beam(METAL, (0, 0, .03), (0, 0, -.34-L*.55), .008, .008, .7, (v, v+.01))
+    stones(m, [cuboid((0, 0, -.40-L*.55), (.09, .09, .10), .4)], STONE, .8, .025, .004)
+    return m
+
+
+def rail(w, L=(.45, 1.3), n=None, seed=0, wood=True):
+    """A row of chimes under a bar, long to short, like the pipes of an organ. The bar is z = 0 and runs along x."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    n = n or max(4, round(w/.12))
+    craft.member(m, (-w/2, 0, .03), (w/2, 0, .03), .09, .10, TIMBER if wood else IRON, "beam0" if wood else "bar", arris=.008)
+    for i in range(n):
+        x = -w/2+w*(i+.5)/n
+        tube(m, (x, 0, 0), L[1]+(L[0]-L[1])*i/max(n-1, 1), .030, seed*7+i, tip=g.uniform(-.012, .012))
+    return m
+
+
+def frame(w=1.6, h=2., seed=0):
+    """A standing frame of chimes to be played: two bent posts on stone feet, a carved beam, eleven tubes, a mallet's hook."""
+    m = Mesh()
+    for s in (-1, 1):
+        stones(m, [cuboid((s*w*.5, 0, 0), (.34, .66, .18), 0, top=.9)], STONE, .9, .03, .008)
+        P = [np.array([s*(w*.5-.03*math.sin(t*3)), 0, .14+(h-.14)*t]) for t in np.linspace(0, 1, 5)]
+        for a, b in zip(P, P[1:]):
+            craft.member(m, a, b, .10, .12, TIMBER, "beam0", arris=.012)
+    craft.member(m, (-w*.62, 0, h), (w*.62, 0, h), .14, .18, TIMBER, "beam1", arris=.014)
+    for s in (-1, 1):
+        craft.hoop(m, (s*w*.5, 0, h), (1, 0, 0), .15, .19, .06, COPPER, "strap")
+    m.add(rail(w*.86, (.5, h*.68), 11, seed, False), (0, 0, h-.17))
+    m.solid((0, 0, h/2), (w*1.1, .3, h))
+    return m
+
+
+def string(m, a, b, sag=.12, gap=.11, seed=0, r=(.018, .034), wr=.007):
+    """Glass beads on a wire from a to b."""
+    from ko_stone import bead
+    g = np.random.default_rng(seed)
+    P = span(a, b, sag, 8)
+    wire(m, P, wr, sides=3)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    s = np.arange(gap/2, L[-1], gap)
+    s = s+g.uniform(-.3, .3, len(s))*gap
+    bead(m, np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1), g.uniform(*r, len(s)), g.choice(4, len(s), p=(.34, .28, .24, .14)))
+
+
+def curtain(w, h, n=None, seed=0, torn=0.):
+    """A curtain of bead strings hung from a wire along x, the wire at z = 0. torn: the share of strings that have lost their lower half."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    n = n or max(3, round(w/.16))
+    wire(m, [(-w/2, 0, 0), (0, 0, -.03), (w/2, 0, 0)], .014)
+    for i in range(n):
+        x = -w/2+w*(i+.5)/n
+        k = h*g.uniform(.86, 1.)*(g.uniform(.25, .6) if g.random() < torn else 1.)
+        string(m, (x, 0, -.02), (x+g.uniform(-.03, .03), 0, -k), 0., .13, seed*31+i)
+    return m
+
+
+def deck(L, w, sag=.25, seed=0, rails=True, gone=()):
+    """A deck of planks along x hung on two metal ropes, with rope rails and chimes at nothing: the Kothringi's street in the air. gone: planks that are missing."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    z = lambda x: -4*sag*(x/L+.5)*(.5-x/L)
+    n = round(L/.27)
+    for i in range(n):
+        if i in gone:
+            continue
+        x = -L/2+L*(i+.5)/n
+        t = (z(x+.1)-z(x-.1))/.2
+        y0, y1 = -w/2-g.uniform(.02, .12), w/2+g.uniform(.02, .12)
+        craft.member(m, (x, y0, z(x)-.03), (x, y1, z(x)-.03), L/n-.02, .055, TIMBER, f"board{int(g.integers(4))}", up=(-t, 0, 1), col=g.uniform(.74, 1.), seed=i, arris=.006)
+    X = np.linspace(-L/2, L/2, 9)
+    for y in (-w/2+.12, w/2-.12):
+        wire(m, [(x, y, z(x)-.09) for x in X], .032)
+    if rails:
+        for y in (-w/2-.02, w/2+.02):
+            wire(m, [(x, y, z(x)+.95-.10*math.sin((x/L+.5)*math.pi*3)**2) for x in np.linspace(-L/2, L/2, 13)], .018)
+            wire(m, [(x, y, z(x)+.50) for x in X], .012, sides=4)
+            for x in np.linspace(-L/2, L/2, max(3, round(L/1.5)+1)):
+                wire(m, [(x, y*.97, z(x)-.09), (x, y, z(x)+.95)], .013, sides=4)
+    k = max(2, round(L/1.6))
+    for a, b in zip(np.linspace(-L/2, L/2, k+1), np.linspace(-L/2, L/2, k+1)[1:]):
+        m.hull([(x, y, z(x)+o) for x in (a, b) for y in (-w/2, w/2) for o in (-.12, 0.)])
+        if rails:
+            for y in (-w/2, w/2):
+                m.hull([(x, y+q, z(x)+o) for x in (a, b) for q in (-.02, .02) for o in (.0, .95)])
+    return m
+
+
+def bell(r=.8, h=None, seed=0, clapper=True):
+    """A cast bell, its crown at z = 0: waisted, banded and green. r is its mouth's radius, from a hand to a house."""
+    m = Mesh()
+    h = h or r*1.75
+    prof = [(1., 0), (.97, .04), (.80, .16), (.66, .34), (.60, .58), (.55, .78), (.44, .92), (.22, .985), (.0, 1.)]
+    A = np.linspace(0, math.tau, 19)
+    v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
+    P = np.array([[(q*r*math.cos(a), q*r*math.sin(a), -h+h*z) for a in A] for q, z in prof])
+    U = np.array([[(i/18*math.tau*r/2, v0+(v1-v0)*z) for i in range(19)] for _, z in prof])
+    C = np.clip(np.array([[(.80, .98, .90)]*19 for _ in prof])*(.9+.1*wave_(P, r))[..., None], 0, 1)
+    m.grid(METAL, P, U, C)
+    I = P[:-1]*[.90, .90, 1]+[0, 0, .02]
+    m.grid(METAL, I, U[:-1], .30, back=True)
+    m.grid(METAL, np.stack([I[0], P[0]]), np.stack([U[0], U[0]+[0, .02]]), .9)
+    for z, k in ((.13, .845), (.62, .60), (.70, .585)):
+        craft.rope(m, [(k*r*math.cos(a), k*r*math.sin(a), -h+h*z) for a in A], .022*max(1, r), WIRE, sides=4, col=(1., .98, .84), tail=False)
+    for i in range(4):                      # the crown's loops
+        a = i*math.pi/2+.4
+        Q = [np.array([.17*r*math.cos(a)*math.sin(t), .17*r*math.sin(a)*math.sin(t), -.03+.24*r*(1-math.cos(t))/2*1.2]) for t in np.linspace(0.6, math.pi, 5)]
+        craft.rope(m, Q, .035*r, WIRE, sides=5, tail=False)
+    if clapper:
+        m.beam(METAL, (0, 0, -.1*h), (0, 0, -.86*h), .03*r, .03*r, .5, (v0, v0+.02))
+        m.lathe(STONE, (0, 0, -.99*h), [(0, 0), (.10*r, .03*r), (.13*r, .11*r), (.08*r, .2*r), (0, .24*r)], 8, .7)
+    m.hull([p for p in P[::3, ::3].reshape(-1, 3)])
+    return m
+
+
+def wave_(P, r):
+    from ko_base import wave
+    return wave(P, r)
+
+
+def lamp(seed=0, drop=.7):
+    """A shallow copper bowl on three wires from one ring: the flame's bed is at (0, 0, -drop+.05), .16 wide. Gives (mesh, fire row at the origin)."""
+    m = Mesh()
+    m.lathe(METAL, (0, 0, -drop), [(.0, 0), (.11, .01), (.19, .06), (.21, .10)], 12, .95)
+    m.lathe(METAL, (0, 0, -drop+.012), [(.0, 0), (.10, .01), (.18, .055), (.205, .09)], 12, .45)
+    P, U, C, N = m.parts[METAL][-1]
+    m.parts[METAL][-1] = (P[:, ::-1], U[:, ::-1], C[:, ::-1], -N[:, ::-1])
+    for a in (0, 2.09, 4.19):
+        wire(m, [(.2*math.cos(a), .2*math.sin(a), -drop+.10), (.03*math.cos(a), .03*math.sin(a), -.06), (0, 0, 0)], .006, sides=3)
+    return m, dict(kind="lamp", at=[0, 0, -drop+.05], width=.12)
+
+
+def gate(w=1.7, h=2.5, seed=0, chimes=True):
+    """A leaf of wrought copper bars with chimes hung between them: the Kothringi's door of chimes, or the gate of a tomb. Its foot is z = 0, middle x = 0."""
+    from ko_base import arch
+    m, o = Mesh(), arch(0, 0, w, h, 8)
+    pts = np.column_stack((o[:, 0], 0*o[:, 0], o[:, 1]))
+    pts = np.concatenate([pts[1:], pts[:2]])
+    for a, b in zip(pts, pts[1:]):
+        craft.member(m, a, b, .05, .07, COPPER, "bar", up=(0, 1, 0), arris=.008)
+    n = 5
+    for i in range(1, n+1):
+        x = -w/2+w*i/(n+1)
+        z = h-w/2+math.sqrt(max(0, (w/2)**2-x*x))
+        craft.member(m, (x, 0, 0), (x, 0, z), .035, .035, COPPER, "bar", arris=0)
+    for z in (.18, h*.36, h-w/2):
+        craft.member(m, (-w/2, 0, z), (w/2, 0, z), .04, .055, COPPER, "bar", arris=.006)
+    A = np.linspace(0, math.tau*1.4, 16)           # the sign, wrought in the middle
+    for k in range(3):
+        q = k*math.tau/3+.5
+        c = np.array([.17*math.cos(q), .17*math.sin(q)])
+        craft.rope(m, [(c[0]+(.03+.010*a*1.6)*math.cos(a+q), -.03, h*.60+c[1]+(.03+.010*a*1.6)*math.sin(a+q)) for a in A], .013, WIRE, sides=4, tail=False)
+    if chimes:
+        for i in range(n+1):
+            tube(m, (-w/2+w*(i+.5)/(n+1), -.05, h*.36-.02), h*.36*(.45+.35*((i*7) % 5)/4), .022, i)
+    m.solid((0, 0, h/2), (w, .10, h))
+    return m

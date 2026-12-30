@@ -1,0 +1,12 @@
+{"room": "GuardCamp", "kind": "works", "whose": "Gideon's guards", "about": "the first pair of swords, where a patrol eats its supper and tells recruits about the hall", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "k0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "k0"}, "user": "a guard", "why": "a guard's", "pose": [-2.0, 0.9, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "k1", "piece": "stool", "role": "seat", "put": {"fills": "k1"}, "user": "a guard", "why": "by the fire", "pose": [1.5, -0.5, 0.0, 0.1745], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "k2", "piece": "stool", "role": "seat", "put": {"fills": "k2"}, "user": "a guard", "why": "by the fire", "pose": [0.3, 1.7, 0.0, 3.6652], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "k3", "piece": "crate", "role": "store", "put": {"fills": "k3"}, "why": "rations", "pose": [-1.6, -1.2, 0.0, 1.5708], "form": "ware:OpenCrate"},
+  {"id": "k4", "piece": "household chest", "role": "container", "put": {"fills": "k4"}, "owner": "Gideon's guards", "contents": "household", "lock": 2, "why": "the patrol's gear", "pose": [2.5, 1.95, 0.0, 6.2832], "form": "ware:OakChestStore"},
+  {"id": "k5", "piece": "short firewood", "role": "store", "put": {"fills": "k5"}, "why": "cut this morning", "pose": [2.2, -0.9, 0.0, 4.7124], "form": "ware:SplitLogsShort"},
+  {"id": "k6", "piece": "tied sack", "role": "store", "put": {"fills": "k6"}, "why": "meal", "pose": [-2.1, -1.7, 0.0, 1.5708], "form": "ware:TiedSack"},
+  {"id": "supper", "role": "goods", "put": {"on": "k4"}, "goods": "kitchen", "owner": "Gideon's guards", "amount": "few", "items": ["Skyrim.esm:065C97", "Skyrim.esm:034C5E", "Skyrim.esm:03199A"], "why": "bread, ale and a bowl on the lid"}
+ ],
+ "left_free": [{"id": "way", "at": "zone:A", "why": "the hall's own way runs through"}]}

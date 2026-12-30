@@ -1,0 +1,9 @@
+{"room": "BeadStall", "kind": "works", "whose": "the bead-seller", "about": "rings and strings of beads under a red cloth, by the steps into the pool", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "wares", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "the bead-seller", "amount": "full", "items": ["Skyrim.esm:087834", "Aves SkyAmulet.esp:00659D", "Skyrim.esm:063B45", "Skyrim.esm:063B46", "Skyrim.esm:0877AB", "Skyrim.esm:0B9BCC"], "why": "silver and glass on a cloth: necklaces, rings, garnets"},
+  {"id": "b0", "piece": "stool", "role": "seat", "put": {"fills": "b0"}, "why": "she sits to string", "pose": [-0.327, 0.901, 0.0, 5.3964], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "b1", "piece": "small chest", "role": "container", "put": {"fills": "b1"}, "owner": "the bead-seller", "contents": "stock", "lock": 3, "why": "her silver", "pose": [0.451, 1.213, 0.0, 2.2548], "form": "ware:OakChestSmallStore"},
+  {"id": "b2", "piece": "wicker basket", "role": "store", "put": {"fills": "b2"}, "why": "beads by the measure", "pose": [-1.131, -0.012, 0.0, 2.2548], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "b3", "piece": "rush rug", "role": "dressing", "put": {"fills": "b3"}, "why": "to kneel on", "pose": [-0.806, 1.356, 0.0, 2.2548], "form": "ware:RushRug"}
+ ],
+ "left_free": [{"id": "way", "at": "zone:A", "why": "the quay's way runs past"}]}

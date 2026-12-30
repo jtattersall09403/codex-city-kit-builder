@@ -1,0 +1,265 @@
+"""The ground, the pieces, the rooms and the records of the Kothringi review scenes. A scene file places the kit's pieces and says what stands in each room;
+everything written to draft/ is written here. Metres; angles in degrees unless a name says turn (radians). Each scene has its own middle on one ground."""
+import contextlib
+import hashlib
+import importlib
+import io
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[1]/"kits/kothringi-stone")]
+from ko_base import LOOKS, Mesh, turn  # noqa: E402,F401
+from lite import fire  # noqa: E402
+
+check = importlib.import_module("furnish.check")
+U, PRE, CITY = 70., "ARGKo", "show-kothringi"
+DRAFT = HERE/"draft"
+D = math.pi/180
+HELD = json.loads((HERE.parents[1]/"kits/core/furnish/held.json").read_text(encoding="utf-8"))["things"]
+MEASURES = [json.loads(v) for v in (HERE.parents[1]/"kits/core/furnish/measures.jsonl").read_text(encoding="utf-8").splitlines()]
+_T = json.loads((HERE.parents[1]/"kits/core/furnish/table.json").read_text(encoding="utf-8"))["pieces"]
+def _size(p):
+    v = p[0] if isinstance(p, list) else p
+    return v["size"] if "size" in v else next(q["size"] for q in v["variants"])
+SIZES = {k: [max(_size(q)[i] for q in (v if isinstance(v, list) else [v])) for i in range(3)] for k, v in _T.items()}
+PIECES, META, SCENES = {}, {}, {}
+
+
+def held(name):
+    """The id of a held loose thing by its name, the game's own first."""
+    got = [k for k, v in HELD.items() if v["name"].lower() == name.lower()] or [r["id"] for r in MEASURES if r["name"].lower() == name.lower() and r["kind"] not in ("fixed", "container", "furniture")]
+    if not got:
+        raise KeyError(f"nothing held is called {name}")
+    return min(got, key=lambda k: (not k.startswith("Skyrim.esm"), k))
+
+
+def piece(key, make, **meta):
+    """One model of the kit, made once however often it is placed. make: a Mesh, or a function that gives one."""
+    if key not in PIECES:
+        m = make() if callable(make) else make
+        PIECES[key], META[key] = m, meta
+    return key
+
+
+def boxed(m, at=(0, 0, 0), a=0.):
+    """A mesh's solids as boxes, for the furnishing check: a slanting hull becomes a row of upright slices."""
+    R, at, out = turn(a), np.asarray(at, float), []
+    for b in m.boxes:
+        out.append((tuple(R @ np.array(b[:3])+at), tuple(b[3:6]), turn(b[6]+a)))
+    for h in m.hulls:
+        h = np.asarray(h, float)
+        c = h-h.mean(0)
+        w, v = np.linalg.eigh(np.cov(c[:, :2].T))
+        b = math.atan2(v[1, 1], v[0, 1])
+        q = h @ turn(b)
+        lo, hi = q.min(0), q.max(0)
+        n = max(1, math.ceil((hi[0]-lo[0])/.7)) if (hi[2]-lo[2]) > .5 or np.ptp(q[:, 2]) > .3 else 1
+        E = np.linspace(lo[0], hi[0], n+1)
+        from scipy.spatial import ConvexHull
+        try:
+            S = q[ConvexHull(q).simplices]
+        except Exception:
+            S = q[None, :3]
+        for a0, a1 in zip(E, E[1:]):
+            P = [q[(q[:, 0] >= a0-1e-6) & (q[:, 0] <= a1+1e-6)]]
+            for x in (a0, a1):
+                for i, j in ((0, 1), (1, 2), (2, 0)):
+                    p, r = S[:, i], S[:, j]
+                    k = (p[:, 0]-x)*(r[:, 0]-x) < 0
+                    if k.any():
+                        t = ((x-p[k, 0])/(r[k, 0]-p[k, 0]))[:, None]
+                        P.append(p[k]+(r[k]-p[k])*t)
+            P = np.concatenate(P)
+            if len(P) < 3:
+                continue
+            l2, h2 = P.min(0), P.max(0)
+            size = np.maximum(h2-l2, .01)
+            out.append((tuple(R @ (turn(b) @ ((l2+h2)/2))+at), tuple(size), turn(a+b)))
+    return out
+
+
+class Scene:
+    """One scene of the show: its middle, its own ground, and what stands on it."""
+    def __init__(self, name, middle, ground, **said):
+        self.name, self.o, self._g, self.said = name, np.array(middle, float), ground, said
+        self.refs, self.fires, self.plants, self.doors, self.rooms, self.spaces, self.water = [], [], [], [], {}, {}, None
+        SCENES[name] = self
+
+    def g(self, x, y):
+        return float(self._g(np.array([x], float), np.array([y], float))[0])
+
+    def put(self, key, x, y, z=None, yaw=0., what="", scale=1., door=None):
+        """A piece at a place of the scene; z None stands it on the ground."""
+        self.refs.append(dict(key=key, at=(float(x), float(y), self.g(x, y) if z is None else float(z)), yaw=float(yaw), scale=scale, what=what, door=door))
+        return self.refs[-1]
+
+    def fire(self, i, kind, at, width=None, fixture="", outside=True, **k):
+        self.fires.append(dict(id=f"{self.name}/{i}", kind=kind, at=list(map(float, at)), fixture=PRE+fixture if fixture else "built in", **({"width": width} if width else {}), **k))
+
+
+class Space:
+    """A room, or an outdoor space, in its own metres: what is built in it, its reserved spots, its furniture by relation, its loose things."""
+    def __init__(self, scene, name, title, about, kind, whose, by="Kothringi", outdoors=None, ambient=.10, tone=(1., .92, .82), tall=3.2, zone=None, exposure=.6):
+        self.s, self.name, self.title, self.about, self.kind, self.whose, self.by = scene, name, title, about, kind, whose, by
+        self.out = None if outdoors is None else np.array(outdoors, float)       # an outdoor space: its middle in the scene, x y z
+        self.refs, self.res, self.things, self.fires, self.lights, self.doors, self.left, self.people, self.views, self.gives, self.plants = [], [], [], [], [], [], [], [], {}, [], []
+        self.ambient, self.tone, self.tall, self.zone, self.exposure, self.water, self.arrival = ambient, tone, tall, zone, exposure, None, None
+        (scene.rooms if outdoors is None else scene.spaces)[name] = self
+
+    def put(self, key, x=0., y=0., z=0., yaw=0., what="", door=None):
+        self.refs.append(dict(key=key, at=(float(x), float(y), float(z)), yaw=float(yaw), scale=1., what=what, door=door))
+
+    def round(self, key, r, a, z=0., what=""):
+        """A piece made to stand against a straight wall, set against a round one of radius r at a degrees, facing the middle."""
+        self.put(key, r*math.cos(a*D), r*math.sin(a*D), z, a*D-math.pi/2, what)
+
+    def spot(self, i, role, x, y, z, turn_, size, built=False):
+        self.res.append(dict(role=role, id=i, position=[round(float(v), 3) for v in (x, y, z)]+[round(float((turn_+math.pi) % math.tau-math.pi), 4)], extent=[float(v) for v in size], built=built))
+
+    def arc(self, i, role, r, a, size, z=0., built=False, gap=.03):
+        """A spot with its back to a round wall. A straight back stands off a curve by its own sagitta."""
+        w, d = size[:2]
+        k = r-(r-math.sqrt(max(r*r-(w/2)**2, 0)))-d/2-gap
+        self.spot(i, role, k*math.cos(a*D), k*math.sin(a*D), z, a*D+math.pi/2, size, built)
+
+    def door(self, slot, x, y, z, a, w, h, to, says, kind="entry", leaf=None, partner=None):
+        """A way out whose threshold is at (x, y, z). a: degrees, the way one walks in through it."""
+        t = a*D-math.pi/2
+        arr = [x+1.05*math.cos(a*D), y+1.05*math.sin(a*D), z, t]
+        self.doors.append(dict(slot=f"{self.s.name}/{slot}", base=PRE+(leaf or "Dark"), kind=kind, leaves=1, partner=partner or f"{self.s.name}/{slot}/out", to=to, position=[x, y, z, t], arrival=arr, clear=[w, h], says=says))
+        if self.arrival is None:
+            self.arrival = arr
+        if leaf:
+            c, s = math.cos(t), math.sin(t)
+            self.put(leaf, x-c*w/2, y-s*w/2, z, t, "a door", door=f"{self.s.name}/{slot}")
+
+    # ---- furniture and goods
+    def stand(self, i, p, role, x, y, a, why, z=0., grow=.05, **k):
+        """A held piece on a reserved spot of its own true size. a: degrees, the way its front looks."""
+        w, d, h = SIZES[p]
+        self.spot(i, "berth" if role == "bed" else role, x, y, z, a*D-math.pi/2, (w+grow, d+grow, h))
+        self.it(i, p, role, why, fills=i, **k)
+
+    def by_wall(self, i, p, role, r, a, why, z=0., **k):
+        """The same with its back to a round wall of radius r, at a degrees, looking to the middle."""
+        w, d, h = SIZES[p]
+        q = r-(r-math.sqrt(max(r*r-(w/2+.03)**2, 0)))-d/2-.06
+        self.stand(i, p, role, q*math.cos(a*D), q*math.sin(a*D), a+180, why, z, **k)
+
+    def it(self, i, p, role, why, user=None, must=False, **put):
+        extra = {k: put.pop(k) for k in ("owner", "contents", "lock", "made", "fixed") if k in put}
+        self.things.append({"id": i, **({"piece": p} if p else {}), "role": role, "put": put, **({"user": user} if user else {}), **({"must": True} if must else {}), **extra, "why": why})
+
+    def goods(self, i, on, kind, why, items, amount="some", owner=None, **put):
+        w = {"wide": put.pop("wide")} if "wide" in put else {}
+        self.things.append({"id": i, "role": "goods", "put": {"on": on} if on else put, **w, "goods": kind, "owner": owner or self.whose, "amount": amount, "items": [held(n) for n in items.split("|")], "why": why})
+
+    def view(self, name, eye, look, lens=20):
+        self.views[name] = [list(map(float, eye)), list(map(float, look)), lens]
+
+    # ---- records
+    def solids(self):
+        out = []
+        for r in self.refs:
+            if not r["door"]:
+                out += boxed(PIECES[r["key"]], r["at"], r["yaw"])
+        if self.out is not None:
+            x0, y0, x1, y1 = self.zone
+            for r in self.s.refs:
+                p = np.array(r["at"])-self.out
+                if math.hypot(p[0]-(x0+x1)/2, p[1]-(y0+y1)/2) < max(x1-x0, y1-y0)+14 and not r["door"]:
+                    out += [b for b in boxed(PIECES[r["key"]], p, r["yaw"]) if x0-2 < b[0][0] < x1+2 and y0-2 < b[0][1] < y1+2 and -1.5 < b[0][2] < self.tall+1]
+            k = .5
+            for x in np.arange(x0-1.5, x1+1.6, k):
+                for y in np.arange(y0-1.5, y1+1.6, k):
+                    out.append(((x, y, self.s.g(x+self.out[0], y+self.out[1])-self.out[2]-.10), (k, k, .2), np.eye(3)))
+        return out
+
+    def world(self, p):
+        q = np.asarray(p[:3], float)+(self.out if self.out is not None else 0)
+        return [round(float(v), 1) for v in (q+[*self.s.o, 0.])*U]
+
+    def settle(self, room, solids):
+        """Free space for what stands badly: each held piece that a fault names is tried at the nearest spots round its own, and takes the first where the
+        room has fewer faults. What it finds is kept in nudges/ by the piece's own first place, so a room that has not changed asks nothing again."""
+        f = HERE/"nudges"/f"{self.name}.json"
+        f.parent.mkdir(exist_ok=True)
+        N = json.loads(f.read_text()) if f.exists() else {}
+        spots = {r["id"]: r for r in self.res if not r["built"]}
+        first = {i: list(r["position"]) for i, r in spots.items()}
+        key = lambda i: f"{self.name}/{i}/"+",".join(f"{v:.2f}" for v in first[i])
+        for i, r in spots.items():
+            if key(i) in N:
+                r["position"] = N[key(i)]
+        def faults():
+            import copy
+            got = check.check(copy.deepcopy(room), dict(room=self.name, kind=self.kind, things=copy.deepcopy(self.things), left_free=self.left), solids)[0]
+            return [(i, w) for i, w in got if "(no fault)" not in w and i != "room"]
+        now = faults()
+        budget = 60
+        for turn_ in range(2):
+            for i in list(dict.fromkeys(i for i, _ in now if i in spots)):
+                r, best = spots[i], None
+                p0 = list(r["position"])
+                for d in (.15, .3, .5, .75, 1.05):
+                    for a in range(8):
+                        if budget <= 0:
+                            break
+                        q = [p0[0]+d*math.cos(a*math.pi/4), p0[1]+d*math.sin(a*math.pi/4), p0[2], p0[3]+(0 if (a+int(d*20)) % 3 else math.pi/2)]
+                        r["position"] = [round(v, 4) for v in q]
+                        budget -= 1
+                        got = faults()
+                        if len(got) < len(now) and not any(k == i for k, _ in got):
+                            best = got
+                            break
+                    if best is not None or budget <= 0:
+                        break
+                if best is None:
+                    r["position"] = p0
+                else:
+                    now = best
+                    N[key(i)] = r["position"]
+        f.write_text(json.dumps(N, indent=0, sort_keys=True)+"\n")
+
+    def write(self, quiet=False):
+        f = DRAFT/("rooms" if self.out is None else "outdoors")/self.name
+        f.mkdir(parents=True, exist_ok=True)
+        solids = self.solids()
+        B = np.array([[*(np.array(c)-np.array(s)/2), *(np.array(c)+np.array(s)/2)] for c, s, _ in solids])
+        lo, hi = B[:, :3].min(0), B[:, 3:].max(0)
+        zone = self.zone or (lo[0]+.7, lo[1]+.7, hi[0]-.7, hi[1]-.7)
+        r3 = lambda v: [round(float(x), 3) for x in v]
+        arr = r3(self.arrival or (0, 0, 0, 0))
+        rows = [dict(id=f"{CITY}/{self.name}/{i}-{r['key']}", mesh=PRE+r["key"], type="DOOR" if r["door"] else "STAT", slot=r["door"], position=r3(r["at"]), yaw=round(r["yaw"], 4), scale=1., section=f"{CITY}/{self.name}") for i, r in enumerate(self.refs)]
+        room = dict(shell=self.name, slot=f"{CITY}/{self.name}", scene=self.s.name, title=self.title, about=self.about, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", operator=self.whose, built=dict(by=self.by, holder=self.whose),
+                    gives=self.gives, arrival=arr, doors=[{**d, "position": r3(d["position"]), "arrival": r3(d["arrival"])} for d in self.doors], bounds=dict(lo=r3(lo), hi=r3(hi)),
+                    zones=[dict(zone="A", lo=[*r3(zone[:2]), 0.], hi=[*r3(zone[2:]), self.tall], floor=round((zone[2]-zone[0])*(zone[3]-zone[1])*(.78 if self.out is None else 1), 1), headroom=min(self.tall, 3.))],
+                    uses=[], serves=[], checks={}, routes={}, walls=[], views={k: v for k, v in self.views.items()}, reserves=self.res, fires=self.fires, lights=self.lights, plants=self.plants, people=self.people, held=[],
+                    ambient=dict(level=self.ambient, colour=list(self.tone)), mostLightsAtOneSpot=6, refs=rows)
+        if self.out is not None:
+            room.update(outdoors=True, world=self.world((0, 0, 0)), doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)])
+        if self.water is not None:
+            room["water"] = self.water
+        self.settle(room, solids)
+        furnish = dict(room=self.name, kind=self.kind, whose=self.whose, about=self.about, things=self.things, left_free=self.left)
+        (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")
+        check.write_solids(f/"solids.json", solids)
+        (f/"furnish.json").write_text(json.dumps(furnish, indent=1)+"\n")
+        say = io.StringIO()
+        with contextlib.redirect_stdout(say):
+            try:
+                check.main([str(f)])
+            except SystemExit as e:
+                print(e)
+        if not quiet:
+            print("==", self.name)
+            print("\n".join(v[:260] for v in say.getvalue().strip().splitlines()[:26]))
+
+
+def stable(*k):
+    return hashlib.sha1("/".join(map(str, k)).encode()).hexdigest()[:16]

@@ -1,0 +1,7 @@
+{"room": "RingAltar", "kind": "temple", "whose": "nobody", "about": "a ring open to the sky round a flat stone, where the city's four gods were sung to", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "urn", "piece": "painted urn", "role": "store", "put": {"fills": "urn"}, "why": "ashes set down by the last mourners", "pose": [1.45, 1.0, 0.0, 6.2832], "form": "ArgonianLakeHouse.esl:000004"},
+  {"id": "urn2", "piece": "wide jar", "role": "store", "put": {"fills": "urn2"}, "why": "beads for the dead, spilled and gone", "pose": [-1.3, 1.1, 0.0, 6.2832], "form": "ware:StoreJar"},
+  {"id": "gifts", "role": "goods", "put": {"on": "altar"}, "goods": "offerings", "owner": "nobody", "amount": "few", "items": ["King of the Murkmire.esp:098ECC", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:063B45"], "why": "a bone flute, a shell and a garnet in the worn hollow"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "people stood here to sing"}]}

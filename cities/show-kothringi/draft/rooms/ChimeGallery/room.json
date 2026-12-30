@@ -1,0 +1,776 @@
+{
+ "shell": "ChimeGallery",
+ "slot": "show-kothringi/ChimeGallery",
+ "scene": "deep",
+ "title": "The chime gallery",
+ "about": "a vaulted way that winds down round a shaft hung with chimes, the singers' graves on its outer side",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the dead",
+ "built": {
+  "by": "Kothringi",
+  "holder": "the dead"
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "the robber's hidden chest"
+  },
+  {
+   "kind": "treasure",
+   "what": "the opened graves' masks"
+  }
+ ],
+ "arrival": [
+  -1.029,
+  5.516,
+  0.0,
+  -4.66
+ ],
+ "doors": [
+  {
+   "slot": "deep/gallery/top",
+   "base": "ARGKoChimeDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "hill/deep/out",
+   "to": "RoyalHall",
+   "position": [
+    0.02,
+    5.571,
+    0.0,
+    -4.66
+   ],
+   "arrival": [
+    -1.029,
+    5.516,
+    0.0,
+    -4.66
+   ],
+   "clear": [
+    1.7,
+    2.6
+   ],
+   "says": "up into the royal hall"
+  },
+  {
+   "slot": "deep/gallery/low",
+   "base": "ARGKoChimeDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "deep/cairns/in",
+   "to": "CairnHall",
+   "position": [
+    -4.835,
+    2.768,
+    -8.0,
+    -0.576
+   ],
+   "arrival": [
+    -4.263,
+    3.649,
+    -8.0,
+    -0.576
+   ],
+   "clear": [
+    1.7,
+    2.6
+   ],
+   "says": "on into the cairn hall"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.258,
+   -7.663,
+   -11.221
+  ],
+  "hi": [
+   7.272,
+   7.697,
+   3.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.0,
+    -7.0,
+    0.0
+   ],
+   "hi": [
+    7.0,
+    7.0,
+    3.0
+   ],
+   "floor": 152.9,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "coming in": [
+   [
+    -1.5772363582903532,
+    5.335966344569849,
+    1.386363517056929
+   ],
+   [
+    -5.562393581708554,
+    0.14513910712311578,
+    -0.28579609581900556
+   ],
+   18
+  ],
+  "half way down": [
+   [
+    -0.490004121197146,
+    -5.54431997216852,
+    -1.5823876312701266
+   ],
+   [
+    4.648985687990298,
+    -3.0541311480182665,
+    -3.308524442306643
+   ],
+   17
+  ],
+  "out of a window into the shaft": [
+   [
+    -2.7032017461536726,
+    -1.8928022399584523,
+    -0.88095238095238
+   ],
+   [
+    1.9659649062935802,
+    1.3765834472425107,
+    -3.78095238095238
+   ],
+   15
+  ],
+  "up the shaft": [
+   [
+    1.1886650729099075,
+    1.8512361665773724,
+    -8.4
+   ],
+   [
+    -0.8,
+    -0.5,
+    -2.0
+   ],
+   14
+  ],
+  "back up from the foot": [
+   [
+    -4.115306941465717,
+    3.7510672138622096,
+    -6.0647726377926965
+   ],
+   [
+    1.1616704121159462,
+    5.447316904249156,
+    -5.027840387124064
+   ],
+   17
+  ]
+ },
+ "reserves": [
+  {
+   "role": "store",
+   "id": "g0",
+   "position": [
+    -3.3131,
+    5.4701,
+    -0.398,
+    -1.032
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g1",
+   "position": [
+    -4.597,
+    -1.229,
+    -1.809,
+    1.8321
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "g2",
+   "position": [
+    -0.104,
+    -6.372,
+    -3.221,
+    -0.0163
+   ],
+   "extent": [
+    0.774,
+    0.537,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g3",
+   "position": [
+    4.209,
+    -2.156,
+    -4.436,
+    -2.0443
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g4",
+   "position": [
+    5.128,
+    3.819,
+    -5.651,
+    2.2109
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g5",
+   "position": [
+    -1.791,
+    5.985,
+    -6.984,
+    -2.8508
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g6",
+   "position": [
+    -2.783,
+    -3.841,
+    -2.554,
+    2.5146
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "g7",
+   "position": [
+    -3.272,
+    3.458,
+    -7.494,
+    0.7577
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "niche0",
+   "position": [
+    -6.55,
+    -2.615,
+    -1.509,
+    -1.191
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche1",
+   "position": [
+    6.095,
+    -3.561,
+    -3.946,
+    1.0421
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche2",
+   "position": [
+    4.858,
+    5.115,
+    -5.408,
+    2.3819
+   ],
+   "extent": [
+    0.78,
+    0.42,
+    0.9
+   ],
+   "built": true
+  }
+ ],
+ "fires": [
+  {
+   "id": "torch0",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    -1.8449914378647077,
+    6.433905205586209,
+    1.5952380952380951
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch1",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    -5.909713650802154,
+    -3.1423580581763852,
+    -0.34761904761904683
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch2",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    3.8406276625141804,
+    -5.484777784795047,
+    -2.195238095238094
+   ],
+   "light": true,
+   "why": "the robbers' torches mark how far they have come"
+  },
+  {
+   "id": "torch3",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    4.483175062604347,
+    4.979070330698545,
+    -4.157142857142858
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  },
+  {
+   "id": "torch4",
+   "kind": "torch",
+   "fixture": "built in",
+   "at": [
+    -4.12067989373392,
+    5.274384022200167,
+    -5.68095238095238
+   ],
+   "light": true,
+   "why": "left burning by the last who went down"
+  }
+ ],
+ "lights": [
+  {
+   "id": "day",
+   "kind": "daylight",
+   "at": [
+    0,
+    0,
+    5.2
+   ],
+   "radius": 9.0,
+   "strength": 1.5,
+   "colour": [
+    0.72,
+    0.86,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the eye of the shaft"
+  },
+  {
+   "id": "low",
+   "kind": "glow",
+   "at": [
+    0,
+    0,
+    -7.6
+   ],
+   "radius": 5.0,
+   "strength": 0.6,
+   "colour": [
+    0.35,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "the water at the foot"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.05,
+  "colour": [
+   0.72,
+   0.86,
+   1.0
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/ChimeGallery/0-Gallery0",
+   "mesh": "ARGKoGallery0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/1-Gallery1",
+   "mesh": "ARGKoGallery1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/2-Gallery2",
+   "mesh": "ARGKoGallery2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/3-Gallery3",
+   "mesh": "ARGKoGallery3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/4-Gallery4",
+   "mesh": "ARGKoGallery4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/5-Shaft",
+   "mesh": "ARGKoShaft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/6-ShaftTop",
+   "mesh": "ARGKoShaftTop",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/7-ShaftFloor",
+   "mesh": "ARGKoShaftFloor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    -9.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/8-GalleryChimes",
+   "mesh": "ARGKoGalleryChimes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/9-EndWall",
+   "mesh": "ARGKoEndWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.16,
+    5.578,
+    0.0
+   ],
+   "yaw": -1.5184,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/10-ChimeDoor",
+   "mesh": "ARGKoChimeDoor",
+   "type": "DOOR",
+   "slot": "deep/gallery/top",
+   "position": [
+    0.02,
+    5.571,
+    0.0
+   ],
+   "yaw": -4.66,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/11-EndWall",
+   "mesh": "ARGKoEndWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.911,
+    2.651,
+    -8.0
+   ],
+   "yaw": -0.576,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/12-ChimeDoor",
+   "mesh": "ARGKoChimeDoor",
+   "type": "DOOR",
+   "slot": "deep/gallery/low",
+   "position": [
+    -4.835,
+    2.768,
+    -8.0
+   ],
+   "yaw": -0.576,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/13-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.207,
+    5.364,
+    -0.398
+   ],
+   "yaw": 2.1096,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/14-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.597,
+    -1.229,
+    -1.809
+   ],
+   "yaw": 0.2613,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/15-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.104,
+    -6.372,
+    -3.221
+   ],
+   "yaw": -1.5871,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/16-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.209,
+    -2.156,
+    -4.436
+   ],
+   "yaw": 2.6681,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/17-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.128,
+    3.819,
+    -5.651
+   ],
+   "yaw": 0.6401,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/18-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.791,
+    5.985,
+    -6.984
+   ],
+   "yaw": 1.8615,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/19-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.783,
+    -3.841,
+    -2.554
+   ],
+   "yaw": 0.9438,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/20-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.272,
+    3.458,
+    -7.494
+   ],
+   "yaw": -0.8131,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  }
+ ],
+ "water": [
+  -3.9,
+  -3.9,
+  3.9,
+  3.9,
+  -10.05
+ ]
+}

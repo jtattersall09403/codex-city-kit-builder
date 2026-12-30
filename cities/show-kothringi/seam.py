@@ -1,0 +1,391 @@
+"""The street in the seam: miners took a slanting sheet of ore out of a grey cliff, and Chime-Keepers live in the gap it left. House fronts of old stone close
+the wide places one above another; an open forge glows between; a casting yard with a great bell lies at the foot. Rooms: the founder's house and the mine."""
+import math
+
+import numpy as np
+from shapely.geometry import LineString, Polygon
+
+import ko_deep as Q
+import ko_gear as G
+import ko_metal as T
+import ko_stone as K
+from ko_base import CLAY, COPPER, FIELD, IRON, METAL, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, reveal, skin, stones, tone, wave
+from lite import cover, works
+from site_ import D, Scene, Space, piece
+
+CL, CH = 34., 14.                                          # the cliff's length and height
+LEDGES = ((-7.5, .5, 5.6), (-.6, 3.4, 5.4), (6.6, 6.3, 5.4))   # each gap: its middle, its floor over the yard, its width
+GAP = 3.3
+BASE = .9
+
+
+def ground(x, y):
+    n = wave(np.stack([x, y, 0*x], -1), 5., 5)
+    z = BASE+.12*n*np.clip((np.hypot(x, y+4)-13)/5, 0, 1)
+    return np.where(y > 1.5, BASE+CH*.98, z)+np.clip((np.abs(x)-20)/18, 0, 1)*2.4*np.clip((y+8)/10, 0, 1)*np.where(y > 1.5, 0, 1)
+
+
+def seamline(x):
+    return np.interp(x, [-13, -7.5, -.6, 6.6, 13.5], [.2, .5, 3.4, 6.3, 8.9])
+
+
+def face(s, z, d=0.):
+    """The cliff's face, looking toward -y: beds and joints, leaning back as it goes up."""
+    s, z = np.broadcast_arrays(np.asarray(s, float), np.asarray(z, float))
+    p = np.stack([s, 0*s, z], -1)
+    w = wave(p*[1, 1, 1.9], 3.1, 11)
+    e = .75*wave(p, 7., 3)+.42*np.sign(w)*np.abs(w)**.55+.16*wave(p, 1.1, 8)
+    calm = np.clip((np.abs(z-seamline(s)-GAP/2)-GAP*.62)/1.1, 0, 1)
+    return np.stack([s, -e*(.25+.75*calm)+.10*z-d-.5*np.exp(-z/1.1), z], -1)
+
+
+def gapshape(x, z0, w):
+    """The outline of one emptied place in the seam, slanting as the ore lay."""
+    k = .10
+    return Polygon([(x-w/2, z0), (x+w/2, z0), (x+w/2+.2, z0+GAP*.55), (x+w/2-.5, z0+GAP+k*w*.5), (x, z0+GAP+.10), (x-w/2+.6, z0+GAP-k*w*.5), (x-w/2-.15, z0+GAP*.5)])
+
+
+def cliff():
+    m = Mesh()
+    holes = [gapshape(*q) for q in LEDGES]
+    mouth = Polygon(arch(-13., -.05, 2.2, 2.5, 8))
+    slot = Polygon([(-15.4, 4.4), (-11., 4.05), (-10.6, 4.4), (-15.2, 4.75)])
+    slot2 = Polygon([(9.9, 7.9), (15.4, 10.2), (15.2, 10.7), (9.8, 8.6)])
+    region = box(-CL/2, -.6, CL/2, CH)
+    for h in (*holes, mouth, slot, slot2):
+        region = region-h
+    def shade(P, s, z):
+        c = .70+.25*np.clip(z/2.5, 0, 1)+.14*wave(P, 2., 4)
+        g = np.exp(-((z-seamline(s)-GAP*.45)/1.5)**2)*(.75+.35*wave(P, 1.3, 9))          # the stain of the copper, along the seam and running down from it
+        g = np.clip(np.maximum(g, .7*np.exp(-np.clip(seamline(s)-z, 0, 9)/2.4)*(z < seamline(s))*np.clip(wave(P*[2.4, 1, .25], 1.4, 6)+.25, 0, 1)), 0, 1)[:, None]
+        return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
+    skin(m, ROCK, region, face, .95, tint=shade)
+    for h in holes:
+        o = np.array(h.exterior.coords)[:-1]
+        if Polygon(o).exterior.is_ccw is False:
+            o = o[::-1]
+        x0, x1, z0 = o[:, 0].min(), o[:, 0].max(), o[:, 1].min()
+        deep = lambda s, z: face(s, z)*[1, 0, 1]+[0, 5.2, 0]
+        reveal(m, ROCK, o, face, deep, np.array(.62), foot=True, inner=.35)
+        skin(m, ROCK, h, deep, 1.2, col=.4)
+        m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
+        for a in (x0-.5, x1+.5):
+            m.hull([(a+d, y, z) for d in (-.4, .4) for y in (-.6, 5.4) for z in (z0, z0+GAP)])
+    for h, dp in ((mouth, 2.4), (slot, .9), (slot2, .9)):
+        o = np.array(h.exterior.coords)[:-1]
+        if not h.exterior.is_ccw:
+            o = o[::-1]
+        deep = lambda s, z, dp=dp: face(s, z)+[0, dp, 0]
+        reveal(m, ROCK, o, face, deep, np.array(.6), foot=True, inner=.12)
+        skin(m, ROCK, h, deep, 1.2, col=.05)
+    # the turf over the top
+    f = lambda x, y: np.stack([x, y+face(x, np.full(np.shape(x), CH))[..., 1], CH+.35*wave(np.stack([x, y, 0*x], -1), 3., 2)*np.clip(y/1.5, 0, 1)+.10*y], -1)
+    skin(m, ROCK, box(-CL/2, 0, CL/2, 9), f, 1.6, tint=lambda P, s, z: np.outer(.55+.12*wave(P, 2., 1), (.62, .85, .36)))
+    for a in np.arange(-CL/2, CL/2, 2.):
+        m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in (CH-1.5, CH)])
+        if not any(abs(a+1-q[0]) < q[2]/2+1.2 for q in LEDGES) and abs(a+1+13) > 1.6:
+            m.hull([(a+d, y, z) for d in (0, 2.) for y in (-.6, 1.6) for z in (-.5, CH-1.5)])
+        elif abs(a+1+13) > 1.6:
+            q = min(LEDGES, key=lambda q: abs(q[0]-a-1))
+            if q[1] > .6:
+                m.hull([(a+d, y, z) for d in (0, 2.) for y in (-.5, 1.6) for z in (-.5, q[1]-.1)])
+            m.hull([(a+d, y, z) for d in (0, 2.) for y in (-.3, 1.6) for z in (q[1]+GAP+.2, CH-1.5)])
+    return m
+
+
+def housefront(x, z0, w, seed, doorx, winx):
+    """An old wall that closes a gap, its foot on the ledge, its head cut to the hanging rock and patched with boards and reed."""
+    m = Mesh()
+    g = gapshape(0, 0, w)
+    from shapely import affinity
+    H = 2.75
+    m.add(K.wall(w+.3, H, .55, [dict(x=doorx, w=1.05, h=2.05), dict(x=winx, w=.62, h=.72, z=1.15)], top=lambda s: H-.55+.35*np.sin(np.asarray(s)*1.7+seed), seed=seed, moss=.14, bow=.25, cap=True, ends=False))
+    X = np.linspace(-w/2-.1, w/2+.1, 7)
+    for i, (a, b) in enumerate(zip(X, X[1:])):
+        lo = H-.62+.35*math.sin((a+b)/2*1.7+seed)
+        hi = GAP+.35
+        if i % 2 == seed % 2:
+            cover.reed_wall(m, (a, -.10), (b, -.10), lo, hi-lo, NEW, seed=i, ties=(.2, .8))
+        else:
+            for j in range(4):
+                x0 = a+(b-a)*(j+.5)/4
+                craft.member(m, (x0, -.06, lo), (x0, -.06, hi-.05*(j % 2)), (b-a)/4-.012, .035, TIMBER, f"board{(i+j) % 4}", up=(0, 1, 0), seed=i*7+j, col=.78+.07*(j % 3))
+    craft.member(m, (-w/2-.1, -.2, H-.42), (w/2+.1, -.2, H-.30), .12, .14, TIMBER, "beam0", arris=.016)
+    for s in (-1, 1):
+        T.tube(m, (doorx+s*.75, -.36, 2.2), .42+.12*(s > 0), .024, seed+s+1)
+    cover.mat_over(m, [(doorx-.75, -.30, 2.42), (doorx+.75, -.30, 2.42), (doorx+.78, -1.15, 2.16), (doorx-.78, -1.15, 2.16)][::1], NEW, out=(0, -.3, 1), sag=.04, fringe=.12)
+    for s in (-1, 1):
+        craft.member(m, (doorx+s*.72, -.30, 1.75), (doorx+s*.74, -1.10, 2.13), .055, .055, TIMBER, "beam1", arris=.008)
+    return m
+
+
+def stair(n, wide, rise):
+    return K.steps(n, wide, rise, .33, seed=n, cheeks=True, moss=.12)
+
+
+def models():
+    piece("Cliff", cliff, big=True)
+    piece("FrontLow", lambda: housefront(*LEDGES[0], 3, -.9, 1.5), big=True)
+    piece("FrontHigh", lambda: housefront(*LEDGES[2], 6, 1.1, -1.4), big=True)
+    piece("DoorReedS", lambda: K.leaf(1.05, 2.03, "hide", 3))
+    piece("Ledge", ledge, big=True)
+    piece("Forge", lambda: G.forge(3)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("Kiln2", lambda: K.kiln(.9, 5))
+    piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
+    piece("Props", lambda: props()); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
+    piece("Slag", slag); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))
+    piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
+    piece("RockHeap", lambda: (lambda m: (heap(m, (0, 0, 0), 2.6, .7, 22, np.random.default_rng(8), (.4, 1.3), mat=ROCK, bevel=.12), m)[1])(Mesh()))
+
+
+def ledge():
+    """The street itself: ledges of old stone before each gap and the flights between, with a rail of wire. In the scene's metres, z 0 at the yard."""
+    m, g = Mesh(), np.random.default_rng(5)
+    C = []
+    for x, z, w in LEDGES:
+        if z < 1:
+            z0 = z
+        n = round((w+1.4)/.95)
+        for i in range(n):
+            for j in range(2):
+                C.append(cuboid((x-(w+1.4)/2+(w+1.4)*(i+.5)/n, -.55-1.0*j, z-.24), ((w+1.4)/n-.012, .99, .26+g.uniform(0, .015)), 0))
+        m.solid((x, -1.05, z-.13), (w+1.4, 2.0, .28))
+        k = K.wall(w+1.4, z-.2, .6, seed=int(z*3)+2, moss=.2, cap=False, side="out") if z > 1 else None
+        if k:
+            m.add(k, (x, -1.72, 0))
+            T.wire(m, [(x-(w+1.4)/2+.1, -1.95, z+.95), (x, -1.95, z+.90), (x+(w+1.4)/2-.1-(1.5 if x < 3 else 0), -1.95, z+.95)], .018)
+            for q in np.linspace(-(w+1.4)/2+.1, (w+1.4)/2-.1-(1.5 if x < 3 else 0), 4):
+                craft.member(m, (x+q, -1.95, z-.05), (x+q, -1.95, z+1.0), .05, .05, IRON, "bar", arris=0)
+    stones(m, C, STONE, tone(g, len(C), .74, .98), .03, .010, g)
+    for (xa, za, wa), (xb, zb, wb) in zip(((-14.2, 0., 5.6), *LEDGES), LEDGES):
+        if za == 0.:
+            continue
+        n = round((zb-za)/.20)
+        st = stair(n, 1.35, (zb-za)/n)
+        L = n*.33
+        x1 = xb-(wb+1.4)/2+.15
+        m.add(st, (x1-L+.0, -2.55, za), -math.pi/2+math.pi*0) if False else m.add(st, (x1-L, -2.75, za), -math.pi/2)
+        w = K.wall(L, 1, .6, seed=n, moss=.2, cap=False, side="out", top=lambda s, L=L, za=za, zb=zb: np.maximum(.3, za-.15+(np.asarray(s)+L/2)/L*(zb-za)))
+        m.add(w, (x1-L/2, -3.30, 0))
+        m.solid((x1-L-.7, -2.4, za-.13), (1.6, 2.2, .28))
+        stones(m, [cuboid((x1-L-.7, -2.4, za-.24), (1.7, 2.2, .26), 0)], STONE, .9, .03, .01)
+        m.add(K.wall(1.7, max(za-.2, .3), .6, seed=n+3, moss=.2, cap=False, side="out"), (x1-L-.7, -3.3, 0))
+    st = stair(3, 2.2, .17)
+    m.add(st, (-7.5-.9, -3.1, 0), 0)
+    return m
+
+
+def bellframe():
+    """Two crooked trees of timber over the pit with a beam between, the great bell's own ropes of wire over it."""
+    m = Mesh()
+    for s in (-1, 1):
+        for q in (-1, 1):
+            craft.member(m, (s*2.35, q*1.0, -.15), (s*2.25, q*.08, 4.0), .24, .24, TIMBER, "beam0", arris=.03, seed=3+q)
+            stones(m, [cuboid((s*2.35, q*1.05, -.14), (.6, .6, .22), .2)], STONE, .8, .05, .02)
+            m.hull([(s*2.35+a, q*1.0+b, z) for a in (-.14, .14) for b in (-.14, .14) for z in (-.1, 2.)])
+        craft.member(m, (s*2.31, -.75, 1.35), (s*2.31, .75, 1.35), .14, .14, TIMBER, "beam1", arris=.02)
+        T.tie(m, (s*2.25, 0, 3.95), (0, 0, 1), .22, 4, .022)
+    craft.member(m, (-2.75, 0, 4.15), (2.75, 0, 4.15), .30, .34, TIMBER, "beam1", arris=.035)
+    for x in (-.16, 0, .16):
+        T.tie(m, (x, 0, 4.15), (1, 0, 0), .24, 1, .026)
+    T.wire(m, [(0, -.05, 3.98), (0, 0, 3.55)], .04); T.wire(m, [(.06, .05, 3.98), (.02, 0, 3.55)], .04)
+    return m
+
+
+def props():
+    """A huddle of old pit props stood on the turf and hung with every chime cast this year."""
+    m, g = Mesh(), np.random.default_rng(12)
+    for i in range(6):
+        a = i*1.05+.3
+        r = .4+1.5*(i % 3)/2
+        m.add(G.prop(2.2+.5*(i % 3), 1.2+.25*(i % 2), i, True), (r*math.cos(a), r*math.sin(a), 0), a*1.7)
+    for i in range(5):
+        a = i*1.3
+        m.add(T.cluster(4, .6+.12*i, .12, i), (1.3*math.cos(a), 1.3*math.sin(a), 2.35+.1*i))
+    return m
+
+
+def slag():
+    m, g = Mesh(), np.random.default_rng(9)
+    heap(m, (0, 0, 0), 2.1, 1.1, 60, g, (.16, .5), mat=ROCK, bevel=.05, col=(.36, .52, .58))
+    A = np.linspace(0, math.tau, 15)
+    P = np.array([[(q*2.0*math.cos(a), q*2.0*math.sin(a), 1.0*(1-q)**.8+.06*math.sin(a*5)) for a in A] for q in (1.05, .7, .35, 0)])
+    m.grid(ROCK, P, P[..., :2]/6, .30)
+    return m
+
+
+def build():
+    models()
+    S = Scene("seam", (200, 200), ground, title="The street in the seam", hour="dusk")
+    S.put("Cliff", 0, 0, BASE, 0, "the cliff"); S.put("Ledge", 0, 0, BASE, 0, "the street up the seam")
+    for k, (x, z, w), dx, to in (("FrontLow", LEDGES[0], -.9, "FounderHouse"), ("FrontHigh", LEDGES[2], 1.1, None)):
+        S.put(k, x, .25, BASE+z, 0, "a house front")
+        slot = "seam/house/out" if to else None
+        S.put("DoorReedS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
+        if to:
+            S.doors.append(dict(id="house", slot=slot, building=k, key="DoorReedS", to=to, at=[x+dx, .15, BASE+z+.02], turn=0., arrival=[x+dx, -1.3, BASE+z+.02], w=1.05, h=2.03))
+    x, z, w = LEDGES[1]
+    S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.6, .2, BASE+z+.04, .1, "clay moulds")
+    S.fire("forge", "forge", (x+.3, 1.7, BASE+z+.82), .85, "Forge", what="the casting fire")
+    S.put("PropDoor", -13., -.55, BASE, 0, "the mine's mouth")
+    S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
+    S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
+    S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("Kiln2", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
+    S.fire("kiln", "coals", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .5, "Kiln", what="the kiln's stoke hole")
+    S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
+    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.55, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.55, LEDGES[2][1]+2.35))):
+        piece("LampR", lambda: T.lamp(4, .9)[0])
+        S.put("LampR", px, py, BASE+pz+.1, 0, "a lamp"); S.fire(f"lamp{i}", "candle", (px, py, BASE+pz-.75), None, "LampR", what="a lamp by a door")
+    S.views = {"from the turf": ((-7, -25, 2.6), (1, 0, 5.6), 24), "the casting yard": ((10.4, -16.2, 2.6), (0, -7.6, 2.5), 24), "up the street": ((-10.6, -4.6, 3.0), (1.5, -.6, 5.2), 22), "at the forge": ((-3.6, -2.0, BASE+3.4+1.7), (.9, 2.2, BASE+3.4+1.0), 20), "the chimes": ((7.2, -12.4, 2.5), (13, -7, 2.5), 26), "from the air": ((-24, -24, 19), (0, -3, 4.5), 30), "the mine's mouth": ((-9.6, -6.4, 2.5), (-13.2, 0, 2.0), 26)}
+    for i, (k, x, y, h) in enumerate((("fern", -10.8, -1.6, .7), ("fern", 10.4, -2.8, .9), ("shrub", 18.4, -5.6, 1.4), ("leafy", -18.8, -6, 1.3), ("fern", 7.4, -12.6, .6), ("tree", -22, -12, 10), ("tree", 23, -14, 12), ("shrub", -10.6, -13.8, 1.1))):
+        S.plants.append(dict(id=f"seam/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
+    yard(S)
+    house(S)
+    mine(S)
+    return S
+
+
+def yard(S):
+    Y = Space(S, "CastingYard", "The casting yard", "a pit, a kiln and a row of wares at the foot of the cliff, where the founder's sister sells steel", "works", "the chime-founder's sister", by="Chime-Keepers", outdoors=(0, -9.0, BASE), zone=(-6.5, -4.4, 8.2, 4.2), tall=4.5)
+    Y.arrival = [.4, -4.0, 0, 0]
+    piece("Stall", lambda: __import__("pool").stall()); S.put("Stall", 7.4, -6.6, BASE, -.5, "her stall")
+    t = -.5
+    Y.spot("counter", "top", 7.4+.2*math.sin(t), 2.4-.2*math.cos(t), .92, t+math.pi, (2.2, .55, .9), True)
+    Y.goods("wares", "counter", "for sale", "steel maces and axes, a shield and a dagger", "steel mace|iron mace|axe|iron dagger|kothringi heavy shield", "some")
+    for i, (p, r, x, y, a, why, k) in enumerate((("anvil", "station", -1.2, .6, -90, "for the small work", dict(user="the chime-founder", must=True)), ("wide jar", "store", -2.0, -2.6, 0, "sand for the moulds", {}), ("crate", "store", -4.6, .6, 0, "ingots of tin", {}), ("short firewood", "store", -5.6, -.2, 0, "for the kiln", {}), ("tied sack", "store", -4.8, -1.0, 0, "clay", {}), ("rope coil", "store", 6.4, -2.4, 0, "wire to lift the bell", {}), ("household chest", "container", 5.6, 3.6, -90, "the day's takings", dict(owner="the chime-founder's sister", contents="stock", lock=3)), ("stool", "seat", 1.0, 2.6, -90, "for whoever waits", {}), ("store barrel", "container", -.4, 2.8, -90, "water", dict(owner="the chime-founder", contents="stores", lock=0)), ("handcart on its legs", "store", 6.6, -3.6, 90, "to fetch ore from the mine", {}))):
+        Y.stand(f"y{i}", p, r, x, y, a, why, **k)
+    Y.left += [dict(id="work", at="zone:A", why="room to swing a bell out of its pit")]
+
+
+def rockroom():
+    """The founder's house: a cave the miners left, its front the old wall, its back living rock, limed to a man's height."""
+    m = Mesh()
+    w, dp, h = 5.6, 5.0, 2.95
+    P = [(-w/2, 0), (w/2, 0), (w/2+.3, dp*.6), (w/2-1.0, dp), (-w/2+1.2, dp+.2), (-w/2-.2, dp*.55)]
+    L = LineString([P[1], P[2], P[3], P[4], P[5], P[0]])
+    V = 6.2
+    def f(s, v, d=0.):
+        s, v = np.broadcast_arrays(np.asarray(s, float), np.asarray(v, float))
+        q = np.array([np.r_[L.interpolate(float(min(max(k, 0), L.length))).coords[0]] for k in s.ravel()]).reshape(*s.shape, 2)
+        c = np.array([0, dp*.5])
+        t = np.clip((v-2.2)/(V-2.2), 0, 1)
+        xy = q+(c-q)*(t**1.35)[..., None]
+        z = np.where(v < 2.2, v, 2.2+(h-2.2)*np.sin(t*math.pi/2))
+        p = np.concatenate([xy, z[..., None]], -1)
+        e = (.16*wave(p, 1.7, 4)+.07*wave(p, .6, 5))*np.clip(np.minimum(s, L.length-s)/.6, 0, 1)*(1-.7*t)
+        n = np.concatenate([(q-c)/np.linalg.norm(q-c, axis=-1, keepdims=True), 0*z[..., None]], -1)
+        return p+n*e[..., None]
+    def shade(P_, s, v):
+        lime = np.clip((1.75+.12*wave(P_, .9, 3)-P_[:, 2])/.12, 0, 1)[:, None]
+        c = .62+.16*wave(P_, 1.5, 2)
+        g = np.clip(wave(P_, 1.6, 9)*.9-.1, 0, 1)[:, None]*(1-lime)
+        return np.stack([c]*3, 1)*(1-g*np.array([.55, .05, .28]))*(1-lime)+lime*np.array([1., .97, .90])*(.92+.06*wave(P_, .7, 1))[:, None]
+    skin(m, ROCK, box(0, 0, L.length, V-.02), f, .62, tint=shade, level=.75)
+    K_ = Polygon(P)
+    skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
+    m.hull([(x, y, z) for x, y in P for z in (-.3, 0.)])
+    n = 10
+    for i in range(n):
+        a, b = (f(np.array(L.length*(i+k)/n), np.array(1.0)) for k in (0, 1))
+        c = np.array([0, dp/2, 0])
+        m.hull([(*(p[:2]+(p[:2]-c[:2])/np.linalg.norm(p[:2]-c[:2])*o), z) for p in (a, b) for o in (0., .5) for z in (-.2, 2.4)])
+    return m
+
+
+def house(S):
+    piece("RockRoom", rockroom, big=True)
+    piece("FrontIn", lambda: K.wall(6.0, 3.3, .55, [dict(x=.9, w=1.05, h=2.05), dict(x=-1.5, w=.62, h=.72, z=1.15)], seed=3, side="out", moss=0, lime=0, cap=False, ends=False))
+    piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("ShelfS2", lambda: G.shelf(1.9, (.9, 1.38))); piece("WorkBench", lambda: G.workbench(1.9)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("PropIn", lambda: G.prop(2.35, 2.6, 4))
+    R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.06, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
+    R.put("RockRoom"); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
+    R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorReedS", partner="seam/house/out")
+    R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.72, 0, 0, "shelves")
+    R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 2.7, 0, math.pi/2, "his bench")
+    piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
+    R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 2.7, .88, -math.pi/2, (1.7, .6, .8), True)
+    R.fires.append(dict(id="hearth", kind="cook", fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.6, light=True, why="supper"))
+    R.put("LampR", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
+    R.lights.append(dict(id="win", kind="daylight", at=[1.5, .35, 1.6], radius=4.5, strength=.8, colour=[1., .72, .48], shadow=True, fixture="the window"))
+    R.spot("bunktop", "top", 2.14, 1.6, .50, math.pi/2, (1.9, .8, 1.), True)
+    for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -1.0, 3.9, 0, "his nephew's", dict(user="the nephew")), ("household chest", "container", 1.3, .72, 90, "silver for the chimes, and his master's marks", dict(owner="the chime-founder", contents="household", lock=2, must=True)), ("stool", "seat", -1.5, 2.6, 0, "at the bench", dict(user="the chime-founder")), ("stool", "seat", .1, 1.4, 60, "by the fire", dict(user="the nephew")), ("wide jar", "store", -2.3, .8, 0, "rice", {}), ("tall jar", "store", -2.25, 1.3, 0, "water", {}), ("wicker basket", "store", 2.3, 3.0, 180, "beads", {}), ("tied sack", "store", -2.3, 4.0, 0, "charcoal", {}), ("rush rug", "dressing", -.8, 1.5, 90, "red and yellow", {}))):
+        R.stand(f"h{i}", p, r, x, y, a, why, **k)
+    R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl", "some"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish", "some"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book|glazed bowl", "some"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
+    R.gives = [dict(kind="service", what="teaches smithing at the forge"), dict(kind="treasure", what="his chest")]
+    R.left += [dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, hung and shelved where it is flat") for q in "nesw"]
+    R.view("from the door", (-.7, .5, 1.7), (.4, 4.2, 1.1), 15); R.view("from the back", (-1.0, 4.3, 1.75), (1.3, .6, 1.0), 15)
+
+
+MINE = None
+
+
+def mine(S):
+    A = Q.line((0, 0, 0), (0, 7, -.0), (2.5, 12, -.0), (8, 15.5, -.0), (14, 15.5, 0))
+    B = Q.line((2.4, 11.8, 0), (-2.5, 15.5, 0), (-6.5, 21, 0))
+    kw = dict(mat=ROCK, floor=ROCK, ribs=False, rough=.24, moss=0)
+    joinA = 11.9
+    piece("MineA", lambda: Q.gallery(A, 2.7, 1.35, [dict(side="l", s=joinA, w=2.3, h=2.2, kind="window", frame=False, depth=1.1), dict(side="r", s=5.2, w=1.6, h=1.2, z=.35, kind="niche", depth=.7), dict(side="l", s=20.2, w=1.8, h=1.3, z=.3, kind="niche", depth=.8)], seed=5, fallen=((15.6, 17.6),), **kw)[0], big=True)
+    B2 = Q.Path(np.array([B.at(np.array(s))[0] for s in np.linspace(1.75, B.L, 10)]))
+    piece("MineB", lambda: Q.gallery(B2, 2.5, 1.35, [dict(side="r", s=4.4, w=1.5, h=1.1, z=.3, kind="niche", depth=.7)], seed=9, **kw)[0], big=True)
+    piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
+    piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
+    piece("PropM", lambda: G.prop(2.12, 1.9, 2, False)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
+    piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
+    R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.045, tone=(.86, .95, 1.), tall=2.6, exposure=.9, zone=(-7.5, .5, 14, 22))
+    R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)
+    p, a = A.frame(A.L)
+    R.put("MineEnd", float(p[0])+2.35, float(p[1]), 0, 0); R.put("ClayWall", float(p[0])-.25, float(p[1]), 0, a-math.pi/2, "the clay wall with its prints")
+    p2, a2 = B2.frame(B2.L)
+    R.put("MineFace", *(p2+[.0, .0, 0]), a2-math.pi/2, "the working face")
+    R.door("mine/in", 0, -.05, 0, 90, 1.7, 2.3, "seam", "out to the casting yard", partner="seam/mine/out")
+    for i, s in enumerate((1.5, 4.0, 7.6, 14.2, 18.8)):
+        q, y = A.frame(s)
+        R.put("PropM" if i % 2 else "PropM2", *q, y-math.pi/2, "pit props")
+    for s in (1.6, 6.6):
+        q, y = B2.frame(s)
+        R.put("PropM", *q, y-math.pi/2, "pit props")
+    for s, side, P in ((5.2, "r", A), (20.2, "l", A), (4.4, "r", B2)):
+        q, y = P.frame(s)
+        n = np.array([-math.sin(y), math.cos(y)])*(1 if side == "l" else -1)
+        R.put("OreVein", *(q[:2]+n*1.72), .95, math.atan2(n[1], n[0])-math.pi/2, "a vein of copper and tin")
+    R.put("Grave", float(p[0])+3.1, float(p[1])+.9, 0, .6, "a miner's grave")
+    for i, (P, s, side, pc, role, why, k) in enumerate(((A, 2.6, 1, "crate", "store", "ore, picked and washed", {}), (A, 6.4, 1, "rope coil", "store", "for the lower gallery", {}), (A, 9.6, -1, "tied sack", "store", "copper crystals", {}), (A, 6.2, -1, "store barrel", "container", "lamp oil", dict(owner="the chime-founder", contents="stores", lock=0)), (B2, 3.0, 1, "crate", "store", "tools", {}), (B2, 5.4, 1, "wicker basket", "store", "to carry ore", {}), (A, 13.2, -1, "wide jar", "store", "water", {}), (A, 19.6, -1, "tied sack", "store", "clay left over from the wall", {}))):
+        q, y = P.frame(s)
+        n = np.array([-math.sin(y), math.cos(y)])*side
+        c = q[:2]+n*(1.25-site_size(pc)[1]/2-.16)
+        R.stand(f"m{i}", pc, role, *c, math.degrees(math.atan2(-n[1], -n[0])), why, **k)
+    R.stand("chest", "household chest", "container", float(p[0])+3.6, float(p[1])-1.0, 160, "the miners' own: silver ingots, gems and their axes", owner="the dead miners", contents="treasure", lock=3, must=True)
+    R.goods("tools", "chest", "tools", "a pick, a shovel and an axe left on the lid", "axe|shovel|hammer", "few")
+    for i, (P, s, k) in enumerate(((A, 3.2, "torch"), (A, 10.6, "torch"), (B2, 5.2, "torch"), (A, 19.2, "candle"))):
+        q, y = P.frame(s)
+        n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
+        c = q[:2]+n*(1.18 if k == "torch" else .9)
+        R.fires.append(dict(id=f"t{i}", kind=k, fixture="built in", at=[*map(float, c), 1.65 if k == "torch" else .06], light=True, why="the founder's own" if i < 3 else "for those behind the wall"))
+    R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
+    R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]
+    R.left += [dict(id="way", at="zone:A", why="room to swing a pick")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="rock") for q in "nesw"]
+    R.view("coming in", (.1, .8, 1.7), (.3, 9, 1.2), 18); R.view("where it forks", (.9, 8.6, 1.7), (2.2, 13.5, 1.2), 15); q, _ = A.frame(A.L-3.6)
+    R.view("the clay wall", q+[0, .2, 1.65], p+[0, 0, 1.25], 22); R.view("behind the wall", (float(p[0])+.7, float(p[1])+.1, 1.6), (float(p[0])+4.4, float(p[1])-.1, .7), 16); q, _ = B2.frame(1.2)
+    R.view("the working face", q+[0, 0, 1.7], p2+[0, 0, 1.1], 18)
+
+
+def site_size(p):
+    from site_ import SIZES
+    return SIZES[p]
+
+
+def mineface():
+    """The end of a gallery: cut rock with the ore in it."""
+    m = Mesh()
+    f = lambda x, z, d=0.: np.stack(np.broadcast_arrays(np.asarray(x, float), .25*wave(np.stack(np.broadcast_arrays(np.asarray(x, float), 0., np.asarray(z, float)), -1), .8, 3)-.1, np.asarray(z, float)), -1)
+    skin(m, ROCK, box(-1.6, -.1, 1.6, 2.95), f, .42, tint=lambda P, s, z: (.6+.16*wave(P, .8, 3))[:, None]*(1-np.exp(-((z-1.2-.35*s)/.32)**2)[:, None]*np.array([.70, -.25, .15])))
+    heap(m, (0, -.7, 0), 1.0, .4, 18, np.random.default_rng(3), (.12, .4), mat=ROCK, bevel=.05)
+    m.solid((0, .3, 1.4), (3.2, .5, 2.9))
+    return m
+
+
+def vein():
+    """A seam of green ore in broken rock, .9 wide, its back at y = 0."""
+    m, g = Mesh(), np.random.default_rng(6)
+    C = [cuboid((g.uniform(-.62, .62), .05+.12*g.random(), g.uniform(-.42, .30)), (g.uniform(.14, .34), .26, g.uniform(.10, .26)), 0, lean=(g.uniform(-.05, .05), g.uniform(-.06, 0))) for _ in range(20)]
+    k = g.random(20)[:, None] < .6
+    stones(m, C, ROCK, np.where(k, np.array([[.30, .78, .58]]), np.array([[.62, .60, .56]]))*g.uniform(.8, 1.1, 20)[:, None], .03, .03, g)
+    return m

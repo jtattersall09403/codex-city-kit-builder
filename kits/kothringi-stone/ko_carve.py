@@ -1,0 +1,162 @@
+"""Figures and faces that the Kothringi carved out of the rock where it stood: grown from soft solids, so one function gives any pose, any state of wear
+and any depth in the wall. Needs scikit-image and fast-simplification."""
+import functools
+import math
+
+import numpy as np
+
+from ko_base import MOON, STONE, Mesh, wave  # noqa: F401
+
+
+def _cap(P, a, b, r0, r1=None):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = b-a
+    t = np.clip(((P-a)@d)/(d@d), 0, 1)
+    return np.linalg.norm(P-a-t[..., None]*d, axis=-1)-(r0+((r0 if r1 is None else r1)-r0)*t)
+
+
+def _egg(P, c, r):
+    q = (P-np.asarray(c, float))/np.asarray(r, float)
+    k = np.linalg.norm(q, axis=-1)
+    return (k-1)*min(r)
+
+
+def _join(a, b, k=.05):
+    h = np.clip(.5+.5*(b-a)/k, 0, 1)
+    return b*(1-h)+a*h-k*h*(1-h)
+
+
+def _head(P, c=(0, 0, 0), s=1., turn=0., nod=0., hair="bun", eyes=True, beard=False):
+    """A calm long face, 0.24 high at s = 1, looking toward -y."""
+    Q = (P-np.asarray(c, float))/s
+    ct, st, cn, sn = math.cos(turn), math.sin(turn), math.cos(nod), math.sin(nod)
+    Q = Q @ np.array([[ct, -st, 0], [st, ct, 0], [0, 0, 1]])
+    Q = Q @ np.array([[1, 0, 0], [0, cn, -sn], [0, sn, cn]])
+    X = np.concatenate([np.abs(Q[..., :1]), Q[..., 1:]], -1)
+    d = _join(_egg(Q, (0, .010, .030), (.078, .098, .105)), _egg(Q, (0, -.018, -.045), (.056, .070, .078)), .04)
+    d = _join(d, _cap(Q, (0, -.094, .040), (0, -.116, -.010), .010, .017), .014)                  # nose
+    d = _join(d, _cap(X, (.004, -.100, .047), (.056, -.070, .043), .012, .009), .016)             # brows
+    d = np.maximum(d, -_egg(X, (.033, -.101, .021), (.021, .020, .013))+.0)                         # sockets
+    if eyes:
+        d = _join(d, _egg(X, (.033, -.079, .021), (.017, .013, .0095)), .003)
+    d = _join(d, _egg(X, (.044, -.052, -.018), (.026, .030, .026)), .03)                             # cheeks
+    d = _join(d, _cap(X, (0, -.086, -.047), (.021, -.077, -.049), .0085, .004), .006)               # lips
+    d = _join(d, _cap(X, (0, -.083, -.060), (.016, -.077, -.059), .009, .005), .006)
+    d = _join(d, _egg(Q, (0, -.070, -.092), (.022, .022, .018)), .02)                              # chin
+    d = _join(d, _egg(X, (.080, .012, .012), (.012, .022, .034)), .012)                             # ears
+    if hair:
+        r = 1+.035*np.sin(np.arctan2(Q[..., 0], Q[..., 2])*26)
+        cap = np.maximum(_egg(Q, (0, .020, .046), (.092, .106, .104))+.004*(r-1)*30, -(Q[..., 1]+.055+.6*np.maximum(.075-Q[..., 2], -.03)))
+        d = _join(d, cap, .008)
+        if hair == "bun":
+            d = _join(d, _egg(Q, (0, .118, .075), (.048, .042, .045)), .02)
+        if hair == "long":
+            d = _join(d, np.maximum(_egg(Q, (0, .060, -.06), (.100, .070, .19)), -(Q[..., 1]-.01)), .03)
+    if beard:
+        d = _join(d, _egg(Q, (0, -.060, -.115), (.040, .035, .065))+.004*np.sin(Q[..., 0]*170), .02)
+    return d*s
+
+
+def _body(P, pose, seated=False, drum=False, book=False):
+    """A robed figure 1.75 high standing at the origin, looking toward -y. pose: hands left and right as points."""
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    fold = .013*np.sin(np.arctan2(x, -y)*13+2.2*np.sin(z*3.))*np.clip((1.12-z)/.5, 0, 1)
+    if seated:
+        d = _join(_cap(P, (0, .05, .52), (0, .03, 1.20), .185, .160), _cap(P, (-.11, .02, .55), (-.13, -.42, .56), .125, .10), .07)
+        d = _join(d, _cap(P, (.11, .02, .55), (.13, -.42, .56), .125, .10), .06)
+        d = _join(d, _cap(P, (0, -.43, .50), (0, -.47, .05), .20, .25)+fold, .08)
+        d = _join(d, np.maximum(np.maximum(np.abs(x)-.36, np.abs(y-.10)-.33), np.abs(z-.22)-.23)-.02, .02)
+        dz = -.02
+    else:
+        d = _join(_cap(P, (0, .02, .02), (0, .0, .86), .27, .165)+fold, _cap(P, (0, .0, .86), (0, .015, 1.24), .150, .165), .08)
+        dz = 0.
+    for s in (-1, 1):
+        sh = np.array([s*.185, .02, 1.33+dz])
+        h = np.asarray(pose["r" if s > 0 else "l"], float)
+        mid = (sh+h)/2
+        L = np.linalg.norm(h-sh)
+        out = np.array([s*.6, .5, -.55])
+        e = mid+out/np.linalg.norm(out)*math.sqrt(max(.30**2-(L/2)**2, .0004))
+        d = _join(d, _cap(P, sh, e, .072, .056), .05)
+        d = _join(d, _cap(P, e, h, .060, .040)+.008*np.sin(z*60), .03)
+        d = _join(d, _egg(P, h, (.040, .045, .055)), .02)
+    d = _join(d, _cap(P, (0, .02, 1.33+dz), (0, .0, 1.50+dz), .060, .052), .05)
+    d = _join(d, _cap(P, (-.15, .02, 1.34+dz), (.15, .02, 1.34+dz), .075), .05)
+    d = _join(d, _head(P, (0, -.02, 1.63+dz), 1.22, pose.get("turn", 0.), pose.get("nod", 0.), pose.get("hair", "bun"), beard=pose.get("beard", False)), .015)
+    if drum:
+        d = np.minimum(d, np.maximum(np.linalg.norm(P[..., :2]-[0, -.36], axis=-1)-.24-.03*np.abs(z-.98)/.2, np.abs(z-.98)-.17)-.01)
+    if book:
+        d = np.minimum(d, np.maximum(np.maximum(np.abs(x)-.20, np.abs(y+.30)-.14), np.abs(z-.70-.10*np.abs(x))-.022)-.006)
+    return d
+
+
+POSES = dict(
+    reaching=dict(l=(-.42, -.40, 1.42), r=(.30, -.52, 1.20), turn=.3, hair="long"), praying=dict(l=(-.03, -.34, 1.22), r=(.03, -.34, 1.22), nod=.25, hair="bun"),
+    drummer=dict(l=(-.15, -.36, 1.17), r=(.14, -.36, 1.17), nod=.2, hair="long", beard=True), mason=dict(l=(-.16, -.42, 1.12), r=(.34, -.20, 1.50), turn=-.25, hair=None, beard=True),
+    singer=dict(l=(-.12, -.26, 1.05), r=(.12, -.20, 1.30), nod=-.28, hair="bun"), listening=dict(l=(-.15, -.10, 1.60), r=(.10, -.28, 1.02), turn=.45, hair="long"),
+    reader=dict(l=(-.13, -.30, .73), r=(.13, -.30, .73), nod=.38, hair="bun"), sleeper=dict(l=(-.10, -.20, 1.10), r=(.10, -.20, 1.16), nod=.1, hair="long"))
+
+
+@functools.lru_cache(None)
+def _cut(kind, pose, step, tris, rock, wear, seed):
+    """Triangles, normals and unworked-ness of a carving, once for each."""
+    from skimage.measure import marching_cubes
+    import fast_simplification as fs
+    lo, hi = {"figure": ((-.75, -.75, -.05), (.75, .55, 1.95)), "face": ((-.13, -.15, -.17), (.13, .12, .17))}[kind]
+    ax = [np.arange(a, b+step, step) for a, b in zip(lo, hi)]
+    P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
+    if kind == "figure":
+        q = POSES[pose]
+        d = _body(P, q, pose == "reader", pose == "drummer", pose == "reader")
+        if rock:                                      # what the chisel has not freed: rough stone to the waist, and behind the back
+            n = .05*wave(P, .32, seed)
+            r = np.minimum(_egg(P, (0, .42, .80), (.74, .30, 1.12))*1.3+n*1.6, _egg(P, (0, .12, .02), (.60, .50, rock))+n)
+            d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.70, np.maximum(P[..., 2]-1.90, P[..., 1]-.5))), .05)
+    else:
+        d = _head(P, hair=pose if pose in ("bun", "long") else None, beard=pose == "beard", eyes=wear < .8)
+        d = np.maximum(d, P[..., 1]-.06)
+    d = d+wear*.010*(1+wave(P, .06 if kind == "face" else .2, seed+3))
+    if wear > .3:
+        from scipy.ndimage import gaussian_filter
+        d = gaussian_filter(d, wear*(.004 if kind == "face" else .012)/step)
+    edge = np.zeros(d.shape, bool)
+    edge[[0, -1]] = edge[:, [0, -1]] = edge[:, :, [0, -1]] = True
+    d = np.where(edge, np.maximum(d, step*.5), d)
+    V, T, *_ = marching_cubes(d.astype("f4"), 0., spacing=(step,)*3)
+    V = V+[a[0] for a in ax]
+    v, t = fs.simplify(V.astype("f4"), T.astype("i4"), target_reduction=max(0., 1-tris/len(T)), agg=5)
+    v = np.asarray(v, float)
+    n = np.cross(v[t[:, 1]]-v[t[:, 0]], v[t[:, 2]]-v[t[:, 0]])
+    if (n*(v[t].mean(1)-v.mean(0))).sum() < 0:
+        t, n = t[:, ::-1], -n
+    N = np.zeros_like(v)
+    for k in range(3):
+        np.add.at(N, t[:, k], n)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    return v[t], N[t]
+
+
+def _lay(m, P, N, mat, scale, dark):
+    n = np.abs(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])).argmax(1)
+    uv = np.stack([np.take_along_axis(P, np.array([1, 0, 0])[n][:, None, None].repeat(3, 1), 2)[..., 0], np.take_along_axis(P, np.array([2, 2, 1])[n][:, None, None].repeat(3, 1), 2)[..., 0]], -1)/4*1.6
+    c = np.clip(.80+.24*N[..., 2]-.16*np.clip(N[..., 1], 0, 1), .35, 1.)*dark
+    m.tris(mat, P*scale, uv*scale, np.repeat(c[..., None], 3, -1), N)
+
+
+def figure(pose="praying", rock=.95, wear=.15, tris=4200, seed=0, scale=1.25, mat=MOON):
+    """A moonstone figure, 1.95 high at this scale. rock: how high the unworked stone still holds it, 0 for one that stands free (`reader` sits, a book in her lap)."""
+    m = Mesh()
+    P, N = _cut("figure", pose, .022, tris, rock, wear, seed)
+    _lay(m, P, N, mat, scale, 1.)
+    m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
+    return m
+
+
+def face(kind="long", wear=.2, size=1.1, tris=1500, seed=0, mat=STONE):
+    """A face cut in a wall, `size` high, standing out toward -y from a wall at y = 0. kind: bun, long, beard or bald. wear: .1 sharp, .5 rained on, .9 nearly gone."""
+    m = Mesh()
+    P, N = _cut("face", kind, .0055, tris, 0., wear, seed)
+    k = size/.26
+    _lay(m, P-[0, .03, 0], N, mat, k, .96)
+    m.hull(((P-[0, .03, 0])*k).reshape(-1, 3)[::97])
+    return m

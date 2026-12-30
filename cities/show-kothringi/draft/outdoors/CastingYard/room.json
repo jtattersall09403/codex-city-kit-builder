@@ -1,0 +1,273 @@
+{
+ "shell": "CastingYard",
+ "slot": "show-kothringi/CastingYard",
+ "scene": "seam",
+ "title": "The casting yard",
+ "about": "a pit, a kiln and a row of wares at the foot of the cliff, where the founder's sister sells steel",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the chime-founder's sister",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the chime-founder's sister"
+ },
+ "gives": [],
+ "arrival": [
+  0.4,
+  -4.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.4,
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.4,
+    -4.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -9.5,
+   -6.15,
+   -0.5
+  ],
+  "hi": [
+   9.75,
+   6.245,
+   5.906
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.5,
+    -4.4,
+    0.0
+   ],
+   "hi": [
+    8.2,
+    4.2,
+    4.5
+   ],
+   "floor": 126.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    7.304,
+    2.224,
+    0.92,
+    2.6416
+   ],
+   "extent": [
+    2.2,
+    0.55,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "station",
+   "id": "y0",
+   "position": [
+    -1.2,
+    0.6,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.931,
+    0.804,
+    0.846
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y1",
+   "position": [
+    -1.85,
+    -2.6,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y2",
+   "position": [
+    -4.6,
+    0.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y3",
+   "position": [
+    -5.6,
+    -0.2,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.67,
+    0.432,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y4",
+   "position": [
+    -5.1,
+    -1.0,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y5",
+   "position": [
+    6.4,
+    -2.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "y6",
+   "position": [
+    5.6,
+    3.6,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    1.155,
+    0.654,
+    0.625
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "y7",
+   "position": [
+    1.0,
+    2.6,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "y8",
+   "position": [
+    -0.4,
+    2.8,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y9",
+   "position": [
+    6.6,
+    -3.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.442,
+    0.44,
+    0.7
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  14000.0,
+  13370.0,
+  63.0
+ ]
+}

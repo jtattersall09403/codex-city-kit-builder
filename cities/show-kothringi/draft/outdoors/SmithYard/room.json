@@ -1,0 +1,241 @@
+{
+ "shell": "SmithYard",
+ "slot": "show-kothringi/SmithYard",
+ "scene": "pool",
+ "title": "The relic-smith's yard",
+ "about": "an open forge on the quay, where old Kothringi iron is cleaned and new chimes are cast",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the relic-smith",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the relic-smith"
+ },
+ "gives": [],
+ "arrival": [
+  2.6,
+  0.4,
+  0.0,
+  1.4
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.6,
+    0.4,
+    0.0,
+    1.4
+   ],
+   "arrival": [
+    2.6,
+    0.4,
+    0.0,
+    1.4
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.996,
+   -5.491,
+   -0.3
+  ],
+  "hi": [
+   5.081,
+   6.629,
+   6.0
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.2,
+    -3.2,
+    0.0
+   ],
+   "hi": [
+    3.4,
+    4.4,
+    3.5
+   ],
+   "floor": 57.8,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "station",
+   "id": "y0",
+   "position": [
+    0.6464,
+    1.7464,
+    0.0,
+    -0.3491
+   ],
+   "extent": [
+    0.931,
+    0.804,
+    0.846
+   ],
+   "built": false
+  },
+  {
+   "role": "station",
+   "id": "y1",
+   "position": [
+    1.9,
+    -1.2,
+    0.0,
+    1.2217
+   ],
+   "extent": [
+    0.624,
+    1.724,
+    0.986
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y2",
+   "position": [
+    -2.9,
+    1.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y3",
+   "position": [
+    2.5,
+    3.4,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y4",
+   "position": [
+    -1.6,
+    -2.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "y5",
+   "position": [
+    -2.7,
+    0.2,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "y6",
+   "position": [
+    0.9,
+    -2.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y7",
+   "position": [
+    2.2,
+    3.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "y8",
+   "position": [
+    2.5,
+    -2.4,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  -1330.0,
+  14770.0,
+  80.5
+ ]
+}

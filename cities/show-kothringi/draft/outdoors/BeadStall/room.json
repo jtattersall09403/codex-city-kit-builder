@@ -1,0 +1,177 @@
+{
+ "shell": "BeadStall",
+ "slot": "show-kothringi/BeadStall",
+ "scene": "pool",
+ "title": "The bead-seller's stall",
+ "about": "rings and strings of beads under a red cloth, by the steps into the pool",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the bead-seller",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the bead-seller"
+ },
+ "gives": [],
+ "arrival": [
+  0.4,
+  -2.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.4,
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.4,
+    -2.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.798,
+   -5.569,
+   -3.252
+  ],
+  "hi": [
+   4.879,
+   4.324,
+   2.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.6,
+    -2.2,
+    0.0
+   ],
+   "hi": [
+    2.6,
+    2.2,
+    2.6
+   ],
+   "floor": 22.9,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    0.126,
+    -0.155,
+    0.92,
+    -2.4576
+   ],
+   "extent": [
+    2.2,
+    0.55,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "b0",
+   "position": [
+    -0.327,
+    0.901,
+    0.0,
+    -0.8868
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "b1",
+   "position": [
+    0.451,
+    1.213,
+    0.0,
+    -0.8868
+   ],
+   "extent": [
+    0.774,
+    0.537,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "b2",
+   "position": [
+    -1.131,
+    -0.012,
+    0.0,
+    -0.8868
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "dressing",
+   "id": "b3",
+   "position": [
+    -0.806,
+    1.356,
+    0.0,
+    -0.8868
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  -469.2,
+  15133.2,
+  80.5
+ ]
+}

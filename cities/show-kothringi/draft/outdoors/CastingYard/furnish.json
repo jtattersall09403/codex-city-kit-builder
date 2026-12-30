@@ -1,0 +1,15 @@
+{"room": "CastingYard", "kind": "works", "whose": "the chime-founder's sister", "about": "a pit, a kiln and a row of wares at the foot of the cliff, where the founder's sister sells steel", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "wares", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "the chime-founder's sister", "amount": "some", "items": ["Skyrim.esm:013988", "Skyrim.esm:013982", "Skyrim.esm:02F2F4", "Skyrim.esm:01397E", "Here There Be Monsters - Curse of Cipactli.esp:150AF6"], "why": "steel maces and axes, a shield and a dagger"},
+  {"id": "y0", "piece": "anvil", "role": "station", "put": {"fills": "y0"}, "user": "the chime-founder", "must": true, "why": "for the small work", "pose": [-1.2, 0.6, 0.0, 6.2832], "form": "Skyrim.esm:01A2AD"},
+  {"id": "y1", "piece": "wide jar", "role": "store", "put": {"fills": "y1"}, "why": "sand for the moulds", "pose": [-1.85, -2.6, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "y2", "piece": "crate", "role": "store", "put": {"fills": "y2"}, "why": "ingots of tin", "pose": [-4.6, 0.6, 0.0, 1.5708], "form": "ware:OpenCrate"},
+  {"id": "y3", "piece": "short firewood", "role": "store", "put": {"fills": "y3"}, "why": "for the kiln", "pose": [-5.6, -0.2, 0.0, 1.5708], "form": "ware:SplitLogsShort"},
+  {"id": "y4", "piece": "tied sack", "role": "store", "put": {"fills": "y4"}, "why": "clay", "pose": [-5.1, -1.0, 0.0, 1.5708], "form": "ware:TiedSack"},
+  {"id": "y5", "piece": "rope coil", "role": "store", "put": {"fills": "y5"}, "why": "wire to lift the bell", "pose": [6.4, -2.4, 0.0, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "y6", "piece": "household chest", "role": "container", "put": {"fills": "y6"}, "owner": "the chime-founder's sister", "contents": "stock", "lock": 3, "why": "the day's takings", "pose": [5.6, 3.6, 0.0, 6.2832], "form": "ware:OakChestStore"},
+  {"id": "y7", "piece": "stool", "role": "seat", "put": {"fills": "y7"}, "why": "for whoever waits", "pose": [1.0, 2.6, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "y8", "piece": "store barrel", "role": "container", "put": {"fills": "y8"}, "owner": "the chime-founder", "contents": "stores", "lock": 0, "why": "water", "pose": [-0.4, 2.8, 0.0, 6.2832], "form": "ware:OakBarrelStore"},
+  {"id": "y9", "piece": "handcart on its legs", "role": "store", "put": {"fills": "y9"}, "why": "to fetch ore from the mine", "pose": [6.6, -3.6, 0.0, 3.1416], "form": "ArgoniaOwn.esp:0F70C6"}
+ ],
+ "left_free": [{"id": "work", "at": "zone:A", "why": "room to swing a bell out of its pit"}]}

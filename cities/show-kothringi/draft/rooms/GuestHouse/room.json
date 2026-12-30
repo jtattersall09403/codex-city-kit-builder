@@ -1,0 +1,664 @@
+{
+ "shell": "GuestHouse",
+ "slot": "show-kothringi/GuestHouse",
+ "scene": "pool",
+ "title": "The guest-house",
+ "about": "a round room of mats and red cloth round one fire, where a traveller gets eel stew, sap-wine and a bed",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the guest-house keeper",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the guest-house keeper"
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "a bed for the night, food and drink"
+  },
+  {
+   "kind": "treasure",
+   "what": "the keeper's chest"
+  }
+ ],
+ "arrival": [
+  0.0,
+  -3.75,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "pool/guest/in",
+   "base": "ARGKoDoorReed",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "pool/guest/out",
+   "to": "pool",
+   "position": [
+    0.0,
+    -4.8,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -3.75,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.15,
+    2.13
+   ],
+   "says": "out to the quay"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.116,
+   -5.102,
+   -0.3
+  ],
+  "hi": [
+   5.116,
+   5.098,
+   2.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.416,
+    -4.402,
+    0.0
+   ],
+   "hi": [
+    4.416,
+    4.398,
+    3.2
+   ],
+   "floor": 60.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {
+  "from the door": [
+   [
+    0.6,
+    -4.0,
+    1.75
+   ],
+   [
+    -0.6,
+    1.8,
+    1.2
+   ],
+   16
+  ],
+  "from the bench": [
+   [
+    -2.6,
+    3.0,
+    1.7
+   ],
+   [
+    1.8,
+    -2.0,
+    0.95
+   ],
+   16
+  ],
+  "by the shelf": [
+   [
+    -1.9,
+    -2.4,
+    1.7
+   ],
+   [
+    3.0,
+    1.5,
+    1.1
+   ],
+   18
+  ]
+ },
+ "reserves": [
+  {
+   "role": "top",
+   "id": "shelfA",
+   "position": [
+    4.05,
+    1.474,
+    0.9,
+    1.9199
+   ],
+   "extent": [
+    1.7,
+    0.3,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelfB",
+   "position": [
+    4.05,
+    1.474,
+    1.4,
+    1.9199
+   ],
+   "extent": [
+    1.7,
+    0.3,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "benchtop",
+   "position": [
+    -3.021,
+    2.918,
+    0.44,
+    -2.3387
+   ],
+   "extent": [
+    1.5,
+    0.4,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed0",
+   "position": [
+    -3.1,
+    -1.5,
+    0.0,
+    0.3142
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed1",
+   "position": [
+    2.6561,
+    -2.2439,
+    0.0,
+    -0.7854
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "bed2",
+   "position": [
+    2.3,
+    2.25,
+    0.0,
+    -2.2689
+   ],
+   "extent": [
+    0.899,
+    2.054,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "table",
+   "position": [
+    -1.75,
+    1.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.193,
+    1.193,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "s1",
+   "position": [
+    -0.75,
+    2.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "s2",
+   "position": [
+    -2.0,
+    1.0,
+    0.0,
+    -0.1745
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "s3",
+   "position": [
+    1.35,
+    0.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "chest",
+   "position": [
+    1.878,
+    3.531,
+    0.0,
+    2.6529
+   ],
+   "extent": [
+    1.155,
+    0.654,
+    0.625
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "st0",
+   "position": [
+    3.997,
+    -0.209,
+    0.0,
+    1.5184
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st1",
+   "position": [
+    3.089,
+    2.686,
+    0.0,
+    2.2864
+   ],
+   "extent": [
+    0.5680000000000001,
+    0.5640000000000001,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st2",
+   "position": [
+    0.713,
+    4.043,
+    0.0,
+    2.9671
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st3",
+   "position": [
+    -3.953,
+    0.138,
+    0.0,
+    -1.6057
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st4",
+   "position": [
+    1.849,
+    -3.477,
+    0.0,
+    0.4887
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "st5",
+   "position": [
+    -4.011,
+    1.0,
+    0.0,
+    -1.8151
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "dressing",
+   "id": "rug",
+   "position": [
+    0.0,
+    -2.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.1479999999999997,
+    2.526,
+    0.037
+   ],
+   "built": false
+  }
+ ],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "cook",
+   "fixture": "ARGKoHearthG",
+   "at": [
+    0,
+    0.1,
+    0.12
+   ],
+   "width": 0.62,
+   "light": true,
+   "why": "stew all day"
+  },
+  {
+   "id": "l0",
+   "kind": "candle",
+   "fixture": "ARGKoLampR",
+   "at": [
+    -1.6,
+    1.9,
+    2.25
+   ],
+   "light": true,
+   "why": "a copper bowl of oil"
+  },
+  {
+   "id": "l1",
+   "kind": "candle",
+   "fixture": "ARGKoLampR",
+   "at": [
+    2.4,
+    -1.4,
+    2.25
+   ],
+   "light": true,
+   "why": "a copper bowl of oil"
+  }
+ ],
+ "lights": [
+  {
+   "id": "w0",
+   "kind": "daylight",
+   "at": [
+    -3.2173866610997073,
+    -2.6997079606834657,
+    1.7
+   ],
+   "radius": 5.0,
+   "strength": 0.8,
+   "colour": [
+    1.0,
+    0.84,
+    0.62
+   ],
+   "shadow": true,
+   "fixture": "a window"
+  },
+  {
+   "id": "w1",
+   "kind": "daylight",
+   "at": [
+    3.9467090073008158,
+    -1.4364846019678086,
+    1.7
+   ],
+   "radius": 5.0,
+   "strength": 0.5,
+   "colour": [
+    1.0,
+    0.9,
+    0.75
+   ],
+   "shadow": false,
+   "fixture": "a window"
+  },
+  {
+   "id": "w2",
+   "kind": "daylight",
+   "at": [
+    2.1000000000000005,
+    3.637306695894642,
+    1.7
+   ],
+   "radius": 5.0,
+   "strength": 0.35,
+   "colour": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a window"
+  }
+ ],
+ "plants": [],
+ "people": [
+  {
+   "who": "the guest-house keeper",
+   "at": "s3",
+   "side": "front",
+   "does": "stirs the pot"
+  }
+ ],
+ "held": [],
+ "ambient": {
+  "level": 0.075,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [
+  {
+   "id": "show-kothringi/GuestHouse/0-GuestIn",
+   "mesh": "ARGKoGuestIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/1-GuestRoof",
+   "mesh": "ARGKoGuestRoof",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/2-DoorReed",
+   "mesh": "ARGKoDoorReed",
+   "type": "DOOR",
+   "slot": "pool/guest/in",
+   "position": [
+    -0.575,
+    -4.8,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/3-HearthG",
+   "mesh": "ARGKoHearthG",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "yaw": 0.5,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/4-BenchG",
+   "mesh": "ARGKoBenchG",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/5-ShelfG",
+   "mesh": "ARGKoShelfG",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.3491,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/6-LampR",
+   "mesh": "ARGKoLampR",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.6,
+    1.9,
+    3.1
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/7-LampR",
+   "mesh": "ARGKoLampR",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4,
+    -1.4,
+    3.1
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/8-Hangings",
+   "mesh": "ARGKoHangings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  }
+ ]
+}

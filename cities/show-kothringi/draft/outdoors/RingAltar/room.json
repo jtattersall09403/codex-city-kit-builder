@@ -1,0 +1,145 @@
+{
+ "shell": "RingAltar",
+ "slot": "show-kothringi/RingAltar",
+ "scene": "hill",
+ "title": "The ring of standing stones",
+ "about": "a ring open to the sky round a flat stone, where the city's four gods were sung to",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "nobody",
+ "built": {
+  "by": "Kothringi",
+  "holder": "nobody"
+ },
+ "gives": [],
+ "arrival": [
+  -1.6,
+  -0.9,
+  0.0,
+  -1.2
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -1.6,
+    -0.9,
+    0.0,
+    -1.2
+   ],
+   "arrival": [
+    -1.6,
+    -0.9,
+    0.0,
+    -1.2
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.423,
+   -4.185,
+   -2.77
+  ],
+  "hi": [
+   4.244,
+   4.286,
+   3.64
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.2,
+    -1.9,
+    0.0
+   ],
+   "hi": [
+    2.2,
+    1.9,
+    4.0
+   ],
+   "floor": 16.7,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "top",
+   "id": "altar",
+   "position": [
+    0.0,
+    0.0,
+    0.9,
+    0.5
+   ],
+   "extent": [
+    1.7,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "urn",
+   "position": [
+    1.45,
+    1.0,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn2",
+   "position": [
+    -1.3,
+    1.1,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  364.0,
+  -714.0,
+  462.0
+ ]
+}

@@ -1,0 +1,11 @@
+{"room": "CairnMouth", "kind": "ring", "whose": "the robbers", "about": "a trodden place before a tomb's gate, where somebody still leaves a light", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "s0", "piece": "rope coil", "role": "store", "put": {"fills": "s0"}, "why": "for the hoist", "pose": [2.5, 1.7, 0.0, 1.5708], "form": "ware:RopeCoil"},
+  {"id": "s1", "piece": "crate", "role": "store", "put": {"fills": "s1"}, "why": "torches and oil", "pose": [-2.4, 2.3, 0.0, 0.5236], "form": "ware:OpenCrate"},
+  {"id": "s2", "piece": "tall jar", "role": "store", "put": {"fills": "s2"}, "why": "water", "pose": [-3.1, 1.6, 0.0, 1.5708], "form": "ware:OilJar"},
+  {"id": "s3", "piece": "wicker basket", "role": "store", "put": {"fills": "s3"}, "why": "beads, prised out", "pose": [1.8, 2.6, 0.0, 1.5708], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "s4", "piece": "tied sack", "role": "store", "put": {"fills": "s4"}, "why": "grave silver", "pose": [-1.7, 2.7, 0.0, 6.2832], "form": "ware:TiedSack"},
+  {"id": "chest", "piece": "small chest", "role": "container", "put": {"fills": "chest"}, "owner": "the robbers", "contents": "household", "lock": 1, "why": "the watcher's own things", "pose": [2.6, 0.2, 0.0, 4.1888], "form": "ware:OakChestSmallStore"},
+  {"id": "gifts", "role": "goods", "put": {"on": "chest"}, "goods": "offerings", "owner": "the robbers", "amount": "few", "items": ["Skyrim.esm:0B9BE0", "Skyrim.esm:077E1E"], "why": "a candle and a purple flower on the lid"}
+ ],
+ "left_free": [{"id": "way", "at": "zone:A", "why": "the way to the gate"}]}

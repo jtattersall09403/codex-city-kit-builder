@@ -37,6 +37,13 @@ def held():
     return json.loads(HELD.read_text(encoding='utf-8'))['things']
 
 
+def measured():
+    """Every id a player can take of the whole list of measures (kits/core/furnish/measures.jsonl): a brief may name one where held.json has nothing that serves."""
+    f = HELD.with_name('measures.jsonl')
+    rows = map(json.loads, f.read_text(encoding='utf-8').splitlines()) if f.is_file() else ()
+    return {r['id'] for r in rows if r.get('kind') not in ('fixed', 'container', 'furniture', None)}
+
+
 def bare(furnish, known=None):
     """Why this space is not furnished yet: a list of plain sentences, empty when it is."""
     known = held() if known is None else known
@@ -52,8 +59,8 @@ def bare(furnish, known=None):
         if not ids:
             out.append(f"{r.get('id')}: which things lie there? Give their ids in `items` (python tools/furnished.py held WORD)")
         for i in ids:
-            if i not in known:
-                out.append(f"{r.get('id')}: {i} is not in kits/core/furnish/held.json")
+            if i not in known and i not in measured():
+                out.append(f"{r.get('id')}: {i} is in neither kits/core/furnish/held.json nor the takeable things of measures.jsonl")
     return out
 
 

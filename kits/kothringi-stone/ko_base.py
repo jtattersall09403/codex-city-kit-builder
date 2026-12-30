@@ -1,0 +1,263 @@
+"""The Kothringi kits' common ground: their sheets by name, one dressed or rough stone, one skin over any curved face, and an arch.
+
+Every wall, vault, dome and tower of both kits is a `skin`: a flat outline in metres (s along, z up) with its openings cut in it, laid over
+any curve by a function. Every single stone is a `stones`: eight corners with worn arrises. Nothing else in the kits draws masonry.
+"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import shapely as sh
+from shapely.geometry import Polygon, box
+
+ROOT = Path(__file__).resolve().parents[2]
+for p in (ROOT/"kits/core", ROOT/"kits/kothringi-stone", ROOT/"kits/kothringi-deep"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+import mapbox_earcut as earcut  # noqa: E402
+from lite import craft, mesh  # noqa: E402
+from lite.mesh import Mesh  # noqa: E402,F401
+from sheets import fibre, metal, wood  # noqa: E402
+
+FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMoon"      # fieldstone wall; one stone's own face; slabs underfoot; living rock; moonstone
+METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed"
+TILES = {FIELD: 4., STONE: 4., PAVE: 4., ROCK: 6., MOON: 4., METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4.}
+mesh.TILE.update(TILES)
+LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(sheet=STONE, gloss=90, spec=.8, tint=(.95, 1., 1.05)),
+         METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),
+         BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
+COPPER = craft.Stock(METAL, metal.rows(0), metal.METRES, "bronze", metal.EDGED)
+IRON = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", metal.EDGED)
+OLD = fibre.stock(FIBRE)          # the Kothringi's thatch: grey, rotted
+NEW = fibre.stock(REED)           # the Chime-Keepers' reed: straw-yellow, tight
+TIMBER = craft.Stock(WOOD, wood.rows(), wood.METRES)
+
+PALE = np.array([1., .985, .955])
+
+
+def rng(*k):
+    return np.random.default_rng([abs(hash(str(v))) % 65521 if isinstance(v, str) else int(abs(v)*97) % 65521 for v in k] or [1])
+
+
+def rng_s(name):
+    """A seed from a word, the same on every run."""
+    return np.random.default_rng(list(str(name).encode()))
+
+
+def wave(P, size=1., seed=0):
+    """Smooth unevenness between about -1 and 1 at points [.., 3], `size` metres from bump to bump. Cheap, and the same everywhere."""
+    P = np.asarray(P, float)/size
+    g = np.random.default_rng(seed+77)
+    out = 0.
+    for k in range(5):
+        d = g.normal(size=3)
+        d /= np.linalg.norm(d)
+        out = out+np.sin(P @ d*g.uniform(1.6, 3.6)+g.uniform(0, 6.28)+1.3*np.sin(P @ np.roll(d, 1)*1.7+k))
+    return out/2.6
+
+
+def turn(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+
+
+def tone(g, n, lo=.72, hi=1.):
+    """A shade for each of n stones, no two alike, some warmer, some with lichen's grey-green."""
+    v = g.uniform(lo, hi, n)[:, None]*np.stack([np.ones(n), g.uniform(.96, 1.01, n), g.uniform(.88, 1.0, n)], 1)
+    return np.clip(v, 0, 1)
+
+
+_FACE = [((0, 3, 2, 1), 2), ((4, 5, 6, 7), 2), ((0, 1, 5, 4), 1), ((2, 3, 7, 6), 1), ((1, 2, 6, 5), 0), ((3, 0, 4, 7), 0)]         # bottom, top, front (-y), back, right, left
+
+
+def stones(m, C, mat=STONE, col=None, bevel=.03, rough=.012, g=None, skip=(), shine=1.06):
+    """Many stones at once, 44 triangles each. C [n, 8, 3]: corners, the foot counter-clockwise from the front left, then the head.
+    bevel: how much of each arris is worn off, metres: .02 a dressed step, .05 a fieldstone, .1 a boulder. skip: faces nobody sees (0 foot .. 5 left)."""
+    C = np.array(C, float).reshape(-1, 8, 3)
+    n = len(C)
+    if not n:
+        return
+    g = g or np.random.default_rng(3)
+    C = C+g.uniform(-rough, rough, C.shape)
+    col = tone(g, n) if col is None else np.broadcast_to(np.asarray(col, float) if np.ndim(col) else np.full(3, float(col)), (n, 3))
+    mid = C.mean(1)
+    E = {i: [j for f, _ in _FACE for a, j in zip(f, f[1:]+f[:1]) if a == i] for i in range(8)}
+    P, Nn = {}, {}
+    ax = [C[:, [1, 2, 5, 6]].mean(1)-C[:, [0, 3, 4, 7]].mean(1), C[:, [2, 3, 6, 7]].mean(1)-C[:, [0, 1, 4, 5]].mean(1), C[:, 4:].mean(1)-C[:, :4].mean(1)]
+    ax = [a/np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9) for a in ax]
+    off = g.random((n, 6, 2))*4
+    k = mesh.TILE.get(mat, 1.)
+    T, U, N, K = [], [], [], []
+    lim = lambda L: np.minimum(bevel, .32*L)
+    for q, (f, _) in enumerate(_FACE):
+        a, b, c, d = (C[:, i] for i in f)
+        nn = np.cross(c-a, d-b)
+        nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+        Nn[q] = nn
+        for z in range(4):
+            i, p, r = f[z], f[z-1], f[(z+1) % 4]
+            u, v = C[:, p]-C[:, i], C[:, r]-C[:, i]
+            lu, lv = np.linalg.norm(u, axis=1, keepdims=True), np.linalg.norm(v, axis=1, keepdims=True)
+            P[i, q] = C[:, i]+u/np.maximum(lu, 1e-9)*lim(lu)+v/np.maximum(lv, 1e-9)*lim(lv)
+    def uv(X, q):
+        a, b = ((0, 1), (0, 1), (0, 2), (0, 2), (1, 2), (1, 2))[q]
+        d = X-mid
+        return np.stack([(d*ax[a]).sum(1), (d*ax[b]).sum(1)], 1)/k+off[:, q]
+    def put(X, qs, shade, uq):
+        for t in range(1, len(X)-1):
+            i = (0, t, t+1)
+            T.append(np.stack([X[j] for j in i], 1))
+            N.append(np.stack([Nn[qs[j]] for j in i], 1))
+            U.append(np.stack([uv(X[j], uq) for j in i], 1))
+            K.append(np.repeat((col*shade)[:, None], 3, 1))
+    for q, (f, _) in enumerate(_FACE):
+        if q not in skip:
+            put([P[i, q] for i in f], [q]*4, 1., q)
+    seen = set()
+    for q, (f, _) in enumerate(_FACE):
+        for i, j in zip(f, f[1:]+f[:1]):
+            w = next(r for r, (h, _) in enumerate(_FACE) if r != q and i in h and j in h)
+            if (min(q, w), max(q, w)) in seen or (q in skip and w in skip):
+                continue
+            seen.add((min(q, w), max(q, w)))
+            put([P[j, q], P[i, q], P[i, w], P[j, w]], [q, q, w, w], shine, q)
+    for i in range(8):
+        qs = [q for q, (f, _) in enumerate(_FACE) if i in f]
+        if sum(q in skip for q in qs) > 1:
+            continue
+        a, b, c = qs
+        X = [P[i, a], P[i, b], P[i, c]]
+        w = np.cross(X[1]-X[0], X[2]-X[0])
+        if (w*(C[:, i]-mid)).sum(1).mean() < 0:
+            X, a, b, c = [X[0], X[2], X[1]], a, c, b
+        put(X, [a, b, c], shine, a)
+    m.tris(mat, np.concatenate(T), np.concatenate(U), np.clip(np.concatenate(K), 0, 1), np.concatenate(N))
+
+
+def cuboid(at, size, yaw=0., lean=(0, 0), top=1.):
+    """Eight corners of a stone standing at `at` (the middle of its foot). lean: how far the head is moved."""
+    w, d, h = size
+    q = np.array([(-w/2, -d/2, 0), (w/2, -d/2, 0), (w/2, d/2, 0), (-w/2, d/2, 0)])
+    hi = q*[top, top, 1]+[lean[0], lean[1], h]
+    return np.concatenate([q, hi]) @ turn(yaw).T+np.asarray(at, float)
+
+
+def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, col=None, squash=1.):
+    """Fallen stones lying in a low heap, each on its own turn. ground(x, y): what they lie on."""
+    A, d = g.uniform(0, math.tau, n), r*np.sqrt(g.random(n))
+    C = []
+    for a, q in zip(A, d):
+        s = size[0]*(size[1]/size[0])**g.random()
+        x, y = at[0]+q*math.cos(a), at[1]+q*math.sin(a)*squash
+        z = (at[2] if ground is None else ground(x, y))+h*max(0., 1-(q/r)**1.3)*g.uniform(.55, 1.)-.3*s*.6
+        c = cuboid((0, 0, 0), (s*g.uniform(.9, 1.4), s*g.uniform(.7, 1.), s*g.uniform(.45, .75)), g.uniform(0, 6.3))
+        t = g.uniform(-.32, .32, 2)
+        c = c @ np.array([[1, 0, t[0]], [0, 1, t[1]], [-t[0], -t[1], 1]]).T
+        C.append(c+[x, y, z])
+    stones(m, C, mat, col, bevel, .03, g)
+
+
+def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0.):
+    """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
+    tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point."""
+    region = sh.orient_polygons(region.buffer(0)) if region.geom_type != "MultiPolygon" else region
+    x0, z0, x1, z1 = region.bounds
+    xs = np.linspace(x0, x1, max(1, math.ceil((x1-x0)/cell))+1) if xs is None else np.asarray(xs, float)
+    zs = np.linspace(z0, z1, max(1, math.ceil((z1-z0)/cell))+1) if zs is None else np.asarray(zs, float)
+    S = []
+    sh.prepare(region)
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip(zs, zs[1:]):
+            q = box(a, c, b, d)
+            if region.contains_properly(q) or region.covers(q):
+                S.append(np.array([(a, c), (b, c), (b, d), (a, c), (b, d), (a, d)]))
+                continue
+            for p in sh.get_parts(region.intersection(q)):
+                if p.geom_type != "Polygon" or p.area < 1e-5:
+                    continue
+                p = sh.orient_polygons(p)
+                rings = [np.array(p.exterior.coords)[:-1]]+[np.array(r.coords)[:-1] for r in p.interiors]
+                V = np.concatenate(rings)
+                t = earcut.triangulate_float64(np.ascontiguousarray(V), np.cumsum([len(r) for r in rings]).astype("uint32")).reshape(-1, 3)
+                w = V[t]
+                e1, e2 = w[:, 1]-w[:, 0], w[:, 2]-w[:, 0]
+                w = np.where((e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0] < 0)[:, None, None], w[:, ::-1], w)
+                S.append(w.reshape(-1, 2))
+    if not S:
+        return
+    S = np.concatenate(S)
+    s, z = S[:, 0], S[:, 1]
+    P = np.asarray(f(s, z), float)
+    e = .02
+    N = np.cross(np.asarray(f(s+e, z))-np.asarray(f(s-e, z)), np.asarray(f(s, z+e))-np.asarray(f(s, z-e)))
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    k = mesh.TILE.get(mat, 1.)/(grain or 1.)
+    UV = np.stack([(s*(-1 if flip else 1)+uv0[0])/k, (z+uv0[1])/k], 1)
+    C = np.broadcast_to(np.asarray(col, float) if np.ndim(col) else np.full(3, float(col)), P.shape).copy()
+    if tint is not None:
+        t = np.asarray(tint(P, s, z))
+        C = C*(t if t.ndim == 2 else t[:, None])
+    P, UV, C, N = (v.reshape(-1, 3, v.shape[-1]) for v in (P, UV, np.clip(C, 0, 1), N))
+    if level:
+        q = np.abs(N[..., 2]).mean(1) > level
+        UV[q] = P[q][..., :2]/k
+    if flip:
+        P, UV, C, N = P[:, ::-1], UV[:, ::-1], C[:, ::-1], -N[:, ::-1]
+    m.tris(mat, P, UV, C, N if soft else None)
+
+
+def arch(s, z, w, h, seg=10, square=False):
+    """A round-headed opening's outline, counter-clockwise from the foot on the left; square: a lintel's."""
+    if square:
+        return np.array([(s-w/2, z), (s+w/2, z), (s+w/2, z+h), (s-w/2, z+h)])
+    k = z+h-w/2
+    A = np.linspace(0, math.pi, seg+1)
+    return np.concatenate([[(s-w/2, z), (s+w/2, z)], np.stack([s+w/2*np.cos(A), k+w/2*np.sin(A)], 1)])
+
+
+def reveal(m, mat, o, fa, fb, col=.8, foot=False, inner=.62):
+    """The thickness of an opening, from the face fa to the face fb, looking into the opening. foot: the sill's top as well."""
+    n = len(o)
+    A, B = np.asarray(fa(o[:, 0], o[:, 1])), np.asarray(fb(o[:, 0], o[:, 1]))
+    k = mesh.TILE.get(mat, 1.)
+    run = 0.
+    for i in range(n):
+        j = (i+1) % n
+        L = np.linalg.norm(A[j]-A[i])
+        if i == 0 and not foot:
+            continue
+        D = np.linalg.norm(B[i]-A[i])
+        m.quad(mat, A[j], A[i], B[i], B[j], [((run+L)/k, 0), (run/k, 0), (run/k, D/k), ((run+L)/k, D/k)], [col, col, inner, inner])
+        run += L
+
+
+def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, foot=True, col=None, key=True):
+    """Single stones round an opening, on the face f(s, z, d) (d metres out): jambs of long and short, an arch of wedges or one lintel."""
+    g = g or np.random.default_rng(5)
+    C = []
+    cz = o[1:, 1].min()
+    q = o[1:]                                     # up the right side, over, and down the left
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0, append=o[:1]), axis=1))]
+    q = np.concatenate([q, o[:1]])
+    n = max(5, round(L[-1]/size))
+    n += 1-n % 2
+    E = np.linspace(0, L[-1], n+1)
+    at = lambda t: np.array([np.interp(t, L, q[:, 0]), np.interp(t, L, q[:, 1])])
+    def way(t):
+        d = at(min(t+.02, L[-1]))-at(max(t-.02, 0))
+        d /= np.linalg.norm(d)
+        return np.array([d[1], -d[0]])
+    for i, (a, b) in enumerate(zip(E, E[1:])):
+        a, b = a+.006, b-.006
+        w = wide*(1.22 if i % 2 else .86)*g.uniform(.92, 1.08)*(1.12 if key and i == n//2 else 1.)
+        p, r = at(a), at(b)
+        na, nb = way(a), way(b)
+        d = out*g.uniform(.75, 1.2)
+        Q = [p-na*.01, p+na*w, r+nb*w, r-nb*.01]
+        if Q[1][1] < cz: Q[1][1] = cz
+        if Q[2][1] < cz: Q[2][1] = cz
+        lo = [np.asarray(f(x, z, -back)).reshape(3) for x, z in Q]
+        hi = [np.asarray(f(x, z, d)).reshape(3) for x, z in Q]
+        C.append(lo+hi)
+    stones(m, C, mat, col, .022, .008, g, skip=(0,))

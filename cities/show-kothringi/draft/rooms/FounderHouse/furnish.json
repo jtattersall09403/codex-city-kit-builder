@@ -1,0 +1,17 @@
+{"room": "FounderHouse", "kind": "home", "whose": "the chime-founder", "about": "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "h0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "h0"}, "user": "the nephew", "why": "his nephew's", "pose": [-0.788, 4.112, 0.0, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "h1", "piece": "household chest", "role": "container", "put": {"fills": "h1"}, "must": true, "owner": "the chime-founder", "contents": "household", "lock": 2, "why": "silver for the chimes, and his master's marks", "pose": [1.3, 0.72, 0.0, 3.1416], "form": "ware:OakChestStore"},
+  {"id": "h2", "piece": "stool", "role": "seat", "put": {"fills": "h2"}, "user": "the chime-founder", "why": "at the bench", "pose": [-1.5, 2.6, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "h3", "piece": "stool", "role": "seat", "put": {"fills": "h3"}, "user": "the nephew", "why": "by the fire", "pose": [0.1, 1.4, 0.0, 5.7596], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "h4", "piece": "wide jar", "role": "store", "put": {"fills": "h4"}, "why": "rice", "pose": [-2.3, 0.8, 0.0, 1.5708], "form": "ware:StoreJar"},
+  {"id": "h5", "piece": "tall jar", "role": "store", "put": {"fills": "h5"}, "why": "water", "pose": [-2.25, 1.3, 0.0, 1.5708], "form": "ware:OilJar"},
+  {"id": "h6", "piece": "wicker basket", "role": "store", "put": {"fills": "h6"}, "why": "beads", "pose": [2.3, 3.0, 0.0, 4.7124], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "h7", "piece": "tied sack", "role": "store", "put": {"fills": "h7"}, "why": "charcoal", "pose": [-2.3, 4.0, 0.0, 1.5708], "form": "ware:TiedSack"},
+  {"id": "h8", "piece": "rush rug", "role": "dressing", "put": {"fills": "h8"}, "why": "red and yellow", "pose": [-0.8, 1.5, 0.0, 3.1416], "form": "ware:RushRug"},
+  {"id": "work", "role": "goods", "put": {"on": "bench"}, "goods": "tools", "owner": "the chime-founder", "amount": "some", "items": ["Skyrim.esm:05CAE1", "Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:05ACE3", "Skyrim.esm:03199A"], "why": "a hammer, a file for tuning, silver and a tin bowl"},
+  {"id": "kitchen", "role": "goods", "put": {"on": "shelfA"}, "goods": "kitchen", "owner": "the chime-founder", "amount": "some", "items": ["Skyrim.esm:03199A", "_ResourcePack.esl:000118", "Here There Be Monsters - Curse of Cipactli.esp:85C5AB", "ArgonianLakeHouse.esl:000009"], "why": "bowls, a crock and smoked eel"},
+  {"id": "keep", "role": "goods", "put": {"on": "shelfB"}, "goods": "household", "owner": "the chime-founder", "amount": "some", "items": ["King of the Murkmire.esp:098ECC", "Skyrim.esm:0DABA9", "Skyrim.esm:01ACB9", "Skyrim.esm:0B9BCC"], "why": "a flute, a drum and a book of tunes"},
+  {"id": "bunk", "role": "goods", "put": {"on": "bunktop"}, "goods": "household", "owner": "the chime-founder", "amount": "few", "items": ["_ResourcePack.esl:0000EC", "Skyrim.esm:10CFE4"], "why": "a cushion and a folded cloak"}
+ ],
+ "left_free": [{"id": "wn", "at": "zone:A", "wall": "n", "why": "living rock, hung and shelved where it is flat"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "living rock, hung and shelved where it is flat"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "living rock, hung and shelved where it is flat"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "living rock, hung and shelved where it is flat"}]}
