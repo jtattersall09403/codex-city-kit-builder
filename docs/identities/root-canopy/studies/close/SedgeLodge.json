@@ -5,11 +5,11 @@
   "sedge-lodge.jpg"
  ],
  "renders_sha": [
-  "48a0fcc503fbb4dd9b4536e80ab8e5715a50061d4ffbbd2f1dcc7f390a8604fa"
+  "9e8788a75be640d0bf25ea9741553b72033d2809dfbc00a588bb8074d6ac8121"
  ],
  "whole": {
-  "says": "Study richer: stacked baskets, coarse thick mats, woven fish traps, folded bedding, layered reed thatch, pot over the fire. Ours is close on frame, sheaves and loom, but has flat thin mats that overlap, streak-texture thatch, a plain box chest, a red slab by the wall that reads as nothing and no hung pot. Masks and loose baskets and blankets not counted.",
-  "score": 76
+  "says": "Study richer: stacked fine baskets, coarse thick mats with straw litter, folded bedding, a hung pot, two slung hammocks and a wattle screen. Ours is close on frame, sheaves, loom and thatch, but has flat thin mats, a plain box chest with hoops, a red trough-like slab that reads as nothing, no hung pot, and a wall glowing orange through the slats. Masks and loose baskets and blankets not counted.",
+  "score": 78
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "lantern, thatch, rails, tied sheaves and leaf bunches",
-   "says": "Study richer: full fine-stemmed sheaves against flat ribbon strips and square leaf cards; thatch is a flat streak texture.",
-   "score": 74
+   "there": "lantern, thatch with rails, tied sheaves and leaf bunches",
+   "says": "Study richer: fine-stemmed full sheaves against flat ribbon strips and square leaf cards; thatch a streak texture with no ragged depth.",
+   "score": 78
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3
    ],
    "render": 1,
-   "there": "thatch, rail, hung sheaves and leaf bunches",
-   "says": "Study richer: dense row of full sheaves against thinner sparser ones; thatch has no reed layers or ragged depth; rail ties weak.",
-   "score": 72
+   "there": "row of sheaves and leaf bunches on rails under thatch",
+   "says": "Study richer: a dense even row of full fibrous sheaves against thinner, sparser ones and leaf cards; rail ties weaker; thatch lacks reed layers.",
+   "score": 74
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3
    ],
    "render": 1,
-   "there": "thatch, curved ribs, lantern, hung bunches",
-   "says": "Study richer: thatch courses and lashed ribs against streaked flat texture and ribs with no lashing. Lantern equal.",
-   "score": 74
+   "there": "curved ribs, thatch, rails, sheaves, bunches, lantern",
+   "says": "Study richer: thatch courses and lashed rib joints against streaked flat texture and ribs hardly lashed. Lantern and sheaves near.",
+   "score": 76
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.5
    ],
    "render": 1,
-   "there": "slat wall, braces, three woven discs",
-   "says": "Study richer: finer bound slats against flat bars with glowing gaps and a brown smear stripe. Woven discs as rich as hats. Masks not counted.",
-   "score": 82
+   "there": "slatted wall with diagonal poles, woven discs, leaf bunches",
+   "says": "Study richer: finely bound slats against flat bars with block ties and bright orange gaps and a brown smear stripe. Discs as rich as hats. Masks not counted.",
+   "score": 78
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.5
    ],
    "render": 1,
-   "there": "slat wall, post lashing, woven rolls, rush sheaves, big pot, basket",
-   "says": "Study richer: wall slats tied finer and rolled mat of fine reed; ours rolls have a coarse dot texture and pot is smooth. Fullness equal. Loose baskets not counted.",
-   "score": 82
+   "there": "slat wall, post lashing, rolled mats, rush sheaves, basket, clay jar",
+   "says": "Fullness richer than loose study baskets; study finer: slat ties and reed-fine rolled mat against coarse dot rolls and a smooth jar with smeared grain.",
+   "score": 85
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.6
    ],
    "render": 1,
-   "there": "loom with zigzag weaving, stool, warp, basket of rods",
-   "says": "Study richer: dense warp and crisp weave against sparse warp and a blocky zigzag; rush trough with green rush absent.",
+   "there": "loom with zigzag weaving, stool, rush sheaf, baskets, wall",
+   "says": "Study richer: dense warp threads and crisp fine weave against sparse warp and blocky large-bead zigzag; green rush trough absent.",
    "score": 80
   },
   {
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "three flat net cones, faint rings, basket of rods, woven screen, bed, red slab",
-   "says": "Study richer: round woven fish traps with depth against flat wire lattices and hung rings that hardly read; a red slab on the floor reads as nothing. Loose baskets and bedding not counted.",
-   "score": 58
+   "there": "three hung lattice traps, rope rings, baskets, red slab, woven screen, green pad",
+   "says": "Study richer: round woven fish traps with depth and neck against flat open lattices; rope rings hardly read; the red slab on the floor reads as nothing. Loose baskets and bedding not counted.",
+   "score": 62
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     7
    ],
    "render": 1,
-   "there": "woven screen with zigzag, thin net hammock, two discs, slat wall",
-   "says": "Study richer: two slung hammocks with close cords and a wattle screen with depth against one sparse net that runs into the discs; screen is a flat pixel weave. Masks not counted.",
+   "there": "woven screen, one net hammock, discs, slat wall, pad",
+   "says": "Study richer: two slung hammocks with close cords and a deep wattle screen against one thin net running into the discs; screen is a flat pixel weave. Masks not counted.",
    "score": 68
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "thin mats, pot base, basket, sheaf, planks",
-   "says": "Study richer: thick coarse mats with soft fringe against thin flat ones with spike fringe that overlap and clip each other; no rush bundle on the floor. Planks equal.",
-   "score": 68
+   "there": "two thin mats with fringe, floor, jar, sheaves",
+   "says": "Study richer: thick coarse mats with soft fringe against thin flat ones with cord edge and spike fringe; no tied rush bundle on the floor. Planks equal.",
+   "score": 72
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "stool, thin corded mat, planks, straw flecks",
-   "says": "Study richer: coarse raised weave against flat fine checker; few white flecks against true straw; rush trough absent.",
-   "score": 68
+   "there": "long flat mat, stool legs, planks, a few straw flecks",
+   "says": "Study richer: coarse raised weave and two mats against a fine flat checker; few flecks against real straw; rush trough absent.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "fire bowl on stones, thin mat, planks",
-   "says": "Study richer: hung pot over embers, thick mat, strewn reed straw, ash and soil against a plain bowl with stick crosses; no hung pot, no straw to speak of.",
+   "there": "fire bowl with crossed sticks and stones, mat edge, planks",
+   "says": "Study richer: hung pot over embers, thick mat, strewn straw and soil against a pale bowl of peg-like sticks with no pot, no ash and bare boards.",
    "score": 64
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "fire bowl, bed with green pad, plain box, thin mats",
-   "says": "Study richer: folded blankets and striped cloth (loose) aside, ours has thin flat mats, a bare bed, a plain block chest with hoops and no pot over the fire.",
+   "there": "fire bowl, screen, green pad, plain box with hoops, flat mat",
+   "says": "Study richer: hung pot (folded cloth not counted); ours has a bare thin pad, a plain block chest with floating hoops and a thin flat mat; large bare floor.",
    "score": 60
   }
  ],
- "whole_sha": "1126a261a0fcec225b8d4045d37f279afde26a78aec1bd97d3f8dc14c8c50338"
+ "whole_sha": "2862463fa61ead95f0cfd1b0f4612b74abb8c952cc5d0294b5985f81e4907159"
 }

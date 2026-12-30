@@ -5,10 +5,10 @@
   "fallen-tree.jpg"
  ],
  "renders_sha": [
-  "bb8ddd92f2700cc22d135c7f39ef8a06a349b4aaedfd6abcbcce8464f0efb94d"
+  "dc5e57dae65538937099052fac298fb6cfe63994aea6edb2b1a96257d564185c"
  ],
  "whole": {
-  "says": "Study richer in material, wear and growth: barked mossy log with roots and soil, dark littered shore with tufted reeds, patched awning. Ours has all the parts, but a smooth streaked log, bare sandy ground, a flat orange awning and single-stalk reeds.",
+  "says": "log house, root fan, nest, rails, stair, jetty and yard all there; study richer: mossed deep bark, soil and fine roots, lit window, continuous ragged awning, shavings, muddy tufted bank",
   "score": 75
  },
  "squares": [
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "big cypress crown",
-   "says": "Not counted: a free-standing tree, the game's own.",
+   "there": "great cypress crown",
+   "says": "the game's own tree; not counted",
    "score": null
   },
   {
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "broken trunk in a flat crown",
-   "says": "Not counted: free-standing trees, the game's own.",
+   "there": "broken trunk above a crown",
+   "says": "the game's own tree; not counted",
    "score": null
   },
   {
@@ -50,9 +50,9 @@
     4.2
    ],
    "render": 1,
-   "there": "roof rail, up-turned root tips, trees behind",
-   "says": "Rail as good. Study's root tips carry fine hair twigs; ours are thick blunt zigzag tubes.",
-   "score": 90
+   "there": "rail posts, rope, root tips before cypresses",
+   "says": "rail as good; study richer in fine twigs at the root tips; ours root tips smooth horns; trees not counted",
+   "score": 93
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.2
    ],
    "render": 1,
-   "there": "woven nest platform and root fan",
-   "says": "Nest about as good. Study richer in the root fan's fine tangled twigs; ours are a few thick kinked tubes with painted streaks.",
-   "score": 82
+   "there": "root fan of smooth striped tubes, woven nest platform",
+   "says": "nest as full; study richer: many fine broken rootlets and soil in the fan; ours thick smooth prongs with zigzag bands",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7
    ],
    "render": 1,
-   "there": "awning post, cloth edge, stacked timber, stump",
-   "says": "Study richer in material and wear: patched ragged sacking awning, packed timber, trodden ground. Ours awning is a clean flat orange sheet on bare sand. The big trunk is the game's own and not judged.",
-   "score": 70
+   "there": "awning post, separate hide patches on a pole frame, stump, ferns on sand",
+   "says": "study richer: one patched ragged sacking awning with sag and fringe, stacked timber, trodden ground; ours a row of flat tan squares with gaps (near trunk is the game's own, not counted)",
+   "score": 68
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "log house, awning, barrel, woodpile, door, window, pot, drying rack",
-   "says": "Door, pot and rack as good. Study richer in bark, moss on the log top, lit paned window, aged awning. Ours bark is smooth painted streaks, window an odd hooded slot with no lit panes, leaf cards stand on the log as flat clumps.",
-   "score": 72
+   "there": "log side with flat leaf clumps and plate-like knots, awning frame, pole rack, door, pot, woodpile, barrel",
+   "says": "door, pot and rack as good; study richer: deep bark, moss on the log top, lit four-pane window, whole awning; ours streaked paint for bark, odd flat discs on the log, leaf cards in clumps",
+   "score": 70
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.9
    ],
    "render": 1,
-   "there": "lantern, roof rail, ladder, log side with growth",
-   "says": "Study far richer: deep bark, thick moss, hanging fine roots, stones, fungus and lush soil at the foot. Ours log side is a smooth olive cylinder on bare sand with sparse plants.",
-   "score": 62
+   "there": "smooth streaked log, round hooded window, ladder, lamp, barrel, hide on a stand, sparse ferns",
+   "says": "study far richer: thick moss cap, hanging fine roots, shelf fungus, stones and dark soil at the foot; ours log bare and smooth on flat sand",
+   "score": 66
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "root mass, lantern post, plank stair, nest on posts",
-   "says": "Stair, rails and nest as good. Study richer in the root mass: packed soil and many fine roots. Ours is a few smooth thick limbs on a plain brown lump.",
-   "score": 80
+   "there": "root fan, lamp post, stair and rails, nest on trunks",
+   "says": "stair, rails and nest as good; study richer: soil clods and a mesh of fine roots in the root mass; ours clean smooth tubes",
+   "score": 82
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.9
    ],
    "render": 1,
-   "there": "shore with reeds, basket, stump, mats",
-   "says": "Study richer: thick tufted reeds with seed heads on dark mud. Ours reeds are thin pale single stalks on flat sand, the mats lie half sunk as flat brown cut-outs.",
+   "there": "thin pale reed stalks on flat sand, flat orange mats half sunk, basket of sticks, stump, pads",
+   "says": "study richer: thick tufted reeds with seed heads, dark wet mud; ours single pale stalks and flat brown cut-outs at the water",
    "score": 62
   },
   {
@@ -148,9 +148,9 @@
     8.7
    ],
    "render": 1,
-   "there": "shaving horse, canoe, basket, stacked poles",
-   "says": "Study richer: shaving litter, fitted canoe with thwarts, dark trodden mud. Ours canoe is a thin shallow shell with water and reeds showing through it, no chips, bare sand.",
-   "score": 62
+   "there": "planked boat, shaving horse, orange mat, basket, sparse dots on sand",
+   "says": "study richer: chips and shavings in a heap, pail, stacked poles, thwarts clear; ours reed stalks show through the hull, bare smooth sand",
+   "score": 68
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     9.2
    ],
    "render": 1,
-   "there": "canoe end, reeds, lily pads, bank",
-   "says": "Study far richer: mossy stepped mud bank, clumps of cattails, ferns. Ours bank is a flat smooth sand slope meeting the water at a ruler line, reeds as evenly spaced sticks.",
+   "there": "smooth sand slope with evenly spaced reed sticks, boat bow, pads",
+   "says": "study far richer: mossy mud bank with broken edge, cattail clumps, ferns; ours flat sand meeting the water on a ruler line",
    "score": 55
   },
   {
@@ -176,10 +176,10 @@
     9.4
    ],
    "render": 1,
-   "there": "plank jetty, roped post, reeds, shrub",
-   "says": "Jetty, posts and rope as good. Study richer in reed tufts and the dark bank under the planks.",
-   "score": 88
+   "there": "plank jetty with roped posts, reeds, ferns",
+   "says": "jetty as good; study richer: thick tufted reeds, shrub and mud bank under the jetty; ours reeds thin",
+   "score": 83
   }
  ],
- "whole_sha": "43ea1bd8799940529cf490fd37238232ef4119b45da4a704fa5c4b233c470851"
+ "whole_sha": "ada11ac352ccf5cd76c0ec183d104905fb752aba4f4fe14a96c41ff0325231e2"
 }

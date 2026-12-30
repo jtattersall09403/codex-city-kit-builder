@@ -5,10 +5,10 @@
   "trunk-house.jpg"
  ],
  "renders_sha": [
-  "2f6b74d403e8a40fde4bcde110f1e19edbb38e2fbefaebc30da4c4cf62b36f22"
+  "198836b33c49e4d467f1c7518cf14affe9eca70197a792b3f4b784d75d9bbde0"
  ],
  "whole": {
-  "says": "Study richer in material and fullness: thick fur pelts, a paned window, a crammed shelf with fish and rolls, straw litter. Ours is close in build and furniture, but has flat orange hides, a repeating blotch pattern on the walls, a sparser shelf and flat straw patches for rugs.",
+  "says": "room, beams, hatch, stair, table, stools, shelves and pots as full; study richer: furred pelts, hung fish and baskets, hearth with fire, straw litter, grooved wall",
   "score": 82
  },
  "squares": [
@@ -22,8 +22,8 @@
     3.2
    ],
    "render": 1,
-   "there": "beams, plank wall, wall post",
-   "says": "Beams as good. Study's wall has upright grooved grain; ours repeats a blurred scale-like blotch that reads as a tile.",
+   "there": "beams, plank-toned wall with a repeating scale blotch, post",
+   "says": "beams as good; study richer: upright grooved grain with depth and a bow on the wall; ours wall reads as a tiled scale pattern",
    "score": 82
   },
   {
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ceiling hatch rim, beams, hide shield, lantern",
-   "says": "Study richer: rope-bound stitched rim, stitched hide shield with a tusk. Ours rim is a smooth dark strip and the shield a blank faceted pale shape.",
-   "score": 78
+   "there": "beams, smooth dark hatch rim, pale faceted shield, lamp, cord",
+   "says": "study richer: rope-stitched hatch rim, stitched hide shield with tusk; ours rim a smooth strip and shield a blank faceted shape",
+   "score": 82
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "hatch opening, beams, lantern, cord",
-   "says": "Nearly equal. Study has a stitched rim and a twisted vine on the post; ours rim is plain.",
-   "score": 90
+   "there": "beams, hatch rim, lamp, hung bunches",
+   "says": "near equal; study richer: stitched rim and vines on the post",
+   "score": 93
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.4
    ],
    "render": 1,
-   "there": "stair underside, beams, supports",
-   "says": "As well made: treads, posts and bracket match in form and grain.",
+   "there": "stair underside, posts, brace, beam",
+   "says": "neither is richer: treads, posts and brace are as well formed and worn",
    "score": 97
   },
   {
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "tool rail, wall, post, hearth back",
-   "says": "Tool rail is as well made. Study's wall and post are richer in grain and twist; ours wall shows the blotch tile and two odd star-shaped marks.",
-   "score": 88
+   "there": "rail of hung tools, hearth back, post",
+   "says": "tool rail about as rich as the bow and basket (pole rack left out); wall tile reads flat",
+   "score": 90
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "wall shelves with vessels, baskets, pots, cord",
-   "says": "Shelves and pots as good. Study richer: framed window with bars, hung baskets, bundle. Ours has plain shelves on a bare wall.",
-   "score": 78
+   "there": "two pole shelves with bottles and cups, strung cord, net ball, pots, basket",
+   "says": "shelves and pots as good; study richer: framed barred window, hung baskets, stick bundle; ours bare between the shelves",
+   "score": 80
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     6.8
    ],
    "render": 1,
-   "there": "store shelf, pots, baskets, hung bundles",
-   "says": "Study far fuller: hung fish, rolls, many baskets. Ours shelves are sparse, backed by a flat patterned panel, with a star-shaped flame sprite in mid shelf.",
+   "there": "rack with patterned back panel, few pots, star flame, big jar on top, basket",
+   "says": "study far fuller: hung fish, rolls, many baskets; ours shelves sparse, flat patterned panel, a star-shaped flame sprite mid shelf",
    "score": 72
   },
   {
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "pole or frames with hides, herb bunches",
-   "says": "Study far richer: thick furred pelts with ragged edges and depth, a hung basket. Ours hides are flat plain orange cut-outs on thin frames beside two plain tubes.",
-   "score": 58
+   "there": "two thin frames with flat orange hides, two woven tubes, hung bunches, antler",
+   "says": "study far richer: thick furred pelts with ragged edges, hung basket; ours hides flat plain cut-outs, tubes plain",
+   "score": 60
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "clay hearth with bowl, floor, mat",
-   "says": "Study richer: glowing embers, lidded pot, bowl with spoon, mortar. Ours hearth is a bare box with a dish of pale lumps and no fire.",
-   "score": 72
+   "there": "plain terracotta hearth box, dish of pale lumps, rug edge",
+   "says": "study richer: embers, lidded pot, bowl and spoon, mortar (pots loose), woven mat by the hearth; ours a bare box with no fire",
+   "score": 65
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.6
    ],
    "render": 1,
-   "there": "stool, trunk table, floor, mats",
-   "says": "Table, stool and boards as good. Study has a fur pelt under the table where ours has a flat straw patch.",
-   "score": 90
+   "there": "stool, trunk table, mat corner, dark patch under table",
+   "says": "stool, table and boards as good; study richer: second woven mat and furred pelt under the table",
+   "score": 87
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     9.6
    ],
    "render": 1,
-   "there": "table, stool, boards, litter, pelt",
-   "says": "Stool, table and boards as good. Study has more straw litter and a soft pelt; ours rugs are flat with hard cut edges.",
+   "there": "table, stool, boards, edge of hide",
+   "says": "near equal; study richer: strewn straw and furred pelt",
    "score": 88
   },
   {
@@ -176,10 +176,10 @@
     9.8
    ],
    "render": 1,
-   "there": "floor, pelt, straw, stair newel post, basket",
-   "says": "Study richer: furred pelt, knotted newel post and rail, loose straw. Ours is a flat straw sheet with a straight hard edge, two plain tubes and no post.",
+   "there": "flat brown hide sheet with straight edges, two woven tubes, basket",
+   "says": "study richer: furred ragged pelt, knotted newel post and rail, loose straw; ours a flat sheet, no post",
    "score": 62
   }
  ],
- "whole_sha": "e06b58387f11fd2552831a1569c22b051afa284a384d201efd106e3b9f0934ed"
+ "whole_sha": "fbb8539a3500009e0e7ec5a678747daa021ed560f3b4ec092ea9b779c5263f25"
 }

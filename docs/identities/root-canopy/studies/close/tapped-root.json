@@ -5,11 +5,11 @@
   "tapped-root.jpg"
  ],
  "renders_sha": [
-  "c2d55a891b3a1316be00ad8d9aa665dc435ee4fe14af5dfdb638f6f10b8039f3"
+  "1668c23cb6421611531e5861215db72bd120fb57a73177eebac490a0000f5888"
  ],
  "whole": {
-  "says": "study richer in the root-hair bank, lit deep tunnel, moored dugout and camp packed under the roots; ours a flat painted bank, shallow tunnel, no boat, thin stick reeds",
-  "score": 74
+  "says": "close; study richer in the bank (broken lip, hair roots, leaf litter), the deep tunnel, the boat and cauldron; ours bank is a flat striped wall and the foreground sparse",
+  "score": 75
  },
  "squares": [
   {
@@ -22,22 +22,22 @@
     4
    ],
    "render": 1,
-   "there": "one free-standing trunk with limbs",
-   "says": "not counted: free-standing trees, the game's own",
+   "there": "a free-standing trunk with limbs and moss",
+   "says": "not counted: a free-standing tree, the game's own",
    "score": null
   },
   {
    "square": "A2",
    "shows": "swollen cut end of the tapped limb, a dense row of taps with green vials, sap drops",
    "ours": [
-    1.8,
-    1.2,
-    4.8,
-    4
+    2.3,
+    0,
+    7.6,
+    3.8
    ],
    "render": 1,
-   "there": "tapped limb underside with many taps, dark cups and sap ribbons",
-   "says": "near; study's cut end rounder and vials read green with drops; ours sap as flat ribbons, cups dull lumps",
+   "there": "the tapped limb with rows of taps, brown cups and orange drips",
+   "says": "study slightly richer: green vials and round drops with depth, a clean swollen end; ours drips are flat ragged orange sheets, cups dull, cut end a crumpled facet ring",
    "score": 85
   },
   {
@@ -50,8 +50,8 @@
     4.4
    ],
    "render": 1,
-   "there": "cut limb end and trunks behind",
-   "says": "not counted: free-standing trees, the game's own",
+   "there": "free-standing trunks behind the cut end",
+   "says": "not counted: a free-standing tree, the game's own",
    "score": null
   },
   {
@@ -64,8 +64,8 @@
     4.6
    ],
    "render": 1,
-   "there": "one free-standing trunk",
-   "says": "not counted: free-standing trees, the game's own",
+   "there": "a free-standing trunk with limbs",
+   "says": "not counted: a free-standing tree, the game's own",
    "score": null
   },
   {
@@ -74,41 +74,41 @@
    "ours": [
     0,
     3.6,
-    2,
-    6.8
+    2.4,
+    7
    ],
    "render": 1,
-   "there": "lantern post before a bank with flat root strips",
-   "says": "study richer in bank relief and root lip; ours flat straps painted on an even slope",
-   "score": 72
+   "there": "root-striped earth bank and lantern post",
+   "says": "study richer: rounded broken bank, hair roots, grass tufts; ours a flat wall with painted-looking root stripes",
+   "score": 70
   },
   {
    "square": "B2",
    "shows": "tapped tree's base gripping the bank edge, hanging root hairs",
    "ours": [
     0.6,
-    2.6,
-    3.4,
+    1.8,
+    3.6,
     6.4
    ],
    "render": 1,
-   "there": "underside of tapped tree base over a bank with strap roots",
-   "says": "study far richer: thick root lip gripping the edge with a fringe of fine root hairs; ours flat greenish straps",
-   "score": 62
+   "there": "limb base over the earth bank",
+   "says": "study richer: the base grips an overhanging lip with a dense fringe of hair roots; ours no lip or fringe, flat bank under it",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "lit root tunnel running deep, ropes, racks, fern, roots on the bank",
    "ours": [
-    3.4,
+    3.2,
     4.4,
-    5.6,
-    6.8
+    6,
+    7
    ],
    "render": 1,
-   "there": "root arch with shallow blank tunnel, lantern, pots",
-   "says": "study richer: tunnel runs deep and lit, ropes, racks, knotted roots; ours a flat dim recess, smooth bank",
-   "score": 60
+   "there": "arched root tunnel mouth with lantern, plants, jars",
+   "says": "study far richer: deep lit tunnel, rope coils, racks, knotted roots over it; ours a shallow dull alcove in a flat wall, smooth arch",
+   "score": 65
   },
   {
    "square": "B4",
@@ -116,27 +116,27 @@
    "ours": [
     5.6,
     3.8,
-    8.4,
-    7
+    8.6,
+    7.2
    ],
    "render": 1,
-   "there": "bent root, cloth awning on poles, hung dried things, fire",
-   "says": "study richer in bark ridges and root hairs; ours root smeared green, little hair root",
-   "score": 78
+   "there": "bent root, awning on poles, fire, hung pods",
+   "says": "study richer: bark-detailed root, hair roots behind, hung game; ours smeared green root, smooth pods",
+   "score": 80
   },
   {
    "square": "C1",
    "shows": "water edge with reeds, broken bank, fish trap",
    "ours": [
     0,
-    7,
+    6.8,
     3,
     10
    ],
    "render": 1,
-   "there": "reeds, lily pads, log, bank",
-   "says": "study richer: broken stony bank and fish trap; ours no trap, stick reeds, smooth bank",
-   "score": 60
+   "there": "water edge with reeds, lily pads, log",
+   "says": "study richer: broken stony bank and fish trap; ours a straight soft edge, thin reeds (water itself not counted)",
+   "score": 75
   },
   {
    "square": "C2",
@@ -145,12 +145,12 @@
     3.4,
     6.4,
     5.3,
-    8
+    8.4
    ],
    "render": 1,
-   "there": "hollowed log trough with ferns",
-   "says": "near; ours flat hexagon end cap, no leaf litter or mooring post",
-   "score": 82
+   "there": "hollowed log trough with liquid",
+   "says": "study richer: leaf litter, shrub, post; ours trough good but ground bare and speckled",
+   "score": 80
   },
   {
    "square": "C3",
@@ -158,28 +158,28 @@
    "ours": [
     5,
     6,
-    6.8,
-    7.7
+    7,
+    8.2
    ],
    "render": 1,
-   "there": "jars, patterned basket, log bundles, shelf with lamp",
-   "says": "as full and as well made",
-   "score": 92
+   "there": "patterned basket, jars, pipe bundle, wood stacks, jetty end",
+   "says": "near equal; ours ground a little barer",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "iron cauldron on hearth, stools, sleeping mat, moored dugout boat",
    "ours": [
-    6.3,
-    5.7,
-    9.3,
+    6.5,
+    5.8,
+    9.8,
     9
    ],
    "render": 1,
-   "there": "jetty, small pot on hearth, stools, racks",
-   "says": "study richer: moored dugout boat, big iron cauldron, sleeping mat; ours no boat, pot tiny",
-   "score": 55
+   "there": "fire and small pot, stools, hides, table, jetty",
+   "says": "study richer: big iron cauldron, moored dugout boat, sleeping mat; ours tiny pot, no boat in view",
+   "score": 75
   }
  ],
- "whole_sha": "1ee7a5126a653bcca9999994ab1bbb3c87a76fac0a3558a6595b10d36d94df17"
+ "whole_sha": "dbea6a26db87260cb58695a521db515d0e57938f16c3c688f6334866b8ddee26"
 }

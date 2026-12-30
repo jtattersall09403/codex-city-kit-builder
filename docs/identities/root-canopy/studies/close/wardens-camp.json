@@ -5,26 +5,26 @@
   "wardens-camp.jpg"
  ],
  "renders_sha": [
-  "0f0570a84cdd6aadeeb78bc7c86a36ea3777a79541cf96166a7abba83c44d2c8"
+  "b6646d26d09f775d52efa42b54364475d6f4461f6e258164ee75368e60f60d59"
  ],
  "whole": {
-  "says": "lodge and yard well matched; study richer in ragged bound thatch, straw-littered ground, fire and tripod, woven screen and fence",
-  "score": 78
+  "says": "hut reads well; study richer in shaggy thatch depth, fire tripod, wattle fence and damp littered ground; ours ground flat and pale, thatch in hard-edged cards",
+  "score": 75
  },
  "squares": [
   {
    "square": "A1",
    "shows": "overhanging leaves, sky, roof corner",
    "ours": [
-    1.6,
-    0,
+    2.2,
+    0.6,
     3.2,
     2.6
    ],
    "render": 1,
-   "there": "finial sheaf and roof corner",
-   "says": "as well made; leaves and sky not counted",
-   "score": 92
+   "there": "thatch roof corner, pole ends, sheaf finial",
+   "says": "near equal; ours thatch is flat slabs with hard cut edges",
+   "score": 88
   },
   {
    "square": "A2",
@@ -36,37 +36,37 @@
     3.6
    ],
    "render": 1,
-   "there": "finial, ridge and thatch tiers",
-   "says": "study richer: rope lattice ties, shaggy strands; ours flat card tiers with straight cut edges",
-   "score": 78
+   "there": "roof end with finial and thin ties",
+   "says": "study richer: ragged fibrous thatch, thick lashed ties; ours flat cards, thin ties",
+   "score": 82
   },
   {
    "square": "A3",
    "shows": "big furrowed trunk with limbs and moss, second finial, lashed thatch ridge",
    "ours": [
     5.4,
-    0,
+    1,
     7.6,
-    3
+    3.4
    ],
    "render": 1,
    "there": "second finial and thatch ridge, trunk behind",
-   "says": "study richer: crossed lashings along the ridge, deeper thatch; ours few poles, flat cards",
-   "score": 76
+   "says": "study richer: lattice of lashed ties on the ridge, fibrous edge; ours ties sparse, black stray sticks",
+   "score": 80
   },
   {
    "square": "A4",
    "shows": "leaf boughs and sky",
    "ours": [
-    7.4,
-    1.8,
-    9.4,
-    4.2
+    7.2,
+    2.2,
+    8.8,
+    4.4
    ],
    "render": 1,
    "there": "rounded thatch roof end",
-   "says": "study richer in ragged strands and ties; ours stepped flat plates with hard corners",
-   "score": 72
+   "says": "study richer: shaggy tiers; ours hard stepped card edges",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "plain stake screen and posts",
-   "says": "study far richer: woven zigzag screen and a wattle fence; ours bare stakes, no fence",
-   "score": 55
+   "there": "stick screen and post with hanging rope and matting",
+   "says": "study richer: woven zigzag screen, long wattle fence; ours plain sticks, no fence",
+   "score": 70
   },
   {
    "square": "B2",
@@ -92,23 +92,23 @@
     7.4
    ],
    "render": 1,
-   "there": "thatch wall, lantern on hooked post, rail",
-   "says": "lantern and post as good; study's thatch has depth and twisted rope ties, ours flat sheets",
-   "score": 74
+   "there": "thatch wall, hooked lantern, rail on posts, baskets",
+   "says": "study richer: deep shaggy tiers with rope courses, lashed crossed poles; ours flat planes of straw texture",
+   "score": 78
   },
   {
    "square": "B3",
    "shows": "thatch swept up over the doorway, tied-back curtain, reed wall, baskets, stones",
    "ours": [
-    4.4,
-    3.6,
-    7.4,
-    7
+    4.6,
+    3.8,
+    7.8,
+    6.8
    ],
    "render": 1,
-   "there": "thatch arch over the doorway, reed wall, basket, trap",
-   "says": "study richer in thatch depth and ties; ours faceted door edge and flat strips; curtain not counted",
-   "score": 72
+   "there": "thatch swept over doorway, reed wall, baskets",
+   "says": "study richer: ragged layered eave, tied curtain (left out), stones and bundles; ours eave flat, hard angular cuts",
+   "score": 78
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "thatch hut end, fern, two sheaves",
-   "says": "study's thatch shaggy and layered; ours flat saw-edged plates",
-   "score": 72
+   "there": "thatch hut end with plants and sheaves",
+   "says": "study richer: shaggy tiers; ours flat stepped cards, one large palm-like fern",
+   "score": 75
   },
   {
    "square": "C1",
@@ -130,27 +130,27 @@
    "ours": [
     0,
     5.8,
-    4,
-    9.9
+    4.2,
+    10
    ],
    "render": 1,
-   "there": "half-made basket, mat, pot",
-   "says": "basket as good; study richer: trough of rushes, knife, rope coils, loose rushes, tripod",
+   "there": "half-made basket, mat, pot on fire ring",
+   "says": "study richer: trough of rushes, knife, rope coils, tripod; ours basket stakes bare, pot and mat plain",
    "score": 68
   },
   {
    "square": "C2",
    "shows": "tripod, cook pot, fire with stones, straw litter, rope coils, sheaf",
    "ours": [
-    1.2,
+    1.5,
     6.5,
     5.2,
     10
    ],
    "render": 1,
-   "there": "pot on stones, two bare logs, mat",
-   "says": "study far richer: tripod with lashing, hook, embers and ash, rope coils, straw; ours pot sits with no hanger and no fire",
-   "score": 48
+   "there": "pot sitting on fire ring, mat, rolls, post",
+   "says": "study far richer: lashed tripod with hung pot, embers, straw litter, rope coils; ours no tripod, no fire seen, bare ground",
+   "score": 55
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "baskets, mats, bundles, stool, table",
-   "says": "more objects than study; ground is flat pale with sprigs, no straw litter or trodden mud",
-   "score": 80
+   "there": "baskets, rolled mats, stool, bundles on ground",
+   "says": "study ground richer: trodden mud, straw, puddles; ours flat pale speckled dirt with evenly spaced grass blades",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "ground, grass, fern, puddle",
-   "says": "not counted: only ground and plants of the game's own, puddle left out",
-   "score": null
+   "there": "table with pots and candles, sheaves, fern, stump",
+   "says": "study ground richer: thick tufts and low cover; ours pale bare dirt, ragged flat fern cards",
+   "score": 65
   }
  ],
- "whole_sha": "71bc25f4ad0d7ef1941039c0c451a17db181d0e084af87a8f722bf9c77d1a679"
+ "whole_sha": "4bda4f623e137650434379c44bd61c9ce1fe0940a47f6e1064f025ad32addc84"
 }

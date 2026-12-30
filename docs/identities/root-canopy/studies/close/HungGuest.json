@@ -5,11 +5,11 @@
   "hung-guest.jpg"
  ],
  "renders_sha": [
-  "6e340e955a75bb434fd034e6c7fc0892782cd4e4dead568e33380967cace884e"
+  "73927d890529f78a3281b5577f070d55be6180a8539296dac36c7d146f2cdaf6"
  ],
  "whole": {
-  "says": "Study richer: thin round irregular withies with moss, leafy flowering herbs, zigzag window lacing, folded green bedding. Ours has a repeating spindle-blade wall tile, a ragged straw-card throw, smooth cream bedding and white slivers on floor and mat. Open window, loose things, chest and vessels not counted.",
-  "score": 76
+  "says": "Study richer in herbs with flower heads, neat green bedding and fine wall rods. Ours wicker is now woven and lashed, windows zigzag laced, hammock and mat good; but the throw is a flat ragged card, the bedding smooth cream and the bunches flat cards. Window, loose things, chest and vessels not counted.",
+  "score": 88
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3
    ],
    "render": 1,
-   "there": "wicker, lashed post, two dry leaf bunches, hammock ropes",
-   "says": "Study richer: bunches are cones of flat cards with no flower heads or soft leaf mass; wicker is a repeating spindle tile without rods or moss.",
-   "score": 68
+   "there": "woven wall, ribs, two leaf bunches, hammock ropes, window edge",
+   "says": "Study richer: bunches are flat dark leaf cards with no flower heads or stems; weave as deep and better lashed.",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.5
    ],
    "render": 1,
-   "there": "net hammock, laced-less window, lantern, wicker",
-   "says": "Study richer: no zigzag lacing at the window; wicker tile repeats. Net hammock as rich as the study's or richer, lantern equal.",
-   "score": 74
+   "there": "woven wall, rope hammock, windows, lantern, bunches, charm cord",
+   "says": "Ours hammock, lacing and weave as rich; study only a little finer in the net mesh. Ours hammock bed reads dark and flat inside.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.5
    ],
    "render": 1,
-   "there": "lantern, window, two thin bunches, charm strings on a hoop",
-   "says": "Study richer: bunches are bare brown twigs against flowering herbs; no zigzag lacing; wicker tiled. Charm strings equal.",
-   "score": 76
+   "there": "lantern, laced window, two bunches, wind-string hoop, charm cords",
+   "says": "Ours charm strings and lacing as rich or richer; bunches are flat brown twig cards with no flowers.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "lashed post, wicker, straw and reed bunches, rope ring",
-   "says": "Study richer: bunches are bare sticks and needles against broad leafy herbs; wicker is a regular tile, no moss. Post near.",
-   "score": 68
+   "there": "woven wall, rib, bunches, rod bundles, rope ring",
+   "says": "Study richer: broad soft herb leaves against flat spiky cards and straight red rods; moss on wicker. Post and weave equal.",
+   "score": 85
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wicker wall, post, hammock net above",
-   "says": "Study richer: wicker is a flat dashed tile with black gaps against individual rods with moss; rails read as striped hose and lashings thinner. Window not counted.",
-   "score": 62
+   "there": "woven wall with curved post, hammock underside",
+   "says": "Weave as deep and full as the study's; study has finer cord lashings at post crossings and moss. Window not counted.",
+   "score": 90
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "window, post, bed head with pillow, bench post",
-   "says": "Study richer: no zigzag lacing at the window; wicker tiled flat. Bed head, post and pillow equal.",
-   "score": 74
+   "there": "laced window, bed head, post, pillow, woven wall",
+   "says": "Equal: lacing, weave, post and pillow as rich. Window opening not counted.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.4
    ],
    "render": 1,
-   "there": "bed with straw throw and pillow, log frame, bench",
-   "says": "Study richer: throw is a ragged straw-card slab with notched edge against a neat thick folded blanket; wicker tiled. Frame equal. Cloak not counted.",
-   "score": 68
+   "there": "bed with pillow, ragged brown throw, log frame",
+   "says": "Study richer: a neat thick folded blanket against a stiff ragged sheet with spiky edge and speckled black top; smooth cream mattress. Frame and mat edge good. Cloak not counted.",
+   "score": 66
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "wicker wall, post, rope ring, reed bunches, shelf with two cups and rags",
-   "says": "Study richer: wicker tile with dashes; rails read as hose; rags on the shelf are shapeless pale lumps. Post near. Cloak, satchel, candle not counted.",
-   "score": 70
+   "there": "woven wall, rod bundles, rope ring, shelf with two cups and pale lumps",
+   "says": "Study richer: thick cord lashings on the curved post, ours thin; pale lumps on the shelf are shapeless. Cloak, satchel, candle not counted.",
+   "score": 87
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.5
    ],
    "render": 1,
-   "there": "wicker wall, angled post, planks, a plain chest stand-in",
-   "says": "Study richer: wall is a dashed tile against fine rods; white slivers on the planks. Post and floor equal. Chest not counted.",
-   "score": 72
+   "there": "woven wall, floor, plain box with two wire hoops",
+   "says": "Wall and floor equal or richer. Chest not counted; ours reads as a block with floating hoops.",
+   "score": 94
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "planks, bench leg, patterned mat with corded edge",
-   "says": "Ours mat richer than the flat study mat; planks equal. White slivers strewn on boards and mat detract.",
-   "score": 92
+   "there": "woven diamond mat with corded edge and fringe, planks, bed leg",
+   "says": "Ours mat far richer than the flat study mat; planks equal.",
+   "score": 100
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "planks, bench leg, patterned fringed mat",
-   "says": "Ours mat richer in weave; planks equal. White needle fringe and slivers read as litter.",
-   "score": 92
+   "there": "woven diamond mat, planks, bed rail",
+   "says": "Ours mat richer in weave and edge; planks and rail equal.",
+   "score": 100
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "three-legged stool, wicker behind, floor",
-   "says": "Study richer: stool top is a flat faceted disc with blurred grain and legs smeared, low-poly against a turned worn top; wall tile dashed. Vessels not counted.",
-   "score": 72
+   "there": "three-legged stool, woven wall, floor",
+   "says": "Study richer: a turned worn top with rim against a flat faceted disc with blotched grain; legs smeared. Vessels not counted.",
+   "score": 76
   }
  ],
- "whole_sha": "16ac0babdf60ffbfb3977bae138cc2e8afd27fe8bf685bb73a24c789a4f6bec5"
+ "whole_sha": "20adf2471b096bb51d745d8465c1092a2512ebb2b501d367fea6656acfbdd699"
 }
