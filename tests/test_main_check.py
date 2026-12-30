@@ -30,5 +30,6 @@ def test_the_writers_own_check_runs_where_nifly_is_not():
 
 
 def test_a_push_behind_main_stops_before_the_build():
-    first = main_check.git("rev-list", "--max-parents=0", "HEAD").stdout.split()[0]
-    assert main_check.main(first, "HEAD") == 1
+    # A commit of its own with no history: in a shallow clone the oldest commit can be HEAD itself, and the check would then run itself without end.
+    other = subprocess.run(["git", "-C", str(main_check.ROOT), "-c", "user.name=t", "-c", "user.email=t@t", "commit-tree", "HEAD^{tree}", "-m", "t"], capture_output=True, text=True, check=True).stdout.strip()
+    assert main_check.main(other, "HEAD") == 1
