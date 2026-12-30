@@ -3,11 +3,36 @@ from stock import *  # noqa: F403
 from stock import BEAST, COPPER, REED, RIVER, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
 
+def _wetline(m, l, b, d, skin, deep, seed=0):
+    """What the water leaves on a hull: a black, slimed strake that ends in an uneven line a hand above it, weed on it below. z = 0 is the hull's own water, `deep` over it the real one."""
+    lap = skin == "lapped"
+    g = np.random.default_rng([5, abs(int(seed))])
+    S = np.sin(np.linspace(-1, 1, 19)*1.25)/math.sin(1.25)*.985
+    e = 1.35 if lap else 1.6
+    wide = b/2*(1-np.abs(S)**(2.4 if lap else 2.6))**(.75 if lap else .7)
+    top = d*(.60+.52*S*S) if lap else d*(.55+.45*S*S*np.where(S > 0, 1.1, .9))
+    low = -.12+.42*d*np.abs(S)**3.2 if lap else -.38*d*(1-np.abs(S)**3)
+    flat = .16 if lap else .06
+    for q in (-1, 1):
+        rag = g.uniform(-.012, .016, len(S))
+        rows = []
+        for h, k in ((-.06, 0), (.0, 0), (.055, .5), (.095, 1)):
+            z = np.maximum(deep+h+k*rag, low+.01)
+            t = np.clip((z-low)/(top-low), 0, 1)**(1/e)
+            y = wide*(flat+(1-flat)*t**(.62 if lap else .55))+(.034 if lap else .006)*np.minimum(1, wide/.2)*(1 if k < 1 else .8)
+            rows.append(np.stack([S*(l/2-.16*(1-t)*np.abs(S)), q*np.maximum(y, .006), z], -1))
+        G = np.array(rows)
+        uv = np.stack([G[..., 0]/4.+.2*q, np.broadcast_to(np.array([.02, .045, .07, .09])[:, None], G.shape[:2])], -1)
+        c = np.array([[.09, .13, .07], [.12, .17, .08], [.24, .29, .14], [.36, .36, .26]])[:, None]*np.ones((4, len(S), 1))
+        m.grid("SrWhite", G, uv, c*g.uniform(.8, 1.15, (1, len(S), 1)), True, flip=bool(np.cross(G[1, 9]-G[1, 8], G[2, 8]-G[1, 8])[1]*q < 0))
+
+
 def boat(l, b, d, wood, skin="smooth", seats=2, deep=0., **k):
     """The shared boat with bottom boards in it, so that no water shows inside her: z = 0 is the water.
     deep: how far she is let down into it, laden; her boards are raised by as much, out to her sides."""
     from shapely.geometry import Polygon
     m = works.boat(l, b, d, wood, skin, REED, seats=seats, **k)
+    _wetline(m, l, b, d, skin, deep, k.get("seed", 0))
     if deep:
         lap = skin == "lapped"          # her own lines, as works.boat draws them
         z = deep+.085
@@ -35,6 +60,22 @@ def boat(l, b, d, wood, skin="smooth", seats=2, deep=0., **k):
     return m
 
 
+def withies(m, a, b, z0, z1, o, col=1., seed=0, step=.105, r=.021, swing=.075, posts=2, both=False, wet=.25):
+    """Round withies woven in front of a fence from a to b, each in front of one post and behind the next, so that the wall stands out and in as wattle does: 24 triangles each a metre and a half.
+    o: the way the side that is seen looks. posts: how many posts' spans there are. wet: up to what height they are black from the water."""
+    g = np.random.default_rng([13, abs(int(seed))])
+    a, b, o = np.asarray(a, float)[:2], np.asarray(b, float)[:2], np.asarray(o, float)[:2]
+    k = 2*max(1, posts)
+    z, i = z0, 0
+    while z < z1:
+        thick = r*g.uniform(.78, 1.2)
+        for sd in ((1, -1) if both else (1,)):
+            P = [V(*(a+(b-a)*j/k+o*sd*(.018+(swing if (j//2+i) % 2 == (sd > 0) else .012) if j % 2 == 0 else .018+swing*.45)), z+g.uniform(-.012, .012)) for j in range(k+1)]
+            craft.rope(m, P, thick, REED, "bark", sides=3, tail=False, col=np.asarray(col, float)*g.uniform(.62, 1.12)*(np.array([.42, .50, .34]) if z < wet else 1.))
+        z += step*g.uniform(.82, 1.2)
+        i += 1
+
+
 def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, both=True, every=.8):
     """A wattle fence in the water along points: stakes from the bed, weave between them, a thick woven crest `over` the water (rising to over1)."""
     m = Mesh()
@@ -57,11 +98,7 @@ def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, bo
         t = np.asarray(who.tint)*R.uniform(.78, .98)
         cover.withy(m, a, b, foot, h-.10, WATTLE, col=t, seed=i, both=both, wet=(0, .34))
         u = unit(b-a)
-        for r_, z in enumerate(np.arange(.06, h-.16, .19)):          # thick withies in and out of the stakes, over the fine weave
-            for sd in ((-1, 1) if both else (-1,)):
-                o = V(-u[1], u[0], 0)*sd
-                k = .085 if (i+r_) % 2 else .035
-                craft.rope(m, [a+o*(.12-k)+Z*z, (a+b)/2+o*k*.9+Z*(z+R.uniform(-.02, .02)), b+o*k+Z*z], .021, REED, "bark", sides=3, col=t*R.uniform(.66, 1.12)*(.55 if z < .2 else 1.), tail=False)
+        withies(m, a, b, .05, h-.15, (u[1], -u[0]), t, seed*31+i, .118, .022, .070, 1, both, .16)
         if crest:
             for k in range(3):          # the last withies, thick enough to walk a hand along
                 off = .055*(1 if (i+k) % 2 else -1)
@@ -236,9 +273,7 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
         if walls:          # thick withies woven in and out of its posts, on the river's side
             u = (b-a)/L
             o = np.array([u[1], -u[0]])*(1 if Polygon(p).exterior.is_ccw else -1)
-            for t, z in enumerate(np.arange(.10 if i != gap else .95, high-.1, .17)):
-                Q = [V(*(a+u*L*j/(2*k)+o*(.03+(.10 if j % 2 == 0 and (j//2+t) % 2 else .02))), z+.012*math.sin(j*2.1+t)) for j in range(2*k+1)]
-                craft.rope(m, Q, .024, REED, "bark", sides=4, col=np.asarray(who.tint)*(.72+.22*((t*7+i) % 3)/2), tail=False)
+            withies(m, a, b, .06 if i != gap else .95, high-.06, o, np.asarray(who.tint)*1.02, seed*17+i, .112, .026, .085, k, False, .22)
     c = np.array(inner.exterior.coords)
     for a, b in zip(c, c[1:]):          # the pool's own posts, close enough that a gar cannot pass
         L = np.hypot(*(b-a))

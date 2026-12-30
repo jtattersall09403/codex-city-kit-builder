@@ -75,7 +75,7 @@
    "role": "wall",
    "position": [
     1.74,
-    -1.22,
+    -1.16,
     0.0,
     1.5707963267948966
    ],
@@ -388,7 +388,7 @@
    "slot": null,
    "position": [
     1.74,
-    -1.22,
+    -1.16,
     0.0
    ],
    "yaw": -1.570796,
@@ -417,29 +417,29 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.25,
-    -0.8,
+    -0.66,
+    -0.14,
     0.0
    ],
-   "yaw": 0.08,
+   "yaw": 1.630796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: a mat for cold feet 1"
   },
   {
-   "id": "stilt-reed/be77ce060d99ccdb",
-   "mesh": "ARGSrdDPostHouseGaffs",
+   "id": "stilt-reed/7842f2f9574537b7",
+   "mesh": "ARGSrdDPostHouseBlankHam",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.76,
-    -1.16,
-    0.0
+    0.12,
+    1.45,
+    0.555
    ],
-   "yaw": -1.570796,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: gaffs and eel spears, tied in the rail 2"
+   "what": "PostHouse: a blanket left in the net bed 2"
   },
   {
    "id": "stilt-reed/0dcb5744f142490d",
@@ -637,19 +637,19 @@
    "what": "PostHouse: cork wheels on their line 8"
   },
   {
-   "id": "stilt-reed/050f0158ec5cbd9b",
+   "id": "stilt-reed/aa7e55fdd1bc42fc",
    "mesh": "ARGSrdDPostHouseCoil",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.72,
-    1.16,
-    1.42
+    1.74,
+    1.12,
+    1.5
    ],
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a line 9"
+   "what": "PostHouse: a line made up on its peg 9"
   },
   {
    "id": "stilt-reed/f3418d283e94ff66",
@@ -687,9 +687,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.72,
+    -1.74,
     1.1,
-    1.7
+    1.78
    ],
    "yaw": 1.570796,
    "scale": 1.0,

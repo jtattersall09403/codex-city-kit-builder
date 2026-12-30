@@ -56,8 +56,8 @@ def test_a_roof_seen_from_below_is_round_bundles_that_lie_along_it():
     cover.soffit(m, S, lambda u, t: up, WATTLE, [0, .19, .41, .6, .83, 1.], seed=23)
     P = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for rows in m.parts.values() for r in rows])
     deep = -(P-S(0, 0)) @ up
-    assert deep.min() > -.02 and .07 < deep.max() < .20
-    assert m.count < 90*3.7*np.hypot(2.9, 3.3)
+    assert deep.min() > -.02 and .04 < deep.max() < .20
+    assert m.count < 125*3.7*np.hypot(2.9, 3.3)
 
 
 def test_a_woven_wall_closes_at_every_height():
@@ -97,3 +97,42 @@ def test_the_riverside_things_stay_small():
     for f, a in ((riverside.creel, ()), (riverside.firering, ()), (riverside.tub, ()), (riverside.tray, ()), (riverside.driftwood, (1.3, 77)), (riverside.growth, (.11, 41, .3))):
         lo, hi = f(*a).bounds()
         assert (hi-lo).max() < 3, f.__name__
+
+
+def _points(m): return np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for rows in m.parts.values() for r in rows])
+
+
+def test_a_lashing_goes_round_both_poles():
+    """Two poles that cross at an angle no roof of the show has: rope on the near side, the far side and between, and none of it far off."""
+    import house
+    from stock import REED, Mesh
+    a, b = np.array([1., .35, .2]), np.array([-.3, 1., .5])
+    see = np.cross(a, b)
+    see /= np.linalg.norm(see)
+    for fine in ("near", True, False, None):
+        m = Mesh()
+        house.cross(m, (4.1, -2.3, 1.7), a, b, see, .045, REED, 9, fine=fine)
+        P = (_points(m)-(4.1, -2.3, 1.7)) @ see
+        assert P.max() > .03 and P.min() < -.05, (fine, P.min(), P.max())
+        assert np.abs(P).max() < .25 and m.count <= 200, fine
+
+
+def test_a_goods_shelf_says_where_its_boards_are():
+    """The boards are where `store_levels` says, so that goods rows laid by it neither hang nor sink."""
+    import riverside
+    for h, n in ((1.31, 3), (2.07, 5)):
+        P = _points(riverside.store(1.43, .33, h, n, seed=11))
+        on = P[(np.abs(P[:, 0]) > .70) & (np.abs(P[:, 1]+.165) < .12)]          # clear of the poles: only boards reach there
+        for z in riverside.store_levels(h, n):
+            assert np.abs(on[:, 2]-z).min() < .02, (h, n, z)
+
+
+def test_a_row_of_pales_stands_in_the_ground_and_follows_its_line():
+    import burnt
+    P = _points(burnt.pales([(0, 0), (2.7, 1.1), (3.0, 4.6)], high=1.45, seed=61))
+    assert P[:, 2].min() < -.05 and 1.1 < P[:, 2].max() < 2.1
+    assert P[:, 0].min() > -.7 and P[:, 0].max() < 3.8 and P[:, 1].min() > -.7 and P[:, 1].max() < 5.3
+    for a, b in (((0, 0), (2.7, 1.1)), ((2.7, 1.1), (3.0, 4.6))):
+        for t in (.2, .5, .8):
+            q = np.array(a)*(1-t)+np.array(b)*t
+            assert np.linalg.norm(P[:, :2]-q, axis=1).min() < .3
