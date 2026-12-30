@@ -90,12 +90,19 @@ Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Dis
 | Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 340 a metre |
 | Ladder ([picture](images/shared/ladder.jpg)) | `works.ladder(h, wood, fibre)` | the height of the floor it serves; `pole` or `bamboo` | 290 to 1,340 |
 | Stair between two rooms ([picture](images/shared/stairs.jpg)) | `st = rooms.stairs(lower, upper)`, then `works.stairs(st, wood)` | the two rooms. `lite/rooms.py` finds a place with headroom over every tread, or returns None and there is no stair | 560 to 1,000 |
-| Bundled reed, a hide or mat over any surface, shells or scales in courses | `cover.bundle`, `cover.skin`, `cover.scales` | a path and its thickness; a surface S(u, t) and the way it faces. For benches, arches, thatched rims, tents, roofs ([woven reed](../kits/woven-reed/USE.md)) | 40 to 400 a metre |
+| Anything of mud or clay in one swelling body, outside or as a room | `clay.Clay`: `add`, `dig`, `chart`, `band`, `mark`, `skin` | the shapes, how the sheet runs round each, the triangles; its painted bands and stains | as many as you say |
+| A cave, shaft, drift, burrow or holed cliff | `hollow.Hollow` for a block of rock with its beds; `hollow.skin` for a small drift or room | the country's rock, or the empty space alone | as many as you say |
+| A ship or boat, whole, broken, sawn or lived in | `hull.Lines`, then `planking`, `deck`, `ribs`, `beams`, `solids`, `pose` | her length, beam, depth and form once: outside and inside are cut from the same lines | 1,600 to 4,100 a hull |
+| Bone, horn, hide in bands, shell plates | `beasts.bone`, `hide`, `skin`, `cutout`, `plate` | a path and its thickness; a surface and the way it faces | 16 a step of bone or a metre of band |
+| Bundled reed, a mat or hide over any surface, shells in courses | `cover.bundle`, `cover.skin`, `cover.scales` | the same: for benches, arches, thatched rims, tents, roofs | 40 to 400 a metre |
+| Withy, bent pole, cane, a woven face on a grid of points, thatch seen from the room | `strand.wand`, `strand.weave`, `strand.overhead` | points | 10 a length |
 | One post, a boarded floor, a lashing on round wood | `works.pole`, `cover.boards_over`, `craft.bind` | what the rest is made of | 60 to 130 a post |
 
-**Joints on round and leaning work.** Four things keep these whole on every curve:
+**Joints on round and leaning work.** What keeps these whole on every curve:
 
 - Count a round house's ribs, skin panels and windows from its first door, and move each window to the middle of its bay. No rib then crosses a pane.
-- Give a window the slope of its wall, inside and out. Cut the pane to the frame's own curve, and lay it in front of the wall's bulge.
-- Bind a lashing round the one rail it holds (`craft.bind`, a little over the rail's radius). A square sleeve large enough for two poles stands clear of both.
+- Give a window the slope of its wall, inside and out. Cut the pane to the frame's own curve, and lay it in front of the wall's bulge. Cut an opening in the wall's own plane (round it and up it), and run its reveal back from the wall as it really is, its faces wound from the front edge to the back.
+- A lashing goes round one timber at a time (`craft.bind`, a little over the radius): round the lintel on both sides of the post, then round the post's head under it. A loop round two poles passes through one or stands clear of both.
+- Two lengths of one gallery or drift read the same path and end in the same ring. Their ends then meet without a slit. A made floor stays level right to the edge where a way goes out.
 - Root each plant on a made bank by a ray down to the turf, and only where it is borne on every side. The edge rolls of a raft or an island take a solid of their own.
+- What stands on a sloping floor, on natural ground or in a cave stands on a levelled pad: such ground is 3 to 10 cm off level.
