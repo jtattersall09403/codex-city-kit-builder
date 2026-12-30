@@ -445,7 +445,7 @@ def fire_galleries():
             r_ = H.roof(tuple(q+o*.9))
             if f is None or r_ is None:
                 continue
-            s.use(WALLS[j % 6], tuple(q-o*.12+(0, 0, f-q[2]-.25)), math.atan2(o[0], -o[1]), float(np.clip((r_-f+.3)/3., .95, 1.4)))
+            s.use(WALLS[j % 6], tuple(q+o*.16+(0, 0, f-q[2]-.25)), math.atan2(o[0], -o[1]), float(np.clip((r_-f+.3)/3., .95, 1.4)))
             j += 1
     m = mesh.Mesh()
     g.made(m, "wall", (0, 0, 0), 0., .80, .56, lay=-1, mat=COLD, solid=False, edge=.35)

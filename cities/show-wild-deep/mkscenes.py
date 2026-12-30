@@ -54,6 +54,10 @@ NEW = dict(
     WilGlass=("black glass cast in bark", "glass.window: flat panes behind bars"), WilGrow=("glowing caps, gills and shells of eggs", "leaf.leaf: flat green cards, with no gills and no light"), WilCrystal=("crystal, coloured at its corners", "glass.window: flat panes, no growth lines along a blade"), WilShell=("giant shell, both sides", "plaster.plaster: a flat skin with no ribs and no pearl inside"),
     WilPane=("a pane with a lamp behind it, and the sky in a hole", "glass.window: its bars are part of the picture, and these panes are set in real frames"),
     WilHide=("scraped hide sewn in panels", "cloth.cloth: its weave shows at a step, and scraped hide has none"), WilFeather=("feathers, cut out", "leaf.leaf: leaves with a stalk and veins, no quill"), WilBark=("bark of roots", "fibre's bark row: a hand wide, for poles"), WilMould=("rock furred with light", "moss.moss: it hangs in locks and gives no light, and mould lies close on rock"))
+STRIPS = {                                                             # rows of a sheet laid otherwise than the library lays them, and why
+    "kits/wild-deep/growth.py": {"thatch": "single blades of long grass and sedge that wear the reed's picture: nothing here is laid as a roof"},
+    "kits/wild-deep/peoples.py": {"thatch": "dark reed packed behind a round wall of sticks, seen through its gaps only; cover.thatch lays courses that lap down a roof", "woven mat": "the round floor under a roost's straw, bent up at its rim and covered by litter; cover.mat_over lays a flat mat with a hem", "boards": "slivers that close the gap between a scalloped shell and a wall: each has another length and slope, so no board run fits"},
+}
 BY = dict(WilJungle="cliff.face", WilLime="cliff.face", WilSea="cliff.face", WilBurn="cliff.face", WilSilt="cliff.face", WilShingle="cliff.face", WilLoam="cliff.face", WilChar="wood.timber", WilDrift="wood.timber", WilFibre="fibre.sheet", WilIron="metal.pair", WilCover="cliff.cover", WilLeaf="leaf.leaf", WilMoss="moss.moss")
 
 
@@ -87,7 +91,7 @@ def main():
                 water.append(dict(at, id=f["id"], kind=f.get("kind", "fall"), top=r2(f["top"]), foot=r2(f["foot"]), wide=f["wide"], deep=f.get("deep", .3), colour=f.get("colour", "clear, white where it breaks"), why=f["what"]))
     (HERE.parents[1]/"docs/identities/wild-deep/water.json").write_text(json.dumps(water, indent=1, ensure_ascii=False)+"\n")
     (HERE/"order.json").write_text(json.dumps([dict(space=n, made_by=v.split(":")[0]+".py:"+v.split(":")[1], **{"for": scenes.space(n).about}) for n, v in scenes.SPACES.items()], indent=1, ensure_ascii=False)+"\n")
-    (HERE/"materials.json").write_text(json.dumps({**{k: {"by": v} for k, v in BY.items()}, **{k: {"new": a, "tried": b, "since": "2026-12-30", "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"} for k, (a, b) in NEW.items()}}, indent=1)+"\n")
+    (HERE/"materials.json").write_text(json.dumps({"strips": STRIPS, **{k: {"by": v} for k, v in BY.items()}, **{k: {"new": a, "tried": b, "since": "2026-12-30", "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"} for k, (a, b) in NEW.items()}}, indent=1)+"\n")
 
 
 if __name__ == "__main__":

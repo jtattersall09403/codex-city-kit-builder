@@ -1,4 +1,14 @@
 {
+ "strips": {
+  "kits/wild-deep/growth.py": {
+   "thatch": "single blades of long grass and sedge that wear the reed's picture: nothing here is laid as a roof"
+  },
+  "kits/wild-deep/peoples.py": {
+   "thatch": "dark reed packed behind a round wall of sticks, seen through its gaps only; cover.thatch lays courses that lap down a roof",
+   "woven mat": "the round floor under a roost's straw, bent up at its rim and covered by litter; cover.mat_over lays a flat mat with a hem",
+   "boards": "slivers that close the gap between a scalloped shell and a wall: each has another length and slope, so no board run fits"
+  }
+ },
  "WilJungle": {
   "by": "cliff.face"
  },

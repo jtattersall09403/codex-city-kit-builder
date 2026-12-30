@@ -379,9 +379,13 @@ def made(name):
     if name in ("WilKiln", "WilRoots", "WilSeam", "WilFig"):
         wet = wet*.6
     OUT.mkdir(parents=True, exist_ok=True)
+    SIZE_ = len(d)
     if name == "WilSeam":                                              # what is orange or red in the sculpts' own colour gives light, and nothing else
         q = d/255
         hot = ease(q[..., 0]-1.25*q[..., 1:].max(-1), .05, .24)*ease(q[..., 0], .16, .42)
+        red = ease(q[..., 0]/np.maximum(q[..., 1], .02), 1.7, 2.3)*ease(q[..., 0], .14, .34)      # wine red glass with the day behind it
+        red[SIZE_//2:] = red[:, :SIZE_//2] = 0
+        hot = np.maximum(hot, .55*red)
         q = q/np.maximum(q.max(-1, keepdims=True), .35)*.95
         Image.fromarray((q*hot[..., None]*255).clip(0, 255).astype("u1")).save(OUT/f"{name}_g.png", compress_level=1)
     Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/f"{name}.png", compress_level=1)
