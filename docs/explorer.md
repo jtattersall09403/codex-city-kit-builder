@@ -57,3 +57,14 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `the view ... is ... black` | The eye stands in a wall, the room's models are not where its `bounds` say, or no fire, lamp or daylight row reaches it |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
+
+## The walk on a phone, a tablet and a computer
+
+The owner walks these scenes on a folding Android phone and on a Mac, and the picture is the same on both: the same sheets, maps, shadows, mirror and distance. Nothing in `explorer.js` asks what machine it is on to draw less, and nothing lowers the picture by itself when frames come slowly. What it may do is let go of what is not needed: a sheet's unpacked copy as soon as the card has it, the models' copy in memory, and everything of a scene when he leaves it. A change that makes it faster is held against the old picture, view by view, at one moment of the water (`waterClock(12)`).
+
+- **Pixels**: one and a half for each of the page's, and on a small screen up to the screen's own, as long as the whole picture stays within 3.3 million.
+- **Hands**: the stick, the round buttons and `More` come with the first touch and go with the first key or mouse button, so a machine that has both works by both. Each target is 44 pixels or more. Every finger is followed by itself: one walks, another looks or jumps.
+- **A fold, a turn, a new window size** changes the canvas in the same frame, with nothing loaded again and the thumb still on the stick. An upright screen sees higher and lower, so that it is not a slit.
+- **The card lost** (the device has taken its graphics back): a message and a button that loads the scene again where he stood. The object that `open` gave goes on working.
+- **Left while loading**: `signal` ends the loading.
+- Pointer lock and full screen may be refused in the frame the page lives in: dragging always turns the view.
