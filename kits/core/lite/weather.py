@@ -10,7 +10,8 @@ From Gideon's soiling (kits/materials/soiling.py: how thirsty each material is, 
 Tsonac's rooms and streets (the damp foot, the smoked ceiling).
 
 It can only be seen where there are corners to colour. Cut a wall at 0.7 m and 1.7 m above its foot, and below each sill:
-4 triangles for each cut on a plain wall. `cuts` gives the heights.
+4 triangles for each cut on a plain wall. `cuts` gives the heights. A room's wall and floor want a row of corners every
+half metre, or they stay as new as the sheet, and readers call the room bare however much stands in it.
 """
 from dataclasses import dataclass
 import numpy as np
@@ -35,6 +36,8 @@ class Climate:
     soot: float = .7
     depth: float = 1.7                  # the whole pass, lighter or heavier: 1 is hardly seen, 2 is a neglected town
     patch: float = .12                  # slow, uneven change over metres, so two bays never match
+    salt: float = 0.                    # indoors above all: the damp ends in an uneven line, and leaves a pale one there (.8 for clay by water)
+    stains: float = 0.                  # floors dark in patches where things stood and feet went (.5)
 
 
 def cuts(climate, foot, top):
@@ -82,6 +85,11 @@ def factor(P, N, climate, kind='stone', foot=0., sills=(), fires=(), indoors=Fal
             t = np.exp(-((z - climate.tide[0]) / climate.tide[1]) ** 2)
             lay(1 - ease(z, climate.tide[0] - climate.tide[1], climate.tide[0]), (.42, .44, .36))
             K = K * (1 + .30 * t)[:, None]
+    if climate.salt:
+        q = climate.salt * np.exp(-((high - climate.damp * (.45 + .10 * a + .07 * b)) / .045) ** 2) * side * (high > .05)
+        lay(q * .3, brown * (.4, .4, .4)); K = K * (1 + .45 * q)[:, None]
+    if climate.stains:
+        lay(climate.stains * ease(np.sin(1.7 * x + 2.3 * np.sin(.9 * y)) * np.sin(1.4 * y - 1.9 * np.sin(1.1 * x)) + .2 * b, .15, .6) * ease(nz, .6, .9), (.58, .52, .46))
     lay(climate.dust * ease(nz, .5, .95) * patch, (.72, .66, .54))
     for x0, x1, sy, sz, fall in sills:                      # rain off the two ends of a sill, less in the middle
         near = np.exp(-(np.minimum(np.abs(x - x0), np.abs(x - x1)) / .22) ** 2) + .35 * ((x > x0) & (x < x1))
