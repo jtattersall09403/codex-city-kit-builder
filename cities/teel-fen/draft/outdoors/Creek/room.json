@@ -1,0 +1,137 @@
+{
+ "shell": "Creek",
+ "title": "The creek's head",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  40.4
+ ],
+ "turn": 0,
+ "operator": "Paa-shei",
+ "arrival": [
+  67.252,
+  2.615,
+  0.0,
+  0.35
+ ],
+ "doors": [
+  {
+   "slot": "the tree",
+   "kind": "way in",
+   "position": [
+    67.252,
+    2.615,
+    0.0,
+    0.35
+   ],
+   "arrival": [
+    67.252,
+    2.615,
+    0.0,
+    0.35
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "rest",
+   "position": [
+    66.6,
+    4.4,
+    0.0,
+    0.35
+   ],
+   "extent": [
+    1.9,
+    0.3,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "dry",
+   "position": [
+    63.3,
+    2.0,
+    0.0,
+    0.85
+   ],
+   "extent": [
+    2.6,
+    2.7,
+    2.6
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "post",
+   "position": [
+    65.3,
+    6.9,
+    0.0,
+    1.25
+   ],
+   "extent": [
+    0.55,
+    0.35,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "catch",
+   "position": [
+    65.6,
+    5.7,
+    0.0,
+    0.55
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.5
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    60.659772257971575,
+    -0.9437528366364889,
+    0.0
+   ],
+   "hi": [
+    72.5402277420284,
+    9.743752836636489,
+    3.0
+   ],
+   "floor": 76.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Paa-shei",
+   "at": "catch",
+   "side": "front",
+   "does": "spears fish"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

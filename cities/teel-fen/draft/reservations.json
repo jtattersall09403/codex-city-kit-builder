@@ -1,0 +1,35 @@
+[
+ {
+  "id": "teel-fen/tree",
+  "role": "hist",
+  "pos": [
+   -77521.0,
+   141374.0,
+   159.6
+  ],
+  "turn": 1.2,
+  "radius": 420,
+  "height": 595,
+  "what": "the game's own young Hist in its three forms: our side stands it here; nothing of the kit is within 6 metres of its middle"
+ },
+ {
+  "id": "teel-fen/pool",
+  "role": "hist pool",
+  "pos": [
+   -77367.0,
+   141220.0,
+   159.6
+  ],
+  "turn": 0,
+  "radius": 210,
+  "height": 70,
+  "what": "its sap pool, eggs and nests, on the south and east of its roots"
+ },
+ {
+  "id": "teel-fen/hands/body",
+  "role": "held body",
+  "space": "RoomOfHands",
+  "spot": "body.wall",
+  "what": "a held body in held clothes and boots, set by our side at body.wall"
+ }
+]

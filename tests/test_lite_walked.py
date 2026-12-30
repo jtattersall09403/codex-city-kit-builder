@@ -42,6 +42,17 @@ class TestWalked(unittest.TestCase):
     def test_ground_that_is_only_looked_at(self):
         foot=dict(name='footing',drawn=np.zeros((0,3,3)),solid=box(10,0,-1,16,8,-.02));land=dict(name='Land',drawn=np.zeros((0,3,3)),solid=np.zeros((0,3,3)),earth=level(9,-1,20,9,0))
         self.assertIn('footing',walked.check([yard(),foot],SEED)[0]);self.assertEqual(walked.check([yard(),foot,land],SEED),[])
+    def test_the_ground_walked_on_is_the_one_the_place_has_dug(self):
+        """Teel-Fen's slope was dug two metres down to a doorway; read from the ground before the digging, two unseen floors beside it lay under earth."""
+        import json,tempfile
+        for name in ('LAND.npz','land.npz'):
+            with tempfile.TemporaryDirectory() as d:
+                d=Path(d);(d/'Data').mkdir();(d/'refs.jsonl').write_text('');(d/'bases.json').write_text('{}');(d/'cost.json').write_text('{}')
+                (d/'spots.json').write_text(json.dumps([dict(id='a',kind='stand',at=[70.,70.,0.],metres=[1.,1.,0.])]))
+                (d/'heights.json').write_text(json.dumps(dict(x0=0,y0=0,step=1.,z=np.full((4,4),2.).tolist())))
+                np.savez(d/name,x=70.*np.arange(4),y=70.*np.arange(4),z=np.zeros((4,4)))
+                ground=[p for p in walked.exported(d)[0] if p['name']=='the ground'][0]
+                self.assertEqual(ground['solid'][...,2].max(),0);self.assertEqual(len(ground['drawn']),18)
     def test_an_export_nothing_of_which_can_be_walked_is_a_fault(self):
         import contextlib,io,json,tempfile
         with tempfile.TemporaryDirectory() as d:

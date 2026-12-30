@@ -1,0 +1,105 @@
+{
+ "shell": "Kneel",
+ "title": "The kneel",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  176.5
+ ],
+ "turn": 0,
+ "operator": "Heem-Jasa",
+ "arrival": [
+  40.399,
+  5.401,
+  0.0,
+  -0.2
+ ],
+ "doors": [
+  {
+   "slot": "the tree",
+   "kind": "way in",
+   "position": [
+    40.399,
+    5.401,
+    0.0,
+    -0.2
+   ],
+   "arrival": [
+    40.399,
+    5.401,
+    0.0,
+    -0.2
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "floor",
+   "id": "mat",
+   "position": [
+    42.5,
+    6.2,
+    0.0,
+    1.3708
+   ],
+   "extent": [
+    2.0,
+    1.03,
+    0.05
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bench",
+   "position": [
+    42.828,
+    7.817,
+    0.0,
+    2.9416
+   ],
+   "extent": [
+    2.0,
+    0.85,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    39.67103381927287,
+    3.3710338192728737,
+    0.0
+   ],
+   "hi": [
+    45.32896618072713,
+    9.028966180727126,
+    3.0
+   ],
+   "floor": 23.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "Heem-Jasa",
+   "at": "mat",
+   "side": "right",
+   "does": "kneels, trades and teaches"
+  }
+ ],
+ "built": {
+  "by": "Argonian"
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "shell": "Egg",
+ "title": "The egg",
+ "outdoors": true,
+ "world": [
+  -81000.0,
+  141066.0,
+  151.9
+ ],
+ "turn": 0,
+ "operator": "Heem-Jasa",
+ "arrival": [
+  53.584,
+  17.125,
+  0.0,
+  -0.2443
+ ],
+ "doors": [
+  {
+   "slot": "the tree",
+   "kind": "way in",
+   "position": [
+    53.584,
+    17.125,
+    0.0,
+    -0.2443
+   ],
+   "arrival": [
+    53.584,
+    17.125,
+    0.0,
+    -0.2443
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "lamp",
+   "kind": "lantern",
+   "at": [
+    54.605,
+    21.219,
+    3.25
+   ],
+   "width": 0.12,
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth-n",
+   "position": [
+    54.957,
+    22.631,
+    0.0,
+    2.8972
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "berth-w",
+   "position": [
+    53.193,
+    21.654,
+    0.0,
+    -1.8151
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "berth",
+   "id": "berth-e",
+   "position": [
+    56.055,
+    20.94,
+    0.0,
+    1.3265
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "by-door-w",
+   "position": [
+    53.175,
+    20.113,
+    0.0,
+    -1.8151
+   ],
+   "extent": [
+    0.75,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "by-door-e",
+   "position": [
+    55.353,
+    19.59,
+    0.0,
+    1.3265
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "nook-w",
+   "position": [
+    53.614,
+    22.868,
+    0.0,
+    -2.6005
+   ],
+   "extent": [
+    0.45,
+    0.45,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "nook-e",
+   "position": [
+    56.253,
+    22.21,
+    0.0,
+    2.1118
+   ],
+   "extent": [
+    0.45,
+    0.45,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    51.93312123187354,
+    16.833121231873537,
+    0.0
+   ],
+   "hi": [
+    57.26687876812646,
+    23.866878768126462,
+    3.6
+   ],
+   "floor": 19.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Argonian"
+ }
+}
