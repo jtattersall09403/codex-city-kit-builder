@@ -18,6 +18,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 
 | Problem | Use | Why this one | Cost |
 | --- | --- | --- | --- |
+| The piece a scene is known by: a figure, a hearth, a great root, a nest, a shell | `kits/core/lite/sculpt.py`: a study's thing, alone, made into a sculpt and baked down. See "A piece from a sculpt" below | Set beside the studies by a cold reader, drawn boxes, lathes and tubes stayed short however often they were refined; the first sculpts were called nearly as good | 2,000 to 6,400 triangles each, four to a sheet of 2048; about 5 minutes and $0.55 a piece |
 | Timber: boards, beams, cut ends | `kits/core/sheets/wood.py`, `timber(Wood(...))` | Gideon's growth rings, knots and drying cracks were the most convincing of five attempts ([compared](images/materials/compare-wood.jpg)). Here they share one sheet, so a timber house is one draw | 1 sheet of 1024, 6 to 17 s to paint |
 | Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs. [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 14 to 21 s |
 | Plaster, limewash, daub | `kits/core/sheets/plaster.py`, `plaster(Plaster(...))`, laid with `parts.walled(..., lay=Lay(face, mat))`; `decals(...)` for plaster that has fallen, laid with `parts.mark` | It builds the wall in the order a plasterer does (stone, brick, laths or mud, then a rough coat, then washes) and lets weather take it off again. You set each of those, the tool, the cracks, the rain and the damp. See "A plastered wall is painted as a wall" below. [Three cities](images/materials/recipe-plaster.jpg) | 1 sheet of 2048, 14 to 18 s, and 1 cut-out sheet of 1024 for the whole city |
@@ -68,6 +69,23 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 9. **Do not repeat exactly.** Slide the grain, lean a band by one degree, turn a beam end for end. The helpers do this from a seed.
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
+
+## A piece from a sculpt
+
+For the few things that a scene is known by, and for any figure. Walls, roofs, floors and joinery stay code: they must fit a plan, and a sculpt fits nothing.
+
+1. **One thing alone.** Give your study to the picture maker as its reference and ask for that one thing, whole, from the front, on a plain flat grey ground, in even light with no shadow. Say what it is made of and where it ends. Name what must not be there: flames, goods, people, the floor.
+2. **The sculpt.** An image-to-model maker, medium detail, textured. Keep the file out of the repository.
+3. **Bake it:** `python kits/core/lite/sculpt.py bake DIR kits/<kit>/made/<sheet> name=height:triangles ...`, four to a sheet. The tool keeps the outside alone (a sculpt is full of shells nobody sees, which would take half the triangles), then bakes colour, normals and the shade in the folds.
+4. **Look at it from two sides** before you place it. It looks to -y. What was thin in the picture may have closed up: thin sticks want more triangles.
+5. **Lay it with `sculpt.place`**, once as a stored model that you then turn and scale, so that many cost one. Sink its foot a little, and give it a simple block to walk into.
+   * **A slab of rock is four slabs.** `roll` turns it by quarters in its own plane, `edge` bends its rim back into the wall so that no square shows, `lay` puts it on a floor or under a roof. Let it stand out of the wall by a hand: sunk to its middle, nothing of it is seen.
+   * **What is higher than three metres wears a sheet at its own scale**: `tile=(material, metres)`. A quarter of a sheet is a blur on a tree of ten metres. The sculpt's light and dark stay, at the corners.
+   * **A bank or a shore follows the floor**: `ground=` takes the carved space.
+   * **What must carry a walker stays code.** Draw the sculpt over it, bent along the same line and a hand higher.
+6. **Fire or lit glass in a sculpt** gets its glow sheet from its own colour: what is orange or red gives light, and nothing else (`made` in `kits/wild-deep/paint.py`).
+
+`kits/wild-deep/growth.py`, `made`, is the pattern.
 
 ## What makes a plant look grown
 
@@ -191,11 +209,17 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Do not judge brightness or window glow in our renders.** Judge shape, material and proportion here. Light is judged in the game.
 * **A Hist tree is never made in a kit.** Leave a stand-in. The mod puts its own Hist there.
 * **A wall's picture never goes on the ground.** Rain runs and drips belong to upright faces. Laid flat, they read as smears. This happened in Gideon's yards. Give the ground its own sheet, with `runs=0`.
-* **Look for parts drawn twice.** A checker that adds a back to every face seen from behind also hides a part that was modelled inside out: it then costs double and lights wrongly. Many added backs on one part mean its faces are turned the wrong way. Turn them; do not leave the backs.
+* **Look for parts drawn twice.** A checker that adds a back to every face seen from behind also hides a part that was modelled inside out: it then costs double and lights wrongly. Many added backs on one part mean its faces are turned the wrong way. Turn them; do not leave the backs. `winding.inward(mesh)` in `kits/core/lite/winding.py` names every root, pipe, log or cap that was drawn inside out: call it on your pieces as soon as they are made. In the game such a root shows its far wall, reads as a smooth pale tube, and Blender hides it from you.
 * **Rope goes round the post as the post stands.** Take the post's two ends, not an upright box at its foot, and let each turn touch the wood between crests (`wrap` in `kits/arnesian/sleeper_kit.py`).
 * **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
 * **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.
 * **What places things reads fixed sizes, not the model's own.** Otherwise a rock with fewer triangles moves every rock scattered after it.
+* **Set a small thing on the wall that was built, not on the wall that was planned.** A rough wall swells and falls by several centimetres, so a bead, a hook or a lamp set on the ideal face hangs before the hollows. Read the built face first (`flatten` in `kits/kothringi-stone/ko_stone.py`), and give a loose bead a cobble of its own to sit in (`setting`).
+* **Rubble needs two layers.** A sheet of laid fieldstone with even, flat stones (`masonry.Stone(flat=, even=)`), and over it one real stone in eight that stands 2 to 6 cm out of the wall (`ko_base.stick`). The sheet alone reads as wallpaper; modelled stones alone cost too much.
+* **Cut a figure's head finer than its robe.** Head and hands at a step of 7.5 mm, the robe at 17 mm, with the hollows darkened from the solid itself. Use a sheet with a calm grain: on speckled granite a face cannot be seen (`ko_carve`).
+* **A window seen from inside needs its day.** A lit card just behind the opening (`ko_dress.day`), or it is a black hole. A room seen from outside through an open door needs dark inner faces, or its far wall reads as a filled doorway.
+* **A lashing goes round one timber at a time.** Turns round the lintel on both sides of a post, and turns round the post's head under it. One loop round both passes through the wood.
+* **Two runs of one gallery read the same path.** Their ends then meet without a slit (`ko_deep.Part`). What stands on a sloping floor stands on a levelled slab.
 
 ## How a lesson gets here
 
