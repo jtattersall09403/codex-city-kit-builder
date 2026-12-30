@@ -115,7 +115,7 @@
   "lo": [
    -8.282,
    -4.394,
-   -1.634
+   -1.643
   ],
   "hi": [
    38.418,
@@ -246,16 +246,16 @@
   ],
   "the great pit": [
    [
-    23.0,
-    0.40000000000000013,
+    22.849999999999998,
+    0.30000000000000004,
     0.8200000000000001
    ],
    [
     28.2,
-    2.8,
-    0.3999999999999999
+    2.7,
+    1.2499999999999998
    ],
-   16
+   13
   ],
   "the last pit": [
    [
@@ -472,10 +472,10 @@
    "id": "casks-8",
    "role": "store",
    "position": [
-    19.108,
-    0.938,
+    18.65,
+    1.51,
     -0.4,
-    2.1208
+    2.3708
    ],
    "extent": [
     1.14,
@@ -504,10 +504,10 @@
    "id": "basket-10",
    "role": "store",
    "position": [
-    13.994,
-    0.795,
+    14.268,
+    1.216,
     -0.4,
-    -2.0624
+    -2.2324
    ],
    "extent": [
     0.44,
@@ -712,10 +712,10 @@
    "id": "basket-23",
    "role": "store",
    "position": [
-    32.776,
-    1.601,
+    33.023,
+    2.063,
     -0.6,
-    -1.9624
+    -2.1624
    ],
    "extent": [
     0.33,
@@ -1099,6 +1099,48 @@
    "section": "show-lilmothiit/ShellPits"
   },
   {
+   "id": "show-lilmothiit/e125076dd4c1f7b7",
+   "mesh": "ARGLmPit0Jars",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/9df73098bb1d4d90",
+   "mesh": "ARGLmPit0JarsLow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/62f1159a2401da04",
+   "mesh": "ARGLmPit0Throat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
    "id": "show-lilmothiit/652524d7150f6ca1",
    "mesh": "ARGLmSoftPit0",
    "type": "STAT",
@@ -1115,6 +1157,48 @@
   {
    "id": "show-lilmothiit/c0f99c1c08f10ea1",
    "mesh": "ARGLmPit1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.2,
+    1.4,
+    -0.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/05dfc154b5efe4f4",
+   "mesh": "ARGLmPit1Jars",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.2,
+    1.4,
+    -0.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/061da09f4b74e635",
+   "mesh": "ARGLmPit1JarsLow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.2,
+    1.4,
+    -0.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/9c5d292c65db4575",
+   "mesh": "ARGLmPit1Throat",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1155,6 +1239,20 @@
    "section": "show-lilmothiit/ShellPits"
   },
   {
+   "id": "show-lilmothiit/4017cedf4008b349",
+   "mesh": "ARGLmPit2Throat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    16.6,
+    -0.6,
+    -0.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
    "id": "show-lilmothiit/52696bf14f9aeea5",
    "mesh": "ARGLmSoftPit2",
    "type": "STAT",
@@ -1183,6 +1281,48 @@
    "section": "show-lilmothiit/ShellPits"
   },
   {
+   "id": "show-lilmothiit/da5ea3b9d79da527",
+   "mesh": "ARGLmPit3Jars",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    26.2,
+    1.6,
+    -0.8
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/42d1b327f981b620",
+   "mesh": "ARGLmPit3JarsLow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    26.2,
+    1.6,
+    -0.8
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/81912be54034d803",
+   "mesh": "ARGLmPit3Throat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    26.2,
+    1.6,
+    -0.8
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
    "id": "show-lilmothiit/5a10cbc7e4d1f6f8",
    "mesh": "ARGLmSoftPit3",
    "type": "STAT",
@@ -1199,6 +1339,48 @@
   {
    "id": "show-lilmothiit/bbfcf3c1bda38c6c",
    "mesh": "ARGLmPit4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    35.2,
+    0.6,
+    -0.6
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/55c6c037e401b444",
+   "mesh": "ARGLmPit4Jars",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    35.2,
+    0.6,
+    -0.6
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/4c741ac4927c3e28",
+   "mesh": "ARGLmPit4JarsLow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    35.2,
+    0.6,
+    -0.6
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
+  },
+  {
+   "id": "show-lilmothiit/ea9025c73311c15a",
+   "mesh": "ARGLmPit4Throat",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1340,6 +1522,20 @@
    "scale": 1.0,
    "section": "show-lilmothiit/ShellPits",
    "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/5cda86222ddd3bbb",
+   "mesh": "ARGLmFoxHouseRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.4,
+    10.2,
+    -1.5
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits"
   },
   {
    "id": "show-lilmothiit/06c2b77845969c25",
@@ -1497,10 +1693,10 @@
   }
  ],
  "cost": {
-  "triangles": 145667,
-  "draws": 114,
-  "placed": 29,
-  "models": 28,
+  "triangles": 316840,
+  "draws": 160,
+  "placed": 43,
+  "models": 42,
   "solids": 399
  }
 }

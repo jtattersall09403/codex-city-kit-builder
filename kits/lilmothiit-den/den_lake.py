@@ -25,10 +25,57 @@ def lit(m, at, a, w, h, lamp=True):
     at, s, o = np.asarray(at, float), K.side(a), K.out(a)
     q = [at-s*w/2, at+s*w/2, at+s*w/2+[0, 0, h], at-s*w/2+[0, 0, h]]
     m.quad(PANE, *q, [(0, 0), (.75, 0), (.75, .75), (0, .75)], 1.)
+    st = .17                                                # split cane laid across it both ways on the slant, tied where it crosses
+    for e in (-1, 1):
+        for i in range(-int((w+h)/st)-1, int((w+h)/st)+2):
+            P = [(x, x*e*1.15+i*st*1.4+h/2) for x in np.linspace(-w/2, w/2, 25)]
+            P = [v for v in P if 0 <= v[1] <= h]
+            if len(P) > 2:
+                F.limb(m, [at+s*x+[0, 0, z]+o*(.012+.005*(e > 0)) for x, z in (P[0], P[-1])], .0085, G, "beam1", 4, .62, tip=False)
     for x in (-1, 1):
         craft.member(m, at+s*x*(w/2+.03)-[0, 0, .08]+o*.03, at+s*x*(w/2+.03)+[0, 0, h+.08]+o*.03, .09, .10, G, "beam0", up=o, col=.95)
     for z in (0, h):
         craft.member(m, at-s*(w/2+.12)+[0, 0, z]+o*.04, at+s*(w/2+.12)+[0, 0, z]+o*.04, .13, .07, G, "board0", col=.95, seed=int(z*9))
+
+
+def canoe(m, at, yaw=0., L=4.4, B=.95, D=.44, seed=0, turn=None, col=.95):
+    """A river canoe of the lake people: five strakes a side, each lapped on the one below, drawn up to a high stem at both ends, a rail, bent ribs and three thwarts inside. turn: a matrix that heels it, for one hung up or drawn ashore."""
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    c, s_ = math.cos(yaw), math.sin(yaw)
+    Rz = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.]]) @ (np.eye(3) if turn is None else np.asarray(turn, float))
+    put = lambda P: at+np.asarray(P, float) @ Rz.T
+    T = np.sin(np.linspace(-1, 1, 17)*math.pi/2)
+    keel = lambda t: D*(.03+.62*abs(t)**4.5)
+    top = lambda t: D*(1+.75*abs(t)**3.2)
+    wide = lambda t: max(.012, B/2*(1-abs(t)**2.3)**.72)
+    def at_(t, q, k, off=0.):
+        a = q*math.pi/2
+        y, z = math.sin(a)**.72*wide(t), keel(t)+(top(t)-keel(t))*(1-math.cos(a))**.82
+        n = np.array([0, math.sin(a)*.9+.1, -math.cos(a)*.8])
+        return np.array([t*L/2*(1+.05*(z/D)*abs(t)**6), k*y, z])+np.array([0, k*n[1], n[2]])*off
+    N = 5
+    for k in (-1, 1):
+        for i in range(N):
+            q0, q1 = max(0, i/N-.03), (i+1)/N
+            tone = np.array([1., .95, .86])*g.uniform(.68, 1.08)*col
+            for inn in (0, 1):                              # each strake its own board, bent to her: seen from both sides
+                off = lambda e: (.026-.016*e if not inn else -.004-.002*e)
+                f_ = lambda u, e: put(at_(math.sin((2*u-1)*math.pi/2), q0+(q1-q0)*e, k, off(e)))
+                w_ = lambda u, e: (put(at_(math.sin((2*u-1)*math.pi/2), (q0+q1)/2, k, .2))-put(at_(math.sin((2*u-1)*math.pi/2), (q0+q1)/2, k)))*(-1 if inn else 1)
+                cover.skin(m, f_, G, f"board{i % 4}", w_, wide=L/14, high=.12, col=tone*(.62 if inn else 1.), along="u", seed=seed+i*3+k)
+            e_ = np.array([[put(at_(t, q0, k, d)) for t in T] for d in (.026, .008)])      # the lap's own edge
+            w = np.cross(e_[0, 8]-e_[0, 7], e_[1, 7]-e_[0, 7]) @ (put([0, 0, -1.])-put([0, 0, 0]))
+            m.grid(G.mat, e_, np.stack(np.broadcast_arrays((T*L/2/G.metres)[None], np.asarray(G.v("beam0", np.array([.1, .2])))[:, None]), -1), .42*np.ones(e_.shape), True, back=bool(w < 0))
+        F.limb(m, put([at_(t, 1., k, .006) for t in T]), .026, G, "beam1", 6, 1.05*col, tip=False)
+    for e in (-1, 1):                                       # stem and stern, that stand over the rail and turn in
+        P = [[e*L/2*x, 0, z] for x, z in ((.62, keel(.62)-.01), (.86, keel(.86)), (.97, D*.75), (1.05, D*1.35), (1.075, D*1.85), (1.03, D*2.05))]
+        F.limb(m, put(P), [.030, .034, .036, .034, .030, .018], G, "beam0", 7, .85*col)
+    for t in np.linspace(-.66, .66, 8):
+        F.limb(m, put([at_(t, q, k, -.022) for k, Q in ((-1, (1., .8, .55, .3, .06)), (1, (.06, .3, .55, .8, 1.))) for q in Q]), .017, G, "beam1", 5, .78*col, tip=False)
+    for t in (-.42, .05, .46):
+        a, b = put(at_(t, .86, -1, -.01)), put(at_(t, .86, 1, -.01))
+        craft.member(m, a, b, .17, .030, G, f"board{int(abs(t)*9) % 4}", up=Rz @ [0, 0, 1.], col=.95*col, seed=seed+int(t*50) % 90)
 
 
 class House:
@@ -148,7 +195,7 @@ class House:
                         i, cell = int(g.integers(4)), c0["eel" if g.random() < .45 else "hide"]
                         up = .03+.022*(int(x*7) % 3)+.02*(course % 2)
                         s_, t_ = np.linspace(0, 1, 5), np.linspace(0, 1, 5)
-                        rag = g.uniform(-.09, .07, 5)
+                        rag = g.uniform(-.17, .10, 5)
                         G_ = np.array([[P(np.clip(x+w*q, -X-.14, X+.14), yy(min(top+(d-top)*t+rag[j]*(t == 1.), half-.01), k), 0)+N(yy(min(top+(d-top)*t, half-.01), k))*(up+.05*t+.035*math.sin(q*math.pi)*math.sin(t*math.pi)+.012*g.normal()) for j, q in enumerate(s_)] for t in t_])
                         UV = np.array([[((i+.30+.40*q)/4, 1-cell[1]-(cell[3]-cell[1])*(.20+.58*t)) for q in s_] for t in t_])
                         tone = np.array(((.95, .80, .62), (.72, .70, .52), (1.15, .66, .40), (.62, .58, .52), (.88, .84, .66))[int(g.integers(5))])*g.uniform(.72, 1.12)
@@ -158,7 +205,10 @@ class House:
                     x += w*.84
                 d -= long*.72
                 course += 1
-            for q in np.linspace(.22, .92, 3):              # battens lashed over them against the wind
+            for x_ in np.arange(-X+.35, X, 1.18):           # poles down the slope over every seam, and
+                x0 = x_+g.normal(0, .06)
+                F.limb(m, [P(x0+.03*math.sin(q*9), yy(half*q, k), 0)+N(yy(half*q, k))*.17 for q in np.linspace(.03, .99, 8)], .030, G, "beam0", 5, g.uniform(.75, 1.))
+            for q in np.linspace(.18, .95, 4):              # battens lashed over them against the wind
                 F.limb(m, [P(x_, yy(half*q, k), 0)+N(yy(half*q, k))*(.15+.02*math.sin(x_*3)) for x_ in np.linspace(-X-.2, X+.2, 9)], .028, G, "beam1", 5, .92)
         for x in (-X-.02, *self.xs[1:-1:2], X+.02):         # hoops: the two at the ends stand clear and carry the outline
             e = abs(x) > self.X
@@ -207,6 +257,10 @@ class House:
                 F.limb(m, [f, f+(t-f)*.35+[g.normal(0, .03), g.normal(0, .03), 0], f+(t-f)*.7, t], [.115, .10, .092, .085], G, "beam0", 7, np.array([[.42, .42, .36], [.55, .56, .46], [.92, .90, .86], [.95, .93, .9]]))
                 m.solid((f+t)/2, (.2, .2, float(t[2]-f[2])))
                 craft.bind(m, t-[0, 0, .12], (0, 0, 1.), .09, 4, S, rope=.012, sides=7)
+                for e in ((1, 0), (-1, 0), (0, 1), (0, -1)):      # knees that spread its head under the floor
+                    q = t+np.array([e[0]*.62, e[1]*.62, .06])
+                    if abs(q[0]) < self.X+.05 and abs(q[1]) < self.Y+.05 and g.random() < .8:
+                        F.limb(m, [t-[0, 0, .72], (t+q)/2-np.array([e[0]*.06, e[1]*.06, .30]), q], [.048, .054, .044], G, "beam1", 6, .88)
         at_ = lambda p, z: p[0]+(p[1]-p[0])*np.clip((z-p[0][2])/(p[1][2]-p[0][2]), 0, 1)
         for (i, j), p in foot.items():
             for q in ((i+1, j), (i, j+1)):
@@ -221,14 +275,35 @@ class House:
         z = self.z+self.wall
         ys = self.Y*np.sin(np.linspace(-math.pi/2, math.pi/2, 13))
         Q = np.array([[(x, y, z+self.arc(y)) for x in np.linspace(-self.X, self.X, 7)] for y in ys])
-        cover.mat_over(m, Q, S, fringe=0., hem=False, thick=.02, col=np.array((.98, .80, .58)), out=(0, 0, -1), seed=self.seed+2)
+        import den_rich as R_                               # reed laid thick up the slope, held by laths a hand apart, over hoops of whole poles
+        from lite import strand
+        g = np.random.default_rng(self.seed+31)
+        yy = self.Y*np.sin(np.linspace(0, math.pi/2, 12))
+        XX = np.linspace(-self.X, self.X, 15)
+        for k in (-1, 1):
+            P = np.array([[(x, k*y, z+self.arc(y)+.02*math.sin(x*3+y*2)) for x in XX] for y in yy[::-1]])
+            N_ = np.array([[F.unit([0, -k*max(.02, (self.arc(max(0, y-.04))-self.arc(min(self.Y, y+.04)))/.08), -1.]) for x in XX] for y in yy[::-1]])
+            tone = np.array([[g.uniform(.72, 1.1)*np.array((1.05, .84, .58)) for _ in XX] for _ in yy])
+            strand.overhead(m, P, N_, S, tone)
+        A_ = np.array([(y, self.arc(y)) for y in self.Y*np.sin(np.linspace(-math.pi/2, math.pi/2, 80))])
+        run_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A_, axis=0), axis=1))]
+        for d in np.arange(.22, run_[-1]-.1, .37):
+            y, q = np.interp(d, run_, A_[:, 0]), np.interp(d, run_, A_[:, 1])
+            F.limb(m, [(x, y*.985, z+q-.045+.012*math.sin(x*4+d*7)) for x in np.linspace(-self.X, self.X, 9)], .020+.006*math.sin(d*9), G, "beam1", 5, g.uniform(.7, 1.), tip=False)
         for x in self.xs:
-            craft.bent(m, [np.array([x, y, z+self.arc(y)-.07]) for y in ys[::1]], .09, .10, G, "beam0", up=(1, 0, 0), arris=.012, col=.8, seed=int(x*9))
+            R_.log(m, [np.array([x+.02*math.sin(y*3+x), y*.97, z+self.arc(y)-.115]) for y in ys], np.full(len(ys), .062), G, "beam0", int(abs(x)*9), .82, 8, 2)
+            for y in (0., -self.Y*.62, self.Y*.62):
+                R_.lashing(m, [x, y*.97, z+self.arc(y)-.115], (0, 1., -np.sign(y)*.5), .066, 4, .012)
             for y in (-self.Y+.05, self.Y-.05):
                 if not (self.door and abs(x-self.door[1]) < .72 and (y < 0) == (self.door[0] == "s")) and not any(abs(x-w) < .52 and (y < 0) == (k == "s") for k, w in self.windows if k in "sn"):
                     craft.member(m, (x, y, self.z), (x, y, z+.05), .11, .11, G, "beam1", col=.8, seed=int(x*7))
         for x in self.xs[1:-1:1]:                           # ties from wall to wall, where things may hang
-            F.limb(m, [(x, -self.Y+.05, z-.03), (x, 0, z+.03), (x, self.Y-.05, z-.03)], .055, G, "beam0", 7, .8)
+            R_.log(m, [(x, y, z-.03+.05*math.cos(y/self.Y*1.5)) for y in np.linspace(-self.Y+.05, self.Y-.05, 7)], np.full(7, .070), G, "beam0", int(abs(x)*13)+3, .8, 8, 3)
+            for k in (-1, 1):                               # a knee to each end of it, and rope where they meet
+                if any(abs(x-w) < .62 and (k < 0) == (q == "s") for q, w in self.windows if q in "sn"):
+                    continue
+                F.limb(m, [(x, k*(self.Y-.06), z-.78), (x, k*(self.Y-.34), z-.34), (x, k*(self.Y-.82), z-.04)], [.044, .050, .040], G, "beam1", 7, .84)
+                R_.lashing(m, [x, k*(self.Y-.62), z-.05], (0, 1., 0), .080, 5, .014)
         for t in (-.62, 0., .62):
             y = self.Y*t
             F.limb(m, [(x, y, z+self.arc(y)-.15) for x in (-self.X, 0, self.X)], .035, G, "beam1", 5, .75)
@@ -344,12 +419,14 @@ def board_shelf(m, a, b, z, deep=.32, seed=0):
     a, b = np.array([*a, z], float), np.array([*b, z], float)
     d = F.unit(b-a)
     n = np.array([-d[1], d[0], 0])
-    craft.member(m, a+n*deep/2-[0, 0, .02], b+n*deep/2-[0, 0, .02], deep, .04, G, f"board{seed % 4}", col=.98, seed=seed)
+    for e, w_ in ((.27, .52), (.77, .46)):                  # two planks, neither quite straight
+        craft.member(m, a+n*deep*e-[0, 0, .028], b+n*deep*(e+.01)-[0, 0, .028-.006*e], deep*w_-.008, .052, G, f"board{(seed+int(e*4)) % 4}", col=.98-.12*e, seed=seed+int(e*9))
     L = float(np.linalg.norm(b-a))
     for t in (.14, .86):
         p = a+d*L*t
-        craft.member(m, p+n*.02-[0, 0, .04], p+n*deep*.92-[0, 0, .04], .06, .06, W, "beam1", col=.9)
-        F.limb(m, [p+n*.03-[0, 0, .30], p+n*deep*.80-[0, 0, .06]], [.026, .022], W, "beam1", 5, .95)
+        craft.member(m, p+n*.02-[0, 0, .085], p+n*deep*.95-[0, 0, .085], .075, .07, W, "beam1", col=.9)
+        craft.member(m, p+n*.03-[0, 0, .42], p+n*.03-[0, 0, .05], .075, .055, W, "beam0", up=n, col=.85)
+        F.limb(m, [p+n*.05-[0, 0, .38], p+n*deep*.38-[0, 0, .30], p+n*deep*.74-[0, 0, .17], p+n*deep*.84-[0, 0, .10]], [.030, .034, .032, .024], W, "beam1", 6, .95)
     m.solid((a+b)/2+n*deep/2-[0, 0, .03], (L, deep, .06), math.atan2(d[1], d[0]))
     return (a+b)/2+n*deep/2+[0, 0, .004], math.atan2(n[1], n[0]), (L-.06, deep-.04, .34)
 

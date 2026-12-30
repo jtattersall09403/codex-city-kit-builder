@@ -345,13 +345,13 @@ def pits():
     p2 = P[2]
     R.reserve("table", "table", p2.at[0]-.75, p2.at[1]+1.25, 0., (1.5, .92, .9), p2.at[2])
     X += [it("table", "work table", "table", "the count is made here, under sailcloth", WHO, fills="table"), it("stool", "stool", "seat", "the headman's", WHO, at="table", side="front", gap=.12), goods("on-table", "table", "papers", "moon sugar, coins, a pen and a candle", WHO, "moon sugar|coin|pen|candle", "full")]
-    st(p2, (-.55, "strongbox", "the headman's; he has the key", "box"), (-.95, "stack of crates", "contraband"), (-1.45, "store barrel", "ale"), (-1.85, "crate", "straw"), (-2.25, "tied sack", "sugar"), (.55, "stack of small casks", "spirits"), (.12, "tied sack", "sugar"), (2.65, "wide basket", "shells"))
+    st(p2, (-.55, "strongbox", "the headman's; he has the key", "box"), (-.95, "stack of crates", "contraband"), (-1.45, "store barrel", "ale"), (-1.85, "crate", "straw"), (-2.25, "tied sack", "sugar"), (.80, "stack of small casks", "spirits"), (.12, "tied sack", "sugar"), (2.48, "wide basket", "shells"))
     k = next(i for i, q in enumerate(X) if q["id"] == "box")
     X[k] = box("box", "strongbox", "treasure", 3, "skooma, coin and stolen blades that wait for a buyer", WHO, fills="box")
     st(P[0], (-.5, "wide basket", "shell"), (2.15, "deep basket", "rope ends"), (-1.75, "tall jar", "dust"), who=FREE)
     st(P[1], (.75, "wide jar", "dust"), (1.05-.0, "lidded basket", "it falls apart when it is touched"), (-.75, "crate", "a robber's: he did not come back for it"), (2.85-.0, "tall jar", "dust"), who=FREE)
     st(P[3], (2.35, "wide basket", "crab claws"), (-1.75, "tall jar", "silver, and coloured glass", "silver"), (-2.1, "wide jar", "the clan's bells and rings"), (1.95, "deep basket", "bones"), (-.5, "wide jar", "dust"), who=FREE)
-    st(P[4], (2.75, "small lidded basket", "carved foxes"), (.95, "murk jar", "a sealed jar of healing paste, still good", "mix"), (0.05, "wide jar", "dust"), who=FREE)
+    st(P[4], (2.55, "small lidded basket", "carved foxes"), (.95, "murk jar", "a sealed jar of healing paste, still good", "mix"), (0.05, "wide jar", "dust"), who=FREE)
     st(fox, (1.05, "wide basket", "driftwood"), (-.35, "firewood", "driftwood"), (3.0, "small wide basket", "beads"), (-.9, "tall jar", "dry"), (2.35, "deep basket", "cockles"), who=FREE)
     X += [goods("s0", "shelf-0", "stores", "a robber's bottle and two lockpicks", FREE, "bottle|lockpick|book: Confessions of a Dunmer Skooma Eater", "some"), goods("s1", "shelf-1", "stores", "beakers of the fox-folk's", FREE, "beaker|dish|pot", "full"), goods("s2", "shelf-2", "offerings", "an amethyst and a doll, for whoever got well", FREE, "gem amethyst|doll", "few"),
           goods("s3", "shelf-3", "household", "bowls and a ladle", FREE, "bowl|dish|ladle", "full"), goods("s4", "shelf-4", "offerings", "a shell with a pearl's place in it", FREE, "shell|candle", "few")]

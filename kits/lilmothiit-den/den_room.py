@@ -202,16 +202,24 @@ def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
 
 
 def weed(m, p, o, seed=0):
-    """Weed and root hair hanging wet off stone from one joint: single strands of all lengths, each lying on the stone, clotted together at their heads."""
+    """Weed hanging wet off stone from one joint: a clot of leaf in the crack, and out of it strands of every length that lie on the stone, part and thin to nothing."""
+    from den_green import sward
     g = np.random.default_rng(seed)
-    p, o = np.asarray(p, float), np.asarray(o, float)
+    p, o = np.asarray(p, float), F.unit(np.asarray(o, float))
     s = np.array([o[1], -o[0], 0.])
-    for i in range(13):
-        x, l = g.normal(0, .13), g.uniform(.12, .70)*g.uniform(.5, 1)
-        q = p+s*x-[0, 0, abs(x)*.4]
-        P = [q+s*.02*math.sin(t*7+i)*t+o*(.012+.010*(i % 3)+.012*math.sin(t*5+i))-[0, 0, l*t] for t in np.linspace(0, 1, 5)]
-        F.limb(m, P, np.linspace(g.uniform(.010, .022), .003, 5), S, "bark", 4, np.array((.34, .50, .20))*g.uniform(.6, 1.35), tip=False)
-    F.limb(m, [p+s*.09*k+o*.015-[0, 0, .03*abs(k)] for k in (-2, -1, 0, 1, 2)], [.010, .030, .040, .028, .010], S, "bark", 6, (.36, .46, .22), tip=False)
+    k = g.uniform(.6, 1.25)
+    for i in range(int(17*k)):
+        x = g.normal(0, .11)*k
+        l = g.uniform(.10, .75)*g.uniform(.4, 1)*k*(1-min(.6, abs(x)*2))
+        q = p+s*x+[0, 0, .05*math.cos(x*9)+g.normal(0, .03)]-o*.02
+        dr, P = g.normal(0, .10), []
+        for t in np.linspace(0, 1, 6):
+            P.append(q+s*(dr*t+.018*math.sin(t*8+i))+o*(.014+.012*(i % 3)*math.sin(t*3))-[0, 0, l*t])
+        F.limb(m, P, np.linspace(g.uniform(.007, .014), .002, 6), S, "bark", 3, np.array((.40, .56, .22))*g.uniform(.5, 1.45), tip=False)
+    for i in range(5):                                      # leaf in the joint, small and dark
+        q = p+s*g.normal(0, .10)*k+[0, 0, g.normal(.02, .03)]
+        l, w = g.uniform(.10, .22)*k, g.uniform(.06, .10)
+        cliff.card(m, q-s*w, q+s*w, np.array([0, 0, -l])+o*.05, ("moss", "weed", "fern2")[i % 3], bow=.03, col=np.array([.9, 1.15, .6])*g.uniform(.7, 1.2), N=o+[0, 0, .5])
 
 
 def ash(m, at, r=.45, seed=0):
@@ -752,7 +760,7 @@ def coast(m, c, a, z=.85, w=4.2, h=2.0):
     G = np.array(rows)
     mid = c.at+[0, 0, 1.5]
     b_ = np.cross(G[2, 6]-G[2, 5], G[3, 5]-G[2, 5]) @ (mid-G[2, 5]) < 0
-    m.grid(EARTH, G, np.stack([np.array([q(k)[:, 0] for k in (1.05, 1., .95, .7, .4, .01)])/3., np.array([q(k)[:, 1] for k in (1.05, 1., .95, .7, .4, .01)])/3.], -1), np.array([.5, 1.0, .78, .74, .74, .74])[:, None, None]*np.array([.82, .80, .72])*np.ones(G.shape), True, back=bool(b_))
+    m.grid(EARTH, G, np.stack([np.array([q(k)[:, 0] for k in (1.05, 1., .95, .7, .4, .01)])/3., np.array([q(k)[:, 1] for k in (1.05, 1., .95, .7, .4, .01)])/3.], -1), np.array([.6, 1.35, 1.12, 1.05, 1.05, 1.05])[:, None, None]*np.array([.82, .80, .72])*np.ones(G.shape), True, back=bool(b_))
     dark, pale = np.array([.16, .15, .13]), np.array([1.5, 1.4, 1.2])
     def scratch(P, r=.016):                                  # a furrow and the crumb it threw up
         P = np.asarray(P, float)
@@ -820,7 +828,7 @@ def fur(m, c, a, z, size=.5, seed=0):
 def pool_bank(m, c, gaps=(), high=.60, wide=.55, seed=0, col=(.52, .47, .41)):
     """The earth left as a kerb round a flooded hall, a pace wide where it has not slumped: things were set down on it. gaps: turns that stay open besides the ways through. Solid, and stood on."""
     A, run, runs = np.linspace(0, TAU, 73), [], []
-    ok = lambda b: clear(c, b, .20) and all(abs(math.remainder(b-q, TAU))*c.R > .42 for q in gaps)
+    ok = lambda b: clear(c, b, .20) and all(abs(math.remainder(b-q, TAU))*c.R > .56 for q in gaps)
     first = next((i for i, b in enumerate(A) if not ok(b)), 0)
     for i in range(first, first+73):
         b = A[0]+i*TAU/72
@@ -887,8 +895,8 @@ def shelves(m, size=.22, n=5, seed=0):
         m.grid("LmBone", G[4:], [body(q, .6) for q in (.95, .7, .3)], np.array([.9, .55, .25])[:, None, None]*np.ones(G[4:].shape)*flesh, True, back=k > 0)
 
 
-def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1., outside=False):
-    """A course of carved stone round a stone chamber at the height z, standing a little proud, stopped at each way through. outside: on a dome's outer face. half 0: the foxes; 1: the ring of tails."""
+def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1., outside=False, plain=False):
+    """plain: uncut stone, for a course that takes foxes in relief. A course of carved stone round a stone chamber at the height z, standing a little proud, stopped at each way through. outside: on a dome's outer face. half 0: the foxes; 1: the ring of tails."""
     n = max(24, round(TAU*c.R/.45))
     A = np.linspace(0, TAU, n+1) if a0 is None else np.linspace(a0, a1, max(3, round((a1-a0)*c.R/.45))+1)
     k = max(1, round((A[-1]-A[0])*c.R/2.))/(A[-1]-A[0])
@@ -902,10 +910,20 @@ def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1.
                 sec = ((-.02, 0, v0+.004), (proud, .02, v0+.01), (proud, h-.02, v1-.01), (-.02, h, v1-.004))
                 G = np.array([[c.at+c.dir(b)*(c.rz(z+q)-(-o if outside else o))+[0, 0, z+q] for q in [q]][0] for b in run for o, q, _ in sec]).reshape(len(run), 4, 3)
                 UV = np.array([[((b if outside else -b)*k, v) for _, _, v in sec] for b in run])
-                m.grid(CARVE, G, UV, np.array([.7, 1., 1., .8])[None, :, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[0, 1], G[0, 2]-G[0, 1]) @ (c.at-G[0, 1]+[0, 0, z])*(-1 if outside else 1) > 0))
+                m.grid(STONE if plain else CARVE, G, UV*[1., .28] if plain else UV, np.array([.7, .74, .74, .8] if plain else [.7, 1., 1., .8])[None, :, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[0, 1], G[0, 2]-G[0, 1]) @ (c.at-G[0, 1]+[0, 0, z])*(-1 if outside else 1) > 0))
             run = []
         else:
             run.append(a)
+
+
+def cornice(m, c, z, t=.07, a0=0., a1=TAU, outside=False, col=.95):
+    """A roll of cut stone round a dome, over or under a carved band: joints every pace."""
+    n = max(8, round((a1-a0)*c.R/.55))
+    for i in range(n):
+        A = np.linspace(a0+(a1-a0)*(i+.02)/n, a0+(a1-a0)*(i+.98)/n, 4)
+        if not all(clear(c, a, .12) or z > 2.9 for a in A):
+            continue
+        F.limb(m, [c.at+c.dir(a)*(c.rz(z)+(t*.2 if outside else -t*.2))+[0, 0, z] for a in A], t*(1+.07*math.sin(i*7.3)), CLAY[STONE], "all", 7, col*(.86+.16*math.sin(i*3.7)), up=(0, 0, 1))
 
 
 def notched_log(m, a, b, r=.13, seed=0):

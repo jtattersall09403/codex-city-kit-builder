@@ -1,198 +1,198 @@
 {
 "ARGLmBackPlate0": {
-"triangles": 1100,
+"triangles": 1600,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
-4.1,
+7.3,
 4.8,
-38.5
+37.7
+],
+"radius": 121.7
+},
+"ARGLmBackPlate1": {
+"triangles": 1600,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+2.8,
+4.1,
+37.8
+],
+"radius": 119.2
+},
+"ARGLmBackPlate10": {
+"triangles": 1600,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+-3.8,
+5.7,
+86.9
+],
+"radius": 179.4
+},
+"ARGLmBackPlate11": {
+"triangles": 1598,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+-1.1,
+4.2,
+87.0
+],
+"radius": 179.0
+},
+"ARGLmBackPlate12": {
+"triangles": 1598,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+0.8,
+-0.6,
+86.8
+],
+"radius": 174.8
+},
+"ARGLmBackPlate13": {
+"triangles": 1597,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+1.2,
+-0.9,
+37.7
+],
+"radius": 119.6
+},
+"ARGLmBackPlate14": {
+"triangles": 1600,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmRock"
+],
+"middle": [
+1.4,
+3.7,
+37.9
 ],
 "radius": 121.6
 },
-"ARGLmBackPlate1": {
-"triangles": 1102,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
--0.1,
-4.1,
-38.5
-],
-"radius": 118.5
-},
-"ARGLmBackPlate10": {
-"triangles": 1101,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
--5.7,
-5.7,
-87.5
-],
-"radius": 176.7
-},
-"ARGLmBackPlate11": {
-"triangles": 1096,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
--4.0,
-4.2,
-87.5
-],
-"radius": 176.8
-},
-"ARGLmBackPlate12": {
-"triangles": 1097,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
--5.5,
--0.6,
-87.5
-],
-"radius": 174.2
-},
-"ARGLmBackPlate13": {
-"triangles": 1096,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
-0.9,
--0.9,
-38.5
-],
-"radius": 118.2
-},
-"ARGLmBackPlate14": {
-"triangles": 1101,
-"sheets": [
-"LilmothiitDen\\LmCover",
-"LilmothiitDen\\LmRock"
-],
-"middle": [
-0.9,
-3.7,
-38.5
-],
-"radius": 120.1
-},
 "ARGLmBackPlate2": {
-"triangles": 1100,
+"triangles": 1600,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
+1.1,
 -4.7,
--4.7,
-87.5
+86.8
 ],
-"radius": 176.3
+"radius": 177.1
 },
 "ARGLmBackPlate3": {
-"triangles": 1105,
+"triangles": 1604,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--2.6,
+2.8,
 -1.6,
-87.5
+86.4
 ],
-"radius": 179.1
+"radius": 180.0
 },
 "ARGLmBackPlate4": {
-"triangles": 1101,
+"triangles": 1601,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--6.5,
+-3.2,
 -7.1,
-87.5
+86.5
 ],
-"radius": 176.0
+"radius": 178.0
 },
 "ARGLmBackPlate5": {
-"triangles": 1104,
+"triangles": 1610,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--6.3,
+6.0,
 -1.2,
-143.5
+145.2
 ],
-"radius": 243.8
+"radius": 245.8
 },
 "ARGLmBackPlate6": {
-"triangles": 1100,
+"triangles": 1603,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--12.5,
+0.7,
 5.0,
-143.5
+143.2
 ],
-"radius": 241.6
+"radius": 242.0
 },
 "ARGLmBackPlate7": {
-"triangles": 1102,
+"triangles": 1607,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--8.7,
+0.4,
 -7.3,
-143.5
+143.1
 ],
-"radius": 243.7
+"radius": 244.7
 },
 "ARGLmBackPlate8": {
-"triangles": 1097,
+"triangles": 1600,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--8.9,
+3.8,
 2.7,
-143.5
+142.0
 ],
-"radius": 241.3
+"radius": 241.2
 },
 "ARGLmBackPlate9": {
-"triangles": 1096,
+"triangles": 1598,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmRock"
 ],
 "middle": [
--11.2,
+-5.8,
 -3.7,
-143.5
+142.8
 ],
-"radius": 241.7
+"radius": 244.1
 },
 "ARGLmBambooGrown": {
 "triangles": 5500,
@@ -209,7 +209,7 @@
 "kind": "building"
 },
 "ARGLmBambooOld": {
-"triangles": 6873,
+"triangles": 6872,
 "sheets": [
 "LilmothiitDen\\LmLeaf",
 "LilmothiitDen\\LmReed"
@@ -223,7 +223,7 @@
 "kind": "building"
 },
 "ARGLmBambooYoung": {
-"triangles": 3908,
+"triangles": 3906,
 "sheets": [
 "LilmothiitDen\\LmLeaf",
 "LilmothiitDen\\LmReed"
@@ -250,7 +250,7 @@
 "kind": "building"
 },
 "ARGLmBoneLamps": {
-"triangles": 946,
+"triangles": 1692,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPane",
@@ -259,9 +259,9 @@
 "middle": [
 160.7,
 594.1,
-180.9
+177.1
 ],
-"radius": 605.5
+"radius": 605.7
 },
 "ARGLmBoneMouth": {
 "triangles": 152,
@@ -275,8 +275,8 @@
 ],
 "radius": 126.9
 },
-"ARGLmBoneScars": {
-"triangles": 14822,
+"ARGLmBoneScar0": {
+"triangles": 18273,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmCover",
@@ -285,31 +285,96 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-1008.9,
-183.9,
-230.3
+686.9,
+-54.2,
+256.5
 ],
-"radius": 656.9,
+"radius": 385.0,
+"kind": "building"
+},
+"ARGLmBoneScar1": {
+"triangles": 11651,
+"sheets": [
+"LilmothiitDen\\LmBone",
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+746.4,
+324.8,
+247.3
+],
+"radius": 361.3,
+"kind": "building"
+},
+"ARGLmBoneScar2": {
+"triangles": 17308,
+"sheets": [
+"LilmothiitDen\\LmBone",
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+1324.4,
+144.7,
+234.9
+],
+"radius": 374.6,
 "kind": "building"
 },
 "ARGLmBoneSward": {
-"triangles": 18924,
+"triangles": 19792,
 "sheets": [
 "LilmothiitDen\\LmCover"
 ],
 "middle": [
-968.1,
-143.5,
-237.7
+971.5,
+145.5,
+238.8
 ],
-"radius": 1048.1,
+"radius": 1047.6,
 "kind": "building"
 },
-"ARGLmBrokenPit": {
-"triangles": 13224,
+"ARGLmBrokenJars": {
+"triangles": 11117,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+2.6,
+119.4,
+88.5
+],
+"radius": 230.8,
+"kind": "building"
+},
+"ARGLmBrokenLip": {
+"triangles": 10349,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+17.0,
+-81.3,
+186.4
+],
+"radius": 349.0,
+"kind": "building"
+},
+"ARGLmBrokenPit": {
+"triangles": 6133,
+"sheets": [
+"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell"
@@ -320,6 +385,21 @@
 139.7
 ],
 "radius": 486.5,
+"kind": "building"
+},
+"ARGLmBrokenThroat": {
+"triangles": 7175,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+4.5,
+-6.6,
+223.9
+],
+"radius": 171.1,
 "kind": "building"
 },
 "ARGLmCellarDeck": {
@@ -348,7 +428,7 @@
 "radius": 299.1
 },
 "ARGLmCellarStair": {
-"triangles": 736,
+"triangles": 732,
 "sheets": [
 "LilmothiitDen\\LmGrey"
 ],
@@ -360,18 +440,19 @@
 "radius": 242.4
 },
 "ARGLmCellarThings": {
-"triangles": 1832,
+"triangles": 5549,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmReed"
 ],
 "middle": [
--9.9,
-39.3,
-59.9
+-33.6,
+39.2,
+19.7
 ],
-"radius": 277.1
+"radius": 306.0
 },
 "ARGLmCharmCord0": {
 "triangles": 190,
@@ -413,7 +494,7 @@
 "radius": 217.7
 },
 "ARGLmCharmCord3": {
-"triangles": 188,
+"triangles": 195,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper"
@@ -426,7 +507,7 @@
 "radius": 352.7
 },
 "ARGLmCharmCord4": {
-"triangles": 192,
+"triangles": 184,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper"
@@ -452,7 +533,7 @@
 "radius": 254.9
 },
 "ARGLmCharmPost0": {
-"triangles": 530,
+"triangles": 910,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -465,7 +546,7 @@
 "radius": 101.2
 },
 "ARGLmCharmPost1": {
-"triangles": 530,
+"triangles": 910,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -478,7 +559,7 @@
 "radius": 104.7
 },
 "ARGLmCharmPost2": {
-"triangles": 530,
+"triangles": 910,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -491,7 +572,7 @@
 "radius": 94.3
 },
 "ARGLmCharmPost3": {
-"triangles": 530,
+"triangles": 912,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -504,7 +585,7 @@
 "radius": 97.6
 },
 "ARGLmCharmPost4": {
-"triangles": 530,
+"triangles": 910,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -517,7 +598,7 @@
 "radius": 97.9
 },
 "ARGLmCharmPost5": {
-"triangles": 530,
+"triangles": 911,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -530,7 +611,7 @@
 "radius": 101.1
 },
 "ARGLmCharmPost6": {
-"triangles": 530,
+"triangles": 910,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -543,7 +624,7 @@
 "radius": 94.4
 },
 "ARGLmDenDoor": {
-"triangles": 746,
+"triangles": 747,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmWood"
@@ -569,7 +650,7 @@
 "radius": 82.0
 },
 "ARGLmDenDoorWide": {
-"triangles": 770,
+"triangles": 769,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmWood"
@@ -582,7 +663,7 @@
 "radius": 110.5
 },
 "ARGLmDenPaths": {
-"triangles": 1449,
+"triangles": 1437,
 "sheets": [
 "LilmothiitDen\\LmFloor"
 ],
@@ -647,7 +728,7 @@
 "kind": "building"
 },
 "ARGLmDomeBack": {
-"triangles": 12964,
+"triangles": 24860,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -660,13 +741,13 @@
 "middle": [
 9.6,
 -1.0,
-148.5
+151.0
 ],
-"radius": 505.7,
+"radius": 506.3,
 "kind": "building"
 },
 "ARGLmDomeBone": {
-"triangles": 5604,
+"triangles": 6370,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -676,14 +757,14 @@
 ],
 "middle": [
 -6.0,
-9.3,
-77.4
+8.6,
+73.4
 ],
-"radius": 392.1,
+"radius": 394.0,
 "kind": "building"
 },
 "ARGLmDomeClan": {
-"triangles": 20580,
+"triangles": 39756,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -695,17 +776,18 @@
 ],
 "middle": [
 -3.0,
--27.9,
-197.5
+-28.4,
+195.8
 ],
-"radius": 660.1,
+"radius": 662.9,
 "kind": "building"
 },
 "ARGLmDomeFallen": {
-"triangles": 19607,
+"triangles": 31969,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmLeaf",
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
@@ -713,13 +795,38 @@
 "middle": [
 1.9,
 3.6,
-77.0
+84.9
 ],
-"radius": 465.7,
+"radius": 467.9,
+"kind": "building"
+},
+"ARGLmDomeFallenLeaves": {
+"triangles": 4320,
+"sheets": [
+"LilmothiitDen\\LmLeaf"
+],
+"middle": [
+-2.5,
+6.3,
+151.8
+],
+"radius": 358.3
+},
+"ARGLmDomeFallenRoots": {
+"triangles": 8456,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-107.6,
+-99.4,
+81.7
+],
+"radius": 205.0,
 "kind": "building"
 },
 "ARGLmDomeGate": {
-"triangles": 11703,
+"triangles": 22677,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -731,14 +838,14 @@
 ],
 "middle": [
 -4.3,
--28.9,
-200.8
+-30.6,
+200.1
 ],
-"radius": 606.7,
+"radius": 609.8,
 "kind": "building"
 },
 "ARGLmDomeHollow": {
-"triangles": 6688,
+"triangles": 7411,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -748,14 +855,14 @@
 ],
 "middle": [
 1.9,
--33.7,
-91.7
+-35.1,
+91.6
 ],
-"radius": 456.9,
+"radius": 457.9,
 "kind": "building"
 },
 "ARGLmDomeKitA": {
-"triangles": 7076,
+"triangles": 13602,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -765,15 +872,15 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-1.0,
+0.4,
 4.4,
-100.8
+102.4
 ],
-"radius": 345.4,
+"radius": 345.7,
 "kind": "building"
 },
 "ARGLmDomeKitB": {
-"triangles": 7585,
+"triangles": 13583,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -786,13 +893,13 @@
 "middle": [
 -16.8,
 -2.7,
-102.0
+103.6
 ],
-"radius": 358.7,
+"radius": 359.4,
 "kind": "building"
 },
 "ARGLmDomeKitC": {
-"triangles": 7579,
+"triangles": 13528,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -804,14 +911,14 @@
 ],
 "middle": [
 2.1,
--23.4,
-100.7
+-25.3,
+101.5
 ],
-"radius": 358.1,
+"radius": 360.4,
 "kind": "building"
 },
 "ARGLmDomeShell0": {
-"triangles": 12013,
+"triangles": 19073,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -824,13 +931,13 @@
 "middle": [
 5.0,
 -24.1,
-115.0
+113.8
 ],
-"radius": 498.6,
+"radius": 500.2,
 "kind": "building"
 },
 "ARGLmDomeShell1": {
-"triangles": 10788,
+"triangles": 14111,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -842,13 +949,13 @@
 "middle": [
 1.9,
 2.1,
-9.3
+10.0
 ],
-"radius": 463.3,
+"radius": 463.5,
 "kind": "building"
 },
 "ARGLmDomeStore": {
-"triangles": 6992,
+"triangles": 12991,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -858,15 +965,15 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--0.4,
+-0.6,
 3.7,
-102.2
+103.8
 ],
-"radius": 343.0,
+"radius": 343.6,
 "kind": "building"
 },
 "ARGLmDomeSunk": {
-"triangles": 10969,
+"triangles": 15387,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
@@ -878,13 +985,13 @@
 "middle": [
 -8.5,
 2.0,
-11.4
+14.5
 ],
-"radius": 461.8,
+"radius": 462.7,
 "kind": "building"
 },
 "ARGLmDoorLamp": {
-"triangles": 332,
+"triangles": 596,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -893,13 +1000,13 @@
 ],
 "middle": [
 301.0,
--262.1,
-421.2
+-262.2,
+417.5
 ],
-"radius": 37.6
+"radius": 40.3
 },
 "ARGLmDrownedDoor": {
-"triangles": 272,
+"triangles": 273,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmGrey",
@@ -913,9 +1020,10 @@
 "radius": 85.7
 },
 "ARGLmDrownedRoom": {
-"triangles": 28533,
+"triangles": 27221,
 "sheets": [
 "LilmothiitDen\\LmCarve",
+"LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmFlag",
 "LilmothiitDen\\LmGrey",
@@ -931,6 +1039,61 @@
 "radius": 505.6,
 "kind": "room"
 },
+"ARGLmDrownedRoomCarved": {
+"triangles": 27928,
+"sheets": [
+"LilmothiitDen\\LmCarve",
+"LilmothiitDen\\LmStone"
+],
+"middle": [
+-0.1,
+-0.1,
+123.4
+],
+"radius": 365.2,
+"kind": "building"
+},
+"ARGLmDrownedRoomFrame": {
+"triangles": 4587,
+"sheets": [
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmGrey"
+],
+"middle": [
+-0.7,
+0.3,
+224.6
+],
+"radius": 266.0
+},
+"ARGLmDrownedRoomIsland": {
+"triangles": 7872,
+"sheets": [
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-78.7,
+-124.6,
+-20.2
+],
+"radius": 124.3,
+"kind": "building"
+},
+"ARGLmDrownedRoomWeed": {
+"triangles": 8969,
+"sheets": [
+"LilmothiitDen\\LmReed",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+3.9,
+-128.4,
+94.9
+],
+"radius": 317.3,
+"kind": "building"
+},
 "ARGLmDryingFrame": {
 "triangles": 1312,
 "sheets": [
@@ -945,7 +1108,7 @@
 "radius": 130.9
 },
 "ARGLmDryingLoft": {
-"triangles": 6814,
+"triangles": 7851,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmGrey",
@@ -953,14 +1116,27 @@
 ],
 "middle": [
 0.0,
-0.3,
-154.0
+-0.0,
+154.9
 ],
-"radius": 429.8,
+"radius": 429.5,
 "kind": "building"
 },
+"ARGLmEggHollow": {
+"triangles": 1200,
+"sheets": [
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+0.5,
+-0.8,
+1.2
+],
+"radius": 45.6
+},
 "ARGLmFalseWall": {
-"triangles": 1773,
+"triangles": 1771,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmWood"
@@ -973,7 +1149,7 @@
 "radius": 87.3
 },
 "ARGLmFoxHouse": {
-"triangles": 13887,
+"triangles": 22440,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -987,37 +1163,70 @@
 "middle": [
 5.4,
 -17.1,
-108.5
+110.1
 ],
-"radius": 369.9,
+"radius": 370.6,
 "kind": "room"
 },
-"ARGLmFoxMask0": {
-"triangles": 32,
+"ARGLmFoxHouseRoots": {
+"triangles": 11402,
 "sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-0.7,
+7.8,
+117.6
+],
+"radius": 323.7,
+"kind": "building"
+},
+"ARGLmFoxMask0": {
+"triangles": 328,
+"sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper"
 ],
 "middle": [
-4.5,
+5.7,
 0.0,
--9.9
+-8.9
 ],
-"radius": 12.7
+"radius": 16.1
 },
 "ARGLmFoxMask1": {
-"triangles": 32,
+"triangles": 328,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper"
 ],
 "middle": [
-4.5,
+5.7,
 0.0,
--9.9
+-8.9
 ],
-"radius": 12.7
+"radius": 16.1
+},
+"ARGLmGalleryThings": {
+"triangles": 9464,
+"sheets": [
+"LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmGrey",
+"LilmothiitDen\\LmReed",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+7.1,
+-295.2,
+329.5
+],
+"radius": 390.5,
+"kind": "building"
 },
 "ARGLmHalfDome": {
-"triangles": 2236,
+"triangles": 2226,
 "sheets": [
 "LilmothiitDen\\LmCarve",
 "LilmothiitDen\\LmCover",
@@ -1032,7 +1241,7 @@
 "kind": "building"
 },
 "ARGLmHalfFit": {
-"triangles": 4038,
+"triangles": 4508,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -1049,7 +1258,7 @@
 "radius": 249.6
 },
 "ARGLmHalfFront": {
-"triangles": 2928,
+"triangles": 3049,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmGrey",
@@ -1065,7 +1274,7 @@
 "radius": 327.2
 },
 "ARGLmHalfFrontIn": {
-"triangles": 836,
+"triangles": 954,
 "sheets": [
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmPane"
@@ -1078,7 +1287,7 @@
 "radius": 327.0
 },
 "ARGLmHalfPorch": {
-"triangles": 624,
+"triangles": 623,
 "sheets": [
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmReed"
@@ -1092,9 +1301,11 @@
 "kind": "building"
 },
 "ARGLmHalfRoom": {
-"triangles": 14703,
+"triangles": 21347,
 "sheets": [
 "LilmothiitDen\\LmCarve",
+"LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmFlag",
 "LilmothiitDen\\LmGrey",
@@ -1109,8 +1320,49 @@
 "radius": 467.8,
 "kind": "room"
 },
+"ARGLmHalfRoomArch": {
+"triangles": 16096,
+"sheets": [
+"LilmothiitDen\\LmCarve",
+"LilmothiitDen\\LmStone"
+],
+"middle": [
+0.0,
+105.2,
+143.9
+],
+"radius": 366.6,
+"kind": "building"
+},
+"ARGLmHalfRoomRoots": {
+"triangles": 14692,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-4.2,
+6.9,
+149.9
+],
+"radius": 386.4,
+"kind": "building"
+},
+"ARGLmHallCrown": {
+"triangles": 7640,
+"sheets": [
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+1.1,
+2.4,
+129.7
+],
+"radius": 198.5,
+"kind": "building"
+},
 "ARGLmHallLamps": {
-"triangles": 2671,
+"triangles": 4664,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPane",
@@ -1118,13 +1370,13 @@
 ],
 "middle": [
 12.7,
--51.3,
-85.6
+-51.2,
+82.0
 ],
-"radius": 1356.9
+"radius": 1357.3
 },
 "ARGLmHallRibs": {
-"triangles": 13325,
+"triangles": 35867,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1133,13 +1385,39 @@
 "middle": [
 47.0,
 45.7,
--88.9
+-84.3
 ],
-"radius": 816.8,
+"radius": 818.3,
+"kind": "building"
+},
+"ARGLmHallRoots0": {
+"triangles": 13184,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+1.5,
+1.3,
+-158.6
+],
+"radius": 786.3,
+"kind": "building"
+},
+"ARGLmHallRoots1": {
+"triangles": 13444,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+19.4,
+36.0,
+-66.0
+],
+"radius": 741.9,
 "kind": "building"
 },
 "ARGLmHillPoles": {
-"triangles": 6639,
+"triangles": 6624,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1155,60 +1433,83 @@
 "radius": 938.9,
 "kind": "building"
 },
+"ARGLmHollowJar1": {
+"triangles": 219,
+"sheets": [
+"LilmothiitDen\\LmGoods"
+],
+"middle": [
+-0.0,
+-0.1,
+10.5
+],
+"radius": 14.4
+},
+"ARGLmHollowJar4": {
+"triangles": 219,
+"sheets": [
+"LilmothiitDen\\LmGoods"
+],
+"middle": [
+0.1,
+0.0,
+10.5
+],
+"radius": 14.4
+},
 "ARGLmHollowWay": {
-"triangles": 27010,
+"triangles": 28434,
 "sheets": [
 "LilmothiitDen\\LmEarth",
-"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--0.0,
--3.1,
+-0.1,
+-2.2,
 181.2
 ],
-"radius": 435.7,
+"radius": 435.1,
 "kind": "building"
 },
 "ARGLmHungBunchA": {
-"triangles": 12,
+"triangles": 440,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmFibre"
 ],
 "middle": [
-0.0,
-0.0,
--14.4
+1.3,
+0.9,
+-15.7
 ],
-"radius": 23.9
+"radius": 25.6
 },
 "ARGLmHungBunchB": {
-"triangles": 12,
+"triangles": 440,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmFibre"
 ],
 "middle": [
-0.0,
-0.0,
--12.2
+0.1,
+0.1,
+-14.9
 ],
-"radius": 20.9
+"radius": 24.2
 },
 "ARGLmHungBunchC": {
-"triangles": 12,
+"triangles": 440,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmFibre"
 ],
 "middle": [
 0.0,
-0.0,
--13.0
+0.2,
+-15.5
 ],
-"radius": 21.9
+"radius": 24.3
 },
 "ARGLmHungEel": {
 "triangles": 84,
@@ -1223,7 +1524,7 @@
 "radius": 27.9
 },
 "ARGLmHungGourd": {
-"triangles": 150,
+"triangles": 147,
 "sheets": [
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmReed"
@@ -1236,7 +1537,7 @@
 "radius": 16.7
 },
 "ARGLmKitchen": {
-"triangles": 15826,
+"triangles": 26832,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1249,13 +1550,26 @@
 "middle": [
 -18.7,
 -5.3,
-105.0
+106.1
 ],
-"radius": 365.6,
+"radius": 366.2,
 "kind": "room"
 },
+"ARGLmKitchenRoots": {
+"triangles": 11672,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+3.4,
+-3.8,
+111.7
+],
+"radius": 321.2,
+"kind": "building"
+},
 "ARGLmKiteHall": {
-"triangles": 54661,
+"triangles": 74538,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -1274,7 +1588,7 @@
 "kind": "hall"
 },
 "ARGLmKitePath": {
-"triangles": 238,
+"triangles": 239,
 "sheets": [
 "LilmothiitDen\\LmFloor"
 ],
@@ -1287,7 +1601,7 @@
 "kind": "building"
 },
 "ARGLmKiteRamp": {
-"triangles": 8553,
+"triangles": 8554,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFloor",
@@ -1367,21 +1681,21 @@
 "kind": "building"
 },
 "ARGLmKitesGreat": {
-"triangles": 1445,
+"triangles": 1966,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--35.4,
-92.9,
--14.0
+5.8,
+88.8,
+1.6
 ],
-"radius": 596.8
+"radius": 565.4
 },
 "ARGLmKitesSmall": {
-"triangles": 3065,
+"triangles": 4220,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
@@ -1390,22 +1704,21 @@
 "middle": [
 39.9,
 -18.4,
-129.7
+138.3
 ],
-"radius": 814.8
+"radius": 811.8
 },
 "ARGLmLakeBoat": {
-"triangles": 1979,
+"triangles": 3093,
 "sheets": [
-"LilmothiitDen\\LmGrey",
-"LilmothiitDen\\LmReed"
+"LilmothiitDen\\LmGrey"
 ],
 "middle": [
+-0.0,
 0.0,
-0.0,
-21.6
+29.2
 ],
-"radius": 189.6
+"radius": 214.1
 },
 "ARGLmLakeDoor": {
 "triangles": 277,
@@ -1420,6 +1733,20 @@
 74.9
 ],
 "radius": 82.7
+},
+"ARGLmLakeFarWalk": {
+"triangles": 1096,
+"sheets": [
+"LilmothiitDen\\LmGrey",
+"LilmothiitDen\\LmReed"
+],
+"middle": [
+-1102.4,
+562.2,
+-31.8
+],
+"radius": 460.6,
+"kind": "building"
 },
 "ARGLmLakeGallery": {
 "triangles": 692,
@@ -1450,7 +1777,7 @@
 "kind": "building"
 },
 "ARGLmLakeHouse": {
-"triangles": 12057,
+"triangles": 14649,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmGrey",
@@ -1459,14 +1786,14 @@
 ],
 "middle": [
 0.0,
-0.0,
-459.2
+-0.0,
+459.3
 ],
-"radius": 543.4,
+"radius": 545.5,
 "kind": "building"
 },
 "ARGLmLakeHung": {
-"triangles": 7303,
+"triangles": 7302,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmGoods",
@@ -1482,8 +1809,38 @@
 "radius": 558.4,
 "kind": "building"
 },
+"ARGLmLakeHut": {
+"triangles": 8073,
+"sheets": [
+"LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmGrey",
+"LilmothiitDen\\LmPane",
+"LilmothiitDen\\LmReed"
+],
+"middle": [
+0.0,
+-0.0,
+362.6
+],
+"radius": 325.6,
+"kind": "building"
+},
+"ARGLmLakeHutLegs": {
+"triangles": 1432,
+"sheets": [
+"LilmothiitDen\\LmGrey",
+"LilmothiitDen\\LmReed"
+],
+"middle": [
+-3.3,
+-2.3,
+-1.6
+],
+"radius": 326.4,
+"kind": "building"
+},
 "ARGLmLakeLadder": {
-"triangles": 612,
+"triangles": 613,
 "sheets": [
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmReed"
@@ -1510,21 +1867,21 @@
 "kind": "building"
 },
 "ARGLmLakeLegs": {
-"triangles": 1432,
+"triangles": 1816,
 "sheets": [
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmReed"
 ],
 "middle": [
-2.6,
--4.4,
-23.5
+2.7,
+-2.0,
+23.1
 ],
-"radius": 508.4,
+"radius": 512.1,
 "kind": "building"
 },
 "ARGLmLakeStair": {
-"triangles": 628,
+"triangles": 623,
 "sheets": [
 "LilmothiitDen\\LmGrey"
 ],
@@ -1536,7 +1893,7 @@
 "radius": 210.2
 },
 "ARGLmLampPole0": {
-"triangles": 391,
+"triangles": 630,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -1544,14 +1901,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--23.9,
-16.0,
+-23.5,
+16.1,
 51.1
 ],
 "radius": 273.8
 },
 "ARGLmLampPole1": {
-"triangles": 399,
+"triangles": 630,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -1559,14 +1916,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-25.6,
-15.0,
+25.3,
+15.1,
 64.8
 ],
 "radius": 294.8
 },
 "ARGLmLampPole2": {
-"triangles": 403,
+"triangles": 630,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -1574,14 +1931,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-26.8,
--12.3,
+26.5,
+-12.4,
 80.3
 ],
-"radius": 300.3
+"radius": 300.2
 },
 "ARGLmLampPole3": {
-"triangles": 395,
+"triangles": 630,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -1589,14 +1946,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--24.9,
--13.7,
+-24.6,
+-13.8,
 55.9
 ],
-"radius": 262.2
+"radius": 262.1
 },
 "ARGLmLampPole4": {
-"triangles": 404,
+"triangles": 630,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
@@ -1604,14 +1961,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--26.9,
-8.7,
+-26.5,
+8.8,
 70.7
 ],
 "radius": 302.8
 },
 "ARGLmLanterns": {
-"triangles": 1900,
+"triangles": 3384,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPane",
@@ -1619,13 +1976,13 @@
 ],
 "middle": [
 16.9,
-126.2,
-16.3
+126.3,
+12.7
 ],
-"radius": 939.3
+"radius": 939.2
 },
 "ARGLmLinePoles": {
-"triangles": 1000,
+"triangles": 1001,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1706,7 +2063,7 @@
 "kind": "building"
 },
 "ARGLmMouldA": {
-"triangles": 10748,
+"triangles": 16985,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1719,13 +2076,41 @@
 "middle": [
 -3.1,
 0.2,
-136.5
+137.2
 ],
-"radius": 516.4,
+"radius": 516.8,
 "kind": "room"
 },
+"ARGLmMouldACrown": {
+"triangles": 19694,
+"sheets": [
+"LilmothiitDen\\LmMould",
+"LilmothiitDen\\LmShine",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+22.6,
+-4.0,
+155.8
+],
+"radius": 435.1,
+"kind": "building"
+},
+"ARGLmMouldARoots": {
+"triangles": 13368,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+5.2,
+-14.1,
+147.0
+],
+"radius": 427.8,
+"kind": "building"
+},
 "ARGLmMouldB": {
-"triangles": 8910,
+"triangles": 15470,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1737,14 +2122,42 @@
 ],
 "middle": [
 7.0,
-16.2,
-115.0
+17.1,
+115.5
 ],
-"radius": 422.9,
+"radius": 422.7,
 "kind": "room"
 },
+"ARGLmMouldBCrown": {
+"triangles": 16394,
+"sheets": [
+"LilmothiitDen\\LmMould",
+"LilmothiitDen\\LmShine",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-0.6,
+7.0,
+139.5
+],
+"radius": 350.5,
+"kind": "building"
+},
+"ARGLmMouldBRoots": {
+"triangles": 14318,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-2.6,
+8.9,
+126.8
+],
+"radius": 349.2,
+"kind": "building"
+},
 "ARGLmMouldC": {
-"triangles": 16410,
+"triangles": 29140,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -1756,35 +2169,75 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-10.9,
--1.5,
-175.7
+11.5,
+-0.7,
+176.6
 ],
-"radius": 607.7,
+"radius": 608.3,
 "kind": "room"
 },
+"ARGLmMouldCCrown": {
+"triangles": 22864,
+"sheets": [
+"LilmothiitDen\\LmMould",
+"LilmothiitDen\\LmShine",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-4.1,
+-55.2,
+188.3
+],
+"radius": 543.9,
+"kind": "building"
+},
+"ARGLmMouldCRoots": {
+"triangles": 17082,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+3.1,
+-2.9,
+162.4
+],
+"radius": 568.5,
+"kind": "building"
+},
 "ARGLmMouldD": {
-"triangles": 6817,
+"triangles": 6942,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmFloor",
-"LilmothiitDen\\LmLime",
 "LilmothiitDen\\LmReed",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
 -16.9,
 24.0,
-105.2
+105.0
 ],
 "radius": 367.8,
 "kind": "room"
 },
+"ARGLmMouldDRoots": {
+"triangles": 13018,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+5.2,
+-5.5,
+109.3
+],
+"radius": 307.3,
+"kind": "building"
+},
 "ARGLmMouldRunAB": {
-"triangles": 308,
+"triangles": 310,
 "sheets": [
 "LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmMould"
@@ -1797,19 +2250,19 @@
 "radius": 219.0
 },
 "ARGLmMouldRunAD": {
-"triangles": 5244,
+"triangles": 6669,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmEarth",
-"LilmothiitDen\\LmFloor",
-"LilmothiitDen\\LmRock"
+"LilmothiitDen\\LmFloor"
 ],
 "middle": [
 0.4,
 1.5,
-86.0
+92.0
 ],
-"radius": 295.8
+"radius": 295.6,
+"kind": "building"
 },
 "ARGLmMouldRunBC": {
 "triangles": 434,
@@ -1825,7 +2278,7 @@
 "radius": 234.1
 },
 "ARGLmMouldRunBone": {
-"triangles": 24957,
+"triangles": 18982,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmEarth",
@@ -1836,15 +2289,41 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--129.4,
+-124.4,
 -5.3,
-88.7
+89.0
 ],
-"radius": 709.0,
+"radius": 709.4,
 "kind": "room"
 },
+"ARGLmMouldRunBoneRoots": {
+"triangles": 7440,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-83.6,
+23.7,
+135.3
+],
+"radius": 602.9,
+"kind": "building"
+},
+"ARGLmMouldRunBoneSpine": {
+"triangles": 25342,
+"sheets": [
+"LilmothiitDen\\LmBone"
+],
+"middle": [
+-104.3,
+13.4,
+104.9
+],
+"radius": 603.1,
+"kind": "building"
+},
 "ARGLmMouldRunCA": {
-"triangles": 741,
+"triangles": 742,
 "sheets": [
 "LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmMould"
@@ -1870,7 +2349,7 @@
 "radius": 309.8
 },
 "ARGLmMouldShelf0": {
-"triangles": 541,
+"triangles": 540,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmShine"
@@ -1883,7 +2362,7 @@
 "radius": 38.8
 },
 "ARGLmMouldShelf1": {
-"triangles": 464,
+"triangles": 512,
 "sheets": [
 "LilmothiitDen\\LmBone",
 "LilmothiitDen\\LmShine"
@@ -1896,7 +2375,7 @@
 "radius": 47.7
 },
 "ARGLmMouthTwo": {
-"triangles": 3740,
+"triangles": 5716,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -1909,10 +2388,10 @@
 -0.2,
 63.5
 ],
-"radius": 149.6
+"radius": 150.0
 },
 "ARGLmMouthTwoB": {
-"triangles": 3400,
+"triangles": 5376,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
@@ -1920,14 +2399,14 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-1.0,
--1.0,
+1.1,
+-0.9,
 63.5
 ],
-"radius": 148.7
+"radius": 149.0
 },
 "ARGLmMouthTwoC": {
-"triangles": 3400,
+"triangles": 5376,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
@@ -1939,10 +2418,10 @@
 -1.2,
 63.5
 ],
-"radius": 148.4
+"radius": 148.8
 },
 "ARGLmMouthTwoD": {
-"triangles": 3280,
+"triangles": 5256,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmRock",
@@ -1953,10 +2432,10 @@
 0.5,
 63.5
 ],
-"radius": 148.6
+"radius": 149.1
 },
 "ARGLmMouthWay": {
-"triangles": 3740,
+"triangles": 5716,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -1969,10 +2448,10 @@
 -0.2,
 72.5
 ],
-"radius": 166.9
+"radius": 167.3
 },
 "ARGLmPaintedWay": {
-"triangles": 8013,
+"triangles": 9029,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmFloor",
@@ -1985,21 +2464,19 @@
 "middle": [
 17.7,
 -31.7,
-102.9
+102.8
 ],
 "radius": 500.6,
 "kind": "building"
 },
 "ARGLmPit0": {
-"triangles": 19090,
+"triangles": 6691,
 "sheets": [
-"LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmLime",
 "LilmothiitDen\\LmRock",
-"LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2011,36 +2488,124 @@
 "radius": 400.0,
 "kind": "room"
 },
-"ARGLmPit1": {
-"triangles": 19761,
+"ARGLmPit0Jars": {
+"triangles": 9819,
 "sheets": [
-"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+-3.7,
+0.1,
+100.4
+],
+"radius": 302.4,
+"kind": "building"
+},
+"ARGLmPit0JarsLow": {
+"triangles": 9393,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+-2.5,
+-0.0,
+44.0
+],
+"radius": 312.9,
+"kind": "building"
+},
+"ARGLmPit0Throat": {
+"triangles": 16652,
+"sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+0.3,
+-10.2,
+152.4
+],
+"radius": 289.9,
+"kind": "building"
+},
+"ARGLmPit1": {
+"triangles": 6602,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmLime",
 "LilmothiitDen\\LmRock",
-"LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
 -0.0,
-15.3,
+16.2,
 149.6
 ],
-"radius": 399.7,
+"radius": 399.2,
 "kind": "room"
 },
-"ARGLmPit2": {
-"triangles": 5144,
+"ARGLmPit1Jars": {
+"triangles": 10307,
 "sheets": [
-"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+1.6,
+-5.5,
+101.6
+],
+"radius": 321.2,
+"kind": "building"
+},
+"ARGLmPit1JarsLow": {
+"triangles": 10566,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+0.0,
+-3.5,
+43.8
+],
+"radius": 331.2,
+"kind": "building"
+},
+"ARGLmPit1Throat": {
+"triangles": 19459,
+"sheets": [
+"LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmLime",
-"LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmWood"
+],
+"middle": [
+0.2,
+50.5,
+152.3
+],
+"radius": 328.9,
+"kind": "building"
+},
+"ARGLmPit2": {
+"triangles": 5214,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFloor",
+"LilmothiitDen\\LmLime",
+"LilmothiitDen\\LmShell"
 ],
 "middle": [
 2.0,
@@ -2050,65 +2615,170 @@
 "radius": 408.9,
 "kind": "room"
 },
-"ARGLmPit3": {
-"triangles": 35096,
+"ARGLmPit2Throat": {
+"triangles": 19456,
 "sheets": [
-"LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-0.4,
+59.2,
+153.2
+],
+"radius": 333.5,
+"kind": "building"
+},
+"ARGLmPit3": {
+"triangles": 10471,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmLime",
 "LilmothiitDen\\LmRock",
-"LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
 -2.4,
-0.1,
+3.3,
 174.2
 ],
-"radius": 509.7,
+"radius": 510.7,
 "kind": "room"
 },
-"ARGLmPit4": {
-"triangles": 21752,
+"ARGLmPit3Jars": {
+"triangles": 19986,
 "sheets": [
-"LilmothiitDen\\LmCover",
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+-1.0,
+-0.2,
+102.2
+],
+"radius": 449.5,
+"kind": "building"
+},
+"ARGLmPit3JarsLow": {
+"triangles": 20324,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+-3.4,
+0.2,
+44.1
+],
+"radius": 452.4,
+"kind": "building"
+},
+"ARGLmPit3Throat": {
+"triangles": 16729,
+"sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+1.7,
+-6.3,
+178.5
+],
+"radius": 393.6,
+"kind": "building"
+},
+"ARGLmPit4": {
+"triangles": 5599,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmLime",
 "LilmothiitDen\\LmRock",
-"LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--14.7,
-10.8,
+-15.2,
+11.9,
 142.8
 ],
-"radius": 355.8,
+"radius": 354.8,
 "kind": "room"
 },
-"ARGLmPitBeds": {
-"triangles": 3996,
+"ARGLmPit4Jars": {
+"triangles": 13068,
 "sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+0.9,
+-6.0,
+101.8
+],
+"radius": 288.2,
+"kind": "building"
+},
+"ARGLmPit4JarsLow": {
+"triangles": 12783,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmShell"
+],
+"middle": [
+2.7,
+-6.4,
+43.8
+],
+"radius": 298.3,
+"kind": "building"
+},
+"ARGLmPit4Throat": {
+"triangles": 14823,
+"sheets": [
+"LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmLime",
+"LilmothiitDen\\LmRock",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-49.8,
+5.2,
+146.0
+],
+"radius": 243.0,
+"kind": "building"
+},
+"ARGLmPitBeds": {
+"triangles": 6870,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
--38.6,
--105.1,
-75.2
+-39.4,
+-106.4,
+80.9
 ],
-"radius": 160.0
+"radius": 164.1,
+"kind": "building"
 },
 "ARGLmPitLamps": {
-"triangles": 647,
+"triangles": 1138,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPane",
@@ -2117,12 +2787,12 @@
 "middle": [
 -168.0,
 378.0,
-151.0
+147.3
 ],
-"radius": 449.8
+"radius": 450.1
 },
 "ARGLmPitLip0": {
-"triangles": 434,
+"triangles": 433,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmShell"
@@ -2135,7 +2805,7 @@
 "radius": 204.5
 },
 "ARGLmPitLip1": {
-"triangles": 396,
+"triangles": 400,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmShell"
@@ -2148,7 +2818,7 @@
 "radius": 204.9
 },
 "ARGLmPitLip2": {
-"triangles": 362,
+"triangles": 367,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmShell"
@@ -2161,7 +2831,7 @@
 "radius": 207.8
 },
 "ARGLmPitLip3": {
-"triangles": 500,
+"triangles": 504,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmShell"
@@ -2174,7 +2844,7 @@
 "radius": 207.6
 },
 "ARGLmPoolGreen": {
-"triangles": 11265,
+"triangles": 11267,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmLeaf",
@@ -2190,7 +2860,7 @@
 "kind": "building"
 },
 "ARGLmPoolStones": {
-"triangles": 1087,
+"triangles": 1080,
 "sheets": [
 "LilmothiitDen\\LmRock"
 ],
@@ -2202,16 +2872,18 @@
 "radius": 422.2
 },
 "ARGLmRampRail": {
-"triangles": 2456,
+"triangles": 23172,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-11.8,
-1.5,
-65.4
+10.3,
+2.6,
+65.8
 ],
-"radius": 738.4
+"radius": 740.2,
+"kind": "building"
 },
 "ARGLmRidgeRun": {
 "triangles": 600,
@@ -2227,7 +2899,7 @@
 "kind": "building"
 },
 "ARGLmRoomElder": {
-"triangles": 7217,
+"triangles": 12084,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -2241,13 +2913,26 @@
 "middle": [
 9.8,
 0.6,
-99.7
+101.6
 ],
-"radius": 313.7,
+"radius": 314.6,
 "kind": "room"
 },
+"ARGLmRoomElderRoots": {
+"triangles": 6826,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+0.6,
+0.1,
+108.8
+],
+"radius": 263.4,
+"kind": "building"
+},
 "ARGLmRoomHearth": {
-"triangles": 18530,
+"triangles": 33387,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -2262,13 +2947,26 @@
 "middle": [
 1.5,
 -15.3,
-152.5
+152.1
 ],
-"radius": 475.4,
+"radius": 475.5,
 "kind": "room"
 },
+"ARGLmRoomHearthRoots": {
+"triangles": 10326,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-0.6,
+-10.8,
+137.0
+],
+"radius": 399.9,
+"kind": "building"
+},
 "ARGLmRoomKits": {
-"triangles": 9044,
+"triangles": 14533,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -2284,13 +2982,13 @@
 "middle": [
 -10.9,
 14.7,
-85.0
+85.7
 ],
-"radius": 267.1,
+"radius": 267.5,
 "kind": "room"
 },
 "ARGLmRoomSleep": {
-"triangles": 11763,
+"triangles": 18472,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -2304,13 +3002,25 @@
 "middle": [
 33.7,
 -13.5,
-104.8
+105.4
 ],
-"radius": 416.6,
+"radius": 416.9,
 "kind": "room"
 },
+"ARGLmRoomSleepRoots": {
+"triangles": 5342,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+17.1,
+10.1,
+110.7
+],
+"radius": 282.6
+},
 "ARGLmRoomStore": {
-"triangles": 11583,
+"triangles": 14961,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2322,13 +3032,26 @@
 "middle": [
 6.6,
 -11.7,
-99.7
+100.4
 ],
-"radius": 323.7,
+"radius": 324.1,
 "kind": "room"
 },
+"ARGLmRoomStoreRoots": {
+"triangles": 7558,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-9.2,
+7.6,
+107.6
+],
+"radius": 262.8,
+"kind": "building"
+},
 "ARGLmRunBack": {
-"triangles": 6848,
+"triangles": 7861,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2339,13 +3062,13 @@
 "middle": [
 -37.8,
 -55.2,
-83.5
+83.4
 ],
 "radius": 388.9,
 "kind": "building"
 },
 "ARGLmRunCrawl": {
-"triangles": 5921,
+"triangles": 6760,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2358,10 +3081,11 @@
 -87.9,
 72.9
 ],
-"radius": 385.1
+"radius": 385.1,
+"kind": "building"
 },
 "ARGLmRunElder": {
-"triangles": 3153,
+"triangles": 3658,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2372,12 +3096,12 @@
 "middle": [
 -11.4,
 -34.8,
-76.3
+76.2
 ],
-"radius": 184.0
+"radius": 184.1
 },
 "ARGLmRunIn": {
-"triangles": 4574,
+"triangles": 5243,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2388,12 +3112,12 @@
 "middle": [
 18.7,
 3.8,
-77.8
+77.7
 ],
-"radius": 279.1
+"radius": 279.2
 },
 "ARGLmRunSleep": {
-"triangles": 3256,
+"triangles": 3758,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2404,12 +3128,12 @@
 "middle": [
 -20.4,
 24.2,
-85.1
+85.0
 ],
-"radius": 203.7
+"radius": 203.8
 },
 "ARGLmRunStore": {
-"triangles": 4097,
+"triangles": 4710,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2422,10 +3146,10 @@
 -10.0,
 79.1
 ],
-"radius": 266.2
+"radius": 266.3
 },
 "ARGLmScholarCamp": {
-"triangles": 1699,
+"triangles": 1700,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -2440,7 +3164,7 @@
 "radius": 258.4
 },
 "ARGLmSchool": {
-"triangles": 13067,
+"triangles": 16116,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmEarth",
@@ -2454,31 +3178,59 @@
 ],
 "middle": [
 0.4,
--18.1,
-108.7
+-18.6,
+109.6
 ],
 "radius": 394.2,
 "kind": "room"
 },
+"ARGLmSchoolLath": {
+"triangles": 10308,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmLime",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-0.2,
+-40.8,
+107.1
+],
+"radius": 314.3,
+"kind": "building"
+},
+"ARGLmSchoolRoots": {
+"triangles": 11434,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+-3.1,
+-4.9,
+121.7
+],
+"radius": 334.5,
+"kind": "building"
+},
 "ARGLmShellCliff": {
-"triangles": 1607,
+"triangles": 2952,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell"
 ],
 "middle": [
--15.6,
--153.4,
+-14.2,
+-151.6,
 190.9
 ],
-"radius": 948.5,
+"radius": 952.0,
 "kind": "building"
 },
 "ARGLmShellCut": {
 "triangles": 386,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell"
 ],
 "middle": [
@@ -2491,7 +3243,7 @@
 "ARGLmShellCut0": {
 "triangles": 758,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2503,9 +3255,9 @@
 "radius": 157.0
 },
 "ARGLmShellCut1": {
-"triangles": 758,
+"triangles": 759,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2519,7 +3271,7 @@
 "ARGLmShellCut2": {
 "triangles": 754,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2533,7 +3285,7 @@
 "ARGLmShellCut3": {
 "triangles": 758,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2545,7 +3297,7 @@
 "radius": 133.8
 },
 "ARGLmShellFall": {
-"triangles": 2606,
+"triangles": 2610,
 "sheets": [
 "LilmothiitDen\\LmRock",
 "LilmothiitDen\\LmScree",
@@ -2559,11 +3311,11 @@
 "radius": 1151.8
 },
 "ARGLmShellIn": {
-"triangles": 3030,
+"triangles": 3366,
 "sheets": [
 "LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmRock",
-"LilmothiitDen\\LmScree",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2575,9 +3327,9 @@
 "radius": 259.3
 },
 "ARGLmShellRamp": {
-"triangles": 997,
+"triangles": 995,
 "sheets": [
-"LilmothiitDen\\LmScree",
+"LilmothiitDen\\LmFloor",
 "LilmothiitDen\\LmShell",
 "LilmothiitDen\\LmWood"
 ],
@@ -2589,7 +3341,7 @@
 "radius": 201.0
 },
 "ARGLmShellSand0": {
-"triangles": 873,
+"triangles": 871,
 "sheets": [
 "LilmothiitDen\\LmSand"
 ],
@@ -2615,7 +3367,7 @@
 "kind": "building"
 },
 "ARGLmShellShoulder": {
-"triangles": 237,
+"triangles": 236,
 "sheets": [
 "LilmothiitDen\\LmShell"
 ],
@@ -2654,7 +3406,7 @@
 "kind": "building"
 },
 "ARGLmShellTurf": {
-"triangles": 5330,
+"triangles": 24704,
 "sheets": [
 "LilmothiitDen\\LmCover",
 "LilmothiitDen\\LmWood"
@@ -2694,7 +3446,7 @@
 "kind": "building"
 },
 "ARGLmShoredDoor": {
-"triangles": 1257,
+"triangles": 1258,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -2708,7 +3460,7 @@
 "radius": 186.7
 },
 "ARGLmShoring": {
-"triangles": 1642,
+"triangles": 1641,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -2723,7 +3475,7 @@
 "radius": 293.8
 },
 "ARGLmSickroom": {
-"triangles": 14900,
+"triangles": 27599,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2736,12 +3488,40 @@
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-13.0,
+13.8,
 1.4,
-101.1
+101.7
 ],
-"radius": 368.0,
+"radius": 367.9,
 "kind": "room"
+},
+"ARGLmSickroomLath": {
+"triangles": 7330,
+"sheets": [
+"LilmothiitDen\\LmEarth",
+"LilmothiitDen\\LmLime",
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+11.5,
+-10.7,
+145.7
+],
+"radius": 265.3,
+"kind": "building"
+},
+"ARGLmSickroomRoots": {
+"triangles": 9544,
+"sheets": [
+"LilmothiitDen\\LmWood"
+],
+"middle": [
+12.7,
+0.5,
+113.1
+],
+"radius": 299.0,
+"kind": "building"
 },
 "ARGLmSkinRacks": {
 "triangles": 2624,
@@ -2757,43 +3537,46 @@
 "radius": 1271.7
 },
 "ARGLmSoftCushionBrown": {
-"triangles": 144,
+"triangles": 1040,
 "sheets": [
-"LilmothiitDen\\LmCloth"
+"LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmFibre"
 ],
 "middle": [
-0.0,
-0.0,
-3.9
+0.1,
+-0.0,
+5.1
 ],
-"radius": 19.0
+"radius": 25.2
 },
 "ARGLmSoftCushionOrange": {
-"triangles": 144,
+"triangles": 1040,
 "sheets": [
-"LilmothiitDen\\LmCloth"
+"LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmFibre"
 ],
 "middle": [
+-0.1,
 0.0,
-0.0,
-4.0
+5.1
 ],
-"radius": 19.0
+"radius": 25.3
 },
 "ARGLmSoftCushionPlain": {
-"triangles": 144,
+"triangles": 1064,
 "sheets": [
-"LilmothiitDen\\LmCloth"
+"LilmothiitDen\\LmFibre",
+"LilmothiitDen\\LmGoods"
 ],
 "middle": [
-0.0,
-0.0,
-3.9
+0.1,
+-0.0,
+5.1
 ],
-"radius": 19.0
+"radius": 25.2
 },
 "ARGLmSoftElder": {
-"triangles": 229,
+"triangles": 227,
 "sheets": [
 "LilmothiitDen\\LmFibre"
 ],
@@ -2805,7 +3588,7 @@
 "radius": 128.7
 },
 "ARGLmSoftFox": {
-"triangles": 442,
+"triangles": 440,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmLeaf"
@@ -2818,7 +3601,7 @@
 "radius": 239.5
 },
 "ARGLmSoftHalf": {
-"triangles": 350,
+"triangles": 353,
 "sheets": [
 "LilmothiitDen\\LmFibre"
 ],
@@ -2830,7 +3613,7 @@
 "radius": 225.9
 },
 "ARGLmSoftHearth": {
-"triangles": 1039,
+"triangles": 1044,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmLeaf"
@@ -2843,7 +3626,7 @@
 "radius": 344.2
 },
 "ARGLmSoftKitchen": {
-"triangles": 630,
+"triangles": 634,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
@@ -2857,7 +3640,7 @@
 "radius": 247.3
 },
 "ARGLmSoftKits": {
-"triangles": 116,
+"triangles": 119,
 "sheets": [
 "LilmothiitDen\\LmFibre"
 ],
@@ -2869,7 +3652,7 @@
 "radius": 95.5
 },
 "ARGLmSoftMouldD": {
-"triangles": 627,
+"triangles": 637,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -2883,101 +3666,117 @@
 "radius": 263.0
 },
 "ARGLmSoftPit0": {
-"triangles": 4685,
+"triangles": 8174,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell"
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
 ],
 "middle": [
 -24.8,
 -11.1,
-2.7
+7.8
 ],
-"radius": 344.3
+"radius": 344.6,
+"kind": "building"
 },
 "ARGLmSoftPit1": {
-"triangles": 4274,
+"triangles": 7739,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell"
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
 ],
 "middle": [
 -1.2,
 -6.3,
-4.0
+8.8
 ],
-"radius": 346.4
+"radius": 346.6,
+"kind": "building"
 },
 "ARGLmSoftPit2": {
-"triangles": 3797,
+"triangles": 5903,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell"
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
 ],
 "middle": [
 -28.5,
 -2.8,
-3.4
+9.2
 ],
-"radius": 352.6
+"radius": 352.8
 },
 "ARGLmSoftPit3": {
-"triangles": 5345,
+"triangles": 9162,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell"
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
 ],
 "middle": [
 4.4,
 -2.4,
-6.5
+8.4
 ],
-"radius": 481.5
+"radius": 481.5,
+"kind": "building"
 },
 "ARGLmSoftPit4": {
-"triangles": 5004,
+"triangles": 8854,
 "sheets": [
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmScree",
-"LilmothiitDen\\LmShell"
+"LilmothiitDen\\LmShell",
+"LilmothiitDen\\LmWood"
 ],
 "middle": [
-10.3,
+6.7,
 0.4,
-3.3
+8.8
 ],
-"radius": 317.4
+"radius": 320.1,
+"kind": "building"
 },
 "ARGLmSoftSchool": {
-"triangles": 653,
+"triangles": 3305,
 "sheets": [
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmLeaf"
+"LilmothiitDen\\LmLeaf",
+"LilmothiitDen\\LmLime"
 ],
 "middle": [
--0.6,
--14.2,
-4.9
+3.5,
+-1.5,
+4.2
 ],
-"radius": 275.4
+"radius": 306.9
 },
 "ARGLmSoftSick": {
-"triangles": 708,
+"triangles": 2533,
 "sheets": [
 "LilmothiitDen\\LmFibre",
-"LilmothiitDen\\LmLeaf"
+"LilmothiitDen\\LmGoods",
+"LilmothiitDen\\LmLeaf",
+"LilmothiitDen\\LmLime"
 ],
 "middle": [
--1.9,
-4.5,
-10.3
+-15.8,
+-3.3,
+9.7
 ],
-"radius": 229.2
+"radius": 264.9
 },
 "ARGLmSoftSleep": {
 "triangles": 413,
@@ -2993,7 +3792,7 @@
 "radius": 231.3
 },
 "ARGLmSoftStore": {
-"triangles": 332,
+"triangles": 331,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGoods"
@@ -3006,7 +3805,7 @@
 "radius": 131.1
 },
 "ARGLmSoftTavern": {
-"triangles": 582,
+"triangles": 591,
 "sheets": [
 "LilmothiitDen\\LmFibre"
 ],
@@ -3018,7 +3817,7 @@
 "radius": 339.4
 },
 "ARGLmStoneDome": {
-"triangles": 5471,
+"triangles": 5461,
 "sheets": [
 "LilmothiitDen\\LmCarve",
 "LilmothiitDen\\LmCover",
@@ -3046,7 +3845,7 @@
 "kind": "building"
 },
 "ARGLmStoneDomeWhole": {
-"triangles": 1876,
+"triangles": 1874,
 "sheets": [
 "LilmothiitDen\\LmStone"
 ],
@@ -3083,7 +3882,7 @@
 "radius": 118.3
 },
 "ARGLmTavernHung": {
-"triangles": 4841,
+"triangles": 6492,
 "sheets": [
 "LilmothiitDen\\LmGoods",
 "LilmothiitDen\\LmGrey",
@@ -3093,12 +3892,13 @@
 "middle": [
 3.5,
 14.0,
-470.1
+471.9
 ],
-"radius": 410.1
+"radius": 410.5,
+"kind": "building"
 },
 "ARGLmTavernLamps": {
-"triangles": 1995,
+"triangles": 2969,
 "sheets": [
 "LilmothiitDen\\LmCloth",
 "LilmothiitDen\\LmFibre",
@@ -3108,26 +3908,27 @@
 ],
 "middle": [
 24.5,
-13.0,
+12.9,
 471.1
 ],
-"radius": 266.3
+"radius": 265.9
 },
 "ARGLmTavernRoom": {
-"triangles": 9471,
+"triangles": 19631,
 "sheets": [
 "LilmothiitDen\\LmCloth",
+"LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmGrey",
 "LilmothiitDen\\LmPane",
 "LilmothiitDen\\LmReed",
 "LilmothiitDen\\LmWood"
 ],
 "middle": [
-0.0,
--0.2,
-449.2
+-0.6,
+-1.6,
+449.6
 ],
-"radius": 470.7,
+"radius": 472.3,
 "kind": "room"
 },
 "ARGLmTideLine": {
@@ -3146,7 +3947,7 @@
 "kind": "building"
 },
 "ARGLmVent0": {
-"triangles": 259,
+"triangles": 249,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmGoods"
@@ -3159,7 +3960,7 @@
 "radius": 44.4
 },
 "ARGLmVent1": {
-"triangles": 238,
+"triangles": 235,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmGoods"
@@ -3172,7 +3973,7 @@
 "radius": 46.7
 },
 "ARGLmVent2": {
-"triangles": 265,
+"triangles": 252,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmGoods"
@@ -3198,7 +3999,7 @@
 "kind": "building"
 },
 "ARGLmWayKitchen": {
-"triangles": 2113,
+"triangles": 2448,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -3209,12 +4010,12 @@
 "middle": [
 -1.0,
 -0.2,
-85.8
+85.7
 ],
-"radius": 176.9
+"radius": 177.0
 },
 "ARGLmWayPosts": {
-"triangles": 3724,
+"triangles": 6004,
 "sheets": [
 "LilmothiitDen\\LmFibre",
 "LilmothiitDen\\LmPaper",
@@ -3226,10 +4027,11 @@
 -14.4,
 126.7
 ],
-"radius": 402.5
+"radius": 402.5,
+"kind": "building"
 },
 "ARGLmWaySchool": {
-"triangles": 2170,
+"triangles": 2508,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",
@@ -3240,12 +4042,12 @@
 "middle": [
 2.5,
 13.6,
-94.4
+94.3
 ],
-"radius": 184.6
+"radius": 184.7
 },
 "ARGLmWaySick": {
-"triangles": 2103,
+"triangles": 2439,
 "sheets": [
 "LilmothiitDen\\LmEarth",
 "LilmothiitDen\\LmFibre",

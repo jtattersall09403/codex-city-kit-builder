@@ -121,14 +121,14 @@
  ],
  "bounds": {
   "lo": [
-   -5.2,
+   -5.247,
    -4.481,
    -2.906
   ],
   "hi": [
-   5.2,
+   5.23,
    4.474,
-   9.06
+   9.07
   ]
  },
  "zones": [
@@ -168,16 +168,16 @@
  "views": {
   "along the room": [
    [
-    4.55,
-    -2.75,
+    4.75,
+    -2.35,
     5.62
    ],
    [
     -2.6,
-    0.9,
-    5.25
+    0.75,
+    5.75
    ],
-   17
+   14
   ],
   "from the counter": [
    [
@@ -207,16 +207,16 @@
   ],
   "in the drowned room": [
    [
-    1.9,
-    0.75,
+    2.35,
+    1.35,
     1.9400000000000002
    ],
    [
-    -2.9,
-    -0.9,
-    0.5
+    -2.6,
+    -1.9,
+    1.05
    ],
-   16
+   13
   ],
   "from the water": [
    [
@@ -282,6 +282,74 @@
     1.38,
     0.336,
     0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "old-niche-0",
+   "role": "top",
+   "position": [
+    -3.401,
+    -2.221,
+    0.45,
+    -0.9924
+   ],
+   "extent": [
+    0.40700000000000003,
+    0.3312,
+    0.592
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "old-niche-1",
+   "role": "top",
+   "position": [
+    -1.812,
+    -3.636,
+    0.45,
+    -0.4624
+   ],
+   "extent": [
+    0.40700000000000003,
+    0.3312,
+    0.592
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "old-niche-2",
+   "role": "top",
+   "position": [
+    0.274,
+    -4.053,
+    0.45,
+    0.0676
+   ],
+   "extent": [
+    0.40700000000000003,
+    0.3312,
+    0.592
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "old-niche-3",
+   "role": "top",
+   "position": [
+    3.839,
+    -1.329,
+    0.45,
+    1.2376
+   ],
+   "extent": [
+    0.40700000000000003,
+    0.3312,
+    0.592
    ],
    "built": true,
    "top": 0.0
@@ -1556,6 +1624,62 @@
    "section": "show-lilmothiit/LakeTavern"
   },
   {
+   "id": "show-lilmothiit/fd531caa18707753",
+   "mesh": "ARGLmDrownedRoomCarved",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
+   "id": "show-lilmothiit/c3669dbea759c6ec",
+   "mesh": "ARGLmDrownedRoomWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
+   "id": "show-lilmothiit/4027fbb218c6d950",
+   "mesh": "ARGLmDrownedRoomFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
+   "id": "show-lilmothiit/73786fcd4203cec5",
+   "mesh": "ARGLmDrownedRoomIsland",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
    "id": "show-lilmothiit/aa07f6622d865ba0",
    "mesh": "ARGLmStoneDoorIn",
    "type": "STAT",
@@ -1669,10 +1793,10 @@
   }
  ],
  "cost": {
-  "triangles": 51209,
-  "draws": 94,
-  "placed": 46,
-  "models": 19,
-  "solids": 124
+  "triangles": 122599,
+  "draws": 108,
+  "placed": 50,
+  "models": 23,
+  "solids": 128
  }
 }

@@ -112,6 +112,38 @@ def outside(s):
         m.add(__import__("lite.wares", fromlist=["x"]).cloth(q, K.dyes(), "brown" if i % 3 else "orange", sag=.07, hem="raw", col=(.55, .50, .42) if i % 3 else (.50, .42, .34), seed=i))
     e_ = Q.pipe(m, (-3.2, 1.7, FL+2.3+2.2), 1.9, .12, 3)
     s.put("LakeHung", m, o, 0., "building")
+    m = Mesh()                                              # what is on the gallery and over its rail: washing, nets, lines, floats, traps, a tub
+    for i, (x, r_, l_) in enumerate(((-4.6, "orange", .85), (-4.15, "brown", .7), (-3.7, "brown", .95), (-3.2, "orange", .6))):
+        M_.strip(m, (x, -4.80, FL+2.02), -H, l_, .30, r_, i)
+    craft.rope(m, craft.sag((-5.15, -4.80, FL+2.08), (-2.7, -4.80, FL+2.08), .06, 7), .010, S, sides=4, tail=False)
+    F.limb(m, [(-2.7, -4.80, FL-.1), (-2.7, -4.80, FL+2.42)], .045, G, "beam0", 6, .9)
+    Q.net(m, [(-2.5, -4.90, FL+1.02), (-.2, -4.90, FL+1.00), (-.4, -4.98, FL-.75), (-2.3, -4.98, FL-.65)], 9, 6, .30, 7)
+    Q.net(m, [(4.1, -4.90, FL+1.02), (5.35, -4.90, FL+1.02), (5.3, -4.98, FL-.4), (4.2, -4.98, FL-.5)], 6, 5, .22, 8)
+    for i, x in enumerate((.45, .95, 1.35)):
+        M_.coil(m, (x, -4.88, FL+.95), -H, .17+.02*(i % 2), i)
+    for i, (x, y, r_, h_) in enumerate(((-4.75, -3.75, .22, .55), (-4.2, -3.72, .19, .42), (-1.1, -3.70, .24, .62), (.55, -3.70, .20, .48))):      # eel traps of withy, stood against the wall
+        for j in range(7):
+            q_ = r_*(1.0 if j in (0, 1) else .96-.10*max(0, j-3))
+            K.cover_ring(m, (x, y, FL+.04+h_*j/6), q_, .013, None, (1.2, 1.0, .74), "beam1")
+        for j in range(10):
+            t = j*math.tau/10
+            F.limb(m, [(x+r_*math.cos(t), y+r_*math.sin(t), FL+.02), (x+r_*1.0*math.cos(t), y+r_*math.sin(t), FL+h_*.5), (x+r_*.62*math.cos(t), y+r_*.62*math.sin(t), FL+h_*1.02)], .010, G, "beam1", 4, (1.1, .9, .66), tip=False)
+        m.solid((x, y, FL+h_/2), (2*r_, 2*r_, h_))
+    s.put("GalleryThings", m, o)
+    hut = Q.House(5.0, 3.6, 3.3, 1.95, 1.75, ("s", .8), [("s", -1.2), ("e", 0.), ("w", 0.)], 12, hoops=1.25, over=.45)      # a neighbour, further out on the water, and the walk between
+    m = Mesh()
+    hut.outside(m, 5, .05)
+    s.put("LakeHut", m, o+[-21., 13., 0], -.35, "building")
+    s.put("LakeHut", m, o+[-27., -4., .3], .5)
+    m = Mesh()
+    hut.legs(m, lambda x, y: BED(-21., 13.), (0, 0), 3, 2, seed=4)
+    s.put("LakeHutLegs", m, o+[-21., 13., 0], -.35, "building")
+    s.put("LakeHutLegs", m, o+[-27., -4., .3], .5)
+    m = Mesh()
+    Q.deck(m, [(-20.5, 6.0), (-18.9, 6.0), (-18.9, 11.4), (-20.5, 11.4)], 1.5, BED, (0, 0), (0, 1), 2.4, 9)
+    Q.deck(m, [(-20.5, 4.6), (-11.0, 4.6), (-11.0, 6.0), (-20.5, 6.0)], 1.5, BED, (0, 0), (1, 0), 2.4, 10)
+    Q.rail(m, [(-20.4, 11.3), (-20.4, 4.7), (-11.1, 4.7)], 1.5)
+    s.put("LakeFarWalk", m, o, 0., "building")
     s.smoke("lake-chimney", o+e_, "LakeHung")
     for i, (x, y, t) in enumerate(((-33., 12., .5), (-27., 31., -.3), (36., -2., 1.2), (31., 34., .2))):      # the quarter goes on, in the mist
         s.put("LakeHouse", s.pieces["LakeHouse"], o+[x, y, .9 if y < 20 else -.6], t)
@@ -151,7 +183,9 @@ def outside(s):
     m = Mesh()
     Q.flight(m, (2.85, -8.95, LZ), (2.85, -4.88, FL-.02), 1.2, 1)
     s.put("LakeStair", m, o)
-    b = works.boat(5.0, 1.35, .55, G, "lapped", S)
+    b = Mesh()
+    Q.canoe(b, (0, 0, -.12), 0., 5.4, 1.15, .52, 7)
+    b.solid((0, 0, .15), (4.6, .95, .6))
     s.put("LakeBoat", b, o+[4.6, -13.9, 0], .08)
     s.put("LakeBoat", b, o+[-9.4, -4.2, 0], 1.9)
     s.put("LakeLadder", works.ladder(1.6, G, S), o+[4.2, -12.65, -.45], 0.)
@@ -294,13 +328,11 @@ def tavern():
     R.put("TavernRoom", m, big="room")
     m = Mesh()                                              # what hangs from the ties: a canoe, nets, gourds, eels, herbs
     z = FL+h.wall
-    b_ = works.boat(4.2, .95, .40, G, "lapped", None, oars=False)
-    bm = Mesh()
-    bm.add(b_, (0, 0, 0))
-    bm.boxes, bm.hulls = [], []
-    m.add(bm, (.6, -1.15, z+.42), .06)
-    for x in (-.8, 2.0):
-        craft.rope(m, [(x, -1.6, z+1.6), (x, -1.62, z+.55), (x, -1.15, z+.36), (x, -.68, z+.55), (x, -.7, z+1.7)], .018, S, sides=5, tail=False)
+    tilt = np.array([[1, 0, 0], [0, math.cos(.62), -math.sin(.62)], [0, math.sin(.62), math.cos(.62)]])      # it hangs heeled over, so that one looks into it
+    Q.canoe(m, (.3, -.85, z+.42), .10, 4.7, 1.0, .46, 3, tilt)
+    for x in (-.95, 1.55):
+        craft.rope(m, [(x, -1.75, z+1.55), (x, -1.62, z+.75), (x, -1.32, z+.42), (x, -.85, z+.36), (x, -.46, z+.62), (x, -.38, z+1.0), (x, -.52, z+1.75)], .020, S, sides=6, tail=False)
+        craft.bind(m, (x, -1.70, z+1.20), (0, .1, 1.), .024, 4, S, rope=.012, sides=7)
     Q.net(m, [(-4.9, -2.6, z+.05), (-2.4, -2.6, z+.05), (-2.4, -1.2, z+.10), (-4.9, -1.2, z+.10)], 8, 4, .42, 3)
     Q.net(m, [(2.9, 3.0, z+.02), (5.0, 3.0, z+.02), (5.0, 1.6, z+.05), (2.9, 1.6, z+.05)], 7, 4, .35, 4)
     for i, (x, k_) in enumerate(((-3.4, "gh"), (-1.7, "egh"), (.02, "ge"), (4.92, "ehs"))):
@@ -315,6 +347,7 @@ def tavern():
     d = F.Chamber((0, 0, D0+.15), DR-.55, DH-.45, "stone", 41, open_=2.45, up=.1)
     d.gate(math.pi, "two", h=2.0, reach=DR-.3)
     A = [K.shelf(d, .95, 3.85, 1.5), K.shelf(d, 2.1, 3.85, 1.5), K.shelf(d, 5.35, 3.65, 1.5)]
+    NC = M_.niches(d, [(3.72, 3.02), (4.25, 3.02), (4.78, 3.02), (5.95, 3.02)], .74, .46)
     m = Mesh()
     from shapely.geometry import box as box_
     a_, z_ = 2.665, 2.12-d.at[2]      # where the stair goes through its rim the old stone was taken down
@@ -347,11 +380,44 @@ def tavern():
         a, b = 2.62*np.array([math.cos(T_[i]), math.sin(T_[i])]), 2.62*np.array([math.cos(T_[i+1]), math.sin(T_[i+1])])
         cover.mat_over(m, [(*a, FL-.1), (*b, FL-.1), (*b, z1-.05), (*a, z1-.05)], S, fringe=0., hem=False, thick=.02, col=.62, seed=i, out=(-a[0], -a[1], 0))
         F.limb(m, [(*a*.97, z1), (*a*.97, FL-.05)], .045, G, "beam0", 6, .75)
-    M_.carved_band(m, d, 3.95, .55, None, None, 0, .06)
+    M_.carved_band(m, d, 3.95, .55, None, None, 0, .06, plain=True)
     M_.carved_band(m, d, 4.52, .30, None, None, 1, .04)
     M_.lips(m, d, .07, STONE, 1.0)
+    old = R_.more(m, "Carved")
+    R_.relief(old, d, 3.98, .46, 0., math.tau, .050, False, 2, .055)
+    for z_, t_ in ((3.90, .075), (4.50, .085), (4.84, .06)):
+        M_.cornice(old, d, z_, t_)
+    ring_ = [math.tau*i/60 for i in range(61)]              # a ledge of cut stone at the lake's line, where things were set down
+    for i in range(60):
+        b0, b1 = ring_[i]+.004, ring_[i+1]-.004
+        b = (b0+b1)/2
+        if not M_.clear(d, b, .25) or 0 < b < math.pi or b > 6.2:
+            continue
+        w_, h_ = .52+.05*math.sin(i*2.1), .16+.02*math.sin(i*3.3)
+        m.box(STONE, d.at+d.dir(b)*(d.rz(2.4)-w_/2+.05)+[0, 0, 2.68+h_/2], (w_, (b1-b0)*d.R*.97, h_), b, .78+.14*math.sin(i*5.7))
+        m.box(STONE, d.at+d.dir(b)*(d.rz(2.1)-.10)+[0, 0, 1.33], (.34, (b1-b0)*d.R*.97, 2.62), b, .55+.08*math.sin(i*4.1))
+        if i % 3 == 0:
+            E_.boulder(m, d.at+d.dir(b)*(d.rz(2.4)-.18)+[0, 0, 2.88], .07+.05*(i % 5)/4, i, .7, (.66, .66, .60), .5)
+    grown = R_.more(m, "Weed")
+    for i, t in enumerate((3.45, 4.0, 4.52, 5.05, 5.62, 6.12)):      # weed and root that came in at the joints and spread
+        R_.spread(grown, d, t, 4.35+.35*math.sin(i*2.3), .95, i+5, 5, (S, "bark"), (.46, .56, .28) if i % 2 else (.70, .56, .42), .55)
+        R_.root_mass(grown, d.at+d.dir(t+.12)*(d.rz(4.9)-.03)+[0, 0, 4.9], -d.dir(t+.12)*.7-np.array([0, 0, .5]), .62, i+60, 3, 11)
+    m2 = R_.more(m, "Frame")                                # what holds the tavern up over it: joists as thick as a thigh, posts from the old rim, a trimmer round the stair
+    for y in (-2.05, -1.15, -.25, 2.25):
+        r_ = math.sqrt(2.62**2-y*y)
+        R_.log(m2, [(x, y+.02*math.sin(x*2), FL-.20) for x in np.linspace(-r_, r_, 7)], np.full(7, .115), G, "beam0", int(y*10)+40, .72, 9, 3)
+    for i in range(12):
+        t = i*math.tau/12
+        if 2.2 < t < 3.1:
+            continue
+        p_ = np.array([2.50*math.cos(t), 2.50*math.sin(t), 0])
+        R_.log(m2, [p_+[0, 0, z1-.10], p_+[0, 0, (z1+FL)/2], p_+[0, 0, FL-.10]], [.095, .085, .090], G, "beam1", i, .82, 8, 2)
+        R_.lashing(m2, p_+[0, 0, FL-.34], (0, 0, 1.), .095, 5, .016)
+        q_ = np.array([2.50*math.cos(t+math.tau/12), 2.50*math.sin(t+math.tau/12), 0])
+        if not 2.2 < t+math.tau/12 < 3.1:
+            F.limb(m2, [p_+[0, 0, z1+.25], (p_+q_)/2+[0, 0, (z1+FL)/2-.05], q_+[0, 0, FL-.30]], .040, G, "beam1", 6, .75)
     g = np.random.default_rng(8)
-    for i in range(46):                                     # moss and lime down the walls, weed at the lake's line
+    for i in range(30):                                     # moss and lime down the walls, weed at the lake's line
         t = g.uniform(0, math.tau)
         z = g.uniform(3.0, 3.8)
         if not M_.clear(d, t, .3):
@@ -361,7 +427,21 @@ def tavern():
         M_.weed(m, p, -d.dir(t), i)
     # the old hearth, an island now, with what swimmers leave on it
     hq = np.array([-1.15, -1.75, 0.])
-    for j, (r_, z0, z1) in enumerate(((1.02, d.at[2]-.05, -.30), (.92, -.30, .20))):
+    isl = R_.more(m, "Island")
+    A_ = np.linspace(0, math.tau, 25)
+    for j, (r_, z_) in enumerate(((1.04, -.62), (1.0, -.40), (.99, -.18), (.95, .02))):      # courses of rough stone laid by hand, each set back a little on the last
+        i, t = 0, g.uniform(0, .3)
+        end = t+math.tau-.12
+        while t < end:
+            q_ = g.uniform(.12, .19)
+            E_.boulder(isl, hq+K.out(t)*(r_-.05+g.normal(0, .02))+[0, 0, z_], q_*1.12, i+j*40, .70, np.array((.72, .70, .64))*g.uniform(.7, 1.12), .20+.5*(j == 3)*(i % 3 == 0))
+            t += q_*1.72/r_
+            i += 1
+    for i in range(12):                                     # flat stones for its brim
+        t = i*math.tau/12+g.normal(0, .04)
+        E_.boulder(isl, hq+K.out(t)*.84+[0, 0, .155], .235*g.uniform(.85, 1.1), i+300, .26, np.array((.74, .72, .66))*g.uniform(.8, 1.1), .35)
+    R_.scatter(isl, hq+[0, 0, .12], .5, 24, 4, "twig")
+    for j, (r_, z0, z1) in enumerate(((.98, d.at[2]-.05, -.55), (.80, -.55, .06))):
         n_ = 11
         for i in range(n_):
             t = i*math.tau/n_+.3*j
@@ -409,10 +489,19 @@ def tavern():
         z = 1.75
         p, q = (np.array([*(d.dir(t)*(d.rz(z-d.at[2])-.16))[:2], z]) for t in (t1, t0))
         Q.net(m, [p, q, q-[0, 0, .75], p-[0, 0, .75]], 7, 4, .16, i+11)
-    for i in range(6):
-        F.limb(m, [(-3.0+.02*i, -.95-.19*i, .03), (-1.9+.03*math.sin(i), -.98-.19*i, .04)], [.085, .075], G, "beam0", 7, (.75, .74, .62))
-    for x in (-2.8, -2.1):
-        F.limb(m, [(x, -.85, .13), (x+.02, -2.02, .13)], .03, G, "beam1", 5, .85)
+    rg = np.random.default_rng(14)                          # a raft of trunks lashed to two poles, and tied by a line to a stake
+    for i in range(8):
+        y_ = -.55-.185*i
+        R_.log(m, [(-3.35+rg.normal(0, .06), y_, .03), (-2.6, y_+rg.normal(0, .012), .05), (-1.95+rg.normal(0, .07), y_, .03)], np.array([.092, .098, .088])*rg.uniform(.85, 1.1), G, "beam0", i+7, np.array((.80, .76, .64))*rg.uniform(.75, 1.1), 8, 2)
+    for x in (-3.05, -2.25):
+        R_.log(m, [(x, -.42, .165), (x+.02, -1.2, .175), (x, -2.02, .165)], [.044, .048, .042], G, "beam1", int(-x*9), .9, 7, 2)
+        for i in range(8):
+            R_.lashing(m, (x, -.55-.185*i, .150), (0, 1., 0), .062, 3, .012)
+    F.limb(m, [(-3.6, -.35, -1.2), (-3.58, -.36, .35), (-3.6, -.35, .62)], [.07, .065, .055], G, "beam0", 7, .8)
+    R_.lashing(m, (-3.59, -.355, .38), (0, 0, 1.), .066, 5, .014)
+    craft.rope(m, [(-3.58, -.36, .38), (-3.3, -.42, .16), (-3.05, -.45, .17)], .014, S, sides=5, tail=False)
+    for i in range(3):
+        craft.rope(m, [(-2.62+(.20-.03*i)*math.cos(t), -1.1+(.20-.03*i)*math.sin(t), .16+.025*i) for t in np.linspace(0, math.tau, 15)], .013, S, sides=5, tail=False)
     R.put("CellarThings", m)
     # a warm bowl of coals on a stone, under a hole in the roof; lamps; what hangs
     m, L = Mesh(), []
@@ -441,6 +530,7 @@ def tavern():
     R.left += [dict(id=f"wall-c-{k}", at="zone:C", wall=k, why="the round stone wall of the old house, with its shelves") for k in "nesw"]
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
+    R.fill("old-niche", NC, [("a candle for whoever swims in", "candle|shell"), ("jars that the lake has not taken", "crock|pot"), ("a shell, and what was in it", "shell|gem amethyst|candle"), ("a bowl of the fox-folk's", "bowl|beaker")], "free")
     X, X0, Y0 = R.things, h.X-.14, h.Y-.14
     rs = lambda i, piece, x, y, a, role, why, who=KEEP, z=FL: (R.reserve(i, role, x, y, a, tuple(round(v+.03, 2) for v in __import__("rec").PIECES[piece]["size"]), z), X.append(it(i, piece, role, why, who, fills=i)))
     rs("counter", "counter", 2.35, 1.02, math.pi, "table", "between the keeper and the room")
@@ -477,10 +567,10 @@ def tavern():
     X.append(goods("on-hearth", "hearth-top", "offerings", "candles, a shell and a stone, left by people who swam in to leave them", "free", "candle|candle|shell|gem amethyst|candle", "full"))
     for i, (x, y) in enumerate(((-1.35, -1.6), (-.95, -1.95), (-1.05, -1.5))):
         R.fires.append(dict(id=f"offering-{i}", kind="candle", at=[x, y, .34], light=i == 0, fixture="hearth-top"))
-    R.view("along the room", (4.55, -2.75, FL+1.62), (-2.6, .9, FL+1.25), 17)
+    R.view("along the room", (4.75, -2.35, FL+1.62), (-2.6, .75, FL+1.75), 14)
     R.view("from the counter", (1.6, 2.35, FL+1.62), (-1.2, -2.6, FL+1.1), 18)
     R.view("down the stair", (-4.75, 1.2, FL+1.6), (-.4, 1.2, .9), 17, .3)
-    R.view("in the drowned room", (1.9, .75, CZ+1.62), (-2.9, -.9, .5), 16, .4)
+    R.view("in the drowned room", (2.35, 1.35, CZ+1.62), (-2.6, -1.9, 1.05), 13, .4)
     R.view("from the water", (2.2, -2.6, .55), (-1.0, 1.9, 1.3), 17, .4)
     return R
 
@@ -502,8 +592,21 @@ def half():
     for x in (-3.4, 3.4):
         K.roots(m, c, 1, 3, (.3, .5))
     M_.lips(m, c, .06, STONE, 1.0)
-    M_.carved_band(m, c, 2.28, .52, -.12, math.pi+.12, 0, .06)
+    M_.carved_band(m, c, 2.28, .52, -.12, math.pi+.12, 0, .06, plain=True)
     M_.carved_band(m, c, 2.86, .32, -.02, math.pi+.02, 1, .04)
+    stone = R_.more(m, "Arch")
+    R_.relief(stone, c, 2.31, .43, -.10, math.pi+.10, .048, False, 3, .055)
+    for z_, t_ in ((2.24, .065), (2.83, .075), (3.20, .055)):
+        M_.cornice(stone, c, z_, t_, -.08, math.pi+.08)
+    R_.vault_ribs(stone, c, (.42, 1.02, 1.57, 2.12, 2.72), 3.2, .55, .30, .13, 4)
+    line_ = np.array([[x, -CUT+.42, z] for x, z in li])*[.985, 1, .985]
+    R_.arch_ring(stone, line_, (0, 1., 0), .46, .26, 5)
+    for k in (-1, 1):                                       # its two piers, with a cap each
+        x_ = k*(abs(li[0][0])-.22)
+        for i in range(5):
+            m.box(STONE, (x_, -CUT+.42, .24+.46*i), (.50-.02*(i % 2), .56+.02*(i % 2), .445), 0., .80+.12*math.sin(i*3+k))
+        m.box(STONE, (x_-k*.03, -CUT+.42, 2.52), (.62, .68, .16), 0., 1.)
+        m.solid((x_, -CUT+.42, 1.2), (.5, .56, 2.4))
     g = np.random.default_rng(9)
     for i in range(20):
         t = g.uniform(.05, math.pi-.05)
@@ -518,9 +621,11 @@ def half():
         s_ = c.side(t)*w_/2
         B_.append(Q.board_shelf(m, (p-s_)[:2], (p+s_)[:2], z, .30, i))
     for i, (t, w_) in enumerate(((.42, 1.2), (1.15, 1.25), (2.02, 1.25), (2.75, 1.2))):      # and a second board over each
-        r = math.sqrt(c.rz(2.26)**2-(w_/2)**2)-.03
+        r = math.sqrt(c.rz(2.0)**2-(w_/2)**2)-.03
         p, s_ = c.dir(t)*r, c.side(t)*w_/2
-        B_.append(Q.board_shelf(m, (p-s_)[:2], (p+s_)[:2], 2.26, .24, i+4))
+        B_.append(Q.board_shelf(m, (p-s_)[:2], (p+s_)[:2], 2.0, .26, i+4))
+    for i, (t, wh) in enumerate(((.42, "bcb"), (1.58, "cbc"), (2.75, "bnb"))):      # straps, lines and nets on pegs between the niches and the boards
+        M_.pegs(m, c, t+(.36 if i == 1 else 0), 1.36, .95, wh, i+3)
     R.put("HalfRoom", m, big="room")
     soft = Mesh()
     M_.mats(soft, [(.5, .1, .05, 2.3, 1.1), (-1.9, 1.2, 1.0, 1.7, 1.0), (1.9, 1.9, 2.0, 1.5, .9)], 3)
@@ -568,6 +673,6 @@ def half():
           goods("s2", "shelf-2", "for sale", "teeth and tusks", HIDE, "tusk|lizard tooth|claw", "full"), goods("s3", "shelf-3", "tools", "a dagger, wax and a broom's head", HIDE, "iron dagger|wax|hammer|book: Confessions Of A Khajiit Fur Trader", "some"), goods("s4", "shelf-4", "offerings", "a turtle's shell that is not for sale", HIDE, "turtle shell|candle", "few")]
     R.people = [dict(who=HIDE, at="counter", side="back", does="buys hides")]
     R.gives = dict(who=HIDE, before="half a house", use="shop", open="by day", lock="none", gives=[dict(kind="service", what="buys hides, sells leather", new=False, at=["counter"])], why="the other half fell in the lake")
-    R.view("from the door", (-2.35, -.70, 1.62), (.9, 2.5, 1.45), 16)
-    R.view("from the back", (1.9, 2.75, 1.62), (-1.0, -.9, 1.35), 17)
+    R.view("from the door", (-2.5, -.45, 1.62), (.9, 2.5, 1.65), 13.5)
+    R.view("from the back", (1.9, 2.75, 1.62), (-1.0, -.9, 1.55), 14.5)
     return R

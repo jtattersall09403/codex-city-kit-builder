@@ -375,8 +375,8 @@ def hall():
     school.build(m)
     M_.lips(m, school, .055)
     M_.ribs(m, school, 6, .52, .12, .5, (.72,), seed=7)
-    K.painting(m, school, H+.10, .92, 2.15, 1.50, "ash")
-    R_.plaster(R_.more(m, "Lath"), school, 8, 3, spare=[(H+.10, .92, 2.15, 1.5), (.80, 1.0, 1.7, 1.3), (2.32, 1., 1.5, .8)])
+    K.painting(m, school, 2.09, .86, 2.45, 1.72, "ash")
+    R_.plaster(R_.more(m, "Lath"), school, 8, 3, spare=[(2.09, .86, 2.45, 1.72), (.80, 1.0, 1.7, 1.3)])
     M_.runners(m, school, -.75, .42, 1.62, .42)
     M_.runners(m, school, 2.62, 3.9, 1.62, .42, .4)
     q = school.at
@@ -389,7 +389,6 @@ def hall():
     for i, t in enumerate(A_):
         K.mask(m, q+school.dir(t)*(school.rz(2.0)-.09)+[0, 0, 2.02], t+math.pi, i, .24)
     F.limb(m, [q+school.dir(t)*(school.rz(2.0)-.05)+[0, 0, 2.05] for t in np.linspace(1.06, .52, 6)], .035, W, "beam1", 6)
-    M_.pegs(m, school, 2.32, 1.52, 1.25, "cccb", 4)
     M_.pegs(m, school, .80, 1.52, 1.25, "cc-c", 7)
     M_.garland(m, q+[-2.55, .5, 2.72], q+[2.55, .8, 2.72], .22, 11, .22, 5)
     K.roots(m, school, 12, 8, (.4, 1.1))

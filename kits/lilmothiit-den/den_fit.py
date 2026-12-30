@@ -83,6 +83,9 @@ def post(m, at, h, r=.13, lean=(0, 0), seed=0, rings=(.62,), worn=None, foot=Tru
         i = q*7
         p = np.array([np.interp(i, range(8), P[:, k]) for k in range(3)])
         ring_of_tails(m, p, top-at, float(np.interp(q, t, R)), seed=seed)
+        f_, rr = F.unit(top-at), float(np.interp(q, t, R))
+        for e, k_, c_ in ((.20, 1.26, RUST), (.255, 1.16, PALE), (.31, 1.24, RUST), (-.20, 1.20, RUST), (-.26, 1.14, PALE)):      # turned bands over and under the tails, painted
+            craft.turned(m, p+f_*(e-.022), f_, [(0, rr*1.02), (.010, rr*k_), (.034, rr*k_), (.044, rr*1.02)], W, "beam1", 10, np.array(c_)*.95)
     if foot:
         cliff_stone(m, at-[0, 0, .10], r*2.3, seed)
     m.solid((at+top)/2, (2*r, 2*r, h))
@@ -115,12 +118,12 @@ def mouth(m, at, a, w, h, seed=0, charms_=True, cloth=True):
         P.append(at+s*x+[0, 0, z]+o*.02)
         r.append(.135-.03*abs(t))
     for k, i in ((-1, 0), (1, -1)):
-        c = [P[i]+s*k*(.13*math.sin(q))+[0, 0, .13*math.cos(q)-.13] for q in np.linspace(.5, 4.4, 7)]
-        rr = np.linspace(.10, .022, 7)
+        c = [P[i]+s*k*(.13*math.sin(q))+[0, 0, .13*math.cos(q)-.13] for q in np.linspace(.5, 4.9, 12)]
+        rr = np.linspace(.10, .020, 12)
         P, r = (c[::-1]+P, [*rr[::-1], *r]) if k < 0 else (P+c, [*r, *rr])
     C = np.tile([.95, .90, .84], (len(P), 1))
-    C[:6], C[-6:] = np.array(RUST)*.95, np.array(RUST)*.95
-    F.limb(m, P, r, W, "beam1", 8, C)
+    C[:11], C[-11:] = np.array(RUST)*.95, np.array(RUST)*.95
+    F.limb(m, P, r, W, "beam1", 12, C)
     for q in tops:
         craft.bind(m, q-[0, 0, .16], (0, 0, 1.), .125, 5, S, rope=.013, sides=8, col=(1.1, .8, .55))
         craft.bind(m, q+s*0+[0, 0, .10], s, .150, 6, S, rope=.014, sides=8, col=(1.0, .72, .48))
@@ -458,7 +461,7 @@ def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
             F.limb(m, P, np.linspace(r, r*.22, len(P)), W, "beam0", 6 if r > .03 else 5, col*k, tip=False)
         return P
     import den_rich as R_
-    R_.roots_of(R_.more(m), c, max(3, round(n*.55)), seed, .62+.05*min(c.R, 5))
+    R_.roots_of(R_.more(m), c, max(4, round(n*.62)), seed, .80+.07*min(c.R, 5))
     for _ in range(max(3, n//2)):
         a, v = g.uniform(0, TAU), L*(1-g.uniform(.12, .42))
         r, k, ln = g.uniform(.030, .062), g.uniform(.75, 1.05), g.uniform(*long)*1.25

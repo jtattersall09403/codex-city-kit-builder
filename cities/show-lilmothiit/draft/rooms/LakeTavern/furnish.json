@@ -1,5 +1,9 @@
 {"room": "LakeTavern", "kind": "inn", "whose": "household", "about": "one long boarded room under a roof of eel skins, and below its floor the round stone room of the fox-folk, waist deep in the lake", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
+  {"id": "old-niche-g0", "role": "goods", "put": {"on": "old-niche-0"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:0B9BE0", "King of the Murkmire.esp:0B7A9B"], "why": "a candle for whoever swims in"},
+  {"id": "old-niche-g1", "role": "goods", "put": {"on": "old-niche-1"}, "goods": "household", "owner": "free", "amount": "few", "items": ["_ResourcePack.esl:000118", "Skyrim.esm:0318FA"], "why": "jars that the lake has not taken"},
+  {"id": "old-niche-g2", "role": "goods", "put": {"on": "old-niche-2"}, "goods": "household", "owner": "free", "amount": "few", "items": ["King of the Murkmire.esp:0B7A9B", "Skyrim.esm:063B46", "Skyrim.esm:0B9BE0"], "why": "a shell, and what was in it"},
+  {"id": "old-niche-g3", "role": "goods", "put": {"on": "old-niche-3"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:03199A", "Skyrim.esm:0319E3"], "why": "a bowl of the fox-folk's"},
   {"id": "counter", "piece": "counter", "role": "table", "put": {"fills": "counter"}, "user": "the tavern-keeper", "why": "between the keeper and the room", "pose": [2.35, 1.02, 4.0, 0.0], "form": "Skyrim.esm:101E97"},
   {"id": "counter-2", "piece": "counter", "role": "table", "put": {"fills": "counter-2"}, "user": "the tavern-keeper", "why": "the same, where food is handed over", "pose": [0.38, 1.02, 4.0, 0.0], "form": "Skyrim.esm:101E97"},
   {"id": "shelf-back", "piece": "wide shop shelves", "role": "store", "put": {"fills": "shelf-back"}, "user": "the tavern-keeper", "why": "bottles and cups, behind the keeper", "pose": [1.45, 2.98, 4.0, 0.0], "form": "ArgoniaOwn.esp:0F70E6"},

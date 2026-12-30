@@ -32,7 +32,7 @@ def dome(s, key, x, y, size, seed, mouths=(), leaf=.33, sink=0., ruin=None, gone
     m = Mesh()
     h.build(m)
     if leaf is not None:
-        T.leaves(m, h, seed, low=leaf, gone=gone, tail=not gone)
+        T.leaves(R_.more(m, "Leaves") if ruin else m, h, seed, low=leaf, gone=gone, tail=not gone)
     s.put(key, m, (CX+x, CY+y, z-.04), 0., "building")
     return h, np.array([CX+x, CY+y, z-.04])
 
@@ -54,7 +54,7 @@ def outside(s):
     s.put("DenDoor", K.door(w, hh, 1), o+p, a)
     s.slot("den/back", "DomeBack", "DenDoor", o+p, a, hh, "the small dome's door: the warren's other way out")
     # the rest of the village: one fallen in, one sunk to its roof, stores, and dens for kits
-    dome(s, "DomeFallen", 12.5, 6.5, "home", 5, ruin=(-2.35, .85), leaf=None)
+    dome(s, "DomeFallen", 12.5, 6.5, "home", 5, ruin=(-2.35, .85), leaf=.42, gone=.30)
     dome(s, "DomeSunk", -13., -5.5, "home", 6, sink=.95, leaf=.45, gone=.30)
     dome(s, "DomeKitA", -5.6, 17.8, "kit", 7, leaf=.25)
     dome(s, "DomeKitB", 14., -4.6, "kit", 8, [(2.6, (.72, .92))], leaf=.36)
@@ -376,7 +376,7 @@ def warren():
     R.wall("chest", elder, -.45, (.8, .6, .6), "chest")
     X += [box("chest", "small chest", "household", 2, "his notes, his money and the best of what he has dug; he has the key", WHO, fills="chest"), goods("on-chest", "chest", "papers", "a letter, a pen and ink", WHO, "certificate|pen|ink")]
     st = lambda c, *rows, who=WHO: [R.stand(c, t, p, w, who, i) for t, p, w, *i in rows for i in [i[0] if i else None]]
-    st(elder, (1.15, "murk jar", "lamp oil"), (2.05, "lidded basket", "clean clothes"), (1.55, "small lidded basket", "letters"), (-.95, "small crate", "books, and the straw they came in"))
+    st(elder, (1.15, "murk jar", "lamp oil"), (1.84, "lidded basket", "clean clothes"), (1.55, "small lidded basket", "letters"), (-.95, "small crate", "books, and the straw they came in"))
     R.wall("table", hearth, -1.00, (.95, .9, .9), "table")
     X += [it("table", "small table", "table", "he eats and draws his plans on it", WHO, fills="table"), it("stool", "stool", "seat", "he sits with his back to the wall", WHO, at="table", side="front", gap=.06),
           goods("on-table", "table", "kitchen", "his supper: a bowl of soup, bread and a beaker, and a candle", WHO, "bowl|bread|beaker|candle", "some")]

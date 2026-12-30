@@ -278,9 +278,9 @@ def log(m, P, r, stock=W, row="beam0", seed=0, col=.9, sides=9, knots=3):
     n = len(P)
     q = np.asarray(r)*(1+.07*np.sin(np.arange(n)*1.7+seed)+.05*np.sin(np.arange(n)*3.1+seed*2))
     if np.shape(col) == (3,) and n != 3:                    # one colour for the whole of it
-        col = np.asarray(col, float)[None]*(1+.10*np.sin(np.arange(n)*2.3+seed))[:, None]
+        col = np.asarray(col, float)[None]*(1+.04*np.sin(np.arange(n)*2.3+seed))[:, None]
     C = np.broadcast_to(np.asarray(col, float), (n,)) if np.ndim(col) < 2 else np.asarray(col)
-    F.limb(m, P, q, stock, row, sides, C*(1+.10*np.sin(np.arange(n)*2.3+seed)) if np.ndim(col) < 2 else C, tip=False)
+    F.limb(m, P, q, stock, row, sides, C*(1+.04*np.sin(np.arange(n)*2.3+seed)) if np.ndim(col) < 2 else C, tip=False)
     for _ in range(knots):
         i = int(g.integers(1, max(2, n-1)))
         d = g.normal(0, 1, 3)
@@ -388,7 +388,7 @@ def relief(m, c, z=1.75, h=.42, a0=0., a1=TAU, deep=.045, outside=False, seed=0,
     from den_room import clear
     import mapbox_earcut as earcut
     g = np.random.default_rng(seed+5)
-    Q = bez(FOX, 3)-(.5, .6)
+    Q = bez(FOX, 2)-(.5, .6)
     w = h*1.42
     n = max(1, int((a1-a0)*c.R/(w*1.12)))
     body = np.array([(-.40, -.14), (-.33, -.17), (-.22, -.10), (-.08, -.09), (.10, -.09), (.20, -.13), (.34, -.19), (.48, -.20)])
@@ -408,13 +408,68 @@ def relief(m, c, z=1.75, h=.42, a0=0., a1=TAU, deep=.045, outside=False, seed=0,
             b = a+(x if outside else -x)/c.R
             r = np.array([c.rz(z+t) for t in y])+(off+d if outside else -off-d)
             return np.stack([c.at[0]+np.cos(b)*r, c.at[1]+np.sin(b)*r, c.at[2]+z+y], -1)
-        rings = [at(Q, -.01), at(Q*.985+M*.015, k*.55), at(Q*.80+M*.20, k*.92), at(Q*.42+M*.58, k*1.12), at(M, k*1.18)]
+        S1, S2 = Q*.97+M*.03, Q*.80+M*.20                   # a cut edge, a round shoulder, and a face that swells toward the back
+        rings = [at(Q, -.012), at(Q, k*.62), at(S1, k*.90), at(S2, k*1.08)]
         G = np.array([np.r_[r_, r_[:1]] for r_ in rings])
         t = np.r_[Q, Q[:1]]
-        uv = np.array([[(p[0]*.12+.3+.02*j, .02+.06*(p[1]+.6)) for p in t] for j in range(5)])
+        uv = np.array([[(p[0]*.12+.3+.02*j, .02+.06*(p[1]+.6)) for p in t] for j in range(4)])
         face_ = (c.dir(a) if outside else -c.dir(a))
         flip = np.cross(G[1, 6]-G[1, 5], G[2, 5]-G[1, 5]) @ face_ < 0
-        m.grid(CARVE, G, uv, np.array([.42, .80, 1.12, 1.2, 1.2])[:, None, None]*np.ones(G.shape)*g.uniform(.85, 1.08), True, back=bool(flip))
+        m.grid(CARVE, G, uv, np.array([.34, .70, 1.10, 1.18])[:, None, None]*np.ones(G.shape)*g.uniform(.85, 1.08), True, back=bool(flip))
+        F_ = rings[3][I]
+        F_ = np.where((np.sum(np.cross(F_[:, 1]-F_[:, 0], F_[:, 2]-F_[:, 0])*face_, -1) < 0)[:, None, None], F_[:, ::-1], F_)
+        loc = lambda X: np.stack([(X-c.at) @ c.side(a)*.45+.3, X[..., 2]*.45], -1)
+        m.tris(STONE, F_, loc(F_), .98*g.uniform(.9, 1.05))
+
+
+def vault_ribs(m, c, turns, z0, r1, w=.30, t=.17, seed=0, stock=STONE):
+    """Ribs of cut stone up a dome's inside, from its band to its crown ring: a wedge to a course, no two quite flush."""
+    g = np.random.default_rng(seed)
+    v0, v1 = float(np.interp(z0, c.z_, c.v_)), float(np.interp(-r1, -c.r_, c.v_))
+    n = max(4, round((v1-v0)/.36))
+    for a in turns:
+        for i in range(n):
+            V = v0+(v1-v0)*(np.array([i, i+1])+[.012, -.012])/n
+            P = [c.f(np.array((a % TAU)*c.R), np.array(v)) for v in V]
+            f = F.unit(P[1]-P[0])
+            s = c.side(a)
+            o = F.unit(np.cross(s, f))
+            o = o if o @ (c.at+[0, 0, c.H*.4]-P[0]) > 0 else -o
+            k, d = w*g.uniform(.92, 1.06)/2, t*g.uniform(.85, 1.12)
+            E = []
+            for p in (P[0], P[1]):
+                E.append([p-s*k-o*.12, p-s*k+o*(d-.03), p-s*(k-.03)+o*d, p+s*(k-.03)+o*d, p+s*k+o*(d-.03), p+s*k-o*.12])
+            E = np.array(E)
+            b = np.cross(E[0, 3]-E[0, 2], E[1, 2]-E[0, 2]) @ o < 0
+            tone = g.uniform(.72, 1.05)
+            u = np.array([0, .10, .14, .14+w, .18+w, .28+w])/2.
+            m.grid(stock, E, np.stack(np.broadcast_arrays((u+g.random())[None], (V/2.+g.random())[:, None]), -1), np.array([.55, .85, 1.05, 1.05, .85, .55])[None, :, None]*tone*np.ones(E.shape), False, back=bool(b))
+            for q, y in ((0, -1), (1, 1)):                  # its two beds
+                X = E[q]
+                m.poly(stock, X if np.cross(X[1]-X[0], X[3]-X[0]) @ f*y > 0 else X[::-1], None, tone*.45)
+
+
+def arch_ring(m, line, o, wide=.42, deep=.34, seed=0, stock=STONE, col=1.):
+    """A ring of voussoirs along a line that stands, foot to foot: line: points of its inner edge; o: the way it looks. Each stone a wedge with its own face."""
+    g = np.random.default_rng(seed)
+    L, o = np.asarray(line, float), F.unit(np.asarray(o, float))
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    n = max(5, round(s[-1]/.40))
+    at = lambda q: np.array([np.interp(q, s, L[:, i]) for i in range(3)])
+    mid = L.mean(0)
+    for i in range(n):
+        a, b = at(s[-1]*(i+.012)/n), at(s[-1]*(i+.988)/n)
+        f = F.unit(b-a)
+        u = F.unit(np.cross(f, o))
+        u = u if u @ (mid-a) > 0 else -u                    # into the opening
+        d, k = deep*g.uniform(.90, 1.08), wide/2*g.uniform(.95, 1.04)
+        E = np.array([[p-o*k-u*.10, p-o*k+u*(d-.035), p-o*(k-.035)+u*d, p+o*(k-.035)+u*d, p+o*k+u*(d-.035), p+o*k-u*.10] for p in (a, b)])
+        t = g.uniform(.72, 1.06)*col
+        w = np.cross(E[0, 3]-E[0, 2], E[1, 2]-E[0, 2]) @ u < 0
+        q = np.array([0, deep, deep+.04, deep+wide, deep+wide+.04, 2*deep+wide])/2.
+        m.grid(stock, E, np.stack(np.broadcast_arrays((q+g.random())[None], (np.array([0, s[-1]/n])/2.+g.random())[:, None]), -1), np.array([.62, .95, 1.06, 1.06, .95, .62])[None, :, None]*t*np.ones(E.shape), False, back=bool(w))
+        for X, y in ((E[0], -1), (E[1], 1)):
+            m.poly(stock, X if np.cross(X[1]-X[0], X[3]-X[0]) @ f*y > 0 else X[::-1], None, t*.42)
 
 
 def kerb(m, line, r=(.11, .22), seed=0, col=(.74, .74, .68), moss=.4, rows=2):

@@ -115,7 +115,7 @@
   "lo": [
    -11.975,
    -10.541,
-   -0.889
+   -0.899
   ],
   "hi": [
    14.108,
@@ -206,15 +206,15 @@
   "at the hearth": [
    [
     1.75,
-    -2.75,
+    -2.95,
     1.62
    ],
    [
     -0.9,
     1.6,
-    1.28
+    1.55
    ],
-   17
+   14.5
   ],
   "from the door": [
    [
@@ -422,10 +422,10 @@
    "id": "basket-4",
    "role": "store",
    "position": [
-    -9.681,
-    -1.12,
+    -9.223,
+    -0.94,
     0.0,
-    -2.6624
+    -2.8724
    ],
    "extent": [
     0.44,
@@ -1811,6 +1811,20 @@
    "item": "lilmothiit-den:fox-mask-1"
   },
   {
+   "id": "show-lilmothiit/c2760d4cbb569928",
+   "mesh": "ARGLmRoomHearthRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
    "id": "show-lilmothiit/f38f964058c7546e",
    "mesh": "ARGLmSoftHearth",
    "type": "STAT",
@@ -2002,6 +2016,20 @@
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/9208e2571e040818",
+   "mesh": "ARGLmRoomSleepRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.4,
+    2.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
   },
   {
    "id": "show-lilmothiit/c1c2aaef4de2040b",
@@ -2227,6 +2255,20 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
+   "id": "show-lilmothiit/d28a8414e920f00a",
+   "mesh": "ARGLmRoomStoreRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.2,
+    11.0,
+    -0.75
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
    "id": "show-lilmothiit/334cb8f45ffe0f0e",
    "mesh": "ARGLmSoftStore",
    "type": "STAT",
@@ -2328,6 +2370,20 @@
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/96640d00a412ea64",
+   "mesh": "ARGLmRoomElderRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.6,
+    -3.2,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
   },
   {
    "id": "show-lilmothiit/cd70ff0a2f1defbf",
@@ -2558,10 +2614,10 @@
   }
  ],
  "cost": {
-  "triangles": 88944,
-  "draws": 173,
-  "placed": 70,
-  "models": 27,
+  "triangles": 187330,
+  "draws": 192,
+  "placed": 74,
+  "models": 31,
   "solids": 493
  }
 }

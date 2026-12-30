@@ -193,7 +193,7 @@ def halls():
                 if k == "C" and abs(math.remainder(t-1.72, math.tau)) < .46:
                     continue
                 M_.brackets(m, c, t, 1.2+.75*(i*7 % 3), .20+.06*(i % 3), 4+i % 3, i)
-            M_.pool_bank(m, c, dict(A=(3.27, 1.78, 5.3), B=(2.3, 4.6), C=(-1.7, 4.15, .95, 1.72))[k], .70, dict(A=.72, B=.62, C=1.0)[k], ord(k))      # a kerb of earth over the water's level, to set things down on
+            M_.pool_bank(m, c, dict(A=(3.02, 1.78, 5.3), B=(2.3, 4.6), C=(-1.7, 4.15, .95, 1.72))[k], .70, dict(A=.72, B=.62, C=1.0)[k], ord(k))      # a kerb of earth over the water's level, to set things down on
             crown = R_.more(m, "Crown")
             for i in range(dict(A=7, B=5, C=10)[k]):        # mould with body, and its threads
                 t = st_+.2+i*math.tau/dict(A=7, B=5, C=10)[k]
@@ -308,7 +308,7 @@ def halls():
     st(D_, (-1.75, "small chest", "a snake-hunter's: his bow, his arrows and gold", "chest"), (-.45, "deep basket", "crocodile eggs in reed"), (-2.35, "wide basket", "shed hide"), (2.0, "small wide basket", "teeth"), (.35, "crate", "a hunter's, chewed"))
     k = next(i for i, q in enumerate(X) if q["id"] == "chest")
     X[k] = box("chest", "small chest", "treasure", 1, "a snake-hunter's: his bow, his arrows and gold, on the one dry floor", FREE, fills="chest")
-    st(A_, (3.27, "tall jar", "water that somebody meant to come back for"), (1.78, "wide basket", "mould, still shining", "mould"), who=WHO)
+    st(A_, (3.02, "tall jar", "water that somebody meant to come back for"), (1.78, "wide basket", "mould, still shining", "mould"), who=WHO)
     R.by(B_, 2.3, 2.55, .4, "tall jar", "dry once", FREE)
     R.by(B_, 4.6, 2.5, .8, "wide jar", "dry once", FREE)
     st(C_, (-1.7, "tall jar", "the clans' water"), (4.15, "wide jar", "the clans' cups"), (.95, "tall jar", "the clans' water"))

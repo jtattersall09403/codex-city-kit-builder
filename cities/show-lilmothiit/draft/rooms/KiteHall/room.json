@@ -90,14 +90,14 @@
  ],
  "bounds": {
   "lo": [
-   -16.41,
+   -16.387,
    -21.3,
    -0.246
   ],
   "hi": [
    16.75,
-   17.751,
-   12.734
+   17.736,
+   12.865
   ]
  },
  "zones": [
@@ -167,16 +167,16 @@
  "views": {
   "from the ramp's head": [
    [
-    0.2,
+    1.5,
     -6.9,
     8.620000000000001
    ],
    [
-    -2.9,
+    -2.2,
     2.0,
-    4.9
+    6.1
    ],
-   16
+   12
   ],
   "from the water": [
    [
@@ -419,13 +419,13 @@
    "position": [
     -15.878,
     5.128,
-    0.452,
+    0.464,
     -1.7524
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.22750000000000006
    ],
    "built": true,
    "top": 0.0
@@ -436,13 +436,13 @@
    "position": [
     -15.878,
     5.128,
-    0.788,
+    0.806,
     -1.7524
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.24250000000000008
    ],
    "built": true,
    "top": 0.0
@@ -453,11 +453,11 @@
    "position": [
     -15.878,
     5.128,
-    1.172,
+    1.168,
     -1.7524
    ],
    "extent": [
-    0.42,
+    0.5,
     0.26,
     0.4
    ],
@@ -470,13 +470,13 @@
    "position": [
     -13.085,
     7.525,
-    0.452,
+    0.464,
     -3.1124
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.22750000000000006
    ],
    "built": true,
    "top": 0.0
@@ -487,13 +487,13 @@
    "position": [
     -13.085,
     7.525,
-    0.788,
+    0.806,
     -3.1124
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.24250000000000008
    ],
    "built": true,
    "top": 0.0
@@ -504,11 +504,11 @@
    "position": [
     -13.085,
     7.525,
-    1.172,
+    1.168,
     -3.1124
    ],
    "extent": [
-    0.42,
+    0.5,
     0.26,
     0.4
    ],
@@ -521,13 +521,13 @@
    "position": [
     -14.092,
     1.885,
-    0.452,
+    0.464,
     -0.3824
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.22750000000000006
    ],
    "built": true,
    "top": 0.0
@@ -538,13 +538,13 @@
    "position": [
     -14.092,
     1.885,
-    0.788,
+    0.806,
     -0.3824
    ],
    "extent": [
-    0.42,
-    0.26,
-    0.30400000000000005
+    0.36,
+    0.24,
+    0.24250000000000008
    ],
    "built": true,
    "top": 0.0
@@ -555,11 +555,11 @@
    "position": [
     -14.092,
     1.885,
-    1.172,
+    1.168,
     -0.3824
    ],
    "extent": [
-    0.42,
+    0.5,
     0.26,
     0.4
    ],
@@ -1488,6 +1488,48 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/a144f51cb538a269",
+   "mesh": "ARGLmHallCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/29ac9528c51ad2d9",
+   "mesh": "ARGLmHallRoots0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/80fc6197f61e18e2",
+   "mesh": "ARGLmHallRoots1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
    "id": "show-lilmothiit/85f5901cdbed7621",
    "mesh": "ARGLmHallRibs",
    "type": "STAT",
@@ -1854,6 +1896,20 @@
    "item": "lilmothiit-den:hung-weed"
   },
   {
+   "id": "show-lilmothiit/13501e3d976eba85",
+   "mesh": "ARGLmKitchenRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.4,
+    3.2,
+    0.36
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
    "id": "show-lilmothiit/46d62174f6a8af0e",
    "mesh": "ARGLmSoftKitchen",
    "type": "STAT",
@@ -1955,6 +2011,34 @@
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-0"
+  },
+  {
+   "id": "show-lilmothiit/40b771fd6c9a2213",
+   "mesh": "ARGLmSchoolLath",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.6,
+    14.2,
+    0.36
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/9ee89c09ea3dd490",
+   "mesh": "ARGLmSchoolRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.6,
+    14.2,
+    0.36
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
   },
   {
    "id": "show-lilmothiit/1f2b1e22b466ab03",
@@ -2105,14 +2189,14 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
-   "id": "show-lilmothiit/0834f49cee636637",
+   "id": "show-lilmothiit/54fd715ce7729773",
    "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
-    -13.117,
-    6.79,
-    2.403
+    -12.98,
+    6.81,
+    2.426
    ],
    "yaw": -2.89444,
    "scale": 1.0,
@@ -2120,14 +2204,29 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/1beb82be4d226866",
+   "id": "show-lilmothiit/320d188052766853",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.618,
+    6.717,
+    2.421
+   ],
+   "yaw": -1.92633,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/835cef6d35475a86",
    "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.359,
-    6.322,
-    2.405
+    -14.071,
+    6.508,
+    2.396
    ],
    "yaw": -2.67522,
    "scale": 1.0,
@@ -2135,14 +2234,29 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/db39aed42465bdb1",
+   "id": "show-lilmothiit/f34458ac995e69be",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.477,
+    6.246,
+    2.428
+   ],
+   "yaw": -1.76614,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/1b65877beba4dd01",
    "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.917,
-    5.657,
-    2.397
+    -14.749,
+    5.918,
+    2.399
    ],
    "yaw": -3.0271,
    "scale": 1.0,
@@ -2150,14 +2264,29 @@
    "item": "lilmothiit-den:hung-fern"
   },
   {
-   "id": "show-lilmothiit/34f8ea5a5c0e554f",
+   "id": "show-lilmothiit/67c5f3a851f3da3d",
    "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
-    -15.165,
-    4.89,
-    2.391
+    -14.969,
+    5.576,
+    2.408
+   ],
+   "yaw": -1.93008,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/28b50d635dc3d61c",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.13,
+    5.134,
+    2.406
    ],
    "yaw": -0.53322,
    "scale": 1.0,
@@ -2165,14 +2294,29 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/2e385ee592f778ca",
+   "id": "show-lilmothiit/a4d51f6fde4ef232",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.191,
+    4.704,
+    2.404
+   ],
+   "yaw": 0.45002,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/2cb3ccfd40636bb3",
    "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
-    -15.078,
-    3.925,
-    2.392
+    -15.153,
+    4.181,
+    2.404
    ],
    "yaw": -0.56391,
    "scale": 1.0,
@@ -2180,14 +2324,29 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/c75e1343d7c126cc",
+   "id": "show-lilmothiit/6e9d661984b32004",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.009,
+    3.691,
+    2.42
+   ],
+   "yaw": 0.47659,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/6a228a4cff0c1666",
    "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.702,
-    3.229,
-    2.393
+    -14.831,
+    3.378,
+    2.415
    ],
    "yaw": -1.93429,
    "scale": 1.0,
@@ -2195,19 +2354,77 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/131225e03019b954",
+   "id": "show-lilmothiit/d34e9d7e4d2cae06",
    "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
-    -13.744,
-    2.539,
-    2.401
+    -14.521,
+    3.02,
+    2.403
+   ],
+   "yaw": -0.05366,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/cf08d4cbe202138f",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.04,
+    2.674,
+    2.398
    ],
    "yaw": 0.992,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/20f4b633e9107d60",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.665,
+    2.503,
+    2.412
+   ],
+   "yaw": -0.39231,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/d57174d9310f5b70",
+   "mesh": "ARGLmSickroomLath",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.0,
+    4.6,
+    0.36
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/979650e92bdd1600",
+   "mesh": "ARGLmSickroomRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.0,
+    4.6,
+    0.36
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
   },
   {
    "id": "show-lilmothiit/542be785e49524e2",
@@ -2314,10 +2531,10 @@
   }
  ],
  "cost": {
-  "triangles": 135399,
-  "draws": 143,
-  "placed": 59,
-  "models": 26,
+  "triangles": 345571,
+  "draws": 192,
+  "placed": 74,
+  "models": 34,
   "solids": 1042
  }
 }

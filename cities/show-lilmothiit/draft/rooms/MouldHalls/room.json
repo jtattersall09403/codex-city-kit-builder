@@ -123,12 +123,12 @@
   "lo": [
    -15.271,
    -11.741,
-   -0.149
+   -0.162
   ],
   "hi": [
-   17.26,
+   17.403,
    26.332,
-   5.169
+   5.206
   ]
  },
  "zones": [
@@ -224,16 +224,16 @@
   ],
   "the coast on the wall": [
    [
-    -5.4,
-    12.5,
+    -2.9,
+    11.9,
     1.7
    ],
    [
-    -6.75,
-    18.4,
-    1.95
+    -7.1,
+    18.0,
+    1.75
    ],
-   18
+   15
   ],
   "under the backbone": [
    [
@@ -244,9 +244,9 @@
    [
     16.24267547706836,
     17.756445903077545,
-    2.498864964855443
+    2.6988649648554426
    ],
-   19
+   15
   ],
   "the dry room": [
    [
@@ -278,6 +278,125 @@
     0.7,
     0.6,
     0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-0",
+   "role": "top",
+   "position": [
+    12.356,
+    11.026,
+    1.58,
+    -1.922
+   ],
+   "extent": [
+    0.3389256787395793,
+    0.252,
+    0.44417755794835423
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-1",
+   "role": "top",
+   "position": [
+    15.751,
+    11.467,
+    1.66,
+    1.1973
+   ],
+   "extent": [
+    0.338906279532581,
+    0.252,
+    0.4343586934823969
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-2",
+   "role": "top",
+   "position": [
+    13.744,
+    14.105,
+    1.675,
+    -1.9934
+   ],
+   "extent": [
+    0.33893020616292224,
+    0.252,
+    0.4196378689899314
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-3",
+   "role": "top",
+   "position": [
+    17.199,
+    15.773,
+    1.71,
+    1.2922
+   ],
+   "extent": [
+    0.33888568942572944,
+    0.252,
+    0.4017894747995302
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-4",
+   "role": "top",
+   "position": [
+    15.156,
+    18.266,
+    1.825,
+    -1.606
+   ],
+   "extent": [
+    0.3389108616709755,
+    0.252,
+    0.38001603042844856
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "hollow-5",
+   "role": "top",
+   "position": [
+    17.011,
+    21.038,
+    2.068,
+    1.6555
+   ],
+   "extent": [
+    0.33893115078985386,
+    0.252,
+    0.3575910763922375
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "egg-hollow",
+   "role": "top",
+   "position": [
+    12.55,
+    11.841,
+    1.674,
+    -1.9175
+   ],
+   "extent": [
+    0.6778216359068145,
+    0.434,
+    0.7883648383732091
    ],
    "built": true,
    "top": 0.0
@@ -451,10 +570,10 @@
    "id": "jar-5",
    "role": "store",
    "position": [
-    -3.955,
-    -0.511,
+    -3.958,
+    0.484,
     0.0,
-    -1.4424
+    -1.6924
    ],
    "extent": [
     0.55,
@@ -574,6 +693,74 @@
     0.47
    ],
    "built": false
+  },
+  {
+   "id": "bone-hollow-0",
+   "role": "top",
+   "position": [
+    12.356,
+    11.026,
+    1.58,
+    -1.922
+   ],
+   "extent": [
+    0.3389256787395793,
+    0.252,
+    0.44417755794835423
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "bone-hollow-1",
+   "role": "top",
+   "position": [
+    13.744,
+    14.105,
+    1.675,
+    -1.9934
+   ],
+   "extent": [
+    0.33893020616292224,
+    0.252,
+    0.4196378689899314
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "bone-hollow-2",
+   "role": "top",
+   "position": [
+    17.199,
+    15.773,
+    1.71,
+    1.2922
+   ],
+   "extent": [
+    0.33888568942572944,
+    0.252,
+    0.4017894747995302
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "bone-hollow-3",
+   "role": "top",
+   "position": [
+    17.011,
+    21.038,
+    2.068,
+    1.6555
+   ],
+   "extent": [
+    0.33893115078985386,
+    0.252,
+    0.3575910763922375
+   ],
+   "built": true,
+   "top": 0.0
   }
  ],
  "held": [],
@@ -1306,6 +1493,34 @@
    "item": "lilmothiit-den:mould-shelf-1"
   },
   {
+   "id": "show-lilmothiit/eec9e6b63746eae8",
+   "mesh": "ARGLmMouldARoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/5fe37612bdce8ee6",
+   "mesh": "ARGLmMouldACrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
    "id": "show-lilmothiit/2169aee1e454684a",
    "mesh": "ARGLmMouldB",
    "type": "STAT",
@@ -1378,6 +1593,34 @@
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
+  },
+  {
+   "id": "show-lilmothiit/b9e1a02fbd805f20",
+   "mesh": "ARGLmMouldBRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -11.2,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/a9d42fa06b9e6fcd",
+   "mesh": "ARGLmMouldBCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -11.2,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
   },
   {
    "id": "show-lilmothiit/f6cfdcddd6ef604c",
@@ -1499,6 +1742,34 @@
    "item": "lilmothiit-den:mould-shelf-1"
   },
   {
+   "id": "show-lilmothiit/b26602d8e22311de",
+   "mesh": "ARGLmMouldCRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.0,
+    14.4,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/78f07444173b7727",
+   "mesh": "ARGLmMouldCCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.0,
+    14.4,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
    "id": "show-lilmothiit/795cf54a5c0b4b42",
    "mesh": "ARGLmMouldD",
    "type": "STAT",
@@ -1526,6 +1797,20 @@
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/bb55babff0e2d59e",
+   "mesh": "ARGLmMouldDRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.6,
+    5.4,
+    0.46
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
   },
   {
    "id": "show-lilmothiit/bab10089bae8a024",
@@ -1626,6 +1911,76 @@
    "section": "show-lilmothiit/MouldHalls"
   },
   {
+   "id": "show-lilmothiit/63dc0432b8fbe287",
+   "mesh": "ARGLmMouldRunBoneSpine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    16.156,
+    16.89,
+    0.876
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/4644f87bd8131c63",
+   "mesh": "ARGLmMouldRunBoneRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    16.156,
+    16.89,
+    0.876
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/8d19ec804ee0d8bc",
+   "mesh": "ARGLmHollowJar1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    15.751,
+    11.467,
+    1.66
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/cc4380fce770aef2",
+   "mesh": "ARGLmHollowJar4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    15.156,
+    18.266,
+    1.825
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/f685d80925d65f5e",
+   "mesh": "ARGLmEggHollow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.55,
+    11.841,
+    1.674
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
    "id": "show-lilmothiit/63db13fee9b10be6",
    "mesh": "ARGLmDenDoor",
    "type": "DOOR",
@@ -1669,10 +2024,10 @@
   }
  ],
  "cost": {
-  "triangles": 80112,
-  "draws": 97,
-  "placed": 33,
-  "models": 17,
-  "solids": 569
+  "triangles": 253584,
+  "draws": 114,
+  "placed": 45,
+  "models": 29,
+  "solids": 591
  }
 }
