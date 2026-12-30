@@ -131,6 +131,97 @@
 "radius": 159.0,
 "big": true
 },
+"ARGWatCurtain02C1": {
+"triangles": 8,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+100.3,
+-20.1,
+-29.1
+],
+"radius": 105.1,
+"big": true
+},
+"ARGWatCurtain4170": {
+"triangles": 6,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+86.0,
+-21.9,
+-31.2
+],
+"radius": 92.1,
+"big": true
+},
+"ARGWatCurtain495D": {
+"triangles": 10,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+103.4,
+-22.8,
+-42.8
+],
+"radius": 112.6,
+"big": true
+},
+"ARGWatCurtain8806": {
+"triangles": 4,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+34.0,
+-21.5,
+-52.0
+],
+"radius": 63.4,
+"big": true
+},
+"ARGWatCurtain8AB2": {
+"triangles": 8,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+80.8,
+-21.5,
+-51.5
+],
+"radius": 96.8,
+"big": true
+},
+"ARGWatCurtainB3C5": {
+"triangles": 8,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+93.1,
+-21.2,
+-37.6
+],
+"radius": 101.0,
+"big": true
+},
+"ARGWatCurtainDE7D": {
+"triangles": 4,
+"sheets": [
+"XanMoss"
+],
+"middle": [
+45.9,
+-22.4,
+-50.1
+],
+"radius": 69.3,
+"big": true
+},
 "ARGWatDive89D4": {
 "triangles": 8,
 "sheets": [
@@ -917,6 +1008,84 @@
 "radius": 503.9,
 "big": true
 },
+"ARGWatTumble0098": {
+"triangles": 264,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+34.9,
+0.3,
+26.5
+],
+"radius": 106.8,
+"big": true
+},
+"ARGWatTumble249C": {
+"triangles": 264,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+20.7,
+5.5,
+11.5
+],
+"radius": 103.7,
+"big": true
+},
+"ARGWatTumble7E24": {
+"triangles": 528,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+6.1,
+-16.0,
+27.7
+],
+"radius": 165.3,
+"big": true
+},
+"ARGWatTumbleAA52": {
+"triangles": 308,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+6.0,
+9.1,
+15.2
+],
+"radius": 108.0,
+"big": true
+},
+"ARGWatTumbleE4FD": {
+"triangles": 308,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+21.6,
+5.2,
+34.2
+],
+"radius": 137.5,
+"big": true
+},
+"ARGWatTumbleF940": {
+"triangles": 528,
+"sheets": [
+"XanSlab"
+],
+"middle": [
+13.5,
+-9.0,
+27.7
+],
+"radius": 177.9,
+"big": true
+},
 "ARGWatWall01D6": {
 "triangles": 250,
 "sheets": [
@@ -990,6 +1159,188 @@
 192.4
 ],
 "radius": 547.5,
+"big": true
+},
+"ARGWatWallCreeper1007": {
+"triangles": 824,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+113.9,
+-6.0,
+230.3
+],
+"radius": 144.9,
+"big": true
+},
+"ARGWatWallCreeper1E4C": {
+"triangles": 336,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+73.6,
+-6.3,
+228.0
+],
+"radius": 112.5,
+"big": true
+},
+"ARGWatWallCreeper22CA": {
+"triangles": 260,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+47.7,
+-6.6,
+242.1
+],
+"radius": 87.5,
+"big": true
+},
+"ARGWatWallCreeper236B": {
+"triangles": 352,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+88.5,
+-6.5,
+238.1
+],
+"radius": 120.0,
+"big": true
+},
+"ARGWatWallCreeper2B83": {
+"triangles": 620,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+104.8,
+-7.7,
+178.2
+],
+"radius": 130.2,
+"big": true
+},
+"ARGWatWallCreeper2F85": {
+"triangles": 420,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+64.7,
+-3.6,
+235.5
+],
+"radius": 108.3,
+"big": true
+},
+"ARGWatWallCreeper649F": {
+"triangles": 748,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+126.9,
+-7.0,
+272.9
+],
+"radius": 163.7,
+"big": true
+},
+"ARGWatWallCreeper733C": {
+"triangles": 852,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+127.9,
+-6.9,
+220.2
+],
+"radius": 151.4,
+"big": true
+},
+"ARGWatWallCreeper7666": {
+"triangles": 656,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+108.1,
+-5.4,
+133.9
+],
+"radius": 150.3,
+"big": true
+},
+"ARGWatWallCreeper86BF": {
+"triangles": 764,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+105.3,
+-6.1,
+152.1
+],
+"radius": 149.5,
+"big": true
+},
+"ARGWatWallCreeperB307": {
+"triangles": 176,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+57.1,
+-6.4,
+237.7
+],
+"radius": 95.9,
+"big": true
+},
+"ARGWatWallCreeperC484": {
+"triangles": 276,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+62.3,
+-6.6,
+246.2
+],
+"radius": 97.9,
+"big": true
+},
+"ARGWatWallCreeperCA83": {
+"triangles": 152,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+36.2,
+-17.7,
+242.5
+],
+"radius": 77.5,
+"big": true
+},
+"ARGWatWallCreeperFC93": {
+"triangles": 844,
+"sheets": [
+"XanLeaf"
+],
+"middle": [
+124.7,
+-8.5,
+142.8
+],
+"radius": 168.3,
 "big": true
 },
 "ARGWatWeatherRootE589": {
