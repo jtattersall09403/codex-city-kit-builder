@@ -10,12 +10,12 @@ from dig import Dig                                                             
 from furnish import check as fc                                                         # noqa: E402
 from lite import craft, fire                                                            # noqa: E402,F401
 from lite.mesh import Mesh                                                              # noqa: E402
-D = HERE/'draft'; HELD = json.loads((ROOT/'kits/core/furnish/held.json').read_text())['things']
+D = HERE/'draft'; TABLE_ = json.loads((ROOT/'kits/core/furnish/table.json').read_text())['pieces']; HELD = json.loads((ROOT/'kits/core/furnish/held.json').read_text())['things']
 
 
 class Space(Dig):
     """A room, or a yard: a Dig that also says what its parts are called and who is there."""
-    def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None
+    def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None; self.ambient = (.115, .110, .095); self.fog = None; self.bounds = None
     def zone(self, letter, lo, hi, use='', way='s'):
         """way: the side it is come into from."""
         self.zones.append(dict(zone=letter, way=way, lo=[round(float(v), 3) for v in lo], hi=[round(float(v), 3) for v in hi], use=use))
@@ -27,10 +27,15 @@ class Space(Dig):
     def leave(self, id, at, why, **k): self.free.append(dict(id=id, at=at, why=why, **k))
     def reserve(self, id, role, at, turn, size): self.reserves.append(dict(id=id, role=role, position=[*map(float, at), float(turn)], extent=list(map(float, size))))
 
+    def stand(self, id, piece, at, turn, role, why, on=None, items=None, goods='household', owner=None, lift=0., **k):
+        """A held piece on a spot kept for it, at `at`, its back turned `turn` from the north. items: what lies on it."""
+        w, dd, h = TABLE_[piece]['size'] if 'size' in TABLE_[piece] else (1., .6, .8); self.reserve('at-'+id, 'spot', (at[0], at[1], at[2] if len(at) > 2 else 0.), turn+math.pi, (w+.02, dd+.02, .02)); self.add(id, piece, role, why, True, put={'fills': 'at-'+id}, **({'owner': owner, 'contents': k.pop('contents', 'household'), 'lock': k.pop('lock', 0)} if role == 'container' else {}), **k)
+        if items and TABLE_[piece].get('tops'): self.goods(id+'-on', {'on': id}, items, 'among them '+', '.join(i.split('#')[0].replace('food ', '') for i in items[:4]), owner or self.whose, goods, 'full')
+
     def solids(self):
         """Every solid as (middle, size, turn): a convex block is cut in slices, each in its own box."""
         rows = []; g = np.random.default_rng(1)
-        if self.outside: rows += [(np.array([(z['lo'][0]+z['hi'][0])/2, (z['lo'][1]+z['hi'][1])/2, z['lo'][2]-.2]), np.array([z['hi'][0]-z['lo'][0]+1.6, z['hi'][1]-z['lo'][1]+3.4, .4]), np.eye(3)) for z in self.zones]     # the ground, which is the land's own
+        if self.outside: rows += [(np.array([(z['lo'][0]+z['hi'][0])/2, (z['lo'][1]+z['hi'][1])/2, z['lo'][2]-.2]), np.array([z['hi'][0]-z['lo'][0]+7., z['hi'][1]-z['lo'][1]+7., .4]), np.eye(3)) for z in self.zones]     # the ground, which is the land's own
         for r in self.refs:
             m = self.pieces_(r['key']); c, s = math.cos(r['yaw']), math.sin(r['yaw']); R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]); k = r['scale']
             for x, y, z, w, d, h, t in m.boxes: a = t+r['yaw']; q, e = math.cos(a), math.sin(a); rows.append((R @ (np.array([x, y, z])*k)+r['at'], np.array([w, d, h])*k, np.array([[q, -e, 0], [e, q, 0], [0, 0, 1.]])))
@@ -53,9 +58,11 @@ class Space(Dig):
 
     def record(self):
         lo, hi = np.min([z['lo'] for z in self.zones], 0), np.max([z['hi'] for z in self.zones], 0)
+        if self.bounds: lo, hi = np.minimum(lo, self.bounds[0]), np.maximum(hi, self.bounds[1])
         q = dict(shell=None, title=self.title, slot=self.name, whose=self.whose, about='Imperial Workings show. Metres; x east, y north; a turn is counter-clockwise from above.', arrival=self.doors[0]['arrival'] if self.doors else [*lo[:2], lo[2], 0.], bounds=dict(lo=lo.tolist(), hi=hi.tolist()), headroom=round(float(min(z['hi'][2]-z['lo'][2] for z in self.zones)), 2), outside=self.outside,
                  refs=[dict(id=r['id'], key=r['key'], pos=[round(v, 4) for v in r['at']], turn=round(r['yaw'], 5), section=r['section'], **({'scale': r['scale']} if r['scale'] != 1. else {})) for r in self.refs], doors=self.doors, zones=self.zones, reserves=self.reserves, fires=self.fires, lights=self.lights, plants=self.plants, pools=self.water, **({'water': self.water[0]['z']} if self.water and not self.outside else {}), people=self.people, gives=self.gives)
         q['refs'] = [] if self.outside else [dict(r, mesh=r['key'], position=r['pos'], yaw=r['turn']) for r in q['refs']]          # a yard's pieces are in refs.jsonl
+        if not self.outside: q['ambient'] = dict(sides=list(self.ambient)); q.update(fog=self.fog) if self.fog else None
         if self.world is not None: q['world'] = self.world; q['turn'] = 0
         return q
 
@@ -90,12 +97,16 @@ def part(a):
     if not R['doors']:
         w_ = z.get('way', 's'); c = [(z['lo'][k]+z['hi'][k])/2 for k in (0, 1)]; dx, dy, a = dict(n=(0, 1, math.pi), s=(0, -1, 0.), e=(1, 0, math.pi/2), w=(-1, 0, -math.pi/2))[w_]; e = [c[k]+(dx, dy)[k]*((z['hi'][k]-z['lo'][k])/2+.1) for k in (0, 1)]; R['doors'] = [dict(slot='way', position=[*e, z['lo'][2], a], arrival=[e[0]-dx, e[1]-dy, z['lo'][2], a])]; R['arrival'] = R['doors'][0]['arrival']
     W = [q for q in fc.read_solids(solids) if ((np.asarray(q[0])+np.abs(q[2]) @ np.asarray(q[1])/2 > lo) & (np.asarray(q[0])-np.abs(q[2]) @ np.asarray(q[1])/2 < hi)).all()]
+    import hashlib, pickle                                               # a zone settled once stays so while nothing near it has changed
+    from pathlib import Path as P_
+    mark = hashlib.sha1((json.dumps([kind, R, T, [q for q in free if p == q['at']], reason], sort_keys=True, default=str)+repr([(np.round(q[0], 3).tolist(), np.round(q[1], 3).tolist(), np.round(q[2], 3).tolist()) for q in W])).encode()+P_(sets.__file__).read_bytes()).hexdigest()[:16]; done = ROOT/'work/imperial-workings/zones'/f"{name}-{z['zone']}-{mark}.pkl"; done.parent.mkdir(parents=True, exist_ok=True)
+    if done.exists(): return pickle.loads(done.read_bytes())
     class S: pass
     s = S(); s.zones = [z]; s.things = T; s.free = [copy.deepcopy(q) for q in free if p == q['at']]; n = len(s.free)
     def check(): return fc.check(R, dict(room=name, kind=kind, whose=whose, things=json.loads(json.dumps(s.things)), left_free=s.free), W)[0]
     try: sets.settle(s, check, **({'reason': reason} if reason else {}))
     except Exception as e: print(name, p, type(e).__name__, e, flush=True)
-    return s.things, s.free[n:], given
+    done.write_bytes(pickle.dumps((s.things, s.free[n:], given))); return s.things, s.free[n:], given
 
 
 NAMES = {}

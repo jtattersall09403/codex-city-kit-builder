@@ -49,14 +49,14 @@ def drift(kind='straight', seed=0, down=BAY/2, wide=WIDE):
 
 def props(state='whole', seed=0, wide=WIDE, high=HIGH):
     """A set of timber across the way: two legs that lean in, a cap notched over them, wedges, a foot to each."""
-    m = Mesh(); g = rnd(seed, 3); c = np.array(TONE[state]); t = lambda: c*g.uniform(.86, 1.1); x, X = wide-.10, wide-.30; z = high-.34; r = .125
+    m = Mesh(); g = rnd(seed, 3); c = np.array(TONE[state]); t = lambda: c*g.uniform(.86, 1.1); x, X = wide-.10, wide-.30; z = high-.36; r = .155
     a, b = (-x, g.uniform(-.04, .04), -.08), (-X, 0, z); a2, b2 = (x, g.uniform(-.04, .04), -.08), (X, 0, z)
     if state == 'fallen':
         pole(m, a, b, r, W, col=t(), seed=seed); craft.member(m, (-X-.35, .05, z+.10), (x-.55, -.35, .22), .24, .22, W, 'beam0', seed=seed, col=t()); pole(m, (x-.15, -.9, .12), (x-.65, 1.0, .14), r, W, col=t(), seed=seed+1); m.solid((-x+.1, 0, 1.2), (.3, .3, 2.4)); return m
     pole(m, a, b, r, W, col=t(), seed=seed)
     if state == 'cracked': k = (X+.06, .10, 1.25); pole(m, a2, k, r, W, col=t(), seed=seed+1); pole(m, (k[0]-.05, k[1]-.08, k[2]-.10), b2, r*.95, W, col=t(), seed=seed+2); craft.bind(m, k, (0, 0, 1), r*1.05, 4, F); pole(m, (x-.45, .22, 0), (X-.05, .16, z), r*.7, W, col=(1.2, 1.15, 1.05), seed=9)
     else: pole(m, a2, b2, r, W, col=t(), seed=seed+1)
-    drop = .06 if state == 'cracked' else 0.; craft.member(m, (-X-.36, 0, z+.11), (X+.36, .02, z+.11-drop), .25, .22, W, f'beam{seed % 2}', seed=seed, col=t())
+    drop = .06 if state == 'cracked' else 0.; craft.member(m, (-X-.36, 0, z+.11), (X+.36, .02, z+.12-drop), .29, .27, W, f'beam{seed % 2}', seed=seed, col=t())
     for s in (-1, 1):
         craft.member(m, (s*(X+.20), -.09, z+.25), (s*(X+.20), .16, z+.29), .10, .05, W, 'board0', seed=seed+4, col=t()); m.solid((s*(x-.1), 0, z/2), (.26, .26, z)); craft.member(m, (s*x-.2, 0, -.03), (s*x+.2, 0, -.03), .26, .09, W, 'board1', seed=seed, col=t())
         if g.random() < .6 and state == 'whole': craft.pin(m, (s*(X+.02), -.14, z+.02), (s*(X+.02), .14, z+.02), .014, I, 'bar')
@@ -132,6 +132,46 @@ def heap(m, at, half, n, seed, mat='iwstone', col=1., big=.34, mats=None, core=T
     for i in range(n):
         t, r = g.uniform(0, math.tau), g.uniform(0, 1)**.55; s = big*g.uniform(.45, 1.15)*(.65+.5*r); M = mat if mats is None else mats[int(g.integers(len(mats)))]; z = h*max(0, 1-r**1.4)*.95
         stone(m, at+[a*r*math.cos(t), b*r*math.sin(t), z+s*.12], (s*1.3, s, s*.62) if M != 'iwbrick' else (.22, .11, .075), seed*97+i, M, col)
+    return m
+
+
+def vein(seed=0, long=3.6, wide=.30, rich=1.):
+    """White quartz in a drift's side, with gold in it: it runs along x at the height of a breast, out from the rock at y = 0 toward the south."""
+    m = Mesh(); g = rnd(seed, 60); n = int(long/.16)
+    for i in range(n):
+        x = -long/2+long*(i+.5)/n; z = 1.25+.22*math.sin(x*1.6+seed)+.10*math.sin(x*4.1); w = wide*(.55+.45*math.sin(x*2.3+1)**2)
+        for j in range(2): stone(m, (x+g.normal(0, .05), .03-g.uniform(0, .05), z+g.normal(0, w*.45)), (g.uniform(.12, .24), g.uniform(.08, .14), g.uniform(.07, .16)), seed*70+i*2+j, 'iwchalk', g.uniform(.75, 1.05)*np.array([1., .95, .86]), .2)
+        for j in range(int(3*rich)): stone(m, (x+g.normal(0, .08), -.06-g.uniform(0, .05), z+g.normal(0, w*.5)), g.uniform(.03, .075, 3), seed*90+i*5+j, 'iwchalk', np.array([1.15, .76, .20])*g.uniform(.8, 1.15), .25)
+    return m
+
+
+def revolve(m, P, R, sides=14, mat='iwrock', col=1., seed=0, lump=.10, flat=1.):
+    """A round thing of rock about a line of points P with a reach R at each, uneven as dripstone is."""
+    P = np.asarray(P, float); g = np.random.default_rng([abs(int(seed)), 61]); ph = g.uniform(0, 6.3, 5); A = np.linspace(0, math.tau, sides+1); z = P[:, 2]; G = np.array([[p+[r*k*math.cos(a), r*k*math.sin(a)*flat, 0] for a in A for k in [1+lump*(math.sin(3*a+ph[0]+.5*p[2])+.7*math.sin(5*a+ph[1])+.6*math.sin(8*a+ph[2]))]] for p, r in zip(P, R)]); rr = max(.3, float(np.median(R))); U = np.stack(np.broadcast_arrays(A[None]/math.tau*max(1, round(math.tau*rr/BAY*1.5)), z[:, None]/BAY), -1); m.grid(mat, G, U, np.asarray(col, float)*np.ones(3), True); return m
+
+
+def dripstone(high=5., r=.55, kind='column', seed=0):
+    """What water has built in a cavern. column: floor to roof, waisted; spike: up from the floor; tooth: a cluster hung from z = high."""
+    m = Mesh(); g = rnd(seed, 62); c = np.array([.78, .80, .72]); Z = np.linspace(0, 1, 13)
+    if kind == 'column': w = np.array([1.9, 1.35, 1.05, .82, .66, .55, .52, .56, .66, .84, 1.1, 1.5, 2.1])*r; revolve(m, [(.12*math.sin(3*t), .10*math.sin(2*t+1), -.3+t*(high+.6)) for t in Z], w*(1+.10*np.sin(Z*37+seed)), 16, col=c, seed=seed, lump=.12); m.solid((0, 0, high/2), (r*1.3, r*1.3, high))
+    for i in range(9 if kind == 'tooth' else 5 if kind == 'spike' else 6):
+        a, q = g.uniform(0, 6.3), g.uniform(.0, 1.)*r*(2.4 if kind != 'column' else 2.6); h = high*g.uniform(.12, .34)*(1-.25*q/max(r, .1)/2.4); k = g.uniform(.10, .24)*(1.5 if kind == 'spike' else 1.); x, y = q*math.cos(a), q*math.sin(a); up = kind == 'spike' or kind == 'column' and i % 2; z0, z1 = (-.1, h*.8) if up else (high+.2, high-h); revolve(m, [(x, y, z0+(z1-z0)*t) for t in np.linspace(0, 1, 7)] if up else [(x, y, z1+(z0-z1)*t) for t in np.linspace(0, 1, 7)], (np.array([1.4, 1., .78, .6, .42, .24, .05]) if up else np.array([.04, .2, .36, .55, .75, 1., 1.6]))*k, 8, col=c*g.uniform(.8, 1.05), seed=seed*9+i, lump=.08)
+    return m
+
+
+def toadstool(high=1.3, seed=0, n=3):
+    """Tall pale caps that light a cavern: a clump of n, the greatest `high`. The light is a row of the space's own."""
+    m = Mesh(); g = rnd(seed, 63)
+    for i in range(n):
+        h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 8, 'iwchalk', (.88, .98, .86), i, .05)
+        c = np.array(T[-1]); prof = [(0., .20), (.35, .185), (.68, .11), (.92, .0), (1., -.075), (.96, -.09), (.6, -.03), (.15, -.02)]; G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*v] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
+    return m
+
+
+def heap_ore(seed=0, half=(.75, .5, .30), n=44):
+    """What a cart has spilled: broken rock with gold in it."""
+    m = heap(Mesh(), (0, 0, 0), half, n, seed, mats=('iwrock',), big=.26, col=(1.25, 1.1, .9)); g = rnd(seed, 65)
+    for i in range(22): t, r = g.uniform(0, math.tau), g.uniform(0, 1)**.6; stone(m, (half[0]*r*math.cos(t), half[1]*r*math.sin(t), half[2]*(1-r*r)+.05), g.uniform(.04, .09, 3), seed*60+i, 'iwchalk', (1.1, .74, .2), .25)
     return m
 
 
@@ -260,6 +300,10 @@ def hut(w=6.6, d=5.2, high=2.7, seed=0, outside=True, door=.6, window=(-1.6,), s
         for s in (-1, 1): [craft.member(m, (-hx, s*hy*(1-r), high+rise*r+.03), (hx, s*hy*(1-r), high+rise*r+.03), hy*1.07/8, .03, W, f'board{q % 4}', seed=q+40, col=T()*.45, up=(0, s*.6, 1), arris=0) for q, r in enumerate((np.arange(8)+.5)/8)]
         for i in range(6): x = -hx+.3+i*(w-.6)/5; [craft.member(m, (x, s*(hy-.02), high-.02), (x, 0, high+rise-.10), .10, .15, W, 'beam1', seed=i, col=T()*.72) for s in (-1, 1)]; craft.member(m, (x, -hy, high+.02), (x, hy, high+.02), .14, .18, W, 'beam0', seed=i, col=T()*.72) if i % 2 == 0 else None
         for r in (.30, .62): [craft.member(m, (-hx, s*hy*(1-r), high+rise*r+.02), (hx, s*hy*(1-r), high+rise*r+.02), .28, .03, W, f'board{int(r*9) % 4}', seed=int(r*50)+s, col=T()*.55, up=(0, s*.5, 1)) for s in (-1, 1)]
+        for x in (-hx*.36, hx*.36):
+            for s in (-1, 1):
+                if s < 0 and abs(x-door) < DW+.25: continue
+                craft.member(m, (x, s*(hy-.09), 0), (x, s*(hy-.09), high), .16, .16, W, 'beam0', seed=int(x*7+s), col=T()*.8); [craft.member(m, (x, s*(hy-.12), high-.62), (x+q*.58, s*(hy-.12), high-.04), .10, .10, W, 'beam1', seed=int(x*9+q), col=T()*.8) for q in (-1, 1)]
         n = round(d/.25)
         for i in range(n):
             y = -hy+(i+.5)*d/n; S = [(-hx, hx)] if not shaft or abs(y-shaft[1]) > shaft[2] else [(-hx, shaft[0]-shaft[2]), (shaft[0]+shaft[2], hx)]
@@ -281,8 +325,8 @@ def stove(seed=0):
     m.box('iwearth', (0, -.80, .36), (.30, .03, .24), 0, .05); craft.member(m, (-.2, -.82, .62), (.2, -.82, .62), .03, .05, I, 'strap', arris=.003); [m.box('iwstone', (x, -.45, 0), (.62, 1.2, .06), 0, .9) for x in (-.3, .3)]; m.solid((0, -.45, .45), (.72, .72, .9)); return m
 
 
-def terraces(f, half=(26, 20), top=16., low=-2., cell=.8, seed=0, tris=9000, mat='iwrock', tint=None, at=(0, 0), rough=.45, floors='iwearth'):
+def terraces(f, half=(26, 20), top=16., low=-2., cell=.8, seed=0, tris=9000, mat='iwrock', tint=None, at=(0, 0), rough=.45, floors='iwearth', dig=None):
     """A hill cut in benches: f(X, Y) is its height, with its steps sharp. Faces are broken rock, floors are mud. One great piece."""
     m = Mesh(); a, b = half; lo, hi = (at[0]-a, at[1]-b, low), (at[0]+a, at[1]+b, top)
-    def space(P): h = f(P[..., 0], P[..., 1]); return h-P[..., 2]
+    def space(P): h = f(P[..., 0], P[..., 1]); return h-P[..., 2] if dig is None else np.minimum(h-P[..., 2], dig(P))
     V, Q = hollow.skin(m, mat, space, lo, hi, cell, rough, 2.6, seed, .12, 1.5, tris=tris, tint=tint, floors=floors, sharp=.45, open_=''); m.ground = (V, Q); return m

@@ -11,20 +11,21 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 for p in (ROOT/'kits/core', Path(__file__).resolve().parent):
     if str(p) not in sys.path: sys.path.insert(0, str(p))
-from sheets import cliff, fibre, field, glass, leaf, masonry, metal, moss, roof, wood      # noqa: E402
-from lite import craft, mesh                                                               # noqa: E402
+from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, moss, roof, wood      # noqa: E402
+from lite import craft, mesh, wares                                                               # noqa: E402
 
 MAPS = ROOT/'work/imperial-workings/maps'
 BAY = 4.2
 S = masonry.Stone
-STONE = S(base=(118, 116, 106), pale=(158, 154, 138), joint=(52, 50, 43), others=(((104, 98, 84), .22), ((128, 130, 124), .16)), grain='rock_08', high=(.26, .46), long=(.42, 1.05), split=.18, deep=.018, proud=.010, corner=.036, chips=.75,
-          pits=.8, tool='margin', tooled=.3, vary=.8, belly=.007, stain=.75, moss=.16, mosscolour=(66, 78, 34), runs=.35, depth=1.15, seed=71)
-BRICK = S(base=(122, 74, 58), pale=(158, 108, 86), joint=(94, 84, 72), others=(((92, 56, 47), .28), ((138, 92, 68), .22), ((74, 58, 54), .14)), grain='rock_05', high=(.068, .080), long=(.20, .25), gap=.011, deep=.012, proud=.005, tilt=.004, rough=.0016,
-          corner=.010, crooked=.003, chips=.55, pits=.5, vary=.75, flush=.12, belly=.002, stain=.7, moss=.10, mosscolour=(66, 78, 34), runs=.3, depth=1.05, seed=72)
-FLAG = S(base=(108, 106, 98), pale=(150, 147, 134), joint=(46, 42, 34), others=(((96, 90, 78), .3),), grain='rock_05', lay='slabs', slabs=30, gap=.010, deep=.012, proud=.006, tilt=.005, chips=.7, vary=.6, stain=.7, moss=.14, mosscolour=(62, 74, 34),
-         worn=.4, wet=.35, depth=1., seed=73)
-ROCK = cliff.Face(scans=(('rock_wall_02', 1.), ('excavated_soil_wall', .5)), ramp=((.022, .018, .014), (.125, .098, .072), (.27, .22, .165)), contrast=.9, beds=6, bed=.5, runs=.4, run=(.05, .034, .02), lichen=(((.23, .105, .035), .16, 7),), shine=.3, metres=4.2, seed=74)
-CHALK = cliff.Face(scans=(('quarry_wall', 1.), ('marble_cliff_05', .35)), ramp=((.46, .44, .37), (.80, .78, .70), (.96, .94, .88)), contrast=.42, depth=.55, beds=4, bed=.35, runs=.35, run=(.20, .20, .13), lichen=(((.20, .23, .12), .08, 9),), shine=.08, metres=4.2, seed=75)
+STONE = S(base=(116, 113, 102), pale=(156, 151, 134), joint=(86, 81, 70), others=(((108, 102, 88), .26), ((124, 123, 113), .18), ((104, 102, 93), .10)), grain='rock_08', high=(.24, .44), long=(.40, .98), gap=.008, split=.14, deep=.011, proud=.011, tilt=.004, corner=.026, chips=.6,
+          pits=.7, tool='margin', tooled=.25, vary=.34, belly=.005, flush=.38, stain=.95, moss=.26, mosscolour=(72, 80, 40), runs=.55, depth=1.05, seed=71)
+DRESS = cliff.Face(scans=(('quarry_wall', 1.), ('marble_cliff_05', .4)), ramp=((.060, .056, .044), (.200, .190, .155), (.400, .380, .320)), contrast=.46, deep=.014, depth=.5, beds=0, runs=.35, run=(.07, .072, .045), lichen=(((.085, .10, .035), .14, 9), ((.30, .22, .10), .08, 6)), shine=.14, metres=4.2, seed=70)            # one stone and no joint: for what is modelled stone by stone
+BRICK = S(base=(116, 72, 58), pale=(158, 118, 98), joint=(112, 101, 86), others=(((94, 60, 52), .28), ((132, 90, 68), .18), ((82, 62, 58), .12)), grain='rock_05', high=(.068, .080), long=(.20, .25), gap=.009, deep=.007, proud=.005, tilt=.004, rough=.0016,
+          corner=.010, crooked=.003, chips=.5, pits=.5, vary=.55, flush=.34, belly=.002, stain=1.0, moss=.16, mosscolour=(72, 80, 40), runs=.5, depth=1.0, seed=72)
+FLAG = S(base=(112, 108, 97), pale=(156, 150, 134), joint=(78, 70, 56), others=(((98, 90, 76), .3), ((124, 122, 114), .15)), grain='rock_05', lay='slabs', slabs=46, gap=.006, deep=.0045, proud=.007, tilt=.006, chips=.6, vary=.5, flush=.35, stain=.95, moss=.18, mosscolour=(68, 76, 36),
+         worn=.45, wet=.45, depth=.95, seed=73)
+ROCK = cliff.Face(scans=(('rock_wall_02', 1.), ('excavated_soil_wall', .5)), ramp=((.022, .018, .014), (.125, .098, .072), (.27, .22, .165)), contrast=.9, beds=6, bed=.5, runs=.4, run=(.05, .034, .02), lichen=(((.17, .10, .045), .10, 7),), shine=.3, metres=4.2, seed=74)
+CHALK = cliff.Face(scans=(('quarry_wall', 1.), ('marble_cliff_05', .35)), ramp=((.47, .41, .31), (.80, .74, .61), (.96, .93, .83)), contrast=.50, depth=.55, beds=4, bed=.35, runs=.35, run=(.20, .20, .13), lichen=(((.20, .23, .12), .08, 9),), shine=.08, metres=4.2, seed=75)
 EARTH = cliff.Face(scans=(('brown_mud_03', 1.), ('brown_mud_02', .5)), ramp=((.022, .016, .010), (.092, .066, .043), (.17, .125, .085)), contrast=.6, beds=0, runs=0., shine=.35, metres=4.2, seed=76)
 WOOD = wood.Wood(base=(96, 74, 52), grey=.38, smoke=.10, wear=.5, checks=1.0, knots=6, tool='adze', moss=.12, depth=1.1, seed=77)
 FIBRE = fibre.Fibre(straw=(150, 128, 82), cane=(138, 116, 72), rope=(134, 112, 80), dark=(44, 34, 22), age=.5, weave='plain', strand=.014, seed=78)
@@ -32,21 +33,24 @@ IRON = metal.of(metal.IRON, rust=.75)
 SLATE = roof.Roof(shape='slate', base=(74, 80, 84), others=(((92, 94, 92), .3), ((58, 60, 66), .3)), across=16, down=14, askew=.7, broken=.3, vary=.7, moss=.4, mosscolour=(66, 78, 34), seed=5)
 LEAF = leaf.Leaf(plants=(*leaf.CLIMBER, 'bush', 'fern', 'grass', 'ivy'), form='heart', size=1.1, low=(34, 48, 18), high=(98, 116, 44), bloom=(150, 150, 120), seed=79)
 
-PAINT = dict(iwstone=lambda: masonry.stone(STONE), iwbrick=lambda: masonry.stone(BRICK), iwflag=lambda: masonry.stone(FLAG), iwrock=lambda: cliff.face(ROCK), iwchalk=lambda: cliff.face(CHALK), iwearth=lambda: cliff.face(EARTH),
-             iwwood=lambda: wood.timber(WOOD), iwfibre=lambda: fibre.sheet(FIBRE), iwmetal=lambda: metal.pair(IRON, metal.BRONZE), iwslate=lambda: roof.roof(SLATE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(glass.Window()))
-SETTING = dict(iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwrock=ROCK, iwchalk=CHALK, iwearth=EARTH, iwwood=WOOD, iwfibre=FIBRE, iwmetal=IRON, iwslate=SLATE, iwleaf=LEAF, iwmoss='', iwglass=glass.Window())
+CLOTH = cloth.Cloth(cells=dict(linen=((150, 142, 122), (112, 104, 88), 'straight:band'), blue=((84, 98, 112), (140, 134, 116), 'straight:plain'), rust=((134, 66, 48), (164, 128, 82), 'straight:band'), olive=((104, 104, 70), (142, 130, 92), 'straight:stripe')), fade=.6, dirt=.7, folds=.8, seed=80)
 
-mesh.TILE.update({k: BAY for k in ('iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwchalk', 'iwearth')}); mesh.TILE.update(iwwood=2., iwslate=2., water=4.)
+PAINT = dict(iwdress=lambda: cliff.face(DRESS), iwcloth=lambda: cloth.cloth(CLOTH), iwstone=lambda: masonry.stone(STONE), iwbrick=lambda: masonry.stone(BRICK), iwflag=lambda: masonry.stone(FLAG), iwrock=lambda: cliff.face(ROCK), iwchalk=lambda: cliff.face(CHALK), iwearth=lambda: cliff.face(EARTH),
+             iwwood=lambda: wood.timber(WOOD), iwfibre=lambda: fibre.sheet(FIBRE), iwmetal=lambda: metal.pair(IRON, metal.BRONZE), iwslate=lambda: roof.roof(SLATE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(glass.Window()))
+SETTING = dict(iwdress=DRESS, iwcloth=CLOTH, iwstone=STONE, iwbrick=BRICK, iwflag=FLAG, iwrock=ROCK, iwchalk=CHALK, iwearth=EARTH, iwwood=WOOD, iwfibre=FIBRE, iwmetal=IRON, iwslate=SLATE, iwleaf=LEAF, iwmoss='', iwglass=glass.Window())
+
+mesh.TILE.update({k: BAY for k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwchalk', 'iwearth')}); mesh.TILE.update(iwwood=2., iwslate=2., water=4.)
 W = craft.Stock('iwwood', wood.rows(), wood.METRES)
 F = fibre.stock('iwfibre')
 I = craft.Stock('iwmetal', metal.rows(0), metal.METRES, 'metal', metal.EDGED)
 B = craft.Stock('iwmetal', metal.rows(1), metal.METRES, 'metal', metal.EDGED)
+DYES = wares.dyes(CLOTH, 'iwcloth')
 GLASS = craft.Stock('iwglass', {'pane': (.0, 1.)}, 1., 'glass')
-LOOKS = dict(iwstone=dict(gloss=30, spec=.35), iwbrick=dict(gloss=26, spec=.3), iwflag=dict(gloss=60, spec=.6), iwrock=dict(gloss=34, spec=.4, solid='stone'), iwchalk=dict(gloss=16, spec=.15), iwearth=dict(gloss=60, spec=.5, solid='dirt'),
+LOOKS = dict(iwdress=dict(gloss=30, spec=.35), iwcloth=dict(gloss=12, spec=.1, solid='wood', cutout=True, two=True), iwstone=dict(gloss=30, spec=.35), iwbrick=dict(gloss=26, spec=.3), iwflag=dict(gloss=60, spec=.6), iwrock=dict(gloss=34, spec=.4, solid='stone'), iwchalk=dict(gloss=16, spec=.15), iwearth=dict(gloss=60, spec=.5, solid='dirt'),
              iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**metal.LOOK, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True),
              iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.))
 [v.setdefault('sheet', f'Imperial\\{k}') for k, v in LOOKS.items()]
-CUT = ('iwfibre', 'iwleaf', 'iwmoss')
+CUT = ('iwcloth', 'iwfibre', 'iwleaf', 'iwmoss')
 
 
 def skins(): return {**{k: (1., (.4, .4, .4), v.get('gloss', 30), v.get('spec', .3)) for k, v in LOOKS.items()}, 'water': (1., (.030, .048, .030), 200, .6)}
@@ -58,7 +62,7 @@ def one(k):
     (MAPS/f'{k}.key').write_text(mark(k)); return f'{k} {time.time()-t:.0f}s'
 
 
-def mark(k): return hashlib.sha1((repr(SETTING[k])+''.join((ROOT/f'kits/core/sheets/{f}.py').read_text() for f in ('field', 'masonry', 'cliff', 'wood', 'fibre', 'metal', 'roof', 'leaf', 'glass', 'moss'))).encode()).hexdigest()
+def mark(k): return hashlib.sha1((repr(SETTING[k])+''.join((ROOT/f'kits/core/sheets/{f}.py').read_text() for f in ('field', 'masonry', 'cliff', 'wood', 'fibre', 'metal', 'roof', 'cloth', 'leaf', 'glass', 'moss'))).encode()).hexdigest()
 
 
 def main():

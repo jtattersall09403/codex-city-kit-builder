@@ -18,7 +18,7 @@ def rnd(*k): return np.random.default_rng(abs(hash(k)) % 2**32 if not all(isinst
 def arc(a, b, n=12, t0=0., t1=math.pi): t = np.linspace(t0, t1, n+1); return np.column_stack((a*np.cos(t), SPRING+b*np.sin(t)))
 
 
-def block(m, c, size, mat='iwstone', arris=.025, yaw=0., col=1., skip='b', jag=0., seed=0):
+def block(m, c, size, mat='iwdress', arris=.025, yaw=0., col=1., skip='b', jag=0., seed=0):
     """A dressed stone standing on c, its upright edges and its top edge taken off."""
     w, d, h = size; a = min(arris, .3*min(size)); g = np.random.default_rng(abs(int(seed))); co, si = math.cos(yaw), math.sin(yaw); c = np.asarray(c, float)
     ring = lambda q, z: [(x+(g.uniform(-jag, jag) if jag else 0), y+(g.uniform(-jag, jag) if jag else 0), z) for x, y in ((-w/2+a+q, -d/2+q), (w/2-a-q, -d/2+q), (w/2-q, -d/2+a+q), (w/2-q, d/2-a-q), (w/2-a-q, d/2-q), (-w/2+a+q, d/2-q), (-w/2+q, d/2-a-q), (-w/2+q, -d/2+a+q))]
@@ -34,12 +34,25 @@ def block(m, c, size, mat='iwstone', arris=.025, yaw=0., col=1., skip='b', jag=0
     return m
 
 
+def column(m, z0, z1, p, seed=0, wear=.3, col=1.):
+    """A square post laid course by course: stones of unlike height, each a little out of line with the last."""
+    g = np.random.default_rng(abs(int(seed))+300); z = z0; i = 0
+    while z < z1-.02:
+        h = g.uniform(.30, .50); h = z1-z if z1-z-h < .22 else h; c = col*g.uniform(.84, 1.06)*np.array([1., .99, .965]); q = p+g.uniform(-.016, .012); o = g.uniform(-.010, .010, 2)
+        if i % 2 or g.random() < .3: block(m, (*o, z), (q, q, h-.012), arris=.032, seed=int(g.integers(999)), skip='b', col=c)
+        else:
+            e = g.uniform(.36, .64)*q; x = -q/2+e/2
+            for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w, q, h-.012), arris=.028, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.94, 1.05))
+        m.box('iwstone', (0, 0, z-.012), (p-.06, p-.06, .016), 0, .42, skip='tb') if i else None; z += h; i += 1
+    return m
+
+
 def pier(high=SPRING, foot=True, seed=0, wear=.3):
     """The stone post at a bay's corner, with its foot and the stone the arches start from."""
     m = Mesh(); p = 2*PIER
-    if foot: block(m, (0, 0, 0), (p+.16, p+.16, .26), arris=.05, seed=seed); block(m, (0, 0, .26), (p+.07, p+.07, .10), arris=.035, seed=seed+1)
+    if foot: block(m, (0, 0, 0), (p+.18, p+.18, .24), arris=.06, seed=seed); block(m, (0, 0, .24), (p+.08, p+.08, .12), arris=.05, seed=seed+1)
     z = .36 if foot else 0.
-    block(m, (0, 0, z), (p, p, high-.20-z), arris=.035, seed=seed+2, skip='bt', col=(.94, .95, .93)); block(m, (0, 0, high-.20), (p+.10, p+.10, .08), arris=.03, seed=seed+3, skip=''); block(m, (0, 0, high-.12), (p+.20, p+.20, .12), arris=.04, seed=seed+4, skip='')
+    column(m, z, high-.22, p, seed); block(m, (0, 0, high-.22), (p+.10, p+.10, .09), arris=.03, seed=seed+3, skip=''); block(m, (0, 0, high-.13), (p+.22, p+.22, .13), arris=.045, seed=seed+4, skip='')
     m.solid((0, 0, high/2), (p, p, high)); return m
 
 
@@ -49,18 +62,18 @@ def rib(seed=0, wear=.3, lost=0):
     A = lambda q, a, b: (a*math.cos(q), SPRING+b*math.sin(q))
     for i in range(n):
         if i in gone: continue
-        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.014, .010)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.80, 1.08)*np.array([1., .99, .96]); e = .006
-        q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .03
-        m.quad('iwstone', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
+        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.022, .016)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.80, 1.08)*np.array([1., .99, .96]); e = .0035
+        q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .035
+        m.quad('iwdress', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
         s = lambda P, q: (P[0]+a*math.cos(q), P[1]+a*math.sin(q))
         for y, f in ((-w, 1), (w, -1)):
             S0, S1 = s(I0, q0), s(I1, q1); Q = [(I0[0], y+a*f, I0[1]), (S0[0], y, S0[1]), (S1[0], y, S1[1]), (I1[0], y+a*f, I1[1])]; R = [(S0[0], y, S0[1]), (O0[0], y, O0[1]), (O1[0], y, O1[1]), (S1[0], y, S1[1])]
             for P, cc in ((Q, 1.12), (R, .96)):
-                P = P if f > 0 else P[::-1]; uv = [(p[0]/k+u, p[2]/k+v) for p in P]; m.quad('iwstone', *P, uv, c*cc)
+                P = P if f > 0 else P[::-1]; uv = [(p[0]/k+u, p[2]/k+v) for p in P]; m.quad('iwdress', *P, uv, c*cc)
     for i in range(n):                                                   # the mortar behind the joints
         if i in gone: continue
         I0, I1, O0, O1 = A(t[i], IN_A+.035, IN_B+.035), A(t[i+1], IN_A+.035, IN_B+.035), A(t[i], HALF, RISE+.1), A(t[i+1], HALF, RISE+.1); w = RIB-.03
-        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .22); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .22); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .22)
+        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .5); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .5); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .5)
     if gone:                                                            # the raw ends beside the gap
         for i, s in ((min(gone), 1), (max(gone)+1, -1)):
             P = [(*A(t[i], a, b), ) for a, b in ((IN_A, IN_B), (HALF, RISE+.16))]; q = [(P[0][0], -RIB, P[0][1]), (P[1][0], -RIB, P[1][1]), (P[1][0], RIB, P[1][1]), (P[0][0], RIB, P[0][1])]; m.quad('iwstone', *(q if s < 0 else q[::-1]), None, .6)
@@ -124,16 +137,16 @@ def face(kind='wall', seed=0, wear=.3):
             for i in range(len(ring)-1):
                 p, q = ring[i], ring[i+1]; b = a*(1.22 if i % 2 else .92); far = lambda v: (v[0]+b*(1 if v[0] > 0 else -1), v[1]) if v[1] < s else (v[0]+b*v[0]/max(w, .1), v[1]+b*(v[1]-s)/max(r, .1)+(b if abs(v[0]) < .02 else 0)*0)
                 P, Q = far(p), far(q); yy = y-.07-g.uniform(0, .015); c = g.uniform(.82, 1.08); uv = lambda *v: [(t[0]/k+i*.13, t[1]/k) for t in v]
-                m.quad('iwstone', (p[0], yy, p[1]), (P[0], yy, P[1]), (Q[0], yy, Q[1]), (q[0], yy, q[1]), uv(p, P, Q, q), c)
-                m.quad('iwstone', (P[0], yy, P[1]), (P[0], y+.01, P[1]), (Q[0], y+.01, Q[1]), (Q[0], yy, Q[1]), None, .8); m.quad('iwstone', (q[0], yy, q[1]), (q[0], .20, q[1]), (p[0], .20, p[1]), (p[0], yy, p[1]), [(0, 0), (.12, 0), (.12, .1), (0, .1)], .72)
+                m.quad('iwdress', (p[0], yy, p[1]), (P[0], yy, P[1]), (Q[0], yy, Q[1]), (q[0], yy, q[1]), uv(p, P, Q, q), c)
+                m.quad('iwdress', (P[0], yy, P[1]), (P[0], y+.01, P[1]), (Q[0], y+.01, Q[1]), (Q[0], yy, Q[1]), None, .8); m.quad('iwdress', (q[0], yy, q[1]), (q[0], .20, q[1]), (p[0], .20, p[1]), (p[0], yy, p[1]), [(0, 0), (.12, 0), (.12, .1), (0, .1)], .72)
                 if i in (0, len(ring)-2): pass
             for i in range(len(ring)-1): pass
     else: flat('iwbrick', [(-hw, foot), (hw, foot), *E], [cut] if cut is not None else ())
     if cut is not None and kind != 'break':
         rim(cut, .34 if kind == 'niche' else .30)
-        if kind == 'niche': P = [(x, z) for x, z in cut]; flat('iwbrick', P, (), y+.34, .55); m.box('iwstone', (0, y+.12, .66), (1.34, .44, .09), 0, .98)
+        if kind == 'niche': P = [(x, z) for x, z in cut]; flat('iwbrick', P, (), y+.34, .55); m.box('iwdress', (0, y+.12, .66), (1.34, .44, .09), 0, .98)
         else:
-            flat('iwglass', cut, (), y+.30, 1.); [m.beam('iwmetal', (x, y+.13, 2.28), (x, y+.13, 3.10), .025, .025, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.12, 0, .12)]; m.box('iwstone', (0, y-.02, 2.19), (.70, .16, .11), 0, 1.)
+            flat('iwglass', cut, (), y+.30, 1.); [m.beam('iwmetal', (x, y+.13, 2.28), (x, y+.13, 3.10), .025, .025, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.12, 0, .12)]; m.box('iwdress', (0, y-.02, 2.19), (.70, .16, .11), 0, 1.)
     if kind == 'break':
         rim(cut, .16, 'iwbrick', .5); c = np.mean(cut, 0); V = lambda Q: hollow.ball(Q, (c[0], y+.1, c[1]), (1.12, .95, 1.12)); hollow.skin(m, 'iwearth', V, (c[0]-1.5, y+.15, c[1]-1.4), (c[0]+1.5, y+1.3, c[1]+1.4), .22, .18, .8, seed, tris=360, col=(.72, .66, .58), open_='')
     for x0, x1 in ([(-hw, hw)] if not way else [(-hw, -way[0]-(.2 if kind != 'portal' else 0)), (way[0]+(.2 if kind != 'portal' else 0), hw)]):              # the foot stands out, the string above it too
@@ -147,13 +160,15 @@ def face(kind='wall', seed=0, wear=.3):
 
 def bricked(seed=0, broken=True):
     """New brick that shuts an old way, in the opening of `face('bricked')`; broken: something came through it from the far side."""
-    m = Mesh(); w, s, r = 1.2, 1.5, .9; O = [(w, 0), *[(w*math.cos(t), s+r*math.sin(t)) for t in np.linspace(0, math.pi, 10)], (-w, 0)]; k = BAY*.93; y = -.02; g = np.random.default_rng(seed); h = hole(seed+3, .66, (.12, 1.02), 19, .26); fresh = (1.18, 1.02, .92)
-    for yy, f in ((y, 1), (y+.24, -1)):
+    m = Mesh(); w, s, r = 1.2, 1.5, .9; O = [(w, 0), *[(w*math.cos(t), s+r*math.sin(t)) for t in np.linspace(0, math.pi, 10)], (-w, 0)]; k = BAY*.93; y = -.02; g = np.random.default_rng(seed); T_ = np.linspace(0, math.tau, 40, endpoint=False); q_ = np.array([(.10+.84*math.cos(t)*(1+.10*math.sin(3*t+seed)), 1.06+.98*math.sin(t)*(1+.07*math.sin(5*t+seed))) for t in T_]); q_ = np.column_stack((np.round(q_[:, 0]/.115)*.115, np.round(q_[:, 1]/.082)*.082)); h = [q_[0]]; [h.extend([(b[0], a[1]), b] if i % 2 else [(a[0], b[1]), b]) if a[0] != b[0] and a[1] != b[1] else h.append(b) if (a != b).any() else None for i, (a, b) in enumerate(zip(q_, q_[1:]))]; h = np.array([p for i, p in enumerate(map(tuple, h)) if p != tuple(h[i-1])]); fresh = (1.18, 1.02, .92)
+    for yy, f in ((y, 1), (y+.38, -1)):
         P = np.array([(x, yy, z) for x, z in O]); q = np.array([(x, yy, z) for x, z in h]); m.poly('iwbrick', P if f > 0 else P[::-1], [(x/k+.3, z/k) for x, z in [*(O if f > 0 else O[::-1]), *(h if broken else [])]], fresh, [q] if broken else ())
     if broken:
         n = len(h)
-        for i in range(n): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.24, a[1]), (b[0], y+.24, b[1]), None, .7)
-        for i in range(26): p = np.array([g.normal(.1, .55), -.35-abs(g.normal(0, .4)), 0]); m.box('iwbrick', p, (.21, .10, .07), g.uniform(0, 3), g.uniform(.7, 1.2), skip='b')
+        for i in range(n): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.38, a[1]), (b[0], y+.38, b[1]), [(0, 0), (math.dist(a, b)/BAY, 0), (math.dist(a, b)/BAY, .09), (0, .09)], .62)
+        for i in range(58):
+            r = abs(g.normal(0, .55)); p = np.array([g.normal(.1, .50), -.22-r, max(0, .16-.20*r)*g.random()*2 if i < 34 else 0]); m.box('iwbrick', p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.2)*np.array(fresh), skip='b')
+        for i in range(9): p = np.array([g.normal(.1, .4), .55+abs(g.normal(0, .3)), 0]); m.box('iwbrick', p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.1), skip='b')
         m.solid((0, .1, .18), (2.4, .25, .36)); [m.solid((q*.98, .1, 1.1), (.44, .25, 2.2)) for q in (-1, 1)]
     else: m.solid((0, .1, 1.2), (2.4, .25, 2.4))
     return m
@@ -163,6 +178,15 @@ def floor(seed=0, wear=.3, sunk=0.):
     """The flags of a bay. sunk: how deep its middle has settled."""
     m = Mesh(); n = 8; q = np.linspace(-HALF, HALF, n+1); X, Y = np.meshgrid(q, q); r = np.cos(X/HALF*math.pi/2)*np.cos(Y/HALF*math.pi/2); g = np.random.default_rng(seed); Z = -sunk*r+wear*.03*r*g.uniform(-1, 1, X.shape)
     m.grid('iwflag', np.stack((X, Y, Z), -1), np.stack((X, Y), -1)/BAY, .92-.25*np.clip(-Z/.12, 0, 1), True); m.solid((0, 0, -.15-sunk*.5), (BAY, BAY, .3)); return m
+
+
+def gutter(long=BAY, wide=.42, seed=0):
+    """A drain in a floor, along x: two rows of worn kerb and black silt between."""
+    m = Mesh(); g = rnd(seed, 15); m.quad('iwearth', (-long/2, -wide/2, .012), (long/2, -wide/2, .012), (long/2, wide/2, .012), (-long/2, wide/2, .012), None, (.16, .19, .14))
+    for s in (-1, 1):
+        x = -long/2
+        while x < long/2-.05: L = min(g.uniform(.4, .8), long/2-x); block(m, (x+L/2, s*(wide/2+.07)+g.uniform(-.012, .012), -.06), (L-.012, .15, .11+g.uniform(-.015, .012)), arris=.03, seed=int(g.integers(99)), col=g.uniform(.8, 1.)); x += L
+    return m
 
 
 def edge(seed=0, rail=True, gap=None, wear=.3, w=BAY):
@@ -236,8 +260,8 @@ def steps(down=H/2, run=BAY-.60, w=2.6, seed=0, side=True, wear=.4):
     m = Mesh(); n = round(down/.21); r = down/n; t = run/n; g = np.random.default_rng(seed); y = HALF
     for i in range(n):
         z = -r*(i+1); worn = wear*.02; X = np.linspace(-w/2, w/2, 5); dip = worn*np.cos(X/w*math.pi); c = g.uniform(.86, 1.05); y1 = y-t
-        P = np.array([[(x, yy-.02*(yy == y1), z+(0 if False else -d)) for x, d in zip(X, dip)] for yy in (y1, y)]); m.grid('iwstone', P, np.stack((P[..., 0], P[..., 1]), -1)/BAY+[i*.21, 0], c*1.02, False)
-        zt = z+r; Q = np.array([[(x, y, z-.02) for x in X], [(x, y-.018, zt-d-(0 if i else 0)) for x, d in zip(X, dip if i else dip*0)]]); m.grid('iwstone', Q, np.stack((Q[..., 0], Q[..., 2]), -1)/BAY+[i*.21, 0], c*.82, False); y = y1
+        P = np.array([[(x, yy-.02*(yy == y1), z+(0 if False else -d)) for x, d in zip(X, dip)] for yy in (y1, y)]); m.grid('iwdress', P, np.stack((P[..., 0], P[..., 1]), -1)/BAY+[i*.21, 0], c*1.02, False)
+        zt = z+r; Q = np.array([[(x, y, z-.02) for x in X], [(x, y-.018, zt-d-(0 if i else 0)) for x, d in zip(X, dip if i else dip*0)]]); m.grid('iwdress', Q, np.stack((Q[..., 0], Q[..., 2]), -1)/BAY+[i*.21, 0], c*.82, False); y = y1
     m.quad('iwflag', (-HALF, -HALF, -down), (HALF, -HALF, -down), (HALF, y, -down), (-HALF, y, -down), None, .9); m.solid((0, (y-HALF)/2, -down-.15), (BAY, y+HALF, .3))
     m.hull([(x, yy, z) for x in (-w/2, w/2) for yy, z in ((HALF, -.02), (HALF, -down-.3), (y, -down-.02), (y, -down-.3))])
     if side:
@@ -249,12 +273,12 @@ def steps(down=H/2, run=BAY-.60, w=2.6, seed=0, side=True, wear=.4):
     return m
 
 
-STONE_BAR = craft.Stock('iwstone', {'one': (.30, .39)}, BAY, 'stone')
+STONE_BAR = craft.Stock('iwdress', {'one': (.30, .39)}, BAY, 'stone')
 
 
 def shaft(high=BAY-SPRING):
     """A pier's upper length, from where the lower arches start to the floor above it."""
-    m = Mesh(); p = 2*PIER; block(m, (0, 0, 0), (p, p, high), arris=.035, skip='bt', col=(.92, .93, .91)); m.solid((0, 0, high/2), (p, p, high)); return m
+    m = Mesh(); p = 2*PIER; column(m, 0., high, p, 5); m.solid((0, 0, high/2), (p, p, high)); return m
 
 
 def basin(deep=2., flush=False, seed=0):
