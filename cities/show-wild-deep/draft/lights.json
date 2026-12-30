@@ -111,19 +111,19 @@
   "kind": "glow",
   "id": "JungleMouth/cleft",
   "at": [
-   20538.0,
-   22771.0,
-   -203.0
+   20552.0,
+   22778.0,
+   -238.0
   ],
-  "radius": 385.0,
-  "strength": 1.6,
+  "radius": 182.0,
+  "strength": 0.35,
   "colour": [
    0.22,
-   0.78,
-   0.8
+   0.62,
+   0.66
   ],
   "shadow": false,
-  "fixture": "what glows in the cavern, seen from the cleft"
+  "fixture": "glowing caps inside the cleft"
  },
  {
   "kind": "glow",

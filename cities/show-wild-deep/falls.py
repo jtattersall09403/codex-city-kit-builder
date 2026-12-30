@@ -147,6 +147,10 @@ def fall_stacks():
     s.piece("Capstan", p.capstan(), kind="furniture", at=(-7.4, -7.4, float(foot(-7.4, -7.4))-.02), yaw=.4)
     s.piece("Anchor", p.anchor(), kind="furniture", at=(-9.6, -8.6, float(foot(-9.6, -8.6))-.1), yaw=1.1)
     s.piece("HalfHull", works.boat(5.4, 1.6, .62, BLEACHED, "lapped", REED, seed=5), kind="furniture", at=(8.4, -9.4, float(foot(8.4, -9.4))+.35), yaw=1.9)
+    m = mesh.Mesh()
+    for x, y in ((11.2, -14.6), (12.2, -12.2)):                        # rope coiled down on the jetty
+        g.tube(m, REED.mat, [(x+(.30-.0035*i)*math.cos(i*.55), y+(.30-.0035*i)*math.sin(i*.55), 1.29+.0016*i) for i in range(70)], .022, 5, tile=1.)
+    s.piece("JettyRope", m, kind="furniture")
     s.piece("LandingJetty", works.jetty([(11.6, -6.6), (11.8, -16.5)], 2., BLEACHED, REED, z=1.25, water=0., foot=-3.6, start=True), kind="building")
     m = mesh.Mesh()                                                    # nets and washed sailcloth on lines from house to house
     from stock import MOSS
@@ -206,6 +210,7 @@ def fall_stacks():
         g.waterfall(m, (R.uniform(-1.2, 1.2), .2, (TOP-4., 11., 4.)[i]), (R.uniform(-1.6, 1.6), -2.9-.3*i, (7., 2., -.2)[i]), 1.5, 0., R, 2)
     for i, (x, y, z) in enumerate(((-1.2, -3.4, .1), (1.3, -3.7, .1), (0., -4.6, .1), (0., -2.6, 5.5))):
         s.fire(f"spray-{i+1}", "smoke", (x, y, z), light=False, why="spray: the game's own mist stands here")
+    g.riffle(m, [(R.uniform(-3.4, 3.4), -3.6+R.uniform(-1.6, 1.4), R.uniform(.4, 1.)) for _ in range(16)], R, (0., -1.), .02)
     s.piece("CliffFall", m, kind="building")
     for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
         x, y, zf, _ = at[k]
@@ -250,7 +255,7 @@ def clam_house():
     s = Space("ClamHouse", "The pilot-elder's house in a clam", "The front half is a giant clam, the back is cut in the rock. She draws the shoals from memory inside shells and teaches the way through them.", "falls", kind="home", people="spray-folk")
     R = rand("clam house")
     c = p.clam(8., seed="clam c", door=-.6, head=2.2, inside=True)
-    s.piece("ClamHouseShell", c, kind="room")
+    s.piece("ClamHouseShell", p.shade(c, (.62, .54, .46), (DRIFT, p.PAINTED.mat, REED.mat)), kind="room")
     H, V = carved("behindclam", behind_clam)
     col = deep.SEA.colour(V, low=.5)*np.array([1.35, 1.30, 1.18])
     for q in V.meshes(*deep.SEA.sheets, colour=col, cell=None, solid=True).values():
@@ -268,7 +273,7 @@ def clam_house():
     for i, (at, yaw, L) in enumerate((((-2.62, -3.05, 1.52), -math.pi/2-.12, 1.3), ((-2.72, -3.0, 1.98), -math.pi/2-.12, 1.0), ((2.72, -1.55, 1.50), math.pi/2, 1.2))):
         p.wallshelf(m, at, yaw, L, R, stock=BLEACHED)
         s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
-    s.piece("ClamHouseFrame", m, kind="furniture")
+    s.piece("ClamHouseFrame", p.shade(m, (.66, .58, .50), (DRIFT,)), kind="furniture")
     m = mesh.Mesh()
     p.chartshell(m, (2.25, -3.05, .0), -1.15, R, 1.95)
     s.piece("ChartShell", m, kind="furniture")
@@ -286,10 +291,10 @@ def clam_house():
     s.zone("B", (-2.3, .3, 0), (2.3, 4.2, 2.3), 2.2)
     s.reserve("ledge", "top", (-.9, 5.2, .55), math.pi, (2.2, .8, .8), True)
     s.light("lights", (.9, -5.0, 1.6), 5.5, (.62, .76, .92), 1.5, True, "daylight", "the sea's light through the panes in the front")
-    s.ambient = (.070, .078, .082), (.040, .042, .042), (.054, .060, .062)
+    s.ambient = (.044, .048, .054), (.024, .025, .026), (.034, .037, .041)
     s.extra.update(exposure=1.0, haze=.003)
     s.lives = [dict(who="the pilot-elder", use="sleep", at="bed")]
-    s.view("from the door", (-.9, -5.0, 1.65), (.6, 1.4, 1.1), 15)
+    s.view("from the door", (-1.3, -4.95, 1.6), (.75, 1.2, 1.55), 14)
     s.view("from the bed", (1.2, 3.4, 1.6), (-1., -4, 1.2), 15)
     s.view("the chart shell", (-1.2, -2.4, 1.6), (2.4, -3.1, .9), 17)
     return s
@@ -312,7 +317,7 @@ def stern_cabin():
     s = Space("SternCabin", "A lodging in half a ship's stern", "A captain's cabin, cut off with the stern it was in and hung on a cliff. Four windows look down the fall to the sea.", "falls", kind="inn", people="spray-folk")
     R = rand("stern cabin")
     L, b = 8.6, 5.6
-    s.piece("SternCabinShell", p.hull(L, b, 3.1, seed="stern inside", inside=True, windows=4), kind="room")
+    s.piece("SternCabinShell", p.shade(p.hull(L, b, 3.1, seed="stern inside", inside=True, windows=4), (.66, .56, .46), (DRIFT, p.PAINTED.mat)), kind="room")
     s.piece("SternDoorIn", plank_door("stern door"), kind="furniture", at=(0, -.05, 0), yaw=0., door=True, what="out to the planks")
     s.door("stern/in", "SternDoorIn", (0, 0, 0), 0., (0, -1.15, 0, math.pi), "falls/stern", "out to the planks", clear=(1.2, 2.1), leaves=1)
     m = mesh.Mesh()                                                    # the window seat across the stern, two built bunks in the ship's side
@@ -322,7 +327,7 @@ def stern_cabin():
         p.bar(m, (x, -L+.72, 0.), (x, -L+.72, .42), .40, .04, R, BLEACHED, up=(0, 1, 0))
     p.bar(m, (-W, -L+.70, .44), (W, -L+.70, .44), .09, .07, R, BLEACHED)
     s.piece("WindowSeat", m, kind="furniture")
-    s.piece("ShipBunk", p.bunk(2.2, 1.02, 1.40, R), kind="furniture", at=(-1.50, -2.5, 0), yaw=math.pi/2)
+    s.piece("ShipBunk", p.shade(p.bunk(2.2, 1.02, 1.40, R), (.72, .62, .52), (DRIFT, p.PAINTED.mat, REED.mat)), kind="furniture", at=(-1.50, -2.5, 0), yaw=math.pi/2)
     m = mesh.Mesh()                                                    # what hangs from her beams and her ribs
     kelp = dict(mat=NET, half=(.52, .985))
     p.netswag(m, (2.28, -4.15, 2.45), (2.05, -6.1, 2.45), 1.15, R, .15, 4)
@@ -352,7 +357,7 @@ def stern_cabin():
     s.reserve("seat", "top", (0, -L+.42, .47), math.pi, (3.9, .56, 1.), True)
     s.ambient = (.062, .060, .056), (.036, .032, .028), (.050, .046, .042)
     s.extra.update(exposure=1.1, haze=.003)
-    s.view("from the door", (-.5, -.8, 1.7), (.1, -8, 1.1), 16)
+    s.view("from the door", (.55, -.75, 1.65), (-.45, -8, 1.2), 15)
     s.view("from the window seat", (-1.3, -7.5, 1.6), (.8, -.6, 1.1), 16)
     s.view("the stove", (-1.5, -4.6, 1.6), (2., -2.2, .8), 17)
     return s
@@ -441,7 +446,7 @@ def ear_cave():
     s.ambient = (.052, .070, .074), (.030, .040, .042), (.040, .054, .058)
     s.extra.update(exposure=1.05, haze=.006)
     s.view("under the shells", (-.4, -3., 2.7), (-2., 5.4, 2.6), 16)
-    s.view("at the pool", (-5.4, 1.6, 2.6), (4., 4.6, 1.0), 17)
+    s.view("at the pool", (-6.0, .7, 2.5), (4., 4.6, 1.0), 17)
     s.view("the chart cave", (17.4, .6, 1.7), (21.4, 4.2, 1.3), 16)
     return s
 

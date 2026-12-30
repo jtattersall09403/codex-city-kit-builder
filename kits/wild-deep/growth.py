@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from stock import BARK, BLEACHED, BURN, COVER, CRACK, CRYSTAL, DRIFT, FEATHER, FLOW, GLASS, GROW, HIDE, JUNGLE, LEAF, MOSS, SHELL, STRAW, THIN, cells, ease, unit
+from stock import BARK, BLEACHED, BURN, COVER, CRACK, CRUST, CRYSTAL, EGG, DRIFT, FEATHER, FLOW, GLASS, GROW, HIDE, JUNGLE, LEAF, MOSS, REED, SHELL, STRAW, THIN, cells, ease, unit
 from lite import craft, mesh
 import paint
 
@@ -308,18 +308,17 @@ def sprouts(M, H, at, R, n=22, spread=1.2, tall=(.05, .2)):
 
 def egg(M, at, h, R, lit=True, sides=12, tip=.25):
     """A wamasu's egg, alive with sparks or gone dark."""
-    v0, v1 = _row("egg" if lit else "dead")
     a, u = R.uniform(0, 6.28), R.random()
     t = unit(np.array([math.cos(a)*tip, math.sin(a)*tip, 1.]))
     x = unit(np.cross(t, (0, 1., .1)))
     y = np.cross(t, x)
-    k = np.linspace(0, 1, 9)
+    k = np.linspace(0, 1, 12)
     k = .5-.5*np.cos(np.pi*k)
     rad = np.sqrt(np.clip(1-(2*k-1)**2, 0, 1))*(1.10-.26*k)*.37*h
     A = np.linspace(0, math.tau, sides+1)
     G = np.array([[np.asarray(at, float)+t*(q-.10)*h+(x*math.cos(b)+y*math.sin(b))*max(r, 1e-3) for b in A] for q, r in zip(k, rad)])
-    UV = np.array([[(u+b/math.tau*2.*round(max(h, .5)*2)/2, 1-(v0+(v1-v0)*(1-q))) for b in A] for q in k])
-    M.grid(GROW, G, UV, np.array([1., 1., 1.])*(1 if lit else .75), True, flip=False)
+    UV = np.array([[((.01 if lit else .51)+.48*abs(b/math.tau*2-1), q) for b in A] for q in k])
+    M.grid(EGG, G, UV, 1., True, flip=False)
 
 
 # ---------------------------------------------------------------- what water lays down
@@ -356,19 +355,47 @@ def straws(M, H, at, R, n=40, spread=1.2, long=(.15, .9)):
         tube(M, FLOW, [(*p[:2], z+.06), (*p[:2], z-L*.4), (*p[:2], z-L)], [r*2.2, r, r*.5], 4, tile=3., col=np.array([[.75]*3, [.95]*3, [1.]*3]))
 
 
-def riffle(M, spots, R, way=(1., 0.), level=0.):
-    """White water: torn strips of foam on a river's face, below stones and where it runs shallow. spots: (x, y, length, breadth)."""
+def riffle(M, stones_, R, way=(1., 0.), level=0.):
+    """White water: each stone of a river with the two lines of foam it trails and a ring where the water climbs it. stones_: (x, y, how wide it is at the water)."""
     from stock import FALL
     f = unit(np.array([*way, 0.]))
     s = np.array([-f[1], f[0], 0])
-    for x, y, L, w in spots:
-        n = 5
-        t = np.linspace(0, 1, n)
-        u = R.random()
-        for k in range(2):
-            b = w*(1-.35*k)*(.45+.55*np.sin(np.pi*np.clip(t*.9+.08, 0, 1)))
-            G = np.array([[np.array([x, y, level+.018+.022*k])+f*L*(q-.2)+s*b[i]*e+np.array([0, 0, .025*math.sin(q*9+k*2+e*3)*(1-q)]) for e in (-.5, 0, .5)] for i, q in enumerate(t)])
-            M.grid(FALL, G, np.array([[(u+.3*k+(e+.5)*w/1.6, q*L/3.2+u) for e in (-.5, 0, .5)] for q in t]), np.linspace(1., .82, n)[:, None, None]*np.ones((n, 3, 3)), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    def line(P, w):
+        P = np.array(P)
+        T = unit(np.gradient(P, axis=0))
+        N = np.cross(UP, T)
+        u, k = R.random(), np.linspace(0, 1, len(P))
+        W = (w*(1-.85*k)*np.array([R.uniform(.6, 1.3) for _ in P]))[:, None]
+        G = np.stack([P-N*W/2, P+N*W/2], 1)
+        M.grid(FALL, G, np.array([[(u+q*.10, i*.09+u), (u+.10+q*.10, i*.09+u)] for i, q in enumerate(k)]), .95, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+    for x, y, w in stones_:
+        c = np.array([x, y, level+.02])
+        for q in (-1, 1):
+            L = w*R.uniform(.7, 1.6)
+            line([c-f*w*.42+s*q*w*.12, c-f*w*.10+s*q*w*.50, c+f*w*.45+s*q*w*.56]+[c+f*(w*.45+L*k)+s*q*(w*.56+.10*L*k+.03*math.sin(k*9+x)) for k in (.25, .5, .75, 1.)], R.uniform(.05, .11)*(.5+w*.6))
+        for _ in range(1):
+            o, L = s*R.uniform(-.35, .35)*w, R.uniform(.5, 1.6)*w
+            line([c+f*(w*.5+L*k)+o+s*.05*math.sin(k*7+y) for k in (0, .3, .6, 1.)], R.uniform(.03, .08))
+
+
+def grass(M, spots, R, tall=(.4, .95), col=(1., .92, .55), n=11):
+    """Long grass and sedge in tufts, blade by blade, leaning out: bright straw or, by col, green. spots: points of the ground."""
+    v0, v1 = REED.rows["thatch"]
+    col = np.asarray(col, float)
+    for p in spots:
+        h = R.uniform(*tall)
+        for i in range(n):
+            a, b = i*2.4+R.uniform(-.4, .4), R.uniform(.12, .62)
+            d = np.array([math.cos(a), math.sin(a), 0])
+            s = np.array([-d[1], d[0], 0])*R.uniform(.012, .026)*(.5+h)
+            L = h*R.uniform(.6, 1.1)
+            q = np.asarray(p, float)+d*R.uniform(0, .16)*h-(0, 0, .04)
+            m, e = q+d*L*b*.28+UP*L*.62, q+d*L*b+UP*L*(1-.40*b)
+            u, v, c = R.random(), v0+(v1-v0)*R.uniform(.1, .8), col*R.uniform(.7, 1.)
+            uv = [(u, 1-v), (u, 1-v-.006), (u+L*.3, 1-v-.006), (u+L*.3, 1-v)]
+            for k in (1, -1):
+                M.quad(REED.mat, q-s*k, q+s*k, m+s*k*.8, m-s*k*.8, uv, np.array([c*.45, c*.45, c, c]))
+                M.tris(REED.mat, [[m-s*k*.8, m+s*k*.8, e]], [[uv[3], uv[2], (u+L*.5, 1-v-.003)]], c)
 
 
 def arc(M, a, b, R, r=.007, lift=.3):
@@ -466,7 +493,8 @@ def drapery(M, H, a, b, R, drop=1.6, folds=5):
         top.append((*(p+s*w[i]*.3)[:2], (z if z is not None else p[2])+.15))
     top = np.array(top)
     mid = np.median(top[:, 2])
-    top[:, 2] = np.where(np.abs(top[:, 2]-mid) > 1.2, mid, top[:, 2])
+    top[:, 2] = np.where(np.abs(top[:, 2]-mid) > .8, mid, top[:, 2])
+    top[:, 2] = np.polyval(np.polyfit(t, top[:, 2], 2), t)+.25          # one even hem in the roof: a roof that jumps would tear the curtain
     L = drop*(.35+.65*np.sin(np.pi*t)**.6)*(1+.12*np.sin(t*folds*math.tau+1))
     k = np.array([0, .3, .7, 1.])
     G = np.array([[top[i]+s*w[i]*(.3+.9*q)*1.4-UP*L[i]*q for i in range(n)] for q in k])
@@ -586,7 +614,7 @@ def limed(pose="stands", crust=.05, seed=0, tris=3400):
         return np.linalg.norm(P-a-t[..., None]*(b-a), axis=-1), t
     def bone(a, b, r0, r1, k=.03):
         q, t = along(np.asarray(a, "f4"), np.asarray(b, "f4"))
-        join(q-(r0+(r1-r0)*t), k+crust*.4)
+        join(q-(r0+(r1-r0)*t)*.84, k+crust*.4)
     up = (head-hip)/np.linalg.norm(head-hip)                          # the way of the back, and what is before and behind it
     fore = np.array([0, 1., 0])-up*up[1]
     fore = fore/np.linalg.norm(fore)
@@ -611,8 +639,8 @@ def limed(pose="stands", crust=.05, seed=0, tris=3400):
     if pose in ("stands", "shields"):
         join(skirt, .03)
     join(np.maximum(np.abs(np.hypot(u, v)-.185)-.022, np.abs(w-.05)-.028), .010)                                     # belt
-    hood = np.linalg.norm(P-(head-fore*.03), axis=-1)-.165
-    hood = np.maximum(hood, -(np.linalg.norm(P-(head+fore*.17+up*.0), axis=-1)-.115))
+    hood = np.linalg.norm((P-(head-fore*.02+up*.015))@np.stack([side/1.0, fore/1.12, up/1.12]).T, axis=-1)-.138
+    hood = np.maximum(hood, -(np.linalg.norm((P-(head+fore*.17-up*.02))@np.stack([side, fore, up*.8]).T, axis=-1)-.108))
     join(hood, .02)
     q, t = along(head-fore*.10, chest-fore*.10)
     join(q-(.10+.07*t), .03)
@@ -625,8 +653,8 @@ def limed(pose="stands", crust=.05, seed=0, tris=3400):
     a, b = chest-fore*.21-side*.12-up*.28, chest-fore*.21+side*.10+up*.22
     if seed % 2 == 0:
         bone(a, b, .055, .062, .015)                                  # a quiver over the cloak
-    n = noise(P, seed+3, .5, 3)
-    runs = noise(P*(1, 1, .14), seed+5, .16, 2)
+    n = noise(P, seed+3, .5, 2)
+    runs = noise(P*(1, 1, .10), seed+5, .20, 1)
     low = np.clip(1-P[..., 2]/1.4, 0, 1)
     d = d-crust*(.8+.25*n+.30*runs)-.4*crust*low+.004*np.sin(P[..., 2]*95+3*n)*np.clip(crust/.05, .5, 1.4)
     for c in (la[1], ra[1], la[2], ra[2], head+fore*.13):             # drips from elbow, hand and hood
@@ -645,7 +673,7 @@ def limed(pose="stands", crust=.05, seed=0, tris=3400):
     at = (V-[a[0] for a in ax])/h
     N = unit(np.stack([map_coordinates(g[..., i], at.T, order=1) for i in range(3)], -1))
     deep = np.mean([np.clip(map_coordinates(d, ((V+N*e-[a[0] for a in ax])/h).T, order=1, mode="nearest")/e, 0, 1) for e in (.05, .12)], 0)       # folds are darker
-    c = np.clip((.50+.55*deep)*(.92+.10*V[:, 2]), .3, 1.)
+    c = np.clip((.22+.80*deep)*(.86+.12*V[:, 2]), .16, 1.)
     T = T if np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]).ravel()@N[T[:, 0]].ravel() > 0 else T[:, ::-1]
     return V, T, c
 
@@ -659,7 +687,7 @@ def dead(M, at, yaw, R, pose="stands", crust=.05, scale=1., col=(1., .97, .9)):
     P = V[T]
     ang = np.arctan2(u[:, 1], u[:, 0])[:, None]
     side = P[..., 0]*-np.sin(ang)+P[..., 1]*np.cos(ang)
-    M.tris(FLOW, P, np.stack([side/2.4, P[..., 2]/2.4], -1), np.clip(c[T][..., None]*np.asarray(col), 0, 1), N)
+    M.tris(CRUST, P, np.stack([side/1.6, P[..., 2]/1.6], -1), np.clip(c[T][..., None]*np.asarray(col), 0, 1), N)
     M.hull([(at[0]+x*.28, at[1]+y*.28, at[2]+z) for x in (-1, 1) for y in (-1, 1) for z in (0, 1.6*scale)])
 
 

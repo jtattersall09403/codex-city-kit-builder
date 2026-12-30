@@ -25,13 +25,14 @@
 {"id": "show-wild-deep/FallStacks/24", "key": "ARGWilCapstan", "section": "FallStacks", "pos": [21882.0, -518.0, 103.6], "turn": -0.4, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FallStacks/25", "key": "ARGWilAnchor", "section": "FallStacks", "pos": [21728.0, -602.0, 85.4], "turn": -1.1, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FallStacks/26", "key": "ARGWilHalfHull", "section": "FallStacks", "pos": [22988.0, -658.0, 120.2], "turn": -1.9, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FallStacks/27", "key": "ARGWilLandingJetty", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FallStacks/28", "key": "ARGWilDryingLines", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FallStacks/29", "key": "ARGWilStackNets", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FallStacks/30", "key": "ARGWilClamDoor", "section": "FallStacks", "pos": [23272.0, -197.5, 602.0], "turn": 0.58306, "scale": 1.0, "what": "the pilot-elder's"}
-{"id": "show-wild-deep/FallStacks/31", "key": "ARGWilSternDoor", "section": "FallStacks", "pos": [23002.0, -95.6, 245.0], "turn": -3.14159, "scale": 1.0, "what": "the lodging in a stern"}
-{"id": "show-wild-deep/FallStacks/32", "key": "ARGWilDarkEar", "section": "FallStacks", "pos": [22421.0, 707.0, 105.0], "turn": -0.0, "scale": 1.0, "what": "the cave behind the water"}
-{"id": "show-wild-deep/FallStacks/33", "key": "ARGWilCliffFall", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/27", "key": "ARGWilJettyRope", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/28", "key": "ARGWilLandingJetty", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/29", "key": "ARGWilDryingLines", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/30", "key": "ARGWilStackNets", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/31", "key": "ARGWilClamDoor", "section": "FallStacks", "pos": [23272.0, -197.5, 602.0], "turn": 0.58306, "scale": 1.0, "what": "the pilot-elder's"}
+{"id": "show-wild-deep/FallStacks/32", "key": "ARGWilSternDoor", "section": "FallStacks", "pos": [23002.0, -95.6, 245.0], "turn": -3.14159, "scale": 1.0, "what": "the lodging in a stern"}
+{"id": "show-wild-deep/FallStacks/33", "key": "ARGWilDarkEar", "section": "FallStacks", "pos": [22421.0, 707.0, 105.0], "turn": -0.0, "scale": 1.0, "what": "the cave behind the water"}
+{"id": "show-wild-deep/FallStacks/34", "key": "ARGWilCliffFall", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/0", "key": "ARGWilWhiteCliffA0", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/1", "key": "ARGWilWhiteCliffA1", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/2", "key": "ARGWilWhiteCliffA2", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -77,6 +78,7 @@
 {"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
 {"id": "show-wild-deep/FeatherRock/43", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
 {"id": "show-wild-deep/FeatherRock/44", "key": "ARGWilCliffSedge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/45", "key": "ARGWilTreeMoss", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/0", "key": "ARGWilYardGroundA0", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/1", "key": "ARGWilYardGroundA1", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/2", "key": "ARGWilYardGroundA2", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -134,4 +136,5 @@
 {"id": "show-wild-deep/JungleMouth/19", "key": "ARGWilDellGreen", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/20", "key": "ARGWilDarkMouth", "section": "JungleMouth", "pos": [20419.0, 22792.0, -280.0], "turn": -1.5708, "scale": 1.0, "what": "down into the wood under the ground"}
 {"id": "show-wild-deep/JungleMouth/21", "key": "ARGWilDarkBank", "section": "JungleMouth", "pos": [23338.0, 21721.0, -252.0], "turn": -0.0, "scale": 1.0, "what": "in to the storm pool"}
-{"id": "show-wild-deep/JungleMouth/22", "key": "ARGWilSplitTotem", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/22", "key": "ARGWilCleftCaps", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/23", "key": "ARGWilSplitTotem", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}

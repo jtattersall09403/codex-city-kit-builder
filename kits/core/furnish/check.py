@@ -460,7 +460,8 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
-    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for d in doors]
+    over = {i for i, d in enumerate(record.get('doors') or []) if d.get('kind') == 'trap' and d['position'][2] - d['arrival'][2] > TALL}      # a hatch overhead swings over nobody's bed
+    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for i, d in enumerate(doors) if i not in over]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it

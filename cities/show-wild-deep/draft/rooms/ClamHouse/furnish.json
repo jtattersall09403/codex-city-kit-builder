@@ -150,7 +150,7 @@
    "why": "sweet water from over the fall",
    "pose": [
     -2.35,
-    -2.3,
+    -2.2,
     -0.005,
     1.7416
    ],
@@ -464,22 +464,6 @@
     "Skyrim.esm:0B91D7"
    ],
    "why": "clams, a fish and a mouthful of brandy"
-  },
-  {
-   "id": "pail",
-   "piece": "wicker basket",
-   "role": "store",
-   "put": {
-    "fills": "pail-at"
-   },
-   "why": "kelp for the pot",
-   "pose": [
-    -1.6,
-    -3.1,
-    -0.005,
-    3.5416
-   ],
-   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
   },
   {
    "id": "spool",

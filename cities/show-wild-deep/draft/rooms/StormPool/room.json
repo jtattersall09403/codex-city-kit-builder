@@ -26,12 +26,12 @@
  "fog": {
   "says": "the air of the place",
   "near": 6.0,
-  "far": 50.0,
-  "most": 0.22,
+  "far": 70.0,
+  "most": 0.25,
   "colour": [
-   0.05,
-   0.09,
-   0.16
+   0.01,
+   0.016,
+   0.026
   ]
  },
  "built": {
@@ -263,12 +263,12 @@
     -2.0,
     9.6
    ],
-   "radius": 9.0,
-   "strength": 1.8,
+   "radius": 11.0,
+   "strength": 3.0,
    "colour": [
-    0.72,
-    0.84,
-    0.92
+    0.86,
+    0.88,
+    0.84
    ],
    "shadow": true,
    "fixture": "a crack in the roof, choked with roots"
@@ -322,7 +322,7 @@
  "waters": [
   {
    "id": "pool",
-   "level": 0.0,
+   "level": -0.36,
    "outline": [
     [
      -21,
@@ -351,7 +351,7 @@
   }
  ],
  "falls": [],
- "water": 0.0,
+ "water": -0.36,
  "views": {
   "from the way out": [
    [
@@ -381,14 +381,14 @@
   ],
   "at the water": [
    [
-    -12.8,
-    -1.4,
-    2.0
+    -11.2,
+    -6.8,
+    1.5
    ],
    [
-    2.0,
-    -1.0,
-    1.6
+    -0.6,
+    0.8,
+    1.1
    ],
    16
   ]
@@ -592,8 +592,8 @@
   }
  ],
  "cost": {
-  "triangles": 48520,
-  "draws": 25,
+  "triangles": 52232,
+  "draws": 26,
   "placed": 14,
   "models": 14,
   "solids": 1613

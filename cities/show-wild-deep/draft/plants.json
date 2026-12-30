@@ -3231,712 +3231,64 @@
   "id": "JungleMouth-fern-23",
   "kind": "fern",
   "at": [
-   24250.2,
-   23163.8,
-   -7.1
+   24220.8,
+   22750.6,
+   -4.1
   ],
-  "tall": 0.72,
-  "wide": 0.65,
+  "tall": 0.87,
+  "wide": 0.78,
   "turn": 4.96
  },
  {
-  "id": "JungleMouth-palm-24",
-  "kind": "palm",
+  "id": "JungleMouth-shrub-24",
+  "kind": "shrub",
   "at": [
-   22165.1,
-   23044.1,
-   37.0
+   20638.2,
+   23989.8,
+   -3.8
   ],
-  "tall": 1.6,
-  "wide": 1.44,
+  "tall": 0.81,
+  "wide": 0.73,
   "turn": 1.08
  },
  {
   "id": "JungleMouth-fern-25",
   "kind": "fern",
   "at": [
-   23443.1,
-   23167.3,
-   2.2
+   20970.0,
+   22433.3,
+   -30.4
   ],
-  "tall": 1.0,
-  "wide": 0.9,
+  "tall": 1.09,
+  "wide": 0.98,
   "turn": 3.48
  },
  {
-  "id": "JungleMouth-shrub-26",
-  "kind": "shrub",
+  "id": "JungleMouth-leafy-26",
+  "kind": "leafy",
   "at": [
-   23162.6,
-   24217.5,
-   -15.7
+   20670.5,
+   22566.5,
+   -10.4
   ],
-  "tall": 1.32,
-  "wide": 1.19,
+  "tall": 1.65,
+  "wide": 1.48,
   "turn": 5.88
  },
  {
   "id": "JungleMouth-leafy-27",
   "kind": "leafy",
   "at": [
-   22755.1,
-   23945.4,
-   -17.3
+   21086.8,
+   23648.2,
+   8.7
   ],
-  "tall": 1.64,
-  "wide": 1.47,
+  "tall": 1.49,
+  "wide": 1.35,
   "turn": 2.0
  },
  {
-  "id": "JungleMouth-fern-28",
-  "kind": "fern",
-  "at": [
-   21559.8,
-   21820.2,
-   -3.6
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 4.4
- },
- {
-  "id": "JungleMouth-leafy-29",
-  "kind": "leafy",
-  "at": [
-   23381.8,
-   24132.4,
-   -2.0
-  ],
-  "tall": 1.41,
-  "wide": 1.27,
-  "turn": 0.52
- },
- {
-  "id": "JungleMouth-leafy-30",
-  "kind": "leafy",
-  "at": [
-   21056.2,
-   22914.9,
-   -34.2
-  ],
-  "tall": 1.48,
-  "wide": 1.34,
-  "turn": 2.92
- },
- {
-  "id": "JungleMouth-shrub-31",
-  "kind": "shrub",
-  "at": [
-   23240.0,
-   22740.2,
-   197.0
-  ],
-  "tall": 1.01,
-  "wide": 0.9,
-  "turn": 5.32
- },
- {
-  "id": "JungleMouth-palm-32",
-  "kind": "palm",
-  "at": [
-   21248.4,
-   22417.3,
-   -332.0
-  ],
-  "tall": 2.35,
-  "wide": 2.12,
-  "turn": 1.44
- },
- {
-  "id": "JungleMouth-palm-33",
-  "kind": "palm",
-  "at": [
-   23070.5,
-   22073.6,
-   -0.8
-  ],
-  "tall": 2.04,
-  "wide": 1.83,
-  "turn": 3.84
- },
- {
-  "id": "JungleMouth-fern-34",
-  "kind": "fern",
-  "at": [
-   22516.8,
-   23211.0,
-   219.0
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 6.24
- },
- {
-  "id": "JungleMouth-fern-35",
-  "kind": "fern",
-  "at": [
-   24193.6,
-   24134.0,
-   -13.8
-  ],
-  "tall": 0.79,
-  "wide": 0.71,
-  "turn": 2.36
- },
- {
-  "id": "JungleMouth-palm-36",
-  "kind": "palm",
-  "at": [
-   23388.3,
-   24204.7,
-   -3.0
-  ],
-  "tall": 1.83,
-  "wide": 1.65,
-  "turn": 4.76
- },
- {
-  "id": "JungleMouth-palm-37",
-  "kind": "palm",
-  "at": [
-   22035.4,
-   23899.2,
-   13.6
-  ],
-  "tall": 2.23,
-  "wide": 2.0,
-  "turn": 0.88
- },
- {
-  "id": "JungleMouth-leafy-38",
-  "kind": "leafy",
-  "at": [
-   23080.5,
-   23624.5,
-   -1.1
-  ],
-  "tall": 1.17,
-  "wide": 1.05,
-  "turn": 3.28
- },
- {
-  "id": "JungleMouth-fern-39",
-  "kind": "fern",
-  "at": [
-   23288.6,
-   21789.5,
-   9.6
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 5.68
- },
- {
-  "id": "JungleMouth-fern-40",
-  "kind": "fern",
-  "at": [
-   21921.4,
-   23908.4,
-   14.6
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 1.8
- },
- {
-  "id": "JungleMouth-fern-41",
-  "kind": "fern",
-  "at": [
-   21553.5,
-   21683.7,
-   8.8
-  ],
-  "tall": 0.82,
-  "wide": 0.74,
-  "turn": 4.2
- },
- {
-  "id": "JungleMouth-fern-42",
-  "kind": "fern",
-  "at": [
-   23163.8,
-   23191.6,
-   120.0
-  ],
-  "tall": 1.11,
-  "wide": 1.0,
-  "turn": 0.32
- },
- {
-  "id": "JungleMouth-shrub-43",
-  "kind": "shrub",
-  "at": [
-   24202.1,
-   22528.9,
-   11.0
-  ],
-  "tall": 1.07,
-  "wide": 0.97,
-  "turn": 2.72
- },
- {
-  "id": "JungleMouth-fern-44",
-  "kind": "fern",
-  "at": [
-   23913.7,
-   23492.4,
-   -23.1
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 5.12
- },
- {
-  "id": "JungleMouth-fern-45",
-  "kind": "fern",
-  "at": [
-   20929.4,
-   23277.2,
-   -6.7
-  ],
-  "tall": 0.99,
-  "wide": 0.89,
-  "turn": 1.24
- },
- {
-  "id": "JungleMouth-palm-46",
-  "kind": "palm",
-  "at": [
-   22346.1,
-   21884.4,
-   -33.3
-  ],
-  "tall": 2.08,
-  "wide": 1.87,
-  "turn": 3.64
- },
- {
-  "id": "JungleMouth-leafy-47",
-  "kind": "leafy",
-  "at": [
-   24190.6,
-   23421.8,
-   -15.5
-  ],
-  "tall": 1.31,
-  "wide": 1.18,
-  "turn": 6.04
- },
- {
-  "id": "JungleMouth-palm-48",
-  "kind": "palm",
-  "at": [
-   23110.3,
-   21584.6,
-   -9.0
-  ],
-  "tall": 1.66,
-  "wide": 1.49,
-  "turn": 2.16
- },
- {
-  "id": "JungleMouth-shrub-49",
-  "kind": "shrub",
-  "at": [
-   21286.9,
-   24076.0,
-   27.1
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 4.56
- },
- {
-  "id": "JungleMouth-fern-50",
-  "kind": "fern",
-  "at": [
-   22286.1,
-   22605.5,
-   24.4
-  ],
-  "tall": 0.78,
-  "wide": 0.71,
-  "turn": 0.68
- },
- {
-  "id": "JungleMouth-palm-51",
-  "kind": "palm",
-  "at": [
-   23307.6,
-   21808.0,
-   11.1
-  ],
-  "tall": 1.22,
-  "wide": 1.1,
-  "turn": 3.08
- },
- {
-  "id": "JungleMouth-fern-52",
-  "kind": "fern",
-  "at": [
-   21047.7,
-   22244.8,
-   -88.5
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 5.48
- },
- {
-  "id": "JungleMouth-palm-53",
-  "kind": "palm",
-  "at": [
-   21518.7,
-   21726.0,
-   8.7
-  ],
-  "tall": 1.45,
-  "wide": 1.3,
-  "turn": 1.6
- },
- {
-  "id": "JungleMouth-palm-54",
-  "kind": "palm",
-  "at": [
-   21939.8,
-   23979.0,
-   15.4
-  ],
-  "tall": 1.95,
-  "wide": 1.76,
-  "turn": 4.0
- },
- {
-  "id": "JungleMouth-fern-55",
-  "kind": "fern",
-  "at": [
-   23204.8,
-   21724.9,
-   0.7
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 0.12
- },
- {
-  "id": "JungleMouth-fern-56",
-  "kind": "fern",
-  "at": [
-   22966.0,
-   23971.0,
-   -17.6
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 2.52
- },
- {
-  "id": "JungleMouth-fern-57",
-  "kind": "fern",
-  "at": [
-   20604.0,
-   23070.3,
-   -2.9
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 4.92
- },
- {
-  "id": "JungleMouth-shrub-58",
-  "kind": "shrub",
-  "at": [
-   21458.6,
-   23297.0,
-   -10.7
-  ],
-  "tall": 1.16,
-  "wide": 1.05,
-  "turn": 1.04
- },
- {
-  "id": "JungleMouth-fern-59",
-  "kind": "fern",
-  "at": [
-   21660.9,
-   23373.6,
-   -6.0
-  ],
-  "tall": 0.93,
-  "wide": 0.84,
-  "turn": 3.44
- },
- {
-  "id": "JungleMouth-leafy-60",
-  "kind": "leafy",
-  "at": [
-   24240.9,
-   24085.0,
-   -19.4
-  ],
-  "tall": 1.1,
-  "wide": 0.99,
-  "turn": 5.84
- },
- {
-  "id": "JungleMouth-palm-61",
-  "kind": "palm",
-  "at": [
-   23328.9,
-   23554.0,
-   -10.5
-  ],
-  "tall": 2.36,
-  "wide": 2.12,
-  "turn": 1.96
- },
- {
-  "id": "JungleMouth-fern-62",
-  "kind": "fern",
-  "at": [
-   22455.0,
-   21781.2,
-   -41.2
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 4.36
- },
- {
-  "id": "JungleMouth-palm-63",
-  "kind": "palm",
-  "at": [
-   24118.6,
-   21581.6,
-   11.1
-  ],
-  "tall": 1.41,
-  "wide": 1.27,
-  "turn": 0.48
- },
- {
-  "id": "JungleMouth-fern-64",
-  "kind": "fern",
-  "at": [
-   22103.5,
-   23030.3,
-   13.4
-  ],
-  "tall": 0.88,
-  "wide": 0.79,
-  "turn": 2.88
- },
- {
-  "id": "JungleMouth-fern-65",
-  "kind": "fern",
-  "at": [
-   24161.3,
-   22747.1,
-   -5.0
-  ],
-  "tall": 0.87,
-  "wide": 0.78,
-  "turn": 5.28
- },
- {
-  "id": "JungleMouth-fern-66",
-  "kind": "fern",
-  "at": [
-   22960.4,
-   21930.9,
-   -16.8
-  ],
-  "tall": 0.87,
-  "wide": 0.79,
-  "turn": 1.4
- },
- {
-  "id": "JungleMouth-leafy-67",
-  "kind": "leafy",
-  "at": [
-   24168.7,
-   21663.1,
-   13.0
-  ],
-  "tall": 1.56,
-  "wide": 1.41,
-  "turn": 3.8
- },
- {
-  "id": "JungleMouth-palm-68",
-  "kind": "palm",
-  "at": [
-   22048.7,
-   22995.3,
-   6.0
-  ],
-  "tall": 2.21,
-  "wide": 1.99,
-  "turn": 6.2
- },
- {
-  "id": "JungleMouth-fern-69",
-  "kind": "fern",
-  "at": [
-   24169.3,
-   23620.9,
-   -20.9
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 2.32
- },
- {
-  "id": "JungleMouth-fern-70",
-  "kind": "fern",
-  "at": [
-   21010.9,
-   23078.4,
-   -12.2
-  ],
-  "tall": 0.83,
-  "wide": 0.74,
-  "turn": 4.72
- },
- {
-  "id": "JungleMouth-fern-71",
-  "kind": "fern",
-  "at": [
-   20623.3,
-   23670.1,
-   -2.2
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 0.84
- },
- {
-  "id": "JungleMouth-fern-72",
-  "kind": "fern",
-  "at": [
-   22294.2,
-   22842.5,
-   91.1
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 3.24
- },
- {
-  "id": "JungleMouth-palm-73",
-  "kind": "palm",
-  "at": [
-   21112.4,
-   22400.3,
-   -314.3
-  ],
-  "tall": 1.28,
-  "wide": 1.15,
-  "turn": 5.64
- },
- {
-  "id": "JungleMouth-fern-74",
-  "kind": "fern",
-  "at": [
-   21603.5,
-   21865.5,
-   -5.5
-  ],
-  "tall": 1.2,
-  "wide": 1.08,
-  "turn": 1.76
- },
- {
-  "id": "JungleMouth-fern-75",
-  "kind": "fern",
-  "at": [
-   23348.3,
-   23295.3,
-   8.6
-  ],
-  "tall": 0.89,
-  "wide": 0.8,
-  "turn": 4.16
- },
- {
-  "id": "JungleMouth-leafy-76",
-  "kind": "leafy",
-  "at": [
-   22293.0,
-   22253.8,
-   -17.4
-  ],
-  "tall": 1.36,
-  "wide": 1.23,
-  "turn": 0.28
- },
- {
-  "id": "JungleMouth-fern-77",
-  "kind": "fern",
-  "at": [
-   22777.9,
-   22000.4,
-   -23.6
-  ],
-  "tall": 1.12,
-  "wide": 1.01,
-  "turn": 2.68
- },
- {
-  "id": "JungleMouth-fern-78",
-  "kind": "fern",
-  "at": [
-   23495.8,
-   22388.9,
-   18.8
-  ],
-  "tall": 1.0,
-  "wide": 0.9,
-  "turn": 5.08
- },
- {
-  "id": "JungleMouth-palm-79",
-  "kind": "palm",
-  "at": [
-   21844.3,
-   21556.6,
-   -2.5
-  ],
-  "tall": 2.13,
-  "wide": 1.91,
-  "turn": 1.2
- },
- {
-  "id": "JungleMouth-palm-80",
-  "kind": "palm",
-  "at": [
-   22427.3,
-   21653.9,
-   -42.3
-  ],
-  "tall": 1.86,
-  "wide": 1.67,
-  "turn": 3.6
- },
- {
-  "id": "JungleMouth-leafy-81",
-  "kind": "leafy",
-  "at": [
-   22242.3,
-   23834.4,
-   2.6
-  ],
-  "tall": 1.39,
-  "wide": 1.25,
-  "turn": 6.0
- },
- {
-  "id": "JungleMouth-palm-82",
+  "id": "JungleMouth-palm-28",
   "kind": "palm",
   "at": [
    21266.6,
@@ -3945,10 +3297,10 @@
   ],
   "tall": 2.0,
   "wide": 1.8,
-  "turn": 2.12
+  "turn": 4.4
  },
  {
-  "id": "JungleMouth-leafy-83",
+  "id": "JungleMouth-leafy-29",
   "kind": "leafy",
   "at": [
    21402.8,
@@ -3957,10 +3309,10 @@
   ],
   "tall": 0.96,
   "wide": 0.86,
-  "turn": 4.52
+  "turn": 0.52
  },
  {
-  "id": "JungleMouth-palm-84",
+  "id": "JungleMouth-palm-30",
   "kind": "palm",
   "at": [
    23334.0,
@@ -3969,10 +3321,10 @@
   ],
   "tall": 2.04,
   "wide": 1.84,
-  "turn": 0.64
+  "turn": 2.92
  },
  {
-  "id": "JungleMouth-fern-85",
+  "id": "JungleMouth-fern-31",
   "kind": "fern",
   "at": [
    20682.4,
@@ -3981,10 +3333,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.04
+  "turn": 5.32
  },
  {
-  "id": "JungleMouth-leafy-86",
+  "id": "JungleMouth-leafy-32",
   "kind": "leafy",
   "at": [
    24121.8,
@@ -3993,10 +3345,10 @@
   ],
   "tall": 1.28,
   "wide": 1.15,
-  "turn": 5.44
+  "turn": 1.44
  },
  {
-  "id": "JungleMouth-palm-87",
+  "id": "JungleMouth-palm-33",
   "kind": "palm",
   "at": [
    20673.0,
@@ -4005,10 +3357,10 @@
   ],
   "tall": 2.1,
   "wide": 1.89,
-  "turn": 1.56
+  "turn": 3.84
  },
  {
-  "id": "JungleMouth-leafy-88",
+  "id": "JungleMouth-leafy-34",
   "kind": "leafy",
   "at": [
    23742.3,
@@ -4017,10 +3369,10 @@
   ],
   "tall": 1.69,
   "wide": 1.52,
-  "turn": 3.96
+  "turn": 6.24
  },
  {
-  "id": "JungleMouth-leafy-89",
+  "id": "JungleMouth-leafy-35",
   "kind": "leafy",
   "at": [
    22909.8,
@@ -4029,10 +3381,10 @@
   ],
   "tall": 1.71,
   "wide": 1.54,
-  "turn": 0.08
+  "turn": 2.36
  },
  {
-  "id": "JungleMouth-fern-90",
+  "id": "JungleMouth-fern-36",
   "kind": "fern",
   "at": [
    24146.1,
@@ -4041,10 +3393,10 @@
   ],
   "tall": 1.21,
   "wide": 1.09,
-  "turn": 2.48
+  "turn": 4.76
  },
  {
-  "id": "JungleMouth-fern-91",
+  "id": "JungleMouth-fern-37",
   "kind": "fern",
   "at": [
    21821.9,
@@ -4053,10 +3405,10 @@
   ],
   "tall": 1.04,
   "wide": 0.93,
-  "turn": 4.88
+  "turn": 0.88
  },
  {
-  "id": "JungleMouth-leafy-92",
+  "id": "JungleMouth-leafy-38",
   "kind": "leafy",
   "at": [
    20871.6,
@@ -4065,10 +3417,10 @@
   ],
   "tall": 1.45,
   "wide": 1.3,
-  "turn": 1.0
+  "turn": 3.28
  },
  {
-  "id": "JungleMouth-shrub-93",
+  "id": "JungleMouth-shrub-39",
   "kind": "shrub",
   "at": [
    24058.0,
@@ -4077,10 +3429,10 @@
   ],
   "tall": 1.35,
   "wide": 1.22,
-  "turn": 3.4
+  "turn": 5.68
  },
  {
-  "id": "JungleMouth-fern-94",
+  "id": "JungleMouth-fern-40",
   "kind": "fern",
   "at": [
    20739.0,
@@ -4089,10 +3441,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.8
+  "turn": 1.8
  },
  {
-  "id": "JungleMouth-palm-95",
+  "id": "JungleMouth-palm-41",
   "kind": "palm",
   "at": [
    22208.5,
@@ -4101,10 +3453,10 @@
   ],
   "tall": 1.64,
   "wide": 1.48,
-  "turn": 1.92
+  "turn": 4.2
  },
  {
-  "id": "JungleMouth-palm-96",
+  "id": "JungleMouth-palm-42",
   "kind": "palm",
   "at": [
    23495.8,
@@ -4113,10 +3465,10 @@
   ],
   "tall": 1.22,
   "wide": 1.1,
-  "turn": 4.32
+  "turn": 0.32
  },
  {
-  "id": "JungleMouth-fern-97",
+  "id": "JungleMouth-fern-43",
   "kind": "fern",
   "at": [
    21892.1,
@@ -4125,10 +3477,10 @@
   ],
   "tall": 0.83,
   "wide": 0.75,
-  "turn": 0.44
+  "turn": 2.72
  },
  {
-  "id": "JungleMouth-shrub-98",
+  "id": "JungleMouth-shrub-44",
   "kind": "shrub",
   "at": [
    22332.9,
@@ -4137,10 +3489,10 @@
   ],
   "tall": 1.39,
   "wide": 1.25,
-  "turn": 2.84
+  "turn": 5.12
  },
  {
-  "id": "JungleMouth-fern-99",
+  "id": "JungleMouth-fern-45",
   "kind": "fern",
   "at": [
    20679.2,
@@ -4149,10 +3501,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.24
+  "turn": 1.24
  },
  {
-  "id": "JungleMouth-fern-100",
+  "id": "JungleMouth-fern-46",
   "kind": "fern",
   "at": [
    21751.7,
@@ -4161,10 +3513,10 @@
   ],
   "tall": 1.3,
   "wide": 1.17,
-  "turn": 1.36
+  "turn": 3.64
  },
  {
-  "id": "JungleMouth-shrub-101",
+  "id": "JungleMouth-shrub-47",
   "kind": "shrub",
   "at": [
    23371.8,
@@ -4173,10 +3525,10 @@
   ],
   "tall": 1.39,
   "wide": 1.25,
-  "turn": 3.76
+  "turn": 6.04
  },
  {
-  "id": "JungleMouth-fern-102",
+  "id": "JungleMouth-fern-48",
   "kind": "fern",
   "at": [
    22132.0,
@@ -4185,10 +3537,10 @@
   ],
   "tall": 0.77,
   "wide": 0.7,
-  "turn": 6.16
+  "turn": 2.16
  },
  {
-  "id": "JungleMouth-fern-103",
+  "id": "JungleMouth-fern-49",
   "kind": "fern",
   "at": [
    21387.2,
@@ -4197,10 +3549,10 @@
   ],
   "tall": 1.03,
   "wide": 0.93,
-  "turn": 2.28
+  "turn": 4.56
  },
  {
-  "id": "JungleMouth-fern-104",
+  "id": "JungleMouth-fern-50",
   "kind": "fern",
   "at": [
    22681.8,
@@ -4209,10 +3561,10 @@
   ],
   "tall": 1.09,
   "wide": 0.98,
-  "turn": 4.68
+  "turn": 0.68
  },
  {
-  "id": "JungleMouth-fern-105",
+  "id": "JungleMouth-fern-51",
   "kind": "fern",
   "at": [
    20977.2,
@@ -4221,10 +3573,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 0.8
+  "turn": 3.08
  },
  {
-  "id": "JungleMouth-fern-106",
+  "id": "JungleMouth-fern-52",
   "kind": "fern",
   "at": [
    24262.6,
@@ -4233,10 +3585,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.2
+  "turn": 5.48
  },
  {
-  "id": "JungleMouth-leafy-107",
+  "id": "JungleMouth-leafy-53",
   "kind": "leafy",
   "at": [
    23276.9,
@@ -4245,10 +3597,10 @@
   ],
   "tall": 0.99,
   "wide": 0.89,
-  "turn": 5.6
+  "turn": 1.6
  },
  {
-  "id": "JungleMouth-palm-108",
+  "id": "JungleMouth-palm-54",
   "kind": "palm",
   "at": [
    23151.0,
@@ -4257,10 +3609,10 @@
   ],
   "tall": 1.67,
   "wide": 1.5,
-  "turn": 1.72
+  "turn": 4.0
  },
  {
-  "id": "JungleMouth-fern-109",
+  "id": "JungleMouth-fern-55",
   "kind": "fern",
   "at": [
    21497.4,
@@ -4269,10 +3621,10 @@
   ],
   "tall": 0.74,
   "wide": 0.67,
-  "turn": 4.12
+  "turn": 0.12
  },
  {
-  "id": "JungleMouth-shrub-110",
+  "id": "JungleMouth-shrub-56",
   "kind": "shrub",
   "at": [
    20725.8,
@@ -4281,10 +3633,10 @@
   ],
   "tall": 1.18,
   "wide": 1.06,
-  "turn": 0.24
+  "turn": 2.52
  },
  {
-  "id": "JungleMouth-leafy-111",
+  "id": "JungleMouth-leafy-57",
   "kind": "leafy",
   "at": [
    22470.3,
@@ -4293,10 +3645,10 @@
   ],
   "tall": 1.16,
   "wide": 1.04,
-  "turn": 2.64
+  "turn": 4.92
  },
  {
-  "id": "JungleMouth-leafy-112",
+  "id": "JungleMouth-leafy-58",
   "kind": "leafy",
   "at": [
    21420.7,
@@ -4305,10 +3657,10 @@
   ],
   "tall": 0.84,
   "wide": 0.76,
-  "turn": 5.04
+  "turn": 1.04
  },
  {
-  "id": "JungleMouth-leafy-113",
+  "id": "JungleMouth-leafy-59",
   "kind": "leafy",
   "at": [
    21060.1,
@@ -4317,10 +3669,10 @@
   ],
   "tall": 1.38,
   "wide": 1.24,
-  "turn": 1.16
+  "turn": 3.44
  },
  {
-  "id": "JungleMouth-fern-114",
+  "id": "JungleMouth-fern-60",
   "kind": "fern",
   "at": [
    22632.1,
@@ -4329,10 +3681,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.56
+  "turn": 5.84
  },
  {
-  "id": "JungleMouth-fern-115",
+  "id": "JungleMouth-fern-61",
   "kind": "fern",
   "at": [
    21643.4,
@@ -4341,10 +3693,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.96
+  "turn": 1.96
  },
  {
-  "id": "JungleMouth-shrub-116",
+  "id": "JungleMouth-shrub-62",
   "kind": "shrub",
   "at": [
    21218.9,
@@ -4353,10 +3705,10 @@
   ],
   "tall": 1.05,
   "wide": 0.95,
-  "turn": 2.08
+  "turn": 4.36
  },
  {
-  "id": "JungleMouth-fern-117",
+  "id": "JungleMouth-fern-63",
   "kind": "fern",
   "at": [
    22833.2,
@@ -4365,10 +3717,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 4.48
+  "turn": 0.48
  },
  {
-  "id": "JungleMouth-shrub-118",
+  "id": "JungleMouth-shrub-64",
   "kind": "shrub",
   "at": [
    21507.8,
@@ -4377,10 +3729,10 @@
   ],
   "tall": 1.01,
   "wide": 0.9,
-  "turn": 0.6
+  "turn": 2.88
  },
  {
-  "id": "JungleMouth-fern-119",
+  "id": "JungleMouth-fern-65",
   "kind": "fern",
   "at": [
    21591.6,
@@ -4389,10 +3741,10 @@
   ],
   "tall": 0.76,
   "wide": 0.68,
-  "turn": 3.0
+  "turn": 5.28
  },
  {
-  "id": "JungleMouth-fern-120",
+  "id": "JungleMouth-fern-66",
   "kind": "fern",
   "at": [
    22346.0,
@@ -4401,10 +3753,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.4
+  "turn": 1.4
  },
  {
-  "id": "JungleMouth-palm-121",
+  "id": "JungleMouth-palm-67",
   "kind": "palm",
   "at": [
    23583.5,
@@ -4413,10 +3765,10 @@
   ],
   "tall": 1.59,
   "wide": 1.43,
-  "turn": 1.52
+  "turn": 3.8
  },
  {
-  "id": "JungleMouth-fern-122",
+  "id": "JungleMouth-fern-68",
   "kind": "fern",
   "at": [
    23919.2,
@@ -4425,10 +3777,10 @@
   ],
   "tall": 0.99,
   "wide": 0.89,
-  "turn": 3.92
+  "turn": 6.2
  },
  {
-  "id": "JungleMouth-palm-123",
+  "id": "JungleMouth-palm-69",
   "kind": "palm",
   "at": [
    23318.8,
@@ -4437,10 +3789,10 @@
   ],
   "tall": 1.54,
   "wide": 1.39,
-  "turn": 0.04
+  "turn": 2.32
  },
  {
-  "id": "JungleMouth-palm-124",
+  "id": "JungleMouth-palm-70",
   "kind": "palm",
   "at": [
    21005.5,
@@ -4449,10 +3801,10 @@
   ],
   "tall": 1.27,
   "wide": 1.14,
-  "turn": 2.44
+  "turn": 4.72
  },
  {
-  "id": "JungleMouth-leafy-125",
+  "id": "JungleMouth-leafy-71",
   "kind": "leafy",
   "at": [
    20926.3,
@@ -4461,10 +3813,10 @@
   ],
   "tall": 1.65,
   "wide": 1.48,
-  "turn": 4.84
+  "turn": 0.84
  },
  {
-  "id": "JungleMouth-palm-126",
+  "id": "JungleMouth-palm-72",
   "kind": "palm",
   "at": [
    23474.0,
@@ -4473,10 +3825,10 @@
   ],
   "tall": 2.01,
   "wide": 1.81,
-  "turn": 0.96
+  "turn": 3.24
  },
  {
-  "id": "JungleMouth-fern-127",
+  "id": "JungleMouth-fern-73",
   "kind": "fern",
   "at": [
    22707.4,
@@ -4485,10 +3837,10 @@
   ],
   "tall": 0.73,
   "wide": 0.66,
-  "turn": 3.36
+  "turn": 5.64
  },
  {
-  "id": "JungleMouth-fern-128",
+  "id": "JungleMouth-fern-74",
   "kind": "fern",
   "at": [
    23947.7,
@@ -4497,10 +3849,10 @@
   ],
   "tall": 0.9,
   "wide": 0.81,
-  "turn": 5.76
+  "turn": 1.76
  },
  {
-  "id": "JungleMouth-palm-129",
+  "id": "JungleMouth-palm-75",
   "kind": "palm",
   "at": [
    23355.3,
@@ -4509,10 +3861,10 @@
   ],
   "tall": 2.17,
   "wide": 1.96,
-  "turn": 1.88
+  "turn": 4.16
  },
  {
-  "id": "JungleMouth-shrub-130",
+  "id": "JungleMouth-shrub-76",
   "kind": "shrub",
   "at": [
    22188.5,
@@ -4521,10 +3873,10 @@
   ],
   "tall": 1.41,
   "wide": 1.27,
-  "turn": 4.28
+  "turn": 0.28
  },
  {
-  "id": "JungleMouth-fern-131",
+  "id": "JungleMouth-fern-77",
   "kind": "fern",
   "at": [
    22439.0,
@@ -4533,10 +3885,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 0.4
+  "turn": 2.68
  },
  {
-  "id": "JungleMouth-fern-132",
+  "id": "JungleMouth-fern-78",
   "kind": "fern",
   "at": [
    23916.3,
@@ -4545,10 +3897,10 @@
   ],
   "tall": 1.01,
   "wide": 0.91,
-  "turn": 2.8
+  "turn": 5.08
  },
  {
-  "id": "JungleMouth-fern-133",
+  "id": "JungleMouth-fern-79",
   "kind": "fern",
   "at": [
    21307.0,
@@ -4557,10 +3909,10 @@
   ],
   "tall": 0.72,
   "wide": 0.65,
-  "turn": 5.2
+  "turn": 1.2
  },
  {
-  "id": "JungleMouth-fern-134",
+  "id": "JungleMouth-fern-80",
   "kind": "fern",
   "at": [
    23911.4,
@@ -4569,10 +3921,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 1.32
+  "turn": 3.6
  },
  {
-  "id": "JungleMouth-shrub-135",
+  "id": "JungleMouth-shrub-81",
   "kind": "shrub",
   "at": [
    22394.8,
@@ -4581,10 +3933,10 @@
   ],
   "tall": 0.93,
   "wide": 0.84,
-  "turn": 3.72
+  "turn": 6.0
  },
  {
-  "id": "JungleMouth-fern-136",
+  "id": "JungleMouth-fern-82",
   "kind": "fern",
   "at": [
    22682.2,
@@ -4593,10 +3945,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 6.12
+  "turn": 2.12
  },
  {
-  "id": "JungleMouth-palm-137",
+  "id": "JungleMouth-palm-83",
   "kind": "palm",
   "at": [
    23407.4,
@@ -4605,10 +3957,10 @@
   ],
   "tall": 1.28,
   "wide": 1.15,
-  "turn": 2.24
+  "turn": 4.52
  },
  {
-  "id": "JungleMouth-shrub-138",
+  "id": "JungleMouth-shrub-84",
   "kind": "shrub",
   "at": [
    21238.5,
@@ -4617,10 +3969,10 @@
   ],
   "tall": 1.2,
   "wide": 1.08,
-  "turn": 4.64
+  "turn": 0.64
  },
  {
-  "id": "JungleMouth-palm-139",
+  "id": "JungleMouth-palm-85",
   "kind": "palm",
   "at": [
    21654.9,
@@ -4629,10 +3981,10 @@
   ],
   "tall": 1.54,
   "wide": 1.38,
-  "turn": 0.76
+  "turn": 3.04
  },
  {
-  "id": "JungleMouth-fern-140",
+  "id": "JungleMouth-fern-86",
   "kind": "fern",
   "at": [
    20672.4,
@@ -4641,10 +3993,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.16
+  "turn": 5.44
  },
  {
-  "id": "JungleMouth-shrub-141",
+  "id": "JungleMouth-shrub-87",
   "kind": "shrub",
   "at": [
    21960.8,
@@ -4653,10 +4005,10 @@
   ],
   "tall": 1.3,
   "wide": 1.17,
-  "turn": 5.56
+  "turn": 1.56
  },
  {
-  "id": "JungleMouth-palm-142",
+  "id": "JungleMouth-palm-88",
   "kind": "palm",
   "at": [
    24111.5,
@@ -4665,10 +4017,10 @@
   ],
   "tall": 2.23,
   "wide": 2.01,
-  "turn": 1.68
+  "turn": 3.96
  },
  {
-  "id": "JungleMouth-palm-143",
+  "id": "JungleMouth-palm-89",
   "kind": "palm",
   "at": [
    21385.0,
@@ -4677,10 +4029,10 @@
   ],
   "tall": 1.81,
   "wide": 1.63,
-  "turn": 4.08
+  "turn": 0.08
  },
  {
-  "id": "JungleMouth-shrub-144",
+  "id": "JungleMouth-shrub-90",
   "kind": "shrub",
   "at": [
    22699.8,
@@ -4689,10 +4041,10 @@
   ],
   "tall": 1.23,
   "wide": 1.11,
-  "turn": 0.2
+  "turn": 2.48
  },
  {
-  "id": "JungleMouth-fern-145",
+  "id": "JungleMouth-fern-91",
   "kind": "fern",
   "at": [
    22361.7,
@@ -4701,10 +4053,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 2.6
+  "turn": 4.88
  },
  {
-  "id": "JungleMouth-fern-146",
+  "id": "JungleMouth-fern-92",
   "kind": "fern",
   "at": [
    20932.4,
@@ -4713,10 +4065,10 @@
   ],
   "tall": 1.08,
   "wide": 0.97,
-  "turn": 5.0
+  "turn": 1.0
  },
  {
-  "id": "JungleMouth-fern-147",
+  "id": "JungleMouth-fern-93",
   "kind": "fern",
   "at": [
    22862.1,
@@ -4725,10 +4077,10 @@
   ],
   "tall": 0.73,
   "wide": 0.66,
-  "turn": 1.12
+  "turn": 3.4
  },
  {
-  "id": "JungleMouth-shrub-148",
+  "id": "JungleMouth-shrub-94",
   "kind": "shrub",
   "at": [
    21894.2,
@@ -4737,10 +4089,10 @@
   ],
   "tall": 1.41,
   "wide": 1.27,
-  "turn": 3.52
+  "turn": 5.8
  },
  {
-  "id": "JungleMouth-leafy-149",
+  "id": "JungleMouth-leafy-95",
   "kind": "leafy",
   "at": [
    21781.8,
@@ -4749,10 +4101,10 @@
   ],
   "tall": 1.28,
   "wide": 1.15,
-  "turn": 5.92
+  "turn": 1.92
  },
  {
-  "id": "JungleMouth-palm-150",
+  "id": "JungleMouth-palm-96",
   "kind": "palm",
   "at": [
    23551.4,
@@ -4761,10 +4113,10 @@
   ],
   "tall": 2.36,
   "wide": 2.12,
-  "turn": 2.04
+  "turn": 4.32
  },
  {
-  "id": "JungleMouth-leafy-151",
+  "id": "JungleMouth-leafy-97",
   "kind": "leafy",
   "at": [
    22919.3,
@@ -4773,10 +4125,10 @@
   ],
   "tall": 1.45,
   "wide": 1.31,
-  "turn": 4.44
+  "turn": 0.44
  },
  {
-  "id": "JungleMouth-fern-152",
+  "id": "JungleMouth-fern-98",
   "kind": "fern",
   "at": [
    21319.5,
@@ -4785,10 +4137,10 @@
   ],
   "tall": 0.89,
   "wide": 0.8,
-  "turn": 0.56
+  "turn": 2.84
  },
  {
-  "id": "JungleMouth-fern-153",
+  "id": "JungleMouth-fern-99",
   "kind": "fern",
   "at": [
    24287.3,
@@ -4797,10 +4149,10 @@
   ],
   "tall": 1.09,
   "wide": 0.98,
-  "turn": 2.96
+  "turn": 5.24
  },
  {
-  "id": "JungleMouth-fern-154",
+  "id": "JungleMouth-fern-100",
   "kind": "fern",
   "at": [
    22422.6,
@@ -4809,10 +4161,10 @@
   ],
   "tall": 1.2,
   "wide": 1.08,
-  "turn": 5.36
+  "turn": 1.36
  },
  {
-  "id": "JungleMouth-fern-155",
+  "id": "JungleMouth-fern-101",
   "kind": "fern",
   "at": [
    21535.8,
@@ -4821,10 +4173,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 1.48
+  "turn": 3.76
  },
  {
-  "id": "JungleMouth-palm-156",
+  "id": "JungleMouth-palm-102",
   "kind": "palm",
   "at": [
    20892.3,
@@ -4833,10 +4185,10 @@
   ],
   "tall": 1.82,
   "wide": 1.64,
-  "turn": 3.88
+  "turn": 6.16
  },
  {
-  "id": "JungleMouth-palm-157",
+  "id": "JungleMouth-palm-103",
   "kind": "palm",
   "at": [
    20727.6,
@@ -4845,10 +4197,10 @@
   ],
   "tall": 2.1,
   "wide": 1.89,
-  "turn": 6.28
+  "turn": 2.28
  },
  {
-  "id": "JungleMouth-fern-158",
+  "id": "JungleMouth-fern-104",
   "kind": "fern",
   "at": [
    21669.4,
@@ -4857,10 +4209,10 @@
   ],
   "tall": 1.17,
   "wide": 1.06,
-  "turn": 2.4
+  "turn": 4.68
  },
  {
-  "id": "JungleMouth-leafy-159",
+  "id": "JungleMouth-leafy-105",
   "kind": "leafy",
   "at": [
    23656.1,
@@ -4869,10 +4221,10 @@
   ],
   "tall": 1.71,
   "wide": 1.54,
-  "turn": 4.8
+  "turn": 0.8
  },
  {
-  "id": "JungleMouth-fern-160",
+  "id": "JungleMouth-fern-106",
   "kind": "fern",
   "at": [
    20682.9,
@@ -4881,10 +4233,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 0.92
+  "turn": 3.2
  },
  {
-  "id": "JungleMouth-fern-161",
+  "id": "JungleMouth-fern-107",
   "kind": "fern",
   "at": [
    24122.6,
@@ -4893,10 +4245,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.32
+  "turn": 5.6
  },
  {
-  "id": "JungleMouth-shrub-162",
+  "id": "JungleMouth-shrub-108",
   "kind": "shrub",
   "at": [
    21530.6,
@@ -4905,10 +4257,10 @@
   ],
   "tall": 1.44,
   "wide": 1.3,
-  "turn": 5.72
+  "turn": 1.72
  },
  {
-  "id": "JungleMouth-fern-163",
+  "id": "JungleMouth-fern-109",
   "kind": "fern",
   "at": [
    22446.7,
@@ -4917,10 +4269,10 @@
   ],
   "tall": 1.22,
   "wide": 1.1,
-  "turn": 1.84
+  "turn": 4.12
  },
  {
-  "id": "JungleMouth-shrub-164",
+  "id": "JungleMouth-shrub-110",
   "kind": "shrub",
   "at": [
    23442.8,
@@ -4929,10 +4281,10 @@
   ],
   "tall": 1.07,
   "wide": 0.96,
-  "turn": 4.24
+  "turn": 0.24
  },
  {
-  "id": "JungleMouth-shrub-165",
+  "id": "JungleMouth-shrub-111",
   "kind": "shrub",
   "at": [
    20580.1,
@@ -4941,10 +4293,10 @@
   ],
   "tall": 1.41,
   "wide": 1.27,
-  "turn": 0.36
+  "turn": 2.64
  },
  {
-  "id": "JungleMouth-shrub-166",
+  "id": "JungleMouth-shrub-112",
   "kind": "shrub",
   "at": [
    20651.4,
@@ -4953,10 +4305,10 @@
   ],
   "tall": 1.27,
   "wide": 1.14,
-  "turn": 2.76
+  "turn": 5.04
  },
  {
-  "id": "JungleMouth-leafy-167",
+  "id": "JungleMouth-leafy-113",
   "kind": "leafy",
   "at": [
    23799.1,
@@ -4965,10 +4317,10 @@
   ],
   "tall": 1.21,
   "wide": 1.09,
-  "turn": 5.16
+  "turn": 1.16
  },
  {
-  "id": "JungleMouth-palm-168",
+  "id": "JungleMouth-palm-114",
   "kind": "palm",
   "at": [
    21501.6,
@@ -4977,10 +4329,10 @@
   ],
   "tall": 1.89,
   "wide": 1.7,
-  "turn": 1.28
+  "turn": 3.56
  },
  {
-  "id": "JungleMouth-palm-169",
+  "id": "JungleMouth-palm-115",
   "kind": "palm",
   "at": [
    23507.5,
@@ -4989,10 +4341,10 @@
   ],
   "tall": 2.23,
   "wide": 2.0,
-  "turn": 3.68
+  "turn": 5.96
  },
  {
-  "id": "JungleMouth-shrub-170",
+  "id": "JungleMouth-shrub-116",
   "kind": "shrub",
   "at": [
    24098.8,
@@ -5001,10 +4353,10 @@
   ],
   "tall": 0.97,
   "wide": 0.88,
-  "turn": 6.08
+  "turn": 2.08
  },
  {
-  "id": "JungleMouth-leafy-171",
+  "id": "JungleMouth-leafy-117",
   "kind": "leafy",
   "at": [
    21688.4,
@@ -5013,10 +4365,10 @@
   ],
   "tall": 1.66,
   "wide": 1.49,
-  "turn": 2.2
+  "turn": 4.48
  },
  {
-  "id": "JungleMouth-fern-172",
+  "id": "JungleMouth-fern-118",
   "kind": "fern",
   "at": [
    22800.8,
@@ -5025,10 +4377,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 4.6
+  "turn": 0.6
  },
  {
-  "id": "JungleMouth-palm-173",
+  "id": "JungleMouth-palm-119",
   "kind": "palm",
   "at": [
    23999.8,
@@ -5037,10 +4389,10 @@
   ],
   "tall": 1.67,
   "wide": 1.5,
-  "turn": 0.72
+  "turn": 3.0
  },
  {
-  "id": "JungleMouth-fern-174",
+  "id": "JungleMouth-fern-120",
   "kind": "fern",
   "at": [
    20661.4,
@@ -5049,10 +4401,10 @@
   ],
   "tall": 0.84,
   "wide": 0.75,
-  "turn": 3.12
+  "turn": 5.4
  },
  {
-  "id": "JungleMouth-leafy-175",
+  "id": "JungleMouth-leafy-121",
   "kind": "leafy",
   "at": [
    21066.5,
@@ -5061,10 +4413,10 @@
   ],
   "tall": 1.11,
   "wide": 1.0,
-  "turn": 5.52
+  "turn": 1.52
  },
  {
-  "id": "JungleMouth-fern-176",
+  "id": "JungleMouth-fern-122",
   "kind": "fern",
   "at": [
    21545.0,
@@ -5073,10 +4425,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 1.64
+  "turn": 3.92
  },
  {
-  "id": "JungleMouth-leafy-177",
+  "id": "JungleMouth-leafy-123",
   "kind": "leafy",
   "at": [
    21680.3,
@@ -5085,10 +4437,10 @@
   ],
   "tall": 1.14,
   "wide": 1.03,
-  "turn": 4.04
+  "turn": 0.04
  },
  {
-  "id": "JungleMouth-fern-178",
+  "id": "JungleMouth-fern-124",
   "kind": "fern",
   "at": [
    21993.9,
@@ -5097,10 +4449,10 @@
   ],
   "tall": 1.17,
   "wide": 1.05,
-  "turn": 0.16
+  "turn": 2.44
  },
  {
-  "id": "JungleMouth-palm-179",
+  "id": "JungleMouth-palm-125",
   "kind": "palm",
   "at": [
    23884.5,
@@ -5109,10 +4461,10 @@
   ],
   "tall": 1.36,
   "wide": 1.23,
-  "turn": 2.56
+  "turn": 4.84
  },
  {
-  "id": "JungleMouth-fern-180",
+  "id": "JungleMouth-fern-126",
   "kind": "fern",
   "at": [
    20905.8,
@@ -5121,10 +4473,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 4.96
+  "turn": 0.96
  },
  {
-  "id": "JungleMouth-leafy-181",
+  "id": "JungleMouth-leafy-127",
   "kind": "leafy",
   "at": [
    22389.6,
@@ -5133,10 +4485,10 @@
   ],
   "tall": 1.28,
   "wide": 1.15,
-  "turn": 1.08
+  "turn": 3.36
  },
  {
-  "id": "JungleMouth-leafy-182",
+  "id": "JungleMouth-leafy-128",
   "kind": "leafy",
   "at": [
    23219.2,
@@ -5145,10 +4497,10 @@
   ],
   "tall": 1.32,
   "wide": 1.19,
-  "turn": 3.48
+  "turn": 5.76
  },
  {
-  "id": "JungleMouth-palm-183",
+  "id": "JungleMouth-palm-129",
   "kind": "palm",
   "at": [
    23582.5,
@@ -5157,10 +4509,10 @@
   ],
   "tall": 1.71,
   "wide": 1.54,
-  "turn": 5.88
+  "turn": 1.88
  },
  {
-  "id": "JungleMouth-palm-184",
+  "id": "JungleMouth-palm-130",
   "kind": "palm",
   "at": [
    22352.8,
@@ -5169,10 +4521,10 @@
   ],
   "tall": 2.28,
   "wide": 2.05,
-  "turn": 2.0
+  "turn": 4.28
  },
  {
-  "id": "JungleMouth-shrub-185",
+  "id": "JungleMouth-shrub-131",
   "kind": "shrub",
   "at": [
    23655.7,
@@ -5181,10 +4533,10 @@
   ],
   "tall": 1.41,
   "wide": 1.27,
-  "turn": 4.4
+  "turn": 0.4
  },
  {
-  "id": "JungleMouth-leafy-186",
+  "id": "JungleMouth-leafy-132",
   "kind": "leafy",
   "at": [
    22794.7,
@@ -5193,10 +4545,10 @@
   ],
   "tall": 0.94,
   "wide": 0.85,
-  "turn": 0.52
+  "turn": 2.8
  },
  {
-  "id": "JungleMouth-shrub-187",
+  "id": "JungleMouth-shrub-133",
   "kind": "shrub",
   "at": [
    24266.3,
@@ -5205,10 +4557,10 @@
   ],
   "tall": 0.95,
   "wide": 0.85,
-  "turn": 2.92
+  "turn": 5.2
  },
  {
-  "id": "JungleMouth-palm-188",
+  "id": "JungleMouth-palm-134",
   "kind": "palm",
   "at": [
    22208.1,
@@ -5217,10 +4569,10 @@
   ],
   "tall": 1.36,
   "wide": 1.23,
-  "turn": 5.32
+  "turn": 1.32
  },
  {
-  "id": "JungleMouth-leafy-189",
+  "id": "JungleMouth-leafy-135",
   "kind": "leafy",
   "at": [
    20914.8,
@@ -5229,10 +4581,10 @@
   ],
   "tall": 1.31,
   "wide": 1.18,
-  "turn": 1.44
+  "turn": 3.72
  },
  {
-  "id": "JungleMouth-leafy-190",
+  "id": "JungleMouth-leafy-136",
   "kind": "leafy",
   "at": [
    23546.1,
@@ -5241,10 +4593,10 @@
   ],
   "tall": 0.84,
   "wide": 0.75,
-  "turn": 3.84
+  "turn": 6.12
  },
  {
-  "id": "JungleMouth-fern-191",
+  "id": "JungleMouth-fern-137",
   "kind": "fern",
   "at": [
    23894.1,
@@ -5253,10 +4605,10 @@
   ],
   "tall": 0.89,
   "wide": 0.8,
-  "turn": 6.24
+  "turn": 2.24
  },
  {
-  "id": "JungleMouth-palm-192",
+  "id": "JungleMouth-palm-138",
   "kind": "palm",
   "at": [
    21874.8,
@@ -5265,10 +4617,10 @@
   ],
   "tall": 2.34,
   "wide": 2.1,
-  "turn": 2.36
+  "turn": 4.64
  },
  {
-  "id": "JungleMouth-palm-193",
+  "id": "JungleMouth-palm-139",
   "kind": "palm",
   "at": [
    22517.7,
@@ -5277,10 +4629,10 @@
   ],
   "tall": 2.12,
   "wide": 1.9,
-  "turn": 4.76
+  "turn": 0.76
  },
  {
-  "id": "JungleMouth-fern-194",
+  "id": "JungleMouth-fern-140",
   "kind": "fern",
   "at": [
    21682.6,
@@ -5289,10 +4641,10 @@
   ],
   "tall": 1.28,
   "wide": 1.16,
-  "turn": 0.88
+  "turn": 3.16
  },
  {
-  "id": "JungleMouth-fern-195",
+  "id": "JungleMouth-fern-141",
   "kind": "fern",
   "at": [
    21695.2,
@@ -5301,10 +4653,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.28
+  "turn": 5.56
  },
  {
-  "id": "JungleMouth-fern-196",
+  "id": "JungleMouth-fern-142",
   "kind": "fern",
   "at": [
    21083.0,
@@ -5313,10 +4665,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.68
+  "turn": 1.68
  },
  {
-  "id": "JungleMouth-fern-197",
+  "id": "JungleMouth-fern-143",
   "kind": "fern",
   "at": [
    23808.5,
@@ -5325,10 +4677,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 1.8
+  "turn": 4.08
  },
  {
-  "id": "JungleMouth-shrub-198",
+  "id": "JungleMouth-shrub-144",
   "kind": "shrub",
   "at": [
    22389.2,
@@ -5337,10 +4689,10 @@
   ],
   "tall": 1.16,
   "wide": 1.04,
-  "turn": 4.2
+  "turn": 0.2
  },
  {
-  "id": "JungleMouth-shrub-199",
+  "id": "JungleMouth-shrub-145",
   "kind": "shrub",
   "at": [
    21046.5,
@@ -5349,10 +4701,10 @@
   ],
   "tall": 1.1,
   "wide": 0.99,
-  "turn": 0.32
+  "turn": 2.6
  },
  {
-  "id": "JungleMouth-palm-200",
+  "id": "JungleMouth-palm-146",
   "kind": "palm",
   "at": [
    21742.1,
@@ -5361,10 +4713,10 @@
   ],
   "tall": 2.16,
   "wide": 1.95,
-  "turn": 2.72
+  "turn": 5.0
  },
  {
-  "id": "JungleMouth-leafy-201",
+  "id": "JungleMouth-leafy-147",
   "kind": "leafy",
   "at": [
    20637.4,
@@ -5373,10 +4725,10 @@
   ],
   "tall": 1.79,
   "wide": 1.61,
-  "turn": 5.12
+  "turn": 1.12
  },
  {
-  "id": "JungleMouth-palm-202",
+  "id": "JungleMouth-palm-148",
   "kind": "palm",
   "at": [
    22288.2,
@@ -5385,10 +4737,10 @@
   ],
   "tall": 2.34,
   "wide": 2.1,
-  "turn": 1.24
+  "turn": 3.52
  },
  {
-  "id": "JungleMouth-fern-203",
+  "id": "JungleMouth-fern-149",
   "kind": "fern",
   "at": [
    21685.0,
@@ -5397,10 +4749,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 3.64
+  "turn": 5.92
  },
  {
-  "id": "JungleMouth-shrub-204",
+  "id": "JungleMouth-shrub-150",
   "kind": "shrub",
   "at": [
    23879.8,
@@ -5409,10 +4761,10 @@
   ],
   "tall": 0.99,
   "wide": 0.89,
-  "turn": 6.04
+  "turn": 2.04
  },
  {
-  "id": "JungleMouth-fern-205",
+  "id": "JungleMouth-fern-151",
   "kind": "fern",
   "at": [
    22241.1,
@@ -5421,10 +4773,10 @@
   ],
   "tall": 0.81,
   "wide": 0.73,
-  "turn": 2.16
+  "turn": 4.44
  },
  {
-  "id": "JungleMouth-fern-206",
+  "id": "JungleMouth-fern-152",
   "kind": "fern",
   "at": [
    23437.3,
@@ -5433,10 +4785,10 @@
   ],
   "tall": 0.94,
   "wide": 0.85,
-  "turn": 4.56
+  "turn": 0.56
  },
  {
-  "id": "JungleMouth-shrub-207",
+  "id": "JungleMouth-shrub-153",
   "kind": "shrub",
   "at": [
    23279.4,
@@ -5445,10 +4797,10 @@
   ],
   "tall": 1.27,
   "wide": 1.15,
-  "turn": 0.68
+  "turn": 2.96
  },
  {
-  "id": "JungleMouth-leafy-208",
+  "id": "JungleMouth-leafy-154",
   "kind": "leafy",
   "at": [
    23116.7,
@@ -5457,10 +4809,10 @@
   ],
   "tall": 1.38,
   "wide": 1.24,
-  "turn": 3.08
+  "turn": 5.36
  },
  {
-  "id": "JungleMouth-leafy-209",
+  "id": "JungleMouth-leafy-155",
   "kind": "leafy",
   "at": [
    21756.8,
@@ -5469,10 +4821,10 @@
   ],
   "tall": 1.66,
   "wide": 1.5,
-  "turn": 5.48
+  "turn": 1.48
  },
  {
-  "id": "JungleMouth-fern-210",
+  "id": "JungleMouth-fern-156",
   "kind": "fern",
   "at": [
    21497.8,
@@ -5481,10 +4833,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 1.6
+  "turn": 3.88
  },
  {
-  "id": "JungleMouth-shrub-211",
+  "id": "JungleMouth-shrub-157",
   "kind": "shrub",
   "at": [
    21050.8,
@@ -5493,10 +4845,10 @@
   ],
   "tall": 1.4,
   "wide": 1.26,
-  "turn": 4.0
+  "turn": 6.28
  },
  {
-  "id": "JungleMouth-fern-212",
+  "id": "JungleMouth-fern-158",
   "kind": "fern",
   "at": [
    22620.0,
@@ -5505,10 +4857,10 @@
   ],
   "tall": 1.07,
   "wide": 0.96,
-  "turn": 0.12
+  "turn": 2.4
  },
  {
-  "id": "JungleMouth-fern-213",
+  "id": "JungleMouth-fern-159",
   "kind": "fern",
   "at": [
    24236.6,
@@ -5517,10 +4869,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 2.52
+  "turn": 4.8
  },
  {
-  "id": "JungleMouth-shrub-214",
+  "id": "JungleMouth-shrub-160",
   "kind": "shrub",
   "at": [
    21857.2,
@@ -5529,10 +4881,10 @@
   ],
   "tall": 1.44,
   "wide": 1.3,
-  "turn": 4.92
+  "turn": 0.92
  },
  {
-  "id": "JungleMouth-palm-215",
+  "id": "JungleMouth-palm-161",
   "kind": "palm",
   "at": [
    24011.3,
@@ -5541,10 +4893,10 @@
   ],
   "tall": 1.49,
   "wide": 1.34,
-  "turn": 1.04
+  "turn": 3.32
  },
  {
-  "id": "JungleMouth-shrub-216",
+  "id": "JungleMouth-shrub-162",
   "kind": "shrub",
   "at": [
    23887.8,
@@ -5553,10 +4905,10 @@
   ],
   "tall": 0.98,
   "wide": 0.88,
-  "turn": 3.44
+  "turn": 5.72
  },
  {
-  "id": "JungleMouth-fern-217",
+  "id": "JungleMouth-fern-163",
   "kind": "fern",
   "at": [
    21542.5,
@@ -5565,10 +4917,10 @@
   ],
   "tall": 1.0,
   "wide": 0.9,
-  "turn": 5.84
+  "turn": 1.84
  },
  {
-  "id": "JungleMouth-shrub-218",
+  "id": "JungleMouth-shrub-164",
   "kind": "shrub",
   "at": [
    21888.6,
@@ -5577,10 +4929,10 @@
   ],
   "tall": 1.16,
   "wide": 1.04,
-  "turn": 1.96
+  "turn": 4.24
  },
  {
-  "id": "JungleMouth-shrub-219",
+  "id": "JungleMouth-shrub-165",
   "kind": "shrub",
   "at": [
    23523.3,
@@ -5589,6 +4941,630 @@
   ],
   "tall": 1.4,
   "wide": 1.26,
-  "turn": 4.36
+  "turn": 0.36
+ },
+ {
+  "id": "JungleMouth-fern-166",
+  "kind": "fern",
+  "at": [
+   23235.7,
+   21748.6,
+   4.4
+  ],
+  "tall": 0.93,
+  "wide": 0.84,
+  "turn": 2.76
+ },
+ {
+  "id": "JungleMouth-palm-167",
+  "kind": "palm",
+  "at": [
+   24173.0,
+   21511.6,
+   6.9
+  ],
+  "tall": 1.65,
+  "wide": 1.48,
+  "turn": 5.16
+ },
+ {
+  "id": "JungleMouth-shrub-168",
+  "kind": "shrub",
+  "at": [
+   21229.5,
+   22943.8,
+   -299.9
+  ],
+  "tall": 0.87,
+  "wide": 0.79,
+  "turn": 1.28
+ },
+ {
+  "id": "JungleMouth-shrub-169",
+  "kind": "shrub",
+  "at": [
+   23280.4,
+   22558.7,
+   35.1
+  ],
+  "tall": 1.06,
+  "wide": 0.95,
+  "turn": 3.68
+ },
+ {
+  "id": "JungleMouth-palm-170",
+  "kind": "palm",
+  "at": [
+   20795.0,
+   24153.7,
+   -2.7
+  ],
+  "tall": 1.66,
+  "wide": 1.49,
+  "turn": 6.08
+ },
+ {
+  "id": "JungleMouth-fern-171",
+  "kind": "fern",
+  "at": [
+   22477.0,
+   23638.7,
+   11.4
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 2.2
+ },
+ {
+  "id": "JungleMouth-shrub-172",
+  "kind": "shrub",
+  "at": [
+   22333.6,
+   22541.6,
+   18.0
+  ],
+  "tall": 0.88,
+  "wide": 0.79,
+  "turn": 4.6
+ },
+ {
+  "id": "JungleMouth-palm-173",
+  "kind": "palm",
+  "at": [
+   21023.7,
+   21741.5,
+   -6.7
+  ],
+  "tall": 2.38,
+  "wide": 2.14,
+  "turn": 0.72
+ },
+ {
+  "id": "JungleMouth-fern-174",
+  "kind": "fern",
+  "at": [
+   22190.0,
+   22212.5,
+   -19.5
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 3.12
+ },
+ {
+  "id": "JungleMouth-fern-175",
+  "kind": "fern",
+  "at": [
+   23059.1,
+   22443.8,
+   38.5
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 5.52
+ },
+ {
+  "id": "JungleMouth-fern-176",
+  "kind": "fern",
+  "at": [
+   20683.6,
+   22430.0,
+   -15.5
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 1.64
+ },
+ {
+  "id": "JungleMouth-palm-177",
+  "kind": "palm",
+  "at": [
+   22494.6,
+   21675.1,
+   -44.7
+  ],
+  "tall": 1.49,
+  "wide": 1.34,
+  "turn": 4.04
+ },
+ {
+  "id": "JungleMouth-leafy-178",
+  "kind": "leafy",
+  "at": [
+   21785.5,
+   22889.4,
+   -37.3
+  ],
+  "tall": 1.76,
+  "wide": 1.58,
+  "turn": 0.16
+ },
+ {
+  "id": "JungleMouth-fern-179",
+  "kind": "fern",
+  "at": [
+   23463.2,
+   22128.7,
+   21.3
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 2.56
+ },
+ {
+  "id": "JungleMouth-palm-180",
+  "kind": "palm",
+  "at": [
+   21822.2,
+   23558.0,
+   6.1
+  ],
+  "tall": 1.26,
+  "wide": 1.14,
+  "turn": 4.96
+ },
+ {
+  "id": "JungleMouth-fern-181",
+  "kind": "fern",
+  "at": [
+   20955.3,
+   23317.1,
+   -6.0
+  ],
+  "tall": 1.06,
+  "wide": 0.95,
+  "turn": 1.08
+ },
+ {
+  "id": "JungleMouth-shrub-182",
+  "kind": "shrub",
+  "at": [
+   21452.3,
+   22394.5,
+   -329.7
+  ],
+  "tall": 1.43,
+  "wide": 1.28,
+  "turn": 3.48
+ },
+ {
+  "id": "JungleMouth-fern-183",
+  "kind": "fern",
+  "at": [
+   21836.5,
+   21505.6,
+   -1.5
+  ],
+  "tall": 0.71,
+  "wide": 0.64,
+  "turn": 5.88
+ },
+ {
+  "id": "JungleMouth-palm-184",
+  "kind": "palm",
+  "at": [
+   21451.7,
+   22017.6,
+   -8.3
+  ],
+  "tall": 2.15,
+  "wide": 1.94,
+  "turn": 2.0
+ },
+ {
+  "id": "JungleMouth-palm-185",
+  "kind": "palm",
+  "at": [
+   22886.5,
+   23731.2,
+   -4.3
+  ],
+  "tall": 1.27,
+  "wide": 1.14,
+  "turn": 4.4
+ },
+ {
+  "id": "JungleMouth-palm-186",
+  "kind": "palm",
+  "at": [
+   22187.8,
+   23127.9,
+   39.3
+  ],
+  "tall": 1.32,
+  "wide": 1.19,
+  "turn": 0.52
+ },
+ {
+  "id": "JungleMouth-palm-187",
+  "kind": "palm",
+  "at": [
+   22375.6,
+   22337.2,
+   -9.0
+  ],
+  "tall": 2.3,
+  "wide": 2.07,
+  "turn": 2.92
+ },
+ {
+  "id": "JungleMouth-fern-188",
+  "kind": "fern",
+  "at": [
+   23719.1,
+   22816.8,
+   -9.9
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 5.32
+ },
+ {
+  "id": "JungleMouth-shrub-189",
+  "kind": "shrub",
+  "at": [
+   21577.4,
+   24066.9,
+   29.6
+  ],
+  "tall": 1.14,
+  "wide": 1.02,
+  "turn": 1.44
+ },
+ {
+  "id": "JungleMouth-fern-190",
+  "kind": "fern",
+  "at": [
+   21887.5,
+   23059.0,
+   -7.4
+  ],
+  "tall": 1.3,
+  "wide": 1.17,
+  "turn": 3.84
+ },
+ {
+  "id": "JungleMouth-fern-191",
+  "kind": "fern",
+  "at": [
+   21750.0,
+   22547.6,
+   -250.9
+  ],
+  "tall": 0.97,
+  "wide": 0.87,
+  "turn": 6.24
+ },
+ {
+  "id": "JungleMouth-leafy-192",
+  "kind": "leafy",
+  "at": [
+   21522.3,
+   21490.5,
+   13.2
+  ],
+  "tall": 1.6,
+  "wide": 1.44,
+  "turn": 2.36
+ },
+ {
+  "id": "JungleMouth-shrub-193",
+  "kind": "shrub",
+  "at": [
+   20681.7,
+   23746.9,
+   -0.1
+  ],
+  "tall": 1.4,
+  "wide": 1.26,
+  "turn": 4.76
+ },
+ {
+  "id": "JungleMouth-palm-194",
+  "kind": "palm",
+  "at": [
+   22437.7,
+   22403.6,
+   -0.5
+  ],
+  "tall": 1.68,
+  "wide": 1.51,
+  "turn": 0.88
+ },
+ {
+  "id": "JungleMouth-shrub-195",
+  "kind": "shrub",
+  "at": [
+   24206.4,
+   22408.5,
+   10.8
+  ],
+  "tall": 1.28,
+  "wide": 1.15,
+  "turn": 3.28
+ },
+ {
+  "id": "JungleMouth-shrub-196",
+  "kind": "shrub",
+  "at": [
+   24134.7,
+   24207.4,
+   -10.6
+  ],
+  "tall": 1.45,
+  "wide": 1.31,
+  "turn": 5.68
+ },
+ {
+  "id": "JungleMouth-fern-197",
+  "kind": "fern",
+  "at": [
+   21682.4,
+   22656.6,
+   -302.1
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 1.8
+ },
+ {
+  "id": "JungleMouth-leafy-198",
+  "kind": "leafy",
+  "at": [
+   22148.8,
+   21900.4,
+   -24.0
+  ],
+  "tall": 1.9,
+  "wide": 1.71,
+  "turn": 4.2
+ },
+ {
+  "id": "JungleMouth-palm-199",
+  "kind": "palm",
+  "at": [
+   21181.4,
+   22088.9,
+   -9.7
+  ],
+  "tall": 1.82,
+  "wide": 1.64,
+  "turn": 0.32
+ },
+ {
+  "id": "JungleMouth-fern-200",
+  "kind": "fern",
+  "at": [
+   22696.4,
+   21801.4,
+   -34.4
+  ],
+  "tall": 0.89,
+  "wide": 0.8,
+  "turn": 2.72
+ },
+ {
+  "id": "JungleMouth-palm-201",
+  "kind": "palm",
+  "at": [
+   22175.8,
+   24039.3,
+   0.9
+  ],
+  "tall": 1.65,
+  "wide": 1.48,
+  "turn": 5.12
+ },
+ {
+  "id": "JungleMouth-palm-202",
+  "kind": "palm",
+  "at": [
+   21588.4,
+   22347.2,
+   -258.0
+  ],
+  "tall": 1.64,
+  "wide": 1.47,
+  "turn": 1.24
+ },
+ {
+  "id": "JungleMouth-fern-203",
+  "kind": "fern",
+  "at": [
+   21099.5,
+   22983.2,
+   -123.9
+  ],
+  "tall": 0.93,
+  "wide": 0.84,
+  "turn": 3.64
+ },
+ {
+  "id": "JungleMouth-shrub-204",
+  "kind": "shrub",
+  "at": [
+   23875.5,
+   21681.9,
+   27.5
+  ],
+  "tall": 0.98,
+  "wide": 0.89,
+  "turn": 6.04
+ },
+ {
+  "id": "JungleMouth-shrub-205",
+  "kind": "shrub",
+  "at": [
+   21492.1,
+   24138.7,
+   35.0
+  ],
+  "tall": 0.94,
+  "wide": 0.84,
+  "turn": 2.16
+ },
+ {
+  "id": "JungleMouth-fern-206",
+  "kind": "fern",
+  "at": [
+   24172.5,
+   22401.0,
+   10.3
+  ],
+  "tall": 1.1,
+  "wide": 0.99,
+  "turn": 4.56
+ },
+ {
+  "id": "JungleMouth-leafy-207",
+  "kind": "leafy",
+  "at": [
+   23531.1,
+   23820.3,
+   -8.4
+  ],
+  "tall": 1.54,
+  "wide": 1.39,
+  "turn": 0.68
+ },
+ {
+  "id": "JungleMouth-fern-208",
+  "kind": "fern",
+  "at": [
+   22046.3,
+   21864.6,
+   -20.6
+  ],
+  "tall": 0.83,
+  "wide": 0.75,
+  "turn": 3.08
+ },
+ {
+  "id": "JungleMouth-fern-209",
+  "kind": "fern",
+  "at": [
+   21062.5,
+   23098.9,
+   -14.6
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 5.48
+ },
+ {
+  "id": "JungleMouth-fern-210",
+  "kind": "fern",
+  "at": [
+   21682.0,
+   22494.4,
+   -283.7
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 1.6
+ },
+ {
+  "id": "JungleMouth-leafy-211",
+  "kind": "leafy",
+  "at": [
+   21269.1,
+   23898.0,
+   20.3
+  ],
+  "tall": 1.17,
+  "wide": 1.05,
+  "turn": 4.0
+ },
+ {
+  "id": "JungleMouth-palm-212",
+  "kind": "palm",
+  "at": [
+   20989.9,
+   21566.7,
+   -1.5
+  ],
+  "tall": 2.34,
+  "wide": 2.11,
+  "turn": 0.12
+ },
+ {
+  "id": "JungleMouth-fern-213",
+  "kind": "fern",
+  "at": [
+   21648.7,
+   22351.4,
+   -224.3
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 2.52
+ },
+ {
+  "id": "JungleMouth-fern-214",
+  "kind": "fern",
+  "at": [
+   21772.0,
+   21831.7,
+   -0.4
+  ],
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 4.92
+ },
+ {
+  "id": "JungleMouth-leafy-215",
+  "kind": "leafy",
+  "at": [
+   23244.5,
+   22503.3,
+   28.6
+  ],
+  "tall": 1.62,
+  "wide": 1.46,
+  "turn": 1.04
+ },
+ {
+  "id": "JungleMouth-leafy-216",
+  "kind": "leafy",
+  "at": [
+   23833.7,
+   23592.8,
+   -19.0
+  ],
+  "tall": 1.62,
+  "wide": 1.46,
+  "turn": 3.44
+ },
+ {
+  "id": "JungleMouth-palm-217",
+  "kind": "palm",
+  "at": [
+   22941.2,
+   23975.6,
+   -18.7
+  ],
+  "tall": 1.22,
+  "wide": 1.1,
+  "turn": 5.84
  }
 ]

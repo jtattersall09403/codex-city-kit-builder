@@ -372,6 +372,18 @@ def lamppost(M, at, R, h=2.7, stock=CHARRED, way=0.):
     return a+c*.62-Z*.30
 
 
+def shade(M, k, only=None):
+    """The same mesh with its colours multiplied: a room's old wood is darker and warmer than a cliff's. only: these sheets."""
+    N = mesh.Mesh()
+    for m, (P, UV, C, Nn) in M.merged().items():
+        N.tris(m, P, UV, np.clip(C*(np.asarray(k, float) if only is None or m in only else 1.), 0, 1), Nn)
+    N.boxes, N.hulls = list(M.boxes), list(M.hulls)
+    for a in ("door", "top", "L"):
+        if hasattr(M, a):
+            setattr(N, a, getattr(M, a))
+    return N
+
+
 def portal(w=2.2, h=2.5, seed="portal", deep=1.6):
     """An old mine mouth kept as a shrine: two burnt sets, iron hung from the cap on chains, hand-prints of red clay on the posts, a rail for what is laid there. The way in lies along +y."""
     R, M = rand(seed), mesh.Mesh()
@@ -485,7 +497,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
                 continue
             o = np.cross(G[4, n//2+1]-G[4, n//2], G[5, n//2]-G[4, n//2])@(T@np.array([0, 0, sg]))
             t = np.linspace(0, 1, k)[:, None]
-            col = (.66+.42*t)*(.74+.34*ribs[None]) if off == 0 else (1.12-.10*t)*(.90+.12*ribs[None])
+            col = (.66+.42*t)*(.74+.34*ribs[None]) if off == 0 else ((1.12-.10*t)*(.90+.12*ribs[None]) if not inside else (.42+.34*t)*(.50+.55*ribs[None]))
             UV = np.array([[(j/(n-1)*2.4*w/6, 1-(v0+(v1-v0)*i/(k-1))) for j in range(n)] for i in range(k)])
             M.grid(SHELL, G, UV, np.repeat(col[..., None], 3, 2), True, flip=o < 0)
         a, b = G2
@@ -545,9 +557,19 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
                 a, b = at(i*st)*1.02, at((i+1)*st)*1.02
                 q = [a, b, b+Z*(under(*at((i+1)*st)[:2])+.1), a+Z*(under(*at(i*st)[:2])+.1)]
                 M.quad(DRIFT, *(q if np.cross(b-a, Z)@(a+np.array([0, L*.42, 0])) < 0 else q[::-1]), [(0, .6)]*4, .16)
-        for k_ in (-1, 1):                                            # planks over the two corners that the shell leaves open at its hinge
-            for i, y_ in enumerate(np.arange(.35, -w*.52, -.25)):
-                bar(M, (0, y_, head+.62-y_*.36), (k_*w*.55, y_, head+.30-y_*.30), .245, .05, R, BLEACHED, col=.6)
+        E, Y_ = top[1].reshape(-1, 3), np.arange(.45, -w*.62, -.35)    # boards over the two corners that the shell leaves open at its hinge
+        for k_ in (-1, 1):
+            S = []
+            for y_ in Y_:
+                near = E[(np.abs(E[:, 1]-y_) < .35) & (E[:, 0]*k_ > -.1)]
+                j = np.abs(near[:, 0]).argmax() if len(near) else None
+                x_, z_ = (abs(near[j, 0]), near[j, 2]) if j is not None else (0., head)
+                S.append([(k_*min(max(0., x_-.3), w*.6), y_, z_+.10), (k_*w*.62, y_, max(z_+.02, head+.25))])
+            G = np.array(S)
+            r0_, r1_ = BLEACHED.rows["board1"]
+            for i in range(len(G)-1):
+                q = [G[i, 0], G[i, 1], G[i+1, 1], G[i+1, 0]]
+                M.quad(DRIFT, *(q if np.cross(q[1]-q[0], q[3]-q[0])[2] < 0 else q[::-1]), [(i*.31, 1-r0_), (i*.31+.8, 1-r0_), (i*.31+.8, 1-r1_), (i*.31, 1-r1_)], .55)
     if front:
         f = at(mid)
         t = unit(at(mid+.3)-at(mid-.3))
@@ -785,7 +807,7 @@ def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=6):
         L = R.uniform(*long)+(z-p[2])
         tube(M, REED.mat, [(p[0], p[1], z+.05), (p[0], p[1], z-L)], .007, 3, tile=1.)
         for j in range(per):
-            earshell(M, (p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05), R.uniform(.09, .15), R)
+            earshell(M, (p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05), R.uniform(.075, .12), R)
 
 
 def chartshell(M, at, yaw, R, w=1.7, cradle=True):
@@ -870,7 +892,7 @@ def bunk(L=2.1, w=.98, h=1.36, R=None, seed="bunk", head=2.05):
     r0, r1 = REED.rows["cane"]
     M.grid(REED.mat, B, np.array([[(j*.25, 1-(r0+.01+(r1-r0-.02)*i/6)) for j in range(B.shape[1])] for i in range(7)]), np.array([.95, .55, .42]), True, flip=np.cross(B[1, 1]-B[1, 0], B[2, 0]-B[1, 0])[2] < 0)
     tube(M, DRIFT, [(-L/2, -w/2-.03, head+.10), (L/2, -w/2-.03, head+.10)], .022, 6)
-    hidedrop(M, (L/2-.62, -w/2-.05, head+.09), (L/2-.05, -w/2-.05, head+.09), head-.35, 1, R, np.array([.92, .84, .70]), 5)
+    hidedrop(M, (-L/2+.05, -w/2-.05, head+.09), (-L/2+.55, -w/2-.05, head+.09), head-.35, 1, R, np.array([.92, .84, .70]), 5)
     for q in (-1, 1):
         M.hull([(q*L/2+dx, -w/2+dy, z) for dx in (-.06, .06) for dy in (-.06, .06) for z in (0, head)])
     M.solid((0, 0, h+.05), (L, w, .22))
@@ -976,16 +998,17 @@ def wing(L=11., seed="wing", side=1):
     tube(M, DRIFT, arm, np.linspace(.17, .06, 14), 7)
     solid_bar(M, arm[0], arm[4], .3)
     down = lambda t: unit(np.array([.06+1.55*t**1.7, 0, -1.]))
-    for row, (long, w, z, kinds, step) in enumerate(((.46, .62, .0, (0, 0, 6, 3), 36), (.29, .52, -.09, (3, 5, 0, 1), 32), (.16, .42, -.16, (1, 2, 5, 7), 30))):
-        for i in range(step):
+    for row, (long, w, z, kinds, step) in enumerate(((.50, .60, .0, (0, 6, 3, 0, 6), 40), (.30, .50, -.10, (5, 3, 1, 5), 38), (.17, .40, -.18, (1, 2, 7, 1, 2), 36))):
+        for i in range(step):                                         # whole feathers, each over the next like slates; the hand's spread out at the tip
             t = (i+.5)/step
             p = np.array([np.interp(t, np.linspace(0, 1, 14), arm[:, k]) for k in range(3)])
-            f = L*long*(.55+.45*math.sin(math.pi*min(1, t*1.05+.12))**.5)*(1.15 if t > .85 and not row else 1.)*R.uniform(.92, 1.06)
-            tip = p+down(t)*f+np.array([0, z-.25*f*.3, 0])
-            for k in range(2):
-                a, e = p+np.array([0, z, -.02])+(tip-p)*(.0 if k == 0 else .45), p+np.array([0, z, 0])+(tip-p)*(.62 if k == 0 else 1.)
-                e[1] += R.uniform(-.05, .05)
-                card(M, FEATHER, a-(w*L/11*.62, 0, 0), a+(w*L/11*.62, 0, 0), e-a, (R.choice(kinds)/8+.004, .01, R.choice(kinds)*0+1/8, .70) if False else _quill(R.choice(kinds)), R.uniform(.72, 1.1)*(1. if k else .85), .05)
+            f = L*long*(.50+.50*math.sin(math.pi*min(1, t*.82+.16))**.6)*(1.10 if t > .82 and not row else 1.)*R.uniform(.93, 1.05)
+            d = down(t)
+            e = p+d*f+np.array([0, z-.10*f, 0])
+            s = unit(np.cross(d, (0, 1., 0)))*w*L/11*.62*(1.1-.35*t)
+            q = _quill(kinds[(i*3+i//4) % len(kinds)])
+            a = p+np.array([0, z-.012*(i % 2), .02])
+            card(M, FEATHER, a-s, a+s, e-a, q, R.uniform(.74, 1.), .07)
     for t in (.22, .42, .62, .80, .93):
         p = np.array([np.interp(t, np.linspace(0, 1, 14), arm[:, k]) for k in range(3)])
         tube(M, DRIFT, np.array([p+(0, .10, .2), p+down(t)*L*.30+(0, .10, 0)]), [.05, .025], 5)

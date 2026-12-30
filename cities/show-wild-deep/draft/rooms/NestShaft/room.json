@@ -278,19 +278,37 @@
    "kind": "daylight",
    "id": "sun",
    "at": [
-    3.2,
+    1.6,
     2.6,
-    15.6
+    13.6
    ],
-   "radius": 11.0,
-   "strength": 6.0,
+   "radius": 13.0,
+   "strength": 11.0,
    "colour": [
     1.0,
-    0.88,
-    0.66
+    0.84,
+    0.58
    ],
    "shadow": true,
    "fixture": "the sun on the north-east wall"
+  },
+  {
+   "kind": "daylight",
+   "id": "sun-low",
+   "at": [
+    -3.4,
+    2.4,
+    5.4
+   ],
+   "radius": 6.5,
+   "strength": 6.0,
+   "colour": [
+    1.0,
+    0.84,
+    0.56
+   ],
+   "shadow": false,
+   "fixture": "the sun where it reaches the first turn"
   },
   {
    "kind": "daylight",
@@ -404,15 +422,15 @@
   "from the foot": [
    [
     0.6,
-    -4.9,
+    -5.2,
     1.9
    ],
    [
     -0.6,
     3.4,
-    9.5
+    7.6
    ],
-   14
+   12
   ],
   "from the second turn": [
    [

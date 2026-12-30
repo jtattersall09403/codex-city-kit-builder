@@ -33,7 +33,7 @@ def jungle():
 
 
 def lime():
-    return cliff.face(Face(scans=(("marble_cliff_05", 1.), ("cliff_side", .45)), ramp=((.110, .080, .046), (.40, .335, .235), (.62, .56, .44)), contrast=.8, beds=6, bed=.5, runs=.5, run=(.13, .10, .06), lichen=(((.12, .13, .05), .16, 6), ((.34, .22, .10), .14, 9)), shine=.25, metres=4.5, seed=151, depth=.8))
+    return cliff.face(Face(scans=(("marble_cliff_05", 1.), ("cliff_side", .45)), ramp=((.170, .128, .080), (.56, .485, .365), (.80, .745, .62)), contrast=.8, beds=6, bed=.5, runs=.5, run=(.13, .10, .06), lichen=(((.12, .13, .05), .16, 6), ((.34, .22, .10), .14, 9)), shine=.25, metres=4.5, seed=151, depth=.8))
 
 
 def sea():
@@ -135,11 +135,11 @@ def glass():
     q = _ridges(243)
     chips, own = _cells(241, 60, .04)
     r = np.sqrt(np.clip(1-chips, 0, 1))
-    chip = (own > .80)*ease(chips, .02, .25)
+    chip = (own > .955)*ease(chips, .02, .25)
     h = .040*q*(1-.8*chip)+.004*np.sin(r*46)*chip
     c = mix(_srgb(7, 6, 8), _srgb(36, 33, 36), ease(q, .2, 1.1))
-    c = mix(c, _srgb(70, 16, 14), .35*ease(noise(242, 2, 12, 1.4), .7, 2.)[..., None])
-    c = mix(c, _srgb(92, 96, 104), .45*(chip*(.5+.5*np.sin(r*46)))[..., None])
+    c = mix(c, _srgb(70, 16, 14), .10*ease(noise(242, 2, 12, 1.4), .7, 2.)[..., None])
+    c = mix(c, _srgb(62, 62, 68), .30*(chip*(.5+.5*np.sin(r*46)))[..., None])
     return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.40+.45*chip+.16*ease(q, .7, 1.), 0, .95).astype("f4"), 2.
 
 
@@ -149,7 +149,7 @@ def thin():
     d = np.hypot(X-.5, Y-.5)*2/(1+.10*np.sin(3*a+1)+.06*np.sin(5*a))+.05*noise(391, 2, 14, 1.5, 2.)
     q = _ridges(393, 6, .3)
     web = np.exp(-(_cells(392, 26, .05)[0]/.035)**1.3)
-    k = ease(1-d, .06, .95)*(1-.42*(1-q.clip(0, 1)))
+    k = ease(1-d, .06, .95)*(1-.22*(1-q.clip(0, 1)))
     g = _srgb(130, 6, 14)*ease(k, .0, .40)[..., None]*.42+_srgb(214, 30, 10)*ease(k, .32, .85)[..., None]*.30+_srgb(255, 140, 40)*ease(k, .70, 1.)[..., None]*.26
     g = g*(1-.55*web)[..., None]+_srgb(255, 60, 30)*(.05*web*ease(k, .1, .6))[..., None]
     c = mix(_srgb(12, 10, 13), _srgb(120, 24, 20), ease(k, 0, .7)[..., None])
@@ -165,7 +165,7 @@ def crack():
     k = 1-d/np.maximum(w, .03)
     fire = ease(k, .0, .85)
     lip = ease(1-d/(w+.17+.05*n1), .0, .35)
-    g = _srgb(160, 12, 0)*ease(k, -.60, .1)[..., None]*.22+_srgb(255, 62, 2)*ease(k, -.05, .45)[..., None]*.42+_srgb(255, 176, 40)*ease(k, .48, .98)[..., None]*.55
+    g = _srgb(160, 12, 0)*ease(k, -.60, .1)[..., None]*.16+_srgb(255, 74, 0)*ease(k, -.05, .45)[..., None]*.24+_srgb(255, 176, 26)*ease(k, .50, .98)[..., None]*.26
     c = mix(_srgb(20, 15, 13), _srgb(86, 34, 18), ease(k, -.7, .1)[..., None])*(1+.25*n2)[..., None].clip(.4, 1.6)
     return np.clip(c, 0, 1).astype("f4"), (-.03*fire+.006*n1).astype("f4"), np.full((N, N), .2, "f4"), 2., np.clip(lip*1.6, 0, 1).astype("f4"), np.clip(g, 0, 1).astype("f4")
 
@@ -195,7 +195,7 @@ def ear():
     lip = ease(r, .86, .98)[..., None]
     pearl = mix(pearl, _srgb(214, 190, 170), .6*lip)
     c = np.where((X < .5)[..., None], out, pearl)
-    return c.astype("f4"), np.where(X < .5, .008*rib+.005*fan, .002*np.sin(p)).astype("f4"), np.where(X < .5, .2, .9).astype("f4"), 1., al.astype("f4")
+    return c.astype("f4"), np.where(X < .5, .003*rib+.002*fan, .0005*np.sin(p)).astype("f4"), np.where(X < .5, .2, .9).astype("f4"), 1., al.astype("f4")
 
 
 def paintwood():
@@ -259,7 +259,7 @@ def net():
         half = w*np.clip(np.sin(np.pi*np.clip(y/L*.93+.05, 0, 1)), 0, 1)**.4*(1+.18*np.sin(y*46+ph))
         d = np.abs(X-cx)
         m = (d < half) & (y > .0) & (y < L)
-        t = mix(_srgb(46, 38, 16), _srgb(124, 108, 48), (.35+.4*g.random()+.4*(1-d/np.maximum(half, 1e-3))).clip(0, 1))
+        t = mix(_srgb(30, 26, 14), _srgb(86, 76, 40), (.35+.4*g.random()+.4*(1-d/np.maximum(half, 1e-3))).clip(0, 1))
         K[m], A[m] = t[m], True
     low = Y > .5
     return np.where(low[..., None], K, c).astype("f4"), np.where(low, .003*noise(444, 8, 80), h).astype("f4"), np.full((N, N), .3, "f4"), 1., np.where(low, A, al).astype("f4")
@@ -298,6 +298,70 @@ def chart():
     red = ((np.sin(X*7)+np.cos(Y*5)) > .8)[..., None]
     c = mix(np.clip(pearl, 0, 1), np.where(red, _srgb(120, 40, 24), _srgb(28, 26, 34)), np.clip(ink, 0, 1)*.92)
     return c.astype("f4"), (.0012*n-.002*ink).astype("f4"), np.clip(.8-.5*ink, 0, 1).astype("f4"), 1.
+
+
+def crust():
+    """Lime laid over things by dripping water: smooth, ivory, faintly rippled, with grains and small basins; ochre only where it pooled."""
+    n1, n2, n3 = noise(461, 2, 14, 1.5), noise(462, 20, 160, 1.), noise(463, 80, 420, .7)
+    rip = np.sin((Y*34+.9*n1)*np.pi*2)*ease(n1, -1.2, .6)
+    pit = ease(noise(464, 14, 60, 1.), 1.1, 1.9)
+    c = mix(_srgb(186, 172, 146), _srgb(226, 216, 194), (.55+.20*n1+.10*rip+.08*n2).clip(0, 1))
+    c = mix(c, _srgb(178, 142, 98), .32*ease(noise(465, 2, 16, 1.4), .6, 1.7)[..., None])*(1-.22*pit)[..., None]
+    return c.astype("f4"), (.0016*rip+.0006*n2-.003*pit).astype("f4"), np.clip(.55+.12*n1, .2, .9).astype("f4"), 2.4
+
+
+def egg():
+    """A storm beast's egg unrolled from its tip (top) to its foot: a hide of plates that shrink towards both ends, dark slate; thin veins under it that fork from the foot upward, the only thing brightly lit,
+    and a dull glow low down with something curled in it. Right half: the same egg dead, dull black, dented and cracked."""
+    from scipy.spatial import cKDTree
+    g = np.random.default_rng(471)
+    u, v = X*2 % 1, Y
+    rad = np.sqrt(np.clip(1-(2*v-1)**2, .02, 1))                    # how wide the egg is here: plates are laid by true size
+    P = []
+    y = .015
+    while y < .99:
+        r_ = float(np.sqrt(max(.03, 1-(2*y-1)**2)))
+        n = max(4, int(11*r_))
+        o = g.random()
+        P += [((i+o)/n+g.normal(0, .010), y+g.normal(0, .006), r_) for i in range(n)]
+        y += .052*(.55+.45*r_)
+    P = np.array(P)
+    Q = np.concatenate([np.column_stack((((P[:, 0]+k)-.5)*P[:, 2]*1.5, P[:, 1]*1.6)) for k in (-1, 0, 1)])
+    d, i = cKDTree(Q).query(np.stack([(u-.5)*rad*1.5, v*1.6], -1).reshape(-1, 2), k=2, workers=-1)
+    e = (d[:, 1]-d[:, 0]).reshape(N, N)
+    own = g.random(len(P))[(i[:, 0] % len(P))].reshape(N, N)
+    plate = ease(e, .004, .040)
+    keel = ease(1-d[:, 0].reshape(N, N)/.05, 0, 1)
+    n1, n2 = noise(472, 3, 30, 1.3), noise(473, 30, 260, .9)
+    c = mix(_srgb(14, 18, 24), mix(_srgb(58, 70, 86), _srgb(96, 110, 124), own[..., None]), (plate*(.55+.25*keel)+.10*n2+.10*n1).clip(0, 1)[..., None])
+    vein_ = np.zeros((N, N), "f4")                                   # they fork like lightning, up from the foot
+    def run(x, y, a, w, left):
+        for _ in range(left):
+            x2, y2 = x+np.sin(a)*.018/max(.25, np.sqrt(max(.03, 1-(2*y-1)**2))), y-np.cos(a)*.018
+            if not .03 < y2 < .97:
+                return
+            k = int(w*9)+4
+            for t in np.linspace(0, 1, 8):
+                px, py = int(((x+(x2-x)*t) % 1)*N/2), int((y+(y2-y)*t)*N)
+                a0, a1, b0, b1 = max(0, py-k), min(N, py+k+1), max(0, px-k), min(N//2, px+k+1)
+                q = np.hypot(np.arange(a0, a1)[:, None]-py, np.arange(b0, b1)[None]-px)
+                vein_[a0:a1, b0:b1] = np.maximum(vein_[a0:a1, b0:b1], np.exp(-(q/max(w*2.6, 1.1))**1.6))
+            x, y = x2, y2
+            a = np.clip(a+g.normal(0, .42), -1.5, 1.5)
+            if g.random() < .13 and w > .4:
+                run(x, y, a+g.choice([-1, 1])*g.uniform(.5, 1.), w*.6, left//2)
+            w *= .985
+    for i in range(6):
+        run((i+.5)/6+g.normal(0, .03), .95, g.normal(0, .5), 1.5, 46)
+    vein_[:, N//2:] = 0
+    low = np.exp(-((v-.70)/.20)**2)*np.exp(-((u-.5)/.42)**2)
+    curl = np.hypot((u-.52)/.20, (v-.70)/.10)
+    child = ease(np.abs(curl-.75), .12, .40)*ease(np.hypot((u-.42)/.07, (v-.64)/.045), .8, 1.3)
+    gl = _srgb(60, 110, 210)*(.20*low*child*(.35+.65*plate))[..., None]+_srgb(130, 185, 255)*(.42*vein_*(.55+.45*plate))[..., None]
+    crack_ = np.exp(-(_cells(474, 18, .06)[0]/.022)**1.4)
+    dead = mix(_srgb(12, 12, 13), _srgb(52, 50, 46), (plate*(.45+.3*own)+.12*n1).clip(0, 1)[..., None])*(1-.85*crack_)[..., None]
+    left = (X < .5)[..., None]
+    return np.where(left, c, dead).astype("f4"), (.010*plate+.004*keel-.004*vein_-.010*np.where(X < .5, 0, crack_)).astype("f4"), np.where(X < .5, .55, .25).astype("f4"), 1., None, np.where(left, gl, 0).clip(0, 1).astype("f4")
 
 
 def fired():
@@ -392,7 +456,7 @@ def fall():
     s1, s2, s3 = noise(381, 4, 60, 1.35, 16.), noise(382, 2, 14, 1.4, 7.), noise(383, 30, 240, .8, 8.)
     k = s1+.55*s2
     c = mix(_srgb(120, 150, 156), _srgb(244, 249, 250), ease(k+.22*s3, -.4, 1.2))
-    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.05*s3, -.62, -.38).astype("f4")
+    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.05*s3, -.62, -.38).astype("f4"), (c*.03).astype("f4")
 
 
 def bark():
@@ -495,7 +559,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart)))
+                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg)))
 
 
 def mark(name):

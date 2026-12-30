@@ -133,8 +133,8 @@
    },
    "why": "off a merchant's cart",
    "pose": [
-    -0.45,
-    0.1,
+    -0.95,
+    0.25,
     0.0,
     3.1416
    ],
@@ -151,10 +151,10 @@
    "must": true,
    "why": "for the young one, who still falls out of a hammock",
    "pose": [
-    0.35,
-    -2.0,
+    -1.95,
+    0.1,
     0.0,
-    4.7124
+    3.1416
    ],
    "form": "ware:ReedPallet"
   },
@@ -202,8 +202,8 @@
    },
    "why": "for the ladder down the rock",
    "pose": [
-    -2.3,
-    -0.85,
+    -0.55,
+    -2.35,
     0.0,
     3.1416
    ],

@@ -27,6 +27,8 @@ ROWS = [
          pick=[("JungleMouth", "the cleft"), ("JungleMouth", "the river bank"), ("UnderJungle", "from the landing"), ("UnderJungle", "from the bridge"), ("UnderJungle", "from the bank"), ("LimeGallery", "among the limed dead"), ("StormPool", "at the water"), ("UnderJungle", "the beast's den")]),
 ]
 NEW = dict(
+    WilEgg=("a storm beast's egg from pole to pole, alive and dead", "a row of WilGrow stretched seven times over an egg's height and read as pleats"),
+    WilCrust=("lime laid smooth over whatever stood in its way: floors, rims, the dead", "WilFlow's folds run in stripes over a figure and hide its shape"),
     WilNet=("a knotted net, and blades of kelp hung to dry", "WilFibre has no net, and a net of drawn cords costs thousands of triangles"),
     WilChart=("mother of pearl with a coast, its depths and soundings inked on it", "lines laid as thin tubes over WilShell read as a scrawl"),
     WilCrack=("one crack with fire in it, cut out along its burnt lips, laid as a ribbon that forks", "WilVein tiled over a wall read as a net of lightning"),

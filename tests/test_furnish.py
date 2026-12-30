@@ -56,6 +56,13 @@ class Furnish(unittest.TestCase):
         self.assertEqual(world.inside(o).tolist(), [bool(world.inside(q)[0]) for q in o])
         self.assertTrue(world.inside([1.2, 1., .5])[0])
 
+    def test_a_hatch_overhead_swings_over_nobodys_bed(self):
+        """A room gone into by a hole in its roof: the bed may stand under the hatch, where a door in the wall would swing over it."""
+        near = lambda **d: dict(ROOM, arrival=[3.2, 2.9, 0, 0], doors=[dict(position=[1.7, 2.85, d.pop('z'), 0], arrival=[3.2, 2.9, 0, 0], **d)])
+        of = lambda room: [w for i, w in tried(room=room)[0] if i == 'bed' and 'leaf' in w]
+        self.assertTrue(of(near(z=0.)))
+        self.assertFalse(of(near(z=2.8, kind='trap')))
+
     def test_good_room(self):
         faults, room = tried()
         self.assertEqual(faults, [])

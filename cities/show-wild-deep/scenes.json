@@ -30,16 +30,16 @@
     {
      "name": "the yard at dusk",
      "eye": [
-      3.0,
-      -26.0,
-      3.2
+      1.4,
+      -28.6,
+      2.7
      ],
      "look": [
-      -1.5,
+      -0.6,
       0.0,
-      5.2
+      5.6
      ],
-     "lens": 20
+     "lens": 18
     },
     {
      "name": "among the glass trunks",
@@ -267,39 +267,39 @@
      "name": "from the door",
      "room": "ClamHouse",
      "eye": [
-      -0.9,
-      -5.0,
-      1.65
+      -1.3,
+      -4.95,
+      1.6
      ],
      "look": [
-      0.6,
-      1.4,
-      1.1
+      0.75,
+      1.2,
+      1.55
      ],
-     "lens": 15
+     "lens": 14
     },
     {
      "name": "from the door",
      "room": "SternCabin",
      "eye": [
-      -0.5,
-      -0.8,
-      1.7
+      0.55,
+      -0.75,
+      1.65
      ],
      "look": [
-      0.1,
+      -0.45,
       -8.0,
-      1.1
+      1.2
      ],
-     "lens": 16
+     "lens": 15
     },
     {
      "name": "at the pool",
      "room": "EarCave",
      "eye": [
-      -5.4,
-      1.6,
-      2.6
+      -6.0,
+      0.7,
+      2.5
      ],
      "look": [
       4.0,
@@ -382,16 +382,16 @@
     {
      "name": "from the path",
      "eye": [
-      7.0,
-      279.0,
-      3.4
+      6.4,
+      286.0,
+      2.4
      ],
      "look": [
-      -5.0,
+      -3.4,
       320.0,
-      9.8
+      9.4
      ],
-     "lens": 24
+     "lens": 18
     },
     {
      "name": "the pillar from the cliff's head",
@@ -439,14 +439,14 @@
      "name": "from the pole's foot",
      "room": "RoostHouse",
      "eye": [
-      1.3,
-      -1.9,
+      0.55,
+      -2.55,
       1.6
      ],
      "look": [
-      -1.0,
-      1.3,
-      1.1
+      -0.55,
+      1.6,
+      1.0
      ],
      "lens": 14
     },
@@ -470,15 +470,15 @@
      "room": "NestShaft",
      "eye": [
       0.6,
-      -4.9,
+      -5.2,
       1.9
      ],
      "look": [
       -0.6,
       3.4,
-      9.5
+      7.6
      ],
-     "lens": 14
+     "lens": 12
     },
     {
      "name": "looking down",
@@ -550,16 +550,16 @@
     {
      "name": "the cleft",
      "eye": [
-      310.4,
-      321.4,
-      -1.6
+      309.6,
+      323.4,
+      -2.2
      ],
      "look": [
-      298.0,
-      324.6,
-      -2.6
+      296.0,
+      325.0,
+      -1.4
      ],
-     "lens": 20
+     "lens": 17
     },
     {
      "name": "the river bank",
@@ -609,16 +609,16 @@
      "name": "from the bank",
      "room": "UnderJungle",
      "eye": [
-      15.2,
-      -2.6,
-      2.5
+      -10.4,
+      -5.4,
+      1.9
      ],
      "look": [
-      -4.0,
-      7.0,
-      4.2
+      5.6,
+      5.6,
+      6.2
      ],
-     "lens": 17
+     "lens": 14
     },
     {
      "name": "among the limed dead",
@@ -639,14 +639,14 @@
      "name": "at the water",
      "room": "StormPool",
      "eye": [
-      -12.8,
-      -1.4,
-      2.0
+      -11.2,
+      -6.8,
+      1.5
      ],
      "look": [
-      2.0,
-      -1.0,
-      1.6
+      -0.6,
+      0.8,
+      1.1
      ],
      "lens": 16
     },
