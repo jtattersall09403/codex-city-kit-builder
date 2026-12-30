@@ -61,3 +61,13 @@ The owner, today: "Keep getting the skills and reusable codebase stuff updated t
 - `ElderHouse`: the stone, frieze and floor hold, but the room is emptier than its study, and an elder's house is seen to be one by what is in it. It lacks the seat by the fire, the low table with what was being prepared, the figures and offerings in the niche, the row of herbs and feathers under the beam, and the shelf of pots and shells. Lay held things where they exist, the takeable ones as `goods`. How full a room is counts in its score; only the look of a stand-in does not. Then have it read again.
 - Next by worth: `drowned-temple`, `IdolHall` and `WaterHall` (68 to 72), then `middle-street`.
 - The review page is being tried with your export now. Leave `work/explore` and the pushed export whole after each push.
+
+## No more generating: your existing studies are the bar (the owner, 30 Dec, evening)
+
+His words: "Looks like we're out of Fal credit so no more generating for this session, agents should just use their various existing studies for their quality bars (95% of it)".
+
+- Make no more pictures, sculpts or anything else by Fal or any other generator, and do not retry a call that failed for credit. This replaces every earlier order here to make a study.
+- The bar stays 95 per cent of the overall quality and detail of the studies you already have, read whole and then square by square with `tools/closeup.py`.
+- A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
+- Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
+- Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
