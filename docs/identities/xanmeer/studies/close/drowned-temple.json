@@ -1,0 +1,171 @@
+{
+ "leave": "The small house on the right with its own stair: ours is the divers' camp, a roofless ruin on a low step. The far left wing of the pyramid that runs out of the picture.",
+ "study_sha": "651eab3b7488c6e3ec12f05517c81e95a3ebfb3382d9f31ffd03118cadd00d0d",
+ "renders": [
+  "drowned-temple-1.jpg",
+  "drowned-temple-2.jpg",
+  "drowned-temple-10.jpg",
+  "drowned-temple-12.jpg"
+ ],
+ "renders_sha": [
+  "1c7466e52985085f2e1a84033e9747bfa2e114144e3143b74495af74b9d0fb91",
+  "257f85badb70bc1f06b1130f6c36032e032bc449f51fcb559714e4a0f5342477",
+  "e9e8f3433bd39ef7ccfbc0cdf971df23103c566a845402f0354ff51a6898e4a9",
+  "327a0093ad739a08b9bcbf0887f7d4a20d04d6c6a8799b824d3d8430fecad990"
+ ],
+ "whole": {
+  "says": "ours is cleaner and flatter than the study: rubble reads as loose scattered bricks with floating pieces, little stain, wet band or growth gripping the stone, nothing drowned below the waterline, a lone pole tree on stilt roots; the rear view (render 3) shows white gaps in the terrace tops",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: only the game's own trees, hanging moss and mist; nothing built",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "top shrine with carved fret frieze, cornices and doorway on carved upper tiers, stair with thick balustrades",
+   "ours": [
+    3.0,
+    2.0,
+    6.0,
+    5.4
+   ],
+   "render": 2,
+   "there": "top shrine with painted and fret friezes, door, upper tiers and stair",
+   "says": "near in richness; study has deeper carved relief and more stain and wear, ours frieze reads as a flat printed band and a thin bright slit runs under the coping (renders 2 and 4)",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "misty jungle; in the lower left a stair balustrade and stepped tier corner in coursed stone",
+   "ours": [
+    5.2,
+    3.4,
+    7.0,
+    5.6
+   ],
+   "render": 2,
+   "there": "stair balustrade and fret-carved terrace corner with shrubs",
+   "says": "ours is as well made: coursed stair, block balustrade, deep fret panels, moss and growth",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: jungle and mist, and the roof edge of the small house that is left out on purpose",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "stepped broken stone base with roots gripping broken masonry, a fallen block, and a balustrade with serpent head running into water",
+   "ours": [
+    0.0,
+    5.2,
+    3.0,
+    8.3
+   ],
+   "render": 2,
+   "there": "collapsed corner: loose blocks on a dirt slope beside tree roots",
+   "says": "study far richer: coursed stepped base, broken core, fine roots gripping stone, plants in joints. Ours has smooth tube roots, evenly scattered bricks on a flat dirt face, blocks hanging in mid air and a thin flat sheet line cutting across the rubble",
+   "score": 50
+  },
+  {
+   "square": "B2",
+   "shows": "broken carved terraces with fret friezes, torn masonry core, roots, fallen blocks and a serpent head on the balustrade",
+   "ours": [
+    1.4,
+    4.3,
+    5.1,
+    8.0
+   ],
+   "render": 2,
+   "there": "broken terrace with loose blocks, dirt slope, fret band above and serpent head",
+   "says": "study richer in depth and carving: stacked carved ledges, moulded broken edge, torn core. Ours lower half is a flat dirt slope with small bricks stuck over it, no carved ledge or torn masonry thickness",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "long worn stair with block balustrades, serpent head, coursed terraces and a carved panel beside it",
+   "ours": [
+    4.1,
+    4.7,
+    7.8,
+    8.6
+   ],
+   "render": 2,
+   "there": "long stair with balustrades and two serpent heads",
+   "says": "close; ours heads and steps are solid and mossed, study has more worn chipped nosings, joints and dark staining, and carved panels beside the stair",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: the small house is left out on purpose, ours is a ruined camp",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "fallen squared blocks half sunk in water, a bare root and a mossy stone ledge, drowned blocks seen under water",
+   "ours": [
+    0.0,
+    6.6,
+    2.8,
+    8.6
+   ],
+   "render": 2,
+   "there": "fallen blocks and roots at the waterline",
+   "says": "study's blocks sit in the water with drowned ones below and a mossy ledge; ours float above the slope or waterline, unseated, on bare dirt, with nothing drowned to be seen and a flat sheet line behind them",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "fallen blocks and a worn stone ledge walk along the foot of the wall at the waterline",
+   "ours": [
+    2.4,
+    7.0,
+    5.0,
+    8.6
+   ],
+   "render": 2,
+   "there": "low panelled wall and blocks at the waterline by the stair",
+   "says": "study's worn flagged ledge is richer in edge and wetness; ours has a plain repeated panel wall and a glassy flat rectangle lying on the ledge top, plainly a fault",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "stair and balustrades continuing down under green water, algae on the stone",
+   "ours": [
+    4.3,
+    7.8,
+    7.9,
+    9.8
+   ],
+   "render": 2,
+   "there": "foot of the stair going into the water",
+   "says": "study's steps and balustrades carry on visibly under the surface with algae; ours stop dead at the waterline, nothing reads below and the stone has no wet or algae band",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "open water with reflections and a sliver of muddy bank",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: only water and a sliver of bank",
+   "score": null
+  }
+ ],
+ "whole_sha": "b3d974b5c81a1d8b4b1d72ed6e8fa1006dfea69ce1dab286ebbea4e11fc46d58"
+}

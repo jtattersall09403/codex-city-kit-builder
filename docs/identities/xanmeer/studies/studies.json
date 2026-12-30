@@ -6,10 +6,11 @@
   "picture": "half-drowned.jpg",
   "price": 0,
   "take": "A tree whose roots have torn one corner, beast heads low on the stair, green water you can see steps in, mist between high trees.",
-  "leave": "The second small house stands on our divers' step and is a ruin, as the words say.",
-  "against": "cities/show-xanmeer/progress/pairs/drowned-temple.jpg",
+  "leave": "The small house on the right with its own stair: ours is the divers' camp, a roofless ruin on a low step. The far left wing of the pyramid that runs out of the picture. What lies under the water: the preview's water hides it.",
+  "against": "docs/identities/xanmeer/studies/close/drowned-temple.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right has flatter terraces and a plain stair and side building: it lacks the deep fret carving on every tier and the shrine, moss and staining on the stone, roots splitting the masonry and hanging growth."
+  "says": "B1 at 50: study far richer: coursed stepped base, broken core, fine roots gripping stone, plants in joints. Ours has smooth tube roots, evenly scattered bricks on a flat dirt face, blocks hanging in mid air and a thin flat sheet line cutting across the rubble C1 at 50: study's blocks sit in the water with drowned ones below and a mossy ledge; ours float above the slope or waterline, unseated, on bare dirt, with nothing drowned to be seen and a flat sheet line behind them B2 at 55: study richer in depth and carving: stacked carved ledges, moulded broken edge, torn core. Ours lower half is a flat dirt slope with small bricks stuck over it, no carved ledge or torn masonry thickness C3 at 55: study's steps and balustrades carry on visibly under the surface with algae; ours stop dead at the waterline, nothing reads below and the stone has no wet or algae band C2 at 65: study's worn flagged ledge is richer in edge and wetness; ours has a plain repeated panel wall and a glassy flat rectangle lying on the ledge top, plainly a fault the whole at 70: ours is cleaner and flatter than the study: rubble reads as loose scattered bricks with floating pieces, little stain, wet band or growth gripping the stone, nothing drowned below the waterline, a lone pole tree on stilt roots; the rear view (render 3) shows white gaps in the terrace tops A2 at 85: near in richness; study has deeper carved relief and more stain and wear, ours frieze reads as a flat printed band and a thin bright slit runs under the coping (renders 2 and 4) B3 at 90: close; ours heads and steps are solid and mossed, study has more worn chipped nosings, joints and dark staining, and carved panels beside the stair",
+  "close": "close/drowned-temple.json"
  },
  {
   "of": [
@@ -18,10 +19,11 @@
   "picture": "drowned-hall-inside.jpg",
   "price": 0,
   "take": "A roof that closes in steps to one slot of light, snakes round the piers, the sun in bronze, roots through the wall, water you see the floor through.",
-  "leave": "The branching stair: ours runs straight to the altar, so that the pool can be swum.",
-  "against": "cities/show-xanmeer/progress/pairs/water-hall.jpg",
+  "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
+  "against": "docs/identities/xanmeer/studies/close/WaterHall.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right's snake pillars are plain square posts with smooth coils and no heads or scales; it lacks the moss, roots, weathered stone, deep niches and the branching flights of stairs."
+  "says": "C3 at 55: study far richer: drowned side stairs and floor behind a worn thick parapet. Ours under water is plain wall and empty floor, the near curb a flat stretched slab A1 at 60: study much richer: an S-coiled serpent with eyes, fangs and carved head under a carved capital band. Ours heads are flat blunt beaks with no eyes or teeth, the column and capital plain slabs A4 at 60: study far richer: a hooded cobra with fangs and belly plates under a deeply carved band. Ours head is a flat stub and nothing is carved in relief B2 at 65: study richer: a many-ringed metal disc with verdigris and raised rays in a deep framed bay. Ours disc is a flat orange wood-like wheel with little relief, the bay two thin strips B3 at 65: study has a great gripping root trunk, deep niches with pots and a lower doorway. Ours roots are smooth bare canes hanging loose, the wall behind shallow and flat B4 at 65: study richer: a deep canted niche with two shaped pots and more jars on a mossed corbelled ledge. Ours has no filled niche here and one plain jar C1 at 65: ours wall is coursed and mossed; study has roots, a sunken doorway and drowned masonry under the water, ours has none and the moss reads as a flat green wash A3 at 70: courses near; study's edges are broken and mossed with a reared open-jawed head, ours capitals are clean boxes and the heads flat stubs C2 at 70: ours drowned stair reads; study adds a flagged drowned floor, doorway and broken parapet, ours pool floor is bare and a small white lump stands in the water (also render 2) C4 at 70: ours flags are good; study's wall blocks and raised curb give more depth, and ours has an untextured flat grey slab and a bare stick across the foreground the whole at 70: ours is lit and well coursed but poorer in carving, wear and growth: blunt-headed serpents, flat sun disc, plain orange jars, cane-like roots, no drowned doorways or side masonry in the pool, and a green wash over the stone A2 at 75: vault courses are well made; ours shaft holds flat pale paper-like strips for roots and the corbel courses are straighter with fewer chipped edges B1 at 80: ours scaled coils and coursed wall are strong; study has thicker ledge mouldings, heavier moss, finer jars and roots over the edge, ours jars are smooth plain shapes",
+  "close": "close/WaterHall.json"
  },
  {
   "of": [
@@ -30,10 +32,11 @@
   "picture": "stair-street.jpg",
   "price": 0.0497,
   "take": "A jungle as high again as the hamlet, close behind it; cloth and jars on every edge; falling water in white streaks with green round it; cut stone and boats at the quay.",
-  "leave": "Thin plank walks on the quay.",
-  "against": "cities/show-xanmeer/progress/pairs/stair-street.jpg",
+  "leave": "Thin plank walks on the quay. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: falling water and spouts (rows for the water lane), jars, baskets, washing, nets, goods in the bays.",
+  "against": "docs/identities/xanmeer/studies/close/stair-street.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Left lacks the trailing vines on the terrace faces, the cut blocks and lumber at the crane, the net frames on the quay and the smoke and great rooted tree behind; its stone reads flatter (waterfalls not counted)."
+  "says": "B3 at 84: Wall and planting equal. Both cascades and their stone channels are absent, leaving plain stepped wall; no long hanging creeper trails; no net on posts B4 at 84: Structure equal. The bays are flat black and empty where the study shows stacked goods and depth; awning is a bare bar with no cloth canopy; no net frame or boat on the quay; no long creeper C4 at 88: Wall and stair equal; the stone spout and its fall into the river are missing, leaving a blank run of wall the whole at 88: The building, crane and quay are close to the study. Short: no falls or spouts, the colonnade and stair-head openings read empty and flat, the light and water are washed pale so depth and contrast are weaker, and the planting sits in separate clumps with few long creeper trails B1 at 91: Crane and wheel equal. Ours slung load is a plain flat grey box where the study has a braced plank crate; fewer cut blocks and pallets at the foot B2 at 92: Masonry, stair and door equal. The columned opening at the stair head is a near-empty dark hole with a few ferns where the study shows stacked jars and a flower; no frame awning above; quay goods thinner beside the stair",
+  "close": "close/stair-street.json"
  },
  {
   "of": [
@@ -44,10 +47,11 @@
   "picture": "middle-street.jpg",
   "price": 0.0564,
   "take": "Things stand along the edges and the middle is clear; food hangs between the piers; green in the joints; mats with roots drying.",
-  "leave": "The puddles: the game's own rain makes them.",
-  "against": "cities/show-xanmeer/progress/pairs/middle-street.jpg",
+  "leave": "The puddles: the game's own rain makes them. The fruit laid along a wall top. The pitted cube in the foreground, which is no known thing. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and food, jars, baskets, table and benches, cauldron, loom, mats and what lies on them, crops and flowers.",
+  "against": "docs/identities/xanmeer/studies/close/middle-street.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right's arcade is empty inside and its beds are bare: it lacks the cooking hearth, hung herbs, table, drying mats, produce, planting, awning and the trailing vines and moss on the roof edge and paving."
+  "says": "B2 at 62: The study is far richer: no hung peppers, herbs or baskets, no jar group, no loom frame, a near-empty dark bay, a small log pile; a big fern stands where the goods are B3 at 64: The study is far richer: planters in ours are empty or thinly planted, no broad-leaf crops, no far awning with cloths B1 at 65: The study is far richer: no hung herbs, table with crockery, benches, cauldron on tripod, stone fire ring or smoke; ours fire is a thin grill on stacked pots C3 at 70: Blocks near equal; no ferns in the gaps, no produce mat with onions and leaves, moss is flat painted patches and the ground between is bare the whole at 70: The architecture and paving are near equal; the street is far emptier. Short: no cooking hearth in view, hung herbs, table, goods, loom or planted crops; bare planters C1 at 72: The study is richer: the drying mat carries only a few pale flat shapes, no bread or bundles, no plants at the pillar base or in the joints; mossy flags are good A1 at 82: The study is richer. Ours has a black open slot running along the frieze, thin teal drip strands hanging under the cloth, a flat smeared frieze, and vines only at the far end rather than spilling over the edge B4 at 82: Stonework near equal; no ivy trailing over the blocks, smoother and plainer faces C2 at 86: Paving near equal; ours flatter and paler with few weeds and little height change; puddles and pitted block not counted A2 at 88: Vines as full; no pole-railed awning or broad-leaf planting on the roof, and the same black slot and smeared paint run through it C4 at 89: Very close; ours soil is a smooth flat tan surface with no litter and the rim has no ivy",
+  "close": "close/middle-street.json"
  },
  {
   "of": [
@@ -56,10 +60,11 @@
   "picture": "carver-shop.jpg",
   "price": 0.0589,
   "take": "The half-cut head on its block before the counter, tools in order on a board, fish and herbs from the beam, mats, shelves full in rows.",
-  "leave": "The tree stump.",
-  "against": "cities/show-xanmeer/progress/pairs/carver-shop.jpg",
+  "leave": "The tree stump. The tool board's exact tools are the game's own. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs and fish, tool board, rope, wares on shelves and counter, cooking pan and flames, chest, jars, baskets, mats, the woven hanging.",
+  "against": "docs/identities/xanmeer/studies/close/CarverShop.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right lacks the racked chisels and rope coils on the left wall, the carved figurines on the shelves, the stone-chip workbench, hanging herbs and fish and the tool-filled right corner; its one gain is the large serpent head on a plinth."
+  "says": "A4 at 62: The study is much richer: no fish at all and no herb bunch, only flat slats and bare sticks B4 at 65: The study is richer: no carved figurines, pickaxes, arrow pot or jug; the bars are featureless blocks and the spiders are angular C4 at 65: The study is much richer: no rush mats, stone-chip basket or grouped jars and baskets; chest is a plain streaked box C1 at 68: The study is richer: the pan is a flat grey faceted dish instead of worn copper, no coals or flames under it, a blown-out yellow glow, no stone lump, and the pole crosses the view B1 at 70: Surround and wall equal; the board is bare outlines where the study has two rows of modelled chisels (the tools are the game's own, but none shows) C2 at 72: The head is large but blocky with cone teeth and dim; no chisels, mallet, stone chips or coiled ring, so no sense of work in progress the whole at 74: Walls, frieze, counter and lantern match. Short: hung herbs and fish are broken-looking slats, tool board has no tools, shelves thin, workbench has no work on it, right corner and floor bare, hearth pan flat B2 at 76: The coils are good though thin; no tool board with mallets beside them, and the main view has bare wall here A2 at 78: Surfaces equal; where the study has a leafy herb bunch ours has flat overlapping slabs that look like a fault A3 at 80: Lantern equal; no herb bunches or small dried fish on lines, the olive slats at the edge look broken B3 at 80: The study is richer: no figurines or rows of skulls, sparser shelves, a simpler weaving, no crates behind the counter A1 at 82: Masonry and paint equal; the hung bundle reads as broken flat strips with hard black faces",
+  "close": "close/CarverShop.json"
  },
  {
   "of": [
@@ -68,10 +73,11 @@
   "picture": "sleepers-house.jpg",
   "price": 0.0562,
   "take": "A thing of his own at each ledge, food on strings over the fire, a mat at each place where feet come down.",
-  "leave": "The iron tripod: our pot stands on the hearth stones.",
-  "against": "cities/show-xanmeer/progress/pairs/sleepers-house.jpg",
+  "leave": "The iron tripod: our pot stands on the hearth stones. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: bedding, cloaks, tool board, hung food, wares on shelves, pot and flames, table and stools, jars, baskets, mats.",
+  "against": "docs/identities/xanmeer/studies/close/SleepersHouse.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right lacks the cloak, ropes and knives on the long wall, the hung onions and fish, the cauldron stand, lit niches, bedding, full shelves and the tools and chest at the far right."
+  "says": "A3 at 35: Study far richer: rounded strung food and fish. Ours herb bundles read as flat paper blades on rectangles, the dark box as an untextured block B1 at 35: Study richer: draped cloth with folds, flask, coiled rope. Ours is a flat rigid slab with a smeared blurry texture and painted-on looking blades B3 at 55: Study fuller and deeper: many big jars, cauldron, real flames and embers. Ours fire is a blown-out white slab with no flame shape, shelves thinly stocked, no pot on the hearth B4 at 75: Shutter and wall equal; no chest or leaning tools, hanging flatter and washed out C1 at 75: Frame and plinth equal; covers are flat rigid sheets with hard polygon edge against a draped woven blanket; no floor mat the whole at 78: Same room and masonry, as rich in stone and floor; poorer in hung food, soft cloth, pottery and the fire; flat placeholder shapes show C4 at 80: Table equal; food is flat red ovals and a flat disc against flatbread, fish and bowls A4 at 85: Baskets well woven; a flat round dark and brown disc painted on the ceiling over the basket; less variety than fish and garlic B2 at 85: Stonework equal; bed pad is a smooth flat slab with no folded blanket; fewer hung things",
+  "close": "close/SleepersHouse.json"
  },
  {
   "of": [
@@ -80,10 +86,11 @@
   "picture": "elder-house.jpg",
   "price": 0.0498,
   "take": "A chair by the fire facing the room, bunches along the beam, mats for people who kneel, the niche as the brightest place.",
-  "leave": "The banded chest with a dragon's look.",
-  "against": "cities/show-xanmeer/progress/pairs/elder-house.jpg",
+  "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings.",
+  "against": "docs/identities/xanmeer/studies/close/ElderHouse.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Left lacks the masks and offerings in the wall niche, the carved chest, the herb and feather lines across the ceiling, the plants round the basin and the filled stepped shelf and table."
+  "says": "A1 at 30: Study far richer: full leafy herb bundles and net bag on rope. Ours is sparse sticks and flat angular cards that read as placeholders C1 at 30: Study far richer: carved panels, metal bands, studs, lock. Ours has no carving or lid form, stretched grain, straps floating off the body. The dragon look is left out on purpose, the craft is not A3 at 55: Baskets well woven but study has a strung cord with many different dried things and herbs; ours is much emptier B2 at 55: Study much richer: carved masks, turtle shell, wicker chair, spear, small wares. Ours has no seat or spear, and the eggs are plain smooth lumps C3 at 55: Study richer: wooden bench, thick fringed reed mats. Ours main rug is a flat untextured colour slab with a hard edge; no bench B3 at 65: Tub and window equal; no jars, few shelf goods, no water in the tub, ferns flat bright cards the whole at 65: Masonry, frieze and ceiling equal; far poorer in furnishing: plain chest, no chair or bench, few wares and herbs, flat rugs and pale bed pads; in the second view a large faceted beige lump fills the lower right A4 at 75: Stone equal; study has hanging herbs and a netted gourd where ours has nothing C2 at 75: Hearth stones as rich; flames are flat pale sheets with no embers or charred logs, fuel is clean new slats; no rush mat",
+  "close": "close/ElderHouse.json"
  },
  {
   "of": [
@@ -92,10 +99,11 @@
   "picture": "crocodile-light.jpg",
   "price": 0.052,
   "take": "The head is built of blocks whose joints show, weed hangs from the landing, boats and bales show that it is used.",
-  "leave": "Nothing.",
-  "against": "cities/show-xanmeer/progress/pairs/crocodile-light.jpg",
+  "leave": "Nothing. Drawn as plain stand-ins, because they are the game's own, so not to be counted: barrels, bales, lanterns.",
+  "against": "docs/identities/xanmeer/studies/close/crocodile-light.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right's crocodile head is a smooth, plaster-like mass without the left's coursed blocks and crisp glyph band; it also lacks the trailing growth and carved panel on the platform face and the rubble blocks by the stair."
+  "says": "A3 at 80: study richer in form and joints: rounded separate stones; ours a flat-fronted lump with a tiled scale pattern and thin scored lines B2 at 86: study richer: deep coursed blocks build the head and weed hangs from the landing; ours has a flat tiled-scale skin with shallow relief, though the platform carving and plants are good B3 at 86: study richer in things of use: barrels, a rubble block pile, a lit lantern and a brighter painted panel; ours has three pots and a bare landing to the right A2 at 88: study slightly richer: each crest block is its own cracked stone; ours is one mass with a repeated scale tile and straight facets the whole at 88: close in form and light; the study is a little richer in the head's coursed masonry and in boats, bales and rubble on the landing",
+  "close": "close/crocodile-light.json"
  },
  {
   "of": [
@@ -104,10 +112,11 @@
   "picture": "lamp-rooms.jpg",
   "price": 0.0547,
   "take": "A net of cargo on a rope down the shaft, the walls lined with bales, bottles and casks, a place to eat.",
-  "leave": "The hammocks: nobody holds one that a person can lie in.",
-  "against": "cities/show-xanmeer/progress/pairs/lamp-rooms.jpg",
+  "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: table, wares, casks, crates, bales, baskets, maps, cloaks, bedding, rugs, lanterns, flames.",
+  "against": "docs/identities/xanmeer/studies/close/LampRooms.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Right lacks the wall maps and papers, figurine niche, loaded table, barrels, bales, hammock and filled hoist net; its left side and far corner are nearly empty."
+  "says": "B2 at 35: study far richer: ours niche has no statuettes or cups, and there are no casks, crate with lantern, basket, blades or cloak; the board reads as flat wood B1 at 40: study far richer: no net, barrel, straw crate or papers; ours has flat green slats like an empty rack and a thin table with little on it C1 at 40: study far richer: no roped bale, rope coil or crate; ours rug is a flat untextured orange slab with stuck-on diamonds B3 at 45: study far richer: ours net is a stiff open cage of rope holding two barrels, the bench bare, with no cloth, bundles or matting the whole at 65: the shell matches; the study is far richer in furnishing: goods along the walls, a filled niche, a laden table and a full cargo net, where ours stands mostly bare with a flat orange rug C4 at 75: study richer: woven cover with folds, tied bolster and a cask; ours cover is a smooth pale green slab and there is no cask A1 at 85: study a little richer: a glowing lantern on a hook and coloured glyphs; ours lantern is dull, hangs into the beam with no chain, and the glyphs have lost their colour A3 at 85: study richer: a pulley with lashing on a timber; ours is a bare rope that goes up with no pulley or hoist B4 at 88: study slightly richer: a cask and bundle by the wall, embers in the bowl; ours flame and bowl burn out to flat white C2 at 88: stone as rich; the flat orange rug beside it is plainly poorer than anything in the study",
+  "close": "close/LampRooms.json"
  },
  {
   "of": [
@@ -116,10 +125,11 @@
   "picture": "idol-pit.jpg",
   "price": 0.0658,
   "take": "Creepers over every lip, ladders between the ledges, scales and joints on the gods, forest close behind them.",
-  "leave": "The water in the pit: the way into the hall is at its foot.",
-  "against": "cities/show-xanmeer/progress/pairs/idol-pit.jpg",
+  "leave": "The water in the pit: the way into the hall is at its foot. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: pots, barrels, washing, racks, bales on the ledges.",
+  "against": "docs/identities/xanmeer/studies/close/idol-pit.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Left's ledges are nearly bare: it lacks the awning, racks, ladders, pots, laundry and stacked blocks, has less hanging growth and plainer statues, and no pool and fallen blocks readable at the pit bottom."
+  "says": "B2 at 50: study far richer: no awning, pots, bales or drying rack and little ivy on the walls; ours ledges are bare and the wall is washed pale B3 at 65: study richer: barrels, frames, washing and two stout ladders fill both ledges; ours things are few and small, the ladder thread-thin C2 at 85: study a little richer: long hanging vines and things on the ledge; ours wall is hazed and low in contrast with short ivy clumps the whole at 86: stonework, idols and crane stand with the study; it is richer in the ledge camp (awning, pots, rack, washing), longer vines and deeper contrast, where ours is hazy and bare B4 at 90: stone as rich; study slightly richer: long trailing ivy against ours flat clumps under the rim, and a milky haze flattens ours C4 at 93: flags as rich; the study has a stack of cut blocks by the stair where ours has none",
+  "close": "close/idol-pit.json"
  },
  {
   "of": [
@@ -128,10 +138,11 @@
   "picture": "quarry-cave.jpg",
   "price": 0.0489,
   "take": "Tools on the walls in order, a table on a mat, food from the roof, a lit niche by each bed.",
-  "leave": "The knight's armour: his is the game's own steel, on a held stand.",
-  "against": "cities/show-xanmeer/progress/pairs/quarry-cave.jpg",
+  "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats.",
+  "against": "docs/identities/xanmeer/studies/close/QuarryCave.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Left lacks the full shelves and laid table, wall tools, niches with candles, curtained bed, second bed, hung produce and armour stand; its walls and right half are sparse."
+  "says": "A4 at 15: Study far richer: rounded herbs, onions, garlic, curtain. Ours is flat untextured blades B2 at 50: Study much fuller: modelled saws and knives, figurines, laid table, big jars. Ours tools are flat outline drawings on a plank B3 at 55: Pillar form equal but nothing hung on it and the moss is a mirrored blotch decal; bed pad a smooth flat slab, no pillow, no lit niche or curtain B4 at 55: Niche form is there; contents are lost in glare, no candles or lamp to be seen C2 at 60: Floor equal; stool simpler, no rungs; no table, blocks or mats so the corner is bare A1 at 65: Ceiling and rock as rich; the tool board is a flat smeared slab with five dark slits against two modelled pickaxes; the lantern is a huge plain shape in the foreground B1 at 65: Shelves as good; wares fewer and simpler, the bundles are flat sticks, candle glows are flat discs, no pegs with rope or tools C4 at 65: Plinth as rich; bedding is a hard glossy slab with no blanket, pillow or folds, no rubble or post the whole at 68: Architecture, floor and rock hold up; dressing is thin and flat: no hung food, few pots, drawn tools, slab bedding, bare corners; the pillar moss repeats as mirrored blotches A2 at 70: Joists and ceiling as rich; no hung food or tools on the wall below, and the hung object is flat angular olive strips that read as a placeholder C1 at 70: Table and chair sound but thin and plain; no pot, stack or rush mat under them A3 at 90: Capital as well formed and textured; lantern hangs clear and plainer, no iron bracket or binding",
+  "close": "close/QuarryCave.json"
  },
  {
   "of": [
@@ -140,9 +151,10 @@
   "picture": "idol-hall.jpg",
   "price": 0.0489,
   "take": "A shaft of day on the heap, roots through the roof, a tripod over one face, a saw left in its cut, a face roped on a sledge.",
-  "leave": "Nothing.",
-  "against": "cities/show-xanmeer/progress/pairs/idol-hall.jpg",
+  "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
+  "against": "docs/identities/xanmeer/studies/close/IdolHall.jpg",
   "verdict": "short",
-  "says": "A fresh reader, not told which was which: the study is richer. Left's fallen blocks carry only a repeated scale-and-crack texture: it lacks the carved glyph borders and fine scaled reliefs, the detailed idol, the roots and broken roof opening, and the floor grit and salvage gear."
+  "says": "C1 at 50: study's two slabs are deeply carved in relief with worn edges; ours is a flat decal of repeated rectangles. Crate and tool box not counted A2 at 55: courses equal; ours has no broken opening, the roots are flat pale blades like spikes hanging in a row, no hanging moss, and the idol headdress is a smeared plain block with banded shading A3 at 55: study richer: ragged broken vault with rubble, branching fine roots, moss trails. Ours roots are straight flat blades and there is no opening B1 at 55: study far richer: deep carved glyph bands and relief on a thick moulded frame. Ours slab is a flat printed panel of repeated rectangles and the blocks are boxes under one tiled scale pattern B2 at 55: study has modelled heads with eyes, nostrils and graded scales and a carved idol with headdress and hands. Ours heap reads as stacked boxes in one scale texture, the idol blocky with a featureless face B3 at 55: study's fallen head reads as a head with carving and relief frames; ours is a jumble of faceted boxes with a flat printed slab C4 at 55: no sledge with lashed stone, no loose rubble or slab floor detail; ours teeth are plain cones and the head is washed out by a bare glowing lamp dish C3 at 65: study's blocks are thick, cracked, chipped and strewn with grit and rubble; ours are near identical clean bevelled slabs with flat moss speckle, washed out, no grit the whole at 65: masonry and ceiling match, but the heap and idol are blocky with one repeated scale texture, carved slabs are flat prints, the vault has no broken opening and hangs blade-like roots, little rubble, and floor lamps blow out the stone C2 at 70: ours head has good bulk but faceted flat planes, no eye or nostril carving, no rubble or cracked floor, and is blown out pale by the floor lamp; loose things not counted B4 at 85: wall equal; ours carved slab is a flat printed panel where the study's is a deep carved frame",
+  "close": "close/IdolHall.json"
  }
 ]

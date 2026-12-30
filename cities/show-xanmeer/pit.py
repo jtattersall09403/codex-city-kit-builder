@@ -60,6 +60,8 @@ def outdoors():
     P.put(outside.blocks, (5.6*U, -5.2*U, -B), 1.5, nx=2, ny=1, nz=2, seed=5); P.put(outside.blocks, (-7.0*U, 3.0*U, -B), 1.5, nx=2, ny=1, nz=1, seed=6)
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
     for x, y_, L_, q in ((-5.6, 6.5, 3.4, 1), (1.4, 6.5, 2.6, 2), (4.4, 6.5, 3.0, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.6)
+    from street import shade
+    P.put(shade, (2.9*U, c-.35, -B), 0., w=3.6, l=2.2, dye='red', seed=3); P.put(shade, (-4.3*U, 3.95*U, -2*B), 0., w=3.0, l=2.0, dye='straw', seed=2); P.put(outside.blocks, (-2.0*U, 4.0*U, -2*B), .1, nx=2, ny=1, nz=2, seed=9)
     P.open = [dict(id='QuarryYard', name='The quarry ledge', use='yard', **{'for': 'the family cooks, mends and sells picks here'}, holder='the quarry family', outline=[(-6*U, 4.9*U), (6*U, 4.9*U), (6*U, 6.4*U), (-6*U, 6.4*U)], ground=-B, ways_in=[{'at': (-6*U, 5.4*U, -B), 'from': 'the ledge', 'main': True}], ways=[dict(line=[(-6*U, 5.1*U, -B), (6*U, 5.1*U, -B)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(-6*U, 5.2*U, -B+1.6), target=(3*U, 5.6*U, -B+.6))])]
     P.land = land; P.ground = ground(land, (-44, -44), (44, 44), 1.2); jungle(P, land, (-44, -44), (44, 44), lambda x, y: -1 if y > 0 and abs(x) < e0+1 and y < TOPS[0][1]/2*U+3.4 or x > e0 and abs(y) < 14 and x < e0+11 else max(abs(x)-e0, abs(y)-TOPS[0][1]/2*U)-3.6, tries=2600, seed=12, trees=.40, belt=1.2)
     from lamp import works_ladder
@@ -71,7 +73,7 @@ def outdoors():
             for k in range(4 if t == 0 else 3):
                 x = r.uniform(-n/2+.6, n/2-2.4); L_ = 2.8+(r.uniform(2., 3.8)-2.)*.6
                 if t == 0 and s > 1 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
-                P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.8)
+                P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.85, long=True)
             p0, p1 = G(-n/2+.4, half-.35, zz), G(n/2-.4, half-.35, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
     for x, s, q in ((-7.1, 2.6, 1), (1.6, 2.2, 2), (7.2, 2.4, 3)): P.put(ruins.roots, (x*U, TOPS[0][1]/2*U, -B), 0., h=B, wide=s, n=7, r=.10, out=.8, trunk=False, seed=q)
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); P.put(ruins.tumble, (-3.6*U, 2.0*U, -3*B), 1., n=9, w=3., d=2., seed=5, big=.8)
@@ -131,7 +133,7 @@ def hall():
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): P.put(ruins.tumble, (x, y, 0), q*.9, n=n_, w=1.7, d=1.2, seed=q, big=.28)      # chips and grit
     for x, y, q in ((HW/2-.75, 3.1*U, 5), (HW/2-.5, 4.0*U, 6), (HW/2-.8, 4.95*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=1.4, drop=3.4, n=8, seed=q)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.9, 2.3, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
-    for x, y in ((4.75, 3.35), (7.75, 3.25), (10.9, 3.5), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
+    for x, y in ((3.1, 2.0), (10.9, 3.6), (12.2, 5.8), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     P.put(ruins.tumble, (5.2, 3.75, 0), .8, w=1.6, d=.9, n=7, big=.36, seed=8); P.put(ruins.tumble, (8.3, 3.9, 0), 2.1, w=1.8, d=.9, n=7, big=.4, seed=9)
     for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(ruins.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s)
     for x, y, a, s in ((0, 9.0, -math.pi/2, 1), (HW, 4.4, math.pi/2, 2)): P.put(ruins.roots, (x, y, 0), a, h=h, wide=2.6, n=7, r=.11, out=1.0, trunk=False, seed=6+s)

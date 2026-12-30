@@ -1,0 +1,187 @@
+{
+ "leave": "The knight's armour: his is the game's own steel, on a held stand.",
+ "study_sha": "b6b7a8ef83cdd814114c07cef66d18489b8bd9abf928d5eb50f24131ccba8ce1",
+ "renders": [
+  "idol-pit-5.jpg",
+  "idol-pit-11.jpg"
+ ],
+ "renders_sha": [
+  "7beba7e43e97dd6b409ce47dc25b4330d418dee97d43c1d87e21960c67dbde9e",
+  "4e76b692646d4f6965afbe782eb73ab90c74791300c170aeb5089c066240c489"
+ ],
+ "whole": {
+  "says": "Architecture, floor and rock hold up; dressing is thin and flat: no hung food, few pots, drawn tools, slab bedding, bare corners; the pillar moss repeats as mirrored blotches",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Plank ceiling and timber joist, rough rock wall, two pickaxes on a rail",
+   "ours": [
+    0,
+    0,
+    2,
+    4.6
+   ],
+   "render": 1,
+   "there": "Mossy ceiling beams, rock wall, a flat slatted board with slits, part of the big lantern",
+   "says": "Ceiling and rock as rich; the tool board is a flat smeared slab with five dark slits against two modelled pickaxes; the lantern is a huge plain shape in the foreground",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "Sooted ceiling with joists, rock wall, hanging garlic and onions, tools on rail",
+   "ours": [
+    3.6,
+    0,
+    7,
+    3.4
+   ],
+   "render": 1,
+   "there": "Joists, mossy ceiling slabs, a flat card stack on a stick",
+   "says": "Joists and ceiling as rich; no hung food or tools on the wall below, and the hung object is flat angular olive strips that read as a placeholder",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "Stepped stone pillar capital, lantern on iron bracket, joists, curtain rail",
+   "ours": [
+    2,
+    0,
+    5,
+    3.4
+   ],
+   "render": 2,
+   "there": "Stepped pillar capital with moss, joists, lantern",
+   "says": "Capital as well formed and textured; lantern hangs clear and plainer, no iron bracket or binding",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "Joists, curtain head, two herb bunches and strings of onions and garlic",
+   "ours": [
+    5.4,
+    0.8,
+    7.2,
+    3.2
+   ],
+   "render": 1,
+   "there": "A flat stack of olive cards on a bent stick under the joists",
+   "says": "Study far richer: rounded herbs, onions, garlic, curtain. Ours is flat untextured blades",
+   "score": 15
+  },
+  {
+   "square": "B1",
+   "shows": "Stone shelves on corbels full of jars, bowls, folded cloths; pegs with rope and tools",
+   "ours": [
+    5.3,
+    3.6,
+    7.6,
+    6.5
+   ],
+   "render": 1,
+   "there": "Three corbelled shelves with bottles, jugs, cups, candles, small stick bundles",
+   "says": "Shelves as good; wares fewer and simpler, the bundles are flat sticks, candle glows are flat discs, no pegs with rope or tools",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "Shelves with figurines, laid table with bread and candles, saws and knives, rope, niche, tall jars",
+   "ours": [
+    4,
+    3.4,
+    6.6,
+    6.7
+   ],
+   "render": 1,
+   "there": "Arched niche, tool board with thin line drawings of tools, shelves, small table with mugs",
+   "says": "Study much fuller: modelled saws and knives, figurines, laid table, big jars. Ours tools are flat outline drawings on a plank",
+   "score": 50
+  },
+  {
+   "square": "B3",
+   "shows": "Stone pillar with tools hung on it, arched lit niche, bed with blanket and pillow, curtain",
+   "ours": [
+    1.2,
+    2.6,
+    4,
+    8.4
+   ],
+   "render": 1,
+   "there": "Mossed pillar, bed pad on logs, mat",
+   "says": "Pillar form equal but nothing hung on it and the moss is a mirrored blotch decal; bed pad a smooth flat slab, no pillow, no lit niche or curtain",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "Arched lit niche with candles and lamp on rock wall (armour not counted)",
+   "ours": [
+    3.9,
+    3.5,
+    5,
+    5.2
+   ],
+   "render": 1,
+   "there": "Arched niche blown out by white light with a small stack of pale discs",
+   "says": "Niche form is there; contents are lost in glare, no candles or lamp to be seen",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "Stool, woven pot, folded stack, rush mat under table, flagstones",
+   "ours": [
+    3.7,
+    5,
+    5.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "Table with mugs and plate, chair, flagstones",
+   "says": "Table and chair sound but thin and plain; no pot, stack or rush mat under them",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "Stool with rungs, table, stacked stone blocks, fringed mats, flagstones",
+   "ours": [
+    7.2,
+    6,
+    9,
+    8.4
+   ],
+   "render": 1,
+   "there": "Three-legged stool, red jar, flagstones",
+   "says": "Floor equal; stool simpler, no rungs; no table, blocks or mats so the corner is bare",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "Moulded pillar base, large woven mat, flagstones",
+   "ours": [
+    2,
+    6.2,
+    4.6,
+    9.8
+   ],
+   "render": 1,
+   "there": "Moulded pillar base, patterned mat, flagstones",
+   "says": "Base, mat and floor as rich",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Bed with woven blanket and pillow on painted plinth, rubble, timber post, mat",
+   "ours": [
+    0.7,
+    5.4,
+    2.6,
+    7.6
+   ],
+   "render": 1,
+   "there": "Painted plinth with logs and a smooth brown pad",
+   "says": "Plinth as rich; bedding is a hard glossy slab with no blanket, pillow or folds, no rubble or post",
+   "score": 65
+  }
+ ],
+ "whole_sha": "af6f12fe3d15f8cf72891b5bf5bdfdcf57b4e3d8da088df14ded53126b94b3df"
+}

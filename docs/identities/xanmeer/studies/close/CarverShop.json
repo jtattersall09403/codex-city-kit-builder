@@ -1,0 +1,187 @@
+{
+ "leave": "The tree stump. The tool board's exact tools are the game's own.",
+ "study_sha": "0c05c165537f3fbc951960c744635b4c63d9f1db3667d3bf31241dfd2e4ad5ef",
+ "renders": [
+  "stair-street-6.jpg",
+  "stair-street-12.jpg"
+ ],
+ "renders_sha": [
+  "341905cdfbe44024d3136f60908d9da604ffb4e5e57fc8411570c167ade10ba9",
+  "466531c84f60265b0a4e0f854d579ca188d8e58bb6ed736ffadb707119278268"
+ ],
+ "whole": {
+  "says": "Walls, frieze, counter and lantern match. Short: hung herbs and fish are broken-looking slats, tool board has no tools, shelves thin, workbench has no work on it, right corner and floor bare, hearth pan flat",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Painted serpent frieze with tile grid, moulded stone string course, ceiling beam end, coursed wall with red joints",
+   "ours": [
+    0,
+    0.2,
+    2.6,
+    3.0
+   ],
+   "render": 1,
+   "there": "Frieze and wall equal to the study, with flat olive slats and a straw rod hanging in front",
+   "says": "Masonry and paint equal; the hung bundle reads as broken flat strips with hard black faces",
+   "score": 82
+  },
+  {
+   "square": "A2",
+   "shows": "Frieze, ceiling slab with rods, beam, hung herb bunch",
+   "ours": [
+    2.2,
+    0,
+    4.8,
+    3.0
+   ],
+   "render": 1,
+   "there": "Frieze, ceiling rods, beam, stack of olive slats on a rod",
+   "says": "Surfaces equal; where the study has a leafy herb bunch ours has flat overlapping slabs that look like a fault",
+   "score": 78
+  },
+  {
+   "square": "A3",
+   "shows": "Hanging lantern, herb bunches and dried fish on lines from the ceiling, frieze",
+   "ours": [
+    4.0,
+    0,
+    6.6,
+    3.4
+   ],
+   "render": 1,
+   "there": "Hanging lantern on a rope block, frieze, beam",
+   "says": "Lantern equal; no herb bunches or small dried fish on lines, the olive slats at the edge look broken",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "Three whole fish and a herb bunch on a cord, ceiling, frieze",
+   "ours": [
+    7.0,
+    0,
+    9.8,
+    3.0
+   ],
+   "render": 1,
+   "there": "Frieze, ceiling, olive slats and two thin rods",
+   "says": "The study is much richer: no fish at all and no herb bunch, only flat slats and bare sticks",
+   "score": 62
+  },
+  {
+   "square": "B1",
+   "shows": "Window in stone surround, plank board with two ordered rows of real chisels, carved fish",
+   "ours": [
+    0,
+    2.9,
+    2.9,
+    6.6
+   ],
+   "render": 1,
+   "there": "Window surround and a plank board with tool outlines scratched on it, carved fish below",
+   "says": "Surround and wall equal; the board is bare outlines where the study has two rows of modelled chisels (the tools are the game's own, but none shows)",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "Tool board with mallets and chisels, three coils of rope on pegs, shelf end and lantern",
+   "ours": [
+    3.4,
+    3.6,
+    4.6,
+    4.6
+   ],
+   "render": 2,
+   "there": "Four rope coils on a peg rail on the far wall, seen only from the second view",
+   "says": "The coils are good though thin; no tool board with mallets beside them, and the main view has bare wall here",
+   "score": 76
+  },
+  {
+   "square": "B3",
+   "shows": "Stone shelves full of figurines, skulls, pots and cups; patterned weaving; counter with tools and two lanterns; crates",
+   "ours": [
+    3.6,
+    3.0,
+    7.0,
+    6.6
+   ],
+   "render": 1,
+   "there": "Shelves with pots, cups and lantern, weaving, counter with two lanterns and tools",
+   "says": "The study is richer: no figurines or rows of skulls, sparser shelves, a simpler weaving, no crates behind the counter",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "Two stone shelves with carved figurines, a clay spider, dish; arrows in a pot, two pickaxes, jug",
+   "ours": [
+    6.8,
+    4.0,
+    9.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "Two shelves with pots, two clay spiders and two brown bars, a chest below",
+   "says": "The study is richer: no carved figurines, pickaxes, arrow pot or jug; the bars are featureless blocks and the spiders are angular",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "Hearth between stone blocks: copper pan over glowing coals, stump with carved fish, stone lump",
+   "ours": [
+    0,
+    6.2,
+    3.0,
+    10
+   ],
+   "render": 1,
+   "there": "Hearth blocks, stump and carved fish, a pan, a long pole across the front",
+   "says": "The study is richer: the pan is a flat grey faceted dish instead of worn copper, no coals or flames under it, a blown-out yellow glow, no stone lump, and the pole crosses the view",
+   "score": 68
+  },
+  {
+   "square": "C2",
+   "shows": "Carver's stone bench with half-carved serpent head, chisels, mallet, heap of stone chips, coiled basket ring",
+   "ours": [
+    3.0,
+    4.7,
+    4.6,
+    8.6
+   ],
+   "render": 1,
+   "there": "A toothed serpent head on a stepped plinth with moss",
+   "says": "The head is large but blocky with cone teeth and dim; no chisels, mallet, stone chips or coiled ring, so no sense of work in progress",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "Stone counter with painted serpent panel, moulded top and base",
+   "ours": [
+    4.4,
+    5.8,
+    7.6,
+    9.8
+   ],
+   "render": 1,
+   "there": "Stone counter with painted serpent panel and moulding",
+   "says": "Equal: same paint, moulding and wear",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "Two woven rush mats, clay pot, basket of stone chips, tall two-handled jar, big baskets",
+   "ours": [
+    7.3,
+    5.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Flagstones, a chest, a big jar, a basket edge",
+   "says": "The study is much richer: no rush mats, stone-chip basket or grouped jars and baskets; chest is a plain streaked box",
+   "score": 65
+  }
+ ],
+ "whole_sha": "69aa829611856a2e42969b7b611c5b646fced553c99068dd82adfb843034d7de"
+}

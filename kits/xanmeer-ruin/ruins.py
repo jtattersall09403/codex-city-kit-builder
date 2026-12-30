@@ -37,8 +37,8 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
         if t > .999: return x, deep+.45, h-.03
         t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
     rubble(m, core, 12, 8, tone=np.array([.52, .46, .38])*1.)
-    for i in range(int(11*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
-        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.22, .52); block(m, (x, y-.02+R.uniform(0, .10), z-.10), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
+    for i in range(int(17*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
+        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.20, .60); block(m, (x, y+.04+R.uniform(0, .10), z-.12), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
     for i in range(int(9*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.42); hull(m, q)
@@ -119,7 +119,8 @@ def lianas(L=3.6, drop=2.6, n=9, seed=1):
     """Roots that have come through a roof and hang: along x from the origin, from z 0 down."""
     m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}')
     for i in range(n):
-        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); tube(m, craft.smooth_path([(x, y, .3), (x+q*.2, y, -d*.3), (x+q*.8, y+q*.3, -d*.65), (x+q*.6, y+q*.5, -d)], .3), R.uniform(.03, .08), .008, (.60, .48, .34), 5, seed=i)
+        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); p = [(x, y, .3)]+[(x+q*.6*t+.10*math.sin(5*t+i*2.1), y+q*.4*t+.09*math.sin(4.3*t+i*1.3), -d*t) for t in (.12, .28, .44, .60, .78, 1.)]; tone = np.array((.40, .33, .24))*R.uniform(.75, 1.15); tube(m, craft.smooth_path(p, .14), R.uniform(.022, .058), .004, tone, 7, seed=i)
+        for k in range(2): c = p[2+(i+k) % 4]; e = d*R.uniform(.12, .30); a = R.uniform(0, 6.28); tube(m, craft.smooth_path([c, (c[0]+.10*math.cos(a), c[1]+.10*math.sin(a), c[2]-e*.4), (c[0]+.13*math.cos(a+.5), c[1]+.13*math.sin(a+.5), c[2]-e)], .10), .014, .003, tone*.95, 5, seed=i+k)
     return m
 
 

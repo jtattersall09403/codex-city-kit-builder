@@ -1,0 +1,164 @@
+{
+ "leave": "Nothing.",
+ "study_sha": "55c9c81b41f72fd8aa0824894a0f8189a187138841a8fce73b5e435d29201787",
+ "renders": [
+  "crocodile-light-2.jpg",
+  "crocodile-light-1.jpg",
+  "crocodile-light-9.jpg"
+ ],
+ "renders_sha": [
+  "ec74f31ddab4bda92f7b9c6f7e90781c4e909cfb563d24cdb2ebef0e7b7ff43e",
+  "99ce4a7ef6c2f1128c4c0cea5e29d34ff5fb8e4e8ca450c5f2c7fb7ead3c51c3",
+  "594c6c0e965d31219816f05202091a5060752b8012612df5f1add099159794a1"
+ ],
+ "whole": {
+  "says": "close in form and light; the study is a little richer in the head's coursed masonry and in boats, bales and rubble on the landing",
+  "score": 88
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plain evening sky with cloud",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: sky only",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "sky; the crest blocks of the head's back, jointed cracked stone",
+   "ours": [
+    3.9,
+    2.7,
+    5.2,
+    3.7
+   ],
+   "render": 1,
+   "there": "the crest blocks of the head, scale-faced stone with moss",
+   "says": "study slightly richer: each crest block is its own cracked stone; ours is one mass with a repeated scale tile and straight facets",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "sky; the nostril bumps of the snout, rounded jointed stone",
+   "ours": [
+    4.7,
+    1.1,
+    6.4,
+    3.6
+   ],
+   "render": 2,
+   "there": "the two nostril bumps and front of the snout, seen closer",
+   "says": "study richer in form and joints: rounded separate stones; ours a flat-fronted lump with a tiled scale pattern and thin scored lines",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "plain evening sky with cloud",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: sky only",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "ruined tower with a zigzag band, broken tilted blocks, leafy growth",
+   "ours": [
+    0,
+    4.7,
+    2.3,
+    7.0
+   ],
+   "render": 1,
+   "there": "ruin tower with zigzag band, broken blocks, leafy growth",
+   "says": "as rich: same band, coursed stone, tilted blocks and growth, sharply cut",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "side of the head: tower, coursed head, glyph band, teeth, platform with cornice, hanging weed, plants",
+   "ours": [
+    2.7,
+    3.4,
+    5.0,
+    6.7
+   ],
+   "render": 1,
+   "there": "head side with tower, glyph band, teeth, platform with carved band and plants",
+   "says": "study richer: deep coursed blocks build the head and weed hangs from the landing; ours has a flat tiled-scale skin with shallow relief, though the platform carving and plants are good",
+   "score": 86
+  },
+  {
+   "square": "B3",
+   "shows": "jaws with fire bowl, round tower, barrels, pedestals, stair with balustrades, rubble, lantern, boats, painted panel",
+   "ours": [
+    5.0,
+    4.0,
+    7.6,
+    6.9
+   ],
+   "render": 1,
+   "there": "fire bowl, round tower, stair with balustrades, pots, pedestals, boat",
+   "says": "study richer in things of use: barrels, a rubble block pile, a lit lantern and a brighter painted panel; ours has three pots and a bare landing to the right",
+   "score": 86
+  },
+  {
+   "square": "B4",
+   "shows": "far shore, boats, a low flat ruined platform with stones",
+   "ours": [
+    8.6,
+    5.9,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "a low flat ruined platform with a fallen stone on the water",
+   "says": "as rich: a jointed rim and a fallen block, equal in edges and wear",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "the near ruin's wall hung with long vines, its reflection",
+   "ours": [
+    0,
+    6.2,
+    2.3,
+    7.7
+   ],
+   "render": 1,
+   "there": "the near ruin wall with its patterned course and long hanging vines",
+   "says": "as rich: same hanging growth over a patterned wall",
+   "score": 100
+  },
+  {
+   "square": "C2",
+   "shows": "open water and reflections, no built thing",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: water and reflection only",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "open water and reflections, no built thing (a game boat)",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: water and a plain game boat",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "open water and reflections, no built thing",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: water and reflection only",
+   "score": null
+  }
+ ],
+ "whole_sha": "25eeaed0aa23a0305250be1d08d80e9d1a2277cadf3fdee911cb85a25eb17136"
+}

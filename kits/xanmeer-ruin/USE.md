@@ -9,7 +9,7 @@ What the Argonians built before the Duskfall, as it stands now: bleached stone w
 | `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots, lianas, curtain of moss |
 | `halls.py` | vault (closed, or open as a light well), gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
 | `carved.py` | head (reptile, or a crocodile as long as a house with a way in), serpent pier, idol in three poses, leaning at any angle |
-| `relics.py` | altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw |
+| `relics.py` | altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, hoist |
 | `furnish.json` | what the priests left in rows, and what smugglers and robbers bring |
 
 ## How it joins

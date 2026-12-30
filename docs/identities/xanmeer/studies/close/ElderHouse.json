@@ -1,0 +1,187 @@
+{
+ "leave": "The banded chest with a dragon's look.",
+ "study_sha": "cd748545e2914772e1d05984ab605b5d4021b1bbcfda1881d4373a4f693dd59b",
+ "renders": [
+  "stair-street-8.jpg",
+  "stair-street-14.jpg"
+ ],
+ "renders_sha": [
+  "b52355a9d244adcb09ee70dbb8c5e99eb50cf4ec370be32995a8de8e1ce34b6f",
+  "ac6b1a0eecf7ffddcd40b6dae9b2c3cc784f51f463f73a8a84d339ed3e8b3b2c"
+ ],
+ "whole": {
+  "says": "Masonry, frieze and ceiling equal; far poorer in furnishing: plain chest, no chair or bench, few wares and herbs, flat rugs and pale bed pads; in the second view a large faceted beige lump fills the lower right",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Bundles of dried herbs and a net bag on cords before the serpent frieze and ashlar",
+   "ours": [
+    2.8,
+    0,
+    4.5,
+    3
+   ],
+   "render": 1,
+   "there": "A thin stick sprig, a flat card stack on a rod, frieze and mossy ceiling",
+   "says": "Study far richer: full leafy herb bundles and net bag on rope. Ours is sparse sticks and flat angular cards that read as placeholders",
+   "score": 30
+  },
+  {
+   "square": "A2",
+   "shows": "Serpent frieze, cornice, ceiling slats and beam, cords",
+   "ours": [
+    0,
+    0,
+    3,
+    2.8
+   ],
+   "render": 1,
+   "there": "Same serpent frieze, cornice, ashlar, mossy ceiling",
+   "says": "Frieze and stone as rich, sharper in relief",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Ceiling beam with a cord hung with feathers, dried things, gourd and herbs",
+   "ours": [
+    4.2,
+    0,
+    8,
+    3.3
+   ],
+   "render": 1,
+   "there": "Two patterned hanging baskets, beams, moss, frieze",
+   "says": "Baskets well woven but study has a strung cord with many different dried things and herbs; ours is much emptier",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "Hanging herbs and net-hung gourd, cornice, big ashlar side wall",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "Same cornice, frieze, side wall; no hung things",
+   "says": "Stone equal; study has hanging herbs and a netted gourd where ours has nothing",
+   "score": 75
+  },
+  {
+   "square": "B1",
+   "shows": "Big weathered ashlar and the stone jamb of a niche with green masks",
+   "ours": [
+    0,
+    2,
+    3.3,
+    6
+   ],
+   "render": 1,
+   "there": "Ashlar wall and lintelled niche with serpent panels and candles",
+   "says": "Equal or ours richer in masonry and carved panels",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Niche of green masks, turtle shell and lamps, woven hanging, wicker chair, spear, jar, shelves",
+   "ours": [
+    2,
+    3,
+    5.6,
+    6.9
+   ],
+   "render": 1,
+   "there": "Niche with three flat serpent panels and candles, hanging, one large jar, stepped shelf with pale eggs",
+   "says": "Study much richer: carved masks, turtle shell, wicker chair, spear, small wares. Ours has no seat or spear, and the eggs are plain smooth lumps",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "Stone tub with ferns, window, woven hanging, shelves of figurines and stones, jars, mats",
+   "ours": [
+    5.4,
+    3.4,
+    8,
+    6.6
+   ],
+   "render": 1,
+   "there": "Tub, fern planters, window, hanging, mat",
+   "says": "Tub and window equal; no jars, few shelf goods, no water in the tub, ferns flat bright cards",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "Side wall of ashlar, window reveal with cloth, jars, bed",
+   "ours": [
+    7.7,
+    3,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "Same side wall, window reveal and cloth",
+   "says": "Wall equal; no jars or coloured bedding beside it",
+   "score": 95
+  },
+  {
+   "square": "C1",
+   "shows": "Carved banded chest with metal straps and lock plate, rush mat",
+   "ours": [
+    0,
+    6.2,
+    3,
+    9.6
+   ],
+   "render": 1,
+   "there": "Plain wooden trough with a flat square plate and two bent bars over it",
+   "says": "Study far richer: carved panels, metal bands, studs, lock. Ours has no carving or lid form, stretched grain, straps floating off the body. The dragon look is left out on purpose, the craft is not",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "Hearth kerb blocks and fire with logs and embers, chair legs, pot, rush mat",
+   "ours": [
+    3.6,
+    6.3,
+    5.8,
+    9.4
+   ],
+   "render": 1,
+   "there": "Hearth ring, standing stones, flames, iron pan on stand, slats",
+   "says": "Hearth stones as rich; flames are flat pale sheets with no embers or charred logs, fuel is clean new slats; no rush mat",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "Hearth blocks, low wooden bench, rush mats, bed foot",
+   "ours": [
+    4.6,
+    5.9,
+    7.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "Hearth stones, pan, flat salmon rug with green lozenges, small patterned mat",
+   "says": "Study richer: wooden bench, thick fringed reed mats. Ours main rug is a flat untextured colour slab with a hard edge; no bench",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "Stone kerb along the wall foot, ashlar, mat, bed foot",
+   "ours": [
+    7.6,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Kerb, ashlar wall, bed foot",
+   "says": "Stone equal; no reed mat",
+   "score": 95
+  }
+ ],
+ "whole_sha": "baa70b7d52db3d36c3069575358955e390fa3b50f577b83795c49d70d300bb79"
+}

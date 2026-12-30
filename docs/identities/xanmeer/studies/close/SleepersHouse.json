@@ -1,0 +1,187 @@
+{
+ "leave": "The iron tripod: our pot stands on the hearth stones.",
+ "study_sha": "c7d8f342b58463ce86218fb647159251229caa3864d210eed09332be1797f554",
+ "renders": [
+  "stair-street-7.jpg",
+  "stair-street-13.jpg"
+ ],
+ "renders_sha": [
+  "5ab80943fe5b6ac719d74fd9cd2ec729e1cfad940f4ab062da0f07bc845a2659",
+  "2513dfbf358a17145a22d1b6eb3f9d945206fe28d0fb9b81cc65e105ce896d88"
+ ],
+ "whole": {
+  "says": "Same room and masonry, as rich in stone and floor; poorer in hung food, soft cloth, pottery and the fire; flat placeholder shapes show",
+  "score": 78
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Painted relief serpent frieze on green tile, stone cornice band, weathered ashlar with red joints",
+   "ours": [
+    0,
+    0,
+    2.5,
+    2.5
+   ],
+   "render": 1,
+   "there": "Same serpent relief on green tile, cornice and ashlar",
+   "says": "Equal; ours a little sharper, with moss",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "Hanging lantern with dark frame and yellow panes, chain, frieze and beam behind",
+   "ours": [
+    3.5,
+    0,
+    6,
+    3.1
+   ],
+   "render": 1,
+   "there": "Same lantern, frieze, mossy ceiling, a hanging herb rack",
+   "says": "Lantern as good as study",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "Plank ceiling and beam, strings of onions, peppers, garlic and a dried fish",
+   "ours": [
+    5,
+    0.9,
+    7.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "Flat angular yellow-green cards on thin frames and a dark box slab hung from rods, one patterned basket",
+   "says": "Study far richer: rounded strung food and fish. Ours herb bundles read as flat paper blades on rectangles, the dark box as an untextured block",
+   "score": 35
+  },
+  {
+   "square": "A4",
+   "shows": "Hanging fish and garlic, ceiling boards, frieze turning the corner, head of shutter",
+   "ours": [
+    7,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "Two patterned hanging baskets, ceiling boards, frieze turning, shutter head",
+   "says": "Baskets well woven; a flat round dark and brown disc painted on the ceiling over the basket; less variety than fish and garlic",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "Peg rail with a draped cloak, a hanging flask/lantern and a coiled rope on big ashlar",
+   "ours": [
+    0.4,
+    2.3,
+    3,
+    5.3
+   ],
+   "render": 1,
+   "there": "Peg bar and a flat board of matting with five dark slits",
+   "says": "Study richer: draped cloth with folds, flask, coiled rope. Ours is a flat rigid slab with a smeared blurry texture and painted-on looking blades",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "Lintelled lamp niche, knife rack, rope, bed with folded blanket, pillow and slat frame",
+   "ours": [
+    2.9,
+    3.1,
+    5.4,
+    7
+   ],
+   "render": 1,
+   "there": "Lintelled niche with candle, rope rack, bed with mat pad and pillow",
+   "says": "Stonework equal; bed pad is a smooth flat slab with no folded blanket; fewer hung things",
+   "score": 85
+  },
+  {
+   "square": "B3",
+   "shows": "Shelves full of pots, patterned basket, barrel, niches, red-blanket bed, cauldron on iron hanger over fire",
+   "ours": [
+    5.7,
+    3.3,
+    7.8,
+    6.9
+   ],
+   "render": 1,
+   "there": "Shelves with small bowls, basket, barrel, fire as a white glowing block beside a stone post, shallow tray, flat rug",
+   "says": "Study fuller and deeper: many big jars, cauldron, real flames and embers. Ours fire is a blown-out white slab with no flame shape, shelves thinly stocked, no pot on the hearth",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "Woven wall hanging, banded chest, basket, hammer and tools, open shutter on the window",
+   "ours": [
+    7.6,
+    2.4,
+    9.6,
+    6.2
+   ],
+   "render": 1,
+   "there": "Pale diamond hanging, basket, stacked sticks, shutter on window",
+   "says": "Shutter and wall equal; no chest or leaning tools, hanging flatter and washed out",
+   "score": 75
+  },
+  {
+   "square": "C1",
+   "shows": "Bed with blanket, pillow, woven pad on timber frame on a plinth with inlaid stepped band, rush mat",
+   "ours": [
+    0,
+    6.6,
+    2.5,
+    9.8
+   ],
+   "render": 1,
+   "there": "Bed on timber frame on inlaid plinth, pillow, red and tan covers",
+   "says": "Frame and plinth equal; covers are flat rigid sheets with hard polygon edge against a draped woven blanket; no floor mat",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "Plinth with inlay band, fringed rush mats, broken flagstones with mossy joints",
+   "ours": [
+    2.4,
+    6.2,
+    5.8,
+    9.3
+   ],
+   "render": 1,
+   "there": "Inlaid plinth, patterned red rug, mossy flagstones",
+   "says": "As rich; rug is flat without fringe but well patterned",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Three-legged stool, hearth kerb, table legs, cracked flagstones",
+   "ours": [
+    5.8,
+    6.5,
+    7.6,
+    9.4
+   ],
+   "render": 1,
+   "there": "Stool, hearth kerb, table legs, flagstones",
+   "says": "Equal in form, edges and wear of stool, table legs and cracked flagstones",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "Slatted table with clay mug, flatbread plate, bowls and fish, turned legs and rails",
+   "ours": [
+    7,
+    6,
+    9.4,
+    10
+   ],
+   "render": 1,
+   "there": "Slatted table, mug, flat disc tray and two red ovals",
+   "says": "Table equal; food is flat red ovals and a flat disc against flatbread, fish and bowls",
+   "score": 80
+  }
+ ],
+ "whole_sha": "887a26073481a312b3c7a03aeea93fad5bbf11f44aa85e222b6c1b3ad819cd7b"
+}

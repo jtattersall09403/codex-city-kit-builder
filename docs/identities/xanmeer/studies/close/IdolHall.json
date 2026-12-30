@@ -1,0 +1,189 @@
+{
+ "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed.",
+ "study_sha": "9dd6d675551cafde38c66b3b260f0f8fb1355a99a664558fd6c4253398a72cea",
+ "renders": [
+  "idol-pit-6.jpg",
+  "idol-pit-7.jpg",
+  "idol-pit-8.jpg"
+ ],
+ "renders_sha": [
+  "459ede4bf5e94e4034638bf0b05428ebeb5b494755231fc18a2659681c7d5133",
+  "b036f5fb18139abe6e2bc1a4693f88d39f863cb4765e2321ce0f309d442c231f",
+  "ccdc15175382175a678560450e95316390d73badb5cbf97ce578cf73be9239d1"
+ ],
+ "whole": {
+  "says": "masonry and ceiling match, but the heap and idol are blocky with one repeated scale texture, carved slabs are flat prints, the vault has no broken opening and hangs blade-like roots, little rubble, and floor lamps blow out the stone",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "stepped corbel courses of cut slabs over a painted glyph frieze and cracked wall blocks",
+   "ours": [
+    0.0,
+    0.0,
+    2.5,
+    3.2
+   ],
+   "render": 1,
+   "there": "corbel courses, painted glyph frieze, coursed wall",
+   "says": "equal: same depth, edges, frieze and crack detail, with moss on ours",
+   "score": 100
+  },
+  {
+   "square": "A2",
+   "shows": "corbel courses with hanging moss and roots, broken open vault with fallen-edge stones and the idol's headdress",
+   "ours": [
+    2.8,
+    0.0,
+    5.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "corbel courses, hanging pale strips, top of the idol",
+   "says": "courses equal; ours has no broken opening, the roots are flat pale blades like spikes hanging in a row, no hanging moss, and the idol headdress is a smeared plain block with banded shading",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "broken opening with rubble edges, pale root tangle, mossy corbel courses",
+   "ours": [
+    4.6,
+    0.0,
+    7.4,
+    3.2
+   ],
+   "render": 1,
+   "there": "corbel courses, hanging pale strips, idol top",
+   "says": "study richer: ragged broken vault with rubble, branching fine roots, moss trails. Ours roots are straight flat blades and there is no opening",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "corbel courses with worn pale edges over a painted glyph frieze and wall blocks",
+   "ours": [
+    7.5,
+    0.0,
+    10.0,
+    3.3
+   ],
+   "render": 1,
+   "there": "corbel courses, painted glyph frieze, wall",
+   "says": "equal in masonry, edges and frieze",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "fallen carved stone frame with deep glyph bands and relief panel against a coursed wall",
+   "ours": [
+    0.0,
+    3.2,
+    3.2,
+    6.6
+   ],
+   "render": 1,
+   "there": "leaning painted slab and scale-textured blocks",
+   "says": "study far richer: deep carved glyph bands and relief on a thick moulded frame. Ours slab is a flat printed panel of repeated rectangles and the blocks are boxes under one tiled scale pattern",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "fallen scaled reptile heads and blocks, a timber hoist, and the seated crocodile idol with bowl and headdress",
+   "ours": [
+    2.6,
+    2.2,
+    6.0,
+    6.4
+   ],
+   "render": 1,
+   "there": "heap of scaled blocks and the seated idol with bowl",
+   "says": "study has modelled heads with eyes, nostrils and graded scales and a carved idol with headdress and hands. Ours heap reads as stacked boxes in one scale texture, the idol blocky with a featureless face",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "scaled fallen head, carved frame slabs, ladder and saw, idol arm and candles",
+   "ours": [
+    5.8,
+    3.2,
+    8.6,
+    7.0
+   ],
+   "render": 1,
+   "there": "fallen scaled blocks, painted slab, claw shapes",
+   "says": "study's fallen head reads as a head with carving and relief frames; ours is a jumble of faceted boxes with a flat printed slab",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "large coursed wall with chipped blocks, niche, frieze, and a carved fallen slab",
+   "ours": [
+    7.8,
+    2.6,
+    10.0,
+    6.4
+   ],
+   "render": 1,
+   "there": "coursed wall, frieze and painted slab leaning on the right",
+   "says": "wall equal; ours carved slab is a flat printed panel where the study's is a deep carved frame",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "two tall deeply carved glyph slabs, a scaled stone and a broken block; crate and tool box are the game's",
+   "ours": [
+    0.0,
+    3.4,
+    2.4,
+    7.8
+   ],
+   "render": 1,
+   "there": "painted slab, a hand-like stone claw and scaled blocks",
+   "says": "study's two slabs are deeply carved in relief with worn edges; ours is a flat decal of repeated rectangles. Crate and tool box not counted",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "hollow under a carved scaled head with rubble, cracked floor; lantern and bedroll are loose things",
+   "ours": [
+    0.0,
+    5.8,
+    3.9,
+    10.0
+   ],
+   "render": 1,
+   "there": "fallen reptile head with claw, teeth and scales",
+   "says": "ours head has good bulk but faceted flat planes, no eye or nostril carving, no rubble or cracked floor, and is blown out pale by the floor lamp; loose things not counted",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "stepped worn blocks with scattered grit and rubble, saw, ladder",
+   "ours": [
+    4.4,
+    6.0,
+    7.2,
+    10.0
+   ],
+   "render": 1,
+   "there": "causeway of stepped slabs over the floor",
+   "says": "study's blocks are thick, cracked, chipped and strewn with grit and rubble; ours are near identical clean bevelled slabs with flat moss speckle, washed out, no grit",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "a carved stone lashed on a timber sledge with straw and rope, broad cracked floor slabs, loose blocks",
+   "ours": [
+    7.2,
+    5.8,
+    10.0,
+    10.0
+   ],
+   "render": 1,
+   "there": "a fallen reptile head with cone teeth beside a floor lamp",
+   "says": "no sledge with lashed stone, no loose rubble or slab floor detail; ours teeth are plain cones and the head is washed out by a bare glowing lamp dish",
+   "score": 55
+  }
+ ],
+ "whole_sha": "a78d36d659ed2a4592e817c193202662ab405ff103f6e78fe70782d5dea15a7a"
+}

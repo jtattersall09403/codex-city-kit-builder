@@ -1,0 +1,187 @@
+{
+ "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps.",
+ "study_sha": "e7fc6861946afb21608d8ba21f6ee41c2ceecdac1a117b283d6ef2d7e2a88697",
+ "renders": [
+  "crocodile-light-6.jpg",
+  "crocodile-light-7.jpg"
+ ],
+ "renders_sha": [
+  "ddace7997ac09b73bb5b8d52970a77ca1beb9352127f7967e430d4afd0f65c25",
+  "d89b19e5d4abadaed347ad826ae50946135393393eed43cf61ae2c419f632a47"
+ ],
+ "whole": {
+  "says": "the shell matches; the study is far richer in furnishing: goods along the walls, a filled niche, a laden table and a full cargo net, where ours stands mostly bare with a flat orange rug",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "hanging lantern on a hook, painted glyph frieze with moulding, ashlar blocks",
+   "ours": [
+    0.3,
+    0.9,
+    2.8,
+    3.5
+   ],
+   "render": 1,
+   "there": "lantern, frieze and wall, a ceiling beam",
+   "says": "study a little richer: a glowing lantern on a hook and coloured glyphs; ours lantern is dull, hangs into the beam with no chain, and the glyphs have lost their colour",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "dark ceiling slab, glyph frieze, niche lintel, timber hoist beam and rope",
+   "ours": [
+    2.6,
+    0,
+    5.1,
+    3.3
+   ],
+   "render": 1,
+   "there": "ceiling beams, frieze, rope",
+   "says": "as rich: beams, moss and carved frieze",
+   "score": 97
+  },
+  {
+   "square": "A3",
+   "shows": "hoist pulley with lashing and rope, shaft opening, frieze, wall",
+   "ours": [
+    4.6,
+    0,
+    7.3,
+    3.2
+   ],
+   "render": 1,
+   "there": "shaft opening, rope, frieze",
+   "says": "study richer: a pulley with lashing on a timber; ours is a bare rope that goes up with no pulley or hoist",
+   "score": 85
+  },
+  {
+   "square": "A4",
+   "shows": "glyph frieze large with colour, ceiling, big wall blocks",
+   "ours": [
+    7.5,
+    0.9,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "glyph frieze, ceiling and wall blocks",
+   "says": "as rich: the same frieze and blocks with added moss",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
+   "ours": [
+    0,
+    3.6,
+    2.6,
+    7.0
+   ],
+   "render": 1,
+   "there": "table with three jugs and two dishes, stools, bare green slat rails",
+   "says": "study far richer: no net, barrel, straw crate or papers; ours has flat green slats like an empty rack and a thin table with little on it",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "niche of statuettes and cups, maps, blades and cloak, lantern on crate, casks on rack, basket, hammock, mats",
+   "ours": [
+    2.4,
+    3.2,
+    5.0,
+    6.7
+   ],
+   "render": 1,
+   "there": "empty niche with one lamp, a board, hooks, a sack, a small box",
+   "says": "study far richer: ours niche has no statuettes or cups, and there are no casks, crate with lantern, basket, blades or cloak; the board reads as flat wood",
+   "score": 35
+  },
+  {
+   "square": "B3",
+   "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
+   "ours": [
+    4.4,
+    3.7,
+    7.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "cargo net with two barrels, stone bench, fire bowl",
+   "says": "study far richer: ours net is a stiff open cage of rope holding two barrels, the bench bare, with no cloth, bundles or matting",
+   "score": 45
+  },
+  {
+   "square": "B4",
+   "shows": "fire bowl on pedestal, ashlar wall, cask, bundle",
+   "ours": [
+    7.0,
+    3.4,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "fire bowl on pedestal and wall",
+   "says": "study slightly richer: a cask and bundle by the wall, embers in the bowl; ours flame and bowl burn out to flat white",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "roped bale, coil of rope, crate, net, flagstones",
+   "ours": [
+    0,
+    6.4,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "flagstones, slat rails, a flat orange rug",
+   "says": "study far richer: no roped bale, rope coil or crate; ours rug is a flat untextured orange slab with stuck-on diamonds",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "shaft curb and worn flagstones",
+   "ours": [
+    2.6,
+    6.2,
+    5.2,
+    9.6
+   ],
+   "render": 1,
+   "there": "shaft curb and flagstones, rug edge",
+   "says": "stone as rich; the flat orange rug beside it is plainly poorer than anything in the study",
+   "score": 88
+  },
+  {
+   "square": "C3",
+   "shows": "shaft curb, flagstones with moss in the joints, wet shine",
+   "ours": [
+    5.0,
+    6.2,
+    7.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "shaft curb and mossy flagstones",
+   "says": "as rich: curb, cracked flags, moss and shine",
+   "score": 100
+  },
+  {
+   "square": "C4",
+   "shows": "bed with woven cover and bolster, cask, chair back, flagstones",
+   "ours": [
+    7.5,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "bed, chair back, flagstones",
+   "says": "study richer: woven cover with folds, tied bolster and a cask; ours cover is a smooth pale green slab and there is no cask",
+   "score": 75
+  }
+ ],
+ "whole_sha": "333eb1ac64a749f797881a35204dd2e104359b85f7ef506bd4d7686e9e2ac731"
+}

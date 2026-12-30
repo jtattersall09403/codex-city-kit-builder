@@ -1,0 +1,177 @@
+{
+ "leave": "The puddles: the game's own rain makes them. The fruit laid along a wall top. The pitted cube in the foreground, which is no known thing.",
+ "study_sha": "1ec72c8abf04c41e22be3c16f35c0d4c252eec90032f044ccbb8ab9a52934e37",
+ "renders": [
+  "stair-street-5.jpg",
+  "stair-street-1.jpg"
+ ],
+ "renders_sha": [
+  "54ae1b0c1bcdc33a66a31a5d5bec937f2eb4871491781c21469d7aa8fc3c9c7f",
+  "8c31ac20ae621e56f676c720289e1a69e7dd5b5aed72b181fd06ea3bf5f6838b"
+ ],
+ "whole": {
+  "says": "The architecture and paving are near equal; the street is far emptier. Short: no cooking hearth in view, hung herbs, table, goods, loom or planted crops; bare planters",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Roof edge: coping stones, painted serpent frieze, thick trailing vines hanging over it",
+   "ours": [
+    0,
+    0,
+    3.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "Upper wall: painted frieze, coping, red cloths, trailing vines at the right",
+   "says": "The study is richer. Ours has a black open slot running along the frieze, thin teal drip strands hanging under the cloth, a flat smeared frieze, and vines only at the far end rather than spilling over the edge",
+   "score": 82
+  },
+  {
+   "square": "A2",
+   "shows": "Parapet with painted frieze, pole-railed green awning, big-leaf plant, ivy over the coping; jungle behind",
+   "ours": [
+    2.4,
+    0.8,
+    4.4,
+    3.2
+   ],
+   "render": 1,
+   "there": "Painted parapet with striped cloths and long trailing vines",
+   "says": "Vines as full; no pole-railed awning or broad-leaf planting on the roof, and the same black slot and smeared paint run through it",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "Only sky and free-standing trees",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Not counted: sky and free-standing trees",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "Only sky and far trees",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Not counted: sky and far trees",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Cooking bay: hung herb bunches, trestle table with crockery, benches, carved pillar, cauldron on a tripod over a stone-ringed fire with steam",
+   "ours": [
+    0.9,
+    4.5,
+    2.6,
+    6.3
+   ],
+   "render": 2,
+   "there": "A colonnade bay with a small fire, barrel, jars and washing, seen from above in the second render; from the street view this bay does not show and the near bay is empty",
+   "says": "The study is far richer: no hung herbs, table with crockery, benches, cauldron on tripod, stone fire ring or smoke; ours fire is a thin grill on stacked pots",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "Arcade: strings of peppers and herbs, hung baskets, two pillars, stacked firewood, woven baskets, jars, drying mat with fish, leaning loom frame, door",
+   "ours": [
+    2.0,
+    2.9,
+    5.0,
+    8.2
+   ],
+   "render": 1,
+   "there": "Two pillars, stone wall, one basket, a ferns clump, small log stack, mat with a few fish",
+   "says": "The study is far richer: no hung peppers, herbs or baskets, no jar group, no loom frame, a near-empty dark bay, a small log pile; a big fern stands where the goods are",
+   "score": 62
+  },
+  {
+   "square": "B3",
+   "shows": "Red awning with cloths, pole frame, stone planters full of broadleaf crops and gourds",
+   "ours": [
+    5.0,
+    3.8,
+    8.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "Lamp post, bare stone planters with moss, a few sparse plants",
+   "says": "The study is far richer: planters in ours are empty or thinly planted, no broad-leaf crops, no far awning with cloths",
+   "score": 64
+  },
+  {
+   "square": "B4",
+   "shows": "River and far jungle; a stone planter corner with gourds and trailing leaves",
+   "ours": [
+    7.6,
+    5.2,
+    9.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "Planter corner blocks with moss and a sprig of shrub",
+   "says": "Stonework near equal; no ivy trailing over the blocks, smoother and plainer faces",
+   "score": 82
+  },
+  {
+   "square": "C1",
+   "shows": "Flagstones with mossy joints, long slat mat with fish and bread, plant tufts, pillar base with ferns, indoor mat",
+   "ours": [
+    0.6,
+    6.6,
+    4.3,
+    9.6
+   ],
+   "render": 1,
+   "there": "Flagstones, a short woven mat with a few flat fish, one jar, log stack, pillar base",
+   "says": "The study is richer: the drying mat carries only a few pale flat shapes, no bread or bundles, no plants at the pillar base or in the joints; mossy flags are good",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "Flagstones with moss and weeds in joints (puddles left out), a stone block fitting with ledge (the pitted cube, left out)",
+   "ours": [
+    3.6,
+    6.2,
+    6.8,
+    9.8
+   ],
+   "render": 1,
+   "there": "Flagstones with mossy joints, awning post, grass clump",
+   "says": "Paving near equal; ours flatter and paler with few weeds and little height change; puddles and pitted block not counted",
+   "score": 86
+  },
+  {
+   "square": "C3",
+   "shows": "Low stone planter walls with stepped block ends, ferns in the gaps, mat with onions and leaves, ivy",
+   "ours": [
+    5.8,
+    5.8,
+    8.4,
+    8.8
+   ],
+   "render": 1,
+   "there": "Lamp pedestal between mossy planter blocks on flagstones",
+   "says": "Blocks near equal; no ferns in the gaps, no produce mat with onions and leaves, moss is flat painted patches and the ground between is bare",
+   "score": 70
+  },
+  {
+   "square": "C4",
+   "shows": "Stone planter trough with soil, tall grass, leafy shrub, moss and ivy on the rim",
+   "ours": [
+    7.4,
+    6.0,
+    10,
+    9.8
+   ],
+   "render": 1,
+   "there": "Planter trough with soil, shrub and tall grass",
+   "says": "Very close; ours soil is a smooth flat tan surface with no litter and the rim has no ivy",
+   "score": 89
+  }
+ ],
+ "whole_sha": "9de5d76a250e6fb956df50600400e3ceb6785df6e0e2abe4486d86c83c4075d2"
+}

@@ -75,6 +75,12 @@ def sun_disc(r=1.5, seed=1):
     for i in range(16):
         b = math.tau*i/16; long = .84 if i % 2 == 0 else .66; w = .085 if i % 2 == 0 else .06; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); A, B, C, D = d*r*.35-s*w*r, d*r*long, d*r*.35+s*w*r, d*r*.42+np.array([0, -.085, 0]); [q.__iadd__([0, -.036, 0]) for q in (A, B, C)]
         for t in ((A, B, D), (B, C, D)): v = np.cross(t[1]-t[0], t[2]-t[0]); t = t if v[1] < 0 else (t[0], t[2], t[1]); m.tris('XanMetal', t, [(q[0]*.5, .27+.17*(q[2]/r)) for q in t], 1.)
+    for q, k_, s_, y_ in ((36, .925, .026, -.085), (24, .565, .020, -.036), (16, .295, .018, -.10)):       # rows of beaten studs
+        for i in range(q): b = math.tau*(i+.5)/q; c = np.array((k_*r*math.cos(b), y_, k_*r*math.sin(b))); w_ = s_*r; tip = c+(0, -w_*.9, 0); o = [c+(w_*math.cos(t), 0, w_*math.sin(t)) for t in np.linspace(0, math.tau, 7)[:-1]]; [m.tris('XanMetal', [o[j], tip, o[(j+1) % 6]], [(p[0]*.5, .62+.17*(p[2]/r)) for p in (o[j], tip, o[(j+1) % 6])], 1.25) for j in range(6)]
+    for i in range(48):                                                        # a ring of short strokes outside the rays
+        b = math.tau*i/48; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); q_ = [d*r*.79-s*.012*r, d*r*.79+s*.012*r, d*r*.86+s*.018*r, d*r*.86-s*.018*r]; q_ = [p+(0, -.052, 0) for p in q_]; v = np.cross(q_[1]-q_[0], q_[2]-q_[0]); m.quad('XanMetal', *(q_ if v[1] < 0 else q_[::-1]), [(p[0]*.5, .62+.17*(p[2]/r)) for p in (q_ if v[1] < 0 else q_[::-1])], 1.15)
+    for rows in m.parts.values():                                              # three thousand years of green in what lies deep, and run down from it
+        for i, (P, UV, C, N) in enumerate(rows): p = P.reshape(-1, 3); g = np.clip(.45+.5*np.sin(p[:, 0]*9+2.2*np.sin(p[:, 2]*3))*np.sin(p[:, 2]*5+1.3)+(p[:, 1] > -.06)*.55-(p[:, 2]/r)*.18, 0, 1)[:, None]; rows[i] = (P, UV, np.clip(C.reshape(-1, 3)*(1-g*(.62, .18, .30))+g*(.02, .10, .08), 0, 1.4).reshape(P.shape), N)
     m.solid((0, -.06, 0), (r*1.6, .12, r*1.6)); return m
 
 
@@ -110,6 +116,15 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     return m
 
 
+def hoist(L=2.6, seed=1):
+    """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x."""
+    m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.turns(m, (0, 0, 0), (1, 0, 0), .20, .23, 6, .020, look.REED, 'rope'); R = random.Random(seed)
+    for g in (-1, 1): block(m, (g*.055, 0, -.56), (.04, .24, .40), None, .015, '', 'XanWood', .75, R); craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
+    craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); craft.pin(m, (.03, 0, -.36), (-.03, 0, -.36), .115, look.WOOD, 'beam0', sides=14, heads=(False, False))
+    for g in (-1, 1): craft.turns(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .19, .22, 3, .016, look.REED, 'rope')
+    return m
+
+
 def sledge(L=1.9, w=.85, load=True, seed=1):
     """A stone-hauler's sledge: two runners turned up in front (-y), slats, and a wrapped face roped down on straw."""
     m = Mesh(); R = random.Random(f'sledge{L}{seed}')
@@ -127,4 +142,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw, hoist)}

@@ -1,0 +1,189 @@
+{
+ "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way.",
+ "study_sha": "10f6560095ec3efa54fa214869954bac2c87b0e5d6393e54e4546caad7fced1d",
+ "renders": [
+  "drowned-temple-5.jpg",
+  "drowned-temple-6.jpg",
+  "drowned-temple-7.jpg"
+ ],
+ "renders_sha": [
+  "83675cc7468a31e525fc4868be4572133d87255225e04db8c0024f92689b051b",
+  "24afbeebf869d6575956c6a88af7552f64e672d75d496d972e48aadb56ebbc4f",
+  "4a897cdd88e10c5c776c94daa5e1abae4c6ba2415cd1f515d485d5e076b59c21"
+ ],
+ "whole": {
+  "says": "ours is lit and well coursed but poorer in carving, wear and growth: blunt-headed serpents, flat sun disc, plain orange jars, cane-like roots, no drowned doorways or side masonry in the pool, and a green wash over the stone",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "carved serpent with scaled body and open jaws on a corbelled column capital with carved band, deep niche beside, coursed wall",
+   "ours": [
+    0.9,
+    0.3,
+    3.1,
+    3.8
+   ],
+   "render": 1,
+   "there": "serpent-wound square columns with stepped capitals",
+   "says": "study much richer: an S-coiled serpent with eyes, fangs and carved head under a carved capital band. Ours heads are flat blunt beaks with no eyes or teeth, the column and capital plain slabs",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "stepped corbel vault, square skylight shaft with cut stone lining, top of the sun disc on the coursed end wall",
+   "ours": [
+    3.3,
+    0.0,
+    6.7,
+    3.9
+   ],
+   "render": 1,
+   "there": "corbel vault, skylight shaft, end wall with the top of the sun disc",
+   "says": "vault courses are well made; ours shaft holds flat pale paper-like strips for roots and the corbel courses are straighter with fewer chipped edges",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "stepped corbel courses with chipped edges and moss, column capital with serpent head, hanging roots",
+   "ours": [
+    5.9,
+    0.0,
+    8.8,
+    3.6
+   ],
+   "render": 1,
+   "there": "corbel courses, stepped capitals, serpent heads",
+   "says": "courses near; study's edges are broken and mossed with a reared open-jawed head, ours capitals are clean boxes and the heads flat stubs",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "corbel courses, carved capital band, reared cobra with fangs and belly plates, niche",
+   "ours": [
+    7.6,
+    0.3,
+    10.0,
+    4.4
+   ],
+   "render": 1,
+   "there": "column with stepped capital, serpent body and head, coursed wall with painted band",
+   "says": "study far richer: a hooded cobra with fangs and belly plates under a deeply carved band. Ours head is a flat stub and nothing is carved in relief",
+   "score": 60
+  },
+  {
+   "square": "B1",
+   "shows": "serpent-wound carved columns on moulded bases, mossy ledge with a banded jar, roots over the edge",
+   "ours": [
+    0.0,
+    3.4,
+    3.2,
+    7.0
+   ],
+   "render": 1,
+   "there": "serpent columns, jar, niche, mossed ledge",
+   "says": "ours scaled coils and coursed wall are strong; study has thicker ledge mouldings, heavier moss, finer jars and roots over the edge, ours jars are smooth plain shapes",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "great bronze and verdigris sun disc in a framed wall bay, branching stairs with balustrades and landing",
+   "ours": [
+    3.4,
+    3.0,
+    6.6,
+    6.7
+   ],
+   "render": 1,
+   "there": "sun disc on end wall, altar, one stair",
+   "says": "study richer: a many-ringed metal disc with verdigris and raised rays in a deep framed bay. Ours disc is a flat orange wood-like wheel with little relief, the bay two thin strips",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "serpent columns, deep niches with jars, a great root trunk down the wall, stair, mossy ledge and lower doorway",
+   "ours": [
+    6.2,
+    3.0,
+    9.0,
+    7.0
+   ],
+   "render": 1,
+   "there": "serpent columns on the pool ledge with jars and hanging sticks",
+   "says": "study has a great gripping root trunk, deep niches with pots and a lower doorway. Ours roots are smooth bare canes hanging loose, the wall behind shallow and flat",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "deep canted niche holding two pots, coiled serpent column, jars on a mossy corbelled ledge, root",
+   "ours": [
+    7.8,
+    3.6,
+    10.0,
+    7.6
+   ],
+   "render": 1,
+   "there": "serpent column, shallow niche frame and one jar on the ledge",
+   "says": "study richer: a deep canted niche with two shaped pots and more jars on a mossed corbelled ledge. Ours has no filled niche here and one plain jar",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "mossy wall face with roots, sunken doorway and drowned stepped block seen through clear water",
+   "ours": [
+    0.0,
+    6.6,
+    3.0,
+    9.6
+   ],
+   "render": 1,
+   "there": "pool wall with moss, carved strip and ledge",
+   "says": "ours wall is coursed and mossed; study has roots, a sunken doorway and drowned masonry under the water, ours has none and the moss reads as a flat green wash",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "stair running down into clear water, drowned flagged floor and a sunken doorway, broken parapet",
+   "ours": [
+    3.5,
+    6.4,
+    6.5,
+    9.5
+   ],
+   "render": 1,
+   "there": "stair going down into the pool",
+   "says": "ours drowned stair reads; study adds a flagged drowned floor, doorway and broken parapet, ours pool floor is bare and a small white lump stands in the water (also render 2)",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "drowned side stairs and floor under clear water behind a worn stone parapet and steps",
+   "ours": [
+    5.6,
+    6.8,
+    8.6,
+    10.0
+   ],
+   "render": 1,
+   "there": "pool wall with pegs and the near parapet",
+   "says": "study far richer: drowned side stairs and floor behind a worn thick parapet. Ours under water is plain wall and empty floor, the near curb a flat stretched slab",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "broad cracked flagstones with moss, a raised stone curb and large coursed wall blocks",
+   "ours": [
+    5.6,
+    7.3,
+    9.8,
+    10.0
+   ],
+   "render": 3,
+   "there": "flagged floor with curb stones",
+   "says": "ours flags are good; study's wall blocks and raised curb give more depth, and ours has an untextured flat grey slab and a bare stick across the foreground",
+   "score": 70
+  }
+ ],
+ "whole_sha": "4278500d949a82729b3fdbf1a02d929a782f5c361dd7de69702c4a03c111d8a9"
+}

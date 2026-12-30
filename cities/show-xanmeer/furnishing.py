@@ -171,3 +171,13 @@ more('ElderHouse', 'niche-1-goods', 'candle', 'doll turtle', 'shell'); more('Eld
 add('LampRooms', t('map-2', 'small wall map', 'dressing', {'hung': 'n', 'in': 'zone:B', 'along': .60, 'height': 1.7}, 'the shoals round the light, with the wrecks marked'))
 add('QuarryYard', t('crate', 'stack of crates', 'store', {'against': 'n', 'in': 'zone:A', 'along': .46}, 'cut tiles in straw'), t('cloaks', 'cloak pegs', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .42, 'height': 1.75}, 'work clothes'), t('board', "mason's tool board", 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .16, 'height': 1.8}, 'picks and wedges for sale'))
 add('CookRow', t('board-s', 'plate rail', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .80, 'height': 1.75}, 'the hamlet\'s plates'))
+
+# real books, each chosen for whose room it is
+TITLES = {r['title']: r['id'] for r in map(json.loads, (ROOT/'kits/core/furnish/books.jsonl').read_text().splitlines())}
+def books(room, on, *titles): next(r for r in ROOMS[room]['things'] if r['id'] == on)['items'] += [TITLES[q] for q in titles]      # noqa: E302
+
+
+books('ElderHouse', 'niche-1-goods', 'Songs of the Stone-Nest People'); books('ElderHouse', 'table-goods', 'Stone-Nest Funerary Practices')
+books('CarverShop', 'niche-goods-2', 'The Secret Stone Guardians'); books('SleepersHouse', 'niche-2-goods', 'The Seasons of Argonia')
+books('LampRooms', 'niche-1-goods', 'Yngol and the Sea-Ghosts'); books('LampRooms', 'table-goods', 'Pirate King of the Abecean')
+books('QuarryCave', 'niche-2-goods', 'The City of Stone')
