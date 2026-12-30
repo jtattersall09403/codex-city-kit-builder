@@ -1,0 +1,504 @@
+"""What makes a dug room worked and lived in: great ribs to a crown ring, clay benches, round niches with lips, painted bands and hands, herbs, coats and nets on pegs, mats, cushions, paper wheels and garlands, a withy smoke hood,
+an open crown with the day in it, litter, drifts, mould that stands out of the wall. Metres; each call adds to a Mesh.
+
+The order for one room, before c.build(m):  N = niches(c, ...)          holes must be cut first
+after it:  ribs(m, c, 7); lips(m, c); bench(m, c, a0, a1); K.painting(m, c, ..., "run"); hangings, mats, cushions; litter last.
+"""
+import math
+
+import numpy as np
+
+import den_fit as K
+import den_form as F
+from den_paint import MURALS, PAPERS
+from den_stock import CARVE, CLOTH, EARTH, FIBRE, LEAF, LIME, MOULD, PAPER, S, SHELL, STONE, W, craft
+from lite import cliff, cover
+from lite.mesh import Mesh
+
+TAU = math.tau
+CLAY = {EARTH: craft.Stock(EARTH, dict(all=(0., 1.)), 4., "all"), LIME: craft.Stock(LIME, dict(all=(0., 1.)), 4., "all"), STONE: craft.Stock(STONE, dict(all=(0., 1.)), 4., "all"), SHELL: craft.Stock(SHELL, dict(all=(0., 1.)), 3., "all")}
+HERB = np.array(((1.15, .95, .55), (.75, .85, .45), (1.25, .75, .42)))
+
+
+def clear(c, a, w=0.):
+    """Whether the wall at the turn a has no way through it within w metres."""
+    return all(abs(math.remainder(a-g[0], TAU))*c.R > g[5]/2+w for g in c.gates)
+
+
+# ---------------------------------------------------------------- the frame
+def ribs(m, c, n=7, start=.2, t=.13, crown=None, rails=(.62,), col=.9, foot=0., stock=None, row="beam0", ring=True, seed=0):
+    """Great bent logs up a chamber's wall to a ring at its crown, moved aside where a way goes through; rails: rings of thinner poles tied across them, as shares of the height. crown: the ring's radius."""
+    T = stock or W
+    rc = crown or max(.32, c.R*.16)
+    k = int(np.argmax(c.r_ < rc*1.02)) if c.r_.min() < rc*1.02 else len(c.r_)-1
+    v1, zc = float(c.v_[k]), float(c.z_[k])-t*.8
+    A = []
+    for i in range(n):
+        a = start+i*TAU/n
+        for k in (0, 1, -1, 2, -2, 3, -3, 4, -4):          # the nearest turn that is free
+            b = a+k*.09
+            if foot > 2.6 or clear(c, b, t+.10):
+                A.append(b)
+                break
+    for i, a in enumerate(A):
+        v0 = float(np.interp(foot, c.z_, c.v_))
+        P = np.array([c.f(np.array(a*c.R), np.array(v)) for v in np.linspace(v0, v1, 11)])
+        q = P[:, :2]-c.at[:2]
+        r = np.maximum(np.hypot(*q.T), .01)
+        P[:, :2] = c.at[:2]+q/r[:, None]*np.maximum(r-t*.75, rc*.9)[:, None]
+        if foot < .1:
+            P[0, 2] = c.at[2]-.12
+        F.limb(m, P, np.linspace(t*1.12, t*.82, 11), T, row if i % 2 else "beam1", 7, np.linspace(col*.8, col, 11), tip=False)
+        craft.bind(m, P[-1]+(P[-2]-P[-1])*.45, P[-1]-P[-2], t*.92, 4, S, rope=.014, sides=7, col=(1.1, .85, .6))
+        for h in rails:
+            z = foot+(zc-foot)*h
+            j = int(np.argmin(abs(P[:, 2]-c.at[2]-z)))
+            craft.bind(m, P[j], P[min(j+1, 10)]-P[j-1], t*1.18, 3, S, rope=.014, sides=7, col=(1.1, .85, .6))
+        if foot < .1 and not c.outer:
+            K.cliff_stone(m, P[0]+[0, 0, .05], t*1.9, i+seed)
+    if ring:
+        K.cover_ring(m, c.at+[0, 0, zc], rc, t*.95, T, col, "beam1")
+        K.cover_ring(m, c.at+[0, 0, zc-.13], rc*1.06, t*.45, T, col*1.1, "beam0")
+    for h in rails:
+        z = foot+(zc-foot)*h
+        B = np.linspace(0, TAU, 33)
+        ok = [z > 2.55 or clear(c, b, .1) for b in B]
+        run = []
+        for b, k in zip([*B, 0], [*ok, False]):
+            if k:
+                run.append(c.at+c.dir(b)*(c.rz(z)-t*1.9)+[0, 0, z+.03*math.sin(b*5+seed)])
+            else:
+                if len(run) > 2:
+                    F.limb(m, run, t*.42, T, "beam1", 5, col*1.05)
+                run = []
+    return A
+
+
+def bench(m, c, a0, a1, h=.40, d=.62, col=1., top=1.12, seed=0):
+    """A clay bench left standing along the wall from the turn a0 to a1, its lip rounded and rubbed pale; it dies into the wall at both ends. Solid, and sat on. Returns [(middle of its top, turn)] a metre apart."""
+    L = c.look
+    n = max(4, round((a1-a0)*c.R/.42))
+    A = np.linspace(a0, a1, n+1)
+    G, out = [], []
+    for i, a in enumerate(A):
+        k = min(1., .16+1.5*min(i, n-i)/max(1, .30/((a1-a0)*c.R/n)*1.6)) if i in (0, n) else 1.
+        dd = d*k*(1+.05*math.sin(a*7+seed))
+        hh = h*(1. if 0 < i < n else .55)
+        R = c.rz(.2)+.10
+        o = c.dir(a)
+        sec = ((R-dd-.05, -.05), (R-dd-.03, hh*.45), (R-dd-.015, hh*.80), (R-dd+.035, hh*.97), (R-dd+.11, hh), (R-.12, hh+.015), (R+.04, hh+.03))
+        row = np.array([c.at+o*r+[0, 0, z] for r, z in sec])
+        G.append(row+F.noise3(row, seed+3, .8)[:, None]*.018)
+    G = np.array(G)
+    run = (A-a0)*c.R
+    up = np.array([0, .18, .32, .39, .46, .46+d*.8, .46+d])
+    C = np.array([.5, .82, .98, 1.18, top, .92, .55])[None, :, None]*np.ones(G.shape)*col*L.tint*c.tint
+    k = np.cross(G[1, 4]-G[0, 4], G[0, 5]-G[0, 4])
+    m.grid(L.back, G, np.stack(np.broadcast_arrays(run[:, None]/L.tile, up[None]/L.tile), -1), np.clip(C, 0, 1.2), True, back=bool(k[2] < 0))
+    s = max(1, round((a1-a0)*c.R/.9))
+    for i in range(s):
+        a = a0+(i+.5)*(a1-a0)/s
+        r = c.rz(.2)-d/2+.05
+        w = 2*r*math.tan((a1-a0)/s/2)
+        m.solid(c.at+c.dir(a)*r+[0, 0, h/2], (d, w, h), a)
+        out.append((c.at+c.dir(a)*(c.rz(.2)-d*.5)+[0, 0, h+.012], a))
+    return out
+
+
+# ---------------------------------------------------------------- holes
+def round_hole(w, h=None, n=16):
+    """A round niche, its foot a little flat so that things stand in it."""
+    t = np.linspace(0, TAU, n, endpoint=False)
+    z = np.sin(t)
+    h = h or w
+    return np.stack([w/2*np.cos(t), h/2+h/2*np.where(z < 0, -np.abs(z)**.72, z)], -1)
+
+
+def niches(c, rows, w=.56, deep=.40):
+    """Round niches: rows of (turn, height). Cut them before c.build. Returns what Room.top takes for each: (its floor's middle, turn, (wide, deep, high))."""
+    out = []
+    for a, z in rows:
+        c.niche(a, z, shape=round_hole(w), deep=deep, back=.86, tint=1.05)
+        out.append((c.at+c.dir(a)*(c.rz(z+w/2)+deep*.45)+[0, 0, z+.03], a, (w*.55, deep*.72, w*.8)))
+    return out
+
+
+def lips(m, c, t=.055, mat=None, col=1.15, sill=.07, only=None):
+    """A raised lip of clay round every niche of a chamber, thicker at its foot, where hands and elbows have rubbed it."""
+    E = CLAY[mat or c.look.back]
+    for i, (a, z, s, q, deep, back, tint, _, solid) in enumerate(c.niches):
+        if only and not only(i):
+            continue
+        P = c.f(q[:, 0], q[:, 1])
+        n = F.unit(np.stack([c.at[0]-P[:, 0], c.at[1]-P[:, 1], .35*(c.at[2]+c.H*.4-P[:, 2])], -1))
+        low = np.clip((s[:, 1].mean()-s[:, 1])/np.ptp(s[:, 1])*2, 0, 1)
+        P = P+n*(t*.30+sill*.35*low)[:, None]
+        P = np.r_[P, P[:1]]
+        r = np.r_[t+sill*.35*low, t+sill*.35*low[:1]]*(1+.12*np.sin(np.arange(len(P))*2.1+i))
+        F.limb(m, P, r, E, "all", 6, col*(.86+.2*np.r_[low, low[:1]]), tip=False, up=(0, 0, 1))
+
+
+# ---------------------------------------------------------------- on the wall
+def runners(m, c, a0, a1, z=1.45, h=.42, shift=0.):
+    """The painted band of running foxes round a chamber's wall from the turn a0 to a1; at 3.5 m it begins again."""
+    b = MURALS["run"]
+    n = max(1, math.ceil((a1-a0)*c.R/3.4))
+    for i in range(n):
+        p, q = a0+(a1-a0)*i/n, a0+(a1-a0)*(i+1)/n
+        w = (q-p)*c.R
+        K.painting(m, c, (p+q)/2, z, w*c.rz(z+h/2)/c.R, h, (shift+i*.37, b[1], shift+i*.37+w/(h*8.3), b[3]))
+
+
+def signs(m, c, rows, size=.34, which="hand"):
+    """A painted hand, or another of MURALS, over each (turn, height)."""
+    for i, (a, z) in enumerate(rows):
+        K.painting(m, c, a, z, size, size*1.03, f"hand{i*7 % 3}" if which == "hand" else which, off=.022)
+
+
+def wheel(m, at, a, size=.30, seed=0):
+    """A wheel of folded paper hung flat on a wall."""
+    s, o = K.side(a), K.out(a)
+    n = 12
+    b = PAPERS["wheel"]
+    u, v = (b[0]+b[2])/2, (b[1]+b[3])/2
+    A = np.linspace(0, TAU, 2*n+1)+seed*.3
+    r = size/2
+    G = np.array([[np.asarray(at, float)+o*(.03 if k == 0 else .012+.028*(i % 2)) + (s*math.cos(q)+np.array([0, 0, 1.])*math.sin(q))*r*k for i, q in enumerate(A)] for k in (0., 1.)])
+    m.grid(PAPER, G, [[(u+(b[2]-b[0])/2*.96*k*math.cos(q), v+(b[3]-b[1])/2*.96*k*math.sin(q)) for q in A] for k in (0., 1.)], 1., False)
+
+
+def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
+    """Paper foxes cut out and hung nose to tail along a cord."""
+    P = np.array(craft.sag(a, b, sag, 14))
+    craft.rope(m, P, .007, S, sides=4, tail=False)
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        t = (i+.5)/n*14
+        p, q = (np.array([np.interp(min(t+k, 14), range(len(P)), P[:, j]) for j in range(3)]) for k in (-.45, .45))
+        d = F.unit(q-p)
+        c = (p+q)/2
+        w = F.unit(np.cross(d, [0, 0, 1.]))*g.normal(0, .05)
+        K.card(m, [[c+d*x*size*1.4-np.array([0, 0, y*size])+w*y for x in (-.5, 0, .5)] for y in (0., .5, 1.)], PAPERS["fox"], col=g.uniform(.85, 1.05))
+
+
+def bunch(m, at, h=.42, seed=0, cell=None):
+    """Herbs tied by the stalk and hung to dry, heads down."""
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    craft.rope(m, [at+[0, 0, .05], at-[0, 0, .06]], .006, S, sides=3, tail=False)
+    col = HERB[int(g.integers(3))]*g.uniform(.8, 1.15)
+    for i in range(3):
+        a = g.uniform(0, math.pi)+i*1.05
+        d = K.out(a)*h*.36
+        cliff.card(m, at+d-[0, 0, h], at-d-[0, 0, h], np.array([0, 0, h*.98]), cell or ("weed", "weed2", "tuft", "fern")[int(g.integers(4))], col=col, N=K.out(a+math.pi/2)+[0, 0, .4])
+
+
+def herbs(m, a, b, n=5, sag=.06, seed=0, h=.42):
+    """A cord with bunches of herbs along it."""
+    P = np.array(craft.sag(a, b, sag, 8))
+    craft.rope(m, P, .010, S, sides=4, tail=False)
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        t = (i+.5+g.uniform(-.25, .25))/n*8
+        bunch(m, [np.interp(t, range(len(P)), P[:, k]) for k in range(3)], h*g.uniform(.8, 1.2), seed*13+i)
+
+
+def wall_herbs(m, c, a0, a1, z, n=6, seed=0, off=.24):
+    """The same round a chamber's wall."""
+    k = max(1, round((a1-a0)*c.R/1.3))
+    A = np.linspace(a0, a1, k+1)
+    for i in range(k):
+        p, q = (c.at+c.dir(a)*(c.rz(z)-off)+[0, 0, z] for a in A[i:i+2])
+        herbs(m, p, q, max(2, round(n/k)), .07, seed+i)
+
+
+def coat(m, at, a, h=.80, w=.44, row="brown", col=(.75, .66, .55), seed=0):
+    """A small coat on a peg: shoulders over the peg, two sleeves, its folds falling open."""
+    s, o = K.side(a), K.out(a)
+    at = np.asarray(at, float)
+    D = K.dyes()
+    g = np.random.default_rng(seed)
+    X = np.linspace(-1, 1, 9)
+    rows = []
+    for t in np.linspace(0, 1, 6):
+        ww = w/2*np.interp(t, [0, .12, .35, 1.], [.30, .86, .74, 1.12])
+        z = -h*t-(.10*np.abs(X)**1.4*h*.5 if t < .2 else 0.05*h)
+        rows.append([at+s*x*ww+o*(.05+.045*math.cos(x*8+seed)*(.4+t)+.05*(1-x*x)*(1-t*.6))+[0, 0, zz] for x, zz in zip(X, np.broadcast_to(z, 9))])
+    G = np.array(rows)
+    v0, v1 = D.rows[row]
+    UV = np.stack(np.broadcast_arrays(.06+.10*(X[None]+1)/2+.2*seed % 1, D.v(row, np.linspace(.93, .35, 6))[:, None]), -1)
+    m.grid(CLOTH, G, UV, np.array(col)*g.uniform(.85, 1.1), True)
+    for k in (-1, 1):
+        P = [at+s*k*w*.36+o*.06-[0, 0, .10*h], at+s*k*w*.60+o*.07-[0, 0, .32*h], at+s*k*w*.62+o*.10-[0, 0, .62*h]]
+        r = (.055, .065, .072)
+        A = np.linspace(0, TAU, 7)
+        Q = np.array([[p+q*(s*math.cos(b)+o*math.sin(b)*.7) for b in A] for p, q in zip(P, r)])
+        m.grid(CLOTH, Q, np.stack(np.broadcast_arrays(np.linspace(.3, .38, 7)[None], D.v(row, np.array([.9, .6, .36]))[:, None]), -1), np.array(col)*.92, True)
+
+
+def bag(m, at, h=.42, r=.15, seed=0, net=False):
+    """A bag of hide, or a net of floats and gourds, on a peg by its neck."""
+    at = np.asarray(at, float)
+    g = np.random.default_rng(seed)
+    craft.rope(m, [at+[0, 0, .04], at-[0, 0, .10]], .010, S, sides=4, tail=False)
+    P = [at-[0, 0, z*h] for z in (.10, .20, .30, .55, .82, 1.)]
+    q = np.array([.16, .30, .20, .80, 1., .30])*r
+    F.limb(m, P, q, S, "mat" if net else "cane", 9, np.array((1.05, .95, .8) if net else (.95, .72, .5))*g.uniform(.8, 1.1), up=(1, 0, 0))
+    craft.bind(m, P[2], (0, 0, 1.), q[2]+.004, 3, S, rope=.010, sides=7, col=K.RUST)
+
+
+def pegs(m, c, a, z=1.62, w=1.6, what="hbcn", seed=0):
+    """A rail of pegs with things on them, one letter each: h herbs, b a bag, n a net, c a coat, t a toy, - an empty peg."""
+    A = np.linspace(a-w/2/c.R, a+w/2/c.R, 7)
+    r = c.rz(z)
+    F.limb(m, [c.at+c.dir(q)*(r-.03)+[0, 0, z] for q in A], .048, W, "beam1", 6, 1.)
+    n = len(what)
+    for i, k in enumerate(what):
+        q = a+(i-(n-1)/2)*w/n/c.R
+        p = c.at+c.dir(q)*(r-.05)+[0, 0, z]
+        e = p-c.dir(q)*.15+[0, 0, .05]
+        F.limb(m, [p, e], [.018, .013], W, "beam1", 5, K.PALE)
+        e = e+c.dir(q)*.035-[0, 0, .03]
+        if k == "h":
+            bunch(m, e, .46, seed*7+i)
+        elif k in "bn":
+            bag(m, e, .44, .13, seed*5+i, k == "n")
+        elif k == "c":
+            coat(m, e+c.dir(q)*.02, q+math.pi, .78, .42, "brown" if i % 2 else "hide", (.80, .66, .52) if i % 2 else (.8, .55, .36), seed+i)
+        elif k == "t":
+            K.toy(m, e, q+math.pi/2, (seed+i) % 3)
+
+
+# ---------------------------------------------------------------- on the floor
+def mats(m, rows, seed=0, z=.018, row=None):
+    """Rush mats: rows of (x, y, turn, long, wide), each laid over the last. Their edges are frayed."""
+    g = np.random.default_rng(seed)
+    for i, (x, y, a, l, w) in enumerate(rows):
+        d, s = K.out(a), K.side(a)
+        p = np.array([x, y, 0.]) if len(np.shape(z)) else np.array([x, y, z+.012*i])
+        plain_mat(m, p, d*l/2, s*w/2, g, (.95, .86, .66) if i % 2 else (1.02, .92, .74), "cane" if (row or "cane") == "cane" else row)
+
+
+def plain_mat(m, p, u, v, g, col, row="cane"):
+    """One mat, light enough for a floor: a bent sheet with a bound edge and a fringe at its two ends."""
+    X, Y = np.linspace(-1, 1, 5), np.linspace(-1, 1, 4)
+    L, wd = 2*np.linalg.norm(u), 2*np.linalg.norm(v)
+    G = np.array([[p+u*x*(1+.02*math.sin(y*3))+v*y*(1+.03*math.sin(x*4))+[0, 0, .012+.010*g.random()+(.035*g.random() if abs(x*y) == 1 else 0)] for x in X] for y in Y])
+    o = g.random()
+    t = min(.96, wd/S.tall(row)) if row != "cane" else .96
+    UV = np.stack(np.broadcast_arrays((o+(X+1)/2*L/S.metres)[None], S.v(row, .02+t*np.abs(((Y+1)/2*max(1, round(wd/S.tall(row)))+1) % 2-1))[:, None]), -1)
+    C = np.array([.62, 1., 1., .62])[:, None, None]*np.array(col)
+    m.grid(S.mat, G, UV, np.broadcast_to(C, G.shape), True, back=np.cross(u, v)[2] < 0)
+    craft.rope(m, [*G[0], *G[1:, -1], *G[-1, ::-1][1:], *G[::-1, 0][1:]], .013, S, sides=3, col=.8, tail=False)
+    f = (float(S.v("reed", .03)), float(S.v("reed", .97)))
+    for e, k in ((0, -1), (-1, 1)):
+        a, b = G[0, e], G[-1, e]
+        q = F.unit(u)*k*.12
+        A, B = a, b
+        m.quad(S.mat, *((A, A+q-[0, 0, .01], B+q-[0, 0, .01], B) if np.cross(q, B-A)[2] > 0 else (B, B+q-[0, 0, .01], A+q-[0, 0, .01], A)), [(.01, f[0]), (.17, f[0]), (.17, f[1]), (.01, f[1])] if np.cross(q, B-A)[2] > 0 else [(.01, f[1]), (.17, f[1]), (.17, f[0]), (.01, f[0])], np.array(col)*.9)
+
+
+def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
+    """A stuffed cushion, dented where somebody sat; tilt: leant back against a wall."""
+    g = np.random.default_rng(seed)
+    X = np.linspace(-1, 1, 7)
+    u, v = K.side(a), K.out(a)
+    n = np.array([0, 0, 1.])
+    if tilt:
+        v, n = v*math.cos(tilt)+n*math.sin(tilt), n*math.cos(tilt)-v*math.sin(tilt)
+    D = K.dyes()
+    row = "brown" if row == "hide" else row
+    f = lambda x: np.sign(x)*np.abs(x)**.8
+    for k in (1, -1):
+        G = np.array([[np.asarray(at, float)+n*h/2+u*f(x)*w/2*(1-.07*(1-abs(y)))+v*f(y)*d/2*(1-.07*(1-abs(x)))+n*k*h/2*(.16+((1-x**4)*(1-y**4))**.55*(1-(.22 if k > 0 else 0)*math.exp(-(x*x+y*y)*3))+.02*g.normal()*(abs(x) < 1 and abs(y) < 1)) for x in X] for y in X])
+        UV = np.stack(np.broadcast_arrays((.10+.11*(X+1)/2+.13*seed % .7)[None], D.v(row, .52+.42*(X+1)/2)[:, None]), -1)
+        m.grid(CLOTH, G, UV, np.array((1., .95, .88))*g.uniform(.72, 1.), True, back=k < 0)
+
+
+def stool(m, at, a=0., w=.44, d=.28, h=.34, seed=0):
+    """A small low stool of one plank on two boards let into it."""
+    at = np.asarray(at, float)
+    s, o = K.side(a), K.out(a)
+    craft.member(m, at-s*w/2+[0, 0, h-.03], at+s*w/2+[0, 0, h-.03], d, .06, W, "board1", col=1.1, seed=seed)
+    for k in (-1, 1):
+        craft.member(m, at+s*k*w*.36+s*k*.03, at+s*k*w*.32+[0, 0, h-.05], d*.9, .05, W, "board2", up=s, col=.9, seed=seed+k)
+    craft.member(m, at-s*w*.32+[0, 0, h*.42], at+s*w*.32+[0, 0, h*.42], .06, .04, W, "beam1", col=.9)
+    m.solid(at+[0, 0, h/2], (d, w, h), a)
+
+
+def log_seat(m, at, r=.19, h=.32, seed=0):
+    """A round of a trunk stood on end, its bark on, its top worn."""
+    at = np.asarray(at, float)
+    g = np.random.default_rng(seed)
+    A = np.linspace(0, TAU, 12)
+    q = r*(1+.06*np.sin(A*3+seed)+.04*np.sin(A*5))
+    G = np.array([[at+K.out(a)*x*k+[0, 0, z] for a, x in zip(A, q)] for k, z in ((1.06, 0), (1., h*.3), (.98, h*.96), (.93, h))])
+    m.grid(W.mat, G, np.stack(np.broadcast_arrays(np.array([0, .3, .96, 1.])[:, None]*h/W.metres+g.random(), W.v("beam0", np.abs(np.linspace(-1, 1, 12)))[None]), -1), np.array([.55, .8, .9, 1.1])[:, None, None]*np.broadcast_to((.92, .84, .74), G.shape), True)
+    T = np.array([[at+K.out(a)*x*k*.93+[0, 0, h-.008*(1-k)] for a, x in zip(A, q)] for k in (1., .02)])
+    c = W.rows["end"]
+    m.grid(W.mat, T, [[((c[1]-c[0])*(.5+.46*k*math.cos(a)), float(W.v("end", .5+.46*k*math.sin(a)))) for a in A] for k in (1., .02)], (1.15, 1.05, .92), False)
+    m.solid(at+[0, 0, h/2], (1.7*r, 1.7*r, h))
+
+
+def litter(m, at, r, n=30, seed=0, size=(.09, .19), floor=None, free=None):
+    """Dead leaves blown in and trodden: flat, curled a little, thicker toward the edge. floor(x, y): the height they lie at."""
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    for i in range(n):
+        q, d = g.uniform(0, TAU), r*g.uniform(.05, 1.)**.6
+        p = at+K.out(q)*d
+        if free and not free(p):
+            continue
+        z = (floor(p[0], p[1]) if floor else at[2])+.028+.012*g.random()
+        s = g.uniform(*size)
+        a = g.uniform(0, TAU)
+        u, v = K.out(a)*s, K.side(a)*s*.32
+        k = int(g.integers(4))
+        G = np.array([[[p[0], p[1], z]+u*x+v*y+[0, 0, .16*s*(y*y*(x+1)*.5+x*x*.3)*g.uniform(.4, 1.6)] for y in (-1, 0, 1)] for x in (.5, -.5)])
+        m.grid(LEAF, G, [[((k+.5+y*.48)/4, t) for y in (-1, 0, 1)] for t in (.98, .02)], np.array((.95, .82, .68))*g.uniform(.55, 1.05), True, back=True)
+
+
+def drift(m, at, r=1.2, h=.30, mat=SHELL, seed=0, tile=3., col=1., squash=1., yaw=0., bed=None):
+    """A heap that has slid: shell under a broken wall, earth under a fallen roof, sand by a door. Runs out to nothing."""
+    A, K_ = np.linspace(0, TAU, 19), np.linspace(0, 1, 6)
+    at = np.asarray(at, float)
+    g = np.random.default_rng(seed)
+    e = 1+.20*np.sin(A*2+seed)+.12*np.sin(A*5+2*seed)
+    c, s = math.cos(yaw), math.sin(yaw)
+    G = []
+    for k in K_:
+        row = []
+        for a, q in zip(A, e):
+            x, y = r*k*q*math.cos(a), r*k*q*math.sin(a)*squash
+            p = at+[x*c-y*s, x*s+y*c, 0]
+            base = bed(p[0], p[1]) if bed else at[2]
+            row.append([p[0], p[1], base+h*(1-k*k)**1.4+.03*math.sin(a*4+k*9+seed)*(k*(1-k)*4)-.03*k**4])
+        G.append(row)
+    G = np.array(G)
+    G[:, -1] = G[:, 0]
+    m.grid(mat, G, G[..., :2]/tile, np.interp(K_, [0, .7, 1.], [1.05, .95, .6])[:, None, None]*np.ones(G.shape)*col, True)
+
+
+def sherds(m, at, r=.6, n=14, seed=0, col=(.95, .8, .72)):
+    """What is left of a jar or two."""
+    g = np.random.default_rng(seed)
+    v = lambda t: 1-(.01+.24*t)
+    for i in range(n):
+        p = np.asarray(at, float)+K.out(g.uniform(0, TAU))*r*g.uniform(.05, 1.)**.7+[0, 0, .02]
+        b, k = g.uniform(0, TAU), g.uniform(.05, .12)
+        t = g.normal(0, .25, 2)
+        q = [p+K.out(b+j*TAU/5+g.normal(0, .2))*k*g.uniform(.6, 1.1) for j in range(5)]
+        q = [x+[0, 0, (x-p)[0]*t[0]+(x-p)[1]*t[1]+.02] for x in q]
+        c = np.mean(q, 0)+[0, 0, .012]
+        for j in range(5):
+            m.tris("LmGoods", [[c, q[j], q[(j+1) % 5]]], [[(.1+.03*j, v(.5)), (.1+.03*j, v(.62)), (.13+.03*j, v(.62))]], np.array(col)*g.uniform(.7, 1.))
+
+
+# ---------------------------------------------------------------- the crown
+def withy_hood(m, at, r=.95, z=2.0, top=3.4, seed=0):
+    """A smoke hood plaited of withies and hung on four cords over a hearth, ragged at its rim and black inside."""
+    at = np.asarray(at, float)
+    n = 21
+    A = np.linspace(0, TAU, n)
+    prof = [(r, z), (r*.86, z+.20), (r*.66, z+.46), (r*.47, z+.70), (r*.40, z+.86)]
+    for off, c, back in ((0, (.80, .62, .45), False), (-.03, (.22, .19, .17), True)):
+        G = np.array([[at+K.out(a)*(q+off)+[0, 0, h] for a in A] for q, h in prof])
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(prof), axis=0).T))]
+        UV = np.stack(np.broadcast_arrays(np.linspace(0, 1.8, n)[None], S.v("cane", .03+.94*np.abs((s/S.tall("cane")+1) % 2-1))[:, None]), -1)
+        m.grid(S.mat, G, UV, c, True, back=back)
+    for q, h in prof[:-1:1]:
+        K.cover_ring(m, at+[0, 0, h], q+.012, .026, None, (.85, .7, .55), "beam0")
+    K.cover_ring(m, at+[0, 0, prof[-1][1]], prof[-1][0], .04, None, .9)
+    g = np.random.default_rng(seed)
+    for i in range(26):                                     # stakes that stick out under the rim
+        a = i*TAU/26+g.normal(0, .05)
+        F.limb(m, [at+K.out(a)*(r*.80+.02)+[0, 0, z+.28], at+K.out(a)*(r*1.03)+[0, 0, z-g.uniform(.04, .15)]], [.014, .010], W, "beam1", 4, (.9, .75, .6), tip=False)
+    for i in range(4):
+        a = i*TAU/4+.5
+        craft.rope(m, [at+K.out(a)*r*.98+[0, 0, z+.04], at+K.out(a)*r*.55+[0, 0, top]], .014, S, sides=4, tail=False)
+
+
+def crown_day(m, c, r=.7):
+    """What closes an open crown above: the pale day, seen as a disc. A daylight row just under it lights it."""
+    at = c.at+[0, 0, c.z_[-1]-.02]
+    A = np.linspace(0, TAU, 17)
+    m.poly(LIME, [at+K.out(-a)*r*1.3 for a in A[:-1]], [(math.cos(a)*.1, math.sin(a)*.1) for a in A[:-1]], (.95, 1.05, 1.2))
+
+
+def collar(m, c, r, z, seed=0, h=.55, grass=True):
+    """A plaited withy collar in the mouth of a pit, and the grass that hangs over it."""
+    n = 25
+    A = np.linspace(0, TAU, n)
+    for off, back in ((-.05, True), (-.02, False)):
+        G = np.array([[c.at+K.out(a)*(r+off)+[0, 0, z+q*h+.02*math.sin(a*6)] for a in A] for q in (0, .5, 1.)])
+        m.grid(S.mat, G, np.stack(np.broadcast_arrays(np.linspace(0, TAU*r/2, n)[None], S.v("cane", np.array([.03, .5, .97]))[:, None]), -1), (1.05, .92, .72), True, back=back)
+    g = np.random.default_rng(seed)
+    for i in range(18):
+        a = i*TAU/18
+        F.limb(m, [c.at+K.out(a)*(r-.06)+[0, 0, z-.10], c.at+K.out(a+.04)*(r-.05)+[0, 0, z+h+.05]], .018, W, "beam1", 4, (1., .85, .7))
+    for q in (0, 1.):
+        K.cover_ring(m, c.at+[0, 0, z+q*h], r-.06, .028, None, 1.)
+    if grass:
+        for i in range(16):
+            a = i*TAU/16+g.normal(0, .1)
+            p = c.at+K.out(a)*(r-.09)+[0, 0, z+h]
+            s = K.side(a)*.24
+            L = g.uniform(.30, .75)
+            cliff.card(m, p+s, p-s, np.array([0, 0, -L])-K.out(a)*.12, row="fringe", slide=i*.61, bow=.05, col=(1.35, 1.2, .75), N=-K.out(a)+[0, 0, .7])
+
+
+# ---------------------------------------------------------------- mould, stone
+def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
+    """Shelves of glowing mould, one over another, out of a chamber's wall."""
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        q = a+g.normal(0, .28)*.6/c.R*2
+        zz = z+(i-(n-1)/2)*size*.62+g.normal(0, .03)
+        if not clear(c, q, size) and zz < 2.7:
+            continue
+        s = size*g.uniform(.6, 1.25)
+        o = -c.dir(q)
+        t = c.side(q)
+        p = c.at+c.dir(q)*(c.rz(zz)+.02)+[0, 0, zz]
+        B = np.linspace(-math.pi/2, math.pi/2, 8)
+        f = lambda k, h: [p+(o*math.cos(b)*.85+t*math.sin(b))*s*k*(1+.07*math.sin(b*5+i))+[0, 0, h] for b in B]
+        G = np.array([f(.02, .035), f(.55, .030), f(.92, .004), f(1., -.018), f(.90, -.030), f(.3, -.05)])
+        uv = lambda k: [(.5+.028*k*math.cos(b), .5+.028*k*math.sin(b)) for b in B]
+        k = np.cross(G[1, 3]-G[0, 3], G[1, 4]-G[1, 3])[2]
+        m.grid(MOULD, G, [uv(k) for k in (.1, .5, .8, 1., .9, .3)], np.array([.35, .6, 1.2, 1.35, 1.1, .5])[:, None, None]*np.ones(G.shape), True, back=k < 0)
+
+
+def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1.):
+    """A course of carved stone round a stone chamber at the height z, standing a little proud, stopped at each way through. half 0: the foxes; 1: the ring of tails."""
+    n = max(24, round(TAU*c.R/.45))
+    A = np.linspace(0, TAU, n+1) if a0 is None else np.linspace(a0, a1, max(3, round((a1-a0)*c.R/.45))+1)
+    k = max(1, round((A[-1]-A[0])*c.R/2.))/(A[-1]-A[0])
+    v0, v1 = (.5, 1.) if half == 0 else (0., .5)
+    run = []
+    for a in [*A, None]:
+        if a is not None and not (clear(c, a, .32) or z > 2.7):
+            a = None
+        if a is None:
+            if len(run) > 1:
+                sec = ((-.02, 0, v0+.004), (proud, .02, v0+.01), (proud, h-.02, v1-.01), (-.02, h, v1-.004))
+                G = np.array([[c.at+c.dir(b)*(c.rz(z+q)-o)+[0, 0, z+q] for q in [q]][0] for b in run for o, q, _ in sec]).reshape(len(run), 4, 3)
+                UV = np.array([[(-b*k, v) for _, _, v in sec] for b in run])
+                m.grid(CARVE, G, UV, np.array([.7, 1., 1., .8])[None, :, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[0, 1], G[0, 2]-G[0, 1]) @ (c.at-G[0, 1]+[0, 0, z]) < 0))
+            run = []
+        else:
+            run.append(a)
+
+
+def notched_log(m, a, b, r=.13, seed=0):
+    """A ladder that is one trunk with steps cut in it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = b-a
+    n = round(np.linalg.norm(d)/.30)
+    P, R = [a], [r*1.15]
+    for i in range(1, n):
+        t = i/n
+        P += [a+d*(t-.10/n), a+d*(t+.02/n)]
+        R += [r*.72, r*(1.12-.2*t)]
+    P.append(b)
+    R.append(r*.85)
+    F.limb(m, P, R, W, "beam0", 8, np.tile((1.05, .95, .82), (len(P), 1))*np.resize([1.2, .7], len(P))[:, None])

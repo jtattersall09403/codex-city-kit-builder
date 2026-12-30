@@ -89,9 +89,9 @@ def post(m, at, h, r=.13, lean=(0, 0), seed=0, rings=(.62,), worn=None, foot=Tru
     return top
 
 
-def cliff_stone(m, at, size, seed, mat=None, col=(.62, .60, .54)):
+def cliff_stone(m, at, size, seed, mat=None, col=(.86, .84, .78)):
     """A flat stone set under a post: a low turned lump of the floor's own stone."""
-    from den_stock import FLAG as STONE
+    from den_stock import ROCK as STONE
     g = np.random.default_rng(seed+5)
     A = np.linspace(0, TAU, 9)
     rr = np.append(g.uniform(.82, 1.1, 8), 0)
@@ -264,8 +264,8 @@ def lantern(m, at, h=.42, r=.15):
 
 # ---------------------------------------------------------------- on a chamber's or a run's wall
 def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0.):
-    """A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops."""
-    b = MURALS[which]
+    """A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops. which: a word of MURALS or a box of the sheet."""
+    b = MURALS[which] if isinstance(which, str) else which
     a = a % TAU
     nu, nv = max(3, round(w/.35)), max(3, round(h/.35))
     v0 = float(np.interp(z, c.z_, c.v_))
@@ -391,7 +391,7 @@ def nest(m, at, a=0., long=1.15, wide=.95, seed=0, pillow=True):
     e = lambda k, kk: [d*long/2*k*math.cos(q)*(1+.05*math.cos(q))+s*wide/2*kk*math.sin(q) for q in A]
     rows = [(1.0, 1.0, .10, .85), (1.03, 1.04, .22, 1.), (1.16, 1.20, .235, 1.05), (1.24, 1.30, .14, .95), (1.27, 1.34, -.02, .6)]
     G = np.array([[at+p+[0, 0, z] for p in e(k, kk)] for k, kk, z, _ in rows])
-    m.grid(LIME, G, np.stack(np.broadcast_arrays(np.linspace(0, 1, 19)[None], np.arange(5)[:, None]*.05), -1), np.array([r[3] for r in rows])[:, None, None]*np.ones(G.shape)*(.86, .80, .72), True)
+    m.grid(LIME, G, np.stack(np.broadcast_arrays(np.linspace(0, 1, 19)[None], np.arange(5)[:, None]*.05), -1), np.array([r[3] for r in rows])[:, None, None]*np.ones(G.shape)*(.86, .80, .72), True, back=True)
     if not pillow:                                          # reed strewn under the pallet
         cover.mat_over(m, [at+d*x*long*.40+s*y*wide*.36+[0, 0, .015] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], S, fringe=.2, hem=False, thick=.012, seed=seed)
     if pillow:

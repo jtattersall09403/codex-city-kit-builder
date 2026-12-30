@@ -8,6 +8,8 @@ import importlib
 import io
 import json
 import math
+import os
+from pathlib import Path
 
 import numpy as np
 
@@ -16,7 +18,7 @@ from land import HERE, U, world
 from lite import collide, mesh  # noqa: F401
 
 check = importlib.import_module("furnish.check")
-DRAFT = HERE/"draft"
+DRAFT = Path(os.environ.get("LM_DRAFT") or HERE/"draft")      # one.py builds a scene alone, elsewhere
 PRE, CITY = "ARGLm", "show-lilmothiit"
 H = math.pi/2
 r3 = lambda q: [round(float(v), 3) for v in q]
@@ -134,6 +136,14 @@ class Room(Pieces):
         p = c.at+c.dir(t)*d
         return self.reserve(i, role, p[0], p[1], t+H, size, c.at[2]+z, built)
 
+    def by(self, c, t, r, a, piece, why, user, i=None, role="store", z=0.):
+        """A held piece out in a chamber's floor, r from its middle at the turn t, looking along the turn a."""
+        i = i or f"{piece.split()[-1]}-{len(self.things)}"
+        w, d, h = PIECES[piece]["size"]
+        self.spot(i, c, t, r, a, (round(w+.03, 2), round(d+.03, 2), round(h+.02, 2)), "chest" if role == "container" else role, z)
+        self.things.append(it(i, piece, role, why, user, fills=i))
+        return i
+
     def stand(self, c, t, piece, why, user, i=None, role="store", z=0., gap=.08):
         """A held piece with its back to a chamber's wall at the turn t: its spot is as large as itself."""
         i = i or f"{piece.split()[-1]}-{len(self.things)}"
@@ -149,6 +159,13 @@ class Room(Pieces):
     def top(self, i, p, a, size):
         """A built shelf: its top's middle, the turn from the chamber's middle to it, (wide, deep, room over it)."""
         return self.reserve(i, "top", p[0], p[1], a+H, (size[0], size[1], size[2]), p[2], True)
+
+    def fill(self, name, tops, rows, who, z=0.):
+        """Goods in a row of niches or along a bench: tops from den_room.niches or bench; rows of (why, items, amount), over and over."""
+        for i, (p, a, *size) in enumerate(tops):
+            why, items, *n = rows[i % len(rows)]
+            self.top(f"{name}-{i}", p, a, size[0] if size else (.8, .42, .5))
+            self.things.append(goods(f"{name}-g{i}", f"{name}-{i}", "household", why, who, items, n[0] if n else "few"))
 
     def zone(self, name, c, tall=None, k=.70):
         r = c.R*k
@@ -189,8 +206,9 @@ class Room(Pieces):
     def solids(self):
         return [q for k, x, y, a, z in self.placed for q in boxed(self.pieces[k], (x, y, z), a)]
 
-    def triangles(self):
-        return np.concatenate([np.concatenate([r[0] for rows in self.pieces[k].parts.values() for r in rows]).reshape(-1, 3) @ spin(a).T+(x, y, z) for k, x, y, a, z in self.placed]).reshape(-1, 3, 3)
+    def triangles(self, firm=False):
+        """firm: without what is called Soft (mats, cushions, dead leaves), on which things may stand."""
+        return np.concatenate([np.concatenate([r[0] for rows in self.pieces[k].parts.values() for r in rows]).reshape(-1, 3) @ spin(a).T+(x, y, z) for k, x, y, a, z in self.placed if not (firm and k.startswith("Soft"))]).reshape(-1, 3, 3)
 
     def write(self):
         T, S = self.triangles(), self.solids()
@@ -202,7 +220,7 @@ class Room(Pieces):
                     people=self.people, faults=[], refs=self.refs(), cost=dict(triangles=sum(self.pieces[k].count for k, *_ in self.placed), draws=sum(len(self.pieces[k].merged()) for k, *_ in self.placed), placed=len(self.placed), models=len(self.pieces), solids=len(S)))
         d = DRAFT/"rooms"/self.name
         d.mkdir(parents=True, exist_ok=True)
-        np.save(d/"shell.npy", T.astype("f4"))
+        np.save(d/"shell.npy", self.triangles(True).astype("f4"))
         write(d, room, dict(room=self.name, kind=self.kind, whose="household", about=self.about, things=self.things, left_free=[dict(id="open", at=f"zone:{self.zones[0]['zone']}", why=self.free), *self.left]), S, self.name)
 
 

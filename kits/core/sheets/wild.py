@@ -1,7 +1,7 @@
 """What the wild leaves for people to build with: a bank of shell in its beds, clay furred with glowing mould, big dry leaves for a roof, bone out of the ground.
 
-    colour, height, shine, metres, *more = wild.shell()          # lay it in level beds, whole repeats a course (kits/lilmothiit-den den_form.Chamber does)
-    wild.mould(light=(70, 214, 176))      -> ..., metres, None, glow      the sheet lights itself: LOOKS wants glow=1.
+    colour, height, shine, metres, *more = wild.shell()          # each shell to be seen; lay it in level beds, whole repeats a course (kits/lilmothiit-den den_form.Chamber does)
+    wild.mould(clay=(colour, height))    -> ..., metres, None, glow      grown on your own wall's sheet; it lights itself: LOOKS wants glow=1.
     wild.leaf(pal=(((150, 110, 60), (96, 66, 36)), ...))  -> ..., metres, alpha      four leaves side by side, stalk up, a quarter of the width each: LOOKS wants cutout=True
     wild.bone(pale=(196, 172, 122))
 From the Lilmothiit den kit.
@@ -19,90 +19,112 @@ def lin(c):
     return np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4).astype("f4")
 
 
-def shell(n=2048, pal=(((224, 216, 198), (202, 193, 175)), ((196, 190, 178), (170, 165, 155)), ((150, 145, 142), (122, 118, 118))), earth=(172, 161, 140), seed=5):
-    """A bank of shell in its layers: cockle, clam and mussel lying flat, seen on edge, white and grey, with a thin line of black hearth earth now and then. Level beds, so it may be laid in bands."""
+def _fan(X, Y, r, a, ribs, kind):
+    """One shell seen from its face, its hinge at the turn a: (inside, height 0..1, light of its ribs and rings). kind 0 cockle, 1 clam, 2 oyster, 3 a hollow one that shows its inside."""
+    u, v = (X*np.cos(a)+Y*np.sin(a))/r, (-X*np.sin(a)+Y*np.cos(a))/r
+    q = np.hypot(u+.92, v*1.02)                             # from the hinge
+    t = np.arctan2(v, u+.92)
+    lip = 1+(.045*np.cos(t*ribs*2) if kind == 0 else .06*np.sin(t*5+a*7) if kind == 2 else 0)
+    d = np.hypot(u*(.96 if kind != 2 else .84), v*(1. if kind != 1 else 1.18))/lip
+    on = np.clip((1-d)*r*.6, 0, 1)
+    dome = np.sqrt(np.clip(1-d*d, 0, 1))
+    if kind == 3:
+        return on, .55-.42*dome+.35*np.exp(-((d-.93)/.07)**2), 1.08-.16*dome-.30*np.exp(-(np.hypot(u-.1, np.abs(v)-.5)/.16)**2)
+    ring = np.cos(q*(26 if kind == 1 else 13)+(1.2*np.sin(t*4) if kind == 2 else 0))
+    rib = np.cos(t*ribs*2) if kind == 0 else 0*t
+    return on, dome*(.80 if kind != 2 else .55)+.10*rib*dome+.05*ring, 1+.17*rib+(.10 if kind == 0 else .15)*ring
+
+
+def shell(n=2048, pal=((236, 230, 214), (214, 208, 194), (186, 184, 180), (150, 152, 158), (206, 178, 150), (226, 206, 176)), earth=(78, 62, 48), ash=(46, 38, 33), bands=((.10, .035), (.43, .020), (.72, .045)), seed=5, metres=3.):
+    """A bank of shell as the sea or a spade cuts it: cockles, clams, oysters and broken bits, each to be seen, packed face over face in brown earth, with thin dark beds of raked hearth ash. Level beds, so it may be laid in bands. bands: (how high up the sheet, half its thickness)."""
     g = np.random.default_rng(seed)
     N = n
-    H, C = np.zeros((N, N), "f4"), np.zeros((N, N, 3), "f4")
-    C[:] = lin(earth)
-    beds = []
-    y = 0
-    while y < N:                                            # beds of 7 to 22 cm, each of one meal's shell
-        t = int(g.uniform(45, 150))
-        beds.append((y, min(N, y+t), g.choice(3, p=(.55, .3, .15))))
-        y += t
+    ppm = N/metres
     big, mid, fine = field.noise(3, 2, 9, 1.4, shape=(N, N)), field.noise(4, 10, 80, 1., shape=(N, N)), field.noise(6, 120, 900, .4, shape=(N, N))
-    ppm = N/3.
-    for a, b, kind in beds:
-        size = (.085, .115, .07)[kind]*ppm
-        for _ in range(int((b-a)*N/(size*size*.38))):
-            x, yy, w = g.uniform(0, N), g.uniform(a-3, b+3), size*g.uniform(.6, 1.35)
-            h = w*g.uniform(.20, .42)
-            tilt = g.normal(0, .16)
-            up = 1 if g.random() < .6 else -1               # hollow down, mostly, as shells settle
-            r = int(w)+2
-            xx = np.arange(int(x)-r, int(x)+r+1)
-            yv = np.arange(int(yy)-r, int(yy)+r+1)
-            X, Y = np.meshgrid(xx-x, yv-yy)
-            u, v = X*math.cos(tilt)+Y*math.sin(tilt), -X*math.sin(tilt)+Y*math.cos(tilt)
-            arc = h*(1-(u/w)**2)*up
-            d = np.abs(v+arc)/np.maximum(.24*w*(1-(u/w)**2*.6), 1.6)
-            k = np.clip(1.35-d, 0, 1)*(np.abs(u) < w)
-            if not k.any():
-                continue
-            iy, ix = np.ix_(yv % N, xx % N)
-            tall = .35+.65*g.random()
-            new = k*tall
-            up_ = new > H[iy, ix]
-            col = lin(np.array(pal[kind][0], float)*(1-(t := g.random()))+np.array(pal[kind][1], float)*t)
-            line = 1-.35*(np.cos(u/w*22) > .55)*(kind < 2)
-            C[iy, ix] = np.where(up_[..., None], col*(.70+.32*k*line)[..., None], C[iy, ix])
-            H[iy, ix] = np.maximum(H[iy, ix], new)
-    row = np.zeros(N, "f4")
-    for a, b, kind in beds[::4]:                            # a black line where a hearth was raked out over the heap
-        row[max(0, a-9):a+9] = 1
-    dark = field.ease(np.roll(row[:, None]*np.ones((1, N), "f4"), 0, 0)+.35*mid, .55, 1.1)
-    C = field.mix(C, lin((70, 60, 52)), .6*dark)
-    C = C*(1+.10*big+.06*fine)[..., None]
-    h = .012*H+.004*big+.002*mid
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.10+.35*H*(1-dark)).astype("f4"), 3., "stone", .9), 3., None)
+    yy = np.arange(N)[:, None]/N
+    wav = .010*field.noise(8, 2, 12, 1.2, shape=(N, N))
+    bed = np.zeros((N, N), "f4")
+    for y, t in bands:
+        bed = np.maximum(bed, np.exp(-(np.abs((yy-y+wav+.5) % 1-.5)/t)**4))
+    H = (.05+.05*mid).astype("f4")
+    C = (lin(earth)*(1+.18*mid+.12*fine)[..., None]).astype("f4")
+    size = np.concatenate([g.uniform(.014, .026, 5200), g.uniform(.026, .050, 4600), g.uniform(.045, .078, 1100)])*ppm
+    top = np.concatenate([g.uniform(0, .5, 5200), g.uniform(.15, .8, 4600), g.uniform(.35, 1., 1100)])
+    for i in np.argsort(top+g.uniform(0, .25, len(top))):   # the deep ones first
+        r = size[i]
+        x, y = g.uniform(0, N), g.uniform(0, N)
+        if g.random() < .86*bed[int(y) % N, int(x) % N]:
+            continue
+        e = int(r*1.2)+2
+        X, Y = np.meshgrid(np.arange(-e, e+1), np.arange(-e, e+1))
+        iy, ix = np.ix_((int(y)+np.arange(-e, e+1)) % N, (int(x)+np.arange(-e, e+1)) % N)
+        kind = int(g.choice(4, p=(.36, .27, .20, .17)))
+        a, sq = g.uniform(0, math.tau), g.uniform(.45, 1.)  # leaning away from the eye, so foreshortened
+        b = g.uniform(0, math.pi)
+        Xs, Ys = X*math.cos(b)+Y*math.sin(b), (-X*math.sin(b)+Y*math.cos(b))/sq
+        on, dome, light = _fan(Xs, Ys, r, a, int(g.integers(7, 12)), kind)
+        if r < .03*ppm and g.random() < .5:                 # broken: half of it is gone
+            on = on*(np.cos(a*3)*X+np.sin(a*3)*Y > -.1*r)
+        lean = (X*math.cos(b*2)+Y*math.sin(b*2))/r*g.uniform(-.22, .22)
+        z = .22+top[i]*.5+dome*.45*min(1., r/(.045*ppm))+lean
+        new = on > .5
+        shade = np.exp(-np.clip(np.hypot(Xs, Ys)/r-1, 0, 1)/.14)*.62      # each throws its shade on those under it
+        C[iy, ix] *= (1-shade*(1-on))[..., None]
+        c = lin(np.array(pal[int(g.choice(len(pal), p=(.28, .24, .16, .10, .10, .12)))], float)*g.uniform(.80, 1.06))
+        C[iy, ix] = np.where(new[..., None], c*(light*(.70+.34*dome))[..., None], C[iy, ix])
+        H[iy, ix] = np.where(new, z, H[iy, ix])
+    dirt = field.ease(.8*big+.7*mid-1.2*H, .1, 1.1)
+    C = field.mix(C, lin(earth)*(.9+.2*fine)[..., None], .62*dirt)
+    C = field.mix(C, lin(ash)*(1+.25*fine+.2*mid)[..., None], (.86*bed*(1-.5*(H > .75))).clip(0, 1))
+    h = .034*H+.006*big-.012*bed
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.08+.42*(H > .3)*(1-dirt)*(1-bed)).astype("f4"), metres, "stone", .8), metres, None)
 
 
-def mould(n=2048, clay=(74, 62, 50), fur=(128, 164, 146), light=(70, 214, 176), edge=(150, 240, 190), seed=9):
-    """Clay furred with mould that shines blue-green: round colonies with a bright growing rim and a duller heart, dark clay between, bald where something rubbed."""
+def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150, 246, 214), cover=.30, seed=9, metres=3., bright=(.5, .5, .055)):
+    """Dark clay on which mould shines blue-green: velvet mats that grow in drifts, brightest at their torn edges, running out in threads and single specks; most of the wall stays dark.
+    clay: (colour, height) of a painted sheet to grow on, or none. cover: the share of the wall that is furred. bright: a spot (u, v, radius) that is always furred, for what is modelled in mould."""
     g = np.random.default_rng(seed)
     N = n
-    F, Rm = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
-    ppm = N/3.
-    wob = field.noise(12, 6, 60, 1.1, shape=(N, N))
-    for _ in range(420):
-        x, y, r = g.uniform(0, N), g.uniform(0, N), ppm*float(np.clip(g.lognormal(-2.45, .55), .03, .34))
-        q = int(r*1.4)+2
-        xx, yy = np.arange(int(x)-q, int(x)+q+1), np.arange(int(y)-q, int(y)+q+1)
-        iy, ix = np.ix_(yy % N, xx % N)
-        d = np.hypot(*np.meshgrid(xx-x, yy-y))/r*(1+.22*wob[iy, ix])
-        body, rim = np.clip(1.06-d, 0, 1)**.35*(d < 1.06), np.exp(-((d-.88)/.10)**2)
-        F[iy, ix] = np.maximum(F[iy, ix], body*g.uniform(.6, 1.))
-        Rm[iy, ix] = np.maximum(Rm[iy, ix]*(d > 1.0), rim*g.uniform(.5, 1.))
-    big, mid, fine = field.noise(13, 2, 7, 1.3, shape=(N, N)), field.noise(14, 20, 200, .8, shape=(N, N)), field.noise(15, 200, 1000, .2, shape=(N, N))
-    bald = field.ease(big+.25*mid, -.25, .55)                 # hands and flanks have been here
-    F, Rm = F*(1-bald), Rm*(1-bald)
-    hair = np.clip(.72+.32*fine+.12*mid, .2, 1.4)
-    C = field.mix(lin(clay)*(1+.16*mid[..., None]+.12*big[..., None]), lin(fur), (.50*F*hair).clip(0, 1))
-    dots = np.zeros((N, N), "f4")                            # what gives the light is its fruit: points no bigger than a pea, thick along the growing rims
-    x, y, r = g.integers(0, N, 26000), g.integers(0, N, 26000), g.uniform(.0025, .0060, 26000)*ppm
-    k = g.random(26000) < .10+.75*Rm[y, x]+.28*F[y, x]
+    f = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
+    big, mid, fine, hair = f(13, 2, 7, 1.3), f(14, 14, 160, 1.0), f(15, 160, 1000, .3), f(16, 60, 420, .5, stretch=.35)
+    level = np.quantile(big+.42*mid, 1-cover)
+    d = big+.42*mid+.10*hair-level                          # over 0 it is furred
+    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
+    d = np.maximum(d, (1-np.hypot(xx-bright[0], 1-yy-bright[1])/bright[2])*1.2+.22*mid+.10*hair)
+    mat = field.ease(d, -.02, .16)
+    rim = np.exp(-((d-.10)/.11)**2)
+    vein = np.zeros((N, N), "f4")                            # threads that feel their way out over bare clay
+    im = Image.new("L", (N, N), 0)
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(im)
+    ys, xs = np.nonzero((np.abs(d[::8, ::8]) < .05))
+    for k in g.choice(len(ys), min(1100, len(ys)), replace=False):
+        x, y, a = xs[k]*8., ys[k]*8., g.uniform(0, math.tau)
+        P = [(x, y)]
+        for _ in range(int(g.integers(5, 16))):
+            a += g.normal(0, .5)
+            x, y = x+math.cos(a)*13, y+math.sin(a)*13
+            P.append((x, y))
+        for i in (-N, 0, N):
+            for j in (-N, 0, N):
+                if any(-20 < p+i < N+20 and -20 < q+j < N+20 for p, q in P[:1]+P[-1:]):
+                    dr.line([(p+i, q+j) for p, q in P], fill=int(g.uniform(70, 210)), width=int(g.integers(1, 4)))
+    vein = np.asarray(im.filter(ImageFilter.GaussianBlur(1.1)), "f4")/255*(1-mat)
+    spot = np.zeros((N, N), "f4")
+    near = field.ease(d, -.75, .05)
+    x, y, r = g.integers(0, N, 9000), g.integers(0, N, 9000), g.uniform(1.2, 4.2, 9000)
+    k = g.random(9000) < .03+.75*near[y, x]**2
     for a, b, q in zip(x[k], y[k], r[k]):
         e = int(q*2.5)+1
         iy, ix = np.ix_(np.arange(b-e, b+e+1) % N, np.arange(a-e, a+e+1) % N)
-        d = np.hypot(*np.meshgrid(np.arange(-e, e+1), np.arange(-e, e+1)))/q
-        dots[iy, ix] = np.maximum(dots[iy, ix], np.exp(-d*d*.8))
-    dots *= 1-bald
-    glow = lin(light)*(F**1.6*hair*.075+Rm*hair*.15+dots*1.1)[..., None]
-    glow += lin(edge)*(dots**2*.8)[..., None]
-    C = field.mix(C, lin(fur)*1.4, .5*dots)
-    h = .010*F*hair+.008*mid+.012*big
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.08+.12*F).astype("f4"), 3., "plaster", 1.1), 3., None, glow.clip(0, 1).astype("f4"))
+        z = np.hypot(*np.meshgrid(np.arange(-e, e+1), np.arange(-e, e+1)))/q
+        spot[iy, ix] = np.maximum(spot[iy, ix], np.exp(-z*z*.9))
+    pile = np.clip(.62+.30*fine+.26*hair+.16*mid, .05, 1.5)
+    base, hb = clay if clay is not None else (lin((60, 48, 38))*(1+.2*mid+.1*fine)[..., None], .006*mid)
+    C = field.mix(base, lin(fur)*(.55+.5*pile)[..., None], .85*mat)
+    glow = lin(light)*(mat*pile*(.20+.30*np.clip(d, 0, 1))+rim*pile*.55+vein*.55+spot*.9)[..., None]+lin(edge)*(rim**2*pile*.30+spot**2*.6+.25*vein)[..., None]
+    h = hb+.012*mat*(.6+.4*pile)+.002*vein
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.22-.14*mat).astype("f4"), metres, "plaster", 1.1), metres, None, glow.clip(0, 1).astype("f4"))
 
 
 LEAVES = [((150, 110, 60), (96, 66, 36)), ((178, 138, 72), (120, 82, 40)), ((126, 116, 62), (82, 74, 40)), ((134, 92, 52), (78, 50, 30))]

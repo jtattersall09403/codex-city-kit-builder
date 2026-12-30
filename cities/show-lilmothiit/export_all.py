@@ -48,7 +48,7 @@ def far(m):
 
 
 def main(argv=()):
-    s, R = build.records()
+    s, R = build.records([a for a in argv if not a.startswith("-")])
     P = dict(s.pieces)
     big = dict(s.big)
     for r in R.values():
@@ -99,14 +99,19 @@ def main(argv=()):
     print(len(P), "models,", sum(m.count for m in P.values()), "triangles;", len(L), "far;", len(s.placed), "placed outside")
     if "--no-sheets" in argv:
         return
+    sheets()
+
+
+def sheets():
+    """The sheets that are newer than their game files, packed. Always in the show's own draft."""
     import stage
-    t = rec.DRAFT/"Data"/"textures"/"Argonia"/FOLDER
+    t = rec.HERE/"draft"/"Data"/"textures"/"Argonia"/FOLDER
     names = {k: D.LOOKS[k]["sheet"].split("\\")[-1] for k in D.SHEETS}
     for k, q in names.items():                              # the turf's material is called `cover` by the shared code
         if q != k:
             for e in ("", "_d", "_n"):
                 if (stage.MAPS/f"{k}{e}.png").exists():
-                    shutil.copy(stage.MAPS/f"{k}{e}.png", stage.MAPS/f"{q}{e}.png")
+                    shutil.copy2(stage.MAPS/f"{k}{e}.png", stage.MAPS/f"{q}{e}.png")
     want = [q for q in names.values() if not (t/f"{q}.dds").exists() or not (t/f"{q}_n.dds").exists() or (t/f"{q}.dds").stat().st_mtime < (stage.MAPS/f"{q}_d.png").stat().st_mtime]
     if want:
         print(dds.pack(stage.MAPS, t, want, {k: Image.open(stage.MAPS/f"{k}_d.png").width for k in want}, 3))

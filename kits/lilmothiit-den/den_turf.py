@@ -106,7 +106,7 @@ class Hump:
         z = self.at[2]+self.sink
         return np.array([*(self.at+self.dir(a)*(far-back))[:2], z]), a, w, h, far
 
-    def build(self, m, solid=True, plants=60, stones=True, creep=9):
+    def build(self, m, solid=True, plants=None, stones=True, creep=9):
         R2 = TAU*self.R
         cuts, lines = [], []
         for a, w, h in self.mouths:
@@ -149,13 +149,18 @@ class Hump:
                 cliff.card(m, A[i]+out+[0, 0, .05], A[i+1]+out+[0, 0, .05], F.unit(np.array([0, 0, -1.])+self.dir(a)*.35)*(.30+.05*(i % 3)), row="fringe", slide=i*.7, bow=.12, col=(1.35, 1.25, 1.), N=self.dir(a)+[0, 0, .6])
         if self.ruin:
             self._broken(m, hole)
-        if plants:
+        plants = round(R2*10) if plants is None else plants
+        if plants:                                          # never bare: fern and grass, thick in the damp at the foot, thin where the roof keeps it dry
+            from den_green import sward
             g = np.random.default_rng(self.seed+1)
-            u, v = g.uniform(start, start+R2, plants), g.uniform(0, self.L*.62, plants)
-            v = np.where(np.arange(plants) % 2, v*.25, v)       # half of it stands in the damp at the foot
-            keep = shapely.contains_xy(region.buffer(-.25), u, v)
+            u, v = g.uniform(start, start+R2, plants), self.L*.62*g.random(plants)**1.25
+            v[:plants//3] *= .10
+            keep = shapely.contains_xy(region.buffer(-.14), u, np.maximum(v, .15))
             P = self.f(u[keep], v[keep])
-            tufts(m, P-[0, 0, .03], self.away(P), self.seed+2, col=(1.25, 1.2, .95))
+            n = self.away(P)
+            k = P[:, 2]-self.at[2] < .5
+            sward(m, P[k], self.seed+2, "fern", None, n[k]*.5)
+            sward(m, P[~k], self.seed+3, "mixed", (.18, .46), n[~k])
         g = np.random.default_rng(self.seed+21)
         for i in range(creep):                              # roots have crept down over the sods
             u, v = g.uniform(start, start+R2), self.L*g.uniform(.35, .6)
@@ -226,13 +231,14 @@ class Hump:
             m.solid(self.at+self.dir(b)*(far-.75)+[0, 0, self.sink+h+.3], (1.0, w+1.2, .5), b)
 
 
-def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., ropes=6, up=None):
+def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., ropes=6, up=None, peak=.16):
     """A roof of big leaves over a dome: one course that winds from its edge to its crown, each leaf over two below, its tip lifted; a cord net to hold it; a tail of reed curled at the top.
-    low: where the roof begins, as a share of the way up. gone: the share of leaves the wind has had."""
+    low: where the roof begins, as a share of the way up. gone: the share of leaves the wind has had. peak: how far it rises to its tail, as a share of the dome's radius."""
     g = np.random.default_rng(seed)
     L, w = h.L, size[1]
     v, a = L*low, g.uniform(0, TAU)
-    top = up or (lambda u, v: h.f(u, v))
+    lift = peak*h.R*(0 if gone else 1)                      # the roof sweeps up to its tail, and stands off the turf at its eave
+    top = up or (lambda u, v: h.f(u, v)+np.array([0, 0, lift*float(ease(v/L, .42, 1.))**1.7])+h.away(h.f(u, v))*(.13*float(1-ease(v/L, low, low+.22))))
     while v < L-.10:
         r = max(.12, float(np.interp(v, h.v_, h.r_)))
         a += w*.62/r if r > w*.4 else 1.1
@@ -270,7 +276,7 @@ def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., 
         P = [top(b*h.R, L*q)+h.away(top(b*h.R, L*q))*.15 for b in np.linspace(0, TAU, 25)]
         craft.rope(m, P, .014, S, sides=4, tail=False)
     if tail:
-        curl(m, h.at+[0, 0, h.H-.05], .13+.03*h.R, seed)
+        curl(m, h.at+[0, 0, h.H-.05+lift], .13+.03*h.R, seed)
 
 
 def curl(m, at, s=.25, seed=0, turn=None):

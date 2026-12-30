@@ -494,6 +494,7 @@ def limb(m, path, r, stock, row, sides=6, col=1., tip=True, up=None):
     o = float(np.random.default_rng([int(abs(v)*97) % 65521 for v in X[0]]).random())
     UV = np.stack(np.broadcast_arrays((o+s/stock.metres)[:, None], stock.v(row, .02+(o*7 % 1)*(.96-wide)+wide*h)[None]), -1)
     c = np.asarray(col, float)
+    c = c[:, None]*np.ones(3) if c.ndim == 1 and len(c) == len(X) != 3 else c      # one shade a point, or one colour a point
     C = np.broadcast_to(c[:, None] if c.ndim == 2 else c, G.shape)
     k = np.cross(G[1, 1]-G[1, 0], G[2 if len(G) > 2 else 0, 0]-G[1, 0])*(1 if len(G) > 2 else -1) @ (G[1, 0]-X[1])
     m.grid(stock.mat, G, UV, C, True, back=k < 0)

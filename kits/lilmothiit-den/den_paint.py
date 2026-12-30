@@ -51,14 +51,14 @@ def scored(c, h, m, seed, sets=70, stones=46, roots=16):
         wrapped(dr.line, P, fill=255, width=max(2, int(g.uniform(.008, .020)*k)), joint="curve")
     f = lambda im, s_: np.asarray(im.filter(ImageFilter.GaussianBlur(s_)), "f4")/255
     cut, lump, root = f(cut, .003*k), f(lump, .004*k), f(root, .003*k)
-    c = field.mix(c*(1-.42*cut)[..., None], lin((132, 124, 108))*(.75+.5*lump)[..., None], .85*(lump > .5)*lump)
+    c = field.mix(c*(1-.42*cut)[..., None], lin((116, 98, 76))*(.75+.5*lump)[..., None], .85*(lump > .5)*lump)
     c = field.mix(c, lin((96, 74, 52))*(.5+.7*root)[..., None], .9*root)
-    return c.astype("f4"), (h-.010*cut+.012*lump+.010*root).astype("f4")
+    return c.astype("f4"), (h-.016*cut+.012*lump+.012*root).astype("f4")
 
 
 def earth():
-    c, h, s, m = plaster.plaster(plaster.Plaster(base=(116, 92, 68), under=(102, 79, 57), washes=(((128, 104, 78), .22), ((98, 78, 58), .18)), beneath="mud", beneathcolour=(88, 68, 50), joint=(66, 51, 38), grain="clay_plaster",
-                                             relief=.005, trowel=.1, ribs=.5, wave=.016, drift=.14, flaked=.10, fallen=.012, thick=.02, mends=0., cracks=.2, runs=.12, damp=.35, grime=(70, 54, 40), moss=.12, shine=.06, depth=1.15, seed=31))
+    c, h, s, m = plaster.plaster(plaster.Plaster(base=(122, 90, 60), under=(104, 76, 50), washes=(((138, 103, 68), .24), ((94, 70, 48), .22)), beneath="mud", beneathcolour=(88, 68, 50), joint=(66, 51, 38), grain="clay_plaster",
+                                             relief=.007, trowel=.15, ribs=.7, wave=.026, drift=.20, flaked=.14, fallen=.004, thick=.02, mends=0., cracks=.2, runs=.12, damp=.35, grime=(70, 54, 40), moss=.12, shine=.06, depth=1.15, seed=31))
     c, h = scored(c, h, m, 31)
     return c, h, s, m, None
 
@@ -69,13 +69,13 @@ def floor():
 
 
 def lime():
-    return (*plaster.plaster(plaster.Plaster(base=(206, 184, 140), under=(170, 136, 96), washes=(((196, 160, 108), .2), ((214, 198, 160), .15)), beneath="mud", beneathcolour=(124, 92, 64), grain="grey_plaster_03", relief=.0016, trowel=.3, ribs=.25,
-                                             wave=.006, drift=.08, flaked=.20, fallen=.010, thick=.016, cracks=.6, runs=.1, damp=.5, grime=(96, 76, 54), seed=41)), None)
+    return (*plaster.plaster(plaster.Plaster(base=(206, 184, 140), under=(170, 136, 96), washes=(((196, 160, 108), .2), ((214, 198, 160), .15)), beneath="mud", beneathcolour=(124, 92, 64), grain="grey_plaster_03", relief=.0022, trowel=.45, ribs=.25,
+                                             wave=.012, drift=.16, flaked=.42, fallen=.003, thick=.014, cracks=1.2, runs=.45, damp=.6, grime=(84, 64, 44), seed=44)), None)
 
 
 def stone():
-    return (*masonry.stone(masonry.Stone(base=(118, 118, 112), pale=(156, 156, 146), joint=(52, 52, 48), others=(((96, 100, 100), .25), ((136, 128, 112), .15)), grain="rock_08", high=(.34, .56), long=(.5, 1.0), gap=.010, deep=.016, proud=.012, tilt=.006,
-                                         corner=.05, chips=.8, split=.12, pits=.6, tool="peck", tooled=.5, vary=.7, moss=.3, mosscolour=(70, 84, 48), belly=.012, stain=.6, runs=.35, seed=43)), None)
+    return (*masonry.stone(masonry.Stone(base=(112, 110, 98), pale=(146, 142, 126), joint=(44, 42, 35), others=(((92, 94, 86), .25), ((126, 114, 92), .22)), grain="rock_08", high=(.34, .56), long=(.5, 1.0), gap=.014, deep=.024, proud=.020, tilt=.012,
+                                         corner=.07, chips=1., split=.2, pits=.7, tool="peck", tooled=.5, vary=.6, moss=.45, mosscolour=(70, 84, 48), belly=.012, stain=.6, runs=.35, seed=43)), None)
 
 
 def flag():
@@ -87,7 +87,57 @@ def shell():
 
 
 def mould():
-    return wild.mould()
+    """Mould on the den's own dug earth, wet and dark."""
+    c, h, s, m = plaster.plaster(plaster.Plaster(base=(84, 66, 50), under=(70, 54, 41), washes=(((94, 74, 55), .22),), beneath="mud", beneathcolour=(56, 43, 33), joint=(40, 31, 24), grain="clay_plaster", relief=.006, trowel=.1, ribs=.5, wave=.018, drift=.14, flaked=.16,
+                                                 fallen=.0, thick=.02, mends=0., cracks=.3, damp=.5, grime=(44, 34, 26), shine=.2, depth=1.15, seed=33))
+    c, h = scored(c, h, m, 33, sets=40, stones=20, roots=26)
+    return wild.mould(clay=(c*.62, h), metres=m)
+
+
+def rock(n=1024):
+    """A river stone's skin: grey-brown, pitted, blotched with lichen and moss. Two metres a repeat."""
+    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
+    big, mid, fine, pit, vein = f(91, 2, 8, 1.3), f(92, 10, 90, 1.1), f(93, 90, 500, .4), f(94, 40, 300, .7), f(95, 4, 40, 1.1, stretch=.3)
+    C = field.mix(np.broadcast_to(lin((118, 114, 102)), (n, n, 3)), lin((78, 74, 66)), field.ease(.7*big+.6*mid, -.6, 1.4))
+    C = C*(1+.14*fine+.10*vein)[..., None]
+    hole = field.ease(-pit, .9, 1.8)
+    C = C*(1-.45*hole)[..., None]
+    k = field.ease(f(96, 6, 60, 1.)+.4*mid, .75, 1.25)
+    C = field.mix(C, lin((150, 152, 128))*(.8+.2*fine)[..., None], .6*k)
+    g = field.ease(f(97, 3, 30, 1.2)+.35*mid, .55, 1.3)
+    C = field.mix(C, lin((74, 88, 40))*(.8+.35*fine)[..., None], .65*g)
+    h = .012*big+.008*mid+.003*fine-.006*hole+.002*k+.004*g
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.18+.08*mid-.1*g).clip(.03, .4).astype("f4"), 2., "stone", 1.), 2., None)
+
+
+def carve(n=1024):
+    """Stone carved for Blackrose: a band of running foxes, tail to snout, between two rolls (the upper half); a ring of tails side by side (the lower half). Two metres a repeat, worn by hands and weather."""
+    p = Pen(n, n)
+    for i in range(4):
+        p.fox(128+i*256, 258, 226, (255, 255, 255), (255, 255, 255), tilt=(-.05, .05, -.02, .04)[i])
+    for i in range(-1, 9):                                  # tails that lie each over the next
+        x = i*128
+        p.shape(bez([(x+4, 980), (x+20, 820), (x+70, 690), (x+128, 610), (x+168, 600), (x+160, 660), (x+140, 780), (x+104, 900), (x+62, 990)], 8), (255, 255, 255))
+    m = np.zeros((n, n), "f4")
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    for k, _ in p.rows:
+        q = np.clip(distance_transform_edt(k > .5)/26, 0, 1)
+        m = np.where(k > .5, np.sqrt(1-(1-q)**2)*.9+.1, m)
+    y = np.arange(n)/n
+    roll = lambda c, w: np.sqrt(np.clip(1-((y-c)/w)**2, 0, 1))
+    rolls = np.max([roll(c, w) for c, w in ((.030, .026), (.082, .018), (.418, .018), (.470, .026), (.53, .024), (.975, .022))], 0)
+    H = np.maximum(m, rolls[:, None]*1.15)
+    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
+    big, mid, fine = f(81, 2, 9, 1.3), f(82, 12, 120, 1.), f(83, 120, 500, .3)
+    H = gaussian_filter(H, 2.2)*(1-.32*field.ease(big, .2, 1.4))      # worn down where hands reach
+    seam = np.zeros(n, bool)
+    for x in (0, 256, 640, 900):
+        seam[max(0, x-3):x+3] = True
+    H = np.where(seam[None], -.35, H)
+    C = field.mix(np.broadcast_to(lin((112, 111, 102)), (n, n, 3)), lin((78, 79, 74)), field.ease(.6*mid+.5*big, -.4, 1.4))
+    C = C*(1+.16*fine)[..., None]*(.55+.50*np.clip(H, 0, 1))[..., None]
+    C = field.mix(C, lin((62, 76, 40)), .55*field.ease(.7*big+.5*mid-.9*H, .1, .9))
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.030*H+.0025*mid+.001*fine).astype("f4"), (.18+.1*mid).clip(.05, .4).astype("f4"), 2., "stone", .9), 2., None)
 
 
 def leaf():
@@ -240,11 +290,17 @@ def mural(n=2048):
             c, d = dens[i-1]
             u = np.array([a-c, b-d])/math.hypot(a-c, b-d)*30
             p.line([(X+c+u[0], Y+d+u[1]), (X+(a+c)/2+14, Y+(b+d)/2-12), (X+a-u[0], Y+b-u[1])], 5, (96, 64, 44))
+    # a band of runners between two lines, for any wall; and signs, one to a bed
+    y = n-128
+    for q in (y-108, y+96):
+        p.line([(x, q+4*math.sin(x/90)) for x in range(-20, n+40, 24)], 12, (150, 70, 30))
+    for i in range(7):
+        p.fox(146+i*n/7, y-4+7*math.sin(i*2.3), 250, ((176, 84, 34), (150, 66, 28), (196, 112, 52))[i % 3], (214, 178, 122), tilt=.05*math.sin(i*1.7))
     C, A, keep, mid = worn(p, 51, .42)
-    return (*field.develop(C.clip(0, 1), (.0008*mid*A).astype("f4"), np.full((n, n), .06, "f4"), 4., "plaster", .5), 4., (A*keep).astype("f4"))
+    return (*field.develop(C.clip(0, 1), (.00015*mid*A).astype("f4"), np.full((n, n), .06, "f4"), 4., "plaster", .5), 4., (A*keep).astype("f4"))
 
 
-MURALS = dict(frieze=(0., .5, 1., 1.), hearth=(.02, .02, .33, .47), ash=(.36, .10, .66, .47), coast=(.665, .13, .99, .485))        # u0, v0, u1, v1 of the sheet, v up
+MURALS = dict(frieze=(0., .5, 1., 1.), hearth=(.02, .02, .33, .47), ash=(.36, .10, .66, .47), coast=(.665, .13, .99, .485), run=(0., .003, 1., .122), tally=(.374, .325, .515, .362), moon=(.565, .29, .635, .365), **{f"hand{i}": ((850+i*170-84)/2048, 1-(1614+20*(i % 2)+50)/2048, (850+i*170+84)/2048, 1-(1614+20*(i % 2)-124)/2048) for i in range(3)})        # u0, v0, u1, v1 of the sheet, v up
 
 
 def paper(n=1024):
@@ -308,7 +364,13 @@ def paper(n=1024):
     p.shape([(524, 620), (1012, 620), (1012, 790), (524, 790)], CREAM)
     for i in range(4):
         p.fox(590+i*120, 712, 104, (ORANGE, BROWN)[i % 2], CREAM)
-    p.shape([(524, 810), (1012, 810), (1012, 1004), (524, 1004)], (226, 150, 62))
+    x, y = 624, 908                                         # a wheel of folded paper, and a fox cut out to hang from a cord
+    for i in range(12):
+        a, b = i*math.tau/12, (i+1)*math.tau/12
+        p.shape([(x, y), (x+94*math.cos(a), y+94*math.sin(a)), (x+86*math.cos((a+b)/2), y+86*math.sin((a+b)/2)), (x+94*math.cos(b), y+94*math.sin(b))], (ORANGE, (226, 132, 52))[i % 2])
+        p.line([(x, y), (x+90*math.cos(a), y+90*math.sin(a))], 4, ORANGE2)
+    p.shape([(x+20*math.cos(a), y+20*math.sin(a)) for a in np.linspace(0, math.tau, 20)], CREAM)
+    p.fox(868, 910, 270, ORANGE, CREAM)
     C, A, keep, mid = worn(p, 61, .02)
     q = field.noise(66, 40, 500, .5, stretch=.3, shape=(field.N, field.N))[:n, :n]
     crease = field.noise(67, 3, 20, 1., shape=(field.N, field.N))[:n, :n]
@@ -316,7 +378,7 @@ def paper(n=1024):
     return (*field.develop(C.clip(0, 1).astype("f4"), (.0006*q+.0016*crease).astype("f4"), np.full((n, n), .1, "f4"), 1., "plaster", .7), 1., A)
 
 
-PAPERS = dict(kite=(0., .30, .5, 1.), ribbon=(.02, .02, .48, .28), mask0=(.51, .66, .74, .97), mask1=(.76, .66, .99, .97), strip=(.51, .23, .99, .395), plain=(.515, .02, .985, .205), **{f"charm{i}": ((560+i*124-52)/1024, 1-604/1024, (560+i*124+52)/1024, 1-402/1024) for i in range(4)})
+PAPERS = dict(kite=(0., .30, .5, 1.), ribbon=(.02, .02, .48, .28), mask0=(.51, .66, .74, .97), mask1=(.76, .66, .99, .97), strip=(.51, .23, .99, .395), wheel=((624-98)/1024, 1-1006/1024, (624+98)/1024, 1-810/1024), fox=((868-140)/1024, 1-1000/1024, (868+150)/1024, 1-806/1024), **{f"charm{i}": ((560+i*124-52)/1024, 1-604/1024, (560+i*124+52)/1024, 1-402/1024) for i in range(4)})
 
 
 def turf():
@@ -360,7 +422,7 @@ def pane():
     return c, h, s, m, None, light
 
 
-PAINT = {D.EARTH: earth, D.FLOOR: floor, D.LIME: lime, D.STONE: stone, D.FLAG: flag, D.SHELL: shell, D.MOULD: mould, D.LEAF: leaf, D.MURAL: mural, D.PAPER: paper, D.BONE: bone, D.COVER: turf, D.WOOD: timber, D.GREY: grey, D.FIBRE: fibres, D.REED: reeds, D.CLOTH: cloths, D.GOODS: pots, D.IRON: iron, D.PANE: pane}
+PAINT = {D.EARTH: earth, D.FLOOR: floor, D.LIME: lime, D.STONE: stone, D.FLAG: flag, D.SHELL: shell, D.CARVE: carve, D.ROCK: rock, D.MOULD: mould, D.LEAF: leaf, D.MURAL: mural, D.PAPER: paper, D.BONE: bone, D.COVER: turf, D.WOOD: timber, D.GREY: grey, D.FIBRE: fibres, D.REED: reeds, D.CLOTH: cloths, D.GOODS: pots, D.IRON: iron, D.PANE: pane}
 
 
 def one(a):

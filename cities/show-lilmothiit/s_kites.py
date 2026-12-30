@@ -5,6 +5,8 @@ import numpy as np
 
 import den_fit as K
 import den_form as F
+import den_green as E_
+import den_room as M_
 import den_turf as T
 import land
 from den_stock import W, craft
@@ -51,7 +53,7 @@ def outside(s):
             continue
         b = (1.5+g.uniform(-.2, .3), .5+g.uniform(-.2, .2))
         q = (x+b[0]*.8, y+b[1]*.8)
-        K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2), b, g.uniform(3., 4.4), (CX+q[0], CY+q[1], gz(*q)-.05), i)
+        K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2), b, g.uniform(3.6, 5.4), (CX+q[0], CY+q[1], gz(*q)-.05), i)
     s.here("HillPoles", m, (CX, CY, 6.))
     m = Mesh()
     for x in (-3.4, 3.4):                                   # posts down the hollow way, charms between
@@ -67,17 +69,50 @@ def outside(s):
     G[..., 2] = land.ground(G[..., 0], G[..., 1])+.035-.10*(np.abs(X) > .99)
     m.grid("LmFloor", G, G[..., :2]/4., np.interp(np.abs(X), [0, .6, 1.], [1.05, .9, .55])[None]*np.ones(G.shape[:2]), True, back=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
     s.put("KitePath", s_den.moved_(m, (CX, CY, 0)), (CX, CY, 0.), 0., "building")
+    lift = lambda x, y: land.ground(CX+np.asarray(x), CY+np.asarray(y))
+    # the hollow way: its banks held by stones and plaited fences, all of it overgrown
+    m = Mesh()
+    for k in (-1, 1):
+        L = [(k*2.0, -14.6), (k*2.25, -17.), (k*2.35, -19.6), (k*2.6, -22.4)]
+        E_.stone_bank(m, L, .62, lift, 3+k, (.17, .36), (k, 0))
+        E_.fence(m, [(k*3.0, -15.0), (k*3.2, -17.5), (k*3.3, -20.), (k*3.7, -23.6)], .82, lift, 5+k)
+    s.put("HollowWay", s_den.moved_(m, (0, -19., 0)), (CX, CY-19., 0.))
+    from shapely.geometry import LineString, Point
+    path = LineString([(.4, -14.), (0, -19.), (.8, -24.), (2., -34.)]).buffer(1.05)
+    camp = Point(11., 21.4).buffer(3.6)
+    grow = lambda x, y: not path.contains(Point(x, y)) and not camp.contains(Point(x, y)) and math.hypot(x, y+12.2) > 3.6
+    for i, (x0, y0, x1, y1) in enumerate(((-20, -27, -1, -8), (1, -27, 20, -8), (-20, -8, 0, 12), (0, -8, 20, 12), (-10, 12, 18, 27))):
+        m = Mesh()
+        ok = lambda x, y: x0-.1 <= x <= x1+.1 and y0-.1 <= y <= y1+.1 and path.distance(Point(x, y)) > .2 and not camp.contains(Point(x, y))
+        E_.sod(m, lift, (x0-.5, y0-.5, x1+.5, y1+.5), ok, .95, .03, i)
+        P = E_.strew(lift, (x0, y0, x1, y1), 620 if i < 2 else 440, i+3, grow, 2.6, .35)
+        E_.sward(m, P[::4], i, "fern")
+        E_.sward(m, np.delete(P, slice(0, None, 4), 0), i+9, "grass", (.28, .75))
+        s.put(f"KiteSward{i}", m, (CX, CY, 0.), 0., "building")
+    m = Mesh()
+    P = np.concatenate([E_.along([(k*2.3, -14.6), (k*2.6, -19.6), (k*3., -24.)], 110, .7, lift, 8+k, True) for k in (-1, 1)])
+    P = P[[grow(x, y) for x, y, _ in P]]
+    E_.sward(m, P, 31, "fern")
+    P = E_.along([(.4, -15.4), (0, -19.), (.8, -24.), (2., -31.)], 150, .8, lift, 12, True, .85)
+    E_.sward(m, P, 32, "low")
+    s.put("WayGreen", m, (CX, CY, 0.), 0., "building")
     g = np.random.default_rng(12)
     n = 0
-    while n < 44:
-        t, r = g.uniform(0, math.tau), g.uniform(13, 34)
+    while n < 64:
+        t, r = g.uniform(0, math.tau), g.uniform(15, 33)
         x, y = r*math.cos(t), r*math.sin(t)
-        if (abs(x-1) < 3.6 and y < -8) or math.hypot(x-11, y-20) < 5:
+        if not grow(x, y) or (abs(x-1) < 3.4 and y < -8):
             continue
-        s.plant("fern" if n % 3 else "leafy", CX+x, CY+y, g.uniform(.6, 1.2), t)
+        k = ("fern", "leafy", "fern", "shrub", "leafy", "flowering")[n % 6]
+        s.plant(k, CX+x, CY+y, g.uniform(.7, 1.25) if k != "shrub" else g.uniform(1.1, 2.1), t)
         n += 1
-    for x, y, k, t in ((-25, 14, "tree", 11.), (22, 26, "tree", 12.), (27, -8, "banana", 7.), (-22, -20, "tree", 10.), (12, -27, "palm", 2.4), (-9, 29, "tallpalm", 13.)):
-        s.plant(k, CX+x, CY+y, t, x)
+    ring = [(25, "tree", 12.6), (27, "tallpalm", 13.), (30, "tree", 11.), (24, "banana", 5.5), (28, "tree", 12.9), (32, "tree", 12.), (24, "palm", 2.5), (31, "tallpalm", 15.)]
+    for i in range(34):
+        t = -1.15+i*(math.tau-.85)/34+.05*math.sin(i*5)
+        r, k, h_ = ring[i*3 % 8]
+        q = r+1.5*math.sin(i*2.7)
+        if not camp.buffer(2.5).contains(Point(q*math.cos(t), q*math.sin(t))):
+            s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
     s.lamp("scholar-fire", (CX+11.6, CY+21.2, gz(11.6, 21.2)+.12), "hearth", width=.6)
     m = Mesh()
     for i in range(9):
@@ -131,6 +166,26 @@ def hall():
     R.holes = n
     m = Mesh()
     c.build(m)
+    M_.lips(m, c, .062, None, 1.2, .08)
+    # each hole has its sign and here and there its curtain; a band of runners follows the ramp down between floor and roof
+    H_ = [(q[0], q[1]) for q in c.niches]
+    for i, (a, z) in enumerate(H_):
+        up = i % 2
+        if up:
+            M_.signs(m, c, [(a, z+.70)], .26)
+        if i % 5 in (1, 2):
+            p = c.at+c.dir(a)*(c.rz(z+.3)-.10)
+            w = .20+.06*(i % 3)
+            m.add(K.wares.cloth([p+c.side(a)*.42+[0, 0, z+.64], p+c.side(a)*(.42-2*w)+[0, 0, z+.64], p+c.side(a)*(.46-1.5*w)+[0, 0, z+.04], p+c.side(a)*.42+[0, 0, z+.02]], K.dyes(), "orange" if i % 3 else "brown", sag=.10, hem="raw", seed=i))
+        elif i % 5 == 4:
+            M_.wheel(m, c.at+c.dir(a)*(c.rz(z+.3)-.04)+c.side(a)*.62+[0, 0, z+.36], a+math.pi, .24, i)
+    for i in range(13):
+        a = a0-.55-i*.46
+        z = zr(a)+2.72
+        if z < 9.5:
+            M_.runners(m, c, a-.225, a+.225, z, .50, i*.3)
+    for i, a in enumerate(np.arange(a0-.8, a1+.3, -1.05)):  # pegs with small things on them where the wall between the holes is wide
+        z = zr(a)+2.45
     R.here("KiteHall", m, (0, 0, 0), "hall")
     m = Mesh()
     F.ledge(m, c, a_in+.24, a_in-.22, TOP, TOP, 2.0, 1.1, 5)
@@ -161,17 +216,24 @@ def hall():
         m.solid(q+[0, 0, .5], (np.hypot(*d[:2])+.05, .08, 1.0), math.atan2(d[1], d[0]))
     R.here("RampRail", m, (0, 0, 3.))
     m = Mesh()                                              # what holds the hill up: great bent poles to a ring at the crown, two rings of withies, roots
-    for i in range(11):
-        t = i*math.tau/11+.12
+    for i in range(9):
+        t = i*math.tau/9+.12
         v0 = float(np.interp(8.4 if abs(math.remainder(t-a_in, math.tau)) > .4 else 10., c.z_, c.v_))
-        P = [c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.06 for v in np.linspace(v0, c.v_[-1]*.955, 9)]
-        craft.bent(m, P, .24, .20, W, "beam0", up=c.side(t), arris=.02, col=.95, seed=i)
-        b = P[0]+c.dir(t)*.2-[0, 0, .5]
-        craft.member(m, b, P[0]-c.dir(t)*.10+[0, 0, .1], .26, .16, W, "beam1", col=.9, seed=i+30)
-    for z in (9.6, 11.4):
-        K.cover_ring(m, (0, 0, z), c.rz(z)-.18, .07, col=(1., .9, .8))
-    K.cover_ring(m, (0, 0, 12.35), 1.5, .11, col=K.RUST)
-    K.roots(m, c, 22, 5, (1., 2.6), .8)
+        k = int(np.argmax(c.r_ < 1.62))
+        P = np.array([c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.16 for v in np.linspace(v0, c.v_[k], 12)])
+        P[-1, 2] -= .1
+        F.limb(m, P, np.linspace(.24, .15, 12), W, "beam0", 8, np.linspace(.75, .95, 12), tip=False)
+        b = P[0]+c.dir(t)*.34-[0, 0, .55]
+        F.limb(m, [b, P[0]+[0, 0, .1]], [.17, .15], W, "beam1", 7, .85)
+        for z in (9.6, 11.0):
+            j = int(np.argmin(abs(P[:, 2]-z)))
+            craft.bind(m, P[j], P[min(j+1, 11)]-P[j-1], .23, 4, K.S, rope=.02, sides=8, col=(1.1, .85, .6))
+    for z in (9.6, 11.0):
+        K.cover_ring(m, (0, 0, z), c.rz(z)-.34, .085, col=(1., .92, .82), row="beam0")
+    zc = float(c.z_[int(np.argmax(c.r_ < 1.62))])-.18
+    K.cover_ring(m, (0, 0, zc), 1.62, .17, None, .95, "beam0")
+    K.cover_ring(m, (0, 0, zc-.2), 1.68, .07, None, 1.1)
+    K.roots(m, c, 40, 5, (.8, 2.8), .8)
     R.here("HallRibs", m, (0, 0, 10.))
     # kites: a few great ones in the middle, the rest before the holes
     m = Mesh()
@@ -208,45 +270,105 @@ def hall():
         R.here("Way"+k, m, r.P[r.n//2])
     # three rooms
     m = Mesh()
-    A = [K.shelf(kitchen, t, .95, w) for t, w in ((-.9, 2.3), (.95, 1.5))]+[K.shelf(school, t, .8, w) for t, w in ((.6, 1.5), (2.65, .9))]+[K.shelf(sick, 1.2, .85, 1.5), K.shelf(sick, 5.0, .85, .9)]
+    A = [K.shelf(kitchen, t, .95, w) for t, w in ((-.9, 2.3), (.95, 1.5))]+[K.shelf(school, -.05, 1.0, .9), K.shelf(school, 3.35, 1.0, .9)]+[K.shelf(sick, 1.2, .85, 1.5), K.shelf(sick, 5.0, .85, .9)]
+    NK = M_.niches(kitchen, [(1.62, 1.55), (1.86, 1.55), (2.1, 1.55), (4.02, 1.55), (4.26, 1.55)], .48, .36)
+    NQ = M_.niches(sick, [(2.28, 1.02), (2.96, 1.02), (3.64, 1.02), (4.36, 1.05)], .52, .38)
     kitchen.build(m)
-    K.hearth(m, kitchen.at, .72, kitchen.H-.1, 4)
-    K.roots(m, kitchen, 9, 3, (.8, 1.7))
+    M_.lips(m, kitchen, .055)
+    M_.ribs(m, kitchen, 6, .42, .12, .5, (.66,), seed=6)
+    K.hearth(m, kitchen.at, .78, None, 4)
+    M_.withy_hood(m, kitchen.at, .85, 1.95, kitchen.H-.1, 5)
+    K.roots(m, kitchen, 12, 3, (.5, 1.2))
     for i in range(7):                                      # the orange dye-root, that grew into the wall
         t = .15+i*.09
         p = kitchen.at+kitchen.dir(t)*(kitchen.rz(2.2)-.02)+[0, 0, 2.25]
         F.limb(m, [p, p-kitchen.dir(t)*.10-[0, 0, .3], p-kitchen.dir(t+.1)*.05-[0, 0, .62], p-kitchen.dir(t)*.12-[0, 0, .95]], [.04, .05, .03, .006], W, "beam0", 6, (1.75, .66, .22), tip=False)
     for i, t in enumerate((1.55, 1.78, 2.02)):
         K.jar(m, kitchen.at+kitchen.dir(t)*2.62, .85-.12*i, .28-.03*i, i % 2, i, i != 1)
-    K.peg_rail(m, kitchen, -1.75, 1.7, 1.4, 5, 3)
+    M_.pegs(m, kitchen, -1.75, 1.55, 1.6, "bhnhb", 3)
+    M_.pegs(m, kitchen, 2.75, 1.5, 1.3, "hbnh", 6)
+    M_.wall_herbs(m, kitchen, 1.4, 2.5, 2.25, 8, 3, .32)
+    M_.wall_herbs(m, kitchen, 3.8, 4.9, 2.25, 8, 5, .32)
+    M_.runners(m, kitchen, -2.2, -.2, 2.02, .34, .3)
     R.here("Kitchen", m, kitchen.at, "room")
     m = Mesh()
+    q = kitchen.at
+    M_.mats(m, [(q[0]+.4, q[1]+1.6, .2, 1.9, 1.1), (q[0]-.5, q[1]-1.7, .5, 1.9, 1.1), (q[0]+1.7, q[1]-.1, 1.5, 1.7, 1.)], 4, q[2]+.018)
+    M_.sherds(m, q+[-1.4, 1.5, 0], .5, 10, 2)
+    M_.litter(m, q, 2.7, 20, 7, (.06, .14))
+    R.here("SoftKitchen", m, kitchen.at)
+    m = Mesh()
     school.build(m)
-    K.painting(m, school, H, .72, 2.9, 1.5, "ash")
-    K.painting(m, school, -.42, .85, 3.0, 1.35, "frieze")
-    K.painting(m, school, 3.65, .85, 2.4, 1.35, "frieze")
+    M_.lips(m, school, .055)
+    M_.ribs(m, school, 6, .52, .12, .5, (.72,), seed=7)
+    K.painting(m, school, H+.02, .95, 3.1, 1.35, "ash")
+    M_.runners(m, school, -.75, .42, 1.62, .42)
+    M_.runners(m, school, 2.62, 3.9, 1.62, .42, .4)
     q = school.at
-    K.low_table(m, q+[0., 1.55, 0], .55, .38, 1)
-    for i, (x, y) in enumerate(((-1.35, -.1), (-.5, -.35), (.45, -.35), (1.3, -.1), (-.95, -1.15), (0., -1.3), (.95, -1.15))):
-        K.seat(m, q+[x, y, 0], .23, .20, i)
-    K.seat(m, q+[.1, 2.35, 0], .30, .26, 3)
-    for i, t in enumerate((1.18, 1.98)):
-        K.mask(m, q+school.dir(t)*(school.rz(2.1)-.10)+[0, 0, 2.3], t+math.pi, i)
+    B1, B2 = M_.bench(m, school, -.95, .72, .36, .55), M_.bench(m, school, 2.42, 4.05, .36, .55)
+    K.low_table(m, q+[0., 1.55, 0], .62, .38, 1)
+    for i, (x, y) in enumerate(((-1.45, .15), (-.5, -.12), (.5, -.12), (1.45, .15), (-1.0, -.95), (0., -1.1), (1.0, -.95))):
+        (M_.log_seat if i % 3 != 1 else K.seat)(m, q+[x, y, 0], .20, .27 if i % 3 != 1 else .16, i)
+    K.seat(m, q+[.1, 2.35, 0], .30, .22, 3)
+    A_ = np.linspace(.98, .60, 5)                           # five masks in a row on their rail, small coats on the rail below
+    for i, t in enumerate(A_):
+        K.mask(m, q+school.dir(t)*(school.rz(2.0)-.09)+[0, 0, 2.02], t+math.pi, i, .24)
+    F.limb(m, [q+school.dir(t)*(school.rz(2.0)-.05)+[0, 0, 2.05] for t in np.linspace(1.06, .52, 6)], .035, W, "beam1", 6)
+    M_.pegs(m, school, 2.32, 1.52, 1.25, "cccb", 4)
+    M_.pegs(m, school, .80, 1.52, 1.25, "cc-c", 7)
+    M_.garland(m, q+[-2.75, .9, 2.45], q+[2.75, 1.2, 2.45], .30, 11, .24, 5)
+    K.roots(m, school, 12, 8, (.4, 1.1))
     R.here("School", m, school.at, "room")
     m = Mesh()
+    M_.mats(m, [(q[0]-1.0, q[1]-.3, .15, 2.0, 1.2), (q[0]+1.0, q[1]-.3, -.12, 2.0, 1.2), (q[0], q[1]-1.35, .05, 2.1, 1.1), (q[0]+.1, q[1]+1.7, .1, 2.0, 1.1)], 5, q[2]+.018)
+    for i, (x, y) in enumerate(((-1.05, .62), (1.0, .60), (-.45, -.62), (.52, -.60))):
+        M_.cushion(m, q+[x, y, .05], i, .36, .36, .10, ("brown", "orange")[i % 2], i)
+    for i, (p, a) in enumerate((B1[0], B1[-1], B2[0], B2[-1])):
+        M_.cushion(m, p, a+math.pi, .40, .32, .11, ("orange", "brown")[i % 2], i+4)
+    M_.litter(m, q, 3.1, 46, 9, (.06, .15))
+    R.here("SoftSchool", m, school.at)
+    m = Mesh()
     sick.build(m)
+    M_.lips(m, sick, .055)
+    M_.ribs(m, sick, 7, .20, .11, .5, (.72,), seed=8)
+    soft = Mesh()
     for i, t in enumerate((1.95, 2.62, 3.30, 3.98)):
-        K.nest(m, sick.at+sick.dir(t)*2.10, t+H, 1.0, .74, i)
-        K.mask(m, sick.at+sick.dir(t)*(sick.rz(1.6)-.09)+[0, 0, 1.72], t+math.pi, i, .24)
-    K.painting(m, sick, .60, .8, 1.6, 1.3, "ash")
-    K.roots(m, sick, 3, 4, (.3, .7))
+        p = sick.at+sick.dir(t)*2.06
+        K.nest(m, p, t+H, 1.0, .74, i)
+        M_.cushion(soft, p+sick.side(t)*.27+[0, 0, .20], t+math.pi, .32, .24, .09, "brown", i)
+        q = [p+sick.side(t)*x+sick.dir(t)*y+[0, 0, .235+.02*(abs(y) < .2)] for x, y in ((-.42, .27), (.05, .30), (.08, -.30), (-.45, -.28))]
+        soft.add(K.wares.cloth(q, K.dyes(), "brown", sag=.02, hem="raw", col=(1.1, 1.05, .95), seed=i))
+        M_.wheel(m, sick.at+sick.dir(t)*(sick.rz(1.6)-.05)+[0, 0, 1.78], t+math.pi, .34, i)
+        M_.signs(m, sick, [(t, 1.22)], .28)
+    K.mask(soft, sick.at+sick.dir(3.30)*1.92+[0, 0, .33], 3.30+math.pi, 0, .22)
+    M_.wall_herbs(m, sick, 1.5, 4.5, 2.10, 15, 3, .32)
+    for i, t in enumerate((2.285, 3.64)):                   # undyed cloth between two beds, worn to holes
+        p = sick.at+sick.dir(t)*(sick.rz(1.9)-.40)
+        o = sick.dir(t)
+        m.add(K.wares.cloth([p-o*.60+[0, 0, 2.08], p+o*.28+[0, 0, 2.10], p+o*.30+[0, 0, .42], p-o*.46+[0, 0, .50]], K.dyes(), "brown", sag=.07, hem="raw", torn=.3, col=(1.9, 1.9, 1.75), seed=i))
+    K.painting(m, sick, .60, .8, 1.6, .55, "tally")
+    K.roots(m, sick, 10, 4, (.4, 1.2))
+    p = sick.at+[.35, -.1, 0]                               # a cold brazier of clay on three feet
+    m.lathe("LmGoods", p, [(.10, .34), (.30, .42), (.36, .56), (.33, .58), (.27, .48), (.01, .44)], 14, np.array([.7, .85, 1., .9, .4, .3]))
+    for i in range(3):
+        F.limb(m, [p+K.out(i*math.tau/3+.4)*.24+[0, 0, .42], p+K.out(i*math.tau/3+.4)*.32], [.05, .035], M_.CLAY[M_.EARTH], "all", 6, .7)
+    m.solid(p+[0, 0, .29], (.6, .6, .58))
+    M_.stool(m, sick.at+[-.35, .75, 0], .6, .42, .28, .32, 4)
     R.here("Sickroom", m, sick.at, "room")
+    M_.mats(soft, [(sick.at[0]+.1, sick.at[1]+.5, .3, 1.9, 1.1), (sick.at[0]+.6, sick.at[1]-1.2, 1.2, 1.6, 1.)], 6, sick.at[2]+.018)
+    M_.litter(soft, sick.at, 2.7, 26, 11, (.05, .13))
+    R.here("SoftSick", soft, sick.at)
+    R.fill("k-niche", NK, [("small pots of dye, dried to a cake", "dye|crock"), ("bowls", "bowl|bowl"), ("a kettle", "kettle"), ("roots", "root|garlic")], WHO)
+    R.fill("s-niche", NQ, [("a doll, tucked in", "doll"), ("a bottle and a beaker", "bottle|beaker"), ("herbs", "herb|nightshade"), ("a turtle of wood", "doll turtle")], "free")
+    R.top("bench-l", B1[1][0], B1[1][1], (.8, .30, .5))
+    R.top("bench-r", B2[1][0], B2[1][1], (.8, .30, .5))
+    R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan", "some"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book|book|chart", "some")]
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
     # light: three pipes of day, the herb-woman's lamps, the hearth is cold
     for i, (x, y, w) in enumerate(((1.4, .8, 15000), (-2.2, 1.7, 9000), (.2, -2.6, 9000))):
         R.day(f"pipe-{i+1}", (x, y, 12.0-.05*(x*x+y*y)), (x*1.9, y*1.9, 0.), w, (.80, .90, 1.), 14., .62, .25, "the day that comes down a clay pipe with a kite's line")
-    R.glow("water", (0., 0., .9), 480, (.66, .80, .90), 9., 1.4, "the day thrown up by the standing water")
+    R.glow("water", (0., 0., .9), 700, (.66, .80, .90), 9., 1.4, "the day thrown up by the standing water")
     m, L = Mesh(), []
     for i, a in enumerate((a0-.55, a0-2.05, a0-3.55, a0-5.0)):
         z = zr(a)+2.6
@@ -269,9 +391,9 @@ def hall():
         R.zone(n_, q)
     X = R.things
     st = lambda q, *rows, who=WHO: [R.stand(q, t, p, w, who, i[0] if i else None) for t, p, w, *i in rows]
-    st(kitchen, (2.32, "wide basket", "dye-root, cut this spring"), (3.05-.3, "deep basket", "peel"), (.45-.02, "tied sack", "old flour, gone to stone"), (-.28, "small firewood stack", "driftwood"), (4.05-.02, "tall jar", "dry"), (3.88-.1, "small lidded basket", "string"), (-2.12, "crate", "paste pots", "crate"), (-1.42, "small wide basket", "nutshells"), (4.62, "small crate", "orange paper in rolls"), (5.1, "small lidded basket", "canes cut to length"), (.2, "small wide basket", "more dye-root"))
+    st(kitchen, (2.32, "wide basket", "dye-root, cut this spring"), (3.05-.3, "deep basket", "peel"), (.45-.02, "tied sack", "old flour, gone to stone"), (-.28, "small firewood stack", "driftwood"), (4.05-.02, "tall jar", "dry"), (3.74, "small lidded basket", "string"), (-2.12, "crate", "paste pots", "crate"), (-1.42, "small wide basket", "nutshells"), (4.62, "small crate", "orange paper in rolls"), (5.1, "small lidded basket", "canes cut to length"), (.2, "small wide basket", "more dye-root"))
     X += [goods("k-shelf", "shelf-0", "kitchen", "bowls, a pot and a ladle, all of them small", "free", "bowl|pot|ladle|dish", "full"), goods("k-shelf-2", "shelf-1", "stores", "dye-root and garlic", WHO, "root|garlic|dye", "some")]
-    st(school, (.0+.12, "small crate", "slates"), (3.05, "small lidded basket", "chalk"), (5.45, "scroll chest", "the school's few books, swollen shut"), (5.05, "small wide basket", "acorns to count with"), (.38+.75, "tall jar on a foot", "lamp oil"), (3.62+.1, "bench", "for the parents who came to listen"), who="free")
+    st(school, (5.62, "scroll chest", "the school's few books, swollen shut"), (5.05, "small wide basket", "acorns to count with"), (4.42, "small crate", "slates"), who="free")
     R.reserve("teacher", "top", q := 2.6, 15.75, 0., (.75, .75, .6), .74, True) if False else R.reserve("teacher", "top", 2.6, 15.75, 0., (.75, .75, .6), .73, True)
     X += [goods("teacher-top", "teacher", "papers", "a pen, ink and a letter that stops in the middle", "free", "pen|ink|certificate", "some"), goods("l-shelf", "shelf-2", "household", "a flute and a doll", "free", "flute|doll", "some"), goods("l-shelf-2", "shelf-3", "papers", "a candle", "free", "candle|ink", "few")]
     st(sick, (.18, "wide jar", "water, once"), (-.62, "washstand", "for the healers' hands"), (5.98, "small lidded basket", "linen"), (.95-.45, "small wide basket", "rags"), (4.6, "tall jar on a foot", "vinegar"), who="free")
