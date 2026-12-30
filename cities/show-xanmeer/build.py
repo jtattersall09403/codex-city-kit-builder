@@ -86,7 +86,7 @@ def main(argv):
     from lite import water
     water.write(D, [dict(r, at=[r['at'][0]+OFFSET[s][0], r['at'][1]+OFFSET[s][1], r['at'][2]]) for s in scenes.OUT for r in P[s].moving], (0, 0, 0))
     dump = lambda f, v: (D/f).write_text(json.dumps(v, indent=1)+'\n'); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs)); dump('interactions.json', doors); dump('fires.json', fires); dump('lights.json', lights); dump('plants.json', plants); dump('counts.json', dict(anchor=[0, 0], placements=len(refs), models=len(N), doors=len(doors), rooms=len(scenes.ROOM))); dump('spaces.json', dict(spaces=spaces))
-    maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n
+    maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in look.CARVED or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]) and 0)

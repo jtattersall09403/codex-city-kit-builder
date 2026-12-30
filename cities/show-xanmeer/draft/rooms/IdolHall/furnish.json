@@ -215,16 +215,16 @@
    "piece": "great urn",
    "role": "store",
    "put": {
-    "against": "n",
-    "in": "zone:B",
-    "along": 0.27
+    "against": "w",
+    "in": "zone:M",
+    "along": 0.06
    },
    "why": "seed for the dead year",
    "pose": [
-    3.744,
-    13.902,
+    0.736,
+    4.032,
     0.0,
-    0.0
+    1.5708
    ],
    "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
   },
