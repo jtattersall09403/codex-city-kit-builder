@@ -26,7 +26,7 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 
 More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
 
-World turns are clockwise, as the game keeps them; turns in a room are counter-clockwise.
+World turns are clockwise, as the game keeps them; turns in a room are counter-clockwise. The models of a room may be placed in metres with their turns counter-clockwise, or wholly in the game's form, in its units with their turns clockwise; its `bounds`, always in metres, say which. A room's water is `water`, one level, or `waters`, each with `outline` and `level` in metres.
 
 ## Held things
 
@@ -50,5 +50,7 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `it is not offered to one who stands before it` | The arrival is over 2.8 m from the door or on another level |
 | `one comes to stand ... m from where the door says` | The arrival's height is not the floor's |
 | `goods ... gives no place here` | `on` names a piece or a reserve that is not in this room |
+| `has no light of any kind` | Give the room its `fires`, `lights` or `windows`: nowhere a player walks is black |
+| `the view ... is ... black` | The eye stands in a wall, the room's models are not where its `bounds` say, or no fire, lamp or daylight row reaches it |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
