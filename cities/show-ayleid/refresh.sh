@@ -33,4 +33,12 @@ PY
 echo "Scores and proofs in $stage/docs/identities/ayleid/studies"
 echo "Inputs in $city"
 if [[ ${VERIFY_ONLY:-0} == 1 ]]; then exit 0; fi
-python tools/explore.py show-ayleid --all --folder "$city" --walk --pictures
+# Build all six packs first. On CPU-only browsers, opening two 1600-pixel
+# scenes alongside two walks can exceed the viewer's three-minute timeout.
+python tools/explore.py show-ayleid --all --folder "$city"
+if [[ ${PACK_ONLY:-0} == 1 ]]; then exit 0; fi
+for task in --walk --pictures; do
+    for scene in theatre sculptor bath library gemin arches; do
+        python tools/explore.py show-ayleid --folder "$city" --drawn --scenes "$scene" "$task"
+    done
+done

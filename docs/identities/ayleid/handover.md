@@ -83,4 +83,4 @@ git fetch origin kits/id-ayleid:refs/remotes/origin/kits/id-ayleid
 git show origin/kits/id-ayleid:cities/show-ayleid/refresh.sh | bash
 ```
 
-To pin the first review version even after the next export, use `bash -s -- 5b9d40aef` at the end of the pipe. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.
+To pin the first review version even after the next export, use `bash -s -- 5b9d40aef` at the end of the pipe. For packs without browser capture, use `PACK_ONLY=1 bash`. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.
