@@ -875,7 +875,8 @@
    "fixture": "built in"
   }
  ],
- "water": [],
+ "water": null,
+ "waters": [],
  "lights": [
   {
    "kind": "daylight",
@@ -886,7 +887,7 @@
     4.995
    ],
    "radius": 7.0,
-   "strength": 8.67,
+   "strength": 5.0,
    "colour": [
     0.9,
     0.94,
@@ -927,7 +928,7 @@
     4.795
    ],
    "radius": 7.0,
-   "strength": 8.67,
+   "strength": 5.0,
    "colour": [
     0.9,
     0.94,
@@ -968,7 +969,7 @@
     4.595
    ],
    "radius": 7.0,
-   "strength": 5.0,
+   "strength": 2.67,
    "colour": [
     0.9,
     0.94,
@@ -1009,7 +1010,7 @@
     4.898
    ],
    "radius": 7.0,
-   "strength": 17.33,
+   "strength": 9.33,
    "colour": [
     0.9,
     0.94,
@@ -1050,7 +1051,7 @@
     4.199
    ],
    "radius": 7.0,
-   "strength": 8.67,
+   "strength": 5.0,
    "colour": [
     0.9,
     0.94,

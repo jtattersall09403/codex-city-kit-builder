@@ -174,7 +174,7 @@ def pits():
         R.top(f"shelf-{i}", p, a, size)
     for i, c in enumerate(P):                               # each lit from its own mouth
         z = c.at[2]+c.z_[-1]
-        R.day(f"mouth-{i}", c.at+[.1, .1, z-c.at[2]+.6], c.at+[.7-.3*i % 1, .5, 0], (2600, 2600, 1500, 5200, 2600)[i], (.90, .94, 1.), 7., .85, .3, "the day in the pit's mouth")
+        R.day(f"mouth-{i}", c.at+[.1, .1, z-c.at[2]+.6], c.at+[.7-.3*i % 1, .5, 0], (1500, 1500, 800, 2800, 1500)[i], (.90, .94, 1.), 7., .85, .3, "the day in the pit's mouth")
         R.glow(f"bounce-{i}", c.at+[.3, .2, .7], (70, 70, 45, 110, 70)[i], (.95, .93, .88), 4.5, .6, "the day off white shell")
     m, L = Mesh(), []
     L.append(K.lantern(m, P[2].at+[1.4, .6, 2.55], .4, .15))

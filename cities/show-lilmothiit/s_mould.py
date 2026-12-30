@@ -107,14 +107,14 @@ def halls():
     A_ = F.Chamber((0, 0, 0), 4.4, 3.9, "mould", 81)
     B_ = F.Chamber((-11.2, 3.0, 0), 3.6, 3.3, "mould", 82)
     C_ = F.Chamber((-6.0, 14.4, 0), 5.6, 5.0, "mould", 83)
-    D_ = F.Chamber((11.6, 5.4, 0), 3.1, 3.0, "bone", 84)
+    D_ = F.Chamber((11.6, 5.4, .46), 3.1, 3.0, "bone", 84)
     ang = lambda a, b: math.atan2(b.at[1]-a.at[1], b.at[0]-a.at[0])
     da = np.array([1.2, -10.8, 1.0])
     runs = [("In", F.Run([A_.gate(-H+.1, "two"), (.9, -7.6, .55), (*da, H+.05)], "two", skin="mould", seed=90)), ("AB", F.Run([A_.gate(ang(A_, B_), "way"), B_.gate(ang(B_, A_), "way")], "way", skin="mould", seed=91)),
             ("BC", F.Run([B_.gate(1.35, "two"), (-10.6, 9.0, 0), C_.gate(-2.45, "two")], "two", skin="mould", seed=92)), ("CA", F.Run([C_.gate(-.95, "two"), (.2, 8.2, 0), A_.gate(1.45, "two")], "two", skin="mould", seed=93)),
             ("AD", F.Run([A_.gate(.40, "way"), D_.gate(ang(D_, A_), "way")], "way", skin="bone", seed=94))]
     db = np.array([15.8, 25.4, 1.7])
-    bone = F.Run([D_.gate(1.15, "way"), (14.2, 11.6, .35), (16.2, 17.2, .9), (*db, -H-.05)], "way", "one", skin="bone", seed=95)
+    bone = F.Run([D_.gate(1.15, "way"), (14.2, 11.6, .65), (16.2, 17.2, .9), (*db, -H-.05)], "way", "one", skin="bone", seed=95)
     A = [K.shelf(A_, 2.35, .95, 1.5), K.shelf(B_, 3.3, .95, 1.5), K.shelf(C_, 2.35, 1.0, 2.3), K.shelf(C_, .35, 1.0, 2.3), K.shelf(D_, -.9, .95, 1.5)]
     for k, c in zip("ABCD", (A_, B_, C_, D_)):
         m = Mesh()

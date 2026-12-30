@@ -425,7 +425,8 @@
    "fixture": "built in"
   }
  ],
- "water": [],
+ "water": null,
+ "waters": [],
  "lights": [
   {
    "kind": "glow",

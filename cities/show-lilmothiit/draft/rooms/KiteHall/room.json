@@ -834,7 +834,8 @@
    "fixture": "built in"
   }
  ],
- "water": [
+ "water": 0.2,
+ "waters": [
   {
    "id": "hall-water",
    "level": 0.2,

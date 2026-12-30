@@ -653,7 +653,8 @@
    "fixture": "built in"
   }
  ],
- "water": [
+ "water": 0.0,
+ "waters": [
   {
    "id": "cellar-water",
    "level": 0.0,
