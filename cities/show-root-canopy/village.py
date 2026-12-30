@@ -98,7 +98,7 @@ def outside():
     # the landing and the smoking floor
     j = works.jetty([(0, 0), (6.4, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.75, start=True, seed=3)
     P.put("Jetty", 8.6, -17.0, 0, -.9, "the landing", j)
-    P.put("Boat", 14.6, -20.2, -.12, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
+    P.put("Boat", 14.6, -20.2, -.20, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
     c = works.canopy(3.6, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="raw", seed=3)
     P.put("Shade", 7.6, -11.4, None, .5, "hides laced over the smoking floor", c)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
@@ -181,7 +181,7 @@ def lamp_arm():
     """A withy bent out from what it is bound to: its lamp hangs .72 out along x."""
     M = mesh.Mesh()
     rk.tube(M, rk.spline([(-.12, 0, -.95), (-.05, 0, -.45), (.10, 0, .02), (.42, 0, .17), (.72, 0, .06), (.76, 0, -.01)], 12), [.045, .036, .020], 5, rk.STRAND, rk.LIVE*.8)
-    decks.pole(M, (-.12, 0, -3.3), (-.12, 0, -.25), .055, .75, 6)
+    decks.pole(M, (-.12, 0, -4.4), (-.12, 0, -.25), .055, .75, 6)
     decks.lash(M, (-.10, 0, -.72), (0, 0, 1.), .062, 5)
     return M
 

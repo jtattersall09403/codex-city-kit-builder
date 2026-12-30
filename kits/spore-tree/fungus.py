@@ -113,16 +113,16 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
     for i in range(n*2):
         short = i % 2
         a0 = i*math.pi/n+g.uniform(-.015, .015)
-        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), r1, 9 if short else 15)
+        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), r1, 17 if short else 29)          # enough of them to carry its folds: with half as many the hem is a row of torn points
         a = a0+sweep*(q-.5)+.025*np.sin(q*9+i)
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
-        l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.04*np.sin(t*31+i*2))
+        l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.025*np.sin(t*24+i*2))
         l = np.minimum(l, np.maximum(zt-under, .10))
         T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))
         o = np.stack([-e[:, 1], e[:, 0], 0*q], -1)
-        w = (.055*np.sin(t*(13 if short else 21)+i*1.3))[:, None]          # the folds, wider the lower they are
+        w = (.055*np.sin(t*(11 if short else 17)+i*1.3))[:, None]          # the folds, wider the lower they are
         X = np.stack([T-(0, 0, 1.)*(l*k)[:, None]+o*w*f for k, f in ((0, 0), (.45, .5), (.82, 1.2), (1., 1.8))])
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
         U = np.stack([np.stack([0*l, l*.45, l*.82, l])/2+i*.13, np.broadcast_to(d[None]/2., X.shape[:2])+i*.29], -1)

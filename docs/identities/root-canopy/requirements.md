@@ -115,3 +115,5 @@ The five scenes show 37 of the 49 parts asked for: **76 in 100 if those left to 
 - **Eight sides.** Decks, floors, rooms and stairs are cut in eighths of a circle (45 degrees), at radii of 2.4, 3.6 and 4.8 m, one storey 3.2 m. A round room then has eight flat walls that furniture stands against.
 - **Living, dead, stone** is a setting of a root and never a second model.
 - Egg, cap, flower and Hist are the game's own. A Hist is a marked stand-in.
+
+Made since, for the studies: `kits/root-and-sap/hang.py` (strings of shell, hammocks, nets, herbs, dyed weft, peg rails, split wood, litter, undergrowth), the `wicker` sheet of the woven rooms, and `HallCaps`, the white hall's caps as a model of their own.

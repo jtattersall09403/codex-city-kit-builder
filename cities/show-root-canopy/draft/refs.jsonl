@@ -15,7 +15,7 @@
 {"id": "show-root-canopy/56fb9f7f40c7e324", "key": "ARGRcnVilBeards", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "grey moss under the decks"}
 {"id": "show-root-canopy/f1ec25e7a9048850", "key": "ARGRcnVilDeckStrings", "section": "crown-village", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "shells, dyed weft and a hammock along the rail"}
 {"id": "show-root-canopy/e5829e2c24ac4891", "key": "ARGRcnVilJetty", "section": "crown-village", "pos": [602.0, -1190.0, 0.0], "turn": 0.9, "scale": 1, "what": "the landing"}
-{"id": "show-root-canopy/4be2f8187fc93253", "key": "ARGRcnVilBoat", "section": "crown-village", "pos": [1022.0, -1414.0, -8.4], "turn": -0.4, "scale": 1, "what": "a boat of one log's boards"}
+{"id": "show-root-canopy/4be2f8187fc93253", "key": "ARGRcnVilBoat", "section": "crown-village", "pos": [1022.0, -1414.0, -14.0], "turn": -0.4, "scale": 1, "what": "a boat of one log's boards"}
 {"id": "show-root-canopy/689fba813d6863d2", "key": "ARGRcnVilShade", "section": "crown-village", "pos": [532.0, -798.0, 43.8], "turn": -0.5, "scale": 1, "what": "hides laced over the smoking floor"}
 {"id": "show-root-canopy/8cc92a560a92e058", "key": "ARGRcnVilHearth", "section": "crown-village", "pos": [294.0, -924.0, 42.0], "turn": -0.2, "scale": 1, "what": "a ring of clay and root for the fire"}
 {"id": "show-root-canopy/12156c3beb873a90", "key": "ARGRcnVilLampArm", "section": "crown-village", "pos": [-203.0, -392.0, 465.5], "turn": -2.6, "scale": 1, "what": "a bent withy for a lamp"}
@@ -77,7 +77,7 @@
 {"id": "show-root-canopy/3818c0916095a4cb", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [16324.0, 273.0, 35.0], "turn": -5.5, "scale": 1, "what": "a jar for sap"}
 {"id": "show-root-canopy/49c474b4640d8c23", "key": "ARGRcnRooTrough", "section": "tapped-root", "pos": [15442.0, -350.0, 37.3], "turn": -0.5, "scale": 1, "what": "a trough under the head of the root, half full"}
 {"id": "show-root-canopy/5a2915efd23b6c18", "key": "ARGRcnRooJetty", "section": "tapped-root", "pos": [15764.0, -469.0, 0.0], "turn": 1.5708, "scale": 1, "what": "the gatherers' landing"}
-{"id": "show-root-canopy/b248aa9449004bcb", "key": "ARGRcnRooBoat", "section": "tapped-root", "pos": [15960.0, -1022.0, -7.0], "turn": -1.3, "scale": 1, "what": "a gatherers' boat"}
+{"id": "show-root-canopy/b248aa9449004bcb", "key": "ARGRcnRooBoat", "section": "tapped-root", "pos": [15960.0, -1022.0, -14.0], "turn": -1.3, "scale": 1, "what": "a gatherers' boat"}
 {"id": "show-root-canopy/2b207fa1d9602018", "key": "ARGRcnRooStake0", "section": "tapped-root", "pos": [16485.0, -238.0, 39.2], "turn": -0.0, "scale": 1, "what": "a grave-stake"}
 {"id": "show-root-canopy/4b98bcd98d527a52", "key": "ARGRcnRooStake1", "section": "tapped-root", "pos": [16565.5, -199.8, 35.4], "turn": -1.0, "scale": 1, "what": "a grave-stake"}
 {"id": "show-root-canopy/38612f36154a004f", "key": "ARGRcnRooStake2", "section": "tapped-root", "pos": [16646.0, -269.8, 32.7], "turn": -2.0, "scale": 1, "what": "a grave-stake"}
@@ -141,7 +141,7 @@
 {"id": "show-root-canopy/5704ef4f7bf7da92", "key": "ARGRcnEggWardenMats", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "mats in the Wardens' zigzag, stood up to dry"}
 {"id": "show-root-canopy/991b00f635777afd", "key": "ARGRcnEggWardenWork", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a basket half made, as big as its maker"}
 {"id": "show-root-canopy/97fb67b224546212", "key": "ARGRcnEggStakeStrings", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shells for the dead and for the unhatched"}
-{"id": "show-root-canopy/0bee92064f5616ca", "key": "ARGRcnEggBoat", "section": "egg-bank", "pos": [-42.0, 14770.0, -7.0], "turn": -1.45, "scale": 1, "what": "a reed-cutter's boat"}
+{"id": "show-root-canopy/0bee92064f5616ca", "key": "ARGRcnEggBoat", "section": "egg-bank", "pos": [-42.0, 14770.0, -14.0], "turn": -1.45, "scale": 1, "what": "a reed-cutter's boat"}
 {"id": "show-root-canopy/d25714a6071d9dcb", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [-1750.0, 16240.0, 206.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/3be5b54079161f18", "key": "ARGRcnEggFarTrunk1", "section": "egg-bank", "pos": [1750.0, 16660.0, 43.0], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/8b98d8235671991b", "key": "ARGRcnEggFarTrunk0", "section": "egg-bank", "pos": [210.0, 17150.0, -88.1], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
@@ -172,7 +172,7 @@
 {"id": "show-root-canopy/7eb0cb918d16bcd4", "key": "ARGRcnCapGlowbeds", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "caps planted for lamps, that have spread"}
 {"id": "show-root-canopy/0c1e1ece8b0247d8", "key": "ARGRcnCapFallen", "section": "three-caps", "pos": [15624.0, 14658.0, 35.9], "turn": -0.0, "scale": 1, "what": "a stem that was knocked down, half sunk"}
 {"id": "show-root-canopy/7f679039c25d6255", "key": "ARGRcnCapJetty", "section": "three-caps", "pos": [15036.0, 14812.0, 0.0], "turn": 2.2, "scale": 1, "what": "the boatmen's landing"}
-{"id": "show-root-canopy/ed3661c46b189b40", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14658.0, 14630.0, -7.0], "turn": 1.2, "scale": 1, "what": "a river boat"}
+{"id": "show-root-canopy/ed3661c46b189b40", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14658.0, 14630.0, -14.0], "turn": 1.2, "scale": 1, "what": "a river boat"}
 {"id": "show-root-canopy/eac55f1653f7729b", "key": "ARGRcnCapLampArm", "section": "three-caps", "pos": [15148.0, 14938.0, 203.0], "turn": -1.2, "scale": 1, "what": "a bent withy for a lamp"}
 {"id": "show-root-canopy/91137318b3081825", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15166.3, 14985.0, 203.0], "turn": -1.2, "scale": 1, "what": "a lamp of hide"}
 {"id": "show-root-canopy/a31a968b0ec0c13c", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15591.3, 15232.2, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}

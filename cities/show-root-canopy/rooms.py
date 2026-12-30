@@ -389,7 +389,7 @@ def root_road():
              dict(id="den-lost", role="goods", put={"on": "den-basket"} if False else {"at": "den-basket", "side": "front"}, goods="stores", items=d.items(["@lost:3"]), owner="free", amount="few", why="a dagger, a skull and some coins") if False else dict(id="den-jar", piece="murk jar", role="store", put={"at": "den-basket", "side": "left", "gap": .3}, user=who, why="broken at the lip")],
             d.group("sleep", berth="berth-1", who=who, without=()))
     for i, (u, v, name, want) in enumerate(((.30, .42, "iron dagger", "a dagger set fast in the sap"), (.55, .60, "basket", "a gatherer's basket set fast in the sap"), (.72, .38, "skull", "a skull behind the sap"), (.45, .25, "lantern", "a lantern that went under"))):
-        r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, .02)+kn, i*1.2, "things set fast in the wall of sap")
+        r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, -.05)+kn, i*1.2, "things set fast in the wall of sap")
     r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.05, -.95, 1.35])+kn, .8, "what the leader came for")
     for i, (p, rad, st) in enumerate((((3.6, -2.2, 1.9), 7.0, .80), ((-2.6, 3.7, 1.7), 5.0, .6), ((-2.0, 3.0, 2.6), 5.0, .45), ((3.6, 1.2, 2.4), 5.5, .4), ((.2, -.2, 5.6), 6.0, .55))):
         r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .62, .24], st, "light in the sap itself")
@@ -660,7 +660,7 @@ def stem_lodging():
         r.lamp(f"lamp-{i}", (-.3, .1, z))
     fungus.bed(M, [(-2.55, .95, 0, .18), (.8, 2.62, 0, .18), (-1.2, -2.6, 3.2, .18), (2.45, 1.1, 0, .14)], 6, .75, 5)
     for i, p in enumerate(((-2.4, .9, .5), (.8, 2.4, .5), (-1.2, -2.4, 3.7))):
-        r.glow(f"caps-{i}", p, 2.6, [.66, .92, .84], .4, "glowing caps at the foot of the wall")
+        r.glow(f"caps-{i}", p, 2.4, [.66, .92, .84], .22, "glowing caps at the foot of the wall")
     r.door("StemLodging", (0, -a, 0), 0., (0, -a+.95, 0, 0.), True, "out to the landing on the stem")
     r.routes = getattr(c, "routes", {})
     r.gives = [dict(kind="bed", what="a berth among the crews", at=["berth-1"]), dict(kind="station", what="an alchemy set, free to use", at=["set"]), dict(kind="trade", what="caps, herbs and brew", at=["counter"])]

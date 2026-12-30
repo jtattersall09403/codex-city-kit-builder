@@ -53,16 +53,6 @@ def outside():
         rk.wand(M, rk.spline([q_+(0, 0, z_-.05*(i % 2)) for i, q_ in enumerate(Q)], 21), .018, row="rope", sides=5, col=.85)
     for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
         fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.26)
-    for i in range(16):          # chimes of green copper that the boatmen hang from the rim, for the wind to say which way it blows
-        b_ = 3.6+(i//4)*1.05+.12*(i % 4)
-        p = t.axis(13.6)+np.array([math.cos(b_)*8.3, math.sin(b_)*8.3, -4.])
-        up = sap.above(t.M, p, 8.)          # the gill it is tied to
-        if up is None:
-            continue
-        p[2] = up-1.15
-        rk.wand(M, [p+(0, 0, 1.2), p-(0, 0, .2)], .012, row="rope", sides=3)
-        l_ = .7+.22*(i % 4)
-        rk.tube(M, [p-(0, 0, .2), p-(0, 0, .2+l_)], [.055, .055], 8, rk.STRAND, np.array([.42, 1.1, .82]), tip=False)
     P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M)
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
@@ -73,7 +63,7 @@ def outside():
             fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.2)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
-    spots = [(3.6, -4.2, .8), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
+    spots = [(4.6, -4.0, .6), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6)]
     fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[::2]], 4, 1.5, 7)
     N = mesh.Mesh()
     fungus.bed(N, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[1::2]], 7, 1.5, 7)
@@ -96,7 +86,7 @@ def outside():
     M.add(b)
     P.put("Fallen", 3.2, -10.6, None, 0, "a stem that was knocked down, half sunk", M)
     P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
-    P.put("Boat", -10.6, -11.0, -.1, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
+    P.put("Boat", -10.6, -11.0, -.20, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
     for i, (x, y, z, q) in enumerate(((-3.6, -6.6, 2.9, 1.2), (4.9, -3.2, UP+2.2, 2.6))):
         P.put("LampArm", x, y, z if i == 0 else z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None) if i == 0 else None
         if i == 0:

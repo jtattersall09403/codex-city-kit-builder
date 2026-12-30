@@ -388,11 +388,11 @@ def undergrowth(M, ground, spots, seed=1, tint=(.80, .95, .66), size=1., keep=No
             o = unit(np.array([float(ground(u-e, v))-float(ground(u+e, v)), float(ground(u, v-e))-float(ground(u, v+e)), 2*e]))
             p, S, c, h = np.array([u, v, z]), size*g.uniform(.5, 1.05), np.array(tint)*g.uniform(.55, 1.05), g.uniform(0, 6.28)
             f = unit(np.cross(o, np.array([math.cos(h), math.sin(h), 0])))
-            if i % 5 < 3:          # moss that lies on the mud, its edge let into it
+            if i % 5 != 3:          # moss and creeper that lie on the mud, flat, their edge let into it
                 s = np.cross(o, f)
-                rk.card(M, p+o*.035-f*S*.55, s*S*1.1, f*S*1.1+o*.012, "mat", c, out=o)
+                rk.card(M, p+o*.012-f*S*.40, s*S*.8, f*S*.8+o*.004, "mat" if i % 5 < 3 else "ivy", c, bend=.03, out=o)
             else:
                 for k in range(4):
                     t = h+k*1.57+g.uniform(-.3, .3)
                     d = np.array([math.cos(t), math.sin(t), 0])
-                    rk.card(M, p-up*.05, np.cross(d, up)*S*.6, d*S*.62+up*S*.55, "fern" if i % 5 == 3 else "ivy", c, out=unit(up+d*.4), both=True)
+                    rk.card(M, p-up*.05, np.cross(d, up)*S*.42, d*S*.46+up*S*.38, "fern", c, out=unit(up+d*.4), both=True)

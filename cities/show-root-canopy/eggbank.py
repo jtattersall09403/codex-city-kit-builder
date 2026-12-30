@@ -121,7 +121,7 @@ def outside():
     hang.charms(M, c_(-18.5, -4, 1.9), c_(-20.3, -2.2, 2.0), 9, .5, 6)
     hang.charms(M, c_(-12.9, -5.2, 2.6), c_(-11.6, -4.5, 2.5), 7, .6, 7)
     P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M)
-    P.put("Boat", -.6, -9.0, -.1, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
+    P.put("Boat", -.6, -9.0, -.20, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
     far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))
     P.start = (8.6, -11.6, .6, 325)
     return P

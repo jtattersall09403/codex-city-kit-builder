@@ -118,13 +118,13 @@ class Basket:
             p = s.at(a, .10)
             rk.wand(M, [p, p-(0, 0, s.g.uniform(.3, .9))], [.02, .008], row="cane", sides=4, col=.7)
         x = np.linspace(-1, 1, 7)          # the door step: a lip of boards
-        for i in range(6):          # a gangplank as long as the gap to a deck, on two withies slung from the hoop
+        for i in range(7):          # a gangplank as long as the gap to a deck, on two withies slung from the hoop
             y = -s.prof(s.fz)-.02-.16*i
             from lite import craft
             craft.member(M, (-.62, y, -.03), (.62, y, -.03), .15, .05, rk.WOOD, f"board{i % 4}")
         for q in (-1, 1):
-            decks.pole(M, (q*.52, -s.prof(s.fz)+.15, -.10), (q*.52, -s.prof(s.fz)-1.0, -.10), .035, .75, 5)
-            rk.wand(M, [(q*.56, -s.prof(s.fz)-.92, -.08), (q*.60, -s.prof(s.fz)-.45, .95), (q*.55, -s.prof(s.fz+1.7)-.02, 1.72)], .013, row="rope", sides=4, col=.8)
+            decks.pole(M, (q*.52, -s.prof(s.fz)+.15, -.10), (q*.52, -s.prof(s.fz)-1.16, -.10), .035, .75, 5)
+            rk.wand(M, [(q*.56, -s.prof(s.fz)-1.08, -.08), (q*.60, -s.prof(s.fz)-.45, .95), (q*.55, -s.prof(s.fz+1.7)-.02, 1.72)], .013, row="rope", sides=4, col=.8)
         for z0, z1, k in ((0, .5, .8), (.5, s.h-s.fz, 1.)):
             q = np.arange(8)*E8_
             M.hull(np.concatenate([s.at(q, s.fz+z0, -.12), s.at(q, s.fz+min(z1, 2.2), -.12)]))

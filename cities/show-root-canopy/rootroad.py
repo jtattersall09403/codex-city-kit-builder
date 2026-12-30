@@ -83,7 +83,7 @@ def outside():
     hang.charms(M, (3.4, 2.5, 3.2), (1.2, 3.35, 3.75), 8, .7, 4)
     hang.litter(M, (6.4, -4.2, float(g(6.4, -4.2))+.02), 2.4, 70, 5, (.8, .7, .5))
     U_ = mesh.Mesh()
-    hang.undergrowth(U_, g, ((-9, .5, 4.2, 56), (-4.6, 4.4, 2.6, 36), (4.6, 4.2, 2.4, 32), (11.5, 5.4, 3.6, 40), (-13.5, 5, 3.4, 34), (-6, -5.2, 3., 34), (12.5, -5.6, 3., 28), (0, 9.5, 5, 36), (-9.5, 10, 4, 24)), 42, keep=lambda x, y: abs(x) > 1.7 or y > 5.5)
+    hang.undergrowth(U_, g, ((-9, .5, 4.2, 56), (-4.6, 4.4, 2.6, 36), (4.6, 4.2, 2.4, 32), (11.5, 5.4, 3.6, 40), (-13.5, 5, 3.4, 34), (-6, -5.2, 3., 34), (16.5, -6.2, 2.4, 22), (0, 9.5, 5, 36), (-9.5, 10, 4, 24)), 42, keep=lambda x, y: abs(x) > 1.7 or y > 5.5)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the bank", U_)
     P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
     m = road.mouth(3, rk.DEAD)
@@ -103,7 +103,7 @@ def outside():
         P.put(f"SapJar{k}", x, y, None, i*1.1, "a jar for sap", J[k] if f"SapJar{k}" not in P.P else None)
     P.put("Trough", .6, -5.0, None, .5, "a trough under the head of the root, half full", trough())
     P.put("Jetty", 5.2, -6.7, 0, -S, "the gatherers' landing", works.jetty([(0, 0), (6., 0)], 2., rk.WOOD, rk.FIBRE, z=.7, start=True, seed=7))
-    P.put("Boat", 8.0, -14.6, -.1, 1.3, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
+    P.put("Boat", 8.0, -14.6, -.20, 1.3, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
     for i in range(5):
         x, y = 15.5+i*1.15, -3.4+.6*math.sin(i*2)
         P.put(f"Stake{i%3}", x, y, None, i, "a grave-stake", lodge.stake((2.0, 2.7, 3.3)[i % 3], 20+i) if i < 3 else None)

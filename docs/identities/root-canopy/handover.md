@@ -1,6 +1,6 @@
 # Root-canopy: handed over, 30 December 2026
 
-Written by the first session of this lane, which had no Fal tools, on the lead's order of about 13:35. The kit is **not finished**: no scene has been held against a study, and main's brief now asks that of every scene and room.
+The kit is **not finished**. The code, the furnishing, the doors, the cost and the three register rows pass their checks. The look does not: every scene and room now has a Fal study, and none of our pictures is yet its equal. `tools/handover.py check show-root-canopy` and `tools/studied.py check show-root-canopy` fail on that, so nothing is exported or merged into main, and the register's rows stay `in work`.
 
 ## Start here
 
@@ -17,49 +17,35 @@ A scene's code changed and nothing moved: name the scene, or `build.py` uses wha
 
 ## Done
 
-- **Requirements** ([requirements.md](requirements.md)): 45 places read, 37 shared parts, 12 left to one place each. The five scenes use all 37: 95 in 100 of the needs, counted by use.
-- **The kits' code.** `kits/root-and-sap`: `trunk.py` (standing, broken, fallen), `roots.py` (great root, arch, ramp, cage, disc, curtain, stilts), `road.py` (tunnels and chambers that all end in one ring), `sap.py`, `cell.py` (rooms cut from a trunk, stairs, the door leaf), `grown_furniture.py`, `dress.py`, `rootkit.py` (sheets, looks, stocks). `kits/canopy`: `decks.py`, `hung.py`, `lodge.py` (Sedge-Wardens), `crown.py`, `lamp.py`. `kits/spore-tree`: `fungus.py`.
-- **In the library:** `kits/core/lite/strand.py` and `kits/core/sheets/root.py`, eleven rows in `solved.json`. `tools/solved.py` now reads a kit's own folders as well as its city's, for painters and for rows laid by hand.
-- **Five scenes, ten rooms, seven outdoor spaces**, furnished and lit; every door walked both ways by the explorer without a fault. 115 models, 394,000 triangles; heaviest view 102,000 triangles in 28 draws.
-- **Furnishing sets**: `furnish.json` in each of the three kits, for Root-Folk, Sedge-Wardens and the boatmen of Three Caps.
+- **Requirements** ([requirements.md](requirements.md)): 45 places read, 37 shared parts, all used by the five scenes.
+- **Studies**: 16 (14 made here for 0.73 dollars, two the lead's), prompts and judgements in [studies/README.md](studies/README.md), the verdict of each in `studies/studies.json`. `cities/show-root-canopy/pairs.py` sets each beside our picture.
+- **Kit code** as each kit's USE.md lists it. New since the first session: `hang.py` (all that is hung, laid down or left lying, and the undergrowth), `trunk.porthole` and `plates`, `fungus.ceiling` and `threads`, the `wicker` sheet.
+- **Five scenes, ten rooms**: 234 things placed, 131 models, 828,000 triangles before the far cuts; the explorer walks 20 doors with no fault.
 
-## Half done
+## The look, as last read
 
-| What | Where | State |
-|---|---|---|
-| The reader's sitting | `cities/show-root-canopy/draft/seen.json` | read once, nothing cured: see "The reader" |
-| The register's check | `kits/register.json`, state `in work` | It fails on four models whose names say Tree or Hist (`VilWestTree`, `VilEastTree`, `FalLeaningTree`, `EggHistPool`): "a plant the kit modelled". They are trunks that decks stand on, and a pool of sap. I did not rename them to get past it: the check wants an exception for a trunk that carries something. `cost`, `own` and `models` are not filled in |
-| The walk's lines in `handover.py check` | `hung.py`, `roots.py`, `cell.py` | Solids a little wider than what is drawn at the hung rooms, the egg-minders' ball and the root by the egg passage; about 0.3 m of unseen floor at the head of the trunk house's stair well |
-| Pictures | `scenes.json` | Two background trees and one stake stand in no picture |
-| Kits that lend to each other | `parts` in `kits/register.json` | Seven lines say one kit of this lane uses another's own file: the three are one family, and their rows must say so in the form the check reads |
+A fresh sitting of 40 pictures, two readers: **14 good, 14 basic, 12 broken** (this session began at 0, 20 and 20; Thorn and Tsonac, set among them unnamed, read good). A third reader, shown only the 16 pairs: **0 equal, 4 near** (egg-bank, egg-gallery, hung-guest, minder-lodge), **12 short**. Three rounds of cures moved the sitting and hardly moved the pairs. Their words are in `draft/seen.json` and `studies/studies.json`.
 
-## The reader
+A warning on the way these were recorded: a commit of this session holds, for a while, the first sitting's rows under the second's name, because the file was read before the readers had written it. The rows there now are the last sitting's.
 
-Two fresh readers saw 40 pictures of ours once: **4 good, 15 basic, 21 broken**. Nothing is cured from that sitting. Their words are in `draft/seen.json`, unchanged. The second said it read whole pictures and chosen crops and did not tile every one. By what owns each fault, worst first:
+## What is left, by what owns it
 
-| Fault | Owner | Pictures |
-|---|---|---|
-| Drops of sap hang from nothing; pools read as a flat patch stuck on the floor | `sap.py`: `drips`, `pool` | tapped-root 5, 7, 8; egg-bank 3, 5, 6 |
-| Shelf fungus touches its stem at one corner; its stair has no root or string under it; the landing is a bare slab | `fungus.py`: `shelf` (let its back into the bark, thicken its foot), `decks.winder` | three-caps 1, 2, 3, 6, 7 |
-| Black slots across the floor and beside doorways of chambers | `road.py`: `chamber`, where a way leaves it. One cure was made and it is not enough | tapped-root 5, 7 |
-| Things in the wall of sap lie on its face; the basket cannot be seen | `rooms.py`: `root_road`, `sap.glaze` | tapped-root 8 |
-| Taps, cups and pods clear of the wood; a lone one high on the trunk | `rootroad.py`: `face`; `sap.tap` | tapped-root 1, 2, 3 |
-| Arch and lamp post at the mouth stop above the ground | `road.mouth`, `rootroad.py` | tapped-root 2 |
-| Step of the hanging room does not reach the deck; its doorway shows a pale panel | `village.py`, `hung.Basket.frame` | crown-village 3 |
-| Treads on the arch stand proud of the root | `roots.treads` | egg-bank 1 |
-| Root plate in flat slabs, a green strip across it; nest legs and one trunk end over the water | `roots.disc`, `fallen.py` | fallen-tree 2, 3, 4 |
-| Glowing caps through the dead trader's table; the healed door's lips do not meet | `rooms.py`: `gill_hall`, `fungus.shut` | three-caps 7, 8 |
-| One grain stretched over wall, floor and ceiling; bare walls and floors | `cell.py`, `rooms.trunk_hall`, the sheets | most rooms |
+| Fault | Owner |
+|---|---|
+| Hewn wood in the fallen trunk reads as smeared stripes, on the ribs too: it needs planks, joints and tool marks in the mesh, or a second sheet for the ribs | `rooms.trunk_hall`, `sheets/root.py` heart |
+| Pools of sap are a flat bright shape; the wall of sap has a cut edge | `sap.pool`, `sap.glaze` |
+| Wicker is flat: the study's withies stand out from the wall | `hung.py`, the wicker sheet's relief |
+| Bracket fungi are plates with a painted rim; gills are sheets with no ribs | `fungus.shelf`, `fungus.ceiling` |
+| Banks are bare smooth earth; little moss and few vines on trunks | `hang.undergrowth`, `crown.py`, and the preview's own ground |
+| Rooms hold far less than their studies: tools, cloaks, pots, baskets, pelts | the `furnish.json` sets and each room's rows |
+| A plank from the roof of the white hall ends in the air; hammock cords and a string of beads end on nothing | `rooms.gill_hall`, `stem_lodging`, `egg_gallery` |
+| Solids a little wider than what is drawn at the hung rooms and the egg-minders' ball | `hung.py`; the walk's lines of `handover.py check` |
 
-Some of what they saw is the explorer's own stand-in for a held piece (the plain chests, mattresses, orange bench, blank hide frame, round disc, fern, grass, eggs with stems). Tell those apart before answering any with `meant`.
+The flat rugs, blank loom cloth and hide frame, smooth bed covers, two-box clay stove, pale hanging disc and eggs with stalks are the explorer's stand-ins for held pieces. They take marks in nearly every room. They are not answered with `meant` yet: do that picture by picture, once what is ours in it is cured.
 
-## Not begun, in the order I would do it
+## Next, in order
 
-1. Merge main (it has moved a long way: the studies, Tsonac). 2. Cure what the reader found broken, at its owner. Then Studies, `studies.json` and the loop of steps 4 to 6 for each scene and room. 3. A new reading, then `kits/<id>/USE.md` for the three kits. 4. `tools/export.py push`, the register's rows, the merge into main, the closing comment.
-
-## Where a study would help most
-
-1. `TrunkHouse`, top floor and lowest floor: the walls are the barest thing here. 2. `GillHall`: what gills from a roof look like from below. 3. `RootRoad`, the hall of the braid: its light. 4. The Wardens' camp: what makes it theirs beyond the lodge. 5. The head of the tapped root. `TrunkHall`, the hung rooms and the village from the landing looked nearest to right to me; the reader found faults in all of them.
+1. Change the method, not the numbers: three rounds of adding things have stopped paying. Take one room (TrunkHall, the worst) to its study by itself, with relief in the mesh and twice the held goods, and learn from it what the others need. 2. The table above. 3. A sitting and the pairs again. 4. Only when both checks pass: `tools/export.py push`, the register's rows, the merge into main, the closing comment.
 
 ## Decisions, and why
 
@@ -77,7 +63,6 @@ Some of what they saw is the explorer's own stand-in for a held piece (the plain
 - A chamber's floor must not turn up at its edge where a way goes out: it reads as a black line across the door.
 - The ground is packed on a one-metre grid: with two metres, a bank fills the mouth of a tunnel.
 - `room.json` wants `mesh`, `position` and `yaw` in each of its `refs`, or the explorer draws an empty room.
-
-## Note
-
-One command of this session was stopped by its permission check: a listing of the function signatures in `kits/core/lite` and two painters. It was not run another way; the library's pages and `tools/shared_proof.py` gave what was needed. Nothing is missing for it.
+- A panel of herbs is worth more than ten tassels: leaf cards tied by their stalks (`hang.bunch`) read as herbs, repeated cones do not.
+- A curtain with folds needs at least four points to each fold, or its hem is a row of torn points.
+- Give each reading a new file name: an old file is easily taken for the new one.

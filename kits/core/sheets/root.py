@@ -159,10 +159,10 @@ def heart(N=2048, metres=2.4, seed=71):
     fib = noise(seed+2, 5, 520, .8, stretch=16., shape=(N, N))
     ring = np.sin((xx/N*2*math.pi*21)+3.2*noise(seed+3, 1, 9, 1.6, stretch=5., shape=(N, N)))
     crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-2.0, 0, 1)*.6
-    h = H*.010+fib*.0004-crack*.010
+    h = H*.0045+fib*.0007-crack*.012          # shallow: a deep scallop reads as a scale, and its grain is lost
     t = g.random(2*nv*nu)[who]
     C = mix(lin(146, 112, 76), lin(98, 70, 46), ease(ring, -.9, .9)*.8)
-    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.45)*(1+.13*fib)[..., None]*(.62+.52*ease(H, -1.5, .3))[..., None]
+    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.14)*(1+.20*fib)[..., None]*(.84+.20*ease(H, -1.5, .3))[..., None]
     C = mix(C, lin(52, 36, 26), ease(noise(seed+8, 2, 14, 1.3, stretch=6., shape=(N, N)), .7, 1.7)*.6)          # black rot that ran down the grain
     C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
