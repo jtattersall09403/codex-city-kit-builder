@@ -92,13 +92,13 @@ def climb(c, r, z1, a0, way=1, z0=0., fall=.22, w=1.6, out=.15, steep=SLOPE):
     P.append((c[0]+(r+w/2+out)*math.cos(a), c[1]+(r+w/2+out)*math.sin(a), z1)); e = a+way*1.3/r; P.append((c[0]+(r+w/2+out-.1)*math.cos(e), c[1]+(r+w/2+out-.1)*math.sin(e), z1)); return P, w
 
 
-def stair(s, line, w=1.6, z0=None, kerb=.22, mat=TROD, tint=.92, fall=.25, solid=True, lip=None):
+def stair(s, line, w=1.6, z0=None, kerb=.22, mat=TROD, tint=.92, fall=.25, solid=True, lip=None, logs=True):
     """A stair of trodden clay along any line of points with their heights: each step its own, worn low in the middle; a level run of the line is a landing."""
     L = np.asarray(line, float); low = L[:, 2].min()-.8 if z0 is None else z0; b = L.copy(); b[:, 2] += kerb*.35
     s.b.put(clay.bank(b, w+2*kerb, low, .2, fall), k=.3); up = L.copy(); up[:, 2] += .0
     if lip:          # its edge limed, so that nobody misses it in the dark
         f = lambda P, L=L: np.maximum(np.abs(P[:, 2]-clay._line(L, P)[3]-.06)-.15, np.abs(clay._line(L, P)[0]-w/2-kerb/2)-kerb); lo, hi = L.min(0)-w, L.max(0)+w; band = clay.Shape(f, lo, hi); s.b.rule(lambda C, n: band(C.astype('f4')) < 0, lip, 1., band)
-    s.b.flat(_over(up, w), cut=True, k=.05); steps(s.m, L, w, mat, tint, s.g)
+    s.b.flat(_over(up, w), cut=True, k=.05); steps(s.m, L, w, mat, tint, s.g, logs=logs)
     if solid:
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]
         for i in range(len(L)-1):
@@ -114,8 +114,8 @@ def _over(L, w):
     lo, hi = L.min(0), L.max(0); return clay.Shape(f, (lo[0]-w/2, lo[1]-w/2, lo[2]-.3), (hi[0]+w/2, hi[1]+w/2, hi[2]+2.4))
 
 
-def steps(m, L, w, mat, tint, g, rise=RISE):
-    """The treads alone, over any line."""
+def steps(m, L, w, mat, tint, g, rise=RISE, logs=False):
+    """The treads alone, over any line. logs: a split pole pegged along the edge of each, worn where feet fall."""
     from lite.mesh import TILE
     D = np.diff(L, axis=0); n = np.hypot(D[:, 0], D[:, 1]); run = np.r_[0, np.cumsum(n)]; Z = L[:, 2]; k = TILE[mat]; cuts = [0.]; zs = []
     s0, z = 0., Z[0]; N = max(1, round((Z[-1]-Z[0])/rise)) if Z[-1] > Z[0]+.05 else 0
@@ -128,7 +128,9 @@ def steps(m, L, w, mat, tint, g, rise=RISE):
         a, b = E[j], E[j+1]; c = tint*g.uniform(.88, 1.05); q = np.r_[a+g.uniform(-.02, .02, 4)]; dip = np.array([0, -.024, -.03, 0])*g.uniform(.6, 1.3); nose = .035
         rows = [(np.full(4, before), q+.02, .62), (h-nose+dip, q, .95), (h+dip, q+nose, 1.12)]; m_ = np.arange(a+.5, b-.2, .6); rows += [(h+dip*.6, np.full(4, t), 1.) for t in m_]+[(np.full(4, h), np.full(4, b+.04), .86)]
         P = np.array([[np.r_[at(t)+side(t)*x, z_] for x, t, z_ in zip(X, T, np.broadcast_to(zz, 4))] for zz, T, _ in rows]); UV = np.stack((np.broadcast_to(X/k, P.shape[:2]), np.stack([(T+zz) for zz, T, _ in rows])/k), -1); C = np.repeat(np.array([r[2] for r in rows])[:, None], 4, 1)*c
-        flip = np.cross(P[2, 1]-P[2, 0], P[-1, 0]-P[2, 0])[2] < 0; m.grid(mat, P, UV, np.minimum(C, 1.), True, flip=flip); before = h
+        flip = np.cross(P[2, 1]-P[2, 0], P[-1, 0]-P[2, 0])[2] < 0; m.grid(mat, P, UV, np.minimum(C, 1.), True, flip=flip)
+        if logs and N: from lite import works; from stock import WOOD; e = [np.r_[at(a)+side(a)*x, h-.052-.012*(abs(x) < .3*w)] for x in (-w*.52, w*g.uniform(-.1, .1), w*.52)]; [works.pole(m, e[i], e[i+1], .058*g.uniform(.9, 1.1), WOOD, sides=7, seed=j*2+i, taper=1., col=g.uniform(.5, .8), caps=(i == 0, i == 1)) for i in (0, 1)]
+        before = h
 
 
 def _rising(Z, run):
@@ -176,7 +178,7 @@ def fin(s, at, yaw, z0, z1, w=.75, deep=1.5):
     """A buttress that stands out from a wall's foot and draws in as it climbs, left long above the roof for the next storey. yaw: the way it stands out."""
     c, q = math.cos(yaw), math.sin(yaw); a = np.asarray(at, float)[:2]; H = z1-z0
     def f(P):
-        x, y = P[:, 0]-a[0], P[:, 1]-a[1]; u, v, h = x*c+y*q, -x*q+y*c, np.clip((P[:, 2]-z0)/H, 0, 1); d = deep*(1-.62*h)+.35*np.exp(-h*H/.5); return clay.smax(clay.smax(np.abs(v)-w/2*(1-.25*h), np.maximum(u-d, -u-.9), .28), np.maximum(P[:, 2]-z1, z0-.8-P[:, 2]), .3)
+        x, y = P[:, 0]-a[0], P[:, 1]-a[1]; u, v, h = x*c+y*q, -x*q+y*c, np.clip((P[:, 2]-z0)/H, 0, 1); d = deep*(1-.62*h)+.35*np.exp(-h*H/.5); return clay.smax(clay.smax(np.abs(v)-w/2*(1-.25*h), np.maximum(u-d, -u-.9), .28), np.maximum(P[:, 2]-z1, z0-.8-P[:, 2]), .5)
     r = deep+.8; s.b.put(clay.Shape(f, (a[0]-r, a[1]-r, z0-.8), (a[0]+r, a[1]+r, z1)), k=.35); s.m.hull([(*(a+np.array([c*u-q*v, q*u+c*v])), z) for z, d in ((z0-.5, deep), (z1, deep*.38)) for u in (-.5, d) for v in (-w/2, w/2)])
 
 
@@ -208,3 +210,22 @@ def broken(s, shape, seed=1, size=.8, deep=.4, k=.02, tint=1.):
 def glaze(s, colour, where=None):
     """The whole mass, or a part of it, fired with glaze. colour: brown (.62,.40,.22), green (.36,.52,.34), blue (.30,.48,.58)."""
     s.b.rule(where or (lambda C, n: n[:, 2] < .85), GLAZE, colour)
+
+
+def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=(), wet=(), step=.20, stones=50, lift=.035, clods=.022):
+    """The trodden ground of a yard, laid over the game's own land where people work and walk: troughs along the ways they take, clods thrown up beside them, hollows where the wet stands, stones half sunk in it.
+    ground(x, y): the land's height. c, rx, ry, turn: the oval it covers; its ragged edge dives under the land. ways: (points, width). wet: (x, y, reach). A Mesh in the scene's metres, with no solids: the land is what one stands on."""
+    from lite.rock import _noise
+    from living import turned
+    g = np.random.default_rng(seed); nx, ny = int(2*rx/step)+1, int(2*ry/step)+1; U, V = np.meshgrid(np.linspace(-1.04, 1.04, nx), np.linspace(-1.04, 1.04, ny)); U, V = U+g.uniform(-.25, .25, U.shape)*2/nx, V+g.uniform(-.25, .25, U.shape)*2/ny; co, si = math.cos(turn), math.sin(turn); X, Y = c[0]+U*rx*co-V*ry*si, c[1]+U*rx*si+V*ry*co; P = np.column_stack((X.ravel(), Y.ravel(), np.zeros(X.size))); n = lambda k, size, o=2: _noise(P, seed+k, size, o).reshape(X.shape); r = np.hypot(U, V)+.10*n(1, 1.6)+.05*n(2, .6)
+    H = lift+.030*n(3, 1.3)+clods*n(4, .42)+.55*clods*np.maximum(n(5, .26), 0); W = np.zeros_like(X)
+    for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += -.055*np.exp(-d**2)+.040*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30)); W = np.maximum(W, .45*np.exp(-d**2))
+    for x, y, q in wet: d = np.hypot(X-x, Y-y)/q*(1+.2*n(8, .8)); H += -.045*np.exp(-d**4)+.025*np.exp(-((d-1.15)/.2)**2); W = np.maximum(W, .9*np.exp(-d**4))
+    edge = np.clip((1-r)/.16, 0, 1); Z = ground(X, Y)+H*edge-.10*(1-edge)**1.5; W = np.clip(W+.35*np.clip(-H/.05, 0, 1), 0, 1)
+    col = np.asarray(tint)*((1+.12*n(9, 2.2)+.10*n(10, .35))*(1-.52*W)*(1+.9*np.clip(H-lift, -.05, .06)*6*.4))[..., None]; G = np.stack((X, Y, Z), -1); keep = r < 1.04; m = Mesh(); Q = np.zeros((ny+2, nx+2, 3)); del Q
+    dx, dy = np.gradient(G, axis=1), np.gradient(G, axis=0); N = np.cross(dx, dy); N /= np.linalg.norm(N, axis=-1, keepdims=True); from lite.mesh import TILE; k = TILE.get(mat, 4.)
+    i, j = np.nonzero(keep[:-1, :-1] & keep[1:, :-1] & keep[:-1, 1:] & keep[1:, 1:]); A = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; tri = [(0, 1, 2), (0, 2, 3)]
+    T, UV, C, NN = (np.concatenate([np.stack([F[A[q]] for q in t], 1) for t in tri]) for F in (G, G[..., :2]/k, col, N)); m.tris(mat, T, UV, C, NN)
+    for _ in range(stones):
+        a, q = g.uniform(0, math.tau), math.sqrt(g.random())*.95; u, v = q*math.cos(a), q*math.sin(a); x, y = c[0]+u*rx*co-v*ry*si, c[1]+u*rx*si+v*ry*co; e = g.choice((.03, .05, .08, .13), p=(.4, .35, .2, .05))*g.uniform(.8, 1.2); turned(m, SLIP, [(e*.9, -e*.3), (e, e*.15), (e*.7, e*.5), (.001, e*.62)], np.array([.62, .58, .55])*g.uniform(.7, 1.15), 8, (x, y, float(ground(np.float64(x), np.float64(y)))+.02), lump=.14, seed=int(g.integers(999)))
+    return m

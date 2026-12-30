@@ -1,0 +1,180 @@
+{
+ "leave": "the orange cast; barred windows with broken rims",
+ "study_sha": "46fdcb3217c75c069ba9d795fa2bb8673a3d24621aed36c72f3856c3245b4910",
+ "renders": [
+  "lake-wall-1.jpg"
+ ],
+ "renders_sha": [
+  "d3bdfc37a87c26a7d1344952734c4de69b3290026fcc48a3914e3f6beae2b2fe"
+ ],
+ "whole": {
+  "says": "building is close: fins, balconies, windows. Short: both ends have only dull unlit lumps for ovens with no smoke, fins and wall ends are flat-faced, plaster has few patches, the foot and bank are bare smooth sand",
+  "score": 80
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree with vines, sky",
+   "ours": null,
+   "render": 1,
+   "there": "no counterpart",
+   "says": "not counted: a free-standing tree",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "two round-headed fins, hooded plank balcony on struts, painted bands, barred round window",
+   "ours": [
+    2.9,
+    1.6,
+    4.2,
+    3.6
+   ],
+   "render": 1,
+   "there": "two fins, plank balcony with striped awning, limed arch, bands",
+   "says": "near equal; study fins are rounder and more modelled, ours are flat-faced blocks with cut tops",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "wall head with fins, barred round windows, bands, row of log ends, balcony hood",
+   "ours": [
+    4.3,
+    1.3,
+    6.4,
+    3.8
+   ],
+   "render": 1,
+   "there": "wall head, coiled round windows, bands, log ends, hooded balcony",
+   "says": "near equal; study wall has a few broken and patched places, ours wall head is plainer",
+   "score": 92
+  },
+  {
+   "square": "A4",
+   "shows": "tree, wall end with log ends and bands",
+   "ours": [
+    7.7,
+    4.1,
+    9.4,
+    5.8
+   ],
+   "render": 1,
+   "there": "low wall end with log ends and frieze",
+   "says": "study fin and wall end are rounded and stepped; ours is a plain flat-topped slab with one texture",
+   "score": 80
+  },
+  {
+   "square": "B1",
+   "shows": "kiln with fire and smoke, woodpile, stair, thatched shed, fin",
+   "ours": [
+    8.4,
+    6.2,
+    9.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "a slumped dome with shards, grass before it",
+   "says": "study far richer: brick-arched kiln with coals and smoke, stacked wood, pots, stair and thatched shed; ours is a smooth unlit lump with a soft mouth",
+   "score": 38
+  },
+  {
+   "square": "B2",
+   "shows": "wall with fins, balcony, rack of hanging fish, jars, boxes, painted frieze",
+   "ours": [
+    2.2,
+    4.4,
+    4.1,
+    7.3
+   ],
+   "render": 1,
+   "there": "balcony, window, frieze, two jars behind jetty posts",
+   "says": "study richer: hanging fish rack, a row of jars and boxes, deep broken window holes, patched plaster; ours wall foot has little on it and reads murky",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "plank door in limed arch, balcony, barred holes, creeper, jars, baskets, fish traps",
+   "ours": [
+    4.1,
+    2.8,
+    6.2,
+    7.3
+   ],
+   "render": 1,
+   "there": "limed door, balcony, coiled windows, baskets, traps",
+   "says": "good depth and fittings; study has more plaster relief, patches, creeper and small gear at the foot",
+   "score": 85
+  },
+  {
+   "square": "B4",
+   "shows": "wall end fins, reed canoe, traps, smoking kiln and jars",
+   "ours": [
+    6.1,
+    1.9,
+    8.4,
+    7.2
+   ],
+   "render": 1,
+   "there": "fins, wall, windows, frieze, blank hung cloth on a frame",
+   "says": "study richer: canoe, traps, smoking oven with jars; ours has a plain blank cream sheet and no oven or boat here",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "mud bank, water, grass, woodpile and kiln foot",
+   "ours": [
+    8.4,
+    6.3,
+    9.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "slumped dome, shards, sand",
+   "says": "study woodpile, lit kiln and pots on trodden mud; ours bare smooth sand and an unlit lump",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "trodden mud bank, jars, box at the wall foot, water plants",
+   "ours": [
+    5.0,
+    6.4,
+    6.1,
+    7.3
+   ],
+   "render": 1,
+   "there": "baskets, stool, traps at the wall foot",
+   "says": "baskets are well woven; study bank has trodden wet mud, box and jars, ours foot is a flat bare floor",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "plank jetty with roped posts, canoe",
+   "ours": [
+    1.1,
+    6.4,
+    4.6,
+    8.5
+   ],
+   "render": 1,
+   "there": "plank jetty with braces and lashed posts, canoe",
+   "says": "equal in build and wear; post texture repeats in rings",
+   "score": 93
+  },
+  {
+   "square": "C4",
+   "shows": "reed canoe on the water, ferns",
+   "ours": [
+    4.6,
+    7.6,
+    7.1,
+    8.4
+   ],
+   "render": 1,
+   "there": "planked canoe among reeds",
+   "says": "a well made boat, as rich",
+   "score": 92
+  }
+ ],
+ "whole_sha": "eaa460d31dfc6c097485bc3ac8e6b7392f69c3863416bd67c1b862ef4a1e57e7"
+}

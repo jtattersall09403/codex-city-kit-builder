@@ -7,9 +7,9 @@
  "about": "A long curved room on the first floor of the wall, five round windows on the lake, warmed by the cook's hearth at its end.",
  "ambient": {
   "up": [
-   0.05833333333333333,
-   0.05833333333333333,
-   0.05833333333333333
+   0.05,
+   0.05,
+   0.05
   ],
   "down": [
    0.03,
@@ -330,20 +330,52 @@
    "built": true
   },
   {
-   "role": "floor",
-   "id": "rug-spot",
+   "role": "store",
+   "id": "float-board",
    "position": [
-    0.0,
     0.15,
-    0.0,
-    0
+    -0.92,
+    0,
+    0.35
    ],
    "extent": [
-    2.02,
-    1.061,
-    0.014
+    0.9,
+    0.6,
+    0.6
    ],
-   "built": false
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "clay-bucket",
+   "position": [
+    0.98,
+    -1.12,
+    0,
+    0.8
+   ],
+   "extent": [
+    0.36,
+    0.36,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "cloth-basket",
+   "position": [
+    -1.3,
+    1.42,
+    0,
+    0.8
+   ],
+   "extent": [
+    0.54,
+    0.54,
+    0.6
+   ],
+   "built": true
   },
   {
    "role": "table",
@@ -658,6 +690,20 @@
    "section": "red-clay/WallRoom"
   },
   {
+   "id": "red-clay/WallRoom/WallRoomThings",
+   "mesh": "ARGRcWallRoomThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/WallRoom"
+  },
+  {
    "id": "red-clay/wall/in",
    "mesh": "ARGRcLeaf",
    "type": "DOOR",
@@ -673,6 +719,66 @@
   },
   {
    "id": "red-clay/WallRoom/take-0",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -4.185,
+    -2.978,
+    0.785
+   ],
+   "yaw": -0.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/WallRoom/take-1",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.99,
+    -2.361,
+    0.785
+   ],
+   "yaw": -2.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/WallRoom/take-2",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.264,
+    -2.062,
+    0.785
+   ],
+   "yaw": -4.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/WallRoom/take-3",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.627,
+    -3.208,
+    0.785
+   ],
+   "yaw": -6.0,
+   "scale": 0.95,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/WallRoom/take-4",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -687,7 +793,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/WallRoom/take-1",
+   "id": "red-clay/WallRoom/take-5",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -702,7 +808,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/WallRoom/take-2",
+   "id": "red-clay/WallRoom/take-6",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -717,7 +823,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/WallRoom/take-3",
+   "id": "red-clay/WallRoom/take-7",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -732,7 +838,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/WallRoom/take-4",
+   "id": "red-clay/WallRoom/take-8",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -745,11 +851,101 @@
    "scale": 0.743,
    "section": "red-clay/WallRoom",
    "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/WallRoom/take-9",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.426,
+    1.895,
+    1.003
+   ],
+   "yaw": -0.5346,
+   "scale": 0.938,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/WallRoom/take-10",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.174,
+    1.896,
+    1.003
+   ],
+   "yaw": -0.6744,
+   "scale": 1.073,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/WallRoom/take-11",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.951,
+    1.931,
+    1.003
+   ],
+   "yaw": -5.9564,
+   "scale": 0.791,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/WallRoom/take-12",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.622,
+    1.34,
+    1.003
+   ],
+   "yaw": -0.6822,
+   "scale": 0.951,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/WallRoom/take-13",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.842,
+    1.262,
+    1.003
+   ],
+   "yaw": -1.3081,
+   "scale": 1.027,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/WallRoom/take-14",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    5.04,
+    1.186,
+    1.003
+   ],
+   "yaw": -0.3831,
+   "scale": 0.869,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:jar-green"
   }
  ],
  "cost": {
-  "triangles": 36724,
-  "draws": 11,
-  "solids": 779
+  "triangles": 46832,
+  "draws": 17,
+  "solids": 780
  }
 }

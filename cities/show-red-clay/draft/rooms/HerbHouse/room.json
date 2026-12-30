@@ -7,9 +7,9 @@
  "about": "A round mud house at the foot of the Dunmer wall. Bunches hang so low that a tall visitor stoops.",
  "ambient": {
   "up": [
-   0.05833333333333333,
-   0.05833333333333333,
-   0.05833333333333333
+   0.05,
+   0.05,
+   0.05
   ],
   "down": [
    0.03,
@@ -294,20 +294,52 @@
    "built": true
   },
   {
-   "role": "floor",
-   "id": "rug-spot",
+   "role": "store",
+   "id": "root-basket",
    "position": [
-    -0.75,
-    0.35,
-    0.0,
-    0.35
+    0.62,
+    -1.72,
+    0,
+    0.3
    ],
    "extent": [
-    2.02,
-    1.061,
-    0.014
+    0.54,
+    0.54,
+    0.6
    ],
-   "built": false
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "leaf-basket",
+   "position": [
+    0.7,
+    0.98,
+    0,
+    0.3
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "fire-wood",
+   "position": [
+    0.55,
+    2.42,
+    0,
+    0.5
+   ],
+   "extent": [
+    0.58,
+    0.5,
+    0.6
+   ],
+   "built": true
   },
   {
    "role": "table",
@@ -345,10 +377,10 @@
    "role": "store",
    "id": "x0-0",
    "position": [
-    0.639,
-    3.005,
+    -2.557,
+    -1.476,
     0,
-    2.9322
+    5.236
    ],
    "extent": [
     0.568,
@@ -361,10 +393,10 @@
    "role": "store",
    "id": "x0-1",
    "position": [
-    -2.568,
-    -1.482,
+    -2.233,
+    -2.011,
     0,
-    5.236
+    5.4454
    ],
    "extent": [
     0.54,
@@ -377,10 +409,10 @@
    "role": "store",
    "id": "x0-2",
    "position": [
-    -2.232,
-    -2.01,
+    0.649,
+    3.055,
     0,
-    5.4454
+    2.9322
    ],
    "extent": [
     0.46,
@@ -560,6 +592,20 @@
    "section": "red-clay/HerbHouse"
   },
   {
+   "id": "red-clay/HerbHouse/HerbHouseThings",
+   "mesh": "ARGRcHerbHouseThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/HerbHouse"
+  },
+  {
    "id": "red-clay/herbs/in",
    "mesh": "ARGRcLeaf",
    "type": "DOOR",
@@ -590,7 +636,7 @@
   },
   {
    "id": "red-clay/HerbHouse/take-1",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -599,13 +645,13 @@
     1.454
    ],
    "yaw": -2.5027,
-   "scale": 0.889,
+   "scale": 0.852,
    "section": "red-clay/HerbHouse",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/HerbHouse/take-2",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -616,11 +662,11 @@
    "yaw": -5.4673,
    "scale": 0.892,
    "section": "red-clay/HerbHouse",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:pot-small"
   },
   {
    "id": "red-clay/HerbHouse/take-3",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -629,9 +675,9 @@
     1.454
    ],
    "yaw": -6.2699,
-   "scale": 0.955,
+   "scale": 1.098,
    "section": "red-clay/HerbHouse",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/HerbHouse/take-4",
@@ -1217,11 +1263,266 @@
    "scale": 1.034,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-43",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.493,
+    -1.62,
+    0.905
+   ],
+   "yaw": -0.0,
+   "scale": 0.9,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-44",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.285,
+    -1.355,
+    0.905
+   ],
+   "yaw": -1.7,
+   "scale": 0.9,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-45",
+   "mesh": "ARGRcDyeYellow",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.357,
+    -1.09,
+    0.905
+   ],
+   "yaw": -3.4,
+   "scale": 0.8,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:dye-yellow"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-46",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.288,
+    -0.825,
+    0.905
+   ],
+   "yaw": -5.1,
+   "scale": 0.75,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-47",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.04,
+    -0.56,
+    0.905
+   ],
+   "yaw": -6.8,
+   "scale": 0.95,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-48",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.258,
+    -0.295,
+    0.905
+   ],
+   "yaw": -8.5,
+   "scale": 1.0,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-49",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.364,
+    -0.03,
+    0.905
+   ],
+   "yaw": -10.2,
+   "scale": 0.95,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-50",
+   "mesh": "ARGRcDyeRed",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.37,
+    0.235,
+    0.905
+   ],
+   "yaw": -11.9,
+   "scale": 0.85,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:dye-red"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-51",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.626,
+    0.5,
+    0.905
+   ],
+   "yaw": -13.6,
+   "scale": 0.9,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-52",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.632,
+    -0.044,
+    0.953
+   ],
+   "yaw": -4.9619,
+   "scale": 0.996,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-53",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.59,
+    -0.262,
+    0.953
+   ],
+   "yaw": -3.615,
+   "scale": 0.846,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-54",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.615,
+    -0.472,
+    0.953
+   ],
+   "yaw": -2.0269,
+   "scale": 0.984,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-55",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.589,
+    -0.706,
+    0.953
+   ],
+   "yaw": -5.5672,
+   "scale": 0.934,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-56",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.339,
+    -1.831,
+    0.953
+   ],
+   "yaw": -4.1842,
+   "scale": 0.878,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-57",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.221,
+    -2.01,
+    0.953
+   ],
+   "yaw": -4.7164,
+   "scale": 1.071,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-58",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.096,
+    -2.161,
+    0.953
+   ],
+   "yaw": -3.8632,
+   "scale": 0.853,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-59",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    2.979,
+    -2.36,
+    0.953
+   ],
+   "yaw": -3.3275,
+   "scale": 0.88,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:bowl-plain"
   }
  ],
  "cost": {
-  "triangles": 36744,
-  "draws": 11,
-  "solids": 292
+  "triangles": 45190,
+  "draws": 18,
+  "solids": 297
  }
 }

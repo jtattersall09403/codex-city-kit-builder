@@ -281,13 +281,15 @@ class Clay:
         c = np.argsort(T.ravel(), kind='stable'); v = T.ravel()[c]; face = c//3; start = np.r_[0, np.flatnonzero(np.diff(v))+1, len(v)]; N = np.zeros((len(T)*3, 3)); size = np.diff(start)
         for m in np.unique(size):
             i = start[:-1][size == m][:, None]+np.arange(m); F = face[i]; q = n[F]; turn = np.einsum('aik,ajk->aij', q, q) > CREASE; N[c[i]] = np.einsum('aij,aj,ajk->aik', turn, a[F], q)
-        N = N.reshape(-1, 3, 3); return P, N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9), g[T]
+        N = N.reshape(-1, 3, 3); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+        # the body itself says which way it looks: where that agrees with the faces about it, a lip or a dome of few triangles is lit as round as it was shaped
+        G = g[T]; q = np.clip(((G*n[:, None]).sum(-1)-.62)/.2, 0, 1)[..., None]; N = N*(1-q)+G*q; return P, N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9), G
 
     def skin(self, m, tris, mat, tint=1., **k):
         """The body into a Mesh, in its sheets."""
         from lite.mesh import TILE
         P, N, G = self.faces(tris, **k); lay = self.lay(P); A = (P, G, N)
-        L = np.repeat(lay[:, None], 3, 1).astype(float)[..., None]
+        L = np.repeat(lay[:, None], 3, 1).astype(float)[..., None]; out = []
         if self.marks: from stock import MARKS
         for at, o, w, h, cell, turn, mtint, mmat, deep in self.marks:
             o = o/np.linalg.norm(o); u = np.array([-o[1], o[0], 0.]) if abs(o[2]) < .9 else np.array([1., 0, 0]); u /= np.linalg.norm(u); v = np.cross(o, u); u, v = u*math.cos(turn)+v*math.sin(turn), v*math.cos(turn)-u*math.sin(turn); r = math.hypot(w, h)/2+deep
@@ -306,11 +308,20 @@ class Clay:
                     i = np.flatnonzero(ok & ((C > q.lo-.1) & (C < q.hi+.1)).all(1)); ok[i] &= q(C[i].astype('f4')) > .05 if len(i) else True
                 return ok if where is None else ok & where(C, n)
             A, L = _levels(A, L, chart, z, high); T, N_, w = take(f)
-            if len(T): uv = chart.uv(T, TILE.get(bmat, 1.)); v0, v1 = row; uv[..., 1] = v0+(v1-v0)*np.clip((T[..., 2]-z)/high, 0, 1); m.tris(bmat, T, uv, _tint(btint, T, N_), N_)
+            if len(T): uv = chart.uv(T, TILE.get(bmat, 1.)); v0, v1 = row; uv[..., 1] = v0+(v1-v0)*np.clip((T[..., 2]-z)/high, 0, 1); out.append((bmat, T, uv, btint, N_))
         for where, rmat, rtint in [*self.rules, (lambda C, n: np.ones(len(C), bool), mat, tint)]:
             T, N_, w = take(where)
-            if len(T): m.tris(rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in FLAT), _tint(rtint, T, N_), N_)
+            if len(T): out.append((rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in FLAT), rtint, N_))
+        dark = _seams([(q[0], q[1]) for q in out])
+        for (rmat, T, uv, rtint, N_), d in zip(out, dark):
+            c = np.broadcast_to(np.asarray(_tint(rtint, T, N_), float), T.shape) if np.size(rtint) != 1 or callable(rtint) else np.full(T.shape, float(rtint)); m.tris(rmat, T, uv, c*(self.hollow(T, N_)*d)[..., None], N_)
         return m
+
+    def hollow(self, T, N, deep=.62):
+        """How open the skin lies at each corner: dark in a corner, under a lip and behind a shelf, a little pale on an edge that hands and rain have rubbed."""
+        P, n = T.reshape(-1, 3), N.reshape(-1, 3); s = -1. if self.air else 1.; k = np.zeros(len(P))
+        for d, w in ((.07, .35), (.20, .40), (.50, .25)): k += w*np.clip(1-s*self.field(P+n*d)/d, 0, 1.2)
+        rub = np.clip(-s*self.field(P-n*.09)/.09, 0, 1); return np.clip(1-deep*k, .3, 1).reshape(T.shape[:2])*(1+.22*(1-rub)).reshape(T.shape[:2])
 
     def lay(self, P):
         """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side,
@@ -319,7 +330,8 @@ class Clay:
         if self.charts:
             d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):
-                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .80) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[(v > .66) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid)]] = 9+i          # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
+                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .80) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); on = 1-n[q, 2]**2-v**2 < .36; mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[on & ((v > .66) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid))]] = 9+i          # never where the skin looks along the line: over the mouth of a way the sheet would open like a fan
+                         # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
         return _together(P, n, out)
 
     def uv(self, T, lay, k, flat=False):
@@ -332,6 +344,13 @@ class Clay:
             elif q < 9: a = (q-1)*math.pi/4; out[i] = np.stack((T[i][..., 0]*-math.sin(a)+T[i][..., 1]*math.cos(a), T[i][..., 2]), -1)/k
             else: out[i] = self.charts[q-9].uv(T[i], k)
         return out
+
+
+def _seams(parts, dark=.66):
+    """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""
+    if not parts: return []
+    size = [len(T) for _, T in parts]; P = np.concatenate([T.reshape(-1, 3) for _, T in parts]); w = np.repeat([sorted({m for m, _ in parts}).index(m) for m, _ in parts], np.array(size)*3); _, i = np.unique(np.round(P, 3), axis=0, return_inverse=True); i = i.ravel(); lo, hi = np.full(i.max()+1, 999), np.full(i.max()+1, -1); np.minimum.at(lo, i, w); np.maximum.at(hi, i, w)
+    out = np.where((lo != hi)[i], dark, 1.).reshape(-1, 3); return np.split(out, np.cumsum(size)[:-1])
 
 
 def _together(P, n, q, times=4):

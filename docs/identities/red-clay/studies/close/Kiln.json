@@ -1,0 +1,185 @@
+{
+ "leave": "the triangular patch in the vault, which it took from our own fault",
+ "study_sha": "101f6a7e1fe50960a321aa4c2de6bc3ff2d8684f8b3ba43132f9cd9249fa508b",
+ "renders": [
+  "potters-hill-7.jpg"
+ ],
+ "renders_sha": [
+  "fc609b3e94d25d7818e18a0714d8ffe3c0304e95ef563b96224ba8b1c6eecce9"
+ ],
+ "whole": {
+  "says": "the room reads well as a kiln with a bricked hole and shelves, but the vault has triangle seams and a pleated fan, no soot or run glaze, no arch and stairs, no coals, bare floor and half empty shelves of one pot",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sooted vault with coil ridges, scorched patches, cracks, over the arch to the next chamber",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "plain ribbed wall, one dark patch, triangular seams; no arch",
+   "says": "study far richer: deep arch through to the next chamber, soot gradient, scorched patches; ours has hard triangular texture seams and a flat smeared patch",
+   "score": 45
+  },
+  {
+   "square": "A2",
+   "shows": "vault with strong coil ridges, cracks, broken slag patches",
+   "ours": [
+    2.2,
+    0,
+    4.8,
+    2.8
+   ],
+   "render": 1,
+   "there": "vault with coil ridges and cracks",
+   "says": "ridges are there but faint; hard-edged triangular seams and a repeated eye-shaped decal; study has soot, slag patches and colour change",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "vault over the bricked hole, soot, cracks",
+   "ours": [
+    4.0,
+    0.8,
+    6.4,
+    3.8
+   ],
+   "render": 1,
+   "there": "brick head with vault over it",
+   "says": "a fan of stretched, pleated triangles right over the hole, the worst fault in the room; study has a smooth sooted arch",
+   "score": 35
+  },
+  {
+   "square": "A4",
+   "shows": "cracked, relieved clay wall, lamp glow",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "pale cracked wall",
+   "says": "lamp burns it out nearly white and flat; a broken-edged patch and a torn shelf-like sliver; study has deep relief and tone",
+   "score": 40
+  },
+  {
+   "square": "B1",
+   "shows": "arch to stairs up to next chamber, run glaze on the jamb, ledge, pots",
+   "ours": [
+    0,
+    3.0,
+    1.8,
+    8.0
+   ],
+   "render": 1,
+   "there": "dark wall, edge of a shelf, a bit of step at the frame edge",
+   "says": "study far richer: arch with stairs rising to another chamber, glaze runs, ledge, pots; ours shows no way up in this view",
+   "score": 15
+  },
+  {
+   "square": "B2",
+   "shows": "run glaze wall, clay shelf with pots on stub props",
+   "ours": [
+    1.1,
+    4.9,
+    3.1,
+    8.2
+   ],
+   "render": 1,
+   "there": "shelf of painted pots before a dark wall",
+   "says": "pots and props are sound; study wall has thick wet run glaze with relief and gloss, ours is black and blank; one pot design repeated",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "broken brick wall round the hole, rubble, dripping glaze",
+   "ours": [
+    4.2,
+    2.8,
+    6.3,
+    7.3
+   ],
+   "render": 1,
+   "there": "broken brick ring round a dark hole",
+   "says": "good; study bricks are thicker and irregular with a jagged broken edge and a heap; ours break is stepped square and the floor bricks lie as a flat sheet",
+   "score": 78
+  },
+  {
+   "square": "B4",
+   "shows": "clay lamp on a ledge, run glaze, cracks, pots",
+   "ours": [
+    6.6,
+    0.8,
+    9.0,
+    4.6
+   ],
+   "render": 1,
+   "there": "hanging lantern on a pale wall",
+   "says": "lantern is a faceted shell with a flat pentagon for flame, its rope shadow hard; study has a wet glazed wall, deep cracks, lamp on a clay ledge, pots",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "shelves of pots and bowls on stub props, stone steps, shards",
+   "ours": [
+    1.1,
+    6.4,
+    3.1,
+    9.3
+   ],
+   "render": 1,
+   "there": "shelf of painted pots, big flat shards",
+   "says": "study richer: bowls stacked, varied forms, worn clay; ours one painted pot over and over, shards are flat folded card with paint",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "earth floor with grit and shards, step, foot of shelves",
+   "ours": [
+    0,
+    7.2,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "smooth steps, shelf, shards",
+   "says": "study floor has grit, pebbles, small shards and worn step edges; ours steps and floor are smooth and dim",
+   "score": 50
+  },
+  {
+   "square": "C3",
+   "shows": "floor with grit, shards, bricks fallen from the wall, coals in a low hole",
+   "ours": [
+    3.6,
+    6.3,
+    6.2,
+    9.6
+   ],
+   "render": 1,
+   "there": "cracked smooth floor, shard pile, brick threshold",
+   "says": "study richer: grit, scattered small shards, fallen bricks, red coals; ours floor is a smooth skin with drawn cracks, no fallen bricks, no coals",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "shelves crowded with varied pots and bowls, coals",
+   "ours": [
+    5.9,
+    5.6,
+    7.8,
+    9.5
+   ],
+   "render": 1,
+   "there": "bright shelf, four pots, much empty board",
+   "says": "study shelves are crowded with many forms; ours is half empty and the props are pale grooved wood-like, washed out by light",
+   "score": 40
+  }
+ ],
+ "whole_sha": "57c4b20a5c88c12231ca604bb150414ff73b6714ffdc314b8a0e1f23b27ec1ce"
+}

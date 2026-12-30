@@ -37,3 +37,11 @@ def test_a_second_look_keeps_where_things_are(tmp_path):
     s, r = tmp_path/'s.jpg', tmp_path/'r.png'; d = tmp_path/'d'; Image.new('RGB', (1344, 756)).save(s); Image.new('RGB', (1600, 900)).save(r)
     closeup.cut(d, s, [r]); filled(d); closeup.cut(d, s, [r]); q = closeup.form(d)['squares'][0]
     assert q['ours'] == [1, 1, 5, 5] and q['score'] == ''
+
+
+def test_a_room_with_two_studies_has_a_verdict_for_each(tmp_path):
+    s, r, t = tmp_path/'fire.jpg', tmp_path/'r.png', tmp_path/'studies.json'; d = tmp_path/'d'
+    Image.new('RGB', (1344, 756), (90, 90, 90)).save(s); Image.new('RGB', (1600, 900), (60, 60, 60)).save(r)
+    closeup.write(t, [dict(of=['Burrow'], picture='fire.jpg'), dict(of=['Burrow'], picture='pool.jpg', verdict='short')]); closeup.cut(d, s, [r]); filled(d)
+    assert not closeup.keep(d, t, ['Burrow']); a, b = json.loads(t.read_text())
+    assert a['verdict'] == 'equal' and a['close'] == 'close/fire.json' and b['verdict'] == 'short' and 'close' not in b

@@ -171,16 +171,6 @@
      "why": "white slip, kept wet"
     },
     {
-     "id": "rug",
-     "piece": "rush rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "the potter",
-     "why": "reed mats, not fur: feet come in wet"
-    },
-    {
      "id": "shelf",
      "piece": "open shelf",
      "role": "store",
@@ -236,37 +226,6 @@
      ]
     },
     {
-     "id": "n1",
-     "role": "goods",
-     "put": {
-      "on": "niche-pots"
-     },
-     "goods": "household",
-     "owner": "the potter",
-     "amount": "some",
-     "why": "glazed pots she kept",
-     "items": [
-      "Skyrim.esm:0B9BD2",
-      "Skyrim.esm:0B9BCC",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "n2",
-     "role": "goods",
-     "put": {
-      "on": "niche-cups"
-     },
-     "goods": "household",
-     "owner": "the potter",
-     "amount": "few",
-     "why": "cups",
-     "items": [
-      "ArgonianLakeHouse.esl:00000B",
-      "Skyrim.esm:0319E3"
-     ]
-    },
-    {
      "id": "n3",
      "role": "goods",
      "put": {
@@ -280,40 +239,6 @@
       "King of the Murkmire.esp:19DFC9",
       "Skyrim.esm:0B9BE0",
       "King of the Murkmire.esp:0B7A9B"
-     ]
-    },
-    {
-     "id": "n4",
-     "role": "goods",
-     "put": {
-      "on": "niche-green"
-     },
-     "goods": "for sale",
-     "owner": "the potter",
-     "amount": "full",
-     "why": "raw ware",
-     "items": [
-      "Skyrim.esm:0B9BCC",
-      "Skyrim.esm:0318FA",
-      "ArgonianLakeHouse.esl:00000C",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "n5",
-     "role": "goods",
-     "put": {
-      "on": "niche-dry"
-     },
-     "goods": "for sale",
-     "owner": "the potter",
-     "amount": "full",
-     "why": "dry ware, and one pot that rattles",
-     "items": [
-      "Skyrim.esm:0B9BD2",
-      "King of the Murkmire.esp:19DFC8",
-      "ArgonianLakeHouse.esl:00000C",
-      "Skyrim.esm:0B9BCC"
      ]
     },
     {
@@ -332,71 +257,6 @@
       "Skyrim.esm:0B9BCC",
       "Skyrim.esm:0B9BD2",
       "ArgonianLakeHouse.esl:00000B"
-     ]
-    },
-    {
-     "id": "n6",
-     "role": "goods",
-     "put": {
-      "on": "niche-r1"
-     },
-     "goods": "household",
-     "owner": "the potter",
-     "amount": "some",
-     "why": "ware she kept back",
-     "items": [
-      "Skyrim.esm:0B9BD2",
-      "Skyrim.esm:0B9BCC",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "n7",
-     "role": "goods",
-     "put": {
-      "on": "niche-r2"
-     },
-     "goods": "household",
-     "owner": "the potter",
-     "amount": "few",
-     "why": "ware she kept back",
-     "items": [
-      "ArgonianLakeHouse.esl:00000B",
-      "Skyrim.esm:0319E3"
-     ]
-    },
-    {
-     "id": "n8",
-     "role": "goods",
-     "put": {
-      "on": "niche-low"
-     },
-     "goods": "for sale",
-     "owner": "the potter",
-     "amount": "full",
-     "why": "ware she kept back",
-     "items": [
-      "Skyrim.esm:0B9BCC",
-      "Skyrim.esm:0318FA",
-      "ArgonianLakeHouse.esl:00000C",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "n9",
-     "role": "goods",
-     "put": {
-      "on": "bench-low"
-     },
-     "goods": "for sale",
-     "owner": "the potter",
-     "amount": "full",
-     "why": "ware she kept back",
-     "items": [
-      "Skyrim.esm:0B9BCC",
-      "Skyrim.esm:0318FA",
-      "ArgonianLakeHouse.esl:00000C",
-      "Skyrim.esm:0B9BD2"
      ]
     }
    ],
@@ -433,6 +293,10 @@
      [
       "lidded basket",
       "rice"
+     ],
+     [
+      "small crate",
+      "tiles nobody has paid for"
      ]
     ],
     "1": [
@@ -571,105 +435,6 @@
      "why": "the dear powders; the key is on a cord round the dyer's neck"
     },
     {
-     "id": "rug",
-     "piece": "woven rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "the dyer",
-     "why": "a trial of three reds"
-    },
-    {
-     "id": "counter-top",
-     "role": "goods",
-     "put": {
-      "on": "counter"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "dishes of powder, a mortar, a scale of petals",
-     "items": [
-      "Dwarfsphere.esp:501865",
-      "Dwarfsphere.esp:501866",
-      "Dwarfsphere.esp:50186A",
-      "Journey to Baan Malur.esp:0A91A4",
-      "ArgonianLakeHouse.esl:00000C",
-      "Skyrim.esm:077E1D",
-      "Dwarfsphere.esp:50186B"
-     ]
-    },
-    {
-     "id": "a",
-     "role": "goods",
-     "put": {
-      "on": "niche-a"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "flowers",
-     "items": [
-      "Skyrim.esm:077E1D",
-      "Skyrim.esm:077E1C",
-      "Skyrim.esm:077E1E",
-      "Skyrim.esm:02F44C",
-      "Skyrim.esm:0516C8"
-     ]
-    },
-    {
-     "id": "b",
-     "role": "goods",
-     "put": {
-      "on": "niche-b"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "salts and earths",
-     "items": [
-      "Journey to Baan Malur.esp:0A9185",
-      "Skyrim.esm:074A19",
-      "Skyrim.esm:034CDD",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "c",
-     "role": "goods",
-     "put": {
-      "on": "niche-c"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "roots and mushrooms",
-     "items": [
-      "Dragonborn.esm:017008",
-      "Skyrim.esm:01BCBC",
-      "Skyrim.esm:07E8B7",
-      "Skyrim.esm:07EE01"
-     ]
-    },
-    {
-     "id": "d",
-     "role": "goods",
-     "put": {
-      "on": "niche-d"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "what the river brings",
-     "items": [
-      "King of the Murkmire.esp:0B7A9B",
-      "Here There Be Monsters - Curse of Cipactli.esp:440027",
-      "Here There Be Monsters - Curse of Cipactli.esp:0B8A84",
-      "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"
-     ]
-    },
-    {
      "id": "e",
      "role": "goods",
      "put": {
@@ -712,41 +477,6 @@
      "items": [
       "Journey to Baan Malur.esp:1E4816",
       "ArgonianLakeHouse.esl:00000B"
-     ]
-    },
-    {
-     "id": "f",
-     "role": "goods",
-     "put": {
-      "on": "niche-f"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "more of the same, nearer the counter",
-     "items": [
-      "Journey to Baan Malur.esp:0A9185",
-      "Skyrim.esm:074A19",
-      "Skyrim.esm:034CDD",
-      "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "g",
-     "role": "goods",
-     "put": {
-      "on": "niche-g"
-     },
-     "goods": "for sale",
-     "owner": "the dyer",
-     "amount": "full",
-     "why": "more of the same, nearer the counter",
-     "items": [
-      "Skyrim.esm:077E1D",
-      "Skyrim.esm:077E1C",
-      "Skyrim.esm:077E1E",
-      "Skyrim.esm:02F44C",
-      "Skyrim.esm:0516C8"
      ]
     }
    ],
@@ -1244,16 +974,6 @@
      "why": "jars to sell"
     },
     {
-     "id": "rug",
-     "piece": "rush rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "the cook",
-     "why": "a wet floor in flood time"
-    },
-    {
      "id": "t",
      "role": "goods",
      "put": {
@@ -1272,22 +992,6 @@
      ]
     },
     {
-     "id": "a",
-     "role": "goods",
-     "put": {
-      "on": "niche-a"
-     },
-     "goods": "household",
-     "owner": "the cook",
-     "amount": "some",
-     "why": "cups for guests",
-     "items": [
-      "ArgonianLakeHouse.esl:00000B",
-      "Skyrim.esm:0319E3",
-      "King of the Murkmire.esp:0F7A99"
-     ]
-    },
-    {
      "id": "b",
      "role": "goods",
      "put": {
@@ -1300,22 +1004,6 @@
      "items": [
       "Skyrim.esm:0B9BE0",
       "Skyrim.esm:0B9BD2"
-     ]
-    },
-    {
-     "id": "c",
-     "role": "goods",
-     "put": {
-      "on": "niche-c"
-     },
-     "goods": "kitchen",
-     "owner": "the cook",
-     "amount": "some",
-     "why": "spices",
-     "items": [
-      "Skyrim.esm:034D22",
-      "Skyrim.esm:074A19",
-      "Skyrim.esm:034D2C"
      ]
     },
     {
@@ -1334,19 +1022,6 @@
       "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
       "King of the Murkmire.esp:005C40"
      ]
-    },
-    {
-     "id": "nets",
-     "piece": "net and snare rail",
-     "role": "dressing",
-     "put": {
-      "hung": "n",
-      "height": 1.45,
-      "along": 0.52,
-      "in": "zone:A"
-     },
-     "user": "the cook",
-     "why": "her sons' nets, dry between two nights"
     },
     {
      "id": "pegs",
@@ -1766,16 +1441,6 @@
      "why": "by the fire"
     },
     {
-     "id": "rug",
-     "piece": "rush rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "his daughter",
-     "why": "for wet feet"
-    },
-    {
      "id": "l",
      "role": "goods",
      "put": {
@@ -1791,38 +1456,6 @@
       "Dragonborn.esm:01FF75",
       "Here There Be Monsters - Curse of Cipactli.esp:440021",
       "Here There Be Monsters - Curse of Cipactli.esp:0B8A86"
-     ]
-    },
-    {
-     "id": "a",
-     "role": "goods",
-     "put": {
-      "on": "niche-a"
-     },
-     "goods": "household",
-     "owner": "the old hunter",
-     "amount": "some",
-     "why": "teeth, a horn and a lamp",
-     "items": [
-      "Skyrim.esm:06BC04",
-      "Here There Be Monsters - Curse of Cipactli.esp:440043",
-      "Skyrim.esm:03AD68"
-     ]
-    },
-    {
-     "id": "b",
-     "role": "goods",
-     "put": {
-      "on": "niche-b"
-     },
-     "goods": "kitchen",
-     "owner": "his daughter",
-     "amount": "some",
-     "why": "a bowl, snails and a gourd",
-     "items": [
-      "ArgonianLakeHouse.esl:00000C",
-      "King of the Murkmire.esp:0009B3",
-      "Skyrim.esm:10D666"
      ]
     },
     {
@@ -2111,68 +1744,6 @@
      "why": "what the Dunmer pay with"
     },
     {
-     "id": "rug",
-     "piece": "rush rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "the herbalist",
-     "why": "for boots off the stone"
-    },
-    {
-     "id": "counter-top",
-     "role": "goods",
-     "put": {
-      "on": "counter"
-     },
-     "goods": "for sale",
-     "owner": "the herbalist",
-     "amount": "full",
-     "why": "bottles, a mortar, honey and dried flowers",
-     "items": [
-      "Skyrim.esm:0F2012",
-      "Journey to Baan Malur.esp:0A91A4",
-      "Skyrim.esm:05421B",
-      "Skyrim.esm:077E1C",
-      "Skyrim.esm:0B9BD2",
-      "Dragonborn.esm:01FF75"
-     ]
-    },
-    {
-     "id": "a",
-     "role": "goods",
-     "put": {
-      "on": "niche-a"
-     },
-     "goods": "for sale",
-     "owner": "the herbalist",
-     "amount": "full",
-     "why": "roots and pods",
-     "items": [
-      "Dragonborn.esm:017008",
-      "Skyrim.esm:07E8B7",
-      "Skyrim.esm:01BCBC",
-      "Skyrim.esm:034D22"
-     ]
-    },
-    {
-     "id": "b",
-     "role": "goods",
-     "put": {
-      "on": "niche-b"
-     },
-     "goods": "for sale",
-     "owner": "the herbalist",
-     "amount": "full",
-     "why": "bottles and beakers",
-     "items": [
-      "Skyrim.esm:0F2012",
-      "ArgonianLakeHouse.esl:00000B",
-      "Skyrim.esm:0B9BCC"
-     ]
-    },
-    {
      "id": "c",
      "role": "goods",
      "put": {
@@ -2181,10 +1752,10 @@
      "goods": "household",
      "owner": "the herbalist",
      "amount": "full",
-     "why": "bread, a book and her pots",
+     "why": "bread, her copy of Cuisine of the Murkmire, and her pots",
      "items": [
       "Skyrim.esm:065C97",
-      "Skyrim.esm:01ACB9",
+      "King of the Murkmire.esp:A98EB8",
       "Skyrim.esm:0B9BD2",
       "ArgonianLakeHouse.esl:00000C"
      ]
@@ -2412,16 +1983,6 @@
      "why": "netch leather, his best"
     },
     {
-     "id": "rug",
-     "piece": "large rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-spot"
-     },
-     "user": "the merchant",
-     "why": "from over the border"
-    },
-    {
      "id": "desk",
      "piece": "small table",
      "role": "table",
@@ -2433,32 +1994,6 @@
      "serves": [
       "trade"
      ]
-    },
-    {
-     "id": "tapestry",
-     "piece": "tapestry",
-     "role": "dressing",
-     "put": {
-      "hung": "n",
-      "height": 1.9,
-      "along": 0.12,
-      "in": "zone:A"
-     },
-     "user": "the merchant",
-     "why": "it covers the damp"
-    },
-    {
-     "id": "hang",
-     "piece": "small hanging",
-     "role": "dressing",
-     "put": {
-      "hung": "n",
-      "height": 1.9,
-      "along": 0.86,
-      "in": "zone:A"
-     },
-     "user": "the merchant",
-     "why": "his house's colours"
     },
     {
      "id": "c",
@@ -2503,9 +2038,11 @@
      "goods": "household",
      "owner": "the merchant",
      "amount": "full",
-     "why": "books, ingots and a candle",
+     "why": "Ancestors and the Dunmer, The House of Troubles, the first Emperor's Guide to Black Marsh, ingots and a candle",
      "items": [
-      "Skyrim.esm:01ACB9",
+      "Skyrim.esm:01B22D",
+      "King of the Murkmire.esp:332E47",
+      "Dragonborn.esm:028268",
       "Journey to Baan Malur.esp:0DB1A6",
       "Skyrim.esm:0B9BE0",
       "ArgonianLakeHouse.esl:000009"
@@ -2520,11 +2057,11 @@
      "goods": "papers",
      "owner": "the merchant",
      "amount": "some",
-     "why": "letters, ink and a pen",
+     "why": "letters, ink, a pen, and the second Emperor's Guide open at the prices",
      "items": [
       "Journey to Baan Malur.esp:0D0B68",
       "Skyrim.esm:04C3C8",
-      "Skyrim.esm:01ACB9",
+      "King of the Murkmire.esp:332E48",
       "King of the Murkmire.esp:0F26BF"
      ]
     },
@@ -2567,16 +2104,6 @@
      },
      "user": "the merchant",
      "why": "sujamma"
-    },
-    {
-     "id": "rug-2",
-     "piece": "woven rug",
-     "role": "dressing",
-     "put": {
-      "fills": "rug-2"
-     },
-     "user": "the merchant",
-     "why": "by the bed"
     },
     {
      "id": "dummy",
@@ -2627,19 +2154,6 @@
      "why": "the border as it was"
     },
     {
-     "id": "hang-2",
-     "piece": "small hanging",
-     "role": "dressing",
-     "put": {
-      "hung": "w",
-      "height": 1.9,
-      "along": 0.8,
-      "in": "zone:A"
-     },
-     "user": "the merchant",
-     "why": "red, for the Tribunal nobody names"
-    },
-    {
      "id": "hang-3",
      "piece": "small hanging",
      "role": "dressing",
@@ -2651,6 +2165,46 @@
      },
      "user": "the merchant",
      "why": "grey, for the dead"
+    },
+    {
+     "id": "straw",
+     "piece": "small crate",
+     "role": "store",
+     "put": {
+      "fills": "s6"
+     },
+     "user": "the merchant",
+     "why": "chitin plates in straw"
+    },
+    {
+     "id": "rice",
+     "piece": "lidded basket",
+     "role": "store",
+     "put": {
+      "fills": "s7"
+     },
+     "user": "the merchant",
+     "why": "saltrice"
+    },
+    {
+     "id": "torches",
+     "piece": "wide basket",
+     "role": "store",
+     "put": {
+      "fills": "s8"
+     },
+     "user": "the merchant",
+     "why": "torches"
+    },
+    {
+     "id": "oil",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "fills": "s9"
+     },
+     "user": "the merchant",
+     "why": "lamp oil"
     }
    ],
    "left_free": [

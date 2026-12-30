@@ -45,7 +45,7 @@ def stone_block(s, c, w, d, high, z=0., lean=.05, yaw=0., course=(), crown=.5, s
 def slit(s, at, a, w=.36, h=1.3, lit=True):
     """A narrow window under a pointed hood of two stones, lamplight in it."""
     o, v = rooms._out(a), rooms._out(a+math.pi/2); at = np.asarray(at, float); yaw = a+math.pi/2; s.b.put(clay.block(at+[0, 0, h/2], (w+.44, .34, h+.4), yaw, .03), k=0.); s.b.dig(clay.door(at+o*.2, yaw, w, h, 1.1), k=0.); b = at-o*.24
-    s.m.quad('RcGlass', *[b-v*x*.6*w+[0, 0, z] for x, z in ((1, -.02), (-1, -.02), (-1, h), (1, h))][::-1], [(.2, .1), (.6, .1), (.6, .9), (.2, .9)], 1. if lit else .4)
+    s.m.quad('RcGlass', *[b-v*x*.6*w+[0, 0, z] for x, z in ((1, -.02), (-1, -.02), (-1, h), (1, h))], [(.2, .1), (.6, .1), (.6, .9), (.2, .9)], 1. if lit else .4)
 
 
 def stone_door(s, at, a, w=1.5, h=2.3, deep=.75, id=None):

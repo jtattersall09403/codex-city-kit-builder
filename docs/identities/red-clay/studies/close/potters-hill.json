@@ -1,0 +1,170 @@
+{
+ "leave": "a door too low to walk through; the thatch of one house lying on the ground; the way its houses pile into one high mass: ours is a broad low hill by its plan; grass and wild plants on the ground, which the place lays",
+ "study_sha": "843a093a1214b2e4b3a8db86dffb54e0f80ba79f78427a71fd1f625ab19a99d4",
+ "renders": [
+  "potters-hill-1.jpg"
+ ],
+ "renders_sha": [
+  "081c4771e0624c5b9bfa105eb2bf80d0b81a44797274ee80f84ddd784aa7aa30"
+ ],
+ "whole": {
+  "says": "study is one worked mass with terraces, kerbed stairs, soot and smoke; ours has bare faceted domes and banks, blank ground, no smoke to be seen and little wear",
+  "score": 62
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree with hanging vines, sky",
+   "ours": null,
+   "render": 1,
+   "there": "no counterpart",
+   "says": "not counted: a free-standing tree",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "thatched domed roofs with red clay vents and smoke, small thatched turret",
+   "ours": [
+    3.3,
+    2.3,
+    5.2,
+    4.0
+   ],
+   "render": 1,
+   "there": "thatched roofs with a clay vent",
+   "says": "study richer: ragged clumped straw edges, depth under the eaves, smoke from the vents; ours has tiers of flat plank-like straight-edged slabs and no smoke",
+   "score": 72
+  },
+  {
+   "square": "A3",
+   "shows": "top round house: thatch, round windows, arched door, red terrace parapet with posts and jars",
+   "ours": [
+    4.9,
+    2.7,
+    6.3,
+    4.6
+   ],
+   "render": 1,
+   "there": "round house with thatch, painted band, reed awning",
+   "says": "study richer: ribbed clay terrace, parapet posts and jars; ours roof and awning are thin flat slats, the awning hides the house, no terrace edge",
+   "score": 68
+  },
+  {
+   "square": "A4",
+   "shows": "tree, sky, tip of a turret",
+   "ours": null,
+   "render": 1,
+   "there": "no counterpart",
+   "says": "not counted: tree and sky",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "kerbed stair beside a banded house with round window, stacked jars",
+   "ours": [
+    5.2,
+    5.3,
+    6.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "plain stair between smooth mounds, table of pots",
+   "says": "study far richer: deep kerbed stair against a banded house with thatch and stacked jars; ours steps are bare smooth slabs, the banks faceted and blank",
+   "score": 45
+  },
+  {
+   "square": "B2",
+   "shows": "main house: sagging thatch, arched door, round window, painted bands, cracked clay, stairs, jars on terrace",
+   "ours": [
+    1.4,
+    2.8,
+    4.1,
+    5.6
+   ],
+   "render": 1,
+   "there": "main house: thatch, painted frieze, plank door, round niche, two jars",
+   "says": "frieze and door are good; study richer: cracked relieved plaster, sagging shaggy thatch, deep openings, terraces and stairs round it; ours wall is flat",
+   "score": 72
+  },
+  {
+   "square": "B3",
+   "shows": "house with granary on stilts before it, kerbed stairs, ribbed clay bank",
+   "ours": [
+    3.6,
+    3.7,
+    6.3,
+    6.8
+   ],
+   "render": 1,
+   "there": "terrace with oven, shelves of pots, house behind, steps",
+   "says": "study richer: ribbed bank, kerbed stairs, smoke, granary and door in clear depth; ours is a flat murky front with blank banks, half hidden by a kiln",
+   "score": 60
+  },
+  {
+   "square": "B4",
+   "shows": "row of sooted kilns with smoke, house behind, turret, stair",
+   "ours": [
+    7.5,
+    4.8,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "smooth kiln domes, a huge jar",
+   "says": "study richer: kilns with mouths, rims, soot and smoke, stair and house behind; ours domes are faceted blank shells with drawn lines, the backs mere lumps",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "mud, water, grass, a stack of jars at the house foot",
+   "ours": [
+    5.3,
+    6.2,
+    6.1,
+    7.6
+   ],
+   "render": 1,
+   "there": "shelf of pots, pale bottle jar, basket",
+   "says": "study jars are stacked and varied with ridged bodies; ours repeat one painted pot and the bottle is a faceted smooth cone",
+   "score": 68
+  },
+  {
+   "square": "C2",
+   "shows": "terrace foot: trodden clay, stair end, two pots",
+   "ours": [
+    2.0,
+    5.5,
+    4.0,
+    6.9
+   ],
+   "render": 1,
+   "there": "three arches with one jar each",
+   "says": "study richer: trodden clay, stair end, pots; ours arches are broken flat triangles with jagged polygon edges, the same jar three times over",
+   "score": 35
+  },
+  {
+   "square": "C3",
+   "shows": "kilns with brick-arched mouths and glowing coals, stacked wood, pots",
+   "ours": [
+    4.1,
+    5.4,
+    7.6,
+    7.7
+   ],
+   "render": 1,
+   "there": "two kilns with lit mouths, wood, shelves",
+   "says": "mouths and props are good; study richer: brick arch ring, plinth, rough baked clay, coals; ours domes are smooth and faceted, the fire a flat orange panel",
+   "score": 68
+  },
+  {
+   "square": "C4",
+   "shows": "water and ferns, a sliver of kiln",
+   "ours": null,
+   "render": 1,
+   "there": "no counterpart",
+   "says": "not counted: water and ferns",
+   "score": null
+  }
+ ],
+ "whole_sha": "34bec0cac322c2463a192b47b1e8af1061d030fd4100b0746013d2d92741bee5"
+}

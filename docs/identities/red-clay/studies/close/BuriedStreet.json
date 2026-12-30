@@ -1,0 +1,185 @@
+{
+ "leave": "its height of two floors: ours has one and a half; the puddle, which is the game's own water",
+ "study_sha": "783fcaa6cb96d37f35c2b6259d8dc10dbb8fa1707a9b736702f546be9943adc7",
+ "renders": [
+  "lake-wall-7.jpg"
+ ],
+ "renders_sha": [
+  "c01af4bdb11f77a4fddfcfc777ee1c318bb6bc991b58615b6df91f3ee5cb6468"
+ ],
+ "whole": {
+  "says": "ours has the plan and colours but is flatter and brighter: paint patches with hard edges, broken door meshes, unsupported timbers, no roof light or clutter",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "near left wall: cracked clay over ochre plaster, hole, beam ends with cobwebs",
+   "ours": [
+    0.0,
+    0.6,
+    2.6,
+    3.8
+   ],
+   "render": 1,
+   "there": "flat tan and red patches with beam ends",
+   "says": "ours is a flat two-tone patchwork with drawn-on cracks, no relief, hole or cobweb; beam ends are plain faceted cylinders",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "clay vault with wattle showing, roof break with daylight, hanging roots, fallen log, house with beam row",
+   "ours": [
+    3.0,
+    0.0,
+    6.0,
+    2.9
+   ],
+   "render": 1,
+   "there": "vault with long bare beams, pale thin rods, small lattice",
+   "says": "no roof break, daylight or roots; pale rods hang as loose straight sticks; beams cross the air unsupported; vault smooth pink, wattle one small flat grid",
+   "score": 35
+  },
+  {
+   "square": "A3",
+   "shows": "vault with wattle patches beside whitewashed house with round hole, beam end, cracks",
+   "ours": [
+    6.0,
+    0.0,
+    8.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "vault, shutter, beam ends, white and tan wall",
+   "says": "vault has no wattle; paint patches have hard straight edges, polygon seams; no round hole with depth here",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "broken plank shutter in moulded clay frame, cracked peeling plaster",
+   "ours": [
+    7.8,
+    0.0,
+    9.9,
+    2.9
+   ],
+   "render": 1,
+   "there": "shutter boards stuck on the wall, big beam ends",
+   "says": "shutter is planks floating flat on the face with no recess or frame and no break; plaster smooth, few cracks",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "ochre cracked buttress, beam ends with cobwebs, rounded door surround",
+   "ours": [
+    1.7,
+    1.7,
+    3.8,
+    6.0
+   ],
+   "render": 1,
+   "there": "red buttress mass with hole and door surround",
+   "says": "large smooth featureless red face, shading only; no spalls, deep cracks or cobwebs",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "house row: painted fronts, arched doors, round windows, niche, beam rows, bench and jars in sand",
+   "ours": [
+    2.6,
+    2.2,
+    4.3,
+    6.6
+   ],
+   "render": 1,
+   "there": "one door with round window, a few shutters and pegs, pot half buried",
+   "says": "study has three house fronts with niche, painted dado, bench, jars; ours one narrow front, flat paint patches, shutters stuck on",
+   "score": 50
+  },
+  {
+   "square": "B3",
+   "shows": "lit tunnel with torch, arched door, house edge, beam ends, cobweb",
+   "ours": [
+    4.6,
+    2.8,
+    7.0,
+    6.6
+   ],
+   "render": 1,
+   "there": "brick-textured end wall with lamp, leaning post, two big pots, door",
+   "says": "end is a flat brick wall that reads as another material, no tunnel depth; post and brace lean unattached; door on right has open backfaces",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "red plaster wall with relief and cracks, beam ends, arch heads",
+   "ours": [
+    6.2,
+    2.6,
+    8.0,
+    6.0
+   ],
+   "render": 1,
+   "there": "white and red wall with arch heads and beam ends",
+   "says": "arch and beams good; red patches are sharp-edged cut shapes, wall seam down the right, little relief",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "corner buttress with painted bands, handprints, spalled patch, door jamb, jar",
+   "ours": [
+    0.0,
+    4.8,
+    2.8,
+    8.3
+   ],
+   "render": 1,
+   "there": "red wall with small white hand marks, ring window",
+   "says": "hand marks are tiny flat decals, no painted bands; jagged polygon skirt at the wall foot; no jar",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "sand floor with drifts, puddle, bench, fallen jars",
+   "ours": [
+    2.6,
+    6.0,
+    5.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "sand floor with cracks, one plank, broken pot",
+   "says": "relief and cracks fair but one tiled tone, visible polygon patches; no bench, whole jars or wet edge (puddle not counted)",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "whole and broken pots in sand at a moulded door jamb, cracked floor",
+   "ours": [
+    5.0,
+    5.2,
+    7.2,
+    8.0
+   ],
+   "render": 1,
+   "there": "two large patterned pots, door jamb, floor",
+   "says": "pots good; the door foot is broken: gaps under the surround, loose shards of mesh, no dark doorway",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "moulded door surround, white handprints, painted stripes, cracked broken plaster, niche",
+   "ours": [
+    6.0,
+    3.6,
+    7.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "right doorway surround",
+   "says": "broken: surround split into detached strips, red backing seen through gaps, opening not dark; no handprints or painted stripes",
+   "score": 30
+  }
+ ],
+ "whole_sha": "d30417df594e567ba5ca81ecfd41046eafd4a89f35abf390e99c0c0539e127e3"
+}

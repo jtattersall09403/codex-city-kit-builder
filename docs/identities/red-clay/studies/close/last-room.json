@@ -1,0 +1,185 @@
+{
+ "leave": "the cave of daylight behind the figure, whose light is an effect of the game",
+ "study_sha": "0256207a868ad3c5fa765df584cb47435433440b5ccd519cde7827700bbe7384",
+ "renders": [
+  "mud-mouth-8.jpg"
+ ],
+ "renders_sha": [
+  "3b67aa58f25231594d644075332cefcb54ee99f131699fff6248972cb6db1903"
+ ],
+ "whole": {
+  "says": "Good scored cave skin, but the figure is soft and low-polygon beside the study's modelled toad, no roots, few offerings.",
+  "score": 60
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark vault with hanging roots",
+   "ours": [
+    0,
+    0,
+    2.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "faceted vault skin",
+   "says": "No hanging roots; overlapping translucent polygon patches show in the plaster.",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "vault, dark cavity behind the figure's head, roots, one eye",
+   "ours": [
+    2.6,
+    0.4,
+    5.2,
+    3
+   ],
+   "render": 1,
+   "there": "vault and left eye",
+   "says": "No roots or dark cavity behind the head; the eye is a smooth glossy insert in a ragged hole without the study's lids.",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "vault, root-hung cavity, other eye",
+   "ours": [
+    5.2,
+    0.6,
+    7.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "vault and right eye",
+   "says": "Eye is a flat amber slab with a jagged rim and no lids or rings; no root-hung cavity, so less depth.",
+   "score": 50
+  },
+  {
+   "square": "A4",
+   "shows": "lit scored vault",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "lit scored vault",
+   "says": "Near equal; softer relief and a stray brown triangle and patch seams.",
+   "score": 85
+  },
+  {
+   "square": "B1",
+   "shows": "wall with cracks, ledge with gourds and jars, lamp",
+   "ours": [
+    0,
+    3.6,
+    2.8,
+    7
+   ],
+   "render": 1,
+   "there": "wall, two pieces and a lamp on the ledge",
+   "says": "Wall is as worked; ledge goods are one pot and a black stick against a cluster of gourds and jars.",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "statue's side, arm and clawed hand; daylight gap behind",
+   "ours": [
+    3.4,
+    3.6,
+    5.8,
+    8
+   ],
+   "render": 1,
+   "there": "statue side and hand",
+   "says": "Arm and hand are a lumpy faceted mass with no separate fingers or elbow; skin is flat mossy smear with few cracks (the daylight gap is left out).",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "statue chest, mouth, hand on lap with offerings; ledge goods",
+   "ours": [
+    4.6,
+    3.4,
+    7,
+    8
+   ],
+   "render": 1,
+   "there": "statue chest and lap bowl",
+   "says": "Mouth is a plain groove, arm not separated from body, hand is a polygonal lump; lap holds an empty-looking dish instead of pot and offerings.",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "lit wall with scoring and cracks, ledge goods",
+   "ours": [
+    7,
+    3.4,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "lit wall and ledge",
+   "says": "Wall close to equal but with translucent triangle patches; goods are three like pots.",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "ledge edge with jars and lamp at the water",
+   "ours": [
+    0,
+    6.6,
+    2.6,
+    9.8
+   ],
+   "render": 1,
+   "there": "ledge with three pots and a lamp flame",
+   "says": "Pots are faceted and of one pattern, lamp is a bare flame with no dish; ledge edge has sharp polygons.",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "statue's left base in water with folds and moss",
+   "ours": [
+    3.2,
+    6.8,
+    5.2,
+    9
+   ],
+   "render": 1,
+   "there": "statue base",
+   "says": "A smooth polygonal boulder with a blurred moss tint; no folds, legs or carved creases.",
+   "score": 35
+  },
+  {
+   "square": "C3",
+   "shows": "statue's right base and lap rim",
+   "ours": [
+    5.4,
+    6.6,
+    7.2,
+    8.6
+   ],
+   "render": 1,
+   "there": "lap rim and right base",
+   "says": "Faceted blob with no fingers or carved lines; underside flat and floating-looking at the water.",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "water and reflections, a low rock lip",
+   "ours": [
+    7.6,
+    6,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "water and rock lip",
+   "says": "Only water, light and reflections: not counted.",
+   "score": null
+  }
+ ],
+ "whole_sha": "e7d8f287356c72774682d78b21ce5ced1df5b513219ae35838f887e62e190423"
+}

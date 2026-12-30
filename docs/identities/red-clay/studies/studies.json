@@ -6,10 +6,11 @@
   "picture": "mound-village.jpg",
   "price": 0,
   "take": "terraces that run into one another as one mass; stairs with kerbs between them; reed roofs that sag over the swelling fronts; a row of sooted kilns at the foot; smoke; trees close round",
-  "leave": "a door too low to walk through; the thatch of one house lying on the ground",
-  "against": "cities/show-red-clay/progress/pairs/mound-village.jpg",
+  "leave": "a door too low to walk through; the thatch of one house lying on the ground; the way its houses pile into one high mass: ours is a broad low hill by its plan; grass and wild plants on the ground, which the place lays",
+  "against": "docs/identities/red-clay/studies/close/potters-hill.jpg",
   "verdict": "short",
-  "says": "Rounds 1 to 3: facets and torn friezes; the skin is now laid by neighbourhood. Round 4: a porch stood before the best house; gone, with three limed stores in the hill's foot. Round 6: soot, ash, vents and half burned wood at the kilns, coils round every window. Ours is broader and lower than the study by its plan; no part of it has less form, wear or work in it."
+  "says": "C2 at 35: study richer: trodden clay, stair end, pots; ours arches are broken flat triangles with jagged polygon edges, the same jar three times over B1 at 45: study far richer: deep kerbed stair against a banded house with thatch and stacked jars; ours steps are bare smooth slabs, the banks faceted and blank B4 at 45: study richer: kilns with mouths, rims, soot and smoke, stair and house behind; ours domes are faceted blank shells with drawn lines, the backs mere lumps B3 at 60: study richer: ribbed bank, kerbed stairs, smoke, granary and door in clear depth; ours is a flat murky front with blank banks, half hidden by a kiln the whole at 62: study is one worked mass with terraces, kerbed stairs, soot and smoke; ours has bare faceted domes and banks, blank ground, no smoke to be seen and little wear A3 at 68: study richer: ribbed clay terrace, parapet posts and jars; ours roof and awning are thin flat slats, the awning hides the house, no terrace edge C1 at 68: study jars are stacked and varied with ridged bodies; ours repeat one painted pot and the bottle is a faceted smooth cone C3 at 68: mouths and props are good; study richer: brick arch ring, plinth, rough baked clay, coals; ours domes are smooth and faceted, the fire a flat orange panel A2 at 72: study richer: ragged clumped straw edges, depth under the eaves, smoke from the vents; ours has tiers of flat plank-like straight-edged slabs and no smoke B2 at 72: frieze and door are good; study richer: cracked relieved plaster, sagging shaggy thatch, deep openings, terraces and stairs round it; ours wall is flat",
+  "close": "close/potters-hill.json"
  },
  {
   "of": [
@@ -18,10 +19,11 @@
   "picture": "potters-house-inside.jpg",
   "price": 0,
   "take": "a continuous clay bench round the room at the height of the bed; niches at three heights; plaster laid in visible sweeps; two reed mats; a table of half-made pots; a shaft of light with smoke in it",
-  "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket",
-  "against": "cities/show-red-clay/progress/pairs/potters-house-inside.jpg",
+  "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket; the bed in this view: ours lies in an alcove at the left",
+  "against": "docs/identities/red-clay/studies/close/PotterHouse.jpg",
   "verdict": "short",
-  "says": "Short in rounds 1 to 4 for shards in the vault, one-size bunches and niches with no edge. Coils round the niches, bunches of six kinds that can be harvested, a bench with raw and fired ware. Its small ware on shelves is the game's own, laid by goods rows."
+  "says": "C3 at 10: study: two woven mats with bands, fringes, holes; ours a flat untextured slab, no weave, fringe or thickness A3 at 20: study has a smoke hole with a thick lip; ours has no opening at all, only flat ceiling B1 at 30: study: two stacked deep niches full of glazed ware; ours one empty faceted grey frame with red slivers poking through its sill C2 at 35: study: worn thick bench and fringed patterned mat; ours no mat here, bench front crumpled flat B2 at 40: study: finished bench with niches behind and worn banded wall; ours a lumpy slab with harsh crack lines, no niches behind it, no matting B4 at 40: study: bracketed plank shelf, varied knives, herbs, wheel and ware; ours tools are identical flat paddles floating on pegs, one brace only, a pale bone-like object in front A4 at 45: study: curved sweeps of laid plaster with form and depth; ours mottled flat texture, decals C4 at 45: study: heavy joinery, wheel, tools, sherds, bowls beneath; ours bare underneath, thin top, few things on it, no wheel the whole at 48: ours is emptier: bare floor, flat mats, no wheel or half-made pots, empty niche, no smoke hole, orange uniform light; rail and oven are the best parts A2 at 50: study: one deep smooth-lipped arch and layered skin; ours faceted jagged lip, shiny blown-out patch, flat two-colour paint C1 at 50: study: bench foot with fallen plaster showing earth, baskets with clay; ours bench meets floor with no wear layer, one crack patch A1 at 55: study richer: real relief, layered broken plaster, niche arches cut into the vault; ours flat, stamped cracks B3 at 55: study: rounded mouth with soot, live flame, niches, herbs, stores; ours faceted mouth and hard-edged triangular ledge, no soot, weak flat fire, short logs",
+  "close": "close/PotterHouse.json"
  },
  {
   "of": [
@@ -31,9 +33,10 @@
   "price": 0.066,
   "take": "fins thick at the foot and round at the head, two metres over the roof; log ends in a row under each roof edge; pale flood bands across the whole foot; plaster that has lost patches; an oven at each end; boats on the mud; swamp trees as high as the third floor",
   "leave": "the orange cast; barred windows with broken rims",
-  "against": "cities/show-red-clay/progress/pairs/lake-wall.jpg",
+  "against": "docs/identities/red-clay/studies/close/lake-wall.jpg",
   "verdict": "short",
-  "says": "Round 2: struts ended in air and the back was one bare face. Now balconies have a way out and a rail, every window a coil, the bridge a coping laid length by length, the back a roped stair, four limed stores and the lights of the stores over them."
+  "says": "B1 at 38: study far richer: brick-arched kiln with coals and smoke, stacked wood, pots, stair and thatched shed; ours is a smooth unlit lump with a soft mouth C1 at 45: study woodpile, lit kiln and pots on trodden mud; ours bare smooth sand and an unlit lump B4 at 65: study richer: canoe, traps, smoking oven with jars; ours has a plain blank cream sheet and no oven or boat here B2 at 70: study richer: hanging fish rack, a row of jars and boxes, deep broken window holes, patched plaster; ours wall foot has little on it and reads murky C2 at 72: baskets are well woven; study bank has trodden wet mud, box and jars, ours foot is a flat bare floor A4 at 80: study fin and wall end are rounded and stepped; ours is a plain flat-topped slab with one texture the whole at 80: building is close: fins, balconies, windows. Short: both ends have only dull unlit lumps for ovens with no smoke, fins and wall ends are flat-faced, plaster has few patches, the foot and bank are bare smooth sand B3 at 85: good depth and fittings; study has more plaster relief, patches, creeper and small gear at the foot A2 at 88: near equal; study fins are rounder and more modelled, ours are flat-faced blocks with cut tops A3 at 92: near equal; study wall has a few broken and patched places, ours wall head is plainer C4 at 92: a well made boat, as rich C3 at 93: equal in build and wear; post texture repeats in rings",
+  "close": "close/lake-wall.json"
  },
  {
   "of": [
@@ -42,10 +45,11 @@
   "picture": "mud-mouth.jpg",
   "price": 0.0574,
   "take": "one low back that falls to the water in four humps joined wall to wall; a mouth like an eye, wider than high, with a swollen brow and a wet red slick out of it; reed ribs showing inside the lip; grass and fern on the crown; the yard to one side only",
-  "leave": "the pebbles at the lip",
-  "against": "cities/show-red-clay/progress/pairs/mud-mouth.jpg",
+  "leave": "the pebbles at the lip; grass and wild plants on the ground, which the place lays",
+  "against": "docs/identities/red-clay/studies/close/mud-mouth.jpg",
   "verdict": "short",
-  "says": "Longest of the four. Round 2: a pit in a boulder. A swollen brow with ribs, then reed screens at its sides, a log way, smoke hoods on the mounds, a landing, and the broken dome in use as an eel smokehouse."
+  "says": "C3 at 15: no ruts, clods, mud or pool edge; flat tiled speckle C2 at 20: study ground has wet churned relief, red runoff channel, banks; ours is one flat speckled sand with no relief, wet or red stain; mat is a flat polygon B1 at 35: study far richer: clay runs, cracks, roots, moss and grass lip, wet lip; ours is angular low-poly facets with a smeared texture, nothing growing or poking out the whole at 45: study is one wet red-clay mass grown into the bank with a worn, littered yard; ours is a faceted shell on flat dry sand with scattered props, flat hides and fern tufts stuck on the roof B2 at 50: study has a soft rolled brow, glossy wet lip, deep room with goods; ours has a jagged polygon rim, no lip, flat paper-like screens, empty dark room B4 at 50: ours reads as a jagged red rock shelter, not a clay mound: faceted, stretched texture, no moss cap; wattle rail is thin and open B3 at 65: racks and hung herbs are good; hides are flat identical cut-outs with no hair, edge or lacing; no smoking clay fire ring or pots in this yard; fence flat; no mounds behind; bare flat ground",
+  "close": "close/mud-mouth.json"
  },
  {
   "of": [
@@ -55,9 +59,10 @@
   "price": 0.0626,
   "take": "ivy and fern in the joints of the stone; lit slits; a red cliff between the towers with white arches over it; a deep shaggy eave; trees on both sides",
   "leave": "the falling water as a model: the game has its own",
-  "against": "cities/show-red-clay/progress/pairs/stormhold-foot.jpg",
+  "against": "docs/identities/red-clay/studies/close/stormhold-foot.jpg",
   "verdict": "short",
-  "says": "Round 1 held already in the stone. The cliff was a shell of flat triangles until round 7: beds, joints and a rock sheet of its own. Timber edges on the earth stair. The fall is the game's own and is not counted."
+  "says": "C1 at 70: plinth is a smooth smeared brown block with no rock form or breaks; ground pale sandy and thin, plants broadleaf blades of one kind, no ferns C4 at 70: stall and pots equal; rock outcrop absent; ground bare pale sand between identical plant cards, little clumped grass C2 at 72: bank is smooth flat sand with no pebbles or wet edge; reeds are thin dark sticks, sparse; plinth smooth B1 at 80: thatch reads as flat plank-like rows with hard combed edges, no loose fringe or thickness; wall plaster smooth, missing flaking patches and stains B3 at 80: bridge and masonry equal; the gorge is a flat hazy grey recess with no depth or shadow and the rock is noisy, smeared and pale; no wet or spray treatment (water not counted) B2 at 83: ashlar equal; ivy is small tufts and a stuck-on bush, no trailing vines; windows unlit; thatch flatter; wall less worn C3 at 83: bridge and boat equal; reeds thin and wiry with no heads; bank walls straight smooth wedges; water flat the whole at 83: very close in layout and build; ours is paler and hazier, ground bare and sandy, plants uniform, thatch board-like, windows unlit B4 at 86: granary thatch is flat smooth board-like strips; awning lacks tassel fringe and sag; unlit windows A3 at 88: ours is as well built; study arches have moss and weathering and depth of several arches; ours clean grey, little growth A2 at 92: stonework and horns equal; windows are black blank slots with no glow, frame or depth A4 at 92: equal in form; windows dead black with no reveal or glow; no hanging growth on stone",
+  "close": "close/stormhold-foot.json"
  },
  {
   "of": [
@@ -67,9 +72,10 @@
   "price": 0.0688,
   "take": "dye splashed and run down the walls, hand prints in rows; bowls of loose colour in a line on the counter; skeins between the bunches on the pole; a vat sunk in the floor with a stained rim; niches of two boards; a counter with a stained front",
   "leave": "the size of the splashes: ours are fewer and lower",
-  "against": "cities/show-red-clay/progress/pairs/dye-shop.jpg",
+  "against": "docs/identities/red-clay/studies/close/DyeShop.jpg",
   "verdict": "short",
-  "says": "Short for a bare counter and shelves that stood out into the room. The boards lie in their niches with ware on them; prints, a vat in the floor, hanks of dyed yarn among the bunches."
+  "says": "C1 at 35: study: fringed split-reed mat and clear hand prints; ours no mat, dark bare floor, table with stretched wood grain C3 at 40: no baskets, no splashed floor, mat without weave or fringe, red polygon patch B1 at 45: study: two dug niches full of glazed ware; ours niches near empty, a smooth tube rim, a slat table hides the wall, sharp flat red splat B4 at 45: study niche has two shelves of pots and running drips; ours two tiny bowls, smooth tube rim, stencil splats and hand marks C2 at 45: counter mass good; drips and prints are flat hard-edged decals, red polygon patch for broken plaster, mat a flat flat-colour sheet C4 at 45: rack equal; the sunk vat with stained rim, stone basket, floor splashes and bucket are missing A3 at 55: study has smoke hole with thick lip; ours no hole, blown-out pale vault, flat cloth strips, leaf-card bunches B3 at 60: ours faceted hard-edged mouth and flat ledge slab, no cauldron, no mortar, weaker form the whole at 62: room, counter and pole read well; no vat or smoke hole, no coloured dye bowls, niches nearly empty, dye and patches look like flat decals, floor mats flat A2 at 70: ours hangs flat stiff cloth strips and card-like bundles against twisted hanks and root bundles; no smoke hole B2 at 75: alcove and lamp niche good; counter pots are pale lidded clones with no red, yellow or blue powder bowls; herbs smaller A4 at 80: relief near equal; a hard flat red painted band cuts the corner, white light streaks A1 at 85: close in relief and cracks; ours has no dye splashes, slightly flatter and more even",
+  "close": "close/DyeShop.json"
  },
  {
   "of": [
@@ -79,9 +85,10 @@
   "price": 0.0582,
   "take": "three belts of colour: dark run glaze to the waist, orange over it, soot over each opening; coil ridges in the vault; shelves of clay on stub props with rows of pots; bricks a hand thick round the hole, a heap of them at its foot; steps up to the next chamber; coals low in the wall",
   "leave": "the triangular patch in the vault, which it took from our own fault",
-  "against": "cities/show-red-clay/progress/pairs/kiln.jpg",
+  "against": "docs/identities/red-clay/studies/close/Kiln.jpg",
   "verdict": "short",
-  "says": "Three rounds of glaze looked like cloth; a scorched coiled wall took its place. Ware on its shelves one by one, a heap of wasters that lie and have thickness, bricks under the broken wall."
+  "says": "B1 at 15: study far richer: arch with stairs rising to another chamber, glaze runs, ledge, pots; ours shows no way up in this view B4 at 30: lantern is a faceted shell with a flat pentagon for flame, its rope shadow hard; study has a wet glazed wall, deep cracks, lamp on a clay ledge, pots A3 at 35: a fan of stretched, pleated triangles right over the hole, the worst fault in the room; study has a smooth sooted arch A4 at 40: lamp burns it out nearly white and flat; a broken-edged patch and a torn shelf-like sliver; study has deep relief and tone C4 at 40: study shelves are crowded with many forms; ours is half empty and the props are pale grooved wood-like, washed out by light A1 at 45: study far richer: deep arch through to the next chamber, soot gradient, scorched patches; ours has hard triangular texture seams and a flat smeared patch C3 at 45: study richer: grit, scattered small shards, fallen bricks, red coals; ours floor is a smooth skin with drawn cracks, no fallen bricks, no coals C2 at 50: study floor has grit, pebbles, small shards and worn step edges; ours steps and floor are smooth and dim A2 at 55: ridges are there but faint; hard-edged triangular seams and a repeated eye-shaped decal; study has soot, slag patches and colour change B2 at 55: pots and props are sound; study wall has thick wet run glaze with relief and gloss, ours is black and blank; one pot design repeated C1 at 55: study richer: bowls stacked, varied forms, worn clay; ours one painted pot over and over, shards are flat folded card with paint the whole at 55: the room reads well as a kiln with a bricked hole and shelves, but the vault has triangle seams and a pleated fan, no soot or run glaze, no arch and stairs, no coals, bare floor and half empty shelves of one pot B3 at 78: good; study bricks are thicker and irregular with a jagged broken edge and a heap; ours break is stepped square and the floor bricks lie as a flat sheet",
+  "close": "close/Kiln.json"
  },
  {
   "of": [
@@ -91,9 +98,10 @@
   "price": 0.0633,
   "take": "windows with a deep splayed sill to put a jar on; a painted band half a metre high all round, darker red ground; a bench bed along the lake side; lamp niches inside the bed niches; the hooded hearth closing the far end; peg rail with nets; the plasterer's board on the floor; a darker foot where the flood stood",
   "leave": "the metal pot chain",
-  "against": "cities/show-red-clay/progress/pairs/wall-room.jpg",
+  "against": "docs/identities/red-clay/studies/close/WallRoom.jpg",
   "verdict": "short",
-  "says": "Taken alone in round 6, with the street, as the barest. The frieze ran out of step along the bend and now goes round by angle; bedding made up on the bench, nets and rope on pegs, coils round the niches."
+  "says": "B1 at 30: Crude faceted opening, no splayed sill, no jar, no light through; blind is a flat slat panel. C3 at 30: One flat, fringeless mat; no plasterer's board, float, bucket or bowl; floor otherwise bare. C4 at 35: Mattress is a flat tan slab on poles, no blankets or pillow cloth; stretched texture and a box-like block on the pier; no bucket. A1 at 40: The window reveal is a faceted polygonal hole with a broken flap of faces at its head; study has a thick rounded splayed reveal with reed blind and daylight. B2 at 40: Ours has thin line nets, one rope and a few herbs, flat table; no hat, baskets, cushions, bowls or fish; far emptier. B4 at 40: A shallow niche with a grey stone-like rim, jagged broken faces at the sill; no tall bed niche with inner niche and no frieze over it. C2 at 40: Folded cloth reads as stacked card, no soft folds; no runner beside it, little light. A4 at 45: Frieze strips break into overlapping triangular patches with seams; soft, flat plaster beside the study's cracked, pitted wall. C1 at 45: Dark; mat and folds are hard flat slabs with no fringe; bench edge plain, no stained wall depth. B3 at 50: Hearth is a rough cone with a ragged hood edge; no pot, chain or shelf ware; bed niche beside it is a grey stone-textured slab; less fullness. the whole at 50: Good frieze and a continuous vault, but a much emptier room: faceted openings with grey stone-like surrounds, smeared plaster, broken frieze patches, few soft goods, bare floor. A3 at 55: Smeared texture, hard creases and a frieze broken into offset shards at the right. A2 at 60: Ours has stretched, smeared texture streaks and folds; less trowel grain and relief.",
+  "close": "close/WallRoom.json"
  },
  {
   "of": [
@@ -102,10 +110,11 @@
   "picture": "buried-street.jpg",
   "price": 0.0629,
   "take": "a street and not a tunnel: fronts of two colours, white over red, that stand upright with their own corners; pale round jambs a hand thick; beam ends; the print of reed in the vault; drifts of silt against each front; one shaft of day in the middle and one light at the far end",
-  "leave": "its height of two floors: ours has one and a half",
-  "against": "cities/show-red-clay/progress/pairs/buried-street.jpg",
+  "leave": "its height of two floors: ours has one and a half; the puddle, which is the game's own water",
+  "against": "docs/identities/red-clay/studies/close/BuriedStreet.jpg",
   "verdict": "short",
-  "says": "Taken alone in round 6. The plaster swirled because the sheet's line lay on the wall's face; the coils were inside out. Now thick coils at each door, plaster fallen in patches, shutters, lath bare in the vault, pots by the cold ovens."
+  "says": "C4 at 30: broken: surround split into detached strips, red backing seen through gaps, opening not dark; no handprints or painted stripes A2 at 35: no roof break, daylight or roots; pale rods hang as loose straight sticks; beams cross the air unsupported; vault smooth pink, wattle one small flat grid A4 at 45: shutter is planks floating flat on the face with no recess or frame and no break; plaster smooth, few cracks C1 at 45: hand marks are tiny flat decals, no painted bands; jagged polygon skirt at the wall foot; no jar B2 at 50: study has three house fronts with niche, painted dado, bench, jars; ours one narrow front, flat paint patches, shutters stuck on B3 at 50: end is a flat brick wall that reads as another material, no tunnel depth; post and brace lean unattached; door on right has open backfaces A1 at 55: ours is a flat two-tone patchwork with drawn-on cracks, no relief, hole or cobweb; beam ends are plain faceted cylinders A3 at 55: vault has no wattle; paint patches have hard straight edges, polygon seams; no round hole with depth here B1 at 55: large smooth featureless red face, shading only; no spalls, deep cracks or cobwebs C2 at 55: relief and cracks fair but one tiled tone, visible polygon patches; no bench, whole jars or wet edge (puddle not counted) C3 at 55: pots good; the door foot is broken: gaps under the surround, loose shards of mesh, no dark doorway the whole at 55: ours has the plan and colours but is flatter and brighter: paint patches with hard edges, broken door meshes, unsupported timbers, no roof light or clutter B4 at 65: arch and beams good; red patches are sharp-edged cut shapes, wall seam down the right, little relief",
+  "close": "close/BuriedStreet.json"
  },
  {
   "of": [
@@ -115,9 +124,10 @@
   "price": 0.0662,
   "take": "cracked dry mud round the fire and wet shine beyond it; a hearth like a pot with its own thick rim; a pot on a bent pole; things hung on root pegs in a row; a rack of bows standing in mud; a mat with a hide",
   "leave": "the facets of the vault, which it took from our own fault; the bearskin",
-  "against": "cities/show-red-clay/progress/pairs/burrow.jpg",
+  "against": "docs/identities/red-clay/studies/close/burrow.jpg",
   "verdict": "short",
-  "says": "Hearth: ribs that ended in mid wall now stand on the floor as whole bows; a floor of its own earth; a pit with a rim and charred wood. Last room: the toad has a skin fine enough for fingers, lids and eyes of amber glaze."
+  "says": "C1 at 30: A smooth slab with vertical streaked texture, no reeds, no thickness of weave (the bearskin is not counted). B2 at 35: A faceted drum with stretched streak texture and no lid or weave, against a tightly woven lidded basket. C3 at 55: Bowl blows out white with straight plain sticks and no embers or ash; polygonal rim and foot; no cracked apron of clay round it. B4 at 70: Bunches are flat cut-out cards of one form; no gourds, skins or pots; one plain untextured bottle and a blobby bone. C2 at 70: Floor is flat and even: no claw scoring, little cracked relief. C4 at 80: Ledge is made; the bottle and the bone are plain smooth blobs against a worked shell bowl and small bones. the whole at 80: A well built rib-vaulted room, fuller in structure; weaker in its small goods, straw things, fire bowl and floor. B3 at 85: Niche holds one oversized pale bone instead of gourds; pot is faceted; otherwise as full.",
+  "close": "close/burrow.json"
  },
  {
   "of": [
@@ -126,10 +136,11 @@
   "picture": "last-room.jpg",
   "price": 0.0617,
   "take": "the figure: a toad with a wide mouth that smiles, heavy lids, folded arms, hands on its knees, a lap that holds gifts; tide lines and moss to its belly; lamps on the ledges mirrored in green water; a gap with daylight behind it",
-  "leave": "nothing",
-  "against": "cities/show-red-clay/progress/pairs/last-room.jpg",
+  "leave": "the cave of daylight behind the figure, whose light is an effect of the game",
+  "against": "docs/identities/red-clay/studies/close/last-room.jpg",
   "verdict": "short",
-  "says": "Hearth: ribs that ended in mid wall now stand on the floor as whole bows; a floor of its own earth; a pit with a rim and charred wood. Last room: the toad has a skin fine enough for fingers, lids and eyes of amber glaze."
+  "says": "C2 at 35: A smooth polygonal boulder with a blurred moss tint; no folds, legs or carved creases. C3 at 35: Faceted blob with no fingers or carved lines; underside flat and floating-looking at the water. B2 at 40: Arm and hand are a lumpy faceted mass with no separate fingers or elbow; skin is flat mossy smear with few cracks (the daylight gap is left out). B3 at 40: Mouth is a plain groove, arm not separated from body, hand is a polygonal lump; lap holds an empty-looking dish instead of pot and offerings. A3 at 50: Eye is a flat amber slab with a jagged rim and no lids or rings; no root-hung cavity, so less depth. A2 at 55: No roots or dark cavity behind the head; the eye is a smooth glossy insert in a ragged hole without the study's lids. A1 at 60: No hanging roots; overlapping translucent polygon patches show in the plaster. the whole at 60: Good scored cave skin, but the figure is soft and low-polygon beside the study's modelled toad, no roots, few offerings. C1 at 65: Pots are faceted and of one pattern, lamp is a bare flame with no dish; ledge edge has sharp polygons. B1 at 75: Wall is as worked; ledge goods are one pot and a black stick against a cluster of gourds and jars. A4 at 85: Near equal; softer relief and a stray brown triangle and patch seams. B4 at 85: Wall close to equal but with translucent triangle patches; goods are three like pots.",
+  "close": "close/last-room.json"
  },
  {
   "of": [
@@ -150,7 +161,7 @@
   "picture": "stone-hall.jpg",
   "price": 0.0564,
   "take": "round stone piers with stepped heads; dark plaster between them over a carved band; a coffered ceiling; a hearth with a curved hood; a shrine niche with a red cloth; coloured lanterns at several heights; a low table on a rug; a screen before the bed",
-  "leave": "the scarabs on the hanging",
+  "leave": "the scarabs on the hanging; crystals, helmet, shield and scales: things of the game that whoever lives there brings",
   "against": "cities/show-red-clay/progress/pairs/stone-hall.jpg",
   "verdict": "short",
   "says": "Round piers, carved bands, a hood and a shrine since round 3. In round 6 its ceiling showed stone between the boards; cured. The study has more goods on its tables; those are goods rows."

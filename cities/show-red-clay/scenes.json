@@ -34,16 +34,16 @@
     {
      "name": "from the road",
      "eye": [
-      2.2,
-      -29.5,
-      2.3
+      5.5,
+      -32.5,
+      7.2
      ],
      "look": [
-      1.6,
-      0,
-      3.2
+      -0.6,
+      -1.5,
+      2.4
      ],
-     "lens": 22
+     "lens": 24
     },
     {
      "name": "from the pools",
@@ -98,9 +98,9 @@
      "look": [
       0.4,
       2.2,
-      1.05
+      1.4
      ],
-     "lens": 18
+     "lens": 16
     },
     {
      "name": "inside, from the door of the dyers' shop",
@@ -113,24 +113,24 @@
      "look": [
       -0.2,
       2.4,
-      0.95
+      1.2999999999999998
      ],
-     "lens": 17
+     "lens": 16
     },
     {
      "name": "the broken wall in the kiln",
      "room": "Kiln",
      "eye": [
-      -1.6,
-      9.0,
-      3.7
+      -1.55,
+      8.9,
+      3.75
      ],
      "look": [
-      3.6,
-      10.8,
-      3.0
+      2.2,
+      11.9,
+      3.05
      ],
-     "lens": 20
+     "lens": 16
     },
     {
      "name": "the root pool",
@@ -424,14 +424,14 @@
     {
      "name": "before the mouth",
      "eye": [
-      209.6,
-      -15.4,
-      1.8
+      210.6,
+      -17.6,
+      2.9
      ],
      "look": [
-      200.6,
-      -1.5,
-      0.7
+      201.4,
+      -3.0,
+      0.5
      ],
      "lens": 24
     },
@@ -673,16 +673,16 @@
      "name": "inside, from the door",
      "room": "StoneHall",
      "eye": [
-      0.2,
+      1.7,
       -3.1,
       1.7
      ],
      "look": [
-      -0.6,
-      2.6,
-      1.3
+      -1.2,
+      2.8,
+      1.45
      ],
-     "lens": 18
+     "lens": 16
     },
     {
      "name": "the merchant's counter",

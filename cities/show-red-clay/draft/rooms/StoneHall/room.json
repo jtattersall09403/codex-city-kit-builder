@@ -7,9 +7,9 @@
  "about": "A square hall of dressed stone, two hundred years older than the family in it. The merchant sells armour from over the border, and the ashes of the family stand by the door.",
  "ambient": {
   "up": [
-   0.07083333333333335,
-   0.07083333333333335,
-   0.07083333333333335
+   0.045833333333333344,
+   0.045833333333333344,
+   0.045833333333333344
   ],
   "down": [
    0.03,
@@ -101,7 +101,7 @@
   ],
   "hi": [
    4.991,
-   4.128,
+   4.129,
    3.75
   ]
  },
@@ -346,10 +346,10 @@
    "role": "store",
    "id": "stand",
    "position": [
-    -2.4,
-    2.9,
+    -1.55,
+    -3.12,
     0.0,
-    3.1416
+    0.0
    ],
    "extent": [
     0.665,
@@ -362,47 +362,15 @@
    "role": "store",
    "id": "stand-2",
    "position": [
-    2.3,
-    3.0,
+    1.55,
+    -3.12,
     0.0,
-    3.1416
+    0.0
    ],
    "extent": [
     0.665,
     0.486,
     1.652
-   ],
-   "built": false
-  },
-  {
-   "role": "floor",
-   "id": "rug-spot",
-   "position": [
-    0.4,
-    -1.5,
-    0.0,
-    1.5708
-   ],
-   "extent": [
-    2.049,
-    2.757,
-    0.049
-   ],
-   "built": false
-  },
-  {
-   "role": "floor",
-   "id": "rug-2",
-   "position": [
-    2.3,
-    1.95,
-    0.0,
-    0.0
-   ],
-   "extent": [
-    1.429,
-    2.112,
-    0.014
    ],
    "built": false
   },
@@ -485,6 +453,86 @@
     0.71
    ],
    "built": false
+  },
+  {
+   "role": "store",
+   "id": "s6",
+   "position": [
+    -4.2,
+    -1.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s7",
+   "position": [
+    -3.95,
+    -2.75,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s8",
+   "position": [
+    4.3,
+    -0.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s9",
+   "position": [
+    3.85,
+    -2.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "screen",
+   "position": [
+    2.62,
+    -0.02,
+    0.0,
+    0
+   ],
+   "extent": [
+    1.75,
+    0.42,
+    1.8
+   ],
+   "built": true
   }
  ],
  "spots": [],
@@ -684,6 +732,20 @@
    "section": "red-clay/StoneHall"
   },
   {
+   "id": "red-clay/StoneHall/StoneHallThings",
+   "mesh": "ARGRcStoneHallThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/StoneHall"
+  },
+  {
    "id": "red-clay/hall/in",
    "mesh": "ARGRcLeaf",
    "type": "DOOR",
@@ -696,11 +758,26 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "red-clay/StoneHall"
+  },
+  {
+   "id": "red-clay/StoneHall/take-0",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.457,
+    3.587,
+    0.983
+   ],
+   "yaw": -1.3357,
+   "scale": 0.831,
+   "section": "red-clay/StoneHall",
+   "item": "red-clay-mound:jar-green"
   }
  ],
  "cost": {
-  "triangles": 34123,
-  "draws": 12,
-  "solids": 292
+  "triangles": 45420,
+  "draws": 15,
+  "solids": 298
  }
 }

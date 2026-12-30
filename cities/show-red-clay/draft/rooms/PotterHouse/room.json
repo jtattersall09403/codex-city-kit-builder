@@ -105,7 +105,7 @@
    -0.2
   ],
   "hi": [
-   4.127,
+   4.129,
    7.4,
    4.744
   ]
@@ -445,20 +445,20 @@
    "built": false
   },
   {
-   "role": "floor",
-   "id": "rug-spot",
+   "role": "store",
+   "id": "slip-bucket",
    "position": [
-    0.35,
-    -0.95,
-    0.0,
-    0
+    0.62,
+    -2.2,
+    0,
+    0.4
    ],
    "extent": [
-    2.02,
-    1.061,
-    0.014
+    0.34,
+    0.34,
+    0.6
    ],
-   "built": false
+   "built": true
   },
   {
    "role": "table",
@@ -621,6 +621,22 @@
    "built": false
   },
   {
+   "role": "store",
+   "id": "x0-6",
+   "position": [
+    -2.939,
+    1.766,
+    0,
+    4.1713
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
    "role": "berth",
    "id": "x1-0",
    "position": [
@@ -769,6 +785,20 @@
    "section": "red-clay/PotterHouse"
   },
   {
+   "id": "red-clay/PotterHouse/PotterHouseThings",
+   "mesh": "ARGRcPotterHouseThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/PotterHouse"
+  },
+  {
    "id": "red-clay/potter/in",
    "mesh": "ARGRcLeaf",
    "type": "DOOR",
@@ -784,7 +814,7 @@
   },
   {
    "id": "red-clay/PotterHouse/take-0",
-   "mesh": "ARGRcBowl",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -793,13 +823,13 @@
     1.479
    ],
    "yaw": -2.6522,
-   "scale": 0.741,
+   "scale": 0.77,
    "section": "red-clay/PotterHouse",
-   "item": "red-clay-mound:bowl"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/PotterHouse/take-1",
-   "mesh": "ARGRcBowl",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -808,9 +838,9 @@
     1.479
    ],
    "yaw": -5.0867,
-   "scale": 0.749,
+   "scale": 0.778,
    "section": "red-clay/PotterHouse",
-   "item": "red-clay-mound:bowl"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/PotterHouse/take-2",
@@ -829,7 +859,7 @@
   },
   {
    "id": "red-clay/PotterHouse/take-3",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -838,13 +868,13 @@
     1.404
    ],
    "yaw": -2.8699,
-   "scale": 0.809,
+   "scale": 0.931,
    "section": "red-clay/PotterHouse",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/PotterHouse/take-4",
-   "mesh": "ARGRcBowl",
+   "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -855,7 +885,7 @@
    "yaw": -1.4009,
    "scale": 0.72,
    "section": "red-clay/PotterHouse",
-   "item": "red-clay-mound:bowl"
+   "item": "red-clay-mound:bowl-plain"
   },
   {
    "id": "red-clay/PotterHouse/take-5",
@@ -904,7 +934,7 @@
   },
   {
    "id": "red-clay/PotterHouse/take-8",
-   "mesh": "ARGRcBowl",
+   "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -915,7 +945,7 @@
    "yaw": -1.9858,
    "scale": 0.72,
    "section": "red-clay/PotterHouse",
-   "item": "red-clay-mound:bowl"
+   "item": "red-clay-mound:bowl-plain"
   },
   {
    "id": "red-clay/PotterHouse/take-9",
@@ -1246,11 +1276,251 @@
    "scale": 0.749,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-31",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.602,
+    3.003,
+    1.023
+   ],
+   "yaw": -5.6919,
+   "scale": 1.062,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-32",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.38,
+    3.178,
+    1.023
+   ],
+   "yaw": -2.4552,
+   "scale": 0.872,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-33",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.696,
+    -1.447,
+    1.553
+   ],
+   "yaw": -0.5515,
+   "scale": 0.827,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-34",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.629,
+    -1.67,
+    1.553
+   ],
+   "yaw": -0.3309,
+   "scale": 0.982,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-35",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.827,
+    -2.585,
+    0.523
+   ],
+   "yaw": -0.485,
+   "scale": 0.904,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-36",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.965,
+    -2.423,
+    0.523
+   ],
+   "yaw": -1.0472,
+   "scale": 0.856,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-37",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.246,
+    6.985,
+    1.003
+   ],
+   "yaw": -1.7148,
+   "scale": 1.011,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-38",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.397,
+    6.871,
+    1.003
+   ],
+   "yaw": -0.2717,
+   "scale": 0.858,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-39",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.577,
+    6.791,
+    1.003
+   ],
+   "yaw": -2.6097,
+   "scale": 0.955,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-40",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.826,
+    6.693,
+    1.003
+   ],
+   "yaw": -2.3544,
+   "scale": 1.043,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-41",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.363,
+    6.353,
+    0.903
+   ],
+   "yaw": -2.247,
+   "scale": 0.844,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-42",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.149,
+    6.536,
+    0.903
+   ],
+   "yaw": -1.9798,
+   "scale": 0.948,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-43",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.925,
+    6.666,
+    0.903
+   ],
+   "yaw": -0.0534,
+   "scale": 0.739,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-44",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.757,
+    1.29,
+    1.003
+   ],
+   "yaw": -1.3512,
+   "scale": 1.043,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-45",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.803,
+    1.031,
+    1.003
+   ],
+   "yaw": -4.9274,
+   "scale": 1.034,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-46",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    2.387,
+    4.32,
+    1.623
+   ],
+   "yaw": -4.7313,
+   "scale": 1.075,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:jar-green"
   }
  ],
  "cost": {
-  "triangles": 29364,
-  "draws": 13,
-  "solids": 897
+  "triangles": 40518,
+  "draws": 18,
+  "solids": 909
  }
 }

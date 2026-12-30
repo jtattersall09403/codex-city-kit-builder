@@ -1,0 +1,185 @@
+{
+ "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket; the bed in this view: ours lies in an alcove at the left",
+ "study_sha": "bd809f4890c375ce32134730424eaf8b5cb9e4b0530a93722e03adad7896120e",
+ "renders": [
+  "potters-hill-5.jpg"
+ ],
+ "renders_sha": [
+  "41f9ec598b9c03e4a56824082e4dbe70c1b128f8edfbc994621c7ac07d4b1803"
+ ],
+ "whole": {
+  "says": "ours is emptier: bare floor, flat mats, no wheel or half-made pots, empty niche, no smoke hole, orange uniform light; rail and oven are the best parts",
+  "score": 48
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked plaster vault laid in sweeps, patched and flaking, over the arched heads of two niches",
+   "ours": [
+    0,
+    0,
+    3,
+    2.6
+   ],
+   "render": 1,
+   "there": "ochre vault with drawn-on crack and patch texture, herb rail",
+   "says": "study richer: real relief, layered broken plaster, niche arches cut into the vault; ours flat, stamped cracks",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "plaster vault with layered broken skin over the deep arch of the bed alcove, smoke hole lip",
+   "ours": [
+    3.2,
+    2.2,
+    6.2,
+    4.4
+   ],
+   "render": 1,
+   "there": "alcove arch with lantern and two small niches",
+   "says": "study: one deep smooth-lipped arch and layered skin; ours faceted jagged lip, shiny blown-out patch, flat two-colour paint",
+   "score": 50
+  },
+  {
+   "square": "A3",
+   "shows": "smoke hole with a thick broken rim, light shaft with smoke, vault around it",
+   "ours": [
+    3.5,
+    0,
+    6.5,
+    1.6
+   ],
+   "render": 1,
+   "there": "plain ochre ceiling; no smoke hole",
+   "says": "study has a smoke hole with a thick lip; ours has no opening at all, only flat ceiling",
+   "score": 20
+  },
+  {
+   "square": "A4",
+   "shows": "long curved sweeps of plaster laid by hand, with cracks; herb rail end",
+   "ours": [
+    7,
+    0,
+    10,
+    2.5
+   ],
+   "render": 1,
+   "there": "flat ochre vault with crack decals, rail end",
+   "says": "study: curved sweeps of laid plaster with form and depth; ours mottled flat texture, decals",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "two deep stacked niches with rounded lips holding jugs and bowls, painted bands",
+   "ours": [
+    2.1,
+    3.6,
+    3.2,
+    5.3
+   ],
+   "render": 1,
+   "there": "one empty grey coiled niche",
+   "says": "study: two stacked deep niches full of glazed ware; ours one empty faceted grey frame with red slivers poking through its sill",
+   "score": 30
+  },
+  {
+   "square": "B2",
+   "shows": "clay bed bench with mat and cloth, small arched niches with jars, banded wall",
+   "ours": [
+    1.8,
+    5.4,
+    3.6,
+    7.1
+   ],
+   "render": 1,
+   "there": "low red bench, pot, basket, cauldron",
+   "says": "study: finished bench with niches behind and worn banded wall; ours a lumpy slab with harsh crack lines, no niches behind it, no matting",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "domed clay oven with soot and live fire, wood store, niches with pots, herbs, sack, crate, bucket",
+   "ours": [
+    5.9,
+    2.6,
+    8.1,
+    7.3
+   ],
+   "render": 1,
+   "there": "clay oven with logs",
+   "says": "study: rounded mouth with soot, live flame, niches, herbs, stores; ours faceted mouth and hard-edged triangular ledge, no soot, weak flat fire, short logs",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "timber shelf on brackets with pots, knife rail, herbs, potter's wheel and ware",
+   "ours": [
+    8.2,
+    4,
+    10,
+    6
+   ],
+   "render": 1,
+   "there": "shelf of painted bowls, four identical stick tools",
+   "says": "study: bracketed plank shelf, varied knives, herbs, wheel and ware; ours tools are identical flat paddles floating on pegs, one brace only, a pale bone-like object in front",
+   "score": 40
+  },
+  {
+   "square": "C1",
+   "shows": "bench foot with plaster fallen to show earth, wicker basket of clay, crate, herb bunches",
+   "ours": [
+    1.6,
+    5.8,
+    3.6,
+    7.3
+   ],
+   "render": 1,
+   "there": "bench foot, pot, basket, stool",
+   "says": "study: bench foot with fallen plaster showing earth, baskets with clay; ours bench meets floor with no wear layer, one crack patch",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "thick bench front with worn base, shallow basket, patterned reed mat with fringe",
+   "ours": [
+    1.8,
+    5.6,
+    3.7,
+    7.2
+   ],
+   "render": 1,
+   "there": "bench front and floor; no mat",
+   "says": "study: worn thick bench and fringed patterned mat; ours no mat here, bench front crumpled flat",
+   "score": 35
+  },
+  {
+   "square": "C3",
+   "shows": "two woven reed mats with patterned bands, fringes and wear; firewood stack",
+   "ours": [
+    3.5,
+    8.8,
+    7.7,
+    10
+   ],
+   "render": 1,
+   "there": "one flat orange rectangle with a green stripe",
+   "says": "study: two woven mats with bands, fringes, holes; ours a flat untextured slab, no weave, fringe or thickness",
+   "score": 10
+  },
+  {
+   "square": "C4",
+   "shows": "heavy plank worktable with wheel, tools, pots, bowl and bucket beneath",
+   "ours": [
+    8.1,
+    5.8,
+    10,
+    9.5
+   ],
+   "render": 1,
+   "there": "pole-leg slat table and stool",
+   "says": "study: heavy joinery, wheel, tools, sherds, bowls beneath; ours bare underneath, thin top, few things on it, no wheel",
+   "score": 45
+  }
+ ],
+ "whole_sha": "649cc89a3c89f3cd55152160c3f76aeb2c9baf7f4ea19eb500f6810f15f510f8"
+}

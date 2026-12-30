@@ -48,8 +48,9 @@ def pot_rack(l=2.6, boards=3, seed=0, full=.8):
 
 def small_pot(r, h, seed=0, raw=False):
     """A small pot: painted and fired, or raw off the wheel. What lies about in a room is laid by takes.pot, never cast in."""
-    m, g = Mesh(), np.random.default_rng(seed); b, k = g.uniform(.35, .6), g.uniform(.45, .85); v0, v1 = SHELF.rows[['ware0', 'ware1'][int(g.random() < .25)]]; prof = [(r*.55, 0), (r*.88, h*.2), (r, h*b), (r*k, h*.86), (r*(k+.14), h), (r*(k-.04), h*.98), (r*k*.7, h*.7)]
-    P = np.array([[(q*math.cos(a), q*math.sin(a), z) for a in np.linspace(0, math.tau, 9)] for q, z in prof]); UV = np.stack(np.broadcast_arrays(np.linspace(0, 1, 9)[None]*round(max(1, r*8)), (1-(v1+(v0-v1)*np.array([0, .2, b, .85, .97, .97, .3])*.94-.0))[:, None]), -1); m.grid(RED if raw else GOODS_, P, UV*(.3 if raw else 1.), np.repeat(np.array([.7, .95, 1, .95, .9, .4, .12])[:, None], 9, 1)); return m
+    from living import loft
+    m, g = Mesh(), np.random.default_rng(seed); b, k = g.uniform(.35, .6), g.uniform(.45, .85); v0, v1 = SHELF.rows[['ware0', 'ware1'][int(g.random() < .25)]]; prof = loft([(r*.55, 0), (r*.88, h*.2), (r, h*b), (r*k, h*.86), (r*(k+.14), h), (r*(k-.04), h*.98), (r*k*.7, h*.7)], 3); t = np.linspace(0, 6, len(prof)); f = lambda *v: np.interp(t, range(7), v); n = 17
+    P = np.array([[(q*math.cos(a), q*math.sin(a), z) for a in np.linspace(0, math.tau, n)] for q, z in prof]); UV = np.stack(np.broadcast_arrays(np.linspace(0, 1, n)[None]*round(max(1, r*8)), (1-(v1+(v0-v1)*f(0, .2, b, .85, .97, .97, .3)*.94))[:, None]), -1); m.grid(RED if raw else GOODS_, P, UV*(.3 if raw else 1.), np.repeat(f(.6, .92, 1, .95, .92, .4, .12)[:, None], n, 1), True); return m
 
 
 def pool(s, c, r, z, colour, wall=.55, seed=0, thick=.28):
@@ -82,8 +83,8 @@ def shards(r=2.6, high=.7, n=150, seed=0, mat=GOODS_):
     """A heap of wasters: broken pots, curved as they were, thrown where the last lot was thrown."""
     m, g = Mesh(), np.random.default_rng(seed); D = np.array([(q*math.cos(a), q*math.sin(a), high*(1-(q/r)**2)-.03) for q in np.linspace(.01, 1, 5)*r for a in np.linspace(0, math.tau, 15)]).reshape(5, 15, 3); D[..., 2] += .06*np.sin(D[..., 0]*4)*np.cos(D[..., 1]*3.4)*(D[..., 2] > 0); m.grid(TROD, D[:, ::-1], D[:, ::-1, :2]/4, .7)
     for _ in range(round(n*1.5)):
-        q, a = r*math.sqrt(g.random())*1.12, g.uniform(0, math.tau); c = np.array([q*math.cos(a), q*math.sin(a), max(0, high*(1-(q/r)**2))+.03]); R = g.uniform(.08, .17); t0, dt, h = g.uniform(0, 6), g.uniform(.9, 1.9), g.uniform(.07, .16); T = np.linspace(t0, t0+dt, 6); Z = np.array([0, .5, 1])*h; P = np.array([[(R*(1+.15*math.sin(z/h*2.6))*math.cos(t), R*math.sin(t), z+(.04*math.sin(9*t) if z == h else 0)) for t in T] for z in Z]); P = P-P.mean((0, 1)); M = spin(g.uniform(0, 6)) @ __import__('stock').pitch(math.pi/2+g.normal()*.32) @ spin(g.uniform(0, 6)); P = P @ M.T+c; v0, v1 = SHELF.rows[['ware0', 'ware1'][int(g.random() < .3)]]; UV = np.stack(np.broadcast_arrays(np.linspace(0, .3, 6)[None]+g.random(), (1-(v0+(v1-v0)*np.linspace(.1, .9, 3)))[:, None]), -1); k = g.uniform(.6, 1.)
-        N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)); N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]; P[..., 2] -= max(0, P[..., 2].min()-max(0, high*(1-min(1, q/r)**2))+.01); Q = P-N*.022; m.grid(mat, P, UV, k); m.grid(RED, Q, UV*.3, k*.8, back=True)
+        q, a = r*math.sqrt(g.random())*1.12, g.uniform(0, math.tau); c = np.array([q*math.cos(a), q*math.sin(a), max(0, high*(1-(q/r)**2))+.03]); R = g.uniform(.08, .17); t0, dt, h = g.uniform(0, 6), g.uniform(.9, 1.9), g.uniform(.07, .16); T = np.linspace(t0, t0+dt, 6); Z = np.array([0, .5, 1])*h; P = np.array([[(R*(1+.28*math.sin(z/h*2.8))*math.cos(t), R*(1+.28*math.sin(z/h*2.8))*math.sin(t), z+(.35*h*math.sin(5*t+t0) if z == h else -.3*h*math.sin(4*t+t0) if z == 0 else 0)) for t in T] for z in Z]); P = P-P.mean((0, 1)); M = spin(g.uniform(0, 6)) @ __import__('stock').pitch(math.pi/2+g.normal()*.32) @ spin(g.uniform(0, 6)); P = P @ M.T+c; v0, v1 = SHELF.rows[['ware0', 'ware1'][int(g.random() < .3)]]; UV = np.stack(np.broadcast_arrays(np.linspace(0, .3, 6)[None]+g.random(), (1-(v0+(v1-v0)*np.linspace(.1, .9, 3)))[:, None]), -1); k = g.uniform(.6, 1.)
+        N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)); N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]; P[..., 2] -= max(0, P[..., 2].min()-max(0, high*(1-min(1, q/r)**2))+.01); Q = P-N*.015; m.grid(mat if g.random() < .4 else 'RcCoil', P, UV, k); m.grid(RED, Q, UV*.3, k*.8, back=True)
         for e, i in ((np.s_[0, :], 0), (np.s_[-1, :], 1), (np.s_[:, 0], 1), (np.s_[:, -1], 0)): X = np.stack((P[e], Q[e])[::1 if i else -1]); m.grid(RED, X, np.stack(np.broadcast_arrays(np.linspace(0, .1, X.shape[1])[None], np.array([0, .01])[:, None]), -1), k*.9)          # the broken edge, raw clay
     m.hull([(q*r*math.cos(a), q*r*math.sin(a), z) for a in np.linspace(0, math.tau, 10)[:-1] for q, z in ((1., 0.), (.45, high*.8))]+[(0, 0, high)]); return m
 
@@ -110,17 +111,19 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
     for sg in (-1, 1):
         b.add(egg(.40, .37*sg, 2.05, .27, .26, .26), k=.08); b.add(clay.limb([p(-.10, .70*sg, .34), p(.42, .74*sg, .42), p(.78, .62*sg, .34)], np.array([.40, .37, .28])*k), k=.10); b.add(clay.limb([p(.66, .64*sg, .16), p(1.06, .56*sg, .06)], np.array([.24, .15])*k), k=.10)
         for j in (-1, 0, 1): b.add(clay.limb([p(.96, (.56+.10*j)*sg, .07), p(1.20, (.56+.17*j)*sg, .04)], np.array([.075, .05])*k), k=.04)
-        b.add(clay.limb([p(-.02, .56*sg, 1.30), p(.12, .84*sg, .98), p(.52, .66*sg, .84), p(.72, .44*sg, .76)], np.array([.20, .18, .14, .11])*k, .10), k=.10)
+        b.add(clay.limb([p(-.02, .56*sg, 1.30), p(.12, .84*sg, .98), p(.52, .66*sg, .84), p(.72, .44*sg, .76)], np.array([.20, .18, .15, .12])*k, .10), k=.045)
         for j in range(4): b.add(clay.limb([p(.70, (.46-.05*j)*sg, .77), p(.90-.02*j, (.52-.12*j)*sg, .70-.02*j), p(.98-.03*j, (.54-.13*j)*sg, .60-.02*j)], np.array([.085, .072, .055])*k), k=.03)
-        b.cut(egg(.72, .38*sg, 2.00, .22, .22, .125), k=.02); b.add(egg(.46, .37*sg, 2.13, .23, .235, .105), k=.02); b.add(egg(.47, .37*sg, 1.90, .21, .215, .075), k=.02)
+        b.cut(egg(.72, .38*sg, 2.00, .22, .22, .125), k=.02); b.add(egg(.46, .37*sg, 2.13, .23, .235, .105), k=.02); b.add(egg(.47, .37*sg, 1.90, .21, .215, .085), k=.02); [b.cut(clay.limb([p(.16+.02*i, (.60+.02*i)*sg, 1.92-.10*i), p(.42+.02*i, (.60+.015*i)*sg, 1.99-.10*i), p(.60, .50*sg, 1.86-.10*i)], .013*k, .0), k=.018) for i in range(2)]
         b.cut(egg(.66, .10*sg, 1.80, .05, .03, .03), k=.03)
     A = np.linspace(-1, 1, 15); b.cut(clay.limb([p(.10+.70*math.sqrt(max(0, 1-(t*.99)**2))*1.0, .74*t, 1.63+.09*t*t) for t in A], .032*k, .0), k=.04); b.add(clay.limb([p(.13+.68*math.sqrt(max(0, 1-(t*.98)**2)), .725*t, 1.55+.09*t*t) for t in A], .050*k, .0), k=.05)
     b.add(egg(.56, 0, .52, .34, .44, .16), k=.10); b.cut(egg(.58, 0, .66, .26, .34, .14), k=.05)
+    for i, (f_, z_, r_) in enumerate(((.53, 1.30, .034), (.62, 1.08, .030))): b.cut(clay.limb([p(f_*math.cos(t*.9)-.02, .56*math.sin(t*.9)*(1-.08*i), z_-.05*math.cos(t*2)) for t in np.linspace(-1.1, 1.1, 9)], r_*k, .0), k=.05)          # the folds under its chin and across its belly
+    for sg in (-1, 1): [b.cut(clay.limb([p(.05+.16*j, (1.00-.02*j)*sg, .30), p(.30+.14*j, (.98-.03*j)*sg, .62), p(.60+.08*j, (.80-.02*j)*sg, .70)], .018*k, .0), k=.04) for j in range(3)]
     for i in range(16): t = -.8+1.6*(i % 8)/7; h = 1.98+.10*(i//8); b.add(egg(-.12-.16*(i//8)+.10*(1-t*t), .52*t, h-.16*t*t, .06, .05, .04), k=.03)
     for sg in (-1, 1):          # eyes of amber glaze with a level slit, set in under the lids
         A, B = np.linspace(0, math.tau, 17), np.linspace(-math.pi/2, math.pi/2, 9); ball = lambda r, h, e, l: np.array([[p(.50, .37*sg, 2.02)+(o*(r*math.cos(b_)*math.cos(a_)+e)+v*(l*math.cos(b_)*math.sin(a_))+np.array([0, 0, h*math.sin(b_)]))*k for a_ in A] for b_ in B]); UV = np.stack(np.broadcast_arrays((A/math.tau)[None]*.4, np.linspace(0, .2, 9)[:, None]), -1)
-        s.m.grid('RcGlaze', ball(.180, .172, 0., .180), UV, np.array([.40, .235, .075]), True); s.m.grid('RcGlaze', ball(.05, .040, .138, .095), UV, np.array([.03, .026, .022]), True)
-    b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=(.052 if tris < 9000 else .034)*k); import age; age.wear(m, int(k*10), lambda x, y: np.full(np.shape(x), at[2]+.25*k), [], .85, .62*k, .5, .20, np.array([.42, .54, .26])); s.m.add(m); s.m.lathe(RED, p(.60, 0, .575), [(.10*k, 0), (.20*k, .05*k), (.245*k, .13*k), (.225*k, .135*k), (.17*k, .06*k), (.001, .045*k)], 14, np.array([.8, .9, 1., .9, .5, .4])); [s.m.lathe(OCHRE if i % 2 else SLIP, p(.60+.08*math.cos(i*2.1), .09*math.sin(i*2.1), .62), [(.001, 0), (.035*k, .015*k), (.03*k, .05*k), (.001, .062*k)], 7, .8) for i in range(5)]; s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
+        s.m.grid('RcGlaze', ball(.166, .156, .0, .166), UV, np.array([.085, .060, .030]), True); s.m.grid('RcGlaze', ball(.030, .026, .142, .030), UV, np.array([.34, .22, .09]), True)
+    b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=(.052 if tris < 9000 else .030)*k); import age; age.wear(m, int(k*10), lambda x, y: np.full(np.shape(x), at[2]+.25*k), [], .62, .50*k, .5, .24, np.array([.46, .54, .30])); s.m.add(m); s.m.lathe(RED, p(.60, 0, .575), [(.10*k, 0), (.20*k, .05*k), (.245*k, .13*k), (.225*k, .135*k), (.17*k, .06*k), (.001, .045*k)], 14, np.array([.8, .9, 1., .9, .5, .4])); [s.m.lathe(OCHRE if i % 2 else SLIP, p(.60+.08*math.cos(i*2.1), .09*math.sin(i*2.1), .62), [(.001, 0), (.035*k, .015*k), (.03*k, .05*k), (.001, .062*k)], 7, .8) for i in range(5)]; s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
 
 
 def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
@@ -142,15 +145,14 @@ def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
 
 def skein(m, at, row, long=.62, seed=0, w=.15):
     """A hank of dyed yarn or a folded length of cloth over a pole, part of the pole."""
-    at = np.asarray(at, float); a = seed*.0; u = np.array([math.cos(a), math.sin(a), 0]); hang(m, at-u*w/2, at+u*w/2, long, row, seed, .03, .8)
+    import living
+    living.yarn(m, at, dict(red=(.62, .12, .08), yellow=(.88, .58, .12), brown=(.14, .26, .46))[row], long, w, seed)
 
 
 def bedding(m, at, turn=0., l=1.05, w=.5, seed=0):
     """A place made up for a guest on a bench of clay: a reed mat over its edge, a stuffed cushion, two lengths of cloth folded. Part of the bench. l: along it."""
-    b = Mesh(); cover.mat_over(b, [(-l/2, w/2, .03), (l/2, w/2, .03), (l/2, -w/2-.02, .03), (-l/2, -w/2-.02, .03)], FIBRE, fringe=.12, thick=.024, seed=seed)
-    r0, r1 = DYES.rows['brown']; A, B = np.linspace(0, math.tau, 13), np.linspace(-math.pi/2, math.pi/2, 8); q = lambda t: np.sign(t)*np.abs(t)**.62; P = np.stack(np.broadcast_arrays(.21*(q(np.cos(B))[:, None]*q(np.cos(A))[None]), .15*(q(np.cos(B))[:, None]*q(np.sin(A))[None]), .062*np.sin(B)[:, None]), -1)+[-l/2+.27, .02, .085]; UV = np.stack(np.broadcast_arrays((A/math.tau*.9)[None], (1-r0-(r1-r0)*(.42+.16*np.linspace(0, 1, 8)))[:, None]), -1); b.grid(DYES.mat, P, UV, 1.1, True)
-    for i, row in enumerate(('red', 'brown', 'yellow')[:2+seed % 2]): craft.member(b, (l/2-.44+.01*i, .03, .055+.058*i), (l/2-.08-.015*i, .03+.01*i, .055+.058*i), .28-.02*i, .054, DYES, row, col=.95, seed=seed+i, arris=.012)
-    m.add(b, at, turn)
+    import living
+    b = Mesh(); cover.mat_over(b, [[(x, y, .028+.006*math.sin(x*9+seed)) for x in np.linspace(-l/2, l/2, 6)] for y in np.linspace(w/2-.02, -w/2-.03, 4)], FIBRE, fringe=.12, thick=.020, seed=seed); b.add(living.cushion(.42, .31, .15, 'brown', seed), (-l/2+.25, .03, .042), .15); b.add(living.folded(('red', 'brown', 'yellow')[:2+seed % 2], .36, .32, seed), (l/2-.24, .03, .042), math.pi/2-.08); b.add(living.throw(.34, w*.8, .24, ('yellow', 'red')[seed % 2], seed), (.06, -w/2-.03, .042)); m.add(b, at, turn)
 
 
 def pegs(m, p, o, l=1.15, seed=0):
@@ -210,8 +212,8 @@ def lath(s, x, y, w=1.5, l=1.1, turn=0., high=4.2, seed=0):
 
 def pot_lamp(s, at, top, r=.13, id=None, shadow=False):
     """A pierced pot with a wick in it, hung by a cord: the clay peoples' lamp. Its middle is oiled hide that glows. Tried: the hanging lantern, held: it is iron and glass."""
-    at = np.asarray(at, float); h = r*2.1; t = Mesh(); s.m.lathe(RED, at, [(.0, 0), (r*.7, .01), (r*.98, h*.26), (r*.90, h*.28)], 18, .7); s.m.lathe(RED, at, [(r*.90, h*.66), (r*1.0, h*.68), (r*.80, h*.90), (r*.42, h), (r*.46, h+.03), (r*.3, h+.03)], 18, .62)
-    t.lathe('RcSilk', at, [(r*.90, h*.26), (r*.95, h*.47), (r*.90, h*.68)], 18, 1.); [s.m._put('RcSilk', P, np.stack(((.06+.88*np.abs(U[..., 0] % 2-1))/3, .2+.6*np.clip((P[..., 2]-at[2])/h, 0, 1)), -1), C, N) for P, U, C, N in t.parts['RcSilk']]
+    at = np.asarray(at, float); h = r*2.1; t = Mesh(); __import__('living').turned(s.m, RED, __import__('living').loft([(.001, 0), (r*.62, .006), (r*.98, h*.24), (r*.90, h*.28)]), .7, 20, at); __import__('living').turned(s.m, RED, __import__('living').loft([(r*.90, h*.66), (r*1.0, h*.70), (r*.80, h*.90), (r*.42, h), (r*.46, h+.03), (r*.3, h+.03)]), .62, 20, at)
+    t.lathe('RcSilk', at, [(r*.90, h*.26), (r*.96, h*.36), (r*.99, h*.47), (r*.96, h*.58), (r*.90, h*.68)], 20, 1.); [s.m._put('RcSilk', P, np.stack(((.06+.88*np.abs(U[..., 0] % 2-1))/3, .2+.6*np.clip((P[..., 2]-at[2])/h, 0, 1)), -1), C, N) for P, U, C, N in t.parts['RcSilk']]
     for a in (0, 2.1, 4.2): o = np.array([math.cos(a), math.sin(a), 0])*r; works.pole(s.m, at+o*.98+[0, 0, h*.25], at+o*.98+[0, 0, h*.69], .012, WOOD, sides=5, seed=int(a), col=.5, caps=(False, False)); craft.rope(s.m, [at+o*.5+[0, 0, h], at+[0, 0, h+.16]], .006, FIBRE, sides=4, tail=False)
     craft.rope(s.m, [at+[0, 0, h+.16], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.45]], light=True, fixture='built in', id=id or f'pot-lamp-{len(s.fires)}', shadow=shadow))
 

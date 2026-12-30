@@ -49,3 +49,14 @@ def test_a_coil_faces_out_of_itself():
     for side in (1, -1):
         class S: m = Mesh()
         yard.rail(S, [(0, 0, 0), (2, .3, .4), (4, .2, 1.)], side, 1.5, posts=False); top = max((P[..., 2].max(), N[np.unravel_index(P[..., 2].argmax(), P.shape[:2])][2]) for rows in S.m.parts.values() for P, _, _, N in rows); assert top[1] > .5
+
+
+def test_a_lit_window_glows_to_whoever_looks_in():
+    """The pane behind a slit and a tall window looks out of the wall, and the day behind a room's window looks into the room: turned about, a lit window is a black hole."""
+    import border
+    import earth
+    import houses
+    import rooms
+    s = border.stone('Slit', 1); border.slit(s, (0, 0, 1.), 0.); assert s.m.parts['RcGlass'][0][3][..., 0].min() > .9
+    s = earth.Site('Tall', 1); houses.window(s, np.array([0, 0, 1.5]), 0., .35, tall=1.); assert s.m.parts['RcGlass'][0][3][..., 0].min() > .9
+    s = rooms.Room('Day', 1); rooms.chamber(s, (0, 0), 3., 0, 3.); rooms.tall_window(s, 0.); assert s.m.parts['RcDay'][0][3][..., 0].max() < -.9

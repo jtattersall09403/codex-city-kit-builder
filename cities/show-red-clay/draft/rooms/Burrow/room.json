@@ -7,9 +7,9 @@
  "about": "A family of marsh hunters lives here, in rooms that go down the bank from dry to drowned. A guest washes in the red mud before sitting.",
  "ambient": {
   "up": [
-   0.07916666666666668,
-   0.07916666666666668,
-   0.07916666666666668
+   0.06666666666666668,
+   0.06666666666666668,
+   0.06666666666666668
   ],
   "down": [
    0.03,
@@ -110,10 +110,10 @@
   "lo": [
    -4.316,
    -7.036,
-   -4.51
+   -4.511
   ],
   "hi": [
-   16.5,
+   16.499,
    18.369,
    3.634
   ]
@@ -460,20 +460,52 @@
    "built": false
   },
   {
-   "role": "floor",
-   "id": "rug-spot",
+   "role": "store",
+   "id": "store-basket",
    "position": [
-    1.0,
-    -1.6,
+    -0.95,
+    2.62,
     0.0,
-    0
+    0.5
    ],
    "extent": [
-    2.02,
-    1.061,
-    0.014
+    0.62,
+    0.62,
+    0.6
    ],
-   "built": false
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "root-basket",
+   "position": [
+    1.55,
+    0.95,
+    0.0,
+    0.9
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "fire-wood",
+   "position": [
+    -1.05,
+    0.55,
+    0.0,
+    0.6
+   ],
+   "extent": [
+    0.62,
+    0.55,
+    0.6
+   ],
+   "built": true
   },
   {
    "role": "station",
@@ -767,7 +799,7 @@
    "light_at": [
     0.2,
     -0.2,
-    0.85
+    1.12
    ],
    "width": 0.46
   },
@@ -951,6 +983,20 @@
    "section": "red-clay/Burrow"
   },
   {
+   "id": "red-clay/Burrow/BurrowThings",
+   "mesh": "ARGRcBurrowThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/Burrow"
+  },
+  {
    "id": "red-clay/burrow/in",
    "mesh": "ARGRcLeafMat",
    "type": "DOOR",
@@ -966,7 +1012,7 @@
   },
   {
    "id": "red-clay/Burrow/take-0",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -975,13 +1021,13 @@
     -2.32
    ],
    "yaw": -0.0,
-   "scale": 1.043,
+   "scale": 1.0,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Burrow/take-1",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -990,13 +1036,13 @@
     -2.32
    ],
    "yaw": -1.7,
-   "scale": 0.783,
+   "scale": 0.9,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Burrow/take-2",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1005,13 +1051,13 @@
     -2.32
    ],
    "yaw": -3.4,
-   "scale": 1.217,
+   "scale": 1.167,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Burrow/take-3",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1022,11 +1068,11 @@
    "yaw": -5.1,
    "scale": 0.72,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Burrow/take-4",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1035,9 +1081,9 @@
     -2.32
    ],
    "yaw": -0.5168,
-   "scale": 1.043,
+   "scale": 0.923,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Burrow/take-5",
@@ -1056,7 +1102,7 @@
   },
   {
    "id": "red-clay/Burrow/take-6",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1065,13 +1111,13 @@
     -2.32
    ],
    "yaw": -3.9168,
-   "scale": 1.043,
+   "scale": 1.2,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Burrow/take-7",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1080,13 +1126,13 @@
     -2.32
    ],
    "yaw": -5.6168,
-   "scale": 0.783,
+   "scale": 0.72,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Burrow/take-8",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1095,13 +1141,13 @@
     -2.32
    ],
    "yaw": -1.0336,
-   "scale": 1.217,
+   "scale": 1.167,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Burrow/take-9",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1112,11 +1158,11 @@
    "yaw": -2.7336,
    "scale": 0.72,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Burrow/take-10",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1125,9 +1171,9 @@
     -2.32
    ],
    "yaw": -4.4336,
-   "scale": 0.87,
+   "scale": 0.769,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Burrow/take-11",
@@ -1341,7 +1387,7 @@
   },
   {
    "id": "red-clay/Burrow/take-25",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1350,13 +1396,13 @@
     -2.32
    ],
    "yaw": -5.1681,
-   "scale": 1.043,
+   "scale": 1.2,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Burrow/take-26",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1365,13 +1411,13 @@
     -2.32
    ],
    "yaw": -0.585,
-   "scale": 0.783,
+   "scale": 0.9,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Burrow/take-27",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1382,11 +1428,11 @@
    "yaw": -2.285,
    "scale": 1.13,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:pot-small"
   },
   {
    "id": "red-clay/Burrow/take-28",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1395,14 +1441,89 @@
     -2.32
    ],
    "yaw": -3.985,
-   "scale": 0.783,
+   "scale": 0.72,
    "section": "red-clay/Burrow",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Burrow/take-29",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.6,
+    3.262,
+    0.953
+   ],
+   "yaw": -2.8353,
+   "scale": 0.744,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/Burrow/take-30",
+   "mesh": "ARGRcRawPot",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.764,
+    3.12,
+    0.953
+   ],
+   "yaw": -1.0592,
+   "scale": 0.734,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:raw-pot"
+  },
+  {
+   "id": "red-clay/Burrow/take-31",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.994,
+    3.058,
+    0.953
+   ],
+   "yaw": -4.2305,
+   "scale": 0.933,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Burrow/take-32",
+   "mesh": "ARGRcBowlPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.859,
+    3.132,
+    0.903
+   ],
+   "yaw": -1.9376,
+   "scale": 0.926,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/Burrow/take-33",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.633,
+    3.247,
+    0.903
+   ],
+   "yaw": -4.0278,
+   "scale": 1.07,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:gourd"
   }
  ],
  "cost": {
-  "triangles": 88482,
-  "draws": 13,
-  "solids": 1091
+  "triangles": 107676,
+  "draws": 19,
+  "solids": 1099
  }
 }

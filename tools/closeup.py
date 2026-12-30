@@ -143,12 +143,19 @@ def judged(f):
 
 
 def keep(d, table, names):
+    """Several readers end at once: each waits for the list in turn."""
+    import fcntl
+    with open(Path(table).resolve().parent/'.keep.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); return _keep(d, table, names)
+
+
+def _keep(d, table, names):
     d, table = Path(d), Path(table); f = form(d); owed, short = judged(f)
     if owed: raise SystemExit('\n'.join(owed))
     if f['study_sha'] != sha(f['study']) or f['renders_sha'] != [sha(r) for r in f['renders']]: raise SystemExit('a picture has changed since `cut`: cut it again')
     rows = json.loads(table.read_text(encoding='utf-8')); mine = [r for r in rows if set(r['of']) & set(names)]
     if not mine or set(names)-{o for r in mine for o in r['of']}: raise SystemExit(f"{table} has no row for {', '.join(names)}")
-    stem = Path(mine[0].get('picture') or names[0]).stem if len(names) != 1 else names[0]; c = table.parent/'close'; c.mkdir(exist_ok=True)
+    same = [r for r in mine if r.get('picture') == Path(f['study']).name]; two = len(mine) > len(same) > 0; mine = same or mine   # a room with two studies has a row for each
+    stem = Path(mine[0].get('picture') or names[0]).stem if len(names) != 1 or two else names[0]; c = table.parent/'close'; c.mkdir(exist_ok=True)
     f.pop('study'); f['renders'] = [Path(r).name for r in f['renders']]
     for r in mine:
         shutil.copy(d/'whole.jpg', c/f'{stem}.jpg'); r['against'] = os.path.relpath((c/f'{stem}.jpg').resolve(), ROOT); r['close'] = f'close/{stem}.json'

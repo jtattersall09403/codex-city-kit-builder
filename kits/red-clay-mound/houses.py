@@ -53,7 +53,7 @@ def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
 def _tall(s, at, a, w, h, deep, lit, trim):
     o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; f = at-[0, 0, h/2]; s.b.put(clay.door(f+o*.02, yaw, w+.34, h+.17, .30, low=.17), k=.10)
     if trim: e = clay.door(f, yaw, w+.40, h+.20, .8, low=.20); s.b.rule(lambda C, n: e(C.astype('f4')) < 0, trim)
-    rim(s.m, f+o*.13, a, w+.05, h+.02, .07, foot=True, tint=.92, seed=int(abs(at[0]*7)) % 90); s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))][::-1], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
+    rim(s.m, f+o*.13, a, w+.05, h+.02, .07, foot=True, tint=.92, seed=int(abs(at[0]*7)) % 90); s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
     cover.reed_wall(s.m, tuple((b+o*.07-v*w*.5)[:2]), tuple((b+o*.07+v*w*.5)[:2]), b[2]+h*.02, h*.5, FIBRE, ragged=.02, seed=int(abs(at[0]*9)) % 50); works.pole(s.m, b+o*.09-v*w*.55+[0, 0, h*.02], b+o*.09+v*w*.55+[0, 0, h*.02], .028, WOOD, sides=6, seed=3)
 
 
@@ -62,11 +62,17 @@ def _hole(at, o, v, r, deep):
     e = r+deep+.4; return clay.Shape(f, at-e, at+e, True)
 
 
+def _reed(p, seed=0):
+    """Reed goes grey where rain runs and stays gold where it was mended; it greens in the wet hollows."""
+    from lite.rock import _noise
+    p = np.asarray(p, float)[None]; a, b = float(_noise(p, seed+31, 1.6, 2)[0]), float(_noise(p, seed+32, .5, 2)[0]); return np.array([1., .97, .92])*(1+.22*a+.16*b)*(np.array([.80, .90, .70]) if a+b*.5 < -.75 else np.array([1.12, 1.02, .82]) if a > .75 else 1.)
+
+
 def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, rafters=14, wall=None, cap=True, shag=0.):
     """A deep reed roof over a round plan R(angle), eave at z, its edge uneven, round at the shoulder. cap: a clay collar round its smoke hole."""
     g = np.random.default_rng(seed); w = [(n, g.uniform(0, math.tau), g.uniform(.4, 1)) for n in (3, 5, 7)]; wave = lambda a: sum(q*math.sin(n*a+p) for n, p, q in w)/3; deep = 1.+shag
     def f(u, t): a = math.tau*u; e = R(a)+over+.10*deep*wave(a); r = e*(1-t)+collar*.8*t; k = r/e; return np.array([c[0]+r*math.cos(a), c[1]+r*math.sin(a), z+high*(1-k**1.7)-sag*(1-t)**6+.05*deep*wave(a+t)*(1-t)-.16*shag*(1-t)**3])
-    cover.thatch(m, f, FIBRE, course=.95, sheaf=.60, thick=thick, seed=seed, col=1.15, out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.)); wall = R if wall is None else wall
+    cover.thatch(m, f, FIBRE, course=.60, sheaf=.46, thick=thick*.85, seed=seed, col=1.15, fine=True, tint=lambda p: _reed(p, seed), out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.)); wall = R if wall is None else wall
     for i in range(rafters): a = math.tau*(i+g.uniform(-.15, .15))/rafters; p, q = f(a/math.tau, .02), f(a/math.tau, .42); works.pole(m, p-[0, 0, .13], q-[0, 0, .15], .055, WOOD, sides=5, seed=seed+i, caps=(True, False))
     A = np.linspace(0, math.tau, 15); craft.rope(m, [f(a/math.tau, .07)-[0, 0, .10] for a in A], .035, FIBRE, sides=5, tail=False)
     if cap: from kilns import collar as ring; ring(m, (c[0], c[1], z+high-.12), collar, .55, seed)
@@ -117,7 +123,7 @@ def front(s, at, a, w=4.6, high=2.9, z=0., bay=.55, windows=(-1.55, 1.55), band=
     s.m.solid((*(p-o*1.25)[:2], z+1.2), (1.6, 1.1, 2.8), yaw)
     if eave:
         g = np.random.default_rng(int(abs(at[0]*31+at[1]*17))); f = lambda u, t: p+v*(u-.5)*(w+1.0+over)*(1-.10*t)+o*(.95+over*.5-(1.75+over)*t)*(1-.45*(2*u-1)**2)+[0, 0, high-.16-.10*over+(.62+.25*over)*math.sin(t*1.5)-.42*(2*u-1)**2-(.05+.05*over)*math.sin(9*u+at[0])]
-        cover.thatch(s.m, f, FIBRE, course=.62, sheaf=.55, seed=int(g.integers(99)), out=(*(o[:2]*.6), 1.))
+        cover.thatch(s.m, f, FIBRE, course=.50, sheaf=.42, thick=.12, seed=int(g.integers(99)), fine=True, tint=lambda p: _reed(p, 7), out=(*(o[:2]*.6), 1.))
         for x in np.linspace(-.44, .44, max(7, round(w*1.5))): q = f(.5+x, .03); works.pole(s.m, q-[0, 0, .13], q-o*1.5+[0, 0, .30], .05, WOOD, sides=5, seed=int(x*90)+50, caps=(True, False))
     if eave and over > .3:          # an eave that comes out so far stands on posts
         E = [f(.5+x, .05)-[0, 0, .10] for x in (-.40, -.17, .17, .40)]

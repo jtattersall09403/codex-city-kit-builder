@@ -1,0 +1,180 @@
+{
+ "leave": "the falling water as a model: the game has its own",
+ "study_sha": "1085f39a26bcfb933c0198444105985a392c3d73949f789b8edd10819ce172e5",
+ "renders": [
+  "stormhold-foot-1.jpg"
+ ],
+ "renders_sha": [
+  "1e2dd799301fb53670e6b206eca817255eb872f7f3373e4e4b61dca09155e13c"
+ ],
+ "whole": {
+  "says": "very close in layout and build; ours is paler and hazier, ground bare and sandy, plants uniform, thatch board-like, windows unlit",
+  "score": 83
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tree boughs and sky",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "not counted: trees and sky",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "tall tower with horns, finial dome, two lit slit windows; lower domed block",
+   "ours": [
+    2.1,
+    1.1,
+    5.1,
+    4.4
+   ],
+   "render": 1,
+   "there": "tower and domed block, dark slits, cliff behind",
+   "says": "stonework and horns equal; windows are black blank slots with no glow, frame or depth",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "pale mossy stone arches, trees, mist, corner of right tower",
+   "ours": [
+    5.0,
+    1.8,
+    6.1,
+    4.0
+   ],
+   "render": 1,
+   "there": "pointed arch, broken rib, columns",
+   "says": "ours is as well built; study arches have moss and weathering and depth of several arches; ours clean grey, little growth",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "right tower top: dome, horns, lit window",
+   "ours": [
+    7.1,
+    2.2,
+    8.8,
+    4.3
+   ],
+   "render": 1,
+   "there": "tower top with dome and horns",
+   "says": "equal in form; windows dead black with no reveal or glow; no hanging growth on stone",
+   "score": 92
+  },
+  {
+   "square": "B1",
+   "shows": "thatched round house with banded ochre wall, stone stair ramp, granary, painted jar",
+   "ours": [
+    0.0,
+    3.7,
+    3.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "thatched house, stair ramp, granary, jar",
+   "says": "thatch reads as flat plank-like rows with hard combed edges, no loose fringe or thickness; wall plaster smooth, missing flaking patches and stains",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "house wall, lamp post with lantern, jars, ashlar terrace with ivy, lit windows",
+   "ours": [
+    2.6,
+    3.2,
+    5.0,
+    6.8
+   ],
+   "render": 1,
+   "there": "house, lamp post, ashlar terrace, ivy tufts",
+   "says": "ashlar equal; ivy is small tufts and a stuck-on bush, no trailing vines; windows unlit; thatch flatter; wall less worn",
+   "score": 83
+  },
+  {
+   "square": "B3",
+   "shows": "red rock cliff with waterfall, rope bridge, stone arch, terrace with ivy",
+   "ours": [
+    4.4,
+    3.2,
+    7.0,
+    6.8
+   ],
+   "render": 1,
+   "there": "cliff, rope bridge, big grey gothic arch, terrace",
+   "says": "bridge and masonry equal; the gorge is a flat hazy grey recess with no depth or shadow and the rock is noisy, smeared and pale; no wet or spray treatment (water not counted)",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "red granary on stilts, striped awning, ashlar tower, cliff, mossy tree",
+   "ours": [
+    7.0,
+    3.0,
+    9.8,
+    7.0
+   ],
+   "render": 1,
+   "there": "granary, awning, tower, cliff, tree",
+   "says": "granary thatch is flat smooth board-like strips; awning lacks tassel fringe and sag; unlit windows",
+   "score": 86
+  },
+  {
+   "square": "C1",
+   "shows": "red clay plinth and steps, ferns and grass tufts",
+   "ours": [
+    0.0,
+    6.2,
+    3.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "clay plinth, timber steps, sparse grass and tall blades",
+   "says": "plinth is a smooth smeared brown block with no rock form or breaks; ground pale sandy and thin, plants broadleaf blades of one kind, no ferns",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "plinth end, bridge end, stream bank, reeds, tufts",
+   "ours": [
+    2.4,
+    6.3,
+    5.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "plinth end, bridge end, bank, reeds",
+   "says": "bank is smooth flat sand with no pebbles or wet edge; reeds are thin dark sticks, sparse; plinth smooth",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "plank footbridge with rope rails, clinker rowing boat, reeds, water",
+   "ours": [
+    4.0,
+    6.4,
+    7.2,
+    9.4
+   ],
+   "render": 1,
+   "there": "footbridge, rowing boat, stream",
+   "says": "bridge and boat equal; reeds thin and wiry with no heads; bank walls straight smooth wedges; water flat",
+   "score": 83
+  },
+  {
+   "square": "C4",
+   "shows": "market stall counter with jars, barrel, basket, rock outcrop, tufts",
+   "ours": [
+    7.6,
+    6.6,
+    9.9,
+    9.6
+   ],
+   "render": 1,
+   "there": "stall, jars, barrel, sandy ground with blades",
+   "says": "stall and pots equal; rock outcrop absent; ground bare pale sand between identical plant cards, little clumped grass",
+   "score": 70
+  }
+ ],
+ "whole_sha": "f101620a52325a46acb3b14ec509ca544623859ae341ccbb3a96880c21dc7b73"
+}
