@@ -86,10 +86,12 @@ def climb(c, r, z1, a0, way=1, z0=0., fall=.22, w=1.6, out=.15, steep=SLOPE):
     P.append((c[0]+(r+w/2+out)*math.cos(a), c[1]+(r+w/2+out)*math.sin(a), z1)); e = a+way*1.3/r; P.append((c[0]+(r+w/2+out-.1)*math.cos(e), c[1]+(r+w/2+out-.1)*math.sin(e), z1)); return P, w
 
 
-def stair(s, line, w=1.6, z0=None, kerb=.22, mat=TROD, tint=.92, fall=.25, solid=True):
+def stair(s, line, w=1.6, z0=None, kerb=.22, mat=TROD, tint=.92, fall=.25, solid=True, lip=None):
     """A stair of trodden clay along any line of points with their heights: each step its own, worn low in the middle; a level run of the line is a landing."""
     L = np.asarray(line, float); low = L[:, 2].min()-.8 if z0 is None else z0; b = L.copy(); b[:, 2] += kerb*.35
     s.b.put(clay.bank(b, w+2*kerb, low, .2, fall), k=.3); up = L.copy(); up[:, 2] += .0
+    if lip:          # its edge limed, so that nobody misses it in the dark
+        f = lambda P, L=L: np.maximum(np.abs(P[:, 2]-clay._line(L, P)[3]-.06)-.15, np.abs(clay._line(L, P)[0]-w/2-kerb/2)-kerb); lo, hi = L.min(0)-w, L.max(0)+w; band = clay.Shape(f, lo, hi); s.b.rule(lambda C, n: band(C.astype('f4')) < 0, lip, 1., band)
     s.b.flat(_over(up, w), cut=True, k=.05); steps(s.m, L, w, mat, tint, s.g)
     if solid:
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]

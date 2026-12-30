@@ -41,7 +41,7 @@ def taken(s, z):
     out += [Point(w['at']).buffer(w['r']) for w in s.waters]; out += list(getattr(s, 'keep', [])); return out
 
 
-def fill(s, pieces, c=(0, 0), z=0., start=0., way=1, off=.10, arc=360, used=None, near=False, tight=.09):
+def fill(s, pieces, c=(0, 0), z=0., start=0., way=1, off=.10, arc=360, used=None, near=False, tight=.09, most=99.):
     """pieces: [(word, id)]. Goes round the wall from `start` degrees. near: as close to `start` as it can, either way. Returns the ids it stood; what has no room is left out."""
     A = np.arange(0, arc, 3.); A = np.array(sorted(np.r_[A[A <= 120], -A[A <= 120]], key=abs)) if near else A; T = taken(s, z)+(used or []); got = []
     for word, id in pieces:
@@ -52,7 +52,7 @@ def fill(s, pieces, c=(0, 0), z=0., start=0., way=1, off=.10, arc=360, used=None
             pts = lambda r: np.array([[*(np.asarray(c)+o[:2]*(r-y)+v[:2]*x*w/2), z+q] for x in (-1, -.5, 0, .5, 1) for y in (0, d/2) for q in (.10, .3, .8, min(h, 1.7))], 'f4')
             while far > d+.4 and s.b.field(pts(far)).max() > -tight: far -= .04
             p = np.asarray(c)+o[:2]*(far-d/2)
-            if far <= d+.4 or s.b.field(np.array([[*(np.asarray(c)+o[:2]*(far+.30)), z+min(h, .8)]], 'f4'))[0] < 0: continue          # nothing behind it: an opening
+            if far > most or far <= d+.4 or s.b.field(np.array([[*(np.asarray(c)+o[:2]*(far+.30)), z+min(h, .8)]], 'f4'))[0] < 0: continue          # nothing behind it: an opening
             g = rect(p, a+math.pi/2, w, d); front = rect(p, a+math.pi/2, w, d, f)
             if any(g.intersects(q) for q in T) or (f > .1 and any(front.intersects(rect(r['position'], r['position'][3], *r['extent'][:2])) for r in s.reserves if abs(r['position'][2]-z) < .5 and r['role'] not in ('over', 'floor'))): continue
             role = {'chest': 'chest', 'bed': 'berth', 'table': 'table', 'station': 'station'}.get(k, 'store'); s.hold(id, role, p, a+math.pi/2, (w, d, h), z, built=False); T.append(front); got.append(id); break

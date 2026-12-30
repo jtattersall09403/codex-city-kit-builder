@@ -1,0 +1,198 @@
+[
+ {
+  "kind": "brazier",
+  "at": [
+   -154.0,
+   392.0,
+   505.4
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.8,
+  "id": "red-clay/hill/shelter-0-0"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   1025.4,
+   -304.6,
+   271.4
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/climber-0-1",
+  "why": "smoke"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   690.3,
+   193.5,
+   449.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/climber-1-2",
+  "why": "smoke"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   1183.5,
+   -691.5,
+   11.2
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   1220.2,
+   -763.2,
+   56.9
+  ],
+  "width": 0.88,
+  "id": "red-clay/hill/climber-2-3"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   388.6,
+   -1221.8,
+   26.6
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   381.3,
+   -1292.1,
+   56.3
+  ],
+  "width": 0.61,
+  "id": "red-clay/hill/kiln0-0-4"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   664.0,
+   -1168.0,
+   26.6
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   677.0,
+   -1241.5,
+   56.3
+  ],
+  "width": 0.61,
+  "id": "red-clay/hill/kiln1-0-5"
+ },
+ {
+  "kind": "cook",
+  "at": [
+   -91.1,
+   -675.5,
+   196.7
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   -110.7,
+   -724.2,
+   212.5
+  ],
+  "width": 0.56,
+  "id": "red-clay/hill/oven-0-6"
+ },
+ {
+  "id": "red-clay/wallow/wallow-pit-0",
+  "kind": "coals",
+  "at": [
+   14210.0,
+   -658.0,
+   5.6
+  ],
+  "width": 0.7,
+  "light": true,
+  "fixture": "ARGRcSmokePit"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   -44.7,
+   14084.8,
+   903.0
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/lakewall/wall-0-0",
+  "why": "smoke"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   454.1,
+   14137.1,
+   707.0
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/lakewall/wall-1-1",
+  "why": "smoke"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   2243.8,
+   15029.7,
+   462.0
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/lakewall/bridge-0-2",
+  "why": "smoke"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   13791.4,
+   13076.0,
+   149.4
+  ],
+  "light": true,
+  "id": "red-clay/border_foot/border-lamp-0-0-0",
+  "fixture": "ARGRcLampPost"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   14561.9,
+   13366.7,
+   149.4
+  ],
+  "light": true,
+  "id": "red-clay/border_foot/border-lamp-1-0-1",
+  "fixture": "ARGRcLampPost"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   12933.8,
+   14196.1,
+   149.4
+  ],
+  "light": true,
+  "id": "red-clay/border_foot/border-lamp-2-0-2",
+  "fixture": "ARGRcLampPost"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   13546.4,
+   14378.0,
+   531.0
+  ],
+  "light": true,
+  "id": "red-clay/border_foot/border-lamp-3-0-3",
+  "fixture": "ARGRcLampPost"
+ }
+]

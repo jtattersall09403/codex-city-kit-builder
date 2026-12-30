@@ -86,11 +86,11 @@ def shards(r=2.6, high=.7, n=150, seed=0, mat=GOODS_):
     m.hull([(q*r*math.cos(a), q*r*math.sin(a), z) for a in np.linspace(0, math.tau, 10)[:-1] for q, z in ((1., 0.), (.45, high*.8))]+[(0, 0, high)]); return m
 
 
-def root(s, line, r0=.35, r1=.12, mat=WOOD):
+def root(s, line, r0=.35, r1=.12, mat=FIBRE, skin='bark'):
     """A root that breaks out of the clay and goes in again. It holds the place of the root lane's own."""
-    P = craft.smooth_path(np.asarray(line, float), .35); n = len(P); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows['beam0']; rows = []
+    P = craft.smooth_path(np.asarray(line, float), .35); n = len(P); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
     for i in range(n): x = np.cross(T[i], up); x /= np.linalg.norm(x); y = np.cross(x, T[i]); q = (r0+(r1-r0)*i/(n-1))*(1+.13*np.sin(3*A+i*.5)+.05*np.sin(i*2.1)); q[-1] = q[0]; rows.append(P[i]+(q*np.cos(A))[:, None]*x+(q*np.sin(A))[:, None]*y)
-    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(run[:, None]/2, (1-(v0+(v1-v0)*(.05+.9*np.abs(np.linspace(-1, 1, 9)))))[None]), -1); s.m.grid(mat.mat, np.array(rows), UV, np.array([.62, .54, .42])*1.2, True, flip=np.cross(rows[0][1]-rows[0][0], rows[1][0]-rows[0][0]) @ (rows[0][0]-P[0]) < 0)
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(run[:, None]/2, (1-(v0+(v1-v0)*(.06+.88*np.abs((np.linspace(0, 4, 9) % 2)-1))))[None]), -1); s.m.grid(mat.mat, np.array(rows), UV, np.array([.62, .54, .42])*1.2, True, flip=np.cross(rows[0][1]-rows[0][0], rows[1][0]-rows[0][0]) @ (rows[0][0]-P[0]) < 0)
     for p, q in zip(P[::2], P[2::2]): s.m.hull([a+d for a in (p, q) for d in np.array([(i, j, k) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)])*r0*.6])
 
 

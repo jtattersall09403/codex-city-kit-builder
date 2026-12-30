@@ -19,10 +19,10 @@ def make():
     sc = Scene('hill', AT); sc.hour = 'dusk'; T0, T1, T2 = (0, 0), (-1.4, 3.4), (-2.2, 5.6); s = earth.Site('Hill', 5, rain=(.10, 1.3))
     earth.terrace(s, T2, 4.6, 4.6, 7., mat=SLIP, tint=(1., .80, .72)); earth.terrace(s, T1, 8.4, 2., 4.6, mat=OCHRE, band='roots'); earth.terrace(s, T0, 13., 0, 2., mat=RED, tint=(.88, .84, .84))
     s.b.add(clay.bank([(15.6, -7.4, .2), (14.2, -4.6, .8), (12.0, -.9, 1.85), (9.4, 2.4, 3.), (7., 5., 3.9)], 3.6, -.8, .4, .5), k=.6)
-    P, w = earth.climb(T0, 13., 2., -79*DEG, -1, w=2.0); earth.stair(s, P, w); P, w = earth.climb(T1, 8.4, 4.6, -112*DEG, -1, z0=2.); earth.stair(s, P, w); P, w = earth.climb(T2, 4.6, 7., -128*DEG, 1, z0=4.6, w=1.3); earth.stair(s, P, w); sc.site(s, 22000, h=.15)
+    P, w = earth.climb(T0, 13., 2., -79*DEG, -1, w=2.0); earth.stair(s, P, w); P, w = earth.climb(T1, 8.4, 4.6, -112*DEG, -1, z0=2.); earth.stair(s, P, w); P, w = earth.climb(T2, 4.6, 7., -128*DEG, 1, z0=4.6, w=1.3); earth.stair(s, P, w); a = -50*DEG; o = np.array([math.cos(a), math.sin(a)]); s.b.dig(clay.door((*(np.array(T1)+o*8.3), 2.), a+90*DEG, 2.1, 2.7, 3.0), k=.02); s.b.rules.insert(0, (lambda C, n: np.abs((C[:, :2]-(np.array(T1)+o*8.3)) @ [-o[1], o[0]]) < 1.2, OCHRE, .5)) if False else None; sc.site(s, 22000, h=.15)
     sc.part('Potter', 11, 9000, lambda s: houses.round_house(s, (-7.2, -6.0), 3.9, 2., door=-58*DEG, windows=(-112*DEG, -8*DEG, 168*DEG), band='steps', seed=11, rise=2.5)); a = -50*DEG
     sc.part('Shop', 12, 7000, lambda s: houses.front(s, (-1.4+8.0*math.cos(a), 3.4+8.0*math.sin(a)), a, 5.2, 3.1, 2., band='water'), wall=OCHRE); sc.part('Shelter', 13, 3000, lambda s: shelter(s, T2, 7.))
-    sc.part('Climber', 14, 9000, lambda s: kilns.climbing_kiln(s, KILN, (1.9, 2.35), door=(1, -28*DEG)), h=.11)
+    sc.part('Climber', 14, 10500, lambda s: (kilns.climbing_kiln(s, KILN, (1.9, 2.35), door=(1, -28*DEG)), earth.stair(s, [(19.9, -7.6, 0.), (18.3, -6.75, 1.), (17.5, -6.35, 1.), (16.4, -5.8, 1.)], 1.7)), h=.11)
     for i, (x, y, a, lit) in enumerate(((5.6, -17.0, -96, 1), (9.4, -16.2, -80, 1), (13.0, -14.4, -62, 0))): sc.part(f'Kiln{i}', i, 3200, lambda s: kilns.kiln(s, (x, y), 0., 1.2+.1*(i % 2), 2.05, a*DEG, bool(lit), i), h=.08)
     sc.part('Oven', 15, 2600, lambda s: kilns.oven(s, (-1.2, -9.4), 2., -112*DEG), h=.06); t = (-16.8, 6.4); sc.part('Tower', 16, 5000, lambda s: houses.tower(s, t, 1.8, 0., 9.4, None, (.5, -.35), poles=5, band='eels', rim=.28), rain=(.05, .9))
     C = {'red': (.40, .05, .03), 'yellow': (.56, .33, .04), 'blue': (.05, .13, .26)}
@@ -40,6 +40,7 @@ def make():
     sc.small('Firewood', wood_stack(), (7.6, -14.6, 0., 1.2), (11.4, -13.9, 0., 1.3))
     sc.ground = lambda x, y: -.02-.6*np.clip((np.hypot(x-2, y+1)-26)/16, 0, 1)+.05*np.sin(x*.3)*np.sin(y*.27); sc.bare = lambda x, y: np.clip((25+3*np.sin(np.arctan2(y, x)*5)-np.hypot(x-1, y+3))/7, 0, 1)
     sc.waters.append(([(-90, -90), (90, -90), (90, 90), (-90, 90)], -.42))
+    for c, r, k in (((-20.6, 1.2), 1.9, 'red'), ((-16.4, .2), 1.6, 'yellow'), ((-19.4, -3.2), 1.5, 'blue')): R = clay.outline(r, int(r*10), .10); sc.waters.append(([(c[0]+R(a)*math.cos(a), c[1]+R(a)*math.sin(a)) for a in np.linspace(0, math.tau, 19)[:-1]], .36, ('dye', list(C[k]))))
     sc.views = {'front': ((1, -33, 2.0), (-1, 0, 3.6), 30), 'left': ((-31, -13, 1.8), (-7, 3, 3.6), 30), 'back': ((-14, 32, 1.8), (-3, 4, 3.6), 30), 'right': ((31, -11, 1.8), (3, 0, 3.2), 30), 'kilns': ((9.5, -23.5, 1.7), (7, -10, 1.9), 26), 'door': ((-1.6, -13.4, 3.7), (-6.0, -6, 3.2), 24), 'pools': ((-26, -5, 1.7), (-16, 5, 3.2), 24), 'shop': ((9.6, -7.8, 3.7), (3, -1.8, 3.4), 26), 'top': ((-3.4, .8, 8.6), (-2.2, 6, 8.), 20)}
     return sc
 

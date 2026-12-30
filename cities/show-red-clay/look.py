@@ -46,7 +46,7 @@ def main(out, name, want):
     for k, m in sc.pieces.items(): S.piece(k, m.merged())
     for k, p, a, s in sc.refs: S.place(k, p, a, s)
     S.piece('_land', land(sc).merged()); S.place('_land')
-    if sc.waters: m = Mesh(); [m.poly('water', [(*p, z) for p in ring]) for ring, z in sc.waters]; S.piece('_water', m.merged()); S.place('_water')
+    if sc.waters: m = Mesh(); [m.poly('water', [(*p, z) for p in ring]) for ring, z, *c in sc.waters if not c]; S.piece('_water', m.merged()); S.place('_water')
     fire.draw(S.b, sc.fires, scene=S.s); lamps(S, fire.lights(sc.fires, outside=True)+sc.lights, scale=1.6*h['lamp'])
     size = tuple(int(v) for v in os.environ.get('SIZE', '1100x690').split('x')); print(sum(sc.pieces[r[0]].count for r in sc.refs), 'triangles', len(sc.refs), 'placed')
     for v in want: e, t, lens, *more = V[v]; S.shoot(Path(out)/f'{name}-{v}.jpg', e, t, lens, size=size, spp=int(os.environ.get('SPP', '14')), exposure=h['exposure']+sum(more))

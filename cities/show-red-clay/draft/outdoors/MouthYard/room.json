@@ -56,10 +56,10 @@
    "role": "store",
    "id": "frame-spot",
    "position": [
-    -2.6,
-    -12.4,
+    -4.6,
+    -12.8,
     0.0,
-    0.0
+    0.3491
    ],
    "extent": [
     1.534,
@@ -193,6 +193,54 @@
     0.55,
     0.484,
     0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "b2-spot",
+   "position": [
+    -3.2,
+    -8.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "j2-spot",
+   "position": [
+    1.0,
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "b3-spot",
+   "position": [
+    5.4,
+    -11.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
    ],
    "built": false
   }

@@ -89,22 +89,6 @@
   },
   {
    "role": "store",
-   "id": "board-spot",
-   "position": [
-    6.7,
-    -4.946,
-    0.0,
-    0.0
-   ],
-   "extent": [
-    0.804,
-    0.804,
-    0.471
-   ],
-   "built": false
-  },
-  {
-   "role": "store",
    "id": "clay-spot",
    "position": [
     0.4,

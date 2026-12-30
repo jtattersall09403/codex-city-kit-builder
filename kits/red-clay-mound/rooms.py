@@ -112,7 +112,7 @@ def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, bo
     if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .5, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .8), trim, 1., e)
     s.m.solid((*(p+o*(deep/2-.02))[:2], z-.08), (w+.02, deep+.02, .16), yaw)
     if board: b = Mesh(); cover.boards(b, (-w/2-.03, -deep+.04), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
-    if id: s.hold(id, 'top', p+o*(deep/2-.06), a+math.pi/2, (w-.10, deep-.12, min(h*.66, .5)), z)
+    if id: s.hold(id, 'top', p+o*(deep/2-.06), a+math.pi/2, (w-.10, deep-.12, .02), z)
     return p
 
 
@@ -133,7 +133,7 @@ def bench(s, line, z=0., high=.44, deep=.46, id=None, seat=False, face=(0, 0)):
     """A built seat, or at .9 a counter, along a line; its top level."""
     L = np.asarray(line, float)[:, :2]; s.b.put(clay.wall(L, deep, z-.3, z+high, 0., .04, .10), k=.10); s.levels |= {round(z+high, 3)}
     for a, b in zip(L, L[1:]): d = b-a; n = np.hypot(*d); s.m.solid((*((a+b)/2), z+high/2), (n+.05, deep, high), math.atan2(d[1], d[0]))
-    if id: a, b = L[0], L[-1]; d = b-a; s.hold(id, 'seat' if seat else 'top', L.mean(0), math.atan2(d[1], d[0])+(math.pi if face is not None and (lambda q: d[0]*q[1]-d[1]*q[0])(np.asarray(face, float)-(a+b)/2) < 0 else 0), (float(np.hypot(*d))-.05, deep-.08, .5), z+high)
+    if id: a, b = L[0], L[-1]; d = b-a; s.hold(id, 'seat' if seat else 'top', L.mean(0), math.atan2(d[1], d[0])+(math.pi if face is not None and (lambda q: d[0]*q[1]-d[1]*q[0])(np.asarray(face, float)-(a+b)/2) < 0 else 0), (float(np.hypot(*d))-.05, deep-.08, high), z)
 
 
 def smoke_hole(s, at, z, r=.42, up=1.1, day=(.62, .74, .86), strength=1.):
@@ -218,4 +218,4 @@ def dry_pole(s, a, b, z, r=.045):
 def bunch(m, at, long=.55, r=.10, col=(.62, .46, .24), seed=0):
     """A bunch tied to a drying pole, dye-weed or herb, by its own cord: part of the pole. Tried: the game's herb bunches; at their length a tall visitor walks into them."""
     g = np.random.default_rng(seed); at = np.asarray(at, float); craft.bind(m, at-[0, 0, .02], (0, 0, 1), .035, 3, FIBRE, .010)
-    for i in range(7): a = g.uniform(0, math.tau); o = _out(a); v = np.array([-o[1], o[0], 0]); L = long*g.uniform(.75, 1.1); p, q = at-v*r*.5+o*.01, at+v*r*.5+o*.01; e = o*r*g.uniform(.6, 1.5); u = .2*int(g.integers(5))+.004; v0 = g.uniform(.02, .6); y0, y1 = FIBRE.v('fringe', v0), FIBRE.v('fringe', v0+.35); c = np.asarray(col)*g.uniform(.7, 1.15); m.quad(FIBRE.mat, p+e+v*-r*.7-[0, 0, L], q+e+v*r*.7-[0, 0, L], q, p, [(u+.168, y0), (u+.168, y1), (u, y1), (u, y0)], c)
+    for i in range(7): a = g.uniform(0, math.tau); o = _out(a); v = np.array([-o[1], o[0], 0]); L = long*g.uniform(.75, 1.1); p, q = at-v*r*.5+o*.01, at+v*r*.5+o*.01; e = o*r*g.uniform(.6, 1.5); d = e-[0, 0, L]; cover.fringe(m, p, q, d/np.linalg.norm(d), L*1.25, o, FIBRE, np.asarray(col)*g.uniform(.7, 1.15), g, .004)

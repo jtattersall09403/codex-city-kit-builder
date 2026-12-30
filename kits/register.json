@@ -191,7 +191,7 @@
    "id": "red-clay-mound",
    "name": "Red-clay mound",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Red clay houses shaped out of terraced mounds, bright against the green marsh",
    "own": [
     "buildings made from the ground they stand on"
@@ -223,9 +223,18 @@
     "surkina",
     "vicrium"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "by": "red-clay lane",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "repo": "kits",
+   "branch": "kits/id-red-clay",
+   "folders": [
+    "kits/red-clay-mound",
+    "cities/show-red-clay"
+   ],
+   "models": [
+    "show-red-clay:ARGRc"
+   ]
   },
   {
    "id": "xanmeer-stone",
