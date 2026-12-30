@@ -1,0 +1,235 @@
+{
+ "kit": "lilmothiit",
+ "scenes": [
+  {
+   "id": "den-village",
+   "title": "A fox-folk den village",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "An empty village of the Lilmothiit, the fox-folk, round a pool. Someone from Blackrose has made camp under the great dome, and has not found the room behind the fire.",
+   "radius": 36,
+   "rooms": [
+    "Warren"
+   ],
+   "start": [
+    -3.5,
+    -24.0,
+    1.2,
+    8.0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the path",
+     "eye": [
+      -4.2,
+      -16.5,
+      2.92
+     ],
+     "look": [
+      -1.0,
+      6.0,
+      2.61
+     ],
+     "lens": 24
+    },
+    {
+     "name": "across the pool",
+     "eye": [
+      8.2,
+      -13.2,
+      2.84
+     ],
+     "look": [
+      -3.0,
+      9.0,
+      2.68
+     ],
+     "lens": 26
+    },
+    {
+     "name": "at the great door",
+     "eye": [
+      -3.4,
+      3.4,
+      2.84
+     ],
+     "look": [
+      -0.6,
+      7.6,
+      2.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the fallen dome",
+     "eye": [
+      6.8,
+      1.6,
+      2.87
+     ],
+     "look": [
+      12.4,
+      6.8,
+      2.61
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the back door",
+     "eye": [
+      -7.4,
+      1.8,
+      2.88
+     ],
+     "look": [
+      -13.0,
+      8.4,
+      2.3
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the bank",
+     "eye": [
+      16.5,
+      19.0,
+      3.26
+     ],
+     "look": [
+      -1.0,
+      3.0,
+      2.61
+     ],
+     "lens": 26
+    },
+    {
+     "name": "at the hearth",
+     "room": "Warren",
+     "eye": [
+      2.9,
+      -1.7,
+      1.62
+     ],
+     "look": [
+      -1.6,
+      0.9,
+      1.15
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the door",
+     "room": "Warren",
+     "eye": [
+      -0.95,
+      -7.4,
+      1.95
+     ],
+     "look": [
+      -0.1,
+      0.0,
+      1.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "sleeping-holes",
+     "room": "Warren",
+     "eye": [
+      7.5,
+      1.4,
+      1.6
+     ],
+     "look": [
+      11.8,
+      3.3,
+      1.05
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the stores",
+     "room": "Warren",
+     "eye": [
+      7.8,
+      9.8,
+      0.85
+     ],
+     "look": [
+      5.8,
+      12.8,
+      0.2
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the elder's room",
+     "room": "Warren",
+     "eye": [
+      -6.9,
+      -2.5,
+      1.6
+     ],
+     "look": [
+      -10.1,
+      -4.1,
+      0.95
+     ],
+     "lens": 19
+    },
+    {
+     "name": "behind the fire",
+     "room": "Warren",
+     "eye": [
+      -8.55,
+      7.95,
+      1.55
+     ],
+     "look": [
+      -9.9,
+      5.2,
+      0.85
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-m6-m97",
+    "lilmothiit-ruin-14-m113",
+    "lilmothiit-ruin-23-m103",
+    "lilmothiit-ruin-10-m103",
+    "lilmothiit-ruin-m6-m104"
+   ],
+   "covers": [
+    "dome",
+    "leaf-crown",
+    "mouth",
+    "den-door",
+    "vent",
+    "ridge",
+    "chamber",
+    "run",
+    "coil",
+    "hoops",
+    "holes",
+    "false-wall",
+    "kit-cache",
+    "hearth",
+    "clay-shelf",
+    "neck-jars",
+    "charms",
+    "murals",
+    "fox-bed",
+    "toys",
+    "store-jars"
+   ],
+   "centre": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{"room": "DenField", "kind": "works", "whose": "household", "about": "a digger's finds laid out to dry between the pool and the door, and a cold camp fire", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "crates", "piece": "crate", "role": "store", "put": {"fills": "crates"}, "user": "the digger who has made camp", "why": "packed with straw for Blackrose", "pose": [2.0, 1.1, -0.085, 5.7416], "form": "ware:OpenCrate"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"fills": "table"}, "user": "the digger who has made camp", "why": "finds are brushed clean here in the light", "pose": [0.2, -0.8, -0.001, 3.3416], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "basket", "piece": "deep basket", "role": "store", "put": {"fills": "basket"}, "user": "the digger who has made camp", "why": "earth to be sieved", "pose": [4.0, 1.0, 0.01, 5.1416], "form": "ware:DeepBasket"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "table", "side": "left", "gap": 0.08}, "user": "the digger who has made camp", "why": "the digger sits with the dome behind", "pose": [0.996, -0.639, -0.001, 1.7708], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "barrel", "piece": "store barrel", "role": "store", "put": {"fills": "barrel"}, "user": "the digger who has made camp", "why": "rain water: nobody drinks from the pool", "pose": [-3.3, 1.1, -0.058, 0.0], "form": "ware:OakBarrelStore"},
+  {"id": "finds", "role": "goods", "put": {"on": "table"}, "goods": "tools", "owner": "the digger who has made camp", "amount": "some", "items": ["Skyrim.esm:03199A", "Skyrim.esm:0319E3", "Skyrim.esm:06717F"], "why": "a chipped bowl, a beaker and a ladle"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way from the pool to the door"}, {"id": "wall-n", "at": "zone:A", "wall": "n", "why": "open ground"}, {"id": "wall-e", "at": "zone:A", "wall": "e", "why": "open ground"}, {"id": "wall-s", "at": "zone:A", "wall": "s", "why": "open ground"}, {"id": "wall-w", "at": "zone:A", "wall": "w", "why": "open ground"}]}

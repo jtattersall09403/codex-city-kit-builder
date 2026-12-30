@@ -1,0 +1,281 @@
+"""Scene one: a den village of the fox-folk round its pool, and the warren under its great dome."""
+import math
+
+import numpy as np
+
+import den_fit as K
+import den_form as F
+import den_turf as T
+import land
+from den_stock import EARTH, FLOOR, STONE, W, craft
+from lite import cover, wares
+from lite.mesh import Mesh
+from rec import H, Room, Space, box, goods, it
+
+CX, CY = land.AT["den"]
+WHO = "the digger who has made camp"
+WARM = (1., .60, .30)
+# the domes: name, x, y, size, seed, mouth (turn, width) or None
+CLAN, BACK = (0., 11.5), (-13.5, 7.5)
+
+
+def gz(x, y):
+    return float(land.ground(CX+x, CY+y))
+
+
+def dome(s, key, x, y, size, seed, mouths=(), leaf=.33, sink=0., ruin=None, gone=0., **k):
+    z = gz(x, y)
+    h = T.Hump((0, 0, 0), size=size, seed=seed, mouths=mouths, sink=sink, ruin=ruin, **k)
+    m = Mesh()
+    h.build(m)
+    if leaf is not None:
+        T.leaves(m, h, seed, low=leaf, gone=gone, tail=not gone)
+    s.put(key, m, (CX+x, CY+y, z-.04), 0., "building")
+    return h, np.array([CX+x, CY+y, z-.04])
+
+
+def outside(s):
+    s.section = "den"
+    h, o = dome(s, "DomeClan", *CLAN, "clan", 2, [(-1.75, "two")])
+    p, a, w, hh, _ = h.face(0)
+    m = Mesh()
+    K.mouth(m, (0, 0, 0), a, w, hh, 1)
+    s.put("MouthTwo", m, o+p+K.out(a)*1.0)
+    s.put("DenDoor", K.door(w, hh, 1), o+p, a)
+    s.slot("den/warren", "DomeClan", "DenDoor", o+p, a, hh, "the great dome's door: boards in a bent hoop")
+    h, o = dome(s, "DomeBack", *BACK, "home", 11, [(-.75, "two")])
+    p, a, w, hh, _ = h.face(0)
+    m = Mesh()
+    K.mouth(m, (0, 0, 0), a, w, hh, 4, cloth=False)
+    s.put("MouthTwoB", m, o+p+K.out(a)*1.0)
+    s.put("DenDoor", K.door(w, hh, 1), o+p, a)
+    s.slot("den/back", "DomeBack", "DenDoor", o+p, a, hh, "the small dome's door: the warren's other way out")
+    # the rest of the village: one fallen in, one sunk to its roof, stores, and dens for kits
+    dome(s, "DomeFallen", 12.5, 6.5, "home", 5, ruin=(-2.35, .85), leaf=None)
+    dome(s, "DomeSunk", -13., -5.5, "home", 6, sink=.95, leaf=.45, gone=.30)
+    dome(s, "DomeKitA", -5.6, 17.8, "kit", 7, leaf=.25)
+    dome(s, "DomeKitB", 14., -4.6, "kit", 8, [(2.6, (.72, .92))], leaf=.36)
+    dome(s, "DomeKitC", 7.2, 17.5, "kit", 9, [(-1.9, (.72, .92))], leaf=.36)
+    dome(s, "DomeStore", -18., 0.5, "kit", 10, leaf=.30)
+    m = Mesh()                                              # the ridge over the winding run, between the two doors
+    T.Bank([(-4.2, 13.6, 0), (-7.4, 14.6, 0), (-10.4, 12.6, 0), (-12., 10., 0)], 3.4, 1.0, 12, ends=(.5, .5)).build(m)
+    s.put("RidgeRun", m, (CX, CY, gz(-8, 13)-.05), 0., "building")
+    for i, (x, y) in enumerate(((-3.2, 13.2), (-7.7, 14.7), (1.6, 14.4))):
+        z = gz(x, y)+(2.35 if i != 1 else .85)
+        m = Mesh()
+        e = K.vent(m, (0, 0, 0), .62+.1*i, .18, i)
+        s.put(f"Vent{i}", m, (CX+x, CY+y, z))
+        if i < 2:
+            s.smoke(f"den-vent-{i}", (CX+x, CY+y, z+.75), f"Vent{i}")
+    # paths of trodden earth, laid as thin aprons at the mouths and round the pool
+    line = [(-1.2, 4.6), (-.6, 1.8), (-6.8, 1.6), (-9.6, 3.2)], [(-6.8, 1.6), (-9.2, -4.5), (-3.5, -12.5), (5., -13.), (11., -8.)], [(-3.5, -12.5), (-4.5, -18.), (-3.5, -24.)], [(-.6, 1.8), (5.5, 3.2), (8.6, 3.)], [(5.5, 3.2), (10.6, -1.6), (11., -8.)]
+    m = Mesh()
+    for i, L in enumerate(line):
+        path(m, L, 1.5 if i else 1.8, i)
+    s.put("DenPaths", m, (CX, CY, 0.), 0., "building")
+    # posts with charms from dome to dome, a drying line, kites on the great dome
+    m = Mesh()
+    P = {}
+    for i, (x, y, h_) in enumerate(((-4.6, 4.4, 2.5), (3.4, 4.2, 2.6), (7.6, 1.4, 2.3), (-9.2, .4, 2.4), (-7.6, -9.6, 2.4), (.6, -14., 2.5), (7.4, -11.6, 2.3))):
+        z = gz(x, y)
+        P[i] = K.post(m, (CX+x, CY+y, z-.25), h_+.25, .07, (.05*math.sin(i*2), .05*math.cos(i*3)), i+40, rings=(.86,))
+    for i, (a_, b_) in enumerate(((0, 1), (1, 2), (0, 3), (3, 4), (4, 5), (5, 6))):
+        K.charms(m, P[a_]-[0, 0, .1], P[b_]-[0, 0, .1], .42, 9 if i else 11, i+3, .2)
+    s.here("CharmPosts", m, (CX, CY, 1.2))
+    m = Mesh()
+    for i, (x, y, b, pi) in enumerate(((3.7, 14.9, (1.5, .5), (5.0, 15.4)), (-2.3, 16.3, (1.6, .4), (-.8, 16.7)))):
+        K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2+(.6 if i else .6)), b, 3.4, (CX+pi[0], CY+pi[1], gz(*pi)+.15), i)
+    s.here("LinePoles", m, (CX, CY+15, 1.2))
+    m = Mesh()                                              # the pool's landing: flat stones and a mooring log nobody uses
+    g = np.random.default_rng(4)
+    for i in range(26):
+        t = 2.0+g.uniform(-.9, .9)
+        r = 5.6+g.uniform(-.6, .9)
+        x, y = 1.+1.25*r*math.cos(t), -5.+r*math.sin(t)
+        K.pebble(m, (CX+x, CY+y, gz(x, y)-.08), g.uniform(.2, .45))
+    s.here("PoolStones", m, (CX, CY-1, .5))
+    m = Mesh()                                              # a drying frame, hides and dyed mats over it
+    x0, y0 = -5.6, 5.2
+    for k in (-1, 1):
+        for q in (-1, 1):
+            F.limb(m, [(x0+k*1.1+q*.35, y0+q*.25, gz(x0, y0)-.2), (x0+k*1.1-q*.06, y0-q*.05, gz(x0, y0)+1.95)], [.05, .04], W, "beam1", 6, 1.)
+    F.limb(m, [(x0-1.45, y0, gz(x0, y0)+1.85), (x0, y0, gz(x0, y0)+1.80), (x0+1.45, y0, gz(x0, y0)+1.86)], .035, W, "beam0", 6, 1.05)
+    for j, (x, row) in enumerate(((-.75, "hide"), (.1, "orange"), (.85, "brown"))):
+        z = gz(x0, y0)+1.86
+        m.add(wares.cloth([(x0+x-.38, y0+.03, z), (x0+x+.38, y0+.03, z), (x0+x+.36, y0+.10, z-1.05), (x0+x-.36, y0+.10, z-1.05)], K.dyes(), row, sag=.03, hem="raw", seed=j))
+    m.solid((x0, y0, gz(x0, y0)+1.), (2.6, .5, 2.))
+    s.here("DryingFrame", m, (x0, y0, gz(x0, y0)))
+    # green
+    g = np.random.default_rng(9)
+    n = 0
+    while n < 46:
+        t, r = g.uniform(0, math.tau), g.uniform(15, 34)
+        x, y = r*math.cos(t), r*math.sin(t)
+        if abs(x+3.5) < 3 and y < -8:
+            continue
+        s.plant("fern" if n % 3 else "leafy", CX+x, CY+y, g.uniform(.6, 1.2), t)
+        n += 1
+    for x, y, k, t in ((-24, 13, "tree", 11.), (19, 20, "tree", 12.), (23, -9, "tree", 10.), (-23, -14, "tallpalm", 13.), (9, 27, "banana", 7.), (-8, 26, "tree", 12.5), (17, -20, "palm", 2.4), (-27, 2, "banana", 6.)):
+        s.plant(k, CX+x, CY+y, t, x)
+    s.water.append(dict(id="show-lilmothiit/den-pool", what="the den field's pool: still, brown, its bed out of sight", level=0., at=land.world(CX+1, CY-5., 0), outline=[land.world(CX+1+1.25*7.5*math.cos(t), CY-5.+7.5*math.sin(t))[:2] for t in np.linspace(0, math.tau, 24, endpoint=False)], flow=0))
+
+
+def path(m, L, wide, seed):
+    """Trodden earth between two places, its edges uneven, a finger over the ground."""
+    r = F.Run([(CX+x, CY+y, 0) for x, y in L], (wide, 1), step=.7, floor=False)
+    X = np.linspace(-1, 1, 6)
+    G = r.P[:, None]+r.S[:, None]*(X[None, :, None]*wide/2*(1+.22*F.noise3(r.P*1., seed, 2.2))[:, None, None])
+    G[..., 2] = land.ground(G[..., 0], G[..., 1])+.035-.10*(np.abs(X) > .99)
+    c = np.interp(np.abs(X), [0, .6, 1.], [1.05, .9, .55])[None]*(1+.08*F.noise3(G, seed+3, 1.6, 2))
+    m.grid(FLOOR, G, G[..., :2]/4., np.clip(c, 0, 1), True, back=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
+
+
+def village(s):
+    """The ground before the great dome, where the digger works by day."""
+    S = Space(s, "DenField", "Before the great dome", "a digger's finds laid out to dry between the pool and the door, and a cold camp fire", CX-.2, CY+4.1, (4.2, 1.7), whose=WHO)
+    S.reserve("crates", "store", 2.4, .9, 2.6, (.65, .45, .4))
+    S.reserve("table", "table", 1.0, -.6, .2, (.95, .9, .9))
+    S.reserve("basket", "store", 3.2, .2, 2., (.5, .5, .6))
+    S.reserve("barrel", "store", -3.3, .9, math.pi*1.0, (.7, .7, 1.))
+    S.things += [it("crates", "crate", "store", "packed with straw for Blackrose", WHO, fills="crates"), it("table", "small table", "table", "finds are brushed clean here in the light", WHO, fills="table"), it("basket", "deep basket", "store", "earth to be sieved", WHO, fills="basket"),
+                 it("stool", "stool", "seat", "the digger sits with the dome behind", WHO, at="table", side="left", gap=.08), it("barrel", "store barrel", "store", "rain water: nobody drinks from the pool", WHO, fills="barrel"),
+                 goods("finds", "table", "tools", "a chipped bowl, a beaker and a ladle", WHO, "bowl|beaker|broom", "some")]
+    S.write((-1.2, 1.2, 3.1), "the way from the pool to the door")
+
+
+def warren():
+    R = Room("Warren", "The warren under the great dome", "five dug rooms joined in a ring behind a round hearth, a digger's camp in the first of them, and a sixth room that he has not found", "home", WHO, ((.050, .042, .034), (.030, .025, .020), (.042, .035, .028)), "the ring of floor round the hearth, where a clan sat")
+    hearth = F.Chamber((0, 0, 0), size="hearth", seed=3)
+    sleep = F.Chamber((9.4, 2.6, 0.), 3.1, 3.0, seed=5)
+    store = F.Chamber((6.2, 11.0, -.75), size="den", seed=6)
+    elder = F.Chamber((-8.6, -3.2, 0.), size="den", skin="lime", seed=7)
+    kits = F.Chamber((-9.3, 6.6, 0.), 2.2, 2.45, skin="lime", seed=8)
+    # ways, each between two gates
+    door_a = np.array([-.9, -9.6, .55])
+    ga = -1.75
+    r_in = F.Run([hearth.gate(ga, "two"), (-1.2, -7., .25), (*door_a, -1.62+math.pi)], "two", seed=11)
+    r_sl = F.Run([hearth.gate(.15, "way"), (5.9, 1.5, .05), sleep.gate(math.pi+.12, "way")], "way", seed=12)
+    r_st = F.Run([sleep.gate(1.55, "two"), (10.2, 8.2, -.35), (9.8, 10.9, -.7), store.gate(.0, "two")], "two", seed=13)
+    door_b = np.array([-3.4, 16.2, .35])
+    r_bk = F.Run([store.gate(2.5, "two"), (2.4, 14.6, -.55), (-.6, 15.6, -.1), (*door_b, 0.)], "two", seed=14)
+    r_el = F.Run([hearth.gate(math.pi+.12, "two"), (-5.4, -1.4, .0), elder.gate(.45, "two")], "two", seed=15)
+    r_ki = F.Run([hearth.gate(2.15, "one"), (-3.6, 5.2, .0), (-5.2, 8.6, .0), (-7.4, 9.6, .0), kits.gate(1.15, "one")], "one", seed=16)
+    # holes, shelves
+    for i, t in enumerate((-.95, -.42, .12, .66)):
+        sleep.niche(t, .42, 1.0, .66, 1.55)
+        if i != 1:
+            sleep.niche(t+.04, 1.38, .92, .62, 1.45)
+    A = [K.shelf(hearth, -.62, .95, 1.5), K.shelf(hearth, 1.05, .95, 2.3), K.shelf(store, -1.35, .9, 1.5), K.shelf(store, 4.2-math.pi*2, 1.05, 1.5), K.shelf(elder, 2.6, 1.0, 1.5), K.shelf(kits, -.6, .8, .9), K.shelf(kits, 3.0, .7, 1.5)]
+    M = {}
+    for k, c in (("Hearth", hearth), ("Sleep", sleep), ("Store", store), ("Elder", elder), ("Kits", kits)):
+        M[k] = m = Mesh()
+        c.build(m)
+    m = M["Hearth"]
+    K.roots(m, hearth, 6, 3)
+    for t in (.75, 2.75, 4.95, 5.9):                        # ribs up the wall to the smoke ring
+        P = [hearth.f(np.array(t*hearth.R), np.array(v))-hearth.dir(t)*.05 for v in np.linspace(.0, hearth.v_[-1]*.86, 9)]
+        craft.bent(m, P, .13, .11, W, "beam0", up=hearth.side(t), arris=.014, col=.85, seed=int(t*10))
+    K.cover_ring(m, (0, 0, 3.32), 1.0, .06, col=(.9, .8, .7))
+    fire = K.hearth(m, (0, 0, 0), .66, 3.45, 2)
+    K.painting(m, hearth, 2.72, 1.05, 1.25, 1.35, "hearth")
+    K.peg_rail(m, hearth, -2.45, 1.75, 1.3, 4, 1)
+    K.mask(m, hearth.at+hearth.dir(1.05)*(hearth.rz(1.95)-.10)+[0, 0, 2.15], 1.05+math.pi, 0)
+    K.mask(m, hearth.at+hearth.dir(1.30)*(hearth.rz(1.95)-.10)+[0, 0, 2.02], 1.30+math.pi, 1, .23)
+    m = M["Sleep"]
+    K.roots(m, sleep, 5, 4)
+    K.cloth_panel(m, sleep, 2.35, 1.9, .9, 1.0, "orange", 2)
+    for i, t in enumerate((-.95, .66)):
+        K.charms(m, sleep.at+sleep.dir(t-.2)*2.85+[0, 0, 2.02], sleep.at+sleep.dir(t+.2)*2.85+[0, 0, 2.02], .08, 3, i, .13)
+    m = M["Store"]
+    K.neck_jars(m, store, (-.55, -.32, .55, .80, 1.05), .32, 3)
+    K.neck_jars(m, store, (.62, .92), .95, 9)
+    K.roots(m, store, 5, 5)
+    K.jar(m, store.at+store.dir(1.35)*2.05, .9, .28, 0, 3, True)
+    K.jar(m, store.at+store.dir(1.68)*2.1, .75, .25, 1, 4)
+    K.jar(m, store.at+store.dir(1.05)*1.95, .7, .26, 1, 5, state="smashed")
+    m = M["Elder"]
+    K.painting(m, elder, -1.45, .80, 4.6, 1.35, "frieze")
+    K.painting(m, elder, 1.55, .95, 1.5, 1.2, "ash")
+    K.nest(m, elder.at+elder.dir(-2.55)*1.42, -2.55+H, 3.1, 1.6, 1, pillow=False)
+    K.roots(m, elder, 3, 6, (.4, .9))
+    m = M["Kits"]
+    for i, t in enumerate((-1.45, -2.25)):
+        K.nest(m, kits.at+kits.dir(t)*1.36, t+H, .95, .72, i)
+    K.painting(m, kits, -1.85, .62, 4.4, 1.3, "frieze")
+    K.peg_rail(m, kits, 2.15, 1.35, 1.0, 3, 2)
+    K.kite(m, kits.at+[.1, .1, 2.0], "kit", .7, .25, kits.at+[.1, .1, 2.42], 3)
+    for t in (.4, .75):
+        K.jar(m, kits.at+kits.dir(t)*1.75, .42, .15, int(t*4) % 2, 6, True)
+    for k, c in (("Hearth", hearth), ("Sleep", sleep), ("Store", store), ("Elder", elder), ("Kits", kits)):
+        R.here("Room"+k, M[k], c.at, "room")
+    for k, r in (("In", r_in), ("Sleep", r_sl), ("Store", r_st), ("Back", r_bk), ("Elder", r_el), ("Crawl", r_ki)):
+        m = Mesh()
+        r.build(m)
+        for i, t in enumerate(np.linspace(0, 1, max(2, round(r.length/1.7))+1)):
+            if k == "Crawl" and i == 0:
+                continue
+            p, a, w, h = r.at(t)
+            K.rib(m, p, a, 2*w, h, i, .11, broken=k == "Store" and i == 2)
+        if k == "Store":
+            p, a, w, h = r.at(.5)
+            K.prop(m, p+K.side(a)*w*.62, p+K.side(a)*w*.5+[0, 0, h*.88], 1)
+            K.prop(m, p-K.side(a)*w*.70+K.out(a)*.5, p-K.side(a)*w*.55+K.out(a)*.4+[0, 0, h*.80], 2)
+        R.here("Run"+k, m, r.P[r.n//2])
+    m = Mesh()
+    t = 2.15
+    K.false_wall(m, hearth.at+hearth.dir(t)*(hearth.R+.18), t, 1.16, 2.1, 3, open_=.0)
+    R.here("FalseWall", m, hearth.at+hearth.dir(t)*hearth.R)
+    for k, p, a in (("den/warren", door_a, 1.52), ("den/back", door_b, 0.)):
+        q = np.array([p[0], p[1], p[2]])
+        R.put("DenDoor", K.door(*F.WIDTHS["two"], 1), q, a)
+        R.door(k, "DenDoor", "out to the pool" if k.endswith("n") and "warren" in k else "out by the small dome", q, a, *F.WIDTHS["two"], "out to the pool" if "warren" in k else "out behind the store")
+    for i, (p, a, size) in enumerate(A):
+        R.top(f"shelf-{i}", p, a, size)
+    # what gives light: the hearth, the digger's lanterns, the day down the smoke hole
+    R.fires.append(dict(id="hearth", kind="hearth", at=[0., 0., .16], light=True, fixture="built in", width=.62))
+    m = Mesh()
+    L = []
+    for c, t, r, z in ((sleep, 2.0, 1.2, 2.72), (elder, .9, .9, 2.55), (store, 2.0, .8, 2.62), (hearth, 5.2, 2.4, 2.8)):
+        p = c.at+c.dir(t)*r+[0, 0, z]
+        L.append(K.lantern(m, p))
+    p, a, w, h = r_in.at(.72)
+    L.append(K.lantern(m, p+[0, 0, h-.04], .3, .11))
+    R.here("Lanterns", m, (0, 0, 2.))
+    for i, p in enumerate(L):
+        R.lamp(f"lantern-{i+1}", p)
+    R.glow("kits-crack", kits.at+[.3, .2, 2.0], 26, (.72, .86, 1.), 5., .4, "a crack in the crown, no wider than a hand, where the day comes in", True)
+    # furniture
+    for n, c in (("A", hearth), ("S", sleep), ("T", store), ("E", elder), ("K", kits)):
+        R.zone(n, c)
+    X = R.things
+    p = elder.at+elder.dir(-2.55)*1.42
+    R.reserve("bed", "berth", p[0], p[1], -2.55+H, (2.05, .95, 1.), p[2])
+    X += [dict(id="bed", piece="sleeping pallet", role="bed", put={"fills": "bed"}, user=WHO, must=True, why="laid in an elder's clay nest, the only one long enough")]
+    R.wall("chest", elder, -.45, (.8, .6, .6), "chest")
+    X += [box("chest", "small chest", "household", 2, "his notes, his money and the best of what he has dug; he has the key", WHO, fills="chest"), goods("on-chest", "chest", "papers", "a letter, a pen and ink", WHO, "certificate|pen|ink")]
+    st = lambda c, *rows, who=WHO: [R.stand(c, t, p, w, who, i) for t, p, w, *i in rows for i in [i[0] if i else None]]
+    st(elder, (1.15, "murk jar", "lamp oil"), (2.05, "lidded basket", "clean clothes"), (1.55, "small lidded basket", "letters"), (-.95, "small crate", "books, and the straw they came in"))
+    R.wall("table", hearth, -1.02, (.95, .9, .9), "table")
+    X += [it("table", "small table", "table", "he eats and draws his plans on it", WHO, fills="table"), it("stool", "stool", "seat", "he sits with his back to the wall", WHO, at="table", side="left", gap=.06),
+          goods("on-table", "table", "kitchen", "his supper: a bowl of soup, bread and a beaker, and a candle", WHO, "bowl|bread|beaker|candle", "some"), goods("shelf-a", "shelf-0", "household", "bowls of the fox-folk's, too small for a grown hand", "free", "bowl|beaker|dish", "some"),
+          goods("shelf-b", "shelf-1", "tools", "an iron dagger, pots that he has mended and a ladle", WHO, "iron dagger|bowl|pot|ladle", "full")]
+    st(hearth, (3.95, "store barrel", "water from the rain butt"), (3.62, "small crate", "nails and cord"), (1.32, "small wide basket", "sherds of another"), (6.24, "small firewood stack", "for the night"), (2.95, "firewood", "bog oak, dug out and dried", "wood"), (2.60, "iron cooking pot", "soup, off the fire"), (.62, "crate", "finds for Blackrose, packed in straw", "crate"), (.80, "deep basket", "earth to be sieved"),
+       (1.62, "wide jar", "saltrice"), (1.80, "tied sack", "saltrice"), (4.12, "small lidded basket", "string and labels"), (5.92, "wide basket", "roots"), (.42, "small wide basket", "sherds of one bowl"))
+    X += [it("rug", "woven rug", "dressing", "his bed until he found the elder's room", WHO, at="wood", side="front", gap=.25)]
+    st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (2.95, "stack of small casks", "the digger's own: lamp oil and ale"), (3.30, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.30, "tied sack", "sifted earth"), (3.62, "small wide basket", "sherds"), (2.72, "small lidded basket", "beads, counted"))
+    X += [goods("shelf-c", "shelf-2", "stores", "jars that he has numbered", WHO, "pot|bowl|pot", "some"), goods("shelf-d", "shelf-3", "stores", "roots and garlic", WHO, "garlic|food leek|root", "some")]
+    st(sleep, (1.02, "lidded basket", "small clothes, folded"), (4.05, "wide jar", "dry"), (4.35, "deep basket", "nutshells, and a doll's arm"), (2.05, "small wide basket", "acorns that have gone to dust"), (2.72, "small lidded basket", "beads"), (4.62, "small wide basket", "dust"), (1.83, "small lidded basket", "a kit's shoes"), who="free")
+    X += [it("sleep-rug", "rush rug", "dressing", "rushes, plaited by somebody who was waiting", "free", middle="zone:S", faces="n"), goods("shelf-e", "shelf-4", "papers", "a candle, ink and a letter", WHO, "candle|ink|certificate", "some"),
+          goods("shelf-f", "shelf-5", "offerings", "an amethyst and a beaker, put by for a child who did not come back for them", "free", "gem amethyst|beaker", "few"), goods("shelf-g", "shelf-6", "offerings", "a garnet and two coins in a bowl, a kit's whole treasure", "free", "gem garnet|coin|bowl", "some")]
+    R.wall("kit-chest", kits, .02, (.45, .35, .3), "chest")
+    X += [box("kit-chest", "strongbox", "treasure", 0, "what the clan hid with its children: the best thing in the den, for whoever looks behind the fire", "free", fills="kit-chest")]
+    st(kits, (2.55, "small wide basket", "feathers"), (3.55, "small lidded basket", "carved foxes"), (4.05-.12, "small wide basket", "nuts"), who="free")
+    R.people = [dict(who=WHO, at="table", side="left", does="draws the den by lamplight")]
+    R.gives = dict(who=WHO, before="a way behind the hearth", use="dungeon", open="by day", lock="none", gives=[dict(kind="treasure", what="the kits' hidden box", new=False, at=["kit-chest"]), dict(kind="treasure", what="the digger's chest", new=False, at=["chest"])], why="a player who asks why a wall has roots on one side alone finds the kits' room")
+    R.view("at the hearth", (2.9, -1.7, 1.62), (-1.6, .9, 1.15), 20)
+    R.view("from the door", (-.95, -7.4, 1.95), (-.1, 0, 1.0), 24)
+    R.view("sleeping-holes", sleep.at+[-1.9, -1.2, 1.6], sleep.at+[2.4, .7, 1.05], 20)
+    R.view("the stores", store.at+[1.6, -1.2, 1.6], store.at+[-.4, 1.8, .95], 20)
+    R.view("the elder's room", elder.at+[1.7, .7, 1.6], elder.at+[-1.5, -.9, .95], 19)
+    R.view("behind the fire", kits.at+[.75, 1.35, 1.55], kits.at+[-.6, -1.4, .85], 18)
+    return R

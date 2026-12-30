@@ -1,0 +1,1346 @@
+{
+ "shell": "Warren",
+ "slot": "show-lilmothiit/Warren",
+ "title": "The warren under the great dome",
+ "turn": 0,
+ "about": "five dug rooms joined in a ring behind a round hearth, a digger's camp in the first of them, and a sixth room that he has not found",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.05,
+   0.042,
+   0.034
+  ],
+  "down": [
+   0.03,
+   0.025,
+   0.02
+  ],
+  "sides": [
+   0.042,
+   0.035,
+   0.028
+  ]
+ },
+ "built": {
+  "for": "the digger who has made camp",
+  "by": "Lilmothiit",
+  "holder": "the digger who has made camp"
+ },
+ "gives": {
+  "who": "the digger who has made camp",
+  "before": "a way behind the hearth",
+  "use": "dungeon",
+  "open": "by day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the kits' hidden box",
+    "new": false,
+    "at": [
+     "kit-chest"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the digger's chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   }
+  ],
+  "why": "a player who asks why a wall has roots on one side alone finds the kits' room"
+ },
+ "operator": "the digger who has made camp",
+ "arrival": [
+  -0.842,
+  -8.451,
+  0.55,
+  -0.0508
+ ],
+ "doors": [
+  {
+   "slot": "show-lilmothiit/den/warren/in",
+   "base": "ARGLmDenDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/den/warren",
+   "position": [
+    -0.9,
+    -9.6,
+    0.55,
+    -0.0508
+   ],
+   "arrival": [
+    -0.842,
+    -8.451,
+    0.55,
+    -0.0508
+   ],
+   "clear": [
+    1.5,
+    2.2
+   ],
+   "says": "out to the pool"
+  },
+  {
+   "slot": "show-lilmothiit/den/back/in",
+   "base": "ARGLmDenDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/den/back",
+   "position": [
+    -3.4,
+    16.2,
+    0.35,
+    -1.5708
+   ],
+   "arrival": [
+    -2.25,
+    16.2,
+    0.35,
+    -1.5708
+   ],
+   "clear": [
+    1.5,
+    2.2
+   ],
+   "says": "out behind the store"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -11.975,
+   -10.541,
+   -0.87
+  ],
+  "hi": [
+   14.108,
+   17.086,
+   3.731
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.8,
+    -2.8,
+    0.0
+   ],
+   "hi": [
+    2.8,
+    2.8,
+    2.88
+   ],
+   "floor": 50.3,
+   "headroom": 2.7
+  },
+  {
+   "zone": "S",
+   "lo": [
+    7.23,
+    0.43,
+    0.0
+   ],
+   "hi": [
+    11.57,
+    4.77,
+    2.4
+   ],
+   "floor": 30.2,
+   "headroom": 2.25
+  },
+  {
+   "zone": "T",
+   "lo": [
+    4.31,
+    9.11,
+    -0.75
+   ],
+   "hi": [
+    8.09,
+    12.89,
+    1.53
+   ],
+   "floor": 22.9,
+   "headroom": 2.14
+  },
+  {
+   "zone": "E",
+   "lo": [
+    -10.49,
+    -5.09,
+    0.0
+   ],
+   "hi": [
+    -6.71,
+    -1.31,
+    2.28
+   ],
+   "floor": 22.9,
+   "headroom": 2.14
+  },
+  {
+   "zone": "K",
+   "lo": [
+    -10.84,
+    5.06,
+    0.0
+   ],
+   "hi": [
+    -7.76,
+    8.14,
+    1.96
+   ],
+   "floor": 15.2,
+   "headroom": 1.84
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "at the hearth": [
+   [
+    2.9,
+    -1.7,
+    1.62
+   ],
+   [
+    -1.6,
+    0.9,
+    1.15
+   ],
+   20
+  ],
+  "from the door": [
+   [
+    -0.95,
+    -7.4,
+    1.95
+   ],
+   [
+    -0.1,
+    0.0,
+    1.0
+   ],
+   24
+  ],
+  "sleeping-holes": [
+   [
+    7.5,
+    1.4000000000000001,
+    1.6
+   ],
+   [
+    11.8,
+    3.3,
+    1.05
+   ],
+   20
+  ],
+  "the stores": [
+   [
+    7.800000000000001,
+    9.8,
+    0.8500000000000001
+   ],
+   [
+    5.8,
+    12.8,
+    0.19999999999999996
+   ],
+   20
+  ],
+  "the elder's room": [
+   [
+    -6.8999999999999995,
+    -2.5,
+    1.6
+   ],
+   [
+    -10.1,
+    -4.1000000000000005,
+    0.95
+   ],
+   19
+  ],
+  "behind the fire": [
+   [
+    -8.55,
+    7.949999999999999,
+    1.55
+   ],
+   [
+    -9.9,
+    5.199999999999999,
+    0.85
+   ],
+   18
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "shelf-0",
+   "role": "top",
+   "position": [
+    3.421,
+    -2.442,
+    0.962,
+    0.9508
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-1",
+   "role": "top",
+   "position": [
+    2.092,
+    3.646,
+    0.962,
+    2.6208
+   ],
+   "extent": [
+    2.1799999999999997,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-2",
+   "role": "top",
+   "position": [
+    6.825,
+    8.215,
+    0.162,
+    0.2208
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-3",
+   "role": "top",
+   "position": [
+    4.824,
+    8.553,
+    0.312,
+    -0.5124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-4",
+   "role": "top",
+   "position": [
+    -11.02,
+    -1.744,
+    1.012,
+    -2.1124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-5",
+   "role": "top",
+   "position": [
+    -7.366,
+    5.277,
+    0.812,
+    0.9708
+   ],
+   "extent": [
+    0.78,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-6",
+   "role": "top",
+   "position": [
+    -11.647,
+    6.934,
+    0.712,
+    -1.7124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "bed",
+   "role": "berth",
+   "position": [
+    -9.779,
+    -3.992,
+    0.0,
+    -0.9792
+   ],
+   "extent": [
+    2.05,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -6.572,
+    -4.18,
+    0.0,
+    1.1208
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-3",
+   "role": "store",
+   "position": [
+    -7.604,
+    -0.974,
+    0.0,
+    2.7208
+   ],
+   "extent": [
+    0.32,
+    0.32,
+    0.39
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-4",
+   "role": "store",
+   "position": [
+    -9.681,
+    -1.12,
+    0.0,
+    -2.6624
+   ],
+   "extent": [
+    0.44,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-5",
+   "role": "store",
+   "position": [
+    -8.549,
+    -0.762,
+    0.0,
+    3.1208
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-6",
+   "role": "store",
+   "position": [
+    -7.184,
+    -5.181,
+    0.0,
+    0.6208
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "table",
+   "role": "table",
+   "position": [
+    1.773,
+    -2.886,
+    0.0,
+    0.5508
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "barrel-12",
+   "role": "store",
+   "position": [
+    -2.427,
+    -2.542,
+    0.0,
+    -0.7624
+   ],
+   "extent": [
+    0.72,
+    0.71,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-13",
+   "role": "store",
+   "position": [
+    -3.303,
+    -1.713,
+    0.0,
+    -1.0924
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-14",
+   "role": "store",
+   "position": [
+    0.925,
+    3.611,
+    0.0,
+    2.8908
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "stack-15",
+   "role": "store",
+   "position": [
+    3.694,
+    -0.16,
+    0.0,
+    1.5276
+   ],
+   "extent": [
+    0.53,
+    0.36,
+    0.44
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    -3.551,
+    0.689,
+    0.0,
+    -1.7624
+   ],
+   "extent": [
+    1.03,
+    0.47,
+    0.55
+   ],
+   "built": false
+  },
+  {
+   "id": "pot-17",
+   "role": "store",
+   "position": [
+    -3.085,
+    1.856,
+    0.0,
+    -2.1124
+   ],
+   "extent": [
+    0.58,
+    0.55,
+    0.76
+   ],
+   "built": false
+  },
+  {
+   "id": "crate",
+   "role": "store",
+   "position": [
+    2.955,
+    2.11,
+    0.0,
+    2.1908
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-19",
+   "role": "store",
+   "position": [
+    2.528,
+    2.603,
+    0.0,
+    2.3708
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-20",
+   "role": "store",
+   "position": [
+    -0.178,
+    3.613,
+    0.0,
+    -3.0924
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-21",
+   "role": "store",
+   "position": [
+    -0.829,
+    3.552,
+    0.0,
+    -2.9124
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-22",
+   "role": "store",
+   "position": [
+    -2.079,
+    -3.088,
+    0.0,
+    -0.5924
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-23",
+   "role": "store",
+   "position": [
+    3.417,
+    -1.298,
+    0.0,
+    1.2076
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-24",
+   "role": "store",
+   "position": [
+    3.404,
+    1.52,
+    0.0,
+    1.9908
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-26",
+   "role": "store",
+   "position": [
+    5.265,
+    13.155,
+    -0.75,
+    -2.7324
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-27",
+   "role": "store",
+   "position": [
+    8.0,
+    9.535,
+    -0.75,
+    0.8876
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "casks-28",
+   "role": "store",
+   "position": [
+    3.918,
+    11.443,
+    -0.75,
+    -1.7624
+   ],
+   "extent": [
+    1.14,
+    0.39,
+    0.73
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-29",
+   "role": "store",
+   "position": [
+    3.815,
+    10.619,
+    -0.75,
+    -1.4124
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-30",
+   "role": "store",
+   "position": [
+    8.509,
+    10.62,
+    -0.75,
+    1.4076
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-31",
+   "role": "store",
+   "position": [
+    7.497,
+    9.053,
+    -0.75,
+    0.5876
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-32",
+   "role": "store",
+   "position": [
+    4.049,
+    9.884,
+    -0.75,
+    -1.0924
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-33",
+   "role": "store",
+   "position": [
+    3.993,
+    11.99,
+    -0.75,
+    -1.9924
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-36",
+   "role": "store",
+   "position": [
+    10.827,
+    4.923,
+    0.0,
+    2.5908
+   ],
+   "extent": [
+    0.44,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-37",
+   "role": "store",
+   "position": [
+    7.731,
+    0.46,
+    0.0,
+    -0.6624
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-38",
+   "role": "store",
+   "position": [
+    8.434,
+    0.052,
+    0.0,
+    -0.3624
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-39",
+   "role": "store",
+   "position": [
+    8.097,
+    5.107,
+    0.0,
+    -2.6624
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-40",
+   "role": "store",
+   "position": [
+    6.827,
+    3.754,
+    0.0,
+    -1.9924
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-41",
+   "role": "store",
+   "position": [
+    9.139,
+    -0.213,
+    0.0,
+    -0.0924
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-42",
+   "role": "store",
+   "position": [
+    8.677,
+    5.326,
+    0.0,
+    -2.8824
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "kit-chest",
+   "role": "chest",
+   "position": [
+    -7.405,
+    6.638,
+    0.0,
+    1.5908
+   ],
+   "extent": [
+    0.45,
+    0.35,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-48",
+   "role": "store",
+   "position": [
+    -10.911,
+    7.683,
+    0.0,
+    -2.1624
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-49",
+   "role": "store",
+   "position": [
+    -11.077,
+    5.831,
+    0.0,
+    -1.1624
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-50",
+   "role": "store",
+   "position": [
+    -10.668,
+    5.223,
+    0.0,
+    -0.7824
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  }
+ ],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "at": [
+    0.0,
+    0.0,
+    0.16
+   ],
+   "light": true,
+   "fixture": "built in",
+   "width": 0.62
+  },
+  {
+   "id": "lantern-1",
+   "kind": "lantern",
+   "at": [
+    8.901,
+    3.691,
+    2.43
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-2",
+   "kind": "lantern",
+   "at": [
+    -8.041,
+    -2.495,
+    2.26
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-3",
+   "kind": "lantern",
+   "at": [
+    5.867,
+    11.727,
+    1.58
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-4",
+   "kind": "lantern",
+   "at": [
+    1.124,
+    -2.12,
+    2.51
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-5",
+   "kind": "lantern",
+   "at": [
+    -0.998,
+    -8.161,
+    2.379
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "water": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "kits-crack",
+   "at": [
+    -9.0,
+    6.8,
+    2.0
+   ],
+   "radius": 5.0,
+   "strength": 0.09,
+   "colour": [
+    0.72,
+    0.86,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "a crack in the crown, no wider than a hand, where the day comes in"
+  }
+ ],
+ "people": [
+  {
+   "who": "the digger who has made camp",
+   "at": "table",
+   "side": "left",
+   "does": "draws the den by lamplight"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-lilmothiit/f13c59047433ad51",
+   "mesh": "ARGLmRoomHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/35e81edcd6dbe718",
+   "mesh": "ARGLmRoomSleep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    658.0,
+    182.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/228835b20a123289",
+   "mesh": "ARGLmRoomStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    434.0,
+    770.0,
+    -52.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/e3d287a6db783a2e",
+   "mesh": "ARGLmRoomElder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -602.0,
+    -224.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/ef0b5efe74fa15c8",
+   "mesh": "ARGLmRoomKits",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -651.0,
+    462.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/0fd8714ab904536c",
+   "mesh": "ARGLmRunIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -83.847,
+    -493.077,
+    17.985
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/d50e6382c4a9b653",
+   "mesh": "ARGLmRunSleep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    381.774,
+    74.5,
+    1.812
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/4569d6682e53bd19",
+   "mesh": "ARGLmRunStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    712.935,
+    611.392,
+    -30.129
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/c5e89a2e890534cf",
+   "mesh": "ARGLmRunBack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    56.243,
+    1063.65,
+    -22.086
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/9f73d28d017d1665",
+   "mesh": "ARGLmRunElder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -351.754,
+    -53.972,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/fbe7845b9e4333d1",
+   "mesh": "ARGLmRunCrawl",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -326.963,
+    540.436,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/3814ae17dab663f1",
+   "mesh": "ARGLmFalseWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -153.26,
+    234.332,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/3f7da13d5780a6cd",
+   "mesh": "ARGLmDenDoor",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/den/warren/in",
+   "position": [
+    -63.0,
+    -672.0,
+    38.5
+   ],
+   "yaw": -1.52,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/5d04a2055b6a0dec",
+   "mesh": "ARGLmDenDoor",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/den/back/in",
+   "position": [
+    -238.0,
+    1134.0,
+    24.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/28a04e40269b2725",
+   "mesh": "ARGLmLanterns",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    140.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  }
+ ],
+ "cost": {
+  "triangles": 33420,
+  "draws": 66,
+  "placed": 15,
+  "models": 14,
+  "solids": 454
+ }
+}
