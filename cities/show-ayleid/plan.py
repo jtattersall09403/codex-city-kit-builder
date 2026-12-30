@@ -10,7 +10,7 @@ PLANS = {
     "theatre": ("The singers’ stair", "KeystoneHall", "A broken bronze door behind the stage leads down to the last glowing keystone.",
                 ["loriasel", "mine-25-m68"], [1,2,3,4,5,6,7,8,12,13,14,15,17,28], (-2.5,-5.2,4.61,25), "barsaebic"),
     "sculptor": ("The court below the reeds", "SculptorsCourt", "Relic hunters sleep beside the sculptor’s tools at the foot of the light well.",
-                 ["ayleid-ruin-m15-m69","tribal-camp-m7-m80","joxhi"], [1,2,3,4,5,6,7,8,10,11,15,17,18,19,22], (19,-6,None,295), "barsaebic"),
+                 ["ayleid-ruin-m15-m69","tribal-camp-m7-m80","joxhi"], [1,2,3,4,5,6,7,8,10,11,15,17,18,19,22], (-1.2,18,None,180), "barsaebic"),
     "bath": ("The flooded baths", "BathHalls", "A swimmer can climb onto the ledges between dives and search for the bather’s ring.",
              ["ayleid-ruin-m8-m65","ayleid-ruin-m18-m71","stormhold"], [1,2,3,4,5,6,7,9,15,16,17,19,22], (3.4,-19.5,None,350), "barsaebic"),
     "library": ("The broken dome", "BookTunnels", "Books spill into the marsh above a passage to the Fenlord’s tomb.",
@@ -20,7 +20,7 @@ PLANS = {
     "arches": ("A house in the causeway", "ArchHouse", "A river family sells salvage and lets beds beneath the old road.",
                ["stormhold","hixinoag","umpholo","gul-tej"], [1,3,4,9,27,28], (9.5,-16.5,None,325), "gideon-frontier"),
 }
-YARDS = {"theatre":"StageFloor", "library":"ReadingFloor", "arches":"ArchYard"}
+YARDS = {"sculptor":"ShaftFoot", "theatre":"StageFloor", "library":"ReadingFloor", "arches":"ArchYard"}
 
 
 def write():

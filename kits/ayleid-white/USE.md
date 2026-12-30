@@ -32,6 +32,10 @@ joint = stock.shoulder(width=7.32, opening=3., depth=.60, height=.45)
 |Gemin|Use dark cut rock, rounded hand ways and touch niches. Leave all visual signs and fixtures out.|
 |Gideon’s frontier|Set the occupied front in a causeway opening. Return plank and reed work against a salvaged timber sill.|
 
+**Light wells.** At Aransel, use `ward_ay.split_arch` before the north landing. Seat the twelve `ward_ay.lip` sectors at 30° intervals. Start the vertical return with `landing(1.72)`, then five `spiral_step(.9, 6, 1.65)` sections down 4.5 m. In a court replace nine ceiling bays with `court_ay.oculus` and the middle floor with `throat`. Place `inlay` at the same centre. The default silver mount faces +Y, with pins at (±.135, −.06) from the .72 m block up to 2.44 m. Ankle rings centre at .86 m and the neck at 2.20 m. Choose standing, empty or fallen. The place supplies the posed dead at intake.
+
+**Light reach.** Finish layout and set the lights at their sources before `reach_ay.fit(hall)`. This trims overlapping light radii against per-material bounds and preserves fire reaches. Check the result from the path.
+
 **Fitting out.** Place the entrance, stations and clear ways before filling the wall bays. Give the stands their measured tops. Use the local furnishing register only for kit-made fixtures. Use the held catalogue for everything a visitor takes. Keep the crystal fittings cold and pair each emitter with its source. Record light, door and arrival on both sides.
 
 The show covers sections of places. Leave named rewards, posed bodies, trade ownership, the full book slide, Hist models, living canopy, other peoples’ construction and puzzles to the places. See the [demand schedule](../../docs/identities/ayleid/requirements.md).

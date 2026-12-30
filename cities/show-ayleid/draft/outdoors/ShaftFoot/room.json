@@ -1,0 +1,155 @@
+{
+ "shell": "ShaftFoot",
+ "ref_units_per_metre": 70,
+ "ref_turns": "clockwise radians",
+ "slot": "ayleid/sculptor",
+ "title": "ShaftFoot",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "the Sculptor's Knife; silver rods; the lord's chest",
+ "arrival": [
+  0.0,
+  0.0,
+  0.2,
+  0.0
+ ],
+ "doors": [],
+ "bounds": {
+  "lo": [
+   -3.25,
+   -3.25,
+   0.2
+  ],
+  "hi": [
+   3.25,
+   3.25,
+   4.7
+  ]
+ },
+ "zones": [
+  {
+   "zone": "foot",
+   "lo": [
+    -3.25,
+    -3.25,
+    0.2
+   ],
+   "hi": [
+    3.25,
+    3.25,
+    4.7
+   ],
+   "floor": 42.2,
+   "headroom": 4.5
+  }
+ ],
+ "reserves": [
+  {
+   "id": "sort-foot",
+   "role": "seat",
+   "position": [
+    -2.7,
+    -0.35,
+    0.2,
+    -1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.445
+   ],
+   "built": true
+  },
+  {
+   "id": "wash-0-foot",
+   "role": "store",
+   "position": [
+    -2.57,
+    -1.9,
+    0.2,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "wash-1-foot",
+   "role": "store",
+   "position": [
+    -2.6373,
+    -2.5501,
+    0.2,
+    0.0
+   ],
+   "extent": [
+    0.9176,
+    0.9597,
+    0.8713
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "shining-0",
+   "at": [
+    25.724,
+    -16.444,
+    3.127
+   ],
+   "radius": 6,
+   "strength": 0.55,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "shining stones the diggers uncovered"
+  },
+  {
+   "kind": "glow",
+   "id": "a-1",
+   "at": [
+    2.0,
+    -2.6,
+    2.0
+   ],
+   "radius": 6,
+   "strength": 0.82,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a crystal in its cup"
+  }
+ ],
+ "waters": [],
+ "views": {},
+ "people": [],
+ "refs": [],
+ "world": [
+  15400.0,
+  0.0,
+  0.0
+ ]
+}

@@ -1,6 +1,6 @@
 """Sample the routes on both the made faces and their collision, in local metres.
 
-Run python cities/show-ayleid/route.py theatre. This is a design check on the
+Run python cities/show-ayleid/route.py theatre or sculptor. This is a design check on the
 kit sources. The final NIF walk and the game's placement of held goods are separate.
 """
 import argparse
@@ -134,6 +134,43 @@ def theatre(w, outside):
         w.path("coffer", [(9, 61, -6), (6.6, 61, -6), (6.6, 62.1, -6), (6.05, 62.45, -6)])
 
 
+def sculptor(w, outside):
+    """Check the shaft flights, the sorting bench and both galleries of the court."""
+    import works_ay as W
+    ap = W.SIDES_OF[12]
+
+    def arc(x, y, angle, r, z):
+        a = math.radians(angle)
+        return (x+r*math.cos(a), y+r*math.sin(a), z)
+
+    def steps(x, y, angle, sweep, base):
+        # Two guide points per tread. The actual height comes from the mesh.
+        return [arc(x, y, angle-i*sweep/60, 4.62, base+4.5-i*.075) for i in range(61)]
+
+    if outside:
+        top = steps(0, 0, 105, 180, .2)
+        x0, y0 = ground.AT["sculptor"]
+        walk_in = [(-1.2, y, float(ground.ground(x0-1.2, y0+y))) for y in range(18, 13, -1)]
+        w.path("ward-stakes to crown", [*walk_in, (-1.2, 11.35, 4.62),
+                                       (-1.2, 9.5, 4.72), arc(0, 0, 115, 6.8, 4.72),
+                                       arc(0, 0, 115, 4.62, 4.72), top[0]], 1.2)
+        w.path("upper spiral", top)
+        w.path("well threshold", [top[-1], (0, -4.2, .2), (0, -ap+1.05, .2)])
+        w.path("sorting bench", [(0, -4.2, .2), (0, -.35, .2), (-1.85, -.35, .2)])
+    else:
+        y = 1.5-ap
+        lower = steps(6, y, 255, 150, 0)
+        w.path("return landing", [(6, y-ap+1.05, 4.5), (6, y-4.62, 4.5), arc(6, y, 262.5, 4.62, 4.5), lower[0]])
+        w.path("lower spiral", lower)
+        w.path("shaft to drain", [lower[-1], (6, .5, 0), (6, 3, 0), (6, 15, 0)])
+        w.path("workbench", [(6, 15, 0), (6, 31.1, 0)])
+        for side, x in (("west", -3.98), ("east", 15.98)):
+            w.path(side+" gallery", [(x, 9, 0), (x, 15, 0), (x, 21, 0)])
+        w.path("court and tomb stair", [(-3.98, 15, 0), (19.5, 15, 0), (22.5, 15, -1.5),
+                                       (26.4, 15, -1.5)])
+        w.path("lord's chest", [(25.5, 15, -1.5), (25.5, 17.52, -1.5), (29.52, 17.52, -1.5), (29.52, 18.5, -1.5)])
+
+
 def fit(place):
     """Check the furniture tops against the made mesh and the held dimensions.
 
@@ -180,7 +217,7 @@ def fit(place):
     return len(bad)
 
 
-ROUTES = {"theatre": theatre}
+ROUTES = {"theatre": theatre, "sculptor": sculptor}
 
 
 def main(scene):

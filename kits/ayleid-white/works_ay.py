@@ -44,12 +44,12 @@ def lamp_wall():
     return m
 
 
-def lamp_stand():
+def lamp_stand(filled=True):
     """A crystal in a cup on a tall white stem: 1.7 m."""
     m = Mesh()
     spun(m, (0, 0, 0), [(.26, 0, "plain"), (.24, .10, "mould"), (.10, .20, "mould"), (.075, .30, "flutes"), (.10, 1.15, "flutes"), (.12, 1.20, "mould"), (.10, 1.24, "mould"), (.24, 1.42, "wells"), (.25, 1.46, "plain"), (.17, 1.44, "plain")], 10)
     for i, (x, y, h) in enumerate(((0, 0, .42), (.09, .04, .27), (-.06, .08, .24), (-.03, -.09, .30))):
-        crystal(m, (x, y, 1.38), h, .062, (x*.9, y*.9), seed=i)
+        if filled: crystal(m, (x, y, 1.38), h, .062, (x*.9, y*.9), seed=i)
     m.solid((0, 0, .8), (.3, .3, 1.6))
     return m
 
@@ -1319,4 +1319,38 @@ def cave_mouth():
     for q in (-1, 1):
         P = [(q*1.5, -2.2, 0), (q*1.5, -.5, 0), (q*1.5, -.5, 4.2), (q*1.5, -2.2, 4.2)]
         m.poly("AyDark", P if q > 0 else P[::-1], None, .4)
+    return m
+
+
+def shaft_head(sides=12, height=1.6):
+    """The top of a shaft inside: a white kerb, and the sky's light over it."""
+    from lite.mesh import Mesh
+    from stock import TRIM, WHITE
+    m, r = Mesh(), SIDES_OF[sides]/math.cos(math.pi/sides)
+    ringband(m, WHITE, r, 0, r, height, 0, math.tau, sides, None, .9)
+    ringband(m, TRIM, r-.12, height-.25, r-.12, height, 0, math.tau, sides, bays.band("mould"), 1.)
+    n = sides
+    P = [(r*1.02*math.cos(-i*math.tau/n), r*1.02*math.sin(-i*math.tau/n), height) for i in range(n)]
+    m.poly("AyWelk", P, None, 1.)
+    return m
+
+
+def landing(depth=1.72):
+    """The step before the upper door of a shaft: one bay of the stair laid level."""
+    from lite.mesh import Mesh
+    from stock import TRIM, slab
+    m = Mesh()
+    slab(m, TRIM, -1.5, 0, 1.5, depth, -.34, 0., .02, row=bays.band("mould"), under=True)
+    m.solid((0, depth/2, -.17), (3., depth, .34))
+    return m
+
+
+def rods_down():
+    """Two silver rods pulled up and thrown on the floor, bent."""
+    from lite import craft
+    from lite.mesh import Mesh
+    from stock import SILVER
+    m = Mesh()
+    craft.bent(m, [(-.7, 0, .02), (0, .08, .02), (.6, .02, .02)], .026, .026, SILVER, "bar", arris=0.)
+    craft.bent(m, [(-.5, .3, .02), (.1, .22, .05), (.6, .4, .02)], .026, .026, SILVER, "bar", arris=0.)
     return m

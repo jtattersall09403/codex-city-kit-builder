@@ -12,6 +12,12 @@
     "triangles": 100000
   },
   {
+    "space": "ShaftFoot",
+    "made_by": "sculptor.py:outside",
+    "for": "Relic hunters sleep beside the sculptor’s tools at the foot of the light well.",
+    "triangles": 40000
+  },
+  {
     "space": "SculptorsCourt",
     "made_by": "sculptor.py:inside",
     "for": "Relic hunters sleep beside the sculptor’s tools at the foot of the light well.",

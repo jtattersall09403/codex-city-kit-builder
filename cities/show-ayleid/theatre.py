@@ -3,6 +3,7 @@ import math
 
 import ground
 import bays
+import reach_ay
 import sets
 import works_ay as W
 from halls import Halls, Place
@@ -214,7 +215,7 @@ def inside():
         ("tomb","e","The Enchanter needs clear reach above the work surface under the crystal bracket.")]:
         h.free.append(dict(id=zone+"-lamp", at="zone:"+zone, wall=wall, why=reason))
     h.free += [dict(id="nave", at="zone:keystones", why="the way between the keystones is left as they left it"), dict(id="muster", at="zone:guard", why="the knights stood here in ranks")]
-    return h
+    return reach_ay.fit(h)
 
 
 VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.1, 6.4, 8.77), (2, -4, 6.5), 22), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((3.4, -1.6, Z+1.7), (7.8, -9.4, Z+1.7), 24), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},

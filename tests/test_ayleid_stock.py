@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -73,3 +73,19 @@ def test_seat_runner_stays_in_broken_wedge(kit):
         assert np.max(np.abs(np.arctan2(points[:,1],points[:,0]))) < np.pi/24
         assert np.ptp(points, axis=0).max() < 7.
         assert not runner.boxes and not runner.hulls
+
+
+def test_light_crowd_limits_spill(kit):
+    from types import SimpleNamespace
+    import reach_ay
+    _, works = kit
+    lamps = [dict(at=(3.*np.cos(a),3.*np.sin(a),2.), radius=6.5)
+             for a in np.arange(7)*np.pi*2/7]
+    hall = SimpleNamespace(lights=lamps, fires=[], refs=[("post",0.,0.,0.,0.)],
+                           PIECES={"post":works.column(4.5,.35)})
+    assert reach_ay.crowd(lamps)
+    assert list(reach_ay.reaching(hall))
+    reach_ay.fit(hall)
+    assert not reach_ay.crowd(lamps)
+    assert not list(reach_ay.reaching(hall))
+    assert all(1. <= q["radius"] <= 6.5 for q in lamps)

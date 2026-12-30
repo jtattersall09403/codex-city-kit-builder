@@ -40,7 +40,8 @@ def theatre(x, y, h):
 def sculptor(x, y, h):
     r = np.hypot(x, y)
     a = np.arctan2(y, x)
-    h = h+(4.62-h)*(1-ease(12, 31+4*np.sin(a*3), r))
+    walk = ease(4, 12, y)*(1-ease(4, 16, np.abs(x+1.2)))
+    h = h+(4.62-h)*(1-ease(12+11*walk, 31+4*np.sin(a*3)+10*walk, r))
     s = np.hypot(x-24, y+17)                                 # the silted forecourt
     h = np.where(s < 14, np.maximum(h*.45, 1.6*(1-ease(6, 14, s))+.35), h)
     return np.where(r < 8.1, .12, h)

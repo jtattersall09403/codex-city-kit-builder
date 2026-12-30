@@ -14,7 +14,7 @@ sys.path.append(str(ground.HERE.parents[1]/"kits"/"core"))
 from furnish import check  # noqa: E402
 
 ROOMS = dict(theatre="KeystoneHall", sculptor="SculptorsCourt", bath="BathHalls", library="BookTunnels", gemin="VaultsOfGemin", arches="ArchHouse")
-SPACES = dict(theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
+SPACES = dict(sculptor=("ShaftFoot", "foot", "ring", "Rain jars and a bench for the carriers of silver."), theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
 KIND = dict(theatre="temple", sculptor="works", bath="temple", library="store", gemin="temple", arches="home")
 GIVES = dict(theatre="a power from the last keystone; the lord's chest; the Enchanter's table", sculptor="the Sculptor's Knife; silver rods; the lord's chest", bath="the Bather's Ring on its hook; the bath-mistress's chest", library="spell tomes; the brothers' packs; the Fenlord's chest",
              gemin="the way itself, learned by touch; the Orma's chest", arches="two beds to let, elven things for sale, beer")
@@ -173,21 +173,24 @@ def shapes(d):
     return f, room
 
 
-def main(want):
+def main(want, plans=False):
     faults = 0
     for s in want or ROOMS:
         M = importlib.import_module(s)
         todo = [(M.inside(), ROOMS[s], KIND[s], "rooms", None)]
         if s in SPACES:
-            todo.append((M.outside(), SPACES[s][0], "ring" if s == "theatre" else "home", "outdoors", SPACES[s][1]))
+            todo.append((M.outside(), SPACES[s][0], "ring" if s in ("theatre","sculptor") else "home", "outdoors", SPACES[s][1]))
         for P, name, kind, sort, out in todo:
             d = fold(s, P, name, kind, sort, out)
             print("==", name)
-            faults += check.main([str(d)])
+            # A local plan also shows the footprints reserved for held furniture.
+            folder = ground.HERE.parents[1]/"work"/"scratch"/"ayleid-plans"
+            folder.mkdir(parents=True, exist_ok=True)
+            faults += check.main([str(d)]+(["--plan",str(folder/(name+".png"))] if plans else []))
     return int(bool(faults))
 
 
 if __name__ == "__main__":
-    status = main(sys.argv[1:])
+    status = main([s for s in sys.argv[1:] if s!="--plan"], "--plan" in sys.argv)
     print(len(Place.PIECES), "pieces")
     sys.exit(status)
