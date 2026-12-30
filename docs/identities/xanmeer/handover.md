@@ -5,7 +5,7 @@
 ## What there is
 
 - **Three kits**: `kits/xanmeer-stone` (towns that are lived in), `kits/xanmeer-ruin` (wild and broken), `kits/drowned-xanmeer` (halls under water). Each has its `USE.md` and `furnish.json`. The town kit holds what all three share: sheets (`xanlook.py`), blocks (`stones.py`), tier, stair, paving, walls.
-- **Four scenes** in `cities/show-xanmeer`: the drowned temple, the stair street, the crocodile light, the idol pit, with seven rooms and twelve furnished open spaces. Three are for the owner's review.
+- **Four scenes** in `cities/show-xanmeer`: the drowned temple, the stair street, the crocodile light, the idol pit, with seven rooms and thirteen furnished open spaces. Three are for the owner's review.
 - **A study for every scene and room**: `studies/README.md`, with our picture beside each in `cities/show-xanmeer/progress/pairs`.
 - **Water**: `water.json`, 14 spots for the water lane. Channels, spouts and basins are dry until it fills them.
 

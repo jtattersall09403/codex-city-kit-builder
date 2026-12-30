@@ -26,7 +26,7 @@
   },
   {
    "id": "rope",
-   "piece": "rope coil",
+   "piece": "small wide basket",
    "role": "store",
    "put": {
     "against": "s",
@@ -35,12 +35,12 @@
    },
    "why": "the divers' line, long enough for the pool",
    "pose": [
-    2.778,
-    0.342,
+    2.812,
+    0.261,
     1.4,
     3.1416
    ],
-   "form": "ware:RopeCoil"
+   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "basket",
@@ -204,21 +204,29 @@
   },
   {
    "id": "north-jar",
-   "piece": "stack of jars",
-   "role": "store",
+   "role": "goods",
    "put": {
     "against": "e",
     "in": "zone:N",
     "along": 0.45
    },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
    "why": "small jars for the lamps, never lit again",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
    "pose": [
-    7.03,
-    19.429,
+    6.95,
+    19.411,
     1.4,
     4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
+   ]
   },
   {
    "id": "north-jar-2",
@@ -240,21 +248,29 @@
   },
   {
    "id": "star-jar",
-   "piece": "stack of jars",
-   "role": "store",
+   "role": "goods",
    "put": {
     "against": "e",
     "in": "zone:T",
     "along": 0.12
    },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
    "why": "salt and resin for the dead",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
    "pose": [
-    -8.602,
-    21.792,
+    -8.682,
+    21.664,
     1.4,
     4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
+   ]
   },
   {
    "id": "urn-1",

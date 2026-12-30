@@ -375,7 +375,7 @@
   },
   {
    "id": "hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -384,18 +384,18 @@
      0.62
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
     5.595,
     2.905,
-    2.566,
+    2.275,
     0.0
    ],
-   "form": "ware:ResinString"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -404,38 +404,18 @@
      0.7
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     6.363,
     3.28,
-    2.871,
+    2.523,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.68,
-     0.59
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    7.46,
-    2.765,
-    2.157,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -444,14 +424,14 @@
      0.68
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     8.337,
     3.186,
-    2.971,
+    2.274,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "mat",
@@ -584,25 +564,23 @@
    "id": "shelf-1-row-0",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 0
+    "on": "shelf-1-low0"
    },
    "goods": "household",
    "owner": "the quarrymen",
    "amount": "full",
-   "why": "crocks and a kettle",
+   "why": "bowls and gourds",
    "items": [
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:012FE6",
-    "Skyrim.esm:0318FA"
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:098620"
    ]
   },
   {
    "id": "shelf-1-row-1",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 1
+    "on": "shelf-1-low1"
    },
    "goods": "household",
    "owner": "the quarrymen",
@@ -618,8 +596,7 @@
    "id": "shelf-1-row-2",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 2
+    "on": "shelf-1"
    },
    "goods": "household",
    "owner": "the quarrymen",
@@ -627,8 +604,8 @@
    "why": "bottles and bowls",
    "items": [
     "Skyrim.esm:0F2012",
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:0B9BCC"
+    "Skyrim.esm:03199A",
+    "ArgonianLakeHouse.esl:00000B"
    ]
   },
   {
@@ -671,7 +648,7 @@
   },
   {
    "id": "b-hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -680,38 +657,18 @@
      0.3
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
-    3.788,
-    1.406,
-    2.292,
+    3.787,
+    1.402,
+    2.001,
     0.0
    ],
-   "form": "ware:ResinString"
-  },
-  {
-   "id": "b-hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.52,
-     0.27
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    5.704,
-    1.265,
-    2.431,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "b-hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -720,14 +677,14 @@
      0.36
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     6.582,
     1.687,
-    2.993,
+    2.286,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   }
  ],
  "left_free": [

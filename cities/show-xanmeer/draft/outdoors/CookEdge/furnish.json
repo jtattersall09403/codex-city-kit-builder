@@ -1,0 +1,208 @@
+{
+ "room": "CookEdge",
+ "kind": "works",
+ "things": [
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "dry"
+   },
+   "why": "roots and onions dry on it, in reach of the pots",
+   "pose": [
+    -17.374,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "mat-2",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sort"
+   },
+   "why": "where the fish are split",
+   "pose": [
+    -11.156,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "right",
+    "gap": 0.25
+   },
+   "why": "water, a dipper on its rim",
+   "pose": [
+    -15.827,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "left",
+    "gap": 0.2
+   },
+   "why": "greens from the beds",
+   "pose": [
+    -18.813,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "at": "mat",
+    "side": "back",
+    "gap": 0.3
+   },
+   "why": "pickled gourds",
+   "pose": [
+    -17.374,
+    0.813,
+    4.928,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "basket-2",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "at": "mat-2",
+    "side": "right",
+    "gap": 0.2
+   },
+   "why": "shells and husks, for the beds",
+   "pose": [
+    -9.686,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "jar-2",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "mat-2",
+    "side": "left",
+    "gap": 0.25
+   },
+   "why": "oil",
+   "pose": [
+    -12.586,
+    -0.2,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "mat-2",
+    "side": "back",
+    "gap": 0.3
+   },
+   "why": "split and dry, for the cooks",
+   "pose": [
+    -11.156,
+    0.859,
+    4.928,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "mat-goods",
+   "role": "goods",
+   "put": {
+    "on": "dry-top"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "roots, onions and gourds laid out to dry",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Dragonborn.esm:017008",
+    "Skyrim.esm:01BCBC"
+   ]
+  },
+  {
+   "id": "mat-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "sort-top"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "some",
+   "why": "mullet, split, and a knife",
+   "items": [
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:01397E",
+    "King of the Murkmire.esp:0FD88D"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the piers of the cooks' row"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the beds on the roof below"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the stair"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the end of the street"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

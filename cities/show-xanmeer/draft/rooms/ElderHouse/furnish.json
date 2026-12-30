@@ -286,21 +286,29 @@
   },
   {
    "id": "jars",
-   "piece": "stack of jars",
-   "role": "store",
+   "role": "goods",
    "put": {
     "against": "e",
     "in": "zone:A",
     "along": 0.96
    },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
    "why": "herbs in oil",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
    "pose": [
-    11.05,
-    0.644,
+    10.97,
+    0.795,
     0.0,
     4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
+   ]
   },
   {
    "id": "basket",

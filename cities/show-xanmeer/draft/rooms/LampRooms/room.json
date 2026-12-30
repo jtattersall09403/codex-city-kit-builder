@@ -20,12 +20,12 @@
 {"id":"light-2","role":"light","position":[1.95,5.3,-3.17,3.1416],"extent":[0.6,0.6,0.4],"built":true},
 {"id":"light-3","role":"light","position":[4.6,6.6,-7.12,3.1416],"extent":[0.6,0.6,0.4],"built":true},
 {"id":"seat-1","role":"seat","position":[5.558,7.085,-3.95,3.1416],"extent":[1.994,0.46,0.44],"built":false},
-{"id":"light-4","role":"light","position":[4.058,-0.173,-2.844,0.0],"extent":[0.05,0.05,0.4],"built":true},
-{"id":"light-5","role":"light","position":[1.2,7.468,-2.844,3.1416],"extent":[0.05,0.05,0.4],"built":true}],"spots":[],"walls":[],"windows":[],"plants":[],"fires":[{"id":"LampRooms-fire-1","kind":"brazier","at":[1.0,6.315,0.78],"width":0.6,"light":true,"fixture":"Firebowl4852"},
+{"id":"light-4","role":"light","position":[4.058,-0.139,-2.78,0.0],"extent":[0.05,0.05,0.4],"built":true},
+{"id":"light-5","role":"light","position":[1.2,7.434,-2.78,3.1416],"extent":[0.05,0.05,0.4],"built":true}],"spots":[],"walls":[],"windows":[],"plants":[],"fires":[{"id":"LampRooms-fire-1","kind":"brazier","at":[1.0,6.315,0.78],"width":0.6,"light":true,"fixture":"Firebowl4852"},
 {"id":"LampRooms-fire-2","kind":"brazier","at":[1.95,5.3,-3.17],"width":0.6,"light":true,"fixture":"Firebowl4852"},
 {"id":"LampRooms-fire-3","kind":"brazier","at":[4.6,6.6,-7.12],"width":0.6,"light":true,"fixture":"Firebowl4852"},
-{"id":"LampRooms-fire-4","kind":"candle","at":[4.058,-0.173,-2.844],"width":0.05,"light":true,"fixture":"OilLampD356"},
-{"id":"LampRooms-fire-5","kind":"candle","at":[1.2,7.468,-2.844],"width":0.05,"light":true,"fixture":"OilLampD356"}],"lights":[{"kind":"daylight","at":[3.6576,0.9,1.9],"radius":5.0,"strength":1.0,"colour":[0.85,0.93,1.0],"shadow":false,"fixture":"the open jaws beyond the door"},
+{"id":"LampRooms-fire-4","kind":"candle","at":[4.058,-0.139,-2.78],"width":0.05,"light":true,"fixture":"OilLampD356"},
+{"id":"LampRooms-fire-5","kind":"candle","at":[1.2,7.434,-2.78],"width":0.05,"light":true,"fixture":"OilLampD356"}],"lights":[{"kind":"daylight","at":[3.6576,0.9,1.9],"radius":5.0,"strength":1.0,"colour":[0.85,0.93,1.0],"shadow":false,"fixture":"the open jaws beyond the door"},
 {"kind":"well","at":[3.6576,3.6576,-4.8500000000000005],"radius":4.0,"strength":0.3,"colour":[0.62,0.84,0.8],"shadow":false,"fixture":"light that comes up the shaft"}],"dark":"the shaft and the corners behind the jars","mostLightsAtOneSpot":4,"faults":[],"refs":[{"id":"xanmeer/096930054ad83fea","mesh":"ARGXanWallA1C8","type":"STAT","slot":null,"position":[0.0,7.3152,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/f9b683346d961b46","mesh":"ARGXanWall4231","type":"STAT","slot":null,"position":[7.3152,7.3152,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/ca2b0903c02a49ab","mesh":"ARGXanWall0E26","type":"STAT","slot":null,"position":[7.3152,0.0,0.0],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/LampRooms"},
@@ -61,4 +61,4 @@
 {"id":"xanmeer/3cb3734480c65c22","mesh":"ARGXanFirebowl4852","type":"STAT","slot":null,"position":[4.6,6.6,-7.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/90e50c52ef4e5103","mesh":"ARGXanBenchD0EA","type":"STAT","slot":null,"position":[5.5576,7.3152,-3.95],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"},
 {"id":"xanmeer/9579ce986e8098f0","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[4.0576,-0.22,-2.9],"yaw":3.14159,"scale":1.0,"section":"show-xanmeer/LampRooms"},
-{"id":"xanmeer/6a23acc05f83f8cb","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.2,7.5152,-2.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"}],"falls":[],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":17438,"draws":73,"placed":36,"models":33,"lights":7}}
+{"id":"xanmeer/6a23acc05f83f8cb","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.2,7.5152,-2.9],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/LampRooms"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":17582,"draws":74,"placed":36,"models":33,"lights":7}}

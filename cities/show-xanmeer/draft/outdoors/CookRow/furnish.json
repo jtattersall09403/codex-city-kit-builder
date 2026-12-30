@@ -115,21 +115,29 @@
   },
   {
    "id": "jars",
-   "piece": "stack of jars",
-   "role": "store",
+   "role": "goods",
    "put": {
     "against": "n",
     "in": "zone:A",
     "along": 0.82
    },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
    "why": "pickled gourds",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
    "pose": [
-    -9.658,
-    5.496,
+    -9.762,
+    5.416,
     4.928,
     0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
+   ]
   },
   {
    "id": "lamp",
@@ -244,7 +252,7 @@
   },
   {
    "id": "hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -253,18 +261,18 @@
      0.62
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
     -16.985,
     4.107,
-    7.212,
+    6.921,
     0.0
    ],
-   "form": "ware:ResinString"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -273,38 +281,18 @@
      0.7
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     -16.108,
     4.45,
-    7.501,
+    7.153,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.38,
-     0.59
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    -14.854,
-    3.979,
-    7.082,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -313,18 +301,18 @@
      0.68
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     -13.852,
     4.364,
-    7.618,
+    6.921,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "b-hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -333,18 +321,18 @@
      0.6
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
     -12.223,
     4.022,
-    7.196,
+    6.905,
     0.0
    ],
-   "form": "ware:ResinString"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "b-hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -353,38 +341,18 @@
      0.68
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     -11.345,
     4.364,
-    7.48,
+    7.13,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "b-hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.76,
-     0.57
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    -10.092,
-    3.893,
-    7.059,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "b-hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -393,14 +361,14 @@
      0.66
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     -9.089,
     4.279,
-    7.615,
+    6.918,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "seat-2",

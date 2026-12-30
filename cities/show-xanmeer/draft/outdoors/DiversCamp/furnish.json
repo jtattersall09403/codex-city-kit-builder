@@ -134,7 +134,7 @@
   },
   {
    "id": "rope",
-   "piece": "rope coil",
+   "piece": "small wide basket",
    "role": "store",
    "put": {
     "against": "e",
@@ -143,12 +143,12 @@
    },
    "why": "the spare line",
    "pose": [
-    24.102,
-    -10.536,
+    24.183,
+    -10.583,
     1.05,
     4.7124
    ],
-   "form": "ware:RopeCoil"
+   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "basket",

@@ -275,7 +275,7 @@
   },
   {
    "id": "hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -284,18 +284,18 @@
      0.3
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
     3.781,
     1.406,
-    2.572,
+    2.281,
     0.0
    ],
-   "form": "ware:ResinString"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -304,38 +304,18 @@
      0.38
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     4.344,
     1.781,
-    2.868,
+    2.52,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.64,
-     0.27
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    5.255,
-    1.265,
-    2.157,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -344,14 +324,14 @@
      0.36
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     5.792,
     1.687,
-    2.982,
+    2.285,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "mat",
@@ -446,26 +426,23 @@
    "id": "shelf-1-row-0",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 0
+    "on": "shelf-1-low0"
    },
    "goods": "household",
    "owner": "the carver",
    "amount": "full",
-   "why": "pots and dishes, small to large",
+   "why": "cups and bowls, small to large",
    "items": [
-    "Skyrim.esm:0318FA",
-    "ArgonianLakeHouse.esl:000009",
-    "_ResourcePack.esl:000118",
-    "ArgonianLakeHouse.esl:00000C"
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:098620"
    ]
   },
   {
    "id": "shelf-1-row-1",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 1
+    "on": "shelf-1-low1"
    },
    "goods": "household",
    "owner": "the carver",
@@ -481,8 +458,7 @@
    "id": "shelf-1-row-2",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 2
+    "on": "shelf-1"
    },
    "goods": "household",
    "owner": "the carver",
@@ -498,8 +474,7 @@
    "id": "shelf-2-row-0",
    "role": "goods",
    "put": {
-    "on": "shelf-2",
-    "board": 0
+    "on": "shelf-2-low0"
    },
    "goods": "household",
    "owner": "the carver",
@@ -515,22 +490,21 @@
    "id": "shelf-2-row-1",
    "role": "goods",
    "put": {
-    "on": "shelf-2",
-    "board": 1
+    "on": "shelf-2"
    },
    "goods": "household",
    "owner": "the carver",
    "amount": "full",
    "why": "bowls and a cup",
    "items": [
-    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:03199A",
     "ArgonianLakeHouse.esl:00000B",
-    "_ResourcePack.esl:000118"
+    "Skyrim.esm:098620"
    ]
   },
   {
    "id": "b-hang-1",
-   "piece": "resin strings",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -539,18 +513,18 @@
      0.66
     ]
    },
-   "why": "onions and peppers on strings",
+   "why": "elves ear, hung head down; whoever wants some takes it from the bunch",
    "pose": [
     2.172,
     3.093,
-    2.568,
+    2.277,
     0.0
    ],
-   "form": "ware:ResinString"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "b-hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -559,18 +533,18 @@
      0.74
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     2.735,
     3.468,
-    2.576,
+    2.228,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "b-hang-4",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -579,14 +553,14 @@
      0.72
     ]
    },
-   "why": "leaves for tea",
+   "why": "a second bunch, hung later and still green",
    "pose": [
     4.183,
     3.374,
-    2.99,
+    2.293,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "ropes-2",

@@ -51,6 +51,23 @@
     2.6075
    ],
    "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "mat-goods",
+   "role": "goods",
+   "put": {
+    "on": "dry-top"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "roots and onions laid out to dry",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:034D22",
+    "Dragonborn.esm:017008",
+    "Skyrim.esm:01BCBC"
+   ]
   }
  ],
  "left_free": [
@@ -79,7 +96,6 @@
    "why": "the stair's head"
   }
  ],
- "no_loose": "roots dry on the mat, and anything smaller would blow or roll into the street below",
  "table": "7f5db1dcb1d9",
  "fixed": {},
  "narrow": []

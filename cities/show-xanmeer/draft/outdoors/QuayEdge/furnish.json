@@ -56,7 +56,7 @@
   },
   {
    "id": "coil",
-   "piece": "rope coil",
+   "piece": "small wide basket",
    "role": "store",
    "put": {
     "at": "fish",
@@ -65,12 +65,12 @@
    },
    "why": "a boat's line",
    "pose": [
-    -1.923,
+    -2.008,
     -15.7,
     1.27,
     0.0
    ],
-   "form": "ware:RopeCoil"
+   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "pots",
@@ -119,7 +119,7 @@
    },
    "why": "pitch",
    "pose": [
-    -1.218,
+    -1.387,
     -15.7,
     1.27,
     0.0

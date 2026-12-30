@@ -134,7 +134,7 @@
   },
   {
    "id": "rope",
-   "piece": "rope coil",
+   "piece": "small wide basket",
    "role": "store",
    "put": {
     "against": "w",
@@ -143,12 +143,12 @@
    },
    "why": "mooring rope",
    "pose": [
-    9.579,
-    -3.743,
+    9.498,
+    -3.676,
     1.27,
     1.5708
    ],
-   "form": "ware:RopeCoil"
+   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "chest",
@@ -223,8 +223,8 @@
    ]
   },
   {
-   "id": "fish-1",
-   "piece": "hanging fish",
+   "id": "herb-3",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -233,38 +233,42 @@
      0.6
     ]
    },
-   "why": "smoked over the cooks' fire",
+   "why": "elves ear, sold by the bunch",
    "pose": [
     12.38,
     -4.778,
-    3.423,
+    3.267,
     0.0
    ],
-   "form": "Valenwood.esp:091DC9"
+   "form": "Skyrim.esm:034D2D"
   },
   {
-   "id": "fish-2",
-   "piece": "hanging fish",
-   "role": "store",
+   "id": "peg-fish",
+   "role": "goods",
    "put": {
-    "over": "zone:A",
-    "where": [
-     0.38,
-     0.64
-    ]
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.7
    },
-   "why": "the same",
-   "pose": [
-    13.207,
-    -4.607,
-    3.4,
-    0.0
+   "goods": "for sale",
+   "owner": "the hamlet",
+   "amount": "some",
+   "why": "smoked mullet on pegs, sold one by one",
+   "items": [
+    "King of the Murkmire.esp:0FD88D"
    ],
-   "form": "Valenwood.esp:091DC9"
+   "wide": 1.0,
+   "pose": [
+    19.575,
+    -5.207,
+    2.62,
+    4.7124
+   ]
   },
   {
    "id": "herb-1",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -277,14 +281,14 @@
    "pose": [
     15.688,
     -4.693,
-    3.816,
+    3.468,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "herb-2",
-   "piece": "broad-leaved herb bunch",
+   "piece": "drying elves ear",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -297,10 +301,10 @@
    "pose": [
     16.309,
     -4.521,
-    3.938,
+    3.241,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2D"
   },
   {
    "id": "baskets",

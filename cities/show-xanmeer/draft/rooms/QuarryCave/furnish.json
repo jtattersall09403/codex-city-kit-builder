@@ -211,25 +211,33 @@
   },
   {
    "id": "jars",
-   "piece": "stack of jars",
-   "role": "store",
+   "role": "goods",
    "put": {
     "against": "n",
     "in": "zone:A",
     "along": 0.94
    },
+   "goods": "stores",
+   "owner": "the household",
+   "amount": "full",
    "why": "pickled roots",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:00011A",
+    "_ResourcePack.esl:000118"
+   ],
+   "wide": 1.3,
    "pose": [
-    8.159,
-    5.67,
+    8.015,
+    5.49,
     0.0,
     0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
+   ]
   },
   {
    "id": "pegs",
-   "piece": "rope coil",
+   "piece": "small wide basket",
    "role": "store",
    "put": {
     "against": "s",
@@ -238,12 +246,12 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.775,
-    0.247,
+    0.66,
+    0.164,
     0.0,
-    3.1416
+    3.1055
    ],
-   "form": "ware:RopeCoil"
+   "form": "ArgoniaOwn.esp:0F70F7"
   },
   {
    "id": "sack",
@@ -288,11 +296,11 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.8
+    "along": 0.76
    },
    "why": "water from the ledge",
    "pose": [
-    7.147,
+    6.803,
     5.471,
     0.0,
     0.0
@@ -381,28 +389,8 @@
    ]
   },
   {
-   "id": "hang-1",
-   "piece": "resin strings",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.27,
-     0.62
-    ]
-   },
-   "why": "onions and peppers on strings",
-   "pose": [
-    2.469,
-    3.628,
-    2.137,
-    0.0
-   ],
-   "form": "ware:ResinString"
-  },
-  {
    "id": "hang-2",
-   "piece": "long-stemmed herb bunch",
+   "piece": "drying frost mirriam",
    "role": "store",
    "put": {
     "over": "zone:A",
@@ -411,54 +399,14 @@
      0.7
     ]
    },
-   "why": "healing herbs, hung head down",
+   "why": "frost mirriam for the pot and for fevers, taken from the bunch",
    "pose": [
     3.109,
     4.096,
-    2.421,
+    2.073,
     0.0
    ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "hang-3",
-   "piece": "hanging fish",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.44,
-     0.59
-    ]
-   },
-   "why": "river fish, split and smoked",
-   "pose": [
-    4.023,
-    3.453,
-    2.002,
-    0.0
-   ],
-   "form": "Valenwood.esp:091DC9"
-  },
-  {
-   "id": "hang-4",
-   "piece": "broad-leaved herb bunch",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.52,
-     0.68
-    ]
-   },
-   "why": "leaves for tea",
-   "pose": [
-    4.755,
-    3.979,
-    2.557,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "mat-eat",
@@ -555,52 +503,88 @@
    "id": "shelf-1-row-0",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 0
+    "on": "shelf-1-low0"
    },
    "goods": "household",
    "owner": "the quarry family",
    "amount": "full",
-   "why": "hammers and chisels",
+   "why": "cabbages, roots and cheese",
    "items": [
-    "Skyrim.esm:05CAE1",
-    "Journey to Baan Malur.esp:04EF1F",
-    "HearthFires.esm:00300F"
+    "Skyrim.esm:064B3F",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:10D666"
    ]
   },
   {
    "id": "shelf-1-row-1",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 1
+    "on": "shelf-1-low1"
    },
    "goods": "household",
    "owner": "the quarry family",
    "amount": "full",
-   "why": "crocks, a kettle and plates",
+   "why": "bowls, cups and bread",
    "items": [
-    "_ResourcePack.esl:000118",
-    "Skyrim.esm:012FE6",
-    "ArgonianLakeHouse.esl:000009"
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:098620",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98"
    ]
   },
   {
    "id": "shelf-1-row-2",
    "role": "goods",
    "put": {
-    "on": "shelf-1",
-    "board": 2
+    "on": "shelf-1"
    },
    "goods": "household",
    "owner": "the quarry family",
    "amount": "full",
-   "why": "bottles and candles",
+   "why": "bottles, candles and a hammer",
    "items": [
     "Skyrim.esm:0F2012",
     "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:0B9BD2"
+    "Skyrim.esm:05CAE1"
    ]
+  },
+  {
+   "id": "cloaks",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.44,
+    "height": 1.75
+   },
+   "why": "work clothes, white with dust",
+   "pose": [
+    0.246,
+    2.57,
+    1.165,
+    1.6289
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "box",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "why": "hinges, sorted",
+   "pose": [
+    3.701,
+    5.687,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
   },
   {
    "id": "board-n",
@@ -641,64 +625,28 @@
    "form": "ArgoniaOwn.esp:0F70DE"
   },
   {
-   "id": "b-hang-1",
-   "piece": "resin strings",
-   "role": "store",
+   "id": "peg-fish",
+   "role": "goods",
    "put": {
-    "over": "zone:A",
-    "where": [
-     0.31,
-     0.8
-    ]
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.62,
+    "height": 1.7
    },
-   "why": "onions and peppers on strings",
-   "pose": [
-    2.835,
-    4.682,
-    2.137,
-    0.0
+   "goods": "kitchen",
+   "owner": "the quarry family",
+   "amount": "some",
+   "why": "split mullet on pegs, away from the damp floor",
+   "items": [
+    "King of the Murkmire.esp:0FD88D"
    ],
-   "form": "ware:ResinString"
-  },
-  {
-   "id": "b-hang-2",
-   "piece": "long-stemmed herb bunch",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.38,
-     0.88
-    ]
-   },
-   "why": "healing herbs, hung head down",
+   "wide": 0.8,
    "pose": [
-    3.475,
-    5.15,
-    2.421,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CC"
-  },
-  {
-   "id": "b-hang-4",
-   "piece": "broad-leaved herb bunch",
-   "role": "store",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.56,
-     0.86
-    ]
-   },
-   "why": "leaves for tea",
-   "pose": [
-    5.121,
-    5.033,
-    2.543,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70CA"
+    0.147,
+    3.53,
+    1.35,
+    1.5708
+   ]
   }
  ],
  "left_free": [
