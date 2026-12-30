@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = re.compile(r'^(kits/core/|tools/|review/|src/|viewer/|skills/authoring/|docs/[^/]+\.md$|docs/identities/[^/]+\.md$|AGENTS\.md$|tests/)')
+SHARED = re.compile(r'^(kits/core/|tools/|review/|src/|viewer/|skills/authoring/|docs/[^/]+\.md$|docs/images/(solved|shared)/|docs/identities/[^/]+\.md$|AGENTS\.md$|tests/)')
 OWN = re.compile(r'^(kits/core/furnish/made/|docs/kits\.md$)')          # each kit's own measured pieces; a page that register.py writes
 
 
