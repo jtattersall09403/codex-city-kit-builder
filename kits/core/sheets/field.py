@@ -213,24 +213,15 @@ def bleed(colour, alpha, solid=.6):
     return np.where((a < solid)[..., None], np.asarray(colour)[i, j], colour)
 
 
-<<<<<<< HEAD
-def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None):
-    """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out."""
-=======
 def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None, under=True):
     """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out. under: what is cut away takes the colour beside it
     (`bleed`); False for a sheet that stands as it was made."""
->>>>>>> origin/main
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     def ink(c):
         c = np.clip(c, 0, 1)
         return np.rint(np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055) * 255).astype('u1')
-<<<<<<< HEAD
-    rgb = ink(colour if alpha is None else bleed(np.asarray(colour), alpha))
-=======
     rgb = ink(colour if alpha is None or not under else bleed(np.asarray(colour), alpha))
->>>>>>> origin/main
     if glow is not None:
         Image.fromarray(ink(glow)).save(folder / f'{name}_g.png', compress_level=1)
     if alpha is not None:

@@ -1,17 +1,153 @@
 [
-{"of": ["den-village"], "picture": "den-village.jpg", "price": 0.0523, "take": "domes of living turf with leaf roofs that sweep to a curled tip; one fallen in to its basket of ribs; forest close behind; a pool with a worn bank", "leave": "shingle-like square leaves: ours are the big dry leaves the places name; the mouths' round openings"},
-{"of": ["Warren"], "picture": "warren.jpg", "price": 0.0585, "take": "great ribs to a crown ring, a hood hung on cords over a stone-kerbed fire, benches with cushions, round niches, herbs along a rail, a painted band", "leave": "the lantern on the floor; the woven door is ours behind a false wall"},
-{"of": ["kite-hall"], "picture": "kite-hill.jpg", "price": 0.0675, "take": "a hollow way between stone banks and wattle fences up to one low door under a leaf roof; a row of bent poles with streamers on the hill", "leave": "the round door: a grown player must pass, so ours is an arch"},
-{"of": ["KiteHall"], "picture": "kite-hall.jpg", "price": 0.0585, "take": "a ramp round the wall past two rows of clay-lipped holes, kites on lines over black water, a rail of bent poles with cords", "leave": "two rows of heads painted over the holes"},
-{"of": ["KiteHall: the school"], "picture": "school.jpg", "price": 0.0561, "take": "cream plaster fallen from clay, stumps and seats in a ring on mats, a low table, paper foxes on a cord, masks and cloths on a rail, drawings in ash", "leave": "pine trees in the drawing; coats (no clothes are made); slates, which are goods"},
-{"of": ["KiteHall: the sickroom"], "picture": "sickroom.jpg", "price": 0.0582, "take": "oval beds with woven rims in a half ring, clay cases of bottles between them, paper wheels, cloth worn to holes, herbs all round, a brazier", "leave": "the painted signs, ours are hands"},
-{"of": ["shell-pits"], "picture": "shell-bank.jpg", "price": 0.0522, "take": "a bank of packed shell in level beds, scalloped by the sea, raised pit lips on it, one pit broken open with its jars, slides of shell, driftwood", "leave": "the crabs and the fishing net"},
-{"of": ["ShellPits"], "picture": "shell-pit.jpg", "price": 0.0584, "take": "shell packed in beds with dark seams, two rings of jars to their shoulders, a notched log under a round mouth, a heap of white shell in the light, shards", "leave": "the wreath of wickerwork in the mouth is roots and grass in ours"},
-{"of": ["lake-tavern"], "picture": "lake-landing.jpg", "price": 0.0524, "take": "a long hooped house on crooked stilts over a sunken stone dome, patched skins for a roof, a flight of stairs, lamps far apart", "leave": "the watch hut on its tower"},
-{"of": ["LakeTavern"], "picture": "lake-tavern.jpg", "price": 0.0512, "take": "a barrel roof of matting on hoops, a canoe and gourds from the ties, skins on the walls, a rail round the way down, a counter with full shelves behind", "leave": "the counter made of a canoe: the held counter serves, and it keeps the furniture table's animations"},
-{"of": ["HalfShop"], "picture": "half-shop.jpg", "price": 0.0498, "take": "fitted stone with a carved band, skins laced in hoops overhead, boards of goods up the wall, a plank front with one window", "leave": "the desk on barrels: the held counter"},
-{"of": ["LakeTavern: the drowned room"], "picture": "drowned-room.jpg", "price": 0.0503, "take": "the dome's carved rings over still water, a hearth made an island with candles on it, a stair of planks, casks on the dry side, weed", "leave": "the open arch to the lake: ours is under water, as the place says"},
-{"of": ["MouldHalls"], "picture": "mould-hall.jpg", "price": 0.0509, "take": "velvet mould in drifts on dark clay, shelves of it one over another, a coast cut in the wall and grown bright, ribs of dark wood, flood", "leave": "the picture's darkness"},
-{"of": ["mould-halls"], "picture": "bone-hill.jpg", "price": 0.069, "take": "black back-plates out of a split turf ridge, a slide that bares backbone and ribs, bamboo, flooded fields", "leave": "cypress trees"},
-{"of": ["MouldHalls: under the backbone"], "picture": "backbone.jpg", "price": 0.0486, "take": "vertebrae for a roof, ribs down both walls into the floor, roots between, charms from rib to rib, stones and bones about", "leave": "the side cave with eggs, which is in the dry room"}
+ {
+  "of": [
+   "den-village"
+  ],
+  "picture": "den-village.jpg",
+  "price": 0.0523,
+  "take": "domes of living turf with leaf roofs that sweep to a curled tip; one fallen in to its basket of ribs; forest close behind; a pool with a worn bank",
+  "leave": "shingle-like square leaves: ours are the big dry leaves the places name; the mouths' round openings"
+ },
+ {
+  "of": [
+   "Warren"
+  ],
+  "picture": "warren.jpg",
+  "price": 0.0585,
+  "take": "great ribs to a crown ring, a hood hung on cords over a stone-kerbed fire, benches with cushions, round niches, herbs along a rail, a painted band",
+  "leave": "the lantern on the floor; the woven door is ours behind a false wall"
+ },
+ {
+  "of": [
+   "kite-hall"
+  ],
+  "picture": "kite-hill.jpg",
+  "price": 0.0675,
+  "take": "a hollow way between stone banks and wattle fences up to one low door under a leaf roof; a row of bent poles with streamers on the hill",
+  "leave": "the round door: a grown player must pass, so ours is an arch"
+ },
+ {
+  "of": [
+   "KiteHall"
+  ],
+  "picture": "kite-hall.jpg",
+  "price": 0.0585,
+  "take": "a ramp round the wall past two rows of clay-lipped holes, kites on lines over black water, a rail of bent poles with cords",
+  "leave": "two rows of heads painted over the holes",
+  "against": "docs/identities/lilmothiit/studies/close/KiteHall.jpg",
+  "close": "close/KiteHall.json",
+  "verdict": "short",
+  "says": "A3 at 0: the roof crown ring, its cord lashings, spoke ribs and hanging roots are not visible in either render A2 at 40: the study has curved ribs, woven bands, hanging roots and a clay vent; ours is a flat wall with plain poles A4 at 40: the study's great rib, deep wattle lattice, roots and vent have no equal: ours is a thin pole with one cream collar and flat clay A1 at 45: the study is richer in form, depth and growth: its rib is thick, split and lashed, with a wattle band and hanging roots; ours has no wattle band and its roots are flat marks B4 at 45: the study's rail of bent poles with many charms, the lamp on its own post and the rounded clay lip are richer; ours has a thin sharp ramp edge, pegs and no charms C2 at 55: the poles are solid; there are no cord charms or lashings and the ramp edge is a flat cut with no rounded clay kerb C3 at 55: ours lacks the cord charms and the rope lashing at the post; the post top is a plain octagon the whole at 60: the study's vault is framed by a crown ring, curved ribs, wattle and roots and its rails hang with charms; ours is a flat painted drum with straight poles, stiff strip curtains and bare rails; kites and niches hold up well B1 at 65: ours has good depth in the lips; the curtains are flat stiff strips with no folds, the niches lack woven mats and hung kites, and no painted band runs between the rows B3 at 65: near in fullness; the rail has no hung charms, curtains are flat, the ramp edge below is not as heavily modelled C4 at 65: the arch is there but dead: no lit passage beyond, and no stones along the water's foot B2 at 70: the niches are as deep; the cloths are flat strips, there is no lantern on a pole and the rail carries no cords C1 at 70: lips are as well made; the floor is a flat blotched texture without the ruts and stones, and the niche insides are bare beyond one roll"
+ },
+ {
+  "of": [
+   "KiteHall: the school"
+  ],
+  "picture": "school.jpg",
+  "price": 0.0561,
+  "take": "cream plaster fallen from clay, stumps and seats in a ring on mats, a low table, paper foxes on a cord, masks and cloths on a rail, drawings in ash",
+  "leave": "pine trees in the drawing; coats (no clothes are made); slates, which are goods"
+ },
+ {
+  "of": [
+   "KiteHall: the sickroom"
+  ],
+  "picture": "sickroom.jpg",
+  "price": 0.0582,
+  "take": "oval beds with woven rims in a half ring, clay cases of bottles between them, paper wheels, cloth worn to holes, herbs all round, a brazier",
+  "leave": "the painted signs, ours are hands"
+ },
+ {
+  "of": [
+   "shell-pits"
+  ],
+  "picture": "shell-bank.jpg",
+  "price": 0.0522,
+  "take": "a bank of packed shell in level beds, scalloped by the sea, raised pit lips on it, one pit broken open with its jars, slides of shell, driftwood",
+  "leave": "the crabs and the fishing net",
+  "against": "docs/identities/lilmothiit/studies/close/shell-pits.jpg",
+  "close": "close/shell-pits.json",
+  "verdict": "short",
+  "says": "B4 at 15: study has two turf mound huts with doors and a textured bank end; ours has no hut and a crude faceted lump B2 at 35: study far richer: whole and broken amphorae with bodies and handles, broken pots below; ours only discs, no floor pots C3 at 35: study richer: gnarled weathered driftwood and a ragged shell margin; ours cylinder sticks and repeated shell, sparse B3 at 40: study far richer: deep rounded buttresses, talus fans, strata, roots; ours a flat apron with stretched texture and shallow bays A1 at 45: study far richer: thick rounded soil lip, many fine branching roots, deep undercut A3 at 45: study richer: rounded cobbled turret caps and soil lips; ours faceted flat wedges and square-edged turf trays C2 at 45: study richer: ragged spill of shells into the alcove floor, broken pots; ours smooth identical domes hiding the floor, hard edge at the sand, no broken pots the whole at 48: study far richer: a continuous eroded shell bank with rounded buttresses, soil lips, roots, racked amphorae and litter; ours one smooth arch, identical domed shell mounds that hide the alcove, flat wedges along the bank A2 at 55: study richer: thick soil lip and leafy trailing ivy; ours has a thin rim, grass cards, no ivy B1 at 60: shell relief good; study richer in projecting layered buttress, thick ash seams and whole amphorae standing out from the wall; ours a smooth-profiled jamb, pots sunk flush C1 at 70: shells are dense and modelled; study mixes sizes, grit and matrix between, ours one even scallop size tile; no driftwood against it"
+ },
+ {
+  "of": [
+   "ShellPits"
+  ],
+  "picture": "shell-pit.jpg",
+  "price": 0.0584,
+  "take": "shell packed in beds with dark seams, two rings of jars to their shoulders, a notched log under a round mouth, a heap of white shell in the light, shards",
+  "leave": "the wreath of wickerwork in the mouth is roots and grass in ours"
+ },
+ {
+  "of": [
+   "lake-tavern"
+  ],
+  "picture": "lake-landing.jpg",
+  "price": 0.0524,
+  "take": "a long hooped house on crooked stilts over a sunken stone dome, patched skins for a roof, a flight of stairs, lamps far apart",
+  "leave": "the watch hut on its tower"
+ },
+ {
+  "of": [
+   "LakeTavern"
+  ],
+  "picture": "lake-tavern.jpg",
+  "price": 0.0512,
+  "take": "a barrel roof of matting on hoops, a canoe and gourds from the ties, skins on the walls, a rail round the way down, a counter with full shelves behind",
+  "leave": "the counter made of a canoe: the held counter serves, and it keeps the furniture table's animations",
+  "against": "docs/identities/lilmothiit/studies/close/LakeTavern.jpg",
+  "close": "close/LakeTavern.json",
+  "verdict": "short",
+  "says": "A3 at 40: Study far richer: ours hull reads as a flat stack of boards, with no curved strakes, gunwale, ribs, thwarts, inner hollow or rope slings round it, and no floats or shells beside it. B4 at 40: Study far richer: ours is one small thin shelf unit, sparsely set, with no second bay, no tapped casks on cradles and no shell strings. A2 at 50: Study richer: ours has no curved purlin grid, no woven relief in the roof (a flat print) and no draped net or rope lashings on the tie beam. A4 at 55: Study richer: ours roof is a flat woven print with thin flat ribs, no withy depth, no braced post, no rope lashings, no shell strings. B1 at 55: Study richer: ours window has a plain square grid and thin frame, the blind is a flat weave sheet with no rods or cords, and there is no bark post or stove pipe. C4 at 55: Canoe left out on purpose; behind it the study has crocks and lidded baskets, ours has none under the counter. the whole at 60: A full room with hung goods, lamps and tables, but short of the study in the boat, the roof weave, the shelving and casks, the stove and the heft of timber and furniture. A1 at 65: Study richer: the wall beam and brace are heavy round timbers with a hung reed blind; ours is flat boards, square bars and no blind, brace or net in this corner. B2 at 65: Study richer: ours has no clay stove with fire, pot and pipe, no benches with hides, no hung baskets; the rail and tables are thinner. C1 at 65: Study richer: ours lacks a heavy joined plank table with a bench and draped hide, and the board is thinly laid (no food, horn or cards). C3 at 70: Study richer: the runner is a plain weave with no pattern or fringe to match the rug, the boards are flat, the counter side is only thin legs (the canoe itself is left out). B3 at 75: Near on fullness overhead; ours lacks the hung nets and baskets, the far laid tables, and the counter top is a thin table. C2 at 75: Study richer: ours floor is evenly laid flat boards with little gap, split end or raised edge; the mats and stools are fair."
+ },
+ {
+  "of": [
+   "HalfShop"
+  ],
+  "picture": "half-shop.jpg",
+  "price": 0.0498,
+  "take": "fitted stone with a carved band, skins laced in hoops overhead, boards of goods up the wall, a plank front with one window",
+  "leave": "the desk on barrels: the held counter"
+ },
+ {
+  "of": [
+   "LakeTavern: the drowned room"
+  ],
+  "picture": "drowned-room.jpg",
+  "price": 0.0503,
+  "take": "the dome's carved rings over still water, a hearth made an island with candles on it, a stair of planks, casks on the dry side, weed",
+  "leave": "the open arch to the lake: ours is under water, as the place says"
+ },
+ {
+  "of": [
+   "MouldHalls"
+  ],
+  "picture": "mould-hall.jpg",
+  "price": 0.0509,
+  "take": "velvet mould in drifts on dark clay, shelves of it one over another, a coast cut in the wall and grown bright, ribs of dark wood, flood",
+  "leave": "the picture's darkness",
+  "against": "docs/identities/lilmothiit/studies/close/MouldHalls.jpg",
+  "close": "close/MouldHalls.json",
+  "verdict": "short",
+  "says": "C3 at 5: Study is richer: no rocky bank, potsherds or jars; the wall goes straight into the pool C2 at 10: Study is richer: there is no bank kerb here at all, the wall drops straight into the water, and the jar beside the shelf floats unsupported B3 at 20: Study far richer: the coast map is a handful of thick twisted ribbons and rings with no coastline, no drawn hills, no incised lines on a cleared earth panel B4 at 30: Study far richer: our doorway is a thin smooth arched hood with a streaked band that reads as falling water; no rough earth thickness, roots or view of further arches C4 at 30: Study is richer: no rocky banks on either side of the channel, only a flat plate under the arch A4 at 40: Study is richer: two forked sticks stand in for dense hanging roots; wall has repeated comb marks and no cracked relief C1 at 40: Study is richer: ours bank is a short straight plank-like slab, no rounded earth kerb, mat, tipped jar or bones A2 at 45: Study is richer: the bundles of hanging roots and fluffy mould are missing; ours has flat mould and repeated comb scratches A3 at 45: Study is richer: ours roots are a few bent square-section sticks, not root threads; mould has no body; no shelf fungi the whole at 45: Study is far richer: ours has no earthen bank round the pool, a crude ribbon map, hardly any hanging roots and flat evenly spattered mould B1 at 50: Study is richer: peg rail is a thin lath with tiny pegs, not a heavy plank; bracket fungi are flat hard wedges; no roots A1 at 55: Study is richer: dome ours has no hanging roots or branching filament tufts, mould is a flat printed layer and the earth has no cracks or relief B2 at 60: Study is richer: rail has no pegs, brackets are flat blades edge on, no hanging roots, mould has no fluffy depth"
+ },
+ {
+  "of": [
+   "mould-halls"
+  ],
+  "picture": "bone-hill.jpg",
+  "price": 0.069,
+  "take": "black back-plates out of a split turf ridge, a slide that bares backbone and ribs, bamboo, flooded fields",
+  "leave": "cypress trees"
+ },
+ {
+  "of": [
+   "MouldHalls: under the backbone"
+  ],
+  "picture": "backbone.jpg",
+  "price": 0.0486,
+  "take": "vertebrae for a roof, ribs down both walls into the floor, roots between, charms from rib to rib, stones and bones about",
+  "leave": "the side cave with eggs, which is in the dry room"
+ }
 ]
