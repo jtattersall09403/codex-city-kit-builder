@@ -11,13 +11,12 @@
 
 A space is built once the function in `made_by` stands in your code or its room.json is in `draft/rooms` or `draft/outdoors`. From then on
 it must be furnished, in the same commit: its furnish.json beside room.json, with furniture (a held or a made piece, by what it stands by),
-and its loose things chosen by you: every `goods` row says in `items` the ids of what lies there. `kits/core/furnish/held.json` lists the common choices.
-The loose categories of measures.jsonl supply the rest. A space where nothing loose could lie says why in `no_loose`. `nif.write`, `lite.inside`, `tools/register.py check`
+and its loose things chosen by you: every `goods` row says in `items` the ids of what lies there. `kits/core/furnish/held.json` has them all
+by name with their sizes. A space where nothing loose could lie says why in `no_loose`. `nif.write`, `lite.inside`, `tools/register.py check`
 and `tools/handover.py` ask this check, so a bare space is neither exported, drawn, pushed nor handed over.
 """
 import argparse
 import ast
-from functools import lru_cache
 import json
 import re
 import subprocess
@@ -38,17 +37,23 @@ def held():
     return json.loads(HELD.read_text(encoding='utf-8'))['things']
 
 
-@lru_cache(maxsize=1)
-def loose_ids():
-    """The same six loose kinds admitted by kits/core/furnish/measures.py."""
-    allowed = {"weapon", "armour", "book", "loose", "ingredient", "food or potion"}
-    with HELD.with_name("measures.jsonl").open(encoding="utf-8") as source:
-        return frozenset(held()).union(r["id"] for r in map(json.loads, source) if r["kind"] in allowed)
+def takeable():
+    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, and the kits' own new items."""
+    ids = set(held())
+    for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
+        r = json.loads(x)
+        if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
+            ids.add(r['id'])
+    from loose import HANGS
+    ids |= HANGS
+    for f in (ROOT / 'kits').glob('*/items.json'):
+        ids |= {f"{f.parent.name}:{r.get('id')}" for r in json.loads(f.read_text(encoding='utf-8'))}
+    return ids
 
 
 def bare(furnish, known=None):
     """Why this space is not furnished yet: a list of plain sentences, empty when it is."""
-    known = loose_ids() if known is None else known
+    known = takeable() if known is None else known
     T = (furnish or {}).get('things') or []
     if not T:
         return ['it is built and stands bare: write its furnish.json now, before anything else is built']
@@ -62,7 +67,7 @@ def bare(furnish, known=None):
             out.append(f"{r.get('id')}: which things lie there? Give their ids in `items` (python tools/furnished.py held WORD)")
         for i in ids:
             if i not in known:
-                out.append(f"{r.get('id')}: {i} is not in kits/core/furnish/held.json or the loose categories of measures.jsonl")
+                out.append(f"{r.get('id')}: {i} is no thing one can carry: neither held.json, measures.jsonl nor a kit's items.json has it")
     return out
 
 
@@ -79,7 +84,7 @@ def functions(texts):
 
 def faults(spaces, order, made, owed=(), older=False, known=None):
     """spaces: {name: furnish.json's contents or None} of what is in the draft. order: the rows of order.json. made: functions()."""
-    known, out = loose_ids() if known is None else known, []
+    known, out = held() if known is None else known, []
     if not older and spaces and not order:
         out.append('no order.json: list every space in the order you build them, each with `made_by`')
     listed = {r.get('space'): r for r in order}
