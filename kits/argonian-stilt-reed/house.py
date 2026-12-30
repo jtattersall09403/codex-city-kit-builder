@@ -1,0 +1,514 @@
+"""Houses: one description, made twice, as the building outside and as the room inside, so that every door, window, post and hatch agrees.
+
+    h = House(COAST, square(4.8, 7.2), openings=[Door(0, 2.4), Win(1, 2.0), Win(1, 5.0)], roof='flare')
+    outside(h)      # a Mesh, its floor at z = 0, for the place
+    inside(h)       # a Mesh, the same metres, for the room's own cell
+    h.doors(), h.windows()        # where they are, as (x, y, z, turn): a thing there looks out along the turn's -y
+
+Walls: reed, mat, wattle, plank, plaster, scraped, scale, croc, eel, shell, brick, clay (stock.People.wall, or `wall=` for this one house).
+Roofs: flare (shallow eaves, steep crown), back (a low round back down over the wall), cone (a point), tent (skins to a smoke hole), flat.
+"""
+from dataclasses import dataclass, field as _f
+
+import shapely
+from shapely.geometry import Polygon
+
+from stock import *  # noqa: F403
+from stock import BEAST, GLASS, IRON, PLASTER, REED, RIVER, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+import frame
+
+SKINS = ("scraped", "scale", "croc", "eel", "shell")
+FLAT = dict(plaster=PLASTER, brick="SrBrick", clay="SrClay", white="SrWhite")
+
+
+@dataclass(frozen=True)
+class Door:
+    edge: int
+    at: float
+    floor: int = 0
+    wide: float = 1.1
+    high: float = 2.05
+    name: str = "door"
+
+
+@dataclass(frozen=True)
+class Win:
+    edge: int
+    at: float
+    floor: int = 0
+    wide: float = .9
+    high: float = .8
+    sill: float = 1.0
+    prop: bool = True
+
+
+def square(w, l):
+    return ((-w/2, -l/2), (w/2, -l/2), (w/2, l/2), (-w/2, l/2))
+
+
+def round_(across, n=12, start=None):
+    a0 = -math.pi/2-math.pi/n if start is None else start
+    return tuple((across/2*math.cos(a0+2*math.pi*i/n), across/2*math.sin(a0+2*math.pi*i/n)) for i in range(n))
+
+
+def back(w, l, cut=1.2):
+    """A long plan with its corners taken off: the round-backed house."""
+    x, y = w/2, l/2
+    return ((-x+cut, -y), (x-cut, -y), (x, -y+cut), (x, y-cut), (x-cut, y), (-x+cut, y), (-x, y-cut), (-x, -y+cut))
+
+
+@dataclass
+class House:
+    who: object
+    plan: tuple
+    openings: list = _f(default_factory=list)
+    high: float = 2.4
+    floors: int = 1
+    roof: str = "flare"
+    over: float = .8
+    pitch: float = 1.
+    wall: str = None
+    wash: tuple = None
+    hatch: tuple = None               # (x0, y0, x1, y1) through the lowest floor
+    up: tuple = None                  # the same through the floors above it
+    smoke: bool = False
+    seed: int = 0
+    boards: str = "x"
+    ground: bool = False              # its lowest wall stands in the wet
+    gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
+
+    @property
+    def stuff(self):
+        return self.wall or self.who.wall
+
+    def edge(self, i):
+        p = np.asarray(self.plan, float)
+        return p[i % len(p)], p[(i+1) % len(p)]
+
+    def _spot(self, o, h):
+        a, b = self.edge(o.edge)
+        u = unit(b-a)
+        p = a+u*o.at
+        return (*p, o.floor*self.high+h, math.atan2(u[1], u[0]))
+
+    def doors(self):
+        return [(o, self._spot(o, 0.)) for o in self.openings if isinstance(o, Door)]
+
+    def windows(self):
+        return [(o, self._spot(o, o.sill)) for o in self.openings if isinstance(o, Win)]
+
+
+# ---------------------------------------------------------------------------------------------------------------- walls
+def planks(m, a, b, z0, high, stock, seed=0, col=.95, ragged=.03, wide=.24):
+    """Upright boards from a to b, each its own width, tone and height."""
+    R = chance(("planks", seed, tuple(np.round(a, 2))))
+    a, b = V(*a[:2], 0), V(*b[:2], 0)
+    L = np.linalg.norm(b-a)
+    n = max(1, round(L/wide))
+    c = np.r_[0, np.sort([(i+R.uniform(-.18, .18))/n for i in range(1, n)]), 1.]*L
+    u = unit(b-a)
+    o = np.cross(u, Z)
+    for s, e in zip(c, c[1:]):
+        p = a+u*(s+e)/2+o*R.uniform(-.008, .008)
+        craft.member(m, p+Z*(z0-R.uniform(0, ragged)), p+Z*(z0+high+R.uniform(-ragged, ragged)), e-s-R.uniform(.004, .018), .034, stock, R.choice(works.BOARDS), arris=0, up=o, col=np.clip(np.asarray(col)*R.uniform(.72, 1.12), 0, 1.2), seed=R.randrange(999), ends=(False, ragged > .05))
+
+
+def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, ragged=.0, back_=True, foot=True, crest=True):
+    """One plain stretch of wall, a to b with the outside on the right hand."""
+    seed = abs(int(seed))
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    L = np.hypot(*(b-a))
+    if L < .04 or high < .04:
+        return
+    u = (b-a)/L
+    o = V(u[1], -u[0], 0)
+    wash = np.asarray(wash, float)
+    if wall == "reed":
+        cover.reed_wall(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed, ragged=ragged, ties=(.10, .52, .92) if high > 1.2 else (.5,))
+    elif wall == "mat":
+        cover.mat(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed)
+    elif wall == "wattle":
+        cover.mat(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash*.92, seed=seed, row="cane")
+        n = max(1, round(L/.62))
+        for i in range(n+1):
+            p = V(*(a+u*L*i/n), z0)
+            if not inside:
+                works.pole(m, p+o*.03-Z*.05, p+o*.03+Z*(high+.02), .030, who.wood, seed=i+seed, sides=5, col=.85, caps=(False, False))
+            works.pole(m, p-o*.03-Z*.02, p-o*.03+Z*high, .026, who.wood, seed=i+seed+7, sides=4, col=.7, caps=(False, False))
+        for t in (.02, .5, .98) if high > 1 else (.02, .98):
+            craft.rope(m, [V(*(a+u*L*q), z0+high*t)+o*(.045+.02*(i % 2)) for i, q in enumerate(np.linspace(0, 1, max(3, 2*n+1)))], .024, REED, "bark", sides=4, tail=False, col=.8)
+    elif wall == "plank":
+        planks(m, a, b, z0, high, who.wood, seed, col=wash, ragged=ragged or .02)
+    elif wall in SKINS:
+        bow = .03
+        S = lambda s, t: V(*(a+u*L*s), z0+high*t)+o*bow*4*s*(1-s)*math.sin(math.pi*min(max(t, 0), 1))
+        beasts.hide(m, S, BEAST, wall, out=o, col=wash, seed=seed, back=.62)
+    else:
+        mat = FLAT[wall]
+        A, B = V(*a, z0), V(*b, z0)
+        for side in ((1,) if not inside else (-1,)) if not back_ else (1, -1):
+            p, q = (A, B) if side > 0 else (B, A)
+            d = o*(.07 if side > 0 else -.07)
+            f = mesh.Face(p+d, q+d, p+d+Z*high, q+d+Z*high)
+            f.u0 = (seed*1.37) % 4
+            if mat == PLASTER:
+                parts.walled(m, f, mat, tint=lambda P: np.ones((len(P), 3))*wash, lay=parts.Lay(f, mat, ground=foot, crest=crest))
+            else:
+                parts.walled(m, f, mat, tint=lambda P: np.ones((len(P), 3))*wash)
+
+
+def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
+    """One side of a house between its corner posts, its openings framed."""
+    a, b = h.edge(i)
+    L = np.hypot(*(b-a))
+    u = (b-a)/L
+    who, wash = h.who, h.wash or h.who.wash
+    P = lambda s: a+u*s
+    O = sorted([o for o in h.openings if o.edge % len(h.plan) == i and o.floor == floor], key=lambda o: o.at)
+    kw = dict(wall=h.stuff, who=who, wash=wash, inside=inside)
+    at = 0.
+    for k, o in enumerate(O):
+        s, e = o.at-o.wide/2, o.at+o.wide/2
+        y0 = 0. if isinstance(o, Door) else o.sill
+        facing(m, P(at), P(s), z0-low, high+low, seed=h.seed+i*7+k, **kw)
+        facing(m, P(s), P(e), z0+y0+o.high, high-y0-o.high, seed=h.seed+i*7+k+40, foot=False, **kw)
+        if y0:
+            facing(m, P(s), P(e), z0-low, y0+low, seed=h.seed+i*7+k+80, crest=False, **kw)
+        frame_(m, h, V(*P(o.at), z0+y0), u, o, inside)
+        at = e
+    facing(m, P(at), P(L), z0-low, high+low, seed=h.seed+i*7+9, **kw)
+    n = V(u[1], -u[0], 0)
+    if not O or not any(isinstance(o, Door) for o in O):
+        m.solid((*(a+b)/2, z0+high/2), (L, .16, high), math.atan2(u[1], u[0]))
+    else:
+        at = 0.
+        for o in [o for o in O if isinstance(o, Door)]:
+            s, e = o.at-o.wide/2, o.at+o.wide/2
+            for p, q, lo, hi in ((at, s, 0, high), (s, e, o.high, high)):
+                if q-p > .03 and hi-lo > .03:
+                    m.solid((*P((p+q)/2), z0+(lo+hi)/2), (q-p, .16, hi-lo), math.atan2(u[1], u[0]))
+            at = e
+        if L-at > .03:
+            m.solid((*P((at+L)/2), z0+high/2), (L-at, .16, high), math.atan2(u[1], u[0]))
+    return n
+
+
+def frame_(m, h, p, u, o, inside):
+    """The frame of a door or a window at p (the middle of its foot), and a window's pane and shutter."""
+    u = V(*u, 0)
+    n = V(u[1], -u[0], 0)
+    w, t, wood = o.wide, o.high, h.who.wood
+    thick = .20 if h.stuff in FLAT else .14
+    R = chance((h.seed, o.edge, o.at, o.floor))
+    for s in (-1, 1):
+        craft.member(m, p+u*s*(w/2+.03)-Z*(.06 if isinstance(o, Win) else .02), p+u*s*(w/2+.03)+Z*(t+.05), .09, thick, wood, "beam0", up=n, col=.95, seed=R.randrange(99), ends=(False, True))
+    craft.member(m, p-u*(w/2+.17)+Z*(t+.05), p+u*(w/2+.17)+Z*(t+.05), thick+.04, .10, wood, "beam1", col=.92, seed=R.randrange(99))
+    if isinstance(o, Win):
+        craft.member(m, p-u*(w/2+.13)-Z*.04, p+u*(w/2+.13)-Z*.04, thick+.10, .07, wood, "beam1", col=.98, seed=R.randrange(99))
+        q = [p+u*x+Z*y for x, y in ((-w/2, 0), (w/2, 0), (w/2, t), (-w/2, t))]
+        U = R.random()
+        uv = [(U, 0), (U+w, 0), (U+w, t), (U, t)]
+        m.quad("SrGlass", *q, uv, 1.)
+        m.quad("SrGlass", *q[::-1], uv[::-1], 1.)
+        if not inside and o.prop:          # a mat on a frame, propped out from its head
+            A = p+Z*(t+.10)+n*(thick/2+.03)
+            d = unit(n*.80-Z*.62)
+            g = [A-u*(w/2+.08), A+u*(w/2+.08), A+u*(w/2+.06)+d*(t*.95), A-u*(w/2+.06)+d*(t*.95)]
+            cover.mat_over(m, g, REED, fringe=.07, col=.95, seed=R.randrange(99), out=(n[0], n[1], 1.))
+            for s in (-1, 1):
+                works.pole(m, p+u*s*(w/2-.05)+n*(thick/2)+Z*.02, A+u*s*(w/2-.05)+d*(t*.86)-Z*.02, .018, wood, seed=3, sides=5, col=.9)
+
+
+def leaf(who, w=1.1, high=2.05, kind="reed", seed=0):
+    """A door's leaf, its foot's middle at 0, looking to -y. kind: reed, plank, hide or odd (boards from somewhere else)."""
+    m = Mesh()
+    w, high = w-.03, high-.03
+    if kind in ("plank", "odd"):
+        R = chance((kind, seed))
+        planks(m, (-w/2, 0), (w/2, 0), .02, high-.03, who.wood, seed, ragged=.03 if kind == "odd" else .004, col=1.)
+        for y in (.32, high-.38):
+            for s in (-1, 1):
+                tilt = R.uniform(-.05, .05) if kind == "odd" else 0
+                craft.member(m, (-w/2+.03, s*.036, y-tilt), (w/2-.03, s*.036, y+tilt), .038, .13, who.wood, "beam1", up=(0, 0, 1), col=.9, seed=int(y*9))
+        for s in (-1, 1):
+            craft.member(m, (-w/2+.07, s*.035, .40), (w/2-.07, s*.035, high-.45), .034, .11, who.wood, "beam0", up=(0, 0, 1), col=.85, seed=5)
+    elif kind == "hide":
+        S = lambda u, t: V(-w/2+w*u, -.03*math.sin(math.pi*u)-.05*(1-t)*math.sin(5*u), .04+(high-.04)*t)
+        beasts.hide(m, S, BEAST, who.wall if who.wall in SKINS else "scraped", out=(0, -1, 0), back=.7, seed=seed, wide=.22)
+        works.pole(m, (-w/2, 0, high-.02), (w/2, 0, high-.02), .028, who.wood, sides=6)
+        works.pole(m, (-w/2+.05, -.02, .06), (w/2-.05, -.02, .06), .024, who.wood, sides=6)
+    else:
+        cover.reed_wall(m, (-w/2, 0), (w/2, 0), .02, high-.04, REED, col=np.asarray(who.tint)*.95, seed=seed, ragged=.0)
+        for x in (-w/2+.03, w/2-.03):
+            works.pole(m, (x, -.02, 0), (x, -.02, high), .034, who.wood, seed=int(x*9), sides=6)
+        for y in (.10, high*.52, high-.10):
+            for s in (-1, 1):
+                works.pole(m, (-w/2, s*.045, y), (w/2, s*.045, y), .022, who.wood, seed=int(y*9)+s, sides=5)
+            for x in (-w/2+.03, w/2-.03):
+                craft.turns(m, (x, 0, y), Z, .13, .13, 3, .010, REED)
+    q = V(w/2-.13, 0, 1.02)
+    for s in (-1, 1):
+        craft.rope(m, [q+V(0, s*.05, .06), q+V(.02, s*.10, -.02), q+V(0, s*.05, -.10)], .013, REED, sides=5)
+    m.solid((0, 0, high/2), (w, .10, high))
+    return m
+
+
+# ---------------------------------------------------------------------------------------------------------------- roofs
+def section(kind, reach, pitch):
+    """Height over the eave at a distance in from it."""
+    D = max(reach, .1)
+    if kind == "back":
+        return lambda d: D*pitch*.95*(1-(1-min(max(d/D, 0), 1))**2.1)
+    if kind == "flare":
+        return lambda d: D*pitch*(.52*min(max(d/D, 0), 1)+.62*min(max(d/D, 0), 1)**2.2)
+    return lambda d: d*pitch
+
+
+def roof(m, h, z, inside=False, seed=0):
+    """The roof over a plan whose walls end at z. Returns the height of its ridge."""
+    p, who, R = np.asarray(h.plan, float), h.who, chance((h.seed, "roof"))
+    tint_ = np.asarray(who.tint, float)
+    c = p.mean(0)
+    if h.roof == "flat":
+        return z
+    if h.roof == "tent":          # skins from the wall's head to a ring at the top, their poles standing out of it
+        r = np.hypot(*(p-c).T).max()
+        top, n = z+r*.95*h.pitch, len(p)
+        hole = .34
+        k = 1.12 if not inside else 1.02
+        for i in range(n):
+            a, b = p[i], p[(i+1) % n]
+            S = lambda u, t, a=a, b=b: V(*(c+((a-c)*(1-u)+(b-c)*u)*(k+(hole/r-k)*t)), z-.20*(not inside)+(top-z+.20*(not inside))*t-.10*math.sin(math.pi*t)-.08*math.sin(math.pi*u)*(1-t))
+            beasts.hide(m, S, BEAST, h.stuff if h.stuff in SKINS else "scraped", out=lambda u, t, a=a, b=b: V(*((a+b)/2-c), 1.2), seed=seed+i, back=.6, wide=.6, col=who.wash)
+            q = V(*(c+(a-c)*1.02), z-.12)
+            e = V(*c, top)+(V(*c, top)-q)*(R.uniform(.12, .30) if not inside else .02)
+            works.pole(m, q-Z*(.03 if not inside else .10), e-Z*(.02 if not inside else .16), .045, who.wood, seed=i, sides=6)
+        craft.bind(m, (*c, top+.02), Z, .30, 4, REED, .03, sides=8)
+        if not inside:
+            m.hull([V(*(c+(q-c)*k), z-.1) for q in p]+[V(*c, top)])
+        return top
+    over = h.over if not inside else .18
+    G = tuple(h.gables)
+    D0 = parts.reach(parts.inset(p, [-(.55 if i in G else h.over) for i in range(len(p))]), G)
+    f0 = section(h.roof, D0, h.pitch)
+    base = z-f0(h.over)+.03
+    sec = (lambda d: f0(d)) if not inside else (lambda d: f0(d+h.over-over))
+    tone = lambda q: 1.-.34*float(np.clip((q[2]-(base+f0(D0)*.80))/(f0(D0)*.25+.01), 0, 1))*h.smoke
+    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72 if not inside else 1.4, sheaf=.6 if not inside else 1.2, tint=tone, wood=None)
+    top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
+    if G:
+        gable(m, h, z, base, f0, inside)
+    if not inside:
+        for q, r_ in top:
+            crown(m, q, who, h.seed)
+        m.hull([V(*(c+(q-c)*1.02), z) for q in p]+[q for q, _ in top])
+    else:          # rafters to the crown, purlins, and the smoke-dark tie poles
+        K = [q-Z*.10 for q, _ in top]
+        n = len(p)
+        for i in range(n):
+            a, b = p[i], p[(i+1) % n]
+            L = np.hypot(*(b-a))
+            for s in ([0.] if n > 5 else [0., *np.arange(1.2, L-.6, 1.2)/L]):
+                q = V(*(a+(b-a)*s), z)
+                k = min(K, key=lambda k: np.hypot(*(k-q)[:2]))
+                if s and len(K) > 1 and abs(np.dot(unit((K[1]-K[0])[:2]), unit(b-a))) > .7:          # a common rafter meets the ridge square
+                    d = unit(K[1]-K[0])
+                    k = K[0]+d*np.clip((q-K[0]) @ d, 0, np.linalg.norm(K[1]-K[0]))
+                path = [q+(k-q)*t for t in np.linspace(0, 1, 5)]
+                for w in path[1:-1]:
+                    dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
+                    w[2] = base+f0(h.over+dd*(D0-h.over))-.09
+                path[0] = q-Z*.04
+                for w0, w1 in zip(path, path[1:]):
+                    works.pole(m, w0, w1, .042, who.wood, seed=i, sides=5, col=.72, taper=1., caps=(False, False))
+        if len(K) > 1:
+            works.pole(m, K[0]-unit(K[1]-K[0])*.2, K[1]+unit(K[1]-K[0])*.2, .07, who.wood, sides=7, col=.7)
+    return peak
+
+
+def _side(h, q):
+    """How far a point is in from the nearest eave that is no gable."""
+    p = np.asarray(h.plan, float)
+    out = parts.inset(p, [-h.over]*len(p))
+    return min(abs(np.cross(np.r_[unit(out[(i+1) % len(p)]-out[i]), 0], np.r_[q-out[i], 0])[2]) for i in range(len(p)) if i not in h.gables)
+
+
+def gable(m, h, z, base, f0, inside):
+    """The wall under a gable, as high at each step as the roof over it."""
+    p = np.asarray(h.plan, float)
+    under = lambda q: base+f0(_side(h, q))
+    for i in h.gables:
+        a, b = h.edge(i)
+        L = np.hypot(*(b-a))
+        n = max(2, 2*round(L/.7))
+        for k in range(n):
+            s, e = a+(b-a)*k/n, a+(b-a)*(k+1)/n
+            t = min(under(s), under(e))-z+.06
+            if t > .05:
+                facing(m, s, e, z, t+.05, h.stuff, h.who, h.wash or h.who.wash, inside, h.seed+k, foot=False)
+
+
+def peaks(p, over, f, base):
+    """The ends of a roof's ridge, or its one point: [(point, along)]."""
+    out = parts.inset(p, [-over]*len(p))
+    g = Polygon(out)
+    D = parts.reach(out)
+    top = g.buffer(-(D-.02), join_style=2)
+    if top.is_empty or max(top.bounds[2]-top.bounds[0], top.bounds[3]-top.bounds[1]) < .6:
+        c = p.mean(0)
+        return [(V(*c, base+f(D)), None)]
+    r = np.array(top.minimum_rotated_rectangle.exterior.coords)[:4]
+    a, b = ((r[0]+r[1])/2, (r[2]+r[3])/2) if np.hypot(*(r[1]-r[0])) < np.hypot(*(r[2]-r[1])) else ((r[1]+r[2])/2, (r[3]+r[0])/2)
+    return [(V(*a, base+f(D)), b-a), (V(*b, base+f(D)), a-b)]
+
+
+def crown(m, at, who, seed=0):
+    """What a people sets at a ridge's end or a cone's point. Never boards that cross."""
+    R = chance(("crown", seed, round(at[0], 1)))
+    at = at+Z*.16
+    if who.trim == "spike":
+        for k in range(3):
+            a = k*2.1+R.random()
+            beasts.bone(m, [at-Z*.4, at+V(math.cos(a)*.10, math.sin(a)*.10, .35), at+V(math.cos(a)*.42, math.sin(a)*.42, R.uniform(.9, 1.4))], [.07, .055, .006], BEAST, "black", sides=6)
+    elif who.trim == "shell":
+        craft.turned(m, at-Z*.20, Z, [(0, .34), (.10, .36), (.26, .22), (.32, .10), (.50, .055), (.62, .12), (.72, .05), (.78, .01)], BEAST, "shell", sides=9)
+    else:          # reed drawn together, bound, and its ends left to spread
+        craft.turned(m, at-Z*.30, Z, [(0, .30), (.18, .20), (.34, .10), (.44, .09), (.62, .17), (.66, .02)], REED, "cane", sides=9, col=np.asarray(who.tint)*.95)
+        craft.bind(m, at+Z*.08, Z, .10, 4, REED, .018)
+        if who.trim == "copper":
+            for k in range(4):
+                a = k*1.57+R.random()
+                frame.tube(m, at+V(.26*math.cos(a), .26*math.sin(a), .22), R.uniform(.2, .4), R)
+
+
+def smokecap(who, s=1., seed=0):
+    """A little roof on four legs over the hole in a ridge. z = 0 is the ridge."""
+    m = Mesh()
+    for x in (-.4*s, .4*s):
+        for y in (-.32*s, .32*s):
+            works.pole(m, (x, y, -.55), (x, y, .34), .034, who.wood, sides=5)
+    h = House(who, square(1.0*s, .9*s), roof="cone", over=.28, pitch=.8, seed=seed)
+    roof(m, h, .36)
+    return m
+
+
+# ---------------------------------------------------------------------------------------------------------------- the whole
+def posts(m, h, z0, z1, inside, seed=0):
+    """The house's own frame: a post at each corner and along long walls, a sill and a wall plate."""
+    p = np.asarray(h.plan, float)
+    n = len(p)
+    c = p.mean(0)
+    for i in range(n):
+        a, b = p[i], p[(i+1) % n]
+        L = np.hypot(*(b-a))
+        u = (b-a)/L
+        o = np.array([u[1], -u[0]])
+        busy = [(q.at-q.wide/2-.12, q.at+q.wide/2+.12) for q in h.openings if q.edge % n == i and abs(q.floor*h.high-z0) < .1]
+        k = 0 if n > 6 or h.stuff in SKINS else max(0, round(L/2.4)-1)
+        for s in [0., *[L*(j+1)/(k+1) for j in range(k)]]:
+            if s and any(x-.05 < s < y+.05 for x, y in busy):
+                continue
+            q = V(*(a+u*s-(o*.02 if s else 0)+(unit(c-a)*.03 if not s else 0)), 0)
+            works.pole(m, q+Z*(z0-.12), q+Z*(z1+.02), .095 if not s else .075, h.who.wood, seed=i*9+int(s*5), sides=8, col=.92, taper=.95, caps=(False, False))
+            if not s:
+                for t in (z0+.28, z1-.30):
+                    craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
+        d = o*.02
+        for z, r in ((z0+.02, .075), (z1-.02, .070)):
+            if z < z0+.1 and any(isinstance(q, Door) for q in h.openings if q.edge % n == i and abs(q.floor*h.high-z0) < .1):
+                D = sorted(q for q in busy)
+                at = 0.
+                for x, y in [*D, (L+.1, 0)]:
+                    if x-at > .3:
+                        works.pole(m, V(*(a+u*at+d), z), V(*(a+u*min(x, L)+d), z), r, h.who.wood, seed=i, sides=7, col=.82, taper=1.)
+                    at = y
+                    if y == 0:
+                        break
+            else:
+                works.pole(m, V(*(a-u*.10+d), z), V(*(b+u*.10+d), z), r, h.who.wood, seed=i, sides=7, col=.82, taper=1.)
+
+
+def outside(h, floor=True):
+    """The building, its lowest floor's top at z = 0. It stands on piles or a deck of the place's own."""
+    m = Mesh()
+    top = h.floors*h.high
+    for f in range(h.floors):
+        z = f*h.high
+        for i in range(len(h.plan)):
+            wall(m, h, i, z, h.high, floor=f, low=.06 if f == 0 else 0)
+        posts(m, h, z, z+h.high, False)
+        if f:          # the ends of the joists, and a belt of rope
+            p = np.asarray(h.plan, float)
+            for a, b in zip(p, np.roll(p, -1, 0)):
+                u = unit(b-a)
+                o = np.array([u[1], -u[0]])
+                works.pole(m, V(*(a-u*.2+o*.09), z), V(*(b+u*.2+o*.09), z), .07, h.who.wood, seed=f, sides=7, col=.9)
+    if floor:          # the floor's edge and its joists, seen from the boats
+        g = Polygon(h.plan)
+        cut = g.buffer(.10, join_style=2)
+        if h.hatch:
+            cut = cut-shapely.box(*h.hatch)
+        cover.boards_over(m, cut, (1, 0) if h.boards == "x" else (0, 1), -.005, h.who.wood, .26, .05, .85, (0, .05), seed=h.seed)
+        x0, y0, x1, y1 = g.bounds
+        for s in np.arange(x0+.15, x1, 1.15) if h.boards == "x" else np.arange(y0+.15, y1, 1.15):
+            line = shapely.LineString([(s, y0-1), (s, y1+1)] if h.boards == "x" else [(x0-1, s), (x1+1, s)]) & cut
+            for q in shapely.get_parts(line):
+                if q.length > .4:
+                    works.pole(m, (*q.coords[0], -.15), (*q.coords[-1], -.15), .085, h.who.wood, seed=int(s*9), sides=6, col=.7)
+        for c in shapely.get_parts(shapely.constrained_delaunay_triangles(cut)):
+            m.hull([(*q, z) for q in np.array(c.exterior.coords)[:-1] for z in (-.16, 0)])
+    roof(m, h, top)
+    return m
+
+
+def inside(h, floor=True):
+    """The same house from within: floors, walls, frame and the underside of its roof."""
+    m = Mesh()
+    g = Polygon(h.plan)
+    top = h.floors*h.high
+    for f in range(h.floors):
+        z = f*h.high
+        hole = h.hatch if f == 0 else h.up
+        q = g.buffer(.06, join_style=2)
+        if hole:
+            q = q-shapely.box(*hole)
+        if f or floor:
+            cover.boards_over(m, q, (1, 0) if h.boards == "x" else (0, 1), z, h.who.wood, .24, .05, .92, (0, .02), seed=h.seed+f)
+            for c in shapely.get_parts(shapely.constrained_delaunay_triangles(q)):
+                m.hull([(*k, z+d) for k in np.array(c.exterior.coords)[:-1] for d in (-.16, 0)])
+        if hole:
+            c = shapely.box(*hole)
+            c = np.array(c.exterior.coords)
+            for a, b in zip(c, c[1:]):
+                craft.member(m, (*a, z-.10), (*b, z-.10), .08, .20, h.who.wood, "beam1", col=.9, seed=4)
+        if f:          # the joists of the floor over your head
+            x0, y0, x1, y1 = g.bounds
+            for s in np.arange(x0+.5, x1-.2, 1.1) if h.boards == "x" else np.arange(y0+.5, y1-.2, 1.1):
+                for k in shapely.get_parts(shapely.LineString([(s, y0-1), (s, y1+1)] if h.boards == "x" else [(x0-1, s), (x1+1, s)]) & q):
+                    if k.length > .4:
+                        works.pole(m, (*k.coords[0], z-.13), (*k.coords[-1], z-.13), .08, h.who.wood, seed=int(s*9), sides=7, col=.75)
+        for i in range(len(h.plan)):
+            wall(m, h, i, z, h.high+(.14 if f == h.floors-1 and h.roof != "flat" else 0), inside=True, floor=f)
+        posts(m, h, z, z+h.high, True)
+    roof(m, h, top, inside=True)
+    return m
+
+
+def shelter(w=4.8, l=4.8, high=2.3, who=RIVER, kind="cone", seed=0, pitch=.8, posts_=True):
+    """A roof on posts with no walls, for mending under, over a market or a lamp: no door, and none wanted. z = 0 is the deck."""
+    m = Mesh()
+    h = House(who, square(w, l), roof=kind, over=.75, pitch=pitch, seed=seed)
+    n = lambda a: max(1, round(a/2.6))
+    for x in np.linspace(-w/2, w/2, n(w)+1):
+        for y in np.linspace(-l/2, l/2, n(l)+1):
+            if abs(abs(x)-w/2) < .01 or abs(abs(y)-l/2) < .01:
+                works.pole(m, (x, y, -.3), (x, y, high+.05), .09, who.wood, seed=int(x*3+y*7), sides=8)
+                m.solid((x, y, high/2), (.2, .2, high))
+                for s in ((-np.sign(x), 0), (0, -np.sign(y))):
+                    if any(s):
+                        works.pole(m, (x, y, high-.75), (x+s[0]*.7, y+s[1]*.7, high-.02), .045, who.wood, sides=5, col=.85, caps=(False, False))
+    for a, b in zip(h.plan, h.plan[1:]+h.plan[:1]):
+        u = unit(np.subtract(b, a))
+        works.pole(m, (*(a-u*.2), high), (*(b+u*.2), high), .085, who.wood, sides=7, taper=1.)
+    roof(m, h, high+.04)
+    return m

@@ -1,0 +1,222 @@
+"""The works in the river: weirs, fish-mazes, pens, traps, racks and nets, and the pool under a house. z = 0 is the water unless a line says otherwise."""
+from stock import *  # noqa: F403
+from stock import COPPER, REED, RIVER, Mesh, V, Z, chance, cover, craft, math, np, unit, wares, works
+
+
+def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, both=True, every=.8):
+    """A wattle fence in the water along points: stakes from the bed, weave between them, a thick woven crest `over` the water (rising to over1)."""
+    m = Mesh()
+    P = [V(*p[:2], 0) for p in line]
+    d = np.r_[0, np.cumsum([np.linalg.norm(b-a) for a, b in zip(P, P[1:])])]
+    L = d[-1]
+    at = lambda s: V(np.interp(s, d, [p[0] for p in P]), np.interp(s, d, [p[1] for p in P]), 0)
+    H = lambda s: over+((over if over1 is None else over1)-over)*s/L
+    R = chance(("weir", seed, round(L, 2)))
+    n = max(1, round(L/every))
+    S = np.linspace(0, L, n+1)
+    for i, s in enumerate(S):
+        p = at(s)
+        u = unit(at(min(s+.1, L))-at(max(s-.1, 0)))
+        o = V(-u[1], u[0], 0)*(.05 if i % 2 else -.05)
+        works.pole(m, p+o+Z*(foot-.4), p+o+Z*(H(s)+R.uniform(.12, .38)), R.uniform(.042, .062), who.wood, tide=.12, seed=i, sides=6, taper=.8)
+    for i in range(n):
+        a, b = at(S[i]), at(S[i+1])
+        h = (H(S[i])+H(S[i+1]))/2
+        t = np.asarray(who.tint)*R.uniform(.78, .98)
+        cover.mat(m, a, b, foot, h-.10-foot, REED, col=t, row="cane", seed=i, both=both)
+        if crest:
+            for k in range(3):          # the last withies, thick enough to walk a hand along
+                off = .055*(1 if (i+k) % 2 else -1)
+                u = unit(b-a)
+                o = V(-u[1], u[0], 0)
+                z = h-.12+.065*k
+                craft.rope(m, [a-u*.06-o*off+Z*(z+R.uniform(-.015, .015)), (a+b)/2+o*off*.2+Z*z, b+u*.06+o*off+Z*(z+R.uniform(-.015, .015))], .032, REED, "bark", sides=5, col=t, tail=False)
+        m.solid((a+b)/2+Z*(foot+h)/2, (np.linalg.norm(b-a), .16, h-foot), math.atan2(*(b-a)[1::-1]))
+    return m
+
+
+def maze(r0=1.7, r1=6.2, turns=2.25, start=0., low=.18, high=1.5, n=None):
+    """The line of a fish-maze: a spiral that winds in from the river, its fence higher at every turn. Returns lines of about 4 m, each with its two heights,
+    for `weir`. A plank way (`crown`) can run on its top."""
+    N = 200
+    A = np.linspace(0, turns*2*math.pi, N)
+    r = r1+(r0-r1)*A/A[-1]
+    P = np.stack([r*np.cos(A+start), r*np.sin(A+start)], 1)
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    k = n or round(d[-1]/4.)
+    cut = np.linspace(0, d[-1], k+1)
+    out = []
+    for a, b in zip(cut, cut[1:]):
+        s = np.linspace(a, b, 6)
+        out.append(([(float(np.interp(x, d, P[:, 0])), float(np.interp(x, d, P[:, 1]))) for x in s], low+(high-low)*a/d[-1], low+(high-low)*b/d[-1]))
+    return out
+
+
+def crown(line, z0, z1, who=RIVER, w=.42, seed=0):
+    """A plank way along the top of a fence: short boards end to end on cross pegs."""
+    m = Mesh()
+    R = chance(("crown", seed))
+    d = np.r_[0, np.cumsum([math.dist(a, b) for a, b in zip(line, line[1:])])]
+    P = [V(*p, z0+(z1-z0)*s/d[-1]) for p, s in zip(line, d)]
+    for i, (a, b) in enumerate(zip(P, P[1:])):
+        u = unit(b-a)
+        o = V(-u[1], u[0], 0)
+        for s in (-.5, .5):
+            craft.member(m, a+o*w*s*.98-u*.05+Z*.05, b+o*w*s*.98+u*.05+Z*(.05+R.uniform(-.006, .006)), w*.46, .05, who.wood, works.BOARDS[(i+int(s+1)) % 4], col=R.uniform(.8, 1.1), seed=i, arris=.006)
+        works.pole(m, a-o*(w*.7)-Z*.02, a+o*(w*.7)-Z*.02, .035, who.wood, seed=i, sides=5, col=.8)
+        m.hull([p+o*s+Z*z for p in (a, b) for s in (-w/2, w/2) for z in (-.02, .08)])
+    return m
+
+
+def trap(l=1.3, r=.27, seed=0, cord=1.):
+    """An eel trap: a long basket with a funnel mouth, lying along x, on its cord."""
+    m = Mesh()
+    craft.turned(m, (-l/2, 0, r), (1, 0, 0), [(0, r*.96), (l*.10, r), (l*.55, r*.86), (l*.86, r*.42), (l, r*.24)], REED, "cane", sides=10, col=.95, cap=False)
+    craft.turned(m, (-l/2+.01, 0, r), (1, 0, 0), [(0, r*.95), (l*.16, r*.55), (l*.34, r*.24)], REED, "cane", sides=10, col=.45, cap=False)
+    for x, k in ((0, 1.02), (.10, 1.05), (.34, .98), (.60, .86), (.84, .48)):
+        craft.bind(m, (-l/2+l*x, 0, r), (1, 0, 0), r*k, 1, REED, .020, sides=10)
+    if cord:
+        craft.rope(m, [(-l/2, 0, 2*r), (-l/2-.15, .1, r*1.2), (-l/2-.4, .3, .03), (-l/2-.4-cord*.4, .15, .03)], .014, REED, sides=4)
+    m.solid((0, 0, r*.9), (l, 1.7*r, 1.8*r))
+    return m
+
+
+def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
+    """A drying rack: two A-frames, poles between them, split fish or eels tied over the poles by their tails (made: they are tied, smoked black, part of the rack)."""
+    m = Mesh()
+    R = chance(("rack", seed))
+    for x in (-w/2, w/2):
+        for s in (-1, 1):
+            works.pole(m, (x, s*deep/2, -.35), (x, -s*.12, high+.25), .045, who.wood, seed=int(x*3)+s, sides=6)
+        craft.bind(m, (x, 0, high), Z, .085, 5, REED, .018)
+        works.pole(m, (x, -deep*.42, .55), (x, deep*.42, .55), .032, who.wood, sides=5, col=.85)
+        m.solid((x, 0, high/2), (.12, deep*.8, high))
+    lines = [(0, high-.02)]+[(s*deep*.24, high-.75) for s in (-1, 1)][:max(0, rows-1)*2]
+    for y, z in lines:
+        works.pole(m, (-w/2-.22, y, z), (w/2+.22, y, z), .034, who.wood, seed=int(z*9), sides=6)
+        x = -w/2+.18
+        while fish and x < w/2-.12:
+            L, b = R.uniform(.34, .62), R.uniform(.07, .12)
+            tw = R.uniform(-.5, .5)
+            d = V(math.cos(tw), math.sin(tw), 0)
+            o = V(-d[1], d[0], 0)
+            c = np.array([1., .86, .70])*R.uniform(.5, .85)
+            t = V(x, y, z-.05)
+            prof = [(.03, 0), (.30, .16), (.80, .42), (1.0, .80), (.70, .97), (.12, 1.0)]
+            for side in (1, -1):
+                ring = [t+d*b*k*sgn-Z*L*h+o*.012*side for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
+                uv = [(.1+h*L/4, float(np.asarray(BEAST_V(.5+.42*k*sgn)))) for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
+                if side < 0:
+                    ring, uv = ring[::-1], uv[::-1]
+                m.poly("SrBeast", ring, uv, c)
+            craft.rope(m, [t+Z*.09, t-Z*.01], .012, REED, sides=3, tail=False)
+            x += R.uniform(.16, .30)
+    return m
+
+
+def BEAST_V(t):
+    from stock import BEAST
+    return BEAST.v("eel", t)
+
+
+def net(corners, sag=.9, cell=.42, r=.009, seed=0, floats=True, high=None):
+    """A net slung between four points (or a grid given by high(u, v)): cords both ways, a head rope with floats. For drying over a yard or hung on a wall."""
+    m = Mesh()
+    q = [V(*c) for c in corners]
+    S = lambda u, v: (1-v)*((1-u)*q[0]+u*q[1])+v*((1-u)*q[3]+u*q[2])-Z*sag*(4*u*(1-u)*.5+4*v*(1-v)*.5+4*u*(1-u)*v*(1-v)*.4)
+    w, l = np.linalg.norm(q[1]-q[0]), np.linalg.norm(q[3]-q[0])
+    a, b = max(3, min(26, round(w/cell))), max(3, min(26, round(l/cell)))
+    for i in range(a+1):          # the meshes lie slantwise, as they are knotted
+        for s in (-1, 1):
+            pts = [(i/a+s*t*l/w, t) for t in np.linspace(0, 1, 7)]
+            pts = [(u, v) for u, v in pts if -.001 <= u <= 1.001]
+            if len(pts) > 1:
+                craft.rope(m, [S(u, v) for u, v in pts], r, REED, sides=3, tail=False, col=.62)
+    for v0 in np.arange(1, a*l/w)/(a*l/w):
+        for u0, s in ((0, 1), (1, -1)):
+            pts = [(u0+s*(v-v0)*l/w, v) for v in np.linspace(v0, 1, 6)]
+            pts = [(u, v) for u, v in pts if -.001 <= u <= 1.001]
+            if len(pts) > 1:
+                craft.rope(m, [S(u, v) for u, v in pts], r, REED, sides=3, tail=False, col=.62)
+    E = [[S(t, 0) for t in np.linspace(0, 1, 9)], [S(1, t) for t in np.linspace(0, 1, 9)], [S(1-t, 1) for t in np.linspace(0, 1, 9)], [S(0, 1-t) for t in np.linspace(0, 1, 9)]]
+    for e in E:
+        craft.rope(m, e, .020, REED, sides=4, tail=False, col=.8)
+    if floats:
+        R = chance(("float", seed))
+        for p in E[0][1:-1]:
+            craft.turned(m, p-V(.09, 0, .02), (1, .1*R.uniform(-1, 1), 0), [(0, .03), (.04, .065), (.14, .065), (.18, .03)], REED, "bark", sides=7, col=1.1)
+    return m
+
+
+def shoal(n=5, r=.55, seed=0):
+    """Bait line: a floating pole with cords and gourds, marking a trap below."""
+    m = Mesh()
+    works.pole(m, (-r, 0, .02), (r, 0, .03), .045, RIVER.wood, sides=6)
+    for i in range(n):
+        x = -r+.1+2*(r-.1)*i/max(1, n-1)
+        craft.turned(m, (x, .08*(-1) ** i, -.02), Z, [(0, .03), (.05, .085), (.12, .07), (.17, .02), (.21, .025)], REED, "bark", sides=8, col=1.2)
+    return m
+
+
+def chimes(w=1.2, n=9, seed=0, long=(.25, .7)):
+    """A rail of copper chimes under a bar, x across, hung at z = 0."""
+    import frame
+    m = Mesh()
+    R = chance(("chimes", seed))
+    works.pole(m, (-w/2-.1, 0, 0), (w/2+.1, 0, 0), .030, RIVER.wood, sides=6)
+    for i in range(n):
+        frame.tube(m, V(-w/2+w*i/(n-1), 0, -.02), long[0]+(long[1]-long[0])*abs(math.sin(i*.9+seed)), R, r=.020)
+    return m
+
+
+def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, walls=True, step=None):
+    """The room under a house, from within: posts and wattle down into the water on all sides, a ledge of planks round the wall, open water in the middle. Its water is z = 0, the
+    ledge at .30, the floor of the house at `high`. gap: the edge of the plan the river lane comes in by. step: ledge edges left out."""
+    import shapely
+    from shapely.geometry import Polygon
+    m = Mesh()
+    p = np.asarray(plan, float)
+    g = Polygon(p)
+    n = len(p)
+    inner = g.buffer(-ledge, join_style=2)
+    ring = g-inner
+    if gap is not None:
+        a, b = p[gap], p[(gap+1) % n]
+        c, u = (a+b)/2, unit(b-a)
+        o = np.array([-u[1], u[0]])
+        ring = ring-Polygon([c-u*.9-o*.2, c+u*.9-o*.2, c+u*.9+o*(ledge+.1), c-u*.9+o*(ledge+.1)])
+    cover.boards_over(m, ring, (0, 1), .30, who.wood, .24, .05, .80, (0, .03), seed=seed)
+    for q in shapely.get_parts(shapely.constrained_delaunay_triangles(ring)):
+        m.hull([(*k, z) for k in np.array(q.exterior.coords)[:-1] for z in (.16, .30)])
+    for i in range(n):
+        a, b = p[i], p[(i+1) % n]
+        L = np.hypot(*(b-a))
+        k = max(1, round(L/1.2))
+        for j in range(k):
+            q = a+(b-a)*j/k
+            works.pole(m, (*q, -depth-.3), (*q, high), .10, who.wood, tide=.18, seed=i*9+j, sides=8, caps=(False, False))
+        if walls:
+            if i == gap:
+                u = (b-a)/L
+                for s, e in ((a, a+u*(L/2-.9)), (b-u*(L/2-.9), b)):
+                    if np.hypot(*(e-s)) > .1:
+                        cover.mat(m, s, e, -depth, high+depth, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                        m.solid((*(s+e)/2, (high-depth)/2), (np.hypot(*(e-s)), .14, high+depth), math.atan2(u[1], u[0]))
+                cover.mat(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high-.75, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                m.solid((*(a+b)/2, .8+high/2), (L, .14, high-.7), math.atan2(u[1], u[0]))
+            else:
+                cover.mat(m, a, b, -depth, high+depth, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                m.solid((*(a+b)/2, (high-depth)/2), (L, .14, high+depth), math.atan2(*(b-a)[::-1]))
+    c = np.array(inner.exterior.coords)
+    for a, b in zip(c, c[1:]):          # the pool's own posts, close enough that a gar cannot pass
+        L = np.hypot(*(b-a))
+        k = max(1, round(L/.42))
+        for j in range(k):
+            q = a+(b-a)*j/k
+            works.pole(m, (*q, -depth-.3), (*q, .30+.10*((i+j) % 3)), .05, who.wood, tide=.16, seed=j, sides=6)
+        craft.member(m, (*a, .22), (*b, .22), .07, .16, who.wood, "beam1", col=.8)
+    bed = g.buffer(.3, join_style=2)
+    q = np.array(shapely.orient_polygons(bed).exterior.coords)[:-1]
+    m.poly("SrClay", np.column_stack([q, np.full(len(q), -depth)]), None, .38)
+    m.hull([(*k, z) for k in q for z in (-depth-.3, -depth)])
+    return m
