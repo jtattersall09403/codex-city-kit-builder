@@ -178,12 +178,17 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 
 ## How a lesson gets here
 
-1. Each session keeps one file on its own branch, `lessons.md` in its own build folder (such as `cities/thorn/build/lessons.md` and `cities/thorn/interior/lessons.md`). Add a row the moment something works after it first failed, or when you find you are writing something another city must also need.
+The owner, 30 December 2026: "Keep getting the skills and reusable codebase stuff updated throughout ... having agents proactively update the stuff that is shareable and reusable (at the various levels of 'shareable' that are defined somewhere) within and between lanes". The levels are in [every kit](kits.md#what-is-shared-and-how-far). Whoever finds a thing shares it, at once:
+
+1. **Look first.** Before you write a method, a painter or a check: [every kit](kits.md), this page, `python tools/register.py uptake <kit>`, and `git log --oneline -20 origin/main`. Merge main before each scene, so that you have what the others found.
+2. **Say which level it is.** Would another kit want it with other settings? Then it is **a, b or c**: write it with settings from the start, in `kits/core/lite`, `kits/core/sheets` or the tool that owns it, with its test and one line on the page that owns the subject. Only for the kits of your family: **d**, in the family's folder `kits/<kit>`, named in its use page. What gives your place its character: **e**, and it stays yours.
+3. **Send a, b and c to main the hour they work**: `python tools/shared.py send "what it is" FILE...`. A fault in shared code is cured there and sent, never patched on your branch alone: on 30 December ten branches each held their own cure of one fault. `python tools/shared.py owed` lists what you still hold back, and no hand-over passes while there is any. Where a session may not push to main, open a pull request to it titled `[shared] ...`.
+4. **A way of working is shared too.** When a step of a recipe made you go wrong, or you found a better order, rewrite that step on the page or in `skills/authoring` where it stands, so that a follower cannot go wrong there. Never add a second recipe beside it.
+5. **Keep `cities/<place>/lessons.md`**: a row the moment something works after it first failed.
 
    ~~~md
    | Date | Problem | What failed | What worked | File and function | Cost | Picture |
    ~~~
 
-2. The lesson keeper in the skyrim-argonia project reads every city's file, moves what is general into `kits/core` and this page on main. It comments on a pull request only when something that session uses has moved or changed.
-3. Merge or rebase onto main when a comment says something you use has moved. Where the same file was added on both sides, take main's copy.
-4. When a city is finished, its last commit empties its lessons file into this page.
+6. **The lesson keeper**, an agent of the lead's, reads every branch about once an hour while kits are built: it joins two versions of one thing into one, moves what is general out of the lessons and the kits onto main, and says on a branch's pull request what has changed for it. Where the same file was added on both sides, take main's copy and call it.
+7. When a city is finished, its last commit empties its lessons file into this page.

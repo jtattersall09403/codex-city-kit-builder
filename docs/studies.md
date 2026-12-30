@@ -43,14 +43,14 @@ The surest way, for a scene or a room that already stands in any form: draw it w
 The owner has ruled this several times, last on 30 December 2026: the judging is "done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." It is done for every study, in every round, in this order:
 
 1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it.
-2. **A fresh reader** starts, a subagent that built nothing and is told nothing of what was hard. Its whole message: "Hold RENDER against STUDY by `python tools/closeup.py --help`, steps 1 to 3, in the folder DIR, for the names NAME in STUDIES.json. Open every picture the tool makes. Return only what is short, worst first."
-3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged.
-4. The tool writes the verdict from what the reader found: `equal` only when the whole is and no square is short. **You never write a verdict yourself.**
+2. **A fresh reader** starts, a subagent that built nothing and is told nothing of what was hard. Its whole message (the row's "leave" is in the form it opens): "Hold RENDER against STUDY by `python tools/closeup.py --help`, steps 1 to 3, in the folder DIR, for the names NAME in STUDIES.json. Open every picture the tool makes. Return only what is short, worst first."
+3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged. The pair must show the same thing: a tree in the study is held against our tree, or not counted, never against an arch.
+4. The tool writes the verdict from the reader's scores: `equal` when the whole, and the mean of the squares that count, reach 95 per cent of the study's **quality and detail**. **You never write a verdict yourself.**
 5. **Cure** what is short, at the lowest level that owns it, and draw and read again. What the squares show is remembered, so a later round only looks at the pairs.
 
 `tools/studied.py check` refuses an `equal` that no reader's squares stand behind, and so do `tools/handover.py check` and with it every hand-over, of a kit or of a place.
 
-A study is also only a picture. Where it shows nonsense (books laid like masonry right round a ceiling, a stair to nowhere), say so under "what is left out", and the square is `not counted` for that part.
+**It need not look like the study.** The owner, the same day: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%". So another shape, colour or arrangement that is as well made and as rich scores full. What is odd or impossible in the study (books laid like masonry right round a ceiling, a stair to nowhere), and what you leave out on purpose, goes under "leave" in its row, is given to the reader, and is not counted.
 
 ## What is kept
 
