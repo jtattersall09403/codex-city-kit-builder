@@ -19,7 +19,7 @@ U = 70.
 MOST = 24_000_000                                                         # no file is larger
 CHUNK = 24.                                                               # metres: what is not repeated is merged by sheet in squares of this
 FLICKER = dict(hearth=.22, brazier=.24, cook=.20, forge=.16, coals=.07, candle=.10, lantern=.05, torch=.24)
-STRENGTH = dict(hearth=20., brazier=15., cook=8., forge=20., coals=6., candle=4.2, lantern=6.5, torch=12.)     # candela at a metre, for our tone curve
+STRENGTH = dict(hearth=20., brazier=15., cook=8., forge=20., coals=6., candle=5.2, lantern=8.6, torch=12.)     # candela at a metre, for our tone curve
 
 
 def say(*a): print('  ', *a, flush=True)
@@ -163,7 +163,7 @@ def volume(space, lo, hi, step, sky, most=52000, rays=40):
             e = (cos[on]*falls(r[on], l['reach'])*l['strength'])[:, None]*alb[on]
             if l['kind'] == 'day': E[k[on], 3] += e.mean(1)
             else: E[k[on], :3] += e*np.asarray(l['colour'])
-    E /= rays; E[:, :3] *= 1.25; E[:, 3] *= 1.4                                                            # the bounces after the first
+    E /= rays; E[:, :3] *= .85; E[:, 3] *= 1.15                                                            # the bounces after the first
     if sky: E[:, 3] = opened/rays
     bad = (shut/rays > .30).reshape(n[::-1]); E = E.reshape(*n[::-1], 4)
     for _ in range(3):                                                                                       # points inside a wall take what their neighbours have
@@ -229,7 +229,7 @@ def outlines(city, scene, L, centre, R):
     return out
 
 
-def ground(space, L, waters, centre, radius, roads):
+def ground(space, L, waters, centre, radius, roads, sow):
     """The land's own arrays, wetter by the water, worn bare by the doors and under what is built; and the grass that grows on it."""
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     X, Y, Z, st = L['x'], L['y'], L['z'], L['step']; n = len(X); built = np.zeros((n, n), bool); T, _ = space.triangles()
@@ -241,31 +241,35 @@ def ground(space, L, waters, centre, radius, roads):
     for p in roads: far = np.minimum(far, np.hypot(X[None]-p[0], Y[:, None]-p[1])*.7)
     rng = np.random.default_rng(5); mott = gaussian_filter(rng.normal(size=(n, n)), 3); mott /= mott.std(); green = L['green']*np.clip((far-.7-.35*mott)/1.7, 0, 1)*np.clip((Z-level-.12+.10*mott)/.5, 0, 1); wet = np.clip(1-(Z-level-.05)/.55, 0, 1)
     L['green'], L['wet'], L['level'] = green, wet, np.where(bare, -99., level)          # no reed grows by a salt pan
-    return dict(x0=round(float(X[0]), 3), y0=round(float(Y[0]), 3), step=round(float(st), 5), n=n, z=Z.astype('<f4'), paint=np.stack([np.rint(green*255), np.rint(wet*255)], -1).astype('u1'), foot=foot(space, L, radius))
+    sow(); return dict(x0=round(float(X[0]), 3), y0=round(float(Y[0]), 3), step=round(float(st), 5), n=n, z=Z.astype('<f4'), paint=np.stack([np.rint(green*255), np.rint(wet*255)], -1).astype('u1'), foot=foot(space, L, radius))
 
 
 def foot(space, L, radius, n=1024):
     """Where things stand on the ground: a picture of the shade at their feet, a hand's breadth fine, about the scene's middle."""
     from scipy.ndimage import gaussian_filter, map_coordinates
-    half = min(radius*1.1, 70.); A = np.zeros((n, n), 'f4'); rng = np.random.default_rng(1)
+    half = min(radius*1.1, 70.); A = np.zeros((n, n), 'f4'); G = np.zeros((n, n), 'f4'); rng = np.random.default_rng(1)
     for key, S, M in space.parts:
-        if key.startswith(('far:', 'plant:grass')): continue
+        if key.startswith('far:'): continue
+        if key.startswith('plant:grass'):
+            q = ((M[:2, 3]+half)/(2*half)*n).astype(int)
+            if ((q >= 0) & (q < n)).all(): G[q[1], q[0]] += 1.
+            continue
         for s in S:
             T = move(M, s['P'])[s['I']]; T = T[(np.abs(T[:, 0, :2]) < half+3).all(1)]
             if not len(T): continue
-            g = map_coordinates(L['z'], [(T[:, :, 1].mean(1)-L['y'][0])/L['step'], (T[:, :, 0].mean(1)-L['x'][0])/L['step']], order=1, mode='nearest'); T = T[(T[..., 2].min(1)-g < .45) & (T[..., 2].max(1)-g > -.4)]
+            g = map_coordinates(L['z'], [(T[:, :, 1].mean(1)-L['y'][0])/L['step'], (T[:, :, 0].mean(1)-L['x'][0])/L['step']], order=1, mode='nearest'); z0, z1 = T[..., 2].min(1)-g, T[..., 2].max(1)-g; nz = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); nz = np.abs(nz[:, 2])/np.maximum(np.linalg.norm(nz, axis=1), 1e-9); T = T[(z0 < .22) & (z1 > .10) & ((nz < .8) | (z0 > .06))]       # what rises from the ground, and what lies just over it; not a floor laid in it
             if not len(T): continue
             a = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1)/2; k = np.minimum(np.ceil(a*90).astype(int)+1, 4000); i = np.repeat(np.arange(len(T)), k); u, v = rng.random(len(i)), rng.random(len(i)); f = u+v > 1; u[f], v[f] = 1-u[f], 1-v[f]; P = T[i, 0]+(T[i, 1]-T[i, 0])*u[:, None]+(T[i, 2]-T[i, 0])*v[:, None]; q = ((P[:, :2]+half)/(2*half)*n).astype(int); ok = ((q >= 0) & (q < n)).all(1); A[q[ok, 1], q[ok, 0]] = .45 if key.startswith('plant:') else 1.
-    px = n/(2*half); B = np.clip(gaussian_filter(A, .10*px)*1.0+gaussian_filter(A, .32*px)*.75, 0, 1); return dict(half=half, n=n, at=np.rint(B*255).astype('u1'))
+    px = n/(2*half); B = np.clip(gaussian_filter(A, .07*px)*.8+gaussian_filter(A, .24*px)*.7, 0, 1); C = np.clip(gaussian_filter(G, .20*px)*(px*px*.30), 0, 1); return dict(half=half, n=n, at=np.rint(np.stack([B, C], -1)*255).astype('u1'))
 
 
 def scatter(shop, space, L, centre, radius, seed=11):
     """Grass and reeds: tufts where the ground is green, reeds along the water's edge. Thick near the scene, thin beyond."""
     rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(60000, math.pi*R*R*6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
     at = lambda A: A[j0, i0]*(1-u)*(1-v)+A[j0, i0+1]*u*(1-v)+A[j0+1, i0]*(1-u)*v+A[j0+1, i0+1]*u*v
-    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*(1-.55*(r/R)); reeds = ~grass & (w > -.60) & (w < .16) & (q < .06) & (at(L['level']) > -50)
-    for k, on, lo, hi in (('grass', grass, .14, .40), ('reed', reeds, 1.0, 1.9)):
-        for e in np.flatnonzero(on)[:26000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(rng.uniform(lo, hi)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
+    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*np.clip(1.25*(1-(r/R)**2), 0, 1); reeds = ~grass & (w > -.60) & (w < .16) & (q < .06) & (at(L['level']) > -50)
+    for k, on, lo, hi in (('grass', grass, .09, .42), ('reed', reeds, 1.0, 1.9)):
+        for e in np.flatnonzero(on)[:26000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(lo+(hi-lo)*rng.random()**2.2), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
 
 
 # ---- the scene -----------------------------------------------------------------------------------------------------------------
@@ -308,8 +312,16 @@ def logs(shop, space, fires, metres):
 def cube(lo, hi): from scipy.spatial import ConvexHull; P = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]); return P[ConvexHull(P).simplices]
 
 
+def moved(S):
+    """A row whose metres begin at `at`, said in the city's metres."""
+    a = S.get('at')
+    if not a: return S
+    go = lambda p: [p[0]+a[0], p[1]+a[1], *p[2:]]; return dict(S, centre=go(S['centre']), start=go(S['start']), views=[v if v.get('room') else dict(v, eye=go(v['eye']), look=go(v['look'])) for v in S['views']])
+
+
 def scene(city, S, out, shop=None):
     """Packs one row of scenes.json. Returns its scene.json."""
+    S = moved(S)
     out = Path(out)/S['id']; out.mkdir(parents=True, exist_ok=True); [p.unlink() for p in out.glob('*.bin')]; d = city.draft; centre = np.array(S['centre'][:2], float); radius = float(S['radius']); O = np.array([*centre, 0.]); make = S.get('props') or guess(city, S); shop = props.Shop(make); mats = {}
     local = lambda p: (np.asarray(p, float)-O).round(3).tolist(); world = lambda p: (city.metres(p)-O).round(3).tolist()
     W = Space('world'); reach = {}; seen = 0
@@ -344,7 +356,7 @@ def scene(city, S, out, shop=None):
         q, n = room(city, shop, name, S); things += n
         if q is not None: rooms.append(q); taken[name] = q
     join(city, W, taken, world, near, S)
-    if L is not None: roads = [q['arrive'][:2] for q in W.extra['doors']]; W.extra['land'] = ground(W, L, waters, (0, 0), radius, roads); scatter(shop, W, L, (0., 0.), radius)
+    if L is not None: roads = [q['arrive'][:2] for q in W.extra['doors']]; W.extra['land'] = ground(W, L, waters, (0, 0), radius, roads, lambda: scatter(shop, W, L, (0., 0.), radius))
     W.extra['water'] = [water(w) for w in waters]
     z = [move(M, s['P'])[:, 2] for k, G, M in W.parts if not k.startswith(('far:', 'plant:')) for s in G]; z0, z1 = (min(a.min() for a in z), max(a.max() for a in z)) if z else (0., 10.)
     with ThreadPoolExecutor(4) as ex:
