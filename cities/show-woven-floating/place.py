@@ -15,7 +15,8 @@ import pickle
 
 import numpy as np
 
-from stock import CUT, HERE, LIT, LOOKS, PANE, ROOTS, TURF, mesh
+from stock import CLOTH, CUT, EARTH, FIBRE, GOODS, HERE, LIT, LOOKS, METAL, PANE, ROOTS, SKIN, TURF, WOOD, mesh
+from lite import weather
 
 U, D, PRE = 70., HERE/"draft", "ARGWf"
 MAPS = D/"maps"
@@ -211,6 +212,27 @@ class Room:
         x, y, z_, a = next(q for q in self.reserves if q["id"] == id)["position"]
         self.mesh.add(lived.blanket(P, l, w, h, row, seed, **k), (x, y, z_ if z == 0 else z), a)
 
+    def fur(self, id, P, tone=(.46, .30, .19), seed=0, w=.95, l=1.30, z=None, h=.36, along=.22, over=.62):
+        """A pelt thrown over the berth that is called id: it lies in ridges where it was pushed, and hangs over the edge."""
+        import lived
+        x, y, z_, a = next(q for q in self.reserves if q["id"] == id)["position"]
+        d = next(q for q in self.reserves if q["id"] == id)["extent"][1]/2
+        R, c = spin(a), np.array([x, y, 0])
+        top = (z_ if z is None else z)+h+.055
+        lie = lambda px, py: c+R @ np.array([along+py, px-.10, top+.022*math.sin(px*7+seed)*math.sin(py*5+2*seed)+.014*math.sin(py*13+seed)-.9*max(0, -(px-.10)-d*over*1.5)])
+        lived.pelt(self.mesh, P, lie, w, l, tone, seed, lambda px, py: np.array([0, 0, 1.]))
+
+    def laid(self, id, P, kind, share=.6, seed=0, end=None):
+        """What is fast on the table called id: it takes `share` of the top from one end, and loose goods keep the rest."""
+        import things
+        q = next(q for q in self.reserves if q["id"] == id and q["role"] == "top")
+        (x, y, z, a), (w, d, h) = q["position"], q["extent"]
+        s = end or (1 if seed % 2 else -1)
+        p = np.array([x, y, z])+spin(a) @ np.array([s*w*(1-share)/2, 0, 0])
+        self.mesh.add(things.laid(P, kind, w*share-.02, d-.02, seed), p, a)
+        o = spin(a) @ np.array([-s*w*share/2, 0, 0])
+        q["position"][:2], q["extent"][0] = r3([x+o[0], y+o[1]]), round(w*(1-share)-.01, 3)
+
     def day(self, id, at, radius=5.5, strength=.9, colour=(.86, .94, 1.), what="the day in the window"):
         self.lights.append(dict(kind="daylight", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
 
@@ -259,6 +281,20 @@ class Room:
 
 
 # ------------------------------------------------------------------------------------------------ made once and remembered
+KINDS = {FIBRE: "reed", WOOD: "old", SKIN: "cloth", EARTH: "plaster", TURF: "leaf", METAL: "metal", CLOTH: "cloth", GOODS: "glass"}          # a pane, a lit hide and loose moss take none
+OUT_OF_DOORS = weather.Climate(damp=1.2, foot=.62, green=.45, runs=.55, moss=.40, bleach=.30, dust=.12, patch=.42, depth=1.9)
+LIVED_IN = weather.Climate(damp=.7, foot=.60, green=.15, dust=.55, soot=.9, patch=.62, depth=2.0)
+
+
+def wear(m, climate, **where):
+    """Damp at the foot, rain and moss outside, soot over a fire and trodden dirt inside, each where it belongs (lite.weather)."""
+    for mat, lot in m.parts.items():
+        if mat in KINDS:
+            for i, (p, uv, c, n) in enumerate(lot):
+                k = weather.factor(np.reshape(p, (-1, 3)), np.reshape(n, (-1, 3)), climate, KINDS[mat], **where)
+                lot[i] = (p, uv, np.clip(c*k.reshape(np.shape(p)), 0, None), n)
+
+
 def made(id):
     """A scene with its shade on, built again only when its code changed."""
     f = MAPS/f"{id}.scene.pkl"
@@ -268,7 +304,7 @@ def made(id):
         old, sc = pickle.loads(f.read_bytes())
         if old == sig:
             return sc
-    from lite import shade, weather
+    from lite import shade
     sc = importlib.import_module(SCENES[id]).build()
     for r in sc.rooms:
         r.strew()
@@ -280,7 +316,10 @@ def made(id):
     shade.place(sc.models, [(k, p, y, 1., "") for k, p, y in sc.refs], extra=[land], low=.45, skip=skip, reach=3., store=MAPS/f"{id}.shade.pkl")
     for r in sc.rooms:
         shade.place({r.id: r.mesh}, [(r.id, np.zeros(3), 0., 1., "")], low=.42, skip=skip, reach=1.6, store=MAPS/f"{r.id}.shade.pkl")
-    del weather
+    for k, m in sc.models.items():
+        wear(m, OUT_OF_DOORS)
+    for r in sc.rooms:
+        wear(r.mesh, LIVED_IN, indoors=True, fires=[(*q["at"], 1.5) for q in r.fires if q["kind"] in ("cook", "hearth")])
     f.write_bytes(pickle.dumps((sig, sc)))
     return sc
 

@@ -8,6 +8,7 @@ import bones as O
 import fields as D
 import fittings as F
 import lived as L_
+import things as TH
 import woven as W
 from items import ITEMS
 from place import Room, Scene, islets, r3, spin
@@ -409,6 +410,10 @@ def rib_hall():
             else:
                 F.haunch(m, P, a-Z*.2, .5, .7*j, g)
     r.day("smoke-hole", path.at(.55)[0]+Z*3.3, 5., .8, what="the day in the smoke hole")
+    r.laid("counter", P, "trade", .50, 3)
+    r.laid("skinning", P, "hunt", .50, 4)
+    for i, b_ in enumerate(("bed1", "bed3", "bed6")):
+        r.fur(b_, P, ((.40, .29, .20), (.52, .36, .22), (.34, .24, .18))[i], 4+i, h=.34)
     r.goods("wares", dict(on="counter"), "for sale", ITEMS["salve"], "black grease that hides a hunter's smell, poisons, and the herbs for both", "full", owner="the herb-wife")
     r.goods("wares2", dict(on="counter.under"), "stores", ITEMS["hides"][:2]+ITEMS["hunt"][:2], "pelts she has taken in trade", "full", owner="the herb-wife")
     r.goods("skins", dict(on="skinning"), "tools", ITEMS["hunt"], "a knife, claws and tusks sorted by size", "full")
@@ -434,9 +439,8 @@ def hut_room():
     T = W.Turn(2.06, 2.66, "hump")
     for i, (a, what) in enumerate(((TAU/4+.38, ("coil", "net", "teeth")), (TAU/4-.45, ("bag", "coil", "gourd")))):
         m.add(L_.pegs(P, 1.0, what, i), *L_.wall(T, a, 1.60, .20))
-    for i, q in enumerate((.42, 2.72)):
-        c = spin(q) @ np.array([1.50, 0, 0])
-        L_.pelt(m, P, lambda px, py, c=c, q=q: c+spin(q-TAU/4) @ np.array([.20+py, px, .345+.018*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.35)]), .92, 1.15, ((.50, .32, .20), (.38, .28, .21))[i], i, lambda px, py: Z)
+    for i in range(2):
+        r.fur(f"bed{i+1}", P, ((.50, .34, .22), (.38, .28, .21))[i], i, .95, 1.35, h=.28)
     for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
         L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
     m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
@@ -444,6 +448,7 @@ def hut_room():
     r.smoke("pot-smoke", (0, .25, .42))
     r.stores(P, 1.98, 1.66, 2, 4)
     r.litter(P, 170, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.95*math.sqrt(g.uniform(.05, 1))), 6, .42)
+    r.laid("table", P, "hunt", .60, 2)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["meat"], "a joint, a knife and a claw they are carving", "few")
     r.by_wall("sack", "tied sack", TAU/4, "salt for the hides", skip=.7)
     r.by_wall("jar", "murk jar", -.50, "water", skip=.7)

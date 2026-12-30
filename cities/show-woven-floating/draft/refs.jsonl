@@ -207,6 +207,7 @@
 {"id": "show-woven-floating/44cb5bf0b68d3cfb", "key": "ARGWfCreelA", "section": "lantern-inn", "pos": [28413.0, -203.0, 32.2], "turn": -0.0, "scale": 1.0, "what": "an eel trap"}
 {"id": "show-woven-floating/854b4322e9642597", "key": "ARGWfCreelB", "section": "lantern-inn", "pos": [28434.0, -917.0, 42.0], "turn": -0.4, "scale": 1.0, "what": "an eel trap on its side"}
 {"id": "show-woven-floating/ce7ab9b7520d457b", "key": "ARGWfNetDryLI", "section": "lantern-inn", "pos": [28322.0, -1074.5, 42.0], "turn": -0.0, "scale": 1.0, "what": "a net hung to dry"}
+{"id": "show-woven-floating/272118fb99400c90", "key": "ARGWfMoss", "section": "lantern-inn", "pos": [28000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "weed that hangs along the landing and the raft"}
 {"id": "show-woven-floating/70bf8ffb94ebb9a0", "key": "ARGWfInnSign", "section": "lantern-inn", "pos": [27879.6, -420.0, 32.2], "turn": 1.570796, "scale": 1.0, "what": "the sign of an inn: a bush of straw and a great cup"}
 {"id": "show-woven-floating/ac32c93ac9233eb0", "key": "ARGWfTableRaft", "section": "lantern-inn", "pos": [27839.0, -427.0, 32.2], "turn": -0.2, "scale": 1.0, "what": "a table on the raft for the inn's guests"}
 {"id": "show-woven-floating/6ee303559cdfd5aa", "key": "ARGWfDrumSeat", "section": "lantern-inn", "pos": [27881.8, -390.9, 32.2], "turn": -0.7, "scale": 1.0, "what": "a drum of bound reed to sit on"}
@@ -261,6 +262,7 @@
 {"id": "show-woven-floating/9cf8d6ea22a45074", "key": "ARGWfWalkSteps", "section": "tower-and-shell", "pos": [13829.2, 13890.1, 0.0], "turn": -2.51402, "scale": 1.0, "what": "steps down to the silt"}
 {"id": "show-woven-floating/044998de27dd4d10", "key": "ARGWfArm0", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one arm of the trap"}
 {"id": "show-woven-floating/7b6eac99fa00e3a3", "key": "ARGWfArm1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one arm of the trap"}
+{"id": "show-woven-floating/50bc3040ebbead88", "key": "ARGWfOuterFence", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "an outer fence of the trap"}
 {"id": "show-woven-floating/60dad1c2ecfd2189", "key": "ARGWfRingWall", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the pound under the hall"}
 {"id": "show-woven-floating/7434aaa8c6241f09", "key": "ARGWfShellDome", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 43.4], "turn": 3.021593, "scale": 1.0, "what": "a dome scaled with waste shell"}
 {"id": "show-woven-floating/fa49d195e4000247", "key": "ARGWfShellSkirt", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "the dome's wall, going down under the water"}

@@ -107,10 +107,10 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
     for s in (-1, 1):                                       # each socket, the window behind it, and a nostril: a rim of bone round the dark
         for q, e, a_, b_, r, deep in ((.375, .76, .066, .34, .017, .075), (.180, .82, .036, .28, .011, .05), (.560, .80, .050, .20, .009, .03), (.905, .50, .022, .20, .007, .03)):
             k0 = math.acos(e)
-            ring = [V(s, 1, 1)*V(*top(q+a_*math.cos(k), max(.02, math.cos(min(1.5, max(.06, k0+b_*math.sin(k)))))))*V(1.02, 1, 1) for k in np.linspace(0, TAU, 21)]          # the rim lies on the bone all the way round
+            ring = [V(s, 1, 1)*V(*top(q+a_*math.cos(k), max(.02, math.cos(min(1.5, max(.06, k0+b_*math.sin(k)))))))*V(1.02, 1, 1) for k in np.linspace(0, TAU, 25)]          # the rim lies on the bone all the way round
             c = np.mean(ring[:-1], 0)
             n_ = unit(V(s*(e**1.2+.25), .05, math.sqrt(1-e*e)+.10))
-            cover.bundle(m, ring, r*l, P.skin, tie=.5, sides=6, row="bone", col=BONE*V(1., .93, .80)*.80, rope=0, pinch=.94, seed=seed+int(q*99))
+            cover.bundle(m, ring, r*l*.48, P.skin, tie=9, sides=6, row="bone", col=BONE*V(1., .93, .80)*.80, rope=0, pinch=.94, seed=seed+int(q*99))
             low = c-n_*deep*l*.5
             for u0, u1 in zip(ring, ring[1:]):              # the dark of it, a bowl
                 t = [low, u0, u1]

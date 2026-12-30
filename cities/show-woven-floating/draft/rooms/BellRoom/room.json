@@ -962,13 +962,13 @@
    "role": "top",
    "id": "desk",
    "position": [
-    0.0,
+    -0.35,
     1.52,
     0.68,
     0.0
    ],
    "extent": [
-    1.0,
+    0.29,
     0.45,
     0.7
    ],
@@ -1098,7 +1098,7 @@
   }
  ],
  "cost": {
-  "triangles": 30152,
+  "triangles": 31706,
   "draws": 5,
   "placed": 2,
   "models": 2,

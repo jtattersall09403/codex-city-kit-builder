@@ -47,6 +47,9 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone
             if y < -w/2-.02:
                 d = -w/2-.02-y
                 y, z = -w/2-.045-.03*math.sin(8*t+f[0])*min(1, d/.1)-.012, z-d*(1+.25*math.sin(5*t+f[1]))
+            else:                                            # its edges lie down on the mat; only its middle stands up in folds
+                e = min(1, j/2.5, (n-1-i)/2.2, (i+.0)/1.6)
+                z = h+.034+(z-h-.034)*max(0, e)
             r.append(V(x, y, z))
             fold = .80+.30*math.sin(9*t+f[1]+4*s+.9)+.34*math.sin(11*s+f[3])*push
             edge = j in (1, 3) or j == k-2 or i in (1, n-2)          # undyed bands near its hem
@@ -78,22 +81,26 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     q = Polygon(skin_outline(w, l, seed)).buffer(0)
     t = np.asarray(tone, float)
     shade = lambda x, y: (.34+.80*min(1, (abs(x+.02*math.sin(y*23))/(w*.34))**1.3))*(.80+.30*math.sin(x*21+seed)*math.sin(y*13+2*seed))
-    K.sewn(m, P, at, way, [q], [t*.62], seed, .22, 0, .55, .012, col=lambda x, y, p: shade(x, y))
+    pale = V(.86, .74, .56)*float(np.clip(t.mean()*2.2, .55, 1.))          # dark along the spine, pale where the belly was, blotched between
+    def hue(x, y):
+        e = min(1., max(0., (abs(x+.03*math.sin(y*9+seed))/(w*.50)-.42)*2.1+.22*math.sin(x*17+seed)*math.sin(y*11+2*seed)))
+        return (t*.62)*(1-e)+pale*e
+    K.sewn(m, P, at, way, [q], [V(1., 1., 1.)], seed, .16, 0, .75, .012, col=lambda x, y, p: hue(x, y)*(.80+.30*math.sin(x*21+seed)*math.sin(y*13+2*seed)))
     if fur:
         g = np.random.default_rng(seed+19)
         k = .088
         for y in np.arange(l*.52, -l*.56, -k*.50):          # row over row like tiles, neck to tail
             for x in np.arange(-w*.52, w*.53, k*.95):
                 x_, y_ = x+g.uniform(-.02, .02), y+g.uniform(-.02, .02)
-                if not q.buffer(.008).contains(Point(x_, y_)):
+                if not q.buffer(-.022).contains(Point(x_, y_)):
                     continue
                 d = unit(V(x_*1.5/w+g.uniform(-.2, .2), -1.))[:2] if False else np.array([x_*2.2/w+g.uniform(-.22, .22), -1.])/math.hypot(x_*2.2/w, 1)
                 n = unit(np.asarray(way(x_, y_), float))
-                L = k*g.uniform(1.0, 1.7)
+                L = k*g.uniform(.80, 1.25)
                 p0, p1 = (np.asarray(at(x_+d[0]*e, y_+d[1]*e), float) for e in (-L*.35, L*.65))
                 s_ = np.cross(n, unit(p1-p0))*k*.62
                 A, B = p0-s_+n*.006, p0+s_+n*.006
-                c = t*.95*shade(x_, y_)*g.uniform(.70, 1.35)
+                c = hue(x_, y_)*g.uniform(.72, 1.30)
                 u = .2*int(g.integers(5))+.004
                 f = g.uniform(0, .55)
                 v0, v1 = P.fibre.v("fringe", .02+.96*f), P.fibre.v("fringe", .02+.96*(f+.40))
@@ -584,7 +591,7 @@ def scraped(P, w=.62, h=.86, seed=0, tone=(.60, .42, .28)):
     at = lambda x, y: S(x*.98, h/2+.05+y*.92)+V(0, .012*math.sin(x*9), 0)
     out = [(-w*.40, 0), (w*.40, 0)]
     for d in (1, -1):
-        pelt(m, P, lambda x, y, d=d: at(x, y)-V(0, .006*d, 0), w*.92, h*.86, np.asarray(tone)*(1 if d > 0 else .6), seed, lambda x, y, d=d: V(0, -d, .1*d))
+        pelt(m, P, lambda x, y, d=d: at(x, y)-V(0, .006*d, 0), w*.92, h*.86, np.asarray(tone)*(1 if d > 0 else .6), seed, lambda x, y, d=d: V(0, -d, .1*d), fur=False)
     for x, y in ((-w*.42, h*.33), (w*.42, h*.33), (-w*.42, -h*.31), (w*.42, -h*.31), (0, h*.40), (0, -h*.42)):
         p = at(x, y)
         e = S(math.copysign(w/2, x), p[2]) if abs(x) > .05 else S(x, h if y > 0 else .10)

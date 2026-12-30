@@ -155,13 +155,13 @@
    "role": "top",
    "id": "table",
    "position": [
-    -1.15,
+    -1.312,
     -0.1,
     0.36,
     0.0
    ],
    "extent": [
-    0.588,
+    0.255,
     0.588,
     0.6
    ],
@@ -381,8 +381,8 @@
     0.35,
     -0.55
    ],
-   "radius": 2.2,
-   "strength": 0.5,
+   "radius": 1.6,
+   "strength": 0.3,
    "colour": [
     0.3,
     0.95,
@@ -478,8 +478,8 @@
   }
  ],
  "cost": {
-  "triangles": 39920,
-  "draws": 6,
+  "triangles": 38207,
+  "draws": 7,
   "placed": 2,
   "models": 2,
   "solids": 65

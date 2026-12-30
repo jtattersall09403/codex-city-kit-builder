@@ -1155,11 +1155,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBookCrate.nif",
   "sig": "STAT",
   "obnd": [
-   -48,
-   -44,
+   -46,
+   -41,
    0,
-   49,
-   39,
+   44,
+   37,
    42
   ]
  },
@@ -1627,7 +1627,7 @@
    -272,
    -5,
    366,
-   194,
+   195,
    301
   ]
  },
@@ -1857,6 +1857,18 @@
    99,
    12,
    132
+  ]
+ },
+ "ARGWfMoss": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -515,
+   -1341,
+   -3,
+   512,
+   511,
+   43
   ]
  },
  "ARGWfInnSign": {
@@ -2183,6 +2195,18 @@
    91
   ]
  },
+ "ARGWfOuterFence": {
+  "model": "Argonia\\WovenFloating\\ARGWfOuterFence.nif",
+  "sig": "STAT",
+  "obnd": [
+   942,
+   -1241,
+   -168,
+   1049,
+   -777,
+   63
+  ]
+ },
  "ARGWfRingWall": {
   "model": "Argonia\\WovenFloating\\ARGWfRingWall.nif",
   "sig": "STAT",
@@ -2247,24 +2271,24 @@
   "model": "Argonia\\WovenFloating\\ARGWfSedge0.nif",
   "sig": "STAT",
   "obnd": [
-   -1569,
-   -322,
-   -39,
-   -923,
-   -162,
-   315
+   -1559,
+   -325,
+   -45,
+   -931,
+   -163,
+   310
   ]
  },
  "ARGWfSedge1": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
   "sig": "STAT",
   "obnd": [
-   -811,
+   -832,
    -265,
-   15,
-   -433,
+   0,
+   -426,
    -34,
-   283
+   294
   ]
  },
  "ARGWfSedge2": {
@@ -2272,23 +2296,23 @@
   "sig": "STAT",
   "obnd": [
    -1121,
-   -249,
-   10,
-   -889,
-   242,
-   324
+   -243,
+   -4,
+   -890,
+   252,
+   316
   ]
  },
  "ARGWfSedge3": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
   "sig": "STAT",
   "obnd": [
-   -1474,
-   2,
-   13,
+   -1475,
+   -15,
+   -3,
    -1029,
-   986,
-   303
+   982,
+   307
   ]
  },
  "ARGWfSedgeLeant": {

@@ -222,10 +222,12 @@ def moot_room():
     r.add(F.strings(P, 9, 1.0, 1.9, 6), (0, 1.0, 3.50), .0)
     r.add(F.net(P, 2.0, 1.4, 6, posts=False), (1.62, -4.5, 1.25), TAU/4-.12)
     r.add(F.creel(P, 1.0, .32, 9), (2.0, -5.35, 0))
-    for i, (x, y, z) in enumerate(((0, -3.6, 3.72), (-1.1, 3.5, 3.45), (1.1, 3.5, 3.45))):
+    for i, (x, y, z) in enumerate(((0, -2.7, 3.72), (-1.1, 3.5, 3.45), (1.1, 3.5, 3.45))):
         r.lamp(F.lamp(P, "rope", 1.05, i), (x, y, z), i*.7, f"lamp{i+1}")
     r.day("smoke-hole", (0, hy, 3.7), 5., .8, what="the day in the smoke hole")
     r.waters.append(dict(id="well", at=[w[0], w[1], -DECK], radius=A.WELL, what="the lake, dark green, still, seen down the well"))
+    r.laid("fish-table", P, "meal", .50, 2)
+    r.fur("high-seat", P, (.42, .31, .21), 7, h=.30)
     r.goods("fish", dict(on="fish-table"), "kitchen", ITEMS["fish"], "a trodh and a red snapper on their sides, a knife, a bowl of clams", "full")
     r.goods("dais", dict(on="high-seat"), "household", ITEMS["elder"], "the oldest raft-master's drum, her shell cup and a turtle shell she keeps darts in", "few")
     r.goods("cords", dict(on="shelf1.tier0"), "for sale", ITEMS["darts"], "darts tied in bundles and the poison to dip them in", "full")
@@ -239,8 +241,6 @@ def moot_room():
     r.piece("bask", "wide basket", {"against": "e", "in": "zone:A", "along": .62}, "store", "shell counters: one from each family is a vote")
     for i, (k, n, u) in enumerate((("w", "flat basket", .30), ("e", "net and snare rail", .30), ("w", "woven star", .56), ("e", "flat basket", .52), ("e", "rope coils on a rail", .82))):
         r.piece(f"wall{i+1}", n, {"hung": k, "in": "zone:A", "along": u, "height": 1.35}, "dressing", "each family hangs its own work where it sits")
-    for i, y in enumerate((-4.6,)):
-        r.piece(f"over{i+1}", ("hanging fish",)[i], {"over": "zone:A", "where": [.5, .5+y/11.8], "foot": 2.02}, "dressing", "smoke from the hearth cures it")
     r.left = [dict(id="floor", at="zone:A", why="the moot stands and dances round the hearth, and swimmers come up through the well")]
     r.gives = [dict(kind="service", what="the raft-masters sell passage by channels that no officer watches", new=True), dict(kind="treasure", what="a bundle of poisoned darts on the hung shelf", new=True, at=["cords"])]
     r.people = [dict(who="the oldest raft-master", at="high-seat", side="front", does="hears whoever comes")]
@@ -279,6 +279,8 @@ def home_room():
     r.add(F.strings(P, 5, .7, .9, 8, "shell"), (.9, -.9, 2.45), .8)
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
     r.day("window-b", (-1.7, 1.0, 1.6), 4., .6)
+    r.laid("table", P, "meal", .60, 3)
+    r.fur("bed3", P, (.46, .33, .22), 5, .85, 1.1)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["supper"], "saltrice in a bowl, a cooked fish and two cups", "full")
     r.goods("shelf-top", dict(on="shelf.tier0"), "household", ITEMS["home"], "a turtle doll, a bone flute and a pot of salve", "full")
     r.goods("left", {"against": "w", "in": "zone:A", "along": .1}, "household", ITEMS["stores"], "their clothes and rice, in baskets they wove", "some", wide=1.0)

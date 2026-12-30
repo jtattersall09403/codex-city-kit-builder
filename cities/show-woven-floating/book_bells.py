@@ -7,6 +7,7 @@ import afloat as A
 import bells as B
 import fittings as F
 import lived as L_
+import things as TH
 import paint as PT
 import woven as W
 from items import ITEMS
@@ -273,6 +274,7 @@ def tower_room():
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
+    r.laid("table", P, "scholar", .72, 3)
     lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
     r.goods("high-books", dict(on="high.tier0"), "household", ITEMS["books"]+ITEMS["curios"][:2], "books he will not sell, a shell and a candle end", "full")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "full")
@@ -321,6 +323,7 @@ def bell_room():
         for j in range(k):
             m.add(flat_book(P, i*7+j), (x+.012*j, y-.01*j, .034+.062*j), a+.25*j)
     r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
+    r.laid("desk", P, "scholar", .70, 5)
     r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "full")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
@@ -399,6 +402,9 @@ def rider_room():
     r.lamp(F.lamp(P, "rope", 2.2, 3), (0, 0, 7.4), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .5, 6), spin(a1+1.9) @ np.array([rl-1.0, 0, 0])+[0, 0, zl+2.3], 0., "lamp2")
     r.add(F.strings(P, 9, 1.5, 1.9, 5, "bell"), (0, .2, 5.2), .6)
+    m.add(TH.laid(P, "paint", 1.0, .42, 4), spin(2.02) @ np.array([2.95, 0, 0])+spin(2.02-TAU/4+.12) @ np.array([.25, 0, 0])+[0, 0, .735], 2.02-TAU/4+.12)
+    r.fur("bed1", P, (.44, .30, .20), 3)
+    m.add(TH.cauldron(P, .24), (.62, -.55, 0))
     r.goods("paint", dict(on="paint-table"), "tools", ITEMS["scholar"][:1]+ITEMS["bowls"], "bowls of colour, ink and beakers of oil", "full")
     r.stand("jar1", "tall jar", -2.33, "red, ground in oil", 4.3, keep=[(0, 0, 1.2)], inner=2.)
     r.stand("jar2", "wide jar", -2.02, "blue, ground in oil", 4.3, keep=[(0, 0, 1.2)], inner=2.)

@@ -72,6 +72,8 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
         craft.bind(m, top, Z, .075, 4, P.fibre, .014)
         craft.rope(m, [top-Z*.05, Z*1.02], .011, P.fibre, sides=4)
         craft.bent(m, [Z*1.04, Z*.95+V(.03, 0, 0), Z*.90, Z*.93-V(.04, 0, 0)], .016, .016, P.wood, "beam1", up=(0, 1, 0), arris=.003)
+        from things import cauldron
+        m.add(cauldron(P, .20, seed), (0, 0, .52), .6)
     m.solid((0, 0, .12), (r*1.9, r*1.9, .24))
     return m
 
@@ -428,7 +430,7 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
             else:
                 k_, o, c = .075*g.uniform(.8, 1.3), spin(a), int(g.integers(5))
                 s = np.cross(o, Z)
-                fan = [p-Z*k_*2.1*math.cos(q)+s*k_*1.5*math.sin(q)*1.0+o*.012*math.cos(3*q) for q in np.linspace(-1.35, 1.35, 6)]
+                fan = [p-Z*k_*2.1*math.cos(q)+s*k_*1.5*math.sin(q)*1.0+o*k_*(.62*math.cos(q)+.10*math.cos(3*q)) for q in np.linspace(-1.35, 1.35, 6)]
                 for q0, q1, t0, t1 in zip(fan, fan[1:], np.linspace(-.46, .46, 6), np.linspace(-.46, .46, 6)[1:]):
                     uv = [((c+.5)/5, P.skin.v("shell", .06)), ((c+.5+t0)/5, P.skin.v("shell", .9-.5*abs(t0))), ((c+.5+t1)/5, P.skin.v("shell", .9-.5*abs(t1)))]
                     for d in (1, -1):
@@ -463,7 +465,10 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
 
 def lamp(P, hang="rope", drop=.5, seed=0, s=.8):
     """This people's lamp: a gourd of woven cane round a warm pane. Returns its mesh and its fire rows."""
-    return wares.lantern("gourd", hang, P.metal, P.glass, P.fibre, P.wood, s=s, drop=drop)
+    m, fires = wares.lantern("gourd", hang, P.metal, P.glass, P.fibre, P.wood, s=s, drop=drop)
+    for p, uv, c, n in m.parts.pop(P.glass.mat, []):        # its panes are scraped hide too: the plain panel of the sheet of lit hides
+        m._put(P.lit, p, np.stack([2/3+.012+.30*(uv[..., 0] % 1.), .01+.47*(uv[..., 1] % 1.)], -1), c, n)
+    return m, fires
 
 
 def float_lamp(P, seed=0):

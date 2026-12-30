@@ -229,7 +229,7 @@ def planks(m, S, out, P, seed=0, wide=.27, tone=.105, long=1.6, foot=0., slime=T
         va, vb = st.v(row, .06), st.v(row, .94)
         d = g.uniform(.0, .018)
         W = np.array([[np.asarray(S(u, q), float)+np.asarray(out(u, q), float)*(h+d) for u in us] for q, h in zip(t, (-.012, .012, .016, -.010))])
-        C = np.array([[V(1., .93, .84)*c0*e*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
+        C = np.array([[V(1.05, .84, .64)*c0*e*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
         UV = np.array([[(f+x/st.metres, v) for x in np.linspace(0, a[-1], n+1)] for v in (va, va+.1*(vb-va), va+.9*(vb-va), vb)])
         o = np.asarray(out(us[0], t[1]), float)
         m.grid(st.mat, W, UV, C, True, flip=bool(np.cross(W[1, 1]-W[1, 0], W[2, 0]-W[1, 0]) @ o < 0))
@@ -269,5 +269,8 @@ def band(m, S, out, P, t0, t1, seed=0, n=None, tones=None, off=.012, plain=False
                 q = [(c+x*s*(1 if i % 4 < 2 else -1), .5+y*.52) for x, y in q]
                 q = Polygon(q).buffer(0)
                 if q.geom_type == "Polygon":
-                    put(list(q.exterior.coords)[:-1], dark, .008)
+                    put(list(q.exterior.coords)[:-1], np.asarray((dark, C[0], dark, C[3 % len(C)])[(i+seed) % 4])*(1. if (i+seed) % 2 == 0 else .55), .008)
+            for j, (u, v) in enumerate(((-.32, .44), (.30, .56), (.02, .47))):          # and between the beasts, small things that fly and swim
+                x, y, r = (x0+x1)/2+u*(x1-x0)*.5, v, .022+.008*(j % 2)
+                put([(x-r, y), (x, y-r*.7/H), (x+r, y), (x, y+r*.7/H)], C[(i+j) % len(C)], .006)
     return m

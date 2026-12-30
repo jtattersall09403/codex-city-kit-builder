@@ -179,6 +179,8 @@ def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thi
         painted(m, S, out, P, seed=seed, bays=bays, pattern=planes, wall=True)
     elif skin == "hide":                                    # drawn in a little between two ribs
         K.pelts(m, S, out, P, seed, age, bays=bays)
+        if under:                                           # open at an end, so its inside is seen: the flesh side, dark
+            cover.skin(m, S, P.skin, "hide", lambda u, t: -np.asarray(out(u, t), float), wide=.45, high=.55, col=lambda u, t: V(.30, .19, .115)*(.70+.30*math.sin(u*31+t*9)*math.sin(t*17)), seed=seed+5, off=.03)
     elif skin == "shell":
         cover.scales(m, S, P.skin, size=.46, seed=seed, out=out, col=tuple(np.clip(np.array((1., .99, .95))*(1-.35*age), 0, 1)), under=.30)
     elif skin == "turf":
@@ -673,7 +675,7 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
                 q = [a[0]-a[2]*a[3]*k, a[0]+a[2]*a[3]*k, b[0]+b[2]*b[3]*k, b[0]-b[2]*b[3]*k]
                 if Polygon([v[:2] for v in q]).intersects(holes.buffer(.35)):
                     continue
-                cover.skin(m, lambda u, t: q[0]*(1-u)*(1-t)+q[1]*(1-u)*t+q[2]*u*t+q[3]*u*(1-t), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.024+.003*(i % 2))
+                cover.skin(m, lambda u, t: q[0]*(1-u)*(1-t)+q[1]*(1-u)*t+q[2]*u*t+q[3]*u*(1-t), P.fibre, "mat", (0, 0, 1), wide=.5, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.024+.003*(i % 2))
         for q in wells:
             m.add(afloat.well(P, seed=seed, age=age), (*q, 0))
         return
@@ -701,13 +703,13 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
         G = np.array([[X(u, t)+Z*.0 for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 7)])
         m.grid(P.earth, G, G[..., :2]/3., np.array([[.62+.25*math.sin(math.pi*i/6) for _ in range(n+1)] for i in range(7)]), True, flip=True)
         return
-    cover.skin(m, X, P.fibre, "thatch" if floor == "reed" else "reed", (0, 0, 1), wide=1.2, col=P.age(age+.15)*.62, seed=seed)
+    cover.skin(m, X, P.fibre, "thatch" if floor == "reed" else "reed", (0, 0, 1), wide=.7, col=P.age(age+.15)*.62, seed=seed)
     if floor == "mat":
         g = np.random.default_rng(seed)
         for i in range(path.bays):
             u0, u1 = (i+.04)/path.bays, (i+.96)/path.bays
             k = g.uniform(.50, .62)
-            cover.skin(m, lambda u, t, u0=u0, u1=u1, k=k: X(u0+(u1-u0)*u, .5+(t-.5)*k), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.012+.003*(i % 2))
+            cover.skin(m, lambda u, t, u0=u0, u1=u1, k=k: X(u0+(u1-u0)*u, .5+(t-.5)*k), P.fibre, "mat", (0, 0, 1), wide=.5, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.012+.003*(i % 2))
 
 
 def _end_inside(m, P, path, u, kind, look, sec, age, seed, skin="thatch"):
@@ -860,13 +862,14 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
     """A mat woven square and cut round, bound at its edge, its middle on (0, 0)."""
     w = P.fibre.tall("mat")
     n = math.ceil(2*R/w)
+    K_ = np.linspace(-1, 1, max(3, round(R/.28)*2+1))
     for i in range(n):
         y0, y1 = -n*w/2+i*w, -n*w/2+(i+1)*w
         Y = np.linspace(y0, y1, 5)
         X = np.sqrt(np.maximum(0, R*R-np.clip(Y, -R, R)**2))
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
-        G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in (-1, 0, 1)] for x, y in zip(X, Y)])
-        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in (-1, 0, 1)] for x, y in zip(X, Y)]), P.age(age+.2)*(.70-.08*(i % 2)), True)
+        G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
+        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), P.age(age+.2)*(.70-.08*(i % 2)), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
 
 

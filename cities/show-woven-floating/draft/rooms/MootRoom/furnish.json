@@ -15,7 +15,6 @@
   {"id": "wall2", "piece": "net and snare rail", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.3, "height": 1.35}, "why": "each family hangs its own work where it sits", "pose": [2.325, 0.321, 0.985, 4.7124], "form": "ArgoniaOwn.esp:0F70D5"},
   {"id": "wall3", "piece": "woven star", "role": "dressing", "put": {"hung": "w", "in": "zone:A", "along": 0.56, "height": 1.35}, "why": "each family hangs its own work where it sits", "pose": [-2.424, 0.419, 1.014, 1.5708], "form": "King of the Murkmire.esp:0C1E68"},
   {"id": "wall4", "piece": "flat basket", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.52, "height": 1.35}, "why": "each family hangs its own work where it sits", "pose": [2.485, -0.219, 0.965, 4.7124], "form": "King of the Murkmire.esp:0157E5"},
-  {"id": "wall5", "piece": "rope coils on a rail", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.82, "height": 1.35}, "why": "each family hangs its own work where it sits", "pose": [2.459, -2.753, 1.149, 4.7124], "form": "ArgoniaOwn.esp:0F70DE"},
-  {"id": "over1", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.5, 0.11016949152542377], "foot": 2.02}, "why": "smoke from the hearth cures it", "pose": [0.004, -4.73, 2.02, 0.0], "form": "Valenwood.esp:091DC9"}
+  {"id": "wall5", "piece": "rope coils on a rail", "role": "dressing", "put": {"hung": "e", "in": "zone:A", "along": 0.82, "height": 1.35}, "why": "each family hangs its own work where it sits", "pose": [2.459, -2.753, 1.149, 4.7124], "form": "ArgoniaOwn.esp:0F70DE"}
  ],
  "left_free": [{"id": "floor", "at": "zone:A", "why": "the moot stands and dances round the hearth, and swimmers come up through the well"}]}

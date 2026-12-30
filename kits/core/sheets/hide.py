@@ -99,8 +99,8 @@ def hide(look=Hide(), n=1024):
             rings = np.sin(d*(46+9*(i % 2))+noise(s+60, 2, 12, 1.2, shape=(n, n))[t]*1.4)
             tone = np.array([lin(q) for q in look.shell])[i % len(look.shell)]
             band = .5+.5*np.sin(d*17+i*1.9)
-            C[t] = tone*(.80+.16*ribs+.10*rings+.12*band-.45*ease(d, .86, 1.02)-.30*(1-ease(d, .02, .20)))[..., None]*np.stack([1+.05*band, 1+.01*band, 1-.05*band], -1)
-            H[t] = .0045*ribs*ease(d, .05, .5)+.0014*rings+.006*(1-d*d)
+            C[t] = tone*(.84+.20*ribs+.035*rings+.07*band-.45*ease(d, .86, 1.02)-.30*(1-ease(d, .02, .20)))[..., None]*np.stack([1+.05*band, 1+.01*band, 1-.05*band], -1)
+            H[t] = .0045*ribs*ease(d, .05, .5)+.0007*rings+.006*(1-d*d)
             G[t] = .34
     return *develop(C.clip(0, 1), H, G.clip(0, 1), METRES, 'plaster', 1.), METRES
 

@@ -7,6 +7,7 @@ import afloat as A
 import fields as D
 import fittings as F
 import lived as L_
+import things as TH
 import paint as PT
 import woven as W
 from items import ITEMS
@@ -62,6 +63,13 @@ def build():
     sc.put("CreelA", F.creel(P, 1.0, .32, 1), (5.9, -2.9, RAFT), 0., "an eel trap")
     sc.put("CreelB", F.creel(P, 1.0, .32, 2, lie=True), (6.2, -13.1, .60), .4, "an eel trap on its side")
     sc.put("NetDry", F.net(P, 2.6, 1.7, 5), (4.6, -15.35, .60), .0, "a net hung to dry")
+    g_m = mesh.Mesh()
+    for x_ in (-1.12, 1.12):
+        TH.moss_on(g_m, P, [(x_, -21.0, .57), (x_, -7.2, .57)], 54, 9+int(x_*3))
+    for y_ in (-15.7, -12.7):
+        TH.moss_on(g_m, P, [(1.3, y_, .57), (7.3, y_, .57)], 24, 30+int(y_))
+    TH.moss_on(g_m, P, [np.array([7.22*math.cos(q), 7.22*math.sin(q), .30]) for q in np.linspace(0, TAU, 40)], 110, 5, (.12, .30))
+    sc.put("Moss", g_m, (0, 0, 0), 0., "weed that hangs along the landing and the raft")
     sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.30, -1.72, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
     for i, (x, y, a) in enumerate(((-2.3, -6.1, .2), (3.6, -5.1, 1.3))):          # where guests drink of an evening
         sc.put("TableRaft", F.low_table(P, w=.86, h=.44, seed=3, round=True)[0] if i == 0 else None, (x, y, RAFT), a, "a table on the raft for the inn's guests")
@@ -291,6 +299,14 @@ def lantern_room():
     r.add((k_, S), spin(4.08) @ np.array([3.25, 0, 0]), 4.08-TAU/4, id="counter")
     for i, (q, d) in enumerate(((.55, 2.35), (2.55, 2.05))):
         r.add(F.low_table(P, w=.92, h=.36, seed=i, round=True), spin(q) @ np.array([d, 0, 0]), 0., id=f"table{i+1}")
+    r.laid("table1", P, "meal", .62, 1)
+    r.laid("table2", P, "scholar", .62, 2)
+    r.laid("counter", P, "trade", .45, 3)
+    p_, a_ = L_.wall(T, 4.08, 1.95, .14)
+    m.add(TH.gourds(P, 1.9, 4), p_, a_)
+    for i, b_ in enumerate(("bunk1", "bunk3")):
+        r.fur(b_, P, ((.46, .30, .18), (.34, .25, .20))[i], 5+i, h=.40)
+    m.add(TH.cauldron(P, .19), (.98, -.42, 0))
     r.goods("on-counter", dict(on="counter"), "for sale", ITEMS["inn"], "bowls of turtle soup, flat bread, a jug of rice wine", "full")
     r.goods("under-counter", dict(on="counter.under"), "stores", ITEMS["dry"], "rice, dried fish and what she cooks with", "full")
     r.goods("table1-top", dict(on="table1"), "kitchen", ITEMS["supper"], "somebody's supper: a fish and a cup", "full")
@@ -358,6 +374,8 @@ def hull_store():
     m.add(F.net(P, 2.0, 1.3, 4, posts=False), (-1.6, -1.98, .85))
     m.add(F.creel(P, 1.0, .32, 4), (3.35, -1.25, 0))
     m.add(F.paddles(P, 3, 5), (-3.1, -1.95, 0), math.pi)
+    r.laid("shelf1", P, "trade", .40, 3)
+    r.laid("shelf2", P, "trade", .40, 6)
     r.goods("stock1", dict(on="shelf1"), "stores", ITEMS["stores"][2:]+ITEMS["dry"], "crocks of oil, dried fish and bread", "full")
     r.goods("stock2", dict(on="shelf2"), "stores", ITEMS["smuggled"], "bottles with no mark, a good bowl and a small red stone", "full")
     for i, (n, x, s, why) in enumerate((("stack of small casks", -2.9, 1, "rice wine"), ("wide barrel stand", 2.55, 1, "lamp oil"), ("tied sack", -2.9, -1, "rice"), ("stack of jars", 3.0, -1, "empty jars"), ("deep basket", -2.05, -1, "dried fish"), ("crate", 1.95, -1, "not hers, and she does not ask"))):
